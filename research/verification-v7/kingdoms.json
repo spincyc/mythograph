@@ -1,0 +1,2563 @@
+{
+  "id": "verification-v7/kingdoms",
+  "title": "Succession, journeys and disputed identities",
+  "targets": [
+    "data/banished-timeline/map.json",
+    "data/black-company-timeline/map.json",
+    "data/coldfire-timeline/map.json",
+    "data/covenant-timeline/map.json",
+    "data/elderlings-timeline/map.json",
+    "data/elric-timeline/map.json",
+    "data/empire-of-salt-timeline/map.json",
+    "data/first-law-timeline/map.json",
+    "data/second-apocalypse-timeline/map.json"
+  ],
+  "confidence": "Each decision applies to the cited edition or record. Partial and indirect evidence leaves the uncited details unconfirmed.",
+  "summary": "Review of 69 checks in 9 groups. Associated atlas edits span 95 files.",
+  "counts": {
+    "groups": 9,
+    "checks": 69,
+    "priorWithoutText": 48,
+    "highlights": 8,
+    "overlap": 4,
+    "additional": 17,
+    "byEvidence": {
+      "document": 1,
+      "indirect": 16,
+      "partial": 49,
+      "passage": 3
+    },
+    "byDecision": {
+      "correct": 56,
+      "qualify": 10,
+      "retain": 3
+    },
+    "urls": 239,
+    "changedFiles": 95
+  },
+  "reviews": [
+    {
+      "id": "banished",
+      "check": 3,
+      "at": "Ruin, Nathair after Murias and Meical’s confession at Drassil",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Nathair discovers Calidus’s deception in Valour. The Ruin recap places his later pledge to Asroth at Murias after the cauldron opens. The timeline and volume now distinguish the discovery from the pledge. At Murias, the interruption of the ceremony has already limited the passage of the Kadoshim. In the early exchange with Corban, Meical invokes the prophecy to urge him towards Drassil and dates it to two thousand years earlier. That is Meical’s initial account. The later confession and the precise moment of Nathair’s pledge still rely on secondary evidence. The confession alone cannot rule out providence.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Winter Is Coming on Cywen’s captors and Nathair’s discovery in Valour",
+          "url": "https://winteriscoming.net/book-review-john-gwynne-valour-sets-quick-pace-with-plenty-betrayals"
+        },
+        {
+          "kind": "guide",
+          "label": "SoBrief on Ruin and Meical’s explanation at Drassil",
+          "url": "https://sobrief.com/books/ruin-3"
+        },
+        {
+          "kind": "community",
+          "label": "r/Fantasy discussion of Meical’s prophecy, Storm and Shield",
+          "url": "https://www.reddit.com/r/Fantasy/comments/11shvky/question_about_faithful_and_fallen_by_john_gwynne/"
+        },
+        {
+          "label": "Ruin, Google Books PT34, the interrupted ceremony",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=aVZpBgAAQBAJ&pg=PT34&vq=Murias"
+        },
+        {
+          "label": "Ruin, Google Books PT67, Meical advises Corban",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=aVZpBgAAQBAJ&pg=PT67&vq=prophecy"
+        },
+        {
+          "label": "Ruin, Google Books PT79, Meical dates the prophecy",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=aVZpBgAAQBAJ&pg=PT79&vq=prophecy"
+        }
+      ],
+      "changes": [
+        "data/banished-timeline/geography.json",
+        "data/banished-timeline/vol-03-ruin.json"
+      ]
+    },
+    {
+      "id": "banished",
+      "check": 6,
+      "at": "A Time of Dread, Olin’s death and the mine at Starstone Lake",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The hunt precedes the mine in the recap. Drem’s recollection in the opening of Blood distinguishes losing his father from losing Sig. Olin’s route ends in the Desolation, and the mine party and Drem’s next route no longer place Olin in the battle.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "SoBrief on A Time of Dread, Olin’s death and the mine",
+          "url": "https://sobrief.com/books/a-time-of-dread"
+        },
+        {
+          "kind": "text",
+          "label": "A Time of Blood sample, cast and Drem’s first camp with Keld and Cullen",
+          "url": "https://bingebooks.com/book/a-time-of-blood"
+        }
+      ],
+      "changes": [
+        "data/banished/blood.json",
+        "data/banished/dread.json"
+      ]
+    },
+    {
+      "id": "banished",
+      "check": 7,
+      "at": "A Time of Blood, Drem’s first camp after leaving the mine",
+      "priorWithoutText": false,
+      "highlight": true,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "In Blood, Hammer carries Drem, Cullen and Keld away. Keld asks Rab the crow to warn Byrne, and the Courage stockade memory identifies Gunil as Sig’s killer. The route and party lists end Sig’s journey at the mine, remove the unsupported Praen itinerary and mark Rab’s destination as an instruction. Intermediate stages remain schematic.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "A Time of Blood sample, cast and Drem’s first camp with Keld and Cullen",
+          "url": "https://bingebooks.com/book/a-time-of-blood"
+        },
+        {
+          "kind": "text",
+          "label": "A Time of Courage sample, cast, Drem at the stockade and Jin at Drassil",
+          "url": "https://bingebooks.com/book/a-time-of-courage"
+        },
+        {
+          "kind": "text",
+          "label": "Wolfgang Thon, Die Zeit der Finsternis, pp. 9 and 17, Drem remembers Sig",
+          "url": "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-7341-6196-4.pdf#page=9"
+        }
+      ],
+      "changes": [
+        "data/banished-timeline/geography.json",
+        "data/banished-timeline/vol-05-a-time-of-dread.json",
+        "data/banished/blood.json",
+        "data/banished/courage.json",
+        "data/banished/dread.json"
+      ]
+    },
+    {
+      "id": "banished",
+      "check": 8,
+      "at": "A Time of Blood to A Time of Courage, Drassil cast entries and Riv’s family",
+      "priorWithoutText": false,
+      "highlight": true,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "The Dread and Blood registers hold both captives at Drassil. The German Courage sample on pages 26–28 has Riv explain that freeing Asroth released Meical as well. On page 32 she corrects her first thought about Aphra from sister to mother. The three volumes now respect the prison and changing household account, with the release also in the timeline.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "A Time of Dread sample, cast, Gulla’s document and Bleda’s opening",
+          "url": "https://bingebooks.com/book/a-time-of-dread"
+        },
+        {
+          "kind": "text",
+          "label": "A Time of Blood sample, cast and Drem’s first camp with Keld and Cullen",
+          "url": "https://bingebooks.com/book/a-time-of-blood"
+        },
+        {
+          "kind": "text",
+          "label": "A Time of Courage sample, cast, Drem at the stockade and Jin at Drassil",
+          "url": "https://bingebooks.com/book/a-time-of-courage"
+        },
+        {
+          "kind": "text",
+          "label": "Wolfgang Thon, Die Zeit der Finsternis, pp. 26–32 and 46–49, Riv and Meical",
+          "url": "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-7341-6196-4.pdf#page=26"
+        }
+      ],
+      "changes": [
+        "data/banished-timeline/geography.json",
+        "data/banished-timeline/vol-06-a-time-of-blood.json",
+        "data/banished/blood.json",
+        "data/banished/courage.json",
+        "data/banished/dread.json"
+      ]
+    },
+    {
+      "id": "banished",
+      "check": 10,
+      "at": "A Time of Courage, Ripa, Balara and the aftermath",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The recap places Riv’s challenge at Ripa and Kol’s killing of Bleda after the common enemy falls. Readers dispute the value of the ending while agreeing on the loss. The routes now preserve the later attack and stop Bleda on the plain before the return to Dun Seren. The novel locates the council of war high in Ripa’s tower. Much later Bleda stands over Kol and hesitates. Kol then kills him. The later scene with Bleda’s body rules out a reconciliation that survives the battle. The precise location of Riv’s public challenge still depends on the recap.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "SoBrief on A Time of Courage, Ripa, Balara and the aftermath",
+          "url": "https://sobrief.com/books/a-time-of-courage"
+        },
+        {
+          "kind": "community",
+          "label": "r/Fantasy readers debate the ending for Bleda and Riv",
+          "url": "https://www.reddit.com/r/Fantasy/comments/fxbtiy/a_time_of_courage_by_john_gwynne_holy_shit/"
+        },
+        {
+          "label": "A Time of Courage, Google Books PT434, the council",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=bW6nDwAAQBAJ&pg=PT434&vq=Ripa"
+        },
+        {
+          "label": "A Time of Courage, Google Books PT589, Bleda’s hesitation",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=bW6nDwAAQBAJ&pg=PT589&vq=Kol"
+        },
+        {
+          "label": "A Time of Courage, Google Books PT590, Kol’s attack",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=bW6nDwAAQBAJ&pg=PT590&vq=Kol"
+        },
+        {
+          "label": "A Time of Courage, Google Books PT628, Bleda’s body",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=bW6nDwAAQBAJ&pg=PT628&vq=Kol"
+        }
+      ],
+      "changes": [
+        "data/banished/courage.json"
+      ]
+    },
+    {
+      "id": "black-company",
+      "check": 1,
+      "at": "The Black Company, Beryl, the rescue and Charm",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The accounts identify Darling’s power at Charm and describe Croaker and Silent taking provisions and horses to the departing pair. Both timeline volumes, the departure event and the individual routes now distinguish deliberate assistance from knowledge of the destination. The available opening excerpt did not extend to the escape. Near the close Croaker records a request for four horses and food. The preview supports the preparations, but does not identify the intended riders or show who helped deliver the supplies.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Fletcher Vredenburgh, Black Gate on The Black Company",
+          "url": "https://www.blackgate.com/2018/05/15/the-black-company-by-glen-cook/"
+        },
+        {
+          "kind": "reference",
+          "label": "The Black Company opening novel synopsis, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Black_Company_%28novel%29"
+        },
+        {
+          "kind": "guide",
+          "label": "Black Company Wiki on Darling after Charm and the Torque brothers in The Silver Spike",
+          "url": "https://blackcompany.fandom.com/wiki/Darling"
+        },
+        {
+          "kind": "text",
+          "label": "Glen Cook, The Black Company, preparations for a ride · Google Books preview, PA310",
+          "url": "https://books.google.com/books?id=vRtKzlKfLkkC&pg=PA310&vq=horses"
+        }
+      ],
+      "changes": [
+        "data/black-company-timeline/geography.json",
+        "data/black-company-timeline/vol-01-the-black-company.json",
+        "data/black-company-timeline/vol-02-shadows-linger.json",
+        "data/black-company/bc-01.json"
+      ]
+    },
+    {
+      "id": "black-company",
+      "check": 2,
+      "at": "Shadows Linger, the Iron Lily and the flight from Juniper",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The episode accounts distinguish Croaker staging Shed’s death from the later ambush that kills him. The Captain dies trying to catch the fugitives on a stolen carpet. The Juniper routes remove the balloon assault and the supposed return of Raven to fight the Limper. The accounts overlap closely and do not constitute independent readings of the prose. The carpet skips and strikes a cliff in view of the Company. The later vote makes the Lieutenant commander. The crash passage gives a more precise endpoint than the account of a plunge into water, though it does not settle the Captain’s intentions.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Black Gate on Shadows Linger and Shed’s choices",
+          "url": "https://www.blackgate.com/2018/05/22/into-the-grimness-shadows-linger-by-glen-cook/"
+        },
+        {
+          "kind": "reference",
+          "label": "Shadows Linger, Juniper and its aftermath, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Shadows_Linger"
+        },
+        {
+          "kind": "guide",
+          "label": "An Atlas of Quests, Shadows Linger, departure orders",
+          "url": "https://www.atlasofquests.com/blackcompany-shadows.html"
+        },
+        {
+          "kind": "text",
+          "label": "Glen Cook, Shadows Linger, the crash and succession · Google Books preview, PT281",
+          "url": "https://books.google.com/books?id=xCzUZgnICJcC&pg=PT281&vq=carpet"
+        },
+        {
+          "kind": "text",
+          "label": "Glen Cook, Shadows Linger, the crash and succession · Google Books preview, PT283",
+          "url": "https://books.google.com/books?id=xCzUZgnICJcC&pg=PT283&vq=Captain"
+        }
+      ],
+      "changes": [
+        "data/black-company/bc-02.json"
+      ]
+    },
+    {
+      "id": "black-company",
+      "check": 3,
+      "at": "The White Rose, Corbie’s dispatches and the Barrowland",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Raven sends the earlier history under the name Corbie. The battle account places the Limper’s failed guess before the Lady names Darling and Silent names the Lady, after the assault on the Dominator. The individual routes distinguish those losses of power and leave Bomanz alive after his apparent death. The search among the names of Senjak’s daughters turns up Dorotea. The later passage gives the naming of Dorotea Senjak and the collapse of the women. It does not identify the speaker in isolation or show the full sequence of guesses.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Black Gate on The White Rose and its three accounts",
+          "url": "https://www.blackgate.com/2018/05/29/the-final-battle-comes-the-white-rose-by-glen-cook/"
+        },
+        {
+          "kind": "reference",
+          "label": "The White Rose synopsis, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_White_Rose_%28Cook_novel%29"
+        },
+        {
+          "kind": "guide",
+          "label": "Black Company Wiki on Bomanz, the dragon and the staged death",
+          "url": "https://blackcompany.fandom.com/wiki/Bomanz"
+        },
+        {
+          "kind": "text",
+          "label": "Glen Cook, The White Rose, the list of sisters and the naming · Google Books preview, PA277",
+          "url": "https://books.google.com/books?id=nbXR7IcuflsC&pg=PA277&vq=Senjak"
+        },
+        {
+          "kind": "text",
+          "label": "Glen Cook, The White Rose, the list of sisters and the naming · Google Books preview, PA308",
+          "url": "https://books.google.com/books?id=nbXR7IcuflsC&pg=PA308&vq=Senjak"
+        }
+      ],
+      "changes": [
+        "data/black-company/bc-03.json"
+      ]
+    },
+    {
+      "id": "black-company",
+      "check": 4,
+      "at": "The Silver Spike, the theft and the quarantine",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The Green Ronin companion identifies the Stahl cousins, Timmy Locan and Old Man Fish as the four thieves. The review follows Case and Raven south separately before the convergence in Oar. The map now sends the thieves back to Oar, restores Timmy and places Paddlefoot with Darling’s followers. Smeds considers a scheme involving Tully and Locan. The theft scene places Locan, Tully, Fish and Smeds together and identifies Timmy Locan as volunteering to help extract the spike. The preview does not establish the kinship or the later quarantine.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Black Gate on The Silver Spike and the convergence at Oar",
+          "url": "https://blackgate.com/2018/06/12/an-end-to-the-end-the-silver-spike-by-glen-cook/"
+        },
+        {
+          "kind": "reference",
+          "label": "Green Ronin, Thieves of the Silver Spike, Smeds’s background",
+          "url": "https://freeronin.com/gr_files/ThievesOfTheSilverSpike.pdf#page=2"
+        },
+        {
+          "kind": "guide",
+          "label": "Black Company Wiki on Darling after Charm and the Torque brothers in The Silver Spike",
+          "url": "https://blackcompany.fandom.com/wiki/Darling"
+        },
+        {
+          "kind": "text",
+          "label": "Glen Cook, The Silver Spike, the plan and the burned tree · Google Books preview, PT51",
+          "url": "https://books.google.com/books?id=k3HG7moXy_MC&pg=PT51&vq=Locan"
+        },
+        {
+          "kind": "text",
+          "label": "Glen Cook, The Silver Spike, the plan and the burned tree · Google Books preview, PT75",
+          "url": "https://books.google.com/books?id=k3HG7moXy_MC&pg=PT75&vq=Locan"
+        },
+        {
+          "kind": "text",
+          "label": "Glen Cook, The Silver Spike, the plan and the burned tree · Google Books preview, PT78",
+          "url": "https://books.google.com/books?id=k3HG7moXy_MC&pg=PT78&vq=Locan"
+        }
+      ],
+      "changes": [
+        "data/black-company/bc-04.json"
+      ]
+    },
+    {
+      "id": "black-company",
+      "check": 5,
+      "at": "Shadow Games, Gea-Xle and Dejagore",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "In Bleak Seasons Murgen explicitly remembers the Nar joining at Gea-Xle and identifies their Company descent. The Dreams of Steel account of a report to the prince explicitly equates Stormgard with Dejagore. The map now uses one fortress in four volumes and puts recruitment before the commission in Taglios. The battle accounts distinguish Soulcatcher taking the wounded Croaker from the garrison’s belief that he died.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Cook, Bleak Seasons, the watch at the gate and Ky Dam’s people",
+          "url": "https://www.everand.com/book/1090979469/Bleak-Seasons"
+        },
+        {
+          "kind": "text",
+          "label": "Cook, Dreams of Steel, report to the Prahbrindrah Drah naming Stormgard",
+          "url": "https://www.everand.com/book/1062890445/Dreams-of-Steel"
+        },
+        {
+          "kind": "criticism",
+          "label": "Black Gate on Shadow Games and the Nar",
+          "url": "https://www.blackgate.com/2018/06/19/on-to-khatovar-shadow-games-by-glen-cook/"
+        },
+        {
+          "kind": "reference",
+          "label": "Shadow Games synopsis, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Shadow_Games_%28novel%29"
+        },
+        {
+          "kind": "criticism",
+          "label": "Black Gate on Dreams of Steel and Lady’s authority",
+          "url": "https://www.blackgate.com/2018/07/03/the-book-of-lady-dreams-of-steel-by-glen-cook/"
+        }
+      ],
+      "changes": [
+        "data/black-company/bc-05.json",
+        "data/black-company/bc-06.json",
+        "data/black-company/bc-07.json",
+        "data/black-company/bc-08.json",
+        "data/black-company/geography.json",
+        "data/black-company/passages.json",
+        "data/black-company/places.json"
+      ]
+    },
+    {
+      "id": "black-company",
+      "check": 6,
+      "at": "Dreams of Steel, Lady’s camp and the flooded Main",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "indirect",
+      "resolution": "The accounts agree that Croaker escapes and that the flooded Main keeps the couple apart. The episode guide describes an exchange of letters and the character account maintains the separation when Narayan’s followers take the baby. The timeline and volume routes now show communication across the river. The date of a subsequent face-to-face reunion remains unverified.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Black Gate on Dreams of Steel and Lady’s authority",
+          "url": "https://www.blackgate.com/2018/07/03/the-book-of-lady-dreams-of-steel-by-glen-cook/"
+        },
+        {
+          "kind": "reference",
+          "label": "Dreams of Steel, separation at the river, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Dreams_of_Steel"
+        },
+        {
+          "kind": "guide",
+          "label": "An Atlas of Quests, Dreams of Steel, the ford and the birth",
+          "url": "https://www.atlasofquests.com/blackcompany-dreams.html"
+        },
+        {
+          "kind": "guide",
+          "label": "Black Company Wiki, Dreams of Steel, Lady on the Main after the abduction",
+          "url": "https://blackcompany.fandom.com/wiki/Dreams_of_Steel"
+        }
+      ],
+      "changes": [
+        "data/black-company-timeline/geography.json",
+        "data/black-company-timeline/vol-06-dreams-of-steel.json",
+        "data/black-company/bc-06.json"
+      ]
+    },
+    {
+      "id": "black-company",
+      "check": 7,
+      "at": "Bleak Seasons, the break at chapter 13",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "partial",
+      "resolution": "Murgen’s opening and the description of the garrison distinguish the old hands, the Nar under Mogaba and Ky Dam’s people. A later scene shows Murgen deliberately seeking Smoke. The route now distinguishes observation with memory intact from involuntary returns to the siege. Neither the surviving passages nor the reread establishes a single external cause for every return.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Cook, Bleak Seasons, the watch at the gate and Ky Dam’s people",
+          "url": "https://www.everand.com/book/1090979469/Bleak-Seasons"
+        },
+        {
+          "kind": "text",
+          "label": "Cook, She Is the Darkness opening, Murgen’s search for Smoke",
+          "url": "https://us.macmillan.com/books/9781466831070/sheisthedarkness/"
+        },
+        {
+          "kind": "criticism",
+          "label": "Black Gate on Bleak Seasons, chapter 13 and the two kinds of return",
+          "url": "https://www.blackgate.com/2018/07/17/a-ball-of-confusion-bleak-seasons-by-glen-cook/"
+        }
+      ],
+      "changes": [
+        "data/black-company/bc-07.json"
+      ]
+    },
+    {
+      "id": "black-company",
+      "check": 8,
+      "at": "She Is the Darkness, Overlook and the ruins beyond the Shadowgate",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The review places Longshadow, Howler and Soulcatcher among Croaker’s prisoners at the crossing. Sleepy’s rescue account includes the first two beneath the Plain and a later Soldiers Live passage describes the continuing demand for Longshadow in Hsien. The route now carries him alive past the gate and distinguishes Soulcatcher’s escape from the stasis of the officers. The crossing itself rests on the review.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Black Gate on She Is the Darkness, part two",
+          "url": "https://www.blackgate.com/2018/07/31/into-the-night-she-is-the-darkness-by-glen-cook-part-2/"
+        },
+        {
+          "kind": "text",
+          "label": "Cook, Soldiers Live, Croaker on the golem’s wish to die and Hsien’s demand for Longshadow",
+          "url": "https://www.everand.com/book/1090984728/Soldiers-Live"
+        },
+        {
+          "kind": "guide",
+          "label": "Black Company Wiki, Water Sleeps, captives found beneath the Plain",
+          "url": "https://blackcompany.fandom.com/wiki/Water_Sleeps"
+        }
+      ],
+      "changes": [
+        "data/black-company/bc-08.json"
+      ]
+    },
+    {
+      "id": "black-company",
+      "check": 9,
+      "at": "Water Sleeps, Taglios and the approach to the Plain",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "partial",
+      "resolution": "Sleepy’s opening distinguishes the official proclamation of a completed journey from resistance still active at Overlook. The later account names dead prisoners as well as survivors. The map now limits the rescue to those still alive and places the discovery beneath the Plain. The exact circumstances of the earlier deaths remain less certain.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Glen Cook, Water Sleeps chapter 1, Macmillan excerpt",
+          "url": "https://us.macmillan.com/books/9781250198075/watersleeps/"
+        },
+        {
+          "kind": "criticism",
+          "label": "Black Gate on Water Sleeps, the rescue",
+          "url": "https://www.blackgate.com/2018/08/21/water-sleeps-by-glen-cook-part-2/"
+        },
+        {
+          "kind": "guide",
+          "label": "Black Company Wiki on the prisoners and the seven dead in Water Sleeps",
+          "url": "https://blackcompany.fandom.com/wiki/Water_Sleeps"
+        }
+      ],
+      "changes": [
+        "data/black-company/bc-09.json"
+      ]
+    },
+    {
+      "id": "black-company",
+      "check": 10,
+      "at": "Soldiers Live, the Abode of Ravens and the Voroshk expedition",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The opening of Lies Weeping records that the visitors called the Voroshk world Khatovar and that the cousins had yet to visit Hsien. The review sends Croaker after Bowalk while Sleepy leads the main body toward Taglios. The map now separates those expeditions, removes the overland route to an assumed southern city and represents Hsien and the Voroshk world on different branches of the Plain. The Khatovar marker records a name, with the historic site still uncertain.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Glen Cook, Soldiers Live opening, Macmillan excerpt",
+          "url": "https://us.macmillan.com/books/9781429911115/soldierslive/"
+        },
+        {
+          "kind": "criticism",
+          "label": "Black Gate on Soldiers Live, the two expeditions",
+          "url": "https://www.blackgate.com/2018/08/28/ticking-up-and-winding-down-soldiers-live-by-glen-cook-part-1/"
+        },
+        {
+          "kind": "text",
+          "label": "Glen Cook, Lies Weeping opening, Macmillan excerpt",
+          "url": "https://us.macmillan.com/books/9781250397997/liesweeping/"
+        },
+        {
+          "kind": "guide",
+          "label": "Black Company Wiki on Khatovar, the historic city and Croaker’s geographic usage",
+          "url": "https://blackcompany.fandom.com/wiki/Khatovar"
+        }
+      ],
+      "changes": [
+        "data/black-company/bc-08.json",
+        "data/black-company/bc-10.json",
+        "data/black-company/geography.json",
+        "data/black-company/land.json",
+        "data/black-company/passages.json",
+        "data/black-company/places.json"
+      ]
+    },
+    {
+      "id": "black-company",
+      "check": 11,
+      "at": "Soldiers Live, Taglios and the bargain with Shivetya",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Croaker reports Shivetya’s wish to die in Soldiers Live, and the later narrator of Lies Weeping recalls the bargain and Croaker’s new office. The final exchange itself is described in the review, which also places Tobo’s revenge after Mogaba withdraws to spare Taglios. The routes replace the merger with an exchange of bodies. The guardian’s access to the past leaves room for service and private grief as motives.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Cook, Soldiers Live, Croaker on the golem’s wish to die and Hsien’s demand for Longshadow",
+          "url": "https://www.everand.com/book/1090984728/Soldiers-Live"
+        },
+        {
+          "kind": "text",
+          "label": "Glen Cook, Lies Weeping opening, Macmillan excerpt",
+          "url": "https://us.macmillan.com/books/9781250397997/liesweeping/"
+        },
+        {
+          "kind": "criticism",
+          "label": "Black Gate on Soldiers Live, the losses and final bargain",
+          "url": "https://www.blackgate.com/2018/09/04/and-in-the-end-soldiers-live-by-glen-cook-part-2/"
+        }
+      ],
+      "changes": [
+        "data/black-company/bc-10.json"
+      ]
+    },
+    {
+      "id": "coldfire",
+      "check": 2,
+      "at": "Dominion, the two paths into Jahanna",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "retain",
+      "evidence": "partial",
+      "resolution": "Friedman separates Gerald’s earlier transformation from becoming the Hunter in Dominion. The revised novella review confirms the opposition between his ambition and Faith’s search for escape, her unusual relation to the fae and Amoril’s recruitment. The surviving knight’s eventual destination and the precise place of the meeting remain unverified. In the revised Dominion, Amoril gives his name and Gerald introduces himself as the first Neocount of Merentha. Tarrant marks Amoril with his own blood. Later Amoril doubts whether the Forest will let them leave. The passage confirms their encounter without fixing its precise location.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Pat’s Fantasy Hotlist, March 2023 review of Nightborn and Dominion",
+          "url": "https://fantasyhotlist.blogspot.com/2023/03/"
+        },
+        {
+          "kind": "author",
+          "label": "Friedman on the two origins and the revised Dominion, Pat’s Fantasy Hotlist",
+          "url": "https://fantasyhotlist.blogspot.com/2023/07/new-c-s-friedman-interview.html"
+        },
+        {
+          "kind": "text",
+          "label": "C. S. Friedman, Nightborn, revised Dominion, Tarrant and Amoril · Google Books preview, PT293",
+          "url": "https://books.google.com/books?id=A-WtEAAAQBAJ&pg=PT293&vq=Amoril"
+        },
+        {
+          "kind": "text",
+          "label": "C. S. Friedman, Nightborn, revised Dominion, Tarrant and Amoril · Google Books preview, PT295",
+          "url": "https://books.google.com/books?id=A-WtEAAAQBAJ&pg=PT295&vq=Amoril"
+        },
+        {
+          "kind": "text",
+          "label": "C. S. Friedman, Nightborn, revised Dominion, Tarrant and Amoril · Google Books preview, PT297",
+          "url": "https://books.google.com/books?id=A-WtEAAAQBAJ&pg=PT297&vq=Amoril"
+        },
+        {
+          "kind": "text",
+          "label": "C. S. Friedman, Nightborn, revised Dominion, Tarrant and Amoril · Google Books preview, PT314",
+          "url": "https://books.google.com/books?id=A-WtEAAAQBAJ&pg=PT314&vq=Amoril"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "coldfire",
+      "check": 3,
+      "at": "Black Sun Rising, Almea’s prologue and the two attacks on Ciani",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "retain",
+      "evidence": "partial",
+      "resolution": "The Rakhland essay identifies Almea’s viewpoint and the withheld identity in the prologue. The synopsis distinguishes the Soul Eaters’ assault on Ciani from Tarrant feeding on her during the later disturbance at the inn. The two timeline entries preserve the different agents. In the opening scene the man addresses Almea and offers his need for time as an explanation. Her thoughts turn to the killing of their children. A later scene names Almea Tarrant. These passages support her viewpoint but leave the later attacks on Ciani unverified.",
+      "sources": [
+        {
+          "kind": "community",
+          "label": "The Rakhland, The Hell’s Darkest Prince, on the opening viewpoint",
+          "url": "https://therakhland.wordpress.com/essays/the-hells-darkest-prince/"
+        },
+        {
+          "kind": "reference",
+          "label": "Black Sun Rising plot synopsis, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Black_Sun_Rising"
+        },
+        {
+          "kind": "text",
+          "label": "C. S. Friedman, Black Sun Rising, Almea and the later image of her death · Google Books preview, PT12",
+          "url": "https://books.google.com/books?id=6lmJEAAAQBAJ&pg=PT12&vq=Almea"
+        },
+        {
+          "kind": "text",
+          "label": "C. S. Friedman, Black Sun Rising, Almea and the later image of her death · Google Books preview, PT13",
+          "url": "https://books.google.com/books?id=6lmJEAAAQBAJ&pg=PT13&vq=Almea"
+        },
+        {
+          "kind": "text",
+          "label": "C. S. Friedman, Black Sun Rising, Almea and the later image of her death · Google Books preview, PT464",
+          "url": "https://books.google.com/books?id=6lmJEAAAQBAJ&pg=PT464&vq=Almea"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "coldfire",
+      "check": 4,
+      "at": "When True Night Falls, the white trees and the crystal palace",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "indirect",
+      "resolution": "The account puts three sleepers in the Wasting while Tarrant is away and distinguishes his later intervention from Damien’s healing. The group route now distinguishes those phases. Hesseth saves Jenseny, who later binds the transferring Prince at the cost of her own life. The precise order within the desert episode remains dependent on the synopsis.",
+      "sources": [
+        {
+          "kind": "reference",
+          "label": "Coldfire Trilogy synopsis of When True Night Falls, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Coldfire_Trilogy"
+        },
+        {
+          "kind": "community",
+          "label": "Shelf Sufficient, When True Night Falls and the white trees",
+          "url": "https://shelfsufficient.wordpress.com/2021/05/11/book-review-when-true-night-falls-coldfire-trilogy-2/"
+        }
+      ],
+      "changes": [
+        "data/coldfire/coldfire-02.json"
+      ]
+    },
+    {
+      "id": "coldfire",
+      "check": 5,
+      "at": "Crown of Shadows, Mount Shaitan, the keep library and the last conversation",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "document",
+      "resolution": "Friedman’s archived answers exclude Andrys from the volcano and identify the last speaker as Gerald, who cannot claim his old identity. The timeline now distinguishes that authorial identification from the hints offered by the stranger’s third-person account. The library encounter rests on the synopsis. Neither source fixes the final conversation’s location or guarantees Gerald’s future goodness.",
+      "sources": [
+        {
+          "kind": "reference",
+          "label": "Crown of Shadows plot synopsis, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Crown_of_Shadows"
+        },
+        {
+          "kind": "author",
+          "label": "Merentha FAQ, Friedman’s archived answers on Andrys and Riven Forrest",
+          "url": "https://merentha.org/faq.asp"
+        }
+      ],
+      "changes": [
+        "data/coldfire-timeline/geography.json"
+      ]
+    },
+    {
+      "id": "covenant",
+      "check": 5,
+      "at": "The Wounded Land, Andelain and Revelstone",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Donaldson’s recap separates Covenant from the prisoners near Andelain. He enters alone, meets his Dead and receives Vain before reaching Revelstone. The pilgrimage and individual routes now place the rescue after that meeting and remove the shared return to the glade. Vain leads Covenant to a heavily secured iron door associated with the Clave. That confirms they are together in the stronghold sequence. The preview leaves the earlier gift and the rescue itself to Donaldson’s recap.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Stephen R. Donaldson, Fatal Revenant, What Has Gone Before, manuscript pages 1–8",
+          "url": "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf"
+        },
+        {
+          "kind": "text",
+          "label": "Stephen R. Donaldson, The Wounded Land, Vain at the iron door · Google Books preview, PT419",
+          "url": "https://books.google.com/books?id=nuy7ExUKPDsC&pg=PT419&vq=Vain"
+        }
+      ],
+      "changes": [
+        "data/covenant/second-01.json"
+      ]
+    },
+    {
+      "id": "covenant",
+      "check": 8,
+      "at": "The Runes of the Earth, the Waynhim and the return to Revelstone",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Donaldson’s later recap places Joan’s abduction at the hospital. Roger takes Jeremiah while Linden responds. The volume and the timeline now distinguish the two captures. The volume retains Linden’s own return caesure, and identifies the figure approaching Revelstone as Roger in disguise.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Donaldson, The Last Dark, What Has Gone Before and opening chapter in the Everand preview",
+          "url": "https://www.everand.com/book/766607216/The-Last-Dark"
+        },
+        {
+          "kind": "author",
+          "label": "Donaldson, Fatal Revenant, What Has Gone Before, printed p. 7, PDF p. 8",
+          "url": "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=8"
+        }
+      ],
+      "changes": [
+        "data/covenant-timeline/geography.json",
+        "data/covenant/last-01.json"
+      ]
+    },
+    {
+      "id": "covenant",
+      "check": 9,
+      "at": "Fatal Revenant, Berek’s camp and Melenkurion Skyweir",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "indirect",
+      "resolution": "The recap gives the Seven Words to the Theomach and the first drink of EarthBlood to Linden. The Mahdoubt returns her to Revelstone and dies securing the Harrow’s promise against force. The maps place that intervention in Fatal Revenant, removing the Mahdoubt from both later companies.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Donaldson, The Last Dark, What Has Gone Before and opening chapter in the Everand preview",
+          "url": "https://www.everand.com/book/766607216/The-Last-Dark"
+        }
+      ],
+      "changes": [
+        "data/covenant/last-02.json",
+        "data/covenant/last-03.json",
+        "data/covenant/last-04.json"
+      ]
+    },
+    {
+      "id": "covenant",
+      "check": 11,
+      "at": "Against All Things Ending, the Lost Deep and the later attacks",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Donaldson separates the rescue in the Lost Deep from the deaths of Liand, Galt, Anele and Esmer in the Lower Land. The opening of The Last Dark directly shows Linden with the restored Jeremiah among the bones. The revised routes distinguish the rescue, destruction of the croyel and recovery of the boy’s mind, and end Joan’s journey near the ruined Creche. The relative timing of the two branches remains uncertain.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Donaldson, The Last Dark, What Has Gone Before and opening chapter in the Everand preview",
+          "url": "https://www.everand.com/book/766607216/The-Last-Dark"
+        },
+        {
+          "kind": "text",
+          "label": "Donaldson, The Last Dark, chapter three, Covenant recalls Joan at the ruined Creche",
+          "url": "https://www.stephenrdonaldson.com/108387812TheLastDarkChapter3.pdf"
+        }
+      ],
+      "changes": [
+        "data/covenant/last-03.json",
+        "data/covenant/last-04.json",
+        "data/covenant/places.json"
+      ]
+    },
+    {
+      "id": "covenant",
+      "check": 12,
+      "at": "The Last Dark, the promontory, Sarangrave and the shrine",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Donaldson’s chapter three places Brinn with Covenant, Clyme and Branl at the ruined Creche and records his challenge to the Masters. Accounts of the later chapters put Clyme’s death at the Sarangrave and Longwrath’s at Jeremiah’s shrine. The routes now end there, bring Branl to the refuge and remove companions already dead. The shrine marker estimates its region, with no precise site claimed.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Donaldson, The Last Dark, Not Dead to Life and Use, opening and Brinn’s reproach",
+          "url": "https://www.stephenrdonaldson.com/108387812TheLastDarkChapter3.pdf"
+        },
+        {
+          "kind": "reference",
+          "label": "The Last Dark synopsis and epilogue, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Last_Dark"
+        },
+        {
+          "kind": "guide",
+          "label": "The Gap into Mirror Land fan wiki, Raver entry on Clyme",
+          "url": "https://gapintomirrorland.fandom.com/wiki/Raver"
+        }
+      ],
+      "changes": [
+        "data/covenant/last-04.json",
+        "data/covenant/places.json"
+      ]
+    },
+    {
+      "id": "covenant",
+      "check": 13,
+      "at": "The Last Dark, Gallows Howe to the Andelain epilogue",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "indirect",
+      "resolution": "The later chapters and epilogue remain dependent on the detailed synopsis. The final routes now take Linden to Wildwood at Gallows Howe in the past, back to the shrine after the confrontation and into the Lost Deep before she rejoins Covenant and Jeremiah. Jeremiah bars Foul’s escape, Covenant takes Foul in and all three restore the Arch. Stave proposes a renewed Council in Andelain, leaving its implementation open.",
+      "sources": [
+        {
+          "kind": "reference",
+          "label": "The Last Dark synopsis and epilogue, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Last_Dark"
+        }
+      ],
+      "changes": [
+        "data/covenant/last-04.json",
+        "data/covenant/places.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 2,
+      "at": "Royal Assassin, chapter 33, Wolf Days, and epilogue",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "partial",
+      "resolution": "The opening of Assassin’s Quest directly recalls the ordeal of leaving the wolf and returning to human habits. SuperSummary calls the beating fatal, whereas Elliott’s account of the exhumation reports residual life in the body. The board, timeline and routes now describe apparent death and refuge in Nighteyes, leaving the exact bodily state unclassified.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott on Royal Assassin, chapter 33 and epilogue",
+          "url": "https://elliottrwi.com/2019/12/27/a-robin-hobb-rereading-series-entry-58-royal-assassin-chapter-33-and-epilogue/"
+        },
+        {
+          "kind": "guide",
+          "label": "SuperSummary on Assassin’s Quest, rehabilitation and the dragons",
+          "url": "https://www.supersummary.com/assassins-quest/summary/"
+        },
+        {
+          "kind": "text",
+          "label": "Assassin’s Quest, chapter 1, Gravebirth, return to human habits",
+          "url": "https://www.everand.com/book/769878097/Assassin-s-Quest-The-Farseer-Trilogy-Book-3"
+        }
+      ],
+      "changes": [
+        "data/elderlings-board/geography.json",
+        "data/elderlings-timeline/geography.json",
+        "data/elderlings-timeline/vol-02-royal-assassin.json",
+        "data/elderlings/farseer-02.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 3,
+      "at": "Assassin’s Quest, chapter 40, Regal",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Elliott distinguishes the failed attempt at Tradeford from Fitz’s later contact with Regal through the dying Will. Kettricken and Starling reach Buckkeep separately while Fitz and the wolf wander. The map drops the second Tradeford visit and the timeline explains the Skill link. The exact path of the wanderings remains unspecified. A later account in Fool’s Quest places Starling on a dragon flight from the Elderling lands to Buckkeep’s battlements and describes the queen’s arrival. That retelling supplies evidence for the flight. Fitz’s contact with Regal through Will still depends on the chapter reread.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "SuperSummary on Assassin’s Quest, rehabilitation and the dragons",
+          "url": "https://www.supersummary.com/assassins-quest/summary/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of Assassin’s Quest, chapter 40",
+          "url": "https://elliottrwi.com/2020/05/18/a-robin-hobb-rereading-series-entry-99-assassins-quest-chapter-40/"
+        },
+        {
+          "kind": "text",
+          "label": "Robin Hobb, Fool’s Quest, p. 95, the flight to Buckkeep",
+          "url": "https://books.google.com/books?id=QimJDAAAQBAJ&pg=PA95&vq=Starling"
+        },
+        {
+          "kind": "text",
+          "label": "Robin Hobb, Fool’s Quest, p. 96, Starling and the queen’s return",
+          "url": "https://books.google.com/books?id=QimJDAAAQBAJ&pg=PA96&vq=Starling"
+        }
+      ],
+      "changes": [
+        "data/elderlings-timeline/vol-03-assassins-quest.json",
+        "data/elderlings/farseer-03.json",
+        "data/elderlings/passages.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 4,
+      "at": "Ship of Magic, Ephron’s death aboard Vivacia and the will",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "indirect",
+      "resolution": "The synopsis and the opening book discussion separate title from command. Ephron’s death quickens Vivacia, Keffria inherits, Kyle commands and Wintrow supplies the family presence on board. The ship, Keffria and Althea entries and quickening event now name the separate roles.",
+      "sources": [
+        {
+          "kind": "reference",
+          "label": "Ship of Magic, succession aboard Vivacia",
+          "url": "https://en.wikipedia.org/wiki/Ship_of_Magic"
+        },
+        {
+          "kind": "community",
+          "label": "r/bookclub on Ship of Magic, prologue to chapter 5",
+          "url": "https://www.reddit.com/r/bookclub/comments/1j4pnfh"
+        }
+      ],
+      "changes": [
+        "data/elderlings-timeline/geography.json",
+        "data/elderlings-timeline/vol-04-ship-of-magic.json",
+        "data/elderlings/liveship-01.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 5,
+      "at": "The Mad Ship, Others’ Island and the ruins under the Rain Wilds",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The opening of Ship of Destiny already shows She Who Remembers free at sea. The preceding volume’s synopsis places Wintrow’s liberation of the oracle on Kennit’s prophecy errand and separately credits Reyn and Selden with exposing Tintaglia’s case while looking for Malta. The two maps now put the release and the search in The Mad Ship. The sample covers the aftermath alone.",
+      "sources": [
+        {
+          "kind": "reference",
+          "label": "The Mad Ship, the parallel releases",
+          "url": "https://en.wikipedia.org/wiki/The_Mad_Ship"
+        },
+        {
+          "kind": "text",
+          "label": "Ship of Destiny, opening scene with She Who Remembers at sea",
+          "url": "https://www.everand.com/book/769885512/Ship-of-Destiny"
+        }
+      ],
+      "changes": [
+        "data/elderlings/liveship-02.json",
+        "data/elderlings/liveship-03.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 6,
+      "at": "Ship of Destiny, chapters 25 and 30, Refitting and Convergence",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Elliott places Paragon’s request during another beaching and the blue earring at completion of the new face. The two maps now distinguish refitting the ship before departure from carving during Ship of Destiny. The entry on Althea separates relief from her pain from the disputed question of consent. In Assassin’s Fate the carver explains to Fitz that Paragon’s damaged face was carved anew. This later exchange confirms the recarving. Its timing within Ship of Destiny and the finishing detail of the earring still depend on the chapter accounts.",
+      "sources": [
+        {
+          "kind": "reference",
+          "label": "The Mad Ship, the parallel releases",
+          "url": "https://en.wikipedia.org/wiki/The_Mad_Ship"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of Ship of Destiny, chapter 25",
+          "url": "https://elliottrwi.com/2021/06/18/a-robin-hobb-rereading-series-entry-204-ship-of-destiny-chapter-25/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of Ship of Destiny, chapter 30",
+          "url": "https://elliottrwi.com/2021/07/09/a-robin-hobb-rereading-series-entry-209-ship-of-destiny-chapter-30/"
+        },
+        {
+          "kind": "community",
+          "label": "r/robinhobb debate on Paragon, Althea and consent",
+          "url": "https://www.reddit.com/r/robinhobb/comments/1ku8bmp/paragon_and_althea/"
+        },
+        {
+          "kind": "text",
+          "label": "Robin Hobb, Assassin’s Fate, PT267, the account of recarving the figurehead",
+          "url": "https://books.google.com/books?id=_1BcDAAAQBAJ&pg=PT267&vq=carving"
+        }
+      ],
+      "changes": [
+        "data/elderlings/liveship-02.json",
+        "data/elderlings/liveship-03.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 7,
+      "at": "Fool’s Errand, cottage opening, the pillar and chapter 26, Sacrifice",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "indirect",
+      "resolution": "The synopsis puts Fitz and Dutiful through the pillar while the Fool stays with wounded Nighteyes. The chapter 26 reread places the last dream hunt after the confrontation with Laudwine. The individual routes, search party and timeline now preserve both distinctions.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "SuperSummary on Fool’s Errand, separation at the pillar",
+          "url": "https://www.supersummary.com/fools-errand-robin-hobb/summary/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of Fool’s Errand, chapter 26",
+          "url": "https://elliottrwi.com/2021/11/10/a-robin-hobb-rereading-series-entry-246-fools-errand-chapter-26/"
+        }
+      ],
+      "changes": [
+        "data/elderlings-timeline/geography.json",
+        "data/elderlings/tawny-01.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 8,
+      "at": "The Golden Fool, chapters 12 and 15, Jek’s visit and the confrontation",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "partial",
+      "resolution": "The opening preview establishes Tom Badgerlock and Lord Golden at Buckkeep. Elliott supplies the later order of Fitz’s introduction to Jek, the private reunion he overhears and his confrontation with the Fool about Amber. The two routes distinguish Fitz’s discovery from Jek’s recognition of an old friend.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of Golden Fool, chapter 12",
+          "url": "https://elliottrwi.com/2021/12/27/a-robin-hobb-rereading-series-entry-262-golden-fool-chapter-12/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of Golden Fool, chapter 15",
+          "url": "https://elliottrwi.com/2022/01/07/a-robin-hobb-rereading-series-entry-265-golden-fool-chapter-15/"
+        },
+        {
+          "kind": "text",
+          "label": "Golden Fool, opening at Buckkeep, Tom Badgerlock and Lord Golden",
+          "url": "https://www.everand.com/book/769286373/Golden-Fool-The-Tawny-Man-Trilogy-Book-2"
+        }
+      ],
+      "changes": [
+        "data/elderlings/tawny-02.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 9,
+      "at": "Fool’s Fate, chapters 31 to the end, repeated crossings",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "indirect",
+      "resolution": "Fitz takes Thick home from Aslevjal while the Fool stays with Prilkop. The lost month follows Fitz’s return for his friend and another hasty transit. The map drops the detour via Others’ Island and the Fool’s supposed participation in the first crossing, and ends the joint expedition at Aslevjal.",
+      "sources": [
+        {
+          "kind": "community",
+          "label": "r/bookclub on Fool’s Fate, chapters 31 through the epilogue",
+          "url": "https://www.reddit.com/r/bookclub/comments/1v4p97c/discussion_66_bonus_book_fools_fate_by_robin_hobb/"
+        },
+        {
+          "kind": "criticism",
+          "label": "Geoffrey B. Elliott on Fool’s Fate, June 2022, chapter 34 and the return to the Witness Stones",
+          "url": "https://elliottrwi.com/2022/06/"
+        }
+      ],
+      "changes": [
+        "data/elderlings/passages.json",
+        "data/elderlings/tawny-03.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 11,
+      "at": "Dragon Haven, chapters 5 and 19–20",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "indirect",
+      "resolution": "The chapter accounts distinguish Thymara’s fear that Rapskal and Heeby have died from the pair’s return in flight with news of Kelsingra. The survivors still travel several days to the opposite bank. The three routes now separate discovery, reunion and approach to the river.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of Dragon Haven, chapter 5",
+          "url": "https://elliottrwi.com/2022/11/07/a-robin-hobb-rereading-series-entry-337-dragon-haven-chapter-5/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s May 2023 archive on Dragon Haven, chapters 19–20",
+          "url": "https://elliottrwi.com/2023/05/"
+        }
+      ],
+      "changes": [
+        "data/elderlings/rainwild-02.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 12,
+      "at": "City of Dragons, chapters 11, 13 and the epilogue",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "indirect",
+      "resolution": "Elliott’s sequence puts Malta’s escape with her newborn in Cassarick and the naming of Ephron, called Phron, aboard Tarman. Icefyre’s reminder in the epilogue prompts Tintaglia to turn back. The maps and timeline move the birth into City of Dragons and reserve the upriver journey with the child and the dragon’s arrival for Blood of Dragons.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of City of Dragons, chapter 11",
+          "url": "https://elliottrwi.com/2023/08/14/a-robin-hobb-rereading-series-entry-361-city-of-dragons-chapter-11/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of City of Dragons, chapter 13",
+          "url": "https://elliottrwi.com/2023/08/28/a-robin-hobb-rereading-series-entry-363-city-of-dragons-chapter-13/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott on City of Dragons, chapter 15 and epilogue",
+          "url": "https://elliottrwi.com/2023/09/13/a-robin-hobb-rereading-series-entry-365-city-of-dragons-chapter-15-and-epilogue/"
+        }
+      ],
+      "changes": [
+        "data/elderlings-timeline/geography.json",
+        "data/elderlings/rainwild-03.json",
+        "data/elderlings/rainwild-04.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 13,
+      "at": "Blood of Dragons, chapters 17 and 22",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "indirect",
+      "resolution": "Rapskal accompanies Thymara as she uses remembered knowledge to release Silver. Tintaglia tends Phron and other dragons bring Silver to her. The map and timeline separate these actions, and Chassim’s note distinguishes the later shipboard report from a dated installation.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of Blood of Dragons, chapter 17",
+          "url": "https://elliottrwi.com/2024/01/22/a-robin-hobb-rereading-series-entry-383-blood-of-dragons-chapter-17/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott on Blood of Dragons, chapter 22",
+          "url": "https://elliottrwi.com/2024/02/26/a-robin-a-robin-hobb-rereading-series-entry-388-blood-of-dragons-chapter-22/"
+        }
+      ],
+      "changes": [
+        "data/elderlings-timeline/geography.json",
+        "data/elderlings-timeline/vol-13-blood-of-dragons.json",
+        "data/elderlings/rainwild-04.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 14,
+      "at": "Fool’s Assassin, the first Winterfest and chapters 31–32",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The opening excerpt gives Fitz’s age as forty-seven. The opening of Fool’s Quest directly confirms Fitz at Buckkeep and his recollection of sending Bee back with Lant and Shun. Elliott’s final chapters place Riddle with the wounded Fool and Fitz, and Bee at Withywoods during the raid. The map separates the parties and moves Motley’s introduction into the next book.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Fool’s Assassin, Waterstones sample, PDF page 17",
+          "url": "https://cdn.waterstones.com/special/pdf/9780007444175.pdf#page=17"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott on Fool’s Assassin, chapter 31",
+          "url": "https://elliottrwi.com/2024/10/28/a-robin-hobb-rereading-series-entry-421-fools-assassin-chapter-31/comment-page-1/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott on Fool’s Assassin, chapter 32 and epilogue",
+          "url": "https://elliottrwi.com/2024/11/04/a-robin-hobb-rereading-series-entry-422-fools-assassin-chapter-32-and-epilogue/"
+        },
+        {
+          "kind": "reference",
+          "label": "Fool’s Quest, Winterfest, the raid and the return through the pillar",
+          "url": "https://en.wikipedia.org/wiki/Fool%27s_Quest"
+        },
+        {
+          "kind": "text",
+          "label": "Fool’s Quest, opening at Buckkeep, Fitz recalls sending Bee home",
+          "url": "https://www.everand.com/book/769871041/Fool-s-Quest-Book-Two-of-the-Fitz-and-the-Fool-trilogy"
+        }
+      ],
+      "changes": [
+        "data/elderlings/fitzfool-01.json",
+        "data/elderlings/fitzfool-02.json",
+        "data/elderlings/passages.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 15,
+      "at": "Fool’s Quest, chapters 8, 26 and 38",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The court hears Elliania’s announcement, Starling’s song and Dutiful’s recognition of Fitz before news of the raid. Ellik’s role ends at the camp, and Bee helps Shun escape at the pillar. The maps and timeline now end Fool’s Quest with the spring emergence and move the onward journey through Chalced to Assassin’s Fate. The exact coordinates of camp and exit remain approximate. Starling sings of the Bastard and his wolf, then performs a revised version of the song the following night. The distinction between performances matters for dating Fitz’s recognition. The precise sequence of announcements and the separate escape at the pillar still rest on the chapter accounts.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott on Fool’s Quest, chapter 8",
+          "url": "https://elliottrwi.com/2024/12/30/a-robin-hobb-rereading-series-entry-430-fools-quest-chapter-8/comment-page-1/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of Fool’s Quest, chapter 26",
+          "url": "https://elliottrwi.com/2025/05/07/a-robin-hobb-rereading-series-entry-448-fools-quest-chapter-26/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of Fool’s Quest, chapter 38",
+          "url": "https://elliottrwi.com/2025/07/28/a-robin-hobb-rereading-series-entry-458-fools-quest-chapter-38/"
+        },
+        {
+          "kind": "reference",
+          "label": "Fool’s Quest, Winterfest, the raid and the return through the pillar",
+          "url": "https://en.wikipedia.org/wiki/Fool%27s_Quest"
+        },
+        {
+          "kind": "text",
+          "label": "Robin Hobb, Fool’s Quest, p. 146, Starling’s song",
+          "url": "https://books.google.com/books?id=QimJDAAAQBAJ&pg=PA146&vq=Starling"
+        },
+        {
+          "kind": "text",
+          "label": "Robin Hobb, Fool’s Quest, p. 186, the altered second performance",
+          "url": "https://books.google.com/books?id=QimJDAAAQBAJ&pg=PA186&vq=Starling"
+        }
+      ],
+      "changes": [
+        "data/elderlings-timeline/geography.json",
+        "data/elderlings-timeline/vol-15-fools-quest.json",
+        "data/elderlings/fitzfool-02.json",
+        "data/elderlings/fitzfool-03.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 16,
+      "at": "Fool’s Quest, chapters 36–37 at Kelsingra",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "After Tintaglia’s earlier care, a handshake draws Fitz into an unplanned change to Phron’s body at Kelsingra. The maps and timeline keep the public acknowledgment at Buckkeep. Fitz first thinks of healing, then describes what he did as an adjustment to Phron’s body. Phron reports relief and his family confirms that his breathing and eating improve. Malta asks for help for other children. The chapter account describes Lant giving elfbark and Amber intervening with her Silvered hand.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of Blood of Dragons, chapter 17",
+          "url": "https://elliottrwi.com/2024/01/22/a-robin-hobb-rereading-series-entry-383-blood-of-dragons-chapter-17/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott on Fool’s Quest, chapter 8",
+          "url": "https://elliottrwi.com/2024/12/30/a-robin-hobb-rereading-series-entry-430-fools-quest-chapter-8/comment-page-1/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s July 2025 archive, Fool’s Quest, chapters 36–37",
+          "url": "https://elliottrwi.com/2025/07/"
+        },
+        {
+          "label": "Robin Hobb, Fool’s Quest, p. 718, Phron’s response",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=QimJDAAAQBAJ&pg=PA718&vq=Phron"
+        },
+        {
+          "label": "Robin Hobb, Fool’s Quest, p. 721, Malta’s request",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=QimJDAAAQBAJ&pg=PA721&vq=Phron"
+        },
+        {
+          "label": "Robin Hobb, Fool’s Quest, p. 722, Fitz reconsiders his intervention",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=QimJDAAAQBAJ&pg=PA722&vq=Phron"
+        },
+        {
+          "label": "Robin Hobb, Fool’s Quest, p. 740, Phron’s breathing",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=QimJDAAAQBAJ&pg=PA740&vq=Phron"
+        }
+      ],
+      "changes": [
+        "data/elderlings-timeline/geography.json",
+        "data/elderlings-timeline/vol-15-fools-quest.json",
+        "data/elderlings/fitzfool-02.json",
+        "data/elderlings/fitzfool-03.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 17,
+      "at": "Assassin’s Fate, chapter 43, Bingtown",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Leftrin’s downstream voyage from Kelsingra passes Cassarick before Trehaug. The serpents in Dragon Keeper pass them in the reverse order going upriver. Fitz changes from Tarman to Paragon at Trehaug. After Clerres he sails separately to Furnich, where he enters the pillar to the quarry. Vivacia takes Bee to Bingtown and Trehaug. The preview supports Bee’s arrival there. The transfer to Tarman and the separate messengers to Divvytown still depend on Elliott’s chapter accounts. Their identities remain uncertain. The river markers and routes now follow this sequence. Furnich’s position is estimated.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Geoffrey B. Elliott on Assassin’s Fate, November 2025, chapter 18 at Divvytown",
+          "url": "https://elliottrwi.com/2025/11/"
+        },
+        {
+          "kind": "criticism",
+          "label": "Geoffrey B. Elliott on Assassin’s Fate, chapter 39",
+          "url": "https://elliottrwi.com/2026/04/01/a-robin-hobb-rereading-series-entry-498-assassins-fate-chapter-39/"
+        },
+        {
+          "kind": "criticism",
+          "label": "Geoffrey B. Elliott on Assassin’s Fate, chapter 42",
+          "url": "https://elliottrwi.com/2026/04/13/a-robin-hobb-rereading-series-entry-501-assassins-fate-chapter-42/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of Assassin’s Fate, chapter 43",
+          "url": "https://elliottrwi.com/2026/04/15/a-robin-hobb-rereading-series-entry-502-assassins-fate-chapter-43/"
+        },
+        {
+          "kind": "criticism",
+          "label": "Geoffrey B. Elliott on Assassin’s Fate, chapter 44",
+          "url": "https://elliottrwi.com/2026/04/20/a-robin-hobb-rereading-series-entry-503-assassins-fate-chapter-44/"
+        },
+        {
+          "kind": "criticism",
+          "label": "Geoffrey B. Elliott on Assassin’s Fate, chapter 45",
+          "url": "https://elliottrwi.com/2026/04/22/a-robin-hobb-rereading-series-entry-504-assassins-fate-chapter-45/"
+        },
+        {
+          "kind": "criticism",
+          "label": "Geoffrey B. Elliott on Assassin’s Fate, chapter 46",
+          "url": "https://elliottrwi.com/2026/04/27/a-robin-hobb-rereading-series-entry-505-assassins-fate-chapter-46/"
+        },
+        {
+          "kind": "reference",
+          "label": "Assassin’s Fate, synopsis of the separate escapes and reunion",
+          "url": "https://en.wikipedia.org/wiki/Assassin%27s_Fate"
+        },
+        {
+          "label": "Robin Hobb, Assassin’s Fate, PT249, Leftrin’s sailing plan",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=_1BcDAAAQBAJ&pg=PT249&vq=Trehaug"
+        },
+        {
+          "label": "Robin Hobb, Assassin’s Fate, PT253, Tarman approaches the docks",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=_1BcDAAAQBAJ&pg=PT253&vq=Trehaug"
+        },
+        {
+          "label": "Robin Hobb, Assassin’s Fate, PT276, Paragon at Trehaug",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=_1BcDAAAQBAJ&pg=PT276&vq=Trehaug"
+        },
+        {
+          "label": "Robin Hobb, Assassin’s Fate, PT313, Brashen and the passage toward Bingtown",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=_1BcDAAAQBAJ&pg=PT313&vq=Bingtown"
+        },
+        {
+          "label": "Robin Hobb, Assassin’s Fate, PT945, Bee recalls her passage with Vivacia",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=_1BcDAAAQBAJ&pg=PT945&vq=Trehaug"
+        },
+        {
+          "label": "Robin Hobb, Dragon Keeper, opening, Sisarqua recalls the shallows above Trehaug",
+          "kind": "text",
+          "url": "https://www.everand.com/book/163631793/Dragon-Keeper-with-Bonus-Material-Volume-One-of-the-Rain-Wilds-Chronicles"
+        },
+        {
+          "label": "Geoffrey B. Elliott, Assassin’s Fate, chapter 10, Bee’s Book, Tarman docks at Trehaug",
+          "kind": "criticism",
+          "url": "https://elliottrwi.com/2025/09/"
+        },
+        {
+          "label": "Geoffrey B. Elliott, Assassin’s Fate, chapter 12, The Liveship Paragon, transfer of passengers",
+          "kind": "criticism",
+          "url": "https://elliottrwi.com/2025/10/17/a-robin-hobb-rereading-series-entry-471-assassins-fate-chapter-12/"
+        }
+      ],
+      "changes": [
+        "data/elderlings-timeline/geography.json",
+        "data/elderlings-timeline/vol-16-assassins-fate.json",
+        "data/elderlings/fitzfool-03.json",
+        "data/elderlings/liveship-01.json",
+        "data/elderlings/liveship-02.json",
+        "data/elderlings/liveship-03.json",
+        "data/elderlings/passages.json",
+        "data/elderlings/places.json",
+        "data/elderlings/rainwild-01.json",
+        "data/elderlings/rainwild-03.json",
+        "data/elderlings/rainwild-04.json"
+      ]
+    },
+    {
+      "id": "elderlings",
+      "check": 18,
+      "at": "Assassin’s Fate, chapter 49, Lies and Truths",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Bee considers giving herself to the carving, retracts her lie and witnesses the Fool join Fitz and Nighteyes. The wolf wakes, but readers differ about the persistence of separate identities. The map and timeline end Bee’s account with the party setting out toward Jhaampe. The final chapter stops on the road, leaving arrival unshown. While carving, Fitz thinks of the wolf as a shared creation for Nighteyes and himself. Later Lant asks him to rest. These pages anchor the work before the final gathering in the stone, leaving Bee’s retraction and the Fool’s entry to the chapter account.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Geoffrey B. Elliott on Assassin’s Fate, chapter 47",
+          "url": "https://elliottrwi.com/2026/04/29/a-robin-hobb-rereading-series-entry-506-assassins-fate-chapter-47/"
+        },
+        {
+          "kind": "criticism",
+          "label": "Geoffrey B. Elliott on Assassin’s Fate, chapter 48",
+          "url": "https://elliottrwi.com/2026/05/04/a-robin-hobb-rereading-series-entry-507-assassins-fate-chapter-48/"
+        },
+        {
+          "kind": "guide",
+          "label": "Geoffrey B. Elliott’s reread of Assassin’s Fate, chapter 49",
+          "url": "https://elliottrwi.com/2026/05/06/a-robin-hobb-rereading-series-entry-508-assassins-fate-chapter-49/"
+        },
+        {
+          "kind": "community",
+          "label": "r/robinhobb on Verity’s dragon, the stone wolf and Bee’s loss",
+          "url": "https://www.reddit.com/r/robinhobb/comments/1p1dgb4/cutting_and_burning_a_lock_of_my_hair_in_mourning/"
+        },
+        {
+          "kind": "criticism",
+          "label": "Geoffrey B. Elliott on Assassin’s Fate, chapter 50",
+          "url": "https://elliottrwi.com/2026/05/08/a-robin-hobb-rereading-series-entry-509-assassins-fate-chapter-50/"
+        },
+        {
+          "kind": "text",
+          "label": "Robin Hobb, Assassin’s Fate, PT1009, Fitz and Nighteyes in the carving",
+          "url": "https://books.google.com/books?id=_1BcDAAAQBAJ&pg=PT1009&vq=carving"
+        },
+        {
+          "kind": "text",
+          "label": "Robin Hobb, Assassin’s Fate, PT1012, Lant and the unfinished wolf",
+          "url": "https://books.google.com/books?id=_1BcDAAAQBAJ&pg=PT1012&vq=carving"
+        }
+      ],
+      "changes": [
+        "data/elderlings-timeline/geography.json",
+        "data/elderlings-timeline/vol-16-assassins-fate.json",
+        "data/elderlings/fitzfool-03.json",
+        "data/elderlings/passages.json"
+      ]
+    },
+    {
+      "id": "elric",
+      "check": 1,
+      "at": "Elric of Melniboné, Books Two and Three",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The two accounts place Straasha’s rescue and Cymoril’s abduction before Elric seeks Arioch’s aid. The later crossing follows Yyrkoon alone after he leaves Cymoril asleep. The volume separates those events and ends with the regency. The pact’s precise terms and a numbered saga calendar remain unverified, so the routes use episode labels. The Dhoz-Kam scene places Cymoril with Yyrkoon. Later Elric hears an offer to restore her, and she speaks to him again before his departure. The passages do not supply the terms of his bargain or show the crossing itself.",
+      "sources": [
+        {
+          "kind": "community",
+          "label": "Terhali’s Particular Satisfaction, Elric of Melniboné reread by book",
+          "url": "https://ariochspad.blogspot.com/2020/07/elric-of-melnibone-1972.html"
+        },
+        {
+          "kind": "reference",
+          "label": "Elric of Melniboné novel synopsis, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Elric_of_Melnibon%C3%A9_%28novel%29"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, Elric of Melniboné, Cymoril at Dhoz-Kam and the offer of restoration · Google Books preview, PA110",
+          "url": "https://books.google.com/books?id=W8BZEAAAQBAJ&pg=PA110&vq=Cymoril"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, Elric of Melniboné, Cymoril at Dhoz-Kam and the offer of restoration · Google Books preview, PA121",
+          "url": "https://books.google.com/books?id=W8BZEAAAQBAJ&pg=PA121&vq=Cymoril"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, Elric of Melniboné, Cymoril at Dhoz-Kam and the offer of restoration · Google Books preview, PA161",
+          "url": "https://books.google.com/books?id=W8BZEAAAQBAJ&pg=PA161&vq=Cymoril"
+        }
+      ],
+      "changes": [
+        "data/elric/elric-01.json"
+      ]
+    },
+    {
+      "id": "elric",
+      "check": 2,
+      "at": "The Sailor on the Seas of Fate, the Crimson Gate and Sailing to the Past",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "partial",
+      "resolution": "The voyage account brings Smiorgan and Elric through the Crimson Gate together before Avan takes them aboard. The missing eyes and the survivor’s retrospective report belong to the final voyage. Moorcography documents the incorporation of The Jade Man’s Eyes into that section. The map retains the voyage order and drops an unverified numbered year. Smiorgan asks Saxif whether he can still open the Crimson Gate. Saxif produces a crystal and Elric is addressed as the gate comes into view. This supports the approach by sea, leaving the completed crossing and Avan’s rescue outside the passages.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "Loki Hellsson, The Sailor on the Seas of Fate chronology",
+          "url": "https://www.lokihellsson.com/stormbringer/timeline_3_sailor.html"
+        },
+        {
+          "kind": "reference",
+          "label": "Moorcography, The Sailor on the Seas of Fate and its component stories",
+          "url": "https://moorcography.org/the-sailor-on-the-seas-of-fate/"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, The Elric Saga Part 1, The Sailor on the Seas of Fate, the approach to the gate · Google Books preview, PA499",
+          "url": "https://books.google.com/books?id=W8BZEAAAQBAJ&pg=PA499&vq=Crimson%20Gate"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, The Elric Saga Part 1, The Sailor on the Seas of Fate, the approach to the gate · Google Books preview, PA502",
+          "url": "https://books.google.com/books?id=W8BZEAAAQBAJ&pg=PA502&vq=Crimson%20Gate"
+        }
+      ],
+      "changes": [
+        "data/elric/elric-02.json"
+      ]
+    },
+    {
+      "id": "elric",
+      "check": 3,
+      "at": "The Weird of the White Wolf, The Dreaming City and While the Gods Laugh",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "A 1963 account places the meeting with Moonglum on the road after Shaarilla approaches Elric in Filkhar. Later readings agree that Moonglum stays after the book crumbles. The two companion routes no longer take him through the sack of Imrryr, and Shaarilla’s route ends before the separate adventure at the Singing Citadel. Shaarilla guides Elric on horseback before the scene in which he introduces her to Moonglum, who supplies his place of origin. This confirms the sequence on the road. The preview does not establish how long each companion stays after the book is lost.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Al Andriuskevicius and editorial addendum, Niekas 6, pp. 23–30, the Science Fantasy stories",
+          "url": "https://fanac.org/fanzines/Niekas/Niekas06.pdf"
+        },
+        {
+          "kind": "criticism",
+          "label": "Steven H Silver on The Weird of the White Wolf",
+          "url": "https://stevenhsilver.com/weird.html"
+        },
+        {
+          "kind": "guide",
+          "label": "Loki Hellsson, The Weird of the White Wolf chronology",
+          "url": "https://www.lokihellsson.com/stormbringer/timeline_4_weird.html"
+        },
+        {
+          "kind": "criticism",
+          "label": "Terhali’s Particular Satisfaction, While the Gods Laugh, hounds and the quest",
+          "url": "https://ariochspad.blogspot.com/2019/12/elric-while-gods-laugh-1961.html"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, Elric of Melniboné, The Elric Saga Part 1, While the Gods Laugh · Google Books preview, PA625",
+          "url": "https://books.google.com/books?id=W8BZEAAAQBAJ&pg=PA625&vq=Shaarilla"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, Elric of Melniboné, The Elric Saga Part 1, While the Gods Laugh · Google Books preview, PA633",
+          "url": "https://books.google.com/books?id=W8BZEAAAQBAJ&pg=PA633&vq=Shaarilla"
+        }
+      ],
+      "changes": [
+        "data/elric/elric-03.json"
+      ]
+    },
+    {
+      "id": "elric",
+      "check": 4,
+      "at": "The Vanishing Tower, Three Heroes with a Single Aim",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Moorcography dates the first edition to 1971. The parallel Corum account and Elric chronology identify Jhary as the captive and distinguish his rescue from the earlier theft of the Ring of Kings. The map restores Jhary and drops the unsupported tower appearance of Gaynor. Neither the cited episode accounts nor the publication history supports a mission to recover Stormbringer. Corum calls for Jhary in the tower while Elric already has his own black sword. As Jhary steps into Voilodion’s vault, the tower lurches and the other three tumble in after him. Jhary identifies the Runestaff there. These scenes support the search for Corum’s friend and distinguish the object in the vault from Elric’s blade.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Black Gate on the Corum version of Jhary’s rescue",
+          "url": "https://www.blackgate.com/2020/11/03/in-defense-of-corum-elrics-brother-from-a-vadhagh-mother/"
+        },
+        {
+          "kind": "guide",
+          "label": "Loki Hellsson, The Vanishing Tower chronology",
+          "url": "https://www.lokihellsson.com/stormbringer/timeline_5_vanishing.html"
+        },
+        {
+          "kind": "criticism",
+          "label": "Black Gate on the sequence and editions of The Vanishing Tower",
+          "url": "https://www.blackgate.com/2026/05/09/an-obscure-70s-fantasy-the-vanishing-tower-by-michael-moorcock/"
+        },
+        {
+          "kind": "reference",
+          "label": "Moorcography, The Sleeping Sorceress publication record",
+          "url": "https://moorcography.org/the-sleeping-sorceress/"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, The Elric Saga Part 2, Jhary-a-Conel and the vault · Google Books preview, PA147",
+          "url": "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA147&vq=Jhary"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, The Elric Saga Part 2, Jhary-a-Conel and the vault · Google Books preview, PA148",
+          "url": "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA148&vq=Jhary"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, The Elric Saga Part 2, Jhary-a-Conel and the vault · Google Books preview, PA156",
+          "url": "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA156&vq=Jhary"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, The Elric Saga Part 2, Jhary-a-Conel and the vault · Google Books preview, PA157",
+          "url": "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA157&vq=Jhary"
+        }
+      ],
+      "changes": [
+        "data/elric/elric-04.json"
+      ]
+    },
+    {
+      "id": "elric",
+      "check": 5,
+      "at": "The Bane of the Black Sword, Kings in Darkness through To Rescue Tanelorn",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The 1963 account and later guides distinguish Troos, Org and domestic life at Karlaak before the campaign against the Flame Bringers. The volume now separates the two expeditions, marks Dyvim Tvar’s death near Bakshaan and places Slorm with the dragons in the later campaign. The Niekas addendum misidentifies Rackhir’s companion. Rackhir asks Lamsar for help reaching the Grey Lords, travels with him through Chaos and reaches the audience where Lamsar addresses the lords. Brut of Lashmar commands the defence of Tanelorn. The two roles belong on separate routes.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Al Andriuskevicius and editorial addendum, Niekas 6, pp. 23–30, the Science Fantasy stories",
+          "url": "https://fanac.org/fanzines/Niekas/Niekas06.pdf"
+        },
+        {
+          "kind": "criticism",
+          "label": "Steven H Silver on the four stories of The Bane of the Black Sword",
+          "url": "https://stevenhsilver.com/bane.html"
+        },
+        {
+          "kind": "guide",
+          "label": "Loki Hellsson, The Bane of the Black Sword through Karlaak",
+          "url": "https://lokihellsson.com/stormbringer/bane_timeline.html"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, The Elric Saga Part 2, To Rescue Tanelorn, the travellers and the city’s defence · Google Books preview, PA559",
+          "url": "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA559&vq=Lamsar"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, The Elric Saga Part 2, To Rescue Tanelorn, the travellers and the city’s defence · Google Books preview, PA564",
+          "url": "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA564&vq=Lamsar"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, The Elric Saga Part 2, To Rescue Tanelorn, the travellers and the city’s defence · Google Books preview, PA574",
+          "url": "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA574&vq=Brut"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, The Elric Saga Part 2, To Rescue Tanelorn, the travellers and the city’s defence · Google Books preview, PA575",
+          "url": "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA575&vq=Lamsar"
+        }
+      ],
+      "changes": [
+        "data/elric-cosmology/geography.json",
+        "data/elric-timeline/geography.json",
+        "data/elric-timeline/vol-05-the-bane-of-the-black-sword.json",
+        "data/elric/elric-05.json"
+      ]
+    },
+    {
+      "id": "elric",
+      "check": 6,
+      "at": "Stormbringer, Dead God’s Homecoming and Sad Giant’s Shield",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Niekas places the kinsmen on the same side at Xanyaw and records Yishana’s death before the exchange. The later accounts distinguish that release from finding Zarozinia in Lern’s camp after the sea battle and the journey to Mordaga. The volume removes the supposed duel and the later journeys of characters already dead. The vale and camp locations are schematic. Dyvim Slorm and his cousin ride on together after asking the way to Xanyaw. In the dark valley Elric calls out to make sure they are still together. This confirms the joint approach, while the terms of the exchange and the later recovery in camp still depend on the episode accounts.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Al Andriuskevicius and editorial addendum, Niekas 6, pp. 23–30, the Science Fantasy stories",
+          "url": "https://fanac.org/fanzines/Niekas/Niekas06.pdf"
+        },
+        {
+          "kind": "reference",
+          "label": "Stormbringer synopsis by episode, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Stormbringer_%28novel%29"
+        },
+        {
+          "kind": "guide",
+          "label": "Loki Hellsson on Stormbringer, Xanyaw, Mordaga and the three calls",
+          "url": "https://lokihellsson.com/stormbringer/stormbringer_timeline.html"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, The Elric Saga Part 2, the road into Xanyaw · Google Books preview, PA639",
+          "url": "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA639&vq=Xanyaw"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, The Elric Saga Part 2, the road into Xanyaw · Google Books preview, PA640",
+          "url": "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA640&vq=Xanyaw"
+        }
+      ],
+      "changes": [
+        "data/elric/elric-06.json",
+        "data/elric/places.json"
+      ]
+    },
+    {
+      "id": "elric",
+      "check": 7,
+      "at": "Stormbringer, Doomed Lord’s Passing",
+      "priorWithoutText": true,
+      "highlight": true,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The episode accounts send Elric back from Roland’s grave with Olifant before the dragons wake. The second call brings the White Lords and Moonglum dies between that summons and the final call. His personal timeline now stops at the second call, while the volume describes his death as enabling the third. The dwarf links Olifant to Roland’s burial mound. Late in the battle Elric lacks the strength for a third call while the two friends are still together. He eventually sounds the horn to herald the new Earth. The intervening death and the precise response to the second call remain outside these passages.",
+      "sources": [
+        {
+          "kind": "reference",
+          "label": "Stormbringer synopsis by episode, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Stormbringer_%28novel%29"
+        },
+        {
+          "kind": "guide",
+          "label": "Loki Hellsson on Stormbringer, Xanyaw, Mordaga and the three calls",
+          "url": "https://lokihellsson.com/stormbringer/stormbringer_timeline.html"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, Stormbringer, The Elric Saga Part 2, the grave and the last call · Google Books preview, PA788",
+          "url": "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA788&vq=Olifant"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, Stormbringer, The Elric Saga Part 2, the grave and the last call · Google Books preview, PA817",
+          "url": "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA817&vq=horn"
+        },
+        {
+          "kind": "text",
+          "label": "Michael Moorcock, Stormbringer, The Elric Saga Part 2, the grave and the last call · Google Books preview, PA820",
+          "url": "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA820&vq=horn"
+        }
+      ],
+      "changes": [
+        "data/elric-timeline/vol-06-stormbringer.json",
+        "data/elric/elric-06.json"
+      ]
+    },
+    {
+      "id": "empire-of-salt",
+      "check": 1,
+      "at": "Darien, Wyburn tavern and Justan’s camp",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The Russian preview follows the family’s losses and Elias’s decision to try his gift in public. The later coercion rests on the French review and a recap. The routes now distinguish Deeds’s interest from Justan’s blackmail and avoid assigning a bearing to Wyburn.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "C. F. Iggulden, Дариен, A. Tretyakova’s Russian translation, Eksmo 2019, chapter 1",
+          "url": "https://cdn.eksmo.ru/v2/ITD000000000934538/PDF/ITD000000000934538.pdf#page=10"
+        },
+        {
+          "kind": "criticism",
+          "label": "Le culte d’Apophis on Darien, the three pairs and the black desert",
+          "url": "https://lecultedapophis.com/2019/07/05/darien-c-f-iggulden/"
+        },
+        {
+          "kind": "guide",
+          "label": "SoBrief on Darien, the demonstration, tomb and palace",
+          "url": "https://sobrief.com/books/darien"
+        }
+      ],
+      "changes": [
+        "data/empire-of-salt-timeline/geography.json",
+        "data/empire-of-salt/book-1-darien.json",
+        "data/empire-of-salt/book-3-the-sword-saint.json",
+        "data/empire-of-salt/geography.json"
+      ]
+    },
+    {
+      "id": "empire-of-salt",
+      "check": 2,
+      "at": "Darien, the inn, the desert tomb and Reapers’ Eve",
+      "priorWithoutText": true,
+      "highlight": true,
+      "decision": "correct",
+      "evidence": "indirect",
+      "resolution": "The French review locates a tomb in black sand outside Darien and describes magic failing around Nancy. The recap adds her bargain, absorption and subsequent release of power. The continental map now includes the excursion, the city route drops the memory gift and the timeline distinguishes Lord Albus from the king.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Le culte d’Apophis on Darien, the three pairs and the black desert",
+          "url": "https://lecultedapophis.com/2019/07/05/darien-c-f-iggulden/"
+        },
+        {
+          "kind": "guide",
+          "label": "SoBrief on Darien, the demonstration, tomb and palace",
+          "url": "https://sobrief.com/books/darien"
+        }
+      ],
+      "changes": [
+        "data/empire-of-salt-darien/book-1-darien.json",
+        "data/empire-of-salt-timeline/geography.json",
+        "data/empire-of-salt/book-1-darien.json",
+        "data/empire-of-salt/geography.json",
+        "data/empire-of-salt/passages.json",
+        "data/empire-of-salt/places.json"
+      ]
+    },
+    {
+      "id": "empire-of-salt",
+      "check": 3,
+      "at": "Darien, Tellius’s workshop and the public demonstration",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "indirect",
+      "resolution": "The accounts distinguish Arthur’s first imitations, public recognition and later rule. No checked passage substantiates his detour to Wyburn. Both routes stay in Darien and the timeline places the public display before the offer of the crown. Arthur already reigns when Louis arrives, and the recap places him on Darien’s walls during the siege. Both maps now show the king rallying the defenders. The Northern Gate represents the walls because the account identifies no particular gate or courier route.",
+      "sources": [
+        {
+          "kind": "criticism",
+          "label": "Le culte d’Apophis on Darien, the three pairs and the black desert",
+          "url": "https://lecultedapophis.com/2019/07/05/darien-c-f-iggulden/"
+        },
+        {
+          "kind": "guide",
+          "label": "SoBrief on Darien, the demonstration, tomb and palace",
+          "url": "https://sobrief.com/books/darien"
+        },
+        {
+          "kind": "community",
+          "label": "Pages and Tea on the vacancy, the alliance and the returning defenders",
+          "url": "https://pagesandteablog.wordpress.com/2019/09/23/book-review-the-sword-saint-empire-of-salt-3-by-c-f-iggulden/"
+        },
+        {
+          "kind": "guide",
+          "label": "SoBrief on The Sword Saint, Arthur (King of Darien)",
+          "url": "https://sobrief.com/books/the-sword-saint"
+        }
+      ],
+      "changes": [
+        "data/empire-of-salt-darien/book-1-darien.json",
+        "data/empire-of-salt-darien/book-3-the-sword-saint.json",
+        "data/empire-of-salt-timeline/geography.json",
+        "data/empire-of-salt/book-1-darien.json",
+        "data/empire-of-salt/book-3-the-sword-saint.json"
+      ]
+    },
+    {
+      "id": "empire-of-salt",
+      "check": 4,
+      "at": "Shiang, departure and the two arrivals in Darien",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "indirect",
+      "resolution": "The westward royal mission and the party led by the returned Gabriel have different purposes. Marias’s hope of recovering Taeshin is a reader’s interpretation. Both maps now distinguish her motive from allegiance, and the continental route labels intermediate checkpoints as estimates.",
+      "sources": [
+        {
+          "kind": "publisher",
+          "label": "Penguin on Shiang and the masters’ westward summons",
+          "url": "https://www.penguin.co.uk/books/304198/shiang-by-iggulden-cf/9781405935654"
+        },
+        {
+          "kind": "community",
+          "label": "Pages and Tea on the two groups in Shiang",
+          "url": "https://pagesandteablog.wordpress.com/2019/09/13/book-review-shiang-empire-of-salt-2-by-c-f-iggulden/"
+        },
+        {
+          "kind": "community",
+          "label": "StoryGraph reader lindzy on Marias and Taeshin",
+          "url": "https://app.thestorygraph.com/reviews/8c9b81d5-2ef4-43ed-b0f5-92adb6aff48f"
+        }
+      ],
+      "changes": [
+        "data/empire-of-salt-darien/book-2-shiang.json",
+        "data/empire-of-salt/book-2-shiang.json"
+      ]
+    },
+    {
+      "id": "empire-of-salt",
+      "check": 5,
+      "at": "The Sword Saint, the council and Hondo’s duel",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "indirect",
+      "resolution": "Louis arranges the contest with his champion. The route notes in both views now agree with the timeline about Hondo’s opponent. The recap placing the gathering at a house on Vine Street conflicts with the survey’s field, so the marker remains a proposed location. Louis arranges Hondo’s contest with his champion during the diplomatic visit. Both maps separate Louis’s visit from Jean’s later siege, and the city places Tellius at the gathering. The field remains a proposed site because a chapter guide puts the gathering on Vine Street.",
+      "sources": [
+        {
+          "kind": "community",
+          "label": "Pages and Tea on the vacancy, the alliance and the returning defenders",
+          "url": "https://pagesandteablog.wordpress.com/2019/09/23/book-review-the-sword-saint-empire-of-salt-3-by-c-f-iggulden/"
+        },
+        {
+          "kind": "guide",
+          "label": "SoBrief on the Féal champion, the siege and the truce",
+          "url": "https://sobrief.com/books/the-sword-saint"
+        },
+        {
+          "kind": "guide",
+          "label": "Bookey on The Sword Saint, indexed account of the gathering on Vine Street",
+          "url": "https://www.bookey.app/book/the-sword-saint"
+        }
+      ],
+      "changes": [
+        "data/empire-of-salt-darien/book-3-the-sword-saint.json",
+        "data/empire-of-salt/book-3-the-sword-saint.json"
+      ]
+    },
+    {
+      "id": "empire-of-salt",
+      "check": 6,
+      "at": "The Sword Saint, the camp and the River Gate",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "indirect",
+      "resolution": "The recap reports a failed raid and a later intervention against Jean by Nancy and Deeds. The raid routes now make that distinction and qualify the inferred return through the Northern Gate. No direct chapter establishes a common time of return relative to the breach. The recap separates the failed raid from Nancy and Deeds’s later intervention at the breach. Both maps now follow the pair through that intervention, and Nancy’s city route reaches the River Gate. The streets they took and the timing of their return relative to the breach remain uncertain.",
+      "sources": [
+        {
+          "kind": "community",
+          "label": "Pages and Tea on the vacancy, the alliance and the returning defenders",
+          "url": "https://pagesandteablog.wordpress.com/2019/09/23/book-review-the-sword-saint-empire-of-salt-3-by-c-f-iggulden/"
+        },
+        {
+          "kind": "guide",
+          "label": "SoBrief on the Féal champion, the siege and the truce",
+          "url": "https://sobrief.com/books/the-sword-saint"
+        }
+      ],
+      "changes": [
+        "data/empire-of-salt-darien/book-3-the-sword-saint.json",
+        "data/empire-of-salt/book-3-the-sword-saint.json"
+      ]
+    },
+    {
+      "id": "empire-of-salt",
+      "check": 7,
+      "at": "Darien, chapter 1, Wyburn, Russian edition pp. 10 and 13–15",
+      "priorWithoutText": false,
+      "highlight": true,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "In the Russian preview, chapter 1, Elias walks a mile to the temple outside Wyburn, returns to the house near the square and finds Jack dead. The trip to the tavern comes a week later. The route now shows a separate return from the temple and treats the drawing as schematic.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "C. F. Iggulden, Дариен, A. Tretyakova’s Russian translation, Eksmo 2019, chapter 1",
+          "url": "https://cdn.eksmo.ru/v2/ITD000000000934538/PDF/ITD000000000934538.pdf#page=10"
+        }
+      ],
+      "changes": [
+        "data/empire-of-salt-timeline/geography.json",
+        "data/empire-of-salt/book-1-darien.json",
+        "data/empire-of-salt/geography.json",
+        "data/empire-of-salt/passages.json",
+        "data/empire-of-salt/places.json"
+      ]
+    },
+    {
+      "id": "first-law",
+      "check": 2,
+      "at": "Before They Are Hanged, Questions and the journey to Shabulyan",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The Shabulyan episode ends with Ferro receiving an ordinary stone. The guide places recovery of the Seed in the next volume, so the two western routes leave Bayaz’s knowledge of its whereabouts open. Neither his mistaken expectations nor the later find settles the contested death of Juvens. Bayaz examines the object in his hand and, to Jezal’s astonishment, dismisses it as an ordinary stone. His reaction confirms the failed identification. The passage leaves open what he knew of the actual Seed’s location.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "SuperSummary on Dagoska, the bank and Shabulyan",
+          "url": "https://www.supersummary.com/before-they-are-hanged/summary/"
+        },
+        {
+          "kind": "guide",
+          "label": "SuperSummary on the siege of Adua and the meeting with Glokta",
+          "url": "https://www.supersummary.com/last-argument-of-kings/summary/"
+        },
+        {
+          "label": "Joe Abercrombie, Before They Are Hanged, PT548, the First of the Magi examines the stone",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=21ezBgAAQBAJ&pg=PT548&vq=stone"
+        }
+      ],
+      "changes": [
+        "data/first-law/book-02.json"
+      ]
+    },
+    {
+      "id": "first-law",
+      "check": 3,
+      "at": "Last Argument of Kings, The New Man and the second visit to the House",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The chapter accounts place the party in Adua’s harbor without establishing a return through Aulcus and Calcis. The six return routes now pick up in Adua. Ferro recovers the Seed in the House of the Maker, then Bayaz uses it in the Square of Marshals. The guide places Glokta’s banking disclosure after that catastrophe. Bayaz orders Ferro to take the Seed to the palace. Later Ferro feels it against her palm as the square is devastated. These passages confirm her custody and the subsequent disaster, leaving the route back to Adua and the timing of Glokta’s discovery to the chapter accounts.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "SuperSummary on the siege of Adua and the meeting with Glokta",
+          "url": "https://www.supersummary.com/last-argument-of-kings/summary/"
+        },
+        {
+          "kind": "community",
+          "label": "First Law Wiki on The New Man, the harbor arrival",
+          "url": "https://firstlaw.fandom.com/wiki/The_New_Man"
+        },
+        {
+          "kind": "criticism",
+          "label": "Justin Landon’s Last Argument of Kings reread, The New Man",
+          "url": "https://reactormag.com/rereading-joe-abercrombies-first-law-trilogy-last-argument-of-kings-this-noble-business-and-the-new-man/"
+        },
+        {
+          "kind": "text",
+          "label": "Joe Abercrombie, Last Argument of Kings, PT435, Bayaz’s direction to Ferro",
+          "url": "https://books.google.com/books?id=AFizBgAAQBAJ&pg=PT435&vq=Seed"
+        },
+        {
+          "kind": "text",
+          "label": "Joe Abercrombie, Last Argument of Kings, PT539, the Seed in the square",
+          "url": "https://books.google.com/books?id=AFizBgAAQBAJ&pg=PT539&vq=Seed"
+        }
+      ],
+      "changes": [
+        "data/first-law/book-03.json"
+      ]
+    },
+    {
+      "id": "first-law",
+      "check": 4,
+      "at": "Best Served Cold, Fontezarmo, Cardotti’s and Visserine",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The opening excerpt places the siblings at Fontezarmo. The later locations depend on chapter accounts. Both maps now separate the fire at Sipani from Shivers’s injury and Ganmark’s death at Visserine, place Day’s death near Puranti, and return the final confrontation with Orso to Fontezarmo.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Best Served Cold, the ascent to Fontezarmo",
+          "url": "https://joeabercrombie.com/books/best-served-cold/"
+        },
+        {
+          "kind": "guide",
+          "label": "SuperSummary on Best Served Cold, Sipani through the coronation",
+          "url": "https://www.supersummary.com/best-served-cold/summary/"
+        },
+        {
+          "kind": "community",
+          "label": "First Law Wiki on Styria, Ospria and the fall of Fontezarmo",
+          "url": "https://firstlaw.fandom.com/wiki/Styria"
+        },
+        {
+          "kind": "guide",
+          "label": "First Law Wiki on Shivers in Styria and the Near Country",
+          "url": "https://firstlaw.fandom.com/wiki/Caul_Shivers"
+        }
+      ],
+      "changes": [
+        "data/first-law-theaters/book-01.json",
+        "data/first-law/book-04.json"
+      ]
+    },
+    {
+      "id": "first-law",
+      "check": 5,
+      "at": "Best Served Cold, Talins Again",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The coronation account records Rogont’s death. The later chapter summary finds Monza at Fontezarmo two months later as Grand Duchess of Talins. Both versions of the Styrian campaign now distinguish her immediate office from any eventual claim to all Styria, leaving Jappo’s biological parentage open. A pointed welcome in the military camp already uses the title Duchess of Talins. This early use of the title cannot date formal accession or identify the extent of Monza’s later rule. The account of her position after Rogont’s death remains secondary.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "SuperSummary on Best Served Cold, Sipani through the coronation",
+          "url": "https://www.supersummary.com/best-served-cold/summary/"
+        },
+        {
+          "kind": "community",
+          "label": "First Law Wiki on Talins Again, Monza’s office two months later",
+          "url": "https://firstlaw.fandom.com/wiki/Talins_Again_Chapters_4"
+        },
+        {
+          "kind": "guide",
+          "label": "First Law Wiki, Talins Again chapter two, coronation in Talins",
+          "url": "https://firstlaw.fandom.com/wiki/Talins_Again_Chapters_2"
+        },
+        {
+          "label": "Joe Abercrombie, Best Served Cold, PT562, the greeting in camp",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=pkPpY36bGQMC&pg=PT562&vq=Duchess"
+        }
+      ],
+      "changes": [
+        "data/first-law-theaters/book-01.json",
+        "data/first-law/book-04.json"
+      ]
+    },
+    {
+      "id": "first-law",
+      "check": 7,
+      "at": "Red Country, Some Kind of Coward and the homecoming",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The Red Country accounts place the encounter after the family returns home. The main and regional maps bring Lamb and Shivers back from Crease to the Squaredeal area and leave Lamb’s subsequent destination unplotted. His departure supplies no evidence of a particular route into Ghost Country. The closing encounter takes place at a store with Shy and Ro present. Shivers mounts to leave while Lamb stands watching. These pages distinguish the two men’s departures but leave the store’s exact location and Lamb’s onward route unspecified.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "SuperSummary on Ashranc and the return to Squaredeal",
+          "url": "https://www.supersummary.com/red-country/summary/"
+        },
+        {
+          "kind": "community",
+          "label": "First Law Wiki on Logen, Bethod and the encounter with Shivers",
+          "url": "https://firstlaw.fandom.com/wiki/Logen_Ninefingers"
+        },
+        {
+          "kind": "guide",
+          "label": "First Law Wiki on Shivers tracking Lamb to his home",
+          "url": "https://firstlaw.fandom.com/wiki/Caul_Shivers"
+        },
+        {
+          "label": "Joe Abercrombie, Red Country, PT508, outside the store",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=EnWN52ZK4LAC&pg=PT508&vq=Shivers"
+        },
+        {
+          "label": "Joe Abercrombie, Red Country, PT509, Shivers mounts",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=EnWN52ZK4LAC&pg=PT509&vq=Shivers"
+        }
+      ],
+      "changes": [
+        "data/first-law-theaters/book-03.json",
+        "data/first-law/book-06.json"
+      ]
+    },
+    {
+      "id": "first-law",
+      "check": 8,
+      "at": "Sharp Ends, Hell and Wrong Place, Wrong Time",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "retain",
+      "evidence": "partial",
+      "resolution": "Abercrombie identifies the acolyte’s viewpoint at Dagoska. The guide supplies Kahdia’s choice and distinguishes the clerk from the witness to the fire. The Orbit contents give Westport, where the story opens. An internal heading in Wrong Place, Wrong Time locates Onna at Cardotti’s in Sipani in spring 580. Kahdia’s choice in Hell remains indirectly attested.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "SuperSummary on Best Served Cold, Sipani through the coronation",
+          "url": "https://www.supersummary.com/best-served-cold/summary/"
+        },
+        {
+          "kind": "author",
+          "label": "Abercrombie’s announcement and individual accounts of the thirteen stories",
+          "url": "https://joeabercrombie.com/sharp-ends/"
+        },
+        {
+          "kind": "guide",
+          "label": "SuperSummary on Sharp Ends, Temple and the Styrian witnesses",
+          "url": "https://www.supersummary.com/sharp-ends/summary/"
+        },
+        {
+          "kind": "reference",
+          "label": "FantLab contents of the Orbit edition, locations and headings",
+          "url": "https://fantlab.ru/edition254861"
+        },
+        {
+          "kind": "text",
+          "label": "Joe Abercrombie, Sharp Ends, PT119, Onna in Sipani, spring 580",
+          "url": "https://books.google.com/books?id=qyVRCgAAQBAJ&pg=PT119&vq=Cardotti"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "first-law",
+      "check": 11,
+      "at": "A Little Hatred, Orso’s diversion and Leo’s duel",
+      "priorWithoutText": true,
+      "highlight": true,
+      "decision": "correct",
+      "evidence": "indirect",
+      "resolution": "Abercrombie says Orso abandons his northern expedition, negotiates the surrender in Valbeck and loses control of the amnesty to Pike. Orso and his attendants now remain in Midderland. The author places the duel after an indecisive battle and Scale’s murder at a later feast. The map drops the exact Ostenhorm duel claim because the account does not locate the Circle.",
+      "sources": [
+        {
+          "kind": "author",
+          "label": "Abercrombie’s recap of A Little Hatred, the northern campaign and Valbeck",
+          "url": "https://joeabercrombie.com/previously-in-the-age-of-madness/"
+        },
+        {
+          "kind": "community",
+          "label": "First Law Wiki on the Battle of Red Hill and the subsequent duel",
+          "url": "https://firstlaw.fandom.com/wiki/Battle_of_Red_Hill"
+        }
+      ],
+      "changes": [
+        "data/first-law/book-08.json"
+      ]
+    },
+    {
+      "id": "first-law",
+      "check": 12,
+      "at": "The Trouble with Peace, Sipani, Carleon and Stoffenbeck",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Leo’s retrospective names King Jappo. The author’s recap sends Leo to negotiate at Sipani, Broad to Valbeck and Stour to Stoffenbeck while Rikke takes Carleon. Both maps correct the royal title and Leo’s delegation, and the volume follows Stour’s return as a prisoner to Uffrith. That last landing comes from the chapter account. The cast identifies Monza as Grand Duchess of Talins. The talks establish Jappo’s presence. Removed the unsupported journey for his mother from both views.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "The Wisdom of Crowds, Leo’s regrets in Like a King",
+          "url": "https://joeabercrombie.com/books/the-wisdom-of-crowds/"
+        },
+        {
+          "kind": "author",
+          "label": "Abercrombie’s recap of The Trouble with Peace, Sipani, Carleon, Stoffenbeck and Valbeck",
+          "url": "https://joeabercrombie.com/previously-in-the-age-of-madness-2/"
+        },
+        {
+          "kind": "guide",
+          "label": "First Law Wiki on Leo’s companions on the Sipani mission",
+          "url": "https://firstlaw.fandom.com/wiki/Leo_dan_Brock"
+        },
+        {
+          "kind": "guide",
+          "label": "First Law Wiki on Clover and Stour, the return voyage and Uffrith wharf",
+          "url": "https://firstlaw.fandom.com/wiki/Jonas_Clover"
+        },
+        {
+          "kind": "guide",
+          "label": "First Law Wiki on The Politician, Leo’s account of Jurand and Glaward in Sipani",
+          "url": "https://firstlaw.fandom.com/wiki/The_Politician"
+        },
+        {
+          "kind": "reference",
+          "label": "The Trouble with Peace, cast list, In Westport and Sipani",
+          "url": "https://firstlaw.fandom.com/wiki/The_Trouble_With_Peace"
+        }
+      ],
+      "changes": [
+        "data/first-law-theaters/book-05.json",
+        "data/first-law/book-09.json"
+      ]
+    },
+    {
+      "id": "first-law",
+      "check": 13,
+      "at": "The Wisdom of Crowds, Carleon before the Adua embassy",
+      "priorWithoutText": true,
+      "highlight": true,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The accounts place Calder’s defeat before the visit to Adua. Rikke kills the captive Stour and Shivers later executes Calder. A competing recap sends Orso to Uffrith, but Hildi’s account says he seeks Rikke to escape the city and the fuller guide brings Rikke to Adua. Both embassy routes and the escape now follow that sequence without an inland detour. The battle account places fighters from Uffrith among the forces dividing Calder’s army. Later Rikke recalls Adua’s salons as she thinks about Uffrith. Her visit to Adua has textual support, while Orso’s precise movements still depend on the competing accounts.",
+      "sources": [
+        {
+          "kind": "guide",
+          "label": "SuperSummary on The Wisdom of Crowds, the northern victory and the Great Change",
+          "url": "https://www.supersummary.com/the-wisdom-of-crowds-joe-abercrombie/summary/"
+        },
+        {
+          "kind": "community",
+          "label": "First Law Wiki on Rikke, Calder and the visit to Adua",
+          "url": "https://firstlaw.fandom.com/wiki/Rikke"
+        },
+        {
+          "kind": "guide",
+          "label": "First Law Wiki on Hildi, freeing Orso and his bid to leave the city",
+          "url": "https://firstlaw.fandom.com/wiki/Hildi"
+        },
+        {
+          "kind": "guide",
+          "label": "Fantasy Recaps on The Wisdom of Crowds, competing account of Orso’s flight",
+          "url": "https://fantasy-recaps.netlify.app/blog/the-wisdom-of-the-crowds/"
+        },
+        {
+          "label": "Joe Abercrombie, The Wisdom of Crowds, PT362, Calder’s broken line",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=0u4REAAAQBAJ&pg=PT362&vq=Uffrith"
+        },
+        {
+          "label": "Joe Abercrombie, The Wisdom of Crowds, PT570, memories of Uffrith and Adua",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=0u4REAAAQBAJ&pg=PT570&vq=Uffrith"
+        }
+      ],
+      "changes": [
+        "data/first-law/book-10.json"
+      ]
+    },
+    {
+      "id": "first-law",
+      "check": 14,
+      "at": "The Wisdom of Crowds, the Agriont and Glokta’s explanation to Savine",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "The German opening shows Vick with Pike and Risinau as the revolution advances. Abercrombie’s recap dates Vick’s discovery to Valbeck before the march on Adua. The later guide separates Orso’s surrender to Pike from Glokta’s revelation to Savine after the coup. The routes remove an unsupported death for Pike and leave foreign liabilities unresolved.",
+      "sources": [
+        {
+          "kind": "author",
+          "label": "Abercrombie’s recap of The Trouble with Peace, Sipani, Carleon, Stoffenbeck and Valbeck",
+          "url": "https://joeabercrombie.com/previously-in-the-age-of-madness-2/"
+        },
+        {
+          "kind": "text",
+          "label": "Silberklingen, German publisher sample, pp. 26–34, Victarine, Pike and Risinau",
+          "url": "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-453-31535-8.pdf"
+        },
+        {
+          "kind": "guide",
+          "label": "SuperSummary on The Wisdom of Crowds, the northern victory and the Great Change",
+          "url": "https://www.supersummary.com/the-wisdom-of-crowds-joe-abercrombie/summary/"
+        }
+      ],
+      "changes": [
+        "data/first-law/book-09.json",
+        "data/first-law/book-10.json"
+      ]
+    },
+    {
+      "id": "second-apocalypse",
+      "check": 2,
+      "at": "The Warrior-Prophet, Caraskand and the Tertae Plains",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Bakker distinguishes the second siege from the victories preceding it. Reid’s chapter chronology carries Caraskand into late winter 4112, while the character account places Serwë’s death after the city falls. The volume now dates the campaign across both years and separates capture, encirclement, Circumfixion and reversal. Organised resistance at Caraskand breaks before the Circumfixion. The chapter heading places the Nascenti’s release of the Warrior-Prophet from his dead wife in Caraskand in 4112. The Inrithi then emerge through the Ivory Gate and Kascamandri lets them form up outside.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "R. Scott Bakker, What Has Come Before, published by Grimdark Magazine",
+          "url": "https://www.grimdarkmagazine.com/excerpt-the-unholy-consult-by-r-scott-bakker-what-has-come-before/"
+        },
+        {
+          "kind": "guide",
+          "label": "J. M. D. Reid, The Warrior Prophet chapter 25 reread",
+          "url": "https://www.jmd-reid.com/reread/reread-of-the-warrior-prophet-chapter-twenty-five/"
+        },
+        {
+          "kind": "guide",
+          "label": "Second Apocalypse Wiki, Serwë, Sarcellus and the Circumfix",
+          "url": "https://secondapocalypse.fandom.com/wiki/Serw%C3%AB"
+        },
+        {
+          "label": "The Warrior Prophet, Google Books PT429, the collapse of resistance",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=hzuEDwAAQBAJ&pg=PT429&vq=Caraskand"
+        },
+        {
+          "label": "The Warrior Prophet, Google Books PT534, the dated Caraskand heading",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=hzuEDwAAQBAJ&pg=PT534&vq=4112"
+        },
+        {
+          "label": "The Warrior Prophet, Google Books PT536, the Ivory Gate",
+          "kind": "text",
+          "url": "https://books.google.com/books?id=hzuEDwAAQBAJ&pg=PT536&vq=Caraskand"
+        }
+      ],
+      "changes": [
+        "data/second-apocalypse/prince-02.json"
+      ]
+    },
+    {
+      "id": "second-apocalypse",
+      "check": 6,
+      "at": "The Great Ordeal, Ishuäl and the plume above Dagliash",
+      "priorWithoutText": false,
+      "highlight": true,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Bakker’s recap explicitly identifies two people in the ruins, Kellhus’s son and grandson. The expedition and Koringhus’s route now record the younger survivor and date the elder’s death after departure. Achamian and Mimara glimpse the plume over the horizon in the account that also reports the transfer of command to Proyas. The narrative places the falling debris at Dagliash and later shows Saccarees greeting Proyas on the summit of Mantigol as the plume disperses. That meeting does not pinpoint the handover of command or the position of Achamian and Mimara. The identification of the survivors at Ishuäl still rests on Bakker’s recap.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "R. Scott Bakker, What Has Come Before, published by Grimdark Magazine",
+          "url": "https://www.grimdarkmagazine.com/excerpt-the-unholy-consult-by-r-scott-bakker-what-has-come-before/"
+        },
+        {
+          "kind": "text",
+          "label": "R. Scott Bakker, The Great Ordeal, PT334, the plume over Dagliash",
+          "url": "https://books.google.com/books?id=KxOEDwAAQBAJ&pg=PT334&vq=plume"
+        },
+        {
+          "kind": "text",
+          "label": "R. Scott Bakker, The Great Ordeal, PT372, Proyas on Mantigol",
+          "url": "https://books.google.com/books?id=KxOEDwAAQBAJ&pg=PT372&vq=plume"
+        }
+      ],
+      "changes": [
+        "data/second-apocalypse/aspect-03.json"
+      ]
+    },
+    {
+      "id": "second-apocalypse",
+      "check": 8,
+      "at": "The Unholy Consult, chapter 1 and Golgotterath",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "partial",
+      "resolution": "Chapter one dates Momemn to autumn 4132 and explicitly recalls Theliopa’s death. The Golgotterath chapter index differs on the part of autumn but agrees on the year, now consistent across the final volumes and both overview maps. The recap also kills Fanayal and Psatma at Momemn, so the maps end their routes there and drop the unsupported retreat with Meppa. The later account of Kelmomas’s installation does not resolve his intentions. The city route puts the death and Kelmomas’s celebration before the earthquake.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "R. Scott Bakker, What Has Come Before, published by Grimdark Magazine",
+          "url": "https://www.grimdarkmagazine.com/excerpt-the-unholy-consult-by-r-scott-bakker-what-has-come-before/"
+        },
+        {
+          "kind": "text",
+          "label": "R. Scott Bakker, The Unholy Consult chapter 1 in Grimdark Magazine",
+          "url": "https://www.grimdarkmagazine.com/excerpt-unholy-consult-r-scott-bakker-chapter-one/"
+        },
+        {
+          "kind": "guide",
+          "label": "Second Apocalypse Wiki, The Unholy Consult chapter 15 dateline",
+          "url": "https://secondapocalypse.fandom.com/wiki/The_Unholy_Consult/Chapter_15"
+        },
+        {
+          "kind": "guide",
+          "label": "Second Apocalypse Wiki on the Mutilated, Kelmomas and the Sarcophagus",
+          "url": "https://secondapocalypse.fandom.com/wiki/The_Mutilated"
+        },
+        {
+          "kind": "guide",
+          "label": "Second Apocalypse Wiki, The Great Ordeal, deaths at Momemn and defeat of Meppa",
+          "url": "https://secondapocalypse.fandom.com/wiki/The_Great_Ordeal"
+        }
+      ],
+      "changes": [
+        "data/second-apocalypse-cosmology/geography.json",
+        "data/second-apocalypse/aspect-03.json",
+        "data/second-apocalypse/aspect-04.json",
+        "data/second-apocalypse/geography.json"
+      ]
+    }
+  ],
+  "selfCheck": "import json, hashlib\nfrom pathlib import Path\np=Path('research/verification-v7/kingdoms.json')\nr=json.loads((p.parent/'register.json').read_text(encoding='utf-8'))\nassert hashlib.sha256(p.read_bytes()).hexdigest()==r['files'][p.stem]\nassert hashlib.sha256(p.with_suffix('.md').read_bytes()).hexdigest()==json.loads(p.read_text(encoding='utf-8'))['briefSha256']\nprint('PASS', p.stem)\n",
+  "baseline": "6cf9272541ec49570f1a8e152e046f7a113ba943",
+  "briefSha256": "f69ab5143744dc40cb6cf8f2adee39d4bcde274efea2a30fea56d31b8c17a3a9"
+}

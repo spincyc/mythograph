@@ -1,0 +1,362 @@
+{
+  "id": "verification-v7/traditions",
+  "title": "Oral performance, court narratives and scripture",
+  "targets": [
+    "research/expansion-v2/beowulf.json",
+    "data/bible/dra.txt",
+    "research/expansion-v2/genji.json",
+    "research/expansion-v7/pillow-book.json",
+    "research/expansion-v4/rizal.json",
+    "research/expansion-v7/sundiata.json",
+    "research/expansion-v3/things-fall-apart.json",
+    "research/expansion-v7/water-margin.json"
+  ],
+  "confidence": "Each decision applies to the cited edition or record. Partial and indirect evidence leaves the uncited details unconfirmed.",
+  "summary": "Review of 14 checks in 8 groups. Apply these findings when evaluating the earlier proposals.",
+  "counts": {
+    "groups": 8,
+    "checks": 14,
+    "priorWithoutText": 9,
+    "highlights": 3,
+    "overlap": 0,
+    "additional": 2,
+    "byEvidence": {
+      "passage": 14
+    },
+    "byDecision": {
+      "correct": 5,
+      "disputed": 1,
+      "qualify": 2,
+      "retain": 6
+    },
+    "urls": 21,
+    "changedFiles": 0
+  },
+  "reviews": [
+    {
+      "id": "beowulf",
+      "check": 2,
+      "at": "Hall XVII–XVIII, the Finn lay at Heorot",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "Replace the pyre entry with Hildeburg ordering her son’s body laid with Hnæf and lamenting beside them. She survives the funeral. After Finn’s death the Danes take the same queen back to Denmark, which rules out reading the earlier entry as her death.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Beowulf, Hall translation, XVII.61–65 and XVIII.24–35, funeral and return of the queen",
+          "url": "https://www.gutenberg.org/files/16328/16328-h/16328-h.htm"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "bible",
+      "check": 5,
+      "at": "Deuteronomy · 10:6 · 32:50",
+      "priorWithoutText": false,
+      "highlight": true,
+      "decision": "retain",
+      "evidence": "passage",
+      "resolution": "The local text at Deuteronomy 10:6 joins Aaron’s burial at Mosera to Eleazar’s succession. At 32:50 the mountain is Her. Numbers 33:37–41 uses both Her and Hor around the same camp and death. The itinerary in Numbers cannot settle the competing site in Deuteronomy. The atlas preserves both accounts.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Bundled Douay-Rheims American Edition, 1899. Local references use the atlas book codes",
+          "url": "https://github.com/spincyc/mythograph/blob/ed492428a7c4a52be100d9e397063343caf0d34c/data/bible/dra.txt"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "genji",
+      "check": 3,
+      "at": "Chapters 51–53, from Uji to Ono",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "retain",
+      "evidence": "passage",
+      "resolution": "A monk with a light approaches the pale shape and finds a weeping woman against the roots. The discovery and the later care at Ono are witnessed. Leave a break after Ukifune’s disappearance. Even her recollections cannot document a completed leap or a continuous route through the river.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Reiwa edition, The Writing Practice, chapter 53, discovery and revival",
+          "url": "https://www.genji-monogatari.com/en/volumes/volume_53/"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "pillow-book",
+      "check": 3,
+      "at": "Lines 2495–2497 and 2611–2616, the visit and the birth",
+      "priorWithoutText": false,
+      "highlight": true,
+      "decision": "disputed",
+      "evidence": "passage",
+      "resolution": "Keep 998 as the date printed at Waley line 2495. The three-month interval to the birth and the subsequent reference to 1000 as the next year point to 999. Koten Library dates the move to 999 and Musashino records the birth at Narimasa’s house in Chōhō 1, month 11, day 7. Mark 999 as the supported reconstruction.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Sei Shōnagon, Arthur Waley’s 1928 selection, Gutenberg 76016, including notes 18 and 93–94",
+          "url": "https://www.gutenberg.org/cache/epub/76016/pg76016.txt"
+        },
+        {
+          "kind": "reference",
+          "label": "Koten Library, section 7, At the House of Narimasa, Senior Secretary",
+          "url": "https://kotenlibrary.jp/en/makura/007/"
+        },
+        {
+          "kind": "reference",
+          "label": "Musashino University, Pillow Book course description, birth of Atsuyasu and the following court year",
+          "url": "https://www.musashino-u.ac.jp/mu/lifelong/301/mitaka_301073.pdf#page=1"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "rizal",
+      "check": 2,
+      "at": "Noli Me Tángere 61 and El Filibusterismo 3, the banka and the Tabo",
+      "priorWithoutText": false,
+      "highlight": true,
+      "decision": "retain",
+      "evidence": "passage",
+      "resolution": "Derbyshire’s Noli, lines 18657–18661 in the collated copy, keeps Ibarra lying in the boat when Elías jumps. The captain in Fili, lines 1216–1225, explicitly attributes the swimming Ibarra to the pursuing officer. Keep the thirteen-year interval as the captain’s reckoning and the swimmer as a contested identification in that retelling.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Charles Derbyshire, The Social Cancer, chapters 60–63, Project Gutenberg 6737",
+          "url": "https://www.gutenberg.org/cache/epub/6737/pg6737.txt"
+        },
+        {
+          "kind": "text",
+          "label": "Charles Derbyshire, The Reign of Greed, chapters 3–7, 35, 37 and 39",
+          "url": "https://www.gutenberg.org/cache/epub/10676/pg10676.txt"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "sundiata",
+      "check": 1,
+      "at": "Fa-Digi Sisòkò, Johnson’s guide to lines 1044–1159",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "passage",
+      "resolution": "The Berete woman gives birth first. Tumu Maniya gets the news of the Kondé child to the king first by deferring the invitation to eat. In the inspected edition an editorial bridge after line 1070 summarizes the priority given to Son-Jara. Keep the order of births, order of announcements and resulting recognition distinct.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Fa-Digi Sisòkò, Son-Jara, Johnson translation, lines 1044–1070 and editorial bridge (scan with OCR)",
+          "url": "https://www.scribd.com/document/1009141545/Son-Jara-The-Mande-Epic"
+        },
+        {
+          "kind": "guide",
+          "label": "John William Johnson, An Exegesis of the Plot of The Epic of Son-Jara, Columbia World Epics",
+          "url": "https://edblogs.columbia.edu/worldepics/project/epic-of-sundiata/"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "sundiata",
+      "check": 2,
+      "at": "Berkeley ORIAS, Tests and More Tests",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "retain",
+      "evidence": "passage",
+      "resolution": "In Niane’s exile scene Mansa Konkon concedes the wori game, then expels Sundiata despite the bargain. The guest promises to return. He separately promises to pass through Tabon for Fran Kamara. ORIAS preserves these different recipients and connects the second promise to the homeward stop. Keep this sequence specific to the version.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "D. T. Niane, An Epic of Old Mali, Exile, PDF pp. 17–19",
+          "url": "https://mrcampbellrocks.com/wp-content/uploads/2011/06/An-Epic-of-Old-Mali-Full-Text.pdf#page=18"
+        },
+        {
+          "kind": "guide",
+          "label": "UC Berkeley ORIAS, Sundiata Plot Summary",
+          "url": "https://orias.berkeley.edu/sundiata-plot-summary"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "sundiata",
+      "check": 3,
+      "at": "Johnson’s guide, lines 1778–1909 and 2668–3083, compared with Berkeley, Helpers",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "Johnson’s translated verse uses Faseke both at the renaming near line 1875 and at the call to rise near 2910. The Fasake variation belongs to the guide. The rescue follows the victory and Doka has to be carried. ORIAS has Balla Fasseke reach camp with Nana Triban before the climax. Keep the separate sequences.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Fa-Digi Sisòkò, Son-Jara, Johnson translation, lines 1870–1875 and 2910–2930 (scan with OCR)",
+          "url": "https://www.scribd.com/document/1009141545/Son-Jara-The-Mande-Epic"
+        },
+        {
+          "kind": "guide",
+          "label": "John William Johnson, An Exegesis of the Plot of The Epic of Son-Jara, Columbia World Epics",
+          "url": "https://edblogs.columbia.edu/worldepics/project/epic-of-sundiata/"
+        },
+        {
+          "kind": "guide",
+          "label": "UC Berkeley ORIAS, Sundiata Plot Summary",
+          "url": "https://orias.berkeley.edu/sundiata-plot-summary"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "sundiata",
+      "check": 4,
+      "at": "Johnson’s guide, lines 2226–2404",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "The Radio Mali letter at lines 2395–2404 asks the singer to praise Fa-Koli. The appeal to Garan at 2405 resumes an address already found earlier in the performance. Remove the claim that Garan first enters here. The invitation establishes neither a journey by Son-Jara nor a broadcast date.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Fa-Digi Sisòkò, Son-Jara, Johnson translation, addresses preceding 2395 and lines 2395–2405 (scan with OCR)",
+          "url": "https://www.scribd.com/document/1009141545/Son-Jara-The-Mande-Epic"
+        },
+        {
+          "kind": "guide",
+          "label": "John William Johnson, An Exegesis of the Plot of The Epic of Son-Jara, Columbia World Epics",
+          "url": "https://edblogs.columbia.edu/worldepics/project/epic-of-sundiata/"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "things-fall-apart",
+      "check": 1,
+      "at": "Part I, chapter 1, the visit to Unoka",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "retain",
+      "evidence": "passage",
+      "resolution": "Okoye asks for 200 cowries borrowed more than two years before. Each chalk stroke represents 100 and the groups mark different creditors. Unoka points to larger debts as his excuse for paying those creditors first. The publisher reproduces the scene itself.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Penguin Random House, excerpt from the opening chapters",
+          "url": "https://penguinrandomhouselibrary.com/book/?isbn=9780385474542"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "things-fall-apart",
+      "check": 2,
+      "at": "Part II, chapters 15–16, two visits to Mbanta",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "Change the exact two-year interval in the proposal to nearly two years. Chapter 15 puts the visit with the proceeds of the yams in the second year of exile. Chapter 16 qualifies the interval before Obierika comes again. He has seen Nwoye with the converts but learns the circumstances from Nwoye’s mother.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Achebe, Things Fall Apart, chapter 15–16 (transcription)",
+          "url": "https://paperzz.com/doc/9143679/achebe--chinua---things-fall-apart"
+        },
+        {
+          "kind": "guide",
+          "label": "LitCharts, Things Fall Apart, chapter 15",
+          "url": "https://www.litcharts.com/lit/things-fall-apart/chapter-15"
+        },
+        {
+          "kind": "guide",
+          "label": "LitCharts, Things Fall Apart, chapter 16",
+          "url": "https://www.litcharts.com/lit/things-fall-apart/chapter-16"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "things-fall-apart",
+      "check": 3,
+      "at": "Part II, chapter 18, the stream at Mbanta",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "passage",
+      "resolution": "The women’s empty pots attest to exclusion from the stream during preparations for Easter. One speaker repeats the accusation against Okoli and another reports his denial. His death ends the boycott because the clan believes the gods have acted. It adds no eyewitness to the killing of the python.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Achebe, Things Fall Apart, chapter 18 (transcription)",
+          "url": "https://paperzz.com/doc/9143679/achebe--chinua---things-fall-apart"
+        },
+        {
+          "kind": "guide",
+          "label": "LitCharts, Things Fall Apart, chapter 18",
+          "url": "https://www.litcharts.com/lit/things-fall-apart/chapter-18"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "things-fall-apart",
+      "check": 4,
+      "at": "Part III, chapters 23 and 25, the two reductions",
+      "priorWithoutText": true,
+      "highlight": false,
+      "decision": "retain",
+      "evidence": "passage",
+      "resolution": "The messengers keep 50 of the 250 bags demanded from Umuofia. Chapter 23 explicitly says the villagers are unaware of the surcharge. Chapter 25 gives a different kind of reduction when the Commissioner revises the space for Okonkwo down to a paragraph. Snyder reproduces the closing passage.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Achebe, Things Fall Apart, chapter 23 (transcription)",
+          "url": "https://paperzz.com/doc/9143679/achebe--chinua---things-fall-apart"
+        },
+        {
+          "kind": "guide",
+          "label": "LitCharts, Things Fall Apart, chapter 23",
+          "url": "https://www.litcharts.com/lit/things-fall-apart/chapter-23"
+        },
+        {
+          "kind": "criticism",
+          "label": "Snyder on Achebe, quotation of the final paragraph",
+          "url": "https://www.cur.ac.rw/mis/main/library/documents/book_file/digital-64945397919c64.42602494.pdf#page=186"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "water-margin",
+      "check": 2,
+      "at": "Chapter 61, lines 14676–14682, below the hall",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "Move the proposal’s guest encounter from the Hall of Loyalty to the approach below the three barriers. The riders dismount and Lu Junyi leaves his sedan chair. Song Jiang kneels first, then Lu kneels and protests that he is a captive. They remount, pass the barriers and dismount again at the hall for the subsequent conversation.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Water Margin, Gutenberg 23863, chapter 61, file lines 14672–14682",
+          "url": "https://www.gutenberg.org/cache/epub/23863/pg23863.txt"
+        },
+        {
+          "kind": "text",
+          "label": "Wikisource, seventy-chapter Water Margin, chapter 61, opening exchange",
+          "url": "https://zh.wikisource.org/zh-hant/%E6%B0%B4%E6%BB%B8%E5%82%B3_%2870%E5%9B%9E%E6%9C%AC%29/%E7%AC%AC61%E5%9B%9E"
+        }
+      ],
+      "changes": []
+    }
+  ],
+  "selfCheck": "import json, hashlib\nfrom pathlib import Path\np=Path('research/verification-v7/traditions.json')\nr=json.loads((p.parent/'register.json').read_text(encoding='utf-8'))\nassert hashlib.sha256(p.read_bytes()).hexdigest()==r['files'][p.stem]\nassert hashlib.sha256(p.with_suffix('.md').read_bytes()).hexdigest()==json.loads(p.read_text(encoding='utf-8'))['briefSha256']\nprint('PASS', p.stem)\n",
+  "baseline": "6cf9272541ec49570f1a8e152e046f7a113ba943",
+  "briefSha256": "1db574c6c4162e250720debae7c9afd6f3965901287c292205688b0a230ab565"
+}

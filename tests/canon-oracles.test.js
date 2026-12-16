@@ -50,6 +50,7 @@ function projection(g, preset) {
 function expectedProjection(sheet, original) {
   const p = { ...original };
   const hotspots = {
+    "sorcerers-house-testimony": 47,
     "dracula-testimony": 68, "name-of-the-rose-testimony": 77,
     "dying-earth-ledger": 26, "iliad-ledger": 23, "moby-dick-ledger": 22,
   };
@@ -309,6 +310,7 @@ for (const [i, line] of dra.trimEnd().split(/\r?\n/).entries()) {
 
 const assembly = { eventLocator: "Book II · Butler (PG 1727), lines 777, 970, 1070, 1083, 1089" };
 const destinations = {
+  "succession/10": { eventLocator: "Midnight Tides · chapter 25, the Eternal Domicile" },
   "voyages/0": { eventLocator: "Book X · Butler (PG 1727), lines 4312, 4322, 4336" },
   "calendar/2": { eventLocator: "Inferno XXXIV.76–90, 94–118" },
   "selves/0": assembly, "selves/1": assembly, "selves/2": assembly,
@@ -633,9 +635,12 @@ test("Wave 14 · distinguish alternate forms, disputed kin, separate people and 
 });
 
 test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
-  // Two stop pointers shifted. Titus’s Earling is now outdoors on the lake,
-  // so his old indoor route must no longer share Fuchsia’s Great Hall stop.
+  // Check relocated encounters against the new routes and their own
+  // gazetteer entries. Keep the older research fixtures reproducible.
   const corrected = {
+    "ff-01.json#/routes/1/stops/12": "ff-01.json#/routes/1/stops/11",
+    "suttree-01.json#/routes/1/stops/5": "suttree-01.json#/routes/1/stops/8",
+    "book-1-darien.json#/routes/4/stops/5": "book-1-darien.json#/routes/4/stops/3",
     "exp-02.json#/routes/19/stops/2": "exp-02.json#/routes/18/stops/2",
     "md-01.json#/routes/1/stops/10": "md-01.json#/routes/1/stops/7",
   };
@@ -643,12 +648,36 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
   assert.equal(places.length, 74);
   for (const r of places) {
     const gazetteer = require(`../data/${r.sheet}/places.json`);
+    if (r.id === "vineland.must_be_co_located.1") {
+      const [zoyd, prairie] = require("../data/vineland/vl-01.json").routes;
+      const clearing = "Becker–Traverse Reunion Clearing (Vineland)";
+      assert.ok(gazetteer.estimates[clearing]);
+      assert.deepEqual([zoyd.stops.at(-1), prairie.stops.at(-1)], [clearing, clearing]);
+      assert.ok(!zoyd.stops.includes("Los Angeles"));
+      assert.ok(prairie.stops.includes("Los Angeles"));
+      continue;
+    }
+    if (r.id === "inherent-vice.must_be_co_located.1") {
+      const [doc, shasta] = require("../data/inherent-vice/iv-01.json").routes;
+      const house = "Doc's House (Gordita Beach)";
+      assert.ok(gazetteer.estimates[house]);
+      assert.deepEqual([doc.stops[0], shasta.stops[0]], [house, house]);
+      assert.equal(doc.stops[1], r.place);
+      assert.ok(!shasta.stops.includes(r.place));
+      continue;
+    }
     const stops = r.operands.map(operand => {
       const [file, ref] = (corrected[operand] ?? operand).split("#");
       return pointer(require(`../data/${r.sheet}/${file}`), ref);
     });
     assert.ok(gazetteer[r.index][r.place], r.id);
-    if (r.id === "gormenghast.must_be_co_located.1") {
+    if (r.id === "firefall.must_be_co_located.1") {
+      assert.deepEqual(stops, ["Earth", "Siri Keeton Return Drift"]);
+      const siri = require("../data/firefall/ff-01.json").routes[1];
+      assert.equal(siri.name, "Siri Keeton");
+      assert.equal(siri.stops.at(-1), stops[1]);
+      assert.ok(gazetteer.estimates[stops[1]]);
+    } else if (r.id === "gormenghast.must_be_co_located.1") {
       assert.deepEqual(stops, ["Nursery & Nannie Slagg's Rooms", "Great Hall of Groan"]);
       assert.match(byId(geography("gormenghast-timeline").events, "gh-earling").locator, /lake ceremony/);
     } else {

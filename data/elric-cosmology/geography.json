@@ -13,11 +13,14 @@
     "https://en.wikipedia.org/wiki/The_Bane_of_the_Black_Sword",
     "https://en.wikipedia.org/wiki/Stormbringer_(novel)",
     "https://en.wikipedia.org/wiki/Tanelorn",
-    "https://www.everand.com/book/555615071/Elric-of-Melnibone-The-Elric-Saga-Part-1"
+    "https://www.everand.com/book/555615071/Elric-of-Melnibone-The-Elric-Saga-Part-1",
+    "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA559&vq=Lamsar",
+    "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA574&vq=Brut",
+    "https://books.google.com/books?id=kmVkEAAAQBAJ&pg=PA575&vq=Lamsar"
   ],
   "note": "Cosmological alignment atlas for Michael Moorcock's Elric Saga across the six DAW/Gollancz internal-chronology volumes (Elric of Melniboné through Stormbringer) and The Folk of the Forest. Maps the Cosmic Balance at the center, ringed by the Eternal Champion convergence (Four Who Are One) and the four poles governing Elric's fate: Lords of Chaos (Arioch), Lords of Law (White Lords), Elemental Rulers (Straasha and Grome), and the mortal Young Kingdoms. Preserves Tanglebones's insight from The Folk of the Forest (§§3–4) that planes experience time and scale differently, preventing any forced clock conversion between Flavioran's stranded party and Malubarr's city archives.",
   "stops": [
-    { "name": "Cosmic Balance & Tanelorn", "at": [324, 444], "major": true, "note": "Central equilibrium sought by mortals and defended by Rackhir and the Grey Lords against both Chaos and Law." },
+    { "name": "Cosmic Balance & Tanelorn", "at": [324, 444], "major": true, "note": "Tanelorn offers refuge from the struggle between Law and Chaos. Rackhir seeks the Grey Lords’ counsel in its defence." },
     { "name": "Eternal Champion · Four Who Are One", "at": [324, 344], "major": true, "note": "The Sailor on the Seas of Fate: Elric, Corum, Hawkmoon, and Erekosë merge aboard the blind captain's ship against Agak and Gagak." },
     { "name": "Lords of Chaos · Arioch", "at": [430, 350], "major": true, "note": "Elric of Melniboné: Arioch, Duke of Hell, answers Melniboné's ancestral pact when Yyrkoon abducts Cymoril." },
     { "name": "Lords of Law · White Lords", "at": [430, 534], "major": true, "note": "Stormbringer: summoned by the second blast of Roland's Horn (Olifant) after Dyvim Slorm falls in the final battle." },
@@ -61,7 +64,7 @@
         "color": "#e4bf74",
         "style": "heart",
         "badges": ["Axis of Spheres", "Tanelorn"],
-        "note": "The Cosmic Balance holds neither Law nor Chaos supreme forever; Tanelorn manifests its earthly refuge, sought by Elric and defended by Rackhir and the Grey Lords.",
+        "note": "The Cosmic Balance prevents either Law or Chaos from ruling forever. Elric seeks refuge at Tanelorn. Rackhir travels with Lamsar to secure help for the city.",
         "relatedIds": ["row-balance", "tanelorn-city", "horn-of-fate"]
       },
       "cornerNotes": [
@@ -161,7 +164,7 @@
         { "id": "anc-pulsing", "name": "Pulsing Cavern", "subtitle": "el-pulsing-cavern", "angle": -45, "glyph": "spear", "color": "#c97be6", "note": "Elric of Melniboné: Elric claims Stormbringer and overcomes Yyrkoon, who takes up its twin Mournblade." },
         { "id": "anc-olifant", "name": "Three Blasts of Olifant", "subtitle": "el-horn-of-fate", "angle": 45, "glyph": "diamond", "color": "#f2c45a", "note": "Stormbringer: Elric retrieves Roland's Horn from another plane and sounds three blasts to remake the world." },
         { "id": "anc-straasha", "name": "Straasha's Pact", "subtitle": "el-yyrkoon-coup", "angle": 135, "glyph": "orb", "color": "#5cc48c", "note": "Straasha rescues Elric from drowning after Yyrkoon's betrayal and again in the sea war off the Isle of the Purple Towns." },
-        { "id": "anc-tanelorn", "name": "Refuge of Tanelorn", "subtitle": "el-tanelorn", "angle": 225, "glyph": "shard", "color": "#52d4cc", "note": "The Vanishing Tower & To Rescue Tanelorn: the eternal city defended by Rackhir and the Grey Lords." }
+        { "id": "anc-tanelorn", "name": "Refuge of Tanelorn", "subtitle": "el-tanelorn", "angle": 225, "glyph": "shard", "color": "#52d4cc", "note": "In To Rescue Tanelorn, Brut commands the defenders while Rackhir seeks help." }
       ],
       "nodes": [
         {
@@ -240,7 +243,7 @@
           "angle": 188,
           "kind": "human",
           "color": "#52d4cc",
-          "note": "Eternal refuge outside the sway of Law and Chaos; defended against Theleb K'aarna and Narjhan's beggar army when Rackhir passes between planes to summon the Grey Lords.",
+          "note": "Tanelorn offers refuge from Law and Chaos. Theleb K’aarna’s threat and Narjhan’s siege are separate. During the siege Rackhir and Lamsar ask the Grey Lords for counsel.",
           "relatedIds": ["row-balance", "row-champion"],
           "conduits": [
             { "from": "core", "viaAngle": 188, "type": "arterial" },
@@ -398,7 +401,7 @@
         "items": [
           { "id": "card-cavern", "card": "CAVERN", "occupant": "Two Blades", "sub": "el-pulsing-cavern", "highlight": true, "glyph": "spear", "relatedIds": ["stormbringer", "mournblade"], "note": "Elric of Melniboné: Elric claims Stormbringer and Yyrkoon takes Mournblade in the Pulsing Cavern." },
           { "id": "card-ship", "card": "CONJUNCTION", "occupant": "Four as One", "sub": "el-four-who-are-one", "glyph": "compass", "relatedIds": ["eternal-champions"], "note": "The Sailor on the Seas of Fate: four incarnations of the Eternal Champion unite against Agak and Gagak." },
-          { "id": "card-tanelorn", "card": "REFUGE", "occupant": "Tanelorn", "sub": "el-rescue-tanelorn", "glyph": "orb", "relatedIds": ["tanelorn-city", "cosmic-balance"], "note": "The Bane of the Black Sword: Rackhir passes between planes to summon the Grey Lords against Narjhan." },
+          { "id": "card-tanelorn", "card": "REFUGE", "occupant": "Tanelorn", "sub": "el-rescue-tanelorn", "glyph": "orb", "relatedIds": ["tanelorn-city", "cosmic-balance"], "note": "Rackhir and Lamsar pass between planes to seek the Grey Lords’ advice against Narjhan." },
           { "id": "card-forest", "card": "TWO CLOCKS", "occupant": "Tanglebones", "sub": "Folk §§3–4", "glyph": "star", "relatedIds": ["folk-forest-planes", "row-planar"], "note": "The Folk of the Forest: Flavioran and Malubarr agree on rising anger without sharing a convertible calendar." },
           { "id": "card-olifant", "card": "FINALE", "occupant": "Olifant III", "sub": "el-horn-of-fate", "glyph": "diamond", "relatedIds": ["horn-of-fate", "stormbringer"], "note": "Stormbringer: three blasts of Roland's Horn end the old world as Stormbringer turns on Elric." }
         ]

@@ -9,7 +9,9 @@
     "https://dark.netflix.io/",
     "https://www.netflix.com/title/80100172",
     "https://en.wikipedia.org/wiki/Dark_(TV_series)",
-    "https://en.wikipedia.org/wiki/List_of_Dark_episodes"
+    "https://en.wikipedia.org/wiki/List_of_Dark_episodes",
+    "https://dark.netflix.io/version/1653376168543/js/2.js",
+    "https://www.tvguide.com/news/features/105aade5-3f8d-4d2b-9927-11c205732f18/"
   ],
   "note": "Canon verified against official Dark Netflix guide (Seasons 1–3): six 33-year epochs across Adam's World (A), Eva's World (B), and the restored Origin World.",
   "stops": [
@@ -192,8 +194,8 @@
           { "id": "e-1888", "startDeg": -90, "endDeg": -30, "label": "DARK MATTER DELIVERY", "note": "Alt-Martha brings dark matter via Golden Orb to 1888 Stranger, ensuring Adam's future Sic Mundus machine." },
           { "id": "e-1921", "startDeg": -30, "endDeg": 30, "label": "MIRROR CAVE NETWORK", "note": "Erit Lux coordinates parallel 1921–1954 checkpoints across World B." },
           { "id": "e-1954", "startDeg": 30, "endDeg": 90, "label": "ALT-AKW INCIDENT (B)", "note": "June 21, 1986: The Unknown symmetrically sabotages World B's nuclear plant to spawn mirror dark matter." },
-          { "id": "e-1987", "startDeg": 90, "endDeg": 150, "label": "NOV 2019 APOC · ORB", "note": "World B's Apocalypse strikes Nov 8, 2019; Alt-Martha rescues one Jonas branch into World B to conceive The Unknown." },
-          { "id": "e-2020", "startDeg": 150, "endDeg": 210, "label": "ERIT LUX KNOT COUNCIL", "note": "Nov 7, 2052: Scarred Alt-Martha shoots teen Jonas; Eva deploys her orb army until Adam visits with an unloaded gun." },
+          { "id": "e-1987", "startDeg": 90, "endDeg": 150, "label": "NOV 2019 APOC · ORB", "note": "Martha brings Jonas into World B. He meets her younger self, visits 2052, returns and dies at Erit Lux before the November 2019 apocalypse." },
+          { "id": "e-2020", "startDeg": 150, "endDeg": 210, "label": "ERIT LUX KNOT COUNCIL", "note": "Bartosz takes Martha to Erit Lux in 2052. Eva gives her the scar by which the younger Martha recognizes her at Jonas’s death in 2019." },
           { "id": "e-2053", "startDeg": 210, "endDeg": 270, "label": "GOLDEN ORB RELAYS", "dashed": true, "note": "Cross-world Golden Orbs ignore the 33-year cave restriction, stitching Eva's agents across every epoch." }
         ]
       },
@@ -236,13 +238,13 @@
       { "id": "n-1888", "track": "adam", "deg": -90, "kind": "major", "label": "Stranger Stranded (1888)", "note": "Sep 21, 1888: Arrival of Stranger, Bartosz, Magnus & Franziska." },
       { "id": "n-1921", "track": "adam", "deg": -30, "kind": "major", "label": "Adam's Church Vault (1921)", "note": "June 1921: Sic Mundus HQ; Jonas discovers Adam is his older self." },
       { "id": "n-1954-fam", "track": "families", "deg": 30, "kind": "major", "label": "Tronte & AKW Founding (1954)", "note": "The Unknown fathers Tronte; Bernd Doppler opens Winden AKW." },
-      { "id": "n-1971-ch", "track": "knot", "deg": 60, "ringEdge": "inner", "kind": "paradox", "label": "Infant Charlotte Delivered (1971)", "note": "Nov 1971: Adult Charlotte & Elisabeth hand baby Charlotte to H.G. Tannhaus." },
+      { "id": "n-1971-ch", "track": "knot", "deg": 60, "ringEdge": "inner", "kind": "paradox", "label": "Infant Charlotte Delivered (1971)", "note": "Adult Charlotte and Elisabeth bring infant Charlotte to Tannhaus. His lost granddaughter was a different child with the same name." },
       { "id": "n-1986-mik", "track": "knot", "deg": 90, "kind": "paradox", "label": "Mikkel Enters 1986", "note": "Nov 5, 1986: Mikkel emerges from caves and is adopted by Ines Kahnwald." },
       { "id": "n-2020-split", "track": "adam", "deg": 150, "kind": "split", "ringColor": "#f3c766", "label": "June 27, 2020 Quantum Split", "note": "Millisecond apocalypse pause splits Jonas into Basement (Adam) and World B (Eva) branches." },
       { "id": "n-2020-eva", "track": "eva", "deg": 150, "kind": "split", "ringColor": "#f3c766", "label": "Alt-Martha Golden Orb Split", "note": "Bartosz intercepts one Alt-Martha while the other rescues Jonas into World B." },
       { "id": "n-2041-ch", "track": "knot", "deg": 182, "ringEdge": "inner", "kind": "paradox", "label": "Charlotte Born & Abducted (2041)", "note": "2041: Elisabeth & Noah's infant daughter Charlotte is taken back to Nov 1971." },
       { "id": "n-2053-cl", "track": "families", "deg": 210, "kind": "major", "label": "Claudia Reveals Origin World", "note": "Sep 24, 2053: Elder Claudia explains the third world to Adam." },
-      { "id": "n-2053-eva", "track": "eva", "deg": 210, "kind": "major", "label": "Erit Lux HQ (2052–53)", "note": "Scarred Alt-Martha shoots teen Jonas; Adam later breaks the cycle by sparing Eva." }
+      { "id": "n-2053-eva", "track": "eva", "deg": 210, "kind": "major", "label": "Erit Lux HQ (2052–53)", "note": "Bartosz and Martha meet Eva in 2052. In the final branch Adam spares Eva." }
     ],
     "bridges": [
       {
@@ -515,10 +517,10 @@
             "badge": "World B Rescue",
             "color": "#5ac8dc",
             "dashed": true,
-            "detail": "Alt-Martha pulls Jonas to World B; they conceive The Unknown (Nov 6, 2019) before scarred Alt-Martha shoots Jonas in 2052."
+            "detail": "Martha brings Jonas to World B. He and her younger self conceive the Unknown. The scarred Martha kills Jonas in November 2019."
           }
         ],
-        "footnote": "3rd Loophole Branch: Claudia teaches Adam to intercept Jonas at the pause—sending him to untie the Knot."
+        "footnote": "In a third branch Adam rescues Jonas, who stops Martha before she can travel to his world."
       },
       {
         "type": "stage-chain",
@@ -549,7 +551,7 @@
             "num": 4,
             "title": "Bridge (Nov 1971)",
             "color": "#5ac8dc",
-            "detail": "Marek, Sonja & Charlotte turn back; Tannhaus builds no machine; both Knot worlds fade."
+            "detail": "Jonas and Martha warn Marek before the bridge. The family turns back, Tannhaus builds no machine and both worlds fade."
           }
         ]
       }

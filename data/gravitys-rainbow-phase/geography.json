@@ -14,7 +14,7 @@
   "note": "Epistemic phase-space plate grounded in Thomas Pynchon's Gravity's Rainbow (Part I, Beyond the Zero) and Nina Engelhardt's mathematical gloss on GR 64: asks what happens when a character asks a map for more than it records. Charts Bloat's literal photograph of Slothrop's star-marked office wall, Edward Pointsman's binary Pavlovian (0/1) demand for a particular local forecast, Roger Mexico's statistical Poisson grid in the excluded middle, and Mexico's refusal to collapse aggregate distribution into individual prophecy — offering zero empirical London coordinates or causal validation of Slothrop's history.",
   "stops": [
     { "name": "Named Stars (Slothrop's Wall)", "at": [356, 560], "major": true, "note": "Office wall display beside Slothrop's desk carrying names and coloured stars (Part I, Beyond the Zero)." },
-    { "name": "Bloat's Photograph", "at": [416, 514], "major": true, "note": "Bloat copies the wall display faithfully — archival reproduction without predictive inference." },
+    { "name": "Bloat's Photograph", "at": [416, 514], "major": true, "note": "Bloat records the positions of stars and names. He lacks colour film and wonders whether the colours matter." },
     { "name": "Pointsman's Binary Model", "at": [210, 446], "major": true, "note": "Narration associates Pavlovian Edward Pointsman with mechanical on/off (0 or 1) deterministic states." },
     { "name": "Pointsman's Forecast Request", "at": [284, 186], "major": true, "note": "Pointsman asks Roger Mexico for a particular local prediction of where the next V-2 will fall." },
     { "name": "Mexico's Statistical Map", "at": [708, 434], "major": true, "note": "Roger Mexico's Poisson grid plotting aggregate V-2 impact distributions over London squares." },
@@ -211,7 +211,7 @@
       {
         "id": "photo",
         "name": "Bloat's Photograph",
-        "shortRole": "Faithful surface reproduction",
+        "shortRole": "Monochrome photograph",
         "x": 42,
         "y": 24,
         "radius": 7.8,
@@ -429,7 +429,7 @@
               "value": 92,
               "tone": "gold",
               "relatedIds": ["photo", "stars"],
-              "note": "Photographing an office wall faithfully records its stars and names without over-claiming causation."
+              "note": "The photo records stars and names. It loses their colours and cannot establish that the meetings took place."
             },
             {
               "id": "mtr-mexico",
@@ -491,8 +491,8 @@
           "transitionTone": "violet",
           "relatedIds": ["stars", "photo"],
           "lines": [
-            "Copies coloured stars and",
-            "names beside desk without",
+            "Copies stars and names",
+            "in monochrome without",
             "asserting causal law."
           ],
           "note": "Bloat's camera preserves the arrangement of office marks as a literal record."
@@ -586,7 +586,7 @@
       "nullLabel": "All 10 Epistemic States",
       "stops": [
         { "value": 0, "id": "stars", "label": "Named Stars (Wall)", "detail": "Bloat · X=30, Y=16 · Coloured office wall display" },
-        { "value": 1, "id": "photo", "label": "Bloat's Photograph", "detail": "Bloat · X=42, Y=24 · Faithful copy without prediction" },
+        { "value": 1, "id": "photo", "label": "Bloat's Photograph", "detail": "Bloat · X=42, Y=24 · Monochrome copy of the marks" },
         { "value": 2, "id": "binary", "label": "Pointsman's Binary Model", "detail": "Pointsman · X=14, Y=36 · Pavlovian 0 or 1 states" },
         { "value": 3, "id": "jamf-scope", "label": "Jamf Conditioning Claim", "detail": "Outside scope · X=18, Y=66 · Excluded from proof" },
         { "value": 4, "id": "question", "label": "Pointsman's Request", "detail": "Pointsman · X=26, Y=86 · Demands particular local hit" },
@@ -624,7 +624,7 @@
       {
         "id": "claim-validity-floor",
         "label": "Scope Validity (92% / 88% vs. 12%)",
-        "note": "Compares Bloat's literal copy (92%) and Mexico's aggregate fit (88%) against Pointsman's refused local forecast (12%).",
+        "note": "Compares Bloat's monochrome copy (92%) and Mexico's aggregate fit (88%) against Pointsman's refused local forecast (12%).",
         "mode": "swordholder"
       },
       {

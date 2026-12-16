@@ -1,12 +1,16 @@
 {
   "title": "Titus Alone",
   "series": "Gormenghast",
-  "limits": "Full outer-world odyssey of Titus Alone: crossing the Great Desert and Estuary into the futuristic Metropolis, Muzzlehatch's Zoo and River, Juno's Villa, the Civic Courthouse trial, the subterranean slums of the Under-River (Veil, Black Rose, Crabcalf, Slingshott), Anchor's Inn, Cheeta's Father's Factory, the cruel masquerade at the Black House, aerial escape, coastal caves, and Titus's final passage near Gormenghast Dawn-Ridge. Textual note: chronology and sequence follow Langdon Jones's 1970 restored edition (reconstructed from Peake's manuscripts and typescripts) rather than the heavily cut 1959 Eyre & Spottiswoode first printing.",
+  "limits": "Titus’s exile leads from the desert to the city, the Under-River, the factory and the Black House, then back within hearing of Gormenghast. Dawn-Ridge marks an estimated position on Gormenghast Mountain. The restored text edited by Langdon Jones is the intended reference. The Ballantine account predates that restoration, and the intermediate stages of the final journey are schematic.",
   "sources": [
     "https://www.mervynpeake.org/",
     "https://www.peakestudies.com/",
     "https://en.wikipedia.org/wiki/Titus_Alone",
-    "https://en.wikipedia.org/wiki/Mervyn_Peake"
+    "https://en.wikipedia.org/wiki/Mervyn_Peake",
+    "https://www.supersummary.com/the-gormenghast-novels/summary/",
+    "https://www.goodreads.com/author/show/4737220.Matt_Kish/blog?page=2",
+    "https://mro.massey.ac.nz/server/api/core/bitstreams/ddff204c-afbb-44fd-9828-29705dae477a/content#page=90",
+    "https://seanguynes.com/2025/09/18/baf-titus-alone/"
   ],
   "routes": [
     {
@@ -18,11 +22,15 @@
         "Estuary Boat-Landing",
         "High City",
         "Muzzlehatch's Zoo & River",
-        "Juno's Villa",
         "Civic Courthouse",
+        "Juno's Villa",
+        "High City",
+        "Spy-Globe Crash Site",
+        "Muzzlehatch's Zoo & River",
         "The Under-River",
         "Veil's Cellar",
-        "Muzzlehatch's Zoo & River",
+        "Black Rose's Alcove",
+        "Juno's Villa",
         "Cheeta's Father's Factory",
         "The Black House",
         "Airfield",
@@ -32,11 +40,15 @@
         "Gormenghast Dawn-Ridge",
         "The Unknown Horizon"
       ],
-      "note": "Crosses the desert by horse and boat into a surreal futuristic city; sheltered by Muzzlehatch and Juno, tried in court, hidden in the Under-River, nursed and betrayed by Cheeta at the Black House, escapes by air and parachute, wanders the coastal caves and salt-flats until hearing Gormenghast's sevenfold dawn cannon from a ridge—and turns away into freedom.",
+      "note": "Juno takes Titus in after his trial. Once he leaves her, a sphere follows him. He and Muzzlehatch later bring the Black Rose to Juno. Cheeta stages a false homecoming at the Black House. After his escape Titus recognizes the boulder and cave on Gormenghast Mountain, hears the sevenfold dawn salute and turns away.",
       "refs": [
         0,
         1,
-        2
+        2,
+        4,
+        5,
+        6,
+        7
       ]
     },
     {
@@ -49,31 +61,29 @@
         "The Under-River",
         "Veil's Cellar",
         "Black Rose's Alcove",
-        "Muzzlehatch's Zoo & River",
+        "Juno's Villa",
         "Cheeta's Father's Factory",
         "The Black House"
       ],
-      "note": "Fierce, roaring animal-lover who rescues Titus in his battered roadster, slays the sadistic camp-guard Veil in the Under-River to aid the Black Rose, blows up the scientists' Factory in revenge for his murdered beasts, and dies fighting the Helmeted Police near the Black House.",
+      "note": "Muzzlehatch helps Titus bring the Black Rose to Juno. He holds the scientist responsible for the loss of his animals and pursues his grievance at the Black House, where the helmeted men kill him.",
       "refs": [
         0,
         1,
-        2
+        2,
+        4
       ]
     },
     {
       "name": "Juno",
       "time": "Titus Alone · Villa Sanctuary, Court Defense & Escape",
       "stops": [
+        "Civic Courthouse",
         "Juno's Villa",
         "High City",
-        "Civic Courthouse",
-        "Muzzlehatch's Zoo & River",
-        "Anchor's Inn",
         "The Black House",
-        "Airfield",
-        "The Beach & Caves"
+        "Airfield"
       ],
-      "note": "Statuesque, generous older woman who takes young Titus into her villa, defends him fiercely at the Civic Courthouse trial, forms a bond with Anchor, and flees the burning industrial district by air.",
+      "note": "Juno becomes responsible for Titus at his trial. After he leaves her home he returns with Muzzlehatch and the Black Rose. Juno later escapes by air with Anchor and Titus.",
       "refs": [
         0,
         1,
@@ -86,14 +96,15 @@
       "stops": [
         "Cheeta's Father's Factory",
         "High City",
-        "The Black House",
-        "Cheeta's Father's Factory"
+        "The Black House"
       ],
-      "note": "Cold, brilliant daughter of the Factory scientist who eavesdrops on Titus's fever-dreams of Gormenghast and stages a merciless mock-Gormenghast pantomime at the Black House to shatter his sanity after he rejects her.",
+      "note": "Cheeta nurses Titus, learns of his family from his feverish talk and recreates a grotesque version of Gormenghast at the Black House after he rejects her.",
       "refs": [
         0,
         1,
-        2
+        2,
+        4,
+        6
       ]
     },
     {
@@ -118,9 +129,10 @@
         "The Salt Mines",
         "The Under-River",
         "Veil's Cellar",
-        "Black Rose's Alcove"
+        "Black Rose's Alcove",
+        "Juno's Villa"
       ],
-      "note": "Frail, haunted survivor of the state camps trapped under Veil's cruelty in the Under-River; rescued by Muzzlehatch and tended with quiet compassion before fading from her wounds.",
+      "note": "Titus and Muzzlehatch bring the Black Rose out of the Under-River to Juno’s house. She dies there.",
       "refs": [
         0,
         1,
@@ -131,18 +143,17 @@
       "name": "Anchor",
       "time": "Titus Alone · Innkeeper, Companion of Juno & Escape",
       "stops": [
-        "Anchor's Inn",
         "Juno's Villa",
         "High City",
         "The Black House",
-        "Airfield",
-        "The Beach & Caves"
+        "Airfield"
       ],
-      "note": "Quiet, red-haired recluse and proprietor of Anchor's Inn who loves Juno, aids in the chaos around the Black House, and escapes the city alongside her.",
+      "note": "Juno names her new companion Anchor. He helps at the Black House and escapes by air with Juno and Titus.",
       "refs": [
         0,
         1,
-        2
+        2,
+        4
       ]
     },
     {
@@ -197,15 +208,14 @@
       "time": "Titus Alone · Architect of the Spy-Globes & Factory",
       "stops": [
         "Cheeta's Father's Factory",
-        "High City",
-        "Spy-Globe Crash Site",
-        "Cheeta's Father's Factory"
+        "The Black House"
       ],
-      "note": "Powerful, sterile technocrat behind the hovering metallic spy-globes and vast industrial works that Muzzlehatch destroys in fire.",
+      "note": "Muzzlehatch confronts Cheeta’s father at the Black House over the loss of his animals. The factory is destroyed. The route ends with the confrontation.",
       "refs": [
         0,
         1,
-        2
+        2,
+        4
       ]
     },
     {
@@ -220,11 +230,12 @@
         "Cheeta's Father's Factory",
         "The Black House"
       ],
-      "note": "Faceless, visor-helmeted enforcers of the technocratic city who arrest Titus, slaughter Muzzlehatch's menagerie, raid the Under-River, and fatally stab Muzzlehatch outside the Black House.",
+      "note": "The helmeted men pursue Titus and later kill Muzzlehatch at the Black House. Muzzlehatch blames the scientists for the destruction of his zoo.",
       "refs": [
         0,
         1,
-        2
+        2,
+        4
       ]
     },
     {
@@ -232,12 +243,10 @@
       "time": "Titus Alone · Aerial Surveillance Over the Metropolis",
       "members": [],
       "stops": [
-        "Cheeta's Father's Factory",
         "High City",
-        "Juno's Villa",
         "Spy-Globe Crash Site"
       ],
-      "note": "Silent silver surveillance spheres dispatched from the Factory to shadow Titus through the city until he smashes one out of the air.",
+      "note": "After Titus leaves Juno, a translucent sphere follows him through the city. The encounter sends him back to Muzzlehatch.",
       "refs": [
         0,
         1,
@@ -250,19 +259,19 @@
       "members": [
         "Crabcalf",
         "Slingshott",
-        "Crack-Bell",
-        "Black Rose"
+        "Crack-Bell"
       ],
       "stops": [
         "The Under-River",
         "High City",
         "The Black House"
       ],
-      "note": "The forgotten fugitives, poets, and camp survivors dwelling beneath the City River who rise into the night to aid Titus and avenge Muzzlehatch.",
+      "note": "Crabcalf, Slingshott and Crack-Bell leave the Under-River to intervene at the Black House. The Black Rose has already been taken to Juno.",
       "refs": [
         0,
         1,
-        2
+        2,
+        4
       ]
     },
     {
@@ -277,13 +286,15 @@
         "Muzzlehatch's Zoo & River",
         "The Under-River",
         "Veil's Cellar",
+        "Juno's Villa",
         "The Black House"
       ],
-      "note": "The runaway Earl and the anarchic zookeeper bound together against a sterile modern state that denies both wild beasts and ancestral memory.",
+      "note": "Muzzlehatch helps Titus against Veil and the two take the Black Rose to Juno. They meet again at the Black House, where Muzzlehatch has come to confront the scientist.",
       "refs": [
         0,
         1,
-        2
+        2,
+        4
       ]
     },
     {
@@ -296,29 +307,29 @@
       ],
       "stops": [
         "The Black House",
-        "Airfield",
-        "Parachute Drop Ridge",
-        "The Beach & Caves",
-        "Sea-Caves"
+        "Airfield"
       ],
-      "note": "Desperate departure by aircraft after the Black House masquerade and Factory explosion, scattering Titus by parachute back toward the lonely ridges and coastal caves.",
+      "note": "Juno, Anchor and Titus escape by air from the Black House. Titus goes on alone after leaving the aircraft.",
       "refs": [
         0,
         1,
-        2
+        2,
+        4
       ]
     },
     {
       "name": "Countess Gertrude",
-      "time": "Titus Alone · Distant Sovereign Beyond the Dawn-Ridge",
+      "time": "Titus Alone · Gormenghast in the distance",
       "stops": [
         "Gormenghast Castle"
       ],
-      "note": "Unseen sovereign still commanding Gormenghast behind the misted ridge when Titus hears the sevenfold dawn cannon and chooses never to return.",
+      "note": "The dawn salute honors the absent Earl. Titus recognizes his home from outside the castle and leaves without seeing his mother.",
       "refs": [
         0,
         1,
-        2
+        2,
+        4,
+        5
       ]
     },
     {

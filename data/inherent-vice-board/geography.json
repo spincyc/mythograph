@@ -2,28 +2,34 @@
   "chart": "diagram",
   "archetype": "faction-board",
   "kicker": "MYTHOGRAPH · ARCHIVAL EVIDENCE PLATE · SPRING 1970",
-  "subtitle": "The Golden Fang Polymorphic Syndicate & Southern California Leverage Web",
+  "subtitle": "The Golden Fang and Doc’s Southern California investigation",
   "edition": "THOMAS PYNCHON (2009) · LOS ANGELES, OJAI & LAS VEGAS · MAR 24 – MAY 8, 1970",
   "preferDark": false,
-  "note": "Archival conspiracy and leverage plate mapping Thomas Pynchon's Inherent Vice (2009) across Spring 1970 Los Angeles, Ojai, and Las Vegas. Centers on the Golden Fang's five interlocking institutional masks—topsail schooner, Indochinese heroin cartel, Beverly Hills dental tax shelter, Ojai psychiatric spa (Chryskylodon), and covert FBI/LAPD/COINTELPRO nexus—while sharply distinguishing confirmed canon from character hypothesis (Shasta's claim against Sloane and Riggs Warbling) and marking Mickey Wolfmann as a detainee and target rather than a syndicate member.",
+  "note": "Doc’s investigation connects a schooner, the drug trade, dentists, a clinic and federal agents. The board distinguishes his suspicions about their relationship from the events he witnesses and the accounts he hears from Shasta and Riggs.",
   "sources": [
     "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Inherent_Vice_Alpha_Guide",
     "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Real_Time_and_Narrative_Time_in_Inherent_Vice",
     "https://en.wikipedia.org/wiki/Inherent_Vice",
-    "https://orbit.openlibhums.org/"
+    "https://orbit.openlibhums.org/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-12/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-14/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-2/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-19/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-20/",
+    "https://www.reddit.com/r/ThomasPynchon/comments/wmnplt"
   ],
   "stops": [
     {
       "name": "The Golden Fang",
       "at": [700, 456],
       "major": true,
-      "note": "Polymorphic syndicate operating simultaneously as schooner, heroin cartel, dental tax shelter, psychiatric spa, and covert state nexus."
+      "note": "The Golden Fang name recurs in several parts of the investigation. Common ownership remains unproved."
     },
     {
       "name": "Chryskylodon Institute",
       "at": [840, 412],
       "major": true,
-      "note": "Ojai psychiatric reprogramming sanctuary endowed by Mickey Wolfmann; Greek for 'gold animal tooth'."
+      "note": "Sloane endowed a wing at this Ojai clinic. Doc sees Coy there and wonders who profits from the treatment."
     },
     {
       "name": "Dr. Rudy Blatnoyd",
@@ -106,7 +112,7 @@
     "meta": {
       "eyebrow": "MYTHOGRAPH · ARCHIVAL EVIDENCE PLATE · SPRING 1970",
       "title": "INHERENT VICE",
-      "subtitle": "The Golden Fang Polymorphic Syndicate & Southern California Leverage Web",
+      "subtitle": "The Golden Fang and Doc’s Southern California investigation",
       "provenance": "THOMAS PYNCHON (2009) · LOS ANGELES, OJAI & LAS VEGAS · MAR 24 – MAY 8, 1970"
     },
     "edgeTypes": [
@@ -165,7 +171,7 @@
         "targetLabel": "DETAINEE / TARGET",
         "targetDesc": "Victim, NOT syndicate (Wolfmann)",
         "targetColor": "#9e2a2b",
-        "facetsText": "I-V Five masks of one syndicate",
+        "facetsText": "I–V Five possible connections",
         "chainText": "1-5 20 kg heroin custody chain",
         "chainColor": "#b87618"
       }
@@ -173,16 +179,16 @@
     "hub": {
       "id": "golden-fang",
       "emblem": "fang",
-      "banner": "POLYMORPHIC CORE · ONE SYNDICATE, FIVE INSTITUTIONAL MASKS",
+      "banner": "SHARED NAME · FIVE PARTS OF DOC’S INQUIRY",
       "titleLines": ["THE GOLDEN", "FANG"],
       "sublabel": "FIVE FACETS",
-      "kindLabel": "POLYMORPHIC CORE",
+      "kindLabel": "SHARED NAME",
       "center": [700, 456],
       "medallionRadius": 55,
       "compassRadius": 172,
-      "cycleCaption": "Clockwise Vertical Integration: I - II - III - IV - V",
+      "cycleCaption": "Doc’s inquiry · Five possible connections",
       "cycleCaptionAt": [696, 265],
-      "note": "Rather than a single gang or office, the Golden Fang operates as a vertically integrated vertical organism—importing Indochinese heroin by schooner, distributing via LAPD-shielded hitmen, laundering proceeds through Beverly Hills dentists, detaining rich dissidents at Ojai's Chryskylodon, and interfacing seamlessly with federal COINTELPRO networks.",
+      "note": "Doc suspects the people who sell the drugs also profit from treating addiction. The shared names and overlapping contacts suggest a connection without proving that a single organization owns all five operations.",
       "internalEdge": {
         "from": "facet_i",
         "to": "facet_ii",
@@ -217,7 +223,7 @@
           "accent": "#b87618",
           "at": [560, 412],
           "size": [138, 66],
-          "note": "Southeast Asian narcotics pipeline supplying twenty kilos of pure heroin offloaded to Adrian Prussia, lifted by Bigfoot Bjornsen, planted in Doc's trunk, and returned to Crocker Fenway to buy Coy Harlingen's freedom."
+          "note": "Southeast Asian narcotics pipeline supplying twenty kilos of pure heroin offloaded to Adrian Prussia, lifted by Bigfoot Bjornsen, planted in Doc's trunk, and collected for Crocker Fenway to buy Coy Harlingen's freedom."
         },
         {
           "id": "facet_iii",
@@ -241,7 +247,7 @@
           "accent": "#9e2a2b",
           "at": [840, 412],
           "size": [138, 66],
-          "note": "Luxury Ojai psychiatric sanctuary whose Greek name translates literally to 'gold animal tooth'. Endowed by Mickey Wolfmann, yet used by federal agents and the syndicate to detain and reprogram him."
+          "note": "Sloane Wolfmann endowed a wing of the clinic. Doc sees Coy there. The echo of Golden Fang in the name suggests a link, while Riggs provides the account of Mickey’s treatment."
         },
         {
           "id": "facet_v",
@@ -287,7 +293,7 @@
             "badgeTone": "cobalt",
             "status": "active",
             "box": [260, 174, 192, 82],
-            "note": "Federal agents who intervene after Mickey Wolfmann vows to give away his fortune, escorting the reprogrammed mogul from Ojai's Chryskylodon sanctuary to Las Vegas's Kismet Lounge."
+            "note": "The agents appear with Wolfmann in Las Vegas. Riggs attributes the developer’s change of heart to outside intervention."
           },
           {
             "id": "prussia",
@@ -332,7 +338,7 @@
             "status": "detainee",
             "canonStamp": "NOT SYNDICATE",
             "box": [948, 172, 198, 86],
-            "note": "CANON CHECK: Billionaire developer who bulldozed Tariq Khalil's South Bay neighborhood for Channel View Estates, then dropped acid and vowed to build a free desert town (Arrepentimiento). Detained and reprogrammed at Chryskylodon by FBI and Golden Fang—a target/victim, never a syndicate member."
+            "note": "Wolfmann plans free housing at Arrepentimiento. Riggs says Wolfmann withdrew support after his treatment. The unfinished units are visible to Doc and Tito."
           },
           {
             "id": "fenway",
@@ -343,7 +349,7 @@
             "badgeTone": "amber",
             "status": "active",
             "box": [1164, 174, 188, 84],
-            "note": "Smooth old-money Los Angeles broker representing Golden Fang Enterprises. Accepts Doc's return of the 20 kg heroin cargo in Chapter 19 and honors the bargain by freeing Coy Harlingen."
+            "note": "Fenway negotiates the exchange with Doc. A family collects the heroin separately at a shopping mall, where Doc receives a credit card in Coy’s name."
           },
           {
             "id": "charlock",
@@ -365,7 +371,7 @@
             "badgeTone": "sepia",
             "status": "hypothesis",
             "box": [1089, 336, 124, 86],
-            "note": "HYPOTHESIS ONLY: Shasta opens the novel warning Doc that Sloane and her lover Riggs Warbling are plotting to commit Mickey to a loony bin—an unverified domestic rumor overshadowed by federal detention."
+            "note": "Shasta suspects Sloane and Riggs of plotting to have Mickey committed. Doc learns of Sloane’s donation to the clinic. The donation alone cannot establish the plot."
           },
           {
             "id": "warbling",
@@ -376,7 +382,7 @@
             "badgeTone": "sepia",
             "status": "hypothesis",
             "box": [1230, 336, 124, 86],
-            "note": "HYPOTHESIS ONLY: Spiritual zome-builder and Sloane's alleged lover accused by Shasta of conspiring to have Mickey Wolfmann committed and take control of his fortune."
+            "note": "Shasta suspects a plot involving Riggs and Sloane. Later Doc and Tito find Riggs living in an unfinished unit at Arrepentimiento. He gives his account of why the project stopped."
           }
         ]
       },
@@ -398,7 +404,7 @@
             "badgeTone": "pine",
             "status": "protagonist",
             "box": [48, 508, 198, 86],
-            "note": "Stoner private investigator operating out of Gordita Beach. Unravels the Golden Fang's five masks, survives Adrian Prussia's compound, detects Bigfoot's 20 kg heroin trunk-plant (having Gordita pal Denis hide the real stash), and trades it strictly for Coy Harlingen's freedom."
+            "note": "Stoner private investigator operating out of Gordita Beach. Investigates several uses of the name Golden Fang, survives Adrian Prussia's compound, detects Bigfoot's 20 kg heroin trunk-plant (having Gordita pal Denis hide the real stash), and trades it strictly for Coy Harlingen's freedom."
           },
           {
             "id": "shasta",
@@ -442,7 +448,7 @@
             "badgeTone": "sepia",
             "status": "active",
             "box": [330, 662, 124, 86],
-            "note": "Gordita Beach mystic and witness who reads Lemurian coastal omens and helps decode the Greek etymology of Chryskylodon ('gold animal tooth') tying the Ojai clinic back to the Golden Fang."
+            "note": "Sortilège’s reading of signs and the name Chryskylodon suggests a connection to the Golden Fang. The naming parallel leaves ownership unresolved."
           }
         ]
       },
@@ -470,12 +476,12 @@
             "id": "hope",
             "name": "Hope Harlingen",
             "role": "Client Seeking \"Dead\" Husband",
-            "detail": "Silver Lake · reunited w/ Amethyst",
+            "detail": "Silver Lake · reunited with Coy",
             "badge": "CLIENT",
             "badgeTone": "pine",
             "status": "active",
             "box": [1164, 508, 188, 86],
-            "note": "Recovering Silver Lake addict who spots her supposedly drowned husband's new dental smile on television and hires Doc to bring Coy home to her and infant daughter Amethyst."
+            "note": "Hope questions a report of Coy’s death by overdose. After Doc’s deal with Fenway she calls to tell him that she and Coy have been reunited."
           },
           {
             "id": "puck",
@@ -497,7 +503,7 @@
             "badgeTone": "pine",
             "status": "active",
             "box": [1089, 662, 124, 86],
-            "note": "Maritime attorney who tracks the ex-Preserved schooner Golden Fang through Coast Guard reports and defines 'inherent vice' as the hidden internal flaw in cargo that insurance cannot cover."
+            "note": "Sauncho tracks the Golden Fang and watches the Coast Guard board her. He says she could become his after a year and a day without another claimant."
           },
           {
             "id": "fritz",
@@ -529,8 +535,8 @@
         "from": "fbi",
         "to": "facet_iv",
         "kind": "surveillance",
-        "epistemic": "confirmed",
-        "label": "Federal custody at Chryskylodon",
+        "epistemic": "hypothesis",
+        "label": "Riggs’s account of custody",
         "points": [[452, 232], [804, 232], [804, 379]],
         "labelAt": [626, 232]
       },
@@ -539,8 +545,8 @@
         "from": "wolfmann",
         "to": "facet_iv",
         "kind": "violence",
-        "epistemic": "confirmed",
-        "label": "Detained & reprogrammed",
+        "epistemic": "hypothesis",
+        "label": "Treatment per Riggs",
         "points": [[948, 238], [915, 238], [915, 396], [909, 396]],
         "labelAt": [915, 330],
         "labelPillAt": [858, 330]
@@ -756,7 +762,7 @@
         "to": "facet_i",
         "kind": "hypothesis",
         "epistemic": "hypothesis",
-        "label": "Schooner shadow · inherent vice",
+        "label": "Conditional claim to ship",
         "points": [[1151, 662], [1151, 652], [638, 652], [638, 599]],
         "labelAt": [724, 652]
       },
@@ -777,7 +783,7 @@
         "kind": "custody",
         "epistemic": "confirmed",
         "step": "5",
-        "label": "Doc returns 20 kg to Crocker Fenway - buys Coy Harlingen's freedom",
+        "label": "Doc agrees to return the cargo for Coy’s freedom",
         "points": [[48, 576], [35, 576], [35, 762], [1364, 762], [1364, 216], [1352, 216]],
         "labelAt": [700, 762],
         "emphasis": true
@@ -811,7 +817,7 @@
         "lines": [
           "After killing Puck & Prussia in self-defense, Doc detects 20 kg of Golden Fang heroin",
           "Bigfoot lifted from Prussia and secretly planted in Doc's trunk (Denis hides real stash).",
-          "Refusing cartel cash, Doc trades the cargo to Fenway strictly for Coy Harlingen's release."
+          "Doc bargains with Fenway. A family collects the cargo. Hope confirms Coy’s return."
         ],
         "footer": "CONFIRMED CHAIN · CH. 18–20 · DENIS = DOC'S PAL (NOT IN THE BOARDS)",
         "relatedIds": ["facet_i", "facet_ii", "prussia", "bigfoot", "doc", "fenway", "coy"]
@@ -823,12 +829,12 @@
         "accent": "#9e2a2b",
         "glyph": "square",
         "flowKind": "compare",
-        "rumor": "RUMOR: Sloane + Riggs Warbling plot to commit Mickey",
-        "confirmed": "FACT: Acid crisis (Arrepentimiento) - FBI & Fang - Chryskylodon - Vegas",
+        "rumor": "Shasta suspects Sloane and Riggs of planning to commit Mickey.",
+        "confirmed": "Doc and Tito find unfinished housing at Arrepentimiento.",
         "lines": [
           "Tycoon Mickey Wolfmann razed Tariq Khalil's South Bay neighborhood for Channel View,",
-          "then vowed after an acid trip to build a free desert city. FBI & Golden Fang intervened.",
-          "CANON CHECK: Wolfmann is a DETAINEE / TARGET at Chryskylodon — never a Fang member."
+          "then planned free housing in the desert. Doc and Tito find the work abandoned.",
+          "Riggs links the reversal to Mickey’s treatment. Ownership of the clinic remains open."
         ],
         "footer": "CONFIRMED DETENTION VS. UNCONFIRMED DOMESTIC PLOT · CH. 1–16",
         "relatedIds": ["wolfmann", "fbi", "facet_iv", "sloane", "warbling", "tariq"]
@@ -846,7 +852,7 @@
           "cites \"inherent vice\" — hidden decay inside every cargo. Fritz Drybeam & Sparky tap",
           "UCLA's early ARPAnet, glimpsing a military-corporate grid outliving the 1960s coast."
         ],
-        "footer": "PARTIALLY UNRESOLVED · POLYMORPHIC ORGANISM INTACT · MAY 8, 1970",
+        "footer": "LINKS STILL IN QUESTION · MAY 1970",
         "relatedIds": ["sauncho", "fritz", "facet_i", "facet_iii", "facet_v"]
       }
     ]
@@ -909,7 +915,7 @@
           "value": 4,
           "id": "step-5",
           "label": "Step 5 · Fenway Swap Frees Coy",
-          "detail": "Doc returns 20 kg to Crocker Fenway to buy Coy Harlingen's freedom"
+          "detail": "Fenway agrees to the trade. A family collects the cargo and Doc receives a card in Coy’s name."
         }
       ]
     },
@@ -1042,13 +1048,13 @@
       {
         "id": "paranoia-hypotheses",
         "label": "Stoner Paranoia & Rumor Hypotheses",
-        "note": "Isolates the five unconfirmed Pynchon hypotheses — Sloane and Warbling's plot, Shasta's warning, and Sortilege's Lemurian omens.",
+        "note": "Follows the plot Shasta suspects, Riggs’s account of the clinic and Sortilège’s interpretation of omens.",
         "mode": "hypothesis"
       },
       {
         "id": "golden-fang-hub",
         "label": "The Golden Fang · Five Facets",
-        "note": "Spotlights all five institutional masks — Schooner, Heroin Ring, Enterprises, Chryskylodon, and Covert State — and their direct tendrils.",
+        "note": "Shows how Doc connects the schooner, cartel, dental enterprise, Chryskylodon and federal agents.",
         "focusId": "golden-fang",
         "hops": 1
       },

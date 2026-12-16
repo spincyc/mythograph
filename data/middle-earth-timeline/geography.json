@@ -34,7 +34,14 @@
     "https://tolkiengateway.net/wiki/Timeline_of_Frodo_Baggins",
     "https://tolkiengateway.net/wiki/Third_Age_3018",
     "https://tolkiengateway.net/wiki/Mid-year%27s_Day",
-    "https://tolkiengateway.net/wiki/Timeline/Fourth_Age"
+    "https://tolkiengateway.net/wiki/Timeline/Fourth_Age",
+    "https://www.silmarillionwritersguild.org/reference/references/pf/elwing.php",
+    "https://www.litcharts.com/lit/the-silmarillion/chapter-24-of-the-voyage-of-earendil-and-the-war-of-wrath",
+    "https://tolkiengateway.net/wiki/The_Fall_of_Nargothrond",
+    "https://tolkiengateway.net/wiki/Finduilas",
+    "https://www.theonering.com/the-hobbit/tolkien-changed-riddles-in-the-dark/",
+    "https://tolkiengateway.net/wiki/The_Return_Journey",
+    "https://shire-reckoning.com/March-25"
   ],
   "note": "Dates follow the calendars of each Age. The spacing emphasizes successive scenes, especially in the last years of the Third Age. Use the dates to compare elapsed time.",
   "scale": {
@@ -1336,11 +1343,13 @@
         "The Children of Húrin",
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Túrin's bridge over Narog invites Glaurung's dragon-host, destroying Finrod's hidden realm and setting Túrin on his fatal path toward Brethil.",
-      "locator": "The Children of Húrin · chapter 11, the fall of Nargothrond",
+      "note": "Túrin returns from Tumhalad to find Glaurung at the doors of Nargothrond. The dragon holds him spellbound as the captives pass, then sends him after his family in Dor-lómin. By the time he reaches Brethil, Finduilas is dead.",
+      "locator": "The Children of Húrin · chapters 11–13, the sack and the search for Finduilas",
       "refs": [
         13,
-        18
+        18,
+        30,
+        31
       ],
       "readingOrder": 13,
       "readingSegment": "Elder Days & Silmarillion",
@@ -1453,10 +1462,12 @@
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "With the Silmaril, Eärendil and Elwing reach Valinor to ask the Valar for help against Morgoth.",
+      "note": "Elwing brings the Silmaril to Eärendil and goes ashore with him in Aman. She waits by the sea while he passes through Tirion and pleads with the Valar for Elves and Men.",
       "locator": "The Silmarillion (Quenta Silmarillion) · chapter 24, the voyage",
       "refs": [
-        13
+        13,
+        28,
+        29
       ],
       "certainty": "canonical",
       "readingOrder": 18,
@@ -1776,11 +1787,12 @@
       "books": [
         "The Hobbit"
       ],
-      "note": "Bilbo finds the Ring before meeting Gollum. In the revised text Gollum has promised to show the way out. The original edition offered the Ring as a prize.",
+      "note": "Bilbo finds the Ring before meeting Gollum. In the revised text Gollum has promised to show the way out. In the first edition he promises an unnamed present. Only later does Bilbo learn it was a ring.",
       "refs": [
         21,
         22,
-        8
+        8,
+        32
       ],
       "locator": "The Hobbit · chapter 5, revised 1951 text",
       "readingOrder": 28,
@@ -1825,13 +1837,14 @@
       "books": [
         "The Hobbit"
       ],
-      "note": "After Bard kills Smaug, Dwarves, Men and Elves face the goblin host at Erebor. Thorin dies of his wounds. The White Council had already driven Sauron from Dol Guldur.",
+      "note": "After Bard kills Smaug, Dwarves, Men and Elves face the goblin host at Erebor. Bilbo wakes on Ravenhill and reaches the camp in time to make peace with Thorin before he dies of his wounds. The White Council had already driven Sauron from Dol Guldur.",
       "refs": [
         21,
         8,
-        9
+        9,
+        33
       ],
-      "locator": "The Hobbit · chapter 17, the battle",
+      "locator": "The Hobbit · chapters 17–18, the battle and Thorin’s farewell",
       "readingOrder": 30,
       "readingSegment": "The Hobbit",
       "axisLabel": "Late 2941",
@@ -2402,35 +2415,6 @@
       ]
     },
     {
-      "id": "me-mount-doom",
-      "name": "Ring Destroyed at Orodruin",
-      "t": 463,
-      "segment": "ta-war",
-      "date": "Mar 25, TA 3019",
-      "era": "ta-war",
-      "track": "shadow",
-      "kind": "apocalypse",
-      "major": true,
-      "books": [
-        "The Return of the King"
-      ],
-      "note": "While Aragorn distracts Sauron at the Black Gate, Frodo and Sam reach the Cracks of Doom. Frodo claims the Ring, but Gollum falls into the fire with it. Sauron loses his power. Gondor makes 25 Rethe the first day of the New Reckoning, two years before its Fourth Age begins.",
-      "refs": [
-        15,
-        10,
-        11
-      ],
-      "locator": "The Return of the King · book VI, chapter 3 · compare V.10, VI.4 and Appendix D · Shire 25 Rethe 1419 · New Reckoning Yestarë (secondary chronology)",
-      "readingOrder": 55,
-      "readingSegment": "Return · Bk VI & App.",
-      "axisLabel": "25 Mar 3019",
-      "actors": [
-        "rb-5",
-        "rb-7",
-        "rb-1"
-      ]
-    },
-    {
       "id": "me-gate",
       "kind": "milestone",
       "name": "Aragorn at the Black Gate",
@@ -2455,6 +2439,36 @@
       "actors": [
         "rb-6",
         "gandalf",
+        "rb-1"
+      ]
+    },
+    {
+      "id": "me-mount-doom",
+      "name": "Ring Destroyed at Orodruin",
+      "t": 463,
+      "segment": "ta-war",
+      "date": "Mar 25, TA 3019",
+      "era": "ta-war",
+      "track": "shadow",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "While Aragorn distracts Sauron at the Black Gate, Frodo and Sam reach the Cracks of Doom. Frodo claims the Ring, but Gollum falls into the fire with it. Sauron loses his power. Gondor makes 25 Rethe the first day of the New Reckoning, two years before its Fourth Age begins.",
+      "refs": [
+        15,
+        10,
+        11,
+        34
+      ],
+      "locator": "The Return of the King · book VI, chapter 3 · compare V.10, VI.4 and Appendix D · Shire 25 Rethe 1419 · New Reckoning Yestarë (secondary chronology)",
+      "readingOrder": 55,
+      "readingSegment": "Return · Bk VI & App.",
+      "axisLabel": "25 Mar 3019",
+      "actors": [
+        "rb-5",
+        "rb-7",
         "rb-1"
       ]
     },

@@ -13,10 +13,14 @@
     "https://en.wikipedia.org/wiki/John_Joel_Glanton",
     "https://en.wikipedia.org/wiki/Yuma_Crossing",
     "https://en.wikipedia.org/wiki/Fort_Griffin",
-    "https://en.wikipedia.org/wiki/Hueco_Tanks"
+    "https://en.wikipedia.org/wiki/Hueco_Tanks",
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780679728757",
+    "https://www.litcharts.com/lit/blood-meridian/chapter-10",
+    "https://www.litcharts.com/lit/blood-meridian/chapter-22",
+    "https://www.litcharts.com/lit/blood-meridian/chapter-23"
   ],
   "stops": [
-    { "name": "Nacogdoches", "at": [169, 622], "major": true, "note": "Spring 1849 (Ch. 1): The Kid fights Toadvine and first witnesses Judge Holden at Reverend Green's revival tent." },
+    { "name": "Nacogdoches", "at": [169, 622], "major": true, "note": "Spring 1849 (Ch. 1): The Kid sees Holden at Reverend Green’s revival before fighting Toadvine." },
     { "name": "The Hermit's Hut", "at": [232, 622], "note": "Spring 1849 (Ch. 2): Before Bexar, an ex-slaver hermit feeds the Kid and displays a shriveled human heart." },
     { "name": "San Antonio (Bexar)", "at": [300, 622], "major": true, "note": "Spring 1849 (Ch. 3): After the Mennonite's warning, the Kid joins Captain White's 45-man unlawful filibuster expedition." },
     { "name": "Bolson de Mapimi", "at": [381, 622], "major": true, "note": "June 1849 (Ch. 4-5): Comanche lancers annihilate White's filibusters (45 down to 8, then Kid and Sproule alone)." },
@@ -30,8 +34,8 @@
     { "name": "Santa Cruz & Tucson", "at": [1005, 622], "note": "February-March 1850 (Ch. 16-17): Outrider Bathcat is slain by Apaches; Webster refuses Holden's portrait; Holden delivers his War is God sermon." },
     { "name": "Yuma Crossing", "at": [1084, 622], "major": true, "note": "April 23, 1850 (Ch. 18-19): Caballo en Pelo's Quechan warriors wipe out Glanton, Black Jackson, and Dr. Lincoln at dawn; 3 fugitives flee." },
     { "name": "Alamo Mucho & San Diego", "at": [1158, 622], "note": "May 1850 (Ch. 20-21): Naked Holden under a rawhide parasol hunts the desert well; Toadvine sells his hat and splits north; Tobin vanishes." },
-    { "name": "Los Angeles", "at": [1222, 622], "major": true, "note": "June 11, 1850 (Ch. 22): Davy Brown and Louis Toadvine hang on the Los Angeles gallows; the Kid acquires Brown's dried human ear-scapular." },
-    { "name": "Fort Griffin", "at": [1346, 622], "major": true, "note": "Winter 1878 (Ch. 23): Across a 28-year rift during the bison bone harvest, the Man shoots Elrod and meets unaged Judge Holden in the Beehive jakes." }
+    { "name": "Los Angeles", "at": [1222, 622], "major": true, "note": "June 1850 (Ch. 22): Davy Brown and Louis Toadvine hang on the Los Angeles gallows; the Kid acquires Brown's dried human ear-scapular." },
+    { "name": "Fort Griffin", "at": [1346, 622], "major": true, "note": "Winter 1878 (Ch. 23): Across a 28-year rift during the bison bone harvest, the Man encounters Holden at Fort Griffin. The account leaves him in Holden’s arms." }
   ],
   "spec": {
     "title": "BLOOD MERIDIAN",
@@ -68,7 +72,7 @@
         "metric": 300,
         "secondaryMetric": 0,
         "major": true,
-        "note": "The runaway Kid brawls with Toadvine and first witnesses Judge Holden ruin Reverend Green's revival tent."
+        "note": "The Kid witnesses Holden disrupt the revival and later brawls with Toadvine."
       },
       {
         "id": "hermit",
@@ -256,7 +260,7 @@
         "id": "los-angeles",
         "place": "Los Angeles",
         "placeLines": ["Los", "Angeles"],
-        "date": "Jun 11, 1850",
+        "date": "Jun 1850",
         "chapter": "Ch. 22",
         "weight": 0.9,
         "strength": 1,
@@ -264,7 +268,7 @@
         "metric": 20,
         "secondaryMetric": 228,
         "major": true,
-        "note": "Davy Brown and Louis Toadvine are publicly hanged on June 11, 1850; the Kid acquires Brown's dried human ear-scapular."
+        "note": "The Kid sees a public hanging. Only later that day does he recognize Brown and Toadvine."
       },
       {
         "id": "fort-griffin",
@@ -276,11 +280,10 @@
         "breakBefore": true,
         "breakGap": 26,
         "breakLabel": "28-YR RIFT",
-        "strength": 0,
         "phase": "drift",
         "metric": 1240,
         "major": true,
-        "note": "During the 1878 bison bone harvest, the Man shoots young Elrod on the plains and meets unaged Judge Holden in the Beehive saloon jakes."
+        "note": "Holden embraces the Man in the jakes. The next visitors react with horror. The account withholds what they see."
       }
     ],
     "ribbon": {
@@ -353,7 +356,7 @@
         "title": "Davy Brown & Webster Detachment -> LA Gallows",
         "subtitle": "Detached before Yuma; joined by Toadvine on the gallows",
         "badges": ["Detached Strand"],
-        "note": "Sent west to San Diego for powder before the Yuma uprising, Brown is jailed after brawling, breaks out, and is recaptured and hanged beside Toadvine in Los Angeles on June 11, 1850.",
+        "note": "Sent west to San Diego for powder before the Yuma uprising, Brown is jailed after brawling, breaks out, and is recaptured and hanged beside Toadvine in Los Angeles in June 1850.",
         "color": "#9b502c",
         "minHalf": 2.2,
         "waypoints": [
@@ -370,16 +373,16 @@
       {
         "id": "epilogue-man",
         "title": "The Man at Fort Griffin (1878)",
-        "subtitle": "Last surviving rider (1 to 0)",
-        "badges": ["Epilogue"],
-        "note": "Twenty-eight years after California, the middle-aged Man shoots belligerent bonepicker Elrod on the Llano Estacado and meets Judge Holden in the Fort Griffin Beehive jakes.",
+        "subtitle": "Last sighting of the Man",
+        "badges": ["Ch. 23"],
+        "note": "Twenty-eight years after California, the Man encounters Holden again. The Man disappears from the account in the jakes. Holden returns to the dance.",
         "color": "#4f2d21",
         "minHalf": 2.4,
         "waypoints": [
           { "stage": "fort-griffin", "dx": -52, "yOffset": -8, "value": 1 },
           { "stage": "fort-griffin", "dx": 0, "yOffset": -8, "value": 1 }
         ],
-        "terminal": { "kind": "zero", "text": "0" },
+        "terminal": { "kind": "vanished", "text": "?" },
         "labels": [
           { "stage": "fort-griffin", "dx": -24, "yOffset": -18, "text": "1 (Man)" }
         ]
@@ -396,7 +399,7 @@
         "color": "#c7912a",
         "outerColor": "#342a21",
         "badges": ["Ageless Antagonist"],
-        "note": "Hairless seven-foot polymath and avatar of war who appears at Nacogdoches, rescues Glanton with volcanic gunpowder on the Malpais, hunts the Kid across the Colorado Desert, and dances unaged at Fort Griffin in 1878.",
+        "note": "Hairless seven-foot polymath and avatar of war who appears at Nacogdoches, helps Glanton on the Malpais in Tobin’s account, hunts the Kid across the Colorado Desert, and dances unaged at Fort Griffin in 1878.",
         "nodes": [
           { "stage": "nacogdoches", "yOffset": -30, "style": "solid" },
           { "stage": "hermit", "yOffset": -54, "style": "dashed" },
@@ -590,22 +593,22 @@
         "pillYOffset": 14,
         "title": "Davy Brown & Toadvine",
         "lines": ["Hanged in Los Angeles;", "Kid takes ear-scapular"],
-        "note": "Publicly executed on the Los Angeles gallows on June 11, 1850; the Kid obtains Brown's dried human ear-scapular."
+        "note": "Publicly executed on the Los Angeles gallows in June 1850; the Kid obtains Brown's dried human ear-scapular."
       },
       {
         "id": "cas-griffin",
         "stage": "fort-griffin",
         "anchorYOffset": -5,
-        "kind": "slain",
+        "kind": "vanished",
         "tier": 1,
         "align": "end",
-        "delta": "-1 to 0",
+        "delta": "?",
         "pillSide": "left",
         "pillXOffset": 8,
         "pillYOffset": 10,
         "title": "Elrod · The Man",
-        "lines": ["Elrod shot on plains;", "Man slain in jakes"],
-        "note": "In 1878, the Man shoots young Elrod on the Llano Estacado and is embraced and obliterated by Judge Holden in the Fort Griffin jakes."
+        "lines": ["Elrod shot on plains;", "Man last seen in jakes"],
+        "note": "In 1878, the Man shoots young Elrod on the Llano Estacado and later enters the Fort Griffin jakes. Holden embraces him and bars the door. His fate remains unreported."
       }
     ],
     "metricSeries": {
@@ -783,7 +786,7 @@
           "heading": "VIII · Gallows & 1878",
           "upperSource": "1878 Plains Bone Trade",
           "upperText": "Historical Judge vanishes after Yuma; Fort Griffin thrives on bison bone harvest (1878).",
-          "lowerText": "Brown & Toadvine hang (Jun 11); Kid keeps Brown's ears; unaged Holden slays Man & dances."
+          "lowerText": "Brown & Toadvine hang in June. The Man disappears. Holden dances and claims he will never die."
         }
       ]
     }
@@ -898,13 +901,13 @@
           "value": 14,
           "id": "los-angeles",
           "label": "Los Angeles",
-          "detail": "Jun 11, 1850 · Ch. 22 · 1 left · 20 ft · Brown & Toadvine hanged"
+          "detail": "Jun 1850 · Ch. 22 · 1 left · 20 ft · Brown & Toadvine hanged"
         },
         {
           "value": 15,
           "id": "fort-griffin",
           "label": "Fort Griffin",
-          "detail": "Win 1878 · Ch. 23 · 0 left · 1,240 ft · Beehive saloon jakes"
+          "detail": "Win 1878 · Ch. 23 · Fate unknown · 1,240 ft · Beehive saloon jakes"
         }
       ]
     },

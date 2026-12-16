@@ -1,8 +1,18 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 513 briefs with structured evidence. Start with the [Wave 41 register](verification-v6/register.md) for individual works, selected corrections and competing interpretations. 1,383 checks and 323 comparisons of competing readings cover the 209 groups in the Wave 40 inventory and 26 additional author groups. All 300 timeline selections and 107 titles in the Tchaikovsky and Stephenson catalogues have linked checks.
+Spoilers throughout. The [index](INDEX.json) pairs 529 briefs with structured evidence. Start with the [Wave 42 register](verification-v7/register.md) for the current decisions and a directory of all 235 groups.
 
-The [Gutenberg collation](verification-v6/collation.md) checks 2,595 passage references and gives revised line ranges for the Derbyshire translation of Noli Me Tángere. The [Wave 40 scorecard](verification-v5/final-scorecard.md) preserves the earlier 479-pair snapshot and the compiler replay for all ten blueprints. The live atlas remains at 228 sheets in 58 collections. Changes to the atlas await review.
+## Wave 42 corrections
+
+Reviewed 565 checks in 141 groups. The review covers all 443 checks previously without a text citation and all 60 highlights. With 21 in both sets, that gives 482 distinct checks, plus 83 additional reviews. Changes reach 365 atlas files in 58 groups.
+
+160 checks have passage evidence and 37 have documentary evidence. The [evidence still needed](verification-v7/register.md#limits) includes 309 partial checks and 59 indirect checks. The [disputed readings](verification-v7/register.md#disputes) explain 12 disagreements. Use the linked decisions when they revise an older proposal or interpretation.
+
+## Wave 41 coverage
+
+The [Wave 41 register](verification-v6/register.md) preserves the earlier findings and comparisons. 1,383 checks and 323 comparisons of competing readings cover the 209 groups in the Wave 40 inventory and 26 additional author groups. All 300 timeline selections and 107 titles in the Tchaikovsky and Stephenson catalogues have linked checks.
+
+The [Gutenberg collation](verification-v6/collation.md) checks 2,595 passage references and gives revised line ranges for the Derbyshire translation of Noli Me Tángere. The [Wave 40 scorecard](verification-v5/final-scorecard.md) preserves the earlier 479-pair snapshot and the compiler replay for all ten blueprints. The live atlas remains at 228 sheets in 58 collections.
 
 ## Wave 41 reading guides
 

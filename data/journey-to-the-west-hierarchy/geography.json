@@ -21,9 +21,11 @@
     "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC042%E5%9B%9E",
     "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC061%E5%9B%9E",
     "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC098%E5%9B%9E",
-    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC100%E5%9B%9E"
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC100%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC049%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC099%E5%9B%9E"
   ],
-  "note": "Maps the syncretic Three-Realm hierarchy of Wu Cheng'en's Journey to the West (Ch. 1–100): ten ordered strata descending from Tathagata Buddha's Western Paradise and the Daoist Three Pure Ones through Bodhisattvas, the Jade Emperor's Lingxiao Palace, Heavenly Generals, Civil Bureaucrats, Mortal Imperial Thrones, Dragon Kings and Earth Gods, Mortal Pilgrims, Unclaimed Mountain Demons and Escaped Mounts, down to the Ten Yama Kings of Diyu. Pairs the five pilgrims' exile-and-redemption trajectories with Wu Cheng'en's institutional satire of Daoist–Buddhist patronage (~40% of the 81 tribulations stem from runaway celestial mounts/servants) and the Wuxing Five-Element inner-alchemy (Neidan) matrix.",
+  "note": "Maps the syncretic Three-Realm hierarchy of Wu Cheng'en's Journey to the West (Ch. 1–100): ten ordered strata descending from Tathagata Buddha's Western Paradise and the Daoist Three Pure Ones through Bodhisattvas, the Jade Emperor's Lingxiao Palace, Heavenly Generals, Civil Bureaucrats, Mortal Imperial Thrones, Dragon Kings and Earth Gods, Mortal Pilgrims, Unclaimed Mountain Demons and Escaped Mounts, down to the Ten Yama Kings of Diyu. Pairs the five pilgrims' exile-and-redemption trajectories with Wu Cheng'en's institutional satire of Daoist–Buddhist patronage and the Wuxing Five-Element inner-alchemy (Neidan) matrix.",
   "stops": [
     { "name": "Western Paradise & Three Pure Ones", "at": [504, 178], "major": true, "note": "Tier I apex: Tathagata Buddha (Ru Lai), Taishang Laojun (Laozi), and Yuanshi Tianzun." },
     { "name": "Bodhisattvas & Great Sages", "at": [504, 238], "major": true, "note": "Tier II intercessors: Guanyin of Mount Putuo, Manjushri, Samantabhadra, and Patriarch Subodhi (Subhuti)." },
@@ -35,7 +37,7 @@
     { "name": "Mortal Pilgrims & Monks", "at": [504, 614], "major": true, "note": "Tier VIII scripture-seekers: Tang Sanzang (Golden Cicada incarnate) and White Dragon Horse (Bailongma)." },
     { "name": "Mountain Demons & Escaped Mounts", "at": [504, 690], "major": true, "note": "Tier IX tribulations: Bull Demon King, Red Boy, White Bone Demon, Golden & Silver Horn, Six-Eared Macaque, Yellowbrow." },
     { "name": "Ten Yama Kings & Diyu Underworld", "at": [504, 752], "major": true, "note": "Tier X judicial underworld: Ledger of Life & Death struck out by Sun Wukong (Ch. 3) and visited by Taizong (Ch. 10)." },
-    { "name": "Daoist vs. Buddhist Patronage", "at": [1110, 224], "major": true, "note": "Institutional rivalry and the Escaped-Mount Patronage Loop driving ~40% of the 81 tribulations." },
+    { "name": "Daoist vs. Buddhist Patronage", "at": [1110, 224], "major": true, "note": "Compare the patrons who reclaim their creatures with Guanyin’s recruitment of Red Boy. The register in chapter 99 counts ordeals, sometimes several for one adversary." },
     { "name": "Wuxing Five-Element Pilgrim Alchemy", "at": [1110, 620], "major": true, "note": "Neidan correspondence linking Metal (Wukong), Wood (Bajie), Earth (Wujing), Fire (Red Boy), and Water (Bailongma & Sanzang)." }
   ],
   "spec": {
@@ -192,7 +194,7 @@
         "domain": "Wild Caves & 81 Tribulations",
         "role": "Self-made demon kings & truant celestial beasts wielding stolen immortal treasures",
         "exemplars": "Bull Demon King · Red Boy · White Bone Demon · Golden & Silver Horn · Six-Eared Macaque · Yellowbrow",
-        "note": "Divides sharply between unclaimed monsters Wukong kills outright (White Bone Demon, Six-Eared Macaque) and truant mounts/boys reclaimed unharmed by Laozi, Guanyin, Manjushri, Samantabhadra, and Maitreya."
+        "note": "Wukong kills the White Bone Demon and the Six-Eared Macaque. Guanyin recovers her escaped goldfish but takes Red Boy into service for the first time."
       },
       {
         "rank": 10,
@@ -339,14 +341,14 @@
       }
     ],
     "threatRail": {
-      "label": "ESCAPED MOUNTS · ~40%",
+      "label": "CELESTIAL PATRONS",
       "title": "Celestial Patronage & Escaped Mounts Rail",
       "subtitle": "Upper Realms Feeding the 81 Tribulations",
       "color": "#6c3b8e",
       "sourceTiers": [1, 2, 3, 4],
       "targetTiers": [9],
       "connectAt": "top",
-      "note": "Roughly 40% of the major demons along the 81 tribulations descend directly from Tiers I–IV as truant mounts, furnace boys, or star lords (Laozi's Green Ox & Horn Kings, Guanyin's Goldfish, Manjushri's Blue Lion, Maitreya's Yellowbrow) and are reclaimed unharmed by their patrons."
+      "note": "Several opponents are mounts or attendants of celestial figures. Guanyin retrieves her goldfish in chapter 49. The list of ordeals in chapter 99 does not classify adversaries by patron."
     },
     "splitPanel": {
       "title": "II · DAOIST HEAVEN VS. BUDDHIST PARADISE",
@@ -384,12 +386,12 @@
       ],
       "synthesis": {
         "id": "patronage-loop",
-        "name": "The Escaped-Mount Patronage Loop (~40% of 81 Tribulations)",
+        "name": "Patrons, escaped mounts and new recruits",
         "worlds": "Tiers I–IV to Tier IX",
         "accent": "#6c3b8e",
         "pips": ["#c48d10", "#9c2f24", "#6c3b8e", "#343c46"],
-        "text": "Wu Cheng'en's sharpest bureaucratic satire: rootless mountain monsters lacking heavenly sponsors (White Bone Demon, Spider Spirits, Six-Eared Macaque) are struck dead by Wukong, whereas ~40% of major demon-kings are truant celestial mounts or attendants whisked home unpunished by their patrons just before the fatal blow.",
-        "status": "Immunity tracks celestial pedigree — exposing Ming court corruption",
+        "text": "One satirical reading contrasts the fate of the White Bone Demon in chapter 27 with the retrieval of Guanyin’s goldfish in chapter 49. Red Boy complicates the pattern. In chapter 42 Guanyin takes a new attendant into service. Prior employment cannot explain every reprieve.",
+        "status": "Celestial patronage offers one possible explanation for reprieves.",
         "note": "Examples include Laozi's Green Ox & Golden/Silver Horn (Ch. 32–35, 50–52), Guanyin's Goldfish & Jinmao Hou (Ch. 47–49, 71), Maitreya's Yellowbrow (Ch. 65–66), and Manjushri/Samantabhadra/Buddha's Lion-Camel trio (Ch. 74–77)."
       }
     },
@@ -498,7 +500,7 @@
           "title": "81-Tribulation Mandate",
           "badge": "KARMA AUDIT · CH. 99",
           "accent": "#6c3b8e",
-          "text": "Tathagata's Five-Element Palm & sacred 9x9 ordeal quota; Guanyin drops the party at Heaven-Reaching River for the 81st trial."
+          "text": "Guanyin sends word that one trial remains. The Eight Vajras set the pilgrims down by the Heaven-Reaching River."
         }
       ]
     }
@@ -549,7 +551,7 @@
           "value": 2,
           "id": "patronage-trials",
           "label": "III · Escaped-Mount Trials (Ch. 23–98)",
-          "detail": "~40% of the 81 tribulations stem from upper-heaven mounts recalled unpunished"
+          "detail": "Some former adversaries return to patrons. Others enter service for the first time."
         },
         {
           "value": 3,
@@ -607,7 +609,7 @@
       },
       {
         "id": "escaped-mount-patronage",
-        "label": "Escaped-Mount Impunity Loop (~40%)",
+        "label": "Patronage and reprieve",
         "note": "Spotlights the right-flank patronage rail linking Tiers I–IV heavenly patrons directly to Tier IX demon kings across the 81 trials.",
         "mode": "patronage",
         "step": 2

@@ -85,5 +85,5 @@ test("Pax’s birth precedes the rescue and Cassius survives Io but dies before 
   const { event, ordered } = chronology("red-rising");
   ordered("triumph-betrayal", "pax-birth", "attica-rescue-phobos", "pax-intro");
   ordered("io-bleeding-place", "fall-of-heliopolis", "sack-garter-hangar-17b", "garter");
-  assert.match(event("sack-garter-hangar-17b").locator, /Chapter 84/);
+  assert.match(event("sack-garter-hangar-17b").locator, /Chapters 83–84 .*Hangar 17B/);
 });

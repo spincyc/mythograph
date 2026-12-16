@@ -1,0 +1,311 @@
+{
+  "id": "verification-v7/novels",
+  "title": "Dublin, London and the European novel",
+  "targets": [
+    "research/expansion-v3/crime-and-punishment.json",
+    "research/expansion/great-expectations.json",
+    "research/expansion-v4/last-man.json",
+    "research/expansion-v4/madame-bovary.json",
+    "research/expansion-v2/master-and-margarita.json",
+    "data/mrs-dalloway-timeline/geography.json",
+    "data/ulysses-timeline/geography.json"
+  ],
+  "confidence": "Each decision applies to the cited edition or record. Partial and indirect evidence leaves the uncited details unconfirmed.",
+  "summary": "Review of 14 checks in 7 groups. Associated atlas edits span 5 files.",
+  "counts": {
+    "groups": 7,
+    "checks": 14,
+    "priorWithoutText": 0,
+    "highlights": 3,
+    "overlap": 0,
+    "additional": 11,
+    "byEvidence": {
+      "passage": 14
+    },
+    "byDecision": {
+      "correct": 9,
+      "qualify": 4,
+      "retain": 1
+    },
+    "urls": 7,
+    "changedFiles": 5
+  },
+  "reviews": [
+    {
+      "id": "crime-and-punishment",
+      "check": 2,
+      "at": "Part V, chapters 1 and 3, Luzhin’s visit and the memorial meal",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "passage",
+      "resolution": "Give Lebeziatnikov’s testimony two observation points. He recognizes the hundred-rouble note at close range while Luzhin is preparing the open gift of ten. From farther away he can follow Luzhin moving the folded note between his hands and slipping it into Sonia’s pocket, although he concedes how hard it would be to identify its value from the window.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Crime and Punishment, part V, chapter III, Luzhin’s challenge and Lebeziatnikov’s account of changing positions",
+          "url": "https://www.gutenberg.org/cache/epub/2554/pg2554-images.html"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "great-expectations",
+      "check": 2,
+      "at": "Chapter XXXVII, the agreement with Clarriker",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "Add the omitted £250 down payment for Herbert’s position to the transaction list. Pip signs private articles with the merchant and pays half of his £500 immediately. Separate this outflow from the £500 he received, his commitments at specified dates and the payments contingent on inheriting property.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Great Expectations, chapter XXXVII, private articles with the merchant for Herbert",
+          "url": "https://www.gutenberg.org/cache/epub/1400/pg1400-images.html"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "last-man",
+      "check": 3,
+      "at": "Volume III, the approach to Dijon and the gate count",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "The advance marker misclassifies the end of July as a forecast. Lionel looks back and says the party had entered Dijon by then, but later dates the arrival of eighty emigrants to 1 August. Preserve both dates for one arrival. Thirty deaths over the week leave fifty at the Jura on the second day of onward travel.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Mary Shelley, The Last Man, volume III, chapter VII, retrospective account, Dijon gates and Jura halt",
+          "url": "https://www.gutenberg.org/cache/epub/18247/pg18247-images.html"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "madame-bovary",
+      "check": 2,
+      "at": "II.12, lines 7243–7248 and 7377–7392, escape plan",
+      "priorWithoutText": false,
+      "highlight": true,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "At II.12, lines 7243–7248, Rodolphe raises the question of Berthe and Emma explicitly includes her. Limit the omission to the later itinerary and luggage arrangements in lines 7377–7392. The silence makes the plan troubling but cannot establish a separate decision to abandon her.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Gustave Flaubert, Madame Bovary, Eleanor Marx Aveling translation, Gutenberg 2413",
+          "url": "https://www.gutenberg.org/cache/epub/2413/pg2413.txt"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "master-and-margarita",
+      "check": 1,
+      "at": "Chapters 2–3, pages 47 and 49, compared with chapter 16, opening",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "Add a conflicting time for the cavalry crossing within the Jerusalem narrative. Pilate heads for the garden immediately after the crossing at about ten in the morning, an hour the professor repeats in Moscow. Chapter 16 places the same interruption of Pilate’s path near noon and also associates noon with his proclamation. Preserve both readings without moving the Moscow conversation or inventing another crossing.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Bulgakov, Master and Margarita, Russian text, end of chapter 2, opening of chapter 3 and chapter 16, pp. 47, 49 and 197–198",
+          "url": "https://www.bulgakov.ru/pdf/Master-i-Margarita.pdf"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "mrs-dalloway",
+      "check": 1,
+      "at": "Morning · Mall, ll. 647–70",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "The first two readings precede the eleven strokes. Bowley’s toffee guess coincides with the car entering the gates as the plane holds the crowd’s attention. Updated the event to preserve the parallel action and distinguish the guesses.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Woolf, Project Gutenberg 71865, plain text",
+          "url": "https://www.gutenberg.org/cache/epub/71865/pg71865.txt"
+        }
+      ],
+      "changes": [
+        "data/mrs-dalloway-timeline/geography.json"
+      ]
+    },
+    {
+      "id": "mrs-dalloway",
+      "check": 2,
+      "at": "Noon · Bedroom and Harley Street, ll. 3072–85",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "passage",
+      "resolution": "At noon the dress and the Harley Street walk coincide. Rezia’s tentative judgement about the house leads into the narrator’s explicit identification of the car. The entry now distinguishes the scopes of the two statements.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Woolf, Project Gutenberg 71865, plain text",
+          "url": "https://www.gutenberg.org/cache/epub/71865/pg71865.txt"
+        }
+      ],
+      "changes": [
+        "data/mrs-dalloway-timeline/geography.json"
+      ]
+    },
+    {
+      "id": "mrs-dalloway",
+      "check": 3,
+      "at": "Afternoon · Rooms opposite, ll. 4179–4209",
+      "priorWithoutText": false,
+      "highlight": true,
+      "decision": "retain",
+      "evidence": "passage",
+      "resolution": "The second clock follows Big Ben by two minutes at lines 4198–4206. Its sound brings practical matters back into focus, including the glasses for ices. The window entry already distinguishes this stated lag from the chart’s reconstructed afternoon hour.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Woolf, Project Gutenberg 71865, plain text",
+          "url": "https://www.gutenberg.org/cache/epub/71865/pg71865.txt"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "mrs-dalloway",
+      "check": 4,
+      "at": "Rezia and Peter · Bedroom and street, ll. 4922–82",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "passage",
+      "resolution": "The six strokes come after the fall. The apron prompts Rezia’s memory of a flag at Venice. The ambulance then elicits Peter’s civic pride. Added both responses without identifying its passenger from Peter’s limited knowledge.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Woolf, Project Gutenberg 71865, plain text",
+          "url": "https://www.gutenberg.org/cache/epub/71865/pg71865.txt"
+        }
+      ],
+      "changes": [
+        "data/mrs-dalloway-timeline/geography.json"
+      ]
+    },
+    {
+      "id": "mrs-dalloway",
+      "check": 5,
+      "at": "Party · The little room, ll. 6027–45 and 6099–6118",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "qualify",
+      "evidence": "passage",
+      "resolution": "The empty chairs retain the shapes of the Prime Minister and Lady Bruton. The news reaches Clarissa secondhand and she imagines the fall physically. The clock continues beyond the count of three. The room entry leaves the precise hour open.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Woolf, Project Gutenberg 71865, plain text",
+          "url": "https://www.gutenberg.org/cache/epub/71865/pg71865.txt"
+        }
+      ],
+      "changes": [
+        "data/mrs-dalloway-timeline/geography.json"
+      ]
+    },
+    {
+      "id": "ulysses",
+      "check": 2,
+      "at": "Lotus Eaters through Ithaca, ll. 3910–25, 4733–34, 5814–16, 28326–33",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "Ithaca returns to the running tap and the partly used lemon soap. Lines 28326–28333 mark the purchase as unpaid thirteen hours on. Added the later use to the episode entry. The chemist agrees to later payment. Bloom moves the soap from his hip pocket to his handkerchief pocket in Hades and back in Aeolus, then finds it there in Lestrygonians. On the strand he smells it at his waistcoat. The matrix now follows these changes and the timeline places his wash while the kettle heats, before the cocoa.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Joyce, Project Gutenberg 4300, line numbers in the plain text",
+          "url": "https://www.gutenberg.org/cache/epub/4300/pg4300.txt"
+        }
+      ],
+      "changes": [
+        "data/ulysses-matrix/geography.json",
+        "data/ulysses-timeline/geography.json"
+      ]
+    },
+    {
+      "id": "ulysses",
+      "check": 3,
+      "at": "Lestrygonians and Wandering Rocks, ll. 7182, 10535–38, 10948, 11661–62, 12181",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "The handbill starts in a YMCA distributor’s hand. At lines 11660–11662 it is the quays that seem to sail west. Lines 10948–10951 and 12181 give the paper an eastward course. Extended the locator and clarified the change in perspective. The paragraph about the handbill interrupts Kernan’s thoughts. His glance in the next paragraph is at his own reflection. Revised the matrix to keep the westward motion of the quays in the narration without making Kernan an eyewitness.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Joyce, Project Gutenberg 4300, line numbers in the plain text",
+          "url": "https://www.gutenberg.org/cache/epub/4300/pg4300.txt"
+        }
+      ],
+      "changes": [
+        "data/ulysses-matrix/geography.json",
+        "data/ulysses-timeline/geography.json"
+      ]
+    },
+    {
+      "id": "ulysses",
+      "check": 4,
+      "at": "Circe, ll. 25480–92 and 25712–24, with Ithaca, ll. 31068–69",
+      "priorWithoutText": false,
+      "highlight": true,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "In Circe, Bloom watches over Stephen after Carr’s blow. The silent reader at the wall is an eleven-year-old apparition. Ithaca gives Rudy’s birthday as 29 December 1893, making the corresponding age on 16 June 1904 ten. The event now carries both measures and their different contexts. The stage directions have Carr strike Stephen before Bloom attends to him. The matrix now places Bloom on guard after the blow as the eleven-year-old reader appears.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Joyce, Project Gutenberg 4300, line numbers in the plain text",
+          "url": "https://www.gutenberg.org/cache/epub/4300/pg4300.txt"
+        }
+      ],
+      "changes": [
+        "data/ulysses-matrix/geography.json",
+        "data/ulysses-timeline/geography.json"
+      ]
+    },
+    {
+      "id": "ulysses",
+      "check": 5,
+      "at": "Lestrygonians and Penelope, ll. 8367–68 and 32820–59",
+      "priorWithoutText": false,
+      "highlight": false,
+      "decision": "correct",
+      "evidence": "passage",
+      "resolution": "Howth is the setting of the proposal in the two memories. Molly recalls prompting Bloom and delaying her reply. Ithaca gives the separate marriage date of 8 October 1888. Changed the event name and both route references.",
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Joyce, Project Gutenberg 4300, line numbers in the plain text",
+          "url": "https://www.gutenberg.org/cache/epub/4300/pg4300.txt"
+        }
+      ],
+      "changes": [
+        "data/ulysses-timeline/geography.json",
+        "data/ulysses-timeline/vol-01-bloomsday-16-june-1904-full-day.json",
+        "data/ulysses-timeline/vol-06-part-iii-nostos-00-00-03-00.json"
+      ]
+    }
+  ],
+  "selfCheck": "import json, hashlib\nfrom pathlib import Path\np=Path('research/verification-v7/novels.json')\nr=json.loads((p.parent/'register.json').read_text(encoding='utf-8'))\nassert hashlib.sha256(p.read_bytes()).hexdigest()==r['files'][p.stem]\nassert hashlib.sha256(p.with_suffix('.md').read_bytes()).hexdigest()==json.loads(p.read_text(encoding='utf-8'))['briefSha256']\nprint('PASS', p.stem)\n",
+  "baseline": "6cf9272541ec49570f1a8e152e046f7a113ba943",
+  "briefSha256": "c1789ffae0c5cabe119288ee4e02ead10995d3a6700ec48e5dc4901912a4f17d"
+}

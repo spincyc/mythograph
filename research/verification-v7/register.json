@@ -1,0 +1,2315 @@
+{
+  "id": "verification-v7/register",
+  "title": "Evidence and corrections across the corpus",
+  "targets": [
+    "research/verification-v7/epic.json",
+    "research/verification-v7/malazan.json",
+    "research/verification-v7/kingdoms.json",
+    "research/verification-v7/speculative.json",
+    "research/verification-v7/worlds.json",
+    "research/verification-v7/fantastic.json",
+    "research/verification-v7/american.json",
+    "research/verification-v7/classics.json",
+    "research/verification-v7/novels.json",
+    "research/verification-v7/traditions.json",
+    "research/verification-v7/narrators.json",
+    "research/verification-v7/media.json",
+    "research/verification-v7/tchaikovsky.json",
+    "research/verification-v7/stephenson.json",
+    "research/verification-v7/kay.json"
+  ],
+  "confidence": "Each decision applies to the cited edition or record. Partial and indirect evidence leaves the uncited details unconfirmed.",
+  "summary": "Reviewed 565 checks in 141 groups. The review covers all 443 checks previously without a text citation and all 60 highlights. With 21 in both sets, that gives 482 distinct checks, plus 83 additional reviews. Changes reach 365 atlas files in 58 groups.",
+  "counts": {
+    "groups": 141,
+    "checks": 565,
+    "priorWithoutText": 443,
+    "highlights": 60,
+    "overlap": 21,
+    "additional": 83,
+    "byEvidence": {
+      "document": 37,
+      "indirect": 59,
+      "partial": 309,
+      "passage": 160
+    },
+    "byDecision": {
+      "correct": 289,
+      "disputed": 12,
+      "qualify": 148,
+      "retain": 116
+    },
+    "urls": 1513,
+    "changedFiles": 365
+  },
+  "directory": {
+    "a-brightness-long-ago": {
+      "prior": "../verification-v6/kay.md#a-brightness-long-ago",
+      "review": null,
+      "checks": []
+    },
+    "dolls-house": {
+      "prior": "../verification-v6/stage.md#dolls-house",
+      "review": null,
+      "checks": []
+    },
+    "a-song-for-arbonne": {
+      "prior": "../verification-v6/kay.md#a-song-for-arbonne",
+      "review": "kay.md#a-song-for-arbonne",
+      "checks": [
+        3,
+        4
+      ]
+    },
+    "asoiaf": {
+      "prior": "../verification-v6/epic.md#asoiaf",
+      "review": "epic.md#asoiaf",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "tale-two-cities": {
+      "prior": "../verification-v6/britain.md#tale-two-cities",
+      "review": null,
+      "checks": []
+    },
+    "shared-worlds": {
+      "prior": "../verification-v6/worldbooks.md#shared-worlds",
+      "review": "tchaikovsky.md#shared-worlds",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "elder-race": {
+      "prior": "../verification-v6/worldbooks.md#elder-race",
+      "review": "tchaikovsky.md#elder-race",
+      "checks": [
+        1
+      ]
+    },
+    "all-the-seas-of-the-world": {
+      "prior": "../verification-v6/kay.md#all-the-seas-of-the-world",
+      "review": "kay.md#all-the-seas-of-the-world",
+      "checks": [
+        1
+      ]
+    },
+    "owl-creek": {
+      "prior": "../verification-v6/stories.md#owl-creek",
+      "review": null,
+      "checks": []
+    },
+    "anathem": {
+      "prior": "../verification-v6/speculative.md#anathem",
+      "review": "speculative.md#anathem",
+      "checks": [
+        3,
+        4,
+        5
+      ]
+    },
+    "anna-karenina": {
+      "prior": "../verification-v6/europe.md#anna-karenina",
+      "review": null,
+      "checks": []
+    },
+    "argonautica": {
+      "prior": "../verification-v6/poetry.md#argonautica",
+      "review": null,
+      "checks": []
+    },
+    "eighty-days": {
+      "prior": "../verification-v6/travel.md#eighty-days",
+      "review": null,
+      "checks": []
+    },
+    "beowulf": {
+      "prior": "../verification-v6/legends.md#beowulf",
+      "review": "traditions.md#beowulf",
+      "checks": [
+        2
+      ]
+    },
+    "between-two-fires": {
+      "prior": "../verification-v6/fantastic.md#between-two-fires",
+      "review": "fantastic.md#between-two-fires",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "beyond-this-dark-house": {
+      "prior": "../verification-v6/kay.md#beyond-this-dark-house",
+      "review": "kay.md#beyond-this-dark-house",
+      "checks": [
+        4
+      ]
+    },
+    "blood-meridian": {
+      "prior": "../verification-v6/border.md#blood-meridian",
+      "review": "american.md#blood-meridian",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "bomb-light": {
+      "prior": "../verification-v6/stephenson.md#bomb-light",
+      "review": "stephenson.md#bomb-light",
+      "checks": [
+        1,
+        2,
+        3
+      ]
+    },
+    "narnia": {
+      "prior": "../verification-v6/pilgrims.md#narnia",
+      "review": "fantastic.md#narnia",
+      "checks": [
+        7
+      ]
+    },
+    "space-trilogy": {
+      "prior": "../verification-v6/pilgrims.md#space-trilogy",
+      "review": "fantastic.md#space-trilogy",
+      "checks": [
+        7
+      ]
+    },
+    "gallic-war": {
+      "prior": "../verification-v6/history.md#gallic-war",
+      "review": null,
+      "checks": []
+    },
+    "carmilla-screw": {
+      "prior": "../verification-v6/stage.md#carmilla-screw",
+      "review": null,
+      "checks": []
+    },
+    "chickamauga": {
+      "prior": "../verification-v6/stories.md#chickamauga",
+      "review": null,
+      "checks": []
+    },
+    "children-of-earth-and-sky": {
+      "prior": "../verification-v6/kay.md#children-of-earth-and-sky",
+      "review": "kay.md#children-of-earth-and-sky",
+      "checks": [
+        4
+      ]
+    },
+    "children-of-time": {
+      "prior": "../verification-v6/tchaikovsky.md#children-of-time",
+      "review": "tchaikovsky.md#children-of-time",
+      "checks": [
+        1,
+        2,
+        3
+      ]
+    },
+    "crime-and-punishment": {
+      "prior": "../verification-v6/europe.md#crime-and-punishment",
+      "review": "novels.md#crime-and-punishment",
+      "checks": [
+        2
+      ]
+    },
+    "cryptonomicon": {
+      "prior": "../verification-v6/stephenson.md#cryptonomicon",
+      "review": "stephenson.md#cryptonomicon",
+      "checks": [
+        1,
+        2,
+        3
+      ]
+    },
+    "dark": {
+      "prior": "../verification-v6/memory.md#dark",
+      "review": "speculative.md#dark",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "dead-souls": {
+      "prior": "../verification-v6/europe.md#dead-souls",
+      "review": null,
+      "checks": []
+    },
+    "dogs-of-war": {
+      "prior": "../verification-v6/tchaikovsky.md#dogs-of-war",
+      "review": "tchaikovsky.md#dogs-of-war",
+      "checks": [
+        2,
+        3
+      ]
+    },
+    "don-quixote": {
+      "prior": "../verification-v6/travel.md#don-quixote",
+      "review": null,
+      "checks": []
+    },
+    "bible": {
+      "prior": "../verification-v6/scripture.md#bible",
+      "review": "traditions.md#bible",
+      "checks": [
+        5
+      ]
+    },
+    "dracula": {
+      "prior": "../verification-v6/classics.md#dracula",
+      "review": "classics.md#dracula",
+      "checks": [
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "red-chamber": {
+      "prior": "../verification-v6/asia.md#red-chamber",
+      "review": null,
+      "checks": []
+    },
+    "dune": {
+      "prior": "../verification-v6/worlds.md#dune",
+      "review": "worlds.md#dune",
+      "checks": [
+        1,
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    "earthsea": {
+      "prior": "../verification-v6/fantastic.md#earthsea",
+      "review": "fantastic.md#earthsea",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    "echoes-of-the-fall": {
+      "prior": "../verification-v6/tchaikovsky.md#echoes-of-the-fall",
+      "review": "tchaikovsky.md#echoes-of-the-fall",
+      "checks": [
+        3,
+        4
+      ]
+    },
+    "empire-of-salt": {
+      "prior": "../verification-v6/kingdoms.md#empire-of-salt",
+      "review": "kingdoms.md#empire-of-salt",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "shahnameh": {
+      "prior": "../verification-v6/legends.md#shahnameh",
+      "review": null,
+      "checks": []
+    },
+    "firefall": {
+      "prior": "../verification-v6/memory.md#firefall",
+      "review": "speculative.md#firefall",
+      "checks": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "foundation": {
+      "prior": "../verification-v6/worlds.md#foundation",
+      "review": "worlds.md#foundation",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "frankenstein": {
+      "prior": "../verification-v6/britain.md#frankenstein",
+      "review": null,
+      "checks": []
+    },
+    "kafka": {
+      "prior": "../verification-v6/media.md#kafka",
+      "review": null,
+      "checks": []
+    },
+    "germinal": {
+      "prior": "../verification-v6/europe.md#germinal",
+      "review": null,
+      "checks": []
+    },
+    "gormenghast": {
+      "prior": "../verification-v6/fantastic.md#gormenghast",
+      "review": "fantastic.md#gormenghast",
+      "checks": [
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    "gravitys-rainbow": {
+      "prior": "../verification-v6/pynchon.md#gravitys-rainbow",
+      "review": "american.md#gravitys-rainbow",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "great-expectations": {
+      "prior": "../verification-v6/britain.md#great-expectations",
+      "review": "novels.md#great-expectations",
+      "checks": [
+        2
+      ]
+    },
+    "gulliver": {
+      "prior": "../verification-v6/travel.md#gulliver",
+      "review": null,
+      "checks": []
+    },
+    "editorial-and-screen": {
+      "prior": "../verification-v6/kayextras.md#editorial-and-screen",
+      "review": "kay.md#editorial-and-screen",
+      "checks": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        12,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "essays": {
+      "prior": "../verification-v6/kayextras.md#essays",
+      "review": "kay.md#essays",
+      "checks": [
+        11,
+        27
+      ]
+    },
+    "short-fiction": {
+      "prior": "../verification-v6/kayextras.md#short-fiction",
+      "review": "kay.md#short-fiction",
+      "checks": [
+        5,
+        6
+      ]
+    },
+    "hamlet": {
+      "prior": "../verification-v6/stage.md#hamlet",
+      "review": null,
+      "checks": []
+    },
+    "heart-of-darkness": {
+      "prior": "../verification-v6/travel.md#heart-of-darkness",
+      "review": null,
+      "checks": []
+    },
+    "herodotus": {
+      "prior": "../verification-v6/history.md#herodotus",
+      "review": "narrators.md#herodotus",
+      "checks": [
+        2
+      ]
+    },
+    "hierarchy": {
+      "prior": "../verification-v6/series.md#hierarchy",
+      "review": "worlds.md#hierarchy",
+      "checks": [
+        2,
+        5
+      ]
+    },
+    "hindoo-tales": {
+      "prior": "../verification-v6/asia.md#hindoo-tales",
+      "review": null,
+      "checks": []
+    },
+    "house-of-leaves": {
+      "prior": "../verification-v6/speculative.md#house-of-leaves",
+      "review": "speculative.md#house-of-leaves",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "hyperion": {
+      "prior": "../verification-v6/memory.md#hyperion",
+      "review": "speculative.md#hyperion",
+      "checks": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "ibn-battuta": {
+      "prior": "../verification-v6/history.md#ibn-battuta",
+      "review": null,
+      "checks": []
+    },
+    "inherent-vice": {
+      "prior": "../verification-v6/pynchon.md#inherent-vice",
+      "review": "american.md#inherent-vice",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "invisible-cities": {
+      "prior": "../verification-v6/media.md#invisible-cities",
+      "review": null,
+      "checks": []
+    },
+    "jane-eyre": {
+      "prior": "../verification-v6/britain.md#jane-eyre",
+      "review": null,
+      "checks": []
+    },
+    "pilgrims-progress": {
+      "prior": "../verification-v6/pilgrims.md#pilgrims-progress",
+      "review": "fantastic.md#pilgrims-progress",
+      "checks": [
+        5
+      ]
+    },
+    "borges": {
+      "prior": "../verification-v6/media.md#borges",
+      "review": null,
+      "checks": []
+    },
+    "journey-to-the-west": {
+      "prior": "../verification-v6/classics.md#journey-to-the-west",
+      "review": "classics.md#journey-to-the-west",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "jataka-tales": {
+      "prior": "../verification-v6/sacred.md#jataka-tales",
+      "review": null,
+      "checks": []
+    },
+    "kalevala": {
+      "prior": "../verification-v6/sacred.md#kalevala",
+      "review": null,
+      "checks": []
+    },
+    "kebra-nagast": {
+      "prior": "../verification-v6/sacred.md#kebra-nagast",
+      "review": null,
+      "checks": []
+    },
+    "king-lear": {
+      "prior": "../verification-v6/stage.md#king-lear",
+      "review": null,
+      "checks": []
+    },
+    "kojiki": {
+      "prior": "../verification-v6/sacred.md#kojiki",
+      "review": null,
+      "checks": []
+    },
+    "laxdaela": {
+      "prior": "../verification-v6/stories.md#laxdaela",
+      "review": null,
+      "checks": []
+    },
+    "malory": {
+      "prior": "../verification-v6/history.md#malory",
+      "review": "narrators.md#malory",
+      "checks": [
+        1
+      ]
+    },
+    "liaisons": {
+      "prior": "../verification-v6/stories.md#liaisons",
+      "review": null,
+      "checks": []
+    },
+    "les-miserables": {
+      "prior": "../verification-v6/europe.md#les-miserables",
+      "review": null,
+      "checks": []
+    },
+    "little-big": {
+      "prior": "../verification-v6/fantastic.md#little-big",
+      "review": "fantastic.md#little-big",
+      "checks": [
+        2,
+        5,
+        6
+      ]
+    },
+    "lost": {
+      "prior": "../verification-v6/media.md#lost",
+      "review": "media.md#lost",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "low-town": {
+      "prior": "../verification-v6/speculative.md#low-town",
+      "review": "speculative.md#low-town",
+      "checks": [
+        2,
+        3
+      ]
+    },
+    "macbeth": {
+      "prior": "../verification-v6/stage.md#macbeth",
+      "review": null,
+      "checks": []
+    },
+    "madame-bovary": {
+      "prior": "../verification-v6/europe.md#madame-bovary",
+      "review": "novels.md#madame-bovary",
+      "checks": [
+        2
+      ]
+    },
+    "made-things": {
+      "prior": "../verification-v6/worldbooks.md#made-things",
+      "review": "tchaikovsky.md#made-things",
+      "checks": [
+        1,
+        2
+      ]
+    },
+    "malazan": {
+      "prior": "../verification-v6/malazan.md#malazan",
+      "review": "malazan.md#malazan",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        33,
+        34,
+        35
+      ]
+    },
+    "martin-fierro": {
+      "prior": "../verification-v6/sacred.md#martin-fierro",
+      "review": null,
+      "checks": []
+    },
+    "mason-dixon": {
+      "prior": "../verification-v6/pynchon.md#mason-dixon",
+      "review": "american.md#mason-dixon",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "metamorphoses": {
+      "prior": "../verification-v6/poetry.md#metamorphoses",
+      "review": null,
+      "checks": []
+    },
+    "middle-earth": {
+      "prior": "../verification-v6/epic.md#middle-earth",
+      "review": "epic.md#middle-earth",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "middlemarch": {
+      "prior": "../verification-v6/britain.md#middlemarch",
+      "review": null,
+      "checks": []
+    },
+    "moby-dick": {
+      "prior": "../verification-v6/classics.md#moby-dick",
+      "review": "classics.md#moby-dick",
+      "checks": [
+        4,
+        5,
+        6
+      ]
+    },
+    "moll-flanders": {
+      "prior": "../verification-v6/travel.md#moll-flanders",
+      "review": null,
+      "checks": []
+    },
+    "mrs-dalloway": {
+      "prior": "../verification-v6/modern.md#mrs-dalloway",
+      "review": "novels.md#mrs-dalloway",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "rizal": {
+      "prior": "../verification-v6/asia.md#rizal",
+      "review": "traditions.md#rizal",
+      "checks": [
+        2
+      ]
+    },
+    "hundred-years": {
+      "prior": "../verification-v6/travel.md#hundred-years",
+      "review": "narrators.md#hundred-years",
+      "checks": [
+        1,
+        2,
+        3
+      ]
+    },
+    "orlando-furioso": {
+      "prior": "../verification-v6/poetry.md#orlando-furioso",
+      "review": null,
+      "checks": []
+    },
+    "os-sertoes": {
+      "prior": "../verification-v6/sacred.md#os-sertoes",
+      "review": null,
+      "checks": []
+    },
+    "othello": {
+      "prior": "../verification-v6/stage.md#othello",
+      "review": null,
+      "checks": []
+    },
+    "outer-dark": {
+      "prior": "../verification-v6/border.md#outer-dark",
+      "review": "american.md#outer-dark",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "outer-wilds": {
+      "prior": "../verification-v6/media.md#outer-wilds",
+      "review": "media.md#outer-wilds",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "pan-tadeusz": {
+      "prior": "../verification-v6/stories.md#pan-tadeusz",
+      "review": null,
+      "checks": []
+    },
+    "panchatantra": {
+      "prior": "../verification-v6/sacred.md#panchatantra",
+      "review": null,
+      "checks": []
+    },
+    "papyrus-of-ani": {
+      "prior": "../verification-v6/sacred.md#papyrus-of-ani",
+      "review": null,
+      "checks": []
+    },
+    "paradise-lost": {
+      "prior": "../verification-v6/poetry.md#paradise-lost",
+      "review": "narrators.md#paradise-lost",
+      "checks": [
+        2
+      ]
+    },
+    "pedro-paramo": {
+      "prior": "../verification-v6/travel.md#pedro-paramo",
+      "review": "narrators.md#pedro-paramo",
+      "checks": [
+        2,
+        3,
+        4
+      ]
+    },
+    "piranesi": {
+      "prior": "../verification-v6/memory.md#piranesi",
+      "review": "speculative.md#piranesi",
+      "checks": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "pirate-freedom": {
+      "prior": "../verification-v6/memory.md#pirate-freedom",
+      "review": "speculative.md#pirate-freedom",
+      "checks": [
+        2,
+        3,
+        4
+      ]
+    },
+    "parallel-lives": {
+      "prior": "../verification-v6/history.md#parallel-lives",
+      "review": null,
+      "checks": []
+    },
+    "eddas": {
+      "prior": "../verification-v6/legends.md#eddas",
+      "review": null,
+      "checks": []
+    },
+    "poe": {
+      "prior": "../verification-v6/stage.md#poe",
+      "review": null,
+      "checks": []
+    },
+    "popol-vuh": {
+      "prior": "../verification-v6/legends.md#popol-vuh",
+      "review": null,
+      "checks": []
+    },
+    "pride-prejudice": {
+      "prior": "../verification-v6/britain.md#pride-prejudice",
+      "review": null,
+      "checks": []
+    },
+    "rashomon": {
+      "prior": "../verification-v6/media.md#rashomon",
+      "review": null,
+      "checks": []
+    },
+    "reamde-and-fall": {
+      "prior": "../verification-v6/stephenson.md#reamde-and-fall",
+      "review": "stephenson.md#reamde-and-fall",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "red-rising": {
+      "prior": "../verification-v6/worlds.md#red-rising",
+      "review": "worlds.md#red-rising",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "three-body": {
+      "prior": "../verification-v6/worlds.md#three-body",
+      "review": "worlds.md#three-body",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "obra-dinn": {
+      "prior": "../verification-v6/media.md#obra-dinn",
+      "review": "media.md#obra-dinn",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "river-of-stars": {
+      "prior": "../verification-v6/kay.md#river-of-stars",
+      "review": "kay.md#river-of-stars",
+      "checks": [
+        2
+      ]
+    },
+    "robinson-crusoe": {
+      "prior": "../verification-v6/travel.md#robinson-crusoe",
+      "review": null,
+      "checks": []
+    },
+    "three-kingdoms": {
+      "prior": "../verification-v6/asia.md#three-kingdoms",
+      "review": null,
+      "checks": []
+    },
+    "service-model": {
+      "prior": "../verification-v6/worldbooks.md#service-model",
+      "review": "tchaikovsky.md#service-model",
+      "checks": [
+        2
+      ]
+    },
+    "seveneves": {
+      "prior": "../verification-v6/stephenson.md#seveneves",
+      "review": "stephenson.md#seveneves",
+      "checks": [
+        1,
+        2,
+        3
+      ]
+    },
+    "shadows-of-the-apt": {
+      "prior": "../verification-v6/tchaikovsky.md#shadows-of-the-apt",
+      "review": "tchaikovsky.md#shadows-of-the-apt",
+      "checks": [
+        5,
+        6,
+        7,
+        10,
+        11,
+        14
+      ]
+    },
+    "sherlock-holmes": {
+      "prior": "../verification-v6/britain.md#sherlock-holmes",
+      "review": null,
+      "checks": []
+    },
+    "snow-crash": {
+      "prior": "../verification-v6/stephenson.md#snow-crash",
+      "review": "stephenson.md#snow-crash",
+      "checks": [
+        2,
+        3
+      ]
+    },
+    "spoon-river": {
+      "prior": "../verification-v6/stories.md#spoon-river",
+      "review": null,
+      "checks": []
+    },
+    "collaborations": {
+      "prior": "../verification-v6/shorter.md#collaborations",
+      "review": "stephenson.md#collaborations",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        13
+      ]
+    },
+    "shorter-works": {
+      "prior": "../verification-v6/shorter.md#shorter-works",
+      "review": "stephenson.md#shorter-works",
+      "checks": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        15,
+        16,
+        17
+      ]
+    },
+    "suttree": {
+      "prior": "../verification-v6/border.md#suttree",
+      "review": "american.md#suttree",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "tacitus": {
+      "prior": "../verification-v6/history.md#tacitus",
+      "review": null,
+      "checks": []
+    },
+    "termination-shock": {
+      "prior": "../verification-v6/stephenson.md#termination-shock",
+      "review": "stephenson.md#termination-shock",
+      "checks": [
+        1,
+        2,
+        3
+      ]
+    },
+    "terra-ignota": {
+      "prior": "../verification-v6/series.md#terra-ignota",
+      "review": "worlds.md#terra-ignota",
+      "checks": [
+        5,
+        7
+      ]
+    },
+    "terrible-worlds": {
+      "prior": "../verification-v6/worldbooks.md#terrible-worlds",
+      "review": "tchaikovsky.md#terrible-worlds",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "simplicissimus": {
+      "prior": "../verification-v6/travel.md#simplicissimus",
+      "review": null,
+      "checks": []
+    },
+    "aeneid": {
+      "prior": "../verification-v6/classics.md#aeneid",
+      "review": "classics.md#aeneid",
+      "checks": [
+        4,
+        5
+      ]
+    },
+    "euripides": {
+      "prior": "../verification-v6/stage.md#euripides",
+      "review": null,
+      "checks": []
+    },
+    "banished": {
+      "prior": "../verification-v6/kingdoms.md#banished",
+      "review": "kingdoms.md#banished",
+      "checks": [
+        3,
+        6,
+        7,
+        8,
+        10
+      ]
+    },
+    "baroque-cycle": {
+      "prior": "../verification-v6/stephenson.md#baroque-cycle",
+      "review": "stephenson.md#baroque-cycle",
+      "checks": [
+        1,
+        2,
+        3
+      ]
+    },
+    "bas-lag": {
+      "prior": "../verification-v6/fantastic.md#bas-lag",
+      "review": "fantastic.md#bas-lag",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "betrothed": {
+      "prior": "../verification-v6/europe.md#betrothed",
+      "review": null,
+      "checks": []
+    },
+    "early-novels": {
+      "prior": "../verification-v6/stephenson.md#early-novels",
+      "review": "stephenson.md#early-novels",
+      "checks": [
+        1,
+        2
+      ]
+    },
+    "black-company": {
+      "prior": "../verification-v6/annals.md#black-company",
+      "review": "kingdoms.md#black-company",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "marco-polo": {
+      "prior": "../verification-v6/history.md#marco-polo",
+      "review": null,
+      "checks": []
+    },
+    "babel": {
+      "prior": "../verification-v6/fantastic.md#babel",
+      "review": "fantastic.md#babel",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "border-trilogy": {
+      "prior": "../verification-v6/border.md#border-trilogy",
+      "review": "american.md#border-trilogy",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "broken-earth": {
+      "prior": "../verification-v6/fantastic.md#broken-earth",
+      "review": "fantastic.md#broken-earth",
+      "checks": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "broken-empire": {
+      "prior": "../verification-v6/series.md#broken-empire",
+      "review": "worlds.md#broken-empire",
+      "checks": [
+        5,
+        6,
+        7
+      ]
+    },
+    "brothers-karamazov": {
+      "prior": "../verification-v6/europe.md#brothers-karamazov",
+      "review": null,
+      "checks": []
+    },
+    "canterbury-tales": {
+      "prior": "../verification-v6/poetry.md#canterbury-tales",
+      "review": null,
+      "checks": []
+    },
+    "zafon": {
+      "prior": "../verification-v6/memory.md#zafon",
+      "review": "speculative.md#zafon",
+      "checks": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "covenant": {
+      "prior": "../verification-v6/annals.md#covenant",
+      "review": "kingdoms.md#covenant",
+      "checks": [
+        5,
+        8,
+        9,
+        11,
+        12,
+        13
+      ]
+    },
+    "coldfire": {
+      "prior": "../verification-v6/annals.md#coldfire",
+      "review": "kingdoms.md#coldfire",
+      "checks": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "conference-of-the-birds": {
+      "prior": "../verification-v6/sacred.md#conference-of-the-birds",
+      "review": null,
+      "checks": []
+    },
+    "monte-cristo": {
+      "prior": "../verification-v6/classics.md#monte-cristo",
+      "review": "classics.md#monte-cristo",
+      "checks": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "culture": {
+      "prior": "../verification-v6/speculative.md#culture",
+      "review": "speculative.md#culture",
+      "checks": [
+        4
+      ]
+    },
+    "dandelion-dynasty": {
+      "prior": "../verification-v6/series.md#dandelion-dynasty",
+      "review": "worlds.md#dandelion-dynasty",
+      "checks": [
+        4,
+        5
+      ]
+    },
+    "decameron": {
+      "prior": "../verification-v6/poetry.md#decameron",
+      "review": "narrators.md#decameron",
+      "checks": [
+        3,
+        4
+      ]
+    },
+    "diamond-age": {
+      "prior": "../verification-v6/stephenson.md#diamond-age",
+      "review": "stephenson.md#diamond-age",
+      "checks": [
+        1,
+        2,
+        3
+      ]
+    },
+    "divine-comedy": {
+      "prior": "../verification-v6/classics.md#divine-comedy",
+      "review": "classics.md#divine-comedy",
+      "checks": [
+        2,
+        4,
+        5
+      ]
+    },
+    "dying-earth": {
+      "prior": "../verification-v6/fantastic.md#dying-earth",
+      "review": "fantastic.md#dying-earth",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "elric": {
+      "prior": "../verification-v6/annals.md#elric",
+      "review": "kingdoms.md#elric",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "empty-throne": {
+      "prior": "../verification-v6/speculative.md#empty-throne",
+      "review": "speculative.md#empty-throne",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "gilgamesh": {
+      "prior": "../verification-v6/legends.md#gilgamesh",
+      "review": null,
+      "checks": []
+    },
+    "sundiata": {
+      "prior": "../verification-v6/sacred.md#sundiata",
+      "review": "traditions.md#sundiata",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "expanse": {
+      "prior": "../verification-v6/worlds.md#expanse",
+      "review": "worlds.md#expanse",
+      "checks": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        10
+      ]
+    },
+    "expert-system": {
+      "prior": "../verification-v6/tchaikovsky.md#expert-system",
+      "review": "tchaikovsky.md#expert-system",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "faerie-queene": {
+      "prior": "../verification-v6/history.md#faerie-queene",
+      "review": "narrators.md#faerie-queene",
+      "checks": [
+        6
+      ]
+    },
+    "final-architecture": {
+      "prior": "../verification-v6/tchaikovsky.md#final-architecture",
+      "review": "tchaikovsky.md#final-architecture",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "fionavar": {
+      "prior": "../verification-v6/kay.md#fionavar",
+      "review": "kay.md#fionavar",
+      "checks": [
+        6
+      ]
+    },
+    "first-law": {
+      "prior": "../verification-v6/kingdoms.md#first-law",
+      "review": "kingdoms.md#first-law",
+      "checks": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "mabinogion": {
+      "prior": "../verification-v6/stories.md#mabinogion",
+      "review": null,
+      "checks": []
+    },
+    "golden-ass": {
+      "prior": "../verification-v6/poetry.md#golden-ass",
+      "review": null,
+      "checks": []
+    },
+    "gatsby-shandy": {
+      "prior": "../verification-v6/travel.md#gatsby-shandy",
+      "review": null,
+      "checks": []
+    },
+    "green-bone": {
+      "prior": "../verification-v6/epic.md#green-bone",
+      "review": "epic.md#green-bone",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "home-world": {
+      "prior": "../verification-v6/stories.md#home-world",
+      "review": "narrators.md#home-world",
+      "checks": [
+        3
+      ]
+    },
+    "iliad": {
+      "prior": "../verification-v6/classics.md#iliad",
+      "review": "classics.md#iliad",
+      "checks": [
+        4,
+        5
+      ]
+    },
+    "the-last-light-of-the-sun": {
+      "prior": "../verification-v6/kay.md#the-last-light-of-the-sun",
+      "review": null,
+      "checks": []
+    },
+    "last-man": {
+      "prior": "../verification-v6/britain.md#last-man",
+      "review": "novels.md#last-man",
+      "checks": [
+        3
+      ]
+    },
+    "library-trilogy": {
+      "prior": "../verification-v6/series.md#library-trilogy",
+      "review": "worlds.md#library-trilogy",
+      "checks": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "the-lions-of-al-rassan": {
+      "prior": "../verification-v6/kay.md#the-lions-of-al-rassan",
+      "review": "kay.md#the-lions-of-al-rassan",
+      "checks": [
+        4
+      ]
+    },
+    "locked-tomb": {
+      "prior": "../verification-v6/speculative.md#locked-tomb",
+      "review": "speculative.md#locked-tomb",
+      "checks": [
+        2,
+        3,
+        4
+      ]
+    },
+    "lusiads": {
+      "prior": "../verification-v6/poetry.md#lusiads",
+      "review": null,
+      "checks": []
+    },
+    "mahabharata": {
+      "prior": "../verification-v6/asia.md#mahabharata",
+      "review": null,
+      "checks": []
+    },
+    "master-and-margarita": {
+      "prior": "../verification-v6/europe.md#master-and-margarita",
+      "review": "novels.md#master-and-margarita",
+      "checks": [
+        1
+      ]
+    },
+    "merchant-of-venice": {
+      "prior": "../verification-v6/stage.md#merchant-of-venice",
+      "review": null,
+      "checks": []
+    },
+    "moonstone": {
+      "prior": "../verification-v6/britain.md#moonstone",
+      "review": null,
+      "checks": []
+    },
+    "udolpho": {
+      "prior": "../verification-v6/stories.md#udolpho",
+      "review": null,
+      "checks": []
+    },
+    "name-of-the-rose": {
+      "prior": "../verification-v6/classics.md#name-of-the-rose",
+      "review": "classics.md#name-of-the-rose",
+      "checks": [
+        1,
+        2,
+        5
+      ]
+    },
+    "nibelungenlied": {
+      "prior": "../verification-v6/legends.md#nibelungenlied",
+      "review": null,
+      "checks": []
+    },
+    "odyssey": {
+      "prior": "../verification-v6/classics.md#odyssey",
+      "review": "classics.md#odyssey",
+      "checks": [
+        4,
+        5
+      ]
+    },
+    "open-window": {
+      "prior": "../verification-v6/stories.md#open-window",
+      "review": null,
+      "checks": []
+    },
+    "oresteia": {
+      "prior": "../verification-v6/poetry.md#oresteia",
+      "review": "narrators.md#oresteia",
+      "checks": [
+        2
+      ]
+    },
+    "pillow-book": {
+      "prior": "../verification-v6/sacred.md#pillow-book",
+      "review": "traditions.md#pillow-book",
+      "checks": [
+        3
+      ]
+    },
+    "elderlings": {
+      "prior": "../verification-v6/kingdoms.md#elderlings",
+      "review": "kingdoms.md#elderlings",
+      "checks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    "red-and-black": {
+      "prior": "../verification-v6/europe.md#red-and-black",
+      "review": null,
+      "checks": []
+    },
+    "rifters": {
+      "prior": "../verification-v6/memory.md#rifters",
+      "review": "speculative.md#rifters",
+      "checks": [
+        1,
+        2,
+        6
+      ]
+    },
+    "grettir": {
+      "prior": "../verification-v6/legends.md#grettir",
+      "review": null,
+      "checks": []
+    },
+    "sarantine-mosaic": {
+      "prior": "../verification-v6/kay.md#sarantine-mosaic",
+      "review": "kay.md#sarantine-mosaic",
+      "checks": [
+        3,
+        5
+      ]
+    },
+    "second-apocalypse": {
+      "prior": "../verification-v6/annals.md#second-apocalypse",
+      "review": "kingdoms.md#second-apocalypse",
+      "checks": [
+        2,
+        6,
+        8
+      ]
+    },
+    "signal-man": {
+      "prior": "../verification-v6/stories.md#signal-man",
+      "review": null,
+      "checks": []
+    },
+    "solar-cycle": {
+      "prior": "../verification-v6/memory.md#solar-cycle",
+      "review": "speculative.md#solar-cycle",
+      "checks": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "roland": {
+      "prior": "../verification-v6/stories.md#roland",
+      "review": null,
+      "checks": []
+    },
+    "sorcerers-house": {
+      "prior": "../verification-v6/memory.md#sorcerers-house",
+      "review": "speculative.md#sorcerers-house",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "stormlight": {
+      "prior": "../verification-v6/speculative.md#stormlight",
+      "review": "speculative.md#stormlight",
+      "checks": [
+        2,
+        4,
+        6,
+        9
+      ]
+    },
+    "story-of-an-hour": {
+      "prior": "../verification-v6/stories.md#story-of-an-hour",
+      "review": "narrators.md#story-of-an-hour",
+      "checks": [
+        3
+      ]
+    },
+    "burnt-njal": {
+      "prior": "../verification-v6/legends.md#burnt-njal",
+      "review": null,
+      "checks": []
+    },
+    "sun-eater": {
+      "prior": "../verification-v6/worlds.md#sun-eater",
+      "review": "worlds.md#sun-eater",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "genji": {
+      "prior": "../verification-v6/asia.md#genji",
+      "review": "traditions.md#genji",
+      "checks": [
+        3
+      ]
+    },
+    "heike": {
+      "prior": "../verification-v6/legends.md#heike",
+      "review": null,
+      "checks": []
+    },
+    "tempest": {
+      "prior": "../verification-v6/stage.md#tempest",
+      "review": null,
+      "checks": []
+    },
+    "theban-plays": {
+      "prior": "../verification-v6/poetry.md#theban-plays",
+      "review": null,
+      "checks": []
+    },
+    "thousand-nights": {
+      "prior": "../verification-v6/asia.md#thousand-nights",
+      "review": null,
+      "checks": []
+    },
+    "mandeville": {
+      "prior": "../verification-v6/history.md#mandeville",
+      "review": null,
+      "checks": []
+    },
+    "tyrant-philosophers": {
+      "prior": "../verification-v6/tchaikovsky.md#tyrant-philosophers",
+      "review": "tchaikovsky.md#tyrant-philosophers",
+      "checks": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "war-worlds": {
+      "prior": "../verification-v6/travel.md#war-worlds",
+      "review": null,
+      "checks": []
+    },
+    "wheel-of-time": {
+      "prior": "../verification-v6/epic.md#wheel-of-time",
+      "review": "epic.md#wheel-of-time",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    "the-wire": {
+      "prior": "../verification-v6/media.md#the-wire",
+      "review": "media.md#the-wire",
+      "checks": [
+        6
+      ]
+    },
+    "wizard-knight": {
+      "prior": "../verification-v6/memory.md#wizard-knight",
+      "review": "speculative.md#wizard-knight",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "woman-in-white": {
+      "prior": "../verification-v6/britain.md#woman-in-white",
+      "review": null,
+      "checks": []
+    },
+    "aegypt": {
+      "prior": "../verification-v6/fantastic.md#aegypt",
+      "review": "fantastic.md#aegypt",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "things-fall-apart": {
+      "prior": "../verification-v6/asia.md#things-fall-apart",
+      "review": "traditions.md#things-fall-apart",
+      "checks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "thucydides": {
+      "prior": "../verification-v6/history.md#thucydides",
+      "review": null,
+      "checks": []
+    },
+    "tigana": {
+      "prior": "../verification-v6/kay.md#tigana",
+      "review": "kay.md#tigana",
+      "checks": [
+        4
+      ]
+    },
+    "tom-jones": {
+      "prior": "../verification-v6/travel.md#tom-jones",
+      "review": null,
+      "checks": []
+    },
+    "treasure-island": {
+      "prior": "../verification-v6/travel.md#treasure-island",
+      "review": "narrators.md#treasure-island",
+      "checks": [
+        2
+      ]
+    },
+    "twin-peaks": {
+      "prior": "../verification-v6/media.md#twin-peaks",
+      "review": "media.md#twin-peaks",
+      "checks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "tain": {
+      "prior": "../verification-v6/legends.md#tain",
+      "review": null,
+      "checks": []
+    },
+    "ulysses": {
+      "prior": "../verification-v6/modern.md#ulysses",
+      "review": "novels.md#ulysses",
+      "checks": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "under-heaven": {
+      "prior": "../verification-v6/kay.md#under-heaven",
+      "review": null,
+      "checks": []
+    },
+    "vineland": {
+      "prior": "../verification-v6/pynchon.md#vineland",
+      "review": "american.md#vineland",
+      "checks": [
+        1,
+        2,
+        3
+      ]
+    },
+    "ramayana": {
+      "prior": "../verification-v6/asia.md#ramayana",
+      "review": null,
+      "checks": []
+    },
+    "war-and-peace": {
+      "prior": "../verification-v6/europe.md#war-and-peace",
+      "review": null,
+      "checks": []
+    },
+    "water-margin": {
+      "prior": "../verification-v6/sacred.md#water-margin",
+      "review": "traditions.md#water-margin",
+      "checks": [
+        2
+      ]
+    },
+    "sprawl": {
+      "prior": "../verification-v6/pilgrims.md#sprawl",
+      "review": "fantastic.md#sprawl",
+      "checks": [
+        1,
+        2,
+        3
+      ]
+    },
+    "winesburg": {
+      "prior": "../verification-v6/stories.md#winesburg",
+      "review": null,
+      "checks": []
+    },
+    "written-on-the-dark": {
+      "prior": "../verification-v6/kay.md#written-on-the-dark",
+      "review": "kay.md#written-on-the-dark",
+      "checks": [
+        4
+      ]
+    },
+    "wuthering-heights": {
+      "prior": "../verification-v6/britain.md#wuthering-heights",
+      "review": null,
+      "checks": []
+    },
+    "anabasis": {
+      "prior": "../verification-v6/history.md#anabasis",
+      "review": "narrators.md#anabasis",
+      "checks": [
+        2
+      ]
+    },
+    "ysabel": {
+      "prior": "../verification-v6/kay.md#ysabel",
+      "review": "kay.md#ysabel",
+      "checks": [
+        4,
+        5
+      ]
+    }
+  },
+  "changedFiles": [
+    "data/aegypt-timeline/geography.json",
+    "data/aegypt/aegypt-03.json",
+    "data/aegypt/aegypt-04.json",
+    "data/aeneid-timeline/geography.json",
+    "data/asoiaf-timeline/geography.json",
+    "data/asoiaf-timeline/vol-02-the-sworn-sword.json",
+    "data/asoiaf-timeline/vol-08-a-dance-with-dragons.json",
+    "data/asoiaf/book-02.json",
+    "data/asoiaf/book-04.json",
+    "data/asoiaf/book-05.json",
+    "data/asoiaf/dunk-01.json",
+    "data/asoiaf/dunk-02.json",
+    "data/asoiaf/dunk-03.json",
+    "data/babel-flow/geography.json",
+    "data/babel-timeline/geography.json",
+    "data/babel/babel-01.json",
+    "data/babel/babel-02.json",
+    "data/babel/babel-03.json",
+    "data/babel/babel-04.json",
+    "data/banished-timeline/geography.json",
+    "data/banished-timeline/vol-03-ruin.json",
+    "data/banished-timeline/vol-05-a-time-of-dread.json",
+    "data/banished-timeline/vol-06-a-time-of-blood.json",
+    "data/banished/blood.json",
+    "data/banished/courage.json",
+    "data/banished/dread.json",
+    "data/bas-lag/bl-02.json",
+    "data/bas-lag/bl-03.json",
+    "data/bas-lag/places.json",
+    "data/between-two-fires-itinerary/geography.json",
+    "data/between-two-fires/between-two-fires.json",
+    "data/black-company-timeline/geography.json",
+    "data/black-company-timeline/vol-01-the-black-company.json",
+    "data/black-company-timeline/vol-02-shadows-linger.json",
+    "data/black-company-timeline/vol-06-dreams-of-steel.json",
+    "data/black-company/bc-01.json",
+    "data/black-company/bc-02.json",
+    "data/black-company/bc-03.json",
+    "data/black-company/bc-04.json",
+    "data/black-company/bc-05.json",
+    "data/black-company/bc-06.json",
+    "data/black-company/bc-07.json",
+    "data/black-company/bc-08.json",
+    "data/black-company/bc-09.json",
+    "data/black-company/bc-10.json",
+    "data/black-company/geography.json",
+    "data/black-company/land.json",
+    "data/black-company/passages.json",
+    "data/black-company/places.json",
+    "data/blood-meridian-flow/geography.json",
+    "data/blood-meridian-timeline/geography.json",
+    "data/blood-meridian/bm-01.json",
+    "data/border-trilogy-itinerary/geography.json",
+    "data/border-trilogy-timeline/geography.json",
+    "data/border-trilogy/bt-01.json",
+    "data/border-trilogy/bt-02.json",
+    "data/border-trilogy/bt-03.json",
+    "data/broken-earth-timeline/geography.json",
+    "data/broken-earth/be-01.json",
+    "data/broken-earth/be-02.json",
+    "data/broken-earth/be-03.json",
+    "data/coldfire-timeline/geography.json",
+    "data/coldfire/coldfire-02.json",
+    "data/covenant-timeline/geography.json",
+    "data/covenant/last-01.json",
+    "data/covenant/last-02.json",
+    "data/covenant/last-03.json",
+    "data/covenant/last-04.json",
+    "data/covenant/places.json",
+    "data/covenant/second-01.json",
+    "data/dark-mandala/geography.json",
+    "data/dark-timeline/geography.json",
+    "data/dark-timeline/vol-01-season-1-nov-2019-1986-1953.json",
+    "data/dark-winden/season-1.json",
+    "data/dark-winden/season-2.json",
+    "data/dark-winden/season-3.json",
+    "data/divine-comedy-timeline/geography.json",
+    "data/divine-comedy-timeline/vol-01-inferno.json",
+    "data/divine-comedy-timeline/vol-02-purgatorio.json",
+    "data/divine-comedy/divine-02.json",
+    "data/dracula-timeline/geography.json",
+    "data/dracula/dracula-02.json",
+    "data/dracula/places.json",
+    "data/dune-arrakis/books/dune-02.json",
+    "data/dune-arrakis/books/dune-04.json",
+    "data/dune-genealogy/geography.json",
+    "data/dune-imperium/books/imperium-02.json",
+    "data/dune-timeline/geography.json",
+    "data/dune-timeline/vol-04-god-emperor-of-dune.json",
+    "data/dying-earth/de-01.json",
+    "data/dying-earth/de-02.json",
+    "data/dying-earth/de-03.json",
+    "data/dying-earth/de-04.json",
+    "data/earthsea-timeline/geography.json",
+    "data/earthsea/earthsea-01.json",
+    "data/earthsea/earthsea-02.json",
+    "data/earthsea/earthsea-03.json",
+    "data/earthsea/earthsea-04.json",
+    "data/earthsea/earthsea-05.json",
+    "data/earthsea/earthsea-06.json",
+    "data/elderlings-board/geography.json",
+    "data/elderlings-timeline/geography.json",
+    "data/elderlings-timeline/vol-02-royal-assassin.json",
+    "data/elderlings-timeline/vol-03-assassins-quest.json",
+    "data/elderlings-timeline/vol-04-ship-of-magic.json",
+    "data/elderlings-timeline/vol-13-blood-of-dragons.json",
+    "data/elderlings-timeline/vol-15-fools-quest.json",
+    "data/elderlings-timeline/vol-16-assassins-fate.json",
+    "data/elderlings/farseer-02.json",
+    "data/elderlings/farseer-03.json",
+    "data/elderlings/fitzfool-01.json",
+    "data/elderlings/fitzfool-02.json",
+    "data/elderlings/fitzfool-03.json",
+    "data/elderlings/liveship-01.json",
+    "data/elderlings/liveship-02.json",
+    "data/elderlings/liveship-03.json",
+    "data/elderlings/passages.json",
+    "data/elderlings/places.json",
+    "data/elderlings/rainwild-01.json",
+    "data/elderlings/rainwild-02.json",
+    "data/elderlings/rainwild-03.json",
+    "data/elderlings/rainwild-04.json",
+    "data/elderlings/tawny-01.json",
+    "data/elderlings/tawny-02.json",
+    "data/elderlings/tawny-03.json",
+    "data/elric-cosmology/geography.json",
+    "data/elric-timeline/geography.json",
+    "data/elric-timeline/vol-05-the-bane-of-the-black-sword.json",
+    "data/elric-timeline/vol-06-stormbringer.json",
+    "data/elric/elric-01.json",
+    "data/elric/elric-02.json",
+    "data/elric/elric-03.json",
+    "data/elric/elric-04.json",
+    "data/elric/elric-05.json",
+    "data/elric/elric-06.json",
+    "data/elric/places.json",
+    "data/empire-of-salt-darien/book-1-darien.json",
+    "data/empire-of-salt-darien/book-2-shiang.json",
+    "data/empire-of-salt-darien/book-3-the-sword-saint.json",
+    "data/empire-of-salt-timeline/geography.json",
+    "data/empire-of-salt/book-1-darien.json",
+    "data/empire-of-salt/book-2-shiang.json",
+    "data/empire-of-salt/book-3-the-sword-saint.json",
+    "data/empire-of-salt/geography.json",
+    "data/empire-of-salt/passages.json",
+    "data/empire-of-salt/places.json",
+    "data/expanse-rings/geography.json",
+    "data/expanse-rings/rings-03.json",
+    "data/expanse-rings/rings-05.json",
+    "data/expanse-rings/rings-08.json",
+    "data/expanse-rings/rings-09.json",
+    "data/expanse-timeline/geography.json",
+    "data/expanse-timeline/vol-01-leviathan-wakes.json",
+    "data/expanse-timeline/vol-04-cibola-burn.json",
+    "data/expanse-timeline/vol-09-leviathan-falls.json",
+    "data/expanse/exp-03.json",
+    "data/expanse/exp-05.json",
+    "data/expanse/exp-09.json",
+    "data/firefall-phase/geography.json",
+    "data/firefall-timeline/geography.json",
+    "data/firefall-timeline/vol-02-echopraxia.json",
+    "data/firefall/ff-01.json",
+    "data/firefall/ff-02.json",
+    "data/firefall/geography.json",
+    "data/firefall/passages.json",
+    "data/firefall/places.json",
+    "data/first-law-theaters/book-01.json",
+    "data/first-law-theaters/book-03.json",
+    "data/first-law-theaters/book-05.json",
+    "data/first-law/book-02.json",
+    "data/first-law/book-03.json",
+    "data/first-law/book-04.json",
+    "data/first-law/book-06.json",
+    "data/first-law/book-08.json",
+    "data/first-law/book-09.json",
+    "data/first-law/book-10.json",
+    "data/foundation-genealogy/geography.json",
+    "data/foundation-genealogy/lineages.json",
+    "data/foundation-phase/geography.json",
+    "data/foundation-timeline/geography.json",
+    "data/foundation-timeline/vol-03-foundation.json",
+    "data/foundation-trantor/books/02-forward-the-foundation.json",
+    "data/foundation-trantor/books/03-foundation.json",
+    "data/foundation-trantor/books/05-second-foundation.json",
+    "data/foundation/books/02-forward-the-foundation.json",
+    "data/foundation/books/03-foundation.json",
+    "data/foundation/books/05-second-foundation.json",
+    "data/gormenghast-outer/out-03.json",
+    "data/gormenghast/gh-01.json",
+    "data/gormenghast/gh-02.json",
+    "data/gormenghast/gh-03.json",
+    "data/gravitys-rainbow-phase/geography.json",
+    "data/gravitys-rainbow-timeline/geography.json",
+    "data/gravitys-rainbow/gr-01.json",
+    "data/gravitys-rainbow/gr-02.json",
+    "data/gravitys-rainbow/gr-04.json",
+    "data/green-bone-genealogy/geography.json",
+    "data/green-bone-janloon/jan-01.json",
+    "data/green-bone-janloon/jan-02.json",
+    "data/green-bone-janloon/jan-03.json",
+    "data/green-bone-ledger/geography.json",
+    "data/green-bone-timeline/geography.json",
+    "data/green-bone/gb-01.json",
+    "data/green-bone/gb-02.json",
+    "data/green-bone/gb-03.json",
+    "data/hyperion-genealogy/geography.json",
+    "data/hyperion-timeline/geography.json",
+    "data/hyperion-web/books/web-03.json",
+    "data/hyperion-web/books/web-04.json",
+    "data/hyperion-web/geography.json",
+    "data/hyperion-web/passages.json",
+    "data/hyperion-web/places.json",
+    "data/hyperion/books/hyp-02.json",
+    "data/hyperion/books/hyp-03.json",
+    "data/hyperion/books/hyp-04.json",
+    "data/hyperion/passages.json",
+    "data/hyperion/places.json",
+    "data/iliad-timeline/geography.json",
+    "data/inherent-vice-board/geography.json",
+    "data/inherent-vice-timeline/geography.json",
+    "data/inherent-vice/iv-01.json",
+    "data/inherent-vice/places.json",
+    "data/journey-to-the-west-hierarchy/geography.json",
+    "data/journey-to-the-west-timeline/geography.json",
+    "data/journey-to-the-west-timeline/vol-02-departure-from-changan-early-tribulation.json",
+    "data/journey-to-the-west-timeline/vol-04-vulture-peak-return-to-changan-ch-78-100.json",
+    "data/journey-to-the-west/jttw-01.json",
+    "data/journey-to-the-west/jttw-03.json",
+    "data/journey-to-the-west/jttw-04.json",
+    "data/little-big/book-02.json",
+    "data/little-big/book-03.json",
+    "data/little-big/book-05.json",
+    "data/little-big/book-06.json",
+    "data/malazan-timeline/geography.json",
+    "data/malazan-timeline/vol-01-forge-of-darkness.json",
+    "data/malazan-timeline/vol-02-fall-of-light.json",
+    "data/malazan-timeline/vol-03-dancers-lament.json",
+    "data/malazan-timeline/vol-05-kellanveds-reach.json",
+    "data/malazan-timeline/vol-06-forge-of-the-high-mage.json",
+    "data/malazan-timeline/vol-08-blood-follows.json",
+    "data/malazan-timeline/vol-11-the-healthy-dead.json",
+    "data/malazan-timeline/vol-12-midnight-tides.json",
+    "data/malazan-timeline/vol-13-gardens-of-the-moon.json",
+    "data/malazan-timeline/vol-14-deadhouse-gates.json",
+    "data/malazan-timeline/vol-17-the-bonehunters.json",
+    "data/malazan-timeline/vol-20-upon-a-dark-of-evil-overlords.json",
+    "data/malazan-timeline/vol-22-reapers-gale.json",
+    "data/malazan-timeline/vol-23-stonewielder.json",
+    "data/malazan-timeline/vol-25-orb-sceptre-throne.json",
+    "data/malazan-timeline/vol-26-dust-of-dreams.json",
+    "data/malazan-timeline/vol-29-assail.json",
+    "data/malazan-timeline/vol-30-the-god-is-not-willing.json",
+    "data/malazan-timeline/vol-31-no-life-forsaken.json",
+    "data/malazan-timeline/vol-32-legacies-of-betrayal.json",
+    "data/malazan/empire-04.json",
+    "data/malazan/fallen-01.json",
+    "data/malazan/fallen-06.json",
+    "data/mason-dixon-timeline/geography.json",
+    "data/mason-dixon/md-01.json",
+    "data/mason-dixon/md-02.json",
+    "data/mason-dixon/md-03.json",
+    "data/middle-earth-beleriand/silm-01.json",
+    "data/middle-earth-beleriand/silm-03.json",
+    "data/middle-earth-timeline/geography.json",
+    "data/middle-earth-timeline/vol-03-the-children-of-hurin.json",
+    "data/middle-earth-timeline/vol-04-the-fall-of-gondolin.json",
+    "data/middle-earth-timeline/vol-08-the-return-of-the-king.json",
+    "data/moby-dick-timeline/geography.json",
+    "data/monte-cristo-timeline/geography.json",
+    "data/monte-cristo/mc-02.json",
+    "data/mrs-dalloway-timeline/geography.json",
+    "data/name-of-the-rose-testimony/geography.json",
+    "data/name-of-the-rose-timeline/geography.json",
+    "data/name-of-the-rose-timeline/vol-03-days-6-7-malachi-finis-africae-and-fire.json",
+    "data/name-of-the-rose/levels.json",
+    "data/name-of-the-rose/rose-03.json",
+    "data/odyssey-timeline/geography.json",
+    "data/odyssey-timeline/vol-01-the-odyssey-full-poem-books-i-xxiv.json",
+    "data/odyssey-timeline/vol-04-the-return-ithaca-books-xiii-xxiv.json",
+    "data/outer-dark-timeline/geography.json",
+    "data/outer-dark/od-01.json",
+    "data/piranesi-concordance/geography.json",
+    "data/piranesi-epistemic/geography.json",
+    "data/piranesi-timeline/geography.json",
+    "data/piranesi/piranesi.json",
+    "data/pirate-freedom-forks/geography.json",
+    "data/pirate-freedom-timeline/geography.json",
+    "data/pirate-freedom/pirate-freedom.json",
+    "data/red-rising-mars/books/mars-01.json",
+    "data/red-rising-mercury/books/mercury-05.json",
+    "data/red-rising-timeline/geography.json",
+    "data/red-rising/passages.json",
+    "data/red-rising/rr-02.json",
+    "data/red-rising/rr-03.json",
+    "data/red-rising/rr-04.json",
+    "data/red-rising/rr-05.json",
+    "data/red-rising/rr-06.json",
+    "data/rifters-abyss/abyss-01.json",
+    "data/rifters-flow/geography.json",
+    "data/rifters-timeline/geography.json",
+    "data/rifters-timeline/vol-01-starfish.json",
+    "data/rifters-timeline/vol-03-ehemoth.json",
+    "data/second-apocalypse-cosmology/geography.json",
+    "data/second-apocalypse/aspect-03.json",
+    "data/second-apocalypse/aspect-04.json",
+    "data/second-apocalypse/geography.json",
+    "data/second-apocalypse/prince-02.json",
+    "data/solar-blue-green/books/short-01.json",
+    "data/solar-blue-green/books/short-03.json",
+    "data/solar-cycle-epistemic/geography.json",
+    "data/solar-cycle-timeline/geography.json",
+    "data/solar-cycle-timeline/vol-02-the-claw-of-the-conciliator.json",
+    "data/solar-whorl/books/long-01.json",
+    "data/solar-whorl/books/long-04.json",
+    "data/solar-whorl/books/short-03.json",
+    "data/sorcerers-house-testimony/geography.json",
+    "data/sorcerers-house-timeline/geography.json",
+    "data/sorcerers-house/geography.json",
+    "data/sun-eater-emesh/books/emesh-01.json",
+    "data/sun-eater-genealogy/geography.json",
+    "data/sun-eater-timeline/geography.json",
+    "data/sun-eater-worlds/books/worlds-07.json",
+    "data/sun-eater/sun-01.json",
+    "data/sun-eater/sun-02.json",
+    "data/sun-eater/sun-07.json",
+    "data/suttree-concordance/geography.json",
+    "data/suttree/suttree-01.json",
+    "data/three-body-galaxy/gal-02.json",
+    "data/three-body-galaxy/gal-03.json",
+    "data/three-body-galaxy/geography.json",
+    "data/three-body-galaxy/passages.json",
+    "data/three-body-phase/geography.json",
+    "data/three-body-sol/tb-01.json",
+    "data/three-body-sol/tb-02.json",
+    "data/three-body-sol/tb-03.json",
+    "data/three-body-timeline/geography.json",
+    "data/ulysses-matrix/geography.json",
+    "data/ulysses-timeline/geography.json",
+    "data/ulysses-timeline/vol-01-bloomsday-16-june-1904-full-day.json",
+    "data/ulysses-timeline/vol-06-part-iii-nostos-00-00-03-00.json",
+    "data/vineland-testimony/geography.json",
+    "data/vineland-timeline/geography.json",
+    "data/vineland/vl-01.json",
+    "data/wheel-of-time-timeline/geography.json",
+    "data/wheel-of-time-timeline/vol-06-the-fires-of-heaven.json",
+    "data/wheel-of-time-timeline/vol-07-lord-of-chaos.json",
+    "data/wheel-of-time-timeline/vol-09-the-path-of-daggers.json",
+    "data/wheel-of-time-timeline/vol-11-crossroads-of-twilight.json",
+    "data/wheel-of-time-timeline/vol-12-knife-of-dreams.json",
+    "data/wheel-of-time-timeline/vol-15-a-memory-of-light.json",
+    "data/wheel-of-time/books/wot-02.json",
+    "data/wheel-of-time/books/wot-07.json",
+    "data/wheel-of-time/books/wot-08.json",
+    "data/wheel-of-time/books/wot-11.json",
+    "data/wheel-of-time/books/wot-12.json",
+    "data/wizard-knight-cosmology/geography.json",
+    "data/wizard-knight-mythgarthr/books/wk-02.json",
+    "data/wizard-knight-timeline/geography.json",
+    "data/wizard-knight-worlds/books/wk-02.json",
+    "data/zafon-timeline/geography.json",
+    "data/zafon/angels-game.json",
+    "data/zafon/geography.json",
+    "data/zafon/labyrinth-of-the-spirits.json",
+    "data/zafon/places.json",
+    "data/zafon/prisoner-of-heaven.json"
+  ],
+  "files": {
+    "epic": "c04f58ae26d9bcb863eaf8dd3f8d3070af9703cf2cc5b6f97ad816b5fad26f25",
+    "malazan": "808c91e020246a16676f1a28440a58be9df8cbbb663571c84f2e0785e514af44",
+    "kingdoms": "d4219dcbddc444681872f6019cad90597802ca58113663da36160f4df6ce7be6",
+    "speculative": "b5f3a0680764c6c1591272963e5148b5d8567178b8e87b21c9d7a96b72d092f3",
+    "worlds": "5f2c93decf762db5632a29daa23e85f531191cb07d10bb0c5f66ba174203a196",
+    "fantastic": "b2ea013778fe33687722e9ebe4b907db55df14283ea4ada680442e8342733740",
+    "american": "af0ba076bdc913f1c8e967d89dada6c740af623bd73a43f3541d3a7a67b95839",
+    "classics": "a028cbc8ab83c12f102a3e8e511e3280b11fbd668000577c3059bff16916a44a",
+    "novels": "c56b8acdefa0e1c8808b24d301984dd0bf9ebd46e3599a5afce189cb330c5beb",
+    "traditions": "b92cc091db79475e7c40095f38fb5fd9d0aa0dd9fa4ff0d9d35fd9c2f21e492b",
+    "narrators": "9b18443e495f0714e27a21b13ccba9a0b4d5c368c92272df8e109748e735250e",
+    "media": "a382178848aaa1661f56468c096bdf0a052591693502f5d4db83bf2842af9caf",
+    "tchaikovsky": "369fd6ac537714e2e102ce21b71f508ae9b8c56062f5b3fb663b25e5d5470f89",
+    "stephenson": "a83e3f68ba36bf8860b1e2c0ef8e8dfaba5cb0e33ae585dc6c0ed2c0593cf1b8",
+    "kay": "dd0e7a890a5b21e9685a01e0ff7ea8ca9d4005d28c9751fd2b6a003b30f57295"
+  },
+  "selfCheck": "import json, hashlib, re\nfrom collections import Counter\nfrom pathlib import Path\nfrom urllib.parse import urlsplit\n\ndef read(path):\n    return json.loads(Path(path).read_text(encoding='utf-8'))\n\ndef digest(path):\n    return hashlib.sha256(Path(path).read_bytes()).hexdigest()\n\ndef counts(reviews):\n    return dict(groups=len({r['id'] for r in reviews}), checks=len(reviews),\n                priorWithoutText=sum(r['priorWithoutText'] for r in reviews),\n                highlights=sum(r['highlight'] for r in reviews),\n                overlap=sum(r['highlight'] and r['priorWithoutText'] for r in reviews),\n                additional=sum(not (r['highlight'] or r['priorWithoutText']) for r in reviews),\n                byEvidence=dict(sorted(Counter(r['evidence'] for r in reviews).items())),\n                byDecision=dict(sorted(Counter(r['decision'] for r in reviews).items())),\n                urls=len({s['url'] for r in reviews for s in r['sources']}),\n                changedFiles=len({p for r in reviews for p in r['changes']}))\n\ndef check():\n    if not __debug__:\n        raise RuntimeError('Enable Python assertions')\n    root = Path('research')\n    out = root / 'verification-v7'\n    reg = read(out / 'register.json')\n    earlier = root / 'verification-v6'\n    index = read(root / 'INDEX.json')\n    wave = [r for r in index['dossiers'] if r['wave'] == 42]\n    assert [r['path'] for r in wave] == next(b['paths'] for b in index['batches'] if b['wave'] == 42)\n    assert {Path(r['path']).stem for r in wave} == set(reg['files']) | {'register'}\n    prior = {w['id']: (p.stem, w) for p in earlier.glob('*.json') for w in read(p).get('works', [])}\n    assert len(prior) == 235\n    marked = {(r['id'], r['check']) for group in read(earlier / 'register.json')['highlights'].values() for r in group}\n    missing = {(k, i) for k, (_, w) in prior.items() for i, c in enumerate(w['checks'], 1)\n               if all(w['sources'][ref-1]['kind'] != 'text' for ref in c['refs'])}\n    assert (len(missing), len(marked), len(missing | marked)) == (443, 60, 482)\n    seen, covered, paths = {}, {}, set()\n    for item in wave:\n        p = Path(item['path'])\n        page = read(p)\n        assert page['briefSha256'] == digest(item['brief'])\n        assert all(page[f] == item[f] for f in ['title', 'confidence', 'summary', 'targets', 'baseline'])\n        md = Path(item['brief']).read_text(encoding='utf-8')\n        anchors = re.findall(r'<a id=\"([^\"]+)\"></a>', md)\n        assert len(anchors) == len(set(anchors))\n        if p.stem == 'register':\n            continue\n        assert digest(p) == reg['files'][p.stem]\n        assert counts(page['reviews']) == page['counts']\n        for r in page['reviews']:\n            key = k, n = (r['id'], r['check'])\n            assert key not in seen and k in prior and type(n) is int\n            seen[key] = r\n            stem, w = prior[k]\n            assert 1 <= n <= len(w['checks'])\n            assert r['at'] == w['checks'][n-1]['at']\n            assert r['priorWithoutText'] == (key in missing) and r['highlight'] == (key in marked)\n            assert r['decision'] in ['correct', 'qualify', 'disputed', 'retain', 'open']\n            assert r['evidence'] in ['passage', 'partial', 'document', 'indirect', 'unavailable']\n            assert r['resolution'].strip() and (r['sources'] or r['evidence'] == 'unavailable')\n            assert len(r['changes']) == len(set(r['changes']))\n            assert f'{k}-{n}' in anchors and f'../verification-v6/{stem}.md#{k}-{n}' in md\n            assert covered.setdefault(k, p.stem) == p.stem\n            assert len(r['sources']) == len({s['url'] for s in r['sources']}), key\n            for s in r['sources']:\n                u = urlsplit(s['url'])\n                assert s['label'].strip() and u.scheme in ('https', 'http') and u.netloc\n                assert s['kind'] in ['text', 'author', 'publisher', 'criticism', 'guide', 'community', 'reference']\n            for x in r['changes']:\n                assert x.startswith('data/') and '..' not in Path(x).parts and Path(x).is_file()\n                assert '../../' + x in md\n                paths.add(x)\n    assert missing | marked <= seen.keys()\n    assert counts(list(seen.values())) == reg['counts']\n    assert sorted(paths) == reg['changedFiles']\n    assert set(reg['directory']) == prior.keys()\n    home = (out / 'register.md').read_text(encoding='utf-8')\n    for k, (stem, w) in prior.items():\n        entry = reg['directory'][k]\n        assert entry['prior'] == f'../verification-v6/{stem}.md#{k}'\n        assert entry['prior'] in home\n        assert entry['checks'] == sorted(n for name, n in seen if name == k)\n        if k in covered:\n            assert entry['review'] == covered[k] + '.md#' + k and entry['review'] in home\n        else:\n            assert entry['review'] is None\n    print('PASS', reg['counts'])\ncheck()\n\n",
+  "baseline": "6cf9272541ec49570f1a8e152e046f7a113ba943",
+  "briefSha256": "0bf412f7953b75d722397991baf9498a2561463059a48eb44ebe76d5d8be891e"
+}

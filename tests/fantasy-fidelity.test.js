@@ -71,19 +71,20 @@ test("Shiang distinguishes the published direction from the estimated intermedia
   cited(d, party, "penguin.co.uk/books/");
 });
 
-test("Sen’s burial opens Jade War, sixteen months after Lan’s burial", () => {
+test("The eve of Sen’s burial opens Jade War, sixteen months after Lan’s burial", () => {
   const g = timeline("green-bone");
   const funeral = event(g, "gb-kaul-sen-dies");
   const session = g.sessions.find((s) => s.eventId === funeral.id);
   assert.ok(session.t0 <= funeral.t && session.t1 >= funeral.t);
   assert.equal(session.name, funeral.name);
-  assert.match(funeral.date, /16 months/);
+  assert.match(funeral.date, /16 months after Lan’s burial/);
+  assert.match(funeral.note, /Heaven Awaiting Cemetery.*Widow’s Park.*next day/);
   assert.equal(volume("green-bone", 2).routes[0].stops[0], funeral.name);
   assert.equal(g.events.find((e) => e.books.includes("Jade War")).id, funeral.id);
   const tree = data("green-bone-genealogy/geography");
   const sen = tree.nodes.find((n) => n.name === "Kaul Sen");
+  assert.match(sen.note, /eve of his funeral, sixteen months after Lan’s burial/);
   for (const [d, r] of [[tree, sen], [g, funeral]]) {
-    assert.match(r.note, /sixteen months/);
     cited(d, r, "bingebooks.com/book/jade-war");
   }
 });

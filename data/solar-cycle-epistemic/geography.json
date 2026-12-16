@@ -11,7 +11,10 @@
     "https://en.wikipedia.org/wiki/The_Book_of_the_New_Sun",
     "https://wolfewiki.com/pmwiki/pmwiki.php?n=Main.TheBookOfTheLongSun",
     "https://en.wikipedia.org/wiki/The_Book_of_the_Short_Sun",
-    "https://www.isfdb.org/cgi-bin/ea.cgi?171"
+    "https://www.isfdb.org/cgi-bin/ea.cgi?171",
+    "https://fakegeekboy.wordpress.com/2024/03/18/gene-wolfes-solar-cycle-part-3-a-short-sun-coming-full-circle/",
+    "https://www.propagule.co/musings-motes/babbies-horn-s",
+    "https://mbc1955.wordpress.com/2018/09/05/a-lycanthrope-in-wolfs-clothing-gene-wolfes-return-to-the-whorl/"
   ],
   "note": "Maps cognitive containment across Urth (Severian's alzabo gestalt), The Whorl (Typhon/Pas Mainframe pantheon riding mortal vessels), and Blue & Green (Silkhorn's Neighbor-mediated fusion vs. Inhumi blood-imprinting), indexed to a three-tier Wolfean confidence ledger.",
   "stops": [
@@ -26,10 +29,10 @@
     { "name": "Scylla", "at": [603, 363], "note": "Patron goddess of Viron (Cilinia), rides Chenille; fragmented godhead widely inferred as Blue's Mother." },
     { "name": "Kypris", "at": [722, 328], "note": "Goddess of love allied with Pas; rides Chenille and inferred as earthly conduit through Hyacinth." },
     { "name": "Patera Silk", "at": [735, 480], "major": true, "note": "Augur and Calde of Viron; strongly inferred cold-storage Embryo Vault clone or genetic son of Typhon/Pas." },
-    { "name": "Silkhorn (Patera Silk's Body)", "at": [286, 709], "major": true, "note": "Patera Silk's scarred body infused with Neighbor dream-essence and Horn's soul/voice, wearing the 'Rajan of Gaon' mask." },
-    { "name": "Horn's Soul & Voice", "at": [286, 746], "major": true, "note": "Died in the Pit of the Neighbors on Green; re-animated inside Silk's grieving body to narrate Short Sun." },
-    { "name": "Krait (Inhumu)", "at": [621, 662], "note": "Male inhumu imprinted on Horn's blood; fierce surrogate 'son' who rescues Silkhorn from the Pit and dies on Green." },
-    { "name": "Jahlee (Inhuma)", "at": [621, 729], "note": "Female inhuma imprinted on boyhood Sinew's blood (and later Silkhorn); dies in Nettle's arms on Blue." },
+    { "name": "Silkhorn (Patera Silk's Body)", "at": [286, 709], "major": true, "note": "The Rajan of Gaon speaks as Horn but has Silk’s body. How their identities coexist remains disputed." },
+    { "name": "Horn's Soul & Voice", "at": [286, 746], "major": true, "note": "Krait helps Horn out of the pit on Blue. The mortal wound and the Neighbor’s offer come later on Green." },
+    { "name": "Krait (Inhumu)", "at": [621, 662], "note": "Krait helps Horn at the pit on Blue and dies on Green. Jahlee traces her son’s human traits to the blood she took from Sinew." },
+    { "name": "Jahlee (Inhuma)", "at": [621, 729], "note": "Jahlee tells Nettle how feeding on the infant Sinew shaped Krait. She dies on Lizard Island after attacking Nettle." },
     { "name": "Babbie (Hus)", "at": [621, 797], "note": "Loyal tusked hus of Blue bound empathetically to Silkhorn across Neighbor astral dream-walks." }
   ],
   "spec": {
@@ -165,13 +168,13 @@
         "strokeStyle": "dashed",
         "labelPos": "top",
         "badge": "ASTRAL",
-        "note": "Permeable alien dream-essence granted in the Pit on Green; enables astral projection across Blue, Green, the Whorl, and back to Young Severian on Urth.",
+        "note": "A Neighbor offers to carry the mortally wounded Horn from Green to Silk on the Whorl. The narrator also travels in dreams with the inhumi. The relation between those experiences is uncertain.",
         "relatedIds": ["claim-2", "claim-9", "severian-hull"]
       },
       {
         "id": "horn-soul-core",
         "label": "HORN'S SOUL & VOICE",
-        "sublabel": "Pit on Green · Or Dissociated Silk?",
+        "sublabel": "Horn’s voice or Silk’s?",
         "shape": "capsule",
         "cx": 0.326,
         "cy": 0.844,
@@ -183,7 +186,7 @@
         "labelPos": "inner",
         "badge": "CORE VOICE",
         "ref": 9,
-        "note": "Horn dies in the Pit of the Neighbors on Green; his memories and first-person voice inhabit Silk's body—or traumatized Silk fully adopts Horn's identity.",
+        "note": "The pit on Blue precedes the fatal wound on Green. One reading gives Horn a continuing voice in Silk’s body. Another has Silk adopt his dead student’s identity.",
         "relatedIds": ["claim-2", "claim-9", "ent-krait"]
       },
       {
@@ -393,7 +396,7 @@
       {
         "id": "ent-krait",
         "label": "Krait",
-        "sublabel": "Inhumu · Horn's blood",
+        "sublabel": "Inhumu · Jahlee’s son",
         "kind": "composite",
         "x": 0.752,
         "y": 0.720,
@@ -401,13 +404,13 @@
         "size": "sm",
         "labelAlign": "right",
         "labelWidth": 116,
-        "note": "Male inhumu imprinted by feeding on Horn's blood; rescues Silkhorn from the Pit on Green as his fierce surrogate 'son'.",
+        "note": "Horn treats Krait as a son after his help at the pit on Blue. Jahlee attributes Krait’s human mind to Sinew’s blood.",
         "relatedIds": ["claim-3", "horn-soul-core"]
       },
       {
         "id": "ent-jahlee",
         "label": "Jahlee",
-        "sublabel": "Inhuma · Sinew & Silkhorn",
+        "sublabel": "Inhuma · Krait’s mother",
         "kind": "composite",
         "x": 0.752,
         "y": 0.812,
@@ -415,7 +418,7 @@
         "size": "sm",
         "labelAlign": "right",
         "labelWidth": 116,
-        "note": "Separate female inhuma imprinted on boyhood Sinew's blood and later Silkhorn; dies on Blue in Nettle's arms.",
+        "note": "On Lizard Island Jahlee admits feeding on Sinew as a baby. She dies there after attacking Nettle.",
         "relatedIds": ["claim-3", "silk-body-hull"]
       },
       {
@@ -443,7 +446,7 @@
       { "from": "ent-kypris", "to": "ent-hyacinth", "kind": "riding", "strokeStyle": "dotted", "curve": 0.14, "color": "#6a3a7a", "label": "Inferred", "labelT": 0.72, "labelOffset": [20, 2] },
       { "from": "mainframe-hull", "to": "ent-silk-whorl", "kind": "transfer", "strokeStyle": "dashed", "via": [0.972, 0.355], "color": "#9c6012", "label": "Vault?", "labelT": 0.50, "labelOffset": [-18, -2] },
       { "from": "ent-silk-whorl", "to": "silk-body-hull", "kind": "merge", "strokeStyle": "double", "via": [0.662, 0.578], "color": "#1e6357", "label": "Same body", "labelT": 0.46, "labelOffset": [12, 8] },
-      { "from": "horn-soul-core", "to": "inhumi-pods-hull", "kind": "imprint", "strokeStyle": "dashed", "curve": -0.12, "color": "#8c2b40", "label": "Blood feed", "labelT": 0.50, "labelOffset": [0, -10] },
+      { "from": "ent-jahlee", "to": "ent-krait", "kind": "imprint", "strokeStyle": "dashed", "curve": -0.12, "color": "#8c2b40", "label": "Sinew’s blood", "labelT": 0.50, "labelOffset": [0, -10] },
       { "from": "neighbor-membrane", "to": "severian-hull", "kind": "transfer", "strokeStyle": "dashed", "via": [0.008, 0.542], "color": "#1f5a7a", "label": "Astral dream-walk", "labelT": 0.52, "labelOffset": [46, 3] }
     ],
     "tiers": [
@@ -469,8 +472,8 @@
             "ref": 2,
             "realm": "BLUE & GREEN",
             "title": "Silkhorn & \"Rajan of Gaon\" Narrator",
-            "evidence": "Horn dies in the Pit on Green; Silk's tall scarred body narrates Short Sun under Horn's voice & Rajan mask (Hoof & Hide frame).",
-            "distortion": "Mask: insists 'I am Horn' to wall off Silk's suicidal grief for Hyacinth.",
+            "evidence": "Horn falls into a pit on Blue and is mortally wounded later on Green. The Rajan writes as Horn. His family continues the account.",
+            "distortion": "Silk’s grief over Hyacinth may help explain the insistence on Horn’s identity.",
             "relatedIds": ["silk-body-hull", "neighbor-membrane", "horn-soul-core", "ent-silk-whorl"]
           },
           {
@@ -478,7 +481,7 @@
             "ref": 3,
             "realm": "WHORL · BLUE",
             "title": "Mainframe Riding & Inhumi Blood-Imprinting",
-            "evidence": "Echidna, Scylla & Kypris ride Maytera Rose/Mint & Chenille; Krait & Jahlee absorb minds by feeding on Horn, Sinew & Silkhorn.",
+            "evidence": "The gods speak through human hosts on the Whorl. On Blue Jahlee explains how blood taken from Sinew shaped her son Krait.",
             "distortion": "Mask: mortals worship uploaded tyrants as gods and mistake mimics for kin.",
             "relatedIds": ["mainframe-hull", "ent-echidna", "ent-scylla", "ent-kypris", "inhumi-pods-hull", "ent-krait", "ent-jahlee"]
           }
