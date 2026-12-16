@@ -1637,7 +1637,8 @@ function deduplicateModel(data, comparisons) {
 //             4=Traveler (routeName=label), 5=Group (routeName=label), 7=Landmark, 8=Detail,
 //             9=Figure, 10=Event, 11=Diagram Stop
 // groupedVisits: [worldIdx, bookIdx, routeIdx, stopIdx1, stopIdx2, ...]
-function buildCompactSearch(worlds) {
+// c: [atlas id, title, index into d (domains), question]. No witnesses in the search payload.
+function buildCompactSearch(worlds, comparisons) {
   const entries = [];
   const map = new Map();
   const intern = (s) => {
@@ -1712,7 +1713,13 @@ function buildCompactSearch(worlds) {
   });
   const p = people.map(([wi, ...idx]) => [wi, ...idx.map((i) => remap[i])]);
   const a = aliasesByRoute.map(([wi, ...idx]) => [wi, ...idx.map((i) => remap[i])]);
-  return { v: 3, t, r, g, ...(p.length ? { p } : {}), ...(a.length ? { a } : {}) };
+  const index = { v: 3, t, r, g, ...(p.length ? { p } : {}), ...(a.length ? { a } : {}) };
+  if (comparisons?.atlases.length) {
+    index.d = comparisons.domains;
+    index.c = comparisons.atlases.map(({ id, title, domain, question }) =>
+      [id, title, index.d.indexOf(domain), question]);
+  }
+  return index;
 }
 
 function buildServiceWorker(cacheHash, extraShell = []) {
@@ -2050,7 +2057,7 @@ function buildSite(data, dir, options = {}) {
   if (cmpData) {
     fs.writeFileSync(path.join(dir, "data", "comparisons.json"), JSON.stringify(cmpData));
   }
-  fs.writeFileSync(path.join(dir, "data", "search.json"), JSON.stringify(buildCompactSearch(data.worlds)));
+  fs.writeFileSync(path.join(dir, "data", "search.json"), JSON.stringify(buildCompactSearch(data.worlds, cmpData)));
   fs.writeFileSync(
     path.join(dir, "data", "manifest.json"),
     JSON.stringify({

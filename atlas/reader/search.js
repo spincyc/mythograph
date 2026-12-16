@@ -17,12 +17,21 @@
     "Entry",
   ];
 
+  let comparisons = [];
+  function comparisonHit(id, title, domain, question) {
+    return {
+      type: "Comparison", compareId: id, label: title, item: { name: domain },
+      term: fold(title), slug: fold(id), domain: fold(domain), question: fold(question),
+    };
+  }
+
   function ensureSearchIndex() {
     if (MR.searchIndex) return Promise.resolve(MR.searchIndex);
     if (MR.searchIndexPromise) return MR.searchIndexPromise;
 
     MR.searchIndexPromise = (async () => {
       const idx = [];
+      comparisons = [];
       const { atlasData, worlds, worldsById } = MR;
 
       if (atlasData._searchUrl) {
@@ -60,6 +69,9 @@
             for (const hit of idx) {
               if (hit.type === "Person") hit.aliases = people.get(hit.item.id + "\0" + hit.label);
             }
+          }
+          if (raw.c && raw.d) {
+            comparisons = raw.c.map(([id, title, d, question]) => comparisonHit(id, title, raw.d[d], question));
           }
           const groups = Array.isArray(raw.g) ? raw.g : [];
           for (let i = 0; i < groups.length; i++) {
@@ -120,6 +132,11 @@
         return idx;
       }
 
+      // Standalone builds already embed the comparison catalogue.
+      if (atlasData.comparisons) {
+        const { atlases } = await MR.loadComparisons();
+        comparisons = atlases.map(({ id, title, domain, question }) => comparisonHit(id, title, domain, question));
+      }
       // Standalone offline build: derive index directly from loaded worlds
       const add = (item, label, type, b = null, r = null, stop = null) =>
         idx.push({ item, label, type, b, r, stop, term: fold(label) });
@@ -344,6 +361,18 @@
         MR.searchMatches.splice(insertAt, 0, ...relatedStudies);
       }
     }
+    if (!scopeTitle && q.length > 1 && comparisons.length) {
+      // Keep exact names ahead of related lenses, even for broad domains such as "Time".
+      const exact = [], related = [], questions = [];
+      for (const hit of comparisons) {
+        if (hit.term === q) exact.push(hit);
+        else if (hit.term.includes(q) || hit.slug === q || hit.domain.includes(q)) related.push(hit);
+        else if (q.length >= 3 && hit.question.includes(q)) questions.push(hit);
+      }
+      MR.searchMatches.splice(6, 0, ...related);
+      MR.searchMatches.unshift(...exact);
+      MR.searchMatches.push(...questions);
+    }
     $("matches").classList.remove("is-searching");
     listMatches(0);
   }
@@ -462,6 +491,7 @@
       $("finder").close();
 
       if (hit.type === "Bible") return MR.openBible(hit.code, hit.cv, hit.track);
+      if (hit.type === "Comparison") return MR.openCompare(hit.compareId, { query: "", domain: "" });
       if (hit.type === "Study") {
         if (MR.openStudies) return MR.openStudies(hit.studyId);
         window.location.href = hit.studyId ? "studies.html#" + hit.studyId : "studies.html";

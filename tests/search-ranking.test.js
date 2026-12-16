@@ -6,9 +6,10 @@ const { compile } = require("../tools/data");
 const { buildCompactSearch, companions } = require("../tools/build");
 
 // Exercise the reader's own folding, v3 decoder, ranking and first-page rendering.
-// Only the network and the two DOM nodes used by search() are stubs.
+// Stub the network and the finder controls.
 const { worlds } = compile();
-const index = buildCompactSearch(worlds);
+const comparisons = require("../data/comparisons.json");
+const index = buildCompactSearch(worlds, comparisons);
 assert.equal(index.v, 3);
 const dom = { query: {}, matches: { classList: { remove() {} }, insertAdjacentHTML() {} } };
 const context = vm.createContext({
@@ -86,6 +87,39 @@ test("all eight Visual Studies rank first by title alongside the full catalogue"
     const [top] = await lookup(title);
     assert.deepEqual([top.type, top.studyId, top.label], ["Study", id, title]);
   }
+});
+
+test("global search finds every comparative atlas by title and domain without loading witnesses", async () => {
+  assert.equal(index.c.length, comparisons.atlases.length);
+  assert.ok(Buffer.byteLength(JSON.stringify(index)) < 1_200_000);
+  assert.equal(buildCompactSearch([]).c, undefined);
+  for (const [i, { id, title, domain, question }] of comparisons.atlases.entries()) {
+    assert.deepEqual(index.c[i], [id, title, index.d.indexOf(domain), question]);
+    const [top] = await lookup(title);
+    assert.deepEqual([top.type, top.compareId, top.label, top.item.name], ["Comparison", id, title, domain]);
+  }
+  for (const domain of comparisons.domains) {
+    const expected = comparisons.atlases.filter(a => a.domain === domain).map(a => a.id);
+    for (const query of [domain, ...domain.match(/[a-z]+/gi)]) {
+      const page = (await lookup(query)).slice(0, 40);
+      for (const id of expected) assert.ok(page.some(hit => hit.compareId === id), query + " / " + id);
+    }
+  }
+  assert.ok((await lookup("duration of an enclosure")).some(hit => hit.compareId === "siege"));
+  MR.searchFilterTitle = "Malazan";
+  assert.ok(!(await lookup("time")).some(hit => hit.compareId));
+  MR.searchFilterTitle = "";
+});
+
+test("selecting a comparison closes the finder and opens the lens without hydrating a sheet", async () => {
+  let closed = false, opened;
+  Object.assign(dom, { findScope: {}, searchAll: {}, searchWorld: {}, finder: { close() { closed = true; } } });
+  MR.openCompare = id => { opened = id; };
+  MR.bindSearchEvents();
+  await lookup("Letters That Arrive Too Late");
+  await dom.matches.onclick({ target: { closest: () => ({ dataset: { hit: "0" } }) } });
+  assert.ok(closed);
+  assert.equal(opened, "late-letters");
 });
 
 test("single-word and multi-word searches stay within the warm lookup budget", async (t) => {
