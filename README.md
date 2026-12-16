@@ -129,6 +129,8 @@ The geographic table counts each book, season, part or overview once per map. A 
 
 ## Evidence and uncertainty
 
+For the current inventory, see the [integration plan](docs/integration-plan.md), [source-by-source reviews](docs/readings/by-source.md) and [visual audit](docs/visual-review.md). The collection tables above describe an earlier release. The design studies and proposed works are editorial previews.
+
 This is an unofficial reader's atlas. The artwork is drawn from geometric data. Its coasts, illustrative mountains and forests, synthetic shading and distances are interpretations. The [Tor preview of Valour](https://cdn.waterstones.com/special/pdf/9780230758469.pdf#page=8), [Tolkien's regional maps](https://tolkiengateway.net/wiki/The_West_of_Middle-earth_at_the_End_of_the_Third_Age) and [Malazan Maps](https://www.malazanmaps.com/maps/) are among the geographical references. **Atlas notes** describe each reconstruction and links its references. An event or character card lists its passage and references. Source links support the scene. Reconstructed dates and proposed connections remain interpretations where indicated.
 
 Solid letters identify anchors on the reconstructed map. Open, dashed letters and asterisks identify estimated placements. Some entire maps use estimates. A dashed line connects reported stops in the order stated for that route. It may compress a sea voyage, underground passage or magical transition. It does not establish an exact road, a speed, a simultaneous meeting, or a complete list of intermediate stops. Multiple nearby scenes sometimes share a single anchor. A one-pin record documents a location without drawing an unsupported route.

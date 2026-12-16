@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natural histories · Mythograph design studies</title>
+<style>
+  @font-face { font-family: Cormorant; src: url("../assets/Bold.woff2"); font-weight: 700 }
+  :root {
+    --ink: #182725; --paper: #faf7ed; --sea: #165865; --rust: #923d21;
+    --mute: #505b53; --thin: #c5c5b3; --sand: #eddfbf; --light: #e0eae4;
+    --roman: Cormorant, Georgia, serif;
+  }
+  * { box-sizing: border-box }
+  body { margin: 0; font: 17px/1.55 Georgia, serif; background: var(--paper); color: var(--ink) }
+  main { max-width: 1060px; padding: 0 clamp(16px, 4vw, 46px); margin: auto }
+  a { color: var(--sea); text-underline-offset: .21em }
+  a:hover { text-decoration-thickness: 2px }
+  h1,h2,h3,p,figure { margin: 0 }
+  h1,h2 { font: bold clamp(2rem, 5vw, 3.45rem)/1.03 var(--roman); text-wrap: balance }
+  h1 { font-size: clamp(3.35rem, 8.5vw, 6rem); margin: 23px 0 8px; letter-spacing: -.025em }
+  h3 { font: bold 1.48rem/1.1 var(--roman) }
+  header,footer,section { padding: 35px 0 }
+  .running, .kicker, nav, button, .tiny, .index { font: 600 .8rem/1.45 system-ui,sans-serif }
+  .running,.kicker,.index { text-transform: uppercase; font-size: .72rem; letter-spacing: .15em }
+  .running, nav, .switch, .caption, .columns { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: baseline }
+  .running { border-bottom: 1px solid var(--ink); padding-bottom: 12px; justify-content: space-between }
+  nav { margin-top: 1em }
+  header p { max-width: 60ch; color: var(--mute) }
+  section { border-top: 3px double var(--ink); scroll-margin-top: 10px }
+  .kicker,.index { color: var(--rust); margin-bottom: 10px }
+  .switch { gap: 7px; margin: 22px 0 18px }
+  button { color: var(--sea); padding: 8px 15px; min-height: 44px; border: 1px solid var(--sea);
+    border-radius: 3px; background: transparent; cursor: pointer }
+  button[aria-pressed=true] { background: var(--sea); color: var(--paper); text-decoration: underline; text-underline-offset: 4px }
+  button:hover { box-shadow: inset 0 0 0 2px var(--sand) }
+  .caption { margin-top: 18px; align-items: start }
+  .caption p { flex: 2 1 335px }
+  .caption aside { flex: 1 1 206px; border-left: 2px solid var(--thin); padding: 0 0 0 16px; font-size: .94rem }
+  .tiny { color: var(--mute); font-size: .83rem; font-weight: 450; margin-top: 18px; line-height: 1.65 }
+  .shelf { display: grid; grid-template-columns: 1.3fr 1fr .84fr; align-items: end; gap: 3%; text-align: center;
+    padding: 16px 3% 0; border-bottom: 6px double var(--ink); background: linear-gradient(transparent, #e4d7b95e) }
+  .book { position: relative; background: var(--sea); color: var(--paper); min-height: 135px;
+    border-radius: 8px 3px 1px 0; padding: 20px 16px 15px 30px; display: grid; align-content: center;
+    box-shadow: 4px -3px 0 var(--sand), 5px -4px 0 var(--ink) }
+  .book::before { content:""; position:absolute; inset: 8px 6px 7px 17px; border: 1px solid #ffe6b285 }
+  .book::after { content:""; position:absolute; inset: 0 auto 0 11px; border-right: 3px double #ffe6b2a1 }
+  .book h3 { letter-spacing: .04em; font-size: clamp(1.35rem, 3.3vw, 2.2rem) }
+  .book:first-child { min-height: 240px }
+  .book:nth-child(2) { min-height: 191px; background: var(--rust) }
+  .book:nth-child(3) { background: #574865 }
+  .book svg { display: block; width: 100%; max-width: 210px; margin: 12px auto; color: var(--sand) }
+  .book p { font-style: italic; line-height: 1.3 }
+  .paired { display:none; padding: 12px 12px 20px; text-align: center; gap: 10px; border-bottom: 6px double var(--ink) }
+  .paired svg { width: 100%; max-width: 320px; color: var(--sea); display:block; margin: auto }
+  .paired h3 { margin-bottom: 8px }
+  [data-state="1"] .shelf { display: none }
+  [data-state="1"] .paired { display: grid; grid-template-columns: 1fr 1fr }
+  details { padding-top:14px; margin-top:20px; border-top:1px solid var(--thin) }
+  summary { color:var(--sea); cursor:pointer; min-height:40px; font:600 .91rem/1.5 system-ui,sans-serif }
+  details .columns { margin:0 0 12px; gap:20px; justify-content:space-between }
+  details ol { margin:7px 0; padding-left:1.3em; font-size:.95rem }
+  details li::marker { color:var(--rust); font-size:.86em }
+  [data-state="1"] details { display:none }
+  .loom { border-block: 1px solid var(--thin); padding: 18px 0; display:grid; gap: 14px }
+  .loom article { display: grid; grid-template-columns: 23% 1fr; gap: 10px; align-items: center }
+  .loom article+article { border-top: 1px solid var(--thin); padding-top: 14px }
+  .loom article .tiny { display: block; margin-top: 6px }
+  .line { display:flex; align-items:center; justify-content:space-between; gap: 16px }
+  .line b { position:relative; border:2px solid currentColor; text-align:center; background: var(--paper);
+    color: var(--sea); padding: .6em .85em; border-radius: 40px; font: 600 .92rem system-ui, sans-serif }
+  .line i { flex: 1; border-top: 2px dotted var(--mute) }
+  .line.human { background: linear-gradient(var(--rust),var(--rust)) center/100% 2px no-repeat }
+  .line.human b { color:var(--rust); border-radius: 2px }
+  .line em { font-size: .9rem; font-style: normal; background: var(--paper); padding-inline: 6px }
+  .line b::before { display: none; margin-right: .32em; content:attr(data-id); font-weight: 450 }
+  [data-state="1"] .line b::before { display:inline }
+  [data-state="1"] .line b { background: var(--light) }
+  [data-state="1"] .line.human b { background: var(--sand) }
+  .terrain { background: #f4ecd9; border-block: 1px solid var(--ink); color: var(--ink) }
+  .terrain svg { width: 100%; display: block }
+  .terrain .then { display: none }
+  [data-state="1"] .terrain .then { display: inline }
+  [data-state="1"] .terrain .now { display:none }
+  .columns { margin-top: 12px; font-size: .95rem; align-items: start }
+  .columns span { flex: 1 1 180px }
+  .columns strong { color: var(--sea) }
+  footer { border-top: 1px solid var(--ink); font-size: .93rem }
+  @media (max-width: 680px) {
+    body { font-size:16px }
+    .book,.book:first-child,.book:nth-child(2) { min-height: auto; width: 100% }
+    .shelf { grid-template-columns: 1fr; row-gap: 14px; justify-items:center }
+    .book svg { max-width:155px; margin: 5px auto }
+    .book:nth-child(2) { width:87% }
+    .book:nth-child(3) { width:75% }
+    .paired { padding-inline: 0 }
+    .paired h3 { font-size:1.18rem }
+    .loom article { grid-template-columns: 1fr }
+    .line { gap: 4px }
+    .line b { padding: .7em .28em; font-size: .82rem }
+    .line em { padding: 2px; font-size: .77rem }
+    .line b::before { margin:0 }
+    [data-state="1"] .line b::before { display:block }
+    .columns { gap: 7px }
+  }
+  @media print {
+    main { max-width:none; padding:0 }
+    * { print-color-adjust:exact }
+    .switch, nav { display:none }
+    section { break-inside: avoid }
+    header,section { padding: 15px 0 }
+    h1,h2 { font-size: 30pt }
+  }
+</style>
+<main>
+  <header>
+    <div class="running"><span>Mythograph &nbsp; / &nbsp; Design studies</span><span>Natural history &nbsp; · &nbsp; I–III</span></div>
+    <h1>Natural histories</h1>
+    <p>Three ways to read a living world. Each drawing tests one question using a few selected passages. These studies contain spoilers.</p>
+    <nav aria-label="Studies">
+      <a href="#species">I &nbsp; Species</a>
+      <a href="#evolution">II &nbsp; Evolution</a>
+      <a href="#biomes">III &nbsp; Biomes</a>
+    </nav>
+  </header>
+
+  <section id="species">
+    <p class="kicker">I &nbsp; / &nbsp; Moby-Dick &nbsp; · &nbsp; Herman Melville</p>
+    <h2>What size book is a whale?</h2>
+    <div class="switch" role="group" aria-label="Passage">
+      <button aria-pressed="true">32 · The catalogue</button>
+      <button aria-pressed="false">74–75 · Two heads</button>
+    </div>
+    <figure>
+      <div class="shelf">
+        <div class="book"><h3>Folio</h3>
+          <svg viewBox="0 0 225 74" fill="currentColor" aria-hidden="true">
+            <path d="M9 17Q12 8 27 8L73 11Q105 15 128 24L138 20L143 26Q170 35 191 33Q200 20 221 19L215 31L202 37Q217 41 220 57Q199 55 190 42Q159 41 131 50Q94 63 64 59L19 53L17 49L64 49Q29 47 8 43Z"/>
+            <g fill="var(--sea)"><circle cx="67" cy="34" r="2.6"/><path d="M82 44Q96 50 109 47L99 57Q87 56 82 44Z"/></g>
+            <path d="M83 46Q90 63 115 66L102 51" />
+          </svg><p>Sperm whale</p>
+        </div>
+        <div class="book"><h3>Octavo</h3>
+          <svg viewBox="0 0 225 74" fill="currentColor" aria-hidden="true">
+            <path d="M11 36Q27 11 90 21Q99 5 122 4L116 25Q153 37 189 38Q197 22 219 22L213 36L201 41Q213 44 217 59Q199 58 188 46Q153 46 99 55L73 55Q91 65 96 70Q73 69 56 55Q9 53 11 36Z"/>
+            <circle cx="41" cy="35" r="2.8" fill="var(--rust)"/>
+          </svg><p>Grampus</p>
+        </div>
+        <div class="book"><h3>Duodecimo</h3>
+          <svg viewBox="0 0 225 74" fill="currentColor" aria-hidden="true">
+            <path d="M10 39Q28 13 96 18L113 3L120 21Q163 36 184 36Q198 24 216 25L198 40L215 53Q199 54 183 44Q139 50 110 56L77 57L94 69Q75 69 56 55Q17 53 10 39Z"/>
+            <circle cx="41" cy="37" r="2.9" fill="#574865"/>
+          </svg><p>Porpoise</p>
+        </div>
+      </div>
+      <div class="paired">
+        <div><svg viewBox="0 0 260 175" fill="currentColor" aria-hidden="true">
+          <path d="M230 150H137Q53 150 26 124Q19 77 27 28Q56 16 208 44L230 56Z"/>
+          <path d="M29 126Q105 136 169 117" fill="none" stroke="var(--paper)" stroke-width="4"/>
+          <circle cx="189" cy="106" r="4" fill="var(--paper)"/>
+        </svg><h3>Sperm whale</h3>74 · A narrow lower jaw</div>
+        <div><svg viewBox="0 0 260 175" fill="currentColor" aria-hidden="true">
+          <path d="M31 60Q109 68 165 22Q197 4 217 52Q260 165 78 150L31 151Z"/>
+          <path d="M78 131Q121 55 176 34Q200 30 216 78" fill="none" stroke="var(--paper)" stroke-width="4"/>
+          <circle cx="62" cy="101" r="4" fill="var(--paper)"/>
+        </svg><h3>Right whale</h3>75 · An arched mouth</div>
+      </div>
+      <figcaption class="caption">
+        <p aria-live="polite">Ishmael sorts whales by bulk, borrowing the names of book formats. Each cover carries one example. The sizes show his order. The emblems supply no scale or modern species identification.</p>
+        <aside>Both heads belong to the Folio. The change of chapter changes the comparison from size to shape.</aside>
+      </figcaption>
+    </figure>
+    <details>
+      <summary>Open the fourteen entries in Ishmael’s three books</summary>
+      <div class="columns">
+        <div><h3>Folio · 6</h3><ol><li>Sperm whale</li><li>Right whale</li><li>Fin-back</li>
+          <li>Hump back</li><li>Razor back</li><li>Sulphur bottom</li></ol></div>
+        <div><h3>Octavo · 5</h3><ol><li>Grampus</li><li>Black fish</li><li>Narwhale</li>
+          <li>Killer</li><li>Thrasher</li></ol></div>
+        <div><h3>Duodecimo · 3</h3><ol><li>Huzza porpoise</li><li>Algerine porpoise</li>
+          <li>Mealy-mouthed porpoise</li></ol></div>
+      </div>
+      <p><strong>Still in the margin.</strong> Ishmael knows the Quog Whale only by reputation.
+        He leaves room to file it later. These fourteen entries describe a catalogue in progress.</p>
+    </details>
+    <p class="tiny">Read Melville’s <a href="https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0032">classification in chapter 32</a>
+      and his paired views in <a href="https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0074">74</a> and
+      <a href="https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0075">75</a>. The silhouettes are schematic.</p>
+  </section>
+
+  <section id="evolution">
+    <p class="kicker">II &nbsp; / &nbsp; Children of Time &nbsp; · &nbsp; Adrian Tchaikovsky</p>
+    <h2>Which Portia are you following?</h2>
+    <div class="switch" role="group" aria-label="Track identities">
+      <button aria-pressed="true">Follow names</button>
+      <button aria-pressed="false">Distinguish individuals</button>
+    </div>
+    <figure>
+      <div class="loom">
+        <article>
+          <div><h3>On the planet</h3><span class="tiny">Successive generations</span></div>
+          <div class="line">
+            <b data-id="A">Portia</b><i></i><b data-id="B">Portia</b><i></i><b data-id="C">Portia</b>
+          </div>
+        </article>
+        <article>
+          <div><h3>On the ship</h3><span class="tiny">Repeated awakenings</span></div>
+          <div class="line human"><b data-id="D">Holsten</b><em>Cold sleep</em><b data-id="D">Holsten</b></div>
+        </article>
+      </div>
+      <figcaption class="caption">
+        <p aria-live="polite">On Kern’s World, a population changes across generations. A name recurs whenever the story takes up a new cast. On the Gilgamesh, one traveller wakes to a changed ship.</p>
+        <aside>These are sample positions. Dots leave generations open. The solid line follows one person. Vertical alignment carries no date.</aside>
+      </figcaption>
+    </figure>
+    <p class="tiny">In <a href="https://www.epicureancure.com/323/adrian-tchaikovsky-on-tropes-writing-children-of-time/">an interview with The Epicurean Cure</a>
+      Tchaikovsky explains the naming convention and the time needed for evolution. His
+      <a href="https://www.panmacmillan.com/blogs/science-fiction-and-fantasy/children-of-time-recap">publisher’s recap</a>
+      describes changes in how the Portiids understand the satellite. Track that cultural history separately from inherited traits.</p>
+  </section>
+
+  <section id="biomes">
+    <p class="kicker">III &nbsp; / &nbsp; Out of the Silent Planet &nbsp; · &nbsp; C. S. Lewis</p>
+    <h2>Where can Ransom breathe?</h2>
+    <div class="switch" role="group" aria-label="Source of the landscape">
+      <button aria-pressed="true">Ransom’s crossing</button>
+      <button aria-pressed="false">Augray’s earlier forest</button>
+    </div>
+    <figure>
+      <div class="terrain">
+        <svg viewBox="0 0 900 322" role="img" aria-label="Schematic section. A deep valley rises to a rim and a high plain. The two accounts differ on the plain.">
+          <defs>
+            <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9">
+              <path d="M0 9 9 0M-2 2 2 -2M7 11 11 7" stroke="#784f36" stroke-width=".65"/>
+            </pattern>
+            <pattern id="water" patternUnits="userSpaceOnUse" width="42" height="11">
+              <path d="M0 3H15M18 9H38" stroke="var(--sea)" stroke-width="1.6"/>
+            </pattern>
+            <g id="grove" stroke="currentColor" fill="none" stroke-linecap="round">
+              <path d="M0 0V-40M0 -15L-13 -35M0 -8L15 -24M0 -32L11 -44" stroke-width="4"/>
+              <path d="M-19 -21Q-32 -28 -24 -45Q-18 -58 -12 -67Q-3 -84 5 -73Q18 -94 25 -73Q30 -57 23 -48Q38 -35 24 -21Q15 -12 -19 -21Z" fill="currentColor" fill-opacity=".26" stroke-width="2"/>
+              <path d="M-20 -37L-9 -59M-15 -36L-6 -55M-4 -43L10 -73M3 -47L15 -70M13 -51L20 -61M13 -34L22 -45" stroke-width="2"/>
+            </g>
+            <path id="ground" d="M0 171Q50 214 80 237L117 260H214L261 231L278 198L326 177L343 134L391 115L424 131L487 114Q525 95 576 109L661 94L721 107L817 100L900 105V325H0Z"/>
+          </defs>
+          <path d="M0 90Q100 120 336 89T701 62L900 95V170H0Z" fill="#e4dac3"/>
+          <path d="M0 166Q139 153 330 162L379 291H0Z" fill="#c9ddd7"/>
+          <g style="color:#54405f">
+            <use href="#grove" transform="translate(22 198) scale(.86)"/>
+            <use href="#grove" transform="translate(64 242) scale(.59)"/>
+            <use href="#grove" transform="translate(244 253) scale(.61)"/>
+            <use href="#grove" transform="translate(274 220) scale(.51)"/>
+          </g>
+          <g class="now" style="color:#91523f">
+            <use href="#grove" transform="translate(567 115) scale(.52)"/>
+            <use href="#grove" transform="translate(611 111) scale(.76)"/>
+            <use href="#grove" transform="translate(678 106) scale(.6)"/>
+            <use href="#grove" transform="translate(752 110) scale(.96)"/>
+            <use href="#grove" transform="translate(809 106) scale(.75)"/>
+            <path d="M589 70L612 76L630 61M607 76L593 93M747 60L765 72L744 92" fill="none" stroke="var(--paper)" stroke-width="2"/>
+          </g>
+          <g class="then" style="color:#8c2927">
+            <path d="M490 124Q554 87 561 94T674 73L854 70L900 53V130Z" fill="#c77d55"/>
+            <use href="#grove" transform="translate(534 114) scale(.93)"/>
+            <use href="#grove" transform="translate(584 116) scale(1.12)"/>
+            <use href="#grove" transform="translate(627 115) scale(.81)"/>
+            <use href="#grove" transform="translate(671 110) scale(1.21)"/>
+            <use href="#grove" transform="translate(711 111) scale(.78)"/>
+            <use href="#grove" transform="translate(763 109) scale(1.22)"/>
+            <use href="#grove" transform="translate(820 110) scale(.93)"/>
+            <use href="#grove" transform="translate(877 114) scale(1.2)"/>
+            <path d="M364 46L413 42L438 48L470 34L502 28L454 52L445 60L433 56Z" fill="currentColor"/>
+            <path d="M502 116V4H899V116" stroke="currentColor" stroke-width="2" stroke-dasharray="7 6" fill="none"/>
+          </g>
+          <path d="M0 226H292V299H0Z" fill="#91c0bd"/>
+          <path d="M0 226H292V299H0Z" fill="url(#water)"/>
+          <use href="#ground" fill="var(--sand)" stroke="var(--ink)" stroke-width="3"/>
+          <use href="#ground" fill="url(#hatch)"/>
+          <path d="M0 243L111 298H237L294 276L338 238L379 188L532 164L640 182L817 160L900 169M0 250L111 305H237L294 283L338 245L379 195L532 171L640 189L817 167L900 176" fill="none" stroke="#8e5e42" stroke-width="2"/>
+          <g class="now" fill="var(--sea)" stroke="var(--paper)" stroke-width="3">
+            <circle cx="159" cy="226" r="9"/><circle cx="359" cy="128" r="9"/><circle cx="697" cy="102" r="9"/>
+            <path d="M159 226L218 208L258 173L312 152L359 128" fill="none" stroke="var(--sea)" stroke-dasharray="7 6" stroke-width="4"/>
+          </g>
+          <g font-family="Georgia,serif" font-size="36" text-anchor="middle" fill="var(--ink)">
+            <text x="149" y="133">I</text><text x="353" y="90">II</text><text x="686" y="259">III</text>
+          </g>
+        </svg>
+      </div>
+      <div class="columns">
+        <span><strong>I · Handramit</strong><br>Air in the deep valley</span>
+        <span><strong>II · Rim</strong><br>Augray supplies air</span>
+        <span><strong>III · Harandra</strong><br><span id="forest">Remains of an old forest</span></span>
+      </div>
+      <figcaption class="caption">
+        <p aria-live="polite">On the climb Ransom discovers how little air there is above the valley. He sees the stone forest as Augray carries him across the high country.</p>
+        <aside>The valley and rim stay fixed as reference points. Only the high forest has an earlier account here. These are relative heights and selected habitats.</aside>
+      </figcaption>
+    </figure>
+    <p class="tiny">Read <a href="https://www.fadedpage.com/books/20140326/html.php">Lewis, chapters XIV–XVI</a>, alongside the
+      <a href="../research/space-trilogy/out-of-the-silent-planet.md">journey notes</a>. The mining country described at Meldilorn is outside this section.</p>
+  </section>
+
+  <footer>
+    <h3>Three ways to test the limits</h3>
+    <p>In <a href="https://timesofindia.indiatimes.com/life-style/books/features/exclusive-excerpt-piranesi-by-susanna-clarke/articleshow/78364526.cms"><i>Piranesi</i></a>,
+      show the roost even when the birds are out. For <a href="../research/verification-v7/stephenson.md#seveneves-1"><i>Seveneves</i></a>,
+      keep all eight council members visible when tracing the seven founding lines. In
+      <a href="../data/bas-lag-timeline/geography.json#L423"><i>Perdido Street Station</i></a>,
+      the larva and the adult mark two stages of one life. The other moths are released captives.</p>
+    <p class="tiny"><a href="integration-plan.md">Integration plan</a> &nbsp; / &nbsp; <a href="readings/README.md">Book reviews</a></p>
+  </footer>
+</main>
+<script>
+  const readings = {
+    species: 'The narrator brings two whales from the same category alongside one another. Compare the line of the mouth and the position of the eye. One pairing now does more work than the whole catalogue.',
+    evolution: 'A, B and C distinguish successive bearers of a name. A repeated D identifies the same person on both sides of sleep. We can trace population change while leaving individual parentage open.',
+    biomes: 'Augray describes a warmer high plain with air, forests and gliding creatures. The outline marks the scope of his account. The witness changes, so the traveller’s route disappears.'
+  }
+  for (const section of document.querySelectorAll('section')) {
+    const buttons = section.querySelectorAll('button')
+    const note = section.querySelector('[aria-live]')
+    const original = note.textContent
+    buttons.forEach((b, i) => b.addEventListener('click', () => {
+      section.dataset.state = i
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === b)))
+      note.textContent = i ? readings[section.id] : original
+      if (section.id === 'biomes') {
+        document.getElementById('forest').textContent = i ? 'A living forest in Augray’s account' : 'Remains of an old forest'
+      }
+    }))
+  }
+</script>
+</html>
