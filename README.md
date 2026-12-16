@@ -64,7 +64,7 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **62 literary and screen collections** contain **232 sheets** with 1,517 named regions and zones. Explore the 83 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
+The **62 literary and screen collections** contain **232 sheets** with 1,521 named regions and zones. Explore the 83 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
 
 The atlas sheets contain **318 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 709 local records, including 383 geographical selections, 300 timeline selections and 26 genealogy guides. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
@@ -164,7 +164,7 @@ The geographic table counts each book, season, part or overview once per map. A 
 <!-- guide companions -->
 
 - **Analytical diagrams** use 14 [visual forms](docs/representations.md#analytical-diagrams) in Folio, Obsidian and Ink. Compare the sound of clocks in *Mrs Dalloway*, the order of witnesses in *Dracula* or the terms of an offer in *The Iliad*.
-- **Genealogies** contain 957 cards and 615 named forms. Use **People & entities** to trace kinship, adoption, hosts, composites and alternate worlds. A shared name alone cannot establish an identity.
+- **Genealogies** contain 1002 cards and 628 named forms. Use **People & entities** to trace kinship, adoption, hosts, composites and alternate worlds. A shared name alone cannot establish an identity.
 - **Timelines** contain 2,524 events and 641 links. Open **Event index** to find a scene. On narrative plots, switch between **Reading order** and **Story order**. Select **Links** to trace journeys through time, causation and alternate outcomes.
 
 <!-- /guide -->

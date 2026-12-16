@@ -80,8 +80,8 @@ test("a duplicate assignment or stale caption cannot reuse a reviewed ID in the 
 });
 
 test("every old route retains its ordered members, singletons and later visits", () => {
-  assert.equal(summary.routes, 9747);
-  assert.equal(summary.visits, 40228);
+  assert.equal(summary.routes, 9751);
+  assert.equal(summary.visits, 40249);
   assert.equal(summary.returningRoutes, 1976);
   assert.equal(summary.returns, 2967);
   assert.equal(rows.filter(row => row.kind === "spatial").flatMap(row => row.routes).filter(r => r.stops.length === 1).length, 1863);

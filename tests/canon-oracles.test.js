@@ -114,13 +114,31 @@ function expectedProjection(sheet, original) {
   return p;
 }
 
-test("Wave 21 · all added sheets and their 314 preset projections, including swapped settings", () => {
+// The Black Company chart was redrawn after the review, with every family in it and three more views.
+const redrawn = {
+  "black-company-genealogy": {
+    nodes: 59,
+    projections: [
+      { id: "croaker-annalist-cone", members: ["arkana", "baku", "croaker", "daughter", "earlier-annalists", "lady", "mischievous-rain", "shin", "shukrat", "sleepy"], edges: 6, unions: 2, portals: 0, paradox: false },
+      { id: "company-voroshk-panel", members: ["arkana", "baku", "big-bucket", "croaker", "daughter", "earlier-annalists", "lady", "murgen", "shin", "shukrat", "sleepy", "tobo"], edges: 10, unions: 3, portals: 9, paradox: false },
+      { id: "senjak-panel", members: ["ardath", "banat-senjak", "baron-senjak", "bomanz", "catcher", "dominator", "howler", "jasmine", "liassa", "mischievous-rain", "stancil", "sylith", "the-ten", "tides-elba"], edges: 6, unions: 3, portals: 5, paradox: false },
+      { id: "nyueng-bao-panel", members: ["danh", "danh-children", "doj", "gota", "hong", "ky-dam", "my", "one", "sahra", "thai-dei", "to-tan"], edges: 3, unions: 4, portals: 2, paradox: false },
+      { id: "white-rose-panel", members: ["case", "darling", "first-white-rose", "flick", "morningstar", "raven", "raven-twins"], edges: 3, unions: 2, portals: 0, paradox: false },
+      { id: "daughter-of-night-cone", members: ["aridatha", "arkana", "baku", "croaker", "daughter", "kina", "lady", "narayan", "narayan-children", "shin", "shukrat"], edges: 6, unions: 1, portals: 0, paradox: false },
+      { id: "adoption-and-marriages-political", members: ids(geography("black-company-genealogy").nodes).sort(), edges: 12, unions: 11, portals: 0, paradox: false },
+      { id: "lies-weeping-era", members: ids(geography("black-company-genealogy").nodes).sort(), edges: 34, unions: 14, portals: 0, paradox: false },
+    ],
+  },
+};
+
+test("Wave 21 · all added sheets and their 317 preset projections, including swapped settings", () => {
   const previous = new Set(sheets.previous);
   const added = [...worlds].filter(id => !previous.has(id) && !require(`../data/${id}/map.json`).companion);
   assert.deepEqual(added.sort(), ids(sheets.fixtures));
   assert.equal(sheets.fixtures.length, 67);
   let count = 0;
-  for (const { id, chart, projections } of sheets.fixtures) {
+  for (const { id, chart, projections: reviewed } of sheets.fixtures) {
+    const projections = redrawn[id]?.projections ?? reviewed;
     const g = geography(id);
     assert.equal(g.chart, chart, id);
     const presets = g.dynamic?.presets ?? [];
@@ -136,7 +154,7 @@ test("Wave 21 · all added sheets and their 314 preset projections, including sw
     assert.deepEqual(swapped, { ...expected[1], id: first.id }, id);
     assert.notDeepEqual(swapped, expected[0], id);
   }
-  assert.equal(count, 314);
+  assert.equal(count, 317);
 });
 
 test("lateral kin stay out of the paradox rail while Dark retains its family loop", () => {
@@ -144,7 +162,7 @@ test("lateral kin stay out of the paradox rail while Dark retains its family loo
   for (const { id, coneSweep } of records.filter(r => r.coneSweep)) {
     const { mode, direction, depth, edgeLens, showForms, tested, trialParadoxFoci } = coneSweep;
     const g = geography(id);
-    assert.equal(g.nodes.length, tested, id);
+    assert.equal(g.nodes.length, redrawn[id]?.nodes ?? tested, id);
     const loops = g.nodes.filter(node => {
       const view = genealogy.prepare(g, { mode, direction, depth, edgeLens, showForms, focusId: node.id });
       return view.axisRuler.hasParadoxLoops;
