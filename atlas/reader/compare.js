@@ -1,9 +1,9 @@
-// Live 15 Cross-Corpus Comparative Atlases modal (#compareDialog), lazy loader, and reversible navigation.
+// Comparative atlases modal (#compareDialog), lazy loader, and reversible navigation.
 ((MR) => {
   const { esc, $, fold } = MR;
 
   const DOMAIN_TABS = [
-    { id: "", short: "All 15", full: "All domains" },
+    { id: "", short: "All", full: "All domains" },
     { id: "Power & Institutions", short: "Power", full: "Power & Institutions" },
     { id: "Time & Causality", short: "Time", full: "Time & Causality" },
     { id: "Reading, Witnesses & Architecture", short: "Reading", full: "Reading, Witnesses & Architecture" },
@@ -169,7 +169,7 @@
     const wrap = $("compareDomains");
     if (!wrap) return;
     const all = cmpState.data?.atlases || [];
-    const total = all.length || 15;
+    const total = all.length;
     if (wrap.children?.length === DOMAIN_TABS.length) {
       for (const btn of wrap.children) {
         btn.setAttribute("aria-pressed", String((btn.dataset.cmpDomain || "") === cmpState.domain));
@@ -497,7 +497,7 @@
     if (!dialog.open) dialog.showModal();
     if (!cmpState.data) {
       const body = $("compareBody");
-      if (body) body.innerHTML = '<div class="cmp-loading">Loading 15 comparative atlases…</div>';
+      if (body) body.innerHTML = '<div class="cmp-loading">Loading comparative atlases…</div>';
       try {
         await loadComparisons();
       } catch (err) {

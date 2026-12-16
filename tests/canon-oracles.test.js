@@ -792,3 +792,26 @@ test("Wave 14 · the projected scenes retain their places and passage sources", 
     assert.ok(byId(g.events, id).refs.some(ref => g.sources[ref].endsWith(source)), id);
   }
 });
+
+test("Wave 36 · passage ranges cover the claims, with disputed voyage years kept separate", () => {
+  const event = (work, id) => byId(geography(work + "-timeline").events, id);
+  assert.match(event("odyssey", "od-orestes-menelaus").locator, /1378–1382/);
+  assert.match(event("odyssey", "od-day29-31-storm").locator, /2495–2497.*2499/);
+  assert.match(event("iliad", "il-hector-dragged").locator, /13866–13867.*14225–14229/);
+  assert.match(event("iliad", "il-priam-ransom").locator, /14454–14465/);
+  assert.match(event("aeneid", "aen-jupiter-prophecy").locator, /I\.257–279/);
+  const death = event("aeneid", "aen-anchises-dies");
+  const games = event("aeneid", "aen-sicily-games");
+  assert.ok(death.t < games.t);
+  assert.match(games.date, /anniversary/);
+  for (const e of [death, games]) {
+    assert.equal(e.certainty, "disputed");
+    assert.doesNotMatch(e.date + e.axisLabel, /Y(?:ea)?r 7/);
+  }
+  assert.doesNotMatch(event("moby-dick", "md-gam7-bachelor").note, /west|east/i);
+  const forks = geography("aegypt-forks");
+  const state = byId(forks.spec.states, "ae-campo-stake");
+  assert.equal(state.evidence, "secondary");
+  assert.equal(state.locator, byId(forks.spec.transitions, "tr-stake-1600").locator);
+  assert.ok(forks.sources.some(url => url.includes("plato.stanford.edu/archives/spr2023/entries/bruno/")));
+});

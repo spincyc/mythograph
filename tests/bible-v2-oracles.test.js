@@ -164,6 +164,15 @@ test("eight episode tracks retain all 124 ordered stops, supporting verses, map 
     "judas-galaad", "noemi-household", "philip-seven", "peter-coast",
   ]);
   const cited = new Set();
+  // Some captions describe a place or outcome established by another verse.
+  // Keep the route pinned to its original address and show that context in full.
+  const context = {
+    "1SA 23:26": "1 Kings 23:27–28",
+    "1SA 27:2": "1 Kings 27:3–4",
+    "ACT 6:5": "Acts 6:7 and 8:1",
+    "ACT 9:39": "Acts 9:36 and 9:38",
+  };
+  let contextual = 0;
   let count = 0;
   for (const { id, name, title, stops, stages } of episodes.routes) {
     const actual = routes.get(id);
@@ -175,7 +184,14 @@ test("eight episode tracks retain all 124 ordered stops, supporting verses, map 
     for (const [i, [offset, label, pin, ...rest]] of actual.stops.entries()) {
       const ref = addresses[offset];
       const { refs, at } = stopEvidence[i];
-      assert.deepEqual([ref, label, pin === null ? null : entities[pin].key, ...rest], stops[i], id + " / " + ref);
+      const expected = [...stops[i]];
+      if (refs.length > 1) {
+        const [code, cv] = refs[1].split(" ");
+        const support = context[ref] ?? byCode[code].name + " " + cv;
+        expected[3] += " See " + support + ".";
+        contextual++;
+      }
+      assert.deepEqual([ref, label, pin === null ? null : entities[pin].key, ...rest], expected, id + " / " + ref);
       assert.deepEqual(pin === null ? null : entities[pin].at, at, id + " / " + ref);
       assert.equal(ref, refs[0], id);
       for (const citation of refs) {
@@ -188,5 +204,9 @@ test("eight episode tracks retain all 124 ordered stops, supporting verses, map 
     assert.deepEqual(actual.sections.map(({ from, label }) => [from + 1, addresses[actual.stops[from][0]], label]), stages, id);
   }
   assert.equal(count, 124);
+  assert.equal(contextual, 12);
+  assert.match(verse("1SA 23:27", 7834), /messenger came to Saul/);
+  assert.match(verse("1SA 27:3", 7930), /David dwelt with Achis at Geth/);
+  assert.match(verse("ACT 6:7", 31823), /in Jerusalem/);
   assert.equal(cited.size, 113);
 });

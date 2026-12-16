@@ -1910,13 +1910,14 @@ function renderHTML(data, options = {}) {
     SUBTITLE: esc(data.subtitle),
     ICON: encodeURIComponent(read("icon.svg").trim()),
     FONTS: data.shared.font,
+    LENSES: cmpData?.atlases.length ?? 0,
     STYLES: shouldMinify ? minifyCSS(rawCss) : rawCss,
     DATA_TAG: `<script type="application/json" id="atlas-data">${json}</script>${embedded}`,
     LOGIC: shouldMinify ? minifyJS(rawScripts) : rawScripts,
   };
   // One pass prevents template-like text inside a map from being interpreted.
   return read("index.html").replace(
-    /\/\* (TITLE|SUBTITLE|ICON|FONTS|STYLES|DATA_TAG|LOGIC|SYMBOLS) \*\//g,
+    /\/\* (TITLE|SUBTITLE|ICON|FONTS|STYLES|DATA_TAG|LOGIC|SYMBOLS|LENSES) \*\//g,
     (_, k) => parts[k],
   );
 }
@@ -2117,12 +2118,13 @@ function buildSite(data, dir, options = {}) {
     SUBTITLE: esc(data.subtitle),
     ICON: encodeURIComponent(iconSvg),
     FONTS: "",
+    LENSES: cmpData?.atlases.length ?? 0,
     STYLES: "",
     DATA_TAG: "",
     LOGIC: "",
   };
   let html = read("index.html").replace(
-    /\/\* (TITLE|SUBTITLE|ICON|FONTS|STYLES|DATA_TAG|LOGIC|SYMBOLS) \*\//g,
+    /\/\* (TITLE|SUBTITLE|ICON|FONTS|STYLES|DATA_TAG|LOGIC|SYMBOLS|LENSES) \*\//g,
     (_, k) => parts[k],
   );
   html = html
