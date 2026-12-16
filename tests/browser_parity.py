@@ -226,6 +226,11 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         })()""")
 
         manifest = json.loads((site_dir / "data" / "manifest.json").read_text(encoding="utf-8"))
+        # The complete catalogue must be fetchable without a startup request.
+        assert "data/taxonomy.json" not in cdp.served_paths
+        assert "taxonomy" not in manifest and "_taxonomyUrl" not in manifest
+        taxonomy = eval_js(cdp, sid, "fetch('data/taxonomy.json').then(r => r.json())", await_promise=True)
+        assert taxonomy == json.loads((REPO / "data/taxonomy.json").read_text(encoding="utf-8"))
         expected_worlds = len(manifest["worlds"])
         expected_folios = len({w.get("title") or w["name"] for w in manifest["worlds"]})
         landing = eval_js(cdp, sid, """(() => ({

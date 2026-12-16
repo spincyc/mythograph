@@ -2057,6 +2057,11 @@ function buildSite(data, dir, options = {}) {
   if (cmpData) {
     fs.writeFileSync(path.join(dir, "data", "comparisons.json"), JSON.stringify(cmpData));
   }
+  // Full site only. Keep the catalogue available on demand at a stable URL
+  // without embedding it in the reader, manifest or service worker precache.
+  if (data.taxonomy) {
+    fs.copyFileSync(path.join(__dirname, "../data/taxonomy.json"), path.join(dir, "data", "taxonomy.json"));
+  }
   fs.writeFileSync(path.join(dir, "data", "search.json"), JSON.stringify(buildCompactSearch(data.worlds, cmpData)));
   fs.writeFileSync(
     path.join(dir, "data", "manifest.json"),
@@ -2164,6 +2169,7 @@ function buildSite(data, dir, options = {}) {
     shellFiles.push("data/comparisons.json");
     swExtra.push("data/comparisons.json");
   }
+  if (data.taxonomy) shellFiles.push("data/taxonomy.json");
   if (data.bible) shellFiles.push("bible.html");
   if (data.studies) shellFiles.push("studies.html");
   for (const rel of shellFiles) {

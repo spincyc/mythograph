@@ -1,0 +1,760 @@
+{
+  "version": 1,
+  "vocabulary": {
+    "era": [
+      "ancient",
+      "medieval",
+      "early-modern",
+      "nineteenth",
+      "twentieth",
+      "twenty-first"
+    ],
+    "spatialScale": [
+      "room",
+      "building",
+      "district",
+      "city",
+      "region",
+      "continent",
+      "planet",
+      "system",
+      "cosmos"
+    ],
+    "temporalGeometry": [
+      "linear",
+      "parallel",
+      "braid",
+      "frame",
+      "cycle",
+      "branch",
+      "countdown",
+      "retrospect",
+      "deep-time",
+      "single-day",
+      "prophecy"
+    ],
+    "visualForms": [
+      "braid",
+      "cast-hierarchy",
+      "chronicle",
+      "clock",
+      "concordance",
+      "cosmology",
+      "cycle",
+      "diagram",
+      "elevation",
+      "epistemic",
+      "faction-board",
+      "flow",
+      "forks",
+      "genealogy",
+      "itinerary",
+      "land",
+      "ledger",
+      "mandala",
+      "matrix",
+      "phase-space",
+      "score",
+      "stars",
+      "testimony",
+      "timeline",
+      "warp"
+    ]
+  },
+  "collections": [
+    {
+      "id": "aegypt",
+      "title": "The Ægypt Cycle",
+      "worldId": "aegypt",
+      "tradition": "American hermetic fiction",
+      "era": "twentieth",
+      "spatialScale": ["building", "region", "continent"],
+      "temporalGeometry": ["braid", "frame", "retrospect"],
+      "visualForms": ["diagram", "forks", "land", "timeline", "warp"]
+    },
+    {
+      "id": "aeneid",
+      "title": "The Aeneid",
+      "worldId": "aeneid",
+      "tradition": "Roman foundation epic",
+      "era": "ancient",
+      "spatialScale": ["city", "region", "continent"],
+      "temporalGeometry": ["frame", "retrospect", "prophecy"],
+      "visualForms": ["diagram", "genealogy", "itinerary", "land", "timeline", "warp"]
+    },
+    {
+      "id": "asoiaf",
+      "title": "A Song of Ice and Fire",
+      "worldId": "asoiaf",
+      "tradition": "Dynastic epic fantasy",
+      "era": "twentieth",
+      "spatialScale": ["building", "city", "region", "continent"],
+      "temporalGeometry": ["parallel", "braid", "prophecy"],
+      "visualForms": ["braid", "diagram", "faction-board", "genealogy", "land", "timeline"]
+    },
+    {
+      "id": "babel",
+      "title": "The Books of Babel",
+      "worldId": "babel",
+      "tradition": "Steampunk adventure",
+      "era": "twenty-first",
+      "spatialScale": ["room", "building", "district", "city"],
+      "temporalGeometry": ["braid", "parallel", "retrospect"],
+      "visualForms": ["braid", "diagram", "elevation", "flow", "timeline"]
+    },
+    {
+      "id": "banished",
+      "title": "The Faithful and the Fallen",
+      "worldId": "banished",
+      "tradition": "Heroic war fantasy",
+      "era": "twenty-first",
+      "spatialScale": ["building", "region", "continent"],
+      "temporalGeometry": ["parallel", "prophecy"],
+      "visualForms": ["braid", "cast-hierarchy", "diagram", "land", "timeline"]
+    },
+    {
+      "id": "bas-lag",
+      "title": "The Bas-Lag Trilogy",
+      "worldId": "bas-lag-new-crobuzon",
+      "tradition": "British New Weird",
+      "era": "twentieth",
+      "spatialScale": ["district", "city", "region", "continent"],
+      "temporalGeometry": ["parallel", "branch", "retrospect"],
+      "visualForms": ["chronicle", "diagram", "forks", "land", "timeline"]
+    },
+    {
+      "id": "between-two-fires",
+      "title": "Between Two Fires",
+      "worldId": "between-two-fires",
+      "tradition": "Medieval plague horror",
+      "era": "twenty-first",
+      "spatialScale": ["building", "city", "region", "cosmos"],
+      "temporalGeometry": ["linear", "cycle"],
+      "visualForms": ["chronicle", "diagram", "itinerary", "land", "timeline"]
+    },
+    {
+      "id": "black-company",
+      "title": "The Black Company",
+      "worldId": "black-company",
+      "tradition": "Military fantasy annals",
+      "era": "twentieth",
+      "spatialScale": ["city", "region", "continent"],
+      "temporalGeometry": ["parallel", "frame", "retrospect"],
+      "visualForms": ["braid", "diagram", "flow", "genealogy", "land", "timeline"]
+    },
+    {
+      "id": "blood-meridian",
+      "title": "Blood Meridian",
+      "worldId": "blood-meridian",
+      "tradition": "American revisionist Western",
+      "era": "twentieth",
+      "spatialScale": ["region", "continent"],
+      "temporalGeometry": ["linear", "retrospect"],
+      "visualForms": ["chronicle", "diagram", "flow", "land", "timeline"]
+    },
+    {
+      "id": "border-trilogy",
+      "title": "The Border Trilogy",
+      "worldId": "border-trilogy",
+      "tradition": "US–Mexico border fiction",
+      "era": "twentieth",
+      "spatialScale": ["city", "region", "continent"],
+      "temporalGeometry": ["parallel", "braid", "retrospect"],
+      "visualForms": ["diagram", "itinerary", "land", "timeline", "warp"]
+    },
+    {
+      "id": "broken-earth",
+      "title": "The Broken Earth",
+      "worldId": "broken-earth",
+      "tradition": "Geological science fantasy",
+      "era": "twenty-first",
+      "spatialScale": ["building", "city", "continent", "planet"],
+      "temporalGeometry": ["braid", "retrospect", "deep-time"],
+      "visualForms": ["genealogy", "land", "timeline", "warp"]
+    },
+    {
+      "id": "coldfire",
+      "title": "The Coldfire Trilogy",
+      "worldId": "coldfire",
+      "tradition": "Planetary gothic fantasy",
+      "era": "twentieth",
+      "spatialScale": ["city", "region", "continent", "planet"],
+      "temporalGeometry": ["retrospect", "countdown"],
+      "visualForms": ["chronicle", "diagram", "land", "phase-space", "timeline"]
+    },
+    {
+      "id": "covenant",
+      "title": "The Chronicles of Thomas Covenant",
+      "worldId": "covenant",
+      "tradition": "Portal epic fantasy",
+      "era": "twentieth",
+      "spatialScale": ["region", "continent", "planet"],
+      "temporalGeometry": ["parallel", "deep-time"],
+      "visualForms": ["diagram", "land", "phase-space", "timeline", "warp"]
+    },
+    {
+      "id": "dark",
+      "title": "Dark",
+      "worldId": "dark-winden",
+      "tradition": "German time travel television",
+      "era": "twenty-first",
+      "spatialScale": ["room", "building", "city"],
+      "temporalGeometry": ["cycle", "branch", "parallel"],
+      "visualForms": ["cycle", "diagram", "genealogy", "land", "mandala", "timeline"]
+    },
+    {
+      "id": "divine-comedy",
+      "title": "The Divine Comedy",
+      "worldId": "divine-comedy",
+      "tradition": "Italian visionary poetry",
+      "era": "medieval",
+      "spatialScale": ["city", "planet", "cosmos"],
+      "temporalGeometry": ["linear", "prophecy"],
+      "visualForms": ["clock", "cosmology", "diagram", "elevation", "timeline"]
+    },
+    {
+      "id": "dracula",
+      "title": "Dracula",
+      "worldId": "dracula",
+      "tradition": "Victorian epistolary Gothic",
+      "era": "nineteenth",
+      "spatialScale": ["room", "building", "city", "region", "continent"],
+      "temporalGeometry": ["parallel", "braid", "retrospect"],
+      "visualForms": ["chronicle", "diagram", "land", "testimony", "timeline"]
+    },
+    {
+      "id": "dune",
+      "title": "Dune",
+      "worldId": "dune-arrakis",
+      "tradition": "Ecological space opera",
+      "era": "twentieth",
+      "spatialScale": ["building", "region", "planet", "system"],
+      "temporalGeometry": ["prophecy", "branch", "deep-time"],
+      "visualForms": ["chronicle", "diagram", "faction-board", "genealogy", "land", "stars", "timeline"]
+    },
+    {
+      "id": "dying-earth",
+      "title": "The Dying Earth",
+      "worldId": "dying-earth",
+      "tradition": "American far future fantasy",
+      "era": "twentieth",
+      "spatialScale": ["city", "region", "planet"],
+      "temporalGeometry": ["linear", "retrospect", "deep-time"],
+      "visualForms": ["chronicle", "diagram", "land", "ledger", "timeline"]
+    },
+    {
+      "id": "earthsea",
+      "title": "Earthsea",
+      "worldId": "earthsea",
+      "tradition": "Archipelagic fantasy",
+      "era": "twentieth",
+      "spatialScale": ["building", "region", "planet"],
+      "temporalGeometry": ["linear", "retrospect"],
+      "visualForms": ["chronicle", "diagram", "epistemic", "genealogy", "land", "timeline"]
+    },
+    {
+      "id": "elderlings",
+      "title": "The Realm of the Elderlings",
+      "worldId": "elderlings",
+      "tradition": "Interlocking epic fantasy",
+      "era": "twentieth",
+      "spatialScale": ["building", "city", "region", "continent"],
+      "temporalGeometry": ["parallel", "braid", "retrospect"],
+      "visualForms": ["braid", "diagram", "faction-board", "genealogy", "land", "timeline"]
+    },
+    {
+      "id": "elric",
+      "title": "The Elric Saga",
+      "worldId": "elric",
+      "tradition": "British sword and sorcery",
+      "era": "twentieth",
+      "spatialScale": ["city", "region", "cosmos"],
+      "temporalGeometry": ["linear", "cycle"],
+      "visualForms": ["cosmology", "cycle", "diagram", "land", "timeline"]
+    },
+    {
+      "id": "empire-of-salt",
+      "title": "Empire of Salt",
+      "worldId": "empire-of-salt",
+      "tradition": "Urban political fantasy",
+      "era": "twenty-first",
+      "spatialScale": ["building", "district", "city", "region"],
+      "temporalGeometry": ["parallel", "countdown"],
+      "visualForms": ["braid", "diagram", "faction-board", "land", "timeline"]
+    },
+    {
+      "id": "expanse",
+      "title": "The Expanse",
+      "worldId": "expanse",
+      "tradition": "Solar system space opera",
+      "era": "twenty-first",
+      "spatialScale": ["building", "planet", "system"],
+      "temporalGeometry": ["parallel", "braid"],
+      "visualForms": ["braid", "diagram", "flow", "stars", "timeline"]
+    },
+    {
+      "id": "firefall",
+      "title": "Firefall",
+      "worldId": "firefall",
+      "tradition": "Canadian first contact fiction",
+      "era": "twenty-first",
+      "spatialScale": ["building", "planet", "system"],
+      "temporalGeometry": ["parallel", "braid", "retrospect"],
+      "visualForms": ["braid", "diagram", "phase-space", "stars", "timeline"]
+    },
+    {
+      "id": "first-law",
+      "title": "The First Law",
+      "worldId": "first-law",
+      "tradition": "British grimdark fantasy",
+      "era": "twenty-first",
+      "spatialScale": ["city", "region", "continent"],
+      "temporalGeometry": ["parallel", "braid", "retrospect"],
+      "visualForms": ["braid", "diagram", "faction-board", "genealogy", "land", "timeline"]
+    },
+    {
+      "id": "foundation",
+      "title": "Foundation",
+      "worldId": "foundation",
+      "tradition": "Psychohistorical science fiction",
+      "era": "twentieth",
+      "spatialScale": ["city", "planet", "system"],
+      "temporalGeometry": ["parallel", "prophecy", "branch"],
+      "visualForms": ["chronicle", "diagram", "genealogy", "land", "phase-space", "stars", "timeline"]
+    },
+    {
+      "id": "gormenghast",
+      "title": "Gormenghast",
+      "worldId": "gormenghast",
+      "tradition": "British Gothic fantasy",
+      "era": "twentieth",
+      "spatialScale": ["room", "building", "region"],
+      "temporalGeometry": ["linear", "cycle"],
+      "visualForms": ["chronicle", "diagram", "elevation", "genealogy", "land", "matrix", "timeline"]
+    },
+    {
+      "id": "gravitys-rainbow",
+      "title": "Gravity's Rainbow",
+      "worldId": "gravitys-rainbow",
+      "tradition": "American postmodern war fiction",
+      "era": "twentieth",
+      "spatialScale": ["district", "city", "region", "continent"],
+      "temporalGeometry": ["braid", "parallel", "retrospect"],
+      "visualForms": ["cycle", "diagram", "land", "phase-space", "timeline"]
+    },
+    {
+      "id": "green-bone",
+      "title": "The Green Bone Saga",
+      "worldId": "green-bone-janloon",
+      "tradition": "Martial arts family saga",
+      "era": "twenty-first",
+      "spatialScale": ["building", "district", "city", "region", "continent"],
+      "temporalGeometry": ["parallel", "linear"],
+      "visualForms": ["braid", "diagram", "genealogy", "land", "ledger", "timeline"]
+    },
+    {
+      "id": "hyperion",
+      "title": "Hyperion Cantos",
+      "worldId": "hyperion-web",
+      "tradition": "Pilgrimage space opera",
+      "era": "twentieth",
+      "spatialScale": ["region", "planet", "system", "cosmos"],
+      "temporalGeometry": ["frame", "braid", "retrospect", "deep-time"],
+      "visualForms": ["cycle", "diagram", "epistemic", "genealogy", "land", "stars", "timeline"]
+    },
+    {
+      "id": "iliad",
+      "title": "The Iliad",
+      "worldId": "iliad",
+      "tradition": "Archaic Greek heroic epic",
+      "era": "ancient",
+      "spatialScale": ["building", "city", "region", "cosmos"],
+      "temporalGeometry": ["parallel", "retrospect", "prophecy"],
+      "visualForms": ["chronicle", "diagram", "genealogy", "land", "ledger", "timeline"]
+    },
+    {
+      "id": "inherent-vice",
+      "title": "Inherent Vice",
+      "worldId": "inherent-vice",
+      "tradition": "California psychedelic noir",
+      "era": "twenty-first",
+      "spatialScale": ["district", "city", "region"],
+      "temporalGeometry": ["linear", "retrospect"],
+      "visualForms": ["clock", "diagram", "faction-board", "land", "timeline"]
+    },
+    {
+      "id": "journey-to-the-west",
+      "title": "Journey to the West",
+      "worldId": "journey-to-the-west",
+      "tradition": "Ming pilgrimage fiction",
+      "era": "early-modern",
+      "spatialScale": ["city", "region", "continent", "cosmos"],
+      "temporalGeometry": ["linear", "cycle"],
+      "visualForms": ["cast-hierarchy", "diagram", "land", "timeline", "warp"]
+    },
+    {
+      "id": "little-big",
+      "title": "Little, Big",
+      "worldId": "little-big",
+      "tradition": "American family fairy tale",
+      "era": "twentieth",
+      "spatialScale": ["room", "building", "city", "region"],
+      "temporalGeometry": ["braid", "frame", "retrospect", "cycle"],
+      "visualForms": ["diagram", "genealogy", "land", "mandala", "timeline", "warp"]
+    },
+    {
+      "id": "malazan",
+      "title": "Malazan",
+      "worldId": "malazan",
+      "tradition": "Canadian military epic fantasy",
+      "era": "twentieth",
+      "spatialScale": ["city", "region", "continent", "cosmos"],
+      "temporalGeometry": ["parallel", "braid", "deep-time"],
+      "visualForms": ["chronicle", "cosmology", "diagram", "flow", "genealogy", "land", "timeline"]
+    },
+    {
+      "id": "mason-dixon",
+      "title": "Mason & Dixon",
+      "worldId": "mason-dixon",
+      "tradition": "American postmodern historical fiction",
+      "era": "twentieth",
+      "spatialScale": ["room", "region", "continent", "planet"],
+      "temporalGeometry": ["frame", "retrospect"],
+      "visualForms": ["diagram", "itinerary", "land", "timeline", "warp"]
+    },
+    {
+      "id": "middle-earth",
+      "title": "The Lord of the Rings",
+      "worldId": "middle-earth",
+      "tradition": "English mythopoeic fantasy",
+      "era": "twentieth",
+      "spatialScale": ["building", "city", "region", "continent"],
+      "temporalGeometry": ["parallel", "braid", "deep-time"],
+      "visualForms": ["braid", "diagram", "genealogy", "land", "mandala", "timeline"]
+    },
+    {
+      "id": "moby-dick",
+      "title": "Moby-Dick",
+      "worldId": "moby-dick",
+      "tradition": "American maritime romance",
+      "era": "nineteenth",
+      "spatialScale": ["room", "city", "region", "planet"],
+      "temporalGeometry": ["linear", "frame", "retrospect"],
+      "visualForms": ["cast-hierarchy", "chronicle", "concordance", "diagram", "land", "ledger", "matrix", "timeline"]
+    },
+    {
+      "id": "monte-cristo",
+      "title": "The Count of Monte Cristo",
+      "worldId": "monte-cristo",
+      "tradition": "French serial adventure",
+      "era": "nineteenth",
+      "spatialScale": ["room", "building", "city", "region", "continent"],
+      "temporalGeometry": ["parallel", "braid", "retrospect"],
+      "visualForms": ["chronicle", "diagram", "faction-board", "genealogy", "land", "timeline"]
+    },
+    {
+      "id": "mrs-dalloway",
+      "title": "Mrs Dalloway",
+      "worldId": "mrs-dalloway",
+      "tradition": "English modernism",
+      "era": "twentieth",
+      "spatialScale": ["room", "building", "district", "city"],
+      "temporalGeometry": ["single-day", "parallel", "braid", "retrospect"],
+      "visualForms": ["clock", "diagram", "land", "mandala", "score", "timeline"]
+    },
+    {
+      "id": "name-of-the-rose",
+      "title": "The Name of the Rose",
+      "worldId": "name-of-the-rose",
+      "tradition": "Italian historical mystery",
+      "era": "twentieth",
+      "spatialScale": ["room", "building", "region"],
+      "temporalGeometry": ["frame", "retrospect", "countdown"],
+      "visualForms": ["clock", "diagram", "elevation", "testimony", "timeline"]
+    },
+    {
+      "id": "odyssey",
+      "title": "The Odyssey",
+      "worldId": "odyssey",
+      "tradition": "Archaic Greek return epic",
+      "era": "ancient",
+      "spatialScale": ["room", "building", "region", "continent"],
+      "temporalGeometry": ["parallel", "frame", "retrospect"],
+      "visualForms": ["diagram", "genealogy", "itinerary", "land", "matrix", "timeline", "warp"]
+    },
+    {
+      "id": "outer-dark",
+      "title": "Outer Dark",
+      "worldId": "outer-dark",
+      "tradition": "Appalachian Gothic",
+      "era": "twentieth",
+      "spatialScale": ["building", "region"],
+      "temporalGeometry": ["parallel", "braid"],
+      "visualForms": ["braid", "diagram", "land", "testimony", "timeline"]
+    },
+    {
+      "id": "piranesi",
+      "title": "Piranesi",
+      "worldId": "piranesi",
+      "tradition": "British labyrinth fantasy",
+      "era": "twenty-first",
+      "spatialScale": ["room", "building", "cosmos"],
+      "temporalGeometry": ["retrospect", "countdown", "cycle"],
+      "visualForms": ["clock", "concordance", "diagram", "elevation", "epistemic", "timeline"]
+    },
+    {
+      "id": "pirate-freedom",
+      "title": "Pirate Freedom",
+      "worldId": "pirate-freedom",
+      "tradition": "Time travel sea adventure",
+      "era": "twenty-first",
+      "spatialScale": ["building", "city", "region", "continent"],
+      "temporalGeometry": ["frame", "retrospect", "cycle"],
+      "visualForms": ["cycle", "diagram", "forks", "land", "timeline"]
+    },
+    {
+      "id": "red-rising",
+      "title": "Red Rising",
+      "worldId": "red-rising",
+      "tradition": "Revolutionary space opera",
+      "era": "twenty-first",
+      "spatialScale": ["district", "city", "planet", "system"],
+      "temporalGeometry": ["linear", "parallel", "braid"],
+      "visualForms": ["braid", "cast-hierarchy", "diagram", "genealogy", "land", "stars", "timeline"]
+    },
+    {
+      "id": "rifters",
+      "title": "The Rifters Trilogy",
+      "worldId": "rifters-abyss",
+      "tradition": "Canadian ecological science fiction",
+      "era": "twentieth",
+      "spatialScale": ["building", "region", "continent", "planet"],
+      "temporalGeometry": ["parallel", "braid"],
+      "visualForms": ["chronicle", "diagram", "elevation", "flow", "land", "timeline"]
+    },
+    {
+      "id": "second-apocalypse",
+      "title": "The Second Apocalypse",
+      "worldId": "second-apocalypse",
+      "tradition": "Philosophical dark fantasy",
+      "era": "twenty-first",
+      "spatialScale": ["city", "region", "continent", "cosmos"],
+      "temporalGeometry": ["parallel", "prophecy", "deep-time"],
+      "visualForms": ["chronicle", "cosmology", "diagram", "genealogy", "land", "timeline"]
+    },
+    {
+      "id": "solar-cycle",
+      "title": "The Solar Cycle",
+      "worldId": "urth",
+      "tradition": "American science fantasy",
+      "era": "twentieth",
+      "spatialScale": ["building", "city", "planet", "system", "cosmos"],
+      "temporalGeometry": ["frame", "retrospect", "cycle", "deep-time"],
+      "visualForms": ["cycle", "diagram", "elevation", "epistemic", "genealogy", "land", "timeline"]
+    },
+    {
+      "id": "sorcerers-house",
+      "title": "The Sorcerer's House",
+      "worldId": "sorcerers-house",
+      "tradition": "American epistolary fantasy",
+      "era": "twenty-first",
+      "spatialScale": ["room", "building", "district"],
+      "temporalGeometry": ["frame", "retrospect"],
+      "visualForms": ["clock", "diagram", "elevation", "testimony", "timeline"]
+    },
+    {
+      "id": "sun-eater",
+      "title": "The Sun Eater",
+      "worldId": "sun-eater",
+      "tradition": "Imperial space opera",
+      "era": "twenty-first",
+      "spatialScale": ["city", "planet", "system"],
+      "temporalGeometry": ["frame", "retrospect", "deep-time"],
+      "visualForms": ["diagram", "faction-board", "genealogy", "land", "stars", "timeline", "warp"]
+    },
+    {
+      "id": "suttree",
+      "title": "Suttree",
+      "worldId": "suttree",
+      "tradition": "Southern American river fiction",
+      "era": "twentieth",
+      "spatialScale": ["room", "district", "city", "region"],
+      "temporalGeometry": ["linear", "cycle"],
+      "visualForms": ["chronicle", "concordance", "diagram", "land", "timeline"]
+    },
+    {
+      "id": "three-body",
+      "title": "Remembrance of Earth's Past",
+      "worldId": "three-body-sol",
+      "tradition": "Chinese cosmic science fiction",
+      "era": "twenty-first",
+      "spatialScale": ["planet", "system", "cosmos"],
+      "temporalGeometry": ["parallel", "countdown", "deep-time"],
+      "visualForms": ["diagram", "phase-space", "stars", "timeline", "warp"]
+    },
+    {
+      "id": "ulysses",
+      "title": "Ulysses",
+      "worldId": "ulysses",
+      "tradition": "Irish modernism",
+      "era": "twentieth",
+      "spatialScale": ["room", "building", "district", "city"],
+      "temporalGeometry": ["single-day", "parallel", "braid"],
+      "visualForms": ["clock", "diagram", "land", "matrix", "score", "timeline"]
+    },
+    {
+      "id": "vineland",
+      "title": "Vineland",
+      "worldId": "vineland",
+      "tradition": "California postmodern fiction",
+      "era": "twentieth",
+      "spatialScale": ["building", "city", "region"],
+      "temporalGeometry": ["braid", "retrospect"],
+      "visualForms": ["chronicle", "diagram", "genealogy", "land", "testimony", "timeline"]
+    },
+    {
+      "id": "wheel-of-time",
+      "title": "The Wheel of Time",
+      "worldId": "wheel-of-time",
+      "tradition": "American cyclical epic fantasy",
+      "era": "twentieth",
+      "spatialScale": ["building", "city", "region", "continent", "cosmos"],
+      "temporalGeometry": ["parallel", "braid", "cycle", "prophecy"],
+      "visualForms": ["cosmology", "cycle", "diagram", "genealogy", "land", "timeline"]
+    },
+    {
+      "id": "wizard-knight",
+      "title": "The Wizard Knight",
+      "worldId": "wizard-knight-worlds",
+      "tradition": "Arthurian portal fantasy",
+      "era": "twenty-first",
+      "spatialScale": ["building", "region", "cosmos"],
+      "temporalGeometry": ["frame", "parallel", "retrospect"],
+      "visualForms": ["cosmology", "diagram", "elevation", "land", "timeline", "warp"]
+    },
+    {
+      "id": "zafon",
+      "title": "The Cemetery of Forgotten Books",
+      "worldId": "zafon",
+      "tradition": "Spanish literary Gothic",
+      "era": "twenty-first",
+      "spatialScale": ["room", "building", "district", "city"],
+      "temporalGeometry": ["braid", "frame", "retrospect"],
+      "visualForms": ["diagram", "epistemic", "genealogy", "land", "timeline", "warp"]
+    }
+  ],
+  "heritageLinks": [
+    {
+      "id": "heritage-peleus",
+      "from": "iliad",
+      "to": "odyssey",
+      "kind": "shared-story",
+      "evidence": "primary",
+      "claim": "Priam asks Achilles to remember his father. The dead Achilles asks Ulysses for news of Peleus. Follow the family bond across the two encounters.",
+      "fromRef": {
+        "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+        "locator": "XXIV, Priam’s appeal · PG 2199, raw lines 14294–14319"
+      },
+      "toRef": {
+        "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+        "locator": "XI, Achilles among the dead · PG 1727, raw lines 5176–5197"
+      }
+    },
+    {
+      "id": "heritage-ransom",
+      "from": "iliad",
+      "to": "aeneid",
+      "kind": "shared-story",
+      "evidence": "primary",
+      "claim": "Aeneas sees Priam’s appeal and the ransom as images at Carthage. Keep the depicted Trojan scene separate from the viewer’s position.",
+      "fromRef": {
+        "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+        "locator": "XXIV, return of Hector · PG 2199, raw lines 14350–14370"
+      },
+      "toRef": {
+        "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+        "locator": "I, Carthage pictures · PG 228, raw lines 787–798"
+      }
+    },
+    {
+      "id": "heritage-phantom",
+      "from": "odyssey",
+      "to": "aeneid",
+      "kind": "editorial-comparison",
+      "evidence": "inferred",
+      "claim": "Each traveller tries three times to hold a dead parent. Change mother to father while retaining the three failed embraces.",
+      "fromRef": {
+        "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+        "locator": "XI, Anticleia · PG 1727, raw lines 4957–4966"
+      },
+      "toRef": {
+        "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+        "locator": "VI, Anchises · PG 228, raw lines 6592–6601"
+      }
+    },
+    {
+      "id": "heritage-mentor",
+      "from": "aeneid",
+      "to": "divine-comedy",
+      "kind": "declared-model",
+      "evidence": "primary",
+      "claim": "The guide identifies his poem by Anchises’ son and the departure from Troy. Dante’s pilgrim expressly credits Virgil as his stylistic master.",
+      "fromRef": {
+        "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+        "locator": "I, proem · PG 228, raw lines 92–101"
+      },
+      "toRef": {
+        "url": "https://www.gutenberg.org/cache/epub/1004/pg1004.txt",
+        "locator": "Inferno I, the guide identifies himself · PG 1004, raw lines 345–369"
+      }
+    },
+    {
+      "id": "heritage-limbo",
+      "from": "iliad",
+      "to": "divine-comedy",
+      "kind": "shared-story",
+      "evidence": "primary",
+      "claim": "Priam seeks Hector’s body in the epic. Dante’s pilgrim recognizes Hector beside Aeneas in Limbo. The joint appearance belongs to Dante’s afterlife.",
+      "fromRef": {
+        "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+        "locator": "XXIV, Hector’s body · PG 2199, raw lines 14360–14369"
+      },
+      "toRef": {
+        "url": "https://www.gutenberg.org/cache/epub/1004/pg1004.txt",
+        "locator": "Inferno IV, Limbo · PG 1004, raw lines 982–990"
+      }
+    },
+    {
+      "id": "heritage-penelope",
+      "from": "odyssey",
+      "to": "divine-comedy",
+      "kind": "shared-story",
+      "evidence": "primary",
+      "claim": "Ulysses insists on getting home in his answer to Calypso. In Dante his desire for experience outweighs affection for Penelope. Keep the two speeches independent.",
+      "fromRef": {
+        "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+        "locator": "V, reply to Calypso · PG 1727, raw lines 2447–2454"
+      },
+      "toRef": {
+        "url": "https://www.gutenberg.org/cache/epub/1004/pg1004.txt",
+        "locator": "Inferno XXVI, final voyage · PG 1004, raw lines 5116–5133"
+      }
+    },
+    {
+      "id": "heritage-song",
+      "from": "odyssey",
+      "to": "ulysses",
+      "kind": "editorial-comparison",
+      "evidence": "inferred",
+      "claim": "A Dublin conversation recalls a German song by Johannes Jeep. Compare its sirens with Homer’s singers without assuming direct quotation.",
+      "fromRef": {
+        "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+        "locator": "XII, the Sirens · PG 1727, raw lines 5466–5494"
+      },
+      "toRef": {
+        "url": "https://www.gutenberg.org/cache/epub/4300/pg4300.txt",
+        "locator": "Episode XVI, voices of sirens · PG 4300, raw lines 27923–27933"
+      }
+    }
+  ]
+}

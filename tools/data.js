@@ -29,6 +29,7 @@ function library(options = {}) {
       ? worlds.map((w) => ({ ...w, relief: null }))
       : worlds.map((w) => attachRelief(w, reliefTier !== undefined ? { ...options, reliefTier } : options));
   const full = !options.collection && !options.ids?.length && (!options.spec || path.resolve(options.spec) === defaultSpec);
-  return { ...model, shared: sharedAssets(options), worlds: attached, ...(full ? { bible: true, studies: true } : {}) };
+  const companions = full ? { bible: true, studies: true, taxonomy: true } : {};
+  return { ...model, shared: sharedAssets(options), worlds: attached, ...companions };
 }
 module.exports = { compile, library, filterCollection };
