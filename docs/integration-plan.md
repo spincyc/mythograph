@@ -20,7 +20,7 @@ Try [the torn pages](../README.md#finding-your-way) in a full build from this ch
 | Further studies | [Mandeville](mandeville.html), [Hamlet](hamlet.html), [The Story of an Hour](the-door.html) and [Natural histories](natural-histories.html) open from their work pages. These links also work from a local checkout. | Mandeville’s geographic fit missed its tolerance. The study uses a schematic. Any additional atlas sheets need separate review. Test the stage controls with *Othello* before sharing them. |
 | Connections | All [guided tours](tours.md) and seven paired readings are available on the site and in the complete single file. | Nineteen directions on maps remain manual. Reading limits cover prompts only. Bookmarks omit camera positions. Further gallery proposals need individual review. |
 
-The [collection guide](../README.md#collection) counts 59 atlas collections and 229 sheets. One of these is the [companion map of Narnia](../data/narnia/map.json), which serves seven works and stays out of the 58 reviewed collections. Work figures and studies have their own places in the reader and leave those atlas counts unchanged. Run the [editorial checks](../README.md#editorial-checks-and-guides) and [browser checks](../README.md#browser-checks) before release.
+The [collection guide](../README.md#collection) counts 62 atlas collections and 232 sheets. Four of these are companion maps, of [Narnia](../data/narnia/map.json), [the Táin](../data/tain/map.json), [Treasure Island](../data/treasure-island/map.json) and [Sherlock Holmes’s London](../data/sherlock-holmes/map.json). They serve 18 works and stay out of the 58 reviewed collections. Work figures and studies have their own places in the reader and leave those atlas counts unchanged. Run the [editorial checks](../README.md#editorial-checks-and-guides) and [browser checks](../README.md#browser-checks) before release.
 
 ## Original review
 
@@ -101,7 +101,7 @@ The [work validator](../engine/works.js) checks entries and destinations. The [p
 
 The [scaffold](../tools/scaffold.js) can make a spatial draft with optional timeline and genealogy. It uses estimated placement and cannot supply the fourth testimony sheet. Bind its draft to the actual witness and author that view separately. Compare the [current fitter](../tools/fit-projection.js) with the rehearsal using the same controls. The local affine example had maximum residual 5.655. A separate equal-weight equirectangular trial gave about 10.77 drawing units, above the fitter’s default tolerance of four. They answer different geometric questions. Use a labelled schematic if the geographic fit fails. Neither fit settles the mileage.
 
-The original [four-sheet rehearsal](../research/ux-v3/authoring-workbench.md) remains an option for a separate Mandeville atlas. Adding all four sheets would bring the atlas to 59 collections and 232 sheets. Review the evidence and usefulness of each sheet independently. The work entry and its study are already available regardless of that decision.
+The original [four-sheet rehearsal](../research/ux-v3/authoring-workbench.md) remains an option for a separate Mandeville atlas. Adding all four sheets would add one collection and four sheets. Review the evidence and usefulness of each sheet independently. The work entry and its study are already available regardless of that decision.
 
 ### 4. Grow by questions, with a second example for each shared control
 

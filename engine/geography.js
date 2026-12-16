@@ -2328,7 +2328,7 @@ function geometry(spec, file, origin = file, options = {}) {
   });
   const places = { settlements: {}, estimates: {}, regions: {}, titles: {}, details: {}, within: {} };
   const detailKinds = ["town", "village", "fort", "ruin", "port", "bridge", "pass", "landmark", "station", "battlefield"];
-  const settlementKinds = ["capital", "city", "fortress", "port", "ruin", "temple", "camp", "pass", "battlefield", "landmark"];
+  const settlementKinds = ["capital", "city", "fortress", "port", "ruin", "temple", "camp", "pass", "battlefield", "landmark", "cross"];
   const hasStop = (name) => Object.hasOwn(places.settlements, name) || Object.hasOwn(places.estimates, name);
   parts("places", Object.keys(places), (key, items, label) => {
     for (const [name, input] of Object.entries(record(items, label))) {

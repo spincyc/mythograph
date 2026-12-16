@@ -13,7 +13,7 @@ const at = name => settlements[name] || estimates[name];
 const [x, y] = [name => at(name)[0], name => at(name)[1]];
 
 test("a companion sheet stays out of the taxonomy, and every volume on it opens from one work", () => {
-  assert.deepEqual(companions.map(w => w.id), ["narnia"]);
+  assert.deepEqual(companions.map(w => w.id), ["narnia", "tain", "treasure-island", "sherlock-holmes"]);
   const roots = new Set(require("../data/taxonomy.json").collections.map(c => c.title));
   for (const w of companions) {
     assert.ok(!roots.has(w.title), w.id);
@@ -58,11 +58,12 @@ test("Narnia keeps the directions and sequences the books give", () => {
   assert.deepEqual(crew, voyage);
 });
 
+const inside = ([px, py], shape) => shape.reduce((odd, [ax, ay], i) => {
+  const [bx, by] = shape.at(i - 1);
+  return (ay > py) !== (by > py) && px < (bx - ax) * (py - ay) / (by - ay) + ax ? !odd : odd;
+}, false);
+
 test("every Narnian place is on land unless its name says otherwise", () => {
-  const inside = ([px, py], shape) => shape.reduce((odd, [ax, ay], i) => {
-    const [bx, by] = shape.at(i - 1);
-    return (ay > py) !== (by > py) && px < (bx - ax) * (py - ay) / (by - ay) + ax ? !odd : odd;
-  }, false);
   const wet = Object.keys({ ...settlements, ...estimates }).filter(n => !sheet.land.coast.some(c => inside(at(n), c)));
   assert.deepEqual(wet.sort(), ["Glasswater Creek", "Silver Sea", "Where the Picture Opens", "World’s End"]);
 });
@@ -70,4 +71,62 @@ test("every Narnian place is on land unless its name says otherwise", () => {
 test("the sheet says that its layout is its own", () => {
   assert.equal(sheet.geography.allEstimated, true);
   assert.match(sheet.geography.note, /this atlas’s own.*not copied from Pauline Baynes/);
+});
+
+const companion = id => {
+  const w = companions.find(c => c.id === id);
+  const { settlements, estimates, titles } = w.places;
+  const at = name => settlements[name] || estimates[name] || titles[name];
+  return { w, at };
+};
+// Degrees clockwise from north, with north at the top of the sheet.
+const bearing = ([ax, ay], [bx, by]) => (Math.atan2(bx - ax, ay - by) * 180 / Math.PI + 360) % 360;
+
+test("Flint’s island keeps the bearings on the chart and the crosses in the book", () => {
+  const { w, at } = companion("treasure-island");
+  const hills = ["Foremast Hill", "Spy-glass", "Mizzenmast Hill"].map(n => at(n)[1]);
+  assert.deepEqual([...hills].sort((a, b) => a - b), hills);
+  // "Tall tree, Spy-glass shoulder, bearing a point to the N. of N.N.E. Skeleton Island E.S.E. and by E."
+  const tree = at("The tall pine"), skeleton = w.land.coast.find(c => c.length < 20);
+  const middle = [0, 1].map(i => skeleton.reduce((sum, p) => sum + p[i], 0) / skeleton.length);
+  assert.ok(Math.abs(bearing(tree, middle) - 101.25) < 12, "Skeleton Island at " + bearing(tree, middle));
+  assert.ok(Math.abs(bearing(tree, at("Spy-glass")) - 11.25) < 8, "Spy-glass at " + bearing(tree, at("Spy-glass")));
+  for (const cross of ["The tall pine", "The bar silver", "The arms"]) assert.equal(at(cross)[6], "cross", cross);
+  assert.equal(w.land.coast.length, 2);
+});
+
+test("the raid runs from Connacht to Cooley and back over real ground", () => {
+  const { w, at } = companion("tain");
+  const x = name => at(name)[0], y = name => at(name)[1];
+  assert.ok(x("Cruachan") < x("Emain Macha") && y("Cruachan") > y("Emain Macha"));
+  assert.ok(w.land.coast[0].length > 200, "the coast is traced, not sketched");
+  const route = name => w.books[0].routes.find(r => r.name === name).stops;
+  const out = route("Medb’s army, marching out"), home = route("The Brown Bull, going home");
+  assert.equal(out[0], "Cruachan");
+  assert.ok(home.includes("Cruachan") && x(out.at(-1)) > x(out[0]) + 300);
+});
+
+test("Holmes’s London is to scale, and its launches stay on the river", () => {
+  const { w, at } = companion("sherlock-holmes");
+  const miles = (a, b) => Math.hypot(at(a)[0] - at(b)[0], at(a)[1] - at(b)[1]) / w.geography.scale.width * 2;
+  // Straight-line miles between places that still stand.
+  for (const [a, b, d] of [["Charing Cross", "Woolwich", 8.46], ["Paddington Station", "London Bridge Station", 3.92],
+    ["Victoria Station", "Euston Station", 2.33], ["Clapham Junction", "Aldgate Station", 5.36]]) {
+    assert.ok(Math.abs(miles(a, b) - d) < .12, `${a} to ${b} is ${miles(a, b).toFixed(2)} miles`);
+  }
+  const thames = [...w.land.lakes].sort((a, b) => b.length - a.length)[0];
+  const trips = w.books[1].routes.filter(r => /Aurora|launch/.test(r.name));
+  assert.equal(trips.length, 2);
+  const reach = new Set(trips.flatMap(r => r.stops.slice(1).map((s, i) => [r.stops[i], s].sort().join("|"))));
+  const water = w.passages.filter(p => reach.has([p.from, p.to].sort().join("|")));
+  assert.equal(water.length, reach.size);
+  for (const p of water) for (const v of p.via) assert.ok(inside(v, thames), `${p.from} to ${p.to} leaves the river at ${v}`);
+});
+
+test("an address the book leaves open is marked as an estimate", () => {
+  const { w } = companion("sherlock-holmes");
+  for (const name of ["3 Lauriston Gardens", "Pondicherry Lodge", "Briony Lodge", "Saxe-Coburg Square", "The Bar of Gold", "Caulfield Gardens"]) {
+    assert.ok(w.places.estimates[name] && !w.places.settlements[name], name);
+  }
+  assert.match(w.geography.note, /Contains OS data © Crown copyright and database right 2026/);
 });

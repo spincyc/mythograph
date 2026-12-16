@@ -13,10 +13,10 @@ const bible = collection();
 test("the public guides agree with the current release, including reviewed shelf identities", () => {
   const next = generate(docs, model, bible);
   for (const key of Object.keys(docs)) assert.equal(next[key], docs[key], "Run node tools/guide.js for " + key);
-  assert.match(next.readme, /651 works.*reading list of 43.*32 subjects.*235 research groups.*261 works.*7 open a companion map.*73 open Bible books.*317.*10 forms/);
-  assert.match(next.readme, /307 distinct selections.*698 local records/);
+  assert.match(next.readme, /651 works.*reading list of 43.*32 subjects.*235 research groups.*261 works.*18 open a companion map.*73 open Bible books.*317.*10 forms/);
+  assert.match(next.readme, /318 distinct selections.*709 local records/);
   assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*402 entries/);
-  assert.match(next.readme, /\*\*8,486\*\*.*\*\*1,865\*\*.*\*\*28,218\*\*/);
+  assert.match(next.readme, /\*\*8,561\*\*.*\*\*1,865\*\*.*\*\*28,488\*\*/);
   assert.match(next.bible, /173 itineraries.*1,709 visits.*1,301 proposed locations/);
   assert.match(next.readme, /173 itineraries and 425 shorter passage journeys/);
   assert.equal(next.representations.match(/^\| `/gm).length, 14);
@@ -27,7 +27,7 @@ test("the directory links every work to the reader, its JSON row and its own evi
   const rows = docs.works.split("\n").filter(line => line.startsWith("| ["));
   assert.equal(rows.length, entries.length);
   assert.match(docs.works, /\| Timeline \| 651 \| [\d,]+ \|/);
-  assert.match(docs.works, /\| Route maps \| 268 \| 8,486 \|/);
+  assert.match(docs.works, /\| Route maps \| 279 \| 8,561 \|/);
   assert.match(docs.works, /\| Concordance \| 83 \| [\d,]+ \|/);
   const byId = new Map(rows.map(line => [
     line.match(/\(https:\/\/spincyc\.github\.io\/mythograph\/#work\/([\w-]+)\)/)[1], line,

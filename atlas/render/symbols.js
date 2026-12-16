@@ -405,6 +405,19 @@ const AtlasSymbols = ((base) => {
     const pen = hover ? c.trim : c.pen;
     const m = SYM_DEFS.markers;
 
+    // A cross somebody has marked on a chart, in the red ink of the original.
+    if (kind === "cross") {
+      const r = fort ? 6.4 : 5, d = `M${-r} ${-r}L${r} ${r}M${r} ${-r}L${-r} ${r}`;
+      return withMeta(
+        [
+          { type: "path", d, fill: "none", stroke: c.paper, width: 5, cap: "round" },
+          { type: "path", d, fill: "none", stroke: hover ? c.trim : "#b3261e", width: 2.5, cap: "round" },
+        ],
+        s,
+        null,
+      );
+    }
+
     if (c.star) {
       const cmds = [
         { type: "circle", cx: 0, cy: 0, r: fort ? 6.2 : 3.8, fill: c.paper, stroke: pen, width: fort ? 1.05 : 0.8 },

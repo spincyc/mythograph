@@ -64,7 +64,7 @@ test("shape and data omissions compile to a complete offline map with no raster 
 
 test("every shelf thumbnail stays below 12,000 UTF-8 bytes", (t) => {
   const { worlds } = compile();
-  assert.equal(worlds.length, 229);
+  assert.equal(worlds.length, 232);
   let largest = { id: "", bytes: 0 };
   for (const world of worlds) {
     const svg = renderThumbSVG(world);
@@ -1478,7 +1478,7 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
 
 test("catalogue deduplicates multi-sheet volume stats and reader exposes chart-aware display, navigation & companion hooks", (t) => {
   const collection = JSON.parse(fs.readFileSync(path.join(root, "data/collection.json"), "utf8"));
-  assert.equal(collection.maps.length, 229, "collection.json ships 228 sheets across 58 collections and one companion map");
+  assert.equal(collection.maps.length, 232, "collection.json ships 228 sheets across 58 collections and four companion maps");
 
   const { dir } = fixture(t);
   const model = library({

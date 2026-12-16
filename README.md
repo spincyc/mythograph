@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [works directory](docs/works.md) lists **651 works** and a reading list of 43 more, in 32 subjects and 235 research groups. 261 works link to atlas sheets, 7 open a companion map, 73 open Bible books and 317 have their own readings with 1,544 selectable marks across 10 forms.
+The [works directory](docs/works.md) lists **651 works** and a reading list of 43 more, in 32 subjects and 235 research groups. 261 works link to atlas sheets, 18 open a companion map, 73 open Bible books and 317 have their own readings with 1,544 selectable marks across 10 forms.
 
 <!-- /guide -->
 
@@ -66,9 +66,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **59 literary and screen collections** contain **229 sheets** with 1,505 named regions and zones. Explore the 80 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
+The **62 literary and screen collections** contain **232 sheets** with 1,517 named regions and zones. Explore the 83 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **307 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 698 local records, including 372 geographical selections, 300 timeline selections and 26 genealogy guides. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **318 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 709 local records, including 383 geographical selections, 300 timeline selections and 26 genealogy guides. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -152,7 +152,10 @@ The atlas sheets contain **307 distinct selections** across books, parts, season
 | [Vineland · Northern California & Vineland County](data/vineland/map.json) | Land (2-Panel) | 1 | 9 | 28 | 4 | 0 | 114 |
 | [Inherent Vice · Gordita Beach & Los Angeles](data/inherent-vice/map.json) | Urban Survey (1970) | 1 | 9 | 26 | 3 | 0 | 108 |
 | [The Chronicles of Narnia · The Narnian World](data/narnia/map.json) | Land | 7 | 6 | 64 | 14 | 2 | 213 |
-| **Total** |  | **372** | **840** | **8,486** | **1,522** | **1,865** | **28,218** |
+| [Táin Bó Cúailnge · The Cattle-Raid of Cooley](data/tain/map.json) | Land | 1 | 4 | 12 | 7 | 0 | 51 |
+| [Treasure Island · Flint’s Island](data/treasure-island/map.json) | Land | 1 | 4 | 9 | 3 | 0 | 42 |
+| [Sherlock Holmes · Sherlock Holmes’s London](data/sherlock-holmes/map.json) | Urban Survey | 9 | 4 | 54 | 15 | 0 | 177 |
+| **Total** |  | **383** | **852** | **8,561** | **1,547** | **1,865** | **28,488** |
 
 <!-- /guide -->
 

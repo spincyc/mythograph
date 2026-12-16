@@ -21,6 +21,12 @@ A view appears only when there is enough to show. Records that fall short stay o
 
 The seven Narnia books share [a map made for them](../data/narnia/map.json). Each opens on **Route maps** with the journey that visits the most places. The order of places and their broad directions follow the reading notes and the encyclopedia articles the map cites. The routes have not yet been checked line by line against the seven texts. The coasts, the distances and the space between named places are this atlas’s own, and nothing is traced from a published map. A [companion sheet](maps.md#one-map) like this one belongs to a group of works, outside the reviewed atlas collections.
 
+Three more companion sheets follow particular texts.
+
+* [Flint’s Island](../data/treasure-island/map.json) is drawn from the bearings and distances in *Treasure Island*. The coast between the named points is this atlas’s own.
+* [The Cattle-Raid of Cooley](../data/tain/map.json) sets Joseph Dunn’s translation of the *Táin* on the real coast and rivers of Ireland. Places follow the identifications in the University College Cork index where it gives one. The others are estimates.
+* [Sherlock Holmes’s London](../data/sherlock-holmes/map.json) covers all nine books on one map drawn to scale. Invented addresses stand in the district the text names and are marked as estimates.
+
 Works known only from blurbs, reviews or catalogue records are on the **reading list**. They keep their notes and sources and have no figures until someone reads the work closely. A work record marks this with `"basis": "notice"` or `"basis": "register"`.
 
 ## What each view means
@@ -56,6 +62,7 @@ Volume maps are local equirectangular views with horizontal scale adjusted to th
 
 * [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) supplies public-domain [1∶50 million land](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/) and [1∶10 million populated places](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/). The land file is quantized to hundredths of a degree. The compiler stores the coast once and the site requests it only for geographically located volumes.
 * [GeoNames](https://www.geonames.org/) and [Pleiades contributors](https://pleiades.stoa.org/downloads) supply individual place identifications, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) respectively. Pin sources identify the corresponding record. Labels and reference coordinates have been selected and adapted for the reading.
+* [Ordnance Survey](https://www.ordnancesurvey.co.uk/products/os-vectormap-district) supplies the river, docks and streets of Sherlock Holmes’s London. Contains OS data © Crown copyright and database right 2026, under the [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) supply some Irish place coordinates, under the ODbL.
 * Bible stations retain the [Bible reader’s source credits and identification limits](bible.md). They draw on [OpenBible.info](https://www.openbible.info/geo/) through [STEPBible, Tyndale House, Cambridge](https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Proper%20Nouns), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sequence and geographic certainty are independent. Unlocated stations remain in the index. A line across the map requires both consecutive endpoints.
 
 ## Textual comparisons
