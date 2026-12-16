@@ -1,5 +1,4 @@
-// Packaging uses assignment and shelfCounts. The remaining, read-only joins are
-// for editorial review and never register a proposal in the reader.
+// Packaging uses the same shelf identities and source register as the editorial report.
 const fs = require("node:fs");
 const path = require("node:path");
 const mappings = require("../data/selection-identity.json");
@@ -145,7 +144,7 @@ function research(collections) {
         checks.push(Number(n));
       }
       check(!line || checks.length, "Unresolved guide checks " + anchor);
-      group.guides.push({ anchor, checks, groupOnly: !line });
+      group.guides.push({ anchor, title: section.match(/^#+ (.+)$/m)?.[1], checks, groupOnly: !line });
     }
   }
   for (const w of works) check(w.guides.length, "Missing reading guide " + w.id);
@@ -323,7 +322,7 @@ function editorialReport({ works, rows, summary, candidates }) {
   const timeline = new Map(rows.filter(r => r.kind === "timeline").map(r => [r.file, r]));
   const evidence = row => row.checks.map(n =>
     `<a href="#check-${html(row.collection)}-${n}">Check ${n}</a>`).join(" · ");
-  const scopes = { live: "Atlas", bible: "Bible", proposed: "Proposed" };
+  const scopes = { live: "Atlas link", bible: "Bible book", proposed: "Work figure" };
 
   const directory = sorted.map(work => {
     const { title, checks, readings, sources } = work;
@@ -392,7 +391,7 @@ code{font-size:.8em}
 @media print{body{background:white;padding:0}nav{display:none}.columns{display:block}h3{break-after:avoid}}
 </style>
 <main id="top">
-<b>Mythograph · Private editorial review · Spoilers</b>
+<b>Mythograph · Local editorial review · Spoilers</b>
 <h1>Where the sources disagree</h1>
 <nav><a href="#identities">Selection identities</a><a href="#groups">All ${works.length} groups</a></nav>
 <p>These ${disputes.length} checks remain disputed. Compare the original finding with the later decision and its evidence. The review covers recorded claims. Individual marks still need inspection.</p>
@@ -404,7 +403,8 @@ ${identities}
 <details><summary>${candidates.length} spatial candidates awaiting review</summary>
 <p>Each spatial file appears above its possible timeline matches. These links point to checks for the timeline selection. Text matches alone cannot establish identity.</p><ul>${possible}</ul></details>
 <h2 id="groups">Research groups</h2>
-<p>Open a group to inspect its checks, later decisions and comparisons. Proposed groups remain outside the catalogue. Use your browser’s Find command to locate a title.</p>
+<p>The <b>All works</b> catalogue includes ${summary.scopes.live.guides + summary.scopes.bible.guides + summary.scopes.proposed.guides} entries across these ${works.length} groups. ${summary.scopes.live.guides} link to atlas sheets and ${summary.scopes.bible.guides} open books in the Bible reader. The ${summary.scopes.proposed.guides} entries originally classed as proposals have interactive work figures. Some document only a listing or credit.</p>
+<p>Open a group to inspect its checks, later decisions and comparisons. Use your browser’s Find command to locate a title.</p>
 ${directory}
 </main>
 <script>
@@ -421,7 +421,7 @@ reveal();
 </script></html>`;
 }
 
-module.exports = { editorialReport, assignment, shelfCounts, inventory, reviewedMembers, joinDecisions, scripture };
+module.exports = { research, editorialReport, assignment, shelfCounts, inventory, reviewedMembers, joinDecisions, scripture };
 
 if (require.main === module) {
   const report = inventory();
