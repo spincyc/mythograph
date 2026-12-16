@@ -9,6 +9,8 @@ const { slug } = require("../engine/styles");
 
 const root = path.resolve(__dirname, "..");
 const repo = "https://github.com/spincyc/mythograph/blob/main/";
+const { volumePlates, locations } = require("./volume-plates");
+const { tables } = require("../atlas/reader/volume-figure");
 const plates = {
   382: ["mandeville", "Jerusalem in sight"],
   559: ["hamlet", "The play within the play"],
@@ -49,6 +51,8 @@ function sources(items, at) {
 function packWorks(corpus, { single = false, worlds } = {}) {
   if (single) expect(corpus.entries.length === 1, "works", "expected one work");
   for (const field of ["id", "guide"]) unique(corpus.entries.map(w => w[field]), "works." + field);
+  const volume = volumePlates(worlds);
+  let land;
   const sheets = worlds && new Map(worlds.map(w => [w.id, w.title]));
   const roots = new Map(require("../data/taxonomy.json").collections.map(c => [c.id, c]));
   const canon = new Map(require("../data/bible/canon.json").map(b => [b.code, b]));
@@ -70,13 +74,17 @@ function packWorks(corpus, { single = false, worlds } = {}) {
 
     const plate = plates[guide];
     if (plate) studies[plate[0]] ??= renderWorkStudy(plate[0]);
+    const aid = volume(work);
+    if (aid.places?.some(row => row.length === 6)) land ??= require("../assets/work-land.json");
+    const aids = Object.keys(tables(aid));
+    if (atlas && !aids.includes("atlas")) aids.push("atlas");
     const kind = form || (atlas ? "atlas" : "bible");
-    entries.push({ id, title, author, edition, subject, group, form: kind, theme: field[0],
+    entries.push({ id, title, author, edition, subject, group, form: kind, aids, theme: field[0],
       ...(atlas ? { atlas } : {}), ...(bible ? { bible } : {}), ...(heading ? { heading } : {}) });
     const keys = work.marks?.map(markKey);
     if (keys) expect(new Set(keys).size === keys.length, id, "duplicate mark address");
     section.records[id] = {
-      ...work, keys, plate, guideUrl: repo + "docs/readings/" + anchor,
+      ...work, keys, plate, aid, guideUrl: repo + "docs/readings/" + anchor,
     };
     if (!section.groups[group]) {
       const checks = g.checks.map(({ at, finding, refs, review, verses }) => {
@@ -93,11 +101,13 @@ function packWorks(corpus, { single = false, worlds } = {}) {
     const guides = [...groups.values()].flatMap(g => g.guides);
     expect(entries.length === guides.length && new Set(entries.map(w => w.group)).size === groups.size,
       "works", "incomplete corpus");
+    const ids = new Set(entries.map(w => w.id));
+    for (const key of Object.keys(locations)) expect(ids.has(key), key, "unknown work in locations");
   }
   const groupsById = Object.fromEntries(Object.values(sections).flatMap(s =>
     Object.entries(s.groups).map(([id, group]) => [id, group.title])));
   const index = { version: 1, subjects, groups: groupsById, entries };
-  return { index, sections, studies };
+  return { index, sections, studies, land };
 }
 
 module.exports = { packWorks, markKey };

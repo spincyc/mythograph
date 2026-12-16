@@ -1,0 +1,94 @@
+// Assemble one volume at a time. Keep every source index local to its work,
+// including the shelf chronology, whose references are originally zero-based.
+const { validateSubject } = require("../engine/plates");
+const path = require("node:path");
+const trips = require("../atlas/journeys");
+const { expect, record, list, number, string, readJSON } = require("../engine/validation");
+const loadData = file => readJSON(path.join(__dirname, "../data", file + ".json"));
+const locations = loadData("volume-locations");
+const counts = require("../research/volume-review/concordances.json");
+
+function addLocations(aid, id) {
+  const sites = locations[id];
+  if (!sites) return;
+  const at = "volume-locations." + id;
+  record(sites, at, aid.places.map(p => p[0]));
+  aid.locationRefs = {};
+  aid.places = aid.places.map(row => {
+    const name = row[0];
+    if (!Object.hasOwn(sites, name)) return row;
+    const pos = at + "." + name;
+    expect(row.length === 4, pos, "already located");
+    const [lon, lat, label, url] = list(sites[name], pos, 4, 4);
+    number(lon, pos, -180, 180);
+    number(lat, pos, -90, 90);
+    string(label, pos);
+    expect(/^https?:\/\//.test(url) && URL.canParse(url), pos, "invalid location source");
+    aid.locationRefs[name] = aid.sources.push([label, url]);
+    return [...row, lon, lat];
+  });
+}
+
+function volumePlates(worlds) {
+  const subjects = new Map();
+  function load(subject) {
+    if (subject === "scripture") return require("./scripture-plates").scripturePlates();
+    return validateSubject(loadData("plates/" + subject),
+      require("../data/works/" + subject + ".json"), subject);
+  }
+
+  return work => {
+    if (!worlds && work.aid) return work.aid;
+    const { subject, bible, id, atlas, book } = work;
+    if (!subjects.has(subject)) subjects.set(subject, load(subject));
+    const plate = subjects.get(subject)[bible || id];
+    expect(plate, id, "missing volume data");
+    const aid = { ...plate, sources: [...plate.sources] };
+    addLocations(aid, id);
+    if (counts[id]) {
+      aid.frequency = counts[id];
+      expect(aid.sources[0][1] === counts[id].url, id, "wrong concordance edition");
+    }
+    if (atlas) {
+      const root = worlds.find(w => w.id === atlas);
+      const companions = worlds.filter(w => w.title === root.title);
+      aid.sheets = companions.map(w => [w.id, w.name]);
+      const timeline = companions.find(w => w.geography.events);
+      const events = timeline.geography.events.filter(e => !book || e.books?.includes(book));
+      expect(events.length, id, "empty chronology");
+      aid.timeline = timeline.id;
+      function reference(url, label, n) {
+        expect(/^https?:\/\//.test(url), id, "missing sheet source " + n);
+        const i = aid.sources.findIndex(pair => pair[1] === url);
+        if (i >= 0) return i + 1;
+        return aid.sources.push([label + " · " + new URL(url).hostname + " №" + (n + 1), url]);
+      }
+      aid.chronology = events.slice().sort((a, b) => a.t - b.t).map(e =>
+        [e.date, e.name, e.note, e.refs.map(n => reference(timeline.geography.sources[n], timeline.name, n)),
+          e.id, e.locator, e.certainty, e.track]);
+
+      // Index all mapped stops without copying rendered geometry into each
+      // subject. Jump back by sheet, book and route, even for repeated names.
+      aid.paths = [];
+      for (const chart of companions) {
+        if (!["land", "stars", "elevation"].includes(chart.geography.chart)) continue;
+        chart.books.forEach((b, bi) => {
+          if (book && b.title !== book) return;
+          b.routes.forEach((r, ri) => {
+            const breaks = {};
+            for (let i = 1; i < r.stops.length; i++) {
+              const reason = trips.breakBefore(chart, r, i);
+              if (reason) breaks[i] = reason;
+            }
+            const refs = r.refs.map(n => reference(b.sources[n], b.title, n));
+            aid.paths.push([chart.id, bi, ri, b.title, r.name, r.time, r.note, refs, r.stops, breaks]);
+          });
+        });
+      }
+      expect(aid.paths.length, id, "empty map index");
+    }
+    return aid;
+  };
+}
+
+module.exports = { volumePlates, locations };

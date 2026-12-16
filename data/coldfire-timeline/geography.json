@@ -376,7 +376,7 @@
       "narrativeRole": "main"
     },
     {
-      "id": "cf-casca-sacrifice",
+      "id": "cf-casca-nightborn",
       "name": "Casca’s First Sacrifice",
       "t": 86,
       "date": "Origin of the AS calendar",
@@ -384,11 +384,39 @@
       "track": "fae-iezu-track",
       "kind": "milestone",
       "books": [
-        "Nightborn: Coldfire Rising",
-        "When True Night Falls"
+        "Nightborn: Coldfire Rising"
       ],
       "note": "The botanist’s act establishes the special force of sacrifice in dealings with the fae. The second trilogy novel tells this foundational episode in its prologue.",
-      "locator": "Nightborn: Coldfire Rising · Ian Casca’s response to the crisis · also When True Night Falls, prologue",
+      "locator": "Nightborn: Coldfire Rising · Ian Casca’s response to the crisis",
+      "refs": [
+        6,
+        8,
+        11,
+        12
+      ],
+      "segment": "first-colony",
+      "major": true,
+      "readingOrder": 43,
+      "readingSegment": "2023 · Nightborn",
+      "axisLabel": "0 AS · Sacrifice",
+      "actors": [
+        "casca"
+      ],
+      "narrativeRole": "main"
+    },
+    {
+      "id": "cf-casca-sacrifice",
+      "name": "The founding retold",
+      "t": 86,
+      "date": "Origin of the AS calendar",
+      "era": "first-colony",
+      "track": "fae-iezu-track",
+      "kind": "milestone",
+      "books": [
+        "When True Night Falls"
+      ],
+      "note": "The prologue recounts Casca’s First Sacrifice. Nightborn returns to this same event in its account of the founding.",
+      "locator": "When True Night Falls · prologue",
       "refs": [
         6,
         8,
@@ -399,7 +427,7 @@
       "major": true,
       "readingOrder": 14,
       "readingSegment": "1993 · When True Night Falls",
-      "axisLabel": "0 AS · Sacrifice",
+      "axisLabel": "Prologue · 0 AS",
       "actors": [
         "casca"
       ],
@@ -507,7 +535,7 @@
       "segment": "jahanna-mastery",
       "major": true,
       "readingOrder": 35,
-      "readingSegment": "2002 · Dominion (613 AS)",
+      "readingSegment": "2012 · Dominion (613 AS)",
       "axisLabel": "613 AS · Forest",
       "actors": [
         "tarrant"
@@ -533,10 +561,10 @@
       ],
       "segment": "jahanna-mastery",
       "readingOrder": 36,
-      "readingSegment": "2002 · Dominion (613 AS)",
+      "readingSegment": "2012 · Dominion (613 AS)",
       "axisLabel": "613 AS · Faith",
       "actors": [
-        "tarrant"
+        "faith"
       ],
       "narrativeRole": "main"
     },
@@ -559,7 +587,7 @@
       ],
       "segment": "jahanna-mastery",
       "readingOrder": 37,
-      "readingSegment": "2002 · Dominion (613 AS)",
+      "readingSegment": "2012 · Dominion (613 AS)",
       "axisLabel": "613 AS · Amoril",
       "actors": [
         "tarrant"
@@ -586,7 +614,7 @@
       ],
       "segment": "jahanna-mastery",
       "readingOrder": 38,
-      "readingSegment": "2002 · Dominion (613 AS)",
+      "readingSegment": "2012 · Dominion (613 AS)",
       "axisLabel": "613 AS · Master",
       "actors": [
         "tarrant"
@@ -828,7 +856,8 @@
       "axisLabel": "Calesta's Trap",
       "actors": [
         "tarrant",
-        "calesta"
+        "calesta",
+        "senzei"
       ],
       "narrativeRole": "main"
     },
@@ -1023,7 +1052,7 @@
       "actors": [
         "hesseth",
         "jenseny",
-        "tarrant"
+        "damien"
       ],
       "narrativeRole": "main"
     },
@@ -1321,7 +1350,8 @@
       "readingSegment": "1995 · Crown of Shadows",
       "axisLabel": "Riven Born",
       "actors": [
-        "tarrant"
+        "tarrant",
+        "riven"
       ],
       "narrativeRole": "main"
     },
@@ -1410,14 +1440,13 @@
   "links": [
     {
       "from": "cf-night-attacks",
-      "to": "cf-casca-sacrifice",
+      "to": "cf-casca-nightborn",
       "kind": "causal",
       "certainty": "canonical",
       "label": "First Sacrifice",
       "shortLabel": "First Sacrifice",
       "books": [
-        "Nightborn: Coldfire Rising",
-        "When True Night Falls"
+        "Nightborn: Coldfire Rising"
       ],
       "note": "The settlers’ fears prompt Casca’s response.",
       "locator": "Nightborn: Coldfire Rising · Ian Casca’s response to the crisis · also When True Night Falls, prologue",
@@ -1627,6 +1656,24 @@
         "label": "The Patriarch",
         "color": "#5f4b8b",
         "kind": "character"
+      },
+      {
+        "id": "faith",
+        "label": "Faith",
+        "color": "#8a4a1f",
+        "kind": "character"
+      },
+      {
+        "id": "senzei",
+        "label": "Senzei Reese",
+        "color": "#215993",
+        "kind": "character"
+      },
+      {
+        "id": "riven",
+        "label": "Riven Forrest",
+        "color": "#6d3c82",
+        "kind": "character"
       }
     ],
     "presets": [
@@ -1691,7 +1738,7 @@
       {
         "id": "publication-order",
         "label": "Publication Reading Order (1991 → 2023)",
-        "note": "Orders the five works as readers encountered them: the original trilogy (1991–1995), Dominion (2002), and Nightborn (2023).",
+        "note": "Orders the five works as readers encountered them: the original trilogy (1991–1995), Dominion (2012), and Nightborn (2023).",
         "projection": "reading"
       }
     ]

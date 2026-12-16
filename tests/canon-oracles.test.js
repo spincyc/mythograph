@@ -659,6 +659,8 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
   // Check relocated encounters against the new routes and their own
   // gazetteer entries. Keep the older research fixtures reproducible.
   const corrected = {
+    // The escort changes at the Soulsease. Covenant continues on to Revelstone.
+    "first-01.json#/routes/1/stops/4": "first-01.json#/routes/2/stops/6",
     "ff-01.json#/routes/1/stops/12": "ff-01.json#/routes/1/stops/11",
     "suttree-01.json#/routes/1/stops/5": "suttree-01.json#/routes/1/stops/8",
     "book-1-darien.json#/routes/4/stops/5": "book-1-darien.json#/routes/4/stops/3",
@@ -669,6 +671,17 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
   assert.equal(places.length, 74);
   for (const r of places) {
     const gazetteer = require(`../data/${r.sheet}/places.json`);
+    if (r.id === "bas-lag.must_be_co_located.1") {
+      // Only the last moth reaches Lin after escaping the station trap.
+      const [isaac, lin] = require("../data/bas-lag-new-crobuzon/nc-01.json").routes;
+      const warehouse = "Motley's Warehouse";
+      assert.ok(gazetteer[r.index][r.place]);
+      assert.ok(gazetteer.estimates[warehouse]);
+      assert.equal(isaac.stops[6], r.place);
+      assert.ok(!lin.stops.includes(r.place));
+      assert.deepEqual([isaac.stops[15], lin.stops[6]], [warehouse, warehouse]);
+      continue;
+    }
     if (r.id === "vineland.must_be_co_located.1") {
       const [zoyd, prairie] = require("../data/vineland/vl-01.json").routes;
       const clearing = "Becker–Traverse Reunion Clearing (Vineland)";
@@ -676,6 +689,20 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       assert.deepEqual([zoyd.stops.at(-1), prairie.stops.at(-1)], [clearing, clearing]);
       assert.ok(!zoyd.stops.includes("Los Angeles"));
       assert.ok(prairie.stops.includes("Los Angeles"));
+      continue;
+    }
+    if (r.id === "pirate-freedom.must_be_co_located.1") {
+      const { routes } = require("../data/pirate-freedom/pirate-freedom.json");
+      const [chris, ignacio] = routes;
+      // The coast is shared with Valentin. Ignacio's presence there is conjectural.
+      const valentin = routes.find(route => route.name === "Valentin");
+      assert.ok(gazetteer[r.index][r.place]);
+      assert.deepEqual([chris.stops[8], valentin.stops[0]], r.control);
+      assert.ok(!ignacio.stops.includes(r.place));
+      const meeting = byId(geography("pirate-freedom-timeline").events, "pf-ignacio-guards");
+      assert.equal(meeting.axisLabel, "Veracruz");
+      assert.ok(gazetteer.settlements[meeting.axisLabel]);
+      assert.deepEqual([chris.stops[21], ignacio.stops.at(-1)], [meeting.axisLabel, meeting.axisLabel]);
       continue;
     }
     if (r.id === "inherent-vice.must_be_co_located.1") {

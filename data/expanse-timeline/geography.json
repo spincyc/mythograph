@@ -24,7 +24,8 @@
     "https://www.supersummary.com/leviathan-falls/summary/",
     "https://www.supersummary.com/nemesis-games/summary/",
     "https://bookworm.wiki/the-expanse/books/cibola-burn",
-    "https://www.penguinlibros.com/es/ciencia-ficcion/10860-libro-el-despertar-del-leviatan-the-expanse-1-9788466660150/fragmento"
+    "https://www.penguinlibros.com/es/ciencia-ficcion/10860-libro-el-despertar-del-leviatan-the-expanse-1-9788466660150/fragmento",
+    "https://www.reddit.com/r/bookclub/comments/1t8i8ay/discussion_46_leviathan_falls_by_james_sa_corey/"
   ],
   "note": "The nine novels follow different witnesses to the same crises. Threads mark participation in an episode, including ships or people working at a distance.",
   "scale": {
@@ -881,8 +882,8 @@
     {
       "id": "sess-adro-diamond-duarte-hive",
       "name": "The Adro dive",
-      "t0": 576,
-      "t1": 580,
+      "t0": 581,
+      "t1": 585,
       "segment": "laconian-war",
       "region": "alien-horizon",
       "members": [
@@ -2235,9 +2236,34 @@
       ]
     },
     {
+      "id": "duarte-hive",
+      "t": 578,
+      "track": "alien-horizon",
+      "kind": "convergence",
+      "name": "Memories cross between minds",
+      "date": "During the incursions",
+      "note": "The Preiss nearly disappears in transit from Sol. Its passengers survive, but strangers begin sharing memories. Tanaka questions the captain before Elvi proposes a joint dive.",
+      "segment": "laconian-war",
+      "era": "laconian-war",
+      "books": [
+        "Leviathan Falls"
+      ],
+      "locator": "Leviathan Falls · Chapters 24–25, the crossing and the interview, and chapter 27, Elvi’s proposal",
+      "refs": [
+        9,
+        18
+      ],
+      "readingOrder": 48,
+      "axisLabel": "LF · Hive Incursion",
+      "narrativeRole": "main",
+      "actors": [
+        "duarte"
+      ]
+    },
+    {
       "id": "adro-diamond-duarte-hive",
       "name": "The Adro dive",
-      "t": 578,
+      "t": 583,
       "segment": "laconian-war",
       "date": "During the search",
       "era": "laconian-war",
@@ -2246,43 +2272,18 @@
       "books": [
         "Leviathan Falls"
       ],
-      "note": "The Rocinante escapes Freehold for Adro while Tanaka follows a false trail. Elvi uses the diamond to explore the builders’ shared intelligence. Duarte interrupts the linked dive by Cara and Amos.",
-      "locator": "Leviathan Falls · Plot guides, flight to Adro · Cara and Amos dive together",
+      "note": "The Rocinante reaches Adro while Tanaka follows a false trail. Elvi uses the diamond to explore the builders’ shared intelligence. Duarte interrupts the linked dive by Cara and Amos.",
+      "locator": "Leviathan Falls · Chapters 26–30, especially the interlude after chapter 29",
       "refs": [
         9,
-        14
+        18
       ],
-      "readingOrder": 48,
+      "readingOrder": 49,
       "axisLabel": "LF · Adro Dive",
       "narrativeRole": "main",
       "actors": [
         "rb-3",
         "rb-7"
-      ]
-    },
-    {
-      "id": "duarte-hive",
-      "t": 583,
-      "track": "alien-horizon",
-      "kind": "convergence",
-      "name": "Memories cross between minds",
-      "date": "During the incursions",
-      "note": "Duarte tries to unite human minds against the entities. Strangers share experiences. Reader accounts report an interrupted disappearance on the Preiss as it enters from Sol. The passengers survive. The threshold alone cannot predict every loss.",
-      "segment": "laconian-war",
-      "era": "laconian-war",
-      "books": [
-        "Leviathan Falls"
-      ],
-      "locator": "Leviathan Falls · Chapter 24, “The Lighthouse and the Keeper” (reader discussion) · The spreading mental connection",
-      "refs": [
-        9,
-        14
-      ],
-      "readingOrder": 49,
-      "axisLabel": "LF · Hive Incursion",
-      "narrativeRole": "main",
-      "actors": [
-        "duarte"
       ]
     },
     {
@@ -2792,24 +2793,24 @@
       "certainty": "canonical"
     },
     {
-      "from": "adro-diamond-duarte-hive",
-      "to": "duarte-hive",
-      "kind": "foreshadow",
-      "label": "Collective mind",
-      "shortLabel": "Collective mind",
+      "from": "duarte-hive",
+      "to": "adro-diamond-duarte-hive",
+      "kind": "causal",
+      "label": "A joint inquiry",
+      "shortLabel": "Joint inquiry",
       "books": [
         "Leviathan Falls"
       ],
-      "note": "Duarte tries to join human minds to resist the entities. Strangers begin sharing one another’s experiences.",
-      "locator": "Leviathan Falls · The spreading mental connection",
+      "note": "Reports of Duarte during the Preiss incident prompt Elvi to seek contact through a joint dive.",
+      "locator": "Leviathan Falls · Chapter 27 and the interlude after chapter 29",
       "refs": [
         9,
-        14
+        18
       ],
       "certainty": "canonical"
     },
     {
-      "from": "duarte-hive",
+      "from": "adro-diamond-duarte-hive",
       "to": "holden-injection",
       "kind": "causal",
       "label": "The station",

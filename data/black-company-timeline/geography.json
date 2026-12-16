@@ -325,6 +325,24 @@
       "tStart": 206,
       "tEnd": 470,
       "note": "Soulcatcher recruits the Company and later traps its leaders on the Plain."
+    },
+    {
+      "id": "rb-case",
+      "label": "Philodendron Case",
+      "color": "#526418",
+      "region": "north-theater",
+      "tStart": 287,
+      "tEnd": 297,
+      "note": "Case records his ride with Raven and the events outside Oar."
+    },
+    {
+      "id": "rb-raven",
+      "label": "Raven",
+      "color": "#4a506d",
+      "region": "north-theater",
+      "tStart": 214,
+      "tEnd": 297,
+      "note": "Raven leaves with Darling, bargains with Shed in Juniper and later rides with Case."
     }
   ],
   "sessions": [
@@ -383,7 +401,8 @@
       "region": "north-theater",
       "members": [
         "rb-1",
-        "rb-3"
+        "rb-3",
+        "rb-raven"
       ],
       "eventId": "bc-darling",
       "books": [
@@ -400,7 +419,9 @@
       "members": [
         "rb-1",
         "rb-2",
-        "rb-6"
+        "rb-3",
+        "rb-6",
+        "rb-raven"
       ],
       "eventId": "bc-battle-charm",
       "books": [
@@ -415,11 +436,27 @@
       "segment": "books-of-north",
       "region": "north-theater",
       "members": [
-        "rb-3"
+        "rb-3",
+        "rb-raven"
       ],
       "eventId": "bc-raven-leaves",
       "books": [
         "The Black Company",
+        "Shadows Linger"
+      ]
+    },
+    {
+      "id": "sess-bc-shed",
+      "name": "Shed’s traffic with the castle",
+      "t0": 239,
+      "t1": 243,
+      "segment": "books-of-north",
+      "region": "north-theater",
+      "members": [
+        "rb-raven"
+      ],
+      "eventId": "bc-shed",
+      "books": [
         "Shadows Linger"
       ]
     },
@@ -532,7 +569,8 @@
       "segment": "books-of-north",
       "region": "north-theater",
       "members": [
-        "rb-3"
+        "rb-case",
+        "rb-raven"
       ],
       "eventId": "bc-case",
       "books": [
@@ -547,7 +585,9 @@
       "segment": "books-of-north",
       "region": "north-theater",
       "members": [
-        "rb-3"
+        "rb-3",
+        "rb-case",
+        "rb-raven"
       ],
       "eventId": "bc-spike-destroyed",
       "books": [
@@ -758,7 +798,8 @@
       "members": [
         "rb-1",
         "rb-2",
-        "rb-4"
+        "rb-4",
+        "rb-6"
       ],
       "eventId": "bc-gate",
       "books": [
@@ -775,8 +816,7 @@
       "members": [
         "rb-1",
         "rb-2",
-        "rb-4",
-        "rb-6"
+        "rb-4"
       ],
       "eventId": "bc-ice-stasis",
       "books": [
@@ -1176,7 +1216,8 @@
       "axisLabel": "North Campaign",
       "actors": [
         "rb-1",
-        "rb-3"
+        "rb-3",
+        "rb-raven"
       ]
     },
     {
@@ -1194,10 +1235,11 @@
       ],
       "certainty": "canonical",
       "locator": "The Black Company · The Rebel assault",
-      "note": "The Rebels reach the Tower. The Lady survives the assault, and the confrontation with Soulcatcher leaves Croaker believing the Taken dead.",
+      "note": "The Rebels reach the Tower. The Lady survives the assault, and the confrontation with Soulcatcher leaves Croaker believing the Taken dead. Darling’s presence suppresses magic. Raven now has reason to take her away.",
       "refs": [
         16,
-        20
+        20,
+        33
       ],
       "readingOrder": 4,
       "readingSegment": "Books of the North",
@@ -1205,7 +1247,9 @@
       "actors": [
         "rb-1",
         "rb-2",
-        "rb-6"
+        "rb-3",
+        "rb-6",
+        "rb-raven"
       ]
     },
     {
@@ -1235,7 +1279,8 @@
       "readingSegment": "Books of the North",
       "axisLabel": "Post-Charm",
       "actors": [
-        "rb-3"
+        "rb-3",
+        "rb-raven"
       ]
     },
     {
@@ -1260,7 +1305,10 @@
       ],
       "readingOrder": 6,
       "readingSegment": "Books of the North",
-      "axisLabel": "Juniper · Shed"
+      "axisLabel": "Juniper · Shed",
+      "actors": [
+        "rb-raven"
+      ]
     },
     {
       "id": "bc-juniper-castle",
@@ -1484,7 +1532,8 @@
       "readingSegment": "Silver Spike & Shadow Games",
       "axisLabel": "Case Pursues",
       "actors": [
-        "rb-3"
+        "rb-case",
+        "rb-raven"
       ]
     },
     {
@@ -1511,7 +1560,9 @@
       "readingSegment": "Silver Spike & Shadow Games",
       "axisLabel": "Siege of Oar",
       "actors": [
-        "rb-3"
+        "rb-3",
+        "rb-case",
+        "rb-raven"
       ]
     },
     {
@@ -1871,7 +1922,7 @@
       ],
       "certainty": "canonical",
       "locator": "She Is the Darkness · The Plain of Glittering Stone",
-      "note": "Croaker takes the expedition through the gate in search of Khatovar. The route opens onto a plain connecting many worlds.",
+      "note": "Croaker takes Longshadow, Howler and Soulcatcher through the Shadowgate as prisoners. Soulcatcher subsequently emerges free.",
       "refs": [
         27
       ],
@@ -1881,7 +1932,8 @@
       "actors": [
         "rb-1",
         "rb-2",
-        "rb-4"
+        "rb-4",
+        "rb-6"
       ]
     },
     {
@@ -1912,8 +1964,7 @@
       "actors": [
         "rb-1",
         "rb-2",
-        "rb-4",
-        "rb-6"
+        "rb-4"
       ]
     },
     {
@@ -2448,6 +2499,18 @@
         "id": "rb-6",
         "label": "Soulcatcher",
         "color": "#a8336e",
+        "kind": "character"
+      },
+      {
+        "id": "rb-case",
+        "label": "Philodendron Case",
+        "color": "#526418",
+        "kind": "character"
+      },
+      {
+        "id": "rb-raven",
+        "label": "Raven",
+        "color": "#4a506d",
         "kind": "character"
       }
     ],

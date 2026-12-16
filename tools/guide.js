@@ -146,7 +146,11 @@ function companionTables(source, timelines, trees, diagrams) {
   return { index: index.join("\n"), events: events.join("\n") };
 }
 
-function directory(works) {
+function directory(works, worlds) {
+  const volume = require("./volume-plates").volumePlates(worlds);
+  const { names, tables } = require("../atlas/reader/volume-figure");
+  const totals = Object.fromEntries(Object.keys(names).map(k => [k, { works: 0, entries: 0 }]));
+  let located = 0, pins = 0;
   const { entries } = works;
   const groups = new Set(entries.map(w => w.group)).size;
   const bySubject = Object.groupBy(entries, w => w.subject);
@@ -162,6 +166,8 @@ function directory(works) {
     "This directory lists " + summary, "",
     "Titles open the hosted reader once this build is published. For a [local build](../README.md#build-your-own-atlas), append the same `#work/<id>` fragment or pass the ID to `node tools/build.js --work <id>`.", "",
     "**Record** opens the editable JSON. **Evidence** opens the reading note with its sources and reviews. **Group only** means the note has no individual numbered check. **Bibliography only** identifies catalogue readings based entirely on documented records. Atlas sheets and Bible books have separate indexes.", "",
+    "Every work has an indexed sequence and connections. [Reading the visual aids](volume-plates.md) explains the scales, sources and coverage. Counts refer to entries in each view. The same scene can appear in more than one view.", "",
+    "| Visual aid | Works | Entries |", "| --- | ---: | ---: |",
     "## Subjects", "",
     ordered.map(([id, label]) => `[${plain(label)} (${bySubject[id].length})](#subject-${id})`).join(" · "),
   ];
@@ -174,7 +180,7 @@ function directory(works) {
       for (const [, key] of line.matchAll(/"id"\s*:\s*"([a-z0-9-]+)"/g)) records.set(key, index + 1);
     });
     lines.push("", `<a id="subject-${id}"></a>`, `## ${plain(label)}`, "", "[↑ Subjects](#subjects)", "",
-      "| Work | Author or credit | Form | Marks | Sources |", "| --- | --- | --- | ---: | --- |");
+      "| Work | Author or credit | Form | Marks | Visual aids | Sources |", "| --- | --- | --- | ---: | --- | --- |");
     for (const w of bySubject[id]) {
       if (!records.has(w.id)) throw Error("Missing record in " + file + " for " + w.id);
       const title = `[${plain(w.title)}](https://spincyc.github.io/mythograph/#work/${w.id})`;
@@ -183,15 +189,29 @@ function directory(works) {
       const record = `[Record](../${file}#L${records.get(w.id)})`;
       const form = w.form === "catalogue" && w.marks.every(m => m[3] === "documented")
         ? "catalogue · Bibliography only" : w.form || (w.atlas ? "Atlas" : "Bible");
-      lines.push(row([title, plain(w.author), form, w.marks?.length ?? "—", record + " · " + evidence]));
+      const data = tables(volume(w));
+      for (const [k, rows] of Object.entries(data)) {
+        totals[k].works++;
+        totals[k].entries += rows.length;
+      }
+      const sites = data.atlas?.filter(p => p.lon !== undefined).length || 0;
+      if (sites) located++;
+      pins += sites;
+      const views = Object.keys(names).filter(k => data[k]).map(k => names[k] + " " + data[k].length);
+      const plates = w.bible ? "../data/bible/threads.json" : "../data/plates/" + id + ".json";
+      const sources = record + " · " + evidence + " · [Visual data](" + plates + ")";
+      lines.push(row([title, plain(w.author), form, w.marks?.length ?? "—", views.join(" · "), sources]));
     }
   }
+  lines.splice(lines.indexOf("## Subjects"), 0, ...Object.keys(names).map(k =>
+    row([names[k], number(totals[k].works), number(totals[k].entries)])), "",
+    number(located) + " works have " + number(pins) + " geographic reference points between them. Other settings appear in scene grids or on the collection maps. The Atlas filter also includes works with a collection map alone.", "");
   return { summary, text: lines.join("\n") + "\n" };
 }
 
 function generate(docs, model = compile(), bible = collection()) {
   const { worlds } = model;
-  const works = directory(model.works);
+  const works = directory(model.works, worlds);
   const shelves = Object.values(shelfCounts(worlds));
   const selections = sum(shelves, s => sum(Object.values(s), n => n));
   const local = sum(worlds, w => w.books.length);

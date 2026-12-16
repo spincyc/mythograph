@@ -22,11 +22,13 @@ To create a map, try the [example atlas](https://spincyc.github.io/mythograph/ex
 
 Try these paths in a [complete build from this checkout](#build-your-own-atlas). Hosted work links need the corresponding build on Pages. Earlier downloads may have different controls.
 
-**Find a work.** Start in **All works**. Search by title, author or collection. Narrow the results by subject, form or field and change the sort order. Open a title for its reading, atlas or Bible book. Each work has a link of its own, such as [*A Brightness Long Ago*](https://spincyc.github.io/mythograph/#work/a-brightness-long-ago). Append `#work/a-brightness-long-ago` to a local reader URL to open the same work.
+**Find a work.** Start in **All works**. Search by title, author or collection. Narrow the results by subject, form, field or visual aid and change the sort order. Open a title for its reading, atlas or Bible book. Each work has a link of its own, such as [*A Brightness Long Ago*](https://spincyc.github.io/mythograph/#work/a-brightness-long-ago). Append `#work/a-brightness-long-ago` to a local reader URL to open the same work.
+
+**Explore a volume.** Try the [visual aids](docs/volume-plates.md) in *Ulysses*. Choose **Atlas**, search for “Eccles Street” and zoom in. Open **Genealogy** to follow a household, **Chronology** to find a scene on the larger time chart, or **Concordance** to compare four words across all 18 episodes. Every entry has a source and an address you can return to. **Scope and sources** explains which parts of the work the evidence covers.
 
 **Read a mark.** In *A Brightness Long Ago*, select Danio’s guess about the opposite stair, then Adria’s account. The labels distinguish what each person saw from what Danio inferred. Follow the sources to the chapter extract, copy the link to an individual mark, cite the reading or print it. Some works have only bibliographical evidence. For example, *Reynard Triumphant* compares series listings and a provisional publication date.
 
-**Open an atlas.** Switch to **Atlases** for maps and companion sheets. One work can appear on multiple sheets, and a single sheet can span several works.
+**Open an atlas.** For a single volume choose **Route maps**, then search by traveller or stop. See [Sky Tower](docs/sky-tower.jpg) and [Otataral](docs/otataral.jpg) in the [regional review](research/cartography/malazan-revision.md). Switch to **Atlases** for maps and companion sheets. One work can appear on multiple sheets, and a single sheet can span several works.
 
 **Follow the torn pages in *Piranesi*.** Search for *Second Northern Hall*, choose the **Torn Pages** result, then select the return visit. Open **Read the Battersea interview · 2012** to see the older event the restored journal reveals. Use Back to return to the same visit. To share that stop, keep the fragment `#piranesi?visit=pages%2Freturn` in the reader URL.
 
@@ -64,7 +66,7 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **58 literary and screen collections** contain **228 sheets** with 1,494 named regions and zones. Explore the 79 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
+The **58 literary and screen collections** contain **228 sheets** with 1,499 named regions and zones. Explore the 79 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
 
 The atlas sheets contain **300 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 691 local records, including 365 geographical selections, 300 timeline selections and 26 genealogy guides. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
@@ -77,15 +79,15 @@ The atlas sheets contain **300 distinct selections** across books, parts, season
 | [The First Law · Circle of the World](data/first-law/map.json) | Land | 10 | 11 | 218 | 23 | 41 | 690 |
 | [The First Law · Styria, Osrung & Far Country](data/first-law-theaters/map.json) | Land (3-Panel) | 5 | 3 | 68 | 9 | 6 | 216 |
 | [The Realm of the Elderlings](data/elderlings/map.json) | Land | 16 | 20 | 329 | 55 | 52 | 1,050 |
-| [Earthsea · The Archipelago & The Reaches](data/earthsea/map.json) | Land (Archipelago) | 6 | 13 | 130 | 30 | 32 | 432 |
+| [Earthsea · The Archipelago & The Reaches](data/earthsea/map.json) | Land (Archipelago) | 6 | 13 | 130 | 30 | 35 | 432 |
 | [The Faithful and the Fallen & Of Blood and Bone](data/banished/map.json) | Land | 7 | 24 | 509 | 109 | 112 | 1,602 |
-| [Malazan world](data/malazan/map.json) | Land | 23 | 22 | 1,390 | 221 | 559 | 4,239 |
+| [Malazan world](data/malazan/map.json) | Land | 23 | 27 | 1,390 | 221 | 558 | 4,254 |
 | [Malazan · Kurald Galain](data/kharkanas/map.json) | Land | 2 | 10 | 116 | 17 | 38 | 381 |
 | [Malazan · Bauchelain and Korbal Broach](data/necromancers/map.json) | Land | 7 | 6 | 128 | 16 | 37 | 405 |
-| [The Black Company](data/black-company/map.json) | Land | 10 | 12 | 147 | 18 | 8 | 480 |
+| [The Black Company](data/black-company/map.json) | Land | 10 | 12 | 146 | 18 | 7 | 477 |
 | [The Second Apocalypse](data/second-apocalypse/map.json) | Land | 7 | 18 | 188 | 31 | 11 | 621 |
 | [The Chronicles of Thomas Covenant](data/covenant/map.json) | Land | 10 | 19 | 211 | 29 | 15 | 693 |
-| [The Elric Saga · The Young Kingdoms](data/elric/map.json) | Land | 6 | 12 | 92 | 25 | 16 | 315 |
+| [The Elric Saga · The Young Kingdoms](data/elric/map.json) | Land | 6 | 12 | 92 | 25 | 18 | 315 |
 | [Empire of Salt · Continental](data/empire-of-salt/map.json) | Land | 3 | 6 | 29 | 5 | 7 | 108 |
 | [Empire of Salt · City of Darien](data/empire-of-salt-darien/map.json) | Urban Survey | 3 | 6 | 36 | 8 | 1 | 129 |
 | [The Green Bone Saga · Janloon](data/green-bone-janloon/map.json) | Urban Survey | 3 | 9 | 48 | 7 | 9 | 174 |
@@ -94,10 +96,10 @@ The atlas sheets contain **300 distinct selections** across books, parts, season
 | [The Wizard Knight · Mythgarthr](data/wizard-knight-mythgarthr/map.json) | Land | 2 | 5 | 38 | 6 | 3 | 132 |
 | [The Sorcerer's House · Baxendale House](data/sorcerers-house/map.json) | Elevation | 1 | 8 | 25 | 8 | 0 | 102 |
 | [Gormenghast · Gormenghast Castle](data/gormenghast/map.json) | Elevation | 3 | 9 | 49 | 9 | 1 | 177 |
-| [Gormenghast · Gormenghast & The Outer World](data/gormenghast-outer/map.json) | Land | 3 | 8 | 38 | 10 | 3 | 141 |
+| [Gormenghast · Gormenghast & The Outer World](data/gormenghast-outer/map.json) | Land | 3 | 8 | 38 | 10 | 4 | 141 |
 | [The Books of Babel](data/babel/map.json) | Elevation | 4 | 12 | 104 | 23 | 4 | 351 |
 | [Piranesi](data/piranesi/map.json) | Elevation | 1 | 11 | 18 | 3 | 2 | 90 |
-| [The Bas-Lag Trilogy · New Crobuzon](data/bas-lag-new-crobuzon/map.json) | Urban Survey | 3 | 9 | 54 | 15 | 0 | 192 |
+| [The Bas-Lag Trilogy · New Crobuzon](data/bas-lag-new-crobuzon/map.json) | Urban Survey | 3 | 9 | 54 | 15 | 3 | 192 |
 | [The Bas-Lag Trilogy · Bas-Lag & The Swollen Ocean](data/bas-lag/map.json) | Land | 3 | 8 | 46 | 19 | 3 | 165 |
 | [Little, Big](data/little-big/map.json) | Land (Infundibular) | 6 | 12 | 85 | 14 | 10 | 294 |
 | [The Ægypt Cycle · Faraway Hills & Renaissance Europe](data/aegypt/map.json) | Land (2-Panel) | 4 | 9 | 84 | 17 | 8 | 282 |
@@ -149,7 +151,7 @@ The atlas sheets contain **300 distinct selections** across books, parts, season
 | [Mason & Dixon · Voyages & Survey of the Line](data/mason-dixon/map.json) | Land (2-Panel) | 3 | 9 | 46 | 13 | 2 | 168 |
 | [Vineland · Northern California & Vineland County](data/vineland/map.json) | Land (2-Panel) | 1 | 9 | 28 | 4 | 0 | 114 |
 | [Inherent Vice · Gordita Beach & Los Angeles](data/inherent-vice/map.json) | Urban Survey (1970) | 1 | 9 | 26 | 3 | 0 | 108 |
-| **Total** |  | **365** | **829** | **8,423** | **1,508** | **1,856** | **27,993** |
+| **Total** |  | **365** | **834** | **8,422** | **1,508** | **1,863** | **28,005** |
 
 <!-- /guide -->
 
@@ -161,7 +163,7 @@ The geographic table counts each book, season, part or overview once per map. A 
 
 - **Analytical diagrams** use 14 [visual forms](docs/representations.md#analytical-diagrams) in Folio, Obsidian and Ink. Compare the sound of clocks in *Mrs Dalloway*, the order of witnesses in *Dracula* or the terms of an offer in *The Iliad*.
 - **Genealogies** contain 957 cards and 615 named forms. Use **People & entities** to trace kinship, adoption, hosts, composites and alternate worlds. A shared name alone cannot establish an identity.
-- **Timelines** contain 2,523 events and 641 links. Open **Event index** to find a scene. On narrative plots, switch between **Reading order** and **Story order**. Select **Links** to trace journeys through time, causation and alternate outcomes.
+- **Timelines** contain 2,524 events and 641 links. Open **Event index** to find a scene. On narrative plots, switch between **Reading order** and **Story order**. Select **Links** to trace journeys through time, causation and alternate outcomes.
 
 <!-- /guide -->
 

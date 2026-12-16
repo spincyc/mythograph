@@ -13,7 +13,7 @@
     ["travels-of-mandeville", "voyage", "Trace a voyage", "When does Jerusalem come into view?"],
   ];
   const pageSize = 30;
-  const selects = { subject: "workSubject", form: "workForm", theme: "workTheme", sort: "workSort" };
+  const selects = { subject: "workSubject", form: "workForm", theme: "workTheme", aid: "workAid", sort: "workSort" };
   const byTitle = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
   const cache = new Map();
   let inline, index, entries, byId, current, atlasMode = false, page = 1, query = "";
@@ -68,10 +68,10 @@
   }
 
   function listWorks() {
-    const { subject, form, theme, sort } = catalogAddress().params;
+    const { subject, form, theme, aid, sort } = catalogAddress().params;
     const terms = fold(query).split(" ");
     const results = entries.filter(w => (!form || form === w.form) && (!theme || theme === w.theme) &&
-      (!subject || subject === w.subject) && terms.every(t => w.text.includes(t)));
+      (!aid || w.aids.includes(aid)) && (!subject || subject === w.subject) && terms.every(t => w.text.includes(t)));
     const field = w => sort === "subject" ? index.subjects[w.subject] : sort === "author" ? w.author : w.sortTitle;
     results.sort((a, b) => byTitle.compare(field(a), field(b)) || byTitle.compare(a.sortTitle, b.sortTitle));
     const pages = Math.max(1, Math.ceil(results.length / pageSize));
@@ -80,7 +80,7 @@
     const visible = results.slice(start, start + pageSize);
     $("workCount").textContent = (visible.length ? (start + 1) + "–" + (start + visible.length) + " of " : "") +
       MR.count(results.length, "work");
-    $("workReset").hidden = !(subject || form || theme || query || sort);
+    $("workReset").hidden = !(subject || form || theme || aid || query || sort);
     $("workList").innerHTML = visible.map(w =>
       `<a href="${url(w)}"><span class="work-name"><strong>${esc(w.title)}</strong>
         <span>${esc(w.author)}</span></span>
@@ -159,6 +159,8 @@
     options("workSubject", "All subjects", index.subjects);
     options("workForm", "All forms", Object.fromEntries(entries.map(w => [w.form, forms[w.form]])));
     options("workTheme", "All themes", Object.fromEntries(entries.map(w => [w.theme, w.theme])));
+    options("workAid", "All visual aids", Object.fromEntries(entries.flatMap(w =>
+      w.aids.map(v => [v, MR.volume.names[v]]))));
     featured();
     showCatalog(false, {});
     MR.workMatches = workMatches;
@@ -323,26 +325,34 @@
   function closeReader() {
     if ($("workPlateDialog").open) $("workPlateDialog").close();
     if (!$("workReader").open) return;
+    current.volume?.dispose();
     $("workReader").close();
     document.title = current.previousTitle;
     current = null;
     $("workArticle").replaceChildren();
   }
 
-  function openNative(w) {
+  function openNative(w, target, event, path) {
     if (w.bible) return MR.openBible(w.bible);
-    const hash = MR.formatHashRoute(w.atlas, w.visit ? { visit: w.visit } : null);
+    const params = event ? { event } : !target && w.visit ? { visit: w.visit } : null;
+    const hash = MR.formatHashRoute(target || w.atlas, params);
     return MR.openReading(hash, { beforeCommit: closeReader, stillWanted: () => current?.work === w }).then(opened => {
-      if (!opened || !w.book || w.visit) return;
-      const book = MR.data.books.find(b => b.title === w.book);
+      if (!opened || (!w.book && !path) || params) return;
+      const book = path ? MR.data.books[path.bi] : MR.data.books.find(b => b.title === w.book);
+      if (!book) return;
       if (book.series && book.series !== MR.activeSeries) MR.selectSeries(book.series);
+      if (path) {
+        MR.routes = [];
+        MR.previousName = path.label;
+      }
       MR.setBook(book);
       $("books").querySelector(".vol-row.selected")?.scrollIntoView({ block: "nearest" });
     });
   }
 
-  function renderReader(w, group, position) {
+  function renderReader(w, group, position, land, view, point, stop) {
     const reader = $("workReader");
+    current?.volume?.dispose();
     current = { work: w, position, previousTitle: current?.previousTitle || document.title };
     document.title = w.title + " · " + MR.atlasData.title;
     $("workCrumb").textContent = index.subjects[w.subject] + "  /  " + forms[byId.get(w.id).form];
@@ -350,9 +360,9 @@
     $("workArticle").innerHTML = `
       <h1 id="workTitle">${esc(w.title)}</h1>
       <p class="work-author">${esc(w.author)} · ${esc(w.edition)}</p>
+      <div id="volumePlates"></div>
       ${w.marks ? figure(w) : ""}
       <div class="work-actions">
-        ${w.marks ? "" : button("workOpen", w.bible ? "Read this book →" : "Open atlas →")}
         ${w.plate ? button("workStudy", "Explore · " + w.plate[1] + " →") : ""}
         ${w.marks ? button("workDownload", "Download SVG") : ""}
         ${button("workBib", "Copy BibTeX")}${button("workCSL", "Copy CSL-JSON")}
@@ -360,6 +370,7 @@
     if (!reader.open) reader.showModal();
     reader.scrollTop = 0;
     $("workClose").focus({ preventScroll: true });
+    current.volume = MR.bindVolume(w, land, (id, event, path) => openNative(w, id, event, path), view, point, stop);
     if (w.marks) bindFigure(w);
     else $("workOpen").onclick = () => openNative(w);
     if (w.plate) $("workStudy").onclick = () => openPlate(w);
@@ -368,6 +379,8 @@
       if (verse) MR.openBible(...verse.split(" "));
     };
     const cite = format => {
+      const selection = current.volume.citation();
+      if (selection) return MR.copyCitation(selection, format);
       const key = w.keys?.[current.position];
       MR.copyCitation({ id: "work-" + w.id + (key ? "-" + key : ""), title: w.title,
         locator: "Reading " + w.guide + (key ? " · " + w.marks[current.position][0] : ""), route: url(w, key) }, format);
@@ -376,7 +389,7 @@
     $("workCSL").onclick = () => cite("CSL-JSON");
   }
 
-  async function openWork(id, { fromHash = false, mark, beforeCommit, stillWanted } = {}) {
+  async function openWork(id, { fromHash = false, mark, view, point, stop, beforeCommit, stillWanted } = {}) {
     const token = ++MR.navToken;
     const live = () => token === MR.navToken && (!stillWanted || stillWanted());
     const item = byId.get(id);
@@ -384,9 +397,13 @@
       if (fromHash) closeReader();
       return MR.showToast("Unknown work. Choose a title in the library.");
     }
-    let section;
+    let section, land;
     try {
       section = inline ? inline.sections[item.subject] : await load("data/works/" + item.subject + ".json");
+      if (section.records[id].aid.places?.some(p => p.length === 6)) {
+        try { land = inline ? inline.land : await load("data/work-land.json"); }
+        catch { if (live()) MR.showToast("Coastlines unavailable. Showing the setting index."); }
+      }
     } catch {
       if (live()) MR.showToast("Could not load this work. Check your connection and retry.");
       return;
@@ -404,7 +421,9 @@
       if (MR.parseHashRoute().worldId === "work/" + w.id) history.replaceState(history.state, "", url(w));
       else history.pushState({ workFrom: true }, "", url(w));
     }
-    renderReader(w, section.groups[w.group], position);
+    renderReader(w, section.groups[w.group], position, land, view, point, stop);
+    if (mark) $("workFigure").scrollIntoView({ block: "nearest" });
+    if (point && !current.volume.citation()) MR.showToast("Unknown visual selection. Showing the nearest available view.");
   }
 
   function workRoute({ worldId, params }) {
@@ -412,7 +431,7 @@
     if (worldId.startsWith("work/")) {
       if (current && worldId !== "work/" + current.work.id) closeReader();
       if ($("compareDialog").open) $("compareDialog").close();
-      return openWork(worldId.slice(5), { fromHash: true, mark: params.mark });
+      return openWork(worldId.slice(5), { fromHash: true, mark: params.mark, view: params.view, point: params.point, stop: params.stop });
     }
     const last = current?.work;
     closeReader();
@@ -470,6 +489,7 @@
     $("workPlateClose").onclick = () => $("workPlateDialog").close();
     $("workPlateDialog").onclose = () => $("workPlate")?.remove();
     window.addEventListener("resize", () => {
+      current?.volume.resize();
       if (current?.work.marks && current.compact !== ($("workFigure").clientWidth < 520)) draw();
     });
     if (!location.hash && entries.length === 1) history.replaceState(null, "", url(entries[0]));

@@ -16,7 +16,7 @@ test("the public guides agree with the current release, including reviewed shelf
   assert.match(next.readme, /694 works.*32 subjects.*235 research groups.*261 works.*73 open Bible books.*360.*10 forms/);
   assert.match(next.readme, /300 distinct selections.*691 local records/);
   assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*402 entries/);
-  assert.match(next.readme, /\*\*8,423\*\*.*\*\*1,856\*\*.*\*\*27,993\*\*/);
+  assert.match(next.readme, /\*\*8,422\*\*.*\*\*1,863\*\*.*\*\*28,005\*\*/);
   assert.match(next.bible, /173 itineraries.*1,709 visits.*1,301 proposed locations/);
   assert.match(next.readme, /173 itineraries and 425 shorter passage journeys/);
   assert.equal(next.representations.match(/^\| `/gm).length, 14);
@@ -26,6 +26,9 @@ test("the directory links every work to the reader, its JSON row and its own evi
   const { entries, subjects } = model.works;
   const rows = docs.works.split("\n").filter(line => line.startsWith("| ["));
   assert.equal(rows.length, entries.length);
+  assert.match(docs.works, /\| Timeline \| 694 \| [\d,]+ \|/);
+  assert.match(docs.works, /\| Route maps \| 261 \| 8,422 \|/);
+  assert.match(docs.works, /\| Concordance \| 83 \| [\d,]+ \|/);
   const byId = new Map(rows.map(line => [
     line.match(/\(https:\/\/spincyc\.github\.io\/mythograph\/#work\/([\w-]+)\)/)[1], line,
   ]));
@@ -74,9 +77,9 @@ test("each sheet has its own guide entry, and every timeline has a linked readin
 test("regeneration repairs damaged counts but keeps local map captions and editorial directions", () => {
   const edited = {
     ...docs,
-    readme: docs.readme.replace("27,993", "9").replace("Land (Polar)", "Land (polar view)"),
+    readme: docs.readme.replace("28,005", "9").replace("Land (Polar)", "Land (polar view)"),
     works: "",
-    representations: docs.representations.replace("2,523 events", "9 events"),
+    representations: docs.representations.replace("2,524 events", "9 events"),
     bible: docs.bible.replace("173 itineraries", "9 itineraries"),
   };
   const note = "Silmaril & Rings of Power Provenance Graph";
