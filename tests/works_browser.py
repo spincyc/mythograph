@@ -118,6 +118,13 @@ def check(browser, source, width):
         expect(query).to_have_value("Hamlet")
         expect(hamlet).to_be_focused()
         expect(get("#workSubject")).to_have_value("stage")
+        # Two quick clicks on Back close the work once and stay on the site.
+        hamlet.click()
+        opened("Hamlet")
+        get("#workClose").evaluate("b => { b.click(); b.click(); }")
+        expect(reader).to_be_hidden()
+        page.wait_for_timeout(300)
+        expect(page).to_have_url(filtered)
         get("#workReset").click()
         expect(query).to_have_value("")
         for select in ("#workSubject", "#workForm", "#workTheme"):

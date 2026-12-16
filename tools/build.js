@@ -1774,7 +1774,7 @@ function offlineWorker(assets, shell, revision) {
   }
 
   // A failed download or cache write must leave the active generation usable.
-  // The browser keeps a successful update waiting until older tabs close.
+  // A successful update waits until older tabs close or a reader asks for it.
   async function install() {
     const cache = await caches.open(name);
     try {
@@ -1806,7 +1806,12 @@ function offlineWorker(assets, shell, revision) {
       const cache = await caches.open(name).catch(() => null);
       const hit = await cache?.match(url).catch(() => null);
       if (hit) return hit;
-      const response = await download(file);
+      // A digest from this edition rejects bytes from the next one. Let the
+      // page look for that edition before it blames the connection.
+      const response = await download(file).catch(async (error) => {
+        (await self.clients.get(event.clientId))?.postMessage({ type: "ASSET_UNAVAILABLE", file });
+        throw error;
+      });
       if (cache && response.ok) await cache.put(url, response.clone()).catch(() => {});
       return response;
     })());
@@ -1867,6 +1872,12 @@ function offlineWorker(assets, shell, revision) {
         () => event.ports[0].postMessage(true),
         () => event.ports[0].postMessage(false),
       ));
+      return;
+    }
+    // Every tab moves together. At startup a page asks only if it is alone.
+    if (msg?.type === "ACTIVATE") {
+      event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((tabs) =>
+        msg.alone && tabs.filter((tab) => tab.url.startsWith(scope)).length > 1 ? null : self.skipWaiting()));
       return;
     }
     if (!["CACHE_URLS", "CACHE_ALL", "CACHE_WORLD"].includes(msg?.type)) return;

@@ -93,7 +93,7 @@ class Tab:
         })()""")
 
 
-def build(site, example=False, update=False):
+def build(site, example=False, update=False, edition=""):
     subprocess.run(["node", "-e", """
         const { library } = require("./tools/data");
         const { buildSite } = require("./tools/build");
@@ -107,8 +107,12 @@ def build(site, example=False, update=False):
           data.title += " revised";
           data.worlds[0].name += " revised";
         }
+        if (process.argv[4]) {
+          data.title += " · " + process.argv[4];
+          data.corpus.sections.history.records["travels-of-mandeville"].author += " · " + process.argv[4];
+        }
         buildSite(data, process.argv[1], options);
-    """, site, str(example), str(update)], cwd=ROOT, check=True)
+    """, site, str(example), str(update), edition], cwd=ROOT, check=True)
 
 
 def read_offline(browser, base):
@@ -291,6 +295,43 @@ def exercise(browser, site, server):
     main.close()
 
 
+def renew(browser, site, server):
+    """A reader who was here before a deployment can open what it changed."""
+    base = f"http://127.0.0.1:{server.server_port}/"
+    author = "document.querySelector('#workReader[open] .work-author')?.textContent.includes(%r)"
+
+    # One tab reads while another asks for a work that has changed. Both end
+    # on the new edition, and the second shows the work that was asked for.
+    reading = Tab(browser, base)
+    asking = Tab(browser, base)
+    build(site, edition="second")
+    asking.js("document.querySelector('#workList').scrollIntoView(); _MR.openWork('travels-of-mandeville')")
+    asking.wait(author % "second")
+    assert asking.js("location.hash === '#work/travels-of-mandeville' && atlasData.title.endsWith('second')")
+    reading.wait("window.atlasData?.title.endsWith('second')")
+    asking.js("workClose.click()")
+    asking.wait("!workReader.open && !location.hash.includes('work/')")
+    reading.close()
+
+    # With one tab open, an ordinary reload is enough.
+    build(site, edition="third")
+    assert asking.update() == "installed"
+    assert asking.js("atlasData.title.endsWith('second')")
+    asking.js("location.reload()")
+    asking.wait("window._MR?.openWork && atlasData.title.endsWith('third')")
+    asking.js("_MR.openWork('travels-of-mandeville')")
+    asking.wait(author % "third")
+
+    # With nothing newer to find, a failure is reported and nothing reloads.
+    asking.js("workClose.click(); window.stale = true")
+    Site.unavailable.add("/data/works/epic.json")
+    asking.js("_MR.openWork('the-hobbit')")
+    asking.wait("document.body.textContent.includes('Could not load this work')")
+    assert asking.js("window.stale && !workReader.open")
+    Site.unavailable.clear()
+    asking.close()
+
+
 def run():
     scratch = ROOT / ".scratch" / "offline"
     scratch.mkdir(parents=True, exist_ok=True)
@@ -302,6 +343,14 @@ def run():
             threading.Thread(target=server.serve_forever, daemon=True).start()
             try:
                 exercise(browser, site, server)
+            finally:
+                server.shutdown()
+        # Start from a clean origin and a first edition.
+        build(site)
+        with ChromiumCDP() as browser, ThreadingHTTPServer(("127.0.0.1", 0), partial(Site, directory=folder)) as server:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                renew(browser, site, server)
             finally:
                 server.shutdown()
     print("Offline reader checks passed")

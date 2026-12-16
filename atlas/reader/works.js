@@ -414,6 +414,7 @@
         catch { if (live()) MR.showToast("Coastlines unavailable. Showing the setting index."); }
       }
     } catch {
+      if (!live() || await MR.renewEdition?.(() => { if (!fromHash) history.pushState({ workFrom: true }, "", url({ id })); })) return;
       if (live()) MR.showToast("Could not load this work. Check your connection and retry.");
       return;
     }
@@ -474,8 +475,15 @@
     initCatalog();
     MR.openWork = openWork;
     MR.workRoute = workRoute;
+    // A second click must not go back again before the first has landed.
+    let leaving = 0;
+    window.addEventListener("popstate", () => { leaving = 0; });
     const back = () => {
-      if (history.state?.workFrom) return history.back();
+      if (Date.now() - leaving < 1000) return;
+      if (history.state?.workFrom) {
+        leaving = Date.now();
+        return history.back();
+      }
       closeReader();
       if ($("library").hidden) MR.library({ keepAddress: true });
       rememberCatalog();

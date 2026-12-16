@@ -264,8 +264,47 @@
       }, 60000);
     }
 
+    // The cache keeps one edition whole, so after a deployment it cannot hold
+    // a file that changed. Look for the newer edition, switch every tab to it
+    // and arrive where the reader was going. Resolves false if there is none.
+    let renewal, arrive;
+    async function renew() {
+      if (!registration || [...saves.values()].some(s => s.pending)) return false;
+      const ready = () => registration.waiting || registration.installing;
+      if (!ready()) await registration.update().catch(() => {});
+      const next = ready();
+      if (!next) return false;
+      MR.showToast("A newer edition is out. Opening it…", 8000);
+      const settled = await new Promise(resolve => {
+        const look = () => { if (next.state !== "installing") resolve(next.state === "installed"); };
+        next.addEventListener("statechange", look);
+        setTimeout(() => resolve(false), 60000);
+        look();
+      });
+      if (settled) next.postMessage({ type: "ACTIVATE" });
+      return settled;
+    }
+    MR.renewEdition = go => {
+      if (go) arrive = go;
+      return renewal ??= renew().catch(() => false).then(found => {
+        if (!found) renewal = arrive = null;
+        return found;
+      });
+    };
+    // A first visit gains a worker, and a nested atlas swaps its parent's for
+    // its own. Neither replaces the edition on screen.
+    let controller = navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      const last = controller;
+      controller = navigator.serviceWorker.controller;
+      if (!last || last === controller || last.scriptURL !== controller?.scriptURL) return;
+      arrive?.();
+      location.reload();
+    });
+
     navigator.serviceWorker.addEventListener("message", (event) => {
       const msg = event.data;
+      if (msg?.type === "ASSET_UNAVAILABLE") return void MR.renewEdition();
       if (!msg || event.source !== registration?.active) return;
       const world = msg.scope === "CACHE_WORLD" ? msg.worldId : null;
       const state = saves.get(world);
@@ -290,6 +329,7 @@
 
     navigator.serviceWorker.register("./sw.js").then((reg) => {
       registration = reg;
+      if (controller) reg.waiting?.postMessage({ type: "ACTIVATE", alone: true });
       atlas.hidden = sheet.hidden = false;
       refresh();
     }).catch(() => {
@@ -351,6 +391,7 @@
     try {
       await Promise.all(shelf.map(w => MR.ensureWorldLoaded(w)));
     } catch {
+      if (!current() || await MR.renewEdition?.(() => { if (!fromHash) history.pushState(null, "", hash); })) return false;
       return current() && unavailable("Could not load " + target.name + ". Check your connection and retry.");
     }
     if (!current()) return false;
