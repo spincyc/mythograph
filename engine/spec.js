@@ -195,7 +195,7 @@ function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels } 
   const root = readJSON(file);
   version(root, file);
   const collection = Object.hasOwn(root, "maps");
-  if (collection) record(root, file, ["version", "maps", "citations"]);
+  if (collection) record(root, file, ["version", "maps", "citations", "works"]);
   const items = collection ? list(root.maps, file + ".maps", 1) : [root];
   const maps = items.map((v, i) => {
     const [source, at] = document(file, v, collection ? file + ".maps[" + i + "]" : file);
@@ -222,6 +222,7 @@ function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels } 
   }
   const { title, subtitle, sizes } = engine;
   const citations = root.citations === undefined ? undefined : bibliography(file, root.citations);
-  return { title, subtitle, sizes, worlds, ...(citations ? { citations } : {}) };
+  const works = root.works !== undefined && !ids.length ? require("./works").compileWorks(file, root.works, worlds) : null;
+  return { title, subtitle, sizes, worlds, ...(citations ? { citations } : {}), ...(works ? { works } : {}) };
 }
 module.exports = { compile, defaultSpec, visitTargetPattern };
