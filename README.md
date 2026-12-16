@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [works directory](docs/works.md) lists **694 works** in 32 subjects and 235 research groups. 261 works link to atlas sheets, 73 open Bible books and 360 have their own readings with 1,729 selectable marks across 10 forms.
+The [works directory](docs/works.md) lists **651 works** and a reading list of 43 more, in 32 subjects and 235 research groups. 261 works link to atlas sheets, 73 open Bible books and 317 have their own readings with 1,544 selectable marks across 10 forms.
 
 <!-- /guide -->
 

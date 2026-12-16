@@ -76,9 +76,9 @@ function packWorks(corpus, { single = false, worlds } = {}) {
     if (plate) studies[plate[0]] ??= renderWorkStudy(plate[0]);
     const aid = volume(work);
     if (aid.places?.some(row => row.length === 6)) land ??= require("../assets/work-land.json");
-    const aids = Object.keys(tables(aid));
+    const aids = work.basis ? [] : Object.keys(tables(aid));
     if (atlas && !aids.includes("atlas")) aids.push("atlas");
-    const kind = form || (atlas ? "atlas" : "bible");
+    const kind = work.basis ? "listed" : form || (atlas ? "atlas" : "bible");
     entries.push({ id, title, author, edition, subject, group, form: kind, aids, theme: field[0],
       ...(atlas ? { atlas } : {}), ...(bible ? { bible } : {}), ...(heading ? { heading } : {}) });
     const keys = work.marks?.map(markKey);

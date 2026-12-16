@@ -1,10 +1,23 @@
 # Reading the visual aids
 
-The [work directory](works.md) lists the views and entry counts for each of 694 works. Start with **All works** and filter by visual aid. Open a title, choose a view, and select a mark for the full label, passage or scene, interpretation and supporting source. **Scope and sources** describes the coverage and gives the complete source list for that volume. The separate collection evidence preserves the earlier findings and any later reviews.
+The [work directory](works.md) lists the views and entry counts for each work. Start with **All works** and filter by visual aid. Open a title, choose a view, and select a mark for the full label, passage or scene, interpretation and supporting source. **Scope and sources** describes the coverage and gives the complete source list for that volume. The separate collection evidence preserves the earlier findings and any later reviews.
 
 Try the [households in *Hamlet*](https://spincyc.github.io/mythograph/#work/hamlet?view=genealogy), the [Dublin sites in *Ulysses*](https://spincyc.github.io/mythograph/#work/ulysses?view=atlas), or the [terms in Genesis](https://spincyc.github.io/mythograph/#work/bible-gen?view=words). The hosted links require the corresponding build. The same fragments work in a standalone build.
 
 **Search this view** matches the whole index, including notes and entries beyond the visible window. Press Enter for the first result or choose any match. Arrow keys move through a focused diagram. Home and End select the first and last entries. The link in the address bar follows a selection. **Save SVG** exports the current window with its witness and source in the SVG description. The full index stays in the reader.
+
+## When a view appears
+
+A view appears only when there is enough to show. Records that fall short stay on the page as text, with their sources, under **Also recorded**.
+
+| View | Needs at least |
+| --- | --- |
+| Atlas | Three separate places with coordinates |
+| Journeys | Three legs |
+| Genealogy | Five people joined in one family. Smaller families join **Connections**. |
+| Connections | Four links |
+
+Works known only from blurbs, reviews or catalogue records are on the **reading list**. They keep their notes and sources and have no figures until someone reads the work closely. A work record marks this with `"basis": "notice"` or `"basis": "register"`.
 
 ## What each view means
 
@@ -12,14 +25,14 @@ Try the [households in *Hamlet*](https://spincyc.github.io/mythograph/#work/haml
 | --- | --- |
 | Timeline | The strip spans the volume’s sequence of records. The highlighted window expands nearby entries. Adjacent marks can be separated by years, a change of narrator or a jump between manuscripts. A bibliographical sequence follows documents about a work. |
 | Route maps | Search a mapped volume by traveller or by any stop. Select a stop to see a local crop, then select it again to see the whole route. Breaks and estimated passages follow the collection atlas. **Follow on the atlas** opens that sheet with the traveller selected. |
-| Atlas | A geographic inset uses modern or proposed reference points where a site can be identified. **Setting grid** aligns place rows with the scenes that name a setting, or with attested legs where scene locations are unavailable. A dot can record an allusion, a memory or a comparison. Open the entry to see what the connection means. |
+| Atlas | A geographic inset uses modern or proposed reference points where a site can be identified. **Setting grid** aligns place rows with the scenes that name a setting, or with attested legs where scene locations are unavailable. It also holds the places without coordinates. A dot can record an allusion, a memory or a comparison. Open the entry to see what the connection means. |
 | Journeys | Each numbered line is one directed leg. Repeated calls share a station in the current window. The arrow points to the destination. A change of traveller, an omitted leg or a return to an earlier station can interrupt the sequence. |
-| Genealogy | Follow a named family in either direction. The selected relation is given in words. Arrows descend from parents or the earlier position in a transmitted line. Dashes distinguish other kin or a list that can skip generations. A partner link by itself establishes no parentage. |
+| Genealogy | Everyone joined to the selected person appears, one generation to a row. Children hang from a bracket below their recorded parents. A double line joins partners and establishes no parentage. Dashes mark adoption, other kin, or a list that can skip generations. A question mark marks a relation that the source disputes or only reports. Wide families scroll sideways, and **Whole family** fits the tree to the page. Relations that the source calls false, such as an invented father, are under Connections. |
 | Connections | Select an association to see adjacent exchanges, comparisons, transfers, testimony or disputed claims. The full catalogue of connections is searchable even when the graph is crowded or has separate components. The note below the diagram gives the direction and scope of each selected link. |
 | Chronology | The 261 works with collection maps also have a position in a larger time chart. This view orders entries by that chart and links directly to the event. A volume with a single book assignment takes only the events tagged for that book. Whole-work readings can include several parts. An event shared between books can occur in several indexes. |
 | Concordance | Four word tracks use the numbered units of one edition, with the calculation described below. A gap means the term was absent by that counting rule. |
 
-Small windows show a neighbourhood of a larger graph. Truncated labels expand in the selected record. Search or use the index below the figure to reach every entry. Where a work belongs to an illustrated collection, **Open atlas** returns to its mapped reading. The adjacent menu also opens other maps, genealogies, analytical studies and time charts on the same shelf.
+A connections graph shows the names nearest to the selection and says how many more there are. Truncated labels expand in the selected record. Search or use the index below the figure to reach every entry. Where a work belongs to an illustrated collection, **Open atlas** returns to its mapped reading. The adjacent menu also opens other maps, genealogies, analytical studies and time charts on the same shelf.
 
 ## Evidence and geography
 

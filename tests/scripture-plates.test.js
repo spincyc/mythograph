@@ -1,11 +1,15 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { tables } = require("../atlas/reader/volume-figure");
+const { shelve } = require("../atlas/reader/volume-figure");
 const { collection } = require("../tools/bible");
 const { scripturePlates } = require("../tools/scripture-plates");
 
 const plates = scripturePlates();
-const views = Object.fromEntries(Object.entries(plates).map(([code, aid]) => [code, tables(aid)]));
+// Records too few for a figure remain in the notes, so check both.
+const views = Object.fromEntries(Object.entries(plates).map(([code, aid]) => {
+  const { data, notes } = shelve(aid);
+  return [code, { ...data, ...notes }];
+}));
 
 function edge(code, cv, a, b, kind) {
   const { genealogy = [], network = [] } = views[code];
@@ -50,7 +54,7 @@ test("older-to-younger descent keeps shortened lists, disputed attributions and 
   edge("LUK", "3:23", "Heli", "Joseph", "descent");
   edge("LUK", "3:23", "Joseph", "Jesus", "kin");
   for (const code of ["MAT", "LUK", "JOH"])
-    assert.ok(!views[code].genealogy.some(r => r.a.startsWith("Joseph") && r.b.startsWith("Jesus") && r.kind === "parent"));
+    assert.ok(![...views[code].genealogy || [], ...views[code].network || []].some(r => r.a.startsWith("Joseph") && r.b.startsWith("Jesus") && r.kind === "parent"));
   edge("1MA", "10:1", "Alexander", "Antiochus", "claim");
   edge("LUK", "1:5", "Zachary", "Elizabeth", "union");
   edge("GEN", "21:3", "Abraham and Sara", "Isaac", "parent");

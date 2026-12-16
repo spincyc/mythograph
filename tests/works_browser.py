@@ -166,16 +166,20 @@ def check(browser, source, width):
         expect(get("#volumeFigure")).to_contain_text("Natural Earth")
         if site:
             assert "/data/work-land.json" in fetched
-        get('[data-layer="genealogy"]').click()
+        # Its households are too small for a tree, so they join the connections.
+        expect(get('[data-layer="genealogy"]')).to_have_count(0)
+        get('[data-layer="network"]').click()
         expect(get("#volumeFigure [tabindex='0']")).to_have_count(1)
         get("#volumeFigure [tabindex='0']").press("Home")
         get("#volumeNext").click()
         expect(get("#volumeIndex")).to_have_value("1")
         location = page.url
-        expect(page).to_have_url(re.compile(r"#work/ulysses\?view=genealogy&point=[a-z0-9-]+$"))
-        page.goto("about:blank")
-        page.goto(location)
-        expect(get("#volumeIndex")).to_have_value("1")
+        expect(page).to_have_url(re.compile(r"#work/ulysses\?view=network&point=[a-z0-9-]+$"))
+        for address in (location, location.replace("view=network", "view=genealogy")):
+            page.goto("about:blank")
+            page.goto(address)
+            expect(get('[data-layer="network"]')).to_have_attribute("aria-pressed", "true")
+            expect(get("#volumeIndex")).to_have_value("1")
         get('[data-layer="words"]').click()
         expect(get("#volumeIndex option")).to_have_count(18)
         get('[data-layer="chronology"]').click()
@@ -183,6 +187,19 @@ def check(browser, source, width):
         get("#volumeEvent").click()
         expect(reader).to_be_hidden()
         expect(page).to_have_url(re.compile(r"#ulysses-timeline\?event="))
+
+        # A wide family keeps everyone and opens on the selected pair.
+        page.goto(base + "#work/pride-and-prejudice?view=genealogy")
+        opened("Pride and Prejudice")
+        expect(get("#volumeFigure [data-person]")).to_have_count(30)
+        expect(get("#volumeFigure")).to_contain_text("Lydia")
+        for person in get("#volumeFigure [data-person='on']").all():
+            expect(person).to_be_in_viewport()
+        whole = get("#volumeWhole")
+        expect(whole).to_have_text("Whole family · 30 people")
+        whole.click()
+        assert get("#volumeFigure").evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+        fits()
 
         page.goto(base + "#work/stonewielder?view=paths")
         opened("Stonewielder")
@@ -229,7 +246,7 @@ def audit(browser, standalone):
         totals = page.evaluate("""async () => {
             const get = selector => document.querySelector(selector);
             const {index, sections} = JSON.parse(get("#works-data").textContent);
-            let count = 0, views = 0;
+            let count = 0, views = 0, listed = 0;
             for (const {subject, id, title} of index.entries) {
                 const work = sections[subject].records[id];
                 await _MR.openWork(id, {fromHash: true});
@@ -238,6 +255,13 @@ def audit(browser, standalone):
                     !get("#workEvidence") || !get(".work-field a[href]") ||
                     (!work.marks && !get("#workOpen")) || (work.plate && !get("#workStudy")))
                     throw Error("Incomplete reader for " + id);
+                if (work.basis) {
+                    if (!get(".volume-listed") || !get(".work-jottings li") || get("#volumePlates svg, #workFigure") ||
+                        !get("#volumePlates a[href]") || reader.scrollWidth > reader.clientWidth + 1)
+                        throw Error("Reading list entry shows a figure or lacks its notes: " + id);
+                    listed++;
+                    continue;
+                }
                 for (const tab of document.querySelectorAll("#volumePlates [data-layer]")) {
                     tab.click();
                     const view = tab.dataset.layer;
@@ -258,11 +282,11 @@ def audit(browser, standalone):
                 }
                 if (reader.scrollWidth > reader.clientWidth + 1) throw Error("Clipped work " + id);
             }
-            return [index.entries.length, count, views];
+            return [index.entries.length, count, listed, views];
         }""")
-        assert totals[:2] == [694, 1729] and totals[2] >= 2 * 694, totals
+        assert totals[:3] == [694, 1544, 43] and totals[3] >= 3 * 651, totals
         assert not errors, errors
-        print("Checked %d work readers, %d selections and %d views." % tuple(totals))
+        print("Checked %d work readers, %d selections, %d listed works and %d views." % tuple(totals))
 
 
 if __name__ == "__main__":

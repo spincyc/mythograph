@@ -155,9 +155,10 @@ function directory(works, worlds) {
   const groups = new Set(entries.map(w => w.group)).size;
   const bySubject = Object.groupBy(entries, w => w.subject);
   const ordered = Object.entries(works.subjects).sort(([, a], [, b]) => a.localeCompare(b, "en"));
-  const readings = entries.filter(w => w.form);
+  const listed = entries.filter(w => w.basis);
+  const readings = entries.filter(w => w.form && !w.basis);
   const marks = sum(readings, w => w.marks.length);
-  const summary = `**${number(entries.length)} works** in ${ordered.length} subjects and ${groups} research groups. ` +
+  const summary = `**${number(entries.length - listed.length)} works** and a reading list of ${listed.length} more, in ${ordered.length} subjects and ${groups} research groups. ` +
     `${entries.filter(w => w.atlas).length} works link to atlas sheets, ${entries.filter(w => w.bible).length} open Bible books and ` +
     `${readings.length} have their own readings with ${number(marks)} selectable marks across ${new Set(readings.map(w => w.form)).size} forms.`;
   const plain = text => text.replace(/([\\|[\]*_`])/g, "\\$1");
@@ -166,7 +167,7 @@ function directory(works, worlds) {
     "This directory lists " + summary, "",
     "Titles open the hosted reader once this build is published. For a [local build](../README.md#build-your-own-atlas), append the same `#work/<id>` fragment or pass the ID to `node tools/build.js --work <id>`.", "",
     "**Record** opens the editable JSON. **Evidence** opens the reading note with its sources and reviews. **Group only** means the note has no individual numbered check. **Bibliography only** identifies catalogue readings based entirely on documented records. Atlas sheets and Bible books have separate indexes.", "",
-    "Every work has an indexed sequence and connections. [Reading the visual aids](volume-plates.md) explains the scales, sources and coverage. Counts refer to entries in each view. The same scene can appear in more than one view.", "",
+    "**Reading list** entries rest on blurbs, reviews or catalogue records. They keep their notes and sources and have no visual aids. [Reading the visual aids](volume-plates.md) explains the scales, sources and coverage, and how much evidence each view needs before it appears. Counts refer to entries in each view. The same scene can appear in more than one view.", "",
     "| Visual aid | Works | Entries |", "| --- | ---: | ---: |",
     "## Subjects", "",
     ordered.map(([id, label]) => `[${plain(label)} (${bySubject[id].length})](#subject-${id})`).join(" · "),
@@ -187,9 +188,9 @@ function directory(works, worlds) {
       const note = w.checks.length ? "Evidence" : "Group only";
       const evidence = `[${note}](readings/${id}.md#reading-${String(w.guide).padStart(3, "0")})`;
       const record = `[Record](../${file}#L${records.get(w.id)})`;
-      const form = w.form === "catalogue" && w.marks.every(m => m[3] === "documented")
+      const form = w.basis ? "Reading list · " + (w.basis === "register" ? "records" : "notices") : w.form === "catalogue" && w.marks.every(m => m[3] === "documented")
         ? "catalogue · Bibliography only" : w.form || (w.atlas ? "Atlas" : "Bible");
-      const data = tables(volume(w));
+      const data = w.basis ? {} : tables(volume(w));
       for (const [k, rows] of Object.entries(data)) {
         totals[k].works++;
         totals[k].entries += rows.length;
@@ -200,12 +201,12 @@ function directory(works, worlds) {
       const views = Object.keys(names).filter(k => data[k]).map(k => names[k] + " " + data[k].length);
       const plates = w.bible ? "../data/bible/threads.json" : "../data/plates/" + id + ".json";
       const sources = record + " · " + evidence + " · [Visual data](" + plates + ")";
-      lines.push(row([title, plain(w.author), form, w.marks?.length ?? "—", views.join(" · "), sources]));
+      lines.push(row([title, plain(w.author), form, (!w.basis && w.marks?.length) || "—", views.join(" · ") || "—", sources]));
     }
   }
   lines.splice(lines.indexOf("## Subjects"), 0, ...Object.keys(names).map(k =>
     row([names[k], number(totals[k].works), number(totals[k].entries)])), "",
-    number(located) + " works have " + number(pins) + " geographic reference points between them. Other settings appear in scene grids or on the collection maps. The Atlas filter also includes works with a collection map alone.", "");
+    number(located) + " works have " + number(pins) + " geographic reference points between them. Other settings are named with their scenes, in the notes below the figures or on the collection maps. The Atlas filter also includes works with a collection map alone.", "");
   return { summary, text: lines.join("\n") + "\n" };
 }
 

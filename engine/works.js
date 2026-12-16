@@ -4,6 +4,8 @@ const { expect, list, record, string, unique, document } = require("./validation
 
 const forms = ["journey", "sequence", "witness", "exchange", "kinship", "comparison", "setting", "catalogue", "stage", "ecology"];
 const evidence = ["observed", "reported", "inferred", "disputed", "unknown", "documented"];
+// A work known only from notices or catalogue records stays on the reading list.
+const bases = ["notice", "register"];
 const fields = ["id", "title", "author", "edition", "guide", "group", "checks", "field"];
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
@@ -11,7 +13,7 @@ function work(row, where, worlds) {
   const atlas = Object.hasOwn(row, "atlas");
   const bible = Object.hasOwn(row, "bible");
   const extra = atlas ? ["atlas", "book", "visit"] : bible ? ["bible"] :
-    ["question", "opening", "form", "heading", "marks", "limit"];
+    ["question", "opening", "form", "heading", "marks", "limit", "basis"];
   record(row, where, [...fields, ...extra]);
   const at = where + " " + row.id;
   for (const key of ["id", "title", "author", "edition", "group"]) string(row[key], at + "." + key);
@@ -36,6 +38,7 @@ function work(row, where, worlds) {
   } else {
     for (const key of ["question", "opening", "heading", "limit"]) string(row[key], at + "." + key);
     expect(forms.includes(row.form), at, "unknown reading form " + row.form);
+    expect(row.basis === undefined || bases.includes(row.basis), at, "unknown reading basis " + row.basis);
     const marks = list(row.marks, at + ".marks", 2);
     unique(marks.map((mark, i) => {
       const pos = at + ".marks[" + i + "]";
