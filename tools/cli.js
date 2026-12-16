@@ -16,6 +16,7 @@ function cli(name, run) {
             "vector-only": { type: "boolean" },
             "no-relief": { type: "boolean" },
             collection: { type: "string" },
+            work: { type: "string", multiple: true },
             minify: { type: "boolean" },
             "no-minify": { type: "boolean" },
           }
@@ -31,7 +32,7 @@ function cli(name, run) {
     (name === "export"
       ? "[DIRECTORY | --plan | --hash] [--world-only] [--all-levels] "
       : name === "build"
-        ? "[--out FILE | --site DIR] [--vector-only] [--collection TITLE] [--all-levels] [--no-minify] "
+        ? "[--out FILE | --site DIR] [--vector-only] [--collection TITLE | --work ID] [--all-levels] [--no-minify] "
         : name === "check"
           ? "[--all-levels] "
           : "") +
@@ -42,6 +43,10 @@ function cli(name, run) {
       allowPositionals: true,
     });
     if (values.help) return console.log(usage);
+    if (values.work) {
+      if (values.work.length !== 1 || !values.work[0].trim()) throw Error("--work requires one work ID");
+      values.work = values.work[0];
+    }
     if (values.plan && values.hash) throw Error("--plan and --hash are mutually exclusive");
     if (values.minify && values["no-minify"]) throw Error("--minify and --no-minify are mutually exclusive");
     const out =

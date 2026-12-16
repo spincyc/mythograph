@@ -45,6 +45,7 @@
   function permalink(route, bible) {
     text(route, "route");
     const path = route.startsWith(base) ? route.slice(base.length) : route;
+    if (/^#work\/[a-z][a-z0-9-]*(?:\?mark=[a-z0-9-]+)?$/.test(path)) return base + path;
     if (/^#compare\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path)) return base + path;
     const verse = /^(?:bible\.html#|#bible\/)([A-Z1-3]{3})\/([1-9]\d*):([1-9]\d*)$/.exec(path);
     if (verse) {

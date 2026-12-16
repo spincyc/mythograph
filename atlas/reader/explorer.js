@@ -159,7 +159,7 @@
     MR.schedule(true);
   }
 
-  function library() {
+  function library({ keepAddress = false } = {}) {
     MR.navToken++;
     MR.a11y?.clear();
     MR.stopPlayback();
@@ -195,7 +195,10 @@
     $("library").hidden = false;
     MR.dom.header.hidden = MR.dom.main.hidden = true;
     document.title = MR.atlasData.title;
-    MR.updateUrlHash("");
+    if (!keepAddress) {
+      const route = MR.catalogAddress?.();
+      MR.updateUrlHash(route?.worldId || "", { params: route?.params });
+    }
     if (MR.resumeThumbPump) MR.resumeThumbPump();
     if (MR.catalogMode === "index" && MR.spotlightShelf) {
       MR.renderSpotlight(MR.spotlightShelf, MR.spotlightStyle);

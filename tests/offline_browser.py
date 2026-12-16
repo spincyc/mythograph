@@ -6,6 +6,7 @@ Requires Node and Chromium and the Python dependencies of tools/world.py.
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import quopri
 import subprocess
 import sys
 import tempfile
@@ -46,7 +47,9 @@ class Tab:
             self.wait("window.atlasData")
         else:
             self.wait('window.atlasData && !saveOffline.hidden && navigator.serviceWorker.controller?.scriptURL === new URL("sw.js", location.href).href')
-        if "#" in url:
+        if "#work/" in url:
+            self.wait("document.querySelector('#workReader[open] #workFigure')?.getClientRects().length")
+        elif "#" in url:
             self.wait('_MR.data?.id === location.hash.slice(1)')
 
     def call(self, method, params=None):
@@ -108,6 +111,29 @@ def build(site, example=False, update=False):
     """, site, str(example), str(update)], cwd=ROOT, check=True)
 
 
+def read_offline(browser, base):
+    # Start a fresh page with the server shut down, including the first
+    # request for this subject and study since the saved generation changed.
+    tab = Tab(browser, base + "#work/travels-of-mandeville")
+    tab.wait("workFigure.textContent.includes('Mount Joy')")
+    tab.js("if (!workEvidence.open) workEvidence.querySelector('summary').click()")
+    tab.wait("""workEvidence.open && workEvidence.textContent.includes('Chapters X and XIV, Jaffa') &&
+        workEvidence.textContent.includes('Jaffa sixteen miles away') && workEvidence.querySelector('a[href]') !== null""")
+    tab.js("workStudy.click()")
+    tab.wait("document.querySelector('#workPlateDialog[open] iframe#workPlate')?.getClientRects().length")
+    # Chromium isolates the sandboxed study. The snapshot includes its
+    # rendered document, where the plate script fills in the selected stop.
+    deadline = time.monotonic() + 10
+    while time.monotonic() < deadline:
+        archive = tab.call("Page.captureSnapshot", {"format": "mhtml"})["data"]
+        if b'<strong id="place">Mount Joy</strong>' in quopri.decodestring(archive.encode()):
+            break
+        time.sleep(.1)
+    else:
+        raise AssertionError("The offline Mandeville study did not render its selected stop")
+    tab.close()
+
+
 def exercise(browser, site, server):
     base = f"http://127.0.0.1:{server.server_port}/"
     main_url = base + "#iliad-genealogy"
@@ -125,7 +151,9 @@ def exercise(browser, site, server):
     assert reply["missing"] == ["missing"]
     assert not main.js('saveOffline.classList.contains("is-saved")')
     assert main.js('caches.match("data/manifest.json").then(Boolean)')
+    assert main.js('caches.match("data/works.json").then(Boolean)')
     example = Tab(browser, example_url)
+    assert example.js('!atlasData._worksUrl && catalogTabs.hidden')
     assert main.js('caches.match("data/manifest.json").then(Boolean)')
     assert example.js('caches.match("data/manifest.json").then(Boolean)')
     assert len(main.js('caches.keys()')) == 2
@@ -186,6 +214,8 @@ def exercise(browser, site, server):
     main.save("saveOffline", "Saved")
     assert [p for p in Site.requests if p.startswith("/data/")] == ["/data/taxonomy.json"]
     assert main.js('caches.match("data/taxonomy.json").then(Boolean)')
+    assert main.js('caches.match("data/works/history.json").then(Boolean)')
+    assert main.js('caches.match("data/works/mandeville.html").then(Boolean)')
     if (site / "data/tours.json").exists():
         assert main.js('caches.match("data/tours.json").then(Boolean)')
     example.save("saveOffline", "Saved")
@@ -248,6 +278,7 @@ def exercise(browser, site, server):
         assert tab.js('fetch("data/search.json").then(r => r.ok)')
         assert tab.js("atlasData.title.endsWith(' revised')")
     assert main.js('fetch("data/taxonomy.json").then(r => r.ok)')
+    read_offline(browser, base)
     # Unregister and remove just one installation. The other remains usable.
     assert example.js("navigator.serviceWorker.getRegistration().then(reg => reg.unregister())")
     example.js("""(async () => {

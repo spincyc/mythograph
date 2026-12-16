@@ -23,7 +23,7 @@
     </div>
     <span id="total"></span>
     <button id="saveOffline" class="pill-btn offline-btn" type="button" hidden title="Cache all worlds for offline reading" aria-label="Save atlas offline"><svg aria-hidden="true"><use href="#download"/></svg><span>Save offline</span></button>
-    <button id="searchAll" class="pill-btn" type="button" title="Search all worlds, travelers, books and places (/ or Ctrl+K)"><svg aria-hidden="true"><use href="#search"/></svg><span>Search</span><kbd>/</kbd></button>
+    <button id="searchAll" class="pill-btn" type="button" aria-label="Search" title="Search works, worlds, travelers, books and places (/ or Ctrl+K)"><svg aria-hidden="true"><use href="#search"/></svg><span>Search</span><kbd>/</kbd></button>
     <button id="heroSearch" hidden type="button" aria-hidden="true"></button>
   </div>
   <div class="library-body">
@@ -41,10 +41,25 @@
           <button id="openBible" type="button" hidden><svg aria-hidden="true"><use href="#book"/></svg>Douay-Rheims Bible <span>73 books →</span></button>
         </div>
       </div>
+      <nav id="workFeatured" aria-label="Featured readings" hidden></nav>
+      <div id="catalogTabs" role="group" aria-label="Browse the library" hidden>
+        <button id="showWorks" type="button">All works <span></span></button>
+        <button id="showAtlases" type="button">Atlases <span></span></button>
+      </div>
       <div class="hero-bar">
         <div class="catalog-filter-wrap">
           <svg aria-hidden="true"><use href="#search"/></svg>
           <input id="catalogFilter" type="search" placeholder="Filter worlds, authors, regions…" aria-label="Filter worlds in catalogue">
+        </div>
+        <div id="workControls" hidden>
+          <select id="workSubject" aria-label="Filter by subject"></select>
+          <select id="workForm" aria-label="Filter by reading form"></select>
+          <select id="workTheme" aria-label="Filter by theme"></select>
+          <select id="workSort" aria-label="Sort works">
+            <option value="title">Title A–Z</option>
+            <option value="author">Author</option>
+            <option value="subject">Subject</option>
+          </select>
         </div>
         <div class="hero-bar-right">
           <select id="catalogSort" class="catalog-sort" aria-label="Sort catalogue">
@@ -71,6 +86,15 @@
         </div>
       </div>
     </div>
+    <section id="workDirectory" aria-label="Works" hidden>
+      <div class="work-status">
+        <span id="workCount" role="status"></span>
+        <button id="workReset" type="button" hidden>Clear filters</button>
+        <div class="work-pages"></div>
+      </div>
+      <div id="workList"></div>
+      <div class="work-pages"></div>
+    </section>
     <div id="catalogShell" class="catalog-shell">
       <div id="shelves" class="shelves-index"></div>
       <aside id="spotlight" class="spotlight" aria-label="Selected atlas preview">
@@ -353,6 +377,21 @@
   </div>
 </main>
 
+<dialog id="workReader" aria-labelledby="workTitle">
+  <div class="work-nav">
+    <button id="workClose" autofocus>← Back</button>
+    <span id="workCrumb"></span>
+    <button id="workPrint">Print</button>
+  </div>
+  <article id="workArticle"></article>
+</dialog>
+<dialog id="workPlateDialog" aria-labelledby="workPlateTitle">
+  <div class="work-nav">
+    <button id="workPlateClose" autofocus>← Back to reading</button>
+    <span id="workPlateTitle"></span>
+  </div>
+</dialog>
+
 <dialog id="finder" aria-labelledby="findHeading">
   <button class="close" aria-label="Close search"><svg><use href="#cross"/></svg></button>
   <div class="finder-head">
@@ -363,7 +402,7 @@
     </div>
   </div>
   <p id="findNote" role="status">Results may contain spoilers.</p>
-  <input type="search" autocomplete="off" id="query" aria-label="Search maps, books, travelers, groups and places" placeholder="Map, book, traveler, group or place" autofocus>
+  <input type="search" autocomplete="off" id="query" aria-label="Search works, maps, books, travelers, groups and places" placeholder="Work, map, book, traveler, group or place" autofocus>
   <div id="matches"></div>
 </dialog>
 
