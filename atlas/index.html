@@ -34,6 +34,8 @@
           <p class="spoilers">Contains spoilers for entire works and series.</p>
         </div>
         <div class="companions">
+          <button id="openTaxonomy" type="button" hidden>Browse by theme</button>
+          <button id="openTours" type="button" hidden>Guided tours</button>
           <button id="openCompare" type="button" hidden><svg aria-hidden="true"><use href="#branch"/></svg>Compare <span>/* LENSES */ lenses →</span></button>
           <button id="openStudies" type="button" hidden>Visual studies <span>8 essays →</span></button>
           <button id="openBible" type="button" hidden><svg aria-hidden="true"><use href="#book"/></svg>Douay-Rheims Bible <span>73 books →</span></button>
@@ -225,6 +227,7 @@
             <div id="indexChronology"></div>
           </details>
         </details>
+        <a id="visitOpening" class="scene-link" hidden></a>
         <section id="travel" class="drawer-sec">
           <div class="vol-sec">
             <div class="sec-head">
@@ -306,6 +309,7 @@
           <button id="whole" class="dock-pill" type="button" aria-pressed="true">Full route</button>
         </div>
       </div>
+      <div id="visitEvidence" hidden></div>
       <div class="dock-scrub" id="progress">
         <button id="playBtn" class="play-btn" type="button" aria-label="Play journey" title="Play / Pause (Space)">
           <svg aria-hidden="true"><use href="#play"/></svg>
@@ -358,7 +362,7 @@
       <button data-scope="all" aria-pressed="false">All worlds</button>
     </div>
   </div>
-  <p id="findNote">Results may contain spoilers.</p>
+  <p id="findNote" role="status">Results may contain spoilers.</p>
   <input type="search" autocomplete="off" id="query" aria-label="Search maps, books, travelers, groups and places" placeholder="Map, book, traveler, group or place" autofocus>
   <div id="matches"></div>
 </dialog>
@@ -413,6 +417,7 @@
     <div id="compareDomains" class="cmp-domains" role="group" aria-label="Filter domain"></div>
   </div>
   <input id="compareQuery" type="search" autocomplete="off" aria-label="Search comparative lenses, works, and witnesses" placeholder="Search lenses, works, calendars, or passages…">
+  <div id="compareError" role="alert"></div>
   <div id="compareBody" class="cmp-body"></div>
 </dialog>
 

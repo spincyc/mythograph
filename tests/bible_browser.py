@@ -176,6 +176,39 @@ def check_reader(reader, narrow, capture):
     expect(locate("#external")).to_have_attribute("href", "https://ebible.org/engDRA/JHN01.htm#V1")
     fits("search-result")
 
+    # The alternate witness is opt-in. Search, the spoken label and a
+    # personal path must keep the supplied reading even after comparison.
+    locate("#openSearch").click()
+    locate("#find").fill("Osee 2:22")
+    locate("#results .chip").filter(has_text="Osee 2:22").click()
+    original = "And the earth shall hear the core, and the wine, and the oil, and these shall hear Jezrahel."
+    passage("Osee 2:22", original)
+    expect(locate("#external")).to_have_attribute("href", "https://ebible.org/engDRA/HOS02.htm#V22")
+    expect(locate("#passage")).not_to_contain_text("hear the corn")
+    compare = locate("#passage [data-variant]")
+    compare.press("Enter")
+    expect(locate("#heading")).to_have_text("Osee 2:22 · Two readings")
+    expect(locate("#dialogBody blockquote")).to_have_text([original, original.replace("core", "corn")])
+    expect(locate("#dialogBody a")).to_have_text("Douay-Rheims Online")
+    expect(locate("#dialogBody a")).to_have_attribute("href", "https://www.drbo.org/chapter/33002.htm")
+    fits("osee-readings")
+    locate("#close").press("Escape")
+    expect(compare).to_be_focused()
+    expect(locate("#passage .verse.sel")).to_have_attribute("aria-label", "Osee 2:22 " + original)
+    locate("#passage [data-compose]").click()
+    expect(locate("#linkText")).to_have_text(original)
+    locate("#close").click()
+    locate("#openSearch").click()
+    locate("#switchScope").click()
+    match = locate("#results .entry").filter(has_text="Osee 2:22")
+    locate("#find").fill("hear the core")
+    expect(match).to_contain_text(original)
+    locate("#find").fill("hear the corn")
+    expect(match).to_have_count(0)
+    locate("#close").click()
+    locate("#verse").select_option("21")
+    expect(compare).to_have_count(0)
+
     # Select a journey by an earlier name. All three stops in Acts 14:20
     # remain distinct and traversable, including the return to Iconium.
     locate("#travelers").click()
@@ -373,7 +406,8 @@ def run_catalogue(browser, source, narrow, shots):
             # A shared alias is a journey result in the main atlas too.
             page.locator("#searchAll").click()
             page.locator("#query").fill("Abram")
-            page.locator("#matches [data-hit]").filter(has_text="From Ur to the tents").click()
+            abram = page.locator("#matches [data-hit]").filter(has_text="From Ur to the tents")
+            abram.click()
             reader = enter_reader()
             expect(reader.locator("#tripDock")).to_contain_text("Genesis 11:31")
             reader.locator("#travelers").click()
@@ -386,8 +420,16 @@ def run_catalogue(browser, source, narrow, shots):
             reader.locator("#home").click()
             expect(button).to_be_visible()
 
+            # The standalone frame closes back to its originating result.
+            # Home on the separate site page opens the catalogue instead.
+            if site:
+                page.locator("#searchAll").click()
+            else:
+                expect(page.locator("#bibleDialog iframe")).to_have_count(0)
+                expect(page.locator("#query")).to_have_value("Abram")
+                expect(abram).to_be_focused()
+
             # Reopen via catalogue search using the modern name for Tobias.
-            page.locator("#searchAll").click()
             page.locator("#query").fill("Tobit 2:1")
             page.locator("#matches [data-hit]").filter(has_text="Tobias").click()
             reader = enter_reader()

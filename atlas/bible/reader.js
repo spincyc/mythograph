@@ -527,8 +527,25 @@
       <p class="caption">Bars count verses matched by the index. One name can include several forms, and one verse can name several people. Coverage varies by book.</p>`;
   }
 
+  // Keep the other witness out of the text used for reading, search and quotation.
+  function compareOsee() {
+    showDialog(
+      "Osee 2:22 · Two readings",
+      `<div class="comparison">
+        <h3>Bundled transcription</h3>
+        <blockquote>${esc(active().text)}</blockquote>
+        <h3><a href="https://www.drbo.org/chapter/33002.htm" target="_blank" rel="noopener">Douay-Rheims Online</a></h3>
+        <blockquote>And the earth shall hear the <strong>corn</strong>, and the wine, and the oil, and these shall hear Jezrahel.</blockquote>
+        <p>Search and quotations keep “core”. The two readings differ by one letter. A comparison with the printed page would help establish how they came to differ.</p>
+      </div>`,
+    );
+  }
+
   function passage(b) {
     const { c, v, cv } = active();
+    const variant = b.code === "HOS" && cv === "2:22"
+      ? '<button data-variant aria-haspopup="dialog">Compare readings</button>'
+      : "";
     $("reference").textContent = reference(current);
     $("external").href =
       `https://ebible.org/engDRA/${b.web}${String(c).padStart(b.code === "PSA" ? 3 : 2, "0")}.htm#V${v}`;
@@ -540,7 +557,7 @@
         return (
           `${i === step.at ? `<h3>${esc(step.name)}</h3>` : ""}<button data-read="${i}" class="verse${current === i ? " sel" : ""}" aria-label="${esc(reference(i) + " " + text)}"><sup>${j + 1}</sup>${esc(text)}</button>` +
           (current === i
-            ? `<div class="tags"><button data-mode="Timeline">Section ↗</button>${comparisons.some(([, , refs]) => atSection(refs)) ? '<button data-parallel="book">Compare ↗</button>' : ""}${journey.forVerse(i)}<button data-compose>Link verses</button>${tags.map((e) => entityChip(e)).join("")}</div>`
+            ? `<div class="tags">${variant}<button data-mode="Timeline">Section ↗</button>${comparisons.some(([, , refs]) => atSection(refs)) ? '<button data-parallel="book">Compare ↗</button>' : ""}${journey.forVerse(i)}<button data-compose>Link verses</button>${tags.map((e) => entityChip(e)).join("")}</div>`
             : "")
         );
       })
@@ -728,6 +745,7 @@
       $("passage").querySelector(".sel")?.focus({ preventScroll: true });
     } else if (d.at != null) go(+d.at, { reset: false });
     else if (d.verse != null) go(+d.verse, { showText: true, reset: false });
+    else if (d.variant != null) compareOsee();
     else if (d.parallel) parallel(d.parallel);
     else if (d.index != null) openMentions(entities[+d.index]);
     else if (d.person != null || d.place != null) entity(+(d.person ?? d.place), d.target);

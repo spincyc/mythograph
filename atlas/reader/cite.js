@@ -8,7 +8,7 @@
   const fields = [
     "preset", "proj", "actor", "phase", "loop", "links", "alt", "trace", "books", "tracks", "domain", "fit",
     "mode", "panel", "focus", "dir", "depth", "era", "eramode", "forms", "dissolve",
-    "step", "lens", "hops", "filters", "event", "node", "item",
+    "step", "lens", "hops", "filters", "event", "node", "item", "visit",
   ];
 
   function text(value, field) {
@@ -33,6 +33,7 @@
       return value.split("|").every(name => /^[\p{L}\p{N}][\p{L}\p{N}\p{M} ,.:’'()–·&-]*$/u.test(name));
     }
     if (key === "domain") return /^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$/.test(value);
+    if (key === "visit") return /^[a-z][a-z0-9-]*\/[a-z][a-z0-9-]*$/.test(value);
     if (key === "step") return /^-?\d+$/.test(value);
     if (key === "depth") return /^[1-4]$/.test(value);
     if (key === "hops") return /^[12]$/.test(value);
@@ -68,7 +69,7 @@
       }
       params.set(key, encodeURIComponent(value));
     }
-    if (["node", "event", "item"].filter(key => params.has(key)).length > 1) {
+    if (["node", "event", "item", "visit"].filter(key => params.has(key)).length > 1) {
       throw new TypeError("Conflicting citation targets");
     }
     const query = fields.filter(k => params.has(k)).map(k => k + "=" + params.get(k)).join("&");
@@ -89,14 +90,16 @@
     publicText(locator, "locator");
 
     const key = "mythograph-" + id.toLowerCase() + "-" + revision.slice(0, 7).toLowerCase();
-    const url = permalink(route, bible);
-    const note = "Witness " + locator + ". Atlas revision " + revision + ".";
-    const csl = [{ type: "webpage", id: key, title, author: [{ literal: "Mythograph" }], URL: url, note }];
+    const url = record.publicLinks === false ? null : permalink(route, bible);
+    // Historical fixtures carry a Git revision. Built readers supply a digest.
+    const version = record.contentDigest ? "Content digest (SHA-256, first 160 bits)" : "Atlas revision";
+    const note = "Witness " + locator + ". " + version + " " + revision + ".";
+    const csl = [{ type: "webpage", id: key, title, author: [{ literal: "Mythograph" }], ...(url ? { URL: url } : {}), note }];
     const bibtex = [
       "@misc{" + key + ",",
       "  author = {{Mythograph}},",
       "  title = {{" + tex(title) + "}},",
-      "  howpublished = {\\url{" + url + "}},",
+      ...(url ? ["  howpublished = {\\url{" + url + "}},"] : []),
       "  note = {" + tex(note) + "}",
       "}",
     ].join("\n");

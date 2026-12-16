@@ -8,7 +8,7 @@ Exercises:
    - Muted-route state fixes, Space button guard, Books of Babel live "All 64 Ringdoms" toggle
    - Memory reclamation (library <-> reader canvas zeroing) and per-process RSS profiling
 2. Standalone --vector-only offline HTML build (zero network requests)
-3. Canvas2D vs SVG visual parity comparison across Land, Star, Urban, and Elevation charts
+3. Canvas2D vs SVG parity across map, genealogy, timeline and selected analytical views
 """
 import argparse
 import base64
@@ -226,10 +226,10 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         })()""")
 
         manifest = json.loads((site_dir / "data" / "manifest.json").read_text(encoding="utf-8"))
-        # The complete catalogue must be fetchable without a startup request.
+        # The manifest advertises the catalogue without embedding or prefetching it.
         assert "data/taxonomy.json" not in cdp.served_paths
-        assert "taxonomy" not in manifest and "_taxonomyUrl" not in manifest
-        taxonomy = eval_js(cdp, sid, "fetch('data/taxonomy.json').then(r => r.json())", await_promise=True)
+        assert "taxonomy" not in manifest and manifest["_taxonomyUrl"] == "data/taxonomy.json"
+        taxonomy = eval_js(cdp, sid, "fetch(atlasData._taxonomyUrl).then(r => r.json())", await_promise=True)
         assert taxonomy == json.loads((REPO / "data/taxonomy.json").read_text(encoding="utf-8"))
         expected_worlds = len(manifest["worlds"])
         expected_folios = len({w.get("title") or w["name"] for w in manifest["worlds"]})
@@ -497,11 +497,22 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         assert mobile["focus"] == "drawerToggle" and mobile["restored"] and mobile["cited"], mobile
         assert mobile["ordinals"] == ["All", "1", "2", "3"] and mobile["picked"] == "3 of 3", mobile
         assert mobile["count"] >= 26 and mobile["parts"] == ["part"] * 3, mobile
-        cdp.pump(0.4)
-        speech = eval_js(cdp, sid, """(() => {
-            const regions = document.querySelectorAll('#atlasLiveRegion[aria-live="polite"].sr-only');
-            return regions.length === 1 && regions[0].textContent;
-        })()""")
+        # The live region debounces announcements while Chromium repaints.
+        # Wait for the requested content, since the previous cue can still be present.
+        def wait_for_speech(expected):
+            deadline = time.monotonic() + 3
+            while True:
+                speech = eval_js(cdp, sid, """(() => {
+                    const regions = document.querySelectorAll('#atlasLiveRegion[aria-live="polite"].sr-only');
+                    return regions.length === 1 ? regions[0].textContent : "";
+                })()""")
+                if expected in speech:
+                    return speech
+                if time.monotonic() >= deadline:
+                    raise AssertionError(f"Expected {expected!r} in live region, got {speech!r}")
+                cdp.pump(0.05)
+
+        speech = wait_for_speech(mobile["label"])
         assert mobile["label"] in speech and "Local date" in speech and "Local calendar" in speech, speech
 
         # A chronology and a reading sequence are distinct indexes of the same events.
@@ -525,9 +536,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             button.click();
             return button.textContent;
         })()""")
-        cdp.pump(0.4)
-        speech = eval_js(cdp, sid, "document.getElementById('atlasLiveRegion').textContent")
-        assert "Projection " + projection in speech, speech
+        wait_for_speech("Projection " + projection)
 
         # First observation of the newly opened sheet used to dismiss a searched card.
         eval_js(cdp, sid, """(() => {
@@ -571,8 +580,22 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
 
 
 def run_canvas_svg_parity(shot_dir: Path | None = None):
-    print("\n=== 2. Canvas2D vs SVG Visual Parity Check (4 Chart Modes) ===")
-    # Render a multi-chart standalone vector-only test bundle for 4 worlds (land, stars, urban, elevation)
+    print("\n=== 2. Canvas2D vs SVG Visual Parity Check ===")
+    # A high pixel correlation alone can miss a small but consequential change in wording.
+    # Check each selected preset in both exports, including the words it must never show.
+    diagrams = {
+        "mrs-dalloway-mandala": ("six-pm-septimus-leap", ["The passenger is unnamed", "6:00 PM"], []),
+        "mrs-dalloway-score": ("eleven-thirty-double-chime", ["Harcourt · p. 74", "St Margaret's"], ["simultaneous"]),
+        "ulysses-matrix": ("wandering-rocks-hub", ["19 SECTIONS IN READING ORDER", "APPROXIMATE WINDOW"], []),
+        "babel-flow": ("market-separation-split", ["Missing Trunk", "No transfer seen"], ["90%", "attrition"]),
+        "gravitys-rainbow-phase": ("claim-validity-floor", ["EVIDENCE AND LIMITS", "Refused prediction"], ["swordholder"]),
+        "moby-dick-hierarchy": ("boats-layer-pairs", ["BOAT PAIRINGS", "THREE EQUAL BOAT ASSIGNMENTS"], ["insurgencies"]),
+        "name-of-the-rose-testimony": ("trace-poisoned-codex", ["PROVENANCE TRACE", "Adso’s Tablet"], []),
+        "pirate-freedom-forks": ("flip-veracruz-departure", ["HYPOTHETICAL BRANCH", "Remains in 17th-c. Veracruz"], []),
+        "piranesi-concordance": ("density-rank-parts", ["79 scraps", "15 November 2012"], ["density", "/ 1k", "tokens"]),
+        "suttree-concordance": ("exact-lexical-anchors", ["A drowned man is raised", "pp. 7–29"], ["density", "/ 1k", "tokens"]),
+        "moby-dick-concordance": ("ch36-measured-zero", ["0 hits in 2,846 tok", "measured zero for exact"], []),
+    }
     with tempfile.TemporaryDirectory(dir=REPO / ".scratch", prefix="parity-") as td:
         tdir = Path(td)
         html_path = tdir / "parity.html"
@@ -584,7 +607,7 @@ def run_canvas_svg_parity(shot_dir: Path | None = None):
             "broken-earth-timeline", "middle-earth-timeline", "malazan-timeline",
         ]
         subprocess.run(
-            ["node", "tools/build.js", *parity_ids, "--vector-only", "--all-levels", "--out", str(html_path)],
+            ["node", "tools/build.js", *parity_ids, *diagrams, "--vector-only", "--all-levels", "--out", str(html_path)],
             cwd=REPO,
             check=True,
         )
@@ -627,29 +650,69 @@ def run_canvas_svg_parity(shot_dir: Path | None = None):
                 ("middle-earth-timeline", "parchment", "chronicle"),
                 ("malazan-timeline", "relief", "blueprint"),
             ]
+            cases.extend((wid, "parchment", "diagram") for wid in diagrams)
             for wid, style_id, folder in cases:
+                preset, required, forbidden = diagrams.get(wid, (None, [], []))
                 # Render Canvas2D plate + labels via AtlasCanvas.exportTiledPNG at 1400x960
-                data_url = eval_js(cdp, sid, f"""(async () => {{
+                export = eval_js(cdp, sid, f"""(async () => {{
                     await document.fonts.ready;
                     const w = atlasData.worlds.find(x => x.id === {json.dumps(wid)});
                     const chart = w.geography?.chart || 'land';
                     const styles = atlasData.styles[chart];
                     const data = {{ ...w, styles, layout: w.layout || atlasData.layout, journeys: w.journeys || atlasData.journeys }};
-                    const res = await AtlasCanvas.exportTiledPNG(data, {json.dumps(style_id)}, {{
-                        width: 1400, height: 960, labelScale: 1,
-                        displayOpts: {{ allLevels: Boolean(w.geography?.allLevels) }},
-                    }});
-                    return await new Promise((resolve, reject) => {{
+                    const style = {json.dumps(style_id)};
+                    const preset = {json.dumps(preset)};
+                    const dynamicView = preset && w.geography.dynamic.presets.find(p => p.id === preset);
+                    let svg = null, svgWords = [];
+                    const canvasWords = [];
+                    const proto = CanvasRenderingContext2D.prototype;
+                    const fillText = proto.fillText;
+                    if (preset) {{
+                        if (!dynamicView) throw Error(w.id + " missing preset " + preset);
+                        data.assets = _MR.shared;
+                        const plate = Cartography.plate(data, style, {{ dynamicView }});
+                        if (!plate.geom.meta.dynamicActive || plate.ground === Cartography.plate(data, style).ground)
+                            throw Error(w.id + " did not render " + preset);
+                        svg = Journeys.sheet(data, plate, Cartography.world, w.name, [], 1400);
+                        const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
+                        svgWords = Array.from(doc.querySelectorAll("text"), t => t.textContent);
+                        proto.fillText = function(text, ...args) {{
+                            canvasWords.push(text);
+                            return fillText.call(this, text, ...args);
+                        }};
+                    }}
+                    let res;
+                    try {{
+                        res = await AtlasCanvas.exportTiledPNG(data, style, {{
+                            width: 1400, height: 960, labelScale: 1, dynamicView,
+                            displayOpts: {{ allLevels: Boolean(w.geography?.allLevels) }},
+                        }});
+                    }} finally {{
+                        if (preset) proto.fillText = fillText;
+                    }}
+                    const png = await new Promise((resolve, reject) => {{
                         const fr = new FileReader();
                         fr.onload = () => resolve(fr.result);
                         fr.onerror = () => reject(fr.error || new Error('FileReader failed'));
                         fr.readAsDataURL(res.blob);
                     }});
+                    return {{ png, svg, canvasWords, svgWords }};
                 }})()""", await_promise=True)
-                canvas_img = Image.open(io.BytesIO(base64.b64decode(data_url.split(",", 1)[1]))).convert("RGB")
+                canvas_img = Image.open(io.BytesIO(base64.b64decode(export["png"].split(",", 1)[1]))).convert("RGB")
 
-                # Render exported SVG at identical 1400x960 via ChromiumCDP.render_svg
-                svg_path = svg_dir / wid / folder / "world.svg"
+                # Keep the CLI exports for the original cases. The selected states
+                # use the reader's SVG export path with the same preset as Canvas.
+                if preset:
+                    for key in ("canvasWords", "svgWords"):
+                        text = " ".join(export[key])
+                        for term in required:
+                            assert term in text, f"{wid}/{preset}: missing {term!r} in {key}"
+                        for term in forbidden:
+                            assert term.casefold() not in text.casefold(), f"{wid}/{preset}: unexpected {term!r} in {key}"
+                    svg_path = svg_dir / f"{wid}-{preset}.svg"
+                    svg_path.write_text(export["svg"], encoding="utf-8")
+                else:
+                    svg_path = svg_dir / wid / folder / "world.svg"
                 svg_img = cdp.render_svg(svg_path, 1400, 960, tile_max=1400)
 
                 a = np.asarray(canvas_img, dtype=np.float32)

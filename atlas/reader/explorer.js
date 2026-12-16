@@ -311,6 +311,7 @@
     MR.renderNavBackPill?.();
     MR.updateViewMetrics();
 
+    MR.renderOpening?.(MR.data);
     $("realm").textContent = MR.data.name;
     $("stage").classList.toggle("stellar", MR.data.geography.chart === "stars");
     $("stage").classList.toggle("elevation", MR.data.geography.chart === "elevation");
@@ -509,8 +510,16 @@
     selectSeries(nextSeries, preserveBookTitles);
   }
 
+  function selectCompanion(target) {
+    // Use reviewed identity before falling back to matching local captions.
+    const books = MR.selectedBooks.map(book => {
+      const match = book._selectionId && target.books.find(b => b._selectionId === book._selectionId);
+      return match || target.books.find(b => b.title === book.title);
+    }).filter(Boolean);
+    selectMap(target, books[0]?.series || MR.activeSeries, books.map(b => b.title));
+  }
+
   async function openShelf(target, series = null, opts = {}) {
-    const prevTitle = MR.data?.title;
     const myToken = ++MR.navToken;
     const list = MR.shelves.get(target.title) || [target];
     const toLoad = list.includes(target) ? list : [target, ...list];
@@ -525,6 +534,14 @@
     }
     if (myToken !== MR.navToken) return false;
 
+    return displayShelf(target, series, opts);
+  }
+
+  // Commit a fully loaded shelf synchronously so a late response can never
+  // steal selection or suppress history while a new request is loading.
+  function displayShelf(target, series = null, opts = {}) {
+    const list = MR.shelves.get(target.title) || [target];
+    const prevTitle = MR.data?.title;
     if (!opts.preserveReturnStack && prevTitle && prevTitle !== target.title) {
       MR.clearNavReturnStack?.();
     }
@@ -551,8 +568,7 @@
         btn.innerHTML = `<span class="chart-dot ${esc(ck)}" aria-hidden="true"></span><span>${esc(MR.shortMapLabel(w))}</span>`;
         btn.onclick = () => {
           if (MR.data?.id === w.id) return;
-          const curBookTitles = MR.selectedBooks.map((b) => b.title);
-          selectMap(w, MR.activeSeries, curBookTitles);
+          selectCompanion(w);
         };
         mapTabs.append(btn);
       }
@@ -1115,6 +1131,8 @@
   MR.selectSeries = selectSeries;
   MR.selectMap = selectMap;
   MR.openShelf = openShelf;
+  MR.selectCompanion = selectCompanion;
+  MR.displayShelf = displayShelf;
   MR.renderDisplayMenu = renderDisplayMenu;
   MR.updateDisplayBadge = updateDisplayBadge;
   MR.applyDisplayChange = applyDisplayChange;

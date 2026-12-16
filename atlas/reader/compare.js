@@ -26,51 +26,6 @@
     bible: "Bible",
   };
 
-  const DYNAMIC_PARAM_KEYS = new Set([
-    "preset",
-    "proj",
-    "projection",
-    "books",
-    "domain",
-    "actor",
-    "phase",
-    "phaseId",
-    "loop",
-    "loopId",
-    "links",
-    "linkFilter",
-    "alt",
-    "variantDate",
-    "trace",
-    "traceEventId",
-    "tracks",
-    "trackIds",
-    "fit",
-    "fitAxes",
-    "mode",
-    "panel",
-    "panelId",
-    "focus",
-    "focusId",
-    "dir",
-    "direction",
-    "depth",
-    "lens",
-    "edgeLens",
-    "era",
-    "eraIndex",
-    "eramode",
-    "eraMode",
-    "forms",
-    "showForms",
-    "dissolve",
-    "dissolveErased",
-    "step",
-    "hops",
-    "filters",
-    "filterIds",
-  ]);
-
   const cmpState = {
     data: null,
     promise: null,
@@ -389,7 +344,7 @@
     return MR.navigateBack();
   }
 
-  async function openCompareEntry(entryIdx) {
+  async function openCompareEntry(entryIdx, trigger) {
     const atlas = (cmpState.data?.atlases || []).find((a) => a.id === cmpState.activeId);
     const entry = atlas?.entries?.[entryIdx];
     if (!atlas || !entry) return false;
@@ -424,58 +379,17 @@
       return false;
     }
 
-    if (dialog?.open) dialog.close();
-
-    const route = MR.parseHashRoute(entry.deepLinkHash || `#${entry.worldId}`);
-    const alreadyOpen = !MR.dom.main.hidden && MR.data?.id === target.id;
-    const inShelf = !MR.dom.main.hidden && MR.shelfItems?.some((w) => w.id === target.id);
-
-    if (alreadyOpen) {
-      pushCompareReturn(atlas, entryIdx);
-    } else if (inShelf) {
-      const myToken = ++MR.navToken;
-      try {
-        await MR.ensureWorldLoaded(target);
-      } catch (err) {
-        if (myToken === MR.navToken) {
-          console.error(err);
-          MR.showToast?.("Could not load " + (target.name || target.id) + ".", 4000);
-        }
-        return false;
-      }
-      if (myToken !== MR.navToken) return false;
-      MR.selectMap(target, null, null);
-      pushCompareReturn(atlas, entryIdx);
-    } else {
-      const opened = await MR.openShelf(target, null, { preserveReturnStack: true });
-      if (!opened || MR.data?.id !== target.id) return false;
-      pushCompareReturn(atlas, entryIdx);
-    }
-
-    const params = route.params || {};
-    const dynParams = {};
-    for (const [k, v] of Object.entries(params)) {
-      if (DYNAMIC_PARAM_KEYS.has(k)) dynParams[k] = v;
-    }
-
-    if (Object.keys(dynParams).length && MR.isDynamicChart(MR.data)) {
-      MR.applyDynamicParams?.(dynParams, { refit: true });
-    }
-
-    if (params.event && MR.data.geography?.chart === "timeline") {
-      const geom = MR.getCurrentGeom?.();
-      const ev = geom?.eventById?.get(params.event) || (MR.data.geography.events || []).find((e) => e.id === params.event);
-      if (ev) MR.focusTimelinePlayheadOn?.(ev);
-      MR.focusDiagramEntry?.({ diagEvent: params.event });
-      MR.updateUrlHash?.(target.id, { replace: true, params: { ...dynParams, event: params.event } });
-    } else if (params.node && MR.data.geography?.chart === "genealogy") {
-      MR.focusDiagramEntry?.({ diagNode: params.node });
-    } else if (params.item && MR.data.geography?.chart === "diagram") {
-      MR.focusDiagramEntry?.({ diagItem: params.item });
-    }
-
-    MR.renderNavBackPill?.();
-    return true;
+    if ($("compareError")) $("compareError").textContent = "";
+    const opened = await MR.openReading(entry.deepLinkHash || "#" + target.id, {
+      stillWanted: () => dialog.open && cmpState.activeId === atlas.id && (!trigger || trigger.isConnected),
+      beforeCommit() {
+        const snap = pushCompareReturn(atlas, entryIdx);
+        history.replaceState({ ...history.state, compareReturn: snap }, "");
+        if (dialog?.open) dialog.close();
+      },
+    });
+    if (opened) MR.renderNavBackPill?.();
+    return opened;
   }
 
   async function openCompare(atlasId = "", opts = {}) {
@@ -494,6 +408,7 @@
     const cleanId = String(atlasId || "").trim();
     if (cleanId) cmpState.activeId = cleanId;
 
+    if ($("compareError")) $("compareError").textContent = "";
     if (!dialog.open) dialog.showModal();
     if (!cmpState.data) {
       const body = $("compareBody");
@@ -577,7 +492,7 @@
       }
       const openBtn = e.target.closest("[data-cmp-open]");
       if (openBtn && !openBtn.disabled) {
-        openCompareEntry(Number(openBtn.dataset.cmpOpen));
+        openCompareEntry(Number(openBtn.dataset.cmpOpen), openBtn);
         return;
       }
       const primaryBtn = e.target.closest("[data-cmp-primary]");

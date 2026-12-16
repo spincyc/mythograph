@@ -1,0 +1,91 @@
+#taxonomyDialog {
+  width: min(790px, 94vw);
+  padding: 0;
+}
+#taxonomyDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.browse-heading, .browse-switch, .browse-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.browse-heading {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line);
+}
+#browseBody {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px 22px;
+}
+.browse-switch {
+  justify-content: start;
+  flex-wrap: wrap;
+  overflow-wrap: normal;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.browse-switch button {
+  font-weight: 700;
+  border-radius: 7px;
+  padding: 8px 12px;
+}
+.browse-switch button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+#browseFilters {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+#browseFilters input {
+  grid-column: 1 / -2;
+  min-width: 0;
+  background: #fffdf7;
+  padding: 9px;
+  border: 1px solid #c6c1ae;
+  border-radius: 7px;
+}
+#browseBody label { min-width: 0; margin: 0; }
+#browseBody select {
+  display: block;
+  margin-top: 4px;
+  font-weight: 500;
+  color: var(--pine);
+}
+#browseCount { margin: 14px 0 6px; font-weight: 700; }
+.browse-row, #browseResults article { border-top: 1px solid var(--line); }
+#browseResults [data-collection] {
+  display: grid;
+  flex: 1;
+  justify-items: start;
+  justify-content: start;
+  gap: 4px;
+  padding: 12px 0;
+  color: var(--green);
+  font: 700 19px/1.2 var(--display);
+  text-align: left;
+}
+#browseResults [data-collection]:hover { text-decoration: underline; }
+#browseResults [data-collection] span { font: 400 13px/1.4 var(--sans); color: var(--muted); }
+#browseResults article { padding: 0 0 20px; }
+#browseResults article p { color: var(--pine); font-size: 15px; }
+.browse-witnesses {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 24px;
+}
+.browse-witnesses a { color: var(--green); text-underline-offset: 2px; }
+@media (max-width: 660px) {
+  #browseBody, .browse-heading { padding: 12px; }
+  #browseFilters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #browseFilters label:first-of-type { grid-column: 1 / -1; }
+  .browse-row { flex-direction: column; align-items: start; gap: 0; }
+  .browse-row .quiet-btn { margin-bottom: 10px; }
+  .browse-witnesses { grid-template-columns: 1fr; }
+}
