@@ -782,6 +782,7 @@
       applyCatalogView();
     };
     $("catalogFilter").oninput = () => {
+      if (MR.filterWorks?.()) return;
       MR.catalogQuery = $("catalogFilter").value;
       applyCatalogView();
     };

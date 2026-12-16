@@ -3,7 +3,7 @@
 
 Exercises:
 1. Lazy-loaded --site build via CDP Fetch interception (zero port binding required):
-   - Lean manifest, pure-SVG <img class="cover-img"> thumbnails, external fonts, v3 search.json
+   - Works landing page, lazy reading records, atlas tab and pure-SVG <img class="cover-img"> thumbnails
    - Region filtering in #catalogFilter, debounced global search, lazy world hydration
    - Muted-route state fixes, Space button guard, Books of Babel live "All 64 Ringdoms" toggle
    - Memory reclamation (library <-> reader canvas zeroing) and per-process RSS profiling
@@ -210,12 +210,25 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
 
         t0 = time.perf_counter()
         cdp.call("Page.navigate", {"url": f"{ORIGIN}/index.html"}, session_id=sid)
-        # Wait until library folios appear
-        for _ in range(120):
-            cdp.pump(0.05)
-            ready = eval_js(cdp, sid, "document.querySelectorAll('.folio').length")
-            if ready and ready >= 24:
-                break
+
+        def wait_for(expr):
+            for _ in range(120):
+                cdp.pump(0.05)
+                if eval_js(cdp, sid, expr):
+                    return
+            raise AssertionError(f"Timed out waiting for {expr}")
+
+        def show_atlases():
+            wait_for("document.getElementById('showAtlases')?.getClientRects().length")
+            eval_js(cdp, sid, "document.getElementById('showAtlases').click()")
+            wait_for("""document.querySelector('#showAtlases[aria-pressed=true]') &&
+                document.getElementById('workDirectory').hidden &&
+                document.querySelector('.folio:not([hidden])')?.getClientRects().length""")
+
+        wait_for("""window.atlasData?._worksUrl &&
+            document.querySelector('#showWorks[aria-pressed=true]')?.getClientRects().length &&
+            document.getElementById('workList')?.childElementCount &&
+            document.getElementById('workDirectory')?.getClientRects().length""")
         load_s = time.perf_counter() - t0
         cdp.pump(0.5)
 
@@ -226,6 +239,20 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         })()""")
 
         manifest = json.loads((site_dir / "data" / "manifest.json").read_text(encoding="utf-8"))
+        assert manifest["_worksUrl"] == "data/works.json" and "corpus" not in manifest
+        assert "data/works.json" in cdp.served_paths
+        index = json.loads((site_dir / manifest["_worksUrl"]).read_text(encoding="utf-8"))
+        assert len(index["entries"]) == manifest["workCount"] > 0
+        assert set(index["subjects"]) == {w["subject"] for w in index["entries"]}
+        # Only the index is needed to browse. Each subject file must resolve
+        # every entry advertised for it, including the corresponding evidence.
+        assert not any(p.startswith("data/works/") for p in cdp.served_paths)
+        for subject in index["subjects"]:
+            section = json.loads((site_dir / "data" / "works" / f"{subject}.json").read_text(encoding="utf-8"))
+            works = [w for w in index["entries"] if w["subject"] == subject]
+            assert set(section["records"]) == {w["id"] for w in works}, subject
+            assert set(section["groups"]) == {w["group"] for w in works}, subject
+        show_atlases()
         # The manifest advertises the catalogue without embedding or prefetching it.
         assert "data/taxonomy.json" not in cdp.served_paths
         assert "taxonomy" not in manifest and manifest["_taxonomyUrl"] == "data/taxonomy.json"
@@ -383,6 +410,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         snap_metrics(cdp, sid, "site-after-back-reclaim")
 
         # Open Books of Babel -> toggle All 64 Ringdoms live -> screenshot!
+        show_atlases()
         eval_js(cdp, sid, """(() => {
             const f = [...document.querySelectorAll('.folio')].find(el => el.textContent.includes('Books of Babel'));
             if (f) f.click();
@@ -405,7 +433,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
 
         # Back to library -> open The Divine Comedy -> verify generalized elevation legend & All 33 Realms toggle
         eval_js(cdp, sid, "document.getElementById('back').click()")
-        cdp.pump(0.35)
+        show_atlases()
         eval_js(cdp, sid, """(() => {
             const f = [...document.querySelectorAll('.folio')].find(el => el.textContent.includes('Divine Comedy'));
             if (f) f.click();
@@ -428,7 +456,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
 
         # Verify Genealogy v2 overlay toggle & Timeline v2 multi-volume book dimming live in the reader
         eval_js(cdp, sid, "document.getElementById('back').click()")
-        cdp.pump(0.35)
+        show_atlases()
         eval_js(cdp, sid, """(() => {
             const f = [...document.querySelectorAll('.folio')].find(el => el.textContent.includes('Solar Cycle'));
             if (f) f.click();
@@ -539,8 +567,9 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         wait_for_speech("Projection " + projection)
 
         # First observation of the newly opened sheet used to dismiss a searched card.
+        eval_js(cdp, sid, "document.getElementById('back').click()")
+        show_atlases()
         eval_js(cdp, sid, """(() => {
-            document.getElementById('back').click();
             document.getElementById('searchAll').click();
             const q = document.getElementById('query');
             q.value = 'Cotillion';

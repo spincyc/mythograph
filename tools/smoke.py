@@ -8,6 +8,13 @@ import xml.etree.ElementTree as ET
 from playwright.sync_api import sync_playwright, expect
 
 
+def offline_page(browser, errors):
+    page = browser.new_page(offline=True, viewport={"width": 1280, "height": 800})
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("request", lambda r: errors.append(r.url) if r.url.startswith("http") else None)
+    return page
+
+
 def download(page, mode, framing):
     page.click("#export")
     page.select_option("#framing", framing)
@@ -33,13 +40,46 @@ def download(page, mode, framing):
     page.click("#save .close")
 
 
+def show_atlases(page):
+    # Custom collections and selected sheets open directly on the atlas shelf.
+    if page.locator("#works-data").count():
+        page.click("#showAtlases")
+    expect(page.locator("#shelves")).to_be_visible()
+
+
+def check_works(page):
+    work_list = page.locator("#workList")
+    expect(work_list).to_be_visible()
+    query = page.locator("#catalogFilter")
+    query.fill("Othello")
+    expect(work_list.locator('a[href="#work/othello"]')).to_be_visible()
+    query.fill("Hamlet")
+    expect(work_list.locator('a[href="#work/othello"]')).not_to_be_visible()
+    work_list.locator('a[href="#work/hamlet"]').click()
+    expect(page.locator("#workReader")).to_be_visible()
+    expect(page.locator("#workTitle")).to_have_text("Hamlet")
+    mark = page.locator('#workFigure [data-mark="1"]')
+    expect(mark).to_be_visible()
+    mark.press("Enter")
+    expect(mark).to_have_attribute("aria-pressed", "true")
+    page.click("#workClose")
+    expect(page.locator("#workReader")).not_to_be_visible()
+    expect(work_list).to_be_visible()
+    query.clear()
+    show_atlases(page)
+    expect(work_list).not_to_be_visible()
+    page.click("#showWorks")
+    expect(work_list).to_be_visible()
+
+
 def tour(page, cards, html):
     page.goto(html)
+    show_atlases(page)
     expected_cards = page.evaluate("new Set(atlasData.worlds.map(w=>w.title)).size")
     expect(page.locator(".folio")).to_have_count(expected_cards)
     for button in page.locator("#categories button").all()[1:]:
         button.click()
-        category = button.text_content()
+        category = button.get_attribute("data-cat")
         expected = page.evaluate(
             "c=>new Set(atlasData.worlds.filter(w=>w.category===c).map(w=>w.title)).size",
             category,
@@ -49,6 +89,7 @@ def tour(page, cards, html):
     count = 0
     for i in cards:
         page.locator(".folio").nth(i).click()
+        expect(page.locator("main")).to_be_visible()
         map_btns = page.locator("#mapTabs button")
         map_count = map_btns.count() or 1
         for m_idx in range(map_count):
@@ -86,6 +127,18 @@ def tour(page, cards, html):
                     page.click("#clear")
                 count += page.evaluate("""() => {
                     const one = s => document.querySelector(s);
+                    const g = _MR.data.geography;
+                    if (g.chart === "genealogy") {
+                      // The genealogy shelf exposes each tour's people in its index.
+                      for (const book of _MR.cycles) {
+                        const name = book.routes[0].stops[0];
+                        const person = g.nodes.find(n => n.name === name);
+                        one("#indexItems [data-diag-node=" + CSS.escape(person.id) + "]").click();
+                        if (one("#visitName").textContent !== name) throw Error("Wrong index entry: " + name);
+                        one("#hideVisit").click();
+                      }
+                      return _MR.cycles.length;
+                    }
                     if (one("#travel").hidden) return 0;
                     const volumes = document.querySelectorAll("#books [data-book-pick]").length;
                     for (let j = 0; j < volumes; j++) {
@@ -97,7 +150,10 @@ def tour(page, cards, html):
                         one("[data-kind=people]").click();
                       }
                       const addBtn = one(".roster-add:not(.added)");
-                      if (addBtn) {
+                      if (addBtn && g.chart === "timeline" && _MR.dynamicView) {
+                        addBtn.click();
+                        if (_MR.dynamicView.actor !== addBtn.dataset.toggle) throw Error("Missing timeline actor");
+                      } else if (addBtn) {
                         addBtn.click();
                         if (!one(".entry + .entry")) throw Error("Missing multi-route overlay");
                         one(".entry + .entry .stops button").click();
@@ -114,6 +170,7 @@ def tour(page, cards, html):
                 expect(page.locator("#percent")).to_have_text("100%")
                 page.click("#in")
                 expect(page.locator("#percent")).to_have_text("150%")
+                page.locator("#viewport").hover()
                 page.mouse.wheel(0, -250)
                 expect(page.locator("#percent")).not_to_have_text("150%")
                 page.locator("#viewport").press("Home")
@@ -142,6 +199,7 @@ def mobile(page):
     expect(page.locator("#realm")).to_have_text("Middle-earth")
     expect(page.locator("#finder")).not_to_be_visible()
     page.click("#back")
+    show_atlases(page)
     page.locator(".folio").filter(has_text="Malazan").first.click()
     page.locator('#mapTabs button[data-map-id="necromancers"]').click()
     page.locator("#books [data-book-pick]").first.click()
@@ -157,14 +215,17 @@ if __name__ == "__main__":
     args = parser.parse_args()
     html = args.atlas.resolve().as_uri()
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=shutil.which("chromium"))
+        browser = p.chromium.launch(executable_path=shutil.which("chromium") or shutil.which("google-chrome"))
         errors = []
         total = 0
-        reader = browser.new_page(offline=True)
+        reader = offline_page(browser, errors)
         reader.goto(html)
         expected = reader.evaluate("atlasData.worlds.flatMap(w=>w.books).length")
         cards = reader.evaluate("[...new Set(atlasData.worlds.map(w=>w.title))]")
+        if reader.locator("#works-data").count() and len(cards) > 1:
+            check_works(reader)
         reader.close()
+        assert not errors, errors
         partitions = args.partitions or [
             ",".join(str(i) for i in range(start, min(start + 2, len(cards))))
             for start in range(0, len(cards), 2)
@@ -172,9 +233,7 @@ if __name__ == "__main__":
         if not args.partitions and {"The Solar Cycle", "The Lord of the Rings", "Malazan"} <= set(cards):
             partitions.append("mobile")
         for partition in partitions:
-            reader = browser.new_page(offline=True, viewport={"width": 1280, "height": 800})
-            reader.on("pageerror", lambda e: errors.append(str(e)))
-            reader.on("request", lambda r: errors.append(r.url) if r.url.startswith("http") else None)
+            reader = offline_page(browser, errors)
             if partition == "mobile":
                 reader.goto(html)
                 mobile(reader)

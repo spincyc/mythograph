@@ -1,0 +1,218 @@
+"""Exercise the works catalogue and its reading links in both full builds."""
+import argparse
+from pathlib import Path
+import re
+from shutil import which
+from urllib.parse import unquote, urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+
+def check(browser, source, width):
+    site = source.is_dir()
+    print("Checking works", "site" if site else "standalone", width, flush=True)
+    errors, fetched = [], set()
+
+    def serve(route):
+        # Only the site may request resources. No web server or external network.
+        url = urlsplit(route.request.url)
+        if site and url.netloc == "mythograph.test":
+            file = (source / unquote(url.path).lstrip("/")).resolve()
+            if file.is_relative_to(source) and file.is_file():
+                fetched.add(url.path)
+                return route.fulfill(path=file)
+        errors.append(route.request.url)
+        route.abort()
+
+    with browser.new_context(viewport={"width": width, "height": 844},
+                             reduced_motion="reduce", service_workers="block") as context:
+        context.route("http*://**/*", serve)
+        page = context.new_page()
+        page.on("pageerror", lambda exc: errors.append(str(exc)))
+        page.set_default_timeout(12000)
+        base = "http://mythograph.test/index.html" if site else source.as_uri()
+        get = page.locator
+        query = get("#catalogFilter")
+        reader = get("#workReader")
+
+        def fits():
+            # The featured cards deliberately scroll sideways on a phone.
+            panes = get("html, #library, #workControls, #workList, "
+                        "#workReader, #workArticle, #workFigure, #workEvidence")
+            clipped = panes.evaluate_all(
+                """els => els.filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1)
+                    .map(e => [e.id || e.tagName, e.clientWidth, e.scrollWidth])"""
+            )
+            assert not clipped, (page.url, clipped)
+
+        def opened(title):
+            expect(reader).to_be_visible()
+            expect(get("#workTitle")).to_have_text(title)
+
+        def mark(index):
+            return get(f'#workFigure svg [data-mark="{index}"]')
+
+        page.goto(base)
+        expect(get("#showWorks")).to_have_attribute("aria-pressed", "true")
+        expect(get("#workFeatured a")).to_have_count(3)
+        fits()
+        get(".work-pages [data-move='1']").first.click()
+        expect(get("#workList a").first).to_be_focused()
+        expect(page).to_have_url(re.compile(r"#works\?page=2$"))
+        get("#showAtlases").click()
+        expect(get("#showAtlases")).to_have_attribute("aria-pressed", "true")
+        expect(get("#catalogShell")).to_be_visible()
+        expect(get("#workList")).to_be_hidden()
+        get("#showWorks").click()
+
+        query.fill("Behemoth")
+        expect(get('#workList a[href="#work/behemoth"]')).to_be_visible()
+        get("#workReset").click()
+
+        # A subject, form and theme narrow the title search together.
+        titles = get("#workList a strong")
+        get("#workSubject").select_option("stage")
+        get("#workSort").select_option("author")
+        expect(get("#workList a").first).to_contain_text("Edgar Allan Poe")
+        get("#workForm").select_option("stage")
+        expect(get('#workList a[href="#work/medea"]')).to_be_visible()
+        get("#workTheme").select_option("Encounters and relationships")
+        expect(titles).to_have_text(["The Bacchae", "Hamlet", "Macbeth"])
+        query.fill("Hamlet")
+        hamlet = get('#workList a[href="#work/hamlet"]')
+        expect(hamlet).to_be_visible()
+        expect(titles).to_have_text(["Hamlet"])
+        filtered = page.url
+        fits()
+        assert "/data/works/stage.json" not in fetched
+        hamlet.click()
+        opened("Hamlet")
+        if site:
+            assert "/data/works/stage.json" in fetched
+            assert "/data/works/hamlet.html" not in fetched
+
+        # Step, press and click share a selection, and one Back exits the work.
+        page.keyboard.press("Control+k")
+        expect(get("#finder")).to_be_hidden()
+        expect(mark(0)).to_have_attribute("aria-pressed", "true")
+        get("#workNext").click()
+        expect(mark(1)).to_have_attribute("aria-pressed", "true")
+        mark(2).press("Enter")
+        expect(mark(2)).to_have_attribute("aria-pressed", "true")
+        expect(mark(2)).to_be_focused()
+        expect(get("#workDetail")).to_contain_text("3.2.268")
+        expect(page).to_have_url(re.compile(r"#work/hamlet\?mark=[a-z0-9-]+$"))
+        shared = page.url
+        mark(3).click()
+        expect(mark(3)).to_have_attribute("aria-pressed", "true")
+        expect(get("#workDetail")).to_contain_text("Claudius")
+        expect(page).not_to_have_url(shared)
+        fits()
+        page.go_back()
+        expect(reader).to_be_hidden()
+        expect(page).to_have_url(filtered)
+        expect(query).to_have_value("Hamlet")
+        expect(hamlet).to_be_focused()
+        expect(get("#workSubject")).to_have_value("stage")
+        get("#workReset").click()
+        expect(query).to_have_value("")
+        for select in ("#workSubject", "#workForm", "#workTheme"):
+            expect(get(select)).to_have_value("")
+
+        # Open the copied address from scratch and inspect its sources and plate.
+        page.goto("about:blank")
+        page.goto(shared)
+        opened("Hamlet")
+        expect(mark(2)).to_have_attribute("aria-pressed", "true")
+        get("#workEvidence summary").first.click()
+        expect(get("#workEvidence a").first).to_be_visible()
+        fits()
+        get("#workStudy").click()
+        expect(page.frame_locator("#workPlate").locator("tbody button").first).to_be_visible()
+        get("#workPlateClose").click()
+        expect(get("#workPlate")).to_be_hidden()
+        opened("Hamlet")
+        get("#workClose").click()
+        expect(reader).to_be_hidden()
+
+        get("#searchAll").click()
+        get("#query").fill("Hamlet")
+        hit = get("#matches [data-hit]").filter(has=get(".hit-kind").filter(has_text="Work"))
+        hit = hit.filter(has=page.get_by_text("Hamlet", exact=True))
+        hit.click()
+        opened("Hamlet")
+        get("#workClose").click()
+        expect(reader).to_be_hidden()
+
+        expect(get("#query")).to_have_value("Hamlet")
+        expect(hit).to_be_focused()
+        get("#finder .close").click()
+
+        # Reach the two existing readers through their new work records.
+        page.goto(base + "#work/piranesi")
+        opened("Piranesi")
+        get("#workOpen").click()
+        expect(get("#visitEvidence")).to_contain_text("Departure")
+        assert unquote(urlsplit(page.url).fragment) == "piranesi?visit=pages/departure"
+        page.goto(base + "#work/bible-gen")
+        opened("Genesis")
+        get("#workOpen").click()
+        bible = page if site else page.frame_locator("#bibleDialog iframe")
+        expect(bible.locator("#reference")).to_contain_text("Genesis 1:1")
+        assert not errors, errors
+
+
+def audit(browser, standalone):
+    # Keep the complete sweep separate from the short navigation checks.
+    with browser.new_context(viewport={"width": 390, "height": 844}, offline=True) as context:
+        page = context.new_page()
+        errors = []
+        page.on("pageerror", lambda exc: errors.append(str(exc)))
+        page.goto(standalone.resolve().as_uri())
+        page.wait_for_selector("#workList a")
+        totals = page.evaluate("""async () => {
+            const get = selector => document.querySelector(selector);
+            const {index, sections} = JSON.parse(get("#works-data").textContent);
+            let count = 0;
+            for (const {subject, id, title} of index.entries) {
+                const work = sections[subject].records[id];
+                await _MR.openWork(id, {fromHash: true});
+                const reader = get("#workReader");
+                if (!reader.open || get("#workTitle").textContent !== title ||
+                    !get("#workEvidence") || !get(".work-field a[href]") ||
+                    (!work.marks && !get("#workOpen")) || (work.plate && !get("#workStudy")))
+                    throw Error("Incomplete reader for " + id);
+                get("#workEvidence").open = true;
+                for (const [i, mark] of (work.marks || []).entries()) {
+                    get('#workFigure [data-mark="' + i + '"]').dispatchEvent(new MouseEvent("click", {bubbles: true}));
+                    if (!get("#workDetail").textContent.includes(mark[2]) ||
+                        location.hash !== "#work/" + id + "?mark=" + work.keys[i])
+                        throw Error("Missing mark " + id + " / " + i);
+                    count++;
+                }
+                if (reader.scrollWidth > reader.clientWidth + 1) throw Error("Clipped work " + id);
+            }
+            return [index.entries.length, count];
+        }""")
+        assert totals == [694, 1729], totals
+        assert not errors, errors
+        print("Checked %d work readers and %d selections." % tuple(totals))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site", type=Path, required=True, help="Full site directory")
+    parser.add_argument("--standalone", type=Path, required=True, help="Single-file atlas")
+    parser.add_argument("--audit", action="store_true", help="Open every work and selection at phone width")
+    args = parser.parse_args()
+    if not (args.site / "index.html").is_file() or not args.standalone.is_file():
+        parser.error("Expected a site containing index.html and a standalone HTML file")
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=which("chromium") or which("google-chrome"))
+        for source in (args.site, args.standalone):
+            for width in (1360, 390):
+                check(browser, source.resolve(), width)
+        if args.audit:
+            audit(browser, args.standalone)
+        browser.close()
+    print("Works catalogue checks passed.")

@@ -64,6 +64,7 @@
     window.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        if ($("workReader")?.open) return;
         return MR.find();
       }
       if (e.key === "Escape" && !document.querySelector("dialog[open]") && MR.hasOpenPopover()) {
@@ -421,7 +422,9 @@
     const id = route.worldId;
     ++MR.navToken;
     if ($("finder")?.open) $("finder").close();
-    if (id === "compare" || id.startsWith("compare/")) {
+    const workRoute = MR.workRoute?.(route);
+    if (workRoute) await workRoute;
+    else if (id === "compare" || id.startsWith("compare/")) {
       const atlasId = id.startsWith("compare/") ? id.slice(8) : route.params.lens || "";
       await MR.openCompare?.(atlasId);
     } else {
@@ -510,6 +513,7 @@
     bindLifecycleObservers();
     setupPwa();
     MR.buildLibrary();
+    if (MR.bindWorks) await MR.bindWorks();
 
     window.addEventListener("hashchange", hashchange);
     window.addEventListener("popstate", popstate);

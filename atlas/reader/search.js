@@ -373,6 +373,11 @@
       MR.searchMatches.unshift(...exact);
       MR.searchMatches.push(...questions);
     }
+    if (!scopeTitle && q.length > 1 && MR.workMatches) {
+      const { exact, related } = MR.workMatches(q);
+      MR.searchMatches.splice(6, 0, ...related);
+      MR.searchMatches.splice(MR.searchMatches[0]?.type === "Person" ? 1 : 0, 0, ...exact);
+    }
     $("matches").classList.remove("is-searching");
     listMatches(0);
   }
@@ -533,6 +538,13 @@
       const hit = hitIdx !== undefined ? MR.searchMatches[+hitIdx] : null;
       if (!hit) return;
       const snapshot = finderSnapshot(hit, +hitIdx);
+      if (hit.type === "Work") {
+        const token = MR.searchToken;
+        return MR.openWork(hit.item.id, {
+          stillWanted: () => token === MR.searchToken && $("finder").open && button.isConnected,
+          beforeCommit: () => rememberFinder(snapshot),
+        });
+      }
       if (hit.type === "Study" || hit.type === "Bible") {
         const study = hit.type === "Study";
         if ($(study ? "studies-data" : "bible-data")) button.focus?.();

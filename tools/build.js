@@ -63,6 +63,8 @@ const READER_MODULES = [
   "a11y.js",
   "compositor.js",
   "catalogue.js",
+  "work-figure.js",
+  "works.js",
   "explorer.js",
   "journeys-ui.js",
   "visits.js",
@@ -1592,6 +1594,7 @@ function readerCitations(data, comparisons) {
   const hash = createHash("sha256");
   for (const { relief, ...sheet } of data.worlds) hash.update(JSON.stringify(sheet));
   hash.update(JSON.stringify(comparisons));
+  if (data.corpus) hash.update(JSON.stringify(data.corpus));
   if (data.tours) hash.update(JSON.stringify(require("../data/tours.json")));
   if (data.taxonomy) hash.update(JSON.stringify(require("../data/taxonomy.json")));
   const urls = new Set();
@@ -1935,7 +1938,7 @@ function decodeReliefDataUri(uri) {
 
 function readerCSS() {
   return [read("reader.css").replace("/* HEADER */", read("header.css").trimEnd()),
-    read("tours.css"), read("taxonomy.css")].join("\n");
+    read("tours.css"), read("taxonomy.css"), read("works.css")].join("\n");
 }
 
 function renderHTML(data, options = {}) {
@@ -1948,6 +1951,7 @@ function renderHTML(data, options = {}) {
     '<script type="application/json" id="' + id + '-data">' +
     JSON.stringify(html).replaceAll("<", "\\u003c") + "</script>";
   const embedded =
+    (data.corpus ? embed("works", data.corpus) : "") +
     (data.bible ? embed("bible", renderBible(undefined, data.shared.font)) : "") +
     (data.studies ? embed("studies", renderStudies(data.shared.font)) : "") +
     (data.taxonomy ? embed("taxonomy", require("../data/taxonomy.json")) : "") +
@@ -1955,7 +1959,7 @@ function renderHTML(data, options = {}) {
     (cmpData ? embed("comparisons", cmpData) : "");
   const json = JSON.stringify(compact).replaceAll("<", "\\u003c");
   const parts = {
-    SYMBOLS: read("symbols.svg").trimEnd(),
+    SYMBOLS: read("symbols.svg").trimEnd() + (data.corpus ? read("work-vignettes.svg") : ""),
     TITLE: esc(data.title),
     SUBTITLE: esc(data.subtitle),
     ICON: encodeURIComponent(read("icon.svg").trim()),
@@ -2083,8 +2087,22 @@ function buildSite(data, dir, options = {}) {
   if (cmpData) {
     fs.writeFileSync(path.join(dir, "data", "comparisons.json"), JSON.stringify(cmpData));
   }
-  // Full site only. Keep the catalogue available on demand at a stable URL
-  // without embedding it in the reader, manifest or service worker precache.
+  // Load only the work index for the library. Each subject carries its own
+  // records and source tables. Larger companion readings are optional.
+  const workAssets = [];
+  if (data.corpus) {
+    fs.mkdirSync(path.join(dir, "data/works"), { recursive: true });
+    const put = (file, content) => {
+      fs.writeFileSync(path.join(dir, file), content);
+      workAssets.push(file);
+    };
+    fs.writeFileSync(path.join(dir, "data/works.json"), JSON.stringify(data.corpus.index));
+    fs.writeFileSync(path.join(dir, "work-vignettes.svg"), read("work-vignettes.svg"));
+    for (const [id, body] of Object.entries(data.corpus.sections))
+      put("data/works/" + id + ".json", JSON.stringify(body));
+    for (const [id, html] of Object.entries(data.corpus.studies))
+      put("data/works/" + id + ".html", html);
+  }
   if (data.taxonomy) {
     fs.copyFileSync(path.join(__dirname, "../data/taxonomy.json"), path.join(dir, "data", "taxonomy.json"));
   }
@@ -2106,6 +2124,7 @@ function buildSite(data, dir, options = {}) {
       shelfCounts: counts,
       stats: { books: totalUniqueBooks, sheets: data.worlds.length, entries: totalEntries },
       _searchUrl: "data/search.json",
+      ...(data.corpus ? { _worksUrl: "data/works.json", workCount: data.corpus.index.entries.length } : {}),
       ...(data.tours ? { _toursUrl: "data/tours.json" } : {}),
       ...(data.taxonomy ? { _taxonomyUrl: "data/taxonomy.json" } : {}),
       ...(cmpData ? { _comparisonsUrl: "data/comparisons.json" } : {}),
@@ -2197,7 +2216,8 @@ function buildSite(data, dir, options = {}) {
     "manifest.webmanifest",
   ];
   if (cmpData) shell.push("data/comparisons.json");
-  const files = [...shell, "data/search.json"];
+  if (data.corpus) shell.push("data/works.json", "work-vignettes.svg");
+  const files = [...shell, "data/search.json", ...workAssets];
   if (data.taxonomy) files.push("data/taxonomy.json");
   if (data.tours) files.push("data/tours.json");
   if (data.bible) files.push("bible.html");
@@ -2235,6 +2255,7 @@ function build(options = {}) {
 
 if (require.main === module) cli("build", build);
 module.exports = {
+  readerCitations,
   companions,
   renderHTML,
   buildSite,
