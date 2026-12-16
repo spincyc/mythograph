@@ -1,23 +1,26 @@
 # The library, one source at a time
 
-[Find a title](by-source.md) · [Review checklist](#checks) · [Visual audit](../visual-review.md) · [Natural history studies](../natural-histories.html) · [Integration plan](../integration-plan.md)
+[Works directory](../works.md) · [Find a review](by-source.md) · [Review checklist](#checks) · [Visual audit](../visual-review.md) · [Integration plan](../integration-plan.md)
 
 **Spoilers throughout.** Start with a case. How does [Pip pay for his friend’s opportunity](britain.md#reading-345) without revealing his part in it? Where did [the gulls take the torn pages](memory.md#reading-152)? Can [a pine branch and a poem](asia.md#reading-335) make the structure of a household visible? Each design starts from something a reader might want to find out.
 
-These readings cover **235 research groups** at [ba46f3b](https://github.com/spincyc/mythograph/tree/ba46f3bd21b881d0ea34af033b80aba3d6713a91). The group names follow the evidence register. A group can supply several books. The number of reviews does not predict how many collections to publish.
+The complete reader has **694 entries** in **All works**. Use the [works directory](../works.md) to open a title or one of the 32 subject guides below to inspect the research behind it. Each entry has its own link. The 235 research groups follow the evidence register, so several books can share a group.
 
-| Material | Groups | Readings | Unit of review |
+| In the reader | Groups | Entries | Unit of review |
 |---|---:|---:|---|
-| Existing atlas | 58 | 261 | 244 whole volume or shorter-work selections, 14 works assembled from parts and overviews, three seasons of *Dark* |
-| Douay-Rheims | 1 | 73 | Each book by canonical identity, including those with little or no travel |
-| Further research | 176 | 360 | 352 treatments from the main inventory plus eight separately identified companions and listings from the guides |
-| **All** | **235** | **694** | **334 existing and 360 proposals** |
+| Atlas links | 58 | 261 | 244 whole volume or shorter-work selections, 14 works assembled from parts and overviews, three seasons of *Dark* |
+| Douay-Rheims Bible links | 1 | 73 | Each book opens by canonical identity, including books with little or no travel |
+| Interactive work figures | 176 | 360 | 352 readings from the main inventory plus eight separately identified companions and listings |
+| **All** | **235** | **694** | **334 linked entries and 360 figures** |
 
-The 300 timeline selections include 49 parts and four overlapping overviews. The review counts those 53 selections once per underlying work. Multi-volume series get separate readings. Collected tales, poetry volumes, games, the essay register and the credit register retain their frames. The two numbered parts of *Don Quixote* and Bunyan’s two journeys receive separate treatments. Screen series use seasons, with *Fire Walk with Me* separate. A proposal may stop at an edition or credit record.
+**Reading the labels.** The guides record the [original review](https://github.com/spincyc/mythograph/tree/ba46f3bd21b881d0ea34af033b80aba3d6713a91). “Proposal”, “Companion” and “Proposed designs” describe that stage of research. All those titles now have figures with selectable marks, sources and a statement of what the evidence leaves open. A figure can stop at an edition or a credit. The guides also preserve ideas for more elaborate views and tests that may go beyond the current figure.
+
+The 300 timeline selections include 49 parts and four overlapping overviews. The review counts those 53 selections once per underlying work. Multi-volume series get separate readings. Collected tales, poetry volumes, games, the essay register and the credit register retain their frames. The two numbered parts of *Don Quixote* and Bunyan’s two journeys receive separate treatments. Screen series use seasons, with *Fire Walk with Me* separate.
 
 The eight additional readings cover [Lewis’s fragment](pilgrims.md#reading-687), [Missing Pages](series.md#reading-688), [five Lawrence story records](series.md#reading-689) outside the main *Road Brothers* contents, including an attribution question, and [Kay’s collected writings listing](kayextras.md#reading-694). An abridgement, draft variant, supplement or adaptation credit stays with the witness it qualifies.
 
-## Proposed works and companions
+<a id="proposed-works-and-companions"></a>
+## Work figures and companions
 
 | Subject | Groups | Readings |
 |---|---:|---:|
@@ -59,11 +62,20 @@ The eight additional readings cover [Lewis’s fragment](pilgrims.md#reading-687
 | [Seventy-three readings in the Douay-Rheims Bible](scripture.md) | 1 | 73 |
 | [Unstable worlds from Earthsea to Edgewood](fantastic.md) | 9 | 29 |
 
+## Four studies to explore
+
+These studies open from the relevant work pages in the complete reader. The links here open the same studies from a local checkout.
+
+- [Jerusalem in sight](../mandeville.html) compares Mandeville’s two distances from Jaffa. The route remains schematic.
+- [The second poisoning](../hamlet.html) follows the audience as Hamlet stages a test of Claudius.
+- [The closed door](../the-door.html) separates what Josephine hears from what the narrator tells us about Louise. Compare two printings of *The Story of an Hour*.
+- [Natural histories](../natural-histories.html) compares Ishmael’s classification, Portia’s generations and the habitats of Malacandra. The [field notes](../natural-histories.html#evidence) distinguish a reported cycle, a single encounter and an environmental change.
+
 ## Field directions
 
-Open [three working sketches](../natural-histories.html) locally to compare a narrator’s classification, recurring names across generations and a habitat section. These are design studies outside the reader.
+The table counts the field questions in the guides. Multiple entries can cite different passages of one edition. A field question can point to a useful observation even where the work figure explores another subject.
 
-| Question | Existing | Proposed | What to test |
+| Question | Atlas and Bible | Work figures | What to test |
 |---|---:|---:|---|
 | [Kinds and names](by-source.md#field-species) | 46 | 58 | Can a reader compare named forms, a disputed identification or a narrator’s classification? |
 | [Descent and its limits](by-source.md#field-evolution) | 8 | 8 | Which traits or populations persist across generations? What could also be teaching, design or a reused name? |
@@ -71,8 +83,6 @@ Open [three working sketches](../natural-histories.html) locally to compare a na
 | [Habitats and boundaries](by-source.md#field-biome) | 23 | 31 | Where does the setting support a contrast between environments, and where does the observation stop? |
 | [Encounters and relationships](by-source.md#field-ecology) | 191 | 181 | Who sees which organism, trace, resource or relationship, and under what conditions? |
 | [Another question](by-source.md#field-other) | 44 | 61 | What stronger reading should take priority when a natural-history chart would distort the evidence? |
-
-The field notes link to public witnesses in **694 readings**. Multiple readings may consult different passages in one edition.
 
 <a id="checks"></a>
 ## Checks for each reading
@@ -84,8 +94,8 @@ Each source went to a fresh reviewer with its own assignment, the relevant repos
 | Identity | Which individual volume, version, edition, part, episode grouping or collected work does the evidence cover? | Heading and record link |
 | Grounding | Can another editor find a particular passage, scene or credit and a second relevant file? | Record, view or dossier, research links |
 | Conflicting evidence | Is there a correction, competing witness, doubtful identification or gap in what survives? | Reading and numbered checks |
-| Normalization | Which names, roles, visits, tellings, units or sources might be collapsed or duplicated? | Existing records and proposed design, explicit records paragraph for new work |
-| Reader question | What could a reader settle by inspecting the page? | Opening question for a proposal, diagnosis for a live work |
+| Normalization | Which names, roles, visits, tellings, units or sources might be collapsed or duplicated? | Source records, design and any records paragraph |
+| Reader question | What could a reader settle by inspecting the page? | Opening question or diagnosis |
 | Layout | What should sit together? Where would a continuous line or a shared axis lie? | Design |
 | Meaning of marks | What could the reader infer from placement, order, size, shade or line? | Design and test |
 | Fit | Which existing form earns its space? What demands a different treatment? | Main recommendation |
@@ -96,7 +106,7 @@ Each source went to a fresh reviewer with its own assignment, the relevant repos
 | Development | Does a transformation belong to one life, a ritual or a different telling? | Field choice and its limit |
 | Biome and ecology | Does the work supply repeated habitat evidence, an environmental contrast, an encounter, a report or only a name? | Field choice and its limit |
 | Alternative | What stronger question deserves the page if a natural-history view would mislead? | Main design or another question |
-| Acceptance | What specific result would expose a false claim or lost distinction? | **Try it** describes a future check |
+| Acceptance | What specific result would expose a false claim or lost distinction? | **Try it** describes a check for the design |
 
 Only the most useful field direction or alternative is recorded. A topic label identifies the question considered. Rank, descent, range and presence each need their own evidence. A habitat sketch can be useful with the whole biome left open. Keep the witness with the mark.
 
@@ -104,6 +114,6 @@ Only the most useful field direction or alternative is recorded. A topic label i
 
 **Reading the field notes.** Each link supports the observation beside it. The proposed graphic is an editorial inference. A review, guide or fan reference can suggest a question to take to the text. A listing can establish an edition or an announced title. Neither suffices to infer unobserved events. Public evidence varies by edition and may be excerpted, restricted or change over time. For [The Sea Watch](tchaikovsky.md#reading-608), the reviewer read the indexed article. The clean publisher link did not load separately during review.
 
-**Coverage check.** Each of the 694 titles appears once in the alphabetical table and once in the field index. Each entry has a distinct local record and text anchor, a second file, a design, a test and a public witness. All 360 proposals also specify the reader’s question, the records to keep and the interaction or reason to stay static. The numbered links cover all 1,383 earlier checks and all 565 later decisions after removing repeat links. Public references resolve to 682 distinct URL strings. Different addresses can point to the same underlying evidence. Link checks verified local targets and external address format. Each reviewer assessed the external evidence for their own case.
+**Coverage check.** Each of the 694 titles appears once in the alphabetical table and once in the field index. Each entry has a distinct local record and text anchor, a second file, a design, a test and a public witness. The 360 reviews behind the work figures also specify the reader’s question, the records to keep and the interaction or reason to stay static. The numbered links cover all 1,383 earlier checks and all 565 later decisions after removing repeat links. Public references resolve to 682 distinct URL strings. Different addresses can point to the same underlying evidence. Link checks verified local targets and external address format. Each reviewer assessed the external evidence for their own case.
 
 The cross-references use the register’s selection paths for live volumes, the book names in the Douay text and the catalogue titles where supplied. Elsewhere they follow the scope of each numbered passage. Nine titles lack a dedicated earlier check. Two [Kay catalogue checks](kayextras.md#short-fiction) apply to the register as a whole. Use the group links to see competing readings and the limits of each comparison.

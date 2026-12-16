@@ -2,7 +2,13 @@
 
 **[Explore Mythograph](https://spincyc.github.io/mythograph/)** · [Download offline bundles & print plates (Releases)](https://github.com/spincyc/mythograph/releases) · [Try the example atlas](https://spincyc.github.io/mythograph/examples/)
 
-Mythograph is an interactive atlas of imagined worlds. Trace a character's journey book by book, compare up to eight travelers simultaneously or export a high-resolution map. The same engine turns your own JSON maps into standalone offline readers or lazy-loaded static web apps.
+Mythograph is an interactive atlas and reading room. Follow a character across books, compare witnesses to the same scene or inspect the evidence behind a proposed journey. The same engine turns your own JSON maps into standalone offline readers or static web apps.
+
+<!-- guide works -->
+
+The [works directory](docs/works.md) lists **694 works** in 32 subjects and 235 research groups. 261 works link to atlas sheets, 73 open Bible books and 360 have their own readings with 1,729 selectable marks across 10 forms.
+
+<!-- /guide -->
 
 The [web reader](https://spincyc.github.io/mythograph/) loads sheets as you open them. Use **Save offline** for the library or **Save current world offline** for one sheet. Wait for **Saved offline** before disconnecting. If you see **Partial · Retry**, reconnect and select the same button to fetch missing files. You can also download a standalone edition from [Releases](https://github.com/spincyc/mythograph/releases).
 
@@ -14,7 +20,13 @@ To create a map, try the [example atlas](https://spincyc.github.io/mythograph/ex
 
 ## Finding your way
 
-Try these paths in a [complete build from this checkout](#build-your-own-atlas). The hosted reader and earlier downloads may have different controls.
+Try these paths in a [complete build from this checkout](#build-your-own-atlas). Hosted work links need the corresponding build on Pages. Earlier downloads may have different controls.
+
+**Find a work.** Start in **All works**. Search by title, author or collection. Narrow the results by subject, form or field and change the sort order. Open a title for its reading, atlas or Bible book. Each work has a link of its own, such as [*A Brightness Long Ago*](https://spincyc.github.io/mythograph/#work/a-brightness-long-ago). Append `#work/a-brightness-long-ago` to a local reader URL to open the same work.
+
+**Read a mark.** In *A Brightness Long Ago*, select Danio’s guess about the opposite stair, then Adria’s account. The labels distinguish what each person saw from what Danio inferred. Follow the sources to the chapter extract, copy the link to an individual mark, cite the reading or print it. Some works have only bibliographical evidence. For example, *Reynard Triumphant* compares series listings and a provisional publication date.
+
+**Open an atlas.** Switch to **Atlases** for maps and companion sheets. One work can appear on multiple sheets, and a single sheet can span several works.
 
 **Follow the torn pages in *Piranesi*.** Search for *Second Northern Hall*, choose the **Torn Pages** result, then select the return visit. Open **Read the Battersea interview · 2012** to see the older event the restored journal reveals. Use Back to return to the same visit. To share that stop, keep the fragment `#piranesi?visit=pages%2Freturn` in the reader URL.
 
@@ -34,7 +46,7 @@ Try these paths in a [complete build from this checkout](#build-your-own-atlas).
 
 Open **Visual studies** to follow the same person through different names in *Malazan*, separate the words of a book from the copy that travels in *Dark*, or trace eight recurring words in Psalm 118. The [eight studies and findings](docs/visual-studies.md) include a movable engraving, an exchange of letters and a score for the punctuation of *Ulysses*. Each study works offline. Search for *Who wrote the book?* to open the *Dark* essay directly.
 
-For the editorial previews, open the HTML files from a checkout. Compare the reported distances in [Mandeville](docs/mandeville.html), watch the audience in [Hamlet](docs/hamlet.html), inspect the reply through [the closed door](docs/the-door.html) or compare [natural histories](docs/natural-histories.html). These experiments remain outside the public catalogue.
+Four more studies open from their works. Compare the distances reported in [Mandeville](https://spincyc.github.io/mythograph/#work/travels-of-mandeville), watch the audience in [*Hamlet*](https://spincyc.github.io/mythograph/#work/hamlet), listen through the closed door in [*The Story of an Hour*](https://spincyc.github.io/mythograph/#work/story-of-an-hour) or compare natural histories starting with [*Children of Time*](https://spincyc.github.io/mythograph/#work/children-of-time).
 
 ## Douay-Rheims Bible
 
@@ -54,7 +66,7 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 The **58 literary and screen collections** contain **228 sheets** with 1,494 named regions and zones. Explore the 79 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
 
-The catalogue counts **300 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 691 local records, including 365 geographical selections, 300 timeline selections and 26 genealogy guides. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **300 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 691 local records, including 365 geographical selections, 300 timeline selections and 26 genealogy guides. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -157,7 +169,7 @@ The geographic table counts each book, season, part or overview once per map. A 
 
 ## Evidence and uncertainty
 
-The collection tables describe the default build from this checkout. The [source-by-source reviews](docs/readings/by-source.md) also cover proposed works. The [integration plan](docs/integration-plan.md) and [visual audit](docs/visual-review.md) record the earlier review and its priorities.
+The [works directory](docs/works.md) links each published record to its [source review](docs/readings/by-source.md). The reviews include design proposals and group-level findings. Check the individual entry for its edition, coverage and limits. The [integration plan](docs/integration-plan.md) and [visual audit](docs/visual-review.md) record the earlier review and its priorities.
 
 To compare disputed readings, generate the [local editorial report](docs/inventory.md#read-the-evidence-locally). It pairs original findings with later decisions, their evidence and the files they cite. It also separates reviewed selection identities from possible matches. The [evidence checks](docs/evidence.md) test source references and selected claims. They cannot establish that every rendered mark reflects the latest decision.
 
@@ -189,7 +201,12 @@ node tools/build.js --spec examples/collection.json --engine examples/custom-eng
 # Build the complete standalone reader and a local site with Node alone.
 node tools/build.js --vector-only --out .scratch/mythograph-vector.html
 node tools/build.js --vector-only --site .scratch/site
+
+# Build a single work using the ID after #work/ in its directory link.
+node tools/build.js --work a-brightness-long-ago --vector-only --out .scratch/brightness.html
 ```
+
+Use `--work ID` with the default catalogue, without map IDs or `--collection`. An atlas work includes its collection’s companion sheets. A Bible work includes the Bible reader.
 
 For relief builds, follow the [terrain instructions](#terrain-packaging-and-verification) first.
 
@@ -209,6 +226,7 @@ Open the standalone HTML file directly in a browser. To try the site, run `pytho
 
 | To change | Edit |
 | --- | --- |
+| A work’s credit, edition, reading or destination | Its **Record** in the [works directory](docs/works.md). The [subject index](data/works/index.json) orders the files. |
 | An individual map or its book order | Its manifest, for example [Urth](data/urth/map.json), and the JSON it references |
 | Which maps appear, and in what order | [Collection](data/collection.json) |
 | Reviewed selections shared across sheets | [Selection mappings](data/selection-identity.json) and the [inventory procedure](docs/inventory.md) |
@@ -232,7 +250,7 @@ node tools/evidence.js
 node tools/guide.js --check
 ```
 
-Use `node tools/guide.js` to refresh generated sections in this README and the [chronology](docs/chronology.md), [representation](docs/representations.md) and [Bible](docs/bible.md) guides. Review the diff for new captions and links. The generator preserves existing editorial labels.
+Use `node tools/guide.js` to rebuild the [works directory](docs/works.md) and refresh generated sections in this README and the [chronology](docs/chronology.md), [representation](docs/representations.md) and [Bible](docs/bible.md) guides. Review the diff for new captions and links. The generator preserves existing editorial labels.
 
 ### Terrain, packaging and verification
 
@@ -279,7 +297,7 @@ The HTML builder, checker, SVG exporter, packaging and verification accept `--sp
 
 ### Browser checks
 
-Run these from the repository root with Chromium and the terrain dependencies installed. The tour, theme and offline checks build temporary sites. The private reading checks open the HTML files in `docs/`.
+Run these from the repository root with Chromium and the terrain dependencies installed. The tour, theme and offline checks build temporary sites. The four work studies also have individual checks that open their HTML files in `docs/`.
 
 ```sh
 python3 -B tests/browser_parity.py
@@ -295,6 +313,7 @@ python3 -B tests/natural_histories_browser.py
 With Playwright installed and the complete site and standalone reader built above, check both versions.
 
 ```sh
+python3 -B tests/works_browser.py --site .scratch/site --standalone .scratch/mythograph-vector.html --audit
 python3 -B tests/returns_browser.py .scratch/site .scratch/mythograph-vector.html
 python3 -B tests/bible_browser.py --site .scratch/site --standalone .scratch/mythograph-vector.html
 python3 -B tests/studies_browser.py --gallery .scratch/site/studies.html --standalone .scratch/mythograph-vector.html

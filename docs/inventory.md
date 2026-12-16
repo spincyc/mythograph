@@ -1,5 +1,20 @@
 # Selection inventory
 
+The [works directory](works.md) lists 694 entries in the complete reader.
+The catalogue gives each entry its own address. The inventory keeps the
+original scope names so an editor can trace a reading to its research group.
+
+| JSON scope | Groups | Entries | What opens from All works |
+|---|---:|---:|---|
+| `live` | 58 | 261 | The linked atlas sheet and its selection |
+| `bible` | 1 | 73 | The corresponding book in the Douay-Rheims Bible reader |
+| `proposed` | 176 | 360 | A work figure with selectable marks, source evidence and limits |
+
+The `proposed` label records the original design phase. All 176 groups
+now have entries in the catalogue. The [reading guides](readings/README.md)
+preserve the fuller plans and checks alongside the research history.
+Where only a listing or credit survives, the figure stays with that evidence.
+
 Run `node tools/inventory.js` for counts or `node tools/inventory.js --json`
 for the local editorial report. Both commands read the checkout without
 building a site. Run `node --test tests/inventory.test.js` before accepting a
@@ -25,7 +40,10 @@ checks for possible matches awaiting review.
 
 Use the browser’s Find command to reach any of the 235 groups. The report
 works offline. Following a citation opens the external source. Regenerate
-the file after changing the input data. Keep it out of the public build.
+this local editorial report after changing the input data. The reader
+includes the checks and decisions with their works and offers
+[four further studies](readings/README.md#four-studies-to-explore)
+from the relevant entries.
 
 ## What changes on the shelf
 
@@ -40,7 +58,9 @@ position with the source file, title, series, unit and catalogue ID.
 | The Solar Cycle | 12 books | 12 books | The Whorl, Blue and Green, and timeline views share *Return to the Whorl*. The Whorl map keeps its local arc label. |
 
 The old manifest counted 300 spatial titles and the shelf counted 301
-titles across maps and timelines. The new shelf counts 300 selections.
+titles across maps and timelines. The revised atlas shelf counts 300
+selections. Several parts can belong to one of the 261 atlas entries in
+**All works**.
 In `shelves`, compare `before` and `after` member lists using
 `world/index` pointers into `rows`. Only reviewed groups have an `id:`
 key. The `title:` groups preserve the previous display convention.
@@ -67,7 +87,8 @@ selection URLs or source data.
   resolution and referenced files beside the original finding. The report
   checks the locators and the 365 file references. It does not certify that
   every visual mark implements each decision. Nine of the 694 guide entries
-  have only group-level coverage. All 176 proposed groups remain private.
+  have only group-level coverage in Wave 41.
 - **Bible.** `bible` uses canon order and checks verse keys against the
   bundled text. Tobias is book 17, code `TOB`, and check 40. The reading
-  numbers in the guides serve only as document anchors.
+  numbers in the guides link catalogue records to the corresponding
+  reviews. Canonical book codes identify the books in the Bible reader.

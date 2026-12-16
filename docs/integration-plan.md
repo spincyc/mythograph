@@ -8,6 +8,8 @@ Make that level of attention the standard for each work. Give it one strong open
 
 ## Implementation status
 
+The complete reader now includes all **694 entries** in the [works directory](works.md). Open **All works** to search the 32 subjects. From there, 261 entries link to atlas sheets, 73 open books in the Douay-Rheims Bible reader and 360 offer interactive figures. Each figure has selectable marks, sources and an explanation of what the evidence leaves open. A listing can support a bibliographic entry even when no scene can be verified.
+
 Try [the torn pages](../README.md#finding-your-way) in a full build from this checkout. Open the return to the Second Northern Hall, then follow the links to the reconstructed interview and the damaged journal. The [visit keys](maps.md) distinguish departure from return. The scene strip follows the seven parts of the novel. Journal 2 has its own inset and keeps its original bookmark.
 
 | Area | In this checkout | Still to review |
@@ -15,23 +17,23 @@ Try [the torn pages](../README.md#finding-your-way) in a full build from this ch
 | Published sheets | Revised clocks, flow labels, transmission cards, scene indexes, the Veracruz alternative and the theatre interruption. The [guide](representations.md) links to each plate. | Check possible source errors such as Tilly’s fate against the relevant editions. |
 | Reader | The [return tests](../tests/returns_browser.py) follow people, events, items, visits, studies and duplicate comparison destinations. The [offline tests](../tests/offline_browser.py) disconnect the server and reopen both installations. | Proof on physical devices, with assistive technology and in print. |
 | Identity and evidence | The [inventory](inventory.md) reconciles the two registers across 235 groups and exposes all twelve disputes. Nine local captions have explicit identities. The [evidence checks](evidence.md) rebind local source tables and exercise eight cases. | Review the 360 candidate matches and 260 context exceptions. Each decision still needs a check against the individual marks it affects. |
-| Private studies | Open [Mandeville](mandeville.html), [Hamlet](hamlet.html), [The Story of an Hour](the-door.html) and [Natural histories](natural-histories.html) from the checkout. Mandeville compares both Jaffa distances on a schematic. | The geographic fit missed its tolerance. Review all four sheets before registering Mandeville. Repeat the stage test with Othello before sharing its controls. |
-| Connections | All [guided tours](tours.md) and seven paired readings are available on the site and in the complete single file. | Nineteen directions on maps remain manual. Reading limits cover prompts only. Bookmarks omit camera positions. The proposed studies still need individual review. |
+| Further studies | [Mandeville](mandeville.html), [Hamlet](hamlet.html), [The Story of an Hour](the-door.html) and [Natural histories](natural-histories.html) open from their work pages. These links also work from a local checkout. | Mandeville’s geographic fit missed its tolerance. The study uses a schematic. Any additional atlas sheets need separate review. Test the stage controls with *Othello* before sharing them. |
+| Connections | All [guided tours](tours.md) and seven paired readings are available on the site and in the complete single file. | Nineteen directions on maps remain manual. Reading limits cover prompts only. Bookmarks omit camera positions. Further gallery proposals need individual review. |
 
-The [collection guide](../README.md#collection) records the current catalogue. The private studies add no public sheets. Run the [editorial checks](../README.md#editorial-checks-and-guides) and [browser checks](../README.md#browser-checks) before release.
+The [collection guide](../README.md#collection) counts 58 atlas collections and 228 sheets. Work figures and studies have their own places in the reader and leave those atlas counts unchanged. Run the [editorial checks](../README.md#editorial-checks-and-guides) and [browser checks](../README.md#browser-checks) before release.
 
 ## Original review
 
-The plan below describes the baseline at [ba46f3b](https://github.com/spincyc/mythograph/tree/ba46f3bd21b881d0ea34af033b80aba3d6713a91). The [reviewed range](https://github.com/spincyc/mythograph/compare/6a8c5d4...ba46f3b) includes 151 commits and 2,382 changed paths. Its counts and failure descriptions refer to that revision.
+The original review used [ba46f3b](https://github.com/spincyc/mythograph/tree/ba46f3bd21b881d0ea34af033b80aba3d6713a91). The [reviewed range](https://github.com/spincyc/mythograph/compare/6a8c5d4...ba46f3b) includes 151 commits and 2,382 changed paths. Its counts and failure descriptions refer to that revision. The delivery sequence below preserves the original tests and records what the work pages now cover. “Proposal” and “Companion” in the guides refer to the review stage. A fuller atlas or a shared control can still be a proposal for a work already in the reader.
 
 ## Start with a work
 
 | Need | Open |
 |---|---|
-| A title, edition, season or short work | [694 individual readings](readings/by-source.md) with design, acceptance check and field evidence |
+| A title, edition, season or short work | [Open the work](works.md) or inspect its [review, design, acceptance check and field evidence](readings/by-source.md) |
 | A collection or research subject | [32 subject guides](readings/README.md), covering the 58 live collections, the Bible and 176 additional research groups |
 | A visual form that feels forced | [Every live family and the twelve proposed forms](visual-review.md), including what to keep, replace and test |
-| A species, evolution or biome chart | [Open the three studies locally](natural-histories.html) and [compare other cases](readings/README.md#field-directions) |
+| A species, evolution or biome chart | [Natural histories](natural-histories.html) includes three diagrams and a fourth section of field notes. [Compare other cases](readings/README.md#field-directions). |
 | A single-scene reading | [The closed door](the-door.html) follows all 23 paragraphs of Kate Chopin’s story and compares three readings of a sentence |
 | A decision about identity, sources or chronology | [Normalization sequence](normalization.md), based on the expanded corpus |
 | A reader, export or offline failure | [Reproductions and acceptance checks](reader-review.md) |
@@ -62,7 +64,7 @@ Keep the [earlier ranks](../research/verification-v3/master-runner.md) and the [
 | [41 · Evidence](../research/verification-v6/register.md) | 34 | Keep all 1,383 checks, 323 comparisons of interpretations and the text collation. Use individual check links in the source guides. |
 | [42 · Decisions](../research/verification-v7/register.md) | 16 | Apply the 565 decisions across 141 groups. Reconcile the 365 already edited files before importing any earlier proposal. Keep all 12 disputes visible. |
 
-Several items in the original queue have shipped. All **40 comparative atlases and 402 cards** are present, including the later 15. [Inferred evidence has a label](../atlas/reader/compare.js#L16). Keep the paired Mason & Dixon readings and the earlier regression sets. At that revision the **14 tours** had data and tests. The [player](tours.md) now connects them to the reader. **Eight studies** are playable. The other 18 remain candidates. The taxonomy, print calculations, projection fitter, citation formatter, draft scaffold and progress validation each address one part of a reader or author workflow. The [reader review](reader-review.md) lists the missing connections.
+Several items in the original queue have shipped. All **40 comparative atlases and 402 cards** are present, including the later 15. [Inferred evidence has a label](../atlas/reader/compare.js#L16). Keep the paired Mason & Dixon readings and the earlier regression sets. At that revision the **14 tours** had data and tests. The [player](tours.md) now connects them to the reader. The [gallery](visual-studies.md) has **eight studies**, with 18 further gallery proposals in the original review. The four studies linked from work pages are counted separately. The taxonomy, print calculations, projection fitter, citation formatter, draft scaffold and progress validation each address one part of a reader or author workflow. The [reader review](reader-review.md) lists the missing connections.
 
 ## Delivery order
 
@@ -80,43 +82,44 @@ Open small, independently reversible changes. First capture the bad output, then
 
 Keep **possible source errors** in a separate queue. For example, both [Sol](../data/expanse/exp-03.json#L259) and [Ring](../data/expanse-rings/rings-03.json#L270) records say Tilly dies. A [secondary account](readings/worlds.md#reading-215) places her with Clarissa later. Check the novel and its adaptation separately before accepting a correction. Two maps repeating one claim supply no independent corroboration.
 
-Make the corrected *Piranesi* section the first end-to-end reading. Replace the empty density grid with a seven-part scene strip and an inset for the damaged journal. The [book review](readings/memory.md#reading-152) and [visit example](normalization.md#smallest-useful-contract) show how to link the story to the data. Keep existing deep links usable.
+Repeat the *Piranesi* reading from the map to the seven-part scene strip and the damaged journal inset that replaced the empty density grid. The [book review](readings/memory.md#reading-152) and [visit example](normalization.md#smallest-useful-contract) show how to link the story to the data. Keep existing deep links usable.
 
 ### 2. Establish identity and evidence across the enlarged library
 
-Use the [migration steps](normalization.md#migrate-in-reversible-steps) before bulk authoring. Begin with an inventory and explicit mappings, preserving the existing JSON reader. Test the two abbey captions, repeated visits, delayed accounts, a disputed year, variant parentage and an announced book. Then extend the checks to every group. Deliver a report of unresolved joins and a reviewed list of intentional changes. Never merge a low-confidence candidate silently.
+Use the [migration steps](normalization.md#migrate-in-reversible-steps) for further changes to source records. The [inventory](inventory.md) lists explicit mappings and unresolved matches. Test the two abbey captions, repeated visits, delayed accounts, a disputed year, variant parentage and an announced book. Then extend the checks to every group. Deliver a report of unresolved joins and a reviewed list of intentional changes. Never merge a low-confidence candidate silently.
 
-Keep [the engine](../engine/geography.js) responsible for validating inputs, [the compiler](../tools/data.js) for resolving local references and [the reader](../atlas/reader/main.js) for navigation. Derive counts, facets and search records from the same reviewed units. Introduce one address at a time to the current build. No universal replacement format is needed for the experiments.
+The [work validator](../engine/works.js) checks entries and destinations. The [packer](../tools/works.js) binds each work to its numbered review and evidence. Keep [sheet validation](../engine/geography.js), [data compilation](../tools/data.js) and [reader navigation](../atlas/reader/main.js) aligned with these records. Derive counts, facets and search records from the same reviewed units.
 
-### 3. Rehearse three very different accessions
+<a id="3-rehearse-three-very-different-accessions"></a>
+### 3. Three studies and possible extensions
 
-| Candidate | Build privately | Why this is the test |
+| Work | In the reader | What to check |
 |---|---|---|
-| [Mandeville](readings/history.md#reading-382) | Keep the [four-sheet rehearsal](../research/ux-v3/authoring-workbench.md). Open on a route strip with the first sight at Mount Joy, a key for alternative passages and Jaffa’s two mileages. Keep the family and stated dates available as companions. | Switching from chapter X to XIV shows 16 or 36 miles with its own passage. The stated 1322 and 1356 dates belong to the narrator. Paradise gets no invented pin. Five missing companions remain unaccounted for. |
-| [Hamlet](readings/stage.md#reading-559) | Rework the [blueprint](../research/blueprints/hamlet.md) into one stage with a cue list and witness columns. Separate the mime, the naming of Lucianus and the interruption. Keep the confession on the audience side. | A report can enter the scene without becoming a visited place. No landing in England. Hearing, sight and identification differ. Repeat the test in *Othello* before extracting a shared stage control. |
-| [The Story of an Hour](readings/stories.md#reading-602) | Use [the working study](the-door.html) with a door separating the public room and Louise’s experience. Let the reader compare the two printings in the margin. | The door admits a reply without exposing private thoughts. One page can be a complete accession. Exclude unused map, kin and playback controls. |
+| [Mandeville](readings/history.md#reading-382) | [Jerusalem in sight](mandeville.html) opens on a schematic route with the first sight at Mount Joy, alternative passages and Jaffa’s two mileages. Other views cover stated dates, Rachel’s family and testimony. | Switching from chapter X to XIV shows 16 or 36 miles with its own passage. The stated 1322 and 1356 dates belong to the narrator. Paradise gets no invented pin. Five missing companions remain unaccounted for. |
+| [Hamlet](readings/stage.md#reading-559) | [The second poisoning](hamlet.html) turns the [blueprint](../research/blueprints/hamlet.md) into a stage with cues and witnesses. It separates the mime, the naming of Lucianus and the interruption. | A report can enter the scene without establishing a landing in England. Hearing, sight and identification differ. The [Othello comparison](hamlet.html#othello) asks whether he heard Bianca’s name. |
+| [The Story of an Hour](readings/stories.md#reading-602) | [The closed door](the-door.html) follows 23 paragraphs, compares two printings and includes the reply at paragraph 18. A matching local copy opens the other passages. | The door admits a reply without exposing private thoughts. A changed source must leave the original locators available. |
 
 The [scaffold](../tools/scaffold.js) can make a spatial draft with optional timeline and genealogy. It uses estimated placement and cannot supply the fourth testimony sheet. Bind its draft to the actual witness and author that view separately. Compare the [current fitter](../tools/fit-projection.js) with the rehearsal using the same controls. The local affine example had maximum residual 5.655. A separate equal-weight equirectangular trial gave about 10.77 drawing units, above the fitter’s default tolerance of four. They answer different geometric questions. Use a labelled schematic if the geographic fit fails. Neither fit settles the mileage.
 
-Make Mandeville the first registration candidate. If all four sheets earn their place and pass, the count becomes 59 collections and 232 sheets. If a sheet fails, leave the rehearsal private and review the scope. A count target is never a reason to invent a diagram.
+The original [four-sheet rehearsal](../research/ux-v3/authoring-workbench.md) remains an option for a separate Mandeville atlas. Adding all four sheets would bring the atlas to 59 collections and 232 sheets. Review the evidence and usefulness of each sheet independently. The work entry and its study are already available regardless of that decision.
 
 ### 4. Grow by questions, with a second example for each shared control
 
 | Question | Lead works | What to carry forward |
 |---|---|---|
-| What lives here? | [Ishmael’s kinds](readings/classics.md#moby-dick), [Portia’s generations](readings/tchaikovsky.md#reading-620), [Ransom’s high road](readings/pilgrims.md#reading-454) | Try the [three sketches](natural-histories.html) alongside the source reviews. Compare a reported life cycle, a solitary sighting and a changed environment. Keep disputed rank, elapsed generations and uncertain range explicit. |
+| What lives here? | [Ishmael’s kinds](readings/classics.md#moby-dick), [Portia’s generations](readings/tchaikovsky.md#reading-620), [Ransom’s high road](readings/pilgrims.md#reading-454) | Compare the [field notes](natural-histories.html#evidence) on a reported life cycle, a solitary sighting and a changed environment. Keep disputed rank, elapsed generations and uncertain range explicit. |
 | Who can know? | [Genji](readings/asia.md#reading-335), [Holmes](readings/britain.md#sherlock-holmes), [the Truscott credits](readings/kayextras.md#reading-406) | Separate author, speaker, copyist, observer and later attribution. Keep the letter, clue or credit in place when changing observers. |
 | Who was counted? | [Anabasis](readings/history.md#reading-375), [The Last Man](readings/britain.md#reading-363), [War and Peace](readings/europe.md#reading-369) | Require a defined cohort and unit. Keep both chapter IV keys in the survivor census. A name count can be zero with the person still present. |
 | Which route is possible? | [Around the World in Eighty Days](readings/travel.md#reading-643), [Paradise Lost](readings/poetry.md#reading-468), [Outer Wilds](readings/media.md#reading-425) | Separate budget, forecast and current access. Keep London’s two visits, a bridge before construction and game-version evidence distinct. |
 | What survives a retelling? | [Laxdæla](readings/stories.md#reading-593), [Grettir](readings/legends.md#reading-411), [Bunyan’s two journeys](readings/pilgrims.md#pilgrims-progress), [Sundiata](readings/sacred.md#reading-485) | Connect the shelter accounts without duplicating a saga. Keep parallel journeys, performances and secondary conclusions in their named witnesses. |
 
-Queue the remaining designs by their strongest reader question. Prioritize a directly supported scene, a material difference the reader can discover and a check that would catch a plausible misreading. Next come studies that need a new interaction. Where evidence ends at a listing, credit or fragment, maintain the bibliographic reading until an edition, recording or passage supports more. Keep the five [short stories](readings/stories.md#reading-598) independent. Never turn a group of sources into a single continuous journey by default.
+Prioritize further views of existing works by their strongest reader question. Prioritize a directly supported scene, a material difference the reader can discover and a check that would catch a plausible misreading. Next come studies that need a new interaction. Where evidence ends at a listing, credit or fragment, maintain the bibliographic reading until an edition, recording or passage supports more. Keep the five [short stories](readings/stories.md#reading-598) independent. Never turn a group of sources into a single continuous journey by default.
 
 ### 5. Connect the collection
 
-Start with [Recognising a shore](reader-review.md#the-first-complete-walk). Make the movement from sighting to welcome to named landing reversible through the Bible and the maritime comparison. Extend the player to the other 13 tours once it can return to a specific occurrence, preserve manual steps and respect an optional reading limit. Use the seven [heritage links](../data/taxonomy.json) for paired readings with both passages visible.
+Use [Recognising a shore](tours.md#recognising-a-shore) to check the original [walk through the Bible and the maritime comparison](reader-review.md#the-first-complete-walk). The player now supports all 14 tours. Verify returns to a specific occurrence, manual directions and the optional reading limit for prompts. Check each of the seven [heritage links](../data/taxonomy.json) with both passages visible.
 
-Admit the strongest of the 18 study proposals individually. Keep the existing letters essay alongside any intercepted-mail study. Register the [gallery](../studies/index.html), [packer](../tools/studies.js), [builder](../tools/build.js) and reader tests together. Use one cleared text for a [passage reader](../research/ux-v3/text-reader-protocol.md) experiment and keep locators available where distribution is restricted.
+Admit the strongest of the 18 study proposals individually. Keep the existing letters essay alongside any intercepted-mail study. Register the [gallery](../studies/index.html), [packer](../tools/studies.js), [builder](../tools/build.js) and reader tests together. Use [The closed door](the-door.html) as a reference for the [passage reader](../research/ux-v3/text-reader-protocol.md). Keep locators available where distribution is restricted.
 
 ## Acceptance and release
 
@@ -126,4 +129,4 @@ Admit the strongest of the 18 study proposals individually. Keep the existing le
 - **Engineering.** Run the [Pages workflow checks](../.github/workflows/pages.yml#L39), [Bible](../tests/bible_browser.py) and [study](../tests/studies_browser.py) browser suites, then the [offline and return tests](reader-review.md). Exercise the six [canon lint counterexamples](../research/audit-v3/bible-travels-and-citations-audit.md#what-canon-lint-misses) independently. Keep current regression cohorts alongside new coverage. Adjust payload limits when a measured addition earns its cost.
 - **Release.** Give one integrator the shared changes to the catalogue, citations, engine admission, build, reader and tests. Generate the public counts and guide tables from the same build. Update the [collection overview](../README.md#collection), timeline and representation guides, tour totals and Bible track count together. Preserve the previous offline package. Revert the candidate registration and associated counts as a unit if evidence, access or navigation fails.
 
-The first successful release should let a reader follow a particular set of pages home, tell which passages disagree about a journey and return to the exact mark they left. Each later accession should add another question the atlas can answer well.
+For each release, check that a reader can follow the torn pages home, tell which passages disagree about a journey and return to the exact mark they left. Each later accession should add another question the atlas can answer well.

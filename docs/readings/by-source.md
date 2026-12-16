@@ -1,8 +1,12 @@
 # Find a source
 
-[How the reviews work](README.md#checks) · [By subject](README.md) · [Natural history studies](../natural-histories.html)
+[Works directory](../works.md) · [How the reviews work](README.md#checks) · [By subject](README.md) · [Natural history studies](../natural-histories.html)
 
-**Spoilers throughout.** Each title opens its reading, design, acceptance check and further evidence. The final column opens the corresponding topic. “Atlas” and “Bible” identify existing material. “Proposal” and “Companion” identify design work, including catalogue entries. A blank in the later review column means there is no later decision tied to the numbered checks for that title. “Group only” flags the nine titles without a dedicated Wave 41 check.
+**Spoilers throughout.** Use the [works directory](../works.md) to open any of the 694 entries in the reader. Here each title opens its research notes, design, acceptance check and further evidence. The final column opens the corresponding field question.
+
+**Scope** records the original review. In the complete reader, the 261 “Atlas” entries link to sheets and the 73 “Bible” entries open the corresponding books. The 352 “Proposal” and eight “Companion” entries all have interactive figures. Some document only a listing, edition or credit. The design notes can describe additional views still under consideration.
+
+**Later review** is blank where no later decision applies to the numbered checks for that title. “Group only” flags the nine titles without a dedicated Wave 41 check.
 
 [1](#letter-1) · [2](#letter-2) · [3](#letter-3) · [4](#letter-4) · [A](#letter-a) · [B](#letter-b) · [C](#letter-c) · [D](#letter-d) · [E](#letter-e) · [F](#letter-f) · [G](#letter-g) · [H](#letter-h) · [I](#letter-i) · [J](#letter-j) · [K](#letter-k) · [L](#letter-l) · [M](#letter-m) · [N](#letter-n) · [O](#letter-o) · [P](#letter-p) · [Q](#letter-q) · [R](#letter-r) · [S](#letter-s) · [T](#letter-t) · [U](#letter-u) · [V](#letter-v) · [W](#letter-w) · [X](#letter-x) · [Y](#letter-y) · [Z](#letter-z)
 

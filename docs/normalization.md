@@ -4,22 +4,22 @@
 
 > The [selection inventory](inventory.md) now counts the three abbey intervals and preserves both local captions. See the [evidence checks](evidence.md) for the source-table rehearsal.
 
-A reader opens *The Name of the Rose*. The [map](../data/name-of-the-rose/rose-02.json#L2) calls the middle part “Severinus, the Disputation & Bernard Gui”. The [timeline](../data/name-of-the-rose-timeline/vol-02-days-4-5-cipher-disputation-and-inquisition.json#L2) calls it “Cipher, Disputation & Inquisition”. Both cover days 4–5. The compiled shelf offers four parts for three intervals. **Keep both captions. Count the interval once.** That is the first migration and the standard for the rest.
+A reader opens *The Name of the Rose*. The [map](../data/name-of-the-rose/rose-02.json#L2) calls the middle part “Severinus, the Disputation & Bernard Gui”. The [timeline](../data/name-of-the-rose-timeline/vol-02-days-4-5-cipher-disputation-and-inquisition.json#L2) calls it “Cipher, Disputation & Inquisition”. Both cover days 4–5. The earlier shelf offered four parts for three intervals. The current shelf counts the shared interval once and keeps each sheet’s caption.
 
-This is a migration plan informed by a read-only inventory and the [new designs](readings/README.md). The published data, source indices and links have not been migrated.
+The [works directory](works.md) now gives all 694 reviewed entries an address in the complete reader. The [work records](../data/works/index.json) connect each entry to its guide and research group. A work can open an atlas selection, a Bible book or a figure of its own. The broader migration below concerns individual claims, witnesses and identities across sheets. Some mappings still need editorial review.
 
 ## What the expanded corpus requires
 
 The unit of review differs from the unit of publication. Of the 176 additional groups, 124 have one treatment each. The other 52 account for 236 treatments. A research file can describe a series, a competing edition, a chapter-sized scene or the career of a writer. Normalizing one file into one book would lose all four distinctions.
 
-| Scope | Groups | Readings here | [Wave 41](../research/verification-v6/register.md) checks | Comparisons of readings | [Wave 42](../research/verification-v7/register.md) decisions |
+| Reader destination | Groups | Entries | [Wave 41](../research/verification-v6/register.md) checks | Comparisons of readings | [Wave 42](../research/verification-v7/register.md) decisions |
 |---|---:|---:|---:|---:|---:|
-| Existing literary and screen collections | 58 | 261 | 430 | 101 | 341 |
-| Douay-Rheims | 1 | 73 | 73 | 11 | 1 |
-| Proposed material | 176 | 360 | 880 | 211 | 223 |
+| Atlas sheets | 58 | 261 | 430 | 101 | 341 |
+| Douay-Rheims Bible books | 1 | 73 | 73 | 11 | 1 |
+| Interactive work figures | 176 | 360 | 880 | 211 | 223 |
 | **Total** | **235** | **694** | **1,383** | **323** | **565** |
 
-The join uses group ID and check number. Selection paths, catalogue titles and Bible book names supply entry points within a group. Some checks cover several books. Count those once in the table. The later review of proposed material contains 37 corrections, 101 qualifications, 78 retentions and seven disputes. Only 73 decisions have passage evidence. Another 32 have documentary evidence, 91 partial evidence and 27 indirect evidence. A primary document can settle a credit without establishing a scene.
+The join uses group ID and check number. Selection paths, catalogue titles and Bible book names supply entry points within a group. Some checks cover several books and count once in the table. The [inventory](inventory.md) retains the scope key `proposed` for the 176 groups that now supply work figures. Their 223 later decisions include 37 corrections, 101 qualifications, 78 retentions and seven disputes. Only 73 decisions have passage evidence. Another 32 have documentary evidence, 91 partial evidence and 27 indirect evidence. A primary document can settle a credit without establishing a scene.
 
 ### Design cases that change the model
 
@@ -36,7 +36,8 @@ The join uses group ID and check number. Selection paths, catalogue titles and B
 | [Morality Tale](readings/series.md#reading-690), [We Could Be Heroes](readings/series.md#reading-693) and [Kay’s television credits](readings/kayextras.md#reading-406) | Edition-specific title, credited role, planned contents and conflicting assignments must remain inspectable. | Assigning a protagonist or a byline by series membership |
 | [Reynard Triumphant](readings/worldbooks.md#reading-667) and [Home and Away](readings/kayextras.md#reading-694) | A listing can support a provisional title, date, ISBN and premise. Require separate support for an actual publication, contents or action. | A plotted scene inferred from advertising |
 
-## Inventory of the live model
+<a id="inventory-of-the-live-model"></a>
+## Atlas inventory at the original review
 
 Measured at [ba46f3b](https://github.com/spincyc/mythograph/tree/ba46f3bd21b881d0ea34af033b80aba3d6713a91) using [the compiler](../tools/data.js), the raw sheet files and the generated site manifest. Use these measurements to check for lost or duplicated records during migration.
 
@@ -65,15 +66,15 @@ Extend the existing [registry](../research/unification/registry.md), [assertion 
 
 Use typed namespaces. [Ahab the matrix row](../data/moby-dick-matrix/geography.json#L217) and [Ahab the track](../data/moby-dick-matrix/geography.json#L303) use the same token on one sheet. [Nettle in the Elderlings](../data/elderlings-genealogy/geography.json#L776) and [Nettle in the Solar Cycle](../data/solar-cycle-genealogy/geography.json#L1066) share a local ID across works. Source spelling and search folding remain available for discovery. Neither establishes identity. Alias old IDs explicitly. Retire one with a redirect or a visible explanation if a split is ambiguous.
 
-**An example of the join.** The [torn pages](../data/piranesi/piranesi.json#L330) currently have the following three stops. Proposed keys below are illustrative. An initial import can record a source pointer and digest to find the old row again. An insertion must never renumber an already cited visit.
+**An example of the join.** The [torn pages](../data/piranesi/piranesi.json#L330) now use these three visit IDs. An insertion must never renumber an already cited visit.
 
-| Proposed occurrence | Place identity | Editorial reason to return here |
+| Visit ID | Place identity | Editorial reason to return here |
 |---|---|---|
 | `pages/departure` | Second Northern Hall | Start of this reconstructed path |
 | `pages/nest` | Eighty-Eighth Western Hall | Evidence of nesting and recovery |
 | `pages/return` | Second Northern Hall | Reconstruction and access to an earlier account |
 
-Keep one search posting for the hall on this route. After loading it, offer both occurrences and name the selected one. The [packer](../tools/build.js#L1671) and [inline search](../atlas/reader/search.js#L153) currently deduplicate names and [selection](../atlas/reader/search.js#L566) takes the first match. Check search, playback, Back and a printed route prefix ending at the second visit. In the opposite direction, [Agamemnon’s death](../data/odyssey-timeline/geography.json#L342) needs several tellings of one event. Counting one death per telling fails.
+The original search selected the first match. [Search now offers both visits](../atlas/reader/search.js#L446) when a reader chooses the hall on this route. The [return link](../README.md#finding-your-way) uses `pages/return`. Check search, playback, Back and a printed route prefix ending at the second visit. In the opposite direction, [Agamemnon’s death](../data/odyssey-timeline/geography.json#L342) needs several tellings of one event. Counting one death per telling fails.
 
 ## Rebind evidence before drawing anything
 
@@ -99,8 +100,8 @@ Attach an observation to its witness, observer, location or environmental band, 
 
 ## Migrate in reversible steps
 
-1. **Report.** Generate a side-by-side inventory in an isolated build. Validate 58 collection roots and 73 Bible identities, 300 timeline selections and all 176 proposed groups. Record unmapped, multiple and inherited assignments. Preserve the [Douay canon](../data/bible/canon.json) and verse keys. Match Tobias by book code and label, since the [research order](../research/verification-v6/scripture.md) differs. The 694 reading numbers in these notes are document anchors only.
-2. **Prove identity.** Map the abbey and Whorl selections explicitly. Preserve both local captions and show three abbey parts. Compare the old and new member lists, including group joins, singletons and every repeated visit. Any unreviewed change in inclusion, order or disclosure stops that import. Compare public links, search ranking, selection, exports and custom-engine fixtures under both adapters.
-3. **Prove claims.** Try Woolf, the *Odyssey*, [the two Rizal works](readings/asia.md#rizal), [Frankenstein](readings/britain.md#reading-362), [Osee 2:22](readings/scripture.md#reading-294) and [the Kay listing](readings/kayextras.md#reading-694). Give each one a deliberately wrong fixture. Swap two valid source indices, flatten a telling, leak a later identity, infer a passenger, assert a contested site or turn an announced date into publication. Require a named failure.
-4. **Expand by source family.** Translate the common starter records, then the individual series guides, catalogues and four scene dossiers. Reuse the ten blueprints as presentations of existing subjects. Keep incomplete records in the editorial register. Bind only verified, selected claims to a private preview. Compare the resulting work against its own **Try it** check.
+1. **Report.** Generate a side-by-side inventory in an isolated build. Validate 58 collection roots and 73 Bible identities, 300 timeline selections and all 176 groups with work figures. Record unmapped, multiple and inherited assignments. Preserve the [Douay canon](../data/bible/canon.json) and verse keys. Match Tobias by book code and label, since the [research order](../research/verification-v6/scripture.md) differs. Reading numbers link entries to [guide anchors](readings/by-source.md). Reader links use the work ID.
+2. **Prove identity.** Check the [explicit mappings](../data/selection-identity.json) for the abbey and Whorl selections. Preserve both local captions and show three abbey parts. Compare the old and new member lists, including group joins, singletons and every repeated visit. Any unreviewed change in inclusion, order or disclosure stops that import. Compare public links, search ranking, selection, exports and custom-engine fixtures under both adapters.
+3. **Prove claims.** Repeat the [evidence checks](evidence.md) for Woolf, the *Odyssey*, [the two Rizal works](readings/asia.md#rizal), [Frankenstein](readings/britain.md#reading-362), [Osee 2:22](readings/scripture.md#reading-294) and [the Kay listing](readings/kayextras.md#reading-694). Give each one a deliberately wrong fixture. Swap two valid source indices, flatten a telling, leak a later identity, infer a passenger, assert a contested site or turn an announced date into publication. Require a named failure.
+4. **Extend by source family.** When adding detail to an existing figure, consult the starter records, series guides, catalogues and four scene dossiers. Reuse the ten blueprints as possible presentations of existing subjects. Compare each extension against its own **Try it** check. If a proposed claim lacks support, preserve the current reading at the level the evidence allows. Review any new atlas sheets separately.
 5. **Adopt.** Switch one reader path at a time after the same logical selection survives a round trip through both builds. Report changed outputs by claim and reason. Keep old parsers, aliases and the prior generated package until every old link either resolves or yields an approved explanation. Roll back by selecting that package and reverting the related registration and mapping together. Preserve user bookmarks.
