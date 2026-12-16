@@ -6,7 +6,23 @@
 
 Make that level of attention the standard for each work. Give it one strong opening, a way to inspect what supports it and a reason to change the view. A short story may be complete on a single page. A century-spanning cycle may need several linked scales. A catalogue entry can be complete without a map.
 
-This is a review and implementation plan against [main at ba46f3b](https://github.com/spincyc/mythograph/tree/ba46f3bd21b881d0ea34af033b80aba3d6713a91). The [recent range](https://github.com/spincyc/mythograph/compare/6a8c5d4...ba46f3b) includes 151 commits and 2,382 changed paths. The proposals and four interactive sketches live in documentation. They do not register collections or change the running atlas.
+## Implementation status
+
+Try [the torn pages](../README.md#finding-your-way) in a full build from this checkout. Open the return to the Second Northern Hall, then follow the links to the reconstructed interview and the damaged journal. The [visit keys](maps.md) distinguish departure from return. The scene strip follows the seven parts of the novel. Journal 2 has its own inset and keeps its original bookmark.
+
+| Area | In this checkout | Still to review |
+|---|---|---|
+| Published sheets | Revised clocks, flow labels, transmission cards, scene indexes, the Veracruz alternative and the theatre interruption. The [guide](representations.md) links to each plate. | Check possible source errors such as Tilly’s fate against the relevant editions. |
+| Reader | The [return tests](../tests/returns_browser.py) follow people, events, items, visits, studies and duplicate comparison destinations. The [offline tests](../tests/offline_browser.py) disconnect the server and reopen both installations. | Proof on physical devices, with assistive technology and in print. |
+| Identity and evidence | The [inventory](inventory.md) reconciles the two registers across 235 groups and exposes all twelve disputes. Nine local captions have explicit identities. The [evidence checks](evidence.md) rebind local source tables and exercise eight cases. | Review the 360 candidate matches and 260 context exceptions. Each decision still needs a check against the individual marks it affects. |
+| Private studies | Open [Mandeville](mandeville.html), [Hamlet](hamlet.html), [The Story of an Hour](the-door.html) and [Natural histories](natural-histories.html) from the checkout. Mandeville compares both Jaffa distances on a schematic. | The geographic fit missed its tolerance. Review all four sheets before registering Mandeville. Repeat the stage test with Othello before sharing its controls. |
+| Connections | All [guided tours](tours.md) and seven paired readings are available on the site and in the complete single file. | Nineteen directions on maps remain manual. Reading limits cover prompts only. Bookmarks omit camera positions. The proposed studies still need individual review. |
+
+The [collection guide](../README.md#collection) records the current catalogue. The private studies add no public sheets. Run the [editorial checks](../README.md#editorial-checks-and-guides) and [browser checks](../README.md#browser-checks) before release.
+
+## Original review
+
+The plan below describes the baseline at [ba46f3b](https://github.com/spincyc/mythograph/tree/ba46f3bd21b881d0ea34af033b80aba3d6713a91). The [reviewed range](https://github.com/spincyc/mythograph/compare/6a8c5d4...ba46f3b) includes 151 commits and 2,382 changed paths. Its counts and failure descriptions refer to that revision.
 
 ## Start with a work
 
@@ -46,7 +62,7 @@ Keep the [earlier ranks](../research/verification-v3/master-runner.md) and the [
 | [41 · Evidence](../research/verification-v6/register.md) | 34 | Keep all 1,383 checks, 323 comparisons of interpretations and the text collation. Use individual check links in the source guides. |
 | [42 · Decisions](../research/verification-v7/register.md) | 16 | Apply the 565 decisions across 141 groups. Reconcile the 365 already edited files before importing any earlier proposal. Keep all 12 disputes visible. |
 
-Several items in the original queue have shipped. All **40 comparative atlases and 402 cards** are present, including the later 15. [Inferred evidence has a label](../atlas/reader/compare.js#L16). Keep the paired Mason & Dixon readings and the earlier regression sets. The **14 tours** have data and tests. They still need a player. **Eight studies** are playable. The other 18 remain candidates. The taxonomy, print calculations, projection fitter, citation formatter, draft scaffold and progress validation each address one part of a reader or author workflow. The [reader review](reader-review.md) lists the missing connections.
+Several items in the original queue have shipped. All **40 comparative atlases and 402 cards** are present, including the later 15. [Inferred evidence has a label](../atlas/reader/compare.js#L16). Keep the paired Mason & Dixon readings and the earlier regression sets. At that revision the **14 tours** had data and tests. The [player](tours.md) now connects them to the reader. **Eight studies** are playable. The other 18 remain candidates. The taxonomy, print calculations, projection fitter, citation formatter, draft scaffold and progress validation each address one part of a reader or author workflow. The [reader review](reader-review.md) lists the missing connections.
 
 ## Delivery order
 

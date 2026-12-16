@@ -2,6 +2,8 @@
 
 [Integration plan](integration-plan.md) · [Source reviews](readings/README.md) · [Natural history studies](natural-histories.html)
 
+> See the [implementation status](integration-plan.md#implementation-status) for changes since this review, including the Piranesi scene strip and the revised transmission layout.
+
 Spoilers throughout. Review of [ba46f3b](https://github.com/spincyc/mythograph/tree/ba46f3bd21b881d0ea34af033b80aba3d6713a91).
 
 A reader of *Piranesi* has a fine question to put to the atlas. How did the torn pages get back to the hall they came from? The [journey](../data/piranesi/piranesi.json#L330) has three stops. The first and last have the same name. The [timeline](../data/piranesi-timeline/geography.json) then takes the reader back years to what the pages reveal. The House in section makes the trip legible. The [concordance](../data/piranesi-concordance/geography.json) fills the page with 56 crosshatched cells. It has no measured text.

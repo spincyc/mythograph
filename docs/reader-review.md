@@ -2,6 +2,8 @@
 
 [Integration plan](integration-plan.md) · [Visual review](visual-review.md) · [Source readings](readings/README.md)
 
+> See the [current implementation](integration-plan.md#implementation-status) and [browser checks](../README.md#browser-checks) for the reader changes since this baseline.
+
 A reader can now find a comparison by its question, follow a verse to the Bible and copy a citation to a sheet. Those are substantial improvements. The next test is whether the reader can return to a particular **interpretation** of a mark, especially when another card uses the same mark.
 
 ## Four failures to reproduce before changing the reader
