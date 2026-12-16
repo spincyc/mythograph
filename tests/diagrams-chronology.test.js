@@ -11,7 +11,7 @@ test("Each chronology and its links point to identifiable scenes, and the volume
     for (const item of [...g.events, ...g.links, g.chronology]) {
       if (item !== g.chronology) assert.ok(item.locator, item.name || item.label);
       assert.ok(item.refs.length > 0);
-      for (const index of item.refs) assert.match(g.sources[index], /^https?:\/\//);
+      for (const index of item.refs) assert.match(g.sources[index], /^https?:\/\/|; checked against an unofficial /);
     }
     for (const file of load(id, "map.json").books) {
       const { title, routes } = load(id, file);

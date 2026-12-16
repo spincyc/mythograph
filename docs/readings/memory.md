@@ -151,7 +151,7 @@ Juturna warns Valeria at House Absolute and reappears at the drowned Citadel. Fo
 
 **Try it** · Selecting both travelers draws one connector for Severian alone. Selecting Juturna alone leaves two numbered marks and no line.
 
-**Encounters and relationships** · In chapter 48, small silver fish leap for scraps as Juturna eats among the Citadel towers. A feeding sketch could trace the falling morsels. Keep the gigantic fish in Severian’s preceding dream out of the observed fauna. [Gene Wolfe · The Urth of the New Sun, chapter XLVIII, Old Lands and New · Readli text](https://readli.net/chitat-online/?b=177907&pg=76)
+**Encounters and relationships** · In chapter 48, small silver fish leap for scraps as Juturna eats among the Citadel towers. A feeding sketch could trace the falling morsels. Keep the gigantic fish in Severian’s preceding dream out of the observed fauna. Gene Wolfe, The Urth of the New Sun (Gollancz and Tor, 1987), chapter XLVIII, Old Lands and New; checked against an unofficial online copy.
 
 <a id="reading-176"></a>
 ### Nightside the Long Sun

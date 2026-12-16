@@ -57,10 +57,12 @@ function volumePlates(worlds) {
       const events = timeline.geography.events.filter(e => !book || e.books?.includes(book));
       expect(events.length, id, "empty chronology");
       aid.timeline = timeline.id;
+      // The last cell is the address, or the citation of an unlinked source.
       function reference(url, label, n) {
-        expect(/^https?:\/\//.test(url), id, "missing sheet source " + n);
-        const i = aid.sources.findIndex(pair => pair[1] === url);
+        expect(url, id, "missing sheet source " + n);
+        const i = aid.sources.findIndex(row => row.at(-1) === url);
         if (i >= 0) return i + 1;
+        if (!/^https?:\/\//.test(url)) return aid.sources.push([url]);
         return aid.sources.push([label + " · " + new URL(url).hostname + " №" + (n + 1), url]);
       }
       aid.chronology = events.slice().sort((a, b) => a.t - b.t).map(e =>

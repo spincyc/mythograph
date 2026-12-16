@@ -18,7 +18,7 @@ Review of 20 checks in 5 groups. Apply these findings when evaluating the earlie
 
 The pilot script moves from Jack in bamboo to the Labrador, the beach and the wrecked fuselage. The aired-scene transcription gives the same progression. The draft and transcription describe the dog’s coloring differently, so keep Labrador without specifying a shade. Arrival at the wreck precedes the in-flight scenes in viewing order.
 
-- [Lost pilot screenplay, opening forest and beach directions at Script Slug](https://assets.scriptslug.com/live/pdf/scripts/lost-101-pilot-2004.pdf#page=7) · text
+- Lost S01E01, Pilot (ABC, 2004), screenplay by J. J. Abrams and Damon Lindelof, draft of 19 April 2004, opening forest and beach directions; checked against an unofficial copy · text
 - [Lost, Pilot part 1, teaser transcribed by Shriftweb](https://lost.shriftweb.org/scripts/101.html) · text
 - [Pilot episode account, Jack’s first moments on the island](https://en.wikipedia.org/wiki/Pilot_%28Lost%29) · guide
 
@@ -40,7 +40,7 @@ The opening directions place the tail in the water and show Eko first bringing Z
 The transcript moves from Juliet’s dispute with Adam through the shaking to the plane breaking apart. Ben, still labeled Gale in the transcript, directs Goodwin toward the tail and Ethan toward the fuselage. The directions identify a Stephen King book, while the episode account gives the title Carrie.
 
 - [Forever Dreaming, A Tale of Two Cities, book club and instructions outside](https://transcripts.foreverdreaming.org/viewtopic.php?t=64600) · text
-- [Springfield, A Tale of Two Cities, opening dialogue from Adam’s objection to the two assignments](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s03e01&tv-show=lost) · text
+- Lost S03E01, A Tale of Two Cities (ABC, 2006), opening dialogue from Adam’s objection to the two assignments; checked against an unofficial transcript · text
 - [A Tale of Two Cities, the book club and Ben’s orders](https://en.wikipedia.org/wiki/A_Tale_of_Two_Cities_%28Lost%29) · guide
 
 <a id="lost-4"></a>
@@ -195,7 +195,7 @@ The Ash Twin log confirms that removing the core disables the project. The endin
 The finale script pairs Templeton’s Pulitzer in scene 75 with Dukie’s addiction in scene 76, then seats Bubbles with Rae and her daughter in scene 84. Andre Royo recalls the upstairs scene in the filmed episode. Dukie requests school money and later reports an amount to the arabber. The script implies a use for the cash without showing a purchase or confirming how much Prez handed over.
 
 - [David Simon, The Wire finale script, green revisions, scenes 16, 75, 76 and 84](https://community.middlebury.edu/~jmittell/The_Wire_5x10_-_-30-.pdf) · text
-- [Season five finale, English dialogue transcription of the notes and calls](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s05e10&tv-show=the-wire) · text
+- The Wire S05E10, –30– (HBO, 2008), the notes and calls; checked against an unofficial transcript · text
 - [Episode account of the closing montage of The Wire](https://en.wikipedia.org/wiki/-30-_%28The_Wire%29) · reference
 - [British GQ, oral history of the finale, Andre Royo on sitting upstairs with the family](https://www.gq-magazine.co.uk/culture/article/the-wire-finale-david-simon) · author
 
@@ -213,7 +213,7 @@ Pete’s call reports an unnamed body. The pilot transcription has him lead the 
 
 - [Twin Peaks Gazette, pilot discovery and identification](https://twinpeaksgazette.com/2017/05/26/twin-peaks-pilot-2/) · guide
 - [Glastonberry Grove, Northwest Passage, shoreline directions and identification](https://www.glastonberrygrove.net/texts/pilot.html) · text
-- [Springfield, US pilot, Pete’s report and the identification](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e01&tv-show=twin-peaks) · text
+- Twin Peaks, US pilot (ABC, 1990), Pete’s report and the identification; checked against an unofficial transcript · text
 
 <a id="twin-peaks-2"></a>
 ### 2. Season 2, episode 22, also called Episode 29, the Great Northern
@@ -245,8 +245,8 @@ The screenplay identifies Teresa’s ring and has Leland carrying the wrapped La
 
 The Part 17 transcript ends the forest sequence with a scream before Julee Cruise sings. Part 18 repeats the sound cues just after Dougie’s homecoming. Matching images show Cooper losing Laura in both parts, and the altered fishing scene with Pete belongs to Part 17. Index one disappearance first after the portrait in Part 17 and link the Part 18 marker to that event as a reprise.
 
-- [Springfield, The Return Part 17, forest cues after Sarah’s cries](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s03e17&tv-show=twin-peaks) · text
-- [Springfield, The Return Part 18, reprise after Dougie comes home](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s03e18&tv-show=twin-peaks) · text
+- Twin Peaks: The Return, Part 17 (Showtime, 2017), forest cues after Sarah’s cries; checked against an unofficial transcript · text
+- Twin Peaks: The Return, Part 18 (Showtime, 2017), reprise after Dougie comes home; checked against an unofficial transcript · text
 - [Twin Peaks Blog, Agent Cooper Loses Laura Palmer, paired frames from Parts 17 and 18](https://twinpeaksblog.com/2024/06/02/twin-peaks-location-agent-cooper-loses-laura-palmer/) · reference
 - [Twin Peaks Blog, Pete Martell Has Gone Fishing, pilot and Part 17 frames](https://twinpeaksblog.com/2020/02/19/twin-peaks-location-pete-martell-has-gone-fishing/) · reference
 - [Part 17, altered discovery and disappearance in the woods](https://en.wikipedia.org/wiki/Part_17_%28Twin_Peaks%29) · guide
@@ -259,7 +259,7 @@ The Part 17 transcript ends the forest sequence with a scream before Julee Cruis
 
 The sound directions mark two indistinct replies from an unseen man. Alice Tremond supplies the name Chalfont and denies knowing Sarah Palmer. After Cooper asks the year, the transcript gives a call of Laura’s name, a scream and static. Accounts of the blackout and whisper image supply no answer about the year, the unseen man’s identity or the success of Cooper’s plan.
 
-- [Springfield, Part 18, doorstep replies, question and final sound cues](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s03e18&tv-show=twin-peaks) · text
+- Twin Peaks: The Return, Part 18 (Showtime, 2017), doorstep replies, question and final sound cues; checked against an unofficial transcript · text
 - [Wikiquote, Twin Peaks, Part 18, transcribed exchange between Cooper and Carrie Page](https://en.wikiquote.org/wiki/Twin_Peaks) · text
 - [Part 18, reprise of the woods and the door at the Palmer house](https://en.wikipedia.org/wiki/Part_18_%28Twin_Peaks%29) · guide
 - [Talk Film Society, Parts 17 and 18, the whisper over the credits](https://talkfilmsociety.com/television/tv-recap-twin-peaks-the-return-part-17-and-part-18) · criticism

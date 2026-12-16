@@ -309,8 +309,9 @@ function html(value) {
 
 function references(sources) {
   return '<ul class="sources">' + sources.map(({ label, url, kind }) => {
-    check(/^https?:\/\//i.test(url), "Unsupported citation URL");
-    return '<li><a rel="noreferrer" href="' + html(url) + '">' + html(label) + "</a> · " + html(kind) + "</li>";
+    check(url === undefined || /^https?:\/\//i.test(url), "Unsupported citation URL");
+    const title = url ? '<a rel="noreferrer" href="' + html(url) + '">' + html(label) + "</a>" : html(label);
+    return "<li>" + title + " · " + html(kind) + "</li>";
   }).join("") + "</ul>";
 }
 

@@ -46,7 +46,7 @@ Ilana’s party exposes Locke’s body outside the statue while someone wearing 
 <a id="lost-7"></a>
 **Season 6, The End, church**
 
-Christian tells Jack the people here died at different times and made this meeting place together. The reunion has no shared date of death to assign to the island narrative. When Jack asks why the others are present at this moment, Christian also questions whether the word now applies here. The scene gives Jack an order of discovery without placing the meeting on an island clock. [9 · guide](https://en.wikipedia.org/wiki/The_End_%28Lost%29) [10 · reference](https://www.digitalspy.com/tv/ustv/a557960/lost-showrunners-explain-ending-they-were-not-dead-the-whole-time/) [12 · text](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s06e17&tv-show=lost)
+Christian tells Jack the people here died at different times and made this meeting place together. The reunion has no shared date of death to assign to the island narrative. When Jack asks why the others are present at this moment, Christian also questions whether the word now applies here. The scene gives Jack an order of discovery without placing the meeting on an island clock. [9 · guide](https://en.wikipedia.org/wiki/The_End_%28Lost%29) [10 · reference](https://www.digitalspy.com/tv/ustv/a557960/lost-showrunners-explain-ending-they-were-not-dead-the-whole-time/) 12 · text
 
 ### Competing readings
 
@@ -56,7 +56,7 @@ Christian explicitly distinguishes the times of their deaths. At PaleyFest Linde
 
 **Assessment**
 
-Keep the credit sequence as evidence of reception. The church scene and creator testimony outweigh it as evidence for what happened on the island. [9 · guide](https://en.wikipedia.org/wiki/The_End_%28Lost%29) [10 · reference](https://www.digitalspy.com/tv/ustv/a557960/lost-showrunners-explain-ending-they-were-not-dead-the-whole-time/) [11 · community](https://www.reddit.com/r/lost/comments/14v8zzg) [12 · text](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s06e17&tv-show=lost)
+Keep the credit sequence as evidence of reception. The church scene and creator testimony outweigh it as evidence for what happened on the island. [9 · guide](https://en.wikipedia.org/wiki/The_End_%28Lost%29) [10 · reference](https://www.digitalspy.com/tv/ustv/a557960/lost-showrunners-explain-ending-they-were-not-dead-the-whole-time/) [11 · community](https://www.reddit.com/r/lost/comments/14v8zzg) 12 · text
 
 **Evidence limits**
 
@@ -75,7 +75,7 @@ The final exchange was checked in a dialogue transcript. Other episode accounts 
 9. [The End, Christian’s explanation at the church](https://en.wikipedia.org/wiki/The_End_%28Lost%29) · guide
 10. [Digital Spy reports Lindelof and Cuse’s PaleyFest explanation](https://www.digitalspy.com/tv/ustv/a557960/lost-showrunners-explain-ending-they-were-not-dead-the-whole-time/) · reference
 11. [r/lost viewer on the original end credits and confusion about the crash](https://www.reddit.com/r/lost/comments/14v8zzg) · community
-12. [The End, transcript of Christian and Jack in the church, dialogue at the close](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s06e17&tv-show=lost) · text
+12. Lost S06E17, The End (ABC, 2010), Christian and Jack in the church, dialogue at the close; checked against an unofficial transcript · text
 
 <a id="obra-dinn"></a>
 ## Return of the Obra Dinn
@@ -202,22 +202,22 @@ The launch display comparison uses a community transcription of game text across
 <a id="rashomon-1"></a>
 **Wife’s testimony, continuity shots 250–253**
 
-The husband stares. The woman moves out of frame and the scene cuts to the courtyard. She reports fainting and describes what she saw on waking. Preserve the gap in the witness graph. A movement followed by testimony about its aftermath leaves the decisive act off screen. [1 · text](https://thesuccessfulscreenwriter.com/wp-content/uploads/Rashomon-Continuity-Script.pdf)
+The husband stares. The woman moves out of frame and the scene cuts to the courtyard. She reports fainting and describes what she saw on waking. Preserve the gap in the witness graph. A movement followed by testimony about its aftermath leaves the decisive act off screen. 1 · text
 
 <a id="rashomon-2"></a>
 **Husband’s account through the medium, shots 303–305**
 
-The husband begins falling in the woods. The medium completes his movement in court with the priest and woodcutter behind her. The voice reports an unidentified visitor removing the missing object. The cut never places the medium in the woods or identifies the visitor. [1 · text](https://thesuccessfulscreenwriter.com/wp-content/uploads/Rashomon-Continuity-Script.pdf)
+The husband begins falling in the woods. The medium completes his movement in court with the priest and woodcutter behind her. The voice reports an unidentified visitor removing the missing object. The cut never places the medium in the woods or identifies the visitor. 1 · text
 
 <a id="rashomon-3"></a>
 **Woodcutter’s revised account, shots 307–311 and 389**
 
-At the gate the commoner presses the woodcutter to tell what he saw. The priest initially objects to hearing more. The continuity text specifies an absence of music for the new forest account. The allegation of theft later comes from the commoner at the gate. Keep the setting separate from the court testimony. [1 · text](https://thesuccessfulscreenwriter.com/wp-content/uploads/Rashomon-Continuity-Script.pdf) [2 · criticism](https://www.criterion.com/current/posts/920)
+At the gate the commoner presses the woodcutter to tell what he saw. The priest initially objects to hearing more. The continuity text specifies an absence of music for the new forest account. The allegation of theft later comes from the commoner at the gate. Keep the setting separate from the court testimony. 1 · text [2 · criticism](https://www.criterion.com/current/posts/920)
 
 <a id="rashomon-4"></a>
 **The child at the gate, shots 398–405**
 
-The priest resists, the woodcutter mentions his six children and the priest apologizes. Crying stops and music begins as the child changes hands. The proposal can mark a visible transfer while treating the man’s family history as a report. [1 · text](https://thesuccessfulscreenwriter.com/wp-content/uploads/Rashomon-Continuity-Script.pdf)
+The priest resists, the woodcutter mentions his six children and the priest apologizes. Crying stops and music begins as the child changes hands. The proposal can mark a visible transfer while treating the man’s family history as a report. 1 · text
 
 ### Competing readings
 
@@ -227,7 +227,7 @@ An r/flicks viewer wonders if this is the woodcutter’s own child, linking the 
 
 **Assessment**
 
-The priest’s changed attitude is explicit. Care or atonement requires fewer assumptions than a prior abandonment by this man. The offer cannot certify his account of the death. [1 · text](https://thesuccessfulscreenwriter.com/wp-content/uploads/Rashomon-Continuity-Script.pdf) [2 · criticism](https://www.criterion.com/current/posts/920) [3 · community](https://www.reddit.com/r/flicks/comments/ddje6p/question_about_the_ending_of_rashomon_spoilers/)
+The priest’s changed attitude is explicit. Care or atonement requires fewer assumptions than a prior abandonment by this man. The offer cannot certify his account of the death. 1 · text [2 · criticism](https://www.criterion.com/current/posts/920) [3 · community](https://www.reddit.com/r/flicks/comments/ddje6p/question_about_the_ending_of_rashomon_spoilers/)
 
 **Evidence limits**
 
@@ -235,7 +235,7 @@ The shot numbers and sound cues belong to the continuity document. They were not
 
 ### Sources
 
-1. [English continuity script, shots 250–253, 303–311 and 389–405](https://thesuccessfulscreenwriter.com/wp-content/uploads/Rashomon-Continuity-Script.pdf) · text
+1. Rashomon, English continuity script, shots 250–253, 303–311 and 389–405, published in Donald Richie, ed., Rashomon: Akira Kurosawa, Director (Rutgers University Press, 1987); checked against an unofficial copy that names no edition · text
 2. [Alexander Sesonske’s Criterion essay on time, truth and human goodness](https://www.criterion.com/current/posts/920) · criticism
 3. [r/flicks question about the amulet and the child’s parentage](https://www.reddit.com/r/flicks/comments/ddje6p/question_about_the_ending_of_rashomon_spoilers/) · community
 
@@ -249,27 +249,27 @@ The shot numbers and sound cues belong to the continuity document. They were not
 <a id="the-wire-1"></a>
 **Season 1, The Target and Sentencing**
 
-At the courthouse McNulty identifies D’Angelo as Avon’s cousin when describing the Franklin Terrace crew to Phelan. D’Angelo already asks about his uncle in the pilot. The finale explicitly calls him Avon’s nephew. Keep the nephew relationship and flag the early discrepancy raised by viewers. [1 · text](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e01&tv-show=the-wire) [2 · community](https://www.reddit.com/r/TheWire/comments/lsmxgg) [3 · text](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e13&tv-show=the-wire)
+At the courthouse McNulty identifies D’Angelo as Avon’s cousin when describing the Franklin Terrace crew to Phelan. D’Angelo already asks about his uncle in the pilot. The finale explicitly calls him Avon’s nephew. Keep the nephew relationship and flag the early discrepancy raised by viewers. 1 · text [2 · community](https://www.reddit.com/r/TheWire/comments/lsmxgg) 3 · text
 
 <a id="the-wire-2"></a>
 **Season 2, Collateral Damage**
 
-Valchek’s quarrel with Sobotka about a parish window leads him to request a detail naming Frank. A different jurisdictional argument uses the three-hour window for the deaths in the container to place the ship past the Key Bridge. Keep the parish grievance and the city’s responsibility for the deaths distinct. [4 · publisher](https://tv.apple.com/us/episode/collateral-damage/umc.cmc.6u9o5p1yqjbhs9zng0p9kqgf7?showId=umc.cmc.73x6fvjkh3m9uq42w1f97pxop) [5 · text](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e02&tv-show=the-wire)
+Valchek’s quarrel with Sobotka about a parish window leads him to request a detail naming Frank. A different jurisdictional argument uses the three-hour window for the deaths in the container to place the ship past the Key Bridge. Keep the parish grievance and the city’s responsibility for the deaths distinct. [4 · publisher](https://tv.apple.com/us/episode/collateral-damage/umc.cmc.6u9o5p1yqjbhs9zng0p9kqgf7?showId=umc.cmc.73x6fvjkh3m9uq42w1f97pxop) 5 · text
 
 <a id="the-wire-3"></a>
 **Season 3, Dead Soldiers and Moral Midgetry**
 
-Colvin stands by the Western’s weekly felony figures despite pressure to reconsider. Later the Deacon asks about water, toilets, heat and treatment at Hamsterdam. These omissions matter when the proposal uses crime numbers to assess the experiment. [6 · text](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s03e03&tv-show=the-wire) [7 · text](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s03e08&tv-show=the-wire) [8 · community](https://www.reddit.com/r/TheWire/comments/1j1n4qt)
+Colvin stands by the Western’s weekly felony figures despite pressure to reconsider. Later the Deacon asks about water, toilets, heat and treatment at Hamsterdam. These omissions matter when the proposal uses crime numbers to assess the experiment. 6 · text 7 · text [8 · community](https://www.reddit.com/r/TheWire/comments/1j1n4qt)
 
 <a id="the-wire-4"></a>
 **Season 4, That’s Got His Own**
 
-The school deficit appears as $54 million in the debate over state money and city control, then as $50 million when a program outside standardized testing is threatened. Preserve the two reports without inventing a payment or a second audit. [9 · text](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s04e12&tv-show=the-wire)
+The school deficit appears as $54 million in the debate over state money and city control, then as $50 million when a program outside standardized testing is threatened. Preserve the two reports without inventing a payment or a second audit. 9 · text
 
 <a id="the-wire-5"></a>
 **Season 5, finale, newsroom and confrontation with McNulty**
 
-Templeton invokes his notes as proof. Alma tells Gus the pad was empty. McNulty’s admission that he placed a call supplies a separate challenge to Templeton’s story. Track who learns each piece of evidence. [10 · text](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s05e10&tv-show=the-wire) [11 · guide](https://thewire.fandom.com/wiki/-30-)
+Templeton invokes his notes as proof. Alma tells Gus the pad was empty. McNulty’s admission that he placed a call supplies a separate challenge to Templeton’s story. Track who learns each piece of evidence. 10 · text [11 · guide](https://thewire.fandom.com/wiki/-30-)
 
 <a id="the-wire-6"></a>
 **Season 5, closing montage**
@@ -284,7 +284,7 @@ Other viewers question what happens to people concentrated in the designated zon
 
 **Assessment**
 
-Show the source neighborhood and the receiving blocks together. The local gains and the concentration of risk can both be real, and neither establishes the net effect. [6 · text](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s03e03&tv-show=the-wire) [7 · text](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s03e08&tv-show=the-wire) [8 · community](https://www.reddit.com/r/TheWire/comments/1j1n4qt)
+Show the source neighborhood and the receiving blocks together. The local gains and the concentration of risk can both be real, and neither establishes the net effect. 6 · text 7 · text [8 · community](https://www.reddit.com/r/TheWire/comments/1j1n4qt)
 
 **Evidence limits**
 
@@ -292,16 +292,16 @@ Unofficial dialogue transcriptions can preserve a discrepancy without settling w
 
 ### Sources
 
-1. [The Target, English dialogue transcription, courthouse and later family references](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e01&tv-show=the-wire) · text
+1. The Wire S01E01, The Target (HBO, 2002), courthouse and later family references; checked against an unofficial transcript · text
 2. [r/TheWire viewers comparing the two kinship terms in the pilot](https://www.reddit.com/r/TheWire/comments/lsmxgg) · community
-3. [Sentencing, English dialogue transcription naming D’Angelo](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e13&tv-show=the-wire) · text
+3. The Wire S01E13, Sentencing (HBO, 2002), the naming of D’Angelo; checked against an unofficial transcript · text
 4. [Apple TV episode description for Collateral Damage](https://tv.apple.com/us/episode/collateral-damage/umc.cmc.6u9o5p1yqjbhs9zng0p9kqgf7?showId=umc.cmc.73x6fvjkh3m9uq42w1f97pxop) · publisher
-5. [Collateral Damage, English dialogue transcription on the two windows](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e02&tv-show=the-wire) · text
-6. [Dead Soldiers, English dialogue transcription of the weekly review](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s03e03&tv-show=the-wire) · text
-7. [Moral Midgetry, English dialogue transcription on missing services](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s03e08&tv-show=the-wire) · text
+5. The Wire S02E02, Collateral Damage (HBO, 2003), the two windows; checked against an unofficial transcript · text
+6. The Wire S03E03, Dead Soldiers (HBO, 2004), the weekly review; checked against an unofficial transcript · text
+7. The Wire S03E08, Moral Midgetry (HBO, 2004), the missing services; checked against an unofficial transcript · text
 8. [r/TheWire debate on the goals and effects of Colvin’s experiment](https://www.reddit.com/r/TheWire/comments/1j1n4qt) · community
-9. [That’s Got His Own, English dialogue transcription of both deficit reports](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s04e12&tv-show=the-wire) · text
-10. [Season five finale, English dialogue transcription of the notes and calls](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s05e10&tv-show=the-wire) · text
+9. The Wire S04E12, That’s Got His Own (HBO, 2006), both deficit reports; checked against an unofficial transcript · text
+10. The Wire S05E10, –30– (HBO, 2008), the notes and calls; checked against an unofficial transcript · text
 11. [The Wire Wiki on the finale and Alma’s report to Gus](https://thewire.fandom.com/wiki/-30-) · guide
 12. [Episode account of the closing montage of The Wire](https://en.wikipedia.org/wiki/-30-_%28The_Wire%29) · reference
 
@@ -428,22 +428,22 @@ The contents comparison applies to the cited English collection. Other selection
 <a id="invisible-cities-1"></a>
 **Chapter V, Trading Cities 4 and Cities and Eyes 3**
 
-The residents of Ersilia remove their houses, leave the strings marking relationships and build elsewhere. After seven days the traveler at Baucis still cannot see the city high above. Their adjacency as cities 27 and 28 establishes a reading order without establishing a road. [1 · text](https://tehne.com/assets/i/upload/library/italo-calvino-invisible-cities-1974.pdf)
+The residents of Ersilia remove their houses, leave the strings marking relationships and build elsewhere. After seven days the traveler at Baucis still cannot see the city high above. Their adjacency as cities 27 and 28 establishes a reading order without establishing a road. 1 · text
 
 <a id="invisible-cities-2"></a>
 **Chapter VI, opening and closing dialogues**
 
-Polo admits the implicit comparison with Venice and fears losing it through words. Later the garden behind closed eyes competes with Kublai’s picture of two beggars searching rubbish. Polo admits garden and wasteland together and cannot settle which is inside the other. Mark the beggars as a hypothesis. [1 · text](https://tehne.com/assets/i/upload/library/italo-calvino-invisible-cities-1974.pdf) [3 · criticism](https://discovery.ucl.ac.uk/id/eprint/10153784/)
+Polo admits the implicit comparison with Venice and fears losing it through words. Later the garden behind closed eyes competes with Kublai’s picture of two beggars searching rubbish. Polo admits garden and wasteland together and cannot settle which is inside the other. Mark the beggars as a hypothesis. 1 · text [3 · criticism](https://discovery.ucl.ac.uk/id/eprint/10153784/)
 
 <a id="invisible-cities-3"></a>
 **Chapter VII, Cities and the Dead 3**
 
-Eusapia below begins as a copy of the city above. The hooded brothers report innovations below, which the living then imitate. The claim that the dead built the upper city comes as rumor. Give the two directions distinct sources and degrees of certainty. [1 · text](https://tehne.com/assets/i/upload/library/italo-calvino-invisible-cities-1974.pdf)
+Eusapia below begins as a copy of the city above. The hooded brothers report innovations below, which the living then imitate. The claim that the dead built the upper city comes as rumor. Give the two directions distinct sources and degrees of certainty. 1 · text
 
 <a id="invisible-cities-4"></a>
 **Chapter IX, after Berenice**
 
-The numbered sequence ends with Berenice. The last exchange continues through possible cities and the present inferno. The proposal’s separate index of 55 city descriptions and 18 framing conversations preserves that second ending. [1 · text](https://tehne.com/assets/i/upload/library/italo-calvino-invisible-cities-1974.pdf) [2 · author](https://arsenal.arch.ethz.ch/site/assets/files/55381/voluptas-j09arwqebl87e18egvta-pdf.pdf#page=2)
+The numbered sequence ends with Berenice. The last exchange continues through possible cities and the present inferno. The proposal’s separate index of 55 city descriptions and 18 framing conversations preserves that second ending. 1 · text [2 · author](https://arsenal.arch.ethz.ch/site/assets/files/55381/voluptas-j09arwqebl87e18egvta-pdf.pdf#page=2)
 
 ### Competing readings
 
@@ -453,7 +453,7 @@ In the Columbia lecture Calvino claims a double conclusion. The continuing searc
 
 **Assessment**
 
-Keep the final exchange intact. Treat the central position of Baucis as a prompt to compare possible motives and leave the ethics of its elevation open. [1 · text](https://tehne.com/assets/i/upload/library/italo-calvino-invisible-cities-1974.pdf) [2 · author](https://arsenal.arch.ethz.ch/site/assets/files/55381/voluptas-j09arwqebl87e18egvta-pdf.pdf#page=2)
+Keep the final exchange intact. Treat the central position of Baucis as a prompt to compare possible motives and leave the ethics of its elevation open. 1 · text [2 · author](https://arsenal.arch.ethz.ch/site/assets/files/55381/voluptas-j09arwqebl87e18egvta-pdf.pdf#page=2)
 
 **Evidence limits**
 
@@ -461,7 +461,7 @@ These checks use Weaver’s translation and Calvino’s lecture. The sequence ca
 
 ### Sources
 
-1. [Calvino, Invisible Cities in William Weaver’s translation, chapters V–VII and IX](https://tehne.com/assets/i/upload/library/italo-calvino-invisible-cities-1974.pdf) · text
+1. Italo Calvino, Invisible Cities, tr. William Weaver (Harcourt Brace, 1974), chapters V–VII and IX; checked against an unofficial scan · text
 2. [Italo Calvino’s Columbia lecture on the construction and double conclusion of Invisible Cities](https://arsenal.arch.ethz.ch/site/assets/files/55381/voluptas-j09arwqebl87e18egvta-pdf.pdf#page=2) · author
 3. [Sophia Psarra on the role of Venice and the framing dialogues](https://discovery.ucl.ac.uk/id/eprint/10153784/) · criticism
 

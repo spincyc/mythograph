@@ -43,7 +43,8 @@ function markKey([cue, subject]) {
 
 function sources(items, at) {
   for (const src of items) {
-    expect(src?.label && /^https?:\/\//.test(src.url) && URL.canParse(src.url), at, "invalid source");
+    expect(src?.label && (!Object.hasOwn(src, "url") || /^https?:\/\//.test(src.url) && URL.canParse(src.url)),
+      at, "invalid source");
   }
   return items;
 }

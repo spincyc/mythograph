@@ -252,12 +252,12 @@ def audit(browser, standalone):
                 await _MR.openWork(id, {fromHash: true});
                 const reader = get("#workReader");
                 if (!reader.open || get("#workTitle").textContent !== title ||
-                    !get("#workEvidence") || !get(".work-field a[href]") ||
+                    !get("#workEvidence") || !get(".work-field")?.textContent.trim() ||
                     (!work.marks && !get("#workOpen")) || (work.plate && !get("#workStudy")))
                     throw Error("Incomplete reader for " + id);
                 if (work.basis) {
                     if (!get(".volume-listed") || !get(".work-jottings li") || get("#volumePlates svg, #workFigure") ||
-                        !get("#volumePlates a[href]") || reader.scrollWidth > reader.clientWidth + 1)
+                        !get("#volumePlates ol li") || reader.scrollWidth > reader.clientWidth + 1)
                         throw Error("Reading list entry shows a figure or lacks its notes: " + id);
                     listed++;
                     continue;
@@ -267,7 +267,7 @@ def audit(browser, standalone):
                     const view = tab.dataset.layer;
                     const figure = get("#volumeFigure");
                     if (!figure.querySelector('svg [tabindex="0"]') ||
-                        !get("#volumeDetail a[href]") || !get("#volumeIndex").length ||
+                        !get("#volumeDetail .volume-cites").textContent.trim() || !get("#volumeIndex").length ||
                         reader.scrollWidth > reader.clientWidth + 1)
                         throw Error("Invalid or clipped " + view + " for " + id);
                     views++;

@@ -544,17 +544,17 @@ Page numbers follow the freely distributed Feedbooks files, including the combin
 <a id="dark-1"></a>
 **Season 1, episode 10, Alpha and Omega, Tannhaus’s shop**
 
-The Stranger sees two states of the same apparatus. Tannhaus can finish the younger one because the older example has been brought to him. The shop contains two objects one could point to at that moment, yet the device route needs only one history. The information that completes the design circulates within it. [1 · guide](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e10&tv-show=dark-2017) [2 · criticism](https://andphilosophy.com/2020/07/06/time-travel-and-causal-loops-in-dark/)
+The Stranger sees two states of the same apparatus. Tannhaus can finish the younger one because the older example has been brought to him. The shop contains two objects one could point to at that moment, yet the device route needs only one history. The information that completes the design circulates within it. 1 · guide [2 · criticism](https://andphilosophy.com/2020/07/06/time-travel-and-causal-loops-in-dark/)
 
 <a id="dark-2"></a>
 **Season 1, episode 10, the passage and bunker, with the later Claudia account**
 
-Netflix’s machine and cave entries O06E3 and O25E4 both place the Stranger’s closure on November 12, 1986. C28E17 says Claudia instructed him to close it in 2019. C22E2 places the Jonas seen by Helge in 1986. Give the two action descriptions greater weight for the closure date. Neither the instruction nor the boy’s position independently locates the adult in that shot. [3 · reference](https://dark.netflix.io/version/1653376168543/js/2.js) [1 · guide](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e10&tv-show=dark-2017)
+Netflix’s machine and cave entries O06E3 and O25E4 both place the Stranger’s closure on November 12, 1986. C28E17 says Claudia instructed him to close it in 2019. C22E2 places the Jonas seen by Helge in 1986. Give the two action descriptions greater weight for the closure date. Neither the instruction nor the boy’s position independently locates the adult in that shot. [3 · reference](https://dark.netflix.io/version/1653376168543/js/2.js) 1 · guide
 
 <a id="dark-3"></a>
 **Season 2, episode 6, An Endless Cycle, Michael’s studio and the woods**
 
-Michael has to ask which letter Jonas means. Jonas’s attempt to prevent his father’s death supplies information Michael needs to write the message. Michael then recalls the guide to the caves. Entry C01C02C03E5 distinguishes the Jonas who loses Mikkel in the woods from the later Jonas who steps in and takes him to 1986. [4 · guide](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e06&tv-show=dark-2017) [3 · reference](https://dark.netflix.io/version/1653376168543/js/2.js)
+Michael has to ask which letter Jonas means. Jonas’s attempt to prevent his father’s death supplies information Michael needs to write the message. Michael then recalls the guide to the caves. Entry C01C02C03E5 distinguishes the Jonas who loses Mikkel in the woods from the later Jonas who steps in and takes him to 1986. 4 · guide [3 · reference](https://dark.netflix.io/version/1653376168543/js/2.js)
 
 <a id="dark-4"></a>
 **Season 3, episode 7, Between the Time, the cradle and the adoption**
@@ -587,10 +587,10 @@ The photograph and watch check uses a selected English dialogue transcription. I
 
 ### Sources
 
-1. [Springfield transcript, Alpha and Omega, Tannhaus and the Stranger](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e10&tv-show=dark-2017) · guide
+1. Dark S01E10, Alpha and Omega (Netflix, 2017), Tannhaus and the Stranger; checked against an unofficial transcript · guide
 2. [Blackwell Philosophy and Pop Culture, Time Travel and Causal Loops in Dark](https://andphilosophy.com/2020/07/06/time-travel-and-causal-loops-in-dark/) · criticism
 3. [Netflix, Dark official guide, English character and object entries by identifier](https://dark.netflix.io/version/1653376168543/js/2.js) · reference
-4. [Springfield transcript, An Endless Cycle, Michael’s account of the caves](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e06&tv-show=dark-2017) · guide
+4. Dark S02E06, An Endless Cycle (Netflix, 2019), Michael’s account of the caves; checked against an unofficial transcript · guide
 5. [TV Guide, the finale, the Tannhaus family and the third world](https://www.tvguide.com/news/dark-season-3-ending-explained-recap/) · guide
 6. [TheWrap, Claudia’s explanation and the apocalypse](https://www.thewrap.com/dark-netflix-season-3-finale-series-ending-time-loop-explained-german-tannhaus/) · criticism
 7. [r/DarK, Was the scene between Claudia and Adam really the first time?](https://www.reddit.com/r/DarK/comments/1u8iqyw/spoilers_s3_was_the_scene_between_claudia_and/) · community
@@ -671,12 +671,12 @@ The opening flood is directly available. The later entries rely chiefly on part 
 <a id="zafon-1"></a>
 **The Shadow of the Wind, Jacinta’s account and the two crypt scenes, Spanish PDF pages 157, 186 and 251**
 
-Jacinta’s story places Penélope Aldaya’s birth in spring 1903. Daniel sees 1902–1919 under her name, and the later account repeats those dates beside David Aldaya’s 1919 inscription. The genealogy study’s competing dates survive a second check. Both sightings concern the same marker, so they supply only one inscription as evidence. [1 · text](https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf)
+Jacinta’s story places Penélope Aldaya’s birth in spring 1903. Daniel sees 1902–1919 under her name, and the later account repeats those dates beside David Aldaya’s 1919 inscription. The genealogy study’s competing dates survive a second check. Both sightings concern the same marker, so they supply only one inscription as evidence. 1 · text
 
 <a id="zafon-2"></a>
 **The Shadow of the Wind, Nuria’s manuscript, Spanish PDF pages 246–247**
 
-Miquel’s body reaches the morgue with Carax’s passport and a copy of his novel. The police misread Fortuny’s distress as confirmation. Fumero recognizes Miquel and signs the false identification anyway. The passport explains the mistake, while Fumero’s interest in having a legally dead adversary explains its persistence. [1 · text](https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf) [2 · guide](https://www.litcharts.com/lit/the-shadow-of-the-wind/summary)
+Miquel’s body reaches the morgue with Carax’s passport and a copy of his novel. The police misread Fortuny’s distress as confirmation. Fumero recognizes Miquel and signs the false identification anyway. The passport explains the mistake, while Fumero’s interest in having a legally dead adversary explains its persistence. 1 · text [2 · guide](https://www.litcharts.com/lit/the-shadow-of-the-wind/summary)
 
 <a id="zafon-3"></a>
 **The Angel’s Game, act 1 chapters 7 and 24 and the 1945 epilogue**
@@ -714,7 +714,7 @@ The Spanish file establishes an internal date discrepancy in that copy. Other ed
 
 ### Sources
 
-1. [Carlos Ruiz Zafón, La sombra del viento, Spanish university-hosted text, pages 157, 186 and 246–251](https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf) · text
+1. Carlos Ruiz Zafón, La sombra del viento (Planeta, 2001), Spanish text; checked against an unofficial copy, its PDF pages 157, 186 and 246–251 · text
 2. [LitCharts, The Shadow of the Wind, Nuria and the passport](https://www.litcharts.com/lit/the-shadow-of-the-wind/summary) · guide
 3. [Penguin Random House, The Angel’s Game, questions on Samson, Dickens and Corelli](https://www.penguinrandomhouse.com/books/158824/the-angels-game-by-carlos-ruiz-zafon/readers-guide/) · publisher
 4. [SuperSummary, The Angel’s Game, the commission and epilogue](https://www.supersummary.com/the-angels-game/summary/) · guide

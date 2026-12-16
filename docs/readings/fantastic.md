@@ -396,7 +396,7 @@ Firx’s route ends at Kauchique. The note mentions his removal, but the timelin
 
 **Try it** · Advance from cave to extraction to manse. Show Firx attached, then Cugel free, then a distinct creature controlling Iucounu.
 
-**Encounters and relationships** · Pair two host portraits. Firx grips Cugel’s liver before Zaraides removes him. At the manse a white claw in Iucounu’s mouth betrays a second creature controlling his brain. Use a dotted line to the brain in Cugel’s portrait, where takeover remains only a danger Zaraides describes. [Jack Vance · The Manse of Iucounu · Fantasy and Science Fiction, July 1966, pp. 113–115 and 121–123](https://galacticjourney.org/stories/Fantasy__Science_Fiction_v031n01_1966-07_PDF.pdf#page=120)
+**Encounters and relationships** · Pair two host portraits. Firx grips Cugel’s liver before Zaraides removes him. At the manse a white claw in Iucounu’s mouth betrays a second creature controlling his brain. Use a dotted line to the brain in Cugel’s portrait, where takeover remains only a danger Zaraides describes. Jack Vance, The Manse of Iucounu, Fantasy and Science Fiction, July 1966 (Mercury Press), pp. 113–115 and 121–123; checked against an unofficial scan.
 
 <a id="reading-169"></a>
 ### Cugel's Saga

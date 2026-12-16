@@ -72,7 +72,7 @@ Banks dates the discovery of Earth to 1977 and describes his decision to make th
 
 Tannhaus explains in the shop that the two examples are the same device in different conditions. He credits the future example with making construction possible. The timeline and Stranger’s route now distinguish completing the younger machine from repairing the older one.
 
-- [Springfield transcript, Alpha and Omega, Tannhaus and the Stranger](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e10&tv-show=dark-2017) · guide
+- Dark S01E10, Alpha and Omega (Netflix, 2017), Tannhaus and the Stranger; checked against an unofficial transcript · guide
 - [Netflix Dark guide, O06E2, A Strange Visitor](https://dark.netflix.io/version/1653376168543/js/2.js) · publisher
 
 **Atlas edits** · [dark-timeline/geography.json](../../data/dark-timeline/geography.json) · [dark-winden/season-1.json](../../data/dark-winden/season-1.json)
@@ -85,7 +85,7 @@ Tannhaus explains in the shop that the two examples are the same device in diffe
 Netflix O06E3 and O25E4 explicitly date the closure to November 12, 1986. C28E17 dates an instruction to 2019, and C22E2 locates the younger Jonas. The timeline, season route and Winden map now use 1986 for the action and preserve 2019 as the conflicting instruction. The dialogue alone cannot date every cut of the montage.
 
 - [Netflix Dark guide, O06E3, O25E4, C28E17 and C22E2](https://dark.netflix.io/version/1653376168543/js/2.js) · publisher
-- [Springfield transcript, Alpha and Omega, Tannhaus and the Stranger](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e10&tv-show=dark-2017) · guide
+- Dark S01E10, Alpha and Omega (Netflix, 2017), Tannhaus and the Stranger; checked against an unofficial transcript · guide
 
 **Atlas edits** · [dark-timeline/geography.json](../../data/dark-timeline/geography.json) · [dark-timeline/vol-01-season-1-nov-2019-1986-1953.json](../../data/dark-timeline/vol-01-season-1-nov-2019-1986-1953.json) · [dark-winden/season-1.json](../../data/dark-winden/season-1.json)
 
@@ -96,7 +96,7 @@ Netflix O06E3 and O25E4 explicitly date the closure to November 12, 1986. C28E17
 
 Michael asks which letter Jonas means and recognizes the visitor as the one who led him through the caves. The guide separates the Jonas who loses Mikkel from the older Jonas who steps in. Both season maps now distinguish these two encounters and Michael’s unwritten letter.
 
-- [Springfield transcript, An Endless Cycle, Michael’s account of the caves](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e06&tv-show=dark-2017) · guide
+- Dark S02E06, An Endless Cycle (Netflix, 2019), Michael’s account of the caves; checked against an unofficial transcript · guide
 - [Netflix Dark guide, C01C02C03E5, What Really Happened](https://dark.netflix.io/version/1653376168543/js/2.js) · publisher
 - [TV Guide chronology, June and November 2019](https://www.tvguide.com/news/features/105aade5-3f8d-4d2b-9927-11c205732f18/) · guide
 

@@ -28,7 +28,7 @@ September confirms eight housing towers. A reader’s assignment of one to the A
 
 **Try it** · The map must show no invented indoor shortcut or designated administrative tower.
 
-**Encounters and relationships** · During September’s walk outside the Plex, the narrator describes rats and roaches on the unseen roof called Tar City. In January Virgil encounters rats at a tunnel junction and bats overhead in a side passage. Pair a reported habitat with witnessed encounters, leaving migration uncharted. [Lib.ru · The Big U, September exterior walk and January tunnel chase, English transcription, edition unverified](https://www.lib.ru/INOFANT/STEFENSON/big_u.txt)
+**Encounters and relationships** · During September’s walk outside the Plex, the narrator describes rats and roaches on the unseen roof called Tar City. In January Virgil encounters rats at a tunnel junction and bats overhead in a side passage. Pair a reported habitat with witnessed encounters, leaving migration uncharted. Neal Stephenson, The Big U (Vintage, 1984), September exterior walk and January tunnel chase; checked against an unofficial English transcription, edition unverified.
 
 <a id="reading-576"></a>
 ### Zodiac

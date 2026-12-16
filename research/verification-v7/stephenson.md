@@ -384,7 +384,7 @@ Silver reports that Captain Napier, Dr. Nkruma and the narrator recognize the sh
 
 The transcription places the skyscrapers outside the golf course that encircles the wall of Intramuros. Mindshare occupies one tower and Teeb’s family apartment, where Jipi stays, occupies the fiftieth floor of another. That apartment doubles as an informal Yapese consulate. Reverse the index’s floor assignment, leaving the office floor unspecified pending collation with Forbes.
 
-- [Jipi and the Paranoid Chip, account of the Intramuros wall, golf course and towers, independent transcription](https://blog.wrouesnel.com/posts/jipi-and-the-paranoid-chip/files/Neal%20Stephenson%20Jipi%20and%20the%20Paranoid%20Chip.html) · text
+- Neal Stephenson, Jipi and the Paranoid Chip (Forbes, 7 July 1997), account of the Intramuros wall, golf course and towers; checked against an unofficial transcription · text
 - [Jipi, plot index with sourcing warning](https://en.wikipedia.org/wiki/Jipi_and_the_Paranoid_Chip) · reference
 
 <a id="shorter-works-5"></a>

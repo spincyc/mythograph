@@ -52,7 +52,7 @@ test("every work read here has browsable source-linked views, and each view hold
       assert.equal(new Set(rows.map(r => r.key)).size, rows.length, w.id);
       for (const r of rows) {
         assert.ok(r.label && r.meta && r.detail && r.refs.length, w.id + " " + view);
-        for (const n of r.refs) assert.match(aid.sources[n - 1][1], /^https?:\/\//i, w.id);
+        for (const n of r.refs) assert.match(aid.sources[n - 1].at(-1), /^https?:\/\/|; checked against an unofficial /i, w.id);
         if (view === "genealogy") assert.ok(["parent", "union", "kin", "descent", "claim"].includes(r.kind), w.id);
         if (view === "routes") for (const name of [r.a, r.b])
           assert.ok((data.atlas || notes.atlas).some(p => p.label === name), w.id + " " + name);
@@ -77,7 +77,7 @@ test("chronology jumps return to the exact dated witness on the matching shelf",
     for (const [i, [date, name, note, refs, , locator]] of chronology.entries()) {
       const e = scoped[i];
       assert.deepEqual([date, name, note, locator], [e.date, e.name, e.note, e.locator]);
-      assert.deepEqual(refs.map(n => sources[n - 1][1]), e.refs.map(n => g.sources[n]));
+      assert.deepEqual(refs.map(n => sources[n - 1].at(-1)), e.refs.map(n => g.sources[n]));
     }
   }
 });
@@ -200,7 +200,7 @@ test("the map index partitions every spatial record, preserving stop order, sour
       const volume = chart.books[row.bi], trip = volume.routes[row.ri];
       if (w.book) assert.equal(volume.title, w.book);
       assert.equal(trip.name, row.label);
-      assert.deepEqual(row.refs.map(n => w.aid.sources[n - 1][1]), trip.refs.map(n => volume.sources[n]));
+      assert.deepEqual(row.refs.map(n => w.aid.sources[n - 1].at(-1)), trip.refs.map(n => volume.sources[n]));
       assert.deepEqual(trip.stops, row.stops);
       for (const k of trip.stops.keys())
         assert.equal(row.breaks[k] || null, trips.breakBefore(chart, trip, k));

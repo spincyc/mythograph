@@ -13,7 +13,7 @@ test("Each scene has evidence, a locator and a stop in the correct volume", () =
   for (const id of ["piranesi", "bas-lag", "little-big", "aegypt", "between-two-fires", "coldfire", "dying-earth"]) {
     const { g, books } = sheet(id);
     for (const item of [g.chronology, ...g.events, ...g.links]) {
-      assert.ok(item.refs.length && item.refs.every(i => g.sources[i]?.startsWith("https://")), id);
+      assert.ok(item.refs.length && item.refs.every(i => /^https:\/\/|; checked against an unofficial /.test(g.sources[i])), id);
       if (item !== g.chronology) assert.ok(item.locator.length > 3, id);
     }
     for (const book of books) {
