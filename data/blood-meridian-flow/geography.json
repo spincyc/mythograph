@@ -25,13 +25,13 @@
     { "name": "San Antonio (Bexar)", "at": [300, 622], "major": true, "note": "Spring 1849 (Ch. 3): After the Mennonite's warning, the Kid joins Captain White's 45-man unlawful filibuster expedition." },
     { "name": "Bolson de Mapimi", "at": [381, 622], "major": true, "note": "June 1849 (Ch. 4-5): Comanche lancers annihilate White's filibusters (45 down to 8, then Kid and Sproule alone)." },
     { "name": "Chihuahua Contract", "at": [461, 622], "major": true, "note": "Early July 1849 (Ch. 6-7): Governor Angel Trias contracts Glanton's 24-rider company under Ley Quinta at 100 pesos per Apache scalp." },
-    { "name": "Corralitos & Janos", "at": [541, 622], "note": "Mid-July 1849 (Ch. 7-10): Delaware scouts lift the company to its peak of 26; Black Jackson decapitates White Jackson; Tobin tells the Malpais volcano tale." },
+    { "name": "Corralitos & Janos", "at": [541, 622], "note": "Mid-July 1849 (Ch. 7-11): Delaware scouts lift the company to its peak of 26; Black Jackson decapitates White Jackson; Tobin tells the Malpais volcano tale; Webster refuses to let Holden draw him." },
     { "name": "Lake Guzman", "at": [623, 622], "major": true, "note": "Mid-July 1849 (Ch. 12): Gileño Apache encampment slaughtered on the dry lake bed; scout McGill slain; 120+ scalps harvested." },
     { "name": "Chihuahua Triumph", "at": [705, 622], "major": true, "note": "July 21-August 15, 1849 (Ch. 13): Verified historical gold banquet and ride-out before indiscriminate slaughter triggers an 8,000-peso bounty." },
     { "name": "Gallego & Hueco Tanks", "at": [783, 622], "note": "Autumn 1849 (Ch. 13-14): Judge Holden sketches ancient rock art into his ledger and scrapes it from the stone." },
     { "name": "Jesus Maria", "at": [857, 622], "major": true, "note": "December 1849 (Ch. 14): High Sierra Madre silver town (7,450 ft); drunken slaughter and quicksilver carnage shrink the outlaw band to 20." },
     { "name": "Sierra Madre Burning Tree", "at": [930, 622], "note": "Winter 1849-50 (Ch. 15): General Elias's cavalry ambushes the gang; the Kid spares wounded Dick Shelby during arrow-lot executions." },
-    { "name": "Santa Cruz & Tucson", "at": [1005, 622], "note": "February-March 1850 (Ch. 16-17): Outrider Bathcat is slain by Apaches; Webster refuses Holden's portrait; Holden delivers his War is God sermon." },
+    { "name": "Santa Cruz & Tucson", "at": [1005, 622], "note": "February-March 1850 (Ch. 16-17): Outrider Bathcat is slain by Apaches; Holden delivers his War is God sermon." },
     { "name": "Yuma Crossing", "at": [1084, 622], "major": true, "note": "April 23, 1850 (Ch. 18-19): Caballo en Pelo's Quechan warriors wipe out Glanton, Black Jackson, and Dr. Lincoln at dawn; 3 fugitives flee." },
     { "name": "Alamo Mucho & San Diego", "at": [1158, 622], "note": "May 1850 (Ch. 20-21): Naked Holden under a rawhide parasol hunts the desert well; Toadvine sells his hat and splits north; Tobin vanishes." },
     { "name": "Los Angeles", "at": [1222, 622], "major": true, "note": "June 1850 (Ch. 22): Davy Brown and Louis Toadvine hang on the Los Angeles gallows; the Kid acquires Brown's dried human ear-scapular." },
@@ -135,14 +135,14 @@
         "place": "Corralitos & Janos",
         "placeLines": ["Corralitos", "& Janos"],
         "date": "Mid-Jul '49",
-        "chapter": "Ch. 7-10",
+        "chapter": "Ch. 7-11",
         "weight": 1.12,
         "strength": 26,
         "phase": "glanton",
         "metric": 4520,
         "secondaryMetric": 20,
         "major": false,
-        "note": "Delaware scouts boost the company to its peak of 26; Black Jackson beheads White Jackson; Tobin recounts Holden's Malpais volcano gunpowder alchemy."
+        "note": "Delaware scouts boost the company to its peak of 26; Black Jackson beheads White Jackson; Tobin recounts Holden's Malpais volcano gunpowder alchemy; Webster refuses to let Holden draw him (Ch. 11)."
       },
       {
         "id": "lake-guzman",
@@ -226,7 +226,7 @@
         "metric": 2400,
         "secondaryMetric": 222,
         "major": false,
-        "note": "Outrider Bathcat is mutilated by Apaches; Webster refuses Holden's ledger sketch; Holden preaches 'War is God' by the desert campfire."
+        "note": "Outrider Bathcat is mutilated by Apaches; Holden preaches 'War is God' by the desert campfire."
       },
       {
         "id": "yuma-ferry",
@@ -456,8 +456,8 @@
         "badgeDx": 34,
         "color": "#1d4a63",
         "stops": [
-          { "stage": "gallego-hueco", "text": "Sketches & erases Hueco Tanks art (Ch. 13-14)", "align": "start", "labelDx": 9, "note": "Judge Holden copies prehistoric pictographs into his leather ledger and scrapes the original stone clean." },
-          { "stage": "santa-cruz-tucson", "text": "Webster refuses portrait ('all the world in a book')", "align": "start", "labelDx": 9, "note": "Marcus Webster forbids Holden from sketching him, insisting no man can put all the world in a book." }
+          { "stage": "corralitos-janos", "text": "Webster refuses portrait (Ch. 11)", "align": "start", "labelDx": 9, "note": "Marcus Webster forbids Holden from sketching him, insisting no man can put all the world in a book." },
+          { "stage": "gallego-hueco", "text": "Sketches & erases Hueco Tanks art (Ch. 13-14)", "align": "start", "labelDx": 9, "note": "Judge Holden copies prehistoric pictographs into his leather ledger and scrapes the original stone clean." }
         ]
       }
     ],
@@ -989,7 +989,7 @@
       {
         "id": "holden-erased-ledger",
         "label": "Holden's Erased-Art Ledger",
-        "note": "Traces Holden's sketchbook provenance across Hueco Tanks pictographs and Webster's refusal at Santa Cruz.",
+        "note": "Traces Holden's sketchbook provenance from Webster's refusal in the first campaign (Ch. 11) to the Hueco Tanks pictographs.",
         "lens": "art-ledger"
       }
     ]
