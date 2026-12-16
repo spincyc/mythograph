@@ -48,7 +48,11 @@
 .volume-references { border-block: 1px solid var(--line); padding-block: 12px; font-size: 14px; }
 .volume-references summary { font-weight: 650; cursor: pointer; color: var(--green); }
 .volume-references li { margin-block: 6px; }
+@media (min-width: 901px) {
+  #volumePlates.tall .volume-note { position: sticky; top: 68px; }
+}
 @media (max-width: 900px) {
+  #volumePlates.tall #volumeFigure { overflow-y: auto; max-height: 62vh; }
   .volume-spread { grid-template-columns: 100%; gap: 5px; }
   .volume-intro { flex-direction: column; align-items: start; }
   .volume-sheets { max-width: 100%; }

@@ -2,7 +2,7 @@
 
 The [work directory](works.md) lists the views and entry counts for each work. Start with **All works** and filter by visual aid. Open a title, choose a view, and select a mark for the full label, passage or scene, interpretation and supporting source. **Scope and sources** describes the coverage and gives the complete source list for that volume. The separate collection evidence preserves the earlier findings and any later reviews.
 
-Try the [households in *Hamlet*](https://spincyc.github.io/mythograph/#work/hamlet?view=genealogy), the [Dublin sites in *Ulysses*](https://spincyc.github.io/mythograph/#work/ulysses?view=atlas), or the [terms in Genesis](https://spincyc.github.io/mythograph/#work/bible-gen?view=words). The hosted links require the corresponding build. The same fragments work in a standalone build.
+Start with [who holds power in *The Wire*](https://spincyc.github.io/mythograph/#work/the-wire-season-3?view=power) or [war and home in *War and Peace*](https://spincyc.github.io/mythograph/#work/war-and-peace?view=lives). Then try the [households in *Hamlet*](https://spincyc.github.io/mythograph/#work/hamlet?view=genealogy), the [Dublin sites in *Ulysses*](https://spincyc.github.io/mythograph/#work/ulysses?view=atlas), or the [terms in Genesis](https://spincyc.github.io/mythograph/#work/bible-gen?view=words). The hosted links require the corresponding build. The same fragments work in a standalone build.
 
 **Search this view** matches the whole index, including notes and entries beyond the visible window. Press Enter for the first result or choose any match. Arrow keys move through a focused diagram. Home and End select the first and last entries. The link in the address bar follows a selection. **Save SVG** exports the current window with its witness and source in the SVG description. The full index stays in the reader.
 
@@ -17,12 +17,16 @@ A view appears only when there is enough to show. Records that fall short stay o
 | Genealogy | Five people joined in one family. Smaller families join **Connections**. |
 | Connections | Four links |
 
+**Who holds power** and **War and home** are drawn for particular works. They appear only where someone has written the [figure record](../data/figures) behind them, and they open first.
+
 Works known only from blurbs, reviews or catalogue records are on the **reading list**. They keep their notes and sources and have no figures until someone reads the work closely. A work record marks this with `"basis": "notice"` or `"basis": "register"`.
 
 ## What each view means
 
 | View | How to read it |
 | --- | --- |
+| Who holds power | *The Wire*. Each row is a post, from the mayor’s office to a street corner. Each bar is a holder, and the mark at its end says how they lost the post. The season you are reading is enlarged. Overlapping bars in one row are rivals. Select a bar to light up every post the same person holds. Vertical lines show what else changes in those episodes. A dotted stretch means that the sources name no holder. |
+| War and home | *War and Peace*. Scenes run down the page in the order of the novel, with war on the left and home on the right. Five threads follow Nicholas, Andrew, Pierre, Natasha and Mary across. They meet in the middle when the war reaches a household. A dashed line is a letter. Rows are evenly spaced, so use the strip at the top for the true scale of years. |
 | Timeline | The strip spans the volume’s sequence of records. The highlighted window expands nearby entries. Adjacent marks can be separated by years, a change of narrator or a jump between manuscripts. A bibliographical sequence follows documents about a work. |
 | Route maps | Search a mapped volume by traveller or by any stop. Select a stop to see a local crop, then select it again to see the whole route. Breaks and estimated passages follow the collection atlas. **Follow on the atlas** opens that sheet with the traveller selected. |
 | Atlas | A geographic inset uses modern or proposed reference points where a site can be identified. **Setting grid** aligns place rows with the scenes that name a setting, or with attested legs where scene locations are unavailable. It also holds the places without coordinates. A dot can record an allusion, a memory or a comparison. Open the entry to see what the connection means. |
@@ -62,7 +66,7 @@ For each of the 73 Bible books the tracks mark **verses containing** each word, 
 
 ## Editing and verification
 
-The work ID joins [the work records](../data/works) to [the visual records](../data/plates). Use local one-based source numbers. Every entry has a focus, a specific scope note, sources and a sequence. Optional place coordinates follow the order longitude, latitude. Scene and leg endpoints match the exact name of a place in the same work. A second [gazetteer](../data/volume-locations.json) can add a separately cited coordinate without replacing the literary witness. The [validator](../engine/plates.js) checks membership, row shape, bounds, source indexes and references. Bible views instead join the [book data](../data/bible), [term lists](../data/bible/threads.json) and [lineage records](../research/bible-v2/bible-genealogies.json).
+The work ID joins [the work records](../data/works) to [the visual records](../data/plates). Use local one-based source numbers. Every entry has a focus, a specific scope note, sources and a sequence. Optional place coordinates follow the order longitude, latitude. Scene and leg endpoints match the exact name of a place in the same work. A second [gazetteer](../data/volume-locations.json) can add a separately cited coordinate without replacing the literary witness. The [validator](../engine/plates.js) checks membership, row shape, bounds, source indexes and references. A [figure record](../data/figures) names the works it belongs to and numbers its own sources. Its [validator](../engine/figures.js) checks episodes, the order of holders, the order of news and every reference. Bible views instead join the [book data](../data/bible), [term lists](../data/bible/threads.json) and [lineage records](../research/bible-v2/bible-genealogies.json).
 
 The normal build runs locally without fetching sources. To reproduce the comparison files, use the exact editions named in the reports. Save Gutenberg files in `.scratch/text/` as `NUMBER.txt` and the [eBible archive](https://ebible.org/Scriptures/engDRA_html.zip) as `.scratch/dra.zip`. The land script expects [Natural Earth v5.1.2 GeoJSON](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_land.geojson).
 

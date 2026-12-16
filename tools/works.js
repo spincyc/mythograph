@@ -9,7 +9,7 @@ const { slug } = require("../engine/styles");
 
 const root = path.resolve(__dirname, "..");
 const repo = "https://github.com/spincyc/mythograph/blob/main/";
-const { volumePlates, locations } = require("./volume-plates");
+const { volumePlates, locations, figures } = require("./volume-plates");
 const { tables } = require("../atlas/reader/volume-figure");
 const plates = {
   382: ["mandeville", "Jerusalem in sight"],
@@ -104,6 +104,7 @@ function packWorks(corpus, { single = false, worlds } = {}) {
       "works", "incomplete corpus");
     const ids = new Set(entries.map(w => w.id));
     for (const key of Object.keys(locations)) expect(ids.has(key), key, "unknown work in locations");
+    for (const key of figures.keys()) expect(ids.has(key), key, "unknown work in figures");
   }
   const groupsById = Object.fromEntries(Object.values(sections).flatMap(s =>
     Object.entries(s.groups).map(([id, group]) => [id, group.title])));

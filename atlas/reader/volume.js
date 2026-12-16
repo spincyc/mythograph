@@ -36,7 +36,7 @@
     const views = Object.keys(names).filter(v => data[v]?.length);
     // Follow an older link to the view that now holds the same record.
     const holds = v => data[v].some(r => r.key === point);
-    let view = views.includes(initial) ? initial : views.find(v => point && holds(v)) || "timeline";
+    let view = views.includes(initial) ? initial : views.find(v => point && holds(v)) || views[0];
     let i = Math.max(0, data[view].findIndex(r => r.key === point)), zoom = 0;
     let matrix = false;
     const last = {};
@@ -58,6 +58,11 @@
         const degree = counts.get(a) + counts.get(b) + (kind === "parent" || kind === "descent" ? 3 : 0);
         if (degree > high) { last[v] = j; high = degree; }
       });
+    }
+    // Open on the season's hardest fall, a death before an arrest.
+    if (data.power) {
+      const falls = how => data.power.findIndex(r => r.until === aid.power.part && r.how === how);
+      last.power = Math.max(0, falls("killed") < 0 ? falls("jailed") : falls("killed"));
     }
     if (!point) i = last[view] || 0;
     const btn = (v, j, caption) =>
@@ -94,6 +99,7 @@
       ${remarks(notes, source)}
       <details class="volume-references"><summary>Scope and sources · ${aid.sources.length}</summary>
         <p>${esc(aid.limit)}</p>
+        ${[aid.power, aid.lives].map(s => s ? "<p>" + esc(s.note) + "</p>" : "").join("")}
         ${land ? '<p>Modern coastlines from <a target="_blank" rel="noopener noreferrer" href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/">Natural Earth, 1∶50 million</a>. Local detail is approximate. Feature credits accompany each pin, including GeoNames and STEPBible (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) and Pleiades (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>). Arrows connect documented stops without tracing the exact path.</p>' : ""}
         <ol>${aid.sources.map((_, j) => "<li>" + source(j + 1) + "</li>").join("")}</ol>
       </details>`;
@@ -125,6 +131,26 @@
         const j = data.atlas ? data.atlas.findIndex(p => p.label === place) : -1;
         return j < 0 ? "" : btn("atlas", j, "Locate · " + place);
       };
+      if (view === "power") {
+        const seat = data.power.filter(r => r.seat === row.seat), k = seat.indexOf(row);
+        const add = (r, caption) => { if (r) links += btn("power", data.power.indexOf(r), caption); };
+        add(seat[k - 1], "Before · " + seat[k - 1]?.label);
+        add(seat[k + 1], "Next · " + seat[k + 1]?.label);
+        for (const r of data.power) if (r !== row && r.label === row.label && r.seat !== row.seat) add(r, "Also · " + r.meta);
+      }
+      if (view === "lives") {
+        const find = label => data.lives.findIndex(r => r.label === label);
+        for (const [a, b, means] of aid.lives.news) {
+          if (a === row.label) links += btn("lives", find(b), "Carried by " + means + " · " + b);
+          if (b === row.label) links += btn("lives", find(a), "News of · " + a);
+        }
+        const next = new Map();
+        for (const name of row.people) {
+          const j = data.lives.findIndex((r, k) => k > i && r.people.includes(name));
+          if (j > 0) next.set(j, [...next.get(j) || [], name]);
+        }
+        for (const [j, names] of next) links += btn("lives", j, names.join(", ") + " next · " + data.lives[j].label);
+      }
       if (view === "timeline" && row.place) links += jump(row.place);
       if (view === "routes") links += jump(row.a) + jump(row.b);
       if (view === "atlas" && land) {
@@ -203,6 +229,19 @@
     // Wide families keep readable names and scroll inside the frame. Stay put
     // while the selected pair is in sight, otherwise centre it.
     function frame(again, left, top) {
+      // A tall figure scrolls in its own box on a phone, so the note stays
+      // near. On a wide page, the reader follows a selection made elsewhere.
+      const tall = view === "lives";
+      root.classList.toggle("tall", tall);
+      if (tall) {
+        const inner = box.scrollHeight > box.clientHeight + 4;
+        const pane = inner ? box : box.closest("dialog");
+        if (inner) box.scrollTop = again ? top : 0;
+        const mark = box.querySelector('[tabindex="0"]').getBoundingClientRect();
+        const y = mark.top - pane.getBoundingClientRect().top;
+        const hidden = y < (inner ? 0 : 80) || y + mark.height > pane.clientHeight;
+        if (hidden && (inner || again)) pane.scrollTop += y - pane.clientHeight / 2;
+      }
       const svg = view === "genealogy" && box.querySelector("svg");
       const span = svg ? svg.viewBox.baseVal.width / (small ? 358 : 730) : 1;
       const wide = span > 1 && !whole;
@@ -260,6 +299,8 @@
       const geo = view === "atlas" && row.lon !== undefined;
       const extra = geo ? [row.lat + "°", row.lon + "°"].join(", ") : row.form;
       $("volumeHint").textContent = {
+        power: "Select a bar to see how the post changed hands.",
+        lives: "Select a scene to follow the people in it.",
         timeline: "Select a scene or a position on the strip.",
         paths: "Select a stop for a local view. Select it again for the full route.",
         chronology: "Use the full sheet for parallel strands.",

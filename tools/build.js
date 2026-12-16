@@ -64,6 +64,7 @@ const READER_MODULES = [
   "compositor.js",
   "catalogue.js",
   "work-figure.js",
+  "source-figure.js",
   "volume-figure.js",
   "volume.js",
   "works.js",

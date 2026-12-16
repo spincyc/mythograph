@@ -2,7 +2,8 @@
 // the visible window, have the same identities in print and offline builds.
 (() => {
   "use strict";
-  const names = { timeline: "Timeline", paths: "Route maps", atlas: "Atlas", routes: "Journeys", genealogy: "Genealogy",
+  const special = typeof module !== "undefined" && module.exports ? require("./source-figure") : _MR.sourceFigure;
+  const names = { power: "Who holds power", lives: "War and home", timeline: "Timeline", paths: "Route maps", atlas: "Atlas", routes: "Journeys", genealogy: "Genealogy",
     network: "Connections", chronology: "Chronology", words: "Concordance" };
   const types = { parent: "Parentage", union: "Partners", kin: "Kinship", descent: "Listed descent",
     bond: "Association", contrast: "Comparison", transmission: "Transfer", claim: "Contested" };
@@ -51,6 +52,7 @@
   function shelve(aid, listed) {
     const data = {};
     const add = (view, item) => (data[view] ??= []).push(item);
+    for (const view of Object.keys(special.rows)) if (aid[view]) data[view] = special.rows[view](aid[view]);
     for (const [meta, label, detail, ref, place, form] of aid.events)
       add("timeline", { meta, label, detail, refs: [ref], place, form });
     for (const [label, meta, detail, ref, lon, lat] of aid.places || []) {
@@ -133,6 +135,7 @@
     const desc = esc(meta + " · " + label);
     return `<g data-view="${view}" data-point="${i}" role="button" tabindex="${selected ? 0 : -1}" aria-label="${desc}" aria-pressed="${selected}"><title>${desc}</title>${content}</g>`;
   }
+  const kit = { path, rect, dot, text, mid, hit, ink: { pine, teal, copper, rule, light } };
   const startAt = (n, current, size) => Math.max(0, Math.min(n - size, current - Math.floor(size / 2)));
   const arrow = (x, y, color) => `<path d="M${x - 4} ${y - 8}l4 8 4 -8Z" fill="${color}"/>`;
 
@@ -832,7 +835,7 @@
   function figure(work, data, view, i, { small = false, land, zoom = 0, matrix = false } = {}) {
     const window = small ? 358 : 730, rows = data[view];
     const renderer = { timeline: sequence, paths: sequence, chronology: sequence, genealogy: family, network: associates,
-      routes: journeys, atlas: geography, words }[view];
+      routes: journeys, atlas: geography, words }[view] || special.draw[view].bind(null, kit);
     const { h, ink, legend, width } = renderer({ view, rows, i, w: window, small, land, data, aid: work.aid, zoom, matrix });
     const w = width || window;
     const title = work.title + " · " + names[view];

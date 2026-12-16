@@ -66,7 +66,7 @@ async function open(id) {
   run("state");
   const reader = context._MR;
   Object.assign(reader, { workFigure: () => "", showToast: assert.fail, shelves: new Map(), atlasData: { title: "" } });
-  for (const name of ["volume-figure", "volume", "works"]) run(name);
+  for (const name of ["source-figure", "volume-figure", "volume", "works"]) run(name);
   await reader.bindWorks();
   await reader.openWork(id, { fromHash: true });
   return { reader, html: ["workArticle", "volumePlates", "volumeDetail"].map(key => elements[key].innerHTML) };

@@ -1,12 +1,38 @@
 // Assemble one volume at a time. Keep every source index local to its work,
 // including the shelf chronology, whose references are originally zero-based.
 const { validateSubject } = require("../engine/plates");
+const { validateFigure } = require("../engine/figures");
+const fs = require("node:fs");
 const path = require("node:path");
 const trips = require("../atlas/journeys");
 const { expect, record, list, number, string, readJSON } = require("../engine/validation");
 const loadData = file => readJSON(path.join(__dirname, "../data", file + ".json"));
 const locations = loadData("volume-locations");
 const counts = require("../research/volume-review/concordances.json");
+
+// Views drawn for one work, or for the parts of one series.
+const figures = new Map();
+for (const file of fs.readdirSync(path.join(__dirname, "../data/figures")).sort()) {
+  if (!file.endsWith(".json")) continue;
+  const record = { ...validateFigure(loadData("figures/" + file.slice(0, -5)), "figures/" + file), file };
+  for (const id of Object.keys(record.works)) {
+    expect(!figures.has(id), "figures/" + file, "second figure for " + id);
+    figures.set(id, record);
+  }
+}
+
+// Number the figure's sources after the plate's, reusing any it already cites.
+function addFigure(aid, id) {
+  if (!figures.has(id)) return;
+  const { view, works, sources, file, ...data } = figures.get(id);
+  const numbers = sources.map(row => {
+    const i = aid.sources.findIndex(([, url]) => url === row[1]);
+    return i < 0 ? aid.sources.push(row) : i + 1;
+  });
+  aid[view] = { ...data, part: works[id] };
+  if (view === "power") aid.power.terms = data.terms.map(row => [...row.slice(0, 7), row[7].map(n => numbers[n - 1])]);
+  else aid[view].source = numbers[0];
+}
 
 function addLocations(aid, id) {
   const sites = locations[id];
@@ -45,6 +71,7 @@ function volumePlates(worlds) {
     expect(plate, id, "missing volume data");
     const aid = { ...plate, sources: [...plate.sources] };
     addLocations(aid, id);
+    addFigure(aid, id);
     if (counts[id]) {
       aid.frequency = counts[id];
       expect(aid.sources[0][1] === counts[id].url, id, "wrong concordance edition");
@@ -93,4 +120,4 @@ function volumePlates(worlds) {
   };
 }
 
-module.exports = { volumePlates, locations };
+module.exports = { volumePlates, locations, figures };
