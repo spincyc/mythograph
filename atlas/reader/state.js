@@ -16,6 +16,7 @@ var _MR = (() => {
     String(s || "")
       .toLowerCase()
       .normalize("NFD")
+      .replaceAll("æ", "ae")
       .replace(/[\u0300-\u036f'’]/g, "")
       .replace(/[-.\s]+/g, " ")
       .trim();

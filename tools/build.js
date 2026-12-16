@@ -2184,6 +2184,7 @@ function build(options = {}) {
 
 if (require.main === module) cli("build", build);
 module.exports = {
+  companions,
   renderHTML,
   buildSite,
   build,
