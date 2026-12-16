@@ -24,9 +24,15 @@ def check(browser, source, embedded, width, shots):
     page.on("request", lambda r: errors.append(r.url) if r.url.startswith(("http:", "https:")) else None)
     page.goto(source.resolve().as_uri())
     if embedded:
-        page.locator("#openStudies").click()
+        # A plate opens its own study. The gallery keeps the others beside it.
+        page.click('#kinds [data-kind="study"]')
+        page.locator('#shelves a[href="#study/names"]').click()
         page.wait_for_selector("#bibleDialog iframe")
         gallery, = page.main_frame.child_frames
+        gallery.wait_for_selector("iframe")
+        opened, = gallery.child_frames
+        opened.locator('a[href="../index.html"]').click()
+        expect(gallery.locator("iframe")).to_have_count(0)
     else:
         gallery = page.main_frame
     expect(gallery.locator(".plate")).to_have_count(len(CONTROLS))

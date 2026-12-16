@@ -1159,8 +1159,6 @@
       updateViewMetrics();
       schedule(true);
     } else if (!$("library").hidden) {
-      MR.clearSpotlightCache();
-      if (MR.spotlightShelf) MR.renderSpotlight(MR.spotlightShelf, MR.spotlightStyle);
       if (MR.resumeThumbPump) MR.resumeThumbPump();
     }
   }

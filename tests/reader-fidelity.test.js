@@ -4,17 +4,19 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { library } = require("../tools/data");
 const { renderHTML } = require("../tools/build");
+const { shelfCounts } = require("../tools/inventory");
 const layout = require("../atlas/render/timeline-layout");
 
-test("catalogue counts titles once, distinguishes seasons and keeps overviews apart", () => {
+test("shelves count titles once, distinguish seasons, keep overviews apart and cite only their own sources", () => {
   const data = library({
     vectorOnly: true,
     ids: ["earthsea", "earthsea-timeline", "dark-winden", "dark-timeline", "ulysses", "ulysses-timeline"],
   });
   const model = JSON.parse(renderHTML(data).match(/id="atlas-data">([^<]+)<\/script>/)[1]);
-  assert.deepEqual(model.shelfCounts.Earthsea, { book: 6 });
-  assert.deepEqual(model.shelfCounts.Dark, { season: 3 });
-  assert.deepEqual(model.shelfCounts.Ulysses, { overview: 1, part: 5 });
+  const counts = shelfCounts(data.worlds);
+  assert.deepEqual(counts.Earthsea, { book: 6 });
+  assert.deepEqual(counts.Dark, { season: 3 });
+  assert.deepEqual(counts.Ulysses, { overview: 1, part: 5 });
   const sources = model.worlds.flatMap((w) => [w.geography.sources, ...w.books.map((b) => b.sources)]).flat();
   assert.ok(Object.keys(model.citations).length > 0);
   assert.ok(Object.keys(model.citations).every((url) => sources.includes(url)));

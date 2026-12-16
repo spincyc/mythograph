@@ -3,8 +3,8 @@
 
 Exercises:
 1. Lazy-loaded --site build via CDP Fetch interception (zero port binding required):
-   - Works landing page, lazy reading records, atlas tab and pure-SVG <img class="cover-img"> thumbnails
-   - Region filtering in #catalogFilter, debounced global search, lazy world hydration
+   - Library plates as lazily loaded images, with figures, studies and earlier addresses left unrequested
+   - Kinds and region filtering in the library, debounced global search, lazy world hydration
    - Muted-route state fixes, Space button guard, Books of Babel live "All 64 Ringdoms" toggle
    - Memory reclamation (library <-> reader canvas zeroing) and per-process RSS profiling
 2. Standalone --vector-only offline HTML build (zero network requests)
@@ -218,17 +218,15 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
                     return
             raise AssertionError(f"Timed out waiting for {expr}")
 
-        def show_atlases():
-            wait_for("document.getElementById('showAtlases')?.getClientRects().length")
-            eval_js(cdp, sid, "document.getElementById('showAtlases').click()")
-            wait_for("""document.querySelector('#showAtlases[aria-pressed=true]') &&
-                document.getElementById('workDirectory').hidden &&
-                document.querySelector('.folio:not([hidden])')?.getClientRects().length""")
+        # A study can share a collection's title, and a plate can show any sheet.
+        # Ask for the collection and follow the link to its first sheet.
+        find = "_MR.libraryEntries().find(e => e.sheets && e.title === %s).el"
 
-        wait_for("""window.atlasData?._worksUrl &&
-            document.querySelector('#showWorks[aria-pressed=true]')?.getClientRects().length &&
-            document.getElementById('workList')?.childElementCount &&
-            document.getElementById('workDirectory')?.getClientRects().length""")
+        def open_collection(title):
+            wait_for("!document.getElementById('library').hidden && document.querySelector('#shelves a')?.getClientRects().length")
+            eval_js(cdp, sid, find % json.dumps(title) + ".querySelector('.holding-parts a').click()")
+
+        wait_for("window.atlasData?.library && document.querySelector('#shelves img')?.getClientRects().length")
         load_s = time.perf_counter() - t0
         cdp.pump(0.5)
 
@@ -239,39 +237,33 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         })()""")
 
         manifest = json.loads((site_dir / "data" / "manifest.json").read_text(encoding="utf-8"))
-        assert manifest["_worksUrl"] == "data/works.json" and "corpus" not in manifest
-        assert "data/works.json" in cdp.served_paths
-        index = json.loads((site_dir / manifest["_worksUrl"]).read_text(encoding="utf-8"))
-        assert len(index["entries"]) == manifest["workCount"] > 0
-        assert set(index["subjects"]) == {w["subject"] for w in index["entries"]}
-        # Only the index is needed to browse. Each subject file must resolve
-        # every entry advertised for it, including the corresponding evidence.
-        assert not any(p.startswith("data/works/") for p in cdp.served_paths)
-        for subject in index["subjects"]:
-            section = json.loads((site_dir / "data" / "works" / f"{subject}.json").read_text(encoding="utf-8"))
-            works = [w for w in index["entries"] if w["subject"] == subject]
-            assert set(section["records"]) == {w["id"] for w in works}, subject
-            assert set(section["groups"]) == {w["group"] for w in works}, subject
-        show_atlases()
+        # The index of earlier addresses, the figures and the studies wait until asked for.
+        assert not any(p.startswith(("data/links", "data/figures", "data/studies")) for p in cdp.served_paths)
+        for entry in manifest["library"]:
+            assert (site_dir / entry["img"]).is_file(), entry["id"]
+            folder, suffix = {"figure": ("figures", ".json"), "study": ("studies", ".html")}.get(entry["kind"], (None, None))
+            if folder and entry.get("works"):
+                assert (site_dir / "data" / folder / (entry["id"] + suffix)).is_file(), entry["id"]
+        assert not (site_dir / "data/works").exists() and not (site_dir / "data/works.json").exists()
         # The manifest advertises the catalogue without embedding or prefetching it.
         assert "data/taxonomy.json" not in cdp.served_paths
         assert "taxonomy" not in manifest and manifest["_taxonomyUrl"] == "data/taxonomy.json"
         taxonomy = eval_js(cdp, sid, "fetch(atlasData._taxonomyUrl).then(r => r.json())", await_promise=True)
         assert taxonomy == json.loads((REPO / "data/taxonomy.json").read_text(encoding="utf-8"))
         expected_worlds = len(manifest["worlds"])
-        expected_folios = len({w.get("title") or w["name"] for w in manifest["worlds"]})
+        expected_entries = len({w.get("title") or w["name"] for w in manifest["worlds"]}) + len(manifest["library"])
         landing = eval_js(cdp, sid, """(() => ({
-            folios: document.querySelectorAll('.folio').length,
-            coverImgs: document.querySelectorAll('.folio img.cover-img').length,
-            coverCanvases: document.querySelectorAll('.folio canvas').length,
+            entries: document.querySelectorAll('#shelves > li').length,
+            images: document.querySelectorAll('#shelves .plate img[loading=lazy]').length,
+            plateCanvases: document.querySelectorAll('#shelves canvas').length,
             allCanvases: [...document.querySelectorAll('canvas')].map(c => ({id: c.id, w: c.width, h: c.height})),
             worlds: atlasData.worlds.length,
         }))()""")
         print(f"Loaded --site in {load_s:.2f}s:", landing)
         assert landing["worlds"] == expected_worlds, (landing, expected_worlds)
-        assert landing["folios"] == expected_folios, (landing, expected_folios)
-        assert landing["coverImgs"] == expected_folios, "Every --site card must use <img class='cover-img'> SVG thumbnail"
-        assert landing["coverCanvases"] == 0, "Zero <canvas> elements should exist on --site catalogue cards"
+        assert landing["entries"] == expected_entries, (landing, expected_entries)
+        assert landing["images"] == expected_entries, "Every --site entry must use a lazily loaded image"
+        assert landing["plateCanvases"] == 0, "Zero <canvas> elements should exist on --site library plates"
         m_landing = snap_metrics(cdp, sid, "site-landing@1440x900@2x")
 
         # Test #catalogFilter matches regions ("Shire" -> Lord of the Rings)
@@ -279,7 +271,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             const inp = document.getElementById('catalogFilter');
             inp.value = 'Shire';
             inp.dispatchEvent(new Event('input', {bubbles: true}));
-            const vis = [...document.querySelectorAll('.folio')].filter(f => !f.hidden).map(f => f.textContent.replace(/\s+/g, ' ').trim().slice(0, 90));
+            const vis = [...document.querySelectorAll('#shelves strong')].map(e => e.textContent);
             inp.value = '';
             inp.dispatchEvent(new Event('input', {bubbles: true}));
             return vis;
@@ -287,33 +279,38 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         print("Catalog region filter ('Shire'):", reg_filter)
         assert any("Lord of the Rings" in s for s in reg_filter), reg_filter
 
-        # Verify multi-sheet chart-mode filtering surfaces companion sheets (e.g., Elevation -> Solar Cycle / Whorl, Urban Survey -> Foundation / Trantor)
-        chart_filter = eval_js(cdp, sid, """(() => {
-            const clickChart = (ch) => {
-                const btn = document.querySelector(`#chartFilters button[data-chart="${ch}"]`);
-                if (btn) btn.click();
-                return [...document.querySelectorAll('.folio')].filter(f => !f.hidden).map(f => f.querySelector('strong')?.textContent?.trim() || '');
+        # A kind shows every collection that has such a sheet, and every figure of
+        # that kind, with the sheet or figure as its plate.
+        kinds = eval_js(cdp, sid, """(() => {
+            const titles = () => [...document.querySelectorAll('#shelves strong')].map(e => e.textContent);
+            const pick = kind => { document.querySelector(`#kinds [data-kind="${kind}"]`).click(); return titles(); };
+            const type = text => {
+                const box = document.getElementById('catalogFilter');
+                box.value = text;
+                box.dispatchEvent(new Event('input', {bubbles: true}));
+                return titles();
             };
-            const elev = clickChart('elevation');
-            const survey = clickChart('survey');
-            const gen = clickChart('genealogy');
-            const tl = clickChart('timeline');
-            const earthsea = [...document.querySelectorAll('.folio')].find(f => f.querySelector('strong').textContent === 'Earthsea');
-            const selected = [earthsea.dataset.chart, earthsea.querySelector('img').getAttribute('src'),
-                earthsea.querySelector('.folio-stat-pill').textContent];
-            clickChart('');
-            return { elev, survey, gen, tl, selected };
+            const tree = pick('tree'), timeline = pick('timeline');
+            const earthsea = [...document.querySelectorAll('#shelves > li')].find(e => e.querySelector('strong').textContent === 'Earthsea');
+            const selected = [earthsea.querySelector('img').getAttribute('src'), earthsea.querySelector('a').hash,
+                earthsea.querySelector('.holding-kind').textContent];
+            pick('');
+            const result = { tree, timeline, selected, section: type('cross-section'), city: type('city map') };
+            type('');
+            return result;
         })()""")
-        print("Multi-sheet chart filter check:", {"elevCount": len(chart_filter["elev"]), "surveyCount": len(chart_filter["survey"]), "genCount": len(chart_filter["gen"]), "tlCount": len(chart_filter["tl"])})
-        assert "The Solar Cycle" in chart_filter["elev"] and "The Rifters Trilogy" in chart_filter["elev"], chart_filter["elev"]
-        assert "Foundation" in chart_filter["survey"] and "Mrs Dalloway" in chart_filter["survey"], chart_filter["survey"]
-        assert "Dark" in chart_filter["gen"] and "The Solar Cycle" in chart_filter["gen"] and "Earthsea" in chart_filter["gen"] and "Piranesi" not in chart_filter["gen"], chart_filter["gen"]
-        assert len(chart_filter["gen"]) == 26, f"Expected 26 curated genealogies, got {len(chart_filter['gen'])}"
-        assert "Ulysses" not in chart_filter["gen"], chart_filter["gen"]
-        assert "Dark" in chart_filter["tl"] and "Piranesi" in chart_filter["tl"] and len(chart_filter["tl"]) == 58, len(chart_filter["tl"])
-
-        assert chart_filter["selected"][0] == "timeline" and "earthsea-timeline" in chart_filter["selected"][1], chart_filter["selected"]
-        assert chart_filter["selected"][2] == "6 books · 4 sheets", chart_filter["selected"]
+        print("Library kinds:", {k: len(v) for k, v in kinds.items()})
+        charts = {}
+        for w in manifest["worlds"]:
+            charts.setdefault(w["chart"], set()).add(w["title"])
+        for e in manifest["library"]:
+            for v in e.get("views", []):
+                charts.setdefault({"tree": "genealogy"}.get(v.get("kind"), v.get("kind")), set()).add(e["title"])
+        assert set(kinds["tree"]) == charts["genealogy"] and len(kinds["tree"]) == 27, kinds["tree"]
+        assert set(kinds["timeline"]) == charts["timeline"] and len(kinds["timeline"]) == 60, kinds["timeline"]
+        assert {"The Solar Cycle", "The Rifters Trilogy"} <= set(kinds["section"]), kinds["section"]
+        assert {"Foundation", "Mrs Dalloway"} <= set(kinds["city"]), kinds["city"]
+        assert kinds["selected"] == ["thumbs/earthsea-timeline.svg", "#earthsea-timeline", "Timeline · 1 of 4 sheets"], kinds["selected"]
 
         # Test global search (v3 compact search.json, async hydration + O(N) bucketing)
         eval_js(cdp, sid, "document.getElementById('searchAll').click()")
@@ -334,14 +331,9 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         cdp.pump(0.1)
 
         # Open Malazan -> All volumes -> 5K resize -> verify memory -> Back to library -> verify canvas zeroing!
-        eval_js(cdp, sid, """(() => {
-            const f = [...document.querySelectorAll('.folio')].find(el => el.textContent.includes('Malazan'));
-            if (f) f.click();
-        })()""")
+        open_collection("Malazan")
         cdp.pump(0.8)
         m_mal = snap_metrics(cdp, sid, "site-malazan@1440x900@2x")
-        spot_after_open = eval_js(cdp, sid, "({w: document.getElementById('spotCanvas').width, h: document.getElementById('spotCanvas').height})")
-        assert spot_after_open["w"] == 0 and spot_after_open["h"] == 0, f"spotCanvas must be zeroed on open: {spot_after_open}"
 
         # Exercise the actual controls without writing to the host clipboard.
         citations = eval_js(cdp, sid, """(async () => {
@@ -410,11 +402,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         snap_metrics(cdp, sid, "site-after-back-reclaim")
 
         # Open Books of Babel -> toggle All 64 Ringdoms live -> screenshot!
-        show_atlases()
-        eval_js(cdp, sid, """(() => {
-            const f = [...document.querySelectorAll('.folio')].find(el => el.textContent.includes('Books of Babel'));
-            if (f) f.click();
-        })()""")
+        open_collection("The Books of Babel")
         cdp.pump(0.7)
         babel_state = eval_js(cdp, sid, """(() => {
             const btn = document.getElementById('allLevelsBtn');
@@ -433,11 +421,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
 
         # Back to library -> open The Divine Comedy -> verify generalized elevation legend & All 33 Realms toggle
         eval_js(cdp, sid, "document.getElementById('back').click()")
-        show_atlases()
-        eval_js(cdp, sid, """(() => {
-            const f = [...document.querySelectorAll('.folio')].find(el => el.textContent.includes('Divine Comedy'));
-            if (f) f.click();
-        })()""")
+        open_collection("The Divine Comedy")
         cdp.pump(0.7)
         dante_state = eval_js(cdp, sid, """(() => {
             const btn = document.getElementById('allLevelsBtn');
@@ -456,11 +440,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
 
         # Verify Genealogy v2 overlay toggle & Timeline v2 multi-volume book dimming live in the reader
         eval_js(cdp, sid, "document.getElementById('back').click()")
-        show_atlases()
-        eval_js(cdp, sid, """(() => {
-            const f = [...document.querySelectorAll('.folio')].find(el => el.textContent.includes('Solar Cycle'));
-            if (f) f.click();
-        })()""")
+        open_collection("The Solar Cycle")
         cdp.pump(0.6)
         opened_gen = eval_js(cdp, sid, """(() => {
             const b = [...document.querySelectorAll('#mapTabs button')].find(el => el.textContent.toLowerCase().includes('genealogy'));
@@ -568,7 +548,6 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
 
         # First observation of the newly opened sheet used to dismiss a searched card.
         eval_js(cdp, sid, "document.getElementById('back').click()")
-        show_atlases()
         eval_js(cdp, sid, """(() => {
             document.getElementById('searchAll').click();
             const q = document.getElementById('query');

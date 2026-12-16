@@ -5,6 +5,7 @@ const path = require("node:path");
 const { compile } = require("../tools/data");
 const { collection } = require("../tools/bible");
 const { generate, readGuides, bibleCounts } = require("../tools/guide");
+const { destination } = require("../tools/library");
 
 const docs = readGuides();
 const model = compile();
@@ -13,7 +14,10 @@ const bible = collection();
 test("the public guides agree with the current release, including reviewed shelf identities", () => {
   const next = generate(docs, model, bible);
   for (const key of Object.keys(docs)) assert.equal(next[key], docs[key], "Run node tools/guide.js for " + key);
-  assert.match(next.readme, /651 works.*reading list of 43.*32 subjects.*235 research groups.*261 works.*18 open a companion map.*73 open Bible books.*317.*10 forms/);
+  const places = model.works.entries.map(destination);
+  const count = place => places.filter(p => p === place).length;
+  assert.ok(next.readme.includes(`covers ${places.length} works in 32 subjects and 235 research groups. ${places.length - count(null)} have`));
+  assert.ok(next.readme.includes(`${count("sheet")} on atlas sheets, ${count("figure")} in figures made for them, ${count("study")} in studies and ${count("bible")} in the Bible reader. The other ${count(null)} `));
   assert.match(next.readme, /318 distinct selections.*709 local records/);
   assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*402 entries/);
   assert.match(next.readme, /\*\*8,561\*\*.*\*\*1,865\*\*.*\*\*28,488\*\*/);
@@ -22,39 +26,35 @@ test("the public guides agree with the current release, including reviewed shelf
   assert.equal(next.representations.match(/^\| `/gm).length, 14);
 });
 
-test("the directory links every work to the reader, its JSON row and its own evidence", () => {
+test("the research index gives every work its record, notes and data, and links only what the library can open", () => {
   const { entries, subjects } = model.works;
-  const rows = docs.works.split("\n").filter(line => line.startsWith("| ["));
+  const rows = docs.works.split("\n").filter(line => line.includes("](../data/works/"));
   assert.equal(rows.length, entries.length);
-  assert.match(docs.works, /\| Timeline \| 651 \| [\d,]+ \|/);
-  assert.match(docs.works, /\| Route maps \| 279 \| 8,561 \|/);
-  assert.match(docs.works, /\| Concordance \| 83 \| [\d,]+ \|/);
-  const byId = new Map(rows.map(line => [
-    line.match(/\(https:\/\/spincyc\.github\.io\/mythograph\/#work\/([\w-]+)\)/)[1], line,
-  ]));
-  const listed = entries.filter(w => w.basis);
-  for (const w of listed) assert.match(byId.get(w.id), /\| Reading list · (?:records|notices) \| — \| — \|/, w.id);
-  const marks = entries.reduce((total, w) => total + (!w.basis && w.marks?.length || 0), 0);
-  const total = marks.toLocaleString("en-US") + " selectable marks";
-  assert.ok(docs.works.includes(total) && docs.readme.includes(total));
+  const byId = new Map(entries.map(w => [w.id, w]));
+  const lines = new Map();
   for (const id of Object.keys(subjects)) {
     assert.ok(docs.works.includes(`](#subject-${id})`) && docs.works.includes(`<a id="subject-${id}"></a>`), id);
     const json = fs.readFileSync(path.join(__dirname, "../data/works", id + ".json"), "utf8").split("\n");
     const notes = fs.readFileSync(path.join(__dirname, "../docs/readings", id + ".md"), "utf8");
-    for (const work of entries.filter(w => w.subject === id)) {
-      const line = byId.get(work.id);
-      assert.ok(line?.includes(`| ${work.author} |`), work.id);
-      const [, file, n] = line.match(/\[Record\]\(\.\.\/data\/works\/([\w-]+)\.json#L(\d+)\)/);
-      assert.equal(file, id);
-      assert.ok(json[n - 1].includes(`"${work.id}"`), work.id);
+    for (const line of rows.filter(line => line.includes(`](../data/works/${id}.json#L`))) {
+      const [, n] = line.match(/\[Record\]\(\.\.\/data\/works\/[\w-]+\.json#L(\d+)\)/);
+      const work = byId.get(json[n - 1].match(/"id": "([^"]+)"/)[1]);
+      assert.ok(!lines.has(work.id) && work.subject === id, work.id);
+      lines.set(work.id, line);
+      assert.ok(line.includes(`| ${work.author} |`), work.id);
       const anchor = "reading-" + String(work.guide).padStart(3, "0");
       const label = work.checks.length ? "Evidence" : "Group only";
       assert.ok(line.includes(`[${label}](readings/${id}.md#${anchor})`), work.id);
       assert.ok(notes.includes(`<a id="${anchor}"></a>`), work.id);
+      const open = line.match(/\[([^\]]+)\]\(https:\/\/spincyc\.github\.io\/mythograph\/#work\/([\w-]+)\)/);
+      const kind = { figure: "Figure", sheet: "Atlas", study: "Study", bible: "Bible" }[destination(work)];
+      assert.deepEqual(open?.slice(1), kind && [kind, work.id], work.id);
+      for (const [, file] of line.matchAll(/\]\(\.\.\/(data\/(?:plates|figures|bible)\/[^)]+)\)/g))
+        assert.ok(fs.existsSync(path.join(__dirname, "..", file)), file);
     }
   }
-  assert.match(byId.get("reynard-triumphant"), /Reading list · records/);
-  assert.doesNotMatch(byId.get("dead-souls"), /Bibliography only/);
+  assert.equal(lines.size, entries.length);
+  for (const w of entries.filter(w => w.basis)) assert.match(lines.get(w.id), /\| (?:Records|Notices) \|/, w.id);
 });
 
 test("each sheet has its own guide entry, and every timeline has a linked reading note", () => {

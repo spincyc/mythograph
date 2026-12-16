@@ -1,6 +1,6 @@
 # Other ways to read
 
-Choose **Visual studies** in the complete atlas, or open [the gallery](../studies/index.html) from a checkout. The built site also accepts direct links such as `studies.html#names`. All eight essays run offline. Their source links open external editions, interviews and commentaries.
+Choose **Studies** in the library, or open [the gallery](../studies/index.html) from a checkout. The built site also accepts direct links such as `studies.html#names`. All eight essays run offline. Their source links open external editions, interviews and commentaries.
 
 ## Findings
 
@@ -32,5 +32,7 @@ node tools/build.js --vector-only --site .scratch/site
 node tools/build.js --vector-only --out .scratch/atlas.html
 python3 tests/studies_browser.py --gallery .scratch/site/studies.html --standalone .scratch/atlas.html --shots .scratch/study-checks
 ```
+
+The library shows a picture of each study, taken from the study itself. After a change to a drawing, take the picture again with `python3 -B tools/capture.py --site .scratch/site names`. Without a name the command renews all of them, and the Bible map.
 
 The test uses Playwright and Chromium. It opens each study, checks horizontal fit, activates a control, returns to the gallery, follows a direct link and checks for page errors and unexpected network loads. The two modes exercise the separate gallery and the nested offline reader.

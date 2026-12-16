@@ -40,56 +40,46 @@ def download(page, mode, framing):
     page.click("#save .close")
 
 
-def show_atlases(page):
-    # Custom collections and selected sheets open directly on the atlas shelf.
-    if page.locator("#works-data").count():
-        page.click("#showAtlases")
-    expect(page.locator("#shelves")).to_be_visible()
+def open_collection(page, title):
+    # A study can share a collection's title, so ask for the entry with sheets.
+    link = page.evaluate_handle(
+        "title => _MR.libraryEntries().find(e => e.sheets && e.title === title).el.firstElementChild", title)
+    link.as_element().click()
+    expect(page.locator("main")).to_be_visible()
 
 
-def check_works(page):
-    work_list = page.locator("#workList")
-    expect(work_list).to_be_visible()
-    query = page.locator("#catalogFilter")
-    query.fill("Othello")
-    expect(work_list.locator('a[href="#work/othello"]')).to_be_visible()
-    query.fill("Hamlet")
-    expect(work_list.locator('a[href="#work/othello"]')).not_to_be_visible()
-    work_list.locator('a[href="#work/hamlet"]').click()
-    expect(page.locator("#workReader")).to_be_visible()
-    expect(page.locator("#workTitle")).to_have_text("Hamlet")
-    mark = page.locator('#workFigure [data-mark="1"]')
-    expect(mark).to_be_visible()
-    mark.press("Enter")
-    expect(mark).to_have_attribute("aria-pressed", "true")
-    page.click("#workClose")
-    expect(page.locator("#workReader")).not_to_be_visible()
-    expect(work_list).to_be_visible()
-    query.clear()
-    show_atlases(page)
-    expect(work_list).not_to_be_visible()
-    page.click("#showWorks")
-    expect(work_list).to_be_visible()
+def check_library(page):
+    entries = page.locator("#shelves > li")
+    expect(entries).to_have_count(page.evaluate("_MR.libraryEntries().length"))
+    page.fill("#catalogFilter", "Othello")
+    expect(entries).to_have_count(0)
+    page.fill("#catalogFilter", "Hamlet")
+    expect(entries).to_have_count(1)
+    entries.locator("a").first.click()
+    study = page.frame_locator("#workPlate")
+    expect(study.locator("tbody button").first).to_be_visible()
+    page.click("#workPlateClose")
+    expect(page.locator("#workPlateDialog")).to_be_hidden()
+    page.click("#catalogReset")
+    page.click('#kinds [data-kind="figure"]')
+    expect(entries).to_have_count(page.evaluate("_MR.libraryEntries().filter(e => e.kinds.has('figure')).length"))
+    page.click("#catalogReset")
 
 
 def tour(page, cards, html):
     page.goto(html)
-    show_atlases(page)
-    expected_cards = page.evaluate("new Set(atlasData.worlds.map(w=>w.title)).size")
-    expect(page.locator(".folio")).to_have_count(expected_cards)
-    for button in page.locator("#categories button").all()[1:]:
-        button.click()
-        category = button.get_attribute("data-cat")
-        expected = page.evaluate(
-            "c=>new Set(atlasData.worlds.filter(w=>w.category===c).map(w=>w.title)).size",
-            category,
-        )
-        expect(page.locator(".folio:visible")).to_have_count(expected)
-    page.locator("#categories button").first.click()
+    titles = page.evaluate("[...new Set(atlasData.worlds.map(w=>w.title))]")
+    if len(titles) > 1:
+        shelves = page.locator("#categories option").evaluate_all("o => o.map(x => x.value).filter(Boolean)")
+        for shelf in shelves if len(shelves) > 1 else []:
+            page.select_option("#categories", shelf)
+            expected = page.evaluate("s => _MR.libraryEntries().filter(e => e.category === s).length", shelf)
+            expect(page.locator("#shelves > li")).to_have_count(expected)
+        if len(shelves) > 1:
+            page.select_option("#categories", "")
     count = 0
     for i in cards:
-        page.locator(".folio").nth(i).click()
-        expect(page.locator("main")).to_be_visible()
+        open_collection(page, titles[i])
         map_btns = page.locator("#mapTabs button")
         map_count = map_btns.count() or 1
         for m_idx in range(map_count):
@@ -199,8 +189,7 @@ def mobile(page):
     expect(page.locator("#realm")).to_have_text("Middle-earth")
     expect(page.locator("#finder")).not_to_be_visible()
     page.click("#back")
-    show_atlases(page)
-    page.locator(".folio").filter(has_text="Malazan").first.click()
+    open_collection(page, "Malazan")
     page.locator('#mapTabs button[data-map-id="necromancers"]').click()
     page.locator("#books [data-book-pick]").first.click()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -211,7 +200,7 @@ def mobile(page):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--atlas", type=Path, default=Path("mythograph.html"))
-    parser.add_argument("partitions", nargs="*", help="comma-separated card indices, or mobile for the stock collection")
+    parser.add_argument("partitions", nargs="*", help="comma-separated collection indices, or mobile for the stock collection")
     args = parser.parse_args()
     html = args.atlas.resolve().as_uri()
     with sync_playwright() as p:
@@ -223,7 +212,7 @@ if __name__ == "__main__":
         expected = reader.evaluate("atlasData.worlds.flatMap(w=>w.books).length")
         cards = reader.evaluate("[...new Set(atlasData.worlds.map(w=>w.title))]")
         if reader.locator("#works-data").count() and len(cards) > 1:
-            check_works(reader)
+            check_library(reader)
         reader.close()
         assert not errors, errors
         partitions = args.partitions or [

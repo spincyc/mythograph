@@ -1,0 +1,145 @@
+/* The library: plates mounted on a parchment page, and the same entries as an
+   index by title. Two or four columns, with a large plate in each stretch. */
+#library {
+  flex: 1;
+  overflow-y: auto;
+  color: var(--pine);
+  background: #ece4d1;
+}
+.library-top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 10px; height: 54px;
+  padding: 0 max(16px, calc((100% - 1320px) / 2));
+  color: #f8f2e4; background: var(--pine); border-bottom: 3px double #b08d4f;
+}
+.library-brand {
+  display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto;
+  font: 700 23px/1 var(--display); letter-spacing: .2px;
+}
+.library-brand svg { width: 28px; height: 28px; color: var(--gold); flex: none; }
+.library-brand .kicker { font: 600 italic 16px/1 var(--display); color: var(--gold); white-space: nowrap; }
+.pill-btn {
+  height: 38px; padding: 0 12px; border: 1px solid #ffffff38; border-radius: 4px;
+  color: #f8f2e4; font-size: 13px; font-weight: 600; flex: none;
+}
+.pill-btn:hover { border-color: var(--gold); color: var(--gold); }
+.offline-btn.is-saved { border-color: #e4bf7499; color: var(--gold); }
+
+.library-body { max-width: 1352px; margin: 0 auto; padding: 26px 16px 56px; }
+.library-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; }
+.library-head h1 { flex: 1 0 100%; font: 700 clamp(25px, 2.5vw, 34px)/1.12 var(--display); color: var(--ink-deep); text-wrap: balance; }
+.spoilers { font-size: 14px; color: #4c534a; }
+.ways { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.ways button, #catalogStatus button {
+  min-height: 34px; padding: 0; color: var(--green); font-size: 14px; font-weight: 600;
+  text-decoration: underline 1px; text-underline-offset: 4px;
+}
+.ways button:hover, #catalogStatus button:hover { color: #8a3d20; }
+
+#libraryNotice {
+  display: flex; align-items: center; gap: 12px; margin: 14px 0 4px; padding: 10px 8px 10px 16px;
+  background: var(--paper); border: 4px double #a2895b; font-size: 15px;
+}
+#libraryNotice p { flex: 1; }
+#libraryNotice a { color: var(--green); text-underline-offset: 3px; display: inline-block; padding: 4px 0; }
+#libraryNotice button { width: 44px; height: 44px; font-size: 22px; }
+
+#libraryBar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding: 10px 0;
+  border-block: 1px solid #a2895b;
+}
+.catalog-filter-wrap { position: relative; flex: 1 1 210px; }
+.catalog-filter-wrap svg {
+  position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px;
+  stroke: #5d6359; stroke-width: 1.8; fill: none; pointer-events: none;
+}
+#catalogFilter, #categories {
+  width: 100%; height: 40px; border: 1px solid #a99c7d; border-radius: 3px; background: var(--paper); color: var(--pine); font-size: 14px;
+}
+#catalogFilter { padding: 0 10px 0 34px; }
+#catalogFilter::placeholder { color: #5d6359; }
+#categories { width: auto; padding: 0 8px; }
+#kinds, #viewMode { display: flex; }
+#kinds button, #viewMode button {
+  height: 40px; padding: 0 11px; border: 1px solid #a99c7d; margin-left: -1px;
+  color: var(--pine); font-size: 13.5px; font-weight: 600; white-space: nowrap;
+}
+:is(#kinds, #viewMode) button:hover { background: var(--paper); }
+:is(#kinds, #viewMode) button[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #f8f2e4; }
+:is(#kinds, #viewMode) button:focus-visible { position: relative; }
+#catalogStatus { min-height: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 8px; font-size: 14px; }
+
+#shelves { list-style: none; margin: 14px 0 0; padding: 0; }
+.holding > a:first-child { display: block; color: inherit; text-decoration: none; }
+.holding strong { font: 700 20px/1.14 var(--display); font-size-adjust: from-font; color: var(--ink-deep); }
+.holding > a:hover strong { text-decoration: underline 1px; text-underline-offset: 3px; }
+.holding-author { color: #4c534a; }
+.holding-kind { color: #8a3d20; font-weight: 600; }
+.holding-parts a { color: var(--green); text-underline-offset: 3px; text-decoration-color: #1e5b5366; }
+.holding-parts a:hover { text-decoration-color: currentColor; }
+
+.plates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 20px; }
+.plates .large { grid-column: span 2; grid-row: span 2; }
+.plates.few { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.plate {
+  display: block; aspect-ratio: 35 / 24; padding: 4px; margin-bottom: 9px; overflow: hidden;
+  background: var(--paper); border: 1px solid #7c6a48; box-shadow: 0 1px 0 #fff8, 0 2px 7px #3f301826;
+}
+.plate > * { display: block; width: 100%; height: 100%; object-fit: cover; border: 1px solid #7c6a4899; }
+.holding > a:hover .plate { border-color: var(--ink-deep); box-shadow: 0 0 0 1px var(--ink-deep), 0 4px 12px #3f301840; }
+.plates :is(.holding-author, .holding-kind) { display: block; font-size: 13px; line-height: 1.4; }
+.plates strong { display: block; }
+.plates .holding-parts { display: none; }
+.plates :is(.large, .holding:only-child) strong, .plates.few strong { font-size: 28px; }
+.plates .large .holding-parts, .plates.few .holding-parts {
+  display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 4px; font-size: 13.5px; max-height: 5.6em; overflow: hidden;
+}
+
+/* Title, author, then every sheet. A work with one visual names its kind. */
+.index .plate, .index .holding:has(.holding-parts) .holding-kind { display: none; }
+.index .holding {
+  display: grid; grid-template-columns: 1.15fr .85fr 2fr; gap: 0 20px; align-items: baseline;
+  padding: 7px 0; border-bottom: 1px solid #bfb08d;
+}
+.index .holding > a:first-child { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
+.index .holding:has(.holding-parts) > a:first-child { grid-column: 1 / 3; }
+.index :is(.holding-kind, .holding-parts) { font-size: 14px; }
+.index .holding-parts { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+
+@media (max-width: 1180px) { .library-brand .kicker { display: none; } }
+@media (max-width: 900px) {
+  .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .plates .large { grid-row: auto; }
+  .plates.few { grid-template-columns: minmax(0, 1fr); }
+  .index .holding { grid-template-columns: 1fr 1fr; }
+  .index .holding:has(.holding-parts) > a:first-child, .index .holding-parts { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .library-top { height: 52px; gap: 6px; }
+  .library-top .pill-btn { width: 44px; height: 44px; padding: 0; border-color: transparent; }
+  .library-top :is(.pill-btn span, kbd) { display: none; }
+  .library-top .pill-btn svg { width: 19px; height: 19px; }
+  .library-body { padding-top: 13px; }
+  .library-head { gap: 2px 20px; }
+  .library-head h1 { font-size: 22px; }
+  .ways { gap: 0 16px; }
+  .ways button, #catalogStatus button { min-height: 44px; }
+  #libraryNotice a { display: flex; align-items: center; min-height: 44px; }
+  #libraryBar { margin-top: 6px; gap: 8px; }
+  #catalogFilter, #categories { height: 44px; font-size: 16px; }
+  .catalog-filter-wrap { flex-basis: 100%; }
+  #categories { flex: 1; min-width: 0; }
+  #kinds { order: -1; width: 100%; display: grid; grid-template-columns: repeat(4, auto); padding: 0 0 1px 1px; }
+  #kinds button { margin: 0 0 -1px -1px; padding: 0 2px; font-size: min(12.5px, 3.3vw); }
+  :is(#kinds, #viewMode) button { height: 44px; }
+  .plates strong { font-size: 18px; }
+  .plates :is(.large, .holding:only-child) strong, .plates.few strong { font-size: 24px; }
+  .plates .holding-parts a { min-height: 44px; display: inline-flex; align-items: center; }
+  .plates .large .holding-parts, .plates.few .holding-parts { gap: 0 16px; max-height: none; }
+  .index .holding { display: block; padding: 0; }
+  .index .holding > a:first-child { display: block; min-height: 44px; padding: 8px 0; }
+  .index strong { display: block; font-size: 19px; }
+  .index .holding:has(.holding-parts) .holding-kind { display: inline; }
+  .index .holding-author::after { content: " · "; }
+  .index .holding-parts { display: none; }
+}

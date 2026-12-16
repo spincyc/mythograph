@@ -318,21 +318,7 @@ var _MR = (() => {
     tap: null,
     pointers: new Map(),
 
-    // Catalogue state
-    activeCat: "",
-    activeChart: "",
-    catalogQuery: "",
-    catalogSort: "curated",
-    catalogMode: "index",
-    spotlightShelf: null,
-    spotlightStyle: null,
-    spotlightGen: 0,
-    shelfRecords: [],
-    spotlightRelief: { id: null, img: null, gen: 0 },
-    spotlightCache: new Map(),
-    spotlightRaf: 0,
-    spotlightHoverTimer: 0,
-    pendingSpotlight: null,
+    // Redraws library plates in a build that holds no images of them.
     resumeThumbPump: null,
 
     // Toast timer

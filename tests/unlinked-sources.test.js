@@ -6,11 +6,13 @@ const vm = require("node:vm");
 const { validateSubject } = require("../engine/plates");
 const { sources } = require("../engine/geography");
 const { work } = require("../engine/works");
-const { library } = require("../tools/data");
+const { library, compile } = require("../tools/data");
+const { packWorks } = require("../tools/works");
 const { editorialReport, inventory } = require("../tools/inventory");
 
 const root = path.join(__dirname, "..");
-const { corpus, worlds, citations } = library({ vectorOnly: true });
+const { offered, worlds, citations } = library({ vectorOnly: true });
+const { sections } = packWorks(compile().works, { worlds });
 
 // Pages opened in December 2026 and judged to carry whole texts in copyright
 // without any sign of permission. Cite the edition and leave them unlinked.
@@ -45,8 +47,8 @@ test("a source may omit its link, but any link must be a web address", () => {
   assert.match(editorialReport({ ...report, works: [group] }), /<li>Printed book, p\. 4 · /);
 });
 
-// Only the fields the two reader modules touch while opening one work.
-async function open(id) {
+// Only the fields the figure reader touches while opening one work.
+async function open(id, figures) {
   const elements = {};
   const element = () => new Proxy({ open: false, hidden: false, value: "", innerHTML: "", textContent: "",
     dataset: {}, classList: { add() {}, toggle() {} }, clientWidth: 800, length: 1, children: [],
@@ -54,8 +56,7 @@ async function open(id) {
     get: (el, key) => key in el ? el[key] : typeof key === "string" ? () => {} : undefined,
   });
   const $ = key => elements[key] ??= element();
-  const entry = corpus.index.entries.find(w => w.id === id);
-  $("works-data").textContent = JSON.stringify({ ...corpus, index: { ...corpus.index, entries: [entry] } });
+  $("works-data").textContent = JSON.stringify({ ...offered, figures });
   const history = { state: null, pushState() {}, replaceState() {} };
   const location = { hash: "#work/" + id, href: "https://example.org/", pathname: "/", search: "" };
   const context = vm.createContext({ Cartography: { esc: require("../atlas/render/base").esc }, AtlasLabels: {},
@@ -65,22 +66,25 @@ async function open(id) {
   const run = name => vm.runInContext(fs.readFileSync(path.join(root, "atlas/reader", name + ".js"), "utf8"), context);
   run("state");
   const reader = context._MR;
-  Object.assign(reader, { workFigure: () => "", showToast: assert.fail, shelves: new Map(), atlasData: { title: "" } });
+  Object.assign(reader, { showToast: assert.fail, atlasData: { title: "" }, libraryEntries: () => offered.entries });
   for (const name of ["source-figure", "volume-figure", "volume", "works"]) run(name);
   await reader.bindWorks();
-  await reader.openWork(id, { fromHash: true });
+  await reader.openEntry(offered.entries.find(e => e.works?.some(w => w[0] === id)), location.hash, { fromHash: true });
   return { reader, html: ["workArticle", "volumePlates", "volumeDetail"].map(key => elements[key].innerHTML) };
 }
 
 test("the reader prints an unlinked source as plain text and still links the others", async () => {
-  const { reader, html: [article, plates, detail] } = await open("the-wire-season-1");
-  assert.match(article, / · The Wire S01E11, The Hunt \(HBO, 2002\)[^<↗]*unofficial transcript<\/p>/);
-  assert.match(plates, /<li>The Wire S01E01, The Target \(HBO, 2002\)[^<↗]*unofficial transcript<\/li>/);
-  for (const html of [article, plates, detail]) {
-    assert.doesNotMatch(html, /href="(?!https?:|#)|undefined/);
-    assert.doesNotMatch(html, /<a [^>]*>[^<]*unofficial transcript/);
+  const figures = structuredClone(offered.figures);
+  const printed = "The Wire, S03E11 (HBO, 2004), as broadcast";
+  for (const { aid } of figures["the-wire"].figures) aid.sources[2] = [printed];
+  const { reader, html } = await open("the-wire-season-3", figures);
+  assert.match(html[1], /<li>The Wire, S03E11 \(HBO, 2004\), as broadcast<\/li>/);
+  assert.ok(html[2].includes(printed), "the selected entry cites the printed source");
+  for (const part of html) {
+    assert.doesNotMatch(part, /href="(?!https?:|#)|undefined/);
+    assert.doesNotMatch(part, /<a [^>]*>[^<]*as broadcast/);
   }
-  assert.match(article + plates, /<a href="https:[^"]*"[^>]*>[^<]* ↗<\/a>/);
+  assert.match(html[2], /<a href="https:[^"]*"[^>]*>[^<]* ↗<\/a>/);
 
   const sheet = worlds.find(w => w.id === "dark-timeline").geography.sources;
   const n = sheet.findIndex(s => !/^https?:/.test(s));
@@ -91,7 +95,7 @@ test("the reader prints an unlinked source as plain text and still links the oth
 
 test("an unlinked citation shared by a plate and its sheets keeps one number", () => {
   for (const id of ["the-eyes-of-the-overworld", "season-1-nov-2019-1986-1953"]) {
-    const { aid } = Object.values(corpus.sections).map(s => s.records[id]).find(Boolean);
+    const { aid } = Object.values(sections).map(s => s.records[id]).find(Boolean);
     const printed = aid.sources.filter(row => row.length === 1).map(([label]) => label);
     assert.ok(printed.length, id);
     assert.equal(new Set(printed).size, printed.length, id);
@@ -100,7 +104,7 @@ test("an unlinked citation shared by a plate and its sheets keeps one number", (
 });
 
 test("nothing published links to a page judged to be a copy", () => {
-  const published = { corpus, worlds, citations };
+  const published = { offered, sections, worlds, citations };
   for (const [name, value] of Object.entries(published)) assert.doesNotMatch(JSON.stringify(value), copies, name);
   for (const dir of ["data", "docs"]) {
     for (const file of fs.readdirSync(path.join(root, dir), { recursive: true })) {

@@ -1,7 +1,8 @@
 // Validate all references and every route crop, then exercise each style.
 // This is a dry run of the same compiler and output plan that drive the reader.
 const { cli } = require("./cli");
-const { library } = require("./data");
+const { compile, library } = require("./data");
+const { packWorks } = require("./works");
 const { plan } = require("./export");
 const { expect } = require("../engine/validation");
 const map = require("../atlas/cartography");
@@ -9,9 +10,11 @@ const journeys = require("../atlas/journeys");
 
 function check(options) {
   const model = library({ ...options, reliefTier: "none" });
-  if (model.corpus) {
-    const { entries, groups } = model.corpus.index;
-    console.log(entries.length, "works in", Object.keys(groups).length, "groups");
+  // The register is checked whole, including the works the library leaves out.
+  if (model.offered && !options.work) {
+    const { works, worlds } = compile();
+    const { entries, groups } = packWorks(works, { worlds }).index;
+    console.log(entries.length, "works in", Object.keys(groups).length, "groups,", model.offered.entries.length, "figures and studies");
   }
   if (model.bible) {
     const { books } = require("./bible").collection();

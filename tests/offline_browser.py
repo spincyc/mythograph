@@ -47,9 +47,7 @@ class Tab:
             self.wait("window.atlasData")
         else:
             self.wait('window.atlasData && !saveOffline.hidden && navigator.serviceWorker.controller?.scriptURL === new URL("sw.js", location.href).href')
-        if "#work/" in url:
-            self.wait("document.querySelector('#workReader[open] #workFigure')?.getClientRects().length")
-        elif "#" in url:
+        if "#" in url and "#work/" not in url:
             self.wait('_MR.data?.id === location.hash.slice(1)')
 
     def call(self, method, params=None):
@@ -109,7 +107,7 @@ def build(site, example=False, update=False, edition=""):
         }
         if (process.argv[4]) {
           data.title += " · " + process.argv[4];
-          data.corpus.sections.history.records["travels-of-mandeville"].author += " · " + process.argv[4];
+          data.offered.figures["war-and-peace"].works["war-and-peace"].author += " · " + process.argv[4];
         }
         buildSite(data, process.argv[1], options);
     """, site, str(example), str(update), edition], cwd=ROOT, check=True)
@@ -117,14 +115,16 @@ def build(site, example=False, update=False, edition=""):
 
 def read_offline(browser, base):
     # Start a fresh page with the server shut down, including the first
-    # request for this subject and study since the saved generation changed.
-    tab = Tab(browser, base + "#work/travels-of-mandeville")
-    tab.wait("workFigure.textContent.includes('Mount Joy')")
-    tab.js("if (!workEvidence.open) workEvidence.querySelector('summary').click()")
-    tab.wait("""workEvidence.open && workEvidence.textContent.includes('Chapters X and XIV, Jaffa') &&
-        workEvidence.textContent.includes('Jaffa sixteen miles away') && workEvidence.querySelector('a[href]') !== null""")
-    tab.js("workStudy.click()")
+    # request for this figure and study since the saved generation changed.
+    tab = Tab(browser, base + "#work/the-wire-season-3")
+    tab.wait("workReader.open && volumeFigure.textContent.includes('Stringer') && volumeDetail.querySelector('a[href]') !== null")
+    tab.close()
+    # An earlier address looks up where the work went.
+    tab = Tab(browser, base + "#work/tale-of-genji")
+    tab.wait("!libraryNotice.hidden && libraryNotice.textContent.includes('The Tale of Genji')")
+    tab.js("location.hash = '#work/travels-of-mandeville'")
     tab.wait("document.querySelector('#workPlateDialog[open] iframe#workPlate')?.getClientRects().length")
+    assert tab.js("location.hash === '#study/mandeville'")
     # Chromium isolates the sandboxed study. The snapshot includes its
     # rendered document, where the plate script fills in the selected stop.
     deadline = time.monotonic() + 10
@@ -155,9 +155,9 @@ def exercise(browser, site, server):
     assert reply["missing"] == ["missing"]
     assert not main.js('saveOffline.classList.contains("is-saved")')
     assert main.js('caches.match("data/manifest.json").then(Boolean)')
-    assert main.js('caches.match("data/works.json").then(Boolean)')
+    assert not main.js('caches.match("data/links.json").then(Boolean)')
     example = Tab(browser, example_url)
-    assert example.js('!atlasData._worksUrl && catalogTabs.hidden')
+    assert example.js('!atlasData.library && kinds.hidden && shelves.children.length === 2')
     assert main.js('caches.match("data/manifest.json").then(Boolean)')
     assert example.js('caches.match("data/manifest.json").then(Boolean)')
     assert len(main.js('caches.keys()')) == 2
@@ -218,8 +218,8 @@ def exercise(browser, site, server):
     main.save("saveOffline", "Saved")
     assert [p for p in Site.requests if p.startswith("/data/")] == ["/data/taxonomy.json"]
     assert main.js('caches.match("data/taxonomy.json").then(Boolean)')
-    assert main.js('caches.match("data/works/history.json").then(Boolean)')
-    assert main.js('caches.match("data/works/mandeville.html").then(Boolean)')
+    for saved in ("data/links.json", "data/figures/the-wire.json", "data/studies/mandeville.html", "thumbs/figure-the-wire.svg"):
+        assert main.js(f'caches.match("{saved}").then(Boolean)'), saved
     if (site / "data/tours.json").exists():
         assert main.js('caches.match("data/tours.json").then(Boolean)')
     example.save("saveOffline", "Saved")
@@ -300,14 +300,16 @@ def renew(browser, site, server):
     base = f"http://127.0.0.1:{server.server_port}/"
     author = "document.querySelector('#workReader[open] .work-author')?.textContent.includes(%r)"
 
-    # One tab reads while another asks for a work that has changed. Both end
-    # on the new edition, and the second shows the work that was asked for.
+    # One tab reads while another asks for a figure that has changed. Both end
+    # on the new edition, and the second shows the figure that was asked for.
+    ask = "_MR.openEntry(_MR.libraryEntries().find(e => e.id === %r), %r)"
+    wanted = ask % ("war-and-peace", "#work/war-and-peace")
     reading = Tab(browser, base)
     asking = Tab(browser, base)
     build(site, edition="second")
-    asking.js("document.querySelector('#workList').scrollIntoView(); _MR.openWork('travels-of-mandeville')")
+    asking.js(wanted)
     asking.wait(author % "second")
-    assert asking.js("location.hash === '#work/travels-of-mandeville' && atlasData.title.endsWith('second')")
+    assert asking.js("location.hash === '#work/war-and-peace' && atlasData.title.endsWith('second')")
     reading.wait("window.atlasData?.title.endsWith('second')")
     asking.js("workClose.click()")
     asking.wait("!workReader.open && !location.hash.includes('work/')")
@@ -318,15 +320,15 @@ def renew(browser, site, server):
     assert asking.update() == "installed"
     assert asking.js("atlasData.title.endsWith('second')")
     asking.js("location.reload()")
-    asking.wait("window._MR?.openWork && atlasData.title.endsWith('third')")
-    asking.js("_MR.openWork('travels-of-mandeville')")
+    asking.wait("window._MR?.openEntry && window.atlasData?.title.endsWith('third')")
+    asking.js(wanted)
     asking.wait(author % "third")
 
     # With nothing newer to find, a failure is reported and nothing reloads.
     asking.js("workClose.click(); window.stale = true")
-    Site.unavailable.add("/data/works/epic.json")
-    asking.js("_MR.openWork('the-hobbit')")
-    asking.wait("document.body.textContent.includes('Could not load this work')")
+    Site.unavailable.add("/data/figures/the-wire.json")
+    asking.js(ask % ("the-wire", "#work/the-wire-season-1"))
+    asking.wait("document.body.textContent.includes('Could not load The Wire')")
     assert asking.js("window.stale && !workReader.open")
     Site.unavailable.clear()
     asking.close()

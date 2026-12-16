@@ -37,8 +37,6 @@
         open("bible", "Douay-Rheims Bible", code + "/" + cv + (track ? "/Map/" + track : ""));
         return true;
       };
-      $("openBible").hidden = false;
-      $("openBible").onclick = () => MR.openBible("GEN", "11:31", "abraham");
     }
     if (MR.atlasData.studies) {
       MR.openStudies = (slug = "") => {
@@ -46,8 +44,6 @@
         if (clean && !/^[a-z0-9-]+$/.test(clean)) return;
         open("studies", "Visual studies", clean);
       };
-      $("openStudies").hidden = false;
-      $("openStudies").onclick = () => MR.openStudies("");
     }
     if ((MR.atlasData.comparisons || $("comparisons-data")) && $("openCompare")) {
       $("openCompare").hidden = false;
@@ -203,8 +199,6 @@
         const nextDpr = window.devicePixelRatio || 1;
         if (Math.abs(nextDpr - MR.lastSeenDpr) > 1e-3) {
           MR.onDprChange();
-        } else if (!$("library").hidden && MR.spotlightShelf && MR.isSpotlightVisible()) {
-          MR.renderSpotlight(MR.spotlightShelf, MR.spotlightStyle);
         }
       });
     });
@@ -219,10 +213,6 @@
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
-        MR.clearSpotlightCache();
-        if (!$("library").hidden && MR.spotlightShelf && MR.isSpotlightVisible()) {
-          MR.renderSpotlight(MR.spotlightShelf, MR.spotlightStyle);
-        }
         if (!MR.dom.main.hidden && MR.data) {
           MR.clearPlateCache();
           MR.rendered.valid = false;
@@ -570,7 +560,7 @@
     console.error("Mythograph boot failed:", err);
     const shelvesEl = $("shelves");
     if (shelvesEl) {
-      shelvesEl.innerHTML = '<div class="catalog-empty">Could not load the atlas catalogue. Please reload.</div>';
+      shelvesEl.innerHTML = '<li>Could not load the library. Please reload the page.</li>';
     }
   });
 })(_MR);

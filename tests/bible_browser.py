@@ -383,7 +383,7 @@ def run_catalogue(browser, source, narrow, shots):
 
         try:
             page.goto(ORIGIN + "/index.html" if site else source.as_uri())
-            button = page.locator("#openBible")
+            button = page.locator("#shelves > li:has([data-kind=bible]) > a")
             expect(button).to_be_visible()
             expect(page.locator("#bible-data")).to_have_count(0 if site else 1)
             expect(page.locator("#bibleDialog iframe")).to_have_count(0)

@@ -4,6 +4,7 @@ const path = require("node:path");
 const { compile, defaultSpec } = require("../engine/spec");
 const { sharedAssets, attachRelief } = require("../engine/assets");
 const { assignment } = require("./inventory");
+const { curate, destination } = require("./library");
 const { slug } = require("../engine/styles");
 
 function filterCollection(worlds, collection) {
@@ -30,17 +31,18 @@ function library(options = {}) {
   if (works && !reviewed) throw new Error("Research works require the default catalogue");
   const full = !options.collection && !options.ids?.length && reviewed && !options.work;
   let worlds = filterCollection(model.worlds, options.collection);
-  let corpus;
-  if (works && (full || options.work)) {
-    const selected = options.work && works.entries.find(w => w.id === options.work);
-    if (options.work && !selected) throw new Error("Unknown work " + options.work);
-    if (selected) {
-      const sheet = worlds.find(w => w.id === (selected.atlas || selected.sheet));
-      worlds = sheet ? worlds.filter(w => w.title === sheet.title) : [];
-    }
-    const subset = selected ? { subjects: works.subjects, entries: [selected] } : works;
-    corpus = require("./works").packWorks(subset, { single: !!selected, worlds });
+  let selected;
+  if (options.work) {
+    selected = works.entries.find(w => w.id === options.work);
+    if (!selected) throw new Error("Unknown work " + options.work);
+    if (!destination(selected)) throw new Error("Nothing is drawn for " + options.work + ". docs/works.md links its research notes");
+    const sheet = worlds.find(w => w.id === (selected.atlas || selected.sheet));
+    worlds = sheet ? worlds.filter(w => w.title === sheet.title) : [];
   }
+  const companions = full ? { bible: true, studies: true, taxonomy: true, tours: true }
+    : selected?.bible ? { bible: true, comparisons: false } : {};
+  const offered = works && (full || selected) &&
+    curate({ subjects: works.subjects, entries: selected ? [selected] : works.entries }, worlds, companions);
   const reliefTier = options.vectorOnly ? "none" : (options.reliefTier ?? options.tier);
   const attached =
     reliefTier === "none"
@@ -52,9 +54,7 @@ function library(options = {}) {
       if (member) book._selectionId = member.id;
     });
   }
-  const companions = full ? { bible: true, studies: true, taxonomy: true, tours: true }
-    : corpus?.index.entries[0]?.bible ? { bible: true, comparisons: false } : {};
   return { ...model, shared: sharedAssets(options), worlds: attached, reviewed, ...companions,
-    ...(corpus ? { corpus } : {}) };
+    ...(offered ? { offered } : {}) };
 }
 module.exports = { compile, library, filterCollection };

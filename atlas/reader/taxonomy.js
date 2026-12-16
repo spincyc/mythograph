@@ -71,7 +71,7 @@
           }).join("")}
         </form>
         <div id="browseReadings">
-          <label>Readings involving<select id="browseNeighbor">${option("", "All works")}
+          <label>Readings involving<select id="browseNeighbor">${option("", "Any work")}
             ${neighbors.map(row => option(row.id, row.title)).join("")}</select></label>
           <p>Read the passages in either order. Primary evidence describes details in the cited texts. Inferred links suggest an editorial comparison.</p>
         </div>

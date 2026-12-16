@@ -62,10 +62,14 @@ test("shape and data omissions compile to a complete offline map with no raster 
   assert.match(map.svg("", [0, 0, 1, 960], "", 256), /width="1" height="256"/);
 });
 
-test("every shelf thumbnail stays below 12,000 UTF-8 bytes", (t) => {
+// A plate shows the sheet as the reader draws it. Cutaways and star charts carry
+// the most line work. The library loads plates only as they come into view.
+const plateBudget = { land: 48, genealogy: 96, timeline: 96, diagram: 224, stars: 224, elevation: 320 };
+
+test("every library plate is complete, repeatable and within the budget for its kind", (t) => {
   const { worlds } = compile();
   assert.equal(worlds.length, 232);
-  let largest = { id: "", bytes: 0 };
+  const largest = {};
   for (const world of worlds) {
     const svg = renderThumbSVG(world);
     const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
@@ -74,12 +78,12 @@ test("every shelf thumbnail stays below 12,000 UTF-8 bytes", (t) => {
       assert.ok(ids.includes(ref), world.id + " missing thumbnail reference " + ref);
     }
     const bytes = Buffer.byteLength(svg, "utf8");
-    if (bytes > largest.bytes) largest = { id: world.id, bytes };
+    const { chart } = world.geography;
+    if (!(largest[chart]?.bytes > bytes)) largest[chart] = { id: world.id, bytes };
+    assert.ok(bytes < plateBudget[chart] * 1024, `${world.id} plate takes ${bytes} bytes`);
     assert.equal(renderThumbSVG(world), svg, `${world.id} thumbnail is deterministic`);
   }
-  const report = `Largest thumbnail among ${worlds.length} sheets is ${largest.id} at ${largest.bytes} bytes`;
-  t.diagnostic(report);
-  assert.ok(largest.bytes < 12000, report);
+  t.diagnostic("Largest plates: " + JSON.stringify(largest));
 });
 
 test("standalone and collection compiles agree, including layer order and anchors", () => {
@@ -932,7 +936,7 @@ test("HiDPI reader and canvas pipeline preserves native 4K/5K sharpness without 
   assert.match(readerSrc, /computePlateKey\(/, "plateKey must include resolution bucket");
   assert.match(readerSrc, /needsSharpBase\(/, "sharp vector pass must trigger when display pixels exceed plate or zoom > 1.05");
   assert.match(readerSrc, /watchDevicePixelRatio/, "reader must react to monitor/zoom DPR changes");
-  assert.match(readerSrc, /imageSmoothingQuality\s*=\s*"high"/, "reader must blit plates with high-quality filtering");
+  assert.match(readerSrc, /imageSmoothingQuality\s*=\s*isInteractive \? "low" : "high"/, "reader must blit plates with high-quality filtering");
 
   assert.match(canvasSrc, /const size = 512;/, "paper grain backing tile must use 512px HiDPI resolution");
   assert.doesNotMatch(canvasSrc, /(?:const|let|var)\s+textureCanvasCache\b/, "redundant 41 MiB baked textureCanvasCache must stay removed");
@@ -1476,7 +1480,7 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
   assert.match(pBook1.ground, /opacity="\.20"/, "activeBooks must dim off-volume timeline events");
 });
 
-test("catalogue deduplicates multi-sheet volume stats and reader exposes chart-aware display, navigation & companion hooks", (t) => {
+test("the library keeps one entry for a collection and the reader exposes chart-aware display, navigation & companion hooks", (t) => {
   const collection = JSON.parse(fs.readFileSync(path.join(root, "data/collection.json"), "utf8"));
   assert.equal(collection.maps.length, 232, "collection.json ships 228 sheets across 58 collections and four companion maps");
 
@@ -1489,21 +1493,12 @@ test("catalogue deduplicates multi-sheet volume stats and reader exposes chart-a
   buildSite(model, siteDir, { vectorOnly: true });
   const manifest = JSON.parse(fs.readFileSync(path.join(siteDir, "data", "manifest.json"), "utf8"));
   assert.equal(manifest.worlds.length, 4, "manifest includes all 4 selected Middle-earth sheets");
-  assert.equal(manifest.stats.sheets, 4, "manifest records exact sheet count");
-  assert.ok(manifest.stats.books >= 8, "manifest records volume/selection count");
-  assert.deepEqual(
-    manifest.shelfCounts["The Lord of the Rings"],
-    { book: 8 },
-    "manifest.shelfCounts deduplicates unique volumes across maps, genealogy, and timeline",
-  );
-  if (manifest.worlds[0]._shelfBooks !== undefined) {
-    assert.equal(manifest.worlds[0]._shelfBooks, 8, "primary collection sheet stores deduplicated volume count");
-    assert.equal(manifest.worlds[1]._shelfBooks, undefined, "companion sheets avoid duplicating _shelfBooks");
-  }
+  assert.deepEqual([...new Set(manifest.worlds.map((w) => w.title))], ["The Lord of the Rings"], "four sheets make one collection");
+  assert.equal(manifest.library, undefined, "a build of chosen sheets offers nothing else");
 
   const html = fs.readFileSync(path.join(siteDir, "index.html"), "utf8");
-  assert.match(html, /id="openBible"/, "catalogue exposes Douay-Rheims Bible companion trigger");
-  assert.match(html, /id="openStudies"/, "catalogue exposes Visual studies companion trigger");
+  assert.match(html, /id="bibleDialog"/, "page keeps the Douay-Rheims Bible reader");
+  assert.match(html, /id="workPlateDialog"/, "page keeps the reader for figures and studies");
   assert.match(html, /id="diagramIndex"/, "drawer exposes genealogy and timeline index");
   assert.match(html, /id="catalogStatus"/, "catalogue exposes active filter status and reset controls");
   assert.match(html, /id="regionsHeading"/, "regions popover exposes chart-aware heading target");
@@ -1520,13 +1515,12 @@ test("catalogue deduplicates multi-sheet volume stats and reader exposes chart-a
     .sort()
     .map((f) => fs.readFileSync(path.join(root, "atlas/reader", f), "utf8"))
     .join("\n");
-  assert.match(readerSrc, /diagram:\s*"Diagrams"/, "catalogue chart filter includes Diagrams mode");
   assert.match(readerSrc, /function sectionTermsFor\(/, "reader adapts Regions/Sectors/Tiers/Zones/Eras labels per chart");
   assert.match(readerSrc, /MR\.updateUrlHash\s*=/, "reader syncs URL hash for world/sheet deep-linking");
   assert.match(readerSrc, /prevTitle !== item\.title/, "display preferences persist across companion sheets of same work");
   assert.match(readerSrc, /c\.diagram/, "Display configurator and reader chrome recognize diagram charts");
   assert.match(readerSrc, /openBible/, "reader wires Douay-Rheims Bible companion");
-  assert.match(readerSrc, /openStudies/, "reader wires Visual studies companion");
+  assert.match(readerSrc, /openStudy/, "reader wires Visual studies companion");
 });
 
 test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-theme SVG/Canvas2D parity, style inheritance, hits, and clean site budgets", (t) => {
@@ -1706,7 +1700,7 @@ test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-them
   const pSlate = map.plate({ ...inherited, assets: model.shared }, "slate");
   assert.doesNotMatch(pSlate.ground, /[a-z-]+="(?:NaN|undefined|Infinity|null)"/i, "inherited diagram style renders clean SVG");
 
-  // Verify lazy site build, thumbnails, manifest metadata, and shelfCounts preservation with diagram sheets
+  // Verify lazy site build, thumbnails, manifest metadata, and library plates with diagram sheets
   const siteModel = library({
     ids: ["ulysses", "ulysses-timeline", "ulysses-matrix", "malazan", "malazan-cosmology", "malazan-chain-flow"],
     reliefTier: "none",
@@ -1717,7 +1711,6 @@ test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-them
   assert.equal(manifest.styles.diagram.parchment.label, "Folio");
   assert.equal(manifest.styles.diagram.relief.label, "Obsidian");
   assert.equal(manifest.styles.diagram.ink.label, "Ink");
-  assert.deepEqual(manifest.shelfCounts.Ulysses, { overview: 1, part: 5 }, "diagram sheets do not distort shelfCounts");
   const malCos = manifest.worlds.find((w) => w.id === "malazan-cosmology");
   assert.equal(malCos.chart, "diagram");
   assert.equal(malCos.archetype, "cosmology");
@@ -1725,7 +1718,7 @@ test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-them
   for (const id of ["ulysses-matrix", "malazan-cosmology", "malazan-chain-flow"]) {
     const thumb = fs.readFileSync(path.join(siteDir, "thumbs", id + ".svg"), "utf8");
     assert.match(thumb, /<svg/);
-    assert.ok(Buffer.byteLength(thumb, "utf8") < 12000, id + " site thumbnail exceeds budget");
+    assert.ok(Buffer.byteLength(thumb, "utf8") < plateBudget.diagram * 1024, id + " site thumbnail exceeds budget");
   }
 
   // Validation rejects unknown diagram archetype and terrain on diagram charts

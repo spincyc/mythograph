@@ -21,15 +21,15 @@ def check(reader, folder):
     expect(reader).to_have_title("The Coast Pilot")
     expect(reader.locator('meta[name="generator"]')).to_have_attribute("content", "Mythograph")
     expect(reader.locator("#back")).to_have_text("The Coast Pilot")
-    expect(reader.locator("#categories button")).to_have_count(3)
-    reader.locator(".folio").first.click()
+    expect(reader.locator("#categories option")).to_have_count(3)
+    reader.locator("#shelves a").first.click()
     expect(reader.locator("#regions")).to_be_hidden()
     expect(reader.locator("#travel")).to_be_hidden()
     styles = {name.split("/")[1] for name in hashes if name.startswith("island/")}
     expect(reader.locator("#styles button")).to_have_count(len(styles))
     reader.click("#styles button[data-id=indigo]")
     reader.click("#back")
-    reader.locator(".folio").last.click()
+    reader.locator("#shelves a").last.click()
     expect(reader.locator("#styles button[aria-pressed=true]")).to_have_text("Indigo")
     reader.click("#export")
     assert reader.locator("#format option").evaluate_all("o=>o.map(x=>x.value)") == ["svg", "1600", "1024"]

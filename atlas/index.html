@@ -21,106 +21,34 @@
       <span id="libraryTitle"></span>
       <span class="kicker"></span>
     </div>
-    <span id="total"></span>
-    <button id="saveOffline" class="pill-btn offline-btn" type="button" hidden title="Cache all worlds for offline reading" aria-label="Save atlas offline"><svg aria-hidden="true"><use href="#download"/></svg><span>Save offline</span></button>
-    <button id="searchAll" class="pill-btn" type="button" aria-label="Search" title="Search works, worlds, travelers, books and places (/ or Ctrl+K)"><svg aria-hidden="true"><use href="#search"/></svg><span>Search</span><kbd>/</kbd></button>
-    <button id="heroSearch" hidden type="button" aria-hidden="true"></button>
+    <button id="saveOffline" class="pill-btn offline-btn" type="button" hidden title="Cache the library for offline reading" aria-label="Save atlas offline"><svg aria-hidden="true"><use href="#download"/></svg><span>Save offline</span></button>
+    <button id="searchAll" class="pill-btn" type="button" aria-label="Search" title="Search books, people, places and verses (/ or Ctrl+K)"><svg aria-hidden="true"><use href="#search"/></svg><span>Search</span><kbd>/</kbd></button>
   </div>
   <div class="library-body">
-    <div class="hero">
-      <div class="hero-top">
-        <div class="hero-title-group">
-          <h1>Atlas catalogue</h1>
-          <p class="spoilers">Contains spoilers for entire works and series.</p>
-        </div>
-        <div class="companions">
-          <button id="openTaxonomy" type="button" hidden>Browse by theme</button>
-          <button id="openTours" type="button" hidden>Guided tours</button>
-          <button id="openCompare" type="button" hidden><svg aria-hidden="true"><use href="#branch"/></svg>Compare <span>/* LENSES */ lenses →</span></button>
-          <button id="openStudies" type="button" hidden>Visual studies <span>8 essays →</span></button>
-          <button id="openBible" type="button" hidden><svg aria-hidden="true"><use href="#book"/></svg>Douay-Rheims Bible <span>73 books →</span></button>
-        </div>
-      </div>
-      <nav id="workFeatured" aria-label="Featured readings" hidden></nav>
-      <div id="catalogTabs" role="group" aria-label="Browse the library" hidden>
-        <button id="showWorks" type="button">All works <span></span></button>
-        <button id="showAtlases" type="button">Atlases <span></span></button>
-      </div>
-      <div class="hero-bar">
-        <div class="catalog-filter-wrap">
-          <svg aria-hidden="true"><use href="#search"/></svg>
-          <input id="catalogFilter" type="search" placeholder="Filter worlds, authors, regions…" aria-label="Filter worlds in catalogue">
-        </div>
-        <div id="workControls" hidden>
-          <select id="workSubject" aria-label="Filter by subject"></select>
-          <select id="workForm" aria-label="Filter by reading form"></select>
-          <select id="workTheme" aria-label="Filter by theme"></select>
-          <select id="workAid" aria-label="Filter by visual aid"></select>
-          <select id="workSort" aria-label="Sort works">
-            <option value="title">Title A–Z</option>
-            <option value="author">Author</option>
-            <option value="subject">Subject</option>
-          </select>
-        </div>
-        <div class="hero-bar-right">
-          <select id="catalogSort" class="catalog-sort" aria-label="Sort catalogue">
-            <option value="curated">Curated</option>
-            <option value="title">Title A–Z</option>
-            <option value="author">Author</option>
-            <option value="volumes">Most titles or parts</option>
-            <option value="entries">Most entries</option>
-          </select>
-          <div id="viewMode" class="view-toggle" role="group" aria-label="Catalogue layout">
-            <button data-mode="index" aria-pressed="true" title="Scalable index with live plate preview">Index</button>
-            <button data-mode="plates" aria-pressed="false" title="Compact visual plate grid">Plates</button>
-          </div>
-        </div>
-      </div>
-      <div class="catalog-controls">
-        <div id="categories" aria-label="Filter collection">
-          <button type="button" data-cat="" aria-pressed="true">All</button>
-        </div>
-        <div id="chartFilters" class="chart-filters" aria-label="Filter by chart type" hidden></div>
-        <div id="catalogStatus" class="catalog-status" hidden>
-          <span id="catalogMatchCount"></span>
-          <button id="catalogReset" class="catalog-reset" type="button">Reset</button>
-        </div>
+    <div class="library-head">
+      <h1>Maps, family trees, timelines and figures, each made for one book, play or series.</h1>
+      <p class="spoilers">They contain spoilers for whole works.</p>
+      <div class="ways">
+        <button id="openTaxonomy" type="button" hidden>Themes</button>
+        <button id="openTours" type="button" hidden>Guided tours</button>
+        <button id="openCompare" type="button" hidden>Compare books</button>
       </div>
     </div>
-    <section id="workDirectory" aria-label="Works" hidden>
-      <div class="work-status">
-        <span id="workCount" role="status"></span>
-        <button id="workReset" type="button" hidden>Clear filters</button>
-        <div class="work-pages"></div>
+    <div id="libraryNotice" role="status" hidden></div>
+    <div id="libraryBar" role="search" aria-label="Library">
+      <div class="catalog-filter-wrap">
+        <svg aria-hidden="true"><use href="#search"/></svg>
+        <input id="catalogFilter" type="search" placeholder="Title or author" aria-label="Filter the library by title or author" autocomplete="off">
       </div>
-      <div id="workList"></div>
-      <div class="work-pages"></div>
-    </section>
-    <div id="catalogShell" class="catalog-shell">
-      <div id="shelves" class="shelves-index"></div>
-      <aside id="spotlight" class="spotlight" aria-label="Selected atlas preview">
-        <div class="spot-plate">
-          <img id="spotThumb" class="spot-thumb" alt="" hidden>
-          <canvas id="spotCanvas" width="640" height="320"></canvas>
-          <div id="spotStyles" class="spot-styles" role="group" aria-label="Preview map style"></div>
-        </div>
-        <div class="spot-body">
-          <div class="spot-eyebrow">
-            <span id="spotCategory"></span>
-            <span id="spotChart" class="spot-chart-tag"></span>
-          </div>
-          <h2 id="spotTitle"></h2>
-          <p id="spotAuthor" class="spot-author"></p>
-          <p id="spotNote" class="spot-note"></p>
-          <div id="spotSeries" class="spot-series"></div>
-          <div id="spotStats" class="spot-stats"></div>
-          <button id="spotOpen" class="spot-open" type="button">
-            <span id="spotOpenLabel">Open atlas</span>
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </aside>
+      <div id="kinds" role="group" aria-label="Kind of visual" hidden></div>
+      <select id="categories" aria-label="Filter by shelf"></select>
+      <div id="viewMode" role="group" aria-label="Library layout">
+        <button type="button" data-mode="plates" aria-pressed="true">Plates</button>
+        <button type="button" data-mode="index" aria-pressed="false">Index</button>
+      </div>
     </div>
+    <p id="catalogStatus"><span id="catalogMatchCount" role="status"></span> <button id="catalogDeeper" type="button" hidden>Search people and places</button> <button id="catalogReset" type="button" hidden>Show everything</button></p>
+    <ul id="shelves" class="plates"></ul>
   </div>
 </div>
 
@@ -388,7 +316,7 @@
 </dialog>
 <dialog id="workPlateDialog" aria-labelledby="workPlateTitle">
   <div class="work-nav">
-    <button id="workPlateClose" autofocus>← Back to reading</button>
+    <button id="workPlateClose" autofocus>← Library</button>
     <span id="workPlateTitle"></span>
   </div>
 </dialog>
@@ -403,7 +331,7 @@
     </div>
   </div>
   <p id="findNote" role="status">Results may contain spoilers.</p>
-  <input type="search" autocomplete="off" id="query" aria-label="Search works, maps, books, travelers, groups and places" placeholder="Work, map, book, traveler, group or place" autofocus>
+  <input type="search" autocomplete="off" id="query" aria-label="Search books, maps, figures, travelers, groups and places" placeholder="Book, map, traveler, group or place" autofocus>
   <div id="matches"></div>
 </dialog>
 

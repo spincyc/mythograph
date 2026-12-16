@@ -52,7 +52,7 @@ jobs:
         run: |
           node tools/build.js --site _site
           node tools/build.js --site _site/examples --spec examples/collection.json --engine examples/custom-engine
-      - name: Check the work catalogue on the site and offline
+      - name: Check the library on the site and offline
         run: |
           node tools/build.js --vector-only --out "$RUNNER_TEMP/mythograph-vector.html"
           python tests/works_browser.py --site _site --standalone "$RUNNER_TEMP/mythograph-vector.html"

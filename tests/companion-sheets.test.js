@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const { compile } = require("../tools/data");
 const { packWorks } = require("../tools/works");
 const { work } = require("../engine/works");
-const { tables } = require("../atlas/reader/volume-figure");
+const { tables } = require("../tools/volume-tables");
 
 const { worlds, works } = compile();
 const companions = worlds.filter(w => w.companion);

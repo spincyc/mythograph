@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [works directory](docs/works.md) lists **651 works** and a reading list of 43 more, in 32 subjects and 235 research groups. 261 works link to atlas sheets, 18 open a companion map, 73 open Bible books and 317 have their own readings with 1,544 selectable marks across 10 forms.
+The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 367 have something drawn for them in the library: 279 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 327 are research notes in this repository and have no page in the reader.
 
 <!-- /guide -->
 
@@ -16,25 +16,23 @@ To create a map, try the [example atlas](https://spincyc.github.io/mythograph/ex
 
 **Expect spoilers throughout.** Names, relationships, annotations, search results and sources can reveal the end of a work. Volume selection changes the emphasis of a sheet.
 
-[![Mythograph catalogue with illustrated map previews](docs/library.jpg)](https://spincyc.github.io/mythograph/)
+[![The Mythograph library, with plates from its maps, figures and studies](docs/library.jpg)](https://spincyc.github.io/mythograph/)
 
 ## Finding your way
 
 Try these paths in a [complete build from this checkout](#build-your-own-atlas). Hosted work links need the corresponding build on Pages. Earlier downloads may have different controls.
 
-**Find a work.** Start in **All works**. Search by title, author or collection. Narrow the results by subject, form, field or visual aid and change the sort order. Open a title for its reading, atlas or Bible book. Each work has a link of its own, such as [*A Brightness Long Ago*](https://spincyc.github.io/mythograph/#work/a-brightness-long-ago). Append `#work/a-brightness-long-ago` to a local reader URL to open the same work.
+**Find a book.** The library shows plates from every map, family tree, timeline, diagram, figure and study, and the [Douay-Rheims Bible](#douay-rheims-bible). Choose a kind to see only those, or pick a shelf. Type a title, author, region or sheet name to narrow the page. Use **Search** for towns and people. **Index** lists the same entries by title with every sheet in each collection. The address keeps your filters, so you can share or return to them.
 
-**Explore a volume.** Try the [visual aids](docs/volume-plates.md) in *Ulysses*. Choose **Atlas**, search for “Eccles Street” and zoom in. Open **Connections** to follow a household, **Chronology** to find a scene on the larger time chart, or **Concordance** to compare four words across all 18 episodes. Every entry has a source and an address you can return to. **Scope and sources** explains which parts of the work the evidence covers. Some works open on a figure made for them, such as [who holds power in *The Wire*](https://spincyc.github.io/mythograph/#work/the-wire-season-3) or the two tracks of [*War and Peace*](https://spincyc.github.io/mythograph/#work/war-and-peace). The seven Narnia books open on [a map drawn for them](https://spincyc.github.io/mythograph/#work/voyage-of-the-dawn-treader).
+**Open an atlas.** Most collections have several sheets. Choose one under a plate or in the index, then move between them with the tabs in the explorer. One book can appear on several sheets, and one sheet can span several books. The regional charts behind [Malazan](https://spincyc.github.io/mythograph/#malazan) have their own [review](research/cartography/malazan-revision.md).
 
-**Read a mark.** In *A Brightness Long Ago*, select Danio’s guess about the opposite stair, then Adria’s account. The labels distinguish what each person saw from what Danio inferred. Follow the sources to the chapter extract, copy the link to an individual mark, cite the reading or print it. Some works have only bibliographical evidence. For example, *Reynard Triumphant* compares series listings and a provisional publication date.
-
-**Open an atlas.** For a single volume choose **Route maps**, then search by traveller or stop. See [Sky Tower](docs/sky-tower.jpg) and [Otataral](docs/otataral.jpg) in the [regional review](research/cartography/malazan-revision.md). Switch to **Atlases** for maps and companion sheets. One work can appear on multiple sheets, and a single sheet can span several works.
+**Read a figure.** Some works have a [figure made for them](docs/volume-plates.md), such as [who holds power in *The Wire*](https://spincyc.github.io/mythograph/#work/the-wire-season-3) or the two tracks of [*War and Peace*](https://spincyc.github.io/mythograph/#work/war-and-peace). Select a mark for its note and source. Every mark has an address you can share, cite or return to.
 
 **Follow the torn pages in *Piranesi*.** Search for *Second Northern Hall*, choose the **Torn Pages** result, then select the return visit. Open **Read the Battersea interview · 2012** to see the older event the restored journal reveals. Use Back to return to the same visit. To share that stop, keep the fragment `#piranesi?visit=pages%2Freturn` in the reader URL.
 
 **Take a [guided tour](docs/tours.md).** Open **Guided tours** and choose *Recognising a shore*. Follow a prompt to its sheet, then choose **Return to tour**. At the fifth stop, **Compare maritime voyages** connects the arrival in Ithaca with the voyage in Acts. **Save here** keeps one place in this browser. Reading limits hide later prompts only. Destination sheets can still reveal later events.
 
-- **Browse** in **Index** or **Plates** view. Filter by collection, author, series, category, region or chart type. **Browse by theme** adds tradition, era, scale, time and visual form. Choose **Paired readings** to compare source passages from works such as the *Odyssey* and *Ulysses*.
+- **Browse** by kind, shelf or name, as **Plates** or an **Index**. **Themes** adds tradition, era, scale, time and visual form. Choose **Paired readings** to compare source passages from works such as the *Odyssey* and *Ulysses*.
 - **Search** with `Ctrl+K` or `/`. Try *Dorin Rav*, *Cotillion*, *Cutter* or *Lady Stoneheart*. Search within an open world or the whole library. Select a person, event, or diagram stop to open its card and inspect its sources.
 - **Explore** with the arrow keys to pan, pinch or scroll to zoom, and `Home` to fit the view. Toggle the explorer drawer with `B`. The toolbar changes the map style, region and visible layers. Use **All levels** on multi-tier cutaways and **Key** for the legend.
 - **Select** companion sheets, a series and one or more books, parts or seasons. A whole-work overview already includes the parts. In *The Name of the Rose*, choose days 4–5 on the map and switch to the timeline. The interval stays selected under the timeline’s own caption.
@@ -46,13 +44,13 @@ Try these paths in a [complete build from this checkout](#build-your-own-atlas).
 
 ## Visual studies
 
-Open **Visual studies** to follow the same person through different names in *Malazan*, separate the words of a book from the copy that travels in *Dark*, or trace eight recurring words in Psalm 118. The [eight studies and findings](docs/visual-studies.md) include a movable engraving, an exchange of letters and a score for the punctuation of *Ulysses*. Each study works offline. Search for *Who wrote the book?* to open the *Dark* essay directly.
+Choose **Studies** in the library to follow the same person through different names in *Malazan*, separate the words of a book from the copy that travels in *Dark*, or trace eight recurring words in Psalm 118. The [eight studies and findings](docs/visual-studies.md) include a movable engraving, an exchange of letters and a score for the punctuation of *Ulysses*. Each study works offline. Search for *Who wrote the book?* to open the *Dark* essay directly.
 
-Four more studies open from their works. Compare the distances reported in [Mandeville](https://spincyc.github.io/mythograph/#work/travels-of-mandeville), watch the audience in [*Hamlet*](https://spincyc.github.io/mythograph/#work/hamlet), listen through the closed door in [*The Story of an Hour*](https://spincyc.github.io/mythograph/#work/story-of-an-hour) or compare natural histories starting with [*Children of Time*](https://spincyc.github.io/mythograph/#work/children-of-time).
+Four more studies read a particular work. Compare the distances reported in [Mandeville](https://spincyc.github.io/mythograph/#work/travels-of-mandeville), watch the audience in [*Hamlet*](https://spincyc.github.io/mythograph/#work/hamlet), listen through the closed door in [*The Story of an Hour*](https://spincyc.github.io/mythograph/#work/story-of-an-hour) or compare natural histories starting with [*Children of Time*](https://spincyc.github.io/mythograph/#work/children-of-time).
 
 ## Douay-Rheims Bible
 
-The complete atlas includes a [Bible reader and source guide](docs/bible.md). Open **Douay-Rheims Bible** in the catalogue or search for *John 3:16*. Read the books of the 1899 American Edition alongside passage timelines, maps, family connections, relationships and chapter charts. **Compare passages across books** puts parallel accounts and differences in wording, chronology and descent together with their verses.
+The complete atlas includes a [Bible reader and source guide](docs/bible.md). Open **Douay-Rheims Bible** in the library or search for *John 3:16*. Read the books of the 1899 American Edition alongside passage timelines, maps, family connections, relationships and chapter charts. **Compare passages across books** puts parallel accounts and differences in wording, chronology and descent together with their verses.
 
 <!-- guide travelers -->
 
@@ -175,7 +173,7 @@ The geographic table counts each book, season, part or overview once per map. A 
 
 ## Evidence and uncertainty
 
-The [works directory](docs/works.md) links each published record to its [source review](docs/readings/by-source.md). The reviews include design proposals and group-level findings. Check the individual entry for its edition, coverage and limits. The [integration plan](docs/integration-plan.md) and [visual audit](docs/visual-review.md) record the earlier review and its priorities.
+The [research index](docs/works.md) links each record to its [source review](docs/readings/by-source.md). The reviews include design proposals and group-level findings. Check the individual entry for its edition, coverage and limits. The [integration plan](docs/integration-plan.md) and [visual audit](docs/visual-review.md) record the earlier review and its priorities.
 
 To compare disputed readings, generate the [local editorial report](docs/inventory.md#read-the-evidence-locally). It pairs original findings with later decisions, their evidence and the files they cite. It also separates reviewed selection identities from possible matches. The [evidence checks](docs/evidence.md) test source references and selected claims. They cannot establish that every rendered mark reflects the latest decision.
 
@@ -208,11 +206,11 @@ node tools/build.js --spec examples/collection.json --engine examples/custom-eng
 node tools/build.js --vector-only --out .scratch/mythograph-vector.html
 node tools/build.js --vector-only --site .scratch/site
 
-# Build a single work using the ID after #work/ in its directory link.
-node tools/build.js --work a-brightness-long-ago --vector-only --out .scratch/brightness.html
+# Build a single work using the ID after #work/ in its research index link.
+node tools/build.js --work hamlet --vector-only --out .scratch/hamlet.html
 ```
 
-Use `--work ID` with the default catalogue, without map IDs or `--collection`. An atlas work includes its collection’s companion sheets. A Bible work includes the Bible reader.
+Use `--work ID` with the default catalogue, without map IDs or `--collection`. An atlas work includes its collection’s companion sheets. A Bible work includes the Bible reader. A work with nothing drawn for it stops the build and points to its research notes.
 
 For relief builds, follow the [terrain instructions](#terrain-packaging-and-verification) first.
 
@@ -232,7 +230,7 @@ Open the standalone HTML file directly in a browser. To try the site, run `pytho
 
 | To change | Edit |
 | --- | --- |
-| A work’s credit, edition, reading or destination | Its **Record** in the [works directory](docs/works.md). The [subject index](data/works/index.json) orders the files. |
+| A work’s credit, edition, reading or destination | Its **Record** in the [research index](docs/works.md). The [subject index](data/works/index.json) orders the files. |
 | An individual map or its book order | Its manifest, for example [Urth](data/urth/map.json), and the JSON it references |
 | Which maps appear, and in what order | [Collection](data/collection.json) |
 | Reviewed selections shared across sheets | [Selection mappings](data/selection-identity.json) and the [inventory procedure](docs/inventory.md) |
@@ -256,7 +254,7 @@ node tools/evidence.js
 node tools/guide.js --check
 ```
 
-Use `node tools/guide.js` to rebuild the [works directory](docs/works.md) and refresh generated sections in this README and the [chronology](docs/chronology.md), [representation](docs/representations.md) and [Bible](docs/bible.md) guides. Review the diff for new captions and links. The generator preserves existing editorial labels.
+Use `node tools/guide.js` to rebuild the [research index](docs/works.md) and refresh generated sections in this README and the [chronology](docs/chronology.md), [representation](docs/representations.md) and [Bible](docs/bible.md) guides. Review the diff for new captions and links. The generator preserves existing editorial labels.
 
 ### Terrain, packaging and verification
 

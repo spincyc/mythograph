@@ -3,14 +3,11 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { compileWorks, forms, work } = require("../engine/works");
-const { library } = require("../tools/data");
-const { markKey, packWorks } = require("../tools/works");
-const { readerCitations } = require("../tools/build");
-const { cli } = require("../tools/cli");
-const cite = require("../atlas/reader/cite");
+const { compile } = require("../tools/data");
+const { packWorks } = require("../tools/works");
 
-const { corpus, worlds } = library({ vectorOnly: true });
-const { index, sections } = corpus;
+const { works, worlds } = compile();
+const { index, sections } = packWorks(works, { worlds });
 const records = Object.values(sections).flatMap(s => Object.values(s.records));
 const byId = new Map(records.map(r => [r.id, r]));
 const sheets = new Map(worlds.map(w => [w.id, w]));
@@ -50,7 +47,6 @@ test("every numbered guide has one work, in subject order, including late compan
     assert.equal(entry.theme, r.field[0], entry.id);
     assert.equal(entry.form, r.basis ? "listed" : r.form || (r.atlas ? "atlas" : "bible"), entry.id);
     assert.ok(!("marks" in entry || "checks" in entry), entry.id);
-    if (r.plate) assert.ok(corpus.studies[r.plate[0]], entry.id);
   }
 });
 
@@ -122,81 +118,4 @@ test("packing rejects missing works, stale check assignments and mismatched Bibl
   assert.throws(() => packWorks(single(book)), /incomplete corpus/);
   assert.throws(() => packWorks(single({ ...book, checks: [17] }), { single: true }), /assignment differs/);
   assert.throws(() => packWorks(single({ ...book, bible: "GEN" }), { single: true }), /wrong scripture/);
-});
-
-test("a mark address survives insertion and copy edits and round-trips through public citations", () => {
-  for (const r of records.filter(r => r.marks)) {
-    assert.deepEqual(r.keys, r.marks.map(markKey), r.id);
-    assert.equal(new Set(r.keys).size, r.marks.length, r.id);
-    for (const key of r.keys) assert.match(key, /^[a-z0-9-]+$/);
-  }
-  const r = byId.get("neuromancer");
-  const [first, ...rest] = r.marks;
-  const key = r.keys[0];
-  assert.equal(key, "chapter-1-reverie-c556dff214");
-  const addition = [first[0], "Another witness", first[2], first[3]];
-  const marks = [addition, [...first.slice(0, 2), "Revised text.", "reported"], ...rest];
-  const changed = packWorks({ subjects: index.subjects, entries: [{ ...r, marks }] }, { single: true });
-  const keys = changed.sections.pilgrims.records[r.id].keys;
-  assert.deepEqual(keys.slice(1), r.keys);
-  assert.notEqual(keys[0], key);
-  const route = "#work/" + r.id + "?mark=" + key;
-  const item = { id: r.id, title: r.title, locator: first[0], revision: "1".repeat(40), route };
-  assert.equal(cite(item).permalink, "https://spincyc.github.io/mythograph/" + route);
-  for (const suffix of ["&step=1", "#other", "/private", "%2F"])
-    assert.throws(() => cite({ ...item, route: route + suffix }), /citation route/);
-});
-
-test("--work keeps only one work, its native destination or figure, and any companion plate", t => {
-  const select = id => {
-    const argv = t.mock.property(process, "argv", [process.execPath, "build", "--work", id, "--vector-only"]);
-    let options;
-    cli("build", args => { options = args; });
-    argv.mock.restore();
-    assert.equal(options.work, id);
-    const data = library(options);
-    const { index, sections } = data.corpus;
-    const r = byId.get(id);
-    assert.deepEqual(index.entries.map(e => e.id), [id]);
-    assert.deepEqual(Object.keys(index.subjects), [r.subject]);
-    assert.deepEqual(Object.keys(index.groups), [r.group]);
-    assert.deepEqual(Object.keys(sections), [r.subject]);
-    assert.deepEqual(Object.keys(sections[r.subject].records), [id]);
-    assert.deepEqual(sections[r.subject].records[id], r);
-    assert.deepEqual(Object.keys(data.corpus.studies), r.plate ? [r.plate[0]] : []);
-    return data;
-  };
-  const atlas = select("piranesi");
-  assert.deepEqual(atlas.worlds.map(w => w.id), worlds.filter(w => w.title === sheets.get("piranesi").title).map(w => w.id));
-  assert.equal(atlas.corpus.sections.memory.records.piranesi.visit, "pages/departure");
-  const bible = select("bible-tob");
-  assert.deepEqual(bible.worlds, []);
-  assert.equal(bible.bible, true);
-  assert.equal(bible.comparisons, false);
-  assert.deepEqual(bible.corpus.sections.scripture.records["bible-tob"].checks, [40]);
-  const play = select("hamlet");
-  assert.deepEqual(play.worlds, []);
-  assert.ok(!play.bible && !play.tours);
-  assert.match(play.corpus.studies.hamlet, /<!doctype html>/i);
-  assert.equal(library({ ids: ["piranesi"], vectorOnly: true }).corpus, undefined);
-  assert.throws(() => library({ work: "piranesi", ids: ["piranesi"] }), /--work requires/);
-  for (const work of ["", " ", false, null]) assert.throws(() => library({ work }), /--work requires/);
-  assert.throws(() => library({ work: "missing-work", vectorOnly: true }), /Unknown work/);
-});
-
-test("a correction or mark edit alone changes the reader revision", () => {
-  const r = byId.get("jipi-and-the-paranoid-chip");
-  const one = packWorks({ subjects: index.subjects, entries: [r] }, { single: true });
-  const revision = payload => readerCitations({ worlds: [], corpus: payload }, []).revision;
-  const original = revision(one);
-  const copy = structuredClone(one);
-  assert.equal(revision(copy), original);
-  const section = copy.sections[r.subject];
-  const correction = section.groups[r.group].checks[r.checks[0] - 1].review;
-  assert.equal(correction.decision, "correct");
-  correction.resolution += " Revised.";
-  assert.notEqual(revision(copy), original);
-  const figure = structuredClone(one);
-  figure.sections[r.subject].records[r.id].marks[0][2] += " Revised.";
-  assert.notEqual(revision(figure), original);
 });

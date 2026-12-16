@@ -196,13 +196,11 @@
     MR.dom.header.hidden = MR.dom.main.hidden = true;
     document.title = MR.atlasData.title;
     if (!keepAddress) {
-      const route = MR.catalogAddress?.();
-      MR.updateUrlHash(route?.worldId || "", { params: route?.params });
+      const { worldId, params } = MR.libraryAddress();
+      MR.updateUrlHash(worldId, { params });
     }
-    if (MR.resumeThumbPump) MR.resumeThumbPump();
-    if (MR.catalogMode === "index" && MR.spotlightShelf) {
-      MR.renderSpotlight(MR.spotlightShelf, MR.spotlightStyle);
-    }
+    MR.resumeThumbPump?.();
+    MR.returnToEntry();
   }
 
   function sectionTermsFor(worldObj) {

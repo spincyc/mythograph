@@ -405,7 +405,7 @@ ${identities}
 <details><summary>${candidates.length} spatial candidates awaiting review</summary>
 <p>Each spatial file appears above its possible timeline matches. These links point to checks for the timeline selection. Text matches alone cannot establish identity.</p><ul>${possible}</ul></details>
 <h2 id="groups">Research groups</h2>
-<p>The <b>All works</b> catalogue includes ${summary.scopes.live.guides + summary.scopes.bible.guides + summary.scopes.proposed.guides} entries across these ${works.length} groups. ${summary.scopes.live.guides} link to atlas sheets and ${summary.scopes.bible.guides} open books in the Bible reader. The ${summary.scopes.proposed.guides} entries originally classed as proposals have interactive work figures. Some document only a listing or credit.</p>
+<p>The register holds ${summary.scopes.live.guides + summary.scopes.bible.guides + summary.scopes.proposed.guides} works across these ${works.length} groups. ${summary.scopes.live.guides} are on reviewed atlas sheets and ${summary.scopes.bible.guides} are books in the Bible reader. The ${summary.scopes.proposed.guides} entries originally classed as proposals are research notes, and some of them have a figure, a companion map or a study. Some document only a listing or credit.</p>
 <p>Open a group to inspect its checks, later decisions and comparisons. Use your browser’s Find command to locate a title.</p>
 ${directory}
 </main>

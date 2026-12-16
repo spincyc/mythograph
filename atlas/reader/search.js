@@ -373,8 +373,8 @@
       MR.searchMatches.unshift(...exact);
       MR.searchMatches.push(...questions);
     }
-    if (!scopeTitle && q.length > 1 && MR.workMatches) {
-      const { exact, related } = MR.workMatches(q);
+    if (!scopeTitle && q.length > 1 && MR.entryMatches) {
+      const { exact, related } = MR.entryMatches(q);
       MR.searchMatches.splice(6, 0, ...related);
       MR.searchMatches.splice(MR.searchMatches[0]?.type === "Person" ? 1 : 0, 0, ...exact);
     }
@@ -538,9 +538,9 @@
       const hit = hitIdx !== undefined ? MR.searchMatches[+hitIdx] : null;
       if (!hit) return;
       const snapshot = finderSnapshot(hit, +hitIdx);
-      if (hit.type === "Work") {
+      if (hit.entry) {
         const token = MR.searchToken;
-        return MR.openWork(hit.item.id, {
+        return MR.openEntry(hit.entry, hit.hash, {
           stillWanted: () => token === MR.searchToken && $("finder").open && button.isConnected,
           beforeCommit: () => rememberFinder(snapshot),
         });
@@ -625,7 +625,6 @@
     };
 
     $("searchAll").onclick = $("searchWorld").onclick = () => find();
-    if ($("heroSearch")) $("heroSearch").onclick = () => find();
   }
 
   MR.restoreFinder = restoreFinder;

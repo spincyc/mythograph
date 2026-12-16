@@ -6,7 +6,7 @@
 
 A reader opens *The Name of the Rose*. The [map](../data/name-of-the-rose/rose-02.json#L2) calls the middle part “Severinus, the Disputation & Bernard Gui”. The [timeline](../data/name-of-the-rose-timeline/vol-02-days-4-5-cipher-disputation-and-inquisition.json#L2) calls it “Cipher, Disputation & Inquisition”. Both cover days 4–5. The earlier shelf offered four parts for three intervals. The current shelf counts the shared interval once and keeps each sheet’s caption.
 
-The [works directory](works.md) now gives all 694 reviewed entries an address in the complete reader. The [work records](../data/works/index.json) connect each entry to its guide and research group. A work can open an atlas selection, a Bible book or a figure of its own. Forty-three entries without close reading open as reading-list notes. The broader migration below concerns individual claims, witnesses and identities across sheets. Some mappings still need editorial review.
+The [research index](works.md) lists all 694 reviewed entries. The [work records](../data/works/index.json) connect each entry to its guide and research group. The library shows a work that has an atlas selection, a Bible book, a figure or a study. The others are notes in this repository. The broader migration below concerns individual claims, witnesses and identities across sheets. Some mappings still need editorial review.
 
 ## What the expanded corpus requires
 
@@ -16,10 +16,10 @@ The unit of review differs from the unit of publication. Of the 176 additional g
 |---|---:|---:|---:|---:|---:|
 | Atlas sheets | 58 | 261 | 430 | 101 | 341 |
 | Douay-Rheims Bible books | 1 | 73 | 73 | 11 | 1 |
-| Interactive work figures and reading list | 176 | 360 | 880 | 211 | 223 |
+| Research notes, with a few figures, companion maps and studies | 176 | 360 | 880 | 211 | 223 |
 | **Total** | **235** | **694** | **1,383** | **323** | **565** |
 
-The join uses group ID and check number. Selection paths, catalogue titles and Bible book names supply entry points within a group. Some checks cover several books and count once in the table. The [inventory](inventory.md) retains the scope key `proposed` for the 176 groups that now supply work figures. Their 223 later decisions include 37 corrections, 101 qualifications, 78 retentions and seven disputes. Only 73 decisions have passage evidence. Another 32 have documentary evidence, 91 partial evidence and 27 indirect evidence. A primary document can settle a credit without establishing a scene.
+The join uses group ID and check number. Selection paths, catalogue titles and Bible book names supply entry points within a group. Some checks cover several books and count once in the table. The [inventory](inventory.md) retains the scope key `proposed` for the 176 other groups. Their 223 later decisions include 37 corrections, 101 qualifications, 78 retentions and seven disputes. Only 73 decisions have passage evidence. Another 32 have documentary evidence, 91 partial evidence and 27 indirect evidence. A primary document can settle a credit without establishing a scene.
 
 ### Design cases that change the model
 
@@ -100,7 +100,7 @@ Attach an observation to its witness, observer, location or environmental band, 
 
 ## Migrate in reversible steps
 
-1. **Report.** Generate a side-by-side inventory in an isolated build. Validate 58 collection roots and 73 Bible identities, 300 timeline selections and all 176 groups with work figures. Record unmapped, multiple and inherited assignments. Preserve the [Douay canon](../data/bible/canon.json) and verse keys. Match Tobias by book code and label, since the [research order](../research/verification-v6/scripture.md) differs. Reading numbers link entries to [guide anchors](readings/by-source.md). Reader links use the work ID.
+1. **Report.** Generate a side-by-side inventory in an isolated build. Validate 58 collection roots and 73 Bible identities, 300 timeline selections and all 176 groups outside the atlas and the Bible. Record unmapped, multiple and inherited assignments. Preserve the [Douay canon](../data/bible/canon.json) and verse keys. Match Tobias by book code and label, since the [research order](../research/verification-v6/scripture.md) differs. Reading numbers link entries to [guide anchors](readings/by-source.md). Reader links use the work ID.
 2. **Prove identity.** Check the [explicit mappings](../data/selection-identity.json) for the abbey and Whorl selections. Preserve both local captions and show three abbey parts. Compare the old and new member lists, including group joins, singletons and every repeated visit. Any unreviewed change in inclusion, order or disclosure stops that import. Compare public links, search ranking, selection, exports and custom-engine fixtures under both adapters.
 3. **Prove claims.** Repeat the [evidence checks](evidence.md) for Woolf, the *Odyssey*, [the two Rizal works](readings/asia.md#rizal), [Frankenstein](readings/britain.md#reading-362), [Osee 2:22](readings/scripture.md#reading-294) and [the Kay listing](readings/kayextras.md#reading-694). Give each one a deliberately wrong fixture. Swap two valid source indices, flatten a telling, leak a later identity, infer a passenger, assert a contested site or turn an announced date into publication. Require a named failure.
 4. **Extend by source family.** When adding detail to an existing figure, consult the starter records, series guides, catalogues and four scene dossiers. Reuse the ten blueprints as possible presentations of existing subjects. Compare each extension against its own **Try it** check. If a proposed claim lacks support, preserve the current reading at the level the evidence allows. Review any new atlas sheets separately.

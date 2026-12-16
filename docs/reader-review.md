@@ -55,4 +55,4 @@ The full Node suite passed **360 tests**, as did the collection check, canon lin
 | Search | 947,865 | 1,228,800 |
 | Site with example | 123,393,780 | 167,772,160 |
 
-Treat these figures as a baseline. Raise an allowance with a useful addition and its measured cost, including the [separate search assertion](../tests/search-ranking.test.js#L94) where applicable. Check time to first legible sheet, interaction latency and offline storage on representative devices. Keep the source’s evidence and legibility first. One optional saving is to serialize the [existing spotlight excerpt](../atlas/reader/catalogue.js#L169) in the manifest. Applying its exact rule to 153 long notes reduced the manifest to 293,864 bytes in memory. All 228 full notes remain in their individual geography files.
+Treat these figures as a baseline. Raise an allowance with a useful addition and its measured cost, including the [separate search assertion](../tests/search-ranking.test.js#L94) where applicable. Check time to first legible sheet, interaction latency and offline storage on representative devices. Keep the source’s evidence and legibility first.

@@ -1,15 +1,11 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { shelve } = require("../atlas/reader/volume-figure");
+const { tables } = require("../tools/volume-tables");
 const { collection } = require("../tools/bible");
 const { scripturePlates } = require("../tools/scripture-plates");
 
 const plates = scripturePlates();
-// Records too few for a figure remain in the notes, so check both.
-const views = Object.fromEntries(Object.entries(plates).map(([code, aid]) => {
-  const { data, notes } = shelve(aid);
-  return [code, { ...data, ...notes }];
-}));
+const views = Object.fromEntries(Object.entries(plates).map(([code, aid]) => [code, tables(aid)]));
 
 function edge(code, cv, a, b, kind) {
   const { genealogy = [], network = [] } = views[code];

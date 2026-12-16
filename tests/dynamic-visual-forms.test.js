@@ -304,7 +304,7 @@ test("reader HTML and built site bundle dynamic-ui.js, #dynamicBar, #dynamicPane
     reliefTier: "none",
   });
   const html = renderHTML({ ...data, comparisons: true }, { minify: false });
-  assert.ok(html.includes(require("../data/comparisons.json").atlases.length + " lenses →"));
+  assert.ok(html.includes('id="openCompare"'), "missing #openCompare");
   assert.ok(html.includes('id="dynamicBar"'), "missing #dynamicBar");
   assert.ok(html.includes('id="dynamicPanel"'), "missing #dynamicPanel");
   assert.ok(html.includes("MR.usesJourneyOverlay"), "missing MR.usesJourneyOverlay");

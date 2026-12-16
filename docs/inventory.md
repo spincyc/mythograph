@@ -1,20 +1,18 @@
 # Selection inventory
 
-The [works directory](works.md) lists 694 entries in the complete reader, 43 of
-them on a reading list.
-The catalogue gives each entry its own address. The inventory keeps the
-original scope names so an editor can trace a reading to its research group.
+The [research index](works.md) lists the 694 works in the register and says
+which of them the library shows. The inventory keeps the original scope names so an editor can trace a reading to its research group.
 
-| JSON scope | Groups | Entries | What opens from All works |
+| JSON scope | Groups | Entries | What the scope holds |
 |---|---:|---:|---|
-| `live` | 58 | 261 | The linked atlas sheet and its selection |
-| `bible` | 1 | 73 | The corresponding book in the Douay-Rheims Bible reader |
-| `proposed` | 176 | 360 | A work figure with selectable marks, source evidence and limits, or a reading-list note for 43 works |
+| `live` | 58 | 261 | Works on a reviewed atlas sheet |
+| `bible` | 1 | 73 | Books in the Douay-Rheims Bible reader |
+| `proposed` | 176 | 360 | Research notes. Some of these works also have a companion map, a figure or a study. |
 
 The `proposed` label records the original design phase. All 176 groups
-now have entries in the catalogue. The [reading guides](readings/README.md)
+now have entries in the register. The [reading guides](readings/README.md)
 preserve the fuller plans and checks alongside the research history.
-Where only a listing or credit survives, the figure stays with that evidence.
+Where only a listing or credit survives, the note stays with that evidence.
 
 Run `node tools/inventory.js` for counts or `node tools/inventory.js --json`
 for the local editorial report. Both commands read the checkout without
@@ -60,8 +58,8 @@ position with the source file, title, series, unit and catalogue ID.
 
 The old manifest counted 300 spatial titles and the shelf counted 301
 titles across maps and timelines. The revised atlas shelf counts 300
-selections. Several parts can belong to one of the 261 atlas entries in
-**All works**.
+selections. Several parts can belong to one of the 261 atlas entries in the
+register.
 In `shelves`, compare `before` and `after` member lists using
 `world/index` pointers into `rows`. Only reviewed groups have an `id:`
 key. The `title:` groups preserve the previous display convention.

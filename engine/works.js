@@ -4,7 +4,7 @@ const { expect, list, record, string, unique, document } = require("./validation
 
 const forms = ["journey", "sequence", "witness", "exchange", "kinship", "comparison", "setting", "catalogue", "stage", "ecology"];
 const evidence = ["observed", "reported", "inferred", "disputed", "unknown", "documented"];
-// A work known only from notices or catalogue records stays on the reading list.
+// A work known only from notices or catalogue records names that basis.
 const bases = ["notice", "register"];
 const fields = ["id", "title", "author", "edition", "guide", "group", "checks", "field"];
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
