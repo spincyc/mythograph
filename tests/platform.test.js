@@ -1405,6 +1405,18 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
   assert.match(pWithOv.ground, /⊕|✦/, "overlays enabled renders fusion/riding medallions");
   assert.ok(pNoOv.ground.length < pWithOv.ground.length, "genealogyOverlays=false hides Layer 2 ontological edges");
 
+  // The key uses plain words unless a book has its own
+  const keyOf = (id) => {
+    const lib = library({ ids: [id], reliefTier: "none" });
+    const p = map.plate({ ...lib.worlds[0], assets: lib.shared }, "relief", { displayOpts: { genealogyOverlays: true } });
+    return Object.values(p).filter((v) => typeof v === "string").join("");
+  };
+  assert.match(keyOf("solar-cycle-genealogy"), />riding</);
+  assert.match(keyOf("elderlings-genealogy"), />possession</);
+  assert.doesNotMatch(keyOf("elderlings-genealogy"), />riding</);
+  assert.match(keyOf("odyssey-genealogy"), />incest</);
+  assert.match(keyOf("monte-cristo-genealogy"), />false belief</);
+
   // 2. All 53 timelines span all 5 archetypes, per-volume books, and pass zero-overlap/zero-inversion gates
   const tlDirs = fs.readdirSync(dataDir).filter((d) => d.endsWith("-timeline")).sort();
   assert.equal(tlDirs.length, 58, "all 58 collections ship dynamic timeline sheets");

@@ -4685,9 +4685,9 @@ const AtlasGenealogy = ((base) => {
     if (hasUnion("liaison") || hasEdge("liaison") || hasEdge("recursive-liaison")) push("≈", "liaison", unionColor(c, "liaison"));
     if (hasEdge("secret-parent") || hasUnion("secret")) push("?", "secret", edgeColor(c, "secret-parent"));
     if (hasEdge("identity")) push("≡", "identity", edgeColor(c, "identity"));
-    if (hasEdge("substitution")) push("⇄", "replaces", edgeColor(c, "substitution"));
+    if (hasEdge("substitution")) push("⇄", geo.keyLabels?.substitution || "takes the place of", edgeColor(c, "substitution"));
     if (hasEdge("composite") || nList.some((n) => n.kind === "composite")) push("⊕", "fusion", edgeColor(c, "composite"));
-    if (hasEdge("possession")) push("✦", "riding", edgeColor(c, "possession"));
+    if (hasEdge("possession")) push("✦", geo.keyLabels?.possession || "possession", edgeColor(c, "possession"));
     if (hasEdge("bootstrap") || hasEdge("time-loop") || nList.some((n) => n.kind === "paradox")) push("∞", "paradox", edgeColor(c, "bootstrap"));
     if (hasEdge("reincarnation")) push("↻", "reincarnation", edgeColor(c, "reincarnation"));
     if (hasEdge("world-split") || hasUnion("crossworld")) push("⑂", "split", edgeColor(c, "world-split"));
@@ -4698,9 +4698,9 @@ const AtlasGenealogy = ((base) => {
     if (hasEdge("ancestor")) push("⋮", "ancestor", edgeColor(c, "ancestor"));
     if (hasEdge("kin")) push("∼", "kin", edgeColor(c, "kin"));
     if (hasEdge("creation")) push("✧", "created", edgeColor(c, "creation"));
-    if (hasUnion("incest") || eList.some((e) => e.certainty === "false-belief") || uList.some((u) => u.certainty === "false-belief")) {
-      push("×", "incest/false", unionColor(c, "incest"));
-    }
+    const incest = hasUnion("incest");
+    const believed = eList.some((e) => e.certainty === "false-belief") || uList.some((u) => u.certainty === "false-belief");
+    if (incest || believed) push("×", incest && believed ? "incest or false belief" : incest ? "incest" : "false belief", unionColor(c, "incest"));
     return items;
   }
 

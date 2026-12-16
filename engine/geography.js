@@ -88,7 +88,7 @@ function geometry(spec, file, origin = file, options = {}) {
           "allLevels",
         ]
       : genealogy
-        ? ["cartouche", "panels", "bands", "houses", "nodes", "unions", "edges", "annotations", "dynamic"]
+        ? ["cartouche", "panels", "bands", "houses", "nodes", "unions", "edges", "keyLabels", "annotations", "dynamic"]
         : timeline
           ? [
               "cartouche",
@@ -324,6 +324,13 @@ function geometry(spec, file, origin = file, options = {}) {
     ];
     const certainties = ["canonical", "inferred", "disputed", "false-belief"];
     const houseIds = new Set();
+    if (Object.hasOwn(g, "keyLabels")) {
+      const loc = at + ".keyLabels";
+      record(g.keyLabels, loc, ["possession", "substitution"]);
+      geography.keyLabels = Object.fromEntries(
+        Object.entries(g.keyLabels).map(([kind, label]) => [kind, string(label, loc + "." + kind)]),
+      );
+    }
     if (Object.hasOwn(g, "houses")) {
       geography.houses = list(g.houses, at + ".houses").map((item, i) => {
         const loc = at + ".houses[" + i + "]";
