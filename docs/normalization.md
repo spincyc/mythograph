@@ -6,7 +6,7 @@
 
 A reader opens *The Name of the Rose*. The [map](../data/name-of-the-rose/rose-02.json#L2) calls the middle part “Severinus, the Disputation & Bernard Gui”. The [timeline](../data/name-of-the-rose-timeline/vol-02-days-4-5-cipher-disputation-and-inquisition.json#L2) calls it “Cipher, Disputation & Inquisition”. Both cover days 4–5. The earlier shelf offered four parts for three intervals. The current shelf counts the shared interval once and keeps each sheet’s caption.
 
-The [works directory](works.md) now gives all 694 reviewed entries an address in the complete reader. The [work records](../data/works/index.json) connect each entry to its guide and research group. A work can open an atlas selection, a Bible book or a figure of its own. The broader migration below concerns individual claims, witnesses and identities across sheets. Some mappings still need editorial review.
+The [works directory](works.md) now gives all 694 reviewed entries an address in the complete reader. The [work records](../data/works/index.json) connect each entry to its guide and research group. A work can open an atlas selection, a Bible book or a figure of its own. Forty-three entries without close reading open as reading-list notes. The broader migration below concerns individual claims, witnesses and identities across sheets. Some mappings still need editorial review.
 
 ## What the expanded corpus requires
 
@@ -16,7 +16,7 @@ The unit of review differs from the unit of publication. Of the 176 additional g
 |---|---:|---:|---:|---:|---:|
 | Atlas sheets | 58 | 261 | 430 | 101 | 341 |
 | Douay-Rheims Bible books | 1 | 73 | 73 | 11 | 1 |
-| Interactive work figures | 176 | 360 | 880 | 211 | 223 |
+| Interactive work figures and reading list | 176 | 360 | 880 | 211 | 223 |
 | **Total** | **235** | **694** | **1,383** | **323** | **565** |
 
 The join uses group ID and check number. Selection paths, catalogue titles and Bible book names supply entry points within a group. Some checks cover several books and count once in the table. The [inventory](inventory.md) retains the scope key `proposed` for the 176 groups that now supply work figures. Their 223 later decisions include 37 corrections, 101 qualifications, 78 retentions and seven disputes. Only 73 decisions have passage evidence. Another 32 have documentary evidence, 91 partial evidence and 27 indirect evidence. A primary document can settle a credit without establishing a scene.
