@@ -1,0 +1,82 @@
+{
+  "title": "Metamorphoses",
+  "sources": [
+    "https://www.poetryintranslation.com/PITBR/Latin/Metamorph5.php",
+    "https://www.poetryintranslation.com/PITBR/Latin/Metamorph8.php",
+    "https://www.poetryintranslation.com/PITBR/Latin/Metamorph12.php",
+    "https://www.poetryintranslation.com/PITBR/Latin/Metamorph13.php",
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson",
+    "https://pleiades.stoa.org/places/540808",
+    "https://pleiades.stoa.org/places/570468",
+    "https://pleiades.stoa.org/places/579889",
+    "https://pleiades.stoa.org/places/550595",
+    "https://pleiades.stoa.org/places/599588"
+  ],
+  "limits": "A. S. Kline, Books V, VIII, XII and XIII. The pins locate the mountain, cities and island. No exact anchorage, flight or battlefield can be fixed. Delos marks the telling. At this scale its pin covers the island. The two imagined scenes have no geographic scale.",
+  "routes": [
+    {
+      "name": "From voices to doves",
+      "stops": ["Helicon", "Megara", "Aulis", "Troy", "Delos"],
+      "visits": [
+        {
+          "id": "birds/voices",
+          "label": "Human voices",
+          "place": "Helicon",
+          "locator": "V.250–331, 642–678",
+          "note": "Minerva hears a greeting and looks up. Nine magpies sit in the branches. A Muse tells her who these singers used to be.",
+          "refs": [0, 5],
+          "links": [
+            { "hash": "#metamorphoses-timeline?event=magpies", "label": "Follow the telling" }
+          ]
+        },
+        {
+          "id": "birds/daughter",
+          "label": "A daughter gives chase",
+          "place": "Megara",
+          "locator": "VIII.81–151",
+          "note": "Scylla swims after Minos and holds on to his ship. Her father Nisus, now a sea eagle, dives at her. She lets go and becomes the bird Ciris. Megara marks the city she betrayed. The flight happens offshore.",
+          "refs": [1, 6],
+          "links": [
+            { "hash": "#metamorphoses-timeline?event=ciris", "label": "Follow the telling" }
+          ]
+        },
+        {
+          "id": "birds/omen",
+          "label": "Nine birds",
+          "place": "Aulis",
+          "locator": "XII.1–38",
+          "note": "The Greeks see a serpent swallow eight nestlings and their mother. Calchas reads nine years of war in those deaths. Only then does the serpent turn to stone. The wind still holds the fleet.",
+          "refs": [2, 7],
+          "links": [
+            { "hash": "#metamorphoses-timeline?event=calchas", "label": "Follow the telling" }
+          ]
+        },
+        {
+          "id": "birds/armour",
+          "label": "An empty suit of armour",
+          "place": "Troy",
+          "locator": "XII.64–145, 146–209, 429–535",
+          "note": "Achilles finds the armour empty. The narrator describes Neptune’s change of Cycnus into a white bird. Later, at the feast, Nestor recalls another fighter who resisted weapons. The tawny bird belongs to that older story.",
+          "refs": [2, 8],
+          "links": [
+            { "hash": "#metamorphoses-timeline?event=armour", "label": "Follow the telling" }
+          ]
+        },
+        {
+          "id": "birds/doves",
+          "label": "What Anius saw",
+          "place": "Delos",
+          "locator": "XIII.623–674",
+          "note": "On Delos, Anius tells Anchises how his daughters escaped. He saw white doves take flight. He cannot describe the change itself. The island marks the conversation.",
+          "refs": [3, 9],
+          "links": [
+            { "hash": "#metamorphoses-timeline?event=doves", "label": "Follow the telling" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "note": "V.250–331 to XIII.623–674. Read five scenes in order. XII.1–38 and 64–145 describe the one crossing shown here. Its course is unknown."
+    }
+  ]
+}
