@@ -9,6 +9,25 @@ const events = index(time.geography.events);
 const marks = index(gifts.geography.spec);
 const visits = index(map.books.flatMap(b => b.routes.flatMap(r => r.visits)));
 
+test("Varena, the imperial city and Kerakek are separate illustrated panels on paper", () => {
+  const { panels, structures } = map.geography;
+  const regions = ["Varena", "Imperial city", "Kerakek"].map(name => map.places.regions[name]);
+  assert.deepEqual(panels.x, regions.slice(1).map(([x]) => x));
+  assert.deepEqual(map.land.coast, []);
+  assert.ok(structures.length >= 120);
+  for (const { points } of structures) {
+    assert.ok(regions.some(([x, , width]) => points.every(([px]) => px >= x && px <= x + width)),
+      "an illustration crosses a panel boundary");
+  }
+  const [left, right] = panels.x;
+  for (const [volume, book] of map.books.entries()) {
+    const xs = book.routes[0].stops.map(place => map.places.settlements[place][0]);
+    const capital = xs.pop();
+    assert.ok(capital > left && capital < right);
+    assert.ok(xs.every(x => volume === 0 ? x < left : x > right));
+  }
+});
+
 test("Gisel’s parchment stops with Crispin and the speech still awaits an audience", () => {
   assert.equal(visits["crispin/seal"].links[0].hash, "#sarantine-mosaic-gifts?item=seal");
   assert.match(marks.seal.text, /reward/);

@@ -32,6 +32,60 @@ const wood = "#895337", blue = "#37647d", gold = "#c59430", red = "#9c452c",
   cream = "#fff3cf", jade = "#36725f", dark = "#3b3939";
 const rect = (x, y, w, h, tint, kind = "masonry", hatch) => shape(box(x, y, w, h), kind, tint, hatch);
 
+// Inlaid rails frame the imperial city and separate the three scales.
+function frieze(length, count) {
+  const step = length / count;
+  return group(
+    rect(0, -8, length, 16, gold, "metal"),
+    rect(0, -5.5, length, 11, blue, "interior"),
+    times(count, i => {
+      const x = (i + .5) * step;
+      return group(
+        shape([[x-13,0],[x,-5.5],[x+13,0],[x,5.5]], "metal", i % 2 ? cream : gold),
+        rect(x-2, -2, 4, 4, i % 2 ? jade : red, "glass")
+      );
+    })
+  );
+}
+function triptych({west, westEnd, east, eastEnd}) {
+  const across = frieze(east[0] - west[0] - 46, 10);
+  return group(
+    [[west, westEnd, 1], [east, eastEnd, -1]].map(([[x,y], [,end], s]) => group(
+      place(frieze(end - y - 68, 24), x + 15*s, y + 34, {turn: 90}),
+      line([[x - 10*s, y + 12], [x - 10*s, end - 12]], 1.4)
+    )),
+    [west[1] + 26, westEnd[1] - 26].map(y => group(
+      place(across, west[0] + 23, y),
+      [west[0]+15, east[0]-15].map(x => group(
+        rect(x-8,y-8,16,16,gold,"metal"),
+        shape(ring(x,y,7,7,4),"roof",red)
+      ))
+    ))
+  );
+}
+
+// Paired details enlarge the items handed over in the outer panels.
+// The broken seal echoes the one above the arrow on the exchange board.
+function reward() {
+  return group(
+    rect(-66,-28,132,56,cream,"interior"),
+    [-66,66].map(x => rect(x-5,-32,10,64,"#e2bc75")),
+    times(4, i => line([[-49,-15+i*10],[i === 3 ? -9 : 12,-15+i*10]], 1.2)),
+    [-1,1].map(s => {
+      const edge = arc(0,0,19,19,-90,90,12).concat([[0,9],[4,4],[-2,-3],[2,-10]]);
+      return shape(edge.map(([x,y]) => [42+s*(x+4),10+s*y]), "metal", red);
+    })
+  );
+}
+function sheath() {
+  return group(
+    shape([[-45,-8],[53,-6],[62,0],[53,6],[-45,8]], "roof", wood),
+    rect(-66,-4,21,8,cream,"interior"),
+    [-46,-37,48].map(x => rect(x,-8,5,16,gold,"metal")),
+    line([[-29,3],[44,3]], .9)
+  );
+}
+
 // Individual glass pieces follow the curve of the vault. The two domes
 // share a craft, but the torch belongs to the memorial in Varena alone.
 function vault(radius, rows) {
@@ -85,15 +139,19 @@ function capital() {
     rect(-130, -345, 260, 311, cream, "interior"),
     [-1, 1].map(s => column(143*s, -345, 21, 289)),
     // The platform, internal bracing and one worker high above the walls.
-    times(5, i => rect(-105 + 51*i, -350, 6, 286, wood, "scaffold")),
+    times(5, i => rect(-105 + 51*i, -350, 6, 286, "#bb8853", "interior")),
     times(4, i => group(
-      rect(-114, -351 + 66*i, 228, 6, wood, "scaffold"),
+      rect(-114, -351 + 66*i, 228, 6, wood, "roof"),
       times(4, j => line([[-102+51*j,-345+66*i],[-51+51*j,Math.min(-126,-286+66*i)]], 1.9, "rail"))
     )),
     person(-45, -351, {pose: "reach", scale: 3.8, tint: red, dress: "robe"}),
     times(3, i => {
       const x = -149 - 7*i, y = -119 + 41*i;
-      return group(rect(x, y, -2*x, 41, "#ceb58b", "masonry", "brick"), battlement(x, y, -2*x, {n: 16}));
+      return group(
+        rect(x, y, -2*x, 41, ["#e4cfaa","#d2b587","#bc9868"][i], "masonry", "brick"),
+        battlement(x, y, -2*x, {n: 16}),
+        [-1,1].map(s => times(4, k => rect(s*(39 + 29*k) - 2, y+11, 4, 14, dark, "roof")))
+      );
     }),
     door(-19, -35, 38, 39, {open: true})
   );
@@ -117,11 +175,29 @@ function lesson() {
 }
 function garden() {
   return group(
-    times(3, i => bush(-72 - i*20, -2, {kind: "bush", h: 21+i*9, seed: 3+i})),
-    line([[-132,0],[95,0]], 2),
+    // The dusty patch of road outside the posts leaves space for the
+    // three directed journeys through the one opening.
+    shape(ribbon(smooth([[118,3],[225,-2],[275,3],[323,-3]],14),51,33), "interior", "#e4cb9e"),
+    [18,-13,9,-6].map((y,i) => {
+      const x = 143 + i*51;
+      return group(
+        shape(ring(x,y,5,2,6), "interior", "#bb966a"),
+        shape(ring(x+10,y-5,3,1.5,5), "interior", "#bb966a")
+      );
+    }),
+    // The three bamboo shoots Rustem takes for possible probes.
+    [-1,0,1].map(s => place(group(
+      rect(-2,-78,4,78,jade,"interior"),
+      [0,1,2].map(i => {
+        const y = -68 + 17*i, dx = i % 2 ? -17 : 17;
+        return shape([[0,y],[dx/2,y-13],[dx,y-15],[dx/2,y-4]], "interior", jade);
+      })
+    ), -81 + s*9, -8, {turn: s*16})),
+    times(3, i => bush(-58 - i*19, -2, {kind: "bush", h: 20+i*5, seed: 3+i})),
+    line([[-125,0],[95,0]], 2),
     person(-18,0,{scale: 5.7, dress: "robe", tint: jade, pose: "reach"}),
     person(41,0,{scale: 9.4, dress: "robe", tint: red, pose: "bow", flip: true, hat: "cap"}),
-    shape(turned(box(3,-84,7,44), 7), "roof", wood),
+    place(sheath(),12,-63,{turn:97,scale:.35}),
     // Two posts and an open leaf. The repeated trail goes through the gap.
     [-59,59].map(y => rect(112, y - 27, 13, 62, wood, "roof")),
     times(6, i => rect(127 + 9*i, -81, 8, 45, "#b78655", "roof")),
@@ -129,24 +205,35 @@ function garden() {
   );
 }
 function land() {
+  // Put the palace pin above the audience so the route camera keeps
+  // Gisel, Crispin and the scroll in view when the visit opens.
+  const palaceFloor = 402;
   const anchors = {
-    palace: [234,402], home: [123,593], memorial: [315,807], city: [667,710],
+    palace: [234,236], home: [123,593], memorial: [315,807], city: [667,710],
     lesson: [1106,228], garden: [1026,519], road: [1266,519], climb: [1294,746], gate: [1144,519],
     west: [460,0], westEnd: [460,960], east: [875,0], eastEnd: [875,960]
   };
   const at = (name, dx, dy) => [anchors[name][0]+dx, anchors[name][1]+dy];
   const hill = smooth([[922,878],[1030,867],[1130,830], anchors.climb,[1360,688]], 14);
   const art = group(
-    place(audience(), ...anchors.palace),
+    triptych(anchors),
+    place(audience(), anchors.palace[0], palaceFloor),
+    place(reward(), 320, 515, {turn: -8}),
     bed(...anchors.home, {scale: 4.6, sleeper: true, blanket: blue}),
     place(memorial(), ...anchors.memorial),
     sun(103, 711, 38),
     times(5, i => line([[141,704+i*4],[214,677+i*6]], 1.1,"guide")),
     place(capital(), ...anchors.city),
+    shape(ring(667,872,8,8,4), "metal", gold),
     place(lesson(), ...anchors.lesson),
+    place(sheath(), 1025, 361, {turn: -7}),
     place(garden(), ...anchors.garden),
     shape(ribbon(hill, 25, 13), "masonry", "#d8be96", "diagonal"),
-    times(4, i => person(1110+44*i, heightAt(hill,1110+44*i) - 7, {scale: 2.8, hat: "helmet", pose: "walk", tint: blue})),
+    times(5, i => {
+      const x = 1085+42*i;
+      return person(x, heightAt(hill,x) - 7, {scale: 3, pose: "walk",
+        ...(i === 2 ? {hat: "cap", dress: "robe", tint: red} : {hat: "helmet", tint: blue})});
+    }),
     times(4, i => line(smooth([[952, 714+10*i],[1021,681+13*i],[1101,706+10*i]],14), .9, "guide"))
   );
   const stop = (id, dx, dy) => ({at: anchors[id], major: true, kind: "illustrated", offset: [dx, dy]});
@@ -186,27 +273,24 @@ function land() {
   ]);
   return {
     ...series, id: series.companion, name: "Before the journey", sources, anchors,
-    note: "Crispin opens a scroll in Varena. Rustem turns back for an instrument in Kerakek. Follow them to the same city in different volumes. Each panel gathers local scenes at its own scale. The architecture, colours and paths are schematic. Hoyle describes the western journey and Milicia the eastern physician’s arrival. Gaps leave the long roads open.",
-    geography: {chart: "land", climate:"none", cartouche:[229,50], panels:{x:[460,875]}},
-    land: {coast: [
-      [[0,0],anchors.west,anchors.westEnd,[0,960]],
-      [anchors.west,anchors.east,anchors.eastEnd,anchors.westEnd],
-      [anchors.east,[1400,0],[1400,960],anchors.eastEnd]
-    ], roads: [], rivers: []},
+    note: "Crispin opens a scroll in Varena. Rustem turns back for an instrument in Kerakek. Follow them to the same city in different volumes. Each panel gathers local scenes at its own scale. The outer panels enlarge the scroll and the sheathed instrument. Objects, architecture, colours and paths are schematic. Hoyle describes the western journey and Milicia the eastern physician’s arrival. Gaps leave the long roads open.",
+    geography: {chart: "land", climate:"none", survey:true, cartouche:[229,50], panels:{x:[anchors.west[0],anchors.east[0]]}},
+    land: {coast: []},
     scene: art,
     places: {
       settlements: {
-        "Varena palace": stop("palace",0,30), "Crispin’s bed": stop("home",0,32),
+        "Varena palace": stop("palace",0,palaceFloor - anchors.palace[1] + 30), "Crispin’s bed": stop("home",0,32),
         "Memorial sanctuary": stop("memorial",0,37), "Sarantium": stop("city",0,58),
         "Teaching room": stop("lesson",0,34), "Herb garden": stop("garden",0,38),
         "Dusty road": stop("road",0,39), "Uphill road": stop("climb",0,72)
       },
       titles: {
-        "Gisel’s reward": [235,465,0,17,"plain"],
+        "Gisel’s reward": [320,464,0,19,"plain"],
         "The glass torch": [238,884,0,20,"plain"], "Great Sanctuary": [667,109,0,24,"polity"],
         "The high platform": [667,154,0,17,"plain"], "Three walls": [667,812,0,18,"plain"],
+        "Book I · Crispin": [579,878,0,19,"plain"], "Book II · Rustem": [753,878,0,19,"plain"],
         "Kerakek": [1135,68,0,25,"polity"], "Shaski listens": [1260,305,0,17,"plain"],
-        "The instrument": [1022,330,0,19,"plain"], "Garden gate": [1174,392,0,17,"plain"],
+        "The instrument": [1025,330,0,19,"plain"], "Garden gate": [1174,392,0,17,"plain"],
         "North wind": [1017,653,0,17,"plain"], "Towards the fortress": [1140,900,0,18,"plain"]
       },
       regions: {"Varena": panel(0,0,460,960), "Imperial city": panel(460,0,875,960), "Kerakek": panel(875,0,1400,960)}
@@ -233,7 +317,6 @@ function write(dir, {anchors, ...sheet}) {
     const names = new Map(Object.entries(anchors).map(([key, p]) => [p, key]));
     const named = p => names.get(p) ?? (Array.isArray(p) ? p.map(named) : p);
     writeJSON(spec, {...JSON.parse(fs.readFileSync(spec)), anchors});
-    writeJSON(path.join(dir,"land.json"), {...sheet.land, coast:named(sheet.land.coast)});
     for (const site of Object.values(sheet.places.settlements)) site.at = named(site.at);
     writeJSON(path.join(dir,"places.json"), sheet.places);
     writeJSON(path.join(dir,"passages.json"), sheet.passages.map(p => p.via ? {...p, via:named(p.via)} : p));
