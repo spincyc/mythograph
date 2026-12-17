@@ -1,0 +1,299 @@
+{
+  "chart": "timeline",
+  "note": "Follow the telling to the right. The descent from Morani’s death brings us back to the very moment Danio believed himself unseen. The two views of the stairs share a height. The two marks at school cover the same seven years, with no finer date for the rumours.",
+  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780451472991"],
+  "archetype": "warp",
+  "calendar": "Sequence in Chapter I",
+  "cartouche": [287, 36],
+  "chronology": {
+    "basis": "Chapter I tells us about Uberto’s death in unit 8. Follow the letters to the wine errand. Danio’s recognition in units 39–43 and the servant Adria sees in unit 49 belong to one arrival.",
+    "uncertainty": "The steps mark order only. The stories of Uberto reached Danio sometime in his seven years at school. The chapter leaves the night of recollection undated.",
+    "travel": "From Morani’s execution in units 44–47, follow the drop back to the arrival. Adria has seen the man who thinks he escaped her notice.",
+    "refs": [0]
+  },
+  "warp": {
+    "mode": "narrative",
+    "readingScale": {
+      "unit": "passage",
+      "segments": [
+        { "id": "telling", "t0": 0, "t1": 14, "mode": "linear" }
+      ],
+      "xLeft": 160,
+      "xRight": 1368
+    },
+    "storyScale": {
+      "unit": "sequence",
+      "segments": [
+        { "id": "action", "t0": 0, "t1": 12, "mode": "linear" }
+      ],
+      "yTop": 118,
+      "yBottom": 862
+    },
+    "storyLabel": "Order of events",
+    "storyTicks": [
+      { "t": 1, "label": "Seressa", "major": true },
+      { "t": 3, "label": "School", "major": true },
+      { "t": 5, "label": "Mylasia", "major": true },
+      { "t": 7, "label": "The stairs", "major": true },
+      { "t": 9, "label": "Uberto’s death", "major": true },
+      { "t": 11, "label": "Years later", "major": true }
+    ]
+  },
+  "axis": {
+    "label": "Chapter I in reading order",
+    "ticks": [
+      { "t": 1.25, "label": "I · 2–8", "major": true },
+      { "t": 4.5, "label": "I · 9–20", "major": true },
+      { "t": 7.5, "label": "I · 21–33", "major": true },
+      { "t": 10.5, "label": "I · 34–47", "major": true },
+      { "t": 13.25, "label": "I · 49", "major": true }
+    ]
+  },
+  "eras": [
+    { "id": "frame", "label": "At night", "dates": "2–8", "t0": 0, "t1": 2.5 },
+    { "id": "school", "label": "Two letters", "dates": "9–20", "t0": 2.5, "t1": 6.5 },
+    { "id": "choice", "label": "The court", "dates": "21–33", "t0": 6.5, "t1": 8.5 },
+    { "id": "arrival", "label": "The fourth errand", "dates": "34–47", "t0": 8.5, "t1": 12.5 },
+    { "id": "shift", "label": "Adria", "dates": "49", "t0": 12.5, "t1": 14 }
+  ],
+  "events": [
+    {
+      "id": "pause",
+      "name": "A pause at night",
+      "order": 1,
+      "readingOrder": 1,
+      "t": 11,
+      "narrativeRole": "prologue",
+      "date": "Chapter I · 2–4",
+      "track": "danio",
+      "kind": "milestone",
+      "major": false,
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · units 2–4",
+      "refs": [0],
+      "note": "An unnamed man has a moment to think back. The chapter gives neither the city of this room nor a year."
+    },
+    {
+      "id": "death",
+      "name": "Uberto dies",
+      "order": 2,
+      "readingOrder": 2,
+      "t": 9,
+      "narrativeRole": "main",
+      "date": "Chapter I · 8",
+      "track": "danio",
+      "kind": "milestone",
+      "major": false,
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · unit 8",
+      "refs": [0],
+      "note": "Almost at once we know the count dies that autumn night. Before describing the arrival, Danio credits Morani with saving his life."
+    },
+    {
+      "id": "cleric",
+      "name": "The cleric writes",
+      "order": 3,
+      "readingOrder": 3,
+      "t": 1,
+      "narrativeRole": "flashback",
+      "date": "Chapter I · 9–12",
+      "track": "danio",
+      "kind": "milestone",
+      "major": false,
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · units 9–12",
+      "refs": [0],
+      "note": "In Seressa a cleric sees promise in the tailor’s son and writes to a man on the Council of Twelve."
+    },
+    {
+      "id": "farewell",
+      "name": "A yellow bird",
+      "order": 4,
+      "readingOrder": 4,
+      "t": 2,
+      "narrativeRole": "main",
+      "date": "Chapter I · 11–12",
+      "track": "danio",
+      "kind": "milestone",
+      "major": false,
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · units 11–12",
+      "refs": [0],
+      "note": "The morning he leaves, Danio’s mother chases away a cat to save a bird. He can remember the embrace. Whether she cried after he left is beyond his sight."
+    },
+    {
+      "id": "school",
+      "name": "Seven years",
+      "order": 5,
+      "readingOrder": 5,
+      "t": 3,
+      "narrativeRole": "main",
+      "date": "Chapter I · 13–17",
+      "track": "danio",
+      "kind": "milestone",
+      "major": false,
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · units 13–17",
+      "refs": [0],
+      "note": "In Avegna the pupil becomes a helper. Stories from Sarantium reach the school. Danio learns both the uses of eloquence and the subjects his teachers avoid."
+    },
+    {
+      "id": "guarino",
+      "name": "Guarino writes",
+      "order": 6,
+      "readingOrder": 6,
+      "t": 4,
+      "narrativeRole": "main",
+      "date": "Chapter I · 18–20",
+      "track": "danio",
+      "kind": "milestone",
+      "major": false,
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · units 18–20",
+      "refs": [0],
+      "note": "His teacher writes to Morani, and the steward offers Danio a post. Guarino says there will be time to sell books later."
+    },
+    {
+      "id": "service",
+      "name": "Court service",
+      "order": 7,
+      "readingOrder": 7,
+      "t": 5,
+      "narrativeRole": "main",
+      "date": "Chapter I · 21–27",
+      "track": "danio",
+      "kind": "milestone",
+      "major": false,
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · units 21–27",
+      "refs": [0],
+      "note": "Danio goes to Mylasia. Only in imagination does he turn back toward a bookseller’s life in Seressa."
+    },
+    {
+      "id": "stories",
+      "name": "Tales at school",
+      "order": 8,
+      "readingOrder": 8,
+      "t": 3,
+      "narrativeRole": "flashback",
+      "date": "Chapter I · 30–33",
+      "track": "danio",
+      "kind": "milestone",
+      "major": false,
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · units 30–33",
+      "refs": [0],
+      "note": "The account of the court takes him back to Avegna. Even then the pupils had heard of Uberto’s cruelty. The date within those seven years stays open."
+    },
+    {
+      "id": "wine",
+      "name": "Sent for wine",
+      "order": 9,
+      "readingOrder": 9,
+      "t": 6,
+      "narrativeRole": "main",
+      "date": "Chapter I · 34–38",
+      "track": "danio",
+      "kind": "milestone",
+      "major": false,
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · units 34–38",
+      "refs": [0],
+      "note": "On three earlier occasions Morani sent Danio away during an arrival. Danio offers several possible reasons for the practice. The fourth errand takes him to the servants’ stair."
+    },
+    {
+      "id": "recognition",
+      "name": "He knows her",
+      "order": 10,
+      "readingOrder": 10,
+      "t": 7,
+      "narrativeRole": "main",
+      "date": "Chapter I · 39–43",
+      "track": "danio",
+      "kind": "revelation",
+      "major": true,
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · units 39–43",
+      "refs": [0],
+      "note": "Danio believes Adria missed him as the guards did. Yet he knows her at once and senses danger."
+    },
+    {
+      "id": "silence",
+      "name": "No warning",
+      "order": 11,
+      "readingOrder": 11,
+      "t": 8,
+      "narrativeRole": "main",
+      "date": "Chapter I · 44–47",
+      "track": "danio",
+      "kind": "milestone",
+      "major": false,
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · units 44–47",
+      "refs": [0],
+      "note": "Danio says nothing. His later self treats that silence as a moral choice."
+    },
+    {
+      "id": "execution",
+      "name": "Morani dies",
+      "order": 12,
+      "readingOrder": 12,
+      "t": 10,
+      "narrativeRole": "main",
+      "date": "Chapter I · 44–47",
+      "track": "danio",
+      "kind": "milestone",
+      "major": false,
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · units 44–47",
+      "refs": [0],
+      "note": "The account jumps ahead to the steward’s execution. Danio accepts blame. What a warning might have changed remains open."
+    },
+    {
+      "id": "outline",
+      "name": "She sees a servant",
+      "order": 13,
+      "readingOrder": 13,
+      "t": 7,
+      "narrativeRole": "recap",
+      "date": "Chapter I · 49",
+      "track": "adria",
+      "kind": "revelation",
+      "major": true,
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · unit 49",
+      "refs": [0],
+      "note": "After the break we are back at the arrival. Adria sees someone on the other stair. She gives him a role and moves on to the impression she must make on Morani."
+    }
+  ],
+  "tracks": [
+    { "id": "danio", "label": "Danio", "kind": "personal", "tint": "#215d72" },
+    { "id": "adria", "label": "Adria", "kind": "personal", "tint": "#a33f2a" }
+  ],
+  "links": [
+    {
+      "from": "recognition",
+      "to": "outline",
+      "kind": "convergence",
+      "label": "One arrival",
+      "books": ["A Brightness Long Ago"],
+      "locator": "Chapter I · units 39–43, 49",
+      "refs": [0],
+      "note": "The opposite stairs give both a view. Only Danio recognizes the person across from him."
+    }
+  ],
+  "annotations": [
+    {
+      "at": [485, 174],
+      "width": 320,
+      "title": "The ending comes first",
+      "text": "We know the count dies before we know how a tailor’s son comes to be outside his door."
+    },
+    {
+      "at": [1020, 681],
+      "width": 305,
+      "title": "A glance in return",
+      "text": "The telling moves past the arrival to Morani’s death. After the break Adria looks across the stairs and sees a servant."
+    }
+  ]
+}

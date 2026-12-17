@@ -1,0 +1,73 @@
+{
+  "title": "Anathem",
+  "sources": [
+    "https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=2",
+    "https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=5",
+    "https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=7",
+    "https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=8",
+    "https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=10",
+    "https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=11"
+  ],
+  "limits": "Provener, Harper excerpt pp. 2–11. The dial gives minutes remaining. The walk supplies no distance. Lio distinguishes two colours of ants but gives neither species nor numbers.",
+  "routes": [
+    {
+      "name": "Erasmas",
+      "time": "Part 1 · Provener",
+      "note": "The chime cuts short the interview. Erasmas leaves Flec and Orolo and finds Lio on his way to wind the Clock.",
+      "refs": [0, 1, 2, 3, 4, 5],
+      "stops": ["New Library", "Scriptorium", "Old Library", "Cloister gallery", "Cloister garden"],
+      "visits": [
+        {
+          "id": "walk/flec",
+          "place": "New Library",
+          "label": "Flec before Apert",
+          "refs": [0, 1],
+          "note": "A rotten rafter is out of reach. Flec gets special permission to come in for the repair. Communications on his jeejah are off, though he still checks the time. Erasmas writes for Orolo until the chime.",
+          "locator": "Part 1 · Provener, Harper excerpt pp. 2–6",
+          "links": [
+            { "label": "The chime", "hash": "#anathem-timeline?event=chime" }
+          ]
+        },
+        {
+          "id": "walk/arch",
+          "place": "Scriptorium",
+          "label": "The stone arch",
+          "refs": [2],
+          "note": "On the way to wind the Clock, Erasmas passes through an arch into a room steeped in the smell of ink. An old fraa and two fids are copying books.",
+          "locator": "Part 1 · Provener, Harper excerpt pp. 7–8"
+        },
+        {
+          "id": "walk/floor",
+          "place": "Old Library",
+          "label": "The smaller door",
+          "refs": [2],
+          "note": "The smoothness under his feet tells Erasmas where he is. This floor is 2,300 years older than the one in the New Library.",
+          "locator": "Part 1 · Provener, Harper excerpt pp. 7–8",
+          "links": [
+            { "label": "The floor changes", "hash": "#anathem-timeline?event=floor" }
+          ]
+        },
+        {
+          "id": "walk/gallery",
+          "place": "Cloister gallery",
+          "label": "Under the roof",
+          "refs": [2],
+          "note": "The Old Library opens onto a gallery around a rectangular garden. Columns stand between Erasmas and the open air.",
+          "locator": "Part 1 · Provener, Harper excerpt pp. 7–8"
+        },
+        {
+          "id": "walk/dial",
+          "place": "Cloister garden",
+          "label": "Lio under the tree",
+          "refs": [3, 4, 5],
+          "note": "Erasmas reads ten minutes left on the south dial. Under the apple tree Lio blames his weeding for a clash between ants of two colours. He wonders if they can coordinate an attack. Erasmas doubts it is a battle at all.",
+          "locator": "Part 1 · Provener, Harper excerpt pp. 8–11",
+          "links": [
+            { "label": "The countdown", "hash": "#anathem-timeline?event=dial" },
+            { "label": "The claim about Jad", "hash": "#anathem-witness?item=hospital" }
+          ]
+        }
+      ]
+    }
+  ]
+}

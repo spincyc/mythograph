@@ -1,0 +1,157 @@
+{
+  "title": "All the Seas of the World",
+  "limits": "Penguin Random House’s Chapter I excerpt only. Count nonblank lines, including the heading and dividers, as units. The sample ends before anyone reaches Abeneven.",
+  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053"],
+  "routes": [
+    {
+      "name": "Nadia and three men",
+      "time": "Chapter I · units 12–14, 39, 45",
+      "note": "Rafel sees the boat leave. Only the reader follows it all the way in.",
+      "visits": [
+        {
+          "id": "boat/start",
+          "place": "Silver Wake",
+          "label": "Lights out",
+          "locator": "Chapter I · units 12–14",
+          "refs": [0],
+          "note": "The last lantern goes dark as the ship enters a shallow bay under the white moon.",
+          "links": [
+            { "label": "Count the passengers", "hash": "#all-the-seas-of-the-world-watch?item=rafel" }
+          ]
+        },
+        {
+          "id": "boat/sight",
+          "place": "Last glimpse",
+          "label": "The boat disappears",
+          "locator": "Chapter I · unit 45",
+          "refs": [0],
+          "note": "From the rail Rafel loses the boat in the dark before it lands. He trusts Nadia to divide the party.",
+          "links": [
+            { "label": "Count the passengers", "hash": "#all-the-seas-of-the-world-watch?item=sight" }
+          ]
+        },
+        {
+          "id": "boat/beach",
+          "place": "Majriti beach",
+          "label": "Four on the strand",
+          "locator": "Chapter I · units 14, 39",
+          "refs": [0],
+          "note": "Nadia and three men find others waiting. The publisher’s synopsis counts only two arrivals, including the merchant. Chapter I keeps Rafel aboard.",
+          "links": [
+            { "label": "Count the passengers", "hash": "#all-the-seas-of-the-world-watch?item=nadia" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [0],
+      "stops": ["Silver Wake", "Last glimpse", "Majriti beach"]
+    },
+    {
+      "name": "Ghazzali al-Siyab",
+      "time": "Chapter I · units 16–19, 39",
+      "note": "Nadia sees him go. What follows is the plan.",
+      "visits": [
+        {
+          "id": "ride/beach",
+          "place": "Majriti beach",
+          "label": "A waiting party",
+          "locator": "Chapter I · units 16–19",
+          "refs": [0],
+          "note": "Men whom Rafel has arranged to meet the boat take al-Siyab inland.",
+          "links": [
+            { "label": "Count the passengers", "hash": "#all-the-seas-of-the-world-watch?item=ghazzali" }
+          ]
+        },
+        {
+          "id": "ride/inland",
+          "place": "Al-Siyab rides off",
+          "label": "A long way round",
+          "locator": "Chapter I · units 16–19, 39",
+          "refs": [0],
+          "note": "He plans two days south and two east, then a turn north for the landward gates of Abeneven. The last leg has no stated length.",
+          "links": [
+            { "label": "Count the passengers", "hash": "#all-the-seas-of-the-world-watch?item=detour" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [0],
+      "stops": ["Majriti beach", "Al-Siyab rides off"]
+    },
+    {
+      "name": "The lone rower",
+      "time": "Chapter I · units 39, 46",
+      "note": "One of the three men takes the boat back alone.",
+      "visits": [
+        {
+          "id": "row/beach",
+          "place": "Majriti beach",
+          "label": "Three stay ashore",
+          "locator": "Chapter I · units 39–42",
+          "refs": [0],
+          "note": "With al-Siyab gone, Nadia and the third man have mules waiting. They plan to join the coastal road before dawn.",
+          "links": [
+            { "label": "Count the passengers", "hash": "#all-the-seas-of-the-world-watch?item=pair" }
+          ]
+        },
+        {
+          "id": "row/alone",
+          "place": "One man returns",
+          "label": "The crossing back",
+          "locator": "Chapter I · unit 39",
+          "refs": [0],
+          "note": "The boat is already on its way back when the narrator accounts for all four passengers.",
+          "links": [
+            { "label": "Count the passengers", "hash": "#all-the-seas-of-the-world-watch?item=rower" }
+          ]
+        },
+        {
+          "id": "row/ship",
+          "place": "Silver Wake",
+          "label": "Made fast",
+          "locator": "Chapter I · unit 46",
+          "refs": [0],
+          "note": "They secure the boat. Rafel can give Elie the order to weigh anchor.",
+          "links": [
+            { "label": "Count the passengers", "hash": "#all-the-seas-of-the-world-watch?item=fast" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [0],
+      "stops": ["Majriti beach", "One man returns", "Silver Wake"]
+    },
+    {
+      "name": "Rafel and Elie",
+      "time": "Chapter I · units 45–48",
+      "note": "Now they want the Silver Wake to look like an ordinary merchant ship.",
+      "visits": [
+        {
+          "id": "wake/rail",
+          "place": "Silver Wake",
+          "label": "Still aboard",
+          "locator": "Chapter I · units 45–46",
+          "refs": [0],
+          "note": "Rafel has to trust the plan. His order waits until the boat is back.",
+          "links": [
+            { "label": "Count the passengers", "hash": "#all-the-seas-of-the-world-watch?item=rafel" }
+          ]
+        },
+        {
+          "id": "wake/east",
+          "place": "East under lights",
+          "label": "Elie lights the lamps",
+          "locator": "Chapter I · units 46–48",
+          "refs": [0],
+          "note": "Elie anticipates the need for lights as they sail clear of the rocks. They are bound for Abeneven.",
+          "links": [
+            { "label": "Count the passengers", "hash": "#all-the-seas-of-the-world-watch?item=east" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [0],
+      "stops": ["Silver Wake", "East under lights"]
+    }
+  ]
+}

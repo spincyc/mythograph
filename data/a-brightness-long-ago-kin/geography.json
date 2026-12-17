@@ -1,0 +1,276 @@
+{
+  "chart": "genealogy",
+  "note": "Read down from the parents and uncle, then up from the teacher and steward. Adria chooses to act on her uncle’s proposal. Danio says nothing and later remembers the children who lost their father. Only Danio recognizes the person across the landing. The line between the two marks that single glance.",
+  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780451472991"],
+  "cartouche": [700, 51],
+  "houses": [
+    { "id": "home", "name": "Danio’s family", "color": "#285966" },
+    { "id": "plan", "name": "Adria’s family", "color": "#873c2d" }
+  ],
+  "nodes": [
+    {
+      "id": "tailor",
+      "name": "The tailor",
+      "epithet": "Seressa",
+      "locator": "Chapter I · units 9–12",
+      "refs": [0],
+      "note": "A fitting puts the tailor in the company of men of rank. One such customer hears about his son before the cleric’s letter arrives.",
+      "w": 224,
+      "h": 74,
+      "size": 18,
+      "house": "home",
+      "at": [323.7, 218],
+      "generation": 0
+    },
+    {
+      "id": "mother",
+      "name": "Danio’s mother",
+      "epithet": "A farewell",
+      "locator": "Chapter I · units 11–12",
+      "refs": [0],
+      "note": "She chases a cat away from a yellow bird before hugging Danio goodbye. He tells us what she did and stops short of claiming to know whether she cried.",
+      "w": 224,
+      "h": 74,
+      "size": 18,
+      "house": "home",
+      "at": [748.7, 218],
+      "generation": 0
+    },
+    {
+      "id": "folco",
+      "name": "Folco",
+      "epithet": "A proposal",
+      "locator": "Chapter I · units 50–52",
+      "refs": [0],
+      "note": "Folco offers Adria a dangerous task. She sees two reasons to trust him with her life. She is his niece and she is of use to him.",
+      "w": 224,
+      "h": 74,
+      "size": 18,
+      "house": "plan",
+      "at": [1173.7, 218],
+      "generation": 0
+    },
+    {
+      "id": "alviso",
+      "name": "Alviso",
+      "epithet": "Bookseller",
+      "locator": "Chapter I · units 21–22",
+      "refs": [0],
+      "note": "Alviso opens a shop beside a canal. Only in imagination does Danio go home to sell books.",
+      "w": 224,
+      "h": 74,
+      "size": 18,
+      "house": "home",
+      "at": [182, 458],
+      "generation": 1
+    },
+    {
+      "id": "danio",
+      "name": "Danio Cerra",
+      "epithet": "On the back stair",
+      "locator": "Chapter I · units 39–47",
+      "refs": [0],
+      "note": "The tailor’s son knows the woman on sight. His later self still asks what he owes the steward for staying silent.",
+      "w": 224,
+      "h": 74,
+      "size": 18,
+      "house": "home",
+      "major": true,
+      "solid": true,
+      "at": [607, 458],
+      "generation": 1
+    },
+    {
+      "id": "adria",
+      "name": "Adria Ripoli",
+      "epithet": "Coming up by torchlight",
+      "locator": "Chapter I · units 49–52",
+      "refs": [0],
+      "note": "Folco’s niece sees a servant and gives him little thought. She needs to persuade Morani that her unease has an innocent cause.",
+      "w": 224,
+      "h": 74,
+      "size": 18,
+      "house": "plan",
+      "major": true,
+      "solid": true,
+      "at": [1032, 458],
+      "generation": 1
+    },
+    {
+      "id": "guarino",
+      "name": "Guarino",
+      "epithet": "Teacher in Avegna",
+      "locator": "Chapter I · units 13–20",
+      "refs": [0],
+      "note": "Guarino wants his pupils to put their learning to use. A letter to an old friend opens the court to Danio.",
+      "w": 224,
+      "h": 74,
+      "size": 18,
+      "at": [368, 701],
+      "generation": 2
+    },
+    {
+      "id": "morani",
+      "name": "Morani di Rosso",
+      "epithet": "Chief steward",
+      "locator": "Chapter I · units 18–20, 34–38",
+      "refs": [0],
+      "note": "Morani takes the post outside the count’s door himself. He makes sure the young man in his charge will be away when a guest arrives.",
+      "w": 224,
+      "h": 74,
+      "size": 18,
+      "at": [793, 701],
+      "generation": 2
+    },
+    {
+      "id": "children",
+      "name": "Morani’s children",
+      "epithet": "Still young",
+      "locator": "Chapter I · units 44–47",
+      "refs": [0],
+      "note": "Danio thinks of the children as he recalls the execution. Their names and number remain open.",
+      "w": 224,
+      "h": 74,
+      "size": 18,
+      "at": [1218, 701],
+      "generation": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": "tailor",
+      "to": "danio",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Chapter I · units 9–12 · His father speaks to a patron about Danio."
+    },
+    {
+      "from": "mother",
+      "to": "danio",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Chapter I · units 11–12 · His mother embraces him before he leaves."
+    },
+    {
+      "from": "alviso",
+      "to": "danio",
+      "kind": "kin",
+      "label": "Cousin",
+      "pinLabel": true,
+      "note": "Chapter I · units 21–22 · His cousin’s shop suggests another career."
+    },
+    {
+      "from": "folco",
+      "to": "adria",
+      "kind": "kin",
+      "label": "Uncle",
+      "pinLabel": true,
+      "note": "Chapter I · units 50–52 · His niece accepts the proposal of her own accord."
+    },
+    {
+      "from": "danio",
+      "to": "adria",
+      "kind": "bond",
+      "label": "Recognizes her",
+      "pinLabel": true,
+      "note": "Chapter I · units 39–43, 49 · Adria gives the man across from her no name."
+    },
+    {
+      "from": "guarino",
+      "to": "danio",
+      "kind": "bond",
+      "label": "Teaches him",
+      "pinLabel": true,
+      "note": "Chapter I · units 13–17 · Seven years with Guarino end with Danio helping younger pupils."
+    },
+    {
+      "from": "guarino",
+      "to": "morani",
+      "kind": "bond",
+      "label": "Old friends",
+      "pinLabel": true,
+      "note": "Chapter I · units 18–20 · Guarino writes to Morani on Danio’s behalf."
+    },
+    {
+      "from": "morani",
+      "to": "danio",
+      "kind": "bond",
+      "label": "Offers a post",
+      "pinLabel": true,
+      "note": "Chapter I · units 18–20 · The steward answers Guarino’s letter with a place at court."
+    },
+    {
+      "from": "morani",
+      "to": "children",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Chapter I · units 44–47 · Danio remembers the children when he weighs his silence."
+    }
+  ],
+  "unions": [],
+  "vignettes": [
+    {
+      "name": "A bird before goodbye",
+      "locator": "Chapter I · units 11–12",
+      "refs": [0],
+      "note": "The bird his mother saves is yellow. Danio gives no species.",
+      "marks": [
+        {
+          "path": "M91 300 L113 293 L127 288 L107 252 L115 254 L120 246 L129 254 L138 252 L157 282 L171 278 L181 281 L195 288 L180 291 L169 300 L153 305 L155 324 L146 320 L140 328 L134 318 L128 305 L109 306 L95 311 L91 300",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "#d2a737"
+        },
+        { "text": "His mother saves a bird.", "at": [180, 361], "size": 20, "italic": true }
+      ]
+    },
+    {
+      "name": "Across the landing",
+      "locator": "Chapter I · units 39–43, 49",
+      "refs": [0],
+      "note": "The stair shapes stand for the two accounts of the same arrival.",
+      "marks": [
+        { "text": "He knows her.", "at": [719, 395], "size": 23, "italic": true },
+        { "text": "She sees a servant.", "at": [950, 395], "size": 23, "italic": true },
+        {
+          "path": "M750 514 L750 525 L764 525 L764 536 L778 536 L778 547 L792 547 L792 558 L806 558 L806 569",
+          "stroke": "trim",
+          "weight": 2
+        },
+        {
+          "path": "M889 514 L889 525 L875 525 L875 536 L861 536 L861 547 L847 547 L847 558 L833 558 L833 569",
+          "stroke": "trim",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "name": "Her own reasons",
+      "locator": "Chapter I · units 50–52",
+      "refs": [0],
+      "note": "Adria accepts freely. The count’s cruelty matters to her.",
+      "marks": [
+        { "text": "Folco can ask.", "at": [1190, 550], "size": 22, "italic": false },
+        { "text": "Adria chooses.", "at": [1190, 581], "size": 22, "italic": true }
+      ]
+    },
+    {
+      "name": "What the steward leaves",
+      "locator": "Chapter I · units 13–20, 34–47",
+      "refs": [0],
+      "note": "The duty to use his education takes Danio to a post where he will say nothing.",
+      "marks": [
+        { "text": "A pupil learns to speak.", "at": [368, 792], "size": 21, "italic": true },
+        { "text": "The steward hears no warning.", "at": [793, 792], "size": 21, "italic": true },
+        { "text": "The children lose a father.", "at": [1218, 792], "size": 21, "italic": true }
+      ]
+    }
+  ],
+  "bands": [
+    { "id": "family", "label": "Parents and uncle", "left": 36, "right": 1364, "top": 107, "bottom": 295 },
+    { "id": "service", "label": "School and service", "left": 36, "right": 1364, "top": 620, "bottom": 858 }
+  ]
+}

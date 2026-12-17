@@ -1,0 +1,288 @@
+{
+  "chart": "timeline",
+  "note": "Read right for the order of the telling and up for the order of the crossing. A small dip recalls al-Siyab’s ride. The deeper dip returns to the boat before it touched land.",
+  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053"],
+  "archetype": "warp",
+  "calendar": "Chapter I · One spring night off the Majriti coast",
+  "cartouche": [297, 50],
+  "chronology": {
+    "basis": "Chapter I, units 12–16 and 39–48. The narrator counts the passengers, Nadia sees the party split and only then does Kay return to Rafel’s last glimpse before the landing.",
+    "uncertainty": "The steps mark sequence. The crossing has no measured duration. Al-Siyab’s departure appears twice. His projected days of riding lie outside this night.",
+    "travel": "The lone rower is already on his way back when Nadia accounts for the three men. The order to sail east waits until the boat is secure.",
+    "refs": [0]
+  },
+  "warp": {
+    "mode": "narrative",
+    "readingScale": {
+      "unit": "passage",
+      "segments": [
+        { "id": "telling", "t0": 0, "t1": 12 }
+      ]
+    },
+    "storyScale": {
+      "unit": "moment",
+      "segments": [
+        { "id": "night", "t0": 0, "t1": 11 }
+      ]
+    },
+    "storyLabel": "Order of events",
+    "storyTicks": [
+      { "t": 1, "label": "Dark ship", "segment": "night", "major": true },
+      { "t": 4, "label": "Offshore", "segment": "night", "major": true },
+      { "t": 6, "label": "Parting", "segment": "night", "major": true },
+      { "t": 8, "label": "Return", "segment": "night", "major": true },
+      { "t": 10, "label": "Lit ship", "segment": "night", "major": true }
+    ]
+  },
+  "axis": {
+    "label": "Order of telling",
+    "ticks": [
+      { "t": 2, "label": "The teller", "segment": "telling", "major": true },
+      { "t": 6, "label": "Nadia", "segment": "telling", "major": true },
+      { "t": 9.5, "label": "Rafel", "segment": "telling", "major": true }
+    ]
+  },
+  "tracks": [
+    { "id": "crossing", "label": "The crossing", "tint": "#315875", "kind": "thread" }
+  ],
+  "events": [
+    {
+      "id": "dark",
+      "t": 1,
+      "name": "Last light out",
+      "order": 1,
+      "readingOrder": 1,
+      "segment": "night",
+      "orderSegment": "telling",
+      "track": "crossing",
+      "date": "Unit 12",
+      "narrativeRole": "main",
+      "kind": "milestone",
+      "books": ["All the Seas of the World"],
+      "locator": "Chapter I · unit 12",
+      "refs": [0],
+      "note": "The ship’s last lantern goes out. The narrator has chosen a beginning."
+    },
+    {
+      "id": "bay",
+      "t": 2,
+      "name": "Into the bay",
+      "order": 2,
+      "readingOrder": 2,
+      "segment": "night",
+      "orderSegment": "telling",
+      "track": "crossing",
+      "date": "Unit 13",
+      "narrativeRole": "main",
+      "kind": "milestone",
+      "books": ["All the Seas of the World"],
+      "locator": "Chapter I · unit 13",
+      "refs": [0],
+      "note": "The second moon has yet to rise. A shallow bay offers secrecy within reach of Abeneven."
+    },
+    {
+      "id": "boat",
+      "t": 3,
+      "name": "The boat goes down",
+      "order": 3,
+      "readingOrder": 3,
+      "segment": "night",
+      "orderSegment": "telling",
+      "track": "crossing",
+      "date": "Unit 14",
+      "narrativeRole": "main",
+      "kind": "milestone",
+      "books": ["All the Seas of the World"],
+      "locator": "Chapter I · unit 14",
+      "refs": [0],
+      "note": "Three men and one woman will make the crossing."
+    },
+    {
+      "id": "land",
+      "t": 5,
+      "name": "Four ashore",
+      "order": 4,
+      "readingOrder": 4,
+      "segment": "night",
+      "orderSegment": "telling",
+      "track": "crossing",
+      "date": "Unit 14",
+      "narrativeRole": "main",
+      "major": true,
+      "kind": "revelation",
+      "books": ["All the Seas of the World"],
+      "locator": "Chapter I · units 14, 16, 39",
+      "refs": [0],
+      "note": "The narrator sends four to the beach. Nadia later accounts for each of the men who came with her."
+    },
+    {
+      "id": "ride",
+      "t": 6,
+      "name": "Al-Siyab rides off",
+      "order": 5,
+      "readingOrder": 5,
+      "segment": "night",
+      "orderSegment": "telling",
+      "track": "crossing",
+      "date": "Unit 16",
+      "narrativeRole": "main",
+      "kind": "milestone",
+      "books": ["All the Seas of the World"],
+      "locator": "Chapter I · units 16–19",
+      "refs": [0],
+      "note": "Nadia watches him leave with the men who met them. The turn towards Abeneven lies ahead."
+    },
+    {
+      "id": "row",
+      "t": 7,
+      "name": "One rows back",
+      "order": 6,
+      "readingOrder": 6,
+      "segment": "night",
+      "orderSegment": "telling",
+      "track": "crossing",
+      "date": "Unit 39",
+      "narrativeRole": "main",
+      "kind": "milestone",
+      "books": ["All the Seas of the World"],
+      "locator": "Chapter I · unit 39",
+      "refs": [0],
+      "note": "Nadia’s thoughts turn from Rafel’s private life to the boat. One man is rowing back alone."
+    },
+    {
+      "id": "gone",
+      "t": 6,
+      "name": "Already inland",
+      "order": 7,
+      "readingOrder": 7,
+      "segment": "night",
+      "orderSegment": "telling",
+      "track": "crossing",
+      "date": "Unit 39",
+      "narrativeRole": "recap",
+      "kind": "milestone",
+      "books": ["All the Seas of the World"],
+      "locator": "Chapter I · unit 39",
+      "refs": [0],
+      "note": "The account of the three men takes us back to the departure Nadia watched."
+    },
+    {
+      "id": "sight",
+      "t": 4,
+      "name": "Lost from the rail",
+      "order": 8,
+      "readingOrder": 8,
+      "segment": "night",
+      "orderSegment": "telling",
+      "track": "crossing",
+      "date": "Unit 45",
+      "narrativeRole": "flashback",
+      "major": true,
+      "kind": "revelation",
+      "books": ["All the Seas of the World"],
+      "locator": "Chapter I · unit 45",
+      "refs": [0],
+      "note": "Rafel loses sight of the boat on the outward crossing. Only here do we learn how much of the landing he must take on trust."
+    },
+    {
+      "id": "fast",
+      "t": 8,
+      "name": "Boat made fast",
+      "order": 9,
+      "readingOrder": 9,
+      "segment": "night",
+      "orderSegment": "telling",
+      "track": "crossing",
+      "date": "Unit 46",
+      "narrativeRole": "main",
+      "major": true,
+      "kind": "revelation",
+      "books": ["All the Seas of the World"],
+      "locator": "Chapter I · unit 46",
+      "refs": [0],
+      "note": "The boat returns to the Silver Wake before Rafel gives the order."
+    },
+    {
+      "id": "order",
+      "t": 9,
+      "name": "Weigh anchor",
+      "order": 10,
+      "readingOrder": 10,
+      "segment": "night",
+      "orderSegment": "telling",
+      "track": "crossing",
+      "date": "Unit 46",
+      "narrativeRole": "main",
+      "kind": "milestone",
+      "books": ["All the Seas of the World"],
+      "locator": "Chapter I · unit 46",
+      "refs": [0],
+      "note": "Rafel tells Elie to get the ship under way for the east."
+    },
+    {
+      "id": "lit",
+      "t": 10,
+      "name": "Lights again",
+      "order": 11,
+      "readingOrder": 11,
+      "segment": "night",
+      "orderSegment": "telling",
+      "track": "crossing",
+      "date": "Unit 46",
+      "narrativeRole": "main",
+      "kind": "milestone",
+      "books": ["All the Seas of the World"],
+      "locator": "Chapter I · units 46–48",
+      "refs": [0],
+      "note": "Elie has the lamps relit. Now it suits them to be seen sailing in the guise of merchants."
+    }
+  ],
+  "annotations": [
+    {
+      "at": [253, 171],
+      "width": 365,
+      "title": "A count in the dark",
+      "text": "The teller counts four passengers in unit 14. Nadia identifies each man by what he does on land. Her thoughts about the partnership fill the long space between the two counts."
+    },
+    {
+      "at": [803, 157],
+      "width": 346,
+      "title": "Lights out, lights on",
+      "text": "The captain wants the ship invisible as it enters the bay in unit 12. In unit 46 Elie wants to be seen again. A merchant on an ordinary voyage has every reason to show lights."
+    },
+    {
+      "at": [436, 746],
+      "width": 320,
+      "title": "One ride, told twice",
+      "text": "The small dip from the lone rower to al-Siyab recalls the departure in unit 16. Nadia can see the rider leave. His long detour still lies ahead."
+    },
+    {
+      "at": [986, 759],
+      "width": 336,
+      "title": "The missing stretch",
+      "text": "The deep dip in unit 45 takes us back to the rail, before the landing. For Rafel the next sure sign comes in unit 46, when the boat is back alongside."
+    }
+  ],
+  "links": [
+    {
+      "from": "ride",
+      "to": "gone",
+      "label": "One departure",
+      "kind": "convergence",
+      "books": ["All the Seas of the World"],
+      "locator": "Chapter I · units 16, 39",
+      "refs": [0],
+      "note": "Al-Siyab has already set out by the time we count the three men again."
+    },
+    {
+      "from": "fast",
+      "to": "order",
+      "label": "Safe aboard",
+      "kind": "causal",
+      "books": ["All the Seas of the World"],
+      "locator": "Chapter I · unit 46",
+      "refs": [0],
+      "note": "Once they secure the boat, Rafel orders Elie east."
+    }
+  ]
+}

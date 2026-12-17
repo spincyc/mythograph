@@ -1,0 +1,80 @@
+{
+  "title": "Lord of Emperors",
+  "routes": [
+    {
+      "name": "Rustem",
+      "note": "His son brings him back across the gate. There is no need to go as far as the treatment room.",
+      "time": "Chapter I and the later arrival",
+      "refs": [0, 1],
+      "major": true,
+      "stops": ["Teaching room", "Herb garden", "Dusty road", "Herb garden", "Uphill road", "Sarantium"],
+      "visits": [
+        {
+          "id": "rustem/lesson",
+          "place": "Teaching room",
+          "label": "Four pages",
+          "locator": "I · Merovius and the mat",
+          "note": "Four pupils copy different pages on eye surgery. Shaski has his own mat outside the room. His father has won him permission to listen.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the exchange", "hash": "#sarantine-mosaic-gifts?item=mat" }
+          ]
+        },
+        {
+          "id": "rustem/reeds",
+          "place": "Herb garden",
+          "label": "Three shoots",
+          "locator": "I · pause in the garden",
+          "note": "The physician takes bamboo shoots in case he needs probes. His wives watch him from the house.",
+          "refs": [0]
+        },
+        {
+          "id": "rustem/out",
+          "place": "Dusty road",
+          "label": "First exit",
+          "locator": "I · abrupt stop on the road",
+          "note": "Rustem scans for birds in the rising wind. On the road he remembers what he forgot. A return to the treatment room would bode ill.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the exchange", "hash": "#sarantine-mosaic-gifts?item=out" }
+          ]
+        },
+        {
+          "id": "rustem/in",
+          "place": "Herb garden",
+          "label": "Back through the gate",
+          "locator": "I · Shaski calls his father",
+          "note": "The boy heard the soldier mention an arrow. Rustem steps inside the gate and bends to take the instrument the boy offers. It came from his teacher in Ispahani.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the exchange", "hash": "#sarantine-mosaic-gifts?item=gift" }
+          ]
+        },
+        {
+          "id": "rustem/climb",
+          "place": "Uphill road",
+          "label": "Second exit",
+          "locator": "I · final paragraph",
+          "note": "Rustem strides out again and climbs with the soldiers. He imagines Shaski watching. To look back would tempt fate.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the exchange", "hash": "#sarantine-mosaic-gifts?item=climb" }
+          ]
+        },
+        {
+          "id": "rustem/capital",
+          "place": "Sarantium",
+          "label": "A wedding day",
+          "locator": "Milicia · first extended sequence",
+          "note": "Milicia puts Rustem’s arrival on the day Kasia and Carullus marry. The shared day gives no hour of arrival.",
+          "refs": [1]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://brightweavings.com/lord1/",
+    "https://brightweavings.com/review-by-joe-milicia-for-the-new-york-review-of-science-fiction-2/"
+  ],
+  "limits": "Kay’s first chapter leaves Rustem climbing the road. Joe Milicia describes his arrival in Sarantium and reads foresight in Shaski. The boy may simply have listened closely."
+}
