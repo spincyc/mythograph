@@ -232,6 +232,9 @@ function generate(docs, model = compile(), bible = collection()) {
   const jumps = links.filter(l => ["time-jump", "time-loop", "retrograde", "bootstrap", "world-hop"].includes(l.kind));
   const types = new Set(diagrams.map(w => w.geography.archetype)).size;
   const b = bibleCounts(bible);
+  // A companion can open as a board or a tree without a geographical row.
+  const companionLinks = sheets => sheets.filter(w => w.companion)
+    .map(w => `[${w.title}](data/${w.id}/map.json)`).join(" · ");
   const readme = blocks(docs.readme, {
     works: `The [research index](docs/works.md) covers ${works.scope}. ${works.summary} The other ${works.rest} are research notes in this repository and have no page in the reader.`,
     travelers: `Choose **Travelers** to follow Abraham, Paul or David, or follow Israel from Exodus to Josue. The map includes ${b.itineraries} itineraries and ${b.passages} shorter passage journeys. [Link verses](docs/bible.md#linking-your-own-verses) lets you assemble a path from individual verses and ranges of stops across books.`,
@@ -241,7 +244,9 @@ The atlas sheets contain **${selections} distinct selections** across books, par
 
 ${mapTable(docs.readme, model, spatial)}`,
     companions: `- **Analytical diagrams** use ${types} [visual forms](docs/representations.md#analytical-diagrams) in Folio, Obsidian and Ink. Compare the sound of clocks in *Mrs Dalloway*, the order of witnesses in *Dracula* or the terms of an offer in *The Iliad*.
+  - ${companionLinks(diagrams)}
 - **Genealogies** contain ${cards.length} cards and ${names} named forms. Use **People & entities** to trace kinship, adoption, hosts, composites and alternate worlds. A shared name alone cannot establish an identity.
+  - ${companionLinks(trees)}
 - **Timelines** contain ${eventCount} events and ${links.length} links. Open **Event index** to find a scene. On narrative plots, switch between **Reading order** and **Story order**. Select **Links** to trace journeys through time, causation and alternate outcomes.`,
   });
   const chronology = blocks(docs.chronology, {

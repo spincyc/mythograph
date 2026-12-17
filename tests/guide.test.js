@@ -14,13 +14,16 @@ const bible = collection();
 test("the public guides agree with the current release, including reviewed shelf identities", () => {
   const next = generate(docs, model, bible);
   for (const key of Object.keys(docs)) assert.equal(next[key], docs[key], "Run node tools/guide.js for " + key);
+  for (const w of model.worlds.filter(w => w.companion)) {
+    assert.ok(next.readme.includes(`](data/${w.id}/map.json)`), w.id);
+  }
   const collections = new Set(model.worlds.map(w => w.title));
   assert.ok(next.readme.includes(`**${collections.size} literary and screen collections**`));
   const places = model.works.entries.map(destination);
   const count = place => places.filter(p => p === place).length;
   assert.ok(next.readme.includes(`covers ${places.length} works in 32 subjects and 235 research groups. ${places.length - count(null)} have`));
   assert.ok(next.readme.includes(`${count("sheet")} on atlas sheets, ${count("figure")} in figures made for them, ${count("study")} in studies and ${count("bible")} in the Bible reader. The other ${count(null)} `));
-  assert.match(next.readme, /370 distinct selections.*780 local records/);
+  assert.match(next.readme, /371 distinct selections.*781 local records/);
   assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*402 entries/);
   assert.match(next.readme, /\*\*8,959\*\*.*\*\*1,878\*\*.*\*\*30,408\*\*/);
   assert.match(next.bible, /173 itineraries.*1,709 visits.*1,301 proposed locations/);
