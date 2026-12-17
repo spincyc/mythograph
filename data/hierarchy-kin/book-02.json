@@ -3,10 +3,326 @@
   "sources": [
     "https://www.simonandschuster.com/books/The-Strength-of-the-Few/James-Islington/Hierarchy/9781982141233",
     "https://www.everand.com/book/933681800/The-Strength-of-the-Few",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA707&vq=familiar+voice",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA378&vq=Belli",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA716&vq=Gr%C3%A1inne",
     "https://chapter-summaries.com/books/the-strength-of-the-few/chapters/",
-    "https://miscellanyoffiction.com/summaries/the-strength-of-the-few/",
-    "https://www.supersummary.com/the-strength-of-the-few/summary/"
+    "https://miscellanyoffiction.com/summaries/the-strength-of-the-few/"
   ],
-  "limits": "Caeror gives his account on the ridge in chapter I. Each branch carries the same family history to the Gate. Only the Vis in Res hears the final greeting.",
-  "routes": []
+  "limits": "Three paths start with the same childhood. A name used in another world can hide different memories. The partial previews establish the farm household and the greeting. Chapter accounts supplement the warning in the hut and the detailed sequence of the prison rescue.",
+  "routes": [
+    {
+      "name": "What the Censor receives",
+      "note": "A friendship outlives the Iudicium as a promise about family papers. It also changes who must cede to whom.",
+      "visits": [
+        {
+          "id": "pledge/father",
+          "place": "Ericius",
+          "label": "The survivor questioned",
+          "locator": "III · pp. 29–30",
+          "note": "After the service Ericius can finally speak to Catenicus in private. Formal rank remains an awkward way to address his dead son’s friend.",
+          "refs": [1, 2],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=pyre" }
+          ]
+        },
+        {
+          "id": "pledge/callidus",
+          "place": "Callidus",
+          "label": "Why he took them",
+          "locator": "III · p. 30, deaths at school",
+          "note": "The papers record earlier victims. Vis explains how an attempt to warn Belli put Callidus in her power.",
+          "refs": [2]
+        },
+        {
+          "id": "pledge/volenis",
+          "place": "Aemilius",
+          "label": "The threatened recipient",
+          "locator": "III · p. 30 and glossary, p. 713",
+          "note": "Belli could have given the documents to her own father. His office in Sytrece made him a politically consequential reader.",
+          "refs": [2]
+        },
+        {
+          "id": "pledge/livia",
+          "place": "Livia",
+          "label": "A family contribution",
+          "locator": "XIX–XX · pp. 164–167",
+          "note": "She joins the line of people who cede to Vis. Seeing his friend’s sister there makes the honour of his new office much harder to accept.",
+          "refs": [2]
+        },
+        {
+          "id": "pledge/catenicus",
+          "place": "Vis in Res",
+          "label": "The hollow post",
+          "locator": "XLII · p. 378",
+          "note": "Vis pockets the documents from Callidus’s bed. The reader can follow their custody beyond the recess even though the original handoff went unseen.",
+          "refs": [4]
+        }
+      ],
+      "stops": ["Ericius", "Callidus", "Aemilius", "Livia", "Vis in Res"],
+      "refs": [1, 2, 4]
+    },
+    {
+      "name": "What survives the Gate",
+      "note": "Follow the Caeror inquiry into two worlds, then compare it with the three different futures of his investigator.",
+      "visits": [
+        {
+          "id": "double/caeror-east",
+          "place": "Caeror in Obiteum",
+          "label": "An answer in person",
+          "locator": "I · descent from the sphere",
+          "note": "Here the missing man can hear about his brother’s efforts in Res. Vis tells him about the mission while keeping back the story of Suus.",
+          "refs": [0],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=wall" }
+          ]
+        },
+        {
+          "id": "double/siamun",
+          "place": "Vis in Obiteum",
+          "label": "A borrowed identity",
+          "locator": "XXXI–XXXII · Netiqret’s enquiry",
+          "note": "The name offered in Duat will not stand a records check. His adopted and birth names would both have been equally foreign here.",
+          "refs": [2, 6]
+        },
+        {
+          "id": "double/deaglan",
+          "place": "Vis in Luceum",
+          "label": "Local recognition",
+          "locator": "XIII, pp. 105–109 and LXXIX, pp. 686–689",
+          "note": "In another world a household supplies a name that neighbours understand. The welcome after the siege shows the boy who bore it still belongs with them.",
+          "refs": [2, 5]
+        },
+        {
+          "id": "double/ruarc",
+          "place": "Ruarc",
+          "label": "A private admission",
+          "locator": "LXXIX · p. 693, in the hut",
+          "note": "The captive switches to Common to give his former name. He dates his arrival almost eight years back, a reckoning local to his experience.",
+          "refs": [2],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=ruarc" }
+          ]
+        },
+        {
+          "id": "double/catenicus",
+          "place": "Vis in Res",
+          "label": "The limit of recognition",
+          "locator": "LXXX · p. 707, Necropolis",
+          "note": "The man in Res cannot draw on the conversation in the hut. The last speaker behind him supplies no comparable statement of identity.",
+          "refs": [3],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=greeting" }
+          ]
+        }
+      ],
+      "stops": ["Caeror in Obiteum", "Vis in Obiteum", "Vis in Luceum", "Ruarc", "Vis in Res"],
+      "refs": [0, 2, 6, 5, 3]
+    },
+    {
+      "name": "The family at the farm",
+      "note": "Follow the household’s work across three generations. A burned farm later proves a poor register of who survived.",
+      "visits": [
+        {
+          "id": "hospitality/onchu",
+          "place": "Onchú",
+          "label": "The smaller portion",
+          "locator": "XIII · p. 106, evening meal",
+          "note": "The grandfather eats less than the children. Vis realises that the family has been giving its largest share to a guest.",
+          "refs": [5, 2]
+        },
+        {
+          "id": "hospitality/grainne",
+          "place": "Gráinne",
+          "label": "The working day",
+          "locator": "XIII · p. 107, early rising",
+          "note": "Gráinne leaves early with her father and works late. The injured man can repay some of his keep by staying with the children.",
+          "refs": [5, 2]
+        },
+        {
+          "id": "hospitality/roisin",
+          "place": "Róisín",
+          "label": "Learning to speak",
+          "locator": "XIII · pp. 107–108",
+          "note": "Her conversation fills the day. A young stranger learning local words has time to listen while the adults are away.",
+          "refs": [5, 2]
+        },
+        {
+          "id": "hospitality/tadhg",
+          "place": "Tadhg",
+          "label": "A child’s verdict",
+          "locator": "XIII · p. 109 and LXXIX, pp. 688–689",
+          "note": "The boy calls their guest a good slave. By the time they meet again the two can joke over the misreading of an animal’s burial.",
+          "refs": [5, 2]
+        },
+        {
+          "id": "hospitality/deaglan",
+          "place": "Vis in Luceum",
+          "label": "A mistaken loss",
+          "locator": "LVIII–LX and LXXIX · return to Caer Áras",
+          "note": "The fire raised the fear that none survived. Even after seeing Gráinne and the children, he is surprised to hear the grandfather answer in person.",
+          "refs": [2, 7]
+        }
+      ],
+      "stops": ["Onchú", "Gráinne", "Róisín", "Tadhg", "Vis in Luceum"],
+      "refs": [5, 2, 7]
+    },
+    {
+      "name": "The king’s protection",
+      "note": "An oath places a stranger under royal judgement. A daughter in danger forces a choice between the sworn bond and the claim of blood.",
+      "visits": [
+        {
+          "id": "king/ronan",
+          "place": "Rónán",
+          "label": "Claim of jurisdiction",
+          "locator": "XXIV · pp. 211–212",
+          "note": "Rónán holds that the oath lets him judge the stranger despite an objection from the druids. He sends him to train.",
+          "refs": [2],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=oath" }
+          ]
+        },
+        {
+          "id": "king/tara",
+          "place": "Tara",
+          "label": "The king’s child",
+          "locator": "XXXV · pp. 316–317",
+          "note": "Tara’s skill with a sudden change of direction costs Conor his balance. In the siege she will need a different answer to a much stronger opponent.",
+          "refs": [2]
+        },
+        {
+          "id": "king/gallchobhar",
+          "place": "Gallchobhar",
+          "label": "The terms of surrender",
+          "locator": "LXXIV · pp. 644–648",
+          "note": "The longer the contest goes on, the more it favours Gallchobhar. Once he has Tara on the ground he addresses the king over her head.",
+          "refs": [2]
+        },
+        {
+          "id": "king/ronan-again",
+          "place": "Rónán",
+          "label": "The price",
+          "locator": "LXXV · p. 651",
+          "note": "The captive Vis watches the king die. Gallchobhar uses that death as a threat against anyone else who enjoyed royal favour.",
+          "refs": [2]
+        },
+        {
+          "id": "king/cristoval",
+          "place": "Cristoval",
+          "label": "Another father",
+          "locator": "LXXV · the water at Lake Áras",
+          "note": "The cost now falls to the father of the captive himself. Cristoval parts with his vitaerium so that Diago can survive.",
+          "refs": [2, 7],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=lake" }
+          ]
+        },
+        {
+          "id": "king/deaglan",
+          "place": "Vis in Luceum",
+          "label": "The return",
+          "locator": "LXXV · p. 654",
+          "note": "What the onlookers see first as the young man comes out of the water is the silver arm. They have no similar view of the gift that preceded it.",
+          "refs": [2]
+        }
+      ],
+      "stops": ["Rónán", "Tara", "Gallchobhar", "Rónán", "Cristoval", "Vis in Luceum"],
+      "refs": [2, 7]
+    },
+    {
+      "name": "Baine’s appeal",
+      "note": "One father has already lost a son. A second father needs the information that could cost him the other.",
+      "visits": [
+        {
+          "id": "brother/baine",
+          "place": "Baine",
+          "label": "A private warning",
+          "locator": "LXV–LXVI · pp. 569–570, the fleet",
+          "note": "Baine tells Vis about an approaching attack. He has made his own way into Caten without the knowledge of the son he hopes to save.",
+          "refs": [2]
+        },
+        {
+          "id": "brother/father",
+          "place": "Ericius",
+          "label": "A duty to report",
+          "locator": "LXV–LXVI · p. 570, Vis considers the Censor",
+          "note": "The Censor is the man who needs the intelligence. Vis has to decide how much of Baine’s account he can safely pass on without exposing Eidhin.",
+          "refs": [2]
+        },
+        {
+          "id": "brother/cathair",
+          "place": "Cathair",
+          "label": "What Vis did not know",
+          "locator": "LXV–LXVI · p. 572, the lost brother",
+          "note": "The name comes as a shock. The friend who helped Vis mourn Callidus had a dead brother of his own.",
+          "refs": [2]
+        },
+        {
+          "id": "brother/eidhin",
+          "place": "Eidhin",
+          "label": "A limit on obedience",
+          "locator": "LXXX · p. 705, the platform",
+          "note": "When Vis is asked to put the dead to work, Eidhin raises the question of what it would mean for a mind to remain captive after death.",
+          "refs": [2],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=cascade" }
+          ]
+        }
+      ],
+      "stops": ["Baine", "Ericius", "Cathair", "Eidhin"],
+      "refs": [2]
+    },
+    {
+      "name": "The child and the Nomarch",
+      "note": "The revelation of kinship changes how Siamun understands the cost of getting past the city’s defences.",
+      "visits": [
+        {
+          "id": "child/siamun",
+          "place": "Vis in Obiteum",
+          "label": "The rehearsal",
+          "locator": "XLVI · pp. 408–411",
+          "note": "He tries to win approval for his dancing. A child who rarely speaks to him has a clear judgement of his progress.",
+          "refs": [2]
+        },
+        {
+          "id": "child/kiya",
+          "place": "Kiya",
+          "label": "At the alarm",
+          "locator": "LIII · pp. 458–464",
+          "note": "The venture beneath the temple brings the girl directly into the reach of the collective mind. An alarm outlasts the intruder’s attempt to command silence.",
+          "refs": [2]
+        },
+        {
+          "id": "child/netiqret",
+          "place": "Netiqret",
+          "label": "A reason for secrecy",
+          "locator": "LXI · p. 531",
+          "note": "The woman who had restricted access to the child identifies herself as her mother. This makes the rescue a family undertaking.",
+          "refs": [2]
+        },
+        {
+          "id": "child/kiya-again",
+          "place": "Kiya",
+          "label": "A whispered answer",
+          "locator": "LXXVI · pp. 666–667",
+          "note": "Kiya can divert the Nomarch’s attention. Her last private words to her mother are beyond Siamun’s hearing.",
+          "refs": [2]
+        },
+        {
+          "id": "child/siamun-again",
+          "place": "Vis in Obiteum",
+          "label": "Beyond the scarab",
+          "locator": "LXXVIII · pp. 680–683",
+          "note": "The beneficiary must make a decision on his own. He can see the table, the body and the lines of Will. He can only infer who lies there.",
+          "refs": [2],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=blow" }
+          ]
+        }
+      ],
+      "stops": ["Vis in Obiteum", "Kiya", "Netiqret", "Kiya", "Vis in Obiteum"],
+      "refs": [2]
+    }
+  ]
 }

@@ -2,7 +2,7 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,098 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,155 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
 The reader’s **Links** view lets you inspect 1490 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
@@ -102,7 +102,7 @@ The reader’s **Links** view lets you inspect 1490 connections, including 249 j
 | [Gulliver’s Travels](#gulliver) | chronicle | 1 book | 45 | 8 |
 | [Heart of Darkness](#heart-of-darkness) | chronicle | 1 book | 39 | 7 |
 | [Histories](#herodotus) | chronicle | 1 book | 21 | 4 |
-| [Hierarchy](#hierarchy) | chronicle | 2 books | 28 | 5 |
+| [Hierarchy](#hierarchy) | chronicle | 2 books | 85 | 5 |
 | [Ibn Battuta, Travels](#ibn-battuta) | chronicle | 1 book | 15 | 7 |
 | [Kalevala](#kalevala) | chronicle | 1 book | 72 | 16 |
 | [Kebra Nagast](#kebra-nagast) | chronicle | 1 book | 32 | 8 |
@@ -1053,9 +1053,9 @@ Follow the chapters across the break between novels. After the Gate, three lives
 
 Follow the two mourners from the symbolic pyre to the greeting. Between their visits, Emissa shows Vis what Military can do with a dead prisoner.
 
-Spacing gives reading order. No common clock ties the blow at the pyramid to the voice in Res. Chapter III places both men at the funeral. The guides leave the final identification open to argument.
+Spacing gives reading order. No common clock ties the blow at the pyramid to the voice in Res. Chapter III places both men at the funeral. A name in the final greeting identifies its listener alone.
 
-[Source 1](<https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141172>) · [Source 2](<https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141196>) · [Source 3](<https://www.simonandschuster.com/books/The-Strength-of-the-Few/James-Islington/Hierarchy/9781982141233>) · [Source 4](<https://www.everand.com/book/933681800/The-Strength-of-the-Few>) · [Source 5](<https://chapter-summaries.com/books/the-strength-of-the-few/chapters/>) · [Source 6](<https://miscellanyoffiction.com/summaries/the-strength-of-the-few/>) · [Source 7](<https://www.supersummary.com/the-strength-of-the-few/summary/>)
+[Source 1](<https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141172>) · [Source 2](<https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141196>) · [Source 3](<https://jamesislington.com/hierarchy_world.html>) · [Source 4](<https://books.google.com/books?id=53u7EAAAQBAJ>) · [Source 5](<https://books.google.com/books?id=53u7EAAAQBAJ&pg=PA508&vq=draw>) · [Source 6](<https://www.simonandschuster.com/books/The-Strength-of-the-Few/James-Islington/Hierarchy/9781982141233>) · [Source 7](<https://www.everand.com/book/933681800/The-Strength-of-the-Few>) · [Source 8](<https://books.google.com/books?id=2PNQEQAAQBAJ>) · [Source 9](<https://miscellanyoffiction.com/summaries/the-strength-of-the-few/>) · [Source 10](<https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA707&vq=familiar+voice>) · [Source 11](<https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA378&vq=Belli>) · [Source 12](<https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA716&vq=Gr%C3%A1inne>) · [Source 13](<https://chapter-summaries.com/books/the-strength-of-the-few/chapters/>)
 
 <a id="ibn-battuta"></a>
 ## [Ibn Battuta, Travels](../data/ibn-battuta-timeline/geography.json)

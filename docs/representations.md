@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,098 events and 1490 links each have a locator and at least one source. The 77 genealogies have 2497 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4871 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,155 events and 1490 links each have a locator and at least one source. The 77 genealogies have 2523 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4875 indexed stops.
 
 <!-- /guide -->
 
@@ -150,7 +150,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Gulliver’s Travels | [chronicle · 45](../data/gulliver-timeline/geography.json) | — | [itinerary · Twice at Maldonada](../data/gulliver-itinerary/map.json) | — |
 | Heart of Darkness | [chronicle · 39](../data/heart-of-darkness-timeline/geography.json) | — | [itinerary · Ten days below the rapids](../data/heart-of-darkness-itinerary/map.json) | — |
 | Histories | [chronicle · 21](../data/herodotus-timeline/geography.json) | — | [itinerary · The army divides](../data/herodotus-itinerary/map.json) | — |
-| Hierarchy | [chronicle · 28](../data/hierarchy-timeline/geography.json) | [11 / 1 / 9](../data/hierarchy-kin/geography.json) | [board · Vis and Callidus](../data/hierarchy-witnesses/map.json) | — |
+| Hierarchy | [chronicle · 85](../data/hierarchy-timeline/geography.json) | [37 / 1 / 27](../data/hierarchy-kin/geography.json) | [board · Vis and Callidus](../data/hierarchy-witnesses/map.json) | — |
 | Ibn Battuta, Travels | [chronicle · 15](../data/ibn-battuta-timeline/geography.json) | — | [itinerary · How long did he stay?](../data/ibn-battuta-itinerary/map.json) | — |
 | Kalevala | [chronicle · 72](../data/kalevala-timeline/geography.json) | [28 / 5 / 15](../data/kalevala-kin/geography.json) | [board · Three accounts of the lid](../data/kalevala-lid/map.json) | — |
 | Kebra Nagast | [chronicle · 32](../data/kebra-nagast-timeline/geography.json) | — | [board · What Zadok lifts](../data/kebra-nagast/map.json) | — |

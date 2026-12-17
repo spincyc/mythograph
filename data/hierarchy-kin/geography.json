@@ -1,199 +1,618 @@
 {
   "chart": "genealogy",
-  "note": "Follow the two lines into Vis. The diamond marks the adoption. A third household gives him a friend. Below the Gate the three cards represent continuations of the same young man. Only one stands beside Eidhin when Ericius speaks.",
+  "note": "Start at Vis and follow the adoption and birth lines upward. His friend’s father and four other households stand to the right. Below the Gate each Vis has different ties. In the lower panels a meal, a duel, a warning and a whispered farewell disclose what four families give up.",
   "sources": [
     "https://jamesislington.com/hierarchy_world.html",
+    "https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141172",
     "https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141196",
+    "https://books.google.com/books?id=53u7EAAAQBAJ",
+    "https://books.google.com/books?id=53u7EAAAQBAJ&pg=PA508&vq=draw",
     "https://www.simonandschuster.com/books/The-Strength-of-the-Few/James-Islington/Hierarchy/9781982141233",
     "https://www.everand.com/book/933681800/The-Strength-of-the-Few",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA707&vq=familiar+voice",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA378&vq=Belli",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA716&vq=Gr%C3%A1inne",
     "https://chapter-summaries.com/books/the-strength-of-the-few/chapters/",
-    "https://miscellanyoffiction.com/summaries/the-strength-of-the-few/",
-    "https://www.supersummary.com/the-strength-of-the-few/summary/"
+    "https://miscellanyoffiction.com/summaries/the-strength-of-the-few/"
   ],
   "houses": [
-    { "id": "telimus", "name": "Telimus", "color": "#5c4573" },
-    { "id": "suus", "name": "Suus", "color": "#a33625" },
-    { "id": "ericius", "name": "Ericius", "color": "#226564" }
+    {
+      "id": "telimus",
+      "name": "Telimus",
+      "color": "#5c4573",
+      "note": "A senator acts on his brother’s disappearance. His wife has a separate use for their adopted son."
+    },
+    {
+      "id": "suus",
+      "name": "Suus",
+      "color": "#a33625",
+      "note": "The prince who leaves Suus carries a memory of both sisters through the Gate."
+    },
+    {
+      "id": "ericius",
+      "name": "Ericius",
+      "color": "#226564",
+      "note": "The Censor’s son keeps his papers. His daughter is one of the people who supply Vis with Will."
+    },
+    {
+      "id": "quiscil",
+      "name": "Quiscil",
+      "color": "#88531d",
+      "note": "Military now occupies the house that Diago remembers as home."
+    },
+    {
+      "id": "claudius",
+      "name": "Claudius",
+      "color": "#435978",
+      "note": "Aequa and her father both have a part in the award following the chariot race."
+    },
+    {
+      "id": "volenis",
+      "name": "Volenis",
+      "color": "#713346",
+      "note": "Whose father would get the papers matters as much as whose son took them."
+    },
+    {
+      "id": "decimus",
+      "name": "Decimus",
+      "color": "#675240",
+      "note": "One son competes on the track. His father pursues a grievance that began at the Arena."
+    },
+    {
+      "id": "farm",
+      "name": "The farm",
+      "color": "#4d6627",
+      "note": "The family that takes Deaglán in spans three generations. Their hospitality costs each of them food."
+    },
+    {
+      "id": "aras",
+      "name": "Caer Áras",
+      "color": "#82471f",
+      "note": "The king and his daughter take different risks for the stranger. The rival stands outside their descent line."
+    },
+    {
+      "id": "cymr",
+      "name": "Cymr",
+      "color": "#496250",
+      "note": "A father’s private report gives Vis a way to understand the losses behind his friend’s silence."
+    },
+    {
+      "id": "duat",
+      "name": "Duat",
+      "color": "#305574",
+      "note": "The tie between the woman and the child in her care survives restoration."
+    }
   ],
   "nodes": [
     {
       "id": "lerius",
       "name": "Lerius",
-      "epithet": "Father of two sons",
-      "locator": "The Will of the Many · glossary · Lerius, Ulciscor and Caeror",
-      "note": "Lerius is father to Caeror and Ulciscor. The investigation of one brother will determine whom the other adopts.",
-      "refs": [0],
+      "epithet": "Two sons",
+      "at": [289, 137],
       "house": "telimus",
       "major": true,
-      "size": 18,
-      "w": 183,
-      "h": 68,
-      "solid": false,
-      "at": [422.5, 142],
-      "generation": 0
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "I · Lerius in the glossary and XXXVII–XXXVIII, pp. 333–335",
+      "note": "Lerius presides over the family rite for Caeror. As the surviving brother and Lanistia trade memories, the reader sees what a place in this household costs its newest member.",
+      "refs": [0, 3]
     },
     {
       "id": "caeror",
       "name": "Caeror",
       "epithet": "Reported dead",
-      "locator": "Glossary · Caeror and The Strength of the Few · I",
-      "note": "The first novel’s glossary reports Caeror’s death at the Academy. Vis meets him in Obiteum. His brother’s investigation began in Res.",
-      "refs": [0, 2],
+      "at": [116, 256],
       "house": "telimus",
       "major": true,
-      "size": 18,
-      "w": 183,
-      "h": 68,
-      "solid": false,
-      "at": [166.5, 311],
-      "generation": 1
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "I · glossary, Caeror Telimus and the brothers’ cipher, pp. 198–200",
+      "note": "His school record ends in the Iudicium. A private code the brothers used in childhood lets Ulciscor read a warning about two places he has never seen. The warning outlives its author in Res.",
+      "refs": [0, 3]
     },
     {
       "id": "relucia",
       "name": "Relucia",
       "epithet": "Also Sedotia",
-      "locator": "Glossary · Relucia and XXXVII–XXXVIII",
-      "note": "The Anguis agent and Ulciscor’s wife turn out to be one person. Vis learns this at Caeror’s commemoration.",
-      "refs": [0, 1],
+      "at": [278, 256],
       "house": "telimus",
       "major": true,
-      "size": 18,
-      "w": 183,
-      "h": 68,
-      "solid": false,
-      "aliases": ["Sedotia"],
-      "at": [437.5, 311],
-      "generation": 1
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "I · VII–VIII, pp. 79–81 and XXXVII–XXXVIII, pp. 333–338",
+      "note": "Before Vis knows her as Ulciscor’s wife, Sedotia knows him as Diago. The same woman can claim the confidence of an adopted son and appeal to the dispossessed heir of Suus.",
+      "refs": [0, 3],
+      "aliases": ["Sedotia"]
     },
     {
       "id": "ulciscor",
       "name": "Ulciscor",
       "epithet": "Adopts Vis",
-      "locator": "Glossary · Hospius and V–VI · orphanage",
-      "note": "The visitor to Letens Prison is the senator Ulciscor. He offers Vis a place in his household to learn what happened to Caeror.",
-      "refs": [0, 1],
+      "at": [457, 256],
       "house": "telimus",
       "major": true,
-      "size": 18,
-      "w": 183,
-      "h": 68,
-      "solid": false,
-      "aliases": ["Hospius"],
-      "at": [678.5, 311],
-      "generation": 1
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "I · Hospius in the glossary, I, east forty-one and V–VI, orphanage",
+      "note": "The man who pays for discretion after the visit to Nateo becomes Vis’s legal father. Sending a student into the Academy gives him a way to continue investigating his brother.",
+      "refs": [0, 1, 2],
+      "aliases": ["Sextus Hospius", "Hospius"]
     },
     {
       "id": "cristoval",
       "name": "Cristoval",
       "epithet": "King of Suus",
-      "locator": "Glossary · Cristoval and The Strength of the Few · LVIII–LX, LXXV",
-      "note": "The king is Diago’s father. In Luceum the restored Cristoval gives up his vitaerium to save his son.",
-      "refs": [0, 5],
+      "at": [602, 137],
       "house": "suus",
       "major": true,
-      "size": 18,
-      "w": 183,
-      "h": 68,
-      "solid": false,
-      "at": [949.5, 311],
-      "generation": 1
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "I · glossary, Cristoval and Diago. II · LIX–LX, p. 514 and LXXV, Lake Áras",
+      "note": "His son knows of the hanging from Fadrique. When Cristoval appears in Luceum, Diago’s first questions concern the other people he lost. Later his father gives him the protection of a vitaerium.",
+      "refs": [0, 7, 12]
+    },
+    {
+      "id": "mother",
+      "name": "Vis’s mother",
+      "epithet": "At the reunion",
+      "at": [805, 137],
+      "house": "suus",
+      "major": true,
+      "w": 157,
+      "h": 57,
+      "size": 17,
+      "locator": "II · LXXX, the crowd at the Necropolis, p. 707",
+      "note": "A woman addresses the prince by his old name before the final greeting. Vis finds his mother and sister in the crowd. Their recognition and the next voice come from different directions.",
+      "refs": [7, 11]
+    },
+    {
+      "id": "ysabel",
+      "name": "Ysabel",
+      "epithet": "Elder sister",
+      "at": [710, 256],
+      "house": "suus",
+      "major": true,
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "I · glossary, Ysabel and Suus, p. 455. II · p. 77 and LXXX, p. 707",
+      "note": "The beach brings back an image of her turning cartwheels. In the next volume Vis remembers talking with an older Ysa as darkness fell. Age and kinship favour identifying Ysa with Ysabel.",
+      "refs": [0, 3, 7]
+    },
+    {
+      "id": "carinza",
+      "name": "Carinza",
+      "epithet": "Younger sister",
+      "at": [862, 256],
+      "house": "suus",
+      "major": true,
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "I · glossary, Carinza, pp. 362, 455 and 506. II · LXXVI, p. 666",
+      "note": "Cari built sandcastles on Suus. Her brother remembers giving her a handicap at Foundation and recalls her again when Netiqret must decide whether to ask her own child for help.",
+      "refs": [0, 3, 7],
+      "aliases": ["Cari"]
     },
     {
       "id": "father",
       "name": "Ericius",
-      "epithet": "Gives the eulogy",
-      "locator": "The Strength of the Few · III · symbolic pyre",
-      "note": "Vis and Eidhin stand together as Ericius speaks of the son who already lies in the family crypt.",
-      "refs": [3],
+      "epithet": "Censor",
+      "at": [1115, 137],
       "house": "ericius",
       "major": true,
-      "size": 18,
-      "w": 183,
-      "h": 68,
-      "solid": false,
-      "at": [1220.5, 311],
-      "generation": 1
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "II · III, pp. 23–30 and Placement, pp. 164–166",
+      "note": "Ericius gives the eulogy, then speaks privately to the surviving student. He later presides when his daughter cedes Will to the young man his son had helped.",
+      "refs": [6, 7]
+    },
+    {
+      "id": "callidus",
+      "name": "Callidus",
+      "epithet": "Class Seven",
+      "at": [1020, 256],
+      "house": "ericius",
+      "major": true,
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "I · LX, pp. 508–510 and LXII–LXIV. II · III and XLII, p. 378",
+      "note": "He signals when the documents are safe. Joining Vis’s support team puts him in danger again. His father’s papers remain at school after his funeral.",
+      "refs": [0, 2, 3, 6, 9],
+      "solid": true
+    },
+    {
+      "id": "livia",
+      "name": "Livia",
+      "epithet": "Callidus’s sister",
+      "at": [1220, 256],
+      "house": "ericius",
+      "major": true,
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "II · reception before Placement, pp. 158, 164–167 and council, p. 582",
+      "note": "When Vis says how often her brother spoke of her, the formal manner slips. Later he must receive her Will with the others as Ericius looks on.",
+      "refs": [7]
     },
     {
       "id": "vis",
       "name": "Vis",
       "epithet": "Born Diago",
-      "locator": "Glossary · Vis and Diago, V–VI, LIX–LX",
-      "note": "Diago of Suus takes the name Vis. The Telimus adoption opens the Academy to him. There he plays for a class seat and for his friend’s papers under different terms.",
-      "refs": [0, 1],
+      "at": [568, 386],
       "house": "suus",
       "major": true,
-      "size": 18,
-      "w": 217,
-      "h": 68,
+      "w": 174,
+      "h": 57,
+      "size": 17,
+      "locator": "I · glossary, Vis, Solum and Diago. V–VI and LX, pp. 504–510",
+      "note": "Solum records an orphan’s status. Telimus records an adoption. At the school table he stakes his political future for a friend while concealing the private terms from the teachers.",
+      "refs": [0, 2, 4],
       "solid": true,
-      "aliases": ["Diago"],
-      "at": [847.8, 519],
-      "generation": 2
+      "aliases": ["Diago", "Vis Solum", "Vis Telimus"]
     },
     {
-      "id": "callidus",
-      "name": "Callidus",
-      "epithet": "The friend in Seven",
-      "locator": "Glossary · Callidus, LIX–LX, LXII–LXIV and The Strength of the Few · III",
-      "note": "Callidus took his father’s census papers. During the match he signals to Vis that he has them back. Callidus supports Vis in the Iudicium, and his father later delivers the eulogy.",
-      "refs": [0, 1, 3],
-      "house": "ericius",
+      "id": "caeror-east",
+      "name": "Caeror in Obiteum",
+      "epithet": "Guide at the Seawall",
+      "at": [106, 407],
+      "house": "telimus",
       "major": true,
-      "size": 18,
-      "w": 217,
-      "h": 68,
-      "solid": true,
-      "at": [1152.8, 519],
-      "generation": 2
+      "w": 163,
+      "h": 57,
+      "size": 15,
+      "locator": "I · closing passages. II · I, amulet and descent, pp. 5–6",
+      "note": "The man beside Vis in the ruined world knows the significance of the device on his arm. He learns of Ulciscor’s investigation from the boy who undertook it.",
+      "refs": [5, 7]
+    },
+    {
+      "id": "ruarc",
+      "name": "Ruarc",
+      "epithet": "In Luceum",
+      "at": [286, 407],
+      "house": "telimus",
+      "major": true,
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "II · LXXIX, surrender and the hut at Caer Áras, pp. 686 and 692–694",
+      "note": "The prisoner has surrendered by choice. He gives his old name, Caeror, in Common. His warning does not specify which version of Vis made the mistake.",
+      "refs": [7, 11]
     },
     {
       "id": "siamun",
       "name": "Vis in Obiteum",
       "epithet": "Siamun",
-      "locator": "The Strength of the Few · I, ridge conversation and plot summary",
-      "note": "Here Vis follows Caeror outside and learns that he has counterparts in two other worlds.",
-      "refs": [2, 6],
+      "at": [372, 542],
       "house": "suus",
       "major": true,
-      "size": 18,
-      "w": 183,
-      "h": 68,
-      "solid": false,
-      "at": [576.8, 768],
-      "generation": 3
+      "w": 156,
+      "h": 57,
+      "size": 17,
+      "locator": "II · I, XXXI–XXXII, LXXVI and LXXVIII, pp. 666–667 and 680–683",
+      "note": "The name he offers in Duat fails a check against the records. Kiya knows him by it when her mother asks for access. At the table in the pyramid he still has to guess whose body he sees.",
+      "refs": [5, 7, 11],
+      "aliases": ["Siamun"]
     },
     {
       "id": "catenicus",
       "name": "Vis in Res",
       "epithet": "Catenicus",
-      "locator": "The Strength of the Few · I, III and LXXX",
-      "note": "This Vis stands beside Eidhin twice at the Necropolis. SuperSummary includes Callidus among those restored. The familiar voice that greets Vis gives no name.",
-      "refs": [2, 3, 4, 6],
+      "at": [568, 542],
       "house": "suus",
       "major": true,
-      "size": 18,
-      "w": 183,
-      "h": 68,
-      "solid": false,
-      "at": [847.8, 768],
-      "generation": 3
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "II · I, III and LXXX, pp. 704–707",
+      "note": "The public title survives the funeral. A woman in the crowd calls him Diago. Only after Eidhin looks past him does a new voice address him as Vis.",
+      "refs": [5, 6, 7, 8],
+      "aliases": ["Catenicus"],
+      "solid": true
     },
     {
       "id": "deaglan",
       "name": "Vis in Luceum",
       "epithet": "Deaglán",
-      "locator": "The Strength of the Few · I, LVIII–LX and LXXV",
-      "note": "This Vis meets Cristoval again and receives his gift. The Vis who comes through Luceum with Ostius has a different history.",
-      "refs": [2, 5, 6],
+      "at": [750, 542],
       "house": "suus",
       "major": true,
-      "size": 18,
-      "w": 183,
-      "h": 68,
-      "solid": false,
-      "at": [1118.8, 768],
-      "generation": 3
+      "w": 151,
+      "h": 57,
+      "size": 17,
+      "locator": "II · I, XIII, pp. 105–107 and LXXIV–LXXV, pp. 647–654",
+      "note": "Gráinne’s household settles on a familiar local name for him. The stranger the king later hands over at the lake emerges from the water with a silver arm.",
+      "refs": [5, 7, 10],
+      "aliases": ["Deaglán"]
+    },
+    {
+      "id": "quiscil",
+      "name": "Quiscil",
+      "epithet": "Military",
+      "at": [897, 393],
+      "house": "quiscil",
+      "major": true,
+      "w": 116,
+      "h": 57,
+      "size": 16,
+      "locator": "I · glossary, Indol, and LII–LVII, pp. 443–455",
+      "note": "Dimidius Quiscil greets his son with an embrace. Their family’s position makes the old royal residence available to the visiting students.",
+      "refs": [0, 3]
+    },
+    {
+      "id": "indol",
+      "name": "Indol",
+      "epithet": "Host on Suus",
+      "at": [897, 542],
+      "house": "quiscil",
+      "major": true,
+      "w": 116,
+      "h": 57,
+      "size": 17,
+      "locator": "I · glossary, Indol, and LII–LVII, pp. 443–455",
+      "note": "He welcomes his schoolmates to a place one of them already knows. Diago must behave like a guest on the beach where he played with his sisters.",
+      "refs": [0, 3]
+    },
+    {
+      "id": "claudius",
+      "name": "Advenius",
+      "epithet": "Governance",
+      "at": [1029, 393],
+      "house": "claudius",
+      "major": true,
+      "w": 116,
+      "h": 57,
+      "size": 16,
+      "locator": "I · glossary, Aequa. II · XXVIII–XXX, pp. 260–269",
+      "note": "The senator who visited Villa Telimus stands among those who approach Vis after the race. He puts his daughter forward for Quintus.",
+      "refs": [0, 7]
+    },
+    {
+      "id": "aequa",
+      "name": "Aequa",
+      "epithet": "Quintus",
+      "at": [1029, 542],
+      "house": "claudius",
+      "major": true,
+      "w": 116,
+      "h": 57,
+      "size": 17,
+      "locator": "I · glossary, Aequa. II · XXVIII–XXX, pp. 260–269",
+      "note": "Aequa and Vis cooperate on the track. When the award goes to her she asks why her friend made so little effort to contest the decision.",
+      "refs": [0, 7]
+    },
+    {
+      "id": "volenis",
+      "name": "Aemilius",
+      "epithet": "Sytrece",
+      "at": [1161, 393],
+      "house": "volenis",
+      "major": true,
+      "w": 116,
+      "h": 57,
+      "size": 16,
+      "locator": "II · III, p. 30 and glossary, p. 713. I · LX, pp. 508–510",
+      "note": "The proconsul of Sytrece is the father to whom Belli threatens to deliver the Census documents. The threat alone has consequences for Callidus.",
+      "refs": [7, 4, 3]
+    },
+    {
+      "id": "belli",
+      "name": "Belli",
+      "epithet": "Class Three",
+      "at": [1161, 542],
+      "house": "volenis",
+      "major": true,
+      "w": 116,
+      "h": 57,
+      "size": 17,
+      "locator": "II · III, p. 30 and glossary, p. 713. I · LX, pp. 508–510",
+      "note": "Callidus shows her a pattern of deaths in the contest. She turns his concern into leverage, then gives up the documents on the understanding that Vis will draw.",
+      "refs": [7, 4, 3]
+    },
+    {
+      "id": "decimus",
+      "name": "Decimus",
+      "epithet": "Magnus Tertius",
+      "at": [1293, 393],
+      "house": "decimus",
+      "major": true,
+      "w": 116,
+      "h": 57,
+      "size": 16,
+      "locator": "II · XXVI–XXX, pp. 233–236 and 254–264, rooftop, p. 607 and glossary, p. 713",
+      "note": "The senator challenges Vis before the race. On the prison roof he tells a much older story about the daughter he lost at the Arena.",
+      "refs": [7]
+    },
+    {
+      "id": "iro",
+      "name": "Iro",
+      "epithet": "Charioteer",
+      "at": [1293, 542],
+      "house": "decimus",
+      "major": true,
+      "w": 116,
+      "h": 57,
+      "size": 17,
+      "locator": "II · XXVI–XXX, pp. 233–236 and 254–264, rooftop, p. 607 and glossary, p. 713",
+      "note": "The son contests the track while his father contests Vis’s standing. The danger of a collision makes it hard to distinguish race tactics from a personal quarrel.",
+      "refs": [7]
+    },
+    {
+      "id": "onchu",
+      "name": "Onchú",
+      "epithet": "Grandfather",
+      "at": [126, 728],
+      "house": "farm",
+      "major": true,
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "II · XIII, pp. 105–109 and LXXIX, p. 689",
+      "note": "He is the least certain of Gráinne’s guest. Vis sees him take a smaller portion of food. Much later a familiar voice at his side corrects his fear that Onchú died in the fire.",
+      "refs": [10, 7]
+    },
+    {
+      "id": "grainne",
+      "name": "Gráinne",
+      "epithet": "Daughter of Onchú",
+      "at": [306, 728],
+      "house": "farm",
+      "major": true,
+      "w": 148,
+      "h": 57,
+      "size": 17,
+      "locator": "II · XIII, pp. 104–109 and LXXIX, pp. 688–689",
+      "note": "She and her father work outside while the injured newcomer learns how to help with the children. At the reunion it is her puzzled reaction that first calls his account of the fire into question.",
+      "refs": [10, 7]
+    },
+    {
+      "id": "roisin",
+      "name": "Róisín",
+      "epithet": "Daughter",
+      "at": [216, 855],
+      "house": "farm",
+      "major": true,
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "II · XIII, p. 107 and LXXIX, p. 688",
+      "note": "The girl talks while her mother is working. The visitor’s first lessons in the household language come from people considerably younger than he is.",
+      "refs": [10, 7]
+    },
+    {
+      "id": "tadhg",
+      "name": "Tadhg",
+      "epithet": "Son",
+      "at": [399, 855],
+      "house": "farm",
+      "major": true,
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "II · XIII, pp. 105–109, LXXIX, pp. 688–689 and glossary, p. 716",
+      "note": "He teases Deaglán about his usefulness to the household. Their joking resumes at the reunion. The narrative spells his name Tadhg where the glossary prints Tadgh.",
+      "refs": [10, 7],
+      "aliases": ["Tadgh"]
+    },
+    {
+      "id": "ronan",
+      "name": "Rónán",
+      "epithet": "King",
+      "at": [583, 728],
+      "house": "aras",
+      "major": true,
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "II · XXIV, pp. 207–212 and LXXIV–LXXV, pp. 646–651",
+      "note": "He insists that an oath gives him authority to judge the newcomer. When Gallchobhar holds his daughter at spear point, the king must weigh her life against that protection.",
+      "refs": [7]
+    },
+    {
+      "id": "tara",
+      "name": "Tara",
+      "epithet": "The king’s daughter",
+      "at": [583, 855],
+      "house": "aras",
+      "major": true,
+      "w": 151,
+      "h": 57,
+      "size": 17,
+      "locator": "II · XXXV, pp. 316–317 and LXXIV, pp. 644–647",
+      "note": "Training shows what she can do against Conor. At the siege she faces a warrior who can outlast her. His appeal to her father changes a duel into a demand for terms.",
+      "refs": [7, 12]
+    },
+    {
+      "id": "gallchobhar",
+      "name": "Gallchobhar",
+      "epithet": "Rival",
+      "at": [795, 855],
+      "house": "aras",
+      "major": true,
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "II · XXVII, p. 241 and LXXIV–LXXV, pp. 644–654",
+      "note": "Rónán can halt an earlier fight. At the lake his former authority offers little protection. Gallchobhar’s treatment of the surrendered king is visible to the captive Deaglán.",
+      "refs": [7]
+    },
+    {
+      "id": "baine",
+      "name": "Baine",
+      "epithet": "A secret visit",
+      "at": [1041, 728],
+      "house": "cymr",
+      "major": true,
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "II · LXV–LXVI, the warning, pp. 569–573",
+      "note": "He reaches the city through the sewers without telling Eidhin. His plan for getting his son to safety forces Vis to weigh what he owes Ericius against what he owes a friend.",
+      "refs": [7]
+    },
+    {
+      "id": "cathair",
+      "name": "Cathair",
+      "epithet": "Older twin",
+      "at": [974, 855],
+      "house": "cymr",
+      "major": true,
+      "w": 110,
+      "h": 57,
+      "size": 17,
+      "locator": "II · LXV–LXVI, Baine’s account, p. 572",
+      "note": "Vis learns only now that the two boys were born minutes apart. Baine dates the boy’s death to the Republic’s attack four years earlier.",
+      "refs": [7]
+    },
+    {
+      "id": "eidhin",
+      "name": "Eidhin",
+      "epithet": "Younger twin",
+      "at": [1107, 855],
+      "house": "cymr",
+      "major": true,
+      "w": 110,
+      "h": 57,
+      "size": 17,
+      "locator": "II · III, LXV–LXVI, p. 572 and LXXX, pp. 705–707",
+      "note": "After listening to Baine, Vis wonders how much of his friend’s grief he has missed. It is Eidhin who later objects to commanding the dead and who smiles before the greeting.",
+      "refs": [7, 6, 8]
+    },
+    {
+      "id": "netiqret",
+      "name": "Netiqret",
+      "epithet": "Mother",
+      "at": [1277, 728],
+      "house": "duat",
+      "major": true,
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "II · LXI, p. 531 and LXXVI, pp. 666–667",
+      "note": "On the escape route she tells Siamun how the child is related to her. When she finally asks Kiya to act, she kneels to speak to her and catches her as she collapses.",
+      "refs": [7, 12]
+    },
+    {
+      "id": "kiya",
+      "name": "Kiya",
+      "epithet": "Child iunctus",
+      "at": [1277, 855],
+      "house": "duat",
+      "major": true,
+      "w": 133,
+      "h": 57,
+      "size": 17,
+      "locator": "II · pp. 355, 408–411 and LXXVI, pp. 666–667",
+      "note": "The child who can deliver a blunt verdict on a dance can also speak to the system that controls the dead. The price of diverting its attention falls on her.",
+      "refs": [7]
     }
   ],
   "edges": [
@@ -202,7 +621,7 @@
       "to": "caeror",
       "kind": "parent",
       "label": "Father",
-      "note": "Glossary · Lerius is father to both Telimus brothers.",
+      "note": "I · Glossary, Lerius Telimus. Lerius is father to both brothers.",
       "pinLabel": true
     },
     {
@@ -210,7 +629,7 @@
       "to": "ulciscor",
       "kind": "parent",
       "label": "Father",
-      "note": "Glossary · Lerius is father to both Telimus brothers.",
+      "note": "I · Glossary, Lerius Telimus. Lerius is father to both brothers.",
       "pinLabel": true
     },
     {
@@ -218,7 +637,7 @@
       "to": "vis",
       "kind": "adoptive",
       "label": "Adoption",
-      "note": "V–VI · Ulciscor adopts Vis to investigate Caeror’s reported death.",
+      "note": "I · V–VI, orphanage. The senator adopts Vis in order to open a second investigation of the Academy.",
       "pinLabel": true
     },
     {
@@ -226,7 +645,31 @@
       "to": "vis",
       "kind": "parent",
       "label": "Father",
-      "note": "Glossary · Cristoval is Vis’s father.",
+      "note": "I · Glossary, Diago. The adoption leaves the claim of birth intact.",
+      "pinLabel": true
+    },
+    {
+      "from": "cristoval",
+      "to": "ysabel",
+      "kind": "parent",
+      "label": "Father",
+      "note": "I · Glossary, Ysabel and Cristoval. The elder princess precedes Diago in age.",
+      "pinLabel": true
+    },
+    {
+      "from": "mother",
+      "to": "carinza",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "I · Carinza and Diago in the glossary. II · p. 514, Cristoval and Vis remember the family they lost.",
+      "pinLabel": true
+    },
+    {
+      "from": "mother",
+      "to": "ysabel",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "II · LXXX, p. 707, the returning women. The identification of Ysa as the older sister draws on the memory on p. 77.",
       "pinLabel": true
     },
     {
@@ -234,7 +677,15 @@
       "to": "callidus",
       "kind": "parent",
       "label": "Father",
-      "note": "III · Ericius speaks at the funeral of his son.",
+      "note": "II · III, the funeral. Ericius speaks of the son already laid in the crypt.",
+      "pinLabel": true
+    },
+    {
+      "from": "father",
+      "to": "livia",
+      "kind": "parent",
+      "label": "Father",
+      "note": "II · pp. 164–166. Ericius defends the choice of his daughter to Vis.",
       "pinLabel": true
     },
     {
@@ -242,7 +693,7 @@
       "to": "callidus",
       "kind": "bond",
       "label": "Friends",
-      "note": "LIX–LX and LXII–LXIV · First Vis gets the census papers back for Callidus. Then Callidus joins his team.",
+      "note": "I · LX and LXII–LXIV. Vis wins the papers back. Callidus joins the support team.",
       "pinLabel": true
     },
     {
@@ -250,7 +701,7 @@
       "to": "siamun",
       "kind": "world-split",
       "label": "The Gate",
-      "note": "The Strength of the Few · I · Caeror describes three continuations of one life.",
+      "note": "II · I, crater ridge. Caeror explains why three people now remember a single childhood.",
       "pinLabel": true
     },
     {
@@ -258,7 +709,7 @@
       "to": "catenicus",
       "kind": "world-split",
       "label": "The Gate",
-      "note": "The Strength of the Few · I · Caeror describes three continuations of one life.",
+      "note": "II · I, crater ridge. Caeror explains why three people now remember a single childhood.",
       "pinLabel": true
     },
     {
@@ -266,80 +717,220 @@
       "to": "deaglan",
       "kind": "world-split",
       "label": "The Gate",
-      "note": "The Strength of the Few · I · Caeror describes three continuations of one life.",
+      "note": "II · I, crater ridge. Caeror explains why three people now remember a single childhood.",
+      "pinLabel": true
+    },
+    {
+      "from": "caeror",
+      "to": "caeror-east",
+      "kind": "world-split",
+      "label": "Obiteum",
+      "note": "I · closing passages and II · I. One Caeror receives Vis at the other end of the passage.",
+      "pinLabel": true
+    },
+    {
+      "from": "caeror",
+      "to": "ruarc",
+      "kind": "world-split",
+      "label": "Luceum",
+      "note": "II · LXXIX. The prisoner’s account gives Vis a second identity for Ruarc.",
+      "pinLabel": true
+    },
+    {
+      "from": "quiscil",
+      "to": "indol",
+      "kind": "parent",
+      "label": "Father",
+      "note": "I · glossary, Indol, and LII–LVII, pp. 443–455. Dimidius Quiscil greets his son with an embrace.",
+      "pinLabel": true
+    },
+    {
+      "from": "claudius",
+      "to": "aequa",
+      "kind": "parent",
+      "label": "Father",
+      "note": "I · glossary, Aequa. II · XXVIII–XXX, pp. 260–269. The senator who visited Villa Telimus stands among those who approach Vis after the race.",
+      "pinLabel": true
+    },
+    {
+      "from": "volenis",
+      "to": "belli",
+      "kind": "parent",
+      "label": "Father",
+      "note": "II · III, p. 30 and glossary, p. 713. I · LX, pp. 508–510. The proconsul of Sytrece is the father to whom Belli threatens to deliver the Census documents.",
+      "pinLabel": true
+    },
+    {
+      "from": "decimus",
+      "to": "iro",
+      "kind": "parent",
+      "label": "Father",
+      "note": "II · XXVI–XXX, pp. 233–236 and 254–264, rooftop, p. 607 and glossary, p. 713. The senator challenges Vis before the race.",
+      "pinLabel": true
+    },
+    {
+      "from": "onchu",
+      "to": "grainne",
+      "kind": "parent",
+      "label": "Father",
+      "note": "II · XIII and glossary, Gráinne. Two adults work to feed the children and their guest.",
+      "pinLabel": true
+    },
+    {
+      "from": "grainne",
+      "to": "roisin",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "II · XIII, pp. 105–108. The talkative child spends her days with the visitor.",
+      "pinLabel": true
+    },
+    {
+      "from": "grainne",
+      "to": "tadhg",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "II · LXXIX, pp. 688–689. Gráinne can finally explain to Vis what the boy was burying.",
+      "pinLabel": true
+    },
+    {
+      "from": "ronan",
+      "to": "tara",
+      "kind": "parent",
+      "label": "Father",
+      "note": "II · LXXIV, p. 647. The victor of the duel demands a decision from Tara’s father.",
+      "pinLabel": true
+    },
+    {
+      "from": "tara",
+      "to": "gallchobhar",
+      "kind": "bond",
+      "label": "Duel",
+      "note": "II · LXXIV, pp. 644–646. Tara accuses her opponent of breaking his oath. This line marks a rivalry.",
+      "pinLabel": true
+    },
+    {
+      "from": "baine",
+      "to": "eidhin",
+      "kind": "parent",
+      "label": "Father",
+      "note": "II · pp. 569–573. Baine is looking for a way to get his surviving boy out of Caten.",
+      "pinLabel": true
+    },
+    {
+      "from": "baine",
+      "to": "cathair",
+      "kind": "parent",
+      "label": "Father",
+      "note": "II · p. 572. Baine speaks the name that his other son has kept from Vis.",
+      "pinLabel": true
+    },
+    {
+      "from": "netiqret",
+      "to": "kiya",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "II · LXXVI, pp. 666–667. Siamun watches the child speak quietly into her mother’s ear.",
       "pinLabel": true
     }
   ],
   "unions": [
     {
       "partners": ["relucia", "ulciscor"],
+      "at": [367, 256],
       "kind": "marriage",
-      "note": "Glossary · Relucia is Ulciscor’s wife.",
-      "at": [558, 311]
+      "note": "I · Relucia in the glossary and XXXVII–XXXVIII. At the rite for Caeror she stands beside her husband. When they walk away she can speak to Vis alone."
     }
   ],
   "vignettes": [
     {
       "name": "Two fathers",
-      "locator": "Glossary · Cristoval, Diago and Vis, V–VI · orphanage",
-      "note": "Birth and adoption lead to the same student at school.",
-      "refs": [0, 1],
+      "locator": "I · glossary, Cristoval and Ulciscor, V–VI",
+      "note": "One name is concealed, the other opens the Academy to its bearer.",
+      "refs": [0, 3],
       "marks": [
-        { "at": [1053, 141], "text": "Cristoval’s son leaves Suus.", "size": 32, "italic": true },
-        { "at": [1053, 185], "text": "Ulciscor’s son enters the Academy.", "size": 30, "italic": true }
+        { "at": [277, 48], "text": "A missing brother", "size": 25, "italic": true }
       ]
     },
     {
       "name": "The papers",
-      "locator": "Glossary · Foundation, LIX–LX and LXII–LXIV",
-      "note": "The red and white stones recall the game in which Vis recovers Callidus’s papers.",
-      "refs": [0, 1],
+      "locator": "I · LX, p. 508 and II · p. 378",
+      "note": "A bargain between pupils puts documents from one father beyond another father’s reach.",
+      "refs": [4, 9],
       "marks": [
-        { "path": "M155 486 L213 396 L271 486 Z", "stroke": "pen", "weight": 2, "fill": "#a33625" },
-        { "path": "M257 396 L373 396 L315 486 Z", "stroke": "pen", "weight": 2, "fill": "card" },
-        { "at": [264, 536], "text": "Vis recovers the papers.", "size": 24, "italic": true },
-        { "at": [264, 574], "text": "Callidus joins his team.", "size": 24, "italic": true }
+        { "at": [1114, 48], "text": "A promise to a friend", "size": 25, "italic": true }
       ]
     },
     {
       "name": "One past",
-      "locator": "The Strength of the Few · I, ridge conversation and plot summary",
-      "note": "Each version remembers the same early life. Caeror’s conversation with Vis belongs to Obiteum.",
-      "refs": [2, 6],
+      "locator": "II · I, the ridge",
+      "note": "The three Vis cards continue the same family history. A separation into worlds can interrupt contact without changing the descent line.",
+      "refs": [5],
       "marks": [
-        { "at": [242, 750], "text": "Three lives follow", "size": 28, "italic": true },
-        { "at": [242, 792], "text": "from one past.", "size": 28, "italic": true }
+        { "at": [148, 529], "text": "Three lives follow", "size": 20, "italic": true },
+        { "at": [148, 558], "text": "from one past.", "size": 20, "italic": true }
+      ]
+    },
+    {
+      "name": "The challenge",
+      "locator": "II · LXXIV, pp. 644–647",
+      "note": "Gallchobhar directs his demand to the king while holding Tara at his mercy.",
+      "refs": [7],
+      "marks": [
+        { "at": [775, 720], "text": "A king must answer", "size": 20, "italic": true },
+        { "at": [775, 749], "text": "for his daughter.", "size": 20, "italic": true }
       ]
     }
   ],
   "cartouche": [700, 46],
   "bands": [
-    {
-      "id": "family",
-      "kind": "house",
-      "label": "The Telimus brothers",
-      "top": 82,
-      "bottom": 366,
-      "left": 40,
-      "right": 777
-    },
-    {
-      "id": "school",
-      "kind": "house",
-      "label": "Two schoolfriends",
-      "top": 452,
-      "bottom": 591,
-      "left": 607,
-      "right": 1355
-    },
+    { "id": "family", "kind": "house", "label": "Telimus", "top": 77, "bottom": 306, "left": 33, "right": 534 },
+    { "id": "royal", "kind": "house", "label": "Suus", "top": 77, "bottom": 306, "left": 542, "right": 939 },
+    { "id": "school", "kind": "house", "label": "Ericius", "top": 77, "bottom": 306, "left": 946, "right": 1367 },
     {
       "id": "after",
       "kind": "world",
       "label": "After the Gate",
-      "top": 685,
-      "bottom": 861,
-      "left": 40,
-      "right": 1355
+      "top": 480,
+      "bottom": 602,
+      "left": 33,
+      "right": 834
+    },
+    {
+      "id": "rivals",
+      "kind": "house",
+      "label": "The other families",
+      "top": 330,
+      "bottom": 602,
+      "left": 834,
+      "right": 1367
+    },
+    {
+      "id": "farm",
+      "kind": "house",
+      "label": "Luceum · The farm",
+      "top": 637,
+      "bottom": 910,
+      "left": 33,
+      "right": 483
+    },
+    {
+      "id": "war",
+      "kind": "house",
+      "label": "Luceum · The siege",
+      "top": 637,
+      "bottom": 910,
+      "left": 494,
+      "right": 893
+    },
+    { "id": "cymr", "kind": "house", "label": "Res · Cymr", "top": 637, "bottom": 910, "left": 901, "right": 1178 },
+    {
+      "id": "duat",
+      "kind": "house",
+      "label": "Obiteum · Duat",
+      "top": 637,
+      "bottom": 910,
+      "left": 1186,
+      "right": 1367
     }
   ]
 }

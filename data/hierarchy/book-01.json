@@ -4,9 +4,12 @@
     "https://jamesislington.com/hierarchy_world.html",
     "https://jamesislington.com/hierarchy_map_labelled.png",
     "https://jamesislington.com/solivagus_map_labelled.png",
-    "https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141196"
+    "https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141196",
+    "https://books.google.com/books?id=53u7EAAAQBAJ",
+    "https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141172",
+    "https://books.google.com/books?id=53u7EAAAQBAJ&pg=PA508&vq=draw"
   ],
-  "limits": "Islington’s maps place the Academy on the south shore and Caten to the west. Solivagus is enlarged. The coasts, buildings, rivers and tracks are sketches. In chapter LX Vis concedes his game against Emissa. He offers a draw in the game with the public wager. Vis sees Callidus’s signal during the break. The handoff happens out of sight.",
+  "limits": "Islington’s maps place the Academy on the south shore and Caten to the west. Solivagus is enlarged. The coasts and inner lines are sketches. The two mapped rivers bound the contest. The hills by the villa, the island cliffs, the ravine and the stream at school follow pp. 112–121, 95, 222, 527 and 544. The lower panels give sequences, with no shared scale. In chapter LX Vis concedes his game against Emissa. He offers a draw in the game with the public wager. Vis sees Callidus’s signal during the break. The handoff happens out of sight.",
   "routes": [
     {
       "name": "Vis at school",
@@ -19,7 +22,7 @@
           "label": "Before term",
           "locator": "IX–X · infirmary",
           "note": "After the attack on the Transvect, Vis meets Emissa and Indol during an early stay on Solivagus.",
-          "refs": [0, 2, 3]
+          "refs": [0, 2, 3, 4]
         },
         {
           "id": "school/villa",
@@ -27,7 +30,7 @@
           "label": "A crossing",
           "locator": "XI–XIII · Sea of Quus",
           "note": "Across the water, Kadmos runs the Telimus household. Lanistia tutors Vis here. The line shows the crossing in outline.",
-          "refs": [0, 1, 3]
+          "refs": [0, 1, 3, 4]
         },
         {
           "id": "school/games",
@@ -60,9 +63,9 @@
           "id": "school/belli",
           "place": "Academy",
           "label": "Two promises",
-          "locator": "LX · Foundation",
+          "locator": "LX · Foundation, pp. 502–510",
           "note": "Back from Suus, Vis offers Belli a draw in exchange for the papers. During the break Callidus signals that he has them. When Vis goes on playing, the seat in Three is still hers.",
-          "refs": [3],
+          "refs": [3, 6],
           "links": [
             { "label": "At recess", "hash": "#hierarchy-witnesses?item=papers" }
           ]
@@ -73,11 +76,336 @@
           "label": "The support team",
           "locator": "LXII–LXIV · Heart of Jovan",
           "note": "Aequa and Callidus join Vis for the test. The author’s map places the start near the northern shore. The route ends before Vis breaks away.",
-          "refs": [0, 2, 3]
+          "refs": [0, 2, 3, 4]
         }
       ],
       "stops": ["Academy", "Villa Telimus", "Arena", "Academy", "Necropolis", "Academy", "Iudicium start"],
-      "refs": [0, 2, 3, 1]
+      "refs": [0, 2, 3, 4, 1, 6]
+    },
+    {
+      "name": "An orphan’s two wages",
+      "note": "The prison pays Vis to serve the Republic. The theatre pays him to fight. Ulciscor’s third offer depends on what he learnt while Vis was at the first job.",
+      "major": true,
+      "visits": [
+        {
+          "id": "letens/board",
+          "place": "Guardroom",
+          "label": "A visitor interrupts",
+          "locator": "I · Letens Prison, game with Hrolf",
+          "note": "Vis watches the red stones and detects a feint. He is less certain what to make of a Sextus bearing a seal from Governance in a building run by Military.",
+          "refs": [0, 5],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=feint" }
+          ]
+        },
+        {
+          "id": "letens/nateo",
+          "place": "East 41",
+          "label": "Going below",
+          "locator": "I · east one to east forty-one, pp. 4–11",
+          "note": "They pass east one before turning towards the prisoner they need. Vis knows about Nateo’s recent transfer. He also understands the question in Vetusian but waits for the appeal in Common before acting.",
+          "refs": [4, 5],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=nateo" }
+          ]
+        },
+        {
+          "id": "letens/coin",
+          "place": "Guardroom",
+          "label": "A price for silence",
+          "locator": "I · stairwell and return to Hrolf",
+          "note": "A silver coin should close the inquiry. Then Hrolf mentions the boy’s quotation from Fulguris, drawing attention back to the education Vis had tried to conceal.",
+          "refs": [5]
+        },
+        {
+          "id": "letens/bout",
+          "place": "Theatre",
+          "label": "Ellanher’s wager",
+          "locator": "II–IV · the bouts, pp. 18–34",
+          "note": "The organiser has arranged the fight well in advance. She can control what an audience hears about the outcome as well as what the fighter is paid.",
+          "refs": [0, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=fighter" }
+          ]
+        },
+        {
+          "id": "letens/choice",
+          "place": "Orphanage",
+          "label": "A senator’s offer",
+          "locator": "V–VI · adoption and departure, p. 56",
+          "note": "Matron Atrox runs the institution that can still call Vis back. The prison visitor now offers a place in the Telimus household on condition that Vis investigate Caeror.",
+          "refs": [0, 3, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=adopt" }
+          ]
+        },
+        {
+          "id": "letens/cross",
+          "place": "Academy",
+          "label": "Emergency landing",
+          "locator": "VII–X · wreck and infirmary, pp. 73–86",
+          "note": "A torn path in the forest shows where the Transvect went. After Sedotia’s intervention Vis helps Ulciscor escape. Emissa tells him how little of their transport reached the island.",
+          "refs": [1, 2, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=attack" }
+          ]
+        }
+      ],
+      "stops": ["Guardroom", "East 41", "Guardroom", "Theatre", "Orphanage", "Academy"],
+      "refs": [0, 5, 4, 3, 1, 2]
+    },
+    {
+      "name": "The brothers’ message",
+      "note": "Follow two investigations of ruins on Solivagus. The first site is close to school. The second lies west of a river the examiners forbid the contestants to cross.",
+      "major": true,
+      "visits": [
+        {
+          "id": "ruins/lesson",
+          "place": "Villa Telimus",
+          "label": "Practice at home",
+          "locator": "XI–XIII · moving walls, pp. 132–137",
+          "note": "Running a model Labyrinth gives Vis the sensation of manipulating Will. His patron regards mastery of it as the price of getting far enough at the Academy to help him.",
+          "refs": [0, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=villa" }
+          ]
+        },
+        {
+          "id": "ruins/arrival",
+          "place": "Transvect",
+          "label": "A conscious crossing",
+          "locator": "XXV · pp. 216–220, approach over Quus",
+          "note": "The hills behind the villa disappear. This time Vis is awake as the machine skims the sea. The entry point on Islington’s map lies west of the Academy.",
+          "refs": [1, 2, 4]
+        },
+        {
+          "id": "ruins/practice",
+          "place": "Academy",
+          "label": "The classroom course",
+          "locator": "XXX–XXXI · pp. 264–276, Dultatis",
+          "note": "A student on a balcony can direct a runner who sees little beyond the next wall. Speaking Cymrian helps Vis and Eidhin work together. Dultatis treats their language as a forbidden code.",
+          "refs": [4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=code" }
+          ]
+        },
+        {
+          "id": "ruins/maps",
+          "place": "Academy ruins",
+          "label": "The three images",
+          "locator": "XXXIII · pp. 288–294, first excursion",
+          "note": "Rubble gives way to a hall where Vis compares representations of the same island. The damaged central image is still recognisable. The warning about Obiteum has a speaker.",
+          "refs": [2, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=dome" }
+          ]
+        },
+        {
+          "id": "ruins/service",
+          "place": "Necropolis",
+          "label": "The family rite",
+          "locator": "XXXVII–XXXVIII · pp. 333–338, Telimus tomb",
+          "note": "The family has a place to commemorate Caeror. Vis sees Lerius conduct the service, then learns that Relucia has another use for his success at school.",
+          "refs": [0, 1, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=wife" }
+          ]
+        },
+        {
+          "id": "ruins/ride",
+          "place": "Transvect",
+          "label": "An unscheduled exit",
+          "locator": "XL–XLI · pp. 345–352, journey back",
+          "note": "The regular approach to the Academy gives Vis a way to reach a western site without setting out on foot from the school. He has to calculate when to leave the machine.",
+          "refs": [2, 4]
+        },
+        {
+          "id": "ruins/dome",
+          "place": "Western ruins",
+          "label": "The second dome",
+          "locator": "XL–XLI · pp. 352–358, Labyrinth",
+          "note": "The inscription here groups Res with Luceum and Obiteum. The maze is large enough to kill a runner. Practice at the villa acquires a purpose Ulciscor had scarcely explained.",
+          "refs": [2, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=trial" }
+          ]
+        },
+        {
+          "id": "ruins/pup",
+          "place": "Transvect",
+          "label": "The cliff and the cub",
+          "locator": "XLI–XLII · pp. 361–366, stream and locator",
+          "note": "Vis feeds the injured alupi with a fish. At the cliff he checks the locator and risks catching the incoming machine. This pin represents the line of approach, not a scheduled stop.",
+          "refs": [0, 2, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=cub" }
+          ]
+        },
+        {
+          "id": "ruins/return",
+          "place": "Academy",
+          "label": "An ordinary timetable",
+          "locator": "After the second ruin · p. 384, classes",
+          "note": "The student has to resume his routine. He measures recovery from the expedition by the physical demands of the next school day.",
+          "refs": [4]
+        }
+      ],
+      "stops": [
+        "Villa Telimus", "Transvect", "Academy", "Academy ruins", "Necropolis", "Transvect", "Western ruins",
+        "Transvect", "Academy"
+      ],
+      "refs": [0, 4, 1, 2]
+    },
+    {
+      "name": "Indol’s invitation",
+      "note": "Duty to two households follows Vis to Suus. On the shore his knowledge of the coast is a danger to his cover and a means of helping Emissa.",
+      "major": true,
+      "visits": [
+        {
+          "id": "palace/city",
+          "place": "Caten",
+          "label": "A festival meeting",
+          "locator": "L–LI · Pletuna, pp. 415–429",
+          "note": "Vis hopes Relucia can spare him a trip to his former kingdom. The Anguis have reason to want him close to people with Military connections.",
+          "refs": [0, 1, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=festival" }
+          ]
+        },
+        {
+          "id": "palace/guests",
+          "place": "Suus",
+          "label": "The island in sight",
+          "locator": "LII–LVII · pp. 439–443, approach",
+          "note": "Travelling with Indol means explaining his own childhood. He describes an Aquirian upbringing near Cartiz. The story belongs to his disguise, so Cartiz has no stop on this journey.",
+          "refs": [0, 1, 4]
+        },
+        {
+          "id": "palace/host",
+          "place": "Palace",
+          "label": "A guest’s place",
+          "locator": "LII–LVII · p. 443, Quiscil’s welcome",
+          "note": "The father who greets his son on arrival is Quiscil. One of the guests knows the residence from the days when Cristoval lived there as king.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "palace/sand",
+          "place": "Beach",
+          "label": "Two sets of children",
+          "locator": "LII–LVII · p. 455, shallows",
+          "note": "Emissa and Indol play in the water. On the same stretch of shore Vis remembers Ysabel’s cartwheels and Cari’s elaborate castles of sand. He avoids looking east at the cliff.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "palace/lagoon",
+          "place": "Lagoon",
+          "label": "A dangerous current",
+          "locator": "LII–LVII · pp. 462–465, Emissa and the rip",
+          "note": "Indol mentions the private swimming place. The current carries Vis and Emissa east towards the bluffs. Afterwards he needs an explanation for having known the danger.",
+          "refs": [4]
+        },
+        {
+          "id": "palace/steward",
+          "place": "Palace",
+          "label": "A trusted adviser",
+          "locator": "LII–LVII · pp. 469–484, passages and Fadrique",
+          "note": "The old passages put a Military conversation within hearing. Steward Fadrique has saved things his old master’s son believed lost. Vis can speak to someone who knew his father.",
+          "refs": [0, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=home" }
+          ]
+        },
+        {
+          "id": "palace/board",
+          "place": "Academy",
+          "label": "Back among rivals",
+          "locator": "LIX–LX · mess, pp. 502–510",
+          "note": "Vis concedes an earlier game to Emissa. He remembers allowing Cari to remove stones when they played as children. Here he uses an imbalance to persuade Belli to play.",
+          "refs": [3, 4, 6],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=terms" }
+          ]
+        }
+      ],
+      "stops": ["Caten", "Suus", "Palace", "Beach", "Lagoon", "Palace", "Academy"],
+      "refs": [0, 1, 4, 3, 6]
+    },
+    {
+      "name": "The Iudicium breaks down",
+      "note": "Follow the team until Vis leaves the permitted ground. On his return the failure of the safety teams makes the tower and the lookout more urgent than the score.",
+      "major": true,
+      "visits": [
+        {
+          "id": "contest/plateau",
+          "place": "Iudicium start",
+          "label": "The forbidden banks",
+          "locator": "LXIII · pp. 527–531, instructions",
+          "note": "A plateau opens at the top of the cliff. The two rivers mark the lateral limits and getting too close to school ends the contest. Vis needs to reach a dome beyond the western boundary.",
+          "refs": [2, 4]
+        },
+        {
+          "id": "contest/trail",
+          "place": "Ravine",
+          "label": "Only one way through",
+          "locator": "LXIV–LXVI · p. 544, safety teams",
+          "note": "A narrow passage beside the ravine offers a way to predict where the safety team can go. Aequa has information about Iro. The drawing places the trail between the rivers provisionally.",
+          "refs": [2, 4]
+        },
+        {
+          "id": "contest/swim",
+          "place": "Western river",
+          "label": "Breaking the rule",
+          "locator": "LXVI · pp. 551–552, crossing",
+          "note": "Vis packs his things before entering the icy water. The river is a border fixed by the examiners. On the other bank his immediate aim is the western dome.",
+          "refs": [2, 4]
+        },
+        {
+          "id": "contest/gate",
+          "place": "Western ruins",
+          "label": "The real course",
+          "locator": "LXVI–LXVIII · pp. 554–571, red dome",
+          "note": "A scar helps Vis recognise Diago. Inside, the runner discovers what happened to Belli. Beyond the maze he hears commands and comes away with a wound. Diago helps him escape.",
+          "refs": [0, 2, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=gate" }
+          ]
+        },
+        {
+          "id": "contest/tower",
+          "place": "Fortress",
+          "label": "The diversion",
+          "locator": "LXIX–LXXII · pp. 584–600, tower",
+          "note": "Marcellus describes Emissa’s plan for drawing off the guards. The tower brings her and Vis together against an attacker. Her reaction to his wound makes her the next danger.",
+          "refs": [2, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=tower" }
+          ]
+        },
+        {
+          "id": "contest/watch",
+          "place": "Lookout",
+          "label": "No answering signal",
+          "locator": "LXXIII · p. 601, elevated position",
+          "note": "Callidus chose a place with a long view north. The nearer Vis comes without seeing his friend, the more alarming the silence becomes. The location between fortress and school is approximate.",
+          "refs": [3, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=loss" }
+          ]
+        },
+        {
+          "id": "contest/choice",
+          "place": "Academy",
+          "label": "The survivor chooses",
+          "locator": "LXXIV · infirmary, pp. 607–610 and closing passages",
+          "note": "Eidhin promises they will remember Callidus together. Vis chooses Governance. The closing passages return to the chamber and disclose two more lives, one of them in the company of Caeror.",
+          "refs": [0, 3, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=office" }
+          ]
+        }
+      ],
+      "stops": ["Iudicium start", "Ravine", "Western river", "Western ruins", "Fortress", "Lookout", "Academy"],
+      "refs": [2, 4, 0, 3]
     }
   ]
 }

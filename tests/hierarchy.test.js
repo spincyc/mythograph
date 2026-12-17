@@ -20,11 +20,13 @@ test("Hierarchy · each passage links to the same novel and its cited scene", ()
     }
   }
   for (const [i, book] of land.books.entries()) {
-    const trail = book.routes[0];
-    assert.deepEqual(trail.stops, trail.visits.map(v => v.place));
     assert.deepEqual(time.books[i].routes[0].stops, time.geography.events.filter(e => e.books.includes(book.title)).map(e => e.name));
+  }
+  for (const sheet of [land, family]) for (const book of sheet.books) for (const trail of book.routes) {
+    assert.deepEqual(trail.stops, trail.visits.map(v => v.place));
     for (const visit of trail.visits) {
       assert.ok(visit.locator && visit.note && visit.refs.length);
+      for (const ref of visit.refs) assert.match(sheet.geography.sources[ref], /^https:\/\//);
       for (const { hash } of visit.links) {
         const [, target, id] = hash.match(/^#hierarchy-(timeline\?event|witnesses\?item)=([a-z-]+)$/);
         assert.deepEqual((target.startsWith("timeline") ? events : claims)[id].books, [book.title], hash);
@@ -73,4 +75,20 @@ test("Hierarchy · Luceum is a detour for one Vis and a home for another", () =>
   const legs = land.passages.filter(p => p.from === "Necropolis" && p.to === "Academy");
   assert.match(legs.find(p => p.names.includes("Vis at school")).break, /Suus/);
   assert.ok(legs.find(p => p.names.includes("Vis in Res")).via.length);
+});
+
+test("Hierarchy · the papers and each counterpart can be followed to the end", () => {
+  assert.ok(events.win.t < events.records.t && events.records.t < events.team.t);
+  assert.match(events.cache.locator, /378/);
+  const last = Object.fromEntries(land.books[1].routes.map(r => {
+    const stop = r.visits.at(-1);
+    return [stop.id, stop.links[0]?.hash];
+  }));
+  for (const [id, scene, chapter] of [
+    ["siamun/table", "blow", "LXXVIII"], ["deaglan/hut", "ruarc", "LXXIX"], ["res/cascade", "greeting", "LXXX"],
+  ]) {
+    assert.equal(last[id], "#hierarchy-" + (scene === "greeting" ? "witnesses?item=" : "timeline?event=") + scene);
+    assert.equal(events[scene].date, chapter);
+  }
+  assert.match(events.greeting.locator, /707/);
 });

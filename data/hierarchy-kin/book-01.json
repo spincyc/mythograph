@@ -2,8 +2,173 @@
   "title": "The Will of the Many",
   "sources": [
     "https://jamesislington.com/hierarchy_world.html",
-    "https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141196"
+    "https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141172",
+    "https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141196",
+    "https://books.google.com/books?id=53u7EAAAQBAJ",
+    "https://books.google.com/books?id=53u7EAAAQBAJ&pg=PA508&vq=draw"
   ],
-  "limits": "Islington’s glossary gives the birth names and the Telimus family. Chapters V–VI and LX trace the adoption and the bargain for Callidus’s papers.",
-  "routes": []
+  "limits": "Read the upper lines as family ties. A diamond marks adoption. The routes trace changes of obligation as well as descent. The glossary identifies the fathers, and the page numbers refer to the Saga Press hardcover.",
+  "routes": [
+    {
+      "name": "The Telimus inquiry",
+      "note": "Read back from the adoption to the private language of two brothers, then follow the two uses to which the household puts its new son.",
+      "visits": [
+        {
+          "id": "brothers/lerius",
+          "place": "Lerius",
+          "label": "A missing son",
+          "locator": "Glossary · Lerius and Caeror",
+          "note": "A single generation separates the bereaved father from both the subject and the author of the investigation.",
+          "refs": [0]
+        },
+        {
+          "id": "brothers/caeror",
+          "place": "Caeror",
+          "label": "A message survives",
+          "locator": "After the Arena · pp. 198–200",
+          "note": "Vis can read the words. Ulciscor alone can explain the childhood game that let his brother send them in secret.",
+          "refs": [3]
+        },
+        {
+          "id": "brothers/ulciscor",
+          "place": "Ulciscor",
+          "label": "A way inside",
+          "locator": "I, V–VI · census and adoption",
+          "note": "An identity borrowed for one visit to a prison gives way to a name Vis can use at school. Each disguise gives access to someone otherwise out of reach.",
+          "refs": [1, 2, 0]
+        },
+        {
+          "id": "brothers/vis",
+          "place": "Vis",
+          "label": "Following the clue",
+          "locator": "XXXIII · dome, pp. 292–293",
+          "note": "A warning in the ruin repeats the name Obiteum. The schoolboy can now test the brothers’ message against something he has seen for himself.",
+          "refs": [3]
+        },
+        {
+          "id": "brothers/relucia",
+          "place": "Relucia",
+          "label": "The second request",
+          "locator": "XXXVII–XXXVIII · family service, pp. 333–338",
+          "note": "Ulciscor sees his wife take their new son for a walk. Only Vis recognises the woman who had already approached him on behalf of the Anguis.",
+          "refs": [0, 3]
+        }
+      ],
+      "stops": ["Lerius", "Caeror", "Ulciscor", "Vis", "Relucia"],
+      "refs": [0, 3, 1, 2]
+    },
+    {
+      "name": "Guests in the prince’s house",
+      "note": "The Quiscil welcome gives the heir entry to his former home. On the shore it is the absent children who give the place its meaning.",
+      "visits": [
+        {
+          "id": "suus/quiscil",
+          "place": "Quiscil",
+          "label": "A public welcome",
+          "locator": "LII–LVII · p. 443, arrival",
+          "note": "A Military officer welcomes his son before his guests. The boy from Suus must conceal that the host occupies his own family’s house.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "suus/indol",
+          "place": "Indol",
+          "label": "An invitation",
+          "locator": "LII–LVII · pp. 443–455, shore",
+          "note": "Indol can play in the shallows in sight of the visitors. Diago has to explain his reluctance to join him.",
+          "refs": [3]
+        },
+        {
+          "id": "suus/ysabel",
+          "place": "Ysabel",
+          "label": "A memory in motion",
+          "locator": "LII–LVII · p. 455, beach",
+          "note": "The school friends in the water bring back the remembered movement of an older sister turning across the sand.",
+          "refs": [3]
+        },
+        {
+          "id": "suus/carinza",
+          "place": "Carinza",
+          "label": "The younger child",
+          "locator": "LII–LVII · p. 455 and LX, p. 506",
+          "note": "Vis once knocked down the castles his sister laboured over. At the Foundation board he remembers how he balanced their unequal skill.",
+          "refs": [3]
+        },
+        {
+          "id": "suus/cristoval",
+          "place": "Cristoval",
+          "label": "The old household",
+          "locator": "LII–LVII · Fadrique, pp. 477–484",
+          "note": "The steward kept belongings from the royal household. Vis must decide how far his father’s confidence in this man can guide his own.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "suus/vis",
+          "place": "Vis",
+          "label": "A different inheritance",
+          "locator": "LX · the wager, pp. 505–508",
+          "note": "What a prince learned from tutors can buy an orphan a place in Three. Vis has to make the unusual starting advantage look tempting to his opponent.",
+          "refs": [3, 4],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=terms" }
+          ]
+        }
+      ],
+      "stops": ["Quiscil", "Indol", "Ysabel", "Carinza", "Cristoval", "Vis"],
+      "refs": [0, 3, 4]
+    },
+    {
+      "name": "Who inherits a seat in Three?",
+      "note": "Two students lose their places for different reasons. The winner still needs the help of the boy in Seven.",
+      "visits": [
+        {
+          "id": "seat/callidus",
+          "place": "Callidus",
+          "label": "An appeal",
+          "locator": "LIX · papers and the challenge",
+          "note": "The position of the documents matters to Callidus more than his standing in school. Vis withholds the nature of the missing property even from Emissa.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "seat/belli",
+          "place": "Belli",
+          "label": "A temporary reprieve",
+          "locator": "LX · private offer, p. 508",
+          "note": "Belli can keep her seat by returning what she took. The guarantee she accepts is known only to the other player.",
+          "refs": [4]
+        },
+        {
+          "id": "seat/vis",
+          "place": "Vis",
+          "label": "The replacement",
+          "locator": "LX · p. 510, concession",
+          "note": "Once Belli yields, the public wager settles the place in Three. The teachers have no public promise of a draw to enforce.",
+          "refs": [3],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=win" }
+          ]
+        },
+        {
+          "id": "seat/aequa",
+          "place": "Aequa",
+          "label": "A new alliance",
+          "locator": "LXII–LXIV · support team, pp. 536–538",
+          "note": "Belli’s approach makes it appear that the young woman from the Claudius family might desert the entrant she agreed to assist.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "seat/callidus-again",
+          "place": "Callidus",
+          "label": "Refusing to leave",
+          "locator": "LXIV · p. 536, Belli’s invitation",
+          "note": "The boy relegated to Seven refuses to go without Vis. In the field it is his loyalty that resists the rival’s appeal.",
+          "refs": [3],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=team" }
+          ]
+        }
+      ],
+      "stops": ["Callidus", "Belli", "Vis", "Aequa", "Callidus"],
+      "refs": [2, 3, 4]
+    }
+  ]
 }

@@ -120,13 +120,13 @@ Checks [3](../../research/verification-v6/series.md#hierarchy-3), [4](../../rese
 
 **Why might Vis and Eidhin recognise the last voice at the Necropolis?**
 
-The chapter III preview places Callidus in the family crypt before his symbolic pyre. Later accounts favour Callidus as speaker. SuperSummary names him, while Miscellany mentions Ulciscor without assigning the greeting.
+Vis and Eidhin stand together at Callidus’s symbolic pyre. On the last page Eidhin looks past Vis and smiles for the first time since the Iudicium. A familiar voice speaks before Vis can turn.
 
-**Records** · From the Gate, track three versions of Vis by chapter. Record the world visited separately so the Luceum detour stays with his Res self. Link each proposed speaker to its source.
+**Records** · Follow the three versions of Vis in chapter order. Keep the Luceum detour with the Vis from Res. Record who can see the speaker and whom the voice addresses.
 
-**Design** · Draw three ribbons in reading order. Expand three Res stops into adjoining panels for the funeral, Emissa’s revelation and the Cascade. Dots mark witnesses. A line joins Eidhin’s two appearances across the gap. Select the final greeting to compare guide claims and listener impressions while the chapter positions hold.
+**Design** · Draw three ribbons in reading order. Expand the funeral, Emissa’s revelation and the Cascade on the Res ribbon. Join the two pairs of coloured dots to show Vis and Eidhin together at the funeral and reunion.
 
-**Try it** · At LXXX, Callidus leads the hypotheses. The speaker remains unnamed even with audio reports enabled.
+**Try it** · Compare Eidhin’s smile with the [final greeting on p. 707](https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA707&vq=familiar+voice). Why does Callidus come to mind when the only name spoken is Vis?
 
 **Encounters and relationships** · In chapter I, Vis remembers forests and rivers on Solivagus but sees bare ground from the Obiteum threshold. Pair those views at the Seawall. Mark the empty sky during descent as one watch, with Caeror’s doubt about birds beside it. Extinction remains unproven. [Saga Press · chapter I excerpt, threshold and descent](https://www.simonandschuster.com/books/The-Strength-of-the-Few/James-Islington/Hierarchy/9781982141233)
 
