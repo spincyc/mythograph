@@ -48,6 +48,8 @@ describe("The Broken Empire", () => {
       ["gomst", "prince", "captain"]);
     assert.match(marks.captain.note, /Makin/);
     assert.equal(events.name.t - events.thorn.t, 4);
+    assert.equal(events.heir.t, 14);
+    assert.match(marks.garrison.note, /Coddin/);
   });
 
   test("King of Thorns · the journal holds a plan, the box withholds Degran", () => {
@@ -60,9 +62,12 @@ describe("The Broken Empire", () => {
     assert.equal(events.coast.certainty, "inferred");
     const { nodes, unions, edges } = family.geography;
     assert.ok(!nodes.some(n => n.id === "degran"));
-    assert.deepEqual(unions.map(u => u.partners), [["olidan", "sareth"], ["jorg", "miana"]]);
+    assert.deepEqual(unions.map(u => u.partners),
+      [["mother", "olidan"], ["olidan", "sareth"], ["jorg", "miana"], ["makin", "nessa"]]);
     assert.ok(edges.some(e => e.kind === "kin" && e.from === "sareth" && e.to === "katherine"));
-    assert.equal(edges.filter(e => e.from === "mother").length, 2);
+    assert.deepEqual(unions[0].children, ["will", "jorg"]);
+    assert.deepEqual(unions[2].children, ["child"]);
+    assert.deepEqual(unions[3].children, ["cerys"]);
   });
 
   test("Emperor of Thorns · the seven troops leave Makin free to bargain", () => {
@@ -73,6 +78,7 @@ describe("The Broken Empire", () => {
     assert.match(marks.seven.note, /seven votes/);
     assert.match(marks.makin.note, /Osser Gant/);
     assert.equal(marks["seven-makin"].line, "dashed");
+    assert.deepEqual([events["old-vyene"].t, events.vyene.t], [15, 20]);
   });
 });
 
@@ -98,7 +104,10 @@ describe("Prince of Fools", () => {
     const route = garden.books[0].routes[0], events = index(time.geography.events);
     assert.deepEqual(route.stops.slice(-4), ["Rain barrel", "Shed roof", "Garden wall", "Kings Way"]);
     assert.equal(route.visits[2].links[0].hash, "#broken-empire-garden-timeline?event=cry");
-    assert.deepEqual(time.geography.links.map(l => [l.from, l.to]), [["cry", "riders"], ["hero", "barrel"]]);
+    assert.deepEqual(time.geography.links.map(l => [l.from, l.to]),
+      [["cry", "riders"], ["hero", "barrel"], ["rank", "naming"], ["saturnalia", "rebuke"], ["break", "split"]]);
+    assert.match(events.trond.note, /Tuttugu/);
+    assert.deepEqual(kin.geography.unions.map(u => u.children), [["emy", "children"]]);
     assert.equal(events.hero.narrativeRole, "flashback");
     assert.ok(events.hero.t < events.cry.t && events.hero.readingOrder > events.cry.readingOrder);
     assert.deepEqual(kin.geography.edges.filter(e => e.from === "father").map(e => e.to), ["martus", "darin", "jal"]);

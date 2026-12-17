@@ -1,209 +1,447 @@
 {
   "chart": "genealogy",
-  "note": "Jalan’s story about the battle has a use when he gets home. The guards at the palace gate know his reputation. With his grandmother’s guards and among her grandchildren he finds his title less help. Only this branch of the family appears here. The side-by-side brothers are grouped by generation, without assigning precedence between Martus and Darin. The gate is imagined.",
-  "sources": ["https://litres.com/book/mark-lawrence/prince-of-fools-63005360/read/"],
+  "note": "Jalan counts two older branches before his father’s. Follow the three cousins as a group. Their individual fathers, the order of the elder brothers and the choice of an heir stay open. The gate is imagined. The separate household comes before the queen in Snorri’s testimony. The family tours include spoilers from Lawrence’s sequels.",
+  "sources": [
+    "https://litres.com/book/mark-lawrence/prince-of-fools-63005360/read/",
+    "https://litres.com/book/mark-lawrence/the-wheel-of-osheim-63005435/read/",
+    "https://www.penguinrandomhouse.com/series/BPM/the-red-queens-war/",
+    "https://penguinrandomhousehighereducation.com/book/?isbn=9781101630945",
+    "https://penguinrandomhousehighereducation.com/book/?isbn=9781101630938",
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780425268834",
+    "https://litres.com/book/mark-lawrence/the-liar-s-key-63005390/read/"
+  ],
   "cartouche": [700, 53],
   "nodes": [
     {
-      "id": "queen",
-      "name": "Red Queen",
-      "epithet": "Jalan’s grandmother",
+      "id": "fist",
+      "at": [150, 192],
+      "name": "Jalan",
+      "epithet": "Emperor’s Fist",
       "house": "march",
-      "size": 18,
-      "w": 218,
-      "h": 80,
-      "solid": true,
-      "major": true,
-      "locator": "Chapter 2 · the Roma Hall and chapter 3 · audience",
+      "generation": -4,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapter 3, name day",
       "refs": [0],
-      "note": "The queen’s third son is Jalan’s father. The order in which she might choose a successor is her own affair, by Jalan’s account.",
-      "at": [765, 203],
-      "generation": 0
+      "note": "The queen invokes her grandfather’s grandfather when she names Jalan. The younger Jalan stops listening before he hears the charge in full. The long line skips the intervening generations."
+    },
+    {
+      "id": "queen",
+      "at": [464, 192],
+      "name": "Red Queen",
+      "epithet": "Alica Kendeth",
+      "house": "march",
+      "generation": 0,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapter 3, royal grandchildren. Wheel · notes 11–12",
+      "refs": [0, 1],
+      "note": "Alica can call all ten grandchildren to the throne room. Jalan considers his father’s place in the family fixed, but he thinks his grandmother might choose her heir by quite another rule.",
+      "major": true,
+      "solid": true
     },
     {
       "id": "sister",
+      "at": [835, 192],
       "name": "Silent Sister",
-      "epithet": "Beside the throne",
-      "house": "march",
-      "size": 18,
-      "w": 218,
-      "h": 80,
-      "solid": false,
-      "major": false,
-      "locator": "Chapter 3 · the memory of naming day",
+      "epithet": "Sees the future",
+      "house": "twins",
+      "generation": 0,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapter 3, throne. Wheel · note 12",
+      "refs": [0, 1, 4],
+      "note": "Jalan knows the rumours about a hidden adviser. At five he pointed to the woman beside the throne, and Darin asked whom he meant. Lawrence later identifies the seer and Garyus as twins."
+    },
+    {
+      "id": "garyus",
+      "at": [1190, 192],
+      "name": "Garyus",
+      "epithet": "Controls a trade empire",
+      "house": "twins",
+      "generation": 0,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Wheel · Author’s Note 12",
+      "refs": [1],
+      "note": "Alica’s older brother brings a network of commercial interests to the struggle. Both twins aid the younger sibling who actually rules Red March."
+    },
+    {
+      "id": "uncles",
+      "at": [218, 357],
+      "name": "Two uncles",
+      "epithet": "Hertert and his brother",
+      "house": "elders",
+      "generation": 1,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapters 3 and 6, the count and the warehouse",
       "refs": [0],
-      "note": "Jalan remembers seeing the old woman beside his grandmother on his fifth birthday. He doubts his brothers can see her. He calls her his grandmother’s silent sister.",
-      "at": [1109, 203],
-      "generation": 0
+      "note": "Jalan places both uncles and their sons before his father. The warehouse reminds him of Uncle Hertert, whose patrols looked for opium coming upriver. The cardinal’s joke about Hertert’s prospects suggests even seniority guarantees little.",
+      "kind": "lineage"
     },
     {
       "id": "father",
+      "at": [724, 357],
       "name": "The cardinal",
-      "epithet": "Third son of the queen",
+      "epithet": "Alica’s third son",
       "house": "march",
-      "size": 18,
-      "w": 218,
-      "h": 80,
-      "solid": false,
-      "major": false,
-      "locator": "Chapter 2 · the Roma Hall and Bishop James",
+      "generation": 1,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapter 2, Roma Hall. Wheel · chapter 1, meeting Malik",
+      "refs": [0, 5],
+      "note": "Jalan’s father holds the highest church office in Red March. The bishop speaks in his name even when it is the queen who wants her grandchildren brought to her. In the Sahar Jalan almost introduces himself to Malik as a cardinal’s son."
+    },
+    {
+      "id": "mother",
+      "at": [1155, 357],
+      "name": "Jalan’s mother",
+      "epithet": "At the naming",
+      "house": "march",
+      "generation": 1,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapter 3, name day. Wheel · note 2",
+      "refs": [0, 1],
+      "note": "In his earliest memory of the throne room Jalan can still see his mother in pearls beside his father. The later account of Edris Dean’s attack explains why he lost a sister too."
+    },
+    {
+      "id": "roland",
+      "at": [127, 537],
+      "name": "Roland",
+      "epithet": "Cut short",
+      "house": "elders",
+      "generation": 2,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapter 3, opening rebuke",
       "refs": [0],
-      "note": "His position brings the cardinal the Roma Hall. His own third son complains of how little comes his way.",
-      "at": [765, 441],
-      "generation": 1
+      "note": "Roland starts to speak when Alica mentions a new generation of princes and princesses. She cuts him off. His unfinished announcement supplies no child for this tree."
+    },
+    {
+      "id": "rotus",
+      "at": [317, 537],
+      "name": "Rotus",
+      "epithet": "Third by right",
+      "house": "elders",
+      "generation": 2,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapter 3, Snorri’s evidence",
+      "refs": [0],
+      "note": "Jalan gives this unmarried student of history the third place in succession. Alica pauses in front of him when she asks who has sent the enemy to the ice."
+    },
+    {
+      "id": "serah",
+      "at": [507, 537],
+      "name": "Serah",
+      "epithet": "Alica’s favourite",
+      "house": "elders",
+      "generation": 2,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapter 3, question of the key",
+      "refs": [0],
+      "note": "Jalan thinks his cousin could outrank even Rotus in the queen’s eyes. Serah has an answer ready when Alica asks what a door needs. She gets a smile, without any declaration of succession.",
+      "major": true,
+      "solid": true
     },
     {
       "id": "martus",
+      "at": [697, 537],
       "name": "Martus",
-      "epithet": "Elder brother",
+      "epithet": "Heavy horse",
       "house": "march",
-      "size": 18,
-      "w": 218,
-      "h": 80,
-      "solid": false,
-      "major": false,
-      "locator": "Chapters 2–3 · summons and audience",
+      "generation": 2,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapter 3, commission",
       "refs": [0],
-      "note": "Martus and Darin have already left for the throne room by the time Jalan returns from the DeVeers’ garden.",
-      "at": [421, 714],
-      "generation": 2
+      "note": "Martus had a prospect of commanding the elite cavalry before Alica all but abolished it. He responds to the announcement of military service with a quiet snort."
     },
     {
       "id": "darin",
+      "at": [887, 537],
       "name": "Darin",
-      "epithet": "Elder brother",
+      "epithet": "Nine at the naming",
       "house": "march",
-      "size": 18,
-      "w": 218,
-      "h": 80,
-      "solid": false,
-      "major": false,
-      "locator": "Chapter 3 · Jalan’s name day",
+      "generation": 2,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapters 3–4, name day and High Hall",
       "refs": [0],
-      "note": "Darin was nine at Jalan’s naming. Jalan recalls his brother asking who it was that he could see beside the queen.",
-      "at": [765, 714],
-      "generation": 2
+      "note": "Darin was nine when his little brother pointed at the Silent Sister. Years later he takes the queen’s warning about an unborn in the city more seriously than Jalan does."
     },
     {
       "id": "jal",
+      "at": [1077, 537],
       "name": "Jalan Kendeth",
-      "epithet": "Third son in his turn",
+      "epithet": "A third son too",
       "house": "march",
-      "size": 18,
-      "w": 218,
-      "h": 80,
-      "solid": true,
-      "major": true,
-      "locator": "Chapter 2 · Surgeons’ Gate and chapter 3 · the doors",
+      "generation": 2,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapters 2–3, Surgeons’ Gate to the audience",
       "refs": [0],
-      "note": "The prince believes the gatekeepers remember him as a hero. He has had less luck with the queen’s own guards. At the audience he tries to disappear between his brothers.",
-      "at": [1109, 714],
-      "generation": 2
+      "note": "The guards at the gate remember a hero, according to Jalan. In the throne room he tries to shelter between his taller brothers. They share the colouring that makes him the little one.",
+      "major": true,
+      "solid": true,
+      "aliases": ["Jal"]
+    },
+    {
+      "id": "unborn",
+      "at": [1267, 537],
+      "name": "Jalan’s sister",
+      "epithet": "Lost before birth",
+      "house": "march",
+      "generation": 2,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Wheel · note 2 and chapter 5, Marco in Hell",
+      "refs": [1],
+      "note": "Edris’s sword trapped her in Hell. Marco warns Jalan what a brother’s death could make possible. Her potential as a sorceress is the inheritance at stake in the struggle over her soul."
+    },
+    {
+      "id": "snorri",
+      "at": [166, 736],
+      "name": "Snorri",
+      "epithet": "Of the Undoreth",
+      "house": "north",
+      "generation": 1,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapter 3, the fourth witness. The Liar’s Key · publisher’s synopsis",
+      "refs": [0, 2],
+      "note": "The Red Queen’s agent bought Snorri in Kordoba. The prisoner looks at the Silent Sister before describing the division of his family during the raid on the Undoreth. He will need Loki’s key to follow his family into the realm of the dead.",
+      "aliases": ["Snorri ver Snagason"]
+    },
+    {
+      "id": "wife",
+      "at": [426, 736],
+      "name": "Freja",
+      "epithet": "Snorri’s wife",
+      "house": "north",
+      "generation": 1,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapter 3, the queen’s question. Key · chapters 2 and 9, the promise and the cave",
+      "refs": [0, 6],
+      "note": "Snorri sees the ghouls surround his wife. At sea he vows to bring her back. When he touches the key at Skilfar’s cave he remembers four names. He sees Freja’s hair again and feels disloyal at his attraction to Kara."
+    },
+    {
+      "id": "emy",
+      "at": [166, 863],
+      "name": "Einmyria",
+      "epithet": "Emy to her father",
+      "house": "north",
+      "generation": 2,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Key · chapter 7, the peg doll. Chapter 9, the key",
+      "refs": [6],
+      "note": "The door-mage presents a girl with a doll. Snorri thinks he recognizes his daughter Emy and surrenders the key for her. The creature attacks. In chapter 9 he identifies it as a demon in Einmyria’s form.",
+      "aliases": ["Emy"]
+    },
+    {
+      "id": "children",
+      "at": [426, 863],
+      "name": "Other children",
+      "epithet": "A promise at sea",
+      "house": "north",
+      "generation": 2,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince · chapter 3, the Uulisk. Key · note 4 and chapters 2 and 9",
+      "refs": [0, 6],
+      "note": "Snorri loses sight of the children. He hopes to rescue one surviving child at the fort. At sea he includes an unborn son in his vow. Egil and Karl occur beside Emy and Freja in his memory at the cave.",
+      "kind": "lineage"
     }
   ],
   "edges": [
     {
-      "from": "queen",
-      "to": "sister",
-      "kind": "kin",
-      "label": "Sisters",
-      "pinLabel": true,
-      "note": "Chapter 3 · Jalan identifies his grandmother’s companion."
+      "from": "fist",
+      "to": "queen",
+      "kind": "ancestor",
+      "note": "Prince 3 · Alica names an ancestor four generations back.",
+      "label": "Ancestor",
+      "pinLabel": true
     },
     {
       "from": "queen",
-      "to": "father",
+      "to": "sister",
+      "kind": "kin",
+      "note": "Prince 3 and Wheel note 12 · Alica’s elder sister.",
+      "label": "Sisters",
+      "pinLabel": true
+    },
+    {
+      "from": "sister",
+      "to": "garyus",
+      "kind": "kin",
+      "note": "Wheel note 12 · Twin siblings of the queen.",
+      "label": "Twins",
+      "pinLabel": true
+    },
+    { "from": "queen", "to": "father", "kind": "parent", "note": "Prince 2 · Alica grants her third son Roma Hall." },
+    {
+      "from": "queen",
+      "to": "uncles",
       "kind": "parent",
-      "note": "Chapter 2 · Jalan describes the grant of the Roma Hall to his father."
+      "note": "Prince 2–3 · The two sons ahead of the cardinal in Jal’s reckoning."
+    },
+    {
+      "from": "uncles",
+      "to": "roland",
+      "kind": "kin",
+      "note": "Prince 3 · One of the queen’s other grandchildren. The family branch is grouped because Jalan does not identify the individual father here."
+    },
+    {
+      "from": "uncles",
+      "to": "rotus",
+      "kind": "kin",
+      "note": "Prince 3 · One of the queen’s other grandchildren. The family branch is grouped because Jalan does not identify the individual father here."
+    },
+    {
+      "from": "uncles",
+      "to": "serah",
+      "kind": "kin",
+      "note": "Prince 3 · One of the queen’s other grandchildren. The family branch is grouped because Jalan does not identify the individual father here."
     },
     {
       "from": "father",
       "to": "martus",
       "kind": "parent",
-      "note": "Chapters 2–3 · Jalan names his two elder brothers and counts himself as their father’s third son."
+      "note": "Prince 2–3 · Jalan names his two elder brothers and counts himself as their father’s third son."
     },
     {
       "from": "father",
       "to": "darin",
       "kind": "parent",
-      "note": "Chapters 2–3 · Jalan names his two elder brothers and counts himself as their father’s third son."
+      "note": "Prince 2–3 · Jalan names his two elder brothers and counts himself as their father’s third son."
     },
     {
       "from": "father",
       "to": "jal",
       "kind": "parent",
-      "note": "Chapters 2–3 · Jalan names his two elder brothers and counts himself as their father’s third son."
+      "note": "Prince 2–3 · Jalan names his two elder brothers and counts himself as their father’s third son."
+    },
+    {
+      "from": "mother",
+      "to": "jal",
+      "kind": "parent",
+      "note": "Prince 3 · Jalan remembers his mother at his naming."
+    },
+    {
+      "from": "mother",
+      "to": "unborn",
+      "kind": "parent",
+      "note": "Wheel note 2 · The same attack killed mother and unborn daughter."
     }
   ],
-  "unions": [],
+  "unions": [
+    {
+      "partners": ["snorri", "wife"],
+      "children": ["emy", "children"],
+      "kind": "marriage",
+      "note": "Prince 3 and Key 2, 7 and 9 · Snorri reports the raid, promises to recover his family and names his daughter. The remaining names stay together because Snorri gives no birth order."
+    }
+  ],
   "houses": [
-    { "id": "march", "name": "Red March", "color": "#a13526" }
+    { "id": "march", "name": "Red March", "color": "#a13526" },
+    { "id": "elders", "name": "Cousins", "color": "#b5772c" },
+    { "id": "twins", "name": "Alica’s elders", "color": "#176458" },
+    { "id": "north", "name": "Undoreth", "color": "#385477" }
   ],
   "bands": [
     {
       "id": "women",
       "kind": "generation",
-      "label": "At the throne",
-      "left": 526,
-      "right": 1339,
-      "top": 107,
-      "bottom": 292
+      "label": "Namesake, sovereign and advisers",
+      "left": 27,
+      "right": 1373,
+      "top": 100,
+      "bottom": 255
     },
     {
       "id": "brothers",
       "kind": "generation",
-      "label": "The cardinal’s sons",
-      "left": 269,
-      "right": 1344,
-      "top": 618,
-      "bottom": 794
+      "label": "Cousins",
+      "left": 27,
+      "right": 1373,
+      "top": 453,
+      "bottom": 602
+    },
+    {
+      "id": "north",
+      "kind": "house",
+      "label": "Snorri’s testimony",
+      "left": 27,
+      "right": 554,
+      "top": 632,
+      "bottom": 927
     }
   ],
   "vignettes": [
     {
       "name": "Two sets of guards",
-      "locator": "Chapters 2–3 · Surgeons’ Gate and the doors to the throne room",
-      "refs": [0],
-      "note": "Jalan tips the gatekeeper and counts on his reputation. At the doors of the throne room his grandmother’s guards give him a cold reception.",
+      "locator": "Prince · chapters 2–3, Surgeons’ Gate and the doors to the throne room. Key · chapter 1, dream of the palace",
+      "refs": [0, 3],
+      "note": "Jalan tips the gatekeeper and counts on his reputation. His grandmother’s guards give him a cold reception. Once inside, he can still number his place behind Rotus. In the sequel’s opening dream he approaches the palace in triumph.",
       "marks": [
-        { "at": [289, 136], "text": "Surgeons’ Gate", "size": 38, "italic": false },
-        { "at": [289, 198], "text": "Jal knows the guards by name.", "size": 27, "italic": true },
-        { "at": [289, 242], "text": "They know a hero.", "size": 26, "italic": true },
-        { "path": "M183 305 L395 305 L395 593 L183 593 Z", "fill": "card", "stroke": "pen", "weight": 1.4 },
+        { "path": "M656 699 L770 699 L770 855 L656 855 Z", "fill": "card", "stroke": "pen", "weight": 1.4 },
         {
-          "path": "M176 319 L176 281 L176 281 L201 281 L201 305 L226 305 L226 281 L251 281 L251 305 L276 305 L276 281 L302 281 L302 305 L327 305 L327 281 L352 281 L352 305 L377 305 L377 281 L402 281 L402 305 L402 319 Z",
+          "path": "M652 707 L652 686 L652 686 L665 686 L665 699 L679 699 L679 686 L693 686 L693 699 L706 699 L706 686 L720 686 L720 699 L733 699 L733 686 L747 686 L747 699 L761 699 L761 686 L774 686 L774 699 L774 707 Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M237 593 L237 474 L241 454 L252 437 L269 426 L289 422 L309 426 L326 437 L337 454 L341 474 L341 593 Z",
+          "path": "M685 855 L685 791 L687 780 L693 771 L702 765 L713 762 L724 765 L733 771 L739 780 L741 791 L741 855 Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M247 593 L247 474 L250 458 L259 444 L273 435 L289 432 L305 435 L319 444 L328 458 L331 474 L331 593 Z",
+          "path": "M690 855 L690 791 L692 782 L697 774 L704 769 L713 768 L722 769 L729 774 L734 782 L736 791 L736 855 Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M205 411 L205 377 L206 371 L209 366 L213 363 L217 366 L220 371 L221 377 L221 411 Z",
+          "path": "M668 756 L668 738 L668 735 L670 732 L672 730 L674 732 L675 735 L676 738 L676 756 Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M357 411 L357 377 L358 371 L361 366 L365 363 L369 366 L372 371 L373 377 L373 411 Z",
+          "path": "M750 756 L750 738 L751 735 L752 732 L754 730 L756 732 L758 735 L758 738 L758 756 Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.4
         },
-        { "at": [1136, 419], "text": "The throne room", "size": 28, "italic": false },
-        { "at": [1136, 463], "text": "The queen’s guards", "size": 22, "italic": true },
-        { "at": [1136, 498], "text": "are harder to impress.", "size": 22, "italic": true },
-        { "at": [702, 863], "text": "A hero at the gate, the little brother at court", "size": 40, "italic": false }
+        { "at": [1080, 702], "text": "A hero at the gate", "size": 32, "italic": false },
+        { "at": [1080, 749], "text": "Melchar opens the gate for Jalan.", "size": 23, "italic": true },
+        { "at": [1080, 789], "text": "The queen’s guards give him a glare.", "size": 23, "italic": true },
+        { "at": [1080, 854], "text": "Rotus ranks third, Jalan tenth.", "size": 24, "italic": false }
       ]
     }
   ]

@@ -27,7 +27,7 @@ test("the public guides agree with the current release, including reviewed shelf
   assert.doesNotMatch(next.readme, /\b0 in studies/);
   assert.match(next.readme, /675 distinct selections.*1514 local records/);
   assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*402 entries/);
-  assert.match(next.readme, /\*\*9,543\*\*.*\*\*1,928\*\*.*\*\*33,534\*\*/);
+  assert.match(next.readme, /\*\*9,568\*\*.*\*\*1,928\*\*.*\*\*33,684\*\*/);
   assert.match(next.bible, /173 itineraries.*1,709 visits.*1,301 proposed locations/);
   assert.match(next.readme, /173 itineraries and 425 shorter passage journeys/);
   assert.equal(next.representations.match(/^\| `/gm).length, 15);

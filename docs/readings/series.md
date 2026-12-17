@@ -384,17 +384,17 @@ Lawrence tentatively counts the story among four omissions from Road Brothers. T
 
 *This title has no separate numbered check in Wave 41.*
 
-**Which of Lawrence’s two accounts actually names We Could Be Heroes?**
+**Which listing names both a character and the story?**
 
-In the Unbroken Q&A Lawrence explicitly pairs the title with Jorg, strengthening the unofficial index. His September 2026 blog mentions a Snorri contribution without giving its title. FantLab lists Lawrence third in the planned contents.
+[That Thorn Guy](https://thatthornguy.com/short-stories-2/) lists We Could Be Heroes under Jorg. [Michael J. Sullivan](https://riyria.blogspot.com/2026/01/unbroken-update.html) names Lawrence in the Unbroken line-up. Lawrence later mentions a Snorri story for the anthology without giving a title. [FantLab](https://fantlab.ru/edition500206) pairs the title with the author.
 
 **Records** · Store each source’s anthology, title, character and date separately. Leave final protagonist and series membership open pending the published text.
 
-**Design** · Set four source rows beneath Unbroken. Align title and character in adjacent columns. Print a dash for each unmentioned detail so readers can see exactly where the Snorri link breaks. Open each citation beside the fixed comparison. Keep the author’s two statements visible together.
+**Design** · Set four source rows beneath Unbroken. Align title and character in adjacent columns. Print a dash for each unmentioned detail so readers can see exactly where the Snorri link breaks. Open each citation beside the fixed comparison. Keep the contributor list and Lawrence’s note visible together.
 
 **Try it** · Selecting Snorri highlights only the blog row. Solomon remains under Unbound II.
 
-**Another question** · The anthology Q&A traces Lawrence’s title to a Bowie song and his musical nod to Peter Orullian. A title note can explain that choice. The comment supplies no scene from which to draw a habitat. [Mark Lawrence · Unbroken Q&A on r/Fantasy · author comment on the title](https://www.reddit.com/r/Fantasy/comments/1nod636/comment/nftlrc5/)
+**Another question** · What would establish which story appeared? Check the final contents page for the byline, then the text for the protagonist. The interview with Doug Hulick names the character of a planned contribution. [Mark Lawrence · September 2026 · The unfinished trilogy](https://www.marklawrence.buzz/2026/09/the-unfinished-trilogy.html)
 
 [What the sources establish](../../research/volume-review/reading-access.md#we-could-be-heroes)
 

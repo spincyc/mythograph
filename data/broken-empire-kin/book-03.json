@@ -1,6 +1,76 @@
 {
   "title": "Emperor of Thorns",
-  "sources": ["https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/"],
-  "limits": "Chapter 1 and the opening recap. Jorg speaks to Coddin as though all seven votes are his. We hear Makin discuss his price, without hearing him pledge his vote.",
-  "routes": []
+  "sources": [
+    "https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/",
+    "https://penguinrandomhousehighereducation.com/book/?isbn=9781101624937",
+    "https://litres.com/book/mark-lawrence/road-brothers-39806897/read/"
+  ],
+  "limits": "Opening, camp and recap. Jorg speaks to Coddin as though all seven votes are his. We hear Makin discuss his price, without hearing him pledge his vote.",
+  "routes": [
+    {
+      "name": "Inheritance and the imperial vote",
+      "time": "Emperor · chapter 1",
+      "note": "Jorg is a son, an uncle’s successor and a prospective father. None of those positions settles the vote at Congression.",
+      "visits": [
+        {
+          "id": "electors/will",
+          "place": "William",
+          "label": "A childhood audience",
+          "locator": "Emperor 1 · the birthday at eight",
+          "refs": [0],
+          "note": "The brothers watch the white horses pass through the gates of the Tall Castle. Neither boy is the ruler the Guard has come to escort."
+        },
+        {
+          "id": "electors/count",
+          "place": "Count Renar",
+          "label": "Two households summoned",
+          "locator": "Emperor 1 · the twelfth birthday",
+          "refs": [0],
+          "note": "The escort still serves his uncle and father at this point. The twelve-year-old is out on the road with the brothers."
+        },
+        {
+          "id": "electors/child",
+          "place": "Expected child",
+          "label": "Another generation",
+          "locator": "Emperor 1 · Miana on the balcony",
+          "refs": [1],
+          "note": "Jorg makes light of departing so near the birth. He has felt the child kick, but the campaign for the throne still takes him away."
+        },
+        {
+          "id": "electors/miana",
+          "place": "Miana",
+          "label": "The queen objects",
+          "locator": "Emperor 1 · Harran’s numbers",
+          "refs": [1],
+          "note": "Miana points out the error in treating the entire escort as her husband’s. One troop is Lord Kennick’s."
+        },
+        {
+          "id": "electors/olidan",
+          "place": "Olidan",
+          "label": "An alliance proposed",
+          "locator": "Emperor 1 · Coddin’s room",
+          "refs": [0],
+          "note": "Coddin urges the younger king to make peace. He would have the two Ancraths act together against the powers behind the thrones."
+        },
+        {
+          "id": "electors/jorg",
+          "place": "Jorg Ancrath",
+          "label": "Father before son",
+          "locator": "Emperor 1 · the Hundred",
+          "refs": [0],
+          "note": "Jorg thinks the rulers will hesitate to follow a son while his father stands in the way. The memory of the knife carries more weight than Coddin’s argument."
+        },
+        {
+          "id": "electors/makin",
+          "place": "Makin",
+          "label": "A separate interest",
+          "locator": "Emperor 1 · Osser Gant",
+          "refs": [2, 0],
+          "note": "The landless third son of the Trent interview now has a vote and an adviser. Timber gives Jorg leverage, but the decision remains Makin’s."
+        }
+      ],
+      "stops": ["William", "Count Renar", "Expected child", "Miana", "Olidan", "Jorg Ancrath", "Makin"],
+      "refs": [0, 1, 2]
+    }
+  ]
 }

@@ -108,9 +108,9 @@ The contents of Grimdark Magazine 40 place Lawrence’s story between Lock and K
 
 Register · Mark Lawrence · [Reading guide](../../docs/readings/series.md#reading-693)
 
-Lawrence names Jorg alongside We Could Be Heroes in the Unbroken Q&A. In the introduction to his September 2026 interview with Doug Hulick he mentions a Snorri story for the same anthology without a title. The planned contents credit Lawrence in third place. No passage confirms whether the two accounts concern the same story.
+The short-story index lists We Could Be Heroes under Jorg. Michael J. Sullivan lists Lawrence as a contributor to Unbroken. Lawrence mentions a Snorri story in his September 2026 interview with Doug Hulick without naming the story. The advance listings leave the protagonist uncertain. Check the published contents and text.
 
-[Mark Lawrence · Unbroken Q&A · comment on Jorg and the title](https://www.reddit.com/r/Fantasy/comments/1nod636/comment/nftlrc5/) · [Mark Lawrence · The unfinished trilogy · 16 September 2026, paragraph on Peter Orullian](https://www.marklawrence.buzz/2026/09/the-unfinished-trilogy.html) · [FantLab · Unbroken · planned contents item 3](https://fantlab.ru/edition500206)
+[That Thorn Guy · Story index](https://thatthornguy.com/short-stories-2/) · [Michael J. Sullivan · Unbroken update](https://riyria.blogspot.com/2026/01/unbroken-update.html) · [Mark Lawrence · The unfinished trilogy · 16 September 2026, paragraph on Peter Orullian](https://www.marklawrence.buzz/2026/09/the-unfinished-trilogy.html) · [FantLab · Unbroken · planned contents item 3](https://fantlab.ru/edition500206)
 
 <a id="crunch"></a>
 ### Crunch
@@ -171,6 +171,10 @@ The [first novel](https://www.penguinrandomhouse.com/books/209621/low-town-by-da
 
 The [September opening](https://spl.overdrive.com/media/152631) and [Grove Atlantic excerpt](https://groveatlantic.com/book/zodiac/) provide edition checks for the initial scenes. The later chapters were checked against unlinked English transcriptions whose editions could not be verified. Confirm the November offices beneath C Tower, the April partition and the Chapter 20 Biotronics meeting against print before citing page numbers.
 
+### The Broken Empire and The Red Queen’s War
+
+The [omnibus preview](https://litres.com/book/mark-lawrence/the-complete-broken-empire-trilogy-prince-of-thorns-king-of-39794705/read/) and [Emperor of Thorns opening and recap](https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/) establish two periods in Jorg’s travels. [Lawrence’s timeline](https://www.marklawrence.buzz/2013/06/the-broken-empire-time-lines.html?m=1) places him at Vyene twice. The vote and epilogue need the final chapters. The [recap in The Liar’s Key](https://litres.com/book/mark-lawrence/the-liar-s-key-63005390/read/) gives the outcome at the Black Fort. The [opening of The Wheel of Osheim](https://litres.com/book/mark-lawrence/the-wheel-of-osheim-63005435/read/) reaches Hamada. Reading the subsequent journeys requires the rest of the novel.
+
 ## Open narrative coverage
 
 The depth audit reads this table. Keep each entry until a primary reading supports the missing part of the journey or timeline. Each sheet keeps its measured score while its coverage finding remains open.
@@ -184,3 +188,5 @@ The depth audit reads this table. Keep each entry until a primary reading suppor
 | `low-town-locket`, `low-town-locket-kin`, `low-town-locket-timeline` | After Chapter 3, paragraph 35 of Tomorrow, the Killing |
 | `low-town-tin-rooms`, `low-town-tin-kin`, `low-town-tin-timeline` | After Chapter 4, paragraph 62 of She Who Waits |
 | `low-town-return`, `low-town-return-timeline` | After Day 1, paragraph 109 of The Soft Touch |
+| `broken-empire`, `broken-empire-timeline` | The Vyene ballot and epilogue of Emperor of Thorns |
+| `broken-empire-caravan`, `broken-empire-garden-timeline` | The journey after Hamada in The Wheel of Osheim |

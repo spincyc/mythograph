@@ -1,6 +1,12 @@
 {
   "title": "The Wheel of Osheim",
-  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780425268834"],
+  "sources": [
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780425268834",
+    "https://litres.com/book/mark-lawrence/the-wheel-of-osheim-63005435/read/",
+    "https://litres.com/book/mark-lawrence/the-wheel-of-osheim-42421274/read/",
+    "https://www.penguinrandomhouse.com/series/BPM/the-red-queens-war/",
+    "https://litres.com/book/mark-lawrence/the-liar-s-key-63005390/read/"
+  ],
   "routes": [
     {
       "name": "Malik’s caravan",
@@ -36,7 +42,415 @@
       ],
       "stops": ["Meeting point", "Eastward", "Night camp"],
       "refs": [0]
+    },
+    {
+      "name": "Tahnoon rides ahead",
+      "time": "Prologue and chapter 1",
+      "tint": "#b5772c",
+      "major": true,
+      "note": "The outrider sees something from the crest and loses his mount. His sword and tracks tell Jalan who followed him down.",
+      "visits": [
+        {
+          "id": "scout/scout-1",
+          "place": "Vanguard",
+          "label": "Vanguard",
+          "locator": "Prologue · watch",
+          "refs": [2],
+          "note": "The travellers rely on Tahnoon’s sight. He rides ahead in the heat."
+        },
+        {
+          "id": "scout/scout-2",
+          "place": "Windward climb",
+          "label": "Windward climb",
+          "locator": "Prologue · the ascent",
+          "refs": [2],
+          "note": "He angles the camel up the long dune as the wind strips sand from the ridge."
+        },
+        {
+          "id": "scout/scout-3",
+          "place": "Dune crest",
+          "label": "Dune crest",
+          "locator": "Prologue · the wind shifts",
+          "refs": [2],
+          "note": "A howl rocks the rider. A shimmer above the sand gives him a glimpse of another place."
+        },
+        {
+          "id": "scout/scout-4",
+          "place": "Fall",
+          "label": "Fall",
+          "locator": "Prologue · the shock",
+          "refs": [2],
+          "note": "Tahnoon tumbles from his perch and draws his saif. The camel bolts."
+        },
+        {
+          "id": "scout/scout-5",
+          "place": "Second lookout",
+          "label": "Second lookout",
+          "locator": "Prologue · the tear",
+          "refs": [2],
+          "note": "He scrambles up in time to see a man tumble out of the temple as the opening closes."
+        },
+        {
+          "id": "scout/scout-6",
+          "place": "Sword point",
+          "label": "Sword point",
+          "locator": "Chapter 1 · the challenge",
+          "refs": [2],
+          "note": "Jalan turns to see a tribesman and the tracks of his descent. The man orders him back up the dune."
+        }
+      ],
+      "stops": ["Vanguard", "Windward climb", "Dune crest", "Fall", "Second lookout", "Sword point"],
+      "refs": [2]
+    },
+    {
+      "name": "Jalan follows the tracks",
+      "time": "Chapter 1 · meeting Malik",
+      "tint": "#a13526",
+      "major": true,
+      "note": "Jalan and the tribesman reach the column together. Malik provides a mount, giving the traveller a chance to stop the call for camp.",
+      "visits": [
+        {
+          "id": "ascent/ascent-1",
+          "place": "Hot sand",
+          "label": "Hot sand",
+          "locator": "Chapter 1 · escaping the temple",
+          "refs": [1, 3],
+          "note": "Jal has landed in the Sahar with Loki’s key. Snorri’s rescue mission in Hell and Jal’s desire to escape have diverged."
+        },
+        {
+          "id": "ascent/ascent-2",
+          "place": "Footprints",
+          "label": "Footprints",
+          "locator": "Chapter 1 · the saif",
+          "refs": [1],
+          "note": "The prince obeys the gesture of the blade, retracing the tracks of his captor on foot."
+        },
+        {
+          "id": "ascent/ascent-3",
+          "place": "First sight",
+          "label": "First sight",
+          "locator": "Chapter 1 · the crest",
+          "refs": [1],
+          "note": "Only part of a caravan is visible between the dunes from this height."
+        },
+        {
+          "id": "ascent/ascent-4",
+          "place": "Lost camel",
+          "label": "Lost camel",
+          "locator": "Chapter 1 · descent",
+          "refs": [1],
+          "note": "More Ha’tari approach before the travellers reach the column. One has recovered a riderless camel."
+        },
+        {
+          "id": "ascent/ascent-5",
+          "place": "Bales and jars",
+          "label": "Bales and jars",
+          "locator": "Chapter 1 · the full column",
+          "refs": [1],
+          "note": "The ground now allows Jal to see the scale and burden of the train."
+        },
+        {
+          "id": "ascent/ascent-6",
+          "place": "Malik’s sons",
+          "label": "Malik’s sons",
+          "locator": "Chapter 1 · the greeting",
+          "refs": [1],
+          "note": "The sheik names Jahmeen and Mahood. Mahood rides off and brings a camel for the stranger."
+        },
+        {
+          "id": "ascent/ascent-7",
+          "place": "Head of the train",
+          "label": "Head of the train",
+          "locator": "Chapter 1 · a raised arm",
+          "refs": [1],
+          "note": "Now mounted, he follows the sheik to the front. Jal speaks before Malik can make his order public."
+        }
+      ],
+      "stops": [
+        "Hot sand", "Footprints", "First sight", "Lost camel", "Bales and jars", "Malik’s sons",
+        "Head of the train"
+      ],
+      "refs": [1, 3]
+    },
+    {
+      "name": "After the blast",
+      "time": "Chapter 2 · the ruined camp",
+      "tint": "#176458",
+      "major": true,
+      "note": "The blast dislodges tents and scatters the camels. Tarelle’s account changes what her father asks of the stranger.",
+      "visits": [
+        {
+          "id": "tent/tent-1",
+          "place": "Stampede",
+          "label": "Stampede",
+          "locator": "Chapter 2 · regaining consciousness",
+          "refs": [2],
+          "note": "Camels charge towards Jalan as he comes round. He rolls aside beside one of Malik’s daughters."
+        },
+        {
+          "id": "tent/tent-2",
+          "place": "The brothers",
+          "label": "The brothers",
+          "locator": "Chapter 2 · Jahmeen and Mahood",
+          "refs": [2],
+          "note": "The sheik’s sons seize him. The dispersing sand reveals a camp with no standing tent."
+        },
+        {
+          "id": "tent/tent-3",
+          "place": "Dune foot",
+          "label": "Dune foot",
+          "locator": "Chapter 2 · Malik returns",
+          "refs": [2],
+          "note": "People gather near the dune. Malik comes back from the sands with guards and a few recovered animals."
+        },
+        {
+          "id": "tent/tent-4",
+          "place": "Tarelle’s account",
+          "label": "Tarelle’s account",
+          "locator": "Chapter 2 · her appeal",
+          "refs": [2],
+          "note": "She tells her father that Jalan saved her from the camels. He admits to us that his own confirming statement is a lie."
+        },
+        {
+          "id": "tent/tent-5",
+          "place": "Women’s tent",
+          "label": "Women’s tent",
+          "locator": "Chapter 2 · a guard post",
+          "refs": [2],
+          "note": "Malik asks him to guard his daughters while he and his sons go after the goods and camels."
+        }
+      ],
+      "stops": ["Stampede", "The brothers", "Dune foot", "Tarelle’s account", "Women’s tent"],
+      "refs": [2]
+    },
+    {
+      "name": "A defence between tents",
+      "time": "Chapter 2 · the rising dead",
+      "tint": "#a13526",
+      "major": true,
+      "note": "The four sisters and a mounted guard help turn Jalan’s flight into a defence when there is no way out.",
+      "visits": [
+        {
+          "id": "bones/bones-1",
+          "place": "Tent flap",
+          "label": "Tent flap",
+          "locator": "Chapter 2 · after the rain",
+          "refs": [1],
+          "note": "Jalan emerges carrying a lamp. He points away to distract the retainers."
+        },
+        {
+          "id": "bones/bones-2",
+          "place": "Broken sand",
+          "label": "Broken sand",
+          "locator": "Chapter 2 · first skeleton",
+          "refs": [1],
+          "note": "His gesture directs attention to a real danger. A skeleton rises and the onlookers retreat."
+        },
+        {
+          "id": "bones/bones-3",
+          "place": "The sisters",
+          "label": "The sisters",
+          "locator": "Chapter 2 · the encirclement",
+          "refs": [1],
+          "note": "He backs towards Malik’s daughters as more bones rise on every side."
+        },
+        {
+          "id": "bones/bones-4",
+          "place": "Lamp stand",
+          "label": "Lamp stand",
+          "locator": "Chapter 2 · Danelle’s suggestion",
+          "refs": [1],
+          "note": "Danelle points out the heavy stand. Its wooden shaft breaks through the first attacker."
+        },
+        {
+          "id": "bones/bones-5",
+          "place": "Tarelle’s sword",
+          "label": "Tarelle’s sword",
+          "locator": "Chapter 2 · the rescue",
+          "refs": [1],
+          "note": "Tarelle cuts down a skeleton and hands Jalan the sword she has recovered."
+        },
+        {
+          "id": "bones/bones-6",
+          "place": "Relief riders",
+          "label": "Relief riders",
+          "locator": "Chapter 2 · the Ha’tari",
+          "refs": [1],
+          "note": "A rider on camelback crashes through the dead. The sheik and his sons dismount nearby."
+        }
+      ],
+      "stops": ["Tent flap", "Broken sand", "The sisters", "Lamp stand", "Tarelle’s sword", "Relief riders"],
+      "refs": [1]
+    },
+    {
+      "name": "Malik abandons the tents",
+      "time": "Chapters 2–3",
+      "tint": "#176458",
+      "major": true,
+      "note": "The walking wounded follow Malik. His armed men protect the flanks while the Ha’tari hold off pursuit.",
+      "visits": [
+        {
+          "id": "march/march-1",
+          "place": "Abandoned tents",
+          "label": "Abandoned tents",
+          "locator": "Chapter 2 · Malik’s order",
+          "refs": [1],
+          "note": "The sheik calls on the survivors to leave the shelters and points out the valley."
+        },
+        {
+          "id": "march/march-2",
+          "place": "Rear guard",
+          "label": "Rear guard",
+          "locator": "Chapter 2 · forming the column",
+          "refs": [1],
+          "note": "Ha’tari fight the dead at the rear as the wounded limp after the mounted leader."
+        },
+        {
+          "id": "march/march-3",
+          "place": "Recovered loads",
+          "label": "Recovered loads",
+          "locator": "Chapter 2 · half a mile",
+          "refs": [1],
+          "note": "The column finds the remaining riders guarding the camels they have recovered."
+        },
+        {
+          "id": "march/march-4",
+          "place": "Night march",
+          "label": "Night march",
+          "locator": "Chapter 2 · no stopping",
+          "refs": [1],
+          "note": "Malik urges them on through the night. Jahmeen fears the coming of the djinn."
+        },
+        {
+          "id": "march/march-5",
+          "place": "Written dunes",
+          "label": "Written dunes",
+          "locator": "Chapter 3 · Tarelle",
+          "refs": [1],
+          "note": "Tarelle spots writing on the slopes. Mahood will not tell the prince what it says."
+        }
+      ],
+      "stops": ["Abandoned tents", "Rear guard", "Recovered loads", "Night march", "Written dunes"],
+      "refs": [1]
+    },
+    {
+      "name": "The door in the dune",
+      "time": "Chapter 3 · the djinn",
+      "tint": "#a13526",
+      "major": true,
+      "note": "The storm encloses a struggle that Jalan himself may have translated into an image. The door vanishes as soon as he locks it.",
+      "visits": [
+        {
+          "id": "djinn/djinn-1",
+          "place": "Jahmeen’s eyes",
+          "label": "Jahmeen’s eyes",
+          "locator": "Chapter 3 · speaking to the rider",
+          "refs": [1],
+          "note": "Jal sees fire in Jahmeen’s eyes before the attack interrupts the journey."
+        },
+        {
+          "id": "djinn/djinn-2",
+          "place": "Sandstorm",
+          "label": "Sandstorm",
+          "locator": "Chapter 3 · back from Hel",
+          "refs": [1],
+          "note": "In the storm glowing grains outline the invisible djinn. Jalan senses it between him and his body."
+        },
+        {
+          "id": "djinn/djinn-3",
+          "place": "Trapdoor",
+          "label": "Trapdoor",
+          "locator": "Chapter 3 · slipping",
+          "refs": [1],
+          "note": "He sees a trapdoor emerge as the sand falls away. He clings to the djinn rather than fall alone."
+        },
+        {
+          "id": "djinn/djinn-4",
+          "place": "The lock",
+          "label": "The lock",
+          "locator": "Chapter 3 · key. Key · note 6",
+          "refs": [1, 4],
+          "note": "He locks the trapdoor with Loki’s key. The door disappears and he is left with the key in the sand."
+        },
+        {
+          "id": "djinn/djinn-5",
+          "place": "Exposed dune",
+          "label": "Exposed dune",
+          "locator": "Chapter 3 · half an hour",
+          "refs": [1],
+          "note": "Outriders find him crouched under a blanket."
+        },
+        {
+          "id": "djinn/djinn-6",
+          "place": "Reunion",
+          "label": "Reunion",
+          "locator": "Chapter 3 · a tale for Malik",
+          "refs": [1],
+          "note": "As the outriders bring Jal back to the train, he claims to have drawn the djinn away on purpose."
+        }
+      ],
+      "stops": ["Jahmeen’s eyes", "Sandstorm", "Trapdoor", "The lock", "Exposed dune", "Reunion"],
+      "refs": [1, 4]
+    },
+    {
+      "name": "Jalan slips away",
+      "time": "Chapter 4 · Hamada",
+      "tint": "#b5772c",
+      "major": true,
+      "note": "The earlier bearing has become an arrival. Jal leaves the sheik’s party and makes for the Mathema in search of Qalasadi.",
+      "visits": [
+        {
+          "id": "hamada/hamada-1",
+          "place": "City crowd",
+          "label": "City crowd",
+          "locator": "Chapter 4 · slipping off the camel",
+          "refs": [1],
+          "note": "With the crowd’s attention on Malik, Jal dismounts and weaves away unnoticed."
+        },
+        {
+          "id": "hamada/hamada-2",
+          "place": "Lake",
+          "label": "Lake",
+          "locator": "Chapter 4 · a sudden dip",
+          "refs": [1],
+          "note": "The drop reveals the water. The palace remains on the opposite shore."
+        },
+        {
+          "id": "hamada/hamada-3",
+          "place": "Amphitheatre",
+          "label": "Amphitheatre",
+          "locator": "Chapter 4 · Roman pillars",
+          "refs": [1],
+          "note": "He skirts the lake past the old steps and pillars."
+        },
+        {
+          "id": "hamada/hamada-4",
+          "place": "Mathema",
+          "label": "Mathema",
+          "locator": "Chapter 4 · the students",
+          "refs": [1],
+          "note": "A student rises to meet him. The puzzle door he remembers is gone."
+        },
+        {
+          "id": "hamada/hamada-5",
+          "place": "Spiral stair",
+          "label": "Spiral stair",
+          "locator": "Chapter 4 · equations",
+          "refs": [1],
+          "note": "The stair winds up inside the tower’s outside wall."
+        },
+        {
+          "id": "hamada/hamada-6",
+          "place": "Yusuf",
+          "label": "Yusuf",
+          "locator": "Chapter 4 · halfway to Omega",
+          "refs": [1],
+          "note": "He stops for breath about halfway up and hears his name. Yusuf stands behind him."
+        }
+      ],
+      "stops": ["City crowd", "Lake", "Amphitheatre", "Mathema", "Spiral stair", "Yusuf"],
+      "refs": [1]
     }
   ],
-  "limits": "The Ace excerpt, prologue and chapter 1. The intended stops stay outside the route. Malik relays Tahnoon’s advice. Early dusk neither confirms a crossing nor tells us how long they rode."
+  "limits": "Prologue and chapters 1–4. Malik relays Tahnoon’s advice. Early dusk cannot confirm the crossing. Hamada remains a stated destination in chapter 1. In chapter 4 the prince enters the city."
 }

@@ -2,8 +2,116 @@
   "title": "King of Thorns",
   "sources": [
     "https://penguinrandomhousehighereducation.com/book/?isbn=9781101581261",
-    "https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/"
+    "https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/",
+    "https://www.penguinrandomhouse.com/series/ANV/the-broken-empire/"
   ],
   "limits": "Prologue, journal and chapter 1, with spoilers from Lawrence’s recap in Emperor of Thorns. The recital of a burial plan stops before the burial. Katherine’s fate remains open.",
-  "routes": []
+  "routes": [
+    {
+      "name": "A possible match with Arrow",
+      "time": "King · entry for 3 October and the later siege",
+      "note": "Katherine speculates about a marriage. The diary, the fate of the princes and a palace built for her offer different kinds of evidence.",
+      "visits": [
+        {
+          "id": "match/sareth",
+          "place": "Sareth",
+          "label": "One sister already married",
+          "locator": "King · Fountain Room",
+          "refs": [0],
+          "note": "Katherine considers her sister’s marriage to a cold older man and mentions the pregnancy. The passage leaves the child unnamed."
+        },
+        {
+          "id": "match/olidan",
+          "place": "Olidan",
+          "label": "Whose plan?",
+          "locator": "King · the visitors",
+          "refs": [0],
+          "note": "Katherine wonders whether Olidan is really behind the match she suspects Sareth has in mind. Neither tells her so here."
+        },
+        {
+          "id": "match/katherine",
+          "place": "Katherine",
+          "label": "A suspicion in writing",
+          "locator": "King · journal, closing paragraphs",
+          "refs": [0],
+          "note": "The writer can name the party coming to call. Her judgement about what the visit means is much less settled."
+        },
+        {
+          "id": "match/egan",
+          "place": "Egan",
+          "label": "A brother in attendance",
+          "locator": "King · the retinue",
+          "refs": [0],
+          "note": "Egan arrives in the account as the brother accompanying the Prince of Arrow. His presence supplies a family connection to the visitor."
+        },
+        {
+          "id": "match/orrin",
+          "place": "Orrin",
+          "label": "A palace for Katherine",
+          "locator": "Emperor · chapter 2, memory of Arrow",
+          "refs": [1],
+          "note": "Jorg remembers the white stone of Orrin’s gift and the crowds of servants. A building raised for her cannot settle Katherine’s fate after the siege."
+        },
+        {
+          "id": "match/jorg",
+          "place": "Jorg Ancrath",
+          "label": "The victor moves in",
+          "locator": "Emperor · recap 7 and Arrow’s surviving lords",
+          "refs": [1],
+          "note": "After the death of the princes, Jorg spends several weeks at the palace. He rides out to fight in Normardy rather than stay."
+        }
+      ],
+      "stops": ["Sareth", "Olidan", "Katherine", "Egan", "Orrin", "Jorg Ancrath"],
+      "refs": [0, 1]
+    },
+    {
+      "name": "Holding the uncle’s throne",
+      "time": "King · wedding day through the aftermath",
+      "note": "The crown taken in the Highlands is tested by the six nations of Arrow on the day of a marriage.",
+      "visits": [
+        {
+          "id": "renar/count",
+          "place": "Count Renar",
+          "label": "An earlier transfer",
+          "locator": "King 1 · four years in Renar",
+          "refs": [0, 2],
+          "note": "Jorg measures his rule from the seizure of the Haunt. He is about eighteen by the siege, roughly four years on."
+        },
+        {
+          "id": "renar/orrin",
+          "place": "Orrin",
+          "label": "Fire in the valleys",
+          "locator": "King 1 · the watch. Emperor · recap 7",
+          "refs": [0, 1],
+          "note": "The army in the passes represents the challenge to Jorg’s possession of Renar. Orrin has brought six nations under his rule."
+        },
+        {
+          "id": "renar/egan",
+          "place": "Egan",
+          "label": "The other prince",
+          "locator": "Emperor · recap 7",
+          "refs": [1],
+          "note": "The recap gives an outcome for both brothers. Their deaths leave the conquests of Arrow exposed. It does not award all six nations to Jorg."
+        },
+        {
+          "id": "renar/jorg",
+          "place": "Jorg Ancrath",
+          "label": "Still king",
+          "locator": "Emperor · recap 7–9",
+          "refs": [1],
+          "note": "Jorg retains his uncle’s throne but has to send men to recover his badly wounded chancellor from the mountainside."
+        },
+        {
+          "id": "renar/miana",
+          "place": "Miana",
+          "label": "The wedding stands",
+          "locator": "Emperor · recap 8",
+          "refs": [1],
+          "note": "The retrospective account fixes the closing position at one day into Miana’s marriage. This is the marriage the novels confirm."
+        }
+      ],
+      "stops": ["Count Renar", "Orrin", "Egan", "Jorg Ancrath", "Miana"],
+      "refs": [0, 2, 1]
+    }
+  ]
 }

@@ -1,7 +1,12 @@
 {
   "title": "Prince of Thorns",
-  "sources": ["https://litres.com/book/mark-lawrence/prince-of-thorns-42423722/read/"],
-  "limits": "Chapters 1–5 and Lawrence’s recap in Emperor of Thorns. Jorg tells us who recognized Gomst. No one takes a poll of the brothers.",
+  "sources": [
+    "https://litres.com/book/mark-lawrence/prince-of-thorns-42423722/read/",
+    "https://www.marklawrence.buzz/2024/08/prince-of-thorns-becomes-teenager-today.html",
+    "https://litres.com/book/mark-lawrence/road-brothers-39806897/read/",
+    "https://litres.com/book/mark-lawrence/the-complete-broken-empire-trilogy-prince-of-thorns-king-of-39794705/read/"
+  ],
+  "limits": "Opening chapters, A Rescue and Lawrence’s recap in Emperor of Thorns. Jorg tells us who recognized Gomst. No one takes a poll of the brothers.",
   "routes": [
     {
       "name": "Jorg on Gerrod",
@@ -14,9 +19,9 @@
           "id": "road/church",
           "place": "Mabberton",
           "label": "Smoke behind them",
-          "locator": "Chapters 1–2 · church and inn",
-          "refs": [0],
-          "note": "The argument begins over payment. Then Gemt worries that the smoke from the burning inn will betray the brothers. Jorg expects it to discourage pursuit."
+          "locator": "Chapters 1–2 · church and inn. Lawrence · anniversary opening",
+          "refs": [0, 1],
+          "note": "At thirteen Jorg has given himself until fifteen to be king. The argument begins over payment. Then Gemt worries that the smoke from the burning inn will betray the brothers. Jorg expects it to discourage pursuit."
         },
         {
           "id": "road/road",
@@ -39,7 +44,208 @@
         }
       ],
       "stops": ["Mabberton", "Lich Road", "The gibbet"],
-      "refs": [0]
+      "refs": [0, 1]
+    },
+    {
+      "name": "Makin in the Healing Hall",
+      "time": "A Rescue · after the ambush",
+      "tint": "#a13526",
+      "major": true,
+      "note": "A week after the attack on the carriage Makin learns the prince is still in the burning hall. The building was once a family church.",
+      "visits": [
+        {
+          "id": "fire/fire-1",
+          "place": "Barracks",
+          "label": "Barracks",
+          "locator": "A Rescue · Aubrek",
+          "refs": [2],
+          "note": "A new recruit wakes Makin with the news of a fire."
+        },
+        {
+          "id": "fire/fire-2",
+          "place": "Castle yard",
+          "label": "Castle yard",
+          "locator": "A Rescue · the glow",
+          "refs": [2],
+          "note": "The siege bell has stayed silent. Makin orders buckets from the East Well but runs to the hall himself."
+        },
+        {
+          "id": "fire/fire-3",
+          "place": "Hall wall",
+          "label": "Hall wall",
+          "locator": "A Rescue · Friar Glenn",
+          "refs": [2],
+          "note": "The heat stops him just short of the wall. He asks the friar whether Jorg is inside."
+        },
+        {
+          "id": "fire/fire-4",
+          "place": "Rear door",
+          "label": "Rear door",
+          "locator": "A Rescue · choir loft",
+          "refs": [2],
+          "note": "He runs around the building to the door once used to reach the loft. Smoke nearly drives him back."
+        },
+        {
+          "id": "fire/fire-5",
+          "place": "Short corridor",
+          "label": "Short corridor",
+          "locator": "A Rescue · the smoke",
+          "refs": [2],
+          "note": "Inside, Makin follows a short passage to the great hall. He can breathe only near the floor."
+        },
+        {
+          "id": "fire/fire-6",
+          "place": "Pallets",
+          "label": "Pallets",
+          "locator": "A Rescue · the search",
+          "refs": [2],
+          "note": "Bedding lies overturned among the pallets. A bundle in the smoke proves to be an orderly."
+        },
+        {
+          "id": "fire/fire-7",
+          "place": "Great hearth",
+          "label": "Great hearth",
+          "locator": "A Rescue · Cerys",
+          "refs": [2],
+          "note": "Makin sees the boy from floor level and drags him towards safety. His next clear memory is back at the barracks."
+        }
+      ],
+      "stops": ["Barracks", "Castle yard", "Hall wall", "Rear door", "Short corridor", "Pallets", "Great hearth"],
+      "refs": [2]
+    },
+    {
+      "name": "The Nuban takes the keys",
+      "time": "Prince · chapters 12–13",
+      "tint": "#176458",
+      "major": true,
+      "note": "From a visit to the condemned to an escape with them. Jorg and Lundist hear the screams before seeing the prisoner.",
+      "visits": [
+        {
+          "id": "cells/cells-1",
+          "place": "Iron door",
+          "label": "Iron door",
+          "locator": "Prince 12 · the tutor’s doubt",
+          "refs": [3],
+          "note": "Lundist hesitates. Jorg brushes past him to demand entry to the dungeons."
+        },
+        {
+          "id": "cells/cells-2",
+          "place": "Warder",
+          "label": "Warder",
+          "locator": "Prince 12 · the keys",
+          "refs": [3],
+          "note": "The door swings inward. Jorg draws his dagger and gets past the man who answered."
+        },
+        {
+          "id": "cells/cells-3",
+          "place": "Dungeon passage",
+          "label": "Dungeon passage",
+          "locator": "Prince 12 · the scream",
+          "refs": [3],
+          "note": "The noise recalls his mother’s suffering. Jorg shakes free from Lundist and runs towards it."
+        },
+        {
+          "id": "cells/cells-4",
+          "place": "Torchlit room",
+          "label": "Torchlit room",
+          "locator": "Prince 12 · the entrance",
+          "refs": [3],
+          "note": "He sees cell doors on three sides of a wide chamber."
+        },
+        {
+          "id": "cells/cells-5",
+          "place": "The Nuban",
+          "label": "The Nuban",
+          "locator": "Prince 12 · the centre",
+          "refs": [3],
+          "note": "Two men are torturing the prisoner. Jorg asks why and studies the marks on his skin."
+        },
+        {
+          "id": "cells/cells-6",
+          "place": "Left cell",
+          "label": "Left cell",
+          "locator": "Prince 13 · Berrec’s keys",
+          "refs": [3],
+          "note": "The Nuban takes the keys and moves towards the cell on Jorg’s left. The boy moves with him."
+        },
+        {
+          "id": "cells/cells-7",
+          "place": "Exit corridor",
+          "label": "Exit corridor",
+          "locator": "Prince 13 · Price goes first",
+          "refs": [3],
+          "note": "The Nuban suggests he stay. Jorg steps over Lundist and follows the freed men."
+        }
+      ],
+      "stops": ["Iron door", "Warder", "Dungeon passage", "Torchlit room", "The Nuban", "Left cell", "Exit corridor"],
+      "refs": [3]
+    },
+    {
+      "name": "The prince comes home",
+      "time": "Prince · chapter 14",
+      "tint": "#a13526",
+      "major": true,
+      "note": "The royal identification at the gibbet now has practical force. Gomst names the prince to Coddin and the party gains an escort.",
+      "visits": [
+        {
+          "id": "return/return-1",
+          "place": "Norwood",
+          "label": "Norwood",
+          "locator": "Prince 14 · departure",
+          "refs": [3],
+          "note": "The brothers ride out past the silent villagers. Makin is glad to be back on familiar ground."
+        },
+        {
+          "id": "return/return-2",
+          "place": "Crossroads",
+          "label": "Crossroads",
+          "locator": "Prince 14 · Gerrod",
+          "refs": [3],
+          "note": "Jorg and Makin overtake Rike and Burlow at the crossing as the column closes up."
+        },
+        {
+          "id": "return/return-3",
+          "place": "Coddin’s post",
+          "label": "Coddin’s post",
+          "locator": "Prince 14 · pikemen",
+          "refs": [3],
+          "note": "Gomst identifies Jorg to Coddin. The captain leaves the garrison to his second and brings two dozen riders."
+        },
+        {
+          "id": "return/return-4",
+          "place": "Bains Town",
+          "label": "Bains Town",
+          "locator": "Prince 14 · Main Street",
+          "refs": [3],
+          "note": "Minstrels greet the prince and Nossar invites him to stay. Jorg wants to sleep in the castle."
+        },
+        {
+          "id": "return/return-5",
+          "place": "River trail",
+          "label": "River trail",
+          "locator": "Prince 14 · turning Gerrod",
+          "refs": [3],
+          "note": "Jorg turns the horse away from Nossar and leads the riders round by the river."
+        },
+        {
+          "id": "return/return-6",
+          "place": "Cliff path",
+          "label": "Cliff path",
+          "locator": "Prince 14 · Crath City",
+          "refs": [3],
+          "note": "They avoid the sprawl of the city. Jorg can see the lights below."
+        },
+        {
+          "id": "return/return-7",
+          "place": "Tall Castle",
+          "label": "Tall Castle",
+          "locator": "Prince 14 · last portcullis",
+          "refs": [3],
+          "note": "The gate captain asks for Jorg, Gomst and Bortha. He offers quarters in the Low City for the men."
+        }
+      ],
+      "stops": ["Norwood", "Crossroads", "Coddin’s post", "Bains Town", "River trail", "Cliff path", "Tall Castle"],
+      "refs": [3]
     }
   ]
 }
