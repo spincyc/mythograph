@@ -1,0 +1,103 @@
+{
+  "title": "The Strength of the Few",
+  "sources": [
+    "https://jamesislington.com/hierarchy_world.html",
+    "https://jamesislington.com/hierarchy_map_labelled.png",
+    "https://jamesislington.com/solivagus_map_labelled.png",
+    "https://www.everand.com/book/933681800/The-Strength-of-the-Few",
+    "https://miscellanyoffiction.com/summaries/the-strength-of-the-few/",
+    "https://chapter-summaries.com/books/the-strength-of-the-few/chapters/",
+    "https://www.supersummary.com/the-strength-of-the-few/summary/"
+  ],
+  "limits": "The journeys follow Vis in Res. The island and capital share the Sea of Quus. The order of scenes fixes neither a distance nor a street plan. The chapter III preview places the body in the crypt. Guides supply Emissa’s visit and the Cascade. The greeting itself gives no name.",
+  "routes": [
+    {
+      "name": "Vis in Res",
+      "note": "Return to the Necropolis three times. Eidhin attends the first and last scenes. Emissa leads Vis into Military’s facility between them.",
+      "major": true,
+      "visits": [
+        {
+          "id": "res/pyre",
+          "place": "Necropolis",
+          "label": "The funeral",
+          "locator": "III · Ericius’s eulogy",
+          "note": "The flames stand for Callidus. His body already lies in the family crypt when Vis and Eidhin hear Ericius speak.",
+          "refs": [0, 1, 3],
+          "links": [
+            { "label": "Where the body lies", "hash": "#hierarchy-witnesses?item=crypt" }
+          ]
+        },
+        {
+          "id": "res/prison",
+          "place": "East Caten Prison",
+          "label": "Lanistia’s report",
+          "locator": "XIV–XV · the first prison visit",
+          "note": "Lanistia says someone else controlled her. Later Vis will see Military extracting testimony from a dead man.",
+          "refs": [5]
+        },
+        {
+          "id": "res/emissa",
+          "place": "Necropolis",
+          "label": "The hidden work",
+          "locator": "XXXIII · with Emissa",
+          "note": "From Belli’s grave Emissa leads Vis to a prisoner sustained after death. He says Callidus gave his life for Vis. In XXXIV Vis boards the Transvect for Solivagus.",
+          "refs": [4, 5]
+        },
+        {
+          "id": "res/papers",
+          "place": "Academy",
+          "label": "Papers left behind",
+          "locator": "XXXVI–XXXVII, XXXIX, XLII–XLIII · Solivagus",
+          "note": "Back at school Vis and Aequa follow Diago to a ruin. After waking in the infirmary Vis learns more from Veridius. The guide mentions Callidus’s papers again without establishing that these are the very pages Belli returned.",
+          "refs": [2, 4, 5]
+        },
+        {
+          "id": "res/caten",
+          "place": "Caten",
+          "label": "A return with Diago",
+          "locator": "XLIII, LI–LII, LVII · Transvect and Forum",
+          "note": "Diago boards the Transvect for Caten. After Ostius takes Vis through Luceum, this same Vis is back in the capital as violence erupts.",
+          "refs": [0, 1, 4],
+          "links": [
+            { "label": "Through Luceum", "hash": "#hierarchy-timeline?event=ostius" }
+          ]
+        },
+        {
+          "id": "res/rescue",
+          "place": "South Caten Prison",
+          "label": "Another prison",
+          "locator": "LXVIII, LXXI–LXXII · rooftop and cells",
+          "note": "After Aequa’s death Vis enters South Caten Prison and frees Lanistia and Ulciscor. He first heard Lanistia’s story in East Caten Prison.",
+          "refs": [4, 5],
+          "links": [
+            { "label": "Two prisons", "hash": "#hierarchy-timeline?event=rescue" }
+          ]
+        },
+        {
+          "id": "res/fire",
+          "place": "Caten",
+          "label": "A signal",
+          "locator": "LXXX · the burning streets",
+          "note": "Vis draws Ka’s attention as he and Eidhin move through the burning capital. A man under Ka’s control answers.",
+          "refs": [5]
+        },
+        {
+          "id": "res/cascade",
+          "place": "Necropolis",
+          "label": "The last voice",
+          "locator": "LXXX · the greeting",
+          "note": "Ka’s messenger leads Vis and Eidhin from burning Caten to the Necropolis. Eidhin objects to the Cascade. When the dead begin to wake, a familiar voice addresses Vis. SuperSummary names Callidus. The words leave room for doubt.",
+          "refs": [4, 5, 6],
+          "links": [
+            { "label": "Who speaks?", "hash": "#hierarchy-witnesses?item=greeting" }
+          ]
+        }
+      ],
+      "stops": [
+        "Necropolis", "East Caten Prison", "Necropolis", "Academy", "Caten", "South Caten Prison", "Caten",
+        "Necropolis"
+      ],
+      "refs": [0, 1, 3, 5, 4, 2, 6]
+    }
+  ]
+}

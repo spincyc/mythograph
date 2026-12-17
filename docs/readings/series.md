@@ -101,7 +101,7 @@ Checks [1](../../research/verification-v6/series.md#hierarchy-1), [2 qualify · 
 
 **How can Vis keep faith with Callidus by breaking his word to Belli?**
 
-The rebuke quoted from page 509 names betrayal. The chapter guide supplies the sequence. Two Praeceptors witness the wager of a Governance pledge against Belli’s Class Three seat. Only Belli receives Vis’s offer to concede for the census papers.
+The rebuke quoted from page 509 names betrayal. The chapter guide supplies the sequence. Two Praeceptors witness the wager of a Governance pledge against Belli’s Class Three seat. Only Belli hears the offer for the census papers. [Chapter Summaries, chapter LX](https://chapter-summaries.com/books/the-will-of-the-many/chapters/) describes a draw. The [earlier review](../../research/verification-v7/worlds.md#hierarchy-2) describes a concession by Vis. The quoted rebuke leaves the exact terms open.
 
 **Records** · Link each promise to its maker, audience, condition and outcome. Track custody of the papers independently of school placement.
 

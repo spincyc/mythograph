@@ -1,0 +1,69 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const { renderThumbSVG, plateLimit } = require("../tools/build");
+const [land, time, family, board] = require("./companion")("hierarchy",
+  "hierarchy", "hierarchy-timeline", "hierarchy-kin", "hierarchy-witnesses");
+const index = rows => Object.fromEntries(rows.filter(row => row.id).map(row => [row.id, row]));
+const events = index(time.geography.events);
+const claims = index(board.geography.spec);
+const visits = index(land.books.flatMap(b => b.routes[0].visits));
+
+test("Hierarchy · each passage links to the same novel and its cited scene", () => {
+  assert.deepEqual(land.books.map(b => b.title), ["The Will of the Many", "The Strength of the Few"]);
+  for (const sheet of [land, time, family, board]) {
+    assert.ok(Buffer.byteLength(renderThumbSVG(sheet)) < plateLimit(sheet), sheet.id);
+    const g = sheet.geography;
+    for (const record of [...g.events || [], ...g.links || [], ...g.nodes || [], ...g.vignettes || [],
+      ...(g.spec || []).filter(m => m.id)]) {
+      assert.ok(record.note && record.locator && record.refs.length, record.name || record.id);
+      for (const ref of record.refs) assert.match(g.sources[ref], /^https:\/\//);
+    }
+  }
+  for (const [i, book] of land.books.entries()) {
+    const trail = book.routes[0];
+    assert.deepEqual(trail.stops, trail.visits.map(v => v.place));
+    assert.deepEqual(time.books[i].routes[0].stops, time.geography.events.filter(e => e.books.includes(book.title)).map(e => e.name));
+    for (const visit of trail.visits) {
+      assert.ok(visit.locator && visit.note && visit.refs.length);
+      for (const { hash } of visit.links) {
+        const [, target, id] = hash.match(/^#hierarchy-(timeline\?event|witnesses\?item)=([a-z-]+)$/);
+        assert.deepEqual((target.startsWith("timeline") ? events : claims)[id].books, [book.title], hash);
+      }
+    }
+  }
+});
+
+test("Hierarchy · the papers move before the seat does", () => {
+  assert.equal(visits["school/belli"].links[0].hash, "#hierarchy-witnesses?item=papers");
+  assert.equal(claims.handoff.to, "papers");
+  assert.match(claims.promise.note, /draw.*concession/);
+  assert.match(claims.papers.note, /Belli still holds her seat/);
+  assert.ok(events.terms.t < events.recess.t && events.recess.t < events.win.t);
+  assert.match(claims.broken.locator, /509/);
+  const incoming = family.geography.edges.filter(e => e.to === "vis");
+  assert.deepEqual(incoming.map(e => [e.from, e.kind]), [["ulciscor", "adoptive"], ["cristoval", "parent"]]);
+  assert.equal(family.geography.edges.find(e => e.to === "callidus" && e.from === "vis").kind, "bond");
+});
+
+test("Hierarchy · both mourners return, but the greeting gives no name", () => {
+  const calls = land.books[1].routes[0].visits.filter(v => v.place === "Necropolis");
+  assert.deepEqual(calls.map(v => v.id), ["res/pyre", "res/emissa", "res/cascade"]);
+  assert.match(claims.crypt.note, /family crypt/);
+  assert.match(claims.chamber.locator, /Belli’s grave/);
+  assert.equal(calls[2].links[0].hash, "#hierarchy-witnesses?item=greeting");
+  assert.match(claims.greeting.note, /Callidus.*Aequa.*Ulciscor.*unnamed/);
+  assert.equal(time.geography.links.find(l => l.from === "pyre" && l.to === "greeting").certainty, "inferred");
+  assert.deepEqual([visits["res/prison"].place, visits["res/rescue"].place], ["East Caten Prison", "South Caten Prison"]);
+});
+
+test("Hierarchy · Luceum is a detour for one Vis and a home for another", () => {
+  assert.equal(visits["res/caten"].links[0].hash, "#hierarchy-timeline?event=ostius");
+  assert.equal(events.ostius.track, "res");
+  assert.equal(events.oath.track, "luceum");
+  assert.equal(events.wall.track, "obiteum");
+  assert.equal(family.geography.edges.filter(e => e.kind === "world-split" && e.from === "vis").length, 3);
+  assert.match(time.geography.chronology.uncertainty, /No common clock/);
+  const legs = land.passages.filter(p => p.from === "Necropolis" && p.to === "Academy");
+  assert.match(legs.find(p => p.names.includes("Vis at school")).break, /Suus/);
+  assert.ok(legs.find(p => p.names.includes("Vis in Res")).via.length);
+});
