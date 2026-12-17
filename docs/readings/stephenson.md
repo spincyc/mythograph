@@ -250,7 +250,7 @@ Houston permits landing but heat rules out a safe departure after refuelling. At
 
 **Design** · Bring a flight line and a Brazos boat line together at Waco. Leave hollow endpoints for both Houston plans, the diverted flight and the delayed drive. Set India’s objection to exclusion beside the conflicting rainfall assessments. Step through the cockpit and river accounts with Waco fixed. Reveal identifications only when made.
 
-**Try it** · At impact the camera shows unnamed animals. Neither Houston marker ever registers arrival in these scenes.
+**Try it** · At impact the camera shows unnamed animals. Neither early Houston plan puts Saskia in the city. Follow the later trip to the hotel and compare the two aircraft.
 
 **Encounters and relationships** · After Rutledge’s July call, Rufus spots turtle shells and fish bones in photos of a sample genetically matched to Snout. Mark the wallow on a Brazos tributary and draw his inferred upstream route in dots. The match establishes one animal at one site, leaving its movements uncertain. [BingeBooks · English novel excerpt, Texas, Rutledge’s call and the Brazos search](https://bingebooks.com/book/termination-shock)
 
@@ -268,13 +268,13 @@ Checks [1 correct · partial](../../research/verification-v7/stephenson.md#bomb-
 
 **How can Bob recognize Dawn just as she tells him Dawn is dead?**
 
-The October 1933 preview places the diner in Sausalito, correcting Kirkus’s San Francisco. Bob recalls both a North Dakota newspaper story and her father’s pronunciation Avrora. A guide supplies the plan to fake her death.
+At the Sausalito diner in October 1933, Bob remembers both a North Dakota newspaper story and the way Dawn’s father pronounced Avrora. Chapter 18 returns to Fort Sickles and shows how she escaped.
 
 **Records** · Link each name to one person through a speaker, listener, scene and source. Distinguish when a name was used from when someone remembers it.
 
-**Design** · Set the diner exchange in two facing columns for Aurora and Bob. Align each reply with the claim it answers. A dotted line leads from Bob’s recollection to her father’s earlier usage in the margin. Select Aurora to highlight both pronunciations. Keep the conversation fixed while revealing the guide’s account separately.
+**Design** · Compare Aurora’s reply with Bob’s recollection in facing columns. The dotted arrow links his memory of Avrora to her father. The dashed arrow leads back from the escape in chapter 18. Select a name to read its scene.
 
-**Try it** · Hiding commentary leaves Bob’s newspaper recollection visible and creates neither a death date nor a second person.
+**Try it** · Compare what Bob learned from the newspaper with what chapter 18 reveals about Fort Sickles. How much of Dawn’s escape can he reconstruct at the diner?
 
 **Habitats and boundaries** · On Christmas Eve 1933, snow on the Magnitogorsk scaffold reminds Aurora of Montana. Draw the four kilometres of former steppe between Industrial Lake and the ore deposit with the steelworks overlaid. Keep the High Plains in a memory inset. Shared winter sensations cannot establish equivalent habitats. [HarperCollins preview on Everand · chapter 1, Magnitogorsk, Christmas Eve 1933](https://www.everand.com/book/770430236/Polostan-Volume-One-of-Bomb-Light)
 
@@ -291,7 +291,7 @@ The Part One sample supplies evidence missing from the original dossier. Owen co
 
 **Records** · Record each exchange in disclosure order with speaker, intended audience, source and locator. Attach Katya to Aurora at polo. A later review calls her Owen’s wife without dating the wedding.
 
-**Design** · Set Owen between two newspaper columns. Inward arrows carry expert explanations and Aurora’s private disclosure. Outward dotted arrows mark the proposed byline and the couple’s planned performance of falling in love. Select an arrow to expose its passage, guide or review while keeping addressees aligned.
+**Design** · Follow the arrows from the brothers and the Academician to Owen. The dotted arrows lead to the proposed byline and its imagined audience. At polo, follow Aurora’s disclosure and Owen’s answer. Each arrow opens its own evidence.
 
 **Try it** · Hiding reviews leaves the byline proposal visible and removes the spouse label. No wedding appears in 1934.
 

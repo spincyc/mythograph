@@ -257,6 +257,16 @@ The opening and the Moab investigation in *Fall* have English previews. The othe
 
 [Stephenson’s opening excerpt](https://nealstephenson.com/news/2015/04/13/seveneves-excerpt/) anchors Part One. The later journeys, the council at Cleft and the conversation aboard Ark Darwin in the epilogue were checked against an unofficial, unlinked English transcription. Its edition remains unverified. The scene locators distinguish the seven maternal lines from the proposed expedition party.
 
+### Termination Shock
+
+The opening and chapter list were checked against English previews. The later chapters through *Queen of the Netherworld* follow [Natalia Kholmogorova’s 2023 translation](https://www.litres.ru/book/nil-stivenson/sindrom-otkata-70241095/chitat-onlayn/) in an unlinked unofficial transcription. The two early Houston plans precede the stay at the hotel. The final flight from Houston uses the second aircraft. The intervening trip from the shaft to Houston is offstage. Neither the wave’s origin nor the cause of the rainfall changes is settled by the journeys.
+
+### Bomb Light
+
+The [Polostan preview](https://lapl.overdrive.com/media/10348872) reaches chapter 2. The remaining chapters through the return to play in chapter 21 were checked in an unlinked unofficial transcription of [E. Dobrokhotova-Maykova’s 2026 Russian translation](https://www.litres.ru/book/nil-stivenson/polostan-74131766/chitat-onlayn/). Chapter 17 establishes the landing at Vladivostok. The proposed Japanese call remains open.
+
+The [D: Heavy Water sample](https://fairfield.overdrive.com/media/12809313) ends at the palace excavation in Part One. The names board follows Owen’s proposal for a byline and the two accounts of polo. For the later journeys [Stephenson’s account of Allier’s March mission](https://www.corememory.com/p/the-man-who-sees-the-future-neal-stephenson-core-memory) at 19:35–20:40 distinguishes the evacuation from [the publisher’s description of occupied Norway](https://books.apple.com/us/book/d/id6757749752). The order of later travel remains provisional. A review calling Aurora Owen’s wife cannot date the marriage.
+
 ### The Broken Empire and The Red Queen’s War
 
 The [omnibus preview](https://litres.com/book/mark-lawrence/the-complete-broken-empire-trilogy-prince-of-thorns-king-of-39794705/read/) and [Emperor of Thorns opening and recap](https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/) establish two periods in Jorg’s travels. [Lawrence’s timeline](https://www.marklawrence.buzz/2013/06/the-broken-empire-time-lines.html?m=1) places him at Vyene twice. The later chapters of *Prince* and *King* supply the campaigns. In *Emperor*, the public vote in chapter 52 and the journal in chapter 54 place the end of the second visit.
@@ -345,6 +355,7 @@ The depth audit reads this table. Keep each entry until a primary reading suppor
 
 | Sheets | Primary reading still needed |
 | --- | --- |
+| `bomb-light`, `bomb-light-timeline` | D: Heavy Water, after the palace excavation in Part One, Parts Two–Seven and the epilogue, including the later journeys and the ending |
 | `low-town-locket`, `low-town-locket-kin`, `low-town-locket-timeline` | Tomorrow, the Killing, rest of Chapter 3, Chapters 4–5, 8–14, 17–22, 27–29 and 32–43, and gaps around and after Chapter 45 |
 | `low-town-tin-rooms`, `low-town-tin-kin`, `low-town-tin-timeline` | After Chapter 4, paragraph 62 of She Who Waits |
 | `low-town-return`, `low-town-return-timeline` | After Day 1, paragraph 109 of The Soft Touch |

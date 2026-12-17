@@ -1,6 +1,6 @@
 {
   "title": "D: Heavy Water",
-  "limits": "Einar opens the book. The later reunions follow Kirkus. Neither the Australian search nor the subsequent Norwegian story supplies a route across the map.",
+  "limits": "The OverDrive excerpt reaches the palace excavation. Later meetings follow Kirkus, the interviews and the Historical Novel Society. The publisher also mentions London without dating that setting. The order of the last journeys and the epilogue remain open here.",
   "routes": [
     {
       "name": "Einar, then Owen",
@@ -11,7 +11,7 @@
           "label": "Einar’s puzzle",
           "locator": "Prologue · Oslo, 5 March 1940",
           "refs": [0],
-          "note": "The prologue puts Einar in Oslo before the invasion. He cannot reconcile the weight of the water with the size of the vessels. Owen’s story opens six years earlier.",
+          "note": "The prologue puts Einar in Oslo before the invasion. His customers want cases that hold less water than he expects from its weight. The reason arrives in French, German and finally the Swede’s explanation.",
           "links": [
             { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=oslo" }
           ]
@@ -22,7 +22,7 @@
           "label": "A winter posting",
           "locator": "Part One · Hangar Number Two, Kuntsevo",
           "refs": [0],
-          "note": "Owen is posted to Moscow. The hangar where he thinks of signing himself Neutron lies in Kuntsevo, fifteen kilometres west of the city in Part One.",
+          "note": "Owen is posted to Moscow. At Kuntsevo, fifteen kilometres west in Part One, he thinks of signing himself Neutron. The balloon chase then takes him into Moscow with a map he cannot reconcile with the streets.",
           "links": [
             { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=neutron" },
             { "label": "Who knows the name?", "hash": "#bomb-light-names?item=neutron" }
@@ -32,9 +32,9 @@
           "id": "dispatches/reunion",
           "place": "Barcelona",
           "label": "Reunion in Spain",
-          "locator": "Kirkus · the search for the earl and the Spanish Civil War",
-          "refs": [1],
-          "note": "The reviewer sends Owen to Australia in search of the earl. Barcelona is the next place Owen and Aurora meet.",
+          "locator": "People’s Olympiad · Roske’s interview note and Kirkus on the reunion",
+          "refs": [1, 4],
+          "note": "The Australian search for Suffolk intervenes. Owen comes to cover the People’s Olympiad. War breaks out on its eve. Kirkus places his reunion with Aurora here.",
           "links": [
             { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=reunion" }
           ]
@@ -43,23 +43,376 @@
           "id": "dispatches/earl",
           "place": "Paris",
           "label": "The earl again",
-          "locator": "Kirkus · after Spain",
+          "locator": "After Spain · Kirkus on the Paris meeting",
           "refs": [1],
-          "note": "Owen and Aurora meet the Earl of Suffolk again in Paris as interest grows in heavy water. The account leaves the journey from Spain open.",
+          "note": "The earl Owen went looking for in Australia is now a contact for both of them. In Paris the search shifts from one man to a supply the French and British want to secure.",
           "links": [
             { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=paris" }
           ]
+        },
+        {
+          "id": "dispatches/water",
+          "place": "Oslo",
+          "label": "A company’s entire stock",
+          "locator": "March 1940 · Core Memory 94, 19:35–20:40, and Douglas Kemp on Allier",
+          "refs": [2, 5],
+          "note": "Stephenson places Jacques Allier in Oslo in March. The stock leaves before the invasion. Kemp connects Owen and Aurora with the mission. Neither account identifies the people at Einar’s door.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=allier" },
+            { "label": "Who knows the name?", "hash": "#bomb-light-names?item=marriage" }
+          ]
+        },
+        {
+          "id": "dispatches/occupied",
+          "place": "Norway",
+          "label": "After the invasion",
+          "locator": "Publisher’s description · occupied Norway",
+          "refs": [3],
+          "note": "The later setting in Norway belongs to the occupation. Its precise location and the intervening travel remain open. The area marker stands for the country as a whole.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=occupation" }
+          ]
         }
       ],
-      "stops": ["Oslo", "Moscow", "Barcelona", "Paris"],
+      "stops": ["Oslo", "Moscow", "Barcelona", "Paris", "Oslo", "Norway"],
       "major": true,
       "tint": "#155e63",
-      "note": "Einar opens the book in Oslo. Owen takes over in Moscow. The later stops follow Kirkus.",
-      "refs": [0, 1]
+      "note": "Start at the shipyard and return to 1934. The reports of the later meetings provide no direct Australian or European itinerary.",
+      "refs": [0, 1, 4, 2, 5, 3]
+    },
+    {
+      "name": "Einar’s working day",
+      "visits": [
+        {
+          "id": "einar/home",
+          "place": "Island",
+          "label": "Coffee before rowing",
+          "locator": "Prologue · Oslo, 5 March 1940 · morning routine",
+          "refs": [0],
+          "note": "The widower’s children would support him if he retired. He still sets out across the water to the job around which he has organized his life.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=island" }
+          ]
+        },
+        {
+          "id": "einar/quay",
+          "place": "Waterfront",
+          "label": "A changing shore",
+          "locator": "Prologue · Oslo, 5 March 1940 · the crossing from home",
+          "refs": [0],
+          "note": "Expansion of Akers Mekaniske Verksted has forced Einar to move his own shed repeatedly. The shoreline where he lands now carries railway tracks.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=island" }
+          ]
+        },
+        {
+          "id": "einar/tracks",
+          "place": "Railway",
+          "label": "Over the rails",
+          "locator": "Prologue · Oslo, 5 March 1940 · last climb from the water",
+          "refs": [0],
+          "note": "He crosses the railway on foot. The spur that reaches the property makes jobs possible on parts too heavy to handle in an ordinary workshop.",
+          "links": []
+        },
+        {
+          "id": "einar/shop",
+          "place": "Shed",
+          "label": "A telephone call",
+          "locator": "Prologue · Oslo, 5 March 1940 · the Swede’s inquiry",
+          "refs": [0],
+          "note": "The caller asks if anyone is there with Einar. His visitors want both privacy and an older craftsman who understands how his materials were made.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=call" }
+          ]
+        },
+        {
+          "id": "einar/office",
+          "place": "Office",
+          "label": "Two attitudes to dust",
+          "locator": "Prologue · Oslo, 5 March 1940 · picking a way through the stacks",
+          "refs": [0],
+          "note": "The Swede is fascinated by the collection of tools. The Frenchman is too conscious of abrasive dust on every surface even to take a seat.",
+          "links": []
+        },
+        {
+          "id": "einar/table",
+          "place": "Table",
+          "label": "An error in volume",
+          "locator": "Prologue · Oslo, 5 March 1940 · the calculation on the welding table",
+          "refs": [0],
+          "note": "Back at the entrance the Swede opens the luggage. Einar works out his estimate on the steel table. A correction from his customer forces him to ask what sort of water the cases must hold.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=oslo" }
+          ]
+        }
+      ],
+      "stops": ["Island", "Waterfront", "Railway", "Shed", "Office", "Table"],
+      "major": true,
+      "tint": "#674494",
+      "note": "The journey to work is a daily habit. The commission that comes to his shed today depends on the skill he learned when welding was new.",
+      "refs": [0]
+    },
+    {
+      "name": "The unnamed visitors",
+      "visits": [
+        {
+          "id": "watch/road",
+          "place": "Blind street",
+          "label": "One way in",
+          "locator": "Prologue · Oslo, 5 March 1940 · the Peugeot arrives",
+          "refs": [0],
+          "note": "A street ending at the property brings the party into view. The driver has three pieces of luggage to unload. One seems much harder to handle than the others.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=peugeot" }
+          ]
+        },
+        {
+          "id": "watch/yard",
+          "place": "Gravel",
+          "label": "Five people",
+          "locator": "Prologue · Oslo, 5 March 1940 · the boots and the luggage",
+          "refs": [0],
+          "note": "The woman steps out unaided on the wet ground. Einar takes her for a local until he hears how little of the language she knows.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=peugeot" }
+          ]
+        },
+        {
+          "id": "watch/alley",
+          "place": "Side alley",
+          "label": "A second street",
+          "locator": "Prologue · Oslo, 5 March 1940 · turning the car toward the back",
+          "refs": [0],
+          "note": "The younger pair find the narrow access beside the shed and have the driver move the car into it. The engine stays on.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=guard" }
+          ]
+        },
+        {
+          "id": "watch/gate",
+          "place": "Front gate",
+          "label": "A hand in a pocket",
+          "locator": "Prologue · Oslo, 5 March 1940 · the man watching the street",
+          "refs": [0],
+          "note": "The man takes up a position at the entrance. Einar can watch him from the table because the big door is up.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=guard" }
+          ]
+        },
+        {
+          "id": "watch/inlet",
+          "place": "Inlet",
+          "label": "The passing launch",
+          "locator": "Prologue · Oslo, 5 March 1940 · the woman and her bag",
+          "refs": [0],
+          "note": "As a small boat crosses the mouth of the inlet, the woman’s hand moves to the opening of her bag. Both watchers relax when it goes by. Einar gives neither of them a name.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=guard" }
+          ]
+        }
+      ],
+      "stops": ["Blind street", "Gravel", "Side alley", "Front gate", "Inlet"],
+      "major": true,
+      "tint": "#936332",
+      "note": "While two men discuss the order inside, the younger passengers study the perimeter. Their separate stations appear here as successive observations by Einar.",
+      "refs": [0]
+    },
+    {
+      "name": "Owen escapes his escort",
+      "visits": [
+        {
+          "id": "hangar/door",
+          "place": "Door on bricks",
+          "label": "A borrowed bench",
+          "locator": "Part One · Hangar Number Two, Kuntsevo · between compressor and Red Corner",
+          "refs": [0],
+          "note": "Proton and Elektron have made a table of a door. Asking about their names leads Owen to wonder what he could do with the name of another particle.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=lessons" },
+            { "label": "Who knows the name?", "hash": "#bomb-light-names?item=brothers" }
+          ]
+        },
+        {
+          "id": "hangar/glass",
+          "place": "Glass pane",
+          "label": "A diamond at work",
+          "locator": "Part One · Hangar Number Two, Kuntsevo · the Academician’s ring",
+          "refs": [0],
+          "note": "The Academician scores a salvaged sheet of glass. The work will make sense to Owen only when he sees the improvised chamber.",
+          "links": []
+        },
+        {
+          "id": "hangar/traffic",
+          "place": "Welder",
+          "label": "Out of formation",
+          "locator": "Part One · Hangar Number Two, Kuntsevo · the moving welding machine",
+          "refs": [0],
+          "note": "Owen cuts ahead of a piece of heavy equipment which comes between him and the officials. An unguarded path to the gondola opens.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=neutron" },
+            { "label": "Who knows the name?", "hash": "#bomb-light-names?item=owen" }
+          ]
+        },
+        {
+          "id": "hangar/sphere",
+          "place": "Gondola",
+          "label": "Three particles",
+          "locator": "Part One · Hangar Number Two, Kuntsevo · down the ladder to Proton",
+          "refs": [0],
+          "note": "He and Proton are inside the sphere. Elektron is moving past the window. By pointing to all three Owen gives his proposed byline a use in conversation.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=atom" },
+            { "label": "Who knows the name?", "hash": "#bomb-light-names?item=atom" }
+          ]
+        },
+        {
+          "id": "hangar/return",
+          "place": "Red Corner",
+          "label": "Back with the press",
+          "locator": "Part One · Hangar Number Two, Kuntsevo · arrival of the journalists",
+          "refs": [0],
+          "note": "The press mob interrupts the brief encounter. Back at the Red Corner Owen has to compete with another journalist for a view of the experiment.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=chamber" }
+          ]
+        },
+        {
+          "id": "hangar/vapor",
+          "place": "Cloud chamber",
+          "label": "A line in vapour",
+          "locator": "Part One · Hangar Number Two, Kuntsevo · the invitation to step forward",
+          "refs": [0],
+          "note": "There is little to see until the Academician brings out a sample. Elektron helps Owen understand why a visible track can outlast what made it.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=chamber" }
+          ]
+        },
+        {
+          "id": "hangar/airfield",
+          "place": "Grandstand",
+          "label": "A seat in the cold",
+          "locator": "Part One · Hangar Number Two, Kuntsevo · the launch on the snow",
+          "refs": [0],
+          "note": "The escort moves outside and the press can watch the inflation. Owen manages an excursion to the car for felt boots. The launch comes with remarkably little ceremony.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=ascent" }
+          ]
+        },
+        {
+          "id": "hangar/lift",
+          "place": "Cavalry car",
+          "label": "The offer reversed",
+          "locator": "Part One · Hangar Number Two, Kuntsevo · looking for Elektron after the launch",
+          "refs": [0],
+          "note": "Owen means to offer Elektron a lift but discovers that the cavalry has already taken him in. It is Owen who gets the extra seat beside the physicist and Captain Zhukov.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=convoy" },
+            { "label": "Who knows the name?", "hash": "#bomb-light-names?item=lek" }
+          ]
+        }
+      ],
+      "stops": [
+        "Door on bricks", "Glass pane", "Welder", "Gondola", "Red Corner", "Cloud chamber", "Grandstand",
+        "Cavalry car"
+      ],
+      "major": true,
+      "tint": "#155e63",
+      "note": "A particle joke becomes a practical experiment. For a few moments the correspondent really does slip through his entourage.",
+      "refs": [0]
+    },
+    {
+      "name": "The missing palace",
+      "visits": [
+        {
+          "id": "detour/road",
+          "place": "Cavalry car",
+          "label": "A different company",
+          "locator": "Part One · the Moscow diversion · on the eastward drive",
+          "refs": [0],
+          "note": "The journalist now has two new travelling companions. Elektron offers his short name, Lek. Zhukov, a cavalry officer, is studying the ground outside.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=convoy" },
+            { "label": "Who knows the name?", "hash": "#bomb-light-names?item=lek" }
+          ]
+        },
+        {
+          "id": "detour/map",
+          "place": "Outskirts",
+          "label": "A dangerous gift",
+          "locator": "Part One · the Moscow diversion · the Intourist map",
+          "refs": [0],
+          "note": "The government has supplied the map but Zhukov’s reaction makes Owen wonder whether he should have unfolded it. He moves it onto Lek’s lap so that all three can follow it.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=map" }
+          ]
+        },
+        {
+          "id": "detour/corner",
+          "place": "Side street",
+          "label": "The followers catch up",
+          "locator": "Part One · the Moscow diversion · the colonel and Zhukov",
+          "refs": [0],
+          "note": "A question about a missing building has prompted Zhukov to leave the convoy. The car carrying Owen’s handlers catches up. The colonel takes charge of the impromptu tour.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=map" }
+          ]
+        },
+        {
+          "id": "detour/entry",
+          "place": "Barrier",
+          "label": "The road opens",
+          "locator": "Part One · the Moscow diversion · the raised turnpike",
+          "refs": [0],
+          "note": "Armed men challenge the party before a woman lifts the barrier. The wait for permission to get out of the cars is so long that Lek falls asleep.",
+          "links": []
+        },
+        {
+          "id": "detour/model",
+          "place": "Model hut",
+          "label": "A very high ceiling",
+          "locator": "Part One · the Moscow diversion · Svetlana translates the dimensions",
+          "refs": [0],
+          "note": "A large model with an even taller ambition fills the hut. The interpreter explains the scale of Lenin’s finger. A piece of steel to be used for the project goes round.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=model" }
+          ]
+        },
+        {
+          "id": "detour/rubble",
+          "place": "Rubble",
+          "label": "An older building",
+          "locator": "Part One · the Moscow diversion · the track over frozen mud",
+          "refs": [0],
+          "note": "Walking ahead of their host, Owen recognizes broken architectural forms and the face of a saint. Lek confirms what used to stand here.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=pit" }
+          ]
+        },
+        {
+          "id": "detour/bank",
+          "place": "River pit",
+          "label": "Ice instead of an auditorium",
+          "locator": "Part One · the Moscow diversion · the brink of the excavation",
+          "refs": [0],
+          "note": "The enormous round hole is full of frozen water almost level with the river. The paper map and the model have both got well ahead of construction.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=pit" }
+          ]
+        }
+      ],
+      "stops": ["Cavalry car", "Outskirts", "Side street", "Barrier", "Model hut", "Rubble", "River pit"],
+      "major": true,
+      "tint": "#925128",
+      "note": "Owen’s map shows a completed building. The diversion from the pursuit column lets him test that printed promise on foot.",
+      "refs": [0]
     }
   ],
   "sources": [
     "https://fairfield.overdrive.com/media/12809313",
-    "https://www.kirkusreviews.com/book-reviews/neal-stephenson/d/"
+    "https://www.kirkusreviews.com/book-reviews/neal-stephenson/d/",
+    "https://historicalnovelsociety.org/reviews/d-heavy-water/",
+    "https://books.apple.com/us/book/d/id6757749752",
+    "https://askinggoodquestions.buzzsprout.com/2430929/episodes/19953902-if-they-don-t-somebody-else-will-neal-stephenson",
+    "https://www.corememory.com/p/the-man-who-sees-the-future-neal-stephenson-core-memory"
   ]
 }

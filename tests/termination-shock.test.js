@@ -55,3 +55,37 @@ test("Houston remains two proposals and only the boat ramp gets a measured stay"
   }
   checkRoute(loadReader(), itinerary, "#termination-shock-itinerary?item=overnight", "overnight");
 });
+
+test("The return flight starts in Houston and belongs to the replacement plane", () => {
+  const { samples, legs } = itinerary.geography.spec;
+  const at = id => samples.find(s => s.id === id);
+  assert.equal(at("reached").kind, "arrival");
+  assert.equal(at("reached").place, "Houston hotel");
+  assert.notEqual(at("landing").travelerId, at("visit-lotte").travelerId);
+  assert.equal(at("first-strip").travelerId, at("second-strip").travelerId);
+  assert.equal(at("back-from-town").kind, "departure");
+  assert.match(at("back-from-town").locator, /Queen of the Netherworld/);
+  assert.ok(legs.some(l => l.from === "shelter" && l.to === "back-from-town" && l.uncertain));
+});
+
+test("The rifle sight and ladder meet before the separate accounts at the ranch", () => {
+  const { events, links } = timeline.geography;
+  const at = id => events.find(e => e.id === id);
+  assert.equal(at("mound").t, at("halt").t);
+  assert.ok(links.some(l => l.from === "mound" && l.to === "halt"));
+  assert.ok(at("halt").t < at("kara").t && at("kara").t < at("yellow").t);
+  assert.equal(at("kara").kind, "death");
+  const last = timeline.books[0].routes.map(r => r.visits.at(-1).id);
+  assert.deepEqual(last, ["saskia/memorial", "rufus/account", "willem/stay", "schmidt/memorial", "laks/kara"]);
+  for (const route of timeline.books[0].routes) {
+    for (const visit of route.visits) {
+      assert.ok(visit.locator && visit.note && visit.refs.length, visit.id);
+      for (const ref of visit.refs) assert.ok(timeline.books[0].sources[ref], visit.id);
+    }
+  }
+  const visits = map.books[0].routes.flatMap(r => r.visits);
+  for (const [id, place] of [["gulf/hotel","Houston hotel"], ["defense/pile","Sulfur pile"],
+    ["raid/halt","Beside the shaft"], ["return/film","Terminal camp"]]) {
+    assert.equal(visits.find(v => v.id === id).place, place);
+  }
+});

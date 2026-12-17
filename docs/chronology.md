@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,623 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,718 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1534 connections, including 251 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1543 connections, including 253 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -73,7 +73,7 @@ The reader’s **Links** view lets you inspect 1534 connections, including 251 j
 | [Anathem](#anathem) | warp · narrative | 1 book | 30 | 1 |
 | [Argonautica](#argonautica) | chronicle | 1 book | 55 | 10 |
 | [The Baroque Cycle](#baroque-cycle) | warp · narrative | 3 books | 82 | 9 |
-| [Bomb Light](#bomb-light) | warp · narrative | 2 books | 19 | 5 |
+| [Bomb Light](#bomb-light) | warp · narrative | 2 books | 60 | 9 |
 | [Prince of Fools](#broken-empire-garden) | warp · narrative | 1 book | 43 | 5 |
 | [The Broken Empire](#broken-empire) | chronicle | 3 books | 80 | 6 |
 | [The Canterbury Tales](#canterbury-tales) | chronicle | 1 book | 80 | 16 |
@@ -139,7 +139,7 @@ The reader’s **Links** view lets you inspect 1534 connections, including 251 j
 | [The Stormlight Archive](#stormlight) | chronicle | 5 books | 130 | 18 |
 | [The Epic of Sundiata](#sundiata) | chronicle | 1 book | 20 | 3 |
 | [Tacitus, Annals](#tacitus) | chronicle | 1 book | 67 | 10 |
-| [Termination Shock](#termination-shock) | braid | 1 book | 16 | 1 |
+| [Termination Shock](#termination-shock) | braid | 1 book | 70 | 6 |
 | [Terra Ignota](#terra-ignota) | chronicle | 4 books | 15 | 4 |
 | [The Last Light of the Sun](#the-last-light-of-the-sun) | chronicle | 1 book | 102 | 15 |
 | [The Lions of Al-Rassan](#the-lions-of-al-rassan) | warp · narrative | 1 book | 95 | 9 |
@@ -746,13 +746,13 @@ Ranks preserve sequence within a day where the account supplies it. Shared month
 <a id="bomb-light"></a>
 ## [Bomb Light](../data/bomb-light-timeline/geography.json)
 
-Read across in book order. Read up for the order of events. After Polostan closes in 1934, the next prologue jumps to Oslo in March 1940. Part One steps back six years. Stephenson puts the end of the second book around mid-1940.
+Read right for disclosure and up for story time. Katya’s meeting and Owen’s pact happen on the same polo field in one conversation. Part One opens six years before Einar’s order. The curves show sequence, with extra height for the crowded winter of 1934.
 
-Start with Bob in the diner. Find the September escape far to the right, then follow the return to polo across the two volumes.
+Follow the American chapters down from the interviews. Then follow one Soviet balloon from the two sides of the volume break. The line returning to 1940 catches up with the problem in Einar’s shop.
 
-Heights group periods. Polo happens once. Kirkus gives the order from Australia through Paris. Paris before Oslo is an interpretation. The Historical Novel Society calls Aurora Owen’s wife without dating the wedding.
+Heights group periods. Polostan follows its translated headings. After the palace detour in D, named accounts place the later episodes. Paris before Norway is approximate. Stephenson places the ending around midyear without describing the epilogue.
 
-[Source 1](<https://www.everand.com/book/770430236/Polostan-Volume-One-of-Bomb-Light>) · [Source 2](<https://www.supersummary.com/polostan/prologue-chapter-5-summary/>) · [Source 3](<https://www.supersummary.com/polostan/chapters-6-10-summary/>) · [Source 4](<https://www.supersummary.com/polostan/chapters-16-21-summary/>) · [Source 5](<https://fairfield.overdrive.com/media/12809313>) · [Source 7](<https://www.kirkusreviews.com/book-reviews/neal-stephenson/d/>) · [Source 8](<https://historicalnovelsociety.org/reviews/d-heavy-water/>) · [Source 9](<https://nealstephenson.substack.com/p/what-ive-been-up-to>)
+[Source 1](<https://www.everand.com/book/770430236/Polostan-Volume-One-of-Bomb-Light>) · [Source 2](<https://lapl.overdrive.com/media/10348872>) · [Source 3](<Neal Stephenson, Полостан (Эксмо, 2026), trans. E. Dobrokhotova-Maykova, chapters 2–10, Petrograd through North Dakota; checked against an unofficial Russian transcription>) · [Source 4](<Neal Stephenson, Полостан (Эксмо, 2026), trans. E. Dobrokhotova-Maykova, chapters 11–21, the Ural through the polo match; checked against an unofficial Russian transcription>) · [Source 12](<https://thedilettantesdilemma.com/2026/04/12/polostan/>) · [Source 5](<https://fairfield.overdrive.com/media/12809313>) · [Source 6](<https://nealstephenson.substack.com/p/peter-fleming>) · [Source 7](<https://www.kirkusreviews.com/book-reviews/neal-stephenson/d/>) · [Source 10](<https://askinggoodquestions.buzzsprout.com/2430929/episodes/19953902-if-they-don-t-somebody-else-will-neal-stephenson>) · [Source 8](<https://historicalnovelsociety.org/reviews/d-heavy-water/>) · [Source 13](<https://www.corememory.com/p/the-man-who-sees-the-future-neal-stephenson-core-memory>) · [Source 11](<https://books.apple.com/us/book/d/id6757749752>) · [Source 9](<https://nealstephenson.substack.com/p/what-ive-been-up-to>)
 
 <a id="broken-empire-garden"></a>
 ## [Prince of Fools](../data/broken-empire-garden-timeline/geography.json)
@@ -1446,13 +1446,13 @@ Steps count passages. The breaks mark a loss after V.5 and the missing Books VII
 <a id="termination-shock"></a>
 ## [Termination Shock](../data/termination-shock-timeline/geography.json)
 
-The chapter opens in the cockpit, then goes back to Adele. Follow Rufus from the July call to the lake at midnight and the airport road at 16:06. The two accounts describe one collision on Goldmann pages 18–19 and 66.
+The cockpit opens the book. Rufus’s hunt and Deep’s childhood enter later as recollections. Positions compare stages of each story, including the explicit eight-month break. Read parallel scenes as simultaneous only where the link says so.
 
-Switch to reading order to see how the chapter delays the history of the animal Rufus recognizes.
+Reading order restores the two views of the collision and the returns to the Line and the shaft. Roman numerals distinguish repeated chapter titles in the English contents.
 
-The intervals show sequence. The time on the road belongs to Rufus’s sighting. The cockpit gives no matching minute. The local thunderstorm and the hurricane threatening Houston are separate events.
+16:06 belongs to the fence road. The cockpit gives no matching minute. The storm that cools Waco and the hurricane approaching Houston are separate. The high pass and the Dutch crisis have no common day count.
 
-[Source 1](<https://bingebooks.com/book/termination-shock>) · [Source 2](<https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-442-31681-6.pdf>)
+[Source 2](<https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-442-31681-6.pdf>) · [Source 3](<https://www.everand.com/book/540030249/Termination-Shock-A-Novel>) · [Source 6](<Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), Pentapotamia to the second The Line of Actual Control · Delhi, Punjab and the two high valleys; checked against an unofficial Russian transcription.>) · [Source 7](<Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), Nederland to Informateur · dune rescue, speech, storm and two forged videos; checked against an unofficial Russian transcription.>) · [Source 8](<Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), South Texas, first Pina2bo, The Marble Mine and Eight Months Later · recruitment and the eagle project; checked against an unofficial Russian transcription.>) · [Source 13](<Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), second Pina2bo and Combustion Chamber · separate approaches to the shaft and rescue; checked against an unofficial Russian transcription.>)
 
 <a id="terra-ignota"></a>
 ## [Terra Ignota](../data/terra-ignota-timeline/geography.json)

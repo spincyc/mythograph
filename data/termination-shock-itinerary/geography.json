@@ -1,16 +1,22 @@
 {
   "chart": "diagram",
-  "note": "Saskia plans to refuel in Houston, then asks Rufus for a ride there. Follow the two requests across the same row. The party sleeps at a boat ramp outside Waco and goes south on the Brazos.",
+  "note": "Saskia plans to refuel in Houston, then asks Rufus for a ride there. Follow the two requests across the same row. The hotel below records the eventual visit. The return panels follow a new aircraft and Houston’s change from a destination to a point of departure. They omit the intervening months.",
   "sources": [
     "https://bingebooks.com/book/termination-shock",
-    "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-442-31681-6.pdf"
+    "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-442-31681-6.pdf",
+    "https://www.everand.com/book/540030249/Termination-Shock-A-Novel",
+    "https://books.google.com/books?id=8w4eEAAAQBAJ&pg=PT26&vq=Travis",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), Louisiana to The Chihuahuan Desert · delta detour, second Houston chapter and first launch; checked against an unofficial Russian transcription.",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), Squeegee Ninja to The Pecan Orchard · security video, Pippa’s call, blackout and net cutters; checked against an unofficial Russian transcription.",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), Queen of the Netherworld · return from Houston, Rufus’s account and memorial discussion; checked against an unofficial Russian transcription.",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), second Pina2bo and Combustion Chamber · separate approaches to the shaft and rescue; checked against an unofficial Russian transcription."
   ],
   "archetype": "itinerary",
   "kicker": "Termination Shock · Texas",
-  "subtitle": "Flight, pursuit and a night ashore",
-  "edition": "Goldmann · 2023 · pp. 9–99",
+  "subtitle": "Two requests, an arrival and a return",
+  "edition": "Goldmann pp. 9–99 · Fanzon, selected chapters",
   "spec": {
-    "title": "Houston twice over",
+    "title": "Houston, there and back",
     "work": "Termination Shock",
     "ordinate": "stop-sequence",
     "panels": [
@@ -18,7 +24,9 @@
       { "id": "hunt", "label": "Upstream", "unit": "step" },
       { "id": "escape", "label": "Downstream", "unit": "step" },
       { "id": "rest", "label": "At the ramp", "unit": "night", "min": 0, "max": 1 },
-      { "id": "convoy", "label": "South", "unit": "step" }
+      { "id": "convoy", "label": "South", "unit": "step" },
+      { "id": "fuel", "label": "New plane", "unit": "step" },
+      { "id": "return", "label": "After rescue", "unit": "step" }
     ],
     "stations": [
       {
@@ -26,8 +34,8 @@
         "name": "Schiphol",
         "sublabel": "Departure",
         "row": 1,
-        "note": "Texas · Goldmann pp. 9–10 · Burning fuel has made the aircraft light enough for a landing in Houston.",
-        "refs": [0, 1]
+        "note": "The first plane leaves Schiphol for Houston and diverts. In Flying S Saskia recalls how Fenna and Jules joined her at Schiphol for the flight back to Texas.",
+        "refs": [0, 1, 2, 5]
       },
       {
         "id": "houston",
@@ -42,8 +50,8 @@
         "name": "Brazos",
         "sublabel": "South of Waco",
         "row": 3,
-        "note": "Texas · Goldmann pp. 53–55 · A sample on a tributary matches Snout. Rufus thinks heat will have kept the boar near water and decides to go upstream.",
-        "refs": [0, 1]
+        "note": "Texas · Goldmann pp. 53–55 · A sample on a tributary matches Snout. Rufus thinks heat will have kept the boar near water and decides to go upstream. Beau joins him near Travis.",
+        "refs": [0, 1, 3]
       },
       {
         "id": "junction",
@@ -108,6 +116,62 @@
         "row": 11,
         "note": "Texas · Goldmann pp. 98–99 · The road vehicles go ahead to bring supplies to the boats. Saskia rides mostly on the pontoon. The Brazos carries away heat from her suit.",
         "refs": [1]
+      },
+      {
+        "id": "sugar",
+        "name": "Sugar Land",
+        "sublabel": "Boat meets road",
+        "row": 12,
+        "note": "The Camp on the Brazos / Houston II · Mitch’s approach · The two teams agree on the destination but disagree over the best way to reach it. The driver wins. Rufus waits in knee-deep water when the faster boat comes in.",
+        "refs": [4]
+      },
+      {
+        "id": "hotel-stop",
+        "name": "Houston hotel",
+        "sublabel": "Actual visit",
+        "row": 13,
+        "note": "Houston II · the bar before dinner · After the transfer to cars Saskia reaches a hotel taken over by T.R. for his guests. The hotel confirms a visit to the city after both earlier plans fell through.",
+        "refs": [4]
+      },
+      {
+        "id": "nuuk",
+        "name": "Nuuk",
+        "sublabel": "Refueling delay",
+        "row": 14,
+        "note": "Flying S · the Atlantic crossing · Aberdeen and Reykjavík precede Nuuk. The flight loses a full day waiting for hydrogen in Greenland. Jules’s familiarity with compressed gases helps with the calls to arrange supplies.",
+        "refs": [5]
+      },
+      {
+        "id": "ranch",
+        "name": "Flying S",
+        "sublabel": "Airstrip",
+        "row": 15,
+        "note": "The pilot first arrives at the Flying S almost out of fuel. On her later approach she can see the sulfur covering the site of the attack.",
+        "refs": [5, 6]
+      },
+      {
+        "id": "shaft",
+        "name": "Pina2bo",
+        "sublabel": "Underground",
+        "row": 16,
+        "note": "Flying S · shift change and the lift / Pina2bo II · level zero · A flash catches Saskia and Jules on foot. The darkened gun becomes a shelter. The next time we see Saskia aloft she is returning from Houston.",
+        "refs": [5, 7]
+      },
+      {
+        "id": "origin",
+        "name": "Houston flight",
+        "sublabel": "Return with Mohinder",
+        "row": 17,
+        "note": "Queen of the Netherworld · on the way back · The closing flight has Houston as its point of departure. The time in town and the departure airport go unmeasured. Mohinder is traveling with Saskia.",
+        "refs": [6]
+      },
+      {
+        "id": "terminal",
+        "name": "Terminal camp",
+        "sublabel": "On foot",
+        "row": 18,
+        "note": "Queen of the Netherworld · beyond the terminal · With the terminal dark Amelia leads the party around the building. At the camp Saskia learns what Rufus meant to do and joins the discussion about a memorial for Laks.",
+        "refs": [6]
       }
     ],
     "samples": [
@@ -125,7 +189,7 @@
         "label": "From Schiphol",
         "locator": "Texas · Goldmann pp. 9–10",
         "note": "Burning fuel has made the aircraft light enough for a landing in Houston.",
-        "refs": [0, 1],
+        "refs": [0, 1, 2],
         "books": ["Termination Shock"],
         "evidence": "primary",
         "order": 1
@@ -181,8 +245,8 @@
         "kind": "departure",
         "label": "Beau’s pontoon",
         "locator": "Texas · Goldmann pp. 53–55",
-        "note": "A sample on a tributary matches Snout. Rufus thinks heat will have kept the boar near water and decides to go upstream.",
-        "refs": [0, 1],
+        "note": "A sample on a tributary matches Snout. Rufus thinks heat will have kept the boar near water and decides to go upstream. Beau joins him near Travis.",
+        "refs": [0, 1, 3],
         "books": ["Termination Shock"],
         "evidence": "primary",
         "order": 4
@@ -415,6 +479,177 @@
         "books": ["Termination Shock"],
         "evidence": "primary",
         "order": 16
+      },
+      {
+        "id": "sugar-land",
+        "stationId": "sugar",
+        "place": "Sugar Land",
+        "row": 12,
+        "travelerId": "party",
+        "panelId": "convoy",
+        "clock": "South",
+        "unit": "step",
+        "position": 3,
+        "kind": "arrival",
+        "label": "Race ends",
+        "locator": "The Camp on the Brazos / Houston II · Mitch’s approach",
+        "note": "The two teams agree on the destination but disagree over the best way to reach it. The driver wins. Rufus waits in knee-deep water when the faster boat comes in.",
+        "refs": [4],
+        "books": ["Termination Shock"],
+        "evidence": "primary",
+        "order": 17
+      },
+      {
+        "id": "reached",
+        "stationId": "hotel-stop",
+        "place": "Houston hotel",
+        "row": 13,
+        "travelerId": "party",
+        "panelId": "convoy",
+        "clock": "South",
+        "unit": "step",
+        "position": 4,
+        "kind": "arrival",
+        "label": "At the hotel",
+        "locator": "Houston II · the bar before dinner",
+        "note": "After the transfer to cars Saskia reaches a hotel taken over by T.R. for his guests. The hotel confirms a visit to the city after both earlier plans fell through.",
+        "refs": [4],
+        "books": ["Termination Shock"],
+        "evidence": "primary",
+        "order": 18
+      },
+      {
+        "id": "visit-lotte",
+        "stationId": "schiphol",
+        "place": "Schiphol",
+        "row": 1,
+        "travelerId": "hydrogen",
+        "panelId": "fuel",
+        "clock": "New plane",
+        "unit": "step",
+        "position": 1,
+        "kind": "report",
+        "label": "Lotte",
+        "locator": "Flying S · the pilot recalls the journey from The Line",
+        "note": "The replacement aircraft burns hydrogen. The return via Vadan and an overnight visit to the new queen at Schiphol put Jules and Fenna on board. These stops are recalled from West Texas.",
+        "refs": [5],
+        "books": ["Termination Shock"],
+        "evidence": "primary",
+        "order": 19
+      },
+      {
+        "id": "greenland",
+        "stationId": "nuuk",
+        "place": "Nuuk",
+        "row": 14,
+        "travelerId": "hydrogen",
+        "panelId": "fuel",
+        "clock": "New plane",
+        "unit": "step",
+        "position": 2,
+        "kind": "report",
+        "label": "Fuel wait",
+        "locator": "Flying S · the Atlantic crossing",
+        "note": "Aberdeen and Reykjavík precede Nuuk. The flight loses a full day waiting for hydrogen in Greenland. Jules’s familiarity with compressed gases helps with the calls to arrange supplies.",
+        "refs": [5],
+        "books": ["Termination Shock"],
+        "evidence": "primary",
+        "order": 20
+      },
+      {
+        "id": "first-strip",
+        "stationId": "ranch",
+        "place": "Flying S",
+        "row": 15,
+        "travelerId": "hydrogen",
+        "panelId": "fuel",
+        "clock": "New plane",
+        "unit": "step",
+        "position": 3,
+        "kind": "arrival",
+        "label": "Fuel low",
+        "locator": "Flying S · opening approach",
+        "note": "The remaining calls are Gander, Ottawa, Chicago and Denver. Saskia can reach the strip on what remains in the tanks. Departure will again require arranging fuel.",
+        "refs": [5],
+        "books": ["Termination Shock"],
+        "evidence": "primary",
+        "order": 21
+      },
+      {
+        "id": "shelter",
+        "stationId": "shaft",
+        "place": "Pina2bo",
+        "row": 16,
+        "travelerId": "hydrogen",
+        "panelId": "fuel",
+        "clock": "New plane",
+        "unit": "step",
+        "position": 4,
+        "kind": "arrival",
+        "label": "Blackout",
+        "locator": "Flying S · shift change and the lift / Pina2bo II · level zero",
+        "note": "A flash catches Saskia and Jules on foot. The darkened gun becomes a shelter. The next time we see Saskia aloft she is returning from Houston.",
+        "refs": [5, 7],
+        "books": ["Termination Shock"],
+        "evidence": "primary",
+        "order": 22
+      },
+      {
+        "id": "back-from-town",
+        "stationId": "origin",
+        "place": "Houston flight",
+        "row": 17,
+        "travelerId": "hydrogen",
+        "panelId": "return",
+        "clock": "After rescue",
+        "unit": "step",
+        "position": 1,
+        "kind": "departure",
+        "label": "Mohinder",
+        "locator": "Queen of the Netherworld · on the way back",
+        "note": "The closing flight has Houston as its point of departure. The time in town and the departure airport go unmeasured. Mohinder is traveling with Saskia.",
+        "refs": [6],
+        "books": ["Termination Shock"],
+        "evidence": "primary",
+        "order": 23
+      },
+      {
+        "id": "second-strip",
+        "stationId": "ranch",
+        "place": "Flying S",
+        "row": 15,
+        "travelerId": "hydrogen",
+        "panelId": "return",
+        "clock": "After rescue",
+        "unit": "step",
+        "position": 2,
+        "kind": "arrival",
+        "label": "Back again",
+        "locator": "Queen of the Netherworld · turn around the gun",
+        "note": "Approaching again she sees sulfur covering the ground where Laks died. She lands and parks among military aircraft. Arranging a hydrogen delivery falls to the other pilot.",
+        "refs": [6],
+        "books": ["Termination Shock"],
+        "evidence": "primary",
+        "order": 24
+      },
+      {
+        "id": "campfire",
+        "stationId": "terminal",
+        "place": "Terminal camp",
+        "row": 18,
+        "travelerId": "hydrogen",
+        "panelId": "return",
+        "clock": "After rescue",
+        "unit": "step",
+        "position": 3,
+        "kind": "elapsed",
+        "label": "On foot",
+        "locator": "Queen of the Netherworld · beyond the terminal",
+        "note": "With the terminal dark Amelia leads the party around the building. At the camp Saskia learns what Rufus meant to do and joins the discussion about a memorial for Laks.",
+        "refs": [6],
+        "books": ["Termination Shock"],
+        "evidence": "primary",
+        "order": 25
       }
     ],
     "travelers": [
@@ -423,7 +658,14 @@
         "name": "Saskia",
         "role": "Pilot",
         "color": "#a63926",
-        "note": "Texas, pp. 9–19. The jet from Schiphol goes straight to Waco."
+        "note": "The first jet diverts while still light enough to land at Houston. Refueling it would leave it too heavy to depart."
+      },
+      {
+        "id": "hydrogen",
+        "name": "Saskia’s return",
+        "role": "New plane",
+        "color": "#724c81",
+        "note": "After abdication Saskia pilots the replacement aircraft. She recalls the European and Atlantic stops on her approach to the Flying S."
       },
       {
         "id": "search",
@@ -437,7 +679,7 @@
         "name": "Together",
         "role": "Passengers and driver",
         "color": "#36734e",
-        "note": "Texas, pp. 73–99. Rufus takes Saskia and her party off the field."
+        "note": "Rufus and the Boskeys help Saskia travel south. A race by boat and road gets the visitors to Sugar Land."
       },
       {
         "id": "plan",
@@ -567,9 +809,92 @@
         "locator": "Texas · Goldmann pp. 98–99",
         "refs": [1],
         "uncertain": false
+      },
+      {
+        "id": "afloat-to-sugar-land",
+        "from": "afloat",
+        "to": "sugar-land",
+        "label": "A new boat",
+        "note": "After further travel and another camp the group splits up, racing by water and road to the same rendezvous.",
+        "locator": "The Camp on the Brazos · debate / Houston II · race",
+        "refs": [4],
+        "uncertain": true
+      },
+      {
+        "id": "sugar-land-to-reached",
+        "from": "sugar-land",
+        "to": "reached",
+        "label": "Up to the road",
+        "note": "A little elevation makes the difference between wading and driving. The party transfers from the boat to waiting vehicles.",
+        "locator": "Houston II · flooded lot and drive to the hotel",
+        "refs": [4],
+        "uncertain": false
+      },
+      {
+        "id": "visit-lotte-to-greenland",
+        "from": "visit-lotte",
+        "to": "greenland",
+        "label": "Via Scotland and Iceland",
+        "note": "The pilot recalls two calls between Schiphol and Greenland. The duration of each leg remains open.",
+        "locator": "Flying S · the Atlantic stops",
+        "refs": [5],
+        "uncertain": true
+      },
+      {
+        "id": "greenland-to-first-strip",
+        "from": "greenland",
+        "to": "first-strip",
+        "label": "Four more calls",
+        "note": "The pilot lists the intermediate calls without clocking the stages. This interval covers more than a single flight.",
+        "locator": "Flying S · from Greenland to the ranch",
+        "refs": [5],
+        "uncertain": true
+      },
+      {
+        "id": "first-strip-to-shelter",
+        "from": "first-strip",
+        "to": "shelter",
+        "label": "Toward the gun",
+        "note": "Saskia heads out to see the launcher with Jules. What begins as a visit ends with a descent into the shaft.",
+        "locator": "Flying S · walking with Jules / Pina2bo II · shelter",
+        "refs": [5, 7],
+        "uncertain": false
+      },
+      {
+        "id": "shelter-to-back-from-town",
+        "from": "shelter",
+        "to": "back-from-town",
+        "label": "An omitted trip",
+        "note": "Protective clothing reaches the pair below. The narrative next finds Saskia on her way back to the ranch, leaving the trip to Houston offstage.",
+        "locator": "Combustion Chamber · rescue / Queen of the Netherworld · opening",
+        "refs": [7, 6],
+        "uncertain": true
+      },
+      {
+        "id": "back-from-town-to-second-strip",
+        "from": "back-from-town",
+        "to": "second-strip",
+        "label": "The return",
+        "note": "The trip from Houston gives Saskia time to get to know Mohinder better. She takes the controls to land.",
+        "locator": "Queen of the Netherworld · circling the site",
+        "refs": [6],
+        "uncertain": false
+      },
+      {
+        "id": "second-strip-to-campfire",
+        "from": "second-strip",
+        "to": "campfire",
+        "label": "Around the building",
+        "note": "The pilots have stopped the plane. The new arrivals continue on foot to the gathering near the terminal.",
+        "locator": "Queen of the Netherworld · Amelia’s invitation",
+        "refs": [6],
+        "uncertain": false
       }
     ],
-    "colophon": "Only the night by the ramp has a bar. Rufus’s two or three days are a forecast.",
-    "notes": ["After the landing, the story goes back to Rufus’s hunt.", "Neither request puts Saskia in Houston."]
+    "colophon": "The overnight bar measures the river camp. Rufus forecasts a delay. The pilot recalls the later fuel stops.",
+    "notes": [
+      "The first Houston row holds requests. The later rows record a hotel and a departure.",
+      "The new plane starts a separate journey after abdication."
+    ]
   }
 }

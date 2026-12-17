@@ -1,32 +1,869 @@
 {
   "title": "Termination Shock",
-  "limits": "The opening chapter, Texas. Pages refer to Goldmann’s German sample. Snout and Schnauz name one boar. Houston is still ahead when the convoy sets out. A local storm at Waco cannot settle the later dispute about rainfall in Punjab.",
+  "limits": "Texas page numbers refer to Goldmann’s German sample. Snout and Schnauz name one boar. The English contents supply chapter titles. Later scenes follow Kholmogorova’s Russian translation, read in an unofficial transcription. The competing forecasts for Punjab remain claims by characters.",
   "sources": [
     "https://bingebooks.com/book/termination-shock",
-    "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-442-31681-6.pdf"
+    "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-442-31681-6.pdf",
+    "https://www.everand.com/book/540030249/Termination-Shock-A-Novel",
+    "https://books.google.com/books?id=8w4eEAAAQBAJ&pg=PT26&vq=Travis",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), Louisiana to The Chihuahuan Desert · delta detour, second Houston chapter and first launch; checked against an unofficial Russian transcription.",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), Pentapotamia to the second The Line of Actual Control · Delhi, Punjab and the two high valleys; checked against an unofficial Russian transcription.",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), Nederland to Informateur · dune rescue, speech, storm and two forged videos; checked against an unofficial Russian transcription.",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), South Texas, first Pina2bo, The Marble Mine and Eight Months Later · recruitment and the eagle project; checked against an unofficial Russian transcription.",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), The Beaver, Vadan and The Line · abdication, lagoon meeting and the Saudi aircraft; checked against an unofficial Russian transcription.",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), Tuaba, Sneeuwberg, St. Patrick’s, Uncle Ed’s and Rijsttafel · the mine and evacuation; checked against an unofficial Russian transcription.",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), Cyberabad, Coolattin, Trail and The Columbia River · rehabilitation and the crossing; checked against an unofficial Russian transcription.",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), Squeegee Ninja to The Pecan Orchard · security video, Pippa’s call, blackout and net cutters; checked against an unofficial Russian transcription.",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), second Pina2bo and Combustion Chamber · separate approaches to the shaft and rescue; checked against an unofficial Russian transcription.",
+    "Neal Stephenson, Termination Shock, translated by Natalia Kholmogorova as Синдром отката (Eksmo / Fanzon, 2023), Queen of the Netherworld · return from Houston, Rufus’s account and memorial discussion; checked against an unofficial Russian transcription."
   ],
   "routes": [
     {
       "name": "Saskia",
       "tint": "#a63926",
       "major": true,
-      "refs": [0, 1],
-      "note": "Texas, pp. 9–24 and 67–85. Saskia loses the controls and then finds another driver.",
+      "note": "Saskia pilots the jet that crashes at Waco and flies its replacement to the Flying S. What kind of decision can Saskia make after giving up the crown?",
+      "refs": [0, 1, 2, 4, 6, 8, 11, 12, 13],
       "stops": [
-        "Too hot to leave", "Waco at 45 °C", "Under the nose", "A blow in the air", "Pigs at last", "Beside Snout",
-        "Houston again", "Untying the line", "Wait out the storm"
+        "Too hot to leave",
+        "Waco at 45 °C",
+        "Under the nose",
+        "A blow in the air",
+        "Pigs at last",
+        "Beside Snout",
+        "Houston again",
+        "Untying the line",
+        "Wait out the storm",
+        "A race to shore",
+        "Follow the sulfur",
+        "Water at risk",
+        "First volley",
+        "A beach lost",
+        "Who speaks?",
+        "After closure",
+        "A false apology",
+        "Lotte succeeds",
+        "An island offer",
+        "Another aircraft",
+        "Lights out",
+        "Six levels down",
+        "Candlelight",
+        "A yellow patch",
+        "What he aimed at",
+        "A monument?"
+      ],
+      "visits": [
+        {
+          "id": "saskia/heat",
+          "place": "Too hot to leave",
+          "label": "Before descent",
+          "locator": "Texas · Goldmann pp. 9–10",
+          "note": "The jet has burned enough fuel on the flight from Schiphol to land at Houston. A full tank would make a safe takeoff impossible in the heat.",
+          "refs": [0, 1, 2]
+        },
+        {
+          "id": "saskia/turn",
+          "place": "Waco at 45 °C",
+          "label": "Weather report",
+          "locator": "Texas · Goldmann pp. 10–11",
+          "note": "Willem and the controllers bring news of the storm. Waco is now just cool enough to put the jet back within the manufacturer’s tables.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "saskia/camera",
+          "place": "Under the nose",
+          "label": "Final approach",
+          "locator": "Texas · Goldmann pp. 17–18",
+          "note": "The angle of the windscreen hides the ground ahead. Cries from the cabin make Saskia look down at the camera display. Something is crossing the runway.",
+          "refs": [1]
+        },
+        {
+          "id": "saskia/impact",
+          "place": "A blow in the air",
+          "label": "Before touchdown",
+          "locator": "Texas · Goldmann pp. 18–19",
+          "note": "The blow comes before the wheels touch down. As the jet slews sideways, the camera picture goes red.",
+          "refs": [1]
+        },
+        {
+          "id": "saskia/pigs",
+          "place": "Pigs at last",
+          "label": "During the skid",
+          "locator": "Texas · Goldmann pp. 19–20",
+          "note": "Only now can Saskia name the animals she saw on the screen. The answer comes too late to change the landing.",
+          "refs": [1]
+        },
+        {
+          "id": "saskia/meeting",
+          "place": "Beside Snout",
+          "label": "On the runway",
+          "locator": "Texas · Goldmann pp. 67–69",
+          "note": "Rufus is crying. Saskia has seen his truck and needs help for two injured men. She walks over and asks whether he is all right.",
+          "refs": [1]
+        },
+        {
+          "id": "saskia/request",
+          "place": "Houston again",
+          "label": "Introductions",
+          "locator": "Texas · Goldmann pp. 72–73",
+          "note": "She tells Rufus who she is and where she wants to go. He can offer a way off the field without passing the emergency crews.",
+          "refs": [1]
+        },
+        {
+          "id": "saskia/launch",
+          "place": "Untying the line",
+          "label": "Below the dam",
+          "locator": "Texas · Goldmann pp. 77–79",
+          "note": "Saskia releases the inflatable Rufus tied to the tree before the rain. On the Bosque he has the controls.",
+          "refs": [1]
+        },
+        {
+          "id": "saskia/wait",
+          "place": "Wait out the storm",
+          "label": "Past the stadium",
+          "locator": "Texas · Goldmann pp. 84–85",
+          "note": "A hurricane is approaching Houston. Rufus suggests spending the next two or three days on Beau’s pontoon. The estimate concerns a future delay.",
+          "refs": [1]
+        },
+        {
+          "id": "saskia/race",
+          "place": "A race to shore",
+          "label": "Next morning",
+          "locator": "The Camp on the Brazos · wager / Houston II · Sugar Land landing",
+          "note": "Truck and boat crews race to Sugar Land. Mitch noses the boat over a submerged bank and finds Rufus already waiting in the water. Saskia can at last continue by road.",
+          "refs": [4]
+        },
+        {
+          "id": "saskia/sulfur",
+          "place": "Follow the sulfur",
+          "label": "Houston tour",
+          "locator": "Houston II · drone excursion, service plaza and port siding",
+          "note": "T.R. shows his guests a flooded neighborhood from the air. The lunch stop introduces Mohinder. On the waterfront a stockpile and a waiting train suggest where the recovered sulfur goes.",
+          "refs": [4]
+        },
+        {
+          "id": "saskia/train",
+          "place": "Water at risk",
+          "label": "On the train",
+          "locator": "West Texas · the Venetians in the Money Car",
+          "note": "The Italians describe the politics of keeping Venice dry. Traveling together puts the Dutch and Venetian arguments about flood defenses in the same carriage.",
+          "refs": [4]
+        },
+        {
+          "id": "saskia/volley",
+          "place": "First volley",
+          "label": "Ranch visit",
+          "locator": "The Chihuahuan Desert · shaft tour and model rocket club",
+          "note": "Saskia sees polished steel under the piston. Outside, the children’s rocket meeting gives way to a real launch. T.R. explains why nets miles from the gun catch the returning hardware.",
+          "refs": [4]
+        },
+        {
+          "id": "saskia/foam",
+          "place": "A beach lost",
+          "label": "Homecoming",
+          "locator": "Nederland · the dune north of Scheveningen",
+          "note": "Lotte fears for a surfer. Mother and daughter climb the dune and see foam covering the beach. Photographs of the queen helping with disinfection will follow her into politics.",
+          "refs": [6]
+        },
+        {
+          "id": "saskia/speech",
+          "place": "Who speaks?",
+          "label": "The Hague",
+          "locator": "The Hague · the cabinet’s speech and Van Dijk’s interview",
+          "note": "The queen reads the cabinet’s rejection of geoengineering. A politician tells a journalist that the way she said the words proves she supports Pina2bo. Her public voice now has two owners.",
+          "refs": [6]
+        },
+        {
+          "id": "saskia/surge",
+          "place": "After closure",
+          "label": "Storm visit",
+          "locator": "The Storm · Maasvlakte visit and the news from Rotterdam",
+          "note": "Saskia hears that the Maeslant barrier has closed. Later word comes of flooding in Rotterdam. Willem and Alastair try to reconstruct the path a wave might have taken.",
+          "refs": [6]
+        },
+        {
+          "id": "saskia/fake",
+          "place": "A false apology",
+          "label": "At the palace",
+          "locator": "Informateur · the second video and the surrendered pass",
+          "note": "The palace records a reply to a forged video. An equally convincing counterfeit apology appears. Willem lays down his pass and takes leave, leaving Saskia to decide what to do.",
+          "refs": [6]
+        },
+        {
+          "id": "saskia/abdicate",
+          "place": "Lotte succeeds",
+          "label": "July",
+          "locator": "The Beaver · coffee at Como and the Venetian lagoon",
+          "note": "After signing away the throne to Lotte, Saskia flies to Venice. At the island gathering the late rains in Punjab raise an urgent question. Would a second or third site change the forecasts?",
+          "refs": [8]
+        },
+        {
+          "id": "saskia/vadan",
+          "place": "An island offer",
+          "label": "In the Adriatic",
+          "locator": "Vadan · conference map and the prince’s gift",
+          "note": "A map picks out vulnerable lowlands across national borders. Offered a hydrogen aircraft, Saskia first doubts the seriousness of her new royal title. News of an Indian initiative changes her mind.",
+          "refs": [8]
+        },
+        {
+          "id": "saskia/hangar",
+          "place": "Another aircraft",
+          "label": "Saudi visit",
+          "locator": "The Line · inspection and the cafeteria warning",
+          "note": "Saskia recognizes a plane designed to carry sulfur dioxide aloft. A visitor warns of danger to T.R. in New Guinea. She contacts Willem, drawing him back into her service.",
+          "refs": [8]
+        },
+        {
+          "id": "saskia/flash",
+          "place": "Lights out",
+          "label": "At dusk",
+          "locator": "Flying S · walk from the airfield to the gun",
+          "note": "Saskia and Jules are walking to the gun during a shift change. A flash casts a moving shadow and the power fails. T.R. offers shelter underground.",
+          "refs": [11]
+        },
+        {
+          "id": "saskia/shaft",
+          "place": "Six levels down",
+          "label": "Morning below",
+          "locator": "Pina2bo II · Jules volunteers to look outside",
+          "note": "While drones herd workers elsewhere, four people shelter in the shaft. Jules goes to look. Saskia and T.R. wait by the hatch six levels down, ready to hide under the piston.",
+          "refs": [12]
+        },
+        {
+          "id": "saskia/candles",
+          "place": "Candlelight",
+          "label": "Below the piston",
+          "locator": "Combustion Chamber · the candles and the opening hatch",
+          "note": "Saskia cites forecasts of crop failure. T.R. invokes a model with additional sites. She insists he listen to her. Light breaks across the blackened wall as protective suits arrive.",
+          "refs": [12]
+        },
+        {
+          "id": "saskia/yellow",
+          "place": "A yellow patch",
+          "label": "Return flight",
+          "locator": "Queen of the Netherworld · approach from Houston",
+          "note": "Saskia brings Mohinder back from Houston. From her new aircraft she sees the sulfur covering a contaminated patch outside the shaft. Laks’s body lies under it.",
+          "refs": [13]
+        },
+        {
+          "id": "saskia/account",
+          "place": "What he aimed at",
+          "label": "At the grill",
+          "locator": "Queen of the Netherworld · Rufus’s account to Saskia",
+          "note": "Rufus hoped to disable a bomb and let its carrier live. He did not know about the cobalt. Only afterward does Jules’s account suggest why Laks stood still.",
+          "refs": [13]
+        },
+        {
+          "id": "saskia/memorial",
+          "place": "A monument?",
+          "label": "Sunset",
+          "locator": "Queen of the Netherworld · Pippa and the photograph at the picnic table",
+          "note": "Pippa wonders what her films have cost her friend. Saskia invites her to finish the story. Mohinder shows T.R. a Punjabi monument. Saskia joins the discussion and starts her new job.",
+          "refs": [13]
+        }
       ]
     },
     {
       "name": "Rufus Grant",
       "tint": "#1b6277",
       "major": true,
-      "refs": [0, 1],
-      "note": "Texas, pp. 27–85. Rufus knows which animal he has seen before he sees the jet.",
+      "note": "A hunter follows a boar through photographs, then has to identify a man from film. Even when his aim is true he cannot see inside the pack.",
+      "refs": [0, 1, 3, 4, 7, 11, 12, 13],
       "stops": [
-        "Adele’s name", "One exact match", "Which branch?", "One larger shape", "Rain at the dam",
-        "Under the fence", "From the truck", "Beside Snout", "Houston again", "Untying the line",
-        "Wait out the storm"
+        "Adele’s name",
+        "One exact match",
+        "Which branch?",
+        "One larger shape",
+        "Rain at the dam",
+        "Under the fence",
+        "From the truck",
+        "Beside Snout",
+        "Houston again",
+        "Untying the line",
+        "Wait out the storm",
+        "A race to shore",
+        "Water at risk",
+        "Test the ranch",
+        "An old road",
+        "A new tenant",
+        "Guarded talons",
+        "A second film",
+        "Pippa answers",
+        "Out on horseback",
+        "Above the train",
+        "What he aimed at"
+      ],
+      "visits": [
+        {
+          "id": "rufus/adele",
+          "place": "Adele’s name",
+          "label": "Years earlier",
+          "locator": "Texas · Goldmann pp. 27–29",
+          "note": "Adele’s pet name for the boar survives her death. Snout in English becomes Schnauz in German. The story goes back to the beginning of Rufus’s pursuit.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "rufus/sample",
+          "place": "One exact match",
+          "label": "Mid-July",
+          "locator": "Texas · Goldmann pp. 51–54",
+          "note": "Dr Rutledge calls. Rufus has found the very boar he seeks. Looking again at his photographs, he spots turtle shells and fish bones. He thinks the heat keeps Snout close to water.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "rufus/fork",
+          "place": "Which branch?",
+          "label": "Days upstream",
+          "locator": "Texas · Goldmann pp. 55–56",
+          "note": "Rufus decides to search upstream with Beau, who joins him near Travis. At Waco he and Beau must choose between the Bosque and the Brazos. Rufus explores both in an inflatable.",
+          "refs": [0, 1, 3]
+        },
+        {
+          "id": "rufus/cove",
+          "place": "One larger shape",
+          "label": "Near midnight",
+          "locator": "Texas · Goldmann pp. 60–61",
+          "note": "A bright mass on the infrared sight breaks into animals. Rufus picks out Snout. The boat turns and the herd disappears.",
+          "refs": [1]
+        },
+        {
+          "id": "rufus/storm",
+          "place": "Rain at the dam",
+          "label": "After dawn",
+          "locator": "Texas · Goldmann pp. 62–63",
+          "note": "Rufus follows signs of the herd over the dam. Lightning sends him back to his boat. Rain pins him inside the truck until well after noon.",
+          "refs": [1]
+        },
+        {
+          "id": "rufus/road",
+          "place": "Under the fence",
+          "label": "16:06",
+          "locator": "Texas · Goldmann pp. 64–66",
+          "note": "From his pickup Rufus sees Snout cross the road with the herd behind him. The boar finds a gap under the airport fence.",
+          "refs": [1]
+        },
+        {
+          "id": "rufus/crash",
+          "place": "From the truck",
+          "label": "The same impact",
+          "locator": "Texas · Goldmann pp. 66–67",
+          "note": "Rufus hears a noise to his left and watches the jet strike the herd. The broken fence lets his truck through.",
+          "refs": [1]
+        },
+        {
+          "id": "rufus/meeting",
+          "place": "Beside Snout",
+          "label": "On the runway",
+          "locator": "Texas · Goldmann pp. 67–69",
+          "note": "Rufus is crying. Saskia has seen his truck and needs help for two injured men. She walks over and asks whether he is all right.",
+          "refs": [1]
+        },
+        {
+          "id": "rufus/request",
+          "place": "Houston again",
+          "label": "Introductions",
+          "locator": "Texas · Goldmann pp. 72–73",
+          "note": "She tells Rufus who she is and where she wants to go. He can offer a way off the field without passing the emergency crews.",
+          "refs": [1]
+        },
+        {
+          "id": "rufus/launch",
+          "place": "Untying the line",
+          "label": "Below the dam",
+          "locator": "Texas · Goldmann pp. 77–79",
+          "note": "Saskia releases the inflatable Rufus tied to the tree before the rain. On the Bosque he has the controls.",
+          "refs": [1]
+        },
+        {
+          "id": "rufus/wait",
+          "place": "Wait out the storm",
+          "label": "Past the stadium",
+          "locator": "Texas · Goldmann pp. 84–85",
+          "note": "A hurricane is approaching Houston. Rufus suggests spending the next two or three days on Beau’s pontoon. The estimate concerns a future delay.",
+          "refs": [1]
+        },
+        {
+          "id": "rufus/race",
+          "place": "A race to shore",
+          "label": "Next morning",
+          "locator": "The Camp on the Brazos · wager / Houston II · Sugar Land landing",
+          "note": "Truck and boat crews race to Sugar Land. Mitch noses the boat over a submerged bank and finds Rufus already waiting in the water. Saskia can at last continue by road.",
+          "refs": [4]
+        },
+        {
+          "id": "rufus/train",
+          "place": "Water at risk",
+          "label": "On the train",
+          "locator": "West Texas · the Venetians in the Money Car",
+          "note": "The Italians describe the politics of keeping Venice dry. Traveling together puts the Dutch and Venetian arguments about flood defenses in the same carriage.",
+          "refs": [4]
+        },
+        {
+          "id": "rufus/hire",
+          "place": "Test the ranch",
+          "label": "Back at his trailer",
+          "locator": "South Texas · breakfast and the red team offer",
+          "note": "After inspecting the hunter’s neatly sorted equipment, T.R. asks Rufus to think like someone trying to get past his security. Rufus agrees to go to the Flying S.",
+          "refs": [7]
+        },
+        {
+          "id": "rufus/marble",
+          "place": "An old road",
+          "label": "First week",
+          "locator": "Pina2bo I · the search for a quieter place",
+          "note": "The gun sends Rufus to a soundproof sleeping pod. Looking for quieter quarters draws him up the old marble road toward the mountains above the valley.",
+          "refs": [7]
+        },
+        {
+          "id": "rufus/birds",
+          "place": "A new tenant",
+          "label": "In the quarry",
+          "locator": "The Marble Mine · the falconers arrive",
+          "note": "A trailer and a place to keep the birds give the former mining camp a new use. The handlers bring experience from an attempt to protect Schiphol against drones.",
+          "refs": [7]
+        },
+        {
+          "id": "rufus/talons",
+          "place": "Guarded talons",
+          "label": "Eight months later",
+          "locator": "Eight Months Later · conversation in Oklahoma and the training drones",
+          "note": "Rufus asks about the use of eagles. He can leave the birds to their trainers while he works on practice targets and ways to protect the birds’ feet from propellers.",
+          "refs": [7]
+        },
+        {
+          "id": "rufus/video",
+          "place": "A second film",
+          "label": "Security briefing",
+          "locator": "Squeegee Ninja · the service station video",
+          "note": "The team watches a traveler with a squeegee outmaneuver armed men. Against a wall of flame Rufus picks out two drones watching from different angles.",
+          "refs": [11]
+        },
+        {
+          "id": "rufus/pippa",
+          "place": "Pippa answers",
+          "label": "From the mine",
+          "locator": "Performative War · the dance clip and the call",
+          "note": "Rufus links the service station recording to a dancer and the fighter at the Line. Pippa confirms the fighter can walk. As they consider his destination the call goes dark.",
+          "refs": [11]
+        },
+        {
+          "id": "rufus/horses",
+          "place": "Out on horseback",
+          "label": "Before dawn",
+          "locator": "Pina2bo II · fire, soldering iron and saddled horses",
+          "note": "Rufus repairs cooling suits by firelight. The handlers volunteer to come with him. Horses and eagles can leave the quarry even with the ranch electronics dead.",
+          "refs": [12]
+        },
+        {
+          "id": "rufus/mound",
+          "place": "Above the train",
+          "label": "Morning outside",
+          "locator": "Pina2bo II · ride past Central, unloading pit and conveyor",
+          "note": "Rufus tells the others Saskia may be at the gun. With eagles overhead he passes the containers on foot and climbs from the unloading pit to the sulfur pile. He aims for the pack.",
+          "refs": [12]
+        },
+        {
+          "id": "rufus/account",
+          "place": "What he aimed at",
+          "label": "At the grill",
+          "locator": "Queen of the Netherworld · Rufus’s account to Saskia",
+          "note": "Rufus hoped to disable a bomb and let its carrier live. He did not know about the cobalt. Only afterward does Jules’s account suggest why Laks stood still.",
+          "refs": [13]
+        }
+      ]
+    },
+    {
+      "name": "Willem",
+      "tint": "#36734e",
+      "major": true,
+      "note": "Willem meets Bo beside an American waterway, in the Netherlands and in New Guinea. In the end he lets the plane leave without him.",
+      "refs": [4, 6, 9],
+      "stops": [
+        "A day to spare",
+        "At the channel",
+        "A diver aboard",
+        "The ERDD vest",
+        "Three weeks",
+        "After closure",
+        "Cabinet falls",
+        "A false apology",
+        "On family ground",
+        "Above the pit",
+        "Clear the roof",
+        "Bo at play",
+        "Willem stays"
+      ],
+      "visits": [
+        {
+          "id": "willem/hendrik",
+          "place": "A day to spare",
+          "label": "After Waco",
+          "locator": "Louisiana · the caravan and Hendrik’s house",
+          "note": "Willem visits the caravan near College Station, then uses the break in the schedule to see his father. A house on drained ground carries a family history of displacement.",
+          "refs": [4]
+        },
+        {
+          "id": "willem/channel",
+          "place": "At the channel",
+          "label": "Delta detour",
+          "locator": "The Mississippi Delta · Parker and the ERDD volunteers",
+          "note": "Parker explains what a river could give back to the delta. At a diversion channel Willem meets Bo, who takes an interest in the vest that identifies the volunteers.",
+          "refs": [4]
+        },
+        {
+          "id": "willem/pickup",
+          "place": "A diver aboard",
+          "label": "After Port Sulphur",
+          "locator": "The Mississippi Delta · Jules on the levee / Houston I · the overnight drive",
+          "note": "At Saskia’s request Willem picks up Jules. The interstate clogs. Jules takes the wheel and they work round greater Houston to meet Rufus and the boats on the Brazos.",
+          "refs": [4]
+        },
+        {
+          "id": "willem/vest",
+          "place": "The ERDD vest",
+          "label": "After the rescue",
+          "locator": "Nederland · ERDD placard and Bo’s photograph",
+          "note": "The letters on a protest placard remind Willem of the vest Bo photographed in Louisiana. A detail from his private detour has followed him across the Atlantic.",
+          "refs": [6]
+        },
+        {
+          "id": "willem/warning",
+          "place": "Three weeks",
+          "label": "At arrivals",
+          "locator": "The Hague · Bo at the arrivals board and Alastair’s maps",
+          "note": "Bo hints at a coming disaster. At the palace Alastair’s forecast offers a Dutch benefit but raises a question about the monsoon that sends Lotte searching for an explanation.",
+          "refs": [6]
+        },
+        {
+          "id": "willem/surge",
+          "place": "After closure",
+          "label": "Storm visit",
+          "locator": "The Storm · Maasvlakte visit and the news from Rotterdam",
+          "note": "Saskia hears that the Maeslant barrier has closed. Later word comes of flooding in Rotterdam. Willem and Alastair try to reconstruct the path a wave might have taken.",
+          "refs": [6]
+        },
+        {
+          "id": "willem/cabinet",
+          "place": "Cabinet falls",
+          "label": "Eindhoven",
+          "locator": "Eindhoven · the Dyson briefing and news from the minister",
+          "note": "At a secure meeting a British visitor makes the case for a manufactured wave. Suspicion falls on China. Those in the room learn the government has fallen before they can settle attribution.",
+          "refs": [6]
+        },
+        {
+          "id": "willem/fake",
+          "place": "A false apology",
+          "label": "At the palace",
+          "locator": "Informateur · the second video and the surrendered pass",
+          "note": "The palace records a reply to a forged video. An equally convincing counterfeit apology appears. Willem lays down his pass and takes leave, leaving Saskia to decide what to do.",
+          "refs": [6]
+        },
+        {
+          "id": "willem/ed",
+          "place": "On family ground",
+          "label": "Tuaba",
+          "locator": "Tuaba · Uncle Ed’s compound and the high mine",
+          "note": "Willem chooses a family connection over the airport hotels. Ed points out what the altitude of a copper mine offers someone hoping to reach the stratosphere.",
+          "refs": [9]
+        },
+        {
+          "id": "willem/mine",
+          "place": "Above the pit",
+          "label": "Sneeuwberg",
+          "locator": "Sneeuwberg · T.R.’s model and the interrupted meeting",
+          "note": "From a helicopter Willem almost misses the launcher among the mining works. T.R. shows him a model with several launch sites. They have to leave under fire.",
+          "refs": [9]
+        },
+        {
+          "id": "willem/roof",
+          "place": "Clear the roof",
+          "label": "Emergency landing",
+          "locator": "St. Patrick’s · the hotel explosion and the hospital helipad",
+          "note": "The helicopter diverts from the hotel, which explodes behind them. The party helps clear the aircraft off the hospital roof so medical flights can land.",
+          "refs": [9]
+        },
+        {
+          "id": "willem/bo",
+          "place": "Bo at play",
+          "label": "Back at Ed’s",
+          "locator": "Uncle Ed’s · the badminton court",
+          "note": "Willem recognizes Bo among the spectators. Talk of copper prices and the vulnerability of a private enterprise suggests why a great power might now intervene.",
+          "refs": [9]
+        },
+        {
+          "id": "willem/stay",
+          "place": "Willem stays",
+          "label": "At the airstrip",
+          "locator": "Rijsttafel · dinner, airlift and the transport planes",
+          "note": "Willem challenges T.R. over India’s exclusion from his plans. As Chinese forces arrive, Amelia boards the jet. Willem steps out of line and tells Bo he intends to keep an eye on him.",
+          "refs": [9]
+        }
+      ]
+    },
+    {
+      "name": "T.R.",
+      "tint": "#906118",
+      "major": true,
+      "note": "A host moves his guests from a neighborhood at risk to the floor of his machine. Later the same chamber becomes a shelter.",
+      "refs": [4, 7, 9, 11, 12, 13],
+      "stops": [
+        "Follow the sulfur", "First volley", "Test the ranch", "Above the pit", "Clear the roof", "Willem stays",
+        "Lights out", "Six levels down", "Candlelight", "A monument?"
+      ],
+      "visits": [
+        {
+          "id": "schmidt/sulfur",
+          "place": "Follow the sulfur",
+          "label": "Houston tour",
+          "locator": "Houston II · drone excursion, service plaza and port siding",
+          "note": "T.R. shows his guests a flooded neighborhood from the air. The lunch stop introduces Mohinder. On the waterfront a stockpile and a waiting train suggest where the recovered sulfur goes.",
+          "refs": [4]
+        },
+        {
+          "id": "schmidt/volley",
+          "place": "First volley",
+          "label": "Ranch visit",
+          "locator": "The Chihuahuan Desert · shaft tour and model rocket club",
+          "note": "Saskia sees polished steel under the piston. Outside, the children’s rocket meeting gives way to a real launch. T.R. explains why nets miles from the gun catch the returning hardware.",
+          "refs": [4]
+        },
+        {
+          "id": "schmidt/hire",
+          "place": "Test the ranch",
+          "label": "Back at his trailer",
+          "locator": "South Texas · breakfast and the red team offer",
+          "note": "After inspecting the hunter’s neatly sorted equipment, T.R. asks Rufus to think like someone trying to get past his security. Rufus agrees to go to the Flying S.",
+          "refs": [7]
+        },
+        {
+          "id": "schmidt/mine",
+          "place": "Above the pit",
+          "label": "Sneeuwberg",
+          "locator": "Sneeuwberg · T.R.’s model and the interrupted meeting",
+          "note": "From a helicopter Willem almost misses the launcher among the mining works. T.R. shows him a model with several launch sites. They have to leave under fire.",
+          "refs": [9]
+        },
+        {
+          "id": "schmidt/roof",
+          "place": "Clear the roof",
+          "label": "Emergency landing",
+          "locator": "St. Patrick’s · the hotel explosion and the hospital helipad",
+          "note": "The helicopter diverts from the hotel, which explodes behind them. The party helps clear the aircraft off the hospital roof so medical flights can land.",
+          "refs": [9]
+        },
+        {
+          "id": "schmidt/stay",
+          "place": "Willem stays",
+          "label": "At the airstrip",
+          "locator": "Rijsttafel · dinner, airlift and the transport planes",
+          "note": "Willem challenges T.R. over India’s exclusion from his plans. As Chinese forces arrive, Amelia boards the jet. Willem steps out of line and tells Bo he intends to keep an eye on him.",
+          "refs": [9]
+        },
+        {
+          "id": "schmidt/flash",
+          "place": "Lights out",
+          "label": "At dusk",
+          "locator": "Flying S · walk from the airfield to the gun",
+          "note": "Saskia and Jules are walking to the gun during a shift change. A flash casts a moving shadow and the power fails. T.R. offers shelter underground.",
+          "refs": [11]
+        },
+        {
+          "id": "schmidt/shaft",
+          "place": "Six levels down",
+          "label": "Morning below",
+          "locator": "Pina2bo II · Jules volunteers to look outside",
+          "note": "While drones herd workers elsewhere, four people shelter in the shaft. Jules goes to look. Saskia and T.R. wait by the hatch six levels down, ready to hide under the piston.",
+          "refs": [12]
+        },
+        {
+          "id": "schmidt/candles",
+          "place": "Candlelight",
+          "label": "Below the piston",
+          "locator": "Combustion Chamber · the candles and the opening hatch",
+          "note": "Saskia cites forecasts of crop failure. T.R. invokes a model with additional sites. She insists he listen to her. Light breaks across the blackened wall as protective suits arrive.",
+          "refs": [12]
+        },
+        {
+          "id": "schmidt/memorial",
+          "place": "A monument?",
+          "label": "Sunset",
+          "locator": "Queen of the Netherworld · Pippa and the photograph at the picnic table",
+          "note": "Pippa wonders what her films have cost her friend. Saskia invites her to finish the story. Mohinder shows T.R. a Punjabi monument. Saskia joins the discussion and starts her new job.",
+          "refs": [13]
+        }
+      ]
+    },
+    {
+      "name": "Laks",
+      "tint": "#724c81",
+      "major": true,
+      "note": "Two names travel ahead of Deep Singh. His uncle supplies the first and online spectators supply the second. His last decision turns on the sight of another person.",
+      "refs": [1, 5, 10, 11, 12, 13],
+      "stops": [
+        "Salmon runs",
+        "Giving oxygen",
+        "The practice pit",
+        "Five rivers",
+        "Finding a team",
+        "The high road",
+        "On the salt road",
+        "Big Fish",
+        "Blue Herons",
+        "A snowy flank",
+        "Over the crest",
+        "Back on his feet",
+        "Downstream",
+        "Night drive",
+        "Across by water",
+        "Cutting the nets",
+        "Someone below",
+        "The bracelet"
+      ],
+      "visits": [
+        {
+          "id": "laks/fraser",
+          "place": "Salmon runs",
+          "label": "Childhood",
+          "locator": "Pentapotamia · fishing with his father",
+          "note": "Deep Singh lays rivers over a map of relatives. Trips from Richmond now let his father visit family while Deep fishes. A joke about smoked salmon gives him his first public name, Laks.",
+          "refs": [1, 5]
+        },
+        {
+          "id": "laks/oxygen",
+          "place": "Giving oxygen",
+          "label": "Before Punjab",
+          "locator": "Pentapotamia · the Delhi langar",
+          "note": "His father sends stories of Sikh communities sharing oxygen. Laks volunteers in Delhi, contracts the disease himself and waits until he recovers to tell his family.",
+          "refs": [5]
+        },
+        {
+          "id": "laks/pit",
+          "place": "The practice pit",
+          "label": "Amritsar",
+          "locator": "Amritsar · digging the akhara and trying gatka",
+          "note": "Working the earth in the wrestling ground gives Laks a way to join in before his Punjabi catches up. He finds he already knows much of the gatka taught here.",
+          "refs": [5]
+        },
+        {
+          "id": "laks/five",
+          "place": "Five rivers",
+          "label": "On the plains",
+          "locator": "Chandigarh · river detours and Ranjit’s advice",
+          "note": "Laks makes his move to Chandigarh into a tour of Punjab’s rivers. He wants to test himself in full contact. Ranjit suggests the Himalayas.",
+          "refs": [5]
+        },
+        {
+          "id": "laks/band",
+          "place": "Finding a team",
+          "label": "In the hills",
+          "locator": "Himachal Pradesh · Gopinder, Ilham and the fellowship",
+          "note": "Gopinder’s sport requires him to husband his breath. The idea of making the trek as a group begins to give the volunteers a common purpose.",
+          "refs": [5]
+        },
+        {
+          "id": "laks/pass",
+          "place": "The high road",
+          "label": "Above Manali",
+          "locator": "Rohtang · taxis, snow and Pippa’s replay",
+          "note": "The party climbs on foot when the taxis can do no more. Pippa slows down footage of a staff fight. Sam warns Laks of the cost of losing his footing.",
+          "refs": [5]
+        },
+        {
+          "id": "laks/lake",
+          "place": "On the salt road",
+          "label": "Ladakh",
+          "locator": "The Line of Actual Control I · bus on the south shore of Pangong Tso",
+          "note": "Sam and Jay rush into trouble. Laks buys them time. The discovery that their opponents have oxygen helps turn the fight. Several cameras record the encounter.",
+          "refs": [5]
+        },
+        {
+          "id": "laks/fish",
+          "place": "Big Fish",
+          "label": "Back in camp",
+          "locator": "Big Fish · Pippa’s edit and Major Raju’s visit",
+          "note": "Pippa cuts the footage on the return bus. Major Raju greets Laks by the name circulating online and offers military backing to the volunteers.",
+          "refs": [5]
+        },
+        {
+          "id": "laks/herons",
+          "place": "Blue Herons",
+          "label": "Later contests",
+          "locator": "The Blue Herons · virtual inspection of the barracks",
+          "note": "The other side learns from the footage too. Studying the low ceiling of a disputed barracks, Laks thinks about what a rival with a long weapon can do in a confined space.",
+          "refs": [5]
+        },
+        {
+          "id": "laks/board",
+          "place": "A snowy flank",
+          "label": "At dawn",
+          "locator": "The Barracks · the feint and the snowboard",
+          "note": "A staged retreat draws fighters out of the building. Laks uses the slope to close on their leader, bringing a skill from the mountains above Vancouver to the encounter.",
+          "refs": [5]
+        },
+        {
+          "id": "laks/summit",
+          "place": "Over the crest",
+          "label": "After the battle",
+          "locator": "The Line of Actual Control II · cameras and concealed trucks",
+          "note": "Television drones are waiting for a triumph on the ridge. Laks sees soldiers and equipment in the next valley. He hears an intense sound inside his head and collapses.",
+          "refs": [5]
+        },
+        {
+          "id": "laks/walk",
+          "place": "Back on his feet",
+          "label": "Rehabilitation",
+          "locator": "Cyberabad · out of the tank and across the room",
+          "note": "Laks crosses to the window under medical supervision. Balance has become something he can test. When he asks about the expense of his treatment, he learns India still has a use for him.",
+          "refs": [10]
+        },
+        {
+          "id": "laks/smolt",
+          "place": "Downstream",
+          "label": "British Columbia",
+          "locator": "Coolattin, British Columbia · the conversation after the party",
+          "note": "Back among relatives Laks asks his uncle for a lift toward Trail. Where young Deep followed salmon upstream, he now proposes to leave like a young fish going downriver.",
+          "refs": [10]
+        },
+        {
+          "id": "laks/trail",
+          "place": "Night drive",
+          "label": "Before dawn",
+          "locator": "Trail · the wetsuit and the discussion in the Subaru",
+          "note": "Dharmender questions the young man changing into a wetsuit in his car. They can agree the monsoon is late without agreeing on what the Texas project has done. Before they part his uncle hands him the steel bracelet he took off while changing.",
+          "refs": [10]
+        },
+        {
+          "id": "laks/cross",
+          "place": "Across by water",
+          "label": "After the swim",
+          "locator": "The Columbia River · left bank, truck and service plaza",
+          "note": "Laks climbs out of the Columbia, walks south and hitches a ride. At a vast roadside stop he steps onto the moving walkway, still conscious of his unreliable balance.",
+          "refs": [10]
+        },
+        {
+          "id": "laks/nets",
+          "place": "Cutting the nets",
+          "label": "Attack begins",
+          "locator": "The Pecan Orchard · transfer from the truck and Raju’s camera crew",
+          "note": "Laks receives his orders and reaches the recovery nets. Major Raju has a crew record the damage. He wants a usable announcement as well as a disabled installation.",
+          "refs": [11]
+        },
+        {
+          "id": "laks/halt",
+          "place": "Someone below",
+          "label": "Near the shaft",
+          "locator": "Pina2bo II · the snakebite and the figure on the ladder",
+          "note": "Already limping from a bite, Laks sees a man emerge and disappear again. People are sheltering precisely where he expected no one. He stops. Three shots tear into his load.",
+          "refs": [12]
+        },
+        {
+          "id": "laks/kara",
+          "place": "The bracelet",
+          "label": "His last thought",
+          "locator": "Pina2bo II · the steel kara / Queen of the Netherworld · the report on the plane",
+          "note": "Silver dust spills from the torn pack. Laks fixes on his bracelet and the duty it represents. The return flight confirms his death from radiation outside the shaft.",
+          "refs": [12, 13]
+        }
       ]
     }
   ]

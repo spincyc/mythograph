@@ -1,6 +1,6 @@
 {
   "title": "Polostan",
-  "limits": "The preview fixes the first two scenes. The later stops follow chapter guides. Petrograd and Leningrad name one city. The Moscow pin locates the assignment, leaving the polo field to the south unplaced.",
+  "limits": "The US preview and the 2026 Russian translation overlap in Petrograd. Later chapters follow the translation. North Dakota stands for the state in the Fort Sickles chapters. The Moscow pin covers the city and nearby scenes, including the country strip and the polo ground to the south.",
   "routes": [
     {
       "name": "Dawn and Aurora",
@@ -32,9 +32,9 @@
           "id": "aurora/child",
           "place": "Petrograd",
           "label": "Her father’s choice",
-          "locator": "SuperSummary · chapter 2, Petrograd. Publisher’s synopsis on Everand",
-          "refs": [1, 0],
-          "note": "The guide calls the city of her childhood Petrograd. The synopsis uses its later name, Leningrad. Her father calls her Aurora.",
+          "locator": "Chapter 2 · 1920–23, names in the kommunalka",
+          "refs": [1],
+          "note": "The child learns to hear a political allegiance in an ordinary word. Papa chooses the revolutionary ship’s name. The heading gives the same city’s later name, Leningrad.",
           "links": [
             { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=child" },
             { "label": "Who knows the name?", "hash": "#bomb-light-names?item=father" }
@@ -43,21 +43,56 @@
         {
           "id": "aurora/interview",
           "place": "Magnitogorsk",
-          "label": "The interview",
-          "locator": "SuperSummary · chapter 3, the Special Department",
-          "refs": [1],
-          "note": "The questioners want to know why a girl brought up in Russia speaks English so well. Aurora tells them about Dawn.",
+          "label": "Two sets of papers",
+          "locator": "Chapter 3 · Tishenko and the stenographer",
+          "refs": [2],
+          "note": "An American interpreter with excellent Russian, or a Russian girl with suspicious English? Tishenko’s interview gives the Montana birth record and a second set of documents.",
           "links": [
-            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=interview" }
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=interview" },
+            { "label": "Who knows the name?", "hash": "#bomb-light-names?item=papers" }
+          ]
+        },
+        {
+          "id": "aurora/market",
+          "place": "Seattle",
+          "label": "Among the fishermen",
+          "locator": "Chapter 4 · 1924, the lodging by Pike Place",
+          "refs": [2],
+          "note": "Dawn’s father calls their lodgings a workers’ settlement. His friends have a less flattering description. In chapter 21 the fish market comes back to Aurora as a tank of trapped crabs.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=market" }
+          ]
+        },
+        {
+          "id": "aurora/clinic",
+          "place": "Magnitogorsk",
+          "label": "A summons",
+          "locator": "Chapter 5 · the walk from the American settlement to the clinic",
+          "refs": [2],
+          "note": "Fizmatov explains his family’s names on the walk. An appointment that looks like an ordinary check on her health leads to confinement and an interview with Dr Stasova.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=clinic" },
+            { "label": "Who knows the name?", "hash": "#bomb-light-names?item=brothers" }
           ]
         },
         {
           "id": "aurora/freight",
           "place": "Chicago",
           "label": "The freight train",
-          "locator": "SuperSummary · chapter 6, June 1932",
+          "locator": "Chapter 6 · June 1932, joining the veterans",
           "refs": [2],
-          "note": "Dawn joins her father and the veterans heading east on a freight train. The line connects cities schematically.",
+          "note": "Rail guards have ceased trying to keep veterans off the eastbound freights. Papa can answer questions about his service. He makes sure the other passengers in his group have their papers in order too.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=train" }
+          ]
+        },
+        {
+          "id": "aurora/junction",
+          "place": "Fort Wayne",
+          "label": "A day between trains",
+          "locator": "Chapter 6 · the junction and the Hooverville",
+          "refs": [2],
+          "note": "The men who live beside the tracks can identify a driver by his whistle. Their advice matters more here than a timetable. There will be another change before the capital.",
           "links": [
             { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=train" }
           ]
@@ -65,10 +100,10 @@
         {
           "id": "aurora/camp",
           "place": "Washington",
-          "label": "Outside the camp",
-          "locator": "SuperSummary · chapter 6, the Bonus Army and the tournament",
+          "label": "Beyond Camp Marks",
+          "locator": "Chapter 6 · from the camp to Fort Myer and the polo match",
           "refs": [2],
-          "note": "The veterans want their bonus. A different invitation comes to Dawn when Ida Colquhoun sees her ride.",
+          "note": "Papa wants information from the cavalry post. Riding opens other doors. Ida recognizes Dawn’s hat, asks about life at the camp and finds room for her in a women’s game.",
           "links": [
             { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=camp" }
           ]
@@ -77,9 +112,9 @@
           "id": "aurora/questions",
           "place": "Magnitogorsk",
           "label": "Shpak asks why",
-          "locator": "SuperSummary · chapter 7, January 1934",
+          "locator": "Chapter 7 · January 1934, the file on Silent Al",
           "refs": [2],
-          "note": "Shpak asks why she staged a death. Her answer takes him back to a federal agent who could recognize her.",
+          "note": "Shpak wants to know which girl he is dealing with. Aurora explains why a federal agent must believe Dawn dead. He turns to the time she spent in Chicago.",
           "links": [
             { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=shpak" }
           ]
@@ -88,9 +123,32 @@
           "id": "aurora/fair",
           "place": "Chicago",
           "label": "A second Chicago",
-          "locator": "SuperSummary · chapters 8 and 16, Chicago in 1933",
+          "locator": "Chapters 8 and 12 · the fair, the shoe booth and Dick",
           "refs": [2, 3],
-          "note": "The fair belongs to another year. Dawn watches an American balloon launch that she will be asked to describe in Russia.",
+          "note": "Visitors drawn to the fair give Dawn a reason to go too. She calls herself Glendive when the man from the shoe stall approaches. The job brings her back to the same X-ray machine.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=fair" },
+            { "label": "Who knows the name?", "hash": "#bomb-light-names?item=glendive" }
+          ]
+        },
+        {
+          "id": "aurora/ward",
+          "place": "North Dakota",
+          "label": "Papers in the bank",
+          "locator": "Chapter 10 · August 1933, the Kidds’ infirmary and the jail",
+          "refs": [2],
+          "note": "Ill on a westbound train, Dawn is taken off at Fort Sickles. Mrs Kidd finds two passports and the papers for a survivor’s allowance. While Dawn is in a cell the documents go into a bank vault.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=papers" }
+          ]
+        },
+        {
+          "id": "aurora/launch",
+          "place": "Chicago",
+          "label": "A falling balloon",
+          "locator": "Chapters 14 and 16 · Navy Pier, then Soldier Field",
+          "refs": [3],
+          "note": "The encounter with Silent Al on the pier makes the shared house unsafe. Later Dawn watches the balloon lose height over the stadium. She is on a train within a day.",
           "links": [
             { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=balloon" }
           ]
@@ -99,21 +157,78 @@
           "id": "aurora/dinner",
           "place": "Magnitogorsk",
           "label": "A question at dinner",
-          "locator": "SuperSummary · chapter 17, Central Hotel",
+          "locator": "Chapter 17 · the hotel, the American flight and the Fizmatovs",
           "refs": [3],
-          "note": "At dinner in February 1934 Beria asks Aurora about the Chicago balloon. Two young men here have names Owen will find useful, Proton and Elektron.",
+          "note": "Beria moves from asking about the American balloon to hearing the Fizmatovs explain why the neutron matters. Aurora has seen the stakes of a production race from the scaffold.",
           "links": [
             { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=dinner" },
             { "label": "Who knows the name?", "hash": "#bomb-light-names?item=brothers" }
           ]
         },
         {
+          "id": "aurora/jail",
+          "place": "North Dakota",
+          "label": "The escape behind the story",
+          "locator": "Chapter 18 · September, courthouse, river and Kidd house",
+          "refs": [3],
+          "note": "The bank raid draws attention away from Dawn. She rides out, climbs to the Kidds’ house and recovers the violin case. Against the story she imagines in print we see the ropes that let the gang get away.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=escape" },
+            { "label": "Who knows the name?", "hash": "#bomb-light-names?item=escape" }
+          ]
+        },
+        {
+          "id": "aurora/airstrip",
+          "place": "Magnitogorsk",
+          "label": "Before dawn",
+          "locator": "Chapter 19 · the call at the hotel and the waiting aircraft",
+          "refs": [3],
+          "note": "The knock at her door is an order to travel. Aurora’s first flight puts her in a cabin with both Beria and Shpak, the man who has just tortured her.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=flight" }
+          ]
+        },
+        {
+          "id": "aurora/fuel",
+          "place": "Kazan",
+          "label": "A refuelling stop",
+          "locator": "Chapter 19 · the landing on frozen ground",
+          "refs": [3],
+          "note": "The wheels wake Aurora. At Kazan the heated facilities surprise her as much as the flight. She starts to see how selectively the state distributes its comforts.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=flight" }
+          ]
+        },
+        {
+          "id": "aurora/stable",
+          "place": "Moscow",
+          "label": "Veronika looks up",
+          "locator": "Chapter 19 · rural strip outside Moscow and the converted stable",
+          "refs": [3],
+          "note": "The aircraft lands outside the city. Veronika recognizes the child from Petrograd. Beria wants more proof and orders Aurora to shoot Shpak. Her memory of Mrs Kidd supplies a second, delayed disclosure.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=stable" }
+          ]
+        },
+        {
+          "id": "aurora/parting",
+          "place": "Kyiv",
+          "label": "The end of an assignment",
+          "locator": "Chapter 20 · the separation recalled in Beria’s office",
+          "refs": [3],
+          "note": "Aurora and the Tribune correspondent part in Kyiv. What she saw of famine during the train journey sits uneasily beside Beria’s account of what the authorities are doing.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=parting" },
+            { "label": "Who knows the name?", "hash": "#bomb-light-names?item=svetlana" }
+          ]
+        },
+        {
           "id": "aurora/task",
           "place": "Moscow",
           "label": "Another assignment",
-          "locator": "SuperSummary · chapters 19–21, Moscow and the practice ground",
-          "refs": [3],
-          "note": "After a flight to a country house outside Moscow, Aurora works as an interpreter in the city. She learns her next target is Owen. She plays polo as Katya south of the city, beyond the pin.",
+          "locator": "Chapters 20–21 · the dossier, the Metropol and polo south of Moscow",
+          "refs": [3, 4],
+          "note": "Aurora watches Owen at the balloon launch and sees him console the bereaved Fizmatovs. South of the city she plays as Katya. Their last exchange turns a planned seduction into a wager on who will read his letters.",
           "links": [
             { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=katya" },
             { "label": "Who knows the name?", "hash": "#bomb-light-names?item=katya" }
@@ -121,19 +236,382 @@
         }
       ],
       "stops": [
-        "Sausalito", "Magnitogorsk", "Petrograd", "Magnitogorsk", "Chicago", "Washington", "Magnitogorsk",
-        "Chicago", "Magnitogorsk", "Moscow"
+        "Sausalito",
+        "Magnitogorsk",
+        "Petrograd",
+        "Magnitogorsk",
+        "Seattle",
+        "Magnitogorsk",
+        "Chicago",
+        "Fort Wayne",
+        "Washington",
+        "Magnitogorsk",
+        "Chicago",
+        "North Dakota",
+        "Chicago",
+        "Magnitogorsk",
+        "North Dakota",
+        "Magnitogorsk",
+        "Kazan",
+        "Moscow",
+        "Kyiv",
+        "Moscow"
       ],
       "major": true,
       "tint": "#913938",
-      "note": "One life in two countries. The return to each American scene interrupts the questioning in Russia.",
-      "refs": [0, 1, 2, 3]
+      "note": "Read across the cuts between countries. The American story repeatedly breaks into Aurora’s interrogations. The last return to Fort Sickles explains her first words to Bob.",
+      "refs": [0, 1, 2, 3, 4],
+      "aliases": [
+        "Dawn Rae Bjornberg", "Dawn Rae O’Faolain", "Aurora Maximovna Artemyeva", "Avrora", "Dawn Glendive",
+        "Svetlana", "Katya"
+      ]
+    },
+    {
+      "name": "Two Pacific crossings",
+      "visits": [
+        {
+          "id": "pacific/train",
+          "place": "Petrograd",
+          "label": "Leaving with Papa",
+          "locator": "Chapters 2–3 · end of childhood and Tishenko’s account of the railway",
+          "refs": [1, 2],
+          "note": "The girl who has been learning her way round the city leaves with her father. In the interview she confirms the Trans-Siberian journey. The transfer from Petrograd to the main line goes undescribed.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=rail" }
+          ]
+        },
+        {
+          "id": "pacific/east",
+          "place": "Vladivostok",
+          "label": "The freighter",
+          "locator": "Chapter 3 · Aurora confirms Tishenko’s reconstruction",
+          "refs": [2],
+          "note": "Vladivostok is the point of change from train to ship on the earlier trip. Her companion is her father. The far shore on this occasion is Washington State.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=rail" }
+          ]
+        },
+        {
+          "id": "pacific/land",
+          "place": "Seattle",
+          "label": "A Chicago train",
+          "locator": "Chapter 4 · Pike Place, the ride through Everett and the halt on the plains",
+          "refs": [2],
+          "note": "After a few weeks father and daughter take the Chicago train. Papa points out Everett on the way. A man in the car makes them switch to English before the train is brought to a sudden stop.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=market" }
+          ]
+        },
+        {
+          "id": "pacific/home",
+          "place": "Eastern Montana",
+          "label": "Life with Mama",
+          "locator": "Chapters 3–5 · the reunion on the train and Aurora’s western years",
+          "refs": [2],
+          "note": "Mama boards with her riders. The girl grows up among her relatives in eastern Montana and Wyoming. The regional marker represents that household’s range. The train stop has no fixed town here.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=riders" }
+          ]
+        },
+        {
+          "id": "pacific/out",
+          "place": "Sausalito",
+          "label": "The other direction",
+          "locator": "Prologue · the ferry deck, after breakfast",
+          "refs": [0],
+          "note": "In October 1933 Aurora proposes sailing by way of Yokohama to Vladivostok. Her offer to interpret would put Bob’s engineering experience to use on a project even larger than Gary.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=offer" }
+          ]
+        },
+        {
+          "id": "pacific/ashore",
+          "place": "Vladivostok",
+          "label": "With Overstreet",
+          "locator": "Chapter 17 · Aurora dresses for dinner and recalls disembarking",
+          "refs": [3],
+          "note": "A passing thought about bourgeois manners finally confirms that the two stepped off a ship here together. It leaves the Japanese call and the intermediate sea track unconfirmed.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=port" }
+          ]
+        },
+        {
+          "id": "pacific/siding",
+          "place": "Magnitogorsk",
+          "label": "The open platform",
+          "locator": "Chapter 1 · view north from the furnace, the passenger siding",
+          "refs": [0],
+          "note": "Aurora remembers getting off the train with the American party at a bare siding. On the scaffold she can now place that arrival in relation to the camps and works to the south.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=scaffold" }
+          ]
+        }
+      ],
+      "stops": ["Petrograd", "Vladivostok", "Seattle", "Eastern Montana", "Sausalito", "Vladivostok", "Magnitogorsk"],
+      "major": true,
+      "tint": "#70461e",
+      "note": "Follow family history in time order. The older voyage ends in Seattle. The second brings Bob and Aurora back to the Soviet Far East. The map breaks at the Pacific edges.",
+      "refs": [1, 2, 0, 3]
+    },
+    {
+      "name": "Bob’s workboat",
+      "visits": [
+        {
+          "id": "gate/curve",
+          "place": "Lombard Street",
+          "label": "The view opens",
+          "locator": "Prologue · The Golden Gate · walking down the curve",
+          "refs": [0],
+          "note": "Bob sees how fast a depot has grown up by the old fort. He disapproves of the people running the country and still feels a thrill at the scale of the work.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=crossing" }
+          ]
+        },
+        {
+          "id": "gate/ramp",
+          "place": "Barge ramp",
+          "label": "A pass for the Gate",
+          "locator": "Prologue · The Golden Gate · beyond the hospital and airfield",
+          "refs": [0],
+          "note": "Lorry traffic has broken up the paving. Dirt tracks fan out at the ramp. Bob can board a small craft here without waiting for a ferry.",
+          "links": []
+        },
+        {
+          "id": "gate/divers",
+          "place": "South tower",
+          "label": "Waiting for slack water",
+          "locator": "Prologue · The Golden Gate · first halt just off the point",
+          "refs": [0],
+          "note": "The first workers to get off are mostly divers. The south foundation still has to be cut out underwater.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=crossing" }
+          ]
+        },
+        {
+          "id": "gate/rivets",
+          "place": "North tower",
+          "label": "High steel",
+          "locator": "Prologue · The Golden Gate · the riveters disembark",
+          "refs": [0],
+          "note": "The north tower has already risen above its footing. Bob can hear the pneumatic guns from water level. The two halves of the bridge are at very different stages.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=crossing" }
+          ]
+        },
+        {
+          "id": "gate/forms",
+          "place": "Anchorage",
+          "label": "Another pour",
+          "locator": "Prologue · The Golden Gate · last workboat stop",
+          "refs": [0],
+          "note": "Bob waits while carpenters go up the stairs to move their forms. The concrete here will hold the pull of the cables.",
+          "links": []
+        },
+        {
+          "id": "gate/head",
+          "place": "Marin guns",
+          "label": "Past the batteries",
+          "locator": "Prologue · The Golden Gate · the path down to Sausalito",
+          "refs": [0],
+          "note": "He skirts the work by the shore, climbs past the gun emplacements and walks through army housing before he can descend into town.",
+          "links": []
+        },
+        {
+          "id": "gate/meal",
+          "place": "Diner",
+          "label": "A late recognition",
+          "locator": "Prologue · The Golden Gate · the opposite bench",
+          "refs": [0],
+          "note": "Dawn’s bearing has changed enough to delay recognition almost to the table. A stranger sitting down nearby makes Bob change the subject to the bridge.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=diner" },
+            { "label": "Who knows the name?", "hash": "#bomb-light-names?item=dawn" }
+          ]
+        },
+        {
+          "id": "gate/deck",
+          "place": "Ferry",
+          "label": "A cell in the fog",
+          "locator": "Prologue · The Golden Gate · Alcatraz ahead",
+          "refs": [0],
+          "note": "Now they can talk freely. Bob recognizes part of his own design on a barge going to Alameda. Aurora turns his pleasure in the work into a proposal about a Soviet mill.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=offer" }
+          ]
+        }
+      ],
+      "stops": ["Lombard Street", "Barge ramp", "South tower", "North tower", "Anchorage", "Marin guns", "Diner", "Ferry"],
+      "major": true,
+      "tint": "#3c4142",
+      "note": "A bridge pass gets Bob aboard the workboat going north. To travel together afterwards the pair take the ordinary ferry.",
+      "refs": [0]
+    },
+    {
+      "name": "The night brigade",
+      "visits": [
+        {
+          "id": "brigade/muster",
+          "place": "Warming shed",
+          "label": "Two in the morning",
+          "locator": "Chapter 1 · Magnitogorsk, Christmas Eve 1933 · the men recall Aurora joining them",
+          "refs": [0],
+          "note": "The men initially object to having a girl in the brigade. By the time they are on the furnace she can turn their leader’s military rhetoric into encouragement.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=scaffold" }
+          ]
+        },
+        {
+          "id": "brigade/scaffold",
+          "place": "Scaffold",
+          "label": "A dangerous view",
+          "locator": "Chapter 1 · Magnitogorsk, Christmas Eve 1933 · ice underfoot",
+          "refs": [0],
+          "note": "Steam freezes on the structure. Fizmatov’s calculation of the load it will take is little comfort to the climbers.",
+          "links": []
+        },
+        {
+          "id": "brigade/ladder",
+          "place": "Ladder",
+          "label": "A broken hammer",
+          "locator": "Chapter 1 · Magnitogorsk, Christmas Eve 1933 · Griaznov comes down",
+          "refs": [0],
+          "note": "Griaznov has metal in his eye. Tishenko questions what the hammer struck, as if a break in the tool might be evidence of sabotage.",
+          "links": []
+        },
+        {
+          "id": "brigade/ice",
+          "place": "Conveyor",
+          "label": "Through the ice",
+          "locator": "Chapter 1 · Magnitogorsk, Christmas Eve 1933 · Shaimat’s stone",
+          "refs": [0],
+          "note": "Fizmatov offers an explanation for the fracture. Shaimat passes the others with a rock that gets them through the blocked passage.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=scaffold" }
+          ]
+        },
+        {
+          "id": "brigade/front",
+          "place": "Open duct",
+          "label": "The end of the shift",
+          "locator": "Chapter 1 · Magnitogorsk, Christmas Eve 1933 · the welder at the unfinished end",
+          "refs": [0],
+          "note": "The man they have come to relieve has frozen to death. Shaimat saves himself from a fall by catching the power cable.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=welder" }
+          ]
+        },
+        {
+          "id": "brigade/base",
+          "place": "Foot of No. 4",
+          "label": "After the fall",
+          "locator": "Chapter 1 · Magnitogorsk, Christmas Eve 1933 · Aurora looks back at the furnace",
+          "refs": [0],
+          "note": "Aurora, Shaimat and Fizmatov spend half an hour at the foundation recovering the man’s remains. The story gives that work to us only when she is sitting down to eat.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=welder" }
+          ]
+        },
+        {
+          "id": "brigade/bread",
+          "place": "Dining Room 30",
+          "label": "Fifty grams",
+          "locator": "Chapter 1 · Magnitogorsk, Christmas Eve 1933 · Shaimat and the bread ration",
+          "refs": [0],
+          "note": "Shaimat wonders why she eats here when her card could get her a better meal. His compliment on her Russian draws the answer that opens the Petrograd story.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=child" }
+          ]
+        }
+      ],
+      "stops": ["Warming shed", "Scaffold", "Ladder", "Conveyor", "Open duct", "Foot of No. 4", "Dining Room 30"],
+      "major": true,
+      "tint": "#913938",
+      "note": "From a warm room to the exposed duct and back to a meal. Shaimat’s rescue and the loss of another worker give Aurora reason to refuse her bread.",
+      "refs": [0]
+    },
+    {
+      "name": "Scott Gronsky’s report",
+      "visits": [
+        {
+          "id": "gronsky/interpreter",
+          "place": "Moscow",
+          "label": "A translator arrives",
+          "locator": "Chapter 20 · Gronsky’s handwritten instructions and the flat",
+          "refs": [3],
+          "note": "Aurora dresses for the job as Svetlana. Scott’s excursion is going to put her duties to her employer and her duties to the authorities in conflict.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=cover" },
+            { "label": "Who knows the name?", "hash": "#bomb-light-names?item=svetlana" }
+          ]
+        },
+        {
+          "id": "gronsky/map",
+          "place": "Bryansk",
+          "label": "The schedule fails",
+          "locator": "Chapter 20 · about an hour beyond Bryansk",
+          "refs": [3],
+          "note": "Southwest of Moscow the map promises many ways forward. Trains that look like good connections on paper prove impossible to take. Thinly occupied carriages make a tail conspicuous.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=platform" }
+          ]
+        },
+        {
+          "id": "gronsky/kiev",
+          "place": "Kyiv",
+          "label": "After the wreck",
+          "locator": "Chapter 20 · the farmhouse, the freight cars and the parting in Kyiv",
+          "refs": [3],
+          "note": "A derailment frees the pair to walk out to a farmhouse. Inside they find a dead family. Back at the railway they see the passengers in the freight cars. The text names Kyiv where the two part company.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=parting" }
+          ]
+        },
+        {
+          "id": "gronsky/port",
+          "place": "Odesa",
+          "label": "His way out",
+          "locator": "Chapter 20 · Aurora recalls Scott’s route after Kyiv",
+          "refs": [3],
+          "note": "Gronsky goes home by way of Odesa. Aurora’s account of his departure establishes the port without identifying the ship, its itinerary or his next port of call.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=copy" }
+          ]
+        },
+        {
+          "id": "gronsky/filing",
+          "place": "Zagreb",
+          "label": "The origin on the file",
+          "locator": "Chapter 20 · Beria checks the document",
+          "refs": [3],
+          "note": "Beria gives Zagreb as the place from which the story was filed. The reader follows the copy here. No corresponding leg for Aurora or direct passenger connection follows.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=copy" }
+          ]
+        },
+        {
+          "id": "gronsky/desk",
+          "place": "Chicago",
+          "label": "A paper with a friend",
+          "locator": "Chapter 20 · Zhirkin asks about publication in the Tribune",
+          "refs": [3],
+          "note": "Beria says a contact in the paper will keep the report out of print. Scott has got the story past his watchers only to encounter an obstacle at the far end.",
+          "links": [
+            { "label": "Place the scene in time", "hash": "#bomb-light-timeline?event=copy" }
+          ]
+        }
+      ],
+      "stops": ["Moscow", "Bryansk", "Kyiv", "Odesa", "Zagreb", "Chicago"],
+      "major": true,
+      "tint": "#624485",
+      "note": "Track a reporter with his interpreter as far as Kyiv. The last two stops belong to the transmission and suppression of a story.",
+      "refs": [3]
     }
   ],
   "sources": [
     "https://www.everand.com/book/770430236/Polostan-Volume-One-of-Bomb-Light",
-    "https://www.supersummary.com/polostan/prologue-chapter-5-summary/",
-    "https://www.supersummary.com/polostan/chapters-6-10-summary/",
-    "https://www.supersummary.com/polostan/chapters-16-21-summary/"
+    "https://lapl.overdrive.com/media/10348872",
+    "Neal Stephenson, Полостан (Эксмо, 2026), trans. E. Dobrokhotova-Maykova, chapters 2–10, Petrograd through North Dakota; checked against an unofficial Russian transcription",
+    "Neal Stephenson, Полостан (Эксмо, 2026), trans. E. Dobrokhotova-Maykova, chapters 11–21, the Ural through the polo match; checked against an unofficial Russian transcription",
+    "https://thedilettantesdilemma.com/2026/04/12/polostan/"
   ]
 }

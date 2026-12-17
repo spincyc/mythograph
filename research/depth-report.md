@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 307 | 452 | 120 | 181 | 151 | 225 | 156 |
+| Current inventory | 759 | 311 | 448 | 116 | 181 | 151 | 222 | 154 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 260 | 0 | 12 | 0 | 11 | 18 |
+| Current inventory | 255 | 0 | 11 | 0 | 11 | 20 |
 
 ## Family medians
 
@@ -29,11 +29,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 14 | 79 | 0 | 0 | 10 | 11 |
+| land | Current inventory | 172 | 14 | 80 | 0 | 0 | 11 | 11 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 8 | 98 | 46 | 0 | 0 | 15 |
+| timeline | Current inventory | 163 | 9 | 98 | 47 | 0 | 0 | 15 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-284 sheets in 68 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+290 sheets in 70 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -76,6 +76,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `baroque-cycle-kin` | 0 → 8 | 0 → 42 | 0 | 0 | 0 | 3 → 13 | 0 | 0 | 1 → 0 | Pass |
 | `baroque-cycle-reckoning` | 0 | 0 | 0 | 68 → 85 | 0 | 5 → 9 | 0 | 0 | 0 | Pass |
 | `baroque-cycle-timeline` | 3 → 8 | 10 → 82 | 10 → 82 | 0 | 0 | 5 → 16 | 0 | 0 | 0 | Pass |
+| `bomb-light` | 2 → 10 | 14 → 80 | 0 | 0 | 27 → 38 | 12 → 17 | 11 → 69 | 65 → 73 | 3 → 0 | P1 |
+| `bomb-light-names` | 0 | 0 | 0 | 57 → 68 | 0 | 8 → 9 | 0 | 0 | 3 → 0 | Pass |
+| `bomb-light-timeline` | 2 → 9 | 19 → 64 | 19 → 60 | 0 | 0 | 9 → 13 | 0 | 0 | 3 → 0 | P1 |
 | `broken-empire` | 3 → 16 | 9 → 106 | 0 | 0 | 0 → 8 | 6 → 10 | 6 → 90 | 214 → 617 | 0 | Pass |
 | `broken-empire-caravan` | 1 → 11 | 3 → 69 | 0 | 0 | 8 | 1 → 5 | 2 → 58 | 140 → 541 | 0 | Pass |
 | `broken-empire-garden` | 1 → 8 | 7 → 65 | 0 | 0 | 0 | 1 → 5 | 6 → 57 | 214 → 321 | 0 | Pass |
@@ -237,6 +240,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `tacitus-kin` | 0 → 6 | 0 → 38 | 0 | 0 | 0 | 17 → 37 | 0 | 0 | 0 | Pass |
 | `tacitus-land` | 2 → 12 | 7 → 63 | 0 | 0 | 1 → 7 | 17 → 44 | 5 → 39 | 89 | 0 | Pass |
 | `tacitus-timeline` | 1 → 7 | 29 → 105 | 29 → 67 | 0 | 0 | 30 → 50 | 0 | 0 | 0 | Pass |
+| `termination-shock` | 3 → 14 | 12 → 77 | 0 | 0 | 2 → 24 | 6 → 18 | 9 → 63 | 95 → 265 | 0 | Pass |
+| `termination-shock-itinerary` | 0 | 0 | 0 | 10 | 0 | 2 → 8 | 0 | 0 | 0 | Pass |
+| `termination-shock-timeline` | 2 → 5 | 20 → 89 | 16 → 70 | 0 | 0 | 2 → 14 | 0 | 0 | 0 | Pass |
 | `the-last-light-of-the-sun` | 3 → 15 | 14 → 83 | 0 | 0 | 4 → 17 | 1 → 17 | 11 → 59 | 358 → 368 | 0 | Pass |
 | `the-last-light-of-the-sun-claim` | 0 | 0 | 0 | 46 → 58 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
 | `the-last-light-of-the-sun-kin` | 0 → 6 | 0 → 35 | 0 | 0 | 0 | 3 → 21 | 0 | 0 | 0 | Pass |

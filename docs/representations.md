@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,623 events and 1534 links each have a locator and at least one source. The 77 genealogies have 2609 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5108 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,718 events and 1543 links each have a locator and at least one source. The 77 genealogies have 2609 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5118 indexed stops.
 
 <!-- /guide -->
 
@@ -121,7 +121,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Anathem | [warp · narrative · 30](../data/anathem-timeline/geography.json) | — | [board · Was Jad aboard?](../data/anathem-witness/map.json) | — |
 | Argonautica | [chronicle · 55](../data/argonautica-timeline/geography.json) | — | [itinerary · Who keeps the Argo ashore?](../data/argonautica-itinerary/map.json) | — |
 | The Baroque Cycle | [warp · narrative · 82](../data/baroque-cycle-timeline/geography.json) | [57 / 16 / 16](../data/baroque-cycle-kin/geography.json) | [board · Three reckonings](../data/baroque-cycle-reckoning/map.json) | — |
-| Bomb Light | [warp · narrative · 19](../data/bomb-light-timeline/geography.json) | — | [board · Under another name](../data/bomb-light-names/map.json) | — |
+| Bomb Light | [warp · narrative · 60](../data/bomb-light-timeline/geography.json) | — | [board · Under another name](../data/bomb-light-names/map.json) | — |
 | Prince of Fools | [warp · narrative · 43](../data/broken-empire-garden-timeline/geography.json) | [20 / 1 / 13](../data/broken-empire-garden-kin/geography.json) | — | — |
 | The Broken Empire | [chronicle · 80](../data/broken-empire-timeline/geography.json) | [26 / 6 / 9](../data/broken-empire-kin/geography.json) | [board · Names, pages and votes](../data/broken-empire-voices/map.json) | — |
 | The Canterbury Tales | [chronicle · 80](../data/canterbury-tales-timeline/geography.json) | — | [board · Whose turn?](../data/canterbury-tales/map.json) | — |
@@ -187,7 +187,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Stormlight Archive | [chronicle · 130](../data/stormlight-timeline/geography.json) | [30 / 10 / 4](../data/stormlight-kin/geography.json) | [board · Two kinds of absence](../data/stormlight-accounts/map.json) | — |
 | The Epic of Sundiata | [chronicle · 20](../data/sundiata-timeline/geography.json) | — | [board · Who speaks first?](../data/sundiata/map.json) · [itinerary · Who offers shelter?](../data/sundiata-itinerary/map.json) | — |
 | Tacitus, Annals | [chronicle · 67](../data/tacitus-timeline/geography.json) | [33 / 12 / 7](../data/tacitus-kin/geography.json) | [board · Libo’s accusers](../data/tacitus/map.json) · [itinerary · Two returns from the Amisia](../data/tacitus-itinerary/map.json) | — |
-| Termination Shock | [braid · 16](../data/termination-shock-timeline/geography.json) | — | [itinerary · Houston twice over](../data/termination-shock-itinerary/map.json) | — |
+| Termination Shock | [braid · 70](../data/termination-shock-timeline/geography.json) | — | [itinerary · Houston, there and back](../data/termination-shock-itinerary/map.json) | — |
 | Terra Ignota | [chronicle · 15](../data/terra-ignota-timeline/geography.json) | [14 / 2 / 10](../data/terra-ignota-kin/geography.json) | [board · Within reach](../data/terra-ignota-witnesses/map.json) | — |
 | The Last Light of the Sun | [chronicle · 102](../data/the-last-light-of-the-sun-timeline/geography.json) | [31 / 6 / 14](../data/the-last-light-of-the-sun-kin/geography.json) | [board · First struck, first dead](../data/the-last-light-of-the-sun-claim/map.json) | — |
 | The Lions of Al-Rassan | [warp · narrative · 95](../data/the-lions-of-al-rassan-timeline/geography.json) | [36 / 9 / 15](../data/the-lions-of-al-rassan-kin/geography.json) | [board · Garcia’s defence](../data/the-lions-of-al-rassan-testimony/map.json) | — |

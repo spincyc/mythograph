@@ -51,13 +51,52 @@ test("The second prologue jumps past polo, then Part One turns back six years", 
   checkRoute(loadReader(), timeline, "#bomb-light-timeline?event=oslo", "oslo");
 });
 
-test("The only drawn journey is the freight train, and each return has its own address", () => {
-  assert.deepEqual(map.passages.filter(p => !p.break).map(p => [p.from, p.to]), [["Chicago", "Washington"]]);
+test("The two voyages have different companions and the Pacific stays open at both edges", () => {
+  const [, pacific] = map.books[0].routes;
+  assert.deepEqual(pacific.stops, ["Petrograd", "Vladivostok", "Seattle", "Eastern Montana", "Sausalito", "Vladivostok", "Magnitogorsk"]);
+  assert.match(pacific.visits[1].note, /father/);
+  assert.match(pacific.visits[5].locator, /Chapter 17/);
+  assert.ok(!map.books[0].routes.some(r => r.stops.includes("Yokohama")));
+  for (const [from, to] of [["Vladivostok", "Seattle"], ["Sausalito", "Vladivostok"], ["Front gate", "Inlet"]]) {
+    assert.ok(map.passages.find(p => p.from === from && p.to === to)?.break);
+  }
+  assert.ok(event("port").order > event("scaffold").order && event("port").t < event("scaffold").t);
+});
+
+test("The same balloon goes up twice and the first book ends with a proposal about letters", () => {
+  for (const name of ["Avrora", "Dawn Glendive", "Svetlana", "Katya"]) assert.ok(dawn.aliases.includes(name));
+  assert.equal(event("proton").t, event("ascent").t);
+  assert.ok(event("tea").order < event("ascent").order && event("tea").t > event("ascent").t);
+  assert.ok(event("katya").order < event("letters").order && event("letters").order < event("island").order);
+  assert.match(event("letters").locator, /chapter 21/);
+  assert.deepEqual(dispatches.stops.slice(-3), ["Paris", "Oslo", "Norway"]);
+  assert.equal(event("oslo").t, event("allier").t);
+  assert.ok(event("oslo").order < event("allier").order);
+  assert.ok(event("occupation").t > event("oslo").t);
+  assert.deepEqual(map.books[0].routes.find(r => r.name.includes("Gronsky")).stops,
+    ["Moscow", "Bryansk", "Kyiv", "Odesa", "Zagreb", "Chicago"]);
+});
+
+test("Only the two rail journeys and the flight join surveyed pins, and every return has an address", () => {
+  const legs = map.passages.filter(p => !p.break);
+  const sceneTop = Math.min(...map.geography.structures[0].points.map(([, y]) => y));
+  const survey = legs.filter(p => map.places.settlements[p.from][1] < sceneTop);
+  assert.deepEqual(survey.map(p => [p.from, p.to, p.mode]), [
+    ["Chicago", "Fort Wayne", "land"], ["Fort Wayne", "Washington", "land"],
+    ["Magnitogorsk", "Kazan", "air"], ["Kazan", "Moscow", "air"], ["Moscow", "Bryansk", "land"],
+  ]);
+  for (const p of legs) {
+    assert.ok(p.directed && p.via.length);
+    assert.equal(map.places.settlements[p.from][1] < sceneTop, map.places.settlements[p.to][1] < sceneTop);
+  }
   assert.match(map.passages.find(p => p.from === "Sausalito").break, /eleven weeks/);
   const reader = loadReader();
-  for (const route of [dawn, dispatches]) {
+  for (const w of [timeline, map]) for (const book of w.books) for (const route of book.routes) {
+    assert.deepEqual(route.visits.map(v => v.place), route.stops);
     for (const [i, v] of route.visits.entries()) {
-      assert.equal(reader.findVisit(map, v.id).index, i);
+      assert.ok(v.locator && v.note && v.refs.length && v.refs.every(j => book.sources[j]));
+      assert.equal(reader.findVisit(w, v.id).index, i);
+      if (w === timeline) continue;
       assert.ok(!i || map.passages.some(p => p.directed && p.from === route.stops[i - 1] && p.to === v.place));
       for (const link of v.links) {
         const { worldId, params } = reader.parseHashRoute(link.hash);

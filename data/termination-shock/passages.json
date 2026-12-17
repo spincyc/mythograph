@@ -3,7 +3,7 @@
     "from": "Final approach",
     "to": "Waco airport",
     "mode": "air",
-    "via": [[340.3,161], [340.3,213]],
+    "via": [[170.2,80.5], [170.2,106.5]],
     "directed": true
   },
   {
@@ -11,14 +11,14 @@
     "to": "River fork",
     "mode": "river",
     "via": [
-      [1250, 770],
-      [1207, 760],
-      [1130, 723],
+      [625, 385],
+      [603.5, 380],
+      [565, 361.5],
       "bridge",
-      [1013, 649],
-      [949, 586],
-      [904, 531],
-      [868, 472]
+      [506.5, 324.5],
+      [474.5, 293],
+      [452, 265.5],
+      [434, 236]
     ],
     "directed": true
   },
@@ -44,14 +44,14 @@
     "from": "Fence road",
     "to": "Waco airport",
     "mode": "land",
-    "via": [[272.3,267.4], [291.3,272.4]],
+    "via": [[136.2,133.7], [145.7,136.2]],
     "directed": true
   },
   {
     "from": "Waco airport",
     "to": "Waco Dam",
     "mode": "land",
-    "via": [[297.3,298.4], [284.3,325.4], [322.3,343.4], [371.3,359.4]],
+    "via": [[148.7,149.2], [142.2,162.7], [161.2,171.7], [185.7,179.7]],
     "directed": true
   },
   {
@@ -59,8 +59,8 @@
     "to": "River fork",
     "mode": "river",
     "via": [
-      [446,404], [511,370], [575,340], [599,354], [645,343], [684,361], [734,348], [748,356], [754,400], [784,430],
-      [801,436]
+      [223,202], [255.5,185], [287.5,170], [299.5,177], [322.5,171.5], [342,180.5], [367,174], [374,178], [377,200],
+      [392,215], [400.5,218]
     ],
     "directed": true
   },
@@ -68,7 +68,201 @@
     "from": "River fork",
     "to": "Suspension bridge",
     "mode": "river",
-    "via": [[868,472], [904,531], [949,586], [1013,649]],
+    "via": [[434,236], [452,265.5], [474.5,293], [506.5,324.5]],
+    "directed": true
+  },
+  {
+    "from": "College Station",
+    "to": "Hendrik’s house",
+    "directed": true,
+    "break": "Louisiana follows Willem across East Texas to his father’s house without tracing the drive."
+  },
+  {
+    "from": "Hendrik’s house",
+    "to": "Bonnet Carré",
+    "mode": "land",
+    "via": [[1143,71], [1162,73]],
+    "directed": true
+  },
+  { "from": "Bonnet Carré", "to": "New Orleans", "mode": "land", "via": [[1231,94], [1250,113]], "directed": true },
+  { "from": "New Orleans", "to": "ERDD channel", "mode": "land", "via": [[1252,129], [1260,141]], "directed": true },
+  { "from": "ERDD channel", "to": "Port Sulphur", "mode": "land", "via": [[1305,177]], "directed": true },
+  {
+    "from": "Port Sulphur",
+    "to": "Brazos camp",
+    "mode": "land",
+    "via": [
+      [1299,187], [1251,139], [1264,107], [1242,78], [1191,78], [1136,98], [1081,91], [1040,106], [945,111],
+      [906,102], [885,105]
+    ],
+    "directed": true
+  },
+  { "from": "Brazos camp", "to": "Sugar Land", "mode": "river", "via": [[874,147], [881,176]], "directed": true },
+  { "from": "Sugar Land", "to": "Houston hotel", "mode": "land", "via": [[938,180], [954,163]], "directed": true },
+  { "from": "Houston hotel", "to": "Service plaza", "mode": "air", "via": [[988,117], [960,89]], "directed": true },
+  {
+    "from": "Service plaza",
+    "to": "Sulfur wharf",
+    "directed": true,
+    "break": "Houston II changes from air to road before the wharf. The landing place and intervening drive are omitted."
+  },
+  { "from": "Amsterdam", "to": "Lake Como", "mode": "air", "via": [[779,326], [791,339]], "directed": true },
+  { "from": "Lake Como", "to": "Venice", "mode": "air", "via": [[845,340]], "directed": true },
+  { "from": "Venice", "to": "Brindisi", "mode": "air", "via": [[892,350], [916,367], [941,386]], "directed": true },
+  { "from": "Brindisi", "to": "Vadan", "mode": "air", "via": [[995,384]], "directed": true },
+  {
+    "from": "Vadan",
+    "to": "The Line",
+    "directed": true,
+    "break": "The Line resumes aboard the prince’s aircraft. The journey from the conference to the new plane is left open."
+  },
+  { "from": "Uncle Ed’s", "to": "Sneeuwberg", "mode": "air", "via": [[1171,356], [1230,332]], "directed": true },
+  { "from": "Sneeuwberg", "to": "St. Patrick’s", "mode": "air", "via": [[1312,354], [1263,375]], "directed": true },
+  { "from": "St. Patrick’s", "to": "Uncle Ed’s", "mode": "land", "via": [[1183,412], [1157,398]], "directed": true },
+  {
+    "from": "Uncle Ed’s",
+    "to": "St. Patrick’s",
+    "directed": true,
+    "break": "Rijsttafel starts at the hospital. The trip from Ed’s compound is omitted."
+  },
+  {
+    "from": "St. Patrick’s",
+    "to": "Tuaba airstrip",
+    "mode": "air",
+    "via": [[1267,419], [1288,435]],
+    "directed": true
+  },
+  { "from": "Delhi", "to": "Amritsar", "mode": "land", "via": [[207,867], [179,822], [165,786]], "directed": true },
+  { "from": "Amritsar", "to": "Beas bank", "mode": "land", "via": [[164,758]], "directed": true },
+  { "from": "Beas bank", "to": "Ravi bend", "mode": "land", "via": [[153,736], [128,728]], "directed": true },
+  {
+    "from": "Ravi bend",
+    "to": "Kashmir waters",
+    "directed": true,
+    "break": "Chandigarh names the two rivers but gives no road or separate stopping places in Kashmir."
+  },
+  {
+    "from": "Kashmir waters",
+    "to": "Ferozepur",
+    "directed": true,
+    "break": "Chandigarh skips the exact location of the checkpoint and the crossing on foot."
+  },
+  { "from": "Ferozepur", "to": "Chandigarh", "mode": "land", "via": [[173,831], [212,819]], "directed": true },
+  {
+    "from": "Chandigarh",
+    "to": "Manali",
+    "mode": "land",
+    "via": [[292,791], [320,768], [323,749]],
+    "directed": true
+  },
+  { "from": "Manali", "to": "Rohtang", "mode": "land", "via": [[286,685], [279,676], [294,672]], "directed": true },
+  {
+    "from": "Rohtang",
+    "to": "Pangong Tso",
+    "directed": true,
+    "break": "The journey in Ladakh intervenes between Rohtang and the volunteer bus. The lake marks the vicinity of the fight."
+  },
+  {
+    "from": "Pangong Tso",
+    "to": "Barracks",
+    "directed": true,
+    "break": "The Blue Herons moves on through a season of other engagements. No road from the lake to this valley is supplied."
+  },
+  { "from": "Barracks", "to": "Snow crest", "mode": "land", "via": [[390,529], [402,520]], "directed": true },
+  { "from": "Coolattin", "to": "Trail", "mode": "land", "via": [[545,572], [569,573]], "directed": true },
+  { "from": "Trail", "to": "Left bank", "mode": "river", "via": [[597,608], [558,633]], "directed": true },
+  { "from": "Left bank", "to": "Old bridge", "mode": "land", "via": [[589,676]], "directed": true },
+  {
+    "from": "Old bridge",
+    "to": "Truck stop",
+    "directed": true,
+    "break": "The Columbia River lets Laks sleep through the drive. The stop belongs farther down the highway, outside the scale of this inset."
+  },
+  {
+    "from": "Sulfur wharf",
+    "to": "Flying S strip",
+    "directed": true,
+    "break": "West Texas follows the conversations in the carriage. The rail line beyond Houston resumes here at the ranch."
+  },
+  {
+    "from": "Flying S strip",
+    "to": "Rail tunnel",
+    "mode": "land",
+    "via": [[1132,553], [1102,563]],
+    "directed": true
+  },
+  {
+    "from": "Rail tunnel",
+    "to": "Gun shaft",
+    "directed": true,
+    "break": "The Chihuahuan Desert cuts from the arrival of the train to a tour with a smaller party."
+  },
+  {
+    "from": "Gun shaft",
+    "to": "Open ground",
+    "directed": true,
+    "break": "The Chihuahuan Desert resumes two hours after the tour at the meeting of the rocket club."
+  },
+  {
+    "from": "Central",
+    "to": "Marble mine",
+    "mode": "land",
+    "via": [[933,687], [898,703], [922,730], [927,760], [906,791]],
+    "directed": true
+  },
+  { "from": "Marble mine", "to": "Valley road", "mode": "land", "via": [[886,775], [903,756]], "directed": true },
+  {
+    "from": "Valley road",
+    "to": "Containers",
+    "mode": "land",
+    "via": [[951,702], [983,686], [1012,669]],
+    "directed": true
+  },
+  { "from": "Containers", "to": "Unloading pit", "mode": "land", "via": [[1065,652], [1088,642]], "directed": true },
+  { "from": "Unloading pit", "to": "Sulfur pile", "mode": "land", "via": [[1112,630], [1123,620]], "directed": true },
+  { "from": "Pecan grove", "to": "Recovery nets", "mode": "air", "via": [[1259,862], [1183,872]], "directed": true },
+  {
+    "from": "Recovery nets",
+    "to": "Forced landing",
+    "mode": "air",
+    "via": [[1115,842], [1102,813]],
+    "directed": true
+  },
+  { "from": "Forced landing", "to": "Burning drone", "mode": "land", "via": [[1082,779]], "directed": true },
+  { "from": "Burning drone", "to": "Open ground", "mode": "land", "via": [[1115,739]], "directed": true },
+  {
+    "from": "Open ground",
+    "to": "Beside the shaft",
+    "mode": "land",
+    "via": [[1156,704], [1174,688]],
+    "directed": true
+  },
+  {
+    "from": "Flying S strip",
+    "to": "Gun shaft",
+    "mode": "land",
+    "via": [[1144,568], [1171,592], [1181,620]],
+    "directed": true
+  },
+  {
+    "from": "Gun shaft",
+    "to": "Level zero",
+    "mode": "land",
+    "via": [[1249,657], [1258,698], [1295,705]],
+    "directed": true
+  },
+  { "from": "Level zero", "to": "Chamber", "mode": "land", "via": [[1306,742], [1306,782]], "directed": true },
+  {
+    "from": "Chamber",
+    "to": "Flying S strip",
+    "directed": true,
+    "break": "The rescue and journey back to Houston intervene. Queen of the Netherworld opens during the return flight."
+  },
+  {
+    "from": "Flying S strip",
+    "to": "Terminal camp",
+    "mode": "land",
+    "via": [[1206,553], [1242,563]],
     "directed": true
   }
 ]

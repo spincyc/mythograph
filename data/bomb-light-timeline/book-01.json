@@ -1,24 +1,408 @@
 {
   "title": "Polostan",
-  "limits": "The opening scenes follow the preview. The chapter guides supply childhood and the later reversals. The September escape is a staged death.",
+  "limits": "The English samples overlap the 2026 Russian edition in Petrograd. Chapters 3–21 follow the translation, with the closing exchange also checked in English quotations. The two transpacific crossings have different companions.",
   "routes": [
     {
       "name": "The names of Aurora",
       "major": true,
       "tint": "#913938",
-      "note": "Read the interview before the flashbacks explain what the American story conceals.",
+      "note": "Follow the telling from the diner to the game. Each new audience has different grounds to recognize the same woman.",
+      "visits": [
+        {
+          "id": "names/diner",
+          "place": "Bob knows her",
+          "label": "October 1933",
+          "locator": "Prologue · Sausalito, October 1933",
+          "note": "Bob can supply the sound of the name because he has overheard father and daughter. His newspaper recollection is a separate kind of evidence.",
+          "refs": [0]
+        },
+        {
+          "id": "names/child",
+          "place": "Named Aurora",
+          "label": "1920–23",
+          "locator": "Chapter 2 · Petrograd, the ship and the word for dawn",
+          "note": "The family name acquires a second audience in Petrograd. The adults a child is introduced to hear a political association in it.",
+          "refs": [1]
+        },
+        {
+          "id": "names/interview",
+          "place": "Two files",
+          "label": "January 1934",
+          "locator": "Chapter 3 · Tishenko checks the Special Department record",
+          "note": "What was easy for Bob to accept requires a formal amendment to a file. An interpreter is being asked to translate her own history.",
+          "refs": [2]
+        },
+        {
+          "id": "names/riders",
+          "place": "Mama boards",
+          "label": "1924",
+          "locator": "Chapter 4 · the stopped train and the riders outside",
+          "note": "The man on the train needs the reunion to be audible. A spontaneous cry gives strangers the evidence of kinship he was hoping for.",
+          "refs": [2]
+        },
+        {
+          "id": "names/shpak",
+          "place": "Shpak asks",
+          "label": "January 1934",
+          "locator": "Chapter 7 · Silent Al and the problem of closing Dawn’s file",
+          "note": "The question has changed from what the authorities should call her to which of the two people in the record she believes herself to be.",
+          "refs": [2]
+        },
+        {
+          "id": "names/fair",
+          "place": "Glendive",
+          "label": "June 1933",
+          "locator": "Chapter 8 · the communal house and the Century of Progress",
+          "note": "The surname Glendive works in a business conversation. It is missing from the pair of official identities that so perplexed Tishenko.",
+          "refs": [2]
+        },
+        {
+          "id": "names/escape",
+          "place": "A death staged",
+          "label": "September 1933",
+          "locator": "Chapter 18 · the raid, the ride to the Kidd house and the fire",
+          "note": "The bank, courthouse and burning house furnish an account Dawn thinks a crime reporter could write. It can travel farther than an eyewitness.",
+          "refs": [3]
+        },
+        {
+          "id": "names/stable",
+          "place": "Third test",
+          "label": "February 1934",
+          "locator": "Chapter 19 · Veronika at the stable and Beria’s order",
+          "note": "Veronika supplies an independent identification. It satisfies only the first of the tests the men have arranged in the cold stable.",
+          "refs": [3]
+        },
+        {
+          "id": "names/cover",
+          "place": "Svetlana",
+          "label": "February 1934",
+          "locator": "Chapter 20 · the interpreter calls on Scott Gronsky",
+          "note": "The translator can present an education and a name together as a plausible explanation for what she knows.",
+          "refs": [3]
+        },
+        {
+          "id": "names/katya",
+          "place": "Katya at polo",
+          "label": "March 1934",
+          "locator": "Polostan · chapter 21, March 1934, practice ground south of Moscow · the private exchange",
+          "note": "A small vocabulary and a pronounced accent help create a player Owen will be tempted to address. Dropping both changes what the conversation can do.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "names/letters",
+          "place": "Write to me",
+          "label": "March 1934",
+          "locator": "Polostan · chapter 21, March 1934, practice ground south of Moscow · the last exchange before they gallop back",
+          "note": "Owen knows at once who else will be reading. Aurora proposes to put that certainty to use.",
+          "refs": [3, 4]
+        }
+      ],
       "stops": [
-        "Bob knows her", "On the scaffold", "Named Aurora", "Fluent English", "A freight train", "An invitation",
-        "Shpak’s question", "The balloon falls", "Beria asks", "A death staged", "Katya at polo"
+        "Bob knows her", "Named Aurora", "Two files", "Mama boards", "Shpak asks", "Glendive", "A death staged",
+        "Third test", "Svetlana", "Katya at polo", "Write to me"
       ],
       "refs": [0, 1, 2, 3, 4]
+    },
+    {
+      "name": "Family and freight",
+      "major": true,
+      "tint": "#815017",
+      "note": "Read back from the northern Pacific to the family, political and sporting connections that carry Dawn to Washington.",
+      "visits": [
+        {
+          "id": "west/school",
+          "place": "Grisha’s car",
+          "label": "Petrograd, 1920–23",
+          "locator": "Chapter 2 · the puddle, the streetcar and Veronika’s warning",
+          "note": "A streetcar conductor and a father redesign a child’s journey after a near miss. Their arrangement depends on somebody recognizing her at the square.",
+          "refs": [1]
+        },
+        {
+          "id": "west/rail",
+          "place": "Freighter",
+          "label": "Before Seattle, 1924",
+          "locator": "Chapter 3 · Tishenko reconstructs the journey with Papa",
+          "note": "The passenger is a child with her father. This Vladivostok crossing runs in the opposite direction to the later one with Bob.",
+          "refs": [2]
+        },
+        {
+          "id": "west/market",
+          "place": "Pike Place",
+          "label": "Seattle, 1924",
+          "locator": "Chapter 4 · the lodging by the market and the Chicago train",
+          "note": "In the carriage Papa can point out places from the history of labour. He has much less control over the visitor who follows him down the aisle.",
+          "refs": [2]
+        },
+        {
+          "id": "west/riders",
+          "place": "Mama boards",
+          "label": "1924",
+          "locator": "Chapter 4 · the stopped train and the riders outside",
+          "note": "A family waiting on horseback can break the continuity implied by the destination on a ticket.",
+          "refs": [2]
+        },
+        {
+          "id": "west/train",
+          "place": "Freight east",
+          "label": "June 1932",
+          "locator": "Chapter 6 · from Chicago to the wait at Fort Wayne",
+          "note": "Freight crews and the people living by the tracks make possible a much later journey with Papa, now one of the veterans.",
+          "refs": [2]
+        },
+        {
+          "id": "west/camp",
+          "place": "Polo invitation",
+          "label": "Washington, 1932",
+          "locator": "Chapter 6 · Camp Marks, Fort Myer and Ida’s invitation",
+          "note": "Information from the other side of the Potomac matters to the political organizers. Dawn’s apparent social success also gives her access.",
+          "refs": [2]
+        },
+        {
+          "id": "west/case",
+          "place": "Violin case",
+          "label": "Summer 1932",
+          "locator": "Chapter 6 · the Springfield barn with Silent Al",
+          "note": "The violin case can pass as ordinary luggage. From here on, its survival and the fate of the instrument itself are different questions.",
+          "refs": [2]
+        },
+        {
+          "id": "west/glassford",
+          "place": "Red banner",
+          "label": "Washington, summer 1932",
+          "locator": "Chapter 6 · the gas at Camp Glassford and the top floor",
+          "note": "Dawn goes towards the gas instead of following the retreat. The banner her father meant as a political signal serves to locate him.",
+          "refs": [2]
+        }
+      ],
+      "stops": [
+        "Grisha’s car", "Freighter", "Pike Place", "Mama boards", "Freight east", "Polo invitation", "Violin case",
+        "Red banner"
+      ],
+      "refs": [1, 2]
+    },
+    {
+      "name": "What the crossing omits",
+      "major": true,
+      "tint": "#305857",
+      "note": "Return to the Golden Gate and fill in the weeks over which the first chapter jumps.",
+      "visits": [
+        {
+          "id": "cross/crossing",
+          "place": "Workboat",
+          "label": "October 1933",
+          "locator": "Prologue · the two towers and the anchorage",
+          "note": "Bob begins on the San Francisco side. His route with the bridge workers accounts for why the meeting itself happens in Sausalito.",
+          "refs": [0]
+        },
+        {
+          "id": "cross/offer",
+          "place": "The offer",
+          "label": "October 1933",
+          "locator": "Prologue · the ferry and the steel on the barge",
+          "note": "A barge carrying something Bob designed gives Aurora a way to sound him out about a job on the other side of the world.",
+          "refs": [0]
+        },
+        {
+          "id": "cross/port",
+          "place": "Vladivostok",
+          "label": "After the ferry, 1933",
+          "locator": "Chapter 17 · Aurora’s recollection as she considers manners at dinner",
+          "note": "A thought at the hotel table confirms an arrival with the engineer. It need not settle every detail of the itinerary she proposed.",
+          "refs": [3]
+        },
+        {
+          "id": "cross/scaffold",
+          "place": "Snow on steel",
+          "label": "Christmas Eve 1933",
+          "locator": "Chapter 1 · Magnitogorsk, Christmas Eve 1933",
+          "note": "The railhead comes back as something Aurora can now identify from above. Her arrival belongs to the past of the chapter’s first scene.",
+          "refs": [0]
+        },
+        {
+          "id": "cross/welder",
+          "place": "The frozen man",
+          "label": "Christmas Eve 1933",
+          "locator": "Chapter 1 · unfinished duct and Dining Room 30",
+          "note": "The timing set down by an organizer has failed the men changing shifts. Aurora’s new work gives the promised industrial achievement a human cost.",
+          "refs": [0]
+        }
+      ],
+      "stops": ["Workboat", "The offer", "Vladivostok", "Snow on steel", "The frozen man"],
+      "refs": [0, 3]
+    },
+    {
+      "name": "The case against Dawn",
+      "major": true,
+      "tint": "#74467b",
+      "note": "Follow the questions back to Chicago and Fort Sickles. An event in one chapter often answers an earlier question about a later year.",
+      "visits": [
+        {
+          "id": "file/clinic",
+          "place": "Dr Stasova",
+          "label": "January 1934",
+          "locator": "Chapter 5 · the appointment, the ambulance and the ward",
+          "note": "The marks on Aurora’s arm are visible to the psychiatrist long before the reader sees what happened at the infirmary.",
+          "refs": [2]
+        },
+        {
+          "id": "file/rays",
+          "place": "A hypothesis",
+          "label": "February 1934",
+          "locator": "Chapter 9 · Fizmatov’s questions about X-rays",
+          "note": "Fizmatov’s explanation offers a way out of the language the Kidds imposed on her. Its force for Aurora exceeds what a reader can establish medically.",
+          "refs": [2]
+        },
+        {
+          "id": "file/papers",
+          "place": "The vault",
+          "label": "August 1933",
+          "locator": "Chapter 10 · Fort Sickles, Mrs Kidd’s search of the suitcase",
+          "note": "Illness has also exposed her family papers. The inquiry into her body becomes a fight over the right to administer her money.",
+          "refs": [2]
+        },
+        {
+          "id": "file/river",
+          "place": "The winch",
+          "label": "February 1934",
+          "locator": "Chapter 11 · on the ice of the Ural",
+          "note": "Shpak gives a procedural justification for violence. He claims that his own audience will mistrust an investigation that appears too easy.",
+          "refs": [3]
+        },
+        {
+          "id": "file/dick",
+          "place": "Dick’s notes",
+          "label": "July 1933",
+          "locator": "Chapter 12 · the lecture, the notebook and the mercury lamp",
+          "note": "The reader returns to a period when scientific language could serve as an invitation to spend another evening together.",
+          "refs": [3]
+        },
+        {
+          "id": "file/probe",
+          "place": "A secret?",
+          "label": "February 1934",
+          "locator": "Chapter 13 · repeated immersion and the question about stratospheric flight",
+          "note": "The question about aeronautics makes even a public spectacle suspect. Shpak is looking for a hidden source.",
+          "refs": [3]
+        },
+        {
+          "id": "file/pier",
+          "place": "Navy Pier",
+          "label": "July 1933",
+          "locator": "Chapter 14 · the shoe stall and Balbo’s arrival",
+          "note": "Silent Al is someone Dawn can pick out in a crowd precisely because she has worked with him. That recognition need not have been mutual.",
+          "refs": [3]
+        },
+        {
+          "id": "file/release",
+          "place": "Beria steps in",
+          "label": "February 1934",
+          "locator": "Chapter 15 · the change of interrogator and the dinner summons",
+          "note": "Beria’s invitation changes the setting of the inquiry. Aurora must still explain what she knows, this time to guests at dinner.",
+          "refs": [3]
+        },
+        {
+          "id": "file/balloon",
+          "place": "Soldier Field",
+          "label": "Late summer 1933",
+          "locator": "Chapter 16 · the launch and the valve failure",
+          "note": "The stadium is close enough to the stall for her to keep coming back. The eyewitness Beria needs was earning a living beside the field.",
+          "refs": [3]
+        },
+        {
+          "id": "file/dinner",
+          "place": "Beria asks",
+          "label": "February 1934",
+          "locator": "Chapter 17 · the American launch and the Fizmatovs at dinner",
+          "note": "The American attempt to reach the stratosphere now has listeners with reasons of their own to care about its failure.",
+          "refs": [3]
+        },
+        {
+          "id": "file/flight",
+          "place": "Via Kazan",
+          "label": "February 1934",
+          "locator": "Chapter 19 · Aurora’s first flight and the stop for fuel",
+          "note": "Beria has taken charge of the case and put the interrogator and the subject of the report on the same aircraft.",
+          "refs": [3]
+        }
+      ],
+      "stops": [
+        "Dr Stasova", "A hypothesis", "The vault", "The winch", "Dick’s notes", "A secret?", "Navy Pier",
+        "Beria steps in", "Soldier Field", "Beria asks", "Via Kazan"
+      ],
+      "refs": [2, 3]
+    },
+    {
+      "name": "Reporting to Beria",
+      "major": true,
+      "tint": "#255863",
+      "note": "A translator accompanies a reporter, then studies one. See what gets past each audience.",
+      "visits": [
+        {
+          "id": "readers/cover",
+          "place": "Svetlana",
+          "label": "February 1934",
+          "locator": "Chapter 20 · the interpreter calls on Scott Gronsky",
+          "note": "Scott must trust his interpreter sufficiently to tell her where he wants to go. The plan reaches her superior before the train leaves.",
+          "refs": [3]
+        },
+        {
+          "id": "readers/platform",
+          "place": "Blinds drawn",
+          "label": "February 1934",
+          "locator": "Chapter 20 · the stop near Ukraine and a woman on the platform",
+          "note": "The view is brief enough for the two observers to differ about it. Scott is already considering how a Chicago audience would read the scene.",
+          "refs": [3]
+        },
+        {
+          "id": "readers/parting",
+          "place": "The wreck",
+          "label": "February 1934",
+          "locator": "Chapter 20 · derailment, abandoned farm and freight wagons",
+          "note": "The interruption of rail traffic lets them go farther from supervision than the platform would allow. Evidence accumulates before they part.",
+          "refs": [3]
+        },
+        {
+          "id": "readers/copy",
+          "place": "No story",
+          "label": "February 1934",
+          "locator": "Chapter 20 · Beria on the Tribune and the new file",
+          "note": "Stopping a story can happen in an editor’s office overseas. The report’s path from Zagreb to Chicago helps explain Beria’s confidence.",
+          "refs": [3]
+        },
+        {
+          "id": "readers/proton",
+          "place": "Proton rises",
+          "label": "February 1934",
+          "locator": "Chapter 20 · the Soviet balloon leaves the aerodrome",
+          "note": "The task has changed from interpreting for a journalist to observing one at work. Her friendship with the aeronaut must stay invisible.",
+          "refs": [3]
+        },
+        {
+          "id": "readers/tea",
+          "place": "Condolences",
+          "label": "After the crash, 1934",
+          "locator": "Chapter 20 · the Metropol after the funeral and the walk round Revolution Square",
+          "note": "Owen’s condolences tell Aurora something that a file of clippings could hardly have conveyed about his conduct outside the press pack.",
+          "refs": [3]
+        },
+        {
+          "id": "readers/katya",
+          "place": "Katya at polo",
+          "label": "March 1934",
+          "locator": "Polostan · chapter 21, March 1934, practice ground south of Moscow · the private exchange",
+          "note": "The joke about the size of the field tests her reading of his prose. It is the sort of observation she has learned to expect.",
+          "refs": [3, 4]
+        }
+      ],
+      "stops": ["Svetlana", "Blinds drawn", "The wreck", "No story", "Proton rises", "Condolences", "Katya at polo"],
+      "refs": [3, 4]
     }
   ],
   "sources": [
     "https://www.everand.com/book/770430236/Polostan-Volume-One-of-Bomb-Light",
-    "https://www.supersummary.com/polostan/prologue-chapter-5-summary/",
-    "https://www.supersummary.com/polostan/chapters-6-10-summary/",
-    "https://www.supersummary.com/polostan/chapters-16-21-summary/",
-    "https://nealstephenson.substack.com/p/what-ive-been-up-to"
+    "https://lapl.overdrive.com/media/10348872",
+    "Neal Stephenson, Полостан (Эксмо, 2026), trans. E. Dobrokhotova-Maykova, chapters 2–10, Petrograd through North Dakota; checked against an unofficial Russian transcription",
+    "Neal Stephenson, Полостан (Эксмо, 2026), trans. E. Dobrokhotova-Maykova, chapters 11–21, the Ural through the polo match; checked against an unofficial Russian transcription",
+    "https://thedilettantesdilemma.com/2026/04/12/polostan/"
   ]
 }
