@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 409 have something drawn for them in the library: 321 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 285 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 411 have something drawn for them in the library: 323 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 283 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -404,8 +404,8 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | Twin Peaks · Season 2 | Mark Frost and David Lynch | [Atlas](https://spincyc.github.io/mythograph/#work/twin-peaks-season-2) | — | [Record](../data/works/media.json#L264) · [Evidence](readings/media.md#reading-433) · [Data](../data/plates/media.json) |
 | Twin Peaks · Fire Walk with Me | David Lynch and Robert Engels | [Atlas](https://spincyc.github.io/mythograph/#work/twin-peaks-fire-walk-with-me) | — | [Record](../data/works/media.json#L281) · [Evidence](readings/media.md#reading-434) · [Data](../data/plates/media.json) |
 | Twin Peaks · The Return | Mark Frost and David Lynch | [Atlas](https://spincyc.github.io/mythograph/#work/twin-peaks-the-return) | — | [Record](../data/works/media.json#L298) · [Evidence](readings/media.md#reading-435) · [Data](../data/plates/media.json) |
-| Ficciones | Jorge Luis Borges | — | — | [Record](../data/works/media.json#L316) · [Evidence](readings/media.md#reading-436) · [Data](../data/plates/media.json) |
-| Labyrinths | Jorge Luis Borges | — | — | [Record](../data/works/media.json#L333) · [Evidence](readings/media.md#reading-437) · [Data](../data/plates/media.json) |
+| Ficciones | Jorge Luis Borges | [Atlas](https://spincyc.github.io/mythograph/#work/ficciones) | — | [Record](../data/works/media.json#L316) · [Evidence](readings/media.md#reading-436) · [Data](../data/plates/media.json) |
+| Labyrinths | Jorge Luis Borges | [Atlas](https://spincyc.github.io/mythograph/#work/labyrinths) | — | [Record](../data/works/media.json#L333) · [Evidence](readings/media.md#reading-437) · [Data](../data/plates/media.json) |
 | Invisible Cities | Italo Calvino | — | — | [Record](../data/works/media.json#L350) · [Evidence](readings/media.md#reading-438) · [Data](../data/plates/media.json) |
 | The Trial | Franz Kafka | — | — | [Record](../data/works/media.json#L367) · [Evidence](readings/media.md#reading-439) · [Data](../data/plates/media.json) |
 | The Castle | Franz Kafka | — | — | [Record](../data/works/media.json#L385) · [Evidence](readings/media.md#reading-440) · [Data](../data/plates/media.json) |

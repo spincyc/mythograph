@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 409 have something drawn for them in the library: 321 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 285 are research notes in this repository and have no page in the reader.
+The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 411 have something drawn for them in the library: 323 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 283 are research notes in this repository and have no page in the reader.
 
 <!-- /guide -->
 
@@ -64,9 +64,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **97 literary and screen collections** contain **272 sheets** with 1,754 named regions and zones. Explore the 117 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 69 analytical diagrams](docs/representations.md).
+The **98 literary and screen collections** contain **273 sheets** with 1,762 named regions and zones. Explore the 118 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 69 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **368 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 778 local records, including 445 geographical selections, 300 timeline selections, 28 genealogy guides and 5 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **370 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 780 local records, including 447 geographical selections, 300 timeline selections, 28 genealogy guides and 5 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -187,7 +187,8 @@ The atlas sheets contain **368 distinct selections** across books, parts, season
 | [Lost · Below the Island](data/lost-below/map.json) | Elevation | 6 | 7 | 19 | 0 | 0 | 81 |
 | [Outer Wilds · Twenty-two Minutes](data/outer-wilds/map.json) | Elevation | 1 | 8 | 18 | 0 | 0 | 81 |
 | [Twin Peaks](data/twin-peaks/map.json) | Land | 4 | 7 | 17 | 0 | 1 | 75 |
-| **Total** |  | **445** | **1,051** | **8,939** | **1,558** | **1,878** | **30,321** |
+| [Ficciones · Labyrinths](data/borges-labyrinths/map.json) | Elevation | 2 | 8 | 20 | 0 | 0 | 87 |
+| **Total** |  | **447** | **1,059** | **8,959** | **1,558** | **1,878** | **30,408** |
 
 <!-- /guide -->
 
