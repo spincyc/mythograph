@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const { spawnSync } = require("node:child_process");
+const { execFileSync, spawnSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -202,6 +202,52 @@ test("engine/assets exposes fontsCSS, fontFiles, grainPNG, and tiered attachReli
   );
   assert.equal(skippedTier.relief, null);
 });
+
+test(
+  "hosted HD caching uses the master and encoder bytes, preserves either winner, and repairs damage",
+  { skip: !process.env.PYTHON && "Set PYTHON to an interpreter with requirements.txt installed" },
+  (t) => {
+    const { writeSheet } = require("../tools/build");
+    const { dir } = fixture(t);
+    const script = path.join(root, "tools/site-relief.py");
+    const cacheDir = path.join(dir, "generated");
+    const reliefCache = path.join(dir, "assets/relief-cache.json");
+    fs.mkdirSync(cacheDir);
+    fs.mkdirSync(path.join(dir, "data"));
+    const world = { id: "sample", land };
+    function emit(options) {
+      writeSheet(world, dir, {}, { cacheDir, reliefCache, pack: true, skipThumb: true, requireHD: true, ...options });
+      return fs.readFileSync(path.join(dir, "relief-hd/sample.webp"));
+    }
+
+    // Same terrain key, different verified masters. A lossless one-pixel WebP
+    // is smaller than the hosted encoding, a quality-100 WebP is larger.
+    for (const lossless of [true, false]) {
+      const source = execFileSync(process.env.PYTHON, ["-c",
+        "from PIL import Image; import sys; Image.new('RGB', (1, 1), (0, 1, 8)).save(" +
+        "sys.stdout.buffer, 'WEBP', lossless=sys.argv[1]=='true', quality=100)", String(lossless)]);
+      for (const tier of ["print", "web"]) {
+        const file = path.join(cacheDir, reliefCacheKey(world) + "-" + tier + ".webp");
+        fs.writeFileSync(file, source);
+        fs.writeFileSync(file + ".sha256", sha256(source));
+      }
+      const expected = execFileSync(process.env.PYTHON, [script], { input: source });
+      assert.equal(expected.equals(source), lossless);
+      assert.deepEqual(emit({ pack: false, ...offline }), source);
+      assert.throws(() => emit(offline), { code: "ENOENT" });
+      assert.deepEqual(emit(), expected);
+      assert.deepEqual(emit(offline), expected);
+
+      const key = sha256(Buffer.concat([source, fs.readFileSync(script)]));
+      const file = path.join(cacheDir, "relief-hd-cache", key + ".webp");
+      assert.deepEqual(fs.readFileSync(file), expected);
+      fs.writeFileSync(file, "corrupt");
+      assert.throws(() => emit(offline), { code: "ENOENT" });
+      assert.deepEqual(emit(), expected);
+      assert.deepEqual(emit(offline), expected);
+    }
+  },
+);
 
 test(
   "pure-NumPy relief.py renders dual-res WebP/JPEG deterministically, honors CLI flags, and repairs cache",
