@@ -47,6 +47,17 @@ const rust = "#ac4330", slate = "#46575b", gold = "#d59845", cobalt = "#24588e";
 const man = (x, y, options) => person(x, y, {scale: 4, tint: slate, ...options});
 const onFoot = (points, width = 8) => shape(ribbon(points, width, width), "roof", rust);
 const offset = ([x, y], dx, dy) => [x + dx, y + dy];
+// These are printed street elevations. Keep the ruled paper separate from
+// land.coast, and the water within its own scene, even in the relief styles.
+function frame(left, top, right, bottom, tint, paper) {
+  const corners = [[left,top,1,1],[right,top,-1,1],[right,bottom,-1,-1],[left,bottom,1,-1]];
+  const edge = corners.flatMap(([x,y,a,b],i)=>{
+    const pair = [[x,y+16*b],[x+16*a,y]];
+    return i%2 ? pair.reverse() : pair;
+  });
+  return group(paper && shape(edge,"interior",paper), line([...edge,edge[0]],1.5),
+    corners.map(([x,y,a,b]) => shape([[x,y+23*b],[x,y+14*b],[x+14*a,y],[x+23*a,y]],"roof",tint)));
+}
 // Plans run out in an empty arrowhead, a different mark even in Ink.
 function intention(x, y, length) {
   const head = x + length;
@@ -61,6 +72,50 @@ function stall(x, floor, tint, stock) {
       return shape([[a,floor-104],[a+20,floor-104],[b+24,floor-76],[b+12,floor-64],[b,floor-76]],
         "interior", i%2 ? "#f7e2b0" : tint);
     }), table(x,floor,{scale:4,w:38}), stock);
+}
+// Chapter 1, the dusty window, the worn dresser, then breakfast downstairs.
+function rooms() {
+  return group(
+    shape([[244,176],[277,176],[166,256],[91,256]],"interior","#f6d495"),
+    K.window(244,176,33,63,{style:"flat"}),shape(box(238,239,45,4),"roof",slate),
+    bed(145,256,{scale:4}),
+    shape(box(283,211,60,45),"roof","#73442c"),
+    shape(box(280,207,66,5),"roof","#94603d"),
+    times(3,i=>group(shape(box(286,214+13*i,54,11),"masonry","#bb8157"),
+      shape(ring(313,219+13*i,3,2,8),"metal",gold))),
+    table(211,364,{scale:4,w:29}),
+    shape([[183,320],[232,320],[224,327],[188,327]],"interior","#d1a56b"),
+    [198,217].map(x=>group(shape(ring(x,317,11,5,12),"interior","#fffaf0"),
+      shape(ring(x,315,5,4,10),"interior",gold))),
+    shape([[239,326],[239,318],[244,313],[252,313],[258,318],[258,326]],"roof","#54392d"),
+    man(128,364,{pose:"point",scale:4.6,tint:"#5c4434"}),
+    man(320,364,{pose:"carry",dress:"gown",flip:true,tint:rust}),
+  );
+}
+
+function brickwork(x, y) {
+  const brick = ["#c8885c","#b47857","#a9664f","#b47857"];
+  return group(shape(box(x,y,118,135),"masonry","#81513b"),
+    times(9,i=>times(4+i%2,j=>{
+      const left = 30*j - (i%2)*15;
+      const start = Math.max(left,0), end = Math.min(left+28,118);
+      return shape(box(x+start,y+15*i,end-start,13),"masonry",brick[(i+j)%4]);
+    })));
+}
+
+// The dark face and the lighter coping follow the same mitred corners.
+function blindAlley(wall) {
+  const cap = ribbon(wall,35), n = wall.length;
+  const joint = (i,t) => [i,2*n-i-1].map((v,j) => {
+    const [x,y] = cap[v], [u,w] = cap[v+(j ? -1 : 1)];
+    return [x+t*(u-x),y+t*(w-y)];
+  });
+  return group(shape(ribbon(wall,47),"foundation","#664233","diagonal"),
+    shape(cap,"masonry","#b27755","brick"),
+    wall.slice(1).map((p,i) => {
+      const count = Math.round(K.dist(wall[i],p)/39);
+      return times(count,j=>line(joint(i,j/count),1.4));
+    }));
 }
 function warden() {
   const anchors = {
@@ -77,28 +132,25 @@ function warden() {
     offset(lane,-24,53),offset(end,59,53),offset(end,59,-53),offset(lane,21,-53),
     offset(turn,27,-50),offset(mouth,-14,-50),offset(bend,-25,-44)];
   const scene = group(
+    frame(30,38,1370,split-18,slate),frame(30,split+18,1370,922,rust),
     pub, K.stairs(349,floor,84,104,12,{flip:true}),
-    K.window(244,room[1]-84,33,63,{style:"flat"}), bed(145,room[1],{scale:4}),
-    table(211,floor,{scale:4,w:29,laid:true}), man(128,floor,{pose:"point",scale:4.6,tint:"#5c4434"}),
-    man(320,floor,{pose:"carry",dress:"gown",flip:true,tint:rust}),
-    shape(box(54,floor,686,10),"foundation",slate,"diagonal"),
-    shape(box(655,floor-135,118,135),"masonry","#b47857","brick"),
+    rooms(),shape(box(54,floor,719,10),"foundation",slate,"diagonal"),
+    brickwork(655,floor-135),
     man(717,floor,{pose:"hold",hat:"brim",flip:true}), man(640,floor,{tint:rust}),
-    times(3,i=>line(ring(686-19*i,288-21*i,6+3*i,5+3*i,18),1.8,"rail")),
+    times(3,i=>line(ring(686-19*i,288-21*i,6+3*i,5+3*i,18),1.8)),
     onFoot([room,[349,room[1]],stairs,earl],5), onFoot([earl,wall]),
     intention(796,floor,238),
     // The water belongs to Mac’s account. It has its own edge.
-    line([[1088,130],[1088,401]],1.8,"rail"),
-    shape(box(1142,216,54,161),"water","#63939a","wave"),
-    line([[1135,216],[1135,378]],2),line([[1203,216],[1203,378]],2),
+    frame(1088,84,1350,440,slate,"#f0e2ba"),
+    shape(box(1130,216,64,161),"water","#63939a","wave"),
+    [1118,1194].map(x=>shape(box(x,216,12,161),"foundation",slate,"brick")),
     times(3,i=>line([[1230+i*25,265],[1252+i*25,289],[1230+i*25,313]],3,"deck")),
     stall(stand[0],lower,rust,shape([[208,767],[212,786],[257,786],[262,767]],"metal","#634335")),
     times(2,i=>line(smooth([[220+i*23,763],[217+i*23,754],[224+i*23,748]],4),1.5)),
     man(344,lower,{flip:true,tint:rust,pose:"reach"}),intention(507,596,380),
-    shape(ribbon(returnWall,47,47),"masonry","#875845","brick"),
-    line(returnWall,1.8,"rail"),onFoot(alley,11),
+    blindAlley(returnWall),onFoot(alley,11),
     shape(ring(...end,23,23,28),"roof",rust),shape(ring(...end,12),"interior","#f5d8a1"),
-    line([[1100,673],[1100,889]],2,"rail"),
+    frame(1100,638,1350,901,rust,"#f0e2ba"),
   );
   const places = {
     settlements: {
@@ -108,8 +160,8 @@ function warden() {
     titles: {
       "Late morning": [216,81,0,22,"plain"], "One block east": [542,326,0,22,"warning"],
       "Towards the docks": [908,335,0,22,"plain"],
-      "Mac’s report": [1221,166,0,28,"warning"], "East of the canal": [1220,416,0,19,"plain"],
-      "Rival dealers": [1281,241,0,18,"plain"],
+      "Mac’s report": [1219,139,0,28,"warning"], "East of the canal": [1219,414,0,22,"plain"],
+      "Rival dealers": [1274,241,0,19,"plain"],
       "Afternoon errands": [237,551,0,23,"region"], "No streets named": [237,592,0,21,"plain"],
       "Early evening": [233,676,0,23,"plain"], "Still to see Yancey": [686,563,0,28,"plain"],
       "Near the Old City": [1092,603,0,22,"region"], "The walk stops": [1231,729,0,24,"plain"],
@@ -137,7 +189,7 @@ function warden() {
       "Follow the solid path to Mac, then start again at the food stand. Both open arrows point to plans. The canal appears only in Mac’s account. The solid path stops in the blind alley.",
       {chart:"land",survey:true,climate:"none",panels:{y:[split]},cartouche:[619,92],compass:[928,143],allEstimated:true},
       [route],"Two schematic scenes. East runs to the right on the upper walk. The lower turn, street widths, clothing and building shapes are imagined. The afternoon supplies no connecting street."),
-    anchors, places, scene, land:{coast:[box(0,0,1400,split),box(0,split,1400,960-split)]},
+    anchors, places, scene, land:{coast:[]},
     passages:[
       {from:"Warden’s room",to:"Staggering Earl",via:[[349,room[1]],stairs]},
       {from:"Staggering Earl",to:"Mac’s wall",via:[[520,floor]]},
@@ -146,6 +198,25 @@ function warden() {
       {from:"Food stand",to:"Shortcut",via:alley.slice(1,-1)},
     ],
   };
+}
+
+// The elevated train is seen head on. The red sigils belong to the metal
+// platform. The wooden cabin travels above it and the walkers stay below.
+function cabin(x,base) {
+  return K.place(group(
+    shape([[-70,0],[-70,-63],[-62,-79],[-44,-85],[44,-85],[62,-79],[70,-63],[70,0]],
+      "masonry","#995032","horizontal"),
+    shape([[-78,-60],[-69,-81],[-42,-91],[42,-91],[69,-81],[78,-60],[69,-60],
+      [61,-73],[40,-80],[-40,-80],[-61,-73],[-69,-60]],"roof",slate),
+    shape(box(-79,-11,158,11),"roof","#683c2a"),
+    [-44,0,44].map(u=>group(
+      K.arch(u-17,-69,34,45,{style:"vault",tint:slate}),
+      K.window(u-14,-65,28,38,{style:"vault",bars:false,tint:"#f2cf85"}),
+      line([[u,-64],[u,-27]],1.7))),
+    shape(box(-73,-22,146,6),"metal",gold),
+    shape(ring(0,-20,11,11,16),"metal",slate),
+    shape(ring(0,-20,7,7,12),"glass","#fff2be"),
+  ),x,base);
 }
 
 // The rail platform crosses the walk end-on. The path never climbs onto it.
@@ -157,9 +228,31 @@ function highLine(x, y) {
     const u = x+i*88;
     return group(shape([[u-10,y],[u-5,top+41],[u+5,top+41],[u+10,y]],"metal",slate),
       line([[u,top+105],[u-50*i,top+43]],5), shape(box(u-17,y-26,34,26),"foundation",slate));
-  }), shape(box(left,top,234,55),"metal",slate,"diagonal"),
+  }), cabin(x,top-18),shape(box(left,top,234,55),"metal",slate,"diagonal"),
+  shape(box(left-4,top-3,242,8),"roof","#2c3d43"),
+  shape(box(left-4,top+53,242,5),"roof","#2c3d43"),
+  line([[left+13,top+14],[left+221,top+14]],1.5),
   times(6,i=>sigil(left+21+i*38,top+34)),line([[left,top-18],[left+234,top-18]],3),
   times(13,i=>line([[left+19.5*i,top-18],[left+19.5*i,top]],2)));
+}
+
+// Day 1, into Low Town. Give the cliffs their own profile in the elevation.
+// A hill in land.json would instead rise behind the sky, labels and street.
+function ramparts(base) {
+  const rim = [[686,352],[714,345],[722,351],[748,331],[811,309],[826,301],
+    [858,303],[877,291],[915,295],[926,289],[940,291],[957,279],[1012,287]];
+  const shacks = [[735,425],[811,399],[884,370],[966,357],[858,465],[938,430]];
+  return group(K.ground(rim,base,{tint:"#c5a16e"}),
+    K.strata(rim,base,[61,110,193],{wobble:17,tints:["#af8157","#936349","#775340"]}),
+    rim.slice(0,-1).map(([x,y],i) => {
+      const width = rim[i+1][0]-x;
+      return shape([[x,y],[x+width*.62,y+31],[x+width*.45,y+62],[x+width*.83,y+104],
+        [x+width*.2,y+168],[x+width*.35,y+96]],"roof",i%2?"#b28a60":"#9c704f","diagonal");
+    }),
+    shacks.map(([x,y],i)=>group(
+      [-1,1].map(d=>shape([[x+25*d,y],[x+10*d,y+20],[x+10*d,y]],"roof","#5c4434")),
+      shape(box(x-31,y,62,5),"roof",slate),
+      hut(x,y,{scale:2.3,tint:i%2?"#d8bd90":"#ad7f5c",thatch:i%2?"#886042":"#c49353"}))));
 }
 function tower(x,y) {
   // One continuous blue face with the only surface marks at street level.
@@ -183,7 +276,6 @@ function geraldine() {
   const {quay,rail,canal,alley,fish:counter,court} = anchors;
   const water = "#598c94";
   const close = [quay,rail,canal,alley,counter,court];
-  const cliff = [[686,352],[748,331],[826,301],[915,295],[957,279],[1012,287]];
   const wren = {skin:"#80523d",tint:slate,hat:"brim"};
   const guide = {skin:"#ab714c",tint:rust,hat:"cap"};
   const place = {
@@ -193,9 +285,9 @@ function geraldine() {
       Fishmonger:spot(counter,0,41), "Tower courtyard":spot(court,0,41),
     },
     titles: {
-      "His accent gives nothing away": [456,394,0,22,"plain"],
+      "His accent gives nothing away": [417,328,0,22,"plain"],
       "Beggar’s Ramparts": [853,252,0,24,"region"],
-      "Fifteen years away?": [460,334,0,29,"warning"],
+      "Fifteen years away?": [417,286,0,29,"warning"],
       "The Crane": [1053,137,0,39,"warning"], "He knows the name": [1053,182,0,22,"plain"],
       "Oysters and eels": [173,523,0,23,"plain"], "An easy mark": [233,826,0,32,"plain"],
       "A turn he seems to know": [678,826,0,31,"plain"], "His smile goes": [1145,826,0,36,"warning"],
@@ -203,10 +295,13 @@ function geraldine() {
       "Then he gives his own name": [1145,875,0,22,"plain"],
     },
     details: {"Sigils": [461,514,2,"landmark"], "Stevedores": [621,571,2,"port"], "Graffiti": [1300,602,2,"landmark"]},
-    regions: {"Leaving the water":panel(0,289,712,789),"The tower court":panel(677,36,1400,755)},
+    regions: {"Leaving the water":panel(0,240,712,750),"The tower court":panel(677,36,1400,750)},
   };
   const scene = group(
-    K.water(34,y+7,114,67,{tint:water}),boat(91,y+12,{scale:3,crew:0,oars:false}),
+    frame(26,38,1374,750,slate),
+    K.water(41,y+7,107,61,{tint:water}),boat(91,y+12,{scale:3,crew:0,oars:false}),
+    shape(box(143,y-21,11,21),"roof",slate),shape(box(141,y-24,15,5),"metal",slate),
+    line(smooth([[128,y-9],[139,y-4],[151,y-19]],4),2),
     shape(box(147,y,1210,15),"masonry",slate,"brick"),
     shape(box(145,y,13,68),"foundation",slate),
     crowd(222,y,{n:9,w:39,scale:3.7,tint:"#785744"}),
@@ -216,15 +311,12 @@ function geraldine() {
     K.water(558,y-37,131,34,{tint:water}),
     shape(box(579,y-37,109,8),"roof",slate),[-1,1].map(i=>shape(box(628+i*39,y-29,7,29),"roof",slate)),
     man(595,y-37,{pose:"point"}),man(664,y-37,{pose:"spread",tint:"#75452f"}),barrel(626,y-37,{scale:4}),
-    K.ground(cliff,y,{tint:"#c5a16e"}),
-    [[742,413],[824,392],[902,370],[962,361],[861,458],[947,435]]
-      .map(([x,v],i)=>hut(x,v,{scale:2.6,tint:i%2?"#d8bd90":"#997152"})),
+    ramparts(y),
     [[755,3,4],[884,2,-5],[970,3,3],[1058,3,-6]].map(([x,floors,tilt])=>
       house(x,y,{floors,tilt,scale:3,w:26,floor:20,chimney:false,lit:false,tint:"#d4bf99",roofTint:"#85543a"})),
     stall(counter[0],y,water,[-30,30].map(d=>fish(counter[0]+d,y-42,{scale:1.7}))),
     tower(court[0]+120,y),man(court[0]-29,y,{...guide}),man(court[0]+22,y,{...wren,pose:"reach"}),
-    line([[56,754],[1343,754]],1.2,"rail"),
-    [430,928].map(x=>line([[x,793],[x,892]],1.2,"rail")),
+    frame(26,771,425,916,slate),frame(440,771,917,916,slate),frame(932,771,1374,916,rust),
     onFoot(close,6),
   );
   const route = walk(story,"Geraldine","Day 1 · She sets out to sell a stranger the help of a local. He leads the way.",[
@@ -246,9 +338,9 @@ function geraldine() {
   return {
     ...sheet(story,"","The traveller leads",
       "Read from the boat to the blue spire. His accent eludes her. The turn looks familiar to him. At the tower he can supply a name she has forgotten.",
-      {chart:"land",survey:true,climate:"none",cartouche:[258,105],compass:[670,132],allEstimated:true},
-      [route],"A schematic street elevation. Only the walk from the north–south high line to the canal is fixed eastward. The spire is blue in the story. Its shape, all widths and heights and the arrangement of stalls and houses are imagined."),
-    anchors, places:place, scene, land:{coast:[box(0,0,1400,960)]},
+      {chart:"land",survey:true,climate:"none",panels:{y:[760]},cartouche:[258,105],compass:[670,132],allEstimated:true},
+      [route],"A schematic street elevation. Only the walk from the north–south high line to the canal is fixed eastward. The spire is blue in the story. Its shape, the cabin design, all widths and heights and the arrangement of stalls and houses are imagined."),
+    anchors, places:place, scene, land:{coast:[]},
     passages:route.stops.slice(1).map((to,i)=>({from:route.stops[i],to,via:[[(close[i][0]+close[i+1][0])/2,y]]})),
   };
 }

@@ -25,10 +25,29 @@ function checkReading(title, walk, time, board) {
   assert.deepEqual(time.books[0].routes[0].stops, time.geography.events.map(e=>e.name));
 }
 
+function elevationWater(walk) {
+  const { structures, panels } = walk.geography;
+  assert.ok(structures.length >= 120);
+  assert.deepEqual(walk.land.coast, []);
+  assert.equal(panels.y.length, 1);
+  const [split] = panels.y;
+  for (const {points} of structures) {
+    assert.ok(points.every(([,y])=>y < split) || points.every(([,y])=>y > split), "keep the gutter clear");
+  }
+  return structures.filter(s=>s.kind === "water").map(s=>s.points);
+}
+
 describe("Low Town · Warden’s errands", () => {
   const [walk,time,alleys] = companion("low-town","low-town","low-town-timeline","low-town-alleys");
   const route = walk.books[0].routes[0], visits = indexed(route.visits);
   const events = indexed(time.geography.events), marks = indexed(alleys.geography.spec);
+
+  test("The reported canal stays in its own inset beyond both walks", () => {
+    const water = elevationWater(walk);
+    const east = Math.max(...Object.values(walk.places.settlements).map(([x])=>x));
+    assert.equal(water.length, 1);
+    assert.ok(water[0].every(([x,y]) => x > east && y < walk.geography.panels.y[0]));
+  });
 
   test("The docks and Yancey stay ahead of him, with no street across the afternoon", () => {
     checkReading("Low Town",walk,time,alleys);
@@ -59,6 +78,18 @@ describe("The Soft Touch · A visitor’s return", () => {
   const [walk,time,faces] = companion("low-town","low-town-return","low-town-return-timeline","low-town-return-face");
   const route = walk.books[0].routes[0], visits = indexed(route.visits);
   const events = indexed(time.geography.events), marks = indexed(faces.geography.spec);
+
+  test("The quay and canal stay separate and the walk passes under the high line", () => {
+    const water = elevationWater(walk);
+    const {Quay:[quay,y], Canal:[canal], "High line":[rail], "Low Town":[alley]} = walk.places.settlements;
+    assert.equal(water.length, 2);
+    assert.ok(water.some(points=>points.every(([x])=>x < quay)));
+    assert.ok(water.some(points=>points.every(([x])=>x > rail && x < alley) &&
+      points.some(([x])=>x < canal) && points.some(([x])=>x > canal)));
+    assert.ok(route.stops.every(stop=>walk.places.settlements[stop][1] === y));
+    assert.ok(walk.geography.structures.some(s=>s.kind === "metal" &&
+      s.points.every(([,v])=>v < y) && s.points.some(([x])=>x < rail) && s.points.some(([x])=>x > rail)));
+  });
 
   test("The estimate belongs under the high line and the correction belongs at the tower", () => {
     checkReading("The Soft Touch",walk,time,faces);
