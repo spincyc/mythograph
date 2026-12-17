@@ -1,0 +1,51 @@
+{
+  "title": "Elder Race",
+  "limits": "The BingeBooks sample ends at the door. Macmillan supplies the ban on intervention. Russ Allbery’s possible exception belongs to his review.",
+  "sources": ["https://bingebooks.com/book/elder-race", "https://us.macmillan.com/books/9781250768711/elderrace/"],
+  "routes": [
+    {
+      "name": "Lynesse and Esha",
+      "major": true,
+      "note": "Lynesse · Evening to dawn. The climb stops at a door without a handle.",
+      "visits": [
+        {
+          "id": "climb/camp",
+          "place": "Evening camp",
+          "label": "A second look",
+          "locator": "Lynesse · Evening before the scene break",
+          "note": "Lynesse sees the tower again. She wonders whether she stood here as a child. Esha would prefer a bell to summon the Elder.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=bell" }
+          ]
+        },
+        {
+          "id": "climb/compact",
+          "place": "The pass",
+          "label": "Esha hears the pact",
+          "locator": "Lynesse · Dawn, the question in the silent pass",
+          "note": "Esha doubts the Elder will even let them in. Lynesse replies that her family can still call on his promise. The two women have yet to reach him.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=compact" },
+            { "label": "Who speaks?", "hash": "#elder-race-voices?item=esha" }
+          ]
+        },
+        {
+          "id": "climb/door",
+          "place": "Round door",
+          "label": "No answer yet",
+          "locator": "Lynesse · Final sentence of the sample · Macmillan, Book Details",
+          "note": "The sample ends at a plain round door. Macmillan identifies the Elder as Nyr, an anthropologist under orders to stay out of local affairs.",
+          "refs": [0, 1],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=door" },
+            { "label": "Who speaks?", "hash": "#elder-race-voices?item=nyr" }
+          ]
+        }
+      ],
+      "stops": ["Evening camp", "The pass", "Round door"],
+      "refs": [0, 1]
+    }
+  ]
+}
