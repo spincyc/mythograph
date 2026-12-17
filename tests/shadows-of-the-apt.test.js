@@ -2,6 +2,7 @@ const { describe, test } = require("node:test");
 const assert = require("node:assert/strict");
 const { lintCanon } = require("../tools/lint-canon");
 const { renderThumbSVG, plateLimit } = require("../tools/build");
+const { contains } = require("../atlas/render/base");
 const companion = require("./companion");
 const reading = require("../research/tchaikovsky/shadows-of-the-apt.json");
 const byId = rows => Object.fromEntries(rows.filter(r => r.id).map(r => [r.id, r]));
@@ -25,6 +26,20 @@ describe("Shadows of the Apt · novels", () => {
   const claims = byId(board.geography.spec);
   const routes = land.books.map(b => b.routes[0]);
   const visits = byId(routes.flatMap(r => r.visits));
+
+  test("Taki circles an inland lake, the Tidenfree sails the sea and the Jamail stays by Khanaphes", () => {
+    const { coast, lakes, ridges, rivers } = land.land;
+    const places = land.places.settlements;
+    const lake = lakes.find(poly => contains(poly, ...places.Exalsee.slice(0,2)));
+    assert.ok(lake && lake.every(([x,y]) => coast.some(poly => contains(poly,x,y))));
+    for (const stop of routes[2].stops) assert.ok(contains(lake, ...places[stop].slice(0,2)), stop);
+    assert.ok(![...coast,...lakes].some(poly => contains(poly, ...places["Ocean raft"].slice(0,2))));
+    const [hx,hy] = places["The Hitch"];
+    assert.ok(ridges.some(line => line.every(([,y]) => y<hy) && line[0][0]<hx && line.at(-1)[0]>hx));
+    const [kx,ky] = places.Khanaphes;
+    assert.ok(rivers.some(line => line.some(([x,y]) => Math.hypot(x-kx,y-ky)<55)));
+    assert.ok(land.places.titles.Jamail);
+  });
 
   test("Each novel opens its own scenes and every event address belongs to the right book", () => {
     checkViews([land,time,kin,board]);

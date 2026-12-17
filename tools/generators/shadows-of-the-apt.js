@@ -93,7 +93,7 @@ function country() {
     gate:["City gate",272,382,27],city:["Collegium",301,505,46],
     bed:["Infirmary",111,476,26],council:["Council",110,602,25],
     sea:["Exalsee",556,757,27],crags:["Nine Fingers",687,645,28],deck:["Ruinous",813,752,34],
-    desert:["Khanaphes",1230,618,44],port:["Kanateris",110,859,47],raft:["Ocean raft",347,809,29],
+    desert:["Khanaphes",1230,591,76],port:["Kanateris",110,859,47],raft:["Ocean raft",347,809,29],
     ship:["Windlass",537,196,26],hitch:["The Hitch",624,111,26],
     rewind:["Helleron",698,504,76],roof:["Capitas",1196,455,34],
     camp:["Forest camp",408,324,28],fire:["Cave fire",1031,845,32],mouth:["Cave mouth",1231,839,38],
@@ -105,10 +105,29 @@ function country() {
   }
   const a=anchors, place=id=>sites[id==="home"?"city":id][0];
   const put=(id,s)=>K.place(s,...a[id]);
-  const main=[[0,0],[1400,0],[1400,960],[924,960],[901,874],[946,790],[912,707],[882,665],
-    [831,599],[761,577],[654,608],[595,583],[513,615],[473,687],[485,747],[442,775],
-    [407,707],[430,624],[367,609],[333,563],a.city,[257,570],[243,643],[181,670],[134,708],[55,686],[0,732]];
-  const port=[[0,810],[40,794],a.port,[177,876],[247,960],[0,960]];
+  // Hemesh Alles, Blood of the Mantis (Pyr sample, p. 6). Keep the lake separate
+  // from the western sea and the high ground north of Helleron and the Exalsee.
+  // The scenes compress the intervening country, so these outlines are schematic.
+  const empireMap="https://www.pyrsf.com/Sampler%20Chapters/BloodoftheMantisSC.pdf";
+  const main=[[0,0],[1400,0],[1400,960],[418,960],[427,916],[407,885],[430,844],[405,797],
+    [423,752],[399,708],[421,676],[417,630],[367,609],[352,565],[331,556],a.city,[274,558],[254,566],
+    [243,609],[250,627],[222,659],[182,660],[169,684],[135,706],[110,690],[77,699],[54,680],[0,714]];
+  const port=[[0,810],[36,792],[66,826],[94,829],a.port,[169,870],[193,896],[223,901],[247,960],[0,960]];
+  const exalsee=[[457,698],[497,660],[507,626],[562,600],[606,618],[625,594],[670,600],[719,591],
+    [753,608],[792,593],[837,612],[851,640],[891,673],[881,703],[925,733],[904,779],[918,811],
+    [882,865],[843,852],[822,910],[757,903],[705,935],[663,915],[607,930],[576,902],[536,909],
+    [480,858],[487,820],[454,788],[477,745]];
+  const ridges=[
+    [[409,67],[460,59],[506,64],[542,52],[607,67],[675,53],[720,62],[779,54],[815,68]], // Barrier Ridge
+    [[616,262],[662,247],[693,254],[747,236],[787,244]],
+    [[421,582],[469,573],[525,545],[560,556],[603,539]],
+    [[785,568],[821,551],[866,554],[916,533]],
+  ];
+  // The Scarab Path (Suciu's map description) and Amnon's recollection in
+  // War Master's Gate give the river and the city. Show only a local bend.
+  const jamail=[[1106,696],[1127,654],[1170,622],[1228,632],[1293,621],
+    [1316,595],[1302,548],[1312,511],[1346,495],[1362,445],[1400,426]];
+  const nem=[[938,550],[998,518],[1089,500],[1142,539],[1130,595],[1090,672],[1015,658],[962,670],[920,628]];
   const bends = {
     street:[[1165,91],[1216,109]],field:[[1280,178],[1256,207]],farms:[[1156,190],[1083,182]],
     city:[[267,411],[289,443]],council:[[158,511],[176,553],[141,578]],
@@ -141,10 +160,8 @@ function country() {
     K.shape(K.ring(0,0,46,46,40),"interior","#f7e0ae"),
     K.line(K.spiral(0,0,41,{arms:1,turns:1.9,squash:1})[0],3.4),
     K.times(12,i=>K.shape(K.turned(K.box(-4,-60,8,10),i*30),"metal",brass)));
-  const cliff=[[392,58],[427,43],[451,50],[500,31],[524,43],[558,38],[602,52],[664,39],[716,54],[745,37],[775,49]];
   const grove=[[97,217],[156,173],[223,202],[294,160],[344,173],[432,165],[451,221],[387,237],[321,233],[250,256],[188,250],[134,275]];
   const scene=K.group(
-    K.shape([...cliff,[750,80],[668,70],[615,79],[530,68],[489,90],[420,86]],"foundation","#bb9975","diagonal"),
     put("hitch",K.group(B.hut(-19,0,{scale:.83}),B.hut(12,0,{scale:.68}))),
     put("ship",K.group(K.shape(K.ring(0,-32,51,19,22),"glass","#e6c294","diagonal"),
       K.shape([[-28,-12],[29,-12],[20,-1],[-20,-1]],"roof",rust),K.line([[-29,-24],[-19,-6],[22,-6],[27,-23]],1.6))),
@@ -162,13 +179,16 @@ function country() {
     put("rewind",wind),flier(949,325,.95,75),
     put("roof",K.group(K.times(5,i=>K.shape(K.box(-70+12*i,-14*(i+1),140-24*i,14),"masonry",i%2?"#b08b58":"#e5c785","horizontal")))),
     put("sea",flier(0,0,.55,23)),
-    put("crags",K.shape([[-35,0],[-21,-24],[-10,-17],[5,-41],[14,-18],[24,-22],[31,0]],"foundation","#b88868","diagonal")),
+    put("crags",K.group(
+      K.shape([[-35,0],[-21,-24],[-10,-17],[5,-41],[14,-18],[24,-22],[31,0]],"foundation","#b88868","diagonal"),
+      K.shape([[-10,-17],[5,-41],[2,-11],[11,0],[-18,0]],"masonry","#efc89b"),
+      K.shape([[-32,0],[-21,-24],[-19,-11],[-12,0]],"masonry","#efc89b"),
+      K.line(wave(-41,4,80),1,"canal"))),
     put("deck",K.group(F.ship(-22,-8,{scale:.83}),
       K.shape([[-44,-16],[55,-16],[37,7],[-30,7]],"roof",rust),
       K.shape(K.box(-17,-33,9,16),"metal",brass),K.shape(K.box(4,-26,25,10),"masonry","#f0c285"))),
     arrow([[536,726],[520,684],[579,647],[632,643]],blue,2.6),arrow([[726,630],[807,619],[864,669],[838,698]],blue,2.6),
     K.times(3,i=>K.line(wave(537,827+9*i,263),1,"canal")),
-    K.times(5,i=>K.line(K.smooth([[961+i*7,579+i*14],[1007+i*5,566+i*14],[1032+i*6,575+i*14],[1081+i*6,558+i*14]],11),1.2,"cable")),
     put("desert",K.group(K.sun(0,-49,27),K.skyline(-68,0,136,{high:35}))),
     // A framed underground view deliberately has no surface coordinates.
     K.shape(K.box(939,696,429,225),"interior","#ddc399"),
@@ -182,7 +202,7 @@ function country() {
     "Two Mantis holds":[154,333,0,16,"plain"],"The missing blast":[1222,56,0,18,"warning"],
     "The Lowlands":[624,308,0,26,"region"],"One record leg":[484,443,0,20,"warning"],
     "Rewind the spring":[885,510,0,18,"warning"],"A second takeoff":[936,417,0,20,"warning"],
-    "The Nem":[1034,533,0,20,"region"],"The sea inquiry":[329,892,0,20,"sea"],
+    "The Nem":[1031,584,0,20,"region"],"Jamail":[1153,663,-47,18,"river"],"The sea inquiry":[329,892,0,20,"sea"],
     "Two glimpses from the air":[683,885,0,21,"sea"],"Below the Seal":[1051,780,0,19,"warning"],
     "Lights overhead":[1289,723,0,15,"plain"],
   };
@@ -195,10 +215,11 @@ function country() {
   };
   return {
     name:"The stop at Helleron",anchors,scene,passages,
-    note:"Follow the two red flights to Capitas. Taki meant to make one. The other journeys belong to different books. These imagined shores, city plans, aircraft and paths show no distances. Barrier Ridge lies north of the Lowlands, Khanaphes east of the Exalsee. The framed cave has its own scale and no fixed position on the surface.",
-    sources:unique([...novels.map(v=>source(v,v===6?5:1)),source(5,3)]),
+    note:"Follow the two red flights to Capitas. Taki meant to make one. The other journeys belong to different books. Barrier Ridge lies north of the Lowlands. The Exalsee is a lake. Khanaphes stands by the Jamail to its east. The shores, river bend, city plans, aircraft and paths are imagined and show no distances. The framed cave has its own scale and no fixed position on the surface.",
+    sources:unique([...novels.map(v=>source(v,v===6?5:1)),source(5,3),source(5,4),empireMap]),
     geography:{chart:"land",climate:"none",cartouche:[212,79],compass:[938,97]},
-    land:{coast:[main,port],roads,forests:[M.wood(grove.map(([x,y])=>[x,y+42]),[[192,256,70,16],[360,242,56,18]])]},
+    land:{coast:[main,port],lakes:[exalsee],ridges,rivers:[jamail],deserts:[nem],roads,
+      forests:[M.wood(grove.map(([x,y])=>[x,y+42]),[[192,256,70,16],[360,242,56,18]])]},
     places:{settlements,titles,regions:{
       "Barrier Ridge and camp":[18,15,758,337],"The flight from Myna":[785,19,598,283],
       "Taki’s record":[212,292,1130,339],"The Exalsee":[449,559,467,391],"Che’s cave":[917,677,481,269],
