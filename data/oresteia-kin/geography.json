@@ -1,0 +1,288 @@
+{
+  "chart": "genealogy",
+  "note": "Aegisthus begins with two brothers. Follow the line from the marriage to the son who kills his mother. The Erinyes and Apollo disagree about the very bond that joins them. Their arguments stand below the family beside a picture of the queen’s dream. The table and serpent are emblems.",
+  "sources": [
+    "https://www.uh.edu/~cldue/texts/agamemnon.html", "https://www.uh.edu/~cldue/texts/libationbearers.html",
+    "https://kosmossociety.org/eumenides-aeschylus/"
+  ],
+  "cartouche": [700, 59],
+  "nodes": [
+    {
+      "id": "atreus",
+      "name": "Atreus",
+      "epithet": "Host at the feast",
+      "house": "atreus",
+      "size": 18,
+      "w": 232,
+      "h": 92,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon 1583–1611",
+      "refs": [0],
+      "note": "Aegisthus begins with two brothers at odds over power. Atreus drives Thyestes out. On his return, Atreus serves him the flesh of his own children.",
+      "at": [242, 166],
+      "generation": 0
+    },
+    {
+      "id": "thyestes",
+      "name": "Thyestes",
+      "epithet": "Guest at the feast",
+      "house": "thyestes",
+      "size": 18,
+      "w": 232,
+      "h": 92,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon 1583–1611",
+      "refs": [0],
+      "note": "Thyestes returns as a suppliant. Aegisthus says his father only understands what he has eaten after the meal. He kicks the table and curses the family.",
+      "at": [1158, 166],
+      "generation": 0
+    },
+    {
+      "id": "king",
+      "name": "Agamemnon",
+      "epithet": "Father of Iphigenia",
+      "house": "atreus",
+      "size": 18,
+      "w": 232,
+      "h": 92,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon 183–248, 782–828, 1412–1425",
+      "refs": [0],
+      "note": "The elders tell how the father consented to a sacrifice at Aulis. They stop short of its end. After his return and murder, the queen lays the death of their daughter at his door.",
+      "at": [242, 391],
+      "generation": 1
+    },
+    {
+      "id": "mother",
+      "name": "Clytaemestra",
+      "epithet": "Mother of Orestes",
+      "house": "queen",
+      "size": 18,
+      "w": 232,
+      "h": 92,
+      "major": true,
+      "solid": true,
+      "locator": "Agamemnon 1372–1392, 1412–1425 · The Libation Bearers 893–903 · The Eumenides 88–139",
+      "refs": [0, 1, 2],
+      "note": "She claims the blows that killed her husband and invokes her daughter. Facing Orestes, she reminds him of the breast that fed him. Her ghost later calls on the Erinyes to wake.",
+      "at": [700, 391],
+      "generation": 1
+    },
+    {
+      "id": "aegisthus",
+      "name": "Aegisthus",
+      "epithet": "Son of the guest",
+      "house": "thyestes",
+      "size": 18,
+      "w": 232,
+      "h": 92,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon 1583–1611 · The Libation Bearers 838–847, 893–895",
+      "refs": [0, 1],
+      "note": "Exiled as a baby, he claims to have planned Agamemnon’s death to avenge his father’s feast. In the next play a messenger calls him back to the same house. The queen finds him dead.",
+      "at": [1158, 391],
+      "generation": 1
+    },
+    {
+      "id": "iphigenia",
+      "name": "Iphigenia",
+      "epithet": "Daughter at Aulis",
+      "house": "atreus",
+      "size": 18,
+      "w": 232,
+      "h": 92,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon 1412–1425, 1521–1529",
+      "refs": [0],
+      "note": "The queen gives the sacrifice a name. She pictures Iphigenia waiting to embrace the father who killed her.",
+      "at": [242, 622],
+      "generation": 2
+    },
+    {
+      "id": "orestes",
+      "name": "Orestes",
+      "epithet": "Son on trial",
+      "house": "atreus",
+      "size": 18,
+      "w": 232,
+      "h": 92,
+      "major": true,
+      "solid": true,
+      "locator": "Agamemnon 858–886 · The Libation Bearers 674–690, 893–903 · The Eumenides 582–608, 752",
+      "refs": [0, 1, 2],
+      "note": "His mother explains his absence. He comes back to report his own death. When he hesitates, Pylades recalls Apollo’s command. Orestes admits killing his mother and walks free on a tie.",
+      "at": [700, 622],
+      "generation": 2
+    },
+    {
+      "id": "electra",
+      "name": "Electra",
+      "epithet": "Sister at the tomb",
+      "house": "atreus",
+      "size": 18,
+      "w": 232,
+      "h": 92,
+      "major": false,
+      "solid": false,
+      "locator": "The Libation Bearers 84–123, 169–245",
+      "refs": [1],
+      "note": "How can she offer her mother’s gifts to the father her mother killed? At his tomb a lock of hair and the shape of feet give her reason to hope her brother has returned.",
+      "at": [1158, 622],
+      "generation": 2
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["king", "mother"],
+      "children": ["iphigenia", "orestes", "electra"],
+      "kind": "marriage",
+      "label": "Marriage",
+      "pinLabel": true,
+      "weight": 3,
+      "color": "#21635b",
+      "note": "Agamemnon 855–886, 1412–1425, 1521–1529 · The Libation Bearers 84–123, 225–245 · The queen names their son and their sacrificed child. Electra speaks of both parents at the tomb.",
+      "at": [471, 391],
+      "busY": 506.5
+    },
+    {
+      "partners": ["mother", "aegisthus"],
+      "kind": "liaison",
+      "label": "Lovers",
+      "pinLabel": true,
+      "note": "Agamemnon 1625–1630 · The Libation Bearers 893–895, 973–979 · The elders taunt Aegisthus. Orestes pairs the lovers in death.",
+      "at": [929, 391]
+    }
+  ],
+  "edges": [
+    {
+      "from": "atreus",
+      "to": "thyestes",
+      "kind": "kin",
+      "label": "Brothers",
+      "pinLabel": true,
+      "note": "Agamemnon 1583–1611 · Aegisthus identifies their kinship."
+    },
+    {
+      "from": "atreus",
+      "to": "king",
+      "kind": "parent",
+      "note": "Agamemnon 1583–1611 · Aegisthus names Atreus as the dead king’s father."
+    },
+    {
+      "from": "thyestes",
+      "to": "aegisthus",
+      "kind": "parent",
+      "note": "Agamemnon 1583–1611 · The speaker calls Thyestes his father."
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "The brothers’ meal",
+      "locator": "Agamemnon 1583–1611",
+      "refs": [0],
+      "note": "The feast as Aegisthus remembers it. The serving dishes and the shape of the table are imagined.",
+      "marks": [
+        { "path": "M623 264.4L630.3 264.4L630.3 306L623 306Z", "fill": "card", "stroke": "pen", "weight": 1.5 },
+        { "path": "M769.7 264.4L777 264.4L777 306L769.7 306Z", "fill": "card", "stroke": "pen", "weight": 1.5 },
+        { "path": "M614.2 258.2L785.8 258.2L785.8 266L614.2 266Z", "fill": "card", "stroke": "pen", "weight": 1.5 },
+        {
+          "path": "M648.5 257.6L640.2 243.6L644.4 228L654.8 228L657.9 243.6L651.6 257.6Z",
+          "fill": "card",
+          "stroke": "pen",
+          "weight": 1.5
+        },
+        {
+          "path": "M684.4 257.1L679.2 248.8L720.8 248.8L715.6 257.1Z",
+          "fill": "card",
+          "stroke": "pen",
+          "weight": 1.5
+        },
+        {
+          "path": "M685.4 248.8L687.4 242.6L692.7 238L700 236.3L707.3 238L712.6 242.6L714.6 248.8Z",
+          "fill": "card",
+          "stroke": "pen",
+          "weight": 1.5
+        },
+        {
+          "path": "M732.6 241.8L744.3 241.8L741.7 249.6L739.1 252.2L741.7 257.4L735.2 257.4L737.8 252.2L735.2 249.6Z",
+          "fill": "card",
+          "stroke": "pen",
+          "weight": 1.5
+        },
+        {
+          "path": "M756.6 241.8L768.3 241.8L765.7 249.6L763.1 252.2L765.7 257.4L759.2 257.4L761.8 252.2L759.2 249.6Z",
+          "fill": "card",
+          "stroke": "pen",
+          "weight": 1.5
+        },
+        { "text": "Atreus serves", "at": [500, 263], "size": 23, "italic": false },
+        { "text": "his brother’s children.", "at": [500, 294], "size": 21, "italic": true },
+        { "text": "Thyestes eats", "at": [900, 263], "size": 23, "italic": false },
+        { "text": "before he knows.", "at": [900, 294], "size": 21, "italic": true }
+      ]
+    },
+    {
+      "name": "Two avengers",
+      "locator": "Agamemnon 1372–1425, 1583–1611",
+      "refs": [0],
+      "note": "Clytaemestra claims the deed for her daughter. Aegisthus claims the plan for his father.",
+      "marks": [
+        { "text": "Clytaemestra avenges Iphigenia.", "at": [239, 486], "size": 21, "italic": true },
+        { "text": "Aegisthus avenges Thyestes.", "at": [1128, 486], "size": 21, "italic": true }
+      ]
+    },
+    {
+      "name": "The child in the dream",
+      "locator": "The Libation Bearers 525–550, 925–930",
+      "refs": [1],
+      "note": "The queen dreams that she nurses a snake. Orestes sees himself in the creature. His mother recognises it too.",
+      "marks": [
+        {
+          "path": "M608.6 820.1L612.1 818.3L616.9 815.5L622.7 812.3L629.3 809.4L636.5 807.2L644 806.3L649.9 806.9L655.9 808.5L662.1 810.6L668.5 813.1L675.1 815.6L681.9 817.8L688.9 819.5L696.3 820.4L702.1 820.6L708.8 820.6L715.9 820.3L723.3 819.9L730.9 819.4L738.3 818.7L745.4 817.8L752.1 816.8L758 815.7L763 814.6L766.4 813.5L773.2 809.6L775.6 805.7L775.3 802.8L771.5 799.5L769 798.8L764.2 797.8L758.1 797L751.1 796.3L743.6 795.6L735.7 794.9L727.9 794.1L720.3 793.1L713.4 791.8L707.2 790.1L699.7 787.3L692.7 783.9L686.1 780.2L680.2 776.2L675.2 772L671 767.3L668 761.6L667.3 753.5L669.9 745.4L674.4 738.3L680.1 732.1L686.6 727.1L693.5 724.1L701.3 722.3L709.3 721.2L716.9 720.5L723.1 720L727.3 719.5L728.7 734.5L724.1 734.8L717.8 735L710.7 735.4L703.6 736.2L697.5 737.3L693.4 738.9L689.1 742.1L684.7 746.5L681.5 751.2L679.9 755.3L680 758.4L681.1 760.3L683.7 763.4L687.5 766.9L692.3 770.5L698 773.9L704.2 777.1L710.8 779.9L715.9 781.4L722.1 782.8L729.2 784L736.8 785L744.6 785.9L752.2 786.8L759.4 787.8L765.9 788.9L771.5 790.3L776.5 792.5L782.8 799L783.5 807.9L778.4 815.5L769.6 820.5L764.7 821.8L759.3 822.8L753.1 823.8L746.2 824.5L738.9 825.2L731.3 825.7L723.6 826L716.1 826.2L708.8 826.2L702 826L695.7 825.6L687.9 824.4L680.5 822.3L673.5 819.8L666.9 817L660.6 814.4L654.7 812.1L649.2 810.4L644 809.7L637.1 810.2L630.3 812.1L623.8 814.8L618 817.7L613.1 820.2L609.4 821.9Z",
+          "fill": "trim",
+          "stroke": "pen",
+          "weight": 1.5
+        },
+        { "path": "M722 717L752 719L767 730L749 736L724 735Z", "fill": "trim", "stroke": "pen", "weight": 1.5 },
+        {
+          "path": "M746 726L745.7 727.3L744.9 728.3L743.7 728.9L742.3 728.9L741.1 728.3L740.3 727.3L740 726L740.3 724.7L741.1 723.7L742.3 723.1L743.7 723.1L744.9 723.7L745.7 724.7Z",
+          "fill": "paper"
+        },
+        { "text": "The child in the dream", "at": [700, 870], "size": 25, "italic": false },
+        { "text": "She nursed a serpent.", "at": [700, 901], "size": 21, "italic": true }
+      ]
+    },
+    {
+      "name": "The Erinyes on kinship",
+      "locator": "The Eumenides 599–608",
+      "refs": [2],
+      "note": "The Erinyes pursue the son because he shares his mother’s blood. A husband stands outside that bond.",
+      "marks": [
+        { "text": "The Erinyes", "at": [274, 775], "size": 32, "italic": false },
+        { "text": "A son shares his mother’s blood.", "at": [274, 826], "size": 23, "italic": true },
+        { "text": "Her husband does not.", "at": [274, 858], "size": 23, "italic": true }
+      ]
+    },
+    {
+      "name": "Apollo on kinship",
+      "locator": "The Eumenides 657–666",
+      "refs": [2],
+      "note": "Apollo invokes the birth of Athena to argue for the father’s exclusive claim. His plea leaves the descent above intact.",
+      "marks": [
+        { "text": "Apollo", "at": [1126, 775], "size": 32, "italic": false },
+        { "text": "Only the father begets.", "at": [1126, 826], "size": 23, "italic": true },
+        { "text": "The mother tends the seed.", "at": [1126, 858], "size": 23, "italic": true }
+      ]
+    }
+  ],
+  "houses": [
+    { "id": "atreus", "name": "Atreus", "color": "#21635b" },
+    { "id": "queen", "name": "Clytaemestra", "color": "#9d3928" },
+    { "id": "thyestes", "name": "Thyestes", "color": "#96581e" }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "title": "The Libation Bearers",
+  "sources": ["https://www.uh.edu/~cldue/texts/libationbearers.html"],
+  "limits": "The nurse quotes her mistress before the women change the summons. Its delivery takes place offstage. Aegisthus confirms a summons without repeating it.",
+  "routes": [
+    {
+      "name": "Electra and the women",
+      "time": "The Libation Bearers 10–84",
+      "tint": "#9d3928",
+      "note": "The women say the palace sent them. They approach with offerings after the queen’s dream.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Palace at Argos", "Agamemnon’s tomb"],
+      "visits": [
+        {
+          "id": "rites/palace",
+          "place": "Palace at Argos",
+          "label": "A troubled night",
+          "locator": "The Libation Bearers 22–48",
+          "refs": [0],
+          "note": "A cry breaks the night. Warned of anger among the dead, the queen sends the women out with offerings."
+        },
+        {
+          "id": "rites/tomb",
+          "place": "Agamemnon’s tomb",
+          "label": "An unwilling prayer",
+          "locator": "The Libation Bearers 84–123",
+          "refs": [0],
+          "note": "Electra asks the women how she can speak to her father on behalf of her mother."
+        }
+      ]
+    },
+    {
+      "name": "Orestes and Pylades",
+      "time": "The Libation Bearers 554–690",
+      "tint": "#21635b",
+      "note": "Two visitors plan a deception beside the grave. They next appear at the palace asking for hospitality.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Agamemnon’s tomb", "Palace at Argos"],
+      "visits": [
+        {
+          "id": "guests/plan",
+          "place": "Agamemnon’s tomb",
+          "label": "A plan at the grave",
+          "locator": "The Libation Bearers 554–584",
+          "refs": [0],
+          "note": "Orestes tells Electra to go inside. He and Pylades will present themselves as strangers from Phocis."
+        },
+        {
+          "id": "guests/door",
+          "place": "Palace at Argos",
+          "label": "False news at the door",
+          "locator": "The Libation Bearers 653–690, 766–779",
+          "refs": [0],
+          "note": "The queen hears of her son’s death from the son himself. She sends for Aegisthus. The women tell the nurse to change the summons.",
+          "links": [
+            { "label": "Who says to come alone?", "hash": "#oresteia?item=alone" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "title": "The Eumenides",
+  "sources": ["https://kosmossociety.org/eumenides-aeschylus/"],
+  "limits": "The equal count is final. The division among the human judges remains open. Orestes speaks of a return to Argos. We see the escort of the Erinyes.",
+  "routes": [
+    {
+      "name": "Orestes",
+      "time": "The Eumenides 64–84, 235–244",
+      "tint": "#21635b",
+      "note": "Apollo tells Orestes to take refuge with Athena. The next scene finds him already in Athens.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Delphi", "Athena’s image"],
+      "visits": [
+        {
+          "id": "flight/temple",
+          "place": "Delphi",
+          "label": "A way out",
+          "locator": "The Eumenides 34–84",
+          "refs": [0],
+          "note": "The Pythia reports a suppliant surrounded by sleepers. Apollo gives him his next destination."
+        },
+        {
+          "id": "flight/image",
+          "place": "Athena’s image",
+          "label": "A second sanctuary",
+          "locator": "The Eumenides 235–244",
+          "refs": [0],
+          "note": "Orestes reaches Athena’s wooden image and speaks of his travels by land and sea."
+        }
+      ]
+    },
+    {
+      "name": "The Erinyes",
+      "time": "The Eumenides 88–139, 230–255",
+      "tint": "#9d3928",
+      "note": "Clytaemestra’s ghost wakes the sleeping pursuers. They take up the trail and find Orestes in Athens.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Delphi", "Athena’s image"],
+      "visits": [
+        {
+          "id": "hunt/ghost",
+          "place": "Delphi",
+          "label": "A mother’s reproach",
+          "locator": "The Eumenides 88–139",
+          "refs": [0],
+          "note": "The ghost calls on the sleeping band. Her killer has slipped away."
+        },
+        {
+          "id": "hunt/blood",
+          "place": "Athena’s image",
+          "label": "A trail of blood",
+          "locator": "The Eumenides 243–255",
+          "refs": [0],
+          "note": "Like hounds after a wounded fawn, the Erinyes follow the scent to their quarry."
+        }
+      ]
+    },
+    {
+      "name": "The torchlit escort",
+      "time": "The Eumenides 681–710, 752, 892–926, 1021–end",
+      "tint": "#96581e",
+      "note": "Athena names the hill when she establishes the court. After the verdict she must win over the prosecutors. A procession carries the settlement below ground.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Hill of Ares", "Home below ground"],
+      "visits": [
+        {
+          "id": "escort/hill",
+          "place": "Hill of Ares",
+          "label": "The equal count",
+          "locator": "The Eumenides 681–710, 734–752",
+          "refs": [0],
+          "note": "The judges cast their ballots and Athena declares Orestes free. His accusers still have a claim on the city.",
+          "links": [
+            { "label": "The two outcomes", "hash": "#oresteia?item=tie" }
+          ]
+        },
+        {
+          "id": "escort/home",
+          "place": "Home below ground",
+          "label": "Light for the descent",
+          "locator": "The Eumenides 892–926, 1021–end",
+          "refs": [0],
+          "note": "The Erinyes accept a place beside Athena. She promises a torchlit procession to their new home.",
+          "links": [
+            { "label": "A blessing for Athens", "hash": "#oresteia?item=home" }
+          ]
+        }
+      ]
+    }
+  ]
+}
