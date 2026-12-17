@@ -1,0 +1,121 @@
+{
+  "title": "Jean Valjean",
+  "limits": "Hugo names the galleries, then leaves Valjean to feel his way. The cab follows the quays before turning inland. Its last turns are guesses. The final chapter gives no route to the cemetery.",
+  "unit": "part",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+    "https://www.loc.gov/item/2009579471/",
+    "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_5/Livre_3/07",
+    "https://fr.wikipedia.org/wiki/Rue_de_la_Chanvrerie",
+    "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_4/Livre_12/01"
+  ],
+  "routes": [
+    {
+      "name": "The sewer",
+      "time": "V.1.24 · V.3.1–9 · 6 June 1832",
+      "note": "Valjean carries Marius under Paris. He evades the patrol’s lantern, turns downhill and holds the wounded man above his head when the pavement gives way.",
+      "refs": [0, 2, 3, 4],
+      "stops": ["Corinthe", "The Grand Sewer", "The outlet"],
+      "visits": [
+        {
+          "id": "sewer/corinthe",
+          "place": "Corinthe",
+          "label": "The grating",
+          "locator": "IV.12.1 · IV.14.6 · V.1.24 · V.3.1",
+          "note": "In the nook where Éponine dies, Valjean lifts a grating and takes Marius below. The Petite-Truanderie drain leads into the Montmartre sewer. Rue de la Chanvrerie disappears in 1838.",
+          "refs": [0, 3, 4]
+        },
+        {
+          "id": "sewer/grand",
+          "place": "The Grand Sewer",
+          "label": "The left turn",
+          "locator": "V.3.1–2, 4–6",
+          "note": "Valjean passes the Plâtrière, Cadran and Mail branches. He turns left into the Grand Sewer, eight feet wide and seven high. In the quicksand under Faubourg Saint-Honoré the water rises to his chin.",
+          "refs": [0]
+        },
+        {
+          "id": "sewer/outlet",
+          "place": "The outlet",
+          "label": "The key",
+          "locator": "V.3.7–9",
+          "note": "After hours under the city Valjean finds daylight and a locked grating. Thénardier opens it for him, and Javert is waiting outside.",
+          "refs": [0, 2]
+        }
+      ]
+    },
+    {
+      "name": "After the sewer",
+      "time": "V.3.9–12 · V.4.1",
+      "note": "Javert sees the wounded man home, then lets his prisoner go. He walks alone to the parapet above the Seine.",
+      "refs": [0, 1, 2],
+      "stops": ["The outlet", "6 Rue des Filles-du-Calvaire", "7 Rue de l’Homme Armé", "Pont Notre-Dame"],
+      "visits": [
+        {
+          "id": "javert/outlet",
+          "place": "The outlet",
+          "label": "A waiting cab",
+          "locator": "V.3.3, 7–9",
+          "note": "The pointed arch opens on the right bank beyond the Pont des Invalides, opposite the Gros-Caillou. Javert puts the cab he has waiting there at Valjean’s disposal.",
+          "refs": [0, 1, 2]
+        },
+        {
+          "id": "javert/filles",
+          "place": "6 Rue des Filles-du-Calvaire",
+          "label": "The grandson returns",
+          "locator": "V.3.10–12 · V.6.1",
+          "note": "Gillenormand receives Marius at night and believes him dead. The wedding party later sets out from this house.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "javert/arme",
+          "place": "7 Rue de l’Homme Armé",
+          "label": "Javert steps away",
+          "locator": "V.3.11",
+          "note": "Valjean asks for a moment upstairs. When he looks out, Javert has gone.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "javert/notre",
+          "place": "Pont Notre-Dame",
+          "label": "The river",
+          "locator": "V.4.1",
+          "note": "Javert walks past the Grève. From the parapet by the Pont Notre-Dame he throws himself into the violent current between the bridge and the Pont au Change.",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "The torn coat",
+      "time": "V.9.4–6",
+      "note": "Thénardier thinks he can prove a murder. His scrap of cloth sends Marius and Cosette to Valjean’s bedside just before he dies.",
+      "refs": [0, 1],
+      "stops": ["6 Rue des Filles-du-Calvaire", "7 Rue de l’Homme Armé", "Père-Lachaise"],
+      "visits": [
+        {
+          "id": "coat/filles",
+          "place": "6 Rue des Filles-du-Calvaire",
+          "label": "The scrap fits",
+          "locator": "V.3.8 · V.9.4",
+          "note": "Thénardier produces the scrap he tore from the supposed corpse at the outlet. Marius fits it to his own coat and understands who saved him.",
+          "refs": [0]
+        },
+        {
+          "id": "coat/arme",
+          "place": "7 Rue de l’Homme Armé",
+          "label": "The candlesticks again",
+          "locator": "V.9.5",
+          "note": "Marius and Cosette reach Valjean in time. He gives Cosette the bishop’s candlesticks and dies with the couple beside him.",
+          "refs": [0]
+        },
+        {
+          "id": "coat/pierre",
+          "place": "Père-Lachaise",
+          "label": "He sleeps",
+          "locator": "V.9.6",
+          "note": "A yew shelters a plain stone with no name. Rain and dust erase even the pencilled verse.",
+          "refs": [0, 1]
+        }
+      ]
+    }
+  ]
+}

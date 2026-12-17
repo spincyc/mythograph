@@ -1,0 +1,49 @@
+{
+  "title": "Fantine",
+  "limits": "Toulon to Arras in the order Valjean visits them. The road is a sketch and distances vary.",
+  "unit": "part",
+  "sources": ["https://www.gutenberg.org/cache/epub/135/pg135.txt"],
+  "routes": [
+    {
+      "name": "The mayor goes to trial",
+      "time": "I.2–7 · 1796–1823",
+      "note": "A prisoner takes a new name and becomes mayor. He risks everything when another man faces trial in his place.",
+      "refs": [0],
+      "stops": ["Toulon", "D——", "M. sur M.", "Arras"],
+      "visits": [
+        {
+          "id": "mayor/toulon",
+          "place": "Toulon",
+          "label": "Prisoner 24,601",
+          "locator": "I.2.6 · I.7.11",
+          "note": "Jean Valjean steals a loaf of bread. He enters the galleys at Toulon in 1796 and leaves nineteen years later.",
+          "refs": [0]
+        },
+        {
+          "id": "mayor/digne",
+          "place": "D——",
+          "label": "The silver candlesticks",
+          "locator": "I.2.1, 12",
+          "note": "Valjean reaches D—— in October 1815. The bishop surprises the gendarmes by giving the thief his candlesticks too.",
+          "refs": [0]
+        },
+        {
+          "id": "mayor/mayor",
+          "place": "M. sur M.",
+          "label": "Madeleine takes office",
+          "locator": "I.5.2",
+          "note": "Under the name Madeleine, Valjean makes the town prosperous. In 1820 he finally agrees to be mayor.",
+          "refs": [0]
+        },
+        {
+          "id": "mayor/arras",
+          "place": "Arras",
+          "label": "Champmathieu goes free",
+          "locator": "I.7.11",
+          "note": "An old man stands accused of being Jean Valjean. The mayor identifies himself in court and clears him.",
+          "refs": [0]
+        }
+      ]
+    }
+  ]
+}

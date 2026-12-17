@@ -76,7 +76,9 @@ function volumePlates(worlds) {
       aid.frequency = counts[id];
       expect(aid.sources[0][1] === counts[id].url, id, "wrong concordance edition");
     }
-    if (atlas) {
+    // A source or figure can open on its own. Build the map index only
+    // when the caller supplies the compiled sheets.
+    if (atlas && worlds) {
       const root = worlds.find(w => w.id === atlas);
       const companions = worlds.filter(w => w.title === root.title);
       aid.sheets = companions.map(w => [w.id, w.name]);

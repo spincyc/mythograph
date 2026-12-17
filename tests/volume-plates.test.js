@@ -152,3 +152,14 @@ test("the map index partitions every spatial record, preserving stop order, sour
   const way = tables(book("deadhouse-gates").aid).paths.find(r => r.label === "Fiddler");
   assert.deepEqual(way.stops.slice(0, 2), ["Karakarang", "Rutu Jelba"]);
 });
+
+test("Les Misérables keeps its reading on its own and indexes all five parts with the map", () => {
+  const { volumePlates } = require("../tools/volume-plates");
+  const work = works.entries.find(w => w.id === "les-miserables");
+  const reading = volumePlates()(work);
+  assert.ok(reading.sources.length && !reading.sheets && !reading.paths);
+  const full = book(work.id).aid;
+  assert.deepEqual(full.sources.slice(0, reading.sources.length), reading.sources);
+  assert.deepEqual(full.sheets, [["les-miserables", "Paris above and below"]]);
+  assert.deepEqual([...new Set(tables(full).paths.map(p => p.bi))], [0, 1, 2, 3, 4]);
+});

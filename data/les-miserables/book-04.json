@@ -1,0 +1,88 @@
+{
+  "title": "Saint-Denis",
+  "limits": "The homes follow Valjean’s changes of address from Volume II. Three leases overlap. Rue de l’Ouest, beside the Luxembourg, is the fifth address. The white lines between homes suggest possible streets.",
+  "unit": "part",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+    "https://www.loc.gov/item/2009579471/",
+    "https://fr.wikipedia.org/wiki/Rue_Oudinot",
+    "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_4/Livre_12/01",
+    "https://fr.wikipedia.org/wiki/Rue_de_l%27Homme-Arm%C3%A9"
+  ],
+  "routes": [
+    {
+      "name": "Valjean’s homes",
+      "time": "II.4–8 · IV.3.1, IV.15.1",
+      "note": "A room with one window gives way to a walled garden. When Valjean and Cosette leave the convent, he rents a pavilion and keeps two spare apartments.",
+      "refs": [0, 1, 2, 4],
+      "stops": ["The Gorbeau house", "Petit-Picpus", "Rue Plumet", "7 Rue de l’Homme Armé"],
+      "visits": [
+        {
+          "id": "homes/gorbeau",
+          "place": "The Gorbeau house",
+          "label": "One window",
+          "locator": "II.4.1–3",
+          "note": "A single window looks onto the boulevard. Valjean teaches Cosette to read in the hovel.",
+          "refs": [0]
+        },
+        {
+          "id": "homes/picpus",
+          "place": "Petit-Picpus",
+          "label": "Two gardeners",
+          "locator": "II.8.8",
+          "note": "Fauchelevent presents Valjean as his brother. The convent takes on a second gardener and educates Cosette.",
+          "refs": [0]
+        },
+        {
+          "id": "homes/plumet",
+          "place": "Rue Plumet",
+          "label": "Éponine at the gate",
+          "locator": "IV.3.1 · IV.8.4",
+          "note": "The pavilion has an acre and a half of garden and a secret passage to Rue de Babylone. Éponine faces down her father at the gate. Rue Plumet is now Rue Oudinot.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "homes/arme",
+          "place": "7 Rue de l’Homme Armé",
+          "label": "The mirror",
+          "locator": "IV.15.1",
+          "note": "Valjean reads the reversed impression of Cosette’s letter on her blotter in a mirror. No. 7 stands on a street now absorbed into Rue des Archives.",
+          "refs": [0, 4]
+        }
+      ]
+    },
+    {
+      "name": "Gavroche to the barricade",
+      "time": "IV.6.2 · IV.11–12 · V.1.15",
+      "note": "Gavroche shelters two boys inside an elephant. In June he helps build the barricade where he will die gathering cartridges.",
+      "refs": [0, 1, 3],
+      "stops": ["The elephant of the Bastille", "Saint-Merry", "Corinthe"],
+      "visits": [
+        {
+          "id": "urchin/elephant",
+          "place": "The elephant of the Bastille",
+          "label": "A plaster shelter",
+          "locator": "IV.6.2",
+          "note": "Gavroche takes two homeless boys up a ladder. The hollow elephant at the Bastille is his home.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "urchin/merry",
+          "place": "Saint-Merry",
+          "label": "A turn missed",
+          "locator": "IV.11.6 · IV.12.1",
+          "note": "The crowd overshoots Saint-Merry. Its celebrated barricade will eclipse the fighting at Corinthe.",
+          "refs": [0, 1, 3]
+        },
+        {
+          "id": "urchin/corinthe",
+          "place": "Corinthe",
+          "label": "The omnibus pole",
+          "locator": "IV.12.1, 3–5, 7 · V.1.6, 15",
+          "note": "Gavroche and Bahorel overturn Anceau’s dray. The defenders add an omnibus and raise a red flag on its pole. They tie Javert to a post. Next day Gavroche goes out for cartridges.",
+          "refs": [0, 3]
+        }
+      ]
+    }
+  ]
+}

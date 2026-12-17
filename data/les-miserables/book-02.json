@@ -1,0 +1,90 @@
+{
+  "title": "Cosette",
+  "limits": "Christmas 1823 at Montfermeil and the flight from the Gorbeau house. The hovel and the convent are guesses. Hugo describes their surroundings in detail.",
+  "unit": "part",
+  "sources": ["https://www.gutenberg.org/cache/epub/135/pg135.txt", "https://www.loc.gov/item/2009579471/"],
+  "routes": [
+    {
+      "name": "The flight with Cosette",
+      "time": "II.5.1–5",
+      "note": "A police lantern shows Valjean who is following him. He doubles back through the streets, crosses the Seine with Cosette and climbs a convent wall.",
+      "refs": [0, 1],
+      "stops": ["The Gorbeau house", "14 Rue de Pontoise", "Pont d’Austerlitz", "Petit-Picpus"],
+      "visits": [
+        {
+          "id": "flight/gorbeau",
+          "place": "The Gorbeau house",
+          "label": "A man in the house",
+          "locator": "II.4.1, 5 · II.5.1",
+          "note": "Valjean suspects Javert and flees with Cosette. The site of No. 50-52 Boulevard de l’Hôpital, near the Salpêtrière, is a guess.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "flight/police",
+          "place": "14 Rue de Pontoise",
+          "label": "Eleven strikes",
+          "locator": "II.5.1",
+          "note": "Saint-Étienne-du-Mont strikes eleven. By the light of the police office at No. 14, Valjean sees three men behind them.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "flight/bridge",
+          "place": "Pont d’Austerlitz",
+          "label": "Two sous for both",
+          "locator": "II.5.2 · IV.10.3",
+          "note": "The tollkeeper charges for Cosette because she can walk. Years later men drag Lamarque’s hearse across this bridge.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "flight/picpus",
+          "place": "Petit-Picpus",
+          "label": "Over the wall",
+          "locator": "II.5.3–6",
+          "note": "Near Rue Polonceau and Rue Droit-Mur, Valjean scales a wall about eighteen feet high. He ties his cravat under Cosette’s arms and hauls her up on a lamp rope. The position of this invented convent is a guess.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Cosette and the bucket",
+      "time": "II.3.1–11 · II.4.2",
+      "note": "The innkeeper’s wife sends Cosette into the woods at night. Valjean takes the weight of the bucket and later brings her to Paris.",
+      "refs": [0],
+      "stops": ["Montfermeil", "The spring", "Montfermeil", "The Gorbeau house"],
+      "visits": [
+        {
+          "id": "water/inn",
+          "place": "Montfermeil",
+          "label": "Christmas at the inn",
+          "locator": "II.3.1–4",
+          "note": "Cosette serves the Thénardiers at Montfermeil. At Christmas in 1823 the horses need water and the bucket is empty.",
+          "refs": [0]
+        },
+        {
+          "id": "water/spring",
+          "place": "The spring",
+          "label": "A hand on the handle",
+          "locator": "II.3.5–7",
+          "note": "Cosette fills the heavy bucket at a spring in the woods. On the way back a stranger takes the handle.",
+          "refs": [0]
+        },
+        {
+          "id": "water/inn-return",
+          "place": "Montfermeil",
+          "label": "The letter",
+          "locator": "II.3.7–10",
+          "note": "The stranger pays for Cosette and takes her away. When Thénardier catches up to demand more, Valjean shows him Fantine’s authorization.",
+          "refs": [0]
+        },
+        {
+          "id": "water/gorbeau",
+          "place": "The Gorbeau house",
+          "label": "Their first room",
+          "locator": "II.3.10–11 · II.4.2",
+          "note": "He brings the child to the Gorbeau house. They find a room in Paris where she can play with her doll.",
+          "refs": [0, 1]
+        }
+      ]
+    }
+  ]
+}

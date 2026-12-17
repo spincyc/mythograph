@@ -1,0 +1,85 @@
+{
+  "title": "Marius",
+  "limits": "Two generations of Pontmercys. Vernon and Waterloo lie outside the Paris plan. Years pass between the scenes at Vernon, the café and the garden.",
+  "unit": "part",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/135/pg135.txt", "https://www.loc.gov/item/2009579471/",
+    "https://fr.wikipedia.org/wiki/Rue_d%27Assas"
+  ],
+  "routes": [
+    {
+      "name": "Marius and his father’s debt",
+      "time": "III.3–8",
+      "note": "Marius follows a girl out of the Luxembourg garden. When he sees her again, his father’s last request stands in the way of rescuing her companion.",
+      "refs": [0, 1, 2],
+      "stops": ["Vernon", "Café Musain", "Luxembourg garden", "Rue de l’Ouest", "The Gorbeau house"],
+      "visits": [
+        {
+          "id": "marius/vernon",
+          "place": "Vernon",
+          "label": "Too late",
+          "locator": "III.3.4",
+          "note": "In 1827 Marius goes to see his father. He arrives after the colonel has died.",
+          "refs": [0]
+        },
+        {
+          "id": "marius/musain",
+          "place": "Café Musain",
+          "label": "The Friends of the ABC",
+          "locator": "III.4.1, 3–4",
+          "note": "Courfeyrac brings Marius to the café on Place Saint-Michel. The Friends of the ABC meet in its back room.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "marius/lux",
+          "place": "Luxembourg garden",
+          "label": "A daily walk",
+          "locator": "III.6.1–5",
+          "note": "Marius sees an old man and a girl on the same walk every day. He begins dressing up to pass their bench.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "marius/ouest",
+          "place": "Rue de l’Ouest",
+          "label": "He follows Cosette",
+          "locator": "III.6.9 · IV.3.1",
+          "note": "Marius follows the pair home from the garden. Valjean rents this flat for short stays while keeping the house in Rue Plumet.",
+          "refs": [0, 1, 2]
+        },
+        {
+          "id": "marius/gorbeau",
+          "place": "The Gorbeau house",
+          "label": "Jondrette’s trap",
+          "locator": "III.8.20",
+          "note": "Through a hole in the partition Marius watches Jondrette trap his visitor. Jondrette names himself as Thénardier, the man Marius believes saved his father.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Colonel Pontmercy",
+      "time": "II.1.19 · III.3.2–4",
+      "note": "A soldier mistakes a robber for his rescuer. Far from the battlefield he tends flowers and leaves his son a debt.",
+      "refs": [0],
+      "stops": ["Waterloo", "Vernon"],
+      "visits": [
+        {
+          "id": "colonel/waterloo",
+          "place": "Waterloo",
+          "label": "A hand in the dark",
+          "locator": "II.1.19",
+          "note": "On 18 June 1815 Thénardier pulls Pontmercy from a heap of bodies and robs him. The colonel believes he owes him his life.",
+          "refs": [0]
+        },
+        {
+          "id": "colonel/vernon",
+          "place": "Vernon",
+          "label": "A garden in exile",
+          "locator": "III.3.2, 4",
+          "note": "At Vernon the colonel raises flowers. He leaves Marius a written request to do whatever he can for Thénardier.",
+          "refs": [0]
+        }
+      ]
+    }
+  ]
+}
