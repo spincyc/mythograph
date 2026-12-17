@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { fitProjection } = require("../fit-projection");
-const { flat } = require("../kit/map");
+const { flat, shores, streams } = require("../kit/map");
 const { writeSheet, writeJSON } = require("../kit/write");
 const { compile } = require("../data");
 const { renderThumbSVG, plateLimit } = require("../build");
@@ -77,6 +77,35 @@ function muff(x, y) {
   ), x, y, { turn: -6 });
 }
 
+// Natural Earth 5.1.2, 1:10m land and river centre lines. Clip in degrees
+// to [-2.63,51.34,.2,52.55], simplify at .002 (shore) / .003 (rivers).
+// Only the London reach of the Thames is visible beyond the hearing panel.
+function terrain(frame) {
+  const coast = [[.2,52.55],[.2,51.34],[-2.63,51.34],[-2.63,51.5836],[-2.6078,51.6074],
+    [-2.5804,51.6186],[-2.5745,51.6357],[-2.5564,51.6592],[-2.4992,51.6968],[-2.465,51.7259],
+    [-2.4049,51.7412],[-2.3885,51.7504],[-2.3808,51.7619],[-2.3834,51.7733],[-2.3981,51.7821],
+    [-2.4024,51.7636],[-2.4204,51.7531],[-2.4821,51.7429],[-2.5221,51.7064],[-2.5817,51.6817],
+    [-2.63,51.6435],[-2.63,52.55]];
+  const severn = [[-2.4372,52.55],[-2.4342,52.522],[-2.3734,52.43],[-2.2766,52.331],[-2.272,52.322],
+    [-2.2714,52.2918],[-2.2449,52.2373],[-2.241,52.2072],[-2.2295,52.1793],[-2.2366,52.1076],
+    [-2.189,52.0213],[-2.1533,51.9903],[-2.2202,51.9295],[-2.261,51.9019],[-2.2542,51.8805],
+    [-2.2636,51.8676],[-2.291,51.845],[-2.3257,51.8455],[-2.3384,51.8409],[-2.353,51.8138],[-2.3913,51.7778]];
+  const thames = [[-.64,51.4934],[-.6036,51.4941],[-.5905,51.4873],[-.5729,51.461],[-.5758,51.4457],
+    [-.5316,51.4337],[-.4698,51.3896],[-.4249,51.3911],[-.3739,51.4128],[-.3492,51.3985],[-.3237,51.4009],
+    [-.3082,51.419],[-.3188,51.428],[-.3204,51.4361],[-.3082,51.4457],[-.3231,51.4647],[-.3101,51.4727],
+    [-.2596,51.4758],[-.2365,51.4873],[-.2099,51.4706],[-.1983,51.4674],[-.1793,51.4701],[-.1355,51.4872],
+    [-.1022,51.5091],[-.0848,51.5117],[-.0377,51.4975],[-.0066,51.4941],[.0207,51.5024],[.0483,51.4912],
+    [.1484,51.5052],[.1685,51.4995],[.2,51.4782]];
+  // Generalise the crest from high points on Visit The Malverns' End to
+  // End walk. It supplies regional relief, never a pin for Mazard Hill.
+  const malverns = [[-2.341,52.115],[-2.339,52.105],[-2.340,52.077],[-2.352,52.058],
+    [-2.349,52.045],[-2.352,52.036],[-2.353,52.025],[-2.350,52.017]];
+  // Start the visible Severn under the bed inset, clear of the cartouche.
+  return { coast: shores(frame, [coast], { box: common.preview }),
+    rivers: streams(frame, [severn, thames], { box: [0,310,1400,650] }),
+    hills: [malverns.map(point => frame.at(...point))] };
+}
+
 function land() {
   // Nine modern town centres, projecting the two possible identifications
   // exactly like the other seven but drawing them as estimates.
@@ -101,14 +130,17 @@ function land() {
   }
   const upton = "Upton upon Severn", stratford = "Stony Stratford";
   pin("Gloucester", -18, 6, true);
-  pin(upton, -92, 28, true);
+  pin(upton, 122, 30, true);
   pin("Coventry", 0, -25, true);
   pin("Daventry", 18, -5);
   pin(stratford, 97, -10);
   pin("Dunstable", 17, -5, true);
   pin("St Albans", 18, -6, true);
   pin("Barnet", 15, -6);
-  pin("London", -19, 16, true);
+  pin("London", -19, -12, true);
+  const mapSources = [...urls, "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+    "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "https://www.visitthemalverns.org/walk/end-to-end/"];
   const fit = fitProjection({ kind: "equirectangular", controls, barAtLatitude: 52, scale: { distance: 15, units: "mi" } });
   assert.ok(fit.maxResidual < .1 && fit.inversions.length === 0);
 
@@ -134,14 +166,14 @@ function land() {
   route("Sophia", "X.5, X.9, XI.2–9, XII.13", red,
     "After the hearing Fielding goes back to explain how Sophia got to Upton. He follows her to London before letting Tom set out again. Only in Tom’s account do we learn of her lead at two posts.", [
       visit("sophia/bell", "Gloucester", "Eleven at night", "Earlier that night", "Sophia rests for about two hours while the horses are made ready. She takes the Worcester road and reaches Upton in under four hours.", "road", "tea"),
-      visit("sophia/bed", upton, "The empty bed", "Empty bed|A message", "Susan finds Tom absent. Sophia pins her name to the muff and pays Susan to put it in his bed. She rides on. Upton upon Severn is a likely identification on the Worcester road.", "pin", "send"),
+      visit("sophia/bed", upton, "The empty bed", "Empty bed|A message|20050–20054", "Susan finds Tom absent. Sophia pins her name to the muff and pays Susan to put it in his bed. She rides on across the Severn. Upton upon Severn is a likely identification on the Worcester road.", "pin", "send"),
       visit("sophia/ahead", "Dunstable", "A few hours ahead", "Post", "The first account hurries straight to London. In the second we learn that Sophia left this town a few hours before Tom arrived."),
       visit("sophia/relay", "St Albans", "Fresh horses", "Relay", ahead, null, "relay"),
       visit("sophia/london", "London", "The second evening", "Coach", missing, null, "arrive"),
     ]);
   route("Tom and Partridge", "VIII.8–XIII.11", blue,
     "Tom leaves Gloucester before Sophia. By the time he reads the slip at Upton, she is ahead of him. He can follow only after the justice has heard how the muff came to be in his hand.", [
-      visit("tom/bell", "Gloucester", "Five strikes", "Bell|15125–15135", "Tom and Partridge stop at the Bell and leave Gloucester as the clock strikes five. The visit to the Man of the Hill lies ahead."),
+      visit("tom/bell", "Gloucester", "Five strikes", "Bell|15125–15135|15170–15175|17195–17209|17298–17302", "After stopping at the Bell, Tom and Partridge leave Gloucester as the clock strikes five. Tom turns towards the hills. At dawn he looks south from Mazard Hill towards Gloucester. The Man of the Hill directs him to Upton."),
       visit("tom/hearing", upton, "Susan speaks", "Upton|A reading|19356–19366|19368–19382", "At Upton the muff in Tom’s hand looks like theft. Partridge explains where he found it. Susan adds that Sophia sent it. The justice acquits Tom. The narrator leaves Susan’s motive open.", "susan", "walk"),
       visit("tom/detour", "Coventry", "Eleven miles for six", "Walk|Detour", "They leave Upton on foot. On the approach to Coventry a wrong turn costs Tom five extra miles. He arrives near noon and gets back into the saddle after two.", null, "detour"),
       visit("tom/post", "Daventry", "By post", "Post", "The narrator speeds up with Tom. Daventry and Stratford go by in a single sentence."),
@@ -151,7 +183,7 @@ function land() {
       visit("tom/dusk", "Barnet", "Two miles beyond", "Barnet", "They pass Barnet. About two miles farther on, at dusk, a stranger rides up on a shabby horse."),
       visit("tom/gilt", "London", "Her name again", "24293–24299|24370–24376|Gilt|Restoration", "Tom enters by Gray’s Inn Lane and misses Sophia by about ten minutes at Mrs Fitzpatrick’s door. Later he meets her and returns the pocket-book.", null, "restore"),
     ]);
-  way("Gloucester", upton, [[202,493],[195,462],[206,422]]);
+  way("Gloucester", upton, [[151,491],[147,460],[170,418]]);
   way(upton, "Dunstable", "XI.2–9 follows Sophia across the Severn and on to an unnamed inn. The coach journey goes by in a sentence. XII.13 supplies her earlier departure from Dunstable.");
   way(upton, "Coventry", [[295,369],[321,294],[373,281],[431,181],[477,165]]);
   way("Coventry", "Daventry", [[606,125],[654,175],[692,181]]);
@@ -163,12 +195,22 @@ function land() {
   way("St Albans", "London", "XII.13 puts the coach two hours ahead. XI.9 has already brought Sophia to London without naming any more stops.");
 
   const [ux, uy] = anchors[upton];
+  // Two paper rules keep the map beneath the cut corners and leave the
+  // inset backgrounds white on the ink plate.
+  function inset(x, y, right, bottom, cut) {
+    return [0, 4].map(i => shape([
+      [x+cut,y+i], [right-cut,y+i], [right-i,y+cut], [right-i,bottom-cut],
+      [right-cut,bottom-i], [x+cut,bottom-i], [x+i,bottom-cut], [x+i,y+cut],
+    ], "interior", i ? paper : "#e8c788"));
+  }
   const scene = group(
+    inset(44,215,299,327,12),
+    inset(31,652,1000,929,26),
     Object.values(estimates).map(([x,y]) => group(
       shape([[x,y-10],[x+8,y],[x,y+10],[x-8,y]], "metal", red),
       shape(ring(x,y,3), "interior", paper))),
     place(group(bed(-38,-23,{ scale: 5, blanket: red }), person(65,-23,{ scale: 5, dress:"gown", pose:"bow", flip:true, tint:green }),
-      line([[-119,-22],[83,-22]], 1.9)), ux, uy),
+      line([[-119,-22],[83,-22]], 1.9)), ux - 10, uy - 43, { scale: .91 }),
     rider(666,97,{ scale: 2.8, gait: "gallop", hat:"brim", tint:blue }),
     carriage(981,157,{ scale:3.15, horses:6, tint:red }),
     line([[907,160],[1314,160]], 1.5),
@@ -182,7 +224,10 @@ function land() {
     person(934,857,{ scale:6.5, pose:"sit", dress:"robe", flip:true, tint:brown }),
     line([[58,858],[986,858]], 1.9)
   );
-  label("Susan checks the bed", 181, 245);
+  label("Susan checks the bed", 172, 239);
+  label("Malvern Hills", 91, 396, 17, "range", -83);
+  label("Severn", 248, 471, 18, "river", -54);
+  label("Thames", 1317, 872, 19, "river");
   label("Tom rides post", 763, 64, 16);
   label("Sophia’s coach", 1117, 199, 21, "polity");
   label("Two hours ahead at St Albans", 1117, 229, 17);
@@ -201,8 +246,9 @@ function land() {
   label("Tom goes free", 825, 901, 25, "polity");
   label("The smith takes his time", 1145, 455, 16);
   const limits = "Town marks use modern GeoNames centres (CC BY 4.0). Upton upon Severn and Stony Stratford are possible identifications. The paths connect episodes schematically. No building or unplaced inn has a measured position.";
-  return { name: "The signed muff", anchors, scene, passages, sources: urls, land: { roads },
-    note: "At Upton, Tom walks into the kitchen holding the muff. The justice is ready to commit him. Read the hearing below from left to right. Partridge accounts for the discovery. Susan supplies the order that explains it. The pictures imagine the bed, the muff and the speakers. " + limits,
+  const relief = "Natural Earth supplies the rivers and estuary. The Malvern Hills give regional context. Mazard Hill remains unlocated.";
+  return { name: "The signed muff", anchors, scene, passages, sources: mapSources, land: { ...terrain(frame), roads },
+    note: "At Upton, Tom walks into the kitchen holding the muff. The justice is ready to commit him. Read the hearing below from left to right. Partridge accounts for the discovery. Susan supplies the order that explains it. The pictures imagine the bed, the muff and the speakers. " + limits + " " + relief,
     geography: { chart: "land", cartouche: [212,71], compass: [1290,365], climate: "none",
       scale: { ...fit.scale, label: "15 miles at 52° N" } },
     places: { settlements, estimates, titles, regions: {

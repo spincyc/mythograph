@@ -10,6 +10,25 @@ const event = id => events.find(e => e.id === id);
 const [sophia, tom] = map.books[0].routes;
 const { samples, legs } = itinerary.geography.spec;
 
+test("Sophia crosses the Severn near the candidate Upton, while Mazard Hill stays unpinned", () => {
+  const [x, y] = map.places.estimates["Upton upon Severn"];
+  const [severn, thames] = map.land.rivers;
+  const i = severn.findIndex(([, riverY]) => riverY >= y);
+  assert.ok(i > 0);
+  const [x0, y0] = severn[i - 1], [x1, y1] = severn[i];
+  const riverX = x0 + (x1 - x0) * (y - y0) / (y1 - y0);
+  assert.ok(Math.abs(riverX - x) < 5);
+  const [gx, gy] = map.places.settlements.Gloucester;
+  const [lx, ly] = map.places.settlements.London;
+  assert.ok(severn.some(([u, v]) => Math.hypot(u - gx, v - gy) < 15));
+  assert.ok(thames.some(([u, v]) => Math.hypot(u - lx, v - ly) < 15));
+  assert.ok(map.land.hills.some(crest => crest.every(([u]) => u < x)));
+  assert.match(sophia.visits[1].locator, /20050–20054/);
+  assert.match(tom.visits[0].locator, /17195–17209/);
+  assert.match(map.geography.note, /Mazard Hill remains unlocated/);
+  assert.ok(!map.places.settlements["Mazard Hill"] && !map.places.estimates["Mazard Hill"]);
+});
+
 test("At Upton the two accounts explain different parts of the same discovery", () => {
   const order = ["empty", "pin", "order", "gone", "quilt", "floor", "read", "commit", "found", "susan", "free"];
   for (const [i, id] of order.slice(1).entries()) assert.ok(event(order[i]).t < event(id).t);
