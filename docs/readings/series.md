@@ -201,7 +201,7 @@ Checks [4](../../research/verification-v6/series.md#broken-empire-4)
 
 **Can seven troops tell us how many votes Jorg commands?**
 
-Miana assigns one troop to Lord Kennick. The courtyard exchange in chapter one independently confirms that Makin has a vote and chooses Osser Gant to advise him. His eventual choice remains open here.
+Miana assigns one troop to Lord Kennick. Jorg still speaks to Coddin of seven votes as his own. In the courtyard Makin, Lord Kennick, names Osser Gant to advise him on what his vote might be worth. His eventual choice remains open here. [Chapter one, balcony and courtyard](https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/)
 
 **Records** · Index Guard appearances by Jorg’s age. Link Makin’s title, lodgings at the Haunt, escort duty and voting right to one person.
 

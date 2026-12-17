@@ -1,0 +1,51 @@
+{
+  "title": "King of Thorns",
+  "sources": [
+    "https://penguinrandomhousehighereducation.com/book/?isbn=9781101581261",
+    "https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/"
+  ],
+  "limits": "Prologue, journal and chapter 1, with spoilers from Lawrence’s recap in Emperor of Thorns. The recital of a burial plan stops before the burial. Katherine’s fate remains open.",
+  "routes": [
+    {
+      "name": "The walk at dawn",
+      "time": "Chapter 1 · wedding day",
+      "tint": "#176458",
+      "major": true,
+      "note": "During the night, Jorg sees three valleys by the light of Arrow’s fires. Follow the short walk that begins at daybreak, when Makin joins him.",
+      "visits": [
+        {
+          "id": "dawn/chamber",
+          "place": "Chamber door",
+          "label": "Bread at first light",
+          "locator": "Chapter 1 · from the vigil to the page with bread",
+          "refs": [0],
+          "note": "The thorned box has occupied Jorg through the night. By morning he is dressed and takes hot bread at his door. His page waits there each morning.",
+          "links": [
+            { "label": "What the box keeps", "hash": "#broken-empire-voices?item=box" }
+          ]
+        },
+        {
+          "id": "dawn/shadow",
+          "place": "A doorway",
+          "label": "The child again",
+          "locator": "Chapter 1 · Makin falls in behind",
+          "refs": [0],
+          "note": "The child who stood beside Jorg in the night appears again as they pass a doorway. The resemblance around the eyes leaves the child’s name open."
+        },
+        {
+          "id": "dawn/throne",
+          "place": "Throne room",
+          "label": "Two kinds of trouble",
+          "locator": "Chapter 1 · last exchange and chapter 2 · the throne",
+          "refs": [0, 1],
+          "note": "Makin puts the threat outside at twenty thousand. Jorg’s answer concerns what he will wear to his wedding. Lawrence’s recap, point 8, confirms the marriage to Miana.",
+          "links": [
+            { "label": "The wedding vigil", "hash": "#broken-empire-timeline?event=vigil" }
+          ]
+        }
+      ],
+      "stops": ["Chamber door", "A doorway", "Throne room"],
+      "refs": [0, 1]
+    }
+  ]
+}

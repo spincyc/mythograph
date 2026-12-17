@@ -1,0 +1,292 @@
+{
+  "chart": "timeline",
+  "note": "Read from left to right. The plunge at the sound of the hound takes us two years back. The climb out of the garden resumes the present run. Only the border incident earns Jalan a hero’s reputation.",
+  "sources": ["https://litres.com/book/mark-lawrence/prince-of-fools-63005360/read/"],
+  "archetype": "warp",
+  "calendar": "Prince of Fools · chapter 1",
+  "cartouche": [295, 38],
+  "chronology": {
+    "basis": "The hound’s cry in chapter 1 carries Jalan back two years to a flight through a boulder field. The DeVeers’ wall brings him back to the garden.",
+    "uncertainty": "Steps give the order of the telling across the page and the order of events up it. The gap of two years takes a single step. The account of his courage comes from Jalan.",
+    "travel": "The mounted pursuit ends in battle. The rain barrel, roof and wall belong to a different escape.",
+    "refs": [0]
+  },
+  "warp": {
+    "mode": "narrative",
+    "readingScale": {
+      "unit": "passage",
+      "segments": [
+        { "id": "step", "mode": "linear", "t0": 0, "t1": 13 }
+      ],
+      "xLeft": 166,
+      "xRight": 1362
+    },
+    "storyScale": {
+      "unit": "sequence",
+      "segments": [
+        { "id": "step", "mode": "linear", "t0": 0, "t1": 13 }
+      ],
+      "yTop": 118,
+      "yBottom": 865
+    },
+    "storyLabel": "Order of events",
+    "storyTicks": [
+      { "t": 1, "label": "Scorron", "major": true },
+      { "t": 3, "label": "Battle", "major": true },
+      { "t": 5, "label": "The house", "major": true },
+      { "t": 8, "label": "Hound", "major": true },
+      { "t": 11, "label": "The wall", "major": true }
+    ]
+  },
+  "axis": {
+    "label": "Order in chapter 1",
+    "ticks": [
+      { "t": 1.25, "label": "The house", "major": true },
+      { "t": 4, "label": "Herb garden", "major": true },
+      { "t": 7, "label": "Two years earlier", "major": true },
+      { "t": 10, "label": "The climb", "major": true },
+      { "t": 12.25, "label": "Street", "major": true }
+    ]
+  },
+  "eras": [
+    { "id": "room", "label": "The house", "t0": 0, "t1": 2.5 },
+    { "id": "herbs", "label": "Herb garden", "t0": 2.5, "t1": 5.5 },
+    { "id": "border", "label": "Two years earlier", "t0": 5.5, "t1": 8.5 },
+    { "id": "climb", "label": "The climb", "t0": 8.5, "t1": 11.5 },
+    { "id": "street", "label": "Street", "t0": 11.5, "t1": 13 }
+  ],
+  "tracks": [
+    { "id": "fear", "label": "Pursuit on horseback", "kind": "thread", "tint": "#176458" },
+    { "id": "run", "label": "The hound", "kind": "thread", "tint": "#a13526" }
+  ],
+  "events": [
+    {
+      "id": "blow",
+      "name": "The vase",
+      "t": 4,
+      "order": 1,
+      "readingOrder": 1,
+      "date": "Alain turns",
+      "major": false,
+      "track": "run",
+      "kind": "milestone",
+      "books": ["Prince of Fools"],
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · Alain turns",
+      "refs": [0],
+      "note": "Jalan hits Alain from behind and runs when the blow fails to knock him out."
+    },
+    {
+      "id": "door",
+      "name": "Lisa’s door",
+      "t": 5,
+      "order": 2,
+      "readingOrder": 2,
+      "date": "The bolt",
+      "major": false,
+      "track": "run",
+      "kind": "milestone",
+      "books": ["Prince of Fools"],
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · The bolt",
+      "refs": [0],
+      "note": "Jalan slams the bolt home. The door shudders and he opts for the window."
+    },
+    {
+      "id": "bush",
+      "name": "Azalea",
+      "t": 6,
+      "order": 3,
+      "readingOrder": 3,
+      "date": "The landing",
+      "major": true,
+      "track": "run",
+      "kind": "revelation",
+      "books": ["Prince of Fools"],
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · The landing",
+      "refs": [0],
+      "note": "The jump leaves him winded in a bush under Lisa’s window."
+    },
+    {
+      "id": "herbs",
+      "name": "Sage and thyme",
+      "t": 7,
+      "order": 4,
+      "readingOrder": 4,
+      "date": "The shortcut",
+      "major": false,
+      "track": "run",
+      "kind": "milestone",
+      "books": ["Prince of Fools"],
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · The shortcut",
+      "refs": [0],
+      "note": "He runs straight through the herb beds."
+    },
+    {
+      "id": "cry",
+      "name": "A hound bays",
+      "t": 8,
+      "order": 5,
+      "readingOrder": 5,
+      "date": "Back at the house",
+      "major": true,
+      "track": "run",
+      "kind": "revelation",
+      "books": ["Prince of Fools"],
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · Back at the house",
+      "refs": [0],
+      "note": "A sound behind the runner sets off the memory. Jalan makes a distinction between running well and running scared."
+    },
+    {
+      "id": "riders",
+      "name": "Five riders",
+      "t": 1,
+      "order": 6,
+      "readingOrder": 6,
+      "date": "Two years earlier",
+      "major": false,
+      "track": "fear",
+      "kind": "milestone",
+      "books": ["Prince of Fools"],
+      "narrativeRole": "flashback",
+      "locator": "Chapter 1 · Two years earlier",
+      "refs": [0],
+      "note": "Jalan leaves his men without orders and flees from a mounted patrol."
+    },
+    {
+      "id": "boulders",
+      "name": "Boulders",
+      "t": 2,
+      "order": 7,
+      "readingOrder": 7,
+      "date": "The border incident",
+      "major": false,
+      "track": "fear",
+      "kind": "milestone",
+      "books": ["Prince of Fools"],
+      "narrativeRole": "flashback",
+      "locator": "Chapter 1 · The border incident",
+      "refs": [0],
+      "note": "The ground helps a man on foot keep ahead of the horses. Jalan runs into the rear of a battle."
+    },
+    {
+      "id": "hero",
+      "name": "An accidental hero",
+      "t": 3,
+      "order": 8,
+      "readingOrder": 8,
+      "date": "The battle",
+      "major": true,
+      "track": "fear",
+      "kind": "revelation",
+      "books": ["Prince of Fools"],
+      "narrativeRole": "flashback",
+      "locator": "Chapter 1 · The battle",
+      "refs": [0],
+      "note": "Jalan says terror made him swing his sword as he tried to escape. He claims others saw a brave attack."
+    },
+    {
+      "id": "barrel",
+      "name": "The barrel",
+      "t": 9,
+      "order": 9,
+      "readingOrder": 9,
+      "date": "Back in the garden",
+      "major": false,
+      "track": "run",
+      "kind": "milestone",
+      "books": ["Prince of Fools"],
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · Back in the garden",
+      "refs": [0],
+      "note": "The high wall tells us which pursuit we are in again. A rain barrel is the first step up."
+    },
+    {
+      "id": "roof",
+      "name": "The shed",
+      "t": 10,
+      "order": 10,
+      "readingOrder": 10,
+      "date": "The gardener’s roof",
+      "major": false,
+      "track": "run",
+      "kind": "milestone",
+      "books": ["Prince of Fools"],
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · The gardener’s roof",
+      "refs": [0],
+      "note": "From the outbuilding Jalan jumps for the top of the wall."
+    },
+    {
+      "id": "wall",
+      "name": "Teeth at his heels",
+      "t": 11,
+      "order": 11,
+      "readingOrder": 11,
+      "date": "The high wall",
+      "major": true,
+      "track": "run",
+      "kind": "revelation",
+      "books": ["Prince of Fools"],
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · The high wall",
+      "refs": [0],
+      "note": "The hound has nearly reached him in silence. It makes itself heard again once he is out of reach."
+    },
+    {
+      "id": "street",
+      "name": "Kings Way",
+      "t": 12,
+      "order": 12,
+      "readingOrder": 12,
+      "date": "Rats and dungmen",
+      "major": true,
+      "track": "run",
+      "kind": "revelation",
+      "books": ["Prince of Fools"],
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · Rats and dungmen",
+      "refs": [0],
+      "note": "The voices calling the dog in the garden send Jalan running again. The last pursuit in the chapter is the dawn at his back."
+    }
+  ],
+  "links": [
+    {
+      "from": "cry",
+      "to": "riders",
+      "kind": "retrograde",
+      "label": "Two years back",
+      "books": ["Prince of Fools"],
+      "locator": "Chapter 1 · the hound",
+      "refs": [0],
+      "note": "The hound is at the house. The horsemen ride on the border."
+    },
+    {
+      "from": "hero",
+      "to": "barrel",
+      "kind": "time-jump",
+      "label": "Back to the wall",
+      "books": ["Prince of Fools"],
+      "locator": "Chapter 1 · after the battle",
+      "refs": [0],
+      "note": "Jalan has finished explaining his reputation. The wall still stands between him and Kings Way."
+    }
+  ],
+  "annotations": [
+    {
+      "at": [244, 228],
+      "width": 332,
+      "title": "What runs with him?",
+      "text": "Both times Jalan says he ran for his life. Only the earlier run put him in the middle of a battle."
+    },
+    {
+      "at": [992, 612],
+      "width": 326,
+      "title": "The hound falls silent",
+      "text": "On the other side of the wall he hears it again. This time there are voices calling it to the gate."
+    }
+  ]
+}

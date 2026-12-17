@@ -1,0 +1,51 @@
+{
+  "title": "Emperor of Thorns",
+  "sources": ["https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/"],
+  "limits": "Chapter 1 and the opening recap. Jorg speaks to Coddin as though all seven votes are his. We hear Makin discuss his price, without hearing him pledge his vote.",
+  "routes": [
+    {
+      "name": "Jorg comes down",
+      "time": "Chapter 1 · birthday",
+      "tint": "#b5772c",
+      "major": true,
+      "note": "One of the seven troops has come for Lord Kennick. On the way down Jorg still speaks of seven votes as his. Makin has a voice of his own.",
+      "visits": [
+        {
+          "id": "guard/balcony",
+          "place": "Balcony",
+          "label": "Miana counts again",
+          "locator": "Chapter 1 · Harran at the gates",
+          "refs": [0],
+          "note": "The Haunt can scarcely hold seven troops of fifty. Miana reminds Jorg that one belongs to Lord Kennick. That is Makin, who escorted them through the Highlands and keeps his best furniture here.",
+          "links": [
+            { "label": "Harran four years ago", "hash": "#broken-empire-timeline?event=summons" }
+          ]
+        },
+        {
+          "id": "guard/advice",
+          "place": "Coddin’s room",
+          "label": "Jorg counts seven",
+          "locator": "Chapter 1 · the chancellor’s advice",
+          "refs": [0],
+          "note": "In asking where to cast his seven votes Jorg treats them as his own. Coddin wants him to vote with his father. Jorg remembers his father’s knife.",
+          "links": [
+            { "label": "Jorg’s seven", "hash": "#broken-empire-voices?item=seven" }
+          ]
+        },
+        {
+          "id": "guard/yard",
+          "place": "Courtyard",
+          "label": "Makin has a vote",
+          "locator": "Chapter 1 · Makin points out Osser Gant",
+          "refs": [0],
+          "note": "Makin rides up and names Osser Gant as the adviser his vote entitles him to bring. Gant knows what Kennick needs. Jorg reminds Makin where Kennick gets its timber. The bargain is still open.",
+          "links": [
+            { "label": "Whose vote?", "hash": "#broken-empire-voices?item=makin" }
+          ]
+        }
+      ],
+      "stops": ["Balcony", "Coddin’s room", "Courtyard"],
+      "refs": [0]
+    }
+  ]
+}

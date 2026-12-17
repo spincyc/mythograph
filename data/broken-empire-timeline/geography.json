@@ -1,0 +1,284 @@
+{
+  "chart": "timeline",
+  "note": "Jorg counts backwards from his balcony. At sixteen he had an escort, at twelve he saw one pass and at eight he watched with William. Read forwards along the birthdays and see how little of this sequence belongs to the wedding day in between.",
+  "sources": [
+    "https://litres.com/book/mark-lawrence/prince-of-thorns-42423722/read/",
+    "https://www.blackgate.com/2011/10/22/an-excerpt-from-prince-of-thorns/",
+    "https://penguinrandomhousehighereducation.com/book/?isbn=9781101581261",
+    "https://www.penguinrandomhouse.com/series/ANV/the-broken-empire/",
+    "https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/",
+    "https://www.marklawrence.buzz/2024/08/prince-of-thorns-becomes-teenager-today.html"
+  ],
+  "archetype": "chronicle",
+  "calendar": "Jorg’s age",
+  "cartouche": [290, 36],
+  "chronology": {
+    "basis": "Emperor of Thorns, chapter 1, ties the Guard’s arrivals to Jorg’s birthdays at eight, twelve, sixteen and twenty. Lawrence’s recap dates the ambush and Olidan’s attack. The publisher gives eighteen for the wedding day.",
+    "uncertainty": "The earlier journey in King falls about four years before the siege. Marks at the same age need not share a day. Katherine’s 3 October, Year 98, stays on her calendar.",
+    "travel": "The Great West Road at twelve and the Gilden Guard’s arrival at the Haunt at twenty are different encounters. Harran wants to ride before noon. The forecast for Vyene supplies no arrival date.",
+    "refs": [2, 3, 4, 5]
+  },
+  "scale": {
+    "unit": "year",
+    "xLeft": 176,
+    "xRight": 1348,
+    "segments": [
+      { "id": "age", "mode": "linear", "t0": 7, "t1": 21 }
+    ]
+  },
+  "axis": {
+    "label": "Age",
+    "ticks": [
+      { "t": 8, "label": "8", "major": true },
+      { "t": 9, "label": "9", "major": true },
+      { "t": 12, "label": "12", "major": true },
+      { "t": 13, "label": "13", "major": true },
+      { "t": 14, "label": "14", "major": true },
+      { "t": 16, "label": "16", "major": true },
+      { "t": 18, "label": "18", "major": true },
+      { "t": 20, "label": "20", "major": true }
+    ]
+  },
+  "eras": [
+    { "id": "early", "label": "With Will", "t0": 7, "t1": 9, "dates": "Tall Castle" },
+    { "id": "brothers", "label": "After William’s death", "t0": 9, "t1": 14, "dates": "The road brothers" },
+    { "id": "renar", "label": "Four years at the Haunt", "t0": 14, "t1": 18, "dates": "Before the siege" },
+    { "id": "queen", "label": "With Miana", "t0": 18, "t1": 21, "dates": "Wedding to departure" }
+  ],
+  "tracks": [
+    { "id": "guard", "label": "Gilden Guard", "sublabel": "Four years apart", "kind": "thread", "tint": "#b5772c" },
+    { "id": "witness", "label": "Memory", "sublabel": "Sight and words", "kind": "thread", "tint": "#176458" },
+    { "id": "road", "label": "Jorg", "sublabel": "Claims and tests", "kind": "personal", "tint": "#a13526" }
+  ],
+  "events": [
+    {
+      "id": "band",
+      "name": "A deadline",
+      "t": 13,
+      "date": "Age 13",
+      "track": "road",
+      "kind": "milestone",
+      "major": false,
+      "books": ["Prince of Thorns"],
+      "readingOrder": 1,
+      "narrativeRole": "main",
+      "locator": "Prince · opening",
+      "refs": [5],
+      "note": "Jorg is thirteen. Fifteen is the age by which he intends to be king. The boast supplies no date for a coronation."
+    },
+    {
+      "id": "name",
+      "name": "The royal name",
+      "t": 13,
+      "date": "Age 13",
+      "track": "witness",
+      "kind": "revelation",
+      "major": true,
+      "books": ["Prince of Thorns"],
+      "readingOrder": 2,
+      "narrativeRole": "main",
+      "locator": "Prince · chapter 3, gibbet",
+      "refs": [0, 5],
+      "note": "Jorg names Father Gomst before the priest can name him. A hint of a title is enough for Jorg to make his introduction to the band."
+    },
+    {
+      "id": "thorn",
+      "name": "The ambush",
+      "t": 9,
+      "date": "Age 9",
+      "track": "witness",
+      "kind": "death",
+      "major": true,
+      "books": ["Prince of Thorns"],
+      "readingOrder": 3,
+      "narrativeRole": "flashback",
+      "locator": "Prince · chapters 4–5 and Emperor · recap 1",
+      "refs": [1, 4],
+      "note": "The storm recalls another night. Hidden in the hook-briar, Jorg watched the attack that killed William and their mother. Lawrence’s recap gives nine."
+    },
+    {
+      "id": "knife",
+      "name": "Olidan’s knife",
+      "t": 14,
+      "date": "Age 14",
+      "track": "road",
+      "kind": "milestone",
+      "major": false,
+      "books": ["Prince of Thorns"],
+      "readingOrder": 4,
+      "narrativeRole": "recap",
+      "locator": "Emperor · recap 2, then chapter 1, Coddin’s room",
+      "refs": [4],
+      "note": "Olidan stabs Jorg at fourteen. When Coddin recommends common cause with his father at twenty, Jorg remembers the blood on his hand."
+    },
+    {
+      "id": "pages",
+      "name": "Burnt pages",
+      "t": 18,
+      "date": "Age 18",
+      "track": "witness",
+      "kind": "revelation",
+      "major": false,
+      "books": ["King of Thorns"],
+      "readingOrder": 5,
+      "narrativeRole": "prologue",
+      "locator": "King · prologue and publisher’s description, Emperor · recap 8, 10",
+      "refs": [2, 3, 4],
+      "note": "The prologue starts after the fighting. Jorg reads what remains of Katherine’s diary. The survival of her pages leaves open whether she too survived."
+    },
+    {
+      "id": "vigil",
+      "name": "The closed box",
+      "t": 18,
+      "date": "Age 18",
+      "track": "road",
+      "kind": "milestone",
+      "major": true,
+      "books": ["King of Thorns"],
+      "readingOrder": 6,
+      "narrativeRole": "main",
+      "locator": "King · chapter 1, wedding day and publisher’s description",
+      "refs": [2, 3],
+      "note": "At eighteen Jorg has held the Haunt four years. He can touch the copper box but cannot remember taking it. The vigil precedes the reading in the ruins."
+    },
+    {
+      "id": "coast",
+      "name": "The view-ring",
+      "t": 14,
+      "date": "About fourteen",
+      "track": "witness",
+      "kind": "milestone",
+      "major": false,
+      "books": ["King of Thorns"],
+      "readingOrder": 7,
+      "narrativeRole": "flashback",
+      "locator": "Emperor · recap 19 and King · publisher’s description",
+      "refs": [3, 4],
+      "note": "Four years before the siege puts the earlier thread at about fourteen. It ends at his grandfather’s castle on the Horse Coast with Fexler’s gift of distant sight.",
+      "certainty": "inferred"
+    },
+    {
+      "id": "summons",
+      "name": "One troop for Jorg",
+      "t": 16,
+      "date": "Age 16",
+      "track": "guard",
+      "kind": "milestone",
+      "major": true,
+      "books": ["Emperor of Thorns"],
+      "readingOrder": 8,
+      "narrativeRole": "flashback",
+      "locator": "Emperor · chapter 1, Harran’s earlier visit",
+      "refs": [4],
+      "note": "Jorg looks back from the balcony to the last time Harran came. The captain was already leading the Guard. A single troop served then."
+    },
+    {
+      "id": "west",
+      "name": "Great West Road",
+      "t": 12,
+      "date": "Age 12",
+      "track": "guard",
+      "kind": "milestone",
+      "major": false,
+      "books": ["Emperor of Thorns"],
+      "readingOrder": 9,
+      "narrativeRole": "flashback",
+      "locator": "Emperor · chapter 1, second birthday recalled",
+      "refs": [4],
+      "note": "On the road with the brothers, Jorg saw the Guard heading for Ancrath. He was still watching someone else’s escort."
+    },
+    {
+      "id": "will",
+      "name": "With William",
+      "t": 8,
+      "date": "Age 8",
+      "track": "guard",
+      "kind": "milestone",
+      "major": false,
+      "books": ["Emperor of Thorns"],
+      "readingOrder": 10,
+      "narrativeRole": "flashback",
+      "locator": "Emperor · chapter 1, gates of the Tall Castle",
+      "refs": [4],
+      "note": "Will and Jorg saw the white stallions come through the gates. By the next visit William was dead."
+    },
+    {
+      "id": "troops",
+      "name": "Seven troops",
+      "t": 20,
+      "date": "Age 20",
+      "track": "guard",
+      "kind": "milestone",
+      "major": true,
+      "books": ["Emperor of Thorns"],
+      "readingOrder": 11,
+      "narrativeRole": "main",
+      "locator": "Emperor · chapter 1, the Haunt and recap 18",
+      "refs": [4],
+      "note": "At the next four-year gathering after Jorg’s first summons, Harran brings seven troops of fifty. Miana assigns one to Makin."
+    },
+    {
+      "id": "vote",
+      "name": "Makin’s adviser",
+      "t": 20,
+      "date": "Age 20",
+      "track": "road",
+      "kind": "revelation",
+      "major": true,
+      "books": ["Emperor of Thorns"],
+      "readingOrder": 12,
+      "narrativeRole": "main",
+      "locator": "Emperor · chapter 1, courtyard",
+      "refs": [4],
+      "note": "Makin’s choice of Osser Gant shows that Makin has a vote. Neither the count on the balcony nor the discussion of timber commits it to Jorg."
+    }
+  ],
+  "annotations": [
+    {
+      "at": [390, 357],
+      "width": 370,
+      "title": "The gates of the Tall Castle",
+      "text": "Eight is the only birthday on this line that William lives to see. At twelve Jorg watches with the road brothers."
+    },
+    {
+      "at": [869, 194],
+      "width": 413,
+      "title": "One troop grows to seven",
+      "text": "Harran has led both escorts. Miana points out what has changed below the balcony. One troop has come for Makin."
+    },
+    {
+      "at": [767, 607],
+      "width": 406,
+      "title": "The siege divides two readings",
+      "text": "At the vigil Jorg has the copper box and no way into the memory. After the battle he has pages that can still tell him part of Katherine’s story."
+    },
+    {
+      "at": [240, 756],
+      "width": 344,
+      "title": "Fifteen is a deadline",
+      "text": "The thirteen-year-old means to be a king by fifteen. Four years of rule by the wedding put the capture of the Haunt nearer fourteen."
+    }
+  ],
+  "links": [
+    {
+      "from": "name",
+      "to": "thorn",
+      "kind": "retrograde",
+      "books": ["Prince of Thorns"],
+      "label": "The storm",
+      "locator": "Prince · chapters 3–5",
+      "refs": [0, 1],
+      "note": "From the marsh Jorg looks back to the ambush."
+    },
+    {
+      "from": "troops",
+      "to": "vote",
+      "kind": "divergence",
+      "books": ["Emperor of Thorns"],
+      "label": "Kennick",
+      "locator": "Emperor · chapter 1, balcony and yard",
+      "refs": [4],
+      "note": "Miana’s distinction between the troops matters when Makin discusses his own vote."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "The Wheel of Osheim",
+  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780425268834"],
+  "routes": [
+    {
+      "name": "Malik’s caravan",
+      "time": "Chapter 1 · the Sahar",
+      "tint": "#a13526",
+      "major": true,
+      "note": "Jalan warns the sheik. Malik keeps the caravan moving, away from the oasis and east towards a place where Tahnoon says time runs differently.",
+      "visits": [
+        {
+          "id": "malik/meeting",
+          "place": "Meeting point",
+          "label": "The plan changes",
+          "locator": "Chapter 1 · Sheik Malik raises his arm",
+          "refs": [0],
+          "note": "Jalan interrupts the order to make camp. Malik later puts the expected oasis stop three miles west of where they found Jalan. He gives two days for the journey south to Hamada."
+        },
+        {
+          "id": "malik/east",
+          "place": "Eastward",
+          "label": "An unexpected bearing",
+          "locator": "Chapter 1 · a mile after Malik gives the bearings",
+          "refs": [0],
+          "note": "Jalan notices that the caravan is heading east. Malik credits Tahnoon with the idea. A place where time runs differently might let them put more ground between themselves and danger."
+        },
+        {
+          "id": "malik/camp",
+          "place": "Night camp",
+          "label": "The night comes early",
+          "locator": "Chapter 1 · the halt and the sheep",
+          "refs": [0],
+          "note": "Evening comes sooner than Jalan expects. They ride far into the night before pitching tents. The fires use stored camel dung. The early dark gives no measure of time gained."
+        }
+      ],
+      "stops": ["Meeting point", "Eastward", "Night camp"],
+      "refs": [0]
+    }
+  ],
+  "limits": "The Ace excerpt, prologue and chapter 1. The intended stops stay outside the route. Malik relays Tahnoon’s advice. Early dusk neither confirms a crossing nor tells us how long they rode."
+}

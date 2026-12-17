@@ -1,0 +1,210 @@
+{
+  "chart": "genealogy",
+  "note": "Jalan’s story about the battle has a use when he gets home. The guards at the palace gate know his reputation. With his grandmother’s guards and among her grandchildren he finds his title less help. Only this branch of the family appears here. The side-by-side brothers are grouped by generation, without assigning precedence between Martus and Darin. The gate is imagined.",
+  "sources": ["https://litres.com/book/mark-lawrence/prince-of-fools-63005360/read/"],
+  "cartouche": [700, 53],
+  "nodes": [
+    {
+      "id": "queen",
+      "name": "Red Queen",
+      "epithet": "Jalan’s grandmother",
+      "house": "march",
+      "size": 18,
+      "w": 218,
+      "h": 80,
+      "solid": true,
+      "major": true,
+      "locator": "Chapter 2 · the Roma Hall and chapter 3 · audience",
+      "refs": [0],
+      "note": "The queen’s third son is Jalan’s father. The order in which she might choose a successor is her own affair, by Jalan’s account.",
+      "at": [765, 203],
+      "generation": 0
+    },
+    {
+      "id": "sister",
+      "name": "Silent Sister",
+      "epithet": "Beside the throne",
+      "house": "march",
+      "size": 18,
+      "w": 218,
+      "h": 80,
+      "solid": false,
+      "major": false,
+      "locator": "Chapter 3 · the memory of naming day",
+      "refs": [0],
+      "note": "Jalan remembers seeing the old woman beside his grandmother on his fifth birthday. He doubts his brothers can see her. He calls her his grandmother’s silent sister.",
+      "at": [1109, 203],
+      "generation": 0
+    },
+    {
+      "id": "father",
+      "name": "The cardinal",
+      "epithet": "Third son of the queen",
+      "house": "march",
+      "size": 18,
+      "w": 218,
+      "h": 80,
+      "solid": false,
+      "major": false,
+      "locator": "Chapter 2 · the Roma Hall and Bishop James",
+      "refs": [0],
+      "note": "His position brings the cardinal the Roma Hall. His own third son complains of how little comes his way.",
+      "at": [765, 441],
+      "generation": 1
+    },
+    {
+      "id": "martus",
+      "name": "Martus",
+      "epithet": "Elder brother",
+      "house": "march",
+      "size": 18,
+      "w": 218,
+      "h": 80,
+      "solid": false,
+      "major": false,
+      "locator": "Chapters 2–3 · summons and audience",
+      "refs": [0],
+      "note": "Martus and Darin have already left for the throne room by the time Jalan returns from the DeVeers’ garden.",
+      "at": [421, 714],
+      "generation": 2
+    },
+    {
+      "id": "darin",
+      "name": "Darin",
+      "epithet": "Elder brother",
+      "house": "march",
+      "size": 18,
+      "w": 218,
+      "h": 80,
+      "solid": false,
+      "major": false,
+      "locator": "Chapter 3 · Jalan’s name day",
+      "refs": [0],
+      "note": "Darin was nine at Jalan’s naming. Jalan recalls his brother asking who it was that he could see beside the queen.",
+      "at": [765, 714],
+      "generation": 2
+    },
+    {
+      "id": "jal",
+      "name": "Jalan Kendeth",
+      "epithet": "Third son in his turn",
+      "house": "march",
+      "size": 18,
+      "w": 218,
+      "h": 80,
+      "solid": true,
+      "major": true,
+      "locator": "Chapter 2 · Surgeons’ Gate and chapter 3 · the doors",
+      "refs": [0],
+      "note": "The prince believes the gatekeepers remember him as a hero. He has had less luck with the queen’s own guards. At the audience he tries to disappear between his brothers.",
+      "at": [1109, 714],
+      "generation": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": "queen",
+      "to": "sister",
+      "kind": "kin",
+      "label": "Sisters",
+      "pinLabel": true,
+      "note": "Chapter 3 · Jalan identifies his grandmother’s companion."
+    },
+    {
+      "from": "queen",
+      "to": "father",
+      "kind": "parent",
+      "note": "Chapter 2 · Jalan describes the grant of the Roma Hall to his father."
+    },
+    {
+      "from": "father",
+      "to": "martus",
+      "kind": "parent",
+      "note": "Chapters 2–3 · Jalan names his two elder brothers and counts himself as their father’s third son."
+    },
+    {
+      "from": "father",
+      "to": "darin",
+      "kind": "parent",
+      "note": "Chapters 2–3 · Jalan names his two elder brothers and counts himself as their father’s third son."
+    },
+    {
+      "from": "father",
+      "to": "jal",
+      "kind": "parent",
+      "note": "Chapters 2–3 · Jalan names his two elder brothers and counts himself as their father’s third son."
+    }
+  ],
+  "unions": [],
+  "houses": [
+    { "id": "march", "name": "Red March", "color": "#a13526" }
+  ],
+  "bands": [
+    {
+      "id": "women",
+      "kind": "generation",
+      "label": "At the throne",
+      "left": 526,
+      "right": 1339,
+      "top": 107,
+      "bottom": 292
+    },
+    {
+      "id": "brothers",
+      "kind": "generation",
+      "label": "The cardinal’s sons",
+      "left": 269,
+      "right": 1344,
+      "top": 618,
+      "bottom": 794
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "Two sets of guards",
+      "locator": "Chapters 2–3 · Surgeons’ Gate and the doors to the throne room",
+      "refs": [0],
+      "note": "Jalan tips the gatekeeper and counts on his reputation. At the doors of the throne room his grandmother’s guards give him a cold reception.",
+      "marks": [
+        { "at": [289, 136], "text": "Surgeons’ Gate", "size": 38, "italic": false },
+        { "at": [289, 198], "text": "Jal knows the guards by name.", "size": 27, "italic": true },
+        { "at": [289, 242], "text": "They know a hero.", "size": 26, "italic": true },
+        { "path": "M183 305 L395 305 L395 593 L183 593 Z", "fill": "card", "stroke": "pen", "weight": 1.4 },
+        {
+          "path": "M176 319 L176 281 L176 281 L201 281 L201 305 L226 305 L226 281 L251 281 L251 305 L276 305 L276 281 L302 281 L302 305 L327 305 L327 281 L352 281 L352 305 L377 305 L377 281 L402 281 L402 305 L402 319 Z",
+          "fill": "card",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M237 593 L237 474 L241 454 L252 437 L269 426 L289 422 L309 426 L326 437 L337 454 L341 474 L341 593 Z",
+          "fill": "card",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M247 593 L247 474 L250 458 L259 444 L273 435 L289 432 L305 435 L319 444 L328 458 L331 474 L331 593 Z",
+          "fill": "card",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M205 411 L205 377 L206 371 L209 366 L213 363 L217 366 L220 371 L221 377 L221 411 Z",
+          "fill": "card",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M357 411 L357 377 L358 371 L361 366 L365 363 L369 366 L372 371 L373 377 L373 411 Z",
+          "fill": "card",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        { "at": [1136, 419], "text": "The throne room", "size": 28, "italic": false },
+        { "at": [1136, 463], "text": "The queen’s guards", "size": 22, "italic": true },
+        { "at": [1136, 498], "text": "are harder to impress.", "size": 22, "italic": true },
+        { "at": [702, 863], "text": "A hero at the gate, the little brother at court", "size": 40, "italic": false }
+      ]
+    }
+  ]
+}
