@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const { readFileSync } = require("node:fs");
 const { writeSheet, writeJSON } = require("../kit/write");
-const { flat, shores } = require("../kit/map");
+const { flat, shores, streams } = require("../kit/map");
 const { fitProjection } = require("../fit-projection");
 const { group, box, shape, line, smooth, ring, times, place } = require("../kit/shapes");
 const { person, sack, boat } = require("../kit/figures");
@@ -20,19 +20,72 @@ const book = (limits, routes = [], sources = [primary]) => [{ title, limits, rou
 const cite = (locator, note) => ({ locator, note, refs:[0] });
 const red = "#a3492b", blue = "#356676", ochre = "#c49242";
 
-// Modern land for orientation. The two rival candidates are intentionally
-// not vertices on any journey. Reproduce the geographic ring with
-// node tools/kit/map.js ne_50m_land.geojson 29.4,39.75,40.8,42.8 0.01
-// Natural Earth v5.1.2, ne_50m_land.geojson, exterior of the Asian mainland.
+// Natural Earth v5.1.2. Check the 1:50m outline against the 1:10m traces
+// used here, all clipped to 29.4,39.75,40.8,42.8. Reproduce with
+// node tools/kit/map.js ne_10m_land.geojson 29.4,39.75,40.8,42.8 0.016
+// node tools/kit/map.js ne_10m_rivers_lake_centerlines.geojson 29.4,39.75,40.8,42.8 0.02
+// Keep the three Black Sea drainages. The Kelkit line continues as the
+// Yeşilırmak below the confluence. Only its mouth bears the ancient name.
 const shore = [
-  [40.8,42.8],[40.8,39.75],[29.4,39.75],[29.4,40.69],[29.84,40.74],[29.85,40.76],[29.4,40.81],
-  [29.4,41.22],[29.92,41.15],[30.34,41.2],[30.81,41.08],[31.25,41.11],[31.35,41.16],[31.46,41.32],
-  [32.09,41.59],[32.31,41.73],[32.54,41.81],[32.95,41.89],[33.28,42],[33.38,42.02],[34.19,41.96],
-  [34.75,41.96],[35.01,42.06],[35.15,42.03],[35.11,41.96],[35.12,41.89],[35.21,41.79],[35.3,41.73],
-  [35.56,41.63],[35.92,41.71],[36.05,41.68],[36.18,41.43],[36.28,41.34],[36.41,41.27],[36.51,41.26],
-  [36.59,41.33],[36.65,41.35],[36.78,41.36],[36.99,41.28],[37.07,41.18],[37.43,41.11],[37.77,41.08],
-  [37.91,41],[38.38,40.92],[38.56,40.94],[38.85,41.02],[39.43,41.11],[39.81,40.98],[39.91,40.97],
-  [40,40.98],[40.13,40.94],[40.27,40.96],[40.69,41.11],[40.8,41.18],
+  [40.8,42.8],[40.8,39.75],[29.4,39.75],[29.4,40.7],[29.42,40.69],[29.5,40.73],[29.56,40.69],
+  [29.75,40.72],[29.92,40.72],[29.94,40.74],[29.93,40.76],[29.78,40.75],[29.67,40.78],[29.4,40.77],
+  [29.4,41.22],[29.88,41.15],[30.14,41.14],[30.28,41.22],[30.83,41.08],[31.23,41.09],[31.39,41.19],
+  [31.42,41.28],[31.4,41.32],[31.66,41.4],[32.16,41.61],[32.26,41.72],[32.35,41.73],[32.38,41.76],
+  [32.4,41.74],[32.61,41.84],[32.93,41.88],[33.32,42.02],[34.33,41.95],[34.48,41.98],[34.69,41.95],
+  [34.8,41.96],[34.89,42.01],[34.95,42.1],[35.02,42.09],[35.08,42.03],[35.17,42.04],[35.22,42.02],
+  [35.12,42.01],[35.09,41.93],[35.21,41.81],[35.22,41.76],[35.53,41.63],[35.62,41.63],[35.96,41.74],
+  [35.92,41.65],[35.97,41.73],[36.04,41.7],[36.13,41.6],[36.13,41.46],[36.24,41.36],[36.33,41.32],
+  [36.4,41.26],[36.45,41.24],[36.52,41.26],[36.62,41.38],[36.76,41.37],[37.02,41.27],[37.04,41.18],
+  [37.14,41.15],[37.3,41.14],[37.52,41.04],[37.61,41.05],[37.69,41.14],[37.72,41.11],[37.78,41.12],
+  [37.79,41.06],[37.9,40.98],[37.98,40.99],[38.2,40.94],[38.29,40.95],[38.33,40.92],[38.45,40.92],
+  [38.54,40.93],[38.64,40.98],[38.68,40.95],[38.72,40.95],[38.78,41],[38.93,41.04],[39.04,41.04],
+  [39.17,41.08],[39.27,41.05],[39.43,41.11],[39.49,41.1],[39.63,41.01],[39.73,41.02],[39.9,40.95],
+  [40,40.98],[40.09,40.93],[40.14,40.92],[40.46,41.05],[40.53,41.04],[40.69,41.09],[40.8,41.18],
+];
+const kelkitIris = [
+  [39.62,39.88],[39.72,39.98],[39.63,40],[39.59,40.09],[39.44,40.14],[39.24,40.09],[39.1,40.13],
+  [39.04,40.1],[38.46,40.17],[38.38,40.15],[38.25,40.24],[38.05,40.22],[37.01,40.49],[36.94,40.53],
+  [36.92,40.61],[36.55,40.72],[36.41,40.83],[36.44,40.87],[36.66,40.91],[36.64,41.03],[36.74,41.15],
+  [36.72,41.25],[36.68,41.26],[36.68,41.33],[36.65,41.34],[36.66,41.37],
+];
+const halys = [
+  [33.48,39.75],[33.46,39.8],[33.48,39.82],[33.42,39.87],[33.41,39.95],[33.46,40.08],[33.56,40.15],
+  [33.66,40.33],[33.99,40.36],[34.11,40.48],[34.24,40.49],[34.53,40.63],[34.65,40.65],[34.86,40.83],
+  [34.87,40.87],[34.84,40.88],[34.87,40.91],[34.83,40.98],[34.77,41],[34.73,40.99],[34.46,41.1],
+  [34.45,41.14],[34.75,41.15],[34.88,41.23],[34.94,41.33],[35.11,41.4],[35.18,41.3],[35.34,41.25],
+  [35.41,41.28],[35.45,41.32],[35.51,41.31],[35.63,41.36],[35.76,41.37],[35.85,41.43],[35.85,41.51],
+  [35.92,41.65],
+];
+const sakarya = [
+  [29.53,40.04],[29.45,40.15],[29.53,40.24],[29.78,40.27],[29.88,40.38],[29.99,40.39],[30.07,40.49],
+  [30.22,40.51],[30.31,40.56],[30.47,40.84],[30.6,40.89],[30.57,40.97],[30.5,40.98],[30.51,41],
+  [30.59,41],[30.62,41.07],[30.6,41.11],[30.64,41.1],[30.65,41.13],
+];
+
+// Generalised high ground behind the ports. Sampled local maxima from
+// Mapzen Terrain Tiles (Terrarium z6, x37–39, y23–24, 2026-12-17).
+// Select the highest cell in 0.18° × 0.16° windows about 0.2° apart
+// along each chain. Omit close neighbours and break at river valleys.
+// Two weights distinguish the taller spines from the lower uplands.
+// Neither maps the precise pass described at V.VI, L5624–5636.
+const ridges = [
+  [[31.48,40.57],[31.56,40.49],[31.81,40.57],[31.92,40.52],[32.14,40.44]],
+  [[32.33,40.59],[32.62,40.67],[32.84,40.54],[32.95,40.51],[33.12,40.49]],
+  [[33.12,41.12],[33.41,40.97],[33.67,41.05],[33.91,41.12],[34.29,41.17]],
+  [[37.36,40.56],[37.56,40.54],[37.76,40.35],[38.02,40.54],[38.18,40.51],[38.42,40.47]],
+  [[38.77,40.54],[38.92,40.49],[39.12,40.47],[39.43,40.62],[39.56,40.61],[39.67,40.56]],
+  [[39.98,40.66],[40.09,40.57],[40.42,40.62],[40.46,40.66],[40.84,40.77]],
+  [[39.54,40.27],[39.83,40.3],[40.16,40.17],[40.37,40.24],[40.55,40.29],[40.62,40.25]],
+];
+const hills = [
+  [[30.53,40.54],[30.77,40.66],[30.97,40.66],[31.26,40.61]],
+  [[31.37,40.89],[31.56,40.91],[31.7,40.89],[31.98,40.84],[32.18,40.82]],
+  [[32.2,41],[32.44,41.09],[32.55,41.05],[32.88,41.07]],
+  [[32.75,41.52],[33.01,41.52],[33.19,41.62],[33.37,41.53],[33.61,41.57]],
+  [[33.83,41.76],[33.96,41.83],[34.13,41.76],[34.31,41.75],[34.53,41.71],[34.75,41.63]],
+  [[35.08,40.91],[35.28,41],[35.39,40.96],[35.52,40.92]],
+  [[35.87,40.81],[36.07,40.82],[36.11,40.82]],
+  [[36.18,40.35],[36.33,40.39],[36.42,40.22]],
 ];
 
 // One scale for the figures aboard and on foot. Only the three lengths
@@ -101,7 +154,11 @@ function coast() {
   const fit=fitProjection({kind:"equirectangular",controls,barAtLatitude:41,scale:{distance:100,units:"km"}});
   assert.ok(fit.maxResidual<0.1 && !fit.inversions.length);
   sources.push("https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
-    "https://creativecommons.org/licenses/by/3.0/");
+    "https://creativecommons.org/licenses/by/3.0/",
+    "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+    "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "https://registry.opendata.aws/terrain-tiles/",
+    "https://dergipark.org.tr/tr/download/article-file/3515180#page=3");
   const roads=[];
   const passages=[{from:"Trapezus",to:"Cotyora",directed:true,
     break:"V.III–V.V. The review falls between these towns. Neither proposed site of Cerasus can settle the route of the two parties."}];
@@ -119,12 +176,12 @@ function coast() {
     stop("coast/split","Trapezus","Who gets aboard?","IV.VIII · L4843–4851 · V.III · L5172–5179",
       "The ships cannot take everyone. The sick, men over forty, boys and women embark with the spare baggage. The others take the road.",
       [{hash:"#anabasis-timeline?event=ship",label:"The two parties"}]),
-    stop("coast/vote","Cotyora","Room for everyone","V.IV · L5284–5288 · V.V–VI · L5465–5486, 5662–5676",
-      "Ship and road continue beyond Cerasus. At Cotyora the sick cannot get inside the walls. Xenophon sets a condition for the next voyage. The ships must take everyone."),
+    stop("coast/vote","Cotyora","Room for everyone","V.IV · L5284–5288 · V.V–VI · L5465–5486, 5608–5617, 5624–5676",
+      "Ship and road continue beyond Cerasus. Cotyora turns the sick away. Hecatonymus urges sailing past the Iris and Halys. A few men could hold the pass, he says. Some doubt his motives. Xenophon insists the ships take everyone."),
     stop("coast/harbour","Harmene","A harbour near Sinope","VI.I · L6274–6295",
       "Once they judge the vessels sufficient, the Greeks sail through a day and a night. Cheirisophus rejoins them at Harmene with a warship."),
-    stop("coast/three","Heraclea","Three divisions","VI.II · L6415–6424, 6520–6539",
-      "After a two-day voyage, the army splits three ways. Follow only the Arcadians on the next leg. Cheirisophus takes the road and Xenophon combines sea and land."),
+    stop("coast/three","Heraclea","Three divisions","VI.II · L6415–6439, 6520–6539",
+      "Dakyns questions the list of river mouths here. The Thermodon, Iris and Halys lie on the earlier leg to Sinope. After a two-day voyage, the army splits three ways. Follow only the Arcadians. Cheirisophus takes the road and Xenophon combines sea and land."),
     stop("coast/arcadians","Calpe","An early landing","VI.II · L6530–6539 · VI.IV · L6694–6707",
       "The Arcadians take ships from Heraclea and land at Calpe. Their arrival belongs to one division. The account describes the haven later."),
   ];
@@ -151,21 +208,28 @@ function coast() {
   ].forEach((why,i)=>passages.push({from:scenes[i].place,to:scenes[i+1].place,directed:true,break:why}));
   const route=(name,note,visits,refs=[0])=>({name,note,visits,stops:visits.map(v=>v.place),refs,major:true});
   const note="At Cerasus the narrator counts 8,600 under arms. Which passengers stood in the ranks? Read the two bars on the same scale. The figures illustrate the split in V.III and carry no numerical weight. Above, follow the coast west from Trapezus. The question marks leave both proposed sites open. Sea tracks are schematic.";
-  const limits="Dakyns, IV.VIII–VI.IV. The upper map uses a modern Natural Earth coast and Pleiades reference points, projected here under CC BY 3.0. T. Sinclair and David Braund supply Trapezus, both Cerasus candidates, Cotyora and Heraclea. C. Foss supplies Harmene and Calpe. The lower scenes compare I.VII and V.III outside the map scale. The ship, clothing and shields are imagined.";
+  const limits="Dakyns, IV.VIII–VI.IV. The modern Natural Earth coast and rivers give orientation. Ekici and Kınacı identify the Iris and Halys. The ridges sketch high ground from Mapzen Terrain Tiles. The pass remains unlocated. GMTED2010 data courtesy of the U.S. Geological Survey. Pleiades points projected under CC BY 3.0. T. Sinclair and David Braund supply Trapezus, both Cerasus candidates, Cotyora and Heraclea. C. Foss supplies Harmene and Calpe. The lower scenes compare I.VII and V.III outside the map scale. The ship, clothing and shields are imagined.";
   return {
     name:"Who stood for review?",note,sources,anchors,passages,layout:"dense",
-    geography:{chart:"land",climate:"none",compass:[1305,104],cartouche:[191,59],panels:{y:[480]},
+    geography:{chart:"land",climate:"none",compass:[1305,104],cartouche:[191,47],panels:{y:[480]},
       scale:{...fit.scale,label:"100 km at 41° N"}},
-    land:{coast:[...shores(p,[shore]),box(0,480,1400,480)],roads},
-    scene:group(departure(),comparison(),boat(516,76,{crew:5,scale:1.35,flip:true}),boat(864,112,{crew:4,scale:1.35,flip:true})),
+    land:{coast:shores(p,[shore]),rivers:streams(p,[sakarya,halys,kelkitIris]),
+      ridges:streams(p,ridges),hills:streams(p,hills),roads},
+    // Below the panel rule, the paper supporting the illustrations must
+    // cover the sea without extending the relief mask into the comparison.
+    scene:group(shape(box(0,480,1400,480),"masonry","#f8efd9"),shape(box(0,480,1400,480),"interior"),
+      shape(box(0,472,1400,8),"metal",ochre),
+      departure(),comparison(),boat(516,76,{crew:5,scale:1.35,flip:true}),boat(864,112,{crew:4,scale:1.35,flip:true})),
     places:{settlements,titles:{
       "The Euxine Sea":[1057,98,0,27,"sea"],
-      "One army sails":[702,268,0,24,"polity"],
-      "Only when the ships suffice":[702,301,0,20,"chamber"],
-      "VI.I · Cotyora to Harmene":[702,331,0,15,"chamber"],
-      "Two claims to Cerasus":[1168,403,0,19,"warning"],
-      "The Arcadians sail ahead":[212,408,0,18,"chamber"],
-      "VI.II · Heraclea to Calpe":[212,437,0,15,"chamber"],
+      "Halys":[770,225,-33,18,"river"],
+      "Iris":[916,275,-68,18,"river"],
+      "One army sails":[687,406,0,21,"polity"],
+      "Only when the ships suffice":[687,432,0,18,"chamber"],
+      "VI.I · Cotyora to Harmene":[687,455,0,15,"chamber"],
+      "Two claims to Cerasus":[1145,175,0,19,"warning"],
+      "The Arcadians sail ahead":[251,432,0,18,"chamber"],
+      "VI.II · Heraclea to Calpe":[251,455,0,15,"chamber"],
       "V.III · Leaving Trapezus":[299,525,0,19,"polity"],
       "Sick or over forty,":[454,616,0,15,"chamber"],
       "boys and women":[454,637,0,15,"chamber"],
@@ -180,7 +244,7 @@ function coast() {
       "I.VII and V.III · Each bar counts troops":[1017,913,0,16,"chamber"],
     },regions:{"The coast":[0,0,1400,480],"Two ways west":[20,490,610,454],"The two counts":[635,490,741,454]}},
     books:book(limits,[
-      route("The coast westward","IV.VIII–VI.IV. A gap leaves the site of Cerasus undecided. The final leg follows the Arcadians alone.",along,[0,1,2,3,4,5,6,7,8,9]),
+      route("The coast westward","IV.VIII–VI.IV. A gap leaves the site of Cerasus undecided. The final leg follows the Arcadians alone.",along,sources.map((_,i)=>i)),
       route("Two counts and two parties","I.VII and V.III. Read these scenes side by side. The two parties leave together.",scenes),
     ],sources),
   };

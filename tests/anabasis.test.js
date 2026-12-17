@@ -10,6 +10,23 @@ const [voyage, scenes] = coast.books[0].routes;
 const { events, links } = timeline.geography;
 const { samples } = itinerary.geography.spec;
 
+test("The Iris and Halys enter the sea on the earlier leg, above the unscaled comparison", () => {
+  const { coast: shores, rivers, ridges, hills } = coast.land;
+  const [edge] = coast.geography.panels.y;
+  for (const layer of [shores, rivers, ridges, hills]) {
+    assert.ok(layer.length && layer.flat().every(([, y]) => y <= edge));
+  }
+  const sites = coast.places.settlements;
+  const [west, east] = [sites.Harmene[0], sites.Cotyora[0]];
+  const mouths = rivers.map(r => r.at(-1)).filter(([x]) => west < x && x < east);
+  assert.equal(mouths.length, 2);
+  for (const name of ["Iris", "Halys"]) {
+    const [x, y] = coast.places.titles[name];
+    assert.ok(mouths.some(([mx, my]) => Math.hypot(mx - x, my - y) < 55));
+  }
+  assert.match(voyage.visits.find(v => v.id === "coast/three").note, /Dakyns.*earlier leg/);
+});
+
 test("Cerasus has two candidates and no journey assigned to either", () => {
   const sites = coast.places.settlements;
   const candidates = ["Cerasus east?", "Cerasus west?"];
