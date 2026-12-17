@@ -3,7 +3,9 @@ const assert = require("node:assert/strict");
 const { compile } = require("../tools/data");
 const { review } = require("../tools/review");
 const { blocking } = require("../tools/tasks");
+const { crosses, pierces } = require("../tools/kit/tree");
 const diagram = require("../atlas/render/diagram");
+const genealogy = require("../atlas/render/genealogy");
 
 const ids = ["little-big", "little-big-genealogy", "little-big-mandala", "little-big-timeline"];
 const { worlds } = compile({ ids });
@@ -18,6 +20,19 @@ test("Edgewood grows larger inward from the City to the Fairies’ Parliament", 
   assert.ok(city > house && house > deepWood);
   assert.match(center.subtitle, /Bigger Inside/i);
   assert.match(center.note, /Deep Wood.*Parliament/);
+});
+
+test("the six generations at Edgewood have no crossing lines or lines through cards", () => {
+  const family = worlds.find(w => w.id === "little-big-genealogy");
+  const { nodes, unions, edges } = genealogy.prepare(family.geography);
+  const lines = [...edges, ...unions.flatMap(u => [...u.partnerSegs, ...u.childSegs])];
+  const segments = lines.flatMap(({ pts }) => pts.slice(1).map((p, i) => [pts[i], p]));
+  for (const [i, segment] of segments.entries()) {
+    assert.deepEqual(segments.slice(i + 1).filter(other => crosses(segment, other)), [], JSON.stringify(segment));
+    for (const { name, _rect: { x, y, w, h } } of nodes) {
+      assert.ok(!pierces(segment, [x, y, w, h], 0), name);
+    }
+  }
 });
 
 test("all four Little, Big sheets clear mandatory and severe visual checks", () => {
