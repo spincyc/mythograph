@@ -101,7 +101,7 @@ function coast() {
   const fit=fitProjection({kind:"equirectangular",controls,barAtLatitude:41,scale:{distance:100,units:"km"}});
   assert.ok(fit.maxResidual<0.1 && !fit.inversions.length);
   sources.push("https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
-    "https://creativecommons.org/licenses/by/4.0/");
+    "https://creativecommons.org/licenses/by/3.0/");
   const roads=[];
   const passages=[{from:"Trapezus",to:"Cotyora",directed:true,
     break:"V.III–V.V. The review falls between these towns. Neither proposed site of Cerasus can settle the route of the two parties."}];
