@@ -124,6 +124,26 @@ const AtlasTimelineLayout = ((base) => {
     return { lines, fontSize: minSize, tracking: 0.15 };
   }
 
+  // Give the scale its own rail. Keep the caption clear of the first tick
+  // label, which can extend left beyond the end of the ruler.
+  function axisCaption(axis, crop) {
+    const label = axis.label.toUpperCase();
+    if (!axis.isBottom && !crop && axis.xLeft >= 140) {
+      const x = 32, size = 8.6, tracking = 0.5;
+      const width = axis.xLeft - x - 20;
+      const opts = { bold: true, tracking };
+      let lines = wrapBalanced(label, width, size, opts);
+      if (lines.some(line => measureText(line, size, opts) > width)) {
+        lines = wrapMultiLine(label, width, size, opts);
+      }
+      return { lines, x, y: axis.y - 4 - (lines.length - 1) * 11, size, tracking };
+    }
+    const x = crop ? Math.max(axis.xLeft, crop[0] + 4) : axis.xLeft;
+    const y = axis.isBottom ? axis.y + 24 : axis.y - 20;
+    const size = crop ? Math.min(8, (crop[2] - 8) / (label.length * 0.8)) : 8;
+    return { lines: [label], x, y, size, tracking: crop ? 0.5 : 1.1 };
+  }
+
   // Fit Left-Rail track label & sublabel cleanly inside rail box (zero right-edge clipping!)
   function fitRailText(label, sublabel, maxW = 108) {
     const up = String(label || "").toUpperCase().trim();
@@ -318,7 +338,7 @@ const AtlasTimelineLayout = ((base) => {
       return total;
     }
 
-    return { add, addPolyline, penalty };
+    return { add, addPolyline, penalty, boxes };
   }
 
   // ── 32u Flat Segment Hash Grid (O(1) amortized stem-vs-link and stem-vs-stem crossing counter) ──
@@ -929,8 +949,30 @@ const AtlasTimelineLayout = ((base) => {
     return out;
   })();
 
+  // A ribbon can start in a crowded meeting. Wait for the event positions
+  // and link symbols before choosing which side has room for its name.
+  function placeRibbonTag(rb, grid, bounds) {
+    const [sx, sy] = rb.startPt;
+    const { w, align } = rb.startTag;
+    for (let step = 0; step <= bounds[3] - bounds[1]; step += 12) {
+      for (const y of [sy - 4 - step, sy + 9 + step]) {
+        if (y - 9 < bounds[1] || y + 3 > bounds[3]) continue;
+        for (const side of [align, align === "end" ? "start" : "end"]) {
+          const x = side === "end" ? sx - 8 : sx + 8;
+          const left = side === "end" ? x - w : x;
+          const box = [left - 2, y - 9, left + w + 2, y + 3];
+          if (box[0] < bounds[0] || box[2] > bounds[2] || grid.hasOverlap(box, 1)) continue;
+          rb.startTag = { x: round(x), y: round(y), w, align: side };
+          grid.add(box);
+          return;
+        }
+      }
+    }
+  }
+
   // ── 4-Stage Deterministic 2D Anti-Collision Event Label & Stem Placer (Indexed Segment Grids + Branch-and-Bound) ──
-  function placeEventLabels(events, obstacles, plotBounds, linkSegments, softGrid = null) {
+  function placeEventLabels(geom, obstacles, plotBounds, linkSegments, softGrid = null) {
+    const events = geom.events || [];
     const hardGrid = createBoxGrid(32);
     const labelGrid = createBoxGrid(32);
     const linkSegGrid = createSegGrid(32);
@@ -941,6 +983,15 @@ const AtlasTimelineLayout = ((base) => {
       const r = (ev.major ? 6.5 : 4.8) + 3;
       hardGrid.add([ev.at[0] - r, ev.at[1] - r, ev.at[0] + r, ev.at[1] + r]);
     }
+    for (const link of [...(geom.links || []), ...(geom.readingArcs || [])]) {
+      if (!link.mid || !link.kind || link.kind === "causal" || link.kind === "foreshadow") continue;
+      const [x, y] = link.mid;
+      hardGrid.add([x - 6, y - 6, x + 6, y + 6]);
+    }
+    for (const rb of geom.ribbons || []) {
+      for (const [x, y] of [rb.startPt, rb.endPt]) hardGrid.add([x - 4, y - 4, x + 4, y + 4]);
+    }
+    for (const rb of geom.ribbons || []) placeRibbonTag(rb, hardGrid, plotBounds);
     for (let i = 0; i < linkSegments.length; i++) {
       linkSegGrid.addPolyline(linkSegments[i]);
     }
@@ -1187,6 +1238,7 @@ const AtlasTimelineLayout = ((base) => {
         commit(ev, { lx: x0 + mSingle.boxW / 2, y0, box: [x0, y0, x0 + mSingle.boxW, y0 + mSingle.boxH], align: "middle", ...mSingle, stem: null });
       }
     }
+    return hardGrid.boxes;
   }
 
   // ── Declutter Axis Ticks (keep all tick marks; hide overlapping major/minor text & break collisions!) ──
@@ -1538,27 +1590,6 @@ const AtlasTimelineLayout = ((base) => {
       };
     });
 
-    // De-collide ribbon start tags so simultaneous character starts (e.g. Bilbo / Sam / Frodo) never overlap!
-    const tagGrid = createBoxGrid(32);
-    for (const rb of ribbons) {
-      const baseX = rb.startTag.x;
-      const baseY = rb.startTag.y;
-      const w = rb.startTag.w;
-      const al = rb.startTag.align;
-      let placedY = baseY;
-      for (const dy of [0, -11, 11, -22, 22, -33, 33]) {
-        const cy = clamp(baseY + dy, yTop + 12, yBot - 6);
-        const bx0 = al === "end" ? baseX - w - 2 : baseX - 2;
-        const box = [bx0, cy - 9, bx0 + w + 4, cy + 3];
-        if (!tagGrid.hasOverlap(box, 1.5)) {
-          placedY = round(cy);
-          tagGrid.add(box);
-          break;
-        }
-      }
-      rb.startTag.y = placedY;
-    }
-
     // Snap session-linked events right onto their session enclosure center
     const sessionByEvent = new Map();
     for (const s of sessions) {
@@ -1576,32 +1607,42 @@ const AtlasTimelineLayout = ((base) => {
   }
 
   // ── Highway Bus Router for `cycle` Archetype ──
+  function cycleChannel(link, dx) {
+    if (["top", "bottom", "inline"].includes(link.channel)) return link.channel;
+    const jump = LINK_TEMPORAL.has(link.kind) && link.kind !== "world-hop";
+    if (jump && dx < -12) return "top";
+    if (LINK_TEMPORAL.has(link.kind) && Math.abs(dx) > 150) return "bottom";
+    return "inline";
+  }
+
+  // A cycle can be entirely local. Reserve the outer channels only for
+  // links that will run there on the current projection.
+  function cycleChannels(geo, events, scale, filter) {
+    const xs = new Map(events.map(e => [e.id,
+      e.t !== undefined && scale ? scale.project(e.t, e.segment) : round(e.at?.[0] ?? 200)]));
+    const used = new Set();
+    for (const link of geo.links || []) {
+      if (!xs.has(link.from) || !xs.has(link.to) || !linkPassesFilter(link, filter)) continue;
+      used.add(cycleChannel(link, xs.get(link.to) - xs.get(link.from)));
+    }
+    return {
+      top: used.has("top") ? [74, 74 + (geo.cycle?.topChannelHeight ?? 102)] : null,
+      bottom: used.has("bottom") ? [922 - (geo.cycle?.bottomChannelHeight ?? 104), 922] : null,
+      period: geo.cycle?.period ?? null,
+      closedLoop: !!geo.cycle?.closedLoop,
+    };
+  }
+
   function routeCycleHighways(links, topBounds, botBounds) {
     const topLinks = [];
     const botLinks = [];
     const inlineLinks = [];
 
     for (const l of links) {
-      const dx = l.toEv.at[0] - l.fromEv.at[0];
-      const isJump =
-        l.kind === "time-jump" ||
-        l.kind === "time-loop" ||
-        l.kind === "bootstrap" ||
-        l.kind === "retrograde" ||
-        l.kind === "hibernation";
-      if (l.channel === "top") {
-        topLinks.push(l);
-      } else if (l.channel === "bottom") {
-        botLinks.push(l);
-      } else if (l.channel === "inline") {
-        inlineLinks.push(l);
-      } else if (isJump && dx < -12) {
-        topLinks.push(l);
-      } else if ((isJump || l.kind === "world-hop") && Math.abs(dx) > 150) {
-        botLinks.push(l);
-      } else {
-        inlineLinks.push(l);
-      }
+      const channel = cycleChannel(l, l.toEv.at[0] - l.fromEv.at[0]);
+      if (channel === "top") topLinks.push(l);
+      else if (channel === "bottom") botLinks.push(l);
+      else inlineLinks.push(l);
     }
 
     // Track per-node riser offsets so shared endpoints don't overlap vertically
@@ -1658,8 +1699,8 @@ const AtlasTimelineLayout = ((base) => {
       }
     }
 
-    packChannel(topLinks, topBounds[1], topBounds[0], riserCountTop, true);
-    packChannel(botLinks, botBounds[0], botBounds[1], riserCountBot, false);
+    if (topLinks.length) packChannel(topLinks, topBounds[1], topBounds[0], riserCountTop, true);
+    if (botLinks.length) packChannel(botLinks, botBounds[0], botBounds[1], riserCountBot, false);
     return { topLinks, botLinks, inlineLinks };
   }
 
@@ -3565,17 +3606,87 @@ const AtlasTimelineLayout = ((base) => {
     }
   }
 
-  // ── Shared Soft-Grid + 4-Stage Label Placer Runner ──
-  function populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds) {
+  // Repeat the ruler's interruption where a reader follows each track.
+  // Two clocks have independent breaks, each confined to its own rows.
+  function trackBreaks(geom) {
+    const wm = geom.warpMeta;
+    const dual = wm?.mode === "dilation";
+    const bands = [];
+    function append(breaks, y0, y1, tag) {
+      const rows = geom.tracks.filter(tr => !tag || tr._axisTag === tag);
+      for (const { x } of breaks || []) {
+        if (x === undefined) continue;
+        const ys = rows.map(tr => tr._spineY).filter(y => y > y0 && y < y1);
+        bands.push({ x, y0, y1, ys });
+      }
+    }
+    append(geom.scaleBreaks, geom.channels?.top ? geom.channels.top[1] + 4 : 74,
+      geom.channels?.bottom ? geom.channels.bottom[0] - 8 : dual ? wm.aBot : 922, dual ? "A" : null);
+    if (dual) append(geom.secondaryAxes[0]?.breaks, wm.bTop, wm.bBot, "B");
+    return bands;
+  }
+
+  const annotationType = { pad: 8, heading: 7.6, size: 7.6, step: 10.2, afterHeading: 10.5 };
+  const guideType = { pad: 14, heading: 9, size: 11.2, step: 14, afterHeading: 14 };
+
+  // When a whole stretch of a lane is silent, let the reader see one
+  // passage from the cited chronology. Fit it after the events and links
+  // so the commentary never displaces evidence or bridges an epoch break.
+  function placeChronologyNote(geom, guide, obstacles, softGrid) {
+    if (!guide?.refs?.length || geom.annotations.length) return;
+    const text = (guide.travel || guide.uncertainty || "").replace(/(\w)'(\w)/g, "$1’$2");
+    if (!text) return;
+    const title = guide.travel ? "Reading the sequence" : "Where the order is uncertain";
+    const wm = geom.warpMeta;
+    const bands = [];
+    if (wm?.mode === "narrative") {
+      // On a story curve the rows are intervals of story time, not tracks.
+      const ys = [wm.yTop, ...wm.yBreaks.map(br => br.y), wm.yBottom].sort((a, b) => a - b);
+      for (let i = 1; i < ys.length; i++) bands.push([ys[i - 1] + 8, ys[i] - 8]);
+    } else {
+      for (const tr of geom.tracks) bands.push([tr.yTop, tr.yBottom]);
+    }
+    const occupied = [...obstacles, ...softGrid.boxes];
+    for (const ev of geom.events) {
+      const [x0, y0, x1, y1] = ev._hitBox;
+      const xs = [x0, x1, ...(ev._xRange || []), ev._xAlt ?? x0];
+      occupied.push([Math.min(...xs), y0 - 4, Math.max(...xs), y1 + 4]);
+    }
+    occupied.push([geom.plotRight, 0, geom.plotRight, world[3]]);
+    occupied.sort((a, b) => a[0] - b[0]);
+    let best, bestArea = 0;
+    for (const [top, bottom] of bands) {
+      const cy = (top + bottom) / 2;
+      const space = Math.min(bottom - top, 132);
+      let left = geom.plotLeft;
+      for (const [x0, y0, x1, y1] of occupied) {
+        if (y1 <= cy - space / 2 || y0 >= cy + space / 2) continue;
+        const gap = x0 - left;
+        if (gap > (geom.plotRight - geom.plotLeft) / 3 && gap * space > bestArea) {
+          const limit = Math.min(448, gap - 96);
+          const lines = wrapMultiLine(text, limit, guideType.size);
+          const h = 2 * guideType.pad + guideType.step * lines.length;
+          // Cartographer italic runs narrower than the general estimator.
+          const widest = Math.max(...lines.map(line => measureText(line, guideType.size, { italic: true })));
+          const width = Math.ceil(0.9 * widest + 2 * guideType.pad);
+          if (h <= space - 16 && width <= gap - 64) {
+            const at = [round((left + x0 - width) / 2), round(cy - h / 2)];
+            best = { at, lines, width, h, title, text, refs: guide.refs, _type: guideType, _chronology: true };
+            bestArea = gap * space;
+          }
+        }
+        left = Math.max(left, x1);
+      }
+    }
+    if (best) geom.annotations.push(best);
+  }
+
+  function populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds, guide) {
     const softGrid = createSoftGrid(32);
 
-    for (const br of geom.scaleBreaks || []) {
-      if (br.x !== undefined) softGrid.add(br.x - 8, plotBounds[1], br.x + 8, plotBounds[3], 170);
-    }
-    for (const sax of geom.secondaryAxes || []) {
-      for (const br of sax.breaks || []) {
-        if (br.x !== undefined) softGrid.add(br.x - 8, plotBounds[1], br.x + 8, plotBounds[3], 170);
-      }
+    geom.trackBreaks = trackBreaks(geom);
+    for (const { x, y0, y1 } of geom.trackBreaks) {
+      softGrid.add(x - 8, y0, x + 8, y1, 170);
     }
     if (geom.warpMeta?.mode === "narrative") {
       for (const yb of geom.warpMeta.yBreaks || []) {
@@ -3666,7 +3777,8 @@ const AtlasTimelineLayout = ((base) => {
     }
 
     const linkSegments = (geom.links || []).map((l) => l.pts).filter((p) => p && p.length >= 2);
-    placeEventLabels(geom.events || [], obstacles, plotBounds, linkSegments, softGrid);
+    const reserved = placeEventLabels(geom, obstacles, plotBounds, linkSegments, softGrid);
+    if (guide) placeChronologyNote(geom, guide, reserved, softGrid);
   }
 
   // ── Build Cycle Loop Chain for Live Comet Playhead ──
@@ -4617,12 +4729,6 @@ const AtlasTimelineLayout = ((base) => {
       });
       ribbons = res.ribbons;
       sessions = res.sessions;
-      for (const rb of ribbons) {
-        const sx0 = rb.startTag.align === "end" ? rb.startTag.x - rb.startTag.w - 2 : rb.startTag.x - 2;
-        obstacles.push([sx0, rb.startTag.y - 9, sx0 + rb.startTag.w + 4, rb.startTag.y + 3]);
-        const ex0 = rb.endTag.align === "end" ? rb.endTag.x - rb.endTag.w - 2 : rb.endTag.x - 2;
-        obstacles.push([ex0, rb.endTag.y - 9, ex0 + rb.endTag.w + 4, rb.endTag.y + 3]);
-      }
     }
 
     // Links + Synthesized Temporal-Jump Arcs (flashbacks & major leaps!)
@@ -6348,16 +6454,13 @@ const AtlasTimelineLayout = ((base) => {
       channels = { top: [topStart, topEnd], bottom: null, topLabel: "BOOTSTRAP & FEEDBACK", period: geo.cycle?.period ?? null, closedLoop: !!geo.cycle?.closedLoop };
       obstacles.push([0, topStart, 1400, tracksTop - 2]);
     } else if (isCycle) {
-      const topH = geo.cycle?.topChannelHeight ?? 102;
-      const botH = geo.cycle?.bottomChannelHeight ?? 104;
-      const topStart = 74, topEnd = topStart + topH;
-      eraTop = topEnd + 4;
+      channels = cycleChannels(geo, activeEvs, activeScale, norm.linkFilter);
+      eraTop = channels.top ? channels.top[1] + 4 : 74;
       axisY = eraTop + 42;
       tracksTop = axisY + 18;
-      tracksBot = 922 - botH - 8;
-      channels = { top: [topStart, topEnd], bottom: [tracksBot + 8, 922], period: geo.cycle?.period ?? null, closedLoop: !!geo.cycle?.closedLoop };
-      obstacles.push([0, topStart, 1400, tracksTop - 2]);
-      obstacles.push([0, tracksBot + 6, 1400, 960]);
+      tracksBot = channels.bottom ? channels.bottom[0] - 8 : 922;
+      obstacles.push([0, 74, 1400, tracksTop - 2]);
+      if (channels.bottom) obstacles.push([0, tracksBot + 6, 1400, 960]);
     } else {
       obstacles.push([0, 0, 1400, tracksTop - 2]);
     }
@@ -6560,12 +6663,6 @@ const AtlasTimelineLayout = ((base) => {
       });
       ribbons = res.ribbons;
       sessions = res.sessions;
-      for (const rb of ribbons) {
-        const sx0 = rb.startTag.align === "end" ? rb.startTag.x - rb.startTag.w - 2 : rb.startTag.x - 2;
-        obstacles.push([sx0, rb.startTag.y - 9, sx0 + rb.startTag.w + 4, rb.startTag.y + 3]);
-        const ex0 = rb.endTag.align === "end" ? rb.endTag.x - rb.endTag.w - 2 : rb.endTag.x - 2;
-        obstacles.push([ex0, rb.endTag.y - 9, ex0 + rb.endTag.w + 4, rb.endTag.y + 3]);
-      }
     }
 
     // Links routing (in `causal-loop`, ONLY `_feedback === true` climbs into top highway!)
@@ -7089,23 +7186,14 @@ const AtlasTimelineLayout = ((base) => {
           scaleBreaks = [{ x: clockProj.breakX, x0: clockProj.proX1, x1: clockProj.mainX0, afterId: "prologue" }];
         }
       } else if (isCycle) {
-        const topH = geo.cycle?.topChannelHeight ?? 102;
-        const botH = geo.cycle?.bottomChannelHeight ?? 104;
-        const topStart = 74;
-        const topEnd = topStart + topH;
-        eraTop = topEnd + 4;
+        channels = cycleChannels(geo, geo.events || [], scale);
+        eraTop = channels.top ? channels.top[1] + 4 : 74;
         eraBot = eraTop + 26;
         axisY = eraBot + 16;
         tracksTop = axisY + 18;
-        tracksBot = 922 - botH - 8;
-        channels = {
-          top: [topStart, topEnd],
-          bottom: [tracksBot + 8, 922],
-          period: geo.cycle?.period ?? null,
-          closedLoop: !!geo.cycle?.closedLoop,
-        };
-        obstacles.push([0, topStart, 1400, tracksTop - 2]);
-        obstacles.push([0, tracksBot + 6, 1400, 960]);
+        tracksBot = channels.bottom ? channels.bottom[0] - 8 : 922;
+        obstacles.push([0, 74, 1400, tracksTop - 2]);
+        if (channels.bottom) obstacles.push([0, tracksBot + 6, 1400, 960]);
       } else if (!isV2) {
         axisY = geo.axis?.y ?? 132;
         eraTop = 64;
@@ -7343,13 +7431,6 @@ const AtlasTimelineLayout = ((base) => {
         const res = layoutBraid(geo, scale, tracks, events, PLOT_LEFT, PLOT_RIGHT, tracksTop, tracksBot);
         ribbons = res.ribbons;
         sessions = res.sessions;
-        for (const rb of ribbons) {
-          // Register start/end ribbon tags as soft obstacles so event labels don't sit on ribbon names
-          const sx0 = rb.startTag.align === "end" ? rb.startTag.x - rb.startTag.w - 2 : rb.startTag.x - 2;
-          obstacles.push([sx0, rb.startTag.y - 9, sx0 + rb.startTag.w + 4, rb.startTag.y + 3]);
-          const ex0 = rb.endTag.align === "end" ? rb.endTag.x - rb.endTag.w - 2 : rb.endTag.x - 2;
-          obstacles.push([ex0, rb.endTag.y - 9, ex0 + rb.endTag.w + 4, rb.endTag.y + 3]);
-        }
       }
 
       // Archetype 3: Clock vertical synchrony pillars
@@ -7413,105 +7494,6 @@ const AtlasTimelineLayout = ((base) => {
       return { ...a, width, h, lines };
     });
 
-    // ── Seed Curve-, Ribbon-, Riser-, Sync-, & Portal-Aware Soft Obstacles before 4-Stage Label Placement ──
-    const softGrid = createSoftGrid(32);
-
-    // 1. Scale-break vertical veils & narrative horizontal breaks
-    for (const br of scaleBreaks || []) {
-      if (br.x !== undefined) softGrid.add(br.x - 8, plotBounds[1], br.x + 8, plotBounds[3], 170);
-    }
-    for (const sax of secondaryAxes || []) {
-      for (const br of sax.breaks || []) {
-        if (br.x !== undefined) softGrid.add(br.x - 8, plotBounds[1], br.x + 8, plotBounds[3], 170);
-      }
-    }
-    if (warpMeta?.mode === "narrative") {
-      for (const yb of warpMeta.yBreaks || []) {
-        if (yb.y !== undefined) softGrid.add(PLOT_LEFT, yb.y - 7, PLOT_RIGHT, yb.y + 7, 150);
-      }
-      for (const seg of storyCurve || []) {
-        if (seg.pts) softGrid.addPolyline(seg.pts, 3.5, 210, 11);
-      }
-    }
-
-    // 2. StoryFlow braid ribbons (emphasize steep vertical transition segments while keeping immediate session margins clean!)
-    for (const s of sessions || []) {
-      if ((s.members?.length || 0) >= 2 && s._box) {
-        softGrid.add(s._box[0], s._box[1], s._box[2], s._box[3], 65);
-      }
-    }
-    const sessionCenters = (sessions || []).map((s) => [s.cx, s.cy]);
-    for (const rb of ribbons || []) {
-      const rpts = rb.pts;
-      if (!rpts || rpts.length < 2) continue;
-      for (let i = 1; i < rpts.length; i++) {
-        const a = rpts[i - 1], b = rpts[i];
-        const mx = (a[0] + b[0]) * 0.5, my = (a[1] + b[1]) * 0.5;
-        // Don't penalize the immediate 13px halo around session dots so labels can sit cleanly right above/below their own session!
-        let nearSession = false;
-        for (let si = 0; si < sessionCenters.length; si++) {
-          const sc = sessionCenters[si];
-          const ddx = mx - sc[0], ddy = my - sc[1];
-          if (ddx * ddx + ddy * ddy < 169) {
-            nearSession = true;
-            break;
-          }
-        }
-        if (nearSession) continue;
-        const dx = Math.abs(b[0] - a[0]), dy = Math.abs(b[1] - a[1]);
-        const steep = dy > 6 && dy > dx * 0.45;
-        const halfT = steep ? 3.8 : 2.2;
-        const wt = steep ? 230 : 70;
-        softGrid.add(
-          Math.min(a[0], b[0]) - halfT,
-          Math.min(a[1], b[1]) - halfT,
-          Math.max(a[0], b[0]) + halfT,
-          Math.max(a[1], b[1]) + halfT,
-          wt,
-        );
-      }
-    }
-
-    // 3. Clock synchrony pillars & major chimes
-    for (const sy of synchronies || []) {
-      softGrid.add(sy.x - 3.5, sy.y0 + 10, sy.x + 3.5, sy.y1 - 10, 190);
-    }
-    for (const ch of clockMeta?.chimes || []) {
-      if (ch.major) softGrid.add(ch.x - 2.5, clockMeta.phaseBot, ch.x + 2.5, 920, 85);
-    }
-
-    // 4. Warp dilation portal chords
-    for (const cw of correspondences || []) {
-      if (cw.kind === "portal" && cw.pts) softGrid.addPolyline(cw.pts, 3.5, 190, 12);
-    }
-
-    // 5. Cycle highway vertical risers & inline temporal/causal links
-    for (const l of links || []) {
-      if (l._highway && l.pts && l.pts.length >= 2) {
-        const pStart = l.pts[0], pEnd = l.pts[l.pts.length - 1];
-        const yBus = l._yBus;
-        if (yBus !== undefined) {
-          const syTop = Math.min(pStart[1], yBus), syBot = Math.max(pStart[1], yBus);
-          const eyTop = Math.min(pEnd[1], yBus), eyBot = Math.max(pEnd[1], yBus);
-          if (syBot - syTop > 14) {
-            const trimStart = l._highway === "top" ? [syTop, syBot - 10] : [syTop + 10, syBot];
-            softGrid.add(pStart[0] - 3.5, trimStart[0], pStart[0] + 3.5, trimStart[1], 195);
-          }
-          if (eyBot - eyTop > 14) {
-            const trimEnd = l._highway === "top" ? [eyTop, eyBot - 10] : [eyTop + 10, eyBot];
-            softGrid.add(pEnd[0] - 3.5, trimEnd[0], pEnd[0] + 3.5, trimEnd[1], 195);
-          }
-        }
-      } else if (l.pts && l.pts.length >= 2) {
-        const wt = l.kind === "causal" || l.kind === "foreshadow" ? 55 : 115;
-        softGrid.addPolyline(l.pts, 2.8, wt, 13);
-      }
-    }
-
-    // ── Run 4-Stage 2D Anti-Collision Label Placer across ALL events! ──
-    const linkSegments = links.map((l) => l.pts).filter((p) => p && p.length >= 2);
-    placeEventLabels(events, obstacles, plotBounds, linkSegments, softGrid);
-
     const geom = {
       archetype,
       isV2,
@@ -7548,6 +7530,7 @@ const AtlasTimelineLayout = ((base) => {
       peaks: [],
       trees: [],
     };
+    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds, geo.chronology);
     return attachProjectorsAndStops(geom, geo, null, {
       scale: scale || warpMeta?.xScale || warpMeta?.scaleB || null,
       isDynamic: false,
@@ -7569,6 +7552,8 @@ const AtlasTimelineLayout = ((base) => {
     wrapBalanced,
     wrapMultiLine,
     fitColumnHeader,
+    axisCaption,
+    annotationType,
     createScale,
     createBoxGrid,
   };

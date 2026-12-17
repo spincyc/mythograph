@@ -272,18 +272,10 @@ const AtlasTimeline = ((base, layout) => {
       path(`M${ax.xLeft} ${ax.y}H${ax.xRight}`, `stroke="${c.axis}" stroke-width="2"`) +
       path(`M${ax.xLeft} ${ax.y + 3.2}H${ax.xRight}`, `stroke="${c.axis}" stroke-width=".55" opacity=".55"`);
     if (ax.label) {
-      const lblUpper = ax.label.toUpperCase();
-      const crowdedTop = !ax.isBottom && !crop && ax.xLeft >= 140 && (ax.ticks || []).some((t) => t._showLabel !== false && t.x - ax.xLeft < 130);
-      if (crowdedTop) {
-        const avail = Math.max(80, ax.xLeft - 32);
-        const size = Math.min(7.8, avail / (lblUpper.length * 0.72));
-        axSvg += text(lblUpper, ax.xLeft - 12, ax.y - 4, size, `text-anchor="end" fill="${dCol}" letter-spacing="0.8"`);
-      } else {
-        const ly = ax.isBottom ? ax.y + 24 : ax.y - 20;
-        const lx = crop ? Math.max(ax.xLeft, crop[0] + 4) : ax.xLeft;
-        const size = crop ? Math.min(8.0, (crop[2] - 8) / (ax.label.length * 0.8)) : 8.0;
-        axSvg += text(lblUpper, lx, ly, size, `text-anchor="start" fill="${dCol}" letter-spacing="${crop ? 0.5 : 1.1}"`);
-      }
+      const { lines, x, y, size, tracking } = layout.axisCaption(ax, crop);
+      lines.forEach((line, i) => {
+        axSvg += text(line, x, y + i * 11, size, `text-anchor="start" fill="${dCol}" letter-spacing="${tracking}"`);
+      });
     }
     const fits = (t) => {
       if (!crop) return true;
@@ -637,13 +629,13 @@ const AtlasTimeline = ((base, layout) => {
         }
       }
       // Vertical Discontinuity Veils at scale breaks
-      for (const br of geom.scaleBreaks || []) {
-        if (br.x === undefined) continue;
-        const y0 = geom.channels?.top ? geom.channels.top[1] + 4 : 74;
-        const y1 = geom.channels?.bottom ? geom.channels.bottom[0] - 8 : geom.warpMeta?.mode === "dilation" ? geom.warpMeta.aBot : 922;
+      for (const { x, y0, y1, ys } of geom.trackBreaks || []) {
         gridSvg +=
-          rect(br.x - 7, y0, 14, y1 - y0, `fill="${c.paper}" opacity=".86"`) +
-          path(`M${br.x - 7} ${y0}V${y1}M${br.x + 7} ${y0}V${y1}`, `stroke="${c.grid}" stroke-width=".6" stroke-dasharray="3 3" opacity=".55"`);
+          rect(x - 7, y0, 14, y1 - y0, `fill="${c.paper}" opacity=".86"`) +
+          path(`M${x - 7} ${y0}V${y1}M${x + 7} ${y0}V${y1}`, `stroke="${c.grid}" stroke-width=".9" stroke-dasharray="3 3" opacity=".65"`);
+        for (const y of ys) {
+          gridSvg += path(`M${x - 5} ${y + 6}L${x - 1} ${y - 6}M${x + 1} ${y + 6}L${x + 5} ${y - 6}`, `stroke="${c.accent}" stroke-width="1.4" opacity=".72"`);
+        }
       }
       out += group("", gridSvg);
     }
@@ -1008,17 +1000,19 @@ const AtlasTimeline = ((base, layout) => {
       let annSvg = "";
       for (const a of geom.annotations) {
         if ((a.minZoom ?? 1) > zoomRatio) continue;
+        if (a._chronology && (crop || activeBooks?.size)) continue;
         const [ax, ay] = a.at;
+        const { pad, size, heading, step, afterHeading } = a._type || layout.annotationType;
         const col = a.kind === "paradox" ? c.loop : a.kind === "warning" ? c.accent : c.trim;
         annSvg += rect(ax, ay, a.width, a.h, `rx="4" fill="${c.paper}" fill-opacity=".92" stroke="${col}" stroke-width=".95"`);
-        let ty = ay + 12;
+        let ty = ay + pad + 4;
         if (a.title) {
-          annSvg += text(a.title.toUpperCase(), ax + 8, ty, 7.6, `text-anchor="start" fill="${col}" letter-spacing=".8"`);
-          ty += 10.5;
+          annSvg += text(a.title.toUpperCase(), ax + pad, ty, heading, `text-anchor="start" fill="${col}" letter-spacing=".8"`);
+          ty += afterHeading;
         }
         for (const line of a.lines) {
-          annSvg += text(line, ax + 8, ty, 7.6, `text-anchor="start" fill="${c.pen}" font-style="italic" opacity=".88"`);
-          ty += 10.2;
+          annSvg += text(line, ax + pad, ty, size, `text-anchor="start" fill="${c.pen}" font-style="italic" opacity=".88"`);
+          ty += step;
         }
       }
       out += group("", annSvg);

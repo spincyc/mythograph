@@ -340,22 +340,12 @@
     ctx.globalAlpha = 1;
     const dCol = timelineMod.dateColor ? timelineMod.dateColor(c) : (!c.dark && !c.ink ? "#5c3914" : c.trim);
     if (ax.label) {
-      const lblUpper = ax.label.toUpperCase();
-      const crowdedTop = !ax.isBottom && ax.xLeft >= 140 && (ax.ticks || []).some((t) => t._showLabel !== false && t.x - ax.xLeft < 130);
+      const { lines, x, y, size, tracking } = timelineMod.layout.axisCaption(ax);
       ctx.fillStyle = dCol;
-      if (crowdedTop) {
-        const avail = Math.max(80, ax.xLeft - 32);
-        const size = Math.min(7.8, avail / (lblUpper.length * 0.72));
-        ctx.textAlign = "right";
-        ctx.font = `${c.font.weight} ${size}px ${c.font.face}`;
-        if (hasLS) ctx.letterSpacing = "0.8px";
-        ctx.fillText(lblUpper, ax.xLeft - 12, ax.y - 4);
-      } else {
-        ctx.textAlign = "left";
-        ctx.font = `${c.font.weight} 8.0px ${c.font.face}`;
-        if (hasLS) ctx.letterSpacing = "1.1px";
-        ctx.fillText(lblUpper, ax.xLeft, ax.isBottom ? ax.y + 24 : ax.y - 20);
-      }
+      ctx.textAlign = "left";
+      ctx.font = `${c.font.weight} ${size}px ${c.font.face}`;
+      if (hasLS) ctx.letterSpacing = `${tracking}px`;
+      lines.forEach((line, i) => ctx.fillText(line, x, y + i * 11));
     }
     ctx.textAlign = "center";
     if (hasLS) ctx.letterSpacing = "0px";
@@ -1068,24 +1058,32 @@
           }
         }
       }
-      for (const br of geom.scaleBreaks || []) {
-        if (br.x === undefined) continue;
-        const y0 = geom.channels?.top ? geom.channels.top[1] + 4 : 74;
-        const y1 = geom.channels?.bottom ? geom.channels.bottom[0] - 8 : geom.warpMeta?.mode === "dilation" ? geom.warpMeta.aBot : 922;
+      for (const { x, y0, y1, ys } of geom.trackBreaks || []) {
         ctx.fillStyle = c.paper;
         ctx.globalAlpha = 0.86;
-        ctx.fillRect(br.x - 7, y0, 14, y1 - y0);
+        ctx.fillRect(x - 7, y0, 14, y1 - y0);
         ctx.strokeStyle = c.grid;
-        ctx.lineWidth = 0.6;
-        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 0.9;
+        ctx.globalAlpha = 0.65;
         ctx.setLineDash([3, 3]);
         ctx.beginPath();
-        ctx.moveTo(br.x - 7, y0);
-        ctx.lineTo(br.x - 7, y1);
-        ctx.moveTo(br.x + 7, y0);
-        ctx.lineTo(br.x + 7, y1);
+        ctx.moveTo(x - 7, y0);
+        ctx.lineTo(x - 7, y1);
+        ctx.moveTo(x + 7, y0);
+        ctx.lineTo(x + 7, y1);
         ctx.stroke();
         ctx.setLineDash([]);
+        ctx.strokeStyle = c.accent;
+        ctx.lineWidth = 1.4;
+        ctx.globalAlpha = 0.72;
+        for (const y of ys) {
+          ctx.beginPath();
+          ctx.moveTo(x - 5, y + 6);
+          ctx.lineTo(x - 1, y - 6);
+          ctx.moveTo(x + 1, y + 6);
+          ctx.lineTo(x + 5, y - 6);
+          ctx.stroke();
+        }
       }
       ctx.restore();
     }
@@ -1620,7 +1618,9 @@
     if (showAnns && geom.annotations.length) {
       for (const a of geom.annotations) {
         if ((a.minZoom ?? 1) > zoomRatio) continue;
+        if (a._chronology && activeBooks?.size) continue;
         const [ax, ay] = a.at;
+        const { pad, size, heading, step, afterHeading } = a._type || layout.annotationType;
         const col = a.kind === "paradox" ? c.loop : a.kind === "warning" ? c.accent : c.trim;
         ctx.save();
         roundRectPath(ctx, ax, ay, a.width, a.h, 4);
@@ -1632,21 +1632,21 @@
         ctx.lineWidth = 0.95;
         ctx.stroke();
         ctx.textAlign = "left";
-        let ty = ay + 12;
+        let ty = ay + pad + 4;
         if (a.title) {
-          ctx.font = `${c.font.weight} 7.6px ${c.font.face}`;
+          ctx.font = `${c.font.weight} ${heading}px ${c.font.face}`;
           if (hasLS) ctx.letterSpacing = "0.8px";
           ctx.fillStyle = col;
-          ctx.fillText(a.title.toUpperCase(), ax + 8, ty);
-          ty += 10.5;
+          ctx.fillText(a.title.toUpperCase(), ax + pad, ty);
+          ty += afterHeading;
         }
-        ctx.font = `italic ${c.font.weight} 7.6px ${c.font.face}`;
+        ctx.font = `italic ${c.font.weight} ${size}px ${c.font.face}`;
         if (hasLS) ctx.letterSpacing = "0px";
         ctx.fillStyle = c.pen;
         ctx.globalAlpha = 0.88;
         for (const line of a.lines) {
-          ctx.fillText(line, ax + 8, ty);
-          ty += 10.2;
+          ctx.fillText(line, ax + pad, ty);
+          ty += step;
         }
         ctx.restore();
       }
