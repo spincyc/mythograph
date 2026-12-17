@@ -1,13 +1,28 @@
 {
   "chart": "timeline",
-  "note": "In three chapters from the opening sample the Resident first has to order Loret to help. At the prison she finds her aide already there. Select the last mark to see what Gil learns only at home. Follow the passages in order. The break skips The Shadow of the Throne. The distances between marks say nothing about the hours of the night.",
-  "sources": ["https://samples.overdrive.com/?crid=a38fdeca-2674-47b8-8f02-ecbd88c56c89&.epub-sample.overdrive.com"],
+  "note": "Gil later enters the House as a visitor, a negotiator and finally a prisoner. Follow who can open it and who can command an army outside its doors. OverDrive supplies the opening and chapter headings. Later scenes rely on passages transcribed in the linked Spoilermode entries and context from those accounts. Chapter numbers include mosaics.",
+  "sources": [
+    "https://samples.overdrive.com/?crid=a38fdeca-2674-47b8-8f02-ecbd88c56c89&.epub-sample.overdrive.com",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Angilly",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Loret",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Dekamran",
+    "https://spoilermode.com/The_Tyrant_Philosophers/The_Warden_of_the_House_of_Hard_Angles",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Berkely",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 1, Fresh Off the Boat, Orhuhst’s offer to take Loret to Slate House.",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 1, the papers on the desk and Angilly’s first assignment for Loret.",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 2, Gil’s Best Diplomacy, the seconds in the garden and the recovery of the rapier.",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 4, Gil Behind Bars, Coregan’s cellar and the request for a light.",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 4, the armed escort down through the Sand Lanes and the hidden razor.",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 4, the inscribed doors and the clasp of Coregan’s hand.",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 4, Gil’s guard stance and Coregan’s withdrawal from the threshold.",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 4, Loret’s account of the prisoner and her request to keep the posting."
+  ],
   "archetype": "chronicle",
-  "calendar": "Opening sample · Passage order",
+  "calendar": "Selected passages · reading order",
   "cartouche": [296, 38],
   "chronology": {
-    "basis": "In three chapters from the opening sample the Resident first has to order Loret to help. At the prison she finds her aide already there. Select the last mark to see what Gil learns only at home.",
-    "uncertainty": "Follow the passages in order. The break skips The Shadow of the Throne. The distances between marks say nothing about the hours of the night.",
+    "basis": "Gil later enters the House as a visitor, a negotiator and finally a prisoner. Follow who can open it and who can command an army outside its doors.",
+    "uncertainty": "OverDrive supplies the opening and chapter headings. Later scenes rely on passages transcribed in the linked Spoilermode entries and context from those accounts. Chapter numbers include mosaics.",
     "travel": "Fresh Off the Boat, Gil’s Best Diplomacy and Gil Behind Bars. The arrest and the cellar lie on either side of the break. The return to Slate House happens between scenes.",
     "refs": [0]
   },
@@ -19,7 +34,12 @@
   "eras": [
     { "id": "aide", "segment": "aide", "label": "Fresh Off the Boat", "t0": 0, "t1": 4 },
     { "id": "fight", "segment": "fight", "label": "Gil’s Best Diplomacy", "t0": 4, "t1": 9 },
-    { "id": "prison", "segment": "prison", "label": "Gil Behind Bars", "t0": 9, "t1": 16 }
+    { "id": "prison", "segment": "prison", "label": "Gil Behind Bars", "t0": 9, "t1": 16 },
+    { "id": "hands", "segment": "hands", "label": "In other hands", "t0": 16, "t1": 22 },
+    { "id": "brothers", "segment": "brothers", "label": "The two brothers", "t0": 22, "t1": 28 },
+    { "id": "reports", "segment": "reports", "label": "Private accounts", "t0": 28, "t1": 34 },
+    { "id": "takeover", "segment": "takeover", "label": "Who holds office?", "t0": 34, "t1": 40 },
+    { "id": "reckoning", "segment": "reckoning", "label": "A personal account", "t0": 40, "t1": 46 }
   ],
   "events": [
     {
@@ -37,7 +57,7 @@
       "date": "the cups",
       "locator": "Fresh Off the Boat · the cups",
       "note": "A pirate offers to show Loret the way to the Residence.",
-      "refs": [0]
+      "refs": [0, 6]
     },
     {
       "id": "papers",
@@ -54,7 +74,7 @@
       "date": "the doorstep",
       "locator": "Fresh Off the Boat · the doorstep",
       "note": "Loret presents her papers to a woman she takes for a local.",
-      "refs": [0]
+      "refs": [0, 7]
     },
     {
       "id": "refuse",
@@ -71,7 +91,7 @@
       "date": "the lit room",
       "locator": "Fresh Off the Boat · the lit room",
       "note": "Asked to stand second in a duel, Loret insists she wants to see the Resident.",
-      "refs": [0]
+      "refs": [0, 7]
     },
     {
       "id": "duty",
@@ -88,7 +108,7 @@
       "date": "last exchange",
       "locator": "Fresh Off the Boat · last exchange",
       "note": "The woman identifies herself as Angilly and gives Loret her first assignment.",
-      "refs": [0]
+      "refs": [0, 7]
     },
     {
       "id": "climb",
@@ -122,7 +142,7 @@
       "date": "the sand",
       "locator": "Gil’s Best Diplomacy · the sand",
       "note": "Tarcomir brings two members of his staff. Gil has only Loret.",
-      "refs": [0]
+      "refs": [0, 8]
     },
     {
       "id": "strike",
@@ -156,7 +176,7 @@
       "date": "the body",
       "locator": "Gil’s Best Diplomacy · the body",
       "note": "Tarcomir’s seconds remove the body and leave Gil’s sword on the sand.",
-      "refs": [0]
+      "refs": [0, 8]
     },
     {
       "id": "arrest",
@@ -173,7 +193,7 @@
       "date": "last exchange",
       "locator": "Gil’s Best Diplomacy · last exchange",
       "note": "Gil returns to the circle for her rapier. The guards take her.",
-      "refs": [0]
+      "refs": [0, 8]
     },
     {
       "id": "cellar",
@@ -190,7 +210,7 @@
       "date": "the cellar",
       "locator": "Gil Behind Bars · the cellar",
       "note": "Coregan leaves Gil in his cellar with a little light.",
-      "refs": [0]
+      "refs": [0, 9]
     },
     {
       "id": "escort",
@@ -207,7 +227,7 @@
       "date": "Sand Lanes",
       "locator": "Gil Behind Bars · Sand Lanes",
       "note": "Coregan’s people march her down to the House of Hard Angles.",
-      "refs": [0]
+      "refs": [0, 10]
     },
     {
       "id": "meet",
@@ -224,7 +244,7 @@
       "date": "inscribed doors",
       "locator": "Gil Behind Bars · inscribed doors",
       "note": "Loret is there with two Cotto when the doors open.",
-      "refs": [0]
+      "refs": [0, 11]
     },
     {
       "id": "hand",
@@ -241,7 +261,7 @@
       "date": "the razor",
       "locator": "Gil Behind Bars · the razor",
       "note": "Gil cuts her bonds. Loret takes Coregan’s hand and thanks him.",
-      "refs": [0]
+      "refs": [0, 11]
     },
     {
       "id": "free",
@@ -258,7 +278,7 @@
       "date": "the threshold",
       "locator": "Gil Behind Bars · the threshold",
       "note": "Coregan stands aside and Gil goes free before entering the prison.",
-      "refs": [0]
+      "refs": [0, 11, 12]
     },
     {
       "id": "fees",
@@ -292,7 +312,517 @@
       "date": "last exchange",
       "locator": "Gil Behind Bars · last exchange",
       "note": "She had expected to find Gil inside. Instead, Loret herself was coming out when they met.",
-      "refs": [0]
+      "refs": [0, 13]
+    },
+    {
+      "id": "question",
+      "name": "Which offence?",
+      "track": "gil",
+      "kind": "milestone",
+      "era": "hands",
+      "segment": "hands",
+      "readingOrder": 17,
+      "t": 16.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 6",
+      "locator": "Ch. 6 · Drathel Behind Bars · the Decanter’s explanation · see the Angilly entry",
+      "note": "Gil finds Drathel in the House of Hard Angles. She wants to know whether the trouble involved necromancy or decanting.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "attack",
+      "name": "The knife",
+      "track": "loret",
+      "kind": "milestone",
+      "era": "hands",
+      "segment": "hands",
+      "readingOrder": 18,
+      "t": 17.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 6",
+      "locator": "Ch. 6 · Drathel Behind Bars · the struggle by the cell · see the Loret entry",
+      "note": "In the fight at the prison Loret uses her knife over and over. The speed of her hand leaves a different impression from her hesitation before the duel.",
+      "refs": [2, 0]
+    },
+    {
+      "id": "carry",
+      "name": "Too far",
+      "track": "gil",
+      "kind": "milestone",
+      "era": "hands",
+      "segment": "hands",
+      "readingOrder": 19,
+      "t": 18.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 7",
+      "locator": "Ch. 7 · Old Friends · the rejected destination · see the Angilly entry",
+      "note": "Gil carries the injured Loret away from the House. She rules out taking her all the way to the palace surgeons.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "reckon",
+      "name": "No thanks",
+      "track": "gil",
+      "kind": "milestone",
+      "era": "hands",
+      "segment": "hands",
+      "readingOrder": 20,
+      "t": 19.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 7",
+      "locator": "Ch. 7 · Old Friends · thanks withheld · see the Angilly entry",
+      "note": "At the Lodge Gil can pay for help. In the case of the Reckoner she observes a very different rule and withholds thanks.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "pools",
+      "name": "Milk and flowers",
+      "track": "others",
+      "kind": "milestone",
+      "era": "hands",
+      "segment": "hands",
+      "readingOrder": 21,
+      "t": 20.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 9",
+      "locator": "Ch. 9 · The Day of Milk and Flowers · explaining the rite · see the Angilly entry",
+      "note": "Gil explains the festival to Loret at the pools. She can identify the god and dismiss the rite in the language of Perfection almost in one breath.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "demons",
+      "name": "A familiar plea",
+      "track": "loret",
+      "kind": "milestone",
+      "era": "hands",
+      "segment": "hands",
+      "readingOrder": 22,
+      "t": 21.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 12",
+      "locator": "Ch. 12 · Monstrous Regiment · the uniforms at Postry’s camp · see the Loret entry",
+      "note": "Looking at the demons in uniform, Loret recognises her own fear of being sent back. She hears the same appeal in all of them.",
+      "refs": [2, 0]
+    },
+    {
+      "id": "seize",
+      "name": "A lost father",
+      "track": "others",
+      "kind": "milestone",
+      "era": "brothers",
+      "segment": "brothers",
+      "readingOrder": 23,
+      "t": 22.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 15",
+      "locator": "Ch. 15 · The Warrior · Oparan disappears · see the Dekamran entry",
+      "note": "Dekamran searches for Oparan among the masks. In the confusion his brother’s retainers take hold of him. He protests at the future Gorbudan offers.",
+      "refs": [3, 0]
+    },
+    {
+      "id": "kama",
+      "name": "Brother to brother",
+      "track": "others",
+      "kind": "milestone",
+      "era": "brothers",
+      "segment": "brothers",
+      "readingOrder": 24,
+      "t": 23.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 20",
+      "locator": "Ch. 20 · The Warden Behind Bars · the brothers’ conversation · see the Dekamran entry",
+      "note": "Gorbudan calls his prisoner Kama and speaks warmly of the ruler he might have made in another age. Dekamran remains locked up.",
+      "refs": [3, 0]
+    },
+    {
+      "id": "consent",
+      "name": "A bargain",
+      "track": "gil",
+      "kind": "milestone",
+      "era": "brothers",
+      "segment": "brothers",
+      "readingOrder": 25,
+      "t": 24.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 20",
+      "locator": "Ch. 20 · The Warden Behind Bars · an answer for Jack · see the The Warden of the House of Hard Angles entry",
+      "note": "The Under-warden reports the Warden’s assent to the bargain for Dekamran’s escape. An answer must also go back to Jack.",
+      "refs": [4, 0]
+    },
+    {
+      "id": "choose",
+      "name": "His decision",
+      "track": "gil",
+      "kind": "milestone",
+      "era": "brothers",
+      "segment": "brothers",
+      "readingOrder": 26,
+      "t": 25.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 21",
+      "locator": "Ch. 21 · Stone Tools · the choice put to the prince · see the Angilly entry",
+      "note": "Across the border Gil makes Dekamran responsible for deciding whether the forces at his disposal will move. He must give the word.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "howdah",
+      "name": "Use the knife",
+      "track": "gil",
+      "kind": "milestone",
+      "era": "brothers",
+      "segment": "brothers",
+      "readingOrder": 27,
+      "t": 26.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 22",
+      "locator": "Ch. 22 · Mosaic: The Back of the Monster · Gil calls for a blade · see the Angilly entry",
+      "note": "Under attack on the advance, Gil calls for a knife to be used. The formalities of the opening duel have little purchase on the crowded platform.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "council",
+      "name": "Spare the city",
+      "track": "others",
+      "kind": "milestone",
+      "era": "brothers",
+      "segment": "brothers",
+      "readingOrder": 28,
+      "t": 27.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 23",
+      "locator": "Ch. 23 · Before the Walls · what victory must spare · see the Dekamran entry",
+      "note": "At the council above Alkhalend Dekamran argues that burning the capital would cost its victor the people. He sets limits on the assault.",
+      "refs": [3, 0]
+    },
+    {
+      "id": "parley",
+      "name": "Who commands?",
+      "track": "others",
+      "kind": "milestone",
+      "era": "reports",
+      "segment": "reports",
+      "readingOrder": 29,
+      "t": 28.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 26",
+      "locator": "Ch. 26 · Mosaic: The Moral Victory · the Tesemer line · see the Dekamran entry",
+      "note": "Dekamran goes up to the Tesemer blocking the street. His case for their obedience rests on his own claim to be Alkhand.",
+      "refs": [3, 0]
+    },
+    {
+      "id": "victory",
+      "name": "An official win",
+      "track": "gil",
+      "kind": "milestone",
+      "era": "reports",
+      "segment": "reports",
+      "readingOrder": 30,
+      "t": 29.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 28",
+      "locator": "Ch. 28 · Gil in Mourning · writing to the Archipelago · see the Angilly entry",
+      "note": "The language expected of Gil’s dispatch turns the outcome into a triumph for Perfection. She knows how little the report says about her feelings.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "petition",
+      "name": "The workshop",
+      "track": "others",
+      "kind": "milestone",
+      "era": "reports",
+      "segment": "reports",
+      "readingOrder": 31,
+      "t": 30.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 28",
+      "locator": "Ch. 28 · Gil in Mourning · the Artist’s petition · see the Dekamran entry",
+      "note": "A petitioner accuses Pal troops of taking more from his workshop than their authority allowed. The new ruler offers to look into it.",
+      "refs": [3, 0]
+    },
+    {
+      "id": "friend",
+      "name": "For a friend",
+      "track": "gil",
+      "kind": "milestone",
+      "era": "reports",
+      "segment": "reports",
+      "readingOrder": 32,
+      "t": 31.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 28",
+      "locator": "Ch. 28 · Gil in Mourning · Kama and the argument at the shrine · see the Angilly entry",
+      "note": "Dekamran asks Gil to stop using his brother’s name for him. She insists she got him out of prison and gave him an army because he was her friend.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "recall",
+      "name": "Send me back?",
+      "track": "loret",
+      "kind": "milestone",
+      "era": "reports",
+      "segment": "reports",
+      "readingOrder": 33,
+      "t": 32.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 30",
+      "locator": "Ch. 30 · Gil in her Cups · the letter home · see the Loret entry",
+      "note": "Loret has seen the request for a replacement. She faces Gil with what the letter means for the person who would have to go back.",
+      "refs": [2, 0]
+    },
+    {
+      "id": "identity",
+      "name": "Someone else’s name",
+      "track": "loret",
+      "kind": "milestone",
+      "era": "reports",
+      "segment": "reports",
+      "readingOrder": 34,
+      "t": 33.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 30",
+      "locator": "Ch. 30 · Gil in her Cups · the admission over hus · see the Angilly entry",
+      "note": "Gil hears that the speaker is using the name of a dead woman. The name on the papers is suddenly poor evidence of who stood at her door.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "refuge",
+      "name": "Still Loret",
+      "track": "loret",
+      "kind": "milestone",
+      "era": "takeover",
+      "segment": "takeover",
+      "readingOrder": 35,
+      "t": 34.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 32",
+      "locator": "Ch. 32 · One More Seat at the Table · a name at the table · see the Loret entry",
+      "note": "At the Fever Lodge, pressed for a name she can use, the former aide settles again on Loret. She wants to be free of the rest of her old life.",
+      "refs": [2, 0]
+    },
+    {
+      "id": "garrison",
+      "name": "Here to stay",
+      "track": "others",
+      "kind": "milestone",
+      "era": "takeover",
+      "segment": "takeover",
+      "readingOrder": 36,
+      "t": 35.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 35",
+      "locator": "Ch. 35 · Mosaic: The Tide · soup and reassignment · see the Berkely entry",
+      "note": "Aboard the Salient, Berkely makes clear to Flint that the troops he has brought are a permanent garrison. Valuations takes charge of the operation.",
+      "refs": [5, 0]
+    },
+    {
+      "id": "deck",
+      "name": "On the roof",
+      "track": "loret",
+      "kind": "milestone",
+      "era": "takeover",
+      "segment": "takeover",
+      "readingOrder": 37,
+      "t": 36.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 36",
+      "locator": "Ch. 36 · Foundlings · account of the pool · see the Loret entry",
+      "note": "On the roof with Enshili, Loret goes back to her army days and the pool she joined. An old obligation surfaces in her account of healing.",
+      "refs": [2, 0]
+    },
+    {
+      "id": "body",
+      "name": "Refusal at court",
+      "track": "others",
+      "kind": "milestone",
+      "era": "takeover",
+      "segment": "takeover",
+      "readingOrder": 38,
+      "t": 37.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 39",
+      "locator": "Ch. 39 · Gil at the Edge · the demand for the jars · see the Berkely entry",
+      "note": "Berkely wants the jars moved into Pal keeping. Dekamran answers as custodian of the body of a god and refuses the demand.",
+      "refs": [5, 0]
+    },
+    {
+      "id": "shark",
+      "name": "A wedding",
+      "track": "loret",
+      "kind": "milestone",
+      "era": "takeover",
+      "segment": "takeover",
+      "readingOrder": 39,
+      "t": 38.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 40",
+      "locator": "Ch. 40 · Blood in the Water · Orhuhst’s declaration · see the Loret entry",
+      "note": "In the water aboard ship Orhuhst declares the wedding complete. Loret comes away from the Cotto rite with a blade and a mark of belonging.",
+      "refs": [2, 0]
+    },
+    {
+      "id": "order",
+      "name": "Take her away",
+      "track": "gil",
+      "kind": "milestone",
+      "era": "takeover",
+      "segment": "takeover",
+      "readingOrder": 40,
+      "t": 39.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 41",
+      "locator": "Ch. 41 · Gil at the Point · the order to Postry · see the Berkely entry",
+      "note": "Gil warns against rendering down the jars. Berkely tells Postry to put her in prison. This time the order to confine her comes from her own side.",
+      "refs": [5, 0]
+    },
+    {
+      "id": "name",
+      "name": "An eroded name",
+      "track": "others",
+      "kind": "milestone",
+      "era": "reckoning",
+      "segment": "reckoning",
+      "readingOrder": 41,
+      "t": 40.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 43",
+      "locator": "Ch. 43 · Master of All He Surveys · Follo addresses the gathering · see the Dekamran entry",
+      "note": "Among the conspirators Follo tells Dekamran his decisions have cost his name the strength to sustain him. He will have to prove himself anew.",
+      "refs": [3, 0]
+    },
+    {
+      "id": "release",
+      "name": "Behind the bars",
+      "track": "loret",
+      "kind": "milestone",
+      "era": "reckoning",
+      "segment": "reckoning",
+      "readingOrder": 42,
+      "t": 41.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 45",
+      "locator": "Ch. 45 · Mosaic: Housebreaking · the woman with the knife · see the Loret entry",
+      "note": "Loret reaches Gil inside the prison with her new knife. From the other side of the bars Gil recognises the aide who ran away.",
+      "refs": [2, 0]
+    },
+    {
+      "id": "lead",
+      "name": "Take me to him",
+      "track": "gil",
+      "kind": "milestone",
+      "era": "reckoning",
+      "segment": "reckoning",
+      "readingOrder": 43,
+      "t": 42.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 45",
+      "locator": "Ch. 45 · Mosaic: Housebreaking · the request outside · see the Angilly entry",
+      "note": "Gil needs to reach Dekamran. Once clear of the House, Loret promises she can take her there.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "duel",
+      "name": "Prove it",
+      "track": "others",
+      "kind": "milestone",
+      "era": "reckoning",
+      "segment": "reckoning",
+      "readingOrder": 44,
+      "t": 43.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 47",
+      "locator": "Ch. 47 · Personal Accounting · the challenge in the gardens · see the Dekamran entry",
+      "note": "In the gardens Dekamran challenges Gil. He wants to show he deserves to be Alkhand. Follo oversees the encounter.",
+      "refs": [3, 0]
+    },
+    {
+      "id": "word",
+      "name": "One voice",
+      "track": "gil",
+      "kind": "milestone",
+      "era": "reckoning",
+      "segment": "reckoning",
+      "readingOrder": 45,
+      "t": 44.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 47",
+      "locator": "Ch. 47 · Personal Accounting · the unsaid word · see the Angilly entry",
+      "note": "Gil looks at Dekamran across the gap and suppresses the word that would fire her weapon. He speaks his own and his shot strikes her.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "sea",
+      "name": "To the sea",
+      "track": "loret",
+      "kind": "milestone",
+      "era": "reckoning",
+      "segment": "reckoning",
+      "readingOrder": 46,
+      "t": 45.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Days of Shattered Faith"],
+      "date": "Chapter 50",
+      "locator": "Ch. 50 · Render Unto the Sea · the first jar at twilight · see the Loret entry",
+      "note": "Orhuhst calls the act respect. At sea Loret tips out the first jar for the sharks. She still answers to the name she used at Slate House.",
+      "refs": [2, 0]
     }
   ],
   "links": [
@@ -319,13 +849,78 @@
       "locator": "Gil Behind Bars · threshold",
       "note": "Coregan steps away after the greeting and a movement in the dark behind the pirates.",
       "refs": [0]
+    },
+    {
+      "from": "attack",
+      "to": "carry",
+      "kind": "causal",
+      "certainty": "inferred",
+      "books": ["Days of Shattered Faith"],
+      "label": "Injury",
+      "shortLabel": "Injury",
+      "note": "The attack reverses the pair’s roles. Gil has to get her wounded aide to help.",
+      "locator": "Ch. 6 · Drathel Behind Bars · the struggle by the cell · see the Loret entry → Ch. 7 · Old Friends · the rejected destination · see the Angilly entry",
+      "refs": [2, 0, 1]
+    },
+    {
+      "from": "consent",
+      "to": "choose",
+      "kind": "causal",
+      "certainty": "inferred",
+      "books": ["Days of Shattered Faith"],
+      "label": "Released",
+      "shortLabel": "Released",
+      "note": "The bargain frees the prince to decide whether to return with an army.",
+      "locator": "Ch. 20 · The Warden Behind Bars · an answer for Jack · see the The Warden of the House of Hard Angles entry → Ch. 21 · Stone Tools · the choice put to the prince · see the Angilly entry",
+      "refs": [4, 0, 1]
+    },
+    {
+      "from": "recall",
+      "to": "identity",
+      "kind": "causal",
+      "certainty": "inferred",
+      "books": ["Days of Shattered Faith"],
+      "label": "Disclosure",
+      "shortLabel": "Disclosure",
+      "note": "Faced with recall, the aide tells Gil what happened to the original holder of the name.",
+      "locator": "Ch. 30 · Gil in her Cups · the letter home · see the Loret entry → Ch. 30 · Gil in her Cups · the admission over hus · see the Angilly entry",
+      "refs": [2, 0, 1]
+    },
+    {
+      "from": "order",
+      "to": "release",
+      "kind": "causal",
+      "certainty": "inferred",
+      "books": ["Days of Shattered Faith"],
+      "label": "Custody",
+      "shortLabel": "Custody",
+      "note": "Berkely’s order puts Gil on the inside of the bars Loret reaches.",
+      "locator": "Ch. 41 · Gil at the Point · the order to Postry · see the Berkely entry → Ch. 45 · Mosaic: Housebreaking · the woman with the knife · see the Loret entry",
+      "refs": [5, 0, 2]
+    },
+    {
+      "from": "duel",
+      "to": "word",
+      "kind": "causal",
+      "certainty": "inferred",
+      "books": ["Days of Shattered Faith"],
+      "label": "The challenge",
+      "shortLabel": "The challenge",
+      "note": "The terms of Dekamran’s duel require the combatants to speak to fire.",
+      "locator": "Ch. 47 · Personal Accounting · the challenge in the gardens · see the Dekamran entry → Ch. 47 · Personal Accounting · the unsaid word · see the Angilly entry",
+      "refs": [3, 0, 1]
     }
   ],
   "axis": {
     "ticks": [
       { "segment": "aide", "t": 2, "label": "Slate House", "major": true },
       { "segment": "fight", "t": 6.5, "label": "Palace gardens", "major": true },
-      { "segment": "prison", "t": 12.5, "label": "From cellar to door", "major": true }
+      { "segment": "prison", "t": 12.5, "label": "From cellar to door", "major": true },
+      { "segment": "hands", "t": 19, "label": "Ch. 6–12", "major": true },
+      { "segment": "brothers", "t": 25, "label": "Ch. 15–23", "major": true },
+      { "segment": "reports", "t": 31, "label": "Ch. 26–30", "major": true },
+      { "segment": "takeover", "t": 37, "label": "Ch. 32–41", "major": true },
+      { "segment": "reckoning", "t": 43, "label": "Ch. 43–50", "major": true }
     ]
   },
   "scale": {
@@ -335,28 +930,45 @@
     "segments": [
       { "id": "aide", "mode": "linear", "t0": 0, "t1": 4, "weight": 4, "breakAfter": false },
       { "id": "fight", "mode": "linear", "t0": 4, "t1": 9, "weight": 5, "breakAfter": true },
-      { "id": "prison", "mode": "linear", "t0": 9, "t1": 16, "weight": 7, "breakAfter": false }
+      { "id": "prison", "mode": "linear", "t0": 9, "t1": 16, "weight": 7, "breakAfter": false },
+      { "id": "hands", "mode": "linear", "t0": 16, "t1": 22, "weight": 6, "breakAfter": false },
+      { "id": "brothers", "mode": "linear", "t0": 22, "t1": 28, "weight": 6, "breakAfter": false },
+      { "id": "reports", "mode": "linear", "t0": 28, "t1": 34, "weight": 6, "breakAfter": false },
+      { "id": "takeover", "mode": "linear", "t0": 34, "t1": 40, "weight": 6, "breakAfter": false },
+      { "id": "reckoning", "mode": "linear", "t0": 40, "t1": 46, "weight": 6, "breakAfter": false }
     ],
     "breakGap": 28
   },
   "annotations": [
     {
-      "at": [180, 699],
+      "at": [180, 698],
       "width": 283,
       "title": "Gil is Angilly",
       "text": "The official Loret keeps asking for has her papers in her hand."
     },
     {
-      "at": [527, 195],
+      "at": [295, 185],
       "width": 265,
       "title": "Into the circle",
       "text": "Gil enters the circle to fight. Going back for her sword exposes her to arrest."
     },
     {
-      "at": [1040, 801],
+      "at": [550, 355],
       "width": 269,
       "title": "Whose plan?",
       "text": "Loret can explain why she went there. She is less clear about what she meant to do."
+    },
+    {
+      "at": [934, 188],
+      "title": "Chapter 30 · a second reading",
+      "text": "The confession changes what the papers on Gil’s desk can prove about the woman who delivered them.",
+      "width": 285
+    },
+    {
+      "at": [815, 646],
+      "title": "Two arrests",
+      "text": "Coregan withdrew. Berkely’s order takes Gil through the doors that once opened to let Loret out.",
+      "width": 285
     }
   ]
 }

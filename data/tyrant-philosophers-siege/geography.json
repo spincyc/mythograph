@@ -1,11 +1,14 @@
 {
   "chart": "diagram",
-  "note": "Choose Pal to see both forces. Local defenders fight alongside Pal renegades. A Pal army besieges them. Select Kiffel to compare a place in the first passage with an office in the second.",
+  "note": "Choose Pal to see both forces. Local defenders fight alongside Pal renegades. A Pal army besieges them. Select Kiffel to compare a place in the first passage with an office in the second. For the two duties in Godsgift Square, see passage 7 in the source list.",
   "sources": [
     "https://www.bloomsbury.com/us/pretenders-to-the-throne-of-god-9781035914951/",
     "https://books.google.com/books?id=nt1lEQAAQBAJ&pg=PT31&vq=Kiffel",
     "https://books.google.com/books?id=nt1lEQAAQBAJ&pg=PT41&vq=Kiffel",
-    "https://www.bloomsbury.com/media/glalci3x/bloomsbury-adult-winter-2026.pdf#page=33"
+    "https://www.bloomsbury.com/media/glalci3x/bloomsbury-adult-winter-2026.pdf#page=33",
+    "https://samples.overdrive.com/?crid=0b70e7b8-247f-425a-800e-517a4fd45055&.epub-sample.overdrive.com",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Kiffel_ea_Leachan",
+    "Adrian Tchaikovsky, Pretenders to the Throne of God (Head of Zeus, 2026), Ch. 3, Debts, Niev on duty at the prisoner exchange and Devil Jack seeking a private settlement at the Taela."
   ],
   "archetype": "board",
   "cartouche": [700, 113],
@@ -629,14 +632,68 @@
     {
       "mark": "card",
       "shape": "plain",
+      "id": "sack",
+      "box": [78, 848, 380, 86],
+      "title": "Back through the barricade",
+      "text": "Kiffel carries her armour and sword",
+      "size": 24,
+      "locator": "The Great Warrior · ruined Customs House to the furniture barricade",
+      "note": "Kiffel expects the Pal escort to take her to an execution. She reaches the point where a barricade now splits a street crossing, receives her things and walks back into the free city.",
+      "refs": [4]
+    },
+    {
+      "mark": "card",
+      "shape": "plain",
       "id": "jack",
-      "box": [278, 845, 844, 86],
+      "box": [494, 848, 414, 86],
       "title": "Devil Jack serves the Widow",
-      "text": "A different office · Bloomsbury",
+      "text": "The Taela · a private collection",
+      "size": 24,
+      "locator": "Debts · after Arduin draws his knife",
+      "note": "Both publisher descriptions name Devil Jack as the Widow’s apprentice. At the Taela Niev identifies him after he distinguishes her uncle’s own debt from the Widow’s contribution to the defence.",
+      "refs": [4, 0, 3, 6]
+    },
+    {
+      "mark": "card",
+      "shape": "plain",
+      "id": "last",
+      "box": [943, 848, 374, 86],
+      "title": "What Niev cannot see",
+      "text": "The closing mosaics · chs. 41–42",
       "size": 23,
-      "locator": "Bloomsbury · synopsis and winter catalogue, PDF p. 33",
-      "note": "Both descriptions name Devil Jack as the Widow’s apprentice. Kiffel holds the city’s championship.",
-      "refs": [0, 3]
+      "locator": "At the Gates and Loose and Broken Threads · Niev and the Lich Queen",
+      "note": "Niev thinks about Kiffel as though she were lost. The next mosaic puts Kiffel before the Lich Queen, who weighs whether to kill her. The reader knows more about the champion’s survival than Niev did at the gates.",
+      "refs": [5, 4]
+    },
+    {
+      "mark": "link",
+      "id": "camp-sack",
+      "from": "camp",
+      "to": "sack",
+      "name": "Out of the camp",
+      "arrow": "end",
+      "weight": 2,
+      "locator": "The Great Warrior · the crossing",
+      "note": "The stretch through the Pal camp belongs to a walk ending at the line between occupied streets and defenders.",
+      "refs": [4],
+      "onFocus": "sack",
+      "via": [[79,630], [79,891]],
+      "tint": "teal"
+    },
+    {
+      "mark": "link",
+      "id": "niev-last",
+      "from": "niev",
+      "to": "last",
+      "name": "Two views of Kiffel",
+      "arrow": "none",
+      "weight": 2,
+      "locator": "Debts and At the Gates · Niev’s changing judgement",
+      "note": "Compare Niev recognising the champion among the exchanged prisoners with her thought about her at the end of the siege.",
+      "refs": [4, 5],
+      "onFocus": "last",
+      "line": "dashed",
+      "via": [[1340,630], [1340,891]]
     }
   ]
 }

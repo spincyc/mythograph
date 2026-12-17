@@ -219,6 +219,12 @@ The [creator interview](https://downthetubes.net/creating-comics-an-interview-wi
 
 The [UK sample](https://samples.overdrive.com/?crid=9fecf24d-9fcf-4802-b619-37049d589ac5&.epub-sample.overdrive.com) reaches Shallis’s entrance in chapter 2. It gives Tef’s reasons for finding new settlements. The indexed passages at PT45, PT50, [PT55](https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT55&vq=golem) and [PT61](https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT61&vq=golem) cover parts of the palace job and the golem discussion. The survey leaves a gap before the reported rescue. The [complete prequel](https://reactormag.com/precious-little-things-adrian-tchaikovsky/) is available through the council at the end. Its locators follow [Tor.com Short Fiction, Fall 2019](https://reactormag.com/wp-content/uploads/2019/12/Tor.com-Fall-2019.pdf#page=142), pp. 143–159.
 
+### The Tyrant Philosophers
+
+The public samples for [City of Last Chances](https://samples.overdrive.com/?crid=87023f3b-8012-4636-9cdc-8521d175a016&.epub-sample.overdrive.com), [House of Open Wounds](https://samples.overdrive.com/?crid=2a375214-087f-4e1d-8f79-538671b4355c&.epub-sample.overdrive.com) and [Days of Shattered Faith](https://samples.overdrive.com/?crid=a38fdeca-2674-47b8-8f02-ecbd88c56c89&.epub-sample.overdrive.com) cover the blanket, triage and payment boards. They reach the exhibition in chapter 4 of *City*, part of chapter 5 of *House* and the end of chapter 4 of *Days*. Later scenes draw on short passages quoted in reader entries such as [Yasnic](https://spoilermode.com/The_Tyrant_Philosophers/Yasnic) and [Loret](https://spoilermode.com/The_Tyrant_Philosophers/Loret). The surrounding accounts of the barricade, retreat and prison are secondary. The quotations alone cannot establish the journeys between them.
+
+The [Lives of Bitter Rain sample](https://samples.overdrive.com/?crid=c8bb0b0f-ccb7-4799-8910-65d50281a7fc&.epub-sample.overdrive.com) ends after paragraph 27 of the opening. The postings appear in the publisher’s itinerary. The circumstances of each transfer still need the intervening chapters. The [Pretenders sample](https://samples.overdrive.com/?crid=0b70e7b8-247f-425a-800e-517a4fd45055&.epub-sample.overdrive.com) reaches the start of chapter 5. The order of the departure of the dead and the gallery scene rely on a reader’s account.
+
 ## Open narrative coverage
 
 The depth audit reads this table. Keep each entry until a primary reading supports the missing part of the journey or timeline. Each sheet keeps its measured score while its coverage finding remains open.
@@ -230,3 +236,8 @@ The depth audit reads this table. Keep each entry until a primary reading suppor
 | `low-town-return`, `low-town-return-timeline` | After Day 1, paragraph 109 of The Soft Touch |
 | `final-architecture-child-flight`, `final-architecture-child-timeline` | Salvation’s Child pp. 12–34, 41–58 and 62 to the end, including the launch, refuges, rescue and aftermath |
 | `made-things-land` | After Shallis enters in chapter 2, including the consequences of the palace job, the rescue, the golem’s identity and the final workshop scene |
+| `tyrant-philosophers`, `tyrant-philosophers-timeline` | City of Last Chances, chapters 4–49, particularly the ward, the barricade rescue and the fate of the factions |
+| `tyrant-philosophers-tent`, `tyrant-philosophers-tent-timeline` | House of Open Wounds, chapters 5–51, including the retreat, the inquiry into healing and Caeleen’s contract |
+| `tyrant-philosophers-gate`, `tyrant-philosophers-gate-timeline` | Days of Shattered Faith, chapters 5–50, particularly the prison, campaigns and the battle in chapters 48–49 |
+| `tyrant-philosophers-window`, `tyrant-philosophers-window-timeline` | Lives of Bitter Rain, after the first 27 paragraphs through chapter 10, including the raid and the moves between postings |
+| `tyrant-philosophers-siege` | Pretenders to the Throne of God, chapters 5–42, especially the offer of command, departure and gallery scene |

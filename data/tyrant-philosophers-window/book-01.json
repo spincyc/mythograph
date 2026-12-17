@@ -1,12 +1,26 @@
 {
   "title": "Lives of Bitter Rain",
-  "sources": ["https://samples.overdrive.com/?crid=c8bb0b0f-ccb7-4799-8910-65d50281a7fc&.epub-sample.overdrive.com"],
-  "limits": "Paragraphs 7–27 count from the first toll of the bell. This cutaway illustrates the escape. Room size, window count, the look of the fire and the tables’ relative positions are conjectural. The next rescue is known only in retrospect.",
+  "sources": [
+    "https://samples.overdrive.com/?crid=c8bb0b0f-ccb7-4799-8910-65d50281a7fc&.epub-sample.overdrive.com",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Angilly",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Ostrephy",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Lasaret",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Benallers",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Halseder",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Flockersly",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Dekamran",
+    "Adrian Tchaikovsky, Lives of Bitter Rain (Head of Zeus, 2025), Ch. 1, ¶¶ 7–13, the boy’s question about smoke and Angilly’s spoiled meal.",
+    "Adrian Tchaikovsky, Lives of Bitter Rain (Head of Zeus, 2025), Ch. 1, ¶¶ 14–16, the officer’s order and the hot door handle.",
+    "Adrian Tchaikovsky, Lives of Bitter Rain (Head of Zeus, 2025), Ch. 1, ¶¶ 17–19, the serpent’s jaws on wet wood and the sound through the windows.",
+    "Adrian Tchaikovsky, Lives of Bitter Rain (Head of Zeus, 2025), Ch. 1, ¶¶ 21–25, the table against the wall and the broken latch.",
+    "Adrian Tchaikovsky, Lives of Bitter Rain (Head of Zeus, 2025), Ch. 1, ¶¶ 26–27, news in the infirmary and return to the garrison wall."
+  ],
+  "limits": "Paragraphs 7–27 count from the first toll of the bell. This cutaway illustrates the escape. Room size, window count, the look of the fire and the tables’ relative positions are conjectural. The next rescue is known only in retrospect. The paragraph numbers start with the bell. Later scenes follow passages quoted in the linked Spoilermode entries with context from those accounts. The last chapter looks ahead to the duel in Days of Shattered Faith. The small stages show successive episodes. Their connecting lines follow the reading order. Repeated figures, settings and props illustrate roles and actions. They give no measurements or census.",
   "routes": [
     {
       "name": "Angilly",
       "note": "A Fire out of Season · ¶¶ 7–27. Her father lifts her to the opening. Gravity carries her outside.",
-      "refs": [0],
+      "refs": [0, 8, 11, 12],
       "tint": "#285c62",
       "major": true,
       "stops": ["Class table", "Table by the wall", "High window", "Outside in the mud"],
@@ -17,7 +31,7 @@
           "label": "Spoiled lunch",
           "locator": "A Fire out of Season · ¶¶ 7–13",
           "note": "At lunch with her class, Angilly sees movement in the food that has just turned foul.",
-          "refs": [0],
+          "refs": [0, 8],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=bread" }
           ]
@@ -28,7 +42,7 @@
           "label": "A lift above the floor",
           "locator": "A Fire out of Season · ¶ 21",
           "note": "Her father grabs her, carries her to the wall and climbs onto a smouldering table.",
-          "refs": [0],
+          "refs": [0, 11],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=lift" }
           ]
@@ -39,7 +53,7 @@
           "label": "Shoulders wedged",
           "locator": "A Fire out of Season · ¶¶ 22–25",
           "note": "She turns her shoulders diagonally. Her father pushes until the latch gives way. She gets through with a dislocated shoulder and a broken forearm.",
-          "refs": [0],
+          "refs": [0, 11],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=latch" }
           ]
@@ -50,7 +64,7 @@
           "label": "Outside the wall",
           "locator": "A Fire out of Season · ¶ 27",
           "note": "Angilly sees people running with torches and knives. Her knowledge of the next child comes later in the infirmary.",
-          "refs": [0],
+          "refs": [0, 12],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=mud" }
           ]
@@ -60,7 +74,7 @@
     {
       "name": "The fire",
       "note": "A Fire out of Season · ¶¶ 16–18. The fire comes in through the only door.",
-      "refs": [0],
+      "refs": [0, 9, 10],
       "tint": "#ae4336",
       "major": true,
       "stops": ["Only door", "Nearest table"],
@@ -71,7 +85,7 @@
           "label": "A hot handle",
           "locator": "A Fire out of Season · ¶ 16",
           "note": "When the teacher opens the door the fire catches his shirt.",
-          "refs": [0],
+          "refs": [0, 9],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=handle" }
           ]
@@ -82,9 +96,398 @@
           "label": "Burning wet wood",
           "locator": "A Fire out of Season · ¶ 18",
           "note": "Fire like a serpent bites the nearest table. The wood is soaked and still burns.",
-          "refs": [0],
+          "refs": [0, 10],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=flames" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "What Angilly learns to show",
+      "note": "The survivor in the infirmary becomes a pupil on the Archipelago. Follow her from an examination by a relative to an inquiry she initiates herself.",
+      "refs": [1, 0, 2, 3],
+      "tint": "#865037",
+      "major": true,
+      "stops": [
+        "Thorntree House", "Star piste", "Common-room table", "Light at the table", "Outreach papers",
+        "Farasland inquiry"
+      ],
+      "visits": [
+        {
+          "id": "training/school",
+          "place": "Thorntree House",
+          "label": "A place at school",
+          "locator": "Ch. 2 · Merely Adequate · admission after the infirmary · see the Angilly entry",
+          "note": "Angilly returns to the Archipelago. Her aunt’s intervention helps her into Thorntree House, an orphanage where a child’s family standing still counts.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=school" }
+          ]
+        },
+        {
+          "id": "training/fence",
+          "place": "Star piste",
+          "label": "One distinction",
+          "locator": "Ch. 2 · Merely Adequate · the assessment at fifteen · see the Angilly entry",
+          "note": "At fifteen Angilly excels at fencing on the star-shaped piste. In the school accounts her academic work earns a much less impressive assessment.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=fence" }
+          ]
+        },
+        {
+          "id": "training/grade",
+          "place": "Common-room table",
+          "label": "Adequate",
+          "locator": "Ch. 2 · Merely Adequate · reading the report to her aunt · see the Ostrephy entry",
+          "note": "Ostrephy confronts her niece over a report that calls her adequate. The aunt insists the family cannot tolerate so modest an achievement.",
+          "refs": [2, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=grade" }
+          ]
+        },
+        {
+          "id": "training/flame",
+          "place": "Light at the table",
+          "label": "A small flame",
+          "locator": "Ch. 2 · Merely Adequate · the taper held close · see the Ostrephy entry",
+          "note": "Ostrephy holds a burning taper near Angilly and orders her to breathe steadily. It takes an effort to control the fear brought back by the light.",
+          "refs": [2, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=flame" }
+          ]
+        },
+        {
+          "id": "training/offer",
+          "place": "Outreach papers",
+          "label": "A family offer",
+          "locator": "Ch. 2 · Merely Adequate · the promise of papers · see the Ostrephy entry",
+          "note": "Ostrephy has outlined a possible place in Outreach. Having tested her niece she invokes her sister’s death in service of Perfection and promises to prepare papers.",
+          "refs": [2, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=offer" }
+          ]
+        },
+        {
+          "id": "training/petition",
+          "place": "Farasland inquiry",
+          "label": "A charge",
+          "locator": "Ch. 3 · The Stick · the accusation before Meller · see the Lasaret entry",
+          "note": "At nineteen Angilly tells Correct Speech in Farasland that her superior Lasaret is betraying Pallesand. She has collected a detailed written case against him.",
+          "refs": [3, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=petition" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Learning the exceptions",
+      "note": "Lasaret has a use for people a new officer would report. Back in Jarokir, Angilly discovers the uses a resourceful officer can make of a contract.",
+      "refs": [3, 0, 1, 4],
+      "tint": "#21605b",
+      "major": true,
+      "stops": ["Lasaret’s office", "Office toast", "Port Urchen", "Officers’ mess", "Garrison stores", "Subcellars"],
+      "visits": [
+        {
+          "id": "partners/file",
+          "place": "Lasaret’s office",
+          "label": "A file burns",
+          "locator": "Ch. 3 · The Stick · the report in Lasaret’s office · see the Lasaret entry",
+          "note": "Lasaret destroys the written record of Angilly’s complaint. The contacts she has investigated are precisely the people his office can use for the moment.",
+          "refs": [3, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=file" }
+          ]
+        },
+        {
+          "id": "partners/transfer",
+          "place": "Office toast",
+          "label": "A sideways move",
+          "locator": "Ch. 3 · The Stick · the toast and the knife · see the Lasaret entry",
+          "note": "Lasaret takes her into his own team, toasts her career and asks her to move her hand away from her knife. The transfer brings no rise in rank.",
+          "refs": [3, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=transfer" }
+          ]
+        },
+        {
+          "id": "partners/port",
+          "place": "Port Urchen",
+          "label": "Personal business",
+          "locator": "Ch. 4 · Ashes and Sparks · her return to the garrison territory · see the Angilly entry",
+          "note": "Back in Jarokir, Angilly treats the fact that her parents died here as a personal matter which cannot interfere with her work for the Sway.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=port" }
+          ]
+        },
+        {
+          "id": "partners/contract",
+          "place": "Officers’ mess",
+          "label": "Eleven pages",
+          "locator": "Ch. 4 · Ashes and Sparks · Benallers explains his work · see the Benallers entry",
+          "note": "Benallers explains his method of binding demons. Angilly is amused to find the supernatural practice governed by eleven pages of conditions and small print.",
+          "refs": [4, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=contract" }
+          ]
+        },
+        {
+          "id": "partners/relics",
+          "place": "Garrison stores",
+          "label": "A hidden trade",
+          "locator": "Ch. 4 · Ashes and Sparks · Woret’s account of the trade · see the Angilly entry",
+          "note": "Woret describes a struggle for control of sacred objects removed from Jarokiri temples. There is a market for what the conquerors claim to have put behind them.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=relics" }
+          ]
+        },
+        {
+          "id": "partners/signs",
+          "place": "Subcellars",
+          "label": "Backwards",
+          "locator": "Ch. 4 · Ashes and Sparks · the reversed signs · see the Angilly entry",
+          "note": "Below the stores Angilly recognises a reversal in the writing of the old fire cult. During the confrontation that follows she has to face fire again.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=signs" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "A man seen and a man missing",
+      "note": "In Bracinta the office hunts for a general. Watch how quickly the person Angilly cannot find changes from a quarry to a colleague.",
+      "refs": [4, 0, 1, 5],
+      "tint": "#565073",
+      "major": true,
+      "stops": [
+        "Magnelei office", "Wolf Palace", "Search in town", "Palace anteroom", "Bracinta Residency",
+        "Archipelago return"
+      ],
+      "visits": [
+        {
+          "id": "fox/advice",
+          "place": "Magnelei office",
+          "label": "A new rank",
+          "locator": "Ch. 5 · Foxes · the price of promotion · see the Benallers entry",
+          "note": "Now responsible for a team in Bracinta, Angilly hears Benallers make light of the trouble that comes with promotion. He is still there to tease her.",
+          "refs": [4, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=advice" }
+          ]
+        },
+        {
+          "id": "fox/weather",
+          "place": "Wolf Palace",
+          "label": "A forecast",
+          "locator": "Ch. 5 · Foxes · the vizier’s intervention · see the Angilly entry",
+          "note": "In the palace Vesalreder offers the advisors a warning disguised as a friendly report of bad weather. He professes the utmost respect for their position.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=weather" }
+          ]
+        },
+        {
+          "id": "fox/hunt",
+          "place": "Search in town",
+          "label": "The fox’s tail",
+          "locator": "Ch. 5 · Foxes · Sindler translates the saying · see the Angilly entry",
+          "note": "The operation concerns General Halseder. Sindler explains the local saying about a visible tail and the uncertainty of finding a fox behind it.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=hunt" }
+          ]
+        },
+        {
+          "id": "fox/vizier",
+          "place": "Palace anteroom",
+          "label": "One fewer vizier",
+          "locator": "Ch. 5 · Foxes · the cost of peace · see the Halseder entry",
+          "note": "Halseder appears in the palace. His men take Vesalreder away. The account measures the price of quiet in the region by the disappearance of a single vizier.",
+          "refs": [5, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=vizier" }
+          ]
+        },
+        {
+          "id": "fox/absent",
+          "place": "Bracinta Residency",
+          "label": "Blank looks",
+          "locator": "Ch. 5 · Foxes · the missing-person report · see the Benallers entry",
+          "note": "Angilly cannot find Benallers. Asking after him at the Residency brings blank looks even when she describes the colleague who stood beside her so recently.",
+          "refs": [4, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=absent" }
+          ]
+        },
+        {
+          "id": "fox/memory",
+          "place": "Archipelago return",
+          "label": "Three years on",
+          "locator": "Ch. 6 · The Usmai Situation · the absence that endures · see the Angilly entry",
+          "note": "When the account returns to Angilly three years later she still feels the loss Benallers left behind. Her childhood certainty about what should come first has faded.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=memory" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The person before the title",
+      "note": "Flockersly examines a record of overseas service. The destination he chooses for Angilly brings her to another public ceremony with an intimately familiar sound.",
+      "refs": [6, 0, 1],
+      "tint": "#8b402f",
+      "major": true,
+      "stops": ["Outreach office", "Vacancy in Usmai", "Office doorway", "Peor Residence", "Alkhalend pools", "Pool steps"],
+      "visits": [
+        {
+          "id": "posting/record",
+          "place": "Outreach office",
+          "label": "Choices abroad",
+          "locator": "Ch. 6 · The Usmai Situation · Flockersly’s list · see the Flockersly entry",
+          "note": "Flockersly reviews decisions in Bracinta, Cazarkand, Lemas and Stouk, then brings up Jarokir. Angilly replies with a careful form of address.",
+          "refs": [6, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=record" }
+          ]
+        },
+        {
+          "id": "posting/huntstory",
+          "place": "Vacancy in Usmai",
+          "label": "An accident?",
+          "locator": "Ch. 6 · The Usmai Situation · the missing Resident · see the Flockersly entry",
+          "note": "Angilly asks how literally she should take a report that the Resident in Usmai died in a hunting accident. Flockersly thinks the simple explanation more likely.",
+          "refs": [6, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=huntstory" }
+          ]
+        },
+        {
+          "id": "posting/sage",
+          "place": "Office doorway",
+          "label": "Sage at last",
+          "locator": "Ch. 6 · The Usmai Situation · a question at the door · see the Flockersly entry",
+          "note": "Flockersly uses her new rank as he asks whether she can handle herself in a fight. The Sage-Invigilator is to go by way of Peor to her posting in Usmai.",
+          "refs": [6, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=sage" }
+          ]
+        },
+        {
+          "id": "posting/briefing",
+          "place": "Peor Residence",
+          "label": "The better prize",
+          "locator": "Ch. 7 · The Cleansing · Palinet compares the neighbours · see the Angilly entry",
+          "note": "In Peor the Resident Palinet contrasts her own assignment with the far greater prize of Usmai. Angilly hears her new job assessed by someone doing similar work next door.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=briefing" }
+          ]
+        },
+        {
+          "id": "posting/song",
+          "place": "Alkhalend pools",
+          "label": "A funeral song",
+          "locator": "Ch. 7 · The Cleansing · the sound at the pools · see the Angilly entry",
+          "note": "At the ceremony in Alkhalend Angilly hears music she recognises as a funeral song. For the first time she understands she has given up hope of finding Benallers alive.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=song" }
+          ]
+        },
+        {
+          "id": "posting/rival",
+          "place": "Pool steps",
+          "label": "Her counterpart",
+          "locator": "Ch. 7 · The Cleansing · the Loruthi introduces himself · see the Angilly entry",
+          "note": "Tarcomir explains that Kaleithi is leaving Oparan for the Alborandi. He introduces himself as the Loruthi counterpart of the new Resident and jokes about offering his services.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=rival" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The second son and the rival",
+      "note": "Angilly’s fencing gives her access to the younger prince. Follow an unexpected friendship through a war, a change of succession and a duel seen again in the next book.",
+      "refs": [1, 0, 7],
+      "tint": "#375b74",
+      "major": true,
+      "stops": [
+        "Duelling hall", "Constellar Gardens", "Pool of masks", "Courier landing", "Alkhand’s court",
+        "Mirror succession"
+      ],
+      "visits": [
+        {
+          "id": "heir/custom",
+          "place": "Duelling hall",
+          "label": "Separate blades",
+          "locator": "Ch. 8 · The Ways of the Duel · the two kinds of duel · see the Angilly entry",
+          "note": "Local custom keeps men’s and women’s duelling separate. Angilly cannot use her skill to meet the favoured son Gorbudan on the terms she had hoped for.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=custom" }
+          ]
+        },
+        {
+          "id": "heir/candour",
+          "place": "Constellar Gardens",
+          "label": "Plain speaking",
+          "locator": "Ch. 8 · The Ways of the Duel · a question about the ceremony · see the Dekamran entry",
+          "note": "In the gardens her new acquaintance wants someone blunt enough to tell him what really happened during the rite he missed. He is Dekamran, Oparan’s second son.",
+          "refs": [7, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=candour" }
+          ]
+        },
+        {
+          "id": "heir/grief",
+          "place": "Pool of masks",
+          "label": "The king’s grief",
+          "locator": "Ch. 9 · The Broken Mirror · Oparan’s cry · see the Angilly entry",
+          "note": "Kaleithi fails to reappear among those who remove their masks. Oparan cries out. The narration compares his grief with Angilly’s for her parents and Benallers.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=grief" }
+          ]
+        },
+        {
+          "id": "heir/war",
+          "place": "Courier landing",
+          "label": "War declared",
+          "locator": "Ch. 9 · The Broken Mirror · the courier from Peor · see the Angilly entry",
+          "note": "Angilly and Tarcomir have shared a drink overlooking the falls. Four days later the news from Peor makes their nations enemies at war.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=war" }
+          ]
+        },
+        {
+          "id": "heir/banish",
+          "place": "Alkhand’s court",
+          "label": "A son banished",
+          "locator": "Ch. 10 · Behind the Mask · the Alkhand’s public charge · see the Angilly entry",
+          "note": "Oparan accuses Gorbudan of crossing into Peor and attacking the Pals in violation of his decree. He banishes the son whose accession Angilly had dreaded.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=banish" }
+          ]
+        },
+        {
+          "id": "heir/future",
+          "place": "Mirror succession",
+          "label": "No triumph",
+          "locator": "Ch. 10 · Behind the Mask · the new heir and the year ahead · see the Dekamran entry",
+          "note": "Oparan names the obedient Dekamran his heir. A look ahead brings Tarcomir’s death on Angilly’s blade. With her friend in line to rule she feels little sense of victory.",
+          "refs": [7, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=future" }
           ]
         }
       ]

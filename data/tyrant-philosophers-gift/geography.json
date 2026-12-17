@@ -1,11 +1,42 @@
 {
   "chart": "diagram",
   "note": "Read the blessing down to the student. Follow her gift across to the yard. Select Yasnic’s blanket to see the exchange he considers. The dotted line stops at the thought.",
-  "sources": ["https://www.bloomsbury.com/media/csjbcjgq/city-of-last-chances-1st-chapter.pdf"],
+  "sources": [
+    "https://www.bloomsbury.com/media/csjbcjgq/city-of-last-chances-1st-chapter.pdf",
+    "https://samples.overdrive.com/?crid=87023f3b-8012-4636-9cdc-8521d175a016&.epub-sample.overdrive.com",
+    "https://gizmodo.com/adrian-tchaikovsky-city-of-last-chances-fantasy-excerpt-1850319832",
+    "https://www.everand.com/book/612224511/City-of-Last-Chances-Shortlisted-for-the-Hugo-Award-for-Best-Series-2025"
+  ],
   "archetype": "board",
   "cartouche": [240, 116],
   "subtitle": "Mother Ellaime’s boarding house · Chapter 1",
   "spec": [
+    {
+      "mark": "card",
+      "shape": "page",
+      "id": "shirt",
+      "box": [82, 418, 242, 86],
+      "title": "An earlier shirt",
+      "text": "A season ago · p. 1",
+      "size": 23,
+      "locator": "Chapter 1 · the sacrifice recalled at the bedside",
+      "note": "Yasnic remembers giving God a good shirt only a season earlier. Even that has done little to keep him warm. The request for a blanket belongs to a succession of offerings.",
+      "refs": [0, 2]
+    },
+    {
+      "mark": "link",
+      "id": "shirt-god",
+      "from": "shirt",
+      "to": "god",
+      "name": "A previous offering",
+      "arrow": "none",
+      "weight": 2,
+      "locator": "Chapter 1 · opening request",
+      "note": "The shirt is an earlier sacrifice to the same god. It never belongs to the student.",
+      "refs": [0, 2],
+      "line": "dotted",
+      "onFocus": "shirt"
+    },
     { "mark": "text", "at": [694, 51], "text": "His blanket", "style": "heading", "size": 17, "tint": "ink" },
     { "mark": "text", "at": [1118, 51], "text": "An extra blanket?", "style": "heading", "size": 17, "tint": "ink" },
     {
@@ -16,9 +47,9 @@
       "title": "Yasnic keeps his",
       "text": "Threadbare · pp. 1–2, 10",
       "size": 32,
-      "locator": "Chapter 1 · pp. 1–2, 10",
-      "note": "Yasnic has only one. He thinks of burning it in place of the student’s better blanket.",
-      "refs": [0],
+      "locator": "Chapter 1 · pp. 1–2, 10 · the bed and the yard",
+      "note": "Yasnic has only one. He thinks of burning it in place of the student’s better blanket. Lifting its edge that morning had already cost him the heat in the bed.",
+      "refs": [0, 2],
       "tint": "teal"
     },
     {
@@ -29,9 +60,9 @@
       "title": "Another lodger",
       "text": "Who would go cold? · p. 4",
       "size": 29,
-      "locator": "Chapter 1 · pp. 4–5",
-      "note": "Ellaime will supply no extra blanket without money. Yasnic fears even a paying lodger would take warmth from someone poorer.",
-      "refs": [0],
+      "locator": "Chapter 1 · pp. 4–5 · asking Ellaime",
+      "note": "Ellaime will supply no extra blanket without money. Yasnic fears even a paying lodger would take warmth from someone poorer. He abandons the request before that fear can be tested.",
+      "refs": [0, 3],
       "line": "dashed"
     },
     { "mark": "rule", "points": [[64,225], [1336,225]], "weight": 1.2, "tint": "gold", "line": "solid" },
@@ -125,9 +156,9 @@
       "title": "The student",
       "text": "She accepts his blessing · p. 9",
       "size": 32,
-      "locator": "Chapter 1 · p. 9",
-      "note": "She goes to her own room and comes back with a blanket. Her important undertaking is an art exhibition.",
-      "refs": [0]
+      "locator": "Chapter 1 · p. 9 · her own fireplace and the exhibition",
+      "note": "She goes to her own room and comes back with a blanket. She has a fire of her own to keep her warm. Only after parting with the cloth does she name the art exhibition she wants blessed.",
+      "refs": [0, 1]
     },
     {
       "mark": "link",

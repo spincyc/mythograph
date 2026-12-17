@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 6,753 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 6,873 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1343 connections, including 237 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1360 connections, including 237 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -147,8 +147,8 @@ The reader’s **Links** view lets you inspect 1343 connections, including 237 j
 | [History of the Peloponnesian War](#thucydides) | chronicle | 1 book | 48 | 7 |
 | [Tigana](#tigana) | chronicle | 1 book | 66 | 7 |
 | [Tom Jones](#tom-jones) | chronicle | 1 book | 18 | 4 |
-| [House of Open Wounds](#tyrant-philosophers-tent) | chronicle | 1 book | 19 | 2 |
-| [City of Last Chances](#tyrant-philosophers) | chronicle | 1 book | 19 | 4 |
+| [House of Open Wounds](#tyrant-philosophers-tent) | chronicle | 1 book | 49 | 6 |
+| [City of Last Chances](#tyrant-philosophers) | chronicle | 1 book | 49 | 8 |
 | [Under Heaven](#under-heaven) | chronicle | 1 book | 72 | 14 |
 | [The War of the Worlds](#war-worlds) | braid | 1 book | 15 | 2 |
 | [Water Margin](#water-margin) | chronicle | 1 book | 72 | 12 |
@@ -169,8 +169,8 @@ The reader’s **Links** view lets you inspect 1343 connections, including 237 j
 | [Salvation’s Child](#final-architecture-child) | chronicle | 1 book | 74 | 15 |
 | [Tomorrow, the Killing](#low-town-locket) | warp · narrative | 1 book | 62 | 7 |
 | [She Who Waits](#low-town-tin) | chronicle | 1 book | 35 | 7 |
-| [Days of Shattered Faith](#tyrant-philosophers-gate) | chronicle | 1 book | 16 | 2 |
-| [Lives of Bitter Rain](#tyrant-philosophers-window) | chronicle | 1 book | 16 | 2 |
+| [Days of Shattered Faith](#tyrant-philosophers-gate) | chronicle | 1 book | 46 | 7 |
+| [Lives of Bitter Rain](#tyrant-philosophers-window) | chronicle | 1 book | 46 | 6 |
 
 <!-- /guide -->
 
@@ -1532,22 +1532,22 @@ X.5 gives the order and X.6 puts the muff on the quilt. The moment of delivery g
 <a id="tyrant-philosophers-tent"></a>
 ## [House of Open Wounds](../data/tyrant-philosophers-tent-timeline/geography.json)
 
-Read across the printed pages of Hell – The Butcher. A gesture sends the silent man on before the Butcher starts dispensing doses. The pipe sounds long before we hear why he permits it.
+Read the triage line first. Follow a recruit and a survivor through the army’s attempts to separate care for its wounded from the power to harm an enemy.
 
 Chapter 1, pp. 1–10. Follow the first arrivals into the tent and the grey woman out. The last sound comes from the fighting.
 
-Spacing follows the order of the passages. No duration or loudness is given. The final stretchers are still on the way.
+The PDF and OverDrive supply the opening tent, intake of the Maric and the spy. For later chapters the linked Spoilermode entries supply transcribed passages and the surrounding account. Chapter numbers include mosaics.
 
 [Source 1](<https://www.bloomsbury.com/media/csklqwul/house-of-open-wounds-1st-chapter.pdf>)
 
 <a id="tyrant-philosophers"></a>
 ## [City of Last Chances](../data/tyrant-philosophers-timeline/geography.json)
 
-The student hears Yasnic in the morning. Only that evening does he learn she was listening. Follow the day across the break on printed page 5.
+A student’s embroidered gift burns. A stolen ward, a conditional cure and a portable shrine bring the same question back to occupied Ilmar. Who decides what a gift buys?
 
 Chapter 1, pp. 1–10. Follow the request from the small room to the common table. Return at night and follow the student’s gift to the back yard.
 
-Equal steps follow the order of telling. No one loses a blanket to Ellaime on the page. A whistle interrupts the exchange before news of the killing reaches the street.
+The publisher’s PDF and OverDrive follow the opening into chapter four. Later episodes draw on short passages quoted by Spoilermode’s readers and the context they give. Chapter numbers include mosaics.
 
 [Source 1](<https://www.bloomsbury.com/media/csjbcjgq/city-of-last-chances-1st-chapter.pdf>)
 
@@ -1758,22 +1758,22 @@ The two reports about Sarah have no shared clock. The plague enters when a drug 
 <a id="tyrant-philosophers-gate"></a>
 ## [Days of Shattered Faith](../data/tyrant-philosophers-gate-timeline/geography.json)
 
-In three chapters from the opening sample the Resident first has to order Loret to help. At the prison she finds her aide already there. Select the last mark to see what Gil learns only at home.
+Gil later enters the House as a visitor, a negotiator and finally a prisoner. Follow who can open it and who can command an army outside its doors.
 
 Fresh Off the Boat, Gil’s Best Diplomacy and Gil Behind Bars. The arrest and the cellar lie on either side of the break. The return to Slate House happens between scenes.
 
-Follow the passages in order. The break skips The Shadow of the Throne. The distances between marks say nothing about the hours of the night.
+OverDrive supplies the opening and chapter headings. Later scenes rely on passages transcribed in the linked Spoilermode entries and context from those accounts. Chapter numbers include mosaics.
 
 [Source 1](<https://samples.overdrive.com/?crid=a38fdeca-2674-47b8-8f02-ecbd88c56c89&.epub-sample.overdrive.com>)
 
 <a id="tyrant-philosophers-window"></a>
 ## [Lives of Bitter Rain](../data/tyrant-philosophers-window-timeline/geography.json)
 
-A Fire out of Season · opening sample. Start with the unreliable bell. The first warning anyone acts on is an officer’s cry. Angilly can hear the bell again once the only door is lost.
+The bell sounds before Angilly knows to listen. A taper, a reversed inscription and music beside the pools bring the fire and its losses back to her during a career in Outreach.
 
 The door admits the fire. Angilly’s father takes her to a high window. Paragraph 26 gives her later knowledge of his next act.
 
-Count paragraphs from the opening toll. The spacing follows the telling. In paragraph 26 we look ahead to the infirmary, then return to the mud outside the wall. The unreliable clock cannot time the escape.
+The paragraph numbers start with the bell. Later scenes follow passages quoted in the linked Spoilermode entries with context from those accounts. The last chapter looks ahead to the duel in Days of Shattered Faith.
 
 [Source 1](<https://samples.overdrive.com/?crid=c8bb0b0f-ccb7-4799-8910-65d50281a7fc&.epub-sample.overdrive.com>)
 

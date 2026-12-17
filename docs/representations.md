@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,753 events and 1343 links each have a locator and at least one source. The 77 genealogies have 2286 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4769 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,873 events and 1360 links each have a locator and at least one source. The 77 genealogies have 2286 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4784 indexed stops.
 
 <!-- /guide -->
 
@@ -195,8 +195,8 @@ The last column preserves additional visual questions for each work. Empty cells
 | History of the Peloponnesian War | [chronicle · 48](../data/thucydides-timeline/geography.json) | — | [itinerary · The road out of Syracuse](../data/thucydides-itinerary/map.json) | — |
 | Tigana | [chronicle · 66](../data/tigana-timeline/geography.json) | [42 / 8 / 9](../data/tigana-kin/geography.json) | [board · The name on their faces](../data/tigana-faces/map.json) | — |
 | Tom Jones | [chronicle · 18](../data/tom-jones-timeline/geography.json) | — | [itinerary · Two hours ahead](../data/tom-jones-itinerary/map.json) | — |
-| House of Open Wounds | [chronicle · 19](../data/tyrant-philosophers-tent-timeline/geography.json) | — | [board · Three silences](../data/tyrant-philosophers-tent-voices/map.json) | — |
-| City of Last Chances | [chronicle · 19](../data/tyrant-philosophers-timeline/geography.json) | — | [board · A priest’s blessing](../data/tyrant-philosophers-gift/map.json) | — |
+| House of Open Wounds | [chronicle · 49](../data/tyrant-philosophers-tent-timeline/geography.json) | — | [board · Three silences](../data/tyrant-philosophers-tent-voices/map.json) | — |
+| City of Last Chances | [chronicle · 49](../data/tyrant-philosophers-timeline/geography.json) | — | [board · A priest’s blessing](../data/tyrant-philosophers-gift/map.json) | — |
 | Under Heaven | [chronicle · 72](../data/under-heaven-timeline/geography.json) | [34 / 9 / 19](../data/under-heaven-kin/geography.json) | [board · The gift on paper](../data/under-heaven-letter/map.json) | — |
 | The War of the Worlds | [braid · 15](../data/war-worlds-timeline/geography.json) | — | [itinerary · Two houses, two waits](../data/war-worlds-itinerary/map.json) | — |
 | Water Margin | [chronicle · 72](../data/water-margin-timeline/geography.json) | [21 / 1 / 15](../data/water-margin-kin/geography.json) | [board · Chair and stone](../data/water-margin/map.json) | — |
@@ -217,8 +217,8 @@ The last column preserves additional visual questions for each work. Empty cells
 | Salvation’s Child | [chronicle · 74](../data/final-architecture-child-timeline/geography.json) | — | [board · One page turn](../data/final-architecture-child/map.json) | — |
 | Tomorrow, the Killing | [warp · narrative · 62](../data/low-town-locket-timeline/geography.json) | [15 / 1 / 18](../data/low-town-locket-kin/geography.json) | [board · A promise withheld](../data/low-town-locket/map.json) | — |
 | She Who Waits | [chronicle · 35](../data/low-town-tin-timeline/geography.json) | [15 / 1 / 16](../data/low-town-tin-kin/geography.json) | [board · A name for the disks](../data/low-town-tin/map.json) | — |
-| Days of Shattered Faith | [chronicle · 16](../data/tyrant-philosophers-gate-timeline/geography.json) | — | [board · The cost of help](../data/tyrant-philosophers-gate-pay/map.json) | — |
-| Lives of Bitter Rain | [chronicle · 16](../data/tyrant-philosophers-window-timeline/geography.json) | — | — | — |
+| Days of Shattered Faith | [chronicle · 46](../data/tyrant-philosophers-gate-timeline/geography.json) | — | [board · The cost of help](../data/tyrant-philosophers-gate-pay/map.json) | — |
+| Lives of Bitter Rain | [chronicle · 46](../data/tyrant-philosophers-window-timeline/geography.json) | — | — | — |
 | Middlemarch | — | [45 / 14 / 16](../data/middlemarch/geography.json) | — | — |
 | Wuthering Heights | — | [16 / 6 / 3](../data/wuthering-heights/geography.json) | — | — |
 | The Tale of Genji | — | [11 / 0 / 11](../data/genji-kin/geography.json) | [board · The warbler’s reply](../data/genji/map.json) | — |

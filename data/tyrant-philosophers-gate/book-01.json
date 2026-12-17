@@ -1,12 +1,23 @@
 {
   "title": "Days of Shattered Faith",
-  "sources": ["https://samples.overdrive.com/?crid=a38fdeca-2674-47b8-8f02-ecbd88c56c89&.epub-sample.overdrive.com"],
-  "limits": "The descent and encounter are in the text. The buildings, costume, pattern on the doors and spacing are illustrative. Loret explains herself later at Slate House. The opening excerpt leaves her original intentions unclear.",
+  "sources": [
+    "https://samples.overdrive.com/?crid=a38fdeca-2674-47b8-8f02-ecbd88c56c89&.epub-sample.overdrive.com",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Angilly",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Loret",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Dekamran",
+    "https://spoilermode.com/The_Tyrant_Philosophers/The_Warden_of_the_House_of_Hard_Angles",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Berkely",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 4, Gil Behind Bars, Coregan’s cellar and the request for a light.",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 4, the armed escort down through the Sand Lanes and the hidden razor.",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 4, the inscribed doors and the clasp of Coregan’s hand.",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 4, Gil’s guard stance and Coregan’s withdrawal from the threshold."
+  ],
+  "limits": "The descent and encounter are in the text. The buildings, costume, pattern on the doors and spacing are illustrative. Loret explains herself later at Slate House. The opening excerpt leaves her original intentions unclear. OverDrive supplies the opening and chapter headings. Later scenes rely on passages transcribed in the linked Spoilermode entries and context from those accounts. Chapter numbers include mosaics. The small stages show successive episodes. Their connecting lines follow the reading order. Repeated figures, settings and props illustrate roles and actions. They give no measurements or census.",
   "routes": [
     {
       "name": "Gil under guard",
       "note": "Gil Behind Bars · From the cellar to the threshold of the House of Hard Angles.",
-      "refs": [0],
+      "refs": [0, 6, 7, 8, 9],
       "tint": "#ae4336",
       "major": true,
       "stops": ["Coregan’s cellar", "Sand Lanes", "Prison threshold"],
@@ -17,7 +28,7 @@
           "label": "Behind bars",
           "locator": "Gil Behind Bars · cellar steps",
           "note": "Coregan refuses writing materials. Gil has only the stub of a candle.",
-          "refs": [0],
+          "refs": [0, 6],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=cellar" }
           ]
@@ -28,7 +39,7 @@
           "label": "Under guard",
           "locator": "Gil Behind Bars · the descent",
           "note": "The escort takes Gil down through the Sand Lanes. While the guards look outwards, she works at her bonds.",
-          "refs": [0],
+          "refs": [0, 7],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=escort" }
           ]
@@ -39,10 +50,390 @@
           "label": "A hand outstretched",
           "locator": "Gil Behind Bars · inscribed doors",
           "note": "Gil cuts herself loose. Loret takes Coregan’s hand and thanks him for bringing Gil back. He steps away, leaving Gil free at the threshold.",
-          "refs": [0],
+          "refs": [0, 8, 9],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=free" },
             { "label": "Follow the payments", "hash": "#tyrant-philosophers-gate-pay?item=doors" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The resident and the prisoner",
+      "note": "Gil comes back to the prison on someone else’s behalf. Follow the change from questioning a prisoner to carrying her own aide and then watching that aide read the faces of soldiers.",
+      "refs": [1, 0, 2],
+      "tint": "#865037",
+      "major": true,
+      "stops": ["Drathel’s cell", "Cell passage", "Sand Lanes descent", "Fever Lodge", "Palace pools", "Peor camp"],
+      "visits": [
+        {
+          "id": "hands/question",
+          "place": "Drathel’s cell",
+          "label": "Which offence?",
+          "locator": "Ch. 6 · Drathel Behind Bars · the Decanter’s explanation · see the Angilly entry",
+          "note": "Gil finds Drathel in the House of Hard Angles. She wants to know whether the trouble involved necromancy or decanting.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=question" }
+          ]
+        },
+        {
+          "id": "hands/attack",
+          "place": "Cell passage",
+          "label": "The knife",
+          "locator": "Ch. 6 · Drathel Behind Bars · the struggle by the cell · see the Loret entry",
+          "note": "In the fight at the prison Loret uses her knife over and over. The speed of her hand leaves a different impression from her hesitation before the duel.",
+          "refs": [2, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=attack" }
+          ]
+        },
+        {
+          "id": "hands/carry",
+          "place": "Sand Lanes descent",
+          "label": "Too far",
+          "locator": "Ch. 7 · Old Friends · the rejected destination · see the Angilly entry",
+          "note": "Gil carries the injured Loret away from the House. She rules out taking her all the way to the palace surgeons.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=carry" }
+          ]
+        },
+        {
+          "id": "hands/reckon",
+          "place": "Fever Lodge",
+          "label": "No thanks",
+          "locator": "Ch. 7 · Old Friends · thanks withheld · see the Angilly entry",
+          "note": "At the Lodge Gil can pay for help. In the case of the Reckoner she observes a very different rule and withholds thanks.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=reckon" }
+          ]
+        },
+        {
+          "id": "hands/pools",
+          "place": "Palace pools",
+          "label": "Milk and flowers",
+          "locator": "Ch. 9 · The Day of Milk and Flowers · explaining the rite · see the Angilly entry",
+          "note": "Gil explains the festival to Loret at the pools. She can identify the god and dismiss the rite in the language of Perfection almost in one breath.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=pools" }
+          ]
+        },
+        {
+          "id": "hands/demons",
+          "place": "Peor camp",
+          "label": "A familiar plea",
+          "locator": "Ch. 12 · Monstrous Regiment · the uniforms at Postry’s camp · see the Loret entry",
+          "note": "Looking at the demons in uniform, Loret recognises her own fear of being sent back. She hears the same appeal in all of them.",
+          "refs": [2, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=demons" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "From cell to war council",
+      "note": "Dekamran can claim a title from behind bars. Follow the exchanges that give him a way out and the means to act on that title.",
+      "refs": [3, 0, 4, 1],
+      "tint": "#21605b",
+      "major": true,
+      "stops": ["Waygrove", "Deep cell", "Warden’s bars", "Flint’s camp", "Howdah rail", "Hill council"],
+      "visits": [
+        {
+          "id": "brothers/seize",
+          "place": "Waygrove",
+          "label": "A lost father",
+          "locator": "Ch. 15 · The Warrior · Oparan disappears · see the Dekamran entry",
+          "note": "Dekamran searches for Oparan among the masks. In the confusion his brother’s retainers take hold of him. He protests at the future Gorbudan offers.",
+          "refs": [3, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=seize" }
+          ]
+        },
+        {
+          "id": "brothers/kama",
+          "place": "Deep cell",
+          "label": "Brother to brother",
+          "locator": "Ch. 20 · The Warden Behind Bars · the brothers’ conversation · see the Dekamran entry",
+          "note": "Gorbudan calls his prisoner Kama and speaks warmly of the ruler he might have made in another age. Dekamran remains locked up.",
+          "refs": [3, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=kama" }
+          ]
+        },
+        {
+          "id": "brothers/consent",
+          "place": "Warden’s bars",
+          "label": "A bargain",
+          "locator": "Ch. 20 · The Warden Behind Bars · an answer for Jack · see the The Warden of the House of Hard Angles entry",
+          "note": "The Under-warden reports the Warden’s assent to the bargain for Dekamran’s escape. An answer must also go back to Jack.",
+          "refs": [4, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=consent" }
+          ]
+        },
+        {
+          "id": "brothers/choose",
+          "place": "Flint’s camp",
+          "label": "His decision",
+          "locator": "Ch. 21 · Stone Tools · the choice put to the prince · see the Angilly entry",
+          "note": "Across the border Gil makes Dekamran responsible for deciding whether the forces at his disposal will move. He must give the word.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=choose" }
+          ]
+        },
+        {
+          "id": "brothers/howdah",
+          "place": "Howdah rail",
+          "label": "Use the knife",
+          "locator": "Ch. 22 · Mosaic: The Back of the Monster · Gil calls for a blade · see the Angilly entry",
+          "note": "Under attack on the advance, Gil calls for a knife to be used. The formalities of the opening duel have little purchase on the crowded platform.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=howdah" }
+          ]
+        },
+        {
+          "id": "brothers/council",
+          "place": "Hill council",
+          "label": "Spare the city",
+          "locator": "Ch. 23 · Before the Walls · what victory must spare · see the Dekamran entry",
+          "note": "At the council above Alkhalend Dekamran argues that burning the capital would cost its victor the people. He sets limits on the assault.",
+          "refs": [3, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=council" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "What a victory costs",
+      "note": "Follow Dekamran’s claim from the street into court and compare the Resident’s public language with what she and Loret can say behind a closed door.",
+      "refs": [3, 0, 1, 2],
+      "tint": "#565073",
+      "major": true,
+      "stops": ["Sand Lanes line", "Resident’s desk", "Mirror Throne", "Private shrine", "Office letter", "Hus table"],
+      "visits": [
+        {
+          "id": "reports/parley",
+          "place": "Sand Lanes line",
+          "label": "Who commands?",
+          "locator": "Ch. 26 · Mosaic: The Moral Victory · the Tesemer line · see the Dekamran entry",
+          "note": "Dekamran goes up to the Tesemer blocking the street. His case for their obedience rests on his own claim to be Alkhand.",
+          "refs": [3, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=parley" }
+          ]
+        },
+        {
+          "id": "reports/victory",
+          "place": "Resident’s desk",
+          "label": "An official win",
+          "locator": "Ch. 28 · Gil in Mourning · writing to the Archipelago · see the Angilly entry",
+          "note": "The language expected of Gil’s dispatch turns the outcome into a triumph for Perfection. She knows how little the report says about her feelings.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=victory" }
+          ]
+        },
+        {
+          "id": "reports/petition",
+          "place": "Mirror Throne",
+          "label": "The workshop",
+          "locator": "Ch. 28 · Gil in Mourning · the Artist’s petition · see the Dekamran entry",
+          "note": "A petitioner accuses Pal troops of taking more from his workshop than their authority allowed. The new ruler offers to look into it.",
+          "refs": [3, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=petition" }
+          ]
+        },
+        {
+          "id": "reports/friend",
+          "place": "Private shrine",
+          "label": "For a friend",
+          "locator": "Ch. 28 · Gil in Mourning · Kama and the argument at the shrine · see the Angilly entry",
+          "note": "Dekamran asks Gil to stop using his brother’s name for him. She insists she got him out of prison and gave him an army because he was her friend.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=friend" }
+          ]
+        },
+        {
+          "id": "reports/recall",
+          "place": "Office letter",
+          "label": "Send me back?",
+          "locator": "Ch. 30 · Gil in her Cups · the letter home · see the Loret entry",
+          "note": "Loret has seen the request for a replacement. She faces Gil with what the letter means for the person who would have to go back.",
+          "refs": [2, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=recall" }
+          ]
+        },
+        {
+          "id": "reports/identity",
+          "place": "Hus table",
+          "label": "Someone else’s name",
+          "locator": "Ch. 30 · Gil in her Cups · the admission over hus · see the Angilly entry",
+          "note": "Gil hears that the speaker is using the name of a dead woman. The name on the papers is suddenly poor evidence of who stood at her door.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=identity" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Two changes of allegiance",
+      "note": "Read across two transfers of power. The Pal officers find themselves answering to Valuations while the aide who fled Slate House acquires ties among the Cotto.",
+      "refs": [2, 0, 5],
+      "tint": "#8b402f",
+      "major": true,
+      "stops": ["Lodge table", "Salient wardroom", "Lodge roof", "Palace audience", "Flooded hold", "Palace office"],
+      "visits": [
+        {
+          "id": "takeover/refuge",
+          "place": "Lodge table",
+          "label": "Still Loret",
+          "locator": "Ch. 32 · One More Seat at the Table · a name at the table · see the Loret entry",
+          "note": "At the Fever Lodge, pressed for a name she can use, the former aide settles again on Loret. She wants to be free of the rest of her old life.",
+          "refs": [2, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=refuge" }
+          ]
+        },
+        {
+          "id": "takeover/garrison",
+          "place": "Salient wardroom",
+          "label": "Here to stay",
+          "locator": "Ch. 35 · Mosaic: The Tide · soup and reassignment · see the Berkely entry",
+          "note": "Aboard the Salient, Berkely makes clear to Flint that the troops he has brought are a permanent garrison. Valuations takes charge of the operation.",
+          "refs": [5, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=garrison" }
+          ]
+        },
+        {
+          "id": "takeover/deck",
+          "place": "Lodge roof",
+          "label": "On the roof",
+          "locator": "Ch. 36 · Foundlings · account of the pool · see the Loret entry",
+          "note": "On the roof with Enshili, Loret goes back to her army days and the pool she joined. An old obligation surfaces in her account of healing.",
+          "refs": [2, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=deck" }
+          ]
+        },
+        {
+          "id": "takeover/body",
+          "place": "Palace audience",
+          "label": "Refusal at court",
+          "locator": "Ch. 39 · Gil at the Edge · the demand for the jars · see the Berkely entry",
+          "note": "Berkely wants the jars moved into Pal keeping. Dekamran answers as custodian of the body of a god and refuses the demand.",
+          "refs": [5, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=body" }
+          ]
+        },
+        {
+          "id": "takeover/shark",
+          "place": "Flooded hold",
+          "label": "A wedding",
+          "locator": "Ch. 40 · Blood in the Water · Orhuhst’s declaration · see the Loret entry",
+          "note": "In the water aboard ship Orhuhst declares the wedding complete. Loret comes away from the Cotto rite with a blade and a mark of belonging.",
+          "refs": [2, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=shark" }
+          ]
+        },
+        {
+          "id": "takeover/order",
+          "place": "Palace office",
+          "label": "Take her away",
+          "locator": "Ch. 41 · Gil at the Point · the order to Postry · see the Berkely entry",
+          "note": "Gil warns against rendering down the jars. Berkely tells Postry to put her in prison. This time the order to confine her comes from her own side.",
+          "refs": [5, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=order" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Back to the duel ground",
+      "note": "Follow the two escapes and the return to the place where Gil fought Tarcomir. The final transfer of the jars belongs to Loret’s story at sea.",
+      "refs": [3, 0, 2, 1],
+      "tint": "#375b74",
+      "major": true,
+      "stops": ["Dockside meeting", "Gil’s cell", "Prison exit", "Constellar Gardens", "Five paces", "Cotto deck"],
+      "visits": [
+        {
+          "id": "reckoning/name",
+          "place": "Dockside meeting",
+          "label": "An eroded name",
+          "locator": "Ch. 43 · Master of All He Surveys · Follo addresses the gathering · see the Dekamran entry",
+          "note": "Among the conspirators Follo tells Dekamran his decisions have cost his name the strength to sustain him. He will have to prove himself anew.",
+          "refs": [3, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=name" }
+          ]
+        },
+        {
+          "id": "reckoning/release",
+          "place": "Gil’s cell",
+          "label": "Behind the bars",
+          "locator": "Ch. 45 · Mosaic: Housebreaking · the woman with the knife · see the Loret entry",
+          "note": "Loret reaches Gil inside the prison with her new knife. From the other side of the bars Gil recognises the aide who ran away.",
+          "refs": [2, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=release" }
+          ]
+        },
+        {
+          "id": "reckoning/lead",
+          "place": "Prison exit",
+          "label": "Take me to him",
+          "locator": "Ch. 45 · Mosaic: Housebreaking · the request outside · see the Angilly entry",
+          "note": "Gil needs to reach Dekamran. Once clear of the House, Loret promises she can take her there.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=lead" }
+          ]
+        },
+        {
+          "id": "reckoning/duel",
+          "place": "Constellar Gardens",
+          "label": "Prove it",
+          "locator": "Ch. 47 · Personal Accounting · the challenge in the gardens · see the Dekamran entry",
+          "note": "In the gardens Dekamran challenges Gil. He wants to show he deserves to be Alkhand. Follo oversees the encounter.",
+          "refs": [3, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=duel" }
+          ]
+        },
+        {
+          "id": "reckoning/word",
+          "place": "Five paces",
+          "label": "One voice",
+          "locator": "Ch. 47 · Personal Accounting · the unsaid word · see the Angilly entry",
+          "note": "Gil looks at Dekamran across the gap and suppresses the word that would fire her weapon. He speaks his own and his shot strikes her.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=word" }
+          ]
+        },
+        {
+          "id": "reckoning/sea",
+          "place": "Cotto deck",
+          "label": "To the sea",
+          "locator": "Ch. 50 · Render Unto the Sea · the first jar at twilight · see the Loret entry",
+          "note": "Orhuhst calls the act respect. At sea Loret tips out the first jar for the sharks. She still answers to the name she used at Slate House.",
+          "refs": [2, 0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=sea" }
           ]
         }
       ]

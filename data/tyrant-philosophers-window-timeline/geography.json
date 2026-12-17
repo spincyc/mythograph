@@ -1,25 +1,45 @@
 {
   "chart": "timeline",
-  "note": "A Fire out of Season · opening sample. Start with the unreliable bell. The first warning anyone acts on is an officer’s cry. Angilly can hear the bell again once the only door is lost. Count paragraphs from the opening toll. The spacing follows the telling. In paragraph 26 we look ahead to the infirmary, then return to the mud outside the wall. The unreliable clock cannot time the escape.",
-  "sources": ["https://samples.overdrive.com/?crid=c8bb0b0f-ccb7-4799-8910-65d50281a7fc&.epub-sample.overdrive.com"],
+  "note": "The bell sounds before Angilly knows to listen. A taper, a reversed inscription and music beside the pools bring the fire and its losses back to her during a career in Outreach. The paragraph numbers start with the bell. Later scenes follow passages quoted in the linked Spoilermode entries with context from those accounts. The last chapter looks ahead to the duel in Days of Shattered Faith.",
+  "sources": [
+    "https://samples.overdrive.com/?crid=c8bb0b0f-ccb7-4799-8910-65d50281a7fc&.epub-sample.overdrive.com",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Angilly",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Ostrephy",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Lasaret",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Benallers",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Halseder",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Flockersly",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Dekamran",
+    "Adrian Tchaikovsky, Lives of Bitter Rain (Head of Zeus, 2025), Ch. 1, A Fire out of Season, ¶¶ 1–7, the water clock and the bell in the rain.",
+    "Adrian Tchaikovsky, Lives of Bitter Rain (Head of Zeus, 2025), Ch. 1, ¶¶ 7–13, the boy’s question about smoke and Angilly’s spoiled meal.",
+    "Adrian Tchaikovsky, Lives of Bitter Rain (Head of Zeus, 2025), Ch. 1, ¶¶ 14–16, the officer’s order and the hot door handle.",
+    "Adrian Tchaikovsky, Lives of Bitter Rain (Head of Zeus, 2025), Ch. 1, ¶¶ 17–19, the serpent’s jaws on wet wood and the sound through the windows.",
+    "Adrian Tchaikovsky, Lives of Bitter Rain (Head of Zeus, 2025), Ch. 1, ¶¶ 21–25, the table against the wall and the broken latch.",
+    "Adrian Tchaikovsky, Lives of Bitter Rain (Head of Zeus, 2025), Ch. 1, ¶¶ 26–27, news in the infirmary and return to the garrison wall."
+  ],
   "archetype": "chronicle",
-  "calendar": "Opening sample · Passage order",
+  "calendar": "Selected passages · reading order",
   "cartouche": [296, 38],
   "chronology": {
-    "basis": "A Fire out of Season · opening sample. Start with the unreliable bell. The first warning anyone acts on is an officer’s cry. Angilly can hear the bell again once the only door is lost.",
-    "uncertainty": "Count paragraphs from the opening toll. The spacing follows the telling. In paragraph 26 we look ahead to the infirmary, then return to the mud outside the wall. The unreliable clock cannot time the escape.",
+    "basis": "The bell sounds before Angilly knows to listen. A taper, a reversed inscription and music beside the pools bring the fire and its losses back to her during a career in Outreach.",
+    "uncertainty": "The paragraph numbers start with the bell. Later scenes follow passages quoted in the linked Spoilermode entries with context from those accounts. The last chapter looks ahead to the duel in Days of Shattered Faith.",
     "travel": "The door admits the fire. Angilly’s father takes her to a high window. Paragraph 26 gives her later knowledge of his next act.",
     "refs": [0]
   },
   "tracks": [
-    { "id": "warnings", "label": "Warnings", "sublabel": "Sound and smell", "tint": "#6b5180" },
-    { "id": "angilly", "label": "Angilly", "sublabel": "Her senses", "tint": "#1e6363" },
-    { "id": "adults", "label": "Adults", "sublabel": "Their actions", "tint": "#ae4336" }
+    { "id": "warnings", "label": "Warnings", "sublabel": "Senses and signs", "tint": "#6b5180" },
+    { "id": "angilly", "label": "Angilly", "sublabel": "From child to envoy", "tint": "#1e6363" },
+    { "id": "adults", "label": "Others", "sublabel": "Their actions", "tint": "#ae4336" }
   ],
   "eras": [
     { "id": "meal", "segment": "meal", "label": "Lunch in the garrison", "t0": 0, "t1": 6 },
     { "id": "door", "segment": "door", "label": "The only door", "t0": 6, "t1": 11 },
-    { "id": "window", "segment": "window", "label": "Through the shutters", "t0": 11, "t1": 16 }
+    { "id": "window", "segment": "window", "label": "Through the shutters", "t0": 11, "t1": 16 },
+    { "id": "training", "segment": "training", "label": "Orphan to officer", "t0": 16, "t1": 22 },
+    { "id": "partners", "segment": "partners", "label": "Back to Jarokir", "t0": 22, "t1": 28 },
+    { "id": "fox", "segment": "fox", "label": "The fox hunt", "t0": 28, "t1": 34 },
+    { "id": "posting", "segment": "posting", "label": "A new posting", "t0": 34, "t1": 40 },
+    { "id": "heir", "segment": "heir", "label": "Who will inherit?", "t0": 40, "t1": 46 }
   ],
   "events": [
     {
@@ -37,7 +57,7 @@
       "date": "¶ 1",
       "locator": "A Fire out of Season · ¶ 1",
       "note": "Rain gets into the mechanism. The bell made from a temple construct strikes at odd times.",
-      "refs": [0]
+      "refs": [0, 8]
     },
     {
       "id": "age",
@@ -54,7 +74,7 @@
       "date": "¶ 2",
       "locator": "A Fire out of Season · ¶ 2",
       "note": "Angilly is a child of soldiers in Jarokir.",
-      "refs": [0]
+      "refs": [0, 8]
     },
     {
       "id": "lost",
@@ -71,7 +91,7 @@
       "date": "¶ 7",
       "locator": "A Fire out of Season · ¶ 7",
       "note": "The bell tolls again as the class eats in the refectory. Nobody pays attention.",
-      "refs": [0]
+      "refs": [0, 8]
     },
     {
       "id": "boy",
@@ -88,7 +108,7 @@
       "date": "¶ 9",
       "locator": "A Fire out of Season · ¶ 9",
       "note": "A boy asks whether anyone else smells smoke.",
-      "refs": [0]
+      "refs": [0, 9]
     },
     {
       "id": "smoke",
@@ -105,7 +125,7 @@
       "date": "¶¶ 11–12",
       "locator": "A Fire out of Season · ¶¶ 11–12",
       "note": "Angilly looks up. Smoke curls under the dripping ceiling.",
-      "refs": [0]
+      "refs": [0, 9]
     },
     {
       "id": "bread",
@@ -122,7 +142,7 @@
       "date": "¶ 13",
       "locator": "A Fire out of Season · ¶ 13",
       "note": "She sees things crawling in her lunch.",
-      "refs": [0]
+      "refs": [0, 9]
     },
     {
       "id": "cry",
@@ -139,7 +159,7 @@
       "date": "¶¶ 14–15",
       "locator": "A Fire out of Season · ¶¶ 14–15",
       "note": "An officer calls it a curse attack and orders everyone out.",
-      "refs": [0]
+      "refs": [0, 10]
     },
     {
       "id": "handle",
@@ -156,7 +176,7 @@
       "date": "¶ 16",
       "locator": "A Fire out of Season · ¶ 16",
       "note": "The teacher opens the door and his shirt catches fire.",
-      "refs": [0]
+      "refs": [0, 10]
     },
     {
       "id": "flames",
@@ -173,7 +193,7 @@
       "date": "¶ 18",
       "locator": "A Fire out of Season · ¶ 18",
       "note": "Fire in the shape of a serpent seizes the nearest table.",
-      "refs": [0]
+      "refs": [0, 11]
     },
     {
       "id": "toll",
@@ -190,7 +210,7 @@
       "date": "¶ 19",
       "locator": "A Fire out of Season · ¶ 19",
       "note": "Angilly now hears the bell through the high windows.",
-      "refs": [0]
+      "refs": [0, 11]
     },
     {
       "id": "think",
@@ -224,7 +244,7 @@
       "date": "¶ 21",
       "locator": "A Fire out of Season · ¶ 21",
       "note": "Her father climbs onto a table with her.",
-      "refs": [0]
+      "refs": [0, 12]
     },
     {
       "id": "turn",
@@ -241,7 +261,7 @@
       "date": "¶ 24",
       "locator": "A Fire out of Season · ¶ 24",
       "note": "Her head goes through but her shoulders catch. She turns them diagonally.",
-      "refs": [0]
+      "refs": [0, 12]
     },
     {
       "id": "latch",
@@ -258,7 +278,7 @@
       "date": "¶ 25",
       "locator": "A Fire out of Season · ¶ 25",
       "note": "Her father pushes. Her head breaks the latch and he forces her through.",
-      "refs": [0]
+      "refs": [0, 12]
     },
     {
       "id": "next",
@@ -275,7 +295,7 @@
       "date": "¶ 26",
       "locator": "A Fire out of Season · ¶ 26",
       "note": "He turns to another child. Angilly learns this later in the infirmary.",
-      "refs": [0]
+      "refs": [0, 13]
     },
     {
       "id": "mud",
@@ -292,7 +312,517 @@
       "date": "¶ 27",
       "locator": "A Fire out of Season · ¶ 27",
       "note": "Back outside the garrison, Angilly sees people with torches running through the compound.",
-      "refs": [0]
+      "refs": [0, 13]
+    },
+    {
+      "id": "school",
+      "name": "A place at school",
+      "track": "angilly",
+      "kind": "milestone",
+      "era": "training",
+      "segment": "training",
+      "readingOrder": 17,
+      "t": 16.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 2",
+      "locator": "Ch. 2 · Merely Adequate · admission after the infirmary · see the Angilly entry",
+      "note": "Angilly returns to the Archipelago. Her aunt’s intervention helps her into Thorntree House, an orphanage where a child’s family standing still counts.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "fence",
+      "name": "One distinction",
+      "track": "angilly",
+      "kind": "milestone",
+      "era": "training",
+      "segment": "training",
+      "readingOrder": 18,
+      "t": 17.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 2",
+      "locator": "Ch. 2 · Merely Adequate · the assessment at fifteen · see the Angilly entry",
+      "note": "At fifteen Angilly excels at fencing on the star-shaped piste. In the school accounts her academic work earns a much less impressive assessment.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "grade",
+      "name": "Adequate",
+      "track": "adults",
+      "kind": "milestone",
+      "era": "training",
+      "segment": "training",
+      "readingOrder": 19,
+      "t": 18.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 2",
+      "locator": "Ch. 2 · Merely Adequate · reading the report to her aunt · see the Ostrephy entry",
+      "note": "Ostrephy confronts her niece over a report that calls her adequate. The aunt insists the family cannot tolerate so modest an achievement.",
+      "refs": [2, 0]
+    },
+    {
+      "id": "flame",
+      "name": "A small flame",
+      "track": "warnings",
+      "kind": "milestone",
+      "era": "training",
+      "segment": "training",
+      "readingOrder": 20,
+      "t": 19.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 2",
+      "locator": "Ch. 2 · Merely Adequate · the taper held close · see the Ostrephy entry",
+      "note": "Ostrephy holds a burning taper near Angilly and orders her to breathe steadily. It takes an effort to control the fear brought back by the light.",
+      "refs": [2, 0]
+    },
+    {
+      "id": "offer",
+      "name": "A family offer",
+      "track": "adults",
+      "kind": "milestone",
+      "era": "training",
+      "segment": "training",
+      "readingOrder": 21,
+      "t": 20.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 2",
+      "locator": "Ch. 2 · Merely Adequate · the promise of papers · see the Ostrephy entry",
+      "note": "Ostrephy has outlined a possible place in Outreach. Having tested her niece she invokes her sister’s death in service of Perfection and promises to prepare papers.",
+      "refs": [2, 0]
+    },
+    {
+      "id": "petition",
+      "name": "A charge",
+      "track": "angilly",
+      "kind": "milestone",
+      "era": "training",
+      "segment": "training",
+      "readingOrder": 22,
+      "t": 21.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 3",
+      "locator": "Ch. 3 · The Stick · the accusation before Meller · see the Lasaret entry",
+      "note": "At nineteen Angilly tells Correct Speech in Farasland that her superior Lasaret is betraying Pallesand. She has collected a detailed written case against him.",
+      "refs": [3, 0]
+    },
+    {
+      "id": "file",
+      "name": "A file burns",
+      "track": "adults",
+      "kind": "milestone",
+      "era": "partners",
+      "segment": "partners",
+      "readingOrder": 23,
+      "t": 22.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 3",
+      "locator": "Ch. 3 · The Stick · the report in Lasaret’s office · see the Lasaret entry",
+      "note": "Lasaret destroys the written record of Angilly’s complaint. The contacts she has investigated are precisely the people his office can use for the moment.",
+      "refs": [3, 0]
+    },
+    {
+      "id": "transfer",
+      "name": "A sideways move",
+      "track": "angilly",
+      "kind": "milestone",
+      "era": "partners",
+      "segment": "partners",
+      "readingOrder": 24,
+      "t": 23.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 3",
+      "locator": "Ch. 3 · The Stick · the toast and the knife · see the Lasaret entry",
+      "note": "Lasaret takes her into his own team, toasts her career and asks her to move her hand away from her knife. The transfer brings no rise in rank.",
+      "refs": [3, 0]
+    },
+    {
+      "id": "port",
+      "name": "Personal business",
+      "track": "angilly",
+      "kind": "milestone",
+      "era": "partners",
+      "segment": "partners",
+      "readingOrder": 25,
+      "t": 24.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 4",
+      "locator": "Ch. 4 · Ashes and Sparks · her return to the garrison territory · see the Angilly entry",
+      "note": "Back in Jarokir, Angilly treats the fact that her parents died here as a personal matter which cannot interfere with her work for the Sway.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "contract",
+      "name": "Eleven pages",
+      "track": "adults",
+      "kind": "milestone",
+      "era": "partners",
+      "segment": "partners",
+      "readingOrder": 26,
+      "t": 25.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 4",
+      "locator": "Ch. 4 · Ashes and Sparks · Benallers explains his work · see the Benallers entry",
+      "note": "Benallers explains his method of binding demons. Angilly is amused to find the supernatural practice governed by eleven pages of conditions and small print.",
+      "refs": [4, 0]
+    },
+    {
+      "id": "relics",
+      "name": "A hidden trade",
+      "track": "warnings",
+      "kind": "milestone",
+      "era": "partners",
+      "segment": "partners",
+      "readingOrder": 27,
+      "t": 26.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 4",
+      "locator": "Ch. 4 · Ashes and Sparks · Woret’s account of the trade · see the Angilly entry",
+      "note": "Woret describes a struggle for control of sacred objects removed from Jarokiri temples. There is a market for what the conquerors claim to have put behind them.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "signs",
+      "name": "Backwards",
+      "track": "angilly",
+      "kind": "milestone",
+      "era": "partners",
+      "segment": "partners",
+      "readingOrder": 28,
+      "t": 27.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 4",
+      "locator": "Ch. 4 · Ashes and Sparks · the reversed signs · see the Angilly entry",
+      "note": "Below the stores Angilly recognises a reversal in the writing of the old fire cult. During the confrontation that follows she has to face fire again.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "advice",
+      "name": "A new rank",
+      "track": "adults",
+      "kind": "milestone",
+      "era": "fox",
+      "segment": "fox",
+      "readingOrder": 29,
+      "t": 28.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 5",
+      "locator": "Ch. 5 · Foxes · the price of promotion · see the Benallers entry",
+      "note": "Now responsible for a team in Bracinta, Angilly hears Benallers make light of the trouble that comes with promotion. He is still there to tease her.",
+      "refs": [4, 0]
+    },
+    {
+      "id": "weather",
+      "name": "A forecast",
+      "track": "warnings",
+      "kind": "milestone",
+      "era": "fox",
+      "segment": "fox",
+      "readingOrder": 30,
+      "t": 29.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 5",
+      "locator": "Ch. 5 · Foxes · the vizier’s intervention · see the Angilly entry",
+      "note": "In the palace Vesalreder offers the advisors a warning disguised as a friendly report of bad weather. He professes the utmost respect for their position.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "hunt",
+      "name": "The fox’s tail",
+      "track": "angilly",
+      "kind": "milestone",
+      "era": "fox",
+      "segment": "fox",
+      "readingOrder": 31,
+      "t": 30.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 5",
+      "locator": "Ch. 5 · Foxes · Sindler translates the saying · see the Angilly entry",
+      "note": "The operation concerns General Halseder. Sindler explains the local saying about a visible tail and the uncertainty of finding a fox behind it.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "vizier",
+      "name": "One fewer vizier",
+      "track": "adults",
+      "kind": "milestone",
+      "era": "fox",
+      "segment": "fox",
+      "readingOrder": 32,
+      "t": 31.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 5",
+      "locator": "Ch. 5 · Foxes · the cost of peace · see the Halseder entry",
+      "note": "Halseder appears in the palace. His men take Vesalreder away. The account measures the price of quiet in the region by the disappearance of a single vizier.",
+      "refs": [5, 0]
+    },
+    {
+      "id": "absent",
+      "name": "Blank looks",
+      "track": "angilly",
+      "kind": "milestone",
+      "era": "fox",
+      "segment": "fox",
+      "readingOrder": 33,
+      "t": 32.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 5",
+      "locator": "Ch. 5 · Foxes · the missing-person report · see the Benallers entry",
+      "note": "Angilly cannot find Benallers. Asking after him at the Residency brings blank looks even when she describes the colleague who stood beside her so recently.",
+      "refs": [4, 0]
+    },
+    {
+      "id": "memory",
+      "name": "Three years on",
+      "track": "angilly",
+      "kind": "milestone",
+      "era": "fox",
+      "segment": "fox",
+      "readingOrder": 34,
+      "t": 33.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 6",
+      "locator": "Ch. 6 · The Usmai Situation · the absence that endures · see the Angilly entry",
+      "note": "When the account returns to Angilly three years later she still feels the loss Benallers left behind. Her childhood certainty about what should come first has faded.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "record",
+      "name": "Choices abroad",
+      "track": "adults",
+      "kind": "milestone",
+      "era": "posting",
+      "segment": "posting",
+      "readingOrder": 35,
+      "t": 34.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 6",
+      "locator": "Ch. 6 · The Usmai Situation · Flockersly’s list · see the Flockersly entry",
+      "note": "Flockersly reviews decisions in Bracinta, Cazarkand, Lemas and Stouk, then brings up Jarokir. Angilly replies with a careful form of address.",
+      "refs": [6, 0]
+    },
+    {
+      "id": "huntstory",
+      "name": "An accident?",
+      "track": "warnings",
+      "kind": "milestone",
+      "era": "posting",
+      "segment": "posting",
+      "readingOrder": 36,
+      "t": 35.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 6",
+      "locator": "Ch. 6 · The Usmai Situation · the missing Resident · see the Flockersly entry",
+      "note": "Angilly asks how literally she should take a report that the Resident in Usmai died in a hunting accident. Flockersly thinks the simple explanation more likely.",
+      "refs": [6, 0]
+    },
+    {
+      "id": "sage",
+      "name": "Sage at last",
+      "track": "angilly",
+      "kind": "milestone",
+      "era": "posting",
+      "segment": "posting",
+      "readingOrder": 37,
+      "t": 36.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 6",
+      "locator": "Ch. 6 · The Usmai Situation · a question at the door · see the Flockersly entry",
+      "note": "Flockersly uses her new rank as he asks whether she can handle herself in a fight. The Sage-Invigilator is to go by way of Peor to her posting in Usmai.",
+      "refs": [6, 0]
+    },
+    {
+      "id": "briefing",
+      "name": "The better prize",
+      "track": "adults",
+      "kind": "milestone",
+      "era": "posting",
+      "segment": "posting",
+      "readingOrder": 38,
+      "t": 37.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 7",
+      "locator": "Ch. 7 · The Cleansing · Palinet compares the neighbours · see the Angilly entry",
+      "note": "In Peor the Resident Palinet contrasts her own assignment with the far greater prize of Usmai. Angilly hears her new job assessed by someone doing similar work next door.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "song",
+      "name": "A funeral song",
+      "track": "warnings",
+      "kind": "milestone",
+      "era": "posting",
+      "segment": "posting",
+      "readingOrder": 39,
+      "t": 38.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 7",
+      "locator": "Ch. 7 · The Cleansing · the sound at the pools · see the Angilly entry",
+      "note": "At the ceremony in Alkhalend Angilly hears music she recognises as a funeral song. For the first time she understands she has given up hope of finding Benallers alive.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "rival",
+      "name": "Her counterpart",
+      "track": "adults",
+      "kind": "milestone",
+      "era": "posting",
+      "segment": "posting",
+      "readingOrder": 40,
+      "t": 39.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 7",
+      "locator": "Ch. 7 · The Cleansing · the Loruthi introduces himself · see the Angilly entry",
+      "note": "Tarcomir explains that Kaleithi is leaving Oparan for the Alborandi. He introduces himself as the Loruthi counterpart of the new Resident and jokes about offering his services.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "custom",
+      "name": "Separate blades",
+      "track": "angilly",
+      "kind": "milestone",
+      "era": "heir",
+      "segment": "heir",
+      "readingOrder": 41,
+      "t": 40.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 8",
+      "locator": "Ch. 8 · The Ways of the Duel · the two kinds of duel · see the Angilly entry",
+      "note": "Local custom keeps men’s and women’s duelling separate. Angilly cannot use her skill to meet the favoured son Gorbudan on the terms she had hoped for.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "candour",
+      "name": "Plain speaking",
+      "track": "adults",
+      "kind": "milestone",
+      "era": "heir",
+      "segment": "heir",
+      "readingOrder": 42,
+      "t": 41.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 8",
+      "locator": "Ch. 8 · The Ways of the Duel · a question about the ceremony · see the Dekamran entry",
+      "note": "In the gardens her new acquaintance wants someone blunt enough to tell him what really happened during the rite he missed. He is Dekamran, Oparan’s second son.",
+      "refs": [7, 0]
+    },
+    {
+      "id": "grief",
+      "name": "The king’s grief",
+      "track": "warnings",
+      "kind": "milestone",
+      "era": "heir",
+      "segment": "heir",
+      "readingOrder": 43,
+      "t": 42.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 9",
+      "locator": "Ch. 9 · The Broken Mirror · Oparan’s cry · see the Angilly entry",
+      "note": "Kaleithi fails to reappear among those who remove their masks. Oparan cries out. The narration compares his grief with Angilly’s for her parents and Benallers.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "war",
+      "name": "War declared",
+      "track": "warnings",
+      "kind": "milestone",
+      "era": "heir",
+      "segment": "heir",
+      "readingOrder": 44,
+      "t": 43.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 9",
+      "locator": "Ch. 9 · The Broken Mirror · the courier from Peor · see the Angilly entry",
+      "note": "Angilly and Tarcomir have shared a drink overlooking the falls. Four days later the news from Peor makes their nations enemies at war.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "banish",
+      "name": "A son banished",
+      "track": "adults",
+      "kind": "milestone",
+      "era": "heir",
+      "segment": "heir",
+      "readingOrder": 45,
+      "t": 44.5,
+      "major": false,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 10",
+      "locator": "Ch. 10 · Behind the Mask · the Alkhand’s public charge · see the Angilly entry",
+      "note": "Oparan accuses Gorbudan of crossing into Peor and attacking the Pals in violation of his decree. He banishes the son whose accession Angilly had dreaded.",
+      "refs": [1, 0]
+    },
+    {
+      "id": "future",
+      "name": "No triumph",
+      "track": "angilly",
+      "kind": "milestone",
+      "era": "heir",
+      "segment": "heir",
+      "readingOrder": 46,
+      "t": 45.5,
+      "major": true,
+      "narrativeRole": "main",
+      "books": ["Lives of Bitter Rain"],
+      "date": "Chapter 10",
+      "locator": "Ch. 10 · Behind the Mask · the new heir and the year ahead · see the Dekamran entry",
+      "note": "Oparan names the obedient Dekamran his heir. A look ahead brings Tarcomir’s death on Angilly’s blade. With her friend in line to rule she feels little sense of victory.",
+      "refs": [7, 0]
     }
   ],
   "links": [
@@ -319,13 +849,66 @@
       "locator": "A Fire out of Season · ¶¶ 16–18",
       "note": "Opening the door lets in the blaze.",
       "refs": [0]
+    },
+    {
+      "from": "grade",
+      "to": "flame",
+      "kind": "causal",
+      "certainty": "inferred",
+      "books": ["Lives of Bitter Rain"],
+      "label": "A test",
+      "shortLabel": "A test",
+      "note": "Dissatisfied with Angilly’s marks, her aunt tests what happens when she faces fire.",
+      "locator": "Ch. 2 · Merely Adequate · reading the report to her aunt · see the Ostrephy entry → Ch. 2 · Merely Adequate · the taper held close · see the Ostrephy entry",
+      "refs": [2, 0]
+    },
+    {
+      "from": "petition",
+      "to": "file",
+      "kind": "causal",
+      "certainty": "inferred",
+      "books": ["Lives of Bitter Rain"],
+      "label": "Reported",
+      "shortLabel": "Reported",
+      "note": "The accusation against Lasaret brings the paperwork to the attention of its subject.",
+      "locator": "Ch. 3 · The Stick · the accusation before Meller · see the Lasaret entry → Ch. 3 · The Stick · the report in Lasaret’s office · see the Lasaret entry",
+      "refs": [3, 0]
+    },
+    {
+      "from": "huntstory",
+      "to": "sage",
+      "kind": "causal",
+      "certainty": "inferred",
+      "books": ["Lives of Bitter Rain"],
+      "label": "A vacancy",
+      "shortLabel": "A vacancy",
+      "note": "The death of the previous Resident leaves a posting for Flockersly to fill.",
+      "locator": "Ch. 6 · The Usmai Situation · the missing Resident · see the Flockersly entry → Ch. 6 · The Usmai Situation · a question at the door · see the Flockersly entry",
+      "refs": [6, 0]
+    },
+    {
+      "from": "banish",
+      "to": "future",
+      "kind": "causal",
+      "certainty": "inferred",
+      "books": ["Lives of Bitter Rain"],
+      "label": "Succession",
+      "shortLabel": "Succession",
+      "note": "The banishment removes the favoured son from the succession. Oparan calls for his other son.",
+      "locator": "Ch. 10 · Behind the Mask · the Alkhand’s public charge · see the Angilly entry → Ch. 10 · Behind the Mask · the new heir and the year ahead · see the Dekamran entry",
+      "refs": [1, 0, 7]
     }
   ],
   "axis": {
     "ticks": [
       { "segment": "meal", "t": 3, "label": "Paragraphs 1–13", "major": true },
       { "segment": "door", "t": 8.5, "label": "Paragraphs 14–20", "major": true },
-      { "segment": "window", "t": 13.5, "label": "Paragraphs 21–27", "major": true }
+      { "segment": "window", "t": 13.5, "label": "Paragraphs 21–27", "major": true },
+      { "segment": "training", "t": 19, "label": "Ch. 2–3", "major": true },
+      { "segment": "partners", "t": 25, "label": "Ch. 3–4", "major": true },
+      { "segment": "fox", "t": 31, "label": "Ch. 5–6", "major": true },
+      { "segment": "posting", "t": 37, "label": "Ch. 6–7", "major": true },
+      { "segment": "heir", "t": 43, "label": "Ch. 8–10", "major": true }
     ]
   },
   "scale": {
@@ -335,28 +918,39 @@
     "segments": [
       { "id": "meal", "mode": "linear", "t0": 0, "t1": 6, "weight": 6, "breakAfter": false },
       { "id": "door", "mode": "linear", "t0": 6, "t1": 11, "weight": 5, "breakAfter": false },
-      { "id": "window", "mode": "linear", "t0": 11, "t1": 16, "weight": 5, "breakAfter": false }
+      { "id": "window", "mode": "linear", "t0": 11, "t1": 16, "weight": 5, "breakAfter": false },
+      { "id": "training", "mode": "linear", "t0": 16, "t1": 22, "weight": 6, "breakAfter": false },
+      { "id": "partners", "mode": "linear", "t0": 22, "t1": 28, "weight": 6, "breakAfter": false },
+      { "id": "fox", "mode": "linear", "t0": 28, "t1": 34, "weight": 6, "breakAfter": false },
+      { "id": "posting", "mode": "linear", "t0": 34, "t1": 40, "weight": 6, "breakAfter": false },
+      { "id": "heir", "mode": "linear", "t0": 40, "t1": 46, "weight": 6, "breakAfter": false }
     ],
     "breakGap": 28
   },
   "annotations": [
     {
-      "at": [227, 803],
+      "at": [182, 691],
       "width": 311,
       "title": "A bell out of time",
       "text": "Rain gets into the clock. Its strike tells the garrison very little."
     },
     {
-      "at": [1041, 226],
+      "at": [419, 176],
       "width": 278,
       "title": "Too high and too narrow",
       "text": "The same windows that let in the sound of the bell seem to offer no escape."
     },
     {
-      "at": [994, 707],
+      "at": [388, 585],
       "width": 309,
       "title": "A look ahead",
       "text": "In the infirmary she learns what her father did next. Then we see her outside in the rain."
+    },
+    {
+      "at": [979, 333],
+      "title": "A tune for the dead",
+      "text": "A song by the pools brings back Benallers. The king’s cry will recall a much earlier loss in the same breath.",
+      "width": 285
     }
   ]
 }

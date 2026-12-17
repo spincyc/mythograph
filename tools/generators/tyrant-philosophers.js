@@ -246,15 +246,21 @@ function gift() {
     [1032, 803], [1155, 784], [1144, 709], ...edge.slice().reverse()], { seed: 4, amp: 5 });
   const flames = K.place(K.group(F.fire(0, 0, { logs: false })), 1145, 776, { scale: 20 });
   const ash = K.times(21, i => patch(diamond(1182 + i * 7, 701 + Math.sin(i * 2.7) * 32 - 4.6 * i, 6 - i / 5), "ink"));
-  return board(city, "-gift", "A priest’s blessing",
+  const samples = [city.sources[0], excerpts.city,
+    "https://gizmodo.com/adrian-tchaikovsky-city-of-last-chances-fantasy-excerpt-1850319832",
+    "https://www.everand.com/book/612224511/City-of-Last-Chances-Shortlisted-for-the-Hugo-Award-for-Best-Series-2025"];
+  return board({ ...city, sources: samples }, "-gift", "A priest’s blessing",
     "Read the blessing down to the student. Follow her gift across to the yard. Select Yasnic’s blanket to see the exchange he considers. The dotted line stops at the thought.",
     "Chapter 1, pp. 1–10. Ellaime refuses an extra blanket. Another lodger’s loss and the swap remain possibilities. Only the student’s gift burns. The pattern is illustrative.",
     [240, 116], "Mother Ellaime’s boarding house · Chapter 1", [
+      card("shirt", 203, 461, 242, "An earlier shirt", "A season ago · p. 1",
+        proof("Chapter 1 · the sacrifice recalled at the bedside", "Yasnic remembers giving God a good shirt only a season earlier. Even that has done little to keep him warm. The request for a blanket belongs to a succession of offerings.", [0, 2]), 23, { shape: "page" }),
+      link("shirt", "god", "A previous offering", proof("Chapter 1 · opening request", "The shirt is an earlier sacrifice to the same god. It never belongs to the student.", [0, 2]), { arrow: "none", line: "dotted", onFocus: "shirt" }),
       word(694, 51, "His blanket", 17), word(1118, 51, "An extra blanket?", 17),
       card("own", 694, 131, 294, "Yasnic keeps his", "Threadbare · pp. 1–2, 10",
-        ch("pp. 1–2, 10", "Yasnic has only one. He thinks of burning it in place of the student’s better blanket."), 32, { shape: "round", tint: "teal" }),
+        proof("Chapter 1 · pp. 1–2, 10 · the bed and the yard", "Yasnic has only one. He thinks of burning it in place of the student’s better blanket. Lifting its edge that morning had already cost him the heat in the bed.", [0, 2]), 32, { shape: "round", tint: "teal" }),
       card("lodger", 1118, 131, 309, "Another lodger", "Who would go cold? · p. 4",
-        ch("pp. 4–5", "Ellaime will supply no extra blanket without money. Yasnic fears even a paying lodger would take warmth from someone poorer."), 29, { line: "dashed", shape: "box" }),
+        proof("Chapter 1 · pp. 4–5 · asking Ellaime", "Ellaime will supply no extra blanket without money. Yasnic fears even a paying lodger would take warmth from someone poorer. He abandons the request before that fear can be tested.", [0, 3]), 29, { line: "dashed", shape: "box" }),
       line([[64, 225], [1336, 225]], 1.2, "gold"),
       word(245, 278, "By the samovar · p. 8", 16), word(694, 278, "His own words · p. 9", 16),
       card("god", 245, 357, 270, "God refuses", "The student has no faith in him",
@@ -267,7 +273,7 @@ function gift() {
       link("own", "swap", "A thought only", ch("p. 10", "The idea of a substitution never becomes an exchange."), {
         line: "dotted", onFocus: "own", via: [[917, 131], [917, 357]], weight: 3, arrow: "none" }),
       card("student", 245, 566, 301, "The student", "She accepts his blessing · p. 9",
-        ch("p. 9", "She goes to her own room and comes back with a blanket. Her important undertaking is an art exhibition."), 32),
+        proof("Chapter 1 · p. 9 · her own fireplace and the exhibition", "She goes to her own room and comes back with a blanket. She has a fire of her own to keep her warm. Only after parting with the cloth does she name the art exhibition she wants blessed.", [0, 1]), 32),
       link("blessing", "student", "The personal blessing", ch("p. 9", "He offers his own blessing. She accepts it."), { tint: "teal", weight: 4 }),
       card("priest", 694, 566, 276, "Into his hands", "The student insists · p. 9",
         ch("p. 9", "The priest doubts he has earned the student’s gift. She puts it into his hands anyway."), 31),
@@ -297,15 +303,54 @@ function voices() {
     return line(K.arc(x, y, 22 + 14 * k, 30 + 9 * k, angle - 36, angle + 36, 14)
       .map(p => p.map(K.round)), 3, "red");
   }));
-  return board(house, "-voices", "Three silences",
+  const sources = [house.sources[0], excerpts.house, quoted("Ollery"), quoted("Prassel")];
+  // The leather pockets are counted in the text. The grease is the only
+  // contents assigned an exact position. Use the wearer's right.
+  const apron = [
+    patch([[429, 48], [452, 48], [455, 29], [493, 29], [497, 48], [519, 48],
+      [535, 183], [420, 183]], "gold", { id: "apron", name: "Twenty pockets",
+      ...proof("Hell – The Butcher · p. 3 · the leather apron", "Ollery can work the length of the line by touch. The twenty flaps protect the contents of his apron. The four columns here are illustrative.", [0, 1]) }),
+    K.times(20, i => {
+      const x = 436 + i % 4 * 21, y = 58 + Math.floor(i / 4) * 23;
+      return [patch([[x, y], [x + 17, y], [x + 17, y + 15], [x + 9, y + 19], [x, y + 15]], "ink",
+        { fill: "paper", weight: 1 }),
+        line([[x, y + 2], [x + 9, y + 7], [x + 17, y + 2]], 1.4)];
+    }),
+    patch([[436, 150], [453, 150], [453, 165], [445, 169], [436, 165]], "ink", {
+      id: "grease", name: "Black grease", ...proof("Hell – The Butcher · p. 9 · his bottom right pocket",
+        "He reaches into the lowest pocket on his own right for the grease that marks each forehead. The apron faces the reader, putting that pocket on our left.", [0, 1]) }),
+  ];
+  const vessel = (x, broad, id, name, evidence) => {
+    const w = broad ? 28 : 14;
+    return [patch([[x - 8, 539], [x + 8, 539], [x + 8, 555], [x + w, 564], [x + w, 600],
+      [x + w - 4, 610], [x - w + 4, 610], [x - w, 600], [x - w, 564], [x - 8, 555]], broad ? "ink" : "teal",
+      { id, name, weight: 2.5, ...evidence }),
+      patch([[x - 10, 539], [x - 12, 525], [x - 4, 525], [x, 531], [x + 4, 525], [x + 12, 525], [x + 10, 539]], "gold"),
+      line([[x - w + 6, 569], [x - w + 6, 599]], 2.5, broad ? "ink" : "teal")];
+  };
+  return board({ ...house, sources }, "-voices", "Three silences",
     "Read each case down. The man with shattered ribs, the woman who loses a hand and the man with a shattered pelvis all fall quiet or arrive quiet. Only the first of these three goes directly to the assistants.",
-    "Chapter 1, printed pp. 1–4 and 7–8. A rest marks explicit silence. Curves mark cries. The marks measure neither volume nor time. A blank says nothing about a patient’s condition.",
+    "Chapter 1, printed pp. 1–4 and 7–9. Count the twenty apron pockets from the front. The vessels and cork cuts illustrate two different treatments. A rest marks explicit silence. Curves mark cries. The marks measure neither volume nor time. A blank says nothing about a patient’s condition.",
     [244, 119], "Hell – The Butcher · Chapter 1", [
       card("brief", middle, 95, 334, "The orderly", "She briefs the Butcher · p. 2",
         ch("p. 2", "The woman stays to pass on news gathered outside with the bearers."), 34),
       card("butcher", right, 95, 342, "The Butcher", "He looks along the line · p. 2",
         ch("p. 2", "The briefing gives him context. His eye and his hands must do the sorting."), 34),
       link("brief", "butcher", "At his ear", ch("p. 2", "She relays the circumstances of the casualties."), { line: "dotted", weight: 3 }),
+      apron,
+      line([[444, 153], [444, 165]], 2.5), line([[439, 158], [450, 158]], 2.5),
+      vessel(614, false, "glass", "The cut cork", proof("Hell – The Butcher · p. 3 · sorting the bottles",
+        "The nicks on the corks let the Butcher distinguish ingredients and strength with his fingers. The illustration supplies no code for reading a particular cut.", [0, 1])),
+      vessel(1058, true, "double", "A double dose", proof("Hell – The Butcher · p. 4 · the two earlier cases",
+        "Before the triple dose, two other casualties each receive a double dose from the black flask. One has lost part of his skull, the other her innards. The vessel identifies a group without making their doses equal.", [0, 1])),
+      card("cross", right, 783, 336, "A cross in grease", "The Forlorn Hope · pp. 8–9",
+        proof("Hell – The Butcher · pp. 8–9 · foreheads", "The Butcher has marked the people who received the black flask. The cross identifies them for the grey woman. The instrument of selection here is a visible sign.", [0, 2]), 24),
+      link("flask", "cross", "Marked for collection", proof("Hell – The Butcher · pp. 8–9 · the black flask group",
+        "The Butcher indicates those who received two or three doses. All carry a black cross when the Fellow-Inquirer arrives.", [0, 2]), { line: "dotted" }),
+      card("command", right, 889, 356, "The grey woman speaks", "The marked bodies rise · p. 9",
+        proof("Hell – The Butcher · p. 9 · the order to rise", "The Fellow-Inquirer removes her gloves. Her words make the marked bodies get up. Only now does the reader see the purpose of the black grease.", [0, 3]), 22),
+      link("cross", "command", "A spoken command", proof("Hell – The Butcher · p. 9 · gestures and words",
+        "The signs on the foreheads pick out the people subject to the necromancer’s command. Her hands reinforce what her voice accomplishes.", [0, 3]), { weight: 2 }),
       word(917, 178, "Cries fill the tent", 22, "caption", "red"),
       line([[60, 219], [1340, 219]], 1.2, "gold"),
       [476, 932].map(x => line([[x, 248], [x, 805]], 1.3, "gold")),
@@ -333,11 +378,11 @@ function voices() {
       link("pelvis", "flask", "Quiet already", ch("p. 4", "The Butcher has another purpose for the black flask.")),
       rest(middle, 775),
       word(left, 789, "The assistants take over", 25, "caption", "teal"),
-      word(right, 789, "Still in pain", 25, "caption", "red"),
-      line([[56, 842], [1344, 842]], 1.2, "gold"),
+      word(1285, 580, "Still in pain", 17, "caption", "red"),
+      line([[56, 842], [916, 842]], 1.2, "gold"),
       card("pipe", 346, 886, 470, "The pipe in the corner", "Already playing · p. 3",
         ch("pp. 3, 7–8", "The old man plays near another patient, the gutshot man. The Butcher allows the music because it works."), 26),
-      word(966, 897, "The rest marks one patient’s silence", 25, "caption", "teal"),
+      word(735, 897, "Rest = silence", 22, "caption", "teal"),
     ]);
 }
 
@@ -360,9 +405,10 @@ function factions() {
     return [t.structures.map((s, j) => patch(s.points.map(p => p.map(K.round)), j ? "ink" : "gold")),
       t.lines.map(l => line(l.points.map(p => p.map(K.round)), 1.8))];
   });
-  return board(siege, "", "Pals on both sides",
+  const sources = [...siege.sources, excerpts.siege, quoted("Kiffel_ea_Leachan")];
+  return board({ ...siege, sources }, "", "Pals on both sides",
     "Choose Pal to see both forces. Local defenders fight alongside Pal renegades. A Pal army besieges them. Select Kiffel to compare a place in the first passage with an office in the second.",
-    "The winter catalogue and book page differ over how well the allies get along. PT31 and PT41 give a crossing and a recognition. The tents, broken paving and matching emblems are symbols. Their number and position say nothing about the armies’ size or deployment.",
+    "The winter catalogue and book page differ over how well the allies get along. PT31 and PT41 give a crossing and a recognition. The OverDrive sample follows Kiffel as far as the barricade and into the Taela. The last comparison uses short passages from the closing mosaics quoted in a reader’s account. The tents, broken paving and matching emblems are symbols. Their number and position say nothing about the armies’ size or deployment.",
     [700, 113], "Winter at Eres Ffenegh", [
       standard(84, 1, "teal"), standard(1316, -1, "red"),
       word(398, 171, "Defenders", 20, "heading", "teal"), word(1002, 171, "Besiegers", 20, "heading", "red"),
@@ -392,8 +438,14 @@ function factions() {
         const x = 127 + 72 * i;
         return patch(K.rough(K.box(x, 823 + (i % 3) * 4, 66, 17), { seed: i + 7, amp: 3 }).map(p => p.map(K.round)), "ink");
       }),
-      card("jack", 700, 888, 844, "Devil Jack serves the Widow", "A different office · Bloomsbury",
-        winter("Both descriptions name Devil Jack as the Widow’s apprentice. Kiffel holds the city’s championship."), 23),
+      card("sack", 268, 891, 380, "Back through the barricade", "Kiffel carries her armour and sword",
+        proof("The Great Warrior · ruined Customs House to the furniture barricade", "Kiffel expects the Pal escort to take her to an execution. She reaches the point where a barricade now splits a street crossing, receives her things and walks back into the free city.", [4]), 24),
+      card("jack", 701, 891, 414, "Devil Jack serves the Widow", "The Taela · a private collection",
+        proof("Debts · after Arduin draws his knife", "Both publisher descriptions name Devil Jack as the Widow’s apprentice. At the Taela Niev identifies him after he distinguishes her uncle’s own debt from the Widow’s contribution to the defence.", [4, 0, 3]), 24),
+      card("last", 1130, 891, 374, "What Niev cannot see", "The closing mosaics · chs. 41–42",
+        proof("At the Gates and Loose and Broken Threads · Niev and the Lich Queen", "Niev thinks about Kiffel as though she were lost. The next mosaic puts Kiffel before the Lich Queen, who weighs whether to kill her. The reader knows more about the champion’s survival than Niev did at the gates.", [5, 4]), 23),
+      link("camp", "sack", "Out of the camp", proof("The Great Warrior · the crossing", "The stretch through the Pal camp belongs to a walk ending at the line between occupied streets and defenders.", [4]), { onFocus: "sack", via: [[79, 630], [79, 891]], tint: "teal" }),
+      link("niev", "last", "Two views of Kiffel", proof("Debts and At the Gates · Niev’s changing judgement", "Compare Niev recognising the champion among the exchanged prisoners with her thought about her at the end of the siege.", [4, 5]), { onFocus: "last", line: "dashed", arrow: "none", via: [[1340, 630], [1340, 891]] }),
     ]);
 }
 
@@ -432,7 +484,7 @@ function nightfall() {
     travel: "Chapter 1, pp. 1–10. Follow the request from the small room to the common table. Return at night and follow the student’s gift to the back yard.",
   }, [
     ["god", "God", "What he asks", "#795323"], ["priest", "Yasnic", "What he can give", "#1c575f"],
-    ["student", "The student", "What she offers", cloth], ["street", "Ilmar", "Other voices", "#554678"],
+    ["student", "Students", "Gifts and demands", cloth], ["street", "Ilmar", "Street and Wood", "#554678"],
   ], [
     ["morning", "Morning at the table", "pp. 1–5", [
       ["cold", "A smaller god", "god", "pp. 1–2", "The bedroom keeps in a little heat. The god on the shelf wants a blanket."],
@@ -476,8 +528,8 @@ function triage() {
     uncertainty: "Spacing follows the order of the passages. No duration or loudness is given. The final stretchers are still on the way.",
     travel: "Chapter 1, pp. 1–10. Follow the first arrivals into the tent and the grey woman out. The last sound comes from the fighting.",
   }, [
-    ["sound", "Sound", "Cries and quiet", "#72558a"], ["butcher", "The Butcher", "What he decides", "#205963"],
-    ["lift", "Stretchers", "Where they go", cloth],
+    ["sound", "Sound", "Cries and quiet", "#72558a"], ["butcher", "Treatment", "Who decides", "#205963"],
+    ["lift", "Movement", "Patients and staff", cloth],
   ], [
     ["intake", "Intake", "pp. 1–3", [
       ["cries", "Cries of pain", "sound", "p. 1", "The tent rings with voices even between the loudest screams."],
@@ -741,17 +793,20 @@ function fees() {
     return [patch(ring(x, y, 19), tint, { weight: 2 }),
       patch(diamond(x, y, 10), tint, { fill: "paper" })];
   });
-  return board(days, "-pay", "The cost of help",
-    "Gil Behind Bars · opening sample. At the prison doors, Loret has two Cotto at her shoulders. Only later, at Slate House, do we hear what she promised. Each circle below counts one shilling.",
-    "Loret says the Cotto found her after Gil’s arrest. Her first promise comes to light after the rescue. Gil adds a separate fee for a watch until dawn. We see the money counted out. We leave the watch at its beginning.",
+  const sources = [...days.sources, quoted("Orhuhst"), quoted("Loret"), quoted("Angilly")];
+  return board({ ...days, sources }, "-pay", "The cost of help",
+    "Fresh Off the Boat and Gil Behind Bars. At the prison doors, Loret has two Cotto at her shoulders. Only later, at Slate House, do we hear what she promised. Each circle below counts one shilling.",
+    "Loret says the Cotto found her after Gil’s arrest. Her first promise comes to light after the rescue. Gil adds a separate fee for a watch until dawn. We see the money counted out. We leave the watch at its beginning. The OverDrive excerpt gives both counts. The linked reader entries also quote the guide and the exchange around Gil’s release.",
     [256, 112], "Gil Behind Bars · Slate House", [
       card("doors", 696, 97, 372, "At the prison doors", "Loret appears with two Cotto",
-        bars("the doors open", "Gil sees her aide with the pirates and frees her own wrists. Coregan withdraws before Gil can be taken inside."), 34,
+        proof("Gil Behind Bars · the doors open", "Gil sees her aide with the pirates and frees her own wrists. Loret announces the Resident’s return, turning an armed confrontation into a formal greeting. Coregan withdraws before Gil can be taken inside.", [0, 2]), 34,
         { shape: "round", tint: "teal" }),
       card("account", 1123, 97, 358, "The wrong prisoner", "Loret explains afterwards",
-        bars("last exchange", "The Cotto told her a Pal was inside. Loret thought it must be Gil. They met on her way out."), 30, { shape: "page", line: "dashed" }),
+        proof("Gil Behind Bars · last exchange", "The Cotto told her a Pal was inside. Loret thought it must be Gil. They met on her way out. Even after the pirates have been paid, Gil has to ask who the woman still imprisoned can be.", [0, 3]), 30, { shape: "page", line: "dashed" }),
       link("doors", "account", "Her later account", bars("last exchange", "Loret explains her presence but cannot tell Gil just what she meant to do."), { line: "dashed" }),
       line([[65, 199], [1335, 199]], 1.5, "gold"),
+      card("guide", 1131, 250, 376, "The first walk uphill", "Another favour · no price given",
+        proof("Fresh Off the Boat · offer to guide Loret", "On her first night Orhuhst offers to take Loret up to Slate House. His remark about being her uncle frames the gesture as kinship. The two sums below belong to the later encounter with the pirates.", [0, 1]), 23),
       word(274, 266, "At Slate House", 20),
       card("promise", 274, 363, 358, "Loret’s promise", "Fifty for the two pirates",
         bars("where the pirates came from", "Loret has made the promise without knowing whether the Residence has the money."), 34, { shape: "round", line: "dotted" }),
@@ -761,7 +816,7 @@ function fees() {
       card("stay", 274, 802, 358, "Gil adds a watch", "Stay until dawn",
         bars("servants’ quarters", "Gil asks for another payment to keep the pirates on hand in case of trouble."), 32),
       link("key", "stay", "A second expense", bars("servants’ quarters", "Gil has Loret count out an additional fee.")),
-      word(794, 266, "One circle per shilling", 19, "heading", "gold"),
+      word(712, 266, "One circle per shilling", 18, "heading", "gold"),
       K.times(5, i => row(338 + 60 * i, "gold")),
       card("fifty", 1192, 458, 269, "50 shillings", "The promise kept",
         bars("first count", "Loret counts out the promised fifty shillings for the two Cotto together."), 45, { tint: "gold" }),
@@ -822,8 +877,8 @@ function bell() {
     uncertainty: "Count paragraphs from the opening toll. The spacing follows the telling. In paragraph 26 we look ahead to the infirmary, then return to the mud outside the wall. The unreliable clock cannot time the escape.",
     travel: "The door admits the fire. Angilly’s father takes her to a high window. Paragraph 26 gives her later knowledge of his next act.",
   }, [
-    ["warnings", "Warnings", "Sound and smell", "#6b5180"], ["angilly", "Angilly", "Her senses", "#1e6363"],
-    ["adults", "Adults", "Their actions", cloth],
+    ["warnings", "Warnings", "Senses and signs", "#6b5180"], ["angilly", "Angilly", "From child to envoy", "#1e6363"],
+    ["adults", "Others", "Their actions", cloth],
   ], [
     ["meal", "Lunch in the garrison", "Paragraphs 1–13", [
       ["clock", "Water clock", "warnings", "¶ 1", "Rain gets into the mechanism. The bell made from a temple construct strikes at odd times."],
@@ -857,7 +912,866 @@ function bell() {
   ], fire, "Opening sample · Passage order");
 }
 
+// Read the large cutaway first, then the pairs of smaller stages. A scene
+// change is a cut in the book. The tiers are consecutive views of a story,
+// never a claim that a palace actually sits on a ship or a hospital.
+const hues = ["#865037", "#21605b", "#565073", "#8b402f", "#375b74"];
+const overdrive = code => "https://samples.overdrive.com/?crid=" + code + "&.epub-sample.overdrive.com";
+const excerpts = {
+  city: overdrive("87023f3b-8012-4636-9cdc-8521d175a016"),
+  house: overdrive("2a375214-087f-4e1d-8f79-538671b4355c"),
+  siege: overdrive("0b70e7b8-247f-425a-800e-517a4fd45055"),
+  gate: days.sources[0], window: rain.sources[0],
+};
+const quoted = key => "https://spoilermode.com/The_Tyrant_Philosophers/" + key;
+function station(setting, actor, partner, tint, seed) {
+  const cast = (role, x, flip) => {
+    if (role === "none") return [];
+    const [pose, hold] = role.split(":");
+    const scale = pose === "strike" ? 2.83 : hold === "sword" ? 3.16 : flip ? 3.45 : 3.7;
+    const outfit = { scale, pose, hold, flip, tint: flip ? "#89765b" : tint,
+      dress: pose === "stand" && !flip ? "cloak" : "coat" };
+    if (pose === "lie") {
+      // In the street patients lie on the ground. In the Sand Lanes
+      // descent Gil’s arm must remain underneath Loret.
+      const carried = actor === "carry";
+      return F.person(carried ? 0 : 22, carried ? -30 : -2, { ...outfit, flip: !carried });
+    }
+    return [pose === "sit" && F.chair(x, 0, { scale: 3.1, flip }), F.person(x, 0, outfit)];
+  };
+  const sky = "#d5ded7", room = "#ead5b4";
+  const sets = {
+    bars: () => [fill(-11, -69, 22, 69, "#51473f"), K.times(4, i => fill(-10 + 6 * i, -69, 2, 69, "#afae99", "metal")),
+      fill(-14, -54, 28, 4, wood), fill(-14, -20, 28, 3, wood)],
+    street: () => [B.house(-26, 0, { w: 33, floors: 2, scale: 1.02, tilt: -2 }), B.house(27, 0, { scale: 1.18, lit: false })],
+    gate: () => B.gatehouse(0, 0, { w: 72, h: 64, shut: false }),
+    tent: () => B.tent(0, 0, { scale: 2.25, w: 48, h: 25, stripe: "#a88066" }),
+    camp: () => [-33, 0, 33].map((x, i) => B.tent(x, 0, { scale: i === 1 ? 1.7 : 1.35, flag: tint })),
+    wood: () => [-43, 45].map((x, i) => F.tree(x, 0, { kind: i ? "poplar" : "bare", scale: 1.12, seed: seed + i })),
+    rail: () => [K.times(5, i => fill(-57 + i * 28, -32, 4, 32, wood)), fill(-59, -33, 118, 5, wood), fill(-59, -13, 118, 4, wood)],
+    desk: () => [K.window(-20, -72, 40, 36, { style: "flat", tint: sky }), F.table(0, 0, { scale: 2.7, w: 23, laid: "papers" })],
+    cups: () => [K.window(-12, -68, 24, 27, { tint: "#9eaca9" }), F.table(0, 0, { scale: 2.4, w: 24, laid: "meal" })],
+    altar: () => [F.altar(0, 0, { scale: 2 }), F.candle(1, -22, { scale: 3 })],
+    throne: () => F.throne(0, 0, { scale: 2.38 }),
+    bed: () => F.bed(15, 0, { scale: 2.95, sleeper: true, blanket: "#ac745f" }),
+    pool: () => [K.shape(K.ring(0, -9, 63, 9, 26), "interior", "#65999a"),
+      K.times(3, k => K.line(K.arc(0, -9, 11 + 14 * k, 2 + k, 15, 155, 11), 0.7))],
+    roof: () => [K.skyline(-65, -13, 130, { low: 17, high: 49, step: [15, 28], depth: 13, tint: "#96887a" }),
+      fill(-63, -11, 126, 11, wood)],
+    ship: () => [B.jetty(0, -18, { h: 18, w: 112 }), fill(44, -75, 5, 75, wood),
+      K.line([[18, -26], [46, -73], [58, -12]], 1.2), F.barrel(0, 0, { scale: 2.5 })],
+    window: () => K.window(-25, -73, 50, 54, { tint: sky }),
+    doll: () => [sets.wood(), K.shape(K.ring(0, -52, 5, 6), "interior", gold), fill(-3, -46, 6, 17, "#b8874c"),
+      K.line([[-12, -39], [0, -44], [13, -39]], 3), K.line([[-6, -24], [0, -35], [6, -24]], 3)],
+    ward: () => [F.table(0, 0, { scale: 3, w: 25 }), K.times(3, i => fill(-14, -38 + 3 * i, 29, 3, ash)),
+      [-9, 6].map(x => fill(x, -40, 4, 14, cloth)), [-28, 21].map(x => fill(x, -31, 8, 3, gold))],
+    trade: () => [F.crate(-13, 0, { scale: 3 }), F.crate(13, 0, { scale: 3 }), F.chest(-9, -24, { scale: 1.4, open: true })],
+    canvas: () => [fill(-23, -63, 46, 42, wood), fill(-20, -60, 40, 36, "#d7b880"),
+      K.shape([[-20, -33], [-9, -47], [0, -42], [8, -53], [20, -40], [20, -24], [-20, -24]], "interior", "#536f72"),
+      K.line([[-18, -63], [0, -76], [18, -63]], 1)],
+    ruin: () => [K.times(3, i => [fill(-57 + i * 43, -[57, 34, 66][i], 15, [57, 34, 66][i], "#90837c"),
+      fill(-60 + i * 43, -[61, 38, 70][i], 21, 4, "#af9f8f")]), F.rock(0, 0, { scale: 1.3 })],
+    gallows: () => [fill(-12, -75, 7, 75, wood), fill(-15, -76, 65, 7, wood), K.line([[9, -70], [9, -52]], 2),
+      K.line(K.ring(9, -43, 6, 10, 18), 1.5)],
+    cellar: () => [K.stairs(-10, 0, 74, 73, 8, { solid: false }), F.barrel(-39, 0, { scale: 2.4 })],
+    barricade: () => [F.crate(-42, 0, { scale: 3 }), F.crate(-16, 0, { scale: 2.6 }), F.barrel(8, 0, { scale: 2.7 }),
+      K.line([[-54, -31], [24, -18]], 4)],
+    chest: () => [F.chest(3, 0, { scale: 2.75, open: true, gold: false }), F.candle(9, -20, { scale: 2 })],
+    box: () => [F.table(0, 0, { w: 24, scale: 3.2 }), F.chest(0, 0, { scale: 2.1 })],
+    surgery: () => [F.table(0, 0, { w: 25, scale: 3.2 }), F.person(0, -30, { scale: 3.1, pose: "lie", tint: "#8c4634" })],
+    rank: () => K.times(3, i => F.person(-14 + i * 15, -3, { scale: 2.35, pose: "walk", mask: true, tint: "#b78b3d" })),
+    piste: () => [K.shape([[-61, -9], [-13, -11], [0, -19], [14, -11], [60, -9], [16, -6], [0, -2], [-15, -6]], "interior", "#cfaa66")],
+    taper: () => [F.table(0, 0, { scale: 2.8, w: 25 }), F.candle(4, -26, { scale: 4.4 })],
+    burn: () => [F.crate(0, 0, { scale: 2.6 }), F.fire(0, -21, { scale: 4.8, logs: false })],
+    tree: () => [F.tree(0, 0, { kind: "bare", scale: 1.55, tint: "#b58d48" })],
+    tiles: () => [F.table(0, 0, { scale: 3, w: 25 }), K.times(5, i =>
+      K.place(fill(-4, -3, 8, 6, i % 2 ? gold : "#f9efd6"), -18 + 10 * i, i < 3 ? -33 : -6, { turn: i * 11 }))],
+  };
+  const outside = ["street", "gate", "tent", "camp", "wood", "roof", "rail", "ship", "tree", "gallows", "fire"].includes(setting);
+  return K.group(fill(-70, -79, 140, 79, outside ? sky : room, "cutaway"),
+    sets[setting](), cast(actor, partner === "none" ? -18 : actor === "carry" && partner === "lie" ? -18 : -35, false), cast(partner, 36, true),
+    fill(-70, 0, 140, 5, "#7f684d", "roof"));
+}
+
+function staged(view, edition) {
+  const { geography: g, places, books: [book] } = view;
+  const large = 0.64, move = ([x, y]) => [K.round(large * x + 12), K.round(large * y + 10)];
+  view.scene = K.place(view.scene, 12, 10, { scale: large });
+  const moved = new Map(Object.values(view.anchors).map(at => [at, move(at)]));
+  for (const k of Object.keys(view.anchors)) view.anchors[k] = moved.get(view.anchors[k]);
+  for (const p of view.passages) p.via = p.via.map(pt => moved.get(pt) || move(pt));
+  for (const data of Object.values(places)) for (const value of Object.values(data)) {
+    value.at = moved.get(value.at) || move(value.at);
+    if (value.offset) value.offset = value.offset.map(d => K.round(d * large));
+    if (value.size) value.size = Math.max(13, Math.round(value.size * large));
+  }
+  g.horizon = move([0, g.horizon])[1];
+  g.cartouche = move(g.cartouche);
+  if (edition.sample === "city") g.cartouche[1] = 60;
+  if (edition.sample === "house") places.settlements["The Butcher’s ear"].offset[1] = -83;
+  if (g.levels) for (const level of g.levels.levels) {
+    [level.xLeft, level.yTop] = move([level.xLeft, level.yTop]);
+    [level.xRight, level.yBottom] = move([level.xRight, level.yBottom]);
+  }
+  view.note += " Continue at upper right, then read the three lower panels from left to right. Each panel reads across twice. Select the matching route to open its six scenes.";
+  book.limits += " " + edition.limit + " The small stages show successive episodes. Their connecting lines follow the reading order. Repeated figures, settings and props illustrate roles and actions. They give no measurements or census.";
+  const stages = [[922, 4], [922, 320], [4, 636], [463, 636], [922, 636]];
+  edition.panels.forEach(({ id, label: title, name, note, rows }, p) => {
+    const [x, y] = stages[p], tint = hues[p];
+    const visits = [];
+    places.titles[title] = label(x + 229, y + 33, 21, "warning");
+    const pieces = [fill(x + 5, y + 5, 448, 302, "#efe6cd"), fill(x + 5, y + 5, 448, 5, tint, "roof")];
+    for (const [j, row] of rows.entries()) {
+      const { id: key, place, name: caption, locator, note: action, refs, art } = row;
+      const cx = x + 83 + 146 * (j % 3), cy = y + 129 + 129 * Math.floor(j / 3);
+      pieces.push(K.place(station(...art, tint, p * 10 + j), cx, cy));
+      const at = view.anchors[key] = [cx, cy + 3];
+      places.settlements[place] = spot(at, 23);
+      if (j) {
+        const prior = visits[j - 1].place;
+        if (j === 3) view.passages.push({ from: prior, to: place, directed: true, break: note });
+        else view.passages.push(leg(prior, place, [[cx - 73, cy + 6]]));
+      }
+      visits.push({ id: id + "/" + key, place, label: caption, locator, note: action, refs,
+        links: [{ label: "Read the sequence", hash: "#" + view.id + "-timeline?event=" + key }] });
+    }
+    view.scene = K.group(view.scene, pieces);
+    book.routes.push({ ...route(name, note, visits, tint), refs: used(rows) });
+  });
+}
+
+const used = rows => [...new Set(rows.flatMap(r => r.refs))];
+function continued(view, edition) {
+  const { geography: g, books: [book] } = view;
+  const books = [book.title], all = book.routes[0];
+  g.calendar = "Selected passages · reading order";
+  g.chronology.basis = edition.basis;
+  book.limits += " " + edition.limit;
+  g.chronology.uncertainty = edition.limit;
+
+  view.note = g.chronology.basis + " " + g.chronology.uncertainty;
+  all.note = edition.basis;
+  if (edition.tracks) g.tracks.push(...edition.tracks);
+  // Keep the opening notes with the passages they gloss as the axis expands.
+  const readerNotes = {
+    city: [
+      [[682, 338], "A choice of faith", "The student accepts a blessing from a man. Ruslav needs a cure only God can give."],
+      [[811, 680], "Interrupted exchanges", "A stake disappears from a table. Much later the same innkeeper can open a route for everyone in the room."],
+    ],
+    house: [
+      [[1021, 188], "Who can speak for God?", "The voice under the table has a different audience when Lidlet announces the terms of the cure."],
+      [[186, 847], "Before Lidlet", "Keep the silent patients on the opening line separate from the soldiers who later agree to accept a cure."],
+    ],
+    gate: [
+      [[934, 188], "Chapter 30 · a second reading", "The confession changes what the papers on Gil’s desk can prove about the woman who delivered them."],
+      [[815, 646], "Two arrests", "Coregan withdrew. Berkely’s order takes Gil through the doors that once opened to let Loret out."],
+    ],
+    window: [
+      [[979, 333], "A tune for the dead", "A song by the pools brings back Benallers. The king’s cry will recall a much earlier loss in the same breath."],
+    ],
+  };
+  for (const [i, a] of g.annotations.entries()) {
+    a.at = edition.annotations[i];
+  }
+  for (const [at, title, text] of readerNotes[edition.sample]) {
+    g.annotations.push({ at, title, text, width: 285 });
+  }
+  for (const [i, panel] of edition.panels.entries()) {
+    const { id, name, label, note, rows } = panel;
+    const t0 = g.events.length, t1 = t0 + rows.length;
+    g.eras.push({ id, segment: id, label, t0, t1 });
+    g.scale.segments.push({ id, mode: "linear", t0, t1, weight: rows.length, breakAfter: false });
+    const first = rows[0].ch, last = rows.at(-1).ch;
+    g.axis.ticks.push({ segment: id, t: t0 + 3, label: "Ch. " + first + (first === last ? "" : "–" + last), major: true });
+    for (const [j, row] of rows.entries()) {
+      const { id: key, name, track, note, locator, refs, ch } = row;
+      const readingOrder = g.events.length + 1;
+      g.events.push({ id: key, name, track, kind: "milestone", era: id, segment: id, readingOrder,
+        t: readingOrder - 0.5, major: j === 0 || j === 5, narrativeRole: "main", books, date: "Chapter " + ch,
+        locator, note, refs });
+      all.stops.push(name);
+    }
+    const visits = rows.map(r => ({ id: id + "/" + r.id, place: r.name, label: r.place,
+      locator: r.locator, refs: r.refs, note: r.comment,
+      links: [{ label: "Find this passage", hash: "#" + view.id + "?event=" + r.id }] }));
+    book.routes.push({ ...route(name, note, visits, hues[i]), refs: used(rows) });
+  }
+  all.refs = used(g.events);
+  for (const [from, to, label, note] of edition.links) {
+    const pair = [from, to].map(key => g.events.find(e => e.id === key));
+    g.links.push({ from, to, kind: "causal", certainty: "inferred", books, label, shortLabel: label, note,
+      locator: pair.map(e => e.locator).join(" → "), refs: used(pair) });
+  }
+}
+
+function expand(view) {
+  const key = view.id.replace(/-timeline$/, "");
+  const data = stories[key];
+  if (!data) return view;
+  const sources = [...view.sources];
+  function index(url) {
+    if (!sources.includes(url)) sources.push(url);
+    return sources.indexOf(url);
+  }
+  const contents = index(excerpts[data.sample]);
+  const panels = data.panels.map(([id, label, name, note, rows]) => ({ id, label, name, note,
+    rows: rows.map(([key, ch, scene, src, track, title, place, backdrop, actor, partner, action, comment]) => {
+      const locator = "Ch. " + ch + " · " + data.contents[ch] + " · " + scene;
+      return { id: key, ch, track, name: title, place, art: [backdrop, actor, partner], note: action, comment,
+        locator: locator + (src ? " · see the " + src.replaceAll("_", " ") + " entry" : ""),
+        refs: src ? [index(quoted(src)), contents] : [contents] };
+    }),
+  }));
+  view.sources = view.books[0].sources = sources;
+  const edition = { ...data, panels };
+  if (view.geography.chart === "timeline") continued(view, edition);
+  else staged(view, edition);
+  return view;
+}
+
+// The drawing kit checks the live links at sheet level. The reader also
+// displays a numbered bibliography for precise passages without stable URLs.
+// These locators follow the public samples, including their printed page
+// numbers where available. The last element selects the events and their matching visits.
+const passagesByWork = {
+  "tyrant-philosophers": [2022, [
+    ["Ch. 1, Yasnic’s Relationship with God, pp. 1–5, shelf and request to Ellaime", "cold poor order tea heard refusal"],
+    ["Ch. 1, pp. 8–10, the student’s offer at the samovar and the sacrifice in the yard", "endeavour refuse bless fetch gift ash"],
+    ["Ch. 2, The Final Moments of Sage-Archivist Ochelby, the escort and the contents of the satchel", "staff party threshold emerald doll volley"],
+    ["Ch. 3, A Game of Chaq, the raised stakes and the search under the table", "hidden stake shudder missing"],
+    ["Ch. 4, Ruslav in Love Again, the cash box and the misunderstanding over the pictures", "casket pictures"],
+  ]],
+  "tyrant-philosophers-tent": [2023, [
+    ["Ch. 1, Hell – The Butcher, p. 2, the bearer’s report at Ollery’s ear", "bearers brief"],
+    ["Ch. 1, p. 3, the man with shattered ribs and the signal to the assistants", "ribs inward"],
+    ["Ch. 1, p. 3, the man with a gut wound and the piper in the corner", "gut pipe"],
+    ["Ch. 2, The Price of Tea, Prassel’s cup and the list of offences", "short blend packet debt"],
+    ["Ch. 3, Fresh Meat, the quartermaster’s card and the uniform", "card buttons"],
+    ["Ch. 4, Hell – Like a Hole in the Head, the spy’s table and the box beneath it", "box stitch voice agreement"],
+  ]],
+  "tyrant-philosophers-gate": [2024, [
+    ["Ch. 1, Fresh Off the Boat, Orhuhst’s offer to take Loret to Slate House", "guide"],
+    ["Ch. 1, the papers on the desk and Angilly’s first assignment for Loret", "papers refuse duty"],
+    ["Ch. 2, Gil’s Best Diplomacy, the seconds in the garden and the recovery of the rapier", "pair recover arrest"],
+    ["Ch. 4, Gil Behind Bars, Coregan’s cellar and the request for a light", "cellar"],
+    ["Ch. 4, the armed escort down through the Sand Lanes and the hidden razor", "escort"],
+    ["Ch. 4, the inscribed doors and the clasp of Coregan’s hand", "meet hand free"],
+    ["Ch. 4, Gil’s guard stance and Coregan’s withdrawal from the threshold", "free"],
+    ["Ch. 4, Loret’s account of the prisoner and her request to keep the posting", "account"],
+  ]],
+  "tyrant-philosophers-window": [2025, [
+    ["Ch. 1, A Fire out of Season, ¶¶ 1–7, the water clock and the bell in the rain", "clock age lost"],
+    ["Ch. 1, ¶¶ 7–13, the boy’s question about smoke and Angilly’s spoiled meal", "boy smoke bread"],
+    ["Ch. 1, ¶¶ 14–16, the officer’s order and the hot door handle", "cry handle"],
+    ["Ch. 1, ¶¶ 17–19, the serpent’s jaws on wet wood and the sound through the windows", "flames toll"],
+    ["Ch. 1, ¶¶ 21–25, the table against the wall and the broken latch", "lift turn latch"],
+    ["Ch. 1, ¶¶ 26–27, news in the infirmary and return to the garrison wall", "next mud"],
+  ]],
+};
+const boardReadings = {
+  "tyrant-philosophers-gate-pay": [2024, "the three encounters with the Cotto", [
+    ["Ch. 1, Fresh Off the Boat, the offer to guide Loret uphill after drinks", "guide"],
+    ["Ch. 4, Gil Behind Bars, two Cotto at Loret’s shoulders when the prison doors open", "doors"],
+    ["Ch. 4, Gil Behind Bars, the two counts from the emergency fund and the watch until dawn", "promise key stay ten fifty-ten"],
+  ]],
+  "tyrant-philosophers-tent-voices": [2023, "the order of the doses and the sign in grease", [
+    ["Ch. 1, Hell – The Butcher, pp. 3–4, the small glass phial and the double and triple doses from the black flask", "glass phial double flask"],
+    ["Ch. 1, Hell – The Butcher, pp. 8–9, the Forlorn Hope mark and the grey woman’s command", "cross command cross-command"],
+  ]],
+  "tyrant-philosophers-siege": [2026, "the two duties in Godsgift Square", [
+    ["Ch. 3, Debts, Niev on duty at the prisoner exchange and Devil Jack seeking a private settlement at the Taela", "jack"],
+  ]],
+};
+function bibliography(view) {
+  const book = view.books[0], g = view.geography;
+  const sources = view.sources.slice();
+  const timeline = g.chart === "timeline";
+  const material = boardReadings[view.id] || passagesByWork[view.id.replace(/-timeline$/, "")];
+  if (!material) return;
+  const [year, topic, cards] = material;
+  const first = sources.length + 1;
+  const claims = cards ? g.spec : g.events || [];
+  for (const [text, keys] of cards || topic) {
+    const targets = new Set(keys.split(" "));
+    const ref = sources.length;
+    const marks = claims.filter(m => targets.has(m.id));
+    for (const m of marks) m.refs = [...m.refs, ref];
+    let cited = marks.length > 0;
+    for (const route of book.routes) {
+      const visits = (route.visits || []).filter(v => targets.has(v.links[0].hash.split("=")[1]));
+      if (!visits.length && !(timeline && route === book.routes[0] && marks.length)) continue;
+      for (const v of visits) v.refs = [...v.refs, ref];
+      route.refs = [...route.refs, ref];
+      cited = true;
+    }
+    if (cited) sources.push("Adrian Tchaikovsky, " + book.title + " (Head of Zeus, "
+      + year + "), " + text + ".");
+  }
+  if (cards) {
+    const range = cards.length === 1 ? "passage " + first : "passages " + first + "–" + sources.length;
+    view.note += " For " + topic + ", see " + range + " in the source list.";
+  }
+  book.sources = view.geography.sources = sources;
+}
+
+const stories = {
+  "tyrant-philosophers-gate": {
+    sample: "gate",
+    basis: "Gil later enters the House as a visitor, a negotiator and finally a prisoner. Follow who can open it and who can command an army outside its doors.",
+    limit: "OverDrive supplies the opening and chapter headings. Later scenes rely on passages transcribed in the linked Spoilermode entries and context from those accounts. Chapter numbers include mosaics.",
+    annotations: [[180, 698], [295, 185], [550, 355]],
+    links: [
+      ["attack", "carry", "Injury", "The attack reverses the pair’s roles. Gil has to get her wounded aide to help."],
+      ["consent", "choose", "Released", "The bargain frees the prince to decide whether to return with an army."],
+      ["recall", "identity", "Disclosure", "Faced with recall, the aide tells Gil what happened to the original holder of the name."],
+      ["order", "release", "Custody", "Berkely’s order puts Gil on the inside of the bars Loret reaches."],
+      ["duel", "word", "The challenge", "The terms of Dekamran’s duel require the combatants to speak to fire."],
+    ],
+    contents: {
+      6: "Drathel Behind Bars",
+      7: "Old Friends",
+      9: "The Day of Milk and Flowers",
+      12: "Monstrous Regiment",
+      15: "The Warrior",
+      20: "The Warden Behind Bars",
+      21: "Stone Tools",
+      22: "Mosaic: The Back of the Monster",
+      23: "Before the Walls",
+      26: "Mosaic: The Moral Victory",
+      28: "Gil in Mourning",
+      30: "Gil in her Cups",
+      32: "One More Seat at the Table",
+      35: "Mosaic: The Tide",
+      36: "Foundlings",
+      39: "Gil at the Edge",
+      40: "Blood in the Water",
+      41: "Gil at the Point",
+      43: "Master of All He Surveys",
+      45: "Mosaic: Housebreaking",
+      47: "Personal Accounting",
+      50: "Render Unto the Sea",
+    },
+    panels: [
+      ["hands", "In other hands", "The resident and the prisoner",
+        "Gil comes back to the prison on someone else’s behalf. Follow the change from questioning a prisoner to carrying her own aide and then watching that aide read the faces of soldiers.", [
+          ["question", 6, "the Decanter’s explanation", "Angilly", "gil", "Which offence?", "Drathel’s cell", "bars", "reach", "stand",
+            "Gil finds Drathel in the House of Hard Angles. She wants to know whether the trouble involved necromancy or decanting.",
+            "Loret’s mistake at the doors left another Pal unaccounted for. This time Gil herself can question the woman inside."],
+          ["attack", 6, "the struggle by the cell", "Loret", "loret", "The knife", "Cell passage", "bars", "strike:dagger", "crouch",
+            "In the fight at the prison Loret uses her knife over and over. The speed of her hand leaves a different impression from her hesitation before the duel.",
+            "Watch the difference between the second Gil almost sent home and the woman who reacts when attackers close on them."],
+          ["carry", 7, "the rejected destination", "Angilly", "gil", "Too far", "Sand Lanes descent", "street", "carry", "lie",
+            "Gil carries the injured Loret away from the House. She rules out taking her all the way to the palace surgeons.",
+            "The distance that matters here is the distance Gil thinks her injured companion can survive. No street lengths are given."],
+          ["reckon", 7, "thanks withheld", "Angilly", "gil", "No thanks", "Fever Lodge", "bed", "bow", "hold",
+            "At the Lodge Gil can pay for help. In the case of the Reckoner she observes a very different rule and withholds thanks.",
+            "Follow the change of obligation from money out of the Residence purse to the words she refuses to say."],
+          ["pools", 9, "explaining the rite", "Angilly", "others", "Milk and flowers", "Palace pools", "pool", "point", "stand",
+            "Gil explains the festival to Loret at the pools. She can identify the god and dismiss the rite in the language of Perfection almost in one breath.",
+            "Her aide needs a local explanation to go with the correct Pal judgement. The two women are attending the very ceremony they discuss."],
+          ["demons", 12, "the uniforms at Postry’s camp", "Loret", "loret", "A familiar plea", "Peor camp", "tent", "stand", "hold",
+            "Looking at the demons in uniform, Loret recognises her own fear of being sent back. She hears the same appeal in all of them.",
+            "This is Loret’s reading of their faces. Compare the account she eventually gives of what a recall would mean for her."],
+        ]],
+      ["brothers", "The two brothers", "From cell to war council",
+        "Dekamran can claim a title from behind bars. Follow the exchanges that give him a way out and the means to act on that title.", [
+          ["seize", 15, "Oparan disappears", "Dekamran", "others", "A lost father", "Waygrove", "wood", "spread", "reach",
+            "Dekamran searches for Oparan among the masks. In the confusion his brother’s retainers take hold of him. He protests at the future Gorbudan offers.",
+            "Follow the prince past the point at which he can still look for his father. The same hands that seem to support him can restrain him."],
+          ["kama", 20, "the brothers’ conversation", "Dekamran", "others", "Brother to brother", "Deep cell", "bars", "reach", "stand",
+            "Gorbudan calls his prisoner Kama and speaks warmly of the ruler he might have made in another age. Dekamran remains locked up.",
+            "Remember that shortened name. When Gil uses it later, the sound brings back the man who held him here."],
+          ["consent", 20, "an answer for Jack", "The_Warden_of_the_House_of_Hard_Angles", "gil", "A bargain", "Warden’s bars", "bars", "reach", "bow",
+            "The Under-warden reports the Warden’s assent to the bargain for Dekamran’s escape. An answer must also go back to Jack.",
+            "The person speaking for the Warden matters here. An intermediary carries the agreement out of the cell."],
+          ["choose", 21, "the choice put to the prince", "Angilly", "gil", "His decision", "Flint’s camp", "tent", "spread", "stand",
+            "Across the border Gil makes Dekamran responsible for deciding whether the forces at his disposal will move. He must give the word.",
+            "His host treats him as a sovereign. In private Gil makes the cost of that recognition clear by waiting for an order."],
+          ["howdah", 22, "Gil calls for a blade", "Angilly", "gil", "Use the knife", "Howdah rail", "rail", "strike:sword", "crouch",
+            "Under attack on the advance, Gil calls for a knife to be used. The formalities of the opening duel have little purchase on the crowded platform.",
+            "The narrow space puts the prince and his companions within reach of the same attacker. Compare Loret’s response in the cell passage."],
+          ["council", 23, "what victory must spare", "Dekamran", "others", "Spare the city", "Hill council", "camp", "point", "sit",
+            "At the council above Alkhalend Dekamran argues that burning the capital would cost its victor the people. He sets limits on the assault.",
+            "The argument depends on the view from the hills. The city they can attack is also the city he expects to govern."],
+        ]],
+      ["reports", "Private accounts", "What a victory costs",
+        "Follow Dekamran’s claim from the street into court and compare the Resident’s public language with what she and Loret can say behind a closed door.", [
+          ["parley", 26, "the Tesemer line", "Dekamran", "others", "Who commands?", "Sand Lanes line", "street", "point", "hold:sword",
+            "Dekamran goes up to the Tesemer blocking the street. His case for their obedience rests on his own claim to be Alkhand.",
+            "The title Flint used in his camp has to work on other listeners here. They stand between the claimant and the palace."],
+          ["victory", 28, "writing to the Archipelago", "Angilly", "gil", "An official win", "Resident’s desk", "desk", "sit:book", "none",
+            "The language expected of Gil’s dispatch turns the outcome into a triumph for Perfection. She knows how little the report says about her feelings.",
+            "Track the direction of the message. A reader back home can see a victory that the writer in Alkhalend cannot feel."],
+          ["petition", 28, "the Artist’s petition", "Dekamran", "others", "The workshop", "Mirror Throne", "throne", "reach", "stand",
+            "A petitioner accuses Pal troops of taking more from his workshop than their authority allowed. The new ruler offers to look into it.",
+            "This is testimony at court. The promise of an inquiry leaves both the inventory and any restitution open."],
+          ["friend", 28, "Kama and the argument at the shrine", "Angilly", "gil", "For a friend", "Private shrine", "altar", "point", "stand",
+            "Dekamran asks Gil to stop using his brother’s name for him. She insists she got him out of prison and gave him an army because he was her friend.",
+            "The account given in private changes the motive for the bargain with the Warden. Compare what the dispatch can say about it."],
+          ["recall", 30, "the letter home", "Loret", "loret", "Send me back?", "Office letter", "desk", "hold:book", "stand",
+            "Loret has seen the request for a replacement. She faces Gil with what the letter means for the person who would have to go back.",
+            "At Slate House a document once secured her admission. A second one threatens to take that place away."],
+          ["identity", 30, "the admission over hus", "Angilly", "loret", "Someone else’s name", "Hus table", "cups", "hold:cup", "sit",
+            "Gil hears that the speaker is using the name of a dead woman. The name on the papers is suddenly poor evidence of who stood at her door.",
+            "Keep calling her Loret to follow the account. Her admission leaves a difference between the name she uses and the person it once identified."],
+        ]],
+      ["takeover", "Who holds office?", "Two changes of allegiance",
+        "Read across two transfers of power. The Pal officers find themselves answering to Valuations while the aide who fled Slate House acquires ties among the Cotto.", [
+          ["refuge", 32, "a name at the table", "Loret", "loret", "Still Loret", "Lodge table", "cups", "sit", "stand",
+            "At the Fever Lodge, pressed for a name she can use, the former aide settles again on Loret. She wants to be free of the rest of her old life.",
+            "The same name can survive a confession. Watch for it again at sea when she answers to it far from any Pal office."],
+          ["garrison", 35, "soup and reassignment", "Berkely", "others", "Here to stay", "Salient wardroom", "cups", "point", "sit",
+            "Aboard the Salient, Berkely makes clear to Flint that the troops he has brought are a permanent garrison. Valuations takes charge of the operation.",
+            "A meal once welcomed a prince to Flint’s camp. This meal lets a new arrival tell the officers how little room they have left to act."],
+          ["deck", 36, "account of the pool", "Loret", "loret", "On the roof", "Lodge roof", "roof", "sit", "sit",
+            "On the roof with Enshili, Loret goes back to her army days and the pool she joined. An old obligation surfaces in her account of healing.",
+            "This is a return in memory. The telling belongs here, long after the people and events she recalls."],
+          ["body", 39, "the demand for the jars", "Berkely", "others", "Refusal at court", "Palace audience", "throne", "point", "stand",
+            "Berkely wants the jars moved into Pal keeping. Dekamran answers as custodian of the body of a god and refuses the demand.",
+            "Listen for the different claims on the contents. Berkely invokes security where the Alkhand invokes the dead god."],
+          ["shark", 40, "Orhuhst’s declaration", "Loret", "loret", "A wedding", "Flooded hold", "pool", "kneel", "hold:dagger",
+            "In the water aboard ship Orhuhst declares the wedding complete. Loret comes away from the Cotto rite with a blade and a mark of belonging.",
+            "Her new obligations reach beyond the Residence. The blade from this encounter will matter when she next finds Gil behind bars."],
+          ["order", 41, "the order to Postry", "Berkely", "gil", "Take her away", "Palace office", "desk", "point", "stand",
+            "Gil warns against rendering down the jars. Berkely tells Postry to put her in prison. This time the order to confine her comes from her own side.",
+            "Compare the arrest after the duel. The person with power to send the Resident down into the Sand Lanes has changed."],
+        ]],
+      ["reckoning", "A personal account", "Back to the duel ground",
+        "Follow the two escapes and the return to the place where Gil fought Tarcomir. The final transfer of the jars belongs to Loret’s story at sea.", [
+          ["name", 43, "Follo addresses the gathering", "Dekamran", "others", "An eroded name", "Dockside meeting", "cups", "spread", "stand",
+            "Among the conspirators Follo tells Dekamran his decisions have cost his name the strength to sustain him. He will have to prove himself anew.",
+            "An inherited title persuaded Flint to receive him. Here an old acquaintance is willing to challenge his right to lead."],
+          ["release", 45, "the woman with the knife", "Loret", "loret", "Behind the bars", "Gil’s cell", "bars", "strike:dagger", "reach",
+            "Loret reaches Gil inside the prison with her new knife. From the other side of the bars Gil recognises the aide who ran away.",
+            "At their first encounter by the doors Loret went in looking for the wrong prisoner. This time Gil is on the inside."],
+          ["lead", 45, "the request outside", "Angilly", "gil", "Take me to him", "Prison exit", "gate", "reach", "point",
+            "Gil needs to reach Dekamran. Once clear of the House, Loret promises she can take her there.",
+            "The relationship between guide and follower has reversed since the climb to the first duel. Now the aide knows where to go."],
+          ["duel", 47, "the challenge in the gardens", "Dekamran", "others", "Prove it", "Constellar Gardens", "wood", "point", "hold",
+            "In the gardens Dekamran challenges Gil. He wants to show he deserves to be Alkhand. Follo oversees the encounter.",
+            "The same ground served the duel with Tarcomir. Gil has returned at the prompting of the woman she once ordered to stand second."],
+          ["word", 47, "the unsaid word", "Angilly", "gil", "One voice", "Five paces", "wood", "stand", "point",
+            "Gil looks at Dekamran across the gap and suppresses the word that would fire her weapon. He speaks his own and his shot strikes her.",
+            "Each has the opportunity to speak. The interval belongs to the formal encounter and gives no measure of how long Gil hesitates."],
+          ["sea", 50, "the first jar at twilight", "Loret", "loret", "To the sea", "Cotto deck", "ship", "bow", "reach",
+            "Orhuhst calls the act respect. At sea Loret tips out the first jar for the sharks. She still answers to the name she used at Slate House.",
+            "The material fought over in the palace finally leaves human custody. A Pal aide’s papers could never have predicted her place in this ceremony."],
+        ]],
+    ],
+  },
+  "tyrant-philosophers": {
+    sample: "city",
+    basis: "A student’s embroidered gift burns. A stolen ward, a conditional cure and a portable shrine bring the same question back to occupied Ilmar. Who decides what a gift buys?",
+    limit: "The publisher’s PDF and OverDrive follow the opening into chapter four. Later episodes draw on short passages quoted by Spoilermode’s readers and the context they give. Chapter numbers include mosaics.",
+    annotations: [[498, 178], [186, 701]],
+    links: [
+      ["doll", "volley", "No ward", "Ochelby’s failed protection leaves him dependent on the weapons of his escort."],
+      ["shudder", "missing", "A distraction", "The stampede takes eyes off the gaming table. It leaves the moment of the ward’s disappearance uncertain."],
+      ["convert", "recoil", "A condition", "God accepts Ruslav’s undertaking. Raising a hand against another brings back what the cure took away."],
+      ["mercy", "shrine", "A compromise", "As Ruslav presses the case for Shantrov, Yasnic offers a different way to provide for God."],
+    ],
+    contents: {
+      2: "The Final Moments of Sage-Archivist Ochelby",
+      3: "A Game of Chaq",
+      4: "Ruslav in Love Again",
+      17: "Mosaic: The Hospitality of the Varatsins",
+      18: "Ruslav in the Teeth",
+      19: "Nihilostes Loses a Convert",
+      21: "Chains",
+      23: "Conversations About God",
+      26: "Dancing on Air",
+      29: "The Price of Rope",
+      31: "The Day Gets Only Worse",
+      32: "Mosaic: Wings",
+      35: "Past the Threshold",
+      39: "Mosaic: The Dousing",
+      47: "Mosaic: Resurrections",
+      49: "Another Round",
+    },
+    panels: [
+      ["wood", "Under the trees", "Ochelby’s expedition",
+        "Return to the death reported at the end of the priest’s day. Ochelby has an impressive title and a guard. Follow the separate protection he thinks he carries in his satchel.", [
+          ["staff", 2, "the knock on the boards", "", "street", "A staff", "Anchorage taproom", "cups", "hold:staff", "sit",
+            "The arrival of the masked Indwellers silences the taproom. Their leader strikes the floor with a staff and receives cider at Langrice’s signal.",
+            "A patrol whistle emptied the boarding house of soldiers. Here the innkeeper recognises another kind of authority by its sound."],
+          ["party", 2, "who may travel", "", "street", "No others", "Inn doorway", "gate", "point", "spread",
+            "Ochelby names himself and his retinue as the only people who will accompany the Indwellers. They leave the Anchorage together.",
+            "He can decide who joins the expedition before they leave. Watch how quickly the right to give orders disappears once they enter the trees."],
+          ["threshold", 2, "Nasely’s answer", "", "street", "Deep dark", "Wood edge", "wood", "stand", "point",
+            "The Sage-Archivist checks with Nasely whether she can see through the trees. The dark gives neither of them a view to the other side.",
+            "Keep the far destination off the itinerary. Even from the threshold Nasely cannot identify where the path comes out."],
+          ["emerald", 2, "the question about Scrymisa", "", "street", "Whose city?", "Forest path", "wood", "point", "hold:staff",
+            "Ochelby asks about Scrymisa. His guide recognises the Emerald Shore City but rejects his assumption that the Indwellers live there.",
+            "A recognised name and a claim of residence are different things. Ochelby has to revise what he thinks he knows about the people guiding him."],
+          ["doll", 2, "the satchel opened", "", "street", "A straw doll", "Beasts’ approach", "doll", "hold", "crouch",
+            "As the beasts approach, Ochelby reaches past his papers for the ward. His hand comes out holding a straw doll. He remembers leaving the bag unattended.",
+            "He recognises an opportunity for substitution. The doll in his hand cannot tell him who actually exchanged the objects."],
+          ["volley", 2, "the marks on the hides", "", "street", "Charred hides", "Wood interior", "wood", "point", "run",
+            "The guards fire. Their bolts mark the beasts without stopping them. The creatures leave the Indwellers alone even as Ochelby demands help.",
+            "The difference between travelling with the guides and sharing their immunity finally becomes visible. Compare the bundle in the next chapter."],
+        ]],
+      ["stakes", "At the tables", "A stake and a sale",
+        "A concealed gaming room and an exhibition under the eaves both turn on who can offer something of value. Follow what passes between hands and what gets mistaken for property.", [
+          ["hidden", 3, "the concealed door", "", "street", "Lamps out", "Chaq room", "desk", "reach", "sit",
+            "Langrice opens a door disguised in the wall. The players have put out their lights in the windowless room to avoid giving themselves away.",
+            "Start with the measures that keep the game hidden. Later the same players spill out into a much more visible room."],
+          ["stake", 3, "Fleance reaches into his coat", "", "street", "Lacquered sticks", "Gaming table", "ward", "hold:bundle", "sit",
+            "Pressed for a stake he can put on the table, Fleance produces a small bundle bound with writing in Pel. Langrice makes the connection to Ochelby.",
+            "The players know what the object can buy. A stake can change hands in a game, but the round about to start will have no agreed winner."],
+          ["shudder", 3, "the Anchorage shakes", "", "street", "An interruption", "Window on the Wood", "window", "run", "point",
+            "A shock drives the players into the taproom. Langrice reaches the window in time to see a woman from the expedition and a creature outside.",
+            "Her place at the window gives her a view of the street at the cost of a view of the table. That change of sightline matters to the missing ward."],
+          ["missing", 3, "the scattered tiles", "", "street", "Where is it?", "Chaq floor", "tiles", "kneel", "run",
+            "Blackmane breaks up the game. Fleance scatters tiles and coin in a frantic search. Langrice pictures how many hands could have reached the ward.",
+            "The chapter allows several possible takers. Hold the question open until Langrice announces who can actually use the bundle."],
+          ["casket", 4, "the desk made of crates", "", "student", "Taking money", "Exhibition attic", "trade", "sit", "stand",
+            "Ruslav arrives at the exhibition. Lemya sits beneath the sloping roof with a cash box, coins and writing materials on a desk improvised from crates.",
+            "The high room is another place where objects are valued in money. Lemya’s position behind the desk invites an assumption Ruslav will have to drop."],
+          ["pictures", 4, "Ruslav lifts the light", "", "student", "The pictures", "Hanging boards", "canvas", "hold:lantern", "stand",
+            "A lantern brings the small landscapes close. Ruslav loves pictures of a kind he usually despises and turns back to Lemya thinking she made them.",
+            "The arrangement of the room tells him who is selling the work. It does little to establish who painted it."],
+        ]],
+      ["vow", "An inseparable cure", "From the Reproach to the cells",
+        "A warning about music goes with Lemya and Ruslav into the Reproach. A different condition follows Ruslav out of the street and into the Donjon.", [
+          ["music", 17, "Lemya’s warning about belonging", "Lemya", "student", "An invitation", "Reproach", "ruin", "reach", "dance",
+            "Lemya warns her companions about feeling that they belong among the revels. Enjoyment itself can make a visitor stay in the haunted district.",
+            "The danger is partly a change in what a visitor wants. Keep listening for the music after Lemya has left the district."],
+          ["dance", 18, "the thought of dancing", "Ruslav", "street", "A last dance?", "Ruined court", "ruin", "dance", "twirl",
+            "Ruslav entertains the thought of joining the dance. The prospect of ending the evening there sounds delightful to him.",
+            "Read his temptation beside Lemya’s warning. The account of pleasure gives a sense of how little force the dead need to exert."],
+          ["faith", 19, "the condition for healing", "Yasnic", "priest", "Only the faithful", "Gutter street", "street", "kneel", "lie",
+            "Lemya brings Yasnic to the wounded Ruslav. The priest tells them he can heal only someone who accepts the obligations of the faith.",
+            "The student could accept a personal blessing. At a dying man’s side Yasnic has to explain what only his god can supply."],
+          ["convert", 19, "the convert tries to claim victory", "Ruslav", "god", "A convert", "Street crowd", "street", "spread", "stand",
+            "Ruslav thinks he has tricked priest and god into healing him. God takes the undertaking seriously and claims him as a follower.",
+            "The apparent success of the trick depends on separating what was said when he was dying from what he can do once he stands up."],
+          ["recoil", 19, "a hand raised against a soldier", "Ruslav", "god", "The wounds return", "Soldiers’ path", "gate", "reach", "stand",
+            "Ruslav tries to push a soldier. His wounds open again. Yasnic explains how a violent act can undo the gift that just saved him.",
+            "The gesture is small beside the earlier violence in the Reproach. The rule still applies when he means to draw attention away from the priest."],
+          ["bound", 21, "the dispute underground", "Yasnic", "priest", "One rule", "Donjon cell", "bars", "spread", "sit",
+            "Yasnic insists that the blessing and the prohibition form a single thing. Ruslav cannot keep the healing and discard the demand for peace.",
+            "The cell holds a man trained to fight and a priest unable to release him from a religious undertaking. Their argument outlasts the imprisonment."],
+        ]],
+      ["rope", "The price of rope", "From custody to an uprising",
+        "Track what the authorities think they can dispose of. A god can become ammunition, a group of prisoners can become bodies, and a hanged teacher can become a rallying cry.", [
+          ["decant", 23, "the threat of ammunition", "Yasnic", "priest", "A plea", "Interrogation", "desk", "kneel", "point",
+            "Threatened with the conversion of God into ammunition, Yasnic begs for his god’s survival on the ground that each has only the other.",
+            "Compare this plea with the earlier argument about Ruslav. The existence of a second believer gives the endangered god somewhere else to turn."],
+          ["silk", 26, "Hoyst adjusts the rope", "Hoyst", "street", "A careful fitting", "Scaffold", "gallows", "reach", "stand",
+            "Hoyst asks after the prisoner’s comfort and calls attention to the silk. The executioner sounds like a tradesman proud of his service.",
+            "The care with which a rope is fitted becomes more important once the reader sees who is alive below the inn."],
+          ["wake", 29, "Blackmane names the executioner", "Hoyst", "street", "A friend of Hoyst", "Anchorage cellar", "cellar", "sit", "stand",
+            "People who remember hanging wake among bodies. Blackmane’s explanation brings Hoyst back into the story as an old acquaintance.",
+            "The cellar supplies a new vantage on the scaffold. The apparent finality of the execution depended on what was visible from the crowd."],
+          ["refusalbelow", 29, "the appeal to Ostravar", "Lemya", "student", "No leader", "Cellar debate", "cellar", "point", "spread",
+            "Lemya wants Ostravar to lead the students back at the Gownhall. His answer denies that she ever understood what he wanted.",
+            "A living maestro can answer back. The student now has to persuade the man as well as the people who already believe in his cause."],
+          ["alive", 31, "Shantrov recognises the maestro", "Shantrov_Sirovar", "student", "He lives", "Gownhall gates", "gate", "cheer", "stand",
+            "Shantrov cries out that Maestro Ostravar is alive. The news that was confined to a cellar becomes something students can repeat.",
+            "Listen to the change of register. A man who resisted Lemya’s argument can still become a public sign of hope when someone recognises him."],
+          ["blade", 32, "the confession in the studio", "Shantrov_Sirovar", "student", "After the blow", "Painting studio", "canvas", "hold:sword", "sit",
+            "Shantrov admits killing a man. The image of a blade losing its shine cuts across the exhilaration of finding Ostravar alive.",
+            "Compare the picture that dazzled Ruslav with the experience the painter now struggles to describe. A bright surface is suddenly suspect."],
+        ]],
+      ["inn", "At the boundary", "The dead and the living",
+        "Follow two kinds of protection through the Rising. Ruslav tries to save people without striking anyone. At the Anchorage Langrice and Yasnic decide who can find shelter.", [
+          ["offer", 35, "the voice among the dancers", "Shantrov_Sirovar", "student", "One task", "Ducal ruins", "ruin", "stand", "dance",
+            "A voice addresses Shantrov as Lord Sirovar and asks him to defer joining the dead until he has performed a task. He asks what it is.",
+            "Lemya once warned about the desire to belong. The offer now plays directly on the young man’s inherited place in the city."],
+          ["shield", 39, "the barricade and Ruslav’s later bargain", "Ruslav", "god", "A living shield", "Barricade", "barricade", "spread", "kneel",
+            "Ruslav shields the wounded without hitting back. Students call him a healer. Later he and God describe the burden of looking after one another.",
+            "The raised hand in the Gutter Districts lost him the benefit of healing. Putting his own body in the way turns the same condition into a defence."],
+          ["passage", 47, "the announcement at the bar", "Langrice", "street", "The Wood opens", "Anchorage bar", "ward", "point", "reach",
+            "Langrice makes the ward available for passage to the people in the taproom. Blackmane cannot treat it as a private possession.",
+            "The bundle was once a stake in a game played behind a concealed door. Here the announcement opens a route to a whole room of people."],
+          ["mercy", 47, "Ruslav answers God", "Ruslav", "god", "Let him live", "Taproom floor", "bed", "kneel", "stand",
+            "God objects that curing Shantrov of the presence he welcomed might leave almost nothing of him. Ruslav argues for whatever life remains.",
+            "A soldier who once tried to evade the condition of his own healing now pleads on another man’s behalf. The extent of any recovery remains uncertain."],
+          ["shrine", 47, "Yasnic proposes a house", "Yasnic", "priest", "An offer to God", "Shrine promised", "altar", "reach", "sit",
+            "Yasnic offers to carry a shrine on his back if God will help Shantrov and Lemya as far as possible. A portable home enters the bargain.",
+            "The blanket in the yard was consumed in a single offering. This promise would keep the priest responsible for a roof long after the crisis."],
+          ["landlord", 49, "the comparison at the inn", "Yasnic", "priest", "A landlord", "Anchorage return", "chest", "carry:bundle", "stand",
+            "Back at the Anchorage, Yasnic likens his shelter for many forgotten gods to a boarding house. The priest can almost call himself a landlord.",
+            "Return to the tiny room where one god wanted an extra blanket. Yasnic is now the person others look to when they need somewhere to stay."],
+        ]],
+    ],
+  },
+  "tyrant-philosophers-tent": {
+    sample: "house",
+    basis: "Read the triage line first. Follow a recruit and a survivor through the army’s attempts to separate care for its wounded from the power to harm an enemy.",
+    limit: "The PDF and OverDrive supply the opening tent, intake of the Maric and the spy. For later chapters the linked Spoilermode entries supply transcribed passages and the surrounding account. Chapter numbers include mosaics.",
+    annotations: [[180, 696], [500, 847], [500, 692]],
+    tracks: [
+      { id: "jack", label: "Maric Jack", sublabel: "Yasnic and God", tint: "#8b4a28" },
+      { id: "lidlet", label: "Lidlet", sublabel: "Terms of care", tint: "#374879" },
+    ],
+    links: [
+      ["blend", "debt", "Favour", "Prassel’s taste for Ollery’s tea weighs in the decision to send him the prisoner."],
+      ["transfer", "flap", "The cost", "Alv’s patient has shed the burn. The healer now needs a hand with the salve."],
+      ["brawl", "judge", "A hearing", "The reversal of the cure raises a question about whether Jack can be held responsible for Klimmel’s death."],
+      ["plea", "defy", "Another voice", "When Lidlet’s appeal fails to move the orderly, God claims the right to act anyway."],
+    ],
+    contents: {
+      2: "The Price of Tea",
+      3: "Fresh Meat",
+      4: "Hell – Like a Hole in the Head",
+      15: "Contact with the Enemy",
+      18: "Barracks Law",
+      22: "In the Vice",
+      28: "City of Forbidden Desires",
+      29: "The New Class",
+      33: "Hell: Fire",
+      36: "Better Live on your Knees",
+      40: "Chains and Freedoms",
+      42: "Snuffing the Candles",
+      43: "Uncle",
+      46: "Hell – Crossing the River",
+      50: "Mosaic: The Feast",
+      51: "Those Who Live, And Are Free",
+    },
+    panels: [
+      ["ration", "A costly cup", "From one department to another",
+        "A shortage of bodies brings Prassel to the Butcher. Follow what he offers her with his tea, then the extraordinary recruit who goes the other way.", [
+          ["short", 2, "a morning request", "", "butcher", "Too few dead", "Ollery’s tea", "cups", "sit:cup", "stand",
+            "Prassel needs bodies to clear fields. The Butcher thinks highly of the work his staff did in the battle. Too many casualties have survived to meet her need.",
+            "Look back to the grey woman leaving with her recruits. What counted as a success inside the tent has left another department short of workers."],
+          ["blend", 2, "the tin cup", "", "butcher", "The blend", "Tea service", "cups", "hold:cup", "sit",
+            "The boy brings a cup. Prassel recognises the Oloumanni-Alta tea that Banders found. Ollery can spare a packet from his supply.",
+            "The Butcher offers something he has in abundance by his own reckoning. A single taste makes Prassel pause despite the urgency of her orders."],
+          ["packet", 2, "the escort’s paperwork", "", "lift", "A prisoner", "Prassel’s tent", "tent", "hold:book", "stand",
+            "Back at her tent she finds an escort with a prisoner. On his list of offences she encounters a charge of smuggling gods and has to ask what it means.",
+            "The escort has delivered a living man to a woman looking for corpses. What department can use him is now for her to decide."],
+          ["debt", 2, "the remembered favour", "", "butcher", "A debt of tea", "Prisoner handover", "camp", "point", "walk",
+            "The memory of the excellent tea weighs on Prassel as she decides what to do with her prisoner. The narrator looks ahead to how expensive the cup will prove.",
+            "The return on Ollery’s offer comes in the form of labour. What the new orderly can do will matter well beyond the two people who shared the tea."],
+          ["card", 3, "the quartermaster’s card", "", "lift", "A new status", "Fosby’s shack", "desk", "reach:book", "hold",
+            "Banders misses the Maric’s name. At the quartermaster’s she gives him a card he cannot understand that is supposed to establish his identity and right to be there.",
+            "The cast list calls him Maric Jack. The card already does enough to get him into uniform even though Banders missed his answer."],
+          ["buttons", 3, "the cuffs and collar", "", "lift", "Buttoned up", "Uniform stock", "trade", "point", "stand",
+            "Behind the shack Banders demonstrates how to fasten the uniform. He points out that she wears her own cuffs loose.",
+            "His first lesson in military rules comes with an exception standing right beside him. Compare his later difficulty making exceptions to God’s rule."],
+        ]],
+      ["tables", "Four tables", "In and out of Hell",
+        "The new orderly crosses the tent as its walls come down. Follow the box he sets aside, the injuries Alv takes upon herself and the patient he finds when he comes back.", [
+          ["box", 4, "the jostled burden", "", "lift", "Under the table", "First table", "box", "kneel", "stand",
+            "As casualties pour in, an elbow catches the Maric’s box and spins him round. He puts it under the table that will hold the spy.",
+            "A burden has become an obstruction. Remember the point where he leaves it because a voice will continue to reach him from there."],
+          ["stitch", 4, "the surgeon’s question", "", "butcher", "Can you stitch?", "Surgeon’s table", "surgery", "bow", "stand",
+            "The surgeon asks the newcomer whether he can stitch. He has had plenty of practice in Ilmar. Four tables now stand where the tent began with one.",
+            "The first question about the recruit concerned his priesthood. The surgeon can use something much more familiar in his hands."],
+          ["voice", 4, "the demand from below", "", "sound", "From the box", "Spy’s table", "box", "stand", "kneel",
+            "A demand to know what is happening comes from the box beneath the spy. Above it the gloved woman insists she cannot hold on to his ghost.",
+            "One voice asks to be brought up to date while the officers above struggle to preserve another person’s knowledge. They occupy the same small space."],
+          ["transfer", 4, "the burned woman", "", "butcher", "A burn moves", "Alv’s table", "surgery", "spread", "stand",
+            "Alv takes terrible damage to her own face in front of the Maric. The burned woman on the slab is left with scarcely a trace of the injury.",
+            "Keep both bodies in view. The patient’s skin is almost smooth again by the time Alv has to support herself against the table."],
+          ["flap", 4, "through the right flap", "", "lift", "The ointment", "Tent pole", "tent", "kneel", "sit",
+            "Through the flap Alv joins other scorched people. She sits against a pole and asks for salve. The Maric applies it while the screaming continues next door.",
+            "The healer has become someone the orderly can treat. A small task on this side of the canvas follows an extraordinary intervention on the other."],
+          ["agreement", 4, "God’s answer to Yasnic", "", "sound", "He agreed?", "Spy’s bedside", "bed", "spread", "sit",
+            "Back inside the Maric sees God beside the spy. The dreadful noise stops. God calls the priest Yasnic and insists he has the dying man’s agreement.",
+            "The narrator gives God the claim of consent. There is no corresponding explanation from the patient of how he understood the terms."],
+        ]],
+      ["terms", "The cost of a cure", "The two survivors",
+        "Trace a single prohibition from the retreat through a military hearing to Lidlet’s experiments with its limits. She and Klimmel have taken the same chance on survival.", [
+          ["pledge", 15, "an alternative object of worship", "Yasnic", "jack", "Two promises", "Battlefield hollow", "ruin", "kneel", "lie",
+            "Yasnic threatens to turn to another god unless God helps Klimmel and Lidlet. The wounded soldiers have to undertake to harm nobody.",
+            "A promise that might seem cheap on the verge of death puts two soldiers at odds with the very task for which they enlisted."],
+          ["silence", 15, "Lidlet warns the others", "Lidlet", "lidlet", "Keep quiet", "Retreat route", "wood", "point", "crouch",
+            "Lidlet warns the others to keep the intervention quiet. She imagines what a Decanter would do with a person who admitted to divine help.",
+            "Surviving creates a second danger. Anyone who can explain the recovery may also be able to expose the survivors to their own authorities."],
+          ["brawl", 18, "the charge concerning Klimmel", "Yasnic", "jack", "A wound returns", "Gallete camp", "camp", "reach", "lie",
+            "At a hearing Jack faces the consequences of Klimmel’s fatal brawl. The old wound reopened. He insists that the reversal happens without any action on his part.",
+            "Follow the explanation back to the hollow. Someone who accepted treatment on the battlefield could lose it in a fight within his own camp."],
+          ["judge", 18, "Prassel’s argument", "Yasnic", "butcher", "Who killed him?", "Tribunal", "desk", "point", "sit",
+            "Prassel argues that Klimmel united the roles of accused, judge and executioner. It is hard to make a murder charge against the absent healer on that account.",
+            "The argument answers a question about responsibility. The army still has to deal with a cure that makes its own soldiers afraid to fight."],
+          ["loophole", 22, "the determination to find a way out", "Lidlet", "lidlet", "A way around", "Camp leave", "cups", "hold:cup", "stand",
+            "Near Magnelei Lidlet tells Jack she means to find a way around the restriction. Even an impulse to shove someone has warned her what it can cost.",
+            "A second survivor has time to ask questions Klimmel can no longer ask. Her starting point is the risk of an ordinary quarrel."],
+          ["drown", 28, "the drowning example", "Lidlet", "lidlet", "An omission", "Stadium", "ruin", "spread", "stand",
+            "Lidlet tests the rule against the case of somebody drowning. God distinguishes allowing a death from causing it. The example concerns the terms of the blessing.",
+            "Keep the drowning in the conversation. It tests how far a duty to prevent harm might reach, without establishing a death at the stadium."],
+        ]],
+      ["limits", "Teaching the rule", "What can be passed on?",
+        "Alv teaches the limits of an exchange of injuries. Lidlet has to argue over a cure when the priest is absent. Follow the attempt to make the rules usable by ordinary soldiers.", [
+          ["class", 29, "a question of willingness", "Callow", "butcher", "The unwilling", "Alv’s classroom", "desk", "point", "sit:book",
+            "Alv tells Callow he cannot pass an imbalance to an unwilling, untrained person. His class is learning what it means to carry a wound for another.",
+            "Read the lesson beside Alv’s burned face. A method demonstrated at personal cost now has to survive transmission to other hands."],
+          ["choice", 29, "the pupil’s objection", "Callow", "butcher", "Who must pay?", "Demonstration", "trade", "spread", "stand",
+            "Callow raises the case of a healer who does not want to die. Alv insists that the choice itself comes at a cost and preserves the balance.",
+            "The pupil can imagine a different recipient for the injury. The question exposes why Alv considers the choice of recipient part of the technique."],
+          ["plea", 33, "the request for Foley", "Lidlet", "jack", "An army order", "Fireberg ward", "surgery", "kneel", "reach",
+            "During the bombardment Lidlet begs Jack to treat Foley. Jack cites the prohibition on healing and admits how far he has slipped from being a man of faith.",
+            "The hearing over Klimmel reaches a new casualty here. A prohibition intended to preserve the army’s ability to fight can also stop a soldier receiving help."],
+          ["defy", 33, "God’s answer to the prohibition", "Yasnic", "jack", "A refusal refused", "Foley’s side", "bed", "spread", "kneel",
+            "God answers the priest’s hesitation with open defiance of the Pals. Lidlet’s appeal has reached an authority that the military order cannot bind.",
+            "The initiative has moved from the priest to the god. Compare the earlier dispute over who had the right to accept the spy’s agreement."],
+          ["bargain", 36, "negotiating without Jack", "Lidlet", "lidlet", "Rules for God", "Cosserby’s side", "surgery", "reach", "stand",
+            "With Jack away, Lidlet argues directly with God for Cosserby. She treats the obstacles to another cure as regulations she can negotiate.",
+            "The intervening voice belongs to someone who once lay in the same danger. She need not become a priest to argue over the terms."],
+          ["print", 40, "the Ninety-Seven Loopholes", "Lidlet", "lidlet", "Put it in writing", "Printed terms", "desk", "hold:book", "sit",
+            "Lidlet gives the restrictions written form in the Ninety-Seven Loopholes. Jack objects to treating divine aid like insurance.",
+            "A document can travel farther than an explanation given at a bedside. Remember who writes the terms when they are distributed at the feast."],
+        ]],
+      ["feast", "A public promise", "From a box to a banquet",
+        "A claim about the destruction of the gods gives way to a discovery in custody. Follow the escape from camp and the final change of hands at the palace.", [
+          ["fuel", 42, "the message in the guard tent", "Yasnic", "jack", "Dead gods?", "Guard tent", "tent", "sit", "point",
+            "Maserley tells the chained Yasnic that Thurrel drained his gods to fuel the artillery. Yasnic has to hear the claim at second hand.",
+            "The threat of a Decanter has hung over the people Jack treated. Maserley now says the threat has been carried out on the very source of the cures."],
+          ["proof", 43, "an unexpected recovery", "Yasnic", "jack", "The visitor", "Prison shed", "bars", "kneel", "stand",
+            "Yasnic notices his own injuries have healed. In the prisoners’ shed God makes himself known and objects to having had to mend another patient.",
+            "The state of the prisoner’s body contradicts the confident account from the guard tent. The complaint finally identifies who has been at work."],
+          ["flight", 46, "the Sonori march", "Cosserby", "lift", "The rear guard", "Camp road", "rank", "walk", "kneel",
+            "Cosserby’s Sonori march out to cover the flight. During the retreat his old injury returns. The orders he gave his creations turn out to matter to the cure.",
+            "Revisit the argument over the drowning man. A command carried out at a distance raises a different question from standing by and doing nothing."],
+          ["toast", 50, "Lidlet addresses the guests", "Lidlet", "lidlet", "After the toast", "Wolf Palace", "cups", "hold:cup", "sit",
+            "At the coronation feast Lidlet explains the condition on the guests’ rescue from poison. Giving a harmful order or signal can bring the poison back.",
+            "The rule is now addressed to people able to inflict harm through other hands. What happened to Cosserby gives the warning a particular force."],
+          ["farewell", 51, "the view from above", "Yasnic", "lidlet", "On a shoulder", "High casement", "window", "stand", "walk",
+            "From a high window Yasnic sees God leaving on Lidlet’s shoulder. The god grumbles about insurance and his new association with used-up soldiers.",
+            "The burden at the first table was a box on a newcomer’s back. The person who wrote down the conditions now carries the speaker of the rule."],
+          ["free", 51, "Caeleen’s admission", "Yasnic", "jack", "No chains", "Window room", "window", "reach", "stand",
+            "Yasnic turns from the window to Caeleen. She says that the whole world lies open to her and admits she has no idea what to do with her freedom.",
+            "The last problem in the room belongs to someone released from an obligation. The question of what she chooses next remains hers to answer."],
+        ]],
+    ],
+  },
+  "tyrant-philosophers-window": {
+    sample: "window",
+    basis: "The bell sounds before Angilly knows to listen. A taper, a reversed inscription and music beside the pools bring the fire and its losses back to her during a career in Outreach.",
+    limit: "The paragraph numbers start with the bell. Later scenes follow passages quoted in the linked Spoilermode entries with context from those accounts. The last chapter looks ahead to the duel in Days of Shattered Faith.",
+    annotations: [[182, 691], [419, 176], [388, 585]],
+    links: [
+      ["grade", "flame", "A test", "Dissatisfied with Angilly’s marks, her aunt tests what happens when she faces fire."],
+      ["petition", "file", "Reported", "The accusation against Lasaret brings the paperwork to the attention of its subject."],
+      ["huntstory", "sage", "A vacancy", "The death of the previous Resident leaves a posting for Flockersly to fill."],
+      ["banish", "future", "Succession", "The banishment removes the favoured son from the succession. Oparan calls for his other son."],
+    ],
+    contents: {
+      2: "Merely Adequate",
+      3: "The Stick",
+      4: "Ashes and Sparks",
+      5: "Foxes",
+      6: "The Usmai Situation",
+      7: "The Cleansing",
+      8: "The Ways of the Duel",
+      9: "The Broken Mirror",
+      10: "Behind the Mask",
+    },
+    panels: [
+      ["training", "Orphan to officer", "What Angilly learns to show",
+        "The survivor in the infirmary becomes a pupil on the Archipelago. Follow her from an examination by a relative to an inquiry she initiates herself.", [
+          ["school", 2, "admission after the infirmary", "Angilly", "angilly", "A place at school", "Thorntree House", "street", "walk", "stand",
+            "Angilly returns to the Archipelago. Her aunt’s intervention helps her into Thorntree House, an orphanage where a child’s family standing still counts.",
+            "The other child at the window had no name in the rescue story. In this next institution a family connection matters even to an orphan."],
+          ["fence", 2, "the assessment at fifteen", "Angilly", "angilly", "One distinction", "Star piste", "piste", "hold:sword", "stand:sword",
+            "At fifteen Angilly excels at fencing on the star-shaped piste. In the school accounts her academic work earns a much less impressive assessment.",
+            "Hold on to the mismatch between the marks on paper and the ability to handle a blade. Her future employers will take an interest in both."],
+          ["grade", 2, "reading the report to her aunt", "Ostrephy", "adults", "Adequate", "Common-room table", "desk", "hold:book", "sit",
+            "Ostrephy confronts her niece over a report that calls her adequate. The aunt insists the family cannot tolerate so modest an achievement.",
+            "The child who struggled to find room for her elbows in the refectory now faces one adult across a table long enough to keep them apart."],
+          ["flame", 2, "the taper held close", "Ostrephy", "warnings", "A small flame", "Light at the table", "taper", "hold:candle", "stand",
+            "Ostrephy holds a burning taper near Angilly and orders her to breathe steadily. It takes an effort to control the fear brought back by the light.",
+            "The flame is small enough for a hand to hold. Its effect on Angilly reaches back to the room where even wet stone seemed to burn."],
+          ["offer", 2, "the promise of papers", "Ostrephy", "adults", "A family offer", "Outreach papers", "desk", "point", "stand",
+            "Ostrephy has outlined a possible place in Outreach. Having tested her niece she invokes her sister’s death in service of Perfection and promises to prepare papers.",
+            "An assignment abroad now has a private condition. To meet her aunt’s standard, Angilly has to manage the fear that the garrison left her."],
+          ["petition", 3, "the accusation before Meller", "Lasaret", "angilly", "A charge", "Farasland inquiry", "desk", "hold:book", "sit",
+            "At nineteen Angilly tells Correct Speech in Farasland that her superior Lasaret is betraying Pallesand. She has collected a detailed written case against him.",
+            "Her mother’s department once seemed to know everything. As a young officer Angilly believes it is the place to take what she thinks she has learned."],
+        ]],
+      ["partners", "Back to Jarokir", "Learning the exceptions",
+        "Lasaret has a use for people a new officer would report. Back in Jarokir, Angilly discovers the uses a resourceful officer can make of a contract.", [
+          ["file", 3, "the report in Lasaret’s office", "Lasaret", "adults", "A file burns", "Lasaret’s office", "burn", "reach", "stand",
+            "Lasaret destroys the written record of Angilly’s complaint. The contacts she has investigated are precisely the people his office can use for the moment.",
+            "The destruction of her case leaves her facing the man she accused. The problem is now what he wants to do with the investigator."],
+          ["transfer", 3, "the toast and the knife", "Lasaret", "angilly", "A sideways move", "Office toast", "cups", "hold:cup", "stand",
+            "Lasaret takes her into his own team, toasts her career and asks her to move her hand away from her knife. The transfer brings no rise in rank.",
+            "The accusation produced a new role under the officer it targeted. Keep the sideways move separate from the promotions still to come."],
+          ["port", 4, "her return to the garrison territory", "Angilly", "angilly", "Personal business", "Port Urchen", "ship", "walk", "none",
+            "Back in Jarokir, Angilly treats the fact that her parents died here as a personal matter which cannot interfere with her work for the Sway.",
+            "Read the apparent calm beside the test with the taper. She has learned the language for keeping a reaction out of an official account."],
+          ["contract", 4, "Benallers explains his work", "Benallers", "adults", "Eleven pages", "Officers’ mess", "cups", "hold:book", "sit",
+            "Benallers explains his method of binding demons. Angilly is amused to find the supernatural practice governed by eleven pages of conditions and small print.",
+            "The officer has a different way of putting an official document to work. The length of the contract gives Angilly something reassuringly familiar."],
+          ["relics", 4, "Woret’s account of the trade", "Angilly", "warnings", "A hidden trade", "Garrison stores", "trade", "point", "stand",
+            "Woret describes a struggle for control of sacred objects removed from Jarokiri temples. There is a market for what the conquerors claim to have put behind them.",
+            "Recall the hollow torso turned into a bell. Reuse of sacred property can be harder to recognise when it takes place behind the doors of a storeroom."],
+          ["signs", 4, "the reversed signs", "Angilly", "angilly", "Backwards", "Subcellars", "burn", "kneel", "stand",
+            "Below the stores Angilly recognises a reversal in the writing of the old fire cult. During the confrontation that follows she has to face fire again.",
+            "In childhood she read a new owner’s colours as proof of origin. Now even the direction of a mark can tell her something about who has used it."],
+        ]],
+      ["fox", "The fox hunt", "A man seen and a man missing",
+        "In Bracinta the office hunts for a general. Watch how quickly the person Angilly cannot find changes from a quarry to a colleague.", [
+          ["advice", 5, "the price of promotion", "Benallers", "adults", "A new rank", "Magnelei office", "desk", "hold:book", "stand",
+            "Now responsible for a team in Bracinta, Angilly hears Benallers make light of the trouble that comes with promotion. He is still there to tease her.",
+            "The novice from Farasland is now accountable for decisions involving other people. The joke comes from a colleague she already knows well."],
+          ["weather", 5, "the vizier’s intervention", "Angilly", "warnings", "A forecast", "Wolf Palace", "throne", "bow", "stand",
+            "In the palace Vesalreder offers the advisors a warning disguised as a friendly report of bad weather. He professes the utmost respect for their position.",
+            "The storm her aunt once used to describe the approach of the army now has a local counterpart. Here a forecast can carry a political threat."],
+          ["hunt", 5, "Sindler translates the saying", "Angilly", "angilly", "The fox’s tail", "Search in town", "street", "point", "walk",
+            "The operation concerns General Halseder. Sindler explains the local saying about a visible tail and the uncertainty of finding a fox behind it.",
+            "Treat the hunt as the name for a search. The sight of the tail might mean someone wants the searchers to look in precisely the wrong direction."],
+          ["vizier", 5, "the cost of peace", "Halseder", "adults", "One fewer vizier", "Palace anteroom", "tree", "stand", "run",
+            "Halseder appears in the palace. His men take Vesalreder away. The account measures the price of quiet in the region by the disappearance of a single vizier.",
+            "The quarry is perfectly capable of coming to the hunters. The disappearance of a political obstacle is followed by a loss Angilly cannot explain."],
+          ["absent", 5, "the missing-person report", "Benallers", "angilly", "Blank looks", "Bracinta Residency", "desk", "spread", "sit",
+            "Angilly cannot find Benallers. Asking after him at the Residency brings blank looks even when she describes the colleague who stood beside her so recently.",
+            "The officer in charge must now demonstrate that a member of her team existed. The report leaves his fate unresolved."],
+          ["memory", 6, "the absence that endures", "Angilly", "angilly", "Three years on", "Archipelago return", "window", "stand", "none",
+            "When the account returns to Angilly three years later she still feels the loss Benallers left behind. Her childhood certainty about what should come first has faded.",
+            "The interval between chapters leaves the inquiries without a solution. Her continued sense of loss is firmer evidence than any theory about his fate."],
+        ]],
+      ["posting", "A new posting", "The person before the title",
+        "Flockersly examines a record of overseas service. The destination he chooses for Angilly brings her to another public ceremony with an intimately familiar sound.", [
+          ["record", 6, "Flockersly’s list", "Flockersly", "adults", "Choices abroad", "Outreach office", "desk", "hold:book", "stand",
+            "Flockersly reviews decisions in Bracinta, Cazarkand, Lemas and Stouk, then brings up Jarokir. Angilly replies with a careful form of address.",
+            "The list identifies earlier postings. A pause over her childhood home can be much more revealing than the bare sequence of places."],
+          ["huntstory", 6, "the missing Resident", "Flockersly", "warnings", "An accident?", "Vacancy in Usmai", "window", "point", "stand",
+            "Angilly asks how literally she should take a report that the Resident in Usmai died in a hunting accident. Flockersly thinks the simple explanation more likely.",
+            "The fox hunt in Bracinta gave her reason to ask what a hunt means. Even her superior’s answer about this death leaves room for doubt."],
+          ["sage", 6, "a question at the door", "Flockersly", "angilly", "Sage at last", "Office doorway", "gate", "walk", "point",
+            "Flockersly uses her new rank as he asks whether she can handle herself in a fight. The Sage-Invigilator is to go by way of Peor to her posting in Usmai.",
+            "The skill the orphanage recognised so readily has become a diplomatic qualification. The question and the promotion arrive in the same breath."],
+          ["briefing", 7, "Palinet compares the neighbours", "Angilly", "adults", "The better prize", "Peor Residence", "street", "stand", "point",
+            "In Peor the Resident Palinet contrasts her own assignment with the far greater prize of Usmai. Angilly hears her new job assessed by someone doing similar work next door.",
+            "Peor serves both as a staging point for the newcomer and as the post of a fellow Resident. The route will carry news back from here."],
+          ["song", 7, "the sound at the pools", "Angilly", "warnings", "A funeral song", "Alkhalend pools", "pool", "kneel", "stand",
+            "At the ceremony in Alkhalend Angilly hears music she recognises as a funeral song. For the first time she understands she has given up hope of finding Benallers alive.",
+            "The song tells us what she can hope for. It settles nothing about what actually happened to the missing officer in Bracinta."],
+          ["rival", 7, "the Loruthi introduces himself", "Angilly", "adults", "Her counterpart", "Pool steps", "pool", "bow", "stand",
+            "Tarcomir explains that Kaleithi is leaving Oparan for the Alborandi. He introduces himself as the Loruthi counterpart of the new Resident and jokes about offering his services.",
+            "She has to learn what the rite means from a man who represents a competing power. Their later meetings give the joke a painful edge."],
+        ]],
+      ["heir", "Who will inherit?", "The second son and the rival",
+        "Angilly’s fencing gives her access to the younger prince. Follow an unexpected friendship through a war, a change of succession and a duel seen again in the next book.", [
+          ["custom", 8, "the two kinds of duel", "Angilly", "angilly", "Separate blades", "Duelling hall", "piste", "hold:sword", "stand:sword",
+            "Local custom keeps men’s and women’s duelling separate. Angilly cannot use her skill to meet the favoured son Gorbudan on the terms she had hoped for.",
+            "The skill that helped earn her posting has a local limit. A different prince will prove more willing to cross it."],
+          ["candour", 8, "a question about the ceremony", "Dekamran", "adults", "Plain speaking", "Constellar Gardens", "wood", "reach", "stand",
+            "In the gardens her new acquaintance wants someone blunt enough to tell him what really happened during the rite he missed. He is Dekamran, Oparan’s second son.",
+            "The newcomer at the pools can speak freely because court manners have so little hold over her."],
+          ["grief", 9, "Oparan’s cry", "Angilly", "warnings", "The king’s grief", "Pool of masks", "pool", "kneel", "bow",
+            "Kaleithi fails to reappear among those who remove their masks. Oparan cries out. The narration compares his grief with Angilly’s for her parents and Benallers.",
+            "A sound joins a foreign ruler to the child in the refectory. Read it alongside the earlier music that changed how Angilly thought about her missing colleague."],
+          ["war", 9, "the courier from Peor", "Angilly", "warnings", "War declared", "Courier landing", "ship", "hold:book", "reach",
+            "Angilly and Tarcomir have shared a drink overlooking the falls. Four days later the news from Peor makes their nations enemies at war.",
+            "An official message changes the standing of the two people at the table. Neither of them has to move for the other to become an enemy."],
+          ["banish", 10, "the Alkhand’s public charge", "Angilly", "adults", "A son banished", "Alkhand’s court", "throne", "point", "walk",
+            "Oparan accuses Gorbudan of crossing into Peor and attacking the Pals in violation of his decree. He banishes the son whose accession Angilly had dreaded.",
+            "A ruler whose grief overwhelmed him in public now speaks in public to change the succession. The fate of the necklace Angilly sent him remains unclear."],
+          ["future", 10, "the new heir and the year ahead", "Dekamran", "angilly", "No triumph", "Mirror succession", "throne", "reach", "kneel",
+            "Oparan names the obedient Dekamran his heir. A look ahead brings Tarcomir’s death on Angilly’s blade. With her friend in line to rule she feels little sense of victory.",
+            "The prequel ends by reaching into the story of the duel. The final judgement belongs to the diplomat who knows both the man she saved and the man she fought."],
+        ]],
+    ],
+  },
+};
+
 function write(dir, view) {
+  expand(view);
+  bibliography(view);
   const { spec } = writeSheet(dir, view);
   if (view.anchors) {
     // Resolve the kit’s numerical places to shared anchors, and expose the floor list to the reader.

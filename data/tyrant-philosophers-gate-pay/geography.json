@@ -1,7 +1,15 @@
 {
   "chart": "diagram",
-  "note": "Gil Behind Bars · opening sample. At the prison doors, Loret has two Cotto at her shoulders. Only later, at Slate House, do we hear what she promised. Each circle below counts one shilling.",
-  "sources": ["https://samples.overdrive.com/?crid=a38fdeca-2674-47b8-8f02-ecbd88c56c89&.epub-sample.overdrive.com"],
+  "note": "Fresh Off the Boat and Gil Behind Bars. At the prison doors, Loret has two Cotto at her shoulders. Only later, at Slate House, do we hear what she promised. Each circle below counts one shilling. For the three encounters with the Cotto, see passages 5–7 in the source list.",
+  "sources": [
+    "https://samples.overdrive.com/?crid=a38fdeca-2674-47b8-8f02-ecbd88c56c89&.epub-sample.overdrive.com",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Orhuhst",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Loret",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Angilly",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 1, Fresh Off the Boat, the offer to guide Loret uphill after drinks.",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 4, Gil Behind Bars, two Cotto at Loret’s shoulders when the prison doors open.",
+    "Adrian Tchaikovsky, Days of Shattered Faith (Head of Zeus, 2024), Ch. 4, Gil Behind Bars, the two counts from the emergency fund and the watch until dawn."
+  ],
   "archetype": "board",
   "cartouche": [256, 112],
   "subtitle": "Gil Behind Bars · Slate House",
@@ -15,8 +23,8 @@
       "text": "Loret appears with two Cotto",
       "size": 34,
       "locator": "Gil Behind Bars · the doors open",
-      "note": "Gil sees her aide with the pirates and frees her own wrists. Coregan withdraws before Gil can be taken inside.",
-      "refs": [0],
+      "note": "Gil sees her aide with the pirates and frees her own wrists. Loret announces the Resident’s return, turning an armed confrontation into a formal greeting. Coregan withdraws before Gil can be taken inside.",
+      "refs": [0, 2, 5],
       "tint": "teal"
     },
     {
@@ -28,8 +36,8 @@
       "text": "Loret explains afterwards",
       "size": 30,
       "locator": "Gil Behind Bars · last exchange",
-      "note": "The Cotto told her a Pal was inside. Loret thought it must be Gil. They met on her way out.",
-      "refs": [0],
+      "note": "The Cotto told her a Pal was inside. Loret thought it must be Gil. They met on her way out. Even after the pirates have been paid, Gil has to ask who the woman still imprisoned can be.",
+      "refs": [0, 3],
       "line": "dashed"
     },
     {
@@ -46,6 +54,18 @@
       "line": "dashed"
     },
     { "mark": "rule", "points": [[65,199], [1335,199]], "weight": 1.5, "tint": "gold", "line": "solid" },
+    {
+      "mark": "card",
+      "shape": "plain",
+      "id": "guide",
+      "box": [943, 207, 376, 86],
+      "title": "The first walk uphill",
+      "text": "Another favour · no price given",
+      "size": 23,
+      "locator": "Fresh Off the Boat · offer to guide Loret",
+      "note": "On her first night Orhuhst offers to take Loret up to Slate House. His remark about being her uncle frames the gesture as kinship. The two sums below belong to the later encounter with the pirates.",
+      "refs": [0, 1, 4]
+    },
     { "mark": "text", "at": [274, 266], "text": "At Slate House", "style": "heading", "size": 20, "tint": "ink" },
     {
       "mark": "card",
@@ -57,7 +77,7 @@
       "size": 34,
       "locator": "Gil Behind Bars · where the pirates came from",
       "note": "Loret has made the promise without knowing whether the Residence has the money.",
-      "refs": [0],
+      "refs": [0, 6],
       "line": "dotted"
     },
     {
@@ -70,7 +90,7 @@
       "size": 32,
       "locator": "Gil Behind Bars · the cabinet",
       "note": "Gil directs Loret to the cabinet. She watches her aide open the bag.",
-      "refs": [0],
+      "refs": [0, 6],
       "tint": "teal"
     },
     {
@@ -95,7 +115,7 @@
       "size": 32,
       "locator": "Gil Behind Bars · servants’ quarters",
       "note": "Gil asks for another payment to keep the pirates on hand in case of trouble.",
-      "refs": [0]
+      "refs": [0, 6]
     },
     {
       "mark": "link",
@@ -111,10 +131,10 @@
     },
     {
       "mark": "text",
-      "at": [794, 266],
+      "at": [712, 266],
       "text": "One circle per shilling",
       "style": "heading",
-      "size": 19,
+      "size": 18,
       "tint": "gold"
     },
     {
@@ -1401,7 +1421,7 @@
       "size": 43,
       "locator": "Gil Behind Bars · second count",
       "note": "The additional ten are for the servants’ quarters until dawn.",
-      "refs": [0],
+      "refs": [0, 6],
       "tint": "teal"
     },
     {
@@ -1414,7 +1434,7 @@
       "weight": 3,
       "locator": "Gil Behind Bars · the two counts",
       "note": "A separate instruction from Gil adds ten to the fifty already counted out.",
-      "refs": [0],
+      "refs": [0, 6],
       "tint": "teal"
     },
     {

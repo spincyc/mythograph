@@ -1,12 +1,26 @@
 {
   "title": "City of Last Chances",
-  "sources": ["https://www.bloomsbury.com/media/csjbcjgq/city-of-last-chances-1st-chapter.pdf"],
-  "limits": "Chapter 1, printed pp. 1–10. The stairs, ground-floor room, samovar and back yard come from the chapter. Room sizes, paths, costume and the diamond pattern are illustrative. The two strips below compare the cloth.",
+  "sources": [
+    "https://www.bloomsbury.com/media/csjbcjgq/city-of-last-chances-1st-chapter.pdf",
+    "https://samples.overdrive.com/?crid=87023f3b-8012-4636-9cdc-8521d175a016&.epub-sample.overdrive.com",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Lemya",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Ruslav",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Yasnic",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Hoyst",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Shantrov_Sirovar",
+    "https://spoilermode.com/The_Tyrant_Philosophers/Langrice",
+    "Adrian Tchaikovsky, City of Last Chances (Head of Zeus, 2022), Ch. 1, Yasnic’s Relationship with God, pp. 1–5, shelf and request to Ellaime.",
+    "Adrian Tchaikovsky, City of Last Chances (Head of Zeus, 2022), Ch. 1, pp. 8–10, the student’s offer at the samovar and the sacrifice in the yard.",
+    "Adrian Tchaikovsky, City of Last Chances (Head of Zeus, 2022), Ch. 2, The Final Moments of Sage-Archivist Ochelby, the escort and the contents of the satchel.",
+    "Adrian Tchaikovsky, City of Last Chances (Head of Zeus, 2022), Ch. 3, A Game of Chaq, the raised stakes and the search under the table.",
+    "Adrian Tchaikovsky, City of Last Chances (Head of Zeus, 2022), Ch. 4, Ruslav in Love Again, the cash box and the misunderstanding over the pictures."
+  ],
+  "limits": "Chapter 1, printed pp. 1–10. The stairs, ground-floor room, samovar and back yard come from the chapter. Room sizes, paths, costume and the diamond pattern are illustrative. The two strips below compare the cloth. The publisher’s PDF and OverDrive follow the opening into chapter four. Later episodes draw on short passages quoted by Spoilermode’s readers and the context they give. Chapter numbers include mosaics. The small stages show successive episodes. Their connecting lines follow the reading order. Repeated figures, settings and props illustrate roles and actions. They give no measurements or census.",
   "routes": [
     {
       "name": "The embroidered blanket",
       "note": "Chapter 1 · pp. 8–10. The student brings her blanket to Yasnic. He takes it into the yard.",
-      "refs": [0],
+      "refs": [0, 9],
       "tint": "#ae4336",
       "major": true,
       "stops": ["Student’s room", "Common room", "Back yard"],
@@ -17,7 +31,7 @@
           "label": "By her own fireplace",
           "locator": "Chapter 1 · p. 9",
           "note": "The student fetches the better of the two blankets.",
-          "refs": [0],
+          "refs": [0, 9],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=fetch" },
             { "label": "Follow the cloth", "hash": "#tyrant-philosophers-gift?item=student" }
@@ -29,7 +43,7 @@
           "label": "Into his hands",
           "locator": "Chapter 1 · p. 9",
           "note": "She accepts the priest’s blessing and insists he keep the gift.",
-          "refs": [0],
+          "refs": [0, 9],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=gift" },
             { "label": "Follow the cloth", "hash": "#tyrant-philosophers-gift?item=blessing" }
@@ -41,7 +55,7 @@
           "label": "A corner catches",
           "locator": "Chapter 1 · pp. 9–10",
           "note": "Yasnic burns the student’s embroidery. The thought of swapping the two blankets stays a thought.",
-          "refs": [0],
+          "refs": [0, 9],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=ash" },
             { "label": "Follow the cloth", "hash": "#tyrant-philosophers-gift?item=ash" }
@@ -52,7 +66,7 @@
     {
       "name": "Yasnic",
       "note": "Chapter 1 · pp. 1–5. The morning request ends at the common table. The day’s search for work takes place elsewhere.",
-      "refs": [0],
+      "refs": [0, 8],
       "tint": "#335263",
       "major": true,
       "stops": ["Yasnic’s room", "Common room"],
@@ -63,7 +77,7 @@
           "label": "A cold morning",
           "locator": "Chapter 1 · pp. 1–2",
           "note": "The god on the shelf has shrunk again. Yasnic has a single blanket to offer.",
-          "refs": [0],
+          "refs": [0, 8],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=cold" },
             { "label": "Follow the cloth", "hash": "#tyrant-philosophers-gift?item=own" }
@@ -75,10 +89,390 @@
           "label": "An extra blanket?",
           "locator": "Chapter 1 · pp. 3–5",
           "note": "Ellaime shakes her head. Yasnic imagines a poorer lodger losing a blanket to him.",
-          "refs": [0],
+          "refs": [0, 8],
           "links": [
             { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=refusal" },
             { "label": "Follow the cloth", "hash": "#tyrant-philosophers-gift?item=lodger" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ochelby’s expedition",
+      "note": "Return to the death reported at the end of the priest’s day. Ochelby has an impressive title and a guard. Follow the separate protection he thinks he carries in his satchel.",
+      "refs": [1, 10],
+      "tint": "#865037",
+      "major": true,
+      "stops": ["Anchorage taproom", "Inn doorway", "Wood edge", "Forest path", "Beasts’ approach", "Wood interior"],
+      "visits": [
+        {
+          "id": "wood/staff",
+          "place": "Anchorage taproom",
+          "label": "A staff",
+          "locator": "Ch. 2 · The Final Moments of Sage-Archivist Ochelby · the knock on the boards",
+          "note": "The arrival of the masked Indwellers silences the taproom. Their leader strikes the floor with a staff and receives cider at Langrice’s signal.",
+          "refs": [1, 10],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=staff" }
+          ]
+        },
+        {
+          "id": "wood/party",
+          "place": "Inn doorway",
+          "label": "No others",
+          "locator": "Ch. 2 · The Final Moments of Sage-Archivist Ochelby · who may travel",
+          "note": "Ochelby names himself and his retinue as the only people who will accompany the Indwellers. They leave the Anchorage together.",
+          "refs": [1, 10],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=party" }
+          ]
+        },
+        {
+          "id": "wood/threshold",
+          "place": "Wood edge",
+          "label": "Deep dark",
+          "locator": "Ch. 2 · The Final Moments of Sage-Archivist Ochelby · Nasely’s answer",
+          "note": "The Sage-Archivist checks with Nasely whether she can see through the trees. The dark gives neither of them a view to the other side.",
+          "refs": [1, 10],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=threshold" }
+          ]
+        },
+        {
+          "id": "wood/emerald",
+          "place": "Forest path",
+          "label": "Whose city?",
+          "locator": "Ch. 2 · The Final Moments of Sage-Archivist Ochelby · the question about Scrymisa",
+          "note": "Ochelby asks about Scrymisa. His guide recognises the Emerald Shore City but rejects his assumption that the Indwellers live there.",
+          "refs": [1, 10],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=emerald" }
+          ]
+        },
+        {
+          "id": "wood/doll",
+          "place": "Beasts’ approach",
+          "label": "A straw doll",
+          "locator": "Ch. 2 · The Final Moments of Sage-Archivist Ochelby · the satchel opened",
+          "note": "As the beasts approach, Ochelby reaches past his papers for the ward. His hand comes out holding a straw doll. He remembers leaving the bag unattended.",
+          "refs": [1, 10],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=doll" }
+          ]
+        },
+        {
+          "id": "wood/volley",
+          "place": "Wood interior",
+          "label": "Charred hides",
+          "locator": "Ch. 2 · The Final Moments of Sage-Archivist Ochelby · the marks on the hides",
+          "note": "The guards fire. Their bolts mark the beasts without stopping them. The creatures leave the Indwellers alone even as Ochelby demands help.",
+          "refs": [1, 10],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=volley" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "A stake and a sale",
+      "note": "A concealed gaming room and an exhibition under the eaves both turn on who can offer something of value. Follow what passes between hands and what gets mistaken for property.",
+      "refs": [1, 11, 12],
+      "tint": "#21605b",
+      "major": true,
+      "stops": ["Chaq room", "Gaming table", "Window on the Wood", "Chaq floor", "Exhibition attic", "Hanging boards"],
+      "visits": [
+        {
+          "id": "stakes/hidden",
+          "place": "Chaq room",
+          "label": "Lamps out",
+          "locator": "Ch. 3 · A Game of Chaq · the concealed door",
+          "note": "Langrice opens a door disguised in the wall. The players have put out their lights in the windowless room to avoid giving themselves away.",
+          "refs": [1, 11],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=hidden" }
+          ]
+        },
+        {
+          "id": "stakes/stake",
+          "place": "Gaming table",
+          "label": "Lacquered sticks",
+          "locator": "Ch. 3 · A Game of Chaq · Fleance reaches into his coat",
+          "note": "Pressed for a stake he can put on the table, Fleance produces a small bundle bound with writing in Pel. Langrice makes the connection to Ochelby.",
+          "refs": [1, 11],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=stake" }
+          ]
+        },
+        {
+          "id": "stakes/shudder",
+          "place": "Window on the Wood",
+          "label": "An interruption",
+          "locator": "Ch. 3 · A Game of Chaq · the Anchorage shakes",
+          "note": "A shock drives the players into the taproom. Langrice reaches the window in time to see a woman from the expedition and a creature outside.",
+          "refs": [1, 11],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=shudder" }
+          ]
+        },
+        {
+          "id": "stakes/missing",
+          "place": "Chaq floor",
+          "label": "Where is it?",
+          "locator": "Ch. 3 · A Game of Chaq · the scattered tiles",
+          "note": "Blackmane breaks up the game. Fleance scatters tiles and coin in a frantic search. Langrice pictures how many hands could have reached the ward.",
+          "refs": [1, 11],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=missing" }
+          ]
+        },
+        {
+          "id": "stakes/casket",
+          "place": "Exhibition attic",
+          "label": "Taking money",
+          "locator": "Ch. 4 · Ruslav in Love Again · the desk made of crates",
+          "note": "Ruslav arrives at the exhibition. Lemya sits beneath the sloping roof with a cash box, coins and writing materials on a desk improvised from crates.",
+          "refs": [1, 12],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=casket" }
+          ]
+        },
+        {
+          "id": "stakes/pictures",
+          "place": "Hanging boards",
+          "label": "The pictures",
+          "locator": "Ch. 4 · Ruslav in Love Again · Ruslav lifts the light",
+          "note": "A lantern brings the small landscapes close. Ruslav loves pictures of a kind he usually despises and turns back to Lemya thinking she made them.",
+          "refs": [1, 12],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=pictures" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "From the Reproach to the cells",
+      "note": "A warning about music goes with Lemya and Ruslav into the Reproach. A different condition follows Ruslav out of the street and into the Donjon.",
+      "refs": [2, 1, 3, 4],
+      "tint": "#565073",
+      "major": true,
+      "stops": ["Reproach", "Ruined court", "Gutter street", "Street crowd", "Soldiers’ path", "Donjon cell"],
+      "visits": [
+        {
+          "id": "vow/music",
+          "place": "Reproach",
+          "label": "An invitation",
+          "locator": "Ch. 17 · Mosaic: The Hospitality of the Varatsins · Lemya’s warning about belonging · see the Lemya entry",
+          "note": "Lemya warns her companions about feeling that they belong among the revels. Enjoyment itself can make a visitor stay in the haunted district.",
+          "refs": [2, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=music" }
+          ]
+        },
+        {
+          "id": "vow/dance",
+          "place": "Ruined court",
+          "label": "A last dance?",
+          "locator": "Ch. 18 · Ruslav in the Teeth · the thought of dancing · see the Ruslav entry",
+          "note": "Ruslav entertains the thought of joining the dance. The prospect of ending the evening there sounds delightful to him.",
+          "refs": [3, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=dance" }
+          ]
+        },
+        {
+          "id": "vow/faith",
+          "place": "Gutter street",
+          "label": "Only the faithful",
+          "locator": "Ch. 19 · Nihilostes Loses a Convert · the condition for healing · see the Yasnic entry",
+          "note": "Lemya brings Yasnic to the wounded Ruslav. The priest tells them he can heal only someone who accepts the obligations of the faith.",
+          "refs": [4, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=faith" }
+          ]
+        },
+        {
+          "id": "vow/convert",
+          "place": "Street crowd",
+          "label": "A convert",
+          "locator": "Ch. 19 · Nihilostes Loses a Convert · the convert tries to claim victory · see the Ruslav entry",
+          "note": "Ruslav thinks he has tricked priest and god into healing him. God takes the undertaking seriously and claims him as a follower.",
+          "refs": [3, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=convert" }
+          ]
+        },
+        {
+          "id": "vow/recoil",
+          "place": "Soldiers’ path",
+          "label": "The wounds return",
+          "locator": "Ch. 19 · Nihilostes Loses a Convert · a hand raised against a soldier · see the Ruslav entry",
+          "note": "Ruslav tries to push a soldier. His wounds open again. Yasnic explains how a violent act can undo the gift that just saved him.",
+          "refs": [3, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=recoil" }
+          ]
+        },
+        {
+          "id": "vow/bound",
+          "place": "Donjon cell",
+          "label": "One rule",
+          "locator": "Ch. 21 · Chains · the dispute underground · see the Yasnic entry",
+          "note": "Yasnic insists that the blessing and the prohibition form a single thing. Ruslav cannot keep the healing and discard the demand for peace.",
+          "refs": [4, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=bound" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "From custody to an uprising",
+      "note": "Track what the authorities think they can dispose of. A god can become ammunition, a group of prisoners can become bodies, and a hanged teacher can become a rallying cry.",
+      "refs": [4, 1, 5, 2, 6],
+      "tint": "#8b402f",
+      "major": true,
+      "stops": ["Interrogation", "Scaffold", "Anchorage cellar", "Cellar debate", "Gownhall gates", "Painting studio"],
+      "visits": [
+        {
+          "id": "rope/decant",
+          "place": "Interrogation",
+          "label": "A plea",
+          "locator": "Ch. 23 · Conversations About God · the threat of ammunition · see the Yasnic entry",
+          "note": "Threatened with the conversion of God into ammunition, Yasnic begs for his god’s survival on the ground that each has only the other.",
+          "refs": [4, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=decant" }
+          ]
+        },
+        {
+          "id": "rope/silk",
+          "place": "Scaffold",
+          "label": "A careful fitting",
+          "locator": "Ch. 26 · Dancing on Air · Hoyst adjusts the rope · see the Hoyst entry",
+          "note": "Hoyst asks after the prisoner’s comfort and calls attention to the silk. The executioner sounds like a tradesman proud of his service.",
+          "refs": [5, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=silk" }
+          ]
+        },
+        {
+          "id": "rope/wake",
+          "place": "Anchorage cellar",
+          "label": "A friend of Hoyst",
+          "locator": "Ch. 29 · The Price of Rope · Blackmane names the executioner · see the Hoyst entry",
+          "note": "People who remember hanging wake among bodies. Blackmane’s explanation brings Hoyst back into the story as an old acquaintance.",
+          "refs": [5, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=wake" }
+          ]
+        },
+        {
+          "id": "rope/refusalbelow",
+          "place": "Cellar debate",
+          "label": "No leader",
+          "locator": "Ch. 29 · The Price of Rope · the appeal to Ostravar · see the Lemya entry",
+          "note": "Lemya wants Ostravar to lead the students back at the Gownhall. His answer denies that she ever understood what he wanted.",
+          "refs": [2, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=refusalbelow" }
+          ]
+        },
+        {
+          "id": "rope/alive",
+          "place": "Gownhall gates",
+          "label": "He lives",
+          "locator": "Ch. 31 · The Day Gets Only Worse · Shantrov recognises the maestro · see the Shantrov Sirovar entry",
+          "note": "Shantrov cries out that Maestro Ostravar is alive. The news that was confined to a cellar becomes something students can repeat.",
+          "refs": [6, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=alive" }
+          ]
+        },
+        {
+          "id": "rope/blade",
+          "place": "Painting studio",
+          "label": "After the blow",
+          "locator": "Ch. 32 · Mosaic: Wings · the confession in the studio · see the Shantrov Sirovar entry",
+          "note": "Shantrov admits killing a man. The image of a blade losing its shine cuts across the exhilaration of finding Ostravar alive.",
+          "refs": [6, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=blade" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The dead and the living",
+      "note": "Follow two kinds of protection through the Rising. Ruslav tries to save people without striking anyone. At the Anchorage Langrice and Yasnic decide who can find shelter.",
+      "refs": [6, 1, 3, 7, 4],
+      "tint": "#375b74",
+      "major": true,
+      "stops": ["Ducal ruins", "Barricade", "Anchorage bar", "Taproom floor", "Shrine promised", "Anchorage return"],
+      "visits": [
+        {
+          "id": "inn/offer",
+          "place": "Ducal ruins",
+          "label": "One task",
+          "locator": "Ch. 35 · Past the Threshold · the voice among the dancers · see the Shantrov Sirovar entry",
+          "note": "A voice addresses Shantrov as Lord Sirovar and asks him to defer joining the dead until he has performed a task. He asks what it is.",
+          "refs": [6, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=offer" }
+          ]
+        },
+        {
+          "id": "inn/shield",
+          "place": "Barricade",
+          "label": "A living shield",
+          "locator": "Ch. 39 · Mosaic: The Dousing · the barricade and Ruslav’s later bargain · see the Ruslav entry",
+          "note": "Ruslav shields the wounded without hitting back. Students call him a healer. Later he and God describe the burden of looking after one another.",
+          "refs": [3, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=shield" }
+          ]
+        },
+        {
+          "id": "inn/passage",
+          "place": "Anchorage bar",
+          "label": "The Wood opens",
+          "locator": "Ch. 47 · Mosaic: Resurrections · the announcement at the bar · see the Langrice entry",
+          "note": "Langrice makes the ward available for passage to the people in the taproom. Blackmane cannot treat it as a private possession.",
+          "refs": [7, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=passage" }
+          ]
+        },
+        {
+          "id": "inn/mercy",
+          "place": "Taproom floor",
+          "label": "Let him live",
+          "locator": "Ch. 47 · Mosaic: Resurrections · Ruslav answers God · see the Ruslav entry",
+          "note": "God objects that curing Shantrov of the presence he welcomed might leave almost nothing of him. Ruslav argues for whatever life remains.",
+          "refs": [3, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=mercy" }
+          ]
+        },
+        {
+          "id": "inn/shrine",
+          "place": "Shrine promised",
+          "label": "An offer to God",
+          "locator": "Ch. 47 · Mosaic: Resurrections · Yasnic proposes a house · see the Yasnic entry",
+          "note": "Yasnic offers to carry a shrine on his back if God will help Shantrov and Lemya as far as possible. A portable home enters the bargain.",
+          "refs": [4, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=shrine" }
+          ]
+        },
+        {
+          "id": "inn/landlord",
+          "place": "Anchorage return",
+          "label": "A landlord",
+          "locator": "Ch. 49 · Another Round · the comparison at the inn · see the Yasnic entry",
+          "note": "Back at the Anchorage, Yasnic likens his shelter for many forgotten gods to a boarding house. The priest can almost call himself a landlord.",
+          "refs": [4, 1],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=landlord" }
           ]
         }
       ]
