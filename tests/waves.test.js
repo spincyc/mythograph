@@ -15,9 +15,14 @@ test("group assignments cover the register and all views exactly once", () => {
   assert.deepEqual(jobs.filter(j => j.waves.includes(1)).map(j => j.group), ["solar-cycle"]);
   assert.ok(!blocking({ level: "look", kind: "Long caption" }));
   assert.ok(blocking({ level: "must", kind: "Type over type" }));
+  assert.deepEqual(jobs.filter(j => j.waves.includes(2)).map(j => j.group), []);
+  const access = fs.readFileSync(path.resolve(__dirname, "../research/volume-review/reading-access.md"), "utf8");
+  const deferred = jobs.flatMap(j => j.works.filter(w => w.basis !== "direct").map(w => w.id));
+  assert.deepEqual([...access.matchAll(/<a id="([^"]+)"><\/a>/g)].map(m => m[1]).sort(), deferred.sort());
   for (const job of jobs) {
     const unresolved = job.works.filter(w => w.basis !== "direct").map(w => w.id);
     assert.equal(job.waves.includes(3), unresolved.length > 0);
+    assert.equal(job.research_paths.includes("research/volume-review/reading-access.md"), unresolved.length > 0);
     assert.ok(!job.assigned_visual_complement.flatMap(a => a.works || []).some(id => unresolved.includes(id)));
     assert.ok(job.research_paths.every(f => fs.existsSync(path.resolve(__dirname, "..", f))));
   }
@@ -39,8 +44,12 @@ test("a wave merges companion addresses in stable order and rejects cross-group 
   for (const id of ["a", "b"]) write("data/" + id + "/map.json", { id, companion: id });
   const a = { group: "a", maps: ["a"], works: { one: { sheet: "a", book: "One" } } };
   const b = { group: "b", maps: ["b"], works: { two: {
+    marks: [["I", "The gate", "A visitor arrives.", "observed"], ["II", "The door", "The host answers.", "observed"]],
     sheet: "b", book: "Two", basis: "direct", edition: "First edition", question: "Where?", opening: "Here.", field: ["Place", "Book Two"],
-  } }, plates: { two: { sources: [["First edition"]], events: [1, 2, 3, 4, 5].map(n => ["Part " + n, "Scene " + n, "Reading", 1]) } } };
+  } }, plates: { two: {
+    focus: "The visitor", limit: "Opening", sources: [["First edition", "https://example.org/first"]],
+    events: [1, 2, 3, 4, 5].map(n => ["Part " + n, "Scene " + n, "Reading", 1]),
+  } } };
   const changes = merge(root, [b, a]);
   assert.deepEqual(changes, merge(root, [a, b]));
   assert.deepEqual(JSON.parse(changes.get("data/collection.json").next).maps, ["a/map.json", "b/map.json"]);
@@ -49,6 +58,8 @@ test("a wave merges companion addresses in stable order and rejects cross-group 
   assert.throws(() => merge(root, [{ ...a, maps: ["b"] }]), /does not own/);
   assert.throws(() => merge(root, [{ ...b, plates: {} }]), /Missing research/);
   assert.throws(() => merge(root, [{ ...b, plates: { two: { ...b.plates.two, sources: [] } } }]), /Missing research/);
+  assert.throws(() => merge(root, [{ ...b, plates: { two: { ...b.plates.two, sources: [["First edition"]] } } }]), /Missing research/);
+  assert.throws(() => merge(root, [{ ...b, works: { two: { ...b.works.two, marks: [] } } }]), /Missing research/);
   assert.throws(() => merge(root, [{ ...b, group: "a" }]), /does not own/);
   assert.throws(() => merge(root, [{ ...a, maps: ["../wrong"] }]), /Invalid sheet/);
   write("patches/a.json", a);

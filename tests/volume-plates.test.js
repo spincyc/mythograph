@@ -124,7 +124,7 @@ test("kinship keeps contested parents beside accepted ones and leaves false clai
 
 test("works known only from notices or records say so and keep their sources", () => {
   const listed = books.filter(w => w.basis);
-  assert.equal(listed.length, 43);
+  assert.equal(listed.length, 15);
   for (const w of listed) {
     assert.equal(index.entries.find(e => e.id === w.id).form, "listed", w.id);
     assert.ok(w.aid.sources.length && w.marks.length, w.id);

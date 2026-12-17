@@ -344,6 +344,12 @@ Two critics trace the reversal when Scudamour intervenes to save Camilla’s dou
 
 **Another question** · What makes the Tower’s workforce look like a colony? Pair the Stingingman’s dragonfly motion on page 34 with the workers’ antlike haste on page 39. Mark both as comparisons and the beetles on the walls as pictures. None establishes a resident insect species. [The City of Lost Books · Scientific Humanists, part 2 · criticism on insect imagery, Fount 1983, pp. 34–39](https://thecityoflostbooks.glasgow.ac.uk/towards-an-iconography-of-the-twentieth-century-c-s-lewis-and-the-scientific-humanists-part-2/)
 
+**How could a chair in the year 3000 stop a time traveller?**
+
+**Textual evidence** · In the HarperOne excerpt (I, pp. 1–6), Orfieu asks how one particle could occupy a nose and a chair at the same moment. Ransom names the chronoscope on page 5. The excerpt stops before the demonstration. Swank’s later quotations concern a different puzzle, one body at two times (p. 66) and Scudamour’s command of the local language (p. 73). The fragment has no fixed place in the trilogy.
+
+[C. S. Lewis, The Dark Tower, HarperOne 2017, chapter I, pp. 5–6 · Orfieu distinguishes timelessness from seeing another time](https://www.christianbook.com/the-dark-tower-c-s-lewis/9780062643537/pd/643537) · [HarperOne · p. 3, the nose and the chair](https://g.christianbook.com/g/slideshow/6/643537/main/643537_6_exc.jpg) · [HarperOne · p. 5, Ransom names the instrument](https://g.christianbook.com/g/slideshow/6/643537/main/643537_8_exc.jpg) · [Swank, Glasgow doctoral thesis, chapter 5, page 156 on the exchange of consciousness](https://theses.gla.ac.uk/85231/1/2025swankphd.pdf#page=173)
+
 <a id="pilgrims-progress"></a>
 ## John Bunyan, The Pilgrim’s Progress
 

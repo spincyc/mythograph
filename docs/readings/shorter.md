@@ -144,6 +144,12 @@ Audible gives the nickname to trucker Bucephalus Troy. Stephenson names Old Gnar
 
 **Another question** · In the Enchanted Rock discussion, Stewart describes periodic showers of fictional dust. Compare how three worlds put the same material to use in spells, machinery or neither. This account of the setting gives no effects on local organisms. [GamesBeat · Sean Stewart interview on Enchanted Rock and the fictional showers](https://gamesbeat.com/neal-stephenson-co-turn-failed-magic-leap-ar-project-into-an-audible-drama/)
 
+**What could cost Troy his podcast?**
+
+**Textual evidence** · Audible’s 04:04 sample lets us hear Troy name Bamalot (00:24), ask Scurry to cover the dashcam (03:03) and react to the crash (03:10–03:23). At 03:47–03:55 Scurry dismisses the collision as a motive for silencing Troy. She blames his glimpse of another timeline. The sample leaves the podcast’s fate open and never names Old Gnarly.
+
+[Audible Originals · Austin Grossman, Neal Stephenson and Sean Stewart, New Found Land: The Long Haul · 04:04 audio sample](https://samples.audible.com/or/orig/001109/or_orig_001109_sample.mp3) · [Audible UK · New Found Land: The Long Haul, credits and synopsis](https://www.audible.co.uk/pd/New-Found-Land-The-Long-Haul-Audiobook/B096BJM9B4) · [GamesBeat · Dean Takahashi interviews Neal Stephenson and Sean Stewart on the three worlds](https://gamesbeat.com/neal-stephenson-co-turn-failed-magic-leap-ar-project-into-an-audible-drama/)
+
 <a id="shorter-works"></a>
 ## Stephenson’s short fiction, essays and public writing
 
@@ -206,6 +212,8 @@ Steven H Silver reports that Napier, Nkruma and the unnamed narrator recognize t
 
 **Another question** · In the Steampunk passage Duncan Lawie cites on page 361, the narrator declines to recount several hours. Mark that gap in the account and ask whose judgments survive it. Treat the 4Wheelers as a social group without assigning biological traits. [Duncan Lawie, Strange Horizons · Steampunk review quoting page 361](https://strangehorizons.com/wordpress/non-fiction/reviews/steampunk-edited-by-ann-and-jeff-vandermeer-and-extraordinary-engines-edited-by-nick-gevers/)
 
+[What the sources establish](../../research/volume-review/reading-access.md#tribes-of-the-pacific-coast)
+
 <a id="reading-517"></a>
 ### Jipi and the Paranoid Chip
 
@@ -244,6 +252,8 @@ The anthology index links breakfast and ballroom dancing to Cryptonomicon. Brita
 
 **Another question** · What does the diner enjoy and what does he struggle with? Pair his fondness for cereal with his awkward dancing in Dave Hook’s review of the anthology excerpt. Leave the competition tentative. One breakfast offers no evidence for a local food web. [Dave Hook · A Deep Look · Crunch in Disco 2000 · 2025 review](https://adeeplookbydavehook.wordpress.com/2025/03/19/iain-m-banks-neal-stephenson-short-fiction-by-two-writers-who-dont-publish-much-of-it/)
 
+[What the sources establish](../../research/volume-review/reading-access.md#crunch)
+
 <a id="reading-519"></a>
 ### Atmosphæra Incognita
 
@@ -281,6 +291,8 @@ Stephenson’s introduction describes an unnamed opening he intends to leave unf
 **Try it** · Filtering for new fiction returns Proudfoot once. Filtering for completed stories removes it.
 
 **Another question** · Asked about Proudfoot in a 2012 LAist interview, Stephenson imagines anonymous readers extending the story. A margin note can ask where his contribution ends. Any claim about species or habitat needs the published sentence itself, independent of imagined continuations. [LAist · Stephenson interview, question on Proudfoot and fan fiction](https://laist.com/news/entertainment/neal-stephenson-interview)
+
+[What the sources establish](../../research/volume-review/reading-access.md#under-constable-proudfoot)
 
 <a id="reading-521"></a>
 ### Smiley’s People
@@ -434,6 +446,10 @@ Both contents lists show 18 contributions after the introduction. The Guardian�
 
 **Encounters and relationships** · At Penang Botanical Gardens in Mother Earth, Mother Board, Stephenson recounts how roughly 2,800 of 70,000 Amazonian rubber seeds germinated at Kew. Trace the onward shipments to Sri Lanka and Penang with unweighted arrows. The account gives no split by destination and establishes no wild range. [Some Remarks · US edition preview on Perlego · Mother Earth, Mother Board, Penang Botanical Gardens](https://www.perlego.com/book/584518/some-remarks-essays-and-other-writing-pdf)
 
+**Textual evidence** · In the UK introduction Stephenson explains why he saved anecdotes from Mao Bell and kept the cable report whole. Follow the new essay Arsebestos from Cratchit’s seat to the writer’s treadmill, then find the Kew digression in the US preview. These passages cannot establish every editorial change.
+
+[Neal Stephenson · Some Remarks · Atlantic Books preview, contents, introduction and Arsebestos](https://www.perlego.com/book/3522764/some-remarks-pdf) · [Neal Stephenson · Some Remarks · William Morrow preview, contents and Mother Earth, Mother Board](https://www.perlego.com/book/584518/some-remarks-essays-and-other-writing-pdf)
+
 <a id="reading-529"></a>
 ### Why I Am a Bad Correspondent
 
@@ -471,5 +487,9 @@ On 4 July 2024 Stephenson credits Karen Laur with originating Whenere and promis
 **Try it** · The October row must place summer delivery on the left and the September 2026 publication forecast on the right. Neither row confirms publication.
 
 **Another question** · What do the Bigs compete for after the upheaval in Artefact? In his October 2025 sketch, Stephenson names water, copper, energy and GPUs. Link those resources to the twelve AI systems collectively. The sketch gives no individual consumption rates or biological lineages. [Neal Stephenson · Graphomane · 31 October 2025 · Artefact section · author’s account of the fictional setting](https://nealstephenson.substack.com/p/what-ive-been-up-to)
+
+**Textual evidence** · Read the opening of the D section on 31 October 2025 beside the 10 October 2026 post. A probable September publication becomes an announced 13 October release. The December Whenere post asks for testers and leaves a contest in prospect. Neither announcement reports the outcome.
+
+[Neal Stephenson · Graphomane · Whenere, 4 July 2024](https://nealstephenson.substack.com/p/whenere) · [Neal Stephenson · Graphomane · What I’ve been up to, 31 October 2025](https://nealstephenson.substack.com/p/what-ive-been-up-to) · [Neal Stephenson · Graphomane · D, 10 October 2026 · Comic Con and book tour](https://nealstephenson.substack.com/p/d) · [Neal Stephenson · Graphomane · Whenere, seeking intrepid play testers, 4 December 2026](https://nealstephenson.substack.com/p/whenere-seeking-intrepid-play-testers)
 
 [All reviews](README.md) · [By title](by-source.md)

@@ -81,6 +81,10 @@ Kay recalls Translations before discussing Italian history. His bibliography rea
 
 **Encounters and relationships** · In the Tigana afterword, Kay recalls turning Italy into the Palm and choosing olive groves and vineyards for atmosphere. Pair sketches of these cultivated landscapes beside the passage. Their presence in his imagined setting gives no basis for mapping crop ranges. [BrightWeavings · Tigana Afterword, 1999 · Kay’s account of shaping the Peninsula of the Palm](https://brightweavings.com/tiganaafterword/)
 
+**Textual evidence** · In the afterword, paragraphs 8–11 put Friel before Kundera. In the bibliography, paragraphs 9–10 reverse them. Kay cannot say why the play came back to mind, though he credits it above all for the magic that erases Tigana’s name. His afterword’s closing reservation rules out reading either sequence as a diary of composition.
+
+[Guy Gavriel Kay · Tigana Afterword, ¶10 · The Palm borrows Italy’s olive groves and vineyards](https://brightweavings.com/tiganaafterword/) · [Guy Gavriel Kay · Bibliography for Tigana · BrightWeavings, posted 29 January 2016](https://brightweavings.com/bibliography-for-tigana/) · [Guy Gavriel Kay · The Last Light of the Sun tour journal · BrightWeavings](https://brightweavings.com/books/last-light-of-the-sun-tour-journal/) · [Guy Gavriel Kay · Under Heaven tour journal · BrightWeavings](https://brightweavings.com/books/under-heaven-tour-journal/)
+
 <a id="reading-694"></a>
 ### Home and Away · Collected Writings
 
@@ -99,6 +103,8 @@ The Sutherland House paperback is listed for 22 June 2027. The preorder describe
 **Try it** · Searching Home and Away finds three records. Only the book carries the ISBN. Neither title match appears as a chapter.
 
 **Another question** · Which influences does the advance description name? Its second paragraph singles out Tolkien, Dorothy Dunnett and Alan Garner. List them as advertised subjects. Travel and exile appear there too, but the notice supplies no setting from which to draw a habitat. [Ernster · preorder description, paragraph 2 and edition details](https://www.ernster.com/en/detail/ISBN-9781834600154/Kay-Guy-Gavriel/Home-and-Away)
+
+[What the sources establish](../../research/volume-review/reading-access.md#home-and-away-collected-writings)
 
 <a id="editorial-and-screen"></a>
 <a id="reading-406"></a>
@@ -123,5 +129,7 @@ The March 1984 CBC schedule names Kay on part one. Attributing part two to Kay d
 **Try it** · Hiding York leaves the second radio writer unknown. Part one and the provisional television pairing stay visible.
 
 **Another question** · On 7 January 2007 Kay recalls a reporter turning the dragons on ship prows into creatures propelling the ships. Pair that anecdote with his March report of a Last Light screenplay draft to show which document supports each claim. Neither establishes dragons in the script. [Guy Gavriel Kay · Ysabel journal, 7 January and 24 March 2007 · author’s account](https://brightweavings.com/books/ysabel-journal/)
+
+[What the sources establish](../../research/volume-review/reading-access.md#kay-editorial-radio-and-screen-credits)
 
 [All reviews](README.md) · [By title](by-source.md)

@@ -244,6 +244,8 @@ Kobo and Backstory list 5 August 2027. Fantastic Fiction places the novella in I
 
 **Encounters and relationships** · In Profile’s advance synopsis, Reynard crosses the Wood’s boundary and discovers scientists engineered him for television. Diagram the Wood’s dependence on the producers. A dashed arrow from cancellation to threatened habitat loss leaves the outcome open. Reynard’s origin supplies no evolutionary lineage. [Profile via Apple Books · Publisher Description, crossing the boundary of the Wood](https://books.apple.com/us/book/reynard-triumphant/id6831746181)
 
+[What the sources establish](../../research/volume-review/reading-access.md#reynard-triumphant)
+
 <a id="made-things"></a>
 ## Made Things and Precious Little Things
 
@@ -392,6 +394,12 @@ Rebellion’s synopsis sends Don Pedro, his brother John, Jacques and Helena tow
 
 **Another question** · Who actually appears in the tavern exchange? Viola and Feste belong on the scene’s cast list. In the margin, record Viola’s claim that she speaks with angels and spirits most nights. Her account alone cannot establish a resident population in Illyria. [Expendable Mudge Muses Aloud · Viola and Feste, first passage quoted in the novella review](https://expendablemudge.blogspot.com/2016/08/even-in-cannons-mouth-fourth-novella-in.html?m=0)
 
+**What can Parolles, Benedick and the archer still do with their weapons after the wreck?**
+
+**Textual evidence** · Act I opens on an Illyrian shore in 1601. Follow Parolles from the wet cloth to Benedick’s offered hand, then listen for the voice that draws them to an archer. Milan remains an ambition in this scene.
+
+[Tchaikovsky · Act I, Illyria, 1601 · two survivors hear a voice and face a bow on the beach](https://samples.overdrive.com/?crid=d90dab0b-404f-4917-8cbb-c796a60fe01a&.epub-sample.overdrive.com)
+
 <a id="reading-675"></a>
 ### The Private Life of Elder Things
 
@@ -401,7 +409,7 @@ Checks [4 retain · document](../../research/verification-v7/tchaikovsky.md#shar
 
 **How do Tchaikovsky and Gauntlett each make the sea strange?**
 
-The 2016 contents give Tchaikovsky five of eleven stories. Reactor cites 2011 for Donald without identifying an earlier edition. SF Crowsnest reports marine specimens in Donald and a ship trapped in weed in Gauntlett’s Prospero and Caliban.
+The 2016 contents give Tchaikovsky five of eleven stories. Reactor cites 2011 for Donald. The copyright page assigns the 2011 reprint credit to Season of Sacrifice and Resurrection. SF Crowsnest reports marine specimens in Donald and a ship trapped in weed in Gauntlett’s Prospero and Caliban.
 
 **Records** · Link each story to its author and numbered place in this edition. Attach encounters to individual reviews and keep the blurb’s country houses at volume level.
 
@@ -410,6 +418,12 @@ The 2016 contents give Tchaikovsky five of eleven stories. Reactor cites 2011 fo
 **Try it** · Tchaikovsky lights up rows 1, 4, 6, 8 and 10. The trapped ship stays with Gauntlett in row 9.
 
 **Kinds and names** · In Reactor’s summary of Donald, the professor shows his interviewer a juvenile Xiphactinus. Give the specimen a cabinet label with the professor’s genus identification and life stage, leaving species and capture locality open. A single specimen cannot establish a range. [Reactor · Donald · interview in the study · critical summary](https://reactormag.com/you-can-learn-a-lot-from-ugly-fish-adrian-tchaikovskys-donald/)
+
+**How does a collector of fish turn an interrogation into a demand for action?**
+
+**Textual evidence** · The 2016 Alchemy Press Kindle sample gives all of Adrian Tchaikovsky’s Donald, from the byline at location 95 to the warning before Adam Gauntlett’s Pitter Patter at 202. At Hull three years of absence coexist with five letters and specimens. The copyright page at 33 identifies Season of Sacrifice and Resurrection as the sole reprint from 2011, correcting Reactor’s date for Donald. The contents at 70 credit Tchaikovsky with five stories. Only the first receives a direct reading here.
+
+[Tchaikovsky · Donald, the office cases · the narrator identifies a juvenile Xiphactinus without naming a species](https://read.amazon.com/kp/embed?asin=B01LJY091U) · [Reactor, You Can Learn a Lot From Ugly Fish, opening attribution of Donald](https://reactormag.com/you-can-learn-a-lot-from-ugly-fish-adrian-tchaikovskys-donald/) · [Alchemy Press, The Private Life of Elder Things, reproduced SF Crowsnest story reviews](https://alchemypress.wordpress.com/alchemy-publications/alchemy-collections/private-life-of-elder-things/)
 
 <a id="reading-676"></a>
 ### Noblesse Oblige
@@ -430,6 +444,8 @@ Rebellion, the print index and Tchaikovsky’s April 2018 announcement agree on 
 
 **Another question** · Who gets called a vampire? In his release announcement Tchaikovsky applies the label to both rivals in Bathory’s confrontation with Dracula. Face their names across the shared description, leaving species and descent open until a passage supplies evidence. [Tchaikovsky · Books to the future! · author announcement, opening release notes, 23 April 2018](https://www.goodreads.com/author_blog_posts/16708420-books-to-the-future)
 
+[What the sources establish](../../research/volume-review/reading-access.md#noblesse-oblige)
+
 <a id="reading-677"></a>
 ### Redemption’s Blade
 
@@ -448,6 +464,12 @@ The passages connect Celestaine’s quest to the harm done to the Aethani. Tchai
 **Try it** · Both defections appear during the war. Neither the victory nor the party’s departure receives a date.
 
 **Kinds and names** · Beside Celestaine’s pledge to Amkulyah, draw the Aethani’s wings in outline. The Kinslayer had the wings removed before sending the Aethani into iron mines. Label the loss as an injury and leave inheritance and eventual restoration open. [Adrian Tchaikovsky · Casting Call for Redemption’s Blade · author’s account of the pledge, 26 July 2018](https://www.goodreads.com/author_blog_posts/20718755-casting-call-redemption-s-blade)
+
+**Why can the sword that killed a dragon do so little for the prince under its skull?**
+
+**Textual evidence** · In chapter 1 Celestaine returns to Bladno with Nedlam and Heno. She renews her pledge under Vermarod’s skull. In chapter 3 she weighs the limits of a sword that cuts through bone. The opening leaves the cure unresolved.
+
+[Tchaikovsky · chapter 1, the balcony table · human pictures give the Aethani misleading feathered wings](https://samples.overdrive.com/?crid=71b10a08-e97e-404e-8dbf-4a305c3f28cf&.epub-sample.overdrive.com)
 
 <a id="reading-678"></a>
 ### Belts and Bracers
@@ -477,15 +499,21 @@ Checks [8 qualify · document](../../research/verification-v7/tchaikovsky.md#sha
 
 **How can Raised in Darkness open two story lists and mark just one debut?**
 
-Black Library credits Tchaikovsky’s debut in Inferno! Volume 6 and the reprint in its Warhammer 40,000 collection. Readers place the search for a missing investigator on Shargrin. The forum names Vulpern and Jerrin as visiting inquisitors. These details await confirmation in the story.
+Black Library credits Tchaikovsky’s debut in Inferno! Volume 6 and the reprint in its Warhammer 40,000 collection. The reprint opens with Vulpern and Jerrin at the interrogation. When Jerrin asks about Harghesh’s arrival, the story returns to his assignment on Shargrin.
 
 **Records** · Link one short story to two anthology entries. Record the byline, story position and source for each. Attribute plot claims separately.
 
 **Design** · Set the two contents lists side by side. Join their first story rows with a bracket bearing the shared byline. Mark the debut beside Volume 6 alone. Expand either entry to reveal the same reader notes beneath both lists.
 
-**Try it** · Hiding reader reports leaves two credits and one debut. Shargrin and both visitors disappear.
+**Try it** · Hide the reader reports. The two publication credits still mark one debut. The reprint supplies Shargrin and both inquisitors.
 
 **Encounters and relationships** · In a reader’s account of the closing interrogation, a farm manager values the cultists’ fieldwork while an inquisitor predicts the farmers will be eaten. Draw the reported labour with a solid line and the feared predation with a dotted arrow. Cult membership alone establishes no species. [FantLab · glaymore’s reader review of the closing interrogation, 17 July 2024](https://fantlab.ru/work1423893)
+
+**Why does a report about crops send two inquisitors racing to Shargrin?**
+
+**Textual evidence** · The reprint opens in an interrogation. Jerrin asks about Harghesh. In the next section, the investigation on Shargrin, Vulpern reads an old warning among the production figures. The dispatch raises a suspicion without proving guilt.
+
+[Tchaikovsky · Raised in Darkness, investigatory stage · Harghesh’s report prompts Vulpern and Jerrin to act](https://samples.overdrive.com/?crid=3583493b-2ab6-4b7a-b70f-56e9d2e5a752&.epub-sample.overdrive.com)
 
 <a id="reading-680"></a>
 ### Day of Ascension
@@ -496,7 +524,7 @@ Checks [9 retain · indirect](../../research/verification-v7/tchaikovsky.md#shar
 
 **How does the congregation that tests Davien’s faith offer Gammat Triskellian a way to oust his superiors?**
 
-Warhammer Community casts Triskellian as a reforming hero. Tchaikovsky describes his interest in experimenting on cultists. The review gives Davien family ties and doubts. These accounts leave the opening scene order unverified.
+Warhammer Community casts Triskellian as a reforming hero. Tchaikovsky describes his interest in experimenting on cultists. The reviewer discusses Davien’s family ties and doubts. The opening chapters take us from Triskellian at the hearing to Davien and her family.
 
 **Records** · Link both observers to one Congregation of the Divine Union on Morod. Record scribe as Davien’s occupation and servant as her cover, each with its source.
 
@@ -505,6 +533,12 @@ Warhammer Community casts Triskellian as a reforming hero. Tchaikovsky describes
 **Try it** · Opening the publisher’s hero description leaves both viewpoints visible. Both roles still lead to one Davien.
 
 **Kinds and names** · As Morod’s workers await their promised angels, give the expected visitors one entry with two labels. Reveal the publisher’s identification of Tyranids behind a spoiler control. The footnote establishes neither Davien’s knowledge nor a species classification for the congregation. [Warhammer Community · Genestealer Cults, Black Library synopsis and fourth footnote](https://www.warhammer-community.com/en-gb/articles/WnDsJT8s/warhammer-40000-faction-focus-genestealer-cults/)
+
+**What cost does Triskellian spot in Tan’s promise of faster production?**
+
+**Textual evidence** · The sample puts Triskellian at the hearing in chapter 1 and turns to Davien in chapter 2. Tan’s estimates concern three different quantities. His award tells us nothing about the outcome of the proposed work.
+
+[Tchaikovsky · chapter 1, Tan’s petition and chapter 2, Davien’s family · the priesthood and workers face different risks](https://samples.overdrive.com/?crid=d20012d6-2c29-4880-ac3b-23432ce7b565&.epub-sample.overdrive.com)
 
 <a id="reading-681"></a>
 ### A Taste of Lightning
@@ -525,6 +559,8 @@ The issue preview and anthology contents establish one Age of Sigmar story. Inde
 
 **Encounters and relationships** · In Schattra’s account of the opening negotiation, Krult considers eating the refugees before Celarais offers a feast. Sketch two dashed paths from his band to possible meals. Neither path records consumption or establishes a diet for all ogors. [Schattra in Les Archives Infinies · Intrigue, opening negotiation · reader summary](https://wiki.legiodraconis.fr/index.php?title=A_Taste_of_Lightning)
 
+[What the sources establish](../../research/volume-review/reading-access.md#a-taste-of-lightning)
+
 <a id="reading-682"></a>
 ### The Long and Hungry Road
 
@@ -543,6 +579,12 @@ In a reader’s transcription Magus Bartilam appeals to the hive, realises he is
 **Try it** · Selecting the reprint preserves one appeal. Hiding the synopsis removes the defenders’ fear but leaves Bartilam’s discovery visible.
 
 **Encounters and relationships** · As the fleet descends after Bartilam’s appeal, the passage reduces both devotion and resistance to biomass. Join cultists and opponents to one consumer in a feeding diagram. Their allegiances identify social groups and supply no basis for splitting them into species. [r/40kLore · Bartilam’s appeal and the fleet’s descent, reader transcription](https://www.reddit.com/r/40kLore/comments/17h6s21)
+
+**What does Bartilam hear in a signal that means food to the fleet?**
+
+**Textual evidence** · The second story in Blood of the Imperium follows a fleet towards Chertes. Its sensors register food before Bartilam calls the tenements to prayer. The later scene in which a creature seizes him remains a reader transcription.
+
+[Tchaikovsky · Blood of the Imperium, story two · the fleet responds to signs of life above Chertes](https://samples.overdrive.com/?crid=2b0d0a2e-c5f4-43f0-acbe-0b26ced88f11&.epub-sample.overdrive.com)
 
 <a id="reading-683"></a>
 ### Web of Ruin
@@ -563,6 +605,12 @@ Black Library ties the hunt to leadership. A reader’s transcription reveals Ve
 
 **Kinds and names** · At the outset of the hunt, Black Library identifies the quarry as a Chaos-tainted arachnarok. Give the spider a field card and the Tarantulos Brood a separate note on seeking mutagens. Their wish to resemble a spider god supplies no evidence of shared descent. [Black Library via Apple Books · The Story, publisher synopsis](https://books.apple.com/cz/book/web-of-ruin/id6472039584)
 
+**Why does Vexen claim leadership just after the dead Broodmaster’s spiders escape him?**
+
+**Textual evidence** · The Black Library Kindle opening at location 20 places the ambush near the exhausted workings Vexen calls Many Sockets. The spiders leave Oruthir’s cloak despite Vexen’s attempt to claim them. In the final spread beginning at 28 he answers Elmeash and declares he will be Broodmaster. The later argument about Garat-Ulm comes from a reader transcription. The sample ends before any answer to his claim.
+
+[Tchaikovsky · Web of Ruin, Oruthir’s cloak · Vexen reaches for the fleeing spiders before claiming the title of Broodmaster](https://read.amazon.com/kp/embed?asin=B0CN7FJDWD) · [Black Library on Apple Books, Web of Ruin, title and leadership contest](https://books.apple.com/cz/book/web-of-ruin/id6472039584) · [r/AoSLore, Web of Ruin, Vexen’s exchange with Kankrot and Elmeash](https://www.reddit.com/r/AoSLore/comments/1qoafqa/excerpt_web_of_ruin_chaos_is_hope/)
+
 <a id="reading-684"></a>
 ### Written in Stars
 
@@ -582,6 +630,12 @@ Black Library’s synopsis sends Irixi to observe the sky at a Seraphon tower in
 
 **Another question** · Why do allies misunderstand each other at first contact? Tchaikovsky describes Irixi and the human witch hunter weighing different priorities within one alliance. Compare their aims at this encounter. Sigmarite allegiance tells us nothing about inherited traits. [Warhammer Community · Tchaikovsky interview, question on Irixi in Written in Stars](https://www.warhammer-community.com/en-gb/articles/htmsx5mm/adrian-tchaikovsky-interview-writing-the-seraphon-in-starseers-ruin/)
 
+**Why does Acamatl reconsider the pupil he had pictured tending plants?**
+
+**Textual evidence** · The Black Library Kindle sample opens at location 19 with Acamatl’s opinion of Small Irixi. The gardens at 29 seem to offer the skink his future. In the final spread beginning at 41, the exhausted teacher calls Irixi to Sek’atta’s chamber, where fragments of prophecy line the walls. The sample stops before the encounter with humans at the tower in Ghyran.
+
+[Tchaikovsky · Written in Stars, opening, the senior Starseers · an exhausted interpreter must decide which pupil can share his work](https://read.amazon.com/kp/embed?asin=B0DM1V12CD) · [Black Library, Written in Stars, Ghyran and the tower](https://www.blacklibrary.com/all-products/eshort-written-in-stars-eng-2024.html) · [Warhammer Community, Tchaikovsky interview on the Seraphon, Irixi’s first contact](https://www.warhammer-community.com/en-gb/articles/htmsx5mm/adrian-tchaikovsky-interview-writing-the-seraphon-in-starseers-ruin/)
+
 <a id="reading-685"></a>
 ### On the Shoulders of Giants
 
@@ -597,9 +651,15 @@ Publisher accounts agree that the ogor and the injured officer must guide surviv
 
 **Design** · Stack Rosforth above Slobda on the left. A brace spanning both names points to the survivors under the verb guide. A separate arrow from the skaven marks pursuit. Select the injury beside Rosforth to compare both accounts while the brace stays visible.
 
-**Try it** · Both names must remain attached to the duty of rescue. Neither account should produce a retirement date or a confirmed arrival.
+**Try it** · Compare Rosforth’s old view from the gun with his perch on Slobda’s back. Neither the loss of his legs nor his new duties establish a retirement date or a confirmed arrival.
 
 **Encounters and relationships** · In a reader’s excerpt from chapter nine, twelve humans shelter with a hungry Slobda in a cellar. Draw the food shortage in solid lines and the passage’s wider explanation of ogor travel through resource depletion in dotted lines. Leave migration routes uncharted. [r/AoSLore · reader transcription attributed to chapter nine, cellar recollection](https://www.reddit.com/r/AoSLore/comments/1jbjf8l/excerpt_on_the_shoulders_of_giants_an_ogor_has_to/)
+
+**How does Slobda give Rosforth a better view than he had at his gun?**
+
+**Textual evidence** · In chapter 1 of the title novella, compare the shield at Rosforth’s gun with the rail above Slobda’s back. Her way of stooping keeps him upright. His account distinguishes the loss of his legs from the end of his service.
+
+[Tchaikovsky · On the Shoulders of Giants, chapter 1 · Slobda bends her knees to steady Rosforth](https://samples.overdrive.com/?crid=321924dc-78ab-4aa9-8725-1ee06238aaa5&.epub-sample.overdrive.com)
 
 <a id="reading-686"></a>
 ### Starseer’s Ruin
@@ -619,5 +679,11 @@ The publisher’s synopsis gives Irixi a shattered wall prophecy, Vael Scar-Helm
 **Try it** · Switching title sources changes one label without adding a promotion, a fourth seeker or a route between realms.
 
 **Another question** · Tchaikovsky describes moments when apparent allies struggle to understand one another. Set two questions side by side. How does a Skink see a human, and how does a Stormcast see a Saurus? Reserve answers for direct scenes and keep faction labels separate from species. [Warhammer Community · Tchaikovsky interview on favourite parts of the novel](https://www.warhammer-community.com/en-gb/articles/htmsx5mm/adrian-tchaikovsky-interview-writing-the-seraphon-in-starseers-ruin/)
+
+**How can Vael remember two different enemies while a third climbs the wall?**
+
+**Textual evidence** · Part 1, chapter 1 cuts between two descents. At the second, Vael’s memories of orruks and the dead compete with the rats he sees. His confusion leaves the order of earlier battles open.
+
+[Tchaikovsky · part 1, chapter 1, Vael · Crosillan challenges the order to fight in the temple](https://samples.overdrive.com/?crid=8918a30f-aa0d-4f66-92d1-1bad0e335a51&.epub-sample.overdrive.com)
 
 [All reviews](README.md) · [By title](by-source.md)

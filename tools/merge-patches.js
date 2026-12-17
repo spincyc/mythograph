@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { isDeepStrictEqual: same } = require("node:util");
+const { validatePlate } = require("../engine/plates");
 
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const json = v => JSON.stringify(v, null, 2) + "\n";
@@ -51,9 +52,11 @@ function merge(root, patches) {
         throw Error("Invalid work patch " + id);
       if (patch.basis === "direct" && row.basis) {
         const evidence = plates[id];
-        const events = evidence?.events?.filter(e => evidence.sources?.[e[3] - 1]) || [];
-        if (events.length < 5 || !patch.field || !patch.opening || !patch.question || !patch.edition)
+        const events = evidence?.events?.filter(e => evidence.sources?.[e[3] - 1]?.[1]) || [];
+        if (events.length < 5 || !Array.isArray(patch.marks) || patch.marks.length < 2 ||
+          !patch.field || !patch.opening || !patch.question || !patch.edition)
           throw Error("Missing research for " + id);
+        validatePlate(evidence, id);
       }
       Object.assign(row, patch);
       if (row.basis === "direct") delete row.basis;

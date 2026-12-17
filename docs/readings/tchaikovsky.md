@@ -239,6 +239,12 @@ Mouse Reads Books credits refugees with founding the city in the title story. In
 
 **Descent and its limits** · In The Naturalist, Russell describes a Beetle scientist delighted by a link between Spider and Scorpion kinden. Draw a dotted bracket for his reported kinship claim. Keep the animals and the peoples distinct. The review supplies no lineage for either. [Vinca Russell in SFcrowsnest · review of The Naturalist in A Time for Grief](https://sfcrowsnest.info/tales-of-the-apt-volume-2-a-time-for-grief-by-adrian-tchaikovsky-book-review/)
 
+**Where can Varmen break a line of Ants who share thoughts?**
+
+**Textual evidence** · NewCon counts the introduction, so The Last Ironclad is item eight and the seventh story. On pp. 19–21 of Tchaikovsky’s 2011 web edition, Varmen breaks the Ant line where fighters from Sarn and Kes meet. He can only guess why Tasky chose that mix of fighters.
+
+[Adrian Tchaikovsky · The Last Ironclad, pp. 19–20 · the Ants’ shared thoughts stop at the bounds of kinship](https://web.archive.org/web/20161220071025/http://shadowsoftheapt.com/wp-content/uploads/2011/05/the-last-ironclad.pdf) · [Adrian Tchaikovsky · The Last Ironclad, publication note and story link, 21 May 2011](https://www.goodreads.com/author_blog_posts/1225285-new-story-as-promised-the-last-ironclad) · [NewCon Press · A Time for Grief, contents, item 8](https://www.newconpress.co.uk/info/book.asp?id=87)
+
 <a id="reading-615"></a>
 ### For Love of Distant Shores
 
@@ -258,6 +264,12 @@ NewCon credits Fosse as chronicler. A reviewer traces the postwar invitation to 
 
 **Encounters and relationships** · For Cities of Silver, cut through a submerged city in Lake Limnia. Show spider webs holding an air pocket around the inhabited space, with lake water outside. Tchaikovsky’s description supports this local habitat without implying that the residents breathe water. [Amazing Stories · Tchaikovsky interview on his strangest settings · Cities of Silver](https://amazingstories.com/2023/05/unexpected-questions-with-adrian-tchaikovsky/)
 
+**Why does a hole in the city remind Fosse of Collier’s diving sphere?**
+
+**Textual evidence** · In Cities of Silver, pp. 5 and 26 of the 2011 web edition, Fosse uses the first dive to explain why Scolaris still holds air above a breach. Tchaikovsky presents her account as popular adventure writing in Collegium. Her guess about repair time remains untested.
+
+[Adrian Tchaikovsky · Cities of Silver, pp. 27–28 · Donarvan joins the two pockets of air so Fosse can hear him](https://web.archive.org/web/20170104123637/http://shadowsoftheapt.com/wp-content/uploads/2011/07/phinagler-Cities-of-Silver.pdf) · [Adrian Tchaikovsky · Cities of Silver, Fosse’s readership and story link, 6 July 2011](https://www.goodreads.com/author_blog_posts/1353820-new-story-cities-of-silver) · [Worlds Without End · For Love of Distant Shores, novella contents](https://www.worldswithoutend.com/novel.asp?id=29089)
+
 <a id="reading-616"></a>
 ### The Scent of Tears
 
@@ -276,6 +288,12 @@ NewCon credits Keris McDonald with the second of eleven stories. The Wasp-kinden
 **Try it** · Searching the title returns the anthology and McDonald’s story separately. Selecting Tchaikovsky highlights only rows one and eleven.
 
 **Habitats and boundaries** · In God of Profound Things, a captain narrates a passenger’s search for deep-sea creatures. Use an inset to place the vessel in the undersea setting and label the passenger’s quarry as sought. The review confirms neither a sighting nor a depth range. [Birmingham Science Fiction Group · Carol Goodwin’s December 2018 review of The Scent of Tears · closing story](https://www.birminghamsfgroup.org.uk/reviews7.html)
+
+**What brings Uctebri into the firelight, and what keeps him there?**
+
+**Textual evidence** · In Adrian Tchaikovsky’s Old Blood, Kindle locations 87–139, Uctebri follows two magicians and misses a third traveller. A shove brings him to the fire. Julaea’s decision to give her name keeps him there. The suspicion that she laid a trap remains his own. Keris McDonald wrote the separate title story.
+
+[Adrian Tchaikovsky · Old Blood, Kindle locations 87 and 113 · Uctebri hides at the edge of the lamplight until a shove exposes him at the travellers’ fire](https://read.amazon.com/kp/embed?asin=B07HHFDJDF) · [NewCon Press · The Scent of Tears, contents and bylines](https://www.newconpress.co.uk/info/book.asp?id=117)
 
 <a id="echoes-of-the-fall"></a>
 ## Echoes of the Fall
@@ -338,6 +356,12 @@ The synopsis links displacement to lost memory and custom. Shyri’s correction 
 **Try it** · The prologue places Maniye’s discovery on former Horse land and Loud Thunder’s stand on the coast. Both locations survive when you hide reader reports. Searching either name for the Champion still finds one row.
 
 **Another question** · Who counts as wildlife on the Plains? In Ola G’s account, the invaders collect children before realizing that attackers in animal form could be the children’s parents. Pair the sighting with the revised interpretation to show how a species list would preserve the original mistake. [Ola G, Re-enchantment Of The World · review of the advance across the Plains](https://reenchantmentoftheworld.blog/2018/06/20/adrian-czajkowski-the-hyena-and-the-hawk-2018/)
+
+**Why does Hesprec hesitate to call the Oldest Kingdom home?**
+
+**Textual evidence** · The prologue places the camp Maniye found on former Horse land and Loud Thunder’s fight on the northern coast. In chapter one, follow Hesprec from the empty camp to the lip of the basin. What she takes for mist stays put in sunlight. She sees no movement in the city, but cannot tell who might still live there. The river expedition comes first on the page. No shared clock connects it to the riders’ descent, and Asman’s landing at Umethret is still a plan.
+
+[OverDrive sample · chapter 1, Atahlan and the war-barge. How does Esumit help Tecumet say goodbye twice?](https://samples.overdrive.com/?crid=27b4a543-7b4e-499c-81f1-67ed5f30e619&.epub-sample.overdrive.com) · [Hillsborough County Public Library Cooperative · Read a sample, ISBN 9781509830282](https://hcplc.overdrive.com/media/12051634)
 
 <a id="children-of-time"></a>
 ## Children of Time
@@ -520,6 +544,10 @@ On preview pages 59–61 the girl warns her mother before the crew reports a bre
 
 **Kinds and names** · At the page 60 reveal, open a key comparing the Architect’s crystalline spines, Castigar body segments and crablike Hannilambra outlines in the creators’ designs. Mark optional Hannilambra screens and paint as additions. Similar silhouettes alone establish no ancestry. [Geek Vibes Nation · Tchaikovsky’s character notes and Collins’s sketches for the Architect, Castigar and Hannilambra](https://geekvibesnation.com/salvations-child-character-designs-mike-collins-adrian-tchaikovsky/)
 
+**Textual evidence** · The siren on page 7 sounds before the woman opens her eyes. On page 59 the child warns first. One panel later the crew reports a breach. A page turn reveals the Architect. Page 61 names Xavi but leaves the crew’s question unanswered. The earlier captions on pages 8–10 and 40 give no date for this warning.
+
+[Tchaikovsky and Mike Collins, Salvation’s Child, Comixology preview pp. 59–61 at The Dragon’s Cache](https://dragoncache.blogspot.com/2026/05/salvations-child-preview.html) · [Graham Baines, review at downthetubes · includes Tchaikovsky and Collins’s opening pages 7–10](https://downthetubes.net/in-review-salvations-child-by-adrian-tchaikovsky/) · [Tchaikovsky and Collins, Salvation’s Child · ScreenRant preview, pp. 35–40, the Castigar offer](https://screenrant.com/salvations-child-adrian-tchaikovsky-graphic-novel-preview/) · [Geek Vibes Nation · Tchaikovsky’s character notes and Collins’s sketches for the Architect, Castigar and Hannilambra](https://geekvibesnation.com/salvations-child-character-designs-mike-collins-adrian-tchaikovsky/)
+
 <a id="dogs-of-war"></a>
 ## Dogs of War
 
@@ -582,6 +610,12 @@ The synopsis credits Martian crews with answering Earth’s appeal. In chapter 2
 
 **Development and transformation** · Beside the wagon in chapter 3, Deacon counts eleven pups and learns that eleven years have passed since his own procedures. Draw his transformation into a Bioform beside the pups’ open futures. Neither a survival rate nor a standard maturation time follows. [Everand · Bee Speaker, chapters 2 and 3, Cricket and Deacon · novel preview](https://www.everand.com/book/871608143/Bee-Speaker)
 
+**Did the Factory tell Deacon to lift the wagon, or did he choose to help?**
+
+**Textual evidence** · In chapter 2 Cricket fits a wooden wedge while the dog holds up the wagon. Chapter 3 lets us hear Deacon distinguish an automatic reply from a command. He loses Bellman’s channel and then finds Admin unreachable. The preview ends without settling whether anyone ordered the lift or what broke contact.
+
+[Adrian Tchaikovsky · Bee Speaker, Everand preview, chapter 3 · Deacon’s years since his first procedures and his count of the pups](https://www.everand.com/book/871608143/Bee-Speaker) · [Adrian Tchaikovsky · Dogs of War series, Bee Speaker synopsis on the appeal from Earth](https://adriantchaikovsky.com/dogs-of-war-series.html)
+
 <a id="tyrant-philosophers"></a>
 ## The Tyrant Philosophers
 
@@ -640,9 +674,15 @@ Bloomsbury brings Loret by boat to Alkhalend, capital of Usmai. The synopsis giv
 
 **Design** · Set two columns under Alkhalend. In the official register a solid line joins Loret to Angilly. In the midnight register align Gil with Angilly and put an open circle for the second opposite Loret. Select either name for the resident to light both entries. Open the circle to inspect what the publisher promises.
 
-**Try it** · The boat belongs only to Loret. Selecting midnight reveals one scheduled duel and no result.
+**Try it** · The boat belongs only to Loret. Compare the appointment in the synopsis with Gil’s Best Diplomacy, where Gil kills Tarcomir and the guards take her away.
 
 **Another question** · How does wealth follow the cliff face? Zhou describes aristocrats living high among waterfalls and poorer residents at sea level. Draw a cross-section of Alkhalend to show social rank by elevation, leaving biome boundaries unmarked for lack of evidence. [Isabella Zhou, Foreword Reviews · cliffside city paragraph, critical review](https://www.forewordreviews.com/reviews/days-of-shattered-faith/)
+
+**Where does Gil regain her freedom, and how much of the rescue did Loret plan?**
+
+**Textual evidence** · In Fresh Off the Boat, Loret refuses to stand second. Gil makes it her first duty. Gil’s Best Diplomacy ends with Gil’s arrest. In Gil Behind Bars the two women meet at the prison doors. Loret’s explanation back at Slate House leaves her plan uncertain. These three passages cover only the opening of the novel.
+
+[Tchaikovsky, Fresh Off the Boat · Loret reads social rank in the crowded street outside Slate House](https://samples.overdrive.com/?crid=a38fdeca-2674-47b8-8f02-ecbd88c56c89&.epub-sample.overdrive.com) · [Digital Downloads Ohio · Days of Shattered Faith · Read a sample, ISBN 9781035901517](https://clc.overdrive.com/media/10654430)
 
 <a id="reading-635"></a>
 ### Lives of Bitter Rain
@@ -662,6 +702,12 @@ Published after Days of Shattered Faith, the novella leads into it. Bloomsbury l
 **Try it** · Either spelling finds one childhood entry. Only Loret’s separate arrival in Days carries a boat symbol.
 
 **Another question** · Why does Angilly’s rise seem so swift? Sam Tyler describes her time in a state orphanage and the years between promotions. Draw breaks where the narrative skips ahead, leaving room for the years of work that a smooth curve of development would conceal. [SFBook · Sam Tyler’s review, orphanage and chapter gaps](https://sfbook.com/lives-of-bitter-rain.htm)
+
+**How does Angilly get out when the refectory’s only door fills with fire?**
+
+**Textual evidence** · In A Fire out of Season, paragraphs 16–27, Angilly’s father pushes her through a high window after fire blocks the only door. She learns later that he helped another child. The sample reaches the mud outside the garrison. Her later postings lie beyond this passage.
+
+[Tchaikovsky, A Fire out of Season · paragraphs 1, 7 and 19 trace the bell Angilly finally hears](https://samples.overdrive.com/?crid=c8bb0b0f-ccb7-4799-8910-65d50281a7fc&.epub-sample.overdrive.com) · [Miami-Dade Public Library System · Lives of Bitter Rain · Read a sample, ISBN 9781035911455](https://mdpls.overdrive.com/media/11882453)
 
 <a id="reading-636"></a>
 ### Pretenders to the Throne of God
@@ -700,6 +746,8 @@ Bloomsbury schedules the UK edition for 11 February 2027. Advance descriptions d
 **Try it** · The Grove stays uncrossed under all three selections. Only a cited scene could establish its fate.
 
 **Another question** · Bloomsbury’s synopsis recalls Orlandt fleeing into the Grove, now threatened with destruction. A gateway diagram can ask what escape route Ilmar could lose. The synopsis gives no habitat boundaries or species for the Wood beyond. [Bloomsbury UK · preorder synopsis, landmarks and Orlandt paragraphs](https://www.bloomsbury.com/uk/grave-of-perfection-9781035914999/)
+
+[What the sources establish](../../research/volume-review/reading-access.md#the-grave-of-perfection)
 
 <a id="expert-system"></a>
 ## The Expert System
@@ -762,5 +810,7 @@ Apple Books and Fantastic Fiction repeat the same premise. Mother, a living hill
 **Try it** · Opening both listings leaves one pending volume and no journey to Mother.
 
 **Encounters and relationships** · Alongside Mother’s summons, the publisher describes Brakkers leaving their territories. A small behavioural note can pair Brakkers with territorial abandonment. Leave the destination, cause and extent unknown. The synopsis supplies no locations for a range map. [Apple Books · Publisher Description, paragraph on Handry’s mediation · advance synopsis](https://books.apple.com/py/book/the-expert-systems-fall/id6847180278?l=en-GB)
+
+[What the sources establish](../../research/volume-review/reading-access.md#the-expert-systems-fall)
 
 [All reviews](README.md) · [By title](by-source.md)

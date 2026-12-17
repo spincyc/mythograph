@@ -1,0 +1,140 @@
+# Readings awaiting primary evidence
+
+These 15 [reading guides](../../docs/readings/README.md) still open on research notes. A notice may describe a scene. A register may identify a publication, an edition or a credit. Each entry below explains what the sources establish and which passage is missing.
+
+An excerpt can support an illustrated reading when it supplies at least five distinct observations that readers can locate in the text, panels or recording. Keep the reading within the excerpt. For an anthology, identify the contribution and its author.
+
+<a id="a-taste-of-lightning"></a>
+### A Taste of Lightning
+
+Notice · Adrian Tchaikovsky · [Reading guide](../../docs/readings/worldbooks.md#reading-681)
+
+Conquest Unbound lists A Taste of Lightning between I, Behemat and The Offering under Greenskins and Gargants. Both the OverDrive preview and the Kindle sample end before Tchaikovsky’s contribution. White Dwarf 478 confirms the byline while the reported bargain still lacks a passage from the story.
+
+[Conquest Unbound · Greenskins and Gargants, contents · OverDrive ebook sample](https://samples.overdrive.com/?crid=86428c95-4432-49f1-a9f6-128759a6f346&.epub-sample.overdrive.com) · [Warhammer Community, White Dwarf preview, A Taste of Lightning](https://www.warhammer-community.com/en-gb/articles/muzpCiI4/white-dwarf-preview-enter-the-killzone-with-this-months-kill-team-special/) · [Conquest Unbound · Kindle sample through location 855](https://read.amazon.com/kp/embed?asin=B0BJFJRMZC)
+
+<a id="noblesse-oblige"></a>
+### Noblesse Oblige
+
+Notice · Adrian Tchaikovsky · [Reading guide](../../docs/readings/worldbooks.md#reading-676)
+
+The ebook contents put Noblesse Oblige after the prologue and Bogi Takács’s story. The sample reaches Takács’s text. Its contents and the print listing at page 67 locate Tchaikovsky’s contribution, but neither shows Bathory’s challenge.
+
+[Dracula, Rise of the Beast · contents and part one · OverDrive ebook sample](https://samples.overdrive.com/?crid=d71d44a7-e3c6-4f86-b795-35d010282d22&.epub-sample.overdrive.com) · [FantLab, Dracula anthology, third entry at page 67](https://fantlab.ru/edition220632)
+
+<a id="reynard-triumphant"></a>
+### Reynard Triumphant
+
+Register · Adrian Tchaikovsky · [Reading guide](../../docs/readings/worldbooks.md#reading-667)
+
+Tchaikovsky calls The Hungry Gods the eighth Terrible Worlds novella and the first in Innovations. Fantastic Fiction puts the ninth, Preaching to the Choir, in Transformations. That makes Reynard provisionally second in Innovations and tenth overall. Profile’s advance description ends with a proposed heist. It gives no passage showing how Reynard might save the Wood.
+
+[Adrian Tchaikovsky · Terrible, terrible worlds, opening paragraphs on The Hungry Gods](https://adriantchaikovsky.com/terrible-terrible-worlds-news.html) · [Fantastic Fiction · Preaching to the Choir, series heading and number](https://www.fantasticfiction.com/t/adrian-tchaikovsky/preaching-to-the-choir.htm) · [Fantastic Fiction · Reynard Triumphant, series heading and number](https://www.fantasticfiction.com/t/adrian-tchaikovsky/reynard-triumphant.htm) · [Kobo · Solaris ebook 9781806493807, release scheduled for 5 August 2027](https://www.kobo.com/us/en/ebook/reynard-triumphant) · [Profile via Apple Books · Reynard Triumphant, final paragraph of the publisher’s description](https://books.apple.com/us/book/reynard-triumphant/id6831746181)
+
+<a id="the-expert-systems-fall"></a>
+### The Expert System’s Fall
+
+Register · Adrian Tchaikovsky · [Reading guide](../../docs/readings/tchaikovsky.md#reading-640)
+
+Apple Books gives 28 September 2027 as the expected release. Its publisher description and the synopsis for book three at Fantastic Fiction both end with the crisis facing Handry. Mother calls to him, but neither listing gives his answer. Tchaikovsky’s series page covers the first two novellas. No passage from the third could be verified.
+
+[Apple Books · Pre-order and Publisher Description, Mother’s summons](https://books.apple.com/py/book/the-expert-systems-fall/id6847180278?l=en-GB) · [Fantastic Fiction · The Expert System’s Fall, series position and synopsis](https://www.fantasticfiction.com/t/adrian-tchaikovsky/expert-systems-fall.htm) · [Adrian Tchaikovsky · The Expert System, introduction and books](https://adriantchaikovsky.com/the-expert-system-series.html)
+
+<a id="the-grave-of-perfection"></a>
+### The Grave of Perfection
+
+Register · Adrian Tchaikovsky · [Reading guide](../../docs/readings/tchaikovsky.md#reading-637)
+
+Bloomsbury’s UK preorder for 11 February 2027 distinguishes the demolished Gownhall from the threatened Grove in the second paragraph of its description. Tchaikovsky’s closing paragraphs in The Long Road Back to Ilmar discuss the return. Neither gives the scene of Istri’s commission or the Grove’s fate.
+
+[Bloomsbury UK, The Grave of Perfection, date and description](https://www.bloomsbury.com/uk/grave-of-perfection-9781035914999/) · [Tchaikovsky, The Long Road Back to Ilmar, 11 February 2026, nine-year interval](https://www.bloomsbury.com/uk/discover/articles/features/the-tyrant-philosophers-series-the-long-road-back-to-ilmar/)
+
+<a id="kay-editorial-radio-and-screen-credits"></a>
+### Guy Gavriel Kay’s editorial, radio and screen credits
+
+Register · Guy Gavriel Kay · [Reading guide](../../docs/readings/kayextras.md#reading-406)
+
+CBC lists Eric Peterson as Steven on both 4 and 11 March 1984. Only the first Sunday’s listing names Kay as writer. York credits Kay on folder (7), titled Truscott part II. The 1986 volume’s contents pair The Darkest Hour (p. 33) with the partial name “Guy Gavriel”. The script and recording would settle how closely the print version matches the radio play. The television byline still awaits the episode’s own credits.
+
+[CBC Radio Guide · Sunday Stereo Theatre, 4 March 1984, 7.05](https://www.worldradiohistory.com/CANADA/CBC-Radio-Guide/CBC-1984-03.pdf#page=19) · [CBC Radio Guide · Sunday Stereo Theatre, 11 March 1984, 7.05](https://www.worldradiohistory.com/CANADA/CBC-Radio-Guide/CBC-1984-03.pdf#page=24) · [York University · Truscott files, 2009-030/051 (6) and (7)](https://archivesfa.library.yorku.ca/serieslist/S00444.556.htm) · [CBC Radio Guide · September 1986, advertisement for The Scales of Justice, volume II, edited by George Jonas](https://www.worldradiohistory.com/CANADA/CBC-Radio-Guide/CBC-Radio-Guide-1986-09.pdf#page=31) · [The Scales of Justice, volume II · CBC Enterprises, 1986, Google Books contents listing for p. 33](https://books.google.com/books/about/The_Scales_of_Justice.html?id=IpshAQAAMAAJ) · [IMDb · Regina vs. Truscott, television episode, writers](https://www.imdb.com/title/tt1505675/fullcredits/)
+
+<a id="home-and-away-collected-writings"></a>
+### Home and Away · Collected Writings
+
+Register · Guy Gavriel Kay · [Reading guide](../../docs/readings/kayextras.md#reading-694)
+
+Ernster lists the Sutherland House paperback (ISBN 9781834600154) for 22 June 2027. Its description names subjects but gives no contents or sample. Kay’s opening note traces his online essay to Toronto and Zagreb. The University of Manitoba records a separate Winnipeg talk in 2025. The shared title cannot establish a reprint.
+
+[Ernster · Home and Away, paperback preorder](https://www.ernster.com/en/detail/ISBN-9781834600154/Kay-Guy-Gavriel/Home-and-Away) · [Guy Gavriel Kay · Home and Away, opening note · BrightWeavings](https://brightweavings.com/globe/) · [University of Manitoba · Home and Away, 18 November 2025](https://umanitoba.ca/arts/community-and-partners) · [Winnipeg recording · chapter list, Kay’s remarks at 11:04](https://www.youtube.com/watch?v=NrKd1jRP_X0)
+
+<a id="the-justice-of-one"></a>
+### The Justice of One
+
+Register · James Islington · [Reading guide](../../docs/readings/series.md#reading-492)
+
+In December 2025 and December 2026, Islington reports reaching 150,000 words on successive drafts. His second report gives the size of November’s cut but no scene from those 25,000 words. He aims to finish the manuscript in 2027. Simon & Schuster, Queens Public Library’s OverDrive catalogue and Apple Books list only the first two volumes.
+
+[James Islington · Hierarchy, Book 3, December 2025 and December 2026 updates](https://www.jamesislington.com/updates.html#hierarchy3) · [Simon & Schuster · Hierarchy, Latest Book in Series and reading order](https://www.simonandschuster.com/series/Hierarchy) · [Queens Public Library · Hierarchy ebooks in reading order on OverDrive](https://queenslibrary.overdrive.com/search/seriesId?query=1486707&sortBy=readingOrder) · [Apple Books · Hierarchy, Books 1 and 2](https://books.apple.com/us/book-series/hierarchy/id1660605435)
+
+<a id="morality-tale"></a>
+### Morality Tale
+
+Register · Mark Lawrence · [Reading guide](../../docs/readings/series.md#reading-690)
+
+In First Lines! the single sentence under Morality Tale lets Radick rule out a rug being beaten before he turns a corner. The cause of the sound remains hidden. Lawrence gives The Donkey as the special edition title. His catalogue link and the reader index point to different volumes, and the rest of the fragment remains unchecked.
+
+[Mark Lawrence · First Lines! · Short Stories, Morality Tale](https://www.marklawrence.buzz/2022/02/first-lines.html) · [Mark Lawrence · Patreon catalogue, Morality Tale · alternate title and origin](https://www.patreon.com/marklawrenceauthor/posts/patreon-books-174561235) · [That Thorn Guy · Short stories of Jorg Ancrath · special editions](https://thatthornguy.com/short-stories-2/)
+
+<a id="the-bigger-bastard"></a>
+### The Bigger Bastard
+
+Register · Mark Lawrence · [Reading guide](../../docs/readings/series.md#reading-692)
+
+FantLab lists The Bigger Bastard after the novel in Grim Oak’s 2023 Emperor of Thorns. The press describes the limited edition and its five illustrations without naming the supplement or printing a passage from it. The reader index points to The Broken Binding as well. The narrator and opening page remain unverified.
+
+[FantLab · Emperor of Thorns, Grim Oak Press · contents item 2](https://fantlab.ru/edition396667) · [Grim Oak Press · Emperor of Thorns Limited Edition · book description and binding details](https://grimoakpress.com/products/emperor-of-thorns-limited-edition) · [That Thorn Guy · Short stories of Jorg Ancrath · special editions](https://thatthornguy.com/short-stories-2/)
+
+<a id="unholy-ghost"></a>
+### Unholy Ghost
+
+Notice · Mark Lawrence · [Reading guide](../../docs/readings/series.md#reading-691)
+
+The contents of Grimdark Magazine 40 place Lawrence’s story between Lock and Key and Project Starship. The Kindle sample ends during Angela Slatter’s Little Mermaid, In Passing. The account of an emperor’s simulation entering a machine to protect an heir comes from Victoria Silverwolf’s review. The narrator’s own version remains unchecked.
+
+[Grimdark Magazine 40 · Kindle sample, contents and locations 356–387](https://read.amazon.com/kp/embed?asin=B0DJBSZ8NC) · [Adrian Collins · Grimdark Magazine issue 40 · The line-up, fiction item 3](https://www.grimdarkmagazine.com/celebrate-ten-years-of-grimdark-magazine-with-issue-40/) · [Victoria Silverwolf · Tangent Online review of Grimdark 40 · Unholy Ghost](https://tangentonline.com/e-market-quarterly/grimdark-40-october-2024/)
+
+<a id="we-could-be-heroes"></a>
+### We Could Be Heroes · attribution check
+
+Register · Mark Lawrence · [Reading guide](../../docs/readings/series.md#reading-693)
+
+Lawrence names Jorg alongside We Could Be Heroes in the Unbroken Q&A. In the introduction to his September 2026 interview with Doug Hulick he mentions a Snorri story for the same anthology without a title. The planned contents credit Lawrence in third place. No passage confirms whether the two accounts concern the same story.
+
+[Mark Lawrence · Unbroken Q&A · comment on Jorg and the title](https://www.reddit.com/r/Fantasy/comments/1nod636/comment/nftlrc5/) · [Mark Lawrence · The unfinished trilogy · 16 September 2026, paragraph on Peter Orullian](https://www.marklawrence.buzz/2026/09/the-unfinished-trilogy.html) · [FantLab · Unbroken · planned contents item 3](https://fantlab.ru/edition500206)
+
+<a id="crunch"></a>
+### Crunch
+
+Register · Neal Stephenson · [Reading guide](../../docs/readings/shorter.md#reading-518)
+
+The British catalogue dates the Sceptre anthology to 1998. Quarante-Deux places the French translation on pages 355–364 of J’ai lu’s 2001 edition. Neither record supplies the passage needed to compare the breakfast with Cryptonomicon.
+
+[Open British National Bibliography, Disco 2000, London, Sceptre, ISBN 0340707712](https://obnb.uk/p11316083-disco-2000) · [Quarante-Deux · Neal Stephenson · Crunch in Disco 2000, J’ai lu no. 5798](https://www.quarante-deux.org/exliibris/oeuvres/s/Neal_Stephenson/) · [Dave Hook · A Deep Look · Crunch in Disco 2000 · 2025 review](https://adeeplookbydavehook.wordpress.com/2025/03/19/iain-m-banks-neal-stephenson-short-fiction-by-two-writers-who-dont-publish-much-of-it/)
+
+<a id="tribes-of-the-pacific-coast"></a>
+### Excerpt from the Third and Last Volume of ‘Tribes of the Pacific Coast’
+
+Notice · Neal Stephenson · [Reading guide](../../docs/readings/shorter.md#reading-516)
+
+Tachyon lists Stephenson’s story in Steampunk. In Strange Horizons, Duncan Lawie quotes the narrator withholding several hours on page 361. The account of how the party uses the mall comes from Steven H Silver’s review. The surrounding story remains unverified.
+
+[Tachyon Publications · Steampunk · contents](https://tachyonpublications.com/product/steampunk/) · [Black Gate on the expedition to the mall](https://www.blackgate.com/2018/10/31/birthday-reviews-neal-stephensonsexcerpt-from-the-third-and-last-volume-of-tribes-of-the-pacific-coast/) · [Duncan Lawie, Strange Horizons · Steampunk review quoting page 361](https://strangehorizons.com/wordpress/non-fiction/reviews/steampunk-edited-by-ann-and-jeff-vandermeer-and-extraordinary-engines-edited-by-nick-gevers/)
+
+<a id="under-constable-proudfoot"></a>
+### Under-Constable Proudfoot
+
+Register · Neal Stephenson · [Reading guide](../../docs/readings/shorter.md#reading-520)
+
+The UK contents place Proudfoot between the two Wired reports. The introduction describes an unnamed, unfinished sentence and Publishers Weekly supplies the title. The Perlego previews omit the sentence itself, and a listener’s transcription remains unchecked against the book.
+
+[Some Remarks, Stephenson’s introduction and contents, UK edition](https://www.perlego.com/book/3522764/some-remarks-pdf) · [Publishers Weekly · Some Remarks · opening review paragraph](https://www.publishersweekly.com/978-0-06-202443-5) · [LibraryThing · mahsdad’s 2022 thread · listening notes on Some Remarks](https://www.librarything.com/topic/338077)

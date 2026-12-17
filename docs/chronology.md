@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 4,776 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 4,963 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1079 connections, including 185 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1116 connections, including 194 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -160,6 +160,17 @@ The reader’s **Links** view lets you inspect 1079 connections, including 185 j
 | [The Home and the World](#home-world) | chronicle | 1 book | 36 | 10 |
 | [Les Liaisons dangereuses](#liaisons) | clock | 1 book | 47 | 9 |
 | [The Thousand and One Nights](#thousand-nights) | clock | 1 book | 50 | 5 |
+| [The Culture · Linter’s choice](#culture-earth) | chronicle | 1 book | 11 | 3 |
+| [Bear Head](#dogs-of-war-bear-head) | chronicle | 1 book | 15 | 3 |
+| [Bee Speaker](#dogs-of-war-bee-speaker) | chronicle | 1 book | 16 | 3 |
+| [Dogs of War](#dogs-of-war) | chronicle | 1 book | 16 | 3 |
+| [The Hyena and the Hawk](#echoes-of-the-fall-basin) | chronicle | 1 book | 21 | 2 |
+| [The Expert System](#expert-system) | chronicle | 2 books | 27 | 11 |
+| [Salvation’s Child](#final-architecture-child) | chronicle | 1 book | 19 | 2 |
+| [Tomorrow, the Killing](#low-town-locket) | warp · narrative | 1 book | 14 | 3 |
+| [She Who Waits](#low-town-tin) | chronicle | 1 book | 16 | 3 |
+| [Days of Shattered Faith](#tyrant-philosophers-gate) | chronicle | 1 book | 16 | 2 |
+| [Lives of Bitter Rain](#tyrant-philosophers-window) | chronicle | 1 book | 16 | 2 |
 
 <!-- /guide -->
 
@@ -1654,5 +1665,116 @@ Night 34 runs across the volume break. Shahrazad introduces Anis al-Jalis on I p
 A night measures the telling alone. Counting the imagined marriage adds a fifth level to four tellings. The count belongs to this selection and ends at the opening of Night 35.
 
 [Source 1](<https://www.gutenberg.org/cache/epub/51252/pg51252-images.html>) · [Source 2](<https://www.gutenberg.org/cache/epub/51775/pg51775-images.html>)
+
+<a id="culture-earth"></a>
+## [The Culture · Linter’s choice](../data/culture-earth-timeline/geography.json)
+
+The numbers mark pages of the title novella quoted by Roberts, Norman and Raymer. Follow Linter’s reasons for staying, Sma’s objections and the Mind’s defence of his freedom.
+
+Each step counts one quoted passage. Gaps between quotations have no measured duration. The hand belongs to Sma’s account. Its possible meaning as a refusal belongs to Norman.
+
+[Source 1](<https://www.academia.edu/4271206/Culture_al_Subjectivities_the_constitution_of_the_self_in_Iain_M_Bankss_Culture_texts>) · [Source 2](<https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=141>) · [Source 3](<https://www.words-and-dirt.com/words/review-iain-m-banks-the-state-of-the-art/>) · [Source 4](<https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=165>) · [Source 5](<https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=254>) · [Source 6](<https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=142>)
+
+<a id="dogs-of-war-bear-head"></a>
+## [Bear Head](../data/dogs-of-war-bear-head-timeline/geography.json)
+
+Part I, chapter 1 follows Jimmy from a torn canopy to the quarters underground. The truck registers air pressure in the scurf fields. Jimmy checks his rental only when the Cloud reconnects.
+
+Steps count passages. A night interrupts the return. No calculation of travel time follows from the spacing. The publisher’s account of Honey supplies no moment on this trip.
+
+[Source 1](<https://www.everand.com/book/619152565/Bear-Head>)
+
+<a id="dogs-of-war-bee-speaker"></a>
+## [Bee Speaker](../data/dogs-of-war-bee-speaker-timeline/geography.json)
+
+Chapter 2 follows Cricket’s repair. Chapter 3 hands the account to Deacon on the road. The eleven years belong to a reply about Deacon’s past. The eleven pups are his count in the cart.
+
+Each step locates a passage. Neither narrator says how long the repair took. The preview breaks off before it can establish why the channels failed.
+
+[Source 1](<https://www.everand.com/book/871608143/Bee-Speaker>)
+
+<a id="dogs-of-war"></a>
+## [Dogs of War](../data/dogs-of-war-timeline/geography.json)
+
+Read chapter 1 in the order Rex hears the reports. Bees gives four readings of swarm integrity. Chapter 2 then looks back at Rex through another person’s eyes.
+
+One step is one passage. The unnamed speaker’s recollection has no date here. Master confirms the location without explaining who the people are.
+
+[Source 1](<https://www.everand.com/book/619152484/Dogs-of-War>)
+
+<a id="echoes-of-the-fall-basin"></a>
+## [The Hyena and the Hawk](../data/echoes-of-the-fall-basin-timeline/geography.json)
+
+Read the prologue’s account of the camp first. On the barge, Venat challenges what Asman has heard. On the other side of the Tsotec, Hesprec tests her own first impression of the city.
+
+The barge casts off. Asman’s disembarkation at Umethret is still a plan. The riders begin their descent without reaching the city in this view.
+
+The spaces count selected moments in reading order. No common clock joins the two journeys. The prologue lists defenders without dating their encounters.
+
+[Source 1](<https://samples.overdrive.com/?crid=27b4a543-7b4e-499c-81f1-67ed5f30e619&.epub-sample.overdrive.com>)
+
+<a id="expert-system"></a>
+## [The Expert System](../data/expert-system-timeline/geography.json)
+
+Read Brother in the order Handry tells it. Chapter 2 opens with a hunter finding Sethr dead, then goes back ten days to Handry trying the same berries. At Orovo eight days measure the clearing of Harboons.
+
+Champion opens with a different community. Lena catches Bain on the brink of sleep. Half an hour later they are in the ready room. After the shore survey, compare two ways of reckoning a decade before following the appeal from Tsuno.
+
+Steps follow passages and reports. Breaks leave the intervals open. Macmillan counts ten years from family separation and a reviewer from priesthood. The two accounts give no shared starting date. Graf’s call reaches Orovo without establishing a visit to Tsuno.
+
+[Source 1](<https://www.abebooks.it/9781250197566/Expert-Systems-Brother-1-TCHAIKOVSKY-1250197562/plp>) · [Source 2](<https://books.google.com/books?id=lgRHDwAAQBAJ&pg=PT41&vq=Orovo>) · [Source 3](<https://books.google.com/books?id=lgRHDwAAQBAJ&pg=PT46&vq=Orovo>) · [Source 4](<https://www.blackgate.com/2021/02/07/wandering-a-monster-ridden-world-the-expert-systems-brother-by-adrian-tchaikovsky/>) · [Source 5](<https://www.everand.com/book/600389429/The-Expert-System-s-Champion>) · [Source 6](<https://us.macmillan.com/books/9781250766380/theexpertsystemschampion/>) · [Source 9](<https://thesouthernbooksellerreview.org/the-expert-systems-champion-by-adrian-tchaikovsky/>) · [Source 8](<https://www.goodreads.com/book/show/50663061-the-expert-system-s-champion>) · [Source 7](<https://www.publishersweekly.com/9781250766397>)
+
+<a id="final-architecture-child"></a>
+## [Salvation’s Child](../data/final-architecture-child-timeline/geography.json)
+
+The captions on pages 8–10 measure backwards from the opening alarm. Page 40 looks ahead to three years with the Castigar. On pages 59–61 a single page turn separates the warning from the sight of the Architect.
+
+Spacing counts selected moments. The excerpts leave two gaps and give no date for Xavi’s warning.
+
+[Source 1](<https://downthetubes.net/in-review-salvations-child-by-adrian-tchaikovsky/>) · [Source 2](<https://screenrant.com/salvations-child-adrian-tchaikovsky-graphic-novel-preview/>) · [Source 3](<https://dragoncache.blogspot.com/2026/05/salvations-child-preview.html>)
+
+<a id="low-town-locket"></a>
+## [Tomorrow, the Killing](../data/low-town-locket-timeline/geography.json)
+
+Chapter 1 opens with Warden waiting. The letter came yesterday. Edwin says his daughter has been gone two days. His report of the quarrel sends the telling further back.
+
+Chapter 1 ends in the street. Chapter 2 resumes in Low Town and takes Warden through the empty bar to the voices behind it.
+
+The steps show order only. Edwin believes Rhaine left voluntarily. His description of Roland’s death tells us what the quarrel concerned. It leaves the facts of the death open.
+
+[Source 1](<https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub>)
+
+<a id="low-town-tin"></a>
+## [She Who Waits](../data/low-town-tin-timeline/geography.json)
+
+The order follows disclosure. Karl repeats an alarm near noon in chapter 1. After Wren’s lesson in chapter 2, Warden leaves a bar around dinner time in chapter 3 and visits the Professor.
+
+The rounds and Mazzie’s lesson intervene between the flat and the walk north beside the canal. The Professor names possible sellers. No visit to either follows in chapter 3.
+
+A step is a passage. The two reports about Reinhardt’s daughter have no common clock. A childhood epidemic enters the telling when Warden hears the name of the drug.
+
+[Source 1](<https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub>)
+
+<a id="tyrant-philosophers-gate"></a>
+## [Days of Shattered Faith](../data/tyrant-philosophers-gate-timeline/geography.json)
+
+In three chapters from the opening sample the Resident first has to order Loret to help. At the prison she finds her aide already there. Select the last mark to see what Gil learns only at home.
+
+Fresh Off the Boat, Gil’s Best Diplomacy and Gil Behind Bars. The arrest and the cellar lie on either side of the break. The return to Slate House happens between scenes.
+
+Follow the passages in order. The break skips The Shadow of the Throne. The distances between marks say nothing about the hours of the night.
+
+[Source 1](<https://samples.overdrive.com/?crid=a38fdeca-2674-47b8-8f02-ecbd88c56c89&.epub-sample.overdrive.com>)
+
+<a id="tyrant-philosophers-window"></a>
+## [Lives of Bitter Rain](../data/tyrant-philosophers-window-timeline/geography.json)
+
+A Fire out of Season · opening sample. Start with the unreliable bell. The first warning anyone acts on is an officer’s cry. Angilly can hear the bell again once the only door is lost.
+
+The door admits the fire. Angilly’s father takes her to a high window. Paragraph 26 gives her later knowledge of his next act.
+
+Count paragraphs from the opening toll. The spacing follows the telling. In paragraph 26 we look ahead to the infirmary, then return to the mud outside the wall. The unreliable clock cannot time the escape.
+
+[Source 1](<https://samples.overdrive.com/?crid=c8bb0b0f-ccb7-4799-8910-65d50281a7fc&.epub-sample.overdrive.com>)
 
 <!-- /guide -->

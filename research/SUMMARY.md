@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 529 briefs with structured evidence. Start with the [Wave 42 register](verification-v7/register.md) for the current decisions and a directory of all 235 groups.
+Spoilers throughout. The [index](INDEX.json) pairs 529 briefs with structured evidence. The [Wave 42 register](verification-v7/register.md) records the earlier decisions for all 235 groups. The [reading guides](../docs/readings/README.md) link later passages and corrections. See [readings awaiting primary evidence](volume-review/reading-access.md) for the remaining gaps and the sources checked for each title.
 
 ## Wave 42 corrections
 

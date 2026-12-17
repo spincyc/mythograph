@@ -46,13 +46,15 @@ function packets({ worlds, works }, findings) {
     const missing = rows.filter(w => !destination(w) || destination(w) === "study" && !w.sheet);
     const jobs = missing.filter(w => !w.basis);
     const repair = issues.some(blocking);
+    const deferred = rows.some(w => w.basis);
     const researchPaths = [groups.get(group).target, ...index.filter(d => d.targets?.some(id => targets.has(id)))
       .flatMap(d => [d.path, d.brief])].filter(f => f?.startsWith("research/") && fs.existsSync(path.resolve(__dirname, "..", f)));
+    if (deferred) researchPaths.push("research/volume-review/reading-access.md");
     return {
       group, subject, category: category[subject], works: details, existing_sheets: ids, review_findings: issues,
       plate_data_path: plate, research_paths: [...new Set(researchPaths)].sort(),
       readings: "docs/readings/" + subject + ".md",
-      waves: [...(repair ? [1] : []), ...(jobs.length ? [2] : []), ...(rows.some(w => w.basis) ? [3] : [])],
+      waves: [...(repair ? [1] : []), ...(jobs.length ? [2] : []), ...(deferred ? [3] : [])],
       assigned_visual_complement: [...sheets.map(w => ({ id: w.id, form: w.geography.archetype || w.geography.chart })),
         ...(jobs.length ? (forms.find(([, names]) => names.split(" ").includes(group))?.[0] || "board").split(" ")
           .map(form => ({ form, works: jobs.map(w => w.id) })) : [])],

@@ -149,6 +149,8 @@ Islington announced the title in December 2025 at 150,000 words. December 2026 r
 
 **Another question** · What changed between drafts? In December 2026 Islington reports cutting a 25,000-word section in November without describing its contents. Annotate the cut beside draft two. A habitat sketch would require a passage from this volume locating a creature in its surroundings. [James Islington · Hierarchy Book 3 · December 2025 through December 2026 author updates](https://www.jamesislington.com/updates.html)
 
+[What the sources establish](../../research/volume-review/reading-access.md#the-justice-of-one)
+
 <a id="broken-empire"></a>
 ## The Broken Empire
 
@@ -306,6 +308,12 @@ Lawrence counts Solomon as the fourth Jorg story he wrote. His catalogue places 
 
 **Another question** · What is Jorg told about the infant presented to him? John Mauro’s review reports a claim that Jorg fathered the child. Put the claim beside the encounter and leave the family tree unchanged until the story itself establishes parentage. [John Mauro, Before We Go Blog · Deep Cuts, Solomon review](https://beforewegoblog.com/broken-empire/)
 
+**How does one word in Makin’s warning make Jorg’s example about a baby personal?**
+
+**Textual evidence** · Lawrence prints seven paragraphs of Solomon before his commentary. Jorg begins with an exception to a rule about a baby. In the last line Makin relays a claim and a threat at the gates. The pronoun “yours” leaves paternity open. The catalogue identifies Unbound II as the anthology, despite “Unbroken II” in the post’s introduction.
+
+[Mark Lawrence · Solomon, first page, paragraphs 4–6 · Jorg infers a stamp’s size from a phrase about his kingdom](https://www.marklawrence.buzz/2022/10/critiquing-my-own-first-pages-solomon.html) · [Mark Lawrence · Patreon catalogue, Solomon · writing order and publication in Unbound II](https://www.patreon.com/marklawrenceauthor/posts/patreon-books-174561235)
+
 <a id="reading-690"></a>
 ### Morality Tale
 
@@ -324,6 +332,8 @@ Lawrence identifies The Donkey as the Broken Binding title of a fragment he salv
 **Try it** · Searching The Donkey returns one story outside both Road Brothers lists, with no page number or confirmed host volume.
 
 **Another question** · In the opening, Radick hears a noise like a rug being beaten and rules that out before rounding the corner. A sketch of the blind corner can separate what he hears from what he can see. The alternate title alone cannot establish an animal sighting. [Mark Lawrence · First Lines! · Morality Tale opening sentence](https://www.marklawrence.buzz/2022/02/first-lines.html)
+
+[What the sources establish](../../research/volume-review/reading-access.md#morality-tale)
 
 <a id="reading-691"></a>
 ### Unholy Ghost
@@ -344,6 +354,8 @@ Grimdark Magazine credits Mark Lawrence in issue 40. His December 2024 note tent
 
 **Another question** · How does the emperor’s voice acquire a body? Silverwolf’s review describes a simulated mind moving from a shared virtual world into a buried machine to protect an heir. Carry one narrator mark across two panels. The transfer supplies no evidence of biological descent. [Tangent Online · Victoria Silverwolf’s review of Grimdark 40 · Unholy Ghost transfer scene](https://tangentonline.com/e-market-quarterly/grimdark-40-october-2024/)
 
+[What the sources establish](../../research/volume-review/reading-access.md#unholy-ghost)
+
 <a id="reading-692"></a>
 ### The Bigger Bastard
 
@@ -363,6 +375,8 @@ Lawrence tentatively counts the story among four omissions from Road Brothers. T
 
 **Another question** · FantLab lists The Bigger Bastard second, after the novel, in Grim Oak Press’s 2023 Emperor of Thorns. Give this edition its own row beside The Broken Binding’s. Those catalogue entries tell readers where to look, while a habitat map would require a passage from the story itself. [FantLab · Emperor of Thorns, Grim Oak Press 2023 · catalogue contents item 2](https://fantlab.ru/edition396667)
 
+[What the sources establish](../../research/volume-review/reading-access.md#the-bigger-bastard)
+
 <a id="reading-693"></a>
 ### We Could Be Heroes · attribution check
 
@@ -381,6 +395,8 @@ In the Unbroken Q&A Lawrence explicitly pairs the title with Jorg, strengthening
 **Try it** · Selecting Snorri highlights only the blog row. Solomon remains under Unbound II.
 
 **Another question** · The anthology Q&A traces Lawrence’s title to a Bowie song and his musical nod to Peter Orullian. A title note can explain that choice. The comment supplies no scene from which to draw a habitat. [Mark Lawrence · Unbroken Q&A on r/Fantasy · author comment on the title](https://www.reddit.com/r/Fantasy/comments/1nod636/comment/nftlrc5/)
+
+[What the sources establish](../../research/volume-review/reading-access.md#we-could-be-heroes)
 
 <a id="library-trilogy"></a>
 ## The Library Trilogy
@@ -462,6 +478,12 @@ Lawrence confirms Tabula Rasa as the addition. Its catalogue names Livira and Ar
 **Try it** · Returns alone dims Returns and About Pain. Adding Overdue leaves only Tabula Rasa bright.
 
 **Encounters and relationships** · Munro’s account of Overdue follows one cat known by different names at three bookshops, including Marie’s in Edinburgh. Link a single animal to three reported haunts through the library stacks. These visits establish neither travel order nor a species range. [T. O. Munro · Fantasy-Faction review of Missing Pages · Overdue](https://fantasy-faction.com/2024/missing-pages-by-mark-lawrence-review)
+
+**What makes it hard to believe that Wentworth is watching dust?**
+
+**Textual evidence** · In Overdue, Kindle locations 169–244, Marie blames dust for the cat’s stare. Wentworth then chases the key Sarah pretends to throw. Yute only seems to nod her way. The introduction (locations 38–72) mentions a blank page in Tabula Rasa, the one story added to the earlier ebooks. The sample ends during Overdue, leaving the reported blank book unconfirmed.
+
+[Mark Lawrence · Overdue, Kindle locations 169–200 · Wentworth follows Sarah’s gesture](https://read.amazon.com/kp/embed?asin=B0DNZM5TL3) · [Mark Lawrence · Missing Pages, 15 December 2024](https://www.marklawrence.buzz/2024/12/missing-pages.html) · [Goodreads · Tabula Rasa, story description](https://www.goodreads.com/book/show/223594104-tabula-rasa)
 
 <a id="dandelion-dynasty"></a>
 ## The Dandelion Dynasty

@@ -107,6 +107,12 @@ Banks dates Earth’s discovery to 1977 and explains its role as a control, outw
 
 **Development and transformation** · When Linter tells Sma he will stay on Earth, he accepts a shorter life. Draw his return to ordinary ageing after he gives up most enhancements as a change in one life. Leave duration unscaled and avoid implying a species transition. [Joseph Norman · Ageing Culture, pp. 130–131 · literary criticism](https://www.brunel.ac.uk/creative-writing/research/entertext/documents/entertext110/7-entertext-ageing-norman-senescence-rejuvenescence-and-immortality-in-iain-m-banks-culture-series.pdf#page=17)
 
+**Does Sma hear Linter refuse help when he raises his hand?**
+
+**Textual evidence** · The 1989 title novella appeared in the 1991 collection. On p. 129 Linter tells Sma that risk draws him to Earth. On p. 196 she sees a raised hand but misses his words. Norman’s suggestion that he refuses aid goes beyond what Sma can quote. The sequence follows eleven passages quoted by Norman, Roberts and Raymer, with no measure of elapsed time between them. The library sample ends in “A Gift from the Culture” before the title novella begins.
+
+[Joseph S. Norman · Brunel doctoral thesis, p. 141 · Quotes Banks, title novella, p. 129](https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=141) · [Joseph S. Norman · Brunel doctoral thesis, p. 142 · Quotes Banks, pp. 196 and 201, and interprets the raised hand](https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=142) · [Jude Roberts · Culture-al Subjectivities, pp. 203–206, nn. 305, 308, 310 · Quotes Banks, Orbit 1993, pp. 124, 195–196 and 198](https://www.academia.edu/4271206/Culture_al_Subjectivities_the_constitution_of_the_self_in_Iain_M_Bankss_Culture_texts) · [Miles Raymer · Words and Dirt · Quotes Banks’s title novella, pp. 133, 136–137, 156, 161–162 and 201–202](https://www.words-and-dirt.com/words/review-iain-m-banks-the-state-of-the-art/) · [Joseph S. Norman · Brunel doctoral thesis, p. 165 · Quotes Banks, title novella, p. 153](https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=165) · [Joseph S. Norman · Brunel doctoral thesis, p. 254 · Quotes Banks, title novella, p. 161](https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=254) · [Iain M. Banks archive · The 1991 collection and Banks on the title novella’s 1977 Earth visit](https://iainbanks.co.uk/the-works/the-state-of-the-art/) · [The Encyclopedia of Science Fiction · Banks bibliography, Culture · 1989 novella and 1991 collection](https://sf-encyclopedia.com/entry/banks_iain_m) · [Free Library of Philadelphia · Orbit sample, pp. 35–36 of 36 · A Gift from the Culture](https://freelibrary.overdrive.com/media/9529592) · [Joseph S. Norman · Ageing Culture, pp. 130–132 · Linter gives up most of his enhancements and faces ordinary ageing](https://www.brunel.ac.uk/creative-writing/research/entertext/documents/entertext110/7-entertext-ageing-norman-senescence-rejuvenescence-and-immortality-in-iain-m-banks-culture-series.pdf#page=17)
+
 <a id="reading-536"></a>
 ### Excession
 
@@ -369,6 +375,12 @@ Hachette calls Roland’s death murder. Reader Dad says Rhaine doubts an apparen
 
 **Another question** · Which events fall within Low Town’s heat wave? Reader Dad places the heat at the opening visit to Edwin’s home. Tint the present setting only. One reported spell cannot establish a biome or tell us the weather in Warden’s wartime memories. [Reader Dad · Matt Craig’s review, opening paragraphs on the heat wave and Rhaine’s suspicions](https://readerdad.co.uk/2012/11/04/low-town-tomorrow-the-killing-by-daniel-polansky/)
 
+**What does Warden agree to do at the study door?**
+
+**Textual evidence** · In chapter 1, paragraphs 87–96, Warden refuses the search before offering to listen for news. The locket returns to his hand before Edwin says the quarrel concerned Roland’s death. Chapter 2, paragraphs 37–43, brings Roland back as founder of the Veterans’ Association. These chapters leave the outcome of the search open.
+
+[Daniel Polansky · Tomorrow, the Killing, chapter 1 ¶2 and chapter 2 ¶¶1–2 · A hot drawing room in Kor’s Heights and a cooler bar in Low Town](https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub) · [Casa del Libro · Tomorrow, the Killing · Leer primeras páginas](https://www.casadellibro.com/ebook-tomorrow-the-killing/9781444721386/14116444)
+
 <a id="reading-549"></a>
 ### She Who Waits
 
@@ -387,6 +399,12 @@ Polansky confirms he saved the motive for book three. Reviews place the drug inq
 **Try it** · Advancing from book two to three reveals the explanation while a single departure stays before case one.
 
 **Another question** · Shackle describes Wren gaining skill in magic while still sleeping on the floor of the Staggering Earl. A household sketch can ask who cares for him as his powers grow. His lodging establishes neither ancestry nor legal adoption. [Mike Shackle, Fantasy-Faction · review of She Who Waits, returning characters at the Earl](https://fantasy-faction.com/2013/she-who-waits-by-daniel-polansky-2)
+
+**How much can the Professor tell Warden about the two red disks?**
+
+**Textual evidence** · Chapter 1, paragraph 59, puts the tin inside a coat pocket. Wren’s lesson intervenes before the Professor opens it in chapter 3, paragraphs 50–68. He gives the drug a name and reports possible sellers. He cannot say who supplies them. His return of the tin precedes the joke with the purse in paragraphs 76–86.
+
+[Daniel Polansky · She Who Waits, chapter 2 ¶¶10–15 and 42–48 · Warden calls himself Wren’s guardian and leaves him to walk home alone](https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub) · [Casa del Libro · She Who Waits · Leer primeras páginas](https://www.casadellibro.com/ebook-she-who-waits-ebook/9781444721430/15240310)
 
 <a id="reading-550"></a>
 ### The Soft Touch

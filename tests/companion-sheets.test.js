@@ -133,7 +133,20 @@ test("a companion sheet stays out of the thematic catalogue, and every volume on
     "service-model-register", "service-model-schedule", "short-fiction", "short-fiction-bedsides",
     "signal-man", "signal-man-testimony", "spoon-river", "spoon-river-voices",
     "story-of-an-hour", "story-of-an-hour-testimony", "thousand-nights", "thousand-nights-timeline",
-    "udolpho", "udolpho-testimony",
+    "udolpho", "udolpho-testimony", "broken-empire-solomon", "collaborations-podcast",
+    "culture-earth", "culture-earth-timeline", "dogs-of-war", "dogs-of-war-bear-head",
+    "dogs-of-war-bear-head-timeline", "dogs-of-war-bee-speaker", "dogs-of-war-bee-speaker-timeline", "dogs-of-war-timeline",
+    "echoes-of-the-fall-basin", "echoes-of-the-fall-basin-farewells", "echoes-of-the-fall-basin-kin", "echoes-of-the-fall-basin-timeline",
+    "essays", "expert-system", "expert-system-timeline", "final-architecture-child",
+    "final-architecture-child-flight", "final-architecture-child-timeline", "library-trilogy-missing-pages", "low-town-locket",
+    "low-town-locket-kin", "low-town-locket-study", "low-town-locket-timeline", "low-town-tin",
+    "low-town-tin-kin", "low-town-tin-rooms", "low-town-tin-timeline", "shadows-of-the-apt-ironclad",
+    "shadows-of-the-apt-limnia", "shadows-of-the-apt-old-blood", "shared-worlds", "shared-worlds-ascension",
+    "shared-worlds-belts", "shared-worlds-blade", "shared-worlds-cannon", "shared-worlds-darkness",
+    "shared-worlds-deluge", "shared-worlds-donald", "shared-worlds-giants", "shared-worlds-road",
+    "shared-worlds-ruin", "shared-worlds-stars", "shared-worlds-web", "shorter-works-graphomane",
+    "shorter-works-remarks", "space-trilogy-dark-tower", "tyrant-philosophers-gate", "tyrant-philosophers-gate-pay",
+    "tyrant-philosophers-gate-timeline", "tyrant-philosophers-window", "tyrant-philosophers-window-timeline",
   ]);
   const roots = new Set(require("../data/taxonomy.json").collections.map(c => c.title));
   for (const w of companions) {
