@@ -8,6 +8,25 @@ const event = id => events.find(e => e.id === id);
 const { samples } = itinerary.geography.spec;
 const fleet = map.books[0].routes[0];
 
+test("Quiloa lies between the Rufiji and Ruvuma mouths, off the fleet’s course", () => {
+  const { Quiloa: [qx, qy] } = require("../data/lusiads/map.json").anchors;
+  const { coast, lakes, rivers, hills, roads } = map.land;
+  const [divide] = map.geography.panels.x;
+  for (const layer of [coast, lakes, rivers, hills]) {
+    assert.ok(layer.length && layer.flat().every(([x]) => x < divide), "terrain stays west of the barge");
+  }
+  // The two river mouths bracket Kilwa Kisiwani at the map’s 200 km scale.
+  const mouths = rivers.map(line => line.at(-1)).filter(([x, y]) =>
+    Math.hypot(x - qx, y - qy) < map.geography.scale.width &&
+    coast[0].some(([cx, cy]) => Math.hypot(x - cx, y - cy) < 3));
+  assert.ok(mouths.some(([x, y]) => x < qx && y < qy), "Rufiji to the northwest");
+  assert.ok(mouths.some(([x, y]) => x > qx && y > qy), "Ruvuma to the southeast");
+  const leg = roads[0].points;
+  const north = leg.findIndex(([, y]) => y < qy);
+  assert.ok(north > 0 && leg[north - 1][0] > qx && leg[north][0] > qx);
+  assert.ok(!fleet.stops.includes("Quiloa"));
+});
+
 test("Vasco reverses the first two dangers and gives the last one a longer name", () => {
   const first = events.filter(e => links.some(l => l.from === e.id));
   const recaps = events.filter(e => e.narrativeRole === "recap");

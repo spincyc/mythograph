@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { fitProjection, project } = require("../fit-projection");
-const { shores } = require("../kit/map");
+const { shores, streams } = require("../kit/map");
 const { shape, group, ring, arc, line, ribbon, smooth, round, times, place, box } = require("../kit/shapes");
 const { person } = require("../kit/figures");
 const { writeSheet, writeJSON } = require("../kit/write");
@@ -146,6 +146,108 @@ const shore =
   [[39.56,-9.03], [39.61,-9.06], [39.59,-9.08]]
 ];
 
+// Natural Earth 5.1.2, same bounds as shore. kit/map.trace of
+// ne_10m_rivers_lake_centerlines (reach .025), joining reaches downstream.
+// Jubba, Pangani, Wami, Luwegu–Rufiji, Great Ruaha, Ruvuma, Lúrio, Shire.
+// The cartouche covers the Tana and Lake Natron, so both are omitted.
+const channels = [
+  [
+    [42.61,1], [42.6,0.82], [42.65,0.83], [42.74,0.64], [42.76,0.48], [42.72,0.46], [42.77,0.24], [42.72,0.06],
+    [42.59,-0.04], [42.57,-0.12], [42.63,-0.24]
+  ],
+  [
+    [37.19,-3.44], [37.29,-3.49], [37.34,-3.61], [37.45,-3.77], [37.47,-3.98], [37.59,-4.3], [37.58,-4.46],
+    [37.79,-4.6], [37.87,-4.57], [37.98,-4.59], [38.25,-4.88], [38.32,-5.07], [38.5,-5.15], [38.57,-5.26],
+    [38.66,-5.28], [38.7,-5.4], [38.94,-5.38], [38.98,-5.42]
+  ],
+  [
+    [36.17,-5.18], [36.08,-5.35], [36.02,-5.38], [36.03,-5.61], [36.29,-6.05], [36.33,-6.18], [36.31,-6.27],
+    [36.41,-6.43], [36.93,-6.74], [36.98,-6.82], [37.23,-6.9], [37.4,-6.72], [37.46,-6.59], [37.45,-6.53],
+    [37.65,-6.38], [37.75,-6.22], [37.94,-6.26], [38.08,-6.19], [38.21,-6.26], [38.36,-6.23], [38.63,-6.26],
+    [38.85,-6.16]
+  ],
+  [
+    [36.02,-10.44], [36.14,-10.12], [36.19,-10.09], [36.23,-9.85], [36.4,-9.7], [36.46,-9.54], [36.8,-9.43],
+    [37.03,-9.22], [37.27,-9.09], [37.32,-8.93], [37.31,-8.78], [37.38,-8.62], [37.37,-8.5], [37.78,-7.97],
+    [37.87,-7.81], [38.25,-7.78], [38.59,-7.88], [38.69,-7.96], [39.13,-8.05], [39.21,-8.05], [39.33,-7.97],
+    [39.25,-7.87], [39.25,-7.82]
+  ],
+  [
+    [34.56,-9.41], [34.61,-9.26], [34.51,-9.2], [34.5,-9.06], [34.39,-8.82], [34.39,-8.73], [34.21,-8.68],
+    [34.15,-8.48], [34.38,-8.4], [34.48,-8.31], [34.53,-8.18], [34.5,-8.13], [34.51,-8], [34.58,-7.92],
+    [34.81,-7.83], [35.12,-7.5], [35.25,-7.45], [35.44,-7.28], [35.7,-7.16], [35.85,-7.09], [36.24,-7.17],
+    [36.33,-7.32], [36.47,-7.33], [36.52,-7.5], [36.78,-7.58], [36.82,-7.65], [36.92,-7.64], [37.06,-7.7],
+    [37.13,-7.85], [37.34,-7.83], [37.42,-7.88], [37.53,-7.84], [37.65,-7.88], [37.75,-7.86], [37.81,-7.91]
+  ],
+  [
+    [35.6,-10.81], [35.5,-10.73], [35.31,-10.67], [35.23,-10.71], [35.19,-10.8], [35.23,-11.03], [35.31,-11.11],
+    [35.28,-11.26], [35.37,-11.36], [35.43,-11.59], [35.53,-11.61], [35.65,-11.58], [35.7,-11.49], [35.83,-11.41],
+    [35.95,-11.44], [35.97,-11.5], [36.17,-11.58], [36.2,-11.7], [36.49,-11.68], [36.55,-11.73], [36.63,-11.72],
+    [36.74,-11.67], [36.82,-11.57], [37.03,-11.56], [37.14,-11.67], [37.45,-11.72], [37.82,-11.53], [37.87,-11.33],
+    [37.94,-11.28], [38.11,-11.25], [38.26,-11.28], [38.35,-11.36], [38.49,-11.41], [38.65,-11.28], [38.76,-11.26],
+    [38.9,-11.17], [39.13,-11.14], [39.26,-11.17], [39.5,-10.99], [39.76,-10.94], [40.01,-10.81], [40.44,-10.47]
+  ],
+  [
+    [36.02,-14.99], [36.23,-14.94], [36.24,-14.88], [36.41,-14.8], [36.58,-14.79], [36.67,-14.82], [36.78,-14.76],
+    [36.94,-14.75], [37.17,-14.59], [37.24,-14.6], [37.34,-14.55], [37.48,-14.4], [37.59,-14.38], [37.66,-14.27],
+    [37.75,-14.28], [37.86,-14.23], [37.94,-14.31], [38.42,-14.13], [38.68,-14.15], [38.84,-14.11], [39.04,-14.01],
+    [39.08,-13.95], [39.21,-13.95], [39.52,-13.76], [39.76,-13.67], [39.85,-13.68], [40.13,-13.45], [40.25,-13.49],
+    [40.42,-13.46], [40.45,-13.51], [40.53,-13.51]
+  ],
+  [
+    [35.24,-14.4], [35.26,-14.5], [35.24,-14.69], [35.28,-14.76], [35.31,-14.83], [35.31,-14.95], [35.18,-15.22],
+    [35.09,-15.31], [34.91,-15.4], [34.84,-15.55], [34.77,-15.59], [34.74,-15.72], [34.81,-16.07], [34.92,-16.18],
+    [34.94,-16.37], [35.09,-16.46], [35.17,-16.63], [35.28,-16.7], [35.31,-16.85], [35.27,-16.95], [35.31,-17]
+  ]
+];
+
+// ne_10m_lakes (reach .04, islands .01), from Victoria to the Shire outlet.
+const basins = [
+  [
+    [33.91,-1.53], [33.65,-1.47], [33.68,-1.53], [33.61,-1.57], [33.71,-1.66], [33.54,-1.68], [33.64,-1.78],
+    [33.58,-1.76], [33.49,-1.84], [33.37,-1.8], [33.28,-1.92], [33.46,-1.88], [33.46,-1.95], [33.57,-1.99],
+    [33.55,-2.03], [33.4,-1.97], [33.38,-2.05], [33.28,-2], [33.21,-2.11], [33.61,-2.18], [33.75,-2.09],
+    [33.84,-2.22], [33.41,-2.47], [33.46,-2.5], [33.43,-2.55], [33.34,-2.5], [33.21,-2.51], [33.12,-2.4],
+    [33,-2.38], [33,-2.88], [33,0.11], [33.09,0.19], [33.07,0.26], [33.13,0.22], [33.15,0.32], [33.27,0.37],
+    [33.19,0.43], [33.28,0.48], [33.32,0.44], [33.39,0.49], [33.32,0.35], [33.47,0.35], [33.49,0.27], [33.4,0.3],
+    [33.51,0.2], [33.62,0.23], [33.64,0.32], [33.75,0.32], [33.71,0.2], [33.79,0.24], [33.82,0.15], [33.98,0.27],
+    [34,-0.04], [34.06,-0.11], [34.13,-0.06], [34.09,-0.17], [34.25,-0.25], [34.29,-0.4], [34.39,-0.28],
+    [34.35,-0.19], [34.67,-0.09], [34.74,-0.09], [34.85,-0.29], [34.45,-0.35], [34.51,-0.47], [34.42,-0.53],
+    [34.39,-0.44], [34.31,-0.48], [34.19,-0.42], [34.15,-0.53], [34.06,-0.56], [34.04,-0.73], [34.18,-0.87],
+    [34.13,-1], [34.04,-1], [34.1,-1.02], [33.87,-1.26], [33.99,-1.37], [33.79,-1.33], [33.86,-1.41], [33.78,-1.41],
+    [33.94,-1.49]
+  ],
+  [
+    [34.76,-3.78], [34.81,-3.71], [34.73,-3.69], [34.82,-3.62], [35.01,-3.58], [35.26,-3.36], [35.34,-3.45],
+    [35.12,-3.69]
+  ],
+  [[35.74,-3.76], [35.78,-3.47], [35.86,-3.4], [35.89,-3.46], [35.86,-3.7]],
+  [
+    [35.22,-14.38], [35.07,-14.19], [34.96,-14.16], [34.89,-14.01], [34.84,-14.02], [34.81,-14.24], [34.71,-14.27],
+    [34.62,-14.19], [34.53,-13.98], [34.63,-13.7], [34.53,-13.57], [34.43,-13.56], [34.31,-13.36], [34.33,-12.9],
+    [34.19,-12.62], [34.17,-12.4], [34.06,-12.35], [34.03,-12.19], [34.07,-12], [34.32,-11.67], [34.21,-11.19],
+    [34.18,-10.58], [34.27,-10.44], [33.97,-10], [33.9,-9.76], [33.94,-9.68], [33.95,-9.55], [34.05,-9.49],
+    [34.32,-9.72], [34.52,-10.01], [34.58,-10.54], [34.68,-10.75], [34.61,-11.1], [34.77,-11.35], [34.87,-11.36],
+    [34.96,-11.5], [34.96,-11.81], [34.87,-12.04], [34.69,-12.19], [34.69,-12.43], [34.83,-12.71], [34.75,-12.92],
+    [34.82,-13.08], [34.79,-13.32], [34.86,-13.38], [34.86,-13.69], [35.07,-13.75], [35.29,-14.34]
+  ],
+  [[35.3,-14.56], [35.27,-14.71], [35.28,-14.76], [35.19,-14.69], [35.19,-14.56], [35.26,-14.5]]
+];
+
+// Short marks within the bounds of selected Eastern Arc mountain blocks
+// (Burgess et al. 2007, fig. 1 and table 1). The ranges give regional
+// context. Mickle leaves the western hills unnamed at the start of Book II.
+const uplands = [
+  [[37.56,-3.59],[37.63,-3.75]], // North Pare
+  [[37.76,-4.08],[37.85,-4.29],[37.98,-4.52]], // South Pare
+  [[38.18,-4.5],[38.38,-4.74],[38.45,-4.96]], // West Usambara
+  [[38.57,-4.87],[38.65,-5.17]], // East Usambara
+  [[37.54,-5.72],[37.5,-6.13]], // Nguru
+  [[37.64,-6.88],[37.7,-7.15]], // Uluguru
+  [[36.61,-7.24],[36.8,-7.03],[36.9,-6.89]], // Rubeho
+  [[35.3,-8.66],[35.83,-8.24],[36.26,-7.95],[36.68,-7.72]], // Udzungwa
+];
+
 function map() {
   const frame = { kind: "mercator", kx: 55, ky: 55, offset: [-1850, 36] };
   const at = (lon, lat) => project(frame, {lon, lat}).map(round);
@@ -166,7 +268,11 @@ function map() {
   controls.push({id: "quiloa", lon, lat, at: anchors.Quiloa});
   const fit = fitProjection({kind: frame.kind, controls, barAtLatitude: -9, scale: {distance: 200, units: "km"}});
   assert.ok(fit.maxResidual < .1 && !fit.inversions.length);
-  const coast = shores({at, box: [0, 0, 580, 960]}, shore);
+  const panel = { at, box: [0, 0, 580, 960] };
+  const coast = shores(panel, shore);
+  const rivers = streams(panel, channels);
+  const lakes = shores(panel, basins);
+  const hills = uplands.map(block => block.map(([lon, lat]) => at(lon, lat)));
   const [qx, qy] = anchors.Quiloa;
   const turn = [qx + 89, qy + 54];
   const passages = [
@@ -178,15 +284,15 @@ function map() {
   const spur = times(6, i => line([i / 7, (i + .56) / 7].map(t =>
     [turn[0] + (qx-turn[0])*t, turn[1] + (qy-turn[1])*t]), 3, "wall"));
   const titles = {
-    "East Africa": [145, 384, 0, 22, "region"],
-    "Quiloa": [235, qy-5, 0, 26, "warning"],
-    "A missed turn": [191, qy+29, 0, 19, "plain"],
-    "I · 3743–3775": [191, qy+55, 0, 16, "plain"],
-    "I · 3384–3389": [257, 903, 0, 17, "plain"],
-    "I · 3797–3804": [228, 291, 0, 17, "plain"],
-    "II · 4431–4434": [132, 216, 0, 17, "plain"],
-    "The fleet sails north": [167, 705, 0, 22, "plain"],
-    "Dashes lead to Quiloa": [167, 738, 0, 17, "warning"],
+    "East Africa": [108, 296, 0, 22, "region"],
+    "Quiloa": [262, qy-1, 0, 26, "warning"],
+    "A missed turn": [248, qy+31, 0, 19, "plain"],
+    "I · 3743–3775": [248, qy+57, 0, 16, "plain"],
+    "I · 3384–3389": [303, 906, 0, 17, "plain"],
+    "I · 3797–3804": [465, 258, 0, 17, "plain"],
+    "II · 4431–4434": [465, 216, 0, 17, "plain"],
+    "The fleet sails north": [217, 722, 0, 22, "plain"],
+    "Dashes lead to Quiloa": [217, 753, 0, 17, "warning"],
     "The king listens at Melinda": [989, 70, 0, 33, "plain"],
     "Vasco’s barge · II, 4629–4631 and 4674–4685": [989, 102, 0, 18, "plain"],
     "“What danger threaten’d at Quiloa’s isle,": [990, 501, 0, 26, "warning"],
@@ -231,11 +337,15 @@ function map() {
       note:"The king joins Vasco on his barge. The boatmen rest their oars. Vasco says the king has heard about all three dangers already. In two lines he reverses the first two names."},
   ];
   return {
-    name:"Three dangers in two lines", anchors, sources, scene, land:{coast,roads}, passages,
-    geography:{chart:"land",cartouche:[209,56],compass:[484,124],climate:"none",panels:{x:[580]},
+    name:"Three dangers in two lines", anchors, scene, land:{coast,lakes,rivers,hills,roads}, passages,
+    sources:[...sources,
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson",
+      "https://doi.org/10.1016/j.biocon.2006.08.015"],
+    geography:{chart:"land",cartouche:[202,47],compass:[484,107],climate:"none",panels:{x:[580]},
       scale:{...fit.scale,label:"200 km at 9° S",width:round(fit.scale.width)}},
     places:{settlements,titles,regions:{"The passage north":[0,0,580,960],"Vasco’s couplet":[580,0,820,960]}},
-    note:"Read up the coast along the heavy stroke. Dashes point to the island the storm keeps the ships from reaching. Follow the fine lines across to Vasco’s words in Book V. The king has boarded Vasco’s barge. The drawing borrows his canopy and the colours of the meeting from II, 4571–4614. Only the coast at left has a scale. Natural Earth shores and GeoNames town centres (CC BY 4.0) orient the passage. UNESCO’s point for Kilwa Kisiwani marks Quiloa. The sailing bends and the barge are schematic.",
+    note:"Read up the coast along the heavy stroke. Dashes point to the island the storm keeps the ships from reaching. Follow the fine lines across to Vasco’s words in Book V. The king has boarded Vasco’s barge. The drawing borrows his canopy and the colours of the meeting from II, 4571–4614. Only the map at left has a scale. Natural Earth supplies modern shores, rivers and lakes. The relief sketches parts of the Eastern Arc. Mickle leaves the western hills unnamed as Book II opens. GeoNames town centres (CC BY 4.0) locate the ports. UNESCO’s point for Kilwa Kisiwani marks Quiloa. The sailing bends and the barge are schematic.",
     books:[{title,sources,limits:"Mickle, Books I–II and V. Physical line numbers count from the Gutenberg 32528 header. Mombas and Mombassa refer to the same encounter. The ports stand for approaches and anchorages off the modern towns.",
       routes:[{name:"Vasco’s fleet",major:true,stops:visits.map(v=>v.place),visits,refs:sources.map((_,i)=>i),
         note:"From Mozambique to Mombas in Book I, then on to Melinda in II. The finer lines trace the couplet in V. Only in VI, 7800–7818, do the ships leave Melinda for India."}]}],
