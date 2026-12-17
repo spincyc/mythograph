@@ -34,7 +34,7 @@ function draw(suffix, make) {
     const { land, places } = sheet;
     for (const p of Object.values(places.settlements)) p.at = ref(p.at);
     for (const r of land.roads) r.points = r.points.map(ref);
-    land.coast = land.coast.map(edge => edge.map(ref));
+    for (const key of ["coast","rivers"]) land[key] = land[key].map(edge => edge.map(ref));
     writeJSON(spec, { ...JSON.parse(readFileSync(spec,"utf8")), anchors });
     writeJSON(path.join(dir,"places.json"), places);
     writeJSON(path.join(dir,"land.json"), land);
@@ -115,6 +115,43 @@ function room() {
     line([[6,-50],[26,-44]],1.2));
 }
 
+// I ¶50, 61, 69–70. Leave a gap in the rush fence above the creek.
+function central() {
+  return group(
+    [[0,0],[32,3]].map(([x,y])=>place(group(
+      shape(box(0,0,22,12),"interior","#d7af75"),
+      shape(box(8,4,6,8),"roof",ink),
+      shape([[-3,1],[4,-7],[18,-7],[25,1]],"roof","#a66538","diagonal")),x,y)),
+    line([[-7,18],[-7,-11],[21,-11]],1.2),line([[33,-11],[60,-11],[60,18]],1.2),
+    [0,40].map(x=>times(6,i=>line([[x-6+5*i,-15+(i%3)],[x-6+5*i,-8]],.95))));
+}
+
+// II ¶33 and III ¶4. Marlow's two views through the glasses supply the
+// broken roof and the three differently sized openings in the mud wall.
+function stationHouse() {
+  return group(
+    shape(box(-43,-16,86,16),"interior","#bf905c"),
+    shape([[-50,-15],[-34,-29],[29,-29],[50,-15]],"roof","#965833","horizontal"),
+    shape([[-31,-19],[-27,-26],[-18,-22],[-22,-18]],"roof",ink),
+    shape([[8,-20],[11,-26],[26,-24],[22,-20]],"roof",ink),
+    [6,9,5].map((d,i)=>shape(box(-29+i*26,-12,d,d),"roof",ink)));
+}
+
+// The steamer profile and the three scenes below it have their own scales.
+// Give the engravings paper, independent of the shoreline and relief mask.
+function mount() {
+  return group(
+    shape(box(0,365,1400,135),"interior","#f1dfb7"),
+    shape(box(0,500,1400,460),"interior","#faf0d7"),
+    [478,922].map(x=>group(
+      line([[x,528],[x,918]],1),
+      [528,918].map(y=>shape([[x,y-8],[x+5,y],[x,y+8],[x-5,y]],"roof",gold)))),
+    [245,700,1155].map(x=>group(
+      [1,-1].map(dir=>line([[x+dir*66,544],[x+dir*164,544]],.9)),
+      line([[x-80,927],[x+80,927]],.8),
+      shape([[x-8,927],[x,923],[x+8,927],[x,931]],"roof",red))));
+}
+
 const jump = (event,label) => ({hash:"#heart-of-darkness-timeline?event="+event,label});
 function river() {
   const anchors = {}, settlements = {}, passages = [], roads = [];
@@ -124,7 +161,7 @@ function river() {
     return {id,place,label,...cite(locator,note),links};
   }
   const ascent = [
-    stop("river/creek","Central Station",[149,238],[0,34],"Out of the creek","I ¶50–53 · II ¶4",
+    stop("river/creek","Central Station",[149,238],[-4,60],"Out of the creek","I ¶50–53 · II ¶4",
       "The steamer is underwater when Marlow arrives. Months of work pass before it can leave the creek. He tells us how long the ascent takes before describing the first bend.",
       [{hash:"#heart-of-darkness-itinerary?item=repairs",label:"How long at Central?"}]),
     stop("river/hut","The reed hut",[459,134],[0,-46],"Notes in the margin","II ¶9 · II ¶36–37",
@@ -174,28 +211,44 @@ function river() {
     {from:"The Nellie",to:"The journalist",directed:true,break:"III ¶49. The visit takes place in Marlow’s story. The Nellie remains at anchor."},
     {from:"The journalist",to:"The Intended",directed:true,break:"III ¶49–53. The journalist departs with the report. Marlow brings the Intended a different packet."});
   const route = (name,note,visits) => ({name,note,visits,stops:visits.map(v=>v.place),major:true,refs:[0,1,2]});
+  // The unnamed river reads from left to right on the ascent. The creek at
+  // Central, the wooded islands and the slope at the Inner Station come from
+  // I ¶50, 61 and II ¶3–5, 33. No coordinates or tributaries are identified.
+  const rivers = [[[21,149],[26,184],[41,201],[68,200],[89,217],[119,210],[134,216],creek]];
+  const hills = [
+    [[234,204],[255,201],[287,199],[315,193]],
+    [[1156,88],[1184,63],[1235,53],[1281,54],[1324,72]],
+  ];
   const coast = [
-    [[0,0],[0,282],[78,241],creek,[189,223],[268,224],[321,207],[370,190],[407,143],hut,[498,124],[553,133],
+    [[0,0],[0,287],[50,262],[97,255],[126,262],[138,249],creek,[167,251],[203,231],[268,224],[321,207],[370,190],[407,143],hut,[498,124],[553,133],
       [640,168],[721,178],[797,153],[883,136],[958,154],[1032,169],[1111,154],[1171,128],inner,[1328,98],[1400,96],[1400,0]],
-    [[0,393],[100,354],[196,335],[318,288],[420,235],[492,216],[568,235],[639,302],[723,336],[786,328],
-      [855,307],[939,304],[1025,329],[1095,319],[1175,288],[1261,266],[1331,238],[1400,226],[1400,500],[0,500]],
+    // Clip the return edge at the panel rule, clear of the engraved bank.
+    [[0,349],[84,328],[124,336],[196,319],[277,304],[337,284],[420,235],[492,216],[568,235],[639,302],[723,336],[786,328],
+      [855,307],[939,304],[1025,329],[1095,319],[1175,288],[1261,266],[1331,238],[1400,226],[1400,380],[0,380]],
     [[712,286],[771,262],[809,267],island,[745,306],[685,303]],
     [[256,302],[320,251],[390,220],[359,252],[301,281]],
-    [[909,212],[953,213],[994,224],[1029,243],[993,241],[942,227]],
-    box(0,500,1400,460),
+    [[989,226],[1001,222],[1019,228],[1034,239],[1015,243],[998,237]],
   ];
   const forests = [
     [[260,299],[319,254],[376,227],[339,259],[298,279]],
     [[711,288],[770,267],[807,269],[823,286],[740,304],[691,302]],
-    [[45,185],[221,191],[322,193],[346,188],[307,205],[258,221],[166,207],[87,233],[18,252]],
+    [[17,199],[62,209],[91,225],[119,222],[136,239],[121,251],[82,244],[16,270]],
+    [[223,218],[268,211],[311,204],[360,175],[386,162],[344,197],[295,216],[257,222]],
+    [[283,311],[239,342],[151,352],[73,350],[56,340],[164,329]],
     [[1100,355],[1214,296],[1311,254],[1382,237],[1386,333],[1300,317],[1225,365]],
     [[320,296],[425,245],[509,232],[572,253],[636,321],[520,295],[457,320],[357,311]],
     [[504,92],[598,121],[674,163],[574,137]],
+    [[1011,55],[1050,20],[1168,17],[1157,66],[1132,119],[1098,149],[1046,146],[1063,116]],
+    [[1326,20],[1385,43],[1383,83],[1344,89],[1328,63]],
   ].map(p=>wood(p));
   const scene = group(
+    mount(), place(central(),166,204), place(stationHouse(),1248,54),
     place(nellie(),245,795), place(report(),700,796), place(room(),1155,795),
-    place(scow(),708,454,{scale:.87}),
-    [478,922].map(x=>line([[x,556],[x,909]],1,"guide")),
+    place(scow(),708,454,{scale:.78}),
+    // II ¶18. Only the grassy head of the shoal rises clear of the water.
+    shape([[996,232],[1008,225],[1021,231],[1026,237],[1011,236]],"roof",green),
+    [[974,227,22],[937,221,29],[898,217,18],[862,221,27],[830,226,14]].map(([x,y,w])=>
+      shape([[x-w/2,y],[x-2,y-2],[x+w/2,y+2],[x+2,y+3]],"glass","#e1ca8a")),
     // Ring and anchor at the overnight halt. The arrowheads turn at the station.
     line([[705,209],[705,229]],2.6), line([[694,214],[716,214]],2.6),
     line([[692,221],[695,226],[705,230],[715,226],[718,221]],2.5),
@@ -212,9 +265,9 @@ function river() {
   return {
     name:"What Marlow passes on",
     note:"On the Nellie Marlow repeats Kurtz’s whisper. At the drawing room table he supplies another last word. Between them lies the report he cuts. Open each scene to compare the words that survive. Above, follow the steamer right to the Inner Station and back to a breakdown.",
-    geography:{chart:"land",climate:"none",allEstimated:true,panels:{y:[500]},cartouche:[208,51],
+    geography:{chart:"land",climate:"none",allEstimated:true,panels:{y:[365,500]},cartouche:[208,51],
       scale:{label:"River sequence · no distance scale"}},
-    anchors,land:{coast,forests,roads},scene,passages,
+    anchors,land:{coast,rivers,hills,forests,roads},scene,passages,
     places:{settlements,titles:{
       "Miles to the Inner Station":[788,52,0,24,"polity"],
       "Marlow’s estimates · II ¶9, 13, 18":[788,79,0,16,"chamber"],
@@ -235,7 +288,7 @@ function river() {
       "“your name”":[1155,866,0,36,"warning"],
       "Marlow answers her request":[1155,905,0,18,"chamber"],
     },regions:{"The steamer":[0,0,1400,500],"Three audiences":[0,500,1400,460]}},
-    books:book("The river and city are unnamed. All positions, widths and bends are schematic. The three distances count back from one destination. Each illustration has its own scale. The yawl, steamer, report and drawing room follow I ¶1–4, II ¶12 and ¶20, III ¶49 and III ¶52–53 with imagined details. The listeners have only Marlow’s account.",[
+    books:book("The river and city are unnamed. All positions, widths and bends are schematic. The creek, wooded islands, shoals and hill at the Inner Station follow I ¶50, 61, II ¶3–5, 18, 33 and III ¶4. The three distances count back from one destination. Each illustration has its own scale. The yawl, steamer, report and drawing room follow I ¶1–4, II ¶12 and ¶20, III ¶49 and III ¶52–53 with imagined details. The listeners have only Marlow’s account.",[
       route("Marlow’s steamer","I ¶50–53 to III ¶39. The river runs across the page in order of approach. The repair island has no known position relative to the outward stops.",ascent),
       route("Three audiences","I ¶1–4, II ¶29 and III ¶42–85. Compare the words Marlow gives each audience. The three scenes take place at different times.",audiences),
     ]),

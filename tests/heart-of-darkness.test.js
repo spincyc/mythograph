@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { loadReader, checkRoute } = require("./reader-route");
 const { renderThumbSVG, plateLimit } = require("../tools/build");
+const terrain = require("../atlas/render/terrain");
 const [river,timeline,itinerary] = require("./companion")(
   "heart-of-darkness", "heart-of-darkness", "heart-of-darkness-timeline", "heart-of-darkness-itinerary",
 );
@@ -9,6 +10,21 @@ const [voyage,audiences] = river.books[0].routes;
 const {events,links} = timeline.geography;
 const {samples} = itinerary.geography.spec;
 const event = id => events.find(e=>e.id===id);
+
+test("The creek meets Central Station and the hill overlooks the Inner Station", () => {
+  const { land, places, geography } = river;
+  const central = places.settlements["Central Station"].slice(0,2);
+  const [x,y] = places.settlements["Inner Station"];
+  assert.match(river.books[0].limits,/river and city are unnamed/);
+  assert.deepEqual(land.rivers.map(r=>r.at(-1)),[central]);
+  assert.ok(land.coast.some(bank=>bank.some(([a,b])=>a===central[0] && b===central[1])));
+  assert.ok(land.hills.some(slope=>slope.some(([a,b])=>Math.abs(a-x)<40 && b<y)));
+  // The steamer profile and three audience scenes use their own scales.
+  const [bankEdge,sceneEdge] = geography.panels.y;
+  const {coastPolys} = terrain.prepare(river);
+  assert.ok(coastPolys.every(bank=>bank.every(([,v])=>v<=bankEdge)));
+  assert.ok(audiences.stops.every(name=>places.settlements[name][1]>sceneEdge));
+});
 
 test("The Nellie stays at anchor while the steamer turns at the Inner Station", () => {
   assert.ok(river.geography.allEstimated);
