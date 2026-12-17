@@ -284,7 +284,7 @@ Checks [1](../../research/verification-v6/speculative.md#locked-tomb-1), [2 qual
 
 **How does Gideon replacing Ortus differ from the deception in the Seventh House?**
 
-Chapter 3 places Ortus at the summons. Guides credit Palamedes with dating Protesilaus’s death before arrival. The impostor tells an accident story. In a partial transcript Camilla first reads dwindling letters as rejection.
+Ortus sits beside his mother at the summons. Gideon takes his place openly. In the Seventh, Palamedes dates the cavalier’s death before landing. The apparent Dulcinea agrees but offers an accident story. Camilla first read the dwindling letters as rejection.
 
 **Records** · Separate House, office, appointee and apparent traveller. Give each claim a speaker, source and disclosure order within its chapter.
 
@@ -303,7 +303,7 @@ Checks [3 qualify · partial](../../research/verification-v7/speculative.md#lock
 
 **When can readers first say that Gideon Nav acts through Harrow’s body?**
 
-The coffee scene transcript leaves the stranger’s identity open despite Nav’s inclusion in the cast record. The guide dates recognition of the laboratory initials to chapter 45. Excerpts confirm the manuscript as the sole link to Nonius.
+The server’s identity remains open. Harrow remembers Gideon Nav in chapter 43. Nav acts through Harrow’s body in chapter 44. In chapter 45 the laboratory initials reveal a second Gideon. Only the poet Ortus Nigenad’s manuscript can summon Matthias Nonius in chapter 49.
 
 **Records** · Index disclosures by chapter and witness. Separate face, printed name, voice, body and agent. Keep Nav, Ortus Nigenad and Gideon the First distinct.
 
@@ -322,13 +322,13 @@ Checks [5](../../research/verification-v6/speculative.md#locked-tomb-5), [6](../
 
 **Whose hands does Nona feel in the water, and what can Camilla actually record?**
 
-In chapter 1 Nona attributes the hands to the woman, considers her own, then insists the arms are the woman’s. The later broadcast recognition comes through a guide and cannot settle who dreamed the scene.
+Nona first attributes the hands to the woman, considers her own, then insists the arms are the woman’s. She recognizes a face during the broadcast before the announcement names Kiriona. That sequence still leaves the dreamer uncertain.
 
 **Records** · Index each exchange by speaker and turn. Keep hands and arms separate, linking each attribution to its revision, its degree of certainty and its source.
 
 **Design** · Bracket the spoken exchange between two recorder clicks. Align pencil marks beside turns where writing is audible. Leave the notes unreadable. Beyond the closing click, show Nona dictating her message to Palamedes. Reveal the broadcast in a margin beside the painted face. Keep the apartment fixed and the dream unlocated.
 
-**Try it** · Hide guide evidence. Both readings of the hands must survive, with no named face or journey to Canaan House.
+**Try it** · Set the broadcast aside. Both readings of the hands must survive, with no named face or journey to Canaan House.
 
 **Encounters and relationships** · Plot the five dogs on Nona’s birthday list by reported encounter site. The park dog appears once, the beach dog often, and six-legged Noodle has no site listed. These sightings trace Nona’s attention and cannot establish species boundaries or ranges. [Reactor · Nona the Ninth guest list, dogs · publisher excerpt](https://reactormag.com/revealing-the-dramatis-personae-from-nona-the-ninth-by-tamsyn-muir/)
 

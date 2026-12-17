@@ -1,11 +1,17 @@
 {
   "title": "Nona the Ninth",
-  "limits": "Chapter 1 gives Nona’s answers, the sound of the pencil and the end of the recording. The later recognition and journey follow a guide. Neither identifies the dreamer.",
-  "sources": ["https://www.supersummary.com/nona-the-ninth/summary/", "https://bingebooks.com/book/nona-the-ninth"],
+  "limits": "PT numbers refer to the Tor ebook. The interview records a changing answer. Nona recognizes a face on a screen and later meets the prince who calls herself dead. The account of the first catastrophe comes from John.",
+  "sources": [
+    "https://books.google.com/books?id=oIxCEAAAQBAJ",
+    "https://books.google.com/books?id=oIxCEAAAQBAJ&pg=PT339&vq=wheel",
+    "https://bingebooks.com/book/nona-the-ninth",
+    "https://books.google.com/books?id=oIxCEAAAQBAJ&pg=PT161&vq=red+hair",
+    "https://books.google.com/books?id=oIxCEAAAQBAJ&pg=PT369&vq=Alecto"
+  ],
   "routes": [
     {
       "name": "Paul and Nona",
-      "note": "The return to the Ninth. Paul drives and Nona navigates. The earlier water in her dream has no fixed location.",
+      "note": "The return to the Ninth. Paul takes the wheel first. At the Tower, the hands that remember how to steer are Nona’s.",
       "major": true,
       "stops": ["Refugee city", "Truck in the River", "Ninth House"],
       "visits": [
@@ -13,34 +19,264 @@
           "id": "return/city",
           "place": "Refugee city",
           "label": "A new driver",
-          "locator": "The convoy · After the fusion",
+          "locator": "Convoy at the edge of the city · PT320–332",
           "refs": [0],
-          "note": "The guide describes the emergence of Paul from Camilla and Palamedes. Paul takes the wheel of a truck.",
-          "links": []
+          "note": "Camilla and Palamedes make their last preparations on the road. Pyrrha carries Nona into the enormous vehicle. The person who needs help starting it gives a name that belongs to neither of the old partners.",
+          "links": [
+            { "label": "Paul takes a name", "hash": "#locked-tomb-timeline?event=paul" }
+          ]
         },
         {
           "id": "return/river",
           "place": "Truck in the River",
-          "label": "The crossing",
-          "locator": "Return · Truck in the River",
-          "refs": [0],
-          "note": "Nona guides Paul through the River. Their crossing ends at the Ninth, far from Harrow’s destination.",
-          "links": []
+          "label": "A new pair of hands",
+          "locator": "The crossing · PT337–340",
+          "refs": [1, 0],
+          "note": "Nona taps Paul on the shoulder and spins the wheel. The movement feels familiar to her hands before she can explain it. As the truck changes direction the waters resolve around an immense stone tower.",
+          "links": [
+            { "label": "At the wheel", "hash": "#locked-tomb-timeline?event=steer" }
+          ]
         },
         {
           "id": "return/ninth",
           "place": "Ninth House",
           "label": "Under the Ninth",
-          "locator": "Return · The Tomb opens",
-          "refs": [1, 0],
-          "note": "The party surfaces at the Ninth. The guide follows Nona underground to the awakening of Alecto. That arrival cannot tell Camilla where the dream took place.",
+          "locator": "Arrival and descent · PT343–355",
+          "refs": [0, 2],
+          "note": "The windshield admits a different light. An open door lets in the cold and Nona hears Noodle. Recognition is harder than arrival. When addressed as Harrowhark she denies the name.",
           "links": [
             { "label": "Nona’s first answer", "hash": "#locked-tomb-voices?item=hands" },
             { "label": "The recorder starts", "hash": "#locked-tomb-timeline?event=record" }
           ]
         }
       ],
-      "refs": [0, 1]
+      "refs": [0, 1, 2]
+    },
+    {
+      "name": "Nona and Noodle",
+      "note": "Nona learns how to look after others. She has to keep shoes on the dog’s feet in the heat. By evening it is Camilla who needs help.",
+      "major": true,
+      "stops": ["Apartment", "School", "Rubble", "School", "Beach"],
+      "visits": [
+        {
+          "id": "dog/home",
+          "place": "Apartment",
+          "label": "After the interview",
+          "locator": "Chapter 1 · Home · PT13–15",
+          "refs": [2, 0],
+          "note": "Nona waits for Camilla to stop recording before she gets dressed. Neighbours can hear footsteps through the floor. The household takes care over small sounds and over what Nona can tell people outside.",
+          "links": []
+        },
+        {
+          "id": "dog/school",
+          "place": "School",
+          "label": "Two floors of offices",
+          "locator": "The school arrangement · PT28–39",
+          "refs": [0],
+          "note": "Nona’s place in the school behind the Building depends on an agreed account of her family. The morning walk with Camilla takes them past buildings changing as quickly as the rules of the neighbourhood.",
+          "links": []
+        },
+        {
+          "id": "dog/stairs",
+          "place": "Rubble",
+          "label": "Shoes in the heat",
+          "locator": "Noodle’s outing · PT43, 73–79",
+          "refs": [0],
+          "note": "The route out by the side stairs brings Noodle onto rubble. Getting shoes onto his feet is only the start. He can use one foot to work a shoe off another. Nona has to check again before returning.",
+          "links": []
+        },
+        {
+          "id": "dog/class",
+          "place": "School",
+          "label": "The back row",
+          "locator": "A difficult lesson · PT79–80",
+          "refs": [0],
+          "note": "Nona returns with Noodle and the water things, then struggles to keep up with the class. Sitting at the back with a dog makes an inconspicuous vantage point for watching who else watches the school.",
+          "links": []
+        },
+        {
+          "id": "dog/shore",
+          "place": "Beach",
+          "label": "A change in the water",
+          "locator": "The evening swim · PT81–88",
+          "refs": [0],
+          "note": "Salt water cheers Nona at once. Camilla normally stays out. Steam and a sudden change of bearing briefly suggest another person to Nona. On the way back the towel around Camilla is dark with blood.",
+          "links": [
+            { "label": "At the beach", "hash": "#locked-tomb-timeline?event=swim" }
+          ]
+        }
+      ],
+      "refs": [2, 0]
+    },
+    {
+      "name": "Hot Sauce gets to the broadcast",
+      "note": "The public screen supplies a name that the private interview lacked. Follow the two friends from their school to the crowd and back to the Building.",
+      "major": true,
+      "stops": ["School", "Rubble", "Square", "Apartment"],
+      "visits": [
+        {
+          "id": "news/plan",
+          "place": "School",
+          "label": "The announcement",
+          "locator": "The Angel’s classroom · PT138–140, 150–153",
+          "refs": [0],
+          "note": "First Hot Sauce knows of an impending broadcast. The children return with news of a screen in the square and a time. Nona has an opportunity to see it because nobody has collected her.",
+          "links": []
+        },
+        {
+          "id": "news/note",
+          "place": "Rubble",
+          "label": "A message by dog",
+          "locator": "Down the stairs · PT154–156",
+          "refs": [0],
+          "note": "Hot Sauce follows Nona out with Noodle. A plan to leave a message on him gives them a way to explain their absence. One girl holds down the locking mechanism while the other pushes through.",
+          "links": []
+        },
+        {
+          "id": "news/screen",
+          "place": "Square",
+          "label": "Red on the screen",
+          "locator": "The public transmission · PT157–162",
+          "refs": [0, 3],
+          "note": "Even the display struggles with the intensity of the stranger’s hair. Nona recognizes a face from her dream. The announcement supplies the name Kiriona Gaia. The illusion of being seen in return soon passes.",
+          "links": [
+            { "label": "The broadcast", "hash": "#locked-tomb-timeline?event=screen" }
+          ]
+        },
+        {
+          "id": "news/garage",
+          "place": "Apartment",
+          "label": "The Angel’s lift",
+          "locator": "The drive through closed roads · PT164–167",
+          "refs": [0],
+          "note": "The Angel reaches out from the passenger seat. The vehicle uses a road closed to ordinary traffic and gets past the gate into the garage. Nona is enormously relieved to see the Building again.",
+          "links": []
+        }
+      ],
+      "refs": [0, 3]
+    },
+    {
+      "name": "Nona looks for the other body",
+      "note": "The mission to the barracks and the hunt for a way out of the city bring the household into contact with two princes and one of Nona’s school friends.",
+      "major": true,
+      "stops": ["Eden base", "Barracks", "Lower corridor", "Honesty’s door", "Convoy"],
+      "visits": [
+        {
+          "id": "other/brief",
+          "place": "Eden base",
+          "label": "A demand for Harrow",
+          "locator": "Blood of Eden meeting room · PT231–248",
+          "refs": [0],
+          "note": "The demand for Harrowhark gives the negotiators a reason to keep Nona’s body intact. Their interests overlap only that far. At the base, reports and equipment pour through the room as the plan develops.",
+          "links": []
+        },
+        {
+          "id": "other/duel",
+          "place": "Barracks",
+          "label": "The first prince",
+          "locator": "The audience and duel · PT254–271",
+          "refs": [0],
+          "note": "Nona can see Crown and Pyrrha beside the prince from the screen. In the duel Camilla faces a swordsman’s body. The struggle Palamedes subsequently describes concerns Ianthe herself.",
+          "links": [
+            { "label": "Two contests", "hash": "#locked-tomb-timeline?event=duel" }
+          ]
+        },
+        {
+          "id": "other/below",
+          "place": "Lower corridor",
+          "label": "The second prince",
+          "locator": "Staircase and warded corridor · PT273–287",
+          "refs": [0],
+          "note": "Pyrrha takes Nona down past rubbish and intricate patterns of blood. Nona kisses a cold, unresponsive mouth. The prince who can later answer Camilla accepts both Kiriona and Gideon.",
+          "links": [
+            { "label": "What the prince answers to", "hash": "#locked-tomb-timeline?event=prince" }
+          ]
+        },
+        {
+          "id": "other/door",
+          "place": "Honesty’s door",
+          "label": "An address without numbers",
+          "locator": "Finding Honesty · PT293–297",
+          "refs": [0],
+          "note": "Nona remembers a job Honesty did with the Convoy and goes to his unnumbered apartment. A friend’s knowledge of a street matters more to the adults now than the names they have been trying to recover.",
+          "links": []
+        },
+        {
+          "id": "other/convoy",
+          "place": "Convoy",
+          "label": "A roadside rendezvous",
+          "locator": "The stopped vehicles · PT318–321",
+          "refs": [0],
+          "note": "Pyrrha props Nona against a concrete barrier. The captured trucks are tall as houses. Palamedes is recognizable in the way the body of Ianthe Naberius holds its shoulders and head.",
+          "links": []
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Through the Tower to the Tomb",
+      "note": "The final approach changes scale from a convoy to a single gate, a dying marshal and the bones tucked inside a door.",
+      "major": true,
+      "stops": ["Convoy", "Truck in the River", "Tower", "Ninth House", "Lift gate", "Locked Tomb"],
+      "visits": [
+        {
+          "id": "tomb/board",
+          "place": "Convoy",
+          "label": "Inside the megatruck",
+          "locator": "After the fire · PT326–332",
+          "refs": [0],
+          "note": "Nona travels past a row of cubicles and up metal stairs in Pyrrha’s arms. The vehicle is large enough to live in. We Suffer clears the way by radio while Paul works the controls.",
+          "links": []
+        },
+        {
+          "id": "tomb/water",
+          "place": "Truck in the River",
+          "label": "A false night sky",
+          "locator": "The surface of the River · PT337–339",
+          "refs": [0, 1],
+          "note": "The vehicle rides on top of grey water. What seems like sky overhead gives no reliable direction. Paul yields the task of steering to Nona as the distant point ahead takes shape.",
+          "links": []
+        },
+        {
+          "id": "tomb/tower",
+          "place": "Tower",
+          "label": "Stone above the water",
+          "locator": "The turn · PT339–340",
+          "refs": [0, 1],
+          "note": "As the truck turns through foam the Tower grows into a cylinder around which the water divides. Nona can recognize the way without first explaining how she learned it. The chart gives no altitude or distance.",
+          "links": []
+        },
+        {
+          "id": "tomb/cold",
+          "place": "Ninth House",
+          "label": "The doors open",
+          "locator": "The cold landing · PT343–347",
+          "refs": [0],
+          "note": "A horn and electric light replace the open water. The party steps out into freezing darkness. The prince is startled to find signs of an enemy she associates with Antioch already here.",
+          "links": []
+        },
+        {
+          "id": "tomb/lift",
+          "place": "Lift gate",
+          "label": "Crux in the lift",
+          "locator": "The barred gate · PT348–353",
+          "refs": [0],
+          "note": "Paul unlatches the gate. The little metal box must accommodate the wounded marshal as well as his rescuers. Pyrrha and Aiglamene both use Nav’s old name within earshot of the prince.",
+          "links": []
+        },
+        {
+          "id": "tomb/vault",
+          "place": "Locked Tomb",
+          "label": "The last threshold",
+          "locator": "Tomb and epilogue · PT362–369",
+          "refs": [0, 4],
+          "note": "Crux presses his claim to die here. Amid the argument over the blood that opens the way, Nona comes apart. Anastasia’s bones remain at the threshold. Alecto wakes, remembers an obligation and leaves carrying the sleeping girl.",
+          "links": [
+            { "label": "The broken sleep", "hash": "#locked-tomb-timeline?event=ice" }
+          ]
+        }
+      ],
+      "refs": [0, 1, 4]
     }
   ]
 }

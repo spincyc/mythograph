@@ -1,12 +1,262 @@
 {
   "title": "Those Above",
   "sources": [
-    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT19",
-    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT22",
-    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT20",
     "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT17",
-    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT10"
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT16",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT18",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT19",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT19&vq=Mykhailo",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT22",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT70&vq=Mykhailo",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT69&vq=Marcher",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT97&vq=Mykhailo",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT97&vq=Theophilus",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT103&vq=Theophilus",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT140&vq=family",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT165&vq=son",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT142&vq=Phocas",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT112&vq=son",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT143&vq=Konstantinos",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT114&vq=Konstantinos",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT280&vq=Konstantinos",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT281&vq=Konstantinos",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT281&vq=Phocas",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT111&vq=Prisca",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT116&vq=Galerius",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT118&vq=Galerius",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT233&vq=Galerius",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT233&vq=daughter",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT234&vq=Prisca",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT239&vq=Andronikos",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT269&vq=Andronikos",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT271&vq=Andronikos",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT272&vq=daughter",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT121&vq=Calla",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT124&vq=Red+Keep",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT126&vq=First+Rung",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT369&vq=Roost",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT369&vq=Calla",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT326&vq=Roost",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT372&vq=Prime",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT374&vq=Prime"
   ],
-  "limits": "Hodder UK preview, prologue and chapter 1. PT numbers identify digital leaves. Bas predicts settlement. Only the refusal takes place here.",
-  "routes": []
+  "limits": "Hodder UK e-book, preview and indexed passages. PT identifies digital leaves. The closing rite is on PT377. The victory on the plain does not itself prove settlement. The earlier wife of Phocas is unnamed in the passage about Konstantinos. The Prime who faces the Aubade has a separate card from her successor.",
+  "routes": [
+    {
+      "name": "The right to lead",
+      "time": "PT17–103",
+      "note": "Trace the challenge to Aelerian rule from the camp to the human cost of the charge.",
+      "stops": ["Isaac", "Hamilcar", "Bohdan", "Mykhailo", "Bas Alyates", "Theophilus"],
+      "visits": [
+        {
+          "id": "marchers/isaac",
+          "place": "Isaac",
+          "label": "A temporary successor",
+          "locator": "Those Above · 1 · PT17",
+          "note": "A reliable deputy remains behind in case the truce fails. Bas has made provision for his own absence.",
+          "refs": [0]
+        },
+        {
+          "id": "marchers/hamilcar",
+          "place": "Hamilcar",
+          "label": "A conquered ally",
+          "locator": "Those Above · 1 · PT16 · 1 · PT18",
+          "note": "The rider who accompanies Bas represents men impressed after a five-year conquest.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "marchers/bohdan",
+          "place": "Bohdan",
+          "label": "A father’s name",
+          "locator": "Those Above · 1 · PT19",
+          "note": "The opening salute identifies the opposing leader by descent.",
+          "refs": [3]
+        },
+        {
+          "id": "marchers/hetman",
+          "place": "Mykhailo",
+          "label": "A following earned",
+          "locator": "Those Above · PT19 · Thirty years as Hetman · 1 · PT22 · PT70 · The split charge",
+          "note": "Thirty years at the head of the Marchers count for more than birth. Mykhailo stakes that authority on resistance and a divided attack.",
+          "refs": [4, 5, 6]
+        },
+        {
+          "id": "marchers/bas",
+          "place": "Bas Alyates",
+          "label": "An army survives its leader’s risk",
+          "locator": "Those Above · PT69 · Riders caught on the pikes · PT97 · End of the confederation",
+          "note": "The pikes hold. The final charge kills the Hetman and dissolves his confederation.",
+          "refs": [7, 8]
+        },
+        {
+          "id": "marchers/theophilus",
+          "place": "Theophilus",
+          "label": "War after victory",
+          "locator": "Those Above · PT97 · Battle of the Western Reaches · PT103 · An order to find Isaac",
+          "note": "The young officer bears the scar of his first battle. Bas sends him away from the slaughter to find Isaac.",
+          "refs": [9, 10]
+        }
+      ],
+      "major": true,
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    },
+    {
+      "name": "The son Phocas leaves",
+      "time": "PT27–281",
+      "note": "A marriage into an old family gives Eudokia a stepson. Men who knew his father disagree about the worth of that inheritance.",
+      "stops": ["Earlier wife", "Phocas", "Eudokia", "Konstantinos Aurelia", "Isaac", "Bas Alyates"],
+      "visits": [
+        {
+          "id": "aurelia/first",
+          "place": "Earlier wife",
+          "label": "A child of an earlier marriage",
+          "locator": "Those Above · PT140 · The widower and young Konstantinos",
+          "note": "The widower already has young Konstantinos when Eudokia enters the story of his family.",
+          "refs": [11]
+        },
+        {
+          "id": "aurelia/phocas",
+          "place": "Phocas",
+          "label": "The lost commander",
+          "locator": "Those Above · PT165 · Phocas the Beloved · PT142 · The lance at Scarlet Fields",
+          "note": "The great charge at Scarlet Fields leaves the boy with a famous name and no living father.",
+          "refs": [12, 13]
+        },
+        {
+          "id": "aurelia/eudokia",
+          "place": "Eudokia",
+          "label": "Years of preparation",
+          "locator": "Those Above · PT112 · Eudokia sees Phocas in his son · PT143 · Waiting to bring Konstantinos forward",
+          "note": "The resemblance catches her breath. The older woman has spent the intervening years building support for his advancement.",
+          "refs": [14, 15]
+        },
+        {
+          "id": "aurelia/general",
+          "place": "Konstantinos Aurelia",
+          "label": "An audience for the son",
+          "locator": "Those Above · PT114 · Piracy and the necessity of war · PT280 · The Caracal and his recruits",
+          "note": "Konstantinos argues the case for the pirate war before Manuel and later praises the training of the new recruits.",
+          "refs": [16, 17]
+        },
+        {
+          "id": "aurelia/isaac",
+          "place": "Isaac",
+          "label": "A soldier remembers",
+          "locator": "Those Above · PT281 · Isaac knew the father",
+          "note": "Isaac can claim a limited acquaintance with the father when he meets the son.",
+          "refs": [18]
+        },
+        {
+          "id": "aurelia/bas",
+          "place": "Bas Alyates",
+          "label": "The risk of resemblance",
+          "locator": "Those Above · PT281 · Bas weighs father against son",
+          "note": "In Bas’s assessment confidence and physique have come down intact. He hopes folly has skipped a generation.",
+          "refs": [19]
+        }
+      ],
+      "major": true,
+      "refs": [11, 12, 13, 14, 15, 16, 17, 18, 19]
+    },
+    {
+      "name": "The price of a marriage",
+      "time": "PT111–272",
+      "note": "Track a petition for marriage through the wedding to the collapse of an alliance.",
+      "stops": ["Prisca", "Eudokia", "Galerius", "Manuel", "Andronikos"],
+      "visits": [
+        {
+          "id": "match/prisca",
+          "place": "Prisca",
+          "label": "An office might persuade him",
+          "locator": "Those Above · PT111 · A position for Galerius",
+          "note": "Prisca hopes to secure her father’s consent by finding an official position for the man she loves.",
+          "refs": [20]
+        },
+        {
+          "id": "match/eudokia",
+          "place": "Eudokia",
+          "label": "The intermediary",
+          "locator": "Those Above · PT116 · Eudokia leaves her stepson · PT118 · A negotiation over the dowry",
+          "note": "Eudokia crosses from her stepson to the prospective groom. The conversation she engineers concerns money.",
+          "refs": [21, 22]
+        },
+        {
+          "id": "match/galerius",
+          "place": "Galerius",
+          "label": "The successful suitor",
+          "locator": "Those Above · PT233 · The bridal pair · PT233 · Prisca beside her husband",
+          "note": "He sits beside his new wife on a night when Andronikos can celebrate a future for his house.",
+          "refs": [23, 24]
+        },
+        {
+          "id": "match/manuel",
+          "place": "Manuel",
+          "label": "The cost of the joke",
+          "locator": "Those Above · PT234 · Manuel at the far end · PT239 · An unwelcome joke",
+          "note": "The seating places Manuel far from the bride. He is conspicuously absent from the laughter at his expense.",
+          "refs": [25, 26]
+        },
+        {
+          "id": "match/senator",
+          "place": "Andronikos",
+          "label": "The father suspects a design",
+          "locator": "Those Above · PT269 · The choice of high priest · PT271 · Manuel defects · PT272 · The charge of arranging the match",
+          "note": "The high priest has lost an ally. He asks how far back Eudokia’s planning goes, all the way to his daughter’s match.",
+          "refs": [27, 28, 29]
+        }
+      ],
+      "major": true,
+      "refs": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+    },
+    {
+      "name": "A succession at the summit",
+      "time": "PT121–374",
+      "note": "A child’s memory of the ball leads into two disputes about the survival of the Roost.",
+      "stops": ["Calla’s mother", "Calla", "Bulan", "The Aubade", "Earlier Prime"],
+      "visits": [
+        {
+          "id": "prime/mother",
+          "place": "Calla’s mother",
+          "label": "Admission to the ball",
+          "locator": "Those Above · PT121 · A child at the ball",
+          "note": "Calla once needed a guiding hand to see the festivities of the First.",
+          "refs": [30]
+        },
+        {
+          "id": "prime/calla",
+          "place": "Calla",
+          "label": "A household name",
+          "locator": "Those Above · PT124 · Bulan greets Calla · PT126 · Who may live at the crest",
+          "note": "Bulan addresses her by the name of the Keep. Serving the Eternal gives a human a place on the crest.",
+          "refs": [31, 32]
+        },
+        {
+          "id": "prime/bulan",
+          "place": "Bulan",
+          "label": "A dangerous distinction",
+          "locator": "Those Above · PT369 · The danger of First Rung privilege · PT369 · Bulan disputes eternity",
+          "note": "Bulan predicts that the same privileges will expose her if the inhabitants below join the Aelerians.",
+          "refs": [33, 34]
+        },
+        {
+          "id": "prime/aubade",
+          "place": "The Aubade",
+          "label": "The challenger",
+          "locator": "Those Above · PT326 · Charges in the Conclave · PT372 · The Prime’s broken shield",
+          "note": "He charges the incumbent with neglecting threats to the city. His lance breaks her shield.",
+          "refs": [35, 36]
+        },
+        {
+          "id": "prime/incumbent",
+          "place": "Earlier Prime",
+          "label": "The fallen sword",
+          "locator": "Those Above · PT374 · Calla sees the Prime’s wound",
+          "note": "Calla sees blood on the breastplate and the weapon fall from the Prime’s hand. The sequel identifies her successor.",
+          "refs": [37]
+        }
+      ],
+      "major": true,
+      "refs": [30, 31, 32, 33, 34, 35, 36, 37]
+    }
+  ]
 }

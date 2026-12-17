@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 298 | 461 | 126 | 183 | 152 | 229 | 160 |
+| Current inventory | 759 | 305 | 454 | 122 | 181 | 151 | 226 | 157 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 267 | 1 | 12 | 0 | 12 | 18 |
+| Current inventory | 262 | 0 | 12 | 0 | 11 | 18 |
 
 ## Family medians
 
@@ -33,11 +33,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 8 | 97 | 46 | 0 | 0 | 15 |
+| timeline | Current inventory | 163 | 8 | 98 | 46 | 0 | 0 | 15 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
-| genealogy | Current inventory | 77 | 6 | 38 | 0 | 0 | 0 | 15 |
+| genealogy | Current inventory | 77 | 6 | 39 | 0 | 0 | 0 | 15 |
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
@@ -45,7 +45,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | stars | Original cohort | 10 | 84 | 345 | 0 | 0 | 0 | 11 |
 | stars | Cold audit | 17 | 37 | 176 | 0 | 0 | 0 | 8 |
 | stars | Starting inventory | 17 | 37 | 176 | 0 | 0 | 0 | 8 |
-| stars | Current inventory | 17 | 37 | 176 | 0 | 0 | 0 | 9 |
+| stars | Current inventory | 17 | 37 | 176 | 0 | 0 | 0 | 11 |
 | diagram | Original cohort | 72 | 0 | 0 | 0 | 12 | 0 | 7 |
 | diagram | Cold audit | 268 | 0 | 0 | 0 | 38 | 0 | 3 |
 | diagram | Starting inventory | 268 | 0 | 0 | 0 | 40 | 0 | 3 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-275 sheets in 65 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+282 sheets in 67 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -111,6 +111,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `elder-race` | 2 → 11 | 7 → 57 | 0 | 0 | 0 | 3 → 10 | 5 → 45 | 73 → 1205 | 0 | Pass |
 | `elder-race-timeline` | 2 → 8 | 23 → 103 | 23 → 103 | 0 | 0 | 2 → 10 | 4 → 12 | 0 | 0 | Pass |
 | `elder-race-voices` | 0 | 0 | 0 | 51 → 59 | 0 | 4 → 8 | 0 | 0 | 0 | Pass |
+| `empty-throne` | 3 → 9 | 8 → 39 | 0 | 0 | 0 | 16 → 34 | 5 → 30 | 344 → 1004 | 0 | Pass |
+| `empty-throne-claims` | 0 | 0 | 0 | 48 → 63 | 0 | 7 → 28 | 0 | 0 | 0 | Pass |
+| `empty-throne-kin` | 0 → 8 | 0 → 42 | 0 | 0 | 0 | 15 → 119 | 0 | 0 | 0 | Pass |
+| `empty-throne-timeline` | 5 → 13 | 34 → 104 | 36 → 101 | 0 | 0 | 33 → 170 | 0 | 0 | 0 | Pass |
 | `final-architecture` | 6 → 15 | 14 → 64 | 0 | 0 | 0 | 7 → 13 | 8 → 49 | 0 | 2 → 0 | Pass |
 | `final-architecture-signals` | 0 | 0 | 0 | 58 | 0 | 7 → 9 | 0 | 0 | 2 → 0 | Pass |
 | `final-architecture-timeline` | 3 → 13 | 27 → 104 | 27 → 101 | 0 | 0 | 10 → 15 | 0 | 0 | 2 → 0 | Pass |
@@ -141,6 +145,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `library-trilogy-kin` | 0 → 7 | 0 → 43 | 0 | 0 | 0 | 5 → 10 | 0 | 0 | 1 → 0 | Pass |
 | `library-trilogy-timeline` | 3 → 8 | 19 → 69 | 19 → 69 | 0 | 0 | 6 → 10 | 0 | 0 | 2 → 0 | Pass |
 | `library-trilogy-witnesses` | 0 | 0 | 0 | 92 | 0 | 4 | 0 | 0 | 1 → 0 | Pass |
+| `locked-tomb` | 3 → 15 | 8 → 74 | 0 | 0 | 0 | 7 → 20 | 5 → 52 | 0 | 4 → 0 | Pass |
+| `locked-tomb-timeline` | 3 → 6 | 25 → 61 | 25 → 61 | 0 | 0 | 13 → 24 | 13 → 32 | 0 | 6 → 0 | Pass |
+| `locked-tomb-voices` | 0 | 0 | 0 | 72 | 0 | 13 → 16 | 0 | 0 | 6 → 0 | Pass |
 | `low-town` | 1 → 15 | 5 → 116 | 0 | 0 | 0 | 2 → 64 | 4 → 95 | 172 → 835 | 0 | Pass |
 | `low-town-alleys` | 0 | 0 | 0 | 81 → 88 | 0 | 2 → 12 | 0 | 0 | 0 | Pass |
 | `low-town-return` | 1 → 8 | 6 → 62 | 0 | 0 | 0 | 1 → 11 | 5 → 41 | 238 → 355 | 0 | P1 |

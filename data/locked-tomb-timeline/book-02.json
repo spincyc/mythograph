@@ -1,22 +1,266 @@
 {
   "title": "Harrow the Ninth",
-  "limits": "The printed roster preserves a false name. The Act Five guide supplies the chapter order. A partial transcription leaves the face at the counter uncertain. The manuscript’s role is explicit in the novel.",
+  "limits": "PT numbers refer to the Tor ebook. The list prints ORTUS for the Saint of Duty. The paired initials are visible in the collected edition at PT698. Harrow realizes that her alteration affected two names. The epilogue leaves Camilla’s charge unnamed.",
   "sources": [
     "https://reactormag.com/we-can-now-reveal-the-dramatis-personae-from-harrow-the-ninth-which-is-not-at-all-incredibly-spoilery/",
-    "https://www.supersummary.com/harrow-the-ninth/prologue-act-1-summary/",
-    "https://www.supersummary.com/harrow-the-ninth/act-5-epilogue-summary/",
-    "https://www.reddit.com/r/TheNinthHouse/comments/12jq7zl",
-    "https://books.google.com/books?id=SgWrDwAAQBAJ&pg=PT363&vq=Nonius"
+    "https://books.google.com/books?id=SgWrDwAAQBAJ",
+    "https://books.google.com/books?id=SgWrDwAAQBAJ&pg=PT302&vq=counter",
+    "https://books.google.com/books?id=KJo2EQAAQBAJ&pg=PT698&vq=G.",
+    "https://books.google.com/books?id=KJo2EQAAQBAJ&pg=PT698&vq=adjustment",
+    "https://books.google.com/books?id=SgWrDwAAQBAJ&pg=PT363&vq=Nonius",
+    "https://books.google.com/books?id=SgWrDwAAQBAJ&pg=PT70&vq=pilot",
+    "https://books.google.com/books?id=SgWrDwAAQBAJ&pg=PT397&vq=Mithraeum",
+    "https://books.google.com/books?id=KJo2EQAAQBAJ&pg=PT773&vq=Pyrrha+Dve",
+    "https://books.google.com/books?id=SgWrDwAAQBAJ&pg=PT399&vq=current"
   ],
   "routes": [
     {
       "name": "A voice takes hold",
-      "note": "Roster to chapter 49. Three alternatives break off before Gideon takes control in chapter 44.",
+      "note": "Start with the printed roster. Follow the erased name through three failed reconstructions to the return of a speaker and a second reading of the roster.",
       "stops": [
-        "Ortus the First", "The poet again", "The challenge", "The ball", "A stranger", "A voice returns",
-        "Gideon acts", "Gideon the First", "The manuscript"
+        "Ortus the First", "The poet again", "Harrow writes", "The operation", "The challenge", "The ball",
+        "A stranger", "A voice returns", "Gideon acts", "Gideon the First", "The manuscript", "The empty ice"
       ],
-      "refs": [0, 1, 2, 3, 4]
+      "visits": [
+        {
+          "id": "voice/saint",
+          "place": "Ortus the First",
+          "label": "Ortus the First",
+          "note": "The crossed-out cavalier belongs to a saint’s entry. Her service cannot be assigned to a House from the printed ordinal.",
+          "locator": "Dramatis Personae · Saint of Duty",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "voice/recast",
+          "place": "The poet again",
+          "label": "The poet again",
+          "note": "Test this Ortus against the first book’s invitation. Here the poet can explain his own reluctance.",
+          "locator": "Parados · Fourteen months before · PT13–14",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "voice/orders",
+          "place": "Harrow writes",
+          "label": "Harrow writes",
+          "note": "The instructions speak across a gap in the writer’s memory. Their recipient can recognize the hand without recalling the decisions.",
+          "locator": "The instructions · PT44–45",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "voice/surgery",
+          "place": "The operation",
+          "label": "The operation",
+          "note": "Ianthe’s part in making the gap emerges after the orders have already begun to govern Harrow’s life.",
+          "locator": "Retrospect · Ianthe’s tools · PT288–290",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "voice/nova",
+          "place": "The challenge",
+          "label": "The challenge",
+          "note": "Changing who is fit to serve as cavalier still leaves Ortus in the way.",
+          "locator": "Chapter 40 · Harrow Nova · PT294–295",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "voice/ball",
+          "place": "The ball",
+          "label": "The ball",
+          "note": "The question of who will be chosen for service becomes one of who might be chosen at a reception.",
+          "locator": "Chapter 41 · The reception · PT299",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "voice/coffee",
+          "place": "A stranger",
+          "label": "A stranger",
+          "note": "Their fingers touch as the cup changes hands. The scene breaks off before the server can be identified securely.",
+          "locator": "Chapter 42 · Coffee counter · PT302",
+          "refs": [2, 1],
+          "links": []
+        },
+        {
+          "id": "voice/voice",
+          "place": "A voice returns",
+          "label": "A voice returns",
+          "note": "A nickname is enough to bring back the person missing from the earlier retellings.",
+          "locator": "Chapter 43 · Reconstructed Canaan · PT304–309",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "voice/control",
+          "place": "Gideon acts",
+          "label": "Gideon acts",
+          "note": "The change to first person is also a physical event. Gideon gets Harrow to stand.",
+          "locator": "Chapter 44 · Mithraeum hallway · PT310–313",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "voice/initials",
+          "place": "Gideon the First",
+          "label": "Gideon the First",
+          "note": "A second person with the same first name helps explain why the error spread to the saint list.",
+          "locator": "Chapter 45 · Reopened laboratory · PT317–323 and collected edition PT698",
+          "refs": [0, 1, 3, 4],
+          "links": []
+        },
+        {
+          "id": "voice/poem",
+          "place": "The manuscript",
+          "label": "The manuscript",
+          "note": "The poet gets a task entirely his own. He supplies an instrument that no recovered name by itself could replace.",
+          "locator": "Chapter 49 · The Sleeper and Nonius · PT354–363",
+          "refs": [1, 5],
+          "links": []
+        },
+        {
+          "id": "voice/sleep",
+          "place": "The empty ice",
+          "label": "The empty ice",
+          "note": "The pool and the ice touch in Harrow’s experience. They remain different settings in the narrative.",
+          "locator": "Chapter 53 · The collapsing refuge · PT401–403",
+          "refs": [1],
+          "links": []
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "name": "The people who remain",
+      "note": "Follow the casualties the books have trouble counting. Camilla can be present without her necromancer’s body. Wake and Pyrrha can speak through the dead.",
+      "stops": [
+        "At the wall", "An inert sword", "John’s warning", "Two grey bodies", "Marrow soup", "A new arm",
+        "Camilla lives", "A sequel", "Wake testifies", "Alecto’s eyes", "John returns", "Pyrrha speaks",
+        "Who am I?"
+      ],
+      "visits": [
+        {
+          "id": "survive/siege",
+          "place": "At the wall",
+          "label": "At the wall",
+          "note": "The prologue presents the crisis before identifying the speaker or explaining how Harrow reached the station.",
+          "locator": "Prologue · Aboard the Mithraeum · PT8–12",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "survive/blade",
+          "place": "An inert sword",
+          "label": "An inert sword",
+          "note": "The weapon has arrived with its owner’s survivor. The capacity to fight with it appears to be missing.",
+          "locator": "Chapter 1 · Erebos hospital · PT19–22",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "survive/dive",
+          "place": "John’s warning",
+          "label": "John’s warning",
+          "note": "John describes the special danger of taking a living body into the River. The warning will apply to a much larger vessel.",
+          "locator": "Chapters 6–7 · Shuttle · PT70–81",
+          "refs": [6, 1],
+          "links": []
+        },
+        {
+          "id": "survive/false",
+          "place": "Two grey bodies",
+          "label": "Two grey bodies",
+          "note": "The mortuary offers a tidy end to the search for the missing Sixth. The faceless bodies make that conclusion dangerous.",
+          "locator": "Reconstructed mortuary · PT155–157",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "survive/broth",
+          "place": "Marrow soup",
+          "label": "Marrow soup",
+          "note": "A man Harrow cannot safely approach brings her weapon to his own mouth.",
+          "locator": "Mithraeum · The communal meal · PT181–184",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "survive/arm",
+          "place": "A new arm",
+          "label": "A new arm",
+          "note": "The survivor of the Third can fight again because Harrow has furnished her with a new sword arm.",
+          "locator": "Ianthe tries the rapier · PT192–194",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "survive/hect",
+          "place": "Camilla lives",
+          "label": "Camilla lives",
+          "note": "Camilla’s appearance answers a question Harrow asked the Emperor at the end of the previous book.",
+          "locator": "On the green planet · PT236–249",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "survive/wallpaper",
+          "place": "A sequel",
+          "label": "A sequel",
+          "note": "Palamedes has survived too, under different conditions. The writing material will last only as long as the room itself.",
+          "locator": "Sextus’s refuge in the River · PT244–249",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "survive/wake",
+          "place": "Wake testifies",
+          "label": "Wake testifies",
+          "note": "The voice speaks with a dead woman’s mouth. Wake’s account connects that body to a child left on the Ninth.",
+          "locator": "Chapter 50 · Sitting room · PT371–379",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "survive/eyes",
+          "place": "Alecto’s eyes",
+          "label": "Alecto’s eyes",
+          "note": "The discussion of inherited colour turns into a charge that the Emperor knew how to spare the cavaliers.",
+          "locator": "The accusation against John · PT382–387",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "survive/reform",
+          "place": "John returns",
+          "label": "John returns",
+          "note": "It takes more than the destruction of his body to kill the man who let the Lyctors sacrifice their partners.",
+          "locator": "The Emperor’s murder and return · PT387–393",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "survive/stoma",
+          "place": "Pyrrha speaks",
+          "label": "Pyrrha speaks",
+          "note": "One of the people thought sacrificed can still speak and act. The station becomes a second vehicle in the River.",
+          "locator": "Chapter 52 · Descent of the Mithraeum · PT394–399 and collected edition PT773",
+          "refs": [1, 7, 8, 9],
+          "links": []
+        },
+        {
+          "id": "survive/test",
+          "place": "Who am I?",
+          "label": "Who am I?",
+          "note": "Camilla is alive to answer the question. Her inability to name the questioner carries over into the next book.",
+          "locator": "Epilogue · Six months later · PT404–405",
+          "refs": [1],
+          "links": []
+        }
+      ],
+      "refs": [1, 6, 7, 8, 9]
     }
   ]
 }

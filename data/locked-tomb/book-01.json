@@ -1,15 +1,21 @@
 {
   "title": "Gideon the Ninth",
-  "limits": "The opening and the assembly come from excerpts. A reading group lists the Third’s pair of heirs. Chapter guides supply the arrivals and the exposure. The podcast transcribes part of Camilla’s account.",
+  "limits": "PT numbers refer to the Tor ebook. Read the cast list as an assignment of offices. The landing, the evidence of the severed head and Camilla’s account of the letters come from different people.",
   "sources": [
     "https://bingebooks.com/book/gideon-the-ninth",
     "https://reactormag.com/read-gideon-the-ninth-chapter-3/",
-    "https://www.supersummary.com/gideon-the-ninth/act-1-chapters-1-8-summary/"
+    "https://reactormag.com/read-gideon-the-ninth-chapter-4/",
+    "https://books.google.com/books?id=HHJwDwAAQBAJ",
+    "https://lambdascifi.org/wp-content/uploads/2025/11/gideontheninth.pdf#page=1",
+    "https://books.google.com/books?id=HHJwDwAAQBAJ&pg=PT257&vq=Pro",
+    "https://www.onefleshonepod.com/transcripts/transcript-20-the-seventh-saint-to-serve-the-king-undying",
+    "https://books.google.com/books?id=HHJwDwAAQBAJ&pg=PT329&vq=railing",
+    "https://books.google.com/books?id=KJo2EQAAQBAJ&pg=PT343&vq=breastbone"
   ],
   "routes": [
     {
       "name": "The Ninth pair",
-      "note": "Chapters 3–7. The missing shuttle costs Gideon her escape. She earns a place on another flight.",
+      "note": "Chapters 3–7. The shuttle Gideon hires leaves without her. A post in Harrow’s service gets her to the First instead.",
       "major": true,
       "stops": ["Ninth House", "First House"],
       "visits": [
@@ -17,9 +23,9 @@
           "id": "pair/leave",
           "place": "Ninth House",
           "label": "After training",
-          "locator": "Chapters 1, 3–6 · Drearburh",
-          "refs": [0, 1, 2],
-          "note": "Gideon first sees Dominicus from the landing field. Ortus and his mother take the shuttle she expected. The guide follows her later departure with Harrow.",
+          "locator": "Chapters 1, 3–6 · Landing field · PT31, 48",
+          "refs": [0, 1, 2, 3],
+          "note": "Gideon’s original plan was to enlist. Once Ortus and his mother have taken her transport, she has to acquire the skills of a House cavalier to leave. Aiglamene salutes her at the second departure.",
           "links": [
             { "label": "Ortus at the summons", "hash": "#locked-tomb-voices?item=ortus" }
           ]
@@ -28,16 +34,324 @@
           "id": "pair/land",
           "place": "First House",
           "label": "Arrival at Canaan",
-          "locator": "Chapter 7 · Landing",
-          "refs": [2],
-          "note": "Gideon takes the office under her own name. Harrow uses a vow of silence to hide her lack of experience.",
+          "locator": "Chapter 7 · The dock · PT51–57",
+          "refs": [3, 4],
+          "note": "The dark gives way to an expanse of blue and spires choked with green. Gideon kneels beside Harrow on hot metal. Silence is part of the disguise. Her own name still belongs on the list of arrivals.",
           "links": [
             { "label": "The position changes hands", "hash": "#locked-tomb-voices?item=offer" },
             { "label": "On the landing pad", "hash": "#locked-tomb-timeline?event=landing" }
           ]
         }
       ],
-      "refs": [0, 1, 2]
+      "refs": [0, 1, 2, 3, 4]
+    },
+    {
+      "name": "Gideon’s failed escape",
+      "note": "The opening journey doubles back to the field. It takes two very different confrontations with Harrow to change the purpose of the next departure.",
+      "major": true,
+      "stops": ["Cell", "Empty niche", "Ninth House", "Balcony", "Ninth House", "Drearburh"],
+      "visits": [
+        {
+          "id": "escape/cell",
+          "place": "Cell",
+          "label": "Before dawn",
+          "locator": "Chapter 1 · Packing",
+          "refs": [0],
+          "note": "Gideon takes a sword out of her cell before the House wakes. Her precautions assume pursuit by the living. The skeletons already at work in the dark pose a different problem.",
+          "links": []
+        },
+        {
+          "id": "escape/niche",
+          "place": "Empty niche",
+          "label": "Five flights down",
+          "locator": "Chapter 1 · Catacombs",
+          "refs": [0],
+          "note": "A detour brings her to the empty place associated with her dead mother. The visit marks the daughter’s position. The mother’s remains cannot be plotted from the niche.",
+          "links": []
+        },
+        {
+          "id": "escape/field",
+          "place": "Ninth House",
+          "label": "Twenty-two flights up",
+          "locator": "Chapter 1 · Descent and climb",
+          "refs": [0],
+          "note": "The shaft frames a small view of Dominicus above the field. Gideon calculates the time left before the shuttle. The counted flights tell us her effort and direction but give no measure of the shaft’s depth.",
+          "links": []
+        },
+        {
+          "id": "escape/balcony",
+          "place": "Balcony",
+          "label": "The wait shortens",
+          "locator": "Chapter 1 · First Bell",
+          "refs": [0],
+          "note": "She can hear the workers from the tier. The leeks and the skeletons tending them belong to the scene she pictures from here. After the bell only forty minutes remain.",
+          "links": [
+            { "label": "Two time checks", "hash": "#locked-tomb-timeline?event=wait" }
+          ]
+        },
+        {
+          "id": "escape/trap",
+          "place": "Ninth House",
+          "label": "Buried weapons",
+          "locator": "Chapter 2 · Drillshaft · PT16–22",
+          "refs": [3],
+          "note": "Harrow offers a contest. Looking for weapons on her opponent leaves Gideon unprepared for bones under the field. The sound of the shuttle competes with the noise of the trap closing.",
+          "links": []
+        },
+        {
+          "id": "escape/assembly",
+          "place": "Drearburh",
+          "label": "A different offer",
+          "locator": "Chapters 3–4 · Assembly and commission · PT25–31",
+          "refs": [1, 2],
+          "note": "The parents lend authority to Harrow’s reading of the summons. The commission she can offer Gideon depends on her mother’s signature. Gideon knows how the appearance of consent is produced.",
+          "links": [
+            { "label": "Harrow’s bargain", "hash": "#locked-tomb-timeline?event=offer" }
+          ]
+        }
+      ],
+      "refs": [0, 3, 1, 2]
+    },
+    {
+      "name": "Gideon tests the facility",
+      "note": "Separate the first trial from the return after the anniversary dinner. The door marked Response and the study unlocked by the reward have different functions.",
+      "major": true,
+      "stops": ["First House", "Atrium", "Hatch", "Response", "Atrium", "Response", "Lyctor study", "Entropy field"],
+      "visits": [
+        {
+          "id": "trial/dock",
+          "place": "First House",
+          "label": "The woman in white",
+          "locator": "Chapter 7 · Introductions · PT54–57",
+          "refs": [3],
+          "note": "Gideon comes to the aid of a stranger who introduces herself as Dulcinea Septimus. Protesilaus watches her. His presence can be fixed here before the question of what keeps him upright is raised.",
+          "links": []
+        },
+        {
+          "id": "trial/atrium",
+          "place": "Atrium",
+          "label": "Teacher’s terms",
+          "locator": "Chapter 8 · Gathering · PT59–62",
+          "refs": [3],
+          "note": "Teacher assembles the candidates in a room that reminds Gideon of the Ninth despite the light. He draws a distinction between being born immortal and receiving eternal life.",
+          "links": []
+        },
+        {
+          "id": "trial/hatch",
+          "place": "Hatch",
+          "label": "The Sixth at work",
+          "locator": "The search for Harrow · PT100–103, 112–113",
+          "refs": [3],
+          "note": "At the trapdoor Gideon encounters Palamedes and is abruptly checked by Camilla. The disputed access here matters even after the pair explain the separate problem of the locked rooms below.",
+          "links": []
+        },
+        {
+          "id": "trial/response",
+          "place": "Response",
+          "label": "On opposite sides",
+          "locator": "Imaging and Response · PT118–124",
+          "refs": [3],
+          "note": "Gideon takes the chamber with the construct. Harrow ducks back into Imaging. The doors answer to the occupants. Destroying individual bones leaves Gideon facing the same problem again.",
+          "links": []
+        },
+        {
+          "id": "trial/dinner",
+          "place": "Atrium",
+          "label": "An anniversary",
+          "locator": "The Fifth’s invitation · PT127–134",
+          "refs": [3],
+          "note": "Folded napkins and old tablecloths turn a common room into a dinner venue. Magnus and Abigail have assembled guests who will soon be trying to reconstruct the hosts’ own movements.",
+          "links": []
+        },
+        {
+          "id": "trial/vision",
+          "place": "Response",
+          "label": "A second field of view",
+          "locator": "Return to Response · PT137–140",
+          "refs": [3],
+          "note": "The construct bears down again. The shift in Gideon’s sight lets Harrow contribute to the fight at a distance. Gideon fastens the earned key to the ring she keeps against her chest.",
+          "links": [
+            { "label": "The winning attempt", "hash": "#locked-tomb-timeline?event=trial" }
+          ]
+        },
+        {
+          "id": "trial/study",
+          "place": "Lyctor study",
+          "label": "Beyond the test",
+          "locator": "Opening the study · PT155–157",
+          "refs": [3],
+          "note": "A group photograph has the faces obliterated. Two tablets react to Harrow. Read together, the mechanism of the test and the written theorem give her a way to recognize the use of a living soul.",
+          "links": []
+        },
+        {
+          "id": "trial/entropy",
+          "place": "Entropy field",
+          "label": "The white key",
+          "locator": "Seventh House proposal · PT163–175",
+          "refs": [3],
+          "note": "A barrier eats through bone. Harrow needs a source of power to cross it. Gideon’s fading consciousness measures the risk more clearly than the key Harrow brings back.",
+          "links": [
+            { "label": "What the crossing costs", "hash": "#locked-tomb-timeline?event=drain" }
+          ]
+        }
+      ],
+      "refs": [3]
+    },
+    {
+      "name": "The Fourth searches for Protesilaus",
+      "note": "Isaac brings news of remains. Later the two teenagers join Gideon below the hatch. Only one of the Fourth comes back with her.",
+      "major": true,
+      "stops": ["Pool", "Mortuary", "Atrium", "Hatch", "Facility", "Hatch", "Mortuary"],
+      "visits": [
+        {
+          "id": "fourth/pool",
+          "place": "Pool",
+          "label": "Isaac interrupts",
+          "locator": "The swimmers · PT190",
+          "refs": [3],
+          "note": "The sight of practiced swimmers is new to Gideon. Isaac cuts through the spectacle with news of a possible death. He has promised to leave Jeannemary alone for only a few minutes.",
+          "links": []
+        },
+        {
+          "id": "fourth/ash",
+          "place": "Mortuary",
+          "label": "A trace in the furnace",
+          "locator": "The Fourth’s discovery · PT191–192",
+          "refs": [3],
+          "note": "Jeannemary shows the party what has been burned. The find creates a question about the missing cavalier. The remains by themselves cannot supply a name.",
+          "links": []
+        },
+        {
+          "id": "fourth/key",
+          "place": "Atrium",
+          "label": "Who holds the keys?",
+          "locator": "Teacher and the Second · PT196–202",
+          "refs": [3],
+          "note": "The search broadens. The Second wants custody of the keys while the Sixth resists surrendering them. The difference between a challenge key and access to the facility becomes urgent.",
+          "links": []
+        },
+        {
+          "id": "fourth/ladder",
+          "place": "Hatch",
+          "label": "Two companions",
+          "locator": "The Fourth’s testimony · PT207–211",
+          "refs": [3],
+          "note": "Isaac and Jeannemary say they saw Protesilaus enter. Gideon can test their account because she still has her own facility key. The lock turns and the three descend.",
+          "links": []
+        },
+        {
+          "id": "fourth/below",
+          "place": "Facility",
+          "label": "The empty cubicles",
+          "locator": "The search below · PT212–215",
+          "refs": [3],
+          "note": "The search runs between metal tables. Isaac faces a construct too big for the room and throws his power against it. Its attack separates the teenagers for good.",
+          "links": [
+            { "label": "Isaac makes a stand", "hash": "#locked-tomb-timeline?event=fourth" }
+          ]
+        },
+        {
+          "id": "fourth/escape",
+          "place": "Hatch",
+          "label": "The lock from above",
+          "locator": "Gideon’s retreat · PT216–217",
+          "refs": [3],
+          "note": "Gideon gets Jeannemary out, slams down the hatch and gouges the lock in her haste. The frightened girl can still move and speak when Gideon takes her upstairs.",
+          "links": []
+        },
+        {
+          "id": "fourth/after",
+          "place": "Mortuary",
+          "label": "Two more bodies",
+          "locator": "Mortuary after the retreat · PT218–221",
+          "refs": [3],
+          "note": "The bodies of the Fourth now lie beside those of the Fifth. Gideon cannot account for the removal of the body she held. This is where the search leaves the two children.",
+          "links": []
+        }
+      ],
+      "refs": [3]
+    },
+    {
+      "name": "Harrow’s account and Gideon’s choice",
+      "note": "Follow the Ninth through the disclosures and the last fight. The final break covers the evacuation that Harrow cannot narrate.",
+      "major": true,
+      "stops": ["Ninth rooms", "Sickroom", "Pool", "Lyctor study", "Atrium", "Railings", "Hospital"],
+      "visits": [
+        {
+          "id": "last/closet",
+          "place": "Ninth rooms",
+          "label": "Gideon’s accusation",
+          "locator": "Chapters 29–30 · The closet · PT254, 263–265",
+          "refs": [3],
+          "note": "Protesilaus’s head turns Gideon’s doubts into an accusation. She can name an ambition that might drive Harrow to murder. She has yet to hear how Harrow came by the head.",
+          "links": [
+            { "label": "The accusation", "hash": "#locked-tomb-timeline?event=head" }
+          ]
+        },
+        {
+          "id": "last/sick",
+          "place": "Sickroom",
+          "label": "The Seventh answers",
+          "locator": "Chapter 30 · The head in the sickroom · PT257–259",
+          "refs": [5, 3],
+          "note": "Palamedes puts the death before landing. The woman passing for Dulcinea agrees. Her account of an accident serves her own defence. Palamedes still has the contents of the furnace to explain.",
+          "links": [
+            { "label": "An earlier death", "hash": "#locked-tomb-timeline?event=death" }
+          ]
+        },
+        {
+          "id": "last/pool",
+          "place": "Pool",
+          "label": "Private testimony",
+          "locator": "Chapter 31 · Salt water · PT265–272",
+          "refs": [3],
+          "note": "Harrow describes taking apart a spell that was holding a dead man upright. In the pool she goes on to account for the dead children of the Ninth. The girls emerge with salt drying in their hair.",
+          "links": []
+        },
+        {
+          "id": "last/photo",
+          "place": "Lyctor study",
+          "label": "A second look",
+          "locator": "Chapter 32 · Photograph · PT275–279",
+          "refs": [3],
+          "note": "The Sixth can reconstruct the pattern of a key. The photograph in the laboratory poses a different test of recognition. A marked face raises the question of how long Teacher has been here.",
+          "links": []
+        },
+        {
+          "id": "last/return",
+          "place": "Atrium",
+          "label": "By the dry fountain",
+          "locator": "Chapters 35–36 · The attack · PT301–311",
+          "refs": [6, 3],
+          "note": "Camilla has told Gideon about the letters. With the imposture exposed and Palamedes gone, Camilla drives Cytherea back with her knives. The damage Palamedes inflicted has already begun to disappear.",
+          "links": [
+            { "label": "The second bearer", "hash": "#locked-tomb-timeline?event=mask" }
+          ]
+        },
+        {
+          "id": "last/rail",
+          "place": "Railings",
+          "label": "One sword left",
+          "locator": "Chapter 37 · Railings · PT326–330 and collected edition PT343",
+          "refs": [3, 7, 8],
+          "note": "Gideon chooses the spikes while their shelter fails. Harrow takes up the sword and can barely wield it. Gideon can still set their stance and guide the point toward Cytherea’s heart.",
+          "links": [
+            { "label": "The cost of the sword", "hash": "#locked-tomb-timeline?event=sacrifice" }
+          ]
+        },
+        {
+          "id": "last/ward",
+          "place": "Hospital",
+          "label": "Missing after rescue",
+          "locator": "Epilogue · Window onto space · PT333–336",
+          "refs": [3],
+          "note": "Harrow confronts the Emperor and asks where Camilla is. He can account for Ianthe and the loss of an arm. The search for the Sixth cavalier has produced neither a survivor nor a body.",
+          "links": [
+            { "label": "The Emperor’s report", "hash": "#locked-tomb-timeline?event=missing" }
+          ]
+        }
+      ],
+      "refs": [3, 5, 6, 7, 8]
     }
   ]
 }

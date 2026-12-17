@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,522 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,623 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1524 connections, including 250 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1534 connections, including 251 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -91,7 +91,7 @@ The reader’s **Links** view lets you inspect 1524 connections, including 250 j
 | [Echoes of the Fall](#echoes-of-the-fall) | chronicle | 2 books | 67 | 9 |
 | [Around the World in Eighty Days](#eighty-days) | chronicle | 1 book | 28 | 7 |
 | [Elder Race](#elder-race) | chronicle | 2 books | 103 | 23 |
-| [The Empty Throne](#empty-throne) | chronicle | 2 books | 36 | 5 |
+| [The Empty Throne](#empty-throne) | chronicle | 2 books | 101 | 11 |
 | [The Faerie Queene](#faerie-queene) | warp · narrative | 1 book | 22 | 2 |
 | [The Final Architecture](#final-architecture) | chronicle | 3 books | 101 | 11 |
 | [The Fionavar Tapestry](#fionavar) | warp · narrative | 3 books | 101 | 6 |
@@ -107,7 +107,7 @@ The reader’s **Links** view lets you inspect 1524 connections, including 250 j
 | [Kalevala](#kalevala) | chronicle | 1 book | 72 | 16 |
 | [Kebra Nagast](#kebra-nagast) | chronicle | 1 book | 32 | 8 |
 | [The Library Trilogy](#library-trilogy) | chronicle | 3 books | 69 | 12 |
-| [The Locked Tomb](#locked-tomb) | chronicle | 3 books | 25 | 5 |
+| [The Locked Tomb](#locked-tomb) | chronicle | 3 books | 61 | 9 |
 | [The Soft Touch](#low-town-return) | chronicle | 1 book | 32 | 9 |
 | [Low Town](#low-town) | warp · narrative | 1 book | 57 | 5 |
 | [The Lusiads](#lusiads) | warp · narrative | 1 book | 22 | 3 |
@@ -932,13 +932,13 @@ Memories occupy the moment of recall. The break between the shaft and the slot h
 <a id="empty-throne"></a>
 ## [The Empty Throne](../data/empty-throne-timeline/geography.json)
 
-The Hodder preview leaves order the scenes within each opening. Each step follows a passage. Reader Dad supplies a separate account of Bas’s later levy.
+PT numbers order the selected Hodder e-book passages. A separate review supplies the bridge from the Senate message to the levy. Thematically related incidents on different fronts need not be simultaneous.
 
 Read from the basalt walls to Calla’s memory of the night before. The commission explains why she is already on the Fifth.
 
-The gap between books is unknown. Seed, Eudokia and Calla have separate clocks. Six months waiting and nearly four months since Bod’s Wake fall within the eighteen months since departure.
+The timeline joins the books in reading order without assigning a length to the gap. Seed, Eudokia and Calla have separate clocks. Six months waiting and nearly four months since Bod’s Wake fall within the eighteen months since departure.
 
-[Source 14](<https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT20>) · [Source 16](<https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT22>) · [Source 18](<https://readerdad.co.uk/2015/02/18/those-above-by-daniel-polansky/>) · [Source 25](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT14>) · [Source 26](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT15>) · [Source 27](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT16>) · [Source 31](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT20>) · [Source 32](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT21>)
+[Source 14](<https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT20>) · [Source 16](<https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT22>) · [Source 30](<https://readerdad.co.uk/2015/02/18/those-above-by-daniel-polansky/>) · [Source 82](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT14>) · [Source 83](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT15>) · [Source 84](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT16>) · [Source 88](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT20>) · [Source 89](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT21>)
 
 <a id="faerie-queene"></a>
 ## [The Faerie Queene](../data/faerie-queene-timeline/geography.json)
@@ -1104,13 +1104,13 @@ Celcha’s ten years between finds and Livira’s two and a half years between m
 <a id="locked-tomb"></a>
 ## [The Locked Tomb](../data/locked-tomb-timeline/geography.json)
 
-Follow each disclosure in reading order. Camilla’s twelve years of letters enter when she recalls them. Harrow remembers Gideon in chapter 43. Gideon fights in chapter 44.
+Read each book from left to right. A memory enters when someone tells it. The twelve years of letters appear at Camilla’s disclosure and the operation on Harrow appears long after its effects.
 
-From the Ninth’s landing to the Seventh’s exposure, follow the name Dulcinea. A new book starts beyond each break. In Nona, the message to Palamedes falls beyond the recording.
+Each book has two paths. Read the offices against the trials, the altered memories against the physical siege, then the recording against the return through the River.
 
-Equal steps count selected passages. The River alternatives have no common clock with the Mithraeum. Nona’s revisions fit between two clicks, with no duration assigned.
+Steps count selected passages. PT numbers locate scenes in the Tor ebooks. The River alternatives have no common clock with the Mithraeum. Nona’s revisions fit between two clicks.
 
-[Source 6](<https://www.onefleshonepod.com/transcripts/transcript-20-the-seventh-saint-to-serve-the-king-undying>) · [Source 5](<https://www.supersummary.com/gideon-the-ninth/act-4-chapters-26-36-summary/>) · [Source 9](<https://www.supersummary.com/harrow-the-ninth/act-5-epilogue-summary/>) · [Source 12](<https://bingebooks.com/book/nona-the-ninth>) · [Source 13](<https://www.supersummary.com/nona-the-ninth/summary/>)
+[Source 7](<https://www.onefleshonepod.com/transcripts/transcript-20-the-seventh-saint-to-serve-the-king-undying>) · [Source 6](<https://books.google.com/books?id=HHJwDwAAQBAJ&pg=PT257&vq=Pro>) · [Source 12](<https://books.google.com/books?id=SgWrDwAAQBAJ>) · [Source 20](<https://bingebooks.com/book/nona-the-ninth>) · [Source 21](<https://books.google.com/books?id=oIxCEAAAQBAJ>)
 
 <a id="low-town-return"></a>
 ## [The Soft Touch](../data/low-town-return-timeline/geography.json)

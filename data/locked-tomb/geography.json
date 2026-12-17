@@ -1,26 +1,38 @@
 {
-  "note": "Gideon leaves as the Ninth’s new cavalier. The next two journeys take different vehicles through the River. Follow Harrow to the station where Gideon will fight in her body. Follow Nona back to the world Gideon left. The River appears twice to keep those passages apart. Positions, sizes, colours and curves are schematic. Only the travellers’ stops fix the order. Dominicus is the light Gideon sees up the shaft in chapter 1.",
+  "note": "Read the three long voyages from top to bottom. The shuttle and the truck cross the same River at different times. Nearby dots enlarge the rooms and approaches at each destination. Zoom for local corridors. The lines join successive scenes, with gaps for unknown passages. World sizes, separations and colours are schematic. Neither Harrow’s rebuilt Canaan House nor Nona’s remembered water supplies a physical landing.",
   "sources": [
     "https://bingebooks.com/book/gideon-the-ninth",
     "https://reactormag.com/read-gideon-the-ninth-chapter-3/",
-    "https://www.supersummary.com/gideon-the-ninth/act-1-chapters-1-8-summary/",
-    "https://www.supersummary.com/harrow-the-ninth/prologue-act-1-summary/",
-    "https://www.supersummary.com/harrow-the-ninth/act-5-epilogue-summary/",
+    "https://reactormag.com/read-gideon-the-ninth-chapter-4/",
+    "https://books.google.com/books?id=HHJwDwAAQBAJ",
+    "https://lambdascifi.org/wp-content/uploads/2025/11/gideontheninth.pdf#page=1",
+    "https://books.google.com/books?id=HHJwDwAAQBAJ&pg=PT257&vq=Pro",
+    "https://www.onefleshonepod.com/transcripts/transcript-20-the-seventh-saint-to-serve-the-king-undying",
+    "https://books.google.com/books?id=HHJwDwAAQBAJ&pg=PT329&vq=railing",
+    "https://books.google.com/books?id=KJo2EQAAQBAJ&pg=PT343&vq=breastbone",
+    "https://books.google.com/books?id=SgWrDwAAQBAJ",
+    "https://books.google.com/books?id=SgWrDwAAQBAJ&pg=PT70&vq=pilot",
+    "https://reactormag.com/we-can-now-reveal-the-dramatis-personae-from-harrow-the-ninth-which-is-not-at-all-incredibly-spoilery/",
+    "https://books.google.com/books?id=SgWrDwAAQBAJ&pg=PT397&vq=Mithraeum",
+    "https://books.google.com/books?id=SgWrDwAAQBAJ&pg=PT399&vq=current",
+    "https://books.google.com/books?id=KJo2EQAAQBAJ&pg=PT773&vq=Pyrrha+Dve",
+    "https://books.google.com/books?id=oIxCEAAAQBAJ",
+    "https://books.google.com/books?id=oIxCEAAAQBAJ&pg=PT339&vq=wheel",
     "https://bingebooks.com/book/nona-the-ninth",
-    "https://www.supersummary.com/nona-the-ninth/summary/"
+    "https://books.google.com/books?id=oIxCEAAAQBAJ&pg=PT161&vq=red+hair",
+    "https://books.google.com/books?id=oIxCEAAAQBAJ&pg=PT369&vq=Alecto"
   ],
   "chart": "stars",
   "allEstimated": true,
-  "scale": { "label": "Three journeys · schematic" },
+  "scale": { "label": "Three voyages · local insets" },
   "core": "sun",
   "lanes": [
     {
       "name": "Ninth House to First House",
       "points": [
         "ninth",
-        [423, 333],
-        [680, 301],
-        [885, 228],
+        [390, 207],
+        [546, 201],
         "first"
       ],
       "kind": "hyperlane",
@@ -30,8 +42,8 @@
       "name": "Erebos to Shuttle in the River",
       "points": [
         "ship",
-        [289, 719],
-        [358, 602],
+        [453, 495],
+        [513, 502],
         "immersion"
       ],
       "kind": "hyperlane",
@@ -41,9 +53,8 @@
       "name": "Shuttle in the River to Mithraeum",
       "points": [
         "immersion",
-        [731, 591],
-        [942, 479],
-        [1102, 465],
+        [673, 469],
+        [748, 467],
         "station"
       ],
       "kind": "hyperlane",
@@ -53,34 +64,457 @@
       "name": "Refugee city to Truck in the River",
       "points": [
         "city",
-        [1009, 760],
-        [907, 749],
+        [826, 835],
+        [689, 866],
+        [522, 857],
         "truck"
       ],
       "kind": "hyperlane",
       "minZoom": 1
     },
     {
-      "name": "Truck in the River to Ninth House",
+      "name": "Truck in the River to Tower",
       "points": [
         "truck",
-        [572, 669],
-        [396, 506],
-        [356, 395],
+        [252, 782],
+        [177, 747],
+        "tower"
+      ],
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "name": "Tower to Ninth House",
+      "points": [
+        "tower",
+        [96, 510],
+        [130, 412],
+        [194, 307],
         "ninth"
       ],
       "kind": "hyperlane",
       "minZoom": 1
+    },
+    {
+      "name": "Mithraeum to Green world",
+      "points": [
+        "station",
+        [734, 535],
+        "planet"
+      ],
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "name": "Sitting room to Stoma",
+      "points": [
+        "sitting",
+        [1304, 658],
+        "stoma"
+      ],
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "name": "Cell to Empty niche",
+      "points": [
+        "cell",
+        [73, 201],
+        "niche"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Empty niche to Ninth House",
+      "points": [
+        "niche",
+        [168, 243],
+        "ninth"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Ninth House to Balcony",
+      "points": [
+        "ninth",
+        [143, 245],
+        "balcony"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Ninth House to Drearburh",
+      "points": [
+        "ninth",
+        [289, 264],
+        "castle"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "First House to Atrium",
+      "points": [
+        "first",
+        [824, 160],
+        "atrium"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Atrium to Hatch",
+      "points": [
+        "atrium",
+        [971, 155],
+        "hatch"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Hatch to Response",
+      "points": [
+        "hatch",
+        [1117, 135],
+        "response"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Response to Atrium",
+      "points": [
+        "response",
+        [1033, 77],
+        "atrium"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Response to Lyctor study",
+      "points": [
+        "response",
+        [1150, 155],
+        "lab"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Lyctor study to Entropy field",
+      "points": [
+        "lab",
+        [1246, 198],
+        "field"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Pool to Mortuary",
+      "points": [
+        "pool",
+        [833, 291],
+        "furnace"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Mortuary to Atrium",
+      "points": [
+        "furnace",
+        [912, 184],
+        "atrium"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Hatch to Facility",
+      "points": [
+        "hatch",
+        [1156, 239],
+        "pit"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Hatch to Mortuary",
+      "points": [
+        "hatch",
+        [958, 180],
+        "furnace"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Ninth rooms to Sickroom",
+      "points": [
+        "rooms",
+        [952, 312],
+        "sick"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Sickroom to Pool",
+      "points": [
+        "sick",
+        [823, 303],
+        "pool"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Pool to Lyctor study",
+      "points": [
+        "pool",
+        [969, 289],
+        "lab"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Lyctor study to Atrium",
+      "points": [
+        "lab",
+        [1044, 147],
+        "atrium"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Atrium to Railings",
+      "points": [
+        "atrium",
+        [759, 171],
+        "rail"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Hospital to Cargo hold",
+      "points": [
+        "ward",
+        [373, 360],
+        "cargo"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Cargo hold to Erebos",
+      "points": [
+        "cargo",
+        [306, 464],
+        "ship"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Chapel to Kitchen",
+      "points": [
+        "chapel",
+        [1027, 453],
+        "kitchen"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Kitchen to Dinner table",
+      "points": [
+        "kitchen",
+        [1182, 445],
+        "table"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Dinner table to Cytherea’s tomb",
+      "points": [
+        "table",
+        [1176, 446],
+        "bier"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Cytherea’s tomb to Statues",
+      "points": [
+        "bier",
+        [1051, 510],
+        "gallery"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Statues to Incinerator",
+      "points": [
+        "gallery",
+        [1018, 581],
+        "burner"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Green world to Eden shuttle",
+      "points": [
+        "planet",
+        [792, 660],
+        "craft"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Hallway to Kitchen",
+      "points": [
+        "passage",
+        [1192, 462],
+        "kitchen"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Kitchen to Sitting room",
+      "points": [
+        "kitchen",
+        [1149, 555],
+        "sitting"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Apartment to School",
+      "points": [
+        "home",
+        [1194, 823],
+        "school"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "School to Rubble",
+      "points": [
+        "school",
+        [1241, 914],
+        "yard"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "School to Beach",
+      "points": [
+        "school",
+        [1005, 860],
+        "shore"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Rubble to Square",
+      "points": [
+        "yard",
+        [1176, 878],
+        "screens"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Square to Apartment",
+      "points": [
+        "screens",
+        [1153, 869],
+        "home"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Eden base to Barracks",
+      "points": [
+        "base",
+        [724, 771],
+        "barracks"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Barracks to Lower corridor",
+      "points": [
+        "barracks",
+        [628, 853],
+        "stairs"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Convoy to Truck in the River",
+      "points": [
+        "convoy",
+        [420, 723],
+        "truck"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Ninth House to Lift gate",
+      "points": [
+        "ninth",
+        [299, 186],
+        "gate"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
+    },
+    {
+      "name": "Lift gate to Locked Tomb",
+      "points": [
+        "gate",
+        [365, 113],
+        "vault"
+      ],
+      "kind": "corridor",
+      "minZoom": 1.6
     }
   ],
   "bodies": [
-    { "at": "sun", "name": "Dominicus", "r": 43, "tint": "#f4bb51", "kind": "star" },
-    { "at": "first", "name": "First House", "r": 72, "tint": "#6197bf", "kind": "terrestrial" },
-    { "at": "ninth", "name": "Ninth House", "r": 86, "tint": "#967a9d", "kind": "terrestrial" },
-    { "at": "city", "name": "Refugee city", "r": 60, "tint": "#bf8453", "kind": "terrestrial" }
+    { "at": "sun", "name": "Dominicus", "r": 31, "tint": "#f4bb51", "kind": "star" },
+    { "at": "first", "name": "First House", "r": 44, "tint": "#6197bf", "kind": "terrestrial" },
+    { "at": "ninth", "name": "Ninth House", "r": 48, "tint": "#967a9d", "kind": "terrestrial" },
+    { "at": "city", "name": "Refugee city", "r": 50, "tint": "#bf8453", "kind": "terrestrial" },
+    { "at": "planet", "name": "Green world", "r": 32, "tint": "#599c79", "kind": "terrestrial" }
   ],
   "arms": [
-    [[25,539], [294,433], [515,476], [749,612], [1042,660], [1370,599]],
-    [[53,585], [315,481], [512,514], [731,672], [1040,695], [1367,646]]
+    [[18,366], [292,372], [496,422], [716,389], [1061,376], [1380,325]],
+    [[37,452], [312,520], [570,667], [838,711], [1068,694], [1378,757]]
   ]
 }

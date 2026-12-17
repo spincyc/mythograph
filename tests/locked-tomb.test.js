@@ -18,7 +18,7 @@ test("The three journeys keep the reconstructed Canaan and the dream off the cha
   ]);
   assert.equal(sky.geography.allEstimated, true);
   assert.equal(routes[1].visits.at(-1).links[0].hash, "#locked-tomb-voices?item=control");
-  for (const [i, route] of routes.entries()) {
+  for (const [i, volume] of sky.books.entries()) for (const route of volume.routes) {
     assert.ok(route.refs.length && route.note);
     for (const v of route.visits) {
       assert.ok(v.refs.length && v.locator && v.note);
@@ -65,12 +65,41 @@ test("The name in 43 precedes Gideon’s hand in 44, the Lyctor in 45 and the po
 
 test("The pencil sounds between the second reading of the hands and the answer about the arms", () => {
   const nona = time.geography.events.filter(e => e.books.includes("Nona the Ninth"));
-  assert.deepEqual(nona.map(e => e.id), ["record", "hands", "own", "paper", "arms", "click", "message", "screen"]);
+  assert.deepEqual(nona.map(e => e.id), [
+    "record", "hands", "own", "paper", "arms", "click", "message", "swim", "screen",
+    "shared", "duel", "prince", "salt", "earth", "paul", "steer", "crux", "ice", "iron",
+  ]);
   assert.equal(events.own.certainty, "disputed");
   assert.equal(marks["own-paper"].to, "paper");
   assert.ok(marks.message.box[0] > marks.click.at[0]);
-  for (const row of nona.slice(0, -1))
+  for (const row of nona.filter(e => e.date === "Ch. 1"))
     assert.deepEqual(row.refs.map(i => time.geography.sources[i]), ["https://bingebooks.com/book/nona-the-ninth"]);
+});
+
+test("The six readings account for every event once with local citations through the endings", () => {
+  const ids = new Set();
+  for (const book of time.books) {
+    const read = time.geography.events.filter(e => e.books.includes(book.title));
+    assert.equal(book.routes.length, 2);
+    const visits = book.routes.flatMap(r => r.visits);
+    assert.deepEqual(visits.map(v => v.place).sort(), read.map(e => e.name).sort());
+    for (const visit of visits) {
+      assert.ok(!ids.has(visit.id) && visit.note, visit.id);
+      ids.add(visit.id);
+      const e = read.find(e => e.name === visit.place);
+      assert.equal(visit.locator, e.locator);
+      assert.deepEqual(visit.refs.map(i => book.sources[i]), e.refs.map(i => time.geography.sources[i]));
+    }
+  }
+  assert.deepEqual(time.books.map(b => time.geography.events.filter(e => e.books.includes(b.title)).at(-1).id),
+    ["missing", "test", "iron"]);
+  assert.match(events.initials.locator, /PT698/);
+  assert.match(events.stoma.note, /Pyrrha/);
+  assert.match(events.steer.note, /Nona/);
+  assert.match(events.iron.note, /John/);
+  const ending = sky.books[2].routes.at(-1);
+  assert.deepEqual(ending.stops, ["Convoy", "Truck in the River", "Tower", "Ninth House", "Lift gate", "Locked Tomb"]);
+  assert.match(ending.visits[1].note, /Paul yields/);
 });
 
 test("Each selectable passage has a locator and sources, and the three thumbnails fit", () => {

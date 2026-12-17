@@ -1,14 +1,18 @@
 {
   "title": "Harrow the Ninth",
-  "limits": "The printed roster preserves a false name. The Act Five guide supplies the chapter order. A partial transcription leaves the face at the counter uncertain. The manuscript’s role is explicit in the novel.",
+  "limits": "PT numbers refer to the Tor ebook. The list prints ORTUS for the Saint of Duty. The paired initials are visible in the collected edition at PT698. Harrow realizes that her alteration affected two names. The epilogue leaves Camilla’s charge unnamed.",
   "sources": [
-    "https://www.supersummary.com/harrow-the-ninth/prologue-act-1-summary/",
-    "https://www.supersummary.com/harrow-the-ninth/act-5-epilogue-summary/"
+    "https://books.google.com/books?id=SgWrDwAAQBAJ",
+    "https://books.google.com/books?id=SgWrDwAAQBAJ&pg=PT70&vq=pilot",
+    "https://reactormag.com/we-can-now-reveal-the-dramatis-personae-from-harrow-the-ninth-which-is-not-at-all-incredibly-spoilery/",
+    "https://books.google.com/books?id=SgWrDwAAQBAJ&pg=PT397&vq=Mithraeum",
+    "https://books.google.com/books?id=SgWrDwAAQBAJ&pg=PT399&vq=current",
+    "https://books.google.com/books?id=KJo2EQAAQBAJ&pg=PT773&vq=Pyrrha+Dve"
   ],
   "routes": [
     {
       "name": "Harrow and the Lyctors",
-      "note": "Chapters 6–7. The shuttle leaves the Erebos and travels through the River. The station is the scene of a later struggle.",
+      "note": "Chapters 6–7. The station is too far away for an ordinary voyage. The price of crossing with a body is exposure to the dead.",
       "major": true,
       "stops": ["Erebos", "Shuttle in the River", "Mithraeum"],
       "visits": [
@@ -16,27 +20,29 @@
           "id": "harrow/ship",
           "place": "Erebos",
           "label": "To the hangar",
-          "locator": "Chapter 6 · Erebos",
+          "locator": "Chapter 6 · Erebos docking bay · PT60–69",
           "refs": [0],
-          "note": "In the chapter guide Mercy brings Harrow to the hangar. John names their destination once the shuttle has left.",
+          "note": "Mercymorn offers Harrow a choice of ways to reach the shuttle. Ianthe has managed to walk. At the ramp the officers make a last attempt to keep their Emperor on his own flagship.",
           "links": []
         },
         {
           "id": "harrow/river",
           "place": "Shuttle in the River",
           "label": "In the shuttle",
-          "locator": "Chapters 6–7 · Immersion",
-          "refs": [0],
-          "note": "Mercy pilots the shuttle through the River. John pulls Harrow clear. The later versions of Canaan House are separate encounters.",
-          "links": []
+          "locator": "Chapters 6–7 · Pilot and ward · PT70–81",
+          "refs": [1, 0],
+          "note": "Mercymorn belts herself into the pilot’s seat. John explains why mind and body must cross together. The shuttle that Harrow sees in the River depends on a shared memory that is already coming apart.",
+          "links": [
+            { "label": "An unstable vehicle", "hash": "#locked-tomb-timeline?event=dive" }
+          ]
         },
         {
           "id": "harrow/station",
           "place": "Mithraeum",
           "label": "The station",
-          "locator": "Chapters 7 and 44 · Mithraeum",
-          "refs": [0, 1],
-          "note": "The guide puts the shuttle’s arrival in chapter 7. Only in chapter 44 does Gideon Nav fight a Herald here in Harrow’s body.",
+          "locator": "Mithraeum · Arrival and chapter 44 · PT89–95, 310–313",
+          "refs": [0],
+          "note": "Harrow’s next waking brings her into the company of the older Lyctors. Much later a different speaker lifts the same body off the floor. Both scenes have a physical setting on the station.",
           "links": [
             { "label": "Whose hand?", "hash": "#locked-tomb-voices?item=control" },
             { "label": "Chapter 44", "hash": "#locked-tomb-timeline?event=control" }
@@ -44,6 +50,216 @@
         }
       ],
       "refs": [0, 1]
+    },
+    {
+      "name": "The sword aboard the Erebos",
+      "note": "Follow Harrow through the ship with a weapon she cannot use. At launch the crew needs to know what can be secured to the deck.",
+      "major": true,
+      "stops": ["Hospital", "Cargo hold", "Erebos", "Shuttle in the River"],
+      "visits": [
+        {
+          "id": "sword/bed",
+          "place": "Hospital",
+          "label": "An impossible weight",
+          "locator": "Chapter 1 · Bedside · PT19–22",
+          "refs": [0],
+          "note": "Even touching the hilt hurts. Harrow can anchor herself in the name and class of the flagship more easily than in the memories of her injury and the delivery of the two-handed weapon.",
+          "links": [
+            { "label": "What Harrow can lift", "hash": "#locked-tomb-timeline?event=blade" }
+          ]
+        },
+        {
+          "id": "sword/hold",
+          "place": "Cargo hold",
+          "label": "A planetary soul",
+          "locator": "Audience with the Emperor · PT25–31",
+          "refs": [0],
+          "note": "The Emperor questions Harrow among the cargo. She can describe the release of death energy from cells, yet balks at his suggestion that the life of a whole world might be considered together.",
+          "links": []
+        },
+        {
+          "id": "sword/bay",
+          "place": "Erebos",
+          "label": "The ramp",
+          "locator": "Launch preparations · PT60–68",
+          "refs": [0],
+          "note": "Crew crowd the docking area. Harrow and Ianthe have to secure loose equipment. Bone must hold under stress, and even the composition of the fastening matters once they leave the ship.",
+          "links": []
+        },
+        {
+          "id": "sword/floor",
+          "place": "Shuttle in the River",
+          "label": "Fixed to the floor",
+          "locator": "The descent · PT68, 75–81",
+          "refs": [0, 1],
+          "note": "Harrow lies over the encased sword. As ordinary space disappears from the windows, the solidity of the vehicle is itself in doubt. Bodies press close to the people the floor was meant to support.",
+          "links": []
+        }
+      ],
+      "refs": [0, 1]
+    },
+    {
+      "name": "Harrow and the Saint of Duty",
+      "note": "Three encounters with a killer. The route follows Harrow from the funeral through the failed safety of shared meals to a trail of blood.",
+      "major": true,
+      "stops": ["Chapel", "Kitchen", "Dinner table", "Cytherea’s tomb", "Statues", "Incinerator"],
+      "visits": [
+        {
+          "id": "duty/bier",
+          "place": "Chapel",
+          "label": "A late arrival",
+          "locator": "Cytherea’s funeral · PT91–96",
+          "refs": [0, 2],
+          "note": "Augustine recalls Cytherea as the survivors kneel around her. A man interrupts through the chapel doors. The printed roster pairs the Saint of Duty with a struck name, Pyrrha Dve.",
+          "links": []
+        },
+        {
+          "id": "duty/blade",
+          "place": "Kitchen",
+          "label": "A spear follows a rapier",
+          "locator": "Attack at the counter · PT146–148",
+          "refs": [0],
+          "note": "Harrow is vulnerable over food. She catches a rapier with her ribs and rolls across the counter. The change of weapon leaves her facing the reach of a spear in a room full of kitchen utensils.",
+          "links": []
+        },
+        {
+          "id": "duty/marrow",
+          "place": "Dinner table",
+          "label": "A weapon in the broth",
+          "locator": "The Emperor’s dinner · PT181–184",
+          "refs": [0],
+          "note": "Given the job of cooking for everyone, Harrow contrives a way to put her own material inside her attacker. The explosive growth of bone makes a communal meal into an attempt on his life.",
+          "links": [
+            { "label": "The hidden ingredient", "hash": "#locked-tomb-timeline?event=broth" }
+          ]
+        },
+        {
+          "id": "duty/trail",
+          "place": "Cytherea’s tomb",
+          "label": "The empty bier",
+          "locator": "After the drinking party · PT170, 226",
+          "refs": [0],
+          "note": "Neither Cytherea’s remains nor the Saint of Duty are where Harrow expects to find them. A bloody spear and the distribution of the blood suggest an attack from behind the bier.",
+          "links": []
+        },
+        {
+          "id": "duty/gallery",
+          "place": "Statues",
+          "label": "Still fresh",
+          "locator": "Statuary corridor · PT226–227",
+          "refs": [0],
+          "note": "The blood is only minutes old. Harrow can follow it past the richly dressed skeletons of House heroes, leaving more prints of her own as she runs.",
+          "links": []
+        },
+        {
+          "id": "duty/chute",
+          "place": "Incinerator",
+          "label": "The incineration alarm",
+          "locator": "Lower machinery · PT227–232",
+          "refs": [0],
+          "note": "Mechanical arms feed material through a hatch in the roof. The alarm becomes the part of the episode that other people can hear. Cytherea’s missing body will remain a problem after the alarm stops.",
+          "links": []
+        }
+      ],
+      "refs": [0, 2]
+    },
+    {
+      "name": "The planet and the missing survivors",
+      "note": "An assignment to kill a world gives Harrow a chance to test the Emperor’s list of the missing. The room she enters through the River has no physical coordinates here.",
+      "major": true,
+      "stops": ["Mithraeum", "Green world", "Eden shuttle", "Mithraeum"],
+      "visits": [
+        {
+          "id": "world/order",
+          "place": "Mithraeum",
+          "label": "The next assignment",
+          "locator": "After the alarm · PT235–236",
+          "refs": [0],
+          "note": "A world rich in plant and animal life lies in the path of the campaign. The task falls to the youngest Lyctor with Mercymorn. The earlier lesson in energy release now has consequences for a living ecosystem.",
+          "links": []
+        },
+        {
+          "id": "world/air",
+          "place": "Green world",
+          "label": "A pack and a beeper",
+          "locator": "Surface reconnaissance · PT236–241",
+          "refs": [0],
+          "note": "Mercymorn checks that the atmosphere is breathable before leaving Harrow with supplies. Harrow considers what will happen to creatures that survive the first change. Camilla Hect, missing from the First, is alive here.",
+          "links": [
+            { "label": "Camilla reappears", "hash": "#locked-tomb-timeline?event=hect" }
+          ]
+        },
+        {
+          "id": "world/craft",
+          "place": "Eden shuttle",
+          "label": "Another House sword",
+          "locator": "After the encounter with Sextus · PT251–255",
+          "refs": [0],
+          "note": "An unfamiliar metal craft without the expected bones contains Coronabeth and Judith. A Ninth rapier looks disturbingly familiar. The people Harrow questions have evidence of another departure from Canaan House.",
+          "links": []
+        },
+        {
+          "id": "world/briefing",
+          "place": "Mithraeum",
+          "label": "How to drive a Beast down",
+          "locator": "Planning the attack · PT266–268",
+          "refs": [0],
+          "note": "The senior Lyctors dispute the depth at which to engage the Beast. They describe the stoma as a means of disposing of it. Harrow hears about the losses hidden behind apparently simple tactics.",
+          "links": []
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Gideon and Pyrrha under siege",
+      "note": "Gideon moves Harrow’s body. The descent at the end moves the whole station. Its passengers can look out at the struggle without leaving their own bodies.",
+      "major": true,
+      "stops": ["Hallway", "Kitchen", "Sitting room", "Stoma"],
+      "visits": [
+        {
+          "id": "siege/wall",
+          "place": "Hallway",
+          "label": "Up from the floor",
+          "locator": "Chapter 44 · Corridor · PT310–313",
+          "refs": [0],
+          "note": "Gideon pushes against a wall with Harrow’s hands and puts weight on her feet while a blade is still stuck through her. She feels the new calluses before confronting a Herald.",
+          "links": [
+            { "label": "Gideon takes control", "hash": "#locked-tomb-timeline?event=control" }
+          ]
+        },
+        {
+          "id": "siege/counter",
+          "place": "Kitchen",
+          "label": "Tridentarius",
+          "locator": "Gideon’s search · PT343–347",
+          "refs": [0],
+          "note": "After fighting through the Heralds Gideon finds Ianthe up on a counter. She gains access to the sunglasses again. They fit Harrow’s smaller face only after Gideon bends them behind the ears.",
+          "links": []
+        },
+        {
+          "id": "siege/door",
+          "place": "Sitting room",
+          "label": "Close enough to hear",
+          "locator": "Chapter 50 · Door of the sitting room · PT371–376",
+          "refs": [0],
+          "note": "Gideon takes up a position beside Ianthe. Through the doorway she can see the body of Cytherea while listening to the Emperor address Commander Wake. The corpse, the speaker and the eavesdropper have separate histories.",
+          "links": [
+            { "label": "Wake’s account", "hash": "#locked-tomb-timeline?event=wake" }
+          ]
+        },
+        {
+          "id": "siege/deep",
+          "place": "Stoma",
+          "label": "A view through the plex",
+          "locator": "Chapter 52 · Descent · PT394–399 and collected edition PT773",
+          "refs": [3, 0, 4, 5],
+          "note": "The station breaks apart. Pyrrha names the depth. Gideon sees Ianthe pull John free as he struggles with Augustine. The mark shows the danger at the mouth of the abyss. Gideon does not report passing through it.",
+          "links": [
+            { "label": "The River takes the station", "hash": "#locked-tomb-timeline?event=stoma" }
+          ]
+        }
+      ],
+      "refs": [0, 3, 4, 5]
     }
   ]
 }

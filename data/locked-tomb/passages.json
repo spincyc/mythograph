@@ -1,37 +1,104 @@
 [
-  {
-    "from": "Ninth House",
-    "to": "First House",
-    "via": [[423,333], [680,301], [885,228]],
-    "mode": "starship",
-    "directed": true
-  },
+  { "from": "Ninth House", "to": "First House", "via": [[390,207], [546,201]], "mode": "starship", "directed": true },
   {
     "from": "Erebos",
     "to": "Shuttle in the River",
-    "via": [[289,719], [358,602]],
+    "via": [[453,495], [513,502]],
     "mode": "portal",
     "directed": true
   },
   {
     "from": "Shuttle in the River",
     "to": "Mithraeum",
-    "via": [[731,591], [942,479], [1102,465]],
+    "via": [[673,469], [748,467]],
     "mode": "portal",
     "directed": true
   },
   {
     "from": "Refugee city",
     "to": "Truck in the River",
-    "via": [[1009,760], [907,749]],
+    "via": [[826,835], [689,866], [522,857]],
     "mode": "portal",
     "directed": true
   },
   {
     "from": "Truck in the River",
     "to": "Ninth House",
-    "via": [[572,669], [396,506], [356,395]],
+    "via": [[252,782], [177,747], [120,679], [96,510], [130,412], [194,307]],
     "mode": "portal",
     "directed": true
-  }
+  },
+  { "from": "Truck in the River", "to": "Tower", "via": [[252,782], [177,747]], "mode": "portal", "directed": true },
+  {
+    "from": "Tower",
+    "to": "Ninth House",
+    "via": [[96,510], [130,412], [194,307]],
+    "mode": "portal",
+    "directed": true
+  },
+  { "from": "Mithraeum", "to": "Green world", "via": [[734,535]], "mode": "starship", "directed": true },
+  {
+    "from": "Eden shuttle",
+    "to": "Mithraeum",
+    "directed": true,
+    "break": "Harrow rejoins her teachers. The Eden shuttle does not go to the Mithraeum."
+  },
+  { "from": "Sitting room", "to": "Stoma", "via": [[1304,658]], "mode": "portal", "directed": true },
+  {
+    "from": "Railings",
+    "to": "Hospital",
+    "directed": true,
+    "break": "Harrow comes to in space. The evacuation happens outside her account."
+  },
+  {
+    "from": "Lower corridor",
+    "to": "Honesty’s door",
+    "directed": true,
+    "break": "The narrative leaves the compound. The route to the Building is unspecified."
+  },
+  {
+    "from": "Honesty’s door",
+    "to": "Convoy",
+    "directed": true,
+    "break": "Honesty gives directions. The scene resumes on the road with the convoy."
+  },
+  { "from": "Cell", "to": "Empty niche", "via": [[73,201]], "mode": "land", "directed": false },
+  { "from": "Empty niche", "to": "Ninth House", "via": [[168,243]], "mode": "land", "directed": false },
+  { "from": "Ninth House", "to": "Balcony", "via": [[143,245]], "mode": "land", "directed": false },
+  { "from": "Ninth House", "to": "Drearburh", "via": [[289,264]], "mode": "land", "directed": false },
+  { "from": "First House", "to": "Atrium", "via": [[824,160]], "mode": "land", "directed": false },
+  { "from": "Atrium", "to": "Hatch", "via": [[971,155]], "mode": "land", "directed": false },
+  { "from": "Hatch", "to": "Response", "via": [[1117,135]], "mode": "land", "directed": false },
+  { "from": "Response", "to": "Atrium", "via": [[1033,77]], "mode": "land", "directed": false },
+  { "from": "Response", "to": "Lyctor study", "via": [[1150,155]], "mode": "land", "directed": false },
+  { "from": "Lyctor study", "to": "Entropy field", "via": [[1246,198]], "mode": "land", "directed": false },
+  { "from": "Pool", "to": "Mortuary", "via": [[833,291]], "mode": "land", "directed": false },
+  { "from": "Mortuary", "to": "Atrium", "via": [[912,184]], "mode": "land", "directed": false },
+  { "from": "Hatch", "to": "Facility", "via": [[1156,239]], "mode": "land", "directed": false },
+  { "from": "Hatch", "to": "Mortuary", "via": [[958,180]], "mode": "land", "directed": false },
+  { "from": "Ninth rooms", "to": "Sickroom", "via": [[952,312]], "mode": "land", "directed": false },
+  { "from": "Sickroom", "to": "Pool", "via": [[823,303]], "mode": "land", "directed": false },
+  { "from": "Pool", "to": "Lyctor study", "via": [[969,289]], "mode": "land", "directed": false },
+  { "from": "Lyctor study", "to": "Atrium", "via": [[1044,147]], "mode": "land", "directed": false },
+  { "from": "Atrium", "to": "Railings", "via": [[759,171]], "mode": "land", "directed": false },
+  { "from": "Hospital", "to": "Cargo hold", "via": [[373,360]], "mode": "land", "directed": false },
+  { "from": "Cargo hold", "to": "Erebos", "via": [[306,464]], "mode": "land", "directed": false },
+  { "from": "Chapel", "to": "Kitchen", "via": [[1027,453]], "mode": "land", "directed": false },
+  { "from": "Kitchen", "to": "Dinner table", "via": [[1182,445]], "mode": "land", "directed": false },
+  { "from": "Dinner table", "to": "Cytherea’s tomb", "via": [[1176,446]], "mode": "land", "directed": false },
+  { "from": "Cytherea’s tomb", "to": "Statues", "via": [[1051,510]], "mode": "land", "directed": false },
+  { "from": "Statues", "to": "Incinerator", "via": [[1018,581]], "mode": "land", "directed": false },
+  { "from": "Green world", "to": "Eden shuttle", "via": [[792,660]], "mode": "land", "directed": false },
+  { "from": "Hallway", "to": "Kitchen", "via": [[1192,462]], "mode": "land", "directed": false },
+  { "from": "Kitchen", "to": "Sitting room", "via": [[1149,555]], "mode": "land", "directed": false },
+  { "from": "Apartment", "to": "School", "via": [[1194,823]], "mode": "land", "directed": false },
+  { "from": "School", "to": "Rubble", "via": [[1241,914]], "mode": "land", "directed": false },
+  { "from": "School", "to": "Beach", "via": [[1005,860]], "mode": "land", "directed": false },
+  { "from": "Rubble", "to": "Square", "via": [[1176,878]], "mode": "land", "directed": false },
+  { "from": "Square", "to": "Apartment", "via": [[1153,869]], "mode": "land", "directed": false },
+  { "from": "Eden base", "to": "Barracks", "via": [[724,771]], "mode": "land", "directed": false },
+  { "from": "Barracks", "to": "Lower corridor", "via": [[628,853]], "mode": "land", "directed": false },
+  { "from": "Convoy", "to": "Truck in the River", "via": [[420,723]], "mode": "land", "directed": false },
+  { "from": "Ninth House", "to": "Lift gate", "via": [[299,186]], "mode": "land", "directed": false },
+  { "from": "Lift gate", "to": "Locked Tomb", "via": [[365,113]], "mode": "land", "directed": false }
 ]

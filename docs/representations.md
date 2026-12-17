@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,522 events and 1524 links each have a locator and at least one source. The 77 genealogies have 2591 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5097 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,623 events and 1534 links each have a locator and at least one source. The 77 genealogies have 2609 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5108 indexed stops.
 
 <!-- /guide -->
 
@@ -139,7 +139,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Echoes of the Fall | [chronicle · 67](../data/echoes-of-the-fall-timeline/geography.json) | [15 / 0 / 13](../data/echoes-of-the-fall-kin/geography.json) | [board · A title and a debt](../data/echoes-of-the-fall-steps/map.json) | — |
 | Around the World in Eighty Days | [chronicle · 28](../data/eighty-days-timeline/geography.json) | — | [itinerary · Two messages for Fogg](../data/eighty-days-itinerary/map.json) | — |
 | Elder Race | [chronicle · 103](../data/elder-race-timeline/geography.json) | — | [board · Who hears?](../data/elder-race-voices/map.json) | — |
-| The Empty Throne | [chronicle · 36](../data/empty-throne-timeline/geography.json) | [13 / 0 / 11](../data/empty-throne-kin/geography.json) | [board · Who gets the last word?](../data/empty-throne-claims/map.json) | — |
+| The Empty Throne | [chronicle · 101](../data/empty-throne-timeline/geography.json) | [31 / 3 / 27](../data/empty-throne-kin/geography.json) | [board · Who gets the last word?](../data/empty-throne-claims/map.json) | — |
 | The Faerie Queene | [warp · narrative · 22](../data/faerie-queene-timeline/geography.json) | [11 / 2 / 7](../data/faerie-queene-kin/geography.json) | [board · At the porch](../data/faerie-queene-endings/map.json) | — |
 | The Final Architecture | [chronicle · 101](../data/final-architecture-timeline/geography.json) | — | [board · At the limit of sight](../data/final-architecture-signals/map.json) | — |
 | The Fionavar Tapestry | [warp · narrative · 101](../data/fionavar-timeline/geography.json) | [42 / 4 / 27](../data/fionavar-kin/geography.json) | [board · Out of sight](../data/fionavar-voices/map.json) | — |
@@ -155,7 +155,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Kalevala | [chronicle · 72](../data/kalevala-timeline/geography.json) | [28 / 5 / 15](../data/kalevala-kin/geography.json) | [board · Three accounts of the lid](../data/kalevala-lid/map.json) | — |
 | Kebra Nagast | [chronicle · 32](../data/kebra-nagast-timeline/geography.json) | — | [board · What Zadok lifts](../data/kebra-nagast/map.json) | — |
 | The Library Trilogy | [chronicle · 69](../data/library-trilogy-timeline/geography.json) | [33 / 1 / 29](../data/library-trilogy-kin/geography.json) | [board · What can they tell?](../data/library-trilogy-witnesses/map.json) | — |
-| The Locked Tomb | [chronicle · 25](../data/locked-tomb-timeline/geography.json) | — | [board · Whose hands?](../data/locked-tomb-voices/map.json) | — |
+| The Locked Tomb | [chronicle · 61](../data/locked-tomb-timeline/geography.json) | — | [board · Whose hands?](../data/locked-tomb-voices/map.json) | — |
 | The Soft Touch | [chronicle · 32](../data/low-town-return-timeline/geography.json) | — | [board · Before the frown](../data/low-town-return-face/map.json) | — |
 | Low Town | [warp · narrative · 57](../data/low-town-timeline/geography.json) | — | [board · An alley and a name](../data/low-town-alleys/map.json) | — |
 | The Lusiads | [warp · narrative · 22](../data/lusiads-timeline/geography.json) | — | [itinerary · Who goes ashore?](../data/lusiads-itinerary/map.json) | — |

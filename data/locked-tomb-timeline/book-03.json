@@ -1,16 +1,206 @@
 {
   "title": "Nona the Ninth",
-  "limits": "Chapter 1 gives Nona’s answers, the sound of the pencil and the end of the recording. The later recognition and journey follow a guide. Neither identifies the dreamer.",
-  "sources": ["https://bingebooks.com/book/nona-the-ninth", "https://www.supersummary.com/nona-the-ninth/summary/"],
+  "limits": "PT numbers refer to the Tor ebook. The interview records a changing answer. Nona recognizes a face on a screen and later meets the prince who calls herself dead. The account of the first catastrophe comes from John.",
+  "sources": [
+    "https://bingebooks.com/book/nona-the-ninth",
+    "https://books.google.com/books?id=oIxCEAAAQBAJ",
+    "https://books.google.com/books?id=oIxCEAAAQBAJ&pg=PT161&vq=red+hair",
+    "https://books.google.com/books?id=oIxCEAAAQBAJ&pg=PT339&vq=wheel",
+    "https://books.google.com/books?id=oIxCEAAAQBAJ&pg=PT369&vq=Alecto"
+  ],
   "routes": [
     {
       "name": "Between clicks",
-      "note": "Chapter 1 and the broadcast. The recorder stops before Nona’s message.",
+      "note": "Separate the words available to a listener from the page only Camilla can read. The broadcast later supplies a publicly announced identity.",
       "stops": [
         "Camilla starts", "Her hands", "Her own?", "The pencil", "Her arms", "Camilla stops", "For Palamedes",
         "Kiriona Gaia"
       ],
-      "refs": [0, 1]
+      "visits": [
+        {
+          "id": "tape/record",
+          "place": "Camilla starts",
+          "label": "Camilla starts",
+          "note": "The sound of a button establishes the beginning of the record independently of what Nona remembers.",
+          "locator": "Chapter 1 · First line",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "tape/hands",
+          "place": "Her hands",
+          "label": "Her hands",
+          "note": "Nona assigns the touch to the woman whose painted face she can picture.",
+          "locator": "Chapter 1 · First answers",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "tape/own",
+          "place": "Her own?",
+          "label": "Her own?",
+          "note": "A different point of view becomes possible without erasing the first answer.",
+          "locator": "Chapter 1 · Camilla repeats the question",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "tape/paper",
+          "place": "The pencil",
+          "label": "The pencil",
+          "note": "A second record exists beside the audible one. Nona has to ask what is being written.",
+          "locator": "Chapter 1 · Question about the writing",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "tape/arms",
+          "place": "Her arms",
+          "label": "Her arms",
+          "note": "The embrace feels certain to Nona. Her answer now refers specifically to arms.",
+          "locator": "Chapter 1 · The embrace",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "tape/click",
+          "place": "Camilla stops",
+          "label": "Camilla stops",
+          "note": "The change in posture follows an audible stop. Camilla can go on making notes.",
+          "locator": "Chapter 1 · End of interview",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "tape/message",
+          "place": "For Palamedes",
+          "label": "For Palamedes",
+          "note": "Palamedes is the intended recipient of words spoken beyond the recorded interview.",
+          "locator": "Chapter 1 · After dressing",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "tape/screen",
+          "place": "Kiriona Gaia",
+          "label": "Kiriona Gaia",
+          "note": "The face is familiar before the title is announced. Recognition of a face does not decide who experienced the embrace.",
+          "locator": "Square · Broadcast of the Tower Princes · PT158–162",
+          "refs": [1, 2],
+          "links": []
+        }
+      ],
+      "refs": [0, 1, 2]
+    },
+    {
+      "name": "From the beach to the ice",
+      "note": "Follow the people who can act in one another’s bodies. The turn by the Tower and the last intervention by Alecto involve the use of quite different hands.",
+      "stops": [
+        "Salt and steam", "Who makes room?", "Two duels", "Call me Gideon", "A voice for Varun", "John’s account",
+        "Paul", "Nona steers", "Crux insists", "Alecto wakes", "The iron sword"
+      ],
+      "visits": [
+        {
+          "id": "return/swim",
+          "place": "Salt and steam",
+          "label": "Salt and steam",
+          "note": "A fleeting change in Camilla frightens Nona. The body that comes back from the beach needs care.",
+          "locator": "At the beach · PT81–88",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "return/shared",
+          "place": "Who makes room?",
+          "label": "Who makes room?",
+          "note": "Palamedes can describe the risk because he has had to share the same space for months.",
+          "locator": "Palamedes explains the danger · PT221–222",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "return/duel",
+          "place": "Two duels",
+          "label": "Two duels",
+          "note": "A shift in the occupant of the prince’s body makes an outward victory with a sword insufficient.",
+          "locator": "Barracks · The two contests · PT267–271",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "return/prince",
+          "place": "Call me Gideon",
+          "label": "Call me Gideon",
+          "note": "Kiriona’s willingness to use another name establishes what Camilla may call her. Her condition is a separate question.",
+          "locator": "After the kiss · PT278–287",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "return/salt",
+          "place": "A voice for Varun",
+          "label": "A voice for Varun",
+          "note": "Judith provides a mouth for a warning Nona can answer. The reference to a tower precedes the sight of one.",
+          "locator": "Judith, Nona and the Tower · PT118, 126–129, 248, 261, 303–304",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "return/earth",
+          "place": "John’s account",
+          "label": "John’s account",
+          "note": "In John’s account the problem of fitting a being into a body reaches back to the end of the world.",
+          "locator": "John interlude · Catastrophe and creation · PT307–316",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "return/paul",
+          "place": "Paul",
+          "label": "Paul",
+          "note": "The new person remembers enough of the old partners to explain their preparations to Pyrrha.",
+          "locator": "Road beside the Convoy · PT323–332",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "return/steer",
+          "place": "Nona steers",
+          "label": "Nona steers",
+          "note": "The change at the wheel makes something clear that the recorded answers could not. Nona can act on knowledge she cannot put into words.",
+          "locator": "The megatruck in the River · PT337–340",
+          "refs": [1, 3],
+          "links": []
+        },
+        {
+          "id": "return/crux",
+          "place": "Crux insists",
+          "label": "Crux insists",
+          "note": "The difference between a recognized face and the person answering becomes urgent again at the Ninth.",
+          "locator": "The Ninth · Lift and descent · PT348–355, 365",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "return/ice",
+          "place": "Alecto wakes",
+          "label": "Alecto wakes",
+          "note": "The shift in narrative voice comes with the end of the long sleep. The promise to Anastasia has outlasted her body.",
+          "locator": "Tomb and epilogue · PT362–368",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "return/iron",
+          "place": "The iron sword",
+          "label": "The iron sword",
+          "note": "The blade enters John’s heart and he wakes. The attack ends the volume with the Emperor still capable of a reply.",
+          "locator": "Epilogue · The last encounter · PT369",
+          "refs": [1, 4],
+          "links": []
+        }
+      ],
+      "refs": [1, 3, 4]
     }
   ]
 }
