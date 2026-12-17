@@ -58,7 +58,15 @@ test("Broken Earth follows the same people through renaming and transformation",
     assert.deepEqual(forms(g, b), [node(g, a).name, node(g, b).name]);
   }
   assert.ok(link(g, "innon", "corundum", "foster"));
-  assert.ok(link(g, "gallat", "kelenli", "foster"));
+  for (const [a, b] of [["damaya", "syenite"], ["syenite", "essun"]]) assert.ok(link(g, a, b, "identity"));
+  for (const child of ["damaya", "nassun"]) assert.ok(link(g, "schaffa", child, "foster"));
+  // Gallat's household brought Kelenli up beside him, and he became her lover. He did not raise her.
+  assert.ok(link(g, "gallat-parents", "gallat", "parent"));
+  assert.ok(link(g, "gallat-parents", "kelenli", "foster"));
+  assert.ok(!link(g, "gallat", "kelenli", "foster"));
+  // The guides disagree about the paternity of these children.
+  assert.equal(node(g, "node-maintainer").status, "inferred");
+  assert.equal(node(g, "kelenli-children").status, "inferred");
 });
 
 test("Hyperion distinguishes two Alóns, the Keats cybrids and the alternating priests", () => {

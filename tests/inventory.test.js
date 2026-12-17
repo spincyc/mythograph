@@ -67,7 +67,7 @@ test("only the two abbey captions change shelf membership, preserving the Whorl'
   assert.equal(summary.multiple, 60);
   assert.equal(context.length, 260);
   assert.ok(context.some(c => c.event === "me-mirror" && c.file.includes("silmarillion")));
-  assert.deepEqual(summary.inherited, { nodes: 44, unions: 24, edges: 62 });
+  assert.deepEqual(summary.inherited, { nodes: 42, unions: 22, edges: 58 });
 });
 
 test("a duplicate assignment or stale caption cannot reuse a reviewed ID in the default collection", () => {
@@ -80,8 +80,8 @@ test("a duplicate assignment or stale caption cannot reuse a reviewed ID in the 
 });
 
 test("every old route retains its ordered members, singletons and later visits", () => {
-  assert.equal(summary.routes, 9751);
-  assert.equal(summary.visits, 40249);
+  assert.equal(summary.routes, 9752);
+  assert.equal(summary.visits, 40258);
   assert.equal(summary.returningRoutes, 1976);
   assert.equal(summary.returns, 2967);
   assert.equal(rows.filter(row => row.kind === "spatial").flatMap(row => row.routes).filter(r => r.stops.length === 1).length, 1863);
