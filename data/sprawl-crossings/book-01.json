@@ -1,0 +1,76 @@
+{
+  "title": "Neuromancer",
+  "sources": [
+    "https://www.everand.com/book/767483522/Neuromancer", "https://www.litcharts.com/lit/neuromancer/summary",
+    "https://www.litcharts.com/lit/neuromancer/terms/simstim"
+  ],
+  "limits": "The opening comes from chapter 1. Later scenes follow chapter guides and the final paragraph as quoted. Molly never confirms that she sees Linda.",
+  "routes": [
+    {
+      "name": "Case",
+      "time": "Chapter 1",
+      "note": "In Chiba, the Jarre de Thé lies two blocks west of the Chat. Sitting there, Case can cross a bay in memory.",
+      "visits": [
+        {
+          "id": "chiba/bar",
+          "place": "Chat",
+          "label": "A voice from home",
+          "locator": "Ch. 1 · Chatsubo",
+          "note": "The bar in Chiba carries an accent that Case knows from the Sprawl.",
+          "refs": [0]
+        },
+        {
+          "id": "chiba/tea",
+          "place": "Jarre de Thé",
+          "label": "Linda at the table",
+          "locator": "Ch. 1 · teashop door",
+          "note": "The bay crossing belongs to a memory. The cup, the warning and the mirror belong to this visit.",
+          "refs": [0]
+        }
+      ],
+      "stops": ["Chat", "Jarre de Thé"],
+      "refs": [0]
+    },
+    {
+      "name": "Molly",
+      "time": "Parts II–IV",
+      "note": "The guide takes the team from recruitment in Istanbul to orbit. Follow Molly from the public resort to a private room.",
+      "visits": [
+        {
+          "id": "orbit/earth",
+          "place": "Istanbul",
+          "label": "Riviera joins",
+          "locator": "Part II · recruitment",
+          "note": "The team recruits Riviera here. The next frame leaves the surface of Earth.",
+          "refs": [1]
+        },
+        {
+          "id": "orbit/pilot",
+          "place": "Zion",
+          "label": "Meeting Maelcum",
+          "locator": "Part III · Zion",
+          "note": "The pilot Maelcum becomes an ally on the way to Freeside.",
+          "refs": [1]
+        },
+        {
+          "id": "orbit/resort",
+          "place": "Freeside",
+          "label": "A public resort",
+          "locator": "Part III · Freeside",
+          "note": "The resort brings the team close to the Tessier-Ashpools.",
+          "refs": [1]
+        },
+        {
+          "id": "orbit/relay",
+          "place": "Villa Straylight",
+          "label": "A borrowed view",
+          "locator": "Part IV · SimStim",
+          "note": "Molly enters the family home. Case receives her sensations at a distance. The sight of Linda reaches him alone.",
+          "refs": [1, 2]
+        }
+      ],
+      "stops": ["Istanbul", "Zion", "Freeside", "Villa Straylight"],
+      "refs": [1, 2]
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "chart": "genealogy",
+  "note": "The first two rows trace descent, including the clones’ genetic parents as described in the chapter guides. Read the last row across. From left to right come a construct, a woman altered by surgery and the role that construct plays in Kumiko’s memory. The same 3Jane appears at both ends.",
+  "sources": [
+    "https://www.litcharts.com/lit/neuromancer/characters/ashpool",
+    "https://www.litcharts.com/lit/neuromancer/characters/marie-france",
+    "https://www.litcharts.com/lit/neuromancer/chapter-19",
+    "https://www.litcharts.com/lit/neuromancer/chapter-15",
+    "https://www.supersummary.com/count-zero/summary/",
+    "https://www.everand.com/book/769291880/Mona-Lisa-Overdrive",
+    "https://www.supersummary.com/mona-lisa-overdrive/summary/",
+    "https://api.research-repository.uwa.edu.au/ws/portalfiles/portal/3229720/Ayling_Simon_2012.pdf#page=112"
+  ],
+  "cartouche": [700, 45],
+  "bands": [
+    { "id": "row-0", "label": "Parents", "left": 24, "right": 1376, "top": 122, "bottom": 284, "kind": "generation" },
+    {
+      "id": "row-1",
+      "label": "Children",
+      "left": 24,
+      "right": 1376,
+      "top": 366,
+      "bottom": 528,
+      "kind": "generation"
+    },
+    {
+      "id": "row-2",
+      "label": "Borrowed appearances",
+      "left": 24,
+      "right": 1376,
+      "top": 610,
+      "bottom": 772,
+      "kind": "program"
+    }
+  ],
+  "houses": [
+    { "id": "clones", "name": "Tessier-Ashpool", "color": "#8a3632" },
+    { "id": "mitchell", "name": "Mitchell", "color": "#356b66" },
+    { "id": "kumiko", "name": "Kumiko’s family", "color": "#655089" }
+  ],
+  "nodes": [
+    {
+      "id": "ashpool",
+      "name": "Ashpool",
+      "epithet": "The father",
+      "house": "clones",
+      "locator": "Neuromancer · chs. 15, 18–19",
+      "refs": [0, 3],
+      "note": "Molly finds Ashpool in Straylight with a dead clone. The Jane he has killed is distinct from the daughter who later speaks to Molly.",
+      "kind": "person",
+      "size": 18,
+      "h": 76,
+      "w": 180,
+      "major": false,
+      "at": [161, 203],
+      "generation": 0
+    },
+    {
+      "id": "marie",
+      "name": "Marie-France",
+      "epithet": "The mother",
+      "house": "clones",
+      "locator": "Neuromancer · chs. 15, 18–19",
+      "refs": [1, 2],
+      "note": "The family’s computers were her commission. In 3Jane’s account Marie-France wanted them to take over the running of the business.",
+      "kind": "person",
+      "size": 18,
+      "h": 76,
+      "w": 180,
+      "major": false,
+      "at": [387, 203],
+      "generation": 0
+    },
+    {
+      "id": "jean",
+      "name": "8Jean",
+      "epithet": "Cloned son",
+      "house": "clones",
+      "locator": "Neuromancer · chs. 15, 18–19",
+      "refs": [0, 1],
+      "note": "The family account gives 8Jean and 3Jane the same genetic parents. The numbers in their names do not count generations.",
+      "kind": "clone",
+      "size": 18,
+      "h": 76,
+      "w": 180,
+      "major": true,
+      "at": [166, 447],
+      "generation": 1
+    },
+    {
+      "id": "jane",
+      "name": "3Jane",
+      "epithet": "Cloned daughter",
+      "house": "clones",
+      "locator": "Neuromancer · chs. 15, 18–19",
+      "refs": [0, 1, 2],
+      "note": "3Jane can tell Molly about her mother’s plans for two intelligences. Her own image will later assume the role of somebody else’s mother.",
+      "kind": "clone",
+      "size": 18,
+      "h": 76,
+      "w": 180,
+      "major": true,
+      "at": [382, 447],
+      "generation": 1
+    },
+    {
+      "id": "construct",
+      "name": "3Jane’s construct",
+      "epithet": "In the aleph",
+      "house": "clones",
+      "locator": "Mona Lisa Overdrive · Brixton and the close",
+      "refs": [6, 7],
+      "note": "3Jane’s construct draws on Kumiko’s memories. It can appear to her as her mother. Ayling counts 3Jane among the four presences in the aleph.",
+      "kind": "ai",
+      "size": 18,
+      "h": 76,
+      "w": 180,
+      "major": false,
+      "at": [382, 691]
+    },
+    {
+      "id": "christopher",
+      "name": "Christopher Mitchell",
+      "epithet": "Scientist",
+      "house": "mitchell",
+      "locator": "Count Zero · extraction",
+      "refs": [4],
+      "note": "Turner has accepted an assignment to spirit Christopher away. At the rendezvous his daughter takes his place.",
+      "kind": "person",
+      "size": 18,
+      "h": 76,
+      "w": 212,
+      "major": false,
+      "at": [700, 203],
+      "generation": 0
+    },
+    {
+      "id": "angie",
+      "name": "Angie Mitchell",
+      "epithet": "The daughter",
+      "house": "mitchell",
+      "locator": "Count Zero · Rudy’s farm and Mona Lisa Overdrive · clinic",
+      "refs": [4, 6],
+      "note": "Rudy examines unusual circuitry in Angie’s brain. In the next novel her public image can be imposed on another woman.",
+      "kind": "person",
+      "size": 18,
+      "h": 76,
+      "w": 212,
+      "major": true,
+      "at": [700, 447],
+      "generation": 1
+    },
+    {
+      "id": "mona",
+      "name": "Mona",
+      "epithet": "A surgical double",
+      "house": "mitchell",
+      "locator": "Mona Lisa Overdrive · New York clinic",
+      "refs": [6],
+      "note": "Mona’s resemblance to Angie comes from a procedure in New York. Later the two women travel together.",
+      "kind": "person",
+      "size": 18,
+      "h": 76,
+      "w": 212,
+      "major": false,
+      "at": [700, 691]
+    },
+    {
+      "id": "father",
+      "name": "Kumiko’s father",
+      "epithet": "Sends the gift",
+      "house": "kumiko",
+      "locator": "Mona Lisa Overdrive · ch. 1, The Smoke",
+      "refs": [5],
+      "note": "He arranges his daughter’s flight to London. A secretary brings his gift to the airport.",
+      "kind": "person",
+      "size": 18,
+      "h": 76,
+      "w": 180,
+      "major": false,
+      "at": [1014, 203],
+      "generation": 0
+    },
+    {
+      "id": "mother",
+      "name": "Kumiko’s mother",
+      "epithet": "At the pond",
+      "house": "kumiko",
+      "locator": "Mona Lisa Overdrive · ch. 1, The Smoke",
+      "refs": [5],
+      "note": "In Kumiko’s recollection her mother points to cranes across Shinobazu Pond. All the girl can make out is a scatter of dark dots.",
+      "kind": "person",
+      "size": 18,
+      "h": 76,
+      "w": 180,
+      "major": false,
+      "at": [1238, 203],
+      "generation": 0
+    },
+    {
+      "id": "kumiko",
+      "name": "Kumiko",
+      "epithet": "Travels alone",
+      "house": "kumiko",
+      "locator": "Mona Lisa Overdrive · ch. 1, The Smoke",
+      "refs": [5],
+      "note": "The device from her father gives her Colin as a companion. A memory of her dead mother also travels with her.",
+      "kind": "person",
+      "size": 18,
+      "h": 76,
+      "w": 180,
+      "major": true,
+      "at": [1126, 447],
+      "generation": 1
+    },
+    {
+      "id": "mask",
+      "name": "A false mother",
+      "epithet": "3Jane in disguise",
+      "house": "kumiko",
+      "locator": "Mona Lisa Overdrive · Brixton",
+      "refs": [6],
+      "note": "Colin intervenes when 3Jane’s construct draws on Kumiko’s memory of her mother. The earlier sensation of her mother at Swain’s house remains a separate experience.",
+      "kind": "ai",
+      "size": 18,
+      "h": 76,
+      "w": 180,
+      "major": false,
+      "at": [1126, 691]
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["ashpool", "marie"],
+      "children": ["jean", "jane"],
+      "kind": "marriage",
+      "note": "Neuromancer, chapters 18–19. The siblings share their parents’ genetic line through cloning.",
+      "at": [274, 203],
+      "busY": 325
+    }
+  ],
+  "edges": [
+    {
+      "from": "jane",
+      "to": "construct",
+      "kind": "substitution",
+      "label": "A construct",
+      "note": "Mona Lisa Overdrive · Brixton. The construct acts in 3Jane’s likeness and can borrow a different one."
+    },
+    {
+      "from": "christopher",
+      "to": "angie",
+      "kind": "parent",
+      "note": "Count Zero · extraction. Angie is Christopher’s daughter."
+    },
+    {
+      "from": "angie",
+      "to": "mona",
+      "kind": "substitution",
+      "label": "A likeness",
+      "note": "Mona Lisa Overdrive · the clinic. Surgery makes Mona resemble Angie."
+    },
+    {
+      "from": "father",
+      "to": "kumiko",
+      "kind": "parent",
+      "note": "Mona Lisa Overdrive · chapter 1. Kumiko recalls both parents on the journey to London."
+    },
+    {
+      "from": "mother",
+      "to": "kumiko",
+      "kind": "parent",
+      "note": "Mona Lisa Overdrive · chapter 1. Kumiko recalls both parents on the journey to London."
+    },
+    {
+      "from": "kumiko",
+      "to": "mask",
+      "kind": "bond",
+      "label": "Remembers",
+      "note": "Mona Lisa Overdrive · Brixton. The impersonation depends on the girl’s memories."
+    },
+    {
+      "from": "construct",
+      "to": "mask",
+      "kind": "identity",
+      "via": [[382,753], [1126,753]],
+      "note": "Mona Lisa Overdrive · Brixton. The same construct wears the mother’s face."
+    }
+  ],
+  "keyLabels": { "substitution": "Likeness" },
+  "annotations": [
+    {
+      "kind": "note",
+      "at": [90, 805],
+      "width": 358,
+      "title": "Who owns the face?",
+      "text": "One construct spans the bottom row. In Brixton it wears a face Kumiko remembers."
+    },
+    {
+      "kind": "note",
+      "at": [522, 805],
+      "width": 358,
+      "title": "Two women",
+      "text": "Mona and Angie travel to Factory together. The surgeon has made them hard to tell apart."
+    },
+    {
+      "kind": "note",
+      "at": [952, 805],
+      "width": 358,
+      "title": "Two encounters",
+      "text": "The feeling of a presence upstairs at Swain’s house comes before the deception in Brixton."
+    }
+  ]
+}

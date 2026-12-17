@@ -504,7 +504,7 @@ In chapter one Théra reads ink and calluses as evidence of practice. Her conclu
 
 **Try it** · Selecting Farsight connects both holders without placing Rin in the tavern or giving Zomi his office there.
 
-**Kinds and names** · At Ginpen, Atharo compares garinafin sacs to those of Mingén falcons. Pair two torso sketches and mark the single garinafin sac that floats. Add Zomi’s objection about short flights beside it. Anatomical resemblance alone establishes neither identical gas nor shared ancestry. [The China Project · Ken Liu’s authorized excerpt The Garinafins · Ginpen cave](https://thechinaproject.com/2017/01/12/garinafins-excerpt-wall-storms-ken-liu/)
+**Kinds and names** · At Ginpen, Atharo compares garinafin sacs to those of Mingén falcons. Zomi points out how soon the creatures must land. Only then does Atharo release a sac and watch it rise. Anatomical resemblance alone establishes neither identical gas nor shared ancestry. [The China Project · Ken Liu’s authorized excerpt The Garinafins · Ginpen cave](https://thechinaproject.com/2017/01/12/garinafins-excerpt-wall-storms-ken-liu/)
 
 <a id="reading-505"></a>
 ### The Veiled Throne
@@ -515,7 +515,7 @@ Checks [3](../../research/verification-v6/series.md#dandelion-dynasty-3), [4 qua
 
 **What reaches Ginpen’s diners while readers wait for Théra’s journey to resume?**
 
-The opening gives one night in Taten two calendars. The chapter guide dates chapters 27 and 43 to month twelve of year eight after Théra’s departure, despite a later examination in chapter 29.
+The opening gives one night in Taten two calendars. The [chapter guide](https://dandelion-dynasty.com/books/the-veiled-throne) puts chapters 27, 36 and 43 in month twelve of year eight after Théra’s departure, despite a later examination in chapter 29. Chapter 36 returns to Kiri Valley. On the salt flats in chapter 43 the guide follows the escaped children.
 
 **Records** · Keep chapter order, place, source and each local era, year and month. Link tellers to listeners. Liu’s cast confirms Kinri Rito is Savo Ryoto’s Dara name.
 

@@ -1,0 +1,76 @@
+{
+  "title": "Johnny Mnemonic",
+  "sources": [
+    "https://www.everand.com/book/216436426/Burning-Chrome",
+    "William Gibson, Johnny Mnemonic (Omni, May 1981), opening through the contest and closing account, pp. 1–13; checked against an unofficial transcription"
+  ],
+  "limits": "The closing account on page 13 of the transcription distinguishes where Johnny lives from where he works. The height of the Drome remains open.",
+  "routes": [
+    {
+      "name": "Molly and Johnny",
+      "time": "Flight and contest",
+      "note": "Molly takes Johnny to Jones and then up to the Lo Teks. Dog leads them to the platform.",
+      "visits": [
+        {
+          "id": "refuge/bar",
+          "place": "Drome",
+          "label": "Ralfi’s table",
+          "locator": "Opening confrontation · pp. 1–2",
+          "note": "Johnny’s cargo has a key that only Ralfi knows. Molly intervenes when the meeting turns dangerous.",
+          "refs": [1]
+        },
+        {
+          "id": "refuge/tank",
+          "place": "Funland",
+          "label": "Jones",
+          "locator": "Funland · pp. 6–8",
+          "note": "Molly introduces a former naval dolphin. Jones can extract information that Johnny cannot read for himself.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "refuge/climb",
+          "place": "Lo Tek refuge",
+          "label": "A place to hide",
+          "locator": "The ascent above Nighttown",
+          "note": "Molly’s offer of shelter leads them up into the dark. The people at the social bottom live high in the rafters.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "refuge/contest",
+          "place": "Killing Floor",
+          "label": "Molly’s balance",
+          "locator": "Contest · pp. 11–13",
+          "note": "Dog leads them on. The eight-metre square shifts and amplifies the contest. Molly knows how to keep her footing.",
+          "refs": [1]
+        }
+      ],
+      "stops": ["Drome", "Funland", "Lo Tek refuge", "Killing Floor"],
+      "refs": [1, 0]
+    },
+    {
+      "name": "Johnny",
+      "time": "Almost every night",
+      "note": "The man who came here to hide decides to live upstairs. A visit to his partner still takes him down to Funland.",
+      "visits": [
+        {
+          "id": "partners/home",
+          "place": "Lo Tek refuge",
+          "label": "Home in the rafters",
+          "locator": "Closing paragraphs · PDF p. 13",
+          "note": "Johnny chooses to stay overhead. Molly handles the partners’ business separately at the Drome.",
+          "refs": [1]
+        },
+        {
+          "id": "partners/jones",
+          "place": "Funland",
+          "label": "A regular descent",
+          "locator": "Closing paragraphs · PDF p. 13",
+          "note": "Johnny climbs down almost nightly. Jones has a larger tank, fresh seawater each week and a new display for his partner. The children still have their lights.",
+          "refs": [1]
+        }
+      ],
+      "stops": ["Lo Tek refuge", "Funland"],
+      "refs": [1]
+    }
+  ]
+}
