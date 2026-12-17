@@ -101,6 +101,19 @@ def check(browser, source, width):
             }""")
         page.go_back()
         selected("event", "pir-part4-fragments", "Scraps")
+        # The date and the full label belong to the selected event too.
+        jump("#tyrant-philosophers-window-timeline?event=next")
+        selected("event", "next", "Another child")
+        assert page.evaluate("""() => {
+            const note = document.querySelector("#callout").getBoundingClientRect();
+            const view = document.querySelector("#viewport").getBoundingClientRect();
+            const [x0, y0, x1, y1] = _MR.selectedDiagHit.event._hitBox;
+            const x = view.left + _MR.x, y = view.top + _MR.y, s = _MR.scale;
+            return x + x1*s <= note.left || x + x0*s >= note.right ||
+                   y + y1*s <= note.top || y + y0*s >= note.bottom;
+        }""")
+        page.go_back()
+        selected("event", "pir-part4-fragments", "Scraps")
         jump("#mrs-dalloway-score?item=septimus-evans")
         selected("item", "septimus-greek", "Greek")
         jump("#piranesi-concordance?item=cell:journal:part-4")

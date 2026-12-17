@@ -1378,11 +1378,16 @@
     const rad = hit.item?.shape === "circle" ? hit.item.r : 0;
     const margin = rect ? (rect.h * MR.scale) / 2 + 12 : rad ? rad * MR.scale + 12 : 28;
     const offset = rect ? (rect.w * MR.scale) / 2 + 12 : rad ? rad * MR.scale + 12 : 20;
-    const right = sx + offset;
-    const left = sx - offset - cw;
+    // Timeline labels can extend well to either side of the dot. Keep
+    // the whole selectable area clear, including the date and stem.
+    const eventBox = hit.event?._hitBox;
+    const right = eventBox ? MR.x + eventBox[2] * MR.scale + 12 : sx + offset;
+    const left = (eventBox ? MR.x + eventBox[0] * MR.scale - 12 : sx - offset) - cw;
     const beside = right <= maxLeft || left >= minLeft;
     el.style.left = (right <= maxLeft ? right : left >= minLeft ? left : clamp(sx - cw / 2, minLeft, maxLeft)) + "px";
-    const top = beside ? sy - 24 : sy >= ch + margin + 12 ? sy - ch - margin : sy + margin;
+    const above = (eventBox ? MR.y + eventBox[1] * MR.scale - 12 : sy - margin) - ch;
+    const below = eventBox ? MR.y + eventBox[3] * MR.scale + 12 : sy + margin;
+    const top = beside ? sy - 24 : above >= 12 ? above : below;
     el.style.top = clamp(top, 12, maxTop) + "px";
   }
 
