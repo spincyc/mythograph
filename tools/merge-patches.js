@@ -71,9 +71,26 @@ function merge(root, patches) {
     }
     if (taxonomy) {
       if (taxonomy.id !== group) throw Error("Wrong taxonomy owner " + group);
-      const list = load("data/taxonomy.json").collections;
+      const catalogue = load("data/taxonomy.json");
+      const companion = Array.isArray(taxonomy.sheets);
+      const list = companion ? (catalogue.companions ??= []) : catalogue.collections;
       const index = list.findIndex(c => c.id === group);
-      if (index < 0) list.push(taxonomy);
+      if (companion) {
+        const sheetIds = new Set([...(list[index]?.sheets || []), ...taxonomy.sheets]);
+        const subject = subjects.find(s => "data/works/" + s.file === file).id;
+        if (!sheetIds.size || !taxonomy.title || taxonomy.subject !== subject || maps.some(id => !sheetIds.has(id)))
+          throw Error("Incomplete companion taxonomy for " + group);
+        for (const id of sheetIds) {
+          if (!slug.test(id) || !load("data/collection.json").maps.includes(id + "/map.json"))
+            throw Error("Unknown companion sheet " + id);
+          const sheet = load("data/" + id + "/map.json");
+          if (sheet.companion !== group || sheet.category !== taxonomy.category)
+            throw Error("Wrong companion taxonomy for " + id);
+        }
+        const entry = { ...taxonomy, sheets: [...sheetIds].sort() };
+        if (index < 0) list.push(entry);
+        else list[index] = entry;
+      } else if (index < 0) list.push(taxonomy);
       else list[index] = taxonomy;
     }
     for (const c of citations.toSorted((a, b) => a.url.localeCompare(b.url, "en"))) {
@@ -87,6 +104,10 @@ function merge(root, patches) {
     const old = JSON.parse(source);
     if (same(data, old)) continue;
     let next = file.startsWith("data/plates/") ? plateText(data) : json(data);
+    if (file === "data/taxonomy.json") {
+      next = next.replace(/(?<=^      )"(spatialScale|temporalGeometry|visualForms)": (\[[^\]]+\])/gm,
+        (_, key, values) => '"' + key + '": [' + JSON.parse(values).map(v => JSON.stringify(v)).join(", ") + ']');
+    }
     if (file.startsWith("data/works/")) {
       next = source;
       for (const [i, row] of data.entries()) {

@@ -321,7 +321,7 @@ Assign one group to a fresh worker. Change only its sheet directories, figures o
 }
 ```
 
-The optional `plates` object replaces complete plate tables by work ID. `citations` adds bibliography records by URL. `taxonomy` supplies one complete collection record. Companion sheets stay out of the taxonomy. A research upgrade uses `basis: "direct"` with a new question, opening, field and sourced plate table. The register expresses direct reading by omitting the basis field. Retain a notice or bibliographic record when the text is unavailable.
+The optional `plates` object replaces complete plate tables by work ID. `citations` adds bibliography records by URL. `taxonomy` supplies one complete collection record. Companion collections use the `companions` list, separate from the thematic catalogue. Supply `id`, `title`, `subject`, `category` and the new sheet IDs in `sheets`. The merge retains previously registered sheets. A research upgrade uses `basis: "direct"` with a new question, opening, field and sourced plate table. The register expresses direct reading by omitting the basis field. Retain a notice or bibliographic record when the text is unavailable.
 
 Inspect the actual plate and a selection in the reader with [the preview tool](tools/preview.py), including the phone layout and the available themes. This command also checks that browser Back restores Hector’s address and card.
 

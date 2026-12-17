@@ -12,7 +12,7 @@ const { settlements, estimates } = sheet.places;
 const at = name => settlements[name] || estimates[name];
 const [x, y] = [name => at(name)[0], name => at(name)[1]];
 
-test("a companion sheet stays out of the taxonomy, and every volume on it opens from one work", () => {
+test("a companion sheet stays out of the thematic catalogue, and every volume on it opens from one work", () => {
   assert.deepEqual(companions.map(w => w.id), [
     "narnia", "tain", "treasure-island", "sherlock-holmes",
     "jane-eyre", "the-moonstone", "woman-in-white", "pride-and-prejudice",
