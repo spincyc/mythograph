@@ -160,3 +160,24 @@ describe("For Love of Distant Shores · Cities of Silver", () => {
     assert.match(marks.refuge.note, /Tarn says a water spider/);
   });
 });
+
+describe("The Scent of Tears · Old Blood", () => {
+  const [fire] = companion("shadows-of-the-apt", "shadows-of-the-apt-old-blood");
+  const marks = byId(fire.geography.spec);
+  test("The scent leads to two magicians but misses their third companion", () => {
+    checkViews([fire]);
+    assert.deepEqual(fire.books.map(b=>b.title), ["The Scent of Tears"]);
+    assert.match(marks.opening.note, /Adrian Tchaikovsky.*Old Blood.*Keris McDonald/);
+    assert.match(marks.scent.note, /Two women buy loot/);
+    assert.match(marks.ruthan.note, /Ruthan Bartrer.*woman without magic/);
+    assert.match(marks.lure.note, /wonders whether/);
+  });
+  test("Force brings Uctebri to the fire and Julaea’s name keeps him there", () => {
+    checkRoute(loadReader(), fire, "#shadows-of-the-apt-old-blood?item=julaea", "julaea");
+    assert.match(marks.shove.note, /something sharp.*shove/);
+    assert.doesNotMatch(marks.shove.note, /crossbow/);
+    assert.match(marks.julaea.note, /tells him her name.*more.*than Ruthan’s crossbow/);
+    assert.match(marks.julaea.locator, /Old Blood · Kindle sample · locs. 126–139/);
+    assert.equal(fire.geography.sources[marks.julaea.refs[0]], "https://read.amazon.com/kp/embed?asin=B07HHFDJDF");
+  });
+});

@@ -15,12 +15,12 @@ const plates = require("../../data/plates/tchaikovsky.json");
 const group = "shadows-of-the-apt";
 const ids = ["empire-in-black-and-gold","dragonfly-falling","blood-of-the-mantis","salute-the-dark",
   "the-scarab-path","the-sea-watch","heirs-of-the-blade","the-air-war","war-masters-gate","seal-of-the-worm","apt-spoils-of-war",
-  "a-time-for-grief","for-love-of-distant-shores"];
+  "a-time-for-grief","for-love-of-distant-shores","the-scent-of-tears"];
 const works = require("../../data/works/tchaikovsky.json");
 const title = v => works.find(w => w.id === ids[v-1]).title;
 const novels = ids.slice(0,10).map((_,i)=>i+1);
 const plate = v => plates[ids[v-1]];
-// Cite the author’s archived web editions independently of the collection reviews.
+// Cite the archived texts and Kindle sample independently of the collection reviews.
 // These addresses also let a new reading compile before the volume registers change.
 const webEditions = {
   12: [
@@ -32,6 +32,10 @@ const webEditions = {
     "https://web.archive.org/web/20170104123637/http://shadowsoftheapt.com/wp-content/uploads/2011/07/phinagler-Cities-of-Silver.pdf",
     "https://www.goodreads.com/author_blog_posts/1353820-new-story-cities-of-silver",
     "https://www.worldswithoutend.com/novel.asp?id=29089",
+  ],
+  14: [
+    "https://read.amazon.com/kp/embed?asin=B07HHFDJDF",
+    "https://www.newconpress.co.uk/info/book.asp?id=117",
   ],
 };
 const source = (v,n=1) => webEditions[v]?.[n-1] ?? plate(v).sources[n-1][1];
@@ -52,6 +56,7 @@ const limits = [
   "Numbers count fiction alone. The contest years date one story. Tchaikovsky’s FAQ allows exceptions to the collection’s broadly early setting.",
   "The Last Ironclad is the seventh story after the introduction. Pages follow the author’s 2011 web edition. The pit in Helleron stands in for a battlefield east of Sarn. The two places are distinct.",
   "Cities of Silver opens the collection. Pages follow the author’s 2011 web edition. Fosse never gives the depth of the breach or measures how long the air will last.",
+  "Only the opening of Adrian Tchaikovsky’s Old Blood is shown here. The Kindle sample gives Uctebri’s suspicion that the two magicians set a lure. Their intentions remain uncertain in this encounter.",
 ];
 function volume(v, routes=[], numbers=[1]) {
   return {title:title(v),sources:numbers.map(n=>source(v,n)),limits:limits[v-1],routes};
@@ -867,3 +872,101 @@ function limnia(){
   };
 }
 write(group+"-limnia",limnia);
+
+function oldBlood(){
+  const v=14, {sources,spec,text,rule,shape,card}=paper();
+  const scene=(id,x,y,w,name,tint,loc,note,size=29,edge="plain")=>
+    card(v,id,x,y,w,name,undefined,tint,"Old Blood · Kindle sample · "+loc,note,[1],size,edge);
+  const caption=(x,y,s,tint="ink")=>text(x,y,s,22,tint,"caption");
+  card(v,"opening",694,74,404,"Old Blood","Adrian Tchaikovsky · Kindle sample","red",
+    "Kindle sample · locs. 26 and 59, credits and opening",
+    "Adrian Tchaikovsky opens this anthology with Old Blood. Its title story, The Scent of Tears, follows under Keris McDonald’s name.",[1,2],36);
+  text(694,152,"What keeps Uctebri at the fire?",28,"ink","caption");
+  scene("earlier",1142,81,388,"Twelve days earlier","violet","locs. 59 and 87 · the turn back",
+    "The story opens with Uctebri bleeding in a forest. Past a body he sees daylight beyond the last trees. The telling goes back twelve days to a Wasp camp.");
+  caption(1142,134,"The story returns to the camp.","violet");
+  rule([[56,193],[1344,193]],"gold",2);
+
+  scene("lamps",239,245,377,"Under Wasp lamps","ink","loc. 87 · the camp edge",
+    "Uctebri crouches near the sentries. Where light meets shadow, he draws his magic close to hide as he drinks from the wounds of an enslaved person left there.");
+  caption(239,295,"He hides while he feeds.");
+  scene("scent",690,245,390,"Two magicians","teal","locs. 87–100 · following the scent",
+    "Uctebri follows the scent of magic from shadow to shadow. Two women buy loot from the Wasps. One carries a spear. The other sorts the objects and pays in gold.");
+  caption(690,295,"He follows the scent of magic.","teal");
+  scene("lure",1142,245,380,"A lure?","violet","loc. 113 · the women’s reaction",
+    "The Moth and the Mantis show little surprise when Uctebri stumbles into view. He wonders whether they let their magic trail behind them on purpose.");
+  caption(1142,295,"He wonders if they expected him.","violet");
+
+  // The weapon and the circlet are separate emblems. The text never
+  // identifies what jabbed Uctebri in the back.
+  const stock=pts=>K.turned(pts,38).map(([x,y])=>[x+266,y+508]);
+  const bow=(pts,tint,fill,weight=2)=>shape(stock(pts),tint,fill,weight);
+  const string=pts=>rule(stock(pts),"ink",2.2);
+  bow([[-18,-140],[18,-140],[14,70],[24,144],[10,156],[-10,156],[-24,144],[-14,70]],"ink","gold",3);
+  bow([[-6,-138],[6,-138],[6,126],[0,137],[-6,126]],"ink","paper",1.8);
+  bow([[21,34],[39,74],[23,96],[16,92],[27,74],[15,53]],"ink","paper");
+  for(const side of [-1,1]){
+    const mirror=pts=>pts.map(([x,y])=>[side*x,y]);
+    bow(mirror([[0,-106],[54,-100],[110,-83],[149,-55],[175,-26],[169,-21],
+      [130,-47],[96,-61],[47,-75],[0,-77]]),"ink","teal",3);
+    string(mirror([[169,-25],[0,32]]));
+    string(mirror([[19,-93],[91,-78],[132,-59]]));
+    bow(mirror([[163,-30],[177,-33],[182,-24],[172,-15]]),"ink","gold");
+  }
+  bow(K.box(-20,-108,40,35),"ink","gold");
+  bow(K.ring(0,-90,9),"ink","paper");
+  for(const y of [40,48,56]) string([[-13,y],[13,y]]);
+
+  // A campfire marks the change from watching in shadow to being seen.
+  const flame=(pts,tint,fill=tint)=>shape(K.smooth(pts,9,true),tint,fill,2.8);
+  const log=K.box(552,614,276,25);
+  for(const tilt of [10,-10]){
+    shape(K.turned(log,tilt,690,626),"ink","gold",2);
+    for(const y of [623,630]) rule(K.turned([[563,y],[816,y]],tilt,690,626),"gold",1.2);
+  }
+  flame([[616,604],[569,543],[571,485],[561,454],[600,486],[627,475],[624,408],[674,340],
+    [675,392],[725,452],[734,485],[777,422],[770,479],[803,541],[772,603],[692,618]],"red");
+  flame([[629,599],[597,551],[612,518],[623,542],[668,478],[663,438],[702,497],[717,542],
+    [746,507],[764,560],[727,602],[677,615]],"orange","gold");
+  flame([[646,593],[668,552],[681,518],[705,560],[706,593],[678,609]],"red","paper");
+  for(const [x,y,s] of [[584,416,10],[613,370,7],[727,365,8],[803,399,7],[812,472,6],[546,529,8]])
+    shape([[x-s/2,y],[x,y-1.7*s],[x+s/2,y],[x,y+s]],"orange","gold",1.5);
+
+  // The circlet frames the name that the Moth chooses to give him.
+  const cx=1113, cy=500;
+  const oval=(rx,ry)=>K.ring(cx,cy,rx,ry,72);
+  shape(oval(215,146),"orange","gold",3.2);
+  shape(oval(192,122),"orange","paper",2.2);
+  for(const a of [0,30,60,90,120,150,180,210,240,270,300,330]){
+    const x=cx+203*Math.cos(K.rad(a)),y=cy+134*Math.sin(K.rad(a));
+    const gem=K.turned([[0,-15],[12,0],[0,15],[-12,0]],a-90).map(([u,v])=>[u+x,v+y]);
+    shape(gem,"orange",a%90?"paper":"red",2);
+    shape(K.ring(x,y,4),"orange","paper",1.2);
+  }
+  text(cx,438,"A Moth’s gift",16,"gold","heading");
+  scene("julaea",cx,498,287,"Julaea","red","locs. 126–139 · the introduction",
+    "The Moth tells him her name. Uctebri knows how rarely Moths do this. Her gesture does more to keep him at the fire than Ruthan’s crossbow.",48);
+  caption(cx,565,"She gives him her name.","red");
+
+  scene("ruthan",255,716,415,"Ruthan’s crossbow","teal","loc. 126 · a third companion",
+    "Ruthan Bartrer steps out from behind Uctebri, shouldering her crossbow. The Beetle serves the Moth. Uctebri sensed two magicians and missed the woman without magic.",31);
+  caption(255,766,"He missed the third traveller.","teal");
+  scene("shove",690,716,360,"Into the light","red","loc. 113 · the jab",
+    "While Uctebri plans how to overcome the women, something sharp presses into his back. A shove sends him staggering towards the fire. He has lost the initiative.",30,"round");
+  caption(690,766,"A shove brings him here.","red");
+  scene("circlet",cx,716,418,"The copper band","gold","loc. 113 · the Moth in grey",
+    "Uctebri sees stones in the copper band across the Moth’s brow. They remind him of stage tricks, but he can feel the magic in her blood.",31);
+  caption(cx,766,"He senses magic in her blood.","gold");
+  rule([[55,803],[427,803]],"violet",1.6);
+  rule([[480,803],[1345,803]],"gold",1.6);
+  scene("vision",241,868,370,"Julaea’s vision","violet","loc. 139 · cities in flames",
+    "Julaea says she has dreamed of cities burning. She expects the Apt to tear down their own works and sees a chance for magic to return. Uctebri has yet to see that future.");
+  text(690,878,"She dreams of burning cities.",25,"violet","caption");
+  text(1113,878,"She hopes for magic’s return.",25,"violet","caption");
+  return {
+    title:title(v),name:"Held by a name",sources,
+    note:"Adrian Tchaikovsky’s Old Blood opens The Scent of Tears. In this Kindle sample, Uctebri discovers that counting magicians can leave a traveller unaccounted for. The fire divides two reasons to stay. The crossbow and the copper band are imagined emblems. The passage leaves the object at Uctebri’s back unnamed.",
+    geography:{chart:"diagram",archetype:"board",cartouche:[236,103],spec},books:[volume(v,[],[1,2])],
+  };
+}
+write(group+"-old-blood",oldBlood);
