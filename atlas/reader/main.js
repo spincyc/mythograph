@@ -448,7 +448,7 @@
     }, { fromHash, replace, params, beforeCommit, returnTo });
     // The source modal made the destination inert until it closed.
     if (opened && beforeCommit && selectors.length) {
-      $(visit ? "step" : "hideVisit").focus({ preventScroll: true });
+      $(visit && !MR.isDynamicChart() ? "step" : "hideVisit").focus({ preventScroll: true });
     }
     return opened;
   }

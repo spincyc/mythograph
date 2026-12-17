@@ -256,6 +256,32 @@ def check(browser, source, width):
         expect(get('[data-cmp-open="5"]')).to_be_focused()
         get("#compareDialog .close").click()
 
+        # Timelines and genealogies show visit evidence in the event or
+        # person callout. Their dynamic controls replace the geographic dock.
+        jump("#argonautica-timeline?visit=told%2Fsandal")
+        selected("event", "sandal", "One sandal")
+        reading = get("#visits .tour-reading[open]")
+        expect(reading).to_contain_text("Hera’s account of the flood")
+        expect(reading).to_contain_text("Book I ¶2")
+        expect(get("#dock")).to_be_hidden()
+        reading.get_by_text("Passage and sources").click()
+        expect(reading.locator(".claim-links")).to_be_visible()
+        reading.get_by_role("link", name="Next · The muster").press("Enter")
+        selected("event", "register", "The muster")
+        expect(reading).to_contain_text("Burials before departure")
+        page.go_back()
+        selected("event", "sandal", "One sandal")
+        expect(reading).to_contain_text("Hera’s account of the flood")
+        jump("#a-song-for-arbonne-kin?node=guibor")
+        selected("node", "guibor", "Guibor")
+        expect(reading).to_have_count(0)
+        get("#visits .tour-reading > summary").filter(has_text="Guibor’s alliance").first.click()
+        expect(reading).to_contain_text("A political match")
+        reading.get_by_role("link", name="Next · Signe").click()
+        selected("node", "signe", "Signe")
+        expect(reading).to_contain_text("A model at home")
+        expect(get("#dock")).to_be_hidden()
+
         jump("#name-of-the-rose")
         page.wait_for_function("_MR.data?.id === 'name-of-the-rose'")
         if get("#drawerToggle").is_visible():

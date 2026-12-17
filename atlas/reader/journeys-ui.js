@@ -988,7 +988,7 @@
     return commitReading(() => focusMark(target, trace, keepCamera));
   }
 
-  function focusMark({ diagNode, diagEvent, diagLink, diagItem }, trace, keepCamera) {
+  function focusMark({ diagNode, diagEvent, diagLink, diagItem, visitId }, trace, keepCamera) {
     const chart = MR.data.geography.chart;
     const readGeom = () => {
       const g = MR.getCurrentGeom ? MR.getCurrentGeom() : MR.map.prepareWorld(MR.data, chart, { maxLod: 0 });
@@ -1027,6 +1027,7 @@
         : relation
           ? { kind: "tlink", link: relation, geom }
           : { kind: "ditem", item, geom };
+    if (visitId) hit.visitId = visitId;
     const tracesSelection = geom.sceneMeta?.geometry?.kind === "scene-index" ||
       ["testimony", "score", "matrix", "board"].includes(MR.data.geography.archetype);
     if (trace && tracesSelection && item?.meta?.clickPatch) MR.handleDynamicHit?.(hit);
@@ -1356,6 +1357,11 @@
 
     const sceneLinks = MR.visitLinks?.(hit);
     if (sceneLinks) items.unshift(sceneLinks);
+    const readings = MR.tourReadings?.(hit);
+    if (readings) {
+      if (hit.visitId) items.unshift(readings);
+      else items.push(readings);
+    }
     $("visitName").textContent = title;
     $("visits").innerHTML = items.join("") || "<p class='muted-meta'>No additional notes.</p>";
     el.hidden = false;
@@ -1628,6 +1634,11 @@
       const btn = e.target.closest("[data-index]");
       if (!btn) return;
       const nextRoute = +btn.dataset.route;
+      const visit = MR.routes[nextRoute]?.visits?.[+btn.dataset.index];
+      if (visit && MR.isDynamicChart()) {
+        MR.openReading(MR.formatHashRoute(MR.data.id, { visit: visit.id }));
+        return;
+      }
       const changedRoute = nextRoute !== MR.activeRoute;
       MR.activeRoute = nextRoute;
       if (changedRoute) {

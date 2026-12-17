@@ -19,6 +19,15 @@
     MR.previousName = route.name;
     if (MR.activeSeries !== book.series) MR.selectSeries(book.series, book.title);
     else MR.setBook(book);
+    // The dynamic bar replaces the map's journey dock. Open the actual
+    // event or person and select the requested occurrence in its callout.
+    const visit = route.visits?.[index];
+    const { nodes, events } = MR.data.geography;
+    const mark = visit && (nodes || events)?.find(entry => entry.name === visit.place);
+    if (mark) {
+      const target = nodes ? { diagNode: mark.id } : { diagEvent: mark.id };
+      return MR.focusDiagramEntry({ ...target, visitId: visit.id });
+    }
     MR.showStop(index, false);
     if (window.innerWidth <= 720 && !MR.dom.drawer.inert) $("drawerClose").click();
     if (route.visits) MR.fit(MR.frame, false);
@@ -47,18 +56,47 @@
     return actions.map(([hash, label]) => `<a class="scene-link" href="${esc(hash)}">${esc(label)} ↗</a>`).join("");
   }
 
+  function evidence(visit, book) {
+    const refs = visit.refs.map(i => MR.link(book.sources[i], i)).join("");
+    const links = visit.links.filter(link => MR.worldsById.has(MR.parseHashWorldId(link.hash)))
+      .map(link => `<a class="scene-link" href="${esc(link.hash)}">${esc(link.label)} ↗</a>`).join("");
+    return `<strong>${esc(visit.label)}</strong> · ${esc(visit.locator)}
+      <p>${esc(visit.note)}</p>${links}<details><summary>Passage and sources</summary>
+      <div class="claim-links">${refs}</div></details>`;
+  }
+
+  function tourReadings(hit) {
+    const mark = hit.node || hit.event;
+    if (!mark) return "";
+    const readings = [];
+    for (const book of MR.data.books) for (const route of book.routes) {
+      if (!route.visits) continue;
+      const linkTo = (other, label) => {
+        if (!other) return "";
+        const hash = MR.formatHashRoute(MR.data.id, { visit: other.id });
+        return `<a class="scene-link" href="${esc(hash)}">${label} · ${esc(other.place)}</a>`;
+      };
+      route.visits.forEach((visit, i) => {
+        if (visit.place !== mark.name) return;
+        const selected = visit.id === hit.visitId;
+        const reading = `<details class="tour-reading"${selected ? " open" : ""}>
+          <summary>${esc(route.name)} · ${i + 1} of ${route.visits.length}</summary>
+          ${evidence(visit, book)}
+          ${linkTo(route.visits[i - 1], "Previous")}${linkTo(route.visits[i + 1], "Next")}
+        </details>`;
+        if (selected) readings.unshift(reading);
+        else readings.push(reading);
+      });
+    }
+    return readings.join("");
+  }
+
   function renderVisit(route) {
     const box = $("visitEvidence");
     const visit = route?.visits?.[MR.current];
     box.hidden = !visit;
-    if (visit) {
-      const refs = visit.refs.map(i => MR.link(route._books[0].sources[i], i)).join("");
-      const links = visit.links.filter(link => MR.worldsById.has(MR.parseHashWorldId(link.hash)))
-        .map(link => `<a class="scene-link" href="${esc(link.hash)}">${esc(link.label)} ↗</a>`).join("");
-      box.innerHTML = `<strong>${esc(visit.label)}</strong> · ${esc(visit.locator)}
-        <p>${esc(visit.note)}</p>${links}<details><summary>Passage and sources</summary>
-        <div class="claim-links">${refs}</div></details>`;
-    } else box.replaceChildren();
+    if (visit) box.innerHTML = evidence(visit, route._books[0]);
+    else box.replaceChildren();
     if (visit || MR.parseHashRoute().params.visit) {
       MR.updateUrlHash(MR.data.id, { replace: true, params: visit ? { visit: visit.id } : null });
     }
@@ -74,5 +112,5 @@
     start.title = "Follow " + route.name;
   }
 
-  Object.assign(MR, { findVisit, selectVisit, visitLinks, renderVisit, renderOpening });
+  Object.assign(MR, { findVisit, selectVisit, visitLinks, tourReadings, renderVisit, renderOpening });
 })(_MR);
