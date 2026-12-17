@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 258 | 501 | 153 | 196 | 152 | 230 | 166 |
+| Current inventory | 759 | 271 | 488 | 141 | 195 | 152 | 229 | 162 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 301 | 3 | 14 | 1 | 15 | 21 |
+| Current inventory | 289 | 3 | 14 | 0 | 14 | 21 |
 
 ## Family medians
 
@@ -49,11 +49,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | diagram | Original cohort | 72 | 0 | 0 | 0 | 12 | 0 | 7 |
 | diagram | Cold audit | 268 | 0 | 0 | 0 | 38 | 0 | 3 |
 | diagram | Starting inventory | 268 | 0 | 0 | 0 | 40 | 0 | 3 |
-| diagram | Current inventory | 268 | 0 | 0 | 0 | 51 | 0 | 5 |
+| diagram | Current inventory | 268 | 0 | 0 | 0 | 53 | 0 | 5 |
 
 ## Changed sheets
 
-237 sheets in 57 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+250 sheets in 58 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -289,6 +289,19 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `low-town-tin-kin` | 0 → 9 | 0 → 44 | 0 | 0 | 0 | 1 → 28 | 0 | 0 | 0 | P1 |
 | `low-town-tin-rooms` | 1 → 8 | 7 → 67 | 0 | 0 | 0 | 1 → 12 | 6 → 52 | 225 → 358 | 0 | P1 |
 | `low-town-tin-timeline` | 1 → 6 | 16 → 74 | 16 → 35 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | P1 |
+| `shared-worlds` | 0 | 0 | 0 | 54 → 94 | 0 | 3 → 4 | 0 | 0 | 0 | Pass |
+| `shared-worlds-ascension` | 0 | 0 | 0 | 30 → 58 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
+| `shared-worlds-belts` | 0 | 0 | 0 | 29 → 81 | 0 | 5 → 6 | 0 | 0 | 1 → 0 | Pass |
+| `shared-worlds-blade` | 0 | 0 | 0 | 37 → 77 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
+| `shared-worlds-cannon` | 0 | 0 | 0 | 78 → 105 | 0 | 2 → 5 | 0 | 0 | 0 | Pass |
+| `shared-worlds-darkness` | 0 | 0 | 0 | 27 → 102 | 0 | 3 → 6 | 0 | 0 | 0 | Pass |
+| `shared-worlds-deluge` | 0 | 0 | 0 | 63 → 106 | 0 | 6 → 8 | 0 | 0 | 0 | Pass |
+| `shared-worlds-donald` | 0 | 0 | 0 | 27 → 80 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
+| `shared-worlds-giants` | 0 | 0 | 0 | 25 → 79 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
+| `shared-worlds-road` | 0 | 0 | 0 | 31 → 76 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
+| `shared-worlds-ruin` | 0 | 0 | 0 | 63 → 96 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
+| `shared-worlds-stars` | 0 | 0 | 0 | 24 → 70 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
+| `shared-worlds-web` | 0 | 0 | 0 | 35 → 83 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
 | `tyrant-philosophers-gate` | 1 → 6 | 3 → 42 | 0 | 0 | 0 | 1 → 80 | 2 → 36 | 204 → 1600 | 0 | P1 |
 | `tyrant-philosophers-gate-pay` | 0 | 0 | 0 | 136 → 137 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
 | `tyrant-philosophers-gate-timeline` | 1 → 6 | 16 → 94 | 16 → 55 | 0 | 0 | 1 → 84 | 1 | 0 | 0 | P1 |

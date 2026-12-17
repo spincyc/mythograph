@@ -20,6 +20,8 @@ Notice · Adrian Tchaikovsky · [Reading guide](../../docs/readings/worldbooks.m
 
 The ebook contents put Noblesse Oblige after the prologue and Bogi Takács’s story. The sample reaches Takács’s text. Its contents and the print listing at page 67 locate Tchaikovsky’s contribution, but neither shows Bathory’s challenge.
 
+The [1576 letter](https://books.google.com/books?id=1oJHDwAAQBAJ&pg=PT68&vq=Elizabeth) and [the plan to defeat the Dragon](https://books.google.com/books?id=1oJHDwAAQBAJ&pg=PT73&vq=Countess) appear in the indexed ebook. [PT124](https://books.google.com/books?id=1oJHDwAAQBAJ&pg=PT124&vq=cage) brings the Dragon to the imprisoned Countess. A [1621 letter](https://books.google.com/books?id=1oJHDwAAQBAJ&pg=PT125&vq=Hungary) reports a deathbed confession. The [closing lines](https://books.google.com/books?id=1oJHDwAAQBAJ&pg=PT126&vq=desecrated) leave the body’s arrival at Ecsed uncertain. These passages extend the catalogue notice without establishing where the original challenge occurred.
+
 [Dracula, Rise of the Beast · contents and part one · OverDrive ebook sample](https://samples.overdrive.com/?crid=d71d44a7-e3c6-4f86-b795-35d010282d22&.epub-sample.overdrive.com) · [FantLab, Dracula anthology, third entry at page 67](https://fantlab.ru/edition220632)
 
 <a id="reynard-triumphant"></a>
@@ -276,6 +278,14 @@ The [UK sample](https://samples.overdrive.com/?crid=9fecf24d-9fcf-4802-b619-3704
 The closing scenes move from the [Barrio studio](https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT108&vq=studio) to the enlarged [Blue Lantern Chamber](https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT110&vq=Blue+Lantern) and the [metal head in the hoard](https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT110&vq=hoard). PT119–122 repeat portions of PT106–110. The index gives separate passages. It leaves open what activates the golem, the terms of the alliance, how the second party is caught, who emerges from the neck, the exact escape route and how the head reaches the hoard.
 
 The [complete prequel](https://reactormag.com/precious-little-things-adrian-tchaikovsky/) is available through the council at the end. Its locators follow [Tor.com Short Fiction, Fall 2019](https://reactormag.com/wp-content/uploads/2019/12/Tor.com-Fall-2019.pdf#page=142), pp. 143–159.
+
+### Tchaikovsky’s collections and shared worlds
+
+These drawings examine particular questions in the stories. *Care*, *The God Shark* and *Raised in Darkness* were available through their endings. The archived reading of *Donald* ends with the warning about London. Indexed passages reach the final address in *Even in the Cannon’s Mouth* and the closing joke in *Belts and Bracers*. The latter distinguishes the canal journey in Athaln from the [earlier rescue in Dorhambri](https://books.google.com/books?id=PtoCEAAAQBAJ&pg=PT113&vq=Dorhambri).
+
+* For *The Bloody Deluge* the fragments reach the dawn after the siege. A further crossing into Poland and arrival in Kraków remain unverified. In *Redemption’s Blade*, [Kul’s refusal](https://books.google.com/books?id=rrNcDwAAQBAJ&pg=PT332&vq=Ralas) and Heno’s admission have separate witnesses. The readings leave the eventual recovery of the other Aethani open.
+* The [Blood of the Imperium sample](https://samples.overdrive.com/?crid=2b0d0a2e-c5f4-43f0-acbe-0b26ced88f11&.epub-sample.overdrive.com) reaches Walsh’s retreat. Bartilam’s fate and the outcome at Edrepolis remain open. The [On the Shoulders of Giants sample](https://samples.overdrive.com/?crid=321924dc-78ab-4aa9-8725-1ee06238aaa5&.epub-sample.overdrive.com) reaches the retreat in chapter 4. It leaves the reported cellar shelter and the outcome of the flight unconfirmed.
+* *Web of Ruin* reaches Vexen’s claim to leadership and *Written in Stars* the unfinished prophecy. Both use archived Kindle checks. The later accounts of the prisoner and the interrupted observation remain unverified. The available chapters of *Day of Ascension* end before the uprising. The first three chapters of *Starseer’s Ruin* leave the expedition’s outcome in Shyish open.
 
 ### The Tyrant Philosophers
 

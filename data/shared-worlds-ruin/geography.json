@@ -1,104 +1,168 @@
 {
   "chart": "diagram",
-  "note": "The lightning cuts from a plaza to battlements. Read down the right side to separate the enemy Vael sees from the fighters he remembers. The fallen hammer opens his response. The columns and gate frame the scenes.",
-  "sources": ["https://samples.overdrive.com/?crid=8918a30f-aa0d-4f66-92d1-1bad0e335a51&.epub-sample.overdrive.com"],
+  "note": "Follow Vael through the lightning, then down to his restored face. Beside him, Perlo reads a map of the woods. On the right, follow the garden from water to light and compare the human visitor’s account with Irixi’s.",
+  "sources": [
+    "https://samples.overdrive.com/?crid=8918a30f-aa0d-4f66-92d1-1bad0e335a51&.epub-sample.overdrive.com",
+    "Adrian Tchaikovsky, Starseer’s Ruin (Black Library, 2025), part 1, chapter 1, the falling statues, the mirror and Vael’s unspoken refusal.",
+    "Adrian Tchaikovsky, Starseer’s Ruin, part 1, chapter 2, the army’s stores, Perlo’s map and the party that Stanner will guide.",
+    "Adrian Tchaikovsky, Starseer’s Ruin, part 1, chapter 3, High Azyr, the spherical garden, its visitor and the stone codex."
+  ],
   "archetype": "board",
-  "cartouche": [229, 118],
-  "subtitle": "Part 1 · Raised from Dust · sample",
+  "cartouche": [200, 123],
+  "subtitle": "Raised from Dust · three viewpoints",
   "spec": [
     {
       "mark": "text",
-      "at": [743, 82],
+      "at": [525.1, 138.4],
       "text": "Vael · chapter one",
-      "size": 19,
+      "size": 13.3,
       "tint": "violet",
       "style": "heading"
     },
     {
       "mark": "text",
-      "at": [743, 144],
-      "text": "Which battle is he fighting?",
-      "size": 44,
+      "at": [525.1, 181.8],
+      "text": "Which battle is this?",
+      "size": 30.8,
       "tint": "ink",
       "style": "label"
     },
-    { "mark": "rule", "points": [[1066,57], [1066,174]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[751.2,120.9], [751.2,202.8]], "tint": "gold", "weight": 1.4 },
     {
       "mark": "key",
-      "at": [1102, 79],
-      "size": 20,
+      "at": [776.4, 136.3],
+      "size": 14,
       "items": [
         { "tint": "gold", "text": "At the temple" },
         { "tint": "teal", "text": "On the battlements" },
         { "tint": "red", "line": "dashed", "text": "In Vael’s memory" }
       ]
     },
-    { "mark": "shape", "path": "M50 277L284 214L518 277V329H50Z", "tint": "gold", "weight": 3, "fill": "gold" },
-    { "mark": "shape", "path": "M61 280H506M90 276L284 225L476 276", "tint": "gold", "weight": 2 },
-    { "mark": "shape", "path": "M249 277C252 235 314 235 319 277Z", "tint": "gold", "weight": 3, "fill": "paper" },
+    {
+      "mark": "shape",
+      "path": "M50 277L284 214L518 277V329H50Z",
+      "tint": "gold",
+      "weight": 2.1,
+      "fill": "gold",
+      "at": [5, 81],
+      "scale": 0.7
+    },
+    {
+      "mark": "shape",
+      "path": "M61 280H506M90 276L284 225L476 276",
+      "tint": "gold",
+      "weight": 1.4,
+      "at": [5, 81],
+      "scale": 0.7
+    },
+    {
+      "mark": "shape",
+      "path": "M249 277C252 235 314 235 319 277Z",
+      "tint": "gold",
+      "weight": 2.1,
+      "fill": "paper",
+      "at": [5, 81],
+      "scale": 0.7
+    },
     {
       "mark": "shape",
       "path": "M237 269L213 261M245 256L233 248M284 240V231M323 256L335 248M331 269L355 261",
       "tint": "gold",
-      "weight": 2
-    },
-    { "mark": "text", "at": [284, 313], "text": "Temple plaza", "size": 24, "tint": "gold", "style": "heading" },
-    {
-      "mark": "shape",
-      "path": "M-31 329H31V345H23L16 361H-16L-23 345H-31ZM-28 345H28",
-      "tint": "gold",
-      "weight": 2.6,
-      "fill": "gold",
-      "at": [87, 0]
+      "weight": 1.4,
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
-      "mark": "shape",
-      "path": "M-16 361H16L19 625H-19Z",
+      "mark": "text",
+      "at": [203.8, 300.1],
+      "text": "Temple plaza",
+      "size": 16.8,
       "tint": "gold",
-      "weight": 2.5,
-      "fill": "paper",
-      "at": [87, 0]
-    },
-    { "mark": "shape", "path": "M-7 370L-10 616M7 370L10 616", "tint": "gold", "weight": 1.5, "at": [87, 0] },
-    {
-      "mark": "shape",
-      "path": "M-22 625H22V636H31V649H-31V636H-22ZM-22 636H22",
-      "tint": "gold",
-      "weight": 2.6,
-      "fill": "gold",
-      "at": [87, 0]
+      "style": "heading"
     },
     {
       "mark": "shape",
       "path": "M-31 329H31V345H23L16 361H-16L-23 345H-31ZM-28 345H28",
       "tint": "gold",
-      "weight": 2.6,
+      "weight": 1.8,
       "fill": "gold",
-      "at": [481, 0]
+      "at": [65.9, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M-16 361H16L19 625H-19Z",
       "tint": "gold",
-      "weight": 2.5,
+      "weight": 1.8,
       "fill": "paper",
-      "at": [481, 0]
+      "at": [65.9, 81],
+      "scale": 0.7
     },
-    { "mark": "shape", "path": "M-7 370L-10 616M7 370L10 616", "tint": "gold", "weight": 1.5, "at": [481, 0] },
+    {
+      "mark": "shape",
+      "path": "M-7 370L-10 616M7 370L10 616",
+      "tint": "gold",
+      "weight": 1,
+      "at": [65.9, 81],
+      "scale": 0.7
+    },
     {
       "mark": "shape",
       "path": "M-22 625H22V636H31V649H-31V636H-22ZM-22 636H22",
       "tint": "gold",
-      "weight": 2.6,
+      "weight": 1.8,
       "fill": "gold",
-      "at": [481, 0]
+      "at": [65.9, 81],
+      "scale": 0.7
     },
-    { "mark": "shape", "path": "M464 496L482 478L472 466L498 442M482 478L498 474", "tint": "gold", "weight": 3 },
+    {
+      "mark": "shape",
+      "path": "M-31 329H31V345H23L16 361H-16L-23 345H-31ZM-28 345H28",
+      "tint": "gold",
+      "weight": 1.8,
+      "fill": "gold",
+      "at": [341.7, 81],
+      "scale": 0.7
+    },
+    {
+      "mark": "shape",
+      "path": "M-16 361H16L19 625H-19Z",
+      "tint": "gold",
+      "weight": 1.8,
+      "fill": "paper",
+      "at": [341.7, 81],
+      "scale": 0.7
+    },
+    {
+      "mark": "shape",
+      "path": "M-7 370L-10 616M7 370L10 616",
+      "tint": "gold",
+      "weight": 1,
+      "at": [341.7, 81],
+      "scale": 0.7
+    },
+    {
+      "mark": "shape",
+      "path": "M-22 625H22V636H31V649H-31V636H-22ZM-22 636H22",
+      "tint": "gold",
+      "weight": 1.8,
+      "fill": "gold",
+      "at": [341.7, 81],
+      "scale": 0.7
+    },
+    {
+      "mark": "shape",
+      "path": "M464 496L482 478L472 466L498 442M482 478L498 474",
+      "tint": "gold",
+      "weight": 2.1,
+      "at": [5, 81],
+      "scale": 0.7
+    },
     {
       "mark": "card",
-      "box": [128, 348.5, 312, 51],
+      "box": [94.6, 325, 218.4, 35.7],
       "title": "Scaled fighters",
-      "size": 35,
+      "size": 24.5,
       "tint": "gold",
       "shape": "plain",
       "id": "plaza",
@@ -109,17 +173,17 @@
     },
     {
       "mark": "text",
-      "at": [284, 420],
+      "at": [203.8, 375],
       "text": "Their heads bear crests.",
-      "size": 24,
+      "size": 16.8,
       "tint": "ink",
       "style": "caption"
     },
     {
       "mark": "card",
-      "box": [128, 448.5, 312, 51],
+      "box": [94.6, 395, 218.4, 35.7],
       "title": "Crosillan questions",
-      "size": 33,
+      "size": 23.1,
       "tint": "gold",
       "shape": "plain",
       "id": "doubt",
@@ -130,17 +194,17 @@
     },
     {
       "mark": "text",
-      "at": [284, 520],
+      "at": [203.8, 445],
       "text": "Are these Sigmar’s enemies?",
-      "size": 24,
+      "size": 16.8,
       "tint": "ink",
       "style": "caption"
     },
     {
       "mark": "card",
-      "box": [128, 548.5, 312, 51],
+      "box": [94.6, 465, 218.4, 35.7],
       "title": "Empty space below",
-      "size": 33,
+      "size": 23.1,
       "tint": "gold",
       "shape": "plain",
       "id": "void",
@@ -151,9 +215,9 @@
     },
     {
       "mark": "text",
-      "at": [284, 620],
+      "at": [203.8, 515],
       "text": "The stone gives way.",
-      "size": 24,
+      "size": 16.8,
       "tint": "ink",
       "style": "caption"
     },
@@ -161,108 +225,158 @@
       "mark": "shape",
       "path": "M50 649H275L243 672L265 699L228 689L212 718L170 705L155 735H50Z",
       "tint": "gold",
-      "weight": 3,
-      "fill": "gold"
+      "weight": 2.1,
+      "fill": "gold",
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M50 684H161L170 705M122 649V684M97 684V735M161 684H214L243 672",
       "tint": "gold",
-      "weight": 2
+      "weight": 1.4,
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M304 649H518V702H453L434 718L402 701L365 713L341 689L293 675Z",
       "tint": "gold",
-      "weight": 3,
-      "fill": "gold"
+      "weight": 2.1,
+      "fill": "gold",
+      "at": [5, 81],
+      "scale": 0.7
     },
-    { "mark": "shape", "path": "M319 683H427L453 702M395 649V683M469 649V682H518", "tint": "gold", "weight": 2 },
+    {
+      "mark": "shape",
+      "path": "M319 683H427L453 702M395 649V683M469 649V682H518",
+      "tint": "gold",
+      "weight": 1.4,
+      "at": [5, 81],
+      "scale": 0.7
+    },
     {
       "mark": "shape",
       "path": "M287 699L320 708L343 741L301 748L271 722ZM287 699L305 726L331 723M305 726L301 748",
       "tint": "gold",
-      "weight": 2.5,
-      "fill": "gold"
+      "weight": 1.8,
+      "fill": "gold",
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M202 750L238 729L254 749L224 771ZM386 749L414 747L397 782Z",
       "tint": "gold",
-      "weight": 2.5,
-      "fill": "gold"
+      "weight": 1.8,
+      "fill": "gold",
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M251 792L273 784L260 819ZM338 779L358 792L341 801Z",
       "tint": "gold",
-      "weight": 2,
-      "fill": "gold"
+      "weight": 1.4,
+      "fill": "gold",
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M626 220H788L692 385H847L648 652L700 462H561Z",
       "tint": "violet",
-      "weight": 5,
+      "weight": 3.5,
       "fill": "violet",
       "id": "lightning",
       "name": "Another descent",
       "locator": "Part 1 · chapter 1, Vael · Vael forgets",
       "note": "Vael loses his sense of self in the lightning. He comes down on walls under cloud. The cut gives no measured time between scenes.",
-      "refs": [0]
+      "refs": [0],
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M635 232H664L590 449H578ZM678 398H820L681 586L789 412H669Z",
       "tint": "violet",
-      "weight": 2,
-      "fill": "paper"
+      "weight": 1.4,
+      "fill": "paper",
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M606 295L572 330L577 345L538 385M573 330L553 327L535 341",
       "tint": "violet",
-      "weight": 3
+      "weight": 2.1,
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M752 281L784 259L801 271L843 227M801 271L822 280L861 260",
       "tint": "violet",
-      "weight": 3
+      "weight": 2.1,
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M759 503L786 489L807 525L836 516L863 549M807 525L808 559L830 590",
       "tint": "violet",
-      "weight": 3
+      "weight": 2.1,
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M679 539L644 560L637 550L585 613M644 560L640 587L616 628",
       "tint": "violet",
-      "weight": 3
+      "weight": 2.1,
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M918 267Q939 236 983 247C999 204 1070 196 1103 238C1116 235 1131 237 1147 249Q1184 202 1236 241Q1282 226 1310 267Z",
       "tint": "teal",
-      "weight": 3,
-      "fill": "teal"
+      "weight": 2.1,
+      "fill": "teal",
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M957 267Q990 250 1020 261Q1053 225 1088 263M1147 249Q1163 245 1175 261M1210 267Q1243 246 1273 260",
       "tint": "teal",
-      "weight": 1.8
+      "weight": 1.3,
+      "at": [5, 81],
+      "scale": 0.7
     },
-    { "mark": "shape", "path": "M882 282H1350V329H882Z", "tint": "teal", "weight": 3, "fill": "teal" },
-    { "mark": "text", "at": [1116, 313], "text": "City walls", "size": 24, "tint": "teal", "style": "heading" },
-    { "mark": "shape", "path": "M882 329V626H896M1350 329V626H1336", "tint": "teal", "weight": 3 },
+    {
+      "mark": "shape",
+      "path": "M882 282H1350V329H882Z",
+      "tint": "teal",
+      "weight": 2.1,
+      "fill": "teal",
+      "at": [5, 81],
+      "scale": 0.7
+    },
+    { "mark": "text", "at": [786.2, 300.1], "text": "City walls", "size": 16.8, "tint": "teal", "style": "heading" },
+    {
+      "mark": "shape",
+      "path": "M882 329V626H896M1350 329V626H1336",
+      "tint": "teal",
+      "weight": 2.1,
+      "at": [5, 81],
+      "scale": 0.7
+    },
     {
       "mark": "card",
-      "box": [922, 348.5, 388, 51],
+      "box": [650.4, 325, 271.6, 35.7],
       "title": "Rats at the gates",
-      "size": 35,
+      "size": 24.5,
       "tint": "teal",
       "shape": "plain",
       "id": "rats",
@@ -273,18 +387,26 @@
     },
     {
       "mark": "text",
-      "at": [1116, 420],
+      "at": [786.2, 375],
       "text": "They climb over each other.",
-      "size": 24,
+      "size": 16.8,
       "tint": "ink",
       "style": "caption"
     },
-    { "mark": "shape", "path": "M927 640H904V441H1328V640H1305", "tint": "red", "weight": 2.5, "line": "dashed" },
+    {
+      "mark": "shape",
+      "path": "M927 640H904V441H1328V640H1305",
+      "tint": "red",
+      "weight": 1.8,
+      "line": "dashed",
+      "at": [5, 81],
+      "scale": 0.7
+    },
     {
       "mark": "card",
-      "box": [921, 448.5, 390, 51],
+      "box": [649.7, 395, 273, 35.7],
       "title": "Orruks in memory",
-      "size": 33,
+      "size": 23.1,
       "tint": "red",
       "shape": "plain",
       "id": "orruks",
@@ -295,17 +417,17 @@
     },
     {
       "mark": "text",
-      "at": [1116, 520],
+      "at": [786.2, 445],
       "text": "He recalls the gates breaking.",
-      "size": 24,
+      "size": 16.8,
       "tint": "ink",
       "style": "caption"
     },
     {
       "mark": "card",
-      "box": [921, 548.5, 390, 51],
+      "box": [649.7, 465, 273, 35.7],
       "title": "The dead he expects",
-      "size": 33,
+      "size": 23.1,
       "tint": "red",
       "shape": "plain",
       "id": "dead",
@@ -316,9 +438,9 @@
     },
     {
       "mark": "text",
-      "at": [1116, 620],
+      "at": [786.2, 515],
       "text": "Where are Nagash’s hosts?",
-      "size": 24,
+      "size": 16.8,
       "tint": "ink",
       "style": "caption"
     },
@@ -326,86 +448,417 @@
       "mark": "shape",
       "path": "M878 822V695H974V723H992V695H1043V723H1092V695H1145V723H1193V695H1248V723H1297V695H1350V822Z",
       "tint": "teal",
-      "weight": 3,
-      "fill": "teal"
+      "weight": 2.1,
+      "fill": "teal",
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M878 744H1071M1161 744H1350M878 781H1040M1192 781H1350",
       "tint": "teal",
-      "weight": 2
+      "weight": 1.4,
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M915 744V781M999 744V781M964 781V822M1023 781V822M1208 781V822M1301 781V822M1235 744V781M1319 744V781",
       "tint": "teal",
-      "weight": 2
+      "weight": 1.4,
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M1038 822C1038 706 1194 706 1194 822ZM1054 822C1054 730 1178 730 1178 822",
       "tint": "teal",
-      "weight": 3,
-      "fill": "paper"
+      "weight": 2.1,
+      "fill": "paper",
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M1075 822V772M1095 822V757M1116 822V754M1137 822V757M1157 822V772M1060 790H1172M1055 806H1177",
       "tint": "teal",
-      "weight": 2
+      "weight": 1.4,
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M1056 680Q1096 701 1142 676C1186 649 1208 669 1244 660",
       "tint": "ink",
-      "weight": 3.5
+      "weight": 2.4,
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M934 674L963 656Q963 633 983 650C1020 624 1067 650 1056 680L1042 695H1026L1020 680L988 679L971 695H953L971 679Z",
       "tint": "ink",
-      "weight": 3,
-      "fill": "ink"
+      "weight": 2.1,
+      "fill": "ink",
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M1020 681Q999 658 1032 657M973 651L981 658M954 672L925 666M954 675L924 683",
       "tint": "ink",
-      "weight": 2
+      "weight": 1.4,
+      "at": [5, 81],
+      "scale": 0.7
     },
-    { "mark": "dot", "at": [958, 665], "r": 3.5, "shape": "circle", "tint": "ink" },
+    { "mark": "dot", "at": [675.6, 546.5], "r": 2.4, "shape": "circle", "tint": "ink" },
     {
       "mark": "shape",
       "path": "M593 727L635 668L753 746L712 805L661 771L588 829L570 806L639 757Z",
       "tint": "violet",
-      "weight": 4,
+      "weight": 2.8,
       "fill": "violet",
       "id": "hands",
       "name": "A dropped hammer",
       "locator": "Part 1 · chapter 1, Vael · the first rat",
       "note": "Vael drops his hammer. When the first rat crests the wall, he kills it with his hands before he can think.",
-      "refs": [0]
+      "refs": [0],
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M608 737L649 678M696 795L737 736M658 734L678 710L687 741L666 764Z",
       "tint": "violet",
-      "weight": 2.5
+      "weight": 1.8,
+      "at": [5, 81],
+      "scale": 0.7
     },
     {
       "mark": "shape",
       "path": "M580 798L598 820M591 790L608 813M603 781L620 804M614 773L631 795",
       "tint": "violet",
-      "weight": 2
+      "weight": 1.4,
+      "at": [5, 81],
+      "scale": 0.7
     },
-    { "mark": "shape", "path": "M762 653L737 707M801 657L768 725M808 695L785 737", "tint": "violet", "weight": 2.5 },
+    {
+      "mark": "shape",
+      "path": "M762 653L737 707M801 657L768 725M808 695L785 737",
+      "tint": "violet",
+      "weight": 1.8,
+      "at": [5, 81],
+      "scale": 0.7
+    },
+    { "mark": "rule", "points": [[995,49], [995,916]], "tint": "gold", "weight": 2 },
+    { "mark": "text", "at": [1184, 79], "text": "3 · High Azyr", "size": 19, "tint": "green", "style": "heading" },
+    {
+      "mark": "card",
+      "box": [1033.5, 105, 301, 38],
+      "title": "Irixi’s garden",
+      "size": 30,
+      "tint": "green",
+      "shape": "plain",
+      "id": "sphere",
+      "name": "A measured sphere",
+      "locator": "Raised from Dust · chapter 3 · Irixi · the Celestial Eye of Tepok",
+      "note": "Generations of care have made the garden spherical to exacting tolerances. Irixi imagines noticing and correcting even a claw’s breadth of error in the chamber.",
+      "refs": [3]
+    },
+    {
+      "mark": "shape",
+      "path": "M1344 340L1342.6 360.8L1338.6 381.2L1331.9 400.8L1322.7 419.5L1311.1 436.8L1297.4 452.4L1281.8 466.1L1264.5 477.7L1245.8 486.9L1226.2 493.6L1205.8 497.6L1185 499L1164.2 497.6L1143.8 493.6L1124.2 486.9L1105.5 477.7L1088.2 466.1L1072.6 452.4L1058.9 436.8L1047.3 419.5L1038.1 400.8L1031.4 381.2L1027.4 360.8L1026 340L1027.4 319.2L1031.4 298.8L1038.1 279.2L1047.3 260.5L1058.9 243.2L1072.6 227.6L1088.2 213.9L1105.5 202.3L1124.2 193.1L1143.8 186.4L1164.2 182.4L1185 181L1205.8 182.4L1226.2 186.4L1245.8 193.1L1264.5 202.3L1281.8 213.9L1297.4 227.6L1311.1 243.2L1322.7 260.5L1331.9 279.2L1338.6 298.8L1342.6 319.2Z",
+      "tint": "green",
+      "weight": 3,
+      "fill": "paper"
+    },
+    {
+      "mark": "shape",
+      "path": "M1244 195L1243.5 197L1242 198.9L1239.5 200.7L1236.1 202.5L1231.8 204.1L1226.7 205.6L1220.9 206.9L1214.5 208L1207.6 208.9L1200.3 209.5L1192.7 209.9L1185 210L1177.3 209.9L1169.7 209.5L1162.4 208.9L1155.5 208L1149.1 206.9L1143.3 205.6L1138.2 204.1L1133.9 202.5L1130.5 200.7L1128 198.9L1126.5 197L1126 195L1126.5 193L1128 191.1L1130.5 189.3L1133.9 187.5L1138.2 185.9L1143.3 184.4L1149.1 183.1L1155.5 182L1162.4 181.1L1169.7 180.5L1177.3 180.1L1185 180L1192.7 180.1L1200.3 180.5L1207.6 181.1L1214.5 182L1220.9 183.1L1226.7 184.4L1231.8 185.9L1236.1 187.5L1239.5 189.3L1242 191.1L1243.5 193Z",
+      "tint": "gold",
+      "weight": 2.6,
+      "fill": "gold",
+      "id": "sunwell",
+      "name": "The sunwell",
+      "locator": "Raised from Dust · chapter 3 · Irixi · the apex of the garden",
+      "note": "Hanging plants fill the upper half of the room, closing in towards the light at its highest point. The arrangement reverses the upward tiers below the equator.",
+      "refs": [3]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 0Q15 27 0 53M5 16Q-21 12 -7 34L5 16M4 42Q30 13 22 38Z",
+      "tint": "green",
+      "weight": 1.8,
+      "fill": "green",
+      "at": [1071, 246]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 0Q15 27 0 71M5 16Q-21 12 -7 34L5 16M4 42Q30 13 22 38Z",
+      "tint": "green",
+      "weight": 1.8,
+      "fill": "green",
+      "at": [1109, 217]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 0Q15 27 0 89M5 16Q-21 12 -7 34L5 16M4 42Q30 13 22 38Z",
+      "tint": "green",
+      "weight": 1.8,
+      "fill": "green",
+      "at": [1147, 203]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 0Q15 27 0 53M5 16Q-21 12 -7 34L5 16M4 42Q30 13 22 38Z",
+      "tint": "green",
+      "weight": 1.8,
+      "fill": "green",
+      "at": [1185, 198]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 0Q15 27 0 71M5 16Q-21 12 -7 34L5 16M4 42Q30 13 22 38Z",
+      "tint": "green",
+      "weight": 1.8,
+      "fill": "green",
+      "at": [1223, 203]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 0Q15 27 0 89M5 16Q-21 12 -7 34L5 16M4 42Q30 13 22 38Z",
+      "tint": "green",
+      "weight": 1.8,
+      "fill": "green",
+      "at": [1261, 217]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 0Q15 27 0 53M5 16Q-21 12 -7 34L5 16M4 42Q30 13 22 38Z",
+      "tint": "green",
+      "weight": 1.8,
+      "fill": "green",
+      "at": [1299, 246]
+    },
+    {
+      "mark": "shape",
+      "path": "M1336 343L1334.7 344.6L1330.9 346.1L1324.5 347.6L1315.8 349L1304.8 350.3L1291.8 351.5L1276.9 352.5L1260.5 353.4L1242.8 354.1L1224.1 354.6L1204.7 354.9L1185 355L1165.3 354.9L1145.9 354.6L1127.2 354.1L1109.5 353.4L1093.1 352.5L1078.2 351.5L1065.2 350.3L1054.2 349L1045.5 347.6L1039.1 346.1L1035.3 344.6L1034 343L1035.3 341.4L1039.1 339.9L1045.5 338.4L1054.2 337L1065.2 335.7L1078.2 334.5L1093.1 333.5L1109.5 332.6L1127.2 331.9L1145.9 331.4L1165.3 331.1L1185 331L1204.7 331.1L1224.1 331.4L1242.8 331.9L1260.5 332.6L1276.9 333.5L1291.8 334.5L1304.8 335.7L1315.8 337L1324.5 338.4L1330.9 339.9L1334.7 341.4Z",
+      "tint": "green",
+      "weight": 2,
+      "fill": "green"
+    },
+    {
+      "mark": "shape",
+      "path": "M1327 371L1325.8 372.6L1322.2 374.1L1316.2 375.6L1308 377L1297.7 378.3L1285.4 379.5L1271.4 380.5L1256 381.4L1239.3 382.1L1221.8 382.6L1203.5 382.9L1185 383L1166.5 382.9L1148.2 382.6L1130.7 382.1L1114 381.4L1098.6 380.5L1084.6 379.5L1072.3 378.3L1062 377L1053.8 375.6L1047.8 374.1L1044.2 372.6L1043 371L1044.2 369.4L1047.8 367.9L1053.8 366.4L1062 365L1072.3 363.7L1084.6 362.5L1098.6 361.5L1114 360.6L1130.7 359.9L1148.2 359.4L1166.5 359.1L1185 359L1203.5 359.1L1221.8 359.4L1239.3 359.9L1256 360.6L1271.4 361.5L1285.4 362.5L1297.7 363.7L1308 365L1316.2 366.4L1322.2 367.9L1325.8 369.4Z",
+      "tint": "green",
+      "weight": 2,
+      "fill": "green"
+    },
+    {
+      "mark": "shape",
+      "path": "M1309 399L1307.9 400.6L1304.8 402.1L1299.6 403.6L1292.4 405L1283.4 406.3L1272.7 407.5L1260.5 408.5L1247 409.4L1232.5 410.1L1217.1 410.6L1201.2 410.9L1185 411L1168.8 410.9L1152.9 410.6L1137.5 410.1L1123 409.4L1109.5 408.5L1097.3 407.5L1086.6 406.3L1077.6 405L1070.4 403.6L1065.2 402.1L1062.1 400.6L1061 399L1062.1 397.4L1065.2 395.9L1070.4 394.4L1077.6 393L1086.6 391.7L1097.3 390.5L1109.5 389.5L1123 388.6L1137.5 387.9L1152.9 387.4L1168.8 387.1L1185 387L1201.2 387.1L1217.1 387.4L1232.5 387.9L1247 388.6L1260.5 389.5L1272.7 390.5L1283.4 391.7L1292.4 393L1299.6 394.4L1304.8 395.9L1307.9 397.4Z",
+      "tint": "green",
+      "weight": 2,
+      "fill": "green"
+    },
+    {
+      "mark": "shape",
+      "path": "M1288 427L1287.1 428.6L1284.5 430.1L1280.2 431.6L1274.2 433L1266.7 434.3L1257.8 435.5L1247.7 436.5L1236.5 437.4L1224.4 438.1L1211.7 438.6L1198.4 438.9L1185 439L1171.6 438.9L1158.3 438.6L1145.6 438.1L1133.5 437.4L1122.3 436.5L1112.2 435.5L1103.3 434.3L1095.8 433L1089.8 431.6L1085.5 430.1L1082.9 428.6L1082 427L1082.9 425.4L1085.5 423.9L1089.8 422.4L1095.8 421L1103.3 419.7L1112.2 418.5L1122.3 417.5L1133.5 416.6L1145.6 415.9L1158.3 415.4L1171.6 415.1L1185 415L1198.4 415.1L1211.7 415.4L1224.4 415.9L1236.5 416.6L1247.7 417.5L1257.8 418.5L1266.7 419.7L1274.2 421L1280.2 422.4L1284.5 423.9L1287.1 425.4Z",
+      "tint": "green",
+      "weight": 2,
+      "fill": "green"
+    },
+    {
+      "mark": "shape",
+      "path": "M1265 455L1264.3 456.6L1262.3 458.1L1258.9 459.6L1254.3 461L1248.5 462.3L1241.6 463.5L1233.7 464.5L1225 465.4L1215.6 466.1L1205.7 466.6L1195.4 466.9L1185 467L1174.6 466.9L1164.3 466.6L1154.4 466.1L1145 465.4L1136.3 464.5L1128.4 463.5L1121.5 462.3L1115.7 461L1111.1 459.6L1107.7 458.1L1105.7 456.6L1105 455L1105.7 453.4L1107.7 451.9L1111.1 450.4L1115.7 449L1121.5 447.7L1128.4 446.5L1136.3 445.5L1145 444.6L1154.4 443.9L1164.3 443.4L1174.6 443.1L1185 443L1195.4 443.1L1205.7 443.4L1215.6 443.9L1225 444.6L1233.7 445.5L1241.6 446.5L1248.5 447.7L1254.3 449L1258.9 450.4L1262.3 451.9L1264.3 453.4Z",
+      "tint": "green",
+      "weight": 2,
+      "fill": "green"
+    },
+    {
+      "mark": "shape",
+      "path": "M1241 479L1240.5 480.4L1239.1 481.8L1236.7 483.2L1233.5 484.5L1229.4 485.7L1224.6 486.8L1219.1 487.7L1213 488.5L1206.4 489.2L1199.5 489.6L1192.3 489.9L1185 490L1177.7 489.9L1170.5 489.6L1163.6 489.2L1157 488.5L1150.9 487.7L1145.4 486.8L1140.6 485.7L1136.5 484.5L1133.3 483.2L1130.9 481.8L1129.5 480.4L1129 479L1129.5 477.6L1130.9 476.2L1133.3 474.8L1136.5 473.5L1140.6 472.3L1145.4 471.2L1150.9 470.3L1157 469.5L1163.6 468.8L1170.5 468.4L1177.7 468.1L1185 468L1192.3 468.1L1199.5 468.4L1206.4 468.8L1213 469.5L1219.1 470.3L1224.6 471.2L1229.4 472.3L1233.5 473.5L1236.7 474.8L1239.1 476.2L1240.5 477.6Z",
+      "tint": "blue",
+      "weight": 2.4,
+      "fill": "blue",
+      "id": "pool",
+      "name": "The lower hemisphere",
+      "locator": "Raised from Dust · chapter 3 · Irixi · tiers of planters",
+      "note": "Concentric plantings rise from the permanent pool as far as the midpoint. The section gives their arrangement. The number of rows is illustrative.",
+      "refs": [3]
+    },
+    {
+      "mark": "card",
+      "box": [1012.5, 525, 341, 38],
+      "title": "A human sees beauty",
+      "size": 25,
+      "tint": "green",
+      "shape": "plain",
+      "id": "colour",
+      "name": "A visitor’s small vocabulary",
+      "locator": "Raised from Dust · chapter 3 · Irixi · the visitor a century earlier",
+      "note": "A human admires the flowers and envies the time spent on decoration. Irixi is struck by how little the visitor can distinguish among the colours and how much the visitor misses about the work.",
+      "refs": [3]
+    },
+    {
+      "mark": "link",
+      "from": [1183, 573],
+      "to": [1183, 621],
+      "tint": "green",
+      "line": "solid",
+      "weight": 2,
+      "arrow": "end",
+      "bend": "straight",
+      "id": "seeds",
+      "name": "A reading before planting",
+      "locator": "Raised from Dust · chapter 3 · Irixi · astronomical observations and the Astromatrix",
+      "note": "The planting itself follows predictions and observations. The interwoven growth a visitor sees is already the result of knowledge gathered elsewhere.",
+      "refs": [3]
+    },
+    {
+      "mark": "card",
+      "box": [1012, 642, 342, 38],
+      "title": "A Starseer reads",
+      "size": 26,
+      "tint": "green",
+      "shape": "plain",
+      "id": "codex",
+      "name": "A living record",
+      "locator": "Raised from Dust · chapter 3 · Irixi · flowers and the stone codex",
+      "note": "Vine growth and the opening of flowers supply messages to enter in a stone codex. The next readers can use them for prediction. In this practice cultivation and interpretation depend on each other.",
+      "refs": [3]
+    },
+    {
+      "mark": "link",
+      "from": [1183, 693],
+      "to": [1183, 741],
+      "tint": "green",
+      "line": "solid",
+      "weight": 2,
+      "arrow": "end",
+      "bend": "straight",
+      "id": "plan",
+      "name": "Recovering a plan",
+      "locator": "Raised from Dust · chapter 3 · Irixi · the faith of the crew",
+      "note": "The crew believes Chaos has obscured parts of a once perfect plan. The conviction that information survives makes attending to new growth one method of restoring the lost record.",
+      "refs": [3]
+    },
+    {
+      "mark": "card",
+      "box": [1013, 762, 340, 38],
+      "title": "The crystal domes",
+      "size": 25,
+      "tint": "green",
+      "shape": "plain",
+      "id": "domes",
+      "name": "Two places of work",
+      "locator": "Raised from Dust · chapter 3 · Irixi · Irixi’s daily routine",
+      "note": "Irixi also measures the heavens from the vessel’s domes. A small life divided between observation and cultivation would be satisfying. The narrator warns that other plans are in store.",
+      "refs": [3]
+    },
     {
       "mark": "text",
-      "at": [700, 897],
-      "text": "His hands answer the rat on the wall.",
-      "size": 41,
-      "tint": "teal",
-      "style": "label"
+      "at": [1183, 858],
+      "text": "Can information be lost?",
+      "size": 24,
+      "tint": "green",
+      "style": "caption"
+    },
+    { "mark": "rule", "points": [[38,682], [968,682]], "tint": "gold", "weight": 2 },
+    {
+      "mark": "text",
+      "at": [253, 727],
+      "text": "1 · At the mirror",
+      "size": 19,
+      "tint": "violet",
+      "style": "heading"
+    },
+    {
+      "mark": "text",
+      "at": [735, 727],
+      "text": "2 · Forty days from Lethis",
+      "size": 19,
+      "tint": "blue",
+      "style": "heading"
+    },
+    {
+      "mark": "card",
+      "box": [48.5, 760, 407, 38],
+      "title": "The broken mask",
+      "size": 25,
+      "tint": "violet",
+      "shape": "plain",
+      "id": "mask",
+      "name": "The first death in service",
+      "locator": "Raised from Dust · chapter 1 · Vael · the renewed vision of falling stone",
+      "note": "Vael remembers broken statues raining onto another battle below. A champion tears away his mask and wounds his face. The memory preserves the mistake that Crosillan tried to stop.",
+      "refs": [1]
+    },
+    {
+      "mark": "card",
+      "box": [48, 814, 408, 38],
+      "title": "A face without scars",
+      "size": 25,
+      "tint": "violet",
+      "shape": "plain",
+      "id": "mirror",
+      "name": "A reflection without a record",
+      "locator": "Raised from Dust · chapter 1 · Vael · the halls of the Stormcasts",
+      "note": "Reforging restores Vael’s face and erases the physical evidence of successive deaths. He puts the tooth marks back himself to retain a memory he fears he will lose.",
+      "refs": [1]
+    },
+    {
+      "mark": "card",
+      "box": [44, 872, 416, 38],
+      "title": "A decision to return",
+      "size": 25,
+      "tint": "violet",
+      "shape": "plain",
+      "id": "oath",
+      "name": "The choice he cannot voice",
+      "locator": "Raised from Dust · chapter 1 · Vael · his nameless comrade",
+      "note": "Vael remembers refusing Sigmar’s offer and being remade anyway. He cannot say so to the comrade whose name he has lost. He resolves to go back before the memory disappears.",
+      "refs": [1]
+    },
+    { "mark": "rule", "points": [[484,717], [484,909]], "tint": "gold", "weight": 2 },
+    {
+      "mark": "card",
+      "box": [519.5, 760, 431, 38],
+      "title": "Perlo’s journal map",
+      "size": 25,
+      "tint": "blue",
+      "shape": "plain",
+      "id": "map",
+      "name": "An old soldier’s sketch",
+      "locator": "Raised from Dust · chapter 2 · Kenlo · the campfire and the mask",
+      "note": "Kenlo struggles to supply horseshoe nails and eleven pairs of boots. His sister Perlo uses a soldier’s journal, rough maps and a sketch of a mask to identify the wood ahead.",
+      "refs": [2]
+    },
+    {
+      "mark": "card",
+      "box": [510, 814, 450, 38],
+      "title": "A wound in the wood",
+      "size": 25,
+      "tint": "blue",
+      "shape": "plain",
+      "id": "intrusion",
+      "name": "The trees beside the march",
+      "locator": "Raised from Dust · chapter 2 · Kenlo · Perlo and Stanner at the forest edge",
+      "note": "Fenwech’s column skirts the trees. Perlo senses an intrusion the land cannot cover. Kenlo jokes about removing treasure as a cure. His sister takes the idea seriously.",
+      "refs": [2]
+    },
+    {
+      "mark": "card",
+      "box": [523, 872, 424, 38],
+      "title": "Empty packs",
+      "size": 25,
+      "tint": "blue",
+      "shape": "plain",
+      "id": "expedition",
+      "name": "A party apart",
+      "locator": "Raised from Dust · chapter 2 · Kenlo · Lofus brings twenty and Stanner guides",
+      "note": "Lofus brings twenty volunteers with room to carry things back. Kenlo supplies rope, tools, blankets, food and even spare boots. At the toast Lofus names gold and Perlo power.",
+      "refs": [2]
     }
   ]
 }

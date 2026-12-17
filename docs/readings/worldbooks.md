@@ -467,7 +467,7 @@ The passages connect Celestaine’s quest to the harm done to the Aethani. Tchai
 
 **Why can the sword that killed a dragon do so little for the prince under its skull?**
 
-**Textual evidence** · In chapter 1 Celestaine returns to Bladno with Nedlam and Heno. She renews her pledge under Vermarod’s skull. In chapter 3 she weighs the limits of a sword that cuts through bone. The opening leaves the cure unresolved.
+**Textual evidence** · In chapter 1 Celestaine returns to Bladno with Nedlam and Heno. She renews her pledge under Vermarod’s skull. In chapter 3 she weighs the limits of a sword that cuts through bone. When [Ralas offers him the crown](https://books.google.com/books?id=rrNcDwAAQBAJ&pg=PT332&vq=Ralas), Kul backs away and [asks who could teach him to fly](https://books.google.com/books?id=rrNcDwAAQBAJ&pg=PT332&vq=wings). How many others regain flight is still uncertain.
 
 [Tchaikovsky · chapter 1, the balcony table · human pictures give the Aethani misleading feathered wings](https://samples.overdrive.com/?crid=71b10a08-e97e-404e-8dbf-4a305c3f28cf&.epub-sample.overdrive.com)
 
@@ -480,7 +480,7 @@ Checks [7 correct · passage](../../research/verification-v7/tchaikovsky.md#shar
 
 **Why does Tchaikovsky’s first tale turn up under two titles and in second place?**
 
-The recorded ebook check at PT12–13 confirms Belts and Bracers under Adrian Tchaikovsky’s byline. His website and two reviewers use Belt and Bracers. The plural is settled for this edition.
+The recorded ebook check at PT12–13 confirms Belts and Bracers under Adrian Tchaikovsky’s byline. His website uses Belt and Bracers. The plural is settled for this edition.
 
 **Records** · Link both spellings to one novella in The Art of the Steal. Store each source’s wording, edition, contents position and narrative number separately.
 
@@ -488,7 +488,7 @@ The recorded ebook check at PT12–13 confirms Belts and Bracers under Adrian Tc
 
 **Try it** · Searching Belt must return one novella by Tchaikovsky. The collection description places the shop in Cherivell. Compare [sections One and Two](https://samples.overdrive.com/?crid=a07bad82-4ea6-455c-8cc0-2ffe41f2b29b&.epub-sample.overdrive.com). Aboard the barge the doctors are heading east. The story then goes back twenty days to their shop in Cinquetann Riverport, a district of Cherivell.
 
-**Another question** · Which places do the doctors reach? A reviewer describes Catt, Fisher and Crabbe arriving in Arvenir but reports Dorhambri through Catt’s mention of the Vathesk. Mark arrival and mention separately. The reference alone establishes neither a visit nor a species range. [Goodreads · Lata’s reader review, 30 November 2020, Belt and Bracers section](https://www.goodreads.com/en/book/show/50891072-the-tales-of-catt-and-fisher)
+**Another question** · Which journey does Catt mean? Section Three puts the doctors inside Athaln in Arven. Near the end Catt asks Fisher about an earlier rescue in Dorhambri. Keep that recollection separate from the barge journey. [Adrian Tchaikovsky · Belts and Bracers · PT113, Catt asks Fisher about an earlier rescue](https://books.google.com/books?id=PtoCEAAAQBAJ&pg=PT113&vq=Dorhambri)
 
 <a id="reading-679"></a>
 ### Raised in Darkness
@@ -568,23 +568,17 @@ The issue preview and anthology contents establish one Age of Sigmar story. Inde
 
 Checks [11 qualify · partial](../../research/verification-v7/tchaikovsky.md#shared-worlds-11)
 
-**How can Bartilam be lifted from the ruins and still be denied deliverance?**
-
-In a reader’s transcription Magus Bartilam appeals to the hive, realises he is food, then finds himself hoisted by a burrowing creature. The defenders’ terror comes from Black Library’s synopsis.
-
-**Records** · Order appeal, recognition and capture within one passage. Link each claim to its witness and both the standalone story and its Blood of the Imperium reprint to one invasion.
-
-**Design** · Draw two rising strokes from the same ruined street. A dotted stroke traces the ascent Bartilam imagines. A solid stroke ends in the creature’s grip. Reserve a margin labelled Synopsis for the defenders’ fear. Advance from recognition to capture to reveal the solid stroke, keeping the prayer visible for comparison.
-
-**Try it** · Selecting the reprint preserves one appeal. Hiding the synopsis removes the defenders’ fear but leaves Bartilam’s discovery visible.
-
-**Encounters and relationships** · As the fleet descends after Bartilam’s appeal, the passage reduces both devotion and resistance to biomass. Join cultists and opponents to one consumer in a feeding diagram. Their allegiances identify social groups and supply no basis for splitting them into species. [r/40kLore · Bartilam’s appeal and the fleet’s descent, reader transcription](https://www.reddit.com/r/40kLore/comments/17h6s21)
-
 **What does Bartilam hear in a signal that means food to the fleet?**
 
-**Textual evidence** · The second story in Blood of the Imperium follows a fleet towards Chertes. Its sensors register food before Bartilam calls the tenements to prayer. The later scene in which a creature seizes him remains a reader transcription.
+The hive ships respond to the promise of nourishment. Bartilam wakes before the alarms and calls his congregation to prayer. What looks to him like vindication draws hungry creatures towards Chertes.
 
-[Tchaikovsky · Blood of the Imperium, story two · the fleet responds to signs of life above Chertes](https://samples.overdrive.com/?crid=2b0d0a2e-c5f4-43f0-acbe-0b26ced88f11&.epub-sample.overdrive.com)
+**Records** · Separate the fleet’s response from Bartilam’s interpretation. Keep the standalone story and the reprint in *Blood of the Imperium* together.
+
+**Design** · Put the ship’s changes of course above the tenements. Below the prayer, give the defenders a scale of their own, from the lost moon to the damaged pod.
+
+**Try it** · Follow Walsh’s retreat. Which location has fallen when Burrows reports, and which is still only the intended destination?
+
+**Encounters and relationships** · Bartilam hears a promise of ascension. The same prayers trigger activity in the ships’ brood chambers. The invaders recognise the turncoats as friends for now. Follow Burrows’ reports as the Sixth falls back. [Tchaikovsky · Blood of the Imperium, story two · the fleet responds to signs of life above Chertes](https://samples.overdrive.com/?crid=2b0d0a2e-c5f4-43f0-acbe-0b26ced88f11&.epub-sample.overdrive.com)
 
 <a id="reading-683"></a>
 ### Web of Ruin
@@ -593,23 +587,17 @@ In a reader’s transcription Magus Bartilam appeals to the hive, realises he is
 
 Checks [12 qualify · partial](../../research/verification-v7/tchaikovsky.md#shared-worlds-12)
 
-**Why does Vexen defend Kankrot’s spider story when he suspects Elmeash may be right?**
-
-Black Library ties the hunt to leadership. A reader’s transcription reveals Vexen’s fear for the Hollow Barbs. It supports the Eightpoints as broader setting but leaves the meeting site uncertain.
-
-**Records** · Keep the forum’s A Web of Ruin as an alias. Link each response to Kankrot’s account of Garat-Ulm by speaker, order and source. Distinguish speech from thought.
-
-**Design** · Place Kankrot’s account above facing replies. Vexen sees a sign where Elmeash sees a distraction. A folded margin beneath Vexen’s reply holds his private doubts. Unfold the margin to read Vexen’s misgivings beside Elmeash’s objection. Both spoken replies stay visible.
-
-**Try it** · With the margin open, readers can identify what Vexen never tells Elmeash. No mark implies anyone has seen Garat-Ulm in this exchange.
-
-**Kinds and names** · At the outset of the hunt, Black Library identifies the quarry as a Chaos-tainted arachnarok. Give the spider a field card and the Tarantulos Brood a separate note on seeking mutagens. Their wish to resemble a spider god supplies no evidence of shared descent. [Black Library via Apple Books · The Story, publisher synopsis](https://books.apple.com/cz/book/web-of-ruin/id6472039584)
-
 **Why does Vexen claim leadership just after the dead Broodmaster’s spiders escape him?**
 
-**Textual evidence** · The Black Library Kindle opening at location 20 places the ambush near the exhausted workings Vexen calls Many Sockets. The spiders leave Oruthir’s cloak despite Vexen’s attempt to claim them. In the final spread beginning at 28 he answers Elmeash and declares he will be Broodmaster. The later argument about Garat-Ulm comes from a reader transcription. The sample ends before any answer to his claim.
+Oruthir’s spiders slip beyond Vexen’s control. Elmeash sees the dead leader’s transformed body as a sign of favour wasted. Vexen calls the loss a test and offers himself as the next Broodmaster.
 
-[Tchaikovsky · Web of Ruin, Oruthir’s cloak · Vexen reaches for the fleeing spiders before claiming the title of Broodmaster](https://read.amazon.com/kp/embed?asin=B0CN7FJDWD) · [Black Library on Apple Books, Web of Ruin, title and leadership contest](https://books.apple.com/cz/book/web-of-ruin/id6472039584) · [r/AoSLore, Web of Ruin, Vexen’s exchange with Kankrot and Elmeash](https://www.reddit.com/r/AoSLore/comments/1qoafqa/excerpt_web_of_ruin_chaos_is_hope/)
+**Records** · At Kindle location 20 Vexen recalls the exhausted workings of Many Sockets. In the spread beginning at 28, distinguish what the survivors see from what each believes the spiders’ departure means.
+
+**Design** · Put the cloak between Vexen and Elmeash. Follow the escaping brood to the edge of Vexen’s reach. Reserve a separate space for his claim to the title.
+
+**Try it** · The sample stops before the Hollow Barbs answer. Compare Vexen’s declaration with the [publisher’s description of the later hunt](https://books.apple.com/cz/book/web-of-ruin/id6472039584). Who still has to be convinced?
+
+**Kinds and names** · Elmeash points to Oruthir’s visible changes. The report about Tostveg comes secondhand. The fleeing spiders give Vexen a direct test before the survivors answer him. [Tchaikovsky · Web of Ruin, Oruthir’s cloak · Vexen reaches for the fleeing spiders before claiming the title of Broodmaster](https://read.amazon.com/kp/embed?asin=B0CN7FJDWD)
 
 <a id="reading-684"></a>
 ### Written in Stars
@@ -643,23 +631,17 @@ Black Library’s synopsis sends Irixi to observe the sky at a Seraphon tower in
 
 Checks [14 qualify · document](../../research/verification-v7/tchaikovsky.md#shared-worlds-14)
 
-**Slobda carries Rosforth. Whom do they carry together?**
-
-Publisher accounts agree that the ogor and the injured officer must guide survivors fleeing the skaven in Ghyran. The announcement says the injury ended Rosforth’s career. The catalogue says it nearly did. Neither traces their route.
-
-**Records** · Link Tchaikovsky’s novella to the 2024 anthology at position one. Record carrier, rider, guides, survivors and pursuers by role. Attribute each claim about the injury separately.
-
-**Design** · Stack Rosforth above Slobda on the left. A brace spanning both names points to the survivors under the verb guide. A separate arrow from the skaven marks pursuit. Select the injury beside Rosforth to compare both accounts while the brace stays visible.
-
-**Try it** · Compare Rosforth’s old view from the gun with his perch on Slobda’s back. Neither the loss of his legs nor his new duties establish a retirement date or a confirmed arrival.
-
-**Encounters and relationships** · In a reader’s excerpt from chapter nine, twelve humans shelter with a hungry Slobda in a cellar. Draw the food shortage in solid lines and the passage’s wider explanation of ogor travel through resource depletion in dotted lines. Leave migration routes uncharted. [r/AoSLore · reader transcription attributed to chapter nine, cellar recollection](https://www.reddit.com/r/AoSLore/comments/1jbjf8l/excerpt_on_the_shoulders_of_giants_an_ogor_has_to/)
-
 **How does Slobda give Rosforth a better view than he had at his gun?**
 
-**Textual evidence** · In chapter 1 of the title novella, compare the shield at Rosforth’s gun with the rail above Slobda’s back. Her way of stooping keeps him upright. His account distinguishes the loss of his legs from the end of his service.
+A shield once blocked the gunner’s view. From his perch on Slobda’s back he can fire over both armies. The pair have even learnt how she can stoop without pitching him over the rail.
 
-[Tchaikovsky · On the Shoulders of Giants, chapter 1 · Slobda bends her knees to steady Rosforth](https://samples.overdrive.com/?crid=321924dc-78ab-4aa9-8725-1ee06238aaa5&.epub-sample.overdrive.com)
+**Records** · Link carrier and rider to the two viewpoints in chapter 1. The announcement says Rosforth’s injury ended his career. The catalogue says it nearly did. His account distinguishes the loss of his legs from the end of his service.
+
+**Design** · Set the gun shield beside the rail on Slobda’s back. Mark the change of direction at night when the rider must guide his carrier. Track the veterans and Newhalt guides separately.
+
+**Try it** · Find Theorn’s gesture during the retreat in chapter 4. How much of the company can Rosforth still see?
+
+**Encounters and relationships** · Slobda steadies Rosforth at the rail. During the return in darkness Rosforth guides her by tapping his gun against one side of her head or the other. The others have been following her footprints. [Tchaikovsky · On the Shoulders of Giants, chapter 1 · Slobda bends her knees to steady Rosforth](https://samples.overdrive.com/?crid=321924dc-78ab-4aa9-8725-1ee06238aaa5&.epub-sample.overdrive.com)
 
 <a id="reading-686"></a>
 ### Starseer’s Ruin

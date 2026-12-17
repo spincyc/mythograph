@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,193 events and 1495 links each have a locator and at least one source. The 77 genealogies have 2545 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4880 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,193 events and 1495 links each have a locator and at least one source. The 77 genealogies have 2545 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5075 indexed stops.
 
 <!-- /guide -->
 
