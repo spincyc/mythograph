@@ -1,0 +1,82 @@
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const { renderThumbSVG, plateLimit } = require("../tools/build");
+const { loadReader, checkRoute } = require("./reader-route");
+const { roster } = require("../research/expansion-v7/water-margin.json");
+const [board, marsh, succession, family] = require("./companion")(
+  "water-margin", "water-margin", "water-margin-land", "water-margin-timeline", "water-margin-kin");
+const marks = Object.fromEntries(board.geography.spec.filter(m => m.id).map(m => [m.id, m]));
+const ranks = Object.values(marks).filter(m => m.id.startsWith("rank-"));
+const { events, links } = succession.geography;
+const event = id => events.find(e => e.id === id);
+
+test("Water Margin · from the second chair to the head of the stone", () => {
+  assert.equal(ranks.length, 108);
+  assert.equal(ranks.filter(r => r.note.startsWith("Front")).length, 36);
+  assert.equal(ranks.filter(r => r.note.startsWith("Back")).length, 72);
+  for (const { rank, line, face, star, entry } of roster) {
+    const m = ranks[rank - 1];
+    assert.equal(m.id, "rank-" + rank);
+    assert.equal(m.title, String(rank));
+    assert.ok(m.note.toLowerCase().startsWith(face + " · " + star + entry + "."), rank);
+    assert.ok(m.locator.startsWith("Ch. 70 · L" + line), rank);
+  }
+  assert.match(marks.second.title, /2 +Song Jiang/);
+  assert.equal(marks["rank-1"].name, "Rank 1 · Song Jiang");
+  assert.deepEqual(ranks.filter(m => m.line === "double").map(m => m.title), ["1", "3", "4"]);
+  assert.equal(ranks.filter(m => m.shape === "round").length, 9);
+  assert.equal(ranks.filter(m => m.shape === "box" && m.line !== "double").length, 27);
+  assert.ok(!ranks.some(m => /Chao Gai/.test(m.name)));
+  assert.match(marks.memorial.note, /main hall/);
+});
+
+test("Water Margin · one beach, two visits by Song and a separate approach by Lu", () => {
+  const reader = loadReader();
+  const [lin, guest, returning, lu] = marsh.books[0].routes;
+  assert.ok(lin.stops.includes("Jinsha beach") && returning.stops.includes("Jinsha beach"));
+  assert.equal(guest.time, "Chapter 35");
+  assert.equal(returning.time, "Chapter 40");
+  assert.ok(!lu.stops.includes("Jinsha beach") && !lu.stops.includes("Tai’an"));
+  assert.deepEqual(lu.stops.slice(-2), ["Below the barriers", "Hall of Loyalty"]);
+  const choice = reader.findVisit(marsh, "lu/captive");
+  assert.equal(choice.route, lu);
+  const stop = choice.route.visits[choice.index];
+  assert.equal(stop.place, "Below the barriers");
+  assert.equal(stop.links[0].hash, "#water-margin?item=rank-2");
+  checkRoute(reader, board, stop.links[0].hash, "rank-2");
+  assert.match(marks["rank-2"].note, /Song kneels first.*a captive.*no proof of consent/);
+  for (const route of marsh.books[0].routes) {
+    route.visits.forEach((v, i) => {
+      assert.ok(v.locator && v.note && v.refs.length);
+      if (i) assert.ok(marsh.passages.some(p => p.from === route.stops[i - 1] && p.to === v.place && p.via.length));
+    });
+  }
+});
+
+test("Water Margin · Chao’s terms come before the order on the stone", () => {
+  const order = ["visitor", "second", "chao", "acting", "kneeling", "protest", "offer", "capture",
+    "terms", "decline", "count", "reading", "first", "oath", "dream", "waking"];
+  order.slice(1).forEach((id, i) => assert.ok(event(order[i]).t < event(id).t));
+  assert.equal(event("acting").date, "Ch. 59");
+  assert.ok(links.some(l => l.from === "capture" && l.to === "terms"));
+  assert.equal(event("dream").narrativeRole, "vision");
+  assert.deepEqual(events.filter(e => e.kind === "death").map(e => e.id), ["chao"]);
+  for (const e of [...events, ...links]) {
+    assert.ok(e.locator && e.note);
+    assert.deepEqual(e.books, ["Water Margin"]);
+    assert.deepEqual(e.refs, [0]);
+  }
+  checkRoute(loadReader(), succession, "#water-margin-timeline?event=acting", "acting");
+});
+
+test("Water Margin · the family and the language of the oath", () => {
+  const { nodes, edges, vignettes } = family.geography;
+  assert.deepEqual(edges.filter(e => e.from === "father").map(e => e.to), ["qing", "jiang"]);
+  assert.ok(edges.every(e => e.kind === "parent" && e.note.includes("Ch.")));
+  assert.match(nodes.find(n => n.id === "qing").epithet, /76/);
+  assert.match(vignettes.find(v => v.name === "The oath").note, /Heaven and Earth/);
+  checkRoute(loadReader(), family, "#water-margin-kin?node=jiang", "jiang");
+  for (const view of [board, marsh, succession, family]) {
+    assert.ok(Buffer.byteLength(renderThumbSVG(view)) < plateLimit(view), view.id);
+  }
+});
