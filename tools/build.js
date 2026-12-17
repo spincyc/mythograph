@@ -1712,7 +1712,8 @@ function writeIndexes(data, dir, options = {}) {
     }, options, ["worlds", "citations", "styles", "travels"]),
   );
 
-  if (data.bible) fs.writeFileSync(path.join(dir, "bible.html"), renderBible(undefined, data.shared.font));
+  if (data.bible) fs.writeFileSync(path.join(dir, "bible.html"),
+    renderBible(undefined, data.shared.font, corpus => siteJSON(corpus, options, Object.keys(corpus))));
   if (data.studies) fs.writeFileSync(path.join(dir, "studies.html"), renderStudies(data.shared.font));
   return { title: data.title, subtitle: data.subtitle, taxonomy: data.taxonomy, tours: data.tours,
     bible: data.bible, studies: data.studies, comparisons: !!cmpData, extras, manifestWorlds };

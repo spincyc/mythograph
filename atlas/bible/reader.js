@@ -1,4 +1,4 @@
-(() => {
+(async () => {
   "use strict";
   const $ = (id) => document.getElementById(id);
   const esc = (s) =>
@@ -9,8 +9,22 @@
   const fold = (s) => String(s).toLowerCase().replace(/[’']/g, "").trim();
   const count = (n) => n.toLocaleString("en-US");
   const narrow = matchMedia("(max-width:800px)");
-  const { books, entities, kin, terrain, comparisons, travels } = JSON.parse($("corpus").textContent);
+  let corpus = JSON.parse($("corpus").textContent);
   $("corpus").remove();
+  // The hosted page carries the same text in a single compressed block.
+  // Standalone editions keep plain JSON and start synchronously.
+  if (corpus._gzip) {
+    $("reference").textContent = "Opening the text…";
+    try {
+      const bytes = Uint8Array.from(atob(corpus._gzip), c => c.charCodeAt(0));
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+      corpus = await new Response(stream).json();
+    } catch {
+      $("reference").textContent = "Could not open the text. Reload this page to try again.";
+      return;
+    }
+  }
+  const { books, entities, kin, terrain, comparisons, travels } = corpus;
   const byCode = new Map(books.map((b) => [b.code, b]));
   const verses = [];
   const colors = {

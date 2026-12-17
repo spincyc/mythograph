@@ -31,3 +31,13 @@ test("a corrupt compressed sheet can be reloaded", async () => {
   assert.ok((await reader.ensureWorldLoaded(record))._loaded);
   assert.equal(count, 2);
 });
+
+test("the hosted Bible packs one recoverable corpus and the standalone page keeps plain JSON", async () => {
+  const { renderBible } = require("../tools/bible");
+  const books = { books: [{ name: "Test", verses: ["á < & > </script>"] }], travels: { stages: [] } };
+  const corpus = html => JSON.parse(html.match(/id="corpus">(.+?)<\/script>/)[1]);
+  const packed = corpus(renderBible(books, "", data => siteJSON(data, { pack: true }, Object.keys(data))));
+  assert.deepEqual(Object.keys(packed), ["_gzip"]);
+  assert.deepEqual(await context._MR.unpack(packed), books);
+  assert.deepEqual(corpus(renderBible(books, "")), books);
+});

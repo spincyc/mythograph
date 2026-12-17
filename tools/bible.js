@@ -254,7 +254,7 @@ function prepareCorpus(books) {
   return { books, travels, comparisons: comparisons(books), ...index, terrain: json("terrain.json") };
 }
 
-function renderBible(data = collection(), font) {
+function renderBible(data = collection(), font, serialize = JSON.stringify) {
   const fromAtlas = (file) =>
     fs.readFileSync(path.join(root, "../../atlas/bible", file), "utf8").replaceAll("\r\n", "\n");
   const parts = {
@@ -265,7 +265,7 @@ function renderBible(data = collection(), font) {
     TRAVEL: fromAtlas("path.js") + "\n" + fromAtlas("travel.js"),
     JOURNEYS: fromAtlas("travel.css"),
     RELIEF: "data:image/webp;base64," + fs.readFileSync(path.join(root, "relief.webp")).toString("base64"),
-    CORPUS: JSON.stringify(data).replaceAll("<", "\\u003c"),
+    CORPUS: serialize(data).replaceAll("<", "\\u003c"),
     MAP: fromAtlas("map.js"),
     READER: fromAtlas("reader.js"),
   };
