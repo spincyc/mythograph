@@ -557,9 +557,9 @@ Chapter one names Jimmy Marten, a modified human construction worker. Martin app
 
 **Records** · Use Marten for the work locator and both work and hosting links. Store each capacity reading by scene, borrower and percentage. Record claimed identity, intent and consent independently.
 
-**Design** · Draw Jimmy’s return from the torn canopy to underground Hell City in section. At the dig site, shade 17 percent of a headware gauge for the city. Give Honey an unscaled speech bubble in the margin. Toggle the synopsis to reveal Honey’s aim while the gauge and route stay fixed.
+**Design** · Follow Jimmy home through the scurf fields and then the dig site. When he reconnects to the Cloud there, shade 17 percent of the headware gauge for the city. The underground arrival comes later. Give Honey an unscaled speech bubble in the margin. Toggle the synopsis to reveal Honey’s aim while the gauge and route stay fixed.
 
-**Try it** · Hiding the synopsis leaves the city’s loan visible. Neither view places a bear’s body or implies Jimmy agreed.
+**Try it** · Hide the synopsis. Jimmy’s decision to rent spare capacity stays visible. What he agreed to lend the city tells us nothing about his consent to Honey’s presence.
 
 **Habitats and boundaries** · On the ride home Jimmy removes his helmet over patchy, nearly black scurf. Draw oxygen rising from this engineered growth beneath the leaky silk canopy. Pin the 48-millibar reading to the truck’s position, leaving conditions across the rest of Hellas open. [Everand novel preview · Part I, chapter 1, Jimmy’s return through the scurf fields](https://www.everand.com/book/619152565/Bear-Head)
 
