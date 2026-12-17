@@ -310,14 +310,49 @@ function blossom(x, y, size, tint) {
   return fill(outline, tint, "roof");
 }
 
+// Four screens separate the seasonal plantings from the passage arrows.
+// Their borders are graphic rules, not walls or stretches of coast.
+function screen(x, y, tint) {
+  const w = 364, h = 414;
+  return K.group(
+    K.line([...K.box(x, y, w, h), [x, y]], 1.6),
+    K.line([...K.box(x + 6, y + 6, w - 12, h - 12), [x + 6, y + 6]], .8),
+    K.box(x + 3, y + 3, w - 6, h - 6).map(([u, v], i) => K.place(K.group(
+      fill([[0, 0], [41, 0], [32, 6], [10, 6], [6, 10], [6, 32], [0, 41]], tint),
+      fill([[8, 8], [20, 13], [15, 15], [13, 20]], ochre),
+    ), u, v, { turn: 90 * i })),
+  );
+}
+
+// Scene 18 names the arched bridge. Draw its rail beneath the exchange
+// as a vignette, leaving the messenger's actual course undetermined.
+function bridge() {
+  const arch = x => 906 - 31 * (1 - (x / 168) ** 2);
+  const points = K.times(33, i => [532 + i * 10.5, arch(i * 10.5 - 168)]);
+  return K.group(
+    fill(K.ribbon(points, 9), blue),
+    fill(K.ribbon(points.map(([x, y]) => [x, y - 16]), 4), red),
+    K.times(17, i => {
+      const [x, y] = points[2 * i];
+      return i % 2 ? bar(x - 1, y - 14, 2, 10, ochre) : [
+        bar(x - 2, y - 21, 4, 20, red), fill(K.ring(x, y - 23, 3, 3, 8), ochre),
+      ];
+    }),
+    [-1, 1].map(sign => K.place(K.group(
+      bar(0, -4, 90, 9, blue), bar(0, -18, 90, 4, red),
+      K.times(4, i => bar(20 * i + 16, -17, 4, 22, red)),
+    ), 700 + sign * 168, arch(168), { flip: sign < 0 })),
+  );
+}
+
 function gardens() {
   const { sheet, book, cite } = view("-gardens", "Pines at Rokujō",
     "Who decides when to answer? In the ninth month the empress sends autumn leaves to Spring. Murasaki sends back a pine. Genji suggests waiting for the blossoms. At New Year another pine reaches Spring from Winter, and he urges his daughter to write straight away.",
-    "North is up. Chapter 21 fixes the quarters and their plantings. The pavilions, sizes, paths and colours are schematic. Solid flowers mark the meadow already in bloom in the eighth month. Open snowflakes mark the snow anticipated on the pines. The Akashi lady moves in during the tenth month.",
-    { chart: "land", climate: "none", survey: true, allEstimated: true, cartouche: [700, 126], compass: [1300, 111] });
+    "North is up. Chapter 21 fixes the quarters and their plantings. The four frames show the gardens in miniature. The pavilions, sizes, paths, contours, watercourses and colours are schematic. The meadow is already in bloom in the eighth month. The blossoms by the pond and the snow on the pines are still to come. The Akashi lady moves in during the tenth month.",
+    { chart: "land", climate: "none", survey: true, allEstimated: true, cartouche: [700, 126], compass: [1273, 134] });
   const a = {
     winter: [450, 330], summer: [950, 330], autumn: [450, 635], spring: [950, 635],
-    leaves: [700, 702], box: [700, 837], song: [746, 389], answer: [655, 561], visit: [1007, 477],
+    leaves: [700, 702], box: [700, 814], song: [746, 389], answer: [655, 561], visit: [969, 477],
   };
   const label = { winter: "Winter quarter", spring: "Spring quarter", autumn: "Autumn quarter", summer: "Summer quarter" };
   const route = (name, tint, note, visits) => ({
@@ -331,7 +366,7 @@ function gardens() {
   book.routes = [
     route("Leaves for a pine", ochre, "Chapter 21 · In the ninth month a girl crosses the galleries and an arched bridge. Murasaki’s reply delights the empress.", [
       stop("leaves/gift", "autumn", "Leaves in a box lid", month, [garden, autumn],
-        "In the eighth month the southwest meadow is already in flower. In the ninth the empress sends Murasaki a box lid full of leaves and flowers. Her poem teases the woman who prefers spring."),
+        "The empress’s southwest garden has old hills, a stream and a waterfall. The meadow is already in flower in the eighth month. In the ninth the empress sends Murasaki a box lid full of leaves and flowers. Her poem teases the woman who prefers spring."),
       stop("leaves/pine", "spring", "Murasaki’s answer", box, autumn,
         "Murasaki makes a tiny landscape with rocks and moss. Her reply invokes the constant colour of a pine rooted in stone. The little pine is artificial."),
       stop("leaves/return", "autumn", "Too quick for Genji?", box, autumn,
@@ -342,7 +377,7 @@ function gardens() {
         [garden, autumn, 23010201, 23010202],
         "The pines by the fence were planted for snow. The Akashi lady moves in after the other women. Her New Year pine carries a warbler and a request for her daughter’s voice.", "send"),
       stop("call/reply", "spring", "The child answers", "Chapter 21 · scene 17 and chapter 23 · 23010205–07", [garden, 23010205, 23010207],
-        "Spring has its own pond and flowering trees. Here Genji brings writing materials to his daughter. Her verse remembers the pine’s roots.", "reply"),
+        "Spring has raised hills, a fine pond and flowering trees. Here Genji brings writing materials to his daughter. Her verse remembers the pine’s roots.", "reply"),
       stop("call/echo", "winter", "The old nest", "Chapter 23 · 23010502–03", [23010502, 23010503],
         "The mother reads the poem. Her own verse about the bird visiting its old nest will turn up among her private papers.", "echo"),
     ]),
@@ -350,7 +385,7 @@ function gardens() {
       stop("visit/genji", "spring", "A father at New Year", "Chapter 23 · 23010205–07", [23010205, 23010206, 23010207],
         "Genji presses for a reply and remembers how long he has kept mother and child apart.", "prompt"),
       stop("visit/summer", "summer", "A quiet garden", "Chapter 21 · scene 17 and chapter 23 · 23010301", [garden, 23010301],
-        "Shade and black bamboo cool Hanachirusato’s garden in summer. At New Year, when Genji visits, the garden is out of season."),
+        "A cool spring, shade trees and black bamboo suit Hanachirusato’s garden to summer. At New Year, when Genji visits, the garden is out of season."),
     ]),
   ];
   const paths = [
@@ -367,42 +402,79 @@ function gardens() {
     const [x, y] = a[key];
     return [fill(K.ring(x, y, 16, 16, 24), blue), fill(K.ring(x, y, 10, 10, 24), ivory)];
   });
-  const meadow = K.times(13, i => {
-    const x = 74 + 25 * i, base = 853 - (i % 3) * 7, y = base - [74, 38, 49, 87, 60][i % 5];
-    return [K.line([[x + 9, base], [x, y]], 1.7), blossom(x, y, 12 + (i % 3), [red, ochre, red][i % 3])];
-  });
-  const pond = K.smooth([[1026, 803], [1064, 769], [1192, 769], [1247, 746], [1321, 751], [1328, 786],
-    [1272, 808], [1240, 852], [1174, 863], [1119, 829], [1070, 835]], 16, true);
-  const house = (key, dx, tint, scale) => pavilion(a[key][0] + dx, a[key][1] + 20, tint, scale);
-  const scene = K.group(
-    // Evergreen screen. The snow is still to come.
-    K.times(3, i => pine(113 + i * 130, 204, [.78, .86, .71][i])),
-    snow(173, 68, 24), snow(318, 102, 17), snow(415, 60, 21),
-    // Bamboo above the cool spring.
-    [1031, 1081, 1129, 1176].map((x, i) => bamboo(x, 205, [.67, .85, .72, .79][i])),
-    // The four roofs are signs for the residences.
-    house("winter", -195, blue, 1.18), house("summer", 196, fir, 1.15),
-    house("autumn", -195, red, 1.18), house("spring", 196, ochre, 1.15),
-    meadow,
-    K.times(4, i => K.line(K.arc(1173 - 7 * i, 801, 56 + i * 14, 4 + 5 * i, -16, 151, 15), 1.1, "canal")),
-    arrows, markers,
+  // Otome, scene 17 distinguishes the old hills, stream and falls of
+  // Autumn from Spring's raised hills and pond, and Summer's cool spring.
+  const hills = [
+    [[86, 756], [139, 743], [198, 753], [256, 744], [306, 751], [366, 738]],
+    [[1025, 757], [1072, 742], [1130, 752], [1197, 734], [1247, 751], [1318, 740]],
+    [[1059, 767], [1108, 772], [1157, 760], [1224, 769]],
+  ];
+  const stream = K.smooth([[106, 805], [123, 815], [101, 826], [104, 843], [170, 853],
+    [232, 848], [279, 862], [350, 852], [387, 853]], 9);
+  const rock = (x, y, scale) => K.place(K.group(
+    fill([[-17, 0], [-12, -12], [-3, -17], [11, -14], [19, 0]], blue),
+    fill([[-17, 0], [-12, -12], [-3, -17], [3, -12], [-6, 0]], "#9a9882"),
+  ), x, y, { scale });
+  const cascade = K.group(
+    fill(K.ribbon(stream, 9, 5), "#94bfc2"),
+    rock(104, 788, 1.45), rock(81, 809, 1.2), rock(133, 807, 1),
+    fill([[98, 779], [114, 779], [115, 793], [122, 807], [91, 807], [97, 795]], "#94bfc2"),
+    K.times(3, i => K.line([[101 + i * 5, 781], [101 + i * 5, 794], [99 + i * 7, 802]], 1, "canal")),
+    K.times(3, i => K.line(K.arc(106, 804, 18 + i * 5, 3 + i * 3, 0, 180), 1.1, "canal")),
+    rock(137, 836, .61), rock(151, 841, .41), rock(78, 850, .8),
   );
-  const offsets = { winter: [16, -39], summer: [-16, -39], autumn: [18, -45], spring: [0, 104] };
+  const meadow = K.times(11, i => {
+    const x = 163 + 20 * i, base = 838 - (i % 3) * 5, y = base - [51, 32, 44, 54, 39][i % 5];
+    return [K.line([[x + 9, base], [x, y]], 1.7),
+      fill([[x + 7, base], [x - 7, base - 9], [x - 10, base - 19], [x + 3, base - 12]], fir),
+      blossom(x, y, 10 + (i % 3), [red, ochre, red][i % 3])];
+  });
+  const pond = K.smooth([[1026, 818], [1064, 790], [1192, 796], [1247, 776], [1321, 781], [1328, 808],
+    [1272, 822], [1240, 852], [1174, 863], [1119, 841], [1070, 843]], 16, true);
+  const spring = K.smooth([[1019, 189], [1041, 168], [1109, 164], [1151, 173], [1191, 193],
+    [1162, 208], [1103, 204], [1048, 211]], 13, true);
+  const floweringTree = K.group(
+    branch([[1316, 845], [1309, 810], [1282, 783], [1247, 780], [1224, 787]], 10),
+    branch([[1282, 783], [1295, 752], [1286, 734]], 6),
+    branch([[1309, 810], [1321, 798], [1328, 769]], 5),
+    rock(1309, 851, .9), rock(1324, 853, .58),
+    [[1224, 787], [1247, 780], [1266, 785], [1286, 734], [1295, 753], [1282, 769], [1328, 769], [1322, 789]]
+      .map(([x, y]) => [blossom(x, y, 11, ivory), fill(K.ring(x, y, 3), red)]),
+  );
+  const west = 226, east = 1174;
+  const scene = K.group(
+    screen(44, 42, blue), screen(992, 42, fir), screen(44, 504, red), screen(992, 504, ochre),
+    // Evergreen screen. The snow is still to come.
+    [168, 190].map(y => bar(73, y, 306, 4, ochre)),
+    K.times(11, i => bar(79 + i * 29, 157, 5, 45, blue)),
+    K.times(3, i => pine(118 + i * 108, 207, [.68, .82, .69][i])),
+    snow(163, 85, 20), snow(281, 97, 16), snow(372, 78, 13),
+    // Bamboo above the cool spring.
+    K.times(3, i => K.line(K.arc(1108, 183, 33 + i * 13, 3 + 4 * i, -15, 161), 1, "canal")),
+    [1041, 1084, 1126, 1161].map((x, i) => bamboo(x, 176, [.49, .68, .53, .58][i])),
+    // The four roofs are signs for the residences.
+    pavilion(west, 350, blue, 1.15), pavilion(east, 350, fir, 1.15),
+    pavilion(west, 655, red, 1.15), pavilion(east, 655, ochre, 1.15),
+    cascade, meadow, floweringTree,
+    K.times(4, i => K.line(K.arc(1173 - 7 * i, 818, 56 + i * 14, 4 + 5 * i, -16, 151, 15), 1.1, "canal")),
+    bridge(), arrows, markers,
+  );
+  const offsets = { winter: [16, -39], summer: [-16, -39], autumn: [18, -45], spring: [-12, 119] };
   const settlements = Object.fromEntries(Object.entries(label).map(([key, name]) =>
     [name, { at: a[key], offset: offsets[key], kind: "illustrated", major: true }]));
   const caption = (x, y, size, kind = "chamber") => [x, y, 0, size, kind];
   const titles = {
-    "The Akashi lady": caption(255, 398, 23), "Pines planted for snow": caption(255, 435, 17),
-    "Hanachirusato": caption(1146, 398, 23), "Black bamboo for shade": caption(1146, 435, 17),
-    "The empress": caption(255, 706, 23), "Meadow in bloom": caption(243, 896, 18),
-    "Murasaki and the child": caption(1150, 706, 21), "The spring pond": caption(1172, 896, 18),
+    "The Akashi lady": caption(west, 393, 25), "Pines planted for snow": caption(west, 427, 19),
+    "Hanachirusato": caption(east, 393, 25), "Black bamboo for shade": caption(east, 427, 19),
+    "The empress": caption(west, 701, 25), "Meadow in bloom": caption(west, 895, 19),
+    "Murasaki and the child": caption(east, 701, 24), "The spring pond": caption(east, 895, 19),
     "23 · New Year": caption(702, 458, 25, "warning"),
     "The first call": caption(702, 500, 20),
-    "21 · Ninth month": caption(700, 755, 23, "warning"),
-    "A pine for leaves": caption(700, 789, 19),
-    "A visit to Summer": [1052, 493, -54, 14, "chamber"],
+    "21 · Ninth month": caption(700, 746, 23, "warning"),
+    "A pine for leaves": caption(700, 780, 19),
+    "A visit to Summer": [945, 466, -90, 17, "chamber"],
   };
-  return { ...sheet, anchors: a, scene, land: { coast: [K.box(-10, -10, 1420, 980)], lakes: [rounded(pond)] },
+  return { ...sheet, anchors: a, scene, land: { hills, rivers: [rounded(stream)], lakes: [rounded(pond), rounded(spring)] },
     places: { settlements, titles }, passages };
 }
 

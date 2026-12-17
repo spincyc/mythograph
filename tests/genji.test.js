@@ -65,6 +65,18 @@ test("Spring receives two different challenges in the north-up plan of Rokujō",
   checkRoute(loadReader(), board, call.visits[1].links[0].hash, "reply");
 });
 
+test("The Rokujō plan keeps the garden water and hills in their Chapter 21 quarters", () => {
+  const { coast, lakes, rivers, hills } = gardens.land;
+  assert.deepEqual(coast, []);
+  assert.ok(gardens.geography.structures.length >= 120);
+  const inQuarter = (line, east, south) => line.every(([x, y]) => (x > 700) === east && (y > 480) === south);
+  assert.ok(lakes.some(line => inQuarter(line, true, false)), "Summer's spring");
+  assert.ok(lakes.some(line => inQuarter(line, true, true)), "Spring's pond");
+  assert.ok(rivers.length && rivers.every(line => inQuarter(line, false, true)), "Autumn's stream");
+  assert.ok(hills.some(line => inQuarter(line, false, true)), "Autumn's old hills");
+  assert.ok(hills.some(line => inQuarter(line, true, true)), "Spring's raised hills");
+});
+
 test("Genji’s three views have sourced selections and fit the library", () => {
   assert.deepEqual(lintCanon({ worlds, chapters: {}, comparisons: { atlases: [] }, tours: { tours: [] } }), []);
   for (const world of worlds) {
