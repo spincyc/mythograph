@@ -71,11 +71,13 @@ test("the companion index names every registered view under its own subject", ()
   const views = maps.map(f => require("../data/" + f)).filter(m => m.companion);
   assert.deepEqual(companions.flatMap(c => c.sheets).sort(), views.map(m => m.id).sort());
   assert.equal(new Set(companions.map(c => c.id)).size, companions.length);
+  assert.equal(companions.find(c => c.id === "laxdaela").title, "Laxdæla Saga");
   for (const entry of companions) {
     const { id, sheets } = entry;
     const members = views.filter(m => m.companion === id);
     assert.equal(entry.subject, subject.get(id), id);
-    assert.equal(entry.title, groups.get(id).title, id);
+    // A research dossier can discuss works subsequently given separate shelves.
+    assert.ok(entry.title === groups.get(id).title || members.every(m => m.title === entry.title), id);
     assert.deepEqual(sheets, members.map(m => m.id).sort(), id);
     assert.ok(sheets.length && members.every(m => m.category === entry.category), id);
   }
