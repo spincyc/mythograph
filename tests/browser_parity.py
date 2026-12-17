@@ -306,7 +306,8 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         for e in manifest["library"]:
             for v in e.get("views", []):
                 charts.setdefault({"tree": "genealogy"}.get(v.get("kind"), v.get("kind")), set()).add(e["title"])
-        assert set(kinds["tree"]) == charts["genealogy"] and len(kinds["tree"]) == 27, kinds["tree"]
+        assert set(kinds["tree"]) == charts["genealogy"] and len(kinds["tree"]) == 29, kinds["tree"]
+        assert {"Middlemarch", "Wuthering Heights"} <= set(kinds["tree"]), kinds["tree"]
         assert set(kinds["timeline"]) == charts["timeline"] and len(kinds["timeline"]) == 60, kinds["timeline"]
         assert {"The Solar Cycle", "The Rifters Trilogy"} <= set(kinds["section"]), kinds["section"]
         assert {"Foundation", "Mrs Dalloway"} <= set(kinds["city"]), kinds["city"]
