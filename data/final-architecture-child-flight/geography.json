@@ -1,42 +1,169 @@
 {
-  "sources": ["https://downthetubes.net/in-review-salvations-child-by-adrian-tchaikovsky/"],
-  "note": "On pages 8–10 the two captioned attacks take us back fifty and thirty-five years from the opening evacuation. Read the curves as waves of flight. The central oval groups the two colonies named together. Positions, sizes and colours are schematic. We know no course for a single ship.",
+  "sources": [
+    "https://downthetubes.net/in-review-salvations-child-by-adrian-tchaikovsky/",
+    "https://www.polygon.com/salvations-child-preview-final-architecture-prequel/",
+    "https://screenrant.com/salvations-child-adrian-tchaikovsky-graphic-novel-preview/",
+    "https://dragoncache.blogspot.com/2026/05/salvations-child-preview.html",
+    "https://geekvibesnation.com/salvations-child-character-designs-mike-collins-adrian-tchaikovsky/",
+    "https://www.cosmiclighthouse.co.uk/our-books/",
+    "https://adriantchaikovsky.com/the-final-architects-shards-of-earth-eyes-of-the-voice-by-adrian-tchaikovsky.html"
+  ],
+  "note": "The two curves at the top trace whole populations during the first war. The oval holds Mars and Titan together. Below, read three excerpts at separate scales. Follow the woman to the Ayou, the family to work with the Castigar, then the rescue at the window. The gaps between excerpts hide entire journeys. No star, landing after takeoff or destination after the blast is supplied.",
   "chart": "stars",
   "allEstimated": true,
-  "scale": { "label": "Opening preview · pp. 8–10 · schematic" },
+  "scale": { "label": "Population movements and local scenes · schematic" },
   "core": "outward",
   "lanes": [
     {
       "points": [
         "loss",
-        [373, 368],
-        [557, 377],
+        [359, 148],
+        [507, 159],
         "refuge"
       ],
-      "minZoom": 1
+      "minZoom": 1,
+      "kind": "hyperlane"
     },
     {
       "points": [
         "refuge",
-        [887, 580],
-        [1040, 575],
+        [863, 252],
+        [1020, 246],
         "outward"
       ],
-      "minZoom": 1
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "waking",
+        [190, 424.5],
+        "crowd"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "crowd",
+        [377, 414],
+        "street"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "street",
+        [565.5, 463.5],
+        "pad"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "pad",
+        [757.5, 463.5],
+        "ladder"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "ladder",
+        [961.5, 418],
+        "hold"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "school",
+        [488, 657],
+        "invitation"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "escort",
+        [810.5, 635],
+        "hosts"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "hosts",
+        [955.5, 634.5],
+        "craft"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "craft",
+        [1096, 680.5],
+        "ready"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "ready",
+        [1231.5, 670.5],
+        "years"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "window",
+        [321, 867.5],
+        "report"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "report",
+        [592.5, 855.5],
+        "brace"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "brace",
+        [890.5, 852],
+        "again"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
     }
   ],
   "arms": [
-    [[55,675], [241,683], [423,560], [566,311], [806,200], [1011,267], [1292,571]],
-    [[337,768], [563,640], [836,681], [1018,853], [1330,850]]
+    [[16,306], [238,270], [381,348], [695,470], [1017,455], [1361,297]],
+    [[55,782], [365,724], [819,879], [1091,859], [1330,651]]
   ],
   "orbits": [
-    { "center": "refuge", "rx": 217, "ry": 345, "angle": -13, "kind": "zone" },
-    { "center": "loss", "r": 158, "kind": "zone" },
-    { "center": "outward", "r": 157, "kind": "zone" }
+    { "center": "refuge", "rx": 198, "ry": 130, "angle": 18, "kind": "zone" },
+    { "center": "loss", "r": 114, "kind": "zone" },
+    { "center": "outward", "r": 118, "kind": "zone" }
   ],
   "bodies": [
-    { "name": "Earth", "at": "loss", "r": 119, "kind": "terrestrial", "tint": "#5884ac" },
-    { "name": "Mars", "at": "mars", "r": 61, "kind": "terrestrial", "tint": "#cf7353" },
-    { "name": "Titan", "at": "titan", "r": 52, "kind": "moon", "tint": "#cf954b" }
+    { "name": "Earth", "at": "loss", "r": 75, "kind": "terrestrial", "tint": "#5884ac" },
+    { "name": "Mars", "at": [634, 122], "r": 43, "kind": "terrestrial", "tint": "#cf7353" },
+    { "name": "Titan", "at": [735, 299], "r": 32, "kind": "moon", "tint": "#cf954b" }
   ]
 }

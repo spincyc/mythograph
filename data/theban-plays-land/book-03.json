@@ -1,6 +1,12 @@
 {
   "title": "Antigone",
-  "sources": ["https://www.gutenberg.org/cache/epub/31/pg31.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/31/pg31.txt",
+    "Sophocles, Antigone, trans. Francis Storr (1912), the sentry’s two reports and the watch on the ridge · Gutenberg 31, file lines 6671, 7011–7026, 7055–7092, 7174–7186, 7228–7258, 7282–7309, 8616–8619",
+    "Sophocles, Antigone, trans. Francis Storr (1912), Haemon’s exit, the burial, the cave and the two messengers · Gutenberg 31, file lines 7694–7714, 7935–7947, 8451–8482, 8594–8711, 8724–8793",
+    "Sophocles, Antigone, trans. Francis Storr (1912), the sisters at the gates and the last journey of Antigone · Gutenberg 31, file lines 6671–6791, 6851–6854, 7055–7078, 7228–7238, 7297–7347, 7635–7644, 7960–7981, 8111–8188, 8640–8646",
+    "Sophocles, Antigone, trans. Francis Storr (1912), the boy guides Teiresias to Creon · Gutenberg 31, file lines 8239–8258, 8279–8308, 8414–8453"
+  ],
   "limits": "Francis Storr translation · Gutenberg 31 · File lines. The guard saw Antigone at the second rite. Her responsibility for the first remains an open question.",
   "routes": [
     {
@@ -8,11 +14,22 @@
       "note": "Storr 7228–7237, 7282–7309 · The guard brings Antigone to Creon and retraces her arrest. The mound belongs to a later visit.",
       "visits": [
         {
+          "id": "guard/ridge",
+          "place": "Watch ridge",
+          "label": "The storm lifts",
+          "locator": "Storr · lines 7287–7306",
+          "refs": [0, 1],
+          "note": "When the storm passes and the guards open their eyes, Antigone is already there. The guard never describes her approach.",
+          "links": [
+            { "label": "The sentries lose sight of the body", "hash": "#theban-plays?item=storm" }
+          ]
+        },
+        {
           "id": "guard/arrest",
           "place": "Edge of the plain",
           "label": "The second rite",
           "locator": "Storr · lines 7282–7309, 8616–8619",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "The returning guard saw Antigone pour three libations where the body lay. The messenger later locates the body at the margin of the plain.",
           "links": [
             { "label": "Which act did he see?", "hash": "#theban-plays?item=seen" }
@@ -23,15 +40,15 @@
           "place": "Palace gates",
           "label": "The prisoner arrives",
           "locator": "Storr · lines 6671, 7228–7237",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "The guard brings Antigone in. Creon returns from the palace to hear his account.",
           "links": [
             { "label": "The earlier report", "hash": "#theban-plays?item=dust" }
           ]
         }
       ],
-      "stops": ["Edge of the plain", "Palace gates"],
-      "refs": [0],
+      "stops": ["Watch ridge", "Edge of the plain", "Palace gates"],
+      "refs": [0, 1],
       "major": true,
       "tint": "#ac7840"
     },
@@ -44,7 +61,7 @@
           "place": "Palace gates",
           "label": "Release her first",
           "locator": "Storr · lines 8451–8453, 8474–8482",
-          "refs": [0],
+          "refs": [0, 2],
           "note": "The elders name the living girl before the unburied man. Creon declares that he will free her."
         },
         {
@@ -52,7 +69,7 @@
           "place": "Edge of the plain",
           "label": "Burial comes first",
           "locator": "Storr · lines 8612–8625",
-          "refs": [0],
+          "refs": [0, 2],
           "note": "The attendant remembers crossing the plain with Creon, washing the mauled remains, lighting the pyre and piling up earth for Polyneices."
         },
         {
@@ -60,7 +77,7 @@
           "place": "Rock chamber",
           "label": "A cry before a sight",
           "locator": "Storr · lines 8625–8665",
-          "refs": [0],
+          "refs": [0, 2],
           "note": "Creon thinks he recognizes Haemon’s voice. The messenger sees Haemon alive beside the dead Antigone. Only then does Haemon turn his sword against himself."
         },
         {
@@ -68,13 +85,233 @@
           "place": "Palace gates",
           "label": "The king returns",
           "locator": "Storr · lines 8665–8684, 8693–8711, 8724–8739",
-          "refs": [0],
+          "refs": [0, 2],
           "note": "After Eurydice’s silent exit, Creon appears mourning his son. A second messenger brings fresh news from inside."
         }
       ],
       "stops": ["Palace gates", "Edge of the plain", "Rock chamber", "Palace gates"],
-      "refs": [0],
+      "refs": [0, 2],
       "major": true,
+      "tint": "#2b6665"
+    },
+    {
+      "name": "The first alarm",
+      "note": "Storr 7011–7026, 7055–7092, 7174–7186, 7282–7292 · The reluctant bearer of bad news promises never to come back. His next watch will change his mind.",
+      "visits": [
+        {
+          "id": "watch/dust",
+          "place": "Edge of the plain",
+          "label": "The unlucky lot",
+          "locator": "Storr · lines 7055–7092, 8616–8619",
+          "refs": [0, 1],
+          "note": "The early watch finds dust on the body. The men quarrel over who could have done it, then draw lots to choose the one who must tell Creon.",
+          "links": [
+            { "label": "What the first watch found", "hash": "#theban-plays?item=dust" }
+          ]
+        },
+        {
+          "id": "watch/road",
+          "place": "Road to the city",
+          "label": "The longest furlong",
+          "locator": "Storr · lines 7011–7026",
+          "refs": [0, 1],
+          "note": "The guard confesses how often he stopped on his way to Creon. Each time fear urged him to turn back, the prospect of someone getting there first drove him on."
+        },
+        {
+          "id": "watch/threat",
+          "place": "Palace gates",
+          "label": "A threat of death",
+          "locator": "Storr · lines 7011–7026, 7174–7186",
+          "refs": [0, 1],
+          "note": "Creon threatens to kill the guard if he fails to find the culprits. Alone again, the guard swears the king will never see him here a second time."
+        },
+        {
+          "id": "watch/clear",
+          "place": "Edge of the plain",
+          "label": "The dust swept off",
+          "locator": "Storr · lines 7282–7286",
+          "refs": [0, 1],
+          "note": "Back at the body the guards clear away the first covering. The burial mound shown here belongs to Creon’s later visit.",
+          "links": [
+            { "label": "What the guards undo", "hash": "#theban-plays?item=clear" }
+          ]
+        },
+        {
+          "id": "watch/night",
+          "place": "Watch ridge",
+          "label": "To windward",
+          "locator": "Storr · lines 7286–7296",
+          "refs": [0, 1],
+          "note": "The men take a position above the smell and keep each other awake. By the time the sun is high, a storm blinds them.",
+          "links": [
+            { "label": "The gap in the watch", "hash": "#theban-plays?item=storm" }
+          ]
+        }
+      ],
+      "stops": ["Edge of the plain", "Road to the city", "Palace gates", "Edge of the plain", "Watch ridge"],
+      "refs": [0, 1],
+      "major": true,
+      "tint": "#ac7840"
+    },
+    {
+      "name": "Antigone’s last way out",
+      "note": "Storr 6671–6758, 7297–7347, 7973–7981, 8111–8188, 8640–8646 · The woman who goes out to honour her brother returns under guard. At the last exit she is still alive.",
+      "visits": [
+        {
+          "id": "rites/sisters",
+          "place": "Palace gates",
+          "label": "A private appeal",
+          "locator": "Storr · lines 6671–6697, 6732–6758, 6783–6791, 6851–6854",
+          "refs": [0, 3],
+          "note": "Outside the gates Antigone asks her sister to help her carry their brother. She resolves to bury him despite Ismene’s refusal.",
+          "links": [
+            { "label": "What the promise can establish", "hash": "#theban-plays?item=vow" }
+          ]
+        },
+        {
+          "id": "rites/urn",
+          "place": "Edge of the plain",
+          "label": "The act the guards see",
+          "locator": "Storr · lines 7055–7078, 7297–7309",
+          "refs": [0, 3],
+          "note": "After the storm Antigone finds the body bare, cries out, gathers dust and makes three offerings from a bronze urn. Nobody reports seeing the first covering made.",
+          "links": [
+            { "label": "The second rite", "hash": "#theban-plays?item=seen" }
+          ]
+        },
+        {
+          "id": "rites/confession",
+          "place": "Palace gates",
+          "label": "The order was public",
+          "locator": "Storr · lines 7228–7238, 7315–7347, 7635–7644",
+          "refs": [0, 3],
+          "note": "Brought before Creon, she admits the act and says she knew of the prohibition. The king orders both sisters kept under guard.",
+          "links": [
+            { "label": "The admission to Creon", "hash": "#theban-plays?item=charges" }
+          ]
+        },
+        {
+          "id": "rites/chamber",
+          "place": "Rock chamber",
+          "label": "The living prisoner",
+          "locator": "Storr · lines 7960–7981, 8111–8117, 8182–8188, 8640–8646",
+          "refs": [0, 3],
+          "note": "Creon spares Ismene and orders Antigone shut in a deserted cave with a little food. She leaves alive. The party that finally gets inside finds her dead."
+        }
+      ],
+      "stops": ["Palace gates", "Edge of the plain", "Palace gates", "Rock chamber"],
+      "refs": [0, 3],
+      "major": true,
+      "tint": "#a54230"
+    },
+    {
+      "name": "Teiresias and his guide",
+      "note": "Storr 8239–8245, 8279–8308, 8414–8453 · The boy reports what the blind seer cannot see. The seer explains to Creon why the city’s sacrifices have failed.",
+      "visits": [
+        {
+          "id": "omen/birds",
+          "place": "Augur’s seat",
+          "label": "A sound overhead",
+          "locator": "Storr · lines 8279–8287",
+          "refs": [0, 4],
+          "note": "At his usual seat Teiresias hears an unfamiliar clamour. He recognizes birds fighting by the sound of wings."
+        },
+        {
+          "id": "omen/fire",
+          "place": "Altars of Thebes",
+          "label": "A failed sacrifice",
+          "locator": "Storr · lines 8287–8304",
+          "refs": [0, 4],
+          "note": "The offering sputters without catching fire. The boy tells Teiresias what happened. The seer connects the failure to flesh carried from the exposed body by birds and dogs."
+        },
+        {
+          "id": "omen/palace",
+          "place": "Palace gates",
+          "label": "A king left to decide",
+          "locator": "Storr · lines 8239–8258, 8294–8308, 8414–8453",
+          "refs": [0, 4],
+          "note": "The boy leads the seer to Creon. When Teiresias calls for his guide to take him home, the elders urge the king to yield."
+        }
+      ],
+      "stops": ["Augur’s seat", "Altars of Thebes", "Palace gates"],
+      "refs": [0, 4],
+      "major": false,
+      "tint": "#ac7840"
+    },
+    {
+      "name": "Haemon leaves his father",
+      "note": "Storr 7694–7714, 7935–7947, 8640–8665, 8693–8711 · The son who vows his father will never see him again meets him in the chamber.",
+      "visits": [
+        {
+          "id": "son/quarrel",
+          "place": "Palace gates",
+          "label": "A threat and an exit",
+          "locator": "Storr · lines 7694–7714, 7935–7947",
+          "refs": [0, 2],
+          "note": "Creon would put Antigone to death in her bridegroom’s sight. Haemon leaves the argument vowing to stay out of his father’s sight."
+        },
+        {
+          "id": "son/sword",
+          "place": "Rock chamber",
+          "label": "His father comes close",
+          "locator": "Storr · lines 8627–8657",
+          "refs": [0, 2],
+          "note": "The king hears a voice. Inside the gap the attendant sees Haemon holding Antigone. Haemon lashes out at his father, misses and falls on his own sword."
+        },
+        {
+          "id": "son/home",
+          "place": "Palace gates",
+          "label": "Carried back",
+          "locator": "Storr · lines 8693–8711, 8724–8739, 8757–8763",
+          "refs": [0, 2],
+          "note": "Creon appears with the proof of his guilt. The messenger identifies the body at his feet and the king recalls holding his lifeless son moments earlier."
+        }
+      ],
+      "stops": ["Palace gates", "Rock chamber", "Palace gates"],
+      "refs": [0, 2],
+      "major": false,
+      "tint": "#a54230"
+    },
+    {
+      "name": "Eurydice turns back",
+      "note": "Storr 8594–8615, 8665–8690, 8724–8793 · Eurydice sets out to pray. What she hears at the door sends her back inside.",
+      "visits": [
+        {
+          "id": "wife/halls",
+          "place": "Royal halls",
+          "label": "A prayer interrupted",
+          "locator": "Storr · lines 8594–8608",
+          "refs": [0, 2],
+          "note": "She is on her way to pray to Pallas when a cry reaches her as she draws back the bar. Her attendants catch her when she faints."
+        },
+        {
+          "id": "wife/news",
+          "place": "Palace gates",
+          "label": "She asks to hear it all",
+          "locator": "Storr · lines 8594–8615, 8640–8665",
+          "refs": [0, 2],
+          "note": "She asks the attendant to repeat his story. Standing outside the palace, she learns what he saw at the cave."
+        },
+        {
+          "id": "wife/silence",
+          "place": "Royal halls",
+          "label": "Two readings of silence",
+          "locator": "Storr · lines 8665–8690",
+          "refs": [0, 2],
+          "note": "The queen leaves without speaking. The attendant hopes she prefers to mourn in private. The elders fear the silence itself."
+        },
+        {
+          "id": "wife/altar",
+          "place": "House altar",
+          "label": "A second messenger",
+          "locator": "Storr · lines 8724–8739, 8766–8771, 8787–8793",
+          "refs": [0, 2],
+          "note": "The report from within places her death beside an altar. She mourns Megareus and Haemon and blames Creon with her last breath."
+        }
+      ],
+      "stops": ["Royal halls", "Palace gates", "Royal halls", "House altar"],
+      "refs": [0, 2],
+      "major": false,
       "tint": "#2b6665"
     }
   ]

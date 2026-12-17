@@ -1,6 +1,13 @@
 {
   "title": "Oedipus at Colonus",
-  "sources": ["https://www.gutenberg.org/cache/epub/31/pg31.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/31/pg31.txt",
+    "Sophocles, Oedipus at Colonus, trans. Francis Storr (1912), the last procession, the water and the withdrawal · Gutenberg 31, file lines 3106–3132, 6131–6169, 6218–6308, 6538–6568",
+    "Sophocles, Oedipus at Colonus, trans. Francis Storr (1912), Antigone guides Oedipus from one seat to another · Gutenberg 31, file lines 3053–3056, 3106–3186, 3341–3351, 3421–3525, 3681–3695",
+    "Sophocles, Oedipus at Colonus, trans. Francis Storr (1912), the arrival of Ismene and the instructions for the sacrifice · Gutenberg 31, file lines 3763–3788, 3873–3908, 4016–4019, 4091–4203, 4874–4876, 4990–4999, 5428–5466, 5527–5532",
+    "Sophocles, Oedipus at Colonus, trans. Francis Storr (1912), the abduction and the orders for pursuit · Gutenberg 31, file lines 4990–4999, 5145–5190, 5324–5392, 5428–5430, 5494–5505, 5527–5548",
+    "Sophocles, Oedipus at Colonus, trans. Francis Storr (1912), the suppliant at Poseidon’s altar and his Argive army · Gutenberg 31, file lines 3897–3905, 5544–5575, 5707–5815, 5861–5910, 5946–5991"
+  ],
   "limits": "Francis Storr translation · Gutenberg 31 · File lines. The messenger sees Theseus when he looks back. He misses the departure itself. The daughters never learn the place.",
   "routes": [
     {
@@ -12,7 +19,7 @@
           "place": "Sacred grove",
           "label": "The guide changes",
           "locator": "Storr · lines 3106–3132, 6153–6169",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Antigone leads Oedipus at the opening. When they leave, Oedipus tells both daughters to follow without touching him.",
           "links": [
             { "label": "The father takes the lead", "hash": "#theban-plays?item=guide" }
@@ -23,7 +30,7 @@
           "place": "Brazen stairs",
           "label": "The company halts",
           "locator": "Storr · lines 6218–6234, 6268–6292",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "The messenger places a pause at the stairs. The daughters fetch water for their father. After the parting only Theseus stays. The messenger looks back too late to see what happens.",
           "links": [
             { "label": "The backward glance", "hash": "#theban-plays?item=glance" }
@@ -31,9 +38,220 @@
         }
       ],
       "stops": ["Sacred grove", "Brazen stairs"],
-      "refs": [0],
+      "refs": [0, 1],
       "major": true,
       "tint": "#a54230"
+    },
+    {
+      "name": "Antigone finds a seat",
+      "note": "Storr 3106–3136, 3341–3351, 3421–3525 · The daughter who has led Oedipus so far must now learn where he is allowed to sit.",
+      "visits": [
+        {
+          "id": "seat/grove",
+          "place": "Sacred grove",
+          "label": "An inviting rock",
+          "locator": "Storr · lines 3053–3056, 3106–3136, 3185–3186",
+          "refs": [0, 2],
+          "note": "Beyond the laurel, olive and vine Antigone can barely see the towers. She offers a seat of rock. A local man tells Oedipus he must give it up.",
+          "links": [
+            { "label": "Antigone leads", "hash": "#theban-plays?item=daughter" }
+          ]
+        },
+        {
+          "id": "seat/covert",
+          "place": "Covert",
+          "label": "Off the public road",
+          "locator": "Storr · lines 3341–3351, 3421–3444",
+          "refs": [0, 2],
+          "note": "Seeing the old men approach, Antigone warns her father. He asks her to guide him into cover until he can tell what they intend. The elders promise he can come out safely."
+        },
+        {
+          "id": "seat/ledge",
+          "place": "Rock ledge",
+          "label": "A sideways step",
+          "locator": "Storr · lines 3459–3472, 3487–3525, 3681–3695",
+          "refs": [0, 2],
+          "note": "The elders stop the pair at the rocky floor, then direct a sideways movement to the edge. Antigone offers her father the support of her own body."
+        }
+      ],
+      "stops": ["Sacred grove", "Covert", "Rock ledge"],
+      "refs": [0, 2],
+      "major": true,
+      "tint": "#ac7840"
+    },
+    {
+      "name": "Ismene rides in",
+      "note": "Storr 3763–3788, 3873–3908, 4091–4203, 4874–4876, 5428–5430 · Ismene brings news and volunteers to make amends for her father’s trespass. Her capture happens out of sight.",
+      "visits": [
+        {
+          "id": "ride/home",
+          "place": "Theban home",
+          "label": "The news she brings",
+          "locator": "Storr · lines 3873–3908, 4016–4019",
+          "refs": [0, 3],
+          "note": "Oedipus remembers how Ismene brought him oracles despite the authorities. This time she has come from home with news of a dispute between his sons."
+        },
+        {
+          "id": "ride/colonus",
+          "place": "Sacred grove",
+          "label": "The woman on a colt",
+          "locator": "Storr · lines 3763–3788",
+          "refs": [0, 3],
+          "note": "Antigone spots a rider wearing a Thessalian hat. Even before Oedipus can hear his daughter speak, the two sisters recognize each other."
+        },
+        {
+          "id": "ride/spring",
+          "place": "Living spring",
+          "label": "Instructions for a rite",
+          "locator": "Storr · lines 4091–4109, 4125–4153, 4178–4203",
+          "refs": [0, 3],
+          "note": "The elders prescribe spring water, honey and olive sprays. Ismene sets off beyond the grove to act for her father. The spring marks an instruction. We never see her reach it."
+        },
+        {
+          "id": "ride/rescue",
+          "place": "Sacred grove",
+          "label": "The sisters return together",
+          "locator": "Storr · lines 4874–4876, 4990–4999, 5428–5430, 5452–5466, 5527–5532",
+          "refs": [0, 3],
+          "note": "Creon says one daughter is already in his power before Antigone is dragged away. Both reappear with Theseus, who declines to describe the fight."
+        }
+      ],
+      "stops": ["Theban home", "Sacred grove", "Living spring", "Sacred grove"],
+      "refs": [0, 3],
+      "major": false,
+      "tint": "#2b6665"
+    },
+    {
+      "name": "Theseus calls out the riders",
+      "note": "Storr 5145–5190, 5324–5358, 5361–5392, 5428–5430 · Follow the king’s appeal to his men. The road named in his orders is the place to intercept the captors. The fight remains offstage.",
+      "visits": [
+        {
+          "id": "rescue/altar",
+          "place": "Poseidon’s altar",
+          "label": "An interrupted sacrifice",
+          "locator": "Storr · lines 5145–5151, 5544–5548",
+          "refs": [0, 4],
+          "note": "Theseus tells the people of Colonus that their shouts have brought him running from the sacrifice."
+        },
+        {
+          "id": "rescue/appeal",
+          "place": "Sacred grove",
+          "label": "The appeal for help",
+          "locator": "Storr · lines 5148–5178",
+          "refs": [0, 4],
+          "note": "Oedipus recognizes his friend by his voice and accuses Creon of stealing both daughters. Theseus sends a man back to the altars."
+        },
+        {
+          "id": "rescue/fork",
+          "place": "Pack paths",
+          "label": "Orders to the riders",
+          "locator": "Storr · lines 5176–5190, 5324–5358",
+          "refs": [0, 4],
+          "note": "The men on foot and horseback are to head for the fork used by packmen. Theseus separately commands Creon to show him the trail."
+        },
+        {
+          "id": "rescue/reunion",
+          "place": "Sacred grove",
+          "label": "What the elders see",
+          "locator": "Storr · lines 5361–5392, 5428–5430, 5494–5505, 5527–5532",
+          "refs": [0, 4],
+          "note": "The chorus imagines where a fight might take place. The next entrance settles the outcome when Theseus brings back both girls. It leaves the place of rescue open."
+        }
+      ],
+      "stops": ["Poseidon’s altar", "Sacred grove", "Pack paths", "Sacred grove"],
+      "refs": [0, 4],
+      "major": true,
+      "tint": "#ac7840"
+    },
+    {
+      "name": "Polyneices asks for safe conduct",
+      "note": "Storr 3897–3905, 5544–5575, 5707–5815, 5861–5910 · An exile with an army at Thebes comes alone to ask his father’s help.",
+      "visits": [
+        {
+          "id": "exile/thebes",
+          "place": "Theban home",
+          "label": "The younger brother prevails",
+          "locator": "Storr · lines 3897–3905, 5763–5772",
+          "refs": [0, 5],
+          "note": "Ismene reports that Polyneices has been driven out. In his own account he lost the throne to his brother’s popularity."
+        },
+        {
+          "id": "exile/argos",
+          "place": "Argos",
+          "label": "Marriage and an army",
+          "locator": "Storr · lines 5773–5785, 5880–5885",
+          "refs": [0, 5],
+          "note": "The banished son marries the king’s daughter and raises a force. He says the seven divisions are now on the plain around Thebes. He never describes his own road to Attica."
+        },
+        {
+          "id": "exile/altar",
+          "place": "Poseidon’s altar",
+          "label": "A suppliant from Argos",
+          "locator": "Storr · lines 5544–5575, 5756–5763",
+          "refs": [0, 5],
+          "note": "Theseus has heard of a stranger seeking sanctuary. Polyneices confirms he left the altar with the king’s assurance that he can speak and depart in safety."
+        },
+        {
+          "id": "exile/curse",
+          "place": "Sacred grove",
+          "label": "A request for burial",
+          "locator": "Storr · lines 5719–5737, 5799–5815, 5861–5910, 5946–5953, 5991",
+          "refs": [0, 5],
+          "note": "After his father curses him, Polyneices asks the sisters to bury him if they return home. He dismisses Antigone’s plea to recall his forces and exits. The play leaves his next destination offstage."
+        }
+      ],
+      "stops": ["Theban home", "Argos", "Poseidon’s altar", "Sacred grove"],
+      "refs": [0, 5],
+      "major": false,
+      "tint": "#a54230"
+    },
+    {
+      "name": "The daughters fetch water",
+      "note": "Storr 6222–6239, 6258–6275, 6295–6302 · The messenger recalls the last service both daughters performed for Oedipus.",
+      "visits": [
+        {
+          "id": "water/basin",
+          "place": "Rocky basin",
+          "label": "Beside the path",
+          "locator": "Storr · lines 6222–6230",
+          "refs": [0, 1],
+          "note": "Oedipus stops near the basin that commemorates a pact between Theseus and Peirithous. He takes off his worn clothes and calls the girls to him."
+        },
+        {
+          "id": "water/climb",
+          "place": "Steep slope",
+          "label": "Water for two uses",
+          "locator": "Storr · lines 6230–6233",
+          "refs": [0, 1],
+          "note": "They climb to fetch running water for washing and for a libation. The messenger describes the climb but never names the source of the water."
+        },
+        {
+          "id": "water/dress",
+          "place": "Rocky basin",
+          "label": "The last service",
+          "locator": "Storr · lines 6224–6239, 6258–6266",
+          "refs": [0, 1],
+          "note": "They quickly return, wash and dress him. Thunder brings them to his knees. Later Theseus swears to look after them.",
+          "links": [
+            { "label": "The sisters follow now", "hash": "#theban-plays?item=sisters" }
+          ]
+        },
+        {
+          "id": "water/away",
+          "place": "Sacred grove",
+          "label": "A return heard first",
+          "locator": "Storr · lines 6267–6277, 6295–6308, 6538–6568",
+          "refs": [0, 1],
+          "note": "Sent away before the end, the girls come back to the chorus. The messenger hears their lament before they appear. Theseus will refuse to take them back to the hidden place.",
+          "links": [
+            { "label": "Why they leave", "hash": "#theban-plays?item=withdraw" }
+          ]
+        }
+      ],
+      "stops": ["Rocky basin", "Steep slope", "Rocky basin", "Sacred grove"],
+      "refs": [0, 1],
+      "major": false,
+      "tint": "#2b6665"
     }
   ]
 }

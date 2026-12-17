@@ -1,10 +1,41 @@
 [
-  { "from": "Earth", "to": "Solar colonies", "via": [[373,368], [557,377]], "directed": true, "mode": "starship" },
+  { "from": "Earth", "to": "Solar colonies", "directed": true, "via": [[359,148], [507,159]], "mode": "starship" },
   {
     "from": "Solar colonies",
     "to": "Nearer stars",
-    "via": [[887,580], [1040,575]],
     "directed": true,
+    "via": [[863,252], [1020,246]],
     "mode": "starship"
-  }
+  },
+  { "from": "Quarters", "to": "Corridor", "directed": true, "via": [[190,424.5]], "mode": "land" },
+  { "from": "Corridor", "to": "Street", "directed": true, "via": [[377,414]], "mode": "land" },
+  { "from": "Street", "to": "Launch pad", "directed": true, "via": [[565.5,463.5]], "mode": "land" },
+  { "from": "Launch pad", "to": "Ladder", "directed": true, "via": [[757.5,463.5]], "mode": "land" },
+  { "from": "Ladder", "to": "Ayou hold", "directed": true, "via": [[961.5,418]], "mode": "land" },
+  {
+    "from": "Ayou hold",
+    "to": "Port control",
+    "directed": true,
+    "break": "The view switches from the hold to the tower as control gives its order. The Ayou has yet to leave."
+  },
+  {
+    "from": "Bar",
+    "to": "Interview",
+    "directed": true,
+    "break": "The bar conversation gives way to a recollection of the Parthenon, then an interview. No intervening journey appears."
+  },
+  {
+    "from": "Interview",
+    "to": "Classroom",
+    "directed": true,
+    "break": "The page turns from Charity to the classroom, without showing how Marta gets there."
+  },
+  { "from": "Classroom", "to": "Rail", "directed": true, "via": [[488,657]], "mode": "land" },
+  { "from": "Concourse", "to": "Hermes", "directed": true, "via": [[810.5,635]], "mode": "land" },
+  { "from": "Hermes", "to": "Boarding", "directed": true, "via": [[955.5,634.5]], "mode": "land" },
+  { "from": "Boarding", "to": "Cabin", "directed": true, "via": [[1096,680.5]], "mode": "land" },
+  { "from": "Cabin", "to": "Ascent", "directed": true, "via": [[1231.5,670.5]], "mode": "air" },
+  { "from": "Window", "to": "Deck", "directed": true, "via": [[321,867.5]], "mode": "land" },
+  { "from": "Deck", "to": "In Marta’s arms", "directed": true, "via": [[592.5,855.5]], "mode": "land" },
+  { "from": "In Marta’s arms", "to": "Away from the glass", "directed": true, "via": [[890.5,852]], "mode": "land" }
 ]

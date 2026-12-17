@@ -1,27 +1,72 @@
 {
   "title": "Le Morte d’Arthur",
-  "sources": ["https://www.gutenberg.org/cache/epub/1252/pg1252.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/1252/pg1252.txt",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251.txt",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part01",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part02",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part03",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part04",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part05",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part06",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part07",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part08",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part09",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part10",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part11",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part12",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part13",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part14",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part15",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part16",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part17",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part18",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part19",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part20",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part21"
+  ],
   "limits": "Stories in the order they are told. Distances along a line count selected passages, even where one account goes back in time.",
   "routes": [
     {
       "name": "Gawaine",
       "tint": "#8e5932",
-      "time": "XIII.7 – XVI.1",
-      "stops": ["A year and a day", "Vagon", "Gawaine meets Ector"],
+      "time": "II.11 – XXI.2",
+      "stops": [
+        "Lot’s tomb", "Two seats empty", "Two leave court", "A year and a day", "Vagon", "Gawaine meets Ector",
+        "Three walk out", "A second vow", "Mordred rules", "At Benwick", "The last letter"
+      ],
       "major": true,
-      "refs": [0],
-      "note": "Gawaine meets Ector. His return is already past when Launcelot reaches court."
+      "refs": [1, 3, 4, 5, 0, 14, 17, 21, 22],
+      "note": "He vows to seek the Grail, then to seek revenge. His last letter asks Launcelot for help."
     },
     {
       "name": "Launcelot",
       "tint": "#006468",
-      "time": "XIII.4 – XVII.23",
+      "time": "VI.1 – XXI.12",
       "stops": [
-        "The perilous seat", "Vagon", "The chapel", "Launcelot reads", "Half a year", "A white horse", "Carbonek",
-        "The king asks", "Arthur calls clerks", "The greeting"
+        "The queen’s favour",
+        "A secret name",
+        "Corbin",
+        "The perilous seat",
+        "Vagon",
+        "The chapel",
+        "Launcelot reads",
+        "Half a year",
+        "A white horse",
+        "Carbonek",
+        "The king asks",
+        "Arthur calls clerks",
+        "The greeting",
+        "An old love",
+        "Seven wounds",
+        "At the fire",
+        "At Benwick",
+        "The habit",
+        "Half an hour late",
+        "At the bed"
       ],
       "major": true,
-      "refs": [0],
+      "refs": [1, 7, 8, 0, 13, 14, 16, 18, 19, 20, 21, 22],
       "note": "First he reads about the companions. He later speaks of what he saw himself."
     },
     {
@@ -43,7 +88,7 @@
         "A son’s farewell"
       ],
       "major": true,
-      "refs": [0],
+      "refs": [0, 14, 18],
       "note": "He gives his father news aboard ship and entrusts a last greeting to Bors."
     },
     {
@@ -65,13 +110,13 @@
         "Another grave"
       ],
       "major": true,
-      "refs": [0],
+      "refs": [0, 14, 15, 17, 18],
       "note": "His letter travels with his sister. He lives for a year and two months at the hermitage."
     },
     {
       "name": "Bors",
       "tint": "#ac3224",
-      "time": "XIII.8 – XVII.23",
+      "time": "XIII.8 – XXI.13",
       "stops": [
         "Vagon",
         "Bors lifts his helm",
@@ -84,11 +129,52 @@
         "A son’s farewell",
         "Another grave",
         "Arthur calls clerks",
-        "The greeting"
+        "The greeting",
+        "Bors stands ready",
+        "The habit",
+        "At the bed",
+        "Two endings"
       ],
       "major": true,
-      "refs": [0],
+      "refs": [0, 14, 17, 18, 19, 22],
       "note": "Of the three who see the city, only Bors brings its news to court."
+    },
+    {
+      "name": "Tristram",
+      "tint": "#516738",
+      "time": "VIII.1 – X.6",
+      "stops": ["A sad name", "Tramtrist", "The shield", "The joust", "Marhaus’s seat"],
+      "major": true,
+      "refs": [1, 9, 10, 0, 11],
+      "note": "His encounter with Arthur continues across the break between volumes. He inherits the seat of Marhaus."
+    },
+    {
+      "name": "Arthur",
+      "tint": "#60407b",
+      "time": "I.3 – XXI.5–7",
+      "stops": [
+        "Merlin’s charge",
+        "Kay’s sword",
+        "Carlion",
+        "Lot’s tomb",
+        "Two seats empty",
+        "A second crown",
+        "The shield",
+        "The joust",
+        "Marhaus’s seat",
+        "The hermit’s news",
+        "Only one",
+        "Seven wounds",
+        "A second vow",
+        "Mordred rules",
+        "News from home",
+        "The last letter",
+        "A drawn sword",
+        "Out of sight"
+      ],
+      "major": true,
+      "refs": [1, 2, 3, 4, 6, 10, 0, 11, 12, 18, 20, 21, 22],
+      "note": "He inherits a crown, gathers a fellowship and entrusts rule to the son who takes his place."
     }
   ]
 }

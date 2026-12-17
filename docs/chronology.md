@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,322 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,491 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1177 connections, including 210 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1203 connections, including 215 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -93,7 +93,7 @@ The reader’s **Links** view lets you inspect 1177 connections, including 210 j
 | [Elder Race](#elder-race) | chronicle | 2 books | 23 | 7 |
 | [The Empty Throne](#empty-throne) | chronicle | 2 books | 36 | 5 |
 | [The Faerie Queene](#faerie-queene) | warp · narrative | 1 book | 22 | 2 |
-| [The Final Architecture](#final-architecture) | chronicle | 3 books | 27 | 8 |
+| [The Final Architecture](#final-architecture) | chronicle | 3 books | 69 | 11 |
 | [The Fionavar Tapestry](#fionavar) | warp · narrative | 3 books | 28 | 3 |
 | [The Gallic War](#gallic-war) | chronicle | 1 book | 22 | 4 |
 | [Tristram Shandy](#gatsby-shandy-sterne) | chronicle | 1 book | 29 | 5 |
@@ -104,7 +104,7 @@ The reader’s **Links** view lets you inspect 1177 connections, including 210 j
 | [Histories](#herodotus) | chronicle | 1 book | 21 | 4 |
 | [Hierarchy](#hierarchy) | chronicle | 2 books | 28 | 5 |
 | [Ibn Battuta, Travels](#ibn-battuta) | chronicle | 1 book | 15 | 7 |
-| [Kalevala](#kalevala) | chronicle | 1 book | 20 | 6 |
+| [Kalevala](#kalevala) | chronicle | 1 book | 72 | 16 |
 | [Kebra Nagast](#kebra-nagast) | chronicle | 1 book | 32 | 8 |
 | [The Library Trilogy](#library-trilogy) | chronicle | 3 books | 19 | 5 |
 | [The Locked Tomb](#locked-tomb) | chronicle | 3 books | 25 | 5 |
@@ -112,7 +112,7 @@ The reader’s **Links** view lets you inspect 1177 connections, including 210 j
 | [Low Town](#low-town) | warp · narrative | 1 book | 29 | 5 |
 | [The Lusiads](#lusiads) | warp · narrative | 1 book | 22 | 3 |
 | [The Four Branches of the Mabinogi](#mabinogion) | chronicle | 1 book | 28 | 2 |
-| [Le Morte d’Arthur](#malory) | braid | 1 book | 25 | 5 |
+| [Le Morte d’Arthur](#malory) | braid | 1 book | 58 | 9 |
 | [The Travels of Sir John Mandeville](#mandeville) | chronicle | 1 book | 16 | 4 |
 | [The Book of Ser Marco Polo](#marco-polo) | chronicle | 1 book | 17 | 5 |
 | [Martín Fierro](#martin-fierro) | chronicle | 2 books | 15 | 6 |
@@ -120,7 +120,7 @@ The reader’s **Links** view lets you inspect 1177 connections, including 210 j
 | [Moll Flanders](#moll-flanders) | chronicle | 1 book | 31 | 6 |
 | [Orlando Furioso](#orlando-furioso) | chronicle | 1 book | 42 | 3 |
 | [Os Sertões](#os-sertoes) | chronicle | 1 book | 19 | 2 |
-| [Paradise Lost](#paradise-lost) | warp · narrative | 1 book | 28 | 1 |
+| [Paradise Lost](#paradise-lost) | warp · narrative | 1 book | 50 | 7 |
 | [The Pilgrim’s Progress](#pilgrims-progress) | chronicle | 2 parts | 32 | 6 |
 | [Vālmīki’s Rāmāyaṇa](#ramayana) | warp · narrative | 1 book | 29 | 0 |
 | [Reamde and Fall](#reamde-and-fall) | chronicle | 2 books | 22 | 5 |
@@ -166,7 +166,7 @@ The reader’s **Links** view lets you inspect 1177 connections, including 210 j
 | [Dogs of War](#dogs-of-war) | chronicle | 1 book | 16 | 3 |
 | [The Hyena and the Hawk](#echoes-of-the-fall-basin) | chronicle | 1 book | 21 | 2 |
 | [The Expert System](#expert-system) | chronicle | 2 books | 27 | 11 |
-| [Salvation’s Child](#final-architecture-child) | chronicle | 1 book | 19 | 2 |
+| [Salvation’s Child](#final-architecture-child) | chronicle | 1 book | 39 | 5 |
 | [Tomorrow, the Killing](#low-town-locket) | warp · narrative | 1 book | 32 | 7 |
 | [She Who Waits](#low-town-tin) | chronicle | 1 book | 35 | 7 |
 | [Days of Shattered Faith](#tyrant-philosophers-gate) | chronicle | 1 book | 16 | 2 |
@@ -956,9 +956,9 @@ The steps count selected scenes. Two evenings and the day between fix Britomart�
 
 Read the novels from left to right. Solace’s forty years measure two views of Earth. The Gamin’s history then takes us back to Earth’s destruction. At Drill 17 Havaer remembers two encounters at Far Lux. At Assur Andecka has only moments to interpret an answer.
 
-Steps count selected passages. The Gamin’s disappearance exceeds seventy years by an unknown amount. Havaer’s estimate and the two advertised intervals cannot fix a return date. The closing account follows a guide.
+Steps count passages. Neither the Gamin’s missing years nor Havaer’s two encounters give an exact date. The later chapters must settle the questions about the Temple, the nursery, the ascent, Olli and the ending.
 
-[Source 1](<https://bingebooks.com/book/shards-of-earth>) · [Source 2](<https://adriantchaikovsky.com/the-final-architects-shards-of-earth-eyes-of-the-voice-by-adrian-tchaikovsky.html>) · [Source 3](<https://www.panmacmillan.com/authors/adrian-tchaikovsky/shards-of-earth/9781529051902>) · [Source 4](<https://bingebooks.com/book/eyes-of-the-void>) · [Source 5](<https://www.panmacmillan.com/authors/adrian-tchaikovsky/eyes-of-the-void/9781529051957>) · [Source 6](<https://www.publishersweekly.com/9780316705875>) · [Source 7](<https://www.supersummary.com/eyes-of-the-void/summary/>) · [Source 8](<https://www.scifinow.co.uk/wp-content/uploads/2022/12/Lords-Of-Uncreation-Chapter-One-SciFiNow.pdf>) · [Source 9](<https://www.supersummary.com/lords-of-uncreation/summary/>) · [Source 10](<https://www.publishersweekly.com/9780316705929>)
+[Source 1](<https://www.penguin.de/content/edition/excerpts/1206945.pdf>) · [Source 2](<https://www.panmacmillan.com/blogs/science-fiction-and-fantasy/adrian-tchaikovsky-shards-of-earth-universe>) · [Source 3](<https://bingebooks.com/book/shards-of-earth>) · [Source 4](<https://adriantchaikovsky.com/the-final-architects-shards-of-earth-eyes-of-the-voice-by-adrian-tchaikovsky.html>) · [Source 5](<https://www.panmacmillan.com/authors/adrian-tchaikovsky/shards-of-earth/9781529051902>) · [Source 6](<https://bingebooks.com/book/eyes-of-the-void>) · [Source 7](<https://www.panmacmillan.com/authors/adrian-tchaikovsky/eyes-of-the-void/9781529051957>) · [Source 8](<https://www.publishersweekly.com/9780316705875>) · [Source 9](<https://www.scifinow.co.uk/wp-content/uploads/2022/12/Lords-Of-Uncreation-Chapter-One-SciFiNow.pdf>) · [Source 10](<https://bingebooks.com/book/lords-of-uncreation>) · [Source 11](<https://www.panmacmillan.com/authors/adrian-tchaikovsky/lords-of-uncreation/9781529052008>) · [Source 12](<https://www.publishersweekly.com/9780316705929>)
 
 <a id="fionavar"></a>
 ## [The Fionavar Tapestry](../data/fionavar-timeline/geography.json)
@@ -1071,11 +1071,11 @@ Page 242 dates departure from Nakda. Page 243 leaves arrival open. Fordham’s e
 <a id="kalevala"></a>
 ## [Kalevala](../data/kalevala-timeline/geography.json)
 
-Read selected passages in the order of Crawford’s runes. Each step advances one scene. The smith counts three grinding days in XXXVIII, lines 20237–20250.
+Read all fifty runes in Crawford’s order. Book II begins with the homecoming in XXV. Each step advances one scene. A single speech can span years, as in the singer’s prediction in L.
 
-After the prayer on shore, skip to Rune L. Wainamoinen predicts a return as he departs, then anchors at the horizon.
+Two journeys north have different aims. In XVIII the singer and smith compete for a bride. In XXXIX they go together to take the Sampo.
 
-The gaps skip other adventures. The three accounts in XLIII follow one another in the telling. Their spacing cannot date the journeys or tell how much of the lid Louhi takes.
+The encounter in the sledge identifies Kalervo as father despite the massacre in XXXI. The three accounts in XLIII follow one another in the telling. Their spacing cannot date the journeys or tell how much of the lid Louhi takes.
 
 [Source 1](<https://www.gutenberg.org/cache/epub/5186/pg5186.txt>)
 
@@ -1159,13 +1159,13 @@ At Narberth seven years is the prescribed penance, with only part of a year told
 <a id="malory"></a>
 ## [Le Morte d’Arthur](../data/malory-timeline/geography.json)
 
-Each step is a passage. After Launcelot tells Arthur what he knows in XVII.17 the tale turns back to Galahad. Follow Bors from the second Carbonek visit in XVII.19 to the clerks in XVII.23.
+Book X resumes Tristram’s challenge across the volume break. After Launcelot tells Arthur what he knows in XVII.17 the tale turns back to Galahad. Follow Bors from the second Carbonek visit in XVII.19 to the clerks in XVII.23.
 
-Open the links to find the two sources of Launcelot’s report. The greeting carried by Bors is delivered after the passage about the books.
+At Vagon follow the five questers. At Camelot the books come before the greeting. After the quest Gawaine’s second vow brings war.
 
 Gawaine’s vow gives no common clock. He is already back when Launcelot returns. Even the half year that father and son spend aboard in XVII.13 becomes more than half a year in Bors’s closing words.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/1252/pg1252.txt>)
+[Source 2](<https://www.gutenberg.org/cache/epub/1251/pg1251.txt>) · [Source 3](<https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part01>) · [Source 4](<https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part02>) · [Source 5](<https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part03>) · [Source 6](<https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part04>) · [Source 7](<https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part05>) · [Source 8](<https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part06>) · [Source 9](<https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part07>) · [Source 10](<https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part08>) · [Source 11](<https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part09>) · [Source 1](<https://www.gutenberg.org/cache/epub/1252/pg1252.txt>) · [Source 12](<https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part10>) · [Source 13](<https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part11>) · [Source 14](<https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part12>) · [Source 15](<https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part13>) · [Source 16](<https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part14>) · [Source 17](<https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part15>) · [Source 18](<https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part16>) · [Source 19](<https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part17>) · [Source 20](<https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part18>) · [Source 21](<https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part19>) · [Source 22](<https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part20>) · [Source 23](<https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part21>)
 
 <a id="mandeville"></a>
 ## [The Travels of Sir John Mandeville](../data/mandeville-timeline/geography.json)
@@ -1251,9 +1251,9 @@ The narrator looks ahead from II.1023–1033 to X.301–350. Raphael looks back 
 
 Satan crosses Chaos without a road in Book II and returns by the causeway in X.414–420. Adam stays on the hill while Michael shows him the future.
 
-The steps give order alone. The pause at the lake, creation and Adam’s earliest memory share a broad interval. Their positions leave the relation between human and heavenly days open.
+The steps give order alone. The pause at the lake, creation and Adam’s earliest memory share a broad interval. The poem leaves the relation between human and heavenly days open. Shared heights in Book X group the aftermath without fixing the hour of each scene.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/26/pg26.txt>)
+[Source 1](<https://www.gutenberg.org/cache/epub/26/pg26.txt>) · [Source 2](<John Milton, Paradise Lost, Gutenberg 26, I.44–58, 752–798 · Nine equivalents of day and night, then the summons>) · [Source 3](<John Milton, Paradise Lost, Gutenberg 26, II.426–472, 871–889, 959–1055 · The choice of traveller and the forecast inside the flight>) · [Source 4](<John Milton, Paradise Lost, Gutenberg 26, III.57–80, 212–250, 419–431, 723–743 · A view from Heaven, an offer and the descent from the sun>) · [Source 5](<John Milton, Paradise Lost, Gutenberg 26, IV.172–183, 340–346, 555–575, 788–820, 1008–1015 · Uriel’s warning and the night watch>) · [Source 6](<John Milton, Paradise Lost, Gutenberg 26, V.26–95, 219–246, 550–569, 601–615, 896–907 · Eve’s dream and Raphael’s account of revolt>) · [Source 7](<John Milton, Paradise Lost, Gutenberg 26, VI.570–606, 650–667, 710–722, 871–879 · The weapons, the Son’s commission and the descent>) · [Source 8](<John Milton, Paradise Lost, Gutenberg 26, VII.216–243, 581–594 · The compasses and seventh evening>) · [Source 9](<John Milton, Paradise Lost, Gutenberg 26, VIII.250–266, 458–499 · Adam’s memories of his own and Eve’s beginnings>) · [Source 10](<John Milton, Paradise Lost, Gutenberg 26, IX.53–75, 179–191, 374–388, 780–787, 996–1004 · The return, separation and two acts of eating>) · [Source 11](<John Milton, Paradise Lost, Gutenberg 26, X.96–113, 175–209, 230–273, 301–350, 410–420, 504–521, 709–715, 1097–1104 · Sentences, bridge and aftermath>) · [Source 12](<John Milton, Paradise Lost, Gutenberg 26, XI.14–36, 370–380, 429–467, 735–745, 842–867 · The intercession and Michael’s visions>) · [Source 13](<John Milton, Paradise Lost, Gutenberg 26, XII.1–12, 145–155, 320–330, 411–424, 459–465, 575–588, 625–649 · Spoken prophecy and departure>)
 
 <a id="pilgrims-progress"></a>
 ## [The Pilgrim’s Progress](../data/pilgrims-progress-timeline/geography.json)
@@ -1729,9 +1729,9 @@ Steps follow passages and reports. Breaks leave the intervals open. Macmillan co
 
 The captions on pages 8–10 measure backwards from the opening alarm. Page 40 looks ahead to three years with the Castigar. On pages 59–61 a single page turn separates the warning from the sight of the Architect.
 
-Spacing counts selected moments. The excerpts leave two gaps and give no date for Xavi’s warning.
+Spacing counts selected moments in the reading order. The excerpts leave two gaps and give no date for Xavi’s warning.
 
-[Source 1](<https://downthetubes.net/in-review-salvations-child-by-adrian-tchaikovsky/>) · [Source 2](<https://screenrant.com/salvations-child-adrian-tchaikovsky-graphic-novel-preview/>) · [Source 3](<https://dragoncache.blogspot.com/2026/05/salvations-child-preview.html>)
+[Source 1](<https://downthetubes.net/in-review-salvations-child-by-adrian-tchaikovsky/>) · [Source 2](<https://screenrant.com/salvations-child-adrian-tchaikovsky-graphic-novel-preview/>) · [Source 3](<https://dragoncache.blogspot.com/2026/05/salvations-child-preview.html>) · [Source 4](<https://geekvibesnation.com/salvations-child-character-designs-mike-collins-adrian-tchaikovsky/>) · [Source 5](<https://www.cosmiclighthouse.co.uk/our-books/>) · [Source 6](<https://www.polygon.com/salvations-child-preview-final-architecture-prequel/>) · [Source 7](<https://adriantchaikovsky.com/the-final-architects-shards-of-earth-eyes-of-the-voice-by-adrian-tchaikovsky.html>)
 
 <a id="low-town-locket"></a>
 ## [Tomorrow, the Killing](../data/low-town-locket-timeline/geography.json)

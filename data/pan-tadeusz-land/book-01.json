@@ -4,19 +4,27 @@
     {
       "name": "The hungry gentry",
       "tint": "#b78431",
-      "note": "VIII · 6659–6677. Once the Count has taken the family prisoner, the gentry find the doors guarded. The smell of supper ends their search for a fight.",
-      "time": "Book VIII",
+      "note": "VIII · 6606–6677 and IX · 6785–6842. Once the Count has taken the family prisoner, the gentry find the doors guarded. The smell of supper ends their search for a fight.",
+      "time": "Books VIII–IX",
       "major": true,
-      "refs": [0],
-      "stops": ["The mansion", "Farmhouse kitchen"],
+      "refs": [0, 8, 10, 1, 9],
+      "stops": ["River bridge", "The mansion", "Farmhouse kitchen", "Horeszko castle", "The yard"],
       "visits": [
+        {
+          "id": "raid/bridge",
+          "place": "River bridge",
+          "label": "Hooves on the bridge",
+          "locator": "Noyes · VIII · 6606–6614 and X · 7610–7615",
+          "note": "After the Count arrives, his allies are heard at the river crossing. The Judge recognises their cry. A storm after the battle destroys the bridges.",
+          "refs": [0, 8, 10]
+        },
         {
           "id": "raid/mansion",
           "place": "The mansion",
           "label": "The doors are guarded",
           "locator": "Noyes · I · 641–654 and VIII · 6659–6666",
           "note": "Book I opens with a white mansion among poplars and the gate open to all. In VIII the Count confines the Soplicas inside and posts guards at the doors.",
-          "refs": [0]
+          "refs": [0, 1, 8]
         },
         {
           "id": "raid/kitchen",
@@ -24,7 +32,23 @@
           "label": "The raiders want food",
           "locator": "Noyes · VIII · 6665–6677",
           "note": "Barred from the mansion, the gentry rush to the farmhouse. At the kitchen they find pots, a dying fire and dogs gnawing scraps. Their cries for food and drink set off a scramble for provisions.",
-          "refs": [0]
+          "refs": [0, 8]
+        },
+        {
+          "id": "raid/castle",
+          "place": "Horeszko castle",
+          "label": "Barrels for the castle",
+          "locator": "Noyes · VIII · 6748–6761 and IX · 6785–6792",
+          "note": "Gerwazy raises casks from the Soplica cellar. The gentry roll some to the castle, where they eat, fall asleep and are seized.",
+          "refs": [0, 8, 9]
+        },
+        {
+          "id": "raid/stocks",
+          "place": "The yard",
+          "label": "The captives change places",
+          "locator": "Noyes · VIII · 6715–6717 and IX · 6838–6844, 6863–6868",
+          "note": "The officers leave the Count under guard in the castle and have the gentry taken to the yard. Drying beams now become stocks for their legs.",
+          "refs": [0, 8, 9]
         }
       ]
     },
@@ -34,7 +58,7 @@
       "note": "VIII · 6679–6722. The Warden wants a proclamation the whole company can hear. The official climbs the beams to carry his voice farther and disappears.",
       "time": "Book VIII",
       "major": true,
-      "refs": [0],
+      "refs": [0, 8, 2],
       "stops": ["The yard", "Garden fence", "Cabbage patch", "Dark hemp", "Hop patch"],
       "visits": [
         {
@@ -43,7 +67,7 @@
           "label": "A sword at his chest",
           "locator": "Noyes · VIII · 6679–6694",
           "note": "Gerwazy finds Protazy behind a stove, drags him to the yard and points his broadsword at him. He orders him to proclaim the Count’s possession of the estate and its people.",
-          "refs": [0],
+          "refs": [0, 8],
           "links": [
             { "label": "What Gerwazy wants proclaimed", "hash": "#pan-tadeusz?item=list" }
           ]
@@ -54,7 +78,7 @@
           "label": "A higher platform",
           "locator": "Noyes · VIII · 6696–6699, 6711–6717",
           "note": "Protazy objects to force and darkness, then calls for order. He steps onto a pile of beams drying by the fence and vanishes.",
-          "refs": [0],
+          "refs": [0, 8],
           "links": [
             { "label": "The proclamation breaks off", "hash": "#pan-tadeusz?item=order" }
           ]
@@ -65,7 +89,7 @@
           "label": "A thud",
           "locator": "Noyes · VIII · 6715–6719",
           "note": "Those in the yard lose sight of Protazy. They hear him land among the cabbages.",
-          "refs": [0]
+          "refs": [0, 8]
         },
         {
           "id": "escape/hemp",
@@ -73,7 +97,7 @@
           "label": "A flash of white",
           "locator": "Noyes · II · 1850–1865 and VIII · 6718–6720",
           "note": "Book II describes the tall ranks of hemp between the vegetable beds. Now all the onlookers see is the official’s white hat. Bucket shoots at it and misses.",
-          "refs": [0]
+          "refs": [0, 2, 8]
         },
         {
           "id": "escape/hops",
@@ -81,14 +105,627 @@
           "label": "A final protest",
           "locator": "Noyes · VIII · 6720–6726",
           "note": "The poles crackle. From the hop patch Protazy shouts his protest. The marshes and stream bed behind him make him certain he can get away. The narrator leaves him here.",
-          "refs": [0],
+          "refs": [0, 8],
           "links": [
             { "label": "Who finally makes an announcement?", "hash": "#pan-tadeusz?item=priest" }
           ]
         }
       ]
+    },
+    {
+      "name": "The first supper",
+      "tint": "#315956",
+      "note": "Follow Thaddeus home and then out to the guests. Even before the rival claimant arrives, Protazy has moved the supper into the disputed building.",
+      "time": "Book I",
+      "major": true,
+      "refs": [0, 1, 2],
+      "stops": ["The yard", "The mansion", "Birch grove", "The mansion", "Horeszko castle", "Stable"],
+      "visits": [
+        {
+          "id": "home/yard",
+          "place": "The yard",
+          "label": "No one to meet him",
+          "locator": "Noyes · I · 652–661",
+          "note": "The carriage turns in the yard. The gate stands open to guests, yet the porch door is pinned shut.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "home/mansion",
+          "place": "The mansion",
+          "label": "An altered room",
+          "locator": "Noyes · I · 641–644, 659–670, 693–705",
+          "note": "The house stands on a low hill by a brook. From a window Thaddeus sees a newly planted garden and a small bare footprint by its gate.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "home/grove",
+          "place": "Birch grove",
+          "label": "Meeting the Judge",
+          "locator": "Noyes · I · 768–779, 795–815",
+          "note": "The Seneschal leads him along the road toward the wood. They meet the company returning from the grove and the Judge welcomes his nephew.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "home/return",
+          "place": "The mansion",
+          "label": "Where are the tables?",
+          "locator": "Noyes · I · 817–839",
+          "note": "Back at the farm, the Judge checks on the horses. In the hall the Seneschal and Protazy are arguing about the removal of the supper tables.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "home/castle",
+          "place": "Horeszko castle",
+          "label": "An excuse about space",
+          "locator": "Noyes · I · 833–850, 887–901",
+          "note": "The Judge takes his guests to the nearby ruins. Protazy praises the vaulted hall. Only a wink hints at his interest in staging the meal here.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "home/stable",
+          "place": "Stable",
+          "label": "A bed of hay",
+          "locator": "Noyes · I · 1330–1341 and II · 1522–1537",
+          "note": "After supper Thaddeus joins the young men in the stable. At dawn he is still buried in the hay.",
+          "refs": [0, 1, 2]
+        }
+      ]
+    },
+    {
+      "name": "The Count turns aside",
+      "tint": "#665285",
+      "note": "A late start for the hunt becomes a tour of the castle and a furtive exploration of the kitchen garden. The claimed shortcut turns into a long detour.",
+      "time": "Books II–III",
+      "major": true,
+      "refs": [0, 2, 3],
+      "stops": [
+        "Castle wood", "Open fields", "Horeszko castle", "Yard gate", "Orchard", "Garden fence", "Poultry garden",
+        "Garden fence", "Highway", "Birch grove"
+      ],
+      "visits": [
+        {
+          "id": "sketch/wood",
+          "place": "Castle wood",
+          "label": "Late again",
+          "locator": "Noyes · II · 1588–1596",
+          "note": "The Count appears beside the castle wood after the hare chase has begun. His mounted servants follow him into the open.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "sketch/field",
+          "place": "Open fields",
+          "label": "Seen through mist",
+          "locator": "Noyes · II · 1592–1606",
+          "note": "Riding toward the hunters, he pulls up at the sight of the castle. In the mist the tower seems to have doubled in height.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "sketch/castle",
+          "place": "Horeszko castle",
+          "label": "A sketch interrupted",
+          "locator": "Noyes · II · 1624–1632, 1715–1729, 1818–1825",
+          "note": "He leaves the road and crosses the field to draw. Gerwazy then takes him inside, where the balcony becomes the setting for a family history.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "sketch/gate",
+          "place": "Yard gate",
+          "label": "Off after the riders",
+          "locator": "Noyes · II · 1836–1851",
+          "note": "He spurs towards the Judge’s house, sees hunters coming out of the wood and veers after them past the yard gate.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "sketch/orchard",
+          "place": "Orchard",
+          "label": "Vegetables in the shade",
+          "locator": "Noyes · II · 1850–1866",
+          "note": "The orchard and fences pass by. At a bend he sees rows of fruit trees sheltering vegetables and tall hemp in the furrows.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "sketch/fence",
+          "place": "Garden fence",
+          "label": "In through a gap",
+          "locator": "Noyes · III · 2261–2277",
+          "note": "After looking back repeatedly, he sends the servants on and slips into the garden. A gooseberry bush gives him away. The map groups openings along one fence.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "sketch/poultry",
+          "place": "Poultry garden",
+          "label": "His imaginary nymph",
+          "locator": "Noyes · III · 2279–2287, 2377–2383, 2434–2446",
+          "note": "Cherry trees and mixed crops feed the poultry. The Count invents a shortcut to breakfast and gradually realises that the girl is feeding geese.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "sketch/vault",
+          "place": "Garden fence",
+          "label": "Over the beds",
+          "locator": "Noyes · III · 2454–2461",
+          "note": "Despite her directions to follow the path, he tramples across the vegetables and vaults back over the fence.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "sketch/road",
+          "place": "Highway",
+          "label": "Back to the public road",
+          "locator": "Noyes · III · 2460–2469",
+          "note": "Crouching among weeds along a boundary strip, he reaches the highway to the yard and looks away from the garden.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "sketch/grove",
+          "place": "Birch grove",
+          "label": "Apparitions among the birches",
+          "locator": "Noyes · III · 2469–2475, 2490–2504",
+          "note": "He runs toward pale figures moving through the grove. The guests have changed into dusters and straw hats to collect mushrooms.",
+          "refs": [0, 3]
+        }
+      ]
+    },
+    {
+      "name": "Late for the bear hunt",
+      "tint": "#71422b",
+      "note": "Trace the rider Robak sees from the tavern. The young hunter leaves the house too late to join the beaters and ends up on the exposed edge of the wood.",
+      "time": "Books IV–V",
+      "major": true,
+      "refs": [0, 4, 5],
+      "stops": ["The mansion", "Garden fence", "The yard", "Stable", "Rival inns", "Bear hunt", "Yard gate", "The mansion"],
+      "visits": [
+        {
+          "id": "bear/mansion",
+          "place": "The mansion",
+          "label": "A knock at the shutter",
+          "locator": "Noyes · IV · 3105–3119, 3143–3149",
+          "note": "Dogs, carts and horns fail to wake Thaddeus. A knock and a voice at the window finally stir him.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "bear/fence",
+          "place": "Garden fence",
+          "label": "An empty enclosure",
+          "locator": "Noyes · IV · 3148–3155",
+          "note": "The hop leaves are moving. He leans on the nearby garden fence without going inside.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "bear/yard",
+          "place": "The yard",
+          "label": "Listening for the company",
+          "locator": "Noyes · IV · 3161–3165",
+          "note": "In the deserted yard he cups his hands to his ears until the wind carries the sound of the horns.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "bear/stable",
+          "place": "Stable",
+          "label": "Already saddled",
+          "locator": "Noyes · IV · 3167–3170",
+          "note": "He finds his horse ready and rides off with his gun toward the inns by the forest chapel.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "bear/inns",
+          "place": "Rival inns",
+          "label": "Opposite sides of the road",
+          "locator": "Noyes · IV · 3172–3177, 3485–3490",
+          "note": "The old tavern belongs with the castle. The Judge built its rival opposite. Robak spots the rider on the highway and hurries after him.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "bear/edge",
+          "place": "Bear hunt",
+          "label": "A gap in the line",
+          "locator": "Noyes · IV · 3606–3619, 3622–3644, 3764–3783",
+          "note": "The bear turns toward the fields where few hunters remain. Thaddeus and the Count fire together. Gerwazy later credits Robak with the saving shot.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "bear/gate",
+          "place": "Yard gate",
+          "label": "Horses at the gate",
+          "locator": "Noyes · V · 4177–4183",
+          "note": "The sound of returning hunters prompts Telimena to bring Zosia into the reception room.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "bear/meeting",
+          "place": "The mansion",
+          "label": "He recognises the girl",
+          "locator": "Noyes · V · 4184–4194",
+          "note": "As they are introduced, Thaddeus recognises both the girl on the fence and the voice at the shutter.",
+          "refs": [0, 5]
+        }
+      ]
+    },
+    {
+      "name": "Thaddeus and the ants",
+      "tint": "#934330",
+      "note": "The lovers meet again at the spring. Only Thaddeus’s route back by the highway is drawn. Telimena goes towards the garden.",
+      "time": "Book V",
+      "major": true,
+      "refs": [0, 5, 3],
+      "stops": ["The mansion", "Yard gate", "Open fields", "Temple of Meditation", "Highway", "Horeszko castle"],
+      "visits": [
+        {
+          "id": "ants/mansion",
+          "place": "The mansion",
+          "label": "A slammed door",
+          "locator": "Noyes · V · 4210–4213",
+          "note": "Thaddeus kicks his chair away and bolts from the room. Only Telimena notices.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "ants/gate",
+          "place": "Yard gate",
+          "label": "Out of the house",
+          "locator": "Noyes · V · 4215–4220",
+          "note": "He races through the gate. This time he has no horse and no quarry.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "ants/field",
+          "place": "Open fields",
+          "label": "Ditches and fences",
+          "locator": "Noyes · V · 4215–4223",
+          "note": "He cuts straight into the field, vaulting fences without a path. The line gives no measured course.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "ants/spring",
+          "place": "Temple of Meditation",
+          "label": "The interrupted quarrel",
+          "locator": "Noyes · III · 2533–2545 and V · 4220–4230, 4245–4260",
+          "note": "On a wooded hillock a spring wells up under a rock. Ants have a path to the water. Helping Telimena dislodge them brings the two together again.",
+          "refs": [0, 3, 5]
+        },
+        {
+          "id": "ants/road",
+          "place": "Highway",
+          "label": "Separate returns",
+          "locator": "Noyes · V · 4260–4270",
+          "note": "At the supper bell he takes the left detour. He suspects that a white figure on that side is the Count.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "ants/castle",
+          "place": "Horeszko castle",
+          "label": "A second supper",
+          "locator": "Noyes · V · 4272–4278, 4580–4587",
+          "note": "Protazy has again moved supper into the old castle. He will cite the meal as proof of the Judge’s authority.",
+          "refs": [0, 5]
+        }
+      ]
+    },
+    {
+      "name": "Protazy serves a summons",
+      "tint": "#7c5930",
+      "note": "The fence and hemp of the Count’s estate offer an earlier refuge. They belong to a different garden from the one in which Protazy protests at night.",
+      "time": "Book VI",
+      "major": true,
+      "refs": [0, 6],
+      "stops": ["The mansion", "Count’s meadow", "Count’s hemp", "Count’s house"],
+      "visits": [
+        {
+          "id": "summons/mansion",
+          "place": "The mansion",
+          "label": "A deadline before sunset",
+          "locator": "Noyes · VI · 4925–4938, 4945–4952",
+          "note": "The Judge summons the Count and Gerwazy over the brawl. Protazy hears the complaint and sets out on foot to serve it in person.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "summons/meadow",
+          "place": "Count’s meadow",
+          "label": "A feigned search",
+          "locator": "Noyes · VI · 5140–5148",
+          "note": "At the Count’s house he leaves the road and skirts the building through the meadow, pretending to look for stray cattle.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "summons/hemp",
+          "place": "Count’s hemp",
+          "label": "Under cover",
+          "locator": "Noyes · VI · 5147–5162",
+          "note": "He jumps the fence and dives among the hemp stalks. The narrator explains their value to anyone trying to throw off pursuit.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "summons/porch",
+          "place": "Count’s house",
+          "label": "An empty house",
+          "locator": "Noyes · VI · 5188–5200",
+          "note": "Protazy parts the stalks, looks through the windows and reads the summons on the porch. The one man to appear is Robak.",
+          "refs": [0, 6]
+        }
+      ]
+    },
+    {
+      "name": "The Count’s advance party",
+      "tint": "#295260",
+      "note": "News of the departure comes from the farmhouse. The Count takes his own mounted servants to the pond ahead of the allies heard at the bridge.",
+      "time": "Books VI–VIII",
+      "major": true,
+      "refs": [0, 6, 7, 8],
+      "stops": ["Count’s house", "Dobrzyn", "Hamlet tavern", "Marshy bank", "The yard", "The mansion"],
+      "visits": [
+        {
+          "id": "advance/house",
+          "place": "Count’s house",
+          "label": "Weapons left on the floor",
+          "locator": "Noyes · VI · 5199–5212",
+          "note": "Robak inspects the abandoned arms. Two women at the farmhouse report that the Count has already left with his household on the road to Dobrzyn.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "advance/hamlet",
+          "place": "Dobrzyn",
+          "label": "Maciej’s yard",
+          "locator": "Noyes · VII · 5940–5953",
+          "note": "Ten mounted servants follow the Count into the yard. The cheering men pour out of the house and Maciej bolts the door.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "advance/tavern",
+          "place": "Hamlet tavern",
+          "label": "Three casks",
+          "locator": "Noyes · VII · 5955–5964, 5975–5979",
+          "note": "Gerwazy raises mead, brandy and beer from the tavern vault. He and the Count distribute arms before the party gallops down the long village street.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "advance/pond",
+          "place": "Marshy bank",
+          "label": "A pause by the frogs",
+          "locator": "Noyes · VIII · 6518–6539, 6544–6556, 6573–6584",
+          "note": "Thaddeus stands at the marshy pond. The Count listens to the frogs until the mill clatters. Streams from both ponds meet above the fall in the ravine.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "advance/yard",
+          "place": "The yard",
+          "label": "The prisoner arrives",
+          "locator": "Noyes · VIII · 6581–6594, 6606–6614",
+          "note": "The Count’s men seize Thaddeus and rush into the yard. The Judge recognises the Count before he hears the cavalry at the bridge.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "advance/mansion",
+          "place": "The mansion",
+          "label": "Doors under guard",
+          "locator": "Noyes · VIII · 6658–6664",
+          "note": "The Count orders the family locked in the mansion. The gentry who now surround the estate find no defenders to fight.",
+          "refs": [0, 8]
+        }
+      ]
+    },
+    {
+      "name": "Rykov’s retreat",
+      "tint": "#455578",
+      "note": "The officers lose control of the yard. The barn gives Rykov a first rallying point and the garden fence gives him a final defence.",
+      "time": "Book IX",
+      "major": true,
+      "refs": [0, 9],
+      "stops": ["The mansion", "The yard", "Barn", "Nettles", "Garden fence"],
+      "visits": [
+        {
+          "id": "line/mansion",
+          "place": "The mansion",
+          "label": "A negotiation over drinks",
+          "locator": "Noyes · IX · 6890–6905, 7038–7056",
+          "note": "Rykov wants to settle the matter quietly. As the staff drink in the mansion, Robak arranges to send spirits outdoors as well.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "line/yard",
+          "place": "The yard",
+          "label": "The prisoners freed",
+          "locator": "Noyes · IX · 7099–7108, 7121–7132",
+          "note": "Maciek drives soldiers outside. The two local factions now help one another. Freed men find weapons on Robak’s wagons and the fighting becomes hand to hand.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "line/barn",
+          "place": "Barn",
+          "label": "Too close to fire",
+          "locator": "Noyes · IX · 7134–7140, 7252–7260",
+          "note": "At the fence beside the barn the captain struggles to rally his men. Eventually half a battalion is firing in turns.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "line/nettles",
+          "place": "Nettles",
+          "label": "The ambush",
+          "locator": "Noyes · IX · 7278–7292, 7307–7323",
+          "note": "Rykov points to the mansion door. Bucket, hidden in nettles, and Buzzard fire into the advancing line and turn it back.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "line/fence",
+          "place": "Garden fence",
+          "label": "The triangle breaks",
+          "locator": "Noyes · IX · 7325–7344, 7441–7471",
+          "note": "The fence backs the new formation as cavalry arrives from the castle. Robak shields the fallen Count. The Seneschal and Protazy help topple the cheese house onto the soldiers.",
+          "refs": [0, 9]
+        }
+      ]
+    },
+    {
+      "name": "Gerwazy meets the man who saved him",
+      "tint": "#603d60",
+      "note": "A prisoner in the castle becomes a pursuer in the yard. The story never explains exactly how he gets free.",
+      "time": "Books IX–X",
+      "major": true,
+      "refs": [0, 9, 10],
+      "stops": ["Horeszko castle", "The yard", "Shed", "The mansion"],
+      "visits": [
+        {
+          "id": "warden/castle",
+          "place": "Horeszko castle",
+          "label": "Bound to his own sword",
+          "locator": "Noyes · IX · 6816–6836",
+          "note": "The Warden wakes in the mirror room. His attempt to stretch and snap his bonds fails.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "warden/yard",
+          "place": "The yard",
+          "label": "Back in the fight",
+          "locator": "Noyes · IX · 7198–7209, 7473–7482",
+          "note": "Gerwazy next appears fighting near Baptist. Later Robak trips him just as the soldiers fire. The Warden springs up and pursues them across the yard.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "warden/shed",
+          "place": "Shed",
+          "label": "Out of sight",
+          "locator": "Noyes · IX · 7481–7486",
+          "note": "The soldiers run into an open shed. The men outside hear the blows. Only the Warden comes out.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "warden/mansion",
+          "place": "The mansion",
+          "label": "A private conference",
+          "locator": "Noyes · X · 7610–7622, 7952–7969, 8281–8289, 8394–8404",
+          "note": "The storm cuts the roads and destroys the river bridges. Summoned to the Judge’s room, the Warden eventually hears Robak name himself as Jacek. He answers with his long-suppressed memory of the Pantler’s gesture.",
+          "refs": [0, 10]
+        }
+      ]
+    },
+    {
+      "name": "The soldiers and the guests",
+      "tint": "#82502a",
+      "note": "After the winter gap, follow the public gatherings. The camp and the banquet belong to the next spring. No march across the Niemen is traced.",
+      "time": "Books XI–XII · 1812",
+      "major": true,
+      "refs": [0, 11, 12],
+      "stops": ["Highway", "Camp of 1812", "Chapel", "Jacek’s grave", "Horeszko castle", "Castle yard"],
+      "visits": [
+        {
+          "id": "spring/road",
+          "place": "Highway",
+          "label": "The advance from the Niemen",
+          "locator": "Noyes · XI · 8481–8486, 8525–8531",
+          "note": "Cavalry comes down from the hills into the meadows. Soplicowo lies near the highway. News about the extent of the occupation gives no exact position for the estate.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "spring/camp",
+          "place": "Camp of 1812",
+          "label": "A halt at Soplicowo",
+          "locator": "Noyes · XI · 8533–8544",
+          "note": "The narrator places forty thousand men at Soplicowo. The nearby town holds the Prince’s staff. The mansion and the castle both provide quarters.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "spring/chapel",
+          "place": "Chapel",
+          "label": "The crowd spills outdoors",
+          "locator": "Noyes · XI · 8630–8646",
+          "note": "Soldiers join the people for worship. The chapel is too small, so the congregation kneels on the grass.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "spring/grave",
+          "place": "Jacek’s grave",
+          "label": "The cross on the grave",
+          "locator": "Noyes · XI · 8652–8664, 8694–8721",
+          "note": "The Marshal restores Jacek’s honour in front of the church and hangs the decoration on his grave. The Judge invites the gathering to the feast.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "spring/castle",
+          "place": "Horeszko castle",
+          "label": "Seating the officers",
+          "locator": "Noyes · XI · 8984–8995 and XII · 9090–9101",
+          "note": "The betrothed couple enters the castle hall. The Seneschal sets the generals beside the Chamberlain according to rank.",
+          "refs": [0, 11, 12]
+        },
+        {
+          "id": "spring/yard",
+          "place": "Castle yard",
+          "label": "The other table",
+          "locator": "Noyes · XII · 9103–9107, 9555–9563, 9670–9681",
+          "note": "The guests come outside to the villagers’ banquet. The parish priest announces the young couple’s decision and the villagers give the first toast.",
+          "refs": [0, 12],
+          "links": [
+            { "label": "The toast outside the castle", "hash": "#pan-tadeusz?item=villagers" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sophia brings a sheaf",
+      "tint": "#476c3a",
+      "note": "Two gatherings, two sheaves. Sophia tells Thaddeus why she longed for home and later agrees to live there on a smaller income.",
+      "time": "Books XI–XII · 1812",
+      "major": true,
+      "refs": [0, 11, 12],
+      "stops": ["Chapel", "Poppies", "The mansion", "Horeszko castle", "Castle yard"],
+      "visits": [
+        {
+          "id": "flowers/chapel",
+          "place": "Chapel",
+          "label": "At the altar",
+          "locator": "Noyes · XI · 8645–8650, 8990–8994",
+          "note": "Sophia’s first offering of spring greenery is for the Virgin. Later the narrator identifies the costume she wore that morning.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "flowers/poppies",
+          "place": "Poppies",
+          "label": "The garden conversation",
+          "locator": "Noyes · XI · 8723–8731, 8862–8885",
+          "note": "The old adversaries watch the lovers among the poppies. Sophia tells Thaddeus how often she thought of their first meeting during the winter in Wilno.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "flowers/room",
+          "place": "The mansion",
+          "label": "Back to the same room",
+          "locator": "Noyes · XI · 8873–8886",
+          "note": "The pair return from the garden to the room where Thaddeus used to sleep as a boy. It is the room Sophia says she missed.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "flowers/hall",
+          "place": "Horeszko castle",
+          "label": "A fresh sheaf",
+          "locator": "Noyes · XI · 8984–8997",
+          "note": "Escorted by the Judge, Sophia enters with Thaddeus. This time the grasses and flowers go to the guests.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "flowers/table",
+          "place": "Castle yard",
+          "label": "Serving the villagers",
+          "locator": "Noyes · XII · 9103–9107, 9561–9595",
+          "note": "The couple serve at the villagers’ table. When Thaddeus asks whether she can bear the lost income if they give up land, Sophia recalls her own dependence on the Soplicas.",
+          "refs": [0, 12],
+          "links": [
+            { "label": "The heiress gives her answer", "hash": "#pan-tadeusz?item=sophia" }
+          ]
+        }
+      ]
     }
   ],
-  "sources": ["https://www.gutenberg.org/cache/epub/28240/pg28240.txt"],
-  "limits": "George Rapall Noyes, 1917. Lines count the header and blanks of Gutenberg 28240 in English. Book VIII, lines 6659–6726, with details of the mansion and garden from I and II. Two separate paths show the order of movement on the estate. The paths have no measured scale. The escape stops among the hops. Nothing here places the Count in legal possession."
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/28240/pg28240.txt",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book I, The Farm · 610–1478. The low hill beside the brook, the homecoming and the supper moved to the castle.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book II, The Castle · 1484–2241. The Count leaves the chase for the castle and passes the orchard.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book III, Flirtation · 2247–3006. The poultry garden, the highway, the mushroom hunt and the spring.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book IV, Diplomacy and the Chase · 3012–3981. The inns and the bear at the forest edge.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book V, The Brawl · 3987–4842. The encounter on the hillock and the second supper.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book VI, The Hamlet · 4848–5419. Protazy goes to the Count’s house and Robak learns of the departure.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book VII, The Consultation · 5425–5979. The gathering at Maciej’s and the ride out of Dobrzyn.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book VIII, The Foray · 5985–6761. The two ponds, the mill and the divided assault on the farm.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book IX, The Battle · 6767–7516. The yard, the barn, the cheese house and Gerwazy’s pursuit.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book X, The Emigration. Jacek · 7522–8428. The flooded roads and the confession in the Judge’s room.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book XI, The Year 1812 · 8434–9072. The army camp, the churchyard and the garden conversation.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book XII, Let Us Love One Another! · 9078–9921. The two tables and the proclamation outside the castle."
+  ],
+  "limits": "George Rapall Noyes, 1917. Lines count the header and blanks of Gutenberg 28240 in English. Books I–XII. The yard joins scenes from different days at the same locations. The garden fence is shown as a single landmark for the kitchen garden, the night escape and the battle. The low rise in I · 641, the spring on the hillock in III · 2533–2543 and the wooded hills evoked in I · 634 provide the relief. Dashed boundaries mark where the Judge’s field meets the castle (II · 1811) and the strip beside the garden (III · 2460–2463). The foray produces no settled title. The journey to the Grand Duchy proposed in X · 7736–7755 lies outside this local view."
 }

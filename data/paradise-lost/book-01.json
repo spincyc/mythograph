@@ -1,6 +1,6 @@
 {
   "title": "Paradise Lost",
-  "limits": "The first journey ends in Eden. The second reaches only the outer wall. The world and Earth within it are enlarged for clarity. Raphael leaves their motions open in VIII.159–170.",
+  "limits": "The first journey ends in Eden. The second reaches only the outer wall. Heaven and the garden combine scenes at different times. The crystal wall opens briefly in VI.860–879. The golden stair can be drawn up in III.517–526. The eastern cliff, west watch and two nearby trees follow Book IV. Other distances and paths inside the garden are conjectural. Raphael leaves their motions open in VIII.159–170.",
   "sources": ["https://www.gutenberg.org/cache/epub/26/pg26.txt"],
   "routes": [
     {
@@ -34,8 +34,8 @@
           "id": "flight/gate",
           "place": "Gates of Hell",
           "label": "Sin turns the key",
-          "locator": "II.871–889",
-          "note": "Sin lifts the portcullis and turns the key. She can open the doors but has no power to shut them again.",
+          "locator": "II.871–889 · VIII.229–246",
+          "note": "Sin lifts the portcullis and turns the key. She can open the doors but has no power to shut them again. Raphael remembers an earlier patrol during creation. He found these same gates barred and heard the outcry within.",
           "refs": [0]
         },
         {
@@ -69,6 +69,14 @@
           ]
         },
         {
+          "id": "flight/stair",
+          "place": "Golden stair",
+          "label": "A view from the lower step",
+          "locator": "III.501–544, 556–566",
+          "note": "The stair is sometimes drawn up. Satan finds it down and looks into the world from the lower step before plunging among the stars.",
+          "refs": [0]
+        },
+        {
           "id": "flight/sun",
           "place": "Sun",
           "label": "Uriel points",
@@ -91,12 +99,20 @@
           "locator": "IV.172–183",
           "note": "The garden has one gate facing east. Satan leaps the wall instead.",
           "refs": [0]
+        },
+        {
+          "id": "flight/life",
+          "place": "Tree of life",
+          "label": "A perch above the garden",
+          "locator": "IV.194–205, 218–222",
+          "note": "Satan flies to the highest tree and sits like a cormorant, using the tree of life as a lookout. The forbidden tree grows beside it.",
+          "refs": [0]
         }
       ],
       "tint": "#82471d",
       "stops": [
-        "Burning lake", "Pandemonium", "Gates of Hell", "The sudden drop", "Chaos and Night", "Outer wall", "Sun",
-        "Niphates", "Garden in Eden"
+        "Burning lake", "Pandemonium", "Gates of Hell", "The sudden drop", "Chaos and Night", "Outer wall",
+        "Golden stair", "Sun", "Niphates", "Garden in Eden", "Tree of life"
       ],
       "refs": [0],
       "major": true
@@ -159,6 +175,397 @@
       ],
       "tint": "#236467",
       "stops": ["Outer wall", "Gates of Hell"],
+      "refs": [0],
+      "major": true
+    },
+    {
+      "name": "Gold for Pandemonium",
+      "time": "I.670–727",
+      "note": "Follow the material through three different crews. Mammon leads the miners. The poem gives the smelting and the casting to others.",
+      "visits": [
+        {
+          "id": "gold/mine",
+          "place": "Mammon’s mine",
+          "label": "The hill opened",
+          "locator": "I.670–690",
+          "note": "A burning summit betrays metal within. Mammon’s brigade opens a wound in the hill and digs out gold.",
+          "refs": [0]
+        },
+        {
+          "id": "gold/cells",
+          "place": "Casting cells",
+          "label": "Fire from the lake",
+          "locator": "I.700–704",
+          "note": "A second company melts and separates the ore. Channels from the lake supply heat beneath the cells.",
+          "refs": [0]
+        },
+        {
+          "id": "gold/mould",
+          "place": "The mould",
+          "label": "The hollow places",
+          "locator": "I.705–709",
+          "note": "A third crew makes a mould in the ground. The narrator compares the distribution of molten metal to breath entering organ pipes.",
+          "refs": [0]
+        },
+        {
+          "id": "gold/council",
+          "place": "Pandemonium",
+          "label": "The hall rises",
+          "locator": "I.710–727, 752–758",
+          "note": "A temple-like building rises to music. Its doors open and heralds call the leaders to council.",
+          "refs": [0],
+          "links": [
+            { "label": "The summons", "hash": "#paradise-lost-timeline?event=summons" }
+          ]
+        }
+      ],
+      "tint": "#925420",
+      "stops": ["Mammon’s mine", "Casting cells", "The mould", "Pandemonium"],
+      "refs": [0],
+      "major": true
+    },
+    {
+      "name": "Abdiel’s refusal",
+      "time": "V.755–907 · VI.1–199",
+      "note": "Abdiel leaves the rebels to stand before the throne. By morning he is marching back toward the army he left behind.",
+      "visits": [
+        {
+          "id": "abdiel/north",
+          "place": "Northern towers",
+          "label": "One dissenter",
+          "locator": "V.755–767, 896–907",
+          "note": "Satan gathers his followers at the towers in the north. Abdiel turns his back on those towers and walks away alone.",
+          "refs": [0],
+          "links": [
+            { "label": "Abdiel alone", "hash": "#paradise-lost-timeline?event=refusal" }
+          ]
+        },
+        {
+          "id": "abdiel/mount",
+          "place": "Holy mount",
+          "label": "A report already known",
+          "locator": "VI.1–41",
+          "note": "After a night crossing Heaven, Abdiel finds the army ready for a war he thought he alone could report. The host brings him before the throne.",
+          "refs": [0]
+        },
+        {
+          "id": "abdiel/field",
+          "place": "The two hosts",
+          "label": "Opponents meet again",
+          "locator": "VI.66–96, 107–125, 181–199",
+          "note": "The armies approach one another. The angel who disputed with Satan now strikes his crest and drives him back.",
+          "refs": [0]
+        }
+      ],
+      "tint": "#436078",
+      "stops": ["Northern towers", "Holy mount", "The two hosts"],
+      "refs": [0],
+      "major": true
+    },
+    {
+      "name": "The host expelled",
+      "time": "VI.833–879 · I.44–58",
+      "note": "Raphael supplies the descent that precedes the poem’s opening. The breach closes behind the rebels. Their fall takes nine days before the pause on the lake.",
+      "visits": [
+        {
+          "id": "rout/field",
+          "place": "The two hosts",
+          "label": "Weapons dropped",
+          "locator": "VI.833–855",
+          "note": "The Son’s thunder breaks the enemy’s resistance. He checks his force because his purpose is expulsion.",
+          "refs": [0]
+        },
+        {
+          "id": "rout/breach",
+          "place": "Crystal wall",
+          "label": "An opening in the wall",
+          "locator": "VI.856–866, 878–879",
+          "note": "The crystal wall rolls inward and exposes the deep. The rebels throw themselves down. Heaven repairs the breach.",
+          "refs": [0]
+        },
+        {
+          "id": "rout/deep",
+          "place": "The abyss",
+          "label": "The first nine",
+          "locator": "VI.871–877",
+          "note": "Raphael counts the nine days during which the host falls through Chaos. Hell receives the whole rout.",
+          "refs": [0],
+          "links": [
+            { "label": "The descent", "hash": "#paradise-lost-timeline?event=fall" }
+          ]
+        },
+        {
+          "id": "rout/lake",
+          "place": "Burning lake",
+          "label": "The second nine",
+          "locator": "I.44–58",
+          "note": "The narrator measures the stunned interval in equivalents of human day and night. The host has already landed.",
+          "refs": [0],
+          "links": [
+            { "label": "The opening pause", "hash": "#paradise-lost-timeline?event=lake" }
+          ]
+        }
+      ],
+      "tint": "#934e34",
+      "stops": ["The two hosts", "Crystal wall", "The abyss", "Burning lake"],
+      "refs": [0],
+      "major": true
+    },
+    {
+      "name": "The work of creation",
+      "time": "VII.192–243, 544–594",
+      "note": "Raphael looks back from the garden to the boundary set in Chaos. The point on the rim stands for the full circle traced by the compasses.",
+      "visits": [
+        {
+          "id": "create/portal",
+          "place": "Gate of Heaven",
+          "label": "The open gates",
+          "locator": "VII.192–215",
+          "note": "The procession gathers around the Son. Golden hinges turn to let them out and the company looks from Heaven’s shore into the abyss.",
+          "refs": [0]
+        },
+        {
+          "id": "create/waters",
+          "place": "Troubled waves",
+          "label": "A command to the waves",
+          "locator": "VII.210–223",
+          "note": "Winds throw up waves as high as mountains. The Word orders peace and rides into Chaos, with the company following.",
+          "refs": [0]
+        },
+        {
+          "id": "create/rim",
+          "place": "World’s bounds",
+          "label": "A circumference",
+          "locator": "VII.224–243",
+          "note": "With one foot of the compasses fixed, the Son turns the other through the deep. Here Raphael tells Adam how the bounds of their world were set.",
+          "refs": [0],
+          "links": [
+            { "label": "The compasses", "hash": "#paradise-lost-timeline?event=compass" }
+          ]
+        },
+        {
+          "id": "ascent/portal",
+          "place": "Gate of Heaven",
+          "label": "Return after six days",
+          "locator": "VII.548–576",
+          "note": "When creation is complete the procession goes up again. The singers call on Heaven’s gates to open for the returning Creator.",
+          "refs": [0]
+        },
+        {
+          "id": "ascent/mount",
+          "place": "Holy mount",
+          "label": "The seventh evening",
+          "locator": "VII.574–594",
+          "note": "The road to the throne has gold for dust and stars for pavement. The Son sits beside the Father as evening falls in Eden.",
+          "refs": [0],
+          "links": [
+            { "label": "The seventh evening", "hash": "#paradise-lost-timeline?event=creation" }
+          ]
+        }
+      ],
+      "tint": "#295761",
+      "stops": ["Gate of Heaven", "Troubled waves", "World’s bounds", "Gate of Heaven", "Holy mount"],
+      "refs": [0],
+      "major": true
+    },
+    {
+      "name": "The night search",
+      "time": "IV.776–871",
+      "note": "Gabriel divides his watch into two patrols. Ithuriel and Zephon leave the formation to search the bower and rejoin the guards with a captive.",
+      "visits": [
+        {
+          "id": "watch/east",
+          "place": "Eastern gate",
+          "label": "The watch goes out",
+          "locator": "IV.539–554, 776–796",
+          "note": "Gabriel, stationed at the one entrance, sends the two halves of the watch around opposite sides of the garden. Two angels get a special charge.",
+          "refs": [0]
+        },
+        {
+          "id": "watch/bower",
+          "place": "The bower",
+          "label": "A touch of the spear",
+          "locator": "IV.788–820",
+          "note": "Ithuriel and Zephon go straight to the bower. A touch of Ithuriel’s spear forces the figure at Eve’s ear to resume its own shape.",
+          "refs": [0],
+          "links": [
+            { "label": "The searchers’ discovery", "hash": "#paradise-lost-timeline?event=sleep" }
+          ]
+        },
+        {
+          "id": "watch/west",
+          "place": "West watch",
+          "label": "The patrols reunite",
+          "locator": "IV.858–871",
+          "note": "The patrols have just met in the west when Gabriel sees two familiar figures approaching with a third.",
+          "refs": [0]
+        }
+      ],
+      "tint": "#4c6650",
+      "stops": ["Eastern gate", "The bower", "West watch"],
+      "refs": [0],
+      "major": true
+    },
+    {
+      "name": "Raphael as guest",
+      "time": "V.219–391 · VIII.636–653",
+      "note": "The messenger sees a tiny Earth from the open gate of Heaven. The larger view of Eden follows him past the guards to Adam’s midday meal.",
+      "visits": [
+        {
+          "id": "guest/mount",
+          "place": "Holy mount",
+          "label": "A friendly warning",
+          "locator": "V.219–246",
+          "note": "The Father calls Raphael and sends him to converse with Adam while the couple rest from work.",
+          "refs": [0],
+          "links": [
+            { "label": "The mission", "hash": "#paradise-lost-timeline?event=mission" }
+          ]
+        },
+        {
+          "id": "guest/portal",
+          "place": "Gate of Heaven",
+          "label": "Golden hinges",
+          "locator": "V.247–261",
+          "note": "The choirs part for the messenger. Heaven’s gate opens of itself and he sees Earth, small among the globes.",
+          "refs": [0]
+        },
+        {
+          "id": "guest/garden",
+          "place": "Garden in Eden",
+          "label": "The descent",
+          "locator": "V.260–276",
+          "note": "Raphael flies between worlds toward the garden crowned with cedars. The view changes scale at the cliff.",
+          "refs": [0]
+        },
+        {
+          "id": "guest/east",
+          "place": "Eastern gate",
+          "label": "The guards rise",
+          "locator": "V.275–293",
+          "note": "Raphael lands on the eastern cliff. The angels on watch recognize him in his six-winged form and rise as he passes their tents.",
+          "refs": [0]
+        },
+        {
+          "id": "guest/bower",
+          "place": "The bower",
+          "label": "At table",
+          "locator": "V.298–307, 356–391 · VIII.636–653",
+          "note": "Adam comes out to meet his guest and leads him back into the shade. Their conversation runs through Book VIII before the angel leaves.",
+          "refs": [0],
+          "links": [
+            { "label": "A question about the war", "hash": "#paradise-lost-timeline?event=question" }
+          ]
+        }
+      ],
+      "tint": "#315775",
+      "stops": ["Holy mount", "Gate of Heaven", "Garden in Eden", "Eastern gate", "The bower"],
+      "refs": [0],
+      "major": true
+    },
+    {
+      "name": "The concealed return",
+      "time": "IX.53–787",
+      "note": "Satan comes back beneath the garden. He rises in mist, enters the serpent, finds Eve among the roses and leads her to the forbidden tree.",
+      "visits": [
+        {
+          "id": "mist/stream",
+          "place": "Tigris",
+          "label": "Under the hill",
+          "locator": "IV.223–235 · IX.53–74",
+          "note": "The Tigris vanishes under the garden. Satan evades the guarded entrance by sinking with the water.",
+          "refs": [0],
+          "links": [
+            { "label": "The river passage", "hash": "#paradise-lost-timeline?event=river" }
+          ]
+        },
+        {
+          "id": "mist/spring",
+          "place": "Fountain",
+          "label": "Where water rises",
+          "locator": "IX.71–75, 179–191",
+          "note": "Satan rises in the fountain by the tree of life. Later he enters a sleeping serpent. The poem leaves the animal’s exact hiding place open.",
+          "refs": [0]
+        },
+        {
+          "id": "mist/roses",
+          "place": "Roses",
+          "label": "Eve alone",
+          "locator": "IX.412–438",
+          "note": "After searching field, bower and water, the intruder sees Eve supporting drooping flowers with a band of myrtle.",
+          "refs": [0]
+        },
+        {
+          "id": "mist/tree",
+          "place": "Tree of knowledge",
+          "label": "The guide’s destination",
+          "locator": "IX.625–653, 780–787",
+          "note": "The serpent offers a short way past myrtles and a fountain. Eve follows, recognizes the forbidden tree and eventually takes the fruit.",
+          "refs": [0],
+          "links": [
+            { "label": "The first wound", "hash": "#paradise-lost-bridge?item=eat" }
+          ]
+        }
+      ],
+      "tint": "#873c30",
+      "stops": ["Tigris", "Fountain", "Roses", "Tree of knowledge"],
+      "refs": [0],
+      "major": true
+    },
+    {
+      "name": "Adam leaves the garden",
+      "time": "XI.357–380 · XII.575–649",
+      "note": "Michael’s visions unfold while Adam stays on the hill. The final descent brings him back to Eve before the angel leads them down the cliff.",
+      "visits": [
+        {
+          "id": "exile/bower",
+          "place": "The bower",
+          "label": "Eve sleeps below",
+          "locator": "XI.357–369 · XII.606–608",
+          "note": "Michael leaves Eve asleep and asks Adam to follow him. The return identifies the sleeping place as the bower.",
+          "refs": [0]
+        },
+        {
+          "id": "exile/hill",
+          "place": "Highest hill",
+          "label": "The highest point",
+          "locator": "XI.370–380 · XII.1–12, 575–588",
+          "note": "Michael shows Adam his descendants, then continues in words as Adam’s sight tires. No earthly journey takes the listener to the Flood.",
+          "refs": [0],
+          "links": [
+            { "label": "Vision becomes speech", "hash": "#paradise-lost-timeline?event=speech" }
+          ]
+        },
+        {
+          "id": "exile-home/bower",
+          "place": "The bower",
+          "label": "Back to Eve",
+          "locator": "XII.606–623",
+          "note": "Adam runs ahead when the two descend. Eve is already awake and ready to go.",
+          "refs": [0]
+        },
+        {
+          "id": "exile/east",
+          "place": "Eastern gate",
+          "label": "One hand each",
+          "locator": "XII.624–639",
+          "note": "As the fiery sword approaches, Michael takes a hand of each parent and leads them directly to the gate.",
+          "refs": [0]
+        },
+        {
+          "id": "exile/plain",
+          "place": "Plain",
+          "label": "The guide disappears",
+          "locator": "XII.639–649",
+          "note": "Below the cliff the couple look back at the armed entrance. They leave the garden together and continue through Eden.",
+          "refs": [0],
+          "links": [
+            { "label": "The final steps", "hash": "#paradise-lost-timeline?event=exit" }
+          ]
+        }
+      ],
+      "tint": "#516838",
+      "stops": ["The bower", "Highest hill", "The bower", "Eastern gate", "Plain"],
       "refs": [0],
       "major": true
     }

@@ -1,6 +1,383 @@
 {
   "title": "Le Morte d’Arthur",
-  "sources": ["https://www.gutenberg.org/cache/epub/1252/pg1252.txt"],
-  "limits": "Kinship around the Grail reports. Bors stands with the messages he carries. His position gives no degree of cousinship. The lines to Galahad name his parents without implying marriage.",
-  "routes": []
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/1252/pg1252.txt",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251.txt",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part01",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part02",
+    "https://www.gutenberg.org/cache/epub/1251/pg1251-images.html#part03",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part10",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part11",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part13",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part20",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part21",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part17"
+  ],
+  "limits": "The cards follow two family groups. Their heights allow room for the messages and do not date births. Elaine of Garlot’s descent from Igraine is inferred from the sisters in I.2. The lines to Galahad name his parents without implying marriage. The threads follow claims, feuds and testimony in narrative order.",
+  "routes": [
+    {
+      "name": "Who may claim the crown?",
+      "tint": "#754889",
+      "note": "Uther leaves a son with a claim. A sword reaches the wrong hands first, and an oath in the foster household settles whose feat it was.",
+      "major": true,
+      "refs": [1, 2],
+      "visits": [
+        {
+          "id": "sword/blessing",
+          "place": "Uther",
+          "label": "The dying king",
+          "locator": "Volume I · I.4 · L1251–1258",
+          "refs": [1, 2],
+          "note": "Merlin asks the king to speak before the barons. Uther bids his son claim the crown."
+        },
+        {
+          "id": "sword/errand",
+          "place": "Arthur",
+          "label": "A sword for Kay",
+          "locator": "Volume I · I.5 · L1315–1322",
+          "refs": [1, 2],
+          "note": "Arthur pulls the sword out of the stone to equip his foster brother for the jousts."
+        },
+        {
+          "id": "sword/claim",
+          "place": "Kay",
+          "label": "A rival claim",
+          "locator": "Volume I · I.5 · L1322–1328",
+          "refs": [1, 2],
+          "note": "Kay shows his father the sword and claims to be king until Ector makes him swear how he got it."
+        },
+        {
+          "id": "sword/oath",
+          "place": "Sir Ector",
+          "label": "A foster father’s price",
+          "locator": "Volume I · I.6 · L1352–1368",
+          "refs": [1, 2],
+          "note": "Ector explains Merlin’s charge and asks Arthur to make Kay seneschal."
+        },
+        {
+          "id": "sword/crown",
+          "place": "Arthur",
+          "label": "Pentecost",
+          "locator": "Volume I · I.7 · L1397–1409",
+          "refs": [1, 2],
+          "note": "The commons demand an end to delays. Arthur offers up the sword and takes the coronation oath."
+        },
+        {
+          "id": "sword/witness",
+          "place": "Igraine",
+          "label": "A name at last",
+          "locator": "Volume I · I.21 · L2283–2298",
+          "refs": [1, 2],
+          "note": "Only after the coronation does Igraine learn the name of the child she surrendered."
+        }
+      ],
+      "stops": ["Uther", "Arthur", "Kay", "Sir Ector", "Arthur", "Igraine"]
+    },
+    {
+      "name": "The feud over Lot",
+      "tint": "#9e3823",
+      "note": "The narrator, Gaheris and Lamorak disagree about the slayings. Gareth will have no part in his brothers’ revenge.",
+      "major": true,
+      "refs": [1, 3, 4, 0, 5],
+      "visits": [
+        {
+          "id": "feud/lot",
+          "place": "Lot",
+          "label": "A king falls",
+          "locator": "Volume I · II.10 · L3041–3051",
+          "refs": [1, 3],
+          "note": "The narrator describes Pellinore striking Lot’s head, then looks ahead to Gawaine’s revenge."
+        },
+        {
+          "id": "feud/seat",
+          "place": "King Pellinore",
+          "label": "Honoured at the Table",
+          "locator": "Volume I · III.4 · L3635–3646",
+          "refs": [1, 4],
+          "note": "Merlin seats Pellinore beside the vacancies in full view of Lot’s son."
+        },
+        {
+          "id": "feud/delay",
+          "place": "Gawaine",
+          "label": "Revenge postponed",
+          "locator": "Volume I · III.4 · L3644–3652",
+          "refs": [1, 4],
+          "note": "Gawaine wants to kill him. His brother Gaheris asks him to wait until they are away from court."
+        },
+        {
+          "id": "feud/mother",
+          "place": "Margawse",
+          "label": "An ambush",
+          "locator": "Volume II · X.24 · L2302–2316",
+          "refs": [0, 5],
+          "note": "The brothers summon their mother to lure Lamorak to her. Gaheris kills her."
+        },
+        {
+          "id": "feud/confession",
+          "place": "Gaheris",
+          "label": "Who killed Pellinore?",
+          "locator": "Volume II · X.24 · L2324–2329",
+          "refs": [0, 5],
+          "note": "Gaheris claims that both he and Gawaine killed the king. The earlier narrative assigned the blow to Gawaine."
+        },
+        {
+          "id": "feud/denial",
+          "place": "Lamorak",
+          "label": "Another killer named",
+          "locator": "Volume II · X.24 · L2329–2334",
+          "refs": [0, 5],
+          "note": "Lamorak says Balin killed Lot. His father’s death remains unavenged."
+        },
+        {
+          "id": "feud/refusal",
+          "place": "Gareth",
+          "label": "A brother stands apart",
+          "locator": "Volume II · X.58 · L4471–4482",
+          "refs": [0, 5],
+          "note": "Gareth tells Tristram he left his brothers’ company and wishes he had been there when Lamorak was slain."
+        }
+      ],
+      "stops": ["Lot", "King Pellinore", "Gawaine", "Margawse", "Gaheris", "Lamorak", "Gareth"]
+    },
+    {
+      "name": "The empty seat",
+      "tint": "#106266",
+      "note": "The Table passes through two generations. A father can give his son knighthood, but only the name on the seat can admit him.",
+      "major": true,
+      "refs": [1, 4, 0, 6, 7],
+      "visits": [
+        {
+          "id": "seat/gift",
+          "place": "Uther",
+          "label": "An earlier gift",
+          "locator": "Volume I · III.1 · L3520–3529",
+          "refs": [1, 4],
+          "note": "Leodegrance remembers receiving the Round Table from Arthur’s father."
+        },
+        {
+          "id": "seat/return",
+          "place": "Leodegrance",
+          "label": "A hundred knights",
+          "locator": "Volume I · III.1 · L3526–3533",
+          "refs": [1, 4],
+          "note": "The king sends the Table to Arthur in place of land."
+        },
+        {
+          "id": "seat/bride",
+          "place": "Guenever",
+          "label": "The wedding company",
+          "locator": "Volume I · III.2 · L3540–3558",
+          "refs": [1, 4],
+          "note": "When Guenever arrives, Arthur asks for fifty more knights. Merlin finds twenty-eight. The passage then singles out two vacant seats."
+        },
+        {
+          "id": "seat/prophecy",
+          "place": "Arthur",
+          "label": "A knight still unborn",
+          "locator": "Volume II · XI.1 · L6606–6619",
+          "refs": [0, 6],
+          "note": "An unnamed hermit tells Arthur that the knight destined for the Siege Perilous has yet to be conceived."
+        },
+        {
+          "id": "seat/child",
+          "place": "Elaine",
+          "label": "A mother’s prediction",
+          "locator": "Volume II · XI.3 · L6739–6756",
+          "refs": [0, 6],
+          "note": "As Launcelot discovers the enchantment, Elaine tells him that she carries his child."
+        },
+        {
+          "id": "seat/order",
+          "place": "Launcelot",
+          "label": "An abbey at prime",
+          "locator": "Volume II · XIII.1 · L8174–8188",
+          "refs": [0, 7],
+          "note": "Twelve nuns ask Launcelot to knight the boy they raised. He first asks Galahad if that is what he wants."
+        },
+        {
+          "id": "seat/name",
+          "place": "Galahad",
+          "label": "Beside his father",
+          "locator": "Volume II · XIII.4 · L8302–8311",
+          "refs": [0, 7],
+          "note": "Galahad occupies the seat bearing his name and sends a message to his grandfather Pelles."
+        }
+      ],
+      "stops": ["Uther", "Leodegrance", "Guenever", "Arthur", "Elaine", "Launcelot", "Galahad"]
+    },
+    {
+      "name": "The brothers divide",
+      "tint": "#8c4a2a",
+      "note": "Three brothers oppose the accusation. When two die in the rescue, the third changes sides.",
+      "major": true,
+      "refs": [0, 8],
+      "visits": [
+        {
+          "id": "rescue/accuser",
+          "place": "Agravaine",
+          "label": "An open charge",
+          "locator": "Volume II · XX.1 · L14974–14986",
+          "refs": [0, 8],
+          "note": "Agravaine insists that silence about the queen and Launcelot shames them all."
+        },
+        {
+          "id": "rescue/ally",
+          "place": "Mordred",
+          "label": "One ally",
+          "locator": "Volume II · XX.1 · L14982–14992",
+          "refs": [0, 8],
+          "note": "Mordred alone offers to join Agravaine."
+        },
+        {
+          "id": "rescue/loyalty",
+          "place": "Gareth",
+          "label": "An old obligation",
+          "locator": "Volume II · XX.1 · L15004–15013",
+          "refs": [0, 8],
+          "note": "Gareth refuses to speak against the man who knighted him. He leaves with Gaheris and Gawaine."
+        },
+        {
+          "id": "rescue/unarmed",
+          "place": "Gaheris",
+          "label": "The command",
+          "locator": "Volume II · XX.8 · L15439–15448",
+          "refs": [0, 8],
+          "note": "He and Gareth reluctantly agree to attend Guenever’s punishment without armour."
+        },
+        {
+          "id": "rescue/press",
+          "place": "Launcelot",
+          "label": "In the crowd",
+          "locator": "Volume II · XX.8 · L15470–15484",
+          "refs": [0, 8],
+          "note": "Launcelot kills Gaheris and Gareth without seeing them, then takes Guenever away."
+        },
+        {
+          "id": "rescue/oath",
+          "place": "Gawaine",
+          "label": "A vow of war",
+          "locator": "Volume II · XX.10 · L15573–15589",
+          "refs": [0, 8],
+          "note": "The king repeats what he heard. Gawaine demands war even after hearing that Launcelot failed to recognize his brothers."
+        }
+      ],
+      "stops": ["Agravaine", "Mordred", "Gareth", "Gaheris", "Launcelot", "Gawaine"]
+    },
+    {
+      "name": "The ruler left behind",
+      "tint": "#605087",
+      "note": "The king delegates rule to his son. Mordred engineers his own election, and the closing choice of Constantine comes much later.",
+      "major": true,
+      "refs": [0, 8, 9],
+      "visits": [
+        {
+          "id": "rule/departure",
+          "place": "Arthur",
+          "label": "At Cardiff",
+          "locator": "Volume II · XX.19 · L16187–16196",
+          "refs": [0, 8],
+          "note": "Arthur entrusts both England and Guenever to Mordred while he pursues Launcelot overseas."
+        },
+        {
+          "id": "rule/letters",
+          "place": "Mordred",
+          "label": "Reports of a death",
+          "locator": "Volume II · XXI.1 · L16501–16509",
+          "refs": [0, 9],
+          "note": "Mordred has letters made announcing Arthur’s death. Parliament chooses him and he is crowned at Canterbury."
+        },
+        {
+          "id": "rule/tower",
+          "place": "Guenever",
+          "label": "An apparent assent",
+          "locator": "Volume II · XXI.1 · L16507–16517",
+          "refs": [0, 9],
+          "note": "She obtains leave to buy wedding goods. In London she fortifies the Tower against Mordred."
+        },
+        {
+          "id": "rule/appeal",
+          "place": "Gawaine",
+          "label": "A half-brother’s letter",
+          "locator": "Volume II · XXI.2 · L16625–16639",
+          "refs": [0, 9],
+          "note": "Gawaine asks Launcelot to come back to save Arthur from Mordred."
+        },
+        {
+          "id": "rule/father",
+          "place": "Arthur",
+          "label": "The spear and sword",
+          "locator": "Volume II · XXI.4 · L16788–16801",
+          "refs": [0, 9],
+          "note": "Arthur kills his son and falls unconscious from Mordred’s sword stroke."
+        },
+        {
+          "id": "rule/election",
+          "place": "Constantine",
+          "label": "A later choice",
+          "locator": "Volume II · XXI.13 · L17308–17321",
+          "refs": [0, 9],
+          "note": "The election follows Launcelot’s burial. Bors and his fellow knights decline the new king’s invitation to stay."
+        }
+      ],
+      "stops": ["Arthur", "Mordred", "Guenever", "Gawaine", "Arthur", "Constantine"]
+    },
+    {
+      "name": "What the cousins carry",
+      "tint": "#355b9c",
+      "note": "One generation leaves its account in the hands of another. Follow the letter and the last greetings to Launcelot.",
+      "major": true,
+      "refs": [0, 10],
+      "visits": [
+        {
+          "id": "word/sister",
+          "place": "Percivale’s sister",
+          "label": "A burial requested",
+          "locator": "Volume II · XVII.11 · L11614–11621",
+          "refs": [0, 10],
+          "note": "The dying woman asks her brother to lay her body at Sarras."
+        },
+        {
+          "id": "word/letter",
+          "place": "Percivale",
+          "label": "Her deeds in writing",
+          "locator": "Volume II · XVII.11 · L11628–11632",
+          "refs": [0, 10],
+          "note": "He puts his account in his sister’s right hand."
+        },
+        {
+          "id": "word/reader",
+          "place": "Launcelot",
+          "label": "The first report",
+          "locator": "Volume II · XVII.17 · L11951–11959",
+          "refs": [0, 10],
+          "note": "The letter and his son’s account let him answer Arthur’s questions before the companions return."
+        },
+        {
+          "id": "word/farewell",
+          "place": "Galahad",
+          "label": "A promise recalled",
+          "locator": "Volume II · XVII.22 · L12270–12277",
+          "refs": [0, 10],
+          "note": "At Sarras Galahad entrusts Bors with a last message for his father."
+        },
+        {
+          "id": "word/cousin",
+          "place": "Bors",
+          "label": "Two greetings",
+          "locator": "Volume II · XVII.23 · L12314–12318",
+          "refs": [0, 10],
+          "note": "Bors speaks also for Percivale. He reminds Launcelot of his promise to Galahad."
+        },
+        {
+          "id": "word/reply",
+          "place": "Launcelot",
+          "label": "An embrace",
+          "locator": "Volume II · XVII.23 · L12319–12325",
+          "refs": [0, 10],
+          "note": "Launcelot acknowledges the promise, embraces his cousin and offers his help."
+        }
+      ],
+      "stops": ["Percivale’s sister", "Percivale", "Launcelot", "Galahad", "Bors", "Launcelot"]
+    }
+  ]
 }

@@ -1,6 +1,138 @@
 {
   "title": "Oedipus at Colonus",
-  "sources": ["https://www.gutenberg.org/cache/epub/31/pg31.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/31/pg31.txt",
+    "Sophocles, Oedipus at Colonus, trans. Francis Storr (1912), Ismene’s news, the king’s defence of his marriage and the curse on his sons · Gutenberg 31, file lines 3884–3908, 5269–5279, 5763–5865, 5880–5953",
+    "Sophocles, Oedipus at Colonus, trans. Francis Storr (1912), the kings of Athens and the trust withheld from the daughters · Gutenberg 31, file lines 3271–3276, 4384–4442, 4560–4572, 6131–6147, 6258–6275, 6538–6584"
+  ],
   "limits": "Francis Storr translation · Gutenberg 31 · File lines. The messenger sees Theseus when he looks back. He misses the departure itself. The daughters never learn the place.",
-  "routes": []
+  "routes": [
+    {
+      "name": "The elder son’s claim",
+      "note": "Storr 3884–3908, 5763–5865, 5880–5953 · Ismene’s news meets the exile’s account of his title, his marriage and the army he refuses to recall.",
+      "visits": [
+        {
+          "id": "rivals/ismene",
+          "place": "Ismene",
+          "label": "The first arrangement",
+          "locator": "Storr · lines 3884–3896",
+          "refs": [0, 1],
+          "note": "The brothers at first wanted to leave the throne to Creon, Ismene says. Each now wants it himself."
+        },
+        {
+          "id": "rivals/eteocles",
+          "place": "Eteocles",
+          "label": "The younger brother rules",
+          "locator": "Storr · lines 3897–3905, 5765–5772",
+          "refs": [0, 1],
+          "note": "Ismene says the younger expelled the elder. Polyneices credits his brother’s popularity with securing the throne."
+        },
+        {
+          "id": "rivals/polyneices",
+          "place": "Polyneices",
+          "label": "The birthright",
+          "locator": "Storr · lines 5763–5772, 5918–5920",
+          "refs": [0, 1],
+          "note": "Polyneices grounds his claim in seniority. Yielding now would mean enduring a younger brother’s contempt."
+        },
+        {
+          "id": "rivals/bride",
+          "place": "Argive bride",
+          "label": "A new household",
+          "locator": "Storr · lines 5773–5778",
+          "refs": [0, 1],
+          "note": "In Argos the displaced son married into a reigning house. His account moves straight from the marriage to raising an army."
+        },
+        {
+          "id": "rivals/adrastus",
+          "place": "Adrastus",
+          "label": "The reach of the alliance",
+          "locator": "Storr · lines 5774–5798",
+          "refs": [0, 1],
+          "note": "Polyneices names the Argive king as his wife’s father. When he lists the seven commanders, he counts himself last and leaves Adrastus off the list."
+        },
+        {
+          "id": "rivals/oedipus",
+          "place": "Oedipus",
+          "label": "The father’s bequest",
+          "locator": "Storr · lines 5799–5815, 5829–5865",
+          "refs": [0, 1],
+          "note": "Promised restoration, Oedipus charges his petitioner with having expelled him while in power. He bequeaths a curse that each brother will kill the other."
+        },
+        {
+          "id": "rivals/antigone",
+          "place": "Antigone",
+          "label": "A burial requested",
+          "locator": "Storr · lines 5886–5910, 5932–5953",
+          "refs": [0, 1],
+          "note": "Polyneices asks his sisters to bury him if the curse takes effect. Antigone begs him to turn the army back. He refuses to tell his troops what he heard."
+        }
+      ],
+      "stops": ["Ismene", "Eteocles", "Polyneices", "Argive bride", "Adrastus", "Oedipus", "Antigone"],
+      "refs": [0, 1],
+      "major": true,
+      "tint": "#a54230"
+    },
+    {
+      "name": "The trust that bypasses the daughters",
+      "note": "Storr 3271–3272, 4423–4442, 6131–6147, 6258–6275, 6538–6584 · At Athens the father secures protection for his children and reserves another gift for the city.",
+      "visits": [
+        {
+          "id": "trust/aegeus",
+          "place": "Aegeus",
+          "label": "The late king",
+          "locator": "Storr · lines 3271–3276",
+          "refs": [0, 2],
+          "note": "Oedipus learns the ruler’s identity through his father’s name and asks for a messenger to summon him."
+        },
+        {
+          "id": "trust/theseus",
+          "place": "Theseus",
+          "label": "The son can grant asylum",
+          "locator": "Storr · lines 4384–4399, 4560–4572",
+          "refs": [0, 2],
+          "note": "The elders announce the son of Aegeus. Theseus offers Oedipus citizenship and a choice of where to stay."
+        },
+        {
+          "id": "trust/oedipus",
+          "place": "Oedipus",
+          "label": "A gift after death",
+          "locator": "Storr · lines 4423–4442, 6131–6144",
+          "refs": [0, 2],
+          "note": "Oedipus offers his own body. Its resting place can protect Athens, provided even his daughters remain ignorant of it."
+        },
+        {
+          "id": "trust/heir",
+          "place": "Chosen heir",
+          "label": "One person in each succession",
+          "locator": "Storr · lines 6140–6147",
+          "refs": [0, 2],
+          "note": "Theseus may tell one chosen successor, who must pass the secret on in turn. No recipient is named or shown taking possession."
+        },
+        {
+          "id": "trust/ismene",
+          "place": "Ismene",
+          "label": "The pledge of hands",
+          "locator": "Storr · lines 6258–6275",
+          "refs": [0, 2],
+          "note": "Ismene and her sister are to exchange right hands with Theseus. He pledges his care before their father dismisses them both."
+        },
+        {
+          "id": "trust/antigone",
+          "place": "Antigone",
+          "label": "The promise enforced",
+          "locator": "Storr · lines 6538–6584",
+          "refs": [0, 2],
+          "note": "Theseus denies Antigone a visit to the site. She asks instead to go home to try to end the quarrel over Thebes.",
+          "links": [
+            { "label": "What Theseus must withhold", "hash": "#theban-plays?item=refusal" }
+          ]
+        }
+      ],
+      "stops": ["Aegeus", "Theseus", "Oedipus", "Chosen heir", "Ismene", "Antigone"],
+      "refs": [0, 2],
+      "major": true,
+      "tint": "#2b6665"
+    }
+  ]
 }

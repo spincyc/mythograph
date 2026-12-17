@@ -1,21 +1,26 @@
 {
   "title": "Eyes of the Void",
-  "limits": "Havaer remembers the return in chapter one. Publishers Weekly locates the laboratory. SuperSummary supplies the Temple and the nursery. The intervening route remains unknown.",
-  "sources": ["https://www.publishersweekly.com/9780316705875", "https://www.supersummary.com/eyes-of-the-void/summary/"],
+  "limits": "Chapter 1 follows Havaer. Publishers Weekly locates the laboratory. Check the Temple, the nursery and the fragment in orbit against the full novel. The publisher’s description gives context for the return but cannot confirm those later episodes.",
+  "sources": [
+    "https://www.publishersweekly.com/9780316705875",
+    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/eyes-of-the-void/9781529051957",
+    "https://bingebooks.com/book/eyes-of-the-void",
+    "https://adriantchaikovsky.com/the-final-architects-shards-of-earth-eyes-of-the-voice-by-adrian-tchaikovsky.html"
+  ],
   "routes": [
     {
       "name": "Idris under guard",
-      "note": "The Temple leaves Arc Pallator. The next known site is the laboratory. The lift into orbit follows the observation.",
+      "note": "Publishers Weekly identifies the planned investigation and the laboratory. The reported Temple and orbital fragment need confirmation.",
+      "stops": ["Arc Pallator", "The Temple", "Criccieth’s Hell", "In orbit"],
       "major": true,
-      "refs": [0, 1],
       "visits": [
         {
           "id": "signal/ruins",
           "place": "Arc Pallator",
           "label": "Arc Pallator",
           "locator": "Publishers Weekly · The investigation of Originator ruins",
-          "refs": [0, 1],
-          "note": "The review gives Idris’s intended destination. In the guide he reaches the ruins, where he feels their pressure on unspace.",
+          "refs": [0],
+          "note": "The review gives Arc Pallator as the intended site of Idris’s investigation. It supplies no direct course from there to the laboratory.",
           "links": [
             { "label": "Arc Pallator", "hash": "#final-architecture-signals?item=ruins" }
           ]
@@ -23,10 +28,13 @@
         {
           "id": "signal/temple",
           "place": "The Temple",
-          "label": "Taken captive",
-          "locator": "SuperSummary · The evacuation of Arc Pallator",
-          "refs": [1],
-          "note": "Emmaneth takes Idris from his first captors and carries him into the Temple. The Essiel send the building itself off the planet. The account leaves a gap before the laboratory."
+          "label": "Taken captive?",
+          "locator": "Eyes of the Void · Check the evacuation of Arc Pallator, Emmaneth and the Temple",
+          "refs": [1, 0],
+          "note": "The review confirms the abduction. Does Emmaneth carry Idris into the Temple? Do the Essiel launch it, and if so, where does it go?",
+          "links": [
+            { "label": "Taken captive?", "hash": "#final-architecture-timeline?event=temple" }
+          ]
         },
         {
           "id": "signal/lab",
@@ -42,13 +50,208 @@
         {
           "id": "signal/orbit",
           "place": "In orbit",
-          "label": "A fragment rises",
-          "locator": "SuperSummary · The failing installation",
+          "label": "A fragment rises?",
+          "locator": "Eyes of the Void · Check the escape from the failing installation",
           "refs": [1],
-          "note": "Only later does part of the laboratory move. The guide describes Idris lifting a piece of the installation into orbit as radiation threatens the occupants."
+          "note": "Does Idris lift a fragment of the laboratory into orbit to escape radiation? If so, how long after the dive? The publisher’s description leaves both questions open.",
+          "links": [
+            { "label": "A fragment rises?", "hash": "#final-architecture-timeline?event=orbit" }
+          ]
         }
       ],
-      "stops": ["Arc Pallator", "The Temple", "Criccieth’s Hell", "In orbit"]
+      "refs": [0, 1]
+    },
+    {
+      "name": "Havaer’s search",
+      "note": "Havaer leaves the Griper, checks for familiar faces and finds that his rivals are a step ahead.",
+      "stops": ["Hismin’s Moon", "Griper", "Airlock", "Drill 17", "Skaggerak"],
+      "major": true,
+      "visits": [
+        {
+          "id": "signal/drill",
+          "place": "Hismin’s Moon",
+          "label": "Havaer scans the docks",
+          "locator": "Chapter 1 · Drill 17 on Hismin’s Moon",
+          "refs": [2],
+          "note": "As the Griper comes in to land, Havaer recognises the Vulture God among the ships at Drill 17.",
+          "links": [
+            { "label": "Havaer scans the docks", "hash": "#final-architecture-timeline?event=drill" }
+          ]
+        },
+        {
+          "id": "signal/pad",
+          "place": "Griper",
+          "label": "A neighbouring pad",
+          "locator": "Chapter 1 · Kenyon negotiates a landing place",
+          "refs": [2],
+          "note": "Kenyon gets the Griper a nearby pad. On disembarking Havaer walks over to inspect the salvage ship. Finding the Vulture God here raises hopes of finding its old navigator.",
+          "links": [
+            { "label": "A neighbouring pad", "hash": "#final-architecture-timeline?event=pad" }
+          ]
+        },
+        {
+          "id": "signal/camera",
+          "place": "Airlock",
+          "label": "No trace of Idris",
+          "locator": "Chapter 1 · Paid access to Drill 17’s cameras",
+          "refs": [2],
+          "note": "Havaer picks out Olli in her Scorpion frame, Kittering and Solace. The cameras give him no sign of Idris or Kris. The team waits for him by the airlock.",
+          "links": [
+            { "label": "No trace of Idris", "hash": "#final-architecture-timeline?event=camera" }
+          ]
+        },
+        {
+          "id": "signal/market",
+          "place": "Drill 17",
+          "label": "The market above the mine",
+          "locator": "Chapter 1 · The team enters the public spaces",
+          "refs": [2],
+          "note": "Kenyon shares plans of the rig, marking their factor’s location. Havaer sees a Castigar of the war caste making its way through a crowd negotiating in several languages.",
+          "links": [
+            { "label": "The market above the mine", "hash": "#final-architecture-timeline?event=market" }
+          ]
+        },
+        {
+          "id": "signal/bar",
+          "place": "Skaggerak",
+          "label": "Olli has a head start",
+          "locator": "Chapter 1 · The Skaggerak, closing paragraphs of the sample",
+          "refs": [2],
+          "note": "Olli passes close enough to touch Havaer without noticing him. By the time Kenyon is negotiating for access to the seller, Olli, Kit and Solace are already on the move.",
+          "links": [
+            { "label": "Olli has a head start", "hash": "#final-architecture-timeline?event=bar" }
+          ]
+        }
+      ],
+      "refs": [2]
+    },
+    {
+      "name": "The leaked records",
+      "note": "Follow the change of hands in Laery’s account. The seller’s route after the packet ship remains unknown.",
+      "stops": ["Clerk", "Creditor", "Packet ship", "Broker"],
+      "major": true,
+      "visits": [
+        {
+          "id": "signal/clerk",
+          "place": "Clerk",
+          "label": "The clerk’s debts",
+          "locator": "Chapter 1 · Laery’s briefing, access to transcripts",
+          "refs": [2],
+          "note": "A clerk has access to confidential planning transcripts through a political office. Failed speculation sends the clerk down a chain of increasingly dubious lenders.",
+          "links": [
+            { "label": "The clerk’s debts", "hash": "#final-architecture-timeline?event=clerk" }
+          ]
+        },
+        {
+          "id": "signal/creditor",
+          "place": "Creditor",
+          "label": "Secrets as collateral",
+          "locator": "Chapter 1 · Laery names the recipient of the leak",
+          "refs": [2],
+          "note": "Havaer suspects a rival government. Laery tells him it was a creditor who took the records as security for a debt.",
+          "links": [
+            { "label": "Secrets as collateral", "hash": "#final-architecture-timeline?event=creditor" }
+          ]
+        },
+        {
+          "id": "signal/packet",
+          "place": "Packet ship",
+          "label": "Into the borderlands",
+          "locator": "Chapter 1 · Laery identifies a packet ship",
+          "refs": [2],
+          "note": "The transcripts get aboard a packet ship bound for Nillitik in the shadow border. Havaer knows this world from earlier missions.",
+          "links": [
+            { "label": "Into the borderlands", "hash": "#final-architecture-timeline?event=packet" }
+          ]
+        },
+        {
+          "id": "signal/sale",
+          "place": "Broker",
+          "label": "A forced sale",
+          "locator": "Chapter 1 · Laery’s retrieval order and the broker at the Skaggerak",
+          "refs": [2],
+          "note": "After Nillitik’s loss, the records surface on the market. Laery wants them back sealed. Kenyon negotiates with a broker on Hismin’s Moon. The intervening chain of custody is missing.",
+          "links": [
+            { "label": "A forced sale", "hash": "#final-architecture-timeline?event=sale" }
+          ]
+        }
+      ],
+      "refs": [2]
+    },
+    {
+      "name": "The renewed attacks",
+      "note": "Read the order of Havaer’s reports. The separate targets give no continuous flight path. News of Cirixia is already months old.",
+      "stops": ["Far Lux", "Berlenhof again", "Ossa", "Nillitik", "Joint colony", "Cirixia"],
+      "major": true,
+      "visits": [
+        {
+          "id": "signal/return",
+          "place": "Far Lux",
+          "label": "Far Lux again",
+          "locator": "Chapter 1 · Havaer on the first renewed attack",
+          "refs": [2, 1, 3],
+          "note": "Havaer puts about half a century between the encounters at Far Lux. Pan Macmillan gives forty years of absence. The author’s description gives eighty years of peace. None fixes a date.",
+          "links": [
+            { "label": "Far Lux again", "hash": "#final-architecture-timeline?event=return" }
+          ]
+        },
+        {
+          "id": "signal/hugh",
+          "place": "Berlenhof again",
+          "label": "A reprieve for Berlenhof",
+          "locator": "Chapter 1 · Reams’s update, the failure of the relics",
+          "refs": [2],
+          "note": "Berlenhof survives the renewed attack. Havaer has heard that the Partheni vessel carrying Telemmier lost the artefacts meant to shield it and the ship itself came under attack.",
+          "links": [
+            { "label": "A reprieve for Berlenhof", "hash": "#final-architecture-timeline?event=hugh" }
+          ]
+        },
+        {
+          "id": "signal/ossa",
+          "place": "Ossa",
+          "label": "Ossa falls",
+          "locator": "Chapter 1 · Reams’s update, losses since Berlenhof",
+          "refs": [2],
+          "note": "Ossa heads the list of further losses. The order in which Havaer recounts the attacks cannot identify a single attacking vessel or its course.",
+          "links": [
+            { "label": "Ossa falls", "hash": "#final-architecture-timeline?event=ossa" }
+          ]
+        },
+        {
+          "id": "signal/nillitik",
+          "place": "Nillitik",
+          "label": "A spiral on the border",
+          "locator": "Chapter 1 · The fate of Nillitik",
+          "refs": [2],
+          "note": "An Architect twists the airless world into a spiral. Fewer than a hundred of the ten thousand present die. Almost everyone has transport. Loss of the market still scatters goods and secrets.",
+          "links": [
+            { "label": "A spiral on the border", "hash": "#final-architecture-timeline?event=nillitik" }
+          ]
+        },
+        {
+          "id": "signal/joint",
+          "place": "Joint colony",
+          "label": "A world without a name",
+          "locator": "Chapter 1 · Reams’s update, the joint colony",
+          "refs": [2],
+          "note": "An Architect turns up above a Colonial and Castigar settlement whose founders have yet to agree a name. The report leaves the fate of the colony open.",
+          "links": [
+            { "label": "A world without a name", "hash": "#final-architecture-timeline?event=joint" }
+          ]
+        },
+        {
+          "id": "signal/cirixia",
+          "place": "Cirixia",
+          "label": "News from the Hegemony",
+          "locator": "Chapter 1 · Reams forwards a months-old report",
+          "refs": [2],
+          "note": "At Drill 17 the party slows to read the news of Cirixia. Months have gone by since the loss of this Hegemonic world. Where the report comes in the account cannot date the attack.",
+          "links": [
+            { "label": "News from the Hegemony", "hash": "#final-architecture-timeline?event=cirixia" }
+          ]
+        }
+      ],
+      "refs": [2, 1, 3]
     }
   ]
 }

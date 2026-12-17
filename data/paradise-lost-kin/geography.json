@@ -1,100 +1,484 @@
 {
   "chart": "genealogy",
-  "note": "Start with Satan. The line to Sin makes Death his grandson. The first incest mark makes Death his son as well. Sin describes the second union as rape. Sin and Death guard the gates in Book II and build the bridge together in Book X.",
-  "sources": ["https://www.gutenberg.org/cache/epub/26/pg26.txt"],
-  "cartouche": [700, 58],
+  "note": "Start with Satan. The line to Sin makes Death his grandson. The first incest mark makes Death his son as well. Sin describes the second union as rape. Follow Adam’s children from the altar to the ark, then read Michael’s account of the promised heir. Broken arrows pass over unnamed generations.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/26/pg26.txt",
+    "John Milton, Paradise Lost, Gutenberg 26, II.646–659, 727–870 · Sin names the three generations and chooses whom to obey",
+    "John Milton, Paradise Lost, Gutenberg 26, III.212–250, 280–319 · The Son offers his life and the Father names a second root",
+    "John Milton, Paradise Lost, Gutenberg 26, IV.449–492, 723–735 · Eve’s first memory and the couple’s prayer for children",
+    "John Milton, Paradise Lost, Gutenberg 26, V.601–615, 657–670 · The Son’s elevation and Satan’s envy",
+    "John Milton, Paradise Lost, Gutenberg 26, VIII.458–499 · Adam’s account of the rib and the marriage",
+    "John Milton, Paradise Lost, Gutenberg 26, X.175–192, 490–504, 979–991, 1029–1044 · The two seeds and the debate over posterity",
+    "John Milton, Paradise Lost, Gutenberg 26, X.230–273, 301–420, 585–639 · The builders’ commission and its limit",
+    "John Milton, Paradise Lost, Gutenberg 26, XI.422–468, 574–627, 665–711 · Brothers at the altar, the marriages and their children",
+    "John Milton, Paradise Lost, Gutenberg 26, XI.719–737, 808–823, 861–900 · The household in the ark and the covenant",
+    "John Milton, Paradise Lost, Gutenberg 26, XII.6–24, 101–172, 258–269 · The second stock, Abraham, Isaac and Israel",
+    "John Milton, Paradise Lost, Gutenberg 26, XII.315–382, 391–435, 620–623 · David’s throne, the virgin and the promised Son"
+  ],
+  "cartouche": [700, 51],
   "nodes": [
     {
       "id": "satan",
       "name": "Satan",
       "epithet": "Father twice over",
-      "kind": "person",
+      "at": [134, 197],
+      "generation": 0,
       "house": "traveller",
-      "w": 246,
-      "h": 94,
+      "kind": "person",
+      "w": 177,
+      "h": 73,
       "size": 18,
       "major": true,
       "solid": false,
-      "locator": "II.737–746, 815–822 · X.384–390",
-      "note": "At first Satan denies knowing either guard. After Sin speaks, he calls her daughter. On his return he acknowledges both his ties to Death.",
-      "refs": [0],
-      "at": [501, 186],
-      "generation": 0
+      "locator": "II.737–746, 815–822 · V.657–670 · X.384–390",
+      "note": "The honour paid to the Son stirs Satan’s envy. He denies knowing either guard at first. After Sin speaks he calls her daughter. On his return he acknowledges both his ties to Death.",
+      "refs": [0, 1, 4, 7]
     },
     {
       "id": "sin",
       "name": "Sin",
       "epithet": "Daughter of Satan",
-      "kind": "person",
+      "at": [346, 367],
+      "generation": 1,
       "house": "keepers",
-      "w": 246,
-      "h": 94,
+      "kind": "person",
+      "w": 177,
+      "h": 73,
       "size": 18,
       "major": true,
       "solid": true,
-      "locator": "II.746–779, 871–889",
-      "note": "Sin says she sprang armed from Satan’s head at the rebel assembly. Cast down with the host, she received the key and the charge to keep the gates shut.",
-      "refs": [0],
-      "at": [899, 372],
-      "generation": 1
+      "locator": "II.746–779, 850–889 · X.230–263",
+      "note": "Sin says she sprang armed from Satan’s head at the rebel assembly. Cast down with the host, she received the key and the charge to keep the gates shut. She claims her father has the stronger right to her obedience.",
+      "refs": [0, 1, 7]
     },
     {
       "id": "death",
       "name": "Death",
       "epithet": "Son and grandson",
-      "kind": "person",
+      "at": [134, 537],
+      "generation": 2,
       "house": "keepers",
-      "w": 246,
-      "h": 94,
+      "kind": "person",
+      "w": 177,
+      "h": 73,
       "size": 18,
       "major": true,
       "solid": true,
-      "locator": "II.778–805 · X.293–300, 384",
+      "locator": "II.778–805 · X.264–300, 384",
       "note": "Sin says she bore Satan’s child after the fall from Heaven. Her son turns on her. Later the two guards build together, and Death uses his mace to harden the earth they gather.",
-      "refs": [0],
-      "at": [501, 578],
-      "generation": 2
+      "refs": [0, 1, 7]
     },
     {
       "id": "hounds",
       "name": "Hell-hounds",
-      "epithet": "Children of Sin and Death",
-      "kind": "animal",
+      "epithet": "Born again each hour",
+      "at": [346, 707],
+      "generation": 3,
       "house": "hounds",
-      "w": 246,
-      "h": 94,
+      "kind": "animal",
+      "w": 177,
+      "h": 73,
       "size": 18,
       "major": true,
       "solid": false,
       "locator": "II.650–659, 790–805",
       "note": "Sin says Death raped her and fathered the hounds. They keep returning to her womb, gnaw at her and break out again. Milton gives no fixed number.",
-      "refs": [0],
-      "at": [899, 796],
-      "generation": 3
+      "refs": [0, 1]
+    },
+    {
+      "id": "adam",
+      "name": "Adam",
+      "epithet": "The first father",
+      "at": [580, 197],
+      "generation": 0,
+      "house": "garden",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "VIII.458–499 · X.1029–1044",
+      "note": "Adam recalls seeing his own rib become his companion while he slept. After the Fall he argues that only by having children can they hope to see the serpent defeated.",
+      "refs": [0, 5, 6]
+    },
+    {
+      "id": "eve",
+      "name": "Eve",
+      "epithet": "Mother of the race",
+      "at": [794, 197],
+      "generation": 0,
+      "house": "garden",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "IV.449–492 · X.979–991 · XII.620–623",
+      "note": "A voice leads Eve away from her reflection toward the man with whom she will have children. To spare them Death she later proposes childlessness. As she leaves Eden she counts the promised seed her consolation.",
+      "refs": [0, 3, 6, 11]
+    },
+    {
+      "id": "reaper",
+      "name": "The reaper",
+      "epithet": "His sheaf refused",
+      "at": [580, 357],
+      "generation": 1,
+      "house": "tents",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XI.429–447, 454–459",
+      "note": "The reaper presents grain as it comes to hand. When heavenly fire passes over his gift, envy drives him to strike his brother with a stone. Michael identifies their kinship only after Adam has seen the blow.",
+      "refs": [0, 8]
+    },
+    {
+      "id": "shepherd",
+      "name": "The shepherd",
+      "epithet": "His offering accepted",
+      "at": [794, 357],
+      "generation": 1,
+      "house": "garden",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XI.436–466",
+      "note": "He chooses the best firstlings from the flock. Adam struggles to reconcile the fire of acceptance with the sight of the shepherd dying. Michael tells him that faith retains its reward.",
+      "refs": [0, 8]
+    },
+    {
+      "id": "daughters",
+      "name": "Women in tents",
+      "epithet": "The reaper’s line",
+      "at": [580, 517],
+      "house": "tents",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XI.581–592, 607–621",
+      "note": "Women come out from the tents dancing to the harp. Michael traces the tents and their daughters to the brother who killed. The intervening generations go unnamed.",
+      "refs": [0, 8]
+    },
+    {
+      "id": "hillmen",
+      "name": "Men of the hills",
+      "epithet": "Called sons of God",
+      "at": [794, 517],
+      "house": "garden",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XI.574–592, 621–627",
+      "note": "These men come down from the hills devoted to worship and peace. Michael attributes their title to their religious lives. He gives no pedigree that would make them the slain shepherd’s children.",
+      "refs": [0, 8]
+    },
+    {
+      "id": "giants",
+      "name": "Giants",
+      "epithet": "Fame through war",
+      "at": [687, 677],
+      "house": "tents",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XI.674–699",
+      "note": "Adam sees mass slaughter as the multiplication of the first brother’s crime. Michael identifies the warriors as children of the marriages Adam had thought so promising.",
+      "refs": [0, 8]
+    },
+    {
+      "id": "seventh",
+      "name": "The seventh",
+      "epithet": "Taken up alive",
+      "at": [687, 837],
+      "generation": 6,
+      "house": "garden",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XI.665–671, 700–710",
+      "note": "The man who speaks for justice vanishes in a cloud. Michael counts him seventh from Adam and describes his exemption from death. His immediate parents remain unnamed.",
+      "refs": [0, 8]
+    },
+    {
+      "id": "builder",
+      "name": "Ark-builder",
+      "epithet": "One just man",
+      "at": [1038, 182],
+      "house": "ark",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XI.719–737, 808–823, 861–878 · XII.6–17",
+      "note": "He preaches repentance, builds and boards last with his household. Adam sees a whole world grow again from one man. Michael calls this a second stock as he changes from vision to speech.",
+      "refs": [0, 9, 10]
+    },
+    {
+      "id": "wife",
+      "name": "His wife",
+      "epithet": "Among the last aboard",
+      "at": [1252, 182],
+      "house": "ark",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XI.735–737, 818–823",
+      "note": "Michael’s account of the boarding counts the four wives together. The builder’s wife enters as part of the household that the ark is to save. The poem gives her no individual speech in this scene.",
+      "refs": [0, 9]
+    },
+    {
+      "id": "wives",
+      "name": "Their wives",
+      "epithet": "Three marriages",
+      "at": [1038, 278],
+      "house": "ark",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XI.735–737, 861–867 · XII.6–17",
+      "note": "Along with the builder’s wife, these three women complete the eight human passengers. They descend from the vessel with the rest of the household that will people the earth again.",
+      "refs": [0, 9, 10]
+    },
+    {
+      "id": "sons",
+      "name": "Three sons",
+      "epithet": "The second stock",
+      "at": [1252, 278],
+      "house": "ark",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XI.735–737 · XII.13–24, 101–104",
+      "note": "The father and his three sons enter with four wives. Michael later singles out one son for dishonouring his father. He leaves the sons unnamed.",
+      "refs": [0, 9, 10]
+    },
+    {
+      "id": "abraham",
+      "name": "Abraham",
+      "epithet": "Called out of Ur",
+      "at": [1252, 379],
+      "house": "promise",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XII.111–155",
+      "note": "Michael can see Abraham leave his father’s house. Adam has to listen. The gift of land to his descendants also carries the promise of a blessing to every nation.",
+      "refs": [0, 10]
+    },
+    {
+      "id": "isaac",
+      "name": "Isaac",
+      "epithet": "Abraham’s son",
+      "at": [1038, 379],
+      "house": "promise",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XII.151–155, 267–269",
+      "note": "At first Michael speaks only of a son and a grandson. He supplies Isaac’s name when he explains why the people who win Canaan are called Israel.",
+      "refs": [0, 10]
+    },
+    {
+      "id": "israel",
+      "name": "Israel",
+      "epithet": "Father of twelve sons",
+      "at": [1038, 480],
+      "house": "promise",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XII.153–164, 267–269",
+      "note": "The grandson goes down to Egypt during a famine. Michael makes the name Israel do double duty for the son of Isaac and for the people descended from him.",
+      "refs": [0, 10]
+    },
+    {
+      "id": "younger",
+      "name": "A younger son",
+      "epithet": "Second in Egypt",
+      "at": [1252, 480],
+      "house": "promise",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XII.155–163",
+      "note": "One of the twelve has risen to second place in Pharaoh’s realm. He invites his father to live there. The family’s refuge becomes a place of slavery under a later king.",
+      "refs": [0, 10]
+    },
+    {
+      "id": "david",
+      "name": "David",
+      "epithet": "The second king",
+      "at": [1038, 581],
+      "house": "royal",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XII.315–331, 344–347",
+      "note": "After the judges come kings. Michael names the second as the recipient of a promise about his throne. The promise survives the captivity in Babylon.",
+      "refs": [0, 11]
+    },
+    {
+      "id": "temple",
+      "name": "David’s heir",
+      "epithet": "Builder of the temple",
+      "at": [1252, 581],
+      "house": "royal",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "XII.331–343",
+      "note": "David’s immediate successor, famed for wealth and wisdom, moves the ark of God from tents to a temple. Michael distinguishes this son from the king foretold for the distant future.",
+      "refs": [0, 11]
+    },
+    {
+      "id": "mary",
+      "name": "Mary",
+      "epithet": "The second Eve",
+      "at": [1038, 709],
+      "house": "garden",
+      "kind": "person",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "X.179–191 · XII.368–382",
+      "note": "The narrator names Mary in an aside during the sentence on the serpent. When Michael speaks of a virgin mother, Adam recognizes her as his own descendant.",
+      "refs": [0, 6, 11]
+    },
+    {
+      "id": "father",
+      "name": "The Father",
+      "epithet": "The Most High",
+      "at": [1252, 709],
+      "house": "heaven",
+      "kind": "god",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "III.280–319 · V.601–615 · XII.368–371",
+      "note": "The Father declares his Son head of the angels. In the heavenly council he foresees the Son taking human nature and becoming the second root of restored humanity.",
+      "refs": [0, 2, 4, 11]
+    },
+    {
+      "id": "son",
+      "name": "The Son",
+      "epithet": "Heir to David’s throne",
+      "at": [1145, 837],
+      "house": "heaven",
+      "kind": "god",
+      "w": 177,
+      "h": 73,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "locator": "III.228–250, 282–298 · X.179–191 · XII.325–330, 358–382, 411–424",
+      "note": "The Son volunteers to die for humankind. Michael describes his future birth, the throne he inherits and his victory over death. This card gathers the speaker in Heaven and the child born of Mary.",
+      "refs": [0, 2, 6, 11]
     }
   ],
   "unions": [
     {
       "partners": ["satan", "sin"],
       "children": ["death"],
+      "at": [134, 367],
+      "busY": 452,
       "kind": "incest",
       "color": "#923426",
-      "weight": 5,
+      "weight": 4,
       "label": "Father and daughter",
-      "note": "II.763–767, 778–787 · Sin says that she conceived Death by her father in Heaven and bore him in Hell.",
-      "at": [501, 372],
-      "busY": 475
+      "note": "II.763–767, 778–787 · Sin says that she conceived Death by her father in Heaven and bore him in Hell."
     },
     {
       "partners": ["sin", "death"],
       "children": ["hounds"],
+      "at": [346, 537],
+      "busY": 622,
       "kind": "incest",
       "color": "#923426",
-      "weight": 5,
+      "weight": 4,
       "label": "Death rapes Sin",
-      "note": "II.790–805 · Sin names the assault and identifies her own son as the father of the hounds.",
-      "at": [899, 578],
-      "busY": 687
+      "note": "II.790–805 · Sin names the assault and identifies her own son as the father of the hounds."
+    },
+    {
+      "partners": ["adam", "eve"],
+      "children": ["reaper", "shepherd"],
+      "kind": "marriage",
+      "at": [687, 197],
+      "busY": 280,
+      "note": "IV.732–735 · VIII.485–499 · XI.454–455 · The pair pray for descendants. Michael calls the two men brothers born of Adam."
+    },
+    {
+      "partners": ["daughters", "hillmen"],
+      "children": ["giants"],
+      "kind": "marriage",
+      "at": [687, 517],
+      "busY": 597,
+      "note": "XI.587–592, 683–688 · One sign gathers the multiple weddings whose children Michael identifies as giants."
+    },
+    {
+      "partners": ["builder", "wife"],
+      "children": ["sons"],
+      "kind": "marriage",
+      "at": [1145, 182],
+      "busY": 230,
+      "note": "XI.735–737, 819–823 · The builder, his three sons and all four wives enter as one household. Milton gives no names here."
+    },
+    {
+      "partners": ["wives", "sons"],
+      "kind": "marriage",
+      "at": [1145, 278],
+      "note": "XI.735–737 · This sign gathers three couples aboard the ark. The poem gives no individual pairings."
     }
   ],
   "edges": [
@@ -102,9 +486,86 @@
       "from": "satan",
       "to": "sin",
       "kind": "parent",
-      "via": [[899,186]],
-      "label": "Daughter",
-      "note": "II.746–767 · Sin recalls her birth from Satan’s head. She says he saw his own likeness in her."
+      "note": "II.746–767 · Sin recalls her birth from Satan’s head. She says he saw his own likeness in her.",
+      "via": [[346,197]]
+    },
+    {
+      "from": "reaper",
+      "to": "daughters",
+      "kind": "ancestor",
+      "note": "XI.607–615 · Michael identifies the tents with the killer’s descendants."
+    },
+    {
+      "from": "adam",
+      "to": "seventh",
+      "kind": "ancestor",
+      "note": "XI.700–710 · The only explicit count here runs back to Adam.",
+      "via": [[465,197], [465,837]]
+    },
+    {
+      "from": "eve",
+      "to": "builder",
+      "kind": "ancestor",
+      "note": "IV.473–475 · XI.870–878 · Adam recognizes the survivors as part of the family Eve was told she would bear."
+    },
+    {
+      "from": "sons",
+      "to": "abraham",
+      "kind": "ancestor",
+      "note": "XII.6–17, 111–127 · Abraham belongs to the renewed human family. Michael gives no chain of intermediate fathers here."
+    },
+    {
+      "from": "abraham",
+      "to": "isaac",
+      "kind": "parent",
+      "note": "XII.151–155, 267–269 · Michael counts three generations including Abraham himself."
+    },
+    { "from": "isaac", "to": "israel", "kind": "parent", "note": "XII.267–269 · Israel is Isaac’s son." },
+    {
+      "from": "israel",
+      "to": "younger",
+      "kind": "parent",
+      "note": "XII.155–163 · Of twelve sons Michael singles out the one who invites his father to Egypt."
+    },
+    {
+      "from": "israel",
+      "to": "david",
+      "kind": "ancestor",
+      "note": "XII.267–269, 315–330 · Michael moves from Israel’s descendants in Canaan to the royal line."
+    },
+    {
+      "from": "david",
+      "to": "temple",
+      "kind": "parent",
+      "note": "XII.331–334 · David’s next son builds the temple."
+    },
+    {
+      "from": "eve",
+      "to": "mary",
+      "kind": "ancestor",
+      "note": "X.183 · XII.379–382, 620–623 · Mary descends from the first couple.",
+      "via": [[899,240], [899,709]]
+    },
+    {
+      "from": "david",
+      "to": "son",
+      "kind": "ancestor",
+      "note": "XII.323–330, 357–371 · The long succession ends in the Messiah’s claim to the throne.",
+      "via": [[1038,641], [1145,641], [1145,789]]
+    },
+    {
+      "from": "mary",
+      "to": "son",
+      "kind": "parent",
+      "note": "X.183 · XII.379–382 · Adam recognizes the virgin as the mother of the Son.",
+      "via": [[1038,785]]
+    },
+    {
+      "from": "father",
+      "to": "son",
+      "kind": "divine",
+      "note": "V.603–606 · XII.368–369 · Michael distinguishes the virgin mother from the power of the Most High.",
+      "via": [[1252,785]]
     }
   ],
   "vignettes": [
@@ -114,31 +575,28 @@
       "note": "At the gates Sin tells her father of her birth and the charge he wants her to break. Sin lifts the portcullis and turns the key. She can open the doors but has no power to shut them again.",
       "refs": [0],
       "marks": [
-        { "at": [187, 144], "text": "At the gate", "size": 35, "italic": false },
-        { "at": [187, 192], "text": "Sin recalls her birth.", "size": 21, "italic": true },
+        { "at": [240, 118], "text": "Sin at the gates", "size": 25, "italic": false },
         {
-          "path": "M204 336L219 336L219 440L248 440L248 454L235 454L235 469L248 469L248 488L219 488L219 500L204 500Z",
+          "path": "M79 658L87 658L87 704L102 704L102 712L96 712L96 719L102 719L102 728L87 728L87 734L79 734Z",
           "stroke": "pen",
           "weight": 1.2,
           "fill": "trim"
         },
         {
-          "path": "M256 316L255.1 324.8L252.6 333.2L248.4 341L242.8 347.8L236 353.4L228.2 357.6L219.8 360.1L211 361L202.2 360.1L193.8 357.6L186 353.4L179.2 347.8L173.6 341L169.4 333.2L166.9 324.8L166 316L166.9 307.2L169.4 298.8L173.6 291L179.2 284.2L186 278.6L193.8 274.4L202.2 271.9L211 271L219.8 271.9L228.2 274.4L236 278.6L242.8 284.2L248.4 291L252.6 298.8L255.1 307.2Z",
+          "path": "M105 647L104.6 651.3L103.3 655.4L101.3 659.2L98.6 662.6L95.2 665.3L91.4 667.3L87.3 668.6L83 669L78.7 668.6L74.6 667.3L70.8 665.3L67.4 662.6L64.7 659.2L62.7 655.4L61.4 651.3L61 647L61.4 642.7L62.7 638.6L64.7 634.8L67.4 631.4L70.8 628.7L74.6 626.7L78.7 625.4L83 625L87.3 625.4L91.4 626.7L95.2 628.7L98.6 631.4L101.3 634.8L103.3 638.6L104.6 642.7Z",
           "stroke": "pen",
           "weight": 1.2,
           "fill": "trim"
         },
         {
-          "path": "M240 316L239.4 321.7L237.8 327.1L235.1 332.1L231.5 336.5L227.1 340.1L222.1 342.8L216.7 344.4L211 345L205.3 344.4L199.9 342.8L194.9 340.1L190.5 336.5L186.9 332.1L184.2 327.1L182.6 321.7L182 316L182.6 310.3L184.2 304.9L186.9 299.9L190.5 295.5L194.9 291.9L199.9 289.2L205.3 287.6L211 287L216.7 287.6L222.1 289.2L227.1 291.9L231.5 295.5L235.1 299.9L237.8 304.9L239.4 310.3Z",
+          "path": "M97 647L96.7 649.7L95.9 652.4L94.6 654.8L92.9 656.9L90.8 658.6L88.4 659.9L85.7 660.7L83 661L80.3 660.7L77.6 659.9L75.2 658.6L73.1 656.9L71.4 654.8L70.1 652.4L69.3 649.7L69 647L69.3 644.3L70.1 641.6L71.4 639.2L73.1 637.1L75.2 635.4L77.6 634.1L80.3 633.3L83 633L85.7 633.3L88.4 634.1L90.8 635.4L92.9 637.1L94.6 639.2L95.9 641.6L96.7 644.3Z",
           "stroke": "pen",
           "weight": 1.2,
           "fill": "paper"
         },
-        { "path": "M193 368L230 368L230 380L193 380Z", "stroke": "pen", "weight": 1.2, "fill": "trim" },
-        { "path": "M193 419L230 419L230 431L193 431Z", "stroke": "pen", "weight": 1.2, "fill": "trim" },
-        { "at": [210, 554], "text": "Sin opens the way.", "size": 24, "italic": false },
-        { "at": [210, 588], "text": "Her father goes alone.", "size": 22, "italic": true },
-        { "at": [210, 629], "text": "II.871–889", "size": 18, "italic": false }
+        { "path": "M74 672L92 672L92 677L74 677Z", "stroke": "pen", "weight": 1.2, "fill": "trim" },
+        { "path": "M74 698L92 698L92 703L74 703Z", "stroke": "pen", "weight": 1.2, "fill": "trim" },
+        { "at": [83, 765], "text": "II.871", "size": 16, "italic": false }
       ]
     },
     {
@@ -147,71 +605,67 @@
       "note": "Sin and Death secure the bridge with chains and pins at the very spot where Satan first landed. Coming back, he meets them at the edge of Chaos. Satan greets them both as his children.",
       "refs": [0],
       "marks": [
-        { "at": [1211, 144], "text": "At the wall", "size": 35, "italic": false },
-        { "at": [1211, 192], "text": "Satan knows his children.", "size": 21, "italic": true },
         {
-          "path": "M1223 292L1221.5 304.4L1217.3 315.5L1210.6 324.4L1202.3 330L1193 332L1183.7 330L1175.4 324.4L1168.7 315.5L1164.5 304.4L1163 292L1164.5 279.6L1168.7 268.5L1175.4 259.6L1183.7 254L1193 252L1202.3 254L1210.6 259.6L1217.3 268.5L1221.5 279.6Z",
+          "path": "M196 643L195.3 648.9L193.1 654.2L189.8 658.4L185.6 661.1L181 662L176.4 661.1L172.2 658.4L168.9 654.2L166.7 648.9L166 643L166.7 637.1L168.9 631.8L172.2 627.6L176.4 624.9L181 624L185.6 624.9L189.8 627.6L193.1 631.8L195.3 637.1Z",
           "stroke": "pen",
           "weight": 1.2,
           "fill": "trim"
         },
         {
-          "path": "M1215 292L1213.9 301L1210.8 309L1205.9 315.5L1199.8 319.6L1193 321L1186.2 319.6L1180.1 315.5L1175.2 309L1172.1 301L1171 292L1172.1 283L1175.2 275L1180.1 268.5L1186.2 264.4L1193 263L1199.8 264.4L1205.9 268.5L1210.8 275L1213.9 283Z",
+          "path": "M192 643L191.5 647.3L189.9 651.2L187.5 654.3L184.4 656.3L181 657L177.6 656.3L174.5 654.3L172.1 651.2L170.5 647.3L170 643L170.5 638.7L172.1 634.8L174.5 631.7L177.6 629.7L181 629L184.4 629.7L187.5 631.7L189.9 634.8L191.5 638.7Z",
           "stroke": "pen",
           "weight": 1.2,
           "fill": "paper"
         },
         {
-          "path": "M1205 334L1204.4 346.4L1202.7 357.5L1200.1 366.4L1196.7 372L1193 374L1189.3 372L1185.9 366.4L1183.3 357.5L1181.6 346.4L1181 334L1181.6 321.6L1183.3 310.5L1185.9 301.6L1189.3 296L1193 294L1196.7 296L1200.1 301.6L1202.7 310.5L1204.4 321.6Z",
+          "path": "M187 661L186.7 666.9L185.9 672.2L184.5 676.4L182.9 679.1L181 680L179.1 679.1L177.5 676.4L176.1 672.2L175.3 666.9L175 661L175.3 655.1L176.1 649.8L177.5 645.6L179.1 642.9L181 642L182.9 642.9L184.5 645.6L185.9 649.8L186.7 655.1Z",
           "stroke": "pen",
           "weight": 1.2,
           "fill": "trim"
         },
         {
-          "path": "M1197 334L1196.8 343L1196.2 351L1195.4 357.5L1194.2 361.6L1193 363L1191.8 361.6L1190.6 357.5L1189.8 351L1189.2 343L1189 334L1189.2 325L1189.8 317L1190.6 310.5L1191.8 306.4L1193 305L1194.2 306.4L1195.4 310.5L1196.2 317L1196.8 325Z",
+          "path": "M183 661L182.9 665.3L182.6 669.2L182.2 672.3L181.6 674.3L181 675L180.4 674.3L179.8 672.3L179.4 669.2L179.1 665.3L179 661L179.1 656.7L179.4 652.8L179.8 649.7L180.4 647.7L181 647L181.6 647.7L182.2 649.7L182.6 652.8L182.9 656.7Z",
           "stroke": "pen",
           "weight": 1.2,
           "fill": "paper"
         },
         {
-          "path": "M1223 376L1221.5 388.4L1217.3 399.5L1210.6 408.4L1202.3 414L1193 416L1183.7 414L1175.4 408.4L1168.7 399.5L1164.5 388.4L1163 376L1164.5 363.6L1168.7 352.5L1175.4 343.6L1183.7 338L1193 336L1202.3 338L1210.6 343.6L1217.3 352.5L1221.5 363.6Z",
+          "path": "M196 679L195.3 684.9L193.1 690.2L189.8 694.4L185.6 697.1L181 698L176.4 697.1L172.2 694.4L168.9 690.2L166.7 684.9L166 679L166.7 673.1L168.9 667.8L172.2 663.6L176.4 660.9L181 660L185.6 660.9L189.8 663.6L193.1 667.8L195.3 673.1Z",
           "stroke": "pen",
           "weight": 1.2,
           "fill": "trim"
         },
         {
-          "path": "M1215 376L1213.9 385L1210.8 393L1205.9 399.5L1199.8 403.6L1193 405L1186.2 403.6L1180.1 399.5L1175.2 393L1172.1 385L1171 376L1172.1 367L1175.2 359L1180.1 352.5L1186.2 348.4L1193 347L1199.8 348.4L1205.9 352.5L1210.8 359L1213.9 367Z",
+          "path": "M192 679L191.5 683.3L189.9 687.2L187.5 690.3L184.4 692.3L181 693L177.6 692.3L174.5 690.3L172.1 687.2L170.5 683.3L170 679L170.5 674.7L172.1 670.8L174.5 667.7L177.6 665.7L181 665L184.4 665.7L187.5 667.7L189.9 670.8L191.5 674.7Z",
           "stroke": "pen",
           "weight": 1.2,
           "fill": "paper"
         },
         {
-          "path": "M1205 418L1204.4 430.4L1202.7 441.5L1200.1 450.4L1196.7 456L1193 458L1189.3 456L1185.9 450.4L1183.3 441.5L1181.6 430.4L1181 418L1181.6 405.6L1183.3 394.5L1185.9 385.6L1189.3 380L1193 378L1196.7 380L1200.1 385.6L1202.7 394.5L1204.4 405.6Z",
+          "path": "M187 697L186.7 702.9L185.9 708.2L184.5 712.4L182.9 715.1L181 716L179.1 715.1L177.5 712.4L176.1 708.2L175.3 702.9L175 697L175.3 691.1L176.1 685.8L177.5 681.6L179.1 678.9L181 678L182.9 678.9L184.5 681.6L185.9 685.8L186.7 691.1Z",
           "stroke": "pen",
           "weight": 1.2,
           "fill": "trim"
         },
         {
-          "path": "M1197 418L1196.8 427L1196.2 435L1195.4 441.5L1194.2 445.6L1193 447L1191.8 445.6L1190.6 441.5L1189.8 435L1189.2 427L1189 418L1189.2 409L1189.8 401L1190.6 394.5L1191.8 390.4L1193 389L1194.2 390.4L1195.4 394.5L1196.2 401L1196.8 409Z",
+          "path": "M183 697L182.9 701.3L182.6 705.2L182.2 708.3L181.6 710.3L181 711L180.4 710.3L179.8 708.3L179.4 705.2L179.1 701.3L179 697L179.1 692.7L179.4 688.8L179.8 685.7L180.4 683.7L181 683L181.6 683.7L182.2 685.7L182.6 688.8L182.9 692.7Z",
           "stroke": "pen",
           "weight": 1.2,
           "fill": "paper"
         },
         {
-          "path": "M1223 460L1221.5 472.4L1217.3 483.5L1210.6 492.4L1202.3 498L1193 500L1183.7 498L1175.4 492.4L1168.7 483.5L1164.5 472.4L1163 460L1164.5 447.6L1168.7 436.5L1175.4 427.6L1183.7 422L1193 420L1202.3 422L1210.6 427.6L1217.3 436.5L1221.5 447.6Z",
+          "path": "M196 715L195.3 720.9L193.1 726.2L189.8 730.4L185.6 733.1L181 734L176.4 733.1L172.2 730.4L168.9 726.2L166.7 720.9L166 715L166.7 709.1L168.9 703.8L172.2 699.6L176.4 696.9L181 696L185.6 696.9L189.8 699.6L193.1 703.8L195.3 709.1Z",
           "stroke": "pen",
           "weight": 1.2,
           "fill": "trim"
         },
         {
-          "path": "M1215 460L1213.9 469L1210.8 477L1205.9 483.5L1199.8 487.6L1193 489L1186.2 487.6L1180.1 483.5L1175.2 477L1172.1 469L1171 460L1172.1 451L1175.2 443L1180.1 436.5L1186.2 432.4L1193 431L1199.8 432.4L1205.9 436.5L1210.8 443L1213.9 451Z",
+          "path": "M192 715L191.5 719.3L189.9 723.2L187.5 726.3L184.4 728.3L181 729L177.6 728.3L174.5 726.3L172.1 723.2L170.5 719.3L170 715L170.5 710.7L172.1 706.8L174.5 703.7L177.6 701.7L181 701L184.4 701.7L187.5 703.7L189.9 706.8L191.5 710.7Z",
           "stroke": "pen",
           "weight": 1.2,
           "fill": "paper"
         },
-        { "at": [1192, 554], "text": "Both guards build.", "size": 24, "italic": false },
-        { "at": [1192, 588], "text": "Their father returns.", "size": 22, "italic": true },
-        { "at": [1192, 629], "text": "X.301–350", "size": 18, "italic": false }
+        { "at": [181, 765], "text": "X.301", "size": 16, "italic": false }
       ]
     },
     {
@@ -220,8 +674,8 @@
       "note": "Sin says she bore Death by Satan and the hounds by Death.",
       "refs": [0],
       "marks": [
-        { "at": [645, 344], "text": "Father and daughter", "size": 21, "italic": true },
-        { "at": [755, 549], "text": "Death rapes Sin", "size": 21, "italic": true }
+        { "at": [240, 301], "text": "Father and daughter", "size": 18, "italic": true },
+        { "at": [240, 473], "text": "Death rapes Sin", "size": 18, "italic": true }
       ]
     },
     {
@@ -230,15 +684,39 @@
       "note": "Satan’s greeting confirms the double kinship that Sin described at the gate.",
       "refs": [0],
       "marks": [
-        { "at": [438, 763], "text": "“Son and Grandchild both”", "size": 34, "italic": true },
-        { "at": [438, 813], "text": "Satan greets Death at the bridge.", "size": 23, "italic": false },
-        { "at": [438, 853], "text": "X.384", "size": 18, "italic": false }
+        { "at": [240, 837], "text": "“Son and Grandchild both”", "size": 26, "italic": true },
+        { "at": [240, 873], "text": "Satan at the bridge   ·   X.384", "size": 18, "italic": false }
+      ]
+    },
+    {
+      "name": "The marriages",
+      "locator": "XI.587–627, 683–710",
+      "note": "Michael corrects Adam’s first impression of the marriages. The seventh from Adam protests against the violence of the age.",
+      "refs": [0],
+      "marks": [
+        { "at": [687, 118], "text": "What Adam sees", "size": 25, "italic": false },
+        { "at": [687, 762], "text": "One man speaks against them", "size": 19, "italic": true }
+      ]
+    },
+    {
+      "name": "A second stock",
+      "locator": "XII.6–17, 145–155, 323–330",
+      "note": "Michael turns from showing Adam his children to telling him about the promised heir.",
+      "refs": [0],
+      "marks": [
+        { "at": [1145, 118], "text": "The line of promise", "size": 25, "italic": false }
       ]
     }
   ],
   "houses": [
     { "id": "traveller", "name": "Traveller", "color": "#923426" },
     { "id": "keepers", "name": "Gatekeepers", "color": "#245e62" },
-    { "id": "hounds", "name": "Hounds", "color": "#79552a" }
+    { "id": "hounds", "name": "Hounds", "color": "#79552a" },
+    { "id": "garden", "name": "Eden", "color": "#436239" },
+    { "id": "tents", "name": "Tents and giants", "color": "#965d2b" },
+    { "id": "ark", "name": "The ark", "color": "#346479" },
+    { "id": "promise", "name": "Abraham", "color": "#536936" },
+    { "id": "royal", "name": "David", "color": "#65446b" },
+    { "id": "heaven", "name": "Heaven", "color": "#38548c" }
   ]
 }

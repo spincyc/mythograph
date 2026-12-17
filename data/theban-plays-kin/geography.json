@@ -1,9 +1,61 @@
 {
   "chart": "genealogy",
-  "note": "Trace Jocasta’s two marriages to Antigone. Jocasta gave birth to Antigone and to Antigone’s father. At Colonus he calls both daughters his sisters. The sons’ lines follow Creon’s explicit naming of their father. Their mother is understood from the other plays. The two paths from Corinth show care. Storr’s file lines run across all three plays.",
-  "sources": ["https://www.gutenberg.org/cache/epub/31/pg31.txt"],
-  "cartouche": [184, 88],
+  "note": "Trace Jocasta’s two marriages to Antigone. She gave birth to the girl and to the girl’s father. Antigone says her brothers share both parents. Their mother’s name follows from the other plays. The dotted paths from Corinth show care. Jebb’s account of Eurydice’s last words suggests that Megareus was a second son. In Athens the dashed line carries a secret. File lines follow Storr across all three plays.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/31/pg31.txt",
+    "Sophocles, Oedipus the King, trans. Francis Storr (1912), the pledge to avenge Laius and Creon’s defence of shared rule · Gutenberg 31, file lines 105–110, 440–499, 1117–1164, 1252–1264, 2493–2498",
+    "Sophocles, Oedipus the King, trans. Francis Storr (1912), the Corinthian succession and the search for the royal child · Gutenberg 31, file lines 1584–1605, 1771–1826, 1895–1953, 2014–2121, 2432–2498",
+    "Sophocles, Oedipus the King, trans. Francis Storr (1912), the seer’s prediction and the request for a guardian · Gutenberg 31, file lines 898–907, 2873–3003",
+    "Sophocles, Oedipus at Colonus, trans. Francis Storr (1912), Ismene’s news, the king’s defence of his marriage and the curse on his sons · Gutenberg 31, file lines 3884–3908, 5269–5279, 5763–5865, 5880–5953",
+    "Sophocles, Oedipus at Colonus, trans. Francis Storr (1912), the kings of Athens and the trust withheld from the daughters · Gutenberg 31, file lines 3271–3276, 4384–4442, 4560–4572, 6131–6147, 6258–6275, 6538–6584",
+    "Sophocles, Antigone, trans. Francis Storr (1912), Creon’s claim by kinship and the sisters’ answer · Gutenberg 31, file lines 6671–6780, 6925–6979, 7380–7480, 7501–7509, 8120–8150",
+    "Sophocles, Antigone, trans. Francis Storr (1912), the broken betrothal and Eurydice’s final lament · Gutenberg 31, file lines 7595–7624, 7694–7810, 7935–7981, 8147–8150, 8594–8684, 8724–8784",
+    "https://classics.mit.edu/Sophocles/antigone.html"
+  ],
+  "cartouche": [184, 71],
   "nodes": [
+    {
+      "id": "agenor",
+      "name": "Agenor",
+      "epithet": "First of the line",
+      "house": "thebes",
+      "w": 150,
+      "h": 63,
+      "size": 18,
+      "locator": "Storr · lines 481–491",
+      "refs": [0, 1],
+      "note": "Oedipus traces the dead king’s ancestry backwards. He stops at Agenor, the earliest ancestor in his list.",
+      "at": [121, 157],
+      "generation": 0
+    },
+    {
+      "id": "cadmus",
+      "name": "Cadmus",
+      "epithet": "The city’s forefather",
+      "house": "thebes",
+      "w": 150,
+      "h": 63,
+      "size": 18,
+      "locator": "Storr · lines 105–110, 481–491",
+      "refs": [0, 1],
+      "note": "Oedipus greets the suppliants as children of Cadmus. In his pledge to avenge Laius he names Cadmus between Polydore and Agenor.",
+      "at": [321, 157],
+      "generation": 1
+    },
+    {
+      "id": "polydore",
+      "name": "Polydore",
+      "epithet": "Father of Labdacus",
+      "house": "thebes",
+      "w": 150,
+      "h": 63,
+      "size": 18,
+      "locator": "Storr · lines 487–491",
+      "refs": [0, 1],
+      "note": "Between Cadmus and Labdacus the king names Polydore. Storr gives the name in this form.",
+      "at": [527, 157],
+      "generation": 2
+    },
     {
       "id": "labdacus",
       "name": "Labdacus",
@@ -12,11 +64,11 @@
       "w": 150,
       "h": 63,
       "size": 18,
-      "locator": "Storr · lines 440–448",
-      "refs": [0],
+      "locator": "Storr · lines 440–448, 487–491",
+      "refs": [0, 1],
       "note": "In asking the city for help, Oedipus names the murdered king’s father. He is naming his own grandfather.",
-      "at": [527, 183],
-      "generation": 0
+      "at": [727, 157],
+      "generation": 3
     },
     {
       "id": "menoeceus",
@@ -26,11 +78,11 @@
       "w": 150,
       "h": 63,
       "size": 18,
-      "locator": "Storr · lines 6957–6979",
-      "refs": [0],
-      "note": "The elders address Creon by his father’s name after he announces the different fates of the brothers.",
-      "at": [1062, 183],
-      "generation": 0
+      "locator": "Storr · lines 2939–2945, 6957–6979",
+      "refs": [0, 3, 6],
+      "note": "Oedipus calls on the son of Menoeceus to care for his girls. In Antigone the elders use that name after Creon announces the different fates of the brothers.",
+      "at": [1062, 157],
+      "generation": 3
     },
     {
       "id": "merope",
@@ -43,8 +95,8 @@
       "locator": "Storr · lines 1584–1605, 1931–1932, 2014–2047",
       "refs": [0],
       "note": "Oedipus calls her mother and wife of Polybus. Her part in raising him follows from his account. The messenger describes giving the baby to Polybus.",
-      "at": [125, 318],
-      "generation": 1
+      "at": [125, 309],
+      "generation": 4
     },
     {
       "id": "polybus",
@@ -55,10 +107,10 @@
       "h": 63,
       "size": 18,
       "locator": "Storr · lines 1584–1605, 2014–2047",
-      "refs": [0],
+      "refs": [0, 2],
       "note": "The man Oedipus feared to kill loved the child the Corinthian gave him. The messenger rules out blood kinship.",
-      "at": [323, 318],
-      "generation": 1
+      "at": [323, 309],
+      "generation": 4
     },
     {
       "id": "laius",
@@ -71,8 +123,8 @@
       "locator": "Storr · lines 2432–2454, 4386–4399",
       "refs": [0],
       "note": "The herdsman calls the infant Laius’ son by repute. At Colonus, Theseus recognizes the son of Laius.",
-      "at": [527, 318],
-      "generation": 1
+      "at": [527, 309],
+      "generation": 4
     },
     {
       "id": "jocasta",
@@ -87,8 +139,8 @@
       "note": "The herdsman says the queen entrusted the infant to him. At Colonus Oedipus tells Creon how that same woman bore children to the son she had borne.",
       "solid": true,
       "major": true,
-      "at": [837, 318],
-      "generation": 1
+      "at": [837, 309],
+      "generation": 4
     },
     {
       "id": "creon",
@@ -99,10 +151,10 @@
       "h": 63,
       "size": 18,
       "locator": "Storr · lines 1252–1264, 5269–5279, 7380–7384",
-      "refs": [0],
+      "refs": [0, 1, 4, 6],
       "note": "He knows Antigone is his sister’s child when he threatens her life.",
-      "at": [1062, 318],
-      "generation": 1
+      "at": [1062, 309],
+      "generation": 4
     },
     {
       "id": "eurydice",
@@ -115,8 +167,8 @@
       "locator": "Storr · lines 6657–6658, 8724–8739",
       "refs": [0],
       "note": "The second messenger takes Creon from one loss to the next. The wife waiting inside is the mother of the son at his feet.",
-      "at": [1272, 318],
-      "generation": 1
+      "at": [1272, 309],
+      "generation": 4
     },
     {
       "id": "oedipus",
@@ -127,12 +179,12 @@
       "h": 76,
       "size": 18,
       "locator": "Storr · lines 898–907, 2481–2498, 2902–2922",
-      "refs": [0],
+      "refs": [0, 2, 3],
       "note": "The seer anticipates this double relationship. After the recognition, Oedipus hears the girls sob. He reaches for them as their father and as their brother.",
       "solid": true,
       "major": true,
-      "at": [682, 514],
-      "generation": 2
+      "at": [682, 480],
+      "generation": 5
     },
     {
       "id": "haemon",
@@ -145,8 +197,51 @@
       "locator": "Storr · lines 6657–6658, 8640–8665",
       "refs": [0],
       "note": "Creon’s son lives long enough to see his father at the cave. The messenger speaks of a wedding in death.",
-      "at": [1167, 514],
-      "generation": 2
+      "at": [1062, 480],
+      "generation": 5
+    },
+    {
+      "id": "megareus",
+      "name": "Megareus",
+      "epithet": "Mourned before Haemon",
+      "house": "creon",
+      "w": 150,
+      "h": 63,
+      "size": 18,
+      "locator": "Storr · lines 7694, 8766–8771, 8782–8784",
+      "refs": [0, 7, 8],
+      "note": "Eurydice mourns Megareus first. Jebb’s messenger charges Creon with the deaths of two sons. In Storr the final pair is Haemon and his mother. The second son here follows Jebb’s reading.",
+      "status": "inferred",
+      "at": [1272, 480],
+      "generation": 5
+    },
+    {
+      "id": "adrastus",
+      "name": "Adrastus",
+      "epithet": "King of Argos",
+      "house": "argos",
+      "w": 150,
+      "h": 63,
+      "size": 18,
+      "locator": "Storr · lines 3897–3905, 5773–5780",
+      "refs": [0, 4],
+      "note": "Ismene reports an alliance at Argos. Polyneices later names the king whose daughter he married there.",
+      "at": [125, 543],
+      "generation": 5
+    },
+    {
+      "id": "bride",
+      "name": "Argive bride",
+      "epithet": "Daughter of Adrastus",
+      "house": "argos",
+      "w": 150,
+      "h": 63,
+      "size": 18,
+      "locator": "Storr · lines 5773–5780",
+      "refs": [0, 4],
+      "note": "Polyneices gives his wife’s father and city. He leaves her name unsaid as he turns to the captains he recruited.",
+      "at": [125, 660],
+      "generation": 6
     },
     {
       "id": "polyneices",
@@ -159,8 +254,8 @@
       "locator": "Storr · lines 5719–5737, 5763–5772, 6957–6979",
       "refs": [0],
       "note": "The exile claims the throne as elder son. After the brothers kill one another Creon forbids his burial.",
-      "at": [161, 724],
-      "generation": 3
+      "at": [326, 660],
+      "generation": 6
     },
     {
       "id": "eteocles",
@@ -174,8 +269,8 @@
       "refs": [0],
       "note": "Polyneices calls him the younger brother. Ismene recalls the day both died. Creon orders funeral honours for Eteocles.",
       "aliases": ["Etocles"],
-      "at": [385, 724],
-      "generation": 3
+      "at": [520, 660],
+      "generation": 6
     },
     {
       "id": "ismene",
@@ -188,8 +283,8 @@
       "locator": "Storr · lines 2902–2922, 3782–3792, 4282–4301, 7501–7509",
       "refs": [0],
       "note": "She joins her father and sister at Colonus. Before Creon she offers to share Antigone’s guilt if her sister agrees.",
-      "at": [682, 724],
-      "generation": 3
+      "at": [718, 660],
+      "generation": 6
     },
     {
       "id": "antigone",
@@ -204,16 +299,64 @@
       "note": "She shares a mother with the father she guides. She is also the niece of the king who condemns her.",
       "solid": true,
       "major": true,
-      "at": [958, 724],
-      "generation": 3
+      "at": [958, 660],
+      "generation": 6
+    },
+    {
+      "id": "aegeus",
+      "name": "Aegeus",
+      "epithet": "Former king of Athens",
+      "house": "athens",
+      "w": 150,
+      "h": 63,
+      "size": 18,
+      "locator": "Storr · lines 3271–3272, 4384–4386",
+      "refs": [0, 5],
+      "note": "The stranger identifies the Athenian ruler as the son of their late king. The elders name his father too when Theseus arrives.",
+      "at": [520, 864],
+      "generation": 0
+    },
+    {
+      "id": "theseus",
+      "name": "Theseus",
+      "epithet": "Keeper of the secret",
+      "house": "athens",
+      "w": 150,
+      "h": 63,
+      "size": 18,
+      "locator": "Storr · lines 4423–4442, 4560–4572, 6131–6147, 6559–6568",
+      "refs": [0, 5],
+      "note": "Theseus offers citizenship to a suppliant who promises to protect Athens after death. He alone can pass on the secret of the place.",
+      "at": [837, 864],
+      "generation": 1
+    },
+    {
+      "id": "heir",
+      "name": "Chosen heir",
+      "epithet": "Successor unnamed",
+      "house": "athens",
+      "w": 150,
+      "h": 63,
+      "size": 18,
+      "locator": "Storr · lines 6136–6147",
+      "refs": [0, 5],
+      "note": "Oedipus instructs Theseus to choose a single recipient. The play gives neither the name nor a blood relationship. The transfer lies in the future.",
+      "at": [1167, 864],
+      "generation": 2
     }
   ],
   "unions": [
     {
+      "partners": ["bride", "polyneices"],
+      "kind": "marriage",
+      "note": "Storr 5773–5780 · The exile marries into the Argive royal house.",
+      "at": [225.5, 660]
+    },
+    {
       "partners": ["merope", "polybus"],
       "kind": "marriage",
       "note": "Storr 1931–1932 · Oedipus identifies the Corinthian couple.",
-      "at": [224, 318]
+      "at": [224, 309]
     },
     {
       "partners": ["laius", "jocasta"],
@@ -221,8 +364,8 @@
       "kind": "marriage",
       "note": "Storr’s argument 63–76 and lines 1432–1448, 2432–2454 · Jocasta recalls the prophecy. The servant puts their child back in the story.",
       "label": "Laius and Jocasta",
-      "at": [682, 318],
-      "busY": 416
+      "at": [682, 309],
+      "busY": 394.5
     },
     {
       "partners": ["jocasta", "oedipus"],
@@ -232,23 +375,62 @@
       "weight": 6,
       "label": "Mother and son",
       "note": "Storr 2902–2922, 4282–4301, 5269–5279 · Jocasta is mother to both daughters and to their father.",
-      "at": [837, 514],
-      "busY": 619
+      "at": [837, 480],
+      "busY": 570
     },
     {
       "partners": ["creon", "eurydice"],
-      "children": ["haemon"],
+      "children": ["haemon", "megareus"],
       "kind": "marriage",
-      "note": "Storr 6657–6658, 8724–8739 · His father returns with him. His mother is inside.",
-      "at": [1167, 318],
-      "busY": 416
+      "note": "Storr 6657–6658, 8724–8739, 8766–8784 · The messenger identifies Haemon’s parents. Megareus appears as a second son on the strength of Jebb’s account of Eurydice’s lament.",
+      "at": [1167, 309],
+      "busY": 394.5
     }
   ],
   "edges": [
     {
+      "from": "agenor",
+      "to": "cadmus",
+      "kind": "parent",
+      "note": "Storr 487–491 · The line of descent in the king’s pledge to avenge Laius."
+    },
+    {
+      "from": "cadmus",
+      "to": "polydore",
+      "kind": "parent",
+      "note": "Storr 487–491 · The line of descent in the king’s pledge to avenge Laius."
+    },
+    {
+      "from": "polydore",
+      "to": "labdacus",
+      "kind": "parent",
+      "note": "Storr 487–491 · The line of descent in the king’s pledge to avenge Laius."
+    },
+    {
+      "from": "aegeus",
+      "to": "theseus",
+      "kind": "parent",
+      "note": "Storr 3271–3272, 4384 · The late king’s son now rules Athens."
+    },
+    {
+      "from": "theseus",
+      "to": "heir",
+      "kind": "bond",
+      "label": "Secret",
+      "pinLabel": true,
+      "note": "Storr 6140–6147 · The trust is to pass from one chosen heir to the next."
+    },
+    {
+      "from": "adrastus",
+      "to": "bride",
+      "kind": "parent",
+      "note": "Storr 5773–5775 · Polyneices identifies his father-in-law."
+    },
+    {
       "from": "labdacus",
       "to": "laius",
       "kind": "parent",
+      "via": [[727,227], [527,227]],
       "note": "Storr 440–448 · Oedipus asks about the son of Labdacus."
     },
     {
@@ -270,35 +452,35 @@
       "to": "oedipus",
       "kind": "foster",
       "certainty": "inferred",
-      "via": [[125,514]],
+      "via": [[125,480]],
       "note": "Storr 1584–1605, 2014–2047 · Oedipus remembers both Corinthian parents comforting him after the taunt."
     },
     {
       "from": "polybus",
       "to": "oedipus",
       "kind": "foster",
-      "via": [[323,450], [511,450]],
+      "via": [[323,411], [511,411]],
       "note": "Storr 2014–2047 · Polybus received him from the messenger."
     },
     {
       "from": "oedipus",
       "to": "polyneices",
       "kind": "parent",
-      "via": [[161,577]],
+      "via": [[326,532]],
       "note": "Storr 6957–6979 · Creon gives separate orders about the two sons of Oedipus."
     },
     {
       "from": "oedipus",
       "to": "eteocles",
       "kind": "parent",
-      "via": [[385,629]],
+      "via": [[520,569]],
       "note": "Storr 6957–6979 · Creon gives separate orders about the two sons of Oedipus."
     },
     {
       "from": "haemon",
       "to": "antigone",
       "kind": "bond",
-      "via": [[1167,724]],
+      "via": [[1062,602]],
       "label": "Betrothed",
       "pinLabel": true,
       "note": "Storr 6657 · The cast list calls the pair betrothed."
@@ -311,7 +493,7 @@
       "refs": [0],
       "note": "Oedipus names the two relationships as he reaches out.",
       "marks": [
-        { "text": "“A brother’s hands, a father’s”", "at": [766, 94], "size": 39, "italic": true }
+        { "text": "“A brother’s hands, a father’s”", "at": [766, 82], "size": 39, "italic": true }
       ]
     },
     {
@@ -320,8 +502,8 @@
       "refs": [0],
       "note": "The messenger explains how Polybus came to call Oedipus his son.",
       "marks": [
-        { "text": "Corinth", "at": [224, 215], "size": 34, "italic": false },
-        { "text": "Who raised the child?", "at": [224, 250], "size": 22, "italic": true }
+        { "text": "Corinth", "at": [224, 224], "size": 26, "italic": false },
+        { "text": "Who raised the child?", "at": [224, 254], "size": 21, "italic": true }
       ]
     },
     {
@@ -330,18 +512,18 @@
       "refs": [0],
       "note": "The line through the son turns back to Jocasta.",
       "marks": [
-        { "text": "His mother", "at": [757, 423], "size": 19, "italic": true },
-        { "text": "His wife", "at": [924, 423], "size": 19, "italic": true }
+        { "text": "His mother", "at": [757, 404], "size": 19, "italic": true },
+        { "text": "His wife", "at": [924, 404], "size": 19, "italic": true }
       ]
     },
     {
       "name": "Two sons",
-      "locator": "Storr · lines 5269–5279, 5763–5772, 6761–6780, 6957–6979",
+      "locator": "Storr · lines 5269–5279, 5763–5772, 6761–6780, 6957–6979, 7430–7435",
       "refs": [0],
-      "note": "Creon names the boys as sons of Oedipus. Taking Jocasta as their mother requires reading his words with those of Oedipus at Colonus.",
+      "note": "Creon names their father. Antigone insists the brothers also share a mother. Oedipus supplies the link to Jocasta at Colonus.",
       "marks": [
-        { "text": "The brothers", "at": [272, 824], "size": 30, "italic": false },
-        { "text": "One day, two decrees", "at": [272, 861], "size": 22, "italic": true }
+        { "text": "The brothers", "at": [423, 740], "size": 27, "italic": false },
+        { "text": "One day, two verdicts", "at": [423, 773], "size": 21, "italic": true }
       ]
     },
     {
@@ -350,8 +532,8 @@
       "refs": [0],
       "note": "Jocasta makes Oedipus and each of his daughters maternal half-siblings.",
       "marks": [
-        { "text": "The sisters", "at": [820, 824], "size": 30, "italic": false },
-        { "text": "They share their father’s mother.", "at": [820, 861], "size": 22, "italic": true }
+        { "text": "The sisters", "at": [837, 740], "size": 27, "italic": false },
+        { "text": "They share their father’s mother.", "at": [837, 773], "size": 21, "italic": true }
       ]
     },
     {
@@ -360,14 +542,27 @@
       "refs": [0],
       "note": "The messenger’s wedding image belongs to his account of the deaths.",
       "marks": [
-        { "text": "Haemon", "at": [1210, 824], "size": 30, "italic": false },
-        { "text": "A wedding in death", "at": [1210, 861], "size": 22, "italic": true }
+        { "text": "Haemon", "at": [1210, 740], "size": 27, "italic": false },
+        { "text": "A wedding in death", "at": [1210, 773], "size": 21, "italic": true }
+      ]
+    },
+    {
+      "name": "The Athenian trust",
+      "locator": "Storr · lines 3271–3272, 6131–6147",
+      "refs": [0],
+      "note": "Theseus follows his father as king. Only the secret’s transmission is specified for his own successor.",
+      "marks": [
+        { "path": "M48 801 H1352", "stroke": "trim", "weight": 1 },
+        { "text": "Athens", "at": [220, 852], "size": 27, "italic": false },
+        { "text": "Who may inherit the secret?", "at": [220, 884], "size": 21, "italic": true }
       ]
     }
   ],
   "houses": [
     { "id": "thebes", "name": "Thebes", "color": "#9d352b" },
     { "id": "corinth", "name": "Corinth", "color": "#245f62" },
-    { "id": "creon", "name": "Creon", "color": "#755129" }
+    { "id": "creon", "name": "Creon", "color": "#755129" },
+    { "id": "argos", "name": "Argos", "color": "#5d537b" },
+    { "id": "athens", "name": "Athens", "color": "#354f79" }
   ]
 }

@@ -1,32 +1,124 @@
 [
-  { "from": "Wu Zhao", "to": "Lune Station", "directed": true, "via": [[194,199], [296,219]], "mode": "starship" },
+  { "from": "Vanguard", "to": "Pythia returns", "directed": true, "via": [[522,81.5]], "mode": "starship" },
+  { "from": "Pythia returns", "to": "Lift", "directed": true, "via": [[667,98.5]], "mode": "land" },
+  { "from": "Lift", "to": "Bridge", "directed": true, "via": [[795,98.5]], "mode": "land" },
+  { "from": "Bridge", "to": "Escape pods", "directed": true, "via": [[918.5,80.5]], "mode": "land" },
+  {
+    "from": "Escape pods",
+    "to": "Berlenhof",
+    "directed": true,
+    "break": "The prologue cuts from the evacuation order to a hospital on Berlenhof. The descent is unseen."
+  },
+  { "from": "Wu Zhao", "to": "Shuttle berth", "directed": true, "via": [[159,154]], "mode": "starship" },
+  { "from": "Shuttle berth", "to": "Quarters", "directed": true, "via": [[281.5,159.5]], "mode": "land" },
+  { "from": "Quarters", "to": "Underside", "directed": true, "via": [[402,182.5]], "mode": "land" },
+  { "from": "Underside", "to": "Lune Station", "directed": true, "via": [[527,153]], "mode": "land" },
+  { "from": "Lune Station", "to": "Docking bay", "directed": true, "via": [[655,161.5]], "mode": "land" },
   {
     "from": "Amraji",
     "to": "The Gamin",
     "directed": true,
     "break": "The Gamin strays from the Throughways. The history jumps to its discovery over seventy years later."
   },
+  { "from": "Amraji", "to": "Unspace crossing", "directed": true, "via": [[816,233], [743,268]], "mode": "starship" },
+  { "from": "Unspace crossing", "to": "Other colonies", "directed": true, "via": [[556,257.5]], "mode": "starship" },
+  { "from": "Deep void", "to": "Idris emerges", "directed": true, "via": [[910,282]], "mode": "starship" },
+  { "from": "Idris emerges", "to": "Mass drives", "directed": true, "via": [[1043.5,297]], "mode": "starship" },
+  { "from": "Mass drives", "to": "Brachators", "directed": true, "via": [[1174.5,301]], "mode": "starship" },
+  { "from": "Brachators", "to": "The Gamin", "directed": true, "via": [[1276,241]], "mode": "starship" },
   {
-    "from": "Idris emerges",
-    "to": "The Gamin",
+    "from": "Arc Pallator",
+    "to": "The Temple",
     "directed": true,
-    "via": [[1212,225], [1130,207]],
-    "mode": "starship"
+    "break": "Does Emmaneth carry Idris away from the ruins?"
   },
-  { "from": "Arc Pallator", "to": "The Temple", "directed": true, "via": [[277,445], [358,449]], "mode": "starship" },
   {
     "from": "The Temple",
     "to": "Criccieth’s Hell",
     "directed": true,
-    "break": "The review gives the destination of the abduction. Even the guide’s account of the Temple leaves the route open."
+    "break": "The review gives the destination of the abduction. Did the Temple itself go there?"
   },
   {
     "from": "Criccieth’s Hell",
     "to": "In orbit",
     "directed": true,
-    "via": [[1107,420], [1183,440]],
+    "break": "The Machine extends sight. Does the installation itself move later?"
+  },
+  { "from": "Hismin’s Moon", "to": "Griper", "directed": true, "via": [[833.5,547]], "mode": "starship" },
+  { "from": "Griper", "to": "Airlock", "directed": true, "via": [[960.5,548]], "mode": "land" },
+  { "from": "Airlock", "to": "Drill 17", "directed": true, "via": [[1082,556]], "mode": "land" },
+  { "from": "Drill 17", "to": "Skaggerak", "directed": true, "via": [[1214.5,544]], "mode": "land" },
+  {
+    "from": "Clerk",
+    "to": "Creditor",
+    "directed": true,
+    "break": "A change of hands as described by Laery. Her account gives no location for the creditor."
+  },
+  {
+    "from": "Creditor",
+    "to": "Packet ship",
+    "directed": true,
+    "break": "The packet ship is headed for Nillitik. How the records got aboard remains unclear."
+  },
+  {
+    "from": "Packet ship",
+    "to": "Broker",
+    "directed": true,
+    "break": "Laery suspects a sale after the fall of Nillitik. Kenyon contacts the broker two worlds along the chain."
+  },
+  {
+    "from": "Far Lux",
+    "to": "Berlenhof again",
+    "directed": true,
+    "break": "Far Lux falls. The next attack Havaer recalls is repelled at Berlenhof."
+  },
+  {
+    "from": "Berlenhof again",
+    "to": "Ossa",
+    "directed": true,
+    "break": "Ossa appears among the later losses. There is no account of the transit."
+  },
+  {
+    "from": "Ossa",
+    "to": "Nillitik",
+    "directed": true,
+    "break": "These are two entries on the list of losses. Which Architect struck each one is unclear."
+  },
+  {
+    "from": "Nillitik",
+    "to": "Joint colony",
+    "directed": true,
+    "break": "The next target in the report still lacks a name. The report gives no itinerary."
+  },
+  {
+    "from": "Joint colony",
+    "to": "Cirixia",
+    "directed": true,
+    "break": "A delayed report reaches Havaer at the rig. Cirixia may have fallen earlier."
+  },
+  { "from": "Assur", "to": "Transport offer", "directed": true, "via": [[205,726]], "mode": "starship" },
+  {
+    "from": "Transport offer",
+    "to": "Pinpoint of light",
+    "directed": true,
+    "via": [[377.5,727]],
     "mode": "starship"
   },
-  { "from": "Assur", "to": "Intercept", "directed": true, "via": [[288,714], [387,705]], "mode": "starship" },
-  { "from": "Seat of Record", "to": "Estoc", "directed": true, "via": [[948,827], [1073,805]], "mode": "starship" }
+  {
+    "from": "Pinpoint of light",
+    "to": "Holding loop",
+    "directed": true,
+    "via": [[551,728], [613,682], [661,682]],
+    "mode": "starship"
+  },
+  { "from": "Holding loop", "to": "Intercept", "directed": true, "via": [[621,746], [694,769]], "mode": "starship" },
+  {
+    "from": "Seat of Record",
+    "to": "Estoc",
+    "directed": true,
+    "break": "Does Olli return with the weapon? No direct journey is implied."
+  },
+  { "from": "Legal team", "to": "One Throughway", "directed": true, "via": [[318.5,847]], "mode": "starship" },
+  { "from": "One Throughway", "to": "Ark yards", "directed": true, "via": [[550,884]], "mode": "starship" },
+  { "from": "Ark yards", "to": "Half-built hulls", "directed": true, "via": [[765.5,882]], "mode": "starship" }
 ]

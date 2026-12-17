@@ -1,6 +1,208 @@
 {
   "title": "Oedipus the King",
-  "sources": ["https://www.gutenberg.org/cache/epub/31/pg31.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/31/pg31.txt",
+    "Sophocles, Oedipus the King, trans. Francis Storr (1912), the pledge to avenge Laius and Creon’s defence of shared rule · Gutenberg 31, file lines 105–110, 440–499, 1117–1164, 1252–1264, 2493–2498",
+    "Sophocles, Oedipus the King, trans. Francis Storr (1912), the Corinthian succession and the search for the royal child · Gutenberg 31, file lines 1584–1605, 1771–1826, 1895–1953, 2014–2121, 2432–2498",
+    "Sophocles, Oedipus the King, trans. Francis Storr (1912), the seer’s prediction and the request for a guardian · Gutenberg 31, file lines 898–907, 2873–3003"
+  ],
   "limits": "Francis Storr translation · Gutenberg 31 · File lines. Oedipus remembers killing everyone. The servant who comes to Thebes gives no new count of the attackers.",
-  "routes": []
+  "routes": [
+    {
+      "name": "The pledge to a father",
+      "note": "Storr 440–491, 1117–1164 · Read the pedigree in the order Oedipus recites it. Then return to the throne that makes him responsible for avenging the dead king.",
+      "visits": [
+        {
+          "id": "oath/laius",
+          "place": "Laius",
+          "label": "The public appeal",
+          "locator": "Storr · lines 440–452",
+          "refs": [0, 1],
+          "note": "Oedipus asks the city for the name of the man who killed the son of Labdacus. He promises safe passage to anyone who confesses."
+        },
+        {
+          "id": "oath/labdacus",
+          "place": "Labdacus",
+          "label": "A father named twice",
+          "locator": "Storr · lines 447, 487–490",
+          "refs": [0, 1],
+          "note": "The name used to identify the victim returns in a pledge. Oedipus will defend Laius as he would his own father."
+        },
+        {
+          "id": "oath/polydore",
+          "place": "Polydore",
+          "label": "One step further back",
+          "locator": "Storr · lines 487–491",
+          "refs": [0, 1],
+          "note": "With Polydore, the appeal on behalf of one dead king becomes a claim on behalf of his forebears."
+        },
+        {
+          "id": "oath/cadmus",
+          "place": "Cadmus",
+          "label": "A name the crowd shares",
+          "locator": "Storr · lines 105–110, 490–491",
+          "refs": [0, 1],
+          "note": "The king reaches the ancestor by whose name he addressed the people who gathered before his palace."
+        },
+        {
+          "id": "oath/agenor",
+          "place": "Agenor",
+          "label": "Where the list stops",
+          "locator": "Storr · lines 490–499",
+          "refs": [0, 1],
+          "note": "Agenor closes the pedigree. Oedipus turns at once to the fate of the households that disobey his order."
+        },
+        {
+          "id": "oath/oedipus",
+          "place": "Oedipus",
+          "label": "The successor’s mistake",
+          "locator": "Storr · lines 481–488, 2493–2498",
+          "refs": [0, 1],
+          "note": "He reckons himself the heir to a throne, bed and wife, supposing that Laius left no child. Recognition makes his comparison to a father literal."
+        },
+        {
+          "id": "oath/jocasta",
+          "place": "Jocasta",
+          "label": "Power through marriage",
+          "locator": "Storr · lines 1117–1130",
+          "refs": [0, 1],
+          "note": "Creon asks Oedipus to admit two things. He married Creon’s sister and she shares the throne."
+        },
+        {
+          "id": "oath/creon",
+          "place": "Creon",
+          "label": "Power without the title",
+          "locator": "Storr · lines 1133–1164",
+          "refs": [0, 1],
+          "note": "Creon counts himself a third partner. People seek favours through him already, he argues, so why risk the dangers of kingship?"
+        }
+      ],
+      "stops": ["Laius", "Labdacus", "Polydore", "Cadmus", "Agenor", "Oedipus", "Jocasta", "Creon"],
+      "refs": [0, 1],
+      "major": true,
+      "tint": "#a54230"
+    },
+    {
+      "name": "The crown offered from Corinth",
+      "note": "Storr 1584–1605, 1771–1824, 1913–2047, 2432–2498 · News of a possible second throne forces Oedipus to ask why Polybus called him a son.",
+      "visits": [
+        {
+          "id": "offer/polybus",
+          "place": "Polybus",
+          "label": "A vacancy in Corinth",
+          "locator": "Storr · lines 1800–1818",
+          "refs": [0, 2],
+          "note": "The messenger says Polybus is dead. The report in Corinth is that the citizens have chosen Jocasta’s husband to succeed him."
+        },
+        {
+          "id": "offer/jocasta",
+          "place": "Jocasta",
+          "label": "A welcome death",
+          "locator": "Storr · lines 1821–1826, 1895–1910",
+          "refs": [0, 2],
+          "note": "Jocasta sends for Oedipus. To her the death of the man he took for his father discredits the oracle."
+        },
+        {
+          "id": "offer/merope",
+          "place": "Merope",
+          "label": "The parent still alive",
+          "locator": "Storr · lines 1913–1953",
+          "refs": [0, 2],
+          "note": "The man who might inherit Corinth still fears going home. The surviving queen is the mother he believes the oracle meant."
+        },
+        {
+          "id": "offer/oedipus",
+          "place": "Oedipus",
+          "label": "A son by gift",
+          "locator": "Storr · lines 2014–2047",
+          "refs": [0, 2],
+          "note": "Oedipus asks how Polybus could have loved him so well. The messenger remembers delivering the infant to a childless man.",
+          "links": [
+            { "label": "How Polybus received a son", "hash": "#theban-plays?item=gift" }
+          ]
+        },
+        {
+          "id": "offer/laius",
+          "place": "Laius",
+          "label": "The other king’s child",
+          "locator": "Storr · lines 2432–2454, 2481–2498",
+          "refs": [0, 2],
+          "note": "The herdsman calls the baby a son of Laius by report. A question about succeeding Polybus ends in the recognition of a dead Theban father.",
+          "links": [
+            { "label": "The testimony about the infant", "hash": "#theban-plays?item=herdsman" }
+          ]
+        }
+      ],
+      "stops": ["Polybus", "Jocasta", "Merope", "Oedipus", "Laius"],
+      "refs": [0, 2],
+      "major": true,
+      "tint": "#2b6665"
+    },
+    {
+      "name": "Who will father the girls?",
+      "note": "Storr 2873–3003 · Creon can bring the daughters close or take them away. Listen for the change from a brother’s duty to the father’s plea for a guardian.",
+      "visits": [
+        {
+          "id": "hands/jocasta",
+          "place": "Jocasta",
+          "label": "Burial left to a brother",
+          "locator": "Storr · lines 2873–2877",
+          "refs": [0, 3],
+          "note": "Oedipus begins by asking Creon to arrange burial for the dead woman inside. He appeals to the obligation Creon owes her as her brother."
+        },
+        {
+          "id": "hands/creon",
+          "place": "Creon",
+          "label": "The sons can fend for themselves",
+          "locator": "Storr · lines 2890–2899",
+          "refs": [0, 3],
+          "note": "Oedipus asks Creon to care for the daughters and lets the sons go their own way. The girls once shared their father’s food and cup."
+        },
+        {
+          "id": "hands/antigone",
+          "place": "Antigone",
+          "label": "The sound of sobbing",
+          "locator": "Storr · lines 2900–2910",
+          "refs": [0, 3],
+          "note": "The direction names Antigone and Ismene together. Their father hears sobs and asks whether Creon has sent for them. Creon says he has."
+        },
+        {
+          "id": "hands/oedipus",
+          "place": "Oedipus",
+          "label": "One pair of hands",
+          "locator": "Storr · lines 2913–2922",
+          "refs": [0, 3],
+          "note": "The hands with which Oedipus blinded himself reach out for the girls. By naming himself both brother and father he tells them that their mother also bore him."
+        },
+        {
+          "id": "hands/ismene",
+          "place": "Ismene",
+          "label": "A future he fears for both",
+          "locator": "Storr · lines 2923–2938",
+          "refs": [0, 3],
+          "note": "Oedipus imagines Ismene and her sister turning away from festivals in tears. He asks who would risk marriage to daughters whose children would inherit the taunts."
+        },
+        {
+          "id": "hands/menoeceus",
+          "place": "Menoeceus",
+          "label": "The uncle’s own father",
+          "locator": "Storr · lines 2939–2945",
+          "refs": [0, 3],
+          "note": "At the moment he asks Creon to act as a father, Oedipus addresses him as the son of Menoeceus. He reminds Creon that the girls are his own kin."
+        },
+        {
+          "id": "hands/parting",
+          "place": "Creon",
+          "label": "A hand sought in pledge",
+          "locator": "Storr · lines 2945–2949, 2973–3003",
+          "refs": [0, 3],
+          "note": "Oedipus asks for Creon’s hand on the promise. The play records no answering pledge. At parting Creon can still order him to release the children."
+        }
+      ],
+      "stops": ["Jocasta", "Creon", "Antigone", "Oedipus", "Ismene", "Menoeceus", "Creon"],
+      "refs": [0, 3],
+      "major": true,
+      "tint": "#ac7840"
+    }
+  ]
 }

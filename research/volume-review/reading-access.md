@@ -175,6 +175,12 @@ The [September opening](https://spl.overdrive.com/media/152631) and [Grove Atlan
 
 The [omnibus preview](https://litres.com/book/mark-lawrence/the-complete-broken-empire-trilogy-prince-of-thorns-king-of-39794705/read/) and [Emperor of Thorns opening and recap](https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/) establish two periods in Jorg’s travels. [Lawrence’s timeline](https://www.marklawrence.buzz/2013/06/the-broken-empire-time-lines.html?m=1) places him at Vyene twice. The vote and epilogue need the final chapters. The [recap in The Liar’s Key](https://litres.com/book/mark-lawrence/the-liar-s-key-63005390/read/) gives the outcome at the Black Fort. The [opening of The Wheel of Osheim](https://litres.com/book/mark-lawrence/the-wheel-of-osheim-63005435/read/) reaches Hamada. Reading the subsequent journeys requires the rest of the novel.
 
+### The Final Architecture and Salvation’s Child
+
+The [Shards of Earth sample](https://bingebooks.com/book/shards-of-earth) breaks before the boarding of the Gamin. Havaer recalls events on Berlenhof in the [opening of Eyes of the Void](https://bingebooks.com/book/eyes-of-the-void), but his report cannot establish the route of the Oumaru. In [Lords of Uncreation](https://bingebooks.com/book/lords-of-uncreation), Kris describes the approach to Estoc after the withdrawal from Assur. The three volume plates distinguish scenes read in the samples from questions that need the complete editions.
+
+In *Salvation’s Child*, the [first sequence](https://www.polygon.com/salvations-child-preview-final-architecture-prequel/) ends at the order to clear the pad on page 11. The [second](https://screenrant.com/salvations-child-adrian-tchaikovsky-graphic-novel-preview/) shows a craft taking off on page 40 without specifying its destination. The [third](https://dragoncache.blogspot.com/2026/05/salvations-child-preview.html) covers pages 59–61. The two breaks on the timeline preserve those gaps. No direct flight between the scenes can be inferred.
+
 ## Open narrative coverage
 
 The depth audit reads this table. Keep each entry until a primary reading supports the missing part of the journey or timeline. Each sheet keeps its measured score while its coverage finding remains open.
@@ -190,3 +196,5 @@ The depth audit reads this table. Keep each entry until a primary reading suppor
 | `low-town-return`, `low-town-return-timeline` | After Day 1, paragraph 109 of The Soft Touch |
 | `broken-empire`, `broken-empire-timeline` | The Vyene ballot and epilogue of Emperor of Thorns |
 | `broken-empire-caravan`, `broken-empire-garden-timeline` | The journey after Hamada in The Wheel of Osheim |
+| `final-architecture`, `final-architecture-timeline` | From the Gamin boarding to the closing bargain in Shards, after the Skaggerak in Eyes and from Estoc to the epilogue in Lords |
+| `final-architecture-child-flight`, `final-architecture-child-timeline` | Salvation’s Child pp. 12–34, 41–58 and 62 to the end, including the launch, refuges, rescue and aftermath |

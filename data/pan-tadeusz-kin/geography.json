@@ -1,12 +1,28 @@
 {
   "chart": "genealogy",
-  "note": "Follow Eva’s daughter down to the betrothal. The Soplicas who received part of the Horeszko estate also raised its heiress. Robak sees a match as a way of restoring land. Sophia and Thaddeus choose a different destination for it. The top row includes the two advocates alongside the Pantler and the Count.",
-  "sources": ["https://www.gutenberg.org/cache/epub/28240/pg28240.txt"],
-  "cartouche": [700, 62],
-  "subtitle": "Two families and a betrothal",
+  "note": "Trace the Count’s line across the top and Eva’s down to Sophia. Gerwazy calls both the Count and Sophia heirs at different moments. Robak hopes to restore property through marriage. The engaged couple propose giving it to the villagers. Solid arrows show descent. Dashed lines include service, courtship and engagements. Select a tour to follow a claim through the households.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/28240/pg28240.txt",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book I, The Farm · 610–1478. The Chamberlain’s daughters at supper and the Judge’s offer to Thaddeus.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book II, The Castle · 1484–2241. Gerwazy traces the Count’s descent and recounts the siege.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book III, Flirtation · 2247–3006. The Judge’s rival matches and Telimena’s claim as guardian.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book IV, Diplomacy and the Chase · 3012–3981. Gerwazy identifies the carbine that saved two young men from the bear.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book V, The Brawl · 3987–4842. Telimena’s plans and the contest of authority during supper.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book VI, The Hamlet · 4848–5419. The vow to return Horeszko property.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book VII, The Consultation · 5425–5979. The Warden appeals to the gentry to enforce the Count’s claims.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book VIII, The Foray · 5985–6761. Thaddeus confides in his uncle and Protazy escapes the proclamation.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book IX, The Battle · 6767–7516. Robak shields the Count.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book X, The Emigration. Jacek · 7522–8428. The ring, the parting and Jacek’s account of the two marriages.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book XI, The Year 1812 · 8434–9072. Rehabilitation, the Warden’s change of heart and the first two engagements.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book XII, Let Us Love One Another! · 9078–9921. Telimena’s terms, Sophia’s consent and the hidden treasure."
+  ],
+  "cartouche": [221, 54],
+  "subtitle": "Property and three engagements",
   "houses": [
     { "id": "soplica", "name": "Soplica", "color": "#934330" },
-    { "id": "horeszko", "name": "Horeszko", "color": "#225d60" }
+    { "id": "horeszko", "name": "Horeszko", "color": "#225d60" },
+    { "id": "hreczecha", "name": "Hreczecha", "color": "#5b4a82" },
+    { "id": "guests", "name": "Chamberlain’s household", "color": "#876215" }
   ],
   "nodes": [
     {
@@ -18,10 +34,27 @@
       "size": 18,
       "major": false,
       "solid": false,
-      "locator": "Noyes · V · 4580–4587 and VIII · 6696–6704",
+      "locator": "Noyes · V · 4579–4587 and VIII · 6696–6704",
       "note": "He cites the Judge’s dinner in the castle as proof of possession. When asked to proclaim the Count’s possession, he objects to the hour and the threats.",
-      "refs": [0],
-      "at": [152, 222],
+      "refs": [0, 5, 8],
+      "aliases": ["Protazy Baltazar Brzechalski"],
+      "at": [152, 311],
+      "generation": 0
+    },
+    {
+      "id": "lady",
+      "name": "Lady of the castle",
+      "epithet": "Eva’s mother",
+      "w": 146,
+      "h": 53,
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "house": "horeszko",
+      "locator": "Noyes · II · 1731–1734, 1748–1750, 1757–1767",
+      "note": "As Gerwazy remembers the siege, the lady and her daughter help keep the marksmen supplied with guns. He mentions both parents when speaking of the daughter’s hidden feelings.",
+      "refs": [0, 2],
+      "at": [581.6, 311],
       "generation": 0
     },
     {
@@ -36,8 +69,8 @@
       "house": "horeszko",
       "locator": "Noyes · II · 1775–1805 and X · 8253–8264, 8394–8404",
       "note": "The Pantler dies on the balcony. Gerwazy points to Jacek as the shooter. Only much later does he say what he thought the dying man meant by tracing a cross.",
-      "refs": [0],
-      "at": [792, 222],
+      "refs": [0, 2, 10],
+      "at": [792, 311],
       "generation": 0
     },
     {
@@ -49,10 +82,10 @@
       "size": 18,
       "major": false,
       "solid": false,
-      "locator": "Noyes · II · 1775–1805, VII · 5890–5894 and XII · 9634–9647",
+      "locator": "Noyes · II · 1775–1805 and VII · 5890–5894 and XII · 9634–9647",
       "note": "Gerwazy vows revenge on the Soplicas and fights for the Count. At the feast he tells Sophia that he has guarded the Pantler’s treasure for her.",
-      "refs": [0],
-      "at": [1020, 222],
+      "refs": [0, 2, 7, 12],
+      "at": [1020, 311],
       "generation": 0
     },
     {
@@ -64,11 +97,11 @@
       "size": 18,
       "major": false,
       "solid": false,
-      "locator": "Noyes · I · 849–867 and VI · 5011–5019",
-      "note": "The Count wants the castle. He belongs to the extended Horeszko family, though the Judge scoffs at the distance of the connection. The poem gives no exact line of descent here.",
-      "refs": [0],
-      "at": [1248, 222],
-      "generation": 0
+      "locator": "Noyes · I · 849–867 and II · 1724–1729 and IV · 3764–3783 and VI · 5011–5019 and IX · 7331–7344",
+      "note": "Gerwazy traces the Count’s maternal line back to the Pantler’s uncle. The Judge scoffs at this claim on the castle. Robak saves the Count twice, once from a bear and once from a volley.",
+      "refs": [0, 1, 2, 4, 6, 9],
+      "at": [1248, 311],
+      "generation": 3
     },
     {
       "id": "judge",
@@ -82,8 +115,8 @@
       "house": "soplica",
       "locator": "Noyes · VI · 5000–5019",
       "note": "The Judge admits he accepted the estate. At his brother’s request, he also took Zosia into the house and cared for her.",
-      "refs": [0],
-      "at": [152, 426],
+      "refs": [0, 6],
+      "at": [152, 454],
       "generation": 1
     },
     {
@@ -97,8 +130,8 @@
       "solid": false,
       "locator": "Noyes · X · 8157–8174",
       "note": "Jacek remembers marrying in the hope of forgetting Eva. He says his wife died of grief, leaving their child.",
-      "refs": [0],
-      "at": [380, 426],
+      "refs": [0, 10],
+      "at": [380, 454],
       "generation": 1
     },
     {
@@ -113,9 +146,9 @@
       "house": "soplica",
       "locator": "Noyes · VI · 5000–5009 and X · 7952–7969, 8253–8264, 8351–8353",
       "note": "The monk Robak gives Gerwazy his own name. Jacek killed the Pantler. He then provided for the Pantler’s granddaughter and hoped to make restitution through his son’s marriage.",
-      "refs": [0],
+      "refs": [0, 6, 10],
       "aliases": ["Robak"],
-      "at": [586, 426],
+      "at": [586, 454],
       "generation": 1
     },
     {
@@ -130,8 +163,8 @@
       "house": "horeszko",
       "locator": "Noyes · X · 8034–8042, 8187–8192, 8351–8353",
       "note": "Jacek imagines a life with the Pantler’s daughter. Eva married the Wojewoda and died in Siberia, leaving her daughter behind.",
-      "refs": [0],
-      "at": [814, 426],
+      "refs": [0, 10],
+      "at": [814, 454],
       "generation": 1
     },
     {
@@ -145,8 +178,8 @@
       "solid": false,
       "locator": "Noyes · X · 8034–8042, 8187–8192, 8351–8353",
       "note": "Jacek recalls the talk about Eva fainting when she accepted the ring. Later he reports that the couple were sent to Siberia.",
-      "refs": [0],
-      "at": [1020, 426],
+      "refs": [0, 10],
+      "at": [1020, 454],
       "generation": 1
     },
     {
@@ -158,10 +191,10 @@
       "size": 18,
       "major": false,
       "solid": false,
-      "locator": "Noyes · III · 2641–2652, 2661–2668",
-      "note": "The Judge outlines his brother’s marriage plan. Telimena insists that only she controls her ward’s hand, although Jacek has paid for Zosia’s education.",
-      "refs": [0],
-      "at": [1248, 426],
+      "locator": "Noyes · II · 1983–1995 and III · 2641–2652, 2661–2668 and V · 4043–4048",
+      "note": "She is related to Zosia. The Judge calls her sister, but Thaddeus learns that even a blood tie to him is uncertain. The Judge outlines his brother’s marriage plan. Telimena insists that only she controls her ward’s hand, although Jacek has paid for Zosia’s education.",
+      "refs": [0, 2, 3, 5],
+      "at": [1248, 454],
       "generation": 1
     },
     {
@@ -176,9 +209,9 @@
       "house": "soplica",
       "locator": "Noyes · XII · 9565–9585",
       "note": "Thaddeus recognises Sophia’s claim to many villages. He asks her to agree that the villagers be free and own the land they work.",
-      "refs": [0],
+      "refs": [0, 12],
       "aliases": ["Tadeusz"],
-      "at": [534.4, 635],
+      "at": [534.4, 599],
       "generation": 2
     },
     {
@@ -193,10 +226,202 @@
       "house": "horeszko",
       "locator": "Noyes · XII · 9565–9595, 9637–9643",
       "note": "Thaddeus calls her Sophia and the narrator calls her Zosia. She remembers her poverty and the kindness of the Soplicas who raised her. She agrees to give up income by freeing the villagers.",
-      "refs": [0],
+      "refs": [0, 12],
       "aliases": ["Zosia", "Zofia"],
-      "at": [877.4, 635],
+      "at": [877.4, 599],
       "generation": 2
+    },
+    {
+      "id": "sister",
+      "name": "Pantler’s mother",
+      "epithet": "The Castellan’s sister",
+      "at": [512, 125],
+      "generation": -1,
+      "w": 148,
+      "h": 53,
+      "size": 17,
+      "locator": "Noyes · II · 1724–1732",
+      "note": "Gerwazy calls the Castellan his master’s maternal uncle. His sister connects the two lines. Neither sibling’s personal name appears in this account.",
+      "refs": [0, 2],
+      "status": "inferred"
+    },
+    {
+      "id": "castellan",
+      "name": "The Castellan",
+      "epithet": "Maternal uncle",
+      "at": [702, 125],
+      "generation": -1,
+      "w": 148,
+      "h": 53,
+      "size": 17,
+      "locator": "Noyes · II · 1724–1732",
+      "note": "The Warden starts from the Count and works back to this collateral relative. The Castellan belongs to the generation above the Pantler.",
+      "refs": [0, 2]
+    },
+    {
+      "id": "second",
+      "name": "Second daughter",
+      "epithet": "Of the Castellan",
+      "at": [889, 125],
+      "generation": 0,
+      "w": 148,
+      "h": 53,
+      "size": 17,
+      "locator": "Noyes · II · 1724–1732",
+      "note": "Gerwazy specifies the second daughter. Her line leads to the Count. The Pantler himself has only one child.",
+      "refs": [0, 2]
+    },
+    {
+      "id": "grandmother",
+      "name": "Grandmother",
+      "epithet": "Of the Count",
+      "at": [1071, 125],
+      "generation": 1,
+      "w": 148,
+      "h": 53,
+      "size": 17,
+      "locator": "Noyes · II · 1724–1732",
+      "note": "The child of the Castellan’s second daughter becomes the mother of the Mistress of the Hunt. The Warden gives her relationship alone.",
+      "refs": [0, 2]
+    },
+    {
+      "id": "mistress",
+      "name": "Mistress of the Hunt",
+      "epithet": "The Count’s mother",
+      "at": [1253, 125],
+      "generation": 2,
+      "w": 171,
+      "h": 53,
+      "size": 17,
+      "locator": "Noyes · II · 1724–1732",
+      "note": "The Count’s mother supplies his immediate connection to the Horeszkos. Gerwazy traces it back through her mother and grandmother.",
+      "refs": [0, 2]
+    },
+    {
+      "id": "chamberlain",
+      "name": "Chamberlain",
+      "epithet": "Later the Marshal",
+      "at": [125, 125],
+      "generation": 0,
+      "w": 148,
+      "h": 53,
+      "size": 17,
+      "house": "guests",
+      "locator": "Noyes · I · 762–768 and XI · 8652–8662, 8694–8707",
+      "note": "He brings his household to the territorial court. At the church in 1812 he speaks for the district and publicly restores Jacek’s honour.",
+      "refs": [0, 1, 11]
+    },
+    {
+      "id": "wife",
+      "name": "Chamberlain’s wife",
+      "epithet": "Takes Zosia to Wilno",
+      "at": [317, 125],
+      "generation": 0,
+      "w": 166,
+      "h": 53,
+      "size": 16,
+      "house": "guests",
+      "locator": "Noyes · I · 762–768 and XI · 8872–8882",
+      "note": "The Chamberlain’s wife takes Zosia to Wilno for the winter. Zosia tells Thaddeus how often she thought of him while away.",
+      "refs": [0, 1, 11]
+    },
+    {
+      "id": "elder",
+      "name": "Elder daughter",
+      "epithet": "Rosa in I · Anna in III",
+      "at": [125, 218],
+      "generation": 1,
+      "w": 148,
+      "h": 53,
+      "size": 17,
+      "house": "guests",
+      "locator": "Noyes · I · 907–910 and III · 2594–2598 and VIII · 6330–6336",
+      "note": "At supper Rosa receives wine and the younger daughter cucumbers. The Judge names the elder Anna. Thaddeus thinks his intended bride is Rosa. The names vary in Noyes.",
+      "refs": [0, 1, 3, 8],
+      "aliases": ["Anna", "Rosa"],
+      "status": "disputed"
+    },
+    {
+      "id": "younger",
+      "name": "Younger daughter",
+      "epithet": "At the first supper",
+      "at": [317, 218],
+      "generation": 1,
+      "w": 148,
+      "h": 53,
+      "size": 17,
+      "house": "guests",
+      "locator": "Noyes · I · 762–768, 897–910, 1194–1198 and V · 4378–4384",
+      "note": "Both daughters frown at the little game Telimena plays with Thaddeus. At another supper their father watches the young men neglect them again.",
+      "refs": [0, 1, 5]
+    },
+    {
+      "id": "marta",
+      "name": "Marta",
+      "epithet": "Died before marriage",
+      "at": [152, 599],
+      "generation": 1,
+      "w": 148,
+      "h": 53,
+      "size": 17,
+      "house": "hreczecha",
+      "locator": "Noyes · X · 7783–7801",
+      "note": "The Judge kept her ring through thirty years. In urging an engagement on his nephew, he calls himself a widower who was never a husband.",
+      "refs": [0, 10]
+    },
+    {
+      "id": "seneschal",
+      "name": "Hreczecha",
+      "epithet": "The Seneschal",
+      "at": [337, 599],
+      "generation": 0,
+      "w": 148,
+      "h": 53,
+      "size": 17,
+      "house": "hreczecha",
+      "locator": "Noyes · I · 737–747, 1327–1337 and X · 7783–7801",
+      "note": "The Seneschal’s friendship with the Judge survives the death of his daughter Marta. Her resemblance to his other daughter still moves the Judge.",
+      "refs": [0, 1, 10]
+    },
+    {
+      "id": "tekla",
+      "name": "Tekla",
+      "epithet": "A village of her own",
+      "at": [337, 714],
+      "generation": 1,
+      "w": 148,
+      "h": 53,
+      "size": 17,
+      "house": "hreczecha",
+      "locator": "Noyes · XI · 9052–9064",
+      "note": "The second bride enters with the Assessor. The Judge adds money to the village that Tekla brings with her.",
+      "refs": [0, 11]
+    },
+    {
+      "id": "assessor",
+      "name": "The Assessor",
+      "epithet": "Courted Telimena",
+      "at": [152, 714],
+      "generation": 1,
+      "w": 148,
+      "h": 53,
+      "size": 17,
+      "locator": "Noyes · XI · 9052–9064",
+      "note": "The Assessor has changed allegiances and acquired a new uniform. He now courts the Seneschal’s daughter, in part to wound Telimena.",
+      "refs": [0, 11]
+    },
+    {
+      "id": "notary",
+      "name": "The Notary",
+      "epithet": "Bolesta",
+      "at": [1248, 599],
+      "generation": 1,
+      "w": 148,
+      "h": 53,
+      "size": 17,
+      "locator": "Noyes · XI · 9066–9072 and XII · 9475–9495",
+      "note": "The Notary loses his ring while pursuing the hare. He enters late in the French dress Telimena has required in their marriage articles.",
+      "refs": [0, 11, 12]
     }
   ],
   "edges": [
@@ -225,21 +450,13 @@
       "note": "Noyes · VII · 5890–5894 · He calls the Count the heir."
     },
     {
-      "from": "pantler",
-      "to": "eva",
-      "kind": "parent",
-      "label": "Father",
-      "pinLabel": true,
-      "note": "Noyes · X · 8034–8042, 8187–8192, 8351–8353 · The Pantler’s daughter is Zosia’s mother."
-    },
-    {
       "from": "judge",
       "to": "jacek",
       "kind": "kin",
       "label": "Brothers",
       "pinLabel": true,
       "note": "Noyes · III · 2641–2652 · The Judge offers his fortune and says Jacek will supply the dowry.",
-      "via": [[260,320], [586,320]]
+      "via": [[260,378], [586,378]]
     },
     {
       "from": "jacek",
@@ -272,6 +489,106 @@
       "label": "Betrothed",
       "pinLabel": true,
       "note": "Noyes · XII · 9555–9569, 9587–9595, 9692–9695 · The couple celebrate their engagement. They speak of marriage in the future."
+    },
+    {
+      "from": "sister",
+      "to": "castellan",
+      "kind": "kin",
+      "label": "Siblings",
+      "pinLabel": true,
+      "note": "Noyes · II · 1724–1732 · The Castellan is the Pantler’s uncle on his mother’s side."
+    },
+    {
+      "from": "sister",
+      "to": "pantler",
+      "kind": "parent",
+      "pinLabel": false,
+      "note": "Noyes · II · 1724–1732 · The uncle’s relationship identifies the maternal branch.",
+      "via": [[512,207], [792,207]]
+    },
+    {
+      "from": "castellan",
+      "to": "second",
+      "kind": "parent",
+      "pinLabel": false,
+      "note": "Noyes · II · 1724–1732 · The line runs through the second daughter."
+    },
+    {
+      "from": "second",
+      "to": "grandmother",
+      "kind": "parent",
+      "pinLabel": false,
+      "note": "Noyes · II · 1724–1732 · Her child is the Count’s grandmother."
+    },
+    {
+      "from": "grandmother",
+      "to": "mistress",
+      "kind": "parent",
+      "pinLabel": false,
+      "note": "Noyes · II · 1724–1732 · The Warden names the next woman by her office."
+    },
+    {
+      "from": "mistress",
+      "to": "count",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Noyes · II · 1724–1732 · The Count inherits this connection through his mother."
+    },
+    {
+      "from": "judge",
+      "to": "seneschal",
+      "kind": "kin",
+      "label": "Distant kin",
+      "pinLabel": true,
+      "note": "Noyes · I · 737–747 · The Seneschal welcomes guests for his distant relative, the Judge."
+    },
+    {
+      "from": "seneschal",
+      "to": "marta",
+      "kind": "parent",
+      "pinLabel": false,
+      "note": "Noyes · X · 7783–7801 · The Judge recalls his friend’s daughter."
+    },
+    {
+      "from": "seneschal",
+      "to": "tekla",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Noyes · XI · 9052–9064 · The narrator identifies the Seneschal’s daughter by name."
+    },
+    {
+      "from": "judge",
+      "to": "marta",
+      "kind": "bond",
+      "label": "Betrothed",
+      "pinLabel": true,
+      "note": "Noyes · X · 7783–7801 · Marta died before the wedding."
+    },
+    {
+      "from": "assessor",
+      "to": "tekla",
+      "kind": "bond",
+      "label": "Betrothed",
+      "pinLabel": true,
+      "note": "Noyes · XI · 9052–9064 · The second couple enter together."
+    },
+    {
+      "from": "count",
+      "to": "telimena",
+      "kind": "bond",
+      "label": "Her ribbon",
+      "pinLabel": true,
+      "note": "Noyes · X · 7909–7922 and XII · 9511–9533 · The Count wears her colours but evades her offer to marry him at once."
+    },
+    {
+      "from": "telimena",
+      "to": "notary",
+      "kind": "bond",
+      "label": "Betrothed",
+      "pinLabel": true,
+      "note": "Noyes · XII · 9475–9495, 9525–9529 · The third pair already has marriage articles. Telimena still speaks of the wedding as future."
     }
   ],
   "unions": [
@@ -280,85 +597,120 @@
       "children": ["thaddeus"],
       "kind": "marriage",
       "note": "Noyes · X · 8157–8174 · Jacek names his wife as the mother of Thaddeus.",
-      "at": [483, 426],
-      "busY": 525.5
+      "at": [483, 454],
+      "busY": 521.5
     },
     {
       "partners": ["eva", "wojewoda"],
       "children": ["sophia"],
       "kind": "marriage",
       "note": "Noyes · X · 8034–8042, 8187–8192, 8351–8353 · Jacek describes Eva’s marriage, exile and surviving daughter.",
-      "at": [917, 426],
-      "busY": 525.5
+      "at": [917, 454],
+      "busY": 521.5
+    },
+    {
+      "partners": ["lady", "pantler"],
+      "children": ["eva"],
+      "kind": "marriage",
+      "note": "Noyes · II · 1731–1734, 1748–1750, 1757–1767 and X · 8187–8192, 8351–8353 · The only daughter of the Pantler and his lady is Eva.",
+      "at": [689, 311],
+      "busY": 382.5
+    },
+    {
+      "partners": ["chamberlain", "wife"],
+      "children": ["elder", "younger"],
+      "kind": "marriage",
+      "at": [221, 125],
+      "busY": 171,
+      "note": "Noyes · I · 762–768, 897–910, 1194–1198 · The Chamberlain arrives with his wife and daughters. The narrator counts two at supper."
     }
   ],
   "vignettes": [
     {
+      "name": "The maternal line",
+      "locator": "Noyes · II · 1724–1732",
+      "note": "Follow the arrows across the top from the Castellan to the Count’s mother. Gerwazy recites the sequence in reverse.",
+      "refs": [0, 2],
+      "marks": [
+        { "at": [887, 65], "text": "How the Warden traces the Count’s descent", "size": 27, "italic": false }
+      ]
+    },
+    {
+      "name": "A claim through women",
+      "locator": "Noyes · II · 1724–1729 and VI · 5017–5020",
+      "note": "The Count’s collateral descent is central to the Warden’s appeal and the Judge’s objection. Neither speaker gives a judgement of the court.",
+      "refs": [0, 2, 6],
+      "marks": [
+        { "at": [1025, 209], "text": "The Count claims through his mother.", "size": 19, "italic": true },
+        { "at": [1025, 234], "text": "The Judge scoffs at the distance.", "size": 19, "italic": true }
+      ]
+    },
+    {
       "name": "Two advocates",
       "locator": "Noyes · V · 4580–4594 and XI · 8733–8751",
       "note": "Gerwazy hurls his keys at Protazy in the castle. Later they drink mead together as Protazy recalls suits ended by marriage.",
-      "refs": [0],
+      "refs": [0, 5, 11],
       "marks": [
-        { "at": [407, 180], "text": "Two advocates", "size": 26, "italic": false },
-        { "at": [407, 216], "text": "Protazy defends the Judge.", "size": 20, "italic": true },
-        { "at": [407, 242], "text": "Gerwazy speaks for the Count.", "size": 20, "italic": true }
+        { "at": [365, 287], "text": "Two advocates", "size": 23, "italic": false },
+        { "at": [365, 313], "text": "Protazy defends the Judge.", "size": 17, "italic": true },
+        { "at": [365, 337], "text": "Gerwazy speaks for the Count.", "size": 17, "italic": true }
       ]
     },
     {
       "name": "The proposed match",
       "locator": "Noyes · III · 2641–2652 and VI · 5000–5009",
       "note": "The Judge discusses the dowry. Robak describes how the marriage would restore land to the heiress.",
-      "refs": [0],
+      "refs": [0, 3, 6],
       "marks": [
-        { "at": [221, 592], "text": "The brothers’ plan", "size": 26, "italic": false },
-        { "at": [221, 625], "text": "A match would return", "size": 21, "italic": true },
-        { "at": [221, 652], "text": "land to the heiress.", "size": 21, "italic": true }
+        { "at": [707, 703], "text": "The brothers’ plan", "size": 26, "italic": false },
+        { "at": [707, 729], "text": "A match would return", "size": 21, "italic": true },
+        { "at": [707, 753], "text": "land to the heiress.", "size": 21, "italic": true }
       ]
     },
     {
       "name": "Zosia’s answer",
       "locator": "Noyes · XII · 9587–9605",
       "note": "She loves country life and has no fear of managing the household.",
-      "refs": [0],
+      "refs": [0, 12],
       "marks": [
-        { "at": [1179, 592], "text": "The heiress agrees", "size": 26, "italic": false },
-        { "at": [1179, 625], "text": "Zosia would gladly", "size": 21, "italic": true },
-        { "at": [1179, 652], "text": "live on less.", "size": 21, "italic": true }
+        { "at": [1115, 703], "text": "The heiress agrees", "size": 26, "italic": false },
+        { "at": [1115, 729], "text": "Zosia would gladly", "size": 21, "italic": true },
+        { "at": [1115, 753], "text": "live on less.", "size": 21, "italic": true }
       ]
     },
     {
       "name": "A different gift",
       "locator": "Noyes · XII · 9565–9595, 9670–9686",
       "note": "The betrothed couple promise the villagers freedom and land. The feast records a public declaration and the answering toasts. The drawing suggests the tilled land in their conversation.",
-      "refs": [0],
+      "refs": [0, 12],
       "marks": [
-        { "path": "M400 784 L347 868", "weight": 3, "stroke": "trim" },
-        { "path": "M387 784 L320 868", "weight": 1, "stroke": "trim" },
-        { "path": "M374 784 L293 868", "weight": 1, "stroke": "trim" },
-        { "path": "M361 784 L266 868", "weight": 3, "stroke": "trim" },
-        { "path": "M348 784 L239 868", "weight": 1, "stroke": "trim" },
-        { "path": "M335 784 L212 868", "weight": 1, "stroke": "trim" },
-        { "path": "M322 784 L185 868", "weight": 3, "stroke": "trim" },
-        { "path": "M309 784 L158 868", "weight": 1, "stroke": "trim" },
-        { "path": "M296 784 L131 868", "weight": 1, "stroke": "trim" },
-        { "path": "M283 784 L104 868", "weight": 3, "stroke": "trim" },
-        { "path": "M270 784 L77 868", "weight": 1, "stroke": "trim" },
-        { "path": "M257 784 L50 868", "weight": 1, "stroke": "trim" },
-        { "path": "M1000 784 L1053 868", "weight": 3, "stroke": "trim" },
-        { "path": "M1013 784 L1080 868", "weight": 1, "stroke": "trim" },
-        { "path": "M1026 784 L1107 868", "weight": 1, "stroke": "trim" },
-        { "path": "M1039 784 L1134 868", "weight": 3, "stroke": "trim" },
-        { "path": "M1052 784 L1161 868", "weight": 1, "stroke": "trim" },
-        { "path": "M1065 784 L1188 868", "weight": 1, "stroke": "trim" },
-        { "path": "M1078 784 L1215 868", "weight": 3, "stroke": "trim" },
-        { "path": "M1091 784 L1242 868", "weight": 1, "stroke": "trim" },
-        { "path": "M1104 784 L1269 868", "weight": 1, "stroke": "trim" },
-        { "path": "M1117 784 L1296 868", "weight": 3, "stroke": "trim" },
-        { "path": "M1130 784 L1323 868", "weight": 1, "stroke": "trim" },
-        { "path": "M1143 784 L1350 868", "weight": 1, "stroke": "trim" },
-        { "at": [700, 773], "text": "Whose land?", "size": 37, "italic": false },
-        { "at": [700, 818], "text": "The couple promise it to the villagers", "size": 27, "italic": true },
-        { "at": [700, 853], "text": "whose work sustains them.", "size": 27, "italic": true }
+        { "path": "M400 810 L347 897", "weight": 3, "stroke": "trim" },
+        { "path": "M387 810 L320 897", "weight": 1, "stroke": "trim" },
+        { "path": "M374 810 L293 897", "weight": 1, "stroke": "trim" },
+        { "path": "M361 810 L266 897", "weight": 3, "stroke": "trim" },
+        { "path": "M348 810 L239 897", "weight": 1, "stroke": "trim" },
+        { "path": "M335 810 L212 897", "weight": 1, "stroke": "trim" },
+        { "path": "M322 810 L185 897", "weight": 3, "stroke": "trim" },
+        { "path": "M309 810 L158 897", "weight": 1, "stroke": "trim" },
+        { "path": "M296 810 L131 897", "weight": 1, "stroke": "trim" },
+        { "path": "M283 810 L104 897", "weight": 3, "stroke": "trim" },
+        { "path": "M270 810 L77 897", "weight": 1, "stroke": "trim" },
+        { "path": "M257 810 L50 897", "weight": 1, "stroke": "trim" },
+        { "path": "M1000 810 L1053 897", "weight": 3, "stroke": "trim" },
+        { "path": "M1013 810 L1080 897", "weight": 1, "stroke": "trim" },
+        { "path": "M1026 810 L1107 897", "weight": 1, "stroke": "trim" },
+        { "path": "M1039 810 L1134 897", "weight": 3, "stroke": "trim" },
+        { "path": "M1052 810 L1161 897", "weight": 1, "stroke": "trim" },
+        { "path": "M1065 810 L1188 897", "weight": 1, "stroke": "trim" },
+        { "path": "M1078 810 L1215 897", "weight": 3, "stroke": "trim" },
+        { "path": "M1091 810 L1242 897", "weight": 1, "stroke": "trim" },
+        { "path": "M1104 810 L1269 897", "weight": 1, "stroke": "trim" },
+        { "path": "M1117 810 L1296 897", "weight": 3, "stroke": "trim" },
+        { "path": "M1130 810 L1323 897", "weight": 1, "stroke": "trim" },
+        { "path": "M1143 810 L1350 897", "weight": 1, "stroke": "trim" },
+        { "at": [700, 811], "text": "Whose land?", "size": 37, "italic": false },
+        { "at": [700, 851], "text": "The couple promise it to the villagers", "size": 27, "italic": true },
+        { "at": [700, 883], "text": "whose work sustains them.", "size": 27, "italic": true }
       ]
     }
   ]

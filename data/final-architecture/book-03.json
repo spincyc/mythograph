@@ -1,16 +1,17 @@
 {
   "title": "Lords of Uncreation",
-  "limits": "Only chapter one fixes the exchange at Assur. SuperSummary and Publishers Weekly disagree about the Presence. The ending awaits confirmation in the novel.",
+  "limits": "The excerpts cover Assur and Kris’s approach to Estoc. The Razor’s Edge and the closing encounter still need checking in the novel. The publisher identifies a deeper power without resolving the role of the Presence.",
   "sources": [
     "https://www.scifinow.co.uk/wp-content/uploads/2022/12/Lords-Of-Uncreation-Chapter-One-SciFiNow.pdf",
-    "https://www.supersummary.com/lords-of-uncreation/summary/"
+    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/lords-of-uncreation/9781529052008",
+    "https://bingebooks.com/book/lords-of-uncreation"
   ],
   "routes": [
     {
       "name": "The Skipjack",
-      "note": "Andecka flies out from Assur. Grave catches up before they address the Architect.",
+      "note": "As Staven flies out, a freighter links into the evacuation. The looping approach gives Grave time to join Andecka.",
+      "stops": ["Assur", "Transport offer", "Pinpoint of light", "Holding loop", "Intercept"],
       "major": true,
-      "refs": [0],
       "visits": [
         {
           "id": "signal/warning",
@@ -18,7 +19,43 @@
           "label": "Assur evacuates",
           "locator": "Chapter 1 · pp. 4–7, the Skipjack’s intercept",
           "refs": [0],
-          "note": "Andecka arrived in time to warn Assur. Now Staven takes the Skipjack away from the planet to intercept the approaching Architect."
+          "note": "Andecka arrived in time to warn Assur. Now Staven takes the Skipjack away from the planet to intercept the approaching Architect.",
+          "links": [
+            { "label": "Assur evacuates", "hash": "#final-architecture-timeline?event=warning" }
+          ]
+        },
+        {
+          "id": "signal/castigar",
+          "place": "Transport offer",
+          "label": "A freighter calls",
+          "locator": "Chapter 1 · pp. 5–6, Castigar transmission",
+          "refs": [0],
+          "note": "A Castigar transport offers room for two and a half million people. The limiting factor is time to get them aboard.",
+          "links": [
+            { "label": "A freighter calls", "hash": "#final-architecture-timeline?event=castigar" }
+          ]
+        },
+        {
+          "id": "signal/helm",
+          "place": "Pinpoint of light",
+          "label": "Andecka takes the helm",
+          "locator": "Chapter 1 · pp. 6–7, the distance to the Architect",
+          "refs": [0],
+          "note": "Andecka takes control as the Skipjack closes on a pinprick of reflected light. Why would an enemy able to appear in orbit give them so much time to evacuate?",
+          "links": [
+            { "label": "Andecka takes the helm", "hash": "#final-architecture-timeline?event=helm" }
+          ]
+        },
+        {
+          "id": "signal/loop",
+          "place": "Holding loop",
+          "label": "Staven buys time",
+          "locator": "Chapter 1 · pp. 8–10, arrival of the Gran Brigitte",
+          "refs": [0],
+          "note": "The warship comes out of unspace between the planet and the Architect. Staven loops the Skipjack without slowing, then matches its course and speed with the larger vessel.",
+          "links": [
+            { "label": "Staven buys time", "hash": "#final-architecture-timeline?event=loop" }
+          ]
         },
         {
           "id": "signal/pair",
@@ -32,32 +69,91 @@
           ]
         }
       ],
-      "stops": ["Assur", "Intercept"]
+      "refs": [0]
     },
     {
       "name": "Olli’s return",
-      "note": "The guide follows a second appeal, this time for a weapon to bring back to Estoc.",
+      "note": "Does Olli bring the Razor’s Edge back to Estoc? The gap keeps the question separate from Kris’s approach.",
+      "stops": ["Seat of Record", "Estoc"],
       "major": true,
-      "refs": [1],
       "visits": [
         {
           "id": "signal/seat",
           "place": "Seat of Record",
-          "label": "Aklu’s petition",
-          "locator": "SuperSummary · Olli takes Aklu to the Seat of Record",
+          "label": "Aklu’s petition?",
+          "locator": "Lords of Uncreation · Check Olli and Aklu at the Seat of Record",
           "refs": [1],
-          "note": "In the guide Aklu asks for a weapon. The answer is a small vessel called the Razor’s Edge."
+          "note": "The publisher describes a struggle to turn a discovery into a weapon. Does Aklu ask for such a weapon at the Seat of Record? Is the answer a vessel called the Razor’s Edge?",
+          "links": [
+            { "label": "Aklu’s petition?", "hash": "#final-architecture-timeline?event=seat" }
+          ]
         },
         {
           "id": "signal/estoc",
           "place": "Estoc",
-          "label": "A false population",
-          "locator": "SuperSummary · Olli’s return to Estoc",
-          "refs": [1],
-          "note": "Olli uses the Razor’s Edge to imitate a vast population in unspace. The signal draws the Architects to Estoc."
+          "label": "A false population?",
+          "locator": "Lords of Uncreation · Check Olli’s diversion at Estoc",
+          "refs": [2, 1],
+          "note": "Kris’s approach fixes the location of the yards. Does Olli later simulate a population in unspace to draw the Architects there?",
+          "links": [
+            { "label": "A false population?", "hash": "#final-architecture-timeline?event=estoc" }
+          ]
         }
       ],
-      "stops": ["Seat of Record", "Estoc"]
+      "refs": [1, 2]
+    },
+    {
+      "name": "Kris’s shuttle",
+      "note": "The legal team comes back from negotiations. A first-time traveller sees what the programme to save a fraction of humanity costs.",
+      "stops": ["Legal team", "One Throughway", "Ark yards", "Half-built hulls"],
+      "major": true,
+      "visits": [
+        {
+          "id": "signal/law",
+          "place": "Legal team",
+          "label": "Kris negotiates supplies",
+          "locator": "Kris · Opening after Assur, negotiations on Berlenhof",
+          "refs": [2],
+          "note": "Kris Almier and the legal team negotiate with Hugh and Hannilambra factors for supplies, shipping and resources for the Eye. Contract law is her original speciality.",
+          "links": [
+            { "label": "Kris negotiates supplies", "hash": "#final-architecture-timeline?event=law" }
+          ]
+        },
+        {
+          "id": "signal/arrival",
+          "place": "One Throughway",
+          "label": "The passengers wake",
+          "locator": "Kris · Return through unspace, Maxin Dreidel’s first trip",
+          "refs": [2],
+          "note": "Kris wakes to find news of the team’s success already going ahead of the passengers. Maxin Dreidel is seeing Estoc for the first time. Only one Throughway into the system is known.",
+          "links": [
+            { "label": "The passengers wake", "hash": "#final-architecture-timeline?event=arrival" }
+          ]
+        },
+        {
+          "id": "signal/yards",
+          "place": "Ark yards",
+          "label": "The orbital yards",
+          "locator": "Kris · Approach to the yards, gravitational harvesters",
+          "refs": [2],
+          "note": "A dying star shakes Estoc’s single dead planet with gravitational waves. The builders placed the yards in geostationary orbit and installed harvesters to capture that energy.",
+          "links": [
+            { "label": "The orbital yards", "hash": "#final-architecture-timeline?event=yards" }
+          ]
+        },
+        {
+          "id": "signal/arks",
+          "place": "Half-built hulls",
+          "label": "A score of arks",
+          "locator": "Kris · The passenger shuttle passes the hulls",
+          "refs": [2],
+          "note": "The shuttle passes a succession of five-hundred-kilometre hulls, some mere skeletons. The programme to move people permanently into space continues even as the Eye takes resources away.",
+          "links": [
+            { "label": "A score of arks", "hash": "#final-architecture-timeline?event=arks" }
+          ]
+        }
+      ],
+      "refs": [2]
     }
   ]
 }

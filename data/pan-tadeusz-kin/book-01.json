@@ -1,6 +1,427 @@
 {
   "title": "Pan Tadeusz",
-  "routes": [],
-  "sources": ["https://www.gutenberg.org/cache/epub/28240/pg28240.txt"],
-  "limits": "George Rapall Noyes, 1917. Lines count the header and blanks of Gutenberg 28240 in English. Selected ties in Books I–XII. The advocates stand beside the people whose claims they take up. Jacek’s support and Telimena’s guardianship are distinct from descent. Book XII celebrates a betrothal."
+  "routes": [
+    {
+      "name": "How far back must the Count go?",
+      "tint": "#316964",
+      "note": "Gerwazy starts with the Count and works back. Follow the family in the other direction. The Judge disputes what this relationship should entitle the Count to.",
+      "time": "Books I–II, VI",
+      "major": true,
+      "refs": [0, 1, 2, 6],
+      "stops": [
+        "The Pantler", "Pantler’s mother", "The Castellan", "Second daughter", "Grandmother",
+        "Mistress of the Hunt", "The Count", "Judge Soplica"
+      ],
+      "visits": [
+        {
+          "id": "blood/pantler",
+          "place": "The Pantler",
+          "label": "The vacant castle",
+          "locator": "Noyes · I · 849–867",
+          "note": "After the owner’s death, creditors and distant relatives divide the property. The castle’s upkeep deters everyone until the Count comes home.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "blood/sister",
+          "place": "Pantler’s mother",
+          "label": "On the mother’s side",
+          "locator": "Noyes · II · 1724–1732",
+          "note": "The link out of the Pantler’s household runs up through his mother. The Count does not descend from Eva.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "blood/castellan",
+          "place": "The Castellan",
+          "label": "An uncle supplies the turn",
+          "locator": "Noyes · II · 1724–1732",
+          "note": "Gerwazy bases his appeal on this man’s relationship to the dead Pantler. The two branches separate here.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "blood/second",
+          "place": "Second daughter",
+          "label": "A particular daughter",
+          "locator": "Noyes · II · 1724–1732",
+          "note": "The Warden can even specify which of the Castellan’s daughters carries the line forward. He calls her the second.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "blood/grandmother",
+          "place": "Grandmother",
+          "label": "One more generation",
+          "locator": "Noyes · II · 1724–1732",
+          "note": "The daughter’s child is the mother of the woman Gerwazy identifies by title. Omitting her shortens the Count’s line by a generation.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "blood/mistress",
+          "place": "Mistress of the Hunt",
+          "label": "A title in place of a name",
+          "locator": "Noyes · II · 1724–1732",
+          "note": "The Mistress of the Hunt is the Count’s mother. Through her Gerwazy claims him as one of the family.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "blood/count",
+          "place": "The Count",
+          "label": "The walls become ancestral",
+          "locator": "Noyes · II · 1662–1675, 1818–1825",
+          "note": "Before hearing this history the Count wants to settle. Afterwards he imagines himself installing Gerwazy as governor in the recovered castle.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "blood/judge",
+          "place": "Judge Soplica",
+          "label": "A relative too remote?",
+          "locator": "Noyes · VI · 5011–5020",
+          "note": "The Judge mocks the Count’s distance from the Horeszkos. His exaggerated degree of cousinship is a retort to the claim.",
+          "refs": [0, 6]
+        }
+      ]
+    },
+    {
+      "name": "Who can act as lord?",
+      "tint": "#a1472c",
+      "note": "The dispute passes from the supper table to the armed gentry and back to a conversation between the old antagonists.",
+      "time": "Books V–XI",
+      "major": true,
+      "refs": [0, 5, 7, 8, 11],
+      "stops": ["Protazy", "Judge Soplica", "The Count", "Chamberlain", "Gerwazy", "Protazy"],
+      "visits": [
+        {
+          "id": "decree/protazy",
+          "place": "Protazy",
+          "label": "A meal as evidence",
+          "locator": "Noyes · V · 4580–4594",
+          "note": "The Apparitor appeals to the Judge’s right to entertain here. Gerwazy throws his keys at Protazy.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "decree/judge",
+          "place": "Judge Soplica",
+          "label": "An order to the servants",
+          "locator": "Noyes · V · 4596–4600",
+          "note": "The Judge calls for the stocks. His servants move along the wall to take the Warden.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "decree/count",
+          "place": "The Count",
+          "label": "A chair as barricade",
+          "locator": "Noyes · V · 4599–4603",
+          "note": "Blocking the servants, the Count claims both Gerwazy as his servant and the house as his own.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "decree/chamberlain",
+          "place": "Chamberlain",
+          "label": "A premature claim",
+          "locator": "Noyes · V · 4605–4611",
+          "note": "The presiding official says the Count is acting as lord before a decision has been pronounced.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "decree/gerwazy",
+          "place": "Gerwazy",
+          "label": "Decrees to execute",
+          "locator": "Noyes · VII · 5874–5894 and VIII · 6679–6694",
+          "note": "Gerwazy cites earlier victories in court to recruit the gentry. In the yard he wants the Apparitor to proclaim the Count in possession.",
+          "refs": [0, 7, 8],
+          "links": [
+            { "label": "What the Warden dictates", "hash": "#pan-tadeusz?item=list" }
+          ]
+        },
+        {
+          "id": "decree/protazy-again",
+          "place": "Protazy",
+          "label": "Another way out",
+          "locator": "Noyes · VIII · 6711–6726 and XI · 8733–8749",
+          "note": "The official who escapes over the fence later sits beside his opponent. Over mead he recalls suits ended by marriage articles.",
+          "refs": [0, 8, 11]
+        }
+      ]
+    },
+    {
+      "name": "A name withheld, a name restored",
+      "tint": "#68487c",
+      "note": "Follow the family name from the dying Pantler to the decree that protects Jacek’s kin from reproach.",
+      "time": "Books II–XI",
+      "major": true,
+      "refs": [0, 2, 4, 9, 10, 11],
+      "stops": ["The Pantler", "Gerwazy", "The Count", "Thaddeus", "Jacek Soplica", "Gerwazy", "Chamberlain"],
+      "visits": [
+        {
+          "id": "honour/pantler",
+          "place": "The Pantler",
+          "label": "The shot on the balcony",
+          "locator": "Noyes · II · 1775–1787",
+          "note": "Gerwazy remembers seeing Jacek with a smoking gun. His own two shots in reply miss.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "honour/gerwazy",
+          "place": "Gerwazy",
+          "label": "Taking a son’s place",
+          "locator": "Noyes · II · 1798–1816",
+          "note": "The Pantler left no son to take vengeance. His servant vows it instead and singles out the Judge, the shooter’s brother.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "honour/count",
+          "place": "The Count",
+          "label": "Twice saved",
+          "locator": "Noyes · IV · 3764–3783 and IX · 7331–7344",
+          "note": "Robak takes Gerwazy’s carbine to stop the bear. When the Count falls under his horse in battle the monk shields him with his body.",
+          "refs": [0, 4, 9]
+        },
+        {
+          "id": "honour/thaddeus",
+          "place": "Thaddeus",
+          "label": "A last blessing",
+          "locator": "Noyes · X · 7929–7943",
+          "note": "Robak calls Thaddeus his son as the young man leaves. The Judge asks why he still lets the boy go away ignorant of his father.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "honour/jacek",
+          "place": "Jacek Soplica",
+          "label": "A different listener",
+          "locator": "Noyes · X · 7952–7969, 8254–8264, 8322–8328",
+          "note": "In the room with his brother and the Warden, Robak gives his name. He admits the shooting and rejects the accusation of treason.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "honour/gerwazy-again",
+          "place": "Gerwazy",
+          "label": "The long silence",
+          "locator": "Noyes · X · 8394–8404",
+          "note": "The Warden finally reports the cross the dying man traced toward Jacek. He understood it as forgiveness and kept it to himself.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "honour/chamberlain",
+          "place": "Chamberlain",
+          "label": "In front of the church",
+          "locator": "Noyes · XI · 8652–8677, 8694–8707",
+          "note": "As Marshal, the Chamberlain restores Jacek’s honour and warns against taunting the family. The Apparitor is to proclaim the decree.",
+          "refs": [0, 11]
+        }
+      ]
+    },
+    {
+      "name": "What the children can give away",
+      "tint": "#934330",
+      "note": "Reconstruct the marriage settlement from separate accounts of two families’ losses. Thaddeus then asks Sophia to consider the people who cultivate the land.",
+      "time": "Books I–XII",
+      "major": true,
+      "refs": [0, 10, 1, 3, 6, 12],
+      "stops": ["Jacek’s wife", "Eva", "The Wojewoda", "Judge Soplica", "Jacek Soplica", "Thaddeus", "Sophia", "Gerwazy"],
+      "visits": [
+        {
+          "id": "settlement/mother",
+          "place": "Jacek’s wife",
+          "label": "A marriage made in grief",
+          "locator": "Noyes · X · 8157–8174",
+          "note": "Jacek says he married to forget Eva and blames his conduct for his wife’s early death. Their child was Thaddeus.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "settlement/eva",
+          "place": "Eva",
+          "label": "Another household",
+          "locator": "Noyes · X · 8187–8192",
+          "note": "In Jacek’s account the neighbourhood talked of Eva swooning when the Wojewoda gave her a ring. Her motives remain conjecture.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "settlement/wojewoda",
+          "place": "The Wojewoda",
+          "label": "Exile",
+          "locator": "Noyes · X · 8351–8353",
+          "note": "Jacek says Eva and her husband were sent to Siberia. After her death he arranged for their little daughter to be brought up.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "settlement/judge",
+          "place": "Judge Soplica",
+          "label": "The uncle’s offer",
+          "locator": "Noyes · I · 1161–1170 and III · 2641–2652",
+          "note": "The Judge promises Thaddeus a village and eventually his estate. To Telimena he adds the prospect of cash from Jacek if the young people marry.",
+          "refs": [0, 1, 3]
+        },
+        {
+          "id": "settlement/jacek",
+          "place": "Jacek Soplica",
+          "label": "Restitution",
+          "locator": "Noyes · VI · 5000–5009",
+          "note": "Speaking of himself in the third person, Robak describes a vow to restore confiscated property. He sees the match as a way to honour it.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "settlement/thaddeus",
+          "place": "Thaddeus",
+          "label": "The risk of another master",
+          "locator": "Noyes · XII · 9565–9585",
+          "note": "Thaddeus asks what may happen after his death. He proposes to give the villagers freedom and the soil they work.",
+          "refs": [0, 12],
+          "links": [
+            { "label": "The proposal in the yard", "hash": "#pan-tadeusz?item=counsel" }
+          ]
+        },
+        {
+          "id": "settlement/sophia",
+          "place": "Sophia",
+          "label": "Her memory of poverty",
+          "locator": "Noyes · XII · 9587–9605",
+          "note": "Sophia remembers her position as an orphan in the Soplicas’ care. She willingly accepts a smaller income.",
+          "refs": [0, 12],
+          "links": [
+            { "label": "Sophia answers", "hash": "#pan-tadeusz?item=sophia" }
+          ]
+        },
+        {
+          "id": "settlement/gerwazy",
+          "place": "Gerwazy",
+          "label": "A separate inheritance",
+          "locator": "Noyes · XII · 9634–9651",
+          "note": "Gerwazy tells her of the hidden Horeszko treasure. He also offers his own savings, once earmarked for repairing the castle, for farming.",
+          "refs": [0, 12]
+        }
+      ]
+    },
+    {
+      "name": "Who chooses a bride?",
+      "tint": "#89651e",
+      "note": "Several advisers argue over the match. The decision waits until after the winter apart.",
+      "time": "Books III–XI",
+      "major": true,
+      "refs": [0, 3, 5, 8, 10, 11],
+      "stops": ["Elder daughter", "Telimena", "Thaddeus", "Marta", "Judge Soplica", "Chamberlain’s wife", "Sophia"],
+      "visits": [
+        {
+          "id": "choice/elder",
+          "place": "Elder daughter",
+          "label": "An eligible neighbour",
+          "locator": "Noyes · III · 2590–2598",
+          "note": "The Judge has considered the Chamberlain’s elder daughter because of her connections and dowry.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "choice/telimena",
+          "place": "Telimena",
+          "label": "A guardian’s veto",
+          "locator": "Noyes · III · 2661–2671, 2686–2691 and V · 4043–4048",
+          "note": "Telimena claims the choice of Zosia’s husband. Later she imagines making a home for herself with Zosia and the Count.",
+          "refs": [0, 3, 5]
+        },
+        {
+          "id": "choice/thaddeus",
+          "place": "Thaddeus",
+          "label": "A confession to his uncle",
+          "locator": "Noyes · VIII · 6330–6343",
+          "note": "Thinking his uncle intends Rosa for him, Thaddeus says he cannot marry one woman while in love with another.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "choice/marta",
+          "place": "Marta",
+          "label": "A ring kept for thirty years",
+          "locator": "Noyes · X · 7783–7801",
+          "note": "The Judge offers his own constancy to Marta as proof of a ring’s power. He urges an engagement before his nephew leaves.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "choice/judge",
+          "place": "Judge Soplica",
+          "label": "Consent reported, promise postponed",
+          "locator": "Noyes · X · 7800–7818",
+          "note": "The Judge reports the aunt’s and the girl’s consent. Thaddeus insists that Zosia remain free to choose until he returns.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "choice/wife",
+          "place": "Chamberlain’s wife",
+          "label": "The winter in Wilno",
+          "locator": "Noyes · XI · 8872–8882",
+          "note": "Zosia recalls the visit with the Chamberlain’s wife. During carnival her friends start to notice how often she says Thaddeus’s name.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "choice/sophia",
+          "place": "Sophia",
+          "label": "An answer in the garden",
+          "locator": "Noyes · XI · 8854–8886",
+          "note": "Offered another delay, Zosia tells him what she remembers of their parting. The couple leave together for the room she longed for all winter.",
+          "refs": [0, 11]
+        }
+      ]
+    },
+    {
+      "name": "The other two engagements",
+      "tint": "#405c86",
+      "note": "A ribbon, a lost ring and a clause about clothes distinguish the other couples at the feast.",
+      "time": "Books X–XII",
+      "major": true,
+      "refs": [0, 10, 11, 12],
+      "stops": ["The Count", "The Assessor", "Tekla", "The Notary", "Telimena"],
+      "visits": [
+        {
+          "id": "rivals/count",
+          "place": "The Count",
+          "label": "A farewell cockade",
+          "locator": "Noyes · X · 7889–7897, 7909–7922",
+          "note": "The Count postpones thoughts of marrying Telimena to seek military distinction. She pins a strip of her dress to his chest.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "rivals/assessor",
+          "place": "The Assessor",
+          "label": "The second bridegroom",
+          "locator": "Noyes · XI · 9052–9060",
+          "note": "The Assessor has given up Telimena. His new choice, the narrator says, was partly intended to hurt her.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "rivals/tekla",
+          "place": "Tekla",
+          "label": "Her father’s friend contributes",
+          "locator": "Noyes · X · 7783–7801 and XI · 9052–9064",
+          "note": "Tekla brings a village to the engagement. Her dowry includes a gift of money from the Judge, once engaged to her sister.",
+          "refs": [0, 10, 11]
+        },
+        {
+          "id": "rivals/notary",
+          "place": "The Notary",
+          "label": "The third couple arrives late",
+          "locator": "Noyes · XI · 9066–9072 and XII · 9475–9495",
+          "note": "The search for his lost ring delays the Notary. When he comes, a clause in the marriage articles has made him almost unrecognisable in French clothes.",
+          "refs": [0, 11, 12]
+        },
+        {
+          "id": "rivals/telimena",
+          "place": "Telimena",
+          "label": "A last chance",
+          "locator": "Noyes · XII · 9511–9551",
+          "note": "Challenged by the Count, Telimena offers to give up the Notary if the Count will marry her today. He evades the question and turns to a daughter of the Chamberlain.",
+          "refs": [0, 12]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/28240/pg28240.txt",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book I, The Farm · 610–1478. The Chamberlain’s daughters at supper and the Judge’s offer to Thaddeus.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book II, The Castle · 1484–2241. Gerwazy traces the Count’s descent and recounts the siege.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book III, Flirtation · 2247–3006. The Judge’s rival matches and Telimena’s claim as guardian.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book IV, Diplomacy and the Chase · 3012–3981. Gerwazy identifies the carbine that saved two young men from the bear.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book V, The Brawl · 3987–4842. Telimena’s plans and the contest of authority during supper.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book VI, The Hamlet · 4848–5419. The vow to return Horeszko property.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book VII, The Consultation · 5425–5979. The Warden appeals to the gentry to enforce the Count’s claims.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book VIII, The Foray · 5985–6761. Thaddeus confides in his uncle and Protazy escapes the proclamation.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book IX, The Battle · 6767–7516. Robak shields the Count.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book X, The Emigration. Jacek · 7522–8428. The ring, the parting and Jacek’s account of the two marriages.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book XI, The Year 1812 · 8434–9072. Rehabilitation, the Warden’s change of heart and the first two engagements.",
+    "Adam Mickiewicz, Pan Tadeusz (tr. G. R. Noyes, 1917), Book XII, Let Us Love One Another! · 9078–9921. Telimena’s terms, Sophia’s consent and the hidden treasure."
+  ],
+  "limits": "George Rapall Noyes, 1917. Lines count the header and blanks of Gutenberg 28240 in English. The tours follow kinship and testimony across Books I–XII. Gerwazy’s line of descent supports a contested claim. His use of the word heir leaves the court’s final ruling open. The three pairs at the feast celebrate engagements. The two names for the elder daughter follow Noyes."
 }

@@ -1,18 +1,25 @@
 {
   "title": "Oedipus the King",
-  "sources": ["https://www.gutenberg.org/cache/epub/31/pg31.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/31/pg31.txt",
+    "Sophocles, Oedipus the King, trans. Francis Storr (1912), the journey from Corinth, the roads of Phocis and the Sphinx · Gutenberg 31, file lines 63–76, 153–156, 332–347, 1472–1478, 1584–1626, 3006–3008",
+    "Sophocles, Oedipus the King, trans. Francis Storr (1912), the messenger’s two journeys and the handover on Cithaeron · Gutenberg 31, file lines 63–69, 1432–1448, 1584–1586, 1768–1818, 1845–1849, 1955–1978, 2014–2121, 2288–2346, 2432–2498",
+    "Sophocles, Oedipus the King, trans. Francis Storr (1912), the suppliants and Creon’s return from Delphi · Gutenberg 31, file lines 97–117, 178–274, 302–352",
+    "Sophocles, Oedipus the King, trans. Francis Storr (1912), the escape, the upland posting and the return of the servant · Gutenberg 31, file lines 287–314, 1438–1440, 1472–1478, 1528–1566, 1689–1697, 2248–2297, 2332–2346, 2432–2498",
+    "Sophocles, Oedipus the King, trans. Francis Storr (1912), Jocasta’s exits and the report from the bridal chamber · Gutenberg 31, file lines 97–106, 1245–1258, 1694–1697, 1749–1768, 2195–2207, 2481–2498, 2571–2644, 2844–2885, 2973–3003"
+  ],
   "limits": "Francis Storr translation · Gutenberg 31 · File lines. Oedipus remembers killing everyone. The servant who comes to Thebes gives no new count of the attackers.",
   "routes": [
     {
       "name": "Oedipus remembers",
-      "note": "Storr 1584–1626 · A question about his birth sends Oedipus to Delphi. His recollection of killing strangers raises a second question.",
+      "note": "Storr 63–76, 1584–1626 · A question about his birth sends Oedipus to Delphi. His recollection of killing strangers raises a second question.",
       "visits": [
         {
           "id": "king/corinth",
           "place": "Corinth",
           "label": "The taunt",
           "locator": "Storr · lines 1584–1598",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "A man at a banquet challenges Oedipus’s parentage. Polybus and Merope try to comfort him.",
           "links": [
             { "label": "The man called father", "hash": "#theban-plays?item=polybus" }
@@ -23,7 +30,7 @@
           "place": "Delphi",
           "label": "A different answer",
           "locator": "Storr · lines 1598–1605",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Apollo tells him what he will do to his parents. Oedipus still lacks their names."
         },
         {
@@ -31,28 +38,44 @@
           "place": "Three roads",
           "label": "A stranger struck",
           "locator": "Storr · lines 1472–1478, 1606–1626",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Jocasta names the roads from Delphi and Daulis. Oedipus recalls a clash at a junction. Its exact position remains unknown.",
           "links": [
             { "label": "What Oedipus remembers", "hash": "#theban-plays?item=memory" }
           ]
+        },
+        {
+          "id": "king/thebes",
+          "place": "Thebes",
+          "label": "A stranger made king",
+          "locator": "Storr · lines 63–76, 153–156, 332–347, 3006–3008",
+          "refs": [0, 1],
+          "note": "Storr’s argument follows Oedipus to Thebes. In the play the priest thanks him for freeing the city, and Creon explains how the Sphinx delayed the inquiry into Laius."
         }
       ],
-      "stops": ["Corinth", "Delphi", "Three roads"],
-      "refs": [0],
+      "stops": ["Corinth", "Delphi", "Three roads", "Thebes"],
+      "refs": [0, 1],
       "major": true,
       "tint": "#a54230"
     },
     {
       "name": "The infant Oedipus",
-      "note": "Storr 2014–2121, 2432–2498 · The two shepherds account for the baby’s arrival in Corinth long before the trip to Delphi.",
+      "note": "Storr 1432–1448, 2014–2121, 2432–2498 · The shepherds account for the baby’s arrival in Corinth long before the trip to Delphi.",
       "visits": [
+        {
+          "id": "child/house",
+          "place": "Thebes",
+          "label": "Who gave the order?",
+          "locator": "Storr · lines 63–69, 1441–1444, 2444–2478",
+          "refs": [0, 2],
+          "note": "Jocasta says Laius gave up a three-day-old infant with pierced ankles. Under questioning the herdsman says the queen herself handed him the child. Neither locates the exchange within the royal household."
+        },
         {
           "id": "child/mountain",
           "place": "Mount Cithaeron",
           "label": "A child passed on",
           "locator": "Storr · lines 2050–2121, 2317–2329, 2481–2490",
-          "refs": [0],
+          "refs": [0, 2],
           "note": "The Corinthian remembers three summers on Cithaeron with the Theban shepherd. He took the child from him there. Neither man dates the handover.",
           "links": [
             { "label": "Why he spared the child", "hash": "#theban-plays?item=herdsman" }
@@ -63,17 +86,232 @@
           "place": "Corinth",
           "label": "A child received",
           "locator": "Storr · lines 1584–1586, 2014–2047",
-          "refs": [0],
+          "refs": [0, 2],
           "note": "The Corinthian describes giving the baby to Polybus. Oedipus grew up calling Polybus his father.",
           "links": [
             { "label": "The gift to Polybus", "hash": "#theban-plays?item=gift" }
           ]
         }
       ],
-      "stops": ["Mount Cithaeron", "Corinth"],
-      "refs": [0],
+      "stops": ["Thebes", "Mount Cithaeron", "Corinth"],
+      "refs": [0, 2],
       "major": true,
       "tint": "#2b6665"
+    },
+    {
+      "name": "Creon goes to Delphi",
+      "note": "Storr 105–106, 189–218, 233–274, 332–352 · The Thebans learn what the king has already done in response to the plague.",
+      "visits": [
+        {
+          "id": "delphi/mission",
+          "place": "Thebes",
+          "label": "A mission already under way",
+          "locator": "Storr · lines 97–117, 178–198",
+          "refs": [0, 3],
+          "note": "The priest and suppliants ask for help. Oedipus has already sent his wife’s brother away and is counting the days of his absence."
+        },
+        {
+          "id": "delphi/shrine",
+          "place": "Delphi",
+          "label": "How to save the city",
+          "locator": "Storr · lines 190–193, 243–256, 263–274",
+          "refs": [0, 3],
+          "note": "At the Delphic shrine Creon seeks a cure for the city. His report turns on the punishment of those who killed the former king."
+        },
+        {
+          "id": "delphi/altar",
+          "place": "Palace altar",
+          "label": "An answer in public",
+          "locator": "Storr · lines 105–106, 201–218, 233–244, 302–314, 332–352",
+          "refs": [0, 3],
+          "note": "Creon offers to go indoors. Oedipus makes him speak in front of the suppliants, then dismisses them from the altar steps and promises to reopen the case.",
+          "links": [
+            { "label": "The survivor’s story as Creon tells it", "hash": "#theban-plays?item=creon" }
+          ]
+        }
+      ],
+      "stops": ["Thebes", "Delphi", "Palace altar"],
+      "refs": [0, 3],
+      "major": false,
+      "tint": "#ac7840"
+    },
+    {
+      "name": "The servant who came back",
+      "note": "Storr 287–314, 1438–1440, 1533–1566, 2248–2278 · The man who escaped the killing found another king ruling in Thebes. Oedipus now wants to see him.",
+      "visits": [
+        {
+          "id": "servant/escort",
+          "place": "Thebes",
+          "label": "The king’s party",
+          "locator": "Storr · lines 287–314, 1528–1544",
+          "refs": [0, 4],
+          "note": "Laius set out for Delphi according to Creon. Jocasta recalls five in the party, including a herald. The king travelled in a mule car."
+        },
+        {
+          "id": "servant/escape",
+          "place": "Three roads",
+          "label": "One man escapes",
+          "locator": "Storr · lines 302–314, 1438–1440, 1472–1478, 1540–1544",
+          "refs": [0, 4],
+          "note": "Jocasta locates the killing in Phocis. Creon reports that a single fugitive blamed several robbers. The account jars with Oedipus’s memory of killing everyone.",
+          "links": [
+            { "label": "How many attackers?", "hash": "#theban-plays?item=creon" }
+          ]
+        },
+        {
+          "id": "servant/return",
+          "place": "Thebes",
+          "label": "A new king",
+          "locator": "Storr · lines 1540–1557",
+          "refs": [0, 4],
+          "note": "On returning he saw Oedipus on the throne. He begged Jocasta to let him work as far from the city as possible."
+        },
+        {
+          "id": "servant/herds",
+          "place": "Distant pastures",
+          "label": "A request granted",
+          "locator": "Storr · lines 1551–1566, 2292–2297",
+          "refs": [0, 4],
+          "note": "The queen sent him to the upland pastures. He later names Cithaeron and the neighbouring heights as familiar grazing grounds. His precise posting is uncertain.",
+          "links": [
+            { "label": "Why Jocasta sent him away", "hash": "#theban-plays?item=jocasta" }
+          ]
+        },
+        {
+          "id": "servant/summons",
+          "place": "Thebes",
+          "label": "A different question",
+          "locator": "Storr · lines 1689–1697, 2248–2278, 2332–2346, 2432–2498",
+          "refs": [0, 4],
+          "note": "The king recognizes his own servants escorting an old man. When the Corinthian identifies him, the inquiry turns from the men on the road to the baby he gave away.",
+          "links": [
+            { "label": "What he says about Jocasta", "hash": "#theban-plays?item=herdsman" }
+          ]
+        }
+      ],
+      "stops": ["Thebes", "Three roads", "Thebes", "Distant pastures", "Thebes"],
+      "refs": [0, 4],
+      "major": true,
+      "tint": "#ac7840"
+    },
+    {
+      "name": "The shepherd who brought the news",
+      "note": "Storr 1768–1818, 1845–1849, 2050–2121, 2317–2342 · Years after carrying a child out of the mountains, the shepherd hopes to bring a king back to Corinth.",
+      "visits": [
+        {
+          "id": "news/summers",
+          "place": "Mount Cithaeron",
+          "label": "Three grazing seasons",
+          "locator": "Storr · lines 2050–2121, 2317–2329",
+          "refs": [0, 2],
+          "note": "The messenger counts the flocks and recalls parting from the Theban when the season turned. The men agree on their summers together before they agree about the child.",
+          "links": [
+            { "label": "The shepherd’s memory", "hash": "#theban-plays?item=corinthian" }
+          ]
+        },
+        {
+          "id": "news/vacancy",
+          "place": "Corinth",
+          "label": "The king dies",
+          "locator": "Storr · lines 1800–1818, 1845–1849, 1955–1978",
+          "refs": [0, 2],
+          "note": "Polybus is dead. The messenger believes he may earn a reward by persuading Oedipus to return and take the throne."
+        },
+        {
+          "id": "news/palace",
+          "place": "Thebes",
+          "label": "The palace he seeks",
+          "locator": "Storr · lines 1768–1778, 2014–2047, 2288–2297, 2332–2346",
+          "refs": [0, 2],
+          "note": "He asks the elders for directions, only to find himself already at the palace. He eventually points out the grown child to the man who gave him away.",
+          "links": [
+            { "label": "The two men at the palace", "hash": "#theban-plays?item=pity" }
+          ]
+        }
+      ],
+      "stops": ["Mount Cithaeron", "Corinth", "Thebes"],
+      "refs": [0, 2],
+      "major": false,
+      "tint": "#2b6665"
+    },
+    {
+      "name": "Jocasta shuts the doors",
+      "note": "Storr 1245–1258, 1694–1697, 1749–1768, 2195–2207, 2571–2592 · The queen moves from public mediation to private grief. The account inside comes from a second messenger.",
+      "visits": [
+        {
+          "id": "queen/peacemaker",
+          "place": "Thebes",
+          "label": "A quarrel in public",
+          "locator": "Storr · lines 97, 1245–1258, 1694–1697",
+          "refs": [0, 5],
+          "note": "Jocasta comes out of the palace to stop an argument between her brother and husband. Later she goes back in with Oedipus, agreeing to fetch the servant."
+        },
+        {
+          "id": "queen/incense",
+          "place": "Palace altar",
+          "label": "An appeal to Apollo",
+          "locator": "Storr · lines 105–106, 1749–1768",
+          "refs": [0, 5],
+          "note": "Wreaths and incense in hand, she addresses Apollo just before the Corinthian arrives. The drawing places her prayer by the altar at the doors. She names no particular altar."
+        },
+        {
+          "id": "queen/door",
+          "place": "Vestibule",
+          "label": "Her last exit",
+          "locator": "Storr · lines 2195–2207, 2571–2579",
+          "refs": [0, 5],
+          "note": "She wishes her husband could remain ignorant and leaves the stage. The messenger picks up her movements as she hurries through the vestibule."
+        },
+        {
+          "id": "queen/room",
+          "place": "Bridal chamber",
+          "label": "Behind closed doors",
+          "locator": "Storr · lines 2577–2592",
+          "refs": [0, 5],
+          "note": "She shuts the doors and calls on Laius. The messenger can recount her cries, but Oedipus’s arrival draws every eye away before she dies."
+        }
+      ],
+      "stops": ["Thebes", "Palace altar", "Vestibule", "Bridal chamber"],
+      "refs": [0, 5],
+      "major": false,
+      "tint": "#a54230"
+    },
+    {
+      "name": "Oedipus forces the doors",
+      "note": "Storr 2493–2498, 2588–2619, 2632–2644, 2844–2862 · A man who has demanded to hear the truth now demands that the city see him.",
+      "visits": [
+        {
+          "id": "blind/exit",
+          "place": "Thebes",
+          "label": "The king goes inside",
+          "locator": "Storr · lines 97, 2481–2498",
+          "refs": [0, 5],
+          "note": "The servant’s final words send Oedipus from the public scene. He knows whose child he is.",
+          "links": [
+            { "label": "The recognition", "hash": "#theban-plays?item=recognition" }
+          ]
+        },
+        {
+          "id": "blind/room",
+          "place": "Bridal chamber",
+          "label": "The broken bolts",
+          "locator": "Storr · lines 2588–2619",
+          "refs": [0, 5],
+          "note": "The messenger describes Oedipus demanding a sword, forcing the doors and finding Jocasta. He uses the pins from her dress to blind himself."
+        },
+        {
+          "id": "blind/doors",
+          "place": "Thebes",
+          "label": "A demand for exile",
+          "locator": "Storr · lines 2632–2644, 2844–2862, 2878–2885, 2973–3003",
+          "refs": [0, 5],
+          "note": "At the open palace doors Oedipus asks to leave Thebes and names Cithaeron as his chosen refuge. Creon wants a fresh answer from the god. No journey into exile follows onstage."
+        }
+      ],
+      "stops": ["Thebes", "Bridal chamber", "Thebes"],
+      "refs": [0, 5],
+      "major": false,
+      "tint": "#a54230"
     }
   ]
 }

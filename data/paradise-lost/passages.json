@@ -40,7 +40,8 @@
     ],
     "mode": "air"
   },
-  { "from": "Outer wall", "to": "Sun", "via": [[883,265], [937,238], [965,259], [908,338]], "mode": "air" },
+  { "from": "Outer wall", "to": "Golden stair", "via": [[864,282], [887,259]] },
+  { "from": "Golden stair", "to": "Sun", "via": [[923,275], [906,343]], "mode": "air" },
   { "from": "Sun", "to": "Niphates", "via": [[983,381], [1033,410], [1052,447]], "mode": "air" },
   { "from": "Niphates", "to": "Garden in Eden", "via": [[1134,434], [1164,412]], "mode": "air" },
   {
@@ -48,5 +49,37 @@
     "to": "Outer wall",
     "via": [[398,603], [435,491], [550,359], [684,300], [768,288]],
     "mode": "land"
-  }
+  },
+  { "from": "Mammon’s mine", "to": "Casting cells", "via": [[478,837], [502,839]] },
+  { "from": "Casting cells", "to": "The mould", "via": [[550,892], [595,907]] },
+  { "from": "The mould", "to": "Pandemonium", "via": [[696,913], [711,877]] },
+  { "from": "Northern towers", "to": "Holy mount", "via": [[176,27], [311,32]], "mode": "air" },
+  { "from": "Holy mount", "to": "The two hosts", "via": [[341,67], [313,76]], "mode": "air" },
+  { "from": "The two hosts", "to": "Crystal wall", "via": [[262,98]], "mode": "air" },
+  { "from": "Crystal wall", "to": "The abyss", "via": [[307,181], [281,264]], "mode": "air" },
+  { "from": "The abyss", "to": "Burning lake", "via": [[306,463], [245,633], [163,742]], "mode": "air" },
+  { "from": "Gate of Heaven", "to": "Troubled waves", "via": [[759,178], [707,281], [678,350]], "mode": "air" },
+  { "from": "Troubled waves", "to": "World’s bounds", "via": [[738,390], [781,413]], "mode": "air" },
+  { "from": "World’s bounds", "to": "Gate of Heaven", "via": [[802,326], [830,237], [799,149]], "mode": "air" },
+  { "from": "Holy mount", "to": "Gate of Heaven", "via": [[461,43], [673,64], [747,85]], "mode": "air" },
+  { "from": "Gate of Heaven", "to": "Garden in Eden", "via": [[899,166], [1097,289], [1166,357]], "mode": "air" },
+  {
+    "from": "Garden in Eden",
+    "to": "Tree of life",
+    "directed": true,
+    "break": "IV.178–183, 194–200 · Change of scale from the globe to Satan’s perch in the enlarged garden."
+  },
+  {
+    "from": "Garden in Eden",
+    "to": "Eastern gate",
+    "directed": true,
+    "break": "V.260–276 · Change of scale. Find Raphael on the eastern cliff in the enlarged garden."
+  },
+  { "from": "Eastern gate", "to": "The bower", "via": [[1249,845], [1179,850], [1113,818], [1062,829]] },
+  { "from": "The bower", "to": "West watch", "via": [[995,828], [981,824]] },
+  { "from": "Tigris", "to": "Fountain", "via": [[1008,898], [1104,900], [1144,872]], "mode": "river" },
+  { "from": "Fountain", "to": "Roses", "via": [[1134,848], [1116,837]] },
+  { "from": "Roses", "to": "Tree of knowledge", "via": [[1113,822], [1148,815], [1182,832]] },
+  { "from": "The bower", "to": "Highest hill", "via": [[1043,802], [1056,774]] },
+  { "from": "Eastern gate", "to": "Plain", "via": [[1309,843], [1303,861], [1322,881]] }
 ]

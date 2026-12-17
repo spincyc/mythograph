@@ -1,7 +1,19 @@
 {
   "chart": "diagram",
-  "note": "Read across the broken flight. Between the thrones of Chaos and the first glimmer of light, the narrator jumps forward. The open circle marks that glimpse. The solid one marks the work done in Book X. The last arrow follows Satan back.",
-  "sources": ["https://www.gutenberg.org/cache/epub/26/pg26.txt"],
+  "note": "Read across the broken flight. Between the thrones of Chaos and the first glimmer of light, the narrator jumps forward. The open circle marks that glimpse. The solid one marks the work done in Book X. The teal arrows separate the travellers. Satan goes back to Hell. The builders continue to Eden.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/26/pg26.txt",
+    "John Milton, Paradise Lost, Gutenberg 26, II.410–472 · The silence, Satan’s decision and the narrator’s gloss",
+    "John Milton, Paradise Lost, Gutenberg 26, II.817–889 · The promise of prey and Sin’s choice to turn the key",
+    "John Milton, Paradise Lost, Gutenberg 26, II.888–889, 917–967, 988–1013 · Smoke, a fiery cloud, the bog and the court of Chaos",
+    "John Milton, Paradise Lost, Gutenberg 26, II.1021–1055 · The road anticipated between the struggle and the glimmer of light",
+    "John Milton, Paradise Lost, Gutenberg 26, III.419–431 · The bare outside of the world under Satan’s feet",
+    "John Milton, Paradise Lost, Gutenberg 26, IX.780–787, 996–1004 · Earth responds twice to the taking of the fruit",
+    "John Milton, Paradise Lost, Gutenberg 26, X.230–281 · Sin feels the attraction and Death smells prey",
+    "John Milton, Paradise Lost, Gutenberg 26, X.282–325 · Gathering, fixing and chaining the causeway at the original landing",
+    "John Milton, Paradise Lost, Gutenberg 26, X.326–370, 384–422 · Recognition and the division of the travellers",
+    "John Milton, Paradise Lost, Gutenberg 26, X.466–479, 585–609 · The report in Hell and the arrival of the pair in Paradise"
+  ],
   "archetype": "board",
   "cartouche": [700, 102],
   "subtitle": "Who can cross, and when?",
@@ -18,7 +30,7 @@
       "books": ["Paradise Lost"],
       "locator": "II.410–429",
       "note": "Every face reflects the same alarm. No one offers to make the crossing.",
-      "refs": [0]
+      "refs": [0, 1]
     },
     {
       "mark": "card",
@@ -32,12 +44,34 @@
       "books": ["Paradise Lost"],
       "locator": "II.426–472",
       "note": "After the silence Satan reserves the journey for himself. The narrator explains why he rises so fast. A rival could earn credit merely by offering to go.",
-      "refs": [0]
+      "refs": [0, 1]
+    },
+    {
+      "mark": "key",
+      "at": [69, 164],
+      "columns": 2,
+      "width": 169,
+      "size": 17,
+      "items": [
+        { "text": "First flight", "tint": "blue", "line": "dashed", "arrow": true },
+        { "text": "Causeway", "tint": "red", "line": "double" }
+      ]
+    },
+    {
+      "mark": "key",
+      "at": [1052, 164],
+      "columns": 2,
+      "width": 154,
+      "size": 17,
+      "items": [
+        { "text": "Foretold", "tint": "red", "shape": "ring" },
+        { "text": "Built", "tint": "red", "shape": "circle" }
+      ]
     },
     {
       "mark": "text",
       "at": [700, 209],
-      "text": "Book II   ·   Satan alone",
+      "text": "Books II–III   ·   Satan alone",
       "size": 20,
       "style": "heading",
       "tint": "blue"
@@ -61,7 +95,7 @@
       "books": ["Paradise Lost"],
       "locator": "II.871–889",
       "note": "Sin lifts the portcullis and turns the key. She can open the doors but has no power to shut them again.",
-      "refs": [0]
+      "refs": [0, 2]
     },
     {
       "mark": "dot",
@@ -74,7 +108,7 @@
       "books": ["Paradise Lost"],
       "locator": "II.1047–1055 · III.419–431",
       "note": "What looked as small as a star now seems a continent underfoot. Satan walks on the outer shell that keeps Chaos from the lights within.",
-      "refs": [0]
+      "refs": [0, 4, 5]
     },
     { "mark": "text", "at": [148, 293], "text": "Hell", "size": 28, "style": "label", "tint": "ink" },
     { "mark": "text", "at": [1252, 293], "text": "Outer wall", "size": 28, "style": "label", "tint": "ink" },
@@ -91,7 +125,7 @@
       "books": ["Paradise Lost"],
       "locator": "X.282–300",
       "note": "Sin and Death drive matter toward the mouth of Hell. Death strikes it with his mace and makes it solid.",
-      "refs": [0]
+      "refs": [0, 8]
     },
     {
       "mark": "dot",
@@ -104,12 +138,68 @@
       "books": ["Paradise Lost"],
       "locator": "X.301–350",
       "note": "Sin and Death secure the bridge with chains and pins at the very spot where Satan first landed. Coming back, he meets them at the edge of Chaos.",
-      "refs": [0]
+      "refs": [0, 8, 9]
     },
     { "mark": "text", "at": [148, 648], "text": "Hell", "size": 28, "style": "label", "tint": "ink" },
     { "mark": "text", "at": [1252, 648], "text": "Outer wall", "size": 28, "style": "label", "tint": "ink" },
     { "mark": "text", "at": [148, 761], "text": "Death strikes soil", "size": 20, "style": "caption", "tint": "ink" },
     { "mark": "text", "at": [1252, 761], "text": "The chains hold", "size": 20, "style": "caption", "tint": "ink" },
+    {
+      "mark": "card",
+      "box": [47, 190, 202, 76],
+      "tint": "gold",
+      "size": 22,
+      "title": "Satan offers prey",
+      "text": "II.817–849",
+      "id": "prey",
+      "name": "Satan offers prey",
+      "books": ["Paradise Lost"],
+      "locator": "II.817–849",
+      "note": "Satan promises the two guards unlimited food in the world he hopes to find. Death smiles at the prospect and Sin turns to answer her father.",
+      "refs": [0, 2]
+    },
+    {
+      "mark": "card",
+      "box": [1151, 190, 202, 76],
+      "tint": "teal",
+      "size": 22,
+      "title": "A bare shell",
+      "text": "III.419–431",
+      "id": "shell",
+      "name": "A bare shell",
+      "books": ["Paradise Lost"],
+      "locator": "III.419–431",
+      "note": "Satan walks on the outside of the world. What felt like solid land is a shell keeping Chaos apart from the bright spheres inside.",
+      "refs": [0, 5]
+    },
+    {
+      "mark": "dot",
+      "at": [350, 267],
+      "r": 9,
+      "tint": "blue",
+      "shape": "circle",
+      "id": "smoke",
+      "name": "At the brink",
+      "books": ["Paradise Lost"],
+      "locator": "II.888–889, 917–932",
+      "note": "Satan pauses on the brink, looking into the dark and listening. Smoke pours from the open doors. Once he spreads his wings that smoke becomes his first support.",
+      "refs": [0, 3]
+    },
+    { "mark": "text", "at": [350, 235], "text": "Smoke lifts him", "size": 19, "style": "caption", "tint": "blue" },
+    {
+      "mark": "dot",
+      "at": [491, 303],
+      "r": 9,
+      "tint": "blue",
+      "shape": "circle",
+      "id": "rebound",
+      "name": "A cloud flings him up",
+      "books": ["Paradise Lost"],
+      "locator": "II.933–942",
+      "note": "Milton measures the drop in fathoms and the rebound in miles. The cloud throws Satan up as many miles as he fell fathoms. A bog finally checks that rush.",
+      "refs": [0, 3]
+    },
+    { "mark": "text", "at": [563, 290], "text": "A fiery cloud", "size": 19, "style": "caption", "tint": "blue" },
     {
       "mark": "dot",
       "at": [430, 393],
@@ -121,7 +211,7 @@
       "books": ["Paradise Lost"],
       "locator": "II.927–942",
       "note": "The smoke gives way under Satan. His wings beat uselessly until a fiery cloud flings him up again. He has to tread and fly by turns.",
-      "refs": [0]
+      "refs": [0, 3]
     },
     {
       "mark": "dot",
@@ -134,13 +224,29 @@
       "books": ["Paradise Lost"],
       "locator": "II.959–967, 988–1013",
       "note": "Night sits beside Chaos. Chaos points Satan toward the world that now hangs over his dominion, hoping for ruin in return.",
-      "refs": [0]
+      "refs": [0, 3]
     },
     {
       "mark": "link",
       "from": "gate",
+      "to": "smoke",
+      "via": [[287,321]],
+      "tint": "blue",
+      "weight": 4,
+      "line": "dashed",
+      "arrow": "end",
+      "id": "rise",
+      "name": "The rising smoke",
+      "books": ["Paradise Lost"],
+      "locator": "II.927–931",
+      "note": "Satan pushes off with his wings spread and rides the smoke upward.",
+      "refs": [0, 3]
+    },
+    {
+      "mark": "link",
+      "from": "smoke",
       "to": "drop",
-      "via": [[287,321], [350,267], [402,277]],
+      "via": [[402,277]],
       "tint": "blue",
       "weight": 4,
       "line": "dashed",
@@ -150,13 +256,28 @@
       "books": ["Paradise Lost"],
       "locator": "II.927–942",
       "note": "The smoke gives way under Satan. His wings beat uselessly until a fiery cloud flings him up again. He has to tread and fly by turns.",
-      "refs": [0]
+      "refs": [0, 3]
     },
     {
       "mark": "link",
       "from": "drop",
+      "to": "rebound",
+      "tint": "blue",
+      "weight": 4,
+      "line": "dashed",
+      "arrow": "end",
+      "id": "lift",
+      "name": "A sudden reversal",
+      "books": ["Paradise Lost"],
+      "locator": "II.933–938",
+      "note": "The narrator says Satan would still be falling if the cloud had missed him.",
+      "refs": [0, 3]
+    },
+    {
+      "mark": "link",
+      "from": "rebound",
       "to": "throne",
-      "via": [[491,303], [551,375], [596,338], [631,369]],
+      "via": [[551,375], [596,338], [631,369]],
       "tint": "blue",
       "weight": 4,
       "line": "dashed",
@@ -166,7 +287,7 @@
       "books": ["Paradise Lost"],
       "locator": "II.939–962",
       "note": "Satan cannot keep to a single way of moving. He steers by the noise of the court of Chaos.",
-      "refs": [0]
+      "refs": [0, 3]
     },
     {
       "mark": "link",
@@ -182,7 +303,7 @@
       "books": ["Paradise Lost"],
       "locator": "II.1034–1055",
       "note": "After the glimpse of the future the narrator resumes the journey. The light grows, the turmoil lessens and Satan can see the hanging world.",
-      "refs": [0]
+      "refs": [0, 4]
     },
     { "mark": "text", "at": [426, 433], "text": "A sudden fall", "size": 20, "style": "caption", "tint": "blue" },
     {
@@ -207,7 +328,7 @@
       "books": ["Paradise Lost"],
       "locator": "II.1023–1033",
       "note": "The narrator looks past the Fall. Sin and Death will pave Satan’s track so that spirits can come and go. Satan is still fighting his way across.",
-      "refs": [0]
+      "refs": [0, 4]
     },
     { "mark": "text", "at": [295, 518], "text": "II.1023–1033", "size": 21, "style": "heading", "tint": "red" },
     {
@@ -230,7 +351,7 @@
       "books": ["Paradise Lost"],
       "locator": "IX.780–787",
       "note": "Eve plucks and eats. Earth feels the wound. The serpent slips away before Adam comes.",
-      "refs": [0]
+      "refs": [0, 6]
     },
     {
       "mark": "card",
@@ -244,7 +365,7 @@
       "books": ["Paradise Lost"],
       "locator": "IX.996–1004",
       "note": "Eve gives Adam the fruit. He eats knowing what he does, and Earth groans a second time.",
-      "refs": [0]
+      "refs": [0, 6]
     },
     { "mark": "text", "at": [1101, 518], "text": "X.301–350", "size": 21, "style": "heading", "tint": "red" },
     { "mark": "text", "at": [1101, 557], "text": "Sin and Death build", "size": 25, "style": "label", "tint": "ink" },
@@ -259,7 +380,35 @@
       "books": ["Paradise Lost"],
       "locator": "X.301–350",
       "note": "Sin and Death secure the bridge with chains and pins at the very spot where Satan first landed. Coming back, he meets them at the edge of Chaos.",
-      "refs": [0]
+      "refs": [0, 8, 9]
+    },
+    {
+      "mark": "card",
+      "box": [250.5, 608, 213, 76],
+      "tint": "red",
+      "size": 22,
+      "title": "Sin feels a pull",
+      "text": "X.243–263",
+      "id": "drawn",
+      "name": "Sin feels a pull",
+      "books": ["Paradise Lost"],
+      "locator": "X.230–263",
+      "note": "Sin proposes building a path for Satan and the rest of the host. She trusts a new attraction to show her the way.",
+      "refs": [0, 7]
+    },
+    {
+      "mark": "card",
+      "box": [936.5, 608, 213, 76],
+      "tint": "red",
+      "size": 22,
+      "title": "Death scents prey",
+      "text": "X.264–281",
+      "id": "smell",
+      "name": "Death scents prey",
+      "books": ["Paradise Lost"],
+      "locator": "X.264–281",
+      "note": "Death agrees to follow his mother and promises equal help in the work. The scent of mortal life reaches him from Earth.",
+      "refs": [0, 7]
     },
     {
       "mark": "text",
@@ -281,8 +430,8 @@
       "name": "A two-way road",
       "books": ["Paradise Lost"],
       "locator": "II.1029–1033 · X.301–320",
-      "note": "The forecast promises traffic both ways. The completed work follows Satan’s path right up to his old landing place.",
-      "refs": [0]
+      "note": "The narrator predicts that spirits will travel both ways to tempt or punish mortals, with an exception for people under special protection. The road ends at Satan’s old landing place.",
+      "refs": [0, 4, 8]
     },
     {
       "mark": "shape",
@@ -309,7 +458,13 @@
       ],
       "tint": "red",
       "fill": "red",
-      "weight": 2.4
+      "weight": 2.4,
+      "id": "division",
+      "name": "Three ways",
+      "books": ["Paradise Lost"],
+      "locator": "X.320–326, 397–414",
+      "note": "At the junction Satan can see ways to Heaven, the world and Hell. He takes the causeway. His children must still travel through the stars to reach Earth.",
+      "refs": [0, 8, 9]
     },
     {
       "mark": "rule",
@@ -329,6 +484,14 @@
       "tint": "red"
     },
     {
+      "mark": "text",
+      "at": [700, 791],
+      "text": "Three ways meet at the wall",
+      "size": 19,
+      "style": "caption",
+      "tint": "red"
+    },
+    {
       "mark": "link",
       "from": [991, 826],
       "to": [409, 826],
@@ -340,7 +503,7 @@
       "books": ["Paradise Lost"],
       "locator": "X.410–420",
       "note": "Sin and Death head for Earth. Satan goes the other way, down the causeway and through the gates they have left wide open.",
-      "refs": [0]
+      "refs": [0, 9]
     },
     {
       "mark": "text",
@@ -350,6 +513,64 @@
       "style": "label",
       "tint": "teal"
     },
-    { "mark": "text", "at": [700, 905], "text": "X.410–420", "size": 17, "style": "heading", "tint": "ink" }
+    { "mark": "text", "at": [700, 905], "text": "X.410–420", "size": 17, "style": "heading", "tint": "ink" },
+    {
+      "mark": "card",
+      "box": [43, 824, 188, 76],
+      "tint": "teal",
+      "size": 22,
+      "title": "Satan reports",
+      "text": "X.466–479",
+      "id": "report",
+      "name": "Satan reports",
+      "books": ["Paradise Lost"],
+      "locator": "X.466–479",
+      "note": "Back among his peers, Satan contrasts the road they can now use with the danger he braved alone.",
+      "refs": [0, 10]
+    },
+    {
+      "mark": "card",
+      "box": [1169, 824, 188, 76],
+      "tint": "teal",
+      "size": 22,
+      "title": "The pair arrive",
+      "text": "X.585–609",
+      "id": "eden",
+      "name": "The pair arrive",
+      "books": ["Paradise Lost"],
+      "locator": "X.585–609",
+      "note": "Sin reaches Paradise in bodily form. Death follows close behind. Sin assigns him plants and animals as his first food.",
+      "refs": [0, 10]
+    },
+    {
+      "mark": "link",
+      "from": "mole",
+      "to": "report",
+      "via": [[49,700], [49,792], [137,792]],
+      "arrow": "end",
+      "weight": 3,
+      "tint": "teal",
+      "id": "through",
+      "name": "Through the empty gates",
+      "books": ["Paradise Lost"],
+      "locator": "X.414–422, 466–479",
+      "note": "Satan passes the abandoned post. The straight road has brought him to Hell, where he reports what the builders have done.",
+      "refs": [0, 9, 10]
+    },
+    {
+      "mark": "link",
+      "from": "pins",
+      "to": "eden",
+      "via": [[1351,700], [1351,792], [1263,792]],
+      "arrow": "end",
+      "weight": 3,
+      "tint": "teal",
+      "id": "descent",
+      "name": "Down through the stars",
+      "books": ["Paradise Lost"],
+      "locator": "X.397–414, 585–590",
+      "note": "Satan directs his children to Paradise. They fly among the constellations as he goes the other way.",
+      "refs": [0, 9, 10]
+    }
   ]
 }

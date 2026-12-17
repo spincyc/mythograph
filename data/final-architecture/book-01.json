@@ -1,49 +1,101 @@
 {
   "title": "Shards of Earth",
-  "limits": "The English preview gives three intervals. Its second interval has no upper bound. Solace’s two visits and the author’s account of the peace have their own starting points.",
+  "limits": "The Heyne prologue names Solace as Trost. Its last page counts from the battle, then from the end of the war. The English excerpt counts the Gamin’s years from the loss of Earth. The two clocks measure different histories.",
   "sources": [
+    "https://www.penguin.de/content/edition/excerpts/1206945.pdf",
     "https://bingebooks.com/book/shards-of-earth",
     "https://adriantchaikovsky.com/the-final-architects-shards-of-earth-eyes-of-the-voice-by-adrian-tchaikovsky.html",
-    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/shards-of-earth/9781529051902"
+    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/shards-of-earth/9781529051902",
+    "https://www.panmacmillan.com/blogs/science-fiction-and-fantasy/adrian-tchaikovsky-shards-of-earth-universe"
   ],
   "routes": [
     {
       "name": "Solace’s shuttle",
-      "note": "The transfer from the Wu Zhao ends with a lead on Idris.",
+      "note": "The journey switches from a diplomatic shuttle to a private meeting on foot. Ash catches Solace on the dry-dock gantry.",
+      "stops": ["Wu Zhao", "Shuttle berth", "Quarters", "Underside", "Lune Station", "Docking bay"],
       "major": true,
-      "refs": [0, 1],
       "visits": [
         {
           "id": "signal/shuttle",
           "place": "Wu Zhao",
           "label": "The shuttle leaves",
-          "locator": "Wu Zhao · Clearance for docking",
-          "refs": [0],
-          "note": "From the Wu Zhao, Solace and her squad take a shuttle across to Lune. The station commemorates Earth’s lost moon."
+          "locator": "Chapter 1 · Wu Zhao, clearance for docking",
+          "refs": [1],
+          "note": "From the Wu Zhao, Solace and her squad take a shuttle across to Lune. The station commemorates Earth’s lost moon.",
+          "links": [
+            { "label": "The shuttle leaves", "hash": "#final-architecture-timeline?event=shuttle" }
+          ]
+        },
+        {
+          "id": "signal/berth",
+          "place": "Shuttle berth",
+          "label": "Lune takes control",
+          "locator": "Chapter 1 · Solace, the handover to docking control",
+          "refs": [1],
+          "note": "The change from the carrier’s field to the station’s grip jolts the shuttle. Commissioner Poulos meets Tact and her escort at Lune.",
+          "links": [
+            { "label": "Lune takes control", "hash": "#final-architecture-timeline?event=berth" }
+          ]
+        },
+        {
+          "id": "signal/quarters",
+          "place": "Quarters",
+          "label": "A refusal from Hugh",
+          "locator": "Chapter 1 · Solace, Tact’s message at the temporary quarters",
+          "refs": [1],
+          "note": "The Liaison Board refuses to share its Intermediary data. Tact sends coordinates for a meeting inside the station and tells Solace to go unarmed.",
+          "links": [
+            { "label": "A refusal from Hugh", "hash": "#final-architecture-timeline?event=quarters" }
+          ]
+        },
+        {
+          "id": "signal/unsunlit",
+          "place": "Underside",
+          "label": "On the underside",
+          "locator": "Chapter 1 · Solace, the six-footed lander",
+          "refs": [1],
+          "note": "Solace goes to the side facing away from the Sun. From a gantry she sees engineers finishing a lander for the ruined Earth below.",
+          "links": [
+            { "label": "On the underside", "hash": "#final-architecture-timeline?event=unsunlit" }
+          ]
         },
         {
           "id": "signal/ash",
           "place": "Lune Station",
           "label": "Ash has a lead",
-          "locator": "Lune Station · Dry dock gantry",
-          "refs": [0, 1],
-          "note": "Solace asks Ash whether the Architects have been gone for forty years. Ash sends her a ship’s name and position. Tchaikovsky’s introduction gives fifty years since the war ended."
+          "locator": "Chapter 1 · Lune Station, dry dock gantry",
+          "refs": [1, 2],
+          "note": "Solace asks Ash whether the Architects have been gone for forty years. Ash sends her a ship’s name and position. Tchaikovsky’s introduction gives fifty years since the war ended.",
+          "links": [
+            { "label": "Ash has a lead", "hash": "#final-architecture-timeline?event=ash" }
+          ]
+        },
+        {
+          "id": "signal/orders",
+          "place": "Docking bay",
+          "label": "A new assignment",
+          "locator": "Chapter 1 · Solace reports back on the way to the bay",
+          "refs": [1],
+          "note": "Before Solace rejoins the squad, Tact has arranged a new role for her. The soldier will have to act as a spy among the people the Partheni left behind.",
+          "links": [
+            { "label": "A new assignment", "hash": "#final-architecture-timeline?event=orders" }
+          ]
         }
       ],
-      "stops": ["Wu Zhao", "Lune Station"]
+      "refs": [1, 2]
     },
     {
       "name": "The lost freighter",
-      "note": "The Gamin misses Roshu. Only its last departure and the place of discovery are known.",
+      "note": "The Gamin misses Roshu. The course from departure to discovery remains unknown.",
+      "stops": ["Amraji", "The Gamin"],
       "major": true,
-      "refs": [0],
       "visits": [
         {
           "id": "signal/departure",
           "place": "Amraji",
           "label": "The Gamin leaves",
-          "locator": "History of the Gamin · Evacuation of Amraji",
-          "refs": [0],
+          "locator": "Chapter 2 · History of the Gamin, Evacuation of Amraji",
+          "refs": [1],
           "note": "Fifty-one years after Earth fell, four crew and over seven hundred passengers leave Amraji aboard the Gamin. Their destination is Roshu. They never arrive.",
           "links": [
             { "label": "The Gamin leaves", "hash": "#final-architecture-signals?item=departure" }
@@ -53,43 +105,196 @@
           "id": "signal/found",
           "place": "The Gamin",
           "label": "The Corps finds it",
-          "locator": "History of the Gamin · Cartography Corps expedition",
-          "refs": [0],
+          "locator": "Chapter 2 · History of the Gamin, Cartography Corps expedition",
+          "refs": [1],
           "note": "Over seventy years pass between the evacuation and the discovery. The Cartography Corps reports the wreck and continues its search for new routes.",
           "links": [
             { "label": "The Corps finds it", "hash": "#final-architecture-signals?item=found" }
           ]
         }
       ],
-      "stops": ["Amraji", "The Gamin"]
+      "refs": [1]
     },
     {
       "name": "The Vulture God",
-      "note": "A year after the Corps, Idris reaches the beacon.",
+      "note": "The pilot uses different drives for a long crossing, a burn and a sideways correction. A year after the Corps, Idris reaches the beacon.",
+      "stops": ["Deep void", "Idris emerges", "Mass drives", "Brachators", "The Gamin"],
       "major": true,
-      "refs": [0, 2],
       "visits": [
+        {
+          "id": "signal/void",
+          "place": "Deep void",
+          "label": "Awake in the void",
+          "locator": "Chapter 2 · Idris, deep-void navigation",
+          "refs": [1],
+          "note": "Idris alone stays awake to take the Vulture God across unspace. A regular ship depends on the known Throughways. This commission takes him far beyond them.",
+          "links": [
+            { "label": "Awake in the void", "hash": "#final-architecture-timeline?event=void" }
+          ]
+        },
         {
           "id": "signal/approach",
           "place": "Idris emerges",
           "label": "The signal is clear",
-          "locator": "Vulture God · Return to real space",
-          "refs": [0],
-          "note": "Idris brings the Vulture God out of unspace close enough to hear the beacon. He steers sideways to line up the salvage vessel with the tumbling freighter."
+          "locator": "Chapter 2 · Vulture God, return to real space",
+          "refs": [1],
+          "note": "Idris brings the Vulture God out of unspace close enough to hear the beacon. He steers sideways to line up the salvage vessel with the tumbling freighter.",
+          "links": [
+            { "label": "The signal is clear", "hash": "#final-architecture-timeline?event=approach" }
+          ]
+        },
+        {
+          "id": "signal/burn",
+          "place": "Mass drives",
+          "label": "A short burn",
+          "locator": "Chapter 2 · Idris, approach calculations and mass drives",
+          "refs": [1],
+          "note": "Idris uses fuel to impart momentum. The salvager still needs a sideways correction to close on the beacon.",
+          "links": [
+            { "label": "A short burn", "hash": "#final-architecture-timeline?event=burn" }
+          ]
+        },
+        {
+          "id": "signal/shear",
+          "place": "Brachators",
+          "label": "Thirty degrees",
+          "locator": "Chapter 2 · Idris, brachator drives and drift correction",
+          "refs": [1],
+          "note": "The brachators get a purchase on transient gravity nodes between real space and unspace. The ship shears sideways by thirty degrees. Idris rotates it and steadies the drift.",
+          "links": [
+            { "label": "Thirty degrees", "hash": "#final-architecture-timeline?event=shear" }
+          ]
         },
         {
           "id": "signal/salvage",
           "place": "The Gamin",
           "label": "Over 122 years",
-          "locator": "Vulture God · The Gamin’s history and Idris’s approach",
-          "refs": [0, 2],
-          "note": "Add 51 years, over 70, then one to salvage. Pan Macmillan allows only eighty since Earth fell.",
+          "locator": "Chapter 2 · The Gamin’s history and Idris’s approach, compared with the author’s essay and publisher",
+          "refs": [1, 3, 4],
+          "note": "Add 51 years, over 70, then one to salvage. Tchaikovsky’s essay allows over a century since Earth fell. The book description gives just eighty years.",
           "links": [
             { "label": "Over 122 years", "hash": "#final-architecture-signals?item=salvage" }
           ]
         }
       ],
-      "stops": ["Idris emerges", "The Gamin"]
+      "refs": [1, 3, 4]
+    },
+    {
+      "name": "The survivor of the Pythia",
+      "note": "The Pythia brings Idris back from the vanguard. Trost escorts him to the bridge and later puts him first in the evacuation.",
+      "stops": ["Vanguard", "Pythia returns", "Lift", "Bridge", "Escape pods", "Berlenhof"],
+      "major": true,
+      "visits": [
+        {
+          "id": "signal/vanguard",
+          "place": "Vanguard",
+          "label": "The advance falters",
+          "locator": "Heyne · Prolog, pp. 9–11, the Pythia and the vanguard",
+          "refs": [0],
+          "note": "Small ships carrying Intermediaries rush the Architect. One light goes out, then another. For an instant the projected path on the screen and the actual course of the Architect diverge.",
+          "links": [
+            { "label": "The advance falters", "hash": "#final-architecture-timeline?event=vanguard" }
+          ]
+        },
+        {
+          "id": "signal/dock",
+          "place": "Pythia returns",
+          "label": "The Pythia limps back",
+          "locator": "Heyne · Prolog, pp. 11–12, the damaged ship",
+          "refs": [0],
+          "note": "The Pythia has lost its stern. As wounded survivors come through the hatch, Trost receives orders to escort a traumatised Colonial from the dock to the bridge of the Himmelsschwert.",
+          "links": [
+            { "label": "The Pythia limps back", "hash": "#final-architecture-timeline?event=dock" }
+          ]
+        },
+        {
+          "id": "signal/lift",
+          "place": "Lift",
+          "label": "A name in the lift",
+          "locator": "Heyne · Prolog, pp. 12–13, Trost questions the survivor",
+          "refs": [0],
+          "note": "The man in Trost’s charge wants her to wait. By then the lift is moving. Pressed for his name, he identifies himself as a first-class Intermediary, Idris Telemmier.",
+          "links": [
+            { "label": "A name in the lift", "hash": "#final-architecture-timeline?event=lift" }
+          ]
+        },
+        {
+          "id": "signal/bridge",
+          "place": "Bridge",
+          "label": "The advance slows",
+          "locator": "Heyne · Prolog, pp. 14–16, the display on the bridge",
+          "refs": [0],
+          "note": "Trost holds Idris upright while the ships fire. At his cry the Architect’s movement falters. Before the Himmelsschwert breaks up the enemy has stopped advancing on Berlenhof.",
+          "links": [
+            { "label": "The advance slows", "hash": "#final-architecture-timeline?event=bridge" }
+          ]
+        },
+        {
+          "id": "signal/pods",
+          "place": "Escape pods",
+          "label": "An order to escape",
+          "locator": "Heyne · Prolog, p. 16, the final order",
+          "refs": [0],
+          "note": "Trost steers Idris through the wreckage to the escape pods, putting him ahead of her sisters. For the first time a battle has left an Architect destroyed.",
+          "links": [
+            { "label": "An order to escape", "hash": "#final-architecture-timeline?event=pods" }
+          ]
+        },
+        {
+          "id": "signal/hospital",
+          "place": "Berlenhof",
+          "label": "Idris wakes",
+          "locator": "Heyne · Prolog, p. 17, the hospital on Berlenhof",
+          "refs": [0],
+          "note": "Trost holds his hand when he wakes among other casualties from the Himmelsschwert. The embrace that follows reminds her of greeting a sister.",
+          "links": [
+            { "label": "Idris wakes", "hash": "#final-architecture-timeline?event=hospital" }
+          ]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Amraji’s other ships",
+      "note": "Survivors reach unnamed colonies. Their hurried crossing explains how flight can hurt even the people who make it through.",
+      "stops": ["Amraji", "Unspace crossing", "Other colonies"],
+      "major": true,
+      "visits": [
+        {
+          "id": "signal/escape",
+          "place": "Amraji",
+          "label": "The evacuation begins",
+          "locator": "Chapter 2 · Idris, history of Amraji, emergency plans",
+          "refs": [1],
+          "note": "The colonists have prepared for this moment. As an Architect eclipses the sky, people board every ship available. The account follows the fleet before singling out the Gamin.",
+          "links": [
+            { "label": "The evacuation begins", "hash": "#final-architecture-timeline?event=escape" }
+          ]
+        },
+        {
+          "id": "signal/beds",
+          "place": "Unspace crossing",
+          "label": "Too few beds",
+          "locator": "Chapter 2 · Idris, hurried entry into unspace",
+          "refs": [1],
+          "note": "Some ships have too few suspension beds to put everyone under before crossing unspace. The flight itself places passengers in danger.",
+          "links": [
+            { "label": "Too few beds", "hash": "#final-architecture-timeline?event=beds" }
+          ]
+        },
+        {
+          "id": "signal/neighbours",
+          "place": "Other colonies",
+          "label": "Survivors arrive",
+          "locator": "Chapter 2 · Idris, arrivals at the nearest colonies",
+          "refs": [1],
+          "note": "Some vessels reach neighbouring colonies with passengers in shock. Others bear twisted hulls from passing too close to the Architect. These are collective destinations, never a landfall for the Gamin.",
+          "links": [
+            { "label": "Survivors arrive", "hash": "#final-architecture-timeline?event=neighbours" }
+          ]
+        }
+      ],
+      "refs": [1]
     }
   ]
 }

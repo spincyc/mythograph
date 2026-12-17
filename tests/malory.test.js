@@ -67,29 +67,118 @@ test("The mountain river reaches Mortoise by inference, apart from Camelot’s r
 
 test("Bors carries greetings from both families", () => {
   const { edges, unions } = kin.geography;
-  assert.deepEqual(unions, []);
+  assert.deepEqual(unions.map(({ partners, children = [], kind }) => [partners, children, kind]), [
+    [["uther", "igraine"], ["arthur"], "marriage"],
+    [["guenever", "arthur"], [], "marriage"],
+    [["arthur", "margawse"], ["mordred"], "incest"],
+    [["margawse", "lot"], ["gawaine", "agravaine", "gaheris", "gareth"], "marriage"],
+    [["garlot", "nentres"], [], "marriage"],
+    [["morgan", "uriens"], ["uwaine"], "marriage"],
+  ]);
   const byKind = kind => edges.filter(e => e.kind === kind);
   assert.deepEqual(linksTo(byKind("parent"), "galahad"), ["elaine", "launcelot"]);
   assert.deepEqual(linksTo(byKind("parent"), "sister"), ["pellinore"]);
   assert.deepEqual(linksTo(byKind("kin"), "bors"), ["launcelot"]);
   assert.deepEqual(linksTo(byKind("bond"), "bors"), ["galahad", "percivale"]);
-  assert.ok(edges.every(e => e.note.includes("Volume II")));
+  assert.deepEqual(linksTo(byKind("foster"), "arthur"), ["ector"]);
+  assert.deepEqual(linksTo(byKind("parent"), "bors"), ["elder"]);
+  assert.deepEqual(linksTo(byKind("parent"), "lionel"), ["elder"]);
+  assert.deepEqual(linksTo(byKind("parent"), "launcelot"), ["ban"]);
+  assert.ok(edges.filter(e => ["galahad", "sister", "bors"].includes(e.to)).every(e => e.note.includes("Volume II")));
+  for (const tie of [...edges, ...unions]) assert.match(tie.note, /^Volume II? · [IVX]+\.\d+.* · L\d+–\d+.* · .+/);
 });
 
-test("All four views cite the same Gutenberg text and every visit link resolves", () => {
+test("The two accounts of Lot’s death stay distinct and Mordred’s appointment is temporary", () => {
+  const steps = index(kin.books[0].routes.flatMap(r => r.visits));
+  assert.match(steps["feud/lot"].note, /Pellinore/);
+  assert.match(steps["feud/denial"].note, /Balin/);
+  assert.match(steps["rule/departure"].locator, /XX\.19/);
+  assert.match(steps["rule/election"].note, /Launcelot’s burial/);
+  assert.equal(steps["rule/election"].place, "Constantine");
+  assert.deepEqual(kin.geography.nodes.filter(n => n.solid).map(n => n.id), ["launcelot", "percivale", "bors"]);
+});
+
+test("The braid spans both volumes and the shield passes across their break", () => {
+  const chapters = require("../research/expansion-v5/malory.json").books.map(b => b.printed);
+  assert.deepEqual([...new Set(time.geography.events.map(e => e.date.split(".")[0]))], chapters);
+  assert.equal(events.challenge.t, events.shield.t + 1);
+  assert.match(events.shield.locator, /Volume I · IX\.43/);
+  assert.match(events.challenge.locator, /Volume II · X\.1/);
+  assert.deepEqual(events.vagon.actors, ["gawaine", "launcelot", "galahad", "percivale", "bors"]);
+  assert.deepEqual(linksTo(time.geography.links, "dover"), ["walls"]);
+  assert.deepEqual(linksTo(time.geography.links, "vengeance"), ["fire"]);
+  assert.match(events.barge.note, /cannot confirm/);
+  assert.match(events.last.note, /Some English.*French/);
+  for (const ribbon of time.geography.ribbons) {
+    const scenes = time.geography.events.filter(e => e.actors.includes(ribbon.id));
+    const route = time.books[0].routes.find(r => r.name === ribbon.label);
+    assert.deepEqual(route.stops, scenes.map(e => e.name));
+    assert.deepEqual(route.refs, [...new Set(scenes.flatMap(e => e.refs))]);
+  }
+});
+
+test("The pursuing knights take different roads and the two accounts meet at sea", () => {
+  assert.match(visits["shield/keys"].note, /drives seven brothers/);
+  assert.match(visits["pursuit/castle"].note, /kill them all/);
+  assert.equal(visits["shield/keys"].place, visits["pursuit/castle"].place);
+  assert.equal(visits["rock/ship"].place, visits["brother/dawn"].place);
+  assert.match(visits["rock/ship"].note, /inferred/);
+  for (const route of shores.books[0].routes) {
+    for (const [i, from] of route.stops.slice(0, -1).entries()) {
+      assert.ok(shores.passages.some(p => p.from === from && p.to === route.stops[i + 1]));
+    }
+  }
+});
+
+test("Every chapter reference opens the right Gutenberg volume and every visit link resolves", () => {
+  const { books: parts, chapters } = require("../research/expansion-v5/malory.json");
+  const pg = n => `https://www.gutenberg.org/cache/epub/${n}/pg${n}`;
+  function checkEntry(item, sources, leaf = false) {
+    const { locator, refs, note } = item;
+    assert.match(locator, /^Volume II? · [IVX]+\.\d+.* · L\d+–\d+/);
+    const [volume, passage, lines] = locator.split(" · ");
+    const num = volume === "Volume I" ? 1251 : 1252;
+    const partsUsed = [...passage.matchAll(/([IVX]+)\./g)].map(m => parts.find(b => b.printed === m[1]));
+    const anchors = leaf ? passage.match(/\d+/g).map(n => "chap" + (169 + Number(n))) :
+      partsUsed.map(b => "part" + b.id.slice(1));
+    assert.deepEqual(refs.map(r => sources[r]), [pg(num) + ".txt", ...anchors.map(a => pg(num) + "-images.html#" + a)]);
+    assert.ok(partsUsed.every(b => b.source === "pg" + num));
+    // A passage may carry several disjoint line ranges, even across books.
+    let part;
+    const cited = passage.split(", ").flatMap(piece => {
+      if (piece.includes(".")) part = parts.find(b => b.printed === piece.split(".")[0]);
+      const [a, b = a] = piece.split(".").at(-1).split("–").map(Number);
+      return chapters.filter(c => c.book === part.id && Number(c.id.slice(-2)) >= a && Number(c.id.slice(-2)) <= b);
+    });
+    for (const line of lines.match(/\d+/g).map(Number)) {
+      assert.ok(cited.some(c => line >= c.lines[0] && line <= c.lines[1]), locator + " at " + line);
+    }
+    assert.ok(note);
+  }
   for (const view of [books, shores, time, kin]) {
     assert.ok(Buffer.byteLength(renderThumbSVG(view)) < plateLimit(view));
-    assert.deepEqual(view.geography.sources, ["https://www.gutenberg.org/cache/epub/1252/pg1252.txt"]);
-    assert.deepEqual(view.books[0].sources, view.geography.sources);
-    assert.ok(view.books[0].limits);
+    const { sources, routes, limits } = view.books[0];
+    assert.equal(view.geography.sources[0], pg(1252) + ".txt");
+    assert.equal(sources[0], pg(1252) + ".txt");
+    if (view === kin) {
+      // Only the pedigree needs these five collateral branches.
+      const extra = ["04", "07", "12", "16", "19"].map(n => pg(Number(n) < 10 ? 1251 : 1252) + "-images.html#part" + n);
+      assert.deepEqual([...sources, ...extra].sort(), [...view.geography.sources].sort());
+    } else assert.deepEqual(sources, view.geography.sources);
+    assert.ok(limits);
+    for (const r of routes) {
+      if (view === time) continue;
+      assert.deepEqual(r.visits.map(v => v.place), r.stops);
+      assert.deepEqual(r.refs, [...new Set(r.visits.flatMap(v => v.refs))]);
+      for (const visit of r.visits) checkEntry(visit, sources);
+    }
   }
-  for (const item of [...Object.values(marks), ...Object.values(visits), ...time.geography.events,
-    ...time.geography.links, ...kin.geography.nodes, ...kin.geography.vignettes]) {
-    assert.match(item.locator, /^Volume II · X[IVX]+\.\d+.* · L\d+–\d+/);
-    assert.deepEqual(item.refs, [0]);
-    assert.ok(item.note);
+  for (const item of Object.values(marks)) checkEntry(item, books.geography.sources, true);
+  for (const item of [...time.geography.events, ...time.geography.links]) {
+    checkEntry(item, time.geography.sources);
+    assert.deepEqual(item.books, [books.title]);
   }
-  for (const item of [...time.geography.events, ...time.geography.links]) assert.deepEqual(item.books, [books.title]);
+  for (const item of [...kin.geography.nodes, ...kin.geography.vignettes]) checkEntry(item, kin.geography.sources);
   for (const visit of Object.values(visits)) {
     for (const { hash } of visit.links || []) {
       const [sheet, kind, id] = hash.slice(1).split(/[?=]/);

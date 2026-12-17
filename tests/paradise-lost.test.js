@@ -67,3 +67,53 @@ test("Paradise Lost · the four thumbnails fit their budgets", () => {
     assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w), w.id);
   }
 });
+
+test("Paradise Lost · two scales of Eden and three different ways in", () => {
+  const routes = world.books[0].routes;
+  const journey = id => routes.find(r => r.visits.some(v => v.id === id));
+  assert.deepEqual(journey("flight/life").stops.slice(-2), ["Garden in Eden", "Tree of life"]);
+  assert.deepEqual(journey("guest/east").stops.slice(-3), ["Garden in Eden", "Eastern gate", "The bower"]);
+  assert.deepEqual(journey("mist/stream").stops, ["Tigris", "Fountain", "Roses", "Tree of knowledge"]);
+  assert.deepEqual(journey("exile/hill").stops, ["The bower", "Highest hill", "The bower", "Eastern gate", "Plain"]);
+  assert.ok(world.passages.some(p => p.from === "Tigris" && p.to === "Fountain" && p.mode === "river"));
+  for (const to of ["Tree of life", "Eastern gate"])
+    assert.ok(world.passages.find(p => p.from === "Garden in Eden" && p.to === to).break);
+  const reader = loadReader();
+  for (const visit of routes.flatMap(r => r.visits)) {
+    assert.match(visit.locator, /^[IVX]+\.\d/);
+    for (const link of visit.links) {
+      const { worldId, params } = reader.parseHashRoute(link.hash);
+      const target = [time, board].find(w => w.id === worldId);
+      assert.ok(target, link.hash);
+      checkRoute(reader, target, link.hash, params.event || params.item);
+    }
+  }
+});
+
+test("Paradise Lost · the two halves of Michael’s lesson span the exile", () => {
+  const { events, tracks, links } = time.geography;
+  const e = Object.fromEntries(events.map(event => [event.id, event]));
+  assert.deepEqual([...new Set(events.map(row => row.locator.split(".")[0]))],
+    ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]);
+  assert.deepEqual(new Set(events.map(row => row.track)), new Set(tracks.map(t => t.id)));
+  assert.ok(e.flood.order < e.speech.order && e.speech.order < e.abraham.order);
+  assert.ok(e.renewed.order < e.within.order && e.within.order < e.exit.order);
+  assert.ok(e.within.t < e.exit.t && e.exit.t < e.brothers.t && e.brothers.t < e.flood.t);
+  assert.ok(e.flood.t < e.abraham.t && e.abraham.t < e.renewed.t);
+  assert.ok(links.some(l => l.from === "hill" && l.to === "brothers" && l.kind === "time-jump"));
+  assert.ok(links.some(l => l.from === "question" && l.to === "decree" && l.kind === "retrograde"));
+  assert.ok(links.some(l => l.from === "prayer" && l.to === "incense" && l.kind === "causal"));
+});
+
+test("Paradise Lost · the immediate heir and the promised king have different claims", () => {
+  const { edges, unions } = family.geography;
+  const relation = (from, to) => edges.find(e => e.from === from && e.to === to)?.kind;
+  assert.equal(relation("david", "temple"), "parent");
+  assert.equal(relation("david", "son"), "ancestor");
+  assert.equal(relation("mary", "son"), "parent");
+  assert.equal(relation("father", "son"), "divine");
+  assert.equal(relation("reaper", "daughters"), "ancestor");
+  assert.equal(relation("shepherd", "hillmen"), undefined);
+  assert.deepEqual(unions.find(u => u.children?.includes("giants")).partners, ["daughters", "hillmen"]);
+  assert.deepEqual(unions.find(u => u.children?.includes("sons")).partners, ["builder", "wife"]);
+});

@@ -1,6 +1,128 @@
 {
   "title": "Antigone",
-  "sources": ["https://www.gutenberg.org/cache/epub/31/pg31.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/31/pg31.txt",
+    "Sophocles, Antigone, trans. Francis Storr (1912), Creon’s claim by kinship and the sisters’ answer · Gutenberg 31, file lines 6671–6780, 6925–6979, 7380–7480, 7501–7509, 8120–8150",
+    "Sophocles, Antigone, trans. Francis Storr (1912), the broken betrothal and Eurydice’s final lament · Gutenberg 31, file lines 7595–7624, 7694–7810, 7935–7981, 8147–8150, 8594–8684, 8724–8784",
+    "https://classics.mit.edu/Sophocles/antigone.html"
+  ],
   "limits": "Francis Storr translation · Gutenberg 31 · File lines. The guard saw Antigone at the second rite. Her responsibility for the first remains an open question.",
-  "routes": []
+  "routes": [
+    {
+      "name": "Who inherits Thebes?",
+      "note": "Storr 6925–6979, 7380–7480, 8120–8150 · Creon invokes the family he succeeds. Antigone invokes the same family to challenge his first decree.",
+      "visits": [
+        {
+          "id": "edict/laius",
+          "place": "Laius",
+          "label": "The elders under Laius",
+          "locator": "Storr · lines 6925–6930",
+          "refs": [0, 1],
+          "note": "Creon explains why he called these elders in particular. He remembers their loyalty to Laius."
+        },
+        {
+          "id": "edict/oedipus",
+          "place": "Oedipus",
+          "label": "Loyalty outlasts a reign",
+          "locator": "Storr · lines 6931–6933",
+          "refs": [0, 1],
+          "note": "The council remained faithful to the royal line even after the rule of the man who saved the city ended."
+        },
+        {
+          "id": "edict/eteocles",
+          "place": "Eteocles",
+          "label": "The defender",
+          "locator": "Storr · lines 6934–6935, 6957–6961",
+          "refs": [0, 1],
+          "note": "Both brothers are dead. Creon awards one of them the funeral due to a hero who fell defending his country."
+        },
+        {
+          "id": "edict/polyneices",
+          "place": "Polyneices",
+          "label": "The returning exile",
+          "locator": "Storr · lines 6962–6970",
+          "refs": [0, 1],
+          "note": "Creon recasts an heir of the same line as a threat to his father’s city and forbids even mourning him."
+        },
+        {
+          "id": "edict/creon",
+          "place": "Creon",
+          "label": "The dead princes’ kinsman",
+          "locator": "Storr · lines 6934–6941, 7380–7385",
+          "refs": [0, 1],
+          "note": "Kinship with the princes is Creon’s warrant for ruling. He acknowledges the same tie to his sister’s children even as he threatens both with death."
+        },
+        {
+          "id": "edict/antigone",
+          "place": "Antigone",
+          "label": "A brother cannot be replaced",
+          "locator": "Storr · lines 7430–7459, 8132–8150",
+          "refs": [0, 1],
+          "note": "She insists the enemies had the same father and mother. With both parents dead, there can never be another brother for her."
+        }
+      ],
+      "stops": ["Laius", "Oedipus", "Eteocles", "Polyneices", "Creon", "Antigone"],
+      "refs": [0, 1],
+      "major": true,
+      "tint": "#a54230"
+    },
+    {
+      "name": "The broken betrothal",
+      "note": "Storr 7603–7624, 7764–7810, 7935–7981, 8640–8665, 8766–8784 · The fate of Creon’s son turns on his father’s treatment of a niece.",
+      "visits": [
+        {
+          "id": "match/ismene",
+          "place": "Ismene",
+          "label": "The marriage at stake",
+          "locator": "Storr · lines 7595–7624",
+          "refs": [0, 2],
+          "note": "Ismene asks the king whether he means to kill the woman promised to his son. She refuses his suggestion that another match would do as well."
+        },
+        {
+          "id": "match/haemon",
+          "place": "Haemon",
+          "label": "A son speaks for the city",
+          "locator": "Storr · lines 7764–7810",
+          "refs": [0, 2],
+          "note": "Haemon argues that being a son gives him a duty to report what his father cannot hear. The people privately praise his intended bride."
+        },
+        {
+          "id": "match/creon",
+          "place": "Creon",
+          "label": "The father threatens a spectacle",
+          "locator": "Storr · lines 7935–7966",
+          "refs": [0, 2],
+          "note": "Creon orders the girl killed in her bridegroom’s sight. Haemon walks out. Questioned by the elders, Creon spares Ismene."
+        },
+        {
+          "id": "match/antigone",
+          "place": "Antigone",
+          "label": "A wedding only in the report",
+          "locator": "Storr · lines 8147–8150, 8640–8665",
+          "refs": [0, 2],
+          "note": "Antigone leaves unmarried. The attendant describes Haemon’s final embrace of her body in the language of a wedding."
+        },
+        {
+          "id": "match/eurydice",
+          "place": "Eurydice",
+          "label": "A mother hears the news",
+          "locator": "Storr · lines 8594–8615, 8665–8684, 8724–8739",
+          "refs": [0, 2],
+          "note": "She asks for the whole account and leaves in silence. The next messenger identifies the woman inside as the mother of the dead boy outside."
+        },
+        {
+          "id": "match/megareus",
+          "place": "Megareus",
+          "label": "The earlier loss",
+          "locator": "Storr · lines 8766–8784",
+          "refs": [0, 2, 3],
+          "note": "Eurydice mourned Megareus before Haemon. Jebb’s messenger from the house speaks of both sons. Storr’s final charge pairs the deaths of mother and son."
+        }
+      ],
+      "stops": ["Ismene", "Haemon", "Creon", "Antigone", "Eurydice", "Megareus"],
+      "refs": [0, 2, 3],
+      "major": true,
+      "tint": "#2b6665"
+    }
+  ]
 }

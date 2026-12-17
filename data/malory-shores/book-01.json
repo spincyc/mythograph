@@ -1,7 +1,14 @@
 {
   "title": "Le Morte d’Arthur",
-  "sources": ["https://www.gutenberg.org/cache/epub/1252/pg1252.txt"],
-  "limits": "Books XIII, XV and XVII. The coast is schematic throughout, including Salisbury. The monuments, scale and bends of the roads and rivers are choices of the illustrator. Each ship shows a moment in the story. Galahad draws the sword from the floating stone below Camelot (XIII.2, 5). The hills suggest the valley beyond the shield abbey (XIII.9). The map joins Launcelot’s mountain river (XV.6) to Mortoise (XVII.13) by inference. The wooded peaks recall Bors’s nights in the wild (XVII.19).",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/1252/pg1252.txt",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part13",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part15",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part17",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part14",
+    "https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#part16"
+  ],
+  "limits": "Books XIII–XVII. The coast is schematic throughout, including Salisbury. The monuments, scale and bends of the roads and rivers are choices of the illustrator. Each ship shows a moment in the story. Galahad draws the sword from the floating stone below Camelot (XIII.2, 5). The hills suggest the valley beyond the shield abbey (XIII.9). The map joins Launcelot’s mountain river (XV.6) to Mortoise (XVII.13) by inference. The Severn flows beside the Castle of Maidens (XIII.15). The woods enclose the nunnery, the recluse and Lionel’s chapel (XIII.1, 17 and XVI.14). The white ship joins two accounts of boarding by inference (XIV.10 and XVI.17).",
   "routes": [
     {
       "name": "Launcelot",
@@ -9,7 +16,7 @@
       "tint": "#006468",
       "note": "From Vagon the tale eventually brings Launcelot to the drifting ship. After his own visit to Carbonek he rides back by two abbeys.",
       "major": true,
-      "refs": [0],
+      "refs": [0, 1, 2, 3],
       "stops": [
         "Camelot", "Vagon", "Mortoise", "The forest cross", "Carbonek", "White abbey", "Abbey of the shield",
         "Camelot"
@@ -20,7 +27,7 @@
           "place": "Camelot",
           "label": "A company of 150",
           "locator": "Volume II · XIII.8 · L8541–8560",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Arthur has the questers counted. The fellowship waits for Launcelot and all ride through the streets."
         },
         {
@@ -28,7 +35,7 @@
           "place": "Vagon",
           "label": "The roads divide",
           "locator": "Volume II · XIII.8 · L8556–8566",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Castle and host both bear the name Vagon. The next morning each knight chooses his own way.",
           "links": [
             { "label": "Five roads", "hash": "#malory-timeline?event=vagon" }
@@ -38,9 +45,9 @@
           "id": "father/writ",
           "place": "Mortoise",
           "label": "The written account",
-          "locator": "Volume II · XVII.13 · L11680–11702",
-          "refs": [0],
-          "note": "After a vision by the water of Mortoise, Launcelot boards a ship with neither sail nor oar. He reads the letter in the dead woman’s hand.",
+          "locator": "Volume II · XV.6, XVII.13 · L10070–10081, 11680–11702",
+          "refs": [0, 2, 3],
+          "note": "The river by the mountain goes unnamed. When the tale resumes at Mortoise, Launcelot boards a ship with neither sail nor oar and reads the letter in the dead woman’s hand.",
           "links": [
             { "label": "What Percivale wrote", "hash": "#malory?item=letter" }
           ]
@@ -50,7 +57,7 @@
           "place": "The forest cross",
           "label": "A horse for Galahad",
           "locator": "Volume II · XVII.13–14 · L11709–11738, 11747–11764",
-          "refs": [0],
+          "refs": [0, 3],
           "note": "For half a year father and son share the ship. By a cross a knight brings a white horse. Galahad rides away into the forest.",
           "links": [
             { "label": "Their parting", "hash": "#malory-timeline?event=cross" }
@@ -61,7 +68,7 @@
           "place": "Carbonek",
           "label": "The sea gate",
           "locator": "Volume II · XVII.14–16 · L11764–11772, 11796–11804, 11855–11874",
-          "refs": [0],
+          "refs": [0, 3],
           "note": "At midnight the ship reaches a postern guarded by two lions. On waking on the twenty-fifth day Launcelot asks the castle’s name.",
           "links": [
             { "label": "Launcelot wakes", "hash": "#malory-timeline?event=sleep" }
@@ -72,7 +79,7 @@
           "place": "White abbey",
           "label": "Gold letters",
           "locator": "Volume II · XVII.17 · L11933–11946",
-          "refs": [0],
+          "refs": [0, 3],
           "note": "He rides through many realms. The letters on a new tomb name Gawaine as the man who slew Bagdemagus."
         },
         {
@@ -80,7 +87,7 @@
           "place": "Abbey of the shield",
           "label": "His son’s adventure",
           "locator": "Volume II · XVII.17 · L11946–11949",
-          "refs": [0],
+          "refs": [0, 3],
           "note": "For the next night he stays at the abbey where Galahad won the white shield with the red cross."
         },
         {
@@ -88,7 +95,7 @@
           "place": "Camelot",
           "label": "Arthur asks for news",
           "locator": "Volume II · XVII.17 · L11951–11959",
-          "refs": [0],
+          "refs": [0, 3],
           "note": "Launcelot tells of his own adventures. The letter and Galahad supply news of the other knights.",
           "links": [
             { "label": "His two sources", "hash": "#malory?item=first" }
@@ -102,7 +109,7 @@
       "tint": "#704084",
       "note": "After travelling apart they meet again, ride to Carbonek and put to sea with the silver table.",
       "major": true,
-      "refs": [0],
+      "refs": [0, 1, 3],
       "stops": ["Vagon", "Carbonek", "The strand", "Sarras"],
       "visits": [
         {
@@ -110,7 +117,7 @@
           "place": "Vagon",
           "label": "Before they separate",
           "locator": "Volume II · XIII.8 · L8541–8544, 8556–8566",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Vagon receives the questers before they part. The telling spends several books on their separate fortunes.",
           "links": [
             { "label": "The dispersal", "hash": "#malory-timeline?event=vagon" }
@@ -121,7 +128,7 @@
           "place": "Carbonek",
           "label": "Three at the castle",
           "locator": "Volume II · XVII.19 · L12027–12042",
-          "refs": [0],
+          "refs": [0, 3],
           "note": "Galahad and Percivale meet Bors riding alone. Reunited, the three ride to the castle. Pelles knows them.",
           "links": [
             { "label": "A different visit", "hash": "#malory-timeline?event=castle" }
@@ -132,7 +139,7 @@
           "place": "The strand",
           "label": "Three days’ ride",
           "locator": "Volume II · XVII.21 · L12174–12182",
-          "refs": [0],
+          "refs": [0, 3],
           "note": "They come to the shore and board a ship. There they find the table they left with the Maimed King.",
           "links": [
             { "label": "The silver table", "hash": "#malory-timeline?event=table" }
@@ -143,7 +150,7 @@
           "place": "Sarras",
           "label": "A promise kept",
           "locator": "Volume II · XVII.21 · L12198–12217",
-          "refs": [0],
+          "refs": [0, 3],
           "note": "They recognize the ship bearing Percivale’s sister and bury her in the palace.",
           "links": [
             { "label": "The landing", "hash": "#malory-timeline?event=sarras" }
@@ -157,7 +164,7 @@
       "tint": "#a33327",
       "note": "He leaves two companions buried at Sarras and comes back by ship and on horseback.",
       "major": true,
-      "refs": [0],
+      "refs": [0, 3],
       "stops": ["Sarras", "Logris", "Camelot"],
       "visits": [
         {
@@ -165,7 +172,7 @@
           "place": "Sarras",
           "label": "Two companions buried",
           "locator": "Volume II · XVII.23 · L12290–12304",
-          "refs": [0],
+          "refs": [0, 3],
           "note": "Bors has Percivale buried beside his sister and Galahad before he goes to sea.",
           "links": [
             { "label": "At the hermitage", "hash": "#malory-timeline?event=burial" }
@@ -176,7 +183,7 @@
           "place": "Logris",
           "label": "Back in the realm",
           "locator": "Volume II · XVII.23 · L12301–12305",
-          "refs": [0],
+          "refs": [0, 3],
           "note": "The ship brings him to Logris. No particular port is named. He rides on to Camelot."
         },
         {
@@ -184,7 +191,7 @@
           "place": "Camelot",
           "label": "The clerks arrive",
           "locator": "Volume II · XVII.23 · L12305–12313",
-          "refs": [0],
+          "refs": [0, 3],
           "note": "The court had thought Bors dead. Arthur calls the clerks after they eat.",
           "links": [
             { "label": "Both accounts", "hash": "#malory?item=clerks" },
@@ -199,7 +206,7 @@
       "tint": "#89591f",
       "note": "The books have a destination. No one is named as their bearer.",
       "major": true,
-      "refs": [0],
+      "refs": [0, 3],
       "stops": ["Camelot", "Salisbury"],
       "visits": [
         {
@@ -207,7 +214,7 @@
           "place": "Camelot",
           "label": "Two voices",
           "locator": "Volume II · XVII.23 · L12304–12313",
-          "refs": [0],
+          "refs": [0, 3],
           "note": "Bors and Launcelot speak in turn. Their accounts go into great books.",
           "links": [
             { "label": "At the second return", "hash": "#malory?item=clerks" }
@@ -218,10 +225,358 @@
           "place": "Salisbury",
           "label": "The cupboards",
           "locator": "Volume II · XVII.23 · L12312–12313",
-          "refs": [0],
+          "refs": [0, 3],
           "note": "The books rest in cupboards at Salisbury. The text gives no journey for either knight to this place.",
           "links": [
             { "label": "Where the books rest", "hash": "#malory?item=salisbury" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Launcelot on the vigil",
+      "time": "XIII.1–3",
+      "tint": "#884c23",
+      "note": "Pelles sends for Launcelot. At one abbey the knight equips a young man for the fellowship. By the river he refuses a sword himself.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Camelot", "The nunnery", "Camelot", "The floating stone", "Camelot"],
+      "visits": [
+        {
+          "id": "vigil/messenger",
+          "place": "Camelot",
+          "label": "Before the meal",
+          "locator": "Volume II · XIII.1 · L8141–8155",
+          "refs": [0, 1],
+          "note": "Before the meal a woman on a sweating horse asks for Launcelot on behalf of King Pelles."
+        },
+        {
+          "id": "vigil/prime",
+          "place": "The nunnery",
+          "label": "A new knight",
+          "locator": "Volume II · XIII.1 · L8161–8169, 8174–8188",
+          "refs": [0, 1],
+          "note": "In a wooded valley Launcelot finds his cousins Bors and Lionel asleep. At prime he knights Galahad at the request of the boy and twelve nuns."
+        },
+        {
+          "id": "vigil/return",
+          "place": "Camelot",
+          "label": "Before dinner",
+          "locator": "Volume II · XIII.2 · L8197–8205",
+          "refs": [0, 1],
+          "note": "Galahad declines to accompany Launcelot back. Bors and Lionel ride with him to Camelot on Whitsunday."
+        },
+        {
+          "id": "vigil/sword",
+          "place": "The floating stone",
+          "label": "A sword refused",
+          "locator": "Volume II · XIII.2 · L8226–8246",
+          "refs": [0, 1],
+          "note": "Beneath Camelot a stone floats in the river with a sword in it. Launcelot warns of the cost of trying and failing to draw it."
+        },
+        {
+          "id": "vigil/dinner",
+          "place": "Camelot",
+          "label": "Back to the Table",
+          "locator": "Volume II · XIII.3 · L8255–8272",
+          "refs": [0, 1],
+          "note": "Gawaine and Percivale each try and fail. Kay says the king has seen his marvel and can dine at last."
+        }
+      ]
+    },
+    {
+      "name": "Galahad and the white shield",
+      "time": "XIII.4–17",
+      "tint": "#4b692f",
+      "note": "A sword comes easily to Galahad. A shield comes by way of another knight’s defeat. He wears both against seven brothers by the Severn.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": [
+        "Camelot",
+        "The floating stone",
+        "The meadow",
+        "Camelot",
+        "Vagon",
+        "Abbey of the shield",
+        "The White Knight",
+        "Abbey of the shield",
+        "The two ways",
+        "Melias’s abbey",
+        "Mountain chapel",
+        "Castle of Maidens",
+        "The recluse"
+      ],
+      "visits": [
+        {
+          "id": "shield/seat",
+          "place": "Camelot",
+          "label": "A place beside Launcelot",
+          "locator": "Volume II · XIII.4 · L8302–8311",
+          "refs": [0, 1],
+          "note": "Galahad sits down in the Siege Perilous and sends greetings to Pelles.",
+          "links": [
+            { "label": "The name on the seat", "hash": "#malory-timeline?event=siege" }
+          ]
+        },
+        {
+          "id": "shield/sword",
+          "place": "The floating stone",
+          "label": "Balin’s sword",
+          "locator": "Volume II · XIII.5 · L8345–8362",
+          "refs": [0, 1],
+          "note": "Galahad has brought a scabbard and no sword. He draws the blade and recalls the death of Balin and his brother."
+        },
+        {
+          "id": "shield/joust",
+          "place": "The meadow",
+          "label": "The last full company",
+          "locator": "Volume II · XIII.6 · L8392–8411",
+          "refs": [0, 1],
+          "note": "Arthur wants one last tournament with the whole fellowship. Galahad breaks spears in the meadow but refuses a shield."
+        },
+        {
+          "id": "shield/vow",
+          "place": "Camelot",
+          "label": "A vow at the feast",
+          "locator": "Volume II · XIII.7–8 · L8444–8475, 8541–8560",
+          "refs": [0, 1],
+          "note": "After the Grail disappears Gawaine vows to seek it. Most of the knights follow his example.",
+          "links": [
+            { "label": "Gawaine’s first vow", "hash": "#malory-timeline?event=vow" }
+          ]
+        },
+        {
+          "id": "shield/vagon",
+          "place": "Vagon",
+          "label": "A last night together",
+          "locator": "Volume II · XIII.8–9 · L8556–8566, 8575–8578",
+          "refs": [0, 1],
+          "note": "After leaving the other questers Galahad rides four days without a shield."
+        },
+        {
+          "id": "shield/altar",
+          "place": "Abbey of the shield",
+          "label": "Behind the altar",
+          "locator": "Volume II · XIII.9 · L8575–8595",
+          "refs": [0, 1],
+          "note": "Bagdemagus has the first attempt at wearing the white shield with the red cross. Galahad agrees to try if he fails."
+        },
+        {
+          "id": "shield/valley",
+          "place": "The White Knight",
+          "label": "The shield’s history",
+          "locator": "Volume II · XIII.9–10 · L8605–8617, 8637–8653",
+          "refs": [0, 1],
+          "note": "Bagdemagus is wounded in the valley. His squire takes the shield back to Galahad, who rides out to meet the White Knight by the hermitage."
+        },
+        {
+          "id": "shield/return",
+          "place": "Abbey of the shield",
+          "label": "The squire’s request",
+          "locator": "Volume II · XIII.11–12 · L8714–8727, 8760–8769",
+          "refs": [0, 1],
+          "note": "Back at the abbey Galahad follows a monk to a noisy tomb. Next morning he knights the squire, Melias, who asks to ride with him."
+        },
+        {
+          "id": "shield/fork",
+          "place": "The two ways",
+          "label": "A warning on the cross",
+          "locator": "Volume II · XIII.12 · L8771–8785",
+          "refs": [0, 1],
+          "note": "After a week of riding, the knights find writing at a fork in the road. Melias insists on testing himself on the left."
+        },
+        {
+          "id": "shield/abbey",
+          "place": "Melias’s abbey",
+          "label": "A wounded companion",
+          "locator": "Volume II · XIII.13 · L8794–8815, 8829–8842",
+          "refs": [0, 1],
+          "note": "Melias takes a crown and is struck down. Galahad carries him to a nearby abbey where a former knight promises to heal him."
+        },
+        {
+          "id": "shield/voice",
+          "place": "Mountain chapel",
+          "label": "A voice at the altar",
+          "locator": "Volume II · XIII.14 · L8873–8885",
+          "refs": [0, 1],
+          "note": "After many wanderings Galahad leaves Abblasoure without hearing mass. In a deserted chapel a voice tells him to end a castle’s custom."
+        },
+        {
+          "id": "shield/keys",
+          "place": "Castle of Maidens",
+          "label": "Seven driven out",
+          "locator": "Volume II · XIII.15 · L8894–8906, 8914–8937",
+          "refs": [0, 1],
+          "note": "Beside the Severn Galahad drives seven brothers through the castle and out the other gate. He receives the keys and opens the gates."
+        },
+        {
+          "id": "shield/recluse",
+          "place": "The recluse",
+          "label": "Two knights unhorsed",
+          "locator": "Volume II · XIII.17 · L9052–9069",
+          "refs": [0, 1],
+          "note": "In the waste forest Galahad unhorses his father and Percivale. They discover his identity when they hear a recluse praise him."
+        }
+      ]
+    },
+    {
+      "name": "Gawaine in pursuit",
+      "time": "XIII.8, 16",
+      "tint": "#a2382e",
+      "note": "The pursuit retraces two abbeys and the Castle of Maidens. Gawaine learns why killing the seven brothers brings him no closer to Galahad.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Vagon", "Abbey of the shield", "Melias’s abbey", "Castle of Maidens", "Gawaine’s hermit"],
+      "visits": [
+        {
+          "id": "pursuit/vagon",
+          "place": "Vagon",
+          "label": "Each chooses a road",
+          "locator": "Volume II · XIII.8, 16 · L8556–8566, 8980–8982",
+          "refs": [0, 1],
+          "note": "After the departure from Vagon the narrator follows Galahad. Gawaine’s account resumes only after many journeys."
+        },
+        {
+          "id": "pursuit/shield",
+          "place": "Abbey of the shield",
+          "label": "News of the road",
+          "locator": "Volume II · XIII.16 · L8980–8984",
+          "refs": [0, 1],
+          "note": "At the abbey where Galahad received his shield Gawaine learns which way he went."
+        },
+        {
+          "id": "pursuit/melias",
+          "place": "Melias’s abbey",
+          "label": "Gareth arrives",
+          "locator": "Volume II · XIII.16 · L8983–8996",
+          "refs": [0, 1],
+          "note": "Melias tells of Galahad’s adventures. A monk doubts Galahad would accept Gawaine as a companion. Gareth joins him instead."
+        },
+        {
+          "id": "pursuit/castle",
+          "place": "Castle of Maidens",
+          "label": "Seven killed",
+          "locator": "Volume II · XIII.16 · L8992–9006",
+          "refs": [0, 1],
+          "note": "The brothers Galahad expelled attack Gawaine, Gareth and Uwaine les Avoutres. The three kill them all, then lose the trail."
+        },
+        {
+          "id": "pursuit/penance",
+          "place": "Gawaine’s hermit",
+          "label": "Penance refused",
+          "locator": "Volume II · XIII.16 · L9005–9025, 9030–9039",
+          "refs": [0, 1],
+          "note": "The hermit contrasts Gawaine’s conduct with Galahad’s. Gawaine protests that wandering knights already suffer enough."
+        }
+      ]
+    },
+    {
+      "name": "Percivale loses the trail",
+      "time": "XIV.1 – XVI.17",
+      "tint": "#344d8f",
+      "note": "His aunt offers a way to find Galahad. The loss of his horse leaves him vulnerable to the offer of a ride that takes him almost out of the world.",
+      "major": true,
+      "refs": [0, 4, 5],
+      "stops": ["The recluse", "Evelake’s monastery", "The bier", "Percivale’s rock", "The white ship"],
+      "visits": [
+        {
+          "id": "rock/aunt",
+          "place": "The recluse",
+          "label": "Aunt and nephew",
+          "locator": "Volume II · XIV.1–2 · L9271–9280, 9340–9347",
+          "refs": [0, 4],
+          "note": "She suggests Goothe and Carbonek. The text next shows him entering a walled monastery without giving it either name.",
+          "links": [
+            { "label": "At the window", "hash": "#malory-timeline?event=aunt" }
+          ]
+        },
+        {
+          "id": "rock/king",
+          "place": "Evelake’s monastery",
+          "label": "A king behind iron",
+          "locator": "Volume II · XIV.3 · L9356–9376, 9384–9392",
+          "refs": [0, 4],
+          "note": "A clock draws Percivale to the enclosed house. At mass he sees a wounded old man wearing a crown behind the altar."
+        },
+        {
+          "id": "rock/bier",
+          "place": "The bier",
+          "label": "A rescuer rides on",
+          "locator": "Volume II · XIV.4 · L9413–9438",
+          "refs": [0, 4],
+          "note": "Men carrying a dead knight kill Percivale’s horse in a valley. Galahad saves him, then rides after the attackers into a thick forest."
+        },
+        {
+          "id": "rock/lion",
+          "place": "Percivale’s rock",
+          "label": "The black horse",
+          "locator": "Volume II · XIV.5–6 · L9481–9496, 9505–9532",
+          "refs": [0, 4],
+          "note": "A black horse covers four days’ travel in less than an hour. At the water Percivale crosses himself and the horse throws him. Daylight reveals a mountain almost surrounded by sea."
+        },
+        {
+          "id": "rock/ship",
+          "place": "The white ship",
+          "label": "Two aboard",
+          "locator": "Volume II · XIV.10, XVI.17 · L9742–9759, 10949–10961",
+          "refs": [0, 4, 5],
+          "note": "Percivale boards the returning ship. He next appears with Bors at sea. Their position and the use of a single vessel throughout are inferred.",
+          "links": [
+            { "label": "The helm comes off", "hash": "#malory-timeline?event=dawn" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bors and his brother",
+      "time": "XVI.14–17",
+      "tint": "#894055",
+      "note": "Bors searches for Lionel and finds him ready to fight. A voice sends him away from Lionel to a companion who fails to recognize him.",
+      "major": true,
+      "refs": [0, 5],
+      "stops": ["Valley castle", "Lionel’s chapel", "Sea abbey", "Bors’s strand", "The white ship"],
+      "visits": [
+        {
+          "id": "brother/castle",
+          "place": "Valley castle",
+          "label": "A tournament announced",
+          "locator": "Volume II · XVI.14 · L10780–10790",
+          "refs": [0, 5],
+          "note": "A yeoman tells Bors of a forthcoming tournament. He hopes to find Lionel among the knights."
+        },
+        {
+          "id": "brother/chapel",
+          "place": "Lionel’s chapel",
+          "label": "A quarrel interrupted",
+          "locator": "Volume II · XVI.14, 17 · L10790–10808, 10930–10941",
+          "refs": [0, 5],
+          "note": "Lionel is at the forest hermitage. He accuses Bors of abandoning him. A fiery cloud divides the brothers and they part reconciled."
+        },
+        {
+          "id": "brother/abbey",
+          "place": "Sea abbey",
+          "label": "The broken wall",
+          "locator": "Volume II · XVI.17 · L10943–10949",
+          "refs": [0, 5],
+          "note": "Sleeping near the sea, Bors hears a voice ordering him to leave. He rides out through a breach in the wall."
+        },
+        {
+          "id": "brother/shore",
+          "place": "Bors’s strand",
+          "label": "White samite",
+          "locator": "Volume II · XVI.17 · L10948–10954",
+          "refs": [0, 5],
+          "note": "Bors leaves his horse and boards a ship covered in white silk. Darkness falls before he can see who else is there."
+        },
+        {
+          "id": "brother/dawn",
+          "place": "The white ship",
+          "label": "The helm",
+          "locator": "Volume II · XVI.17 · L10953–10966",
+          "refs": [0, 5],
+          "note": "When Bors removes his helm Percivale recognizes him. The two compare stories and miss Galahad.",
+          "links": [
+            { "label": "The two meet", "hash": "#malory-timeline?event=dawn" }
           ]
         }
       ]

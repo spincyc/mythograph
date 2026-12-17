@@ -1,7 +1,12 @@
 {
   "chart": "diagram",
   "note": "Who can say what happened? Follow the reports to the servant and the child, then the hands that guide at Colonus. The gap marks what the messenger misses. At Thebes dotted lines leave the first burial open. The guard identifies Antigone at the second rite. Read each play on its own. Numbers count file lines in Storr’s translation.",
-  "sources": ["https://www.gutenberg.org/cache/epub/31/pg31.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/31/pg31.txt",
+    "Sophocles, Oedipus the King, trans. Francis Storr (1912), the survivor’s report, the crossroads and the two shepherds · Gutenberg 31, file lines 302–314, 1432–1448, 1538–1566, 1584–1626, 1666–1676, 2014–2155, 2260–2346, 2432–2498",
+    "Sophocles, Oedipus at Colonus, trans. Francis Storr (1912), the changing guides, the messenger’s account and the refusal · Gutenberg 31, file lines 3080–3083, 3106–3132, 6131–6169, 6218–6292, 6538–6568",
+    "Sophocles, Antigone, trans. Francis Storr (1912), the sisters’ argument, the guard’s two reports and Antigone’s admission · Gutenberg 31, file lines 6761–6815, 7055–7078, 7282–7347, 7501–7518"
+  ],
   "archetype": "board",
   "cartouche": [227, 104],
   "spec": [
@@ -344,7 +349,7 @@
       "name": "Creon hears of several",
       "books": ["Oedipus the King"],
       "locator": "Storr · lines 302–314",
-      "refs": [0],
+      "refs": [0, 1],
       "note": "Creon repeats the one thing the survivor would say for certain. A band of robbers attacked Laius."
     },
     {
@@ -359,7 +364,7 @@
       "name": "Jocasta names the survivor",
       "books": ["Oedipus the King"],
       "locator": "Storr · lines 1432–1448, 1538–1566",
-      "refs": [0],
+      "refs": [0, 1],
       "note": "Jocasta first mentions highwaymen. Only when Oedipus asks who brought the news does she name a sole survivor. She sent the man away to pasture. Oedipus sends for him."
     },
     {
@@ -374,7 +379,7 @@
       "name": "Oedipus at the crossroads",
       "books": ["Oedipus the King"],
       "locator": "Storr · lines 1606–1626, 1666–1676",
-      "refs": [0],
+      "refs": [0, 1],
       "note": "He remembers striking the old man and killing everyone there. If the servant still speaks of several robbers, Oedipus believes one wayfarer must be innocent."
     },
     {
@@ -390,7 +395,7 @@
       "name": "One servant, two questions",
       "books": ["Oedipus the King"],
       "locator": "Storr · lines 2147–2155, 2260–2281, 2432–2498",
-      "refs": [0],
+      "refs": [0, 1],
       "note": "The chorus suspects that the two men sought are one. The Corinthian recognizes him. The herdsman says Jocasta gave him the infant, reputedly Laius’ child, to kill. Pity moved him to save it."
     },
     {
@@ -403,7 +408,7 @@
       "name": "The survivor’s report",
       "books": ["Oedipus the King"],
       "locator": "Storr · lines 302–314",
-      "refs": [0],
+      "refs": [0, 1],
       "note": "Creon’s account depends on the fugitive."
     },
     {
@@ -416,7 +421,7 @@
       "name": "The summons",
       "books": ["Oedipus the King"],
       "locator": "Storr · lines 1538–1566",
-      "refs": [0],
+      "refs": [0, 1],
       "note": "The report brings Oedipus to the servant. He wants the man back in Thebes."
     },
     {
@@ -429,7 +434,7 @@
       "name": "One against many",
       "books": ["Oedipus the King"],
       "locator": "Storr · lines 1666–1676",
-      "refs": [0],
+      "refs": [0, 1],
       "note": "Oedipus wants to hear whether the herdsman will repeat the plural."
     },
     {
@@ -452,7 +457,7 @@
       "name": "The Corinthian remembers",
       "books": ["Oedipus the King"],
       "locator": "Storr · lines 2050–2121",
-      "refs": [0],
+      "refs": [0, 1],
       "note": "At first he says he found the child on Cithaeron. He remembers freeing the pinned feet. Pressed, he adds that a shepherd from Laius’ household gave him the baby."
     },
     {
@@ -467,7 +472,7 @@
       "name": "The man called father",
       "books": ["Oedipus the King"],
       "locator": "Storr · lines 1584–1586, 2014–2047",
-      "refs": [0],
+      "refs": [0, 1],
       "note": "Oedipus had called Polybus his father. The Corinthian says Polybus received the infant from his hands and loved him as a son."
     },
     {
@@ -481,7 +486,7 @@
       "name": "A child spared",
       "books": ["Oedipus the King"],
       "locator": "Storr · lines 2103–2121, 2481–2490",
-      "refs": [0],
+      "refs": [0, 1],
       "note": "The herdsman expected the Corinthian to take the baby away to his own country."
     },
     {
@@ -495,16 +500,22 @@
       "name": "A child given",
       "books": ["Oedipus the King"],
       "locator": "Storr · lines 2014–2047",
-      "refs": [0],
+      "refs": [0, 1],
       "note": "The Corinthian handed the baby to Polybus, who until then had no child."
     },
     {
-      "mark": "text",
-      "at": [1103, 394],
-      "text": "The child is the questioner.",
-      "size": 26,
-      "style": "caption",
-      "tint": "red"
+      "mark": "card",
+      "box": [883, 365.5, 440, 43],
+      "title": "The child is the questioner.",
+      "size": 25,
+      "tint": "red",
+      "shape": "plain",
+      "id": "recognition",
+      "name": "Whom the Corinthian identifies",
+      "books": ["Oedipus the King"],
+      "locator": "Storr · lines 2317–2346, 2444–2454, 2481–2498",
+      "refs": [0, 1],
+      "note": "The men agree they pastured flocks together. The Corinthian identifies the man questioning them as the child. The herdsman still qualifies his account of the child’s father. He leaves the original count of attackers untouched."
     },
     {
       "mark": "text",
@@ -535,7 +546,7 @@
       "name": "Antigone guides her father",
       "books": ["Oedipus at Colonus"],
       "locator": "Storr · lines 3106–3132",
-      "refs": [0],
+      "refs": [0, 2],
       "note": "The first stage direction gives Antigone the lead. Her father asks her to find him a resting place."
     },
     {
@@ -550,7 +561,7 @@
       "name": "Oedipus needs a hand",
       "books": ["Oedipus at Colonus"],
       "locator": "Storr · lines 3106–3132",
-      "refs": [0],
+      "refs": [0, 2],
       "note": "He asks which city they have reached. Antigone can see its distant towers."
     },
     {
@@ -567,7 +578,7 @@
       "name": "At the grove",
       "books": ["Oedipus at Colonus"],
       "locator": "Storr · lines 3106–3132",
-      "refs": [0],
+      "refs": [0, 2],
       "note": "Antigone leads the blind Oedipus."
     },
     {
@@ -582,7 +593,7 @@
       "name": "Oedipus takes the lead",
       "books": ["Oedipus at Colonus"],
       "locator": "Storr · lines 6131–6169, 6218–6225",
-      "refs": [0],
+      "refs": [0, 2],
       "note": "He offers to guide Theseus, then tells his daughters to follow him without touching him. The messenger recalls that Oedipus led the whole company."
     },
     {
@@ -597,7 +608,7 @@
       "name": "Antigone and Ismene follow",
       "books": ["Oedipus at Colonus"],
       "locator": "Storr · lines 6153–6169, 6222–6234",
-      "refs": [0],
+      "refs": [0, 2],
       "note": "At his request his daughters fetch water and tend him. They have followed their former charge."
     },
     {
@@ -614,7 +625,7 @@
       "name": "Towards the stairs",
       "books": ["Oedipus at Colonus"],
       "locator": "Storr · lines 6153–6169, 6218–6234",
-      "refs": [0],
+      "refs": [0, 2],
       "note": "Oedipus points out the reversal to his daughters as they leave."
     },
     {
@@ -629,13 +640,23 @@
       "name": "Only Theseus may stay",
       "books": ["Oedipus at Colonus"],
       "locator": "Storr · lines 6268–6275",
-      "refs": [0],
+      "refs": [0, 2],
       "note": "The messenger reports that Oedipus sends both daughters away. Those who leave with them share their loss of sight."
     },
     { "mark": "rule", "points": [[836,549], [982,549]], "tint": "red", "weight": 4, "line": "solid" },
     { "mark": "rule", "points": [[1099,549], [1325,549]], "tint": "teal", "weight": 4, "line": "solid" },
-    { "mark": "rule", "points": [[1022,572], [1042,526]], "tint": "red", "weight": 5, "line": "solid" },
-    { "mark": "rule", "points": [[1042,572], [1062,526]], "tint": "red", "weight": 5, "line": "solid" },
+    {
+      "mark": "shape",
+      "path": "M1021 572 L1041 526 H1043 L1023 572 Z M1041 572 L1061 526 H1063 L1043 572 Z",
+      "tint": "red",
+      "weight": 3.5,
+      "id": "interval",
+      "name": "The moment missed",
+      "books": ["Oedipus at Colonus"],
+      "locator": "Storr · lines 3080–3083, 6267–6292",
+      "refs": [0, 2],
+      "note": "Storr’s opening argument says the gods took Oedipus. The messenger himself saw Theseus shielding his eyes and then praying to earth and heaven. He offers two ways Oedipus might have disappeared in the interval."
+    },
     {
       "mark": "card",
       "box": [1085, 455, 250, 62],
@@ -648,7 +669,7 @@
       "name": "The backward glance",
       "books": ["Oedipus at Colonus"],
       "locator": "Storr · lines 6276–6292",
-      "refs": [0],
+      "refs": [0, 2],
       "note": "When they look back, Theseus shields his eyes. Oedipus is already gone. A heavenly escort and a cleft in the earth are the messenger’s guesses."
     },
     {
@@ -663,7 +684,7 @@
       "name": "Antigone’s last request",
       "books": ["Oedipus at Colonus"],
       "locator": "Storr · lines 6131–6147, 6538–6568",
-      "refs": [0],
+      "refs": [0, 2],
       "note": "Theseus must guard the secret and tell only his chosen heir. When Antigone begs to see her father’s tomb, he refuses."
     },
     { "mark": "text", "at": [172, 749], "text": "Antigone", "size": 18, "style": "heading", "tint": "gold" },
@@ -688,7 +709,7 @@
       "name": "Antigone’s case",
       "books": ["Antigone"],
       "locator": "Storr · lines 6783–6791, 7297–7309",
-      "refs": [0],
+      "refs": [0, 3],
       "note": "She promised to bury her brother. The guard says she denied neither charge. Those words make her the stronger candidate for the first covering."
     },
     {
@@ -703,7 +724,7 @@
       "name": "Ismene’s offer",
       "books": ["Antigone"],
       "locator": "Storr · lines 6761–6780, 6813–6815, 7501–7509",
-      "refs": [0],
+      "refs": [0, 3],
       "note": "Ismene refused to join her sister and urged secrecy. Later she will share the blame if Antigone agrees. Antigone rejects the offer."
     },
     {
@@ -720,7 +741,7 @@
       "name": "The first covering",
       "books": ["Antigone"],
       "locator": "Storr · lines 7055–7078",
-      "refs": [0],
+      "refs": [0, 3],
       "note": "The morning watch finds dust over Polyneices on unbroken ground. The guard cannot name anyone who saw the deed."
     },
     {
@@ -734,7 +755,7 @@
       "name": "A promise kept?",
       "books": ["Antigone"],
       "locator": "Storr · lines 6783–6791, 7306–7309",
-      "refs": [0],
+      "refs": [0, 3],
       "note": "Her vow and her answer support this reading. Neither supplies an eyewitness."
     },
     {
@@ -748,7 +769,7 @@
       "name": "A secret act?",
       "books": ["Antigone"],
       "locator": "Storr · lines 6813–6815, 7501–7509",
-      "refs": [0],
+      "refs": [0, 3],
       "note": "An offer to keep her sister’s secret leaves Ismene’s own conduct uncertain."
     },
     {
@@ -763,7 +784,7 @@
       "name": "The body exposed again",
       "books": ["Antigone"],
       "locator": "Storr · lines 7282–7296",
-      "refs": [0],
+      "refs": [0, 3],
       "note": "The guards sweep away the dust. A whirlwind blinds them as they keep watch on the ridge."
     },
     {
@@ -779,7 +800,7 @@
       "name": "The second rite",
       "books": ["Antigone"],
       "locator": "Storr · lines 7297–7309",
-      "refs": [0],
+      "refs": [0, 3],
       "note": "When the storm passes, the guards see Antigone lament, gather dust and pour three libations from a bronze urn. Only then do they seize her."
     },
     {
@@ -793,7 +814,7 @@
       "name": "The guards clear the dust",
       "books": ["Antigone"],
       "locator": "Storr · lines 7282–7287",
-      "refs": [0],
+      "refs": [0, 3],
       "note": "The guard describes undoing the first covering."
     },
     {
@@ -807,8 +828,22 @@
       "name": "After the whirlwind",
       "books": ["Antigone"],
       "locator": "Storr · lines 7297–7309",
-      "refs": [0],
+      "refs": [0, 3],
       "note": "The guard identifies Antigone at the later rite."
+    },
+    {
+      "mark": "card",
+      "box": [605.5, 852.5, 515, 39],
+      "title": "Two charges, one admission",
+      "size": 23,
+      "tint": "red",
+      "shape": "plain",
+      "id": "charges",
+      "name": "Antigone’s own answer",
+      "books": ["Antigone"],
+      "locator": "Storr · lines 7306–7313, 7316–7347, 7501–7518",
+      "refs": [0, 3],
+      "note": "The guard reports accusing Antigone of both acts. Creon asks whether she did the deed. She admits it and defends breaking the law. Her answer does not separately describe the first covering."
     },
     {
       "mark": "shape",

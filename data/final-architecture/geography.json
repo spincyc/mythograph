@@ -1,100 +1,280 @@
 {
   "sources": [
+    "https://www.penguin.de/content/edition/excerpts/1206945.pdf",
     "https://bingebooks.com/book/shards-of-earth",
     "https://adriantchaikovsky.com/the-final-architects-shards-of-earth-eyes-of-the-voice-by-adrian-tchaikovsky.html",
     "https://www.publishersweekly.com/9780316705875",
-    "https://www.supersummary.com/eyes-of-the-void/summary/",
+    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/eyes-of-the-void/9781529051957",
+    "https://bingebooks.com/book/eyes-of-the-void",
     "https://www.scifinow.co.uk/wp-content/uploads/2022/12/Lords-Of-Uncreation-Chapter-One-SciFiNow.pdf",
-    "https://www.supersummary.com/lords-of-uncreation/summary/",
-    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/shards-of-earth/9781529051902"
+    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/lords-of-uncreation/9781529052008",
+    "https://bingebooks.com/book/lords-of-uncreation",
+    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/shards-of-earth/9781529051902",
+    "https://www.panmacmillan.com/blogs/science-fiction-and-fantasy/adrian-tchaikovsky-shards-of-earth-universe"
   ],
-  "note": "The rings at the Gamin suggest a distress call. The oval at Criccieth’s Hell marks the later lift into orbit. Open the laboratory to see what Idris can observe from the ground. The bottom pair of journeys follow different appeals. Positions, curves, sizes and colours are schematic. Each scene has its own scale.",
+  "note": "Each book has its own band. Dashed curves follow ships or local movements. Separate pins mark reports, cuts and missing journeys. Positions and sizes are schematic. Rings mark the Gamin’s beacon. The last band separates the Assur mission from Kris’s route to Estoc.",
   "chart": "stars",
   "allEstimated": true,
   "scale": { "label": "Separate encounters · schematic distances" },
   "core": "found",
   "lanes": [
     {
-      "name": "Docking clearance",
+      "points": [
+        "vanguard",
+        [522, 81.5],
+        "dock"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "dock",
+        [667, 98.5],
+        "lift"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "lift",
+        [795, 98.5],
+        "bridge"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "bridge",
+        [918.5, 80.5],
+        "pods"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
       "points": [
         "shuttle",
-        [194, 199],
-        [296, 219],
+        [159, 154],
+        "berth"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "berth",
+        [281.5, 159.5],
+        "quarters"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "quarters",
+        [402, 182.5],
+        "unsunlit"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "unsunlit",
+        [527, 153],
         "ash"
       ],
       "minZoom": 1,
       "kind": "hyperlane"
     },
     {
-      "name": "The distress call",
+      "points": [
+        "ash",
+        [655, 161.5],
+        "orders"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "departure",
+        [816, 233],
+        [743, 268],
+        "beds"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "beds",
+        [556, 257.5],
+        "neighbours"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "void",
+        [910, 282],
+        "approach"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
       "points": [
         "approach",
-        [1212, 225],
-        [1130, 207],
+        [1043.5, 297],
+        "burn"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "burn",
+        [1174.5, 301],
+        "shear"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "shear",
+        [1276, 241],
         "found"
       ],
       "minZoom": 1,
       "kind": "hyperlane"
     },
     {
-      "name": "The evacuation",
       "points": [
-        "ruins",
-        [277, 445],
-        [358, 449],
-        "temple"
+        "drill",
+        [833.5, 547],
+        "pad"
       ],
       "minZoom": 1,
       "kind": "hyperlane"
     },
     {
-      "name": "A piece of the laboratory",
       "points": [
-        "lab",
-        [1107, 420],
-        [1183, 440],
-        "orbit"
+        "pad",
+        [960.5, 548],
+        "camera"
       ],
       "minZoom": 1,
       "kind": "hyperlane"
     },
     {
-      "name": "The Skipjack",
+      "points": [
+        "camera",
+        [1082, 556],
+        "market"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "market",
+        [1214.5, 544],
+        "bar"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
       "points": [
         "warning",
-        [288, 714],
-        [387, 705],
+        [205, 726],
+        "castigar"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "castigar",
+        [377.5, 727],
+        "helm"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "helm",
+        [551, 728],
+        [613, 682],
+        [661, 682],
+        "loop"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "loop",
+        [621, 746],
+        [694, 769],
         "pair"
       ],
       "minZoom": 1,
       "kind": "hyperlane"
     },
     {
-      "name": "The Razor’s Edge",
       "points": [
-        "seat",
-        [948, 827],
-        [1073, 805],
-        "estoc"
+        "law",
+        [318.5, 847],
+        "arrival"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "arrival",
+        [550, 884],
+        "yards"
+      ],
+      "minZoom": 1,
+      "kind": "hyperlane"
+    },
+    {
+      "points": [
+        "yards",
+        [765.5, 882],
+        "arks"
       ],
       "minZoom": 1,
       "kind": "hyperlane"
     }
   ],
   "arms": [
-    [[25,594], [210,414], [345,398], [510,441], [678,654], [874,715], [1020,710], [1357,546]],
+    [[25,566], [210,414], [345,398], [510,441], [678,654], [874,715], [1020,710], [1357,546]],
     [[1113,18], [1262,94], [1338,250], [1303,396]]
   ],
   "bodies": [
-    { "name": "Amraji", "at": "departure", "r": 45, "kind": "terrestrial", "tint": "#c4864d" },
-    { "name": "Arc Pallator", "at": "ruins", "r": 62, "kind": "terrestrial", "tint": "#76a7a5" },
-    { "name": "Criccieth’s Hell", "at": "lab", "r": 74, "kind": "terrestrial", "tint": "#c96649" },
-    { "name": "Assur", "at": "warning", "r": 62, "kind": "terrestrial", "tint": "#628dbe" }
+    { "name": "Berlenhof", "at": "hospital", "r": 30, "kind": "terrestrial", "tint": "#79968b" },
+    { "name": "Amraji", "at": "departure", "r": 27, "kind": "terrestrial", "tint": "#c4864d" },
+    { "name": "Arc Pallator", "at": "ruins", "r": 37, "kind": "terrestrial", "tint": "#76a7a5" },
+    { "name": "Criccieth’s Hell", "at": "lab", "r": 40, "kind": "terrestrial", "tint": "#c96649" },
+    { "name": "Hismin’s Moon", "at": "drill", "r": 33, "kind": "moon", "tint": "#9a9fba" },
+    { "name": "Assur", "at": "warning", "r": 44, "kind": "terrestrial", "tint": "#628dbe" },
+    { "name": "Estoc", "at": "estoc", "r": 34, "kind": "terrestrial", "tint": "#ae7642" }
   ],
   "orbits": [
-    { "center": "found", "r": 49, "kind": "zone" },
-    { "center": "found", "r": 68, "kind": "zone" },
-    { "center": "found", "r": 88, "kind": "zone" },
-    { "center": "lab", "rx": 210, "ry": 77 }
+    { "center": "found", "r": 33, "kind": "zone" },
+    { "center": "found", "r": 52, "kind": "zone" },
+    { "center": "found", "r": 72, "kind": "zone" },
+    { "center": "lab", "rx": 172, "ry": 59 },
+    { "center": "estoc", "rx": 85, "ry": 62, "angle": -20 }
   ]
 }

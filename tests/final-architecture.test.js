@@ -30,6 +30,27 @@ test("The trilogy shares its volumes and each claim points to that volume’s so
   }
 });
 
+test("Every trilogy visit returns to the same scene and its evidence", () => {
+  for (const b of sky.books) for (const r of b.routes) for (const v of r.visits) {
+    const id = v.id.split("/")[1], moment = events[id];
+    assert.equal(v.locator, moment.locator);
+    assert.equal(v.note, moment.note);
+    assert.deepEqual(v.refs.map(i => b.sources[i]), moment.refs.map(i => time.geography.sources[i]));
+  }
+  assert.ok(events.bridge.t < events.pods.t && events.pods.t < events.hospital.t);
+  assert.equal(events.peace.date, "6 years later");
+  assert.equal(events.recall.date, "39 years later");
+  assert.ok(events.loop.t < events.pair.t && events.withdrawal.t < events.choices.t);
+  assert.ok(events.arrival.t < events.arks.t && events.arks.t < events.host.t);
+  for (const key of ["temple", "nursery", "orbit", "seat", "estoc", "presence"])
+    assert.equal(events[key].certainty, "disputed");
+  for (const route of [sky.books[1].routes[0], sky.books[1].routes[3], sky.books[2].routes[1]]) {
+    route.stops.slice(1).forEach((to, i) => {
+      assert.ok(gaps.some(p => p.from === route.stops[i] && p.to === to));
+    });
+  }
+});
+
 test("The Gamin never reaches Roshu and 122 years is a strict lower bound", () => {
   assert.ok(!sky.books[0].routes.flatMap(r => r.stops).includes("Roshu"));
   assert.match(visits["signal/departure"].note, /over seven hundred passengers.*Roshu.*never arrive/);
@@ -43,7 +64,7 @@ test("The Gamin never reaches Roshu and 122 years is a strict lower bound", () =
   assert.equal(visits["signal/salvage"].links[0].hash, "#final-architecture-signals?item=salvage");
 });
 
-test("Criccieth’s Hell is a destination, the nursery is a sight and the lift into orbit comes later", () => {
+test("The laboratory is a destination while the reported sight and subsequent ascent remain disputed", () => {
   assert.deepEqual(sky.books[1].routes[0].stops, ["Arc Pallator", "The Temple", "Criccieth’s Hell", "In orbit"]);
   const gap = gaps.find(p => p.to === "Criccieth’s Hell");
   assert.deepEqual([gap.from, gap.mode, gap.via], ["The Temple", undefined, undefined]);
@@ -95,7 +116,20 @@ require("node:test").describe("Salvation’s Child", () => {
   test("the opening counts back from the alarm and never sends a ship from Mars to Titan", () => {
     assert.deepEqual(lintCanon({worlds:volumes, chapters:{}, comparisons:{atlases:[]}, tours:{tours:[]}}), []);
     assert.deepEqual(flight.books[0].routes.map(r => r.stops),
-      [["Earth","Solar colonies"],["Solar colonies","Nearer stars"]]);
+      [["Earth","Solar colonies"],["Solar colonies","Nearer stars"],
+       ["Quarters","Corridor","Street","Launch pad","Ladder","Ayou hold","Port control"],
+       ["Bar","Interview","Classroom","Rail"],["Concourse","Hermes","Boarding","Cabin","Ascent"],
+       ["Window","Deck","In Marta’s arms","Away from the glass"]]);
+    assert.ok(flight.passages.some(p => p.from === "Ayou hold" && p.to === "Port control" && p.break));
+    assert.match(moments.control.locator, /Page 11/);
+    assert.match(moments.control.note, /before launch/);
+    assert.match(moments.hermes.note, /Captain Voss.*Samark/);
+    for (const route of flight.books[0].routes) for (const v of route.visits) {
+      const event = moments[v.id.split("/")[1]];
+      assert.equal(v.locator, event.locator);
+      assert.equal(v.links[0].hash, "#final-architecture-child-timeline?event=" + event.id);
+      assert.deepEqual(v.refs.map(i => flight.books[0].sources[i]), event.refs.map(i => sequence.geography.sources[i]));
+    }
     assert.equal(flight.books[0].routes[1].visits[0].links[0].hash, "#final-architecture-child-timeline?event=worlds");
     assert.equal(moments.loss.date, "50 years earlier");
     assert.equal(moments.worlds.date, "35 years earlier");

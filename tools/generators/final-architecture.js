@@ -16,59 +16,131 @@ const shared = {
 const unique = values => [...new Set(values)];
 const novels = [
   ["shards-of-earth", "Shards of Earth", "The Gamin’s missing years",
-    "The English preview gives three intervals. Its second interval has no upper bound. Solace’s two visits and the author’s account of the peace have their own starting points."],
+    "The Heyne prologue names Solace as Trost. Its last page counts from the battle, then from the end of the war. The English excerpt counts the Gamin’s years from the loss of Earth. The two clocks measure different histories."],
   ["eyes-of-the-void", "Eyes of the Void", "The reach of the Machine",
-    "Havaer remembers the return in chapter one. Publishers Weekly locates the laboratory. SuperSummary supplies the Temple and the nursery. The intervening route remains unknown."],
+    "Chapter 1 follows Havaer. Publishers Weekly locates the laboratory. Check the Temple, the nursery and the fragment in orbit against the full novel. The publisher’s description gives context for the return but cannot confirm those later episodes."],
   ["lords-of-uncreation", "Lords of Uncreation", "Two possible listeners",
-    "Only chapter one fixes the exchange at Assur. SuperSummary and Publishers Weekly disagree about the Presence. The ending awaits confirmation in the novel."]
+    "The excerpts cover Assur and Kris’s approach to Estoc. The Razor’s Edge and the closing encounter still need checking in the novel. The publisher identifies a deeper power without resolving the role of the Presence."]
 ].map(([id, title, route, limits]) => ({id, title, route, limits}));
 const [shards, eyes, lords] = novels;
 const urls = book => plates[book.id].sources.map(([label, url]) => url);
-const [, , preview, , , publisher] = urls(shards);
-const [eyesGuide, havaer, eyesReview, eyesPublisher, author] = urls(eyes);
-const [assur, lordsGuide, lordsReview] = urls(lords);
+const [heyne, , preview, , , publisher] = urls(shards);
+const [, havaer, eyesReview, eyesPublisher, author] = urls(eyes);
+const [assur, , lordsReview] = urls(lords);
+const estoc = "https://bingebooks.com/book/lords-of-uncreation";
+const lordsPublisher = "https://www.panmacmillan.com/authors/adrian-tchaikovsky/lords-of-uncreation/9781529052008";
+
+const warEssay = "https://www.panmacmillan.com/blogs/science-fiction-and-fantasy/adrian-tchaikovsky-shards-of-earth-universe";
 const scenes = new Map();
 function scene(book, id, name, locator, sources, note) {
   assert(!scenes.has(id));
   scenes.set(id, {id, book, name, locator, sources, note});
 }
 
-scene(shards, "viewport", "Two views of Earth", "Grand Carrier · Solace at the viewport", [preview],
+scene(shards,"defence","Berlenhof mobilises","Heyne · Prolog, pp. 7–8, war year 78",[heyne],
+  "The world coordinating the evacuation of other colonies now needs defenders of its own. An Architect emerges at the edge of the system as the fleet prepares for deployment elsewhere.");
+scene(shards,"vanguard","The advance falters","Heyne · Prolog, pp. 9–11, the Pythia and the vanguard",[heyne],
+  "Small ships carrying Intermediaries rush the Architect. One light goes out, then another. For an instant the projected path on the screen and the actual course of the Architect diverge.");
+scene(shards,"dock","The Pythia limps back","Heyne · Prolog, pp. 11–12, the damaged ship",[heyne],
+  "The Pythia has lost its stern. As wounded survivors come through the hatch, Trost receives orders to escort a traumatised Colonial from the dock to the bridge of the Himmelsschwert.");
+scene(shards,"lift","A name in the lift","Heyne · Prolog, pp. 12–13, Trost questions the survivor",[heyne],
+  "The man in Trost’s charge wants her to wait. By then the lift is moving. Pressed for his name, he identifies himself as a first-class Intermediary, Idris Telemmier.");
+scene(shards,"bridge","The advance slows","Heyne · Prolog, pp. 14–16, the display on the bridge",[heyne],
+  "Trost holds Idris upright while the ships fire. At his cry the Architect’s movement falters. Before the Himmelsschwert breaks up the enemy has stopped advancing on Berlenhof.");
+scene(shards,"pods","An order to escape","Heyne · Prolog, p. 16, the final order",[heyne],
+  "Trost steers Idris through the wreckage to the escape pods, putting him ahead of her sisters. For the first time a battle has left an Architect destroyed.");
+scene(shards,"hospital","Idris wakes","Heyne · Prolog, p. 17, the hospital on Berlenhof",[heyne],
+  "Trost holds his hand when he wakes among other casualties from the Himmelsschwert. The embrace that follows reminds her of greeting a sister.");
+scene(shards,"peace","The fighting ends","Heyne · Prolog, p. 17, six years after Berlenhof",[heyne],
+  "Six more years pass before the Intermediaries end the war. The Architects disappear. No one knows where they went or when they might return.");
+scene(shards,"recall","Back into service","Heyne · Prolog, p. 17, last paragraph and Tchaikovsky’s essay on the veterans",[heyne,warEssay],
+  "Thirty-nine years later Trost wakes to a possible war between the Colonies and the Parthenon. Tchaikovsky’s essay puts Solace’s awakening fifty years after the war. Keep the prologue’s interval separate.");
+scene(shards,"berth","Lune takes control","Chapter 1 · Solace, the handover to docking control",[preview],
+  "The change from the carrier’s field to the station’s grip jolts the shuttle. Commissioner Poulos meets Tact and her escort at Lune.");
+scene(shards,"quarters","A refusal from Hugh","Chapter 1 · Solace, Tact’s message at the temporary quarters",[preview],
+  "The Liaison Board refuses to share its Intermediary data. Tact sends coordinates for a meeting inside the station and tells Solace to go unarmed.");
+scene(shards,"unsunlit","On the underside","Chapter 1 · Solace, the six-footed lander",[preview],
+  "Solace goes to the side facing away from the Sun. From a gantry she sees engineers finishing a lander for the ruined Earth below.");
+scene(shards,"orders","A new assignment","Chapter 1 · Solace reports back on the way to the bay",[preview],
+  "Before Solace rejoins the squad, Tact has arranged a new role for her. The soldier will have to act as a spy among the people the Partheni left behind.");
+scene(shards,"escape","The evacuation begins","Chapter 2 · Idris, history of Amraji, emergency plans",[preview],
+  "The colonists have prepared for this moment. As an Architect eclipses the sky, people board every ship available. The account follows the fleet before singling out the Gamin.");
+scene(shards,"beds","Too few beds","Chapter 2 · Idris, hurried entry into unspace",[preview],
+  "Some ships have too few suspension beds to put everyone under before crossing unspace. The flight itself places passengers in danger.");
+scene(shards,"neighbours","Survivors arrive","Chapter 2 · Idris, arrivals at the nearest colonies",[preview],
+  "Some vessels reach neighbouring colonies with passengers in shock. Others bear twisted hulls from passing too close to the Architect. These are collective destinations, never a landfall for the Gamin.");
+scene(shards,"void","Awake in the void","Chapter 2 · Idris, deep-void navigation",[preview],
+  "Idris alone stays awake to take the Vulture God across unspace. A regular ship depends on the known Throughways. This commission takes him far beyond them.");
+scene(shards,"burn","A short burn","Chapter 2 · Idris, approach calculations and mass drives",[preview],
+  "Idris uses fuel to impart momentum. The salvager still needs a sideways correction to close on the beacon.");
+scene(shards,"shear","Thirty degrees","Chapter 2 · Idris, brachator drives and drift correction",[preview],
+  "The brachators get a purchase on transient gravity nodes between real space and unspace. The ship shears sideways by thirty degrees. Idris rotates it and steadies the drift.");
+scene(shards,"match","Matching the tumble","Chapter 2 · Idris, Rollo’s report in the command compartment",[preview],
+  "Rollo reports that the Vulture God has matched the freighter’s tumble. He can only guess where the proposed access point leads because the evacuation refit never made it into the plans.");
+
+scene(shards, "viewport", "Two views of Earth", "Chapter 1 · Solace at the viewport of the Grand Carrier", [preview],
   "Solace saw Earth at the celebrations after the war. Forty years separate that sight from this one. In and out of suspension, she has lived through only a little over ten.");
-scene(shards, "shuttle", "The shuttle leaves", "Wu Zhao · Clearance for docking", [preview],
+scene(shards, "shuttle", "The shuttle leaves", "Chapter 1 · Wu Zhao, clearance for docking", [preview],
   "From the Wu Zhao, Solace and her squad take a shuttle across to Lune. The station commemorates Earth’s lost moon.");
-scene(shards, "ash", "Ash has a lead", "Lune Station · Dry dock gantry", [preview, author],
+scene(shards, "ash", "Ash has a lead", "Chapter 1 · Lune Station, dry dock gantry", [preview, author],
   "Solace asks Ash whether the Architects have been gone for forty years. Ash sends her a ship’s name and position. Tchaikovsky’s introduction gives fifty years since the war ended.");
-scene(shards, "earth", "Earth falls", "History of the Gamin · Colonial reckoning", [preview],
+scene(shards, "earth", "Earth falls", "Chapter 2 · History of the Gamin, Colonial reckoning", [preview],
   "The account turns back to Earth. The colonists of Amraji know what happened there and keep ships ready for flight.");
-scene(shards, "departure", "The Gamin leaves", "History of the Gamin · Evacuation of Amraji", [preview],
+scene(shards, "departure", "The Gamin leaves", "Chapter 2 · History of the Gamin, Evacuation of Amraji", [preview],
   "Fifty-one years after Earth fell, four crew and over seven hundred passengers leave Amraji aboard the Gamin. Their destination is Roshu. They never arrive.");
-scene(shards, "beacon", "An unheard beacon", "History of the Gamin · The missed Throughways", [preview],
+scene(shards, "beacon", "An unheard beacon", "Chapter 2 · History of the Gamin, The missed Throughways", [preview],
   "The freighter strays from the Throughways. When it emerges back into real space, its distress call is too weak for anyone to hear.");
-scene(shards, "found", "The Corps finds it", "History of the Gamin · Cartography Corps expedition", [preview],
+scene(shards, "found", "The Corps finds it", "Chapter 2 · History of the Gamin, Cartography Corps expedition", [preview],
   "Over seventy years pass between the evacuation and the discovery. The Cartography Corps reports the wreck and continues its search for new routes.");
-scene(shards, "approach", "The signal is clear", "Vulture God · Return to real space", [preview],
+scene(shards, "approach", "The signal is clear", "Chapter 2 · Vulture God, return to real space", [preview],
   "Idris brings the Vulture God out of unspace close enough to hear the beacon. He steers sideways to line up the salvage vessel with the tumbling freighter.");
-scene(shards, "salvage", "Over 122 years", "Vulture God · The Gamin’s history and Idris’s approach", [preview, publisher],
-  "Add 51 years, over 70, then one to salvage. Pan Macmillan allows only eighty since Earth fell.");
+scene(shards, "salvage", "Over 122 years", "Chapter 2 · The Gamin’s history and Idris’s approach, compared with the author’s essay and publisher", [preview, publisher, warEssay],
+  "Add 51 years, over 70, then one to salvage. Tchaikovsky’s essay allows over a century since Earth fell. The book description gives just eighty years.");
 scene(eyes, "drill", "Havaer scans the docks", "Chapter 1 · Drill 17 on Hismin’s Moon", [havaer],
   "As the Griper comes in to land, Havaer recognises the Vulture God among the ships at Drill 17.");
 scene(eyes, "lux", "Three Intermediaries", "Chapter 1 · Havaer remembers Far Lux", [havaer],
   "Far Lux was the site of the meeting that ended the first war. Havaer remembers three Intermediaries meeting the Architects there.");
 scene(eyes, "return", "Far Lux again", "Chapter 1 · Havaer on the first renewed attack", [havaer, eyesPublisher, author],
   "Havaer puts about half a century between the encounters at Far Lux. Pan Macmillan gives forty years of absence. The author’s description gives eighty years of peace. None fixes a date.");
-scene(eyes, "ruins", "Arc Pallator", "Publishers Weekly · The investigation of Originator ruins", [eyesReview, eyesGuide],
-  "The review gives Idris’s intended destination. In the guide he reaches the ruins, where he feels their pressure on unspace.");
-scene(eyes, "temple", "Taken captive", "SuperSummary · The evacuation of Arc Pallator", [eyesGuide],
-  "Emmaneth takes Idris from his first captors and carries him into the Temple. The Essiel send the building itself off the planet. The account leaves a gap before the laboratory.");
-scene(eyes, "lab", "Criccieth’s Hell", "Publishers Weekly · The abduction and the laboratory", [eyesReview],
+scene(eyes,"hugh","A reprieve for Berlenhof","Chapter 1 · Reams’s update, the failure of the relics",[havaer],
+  "Berlenhof survives the renewed attack. Havaer has heard that the Partheni vessel carrying Telemmier lost the artefacts meant to shield it and the ship itself came under attack.");
+scene(eyes,"ossa","Ossa falls","Chapter 1 · Reams’s update, losses since Berlenhof",[havaer],
+  "Ossa heads the list of further losses. The order in which Havaer recounts the attacks cannot identify a single attacking vessel or its course.");
+scene(eyes,"nillitik","A spiral on the border","Chapter 1 · The fate of Nillitik",[havaer],
+  "An Architect twists the airless world into a spiral. Fewer than a hundred of the ten thousand present die. Almost everyone has transport. Loss of the market still scatters goods and secrets.");
+scene(eyes,"joint","A world without a name","Chapter 1 · Reams’s update, the joint colony",[havaer],
+  "An Architect turns up above a Colonial and Castigar settlement whose founders have yet to agree a name. The report leaves the fate of the colony open.");
+scene(eyes,"cirixia","News from the Hegemony","Chapter 1 · Reams forwards a months-old report",[havaer],
+  "At Drill 17 the party slows to read the news of Cirixia. Months have gone by since the loss of this Hegemonic world. Where the report comes in the account cannot date the attack.");
+scene(eyes,"pad","A neighbouring pad","Chapter 1 · Kenyon negotiates a landing place",[havaer],
+  "Kenyon gets the Griper a nearby pad. On disembarking Havaer walks over to inspect the salvage ship. Finding the Vulture God here raises hopes of finding its old navigator.");
+scene(eyes,"camera","No trace of Idris","Chapter 1 · Paid access to Drill 17’s cameras",[havaer],
+  "Havaer picks out Olli in her Scorpion frame, Kittering and Solace. The cameras give him no sign of Idris or Kris. The team waits for him by the airlock.");
+scene(eyes,"market","The market above the mine","Chapter 1 · The team enters the public spaces",[havaer],
+  "Kenyon shares plans of the rig, marking their factor’s location. Havaer sees a Castigar of the war caste making its way through a crowd negotiating in several languages.");
+scene(eyes,"bar","Olli has a head start","Chapter 1 · The Skaggerak, closing paragraphs of the sample",[havaer],
+  "Olli passes close enough to touch Havaer without noticing him. By the time Kenyon is negotiating for access to the seller, Olli, Kit and Solace are already on the move.");
+scene(eyes,"clerk","The clerk’s debts","Chapter 1 · Laery’s briefing, access to transcripts",[havaer],
+  "A clerk has access to confidential planning transcripts through a political office. Failed speculation sends the clerk down a chain of increasingly dubious lenders.");
+scene(eyes,"creditor","Secrets as collateral","Chapter 1 · Laery names the recipient of the leak",[havaer],
+  "Havaer suspects a rival government. Laery tells him it was a creditor who took the records as security for a debt.");
+scene(eyes,"packet","Into the borderlands","Chapter 1 · Laery identifies a packet ship",[havaer],
+  "The transcripts get aboard a packet ship bound for Nillitik in the shadow border. Havaer knows this world from earlier missions.");
+scene(eyes,"sale","A forced sale","Chapter 1 · Laery’s retrieval order and the broker at the Skaggerak",[havaer],
+  "After Nillitik’s loss, the records surface on the market. Laery wants them back sealed. Kenyon negotiates with a broker on Hismin’s Moon. The intervening chain of custody is missing.");
+scene(eyes,"ruins","Arc Pallator","Publishers Weekly · The investigation of Originator ruins",[eyesReview],
+  "The review gives Arc Pallator as the intended site of Idris’s investigation. It supplies no direct course from there to the laboratory.");
+scene(eyes,"temple","Taken captive?","Eyes of the Void · Check the evacuation of Arc Pallator, Emmaneth and the Temple",[eyesPublisher,eyesReview],
+  "The review confirms the abduction. Does Emmaneth carry Idris into the Temple? Do the Essiel launch it, and if so, where does it go?");
+scene(eyes,"lab","Criccieth’s Hell","Publishers Weekly · The abduction and the laboratory",[eyesReview],
   "His captors bring Idris to a working Originator laboratory on Criccieth’s Hell. The review leaves the course of the journey open.");
-scene(eyes, "machine", "The Machine", "Publishers Weekly · Observation from the laboratory", [eyesReview, eyesGuide],
+scene(eyes,"machine","The Machine","Publishers Weekly · Observation from the laboratory",[eyesReview],
   "Idris focuses the Machine from inside the laboratory. Unspace comes into view while the observer remains on Criccieth’s Hell.");
-scene(eyes, "nursery", "A nursery", "SuperSummary · Idris and Ahab’s final dive", [eyesGuide],
-  "In the guide, Idris and Ahab see where new Architects form. The masters remain beyond their sight. An attack here would strike the young.");
-scene(eyes, "orbit", "A fragment rises", "SuperSummary · The failing installation", [eyesGuide],
-  "Only later does part of the laboratory move. The guide describes Idris lifting a piece of the installation into orbit as radiation threatens the occupants.");
+scene(eyes,"nursery","A nursery?","Eyes of the Void · Check Idris and Ahab’s final dive",[eyesPublisher,eyesReview],
+  "The review establishes the view into unspace. Does Ahab share that view with Idris? Do they see young Architects, and what would an attack endanger?");
+scene(eyes,"orbit","A fragment rises?","Eyes of the Void · Check the escape from the failing installation",[eyesPublisher],
+  "Does Idris lift a fragment of the laboratory into orbit to escape radiation? If so, how long after the dive? The publisher’s description leaves both questions open.");
+
 scene(lords, "warning", "Assur evacuates", "Chapter 1 · pp. 4–7, the Skipjack’s intercept", [assur],
   "Andecka arrived in time to warn Assur. Now Staven takes the Skipjack away from the planet to intercept the approaching Architect.");
 scene(lords, "castigar", "A freighter calls", "Chapter 1 · pp. 5–6, Castigar transmission", [assur],
@@ -81,12 +153,30 @@ scene(lords, "evidence", "Grave tries again", "Chapter 1 · p. 14, the images fr
   "Grave sends more of the planet’s life, including children’s drawings and plans for homes. The grief coming back overwhelms Andecka.");
 scene(lords, "withdrawal", "The Architect goes", "Chapter 1 · p. 15, the break in contact", [assur],
   "The Architect withdraws into unspace. Grave helps Andecka find her way back. Neither the intended listener nor the masters’ motives become clear.");
-scene(lords, "seat", "Aklu’s petition", "SuperSummary · Olli takes Aklu to the Seat of Record", [lordsGuide],
-  "In the guide Aklu asks for a weapon. The answer is a small vessel called the Razor’s Edge.");
-scene(lords, "estoc", "A false population", "SuperSummary · Olli’s return to Estoc", [lordsGuide],
-  "Olli uses the Razor’s Edge to imitate a vast population in unspace. The signal draws the Architects to Estoc.");
-scene(lords, "presence", "The Presence", "SuperSummary · Confrontation and epilogue · Publishers Weekly review", [lordsGuide, lordsReview],
-  "The review identifies the Presence as the power behind the Architects. In the guide, Idris turns the Presence against the masters. Its epilogue has Andecka sense Idris within the Presence. The closing text still needs checking.");
+scene(lords,"capacity","A grim estimate","Chapter 1 · pp. 3–4, Assur’s evacuation estimate",[assur],
+  "Of seventy million inhabitants, sixty-seven million may still be on the ground when the Architect reaches Assur. Even that estimate assumes someone can slow it down.");
+scene(lords,"helm","Andecka takes the helm","Chapter 1 · pp. 6–7, the distance to the Architect",[assur],
+  "Andecka takes control as the Skipjack closes on a pinprick of reflected light. Why would an enemy able to appear in orbit give them so much time to evacuate?");
+scene(lords,"loop","Staven buys time","Chapter 1 · pp. 8–10, arrival of the Gran Brigitte",[assur],
+  "The warship comes out of unspace between the planet and the Architect. Staven loops the Skipjack without slowing, then matches its course and speed with the larger vessel.");
+scene(lords,"choices","Three worlds need help","Chapter 1 · p. 16, Staven’s report after contact",[assur],
+  "Staven reports three threatened worlds with no Intermediary assigned. Andecka leaves the choice to him. She will have to stay awake to pilot the next crossing. The chapter names no destination.");
+scene(lords,"law","Kris negotiates supplies","Kris · Opening after Assur, negotiations on Berlenhof",[estoc],
+  "Kris Almier and the legal team negotiate with Hugh and Hannilambra factors for supplies, shipping and resources for the Eye. Contract law is her original speciality.");
+scene(lords,"arrival","The passengers wake","Kris · Return through unspace, Maxin Dreidel’s first trip",[estoc],
+  "Kris wakes to find news of the team’s success already going ahead of the passengers. Maxin Dreidel is seeing Estoc for the first time. Only one Throughway into the system is known.");
+scene(lords,"yards","The orbital yards","Kris · Approach to the yards, gravitational harvesters",[estoc],
+  "A dying star shakes Estoc’s single dead planet with gravitational waves. The builders placed the yards in geostationary orbit and installed harvesters to capture that energy.");
+scene(lords,"arks","A score of arks","Kris · The passenger shuttle passes the hulls",[estoc],
+  "The shuttle passes a succession of five-hundred-kilometre hulls, some mere skeletons. The programme to move people permanently into space continues even as the Eye takes resources away.");
+scene(lords,"host","Pieces of the Host","Kris · The salvagers’ story of the Cartography Corps find",[estoc],
+  "The view of the arks prompts a story about a different system. The Corps found a cloud of components in a place without planets. Decades passed before scientists understood what they had found.");
+scene(lords,"seat","Aklu’s petition?","Lords of Uncreation · Check Olli and Aklu at the Seat of Record",[lordsPublisher],
+  "The publisher describes a struggle to turn a discovery into a weapon. Does Aklu ask for such a weapon at the Seat of Record? Is the answer a vessel called the Razor’s Edge?");
+scene(lords,"estoc","A false population?","Lords of Uncreation · Check Olli’s diversion at Estoc",[estoc,lordsPublisher],
+  "Kris’s approach fixes the location of the yards. Does Olli later simulate a population in unspace to draw the Architects there?");
+scene(lords,"presence","The Presence","Lords of Uncreation · Final confrontation and epilogue, compared with Publishers Weekly",[lordsPublisher,lordsReview],
+  "The review treats the Presence as the power behind the Architects. Does Idris instead turn it against their masters? Does Andecka sense him within it afterwards? The publisher names a deeper intelligence without settling the dispute.");
 
 // Assemble only the sources used in each view. Visits use the book’s own
 // numbering, while timeline events and openable marks use the shared list.
@@ -109,99 +199,161 @@ function index(ids) {
   return {sources, books, claim, combine};
 }
 
+// Each star map changes scale between scenes. Interrupted passages have no
+// drawn lane. A cut in the comic and a missed Throughway leave different gaps.
+function chart(pins, titles) {
+  const anchors = {}, settlements = {}, passages = [], lanes = [];
+  for (const [key, [name,x,y,dy=27]] of Object.entries(pins)) {
+    anchors[key] = [x,y];
+    settlements[name] = {at:anchors[key],offset:[0,dy],major:true};
+  }
+  const name = key => pins[key][0];
+  function journey(book, title, note, visits) {
+    book.routes.push({name:title, note, stops:visits.map(v => v.place), major:true, visits,
+      refs:unique(visits.flatMap(v => v.refs))});
+  }
+  function leg(first, last, bend, mode="starship") {
+    const ends = {from:name(first), to:name(last), directed:true};
+    if (typeof bend === "string") {
+      passages.push({...ends, break:bend});
+      return;
+    }
+    const [x,y] = anchors[first], [u,v] = anchors[last];
+    const via = Array.isArray(bend) ? bend : [[(x+u)/2, (y+v)/2+bend]];
+    passages.push({...ends,via,mode});
+    lanes.push({points:[anchors[first],...via,anchors[last]],minZoom:1,kind:"hyperlane"});
+  }
+  const body = (key,r,tint,kind="terrestrial") => ({name:name(key),at:anchors[key],r,kind,tint});
+  return {map:{anchors,passages,places:{settlements,titles}}, anchors, lanes, name, journey, leg, body};
+}
+
 function sky() {
   const pins = {
-    shuttle: ["Wu Zhao", 104, 215, 28],
-    ash: ["Lune Station", 354, 266, 28],
-    departure: ["Amraji", 564, 200, 65],
-    found: ["The Gamin", 1051, 185, -39],
-    approach: ["Idris emerges", 1254, 304, 28],
-    ruins: ["Arc Pallator", 156, 506, 78],
-    temple: ["The Temple", 440, 485, 28],
-    lab: ["Criccieth’s Hell", 1010, 485, 92],
-    orbit: ["In orbit", 1220, 485, 28],
-    warning: ["Assur", 164, 782, 80],
-    pair: ["Intercept", 502, 732, 30],
-    seat: ["Seat of Record", 825, 813, 32],
-    estoc: ["Estoc", 1190, 742, 34]
+    vanguard:["Vanguard",447,101],dock:["Pythia returns",597,80],lift:["Lift",737,101],
+    bridge:["Bridge",853,84],pods:["Escape pods",984,97],hospital:["Berlenhof",1227,102,52],
+    shuttle:["Wu Zhao",97,171],berth:["Shuttle berth",221,153],quarters:["Quarters",342,182],
+    unsunlit:["Underside",462,165],ash:["Lune Station",592,157],orders:["Docking bay",718,182],
+    departure:["Amraji",860,179,46],beds:["Unspace crossing",676,278],neighbours:["Other colonies",436,273],
+    found:["The Gamin",1263,199,-25],void:["Deep void",834,304],approach:["Idris emerges",986,282],
+    burn:["Mass drives",1101,298],shear:["Brachators",1248,282],
+    ruins:["Arc Pallator",114,443,54],temple:["The Temple",303,439],
+    lab:["Criccieth’s Hell",538,438,56],orbit:["In orbit",710,431],
+    clerk:["Clerk",871,428],creditor:["Creditor",977,405],packet:["Packet ship",1091,423],sale:["Broker",1283,463],
+    drill:["Hismin’s Moon",764,564,53],pad:["Griper",903,548],camera:["Airlock",1018,564],
+    market:["Drill 17",1146,536],bar:["Skaggerak",1283,564],
+    return:["Far Lux",97,574],hugh:["Berlenhof again",204,548],ossa:["Ossa",310,582],
+    nillitik:["Nillitik",409,553],joint:["Joint colony",506,581],cirixia:["Cirixia",627,549],
+    warning:["Assur",117,746,63],castigar:["Transport offer",293,724],
+    helm:["Pinpoint of light",462,742],loop:["Holding loop",651,715],pair:["Intercept",799,757],
+    seat:["Seat of Record",1036,735],estoc:["Estoc",1259,762,55],
+    law:["Legal team",199,880],arrival:["One Throughway",438,854],yards:["Ark yards",662,886],arks:["Half-built hulls",869,866]
   };
-  const anchors = {}, settlements = {}, titles = {
-    "Shards of Earth": [618, 64, 0, 23, "polity"],
-    "Solace seeks Idris": [244, 156, 0, 16, "region"],
-    "51 years after Earth": [565, 291, 0, 15, "region"],
-    "Lost for over 70 years": [801, 178, 0, 16, "region"],
-    "Over 122 years since Earth": [1060, 63, 0, 21, "polity"],
-    "One year to salvage": [1028, 319, 0, 16, "region"],
-    "Eyes of the Void": [317, 380, 0, 23, "polity"],
-    "Emmaneth takes Idris": [375, 554, 0, 15, "region"],
-    "Route unknown": [671, 481, 0, 19, "region"],
-    "The Machine looks into unspace": [1008, 610, 0, 17, "region"],
-    "Lords of Uncreation": [326, 654, 0, 23, "polity"],
-    "Grave joins Andecka": [404, 822, 0, 17, "region"],
-    "Who is the plea for?": [460, 873, 0, 20, "polity"],
-    "Olli returns with the Razor’s Edge": [1042, 670, 0, 16, "region"],
-    "A lure for the Architects": [1123, 877, 0, 18, "region"]
+  const titles = {
+    "Shards of Earth":[534,42,0,20,"polity"],
+    "Trost brings Idris to safety":[1037,42,0,16,"region"],
+    "Solace seeks Idris":[221,271,0,18,"polity"],
+    "The Gamin goes missing":[1057,177,0,16,"region"],
+    "Over 122 years since Earth":[1036,235,0,15,"region"],
+    "Eyes of the Void":[206,369,0,20,"polity"],
+    "Route unknown":[408,403,0,13,"region"],
+    "The laboratory":[599,370,0,16,"region"],
+    "Selling secrets":[1043,360,0,18,"polity"],
+    "Worlds in the dispatches":[324,522,0,15,"region"],
+    "Havaer at the rig":[1063,498,0,16,"region"],
+    "Lords of Uncreation":[249,653,0,20,"polity"],
+    "Grave joins Andecka":[686,656,0,16,"region"],
+    "Olli’s diversion?":[1149,665,0,18,"polity"],
+    "Kris returns to the yards":[431,811,0,16,"region"],
+    "Which route?":[1158,873,0,17,"region"],
+    "Course unconfirmed":[1158,905,0,15,"region"]
   };
-  const name = id => pins[id][0];
-  for (const [id, [label, x, y, dy]] of Object.entries(pins)) {
-    anchors[id] = [x, y];
-    settlements[label] = {at:anchors[id], offset:[0,dy], major:true};
-  }
-  const {sources, books} = index([...Object.keys(pins), "salvage", "machine", "plea"]);
-  const visit = (key, id = key, item = id) => {
+  const {map,anchors,lanes,journey,leg,body,name} = chart(pins,titles);
+  const {sources, books} = index([...Object.keys(pins),"salvage","machine","plea","escape"]);
+  const items = {departure:"departure",found:"found",salvage:"salvage",ruins:"ruins",lab:"machine",pair:"plea"};
+  function visit(id) {
     const {book, name:label, locator, sources:refs, note} = scenes.get(id);
-    const local = books[novels.indexOf(book)].sources;
+    const local = books[novels.indexOf(book)].sources, item = items[id];
+    const target = item ? "#final-architecture-signals?item="+item : "#final-architecture-timeline?event="+id;
+    const key = {salvage:"found",escape:"departure"}[id] || id;
     return {id:"signal/"+id, place:name(key), label, locator, refs:refs.map(s => local.indexOf(s)), note,
-      ...(item && {links:[{label:scenes.get(item).name, hash:"#final-architecture-signals?item="+item}]})};
-  };
-  function route(i, name, note, visits) {
-    books[i].routes.push({name, note, major:true, refs:unique(visits.flatMap(v => v.refs)), visits, stops:visits.map(v => v.place)});
+      links:[{label:item ? scenes.get(item).name : label, hash:target}]};
   }
-  route(0, "Solace’s shuttle", "The transfer from the Wu Zhao ends with a lead on Idris.", [
-    visit("shuttle", "shuttle", null), visit("ash", "ash", null)
-  ]);
-  route(0, "The lost freighter", "The Gamin misses Roshu. Only its last departure and the place of discovery are known.", [
-    visit("departure"), visit("found")
-  ]);
-  route(0, "The Vulture God", "A year after the Corps, Idris reaches the beacon.", [
-    visit("approach", "approach", null), visit("found", "salvage")
-  ]);
-  route(1, "Idris under guard", "The Temple leaves Arc Pallator. The next known site is the laboratory. The lift into orbit follows the observation.", [
-    visit("ruins"), visit("temple", "temple", null), visit("lab", "lab", "machine"), visit("orbit", "orbit", null)
-  ]);
-  route(2, "The Skipjack", "Andecka flies out from Assur. Grave catches up before they address the Architect.", [
-    visit("warning", "warning", null), visit("pair", "pair", "plea")
-  ]);
-  route(2, "Olli’s return", "The guide follows a second appeal, this time for a weapon to bring back to Estoc.", [
-    visit("seat", "seat", null), visit("estoc", "estoc", null)
-  ]);
-  const lanes = [], passages = [];
-  function leg(a, b, via, label) {
-    const ends = {from:name(a), to:name(b), directed:true};
-    if (typeof via === "string") passages.push({...ends, break:via});
-    else {
-      passages.push({...ends, via, mode:"starship"});
-      lanes.push({name:label, points:[anchors[a], ...via, anchors[b]], minZoom:1, kind:"hyperlane"});
-    }
-  }
-  leg("shuttle", "ash", [[194,199],[296,219]], "Docking clearance");
-  leg("departure", "found", "The Gamin strays from the Throughways. The history jumps to its discovery over seventy years later.");
-  leg("approach", "found", [[1212,225],[1130,207]], "The distress call");
-  leg("ruins", "temple", [[277,445],[358,449]], "The evacuation");
-  leg("temple", "lab", "The review gives the destination of the abduction. Even the guide’s account of the Temple leaves the route open.");
-  leg("lab", "orbit", [[1107,420],[1183,440]], "A piece of the laboratory");
-  leg("warning", "pair", [[288,714],[387,705]], "The Skipjack");
-  leg("seat", "estoc", [[948,827],[1073,805]], "The Razor’s Edge");
-  const body = (id, r, tint) => ({name:name(id), at:anchors[id], r, kind:"terrestrial", tint});
-  return {...shared, id:group, name:"Signals across the void", sources, books, anchors, places:{settlements, titles}, passages,
-    note:"The rings at the Gamin suggest a distress call. The oval at Criccieth’s Hell marks the later lift into orbit. Open the laboratory to see what Idris can observe from the ground. The bottom pair of journeys follow different appeals. Positions, curves, sizes and colours are schematic. Each scene has its own scale.",
+  const route = (i,title,note,...ids) => journey(books[i],title,note,ids.map(visit));
+  route(0,"Solace’s shuttle","The journey switches from a diplomatic shuttle to a private meeting on foot. Ash catches Solace on the dry-dock gantry.",
+    "shuttle","berth","quarters","unsunlit","ash","orders");
+  route(0,"The lost freighter","The Gamin misses Roshu. The course from departure to discovery remains unknown.",
+    "departure","found");
+  route(0,"The Vulture God","The pilot uses different drives for a long crossing, a burn and a sideways correction. A year after the Corps, Idris reaches the beacon.",
+    "void","approach","burn","shear","salvage");
+  route(0,"The survivor of the Pythia","The Pythia brings Idris back from the vanguard. Trost escorts him to the bridge and later puts him first in the evacuation.",
+    "vanguard","dock","lift","bridge","pods","hospital");
+  route(0,"Amraji’s other ships","Survivors reach unnamed colonies. Their hurried crossing explains how flight can hurt even the people who make it through.",
+    "escape","beds","neighbours");
+  route(1,"Idris under guard","Publishers Weekly identifies the planned investigation and the laboratory. The reported Temple and orbital fragment need confirmation.",
+    "ruins","temple","lab","orbit");
+  route(1,"Havaer’s search","Havaer leaves the Griper, checks for familiar faces and finds that his rivals are a step ahead.",
+    "drill","pad","camera","market","bar");
+  route(1,"The leaked records","Follow the change of hands in Laery’s account. The seller’s route after the packet ship remains unknown.",
+    "clerk","creditor","packet","sale");
+  route(1,"The renewed attacks","Read the order of Havaer’s reports. The separate targets give no continuous flight path. News of Cirixia is already months old.",
+    "return","hugh","ossa","nillitik","joint","cirixia");
+  route(2,"The Skipjack","As Staven flies out, a freighter links into the evacuation. The looping approach gives Grave time to join Andecka.",
+    "warning","castigar","helm","loop","pair");
+  route(2,"Olli’s return","Does Olli bring the Razor’s Edge back to Estoc? The gap keeps the question separate from Kris’s approach.",
+    "seat","estoc");
+  route(2,"Kris’s shuttle","The legal team comes back from negotiations. A first-time traveller sees what the programme to save a fraction of humanity costs.",
+    "law","arrival","yards","arks");
+  leg("vanguard","dock",-9);
+  leg("dock","lift",8,"land");
+  leg("lift","bridge",6,"land");
+  leg("bridge","pods",-10,"land");
+  leg("pods","hospital","The prologue cuts from the evacuation order to a hospital on Berlenhof. The descent is unseen.");
+  leg("shuttle","berth",-8);
+  leg("berth","quarters",-8,"land");
+  leg("quarters","unsunlit",9,"land");
+  leg("unsunlit","ash",-8,"land");
+  leg("ash","orders",-8,"land");
+  leg("departure","found","The Gamin strays from the Throughways. The history jumps to its discovery over seventy years later.");
+  leg("departure","beds",[[816,233],[743,268]]);
+  leg("beds","neighbours",-18);
+  leg("void","approach",-11);
+  leg("approach","burn",7);
+  leg("burn","shear",11);
+  leg("shear","found",[[1276,241]]);
+  leg("ruins","temple","Does Emmaneth carry Idris away from the ruins?");
+  leg("temple","lab","The review gives the destination of the abduction. Did the Temple itself go there?");
+  leg("lab","orbit","The Machine extends sight. Does the installation itself move later?");
+  leg("drill","pad",-9);
+  leg("pad","camera",-8,"land");
+  leg("camera","market",6,"land");
+  leg("market","bar",-6,"land");
+  leg("clerk","creditor","A change of hands as described by Laery. Her account gives no location for the creditor.");
+  leg("creditor","packet","The packet ship is headed for Nillitik. How the records got aboard remains unclear.");
+  leg("packet","sale","Laery suspects a sale after the fall of Nillitik. Kenyon contacts the broker two worlds along the chain.");
+  leg("return","hugh","Far Lux falls. The next attack Havaer recalls is repelled at Berlenhof.");
+  leg("hugh","ossa","Ossa appears among the later losses. There is no account of the transit.");
+  leg("ossa","nillitik","These are two entries on the list of losses. Which Architect struck each one is unclear.");
+  leg("nillitik","joint","The next target in the report still lacks a name. The report gives no itinerary.");
+  leg("joint","cirixia","A delayed report reaches Havaer at the rig. Cirixia may have fallen earlier.");
+  leg("warning","castigar",-9);
+  leg("castigar","helm",-6);
+  leg("helm","loop",[[551,728],[613,682],[661,682]]);
+  leg("loop","pair",[[621,746],[694,769]]);
+  leg("seat","estoc","Does Olli return with the weapon? No direct journey is implied.");
+  leg("law","arrival",-20);
+  leg("arrival","yards",14);
+  leg("yards","arks",6);
+  return {...shared, id:group, name:"Signals across the void", sources, books, ...map,
+    note:"Each book has its own band. Dashed curves follow ships or local movements. Separate pins mark reports, cuts and missing journeys. Positions and sizes are schematic. Rings mark the Gamin’s beacon. The last band separates the Assur mission from Kris’s route to Estoc.",
     geography:{
       chart:"stars", allEstimated:true, scale:{label:"Separate encounters · schematic distances"},
       core:anchors.found, lanes,
-      arms:[[[25,594],[210,414],[345,398],[510,441],[678,654],[874,715],[1020,710],[1357,546]],
+      arms:[[[25,566],[210,414],[345,398],[510,441],[678,654],[874,715],[1020,710],[1357,546]],
         [[1113,18],[1262,94],[1338,250],[1303,396]]],
-      bodies:[body("departure",45,"#c4864d"), body("ruins",62,"#76a7a5"), body("lab",74,"#c96649"), body("warning",62,"#628dbe")],
-      orbits:[...[49,68,88].map(r => ({center:anchors.found, r, kind:"zone"})), {center:anchors.lab,rx:210,ry:77}]
+      bodies:[body("hospital",30,"#79968b"), body("departure",27,"#c4864d"), body("ruins",37,"#76a7a5"),
+        body("lab",40,"#c96649"),body("drill",33,"#9a9fba","moon"),body("warning",44,"#628dbe"),body("estoc",34,"#ae7642")],
+      orbits:[...[33,52,72].map(r => ({center:anchors.found,r,kind:"zone"})),
+        {center:anchors.lab,rx:172,ry:59},{center:anchors.estoc,rx:85,ry:62,angle:-20}]
     }};
 }
 
@@ -209,34 +361,77 @@ function sky() {
 // cannot set the scale of a later abduction or of a moment of contact.
 function chronicle() {
   const moments = [
-    ["viewport", "signal", "40 years apart", "revelation"],
-    ["shuttle", "motion", "Transfer"],
-    ["ash", "voice", "Dry dock"],
-    ["earth", "voice", "Retrospect", "apocalypse"],
-    ["departure", "motion", "51 years later", "milestone"],
-    ["beacon", "signal", "Off course"],
-    ["found", "signal", "Over 70 years later", "discovery"],
-    ["approach", "motion", "A year later"],
-    ["salvage", "voice", "Since Earth", "revelation", "inferred"],
-    ["drill", "signal", "Chapter 1"],
-    ["lux", "voice", "First war"],
-    ["return", "voice", "About 50 years later", "battle"],
-    ["ruins", "motion", "The ruins"],
-    ["temple", "motion", "Evacuation"],
-    ["lab", "motion", "Abduction", "milestone"],
-    ["machine", "signal", "Laboratory", "discovery"],
-    ["nursery", "signal", "With Ahab", "revelation"],
-    ["orbit", "motion", "After the dive"],
-    ["warning", "motion", "Chapter 1"],
-    ["castigar", "signal", "Pages 5–6"],
-    ["pair", "voice", "Pages 9–14", "convergence"],
-    ["plea", "voice", "Page 14", "revelation"],
-    ["evidence", "signal", "Page 14"],
-    ["withdrawal", "motion", "Page 15", "milestone"],
-    ["seat", "voice", "The guide"],
-    ["estoc", "signal", "Diversion"],
-    ["presence", "voice", "Rival accounts", "revelation", "disputed"]
+    ["defence","motion","War year 78","battle"],
+    ["vanguard","signal","First assault"],
+    ["dock","motion","Pythia"],
+    ["lift","voice","In the lift"],
+    ["bridge","signal","Under fire"],
+    ["pods","motion","Evacuation"],
+    ["hospital","voice","After the battle"],
+    ["peace","signal","6 years later","milestone"],
+    ["recall","motion","39 years later"],
+    ["viewport","signal","40 years apart","revelation"],
+    ["shuttle","motion","Transfer"],
+    ["berth","motion","Docking"],
+    ["quarters","signal","Refusal"],
+    ["unsunlit","motion","Dry dock"],
+    ["ash","voice","Gantry"],
+    ["orders","motion","Report to Tact"],
+    ["earth","voice","Retrospect","apocalypse"],
+    ["escape","motion","51 After"],
+    ["beds","signal","Evacuation"],
+    ["neighbours","motion","Other colonies"],
+    ["departure","motion","51 years later","milestone"],
+    ["beacon","signal","Off course"],
+    ["found","signal","Over 70 years later","discovery"],
+    ["void","motion","Deep void"],
+    ["approach","signal","A year later"],
+    ["burn","motion","First manoeuvre"],
+    ["shear","motion","Change of course"],
+    ["salvage","voice","Since Earth","revelation","inferred"],
+    ["match","signal","Rollo’s report"],
+    ["drill","signal","Chapter 1"],
+    ["lux","voice","First war"],
+    ["return","voice","About 50 years later","battle"],
+    ["nillitik","motion","On the border"],
+    ["pad","motion","Griper lands"],
+    ["camera","signal","Search"],
+    ["clerk","voice","Briefing"],
+    ["creditor","voice","Leak"],
+    ["packet","motion","Nillitik bound"],
+    ["market","motion","Above the mine"],
+    ["ossa","voice","Losses"],
+    ["joint","signal","Joint colony"],
+    ["cirixia","signal","News arrives","discovery"],
+    ["hugh","voice","Recollection"],
+    ["bar","motion","At the Skaggerak"],
+    ["sale","signal","The broker"],
+    ["ruins","motion","Planned inquiry"],
+    ["temple","motion","Reported escape",null,"disputed"],
+    ["lab","motion","Abduction","milestone"],
+    ["machine","signal","Laboratory","discovery"],
+    ["nursery","signal","Reported dive",null,"disputed"],
+    ["orbit","motion","Reported ascent",null,"disputed"],
+    ["capacity","signal","Page 3"],
+    ["warning","motion","Chapter 1"],
+    ["castigar","signal","Pages 5–6"],
+    ["helm","motion","Page 6"],
+    ["loop","motion","Pages 9–10"],
+    ["pair","voice","Pages 9–14","convergence"],
+    ["plea","voice","Page 14","revelation"],
+    ["evidence","signal","Page 14"],
+    ["withdrawal","motion","Page 15","milestone"],
+    ["choices","voice","Page 16"],
+    ["law","voice","On Berlenhof"],
+    ["arrival","motion","Approach","milestone"],
+    ["yards","motion","Planetary orbit"],
+    ["arks","signal","The hulls"],
+    ["host","voice","Recollection"],
+    ["seat","voice","Reported petition",null,"disputed"],
+    ["estoc","signal","Reported diversion",null,"disputed"],
+    ["presence","voice","Rival accounts","revelation","disputed"]
   ];
+
   const {claim, combine, sources, books} = index(moments.map(([id]) => id));
   const events = moments.map(([id, track, date, kind, certainty = "canonical"], i) => {
     const segment = scenes.get(id).book.id;
@@ -248,7 +443,25 @@ function chronicle() {
     const range = {id:book.id, t0:rows[0].t-.5, t1:rows.at(-1).t+.5};
     segments.push({...range, mode:"linear", weight:rows.length, breakAfter:i<2});
     eras.push({...range, segment:book.id, label:book.route});
-    books[i].routes.push({name:book.route, stops:rows.map(e => e.name), note:book.limits, refs:books[i].sources.map((_,j) => j)});
+    function follow(name,note,first,last) {
+      const section = rows.slice(rows.findIndex(e => e.id===first), rows.findIndex(e => e.id===last)+1);
+      const evidence = unique(section.flatMap(e => e.refs.map(j => sources[j])));
+      books[i].routes.push({name,note,stops:section.map(e => e.name),refs:evidence.map(url => books[i].sources.indexOf(url))});
+    }
+    if (book === shards) {
+      follow(book.route,"The flight of the other ships sets the Gamin’s disappearance in context. Count from Earth to its recovery.","earth","match");
+      follow("Trost and the survivor","Watch a signal on the fleet’s display become a person in Trost’s hands.","defence","recall");
+      follow("Solace on escort duty","The refusal at Lune forces a change of plan. Ash can offer a lead that official channels will never supply.","viewport","orders");
+    } else if (book === eyes) {
+      follow(book.route,book.limits,"ruins","orbit");
+      follow("The visits to Far Lux","Havaer remembers two wars while the Griper comes in to land.","drill","camera");
+      follow("Secrets come to market","The narrative returns to the briefing. News of another wrecked world interrupts the hunt for the seller.","clerk","sale");
+    } else {
+      follow(book.route,"The crews need time to load the ships. Grave joins Andecka, but who is the Architect addressing?","capacity","choices");
+      follow("Lawyers and salvagers","The view of the arks sends Kris back to the history of the Cartography Corps discovery.","law","host");
+      follow("The disputed ending",book.limits,"seat","presence");
+    }
+
   });
   const tracks = [
     {id:"motion", label:"Passage", sublabel:"Who moves", kind:"thread", tint:"#206271"},
@@ -258,18 +471,21 @@ function chronicle() {
   const link = (from, to, kind, label, note, certainty = "canonical") =>
     ({from, to, kind, label, shortLabel:label, note, certainty, ...combine(from, to)});
   const links = [
-    link("ash","earth","retrograde","Back to Earth","After Ash’s message, the story looks back to the loss of Earth and the flight from Amraji."),
+    link("lift","bridge","causal","To the bridge","The order to escort Idris brings him to the display just as the ship goes on the attack."),
+    link("orders","earth","retrograde","Back to Earth","After Ash’s message, the story looks back to the loss of Earth and the flight from Amraji."),
     link("departure","found","time-jump","Over 70 years","The freighter’s history passes over an interval longer than seventy years."),
     link("found","salvage","time-jump","One more year","The Cartography Corps found the Gamin a year before the salvage ship reached it."),
     link("drill","lux","retrograde","The first war","The ships at Drill 17 prompt a look back at the fate of Far Lux."),
+    link("camera","clerk","retrograde","The briefing","The search at the dock gives way to Laery’s account of the leak."),
     link("lab","machine","causal","From the lab","The Machine extends Idris’s sight while he remains on the planet."),
-    link("machine","nursery","causal","A shared view","The guide credits Idris and Ahab with discovering the nursery together."),
+    link("machine","nursery","causal","A shared view?","Does the Machine let Idris and Ahab see a nursery?","disputed"),
     link("pair","plea","convergence","An answer","Both petitioners appeal. Andecka hears a plea in return."),
-    link("seat","estoc","causal","The false signal","The gift secured by Aklu lets Olli simulate an enormous population.")
+    link("arks","host","retrograde","A past find","The scale of the arks reminds Kris of a discovery in a system without planets."),
+    link("seat","estoc","causal","A false signal?","Does a gift from the Seat of Record enable Olli’s diversion?","disputed")
   ];
   const note = "Read the novels from left to right. Solace’s forty years measure two views of Earth. The Gamin’s history then takes us back to Earth’s destruction. At Drill 17 Havaer remembers two encounters at Far Lux. At Assur Andecka has only moments to interpret an answer.";
-  const ticks = [["viewport","Solace"],["departure","Amraji"],["salvage","Salvage"],["lux","Far Lux"],
-    ["temple","Temple"],["nursery","Nursery"],["warning","Assur"],["withdrawal","Departure"],["presence","Ending"]]
+  const ticks = [["defence","Berlenhof"],["viewport","Lune"],["departure","Amraji"],["salvage","Salvage"],
+    ["camera","Drill 17"],["cirixia","Cirixia"],["machine","Machine"],["plea","Assur"],["arrival","Estoc"],["presence","Ending"]]
     .map(([id,label]) => {
       const {segment, t} = events.find(e => e.id === id);
       return {segment, t, label, major:true};
@@ -277,12 +493,12 @@ function chronicle() {
   return {...shared, id:group+"-timeline", name:"How long was the silence?", sources, books, note,
     geography:{chart:"timeline", archetype:"chronicle", cartouche:[700,40], calendar:"Order of the telling",
       chronology:{basis:note, refs:sources.map((_, i) => i),
-        uncertainty:"Steps count selected passages. The Gamin’s disappearance exceeds seventy years by an unknown amount. Havaer’s estimate and the two advertised intervals cannot fix a return date. The closing account follows a guide."},
+        uncertainty:"Steps count passages. Neither the Gamin’s missing years nor Havaer’s two encounters give an exact date. The later chapters must settle the questions about the Temple, the nursery, the ascent, Olli and the ending."},
       scale:{unit:"passage", xLeft:168, xRight:1340, breakGap:27, segments}, tracks, events, eras, axis:{ticks}, links,
       annotations:[
-        {at:[204,190],width:277,title:"A lower bound",text:"Earth fell 51 years before the flight. Add over 70 years to discovery and one more to salvage. The publisher allows only eighty in all."},
-        {at:[644,712],width:224,title:"Three ways of counting",text:"Havaer recalls about fifty years between encounters. The publisher gives forty years of absence. The author gives eighty of peace."},
-        {at:[1110,190],width:210,title:"The unanswered question",text:"Andecka understands the Architect. She still cannot tell who should have heard it."}
+        {at:[204,169],width:277,title:"A lower bound",text:"Earth fell 51 years before the flight. Add over 70 years to discovery and one more to salvage. The publisher allows only eighty in all."},
+        {at:[686,169],width:204,title:"Three ways of counting",text:"Havaer recalls about fifty years between encounters. The publisher gives forty years of absence. The author gives eighty of peace."},
+        {at:[1110,169],width:210,title:"The unanswered question",text:"Andecka understands the Architect. She still cannot tell who should have heard it."}
       ]}};
 }
 
@@ -345,7 +561,7 @@ function signals() {
   }
   text(1139,401,"Unspace",20,"heading","teal");
   for (const [w,h] of [[134,57],[147,66]]) rule([...ring(1154,518,w,h,72),[1154+w,518]],"violet",1.5);
-  card("nursery",1154,518,210,"The nursery","Idris and Ahab see the young","violet",29);
+  card("nursery",1154,518,210,"A nursery?","Do they see the young?","violet",29);
   text(698,608,"The observer stays in the laboratory",21,"caption","teal");
 
   current = lords;
@@ -369,9 +585,9 @@ function signals() {
   edge("plea","masters","plea","plea","The masters?","Andecka considers another audience. She cannot decide between them.","dotted","violet","none");
   rule([[980,704],[980,912]],"ink",1);
   card("withdrawal",1171,751,326,"Contact breaks","The Architect withdraws","violet",29);
-  card("presence",1171,862,326,"The Presence","The ending in two accounts","ink",27,"presence","page",83);
+  card("presence",1171,862,326,"The Presence","Two accounts of the ending","ink",27,"presence","page",83);
   return {...shared, id:group+"-signals", name:"At the limit of sight", sources, books,
-    note:"The brackets give durations in words. The break leaves room for the unknown years. The lens shows what Idris can see. At Assur two voices meet a single mind. Either dotted line might carry its reply. Open the Presence to compare accounts of the ending.",
+    note:"The broken bracket leaves room for the unknown years. The lens marks a view into unspace. Do the observers see a nursery? At Assur two voices meet a single mind. Either dotted line might carry its reply. Open the Presence to compare accounts of the ending.",
     geography:{chart:"diagram", archetype:"board", preferDark:true, cartouche:[700,97],
       subtitle:"A wreck, a lens and a plea", spec}};
 }
@@ -380,29 +596,70 @@ function signals() {
 // previews. Keep its claims apart from the trilogy even where the aliens recur.
 const child = group + "-child";
 const comic = {...shared, title:"Salvation’s Child", author:"Adrian Tchaikovsky and Mike Collins"};
-const [, opening, breach, designs] = urls({id:"salvations-child"});
-const castigar = "https://screenrant.com/salvations-child-adrian-tchaikovsky-graphic-novel-preview/";
+const [comicPublisher, opening, breach, designs, , castigar] = urls({id:"salvations-child"});
+const ayou = "https://www.polygon.com/salvations-child-preview-final-architecture-prequel/";
 const panels = {
   siren: ["The siren", "Page 7 · panels 1–2",
     "One long sound runs over the gutters. It has already begun in the first panel, while the woman’s eyes are still shut.", opening],
-  waking: ["Eyes open", "Page 7 · panels 2–7",
-    "The woman opens her eyes, grabs her pack and joins a crowd in flight. The sound continues across the bottom panel.", opening],
+  waking: ["Eyes open", "Page 7 · panels 2–3",
+    "The woman’s eyes snap open. As she sits up we can see a pack beside the bed and an evacuation poster on the wall.", opening],
+  pack: ["A pack by the bed", "Page 7 · panels 4–6",
+    "She gets her shoes on, shoulders the pack and reaches for the door. The siren runs on above her.", opening],
+  crowd: ["The corridor", "Page 7 · panel 7",
+    "The narrow frames open into a single wide panel. She comes out of her room into a stream of running people.", opening],
   loss: ["Earth falls", "Pages 8–9 · upper caption",
-    "Ships lift off in the picture. The caption looks back fifty years to the Architect that reshaped Earth.", opening],
+    "Ships lift off in the picture. The caption looks back fifty years to the Architect that reshaped Earth. Tchaikovsky places the comic during the first war.", opening, author],
   refuge: ["A first refuge", "Pages 8–9 · lower caption",
     "The survivors scatter among colonies in the Solar System. The caption gives no individual ship’s course.", opening],
+  street: ["Ships take off", "Pages 8–9 · spread, launch towers",
+    "Look past the woman’s raised hand. A child sits in the road and adults run towards the launch towers. Ships are already leaving above their heads.", opening],
   worlds: ["Mars and Titan", "Page 10 · panel 1",
     "The Architects reach the colonies on Mars and Titan thirty-five years before the opening evacuation. The caption names both worlds together.", opening],
   outward: ["The nearer stars", "Page 10 · panels 2–5",
     "People flee to colonies around nearby stars. The picture follows a woman towards a ship. The captions leave the destinations unnamed and the pursuit unexplained.", opening],
-  invitation: ["Two berths?", "Pages 35 and 37 · bar and final panel outside the classroom",
-    "A request for work aboard ship includes a second berth. On page 37 the woman calls Xavi by name and asks how she would like to live on a spaceship.", castigar],
-  contract: ["A liaison", "Pages 38–39 · the introduction and Hermes’s explanation",
-    "Hermes introduces himself as the Castigar ship’s quartermaster. The Parthenon has hired the ship to move refugees. The new job is to talk to them.", castigar],
-  translation: ["A voice for humans", "Pages 39–40 · the captain’s greeting and the first panel on page 40",
-    "The captain’s greeting sounds strange. Hermes explains that the translator turns Castigar visual signals into sounds humans can hear.", castigar],
+  pad: ["A ship on the pad", "Page 10 · panel 3",
+    "As another craft ascends beside it, a ship still sits on a numbered pad. The caption carries the pursuit beyond the Solar System.", opening],
+  ladder: ["A backward look", "Page 10 · panels 4–5",
+    "People climb a ladder into the square hatch. The woman looks back over her shoulder at the crowd and the bright shape in the sky.", opening],
+  michael: ["Where is Michael?", "Page 11 · panels 1–2",
+    "Inside the crowded vessel the woman asks about Michael. The answer is another question about whether she has heard from him.", ayou],
+  hold: ["No pilot", "Page 11 · panels 3–5",
+    "Rows of berths flank the hold. A voice tells port control that the ship is full and still has no pilot. The speaker asks for the instruction again.", ayou],
+  control: ["Clear the pad", "Page 11 · last two panels",
+    "Control addresses the ship as the Ayou and insists it must leave now because the pad is needed. An immense crystalline shape hangs over the tower. This excerpt ends before launch.", ayou],
+  berths: ["Two berths?", "Page 35 · opening panel in the bar",
+    "The woman asks about more work in space and the possibility of two berths this time. A second passenger matters before we know what the work involves.", castigar],
+  offer: ["A long contract", "Page 35 · panels 2–5",
+    "Her contact has a longer posting in mind. Nonhumans are offering help, but he needs a human who can work with aliens. He asks about the Partheni.", castigar],
+  sisters: ["Buying time", "Page 36 · upper panels",
+    "The captions recall the Parthenon protecting ships as people scrambled to escape. The artist puts the identical faces of the sisters above a scene of battle.", castigar, designs],
+  doubt: ["A debt and a fear", "Page 36 · crowd and lower left panel",
+    "The narrator imagines a day when the Partheni might decide the people they defend are no longer worth the trouble.", castigar],
+  charity: ["Charity’s interview", "Page 36 · last panel",
+    "Myrmidon Executor Charity introduces herself and asks about the post of liaison between humans and aliens. The contact in the bar had stopped short of naming the crew.", castigar],
+  school: ["An empty place", "Page 37 · first panel",
+    "Children sit around a projected teacher. The woman asks why Xavi is missing from class. The teacher echoes her question.", castigar],
+  invitation: ["An invitation", "Page 37 · panels 2–3",
+    "She spots Xavi outside, calls her name and asks how she would like to live on a spaceship. The publisher identifies the pair as Marta and her daughter.", castigar, comicPublisher],
+  escort: ["An uneasy welcome", "Page 38 · panels 1–2",
+    "The Partheni escort leads Marta and Xavi past an evacuation poster. She says some humans feel unsafe dealing with a Hiver. Marta has been expecting Hanni.", castigar],
+  hosts: ["Unexpected hosts", "Page 38 · lower panel",
+    "The pair meet a tentacled creature and a human figure projected from a walking shell. The creators’ sketches identify the latter as Hermes, a Hiver.", castigar, designs],
+  hermes: ["Hermes names the ship", "Page 39 · panel 1",
+    "Hermes speaks for Captain Voss. He introduces himself as the quartermaster and logistician of a Castigar vessel, the Samark.", castigar],
+  contract: ["A liaison", "Page 39 · panel 2",
+    "The Parthenon has hired the Samark to take refugees to safety. Marta will be their contact aboard ship. Hermes also knows she can pilot and work on engines.", castigar],
+  welcome: ["A doubtful yes", "Page 39 · panels 3–5",
+    "The captain’s greeting sounds strange. Marta ventures an answer, and the projected figure of Hermes throws up his arms.", castigar],
+  translation: ["A voice for humans", "Page 40 · upper left panel",
+    "As the party walks on, Hermes explains how Captain Voss’s translator turns Castigar visual signals into sounds a human can pronounce.", castigar],
+  craft: ["A waiting craft", "Page 40 · middle left panel",
+    "The party stands below a small craft. The caption recalls how the Castigar helped humans travel between stars. The panel gives no destination for this particular flight.", castigar],
+  ready: ["Ready to go", "Page 40 · lower left panel",
+    "Inside, Marta checks that her daughter has said her goodbyes. Xavi smiles and tells her she is ready.", castigar],
   years: ["Three years", "Page 40 · right panel",
     "A ship rises. The caption looks ahead to three years with the Castigar. It leaves the interval to the next preview open.", castigar],
+
   window: ["At the window", "Page 59 · panel 1",
     "The girl calls to her mother with her hand against the window. Beyond the glass the reader can see stars.", breach],
   warning: ["The child warns", "Page 59 · panel 2",
@@ -425,16 +682,16 @@ const panels = {
 function excerpt(id, name, sources, limits) {
   const book = {title:comic.title, limits, sources, routes:[]};
   const claim = key => {
-    const [name, locator, note, url] = panels[key];
-    assert(sources.includes(url));
-    return {id:key, name, locator, note, refs:[sources.indexOf(url)], books:[book.title]};
+    const [name, locator, note, ...evidence] = panels[key];
+    assert(evidence.every(url => sources.includes(url)));
+    return {id:key, name, locator, note, refs:evidence.map(url => sources.indexOf(url)), books:[book.title]};
   };
   return {base:{...comic, id, name, books:[book], sources, note:limits}, book, claim};
 }
 
 function warningBoard() {
-  const {base, claim} = excerpt(child, "One page turn", [breach, designs],
-    "Read down page 59, across the single picture on page 60, then down page 61. The balloons paraphrase the speakers. The lower strip follows what we see. Open the last picture for the family names. Only pages 59–61 of the preview appear here.");
+  const {base, claim} = excerpt(child, "One page turn", [breach, designs, opening, castigar],
+    "Read down page 59, across the single picture on page 60, then down page 61. The balloons paraphrase the speakers. The lower strip follows what we see. Open the last picture for the family names. Two notes compare the earlier scenes of flight on pages 8–9 and 36.");
   const spec = [];
   const add = mark => spec.push({books:[comic.title], ...mark});
   const text = (x,y,text,size,tint,style="label") => add({mark:"text", at:[x,y], text, size, tint, style});
@@ -489,9 +746,9 @@ function warningBoard() {
     text(x,875,caption,23,"ink","caption");
   };
   strip(221,"stars","Stars through glass","The danger stays out of sight",
-    "Both the first and the last panel show part of the window. The reader can see no approaching figure through it.", "Page 59 · panels 1 and 3");
+    "The first and last panels show the window. The reader can see no approaching figure. Compare the launch towers on pages 8–9, where the crowd runs under a visible threat.", "Page 59 · panels 1 and 3 and the spread on pages 8–9",[0,2]);
   strip(700,"ships","Four small ships","Spines fill the space below",
-    "The four ships give a sense of scale. Tchaikovsky compares the spines to crystal peaks in his notes for Collins.", "Page 60 · full page and the creators’ notes on the Architect",[0,1]);
+    "Tchaikovsky compares the spines to crystal peaks. Four small ships show their scale here. Page 36 also puts craft against a bright crystalline form, in the narrator’s memory of the Partheni buying time.", "Page 60 · full page, page 36 · battle and the creators’ notes on the Architect",[0,1,3]);
   strip(1179,"family","Mother and child","She lifts the girl away",
     "The woman carries the girl away in the last panel. The character notes identify Marta Torino and her daughter Xavienne. Xavi is the name called at the top of the page.", "Page 61 · panels 1 and 5 and the Torino character sketches",[0,1]);
   return {...base, geography:{chart:"diagram", archetype:"board", preferDark:true,
@@ -502,74 +759,115 @@ function warningBoard() {
 // one caption. The two places belong in the same zone, never on a route
 // from Mars to Titan, or on a personal itinerary assigned to the child.
 function flights() {
-  const {base, book, claim} = excerpt(child+"-flight", "Two flights from home", [opening],
-    "On pages 8–10 the two captioned attacks take us back fifty and thirty-five years from the opening evacuation. Read the curves as waves of flight. The central oval groups the two colonies named together. Positions, sizes and colours are schematic. We know no course for a single ship.");
-  const anchors = {loss:[202,471], refuge:[705,471], outward:[1185,471], mars:[659,246], titan:[759,689]};
-  const visits = (place, key) => {
-    const {name:label, locator, note, refs} = claim(key);
-    return {id:"flight/"+key, place, label, locator, note, refs,
-      links:[{label, hash:"#"+child+"-timeline?event="+key}]};
+  const {base, book, claim} = excerpt(child+"-flight", "Two flights from home",
+    [opening, ayou, castigar, breach, designs, comicPublisher, author],
+    "The two curves at the top trace whole populations during the first war. The oval holds Mars and Titan together. Below, read three excerpts at separate scales. Follow the woman to the Ayou, the family to work with the Castigar, then the rescue at the window. The gaps between excerpts hide entire journeys. No star, landing after takeoff or destination after the blast is supplied.");
+  const pins = {
+    loss:["Earth",193,197,100], refuge:["Solar colonies",680,207,29], outward:["Nearer stars",1175,210,33],
+    waking:["Quarters",100,452], crowd:["Corridor",280,413], street:["Street",474,433],
+    pad:["Launch pad",657,470], ladder:["Ladder",858,443], hold:["Ayou hold",1065,411],
+    control:["Port control",1268,464],
+    berths:["Bar",96,682], charity:["Interview",249,629], school:["Classroom",422,622],
+    invitation:["Rail",554,672], escort:["Concourse",740,669], hosts:["Hermes",881,623],
+    craft:["Boarding",1030,660], ready:["Cabin",1162,685], years:["Ascent",1301,628],
+    window:["Window",192,841], report:["Deck",450,878], brace:["In Marta’s arms",735,847], again:["Away from the glass",1046,875]
   };
-  const passages = [], lanes = [], settlements = {};
-  function wave(name,note,first,last,via) {
-    const stops = [first.place, last.place];
-    book.routes.push({name,note,stops,major:true,visits:[first,last],refs:[0]});
-    passages.push({from:first.place,to:last.place,via,directed:true,mode:"starship"});
-    lanes.push({points:[settlements[first.place].at,...via,settlements[last.place].at],minZoom:1});
-  }
-  const colony = "Solar colonies", stars = "Nearer stars";
-  settlements.Earth = {at:anchors.loss,offset:[0,145],major:true};
-  settlements[colony] = {at:anchors.refuge,offset:[0,35],major:true};
-  settlements[stars] = {at:anchors.outward,offset:[0,40],major:true};
-  wave("Across the Solar System","The survivors flee Earth for colonies in the same system. The caption names no landing site.",
-    visits("Earth","loss"),visits(colony,"refuge"),[[373,368],[557,377]]);
-  wave("Beyond the Solar System","After an attack on two colonies the survivors flee again. No particular star gets a name.",
-    visits(colony,"worlds"),visits(stars,"outward"),[[887,580],[1040,575]]);
   const titles = {
-    "Fifty years before the alarm":[224,205,0,22,"polity"],
-    "An Architect remakes Earth":[218,253,0,18,"region"],
-    "First flight":[422,327,0,20,"region"],
-    "Thirty-five years before":[714,68,0,22,"polity"],
-    "Two colonies under attack":[714,108,0,18,"region"],
-    "Mars":[659,329,0,24,"polity"],
-    "Titan":[759,768,0,24,"polity"],
-    "Second flight":[962,633,0,20,"region"],
-    "Beyond the Sun":[1179,215,0,23,"polity"],
-    "The pursuit continues":[1179,265,0,18,"region"],
-    "Pages 8–9":[194,770,0,20,"polity"],
-    "The survivors scatter":[194,813,0,19,"region"],
-    "Page 10":[1169,768,0,20,"polity"],
-    "No star gets a name":[1169,813,0,19,"region"],
-    "One evacuation recalls two earlier attacks":[701,890,0,19,"region"]
+    "50 years before the siren":[435,214,0,16,"polity"], "Earth’s survivors scatter":[435,249,0,15,"region"],
+    "35 years before":[715,43,0,17,"polity"],
+    "Mars":[553,112,0,19,"polity"], "Titan":[814,299,0,19,"polity"],
+    "Beyond the Sun":[1173,68,0,21,"polity"], "The pursuit continues":[1043,306,0,17,"region"],
+    "The Ayou awaits a pilot":[329,357,0,20,"polity"],
+    "Pages 7–11":[1147,355,0,16,"region"], "An order to leave":[1192,525,0,16,"region"],
+    "Two berths":[309,563,0,20,"polity"], "The Samark hires a liaison":[904,562,0,20,"polity"],
+    "Pages 35–40":[1238,561,0,16,"region"],
+    "The breach in unspace":[352,770,0,20,"polity"], "The mother carries Xavi away":[891,774,0,17,"region"],
+    "Pages 59–61":[1239,770,0,16,"region"]
   };
-  return {...base,anchors,passages,places:{settlements,titles},
-    geography:{chart:"stars",allEstimated:true,scale:{label:"Opening preview · pp. 8–10 · schematic"},
+  const {map,anchors,lanes,journey,leg,body,name} = chart(pins,titles);
+  const route = (title,note,...keys) => journey(book,title,note,keys.map(key => {
+    const {name:label, locator, note, refs} = claim(key);
+    return {id:"flight/"+key, place:name(key==="worlds"?"refuge":key), label, locator, note, refs,
+      links:[{label, hash:"#"+child+"-timeline?event="+key}]};
+  }));
+  route("Across the Solar System","The survivors flee Earth for colonies in the same system. The caption names no landing site.",
+    "loss","refuge");
+  route("Beyond the Solar System","After an attack on two colonies the survivors flee again. No particular star gets a name.",
+    "worlds","outward");
+  route("A race to the hold","Follow the woman in yellow through the evacuation. The Ayou is still on the pad when the radio exchange ends. Port control is a voice from the tower.",
+    "waking","crowd","street","pad","ladder","hold","control");
+  route("Two berths","An inquiry in the bar becomes a job interview. The second berth is for the girl missing from class. The panels cut between locations.",
+    "berths","charity","school","invitation");
+  route("Joining the Castigar","The escort introduces a surprising crew. Keep the small craft on page 40 distinct from the vessel named in the job offer.",
+    "escort","hosts","craft","ready","years");
+  route("Away from the window","The crew is ordered to get civilians off the ship. The last panel still shows mother and child inside it.",
+    "window","report","brace","again");
+  leg("loss","refuge",[[359,148],[507,159]]);
+  leg("refuge","outward",[[863,252],[1020,246]]);
+  leg("waking","crowd",-8,"land");
+  leg("crowd","street",-9,"land");
+  leg("street","pad",12,"land");
+  leg("pad","ladder",7,"land");
+  leg("ladder","hold",-9,"land");
+  leg("hold","control","The view switches from the hold to the tower as control gives its order. The Ayou has yet to leave.");
+  leg("berths","charity","The bar conversation gives way to a recollection of the Parthenon, then an interview. No intervening journey appears.");
+  leg("charity","school","The page turns from Charity to the classroom, without showing how Marta gets there.");
+  leg("school","invitation",10,"land");
+  leg("escort","hosts",-11,"land");
+  leg("hosts","craft",-7,"land");
+  leg("craft","ready",8,"land");
+  leg("ready","years",14,"air");
+  leg("window","report",8,"land");
+  leg("report","brace",-7,"land");
+  leg("brace","again",-9,"land");
+  return {...base,...map,
+    geography:{chart:"stars",allEstimated:true,scale:{label:"Population movements and local scenes · schematic"},
       core:anchors.outward,lanes,
-      arms:[[[55,675],[241,683],[423,560],[566,311],[806,200],[1011,267],[1292,571]],
-        [[337,768],[563,640],[836,681],[1018,853],[1330,850]]],
-      orbits:[{center:anchors.refuge,rx:217,ry:345,angle:-13,kind:"zone"},
-        {center:anchors.loss,r:158,kind:"zone"},{center:anchors.outward,r:157,kind:"zone"}],
-      bodies:[{name:"Earth",at:anchors.loss,r:119,kind:"terrestrial",tint:"#5884ac"},
-        {name:"Mars",at:anchors.mars,r:61,kind:"terrestrial",tint:"#cf7353"},
-        {name:"Titan",at:anchors.titan,r:52,kind:"moon",tint:"#cf954b"}]}};
+      arms:[[[16,306],[238,270],[381,348],[695,470],[1017,455],[1361,297]],
+        [[55,782],[365,724],[819,879],[1091,859],[1330,651]]],
+      orbits:[{center:anchors.refuge,rx:198,ry:130,angle:18,kind:"zone"},
+        {center:anchors.loss,r:114,kind:"zone"},{center:anchors.outward,r:118,kind:"zone"}],
+      bodies:[body("loss",75,"#5884ac"),
+        {name:"Mars",at:[634,122],r:43,kind:"terrestrial",tint:"#cf7353"},
+        {name:"Titan",at:[735,299],r:32,kind:"moon",tint:"#cf954b"}]}};
 }
 
 function alarms() {
-  const {base, book, claim} = excerpt(child+"-timeline", "Who sounds the alarm?", [opening,castigar,breach],
-    "The opening siren sounds before a woman opens her eyes. In the later emergency a child speaks before the crew. Follow selected moments in reading order. The breaks skip pages outside the three previews.");
+  const {base, book, claim} = excerpt(child+"-timeline", "Who sounds the alarm?", [opening,castigar,breach,designs,comicPublisher,ayou,author],
+    "The opening siren sounds before a woman opens her eyes. In the later emergency a child speaks before the crew. Follow selected moments in reading order. The breaks skip pages outside the three excerpts.");
   const readings = [
-    ["alarm","A public alarm · pp. 7–10",[
+    ["alarm","The evacuation · pp. 7–11",[
       ["siren","sound","Page 7","milestone"],
       ["waking","family","Page 7"],
+      ["pack","family","Page 7"],
+      ["crowd","family","Page 7"],
       ["loss","caption","50 years earlier","apocalypse"],
       ["refuge","caption","Pages 8–9"],
+      ["street","family","Pages 8–9"],
       ["worlds","caption","35 years earlier","battle"],
-      ["outward","caption","Page 10"]
+      ["outward","caption","Page 10"],
+      ["pad","family","Page 10"],
+      ["ladder","family","Page 10"],
+      ["michael","family","Page 11"],
+      ["hold","speech","Page 11","discovery"],
+      ["control","speech","Page 11"]
     ]],
-    ["ship","Work aboard ship · pp. 35–40",[
-      ["invitation","family","Pages 35 and 37","milestone"],
-      ["contract","speech","Pages 38–39"],
-      ["translation","sound","Pages 39–40"],
+    ["ship","The offer · pp. 35–40",[
+      ["berths","family","Page 35","milestone"],
+      ["offer","speech","Page 35"],
+      ["sisters","caption","Page 36"],
+      ["doubt","caption","Page 36"],
+      ["charity","speech","Page 36"],
+      ["school","family","Page 37"],
+      ["invitation","family","Page 37","milestone"],
+      ["escort","speech","Page 38"],
+      ["hosts","family","Page 38"],
+      ["hermes","speech","Page 39"],
+      ["contract","speech","Page 39"],
+      ["welcome","sound","Page 39"],
+      ["translation","sound","Page 40"],
+      ["craft","caption","Page 40"],
+      ["ready","family","Page 40"],
       ["years","caption","Page 40","milestone"]
     ]],
     ["warning","A private warning · pp. 59–61",[
@@ -585,7 +883,7 @@ function alarms() {
     ]]
   ];
   const events = [], segments = [], eras = [], ticks = [];
-  const tick = {siren:"Siren", loss:"Earth", worlds:"Colonies", invitation:"Offer", years:"Launch",
+  const tick = {siren:"Siren", loss:"Earth", worlds:"Colonies", hold:"Ayou", charity:"Charity", contract:"Samark", years:"Launch",
     warning:"Warning",reveal:"Shout",question:"Question",again:"Again"};
   for (const [segment,label,rows] of readings) {
     const t0 = events.length+.5;
@@ -599,12 +897,26 @@ function alarms() {
     segments.push({...range,mode:"linear",weight:rows.length,breakAfter:segment!=="warning"});
     eras.push({...range,segment,label});
   }
-  book.routes.push({name:"Three glimpses", note:base.note, stops:events.map(e=>e.name),refs:[0,1,2]});
+  const trace = (name,note,keys) => {
+    const moments = keys.map(key => events.find(event => event.id===key));
+    book.routes.push({name,note,stops:moments.map(e=>e.name),refs:unique(moments.flatMap(e=>e.refs))});
+  };
+  trace("Three glimpses","Each preview changes the reason to leave. There is no time to wait for a pilot, then a chance to work, then an order to get civilians away.",
+    ["siren","crowd","hold","control","berths","charity","contract","ready","years","window","warning","order","again"]);
+  trace("A history in captions","The captions count backwards from a siren, move through the history of the alliances and finally look ahead from a launch.",
+    ["loss","refuge","worlds","outward","sisters","doubt","craft","years"]);
+  trace("Running for the Ayou","The woman threads through a moving crowd, but the packed ship cannot leave yet.",
+    ["waking","pack","crowd","street","pad","ladder","michael","hold","control"]);
+  trace("Who needs a liaison?","The bar, the interview and the captain’s greeting offer different clues to the new job.",
+    ["berths","offer","charity","escort","hosts","hermes","contract","welcome","translation"]);
+  trace("Xavi’s choices and warnings","A child missing from class chooses to go. In the last preview she is the first to warn the adults.",
+    ["school","invitation","ready","window","warning","report","reveal","order","brace","question","sound","again"]);
+
   const tracks = [
     ["caption","Captions","Past and future","#944027"],
     ["family","Family","Mother and child","#78345f"],
     ["sound","Sound","Siren, shout, blast","#255383"],
-    ["speech","Crew","Orders and reports","#246055"]
+    ["speech","Speakers","Orders and reports","#246055"]
   ].map(([id,label,sublabel,tint])=>({id,label,sublabel,tint,kind:"thread"}));
   const link = (from,to,label,note,kind="foreshadow") => {
     const a = claim(from), b = claim(to);
@@ -613,19 +925,22 @@ function alarms() {
   };
   const links = [
     link("siren","loss","A look back","The same alarm carries over the page turn. The caption takes us back to the loss of Earth.","retrograde"),
+    link("hold","control","No more time","The Ayou reports that it has no pilot. Control insists the pad is needed immediately.","causal"),
+    link("offer","sisters","The sisters","The question about the Partheni brings their wartime service to mind.","retrograde"),
+    link("welcome","translation","Strange sounds","The captain’s words puzzle Marta. Hermes explains what the translator has to do.","causal"),
     link("warning","reveal","One turn","A breach report comes between the girl’s warning and the picture that names the danger.")
   ];
   return {...base,geography:{chart:"timeline",archetype:"chronicle",cartouche:[700,40],calendar:"Order of the panels",
     chronology:{basis:"The captions on pages 8–10 measure backwards from the opening alarm. Page 40 looks ahead to three years with the Castigar. On pages 59–61 a single page turn separates the warning from the sight of the Architect.",
-      uncertainty:"Spacing counts selected moments. The excerpts leave two gaps and give no date for Xavi’s warning.",refs:[0,1,2]},
+      uncertainty:"Spacing counts selected moments in the reading order. The excerpts leave two gaps and give no date for Xavi’s warning.",refs:base.sources.map((_,i)=>i)},
     scale:{unit:"moment",xLeft:161,xRight:1330,breakGap:34,segments},eras,axis:{ticks},tracks,events,links,
     annotations:[
       {at:[194,170],width:227,title:"Two past attacks",text:"The captions look back fifty years to Earth and thirty-five to Mars and Titan."},
-      {at:[551,292],width:205,title:"Three years ahead",text:"The stay with the Castigar has a length. The warning has no date."},
-      {at:[825,243],width:220,title:"No captions",text:"The opening captions reach across decades. Pages 59–61 give us voices and a burst of sound."},
-      {at:[1122,416],width:207,title:"Two calls",text:"At the window the girl calls to her mother. After the page turn her mother calls for her."},
+      {at:[735,508],width:205,title:"Three years ahead",text:"The stay with the Castigar has a length. The warning has no date."},
+      {at:[1091,181],width:220,title:"No captions",text:"The opening captions reach across decades. Pages 59–61 give us voices and a burst of sound."},
+      {at:[1145,506],width:207,title:"Two calls",text:"The girl calls to her mother at the window. After the page turn her mother calls for her."},
       {at:[289,598],width:204,title:"Across the gutters",text:"The siren carries over from seven separate panels to a single picture across two pages."},
-      {at:[207,801],width:225,title:"A crowd in flight",text:"The captions explain why people are running. We hear no announcement from a crew."}
+      {at:[207,755],width:225,title:"A crowd in flight",text:"On page 11 port control needs the Ayou to move, even without a pilot."}
     ]}};
 }
 

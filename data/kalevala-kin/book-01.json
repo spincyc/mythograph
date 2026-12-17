@@ -1,6 +1,421 @@
 {
   "title": "Kalevala",
-  "sources": ["https://www.gutenberg.org/cache/epub/5186/pg5186.txt"],
-  "limits": "The first bargain closes with the smith’s return in Rune X. Later courtship and marriage lie outside this scene. The daughter’s refusal here stands on its own.",
-  "routes": []
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/5186/pg5186.txt",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes I–II, Ilmatar’s son, the spared birch and the sowing of barley.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes III–VI, Youkahainen’s ransom, Aino’s death and the ambush.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes VII–IX, the eagle’s rescue, Louhi’s terms and the axe wound.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Rune X, the flight from the fir, the forging, the locks and the daughter’s answer.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XI–XV, Kyllikki’s oath and the search for Lemminkainen.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XVI–XIX, the words for the boat and the rival suitors.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XX–XXV, the wedding, the bride’s departure and the welcome in Wainola.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XXXI–XXXIII, the brothers’ feud, Kullervo’s sale and the broken knife.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XXXIV–XXXVI, the lost children of Kalervo and Kullervo’s revenge.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XXXVII–XXXVIII, the golden bride, the second daughter and the smith’s report.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Rune L, Mariatta’s son, the judgment and the singer’s farewell."
+  ],
+  "limits": "Read households separately. The singer and smith call each other brother without identifying shared parents. The first bargain closes with the smith’s return alone in Rune X. The later wedding belongs to XX–XXV. For Kalervo’s children the chart follows the reunion and the conversation in the sledge.",
+  "routes": [
+    {
+      "name": "The price of a song",
+      "note": "A question about who can sing best becomes a decision about whom Aino must marry.",
+      "refs": [0, 2, 1],
+      "stops": [
+        "Aino’s father", "Youkahainen", "Aino’s mother", "Aino", "Aino’s sister", "Aino’s mother", "Wainamoinen",
+        "Ilmatar"
+      ],
+      "visits": [
+        {
+          "id": "ransom/father",
+          "place": "Aino’s father",
+          "label": "A challenge",
+          "locator": "Rune III · L1995–2018",
+          "refs": [0, 2],
+          "note": "The father forbids the journey. The mother predicts her son’s defeat."
+        },
+        {
+          "id": "ransom/archer",
+          "place": "Youkahainen",
+          "label": "A sister for release",
+          "locator": "Rune III · L2471–2503",
+          "refs": [0, 2],
+          "note": "When the mire reaches him, Youkahainen offers Aino to save himself."
+        },
+        {
+          "id": "ransom/mother",
+          "place": "Aino’s mother",
+          "label": "A welcome son-in-law",
+          "locator": "Rune III · L2553–2580",
+          "refs": [0, 2],
+          "note": "The mother rejoices at the very news her son dreaded bringing."
+        },
+        {
+          "id": "ransom/aino",
+          "place": "Aino",
+          "label": "The ornaments thrown away",
+          "locator": "Rune IV · L2660–2685",
+          "refs": [0, 2],
+          "note": "Aino would rather stay with her parents than dress for the singer."
+        },
+        {
+          "id": "ransom/sister",
+          "place": "Aino’s sister",
+          "label": "At the door",
+          "locator": "Rune IV · L2719–2738",
+          "refs": [0, 2],
+          "note": "Her sister asks why Aino cries. Aino lists the ornaments she has lost."
+        },
+        {
+          "id": "ransom/warning",
+          "place": "Aino’s mother",
+          "label": "A warning to other mothers",
+          "locator": "Rune IV · L3192–3204",
+          "refs": [0, 2],
+          "note": "Aino’s death changes her mother’s counsel about marriage."
+        },
+        {
+          "id": "ransom/singer",
+          "place": "Wainamoinen",
+          "label": "A voice from the sea",
+          "locator": "Rune V · L3418–3446",
+          "refs": [0, 2],
+          "note": "He learns who slipped from his hands only after the fish has gone."
+        },
+        {
+          "id": "ransom/ilmatar",
+          "place": "Ilmatar",
+          "label": "The mother answers",
+          "locator": "Rune I · L1508–1511 · Rune V · L3523–3550",
+          "refs": [0, 1, 2],
+          "note": "The mother named at his birth now speaks from her tomb. She sends her son north in search of another bride."
+        }
+      ]
+    },
+    {
+      "name": "The maker and his rival",
+      "note": "A promise made on another man’s behalf gives way to an agreement that the woman may choose.",
+      "refs": [0, 3, 4, 6, 7],
+      "stops": [
+        "Louhi", "Wainamoinen", "Ilmarinen", "Louhi’s daughter", "Annikki", "Wainamoinen", "Louhi’s daughter",
+        "Ilmarinen"
+      ],
+      "visits": [
+        {
+          "id": "suitors/louhi",
+          "place": "Louhi",
+          "label": "Passage home",
+          "locator": "Rune VII · L4185–4204",
+          "refs": [0, 3],
+          "note": "Louhi asks for the Sampo with a coloured lid. She offers her daughter and a way home to Wainamoinen."
+        },
+        {
+          "id": "suitors/singer",
+          "place": "Wainamoinen",
+          "label": "The proxy",
+          "locator": "Rune VII · L4206–4226",
+          "refs": [0, 3],
+          "note": "The singer volunteers the smith. Louhi names completion as a condition."
+        },
+        {
+          "id": "suitors/smith",
+          "place": "Ilmarinen",
+          "label": "A ransom",
+          "locator": "Rune X · L5322–5336",
+          "refs": [0, 4],
+          "note": "Ilmarinen objects that he has been pledged as the price of his brother’s freedom."
+        },
+        {
+          "id": "suitors/daughter",
+          "place": "Louhi’s daughter",
+          "label": "Freedom",
+          "locator": "Rune X · L5690–5721",
+          "refs": [0, 4],
+          "note": "The daughter asks who will answer the cuckoo if she goes. She wants her freedom and fears that nobody will gather the harvest or the berries."
+        },
+        {
+          "id": "suitors/annikki",
+          "place": "Annikki",
+          "label": "Warning at the forge",
+          "locator": "Rune XVIII · L9840–9859",
+          "refs": [0, 6],
+          "note": "The smith’s sister reports that another suitor is on the way."
+        },
+        {
+          "id": "suitors/rival",
+          "place": "Wainamoinen",
+          "label": "Peace between rivals",
+          "locator": "Rune XVIII · L10058–10077",
+          "refs": [0, 6],
+          "note": "The two agree to respect the woman’s choice."
+        },
+        {
+          "id": "suitors/choice",
+          "place": "Louhi’s daughter",
+          "label": "Choosing the maker",
+          "locator": "Rune XVIII · L10271–10286",
+          "refs": [0, 6],
+          "note": "She values the maker of the Sampo above the singer’s treasures."
+        },
+        {
+          "id": "suitors/husband",
+          "place": "Ilmarinen",
+          "label": "A husband at last",
+          "locator": "Rune XXIV · L13997–14001",
+          "refs": [0, 7],
+          "note": "After the wedding they leave Pohyola together."
+        }
+      ]
+    },
+    {
+      "name": "The vows and the brush",
+      "note": "A report from his sister separates husband and wife. A sign that his wife sees brings his mother to the rescue.",
+      "refs": [0, 5],
+      "stops": ["Kyllikki", "Ainikki", "Lemminkainen", "Kyllikki", "Ahti’s mother", "Lemminkainen"],
+      "visits": [
+        {
+          "id": "oaths/kyllikki",
+          "place": "Kyllikki",
+          "label": "A promise exacted",
+          "locator": "Rune XI · L6143–6157",
+          "refs": [0, 5],
+          "note": "Her promise to give up dancing answers his promise to stay out of battle."
+        },
+        {
+          "id": "oaths/ainikki",
+          "place": "Ainikki",
+          "label": "The news",
+          "locator": "Rune XII · L6285–6302",
+          "refs": [0, 5],
+          "note": "She reports the village dance to her brother."
+        },
+        {
+          "id": "oaths/ahti",
+          "place": "Lemminkainen",
+          "label": "A sign at home",
+          "locator": "Rune XII · L6491–6506",
+          "refs": [0, 5],
+          "note": "He names the sign of blood before setting out despite his mother’s warning."
+        },
+        {
+          "id": "oaths/blood",
+          "place": "Kyllikki",
+          "label": "Red bristles",
+          "locator": "Rune XV · L7716–7734",
+          "refs": [0, 5],
+          "note": "Kyllikki is the first to see the brush bleed."
+        },
+        {
+          "id": "oaths/ahti-mother",
+          "place": "Ahti’s mother",
+          "label": "The search",
+          "locator": "Rune XV · L7736–7753 and L7999–8006",
+          "refs": [0, 5],
+          "note": "The mother goes north and recovers her son with the rake."
+        },
+        {
+          "id": "oaths/return",
+          "place": "Lemminkainen",
+          "label": "Awake again",
+          "locator": "Rune XV · L8310–8334",
+          "refs": [0, 5],
+          "note": "He thinks he has merely slept. His mother tells him who has saved him."
+        }
+      ]
+    },
+    {
+      "name": "What the feud costs the smith",
+      "note": "The sale of a boy into the smith’s household brings the northern marriage to an end.",
+      "refs": [0, 8, 10],
+      "stops": ["Kalervo", "Untamo", "Kullervo", "Louhi’s daughter", "Ilmarinen", "Louhi", "Younger daughter"],
+      "visits": [
+        {
+          "id": "knife/kalervo",
+          "place": "Kalervo",
+          "label": "A ruined crop",
+          "locator": "Rune XXXI · L17507–17525",
+          "refs": [0, 8],
+          "note": "Damage to the crop and the killing of sheep renew the quarrel between brothers."
+        },
+        {
+          "id": "knife/untamo",
+          "place": "Untamo",
+          "label": "An exchange",
+          "locator": "Rune XXXI · L17857–17871",
+          "refs": [0, 8],
+          "note": "Untamo sells Kullervo for worn tools."
+        },
+        {
+          "id": "knife/kullervo",
+          "place": "Kullervo",
+          "label": "An heirloom breaks",
+          "locator": "Rune XXXIII · L18466–18481",
+          "refs": [0, 8],
+          "note": "A stone baked into his bread breaks his knife. He calls it a relic of his mother’s people."
+        },
+        {
+          "id": "knife/daughter",
+          "place": "Louhi’s daughter",
+          "label": "At the cattle pens",
+          "locator": "Rune XXXIII · L18653–18671",
+          "refs": [0, 8],
+          "note": "After Kullervo’s prayer the smith’s wife dies. The narrator recalls her as the rainbow maiden."
+        },
+        {
+          "id": "knife/smith",
+          "place": "Ilmarinen",
+          "label": "An image in metal",
+          "locator": "Rune XXXVII · L19851–19889",
+          "refs": [0, 10],
+          "note": "The image he makes in his grief cannot warm the smith’s side."
+        },
+        {
+          "id": "knife/louhi",
+          "place": "Louhi",
+          "label": "Another request",
+          "locator": "Rune XXXVIII · L19969–20005",
+          "refs": [0, 10],
+          "note": "Hearing that her daughter is dead, Louhi refuses to give him her youngest."
+        },
+        {
+          "id": "knife/younger",
+          "place": "Younger daughter",
+          "label": "Her own refusal",
+          "locator": "Rune XXXVIII · L20042–20069 and L20214–20224",
+          "refs": [0, 10],
+          "note": "The sister refuses too. The smith carries her off and sings her into a gull."
+        }
+      ]
+    },
+    {
+      "name": "The missing children",
+      "note": "The count of four at the cottage gives the encounter on the road its terrible force.",
+      "refs": [0, 8, 9],
+      "stops": [
+        "Untamala", "The waiting mother", "Kullervo", "The lost sister", "The other son", "The other daughter",
+        "The waiting mother", "Kullervo"
+      ],
+      "visits": [
+        {
+          "id": "reunion/birth",
+          "place": "Untamala",
+          "label": "A child after the raid",
+          "locator": "Rune XXXI · L17540–17561",
+          "refs": [0, 8],
+          "note": "Untamala names the child in a household the raid has all but destroyed."
+        },
+        {
+          "id": "reunion/returned",
+          "place": "The waiting mother",
+          "label": "Two still missing",
+          "locator": "Rune XXXIV · L18868–18899",
+          "refs": [0, 9],
+          "note": "The mother at the cottage greets the lost son and recalls the daughter who went for berries."
+        },
+        {
+          "id": "reunion/kullervo",
+          "place": "Kullervo",
+          "label": "A question too late",
+          "locator": "Rune XXXV · L19108–19121 and L19141–19156",
+          "refs": [0, 9],
+          "note": "The morning after forcing the girl into his sledge he gives his father’s name."
+        },
+        {
+          "id": "reunion/lost",
+          "place": "The lost sister",
+          "label": "The same answer",
+          "locator": "Rune XXXV · L19157–19165 and L19201–19208",
+          "refs": [0, 9],
+          "note": "She too names Kalervo. She goes to her death in the river."
+        },
+        {
+          "id": "reunion/brother",
+          "place": "The other son",
+          "label": "No tears",
+          "locator": "Rune XXXVI · L19420–19431",
+          "refs": [0, 9],
+          "note": "Kullervo’s brother refuses to promise mourning."
+        },
+        {
+          "id": "reunion/other",
+          "place": "The other daughter",
+          "label": "A second refusal",
+          "locator": "Rune XXXVI · L19440–19452",
+          "refs": [0, 9],
+          "note": "The remaining sister wants a brother who will bring her no shame."
+        },
+        {
+          "id": "reunion/promise",
+          "place": "The waiting mother",
+          "label": "A mother’s answer",
+          "locator": "Rune XXXVI · L19463–19488",
+          "refs": [0, 9],
+          "note": "She promises to weep for three years."
+        },
+        {
+          "id": "reunion/end",
+          "place": "Kullervo",
+          "label": "The place remembered",
+          "locator": "Rune XXXVI · L19636–19673",
+          "refs": [0, 9],
+          "note": "After taking revenge he returns to the place of the meeting and dies by his sword."
+        }
+      ]
+    },
+    {
+      "name": "A child puts the judge on trial",
+      "note": "The claim to rule turns on a newborn’s account of two earlier bargains.",
+      "refs": [0, 11],
+      "stops": ["Mountain berry", "Mariatta", "Wirokannas", "Wainamoinen", "Mariatta’s son", "Wirokannas"],
+      "visits": [
+        {
+          "id": "heir/berry",
+          "place": "Mountain berry",
+          "label": "A strange marriage",
+          "locator": "Rune L · L24840–24859",
+          "refs": [0, 11],
+          "note": "The berry rises to the lips of Mariatta. The poem calls her its bride."
+        },
+        {
+          "id": "heir/mariatta",
+          "place": "Mariatta",
+          "label": "Flower",
+          "locator": "Rune L · L25173–25185",
+          "refs": [0, 11],
+          "note": "Mariatta finds her child and gives him a name."
+        },
+        {
+          "id": "heir/priest",
+          "place": "Wirokannas",
+          "label": "Examination",
+          "locator": "Rune L · L25188–25198",
+          "refs": [0, 11],
+          "note": "Wirokannas suspends the baptism until the child can be judged."
+        },
+        {
+          "id": "heir/singer",
+          "place": "Wainamoinen",
+          "label": "The sentence",
+          "locator": "Rune L · L25201–25216",
+          "refs": [0, 11],
+          "note": "Wainamoinen invokes the mountain berry as the father and condemns the child."
+        },
+        {
+          "id": "heir/child",
+          "place": "Mariatta’s son",
+          "label": "A rebuttal",
+          "locator": "Rune L · L25218–25238",
+          "refs": [0, 11],
+          "note": "The child asks why the singer escaped punishment when he gave up his brother and when Aino died."
+        },
+        {
+          "id": "heir/blessing",
+          "place": "Wirokannas",
+          "label": "Heirship",
+          "locator": "Rune L · L25240–25247",
+          "refs": [0, 11],
+          "note": "The blessing gives the child the right to rule Karyala."
+        }
+      ]
+    }
+  ]
 }

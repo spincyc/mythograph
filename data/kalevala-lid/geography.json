@@ -1,7 +1,15 @@
 {
   "chart": "diagram",
-  "note": "Read the three arms as passages in one rune. The repeated scrap of colour stands for the same word each time. Its shape, size and colours are imagined. In Wainola the singer forecasts a harvest and prays for plenty. The narrator speaks directly of wealth at sea and famine in the north.",
-  "sources": ["https://www.gutenberg.org/cache/epub/5186/pg5186.txt"],
+  "note": "Read the three arms as passages in one rune. The repeated scrap of colour stands for the same word each time. Its shape, size and colours are imagined. In Wainola the singer forecasts a harvest and prays for plenty. The narrator speaks directly of wealth at sea and famine in the north. Only later, in XLV, does Louhi hear that Wainola prospers from the pieces.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/5186/pg5186.txt",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Rune X, the flight from the fir, the forging, the locks and the daughter’s answer.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XXXVII–XXXVIII, the golden bride, the second daughter and the smith’s report.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Rune XLII, the division refused, the plough and the empty chamber.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Rune XLIII, the eagle’s attack, the scattered lid and the prayer for plenty.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XLIV–XLVI, the new harp, the diseases and the bear.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Rune L, Mariatta’s son, the judgment and the singer’s farewell."
+  ],
   "archetype": "board",
   "cartouche": [232, 95],
   "spec": [
@@ -14,17 +22,83 @@
       "tint": "ink"
     },
     {
-      "mark": "text",
-      "at": [884, 105],
-      "text": "Crawford gives the same lid three destinations.",
+      "mark": "card",
+      "id": "rocking",
+      "box": [454.5, 93.5, 241, 67],
+      "title": "X · It rocks",
+      "text": "Flour, salt and money",
       "size": 22,
+      "tint": "gold",
+      "shape": "box",
+      "name": "X · It rocks",
+      "books": ["Kalevala"],
+      "locator": "Rune X · L5658–5676",
+      "refs": [0, 1],
+      "note": "The lid moves as the Sampo grinds. The narrator lists three products and then three uses for the measures it grinds."
+    },
+    {
+      "mark": "card",
+      "id": "grinding",
+      "box": [757.5, 93.5, 269, 67],
+      "title": "XXXVIII · It rocks loudly",
+      "text": "Eating, selling and storage",
+      "size": 22,
+      "tint": "gold",
+      "shape": "box",
+      "name": "XXXVIII · It rocks loudly",
+      "books": ["Kalevala"],
+      "locator": "Rune XXXVIII · L20237–20250",
+      "refs": [0, 2],
+      "note": "The smith describes the noise and movement of the lid. He assigns each use for the flour to a different day and credits the Sampo for Pohyola’s prosperity."
+    },
+    {
+      "mark": "card",
+      "id": "quiet",
+      "box": [1077.5, 93.5, 259, 67],
+      "title": "XLII · It falls silent",
+      "text": "The plough frees the roots",
+      "size": 22,
+      "tint": "gold",
+      "shape": "box",
+      "name": "XLII · It falls silent",
+      "books": ["Kalevala"],
+      "locator": "Rune XLII · L21453–21482",
+      "refs": [0, 3],
+      "note": "Lemminkainen’s first tug sinks the lid deeper. When he ploughs around the roots the lid falls in silence and Wainamoinen loads the Sampo aboard."
+    },
+    { "mark": "link", "from": "rocking", "to": "grinding", "arrow": "end", "weight": 1.7, "tint": "gold" },
+    { "mark": "link", "from": "grinding", "to": "quiet", "arrow": "end", "weight": 1.7, "tint": "gold" },
+    {
+      "mark": "key",
+      "at": [84, 181],
+      "size": 16,
+      "items": [
+        { "line": "solid", "arrow": true, "tint": "gold", "text": "Before the break, in reading order" },
+        { "line": "solid", "tint": "blue", "text": "Wealth in the deep" },
+        { "line": "solid", "tint": "teal", "text": "A forecast and a prayer" },
+        { "line": "solid", "tint": "red", "text": "Loss in Pohya" }
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [1141, 214],
+      "text": "Each shard stands for the word “lid”.",
+      "size": 19,
+      "style": "caption",
+      "tint": "ink"
+    },
+    {
+      "mark": "text",
+      "at": [1141, 244],
+      "text": "The poem gives no measure.",
+      "size": 19,
       "style": "caption",
       "tint": "ink"
     },
     {
       "mark": "card",
       "id": "lid",
-      "box": [559, 142.5, 282, 79],
+      "box": [559, 191.5, 282, 75],
       "title": "The coloured lid",
       "text": "Rune XLIII",
       "size": 28,
@@ -33,13 +107,13 @@
       "name": "The coloured lid",
       "books": ["Kalevala"],
       "locator": "Rune XLIII · L22119–22149 and L22220–22239",
-      "refs": [0],
+      "refs": [0, 4],
       "note": "Select each account in turn. Crawford names the lid at the bottom of the sea, in fragments drifting to Wainola and in Louhi’s possession. No passage specifies how much she takes."
     },
     {
       "mark": "card",
       "id": "deep",
-      "box": [91, 273.5, 336, 57],
+      "box": [91, 294, 336, 50],
       "title": "The sea",
       "size": 34,
       "tint": "blue",
@@ -47,10 +121,10 @@
       "name": "The sea",
       "books": ["Kalevala"],
       "locator": "Rune XLIII · L22119–22132",
-      "refs": [0],
+      "refs": [0, 4],
       "note": "Louhi drops the coloured lid over the red rim of the ship. The Sampo breaks in the deep. The scattered treasure enriches Ahto’s people."
     },
-    { "mark": "text", "at": [259, 356], "text": "The lid sinks", "size": 23, "style": "label", "tint": "blue" },
+    { "mark": "text", "at": [259, 370], "text": "The lid sinks", "size": 23, "style": "label", "tint": "blue" },
     {
       "mark": "link",
       "from": "lid",
@@ -62,12 +136,12 @@
       "arrow": "none",
       "tint": "blue",
       "locator": "Rune XLIII · L22119–22132",
-      "refs": [0],
+      "refs": [0, 4],
       "note": "Louhi drops the coloured lid over the red rim of the ship. The Sampo breaks in the deep. The scattered treasure enriches Ahto’s people."
     },
     {
       "mark": "text",
-      "at": [259, 393],
+      "at": [259, 404],
       "text": "XLIII   ·   22119–22132",
       "size": 17,
       "style": "heading",
@@ -76,7 +150,7 @@
     {
       "mark": "card",
       "id": "drift",
-      "box": [532, 273.5, 336, 57],
+      "box": [532, 294, 336, 50],
       "title": "Wainola",
       "size": 34,
       "tint": "teal",
@@ -84,12 +158,12 @@
       "name": "Wainola",
       "books": ["Kalevala"],
       "locator": "Rune XLIII · L22134–22149",
-      "refs": [0],
+      "refs": [0, 4],
       "note": "Wainamoinen sees pieces of the lid drifting to Wainola. He predicts seed and good fortune from the fields."
     },
     {
       "mark": "text",
-      "at": [700, 356],
+      "at": [700, 370],
       "text": "Pieces of the lid float ashore",
       "size": 23,
       "style": "label",
@@ -106,12 +180,12 @@
       "arrow": "none",
       "tint": "teal",
       "locator": "Rune XLIII · L22134–22149",
-      "refs": [0],
+      "refs": [0, 4],
       "note": "Wainamoinen sees pieces of the lid drifting to Wainola. He predicts seed and good fortune from the fields."
     },
     {
       "mark": "text",
-      "at": [700, 393],
+      "at": [700, 404],
       "text": "XLIII   ·   22134–22149",
       "size": 17,
       "style": "heading",
@@ -120,7 +194,7 @@
     {
       "mark": "card",
       "id": "north",
-      "box": [973, 273.5, 336, 57],
+      "box": [973, 294, 336, 50],
       "title": "Pohya",
       "size": 34,
       "tint": "red",
@@ -128,12 +202,12 @@
       "name": "Pohya",
       "books": ["Kalevala"],
       "locator": "Rune XLIII · L22220–22228",
-      "refs": [0],
+      "refs": [0, 4],
       "note": "Louhi takes worthless fragments home. Crawford says she carries the lid to Pohya and leaves the handle at sea. The narrator traces northern famine to this homecoming."
     },
     {
       "mark": "text",
-      "at": [1141, 356],
+      "at": [1141, 370],
       "text": "Louhi carries the lid home",
       "size": 23,
       "style": "label",
@@ -150,12 +224,12 @@
       "arrow": "none",
       "tint": "red",
       "locator": "Rune XLIII · L22220–22228",
-      "refs": [0],
+      "refs": [0, 4],
       "note": "Louhi takes worthless fragments home. Crawford says she carries the lid to Pohya and leaves the handle at sea. The narrator traces northern famine to this homecoming."
     },
     {
       "mark": "text",
-      "at": [1141, 393],
+      "at": [1141, 404],
       "text": "XLIII   ·   22220–22228",
       "size": 17,
       "style": "heading",
@@ -374,7 +448,7 @@
       "name": "Ahto’s wealth",
       "books": ["Kalevala"],
       "locator": "Rune XLIII · L22119–22132",
-      "refs": [0],
+      "refs": [0, 4],
       "note": "The treasure scatters in the Alue waters. The narrator says the people of Ahto will always have riches."
     },
     {
@@ -397,13 +471,13 @@
       "name": "A prayer for plenty",
       "books": ["Kalevala"],
       "locator": "Rune XLIII · L22230–22250",
-      "refs": [0],
+      "refs": [0, 4],
       "note": "The singer gathers pieces of the coloured lid near the fog-point and asks Ukko for peace and plenty. The harvest is still a hope."
     },
     {
       "mark": "text",
       "at": [700, 710],
-      "text": "May the seed sprout.",
+      "text": "He asks Ukko for plenty.",
       "size": 23,
       "style": "caption",
       "tint": "teal"
@@ -420,7 +494,7 @@
       "name": "Famine in the north",
       "books": ["Kalevala"],
       "locator": "Rune XLIII · L22220–22228",
-      "refs": [0],
+      "refs": [0, 4],
       "note": "Louhi takes worthless fragments home. Crawford says she carries the lid to Pohya and leaves the handle at sea. The narrator traces northern famine to this homecoming."
     },
     {
@@ -434,33 +508,71 @@
     { "mark": "rule", "points": [[67,765], [1333,765]], "tint": "gold", "weight": 1.6, "line": "solid" },
     {
       "mark": "card",
+      "id": "threat",
+      "box": [73.5, 794, 371, 74],
+      "title": "Louhi’s reply",
+      "text": "XLIII   ·   22155–22180",
+      "size": 23,
+      "tint": "red",
+      "shape": "page",
+      "name": "Louhi’s reply",
+      "books": ["Kalevala"],
+      "locator": "Rune XLIII · L22155–22180",
+      "refs": [0, 4],
+      "note": "Louhi answers the singer’s hopes with threats against the crops, the cattle and the people. She names the bear and nine diseases."
+    },
+    {
+      "mark": "card",
+      "id": "tidings",
+      "box": [511, 794, 378, 74],
+      "title": "News reaches Louhi",
+      "text": "XLV   ·   22605–22616",
+      "size": 23,
+      "tint": "teal",
+      "shape": "page",
+      "name": "News reaches Louhi",
+      "books": ["Kalevala"],
+      "locator": "Rune XLV · L22605–22616",
+      "refs": [0, 5],
+      "note": "The northern hostess hears that Wainola prospers through the remnants of the Sampo and its lid. This later report gives no count of the pieces."
+    },
+    {
+      "mark": "card",
       "id": "future",
-      "box": [78.5, 800, 377, 90],
+      "box": [955.5, 794, 371, 74],
       "title": "The farewell",
-      "text": "Rune L   ·   25260–25273",
-      "size": 25,
+      "text": "L   ·   25260–25273",
+      "size": 23,
       "tint": "ink",
       "shape": "page",
       "name": "The farewell",
       "books": ["Kalevala"],
       "locator": "Rune L · L25260–25273",
-      "refs": [0],
+      "refs": [0, 6],
       "note": "Wainamoinen sings of a day when Suomi will need him to bring back the Sampo. His ship is sailing away."
     },
     {
       "mark": "text",
-      "at": [890, 828],
-      "text": "One day Suomi may need the Sampo again.",
-      "size": 26,
+      "at": [259, 903],
+      "text": "She threatens the harvest.",
+      "size": 20,
       "style": "caption",
-      "tint": "ink"
+      "tint": "red"
     },
     {
       "mark": "text",
-      "at": [890, 874],
-      "text": "The singer sails away.",
-      "size": 25,
-      "style": "label",
+      "at": [700, 903],
+      "text": "Wainola prospers from the pieces.",
+      "size": 20,
+      "style": "caption",
+      "tint": "teal"
+    },
+    {
+      "mark": "text",
+      "at": [1141, 903],
+      "text": "The singer imagines a return.",
+      "size": 20,
+      "style": "caption",
       "tint": "ink"
     }
   ]

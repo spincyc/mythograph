@@ -1,20 +1,35 @@
 {
   "title": "Kalevala",
-  "sources": ["https://www.gutenberg.org/cache/epub/5186/pg5186.txt"],
-  "limits": "The strokes trace separate journeys in Crawford’s Runes X, XLII, XLIII and L. Pohya and Pohyola name the same northern home here. The poem gives no measure of the lid that Louhi carries.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/5186/pg5186.txt",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes I–II, Ilmatar’s son, the spared birch and the sowing of barley.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes III–VI, Youkahainen’s ransom, Aino’s death and the ambush.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes VII–IX, the eagle’s rescue, Louhi’s terms and the axe wound.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Rune X, the flight from the fir, the forging, the locks and the daughter’s answer.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XVI–XIX, the words for the boat and the rival suitors.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XX–XXV, the wedding, the bride’s departure and the welcome in Wainola.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XXVI–XXX, the uninvited guest, the island refuge and the frost.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XXXI–XXXIII, the brothers’ feud, Kullervo’s sale and the broken knife.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XXXIX–XLI, the voyage and the pike-bone harp.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Rune XLII, the division refused, the plough and the empty chamber.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Rune XLIII, the eagle’s attack, the scattered lid and the prayer for plenty.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Runes XLVII–XLIX, the stolen lights, the fire-fish and the release.",
+    "Elias Lönnrot, Kalevala, trans. John Martin Crawford (1888), Rune L, Mariatta’s son, the judgment and the singer’s farewell."
+  ],
+  "limits": "Follow the journeys separately. Bearings and distances are schematic. Breaks mark stretches of road or sea omitted from the drawing. The island of the lights in XLIX stands apart from the Sampo’s mountain. Both have copper, but Crawford leaves their relationship open. Pohya and Pohyola name the same northern home here. The poem gives no measure of the lid that Louhi carries.",
   "routes": [
     {
       "name": "Ilmarinen",
       "note": "How did the lid reach the sea? In Rune X a storm carries its maker north.",
-      "refs": [0],
-      "stops": ["The singer’s fir", "Northern woods"],
+      "refs": [0, 4],
+      "stops": ["The singer’s fir", "Northern woods", "Pohya", "The forge", "Pohya", "Wainola meadows"],
       "visits": [
         {
           "id": "smith/tree",
           "place": "The singer’s fir",
           "label": "The moon in a fir",
           "locator": "Rune X · L5367–5390",
-          "refs": [0],
+          "refs": [0, 4],
           "note": "Ilmarinen climbs for the moon and the Great Bear. The tree mocks him."
         },
         {
@@ -22,8 +37,40 @@
           "place": "Northern woods",
           "label": "A ship of air",
           "locator": "Rune X · L5391–5417",
-          "refs": [0],
+          "refs": [0, 4],
           "note": "The wind takes the smith out of the branches and lands him near the woods of Pohyola."
+        },
+        {
+          "id": "smith/north",
+          "place": "Pohya",
+          "label": "In the courtyard",
+          "locator": "Rune X · L5421–5435",
+          "refs": [0, 4],
+          "note": "Louhi asks how he arrived without alerting her dogs."
+        },
+        {
+          "id": "smith/forge",
+          "place": "The forge",
+          "label": "A stone for the smithy",
+          "locator": "Rune X · L5518–5548",
+          "refs": [0, 4],
+          "note": "He finds no workshop and builds his own by a many-coloured rock on the border."
+        },
+        {
+          "id": "smith/answer",
+          "place": "Pohya",
+          "label": "A bride stays home",
+          "locator": "Rune X · L5690–5721",
+          "refs": [0, 4],
+          "note": "The daughter asks who will answer the cuckoo if she goes. She wants her freedom and fears that nobody will gather the harvest or the berries."
+        },
+        {
+          "id": "smith/meadows",
+          "place": "Wainola meadows",
+          "label": "A copper boat",
+          "locator": "Rune X · L5750–5763",
+          "refs": [0, 4],
+          "note": "Louhi sends a north wind with the boat that brings the smith back alone to the meadows."
         }
       ],
       "major": true
@@ -31,7 +78,7 @@
     {
       "name": "The Sampo",
       "note": "Runes X, XLII and XLIII. The mountain holds the Sampo until a plough frees the roots. A ship carries it away.",
-      "refs": [0],
+      "refs": [0, 4, 10, 11],
       "stops": ["The forge", "Copper mountain", "Waiting ship", "Alue waters"],
       "visits": [
         {
@@ -39,7 +86,7 @@
           "place": "The forge",
           "label": "A rocking lid",
           "locator": "Rune X · L5658–5676",
-          "refs": [0],
+          "refs": [0, 4],
           "note": "Ilmarinen finishes the Sampo. It makes flour, salt and money as the coloured lid rocks."
         },
         {
@@ -47,7 +94,7 @@
           "place": "Copper mountain",
           "label": "Nine locks",
           "locator": "Rune X · L5678–5688",
-          "refs": [0],
+          "refs": [0, 4],
           "note": "Louhi secures the Sampo behind nine locks. Of the three roots, one runs beneath the mountain, another beneath the seabed and a third beneath the dwelling."
         },
         {
@@ -55,7 +102,7 @@
           "place": "Waiting ship",
           "label": "The roots give way",
           "locator": "Rune XLII · L21453–21482",
-          "refs": [0],
+          "refs": [0, 10],
           "note": "After Lemminkainen ploughs around the roots with an ox, Wainamoinen hides the Sampo in the waiting ship."
         },
         {
@@ -63,7 +110,7 @@
           "place": "Alue waters",
           "label": "The lid sinks",
           "locator": "Rune XLIII · L22119–22132",
-          "refs": [0],
+          "refs": [0, 11],
           "note": "Louhi drops the coloured lid over the red rim of the ship. The Sampo breaks in the deep. The scattered treasure enriches Ahto’s people.",
           "links": [
             { "label": "Read the three accounts", "hash": "#kalevala-lid?item=deep" }
@@ -75,7 +122,7 @@
     {
       "name": "Pieces of the lid",
       "note": "Rune XLIII. The waves carry fragments to the coast where the singer sees them.",
-      "refs": [0],
+      "refs": [0, 11],
       "stops": ["Alue waters", "Wainola shore"],
       "visits": [
         {
@@ -83,7 +130,7 @@
           "place": "Alue waters",
           "label": "The Sampo breaks",
           "locator": "Rune XLIII · L22119–22132",
-          "refs": [0],
+          "refs": [0, 11],
           "note": "Louhi drops the coloured lid over the red rim of the ship. The Sampo breaks in the deep. The scattered treasure enriches Ahto’s people.",
           "links": [
             { "label": "Read the three accounts", "hash": "#kalevala-lid?item=deep" }
@@ -94,7 +141,7 @@
           "place": "Wainola shore",
           "label": "A harvest foretold",
           "locator": "Rune XLIII · L22134–22149",
-          "refs": [0],
+          "refs": [0, 11],
           "note": "Wainamoinen sees pieces of the lid drifting to Wainola. He predicts seed and good fortune from the fields.",
           "links": [
             { "label": "Read the three accounts", "hash": "#kalevala-lid?item=drift" }
@@ -105,16 +152,48 @@
     },
     {
       "name": "Louhi",
-      "note": "Rune XLIII. The account follows Louhi home after the struggle at sea. Crawford leaves her means of return open.",
-      "refs": [0],
-      "stops": ["Alue waters", "Pohya"],
+      "note": "The crane’s cries rouse Pohyola in XLII. Louhi goes to sea in a ship and continues as an eagle in XLIII. Crawford leaves her means of return open.",
+      "refs": [0, 10, 11],
+      "stops": ["Pohya", "Copper mountain", "Waiting ship", "New reef", "Alue waters", "Pohya"],
       "visits": [
+        {
+          "id": "louhi/alarm",
+          "place": "Pohya",
+          "label": "The alarm",
+          "locator": "Rune XLII · L21596–21617",
+          "refs": [0, 10],
+          "note": "A crane wakes the Northland. Louhi counts her cattle and checks the stores before looking for the Sampo."
+        },
+        {
+          "id": "louhi/mount",
+          "place": "Copper mountain",
+          "label": "Broken hinges",
+          "locator": "Rune XLII · L21623–21636",
+          "refs": [0, 10],
+          "note": "The broken locks and empty chamber tell Louhi what the visitors took."
+        },
+        {
+          "id": "louhi/ship",
+          "place": "Waiting ship",
+          "label": "Louhi musters an army",
+          "locator": "Rune XLIII · L21876–21890",
+          "refs": [0, 11],
+          "note": "Louhi assembles archers and swordsmen and sets off in her mightiest warship. The drawing uses the same landing as the departing heroes."
+        },
+        {
+          "id": "louhi/reef",
+          "place": "New reef",
+          "label": "A broken rudder",
+          "locator": "Rune XLIII · L21972–22020",
+          "refs": [0, 11],
+          "note": "The singer raises a reef from the sea. Louhi makes an eagle’s body from the wreck and turns the rudder into a tail."
+        },
         {
           "id": "louhi/sea",
           "place": "Alue waters",
           "label": "One talon",
           "locator": "Rune XLIII · L22119–22132",
-          "refs": [0],
+          "refs": [0, 11],
           "note": "The eagle seizes the Sampo with one talon. The coloured lid falls to the bottom."
         },
         {
@@ -122,7 +201,7 @@
           "place": "Pohya",
           "label": "The lid goes north",
           "locator": "Rune XLIII · L22220–22228",
-          "refs": [0],
+          "refs": [0, 11],
           "note": "Louhi takes worthless fragments home. Crawford says she carries the lid to Pohya and leaves the handle at sea. The narrator traces northern famine to this homecoming.",
           "links": [
             { "label": "Read the three accounts", "hash": "#kalevala-lid?item=north" }
@@ -132,9 +211,448 @@
       "major": true
     },
     {
+      "name": "Aino",
+      "note": "Rune IV follows her from the cottage to the storehouse and down to the sea. The rock where she sits overnight and the rock she swims to are separate.",
+      "refs": [0, 2],
+      "stops": ["Aino’s home", "Hill storehouse", "Sandy shore", "Aino’s rock"],
+      "visits": [
+        {
+          "id": "aino/cottage",
+          "place": "Aino’s home",
+          "label": "The ornaments",
+          "locator": "Rune IV · L2683–2695 and L2735–2749",
+          "refs": [0, 2],
+          "note": "Having thrown her ornaments away, Aino runs home. Her family wants to know why she is crying."
+        },
+        {
+          "id": "aino/storehouse",
+          "place": "Hill storehouse",
+          "label": "Six lids",
+          "locator": "Rune IV · L2936–2948",
+          "refs": [0, 2],
+          "note": "She leaves her mother for the storehouse on the mountain and opens the largest box. Inside she finds girdles and silk dresses."
+        },
+        {
+          "id": "aino/sand",
+          "place": "Sandy shore",
+          "label": "A night on the shore",
+          "locator": "Rune IV · L2990–3023",
+          "refs": [0, 2],
+          "note": "After three days she reaches the sandy edge of the sea. At dawn she sees swimmers and leaves her clothes and jewels on shore."
+        },
+        {
+          "id": "aino/rock",
+          "place": "Aino’s rock",
+          "label": "A stone of many colours",
+          "locator": "Rune IV · L3025–3045",
+          "refs": [0, 2],
+          "note": "She swims out to a shining stone. It sinks as she tries to rest on it and she drowns."
+        }
+      ],
+      "major": true
+    },
+    {
+      "name": "The singer and the eagle",
+      "note": "The eagle of Rune VII repays a kindness from II and delivers the singer to the very coast where he will pledge the smith’s labour.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["Wainola meadows", "Bay of Luotola", "Open sea", "Northern cape", "Pohya"],
+      "visits": [
+        {
+          "id": "rescue/meadows",
+          "place": "Wainola meadows",
+          "label": "The birch spared",
+          "locator": "Rune II · L1791–1838 · Rune VI · L3573–3584",
+          "refs": [0, 1, 2],
+          "note": "An eagle helps the singer clear the ground after he spares a birch for the birds. Later the singer rides out over the meadows and the sea."
+        },
+        {
+          "id": "rescue/bay",
+          "place": "Bay of Luotola",
+          "label": "The wounded horse",
+          "locator": "Rune VI · L3764–3782 · Rune VII · L3894–3912",
+          "refs": [0, 2, 3],
+          "note": "Youkahainen’s third arrow strikes the horse. The singer later places the ambush near Youkola’s river in the bay of Luotola."
+        },
+        {
+          "id": "rescue/open",
+          "place": "Open sea",
+          "label": "Adrift",
+          "locator": "Rune VII · L3914–3927 and L3937–3958",
+          "refs": [0, 3],
+          "note": "Storms have swept the singer out to sea. The eagle remembers the birch and offers him its back."
+        },
+        {
+          "id": "rescue/cape",
+          "place": "Northern cape",
+          "label": "A lonely promontory",
+          "locator": "Rune VII · L3959–3977",
+          "refs": [0, 3],
+          "note": "The eagle leaves him injured and weeping on the shore of Sariola."
+        },
+        {
+          "id": "rescue/north",
+          "place": "Pohya",
+          "label": "Shelter and terms",
+          "locator": "Rune VII · L4087–4106 and L4185–4226",
+          "refs": [0, 3],
+          "note": "Louhi rows him to her own house. Once he has rested, their bargain turns on finding someone to make the Sampo."
+        }
+      ],
+      "major": true
+    },
+    {
+      "name": "The suitor by water",
+      "note": "In XVIII Annikki questions the singer’s purpose and tells her brother, the rival suitor. The boat he decks so splendidly counts against him.",
+      "refs": [0, 5],
+      "stops": ["Wainola", "Scarlet bridge", "Bay of Lempo", "Pohya"],
+      "visits": [
+        {
+          "id": "boat/home",
+          "place": "Wainola",
+          "label": "Blue and scarlet",
+          "locator": "Rune XVIII · L9583–9608",
+          "refs": [0, 5],
+          "note": "Wainamoinen dresses the vessel with gold and silver and sails north in search of Louhi’s daughter."
+        },
+        {
+          "id": "boat/bridge",
+          "place": "Scarlet bridge",
+          "label": "The watcher",
+          "locator": "Rune XVIII · L9623–9634 and L9688–9699 and L9775–9787",
+          "refs": [0, 5],
+          "note": "Annikki stands on the scarlet bridge washing linen. As the vessel comes within hailing distance she presses the singer until he admits his purpose."
+        },
+        {
+          "id": "boat/lempo",
+          "place": "Bay of Lempo",
+          "label": "Louhi spots him",
+          "locator": "Rune XVIII · L10241–10255",
+          "refs": [0, 5],
+          "note": "Louhi tells her daughter that the singer has sailed the bay with his treasures."
+        },
+        {
+          "id": "boat/north",
+          "place": "Pohya",
+          "label": "A refusal",
+          "locator": "Rune XVIII · L10306–10347",
+          "refs": [0, 5],
+          "note": "He goes from the beach to the guest room. The maiden refuses a husband who would bring the storms of the sea with him."
+        }
+      ],
+      "major": true
+    },
+    {
+      "name": "The smith and his bride",
+      "note": "The smith travels the snowy coast in XVIII. He and his bride return by the highway in XXIV.",
+      "refs": [0, 5, 6],
+      "stops": ["Home smithy", "Pohya", "Honey-inlet", "Sandy Mountain", "Home smithy"],
+      "visits": [
+        {
+          "id": "bride/smithy",
+          "place": "Home smithy",
+          "label": "Annikki brings word",
+          "locator": "Rune XVIII · L9789–9805 and L9840–9859",
+          "refs": [0, 5],
+          "note": "The smith is making a silver-trimmed bench when his sister brings the news of his rival."
+        },
+        {
+          "id": "bride/north",
+          "place": "Pohya",
+          "label": "The two suitors",
+          "locator": "Rune XVIII · L10018–10058 and L10256–10286 · Rune XIX · L10728–10741",
+          "refs": [0, 5],
+          "note": "He drives a sledge up the snow-covered coast. The daughter chooses him and after three tasks Louhi agrees."
+        },
+        {
+          "id": "bride/inlet",
+          "place": "Honey-inlet",
+          "label": "The descent",
+          "locator": "Rune XXIV · L14023–14031",
+          "refs": [0, 6],
+          "note": "The bridal sledge rattles down the banks by Honey-inlet."
+        },
+        {
+          "id": "bride/sandy",
+          "place": "Sandy Mountain",
+          "label": "Stones on the road",
+          "locator": "Rune XXIV · L14030–14040",
+          "refs": [0, 6],
+          "note": "On Sandy Mountain stones roll from the highway as the sledge speeds on."
+        },
+        {
+          "id": "bride/return",
+          "place": "Home smithy",
+          "label": "Furnace smoke",
+          "locator": "Rune XXIV · L14041–14058",
+          "refs": [0, 6],
+          "note": "On the third evening the smoke of his smithy comes into view."
+        }
+      ],
+      "major": true
+    },
+    {
+      "name": "The uninvited guest",
+      "note": "Ahti rides to the wedding, escapes as an eagle and sails for the island his mother remembers. Finding the way home takes more than recognising the coast.",
+      "refs": [0, 6, 7],
+      "stops": [
+        "Ahti’s island", "Serpent fence", "Pohya", "Ahti’s island", "Isle of Refuge", "Ahti’s island",
+        "Hidden cabin"
+      ],
+      "visits": [
+        {
+          "id": "ahti/ahti",
+          "place": "Ahti’s island",
+          "label": "A place left out",
+          "locator": "Rune XX · L11578–11614 · Rune XXVI · L14764–14793 and L15139–15158",
+          "refs": [0, 6, 7],
+          "note": "Louhi excludes the islander. He hears the sledges and rides to the wedding despite his mother’s warning."
+        },
+        {
+          "id": "ahti/wall",
+          "place": "Serpent fence",
+          "label": "The serpent wall",
+          "locator": "Rune XXVI · L15351–15384",
+          "refs": [0, 7],
+          "note": "Serpents wind around the spears on the fence. The ancestral sword opens a breach."
+        },
+        {
+          "id": "ahti/north",
+          "place": "Pohya",
+          "label": "A killing",
+          "locator": "Rune XXVII · L15563–15582 and L15943–15964",
+          "refs": [0, 7],
+          "note": "He enters unbidden and kills the landlord of Pohyola in a duel."
+        },
+        {
+          "id": "ahti/flight",
+          "place": "Ahti’s island",
+          "label": "His father’s boat",
+          "locator": "Rune XXVIII · L16035–16041 and L16081–16097 and L16290–16306",
+          "refs": [0, 7],
+          "note": "He returns in eagle form. His mother directs him to take his father’s boat and seek his father’s former hiding place."
+        },
+        {
+          "id": "ahti/refuge",
+          "place": "Isle of Refuge",
+          "label": "A harbour offered",
+          "locator": "Rune XXIX · L16316–16343 and L16391–16418",
+          "refs": [0, 7],
+          "note": "He sails across the oceans to the Isle of Refuge. The island women welcome his boat to the sandy harbour."
+        },
+        {
+          "id": "ahti/ruins",
+          "place": "Ahti’s island",
+          "label": "The vanished cottage",
+          "locator": "Rune XXIX · L16806–16831",
+          "refs": [0, 7],
+          "note": "The landmarks are familiar but alder and juniper stand where his home used to be."
+        },
+        {
+          "id": "ahti/glen",
+          "place": "Hidden cabin",
+          "label": "Three pines",
+          "locator": "Rune XXIX · L16884–16908",
+          "refs": [0, 7],
+          "note": "At the island’s centre he finds his mother alive in a small cabin among three pines."
+        }
+      ],
+      "major": true
+    },
+    {
+      "name": "Kullervo and the herd",
+      "note": "The young man sold to the smith drives the cattle out. What comes back to the milk yard kills the bride of the earlier journey.",
+      "refs": [0, 8],
+      "stops": ["Home smithy", "Woodland grazing", "Milk yard"],
+      "visits": [
+        {
+          "id": "shepherd/smithy",
+          "place": "Home smithy",
+          "label": "The shepherd’s loaf",
+          "locator": "Rune XXXII · L17882–17918",
+          "refs": [0, 8],
+          "note": "The household puts Kullervo in charge of the cattle. The smith’s wife gives him a loaf with flint baked into the middle."
+        },
+        {
+          "id": "shepherd/pasture",
+          "place": "Woodland grazing",
+          "label": "A knife broken",
+          "locator": "Rune XXXIII · L18389–18407 and L18466–18481",
+          "refs": [0, 8],
+          "note": "In the hills he cuts the loaf and breaks the blade inherited from his mother’s people."
+        },
+        {
+          "id": "shepherd/pens",
+          "place": "Milk yard",
+          "label": "A different herd",
+          "locator": "Rune XXXIII · L18518–18536 and L18583–18602 and L18663–18671",
+          "refs": [0, 8],
+          "note": "He drives wolves and bears home. They attack the smith’s wife at milking time and she dies in the enclosure."
+        }
+      ],
+      "major": true
+    },
+    {
+      "name": "The three voyagers",
+      "note": "Two men launch the ship in XXXIX. Three arrive to claim a share in XLII. The crossing between the point and the landing compresses the river and lake journey of XL.",
+      "refs": [0, 9, 10, 11],
+      "stops": ["Wainola", "Hunger-point", "Waiting ship", "Pohya", "Copper mountain", "Waiting ship", "Alue waters"],
+      "visits": [
+        {
+          "id": "crew/home",
+          "place": "Wainola",
+          "label": "The waiting vessel",
+          "locator": "Rune XXXIX · L20407–20424 and L20516–20521 and L20579–20596",
+          "refs": [0, 9],
+          "note": "The singer and smith find a ship lamenting on the sand. The singer launches her and the smith sets the pace at the oars."
+        },
+        {
+          "id": "crew/hunger",
+          "place": "Hunger-point",
+          "label": "A third man",
+          "locator": "Rune XXXIX · L20592–20606 and L20643–20672",
+          "refs": [0, 9],
+          "note": "At a deserted village near Hunger-point, Lemminkainen recognises the pair and joins them, bringing aspen floats."
+        },
+        {
+          "id": "crew/ship",
+          "place": "Waiting ship",
+          "label": "The landing",
+          "locator": "Rune XL · L20788–20824 and L20872–20884 · Rune XLII · L21320–21346",
+          "refs": [0, 9, 10],
+          "note": "After rapids and an encounter with the great pike on a lake, the company sails to the copper rollers of Pohyola and hauls the ship ashore."
+        },
+        {
+          "id": "crew/north",
+          "place": "Pohya",
+          "label": "An equal portion",
+          "locator": "Rune XLII · L21348–21377",
+          "refs": [0, 10],
+          "note": "The singer asks to divide the Sampo. Louhi’s refusal turns a request into a threat."
+        },
+        {
+          "id": "crew/mount",
+          "place": "Copper mountain",
+          "label": "The gates",
+          "locator": "Rune XLII · L21406–21431",
+          "refs": [0, 10],
+          "note": "While the people sleep, song brings down the pillars and the smith oils the locks."
+        },
+        {
+          "id": "crew/aboard",
+          "place": "Waiting ship",
+          "label": "A plough succeeds",
+          "locator": "Rune XLII · L21453–21482",
+          "refs": [0, 10],
+          "note": "Lemminkainen ploughs around the roots before the singer can stow the treasure."
+        },
+        {
+          "id": "crew/sea",
+          "place": "Alue waters",
+          "label": "A treasure lost",
+          "locator": "Rune XLIII · L22119–22132",
+          "refs": [0, 11],
+          "note": "Louhi seizes the Sampo from the ship. It breaks when the coloured lid falls into the sea.",
+          "links": [
+            { "label": "Read the three accounts", "hash": "#kalevala-lid?item=deep" }
+          ]
+        }
+      ],
+      "major": true
+    },
+    {
+      "name": "The singer seeks the lights",
+      "note": "In XLIX the singer can cross a river as a fish and split a pillar with a sword. He cannot open the doors to the sun and moon.",
+      "refs": [0, 12],
+      "stops": ["Wainola meadows", "River mouth", "Pohya", "Island of light", "Home smithy"],
+      "visits": [
+        {
+          "id": "sun/meadows",
+          "place": "Wainola meadows",
+          "label": "Alder chips",
+          "locator": "Rune XLIX · L24328–24349 and L24361–24377",
+          "refs": [0, 12],
+          "note": "The singer consults alder chips about the missing lights. He sets out to bring them back to Wainola’s fields."
+        },
+        {
+          "id": "sun/mouth",
+          "place": "River mouth",
+          "label": "Smoke by the water",
+          "locator": "Rune XLIX · L24379–24403",
+          "refs": [0, 12],
+          "note": "When no ferry comes he makes a fire. Louhi sees the smoke where the river runs into the sea."
+        },
+        {
+          "id": "sun/north",
+          "place": "Pohya",
+          "label": "A pike crosses",
+          "locator": "Rune XLIX · L24424–24450",
+          "refs": [0, 12],
+          "note": "He swims the river in the form of a pike and resumes his human shape before entering Louhi’s house."
+        },
+        {
+          "id": "sun/pillar",
+          "place": "Island of light",
+          "label": "A ray of sunlight",
+          "locator": "Rune XLIX · L24511–24533 and L24552–24557",
+          "refs": [0, 12],
+          "note": "On a green island the singer sees light through a crevice in a stone pillar. He splits the pillar but the doors resist his magic."
+        },
+        {
+          "id": "sun/smithy",
+          "place": "Home smithy",
+          "label": "Tools requested",
+          "locator": "Rune XLIX · L24559–24568 and L24589–24609",
+          "refs": [0, 12],
+          "note": "Back home the singer asks Ilmarinen for a trident, rings, keys, bars and hammers."
+        }
+      ],
+      "major": true
+    },
+    {
+      "name": "Louhi at the smith’s window",
+      "note": "The visitor who learns what the smith is making returns in another shape to tell him what has changed.",
+      "refs": [0, 12],
+      "stops": ["Pohya", "Home smithy", "Island of light", "Home smithy"],
+      "visits": [
+        {
+          "id": "dove/north",
+          "place": "Pohya",
+          "label": "A second flight",
+          "locator": "Rune XLIX · L24611–24618",
+          "refs": [0, 12],
+          "note": "Louhi puts on wings and flies over the waters of Pohya toward Wainola."
+        },
+        {
+          "id": "dove/smithy",
+          "place": "Home smithy",
+          "label": "An eagle at the window",
+          "locator": "Rune XLIX · L24620–24648",
+          "refs": [0, 12],
+          "note": "The smith tells the bird he is forging a collar to bind Louhi to a rock."
+        },
+        {
+          "id": "dove/pillar",
+          "place": "Island of light",
+          "label": "The doors unlocked",
+          "locator": "Rune XLIX · L24650–24661",
+          "refs": [0, 12],
+          "note": "Fearing disaster, Louhi flies home and unlocks the portals that hold the sun and moon."
+        },
+        {
+          "id": "dove/news",
+          "place": "Home smithy",
+          "label": "A dove brings news",
+          "locator": "Rune XLIX · L24663–24688",
+          "refs": [0, 12],
+          "note": "Returning as a dove, Louhi announces that the lights are free. The smith steps outside to see them."
+        }
+      ],
+      "major": true
+    },
+    {
       "name": "Wainamoinen",
       "note": "Rune L. A fresh departure to the west. The future return belongs to his song.",
-      "refs": [0],
+      "refs": [0, 13],
       "stops": ["Wainola", "Far horizon"],
       "visits": [
         {
@@ -142,7 +660,7 @@
           "place": "Wainola",
           "label": "His farewell",
           "locator": "Rune L · L25255–25273",
-          "refs": [0],
+          "refs": [0, 13],
           "note": "Wainamoinen sings of a day when Suomi will need him to bring back the Sampo. His ship is sailing away.",
           "links": [
             { "label": "Read the three accounts", "hash": "#kalevala-lid?item=future" }
@@ -153,7 +671,7 @@
           "place": "Far horizon",
           "label": "At anchor",
           "locator": "Rune L · L25275–25288",
-          "refs": [0],
+          "refs": [0, 13],
           "note": "The singer reaches a purple harbour at the horizon and anchors there."
         }
       ],

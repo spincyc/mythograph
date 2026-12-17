@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,322 events and 1177 links each have a locator and at least one source. The 77 genealogies have 1815 cards and 659 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4493 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,491 events and 1203 links each have a locator and at least one source. The 77 genealogies have 1911 cards and 659 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4517 indexed stops.
 
 <!-- /guide -->
 
@@ -141,7 +141,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Elder Race | [chronicle · 23](../data/elder-race-timeline/geography.json) | — | [board · Who hears?](../data/elder-race-voices/map.json) | — |
 | The Empty Throne | [chronicle · 36](../data/empty-throne-timeline/geography.json) | [13 / 0 / 11](../data/empty-throne-kin/geography.json) | [board · Who gets the last word?](../data/empty-throne-claims/map.json) | — |
 | The Faerie Queene | [warp · narrative · 22](../data/faerie-queene-timeline/geography.json) | [11 / 2 / 7](../data/faerie-queene-kin/geography.json) | [board · At the porch](../data/faerie-queene-endings/map.json) | — |
-| The Final Architecture | [chronicle · 27](../data/final-architecture-timeline/geography.json) | — | [board · At the limit of sight](../data/final-architecture-signals/map.json) | — |
+| The Final Architecture | [chronicle · 69](../data/final-architecture-timeline/geography.json) | — | [board · At the limit of sight](../data/final-architecture-signals/map.json) | — |
 | The Fionavar Tapestry | [warp · narrative · 28](../data/fionavar-timeline/geography.json) | [12 / 0 / 8](../data/fionavar-kin/geography.json) | [board · Out of sight](../data/fionavar-voices/map.json) | — |
 | The Gallic War | [chronicle · 22](../data/gallic-war-timeline/geography.json) | — | [itinerary · The two Gergovias](../data/gallic-war-itinerary/map.json) | — |
 | Tristram Shandy | [chronicle · 29](../data/gatsby-shandy-sterne-timeline/geography.json) | — | [board · A blush in advance](../data/gatsby-shandy-sterne/map.json) | — |
@@ -152,7 +152,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Histories | [chronicle · 21](../data/herodotus-timeline/geography.json) | — | [itinerary · The army divides](../data/herodotus-itinerary/map.json) | — |
 | Hierarchy | [chronicle · 28](../data/hierarchy-timeline/geography.json) | [11 / 1 / 9](../data/hierarchy-kin/geography.json) | [board · Vis and Callidus](../data/hierarchy-witnesses/map.json) | — |
 | Ibn Battuta, Travels | [chronicle · 15](../data/ibn-battuta-timeline/geography.json) | — | [itinerary · How long did he stay?](../data/ibn-battuta-itinerary/map.json) | — |
-| Kalevala | [chronicle · 20](../data/kalevala-timeline/geography.json) | [5 / 0 / 5](../data/kalevala-kin/geography.json) | [board · Three accounts of the lid](../data/kalevala-lid/map.json) | — |
+| Kalevala | [chronicle · 72](../data/kalevala-timeline/geography.json) | [28 / 5 / 15](../data/kalevala-kin/geography.json) | [board · Three accounts of the lid](../data/kalevala-lid/map.json) | — |
 | Kebra Nagast | [chronicle · 32](../data/kebra-nagast-timeline/geography.json) | — | [board · What Zadok lifts](../data/kebra-nagast/map.json) | — |
 | The Library Trilogy | [chronicle · 19](../data/library-trilogy-timeline/geography.json) | [16 / 0 / 14](../data/library-trilogy-kin/geography.json) | [board · What can they tell?](../data/library-trilogy-witnesses/map.json) | — |
 | The Locked Tomb | [chronicle · 25](../data/locked-tomb-timeline/geography.json) | — | [board · Whose hands?](../data/locked-tomb-voices/map.json) | — |
@@ -160,7 +160,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Low Town | [warp · narrative · 29](../data/low-town-timeline/geography.json) | — | [board · An alley and a name](../data/low-town-alleys/map.json) | — |
 | The Lusiads | [warp · narrative · 22](../data/lusiads-timeline/geography.json) | — | [itinerary · Who goes ashore?](../data/lusiads-itinerary/map.json) | — |
 | The Four Branches of the Mabinogi | [chronicle · 28](../data/mabinogion-timeline/geography.json) | [13 / 4 / 6](../data/mabinogion-kin/geography.json) | [board · One child, two names](../data/mabinogion/map.json) | — |
-| Le Morte d’Arthur | [braid · 25](../data/malory-timeline/geography.json) | [8 / 0 / 9](../data/malory-kin/geography.json) | [board · The books at Salisbury](../data/malory/map.json) | — |
+| Le Morte d’Arthur | [braid · 58](../data/malory-timeline/geography.json) | [36 / 6 / 24](../data/malory-kin/geography.json) | [board · The books at Salisbury](../data/malory/map.json) | — |
 | The Travels of Sir John Mandeville | [chronicle · 16](../data/mandeville-timeline/geography.json) | — | [itinerary · In sight before arrival](../data/mandeville-itinerary/map.json) | — |
 | The Book of Ser Marco Polo | [chronicle · 17](../data/marco-polo-timeline/geography.json) | — | [itinerary · Who stayed a year?](../data/marco-polo-itinerary/map.json) | — |
 | Martín Fierro | [chronicle · 15](../data/martin-fierro-timeline/geography.json) | — | [itinerary · Companions at the crossing](../data/martin-fierro-itinerary/map.json) | — |
@@ -168,7 +168,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Moll Flanders | [chronicle · 31](../data/moll-flanders-timeline/geography.json) | — | [itinerary · Eight years on either side](../data/moll-flanders-itinerary/map.json) | — |
 | Orlando Furioso | [chronicle · 42](../data/orlando-furioso-timeline/geography.json) | [11 / 4 / 1](../data/orlando-furioso-kin/geography.json) | [board · The borrowed face](../data/orlando-furioso-ring/map.json) | — |
 | Os Sertões | [chronicle · 19](../data/os-sertoes-timeline/geography.json) | — | [itinerary · Who reaches the square?](../data/os-sertoes-itinerary/map.json) | — |
-| Paradise Lost | [warp · narrative · 28](../data/paradise-lost-timeline/geography.json) | [4 / 2 / 1](../data/paradise-lost-kin/geography.json) | [board · One road, twice told](../data/paradise-lost-bridge/map.json) | — |
+| Paradise Lost | [warp · narrative · 50](../data/paradise-lost-timeline/geography.json) | [25 / 6 / 14](../data/paradise-lost-kin/geography.json) | [board · One road, twice told](../data/paradise-lost-bridge/map.json) | — |
 | The Pilgrim’s Progress | [chronicle · 32](../data/pilgrims-progress-timeline/geography.json) | [14 / 5 / 4](../data/pilgrims-progress-kin/geography.json) | [board · Who gets through?](../data/pilgrims-progress-crossings/map.json) | — |
 | Vālmīki’s Rāmāyaṇa | [warp · narrative · 29](../data/ramayana-timeline/geography.json) | [17 / 4 / 12](../data/ramayana-kin/geography.json) | [board · A pause in the telling](../data/ramayana-flight/map.json) | — |
 | Reamde and Fall | [chronicle · 22](../data/reamde-and-fall-timeline/geography.json) | — | [board · Late recognition](../data/reamde-and-fall/map.json) · [itinerary · Two nights with Richard](../data/reamde-and-fall-itinerary/map.json) | — |
@@ -214,7 +214,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Dogs of War | [chronicle · 16](../data/dogs-of-war-timeline/geography.json) | — | [board · Who is the enemy?](../data/dogs-of-war/map.json) | — |
 | The Hyena and the Hawk | [chronicle · 21](../data/echoes-of-the-fall-basin-timeline/geography.json) | [4 / 0 / 3](../data/echoes-of-the-fall-basin-kin/geography.json) | [board · Two farewells](../data/echoes-of-the-fall-basin-farewells/map.json) | — |
 | The Expert System | [chronicle · 27](../data/expert-system-timeline/geography.json) | — | [board · Who belongs?](../data/expert-system/map.json) | — |
-| Salvation’s Child | [chronicle · 19](../data/final-architecture-child-timeline/geography.json) | — | [board · One page turn](../data/final-architecture-child/map.json) | — |
+| Salvation’s Child | [chronicle · 39](../data/final-architecture-child-timeline/geography.json) | — | [board · One page turn](../data/final-architecture-child/map.json) | — |
 | Tomorrow, the Killing | [warp · narrative · 32](../data/low-town-locket-timeline/geography.json) | [13 / 1 / 15](../data/low-town-locket-kin/geography.json) | [board · A promise withheld](../data/low-town-locket/map.json) | — |
 | She Who Waits | [chronicle · 35](../data/low-town-tin-timeline/geography.json) | [14 / 1 / 14](../data/low-town-tin-kin/geography.json) | [board · A name for the disks](../data/low-town-tin/map.json) | — |
 | Days of Shattered Faith | [chronicle · 16](../data/tyrant-philosophers-gate-timeline/geography.json) | — | [board · The cost of help](../data/tyrant-philosophers-gate-pay/map.json) | — |
@@ -225,11 +225,11 @@ The last column preserves additional visual questions for each work. Empty cells
 | One Hundred Years of Solitude | — | [22 / 8 / 10](../data/hundred-years-kin/geography.json) | [board · The open door](../data/hundred-years/map.json) | — |
 | Laxdæla Saga | — | [15 / 3 / 6](../data/laxdaela-kin/geography.json) | [board · Two Bollis, two debts](../data/laxdaela/map.json) | — |
 | The Oresteia | — | [8 / 2 / 3](../data/oresteia-kin/geography.json) | [board · Three choruses intervene](../data/oresteia/map.json) | — |
-| Pan Tadeusz | — | [12 / 2 / 9](../data/pan-tadeusz-kin/geography.json) | [board · A toast returned](../data/pan-tadeusz/map.json) | — |
+| Pan Tadeusz | — | [27 / 4 / 21](../data/pan-tadeusz-kin/geography.json) | [board · A toast returned](../data/pan-tadeusz/map.json) | — |
 | Parallel Lives | — | [18 / 4 / 10](../data/parallel-lives-kin/geography.json) | [board · How two Lives meet](../data/parallel-lives/map.json) | — |
 | Dream of the Red Chamber | — | [10 / 4 / 2](../data/red-chamber-kin/geography.json) | [board · Out of earshot](../data/red-chamber/map.json) | — |
 | Noli Me Tángere and El Filibusterismo | — | [16 / 1 / 15](../data/rizal-kin/geography.json) | [board · Who left the boat?](../data/rizal/map.json) | — |
-| The Theban Plays | — | [14 / 4 / 8](../data/theban-plays-kin/geography.json) | [board · Blind spots](../data/theban-plays/map.json) | — |
+| The Theban Plays | — | [23 / 5 / 14](../data/theban-plays-kin/geography.json) | [board · Blind spots](../data/theban-plays/map.json) | — |
 | Things Fall Apart | — | [12 / 3 / 7](../data/things-fall-apart-kin/geography.json) | [board · Who gets to speak?](../data/things-fall-apart/map.json) | — |
 | The Woman in White | — | — | [board · Two Women, One Name](../data/woman-in-white/map.json) | — |
 | Frankenstein | — | — | [board · Voices within Voices](../data/frankenstein/map.json) | — |

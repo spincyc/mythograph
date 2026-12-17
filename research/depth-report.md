@@ -8,11 +8,11 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 54 | 705 | 311 | 238 | 156 | 256 | 192 |
+| Current inventory | 759 | 69 | 690 | 298 | 236 | 156 | 253 | 189 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
-Open priorities count each failing sheet once. Plate findings are tracked by work. 41 current sheets need review solely because of their historical size band. The structural score counts each floor at most once. Increasing the byte count alone cannot clear a missing structural layer.
+Open priorities count each failing sheet once. Plate findings are tracked by work. 46 current sheets need review solely because of their historical size band. The structural score counts each floor at most once. Increasing the byte count alone cannot clear a missing structural layer.
 
 ## Family medians
 
@@ -23,27 +23,27 @@ Each row uses the same six metrics. A zero can mean that the family does not use
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 8 | 42 | 0 | 0 | 8 | 8 |
+| land | Current inventory | 172 | 9 | 46 | 0 | 0 | 8 | 8 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 3 | 34 | 32 | 0 | 0 | 9 |
+| timeline | Current inventory | 163 | 4 | 38 | 34 | 0 | 0 | 9 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
-| genealogy | Current inventory | 77 | 4 | 14 | 0 | 0 | 0 | 7 |
+| genealogy | Current inventory | 77 | 4 | 21 | 0 | 0 | 0 | 8 |
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
-| elevation | Current inventory | 62 | 6 | 31 | 0 | 0 | 0 | 4 |
+| elevation | Current inventory | 62 | 7 | 32 | 0 | 0 | 0 | 5 |
 | stars | Original cohort | 10 | 84 | 345 | 0 | 0 | 0 | 11 |
 | stars | Cold audit | 17 | 37 | 176 | 0 | 0 | 0 | 8 |
 | stars | Starting inventory | 17 | 37 | 176 | 0 | 0 | 0 | 8 |
-| stars | Current inventory | 17 | 37 | 176 | 0 | 0 | 0 | 8 |
+| stars | Current inventory | 17 | 37 | 176 | 0 | 0 | 0 | 9 |
 | diagram | Original cohort | 72 | 0 | 0 | 0 | 12 | 0 | 7 |
 | diagram | Cold audit | 268 | 0 | 0 | 0 | 38 | 0 | 3 |
 | diagram | Starting inventory | 268 | 0 | 0 | 0 | 40 | 0 | 3 |
-| diagram | Current inventory | 268 | 0 | 0 | 0 | 43 | 0 | 3 |
+| diagram | Current inventory | 268 | 0 | 0 | 0 | 44 | 0 | 4 |
 
 ## Changed sheets
 
@@ -78,21 +78,45 @@ Each pair gives the starting and current count. The final column shows what rema
 | `early-novels-zodiac` | 1 → 10 | 5 → 76 | 0 | 0 | 1 | 10 → 21 | 4 → 66 | 61 → 79 | 0 | Pass |
 | `early-novels-zodiac-press` | 0 | 0 | 0 | 32 → 52 | 0 | 1 → 4 | 0 | 0 | 0 | P0 |
 | `early-novels-zodiac-timeline` | 1 → 9 | 17 → 71 | 17 → 59 | 0 | 0 | 1 → 17 | 0 | 0 | 0 | P0 |
+| `final-architecture` | 6 → 12 | 14 → 52 | 0 | 0 | 0 | 7 → 11 | 8 → 40 | 0 | 2 → 0 | P1 |
+| `final-architecture-signals` | 0 | 0 | 0 | 58 | 0 | 7 → 8 | 0 | 0 | 2 → 0 | Pass |
+| `final-architecture-timeline` | 3 → 9 | 27 → 69 | 27 → 69 | 0 | 0 | 10 → 12 | 0 | 0 | 2 → 0 | P1 |
+| `kalevala` | 5 → 14 | 12 → 64 | 0 | 0 | 7 → 11 | 1 → 14 | 7 → 43 | 120 → 238 | 0 | Pass |
+| `kalevala-kin` | 0 → 6 | 0 → 43 | 0 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
+| `kalevala-lid` | 0 | 0 | 0 | 46 → 56 | 0 | 1 → 7 | 0 | 0 | 0 | P1 |
+| `kalevala-timeline` | 1 → 8 | 20 → 94 | 20 → 72 | 0 | 0 | 1 → 18 | 0 | 0 | 0 | Pass |
 | `low-town` | 1 → 9 | 5 → 61 | 0 | 0 | 0 | 2 → 7 | 4 → 47 | 172 → 273 | 0 | P1 |
 | `low-town-alleys` | 0 | 0 | 0 | 81 | 0 | 2 → 5 | 0 | 0 | 0 | P1 |
 | `low-town-return` | 1 → 8 | 6 → 62 | 0 | 0 | 0 | 1 → 7 | 5 → 41 | 238 → 355 | 0 | P1 |
 | `low-town-return-face` | 0 | 0 | 0 | 86 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
 | `low-town-return-timeline` | 1 → 5 | 17 → 70 | 17 → 32 | 0 | 0 | 1 → 8 | 0 | 0 | 0 | P0 |
 | `low-town-timeline` | 1 → 5 | 14 → 58 | 14 → 29 | 0 | 0 | 2 → 8 | 0 | 0 | 0 | P0 |
+| `malory` | 0 | 0 | 0 | 62 → 66 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
+| `malory-kin` | 0 → 6 | 0 → 38 | 0 | 0 | 0 | 1 → 16 | 0 | 0 | 0 | Pass |
+| `malory-shores` | 4 → 9 | 17 → 50 | 0 | 0 | 6 → 8 | 1 → 6 | 13 → 38 | 190 → 348 | 0 | Pass |
+| `malory-timeline` | 5 → 7 | 49 → 94 | 25 → 58 | 0 | 0 | 1 → 23 | 0 | 0 | 0 | Pass |
+| `pan-tadeusz` | 0 | 0 | 0 | 71 → 78 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
+| `pan-tadeusz-kin` | 0 → 6 | 0 → 41 | 0 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
+| `pan-tadeusz-land` | 2 → 12 | 7 → 70 | 0 | 0 | 0 → 7 | 1 → 13 | 5 → 54 | 153 → 280 | 0 | Pass |
+| `paradise-lost` | 3 → 11 | 13 → 48 | 0 | 0 | 0 | 1 → 13 | 9 → 32 | 295 → 419 | 0 | P1 |
+| `paradise-lost-bridge` | 0 | 0 | 0 | 41 → 58 | 0 | 1 → 11 | 0 | 0 | 0 | P1 |
+| `paradise-lost-kin` | 0 → 6 | 0 → 37 | 0 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
+| `paradise-lost-timeline` | 1 → 6 | 28 → 105 | 28 → 50 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | P0 |
 | `the-lions-of-al-rassan` | 1 → 9 | 5 → 48 | 0 | 0 | 3 → 6 | 1 → 8 | 4 → 39 | 122 → 130 | 0 | P1 |
 | `the-lions-of-al-rassan-kin` | 0 → 5 | 0 → 28 | 0 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | P1 |
 | `the-lions-of-al-rassan-testimony` | 0 | 0 | 0 | 29 → 55 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
 | `the-lions-of-al-rassan-timeline` | 1 → 6 | 13 → 65 | 13 → 53 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | P0 |
+| `theban-plays` | 0 | 0 | 0 | 92 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
+| `theban-plays-kin` | 0 → 7 | 0 → 45 | 0 | 0 | 0 | 1 → 9 | 0 | 0 | 0 | Pass |
+| `theban-plays-land` | 5 → 20 | 13 → 72 | 0 | 0 | 0 | 1 → 15 | 8 → 44 | 217 → 320 | 0 | Pass |
 | `written-on-the-dark` | 2 → 6 | 5 → 36 | 0 | 0 | 0 | 1 → 12 | 3 → 28 | 294 → 388 | 0 | P1 |
 | `written-on-the-dark-kin` | 0 → 6 | 0 → 27 | 0 | 0 | 0 | 1 → 29 | 0 | 0 | 0 | P1 |
 | `written-on-the-dark-score` | 0 | 0 | 0 | 66 → 72 | 0 | 1 → 4 | 0 | 0 | 0 | P0 |
 | `written-on-the-dark-timeline` | 2 → 7 | 21 → 90 | 14 → 57 | 0 | 0 | 4 → 47 | 0 | 0 | 1 → 0 | Pass |
 | `broken-empire-solomon` | 0 | 0 | 0 | 102 → 100 | 0 | 1 → 4 | 0 | 0 | 0 | P1 |
+| `final-architecture-child` | 0 | 0 | 0 | 74 | 0 | 2 → 4 | 0 | 0 | 0 | P1 |
+| `final-architecture-child-flight` | 2 → 6 | 4 → 24 | 0 | 0 | 0 | 1 → 7 | 2 → 18 | 0 | 0 | P1 |
+| `final-architecture-child-timeline` | 1 → 5 | 19 → 51 | 19 → 39 | 0 | 0 | 3 → 7 | 0 | 0 | 0 | P0 |
 | `low-town-locket` | 0 | 0 | 0 | 38 → 52 | 0 | 1 → 7 | 0 | 0 | 0 | P1 |
 | `low-town-locket-kin` | 0 → 5 | 0 → 25 | 0 | 0 | 0 | 1 → 7 | 0 | 0 | 0 | P0 |
 | `low-town-locket-study` | 1 → 8 | 8 → 63 | 0 | 0 | 0 | 1 → 7 | 7 → 46 | 211 → 361 | 0 | Pass |
