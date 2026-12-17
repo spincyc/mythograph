@@ -3,9 +3,9 @@
   "archetype": "flow",
   "preferDark": true,
   "kicker": "MYTHOGRAPH · SLOW ZONE TELEMETRY & LATENCY PLATE",
-  "subtitle": "Unannounced Freehold Transit, Revoked Clearance for Savage Landing & Camina Drummer's Delayed TSL-5 Replay (Persepolis Rising · Ch. 1)",
+  "subtitle": "Medina acts before Drummer hears the call",
   "edition": "JAMES S. A. COREY (2017)",
-  "note": "Analytical flow and witness-latency plate dissecting the opening Ring Gate transit incident in Persepolis Rising (Ch. 1, Drummer, pp. 20-25). Separates three distinct layers: (1) an unannounced Freehold ship crossing the Slow Zone and Auberon gate, driving the transit risk curve upward twice; (2) Medina traffic control revoking Savage Landing's scheduled clearance mid-communication, forcing an emergency braking burn; and (3) President Camina Drummer receiving the archived exchange aboard TSL-5 more than four hours late, under an eight to eight-and-a-half-hour command execution floor, where she considers a counterfactual disappearance that never occurred.",
+  "note": "In Persepolis Rising (ch. 1, pp. 20–25), one ship from Freehold sends the risk curve up twice, first as it enters the Slow Zone without warning and again as it leaves through the Auberon gate. Medina withdraws clearance for Savage Landing in the middle of the call. The ship brakes hard and stays outside the gate. Aboard TSL-5, President Camina Drummer hears the recording more than four hours later and wonders whether Savage Landing would have vanished had it gone through.",
   "sources": [
     "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-453-31942-4.pdf",
     "https://en.wikipedia.org/wiki/Persepolis_Rising",
@@ -25,7 +25,7 @@
   ],
   "spec": {
     "title": "INTERRUPTED CLEARANCE AT MEDINA",
-    "colophon": "Limit verified against Persepolis Rising Ch. 1 (pp. 20-25): text establishes >4h data age and 8-8.5h execution floor in this incident. The account supplies no general threshold equation, ship mass or per-gate delay. Savage Landing brakes before crossing.",
+    "colophon": "Persepolis Rising · Ch. 1, pp. 20–25 · Savage Landing brakes before the gate. By the time Drummer hears Medina’s call, the recording is more than four hours old.",
     "calendar": "Persepolis Rising · Chapter 1 (Drummer · TSL-5 & Slow Zone)",
     "spanTag": "Local Event to >4h Replay",
     "spineLabel": "INCIDENT SPINE",
@@ -57,7 +57,7 @@
         "recordLabel": "Freehold",
         "phase": "normal",
         "major": true,
-        "note": "Unannounced vessel departs Freehold outside Transport Union scheduling; origin is established only later when Drummer audits the replay."
+        "note": "A ship leaves Freehold without a slot on the Transport Union schedule. Drummer learns where it came from when she replays the call."
       },
       {
         "id": "castila-hail",
@@ -109,7 +109,7 @@
         "recordLabel": "Order reversed",
         "phase": "revoked",
         "major": true,
-        "note": "Local Medina controllers act immediately without waiting for TSL-5, reversing Savage Landing's transit permission mid-communication."
+        "note": "Medina’s controllers revoke Savage Landing’s clearance mid-call without waiting for orders from TSL-5."
       },
       {
         "id": "auberon-transit",
@@ -160,11 +160,11 @@
         "date": "8-8.5h Floor",
         "chapter": "Ch. 1 pp. 20-25",
         "weight": 1.25,
-        "eventLabel": "Audit",
+        "eventLabel": "Replay",
         "recordLabel": "Earliest execution",
         "phase": "replay",
         "major": true,
-        "note": "Earliest execution of any order from TSL-5 is 8 to 8.5 hours after a request; Drummer can audit queue fallout and counterfactual loss, never steer the crossing."
+        "note": "Drummer can replay the call and see the queue grow. Her orders could take effect no sooner than 8 to 8½ hours after the request, long after Medina has acted."
       }
     ],
     "ribbon": {
@@ -176,10 +176,10 @@
     "strands": [
       {
         "id": "savage-landing-abort",
-        "title": "Savage Landing · Aborted Approach (Safe Deceleration)",
+        "title": "Savage Landing brakes",
         "subtitle": "Castila approach halted before gate entry",
         "badges": ["No Crossing"],
-        "note": "Receiving Medina's mid-communication revocation, Savage Landing executes a hard braking burn verified in telemetry. The ship never enters the gate.",
+        "note": "Medina withdraws clearance in the middle of the call. The flight record shows Savage Landing braking hard and staying clear of the Castila gate.",
         "color": "#2f6b47",
         "waypoints": [
           { "stage": "clearance-revoked", "dx": 6, "yOffset": -26 },
@@ -207,15 +207,15 @@
         ],
         "terminal": { "kind": "zero", "text": "?" },
         "labels": [
-          { "stage": "clearance-revoked", "dx": 2, "yOffset": 43, "text": "If Savage Landing had continued", "italic": true }
+          { "stage": "clearance-revoked", "dx": -69, "yOffset": 43, "text": "If Savage Landing had continued", "italic": true }
         ]
       },
       {
         "id": "tsl5-command-window",
-        "title": "TSL-5 Command Execution Floor (8 to 8.5 Hours)",
+        "title": "Orders from TSL-5",
         "subtitle": "Light-lag bars real-time intervention by Drummer",
         "badges": ["Latency Limit"],
-        "note": "Because data arrives over four hours old at TSL-5, the earliest execution of a command sent after a request is 8 to 8.5 hours — proving Drummer's playback cursor cannot act as live gate control.",
+        "note": "For this exchange, the earliest an order could take effect is 8 to 8½ hours after the request. Drummer gives no delay per gate, ship mass or formula for the risk threshold.",
         "color": "#6a3a7a",
         "hatched": true,
         "waypoints": [
@@ -247,7 +247,7 @@
         ],
         "notes": [
           { "stage": "castila-hail", "dx": 42, "yOffset": -104, "text": "Unscheduled Freehold flight" },
-          { "stage": "unannounced-entry", "dx": 34, "yOffset": -98, "text": "Passes second gate (Auberon)" }
+          { "stage": "auberon-transit", "dx": -69, "yOffset": -108, "text": "Passes second gate (Auberon)" }
         ],
         "finale": {
           "stage": "auberon-transit",
@@ -273,7 +273,7 @@
         "stops": [
           { "stage": "castila-hail", "text": "Savage Landing requests transit", "align": "start", "labelDx": 8, "note": "Scheduled approach report from the Castila gate queue." },
           { "stage": "clearance-revoked", "text": "Medina withdraws permission mid-comm", "align": "middle", "labelDx": 0, "labelDy": -8, "note": "Local traffic control reverses clearance immediately on seeing the unexpected drive signature." },
-          { "stage": "aborted-brake", "text": "Hard braking verified", "align": "end", "labelDx": -8, "note": "Telemetry proves Savage Landing decelerated clear of the gate threshold." }
+          { "stage": "aborted-brake", "text": "Savage Landing brakes", "align": "end", "labelDx": -8, "note": "The ship slows sharply before the gate." }
         ]
       },
       {
@@ -284,7 +284,7 @@
         "color": "#6a3a7a",
         "stops": [
           { "stage": "archived-log", "text": "Exchange arrives >4h old", "align": "end", "labelDx": -8, "note": "Archived traffic recording traverses delayed light-lag channel to TSL-5." },
-          { "stage": "drummer-tsl5", "text": "Drummer audits replay (8-8.5h floor)", "align": "end", "labelDx": 12, "labelDy": -8, "note": "President Drummer can review the historical exchange and queue consequences, not command live traffic." }
+          { "stage": "drummer-tsl5", "text": "Drummer replays the call", "align": "end", "labelDx": 12, "labelDy": -8, "note": "By the time Drummer hears the call, Savage Landing has already braked." }
         ]
       }
     ],
@@ -355,8 +355,8 @@
         "major": true,
         "delta": "ABORTED",
         "pillSide": "left",
-        "title": "Savage Landing Brakes",
-        "lines": ["Deceleration telemetry verified;", "no gate crossing occurs"],
+        "title": "Savage Landing brakes",
+        "lines": ["The ship stays outside", "the Castila gate."],
         "note": "Emergency deceleration keeps Savage Landing outside the gate while forcing downstream queue holds."
       },
       {
@@ -393,7 +393,7 @@
       ]
     },
     "ledger": {
-      "label": "CONTROL LEDGER",
+      "label": "GATE CONTROL",
       "sublabel": "Authority & Latency",
       "phases": [
         {
@@ -433,7 +433,7 @@
           "afterBreak": 0,
           "snapRight": true,
           "label": "TSL-5 REPLAY (>4h / 8-8.5h)",
-          "sub": "Drummer audits log & counterfactual",
+          "sub": "Drummer replays the call",
           "fill": "#ddd0e6",
           "stroke": "#6a3a7a",
           "text": "#321840"
@@ -441,7 +441,7 @@
       ]
     },
     "mirror": {
-      "upperTrack": { "label": "LOCAL MEDINA RECORD", "sublabel": "Witnessed Passage & Revocation", "color": "#2d6a7a" },
+      "upperTrack": { "label": "LOCAL MEDINA RECORD", "sublabel": "One ship crosses, one brakes", "color": "#2d6a7a" },
       "lowerTrack": { "label": "REPLAY & COUNTERFACTUAL", "sublabel": "TSL-5 Delay & Open Hypothesis", "color": "#8c3b82" },
       "lowerCardTag": "DELAYED / HYPOTHESIS",
       "relationStyles": {
@@ -476,8 +476,8 @@
           "relation": "revoked",
           "heading": "III · Mid-Comm Reversal",
           "upperSource": "Ch. 1, pp. 24-25 (Medina Control)",
-          "upperText": "Local Medina controllers withdraw Savage Landing's transit permission mid-communication.",
-          "lowerText": "Local authority acts autonomously; waiting for Union leadership aboard TSL-5 would be fatal."
+          "upperText": "Medina’s controllers withdraw Savage Landing’s clearance in the middle of the call.",
+          "lowerText": "The controllers act before an order from TSL-5 could reach them."
         },
         {
           "id": "ex-4",
@@ -486,7 +486,7 @@
           "heading": "IV · Second Spike at Auberon",
           "upperSource": "Ch. 1, p. 25 (Residual Signal)",
           "upperText": "Residual telemetry confirms the Freehold ship passed the second gate into Auberon, raising risk twice.",
-          "lowerText": "Only the Freehold vessel completes a transit; one unannounced runner doubles the hazard curve."
+          "lowerText": "The two spikes trace a single ship. Only the Freehold vessel crosses."
         },
         {
           "id": "ex-5",
@@ -504,7 +504,7 @@
           "heading": "VI · >4h Replay & 8-8.5h Floor",
           "upperSource": "Ch. 1, pp. 20, 22-23 (TSL-5)",
           "upperText": "Archived local exchange reaches Drummer >4 hours late; earliest execution after request is 8-8.5 hours.",
-          "lowerText": "Drummer's playback cursor audits queue consequences and policy; it cannot double as real-time gate control."
+          "lowerText": "Drummer can see the queue grow on the replay. By then Savage Landing has already braked."
         }
       ]
     }

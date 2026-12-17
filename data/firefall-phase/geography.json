@@ -19,7 +19,7 @@
     "https://books.google.com/books?id=fOluAwAAQBAJ&pg=PA314&vq=shuttle",
     "https://books.google.com/books?id=fOluAwAAQBAJ&pg=PA323&vq=Sengupta"
   ],
-  "note": "Conceptual phase-space plate mapping Peter Watts's Firefall duology (Blindsight and Echopraxia, 2082 to c. 2096 CE and later). Panel I plots thirteen canonical minds across logarithmic cognitive bandwidth (X) and phenomenal self-awareness / qualia (Y), framing Watts's Chinese Room thesis that high intelligence sheds ego along the Metabolic-Tax Frontier. Panel II exposes the covert command chains (The Captain puppeting Jukka Sarasti aboard Theseus; Valerie steering the Bicamerals and Daniel Brüks while Portia hijacks Icarus) alongside verified canon fates. Panel III follows the signals between Sol and the Oort Cloud. The crew is over half a light-year from home and expects a fourteen-month wait for feedback.",
+  "note": "Does Rorschach understand its own replies? In Blindsight, Szpindel poses the Chinese Room problem and Siri turns it on himself. Later, the Captain types with Sarasti’s hands. How much of Sarasti’s earlier command was his own? In Echopraxia, Valerie steers the Bicamerals and Brüks toward Icarus. Brüks carries Portia back to Earth, but whether Portia has a sense of self remains open. The positions of the thirteen minds suggest how the cost of self-awareness might limit intelligence. Over half a light-year from home in the Oort Cloud, the crew of Theseus expects to wait fourteen months for an answer from Earth.",
   "stops": [
     { "name": "Heaven Uploads (Rapture)", "at": [187, 168], "note": "Solipsistic virtual uploads abandoning physical agency for hypertrophied qualia." },
     { "name": "Daniel Brüks", "at": [224, 249], "major": true, "note": "Unaugmented baseline parasitologist in Echopraxia; survives back to Earth as unwitting Portia host." },
@@ -28,7 +28,7 @@
     { "name": "Robert Cunningham", "at": [395, 445], "note": "Backup exobiologist revived after Szpindel's death; dissects captured Scramblers; dies aboard Theseus." },
     { "name": "Susan James / Gang of Four", "at": [447, 324], "major": true, "note": "Four-way surgically partitioned linguist collective (Susan, Michelle, Sascha, Cruncher); Michelle dies inside Rorschach, remainder lost aboard Theseus." },
     { "name": "Siri Keeton", "at": [358, 535], "major": true, "note": "Left-hemispherectomized synthesist operating at the Chinese Room threshold; survives aboard the return escape capsule drifting toward Earth." },
-    { "name": "Jukka Sarasti", "at": [559, 430], "major": true, "note": "Resurrected Pleistocene vampire commanding Theseus in appearance only — covertly puppeted by the ship's AI Captain; dies aboard Theseus." },
+    { "name": "Jukka Sarasti", "at": [559, 430], "major": true, "note": "The resurrected vampire commands Theseus. The Captain can take control of his body. Sarasti dies aboard the ship." },
     { "name": "Valerie", "at": [618, 470], "major": true, "note": "Escaped apex vampire in Echopraxia; raids the Bicamerals, exploits Portia, uses Brüks as decoy, and survives back to Earth." },
     { "name": "The Bicameral Order", "at": [633, 530], "major": true, "note": "Post-human hive-mind monks extinguishing ego for unconscious collective inference; incinerated when Jim Moore plunges Icarus into Sol." },
     { "name": "The Captain (Theseus AI)", "at": [722, 530], "major": true, "note": "Quantum-telematter non-sentient vessel intelligence; puppets Sarasti as biological interface and executes Theseus's final antimatter dive into Rorschach." },
@@ -41,8 +41,8 @@
     "title": "FIREFALL: THE CHINESE ROOM & HIDDEN STRINGS",
     "plotTitle": "I · INTELLIGENCE × PHENOMENAL CONSCIOUSNESS PHASE SPACE",
     "plotTag": "WATTS'S CHINESE ROOM THESIS",
-    "footerLeft": "Axes: Log-10 Cognitive Bandwidth × Ordinal Qualia · Ruler: Log-10 AU · Verified vs. Watts (Blindsight, 2006; Echopraxia, 2014)",
-    "footerRight": "ARCHETYPE: PHASE-SPACE · CLICK ANY NODE FOR DOSSIER",
+    "footerLeft": "Intelligence (log₁₀) × self-awareness (ranked) · Distance in AU (log₁₀) · Peter Watts, Blindsight (2006) and Echopraxia (2014)",
+    "footerRight": "Select a mind to follow its story",
     "xAxis": {
       "label": "COGNITIVE BANDWIDTH & PROBLEM-SOLVING INTELLIGENCE (LOG SCALE)",
       "scale": "log",
@@ -197,7 +197,7 @@
         "to": "portia",
         "color": "coral",
         "curve": 18,
-        "label": "Beam contagion",
+        "label": "Via the beam?",
         "labelPos": [82, 2.8]
       }
     ],
@@ -232,7 +232,7 @@
         "anchor": "start",
         "book": "Echopraxia",
         "relatedIds": ["valerie", "portia", "bicameral-order"],
-        "note": "Unaugmented baseline parasitologist ('baseline cockroach') preserving full ego and qualia despite obsolescence. Survives the Icarus mission back to Earth, unknowingly carrying Portia's post-sentient payload as Valerie's biological vector."
+        "note": "The unaugmented parasitologist retains his sense of self. Valerie uses him as a decoy. He returns from Icarus to Earth unaware that he carries Portia."
       },
       {
         "id": "amanda-bates",
@@ -480,7 +480,7 @@
           "callout": {
             "tone": "coral",
             "prefix": "DOUBLE TWIST:",
-            "text": "Sarasti is the Captain's hand puppet; the AI Captain (not Amanda Bates) engineers Theseus's final antimatter dive into Rorschach."
+            "text": "The Captain types with Sarasti’s hands on the way to Charybdis. The same AI sends Theseus into its final antimatter dive at Rorschach."
           }
         },
         {
@@ -497,7 +497,7 @@
                 "subtitle": "Escaped Apex Vampire",
                 "tone": "gold",
                 "relatedIds": ["valerie"],
-                "note": "Orchestrates the raid on the Bicameral monastery and hijacks the Icarus mission to harvest Portia's non-sentient cognitive architecture."
+                "note": "Valerie leads the raid on the Bicameral monastery and takes over the Icarus mission to exploit Portia’s intelligence."
               },
               {
                 "id": "sb-bicamerals",
@@ -529,7 +529,7 @@
                 "id": "sb-portia",
                 "role": "ALIEN CONTAGION",
                 "title": "Portia",
-                "subtitle": "Non-Sentient Slime-Mold",
+                "subtitle": "Is the slime mold conscious?",
                 "tone": "coral",
                 "relatedIds": ["portia", "rorschach"],
                 "note": "A connection to the beam linking Icarus and Theseus is suspected. The source of the scar in the image returned to Moore remains unexplained."
@@ -554,7 +554,7 @@
               }
             ],
             "edges": [
-              { "label": "hijacks beam", "tone": "coral" },
+              { "label": "via beam?", "tone": "coral" },
               { "label": "escapes Icarus", "tone": "coral" }
             ]
           },
@@ -670,7 +670,7 @@
           "metric": "~50 AU · ~7 lt-hr",
           "subtitle": "Kuiper decoy beacon; self-destructs",
           "cardW": 218,
-          "relatedIds": ["rorschach", "the-captain"],
+          "relatedIds": ["the-captain"],
           "note": "Trans-Neptunian Kuiper decoy comet relaying Firefall's biosphere scan toward Big Ben before vaporizing itself on probe approach, forcing Theseus to re-target deep into the Oort Cloud."
         },
         {
@@ -792,7 +792,7 @@
           "value": 11,
           "id": "portia",
           "label": "Portia",
-          "detail": "Echopraxia · X=72, Y=8 · Photovore beam contagion (0.05 AU)"
+          "detail": "Echopraxia · X=72, Y=8 · Portia at Icarus (0.05 AU)"
         },
         {
           "value": 12,

@@ -1,9 +1,9 @@
 {
   "chart": "diagram",
   "archetype": "phase-space",
-  "kicker": "MYTHOGRAPH ANALYTICAL FOLIO · PSYCHOHISTORY & SECRECY STATE SPACE",
-  "subtitle": "Isaac Asimov (Foundation · Foundation and Empire · Second Foundation · Foundation's Edge Prologue) — Can the Plan Recover While Secrecy Deteriorates?",
-  "edition": "1 F.E. – 498 F.E. · RETROSPECTIVE PROLOGUE VERIFIED",
+  "kicker": "ISAAC ASIMOV · THE FOUNDATION TRILOGY",
+  "subtitle": "Can the Plan recover while secrecy deteriorates?",
+  "edition": "1–498 F.E. · FOUNDATION’S EDGE, PROLOGUE",
   "preferDark": true,
   "sources": [
     "https://penguinrandomhouselibrary.com/book/?isbn=9780553293388",
@@ -26,7 +26,7 @@
     { "name": "The Unnamed Doubter", "at": [806, 452], "major": true, "note": "At 498 years the Prologue ends with one unnamed man questioning appearances." }
   ],
   "spec": {
-    "title": "FOUNDATION: SELDON CRISES & THE COST OF A RESCUE",
+    "title": "SELDON CRISES · THE COST OF A RESCUE",
     "plotTitle": "I · PUBLIC KNOWLEDGE OF SECOND FOUNDATION × APPARENT PLAN HEALTH",
     "plotTag": "CATEGORICAL TRAJECTORY (NO INTERPOLATION)",
     "footerLeft": "Limit: Categorical states from Foundation's Edge Prologue (retrospective). No numerical crisis probability is supplied; closing paragraph introduces a doubter.",
@@ -34,7 +34,6 @@
     "categorical": true,
     "xAxis": {
       "label": "PUBLIC KNOWLEDGE OF THE SECOND FOUNDATION (CATEGORICAL REGIMES)",
-      "splitX": 50,
       "bands": [
         { "u0": 0, "u1": 34, "scale": "Col. I", "label": "Second Obscure" },
         { "u0": 34, "u1": 68, "scale": "Col. II", "label": "Existence Exposed" },
@@ -43,7 +42,6 @@
     },
     "yAxis": {
       "label": "APPARENT HEALTH OF THE SELDON PLAN (CATEGORICAL)",
-      "splitY": 50,
       "bands": [
         { "v0": 0, "v1": 34, "lines": ["Row III", "Disrupted"] },
         { "v0": 34, "v1": 66, "lines": ["Row II", "Recovery / Conflict"] },
@@ -53,6 +51,7 @@
     "quadrants": [
       {
         "pos": "tl",
+        "rect": [0, 66, 34, 100],
         "tint": "emerald",
         "opacity": 0.065,
         "title": "OBSCURE & REGULAR",
@@ -62,6 +61,7 @@
       },
       {
         "pos": "bl",
+        "rect": [0, 0, 68, 34],
         "tint": "coral",
         "opacity": 0.065,
         "title": "DISRUPTED (MULE EXCEPTION)",
@@ -71,21 +71,23 @@
       },
       {
         "pos": "br",
+        "rect": [34, 34, 100, 66],
         "tint": "gold",
         "opacity": 0.06,
         "title": "EXPOSED RECOVERY & DOUBT",
-        "subtitle": "Rescue exposes existence; oversight provokes resistance",
-        "labelPos": [98, 12],
+        "subtitle": "The First Foundation resists its rescuers",
+        "labelPos": [98, 62],
         "align": "end"
       },
       {
         "pos": "tr",
+        "rect": [68, 66, 100, 100],
         "tint": "violet",
         "opacity": 0.07,
         "border": "violet",
         "title": "COVER RESTORED (NEW CONDITIONS)",
-        "subtitle": "Apparent defeat of the Second restores First's confidence",
-        "labelPos": [52.5, 95.5],
+        "subtitle": "Palver’s ruse restores the First Foundation’s confidence",
+        "labelPos": [69, 95.5],
         "align": "start"
       }
     ],
@@ -300,7 +302,7 @@
         "anchor": "start",
         "era": "Cover Crisis",
         "relatedIds": ["response", "conceal"],
-        "note": "Stacked in the same exposed-recovery cell as the rescue: knowing it is watched, the First Foundation refuses mentalic supervision, turning secrecy itself into a second crisis."
+        "note": "The Second Foundation stops the Mule. Once the First Foundation knows its rescuers are watching, it resists their supervision. Secrecy itself becomes a second crisis."
       },
       {
         "id": "conceal",

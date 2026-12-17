@@ -128,12 +128,12 @@ test("Vineland links Sasha to both Jess and Eula", () => {
 });
 
 test("Inherent Vice ends Bigfoot’s trail at the handoff and excludes the film encounter", () => {
-  const [map, time] = sheets("inherent-vice", "inherent-vice-timeline");
+  const [map, time, board] = sheets("inherent-vice", "inherent-vice-timeline", "inherent-vice-board");
   const name = 'Christian "Bigfoot" Bjornsen';
   const trade = event(time, "iv-heroin-trade");
   assert.equal(route(time, name).stops.at(-1), trade.name);
   assert.match(trade.note, /Bigfoot following/);
-  assert.doesNotMatch(JSON.stringify([map.books, time.books, time.geography.events]), /iv-bigfoot-stash|Bigfoot Eats|devour his stash/i);
+  assert.doesNotMatch(JSON.stringify([map.books, time.books, time.geography.events, board.geography]), /iv-bigfoot-stash|Bigfoot Eats|devour his stash|eat Doc.s weed/i);
   assert.notEqual(route(map, name).stops.at(-1), "Doc Sportello's Office (Gordita Beach)");
   inOrder(time.books[0].routes[0].stops, trade.name, event(time, "iv-fang-boarded").name, event(time, "iv-game7-fog").name);
 });

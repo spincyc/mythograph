@@ -33,7 +33,7 @@
     "zones": [
       { "id": "z-selection", "label": "I · SELECTION & GROUP SET", "sublabel": "Confirmed Procedure · 7 Pilgrims", "x": 0.008, "y": 0.010, "w": 0.562, "h": 0.520, "tint": "#246b5a" },
       { "id": "z-relay", "label": "II · FATLINE RELAY", "sublabel": "Consulate -> Gladstone -> Consul", "x": 0.582, "y": 0.010, "w": 0.410, "h": 0.520, "tint": "#2c6d94" },
-      { "id": "z-uncertainty", "label": "III · SUSPICION & STRATEGIC SCOPE", "sublabel": "Unassigned Agent & Disputed Ouster Objectives", "x": 0.008, "y": 0.544, "w": 0.984, "h": 0.446, "tint": "#9c4832" }
+      { "id": "z-uncertainty", "label": "III · SUSPICION", "sublabel": "Unassigned Agent & Disputed Ouster Objectives", "x": 0.008, "y": 0.544, "w": 0.984, "h": 0.446, "tint": "#9c4832" }
     ],
     "containers": [
       {
@@ -41,10 +41,10 @@
         "label": "INSTITUTIONAL SELECTION",
         "sublabel": "Shrike Church + All Thing",
         "shape": "capsule",
-        "cx": 0.168,
-        "cy": 0.166,
+        "cx": 0.304,
+        "cy": 0.130,
         "rx": 0.144,
-        "ry": 0.104,
+        "ry": 0.080,
         "depth": 0,
         "tint": "#246b5a",
         "strokeStyle": "solid",
@@ -56,13 +56,13 @@
       },
       {
         "id": "seven-pilgrims-hull",
-        "label": "SEVEN PILGRIMS (SET BOUNDARY)",
-        "sublabel": "Size = 7 · Suspected >=1 · Identified = 0",
+        "label": "SEVEN PILGRIMS",
+        "sublabel": "At least one agent suspected · None identified",
         "shape": "ellipse",
         "cx": 0.304,
-        "cy": 0.366,
+        "cy": 0.383,
         "rx": 0.252,
-        "ry": 0.146,
+        "ry": 0.129,
         "depth": 0,
         "tint": "#2c8a72",
         "strokeStyle": "double",
@@ -102,7 +102,7 @@
         "depth": 0,
         "tint": "#b57d18",
         "strokeStyle": "dashed",
-        "labelPos": "top",
+        "labelPos": "bottom",
         "badge": "SUSPICION LAYER",
         "ref": 4,
         "note": "Contains Gladstone's intelligence caveat (at least one suspected Ouster agent among the seven, identity unknown) and the Consul's private reflection on whether the warning itself is strategic.",
@@ -120,7 +120,7 @@
         "depth": 0,
         "tint": "#a63829",
         "strokeStyle": "dotted",
-        "labelPos": "top",
+        "labelPos": "bottom",
         "badge": "DISPUTED SCOPE",
         "ref": 7,
         "note": "Joint Chiefs confirm an approaching Ouster cluster yet leave unresolved whether the assault targets Hyperion alone or extends to the wider WorldWeb.",
@@ -133,8 +133,8 @@
         "label": "Shrike Church",
         "sublabel": "Chooses 7 pilgrims",
         "kind": "voice",
-        "x": 0.104,
-        "y": 0.186,
+        "x": 0.240,
+        "y": 0.146,
         "tier": "I",
         "ref": 1,
         "size": "sm",
@@ -146,8 +146,8 @@
         "label": "All Thing",
         "sublabel": "Confirms roster",
         "kind": "voice",
-        "x": 0.232,
-        "y": 0.186,
+        "x": 0.368,
+        "y": 0.146,
         "tier": "I",
         "ref": 1,
         "size": "sm",
@@ -294,12 +294,12 @@
       }
     ],
     "transfers": [
-      { "from": "authority-hull", "to": "seven-pilgrims-hull", "kind": "merge", "strokeStyle": "solid", "curve": -0.06, "color": "#246b5a", "label": "Selects & confirms", "labelT": 0.52, "labelOffset": [26, -2] },
+      { "from": "authority-hull", "to": "seven-pilgrims-hull", "kind": "merge", "strokeStyle": "solid", "via": [0.304, 0.232], "color": "#246b5a", "label": "Select & confirm", "labelT": 0.52, "labelOffset": [46, 0] },
       { "from": "ent-council", "to": "ent-gladstone", "kind": "transfer", "strokeStyle": "solid", "curve": 0, "color": "#2c6d94", "label": "3-wk report", "labelT": 0.48, "labelOffset": [38, 0] },
       { "from": "ent-gladstone", "to": "ent-consul", "kind": "transfer", "strokeStyle": "solid", "via": [0.580, 0.488], "color": "#2c6d94", "label": "Fatline request", "labelT": 0.52, "labelOffset": [0, 12] },
       { "from": "ent-gladstone", "to": "ent-spy", "kind": "riding", "strokeStyle": "dashed", "via": [0.540, 0.618], "color": "#b57d18", "label": "Intel caveat", "labelT": 0.52, "labelOffset": [22, -6] },
-      { "from": "ent-spy", "to": "seven-pilgrims-hull", "kind": "imprint", "strokeStyle": "dashed", "curve": -0.10, "color": "#b57d18", "label": "Unassigned to set", "labelT": 0.52, "labelOffset": [-48, -2] },
-      { "from": "ent-consul", "to": "ent-bluff", "kind": "blindspot", "strokeStyle": "dotted", "via": [0.060, 0.580], "color": "#a63829", "label": "Private reflection", "labelT": 0.56, "labelOffset": [54, 4] },
+      { "from": "ent-spy", "to": "seven-pilgrims-hull", "kind": "imprint", "strokeStyle": "dashed", "curve": -0.10, "color": "#b57d18", "label": "Among the seven", "labelT": 0.52, "labelOffset": [46, -5] },
+      { "from": "ent-consul", "to": "ent-bluff", "kind": "blindspot", "strokeStyle": "dotted", "via": [0.060, 0.580], "color": "#a63829", "label": "Private reflection", "labelT": 0.66, "labelOffset": [54, -8] },
       { "from": "ent-council", "to": "ent-cluster", "kind": "transfer", "strokeStyle": "dashed", "via": [0.646, 0.556], "color": "#2c6d94", "label": "Swarm sighting", "labelT": 0.50, "labelOffset": [42, 0] },
       { "from": "ent-cluster", "to": "ent-targets", "kind": "blindspot", "strokeStyle": "dotted", "curve": 0.08, "color": "#a63829", "label": "Unresolved", "labelT": 0.50, "labelOffset": [0, -12] }
     ],
@@ -353,9 +353,9 @@
             "id": "claim-4",
             "ref": 4,
             "realm": "SUSPICION",
-            "title": "At Least One Ouster Agent Suspected in Set",
-            "evidence": "Intelligence assessment relayed by Gladstone warns at least one pilgrim is an Ouster agent; identity unknown to speaker.",
-            "distortion": "Rule: edge ends on the seven-pilgrim boundary, never a person.",
+            "title": "At least one Ouster agent suspected",
+            "evidence": "Gladstone tells the Consul that intelligence suspects at least one pilgrim of working for the Ousters.",
+            "distortion": "She does not know which pilgrim.",
             "relatedIds": ["suspicion-hull", "ent-spy", "seven-pilgrims-hull", "ent-gladstone"]
           },
           {
@@ -417,7 +417,7 @@
       }
     ],
     "key": {
-      "boundaryTitle": "EPISTEMIC BOUNDARIES",
+      "boundaryTitle": "BOUNDARIES",
       "boundaries": [
         { "style": "solid", "label": "Procedural / Stated", "color": "#246b5a" },
         { "style": "dashed", "label": "Set-Scoped Suspicion", "color": "#b57d18" },

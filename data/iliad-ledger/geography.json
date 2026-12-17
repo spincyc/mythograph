@@ -3,8 +3,8 @@
   "archetype": "ledger",
   "preferDark": false,
   "kicker": "MYTHOGRAPH · RANSOM, SPOILS & HONOUR LEDGER",
-  "subtitle": "Homer (The Iliad · Books I, IX, XVI–XVII, XIX, XXIV) — Observed Custody Transfers vs Unaccepted Offers",
-  "note": "Double-entry analytical ledger of ransom, honor-prizes (geras), divine armor, and reconciliation gifts across Homer's Iliad (Books I, IX, XVI–XVII, XIX, XXIV). Strictly segregates unaccepted offers (Chryses' refused Book I ransom and Agamemnon's rejected Book IX Embassy offer) from verified custody movements so promised goods never inflate observed totals. Opening household treasuries are unstated in the poem and remain unknown.",
+  "subtitle": "Two fathers bring ransom to the ships",
+  "note": "Agamemnon refuses Chryses’ ransom in Book I. Apollo’s plague forces him to give up Chryseis, so he takes Briseis, Achilles’ prize of honour (geras), to replace her. In Book XXIV Achilles accepts Priam’s ransom and gives him Hector’s body. Homer never says how much wealth each household held at the outset.",
   "sources": [
     "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
     "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=1",
@@ -25,7 +25,7 @@
     "title": "The Iliad — Ransom, Spoils & Honour Ledger",
     "work": "The Iliad",
     "opening": "unknown",
-    "colophon": "Only attested custody rows post double-entry transfers; Chryses' rejected Book I ransom and Agamemnon's unaccepted Book IX Embassy offer stay open brackets excluded from totals.",
+    "colophon": "Chryses recovers his daughter without paying. Priam pays to bring his son home for burial. Open brackets mark the offers refused in Books I and IX.",
     "anchors": [
       "Book I.12–461 (Chryseis & Briseis)",
       "Book IX.120–387 (Embassy Offer)",
@@ -34,9 +34,8 @@
       "Book XXIV.228–670 (Priam's Ransom)"
     ],
     "notes": [
-      "Tracks how honor-prizes (geras), battlefield spoils, and paternal ransoms drive the Wrath of Achilles across Books I–XXIV.",
-      "Agamemnon's Book IX Embassy inventory (10 talents gold, 7 tripods, 7 cities, and Briseis) is encoded strictly as an unaccepted offer and never summed into observed transfers.",
-      "Verified gold transfers total 20 talents (10 from Agamemnon in Book XIX plus 10 from Priam in Book XXIV); captives, divine armor, and Hector's corpse remain qualitative."
+      "Achilles refuses Agamemnon’s offer of ten talents of gold, seven tripods, seven cities and Briseis in Book IX.",
+      "He receives twenty talents in all, ten from Agamemnon in Book XIX and ten from Priam in Book XXIV. The total puts no price on captives, divine armour or Hector’s body."
     ],
     "accounts": [
       {
@@ -235,7 +234,7 @@
       {
         "id": "verified-transfers",
         "label": "Observed Transfers",
-        "note": "Dims unaccepted offers in Books I and IX so only verified custody transfers and seizures remain bright."
+        "note": "Follow what changes hands, from the seizure of Briseis to the return of Hector’s body. The refused offers in Books I and IX fade."
       },
       {
         "id": "claims-only",
