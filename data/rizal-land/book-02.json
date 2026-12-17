@@ -1,16 +1,21 @@
 {
   "title": "El Filibusterismo",
-  "limits": "Fili 5–7. The return takes place thirteen years after Sisa’s death. Burial and cremation belong to Basilio’s memory of that night.",
+  "limits": "Fili 4–10, 30 and 38–39. The student returns thirteen years after Sisa’s death. Burial and cremation belong to his memory of that night. The petitioner and the first man on the rock remain unnamed. The last walk ends above the sea.",
   "sources": [
     "https://www.gutenberg.org/cache/epub/6737/pg6737.txt",
-    "https://www.gutenberg.org/cache/epub/10676/pg10676.txt"
+    "https://www.gutenberg.org/cache/epub/10676/pg10676.txt",
+    "https://www.gutenberg.org/cache/epub/30903/pg30903-images.html#ch6",
+    "https://www.gutenberg.org/cache/epub/30903/pg30903-images.html#ch4",
+    "https://www.gutenberg.org/cache/epub/30903/pg30903-images.html#ch30",
+    "https://www.gutenberg.org/cache/epub/30903/pg30903-images.html#ch38",
+    "https://www.gutenberg.org/cache/epub/30903/pg30903-images.html#ch39"
   ],
   "routes": [
     {
       "name": "Basilio returns",
       "major": true,
       "note": "Fili 5–7 · Thirteen years after Sisa’s death the student returns to her grave. The brook and the tree help him find it in the dark. Noli 63 gives the dying request he remembers.",
-      "refs": [1, 0],
+      "refs": [1, 2, 0],
       "stops": [
         "Tiago’s house", "Side streets", "The road to the wood", "The brook", "The hillock", "The balete",
         "Sisa’s grave"
@@ -20,7 +25,7 @@
           "id": "student/bells",
           "place": "Tiago’s house",
           "label": "Bells for midnight mass",
-          "refs": [1],
+          "refs": [1, 2],
           "locator": "Fili 5–6 · L1830–1835, L1872–1878",
           "note": "Basilio slips out of Capitan Tiago’s house when the bells begin."
         },
@@ -28,7 +33,7 @@
           "id": "student/watch",
           "place": "Side streets",
           "label": "Looking back",
-          "refs": [1],
+          "refs": [1, 2],
           "locator": "Fili 6 · L1872–1878",
           "note": "He takes turns through the streets to make sure nobody follows. He avoids the usual paths."
         },
@@ -36,7 +41,7 @@
           "id": "student/road",
           "place": "The road to the wood",
           "label": "A change of owner",
-          "refs": [1],
+          "refs": [1, 2],
           "locator": "Fili 6 · L1876–1889",
           "note": "Tiago bought the old Ibarra wood after the confiscation. The moon is waning. Basilio hears waves on the nearby lake."
         },
@@ -44,7 +49,7 @@
           "id": "student/crossing",
           "place": "The brook",
           "label": "Stepping stones",
-          "refs": [1],
+          "refs": [1, 2],
           "locator": "Fili 6 · L1885–1895",
           "note": "He stumbles and doubles back. After half an hour he reaches the brook and crosses on stones."
         },
@@ -52,7 +57,7 @@
           "id": "student/hill",
           "place": "The hillock",
           "label": "The climb",
-          "refs": [1],
+          "refs": [1, 2],
           "locator": "Fili 6 · L1891–1897",
           "note": "Darkness makes the hillock look like a mountain. He climbs toward the crumbling walls."
         },
@@ -60,7 +65,7 @@
           "id": "student/roots",
           "place": "The balete",
           "label": "Inside the walls",
-          "refs": [1],
+          "refs": [1, 2],
           "locator": "Fili 6 · L1894–1902",
           "note": "The tree stands in the middle of the enclosure. Its roots rise among its trunks."
         },
@@ -68,9 +73,241 @@
           "id": "student/grave",
           "place": "Sisa’s grave",
           "label": "One pyre, one grave",
-          "refs": [1],
+          "refs": [1, 2],
           "locator": "Fili 6–7 · L1900–1922, L2127–2157",
           "note": "At the heap of stones Basilio remembers how the second stranger helped him burn the first and bury Sisa. Through the roots he recognizes his helper as Simoun. He still wonders which man was Ibarra."
+        }
+      ]
+    },
+    {
+      "name": "Basilio loses his ride",
+      "note": "Fili 5 · A succession of delays turns a carriage ride into a walk through San Diego.",
+      "refs": [1],
+      "stops": ["Road into town", "The procession", "The barracks", "Sinang’s house", "Tiago’s house"],
+      "visits": [
+        {
+          "id": "arrival/papers",
+          "place": "Road into town",
+          "label": "A missing document",
+          "locator": "Fili 5 · Before the procession",
+          "note": "The coachman has forgotten his identity paper. The Civil Guard takes him before the commandant, delaying the journey for hours.",
+          "refs": [1]
+        },
+        {
+          "id": "arrival/kings",
+          "place": "The procession",
+          "label": "The three kings",
+          "locator": "Fili 5 · The figures pass",
+          "note": "The carriage waits again as the procession passes. The sight of the kings on horseback prompts the coachman to ask about the king of his own people.",
+          "refs": [1]
+        },
+        {
+          "id": "arrival/lamp",
+          "place": "The barracks",
+          "label": "One light too few",
+          "locator": "Fili 5 · In front of the barracks",
+          "note": "Neither man notices their carriage lamp has gone out. A guard does. Basilio takes his bag and sets off on foot.",
+          "refs": [1]
+        },
+        {
+          "id": "arrival/feast",
+          "place": "Sinang’s house",
+          "label": "A jeweler at the feast",
+          "locator": "Fili 5 · Capitan Basilio’s house",
+          "note": "Amid the sounds of cooking he sees Sinang and, farther inside, Simoun. The guests are making plans to see the jeweler’s wares in Tiani.",
+          "refs": [1]
+        },
+        {
+          "id": "arrival/news",
+          "place": "Tiago’s house",
+          "label": "An unwelcome answer",
+          "locator": "Fili 5 · News of Sagpang",
+          "note": "Basilio asks the old man at Tiago’s house for news of Sagpang. Hearing about the kidnapping of Cabesang Tales costs him his appetite.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "Juli pledges her labor",
+      "note": "Fili 4, 8 and 10 · The jewels pay only part of her father’s ransom. Juli has kept Basilio’s gift.",
+      "refs": [1, 3],
+      "stops": ["Tales’s house", "Wayside log", "Penchang’s house"],
+      "visits": [
+        {
+          "id": "service/departure",
+          "place": "Tales’s house",
+          "label": "The Christmas farewell",
+          "locator": "Fili 4 and 8 · Sagpang and the wooden steps",
+          "note": "Juli owes two hundred and fifty pesos. She jokes that she is going to college because her mistress speaks Spanish. Her grandfather gives his blessing in silence.",
+          "refs": [1, 3]
+        },
+        {
+          "id": "service/log",
+          "place": "Wayside log",
+          "label": "A look back",
+          "locator": "Fili 8 · The roadside",
+          "note": "Carrying a bundle of clothes, she turns to look back at the half-closed windows and rustling bamboos. She sits down on a log to cry.",
+          "refs": [1]
+        },
+        {
+          "id": "service/prayers",
+          "place": "Penchang’s house",
+          "label": "The new work",
+          "locator": "Fili 9–10 · Penchang at the jewel sale",
+          "note": "Penchang says she left Juli at home trying to memorize the curate’s booklet. In Sagpang the visitors are about to produce the one jewel Juli kept.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "Juli seeks help for Basilio",
+      "note": "Fili 30 · The girl who went into service for her father now faces a different demand.",
+      "refs": [1, 4],
+      "stops": ["Juli’s hut", "Tiani approach", "The convento"],
+      "visits": [
+        {
+          "id": "petition/arrest",
+          "place": "Juli’s hut",
+          "label": "News from Manila",
+          "locator": "Fili 30 · The hut shared with Selo",
+          "note": "Bali tells Juli of Basilio’s imprisonment. His patron is dead. She remembers Camorra’s demands after he helped secure her grandfather’s release.",
+          "refs": [1, 4]
+        },
+        {
+          "id": "petition/road",
+          "place": "Tiani approach",
+          "label": "The change of pace",
+          "locator": "Fili 30 · The walk with Sister Bali",
+          "note": "After hearing a report of deportation she hurries to find Bali. Juli walks ahead at first, then falls behind as they near town.",
+          "refs": [1, 4]
+        },
+        {
+          "id": "petition/entry",
+          "place": "The convento",
+          "label": "A hand against the wall",
+          "locator": "Fili 30 · The threshold",
+          "note": "Juli resists until Bali describes the danger to Basilio. She enters with her eyes closed. The account shifts to townspeople whispering about a girl’s fatal fall from a window.",
+          "refs": [1, 4]
+        }
+      ]
+    },
+    {
+      "name": "The old man at the door",
+      "note": "Fili 30 · The narrator leaves the petitioner unnamed. Selo’s departure with a spear is reported the next morning.",
+      "refs": [1, 4],
+      "stops": ["The convento", "Gobernadorcillo", "Justice of the Peace", "Teniente-mayor", "Tiani barracks"],
+      "visits": [
+        {
+          "id": "appeal/door",
+          "place": "The convento",
+          "label": "The closed entrance",
+          "locator": "Fili 30 · At twilight",
+          "note": "Sacristans guard the door. An old man pounds it with his fists and his head, unable to make himself understood. He is driven away.",
+          "refs": [1, 4]
+        },
+        {
+          "id": "appeal/mayor",
+          "place": "Gobernadorcillo",
+          "label": "The first official",
+          "locator": "Fili 30 · The gobernadorcillo’s house",
+          "note": "The old man is told the official is away at the convento, the very building from which he has just been expelled.",
+          "refs": [1, 4]
+        },
+        {
+          "id": "appeal/justice",
+          "place": "Justice of the Peace",
+          "label": "The absent justice",
+          "locator": "Fili 30 · The second inquiry",
+          "note": "The justice has been summoned to the convento. The man goes on to seek another official.",
+          "refs": [1, 4]
+        },
+        {
+          "id": "appeal/deputy",
+          "place": "Teniente-mayor",
+          "label": "The deputy",
+          "locator": "Fili 30 · The teniente-mayor",
+          "note": "This is the next appeal in both versions. Derbyshire places the deputy at the convento. The Spanish transcription has a negative in this clause, so his whereabouts remain open here.",
+          "refs": [1, 4]
+        },
+        {
+          "id": "appeal/soldiers",
+          "place": "Tiani barracks",
+          "label": "The last appeal",
+          "locator": "Fili 30 · At the barracks",
+          "note": "The lieutenant is also at the convento. The old man goes back to his village in tears. The chapter names Selo only when it reports his disappearance the following day.",
+          "refs": [1, 4]
+        }
+      ]
+    },
+    {
+      "name": "Carolino climbs the slope",
+      "note": "Fili 38 · The guards look up toward an unseen enemy. Recognition comes only after they climb.",
+      "refs": [1, 5],
+      "stops": ["Mountain road", "Ambush", "Tree cover", "Selo’s rock"],
+      "visits": [
+        {
+          "id": "patrol/prisoners",
+          "place": "Mountain road",
+          "label": "The prisoners",
+          "locator": "Fili 38 · The May march",
+          "note": "Guards escort a string of bound suspects along the foot of a mountain. Carolino protests when Mautang kicks those who fall.",
+          "refs": [1, 5]
+        },
+        {
+          "id": "patrol/smoke",
+          "place": "Ambush",
+          "label": "Smoke above the road",
+          "locator": "Fili 38 · The corporal’s order",
+          "note": "Shots from above strike Mautang and the corporal. The wounded corporal orders the guards to fire on their prisoners.",
+          "refs": [1, 5]
+        },
+        {
+          "id": "patrol/rifle",
+          "place": "Tree cover",
+          "label": "The first figure",
+          "locator": "Fili 38 · Cover among the trunks",
+          "note": "The guards try to scale the slope. Under threat Carolino fires at a man signaling with a rifle. The cry sounds familiar. The text gives the man no name.",
+          "refs": [1, 5]
+        },
+        {
+          "id": "patrol/spear",
+          "place": "Selo’s rock",
+          "label": "The second figure",
+          "locator": "Fili 38 · A spear above the rock",
+          "note": "Other shots bring down an old man with a spear. The guards climb up. Carolino, now identified as Tano, recognizes his grandfather Selo, still pointing behind the rock.",
+          "refs": [1, 5]
+        }
+      ]
+    },
+    {
+      "name": "Florentino carries the chest",
+      "note": "Fili 39 · The priest keeps Simoun’s last confidence and takes the fortune to a place his nephew knew.",
+      "refs": [1, 6],
+      "stops": ["Florentino’s house", "The stairs", "Isagani’s cliff"],
+      "visits": [
+        {
+          "id": "vigil/room",
+          "place": "Florentino’s house",
+          "label": "The sickroom",
+          "locator": "Fili 39 · The servant’s lamp",
+          "note": "Florentino turns from the window and sees Simoun motionless in the lamplight. Finding no breath, he kneels and prays.",
+          "refs": [1, 6]
+        },
+        {
+          "id": "vigil/stairs",
+          "place": "The stairs",
+          "label": "Leaving the servants",
+          "locator": "Fili 39 · The cabinet and stairs",
+          "note": "While the servants pray beside the bed, he removes the steel chest from a cabinet. After hesitating, he takes it downstairs.",
+          "refs": [1, 6]
+        },
+        {
+          "id": "vigil/coast",
+          "place": "Isagani’s cliff",
+          "label": "Over the Pacific",
+          "locator": "Fili 39 · The cliff and the prayer",
+          "note": "He throws the chest from the rock where Isagani used to sit. The spray settles. His prayer imagines a future need for the treasure, but he sees nothing rise.",
+          "refs": [1, 6]
         }
       ]
     }

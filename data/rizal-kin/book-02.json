@@ -1,9 +1,256 @@
 {
   "title": "El Filibusterismo",
+  "limits": "Fili 1–39. The introduction supplies Derbyshire’s reading of the paternity secret. Basilio’s hope to marry Juli remains a hope.",
   "sources": [
     "https://www.gutenberg.org/cache/epub/6737/pg6737.txt",
-    "https://www.gutenberg.org/cache/epub/10676/pg10676.txt"
+    "https://www.gutenberg.org/cache/epub/10676/pg10676.txt",
+    "https://www.gutenberg.org/cache/epub/30903/pg30903-images.html#ch4",
+    "https://www.gutenberg.org/cache/epub/47584/pg47584-images.html#ch27",
+    "https://www.gutenberg.org/cache/epub/30903/pg30903-images.html#ch38"
   ],
-  "limits": "Fili 4, 6, 7, 23, 38 and 39. The introduction supplies Derbyshire’s reading of the paternity secret. Basilio’s hope to marry Juli remains a hope.",
-  "routes": []
+  "routes": [
+    {
+      "name": "From Tiago’s gift to Simoun’s holster",
+      "note": "A jewel outlives the marriage plans. Each transfer puts a different price on it.",
+      "refs": [0, 3, 1, 2],
+      "stops": [
+        "Capitan Tiago", "María Clara", "The man in the plaza", "Basilio", "Juli", "Cabesang Tales",
+        "Crisóstomo Ibarra"
+      ],
+      "visits": [
+        {
+          "id": "locket/gift",
+          "place": "Capitan Tiago",
+          "label": "A feast-day present",
+          "locator": "Noli 27 · Tiago arrives in San Diego",
+          "note": "He gives his daughter a diamond and emerald locket with a supposed splinter from Saint Peter’s boat inside.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "locket/basket",
+          "place": "María Clara",
+          "label": "In the plaza",
+          "locator": "Noli 27 · Iday tells the story",
+          "note": "After hearing why the crowd keeps its distance from a man with leprosy, she drops her new locket in his basket. Her friends question the use of such a gift.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "locket/care",
+          "place": "The man in the plaza",
+          "label": "Payment for treatment",
+          "locator": "Fili 4 · The history of the remaining jewel",
+          "note": "The sequel explains that the man gives the jewel to the student who treats him. The transfer happens outside the earlier scene.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "locket/pledge",
+          "place": "Basilio",
+          "label": "A lover’s gift",
+          "locator": "Fili 4 · Counting the ransom money",
+          "note": "Basilio gives it to Juli. She feels she must consult him before she can sell it, even with only half her father’s ransom in hand.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "locket/service",
+          "place": "Juli",
+          "label": "A different pledge",
+          "locator": "Fili 4 and 8 · The loan and the packing",
+          "note": "She commits her own labor for the missing money. As she packs to leave home on Christmas morning her hand touches the locket.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "locket/offer",
+          "place": "Cabesang Tales",
+          "label": "An interrupted consultation",
+          "locator": "Fili 10 · Sinang remembers the jewel",
+          "note": "Simoun offers as much as five hundred pesos. Tales starts for town to consult Juli but turns aside when he sees the men on the disputed land.",
+          "refs": [1]
+        },
+        {
+          "id": "locket/exchange",
+          "place": "Crisóstomo Ibarra",
+          "label": "What Simoun finds",
+          "locator": "Fili 10 · The empty holster",
+          "note": "In place of his revolver the jeweler finds the locket and a signed note. Telesforo Juan de Dios says he needs the weapon to join the outlaws.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "The field meant for Tales’s children",
+      "note": "The household pays in work, legal fees, military service and a ransom. Only at the rocks do we learn who the soldier is.",
+      "refs": [0, 1, 2, 4],
+      "stops": ["Tandang Selo", "Tales’s wife", "Lucía", "Cabesang Tales", "Juli", "Tandang Selo", "Tano"],
+      "visits": [
+        {
+          "id": "clearing/brooms",
+          "place": "Tandang Selo",
+          "label": "The old woodcutter",
+          "locator": "Noli 63 and Fili 4 · The brooms",
+          "note": "The sequel recalls the grandfather who made brooms when Basilio was a boy. Now he helps his son clear land and advises paying the small first rent.",
+          "refs": [0, 1, 2]
+        },
+        {
+          "id": "clearing/labor",
+          "place": "Tales’s wife",
+          "label": "The cost of clearing",
+          "locator": "Fili 4 · Illness in the family",
+          "note": "The entire household falls ill. Tales’s wife dies before the crop that brings the first claim from a religious corporation.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "clearing/child",
+          "place": "Lucía",
+          "label": "An elder daughter",
+          "locator": "Fili 4 · Tales answers the governor",
+          "note": "Lucía dies with her mother. Tales says anyone claiming the ground must first make a sacrifice equal to theirs.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "clearing/fees",
+          "place": "Cabesang Tales",
+          "label": "A lawsuit consumes the savings",
+          "locator": "Fili 4 · The appeal and the draft",
+          "note": "The court finds for the friars. Tales appeals and needs money for lawyers. When Tano is conscripted his father declines to buy a substitute.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "clearing/juli",
+          "place": "Juli",
+          "label": "A daughter goes into service",
+          "locator": "Fili 4, 23 and 30 · Ransom and petition",
+          "note": "Juli borrows against her labor to redeem her father. Basilio later redeems her. Trying to help him in turn after his arrest, she enters the convento with Sister Bali.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "clearing/spear",
+          "place": "Tandang Selo",
+          "label": "The hunting spear",
+          "locator": "Fili 30 · The morning after the fall",
+          "note": "After the whispered news of a girl’s fatal fall and an old man’s fruitless search for the officials, Selo leaves his village carrying his spear.",
+          "refs": [1]
+        },
+        {
+          "id": "clearing/carolino",
+          "place": "Tano",
+          "label": "Recognition on the rocks",
+          "locator": "Fili 38 · Two men above the road",
+          "note": "Carolino fires at a familiar rifleman. A second man raises a spear and falls under the guards’ fire. Only then does the narrator name the soldier as Tano and the old man as Selo. The first man remains unnamed.",
+          "refs": [1, 4]
+        }
+      ]
+    },
+    {
+      "name": "Who has a protector?",
+      "note": "Two suitors disagree over how to secure the academy. After the arrests, family connections matter more than ever.",
+      "refs": [1],
+      "stops": ["Basilio", "Juanito Peláez", "Isagani", "Capitan Tiago", "Padre Florentino", "Paulita Gómez"],
+      "visits": [
+        {
+          "id": "students/list",
+          "place": "Basilio",
+          "label": "A name to remember",
+          "locator": "Fili 11 · The meeting at Los Baños",
+          "note": "The secretary names Basilio among the supporters of the language academy. Irene repeats hearsay about his family and the Civil Guard. The General wants his name noted.",
+          "refs": [1]
+        },
+        {
+          "id": "students/friends",
+          "place": "Juanito Peláez",
+          "label": "An offer of influence",
+          "locator": "Fili 14 · Seeking a way to Custodio",
+          "note": "Juanito proposes approaching Pepay, the dancer. When Isagani objects he also offers a connection to the lawyer’s seamstress.",
+          "refs": [1]
+        },
+        {
+          "id": "students/pasta",
+          "place": "Isagani",
+          "label": "A schoolmate of his uncle",
+          "locator": "Fili 14–15 and 22 · Pasta’s office and the theater",
+          "note": "Isagani prefers to ask the lawyer in person. He gets no help. When Makaraig announces that the students will merely collect the dues, Isagani rises without speaking.",
+          "refs": [1]
+        },
+        {
+          "id": "students/will",
+          "place": "Capitan Tiago",
+          "label": "A lost patron",
+          "locator": "Fili 26 and 29 · The arrest and the will",
+          "note": "Basilio is arrested while seeking a loan from Makaraig. Tiago’s will removes even a small legacy to him. Irene, the executor, announces that he has restored the twenty-five pesos.",
+          "refs": [1]
+        },
+        {
+          "id": "students/arrival",
+          "place": "Padre Florentino",
+          "label": "An uncle arrives late",
+          "locator": "Fili 31 · The students are released",
+          "note": "Relatives intercede. Florentino reaches Manila a week after the trouble, and his nephew is the last of the group to be freed. Basilio remains in custody.",
+          "refs": [1]
+        },
+        {
+          "id": "students/decision",
+          "place": "Paulita Gómez",
+          "label": "What it costs his nephew",
+          "locator": "Fili 32 · Comparing the suitors",
+          "note": "Paulita now counts Isagani’s decision to share the students’ danger against him. His provincial origins and his priestly uncle look less attractive to her than Juanito’s prospects.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "The choice of a husband",
+      "note": "Paulita’s change of mind brings her former suitor to the street outside the feast. His uncle hears the last confession.",
+      "refs": [1],
+      "stops": ["Doña Victorina", "Paulita Gómez", "Juanito Peláez", "Basilio", "Isagani", "Padre Florentino"],
+      "visits": [
+        {
+          "id": "wedding/search",
+          "place": "Doña Victorina",
+          "label": "A request from Paulita’s aunt",
+          "locator": "Fili 24 · The white horses",
+          "note": "Victorina asks Isagani if he has found her missing husband and sounds him out about Juanito. The husband is hidden in the very household to which Isagani belongs.",
+          "refs": [1]
+        },
+        {
+          "id": "wedding/choice",
+          "place": "Paulita Gómez",
+          "label": "A change of heart",
+          "locator": "Fili 32 · After the arrests",
+          "note": "Isagani’s willingness to share the fate of his fellow students counts against him. Paulita begins to prefer Juanito’s family connections and his talent for avoiding trouble.",
+          "refs": [1]
+        },
+        {
+          "id": "wedding/carriage",
+          "place": "Juanito Peláez",
+          "label": "The wedding procession",
+          "locator": "Fili 34 · Traffic near the Bridge of Spain",
+          "note": "Basilio recognizes the veiled bride beside Juanito. He remembers the preparations in Tiago’s former house and starts to understand where Simoun means to take the lamp.",
+          "refs": [1]
+        },
+        {
+          "id": "wedding/warning",
+          "place": "Basilio",
+          "label": "A warning outside",
+          "locator": "Fili 35 · The porter and the balcony",
+          "note": "Turned back at the door, Basilio encounters his friend outside. He tells him that the house can blow up at any moment.",
+          "refs": [1]
+        },
+        {
+          "id": "wedding/guess",
+          "place": "Isagani",
+          "label": "What a thief might think",
+          "locator": "Fili 35 and 37 · The unnamed figure and the conversation",
+          "note": "The wedding scene leaves the lamp bearer unnamed. Isagani later speculates about what the thief might have done given time to think. He leaves to rejoin his uncle.",
+          "refs": [1]
+        },
+        {
+          "id": "wedding/rock",
+          "place": "Padre Florentino",
+          "label": "A familiar rock",
+          "locator": "Fili 39 · The last journey of the chest",
+          "note": "After hearing Simoun’s story and finding him dead, the priest takes the fortune to the cliff where his nephew used to sit. He casts it into the sea.",
+          "refs": [1]
+        }
+      ]
+    }
+  ]
 }

@@ -32,11 +32,16 @@ test("The sword strikes first, the axe kills first, and only the Cyngael joins t
 
 test("The farm ridge and the slope at Alun’s fork belong to separate sketches", () => {
   const { hills } = map.land;
-  const [divider] = map.geography.panels.x;
+  const [edge] = map.geography.panels.x;
+  const [divider, top] = map.places.regions["The pool"];
+  const details = hills.filter(line => line.every(([x, y]) => x > edge && y > top));
   const { Ridge: [rx, ry], Fence, "The fork": [fx, fy] } = map.places.settlements;
-  const farm = hills.filter(line => line.every(([x]) => x < divider));
-  const trail = hills.filter(line => line.every(([x]) => x > divider));
-  assert.equal(farm.length + trail.length, hills.length);
+  const farm = details.filter(line => line.every(([x]) => x < divider));
+  const trail = details.filter(line => line.every(([x]) => x > divider));
+  assert.equal(farm.length + trail.length, details.length);
+  assert.equal(details.length, 4);
+  assert.ok(hills.length > details.length && hills.filter(line => !details.includes(line)).every(line =>
+    line.every(([x]) => x < edge)));
   assert.ok(farm.length >= 3 && farm.flat().every(([, y]) => y > Fence[1]));
   assert.ok(farm.flat().some(([x, y]) => x === rx && y === ry));
   assert.ok(trail.some(line => line[0][0] < fx && line.at(-1)[0] > fx));
@@ -45,11 +50,16 @@ test("The farm ridge and the slope at Alun’s fork belong to separate sketches"
 
 test("The pool separates Alun’s shortcut from the southern detour", () => {
   const { coast, lakes, rivers } = map.land;
-  const [divider] = map.geography.panels.x;
-  assert.deepEqual(coast, []);
-  assert.deepEqual(rivers, []);
-  assert.equal(lakes.length, 1);
-  assert.ok(lakes[0].every(([x]) => x > divider));
+  const [edge] = map.geography.panels.x;
+  const [divider, top] = map.places.regions["The pool"];
+  assert.equal(coast.length, 4);
+  assert.ok(coast.every(c => new Set(c.map(p => p.join(","))).size > 4));
+  assert.equal(rivers.length, 5);
+  assert.ok([...coast, ...rivers].every(line => line.every(([x, y]) => x < edge || y < top)));
+  assert.equal(lakes.length, 2);
+  assert.ok(lakes[0].every(([x, y]) => x > divider && y > top));
+  assert.ok(lakes[1].every(([x]) => x < edge));
+  assert.ok(!contains(lakes[1], ...map.places.settlements.Shallows.slice(0, 2)));
   const inPool = name => contains(lakes[0], ...map.places.settlements[name].slice(0, 2));
   assert.ok(inPool("Shallows") && inPool("The Ride"));
   assert.ok(!inPool("Wood") && !detour.stops.some(inPool));
@@ -57,10 +67,10 @@ test("The pool separates Alun’s shortcut from the southern detour", () => {
 
 test("The horse stays in the shallows and the two changes of scene have no invented legs", () => {
   assert.deepEqual(pursuit.stops.slice(-3), ["The fork", "Wood", "Shallows"]);
-  assert.deepEqual(detour.stops, ["The bend", "South bank"]);
+  assert.deepEqual(detour.stops, ["Ridge", "The bend", "South bank"]);
   assert.deepEqual(ride.stops, ["Farmyard", "Southward turn", "The Ride"]);
   const cuts = map.passages.filter(p => p.break);
-  assert.deepEqual(cuts.map(p => p.to), ["Fence", "The leap", "The Ride"]);
+  assert.deepEqual(cuts.map(p => p.to), ["Fence", "The leap", "The Ride", "Jormsvik", "The bend"]);
   assert.ok(cuts.every(p => p.directed && !p.via && !p.mode));
   const halt = pursuit.visits.at(-1);
   assert.equal(halt.id, "alun/halt");
@@ -86,27 +96,58 @@ test("The explanation follows the first death, and hearing precedes sight and re
   for (const e of [...time.geography.events, ...time.geography.links]) assert.deepEqual(e.books, [map.title]);
 });
 
-test("Owyn’s sons and Bern’s parents remain separate, and later meetings come from the review", () => {
+test("Owyn’s heirs, Frigga’s two husbands and the distinction between a marriage and a promise", () => {
   const { nodes, edges, unions, sources } = kin.geography;
-  assert.deepEqual(unions, []);
+  assert.deepEqual(unions.map(u => [u.partners, u.children || []]), [
+    [["aeldred", "elswith"], ["kendra", "gareth", "athelbert", "judit"]],
+    [["judit", "prince"], []], [["brynn", "enid"], ["rhiannon"]],
+    [["thorkell", "frigga"], ["bern", "siv", "athira"]],
+    [["frigga", "halldr"], []], [["athira", "husband"], []],
+  ]);
+  assert.ok(edges.some(e => e.from === "alun" && e.to === "kendra" && e.kind === "bond"));
+  assert.deepEqual(unions.flatMap(u => (u.children || []).includes("bern") ? u.partners : []), ["thorkell", "frigga"]);
   assert.deepEqual(edges.filter(e => e.kind === "parent").map(e => [e.from, e.to]), [
-    ["owyn", "alun"], ["owyn", "dai"], ["thorkell", "bern"], ["frigga", "bern"],
+    ["owyn", "alun"], ["owyn", "dai"], ["ludh", "gryffeth"], ["gademar", "aeldred"], ["ingemar", "hakon"],
   ]);
   assert.ok(edges.some(e => e.from === "alun" && e.to === "dai" && e.kind === "kin"));
   const family = indexed(nodes);
-  assert.deepEqual(family.dai.refs, [0, 1]);
+  assert.deepEqual(family.dai.refs, [7, 0, 1, 3, 19]);
   assert.match(sources[1], /revlastlight/);
-  assert.deepEqual(family.bern.refs, [2]);
+  assert.deepEqual(family.bern.refs, [18, 2, 3, 9, 13, 20]);
   assert.match(sources[2], /challengingdestiny/);
   assert.match(family.bern.note, /twice on opposing sides/);
 });
 
-test("Every stop, event, link and picture has its source in the reading or the two reviews", () => {
+test("The novel restores what the reading skips, then returns Dai’s choice to him", () => {
+  const [reading] = time.books[0].routes;
+  assert.equal(reading.stops.length, 20);
+  for (const name of ["rescue", "hostage", "mikkel", "shield"]) assert.ok(!reading.stops.includes(events[name].name));
+  const order = ["market", "descent", "rescue", "hostage", "sword", "crest", "mikkel", "shield", "chase",
+    "cry", "guard", "warning", "ahead", "message", "word", "price", "gesture", "free", "meaning", "gold", "door", "dawnwest"];
+  for (const [i, name] of order.slice(1).entries()) assert.ok(events[order[i]].t < events[name].t, name);
+  assert.deepEqual([...new Set(time.geography.events.map(e => e.date))], Array.from({ length: 17 }, (_, i) => "Ch. " + (i + 1)));
+  assert.match(marks.release.locator, /Chapter 16/);
+  assert.match(marks.silver.note, /free the kneeling souls/);
+  const paths = Object.fromEntries(map.books[0].routes.map(r => [r.visits[0].id.split("/")[0], r.stops]));
+  assert.deepEqual(paths.release, ["Wood", "South bank", "The ash", "Mossy stone", "Grass verge"]);
+  assert.deepEqual(paths.home.slice(-4), ["Rocky shore", "The pines", "Field stone", "Women’s settlement"]);
+  assert.ok(paths.woodland.includes("Dark lake") && !paths.woodland.includes("Shallows"));
+  assert.ok(paths.silver.includes("Royal sanctuary"));
+  for (const route of map.books[0].routes) for (const [i, to] of route.stops.slice(1).entries()) {
+    const from = route.stops[i];
+    assert.ok(map.passages.some(p => (p.from === from && p.to === to) ||
+      (!p.directed && p.to === from && p.from === to)), from + " to " + to);
+  }
+});
+
+test("Every stop, event, link and picture has a locator and its sources", () => {
   for (const sheet of [map, time, kin, claim]) {
     assert.ok(Buffer.byteLength(renderThumbSVG(sheet)) < plateLimit(sheet));
     assert.deepEqual(sheet.books[0].sources, sheet.geography.sources);
     assert.equal(sheet.geography.sources[0], "https://brightweavings.com/hslastlight/");
     assert.match(sheet.books[0].limits, /separate passages/);
+    assert.match(sheet.books[0].limits, /unofficial transcription/);
+    assert.ok(sheet.geography.sources.some(s => /Chapter 16 ·/.test(s)));
     const { nodes = [], vignettes = [], events = [], links = [], spec = [] } = sheet.geography;
     const visits = sheet.books[0].routes.flatMap(r => r.visits || []);
     for (const item of [...nodes, ...vignettes, ...events, ...links, ...spec.filter(m => m.id), ...visits]) {

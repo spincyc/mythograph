@@ -1,28 +1,106 @@
 [
-  { "from": "Beech", "to": "Slope", "via": [[219,677]] },
+  { "from": "Beech", "to": "Slope", "via": [[839,800]] },
   {
     "from": "Slope",
     "to": "Fence",
     "directed": true,
     "break": "First break · She passes a man on the slope. Kay resumes with the order of the blows, then shows her by the fence."
   },
-  { "from": "Fence", "to": "Farmyard", "via": [[219,449]] },
-  { "from": "Farmyard", "to": "Ridge", "via": [[372,491], [423,570], [421,665], [325,744]] },
+  { "from": "Fence", "to": "Farmyard", "via": [[839,696]] },
+  { "from": "Farmyard", "to": "Ridge", "via": [[909,715], [933,751], [932,795], [888,831]] },
   {
     "from": "Ridge",
     "to": "The leap",
     "directed": true,
     "break": "Second break · Kay leaves the faerie looking back and takes up Alun’s pursuit. The interval is unknown."
   },
-  { "from": "The leap", "to": "The fork", "via": [[899,135], [842,197]] },
-  { "from": "The fork", "to": "Wood", "via": [[671,314], [650,402]] },
-  { "from": "Wood", "to": "Shallows", "via": [[690,536]] },
-  { "from": "Farmyard", "to": "Southward turn", "via": [[340,487]] },
+  { "from": "The leap", "to": "The fork", "via": [[1152,551], [1125,580]] },
+  { "from": "The fork", "to": "Wood", "via": [[1047,633], [1037,674]] },
+  { "from": "Wood", "to": "Shallows", "via": [[1055,736]] },
+  { "from": "Farmyard", "to": "Southward turn", "via": [[894,713]] },
   {
     "from": "Southward turn",
     "to": "The Ride",
     "directed": true,
     "break": "Second break and closing image · The faerie anticipates the soul’s arrival. Alun later sees the rider. The passage leaves the journey between them untold."
   },
-  { "from": "The bend", "to": "South bank", "via": [[711,784], [816,836]] }
+  { "from": "The bend", "to": "South bank", "via": [[1065,850], [1113,874]] },
+  { "from": "Halldr’s house", "to": "Field stone", "via": [[869,162], [869,180]], "mode": "land" },
+  { "from": "Field stone", "to": "The pines", "via": [[917,211], [940,204]], "mode": "land" },
+  { "from": "The pines", "to": "Women’s settlement", "via": [[958,258]], "mode": "land" },
+  { "from": "The pines", "to": "Rocky shore", "via": [[1024,245], [1034,274]], "mode": "land" },
+  { "from": "Rocky shore", "to": "Vinmark shore", "via": [[1079,313]], "mode": "sea" },
+  { "from": "Vinmark shore", "to": "North road", "via": [[1155,334]], "mode": "land" },
+  { "from": "North road", "to": "Jormsvik", "via": [[1242,373], [1265,390]], "mode": "land" },
+  { "from": "Jormsvik", "to": "Sea challenge", "via": [[1234,422]], "mode": "land" },
+  { "from": "North road", "to": "Fishing village", "via": [[1163,319], [1156,276]], "mode": "land" },
+  { "from": "Fishing village", "to": "Rocky shore", "via": [[1095,268], [1064,297]], "mode": "sea" },
+  { "from": "Field stone", "to": "Women’s settlement", "via": [[907,234], [906,260]], "mode": "land" },
+  { "from": "Cadyr", "to": "Ridge lookout", "via": [[244,406], [231,351]], "mode": "land" },
+  { "from": "Ridge lookout", "to": "Brynnfell", "via": [[242,268]], "mode": "land" },
+  { "from": "Brynnfell", "to": "Cadyr", "via": [[223,277], [231,351], [244,406]], "mode": "land" },
+  {
+    "from": "Cadyr",
+    "to": "Court meadow",
+    "via": [[275,461], [355,513], [439,532], [478,542], [520,476], [486,401], [505,323]],
+    "mode": "land"
+  },
+  { "from": "Court meadow", "to": "Esferth", "via": [[552,225]], "mode": "land" },
+  { "from": "Esferth", "to": "Riverbank", "via": [[547,231]], "mode": "land" },
+  { "from": "Riverbank", "to": "West bank", "via": [[482,278]], "mode": "land" },
+  { "from": "West bank", "to": "Scout’s ridge", "via": [[464,333], [480,353]], "mode": "land" },
+  { "from": "Scout’s ridge", "to": "Salt valley", "via": [[474,432]], "mode": "land" },
+  { "from": "Salt valley", "to": "Hidden cove", "via": [[516,513]], "mode": "land" },
+  { "from": "Esferth", "to": "Mill field", "via": [[575,274], [563,323]], "mode": "land" },
+  { "from": "Mill field", "to": "Brogan’s mill", "via": [[624,345]], "mode": "land" },
+  { "from": "Mill field", "to": "Second fight", "via": [[585,376]], "mode": "land" },
+  { "from": "Second fight", "to": "The ford", "via": [[552,424]], "mode": "land" },
+  { "from": "The ford", "to": "Hidden cove", "via": [[517,464], [506,492], [522,516]], "mode": "land" },
+  { "from": "Hidden cove", "to": "Wood entry", "via": [[490,524], [456,485], [438,443]], "mode": "land" },
+  { "from": "Wood entry", "to": "Dark lake", "via": [[385,415], [378,388]], "mode": "land" },
+  { "from": "Dark lake", "to": "Bear stream", "via": [[323,357], [318,334]], "mode": "land" },
+  { "from": "Bear stream", "to": "First pasture", "via": [[305,291]], "mode": "land" },
+  { "from": "First pasture", "to": "Brynnfell", "via": [[258,255]], "mode": "land" },
+  { "from": "Hidden cove", "to": "Open sea", "via": [[542,594]], "mode": "sea" },
+  {
+    "from": "Open sea",
+    "to": "Llywerth shore",
+    "via": [[259,581], [210,567], [53,495], [24,398], [32,315]],
+    "mode": "sea"
+  },
+  { "from": "Llywerth shore", "to": "Hill track", "via": [[69,247], [96,236]], "mode": "land" },
+  { "from": "Hill track", "to": "Low fields", "via": [[133,232]], "mode": "land" },
+  { "from": "Low fields", "to": "Duel slope", "via": [[160,252]], "mode": "land" },
+  { "from": "Duel slope", "to": "Brynnfell", "via": [[210,230]], "mode": "land" },
+  {
+    "from": "Llywerth shore",
+    "to": "Ship council",
+    "via": [[26,332], [29,437], [105,572], [213,652]],
+    "mode": "sea"
+  },
+  { "from": "Ship council", "to": "Shallow bay", "via": [[455,705]], "mode": "sea" },
+  { "from": "Shallow bay", "to": "Valley mouth", "via": [[506,811], [565,799], [616,800]], "mode": "land" },
+  { "from": "Valley mouth", "to": "Royal sanctuary", "via": [[620,850], [582,865]], "mode": "land" },
+  {
+    "from": "Royal sanctuary",
+    "to": "Shallow bay",
+    "via": [[592,867], [639,848], [627,804], [559,790], [509,803]],
+    "mode": "land"
+  },
+  {
+    "from": "Shallow bay",
+    "to": "Jormsvik",
+    "directed": true,
+    "break": "Chapter 17 · The ships pass through a storm before they reach Jormsvik. The northern sketch has a separate scale."
+  },
+  {
+    "from": "Ridge",
+    "to": "The bend",
+    "directed": true,
+    "break": "Chapter 3 · Alun spots the archer on the ridge and next sees a rider at the pool. The sketches give no intervening track."
+  },
+  { "from": "Wood", "to": "South bank", "via": [[1004,756], [1024,824], [1090,863]], "mode": "land" },
+  { "from": "South bank", "to": "The ash", "via": [[1141,873]], "mode": "land" },
+  { "from": "The ash", "to": "Mossy stone", "via": [[1094,881], [1077,890]], "mode": "land" },
+  { "from": "Mossy stone", "to": "Grass verge", "via": [[1129,909], [1188,883]], "mode": "land" }
 ]

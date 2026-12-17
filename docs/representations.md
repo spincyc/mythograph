@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,873 events and 1360 links each have a locator and at least one source. The 77 genealogies have 2286 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4784 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 7,047 events and 1385 links each have a locator and at least one source. The 77 genealogies have 2342 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4811 indexed stops.
 
 <!-- /guide -->
 
@@ -189,7 +189,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Tacitus, Annals | [chronicle · 29](../data/tacitus-timeline/geography.json) | [11 / 1 / 10](../data/tacitus-kin/geography.json) | [board · Libo’s accusers](../data/tacitus/map.json) · [itinerary · Two returns from the Amisia](../data/tacitus-itinerary/map.json) | — |
 | Termination Shock | [braid · 16](../data/termination-shock-timeline/geography.json) | — | [itinerary · Houston twice over](../data/termination-shock-itinerary/map.json) | — |
 | Terra Ignota | [chronicle · 15](../data/terra-ignota-timeline/geography.json) | [14 / 2 / 10](../data/terra-ignota-kin/geography.json) | [board · Within reach](../data/terra-ignota-witnesses/map.json) | — |
-| The Last Light of the Sun | [chronicle · 20](../data/the-last-light-of-the-sun-timeline/geography.json) | [6 / 0 / 5](../data/the-last-light-of-the-sun-kin/geography.json) | [board · First struck, first dead](../data/the-last-light-of-the-sun-claim/map.json) | — |
+| The Last Light of the Sun | [chronicle · 102](../data/the-last-light-of-the-sun-timeline/geography.json) | [31 / 6 / 14](../data/the-last-light-of-the-sun-kin/geography.json) | [board · First struck, first dead](../data/the-last-light-of-the-sun-claim/map.json) | — |
 | The Lions of Al-Rassan | [warp · narrative · 95](../data/the-lions-of-al-rassan-timeline/geography.json) | [36 / 9 / 15](../data/the-lions-of-al-rassan-kin/geography.json) | [board · Garcia’s defence](../data/the-lions-of-al-rassan-testimony/map.json) | — |
 | Romance of the Three Kingdoms | [chronicle · 73](../data/three-kingdoms-timeline/geography.json) | [40 / 7 / 28](../data/three-kingdoms-kin/geography.json) | [board · Two claims to Han](../data/three-kingdoms/map.json) | — |
 | History of the Peloponnesian War | [chronicle · 48](../data/thucydides-timeline/geography.json) | — | [itinerary · The road out of Syracuse](../data/thucydides-itinerary/map.json) | — |
@@ -202,7 +202,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Water Margin | [chronicle · 72](../data/water-margin-timeline/geography.json) | [21 / 1 / 15](../data/water-margin-kin/geography.json) | [board · Chair and stone](../data/water-margin/map.json) | — |
 | Winesburg, Ohio | [warp · narrative · 15](../data/winesburg-timeline/geography.json) | — | [board · The bleeding fist](../data/winesburg/map.json) | — |
 | Written on the Dark | [braid · 69](../data/written-on-the-dark-timeline/geography.json) | [36 / 6 / 27](../data/written-on-the-dark-kin/geography.json) | [board · After the laugh](../data/written-on-the-dark-score/map.json) | — |
-| Ysabel | [chronicle · 19](../data/ysabel-timeline/geography.json) | [6 / 0 / 6](../data/ysabel-kin/geography.json) | [board · What a year costs](../data/ysabel/map.json) | — |
+| Ysabel | [chronicle · 111](../data/ysabel-timeline/geography.json) | [14 / 2 / 16](../data/ysabel-kin/geography.json) | [board · What a year costs](../data/ysabel/map.json) | — |
 | The Decameron | [clock · 36](../data/decameron-timeline/geography.json) | — | [board · Dioneo’s bargain](../data/decameron/map.json) | — |
 | The Diamond Age | [chronicle · 19](../data/diamond-age-timeline/geography.json) | — | [board · Three Primers](../data/diamond-age/map.json) | — |
 | The Home and the World | [chronicle · 36](../data/home-world-timeline/geography.json) | — | [board · Two sums of six thousand](../data/home-world/map.json) | — |
@@ -228,7 +228,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Pan Tadeusz | — | [27 / 4 / 21](../data/pan-tadeusz-kin/geography.json) | [board · A toast returned](../data/pan-tadeusz/map.json) | — |
 | Parallel Lives | — | [18 / 4 / 10](../data/parallel-lives-kin/geography.json) | [board · How two Lives meet](../data/parallel-lives/map.json) | — |
 | Dream of the Red Chamber | — | [10 / 4 / 2](../data/red-chamber-kin/geography.json) | [board · Out of earshot](../data/red-chamber/map.json) | — |
-| Noli Me Tángere and El Filibusterismo | — | [16 / 1 / 15](../data/rizal-kin/geography.json) | [board · Who left the boat?](../data/rizal/map.json) | — |
+| Noli Me Tángere and El Filibusterismo | — | [39 / 8 / 21](../data/rizal-kin/geography.json) | [board · Who left the boat?](../data/rizal/map.json) | — |
 | The Theban Plays | — | [23 / 5 / 14](../data/theban-plays-kin/geography.json) | [board · Blind spots](../data/theban-plays/map.json) | — |
 | Things Fall Apart | — | [12 / 3 / 7](../data/things-fall-apart-kin/geography.json) | [board · Who gets to speak?](../data/things-fall-apart/map.json) | — |
 | The Woman in White | — | — | [board · Two Women, One Name](../data/woman-in-white/map.json) | — |

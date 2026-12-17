@@ -341,9 +341,9 @@ Checks [1](../../research/verification-v6/kay.md#ysabel-1), [2](../../research/v
 
 **Why do the sisters’ lost years weigh as heavily on Ned as centuries of rivalry?**
 
-Ned’s reflection on page 287, quoted by Gobble, confirms twenty-five years of silence. Gobble herself estimates the rivalry at both twenty-five and twenty-six centuries.
+Ned’s reflection on page 287, quoted by Gobble, confirms twenty-five years of silence. Gobble herself estimates the rivalry at both twenty-five and twenty-six centuries. As Ned climbs Sainte-Victoire in chapter 18, he wonders how his mother and aunt would measure a long time.
 
-**Records** · Store each duration with its unit, participants and passage. Link Ned to Ysabel through Gobble’s report of descent. Keep her inference about an unnamed rival separate.
+**Records** · Store each duration with its unit, participants and passage. Chapter 9 gives the rivals three days. In chapter 19 Ysabel recognizes Ned as her own blood and tells the men she bore one child. The next morning Ned confirms the sisters’ deduction. Gobble traces his descent through Ysabel and one rival. Leave the father and the intervening generations unnamed. The chapter readings follow an unofficial transcription of N. Ibragimova’s Russian translation.
 
 **Design** · Give three strips equal space. Draw one stroke per silent year between Meghan and Kim, a loop with both estimates for the recurring contest, and three day boxes for the deadline Ysabel gives Phelan and Cadell. Select Ned to trace his stake in each strip, including his aim to save Melanie. Keep the scales independent.
 

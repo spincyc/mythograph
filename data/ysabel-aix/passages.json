@@ -11,16 +11,138 @@
     "directed": true,
     "break": "From the account of chapter 1 to Ned’s memory in chapter 5. No path through Aix is given."
   },
-  { "from": "Market square", "to": "Café door", "directed": true, "via": [[1063,665], [815,675]] },
-  { "from": "Café door", "to": "Café table", "directed": true, "via": [[529,779]] },
+  { "from": "Market square", "to": "Café door", "via": [[527.6099999999999,719.55], [411.04999999999995,724.25]] },
+  { "from": "Café door", "to": "Café table", "via": [[276.63,773.13]] },
   {
     "from": "Café table",
     "to": "The street",
-    "directed": true,
     "via": [
-      [547, 806],
+      [285.09, 785.8199999999999],
       "door",
-      [756, 808]
+      [383.32, 786.76]
     ]
-  }
+  },
+  { "from": "The street", "to": "Market square", "via": [[516,784]] },
+  { "from": "Baptistery", "to": "Roman street", "via": [[136,396], [151,423]] },
+  { "from": "Baptistery", "to": "Cloister", "via": [[117,382], [227,380]] },
+  { "from": "Cloister", "to": "Carving", "via": [[355,395]] },
+  { "from": "Carving", "to": "Clock tower", "via": [[448,412]] },
+  { "from": "Clock tower", "to": "Town hall", "via": [[561,406]] },
+  { "from": "The villa", "to": "Villa road", "via": [[399,266]] },
+  { "from": "The villa", "to": "Pool", "via": [[451,258]] },
+  {
+    "from": "Villa road",
+    "to": "Forest path",
+    "via": [
+      "car",
+      [276, 310]
+    ]
+  },
+  { "from": "Forest path", "to": "Round tower", "via": [[151,315]] },
+  { "from": "Barrier", "to": "Forest path", "via": [[254,307]] },
+  { "from": "Nîmes", "to": "Béziers", "via": [[832,150]] },
+  { "from": "Les Baux", "to": "Arch", "via": [[1111,153], [1140,148]] },
+  { "from": "Arch", "to": "Spring", "via": [[1233,151]] },
+  { "from": "Spring", "to": "Les Baux", "via": [[1210,166], [1111,161]] },
+  { "from": "Market", "to": "Arena", "via": [[826,259]] },
+  { "from": "Arena", "to": "Theatre", "via": [[921,273]] },
+  { "from": "Theatre", "to": "Forum", "via": [[1021,259]] },
+  { "from": "Forum", "to": "Gates", "via": [[1120,274]] },
+  { "from": "Gates", "to": "Alyscamps", "via": [[1224,259]] },
+  { "from": "Market", "to": "Alyscamps", "via": [[805,221], [1241,220]] },
+  { "from": "Outer wall", "to": "Houses", "via": [[887,414]] },
+  { "from": "Houses", "to": "Main street", "via": [[1010,413]] },
+  { "from": "Main street", "to": "Sanctuary", "via": [[1134,399]] },
+  { "from": "Main street", "to": "Hiding place", "via": [[1171,412]] },
+  { "from": "Hiding place", "to": "Outer wall", "via": [[1246,358], [906,357]] },
+  { "from": "Outer wall", "to": "Van", "via": [[801,403]] },
+  { "from": "South road", "to": "Pourrières", "via": [[840,884]] },
+  { "from": "Pourrières", "to": "Lookout", "via": [[942,901]] },
+  { "from": "Lookout", "to": "North road", "via": [[1052,879]] },
+  { "from": "Trailhead", "to": "Pines", "via": [[834,755]] },
+  { "from": "Pines", "to": "Zigzags", "via": [[938,712], [905,701]] },
+  {
+    "from": "Zigzags",
+    "to": "Chapel",
+    "via": [
+      [933, 680],
+      [985, 673],
+      [961, 665],
+      "refuge"
+    ]
+  },
+  { "from": "Chapel", "to": "Ridge", "via": [[1112,619], [1146,607], [1172,616]] },
+  { "from": "Ridge", "to": "Cave", "via": [[1276,619], [1260,643]] },
+  { "from": "Cave", "to": "Garagaï", "via": [[1284,713]] },
+  { "from": "Chapel", "to": "Refuge", "via": [[1070,643]] },
+  {
+    "from": "Aix cathedral",
+    "to": "Baptistery",
+    "directed": true,
+    "break": "The drawing moves inside the cathedral."
+  },
+  {
+    "from": "Town hall",
+    "to": "Café table",
+    "directed": true,
+    "break": "From the town hall to the first café conversation."
+  },
+  { "from": "Round tower", "to": "The villa", "directed": true, "break": "The scene resumes at the villa." },
+  { "from": "The villa", "to": "Ring road", "directed": true, "break": "The scene moves to the traffic around Aix." },
+  {
+    "from": "Ring road",
+    "to": "South road",
+    "directed": true,
+    "break": "The drawing resumes below the southern face."
+  },
+  {
+    "from": "Market square",
+    "to": "Vauvenargues road",
+    "directed": true,
+    "break": "From the market to the road out of town."
+  },
+  { "from": "Vauvenargues road", "to": "The villa", "directed": true, "break": "The scene resumes at the villa." },
+  { "from": "The villa", "to": "Forest path", "directed": true, "break": "From the house to the footpath above it." },
+  { "from": "Boar field", "to": "Stadium", "directed": true, "break": "The next stage begins on the stadium track." },
+  {
+    "from": "Stadium",
+    "to": "Outer wall",
+    "directed": true,
+    "break": "From the run to Kate’s evening walk to Entremont."
+  },
+  { "from": "Van", "to": "Ring road", "directed": true, "break": "The scene moves to the traffic around Aix." },
+  { "from": "Ring road", "to": "The villa", "directed": true, "break": "The scene resumes at the villa." },
+  { "from": "The villa", "to": "Van", "directed": true, "break": "Kim drives the pair back for the van." },
+  {
+    "from": "Ring road",
+    "to": "Villa road",
+    "directed": true,
+    "break": "The route resumes on the road by the villa."
+  },
+  { "from": "The villa", "to": "Nîmes", "directed": true, "break": "The second party reports from Nîmes." },
+  { "from": "Béziers", "to": "The villa", "directed": true, "break": "The scene resumes at the villa." },
+  { "from": "Les Baux", "to": "Market", "directed": true, "break": "The search resumes at the market in Arles." },
+  {
+    "from": "Main street",
+    "to": "Cours Mirabeau",
+    "directed": true,
+    "break": "A change of scale to the boulevard in Aix."
+  },
+  { "from": "Cours Mirabeau", "to": "Alyscamps", "directed": true, "break": "Ysabel recalls her night in Arles." },
+  { "from": "The villa", "to": "Barrier", "directed": true, "break": "The drive ends at the barrier." },
+  {
+    "from": "Aix cathedral",
+    "to": "Café door",
+    "directed": true,
+    "break": "The family passes the café while waiting for the guide."
+  },
+  {
+    "from": "Café door",
+    "to": "Cours Mirabeau",
+    "directed": true,
+    "break": "A change of scale to the boulevard in Aix."
+  },
+  { "from": "Cours Mirabeau", "to": "Cloister", "directed": true, "break": "The Marriners return after lunch." },
+  { "from": "Carving", "to": "The villa", "directed": true, "break": "The scene resumes at the villa." },
+  { "from": "Villa road", "to": "Trailhead", "directed": true, "break": "The van reaches the trailhead." }
 ]

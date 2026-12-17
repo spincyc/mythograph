@@ -55,3 +55,28 @@ test("The two Christmas walks share the brook and balete, with one grave", () =>
 test("Rizal’s three library plates fit their budgets", () => {
   for (const world of [water, kin, land]) assert.ok(Buffer.byteLength(renderThumbSVG(world)) < plateLimit(world), world.id);
 });
+
+test("The locket passes between households across the two books", () => {
+  const route = kin.books[1].routes.find(r => r.visits[0].id === "locket/gift");
+  assert.deepEqual(route.stops, [
+    "Capitan Tiago", "María Clara", "The man in the plaza", "Basilio", "Juli",
+    "Cabesang Tales", "Crisóstomo Ibarra"
+  ]);
+  assert.match(route.visits[1].locator, /Noli 27/);
+  assert.match(route.visits[2].locator, /Fili 4/);
+  assert.match(route.visits.at(-1).locator, /Fili 10/);
+  assert.match(route.visits.at(-1).label, /Simoun/);
+});
+
+test("The ambush separates the unnamed rifleman from Tano’s grandfather", () => {
+  const visits = land.books[1].routes.flatMap(r => r.visits);
+  const first = visits.find(v => v.id === "patrol/rifle");
+  const second = visits.find(v => v.id === "patrol/spear");
+  assert.notEqual(first.place, second.place);
+  assert.match(first.note, /no name/);
+  assert.match(second.note, /grandfather Selo/);
+  for (const v of [first, second]) {
+    assert.match(v.locator, /Fili 38/);
+    assert.ok(v.refs.some(i => land.books[1].sources[i].endsWith("#ch38")));
+  }
+});

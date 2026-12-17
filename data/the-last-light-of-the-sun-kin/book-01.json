@@ -1,9 +1,363 @@
 {
   "title": "The Last Light of the Sun",
   "sources": [
-    "https://brightweavings.com/hslastlight/", "https://brightweavings.com/revlastlight/",
-    "https://www.challengingdestiny.com/reviews/lastlight.htm"
+    "https://brightweavings.com/hslastlight/",
+    "https://brightweavings.com/revlastlight/",
+    "https://www.challengingdestiny.com/reviews/lastlight.htm",
+    "Guy Gavriel Kay, The Last Light of the Sun (2004) · Characters (A Partial Listing), Anglcyn, Erlings and Cyngael · unofficial English transcription",
+    "https://www.klcc.org/npr-books/2007-11-08/excerpt-the-last-light-of-the-sun",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 1 · Rabady market, the horse, the seer and the strait",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 2 · the cattle venture, Ceinion’s intervention and the feast at Brynnfell",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 3 · the fight in the yard, the shield and the pursuit to the pool",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 4 · Enid’s intervention, the vigil and the faerie by the tree",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 5 · Sturla’s judgment and the challenge at Jormsvik",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 6 · the fever, Camburn remembered and the price of peace",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 7 · the tribute visit, the meadow, the hall and the riverbank at Esferth",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 8 · the raid, the beacons and Aeldred’s council",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 9 · the river meetings, the call from the wood and Frigga’s walk",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 11 · Ivarr’s rescue, Brand’s blow and the change of course",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 12 · the third rider in the wood and the king’s discovery",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 13 · the hammer, the faerie’s errand and Kendra’s appeal",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 14 · the warning at Brynnfell and the bear at the stream",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 15 · the parley and the duel",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 16 · the pool revisited and the gate at Brynnfell",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 17 · the raid in Ferrieres, the marriages, the silver and the two dawns"
   ],
-  "limits": "Kay assembled the reading from separate passages. The two breaks give neither chapter boundaries nor elapsed time. Kay gives the kinship in the closing image. Cheryl Morgan helps identify the brothers. James Schellenberg supplies Bern’s family and the two later encounters.",
-  "routes": []
+  "limits": "Kay assembled the reading from separate passages. Its two breaks give no elapsed time. Chapter references follow the Russian translation, checked in an unofficial transcription. The English character list supplies names and family ties. The routes follow the consequences of those ties across households. A dashed tie to Kendra records a planned marriage. The two directions under the second raid stand for different allegiances.",
+  "routes": [
+    {
+      "name": "The heir on the mare",
+      "note": "An affair among cousins becomes a question of succession for Cadyr and a marriage negotiation for two courts.",
+      "visits": [
+        {
+          "id": "heir/gryffeth",
+          "place": "Gryffeth",
+          "label": "The risk to a cousin",
+          "locator": "Chapter 2 · the lost scout",
+          "note": "The two brothers might abandon the cattle raid. Leaving their cousin in captivity presents another problem.",
+          "refs": [6]
+        },
+        {
+          "id": "heir/dai",
+          "place": "Dai",
+          "label": "Responsibility",
+          "locator": "Chapter 2 · the brothers in hiding",
+          "note": "Dai measures his own conduct against the leadership expected of the eldest son.",
+          "refs": [6]
+        },
+        {
+          "id": "heir/alun",
+          "place": "Alun",
+          "label": "The chase",
+          "locator": "Chapter 3 · the order to ride after Alun",
+          "note": "One son has already died as a guest of Brynn. The other, now the heir, is riding a strange horse into darkness.",
+          "refs": [7]
+        },
+        {
+          "id": "heir/owyn",
+          "place": "Owyn",
+          "label": "Consent",
+          "locator": "Chapter 17 · news from Cadyr",
+          "note": "Even when Kendra knows the answer she wants, her father can still ask whether Owyn approves.",
+          "refs": [20]
+        },
+        {
+          "id": "heir/kendra",
+          "place": "Kendra",
+          "label": "Her own terms",
+          "locator": "Chapter 17 · the declaration before Ceinion",
+          "note": "The young woman is prepared to follow Alun. Her resolve makes the question of a formal alliance urgent.",
+          "refs": [20]
+        },
+        {
+          "id": "heir/aeldred",
+          "place": "Aeldred",
+          "label": "Two children",
+          "locator": "Chapter 17 · the calculation after the interview",
+          "note": "If Kendra secures the tie to the west, the king sees less political use for a similar match for Athelbert.",
+          "refs": [20]
+        }
+      ],
+      "stops": ["Gryffeth", "Dai", "Alun", "Owyn", "Kendra", "Aeldred"],
+      "major": true,
+      "refs": [6, 7, 20, 3, 0, 1, 19, 18, 10]
+    },
+    {
+      "name": "The price of a crown",
+      "note": "A household broken in the winter campaign has to decide how to treat the enemy’s children and whom to send into danger next.",
+      "visits": [
+        {
+          "id": "tributary/gademar",
+          "place": "Gademar",
+          "label": "The winter field",
+          "locator": "Chapter 6 · the king’s nightmare",
+          "note": "The dead at Camburn include the king and a son. The survivor carries their deaths back into the present in his sleep.",
+          "refs": [10]
+        },
+        {
+          "id": "tributary/aeldred",
+          "place": "Aeldred",
+          "label": "Recovery",
+          "locator": "Chapter 6 · the marsh refuge",
+          "note": "The life Osbert saves is now the future of a dynasty. The fugitive can still call men to him.",
+          "refs": [10]
+        },
+        {
+          "id": "tributary/ingemar",
+          "place": "Ingemar",
+          "label": "Terms",
+          "locator": "Chapter 6 · Burgred and Osbert after the victory",
+          "note": "Conversion and tribute spare the defeated leader. Burgred has to decide if he can live with that decision.",
+          "refs": [10]
+        },
+        {
+          "id": "tributary/hakon",
+          "place": "Hakon",
+          "label": "Proof of payment",
+          "locator": "Chapter 6 · Osbert reports to the king",
+          "note": "The arrival of a son bearing tribute is evidence that the king’s much disputed settlement can hold.",
+          "refs": [10]
+        },
+        {
+          "id": "tributary/athelbert",
+          "place": "Athelbert",
+          "label": "In the king’s place",
+          "locator": "Chapter 6 · who received the visitor",
+          "note": "With Aeldred ill, his heir receives the son of their old adversary with his own brother beside him.",
+          "refs": [10]
+        },
+        {
+          "id": "tributary/gareth",
+          "place": "Gareth",
+          "label": "An unwanted prospect",
+          "locator": "Chapter 13 · waiting by the river",
+          "note": "While the older prince is missing, the boy waiting for his sister may have become the heir.",
+          "refs": [16]
+        }
+      ],
+      "stops": ["Gademar", "Aeldred", "Ingemar", "Hakon", "Athelbert", "Gareth"],
+      "major": true,
+      "refs": [10, 16, 3, 11, 13, 15, 19, 20, 18]
+    },
+    {
+      "name": "Who inherits the sword?",
+      "note": "The grandsons have a claim to avenge. The sword itself has an entirely different use at the end of the confrontation.",
+      "visits": [
+        {
+          "id": "feud/siggur",
+          "place": "Siggur",
+          "label": "The first defeat",
+          "locator": "Chapter 4 · Brynn recognizes a survivor",
+          "note": "Thorkell is a living connection to the attack twenty-five years earlier in which the Volgan died.",
+          "refs": [8]
+        },
+        {
+          "id": "feud/mikkel",
+          "place": "Mikkel",
+          "label": "A family name",
+          "locator": "Chapter 3 · the hostage",
+          "note": "Mikkel claims his place in the line with his sword at Brynn’s body. A distraction at the brewery breaks his advantage.",
+          "refs": [7]
+        },
+        {
+          "id": "feud/ivarr",
+          "place": "Ivarr",
+          "label": "The inheritance",
+          "locator": "Chapter 11 · the expense of the expedition",
+          "note": "Now sole heir, Ivarr can afford to set a much larger force in motion. He disguises his interest in Brynnfell.",
+          "refs": [14]
+        },
+        {
+          "id": "feud/brynn",
+          "place": "Brynn",
+          "label": "The missing enemy",
+          "locator": "Chapter 15 · terms from the slope",
+          "note": "Brynn demands Ivarr and discovers that the men in front of him have already killed the man who paid them.",
+          "refs": [18]
+        },
+        {
+          "id": "feud/thorkell",
+          "place": "Thorkell",
+          "label": "One champion",
+          "locator": "Chapter 15 · the proposed settlement",
+          "note": "He finds a way to secure a retreat the company could accept without surrender, then takes the risk himself.",
+          "refs": [18]
+        },
+        {
+          "id": "feud/alun",
+          "place": "Alun",
+          "label": "Another use for the blade",
+          "locator": "Chapter 16 · the unwrapped sword",
+          "note": "Brynn brings the weapon to the water. The last person Alun uses it to release is the heir whose place he has taken.",
+          "refs": [19]
+        }
+      ],
+      "stops": ["Siggur", "Mikkel", "Ivarr", "Brynn", "Thorkell", "Alun"],
+      "major": true,
+      "refs": [8, 7, 14, 18, 19, 3, 13, 2, 5, 0]
+    },
+    {
+      "name": "The reach of a marriage",
+      "note": "The tie Bern dismisses in the dark is the one his rescuer says she came to honour.",
+      "visits": [
+        {
+          "id": "kinship/siv",
+          "place": "Siv",
+          "label": "A mistaken guess",
+          "locator": "Chapter 1 · the apprentice speaks",
+          "note": "Bern knows both sisters married on the mainland. Siv is the first he thinks of.",
+          "refs": [5]
+        },
+        {
+          "id": "kinship/athira",
+          "place": "Athira",
+          "label": "The correction",
+          "locator": "Chapter 1 · the other sister",
+          "note": "Athira’s marriage has made a connection between two households across the water.",
+          "refs": [5]
+        },
+        {
+          "id": "kinship/husband",
+          "place": "Her husband",
+          "label": "A brother left behind",
+          "locator": "Chapter 1 · kin on the island",
+          "note": "His sister has been brought to an unfamiliar place where the women are discouraged from keeping their old ties.",
+          "refs": [5]
+        },
+        {
+          "id": "kinship/anrid",
+          "place": "Anrid",
+          "label": "A reason to intervene",
+          "locator": "Chapter 1 · the escape plan",
+          "note": "The connection gives her a reason to approach Bern at real risk to herself. He has no idea who she is.",
+          "refs": [5]
+        },
+        {
+          "id": "kinship/bern",
+          "place": "Bern",
+          "label": "The voice returns",
+          "locator": "Chapter 17 · footsteps by the fields",
+          "note": "A year of service has changed his appearance. He recognizes the voice before he can see her face.",
+          "refs": [20]
+        },
+        {
+          "id": "kinship/frigga",
+          "place": "Frigga",
+          "label": "An invitation",
+          "locator": "Chapter 17 · the broken door",
+          "note": "The message about a repair to the barn makes home imaginable again. The young people walk towards the settlement together.",
+          "refs": [20]
+        }
+      ],
+      "stops": ["Siv", "Athira", "Her husband", "Anrid", "Bern", "Frigga"],
+      "major": true,
+      "refs": [5, 20, 3, 9, 18, 2, 13]
+    },
+    {
+      "name": "Two vacancies on Rabady",
+      "note": "The assembly fills one office. The man it chooses can then decide the fate of another.",
+      "visits": [
+        {
+          "id": "offices/halldr",
+          "place": "Halldr",
+          "label": "A delayed funeral",
+          "locator": "Chapter 1 · the empty market",
+          "note": "The death of the governor has halted trade while the islanders wait to burn his body with his favourite horse.",
+          "refs": [5]
+        },
+        {
+          "id": "offices/sturla",
+          "place": "Sturla",
+          "label": "The assembly’s man",
+          "locator": "Chapter 5 · the formal visit",
+          "note": "The elected governor brings gifts to the powerful seer. The meeting gives him a personal stake in the subsequent accusation.",
+          "refs": [9]
+        },
+        {
+          "id": "offices/iord",
+          "place": "Iord",
+          "label": "The condemned",
+          "locator": "Chapter 5 · the six women",
+          "note": "Iord and five others die by stoning. Each household eager for public redress has reason to back the charge.",
+          "refs": [9]
+        },
+        {
+          "id": "offices/anrid",
+          "place": "Anrid",
+          "label": "The appointment",
+          "locator": "Chapter 5 · after the southern ship has left",
+          "note": "The governor gives the young accuser the office of the woman against whom she testified.",
+          "refs": [9]
+        },
+        {
+          "id": "offices/frigga",
+          "place": "Frigga",
+          "label": "The visitor",
+          "locator": "Chapter 9 · the settlement door",
+          "note": "Frigga comes for help. The young woman who receives her with the snake coiled around her breaks down in tears.",
+          "refs": [13]
+        }
+      ],
+      "stops": ["Halldr", "Sturla", "Iord", "Anrid", "Frigga"],
+      "major": true,
+      "refs": [5, 9, 13, 3, 4, 20, 2]
+    },
+    {
+      "name": "A queen’s calendar",
+      "note": "A winter wedding, a proposed spring journey and a moment of possibility at a farm gate belong to different stages of courtship.",
+      "visits": [
+        {
+          "id": "matches/rhiannon",
+          "place": "Rhiannon",
+          "label": "The gate",
+          "locator": "Chapter 16 · the torch and the waiting prince",
+          "note": "On her way back from speaking to Alun she discovers another prince waiting. Her mother has told him where she went.",
+          "refs": [19]
+        },
+        {
+          "id": "matches/athelbert",
+          "place": "Athelbert",
+          "label": "A possible future",
+          "locator": "Chapter 16 · inside the fence",
+          "note": "The heir returns with Rhiannon through the gate she bars behind them. She has begun to picture a life that might follow.",
+          "refs": [19]
+        },
+        {
+          "id": "matches/judit",
+          "place": "Judit",
+          "label": "A public marriage",
+          "locator": "Chapter 17 · the journey north",
+          "note": "The first daughter marries in Rheden. The ceremony brings together two courts at the winter solstice.",
+          "refs": [20]
+        },
+        {
+          "id": "matches/prince",
+          "place": "The prince",
+          "label": "A political price",
+          "locator": "Chapter 17 · the kiss of the ring",
+          "note": "The festivities for the young couple include a formal acknowledgment of Aeldred’s authority by the ruler of Rheden.",
+          "refs": [20]
+        },
+        {
+          "id": "matches/elswith",
+          "place": "Elswith",
+          "label": "One more wedding",
+          "locator": "Chapter 17 · the queen’s new plan",
+          "note": "The prospect of arranging another ceremony gives Elswith an argument for staying at court.",
+          "refs": [20]
+        },
+        {
+          "id": "matches/kendra",
+          "place": "Kendra",
+          "label": "The spring crossing",
+          "locator": "Chapter 17 · Ceinion waits for daybreak",
+          "note": "The king and queen are to go west. Ceinion thinks of the influence Kendra’s husband will have in more than one of the Cyngael lands.",
+          "refs": [20]
+        }
+      ],
+      "stops": ["Rhiannon", "Athelbert", "Judit", "The prince", "Elswith", "Kendra"],
+      "major": true,
+      "refs": [19, 20, 8, 3, 7, 17, 15, 11, 12, 10, 18]
+    }
+  ]
 }

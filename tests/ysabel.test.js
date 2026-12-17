@@ -51,7 +51,18 @@ test("A view across Aix and a jump to chapter 5 leave no invented walk", () => {
   assert.deepEqual(dawn.stops, ["The villa", "Aix cathedral"]);
   assert.deepEqual(ned.stops, ["Aix cathedral", "Market square", "Café door", "Café table"]);
   assert.deepEqual(man.stops, ["Café table", "The street"]);
-  assert.deepEqual(aix.passages.filter(p => p.break && !p.via).map(p => p.to), ["Aix cathedral", "Market square"]);
+  // A gap is deliberate at each change of scale or reported jump.
+  assert.deepEqual(aix.passages.filter(p => p.break && !p.via).map(p => [p.from, p.to]), [
+    ["The villa", "Aix cathedral"], ["Aix cathedral", "Market square"],
+    ["Aix cathedral", "Baptistery"], ["Town hall", "Café table"], ["Round tower", "The villa"],
+    ["The villa", "Ring road"], ["Ring road", "South road"], ["Market square", "Vauvenargues road"],
+    ["Vauvenargues road", "The villa"], ["The villa", "Forest path"], ["Boar field", "Stadium"],
+    ["Stadium", "Outer wall"], ["Van", "Ring road"], ["Ring road", "The villa"], ["The villa", "Van"],
+    ["Ring road", "Villa road"], ["The villa", "Nîmes"], ["Béziers", "The villa"], ["Les Baux", "Market"],
+    ["Main street", "Cours Mirabeau"], ["Cours Mirabeau", "Alyscamps"], ["The villa", "Barrier"],
+    ["Aix cathedral", "Café door"], ["Café door", "Cours Mirabeau"], ["Cours Mirabeau", "Cloister"],
+    ["Carving", "The villa"], ["Villa road", "Trailhead"],
+  ]);
   const visit = ned.visits.find(v => v.id === "ned/return");
   assert.equal(visit.links[0].hash, "#ysabel-timeline?event=door");
   checkRoute(loadReader(), time, visit.links[0].hash, "door");
@@ -77,6 +88,36 @@ test("Gobble names one distant ancestor and neither rival", () => {
   assert.match(nodes.find(n => n.id === "ysabel").locator, /Gobble/);
   assert.match(item("rivals-ned").note, /unnamed/);
   checkRoute(loadReader(), family, "#ysabel-kin?node=ysabel", "ysabel");
+});
+
+test("The three scales lead to the ending without assigning the child a father", () => {
+  assert.ok(marks.some(m => m.mark === "key"));
+  assert.equal(marks.filter(m => m.mark === "band").length, 4);
+  assert.match(item("cave").locator, /Chapter 19/);
+  assert.deepEqual(family.geography.unions.map(u => u.partners), [["dave", "kim"], ["meghan", "father"]]);
+  const parents = family.geography.edges.filter(e => e.to === "child" && e.kind === "parent");
+  assert.deepEqual(parents.map(e => e.from), ["ysabel"]);
+  assert.ok(family.geography.edges.some(e => e.kind === "possession" && e.to === "melanie"));
+  assert.match(event("cup").note, /water.*wine/);
+  assert.ok(event("child").t < event("back").t && event("back").t < event("hands").t);
+  assert.deepEqual(time.books[0].routes[0].stops, time.geography.events.map(e => e.name));
+});
+
+test("The illustrated routes and the chronicle cover all nineteen chapters", () => {
+  const visits = aix.books[0].routes.flatMap(r => r.visits);
+  for (const rows of [visits, time.geography.events]) {
+    const chapters = rows.map(row => Number(/chapter (\d+)/i.exec(row.locator)?.[1])).filter(Boolean);
+    assert.deepEqual([...new Set(chapters)].sort((a, b) => a - b), Array.from({length: 19}, (_, i) => i + 1));
+  }
+  for (const v of visits) {
+    assert.ok(v.note && v.locator && v.refs.length, v.id);
+    for (const link of v.links) assert.ok(event(link.hash.split("?event=")[1]), v.id);
+  }
+  for (const w of [clocks, aix, time, family]) {
+    const printed = w.geography.sources.filter(s => !s.startsWith("https://"));
+    assert.equal(printed.length, 8);
+    for (const source of printed) assert.match(source, /Ibragimova.*chapter.*checked against an unofficial Russian transcription/);
+  }
 });
 
 test("The four Ysabel plates fit the library", () => {

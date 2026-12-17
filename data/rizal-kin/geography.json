@@ -1,111 +1,315 @@
 {
   "chart": "genealogy",
-  "note": "Read the lines into María Clara separately. Pía’s husband arranges her marriage. Her godfather blocks it. The letter exchange hints at the second father, whom Derbyshire names in his introduction to the sequel. Ibarra and Simoun share one card in light of the final confession. The letter shapes are imagined. The lower family begins with a grandfather. Juli and Basilio belong to the same generation.",
+  "note": "Read the lines into María Clara separately. Pía’s husband arranges her marriage. Her godfather blocks it. The letter exchange hints at the second father, whom Derbyshire names in his introduction to the sequel. Ibarra and Simoun share one card in light of the final confession. The letter shapes are imagined. Read up from the bookkeeper to Elías and down from Selo to Juli and Tano. The row above Linares follows two marriages linked by Victorina. The two short bonds on either side of the man in the plaza trace a locket.",
   "sources": [
     "https://www.gutenberg.org/cache/epub/6737/pg6737.txt",
-    "https://www.gutenberg.org/cache/epub/10676/pg10676.txt"
+    "https://www.gutenberg.org/cache/epub/10676/pg10676.txt",
+    "https://www.gutenberg.org/cache/epub/47584/pg47584-images.html#ch50",
+    "https://www.gutenberg.org/cache/epub/30903/pg30903-images.html#ch4",
+    "https://www.gutenberg.org/cache/epub/47584/pg47584-images.html#ch27",
+    "https://www.gutenberg.org/cache/epub/30903/pg30903-images.html#ch38"
   ],
   "cartouche": [700, 52],
   "subtitle": "Two letters and a broken match",
   "houses": [
     { "id": "ibarra", "name": "Ibarra", "color": "#31566f" },
     { "id": "tiago", "name": "Tiago’s household", "color": "#8b3e31" },
+    { "id": "elias", "name": "Elías’s family", "color": "#77502c" },
+    { "id": "espadana", "name": "The Espadañas", "color": "#764b60" },
+    { "id": "pelaez", "name": "Peláez", "color": "#495239" },
+    { "id": "florentino", "name": "Florentino’s household", "color": "#4d4f81" },
     { "id": "sisa", "name": "Sisa and her sons", "color": "#286159" },
     { "id": "tales", "name": "Selo’s family", "color": "#70467a" }
   ],
   "nodes": [
     {
+      "id": "pedro",
+      "name": "Pedro Eibarramendia",
+      "epithet": "The long surname",
+      "house": "ibarra",
+      "w": 204,
+      "h": 56,
+      "size": 16,
+      "refs": [0],
+      "locator": "Noli 54 · The signatures in the desk",
+      "note": "Crisóstomo names his Basque great-grandfather and explains why the family shortened its name. Elías identifies Pedro as the merchant who accused his own grandfather.",
+      "at": [146, 71],
+      "generation": 0,
+      "eraOrder": 0
+    },
+    {
+      "id": "rafael-mother",
+      "name": "Rafael’s mother",
+      "epithet": "From Manila",
+      "house": "ibarra",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [0],
+      "locator": "Noli 10 · The marriage of Saturnino",
+      "note": "The account of the settlement names Saturnino’s son and grandson, but identifies his wife only by her city.",
+      "at": [352, 71],
+      "generation": 1,
+      "eraOrder": 1
+    },
+    {
+      "id": "timoteo",
+      "name": "Don Timoteo",
+      "epithet": "The merchant",
+      "house": "pelaez",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [1],
+      "locator": "Fili 32, 34 and 35 · Juanito’s father and the reception",
+      "note": "The merchant prepares Tiago’s former house for his son’s wedding. After much waiting he goes downstairs with Juanito to receive the Captain-General.",
+      "at": [917, 71],
+      "generation": 2,
+      "eraOrder": 2
+    },
+    {
+      "id": "florentino-mother",
+      "name": "The priest’s mother",
+      "epithet": "A vow and a fortune",
+      "house": "florentino",
+      "w": 174,
+      "h": 56,
+      "size": 16,
+      "refs": [1],
+      "locator": "Fili 2 · The priest’s first mass",
+      "note": "She compels her son to enter the seminary despite his objections. He loses the woman he loves and inherits his mother’s fortune.",
+      "at": [1274, 71],
+      "generation": 1,
+      "eraOrder": 1
+    },
+    {
+      "id": "saturnino",
+      "name": "Saturnino",
+      "epithet": "The indigo grower",
+      "house": "ibarra",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [0],
+      "locator": "Noli 10 · The account of the wood",
+      "note": "He says he is the son of the Spaniard found hanging from the balete. He walls in the grave and later marries a woman from Manila. Their son is Rafael.",
+      "at": [146, 152],
+      "generation": 1,
+      "eraOrder": 1
+    },
+    {
+      "id": "tiburcio",
+      "name": "Don Tiburcio",
+      "epithet": "The doctor",
+      "house": "espadana",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [0, 1],
+      "locator": "Noli 42 · The Spanish administrator · Fili 24, the search",
+      "note": "The Espadañas pay the passage of his nephew from Madrid. By the time Victorina is asking Isagani to track down her husband, Tiburcio is hiding in the home of Isagani’s uncle.",
+      "at": [332, 152],
+      "generation": 2,
+      "eraOrder": 2
+    },
+    {
+      "id": "victorina",
+      "name": "Doña Victorina",
+      "epithet": "Paulita’s aunt",
+      "house": "espadana",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [0, 1],
+      "locator": "Noli 42 · The Espadañas · Fili 1, 24 and 35",
+      "note": "She once hoped to have Linares manage her property. She now quizzes Isagani about Juanito and later escorts Paulita and Juanito into their wedding reception.",
+      "at": [533, 152],
+      "generation": 2,
+      "eraOrder": 2
+    },
+    {
+      "id": "paulita",
+      "name": "Paulita Gómez",
+      "epithet": "The bride",
+      "house": "espadana",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [1],
+      "locator": "Fili 24 and 32 · The carriage and the choice",
+      "note": "After the theater she can still laugh away Isagani’s fears about Juanito. When Isagani gives himself up alongside his fellow students, she decides she prefers a man who knows how to get on in Manila.",
+      "at": [719, 152],
+      "generation": 3,
+      "eraOrder": 3
+    },
+    {
+      "id": "juanito",
+      "name": "Juanito Peláez",
+      "epithet": "Isagani’s rival",
+      "house": "pelaez",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [1],
+      "locator": "Fili 32, 34 and 35 · The wedding",
+      "note": "Don Timoteo’s son mocks Isagani’s decision to share the students’ fate. Basilio sees Juanito beside Paulita in the wedding carriage.",
+      "at": [917, 152],
+      "generation": 3,
+      "eraOrder": 3
+    },
+    {
+      "id": "isagani",
+      "name": "Isagani",
+      "epithet": "The former suitor",
+      "house": "florentino",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [1],
+      "locator": "Fili 35 and 37 · The balcony and the supposed thief",
+      "note": "Basilio finds him watching the bride on the groom’s arm. Later Isagani imagines a different choice for the supposed thief and takes leave of his hosts to return to his uncle.",
+      "at": [1095, 152],
+      "generation": 3,
+      "eraOrder": 3
+    },
+    {
+      "id": "florentino",
+      "name": "Padre Florentino",
+      "epithet": "Isagani’s uncle",
+      "house": "florentino",
+      "w": 166,
+      "h": 56,
+      "size": 16,
+      "refs": [1],
+      "locator": "Fili 2 and 39 · Adoption and confession",
+      "note": "He adopts his nephew at his Pacific estate. Stories of the boy’s birth differ. At the end he hears Simoun’s real name, then takes the chest to a rock where Isagani used to sit.",
+      "at": [1274, 152],
+      "generation": 2,
+      "eraOrder": 2
+    },
+    {
       "id": "rafael",
       "name": "Rafael Ibarra",
       "epithet": "The business partner",
       "house": "ibarra",
-      "w": 163,
+      "w": 150,
       "h": 56,
-      "size": 17,
+      "size": 16,
       "refs": [0],
       "locator": "Noli 2 and 6 · L2448–2454, L3461–3475",
       "note": "Ibarra bows when asked whether Rafael was his father. Rafael and Tiago had planned a marriage and a business partnership together.",
-      "at": [141, 160],
-      "generation": 1,
-      "eraOrder": 1
+      "at": [146, 268],
+      "generation": 2,
+      "eraOrder": 2
+    },
+    {
+      "id": "linares",
+      "name": "Linares",
+      "epithet": "The new suitor",
+      "house": "espadana",
+      "w": 135,
+      "h": 56,
+      "size": 16,
+      "refs": [0],
+      "locator": "Noli 42, 43, 60, 62 and Epilogue · From Madrid to Paco",
+      "note": "Tiburcio’s nephew brings a letter to Dámaso. Tiago speaks of him as a son-in-law, but María refuses the match. The epilogue places Linares in Paco cemetery.",
+      "aliases": ["Alfonso Linares"],
+      "at": [315, 268],
+      "generation": 2,
+      "eraOrder": 2
     },
     {
       "id": "isabel",
       "name": "Isabel",
       "epithet": "The aunt",
       "house": "tiago",
-      "w": 163,
+      "w": 150,
       "h": 56,
-      "size": 17,
+      "size": 16,
       "refs": [0],
       "locator": "Noli 6 · L3402–3429",
       "note": "Her niece María Clara grows up in her care after Pía dies.",
-      "at": [327, 160],
-      "generation": 1,
-      "eraOrder": 1
+      "at": [472, 268],
+      "generation": 2,
+      "eraOrder": 2
     },
     {
       "id": "damaso",
       "name": "Padre Dámaso",
       "epithet": "The godfather",
       "house": "tiago",
-      "w": 163,
+      "w": 150,
       "h": 56,
-      "size": 17,
+      "size": 16,
       "refs": [0, 1],
       "locator": "Noli 6, 60 and 62 · Fili, Derbyshire’s introduction, L140–148",
       "note": "Dámaso stands sponsor at the baptism. He calls María his daughter in prayer, and she thanks him as her godfather. Derbyshire’s introduction to the sequel names him as her biological father.",
       "solid": true,
-      "at": [521, 160],
-      "generation": 1,
-      "eraOrder": 1
+      "at": [635, 268],
+      "generation": 2,
+      "eraOrder": 2
     },
     {
       "id": "pia",
       "name": "Pía Alba",
       "epithet": "The letter writer",
       "house": "tiago",
-      "w": 163,
+      "w": 150,
       "h": 56,
-      "size": 17,
+      "size": 16,
       "refs": [0],
       "locator": "Noli 6 and 60 · L3402–3429, L18337–18359",
       "note": "Pía dies after María Clara’s birth. Two letters she wrote before it return to her daughter years later.",
-      "at": [715, 160],
-      "generation": 1,
-      "eraOrder": 1
+      "at": [802, 268],
+      "generation": 2,
+      "eraOrder": 2
     },
     {
       "id": "tiago",
       "name": "Capitan Tiago",
       "epithet": "The public father",
       "house": "tiago",
-      "w": 163,
+      "w": 150,
       "h": 56,
-      "size": 17,
+      "size": 16,
       "refs": [0, 1],
       "locator": "Noli 6 and 36 · Fili 6, L1940–1951",
       "note": "He and Rafael agree on the match. Later Tiago reports Dámaso’s order to break it off. The day María enters the nunnery, Tiago takes Basilio into his service.",
       "solid": true,
       "aliases": ["Don Santiago de los Santos"],
-      "at": [937, 160],
-      "generation": 1,
-      "eraOrder": 1
+      "at": [982, 268],
+      "generation": 2,
+      "eraOrder": 2
     },
     {
       "id": "sisa",
       "name": "Sisa",
       "epithet": "Waits for both sons",
       "house": "sisa",
-      "w": 163,
+      "w": 150,
       "h": 56,
-      "size": 17,
+      "size": 16,
       "refs": [0],
       "locator": "Noli 15–17 · The Sacristans to Basilio",
       "note": "The boys’ work in the belfry leaves Sisa waiting for two children. Only Basilio comes home.",
-      "at": [1187, 160],
-      "generation": 1,
-      "eraOrder": 1
+      "at": [1148, 268],
+      "generation": 2,
+      "eraOrder": 2
+    },
+    {
+      "id": "gamester",
+      "name": "Sisa’s husband",
+      "epithet": "The gambler",
+      "house": "sisa",
+      "w": 130,
+      "h": 56,
+      "size": 15,
+      "refs": [0],
+      "locator": "Noli 16–17 · The missing supper",
+      "note": "He eats the meal Sisa saved for their sons and asks her to keep a peso for him. Basilio’s vision of a new life for his family leaves his father out.",
+      "at": [1301, 268],
+      "generation": 2,
+      "eraOrder": 2
     },
     {
       "id": "ibarra",
@@ -130,9 +334,9 @@
           "context": "The jeweler’s confession in chapter 39 completes the parallel."
         }
       ],
-      "at": [141, 396],
-      "generation": 2,
-      "eraOrder": 2
+      "at": [146, 426],
+      "generation": 3,
+      "eraOrder": 3
     },
     {
       "id": "maria",
@@ -147,9 +351,23 @@
       "note": "She gives up Ibarra’s letter to recover two written by her mother. She speaks of two fathers without naming both. Her explanation leaves open what she could have foreseen about the use of his letter.",
       "solid": true,
       "major": true,
-      "at": [549, 396],
-      "generation": 2,
-      "eraOrder": 2
+      "at": [575, 426],
+      "generation": 3,
+      "eraOrder": 3
+    },
+    {
+      "id": "patient",
+      "name": "The man in the plaza",
+      "epithet": "Basilio’s patient",
+      "w": 176,
+      "h": 56,
+      "size": 16,
+      "refs": [0, 1, 4, 3],
+      "locator": "Noli 27 · The basket · Fili 4, the locket",
+      "note": "Iday describes how the town keeps the man with leprosy at a distance. María Clara puts a jewel in his basket. Only the sequel explains how it came into Basilio’s hands.",
+      "at": [801, 426],
+      "generation": 3,
+      "eraOrder": 3
     },
     {
       "id": "basilio",
@@ -164,53 +382,174 @@
       "note": "He returns alone to Sisa. Years later he works for Tiago, studies medicine and helps Juli out of service. At his mother’s grave he sees Simoun.",
       "solid": true,
       "major": true,
-      "at": [940, 396],
-      "generation": 2,
-      "eraOrder": 2
+      "at": [1008, 426],
+      "generation": 3,
+      "eraOrder": 3
     },
     {
       "id": "crispin",
       "name": "Crispín",
       "epithet": "Held in the belfry",
       "house": "sisa",
-      "w": 163,
+      "w": 150,
       "h": 56,
-      "size": 17,
+      "size": 16,
       "refs": [0],
       "locator": "Noli 15 and 17 · L5292–5307, L5550–5560",
       "note": "He faces an accusation of theft. His brother arrives home bleeding and without him.",
-      "at": [1232, 396],
-      "generation": 2,
-      "eraOrder": 2
+      "at": [1254, 426],
+      "generation": 3,
+      "eraOrder": 3
     },
     {
       "id": "elias",
       "name": "Elías",
       "epithet": "The leap",
-      "w": 163,
+      "house": "elias",
+      "w": 150,
       "h": 56,
-      "size": 17,
+      "size": 16,
       "refs": [0],
       "locator": "Noli 61 · L18657–18661",
       "note": "Elías takes Ibarra’s hand, then pushes the boat away from him as he jumps. Ibarra lies on the bottom.",
-      "at": [141, 525],
+      "at": [146, 550],
+      "generation": 3,
+      "eraOrder": 3
+    },
+    {
+      "id": "twin",
+      "name": "Elías’s twin",
+      "epithet": "The lost match",
+      "house": "elias",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [0, 2],
+      "locator": "Noli 50 · The search after the flood",
+      "note": "Educated at Concordia, she expects to marry when the twins inherit. After the court inquiry her former suitor marries another. Elías identifies a body by descriptions he hears months after she disappears.",
+      "at": [339, 550],
+      "generation": 3,
+      "eraOrder": 3
+    },
+    {
+      "id": "balat",
+      "name": "Bálat",
+      "epithet": "The elder son",
+      "house": "elias",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [0, 2],
+      "locator": "Noli 50 · The basket in the tree",
+      "note": "He remembers a happier childhood before the family fled Manila. He takes to banditry. After his execution his brother finds their mother dead beneath a tree where the authorities displayed his head.",
+      "at": [139, 696],
       "generation": 2,
       "eraOrder": 2
+    },
+    {
+      "id": "infant",
+      "name": "The infant",
+      "epithet": "Born in hiding",
+      "house": "elias",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [0, 2],
+      "locator": "Noli 50 · Flight from Manila",
+      "note": "Elías distinguishes the child who dies in the mountains from the younger brother born after the bookkeeper’s death. Two sons survive to leave the province with their mother.",
+      "at": [319, 696],
+      "generation": 2,
+      "eraOrder": 2
+    },
+    {
+      "id": "servant",
+      "name": "The old servant",
+      "epithet": "The twins’ father",
+      "house": "elias",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [0, 2],
+      "locator": "Noli 50 · A request for marriage",
+      "note": "He finds work in Tayabas. A search of the records brings his past to light when he asks to marry. He goes to prison, then lives among his own children as a servant until a relative calls him to testify.",
+      "at": [504, 696],
+      "generation": 2,
+      "eraOrder": 2
+    },
+    {
+      "id": "mother",
+      "name": "The twins’ mother",
+      "epithet": "From Tayabas",
+      "house": "elias",
+      "w": 170,
+      "h": 56,
+      "size": 16,
+      "refs": [0, 2],
+      "locator": "Noli 50 · The secret birth",
+      "note": "Her father has the man she loves prosecuted. She gives birth to twins and dies while they are still very young. The children are brought up to believe their father dead.",
+      "at": [710, 696],
+      "generation": 2,
+      "eraOrder": 2
+    },
+    {
+      "id": "clerk",
+      "name": "The bookkeeper",
+      "epithet": "Accused in Manila",
+      "house": "elias",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [0, 2],
+      "locator": "Noli 50 · The warehouse fire",
+      "note": "Elías says no one knew how the fire started. His grandfather denies the charge, survives a public flogging and takes refuge in the mountains with his family.",
+      "at": [139, 858],
+      "generation": 1,
+      "eraOrder": 1
+    },
+    {
+      "id": "grandmother",
+      "name": "His wife",
+      "epithet": "Mother of three",
+      "house": "elias",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [0, 2],
+      "locator": "Noli 50 · The second sentence",
+      "note": "Denied work while her husband is recovering, she has to support him and their son. After his death the authorities wait until she has given birth to have her flogged.",
+      "at": [347, 858],
+      "generation": 1,
+      "eraOrder": 1
+    },
+    {
+      "id": "landowner",
+      "name": "The landowner",
+      "epithet": "Maternal grandfather",
+      "house": "elias",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [0, 2],
+      "locator": "Noli 50 · The inheritance",
+      "note": "The same grandfather who has the twins’ father prosecuted leaves the children an estate. The twins return to farm it together after their schooling.",
+      "at": [710, 858],
+      "generation": 1,
+      "eraOrder": 1
     },
     {
       "id": "selo",
       "name": "Tandang Selo",
       "epithet": "The woodcutter",
       "house": "tales",
-      "w": 163,
+      "w": 150,
       "h": 56,
-      "size": 17,
+      "size": 16,
       "refs": [1],
       "locator": "Fili 4 and 38 · L1258–1274, L12525–12531",
       "note": "Selo helps clear the land. Much later a soldier recognizes his grandfather in a dying man on a rock.",
-      "at": [1197, 525],
-      "generation": 0,
-      "eraOrder": 0
+      "at": [1071, 550],
+      "generation": 1,
+      "eraOrder": 1
     },
     {
       "id": "tales",
@@ -221,67 +560,184 @@
       "h": 64,
       "size": 18,
       "refs": [1],
-      "locator": "Fili 4 · L1258–1325",
-      "note": "The first successful crop brings a rent demand of twenty or thirty pesos. A later one brings a demand for fifty. The family moves into a wooden house in Sagpang.",
+      "locator": "Fili 4 · L1258–1325, 10 · The note and 36 · The robbers’ disclosures",
+      "note": "The first successful crop brings a rent demand of twenty or thirty pesos. A later one brings a demand for fifty. The family moves into a wooden house in Sagpang. The report in chapter 36 identifies Tales as Matanglawin.",
       "solid": true,
       "major": true,
-      "at": [1197, 655],
-      "generation": 1,
-      "eraOrder": 1
+      "aliases": ["Telesforo Juan de Dios", "Matanglawin"],
+      "at": [1071, 696],
+      "generation": 2,
+      "eraOrder": 2
+    },
+    {
+      "id": "wife",
+      "name": "Tales’s wife",
+      "epithet": "Dies in the clearing",
+      "house": "tales",
+      "w": 150,
+      "h": 56,
+      "size": 16,
+      "refs": [1, 3],
+      "locator": "Fili 4 · The first clearing and the confiscated gun",
+      "note": "She dies with Lucía before the first harvest. Challenged about his patrols, Tales tells Selo that every stalk of cane stands for one of his wife’s bones.",
+      "at": [1281, 696],
+      "generation": 2,
+      "eraOrder": 2
     },
     {
       "id": "juli",
       "name": "Juli",
       "epithet": "Juliana",
       "house": "tales",
-      "w": 163,
+      "w": 150,
       "h": 56,
-      "size": 17,
+      "size": 16,
       "refs": [1],
       "locator": "Fili 4, 6 and 23 · L1564–1578, L2076–2078, L8120–8123",
       "note": "She agrees to begin work on Christmas to repay a loan. Basilio imagines their marriage and later buys her freedom from service.",
       "solid": true,
       "aliases": ["Juliana"],
-      "at": [908, 832],
-      "generation": 2,
-      "eraOrder": 2
+      "at": [908, 858],
+      "generation": 3,
+      "eraOrder": 3
     },
     {
       "id": "lucia",
       "name": "Lucía",
       "epithet": "The eldest daughter",
       "house": "tales",
-      "w": 163,
+      "w": 150,
       "h": 56,
-      "size": 17,
+      "size": 16,
       "refs": [1],
       "locator": "Fili 4 · L1258–1274",
       "note": "Lucía dies along with her mother while the family clears and cultivates the land.",
-      "at": [1096, 832],
-      "generation": 2,
-      "eraOrder": 2
+      "at": [1096, 858],
+      "generation": 3,
+      "eraOrder": 3
     },
     {
       "id": "tano",
       "name": "Tano",
       "epithet": "The soldier Carolino",
       "house": "tales",
-      "w": 163,
+      "w": 150,
       "h": 56,
-      "size": 17,
-      "refs": [1],
+      "size": 16,
+      "refs": [1, 5],
       "locator": "Fili 38 · L12525–12531",
       "note": "The account names the soldier Carolino as Tales’s son Tano as he recognizes his dying grandfather.",
       "aliases": ["Carolino"],
       "forms": [
         { "name": "Carolino", "kind": "alias", "context": "Fili 38 reveals the soldier’s name.", "refs": [1] }
       ],
-      "at": [1281, 832],
-      "generation": 2,
-      "eraOrder": 2
+      "at": [1281, 858],
+      "generation": 3,
+      "eraOrder": 3
     }
   ],
   "edges": [
+    {
+      "from": "landowner",
+      "to": "mother",
+      "kind": "parent",
+      "label": "Father",
+      "note": "Noli 50 · Her wealthy father intervenes when her suitor’s history becomes known.",
+      "pinLabel": true,
+      "curve": 0
+    },
+    {
+      "from": "pedro",
+      "to": "saturnino",
+      "kind": "parent",
+      "label": "Claimed descent",
+      "note": "Noli 10 and 54 · Matching the unnamed Spaniard to Pedro depends on the two accounts of the family.",
+      "pinLabel": false,
+      "curve": 0,
+      "certainty": "inferred"
+    },
+    {
+      "from": "timoteo",
+      "to": "juanito",
+      "kind": "parent",
+      "label": "Father",
+      "note": "Fili 32 · Paulita weighs Juanito’s family prospects.",
+      "pinLabel": false,
+      "curve": 0
+    },
+    {
+      "from": "florentino-mother",
+      "to": "florentino",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "Fili 2 · He resists his mother’s choice of a profession.",
+      "pinLabel": false,
+      "curve": 0
+    },
+    {
+      "from": "tiburcio",
+      "to": "linares",
+      "kind": "kin",
+      "label": "Nephew",
+      "note": "Noli 42 · The doctor recalls a nephew studying law in Madrid.",
+      "pinLabel": true,
+      "curve": 0
+    },
+    {
+      "from": "victorina",
+      "to": "paulita",
+      "kind": "kin",
+      "label": "Niece",
+      "note": "Fili 1 · Victorina accompanies her niece.",
+      "pinLabel": false,
+      "curve": 0
+    },
+    {
+      "from": "isagani",
+      "to": "paulita",
+      "kind": "bond",
+      "label": "Former sweethearts",
+      "note": "Fili 24 and 32 · The conversation after the theater precedes the change in her affections.",
+      "pinLabel": true,
+      "curve": 0,
+      "via": [[1051,212], [759,212]]
+    },
+    {
+      "from": "florentino",
+      "to": "isagani",
+      "kind": "adoptive",
+      "label": "Adopts",
+      "note": "Fili 2 · The priest adopts his nephew on his estate.",
+      "pinLabel": false,
+      "curve": 0
+    },
+    {
+      "from": "linares",
+      "to": "maria",
+      "kind": "bond",
+      "label": "Proposed match",
+      "note": "Noli 60 and 62 · Tiago expects the alliance. María Clara refuses it.",
+      "pinLabel": true,
+      "curve": 0
+    },
+    {
+      "from": "maria",
+      "to": "patient",
+      "kind": "bond",
+      "label": "Gives locket",
+      "note": "Noli 27 · María places her father’s gift in the basket.",
+      "pinLabel": false,
+      "curve": 0
+    },
+    {
+      "from": "patient",
+      "to": "basilio",
+      "kind": "bond",
+      "label": "Pays in kind",
+      "note": "Fili 4 · He gives the locket to Basilio for treating him.",
+      "pinLabel": false,
+      "curve": 0
+    },
     {
       "from": "rafael",
       "to": "ibarra",
@@ -336,7 +792,8 @@
       "label": "Employs",
       "note": "Fili 6 · Tiago admits Basilio to his household and allows him to study.",
       "pinLabel": true,
-      "curve": 0
+      "curve": 0,
+      "via": [[957,348]]
     },
     {
       "from": "ibarra",
@@ -357,31 +814,14 @@
       "curve": 0
     },
     {
-      "from": "sisa",
-      "to": "basilio",
-      "kind": "parent",
-      "label": "Mother",
-      "note": "Noli 17 · Basilio reaches home alone.",
-      "pinLabel": true,
-      "curve": 0
-    },
-    {
-      "from": "sisa",
-      "to": "crispin",
-      "kind": "parent",
-      "label": "Mother",
-      "note": "Noli 15–17 · Sisa waits in vain for her younger boy.",
-      "pinLabel": true,
-      "curve": 0
-    },
-    {
       "from": "basilio",
       "to": "juli",
       "kind": "bond",
       "label": "Hopes to marry",
       "note": "Fili 6 · Basilio imagines the future after graduation.",
       "pinLabel": true,
-      "curve": 0
+      "curve": 0,
+      "via": [[871,694]]
     },
     {
       "from": "selo",
@@ -391,33 +831,6 @@
       "note": "Fili 4 · Selo helps his son cultivate the land.",
       "pinLabel": true,
       "curve": 0
-    },
-    {
-      "from": "tales",
-      "to": "juli",
-      "kind": "parent",
-      "label": "Father",
-      "note": "Fili 4 · The family clears the land together. Chapter 38 confirms Tano’s identity.",
-      "pinLabel": false,
-      "curve": 0
-    },
-    {
-      "from": "tales",
-      "to": "lucia",
-      "kind": "parent",
-      "label": "Father",
-      "note": "Fili 4 · The family clears the land together. Chapter 38 confirms Tano’s identity.",
-      "pinLabel": false,
-      "curve": 0
-    },
-    {
-      "from": "tales",
-      "to": "tano",
-      "kind": "parent",
-      "label": "Father",
-      "note": "Fili 4 · The family clears the land together. Chapter 38 confirms Tano’s identity.",
-      "pinLabel": false,
-      "curve": 0
     }
   ],
   "unions": [
@@ -425,14 +838,67 @@
       "partners": ["pia", "tiago"],
       "kind": "marriage",
       "note": "Noli 6 · Pía and Tiago marry and acquire property at San Diego.",
-      "at": [826, 160]
+      "at": [892, 268]
+    },
+    {
+      "partners": ["sisa", "gamester"],
+      "children": ["basilio", "crispin"],
+      "kind": "marriage",
+      "busY": 360,
+      "note": "Noli 16–17 · Sisa saves supper for both boys. Their father eats it before Basilio returns alone.",
+      "at": [1229.5, 268]
+    },
+    {
+      "partners": ["tiburcio", "victorina"],
+      "kind": "marriage",
+      "note": "Noli 42 · The couple arranges passage for Linares.",
+      "at": [432.5, 152]
+    },
+    {
+      "partners": ["paulita", "juanito"],
+      "kind": "marriage",
+      "note": "Fili 34–35 · Basilio recognizes Paulita in the wedding carriage. Victorina accompanies the couple into the reception.",
+      "at": [818, 152]
+    },
+    {
+      "partners": ["clerk", "grandmother"],
+      "children": ["balat", "infant", "servant"],
+      "kind": "marriage",
+      "busY": 780,
+      "note": "Noli 50 · The couple have one son when the warehouse burns. A second child dies in hiding. The last is born after the father’s death.",
+      "at": [243, 858]
+    },
+    {
+      "partners": ["servant", "mother"],
+      "children": ["elias", "twin"],
+      "kind": "liaison",
+      "busY": 633,
+      "note": "Noli 50 · The proposal brings prosecution. Their children are twins.",
+      "at": [602, 696]
+    },
+    {
+      "partners": ["tales", "wife"],
+      "children": ["juli", "lucia", "tano"],
+      "kind": "marriage",
+      "busY": 780,
+      "note": "Fili 4 · Both parents and all three children help clear the land. Fili 38 confirms Tano’s identity.",
+      "at": [1187.5, 696]
+    },
+    {
+      "partners": ["saturnino", "rafael-mother"],
+      "children": ["rafael"],
+      "kind": "marriage",
+      "busY": 213,
+      "note": "Noli 10 · Saturnino marries a woman from Manila. Rafael is their son.",
+      "at": [239, 119]
     }
   ],
   "dynamic": {
     "eras": [
-      { "id": "grandfather", "label": "Selo the grandfather", "order": 0 },
-      { "id": "parents", "label": "Parents and carers", "order": 1 },
-      { "id": "young", "label": "The younger generation", "order": 2 }
+      { "id": "merchant", "label": "Pedro’s generation", "order": 0 },
+      { "id": "grandfather", "label": "Grandparents", "order": 1 },
+      { "id": "parents", "label": "Parents and carers", "order": 2 },
+      { "id": "young", "label": "The younger generation", "order": 3 }
     ]
   },
   "vignettes": [
@@ -442,136 +908,130 @@
       "locator": "Noli 60 · L18337–18359",
       "note": "María gives up Ibarra’s letter to recover two from her mother.",
       "marks": [
-        { "text": "The price of a secret", "at": [509, 508], "size": 34, "italic": false },
-        { "text": "Noli 60   ·   María Clara tells Ibarra", "at": [509, 546], "size": 20, "italic": true },
+        { "text": "The price of a secret   ·   Noli 60", "at": [639, 490], "size": 19, "italic": false },
+        { "path": "M489.8 513L544.3 504.3L554.2 567L499.7 575.7Z", "stroke": "trim", "weight": 2, "fill": "card" },
         {
-          "path": "M122.9 650.2L241.5 631.5L263.1 767.8L144.5 786.5Z",
+          "path": "M505.3 522.6L507.4 523L509.3 521.4L511.4 521.4L513.6 522L515.4 520.6L517.5 520.3L519.7 521.1L521.6 519.8L523.6 519.2L525.8 520L527.8 519.1L529.7 518.1L531.9 519L533.9 518.3L535.8 517L538.1 517.8L540.1 517.5",
+          "stroke": "trim",
+          "weight": 1.3
+        },
+        {
+          "path": "M499.4 529.8L501.4 528.9L503.3 527.8L505.5 528.7L507.5 528.2L509.4 526.8L511.6 527.5L513.7 527.4L515.6 525.9L517.7 526.3L519.9 526.5L521.7 525L523.8 525.2L526 525.6L527.9 524.1L529.9 524L532.2 524.7L534 523.3",
+          "stroke": "trim",
+          "weight": 1.3
+        },
+        {
+          "path": "M500.3 535.3L502.1 533.7L504.2 533.8L506.4 534.4L508.3 532.9L510.3 532.6L512.6 533.4L514.5 532.1L516.5 531.5L518.7 532.4L520.6 531.4L522.6 530.4L524.8 531.3L526.8 530.6L528.7 529.4L530.9 530.1L533 529.8L534.8 528.4",
+          "stroke": "trim",
+          "weight": 1.3
+        },
+        {
+          "path": "M501.1 540.2L503 539L505.2 539.9L507.2 539.4L509.1 538L511.3 538.7L513.4 538.6L515.3 537.1L517.4 537.6L519.5 537.8L521.4 536.2L523.5 536.4L525.7 536.9L527.6 535.4L529.6 535.2L531.8 535.9L533.7 534.6L535.7 534.1",
+          "stroke": "trim",
+          "weight": 1.3
+        },
+        {
+          "path": "M501.8 545L503.9 545L506.1 545.6L508 544.1L510 543.8L512.3 544.6L514.1 543.4L516.1 542.7L518.4 543.6L520.3 542.6L522.3 541.6L524.5 542.5L526.5 541.8L528.4 540.6L530.6 541.4L532.6 541L534.5 539.6L536.7 540.2",
+          "stroke": "trim",
+          "weight": 1.3
+        },
+        {
+          "path": "M502.7 550.3L504.9 551.1L506.9 550.6L508.8 549.3L511 550L513.1 549.8L514.9 548.3L517.1 548.8L519.2 549L521.1 547.4L523.2 547.6L525.4 548.1L527.2 546.6L529.3 546.5L531.5 547.2L533.4 545.8L535.4 545.3L537.6 546.2",
+          "stroke": "trim",
+          "weight": 1.3
+        },
+        {
+          "path": "M503.6 556.2L505.8 556.8L507.7 555.4L509.7 555.1L511.9 555.8L513.8 554.6L515.8 553.9L518.1 554.8L520 553.8L521.9 552.8",
+          "stroke": "trim",
+          "weight": 1.3
+        },
+        { "path": "M520.7 561.2L527.3 562L529.4 557.5L533.3 558.7L543.2 556.2", "stroke": "trim", "weight": 1.9 },
+        {
+          "path": "M683.4 514.7L737.4 503.2L750.6 565.3L696.6 576.8Z",
           "stroke": "trim",
           "weight": 2,
           "fill": "card"
         },
         {
-          "path": "M156.6 671.2L161.3 672L165.3 668.6L169.9 668.7L174.7 670L178.7 666.8L183.2 666.2L188 667.9L192.1 665.1L196.5 663.7L201.3 665.6L205.5 663.5L209.8 661.3L214.6 663.3L218.9 661.8L223.1 659.1L227.9 660.8L232.3 660.1",
+          "path": "M699.4 523.5L701.6 523.7L703.3 522.1L705.4 522L707.6 522.5L709.4 521L711.5 520.6L713.7 521.2L715.5 519.9L717.5 519.1L719.8 519.9L721.7 518.8L723.5 517.7L725.8 518.5L727.8 517.7L729.6 516.4L731.9 517L733.9 516.6",
           "stroke": "trim",
           "weight": 1.3
         },
         {
-          "path": "M143.9 686.8L148.2 684.9L152.4 682.5L157.2 684.3L161.6 683.3L165.7 680.3L170.5 681.9L175 681.5L179 678.3L183.7 679.3L188.4 679.7L192.4 676.3L197 676.8L201.7 677.8L205.8 674.5L210.3 674.2L215.1 675.7L219.2 672.8",
+          "path": "M693.9 531L695.8 530L697.7 528.8L700 529.5L701.9 528.9L703.8 527.5L706 528.1L708.1 527.8L709.8 526.2L712 526.6L714.2 526.7L715.9 525L718.1 525.1L720.3 525.4L722 523.9L724.1 523.6L726.3 524.2L728.1 522.7",
           "stroke": "trim",
           "weight": 1.3
         },
         {
-          "path": "M145.8 698.7L149.8 695.4L154.4 695.4L159.2 696.7L163.2 693.6L167.7 692.9L172.5 694.6L176.6 691.9L181 690.5L185.8 692.4L190 690.2L194.2 688.1L199.1 690L203.4 688.6L207.6 685.9L212.4 687.6L216.8 686.8L220.9 683.7",
+          "path": "M695.1 536.4L696.8 534.8L698.9 534.7L701.2 535.2L703 533.6L705 533.2L707.2 533.9L709.1 532.5L711 531.8L713.3 532.5L715.2 531.4L717.1 530.4L719.3 531.1L721.3 530.4L723.1 529L725.4 529.7L727.4 529.2L729.2 527.7",
           "stroke": "trim",
           "weight": 1.3
         },
         {
-          "path": "M147.5 709.3L151.7 706.9L156.5 708.8L160.9 707.7L165 704.7L169.8 706.3L174.3 705.9L178.3 702.7L183.1 703.7L187.7 704.1L191.7 700.7L196.3 701.2L201 702.2L205.1 698.9L209.6 698.6L214.4 700.1L218.5 697.2L222.9 696.1",
+          "path": "M696.1 541.3L698 540L700.2 540.8L702.2 540.2L704 538.7L706.3 539.3L708.3 539L710.1 537.4L712.3 537.8L714.4 537.9L716.2 536.2L718.3 536.3L720.5 536.7L722.3 535.1L724.4 534.8L726.6 535.4L728.4 534L730.4 533.4",
           "stroke": "trim",
           "weight": 1.3
         },
         {
-          "path": "M149.1 719.8L153.7 719.8L158.5 721.1L162.5 718L167 717.3L171.8 719L175.9 716.3L180.3 714.9L185.1 716.8L189.3 714.6L193.6 712.5L198.4 714.4L202.7 713L206.9 710.3L211.7 712L216.1 711.3L220.2 708.1L225 709.5",
+          "path": "M697.1 546L699.2 545.9L701.4 546.4L703.2 544.9L705.2 544.4L707.5 545.1L709.3 543.8L711.3 543L713.6 543.8L715.5 542.7L717.3 541.6L719.6 542.4L721.6 541.6L723.4 540.2L725.7 540.9L727.7 540.5L729.5 539L731.7 539.5",
           "stroke": "trim",
           "weight": 1.3
         },
         {
-          "path": "M151 731.3L155.8 733.2L160.2 732.1L164.3 729.1L169.1 730.7L173.6 730.3L177.6 727.1L182.4 728.1L187 728.5L191 725.2L195.6 725.6L200.3 726.6L204.4 723.3L208.9 723L213.7 724.6L217.8 721.6L222.2 720.5L227 722.4",
+          "path": "M698.2 551.3L700.5 552L702.5 551.4L704.3 549.9L706.5 550.5L708.6 550.3L710.4 548.7L712.6 549L714.7 549.1L716.5 547.5L718.6 547.6L720.8 547.9L722.6 546.3L724.6 546.1L726.9 546.6L728.7 545.2L730.7 544.6L732.9 545.3",
           "stroke": "trim",
           "weight": 1.3
         },
         {
-          "path": "M153 744.2L157.8 745.5L161.8 742.4L166.3 741.7L171.1 743.4L175.2 740.7L179.6 739.3L184.4 741.2L188.6 739L192.9 736.9",
+          "path": "M699.5 557.2L701.7 557.6L703.5 556.1L705.5 555.7L707.8 556.3L709.6 555L711.6 554.2L713.8 555L715.7 553.9L717.6 552.8",
           "stroke": "trim",
           "weight": 1.3
         },
-        { "path": "M190.2 755L204.6 756.8L209.1 746.9L217.7 749.6L239.1 744.2", "stroke": "trim", "weight": 1.9 },
-        { "path": "M464 649L581.3 624L610 759L492.7 784Z", "stroke": "trim", "weight": 2, "fill": "card" },
+        { "path": "M716.8 561.2L723.5 561.7L725.3 557L729.3 558.1L739 555.1", "stroke": "trim", "weight": 1.9 },
+        { "path": "M738.7 504.3L793.2 513L783.3 575.7L728.8 567Z", "stroke": "trim", "weight": 2, "fill": "card" },
         {
-          "path": "M498.7 668.2L503.4 668.7L507.3 665.1L511.8 664.9L516.7 666L520.5 662.6L524.9 661.7L529.9 663.2L533.8 660.2L538.1 658.6L543 660.2L547.1 657.9L551.2 655.5L556.2 657.2L560.4 655.5L564.4 652.6L569.3 654.1L573.7 653.1",
-          "stroke": "trim",
-          "weight": 1.3
-        },
-        {
-          "path": "M486.8 684.4L491 682.3L495 679.7L500 681.3L504.3 679.9L508.2 676.8L513.1 678.1L517.6 677.5L521.4 674L526.2 674.8L530.8 675L534.7 671.4L539.3 671.6L544.1 672.4L547.9 668.9L552.4 668.4L557.3 669.6L561.2 666.5",
+          "path": "M750.5 518.3L752.4 519.3L754.6 518.4L756.6 519.1L758.5 520.3L760.7 519.5L762.8 519.9L764.7 521.3L766.9 520.7L769 520.7L770.8 522.2L773 521.9L775.1 521.5L777 523.1L779.1 523L781.2 522.4L783.1 523.9L785.2 524.2",
           "stroke": "trim",
           "weight": 1.3
         },
         {
-          "path": "M489.3 696.2L493.2 692.7L497.7 692.5L502.6 693.5L506.5 690.2L510.9 689.3L515.8 690.7L519.7 687.8L524 686.1L529 687.8L533 685.4L537.2 683.1L542.1 684.7L546.3 683L550.3 680.1L555.2 681.6L559.6 680.6L563.5 677.3",
+          "path": "M742.7 523.3L744.8 523.1L747 522.6L748.8 524.1L750.9 524.3L753.1 523.6L755 524.9L757 525.4L759.3 524.6L761.2 525.7L763.1 526.5L765.4 525.6L767.3 526.5L769.3 527.6L771.5 526.7L773.5 527.2L775.4 528.6L777.6 527.9",
           "stroke": "trim",
           "weight": 1.3
         },
         {
-          "path": "M491.6 706.7L495.6 704.1L500.5 705.7L504.9 704.3L508.8 701.2L513.7 702.5L518.2 701.9L522 698.5L526.8 699.3L531.4 699.4L535.3 695.8L539.9 696L544.7 696.8L548.5 693.3L553 692.8L557.9 694L561.8 690.9L566.1 689.6",
+          "path": "M741.8 528.8L744.1 527.9L746 528.6L747.9 529.8L750.2 529L752.2 529.4L754.1 530.8L756.3 530.2L758.4 530.2L760.2 531.7L762.4 531.4L764.5 531L766.4 532.6L768.5 532.5L770.7 531.9L772.5 533.4L774.6 533.7L776.8 532.9",
           "stroke": "trim",
           "weight": 1.3
         },
         {
-          "path": "M493.8 717.1L498.3 716.9L503.2 717.9L507 714.6L511.5 713.7L516.4 715.1L520.3 712.2L524.6 710.5L529.5 712.2L533.6 709.8L537.7 707.5L542.7 709.1L546.9 707.4L550.9 704.5L555.8 706L560.2 705L564.1 701.7L568.9 702.8",
+          "path": "M741 533.7L743.2 533.2L745.1 534.7L747.1 534.9L749.4 534.1L751.2 535.5L753.3 536L755.5 535.1L757.4 536.3L759.4 537.1L761.6 536.2L763.6 537L765.5 538.2L767.7 537.3L769.7 537.8L771.6 539.2L773.8 538.5L775.9 538.6",
           "stroke": "trim",
           "weight": 1.3
         },
         {
-          "path": "M496.2 728.5L501.1 730.1L505.5 728.8L509.4 725.6L514.3 726.9L518.7 726.3L522.6 722.9L527.4 723.7L532 723.8L535.9 720.2L540.5 720.4L545.3 721.2L549.1 717.7L553.6 717.2L558.5 718.5L562.4 715.3L566.7 714L571.7 715.6",
+          "path": "M740.3 538.5L742.3 539.2L744.2 540.4L746.4 539.6L748.4 539.9L750.3 541.4L752.5 540.8L754.6 540.8L756.4 542.3L758.6 541.9L760.7 541.6L762.6 543.1L764.7 543.1L766.9 542.5L768.8 544L770.8 544.3L773 543.5L774.9 544.8",
           "stroke": "trim",
           "weight": 1.3
         },
         {
-          "path": "M498.9 741.3L503.7 742.3L507.6 739L512 738.1L516.9 739.5L520.9 736.6L525.2 734.9L530.1 736.6L534.2 734.2L538.3 731.9",
-          "stroke": "trim",
-          "weight": 1.3
-        },
-        { "path": "M536.6 750.1L551.1 751.1L555.1 741L563.8 743.3L584.9 736.8", "stroke": "trim", "weight": 1.9 },
-        {
-          "path": "M591.5 630.5L710.1 649.2L688.5 785.5L569.9 766.8Z",
-          "stroke": "trim",
-          "weight": 2,
-          "fill": "card"
-        },
-        {
-          "path": "M617.1 660.8L621.3 663L626.2 661L630.5 662.5L634.6 665.2L639.5 663.5L643.9 664.2L648 667.3L652.7 666L657.3 666L661.3 669.3L666 668.6L670.7 667.9L674.7 671.2L679.3 671.1L684 669.8L688.1 673L692.5 673.6",
+          "path": "M739.4 543.8L741.3 545.3L743.4 545.4L745.6 544.7L747.5 546.1L749.5 546.6L751.7 545.7L753.6 546.9L755.6 547.7L757.8 546.8L759.8 547.6L761.7 548.7L763.9 547.9L766 548.4L767.8 549.7L770 549L772.1 549.2L774 550.7",
           "stroke": "trim",
           "weight": 1.3
         },
         {
-          "path": "M600.2 671.7L604.8 671.3L609.5 670.2L613.6 673.5L618.1 673.8L622.9 672.3L627 675.2L631.4 676.3L636.2 674.5L640.4 676.9L644.6 678.7L649.5 676.7L653.8 678.6L657.9 681L662.8 679.1L667.2 680.3L671.3 683.2L676.1 681.6",
+          "path": "M738.5 549.7L740.4 551L742.6 550.2L744.7 550.5L746.5 552L748.7 551.3L750.8 551.3L752.7 552.9L754.8 552.5L757 552.2",
           "stroke": "trim",
           "weight": 1.3
         },
-        {
-          "path": "M598.3 683.6L603.2 681.7L607.5 683.2L611.6 685.9L616.4 684.2L620.9 684.9L624.9 688L629.7 686.7L634.3 686.6L638.3 690L643 689.2L647.6 688.5L651.7 691.8L656.2 691.8L661 690.5L665.1 693.6L669.5 694.3L674.3 692.6",
-          "stroke": "trim",
-          "weight": 1.3
-        },
-        {
-          "path": "M596.6 694.3L601.3 693.2L605.4 696.5L609.9 696.8L614.7 695.3L618.8 698.2L623.2 699.3L628 697.5L632.2 699.9L636.4 701.7L641.3 699.7L645.6 701.6L649.7 704L654.6 702.1L659 703.3L663.1 706.2L667.9 704.6L672.4 705",
-          "stroke": "trim",
-          "weight": 1.3
-        },
-        {
-          "path": "M595 704.7L599.3 706.2L603.4 708.9L608.2 707.2L612.7 707.9L616.7 711L621.5 709.7L626.1 709.6L630.1 713L634.8 712.2L639.4 711.5L643.5 714.8L648 714.8L652.8 713.5L656.9 716.6L661.3 717.3L666.1 715.6L670.3 718.3",
-          "stroke": "trim",
-          "weight": 1.3
-        },
-        {
-          "path": "M593.1 716.2L597.2 719.5L601.7 719.8L606.5 718.3L610.6 721.2L615 722.3L619.8 720.5L624 722.9L628.2 724.7L633.1 722.7L637.4 724.6L641.5 727L646.4 725.1L650.8 726.3L654.9 729.2L659.7 727.6L664.2 728L668.2 731.2",
-          "stroke": "trim",
-          "weight": 1.3
-        },
-        {
-          "path": "M591.1 729.2L595.2 731.9L600 730.2L604.5 730.9L608.5 734L613.3 732.7L617.9 732.6L621.9 736L626.6 735.2L631.2 734.5",
-          "stroke": "trim",
-          "weight": 1.3
-        },
-        { "path": "M623.1 750.9L636.3 757L643.6 749.1L650.9 754.3L672.9 755.7", "stroke": "trim", "weight": 1.9 },
-        { "path": "M298 712L445 712", "stroke": "trim", "weight": 2 },
-        { "path": "M324 699L298 712L324 725", "stroke": "trim", "weight": 2.5 },
-        { "path": "M419 699L445 712L419 725", "stroke": "trim", "weight": 2.5 },
-        { "text": "Ibarra’s letter", "at": [193, 831], "size": 25, "italic": false },
-        { "text": "Two letters from Pía", "at": [591, 831], "size": 25, "italic": false },
-        { "text": "She gives it up.", "at": [193, 865], "size": 20, "italic": true },
-        { "text": "She gets them back.", "at": [591, 865], "size": 20, "italic": true }
+        { "path": "M753.2 559.7L759.3 562.6L762.7 558.9L766 561.3L776.2 562", "stroke": "trim", "weight": 1.9 },
+        { "path": "M578 541L661 541", "stroke": "trim", "weight": 2 },
+        { "path": "M594 533L578 541L594 549", "stroke": "trim", "weight": 2 },
+        { "path": "M645 533L661 541L645 549", "stroke": "trim", "weight": 2 },
+        { "text": "Ibarra’s letter", "at": [522, 598], "size": 17, "italic": false },
+        { "text": "Two letters from Pía", "at": [739, 598], "size": 17, "italic": false },
+        { "text": "She gives it up.", "at": [522, 617], "size": 15, "italic": true },
+        { "text": "She gets them back.", "at": [739, 617], "size": 15, "italic": true }
       ]
     }
   ]

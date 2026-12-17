@@ -5,14 +5,24 @@
     "https://brightweavings.com/books/books/ysabel/",
     "https://brightweavings.com/hsysabel-2/",
     "https://brightweavings.com/index-5/",
-    "https://www.penguinrandomhouse.com/books/289593/ysabel-by-guy-gavriel-kay/readers-guide/"
+    "https://www.penguinrandomhouse.com/books/289593/ysabel-by-guy-gavriel-kay/readers-guide/",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 1–3 · Baptistery, cloister and the excursion to the tower; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 4–6 · Pourrières, the café and Kim at the roofless tower; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 7–9 · The Arles excursion and the Beltaine ceremony; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 10–12 · The phone call, the van and the search at Glanum; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 13–14 · Ysabel’s choice, the Alyscamps and the sisters’ reunion; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 15–16 · Two wounded rivals and the return to the tower; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 17–18 · The clue in the cloister and the race up Sainte-Victoire; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapter 19 · The child, the two farewells and the following morning; checked against an unofficial Russian transcription, printing unverified"
   ],
-  "limits": "The prologue gives east and west. The two drawings have independent scales. The buildings, terrain, poses and bends are schematic. Chapter 5 gives no street plan. The café view puts the conversation beside Ned’s earlier turn and the later attack. Boars forage outside the fence especially in winter. None appears at this spring dawn. The visit to Entremont falls beyond the café selection.",
+  "limits": "The prologue gives east and west. Profiles and walks use independent scales. The café drawing puts the conversation beside Ned’s earlier turn and the later attack. The lower road and the trail are separate excursions. The drawing compresses bends, buildings and distances. The boar appears later in spring. Chapter references follow an unofficial, unlinked Russian transcription. Page numbers belong to Gobble’s quotations. No wording or pagination is inferred for the English edition.",
   "routes": [
     {
       "name": "Across the valley",
       "time": "Prologue",
       "note": "The arrows show sight and sound. The photographers have yet to leave.",
+      "major": true,
+      "stops": ["The villa", "Aix cathedral"],
       "visits": [
         {
           "id": "dawn/woods",
@@ -37,22 +47,22 @@
           ]
         }
       ],
-      "major": true,
-      "stops": ["The villa", "Aix cathedral"],
       "refs": [0]
     },
     {
       "name": "Ned",
       "time": "Chapters 1 and 5",
-      "note": "The chapter 1 overview places Ned inside the cathedral. Chapter 5 lets him tell us where he turned back.",
+      "note": "Chapter 1 places Ned inside the cathedral. Chapter 5 lets him tell us where he turned back.",
+      "major": true,
+      "stops": ["Aix cathedral", "Market square", "Café door", "Café table"],
       "visits": [
         {
           "id": "ned/grate",
           "place": "Aix cathedral",
           "label": "At the grate",
-          "locator": "BrightWeavings overview · chapter 1",
-          "note": "Edward photographs the outside. Ned and Kate find a man at the grate by the baptistery. The drawing leaves the exact spot inside the cathedral open.",
-          "refs": [1],
+          "locator": "Chapter 1 · At the baptistery · BrightWeavings overview · chapter 1",
+          "note": "Edward photographs the outside. Ned and Kate find a man at the grate by the baptistery. The inset shows Ned’s descent in section.",
+          "refs": [5, 1],
           "links": [
             { "label": "Read the scene", "hash": "#ysabel-timeline?event=grate" }
           ]
@@ -91,14 +101,14 @@
           ]
         }
       ],
-      "major": true,
-      "stops": ["Aix cathedral", "Market square", "Café door", "Café table"],
-      "refs": [1, 2]
+      "refs": [5, 1, 2]
     },
     {
       "name": "Phelan",
       "time": "Chapter 5",
-      "note": "He followed the pair yesterday. Today he waits behind Le Monde. The street is his last position in this passage.",
+      "note": "He followed the pair yesterday. Today he waits behind Le Monde. The street is his last position in the English selection.",
+      "major": true,
+      "stops": ["Café table", "The street"],
       "visits": [
         {
           "id": "man/table",
@@ -115,7 +125,7 @@
           "id": "man/street",
           "place": "The street",
           "label": "Outside at last",
-          "locator": "Chapter 5 · final paragraphs",
+          "locator": "Chapter 5 · final paragraphs of the BrightWeavings reading",
           "note": "Phelan walks through the door. Dogs waiting near the market attack him as he reaches the street.",
           "refs": [2],
           "links": [
@@ -123,9 +133,1154 @@
           ]
         }
       ],
-      "major": true,
-      "stops": ["Café table", "The street"],
       "refs": [2, 3, 4]
+    },
+    {
+      "name": "Ned and Kate at Saint-Sauveur",
+      "time": "Chapters 1–2",
+      "note": "Follow Ned below the floor and back into daylight. Kate’s light reaches farther than her feet.",
+      "major": true,
+      "stops": [
+        "Aix cathedral", "Baptistery", "Roman street", "Baptistery", "Cloister", "Carving", "Clock tower",
+        "Town hall", "Café table"
+      ],
+      "visits": [
+        {
+          "id": "stone/outside",
+          "place": "Aix cathedral",
+          "label": "A difficult façade",
+          "locator": "Chapter 1 · The crew unloads",
+          "note": "Edward considers a balcony opposite the front. The high bell tower and the rest of the façade are hard to fit in a single photograph.",
+          "refs": [5],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=facade" }
+          ]
+        },
+        {
+          "id": "stone/steps",
+          "place": "Baptistery",
+          "label": "Three steps down",
+          "locator": "Chapter 1 · Returning to the grate",
+          "note": "The children come back together. Kate reads at the west wall while Ned looks through the bars near the spring.",
+          "refs": [5],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=grate" }
+          ]
+        },
+        {
+          "id": "stone/stone",
+          "place": "Roman street",
+          "label": "Two recesses",
+          "locator": "Chapter 2 · Kate’s moving beam",
+          "note": "The way ahead ends in masonry. When Ned turns he sees a skull and a sculpted head set side by side. The head bears the stranger’s scar.",
+          "refs": [5],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=skull" }
+          ]
+        },
+        {
+          "id": "stone/up",
+          "place": "Baptistery",
+          "label": "The cover replaced",
+          "locator": "Chapter 2 · Hurrying out",
+          "note": "The two pause long enough to close the grate. Ned has lost track of the leaflet Melanie gave him before he went in.",
+          "refs": [5],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=skull" }
+          ]
+        },
+        {
+          "id": "stone/out",
+          "place": "Cloister",
+          "label": "A wall to lean on",
+          "locator": "Chapter 2 · Sunlight after the descent",
+          "note": "Here Ned can tell Kate what he found. He doubts the two objects have lain there long enough to have escaped earlier visitors.",
+          "refs": [5],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=figure" }
+          ]
+        },
+        {
+          "id": "stone/image",
+          "place": "Carving",
+          "label": "A woman in stone",
+          "locator": "Chapter 2 · Along the shaded walk",
+          "note": "The figure on one of the paired columns holds Ned’s attention. The man who made it is still near enough to hear what he says.",
+          "refs": [5],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=figure" }
+          ]
+        },
+        {
+          "id": "stone/clock",
+          "place": "Clock tower",
+          "label": "Under the clock",
+          "locator": "Chapter 2 · Following Kate into town",
+          "note": "Kate knows a way out of this encounter. They pass under the clock tower on their way to sit down together.",
+          "refs": [5],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=espresso" }
+          ]
+        },
+        {
+          "id": "stone/hall",
+          "place": "Town hall",
+          "label": "Past the town hall",
+          "locator": "Chapter 2 · The approach to the café",
+          "note": "The town hall comes between the clock and their table in Ned’s account. The order is recoverable even where a street alignment is not.",
+          "refs": [5],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=espresso" }
+          ]
+        },
+        {
+          "id": "stone/drinks",
+          "place": "Café table",
+          "label": "Cola and espresso",
+          "locator": "Chapter 2 · The first conversation over drinks",
+          "note": "Kate and Ned compare their impressions of the man and the sculpture. In chapter 5 he will remember following them here.",
+          "refs": [5],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=followed" }
+          ]
+        }
+      ],
+      "refs": [5]
+    },
+    {
+      "name": "Ned above the villa",
+      "time": "Chapter 3",
+      "note": "Melanie’s advice about running takes Ned to the place where he will later meet his aunt.",
+      "major": true,
+      "stops": ["The villa", "Villa road", "Forest path", "Round tower", "The villa", "Pool"],
+      "visits": [
+        {
+          "id": "hill/home",
+          "place": "The villa",
+          "label": "Back with Greg",
+          "locator": "Chapter 3 · After lunch in Aix",
+          "note": "Greg needs to transfer the digital photographs. Ned rides back with him and changes clothes to run.",
+          "refs": [5]
+        },
+        {
+          "id": "hill/turn",
+          "place": "Villa road",
+          "label": "A turn to remember",
+          "locator": "Chapter 3 · Melanie’s directions",
+          "note": "Ned tries to follow the route Melanie described the previous evening. The distance to the parking area makes him doubt himself.",
+          "refs": [5],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=tower" }
+          ]
+        },
+        {
+          "id": "hill/trail",
+          "place": "Forest path",
+          "label": "On foot",
+          "locator": "Chapter 3 · Beyond the parking area",
+          "note": "Across the parking area he finds the path. It runs down and around the tower towards the northern outskirts of Aix.",
+          "refs": [5],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=tower" }
+          ]
+        },
+        {
+          "id": "hill/gap",
+          "place": "Round tower",
+          "label": "A broken wall",
+          "locator": "Chapter 3 · The warning sign",
+          "note": "A low fence and a notice guard the ruin. Ned finds a gap in the masonry instead of a door, and darkness inside after the sun.",
+          "refs": [5],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=tower" }
+          ]
+        },
+        {
+          "id": "hill/bell",
+          "place": "The villa",
+          "label": "The gate code",
+          "locator": "Chapter 3 · After the run",
+          "note": "He walks the last stretch, enters the code and comes back into the enclosure. Only here does he recover a familiar family memory of May Day.",
+          "refs": [5]
+        },
+        {
+          "id": "hill/swim",
+          "place": "Pool",
+          "label": "An evening swim",
+          "locator": "Chapter 3 · Greg on the terrace",
+          "note": "The plunge into cold water turns the expedition’s private jokes into a spectacle for Ned and his father.",
+          "refs": [5]
+        }
+      ],
+      "refs": [5]
+    },
+    {
+      "name": "Melanie, Greg, Steve and Ned",
+      "time": "Chapter 4",
+      "note": "A first circuit of Sainte-Victoire. The crew wants space for a photograph and Ned needs distance of another kind.",
+      "major": true,
+      "stops": ["The villa", "Ring road", "South road", "Pourrières", "Lookout", "North road"],
+      "visits": [
+        {
+          "id": "crew/start",
+          "place": "The villa",
+          "label": "An invitation",
+          "locator": "Chapter 4 · The proposed drive",
+          "note": "Melanie tells Ned to wear running shoes in case the scouting party has to go on foot. The search is still for a view.",
+          "refs": [6],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=plain" }
+          ]
+        },
+        {
+          "id": "crew/road",
+          "place": "Ring road",
+          "label": "Around Aix",
+          "locator": "Chapter 4 · After dropping Edward off",
+          "note": "The crew leaves Edward in town. Greg takes the van round Aix before following the winding road into the hills.",
+          "refs": [6],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=plain" }
+          ]
+        },
+        {
+          "id": "crew/view",
+          "place": "South road",
+          "label": "Too close",
+          "locator": "Chapter 4 · The triangle above the meadow",
+          "note": "At first the mountain appears almost triangular. As the van moves on, the crew finds that the road hugs the rock too closely for a good composition.",
+          "refs": [6],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=plain" }
+          ]
+        },
+        {
+          "id": "crew/plain",
+          "place": "Pourrières",
+          "label": "The field of battle",
+          "locator": "Chapter 4 · The turn north",
+          "note": "They pass the plain and turn north on the eastern side of the mountain. Melanie later identifies the battlefield at the turn.",
+          "refs": [6],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=plain" }
+          ]
+        },
+        {
+          "id": "crew/ill",
+          "place": "Lookout",
+          "label": "Off the road",
+          "locator": "Chapter 4 · The stop on gravel",
+          "note": "Greg and Steve look for a better position. Ned sits on a stump. As Melanie describes the dead and their families the scene takes on the colour of blood.",
+          "refs": [6],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=plain" }
+          ]
+        },
+        {
+          "id": "crew/relief",
+          "place": "North road",
+          "label": "On the far side",
+          "locator": "Chapter 4 · The left turn at the junction",
+          "note": "Greg drops the search for angles and drives. Partway back on the north side the illness abruptly releases Ned.",
+          "refs": [6],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=red" }
+          ]
+        }
+      ],
+      "refs": [6]
+    },
+    {
+      "name": "Ned after the attack",
+      "time": "Chapters 5–7",
+      "note": "The English café reading ends with the attack. The next stages follow the chapter text in translation.",
+      "major": true,
+      "stops": [
+        "The street", "Market square", "Vauvenargues road", "The villa", "Forest path", "Round tower",
+        "Forest path"
+      ],
+      "visits": [
+        {
+          "id": "run/step",
+          "place": "The street",
+          "label": "Ned intervenes",
+          "locator": "Chapter 5 · One step and a shout",
+          "note": "Going outside draws the last animal’s attention to Ned. The animals now look more like wolves to him than dogs.",
+          "refs": [6],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=intervene" }
+          ]
+        },
+        {
+          "id": "run/flight",
+          "place": "Market square",
+          "label": "Away from Phelan",
+          "locator": "Chapter 5 · Running past the market",
+          "note": "Ned runs back through the market, this time to get away from the man he went back to question.",
+          "refs": [6],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=away" }
+          ]
+        },
+        {
+          "id": "run/east",
+          "place": "Vauvenargues road",
+          "label": "Out of town",
+          "locator": "Chapter 5 · The road east",
+          "note": "The road to Vauvenargues is the approach to the villa. It gives the running boy a direction he knows.",
+          "refs": [6],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=away" }
+          ]
+        },
+        {
+          "id": "run/cover",
+          "place": "The villa",
+          "label": "A different story",
+          "locator": "Chapter 6 · Explaining the injured shoulder",
+          "note": "At the villa he tells his father about a dog near the market and a fall against a table. That version leaves Phelan out.",
+          "refs": [6],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=lie" }
+          ]
+        },
+        {
+          "id": "run/walk",
+          "place": "Forest path",
+          "label": "A slower climb",
+          "locator": "Chapter 6 · An appointment after dark",
+          "note": "The way seems longer walking than running. He tries looking inward as he approaches the place where the stranger on the phone agreed to meet him.",
+          "refs": [6],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=aunt" }
+          ]
+        },
+        {
+          "id": "run/aunt",
+          "place": "Round tower",
+          "label": "A woman on a boulder",
+          "locator": "Chapter 6 · The low fence",
+          "note": "Kim stands up to greet her nephew. The wolves in the woods and the arrival of a man who can change shape make this a dangerous place to talk.",
+          "refs": [6],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=photos" }
+          ]
+        },
+        {
+          "id": "run/return",
+          "place": "Forest path",
+          "label": "A stick retained",
+          "locator": "Chapter 7 · Recollection on the Arles outing",
+          "note": "Ned recalls keeping the stick in his hand all the way back to Kim’s car. No animal challenges them on the way out.",
+          "refs": [7],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=cousins" }
+          ]
+        }
+      ],
+      "refs": [6, 7]
+    },
+    {
+      "name": "Kate leads the way",
+      "time": "Chapters 8–10",
+      "note": "The plateau is drawn in successive stages. Darkness comes impossibly early above the wall. Late daylight still waits outside.",
+      "major": true,
+      "stops": [
+        "Boar field", "Stadium", "Outer wall", "Houses", "Main street", "Sanctuary", "Main street", "Hiding place",
+        "Outer wall", "Van", "Ring road", "The villa"
+      ],
+      "visits": [
+        {
+          "id": "eve/boar",
+          "place": "Boar field",
+          "label": "A still animal",
+          "locator": "Chapter 8 · The opening in the trees",
+          "note": "On the run down from the villa Ned sees an enormous boar. He watches it turn and walk back towards the trees.",
+          "refs": [7],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=boar" }
+          ]
+        },
+        {
+          "id": "eve/phone",
+          "place": "Stadium",
+          "label": "A run with cadets",
+          "locator": "Chapter 8 · The stadium east of Aix",
+          "note": "Ned takes the stadium turn before reaching the ring road. When Kate calls he tells her about running with students from the military school.",
+          "refs": [7]
+        },
+        {
+          "id": "eve/gate",
+          "place": "Outer wall",
+          "label": "Through the trees",
+          "locator": "Chapter 8 · Beneath the sign for Entremont",
+          "note": "Kate argues that they can be back before dark. After the climb on gravel she leads him through the gate between olive and almond trees.",
+          "refs": [7],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=persuade" }
+          ]
+        },
+        {
+          "id": "eve/low",
+          "place": "Houses",
+          "label": "Low walls",
+          "locator": "Chapter 8 · Along the houses",
+          "note": "Ned takes the lead heading south. Standing on the remains of a house wall gives him a wider view of the ruins.",
+          "refs": [7],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=shrine" }
+          ]
+        },
+        {
+          "id": "eve/road",
+          "place": "Main street",
+          "label": "Across the wide road",
+          "locator": "Chapter 8 · Facing the watchtower base",
+          "note": "Ned crosses several walls before reaching the broad street running east to west. Taller remains stand on its far side.",
+          "refs": [7],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=shrine" }
+          ]
+        },
+        {
+          "id": "eve/column",
+          "place": "Sanctuary",
+          "label": "Inside a sacred enclosure",
+          "locator": "Chapter 8 · The column",
+          "note": "He steps over the low boundary and approaches the column. The open excavation gives little shelter when the torches appear.",
+          "refs": [7],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=shrine" }
+          ]
+        },
+        {
+          "id": "eve/flight",
+          "place": "Main street",
+          "label": "East at a run",
+          "locator": "Chapter 9 · Flames in the meadow",
+          "note": "He and Kate bend low as they hurry east along the main street, trying to keep out of sight of the procession.",
+          "refs": [7],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=dark" }
+          ]
+        },
+        {
+          "id": "eve/phone-call",
+          "place": "Hiding place",
+          "label": "A lift requested",
+          "locator": "Chapter 9 · Ned calls Melanie",
+          "note": "He asks her to send Greg. From here the column is out of sight but the lights are clear. Phelan joins them in hiding.",
+          "refs": [7],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=call" }
+          ]
+        },
+        {
+          "id": "eve/leave",
+          "place": "Outer wall",
+          "label": "Back to the north",
+          "locator": "Chapter 9 · After Ysabel sets her terms",
+          "note": "Kate pulls Ned away. They slip north through the meadow past the wall. The change from torchlight to sunshine is as sudden as the onset of night.",
+          "refs": [7],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=locked" }
+          ]
+        },
+        {
+          "id": "eve/van",
+          "place": "Van",
+          "label": "A locked Renault",
+          "locator": "Chapter 9 · The empty parking area",
+          "note": "Melanie’s vehicle is the only one waiting for them. Even with a key neither of the two could drive it home.",
+          "refs": [7],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=locked" }
+          ]
+        },
+        {
+          "id": "eve/traffic",
+          "place": "Ring road",
+          "label": "Among cars again",
+          "locator": "Chapter 10 · The walk into Aix",
+          "note": "At the edge of town disbelief gives way to practical questions. Kate offers to help convince Edward by telling him what she saw.",
+          "refs": [8],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=tell" }
+          ]
+        },
+        {
+          "id": "eve/flags",
+          "place": "The villa",
+          "label": "A house to find",
+          "locator": "Chapter 10 · The call to Kim and the final slope",
+          "note": "Ned describes the little Canadian flags on the signs when he asks Kim to come. His own pace slows as they approach the villa.",
+          "refs": [8],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=tell" }
+          ]
+        }
+      ],
+      "refs": [7, 8]
+    },
+    {
+      "name": "Greg retrieves the van",
+      "time": "Chapter 11",
+      "note": "A short errand brings the conflict to the road below the house.",
+      "major": true,
+      "stops": ["The villa", "Van", "Ring road", "Villa road", "The villa"],
+      "visits": [
+        {
+          "id": "greg/keys",
+          "place": "The villa",
+          "label": "A spare set",
+          "locator": "Chapter 11 · The forgotten vehicle",
+          "note": "Greg has another set of keys and Kim can drive them back to the excavation. Ned knows where the van was left.",
+          "refs": [8],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=pickup" }
+          ]
+        },
+        {
+          "id": "greg/pick",
+          "place": "Van",
+          "label": "Below Entremont",
+          "locator": "Chapter 11 · Kim turns in",
+          "note": "Kim brings Greg and Ned to the van. She has already decided to interfere in the contest.",
+          "refs": [8],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=pickup" }
+          ]
+        },
+        {
+          "id": "greg/turn",
+          "place": "Ring road",
+          "label": "Two vehicles",
+          "locator": "Chapter 11 · Back by way of Aix",
+          "note": "Kim drives ahead as far as the ring road. The van takes the familiar turn past the shops and the little aqueduct.",
+          "refs": [8],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=druid" }
+          ]
+        },
+        {
+          "id": "greg/block",
+          "place": "Villa road",
+          "label": "In the headlights",
+          "locator": "Chapter 11 · The druid steps out",
+          "note": "First the boar blocks the way. Then a druid confronts them and Cadell appears from the trees. The druid hits Greg. Believing his companion dead, Ned strikes back at Cadell and breaks his antlers.",
+          "refs": [8],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=blow" }
+          ]
+        },
+        {
+          "id": "greg/home",
+          "place": "The villa",
+          "label": "A plan overnight",
+          "locator": "Chapter 11 · The kitchen",
+          "note": "Once everyone is back at the house, Kim and Kate assemble a list of places and divide the search between two cars.",
+          "refs": [8],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=lists" }
+          ]
+        }
+      ],
+      "refs": [8]
+    },
+    {
+      "name": "Kim, Kate and Steve",
+      "time": "Chapters 12–14",
+      "note": "Phone reports put the second party west of Ned. A proposed stop at Roquepertuse remains outside the itinerary.",
+      "major": true,
+      "stops": ["The villa", "Nîmes", "Béziers", "The villa"],
+      "visits": [
+        {
+          "id": "west/plan",
+          "place": "The villa",
+          "label": "The lists",
+          "locator": "Chapter 12 · The day of the split search",
+          "note": "Kate’s handwritten place names give the search parties a working plan even though no one can tell what kind of trace they should expect.",
+          "refs": [8]
+        },
+        {
+          "id": "west/temple",
+          "place": "Nîmes",
+          "label": "An empty centre",
+          "locator": "Chapter 13 · Kim’s report on Nîmes",
+          "note": "They have tried the Roman arena and temple and the streets of the centre. Shops are closed for the holiday.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=second" }
+          ]
+        },
+        {
+          "id": "west/city",
+          "place": "Béziers",
+          "label": "No result",
+          "locator": "Chapter 13 · The call from the forum café",
+          "note": "The others reach them by phone in Béziers. The city has an association with the bitter words exchanged at Entremont but yields no hiding place.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=forum" }
+          ]
+        },
+        {
+          "id": "west/grass",
+          "place": "The villa",
+          "label": "Across the lawn",
+          "locator": "Chapter 14 · The return in the second car",
+          "note": "Kate and Steve stop behind Kim as she steps out to meet her sister. The two parties are back together.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=years" }
+          ]
+        }
+      ],
+      "refs": [8, 9]
+    },
+    {
+      "name": "Edward, Greg and Ned",
+      "time": "Chapters 12–14",
+      "note": "Ned’s party finds a rival by a spring. They then retrace the cliff road and repeat an earlier outing in Arles under altered conditions.",
+      "major": true,
+      "stops": ["Les Baux", "Arch", "Spring", "Les Baux", "Market", "Arena", "Theatre", "Forum", "Gates", "Alyscamps"],
+      "visits": [
+        {
+          "id": "east/crag",
+          "place": "Les Baux",
+          "label": "The ruined castle",
+          "locator": "Chapter 12 · The road beneath Les Baux",
+          "note": "Among the cliffs Ned begins to feel unwell. He cannot tell how much of the sensation belongs to the ruined stronghold above.",
+          "refs": [8],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=baux" }
+          ]
+        },
+        {
+          "id": "east/arch",
+          "place": "Arch",
+          "label": "Across the road",
+          "locator": "Chapter 12 · The sign for Glanum",
+          "note": "Greg parks near the arch and the taller monument. Across the road the party finds the way to the excavation closed. Edward gets the site opened.",
+          "refs": [8],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=arch" }
+          ]
+        },
+        {
+          "id": "east/water",
+          "place": "Spring",
+          "label": "Black water",
+          "locator": "Chapter 12 · The turn inside the excavation",
+          "note": "Ned finds Cadell looking towards the spring of Glanis. He can still make out the tiny figures of Greg and his father at the far end.",
+          "refs": [8],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=glanis" }
+          ]
+        },
+        {
+          "id": "east/back",
+          "place": "Les Baux",
+          "label": "Back through the pass",
+          "locator": "Chapter 13 · Greg turns right",
+          "note": "The van passes Les Baux again on the way to Arles. Ned tells them what happened at the spring.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=second" }
+          ]
+        },
+        {
+          "id": "east/crowd",
+          "place": "Market",
+          "label": "A parking space",
+          "locator": "Chapter 13 · The market in Arles",
+          "note": "Greg waits for a driver to pull out. Ned crosses into the sunlight and the crowd with his father and Greg behind him.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=forum" }
+          ]
+        },
+        {
+          "id": "east/circle",
+          "place": "Arena",
+          "label": "Locked out",
+          "locator": "Chapter 13 · The circuit of the arena",
+          "note": "On the April outing Ned could walk among the seats. Now there is a holiday crowd of disappointed visitors at the entrance.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=forum" }
+          ]
+        },
+        {
+          "id": "east/mel",
+          "place": "Theatre",
+          "label": "A painful memory",
+          "locator": "Chapter 13 · The theatre ruins",
+          "note": "Walking around the theatre recalls the conversation Ned had here with Melanie two days earlier about the care she takes over everyone’s needs.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=forum" }
+          ]
+        },
+        {
+          "id": "east/lunch",
+          "place": "Forum",
+          "label": "Columns in a façade",
+          "locator": "Chapter 13 · The central square",
+          "note": "They eat by the Roman columns and compare notes with the other party. Oliver Lee’s earlier remarks about an old cemetery suddenly come back to Ned.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=forum" }
+          ]
+        },
+        {
+          "id": "east/lock",
+          "place": "Gates",
+          "label": "A pocket knife",
+          "locator": "Chapter 13 · The locked cemetery",
+          "note": "After a long walk from the centre Ned senses that Ysabel has been here. Edward works on the lock while Greg and Ned watch for traffic.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=lock" }
+          ]
+        },
+        {
+          "id": "east/trap",
+          "place": "Alyscamps",
+          "label": "Among the stone coffins",
+          "locator": "Chapter 14 · Dave and the wolves",
+          "note": "The druid has cut off their retreat. Dave joins the fight, Greg is hurt and the men put the dead druid in an empty stone coffin.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=coffin" }
+          ]
+        }
+      ],
+      "refs": [8, 9]
+    },
+    {
+      "name": "Ysabel under cover",
+      "time": "Chapter 13",
+      "note": "Her private memories account for a trail that Ned can only sense. A journey recalled in the cemetery interrupts the search.",
+      "major": true,
+      "stops": ["Main street", "Cours Mirabeau", "Alyscamps", "Market", "Alyscamps", "Gates"],
+      "visits": [
+        {
+          "id": "woman/leave",
+          "place": "Main street",
+          "label": "Off the plateau",
+          "locator": "Chapter 13 · The problem of money",
+          "note": "She recalls descending from Entremont into a city that has grown over her hiding place. The currency she once used would be useless anyway.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=shawl" }
+          ]
+        },
+        {
+          "id": "woman/bag",
+          "place": "Cours Mirabeau",
+          "label": "By King René",
+          "locator": "Chapter 13 · The cafés under the plane trees",
+          "note": "She takes an unattended bag by the statue and a green shawl at another café. The familiar boulevard offers new opportunities.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=shawl" }
+          ]
+        },
+        {
+          "id": "woman/night",
+          "place": "Alyscamps",
+          "label": "A night in Arles",
+          "locator": "Chapter 13 · Where she slept",
+          "note": "She has spent the night in the cemetery. Concealment will force the two men to work out where she has gone.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=shawl" }
+          ]
+        },
+        {
+          "id": "woman/clothes",
+          "place": "Market",
+          "label": "As stalls open",
+          "locator": "Chapter 13 · An early purchase",
+          "note": "She buys a skirt and blouse in the morning market. The new clothes will still be on Melanie when she returns.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=cup" }
+          ]
+        },
+        {
+          "id": "woman/memory",
+          "place": "Alyscamps",
+          "label": "Back among the dead",
+          "locator": "Chapter 13 · The golden cup",
+          "note": "The woman waiting in the cemetery remembers her own choice of a husband. No amount of hindsight changes what happened at her father’s feast.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=cup" }
+          ]
+        },
+        {
+          "id": "woman/taxi",
+          "place": "Gates",
+          "label": "A quiet exit",
+          "locator": "Chapter 13 · The search for a driver",
+          "note": "She slips through the gates when no one is there, her hair covered. The chapter follows her search for transport before returning to the men in Arles.",
+          "refs": [9],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=taxi" }
+          ]
+        }
+      ],
+      "refs": [9]
+    },
+    {
+      "name": "Kim, Meghan and Ned",
+      "time": "Chapters 15–16",
+      "note": "Follow the two doctors from the first dressing of Cadell’s shoulder to a second encounter away from the men at the villa.",
+      "major": true,
+      "stops": ["The villa", "Barrier", "Forest path", "Round tower", "Forest path", "Barrier"],
+      "visits": [
+        {
+          "id": "doctors/blade",
+          "place": "The villa",
+          "label": "Two injuries",
+          "locator": "Chapter 15 · Before dinner at the villa",
+          "note": "Phelan’s two knives leave a wound in each rival’s shoulder. The sisters must treat both men.",
+          "refs": [10],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=blade" }
+          ]
+        },
+        {
+          "id": "doctors/car",
+          "place": "Barrier",
+          "label": "Dave stays behind",
+          "locator": "Chapter 16 · Where the running trail begins",
+          "note": "Kim has Dave park at the barrier. The sisters take Ned and a flashlight on the approach to the tower.",
+          "refs": [10],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=wound" }
+          ]
+        },
+        {
+          "id": "doctors/talk",
+          "place": "Forest path",
+          "label": "The question of children",
+          "locator": "Chapter 16 · In the moonlight",
+          "note": "Meghan asks whether her sister chose to remain childless. Kim distinguishes what she once chose from what that choice cost her.",
+          "refs": [10],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=friends" }
+          ]
+        },
+        {
+          "id": "doctors/blood",
+          "place": "Round tower",
+          "label": "A dressing torn",
+          "locator": "Chapter 16 · Cadell at the tower",
+          "note": "The light catches blood coming through the shirt. The sisters set to work again and Ned hears a new account of his first meetings with Phelan.",
+          "refs": [10],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=wound" }
+          ]
+        },
+        {
+          "id": "doctors/east",
+          "place": "Forest path",
+          "label": "A backward glance",
+          "locator": "Chapter 16 · The sisters talk on the way down",
+          "note": "Ned goes on ahead while his mother asks Kim about her friends. The boar turns east, glances back and disappears.",
+          "refs": [10],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=eastward" }
+          ]
+        },
+        {
+          "id": "doctors/word",
+          "place": "Barrier",
+          "label": "Meghan’s correction",
+          "locator": "Chapter 16 · Back with Dave",
+          "note": "Meghan remembers the exact distinction in her notes. The loser may be offered in sacrifice. The family now has a more useful question to ask about places.",
+          "refs": [10],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=word" }
+          ]
+        }
+      ],
+      "refs": [10]
+    },
+    {
+      "name": "The Marriners return to Aix",
+      "time": "Chapter 17",
+      "note": "A locked door sends the family in a circle before Ned sees the carving again.",
+      "major": true,
+      "stops": ["The villa", "Aix cathedral", "Café door", "Cours Mirabeau", "Cloister", "Carving", "The villa"],
+      "visits": [
+        {
+          "id": "parents/notes",
+          "place": "The villa",
+          "label": "A morning of research",
+          "locator": "Chapter 17 · After breakfast",
+          "note": "Kate works through Melanie’s papers while Ned searches for possible sacred sites. Water, caves and high places leave far too many possibilities.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=papers" }
+          ]
+        },
+        {
+          "id": "parents/shut",
+          "place": "Aix cathedral",
+          "label": "A closed cloister",
+          "locator": "Chapter 17 · Arrival at Saint-Sauveur",
+          "note": "The cathedral itself is open. The person with the key to the cloister conducts tours and has yet to arrive.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=delay" }
+          ]
+        },
+        {
+          "id": "parents/cafe",
+          "place": "Café door",
+          "label": "Past a familiar café",
+          "locator": "Chapter 17 · The medieval streets",
+          "note": "The family walks past the place where Ned met Phelan. This time they keep walking towards the broad avenue.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=delay" }
+          ]
+        },
+        {
+          "id": "parents/wait",
+          "place": "Cours Mirabeau",
+          "label": "Time to eat",
+          "locator": "Chapter 17 · At the end of the avenue",
+          "note": "They wait over lunch. Edward buys a newspaper and finds an account of the return of the skull and bust without the explanation they need.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=delay" }
+          ]
+        },
+        {
+          "id": "parents/tour",
+          "place": "Cloister",
+          "label": "With the guide",
+          "locator": "Chapter 17 · Tourists in the cloister",
+          "note": "The family can finally enter. A guide and other visitors are still there as Ned studies the sculpture.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=turn" }
+          ]
+        },
+        {
+          "id": "parents/boar",
+          "place": "Carving",
+          "label": "A turn reconsidered",
+          "locator": "Chapter 17 · Sitting on the tiles",
+          "note": "Ned thinks again about the animal. What had looked like turning away from him becomes an attempt to point him towards a place.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=turn" }
+          ]
+        },
+        {
+          "id": "parents/map",
+          "place": "The villa",
+          "label": "An answer in the notes",
+          "locator": "Chapter 17 · Back at the computer table",
+          "note": "The chasm in Melanie’s notes fits both the clue about sacrifice and the direction the animal indicated. The cook knows how to get there.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=chasm" }
+          ]
+        }
+      ],
+      "refs": [11]
+    },
+    {
+      "name": "Ned races the two men",
+      "time": "Chapters 18–19",
+      "note": "A vehicle can carry the group to the foot of the mountain. Beyond the trail sign Ned is on his own.",
+      "major": true,
+      "stops": ["The villa", "Villa road", "Trailhead", "Pines", "Zigzags", "Chapel", "Ridge", "Cave"],
+      "visits": [
+        {
+          "id": "race/screen",
+          "place": "The villa",
+          "label": "Concealed before leaving",
+          "locator": "Chapter 18 · The two vehicles",
+          "note": "Ned and Kim hide their presence. Kate wears some of Ned’s clothes in the other car while his mother stays behind.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=double" }
+          ]
+        },
+        {
+          "id": "race/interrupt",
+          "place": "Villa road",
+          "label": "The boar again",
+          "locator": "Chapter 18 · Between the trees",
+          "note": "The animal ignores him until he drops the screen around himself. When it goes into the woods Ned is afraid he has given his position away.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=unmask" }
+          ]
+        },
+        {
+          "id": "race/start",
+          "place": "Trailhead",
+          "label": "A sign for the cross",
+          "locator": "Chapter 18 · Leaving the van",
+          "note": "He wants to get clear of the adults before they see how ill he is. The broad gravel track starts on a gentle incline.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=player" }
+          ]
+        },
+        {
+          "id": "race/music",
+          "place": "Pines",
+          "label": "Among the trees",
+          "locator": "Chapter 18 · Before the steep turns",
+          "note": "He is sick beside the path. Music helps him start running again as the day’s walkers come down towards him.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=player" }
+          ]
+        },
+        {
+          "id": "race/sight",
+          "place": "Zigzags",
+          "label": "A golden presence",
+          "locator": "Chapter 18 · The terraces",
+          "note": "He senses Cadell behind him. When the bends grow steep he considers climbing straight up to avoid the last turns.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=gold" }
+          ]
+        },
+        {
+          "id": "race/pack",
+          "place": "Chapel",
+          "label": "Below the cross",
+          "locator": "Chapter 18 · The stone wall",
+          "note": "He leaves the pack beside the chapel. A race to the summit cross would take him the wrong way.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=stone" }
+          ]
+        },
+        {
+          "id": "race/last",
+          "place": "Ridge",
+          "label": "South and down",
+          "locator": "Chapter 18 · The final rise",
+          "note": "The cook’s directions take him over another rise and down along a rock face. The destination is still hidden.",
+          "refs": [11],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=stone" }
+          ]
+        },
+        {
+          "id": "race/first",
+          "place": "Cave",
+          "label": "A voice in shelter",
+          "locator": "Chapter 19 · Just before the next drop",
+          "note": "Wind has driven Ysabel back up from below. Ned has reached her ahead of the men. She knows the other arrivals are close.",
+          "refs": [12],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=found" }
+          ]
+        }
+      ],
+      "refs": [11, 12]
+    },
+    {
+      "name": "Melanie and Ned",
+      "time": "Chapter 19",
+      "note": "The two men go down to the chasm. The two survivors retrace Ned’s last climb in failing light and wait for morning.",
+      "major": true,
+      "stops": ["Cave", "Garagaï", "Cave", "Ridge", "Chapel", "Refuge", "Chapel"],
+      "visits": [
+        {
+          "id": "morning/look",
+          "place": "Cave",
+          "label": "The southern opening",
+          "locator": "Chapter 19 · After the question about the child",
+          "note": "Ned backs up against the cold stone near the opening. He can see the ledge the men must cross to reach the drop.",
+          "refs": [12],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=coat" }
+          ]
+        },
+        {
+          "id": "morning/witness",
+          "place": "Garagaï",
+          "label": "Two farewells",
+          "locator": "Chapter 19 · Seen from above",
+          "note": "Cadell goes first. Phelan leaves his torn jacket with Ned before following. The descent here belongs to the men. Ned watches from the cave.",
+          "refs": [12],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=coat" }
+          ]
+        },
+        {
+          "id": "morning/return",
+          "place": "Cave",
+          "label": "Melanie speaks",
+          "locator": "Chapter 19 · The empty ledge",
+          "note": "Ned turns from the view and finds the woman he had hoped to rescue. She can remember waiting inside Ysabel.",
+          "refs": [12],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=back" }
+          ]
+        },
+        {
+          "id": "morning/up",
+          "place": "Ridge",
+          "label": "Looking west",
+          "locator": "Chapter 19 · The scramble out",
+          "note": "They regain the ridge and see the chapel and cross against the setting sun. Melanie is barefoot.",
+          "refs": [12],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=shelter" }
+          ]
+        },
+        {
+          "id": "morning/socks",
+          "place": "Chapel",
+          "label": "The pack recovered",
+          "locator": "Chapter 19 · The chapel wall",
+          "note": "They find the pack exactly where Ned left it. He can lend her his socks, but they cannot risk the whole way down after dark.",
+          "refs": [12],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=shelter" }
+          ]
+        },
+        {
+          "id": "morning/call",
+          "place": "Refuge",
+          "label": "Shelter for the night",
+          "locator": "Chapter 19 · The flat-roofed building",
+          "note": "Melanie opens the door beside the chapel. There is a fireplace, and Ned’s phone reaches the family. He asks for shoes to be brought in the morning.",
+          "refs": [12],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=phone" }
+          ]
+        },
+        {
+          "id": "morning/hands",
+          "place": "Chapel",
+          "label": "Outside by the wall",
+          "locator": "Chapter 19 · The party comes up",
+          "note": "Everyone makes the climb. Ned points out the possibilities of the light to Edward. After the party sets off down the trail, Kate comes back to help Ned up.",
+          "refs": [12],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=hands" }
+          ]
+        }
+      ],
+      "refs": [12]
     }
   ]
 }

@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 175 | 584 | 214 | 215 | 155 | 249 | 180 |
+| Current inventory | 759 | 186 | 573 | 205 | 213 | 155 | 249 | 180 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 376 | 16 | 26 | 1 | 19 | 20 |
+| Current inventory | 365 | 13 | 25 | 1 | 19 | 20 |
 
 ## Family medians
 
@@ -29,15 +29,15 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 11 | 65 | 0 | 0 | 10 | 10 |
+| land | Current inventory | 172 | 12 | 67 | 0 | 0 | 10 | 10 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 7 | 79 | 38 | 0 | 0 | 13 |
+| timeline | Current inventory | 163 | 7 | 82 | 39 | 0 | 0 | 13 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
-| genealogy | Current inventory | 77 | 6 | 35 | 0 | 0 | 0 | 13 |
+| genealogy | Current inventory | 77 | 6 | 36 | 0 | 0 | 0 | 13 |
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
@@ -49,11 +49,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | diagram | Original cohort | 72 | 0 | 0 | 0 | 12 | 0 | 7 |
 | diagram | Cold audit | 268 | 0 | 0 | 0 | 38 | 0 | 3 |
 | diagram | Starting inventory | 268 | 0 | 0 | 0 | 40 | 0 | 3 |
-| diagram | Current inventory | 268 | 0 | 0 | 0 | 49 | 0 | 4 |
+| diagram | Current inventory | 268 | 0 | 0 | 0 | 51 | 0 | 4 |
 
 ## Changed sheets
 
-153 sheets in 34 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+164 sheets in 37 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -144,9 +144,16 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `river-of-stars-kin` | 2 → 14 | 5 → 80 | 0 | 0 | 0 | 2 → 8 | 0 | 0 | 0 | Pass |
 | `river-of-stars-road` | 1 → 16 | 5 → 89 | 0 | 0 | 1 → 11 | 1 → 6 | 4 → 66 | 288 → 385 | 0 | Pass |
 | `river-of-stars-timeline` | 4 → 7 | 15 → 107 | 15 → 107 | 0 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
+| `rizal` | 0 | 0 | 0 | 100 → 105 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
+| `rizal-kin` | 0 → 8 | 0 → 50 | 0 | 0 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
+| `rizal-land` | 2 → 11 | 14 → 57 | 0 | 0 | 1 → 6 | 2 → 9 | 12 → 46 | 184 → 261 | 0 | Pass |
 | `seveneves` | 1 → 13 | 2 → 70 | 0 | 0 | 0 | 4 → 14 | 1 → 57 | 0 | 2 → 0 | Pass |
 | `seveneves-council` | 0 | 0 | 0 | 68 → 69 | 0 | 7 → 13 | 0 | 0 | 2 → 0 | Pass |
 | `seveneves-timeline` | 1 → 9 | 20 → 166 | 20 → 78 | 0 | 0 | 7 → 16 | 0 | 0 | 2 → 0 | Pass |
+| `the-last-light-of-the-sun` | 3 → 15 | 14 → 83 | 0 | 0 | 4 → 17 | 1 → 17 | 11 → 59 | 358 → 368 | 0 | Pass |
+| `the-last-light-of-the-sun-claim` | 0 | 0 | 0 | 46 → 58 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
+| `the-last-light-of-the-sun-kin` | 0 → 6 | 0 → 35 | 0 | 0 | 0 | 3 → 21 | 0 | 0 | 0 | Pass |
+| `the-last-light-of-the-sun-timeline` | 1 → 9 | 20 → 131 | 20 → 102 | 0 | 0 | 1 → 19 | 0 | 0 | 0 | Pass |
 | `the-lions-of-al-rassan` | 1 → 14 | 5 → 80 | 0 | 0 | 3 → 6 | 1 → 14 | 4 → 65 | 122 → 136 | 0 | Pass |
 | `the-lions-of-al-rassan-kin` | 0 → 9 | 0 → 52 | 0 | 0 | 0 | 1 → 20 | 0 | 0 | 0 | Pass |
 | `the-lions-of-al-rassan-testimony` | 0 | 0 | 0 | 29 → 55 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
@@ -181,6 +188,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `written-on-the-dark-kin` | 0 → 7 | 0 → 37 | 0 | 0 | 0 | 1 → 38 | 0 | 0 | 0 | Pass |
 | `written-on-the-dark-score` | 0 | 0 | 0 | 66 → 126 | 0 | 1 → 24 | 0 | 0 | 0 | Pass |
 | `written-on-the-dark-timeline` | 2 → 8 | 21 → 107 | 14 → 69 | 0 | 0 | 4 → 70 | 0 | 0 | 1 → 0 | Pass |
+| `ysabel` | 0 | 0 | 0 | 29 → 61 | 0 | 2 → 10 | 0 | 0 | 0 | Pass |
+| `ysabel-aix` | 3 → 16 | 8 → 101 | 0 | 0 | 0 | 5 → 13 | 5 → 67 | 158 → 308 | 0 | Pass |
+| `ysabel-kin` | 0 → 5 | 0 → 49 | 0 | 0 | 0 | 3 → 12 | 0 | 0 | 0 | Pass |
+| `ysabel-timeline` | 1 → 11 | 19 → 265 | 19 → 111 | 0 | 0 | 5 → 13 | 0 | 0 | 0 | Pass |
 | `chickamauga` | 0 | 0 | 0 | 235 → 240 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `chickamauga-land` | 1 → 8 | 12 → 66 | 0 | 0 | 1 | 1 → 7 | 11 → 53 | 361 → 414 | 0 | Pass |
 | `jataka-tales` | 0 | 0 | 0 | 79 → 88 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |

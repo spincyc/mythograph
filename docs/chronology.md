@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 6,873 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,047 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1360 connections, including 237 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1385 connections, including 239 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -141,7 +141,7 @@ The reader’s **Links** view lets you inspect 1360 connections, including 237 j
 | [Tacitus, Annals](#tacitus) | chronicle | 1 book | 29 | 5 |
 | [Termination Shock](#termination-shock) | braid | 1 book | 16 | 1 |
 | [Terra Ignota](#terra-ignota) | chronicle | 4 books | 15 | 4 |
-| [The Last Light of the Sun](#the-last-light-of-the-sun) | chronicle | 1 book | 20 | 4 |
+| [The Last Light of the Sun](#the-last-light-of-the-sun) | chronicle | 1 book | 102 | 15 |
 | [The Lions of Al-Rassan](#the-lions-of-al-rassan) | warp · narrative | 1 book | 95 | 9 |
 | [Romance of the Three Kingdoms](#three-kingdoms) | chronicle | 1 book | 73 | 10 |
 | [History of the Peloponnesian War](#thucydides) | chronicle | 1 book | 48 | 7 |
@@ -154,7 +154,7 @@ The reader’s **Links** view lets you inspect 1360 connections, including 237 j
 | [Water Margin](#water-margin) | chronicle | 1 book | 72 | 12 |
 | [Winesburg, Ohio](#winesburg) | warp · narrative | 1 book | 15 | 3 |
 | [Written on the Dark](#written-on-the-dark) | braid | 1 book | 69 | 11 |
-| [Ysabel](#ysabel) | chronicle | 1 book | 19 | 5 |
+| [Ysabel](#ysabel) | chronicle | 1 book | 111 | 19 |
 | [The Decameron](#decameron) | clock | 1 book | 36 | 6 |
 | [The Diamond Age](#diamond-age) | chronicle | 1 book | 19 | 11 |
 | [The Home and the World](#home-world) | chronicle | 1 book | 36 | 10 |
@@ -1468,13 +1468,13 @@ The year 2454 for the March kidnapping and April interview follows the surroundi
 <a id="the-last-light-of-the-sun"></a>
 ## [The Last Light of the Sun](../data/the-last-light-of-the-sun-timeline/geography.json)
 
-The faerie knows who died first before Kay tells us about the sword and the axe. Read across the two breaks in his composite reading to Alun’s recognition on the water.
+Read left to right in narrative order. In chapter 3 the clock slows to follow the two breaks in Kay’s reading, then returns to the scale of whole scenes. Two dawns end the volume, first on Rabady and then further west.
 
-Follow the senses at the pool. Alun hears music, sees light and notices the hammer on the saddle cloth before he recognizes his brother.
+The two riders who enter the wood acquire a third companion. The faerie gets to Brynn before them. Kendra’s appeal in a different part of the wood cannot have started that errand.
 
-Each step follows the telling. The change from present to past tense gives no measure of the interval between the claim and the procession.
+The shift in tense gives no measure of the interval between the claim and the Ride. The Camburn sequence reaches back into Aeldred’s youth. The scenes of the pursuit revisit the same afternoon from shore and sea.
 
-[Source 1](<https://brightweavings.com/hslastlight/>)
+[Source 1](<https://brightweavings.com/hslastlight/>) · [Source 5](<Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 3 · the fight in the yard, the shield and the pursuit to the pool>) · [Source 8](<Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 6 · the fever, Camburn remembered and the price of peace>) · [Source 12](<Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 10 · Brogan at the mill, Guthrum’s stand and the warning>) · [Source 13](<Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 11 · Ivarr’s rescue, Brand’s blow and the change of course>) · [Source 14](<Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 12 · the third rider in the wood and the king’s discovery>) · [Source 15](<Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 13 · the hammer, the faerie’s errand and Kendra’s appeal>) · [Source 16](<Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 14 · the warning at Brynnfell and the bear at the stream>) · [Source 19](<Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 17 · the raid in Ferrieres, the marriages, the silver and the two dawns>)
 
 <a id="the-lions-of-al-rassan"></a>
 ## [The Lions of Al-Rassan](../data/the-lions-of-al-rassan-timeline/geography.json)
@@ -1605,13 +1605,13 @@ The bells give no clock hour. Thierry plans to go but stays on p. 114. De Vaux r
 <a id="ysabel"></a>
 ## [Ysabel](../data/ysabel-timeline/geography.json)
 
-Follow the order in which the reader learns things. Phelan sees Ned blocking his way before Ned tells him about the square. The last section follows Gobble’s summary, her quotation from page 287 and her account of the ending.
+Follow the order of disclosure. Phelan sees Ned blocking his way before Ned tells him about the square. Ysabel’s account of her night among the graves arrives during the search. Chapter 19 ends with a different pair falling behind.
 
-In chapter 5 Entremont is a warning. Gobble’s account supplies the visit. Nothing here traces a journey from the street to the ceremony.
+The two searches in chapter 13 are simultaneous in broad outline. Kim supplies reports while Ned is on the road and at lunch. The old feast belongs to Ysabel’s recollection.
 
-A step is a change of attention. Thursday’s full moon supplies no year. The guide gives the search three days, but its two estimates of the rivalry supply no date for the first contest.
+A step marks a change of attention. Three days are allowed. The forecast supplies no year. Chapter references follow an unofficial, unlinked Russian transcription. Page numbers belong to Gobble’s quotations. No wording or pagination is inferred for the English edition.
 
-[Source 1](<https://brightweavings.com/prologue-to-ysabel/>) · [Source 2](<https://brightweavings.com/books/books/ysabel/>) · [Source 3](<https://brightweavings.com/hsysabel-2/>) · [Source 4](<https://brightweavings.com/index-5/>) · [Source 5](<https://brightweavings.com/ysabelguide/>)
+[Source 1](<https://brightweavings.com/prologue-to-ysabel/>) · [Source 6](<Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 1–3 · Baptistery, cloister and the excursion to the tower; checked against an unofficial Russian transcription, printing unverified>) · [Source 2](<https://brightweavings.com/books/books/ysabel/>) · [Source 5](<https://brightweavings.com/ysabelguide/>) · [Source 7](<Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 4–6 · Pourrières, the café and Kim at the roofless tower; checked against an unofficial Russian transcription, printing unverified>) · [Source 3](<https://brightweavings.com/hsysabel-2/>) · [Source 4](<https://brightweavings.com/index-5/>) · [Source 8](<Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 7–9 · The Arles excursion and the Beltaine ceremony; checked against an unofficial Russian transcription, printing unverified>) · [Source 9](<Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 10–12 · The phone call, the van and the search at Glanum; checked against an unofficial Russian transcription, printing unverified>) · [Source 10](<Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 13–14 · Ysabel’s choice, the Alyscamps and the sisters’ reunion; checked against an unofficial Russian transcription, printing unverified>) · [Source 11](<Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 15–16 · Two wounded rivals and the return to the tower; checked against an unofficial Russian transcription, printing unverified>) · [Source 12](<Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 17–18 · The clue in the cloister and the race up Sainte-Victoire; checked against an unofficial Russian transcription, printing unverified>) · [Source 13](<Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapter 19 · The child, the two farewells and the following morning; checked against an unofficial Russian transcription, printing unverified>)
 
 <a id="decameron"></a>
 ## [The Decameron](../data/decameron-timeline/geography.json)

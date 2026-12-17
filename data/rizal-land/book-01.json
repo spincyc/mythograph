@@ -1,13 +1,17 @@
 {
   "title": "Noli Me Tángere",
-  "limits": "Noli 10 and 63. The walk starts as Basilio hears his mother’s voice. It ends inside the wall. The stranger asks for a pyre for them both.",
-  "sources": ["https://www.gutenberg.org/cache/epub/6737/pg6737.txt"],
+  "limits": "Noli 10, 18, 21, 23, 27 and 63. The boy’s walk starts as he hears his mother’s voice. It ends inside the wall. The stranger asks for a pyre for them both. The other journeys trace Sisa’s search and María Clara’s two outings.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/6737/pg6737.txt",
+    "https://www.gutenberg.org/cache/epub/47584/pg47584-images.html#ch27",
+    "https://www.gutenberg.org/cache/epub/47584/pg47584-images.html#ch63"
+  ],
   "routes": [
     {
       "name": "Basilio follows Sisa",
       "major": true,
       "note": "Noli 63 · A voice draws the boy through town. In the wood he has to climb over a wall to reach his mother.",
-      "refs": [0],
+      "refs": [0, 2],
       "stops": [
         "The plaza", "The alférez’s house", "Cultivated fields", "Edge of the wood", "The brook", "The wooden gate",
         "The balete"
@@ -17,7 +21,7 @@
           "id": "boy/song",
           "place": "The plaza",
           "label": "A voice in the plaza",
-          "refs": [0],
+          "refs": [0, 2],
           "locator": "Noli 63 · Christmas Eve, Sisa’s song",
           "note": "His home is in ruins. Basilio hears his mother singing and limps toward the plaza."
         },
@@ -25,7 +29,7 @@
           "id": "boy/sentinel",
           "place": "The alférez’s house",
           "label": "The sentinel",
-          "refs": [0],
+          "refs": [0, 2],
           "locator": "Noli 63 · The new alférez",
           "note": "Basilio waits at a distance. A soldier approaches Sisa and she bolts. The boy runs after her."
         },
@@ -33,7 +37,7 @@
           "id": "boy/fields",
           "place": "Cultivated fields",
           "label": "Out of town",
-          "refs": [0],
+          "refs": [0, 2],
           "locator": "Noli 63 · The chase through the fields",
           "note": "Outside town Sisa slows down until she hears her son calling. She runs again."
         },
@@ -41,7 +45,7 @@
           "id": "boy/thorns",
           "place": "Edge of the wood",
           "label": "A moving shadow",
-          "refs": [0],
+          "refs": [0, 2],
           "locator": "Noli 63 · The Ibarra wood",
           "note": "Past the cultivated fields Basilio follows his mother into the trees. Moonlight shows him her shadow through the vines."
         },
@@ -49,7 +53,7 @@
           "id": "boy/crossing",
           "place": "The brook",
           "label": "Bare feet",
-          "refs": [0],
+          "refs": [0, 2],
           "locator": "Noli 63 · The brook",
           "note": "The two cross the stream. Bamboo thorns prick his bare feet on the sandy bank."
         },
@@ -57,7 +61,7 @@
           "id": "boy/gate",
           "place": "The wooden gate",
           "label": "Sisa holds it shut",
-          "refs": [0],
+          "refs": [0, 2],
           "locator": "Noli 63 · The old Spaniard’s tomb",
           "note": "Sisa gets inside the enclosure and holds the gate shut. Basilio tries the wall and finds a tree with a branch that meets the balete."
         },
@@ -65,9 +69,196 @@
           "id": "boy/branches",
           "place": "The balete",
           "label": "Across the branches",
-          "refs": [0],
+          "refs": [0, 2],
           "locator": "Noli 63 · The balete and L19123–19153",
           "note": "He drops into the enclosure and embraces his mother. When he comes to, she is dead. A wounded stranger later asks him to burn both bodies on one pyre."
+        }
+      ]
+    },
+    {
+      "name": "Sisa looks for her sons",
+      "note": "Noli 18 and 21 · The mother’s search takes her between her garden and the authorities, then down to the river.",
+      "refs": [0],
+      "stops": [
+        "Parish rectory", "Sisa’s hut", "Bamboo thicket", "Watch-house", "The barracks", "Sisa’s hut",
+        "Tasio’s door", "Riverbank", "Sisa’s hut"
+      ],
+      "visits": [
+        {
+          "id": "sisa/basket",
+          "place": "Parish rectory",
+          "label": "Vegetables for the curate",
+          "locator": "Noli 18 · In the kitchen",
+          "note": "Sisa climbs the stairs with a basket from her garden. Asking after Crispín, she hears that the theft has been reported and guards may already be at her house.",
+          "refs": [0]
+        },
+        {
+          "id": "sisa/guards",
+          "place": "Sisa’s hut",
+          "label": "Caps above the fence",
+          "locator": "Noli 21 · The garden",
+          "note": "She runs home. Two guards are coming away with a hen. They summon her and demand to know where her sons have put the money.",
+          "refs": [0]
+        },
+        {
+          "id": "sisa/rest",
+          "place": "Bamboo thicket",
+          "label": "An offer to rest",
+          "locator": "Noli 21 · On the road under guard",
+          "note": "They offer to let her rest in the shade where her husband used to help her with her basket when they were courting. She refuses.",
+          "refs": [0]
+        },
+        {
+          "id": "sisa/town",
+          "place": "Watch-house",
+          "label": "The edge of town",
+          "locator": "Noli 21 · The bantayan",
+          "note": "Telegraph poles mark the remaining distance to the little watch-house. At the entrance the guards let her walk ahead. The end of mass brings the townspeople out to see her.",
+          "refs": [0]
+        },
+        {
+          "id": "sisa/release",
+          "place": "The barracks",
+          "label": "Two hours in a corner",
+          "locator": "Noli 21 · The alférez gives an order",
+          "note": "The guards push her inside. At noon the alférez finally hears of the arrest, dismisses the accusation and orders her release.",
+          "refs": [0]
+        },
+        {
+          "id": "sisa/return",
+          "place": "Sisa’s hut",
+          "label": "Home at noon",
+          "locator": "Noli 21 · After release",
+          "note": "She hurries along the dry road without covering her head. Once inside the hut she cannot keep still and soon goes looking for Tasio.",
+          "refs": [0]
+        },
+        {
+          "id": "sisa/knock",
+          "place": "Tasio’s door",
+          "label": "An empty house",
+          "locator": "Noli 21 · The unanswered knock",
+          "note": "Tasio is away. Sisa returns to the hut and calls her sons, stopping to listen for an answer.",
+          "refs": [0]
+        },
+        {
+          "id": "sisa/echo",
+          "place": "Riverbank",
+          "label": "Only her own voice",
+          "locator": "Noli 21 · The cliffs and gully",
+          "note": "She climbs low cliffs and descends toward the river. Her calls come back in an echo above the noise of water and bamboo.",
+          "refs": [0]
+        },
+        {
+          "id": "sisa/cloth",
+          "place": "Sisa’s hut",
+          "label": "A scrap of clothing",
+          "locator": "Noli 21 · The bamboo post",
+          "note": "Back at her hut she finds part of Basilio’s shirt on a post facing the precipice. She holds the bloodstained cloth up to the fading light.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "María Clara and the fishing party",
+      "note": "Noli 23 · The outing begins before daylight. Follow the boats from the beach to the breakfast fires.",
+      "refs": [0],
+      "stops": ["The beach", "The drifting boats", "First corral", "Second corral", "Picnic bank"],
+      "visits": [
+        {
+          "id": "picnic/beach",
+          "place": "The beach",
+          "label": "The mothers divide the party",
+          "locator": "Noli 23 · Embarkation by torchlight",
+          "note": "Ibarra has arranged cushions and rugs, instruments and cooking fires aboard two boats fastened together. The mothers put the women in one and the men in the other.",
+          "refs": [0]
+        },
+        {
+          "id": "picnic/drift",
+          "place": "The drifting boats",
+          "label": "Refreshments on the water",
+          "locator": "Noli 23 · Resting the oars",
+          "note": "The water is calm and the corrals close enough for the party to put down the oars. Among the young people the pilot keeps his distance.",
+          "refs": [0]
+        },
+        {
+          "id": "picnic/rescue",
+          "place": "First corral",
+          "label": "A dangerous catch",
+          "locator": "Noli 23 · The platform and the cayman",
+          "note": "A boatman ties up at the first set of posts. The fisherman’s empty net gives way to a struggle with a cayman. When the pilot is pulled off the platform Ibarra dives after him.",
+          "refs": [0]
+        },
+        {
+          "id": "picnic/nets",
+          "place": "Second corral",
+          "label": "A catch at every haul",
+          "locator": "Noli 23 · The second enclosure",
+          "note": "The older women would have gone home. Here the nets come up full and Isabel makes sure the party leaves decoy fish in the trap.",
+          "refs": [0]
+        },
+        {
+          "id": "picnic/fires",
+          "place": "Picnic bank",
+          "label": "Canopies by the brook",
+          "locator": "Noli 23 · The wooded shore",
+          "note": "The party heads for the shore by Ibarra’s trees. Breakfast is served in the shade by a brook. Placing the picnic on the stream of the Christmas walks is a conjecture.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "María Clara takes a walk",
+      "note": "Noli 27 · Household lights lead the party past officials and into the corner of the plaza where two people stand apart.",
+      "refs": [0, 1],
+      "stops": ["Tiago’s house", "Sinang’s house", "Parish rectory", "The alférez’s house", "The plaza", "Tiago’s house"],
+      "visits": [
+        {
+          "id": "evening/gift",
+          "place": "Tiago’s house",
+          "label": "Her father’s gift",
+          "locator": "Noli 27 · The eve of the fiesta",
+          "note": "Tiago has just given her the jeweled locket. He asks her to be back soon for dinner with Dámaso. She leaves with her friends, her aunt and Ibarra.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "evening/chocolate",
+          "place": "Sinang’s house",
+          "label": "A stop for chocolate",
+          "locator": "Noli 27 · Capitan Basilio’s guests",
+          "note": "Sinang runs down to invite them in. The host has become a defender of Ibarra. After music and chocolate Sinang leaves with the party.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "evening/lamps",
+          "place": "Parish rectory",
+          "label": "Unexpected lamps",
+          "locator": "Noli 27 · The friars’ gathering",
+          "note": "Sinang notices lamps that Salví usually keeps unlit to save oil. María Clara picks out Dámaso and Sibyla among the company.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "evening/shutters",
+          "place": "The alférez’s house",
+          "label": "The dark windows",
+          "locator": "Noli 27 · The one unlit house",
+          "note": "All the windows here are closed. The absence of lights prompts Sinang to recall how the Civil Guard interrupted the picnic.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "evening/basket",
+          "place": "The plaza",
+          "label": "A jewel in a basket",
+          "locator": "Noli 27 · The man at the corner",
+          "note": "María drops in her locket. Sisa takes the man’s arm and points to lights in the tower and convento as she calls for prayers for her sons.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "evening/door",
+          "place": "Tiago’s house",
+          "label": "Back at her door",
+          "locator": "Noli 27 · A soldier takes Sisa away",
+          "note": "The sight of a soldier dragging Sisa away ends the pleasure of the walk. At the door María is disappointed again when Ibarra declines to come in.",
+          "refs": [0, 1]
         }
       ]
     }

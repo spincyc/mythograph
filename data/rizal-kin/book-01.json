@@ -1,9 +1,235 @@
 {
   "title": "Noli Me Tángere",
+  "limits": "Noli 2–62 and the epilogue. The match is a promise. Tiago’s public role and Dámaso’s sponsorship are explicit. Elías tells his own family story in chapter 50 and learns the merchant’s name in chapter 54.",
   "sources": [
     "https://www.gutenberg.org/cache/epub/6737/pg6737.txt",
-    "https://www.gutenberg.org/cache/epub/10676/pg10676.txt"
+    "https://www.gutenberg.org/cache/epub/10676/pg10676.txt",
+    "https://www.gutenberg.org/cache/epub/47584/pg47584-images.html#ch50"
   ],
-  "limits": "Noli 2, 6, 15–17, 36, 60–63. The match is a promise. Tiago’s public role and Dámaso’s sponsorship are both explicit.",
-  "routes": []
+  "routes": [
+    {
+      "name": "A name in the family papers",
+      "note": "One family builds its fortune in San Diego. The signature in Ibarra’s desk tells Elías where his own family’s troubles began.",
+      "refs": [0, 2],
+      "stops": ["Pedro Eibarramendia", "Saturnino", "Rafael Ibarra", "Crisóstomo Ibarra", "Elías"],
+      "visits": [
+        {
+          "id": "estate/merchant",
+          "place": "Pedro Eibarramendia",
+          "label": "The owner of the warehouse",
+          "locator": "Noli 50 and 54 · The fire and the signature",
+          "note": "Elías first tells the story without a name for the merchant who blamed his bookkeeper. In the study he finds Pedro’s name among the family papers.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "estate/grave",
+          "place": "Saturnino",
+          "label": "A wall around a grave",
+          "locator": "Noli 10 · The indigo grower",
+          "note": "The newcomer claims the dead Spaniard as his father and walls in the tomb. The story of the wood gives us the relationship. Linking that Spaniard to Pedro draws on the later disclosure.",
+          "refs": [0]
+        },
+        {
+          "id": "estate/partner",
+          "place": "Rafael Ibarra",
+          "label": "The next generation",
+          "locator": "Noli 10 and 6 · The settler’s son and the partnership",
+          "note": "Rafael grows up among the people cultivating land by his father’s methods. He and Tiago plan to join their businesses by marrying their children.",
+          "refs": [0]
+        },
+        {
+          "id": "estate/surname",
+          "place": "Crisóstomo Ibarra",
+          "label": "A shorter name",
+          "locator": "Noli 54 · Sorting the letters",
+          "note": "Ibarra asks Elías to pick out letters from his father. Answering a question about a signature, he explains that his family shortened Eibarramendia to Ibarra.",
+          "refs": [0]
+        },
+        {
+          "id": "estate/dagger",
+          "place": "Elías",
+          "label": "The weapon falls",
+          "locator": "Noli 54 and 61 · Dagger and banka",
+          "note": "The pilot demands an accounting from the great-grandson, picks up a dagger and drops it. During the escape Ibarra offers restitution. Elías declines to go abroad with him and draws pursuit away.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "The inheritance Elías gives up",
+      "note": "Two inquiries into the same family history cost a laborer his freedom and his children their home.",
+      "refs": [0, 2],
+      "stops": ["The bookkeeper", "His wife", "Bálat", "The old servant", "The landowner", "Elías", "Elías’s twin"],
+      "visits": [
+        {
+          "id": "twins/fire",
+          "place": "The bookkeeper",
+          "label": "A public sentence",
+          "locator": "Noli 50 · The warehouse",
+          "note": "The bookkeeper loses his standing after the fire. The man who comes back to his wife from the public whipping can no longer support her and their son.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "twins/flight",
+          "place": "His wife",
+          "label": "A second flight",
+          "locator": "Noli 50 · The sentence after childbirth",
+          "note": "After her husband dies she is punished in turn. She takes the two surviving sons into another province where they live from the woods.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "twins/brother",
+          "place": "Bálat",
+          "label": "The elder brother",
+          "locator": "Noli 50 · The cotton tree",
+          "note": "The elder boy becomes an outlaw. The authorities display parts of his body in different towns, placing his head where his mother can see it.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "twins/records",
+          "place": "The old servant",
+          "label": "A search of the records",
+          "locator": "Noli 50 · The proposal in Tayabas",
+          "note": "The younger brother finds his mother dead, flees and builds up savings as a laborer. Asking for a bride means bringing his family history to light.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "twins/land",
+          "place": "The landowner",
+          "label": "Two uses of wealth",
+          "locator": "Noli 50 · Prison and inheritance",
+          "note": "The young woman’s father has her suitor prosecuted. His wealth later gives their twins a comfortable youth and the prospect of farming together.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "twins/truth",
+          "place": "Elías",
+          "label": "The servant testifies",
+          "locator": "Noli 50 · The dispute over money",
+          "note": "A relative forces an old servant to give evidence. Elías learns he has mistreated his own father and renounces the fortune. The twins leave with their father.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "twins/sister",
+          "place": "Elías’s twin",
+          "label": "A lost future",
+          "locator": "Noli 50 · The description from Kalamba",
+          "note": "Her fiancé marries someone else. Months after his sister disappears Elías hears about a body found after a flood. He recognizes her from the description. The cause of death remains uncertain.",
+          "refs": [0, 2]
+        }
+      ]
+    },
+    {
+      "name": "Who can promise María Clara?",
+      "note": "A business alliance, a substitute suitor and two letters give different answers to the question of who decides the marriage.",
+      "refs": [0],
+      "stops": ["Capitan Tiago", "Crisóstomo Ibarra", "Padre Dámaso", "Linares", "Pía Alba", "María Clara"],
+      "visits": [
+        {
+          "id": "match/promise",
+          "place": "Capitan Tiago",
+          "label": "The fathers agree",
+          "locator": "Noli 6 · Two families plan ahead",
+          "note": "Tiago and Rafael intend their children to marry. The proposal brings property as well as affection into the story.",
+          "refs": [0]
+        },
+        {
+          "id": "match/letter",
+          "place": "Crisóstomo Ibarra",
+          "label": "The parting letter",
+          "locator": "Noli 7 · On the azotea",
+          "note": "During their reunion María Clara recalls what he wrote on leaving for Europe. The letter she has kept is later used against him.",
+          "refs": [0]
+        },
+        {
+          "id": "match/veto",
+          "place": "Padre Dámaso",
+          "label": "A godfather intervenes",
+          "locator": "Noli 36 · Tiago brings news",
+          "note": "Tiago reports that the friar has ordered him to break off the engagement after the confrontation at the dinner.",
+          "refs": [0]
+        },
+        {
+          "id": "match/rival",
+          "place": "Linares",
+          "label": "A second proposal",
+          "locator": "Noli 43 and 60 · The introduction and Tiago’s guests",
+          "note": "A letter of introduction puts Linares in Dámaso’s hands. By the party in Manila Tiago already speaks of the new prospect as his future son-in-law.",
+          "refs": [0]
+        },
+        {
+          "id": "match/papers",
+          "place": "Pía Alba",
+          "label": "Papers from before the birth",
+          "locator": "Noli 60 · The exchange",
+          "note": "To secure the two letters in her mother’s hand, María has surrendered the one written by Ibarra. She tells him that she has two living fathers.",
+          "refs": [0]
+        },
+        {
+          "id": "match/choice",
+          "place": "María Clara",
+          "label": "A refusal",
+          "locator": "Noli 62 and Epilogue · Convent or death",
+          "note": "Believing Ibarra dead, she presses her godfather to break the new engagement. The epilogue leaves her behind the walls of St. Clara and places Linares in Paco cemetery.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Which brother will study medicine?",
+      "note": "Basilio wants to earn enough to send his brother to school. Follow the family’s money and see who gets to study.",
+      "refs": [0, 1],
+      "stops": ["Crispín", "Sisa’s husband", "Sisa", "Basilio", "Lucía", "Capitan Tiago"],
+      "visits": [
+        {
+          "id": "wages/charge",
+          "place": "Crispín",
+          "label": "An impossible sum",
+          "locator": "Noli 15 · Counting in the belfry",
+          "note": "Crispín asks his brother to pay for the coins he is accused of stealing. They are worth thirty-two pesos. After fines Basilio expects only two pesos for the month.",
+          "refs": [0]
+        },
+        {
+          "id": "wages/peso",
+          "place": "Sisa’s husband",
+          "label": "A claim on the wages",
+          "locator": "Noli 16 · The gamecock",
+          "note": "Ready to leave without seeing the boys, their father pauses when Sisa mentions Basilio’s expected pay. He asks her to keep a peso for him.",
+          "refs": [0]
+        },
+        {
+          "id": "wages/supper",
+          "place": "Sisa",
+          "label": "Three fish for two",
+          "locator": "Noli 16–17 · Supper and a wound",
+          "note": "After her husband eats the first meal she divides three fish between the two absent boys. Only one comes back, with a wound to his head.",
+          "refs": [0]
+        },
+        {
+          "id": "wages/plans",
+          "place": "Basilio",
+          "label": "A herdsman and a physician",
+          "locator": "Noli 17 · Plans for a new life",
+          "note": "Basilio wants to leave the belfry and work for Ibarra. In his imagined future his wages will support Crispín’s education in Manila. His brother might become a doctor.",
+          "refs": [0]
+        },
+        {
+          "id": "wages/escort",
+          "place": "Lucía",
+          "label": "A borrowed arm",
+          "locator": "Noli 63 · The mountain bridge",
+          "note": "Lucía, the broom maker’s granddaughter, supports Basilio as he sets out to find his family. He promises the children he will bring Crispín back to play.",
+          "refs": [0]
+        },
+        {
+          "id": "wages/place",
+          "place": "Capitan Tiago",
+          "label": "A place in Manila",
+          "locator": "Fili 6 · A carriage glimpsed in the street",
+          "note": "Basilio recognizes Tiago and Isabel and finds his way to the house. Tiago offers no wages but lets him study. The boy who meant to pay for his brother’s schooling will himself study medicine.",
+          "refs": [1]
+        }
+      ]
+    }
+  ]
 }

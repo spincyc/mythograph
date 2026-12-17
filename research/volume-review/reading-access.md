@@ -179,6 +179,14 @@ English samples cover different portions of these novels. For later scenes the r
 
 The [publisher’s sample](https://www.penguinrandomhouse.com/books/392080/tigana-by-guy-gavriel-kay/) covers the prologue and the beginning of the action at Astibar. In [the chapter 8 extract](https://brightweavings.com/tigana/), Dianora’s brother cries the name of the province. The passage leaves his own name unstated. [Janeen Webb’s reading](https://brightweavings.com/webbtigana/) identifies him as Baerd. The sheets cite selected scenes from chapters 2–20 and the epilogue by episode in an unofficial transcription. A second transcription corroborates the lodge and the wood in chapter 5. No complete licensed edition was available to check the pagination.
 
+### The Last Light of the Sun
+
+[Kay’s reading](https://brightweavings.com/hslastlight/) combines separate passages. The board preserves the breaks. [The opening excerpt](https://www.klcc.org/npr-books/2007-11-08/excerpt-the-last-light-of-the-sun) covers the market at Rabady. An unofficial transcription of [V. Sekachev’s translation](https://search.rsl.ru/ru/record/01002787982) supplies scenes across chapters 1–17. The names were checked against an unofficial transcription of the English character list. Both transcriptions are unlinked. Later English wording and pagination remain unverified.
+
+### Ysabel
+
+Kay’s [prologue](https://brightweavings.com/prologue-to-ysabel/) and [chapter 5 selection](https://brightweavings.com/hsysabel-2/) provide the English opening and café scene. The other chapter readings through the final descent use an unofficial, unlinked transcription of [Ibragimova’s translation](https://fantlab.ru/edition30384). The precise printing and complete English text remain unchecked. Chapter 13 gives water in the golden cup where [Gobble’s guide](https://brightweavings.com/ysabelguide/) gives wine. Chapter 19 supports the child and the sisters’ deduction but leaves the father unnamed.
+
 ### Low Town
 
 The [US opening](https://www.penguinrandomhouse.com/books/209621/low-town-by-daniel-polansky/9780307743343/) reaches Chapter 1, block 35. The [UK preview](https://cdn.waterstones.com/special/pdf/9781444721317.pdf) places the chapter break just after the grate. An unlinked, unofficial English transcription continues to the last drink at the Earl. Later chapter numbers are missing. The survey and timeline locate those scenes by place and action, from Yancey at the quay to the Aerie, Wren’s rescue and the funeral.

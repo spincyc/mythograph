@@ -4,195 +4,430 @@
   "sources": [
     "https://brightweavings.com/ysabelguide/",
     "https://www.penguinrandomhouse.com/books/289593/ysabel-by-guy-gavriel-kay/readers-guide/",
-    "https://brightweavings.com/books/books/ysabel/"
+    "https://brightweavings.com/books/books/ysabel/",
+    "https://brightweavings.com/hsysabel-2/",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 1–3 · Baptistery, cloister and the excursion to the tower; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 4–6 · Pourrières, the café and Kim at the roofless tower; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 7–9 · The Arles excursion and the Beltaine ceremony; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 10–12 · The phone call, the van and the search at Glanum; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 13–14 · Ysabel’s choice, the Alyscamps and the sisters’ reunion; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 15–16 · Two wounded rivals and the return to the tower; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapters 17–18 · The clue in the cloister and the race up Sainte-Victoire; checked against an unofficial Russian transcription, printing unverified",
+    "Guy Gavriel Kay, Ysabel (Изабель, trans. N. Ibragimova, Eksmo, 2009), chapter 19 · The child, the two farewells and the following morning; checked against an unofficial Russian transcription, printing unverified"
   ],
   "cartouche": [700, 54],
   "subtitle": "Ned’s family and the old story",
   "houses": [
     { "id": "family", "name": "Ned’s family", "color": "#743933" },
-    { "id": "old", "name": "The old story", "color": "#265d62" }
+    { "id": "old", "name": "The old story", "color": "#265d62" },
+    { "id": "crew", "name": "Friends in Provence", "color": "#765729" }
   ],
   "nodes": [
+    {
+      "id": "elder",
+      "name": "Her father",
+      "epithet": "Reported sight",
+      "at": [152, 160],
+      "house": "family",
+      "w": 166,
+      "h": 70,
+      "size": 16,
+      "major": true,
+      "locator": "Chapter 16 · Meghan corrects Edward at the table",
+      "note": "Meghan reaches back one generation farther than the woman in the story. The family also credited that woman’s father with the gift. This is testimony handed down in a family.",
+      "refs": [9],
+      "status": "inferred"
+    },
+    {
+      "id": "seer",
+      "name": "Great-grandmother",
+      "epithet": "Of the sisters",
+      "at": [377, 160],
+      "house": "family",
+      "w": 190,
+      "h": 70,
+      "size": 16,
+      "major": true,
+      "locator": "Chapter 16 · Edward’s question about a grandmother",
+      "note": "Meghan corrects both the generation and the scale of the claim. Stories about second sight are common where the family comes from. The story alone cannot prove the source of Ned’s new ability.",
+      "refs": [9]
+    },
+    {
+      "id": "gran",
+      "name": "Grandmother",
+      "epithet": "Grew up in Wales",
+      "at": [415, 277],
+      "house": "family",
+      "w": 166,
+      "h": 70,
+      "size": 16,
+      "major": true,
+      "locator": "Chapter 6 · Kim’s photographs and Ned’s memory of Beltaine",
+      "note": "The mother of the two sisters had Irish and Welsh roots. She told Ned about the night of the dead and sent photographs of him to Kim. Death put an end to that private exchange two years before the visit to Aix.",
+      "refs": [5]
+    },
     {
       "id": "dave",
       "name": "Dave",
       "epithet": "Ned’s uncle",
+      "at": [131, 414],
       "house": "family",
-      "w": 180,
-      "h": 76,
-      "size": 17,
-      "locator": "Penguin · family history and Fionavar questions",
-      "note": "The publisher names Dave as Ned’s uncle and points to his earlier travels with Kim. The journey belongs to Kay’s Fionavar trilogy.",
-      "refs": [1],
-      "at": [156, 268],
-      "generation": 0
+      "w": 166,
+      "h": 70,
+      "size": 16,
+      "major": true,
+      "locator": "Chapter 14 · The cemetery · Penguin · family history and Fionavar questions",
+      "note": "Kim’s husband arrives while the druid blocks the exit. The language he uses belongs to experience shared with his wife. Penguin points back to their travels in Fionavar.",
+      "refs": [8, 1],
+      "aliases": ["Dave Martyniuk"]
     },
     {
       "id": "kim",
       "name": "Kim",
       "epithet": "Ned’s aunt",
+      "at": [321, 414],
       "house": "family",
-      "w": 180,
-      "h": 76,
-      "size": 17,
-      "locator": "Gobble · Question on the two stories · Penguin · family history and Fionavar questions",
-      "note": "Danger to Ned brings Kim and Meghan together after twenty-five years of silence. Penguin connects the breach to Kim and Dave’s history in Kay’s Fionavar trilogy.",
-      "refs": [0, 1],
+      "w": 166,
+      "h": 70,
+      "size": 16,
       "major": true,
+      "locator": "Chapter 6 · The phone call and the meeting at the tower",
+      "note": "Meghan’s elder sister practises medicine in England. Asking questions on a night walk, Ned discovers how closely this woman he has never met has followed his life.",
+      "refs": [5],
       "solid": true,
-      "at": [428, 268],
-      "generation": 0
+      "aliases": ["Kim Ford"]
     },
     {
       "id": "meghan",
       "name": "Meghan",
       "epithet": "Ned’s mother",
+      "at": [513, 414],
       "house": "family",
-      "w": 180,
-      "h": 76,
-      "size": 17,
-      "locator": "BrightWeavings overview · the Marriners · Penguin · family history and Fionavar questions",
-      "note": "Meghan is working in Sudan when Ned goes to Provence with his father. Danger to Ned brings her back into contact with her sister Kim.",
-      "refs": [2, 1],
+      "w": 166,
+      "h": 70,
+      "size": 16,
       "major": true,
-      "solid": true,
-      "at": [700, 268],
-      "generation": 0
+      "locator": "BrightWeavings overview · the Marriners · Chapter 16 · the handwritten record",
+      "note": "Meghan is working in Sudan when Ned goes to Provence. Once home with the group she writes down what happened, then catches a distinction between killing a rival and offering him in sacrifice.",
+      "refs": [2, 9],
+      "solid": true
     },
     {
       "id": "father",
       "name": "Edward Marriner",
       "epithet": "Ned’s father",
+      "at": [712, 414],
       "house": "family",
-      "w": 180,
-      "h": 76,
-      "size": 17,
-      "locator": "BrightWeavings overview · the Marriners · Penguin · question on names",
-      "note": "The photographer takes his son to Provence. Penguin points out that father and son are both called Edward.",
-      "refs": [2, 1],
-      "at": [972, 268],
-      "generation": 0
-    },
-    {
-      "id": "ysabel",
-      "name": "Ysabel",
-      "epithet": "Reported ancestor",
-      "house": "old",
-      "w": 180,
-      "h": 76,
-      "size": 17,
-      "locator": "Gobble · Question on whose story it is · ending",
-      "note": "Gobble says the ending reveals Ned’s descent from Ysabel. She supplies neither intervening names nor a line through a particular parent. The old story stands apart from Ned’s parents’ generation.",
-      "refs": [0],
+      "w": 166,
+      "h": 70,
+      "size": 16,
       "major": true,
-      "at": [1244, 268],
-      "generation": 0
+      "locator": "BrightWeavings overview · the Marriners · Penguin · question on names · Chapter 13 · the gate",
+      "note": "The photographer takes his son to Provence. He refuses to let Ned climb into the cemetery alone and opens the lock himself. His son has to revise his estimate of what a father knows how to do.",
+      "refs": [2, 1, 8]
     },
     {
       "id": "ned",
       "name": "Ned Marriner",
       "epithet": "Edward, the son",
+      "at": [508, 578],
       "house": "family",
-      "w": 220,
-      "h": 90,
+      "w": 202,
+      "h": 80,
       "size": 18,
-      "locator": "Gobble · Question on time · p. 287 · Penguin · question on names",
-      "note": "Ned can count the years his mother and aunt spent apart. Neither sister can live those years again. He shares his father’s first name, Edward. Ned is the son’s familiar name.",
-      "refs": [0, 1],
       "major": true,
-      "aliases": ["Edward"],
-      "at": [700, 572],
-      "generation": 1
+      "locator": "Gobble · Question on time · p. 287 · Penguin · question on names",
+      "note": "Ned can count the years his mother and aunt spent apart. Neither sister can live those years again. He shares his father’s first name, Edward. Ned is the son’s familiar name. His aunt can sense his distress from England before he even knows her voice.",
+      "refs": [0, 1, 9],
+      "aliases": ["Edward"]
+    },
+    {
+      "id": "phelan",
+      "name": "Phelan",
+      "epithet": "The visitor",
+      "at": [939, 180],
+      "house": "old",
+      "w": 166,
+      "h": 70,
+      "size": 16,
+      "major": true,
+      "locator": "Chapter 5 · memories in the café · Chapter 13 · the guest from the sea",
+      "note": "The watcher thinks of other encounters without being able to date them. In Ysabel’s recollection, a guest at her father’s feast catches her eye. Gobble identifies the visitor as Phelan.",
+      "refs": [3, 8, 0]
+    },
+    {
+      "id": "cadell",
+      "name": "Cadell",
+      "epithet": "The warrior",
+      "at": [1242, 180],
+      "house": "old",
+      "w": 166,
+      "h": 70,
+      "size": 16,
+      "major": true,
+      "locator": "Chapter 9 · The award of a name",
+      "note": "The golden-haired man calls the woman back with the blood of a bull. She gives him his name after he explains what he would do to the stranger. He expects another duel.",
+      "refs": [6]
+    },
+    {
+      "id": "ysabel",
+      "name": "Ysabel",
+      "epithet": "Ned’s ancestor",
+      "at": [1090, 349],
+      "house": "old",
+      "w": 166,
+      "h": 70,
+      "size": 16,
+      "major": true,
+      "locator": "Chapter 19 · The question about the child · Gobble · Question on whose story it is · ending",
+      "note": "Gobble says the ending reveals Ned’s descent from Ysabel. In the cave Ysabel addresses Ned as her own blood. Cadell has just remarked on the resemblance to Meghan. The women’s line suggests a connection without naming the intervening generations.",
+      "refs": [11, 0],
+      "solid": true
+    },
+    {
+      "id": "child",
+      "name": "One child",
+      "epithet": "Father unnamed",
+      "at": [1240, 497],
+      "house": "old",
+      "w": 166,
+      "h": 70,
+      "size": 16,
+      "major": true,
+      "locator": "Chapter 19 · Ysabel answers Phelan",
+      "note": "There was just one child in all those lifetimes. One of the rivals killed the other and died too soon himself. Ysabel was already carrying his child. She keeps the man’s name to herself.",
+      "refs": [11]
+    },
+    {
+      "id": "melanie",
+      "name": "Melanie",
+      "epithet": "The host",
+      "at": [994, 584],
+      "house": "crew",
+      "w": 166,
+      "h": 70,
+      "size": 16,
+      "major": true,
+      "locator": "Chapter 19 · Melanie’s account inside the cave",
+      "note": "Melanie describes seeing through Ysabel’s eyes, sharing what she knew and then having to wait inside. Their common experience is different from the descent Ysabel acknowledges in Ned.",
+      "refs": [11]
+    },
+    {
+      "id": "kate",
+      "name": "Kate Wenger",
+      "epithet": "Ned’s friend",
+      "at": [151, 585],
+      "house": "crew",
+      "w": 166,
+      "h": 70,
+      "size": 16,
+      "major": true,
+      "locator": "Chapter 1 · The voice in the cathedral · Penguin introduction",
+      "note": "The American exchange student joins Ned in the cathedral. Her knowledge of the region helps the family organize a search, and she stays behind to find him on the mountain the next morning.",
+      "refs": [4, 1, 7, 11]
     }
   ],
-  "unions": [],
+  "unions": [
+    {
+      "partners": ["dave", "kim"],
+      "kind": "marriage",
+      "note": "[7] [10] Chapter 7 · The question about cousins · Chapter 16 · the tower path · Kim tells Ned that he has no cousins in England. Later she tells Meghan that both she and Dave would have wanted children. She ties the loss to an earlier choice."
+    },
+    {
+      "partners": ["meghan", "father"],
+      "kind": "marriage",
+      "note": "[9] Chapter 14 · The reunion at the villa · Meghan looks at her shirtless husband. His shirt has gone to bind Greg’s arm. Their marriage joins the two people who now have to decide how much freedom to give Ned."
+    }
+  ],
   "edges": [
+    {
+      "from": "elder",
+      "to": "seer",
+      "kind": "parent",
+      "label": "Father",
+      "note": "[10] Chapter 16 · The older of Meghan’s two examples · The story runs from a father to a daughter. It gives Ned a male precedent for a gift that he sees in his aunt."
+    },
+    {
+      "from": "seer",
+      "to": "kim",
+      "kind": "ancestor",
+      "label": "Family tradition",
+      "note": "[10] Chapter 16 · The sisters’ great-grandmother · The report goes back two generations beyond Ned’s grandmother. The account at the table leaves the links in between unnamed.",
+      "via": [[256,236], [256,322]],
+      "dotted": true
+    },
+    {
+      "from": "gran",
+      "to": "kim",
+      "kind": "parent",
+      "label": "Photographs",
+      "note": "[6] Chapter 6 · News of Canada · Kim explains that her mother was the channel through which she and Dave could keep up with the three Marriners."
+    },
+    {
+      "from": "gran",
+      "to": "meghan",
+      "kind": "parent",
+      "label": "Funeral",
+      "note": "[9] Chapter 14 · Kim explains her absence · Their mother asked Kim to stay away from the funeral for Meghan’s sake. The younger daughter has read that absence as indifference."
+    },
     {
       "from": "kim",
       "to": "meghan",
       "kind": "kin",
       "label": "Sisters",
-      "pinLabel": true,
-      "note": "[1] [2] Gobble · Question on the two stories · Penguin · family history and Fionavar questions · Danger to Ned brings Kim and Meghan together after twenty-five years of silence. Penguin connects the breach to Kim and Dave’s history in Kay’s Fionavar trilogy."
+      "note": "[9] Chapter 14 · The two doctors · After twenty-five years apart, both sisters attend to Greg’s wounded arm."
     },
     {
       "from": "dave",
       "to": "ned",
       "kind": "kin",
       "label": "Uncle",
-      "pinLabel": true,
-      "note": "[2] Penguin · family history and Fionavar questions · Penguin names Dave as Ned’s uncle."
+      "note": "[9] [2] Chapter 14 · Dave names his wife to the druid · Penguin · family history and Fionavar questions · Dave makes a forbidding first impression on his nephew at the Alyscamps. His account of Kim’s phone call explains how he knew what he was facing."
     },
     {
       "from": "kim",
       "to": "ned",
       "kind": "kin",
       "label": "Aunt",
-      "pinLabel": true,
-      "note": "[2] Penguin · family history and Fionavar questions · Kim is his mother’s sister."
+      "note": "[11] Chapter 17 · A loan before the climb · Kim takes off her bracelet and gives it to her sister’s son. He feels only cold metal at first."
     },
     {
       "from": "meghan",
       "to": "ned",
       "kind": "parent",
       "label": "Mother",
-      "pinLabel": true,
-      "note": "[3] BrightWeavings overview · the Marriners · Meghan is Ned’s mother."
+      "note": "[11] Chapter 17 · The request for help · Once certain of the hiding place, Ned appeals to his mother. Her help now means accepting a risk he proposes to take alone."
     },
     {
       "from": "father",
       "to": "ned",
       "kind": "parent",
       "label": "Father",
-      "pinLabel": true,
-      "note": "[3] BrightWeavings overview · the Marriners · Edward is Ned’s father."
+      "note": "[12] Chapter 19 · The call from the refuge · Ned calls his father first. Edward has to pass the news both to the others and to Meghan, who takes over the phone."
     },
     {
       "from": "ysabel",
       "to": "ned",
       "kind": "ancestor",
-      "label": "Gobble’s account",
+      "label": "Missing generations",
+      "note": "[12] Chapter 19 · At the cave · Ysabel recognizes her own blood. The long chain to Ned cannot be filled in from her account.",
+      "dotted": true,
+      "via": [[915,453], [782,525]],
+      "pinLabel": true
+    },
+    {
+      "from": "ysabel",
+      "to": "child",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "[12] Chapter 19 · The answer to both men · The mother supplies one birth and withholds the father’s identity. The child has no given name in this exchange.",
+      "pinLabel": true
+    },
+    {
+      "from": "phelan",
+      "to": "cadell",
+      "kind": "bond",
+      "label": "Rivals",
+      "note": "[10] Chapter 15 · Two blades at the table · The quarrel cannot be settled by killing during the search. Phelan wounds himself in the shoulder to match the injury he has inflicted on Cadell.",
+      "pinLabel": true
+    },
+    {
+      "from": "phelan",
+      "to": "ysabel",
+      "kind": "bond",
+      "label": "The cup",
+      "note": "[9] Chapter 13 · The golden cup · Ysabel remembers carrying a cup to the man she meant to marry. Her encounter with the guest changes her choice.",
+      "pinLabel": true
+    },
+    {
+      "from": "cadell",
+      "to": "ysabel",
+      "kind": "bond",
+      "label": "The summons",
+      "note": "[7] Chapter 9 · Cadell kneels · The man who brings her back still has to earn her choice. His preparations for a fight cannot secure it.",
+      "pinLabel": true
+    },
+    {
+      "from": "ysabel",
+      "to": "melanie",
+      "kind": "possession",
+      "label": "One body",
+      "note": "[7] Chapter 9 · The woman in the road · Ned identifies the person who came alone when he had expected Greg. The others are already addressing a different woman.",
       "pinLabel": true,
-      "note": "[1] Gobble · Question on whose story it is · ending · Gobble says the ending reveals Ned’s descent from Ysabel. She supplies neither intervening names nor a line through a particular parent. The old story stands apart from Ned’s parents’ generation.",
-      "dotted": true
+      "layer": "structural"
+    },
+    {
+      "from": "kate",
+      "to": "ned",
+      "kind": "bond",
+      "label": "Companions",
+      "note": "[12] Chapter 19 · The boulder · The others have gone on down the trail. Kate comes back to question Ned and gives him both hands to help him up.",
+      "pinLabel": true
     }
   ],
   "vignettes": [
     {
-      "name": "The breach",
-      "locator": "Gobble · Question on the two stories · Penguin · family history and Fionavar questions",
-      "note": "Danger to Ned brings Kim and Meghan together after twenty-five years of silence. Penguin connects the breach to Kim and Dave’s history in Kay’s Fionavar trilogy.",
-      "refs": [0, 1],
+      "name": "On loan",
+      "locator": "Chapter 18 · The light near the cave",
+      "note": "Ned discovers that the stone on Kim’s silver bracelet has begun to shine. Its size and setting here are symbolic.",
+      "refs": [10],
       "marks": [
-        { "text": "Twenty-five years apart", "at": [564, 152], "size": 23, "italic": false },
-        { "path": "M428 169L428 209", "weight": 4, "stroke": "pen" },
-        { "path": "M439.3 169L439.3 209", "weight": 4, "stroke": "pen" },
-        { "path": "M450.7 169L450.7 209", "weight": 4, "stroke": "pen" },
-        { "path": "M462 169L462 209", "weight": 4, "stroke": "pen" },
-        { "path": "M473.3 169L473.3 209", "weight": 4, "stroke": "pen" },
-        { "path": "M484.7 169L484.7 209", "weight": 4, "stroke": "pen" },
-        { "path": "M496 169L496 209", "weight": 4, "stroke": "pen" },
-        { "path": "M507.3 169L507.3 209", "weight": 4, "stroke": "pen" },
-        { "path": "M518.7 169L518.7 209", "weight": 4, "stroke": "pen" },
-        { "path": "M530 169L530 209", "weight": 4, "stroke": "pen" },
-        { "path": "M541.3 169L541.3 209", "weight": 4, "stroke": "pen" },
-        { "path": "M552.7 169L552.7 209", "weight": 4, "stroke": "pen" },
-        { "path": "M564 169L564 209", "weight": 4, "stroke": "pen" },
-        { "path": "M575.3 169L575.3 209", "weight": 4, "stroke": "pen" },
-        { "path": "M586.7 169L586.7 209", "weight": 4, "stroke": "pen" },
-        { "path": "M598 169L598 209", "weight": 4, "stroke": "pen" },
-        { "path": "M609.3 169L609.3 209", "weight": 4, "stroke": "pen" },
-        { "path": "M620.7 169L620.7 209", "weight": 4, "stroke": "pen" },
-        { "path": "M632 169L632 209", "weight": 4, "stroke": "pen" },
-        { "path": "M643.3 169L643.3 209", "weight": 4, "stroke": "pen" },
-        { "path": "M654.7 169L654.7 209", "weight": 4, "stroke": "pen" },
-        { "path": "M666 169L666 209", "weight": 4, "stroke": "pen" },
-        { "path": "M677.3 169L677.3 209", "weight": 4, "stroke": "pen" },
-        { "path": "M688.7 169L688.7 209", "weight": 4, "stroke": "pen" },
-        { "path": "M700 169L700 209", "weight": 4, "stroke": "pen" },
-        { "text": "The sisters meet again", "at": [700, 723], "size": 30, "italic": false },
-        { "text": "Danger to Ned brings them together.", "at": [700, 765], "size": 21, "italic": true },
-        { "text": "Who can give them those years back?", "at": [700, 798], "size": 21, "italic": true }
+        {
+          "path": "M734 198L732.8 203.6L729.4 208.9L723.7 214L716 218.6L706.5 222.5L695.5 225.7L683.3 228.1L670.4 229.5L657 230L643.6 229.5L630.7 228.1L618.5 225.7L607.5 222.5L598 218.6L590.3 214L584.6 208.9L581.2 203.6L580 198L581.2 192.4L584.6 187.1L590.3 182L598 177.4L607.5 173.5L618.5 170.3L630.7 167.9L643.6 166.5L657 166L670.4 166.5L683.3 167.9L695.5 170.3L706.5 173.5L716 177.4L723.7 182L729.4 187.1L732.8 192.4L734 198",
+          "weight": 5,
+          "stroke": "trim"
+        },
+        {
+          "path": "M734 188L732.8 193.6L729.4 198.9L723.7 204L716 208.6L706.5 212.5L695.5 215.7L683.3 218.1L670.4 219.5L657 220L643.6 219.5L630.7 218.1L618.5 215.7L607.5 212.5L598 208.6L590.3 204L584.6 198.9L581.2 193.6L580 188L581.2 182.4L584.6 177.1L590.3 172L598 167.4L607.5 163.5L618.5 160.3L630.7 157.9L643.6 156.5L657 156L670.4 156.5L683.3 157.9L695.5 160.3L706.5 163.5L716 167.4L723.7 172L729.4 177.1L732.8 182.4L734 188",
+          "weight": 2,
+          "stroke": "pen"
+        },
+        {
+          "path": "M677 225L676 229.6L673.2 233.8L668.8 237.1L663.2 239.3L657 240L650.8 239.3L645.2 237.1L640.8 233.8L638 229.6L637 225L638 220.4L640.8 216.2L645.2 212.9L650.8 210.7L657 210L663.2 210.7L668.8 212.9L673.2 216.2L676 220.4L677 225",
+          "fill": "#326859",
+          "stroke": "pen",
+          "weight": 2
+        },
+        { "path": "M646 224L657 215L663 217", "weight": 2, "stroke": "paper" },
+        { "text": "Kim’s bracelet", "at": [657, 277], "size": 21, "italic": false },
+        { "text": "The stone lights up for Ned.", "at": [657, 307], "size": 17, "italic": true }
+      ]
+    },
+    {
+      "name": "The breach",
+      "locator": "Chapter 14 · Kim crosses the lawn · Gobble · Question on the two stories · Penguin · family history and Fionavar questions",
+      "note": "Danger to Ned brings Kim and Meghan together after twenty-five years of silence. The family resemblance is suddenly visible when they stand together, despite the red hair and the white.",
+      "refs": [8, 0, 1],
+      "marks": [
+        { "text": "Twenty-five years apart", "at": [700, 680], "size": 23, "italic": false },
+        { "path": "M578 704L578 749", "weight": 4, "stroke": "pen" },
+        { "path": "M588.2 704L588.2 749", "weight": 4, "stroke": "pen" },
+        { "path": "M598.3 704L598.3 749", "weight": 4, "stroke": "pen" },
+        { "path": "M608.5 704L608.5 749", "weight": 4, "stroke": "pen" },
+        { "path": "M618.7 704L618.7 749", "weight": 4, "stroke": "pen" },
+        { "path": "M628.8 704L628.8 749", "weight": 4, "stroke": "pen" },
+        { "path": "M639 704L639 749", "weight": 4, "stroke": "pen" },
+        { "path": "M649.2 704L649.2 749", "weight": 4, "stroke": "pen" },
+        { "path": "M659.3 704L659.3 749", "weight": 4, "stroke": "pen" },
+        { "path": "M669.5 704L669.5 749", "weight": 4, "stroke": "pen" },
+        { "path": "M679.7 704L679.7 749", "weight": 4, "stroke": "pen" },
+        { "path": "M689.8 704L689.8 749", "weight": 4, "stroke": "pen" },
+        { "path": "M700 704L700 749", "weight": 4, "stroke": "pen" },
+        { "path": "M710.2 704L710.2 749", "weight": 4, "stroke": "pen" },
+        { "path": "M720.3 704L720.3 749", "weight": 4, "stroke": "pen" },
+        { "path": "M730.5 704L730.5 749", "weight": 4, "stroke": "pen" },
+        { "path": "M740.7 704L740.7 749", "weight": 4, "stroke": "pen" },
+        { "path": "M750.8 704L750.8 749", "weight": 4, "stroke": "pen" },
+        { "path": "M761 704L761 749", "weight": 4, "stroke": "pen" },
+        { "path": "M771.2 704L771.2 749", "weight": 4, "stroke": "pen" },
+        { "path": "M781.3 704L781.3 749", "weight": 4, "stroke": "pen" },
+        { "path": "M791.5 704L791.5 749", "weight": 4, "stroke": "pen" },
+        { "path": "M801.7 704L801.7 749", "weight": 4, "stroke": "pen" },
+        { "path": "M811.8 704L811.8 749", "weight": 4, "stroke": "pen" },
+        { "path": "M822 704L822 749", "weight": 4, "stroke": "pen" },
+        { "text": "The sisters meet again", "at": [700, 791], "size": 30, "italic": false },
+        { "text": "Danger to Ned brings them together.", "at": [700, 831], "size": 21, "italic": true },
+        { "text": "Who can give them those years back?", "at": [700, 862], "size": 21, "italic": true }
       ]
     },
     {
@@ -201,78 +436,71 @@
       "note": "The frame recalls Edward gauging a view with his hands. In Gobble’s account Ned looks at his father and sees the grey in his hair.",
       "refs": [0],
       "marks": [
-        { "path": "M177 539L133 539L133 575", "weight": 4, "stroke": "trim" },
-        { "path": "M177 667L133 667L133 631", "weight": 4, "stroke": "trim" },
-        { "path": "M299 539L343 539L343 575", "weight": 4, "stroke": "trim" },
-        { "path": "M299 667L343 667L343 631", "weight": 4, "stroke": "trim" },
+        { "path": "M177 654L133 654L133 690", "weight": 4, "stroke": "trim" },
+        { "path": "M177 782L133 782L133 746", "weight": 4, "stroke": "trim" },
+        { "path": "M299 654L343 654L343 690", "weight": 4, "stroke": "trim" },
+        { "path": "M299 782L343 782L343 746", "weight": 4, "stroke": "trim" },
         {
-          "path": "M283 603L282.4 610L280.8 616.9L278.1 623.4L274.4 629.5L269.8 634.8L264.5 639.4L258.4 643.1L251.9 645.8L245 647.4L238 648L231 647.4L224.1 645.8L217.6 643.1L211.5 639.4L206.2 634.8L201.6 629.5L197.9 623.4L195.2 616.9L193.6 610L193 603L193.6 596L195.2 589.1L197.9 582.6L201.6 576.5L206.2 571.2L211.5 566.6L217.6 562.9L224.1 560.2L231 558.6L238 558L245 558.6L251.9 560.2L258.4 562.9L264.5 566.6L269.8 571.2L274.4 576.5L278.1 582.6L280.8 589.1L282.4 596L283 603",
+          "path": "M283 718L282.4 725L280.8 731.9L278.1 738.4L274.4 744.5L269.8 749.8L264.5 754.4L258.4 758.1L251.9 760.8L245 762.4L238 763L231 762.4L224.1 760.8L217.6 758.1L211.5 754.4L206.2 749.8L201.6 744.5L197.9 738.4L195.2 731.9L193.6 725L193 718L193.6 711L195.2 704.1L197.9 697.6L201.6 691.5L206.2 686.2L211.5 681.6L217.6 677.9L224.1 675.2L231 673.6L238 673L245 673.6L251.9 675.2L258.4 677.9L264.5 681.6L269.8 686.2L274.4 691.5L278.1 697.6L280.8 704.1L282.4 711L283 718",
           "weight": 1.7,
           "stroke": "pen"
         },
         {
-          "path": "M274 603L273.6 608.6L272.2 614.1L270.1 619.3L267.1 624.2L263.5 628.5L259.2 632.1L254.3 635.1L249.1 637.2L243.6 638.6L238 639L232.4 638.6L226.9 637.2L221.7 635.1L216.8 632.1L212.5 628.5L208.9 624.2L205.9 619.3L203.8 614.1L202.4 608.6L202 603L202.4 597.4L203.8 591.9L205.9 586.7L208.9 581.8L212.5 577.5L216.8 573.9L221.7 570.9L226.9 568.8L232.4 567.4L238 567L243.6 567.4L249.1 568.8L254.3 570.9L259.2 573.9L263.5 577.5L267.1 581.8L270.1 586.7L272.2 591.9L273.6 597.4L274 603",
+          "path": "M274 718L273.6 723.6L272.2 729.1L270.1 734.3L267.1 739.2L263.5 743.5L259.2 747.1L254.3 750.1L249.1 752.2L243.6 753.6L238 754L232.4 753.6L226.9 752.2L221.7 750.1L216.8 747.1L212.5 743.5L208.9 739.2L205.9 734.3L203.8 729.1L202.4 723.6L202 718L202.4 712.4L203.8 706.9L205.9 701.7L208.9 696.8L212.5 692.5L216.8 688.9L221.7 685.9L226.9 683.8L232.4 682.4L238 682L243.6 682.4L249.1 683.8L254.3 685.9L259.2 688.9L263.5 692.5L267.1 696.8L270.1 701.7L272.2 706.9L273.6 712.4L274 718",
           "weight": 1.7,
           "stroke": "pen"
         },
         {
-          "path": "M257 603L256.8 606L256.1 608.9L254.9 611.6L253.4 614.2L251.4 616.4L249.2 618.4L246.6 619.9L243.9 621.1L241 621.8L238 622L235 621.8L232.1 621.1L229.4 619.9L226.8 618.4L224.6 616.4L222.6 614.2L221.1 611.6L219.9 608.9L219.2 606L219 603L219.2 600L219.9 597.1L221.1 594.4L222.6 591.8L224.6 589.6L226.8 587.6L229.4 586.1L232.1 584.9L235 584.2L238 584L241 584.2L243.9 584.9L246.6 586.1L249.2 587.6L251.4 589.6L253.4 591.8L254.9 594.4L256.1 597.1L256.8 600L257 603",
+          "path": "M257 718L256.8 721L256.1 723.9L254.9 726.6L253.4 729.2L251.4 731.4L249.2 733.4L246.6 734.9L243.9 736.1L241 736.8L238 737L235 736.8L232.1 736.1L229.4 734.9L226.8 733.4L224.6 731.4L222.6 729.2L221.1 726.6L219.9 723.9L219.2 721L219 718L219.2 715L219.9 712.1L221.1 709.4L222.6 706.8L224.6 704.6L226.8 702.6L229.4 701.1L232.1 699.9L235 699.2L238 699L241 699.2L243.9 699.9L246.6 701.1L249.2 702.6L251.4 704.6L253.4 706.8L254.9 709.4L256.1 712.1L256.8 715L257 718",
           "weight": 1.7,
           "stroke": "pen"
         },
-        { "path": "M257 603L257.1 572.5", "weight": 2, "stroke": "trim" },
-        { "path": "M247.5 619.5L274 604.3", "weight": 2, "stroke": "trim" },
-        { "path": "M228.5 619.5L254.9 634.8", "weight": 2, "stroke": "trim" },
-        { "path": "M219 603L218.9 633.5", "weight": 2, "stroke": "trim" },
-        { "path": "M228.5 586.5L202 601.7", "weight": 2, "stroke": "trim" },
-        { "path": "M247.5 586.5L221.1 571.2", "weight": 2, "stroke": "trim" },
-        { "text": "Arles", "at": [238, 723], "size": 27, "italic": false },
-        { "text": "Edward frames a picture.", "at": [238, 765], "size": 20, "italic": true },
-        { "text": "Ned sees his father going grey.", "at": [238, 798], "size": 20, "italic": true }
+        { "path": "M257 718L257.1 687.5", "weight": 2, "stroke": "trim" },
+        { "path": "M247.5 734.5L274 719.3", "weight": 2, "stroke": "trim" },
+        { "path": "M228.5 734.5L254.9 749.8", "weight": 2, "stroke": "trim" },
+        { "path": "M219 718L218.9 748.5", "weight": 2, "stroke": "trim" },
+        { "path": "M228.5 701.5L202 716.7", "weight": 2, "stroke": "trim" },
+        { "path": "M247.5 701.5L221.1 686.2", "weight": 2, "stroke": "trim" },
+        { "text": "Arles", "at": [238, 816], "size": 27, "italic": false },
+        { "text": "Edward frames a picture.", "at": [238, 850], "size": 20, "italic": true },
+        { "text": "Ned sees his father going grey.", "at": [238, 878], "size": 20, "italic": true }
       ]
     },
     {
-      "name": "The wine cup",
-      "locator": "Gobble · Summary · the cup · Question on whose story it is · ending",
-      "note": "Ysabel’s choice of the visitor starts the contest in Gobble’s account. Gobble reasons that one of the rivals must be Ned’s ancestor. The cup cannot tell us which one. The cup is symbolic.",
-      "refs": [0],
+      "name": "The golden cup",
+      "locator": "Chapter 13 · The feast remembered · Gobble · Summary · the cup · Question on whose story it is · ending",
+      "note": "In Gobble’s account Ysabel chooses the visitor. Her choice cannot tell us which man fathered her child. The Russian text has water from a sacred lake in the golden cup. Gobble calls it wine.",
+      "refs": [8, 0],
       "marks": [
         {
-          "path": "M1247 565L1246 567L1242.8 569L1237.7 570.9L1230.8 572.6L1222.1 574.2L1212 575.5L1200.6 576.6L1188.3 577.4L1175.3 577.8L1162 578L1148.7 577.8L1135.7 577.4L1123.4 576.6L1112 575.5L1101.9 574.2L1093.2 572.6L1086.3 570.9L1081.2 569L1078 567L1077 565L1078 563L1081.2 561L1086.3 559.1L1093.2 557.4L1101.9 555.8L1112 554.5L1123.4 553.4L1135.7 552.6L1148.7 552.2L1162 552L1175.3 552.2L1188.3 552.6L1200.6 553.4L1212 554.5L1222.1 555.8L1230.8 557.4L1237.7 559.1L1242.8 561L1246 563L1247 565",
+          "path": "M1247 671L1246 673L1242.8 675L1237.7 676.9L1230.8 678.6L1222.1 680.2L1212 681.5L1200.6 682.6L1188.3 683.4L1175.3 683.8L1162 684L1148.7 683.8L1135.7 683.4L1123.4 682.6L1112 681.5L1101.9 680.2L1093.2 678.6L1086.3 676.9L1081.2 675L1078 673L1077 671L1078 669L1081.2 667L1086.3 665.1L1093.2 663.4L1101.9 661.8L1112 660.5L1123.4 659.4L1135.7 658.6L1148.7 658.2L1162 658L1175.3 658.2L1188.3 658.6L1200.6 659.4L1212 660.5L1222.1 661.8L1230.8 663.4L1237.7 665.1L1242.8 667L1246 669L1247 671",
           "weight": 2.5,
           "stroke": "pen"
         },
         {
-          "path": "M1247 565L1246.5 571.3L1245.1 577.5L1242.8 583.5L1239.7 589.4L1235.6 595L1230.8 600.3L1225.2 605.1L1218.9 609.6L1212 613.5L1204.5 617L1196.6 619.8L1188.3 622.1L1179.7 623.7L1170.9 624.7L1162 625L1153.1 624.7L1144.3 623.7L1135.7 622.1L1127.4 619.8L1119.5 617L1112 613.5L1105.1 609.6L1098.8 605.1L1093.2 600.3L1088.4 595L1084.3 589.4L1081.2 583.5L1078.9 577.5L1077.5 571.3L1077 565",
+          "path": "M1247 671L1246.5 677.3L1245.1 683.5L1242.8 689.5L1239.7 695.4L1235.6 701L1230.8 706.3L1225.2 711.1L1218.9 715.6L1212 719.5L1204.5 723L1196.6 725.8L1188.3 728.1L1179.7 729.7L1170.9 730.7L1162 731L1153.1 730.7L1144.3 729.7L1135.7 728.1L1127.4 725.8L1119.5 723L1112 719.5L1105.1 715.6L1098.8 711.1L1093.2 706.3L1088.4 701L1084.3 695.4L1081.2 689.5L1078.9 683.5L1077.5 677.3L1077 671",
           "weight": 3,
           "stroke": "pen"
         },
         {
-          "path": "M1235.9 577.8L1234.3 581.9L1232.2 585.9L1229.4 589.7L1226.1 593.4L1222.2 596.9L1217.7 600.1L1212.8 603.1L1207.5 605.8L1201.7 608.2L1195.7 610.2L1189.3 611.9L1182.7 613.3L1175.9 614.2L1169 614.8L1162 615L1155 614.8L1148.1 614.2L1141.3 613.3L1134.7 611.9L1128.3 610.2L1122.3 608.2L1116.5 605.8L1111.2 603.1L1106.3 600.1L1101.8 596.9L1097.9 593.4L1094.6 589.7L1091.8 585.9L1089.7 581.9L1088.1 577.8",
+          "path": "M1235.9 683.8L1234.3 687.9L1232.2 691.9L1229.4 695.7L1226.1 699.4L1222.2 702.9L1217.7 706.1L1212.8 709.1L1207.5 711.8L1201.7 714.2L1195.7 716.2L1189.3 717.9L1182.7 719.3L1175.9 720.2L1169 720.8L1162 721L1155 720.8L1148.1 720.2L1141.3 719.3L1134.7 717.9L1128.3 716.2L1122.3 714.2L1116.5 711.8L1111.2 709.1L1106.3 706.1L1101.8 702.9L1097.9 699.4L1094.6 695.7L1091.8 691.9L1089.7 687.9L1088.1 683.8",
           "weight": 2,
           "stroke": "trim"
         },
-        { "path": "M1162 625L1162 659", "weight": 6, "stroke": "pen" },
+        { "path": "M1162 731L1162 765", "weight": 6, "stroke": "pen" },
         {
-          "path": "M1209 665L1208.1 666.4L1205.4 667.7L1201.1 668.9L1195.2 669.9L1188.1 670.8L1180 671.5L1171.2 671.9L1162 672L1152.8 671.9L1144 671.5L1135.9 670.8L1128.8 669.9L1122.9 668.9L1118.6 667.7L1115.9 666.4L1115 665L1115.9 663.6L1118.6 662.3L1122.9 661.1L1128.8 660.1L1135.9 659.2L1144 658.5L1152.8 658.1L1162 658L1171.2 658.1L1180 658.5L1188.1 659.2L1195.2 660.1L1201.1 661.1L1205.4 662.3L1208.1 663.6L1209 665",
+          "path": "M1209 771L1208.1 772.4L1205.4 773.7L1201.1 774.9L1195.2 775.9L1188.1 776.8L1180 777.5L1171.2 777.9L1162 778L1152.8 777.9L1144 777.5L1135.9 776.8L1128.8 775.9L1122.9 774.9L1118.6 773.7L1115.9 772.4L1115 771L1115.9 769.6L1118.6 768.3L1122.9 767.1L1128.8 766.1L1135.9 765.2L1144 764.5L1152.8 764.1L1162 764L1171.2 764.1L1180 764.5L1188.1 765.2L1195.2 766.1L1201.1 767.1L1205.4 768.3L1208.1 769.6L1209 771",
           "weight": 2.5,
           "stroke": "pen"
         },
-        { "text": "The wine cup", "at": [1162, 723], "size": 27, "italic": false },
-        { "text": "Ysabel chooses Phelan.", "at": [1162, 765], "size": 20, "italic": true },
-        { "text": "Gobble thinks one rival is kin.", "at": [1162, 798], "size": 20, "italic": true }
+        { "text": "The golden cup", "at": [1162, 816], "size": 27, "italic": false },
+        { "text": "Ysabel chooses Phelan.", "at": [1162, 850], "size": 20, "italic": true },
+        { "text": "The cup cannot name a father.", "at": [1162, 878], "size": 20, "italic": true }
       ]
     }
   ],
   "bands": [
-    {
-      "id": "home",
-      "label": "Aunt and uncle · mother and father",
-      "left": 34,
-      "top": 100,
-      "right": 1091,
-      "bottom": 339
-    },
-    { "id": "past", "label": "Distant ancestry", "left": 1115, "top": 100, "right": 1366, "bottom": 339 }
+    { "id": "home", "label": "What runs in the family?", "left": 34, "top": 95, "right": 817, "bottom": 646 },
+    { "id": "past", "label": "A child and a host", "left": 835, "top": 95, "right": 1366, "bottom": 646 }
   ]
 }

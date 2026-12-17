@@ -1,111 +1,536 @@
 {
   "chart": "genealogy",
-  "note": "Alun recognizes Dai on the water. Dai gives no sign of seeing him. The other family meets across a different divide. Thorkell changes sides while his son Bern takes service with the mercenaries. The opposed arrows below Bern show loyalties.",
+  "note": "Follow the gap between the heirs of Cadyr and the Anglcyn court. The dashed bond anticipates Kendra’s marriage. Judit’s wedding has already taken place. Below, the grandsons of the Volgan inherit a quarrel, while on Rabady a marriage on the mainland helps Bern escape.",
   "sources": [
-    "https://brightweavings.com/hslastlight/", "https://brightweavings.com/revlastlight/",
-    "https://www.challengingdestiny.com/reviews/lastlight.htm"
+    "https://brightweavings.com/hslastlight/",
+    "https://brightweavings.com/revlastlight/",
+    "https://www.challengingdestiny.com/reviews/lastlight.htm",
+    "Guy Gavriel Kay, The Last Light of the Sun (2004) · Characters (A Partial Listing), Anglcyn, Erlings and Cyngael · unofficial English transcription",
+    "https://www.klcc.org/npr-books/2007-11-08/excerpt-the-last-light-of-the-sun",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 1 · Rabady market, the horse, the seer and the strait",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 2 · the cattle venture, Ceinion’s intervention and the feast at Brynnfell",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 3 · the fight in the yard, the shield and the pursuit to the pool",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 4 · Enid’s intervention, the vigil and the faerie by the tree",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 5 · Sturla’s judgment and the challenge at Jormsvik",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 6 · the fever, Camburn remembered and the price of peace",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 7 · the tribute visit, the meadow, the hall and the riverbank at Esferth",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 8 · the raid, the beacons and Aeldred’s council",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 9 · the river meetings, the call from the wood and Frigga’s walk",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 11 · Ivarr’s rescue, Brand’s blow and the change of course",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 12 · the third rider in the wood and the king’s discovery",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 13 · the hammer, the faerie’s errand and Kendra’s appeal",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 14 · the warning at Brynnfell and the bear at the stream",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 15 · the parley and the duel",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 16 · the pool revisited and the gate at Brynnfell",
+    "Guy Gavriel Kay, Последний свет Солнца (Eksmo, 2005) · Chapter 17 · the raid in Ferrieres, the marriages, the silver and the two dawns"
   ],
-  "cartouche": [700, 54],
+  "cartouche": [700, 49],
   "houses": [
-    { "id": "owyn", "name": "Owyn’s sons", "color": "#206561" },
-    { "id": "bern", "name": "Bern’s family", "color": "#8b4333" }
+    { "id": "owyn", "name": "Cadyr", "color": "#206561" },
+    { "id": "king", "name": "Anglcyn", "color": "#604977" },
+    { "id": "rheden", "name": "Rheden", "color": "#4a6492" },
+    { "id": "brynn", "name": "Brynnfell", "color": "#846525" },
+    { "id": "volgan", "name": "The Volgan", "color": "#8b4333" },
+    { "id": "erlond", "name": "Erlond", "color": "#594937" },
+    { "id": "bern", "name": "Rabady", "color": "#8b4333" },
+    { "id": "compound", "name": "The women’s settlement", "color": "#29665d" }
   ],
   "nodes": [
     {
-      "id": "owyn",
-      "name": "Owyn",
-      "epithet": "Father of the brothers",
-      "w": 214,
-      "h": 83,
-      "size": 18,
-      "major": true,
-      "solid": false,
+      "id": "ludh",
       "house": "owyn",
-      "locator": "Kay · Alun’s response to the vision and the closing image · Morgan · after Brynn’s victory",
-      "note": "Kay calls Alun the younger son of Owyn and the man on the mare his brother. Cheryl Morgan names the two young men together as Dai and Alun ab Owyn.",
-      "refs": [0, 1],
-      "at": [362, 216],
-      "generation": 0
+      "name": "Ludh",
+      "epithet": "Scout’s father",
+      "locator": "Chapter 2 · Ceinion names the prisoner’s father",
+      "note": "The cleric asks if the captive is Ludh’s son. The scouts’ mistake has put a cousin of both princes in the hands of the man whose cattle they meant to drive off.",
+      "refs": [6, 3],
+      "at": [116, 164],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
     },
     {
-      "id": "alun",
-      "name": "Alun",
-      "epithet": "The younger son",
-      "w": 214,
-      "h": 83,
-      "size": 18,
-      "major": true,
-      "solid": true,
+      "id": "owyn",
       "house": "owyn",
-      "locator": "Kay · the trail junction and the closing image",
-      "note": "At the fork he remembers the afternoon with Dai. At the pool he calls out in vain to the brother he has just recognized.",
-      "refs": [0],
-      "at": [184, 489],
-      "generation": 1
+      "name": "Owyn",
+      "epithet": "Prince of Cadyr",
+      "locator": "Chapter 2 · the princes in Arberth while their father is away",
+      "note": "Dai is his heir when the two leave Cadyr. The change in succession comes in the farmyard. By the time of the marriage negotiations it is Alun who must ride home to consult him.",
+      "refs": [6, 0, 1, 3, 7, 20],
+      "at": [343, 164],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
+    },
+    {
+      "id": "gryffeth",
+      "house": "owyn",
+      "name": "Gryffeth",
+      "epithet": "The captive",
+      "locator": "Chapter 2 · Alun’s borrowed harp",
+      "note": "The cousin goes ahead with the harp as his disguise, though he cannot play. Captured in Arberth, he gives Dai an urgent reason to consider a raid even after the other men have lost the advantage of surprise.",
+      "refs": [6, 3],
+      "at": [116, 286],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
     },
     {
       "id": "dai",
-      "name": "Dai",
-      "epithet": "Beside the queen",
-      "w": 214,
-      "h": 83,
-      "size": 18,
-      "major": true,
-      "solid": true,
       "house": "owyn",
-      "locator": "Kay · the trail junction and the closing image · Morgan · after Brynn’s victory",
-      "note": "The helmet lies beside Dai in the farmyard. The last image calls the rider Alun’s brother. Morgan’s account of the brothers’ cattle raid helps put a name to him.",
-      "refs": [0, 1],
-      "at": [540, 489],
-      "generation": 1
+      "name": "Dai",
+      "epithet": "First heir",
+      "locator": "Chapter 3 · the yard and the mare",
+      "note": "At the head of the cattle party he is the future ruler. His death leaves Alun that place. At the second meeting by the water the queen opens her hand and Dai can finally choose whether to approach his brother.",
+      "refs": [7, 0, 1, 3, 19],
+      "at": [267, 286],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "alun",
+      "house": "owyn",
+      "name": "Alun",
+      "epithet": "Surviving heir",
+      "locator": "Chapter 3 · Ceinion calls for a horse",
+      "note": "The cleric names Alun as heir even as the young man risks his life pursuing the archer. The brother he fails to reach in the shallows comes back to him beside the same water in chapter 16.",
+      "refs": [7, 0, 3, 19],
+      "at": [423, 286],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "gademar",
+      "house": "king",
+      "name": "Gademar",
+      "epithet": "Lost at Camburn",
+      "locator": "Chapter 6 · the fever and the winter defeat",
+      "note": "The king and one of his sons die at Camburn. In the fever that returns to Aeldred years later, the disaster that put him on the throne can still start all over again.",
+      "refs": [10, 3],
+      "at": [550, 164],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
+    },
+    {
+      "id": "aeldred",
+      "house": "king",
+      "name": "Aeldred",
+      "epithet": "Surviving son",
+      "locator": "Chapter 6 · Osbert in the marshes and the return to Redhill",
+      "note": "The last son of Gademar builds a force from a handful of fugitives. At victory he has a harder task for his followers. They must accept as a tributary the man they had hoped to kill.",
+      "refs": [10, 3],
+      "at": [745, 164],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
+    },
+    {
+      "id": "elswith",
+      "house": "king",
+      "name": "Elswith",
+      "epithet": "The queen",
+      "locator": "Chapter 17 · the queen revises her timetable",
+      "note": "Elswith once hoped to withdraw to a religious house. After Judit’s match there will be Kendra’s wedding to manage, and the king’s health will still require her attention even after she retires.",
+      "refs": [20, 3, 10],
+      "at": [970, 164],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
+    },
+    {
+      "id": "kendra",
+      "house": "king",
+      "name": "Kendra",
+      "epithet": "Younger daughter",
+      "locator": "Chapter 15 · the confession in the old church",
+      "note": "She tells Ceinion what she can sense of Alun and exactly where that knowledge failed her. Later she brings news of the duel to her father. She takes the initiative again in telling him whom she will marry.",
+      "refs": [18, 3, 19, 20],
+      "at": [614, 286],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "gareth",
+      "house": "king",
+      "name": "Gareth",
+      "epithet": "Younger son",
+      "locator": "Chapter 13 · Kendra and the watcher by the river",
+      "note": "With Athelbert gone, the possibility of inheriting the kingdom hangs over Gareth. He keeps watch while Kendra ventures into the trees. The court knows how little he wants to be king.",
+      "refs": [16, 3, 18],
+      "at": [774, 286],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "athelbert",
+      "house": "king",
+      "name": "Athelbert",
+      "epithet": "Heir to the king",
+      "locator": "Chapter 12 · the song in the wood",
+      "note": "The Anglcyn heir comes after Alun and Thorkell in person. At Brynnfell he waits for Rhiannon at the gate. Her imagined future there remains distinct from Aeldred’s later calculations about the match.",
+      "refs": [15, 3, 19, 20],
+      "at": [937, 286],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "judit",
+      "house": "king",
+      "name": "Judit",
+      "epithet": "Lady of Rheden",
+      "locator": "Chapter 7 · the sword in the meadow",
+      "note": "The narrator looks ahead from her pursuit of her brother to her fame in Rheden. The winter ceremonies in chapter 17 join her marriage to a public act of submission before her father.",
+      "refs": [11, 3, 20],
+      "at": [1094, 286],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "prince",
+      "house": "rheden",
+      "name": "The prince",
+      "epithet": "Of Rheden",
+      "locator": "Chapter 17 · Judit’s wedding in the north",
+      "note": "Judit marries the prince in Rheden over the winter festivities. The king and queen travel north for this union. By then they are already considering terms for a second alliance in the west.",
+      "refs": [20, 12],
+      "at": [1281, 286],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "brynn",
+      "house": "brynn",
+      "name": "Brynn",
+      "epithet": "Erling’s Bane",
+      "locator": "Chapter 4 · the captive recalls his former escape",
+      "note": "The man who killed Siggur recognizes an old enemy in the prisoner. In the second confrontation he has to trust Thorkell to fight for the household that took him prisoner.",
+      "refs": [8, 3, 18],
+      "at": [126, 430],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
+    },
+    {
+      "id": "enid",
+      "house": "brynn",
+      "name": "Enid",
+      "epithet": "Takes a guard",
+      "locator": "Chapter 4 · the price of Thorkell’s life",
+      "note": "Her husband has demanded that the prisoner reveal his comrades’ ships. Enid interrupts when Thorkell prefers death. She claims him for her own guard and insists on knowing his name.",
+      "refs": [8, 3],
+      "at": [314, 430],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
+    },
+    {
+      "id": "rhiannon",
+      "house": "brynn",
+      "name": "Rhiannon",
+      "epithet": "Eldest daughter",
+      "locator": "Chapter 4 · the vigil by Dai’s body",
+      "note": "Preparing the dead guest, she faces his brother’s accusation. At the second alarm she and her mother must alert the workers and prepare to tend the wounded. Alun later asks her forgiveness.",
+      "refs": [8, 3, 7, 17, 19],
+      "at": [220, 557],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "siggur",
+      "house": "volgan",
+      "name": "Siggur",
+      "epithet": "The Volgan",
+      "locator": "Chapter 11 · Ivarr thinks of the songs",
+      "note": "Brynn killed Siggur before Ivarr was born. The songs keep the defeat alive, along with the desire to recover a weapon that the older raider once carried. The branches below skip a generation.",
+      "refs": [14, 3, 8],
+      "at": [602, 430],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
+    },
+    {
+      "id": "mikkel",
+      "house": "volgan",
+      "name": "Mikkel",
+      "epithet": "First attack",
+      "locator": "Chapter 3 · Brynn held at sword point",
+      "note": "The attacker invokes his grandfather when he thinks the advantage is his. Brynn breaks free and kills him. Ivarr remembers how much his brother had counted on the prestige of the recovered sword.",
+      "refs": [7, 3, 14],
+      "at": [510, 557],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "ivarr",
+      "house": "volgan",
+      "name": "Ivarr",
+      "epithet": "Last grandson",
+      "locator": "Chapter 11 · the argument aboard ship",
+      "note": "The surviving heir uses his wealth to hire men from Jormsvik. He wants revenge on everyone in Brynn’s household. Brand kills him, yet the company can still see an advantage in taking the sword.",
+      "refs": [14, 3, 18],
+      "at": [694, 557],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "ingemar",
+      "house": "erlond",
+      "name": "Ingemar",
+      "epithet": "Pays tribute",
+      "locator": "Chapter 6 · the settlement at Redhill",
+      "note": "Aeldred accepts his oath and conversion. Burgred cannot understand this mercy. Years of tribute and the arrival of the defeated leader’s son give Osbert an answer.",
+      "refs": [10, 3],
+      "at": [895, 430],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
+    },
+    {
+      "id": "hakon",
+      "house": "erlond",
+      "name": "Hakon",
+      "epithet": "Carries tribute",
+      "locator": "Chapter 7 · the visitor in the meadow",
+      "note": "Much younger than his brothers, Hakon has come west with the payment. He can spend time with all four royal children. On the night of the alarm he recognizes Kendra by the river.",
+      "refs": [11, 3, 13],
+      "at": [895, 557],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
     },
     {
       "id": "thorkell",
-      "name": "Thorkell",
-      "epithet": "In exile",
-      "w": 214,
-      "h": 83,
-      "size": 18,
-      "major": true,
-      "solid": false,
       "house": "bern",
-      "locator": "Schellenberg · Parts 1 and 2",
-      "note": "James Schellenberg identifies the exile as Bern’s father. After the farm attack Thorkell joins the Cyngael.",
-      "refs": [2],
-      "at": [860, 216],
-      "generation": 0
+      "name": "Thorkell",
+      "epithet": "First husband",
+      "locator": "Chapter 9 · a warning in the river",
+      "note": "Exile cost his son his freedom. Serving the Cyngael after the first attack, Thorkell warns Bern that the truth about his parentage could now cost him his life. Schellenberg follows the change of sides.",
+      "refs": [13, 2, 3, 5, 8],
+      "at": [167, 712],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
     },
     {
       "id": "frigga",
-      "name": "Frigga",
-      "epithet": "Bern’s mother",
-      "w": 214,
-      "h": 83,
-      "size": 18,
-      "major": true,
-      "solid": false,
       "house": "bern",
-      "locator": "Schellenberg · discussion of peripheral characters after Part 2",
-      "note": "Schellenberg names Frigga as Bern’s mother. The review gives no grounds for assigning her either man’s allegiance.",
-      "refs": [2],
-      "at": [1216, 216],
-      "generation": 0
+      "name": "Frigga",
+      "epithet": "Twice married",
+      "locator": "Chapter 9 · the walk past the execution stone",
+      "note": "Skadi’s daughter has little standing as a second wife in the dead governor’s house. She seeks Anrid out after dark. Their shared knowledge of Bern’s escape will matter when the silver arrives.",
+      "refs": [13, 2, 3, 20],
+      "at": [350, 712],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
+    },
+    {
+      "id": "halldr",
+      "house": "bern",
+      "name": "Halldr",
+      "epithet": "Second husband",
+      "locator": "Chapter 1 · Bern remembers the confiscation",
+      "note": "The governor takes Frigga as his second wife after exiling her husband. His own funeral comes to a standstill because the son he reduced to servitude has made off with his favourite horse.",
+      "refs": [5, 3, 4],
+      "at": [530, 712],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
     },
     {
       "id": "bern",
-      "name": "Bern",
-      "epithet": "In Jormsvik service",
-      "w": 214,
-      "h": 83,
-      "size": 18,
-      "major": true,
-      "solid": true,
       "house": "bern",
-      "locator": "Schellenberg · Parts 1 and 2",
-      "note": "In Schellenberg’s account the exile of his father costs Bern his freedom. He escapes Rabady and joins the Jormsvik mercenaries. He meets his father twice on opposing sides.",
-      "refs": [2],
-      "at": [1038, 489],
-      "generation": 1
+      "name": "Bern",
+      "epithet": "Only son",
+      "locator": "Chapter 15 · looking uphill at his father",
+      "note": "The escaped servant joins the company from Jormsvik. He meets his father twice on opposing sides. After the duel, his reading of a last word finances a gift to the mother he left behind.",
+      "refs": [18, 2, 3, 9, 13, 20],
+      "at": [112, 842],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "siv",
+      "house": "bern",
+      "name": "Siv",
+      "epithet": "In Vinmark",
+      "locator": "Chapter 1 · the garment against the cold",
+      "note": "Wearing the clothing his older sister made, Bern wonders how many children she has now. Her marriage took her across the strait, but he fears that news of the theft may still reach her.",
+      "refs": [5, 3],
+      "at": [264, 842],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "athira",
+      "house": "bern",
+      "name": "Athira",
+      "epithet": "A message home",
+      "locator": "Chapter 1 · a correction in the dark",
+      "note": "Bern guesses the wrong sister. It is Athira who married the young woman’s brother. She also sent a message to Frigga, one reason the apprentice knows more of Bern’s family than he expects.",
+      "refs": [5, 3],
+      "at": [420, 842],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "husband",
+      "house": "compound",
+      "name": "Her husband",
+      "epithet": "Anrid’s brother",
+      "locator": "Chapter 1 · the marriage across the strait",
+      "note": "The man stays off the island in this account. His marriage to Athira gives his sister a reason to feel connected to a household from which Bern thinks she is quite independent.",
+      "refs": [5],
+      "at": [602, 842],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "anrid",
+      "house": "compound",
+      "name": "Anrid",
+      "epithet": "The new seer",
+      "locator": "Chapter 17 · the voice among the trees",
+      "note": "When Bern recognizes her voice, the apprentice has become the island’s seer. She has arranged for Frigga to be waiting. She explains that a successor could release her from office.",
+      "refs": [20, 3, 5, 9],
+      "at": [782, 842],
+      "generation": 1,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "iord",
+      "house": "compound",
+      "name": "Iord",
+      "epithet": "The former seer",
+      "locator": "Chapter 5 · the accusation before Sturla",
+      "note": "Anrid attributes Bern’s theft and escape to the seer’s magic. Iord says she only pretended to help. The death sentence establishes who controls the settlement, leaving the story of the spell contested.",
+      "refs": [9, 3, 5],
+      "at": [782, 712],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
+    },
+    {
+      "id": "sturla",
+      "house": "bern",
+      "name": "Sturla",
+      "epithet": "New governor",
+      "locator": "Chapter 5 · the assembly and the appointment",
+      "note": "The free islanders elect the governor. He appoints Anrid after the stoning. In their later bargaining, she can raise the matter of Bern’s old family house and get new buildings for the women.",
+      "refs": [9, 3, 20],
+      "at": [952, 712],
+      "generation": 0,
+      "w": 128,
+      "h": 60,
+      "size": 15,
+      "major": true,
+      "solid": false
     }
   ],
   "edges": [
@@ -113,310 +538,470 @@
       "from": "owyn",
       "to": "alun",
       "kind": "parent",
-      "label": "Father",
-      "pinLabel": true,
-      "note": "Kay · the vision · Alun is Owyn’s younger son."
+      "label": "Younger son",
+      "note": "Chapter 3 · Ceinion urges Brynn to send riders after the surviving heir."
     },
     {
       "from": "owyn",
       "to": "dai",
       "kind": "parent",
-      "label": "Father",
-      "pinLabel": true,
-      "note": "Morgan · after Brynn’s victory · Dai and Alun bear the same patronymic."
+      "label": "First heir",
+      "note": "Chapter 2 · Dai thinks of the duties of his father’s successor on the ridge."
     },
     {
       "from": "alun",
       "to": "dai",
       "kind": "kin",
       "label": "Brothers",
-      "pinLabel": true,
-      "note": "Kay · the trail junction and the closing image · Alun tries to reach his brother."
+      "note": "Chapters 3 and 16 · The cry from the water goes unanswered. At the next Ride it is Dai who comes to Alun."
     },
     {
-      "from": "thorkell",
-      "to": "bern",
+      "from": "ludh",
+      "to": "gryffeth",
       "kind": "parent",
-      "label": "Father",
-      "pinLabel": true,
-      "note": "Schellenberg · Parts 1 and 2 · Exile separates Bern from his father."
+      "label": "Son",
+      "note": "Chapter 2 · Ceinion confirms the scout’s patronymic when he questions the brothers."
     },
     {
-      "from": "frigga",
-      "to": "bern",
+      "from": "gryffeth",
+      "to": "dai",
+      "kind": "kin",
+      "label": "Cousins",
+      "note": "Chapter 2 · The captive’s cousins discuss rescue. The particular side of the family stays open."
+    },
+    {
+      "from": "gademar",
+      "to": "aeldred",
       "kind": "parent",
-      "label": "Mother",
-      "pinLabel": true,
-      "note": "Schellenberg · peripheral characters · Frigga is Bern’s mother."
+      "label": "Son",
+      "note": "Chapter 6 · After Camburn Aeldred must recover his father’s kingdom."
+    },
+    {
+      "from": "alun",
+      "to": "kendra",
+      "kind": "bond",
+      "label": "Promised",
+      "note": "Chapter 17 · The families are arranging the marriage. Ceinion still looks forward to the royal party sailing west."
+    },
+    {
+      "from": "siggur",
+      "to": "mikkel",
+      "kind": "ancestor",
+      "label": "Grandson",
+      "note": "Chapter 3 · Mikkel announces his descent in the yard."
+    },
+    {
+      "from": "siggur",
+      "to": "ivarr",
+      "kind": "ancestor",
+      "label": "Grandson",
+      "note": "Chapter 11 · Ivarr calculates the cost of hiring the company with his inheritance."
+    },
+    {
+      "from": "mikkel",
+      "to": "ivarr",
+      "kind": "kin",
+      "label": "Brothers",
+      "note": "Chapter 3 · Thorkell names the archer by pointing to the brother Brynn just killed."
+    },
+    {
+      "from": "ingemar",
+      "to": "hakon",
+      "kind": "parent",
+      "label": "Youngest",
+      "note": "Chapters 6–7 · The father who fought the king sends his son to the king’s court."
+    },
+    {
+      "from": "husband",
+      "to": "anrid",
+      "kind": "kin",
+      "label": "Siblings",
+      "note": "Chapter 1 · The apprentice identifies Athira as her brother’s wife."
+    },
+    {
+      "from": "iord",
+      "to": "anrid",
+      "kind": "substitution",
+      "label": "Office",
+      "note": "Chapters 5 and 17 · An appointment by the governor transfers the office of seer."
+    },
+    {
+      "from": "sturla",
+      "to": "anrid",
+      "kind": "bond",
+      "label": "Appoints",
+      "note": "Chapter 5 · Sturla chooses Iord’s successor. Chapter 17 · The pair negotiate almost as equals."
     }
   ],
-  "unions": [],
+  "unions": [
+    {
+      "id": "anglcyn",
+      "partners": ["aeldred", "elswith"],
+      "kind": "marriage",
+      "children": ["kendra", "gareth", "athelbert", "judit"],
+      "note": "Characters · The Anglcyn. Chapters 6–7 · The royal marriage and the four children who entertain Ingemar’s son while the king recovers."
+    },
+    {
+      "id": "winter",
+      "partners": ["judit", "prince"],
+      "kind": "marriage",
+      "children": [],
+      "note": "Chapter 17 · The court travels to Rheden for the wedding at the winter solstice."
+    },
+    {
+      "id": "arberth",
+      "partners": ["brynn", "enid"],
+      "kind": "marriage",
+      "children": ["rhiannon"],
+      "note": "Chapters 2–4 · Rhiannon is their eldest daughter. Other sisters are mentioned among those used to taking her orders."
+    },
+    {
+      "id": "first",
+      "partners": ["thorkell", "frigga"],
+      "kind": "marriage",
+      "children": ["bern", "siv", "athira"],
+      "note": "Chapter 1 · The only son stays on Rabady and both daughters marry on the mainland. Chapter 9 · Frigga thinks about her three absent children."
+    },
+    {
+      "id": "second",
+      "partners": ["frigga", "halldr"],
+      "kind": "marriage",
+      "children": [],
+      "note": "Chapters 1 and 9 · A second marriage for Frigga, and a subordinate place in Halldr’s household."
+    },
+    {
+      "id": "mainland",
+      "partners": ["athira", "husband"],
+      "kind": "marriage",
+      "children": [],
+      "note": "Chapter 1 · Anrid explains why she considers Bern family. He objects to the inference."
+    }
+  ],
   "vignettes": [
     {
       "name": "One brother sees the other",
-      "locator": "Kay · the trail junction and the closing image",
-      "note": "Alun stays in the shallows. Dai passes him. Their positions and colours are symbolic.",
-      "refs": [0],
+      "locator": "Chapter 3 · Alun’s first sight of the Ride",
+      "note": "Alun stays in the shallows. Dai passes him. The diamond follows Dai’s soul on the map and in the diagram.",
+      "refs": [7, 0],
       "marks": [
         {
-          "path": "M145 663 L136 668 L131 690 L134 709 L139 704 L139 687 L143 673 L145 663",
+          "path": "M1106 470 L1101 473 L1099 485 L1100 495 L1103 492 L1103 483 L1105 476 L1106 470",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#503e2b"
         },
         {
-          "path": "M225 688 L229 710 L226 735 L228 735 L222 735 L222 735 L223 710 L219 689 L225 688",
+          "path": "M1149 484 L1151 496 L1150 509 L1151 509 L1148 509 L1148 509 L1148 496 L1146 484 L1149 484",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#604a34"
         },
         {
-          "path": "M164 689 L161 709 L163 735 L165 735 L159 735 L159 735 L156 709 L157 688 L164 689",
+          "path": "M1116 484 L1115 495 L1115 509 L1117 509 L1113 509 L1113 509 L1112 495 L1113 484 L1116 484",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#604a34"
         },
         {
-          "path": "M203 657 L215 643 L224 629 L232 621 L235 614 L239 622 L246 631 L255 644 L256 651 L252 655 L246 652 L240 647 L234 649 L231 659 L227 671 L225 682 L222 687 L222 710 L220 735 L222 735 L216 735 L216 735 L217 710 L215 687 L204 695 L187 698 L170 694 L161 688 L156 709 L156 735 L158 735 L153 735 L153 735 L149 709 L151 686 L145 684 L141 673 L146 661 L158 656 L173 659 L189 661 L203 657",
+          "path": "M1137 467 L1144 459 L1149 452 L1153 447 L1155 444 L1157 448 L1160 453 L1165 460 L1166 463 L1164 466 L1160 464 L1157 461 L1154 463 L1152 468 L1150 475 L1149 481 L1148 483 L1148 496 L1146 509 L1148 509 L1144 509 L1144 509 L1145 496 L1144 483 L1138 487 L1129 489 L1119 487 L1115 484 L1112 495 L1112 509 L1113 509 L1110 509 L1110 509 L1108 495 L1109 483 L1106 481 L1104 476 L1106 469 L1113 466 L1121 468 L1130 469 L1137 467",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#856748"
         },
         {
-          "path": "M204 657 L215 641 L224 627 L233 618 L231 630 L224 644 L218 656 L210 662 L204 657",
+          "path": "M1138 467 L1144 458 L1149 450 L1153 446 L1152 452 L1149 460 L1145 466 L1141 470 L1138 467",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#503e2b"
         },
-        { "path": "M175 658 L201 656 L203 684 L176 687 L175 658", "weight": 0.9, "stroke": "pen", "fill": "#8d4a32" },
         {
-          "path": "M185 634 L196 644 L203 647 L202 650 L193 648 L182 638 L185 634",
+          "path": "M1122 468 L1136 466 L1137 481 L1123 483 L1122 468",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#8d4a32"
+        },
+        {
+          "path": "M1128 454 L1133 460 L1137 461 L1137 463 L1132 462 L1126 456 L1128 454",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#773928"
         },
         {
-          "path": "M205 648 L204 650 L202 651 L201 649 L201 647 L202 646 L204 647 L205 648",
+          "path": "M1138 462 L1138 463 L1137 463 L1136 463 L1136 462 L1137 461 L1138 461 L1138 462",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#ecd3b0"
         },
         {
-          "path": "M192 656 L199 668 L196 684 L192 683 L194 669 L186 660 L192 656",
+          "path": "M1131 466 L1135 473 L1133 481 L1131 481 L1132 473 L1128 468 L1131 466",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#4a3c30"
         },
         {
-          "path": "M191 680 L196 680 L201 682 L201 684 L191 684 L191 680",
+          "path": "M1131 479 L1134 479 L1136 481 L1136 482 L1131 482 L1131 479",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#33291f"
         },
         {
-          "path": "M192 656 L200 669 L197 685 L193 685 L194 670 L186 660 L192 656",
+          "path": "M1131 466 L1135 473 L1134 482 L1132 482 L1133 474 L1128 468 L1131 466",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#4a3c30"
         },
         {
-          "path": "M192 681 L197 681 L202 684 L202 686 L192 686 L192 681",
+          "path": "M1131 480 L1134 480 L1137 482 L1137 482 L1131 482 L1131 480",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#33291f"
         },
         {
-          "path": "M186 632 L181 635 L184 650 L181 668 L197 668 L194 650 L195 634 L191 632 L186 632",
+          "path": "M1128 454 L1125 455 L1127 463 L1126 473 L1134 473 L1132 463 L1133 455 L1131 454 L1128 454",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#954732"
         },
-        { "path": "M187 628 L191 628 L191 634 L187 634 L187 628", "weight": 0.9, "stroke": "pen", "fill": "#ecd3b0" },
         {
-          "path": "M195 624 L194 628 L192 630 L189 631 L186 630 L184 628 L183 624 L184 621 L186 619 L189 618 L192 619 L194 621 L195 624",
+          "path": "M1129 451 L1131 451 L1131 454 L1129 454 L1129 451",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#ecd3b0"
         },
         {
-          "path": "M193 620 L189 616 L183 619 L182 626 L184 629 L186 624 L190 622 L193 620",
+          "path": "M1133 449 L1132 451 L1131 452 L1130 453 L1128 452 L1127 451 L1127 449 L1127 448 L1128 446 L1130 446 L1131 446 L1132 448 L1133 449",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#ecd3b0"
+        },
+        {
+          "path": "M1132 447 L1130 445 L1127 446 L1126 450 L1127 452 L1128 449 L1130 448 L1132 447",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#5b4330"
         },
         {
-          "path": "M196 635 L198 645 L205 647 L205 651 L195 648 L191 636 L196 635",
+          "path": "M1133 455 L1134 461 L1139 462 L1138 464 L1133 462 L1131 456 L1133 455",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#954732"
         },
         {
-          "path": "M207 649 L206 651 L205 651 L203 650 L203 648 L205 647 L206 647 L207 649",
+          "path": "M1140 463 L1139 464 L1138 464 L1137 463 L1137 462 L1138 461 L1139 462 L1140 463",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#ecd3b0"
         },
         {
-          "path": "M501 663 L492 668 L487 690 L490 709 L495 704 L495 687 L499 673 L501 663",
+          "path": "M1249 470 L1244 473 L1242 485 L1243 495 L1246 492 L1246 483 L1248 476 L1249 470",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#503e2b"
         },
         {
-          "path": "M581 685 L592 703 L590 729 L592 729 L586 729 L586 729 L587 705 L575 689 L581 685",
+          "path": "M1292 482 L1298 492 L1297 506 L1298 506 L1295 506 L1295 506 L1295 493 L1289 484 L1292 482",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#604a34"
         },
         {
-          "path": "M516 689 L501 708 L494 733 L496 733 L490 733 L490 732 L496 706 L511 685 L516 689",
+          "path": "M1257 484 L1249 495 L1245 508 L1246 508 L1243 508 L1243 507 L1246 493 L1254 482 L1257 484",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#604a34"
         },
         {
-          "path": "M559 657 L571 643 L580 629 L588 621 L591 614 L595 622 L602 631 L611 644 L612 651 L608 655 L602 652 L596 647 L590 649 L587 659 L583 671 L581 682 L578 687 L577 711 L568 734 L570 734 L564 734 L565 733 L571 710 L571 687 L560 695 L543 698 L526 694 L517 688 L511 708 L517 734 L519 735 L513 735 L513 736 L504 709 L507 686 L501 684 L497 673 L502 661 L514 656 L529 659 L545 661 L559 657",
+          "path": "M1280 467 L1287 459 L1292 452 L1296 447 L1298 444 L1300 448 L1303 453 L1308 460 L1309 463 L1307 466 L1303 464 L1300 461 L1297 463 L1295 468 L1293 475 L1292 481 L1291 483 L1290 496 L1285 508 L1286 508 L1283 508 L1283 508 L1287 495 L1287 483 L1281 487 L1272 489 L1262 487 L1258 484 L1254 495 L1258 509 L1259 509 L1256 509 L1256 509 L1250 495 L1252 482 L1249 481 L1247 476 L1249 469 L1256 466 L1264 468 L1273 469 L1280 467",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#856748"
         },
         {
-          "path": "M560 657 L571 641 L580 627 L589 618 L587 630 L580 644 L574 656 L566 662 L560 657",
+          "path": "M1281 467 L1287 458 L1292 450 L1296 446 L1295 452 L1292 460 L1288 466 L1284 470 L1281 467",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#503e2b"
         },
-        { "path": "M531 658 L557 656 L559 684 L532 687 L531 658", "weight": 0.9, "stroke": "pen", "fill": "#8d4a32" },
         {
-          "path": "M541 634 L552 644 L559 647 L558 650 L549 648 L538 638 L541 634",
+          "path": "M1265 468 L1279 466 L1280 481 L1266 483 L1265 468",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#8d4a32"
+        },
+        {
+          "path": "M1271 454 L1276 460 L1280 461 L1280 463 L1275 462 L1269 456 L1271 454",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#1c5a58"
         },
         {
-          "path": "M561 648 L560 650 L558 651 L557 649 L557 647 L558 646 L560 647 L561 648",
+          "path": "M1281 462 L1281 463 L1280 463 L1279 463 L1279 462 L1280 461 L1281 461 L1281 462",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#ecd3b0"
         },
         {
-          "path": "M548 656 L555 668 L552 684 L548 683 L550 669 L542 660 L548 656",
+          "path": "M1274 466 L1278 473 L1276 481 L1274 481 L1275 473 L1271 468 L1274 466",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#4a3c30"
         },
         {
-          "path": "M547 680 L552 680 L557 682 L557 684 L547 684 L547 680",
+          "path": "M1274 479 L1277 479 L1279 481 L1279 482 L1274 482 L1274 479",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#33291f"
         },
         {
-          "path": "M548 656 L556 669 L553 685 L549 685 L550 670 L542 660 L548 656",
+          "path": "M1274 466 L1278 473 L1277 482 L1275 482 L1276 474 L1271 468 L1274 466",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#4a3c30"
         },
         {
-          "path": "M548 681 L553 681 L558 684 L558 686 L548 686 L548 681",
+          "path": "M1274 480 L1277 480 L1280 482 L1280 482 L1274 482 L1274 480",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#33291f"
         },
         {
-          "path": "M542 632 L537 635 L540 650 L537 668 L553 668 L550 650 L551 634 L547 632 L542 632",
+          "path": "M1271 454 L1268 455 L1270 463 L1269 473 L1277 473 L1275 463 L1276 455 L1274 454 L1271 454",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#23706e"
         },
-        { "path": "M543 628 L547 628 L547 634 L543 634 L543 628", "weight": 0.9, "stroke": "pen", "fill": "#ecd3b0" },
         {
-          "path": "M551 624 L550 628 L548 630 L545 631 L542 630 L540 628 L539 624 L540 621 L542 619 L545 618 L548 619 L550 621 L551 624",
+          "path": "M1272 451 L1274 451 L1274 454 L1272 454 L1272 451",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#ecd3b0"
         },
         {
-          "path": "M549 620 L545 616 L539 619 L538 626 L540 629 L542 624 L546 622 L549 620",
+          "path": "M1276 449 L1275 451 L1274 452 L1273 453 L1271 452 L1270 451 L1270 449 L1270 448 L1271 446 L1273 446 L1274 446 L1275 448 L1276 449",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#ecd3b0"
+        },
+        {
+          "path": "M1275 447 L1273 445 L1270 446 L1269 450 L1270 452 L1271 449 L1273 448 L1275 447",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#5b4330"
         },
         {
-          "path": "M552 635 L554 645 L561 647 L561 651 L551 648 L547 636 L552 635",
+          "path": "M1276 455 L1277 461 L1282 462 L1281 464 L1276 462 L1274 456 L1276 455",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#23706e"
         },
         {
-          "path": "M563 649 L562 651 L561 651 L559 650 L559 648 L561 647 L562 647 L563 649",
+          "path": "M1283 463 L1282 464 L1281 464 L1280 463 L1280 462 L1281 461 L1282 462 L1283 463",
           "weight": 0.9,
           "stroke": "pen",
           "fill": "#ecd3b0"
         },
-        { "path": "M540 540 L556 567 L540 594 L524 567 L540 540", "weight": 2, "stroke": "trim", "fill": "#9c462e" },
         {
-          "path": "M615 735 L610 737 L597 739 L578 741 L553 743 L522 744 L486 745 L447 746 L405 747 L362 747 L319 747 L277 746 L238 745 L202 744 L171 743 L146 741 L127 739 L114 737 L109 735",
+          "path": "M1270 396 L1280 412 L1270 428 L1260 412 L1270 396",
+          "weight": 2,
+          "stroke": "trim",
+          "fill": "#9c462e"
+        },
+        {
+          "path": "M1335 512 L1332 513 L1325 515 L1315 516 L1301 517 L1285 517 L1266 518 L1245 519 L1222 519 L1199 519 L1176 519 L1153 519 L1132 518 L1113 517 L1097 517 L1083 516 L1073 515 L1066 513 L1063 512",
           "weight": 1.5,
           "stroke": "trim"
         },
         {
-          "path": "M595 745 L590 747 L579 749 L561 751 L538 753 L509 754 L476 755 L440 756 L402 757 L362 757 L322 757 L284 756 L248 755 L215 754 L186 753 L163 751 L145 749 L134 747 L129 745",
+          "path": "M1322 518 L1319 519 L1313 521 L1304 522 L1292 523 L1277 523 L1259 524 L1240 525 L1220 525 L1199 525 L1178 525 L1158 525 L1139 524 L1121 523 L1106 523 L1094 522 L1085 521 L1079 519 L1076 518",
           "weight": 1.5,
           "stroke": "trim"
         },
         {
-          "path": "M575 755 L571 757 L560 759 L544 761 L522 763 L496 764 L466 765 L433 766 L398 767 L362 767 L326 767 L291 766 L258 765 L228 764 L202 763 L180 761 L164 759 L153 757 L149 755",
+          "path": "M1309 524 L1307 525 L1301 527 L1293 528 L1282 529 L1268 529 L1253 530 L1236 531 L1218 531 L1199 531 L1180 531 L1162 531 L1145 530 L1130 529 L1116 529 L1105 528 L1097 527 L1091 525 L1089 524",
           "weight": 1.5,
           "stroke": "trim"
         },
         {
-          "path": "M555 765 L551 767 L542 769 L527 771 L507 773 L484 774 L457 775 L427 776 L395 777 L362 777 L329 777 L297 776 L267 775 L240 774 L217 773 L197 771 L182 769 L173 767 L169 765",
+          "path": "M1296 530 L1294 531 L1289 533 L1282 534 L1272 535 L1260 535 L1247 536 L1231 537 L1215 537 L1199 537 L1183 537 L1167 537 L1151 536 L1138 535 L1126 535 L1116 534 L1109 533 L1104 531 L1102 530",
           "weight": 1.5,
           "stroke": "trim"
         },
-        { "at": [184, 819], "text": "Alun calls.", "size": 26, "italic": true },
-        { "at": [540, 819], "text": "Dai rides past.", "size": 26, "italic": true }
+        { "at": [1127, 569], "text": "Alun calls.", "size": 18, "italic": true },
+        { "at": [1270, 569], "text": "Dai rides past.", "size": 18, "italic": true }
       ]
     },
     {
       "name": "Father and son on opposing sides",
-      "locator": "Schellenberg · Parts 1 and 2",
-      "note": "Schellenberg reports two encounters. The arrows distinguish loyalties and give no direction of travel.",
-      "refs": [2],
+      "locator": "Chapter 15 · the armies below Brynnfell",
+      "note": "The arrows distinguish loyalties. Schellenberg counts the meeting at the river as well as the confrontation at the slope.",
+      "refs": [18, 2, 13],
       "marks": [
-        { "at": [1038, 603], "text": "Thorkell joins the Cyngael.", "size": 24, "italic": true },
-        { "path": "M1260 635 L816 635", "weight": 3, "stroke": "trim" },
-        { "path": "M850 623 L816 635 L850 647 L841 635 L850 623", "weight": 2, "stroke": "trim", "fill": "trim" },
-        { "path": "M816 700 L1260 700", "weight": 3, "stroke": "trim" },
+        { "at": [1199, 712], "text": "Thorkell guards the farm.", "size": 18, "italic": true },
+        { "path": "M1316 746 L1082 746", "weight": 3, "stroke": "trim" },
         {
-          "path": "M1226 688 L1260 700 L1226 712 L1235 700 L1226 688",
+          "path": "M1102 738 L1082 746 L1102 754 L1096 746 L1102 738",
           "weight": 2,
           "stroke": "trim",
           "fill": "trim"
         },
-        { "at": [1038, 748], "text": "Bern joins the mercenaries.", "size": 24, "italic": true },
-        { "at": [1038, 819], "text": "They meet twice as opponents.", "size": 26, "italic": false }
+        { "path": "M1082 798 L1316 798", "weight": 3, "stroke": "trim" },
+        {
+          "path": "M1296 790 L1316 798 L1296 806 L1302 798 L1296 790",
+          "weight": 2,
+          "stroke": "trim",
+          "fill": "trim"
+        },
+        { "at": [1199, 839], "text": "Bern rows for Jormsvik.", "size": 18, "italic": true },
+        { "at": [1199, 882], "text": "Twice they meet as foes.", "size": 17, "italic": false }
       ]
     }
   ],
   "bands": [
     {
       "id": "sons",
-      "label": "Owyn and his sons",
-      "left": 42,
-      "right": 682,
-      "top": 118,
-      "bottom": 864,
+      "label": "Cadyr and the two royal matches",
+      "left": 31,
+      "right": 1369,
+      "top": 94,
+      "bottom": 340,
+      "kind": "house"
+    },
+    { "id": "hall", "label": "Brynnfell", "left": 31, "right": 409, "top": 361, "bottom": 616, "kind": "house" },
+    {
+      "id": "sword",
+      "label": "The Volgan’s grandsons",
+      "left": 427,
+      "right": 775,
+      "top": 361,
+      "bottom": 616,
+      "kind": "house"
+    },
+    { "id": "tribute", "label": "Erlond", "left": 793, "right": 997, "top": 361, "bottom": 616, "kind": "house" },
+    {
+      "id": "water",
+      "label": "The first Ride",
+      "left": 1015,
+      "right": 1369,
+      "top": 361,
+      "bottom": 616,
       "kind": "house"
     },
     {
       "id": "family",
-      "label": "Bern and his parents",
-      "left": 718,
-      "right": 1358,
-      "top": 118,
-      "bottom": 864,
+      "label": "Rabady and the mainland",
+      "left": 31,
+      "right": 1035,
+      "top": 638,
+      "bottom": 909,
+      "kind": "house"
+    },
+    {
+      "id": "foes",
+      "label": "The second raid",
+      "left": 1053,
+      "right": 1369,
+      "top": 638,
+      "bottom": 909,
       "kind": "house"
     }
   ]
