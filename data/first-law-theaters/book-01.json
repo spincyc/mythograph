@@ -1,61 +1,309 @@
 {
   "title": "Best Served Cold",
   "series": "The Great Leveller",
-  "limits": "Monza Murcatto\u2019s revenge begins and ends at Fontezarmo. The journey takes in Westport, Sipani, Visserine, Puranti, Ospria and Talins. The settlement leaves Monza Grand Duchess of Talins. This view covers the Styrian campaign in panel A.",
+  "limits": "Follows Monza Murcatto from the balcony at Fontezarmo back to the room behind it, with her crew, the seven on her list and the few others who cross the country on their own business. The order comes from chapter guides. Street addresses, distances and dates on the road are not given there.",
   "sources": [
     "https://joeabercrombie.com/books/best-served-cold/",
     "https://firstlaw.fandom.com/wiki/Best_Served_Cold",
     "https://firstlaw.fandom.com/wiki/Styria",
-    "https://www.supersummary.com/best-served-cold/summary/",
+    "https://firstlaw.fandom.com/wiki/Benna_Murcatto_Saves_a_Life",
     "https://firstlaw.fandom.com/wiki/Talins_Again_Chapters_4",
-    "https://firstlaw.fandom.com/wiki/Caul_Shivers"
+    "https://firstlaw.fandom.com/wiki/Talins_Chapters_2",
+    "https://firstlaw.fandom.com/wiki/Talins_Chapters_3",
+    "https://firstlaw.fandom.com/wiki/Westport_Chapters_1",
+    "https://firstlaw.fandom.com/wiki/Westport_Chapters_2",
+    "https://firstlaw.fandom.com/wiki/Westport_Chapters_4",
+    "https://firstlaw.fandom.com/wiki/Sipani_Chapters_1",
+    "https://firstlaw.fandom.com/wiki/Sipani_Chapters_2",
+    "https://firstlaw.fandom.com/wiki/Sipani_Chapters_3",
+    "https://firstlaw.fandom.com/wiki/Sipani_Chapters_4",
+    "https://firstlaw.fandom.com/wiki/Visserine_Chapters_2",
+    "https://firstlaw.fandom.com/wiki/Visserine_Chapters_3",
+    "https://firstlaw.fandom.com/wiki/Visserine_Chapters_6",
+    "https://firstlaw.fandom.com/wiki/Puranti_Chapters_1",
+    "https://firstlaw.fandom.com/wiki/Puranti_Chapters_3",
+    "https://firstlaw.fandom.com/wiki/Puranti_Chapters_4",
+    "https://firstlaw.fandom.com/wiki/Ospria_Chapters_1",
+    "https://firstlaw.fandom.com/wiki/Ospria_Chapters_2",
+    "https://firstlaw.fandom.com/wiki/Ospria_Chapters_3",
+    "https://firstlaw.fandom.com/wiki/Talins_Again_Chapters_1",
+    "https://firstlaw.fandom.com/wiki/Talins_Again_Chapters_2",
+    "https://firstlaw.fandom.com/wiki/Talins_Again_Chapters_3",
+    "https://firstlaw.fandom.com/wiki/Puranti_Chapters_5",
+    "https://firstlaw.fandom.com/wiki/Talins_Chapters_1",
+    "https://firstlaw.fandom.com/wiki/Westport_Chapters_3",
+    "https://firstlaw.fandom.com/wiki/Caul_Shivers",
+    "https://firstlaw.fandom.com/wiki/Talins_Again_Chapters_5",
+    "https://firstlaw.fandom.com/wiki/Ospria_Chapters_4",
+    "https://firstlaw.fandom.com/wiki/Visserine_Chapters_1",
+    "https://firstlaw.fandom.com/wiki/Visserine_Chapters_5",
+    "https://firstlaw.fandom.com/wiki/Puranti_Chapters_2"
   ],
   "routes": [
     {
       "name": "Monza Murcatto",
+      "time": "579–580 AU",
       "stops": [
-        "Caprile",
-        "Talins",
         "Fontezarmo",
-        "Mountain Healer's Hut",
-        "Borletta",
-        "Westport",
-        "Sipani",
-        "Cardotti's House of Leisure",
-        "Visserine",
-        "Puranti",
-        "Ospria",
+        "The Healer’s House",
         "Talins",
+        "Gobba at the Anvil",
+        "Westport",
+        "Mauthis in His Bank",
+        "Sipani",
+        "Cardotti’s House of Leisure",
+        "Ario at the Window",
+        "Visserine",
+        "Ganmark under the Statue",
+        "Puranti",
+        "Carpi at the Mill",
+        "Ospria",
+        "Foscar in Cosca’s Tent",
+        "Talins",
+        "Orso in His Study",
         "Fontezarmo"
       ],
-      "note": "Betrayed at Fontezarmo, Monza survives. Her hunt for the men who killed Benna takes her from the fire at Cardotti\u2019s in Sipani to the fall of Visserine and the battle at Ospria. She returns to Fontezarmo to confront Orso and rules as Grand Duchess of Talins.",
+      "visits": [
+        {
+          "id": "monza/thrown",
+          "place": "Fontezarmo",
+          "label": "Thrown from the balcony",
+          "locator": "Prologue",
+          "note": "She rides up with her brother Benna to report a victory. Orso thinks her too popular. Benna is stabbed, she is throttled and stabbed, and both go over the balcony. She lands on Benna’s body and lives.",
+          "refs": [
+            0,
+            3
+          ],
+          "links": [
+            {
+              "label": "Orso betrays Monza",
+              "hash": "#first-law-timeline?event=fl-monza-betrayal"
+            }
+          ]
+        },
+        {
+          "id": "monza/healed",
+          "place": "The Healer’s House",
+          "label": "Put back together",
+          "locator": "Part I, Talins",
+          "note": "A stranger mends her. Only at the end does she learn that it was Shenkt, who meant to use her against Orso. Where his house stands is not given.",
+          "refs": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "monza/talins",
+          "place": "Talins",
+          "label": "Two men hired",
+          "locator": "Part I, Talins",
+          "note": "She saves Shivers from thieves, hires him, and calls in a favour from Sajaam, who lends her Friendly.",
+          "refs": [
+            5
+          ]
+        },
+        {
+          "id": "monza/gobba",
+          "place": "Gobba at the Anvil",
+          "label": "1. Gobba",
+          "locator": "Part I, Talins",
+          "note": "The man who held the wire round her neck is chained to an anvil in a smithy outside the crowd. She uses a hammer, starting with his hands.",
+          "refs": [
+            6
+          ]
+        },
+        {
+          "id": "monza/westport",
+          "place": "Westport",
+          "label": "A poisoner",
+          "locator": "Part II, Westport",
+          "note": "She hires Castor Morveer and his assistant Day. Her safe house looks across a lane at the bank.",
+          "refs": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "monza/mauthis",
+          "place": "Mauthis in His Bank",
+          "label": "2. Mauthis",
+          "locator": "Part II, Westport",
+          "note": "She stands in the banking hall as Mauthis drops. So do his clerks. Morveer has put poison on every ledger in the place, and she is angry that she was not told.",
+          "refs": [
+            9
+          ]
+        },
+        {
+          "id": "monza/sipani",
+          "place": "Sipani",
+          "label": "Vitari and Cosca",
+          "locator": "Part III, Sipani",
+          "note": "She takes on Vitari, finds Nicomo Cosca drunk in the street, and forces Carlot dan Eider to let her people into a masked ball.",
+          "refs": [
+            10,
+            11
+          ]
+        },
+        {
+          "id": "monza/ball",
+          "place": "Cardotti’s House of Leisure",
+          "label": "The wrong guest",
+          "locator": "Part III, Sipani",
+          "note": "She waits upstairs in a mask. The man with Ario is not his brother Foscar but the king of the Union.",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "id": "monza/ario",
+          "place": "Ario at the Window",
+          "label": "3. Prince Ario",
+          "locator": "Part III, Sipani",
+          "note": "She kills Ario and he goes out of the window. The fighting spreads through the house and it burns to the ground.",
+          "refs": [
+            12,
+            13
+          ],
+          "links": [
+            {
+              "label": "Fire at Cardotti’s",
+              "hash": "#first-law-timeline?event=fl-cardottis-fire"
+            }
+          ]
+        },
+        {
+          "id": "monza/visserine",
+          "place": "Visserine",
+          "label": "Into a siege",
+          "locator": "Part IV, Visserine",
+          "note": "The city is about to be attacked by Orso’s army, so few will look for her there. Duke Salier’s guards arrest her as a spy. Cosca talks her out of the cells, too late for Shivers’s eye.",
+          "refs": [
+            14,
+            15
+          ]
+        },
+        {
+          "id": "monza/ganmark",
+          "place": "Ganmark under the Statue",
+          "label": "4. General Ganmark",
+          "locator": "Part IV, Visserine",
+          "note": "He comes for the duke’s art and fights her among it. A great statue of a warrior comes down on him.",
+          "refs": [
+            16
+          ]
+        },
+        {
+          "id": "monza/puranti",
+          "place": "Puranti",
+          "label": "A bargain in the baths",
+          "locator": "Part V, Puranti",
+          "note": "She finds Duke Rogont in the old Bath-Hall and asks him for soldiers, to trap the man who took her company.",
+          "refs": [
+            17,
+            18
+          ]
+        },
+        {
+          "id": "monza/carpi",
+          "place": "Carpi at the Mill",
+          "label": "5. Faithful Carpi",
+          "locator": "Part V, Puranti",
+          "note": "She rides him down near a watermill. His cloak catches in the wheel and it drags him under. She tries to reach him and cannot.",
+          "refs": [
+            19
+          ]
+        },
+        {
+          "id": "monza/ospria",
+          "place": "Ospria",
+          "label": "The battle at the fords",
+          "locator": "Part VI, Ospria",
+          "note": "She leads a charge at the lower ford that holds Orso’s army until the Sipanese arrive.",
+          "refs": [
+            20,
+            21
+          ]
+        },
+        {
+          "id": "monza/foscar",
+          "place": "Foscar in Cosca’s Tent",
+          "label": "6. Count Foscar",
+          "locator": "Part VI, Ospria",
+          "note": "Cosca has him prisoner and offers him to her as a gift. She lets him live. Shivers kills him in front of her.",
+          "refs": [
+            22
+          ]
+        },
+        {
+          "id": "monza/crowned",
+          "place": "Talins",
+          "label": "Grand Duchess",
+          "locator": "Part VII, Talins",
+          "note": "Talins cheers her home and she is crowned. At Rogont’s own coronation the crown is poisoned. He dies with the other lords of Styria. Her gloves save her.",
+          "refs": [
+            23,
+            24
+          ]
+        },
+        {
+          "id": "monza/orso",
+          "place": "Orso in His Study",
+          "label": "7. Grand Duke Orso",
+          "locator": "Part VII, Talins",
+          "note": "She reaches him in the room where it began, with his guards dead and the fortress falling, and stabs him.",
+          "refs": [
+            25
+          ]
+        },
+        {
+          "id": "monza/home",
+          "place": "Fontezarmo",
+          "label": "Two months later",
+          "locator": "Part VII, Talins",
+          "note": "She rules Talins from his fortress and expects a child. She turns away the bank’s messenger.",
+          "refs": [
+            4
+          ],
+          "links": [
+            {
+              "label": "Monza governs Talins",
+              "hash": "#first-law-timeline?event=fl-talins-monza"
+            }
+          ]
+        }
+      ],
+      "note": "Monza Murcatto goes round Styria from city to city and kills, or sees killed, seven men who were in the room when her brother died.",
       "refs": [
         0,
         1,
-        2,
         3,
-        4
-      ],
-      "time": "579\u2013580 AU"
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
     },
     {
       "name": "Monza's Vengeance Crew",
-      "stops": [
-        "Borletta",
-        "Westport",
-        "Sipani",
-        "Cardotti's House of Leisure",
-        "Visserine",
-        "Puranti"
-      ],
-      "note": "Monza recruits Cosca, Friendly, Shivers, Morveer, Day and Vitari over the course of the hunt. After the fire in Sipani the group heads for Visserine. By Puranti, Cosca is presumed dead and the partnership between Day and Morveer ends.",
-      "refs": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "time": "579\u2013580 AU",
+      "time": "579–580 AU",
       "members": [
         "Monza Murcatto",
         "Caul Shivers",
@@ -64,212 +312,1243 @@
         "Castor Morveer",
         "Day",
         "Vitari"
+      ],
+      "stops": [
+        "Talins",
+        "Westport",
+        "Sipani",
+        "Cardotti’s House of Leisure",
+        "Visserine",
+        "Puranti"
+      ],
+      "visits": [
+        {
+          "id": "crew/talins",
+          "place": "Talins",
+          "label": "Three to begin with",
+          "locator": "Part I, Talins",
+          "note": "Monza, Shivers and Friendly.",
+          "refs": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "crew/westport",
+          "place": "Westport",
+          "label": "Five",
+          "locator": "Part II, Westport",
+          "note": "Morveer and Day join them for the banker.",
+          "refs": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "crew/sipani",
+          "place": "Sipani",
+          "label": "Seven",
+          "locator": "Part III, Sipani",
+          "note": "Vitari and Cosca make up the number, with twenty-five hired killers for the night.",
+          "refs": [
+            10,
+            11
+          ]
+        },
+        {
+          "id": "crew/ball",
+          "place": "Cardotti’s House of Leisure",
+          "label": "The ball",
+          "locator": "Part III, Sipani",
+          "note": "Nearly every part of the plan goes wrong, and the prince dies anyway.",
+          "refs": [
+            12,
+            13
+          ]
+        },
+        {
+          "id": "crew/visserine",
+          "place": "Visserine",
+          "label": "Cosca left behind",
+          "locator": "Part IV, Visserine",
+          "note": "They get out of the city believing Cosca dead.",
+          "refs": [
+            14,
+            16
+          ]
+        },
+        {
+          "id": "crew/puranti",
+          "place": "Puranti",
+          "label": "The company breaks up",
+          "locator": "Part V, Puranti",
+          "note": "Friendly leaves, Morveer kills Day and runs, and Vitari takes her pay and goes. Two are left.",
+          "refs": [
+            17,
+            18,
+            26
+          ]
+        }
+      ],
+      "note": "Seven people hunt seven. They gather one city at a time and come apart at Puranti.",
+      "refs": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        26
       ]
     },
     {
       "name": "Caul Shivers",
+      "time": "579–580 AU",
       "stops": [
-        "Caprile",
-        "Borletta",
+        "Talins",
+        "Gobba at the Anvil",
         "Westport",
         "Sipani",
-        "Cardotti's House of Leisure",
+        "Cardotti’s House of Leisure",
         "Visserine",
         "Puranti",
         "Ospria",
-        "Talins",
+        "Foscar in Cosca’s Tent",
         "Fontezarmo"
       ],
-      "note": "After the fire at Cardotti\u2019s in Sipani, Shivers loses an eye in captivity at Visserine. He kills the captive Foscar at Ospria and finally turns on Monza at Fontezarmo.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        5
+      "visits": [
+        {
+          "id": "shivers/arrives",
+          "place": "Talins",
+          "label": "Off the boat",
+          "locator": "Part I, Talins",
+          "note": "He lands in the rain, hopeful. Ten weeks later he is sleeping in a doorway.",
+          "refs": [
+            5,
+            27
+          ]
+        },
+        {
+          "id": "shivers/gobba",
+          "place": "Gobba at the Anvil",
+          "label": "The first silver",
+          "locator": "Part I, Talins",
+          "note": "He knocks Gobba cold and carries him to the smithy.",
+          "refs": [
+            6
+          ]
+        },
+        {
+          "id": "shivers/westport",
+          "place": "Westport",
+          "label": "Up the wall",
+          "locator": "Part II, Westport",
+          "note": "He climbs a column of the bank with a loop of rope while Monza distracts the guards.",
+          "refs": [
+            8,
+            28
+          ]
+        },
+        {
+          "id": "shivers/sipani",
+          "place": "Sipani",
+          "label": "Hiring bad men",
+          "locator": "Part III, Sipani",
+          "note": "He helps to pick the entertainers for the ball.",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "id": "shivers/ball",
+          "place": "Cardotti’s House of Leisure",
+          "label": "The fight that was meant to be pretend",
+          "locator": "Part III, Sipani",
+          "note": "He plays the Bloody-Nine in a mock duel. The other man has a grudge and means it.",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "id": "shivers/eye",
+          "place": "Visserine",
+          "label": "His eye",
+          "locator": "Part IV, Visserine",
+          "note": "In the cells under the palace he tells the truth and is not believed. An iron burns out his left eye.",
+          "refs": [
+            15
+          ]
+        },
+        {
+          "id": "shivers/puranti",
+          "place": "Puranti",
+          "label": "The bait",
+          "locator": "Part V, Puranti",
+          "note": "He walks into Carpi’s camp and offers to sell Monza, which draws Carpi out.",
+          "refs": [
+            17,
+            18,
+            29
+          ]
+        },
+        {
+          "id": "shivers/ospria",
+          "place": "Ospria",
+          "label": "Pulled from the river",
+          "locator": "Part VI, Ospria",
+          "note": "He drags Monza out of the water in the battle. Afterwards Eider works on him to kill her.",
+          "refs": [
+            21,
+            22
+          ]
+        },
+        {
+          "id": "shivers/foscar",
+          "place": "Foscar in Cosca’s Tent",
+          "label": "Foscar",
+          "locator": "Part VI, Ospria",
+          "note": "Monza spares the young man. He does not.",
+          "refs": [
+            22
+          ]
+        },
+        {
+          "id": "shivers/fontezarmo",
+          "place": "Fontezarmo",
+          "label": "Turned on her, and let go",
+          "locator": "Part VII, Talins",
+          "note": "In the last assault he raises his axe against Monza. Friendly knocks him off a balcony. She frees him from the dungeon later and he goes home to the North.",
+          "refs": [
+            25,
+            29,
+            30
+          ]
+        }
       ],
-      "time": "579\u2013580 AU"
+      "note": "He comes to Styria to be a better man and goes home a worse one.",
+      "refs": [
+        5,
+        6,
+        8,
+        11,
+        12,
+        15,
+        17,
+        18,
+        21,
+        22,
+        25,
+        27,
+        28,
+        29,
+        30
+      ]
     },
     {
       "name": "Nicomo Cosca",
+      "time": "579–580 AU",
       "stops": [
-        "Talins",
-        "Borletta",
-        "Westport",
         "Sipani",
-        "Cardotti's House of Leisure",
+        "Cardotti’s House of Leisure",
         "Visserine",
+        "Puranti",
         "Ospria",
-        "Talins",
-        "Fontezarmo"
+        "Fontezarmo",
+        "Musselia"
       ],
-      "note": "Cosca is left for dead after the fight with Ganmark in Visserine. He recovers command of the Thousand Swords, sits out the battle at Ospria and helps Monza besiege Fontezarmo.",
+      "visits": [
+        {
+          "id": "cosca/gutter",
+          "place": "Sipani",
+          "label": "Found drunk",
+          "locator": "Part III, Sipani",
+          "note": "Monza and Vitari pick him out of the street.",
+          "refs": [
+            10
+          ]
+        },
+        {
+          "id": "cosca/ball",
+          "place": "Cardotti’s House of Leisure",
+          "label": "Master of ceremonies",
+          "locator": "Part III, Sipani",
+          "note": "He runs the evening in a tall hat and shuts the gates when the princes are in.",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "id": "cosca/visserine",
+          "place": "Visserine",
+          "label": "Here for dinner",
+          "locator": "Part IV, Visserine",
+          "note": "He walks up to the palace and announces himself, and the duke lets him in. He is run through in the last fight and left for dead.",
+          "refs": [
+            15,
+            16
+          ]
+        },
+        {
+          "id": "cosca/puranti",
+          "place": "Puranti",
+          "label": "Captain general again",
+          "locator": "Part V, Puranti",
+          "note": "He had been carried to a surgeon by soldiers who took him for one of their own. The Thousand Swords take him back, and he signs them up with Orso.",
+          "refs": [
+            26
+          ]
+        },
+        {
+          "id": "cosca/ospria",
+          "place": "Ospria",
+          "label": "The army that does not move",
+          "locator": "Part VI, Ospria",
+          "note": "He takes money not to attack and lets the battle go by until the winner is plain.",
+          "refs": [
+            20,
+            21
+          ]
+        },
+        {
+          "id": "cosca/fontezarmo",
+          "place": "Fontezarmo",
+          "label": "The siege",
+          "locator": "Part VII, Talins",
+          "note": "He brings down the outer wall with a mine, sees the fortress taken, and finishes Morveer.",
+          "refs": [
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "id": "cosca/musselia",
+          "place": "Musselia",
+          "label": "A prison with nobody in it",
+          "locator": "Part VII, Talins",
+          "note": "He walks Friendly back to Safety. It has been abandoned.",
+          "refs": [
+            30
+          ]
+        }
+      ],
+      "note": "A famous captain whom Monza once betrayed. She finds him in a gutter, and by the end he has his old company back.",
       "refs": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "time": "579\u2013580 AU"
+        10,
+        12,
+        15,
+        16,
+        20,
+        21,
+        23,
+        24,
+        25,
+        26,
+        30
+      ]
     },
     {
       "name": "Friendly",
+      "time": "579–580 AU",
       "stops": [
-        "Borletta",
+        "Talins",
+        "Gobba at the Anvil",
         "Westport",
-        "Sipani",
-        "Cardotti's House of Leisure",
+        "Cardotti’s House of Leisure",
         "Visserine",
         "Puranti",
         "Ospria",
-        "Talins",
-        "Fontezarmo"
+        "Fontezarmo",
+        "Musselia"
       ],
-      "note": "The former convict follows Monza through Styria. At Fontezarmo he intervenes when Shivers turns on her.",
+      "visits": [
+        {
+          "id": "friendly/talins",
+          "place": "Talins",
+          "label": "Lent by Sajaam",
+          "locator": "Part I, Talins",
+          "note": "He has been following the meeting without being seen.",
+          "refs": [
+            5
+          ]
+        },
+        {
+          "id": "friendly/gobba",
+          "place": "Gobba at the Anvil",
+          "label": "The two guards",
+          "locator": "Part I, Talins",
+          "note": "He walks up to Gobba’s guards and kills both.",
+          "refs": [
+            6
+          ]
+        },
+        {
+          "id": "friendly/westport",
+          "place": "Westport",
+          "label": "Counting the patrols",
+          "locator": "Part II, Westport",
+          "note": "He watches the bank’s guards go round and lowers the poisoners through the skylight.",
+          "refs": [
+            8,
+            28
+          ]
+        },
+        {
+          "id": "friendly/ball",
+          "place": "Cardotti’s House of Leisure",
+          "label": "The dice table",
+          "locator": "Part III, Sipani",
+          "note": "A guest accuses him of using loaded dice. He kills the man in front of everyone.",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "id": "friendly/visserine",
+          "place": "Visserine",
+          "label": "Uniforms",
+          "locator": "Part IV, Visserine",
+          "note": "He and Cosca strip dead soldiers at the breach.",
+          "refs": [
+            14
+          ]
+        },
+        {
+          "id": "friendly/puranti",
+          "place": "Puranti",
+          "label": "Two goodbyes",
+          "locator": "Part V, Puranti",
+          "note": "He has had enough and starts for Talins. Cosca’s voice stops him before he is out of the city.",
+          "refs": [
+            17,
+            26
+          ]
+        },
+        {
+          "id": "friendly/ospria",
+          "place": "Ospria",
+          "label": "First sergeant",
+          "locator": "Part VI, Ospria",
+          "note": "He serves Cosca in the camp at the upper ford.",
+          "refs": [
+            21,
+            22
+          ]
+        },
+        {
+          "id": "friendly/fontezarmo",
+          "place": "Fontezarmo",
+          "label": "Over the balcony",
+          "locator": "Part VII, Talins",
+          "note": "He saves Monza from Shivers and the two fight through the kitchens.",
+          "refs": [
+            25
+          ]
+        },
+        {
+          "id": "friendly/musselia",
+          "place": "Musselia",
+          "label": "Safety",
+          "locator": "Part VII, Talins",
+          "note": "Monza has given him papers so that he can be locked up again. There is nobody left to do it.",
+          "refs": [
+            30
+          ]
+        }
+      ],
+      "note": "A convict who counts everything and was happier in prison.",
       "refs": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "time": "579\u2013580 AU"
+        5,
+        6,
+        8,
+        12,
+        14,
+        17,
+        21,
+        22,
+        25,
+        26,
+        28,
+        30
+      ]
     },
     {
       "name": "Castor Morveer",
+      "time": "579–580 AU",
       "stops": [
         "Westport",
-        "Sipani",
-        "Cardotti's House of Leisure",
+        "Mauthis in His Bank",
+        "Cardotti’s House of Leisure",
         "Visserine",
         "Puranti",
         "Talins",
         "Fontezarmo"
       ],
-      "note": "After Day\u2019s death near Puranti, Morveer defects to Orso. His attack at the coronation in Talins kills Rogont but spares Monza. Cosca catches up with him during the siege of Fontezarmo.",
-      "refs": [
-        0,
-        1,
-        2,
-        3
+      "visits": [
+        {
+          "id": "morveer/westport",
+          "place": "Westport",
+          "label": "Hired",
+          "locator": "Part II, Westport",
+          "note": "He paralyses Monza and Shivers to make a point about trust, then agrees his fee.",
+          "refs": [
+            7
+          ]
+        },
+        {
+          "id": "morveer/mauthis",
+          "place": "Mauthis in His Bank",
+          "label": "Every ledger",
+          "locator": "Part II, Westport",
+          "note": "One man was the target. The whole counting house pays for it.",
+          "refs": [
+            9,
+            28
+          ]
+        },
+        {
+          "id": "morveer/ball",
+          "place": "Cardotti’s House of Leisure",
+          "label": "Through the ceiling",
+          "locator": "Part III, Sipani",
+          "note": "He and Day drill holes in the attic floor for their blowpipes.",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "id": "morveer/visserine",
+          "place": "Visserine",
+          "label": "Outside the palace",
+          "locator": "Part IV, Visserine",
+          "note": "He and Vitari watch the others being carted in as prisoners.",
+          "refs": [
+            14,
+            15
+          ]
+        },
+        {
+          "id": "morveer/puranti",
+          "place": "Puranti",
+          "label": "The end of Day",
+          "locator": "Part V, Puranti",
+          "note": "In a barn outside the city Day tries to poison him. He has long been ready for that. He kills her and disappears.",
+          "refs": [
+            18,
+            26
+          ]
+        },
+        {
+          "id": "morveer/talins",
+          "place": "Talins",
+          "label": "Working for Orso",
+          "locator": "Part VI, Ospria",
+          "note": "Orso gives him seven names of his own. Later, shut in a storeroom with the new crown of Styria, he paints it with poison.",
+          "refs": [
+            23,
+            24,
+            31
+          ]
+        },
+        {
+          "id": "morveer/fontezarmo",
+          "place": "Fontezarmo",
+          "label": "Cosca’s wine",
+          "locator": "Part VII, Talins",
+          "note": "He poisons the wine in the camp, sure that Cosca will drink it. Cosca kills him.",
+          "refs": [
+            25
+          ]
+        }
       ],
-      "time": "579\u2013580 AU"
+      "note": "A poisoner with a low opinion of everyone else and a wish to be better known.",
+      "refs": [
+        7,
+        9,
+        12,
+        14,
+        15,
+        18,
+        23,
+        24,
+        25,
+        26,
+        28,
+        31
+      ]
     },
     {
       "name": "Day",
+      "time": "579–580 AU",
       "stops": [
         "Westport",
-        "Sipani",
-        "Cardotti's House of Leisure",
+        "Cardotti’s House of Leisure",
         "Visserine",
         "Puranti"
       ],
-      "note": "Morveer\u2019s apprentice joins the operation against the bank in Westport. She dies when her attempt to turn the tables on Morveer backfires near Puranti.",
-      "refs": [
-        0,
-        1,
-        2,
-        3
+      "visits": [
+        {
+          "id": "day/westport",
+          "place": "Westport",
+          "label": "The bank by night",
+          "locator": "Part II, Westport",
+          "note": "She goes in through the skylight with her master.",
+          "refs": [
+            7,
+            28
+          ]
+        },
+        {
+          "id": "day/ball",
+          "place": "Cardotti’s House of Leisure",
+          "label": "In the attic",
+          "locator": "Part III, Sipani",
+          "note": "She fires a blowpipe from above.",
+          "refs": [
+            10,
+            12
+          ]
+        },
+        {
+          "id": "day/visserine",
+          "place": "Visserine",
+          "label": "A word from Monza",
+          "locator": "Part IV, Visserine",
+          "note": "Monza tells her that her master would gladly hand her over to Orso. She is taken with Monza and Shivers.",
+          "refs": [
+            14,
+            15
+          ]
+        },
+        {
+          "id": "day/puranti",
+          "place": "Puranti",
+          "label": "Killed",
+          "locator": "Part V, Puranti",
+          "note": "She moves first and fails.",
+          "refs": [
+            18,
+            26
+          ]
+        }
       ],
-      "time": "579\u2013580 AU"
+      "note": "Morveer’s assistant, who is always eating.",
+      "refs": [
+        7,
+        10,
+        12,
+        14,
+        15,
+        18,
+        26,
+        28
+      ]
     },
     {
       "name": "Vitari",
+      "time": "579–580 AU",
       "stops": [
-        "Westport",
         "Sipani",
-        "Cardotti's House of Leisure",
+        "Cardotti’s House of Leisure",
         "Visserine",
-        "Ospria",
-        "Talins"
+        "Puranti",
+        "Affoia",
+        "Fontezarmo"
       ],
-      "note": "Coordinates espionage from Westport and Cardotti's House of Leisure before taking command of Monza's secret service in Talins.",
+      "visits": [
+        {
+          "id": "vitari/sipani",
+          "place": "Sipani",
+          "label": "At her door",
+          "locator": "Part III, Sipani",
+          "note": "She guesses what Monza is after and names a price.",
+          "refs": [
+            10
+          ]
+        },
+        {
+          "id": "vitari/ball",
+          "place": "Cardotti’s House of Leisure",
+          "label": "In the same dress",
+          "locator": "Part III, Sipani",
+          "note": "She waits for the princes beside Monza.",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "id": "vitari/visserine",
+          "place": "Visserine",
+          "label": "By the river",
+          "locator": "Part IV, Visserine",
+          "note": "She looks for a way into the palace.",
+          "refs": [
+            15
+          ]
+        },
+        {
+          "id": "vitari/puranti",
+          "place": "Puranti",
+          "label": "Paid off",
+          "locator": "Part V, Puranti",
+          "note": "With half of Styria after them, she takes what she is owed and goes.",
+          "refs": [
+            26
+          ]
+        },
+        {
+          "id": "vitari/affoia",
+          "place": "Affoia",
+          "label": "Her house",
+          "locator": "Part VI, Ospria",
+          "note": "She is at home with three red-haired children when their father, Shenkt, comes to the door.",
+          "refs": [
+            31
+          ]
+        },
+        {
+          "id": "vitari/fontezarmo",
+          "place": "Fontezarmo",
+          "label": "At the table",
+          "locator": "Part VII, Talins",
+          "note": "She is one of Monza’s counsellors.",
+          "refs": [
+            4
+          ]
+        }
+      ],
+      "note": "Once a torturer for the Union, now a seller of information with children to feed.",
       "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "579\u2013580 AU"
+        4,
+        10,
+        12,
+        15,
+        26,
+        31
+      ]
     },
     {
       "name": "Shenkt",
+      "time": "579–580 AU",
       "stops": [
-        "Fontezarmo",
-        "Mountain Healer's Hut",
-        "Westport",
-        "Sipani",
-        "Visserine",
-        "Talins"
+        "The Healer’s House",
+        "Talins",
+        "Puranti",
+        "Affoia",
+        "Fontezarmo"
       ],
-      "note": "Saves Monza below Fontezarmo's cliffs, nurses her back to lethal form at the Mountain Healer's Hut, and secretly dismantles Bayaz's Styrian puppets.",
+      "visits": [
+        {
+          "id": "shenkt/healer",
+          "place": "The Healer’s House",
+          "label": "The healer",
+          "locator": "Told in Part VII",
+          "note": "He mends Monza, meaning to use her. She gets away from him.",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "id": "shenkt/talins",
+          "place": "Talins",
+          "label": "He does not kneel",
+          "locator": "Part IV, Visserine",
+          "note": "Orso pays him a very large fee to find Ario’s killer. He goes to Sajaam’s smoke house and kills everyone there but one.",
+          "refs": [
+            32,
+            33
+          ]
+        },
+        {
+          "id": "shenkt/puranti",
+          "place": "Puranti",
+          "label": "Five assassins",
+          "locator": "Part V, Puranti",
+          "note": "He offers to share the work with five others who have been hired, then kills them.",
+          "refs": [
+            34
+          ]
+        },
+        {
+          "id": "shenkt/affoia",
+          "place": "Affoia",
+          "label": "Home",
+          "locator": "Part VI, Ospria",
+          "note": "He visits his children.",
+          "refs": [
+            31
+          ]
+        },
+        {
+          "id": "shenkt/fontezarmo",
+          "place": "Fontezarmo",
+          "label": "In the kitchens",
+          "locator": "Part VII, Talins",
+          "note": "He throws Shivers across a room, and Monza learns who he is.",
+          "refs": [
+            4,
+            25
+          ]
+        }
+      ],
+      "note": "Hired by Orso to kill the woman whose life he saved. He is working against Orso and the bank behind him.",
       "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "579\u2013580 AU"
+        4,
+        25,
+        31,
+        32,
+        33,
+        34
+      ]
     },
     {
       "name": "Grand Duke Orso",
+      "time": "579–580 AU",
       "stops": [
+        "Fontezarmo",
         "Talins",
-        "Fontezarmo"
+        "Orso in His Study"
       ],
-      "note": "Orso orders the deaths of Monza and Benna at Fontezarmo. He survives the defeats of Ganmark at Visserine and Foscar at Ospria, only to face Monza in his study at Fontezarmo.",
+      "visits": [
+        {
+          "id": "orso/balcony",
+          "place": "Fontezarmo",
+          "label": "The order",
+          "locator": "Prologue",
+          "note": "He thanks her, leads her on to the balcony and steps aside.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "orso/talins",
+          "place": "Talins",
+          "label": "Hiring killers",
+          "locator": "Part VI, Ospria",
+          "note": "He gives Morveer seven names. The Union can send him no help.",
+          "refs": [
+            31,
+            32
+          ]
+        },
+        {
+          "id": "orso/study",
+          "place": "Orso in His Study",
+          "label": "The last name",
+          "locator": "Part VII, Talins",
+          "note": "He is killed in his study.",
+          "refs": [
+            25
+          ]
+        }
+      ],
+      "note": "He is one season away from being king of all Styria when he decides that Monza is a danger to him.",
       "refs": [
-        0,
-        1,
-        2,
-        3
+        3,
+        25,
+        31,
+        32
+      ]
+    },
+    {
+      "name": "Prince Ario",
+      "time": "579–580 AU",
+      "stops": [
+        "Fontezarmo",
+        "Sipani",
+        "Cardotti’s House of Leisure",
+        "Ario at the Window"
       ],
-      "time": "579\u2013580 AU"
+      "visits": [
+        {
+          "id": "ario/balcony",
+          "place": "Fontezarmo",
+          "label": "The knife",
+          "locator": "Prologue",
+          "note": "He stabs Benna.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "ario/sipani",
+          "place": "Sipani",
+          "label": "The peace conference",
+          "locator": "Part III, Sipani",
+          "note": "He rides in with his brother for his father.",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "id": "ario/ball",
+          "place": "Cardotti’s House of Leisure",
+          "label": "The ball",
+          "locator": "Part III, Sipani",
+          "note": "His own lover has arranged it.",
+          "refs": [
+            10,
+            12
+          ]
+        },
+        {
+          "id": "ario/dies",
+          "place": "Ario at the Window",
+          "label": "Out of the window",
+          "locator": "Part III, Sipani",
+          "note": "Monza kills him.",
+          "refs": [
+            12,
+            13
+          ]
+        }
+      ],
+      "note": "Orso’s heir. He put the knife in Benna’s neck.",
+      "refs": [
+        3,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "name": "Count Foscar",
+      "time": "579–580 AU",
+      "stops": [
+        "Fontezarmo",
+        "Sipani",
+        "Ospria",
+        "Foscar in Cosca’s Tent"
+      ],
+      "visits": [
+        {
+          "id": "foscar/balcony",
+          "place": "Fontezarmo",
+          "label": "He runs",
+          "locator": "Prologue",
+          "note": "He cannot watch.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "foscar/sipani",
+          "place": "Sipani",
+          "label": "The parade",
+          "locator": "Part III, Sipani",
+          "note": "He is expected at Cardotti’s. Someone else comes in his place.",
+          "refs": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": "foscar/ospria",
+          "place": "Ospria",
+          "label": "In command",
+          "locator": "Part VI, Ospria",
+          "note": "He leads his father’s army to the fords and loses.",
+          "refs": [
+            20,
+            21
+          ]
+        },
+        {
+          "id": "foscar/dies",
+          "place": "Foscar in Cosca’s Tent",
+          "label": "Killed all the same",
+          "locator": "Part VI, Ospria",
+          "note": "He begs, and Monza gives way. Shivers does not.",
+          "refs": [
+            22
+          ]
+        }
+      ],
+      "note": "Orso’s younger son. He ran from the room in horror and had no part in the killing.",
+      "refs": [
+        3,
+        11,
+        12,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "name": "General Ganmark",
+      "time": "579–580 AU",
+      "stops": [
+        "Fontezarmo",
+        "Visserine",
+        "Ganmark under the Statue"
+      ],
+      "visits": [
+        {
+          "id": "ganmark/balcony",
+          "place": "Fontezarmo",
+          "label": "The sword",
+          "locator": "Prologue",
+          "note": "He runs Benna through.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "ganmark/visserine",
+          "place": "Visserine",
+          "label": "The siege",
+          "locator": "Part IV, Visserine",
+          "note": "He takes the city for Orso and goes to the palace for its collection.",
+          "refs": [
+            14,
+            16
+          ]
+        },
+        {
+          "id": "ganmark/dies",
+          "place": "Ganmark under the Statue",
+          "label": "The statue",
+          "locator": "Part IV, Visserine",
+          "note": "Crushed as he fights Monza.",
+          "refs": [
+            16
+          ]
+        }
+      ],
+      "note": "Orso’s general and a fine swordsman, with a love of pictures and statues.",
+      "refs": [
+        3,
+        14,
+        16
+      ]
+    },
+    {
+      "name": "Faithful Carpi",
+      "time": "579–580 AU",
+      "stops": [
+        "Fontezarmo",
+        "Puranti",
+        "Carpi at the Mill"
+      ],
+      "visits": [
+        {
+          "id": "carpi/balcony",
+          "place": "Fontezarmo",
+          "label": "The second blade",
+          "locator": "Prologue",
+          "note": "He strikes at her throat and hits her ribs.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "carpi/puranti",
+          "place": "Puranti",
+          "label": "Drawn out",
+          "locator": "Part V, Puranti",
+          "note": "He follows Shivers to the barn and finds Rogont’s soldiers there.",
+          "refs": [
+            18
+          ]
+        },
+        {
+          "id": "carpi/dies",
+          "place": "Carpi at the Mill",
+          "label": "The wheel",
+          "locator": "Part V, Puranti",
+          "note": "Drowned.",
+          "refs": [
+            19
+          ]
+        }
+      ],
+      "note": "Monza’s second, who took her place at the head of the Thousand Swords. He says that Orso gave him no choice.",
+      "refs": [
+        3,
+        18,
+        19
+      ]
+    },
+    {
+      "name": "Gobba",
+      "time": "579 AU",
+      "stops": [
+        "Fontezarmo",
+        "Gobba at the Anvil"
+      ],
+      "visits": [
+        {
+          "id": "gobba/balcony",
+          "place": "Fontezarmo",
+          "label": "The wire",
+          "locator": "Prologue",
+          "note": "He holds it round her neck.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "gobba/dies",
+          "place": "Gobba at the Anvil",
+          "label": "The hammer",
+          "locator": "Part I, Talins",
+          "note": "The first to die.",
+          "refs": [
+            6
+          ]
+        }
+      ],
+      "note": "Orso’s bodyguard.",
+      "refs": [
+        3,
+        6
+      ]
+    },
+    {
+      "name": "Mauthis",
+      "time": "579–580 AU",
+      "stops": [
+        "Fontezarmo",
+        "Mauthis in His Bank"
+      ],
+      "visits": [
+        {
+          "id": "mauthis/balcony",
+          "place": "Fontezarmo",
+          "label": "He watches",
+          "locator": "Prologue",
+          "note": "He looks on without a word.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "mauthis/dies",
+          "place": "Mauthis in His Bank",
+          "label": "In his own bank",
+          "locator": "Part II, Westport",
+          "note": "He meets her eye as he dies.",
+          "refs": [
+            8,
+            9
+          ]
+        }
+      ],
+      "note": "Valint and Balk’s man with Orso.",
+      "refs": [
+        3,
+        8,
+        9
+      ]
     },
     {
       "name": "Rogont",
+      "time": "579–580 AU",
       "stops": [
+        "Sipani",
         "Puranti",
         "Ospria",
         "Talins"
       ],
-      "note": "The Duke of Ospria wins Monza\u2019s support and defeats Foscar at Ospria. Rogont dies at his own coronation in Talins.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4
+      "visits": [
+        {
+          "id": "rogont/sipani",
+          "place": "Sipani",
+          "label": "The peace conference",
+          "locator": "Part III, Sipani",
+          "note": "He rides in the parade with what is left of the League of Eight.",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "id": "rogont/puranti",
+          "place": "Puranti",
+          "label": "The Bath-Hall",
+          "locator": "Part V, Puranti",
+          "note": "Monza tells him to his face that he comes late on purpose.",
+          "refs": [
+            17
+          ]
+        },
+        {
+          "id": "rogont/ospria",
+          "place": "Ospria",
+          "label": "He wins",
+          "locator": "Part VI, Ospria",
+          "note": "The Sipanese come in on his side, and he thinks of making himself king.",
+          "refs": [
+            20,
+            21,
+            22
+          ]
+        },
+        {
+          "id": "rogont/talins",
+          "place": "Talins",
+          "label": "King for a moment",
+          "locator": "Part VII, Talins",
+          "note": "He is crowned and the crown kills him.",
+          "refs": [
+            24
+          ]
+        }
       ],
-      "time": "579\u2013580 AU"
+      "note": "Duke of Ospria, who is always late to help his friends.",
+      "refs": [
+        11,
+        17,
+        20,
+        21,
+        22,
+        24
+      ]
     },
     {
       "name": "Carlot dan Eider",
+      "time": "579–580 AU",
       "stops": [
         "Sipani",
-        "Cardotti's House of Leisure",
-        "Nicante"
+        "Ospria"
       ],
-      "note": "Works as banker Mauthis's mistress at Cardotti's House of Leisure, survives the inferno, and takes ship from Styria to disappear westward.",
+      "visits": [
+        {
+          "id": "eider/sipani",
+          "place": "Sipani",
+          "label": "Caught",
+          "locator": "Part III, Sipani",
+          "note": "Day pricks her with a pin and Monza tells her that it was poisoned. It was not.",
+          "refs": [
+            10,
+            13
+          ]
+        },
+        {
+          "id": "eider/ospria",
+          "place": "Ospria",
+          "label": "Beside Shivers",
+          "locator": "Part VI, Ospria",
+          "note": "She sits down next to him at dinner and tells him things about Monza.",
+          "refs": [
+            20,
+            22
+          ]
+        }
+      ],
+      "note": "A spy for the Union who lands on her feet again.",
       "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "579\u2013580 AU"
-    },
-    {
-      "name": "General Ganmark",
-      "stops": [
-        "Talins",
-        "Fontezarmo",
-        "Visserine"
-      ],
-      "note": "After taking part in the betrayal at Fontezarmo, Ganmark leads Orso\u2019s siege of Visserine. He dies in Salier\u2019s gallery during the fight with Monza and Cosca.",
-      "refs": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "time": "579\u2013580 AU"
+        10,
+        13,
+        20,
+        22
+      ]
     }
   ]
 }

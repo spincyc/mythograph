@@ -59,7 +59,7 @@ Tul Duru’s route skips his assignment at Uffrith’s main gate and carries him
 <a id="reading-035"></a>
 ### Best Served Cold
 
-[Record](../../data/first-law-theaters/book-01.json#L42) · [View](../../atlas/reader/journeys-ui.js) · [Wave 41](../../research/verification-v6/kingdoms.md#first-law) · [Wave 42](../../research/verification-v7/kingdoms.md#first-law)
+[Record](../../data/first-law-theaters/book-01.json) · [View](../../atlas/reader/journeys-ui.js) · [Wave 41](../../research/verification-v6/kingdoms.md#first-law) · [Wave 42](../../research/verification-v7/kingdoms.md#first-law)
 
 Checks [4 correct · partial](../../research/verification-v7/kingdoms.md#first-law-4), [5 correct · partial](../../research/verification-v7/kingdoms.md#first-law-5)
 
@@ -89,7 +89,7 @@ The three timeline stops separate Whirrun’s death from the struggle for power.
 <a id="reading-037"></a>
 ### Red Country
 
-[Record](../../data/first-law-theaters/book-03.json#L41) · [View](../../data/first-law/book-06.json) · [Wave 41](../../research/verification-v6/kingdoms.md#first-law) · [Wave 42](../../research/verification-v7/kingdoms.md#first-law)
+[Record](../../data/first-law-theaters/book-03.json) · [View](../../data/first-law/book-06.json) · [Wave 41](../../research/verification-v6/kingdoms.md#first-law) · [Wave 42](../../research/verification-v7/kingdoms.md#first-law)
 
 Checks [7 correct · partial](../../research/verification-v7/kingdoms.md#first-law-7)
 

@@ -1,7 +1,7 @@
 {
   "title": "Sharp Ends",
   "series": "The Great Leveller",
-  "limits": "Selected locations from the thirteen stories in Sharp Ends, ending in spring 592 AU. Shev and Javre\u2019s routes use the cities named in the story headings. The Sipani episode is shown at city level.",
+  "limits": "Thirteen stories. Only those set in a place on this sheet are here. The stories in the North, on the road and in the Near Country before 590 AU are left out, among them “The Fool Jobs”, “Some Desperado” and “Yesterday, Near a Village Called Barden”.",
   "sources": [
     "https://joeabercrombie.com/books/sharp-ends/",
     "https://firstlaw.fandom.com/wiki/Sharp_Ends",
@@ -14,170 +14,155 @@
   "routes": [
     {
       "name": "Shevedieh",
+      "aliases": [
+        "Shev"
+      ],
+      "time": "Autumn 573 – Spring 592 AU",
       "stops": [
         "Westport",
         "Talins",
         "Sipani"
       ],
-      "note": "Shev and Javre meet in Westport. Later stories take them to Talins and finally to Sipani in \u201cTough Times All Over\u201d. The route skips stories set outside these cities.",
+      "visits": [
+        {
+          "id": "shev/small",
+          "place": "Westport",
+          "label": "Small Kindnesses",
+          "locator": "Autumn 573",
+          "note": "Shev finds Javre unconscious on the step of her smoke house. By the end of the story the smoke house has burned down and they are running.",
+          "refs": [
+            1,
+            2
+          ],
+          "links": [
+            {
+              "label": "Shev meets Javre",
+              "hash": "#first-law-timeline?event=fl-small-kindnesses"
+            }
+          ]
+        },
+        {
+          "id": "shev/crowd",
+          "place": "Talins",
+          "label": "Three’s a Crowd",
+          "locator": "Autumn 587",
+          "note": "Carcolf disappears on the day that Jappo is crowned, and Shev asks Javre for help after a quarrel.",
+          "refs": [
+            1,
+            2
+          ],
+          "links": [
+            {
+              "label": "Carcolf disappears",
+              "hash": "#first-law-timeline?event=fl-crowd"
+            }
+          ]
+        },
+        {
+          "id": "shev/tough",
+          "place": "Sipani",
+          "label": "Tough Times All Over",
+          "locator": "Spring 592",
+          "note": "Shev steals back a parcel that has been through a great many hands in one night.",
+          "refs": [
+            2,
+            3,
+            5
+          ],
+          "links": [
+            {
+              "label": "The Sipani parcel",
+              "hash": "#first-law-timeline?event=fl-tough-times"
+            }
+          ]
+        }
+      ],
+      "note": "She says that she is the best thief in Styria. Stories set outside these three cities are skipped.",
       "refs": [
-        0,
         1,
         2,
         3,
-        4,
         5
-      ],
-      "time": "Autumn 573 \u2013 Spring 592 AU"
+      ]
     },
     {
       "name": "Shev & Javre's Misadventures",
+      "time": "Autumn 573 – Spring 592 AU",
+      "members": [
+        "Shevedieh",
+        "Javre"
+      ],
       "stops": [
         "Westport",
         "Talins",
         "Sipani"
       ],
-      "note": "Shev and Javre meet in Westport. Later stories take them to Talins and finally to Sipani in \u201cTough Times All Over\u201d. The route skips stories set outside these cities.",
+      "note": "Shev and Javre meet in Westport. Later stories take them to Talins and to Sipani.",
       "refs": [
-        0,
         1,
         2,
         3,
         4,
         5
-      ],
-      "time": "Autumn 573 \u2013 Spring 592 AU",
-      "members": [
-        "Shevedieh",
-        "Javre"
       ]
     },
     {
       "name": "Javre",
+      "time": "Autumn 573 – Spring 592 AU",
       "stops": [
         "Westport",
         "Talins",
         "Sipani"
       ],
-      "note": "Shev and Javre meet in Westport. Later stories take them to Talins and finally to Sipani in \u201cTough Times All Over\u201d. The route skips stories set outside these cities.",
+      "note": "The Lioness of Hoskopp, who is followed everywhere by women from her temple sent to bring her back or kill her.",
       "refs": [
-        0,
         1,
         2,
         3,
-        4,
-        5
-      ],
-      "time": "Autumn 573 \u2013 Spring 592 AU"
-    },
-    {
-      "name": "Shy South",
-      "stops": [
-        "Squaredeal",
-        "Averstock",
-        "Ghost Country"
-      ],
-      "note": "In 'Some Desperado' (584 AU), flees her old outlaw gang across the Near Country into the red-rock canyons of Ghost Country.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "584 AU"
+        4
+      ]
     },
     {
       "name": "Nicomo Cosca",
+      "time": "Summer 590 AU",
       "stops": [
-        "Averstock",
-        "Squaredeal"
+        "Averstock"
       ],
-      "note": "In 'Freedom!' (590 AU), stages a self-aggrandizing liberation of Averstock and Squaredeal for Sworbreck's notebook.",
+      "note": "“Freedom!” is Sworbreck’s account of what the company did at Averstock, and makes a hero of him.",
       "refs": [
-        0,
-        1
-      ],
-      "time": "590 AU"
+        1,
+        4
+      ]
     },
     {
       "name": "Friendly",
+      "time": "Spring 592 AU",
       "stops": [
         "Sipani"
       ],
-      "note": "In \u201cTough Times All Over\u201d, Friendly takes the parcel from the man who robbed Carcolf in Sipani.",
+      "note": "In “Tough Times All Over” he takes the parcel from the man who robbed Carcolf.",
       "refs": [
         0,
         1,
         3,
         4
-      ],
-      "time": "Spring 592 AU"
+      ]
     },
     {
       "name": "Monza Murcatto",
+      "time": "Spring 580 AU (story heading)",
       "stops": [
         "Westport",
-        "Sipani"
+        "Cardotti’s House of Leisure"
       ],
-      "note": "\u201cWrong Place, Wrong Time\u201d opens in Westport in spring 580. It follows bystanders caught in Monza\u2019s revenge, including a victim of the fire at Cardotti\u2019s in Sipani.",
+      "note": "“Wrong Place, Wrong Time” is about people who happen to be near her revenge, among them a clerk in the Westport bank and a woman at Cardotti’s.",
       "refs": [
         0,
         1,
         3,
         4,
         6
-      ],
-      "time": "Spring 580 AU (story heading)"
-    },
-    {
-      "name": "Curnden Craw",
-      "stops": [
-        "Northern Camp",
-        "Northern Woods"
-      ],
-      "note": "In 'The Fool Jobs' (574 AU), leads an eccentric band of Northmen through northern forests on a perilous retrieval.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "574 AU"
-    },
-    {
-      "name": "Whirrun of Bligh",
-      "stops": [
-        "Northern Camp",
-        "Northern Woods"
-      ],
-      "note": "Joins Curnden Craw's fool job in 574 AU carrying the Father of Swords.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "574 AU"
-    },
-    {
-      "name": "Bremer dan Gorst",
-      "stops": [
-        "Barden",
-        "Union Camp"
-      ],
-      "note": "In 'Yesterday, Near a Village Called Barden' (584 AU), rides along the muddy Angland approach toward Osrung before the great battle.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "584 AU"
-    },
-    {
-      "name": "Corporal Tunny",
-      "stops": [
-        "Barden",
-        "Union Camp"
-      ],
-      "note": "Drills raw Union recruits near Barden on the eve of the Battle of Osrung.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "584 AU"
+      ]
     }
   ]
 }

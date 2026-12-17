@@ -1,274 +1,1766 @@
 {
   "title": "Red Country",
   "series": "The Great Leveller",
-  "limits": "Frontier campaign chart of the Near and Far Country (Panel C, 590 AU): Shy South and Logen Ninefingers (alias Lamb) tracking kidnapped children from South Farmstead, Squaredeal, and Averstock across Sictus Crossing and the Sokwaya River into Crease, Ghost Country, Beacon, and the Dragon People's geothermal stronghold of Ashranc.",
+  "limits": "Follows the search from a burned farm in the Near Country to Ashranc and home again in 590 AU. It rests on the wiki’s summary and pages on the people, with the publisher’s extracts for the opening chapters. The way out and the way home are drawn as one road.",
   "sources": [
     "https://joeabercrombie.com/books/red-country/",
     "https://firstlaw.fandom.com/wiki/Red_Country",
     "https://firstlaw.fandom.com/wiki/Far_Country",
-    "https://www.supersummary.com/red-country/summary/",
+    "https://firstlaw.fandom.com/wiki/Near_Country",
+    "https://www.hachette.co.uk/extract/2012/10/15/red-country-chapter-one/",
+    "https://firstlaw.fandom.com/wiki/Shy_South",
+    "https://www.hachette.co.uk/extract/2012/10/17/red-country-chapter-three/",
+    "https://firstlaw.fandom.com/wiki/Averstock",
     "https://firstlaw.fandom.com/wiki/Logen_Ninefingers",
-    "https://firstlaw.fandom.com/wiki/Caul_Shivers"
+    "https://firstlaw.fandom.com/wiki/Temple",
+    "https://firstlaw.fandom.com/wiki/Leef",
+    "https://firstlaw.fandom.com/wiki/Dab_Sweet",
+    "https://firstlaw.fandom.com/wiki/Crease",
+    "https://firstlaw.fandom.com/wiki/Waerdinur",
+    "https://firstlaw.fandom.com/wiki/Grega_Cantliss",
+    "https://firstlaw.fandom.com/wiki/Ro_South",
+    "https://firstlaw.fandom.com/wiki/Corlin",
+    "https://firstlaw.fandom.com/wiki/Caul_Shivers",
+    "https://firstlaw.fandom.com/wiki/Nicomo_Cosca",
+    "https://firstlaw.fandom.com/wiki/Spillion_Sworbreck",
+    "https://firstlaw.fandom.com/wiki/Savian",
+    "https://firstlaw.fandom.com/wiki/Abram_Majud",
+    "https://firstlaw.fandom.com/wiki/Carlot_dan_Eider"
   ],
   "routes": [
     {
       "name": "Logen Ninefingers",
-      "stops": [
-        "South Farmstead",
-        "Squaredeal",
-        "South Farmstead",
-        "Averstock",
-        "Sictus Crossing",
-        "Sokwaya River",
-        "Crease",
-        "Ashranc",
-        "Crease",
-        "Squaredeal",
-        "South Farmstead"
+      "aliases": [
+        "Lamb"
       ],
-      "note": "Living as Lamb, Logen helps Shy recover Ro and Pit from Ashranc. Back home near Squaredeal he faces Shivers, then leaves the family. His destination is unknown.",
+      "time": "590 AU",
+      "stops": [
+        "Squaredeal",
+        "The Farm",
+        "Averstock",
+        "The River Crossing",
+        "The Bridge at Sictus",
+        "The Storm on the Plains",
+        "Sangeed’s Fire",
+        "Crease",
+        "Beacon",
+        "The Seeking Pool",
+        "Ashranc",
+        "Beacon",
+        "Crease",
+        "Buckhorm’s Farm",
+        "Squaredeal"
+      ],
+      "visits": [
+        {
+          "id": "lamb/sells",
+          "place": "Squaredeal",
+          "label": "Too cheap",
+          "locator": "Part I, Trouble",
+          "note": "He lets the store beat Shy down on the price of the crop. She calls him some kind of coward.",
+          "refs": [
+            0,
+            1,
+            4
+          ],
+          "links": [
+            {
+              "label": "The farm burns",
+              "hash": "#first-law-timeline?event=fl-squaredeal-burn"
+            }
+          ]
+        },
+        {
+          "id": "lamb/farm",
+          "place": "The Farm",
+          "label": "What they come home to",
+          "locator": "Part I, Trouble",
+          "note": "The farm is ash, Gully hangs from a tree, and Ro and Pit are gone.",
+          "refs": [
+            1,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "lamb/averstock",
+          "place": "Averstock",
+          "label": "Three men in a tavern",
+          "locator": "Part I, Trouble",
+          "note": "Three of the kidnappers have left the rest. Lamb, who never fights, kills two and gets the story out of the third.",
+          "refs": [
+            1,
+            7,
+            8
+          ]
+        },
+        {
+          "id": "lamb/crossing",
+          "place": "The River Crossing",
+          "label": "Driftwood",
+          "locator": "Part II, Fellowship",
+          "note": "They cross with Majud’s wagons, and Shy fishes out a man called Temple. He owes her for it.",
+          "refs": [
+            1,
+            5,
+            9
+          ]
+        },
+        {
+          "id": "lamb/bridge",
+          "place": "The Bridge at Sictus",
+          "label": "The toll",
+          "locator": "Part II, Fellowship",
+          "note": "A father and son have fortified an old Imperial bridge and want money. Shy and Temple beat them down.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "lamb/storm",
+          "place": "The Storm on the Plains",
+          "label": "The herd runs",
+          "locator": "Part II, Fellowship",
+          "note": "A storm sends the cattle over the preacher. Ghosts kill Leef on a hunt and then come for the wagons.",
+          "refs": [
+            1,
+            10
+          ]
+        },
+        {
+          "id": "lamb/sangeed",
+          "place": "Sangeed’s Fire",
+          "label": "A better offer",
+          "locator": "Part II, Fellowship",
+          "note": "In the middle of the talks Lamb goes over the fire and takes off Sangeed’s head.",
+          "refs": [
+            1,
+            8,
+            11
+          ]
+        },
+        {
+          "id": "lamb/crease",
+          "place": "Crease",
+          "label": "The fight",
+          "locator": "Part III, Crease",
+          "note": "The Mayor will give him Cantliss if he beats Papa Ring’s champion. He kills Glama Golden with his hands.",
+          "refs": [
+            1,
+            8,
+            12
+          ]
+        },
+        {
+          "id": "lamb/beacon",
+          "place": "Beacon",
+          "label": "Up into the hills",
+          "locator": "Part IV, Dragons",
+          "note": "They go on with Cantliss as guide and Cosca’s company behind.",
+          "refs": [
+            1,
+            8
+          ]
+        },
+        {
+          "id": "lamb/pool",
+          "place": "The Seeking Pool",
+          "label": "Three days",
+          "locator": "Part IV, Dragons",
+          "note": "He finds Waerdinur bathing and tells him to give back the children in three days. He does not wait that long.",
+          "refs": [
+            1,
+            13
+          ]
+        },
+        {
+          "id": "lamb/ashranc",
+          "place": "Ashranc",
+          "label": "On the bridge inside",
+          "locator": "Part IV, Dragons",
+          "note": "He fights Waerdinur over a deep crack in the rock. Ro stabs him, and he would have killed her if Waerdinur had not stepped between.",
+          "refs": [
+            1,
+            8,
+            13
+          ],
+          "links": [
+            {
+              "label": "The raid on Ashranc",
+              "hash": "#first-law-timeline?event=fl-red-country"
+            }
+          ]
+        },
+        {
+          "id": "lamb/savian",
+          "place": "Beacon",
+          "label": "Going back",
+          "locator": "Part V, Trouble",
+          "note": "On the way home he turns round to fetch Savian. The two of them hold a house against the company until Savian is killed.",
+          "refs": [
+            1,
+            8
+          ]
+        },
+        {
+          "id": "lamb/home-crease",
+          "place": "Crease",
+          "label": "He walks in",
+          "locator": "Part V, Trouble",
+          "note": "He turns up alive some time after the others.",
+          "refs": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "lamb/buckhorm",
+          "place": "Buckhorm’s Farm",
+          "label": "Cosca again",
+          "locator": "Part V, Trouble",
+          "note": "Cosca is waiting for them with hostages.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "lamb/leaves",
+          "place": "Squaredeal",
+          "label": "Some kind of coward",
+          "locator": "Part V, Trouble",
+          "note": "Shivers finds him, looks at the family and lets him be. He packs and rides off anyway, and nobody knows where.",
+          "refs": [
+            1,
+            5,
+            8
+          ],
+          "links": [
+            {
+              "label": "Shivers lets Lamb go",
+              "hash": "#first-law-timeline?event=fl-lamb"
+            }
+          ]
+        }
+      ],
+      "note": "A big, meek farmhand with a missing finger. His old name is never said outright by the book’s own people until late, and those who know it are afraid of it.",
       "refs": [
         0,
         1,
-        2,
-        3,
         4,
-        5
-      ],
-      "time": "590 AU"
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
     },
     {
       "name": "Shy & Lamb's Pursuit",
-      "stops": [
-        "South Farmstead",
-        "Squaredeal",
-        "Averstock",
-        "Sictus Crossing",
-        "Sokwaya River",
-        "Crease",
-        "Ashranc",
-        "Crease"
-      ],
-      "note": "Shy South, Logen Ninefingers (alias Lamb), and fugitive lawyer Temple join the Fellowship wagon train at Averstock, cross Sictus Crossing and the Sokwaya River to Crease, and climb to Ashranc to free the children.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
       "time": "590 AU",
       "members": [
         "Logen Ninefingers",
         "Shy South",
         "Temple"
-      ]
-    },
-    {
-      "name": "Company of the Gracious Hand",
+      ],
       "stops": [
-        "Starikland Border",
-        "Squaredeal",
-        "Averstock",
-        "Sictus Crossing",
+        "The River Crossing",
+        "The Bridge at Sictus",
+        "The Storm on the Plains",
         "Crease",
         "Beacon",
-        "Crease"
+        "Crease",
+        "Buckhorm’s Farm",
+        "Squaredeal"
       ],
-      "note": "Nicomo Cosca marches his mercenaries, Friendly, Sworbreck, and Temple from the Starikland Border through Squaredeal and Averstock into the Far Country, hunting rebels at Beacon before unraveling in Crease.",
+      "visits": [
+        {
+          "id": "pursuit/crossing",
+          "place": "The River Crossing",
+          "label": "Driftwood",
+          "locator": "Part II, Fellowship",
+          "note": "They cross with Majud’s wagons, and Shy fishes out a man called Temple. He owes her for it.",
+          "refs": [
+            1,
+            5,
+            9
+          ]
+        },
+        {
+          "id": "pursuit/bridge",
+          "place": "The Bridge at Sictus",
+          "label": "The toll",
+          "locator": "Part II, Fellowship",
+          "note": "A father and son have fortified an old Imperial bridge and want money. Shy and Temple beat them down.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "pursuit/storm",
+          "place": "The Storm on the Plains",
+          "label": "The herd runs",
+          "locator": "Part II, Fellowship",
+          "note": "A storm sends the cattle over the preacher. Ghosts kill Leef on a hunt and then come for the wagons.",
+          "refs": [
+            1,
+            10
+          ]
+        },
+        {
+          "id": "pursuit/crease",
+          "place": "Crease",
+          "label": "A month in town",
+          "locator": "Part III, Crease",
+          "note": "Temple builds a shop, Shy asks questions and Lamb waits for his fight.",
+          "refs": [
+            1,
+            9,
+            12
+          ]
+        },
+        {
+          "id": "pursuit/beacon",
+          "place": "Beacon",
+          "label": "With the company",
+          "locator": "Part IV, Dragons",
+          "note": "They travel with Cosca because he wants the same guide.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "pursuit/home-crease",
+          "place": "Crease",
+          "label": "Out of the hills",
+          "locator": "Part V, Trouble",
+          "note": "They come in one after another.",
+          "refs": [
+            1,
+            5,
+            9
+          ]
+        },
+        {
+          "id": "pursuit/buckhorm",
+          "place": "Buckhorm’s Farm",
+          "label": "One more meeting",
+          "locator": "Part V, Trouble",
+          "note": "Cosca dies on the farm.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "pursuit/squaredeal",
+          "place": "Squaredeal",
+          "label": "Home",
+          "locator": "Part V, Trouble",
+          "note": "Three people try to make a family of it.",
+          "refs": [
+            1,
+            5,
+            9
+          ]
+        }
+      ],
+      "note": "From the river on they travel together.",
       "refs": [
-        0,
         1,
-        2
-      ],
-      "time": "590 AU",
-      "members": [
-        "Nicomo Cosca",
-        "Friendly",
-        "Sworbreck",
-        "Temple"
+        5,
+        9,
+        10,
+        12
       ]
     },
     {
       "name": "Shy South",
+      "time": "590 AU",
       "stops": [
-        "South Farmstead",
         "Squaredeal",
-        "South Farmstead",
+        "The Farm",
         "Averstock",
-        "Sictus Crossing",
-        "Sokwaya River",
+        "The River Crossing",
+        "The Bridge at Sictus",
+        "The Storm on the Plains",
+        "Sangeed’s Fire",
         "Crease",
+        "Beacon",
+        "The Seeking Pool",
         "Ashranc",
+        "Beacon",
+        "The Gold Wagon",
         "Crease",
-        "South Farmstead"
+        "Buckhorm’s Farm",
+        "Squaredeal"
       ],
-      "note": "Returns from Squaredeal to find South Farmstead in ashes, pursues her kidnapped siblings to Ashranc's mountain halls, and returns with Temple to rebuild.",
+      "visits": [
+        {
+          "id": "shy/sells",
+          "place": "Squaredeal",
+          "label": "Too cheap",
+          "locator": "Part I, Trouble",
+          "note": "He lets the store beat Shy down on the price of the crop. She calls him some kind of coward.",
+          "refs": [
+            0,
+            1,
+            4
+          ],
+          "links": [
+            {
+              "label": "The farm burns",
+              "hash": "#first-law-timeline?event=fl-squaredeal-burn"
+            }
+          ]
+        },
+        {
+          "id": "shy/farm",
+          "place": "The Farm",
+          "label": "What they come home to",
+          "locator": "Part I, Trouble",
+          "note": "The farm is ash, Gully hangs from a tree, and Ro and Pit are gone.",
+          "refs": [
+            1,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "shy/averstock",
+          "place": "Averstock",
+          "label": "Three men in a tavern",
+          "locator": "Part I, Trouble",
+          "note": "Three of the kidnappers have left the rest. Lamb, who never fights, kills two and gets the story out of the third.",
+          "refs": [
+            1,
+            7,
+            8
+          ]
+        },
+        {
+          "id": "shy/crossing",
+          "place": "The River Crossing",
+          "label": "Driftwood",
+          "locator": "Part II, Fellowship",
+          "note": "They cross with Majud’s wagons, and Shy fishes out a man called Temple. He owes her for it.",
+          "refs": [
+            1,
+            5,
+            9
+          ]
+        },
+        {
+          "id": "shy/bridge",
+          "place": "The Bridge at Sictus",
+          "label": "The toll",
+          "locator": "Part II, Fellowship",
+          "note": "A father and son have fortified an old Imperial bridge and want money. Shy and Temple beat them down.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "shy/storm",
+          "place": "The Storm on the Plains",
+          "label": "The herd runs",
+          "locator": "Part II, Fellowship",
+          "note": "A storm sends the cattle over the preacher. Ghosts kill Leef on a hunt and then come for the wagons.",
+          "refs": [
+            1,
+            10
+          ]
+        },
+        {
+          "id": "shy/sangeed",
+          "place": "Sangeed’s Fire",
+          "label": "A better offer",
+          "locator": "Part II, Fellowship",
+          "note": "In the middle of the talks Lamb goes over the fire and takes off Sangeed’s head.",
+          "refs": [
+            1,
+            8,
+            11
+          ]
+        },
+        {
+          "id": "shy/crease",
+          "place": "Crease",
+          "label": "Taken hostage",
+          "locator": "Part III, Crease",
+          "note": "Cantliss breaks in and takes her. Savian gets her out while the whole town is watching the fight.",
+          "refs": [
+            1,
+            5,
+            14
+          ]
+        },
+        {
+          "id": "shy/beacon",
+          "place": "Beacon",
+          "label": "Into the hills",
+          "locator": "Part IV, Dragons",
+          "note": "She goes on with Lamb, Sweet and the company.",
+          "refs": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "shy/pool",
+          "place": "The Seeking Pool",
+          "label": "Face to face",
+          "locator": "Part IV, Dragons",
+          "note": "She meets the man who has her brother and sister.",
+          "refs": [
+            1,
+            13
+          ]
+        },
+        {
+          "id": "shy/ashranc",
+          "place": "Ashranc",
+          "label": "Found",
+          "locator": "Part IV, Dragons",
+          "note": "She has come for the children. Ro no longer wants to leave.",
+          "refs": [
+            1,
+            5,
+            15
+          ]
+        },
+        {
+          "id": "shy/steals",
+          "place": "Beacon",
+          "label": "A wagonload of gold",
+          "locator": "Part V, Trouble",
+          "note": "She and Temple drive off with the company’s treasure while Sweet runs the horses through the village.",
+          "refs": [
+            1,
+            5,
+            9
+          ]
+        },
+        {
+          "id": "shy/wagon",
+          "place": "The Gold Wagon",
+          "label": "Over it goes",
+          "locator": "Part V, Trouble",
+          "note": "The wagon crashes with Cosca’s men behind it. Corlin and her rebels kill them, say who they are, and keep the gold.",
+          "refs": [
+            1,
+            5,
+            16
+          ]
+        },
+        {
+          "id": "shy/home-crease",
+          "place": "Crease",
+          "label": "A borrowed general",
+          "locator": "Part V, Trouble",
+          "note": "An old actor in armour saves them from Cosca and the Inquisition.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "shy/buckhorm",
+          "place": "Buckhorm’s Farm",
+          "label": "Cosca again",
+          "locator": "Part V, Trouble",
+          "note": "Talk gets them out of it, and a knife from behind.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "shy/store",
+          "place": "Squaredeal",
+          "label": "The storekeeper",
+          "locator": "Part V, Trouble",
+          "note": "She buys the store and keeps the children. Lamb leaves.",
+          "refs": [
+            1,
+            5
+          ]
+        }
+      ],
+      "note": "She used to be an outlaw. She thought that she was finished with it.",
       "refs": [
         0,
         1,
-        2
-      ],
-      "time": "590 AU"
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16
+      ]
     },
     {
       "name": "Temple",
+      "time": "590 AU",
       "stops": [
-        "Starikland Border",
+        "Squaredeal",
         "Averstock",
-        "Sictus Crossing",
-        "Sokwaya River",
+        "Shivers’s Camp",
+        "The River Crossing",
+        "The Bridge at Sictus",
+        "The Storm on the Plains",
         "Crease",
-        "Ashranc",
+        "Beacon",
+        "The Gold Wagon",
         "Crease",
-        "South Farmstead"
+        "Buckhorm’s Farm",
+        "Squaredeal"
       ],
-      "note": "Deserts Cosca's Company at Averstock, endures the perilous crossing of the Sokwaya River and the carnage of Ashranc, and builds a new life with Shy.",
+      "visits": [
+        {
+          "id": "temple/squaredeal",
+          "place": "Squaredeal",
+          "label": "The company’s lawyer",
+          "locator": "Part II, Fellowship",
+          "note": "He does not like what he sees the company do there.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "temple/averstock",
+          "place": "Averstock",
+          "label": "Sufeen",
+          "locator": "Part II, Fellowship",
+          "note": "He goes in ahead with his friend to warn the town. The company charges early and Sufeen dies. He runs.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "temple/camp",
+          "place": "Shivers’s Camp",
+          "label": "Off the edge",
+          "locator": "Part II, Fellowship",
+          "note": "He shares a one-eyed Northman’s fire. Ghosts attack, and he and one of them go over into a gorge with a river in it.",
+          "refs": [
+            9,
+            17
+          ]
+        },
+        {
+          "id": "temple/crossing",
+          "place": "The River Crossing",
+          "label": "Driftwood",
+          "locator": "Part II, Fellowship",
+          "note": "They cross with Majud’s wagons, and Shy fishes out a man called Temple. He owes her for it.",
+          "refs": [
+            1,
+            5,
+            9
+          ]
+        },
+        {
+          "id": "temple/bridge",
+          "place": "The Bridge at Sictus",
+          "label": "The toll",
+          "locator": "Part II, Fellowship",
+          "note": "A father and son have fortified an old Imperial bridge and want money. Shy and Temple beat them down.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "temple/storm",
+          "place": "The Storm on the Plains",
+          "label": "The herd runs",
+          "locator": "Part II, Fellowship",
+          "note": "A storm sends the cattle over the preacher. Ghosts kill Leef on a hunt and then come for the wagons.",
+          "refs": [
+            1,
+            10
+          ]
+        },
+        {
+          "id": "temple/crease",
+          "place": "Crease",
+          "label": "A house and a treaty",
+          "locator": "Part III, Crease",
+          "note": "He builds Majud’s shop, pays Shy back and draws up the Mayor’s treaty with the Old Empire.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "temple/beacon",
+          "place": "Beacon",
+          "label": "With the gold",
+          "locator": "Parts IV and V",
+          "note": "He is back with Cosca when Shy asks for his help to rob him.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "temple/wagon",
+          "place": "The Gold Wagon",
+          "label": "At the reins",
+          "locator": "Part V, Trouble",
+          "note": "He is driving when it goes over.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "temple/home-crease",
+          "place": "Crease",
+          "label": "The treaty is used",
+          "locator": "Part V, Trouble",
+          "note": "It was never meant to be read out by an actor.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "temple/buckhorm",
+          "place": "Buckhorm’s Farm",
+          "label": "A plain talk",
+          "locator": "Part V, Trouble",
+          "note": "He speaks honestly to Cosca, who has no answer.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "temple/home",
+          "place": "Squaredeal",
+          "label": "Contracts, Clerking and Carpentry",
+          "locator": "Part V, Trouble",
+          "note": "He opens an office.",
+          "refs": [
+            9
+          ]
+        }
+      ],
+      "note": "A lawyer, priest, carpenter and coward, by his own account.",
       "refs": [
-        0,
         1,
-        2
+        5,
+        9,
+        10,
+        17
+      ]
+    },
+    {
+      "name": "Company of the Gracious Hand",
+      "time": "590 AU",
+      "members": [
+        "Nicomo Cosca",
+        "Friendly",
+        "Sworbreck"
       ],
-      "time": "590 AU"
+      "stops": [
+        "Squaredeal",
+        "Averstock",
+        "Crease",
+        "Beacon",
+        "Ashranc",
+        "Beacon",
+        "Crease"
+      ],
+      "visits": [
+        {
+          "id": "company/squaredeal",
+          "place": "Squaredeal",
+          "label": "Looking for rebels",
+          "locator": "Part II, Fellowship",
+          "note": "They are paid to find the rebel Conthus in the Near Country. They burn and kill as they look.",
+          "refs": [
+            1,
+            17,
+            18
+          ]
+        },
+        {
+          "id": "company/averstock",
+          "place": "Averstock",
+          "label": "An hour’s grace",
+          "locator": "Part II, Fellowship",
+          "note": "They promise an hour for the rebels to be handed over and do not wait for it.",
+          "refs": [
+            1,
+            9,
+            18
+          ]
+        },
+        {
+          "id": "company/crease",
+          "place": "Crease",
+          "label": "They ride in",
+          "locator": "Part III, Crease",
+          "note": "They arrive just after the fight, wanting Cantliss and the gold he talks about.",
+          "refs": [
+            1,
+            18
+          ]
+        },
+        {
+          "id": "company/beacon",
+          "place": "Beacon",
+          "label": "Eighty warriors",
+          "locator": "Part IV, Dragons",
+          "note": "The Dragon People come down on the village and Cosca’s cannon are waiting.",
+          "refs": [
+            1,
+            13,
+            18
+          ]
+        },
+        {
+          "id": "company/ashranc",
+          "place": "Ashranc",
+          "label": "The sack",
+          "locator": "Part IV, Dragons",
+          "note": "They kill most of the people and carry off everything.",
+          "refs": [
+            1,
+            18,
+            19
+          ]
+        },
+        {
+          "id": "company/party",
+          "place": "Beacon",
+          "label": "Celebrating",
+          "locator": "Part V, Trouble",
+          "note": "They hang Cantliss, arrest Savian, and lose the gold the same night.",
+          "refs": [
+            1,
+            14,
+            20
+          ]
+        },
+        {
+          "id": "company/arrest",
+          "place": "Crease",
+          "label": "Outfaced",
+          "locator": "Part V, Trouble",
+          "note": "A false Legate claims the town for the Empire. The Inquisitor will not risk a war and arrests Cosca.",
+          "refs": [
+            1,
+            9,
+            18
+          ]
+        }
+      ],
+      "note": "Cosca’s last company, hired by the Inquisition to hunt rebels west of Starikland.",
+      "refs": [
+        1,
+        9,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20
+      ]
     },
     {
       "name": "Nicomo Cosca",
+      "time": "590 AU",
       "stops": [
-        "Starikland Border",
         "Squaredeal",
         "Averstock",
-        "Sictus Crossing",
         "Crease",
         "Beacon",
-        "Crease"
+        "Ashranc",
+        "Beacon",
+        "Crease",
+        "Buckhorm’s Farm"
       ],
-      "note": "Drives his mercenaries deeper into madness and greed from Squaredeal to Beacon and Crease until Sworbreck ends his reign of ruin.",
+      "visits": [
+        {
+          "id": "cosca/squaredeal",
+          "place": "Squaredeal",
+          "label": "Looking for rebels",
+          "locator": "Part II, Fellowship",
+          "note": "They are paid to find the rebel Conthus in the Near Country. They burn and kill as they look.",
+          "refs": [
+            1,
+            17,
+            18
+          ]
+        },
+        {
+          "id": "cosca/averstock",
+          "place": "Averstock",
+          "label": "An hour’s grace",
+          "locator": "Part II, Fellowship",
+          "note": "They promise an hour for the rebels to be handed over and do not wait for it.",
+          "refs": [
+            1,
+            9,
+            18
+          ]
+        },
+        {
+          "id": "cosca/crease",
+          "place": "Crease",
+          "label": "They ride in",
+          "locator": "Part III, Crease",
+          "note": "They arrive just after the fight, wanting Cantliss and the gold he talks about.",
+          "refs": [
+            1,
+            18
+          ]
+        },
+        {
+          "id": "cosca/beacon",
+          "place": "Beacon",
+          "label": "Eighty warriors",
+          "locator": "Part IV, Dragons",
+          "note": "The Dragon People come down on the village and Cosca’s cannon are waiting.",
+          "refs": [
+            1,
+            13,
+            18
+          ]
+        },
+        {
+          "id": "cosca/ashranc",
+          "place": "Ashranc",
+          "label": "The sack",
+          "locator": "Part IV, Dragons",
+          "note": "They kill most of the people and carry off everything.",
+          "refs": [
+            1,
+            18,
+            19
+          ]
+        },
+        {
+          "id": "cosca/party",
+          "place": "Beacon",
+          "label": "Celebrating",
+          "locator": "Part V, Trouble",
+          "note": "They hang Cantliss, arrest Savian, and lose the gold the same night.",
+          "refs": [
+            1,
+            14,
+            20
+          ]
+        },
+        {
+          "id": "cosca/arrest",
+          "place": "Crease",
+          "label": "Outfaced",
+          "locator": "Part V, Trouble",
+          "note": "A false Legate claims the town for the Empire. The Inquisitor will not risk a war and arrests Cosca.",
+          "refs": [
+            1,
+            9,
+            18
+          ]
+        },
+        {
+          "id": "cosca/dies",
+          "place": "Buckhorm’s Farm",
+          "label": "Last words",
+          "locator": "Part V, Trouble",
+          "note": "Sworbreck stabs him. He has some last words ready and remembers them too late.",
+          "refs": [
+            1,
+            18,
+            19
+          ]
+        }
+      ],
+      "note": "Nearly sixty and a good deal worse than he was in Styria.",
       "refs": [
-        0,
         1,
-        2
-      ],
-      "time": "590 AU"
+        9,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20
+      ]
     },
     {
       "name": "Friendly",
+      "time": "590 AU",
       "stops": [
-        "Starikland Border",
         "Squaredeal",
-        "Averstock",
-        "Sictus Crossing",
         "Crease",
-        "Beacon",
+        "Ashranc",
         "Crease",
-        "Starikland Border"
+        "Buckhorm’s Farm"
       ],
-      "note": "Stays quietly efficient through every skirmish from Averstock to Beacon before leaving the dead Company behind in Crease.",
+      "visits": [
+        {
+          "id": "friendly/squaredeal",
+          "place": "Squaredeal",
+          "label": "Looking for rebels",
+          "locator": "Part II, Fellowship",
+          "note": "They are paid to find the rebel Conthus in the Near Country. They burn and kill as they look.",
+          "refs": [
+            1,
+            17,
+            18
+          ]
+        },
+        {
+          "id": "friendly/crease",
+          "place": "Crease",
+          "label": "They ride in",
+          "locator": "Part III, Crease",
+          "note": "They arrive just after the fight, wanting Cantliss and the gold he talks about.",
+          "refs": [
+            1,
+            18
+          ]
+        },
+        {
+          "id": "friendly/ashranc",
+          "place": "Ashranc",
+          "label": "Holding Lamb down",
+          "locator": "Part IV, Dragons",
+          "note": "He, Savian and Sweet keep Lamb from killing Ro.",
+          "refs": [
+            1,
+            13
+          ]
+        },
+        {
+          "id": "friendly/arrest",
+          "place": "Crease",
+          "label": "Outfaced",
+          "locator": "Part V, Trouble",
+          "note": "A false Legate claims the town for the Empire. The Inquisitor will not risk a war and arrests Cosca.",
+          "refs": [
+            1,
+            9,
+            18
+          ]
+        },
+        {
+          "id": "friendly/buckhorm",
+          "place": "Buckhorm’s Farm",
+          "label": "At the end",
+          "locator": "Part V, Trouble",
+          "note": "He is still beside Cosca.",
+          "refs": [
+            1,
+            9
+          ]
+        }
+      ],
+      "note": "Cosca’s first sergeant.",
       "refs": [
-        0,
         1,
-        2
-      ],
-      "time": "590 AU"
+        9,
+        13,
+        17,
+        18
+      ]
     },
     {
       "name": "Sworbreck",
+      "time": "590 AU",
       "stops": [
-        "Starikland Border",
-        "Squaredeal",
         "Averstock",
-        "Sictus Crossing",
         "Crease",
         "Beacon",
-        "Crease"
+        "Ashranc",
+        "Crease",
+        "Buckhorm’s Farm"
       ],
-      "note": "Chronicles Cosca's march into the Far Country until the atrocities at Beacon and Crease compel him to drive a knife into his patron.",
+      "visits": [
+        {
+          "id": "sworbreck/averstock",
+          "place": "Averstock",
+          "label": "Taking notes",
+          "locator": "Part II, Fellowship",
+          "note": "He has come to write Cosca’s life and is thrilled and frightened.",
+          "refs": [
+            19
+          ]
+        },
+        {
+          "id": "sworbreck/crease",
+          "place": "Crease",
+          "label": "They ride in",
+          "locator": "Part III, Crease",
+          "note": "They arrive just after the fight, wanting Cantliss and the gold he talks about.",
+          "refs": [
+            1,
+            18
+          ]
+        },
+        {
+          "id": "sworbreck/beacon",
+          "place": "Beacon",
+          "label": "Eighty warriors",
+          "locator": "Part IV, Dragons",
+          "note": "The Dragon People come down on the village and Cosca’s cannon are waiting.",
+          "refs": [
+            1,
+            13,
+            18
+          ]
+        },
+        {
+          "id": "sworbreck/ashranc",
+          "place": "Ashranc",
+          "label": "Less thrilled",
+          "locator": "Part IV, Dragons",
+          "note": "The killing horrifies him.",
+          "refs": [
+            19
+          ]
+        },
+        {
+          "id": "sworbreck/arrest",
+          "place": "Crease",
+          "label": "Outfaced",
+          "locator": "Part V, Trouble",
+          "note": "A false Legate claims the town for the Empire. The Inquisitor will not risk a war and arrests Cosca.",
+          "refs": [
+            1,
+            9,
+            18
+          ]
+        },
+        {
+          "id": "sworbreck/buckhorm",
+          "place": "Buckhorm’s Farm",
+          "label": "The biographer",
+          "locator": "Part V, Trouble",
+          "note": "He ends the life that he was writing.",
+          "refs": [
+            1,
+            19
+          ]
+        }
+      ],
+      "note": "Spillion Sworbreck, a writer of bad books.",
       "refs": [
-        0,
         1,
-        2
-      ],
-      "time": "590 AU"
+        9,
+        13,
+        18,
+        19
+      ]
     },
     {
       "name": "Caul Shivers",
+      "time": "590 AU",
       "stops": [
-        "Starikland Border",
         "Squaredeal",
-        "Averstock",
-        "Sictus Crossing",
-        "Crease",
-        "Squaredeal",
-        "South Farmstead"
+        "Shivers’s Camp",
+        "Squaredeal"
       ],
-      "note": "Shivers follows the trail west to Crease. When he finally confronts Lamb after the family\u2019s return to Squaredeal, he abandons his revenge.",
+      "visits": [
+        {
+          "id": "shivers/breakfast",
+          "place": "Squaredeal",
+          "label": "Breakfast spoiled",
+          "locator": "Part II, Fellowship",
+          "note": "He is eating at the Meat House when the company attacks the town, and takes its captain hostage.",
+          "refs": [
+            17
+          ]
+        },
+        {
+          "id": "shivers/camp",
+          "place": "Shivers’s Camp",
+          "label": "A shared fire",
+          "locator": "Part II, Fellowship",
+          "note": "He feeds Temple, and in the morning he kills most of the Ghosts who attack them.",
+          "refs": [
+            9,
+            17
+          ]
+        },
+        {
+          "id": "shivers/lamb",
+          "place": "Squaredeal",
+          "label": "He lets it go",
+          "locator": "Part V, Trouble",
+          "note": "He finds Lamb, and does not fight him. He will tell the North that the Bloody-Nine is dead.",
+          "refs": [
+            5,
+            17
+          ],
+          "links": [
+            {
+              "label": "Shivers lets Lamb go",
+              "hash": "#first-law-timeline?event=fl-lamb"
+            }
+          ]
+        }
+      ],
+      "note": "He has come a long way to find a man with nine fingers.",
       "refs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "time": "590 AU"
-    },
-    {
-      "name": "Carlot dan Eider",
-      "stops": [
-        "Crease"
-      ],
-      "note": "Presides as the shrewd Mayor of Crease, juggling Union troops, Inquisition agents, Cosca's mercenaries, and gold-rush prospectors.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "590 AU"
-    },
-    {
-      "name": "Ro",
-      "stops": [
-        "South Farmstead",
-        "Ghost Country",
-        "Ashranc",
-        "Crease",
-        "South Farmstead"
-      ],
-      "note": "Carried off from South Farmstead by mercenaries and traded via nomadic Ghosts in Ghost Country to the Dragon People of Ashranc before returning home.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "590 AU"
-    },
-    {
-      "name": "Waerdinur",
-      "stops": [
-        "Ashranc"
-      ],
-      "note": "Ancient leader of the Dragon People defending the geothermal mountain fortress of Ashranc until Lamb's blood-soaked raid destroys his sanctuary.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "590 AU"
+        5,
+        9,
+        17
+      ]
     },
     {
       "name": "Dab Sweet",
+      "time": "590 AU",
       "stops": [
         "Averstock",
-        "Sictus Crossing",
-        "Sokwaya River",
+        "The River Crossing",
+        "The Bridge at Sictus",
+        "The Storm on the Plains",
+        "Sangeed’s Fire",
+        "Crease",
+        "Beacon",
+        "Ashranc",
+        "Beacon",
+        "Buckhorm’s Farm"
+      ],
+      "visits": [
+        {
+          "id": "sweet/averstock",
+          "place": "Averstock",
+          "label": "He has seen enough",
+          "locator": "Part I, Trouble",
+          "note": "He watches Lamb in the tavern and offers all three a place with Majud’s wagons.",
+          "refs": [
+            1,
+            11
+          ]
+        },
+        {
+          "id": "sweet/crossing",
+          "place": "The River Crossing",
+          "label": "Driftwood",
+          "locator": "Part II, Fellowship",
+          "note": "They cross with Majud’s wagons, and Shy fishes out a man called Temple. He owes her for it.",
+          "refs": [
+            1,
+            5,
+            9
+          ]
+        },
+        {
+          "id": "sweet/bridge",
+          "place": "The Bridge at Sictus",
+          "label": "The toll",
+          "locator": "Part II, Fellowship",
+          "note": "A father and son have fortified an old Imperial bridge and want money. Shy and Temple beat them down.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "sweet/storm",
+          "place": "The Storm on the Plains",
+          "label": "The herd runs",
+          "locator": "Part II, Fellowship",
+          "note": "A storm sends the cattle over the preacher. Ghosts kill Leef on a hunt and then come for the wagons.",
+          "refs": [
+            1,
+            10
+          ]
+        },
+        {
+          "id": "sweet/sangeed",
+          "place": "Sangeed’s Fire",
+          "label": "A spoiled deal",
+          "locator": "Part II, Fellowship",
+          "note": "He had arranged with Sangeed to frighten the Fellowship and split the money. Lamb’s offer is not in the plan.",
+          "refs": [
+            1,
+            11
+          ]
+        },
+        {
+          "id": "sweet/crease",
+          "place": "Crease",
+          "label": "He knows who Lamb is",
+          "locator": "Part III, Crease",
+          "note": "He takes Lamb to the Mayor.",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "id": "sweet/beacon",
+          "place": "Beacon",
+          "label": "The guide",
+          "locator": "Part IV, Dragons",
+          "note": "He leads the way with Crying Rock.",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "id": "sweet/ashranc",
+          "place": "Ashranc",
+          "label": "No share",
+          "locator": "Part IV, Dragons",
+          "note": "Cosca will not pay him.",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "id": "sweet/stampede",
+          "place": "Beacon",
+          "label": "The horses",
+          "locator": "Part V, Trouble",
+          "note": "He runs a herd through the village.",
+          "refs": [
+            1,
+            11
+          ]
+        },
+        {
+          "id": "sweet/buckhorm",
+          "place": "Buckhorm’s Farm",
+          "label": "Homeward",
+          "locator": "Part V, Trouble",
+          "note": "He rides back with them as far as the farm.",
+          "refs": [
+            9
+          ]
+        }
+      ],
+      "note": "A famous scout who is paid by both sides.",
+      "refs": [
+        1,
+        5,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "Abram Majud",
+      "time": "590 AU",
+      "stops": [
+        "The River Crossing",
+        "The Bridge at Sictus",
+        "The Storm on the Plains",
+        "Crease",
+        "Beacon"
+      ],
+      "visits": [
+        {
+          "id": "majud/crossing",
+          "place": "The River Crossing",
+          "label": "Paying passengers only",
+          "locator": "Part II, Fellowship",
+          "note": "He will take Temple if somebody pays for him.",
+          "refs": [
+            1,
+            21
+          ]
+        },
+        {
+          "id": "majud/bridge",
+          "place": "The Bridge at Sictus",
+          "label": "The toll",
+          "locator": "Part II, Fellowship",
+          "note": "A father and son have fortified an old Imperial bridge and want money. Shy and Temple beat them down.",
+          "refs": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "majud/storm",
+          "place": "The Storm on the Plains",
+          "label": "The herd runs",
+          "locator": "Part II, Fellowship",
+          "note": "A storm sends the cattle over the preacher. Ghosts kill Leef on a hunt and then come for the wagons.",
+          "refs": [
+            1,
+            10
+          ]
+        },
+        {
+          "id": "majud/crease",
+          "place": "Crease",
+          "label": "Majud and Curnsbick",
+          "locator": "Part III, Crease",
+          "note": "He sets up his metal shop.",
+          "refs": [
+            1,
+            21
+          ]
+        },
+        {
+          "id": "majud/beacon",
+          "place": "Beacon",
+          "label": "A forge on wheels",
+          "locator": "Part IV, Dragons",
+          "note": "He goes along to mend weapons for a fee.",
+          "refs": [
+            21
+          ]
+        }
+      ],
+      "note": "He leads the Fellowship, with a portable forge in his wagon.",
+      "refs": [
+        1,
+        9,
+        10,
+        21
+      ]
+    },
+    {
+      "name": "Savian",
+      "time": "590 AU",
+      "stops": [
+        "The River Crossing",
+        "The Storm on the Plains",
         "Crease",
         "Ashranc",
+        "Beacon"
+      ],
+      "visits": [
+        {
+          "id": "savian/crossing",
+          "place": "The River Crossing",
+          "label": "A quiet old man",
+          "locator": "Part II, Fellowship",
+          "note": "He travels with the Fellowship as a prospector. His arms are covered in rebel tattoos.",
+          "refs": [
+            1,
+            20
+          ]
+        },
+        {
+          "id": "savian/sangeed",
+          "place": "The Storm on the Plains",
+          "label": "Defending the wagons",
+          "locator": "Part II, Fellowship",
+          "note": "He is one of those who beat off the Ghosts.",
+          "refs": [
+            20
+          ]
+        },
+        {
+          "id": "savian/crease",
+          "place": "Crease",
+          "label": "Through the back",
+          "locator": "Part III, Crease",
+          "note": "He goes into Papa Ring’s house during the fight and brings out Shy and Cantliss.",
+          "refs": [
+            1,
+            20
+          ]
+        },
+        {
+          "id": "savian/ashranc",
+          "place": "Ashranc",
+          "label": "Three against one",
+          "locator": "Part IV, Dragons",
+          "note": "He helps to hold Lamb down.",
+          "refs": [
+            1,
+            13
+          ]
+        },
+        {
+          "id": "savian/dies",
+          "place": "Beacon",
+          "label": "Taken for Conthus",
+          "locator": "Part V, Trouble",
+          "note": "Cosca hands him to the Inquisition as the rebel leader. He lets them think so, and dies fighting beside Lamb.",
+          "refs": [
+            1,
+            8,
+            20
+          ]
+        }
+      ],
+      "note": "He lets himself be taken for Conthus. He is her uncle.",
+      "refs": [
+        1,
+        8,
+        13,
+        20
+      ]
+    },
+    {
+      "name": "Corlin",
+      "aliases": [
+        "Conthus"
+      ],
+      "time": "590 AU",
+      "stops": [
+        "The River Crossing",
+        "Crease",
+        "The Gold Wagon"
+      ],
+      "visits": [
+        {
+          "id": "corlin/crossing",
+          "place": "The River Crossing",
+          "label": "Throw him back",
+          "locator": "Part II, Fellowship",
+          "note": "She would leave Temple in the river.",
+          "refs": [
+            9,
+            16
+          ]
+        },
+        {
+          "id": "corlin/crease",
+          "place": "Crease",
+          "label": "Waiting for friends",
+          "locator": "Part III, Crease",
+          "note": "She and Savian are in no hurry to dig for gold.",
+          "refs": [
+            16
+          ]
+        },
+        {
+          "id": "corlin/wagon",
+          "place": "The Gold Wagon",
+          "label": "Conthus",
+          "locator": "Part V, Trouble",
+          "note": "She saves Shy and Temple, tells them who she is, and takes the gold for the cause.",
+          "refs": [
+            1,
+            16
+          ]
+        }
+      ],
+      "note": "The company has been hunting her all along.",
+      "refs": [
+        1,
+        9,
+        16
+      ]
+    },
+    {
+      "name": "Grega Cantliss",
+      "time": "590 AU",
+      "stops": [
+        "The Farm",
+        "Ashranc",
+        "Crease",
+        "Ashranc",
+        "Beacon"
+      ],
+      "visits": [
+        {
+          "id": "cantliss/farm",
+          "place": "The Farm",
+          "label": "The raid",
+          "locator": "Part I, Trouble",
+          "note": "He burns the farm, has Gully hanged and takes Ro and Pit.",
+          "refs": [
+            14,
+            15
+          ]
+        },
+        {
+          "id": "cantliss/ashranc",
+          "place": "Ashranc",
+          "label": "Paid in old gold",
+          "locator": "Part I, Trouble",
+          "note": "He sells twenty-one children to Waerdinur.",
+          "refs": [
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "id": "cantliss/crease",
+          "place": "Crease",
+          "label": "Caught",
+          "locator": "Part III, Crease",
+          "note": "He takes Shy hostage and loses her. Papa Ring hangs and he is kept as a guide.",
+          "refs": [
+            1,
+            14
+          ]
+        },
+        {
+          "id": "cantliss/ashranc-2",
+          "place": "Ashranc",
+          "label": "He shows the way",
+          "locator": "Part IV, Dragons",
+          "note": "He leads the company to the Dragon People.",
+          "refs": [
+            14
+          ]
+        },
+        {
+          "id": "cantliss/hanged",
+          "place": "Beacon",
+          "label": "Paid in full",
+          "locator": "Part V, Trouble",
+          "note": "He asks Cosca for his share and gets a rope.",
+          "refs": [
+            1,
+            14
+          ]
+        }
+      ],
+      "note": "He owes money to Papa Ring. He takes children to pay it.",
+      "refs": [
+        1,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "name": "Ro",
+      "time": "590 AU",
+      "stops": [
+        "The Farm",
+        "Ashranc",
+        "Beacon",
+        "Squaredeal"
+      ],
+      "visits": [
+        {
+          "id": "ro/farm",
+          "place": "The Farm",
+          "label": "Taken",
+          "locator": "Part I, Trouble",
+          "note": "She tells the men that her sister will come for her.",
+          "refs": [
+            14,
+            15
+          ]
+        },
+        {
+          "id": "ro/ashranc",
+          "place": "Ashranc",
+          "label": "A new life",
+          "locator": "Parts I to IV",
+          "note": "They are brought by land and by boat. She is given a dragon scale to wear, shaves her head and starts to belong. When the rescue comes she stabs Lamb.",
+          "refs": [
+            1,
+            15
+          ]
+        },
+        {
+          "id": "ro/beacon",
+          "place": "Beacon",
+          "label": "Nearly away",
+          "locator": "Part V, Trouble",
+          "note": "She sets off back to the mountain with some of the other children. Lamb catches her.",
+          "refs": [
+            1,
+            15
+          ]
+        },
+        {
+          "id": "ro/squaredeal",
+          "place": "Squaredeal",
+          "label": "Growing it back",
+          "locator": "Part V, Trouble",
+          "note": "Slowly she stops shaving her head.",
+          "refs": [
+            15
+          ]
+        }
+      ],
+      "note": "Shy’s ten-year-old sister. Pit, their small brother, is with her.",
+      "refs": [
+        1,
+        14,
+        15
+      ]
+    },
+    {
+      "name": "Waerdinur",
+      "time": "590 AU",
+      "stops": [
+        "Ashranc",
+        "The Seeking Pool",
+        "Ashranc"
+      ],
+      "visits": [
+        {
+          "id": "waerdinur/buys",
+          "place": "Ashranc",
+          "label": "Children for a childless city",
+          "locator": "Part I, Trouble",
+          "note": "No children are born in Ashranc. The heat in the ground is thought to be the cause.",
+          "refs": [
+            1,
+            13
+          ]
+        },
+        {
+          "id": "waerdinur/pool",
+          "place": "The Seeking Pool",
+          "label": "In the bath",
+          "locator": "Part IV, Dragons",
+          "note": "He tells Lamb that the children belong to the mountain now.",
+          "refs": [
+            1,
+            13
+          ]
+        },
+        {
+          "id": "waerdinur/dies",
+          "place": "Ashranc",
+          "label": "In front of Ro",
+          "locator": "Part IV, Dragons",
+          "note": "He takes the blow that was meant for her and dies beside the dragon, a machine from the Maker’s time.",
+          "refs": [
+            1,
+            13
+          ]
+        }
+      ],
+      "note": "He leads the Dragon People and means well by the children he buys.",
+      "refs": [
+        1,
+        13
+      ]
+    },
+    {
+      "name": "Carlot dan Eider",
+      "time": "590 AU",
+      "stops": [
         "Crease"
       ],
-      "note": "Grizzled frontier scout guiding the Fellowship wagon train over Sictus Crossing and up into the Dragon People's mountains.",
+      "note": "She is called only the Mayor here, and the book hints at who she is. She runs one side of the street and Papa Ring the other.",
       "refs": [
-        0,
         1,
-        2
-      ],
-      "time": "590 AU"
+        12,
+        22
+      ]
     }
   ]
 }

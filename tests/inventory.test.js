@@ -80,11 +80,11 @@ test("a duplicate assignment or stale caption cannot reuse a reviewed ID in the 
 });
 
 test("every old route retains its ordered members, singletons and later visits", () => {
-  assert.equal(summary.routes, 9786);
-  assert.equal(summary.visits, 40550);
-  assert.equal(summary.returningRoutes, 1981);
-  assert.equal(summary.returns, 2985);
-  assert.equal(rows.filter(row => row.kind === "spatial").flatMap(row => row.routes).filter(r => r.stops.length === 1).length, 1862);
+  assert.equal(summary.routes, 9790);
+  assert.equal(summary.visits, 40504);
+  assert.equal(summary.returningRoutes, 1965);
+  assert.equal(summary.returns, 2967);
+  assert.equal(rows.filter(row => row.kind === "spatial").flatMap(row => row.routes).filter(r => r.stops.length === 1).length, 1871);
   for (const row of rows) {
     const raw = require("../" + row.file);
     assert.equal(raw.routes.length, row.routes.length);

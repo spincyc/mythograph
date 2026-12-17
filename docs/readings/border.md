@@ -92,7 +92,7 @@ The timeline sends Reese and Suttree to a Newport jeweler. Reese’s only mapped
 <a id="reading-257"></a>
 ## Outer Dark
 
-[Record](../../data/outer-dark/od-01.json#L23) · [View](../../data/outer-dark-timeline/geography.json) · [Wave 41](../../research/verification-v6/border.md#outer-dark) · [Wave 42](../../research/verification-v7/american.md#outer-dark)
+[Record](../../data/outer-dark/od-01.json) · [View](../../data/outer-dark-timeline/geography.json) · [Wave 41](../../research/verification-v6/border.md#outer-dark) · [Wave 42](../../research/verification-v7/american.md#outer-dark)
 
 Checks [1 correct · partial](../../research/verification-v7/american.md#outer-dark-1), [2 qualify · partial](../../research/verification-v7/american.md#outer-dark-2), [3 correct · partial](../../research/verification-v7/american.md#outer-dark-3), [4 correct · partial](../../research/verification-v7/american.md#outer-dark-4)
 

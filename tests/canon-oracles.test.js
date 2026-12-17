@@ -719,6 +719,16 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       assert.deepEqual([isaac.stops[15], lin.stops[6]], [warehouse, warehouse]);
       continue;
     }
+    if (r.id === "outer-dark.must_be_co_located.1") {
+      // The novel has no mill town where they meet. Each reaches the clearing alone.
+      const [culla, rinthy] = require("../data/outer-dark/od-01.json").routes;
+      const clearing = "The Clearing";
+      assert.ok(!gazetteer[r.index][r.place]);
+      assert.ok(gazetteer.settlements[clearing]);
+      assert.ok(culla.stops.includes(clearing));
+      assert.equal(rinthy.stops.at(-1), clearing);
+      continue;
+    }
     if (r.id === "vineland.must_be_co_located.1") {
       const [zoyd, prairie] = require("../data/vineland/vl-01.json").routes;
       const clearing = "Becker–Traverse Reunion Clearing (Vineland)";

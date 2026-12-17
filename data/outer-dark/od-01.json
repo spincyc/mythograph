@@ -1,332 +1,923 @@
 {
   "title": "Outer Dark",
   "series": "Outer Dark",
-  "limits": "Traces the intersecting, allegorical journeys of Culla Holme, Rinthy Holme, the itinerant Tinker, the Grim Triune, and the Appalachian wayfarers they encounter across Cormac McCarthy's Outer Dark (1968). Because McCarthy withholds county lines and most place names, all stops represent narrative estimates arranged across a mythic highland-to-swamp relief.",
+  "limits": "Follows the brother, the sister, the tinker, the child and the three men through the whole novel. The order of scenes and the page numbers come from John Sepich’s index, not from a fresh reading of the book, and people who are met at a single stop are mostly left to the notes.",
   "sources": [
-    "https://en.wikipedia.org/wiki/Outer_Dark",
-    "https://en.wikipedia.org/wiki/Cormac_McCarthy",
-    "https://www.cormacmccarthy.com/",
-    "https://en.wikipedia.org/wiki/Appalachian_Mountains",
-    "https://en.wikipedia.org/wiki/Blue_Ridge_Mountains",
-    "https://en.wikipedia.org/wiki/Great_Smoky_Mountains",
-    "https://en.wikipedia.org/wiki/Southern_Gothic",
-    "https://en.wikipedia.org/wiki/Appalachia",
     "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=1",
+    "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=2",
+    "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=3",
     "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=4",
     "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=5",
+    "https://www.litcharts.com/lit/outer-dark/characters",
+    "https://dspace.cuni.cz/bitstream/handle/20.500.11956/196985/120498742.pdf?sequence=1&isAllowed=y#page=41",
+    "https://dspace.cuni.cz/bitstream/handle/20.500.11956/196985/120498742.pdf?sequence=1&isAllowed=y#page=48",
+    "https://dspace.cuni.cz/bitstream/handle/20.500.11956/196985/120498742.pdf?sequence=1&isAllowed=y#page=57",
+    "https://theses.gla.ac.uk/3464/1/2001McKirdyPhD.pdf#page=145",
     "https://www.ocr.org.uk/Images/474616-comparative-and-contextual-study-unseen-extracts-for-critical-appreciation-questions.pdf#page=6",
-    "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=3"
+    "https://openscholar.uga.edu/record/11066/files/jackson_wesely_c_200905_ab.pdf",
+    "https://www.kirkusreviews.com/book-reviews/cormac-mccarthy/outer-dark/",
+    "https://en.wikipedia.org/wiki/Outer_Dark"
   ],
   "routes": [
     {
       "name": "Culla Holme",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Flight & Damnation",
+      "time": "From March to a road some years later",
       "stops": [
-        "Holme Cabin & Hollow",
-        "The Creek & Pine Glade (Infant's Exposure)",
-        "Holme Cabin & Hollow",
-        "The Tinker's Road",
-        "The Squire's Farm",
+        "The Holme Cabin",
+        "The Glade in the Woods",
+        "The Holme Cabin",
+        "The False Grave",
         "Country Store & Crossroads",
-        "Mill-Town & County Seat",
-        "The Doctor's House (Cheatham)",
-        "The Burned Barn & Jail",
+        "The False Grave",
+        "Country Store & Crossroads",
+        "Where They Pass",
+        "The Holme Cabin",
+        "The Squire’s Farm",
+        "The Beehiver’s Tree",
+        "Cheatham",
+        "The Barn Roof",
+        "The Snake-Hunter’s Cabin",
+        "Preston Flats",
+        "The Turpentine Camp",
+        "Clark’s Store",
         "The River & Ferry Landing",
-        "Downriver Gravel Bar",
-        "The Triune's Campfire",
-        "The Hog-Drovers' Bluff",
-        "The Triune's Campfire",
-        "The Blind Man's Road (Cross-Track)",
-        "The Dark Swamp & Marshland (Final Clearing)",
-        "The Blind Man's Road (Cross-Track)"
+        "The First Fire",
+        "The Empty Cabin",
+        "The Squire’s Kitchen",
+        "The Hog-Drovers’ Bluff",
+        "The Clearing",
+        "The Blind Man’s Road",
+        "The Swamp at the Road’s End",
+        "The Blind Man’s Road"
       ],
-      "note": "Culla carries his newborn son into the woods, then tells Rinthy the child died. The ferry breaks loose before he meets the three men by a fire. After the stampede he encounters them again with his son. Years later he turns back from a swamp and lets a blind traveler pass without warning him.",
+      "visits": [
+        {
+          "id": "culla/birth",
+          "place": "The Holme Cabin",
+          "label": "The birth",
+          "locator": "pp. 5–15",
+          "note": "Rinthy wakes him from a dream in which a crowd blames him for the dark. Days later he refuses to fetch a midwife, delivers the boy himself and carries him out while she sleeps.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "The birth on the timeline",
+              "hash": "#outer-dark-timeline?event=od-birth"
+            }
+          ]
+        },
+        {
+          "id": "culla/glade",
+          "place": "The Glade in the Woods",
+          "label": "The child is left",
+          "locator": "pp. 15–18",
+          "note": "He leaves the child deep in the woods and runs. Lost in the dark and a lightning storm, he comes back to where he started and finds the child still there.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "The night in the woods",
+              "hash": "#outer-dark-timeline?event=od-exposure"
+            }
+          ]
+        },
+        {
+          "id": "culla/home",
+          "place": "The Holme Cabin",
+          "label": "Home alone",
+          "locator": "p. 24",
+          "note": "Rinthy is asleep when he gets back.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "culla/grave",
+          "place": "The False Grave",
+          "label": "A grave with no body",
+          "locator": "pp. 24–25",
+          "note": "He goes into the woods, hacks at the ground with an axe and tells her that the child has died.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "The false burial",
+              "hash": "#outer-dark-timeline?event=od-lie"
+            }
+          ]
+        },
+        {
+          "id": "culla/sunday",
+          "place": "Country Store & Crossroads",
+          "label": "Shut on Sunday",
+          "locator": "pp. 25–27",
+          "note": "He goes to the store for food and finds it shut because it is Sunday.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "culla/found-out",
+          "place": "The False Grave",
+          "label": "Found out",
+          "locator": "pp. 30–33",
+          "note": "He comes on Rinthy after she has dug the ground with her hands. He howls that she has done wrong by proving his lie.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "Rinthy digs",
+              "hash": "#outer-dark-timeline?event=od-empty-grave"
+            }
+          ]
+        },
+        {
+          "id": "culla/gun",
+          "place": "Country Store & Crossroads",
+          "label": "The shotgun sold",
+          "locator": "told on pp. 53–57",
+          "note": "Rinthy learns at the store that he has sold their father’s shotgun to Buddy Sizemore. The book does not show the sale, so its place in his journey is inferred.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "culla/passing",
+          "place": "Where They Pass",
+          "label": "He does not see her",
+          "locator": "p. 53",
+          "note": "He is walking back to the cabin as Rinthy leaves it. She steps off the road until he has gone by. The book tells this after the squire’s death, but it must come before he sets out.",
+          "refs": [
+            1
+          ],
+          "links": [
+            {
+              "label": "Rinthy leaves the road",
+              "hash": "#outer-dark-timeline?event=od-depart-cabin"
+            }
+          ]
+        },
+        {
+          "id": "culla/empty",
+          "place": "The Holme Cabin",
+          "label": "Nobody at home",
+          "locator": "before p. 37, inferred",
+          "note": "Rinthy has gone before he leaves. Reviewers and critics read his journey as following hers.",
+          "refs": [
+            1,
+            12
+          ]
+        },
+        {
+          "id": "culla/farm",
+          "place": "The Squire’s Farm",
+          "label": "Half a dollar and supper",
+          "locator": "pp. 37–50",
+          "note": "He wades through mud to a town, is sent to Squire Salter and cuts up a tree for half a dollar and his supper. By morning he is gone and so are the squire’s boots.",
+          "refs": [
+            0,
+            1
+          ],
+          "links": [
+            {
+              "label": "Salter’s boots",
+              "hash": "#outer-dark-timeline?event=od-squire-boots"
+            }
+          ]
+        },
+        {
+          "id": "culla/beehiver",
+          "place": "The Beehiver’s Tree",
+          "label": "A drink on the road",
+          "locator": "pp. 78–82",
+          "note": "A beekeeper sitting by a tree wants to trade boots. They walk on together, drinking his whiskey. Culla says that he is looking for his sister.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "culla/cheatham",
+          "place": "Cheatham",
+          "label": "Three coffins",
+          "locator": "pp. 83–90",
+          "note": "A wagon brings in three dug-up coffins. One of the dead has been stripped of his suit. The crowd begins to look at Culla, and he runs. After dark he turns south.",
+          "refs": [
+            1
+          ],
+          "links": [
+            {
+              "label": "Three coffins",
+              "hash": "#outer-dark-timeline?event=od-cheatham-graves"
+            }
+          ]
+        },
+        {
+          "id": "culla/roof",
+          "place": "The Barn Roof",
+          "label": "Three days’ work",
+          "locator": "pp. 90–94",
+          "note": "He paints a barn roof for three days until four men come for him. He gets away into the woods with shotgun pellets in him.",
+          "refs": [
+            1
+          ],
+          "links": [
+            {
+              "label": "Flight from the barn",
+              "hash": "#outer-dark-timeline?event=od-roof"
+            }
+          ]
+        },
+        {
+          "id": "culla/snake-hunter",
+          "place": "The Snake-Hunter’s Cabin",
+          "label": "A drink of water",
+          "locator": "pp. 117–127",
+          "note": "An old man with two hounds talks to him about snakes, geese and preachers. He says that it is fourteen miles to Preston Flats.",
+          "refs": [
+            2,
+            6
+          ],
+          "links": [
+            {
+              "label": "At the old man’s cabin",
+              "hash": "#outer-dark-timeline?event=od-hounds"
+            }
+          ]
+        },
+        {
+          "id": "culla/flats",
+          "place": "Preston Flats",
+          "label": "Through by night",
+          "locator": "p. 131",
+          "note": "He walks into Preston Flats after dark and straight on out of it.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "culla/turpentine",
+          "place": "The Turpentine Camp",
+          "label": "No work",
+          "locator": "pp. 131–146",
+          "note": "The foreman of a turpentine camp has nothing for him and sends him to Clark.",
+          "refs": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "culla/clark",
+          "place": "Clark’s Store",
+          "label": "Two graves and three men",
+          "locator": "pp. 131–146",
+          "note": "Clark pays him to dig graves for two men who hang in a tree. When he comes back there are three, and the third wears a dirty white suit like Clark’s. He runs.",
+          "refs": [
+            2,
+            5
+          ],
+          "links": [
+            {
+              "label": "Two graves, three bodies",
+              "hash": "#outer-dark-timeline?event=od-graves"
+            }
+          ]
+        },
+        {
+          "id": "culla/ferry",
+          "place": "The River & Ferry Landing",
+          "label": "The cable parts",
+          "locator": "pp. 157–168",
+          "note": "The river is high and it is getting dark when the ferry starts across with Culla, a rider and the rider’s horse. The cable breaks. The horse runs loose on the deck and crashes through the rail, and he drifts on alone.",
+          "refs": [
+            2,
+            10
+          ],
+          "links": [
+            {
+              "label": "The cable breaks",
+              "hash": "#outer-dark-timeline?event=od-ferry-cable"
+            }
+          ]
+        },
+        {
+          "id": "culla/fire",
+          "place": "The First Fire",
+          "label": "The boots",
+          "locator": "pp. 168–183",
+          "note": "Three men on the bank tie off his line. They feed him meat that he cannot swallow, and the bearded one takes the squire’s boots from him.",
+          "refs": [
+            2,
+            9
+          ],
+          "links": [
+            {
+              "label": "The first fire",
+              "hash": "#outer-dark-timeline?event=od-campfire-one"
+            }
+          ]
+        },
+        {
+          "id": "culla/trespass",
+          "place": "The Empty Cabin",
+          "label": "Asleep in a dead man’s house",
+          "locator": "pp. 195–196",
+          "note": "He sleeps in a cabin that he thinks is nobody’s. John, whose father lived there, wakes him with a shotgun.",
+          "refs": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "culla/kitchen",
+          "place": "The Squire’s Kitchen",
+          "label": "Ten days",
+          "locator": "pp. 196–208",
+          "note": "A squire fines him five dollars across the kitchen table and sets him ten days’ work to pay it. Culla asks to stay on afterwards. The squire says no.",
+          "refs": [
+            3,
+            7
+          ],
+          "links": [
+            {
+              "label": "Ten days of labor",
+              "hash": "#outer-dark-timeline?event=od-sentence"
+            }
+          ]
+        },
+        {
+          "id": "culla/bluff",
+          "place": "The Hog-Drovers’ Bluff",
+          "label": "The hogs go over",
+          "locator": "pp. 213–227",
+          "note": "A drove bound for Charlestown takes fright at a cliff and carries the drover Vernon over it. The others blame Culla. With a parson at his side on the way to be hanged, he jumps into the river.",
+          "refs": [
+            3,
+            7
+          ],
+          "links": [
+            {
+              "label": "Stampede at the bluff",
+              "hash": "#outer-dark-timeline?event=od-hog-stampede"
+            }
+          ]
+        },
+        {
+          "id": "culla/clearing",
+          "place": "The Clearing",
+          "label": "The child again",
+          "locator": "pp. 231–236",
+          "note": "He walks out of the woods to the same three men. The tinker hangs in a tree. The bearded man asks whose child this is, and then kills it.",
+          "refs": [
+            4
+          ],
+          "links": [
+            {
+              "label": "The child is killed",
+              "hash": "#outer-dark-timeline?event=od-infant-slain"
+            }
+          ]
+        },
+        {
+          "id": "culla/blind-man",
+          "place": "The Blind Man’s Road",
+          "label": "Some years later",
+          "locator": "pp. 239–242",
+          "note": "A blind man greets him and offers to pray for him. Culla leaves him and walks on ahead.",
+          "refs": [
+            4
+          ],
+          "links": [
+            {
+              "label": "The blind man’s story",
+              "hash": "#outer-dark-timeline?event=od-blind-man"
+            }
+          ]
+        },
+        {
+          "id": "culla/swamp",
+          "place": "The Swamp at the Road’s End",
+          "label": "The road stops",
+          "locator": "p. 242",
+          "note": "The road runs into a swamp that cannot be crossed. He turns back.",
+          "refs": [
+            4,
+            8
+          ],
+          "links": [
+            {
+              "label": "The road ends",
+              "hash": "#outer-dark-timeline?event=od-dead-swamp"
+            }
+          ]
+        },
+        {
+          "id": "culla/silence",
+          "place": "The Blind Man’s Road",
+          "label": "He says nothing",
+          "locator": "p. 242",
+          "note": "He stands still at the roadside as the blind man goes by towards the swamp, smiling at him. He does not warn him.",
+          "refs": [
+            4
+          ]
+        }
+      ],
+      "note": "Culla Holme leaves his newborn son in the woods and lies about it. On the road he looks for work, or says that he is looking for his sister. Wherever he stops he is blamed for something, and three men come behind him.",
       "refs": [
         0,
         1,
         2,
         3,
+        4,
+        5,
         6,
         7,
         8,
         9,
         10,
-        11
+        12
       ]
     },
     {
       "name": "Rinthy Holme",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Maternal Odyssey",
+      "time": "About a year, inferred from the seasons",
       "stops": [
-        "Holme Cabin & Hollow",
-        "The Creek & Pine Glade (Infant's Exposure)",
-        "The Tinker's Road",
+        "The Holme Cabin",
+        "The False Grave",
+        "The Holme Cabin",
+        "Where They Pass",
         "Country Store & Crossroads",
-        "The Kindly Family's Farmstead",
-        "Mill-Town & County Seat",
-        "The Doctor's House (Cheatham)",
-        "The Wet Nurse's Cabin",
-        "The Tinker's Camp (East Woods)",
-        "The Triune's Campfire"
+        "Luther’s House",
+        "A Town with Two Stores",
+        "Luther’s House",
+        "Under the Bridge",
+        "Well’s Station",
+        "The Turnip Farm",
+        "The Widow’s Cabin",
+        "The Doctor’s Office",
+        "The Tinker’s Cabin",
+        "The Silent Farmhouse",
+        "The Clearing"
       ],
-      "note": "Rinthy digs into the disturbed soil and discovers the false burial. She follows reports of the tinker and eventually confronts him. At the last clearing she finds a dead fire and the child’s remains.",
+      "visits": [
+        {
+          "id": "rinthy/birth",
+          "place": "The Holme Cabin",
+          "label": "The birth",
+          "locator": "pp. 5–30",
+          "note": "She bears the child in March and wants to know where it is. A week or more passes before she can walk about the room.",
+          "refs": [
+            0,
+            2
+          ],
+          "links": [
+            {
+              "label": "The birth on the timeline",
+              "hash": "#outer-dark-timeline?event=od-birth"
+            }
+          ]
+        },
+        {
+          "id": "rinthy/grave",
+          "place": "The False Grave",
+          "label": "She digs",
+          "locator": "pp. 30–33",
+          "note": "She makes Culla tell her where the child lies, digs there with her hands and finds ground broken only a few inches deep.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "Rinthy digs",
+              "hash": "#outer-dark-timeline?event=od-empty-grave"
+            }
+          ]
+        },
+        {
+          "id": "rinthy/leaving",
+          "place": "The Holme Cabin",
+          "label": "She leaves first",
+          "locator": "p. 53",
+          "note": "She goes with no money and no food to look for the tinker, sure that he has her child.",
+          "refs": [
+            1
+          ],
+          "links": [
+            {
+              "label": "Rinthy leaves the road",
+              "hash": "#outer-dark-timeline?event=od-depart-cabin"
+            }
+          ]
+        },
+        {
+          "id": "rinthy/passing",
+          "place": "Where They Pass",
+          "label": "She lets him go by",
+          "locator": "p. 53",
+          "note": "She leaves the road while Culla walks past on his way back to the cabin. They do not meet again in the book.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "rinthy/store",
+          "place": "Country Store & Crossroads",
+          "label": "Asking for the tinker",
+          "locator": "pp. 53–57",
+          "note": "At the crossroads she gets a drink of water, asks after the tinker and hears that Culla has sold their father’s gun.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "rinthy/luther",
+          "place": "Luther’s House",
+          "label": "A bed for the night",
+          "locator": "pp. 57–65",
+          "note": "A family gives her supper and a place to sleep in the room where the man and his wife sleep.",
+          "refs": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "rinthy/town",
+          "place": "A Town with Two Stores",
+          "label": "Two stores",
+          "locator": "pp. 65–77",
+          "note": "She rides to town with them in the wagon. Neither storekeeper can tell her where the tinker is. One asks whether his name is Deitch, and she does not know.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "rinthy/return",
+          "place": "Luther’s House",
+          "label": "Home in the dark",
+          "locator": "p. 77",
+          "note": "The wagon goes back after dark.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "rinthy/bridge",
+          "place": "Under the Bridge",
+          "label": "A horse in the night",
+          "locator": "p. 97",
+          "note": "She sleeps under a bridge. A horse breathing hard goes over it at speed in the dark.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "rinthy/wells",
+          "place": "Well’s Station",
+          "label": "Two hanged men",
+          "locator": "pp. 97–116",
+          "note": "She walks past two men hanging from a tree. Sepich ties them to the two millhands hanged on page 95.",
+          "refs": [
+            2,
+            6
+          ],
+          "links": [
+            {
+              "label": "Two hanged men",
+              "hash": "#outer-dark-timeline?event=od-wells"
+            }
+          ]
+        },
+        {
+          "id": "rinthy/turnips",
+          "place": "The Turnip Farm",
+          "label": "The butter",
+          "locator": "pp. 97–116",
+          "note": "A farmer calls to her as she eats turnips in his field and sends her to the house for dinner. His wife has lost five children. The two of them fight at table, and he spoils all the butter that she has made to sell.",
+          "refs": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "rinthy/widow",
+          "place": "The Widow’s Cabin",
+          "label": "The old woman with a hoe",
+          "locator": "pp. 97–116",
+          "note": "A widow who carries a hoe against snakes takes her in, feeds her and talks about the lost child.",
+          "refs": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "rinthy/doctor",
+          "place": "The Doctor’s Office",
+          "label": "Six months of milk",
+          "locator": "pp. 147–156",
+          "note": "A lawyer lets her wait out of the rain for the doctor. She says that the child was born in March, six months ago, and that she still has milk. The doctor finds it hard to believe and gives her salve.",
+          "refs": [
+            2,
+            5
+          ],
+          "links": [
+            {
+              "label": "Rinthy seeks a doctor",
+              "hash": "#outer-dark-timeline?event=od-cheatham-doctor"
+            }
+          ]
+        },
+        {
+          "id": "rinthy/tinker",
+          "place": "The Tinker’s Cabin",
+          "label": "He will not give him up",
+          "locator": "pp. 184–194",
+          "note": "She finds the tinker at the roadside and walks behind his cart all day to a cabin. He names the price of months of nursing, refuses her the child and says that he will kill her if she follows.",
+          "refs": [
+            3
+          ],
+          "links": [
+            {
+              "label": "The tinker refuses",
+              "hash": "#outer-dark-timeline?event=od-refusal"
+            }
+          ]
+        },
+        {
+          "id": "rinthy/farmhouse",
+          "place": "The Silent Farmhouse",
+          "label": "She leaves by night",
+          "locator": "pp. 209–212",
+          "note": "She keeps house for a farmer who cannot get her to talk. One night she dresses and goes. A gaunt horse with a saddle and no rider passes her on the road.",
+          "refs": [
+            3,
+            5
+          ],
+          "links": [
+            {
+              "label": "A riderless horse",
+              "hash": "#outer-dark-timeline?event=od-riderless"
+            }
+          ]
+        },
+        {
+          "id": "rinthy/clearing",
+          "place": "The Clearing",
+          "label": "What is left",
+          "locator": "pp. 237–238",
+          "note": "She comes to the same clearing and finds a dead fire, the tinker’s burned goods, the tinker in the tree and a child’s ribs. She sleeps there.",
+          "refs": [
+            4,
+            6
+          ],
+          "links": [
+            {
+              "label": "Rinthy at the clearing",
+              "hash": "#outer-dark-timeline?event=od-charred-bones"
+            }
+          ]
+        }
+      ],
+      "note": "She walks from house to house asking after a tinker. People mostly feed her. She finds him once, and later comes to what is left of him and of her child.",
       "refs": [
         0,
         1,
         2,
         3,
-        6,
-        7,
-        8,
-        10
+        4,
+        5,
+        6
       ]
     },
     {
       "name": "The Tinker",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Peddler's Circuit",
+      "time": "Seen at the start and the end",
       "stops": [
-        "Holme Cabin & Hollow",
-        "The Creek & Pine Glade (Infant's Exposure)",
-        "The Wet Nurse's Cabin",
-        "The Tinker's Road",
+        "The Holme Cabin",
+        "The Tinker Hears a Cry",
+        "The Glade in the Woods",
         "Country Store & Crossroads",
-        "Mill-Town & County Seat",
-        "The Doctor's House (Cheatham)",
-        "The River & Ferry Landing",
-        "The Tinker's Camp (East Woods)"
+        "The Woman Who Finds a Nurse",
+        "The Tinker’s Cabin",
+        "The Clearing",
+        "The Tinker Hanged"
       ],
-      "note": "After visiting the cabin, the tinker follows tracks to the crying boy and seeks a nurse for him. Later he refuses to return him to Rinthy. He wakes to three men in the clearing. Culla finds him hanging when he gets there. The actual hanging goes unseen.",
+      "visits": [
+        {
+          "id": "tinker/call",
+          "place": "The Holme Cabin",
+          "label": "A peddler at the door",
+          "locator": "pp. 6–9",
+          "note": "He stops with his wares. Culla says that Rinthy is sick and sends him off.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "The tinker calls",
+              "hash": "#outer-dark-timeline?event=od-visitor"
+            }
+          ]
+        },
+        {
+          "id": "tinker/cry",
+          "place": "The Tinker Hears a Cry",
+          "label": "Footprints by the river",
+          "locator": "pp. 19–23",
+          "note": "He follows tracks along a riverbank, loses them, finds them again and hears a child cry.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "The tinker finds the boy",
+              "hash": "#outer-dark-timeline?event=od-tinker-rescue"
+            }
+          ]
+        },
+        {
+          "id": "tinker/glade",
+          "place": "The Glade in the Woods",
+          "label": "The child found",
+          "locator": "pp. 19–23",
+          "note": "He takes the child back to his cart.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "tinker/store",
+          "place": "Country Store & Crossroads",
+          "label": "Past the store",
+          "locator": "pp. 19–23",
+          "note": "He walks on past a store at a crossroads. This atlas takes it for the store where Rinthy later asks after him.",
+          "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "tinker/nurse",
+          "place": "The Woman Who Finds a Nurse",
+          "label": "Someone to feed him",
+          "locator": "pp. 19–23",
+          "note": "Beyond the next town he brings the child to a woman who will find it a nurse.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "Seeking a nurse",
+              "hash": "#outer-dark-timeline?event=od-wet-nurse"
+            }
+          ]
+        },
+        {
+          "id": "tinker/cabin",
+          "place": "The Tinker’s Cabin",
+          "label": "Rinthy finds him",
+          "locator": "pp. 184–194",
+          "note": "She follows him to his cabin. He tells her about the blood that he has spent on his life and says that he will never give her the child.",
+          "refs": [
+            3
+          ],
+          "links": [
+            {
+              "label": "The tinker refuses",
+              "hash": "#outer-dark-timeline?event=od-refusal"
+            }
+          ]
+        },
+        {
+          "id": "tinker/fire",
+          "place": "The Clearing",
+          "label": "A fire already lit",
+          "locator": "p. 229, in italics",
+          "note": "He finds embers in a clearing by the road, builds up the fire and lies down beside the child. He wakes to three men.",
+          "refs": [
+            4
+          ],
+          "links": [
+            {
+              "label": "The tinker at the fire",
+              "hash": "#outer-dark-timeline?event=od-embers"
+            }
+          ]
+        },
+        {
+          "id": "tinker/tree",
+          "place": "The Tinker Hanged",
+          "label": "In the tree",
+          "locator": "pp. 231–238",
+          "note": "He is hanging in a tree when Culla arrives. The book does not show who put him there or how. Years of weather bring him down bone by bone.",
+          "refs": [
+            4
+          ],
+          "links": [
+            {
+              "label": "The tinker in the tree",
+              "hash": "#outer-dark-timeline?event=od-tinker-hanged"
+            }
+          ]
+        }
+      ],
+      "note": "He calls at the cabin before the birth and finds the child afterwards. Where he goes in the months between is not told.",
       "refs": [
         0,
-        2,
+        1,
         3,
-        6,
-        8,
-        10
+        4
       ]
     },
     {
       "name": "The Infant",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Birth to Campfire",
+      "aliases": [
+        "The Child",
+        "The Holme child"
+      ],
+      "time": "March to the second fire",
       "stops": [
-        "Holme Cabin & Hollow",
-        "The Creek & Pine Glade (Infant's Exposure)",
-        "The Wet Nurse's Cabin",
-        "The Tinker's Road",
-        "Mill-Town & County Seat",
-        "The Tinker's Camp (East Woods)",
-        "The Triune's Campfire"
+        "The Holme Cabin",
+        "The Glade in the Woods",
+        "The Woman Who Finds a Nurse",
+        "The Clearing",
+        "The Child Killed"
       ],
-      "note": "Culla delivers Rinthy’s son and leaves him in the woods. The tinker finds him and brings him to a woman who offers to arrange nursing. Culla sees him again at the final fire.",
-      "refs": [
-        0,
-        2,
-        6,
-        8,
-        10
-      ]
-    },
-    {
-      "name": "The Bearded Leader (Grim Triune)",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Avenging Pursuit",
-      "stops": [
-        "The Squire's Farm",
-        "Mill-Town & County Seat",
-        "Cheatham Graveyard",
-        "The Burned Barn & Jail",
-        "Downriver Gravel Bar",
-        "The Tinker's Camp (East Woods)",
-        "The Triune's Campfire"
+      "visits": [
+        {
+          "id": "infant/birth",
+          "place": "The Holme Cabin",
+          "label": "Born in March",
+          "locator": "pp. 11–15",
+          "note": "Culla delivers him and takes him out of the cabin.",
+          "refs": [
+            0,
+            2
+          ],
+          "links": [
+            {
+              "label": "The birth on the timeline",
+              "hash": "#outer-dark-timeline?event=od-birth"
+            }
+          ]
+        },
+        {
+          "id": "infant/glade",
+          "place": "The Glade in the Woods",
+          "label": "Left and found",
+          "locator": "pp. 15–23",
+          "note": "Culla leaves him in the woods. The tinker hears him and carries him off.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "infant/nurse",
+          "place": "The Woman Who Finds a Nurse",
+          "label": "Out of the story",
+          "locator": "p. 23",
+          "note": "A woman undertakes to find him a nurse. The tinker tells Rinthy much later that he does not have him, then that he will not give him up.",
+          "refs": [
+            0,
+            3
+          ],
+          "links": [
+            {
+              "label": "Seeking a nurse",
+              "hash": "#outer-dark-timeline?event=od-wet-nurse"
+            }
+          ]
+        },
+        {
+          "id": "infant/fire",
+          "place": "The Clearing",
+          "label": "Beside the tinker",
+          "locator": "p. 229, in italics",
+          "note": "He is with the tinker at the fire in the clearing.",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "id": "infant/death",
+          "place": "The Child Killed",
+          "label": "Killed",
+          "locator": "pp. 231–236",
+          "note": "He has a healed burn when Culla sees him again. The bearded man cuts his throat.",
+          "refs": [
+            4
+          ],
+          "links": [
+            {
+              "label": "The child is killed",
+              "hash": "#outer-dark-timeline?event=od-infant-slain"
+            }
+          ]
+        }
       ],
-      "note": "After the ferry breaks loose, the bearded man speaks to Culla at the riverside fire and claims his boots. At the later fire, he challenges Culla’s denial of fatherhood and kills the boy.",
-      "refs": [
-        0,
-        1,
-        2,
-        6,
-        9,
-        10
-      ]
-    },
-    {
-      "name": "Harmon (Grim Triune)",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Avenging Pursuit",
-      "stops": [
-        "The Squire's Farm",
-        "Mill-Town & County Seat",
-        "Cheatham Graveyard",
-        "The Burned Barn & Jail",
-        "Downriver Gravel Bar",
-        "The Tinker's Camp (East Woods)",
-        "The Triune's Campfire"
-      ],
-      "note": "The bearded man calls Harmon by name at the riverside fire and gives him his old boots after taking Culla’s. The three men help secure the drifting ferry. No one sees Harmon cause the break.",
-      "refs": [
-        0,
-        2,
-        6,
-        12,
-        9,
-        11
-      ]
-    },
-    {
-      "name": "The Mute (Grim Triune)",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Avenging Pursuit",
-      "stops": [
-        "The Squire's Farm",
-        "Mill-Town & County Seat",
-        "Cheatham Graveyard",
-        "The Burned Barn & Jail",
-        "Downriver Gravel Bar",
-        "The Tinker's Camp (East Woods)",
-        "The Triune's Campfire"
-      ],
-      "note": "The bearded man says this companion has no name. Harmon passes his boots to him by the river. Culla sees him with the other two men again when they confront him about the child.",
-      "refs": [
-        0,
-        2,
-        6,
-        9,
-        10
-      ]
-    },
-    {
-      "name": "The Grim Triune",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Shadowing Trail",
-      "members": [
-        "The Bearded Leader (Grim Triune)",
-        "Harmon (Grim Triune)",
-        "The Mute (Grim Triune)"
-      ],
-      "stops": [
-        "The Squire's Farm",
-        "Mill-Town & County Seat",
-        "Cheatham Graveyard",
-        "The Burned Barn & Jail",
-        "Downriver Gravel Bar",
-        "The Tinker's Camp (East Woods)",
-        "The Triune's Campfire"
-      ],
-      "note": "Three figures recur in the italic passages. They secure Culla’s line from shore after the ferry breaks loose, then confront him again at the clearing. Reading the three as an embodiment of his guilt leaves their nature unresolved.",
-      "refs": [
-        0,
-        1,
-        2,
-        6,
-        12,
-        9,
-        11,
-        10
-      ]
-    },
-    {
-      "name": "The Squire",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Upland Farmstead",
-      "stops": [
-        "The Squire's Farm",
-        "Country Store & Crossroads",
-        "The Squire's Farm"
-      ],
-      "note": "Stern upland landowner (Squire Salter) who hires wandering Culla Holme to clear brush and split stovewood in exchange for meal and coins; soon after Culla flees with his spare boots, the Grim Triune descend on the farm and hack the Squire to death.",
-      "refs": [
-        0,
-        2,
-        7
-      ]
-    },
-    {
-      "name": "The Ferryman",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Midnight Crossing",
-      "stops": [
-        "The River & Ferry Landing"
-      ],
-      "note": "The ferryman watches the cable as the river rises. After the break Culla calls out in darkness and receives no human reply. The loose horse runs along the deck before going overboard. The ferryman’s fate remains unclear.",
-      "refs": [
-        0,
-        2,
-        6,
-        12,
-        9,
-        11
-      ]
-    },
-    {
-      "name": "Vernon (Hog-Drover)",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Bluff Stampede",
-      "stops": [
-        "Mill-Town & County Seat",
-        "The River & Ferry Landing",
-        "The Hog-Drovers' Bluff"
-      ],
-      "note": "Good-natured hog drover driving a vast market herd with his brother Billy along the high gorge road; pausing to converse kindly with Culla, he is swept over the limestone precipice to his death when the swine inexplicably stampede into the abyss.",
-      "refs": [
-        0,
-        2,
-        3,
-        6
-      ]
-    },
-    {
-      "name": "Billy & The Drovers' Party",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Pursuit at the Gorge",
-      "stops": [
-        "Mill-Town & County Seat",
-        "The River & Ferry Landing",
-        "The Hog-Drovers' Bluff",
-        "Downriver Gravel Bar"
-      ],
-      "note": "Grief-crazed brother of Vernon and the remaining drovers (joined by an apocalyptic wayside preacher) who blame Culla Holme for bewitching the swine at the bluff and try to hang him before Culla leaps down toward the river.",
-      "refs": [
-        0,
-        2,
-        6
-      ]
-    },
-    {
-      "name": "The Hog-Drovers (Vernon & Party)",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Market Drive",
-      "members": [
-        "Vernon (Hog-Drover)",
-        "Billy & The Drovers' Party"
-      ],
-      "stops": [
-        "Mill-Town & County Seat",
-        "The River & Ferry Landing",
-        "The Hog-Drovers' Bluff"
-      ],
-      "note": "Swine drovers herding hundreds of hogs across the river road toward market whose biblical Gadarene stampede off the eastern gorge bluff turns sudden fellowship into lynch-mob terror.",
-      "refs": [
-        0,
-        2,
-        3,
-        6
-      ]
-    },
-    {
-      "name": "The Country Doctor",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Cheatham Parlor",
-      "stops": [
-        "The Doctor's House (Cheatham)",
-        "Mill-Town & County Seat",
-        "The Doctor's House (Cheatham)"
-      ],
-      "note": "Weary, skeptical valley physician in Cheatham who examines exhausted Rinthy Holme, doubts her story of searching months for an infant stolen by a tinker, and offers practical pity without grasping the gothic nightmare closing around her child.",
-      "refs": [
-        0,
-        2,
-        7
-      ]
-    },
-    {
-      "name": "The Snake-Hunter",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Western Laurel Ridge",
-      "stops": [
-        "The Snake-Hunter's Ridge & Cabin",
-        "The Creek & Pine Glade (Infant's Exposure)",
-        "The Snake-Hunter's Ridge & Cabin"
-      ],
-      "note": "Grotesque, barefoot backwoods hermit who prowls the rocky western laurel hollows stuffing live rattlesnakes into tow-sacks, embodying the wild, pre-modern isolation of the Appalachian ridges beyond the county roads.",
+      "note": "He is never given a name. The book shows him at his birth, in the woods, with the tinker and at the last fire.",
       "refs": [
         0,
         2,
@@ -335,74 +926,441 @@
       ]
     },
     {
-      "name": "John & The Kitchen Lawman",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Cabin Trespass & Hard Labor",
-      "members": [],
-      "stops": [
-        "The Burned Barn & Jail",
-        "Mill-Town & County Seat",
-        "The Burned Barn & Jail"
+      "name": "The Grim Triune",
+      "time": "Behind Culla all the way",
+      "members": [
+        "The Bearded Leader (Grim Triune)",
+        "Harmon (Grim Triune)",
+        "The Mute (Grim Triune)"
       ],
-      "note": "Suspicious local property-holder John and the makeshift squire's kitchen-table court who catch Culla squatting in a tenantless cabin (distinct from local rumors of barn arson), fine him for trespassing, and work him on hard labor before turning him back onto the road.",
+      "stops": [
+        "A Bluff Above a River",
+        "The Squire’s Farm",
+        "Salter Killed",
+        "Two Millhands Hanged",
+        "The Snake-Hunter Killed",
+        "Clark Hanged",
+        "The First Fire",
+        "The Tinker Hanged",
+        "The Child Killed"
+      ],
+      "visits": [
+        {
+          "id": "three/opening",
+          "place": "A Bluff Above a River",
+          "label": "Three shapes on a bluff",
+          "locator": "p. 3, in italics",
+          "note": "The book opens with three men seen against the sky on a bluff above a river. Nothing says where it is.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "three/farm",
+          "place": "The Squire’s Farm",
+          "label": "A spade and a brush hook",
+          "locator": "p. 35, in italics",
+          "note": "They go through a farm lot at a slow jog, set the hens and a hog off and take a spade and a brush hook. Culla hears hens and a hog beyond Salter’s barn two pages later.",
+          "refs": [
+            0,
+            5
+          ],
+          "links": [
+            {
+              "label": "The missing tools",
+              "hash": "#outer-dark-timeline?event=od-tools"
+            }
+          ]
+        },
+        {
+          "id": "three/salter",
+          "place": "Salter Killed",
+          "label": "The squire overtaken",
+          "locator": "pp. 50–51",
+          "note": "Salter drives after Culla with a shotgun. The three men change course to catch the wagon and cut him down with his own brush hook.",
+          "refs": [
+            1
+          ],
+          "links": [
+            {
+              "label": "The attack on Salter",
+              "hash": "#outer-dark-timeline?event=od-squire-murder"
+            }
+          ]
+        },
+        {
+          "id": "three/millhands",
+          "place": "Two Millhands Hanged",
+          "label": "Two men by morning",
+          "locator": "p. 95, in italics",
+          "note": "The bearded man, in a black suit too small for him, looks at Salter’s body and speaks of finding the killer. By morning two millhands have been hanged.",
+          "refs": [
+            2
+          ],
+          "links": [
+            {
+              "label": "The millhands",
+              "hash": "#outer-dark-timeline?event=od-millhands"
+            }
+          ]
+        },
+        {
+          "id": "three/snake-hunter",
+          "place": "The Snake-Hunter Killed",
+          "label": "On the porch",
+          "locator": "p. 129, in italics",
+          "note": "They come to the old man’s porch after Culla has gone. The one in the black suit, whom he might take for a minister, cuts him open.",
+          "refs": [
+            2
+          ],
+          "links": [
+            {
+              "label": "At the old man’s cabin",
+              "hash": "#outer-dark-timeline?event=od-hounds"
+            }
+          ]
+        },
+        {
+          "id": "three/clark",
+          "place": "Clark Hanged",
+          "label": "A third man in the tree",
+          "locator": "p. 146, inferred",
+          "note": "Clark is hanging beside the two men he would not cut down. The book leaves it to the reader to see whose work it is.",
+          "refs": [
+            2,
+            5
+          ],
+          "links": [
+            {
+              "label": "Two graves, three bodies",
+              "hash": "#outer-dark-timeline?event=od-graves"
+            }
+          ]
+        },
+        {
+          "id": "three/fire",
+          "place": "The First Fire",
+          "label": "They take the boots",
+          "locator": "pp. 168–183",
+          "note": "For the first time they meet Culla, and the book stops printing them in italics. The bearded man puts on the squire’s boots. His own go to Harmon, Harmon’s go to the one who has no name, and the last pair goes to Culla.",
+          "refs": [
+            2,
+            9
+          ],
+          "links": [
+            {
+              "label": "The first fire",
+              "hash": "#outer-dark-timeline?event=od-campfire-one"
+            }
+          ]
+        },
+        {
+          "id": "three/tinker",
+          "place": "The Tinker Hanged",
+          "label": "Standing over the tinker",
+          "locator": "pp. 229–236",
+          "note": "The tinker wakes to find them at his fire. When Culla comes he is hanging in the tree.",
+          "refs": [
+            4
+          ],
+          "links": [
+            {
+              "label": "The tinker at the fire",
+              "hash": "#outer-dark-timeline?event=od-embers"
+            }
+          ]
+        },
+        {
+          "id": "three/child",
+          "place": "The Child Killed",
+          "label": "The child",
+          "locator": "pp. 231–236",
+          "note": "The bearded man says that the child must be Culla’s, and kills it when he will not own it.",
+          "refs": [
+            4
+          ],
+          "links": [
+            {
+              "label": "The child is killed",
+              "hash": "#outer-dark-timeline?event=od-infant-slain"
+            }
+          ]
+        }
+      ],
+      "note": "They come to the places Culla has just left. Only at the two fires do they meet him.",
       "refs": [
         0,
+        1,
         2,
-        7
+        4,
+        5,
+        9
       ]
     },
     {
-      "name": "The Wet Nurse",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Mountain Cabin",
+      "name": "The Bearded Leader (Grim Triune)",
+      "time": "Four scenes in which he speaks or acts alone",
       "stops": [
-        "The Wet Nurse's Cabin",
-        "Country Store & Crossroads",
-        "The Wet Nurse's Cabin"
+        "Two Millhands Hanged",
+        "The Snake-Hunter Killed",
+        "The First Fire",
+        "The Child Killed"
       ],
-      "note": "Unnamed backwoods woman who suckles the rescued Holme infant after the tinker brings him out of the pine glade, forming the fragile link in the rumor chain Rinthy follows across the hollows.",
+      "visits": [
+        {
+          "id": "leader/millhands",
+          "place": "Two Millhands Hanged",
+          "label": "Two men by morning",
+          "locator": "p. 95, in italics",
+          "note": "The bearded man, in a black suit too small for him, looks at Salter’s body and speaks of finding the killer. By morning two millhands have been hanged.",
+          "refs": [
+            2
+          ],
+          "links": [
+            {
+              "label": "The millhands",
+              "hash": "#outer-dark-timeline?event=od-millhands"
+            }
+          ]
+        },
+        {
+          "id": "leader/snake-hunter",
+          "place": "The Snake-Hunter Killed",
+          "label": "On the porch",
+          "locator": "p. 129, in italics",
+          "note": "They come to the old man’s porch after Culla has gone. The one in the black suit, whom he might take for a minister, cuts him open.",
+          "refs": [
+            2
+          ],
+          "links": [
+            {
+              "label": "At the old man’s cabin",
+              "hash": "#outer-dark-timeline?event=od-hounds"
+            }
+          ]
+        },
+        {
+          "id": "leader/fire",
+          "place": "The First Fire",
+          "label": "They take the boots",
+          "locator": "pp. 168–183",
+          "note": "For the first time they meet Culla, and the book stops printing them in italics. The bearded man puts on the squire’s boots. His own go to Harmon, Harmon’s go to the one who has no name, and the last pair goes to Culla.",
+          "refs": [
+            2,
+            9
+          ],
+          "links": [
+            {
+              "label": "The first fire",
+              "hash": "#outer-dark-timeline?event=od-campfire-one"
+            }
+          ]
+        },
+        {
+          "id": "leader/child",
+          "place": "The Child Killed",
+          "label": "The child",
+          "locator": "pp. 231–236",
+          "note": "The bearded man says that the child must be Culla’s, and kills it when he will not own it.",
+          "refs": [
+            4
+          ],
+          "links": [
+            {
+              "label": "The child is killed",
+              "hash": "#outer-dark-timeline?event=od-infant-slain"
+            }
+          ]
+        }
+      ],
+      "note": "He wears a black suit too small for him and does the talking. He says that many would like to know his name.",
+      "refs": [
+        2,
+        4,
+        9
+      ]
+    },
+    {
+      "name": "Harmon (Grim Triune)",
+      "time": "The two fires",
+      "stops": [
+        "The First Fire",
+        "The Child Killed"
+      ],
+      "visits": [
+        {
+          "id": "harmon/fire",
+          "place": "The First Fire",
+          "label": "They take the boots",
+          "locator": "pp. 168–183",
+          "note": "For the first time they meet Culla, and the book stops printing them in italics. The bearded man puts on the squire’s boots. His own go to Harmon, Harmon’s go to the one who has no name, and the last pair goes to Culla.",
+          "refs": [
+            2,
+            9
+          ],
+          "links": [
+            {
+              "label": "The first fire",
+              "hash": "#outer-dark-timeline?event=od-campfire-one"
+            }
+          ]
+        },
+        {
+          "id": "harmon/child",
+          "place": "The Child Killed",
+          "label": "The child",
+          "locator": "pp. 231–236",
+          "note": "The bearded man says that the child must be Culla’s, and kills it when he will not own it.",
+          "refs": [
+            4
+          ],
+          "links": [
+            {
+              "label": "The child is killed",
+              "hash": "#outer-dark-timeline?event=od-infant-slain"
+            }
+          ]
+        }
+      ],
+      "note": "The only one of the three with a name. He keeps the fire up and is told twice to leave Culla alone.",
+      "refs": [
+        2,
+        4,
+        9
+      ]
+    },
+    {
+      "name": "The Mute (Grim Triune)",
+      "time": "The two fires",
+      "stops": [
+        "The First Fire",
+        "The Child Killed"
+      ],
+      "visits": [
+        {
+          "id": "mute/fire",
+          "place": "The First Fire",
+          "label": "They take the boots",
+          "locator": "pp. 168–183",
+          "note": "For the first time they meet Culla, and the book stops printing them in italics. The bearded man puts on the squire’s boots. His own go to Harmon, Harmon’s go to the one who has no name, and the last pair goes to Culla.",
+          "refs": [
+            2,
+            9
+          ],
+          "links": [
+            {
+              "label": "The first fire",
+              "hash": "#outer-dark-timeline?event=od-campfire-one"
+            }
+          ]
+        },
+        {
+          "id": "mute/child",
+          "place": "The Child Killed",
+          "label": "The child",
+          "locator": "pp. 231–236",
+          "note": "The bearded man says that the child must be Culla’s, and kills it when he will not own it.",
+          "refs": [
+            4
+          ],
+          "links": [
+            {
+              "label": "The child is killed",
+              "hash": "#outer-dark-timeline?event=od-infant-slain"
+            }
+          ]
+        }
+      ],
+      "note": "The bearded man says that this one has no name and needs none. He gets Harmon’s old boots and gives up his own, which go to Culla. At the second fire he puts his face to the dead child’s throat.",
+      "refs": [
+        2,
+        4,
+        9
+      ]
+    },
+    {
+      "name": "The Squire",
+      "aliases": [
+        "Squire Salter"
+      ],
+      "time": "One day",
+      "stops": [
+        "The Squire’s Farm",
+        "Salter Killed"
+      ],
+      "note": "He gives Culla work and supper, finds his boots gone in the morning and drives after him with a shotgun.",
       "refs": [
         0,
+        1
+      ]
+    },
+    {
+      "name": "Luther's Family",
+      "time": "A day in town",
+      "stops": [
+        "Luther’s House",
+        "A Town with Two Stores",
+        "Luther’s House"
+      ],
+      "note": "A man called Luther, his wife, his mother and a boy. They take Rinthy in and drive her to town, where the wife has a quilt to sell.",
+      "refs": [
+        1,
+        5
+      ]
+    },
+    {
+      "name": "The Ferryman",
+      "time": "One evening",
+      "stops": [
+        "The River & Ferry Landing"
+      ],
+      "note": "He watches the cable as the river rises. After it breaks he does not answer Culla’s call, and the book does not say what became of him.",
+      "refs": [
         2,
+        10
+      ]
+    },
+    {
+      "name": "John",
+      "time": "One morning",
+      "stops": [
+        "The Empty Cabin",
+        "The Squire’s Kitchen"
+      ],
+      "note": "He finds Culla asleep in his father’s old cabin, marches him to a squire at gunpoint and asks for some of the ten days’ work for himself. He does not get it.",
+      "refs": [
+        3,
+        5
+      ]
+    },
+    {
+      "name": "The Hog-Drovers (Vernon & Party)",
+      "aliases": [
+        "Vernon",
+        "Billy",
+        "The parson"
+      ],
+      "time": "A day in spring",
+      "stops": [
+        "The Hog-Drovers’ Bluff"
+      ],
+      "note": "Vernon talks to Culla about hogs and the devil and offers him supper. After he goes over the cliff his brother Billy and the others turn on Culla, and a parson helps them to it.",
+      "refs": [
+        3,
+        5,
         7
       ]
     },
     {
       "name": "The Blind Man",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Road to Nowhere",
+      "time": "Some years later",
       "stops": [
-        "The Blind Man's Road (Cross-Track)"
+        "The Blind Man’s Road"
       ],
-      "note": "The traveler tells Culla of a healing preacher. Culla goes ahead, finds the swamp and turns back. The blind man acknowledges him on passing. Culla stays silent, and the traveler’s destination remains unseen.",
+      "note": "He has no eyes to see where the road goes. He passes Culla smiling and walks on towards the swamp. The book ends before he gets there.",
       "refs": [
-        0,
-        1,
-        2,
-        6,
-        10
-      ]
-    },
-    {
-      "name": "The Holme Siblings (Divergent Quests)",
-      "time": "Early 20th Century · Unnamed Appalachian Year — Parallel Odysseys",
-      "members": [
-        "Culla Holme",
-        "Rinthy Holme"
-      ],
-      "stops": [
-        "Holme Cabin & Hollow",
-        "The Creek & Pine Glade (Infant's Exposure)",
-        "The Tinker's Road",
-        "Country Store & Crossroads",
-        "Mill-Town & County Seat",
-        "The Doctor's House (Cheatham)",
-        "The Triune's Campfire"
-      ],
-      "note": "After the false burial the siblings travel separately. Culla sees the child alive in the last clearing. Rinthy arrives later and finds his remains. The interval between the visits is uncertain.",
-      "refs": [
-        0,
-        1,
-        2,
-        6,
-        10
+        4,
+        5
       ]
     }
   ]

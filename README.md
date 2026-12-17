@@ -64,7 +64,7 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **62 literary and screen collections** contain **232 sheets** with 1,535 named regions and zones. Explore the 83 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
+The **62 literary and screen collections** contain **232 sheets** with 1,537 named regions and zones. Explore the 83 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
 
 The atlas sheets contain **318 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 709 local records, including 383 geographical selections, 300 timeline selections and 26 genealogy guides. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
@@ -75,7 +75,7 @@ The atlas sheets contain **318 distinct selections** across books, parts, season
 | [The Wheel of Time](data/wheel-of-time/map.json) | Land | 15 | 18 | 352 | 49 | 63 | 1,113 |
 | [A Song of Ice and Fire](data/asoiaf/map.json) | Land | 8 | 21 | 250 | 38 | 42 | 816 |
 | [The First Law · Circle of the World](data/first-law/map.json) | Land | 10 | 11 | 218 | 23 | 41 | 690 |
-| [The First Law · Styria, Osrung & Far Country](data/first-law-theaters/map.json) | Land (3-Panel) | 5 | 3 | 68 | 9 | 6 | 216 |
+| [The First Law · Styria, Osrung & Far Country](data/first-law-theaters/map.json) | Elevation (3-Panel) | 5 | 5 | 77 | 8 | 14 | 249 |
 | [The Realm of the Elderlings](data/elderlings/map.json) | Land | 16 | 20 | 329 | 55 | 52 | 1,050 |
 | [Earthsea · The Archipelago & The Reaches](data/earthsea/map.json) | Land (Archipelago) | 6 | 13 | 130 | 30 | 35 | 432 |
 | [The Faithful and the Fallen & Of Blood and Bone](data/banished/map.json) | Land | 7 | 24 | 509 | 109 | 112 | 1,602 |
@@ -144,7 +144,7 @@ The atlas sheets contain **318 distinct selections** across books, parts, season
 | [Blood Meridian · US–Mexico Borderlands](data/blood-meridian/map.json) | Land (1849–1878) | 1 | 10 | 28 | 9 | 5 | 117 |
 | [The Border Trilogy · Texas, New Mexico & Mexico](data/border-trilogy/map.json) | Land (1939–1952) | 3 | 10 | 47 | 10 | 16 | 174 |
 | [Suttree · Knoxville & Tennessee River](data/suttree/map.json) | Urban Survey (1951) | 1 | 9 | 25 | 5 | 0 | 105 |
-| [Outer Dark · Appalachian Hollows & Roads](data/outer-dark/map.json) | Land | 1 | 8 | 19 | 4 | 2 | 84 |
+| [Outer Dark · Appalachian Hollows & Roads](data/outer-dark/map.json) | Elevation | 1 | 8 | 14 | 1 | 3 | 69 |
 | [Gravity's Rainbow · Wartime London & The Zone](data/gravitys-rainbow/map.json) | Land (1944–1945) | 4 | 10 | 66 | 9 | 4 | 231 |
 | [Mason & Dixon · Voyages & Survey of the Line](data/mason-dixon/map.json) | Land (2-Panel) | 3 | 9 | 46 | 13 | 2 | 168 |
 | [Vineland · Northern California & Vineland County](data/vineland/map.json) | Land (2-Panel) | 1 | 9 | 28 | 4 | 0 | 114 |
@@ -153,7 +153,7 @@ The atlas sheets contain **318 distinct selections** across books, parts, season
 | [Táin Bó Cúailnge · The Cattle-Raid of Cooley](data/tain/map.json) | Land | 1 | 4 | 12 | 7 | 0 | 51 |
 | [Treasure Island · Flint’s Island](data/treasure-island/map.json) | Land | 1 | 4 | 9 | 3 | 0 | 42 |
 | [Sherlock Holmes · Sherlock Holmes’s London](data/sherlock-holmes/map.json) | Urban Survey | 9 | 4 | 54 | 15 | 0 | 177 |
-| **Total** |  | **383** | **854** | **8,592** | **1,553** | **1,864** | **28,587** |
+| **Total** |  | **383** | **856** | **8,596** | **1,549** | **1,873** | **28,605** |
 
 <!-- /guide -->
 

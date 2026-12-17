@@ -1,362 +1,1153 @@
 {
   "title": "The Heroes",
   "series": "The Great Leveller",
-  "limits": "Tactical three-day battle chart of the Valley of Osrung (Panel B, 584 AU): Union advances from Barden, Union Camp, and Cannon Ridge across the Old Bridge, The Shallows, and the New Bridge over the unnamed valley river against Black Dow's Northmen holding The Heroes, the Mill-House, Northern Woods, and Osrung.",
+  "limits": "Covers three days of fighting in the valley of Osrung in 584 AU, with the skirmish for the hill before it and the duel after it. Chapter guides cover the first two days closely. The third day rests on the wiki’s account of the battle and its pages on the people in it. Marches to and from the valley are left out.",
   "sources": [
     "https://joeabercrombie.com/books/the-heroes/",
     "https://firstlaw.fandom.com/wiki/The_Heroes",
-    "https://firstlaw.fandom.com/wiki/Osrung"
+    "https://firstlaw.fandom.com/wiki/Osrung",
+    "https://firstlaw.fandom.com/wiki/Battle_of_the_Heroes",
+    "https://firstlaw.fandom.com/wiki/Bremer_dan_Gorst",
+    "https://firstlaw.fandom.com/wiki/Tactics",
+    "https://firstlaw.fandom.com/wiki/Scale",
+    "https://firstlaw.fandom.com/wiki/Jalenhorm",
+    "https://firstlaw.fandom.com/wiki/Whirrun_of_Bligh",
+    "https://firstlaw.fandom.com/wiki/The_Times",
+    "https://www.hachette.co.uk/extract/2012/05/10/the-heroes-chapter-one-the-times/",
+    "https://firstlaw.fandom.com/wiki/Give_and_Take",
+    "https://firstlaw.fandom.com/wiki/The_Day%E2%80%99s_Work",
+    "https://firstlaw.fandom.com/wiki/Dawn",
+    "https://firstlaw.fandom.com/wiki/Curnden_Craw",
+    "https://firstlaw.fandom.com/wiki/Wonderful",
+    "https://firstlaw.fandom.com/wiki/Fair_Treatment",
+    "https://firstlaw.fandom.com/wiki/Beck",
+    "https://firstlaw.fandom.com/wiki/Black_Dow",
+    "https://firstlaw.fandom.com/wiki/What_War%3F",
+    "https://firstlaw.fandom.com/wiki/The_Right_Thing",
+    "https://firstlaw.fandom.com/wiki/Caul_Shivers",
+    "https://firstlaw.fandom.com/wiki/Scale_/_Ours_Not_to_Reason_Why",
+    "https://firstlaw.fandom.com/wiki/The_Better_Part_of_Valour",
+    "https://firstlaw.fandom.com/wiki/Calder",
+    "https://firstlaw.fandom.com/wiki/The_Dogman",
+    "https://firstlaw.fandom.com/wiki/Brodd_Tenways",
+    "https://firstlaw.fandom.com/wiki/Stranger-Come-Knocking",
+    "https://firstlaw.fandom.com/wiki/The_Defeated",
+    "https://firstlaw.fandom.com/wiki/Finree_dan_Brock",
+    "https://firstlaw.fandom.com/wiki/Bayaz",
+    "https://firstlaw.fandom.com/wiki/Harod_dan_Brock",
+    "https://firstlaw.fandom.com/wiki/Ishri",
+    "https://firstlaw.fandom.com/wiki/Mitterick",
+    "https://firstlaw.fandom.com/wiki/Paths_of_Glory",
+    "https://firstlaw.fandom.com/wiki/Tunny"
   ],
   "routes": [
     {
       "name": "Bremer dan Gorst",
+      "time": "584 AU, three days",
       "stops": [
-        "Barden",
-        "Union Camp",
-        "Cannon Ridge",
         "The Shallows",
-        "The Heroes",
-        "The Mill-House",
+        "The Cannon",
+        "The Old Bridge",
         "The Shallows",
-        "The Heroes",
-        "Osrung"
+        "The Children",
+        "The Heroes"
       ],
-      "note": "Charges repeatedly across The Shallows into the fog and slaughter on The Heroes, clashes with Whirrun of Bligh, storms the Mill-House and Osrung's streets, and wins back his royal commission.",
+      "visits": [
+        {
+          "id": "gorst/charge",
+          "place": "The Shallows",
+          "label": "The charge at the river",
+          "locator": "Day One",
+          "note": "He leads half a cavalry regiment at Golden’s horsemen and stops them at the water.",
+          "refs": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "gorst/watches",
+          "place": "The Cannon",
+          "label": "A view of the Old Bridge",
+          "locator": "Day Two",
+          "note": "He watches two attacks fail from the hill where Bayaz sets up his cannon.",
+          "refs": [
+            5
+          ]
+        },
+        {
+          "id": "gorst/bridge",
+          "place": "The Old Bridge",
+          "label": "The bridge taken",
+          "locator": "Day Two",
+          "note": "He joins the third attack without orders and breaks Scale and his men.",
+          "refs": [
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "id": "gorst/crosses",
+          "place": "The Shallows",
+          "label": "Over again",
+          "locator": "Day Three",
+          "note": "He goes up with Jalenhorm’s division.",
+          "refs": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "gorst/children",
+          "place": "The Children",
+          "label": "Do not stop",
+          "locator": "Day Three",
+          "note": "Jalenhorm thinks of waiting for his second line. Gorst urges him on.",
+          "refs": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "gorst/heroes",
+          "place": "The Heroes",
+          "label": "Whirrun",
+          "locator": "Day Three",
+          "note": "He fights Whirrun of Bligh among the stones until a stray spear kills Whirrun. Then the attack is driven off.",
+          "refs": [
+            4,
+            8
+          ],
+          "links": [
+            {
+              "label": "Whirrun falls",
+              "hash": "#first-law-timeline?event=fl-heroes-duel"
+            }
+          ]
+        }
+      ],
+      "note": "The king’s disgraced guard. He is told to watch and report, and goes wherever the fighting is worst.",
       "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
     },
     {
       "name": "Craw's Dozen",
-      "stops": [
-        "Northern Camp",
-        "Northern Woods",
-        "The Heroes",
-        "The Mill-House",
-        "The Heroes",
-        "Northern Camp"
-      ],
-      "note": "Curnden Craw leads Wonderful, Whirrun of Bligh, and young Beck from the Northern Woods onto the standing stones of The Heroes and into the desperate skirmish around the Mill-House.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
       "time": "584 AU",
       "members": [
         "Curnden Craw",
         "Wonderful",
         "Whirrun of Bligh",
         "Beck"
+      ],
+      "stops": [
+        "The Heroes",
+        "Dow’s Hall",
+        "The Heroes"
+      ],
+      "visits": [
+        {
+          "id": "dozen/takes",
+          "place": "The Heroes",
+          "label": "A hill won by talking",
+          "locator": "Before the Battle",
+          "note": "He walks into Hardbread’s camp among the stones alone. His people have already taken the sentries, so Hardbread leaves.",
+          "refs": [
+            9,
+            10
+          ],
+          "links": [
+            {
+              "label": "Craw takes the hill",
+              "hash": "#first-law-timeline?event=fl-heroes-day1"
+            }
+          ]
+        },
+        {
+          "id": "dozen/woods",
+          "place": "Dow’s Hall",
+          "label": "Waiting in the trees",
+          "locator": "Day One",
+          "note": "They fall back to the woods north of the valley and wait for Reachey’s horn.",
+          "refs": [
+            3,
+            11
+          ]
+        },
+        {
+          "id": "dozen/retakes",
+          "place": "The Heroes",
+          "label": "The hill again",
+          "locator": "Day One to the end",
+          "note": "They retake it and hold it against the attack of the third day. Beck joins them on the second.",
+          "refs": [
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "note": "A small crew with a long history. They take the hill, lose it, take it back and lose friends on it.",
+      "refs": [
+        3,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "name": "Curnden Craw",
+      "time": "584 AU",
+      "stops": [
+        "The Heroes",
+        "Dow’s Hall",
+        "The Heroes"
+      ],
+      "visits": [
+        {
+          "id": "craw/takes",
+          "place": "The Heroes",
+          "label": "A hill won by talking",
+          "locator": "Before the Battle",
+          "note": "He walks into Hardbread’s camp among the stones alone. His people have already taken the sentries, so Hardbread leaves.",
+          "refs": [
+            9,
+            10
+          ],
+          "links": [
+            {
+              "label": "Craw takes the hill",
+              "hash": "#first-law-timeline?event=fl-heroes-day1"
+            }
+          ]
+        },
+        {
+          "id": "craw/report",
+          "place": "Dow’s Hall",
+          "label": "A hill given up",
+          "locator": "Day One",
+          "note": "A whole Union division arrives and he pulls his people out. He has to go and tell Dow.",
+          "refs": [
+            11,
+            14
+          ]
+        },
+        {
+          "id": "craw/retakes",
+          "place": "The Heroes",
+          "label": "Back on top",
+          "locator": "Day One to the end",
+          "note": "He goes up with Dow, loses Agrick and Brack, becomes Dow’s second when the cannon kill Splitfoot, and puts a blade through Jalenhorm on the third day. When it is over he gives the job up.",
+          "refs": [
+            7,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "note": "An old soldier who tries to do the right thing.",
+      "refs": [
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "name": "Wonderful",
+      "time": "584 AU",
+      "stops": [
+        "The Heroes",
+        "Dow’s Hall",
+        "The Heroes"
+      ],
+      "note": "Craw’s second. She takes over the dozen on day two and ends as a war chief.",
+      "refs": [
+        9,
+        13,
+        15
+      ]
+    },
+    {
+      "name": "Whirrun of Bligh",
+      "time": "584 AU",
+      "stops": [
+        "The Heroes",
+        "Dow’s Hall",
+        "The Heroes"
+      ],
+      "note": "He carries a huge old sword, invents the sandwich and dies on the third day, hit by a spear while he fights Gorst.",
+      "refs": [
+        8,
+        13
+      ]
+    },
+    {
+      "name": "Beck",
+      "time": "584 AU, days one to three",
+      "stops": [
+        "Osrung",
+        "The Heroes"
+      ],
+      "visits": [
+        {
+          "id": "beck/osrung",
+          "place": "Osrung",
+          "label": "In the cupboard",
+          "locator": "Day Two",
+          "note": "When the Union breaks into the house he hides. He jumps out at a footstep and kills a man. It is Reft, one of his own side. Nobody saw, and they call him Red Beck.",
+          "refs": [
+            16,
+            17
+          ]
+        },
+        {
+          "id": "beck/heroes",
+          "place": "The Heroes",
+          "label": "With the dozen",
+          "locator": "Day Three and after",
+          "note": "He saves Craw from Gorst. He holds a shield at the duel, then goes home to the farm.",
+          "refs": [
+            17
+          ]
+        }
+      ],
+      "note": "A farm boy who wants a name for himself and gets one for something that he did not do.",
+      "refs": [
+        16,
+        17
       ]
     },
     {
       "name": "Black Dow's War Council",
-      "stops": [
-        "Northern Camp",
-        "The Heroes",
-        "Osrung",
-        "The Heroes",
-        "Northern Camp"
-      ],
-      "note": "King Black Dow commands the northern defense across The Heroes and Osrung alongside Prince Calder, Scale Ironhand, and Caul Shivers until Shivers executes Dow in the Circle.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
       "time": "584 AU",
       "members": [
         "Black Dow",
         "Prince Calder",
-        "Scale Ironhand",
-        "Caul Shivers"
+        "Caul Shivers",
+        "Caul Reachey",
+        "Glama Golden",
+        "Cairm Ironhead",
+        "Brodd Tenways"
+      ],
+      "stops": [
+        "Dow’s Hall",
+        "The Heroes"
+      ],
+      "visits": [
+        {
+          "id": "council/plan",
+          "place": "Dow’s Hall",
+          "label": "The first plan",
+          "locator": "Day One",
+          "note": "Reachey is to make a show at the town while the rest go for the hill.",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "id": "council/fire",
+          "place": "The Heroes",
+          "label": "Round the fire pit",
+          "locator": "The night after Day One",
+          "note": "Dow sets out the second day. Calder speaks up for peace and spoils the party.",
+          "refs": [
+            5
+          ]
+        }
+      ],
+      "note": "Scale is out at the Old Bridge on the first night and is not named at the fire.",
+      "refs": [
+        5,
+        11
+      ]
+    },
+    {
+      "name": "Black Dow",
+      "time": "584 AU",
+      "stops": [
+        "Dow’s Hall",
+        "The Heroes"
+      ],
+      "visits": [
+        {
+          "id": "dow/hall",
+          "place": "Dow’s Hall",
+          "label": "In a ruined hall",
+          "locator": "Day One",
+          "note": "He plans the attack before the rest of the Union army can come up.",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "id": "dow/heroes",
+          "place": "The Heroes",
+          "label": "His kind of work",
+          "locator": "Day One to the end",
+          "note": "He leads the attack on the hill himself and stays there. When the battle is over Calder goads him into a duel in the circle. He is winning when Shivers splits his skull.",
+          "refs": [
+            12,
+            18
+          ],
+          "links": [
+            {
+              "label": "Shivers kills Black Dow",
+              "hash": "#first-law-timeline?event=fl-heroes-battle"
+            }
+          ]
+        }
+      ],
+      "note": "Protector of the North, as he calls himself.",
+      "refs": [
+        11,
+        12,
+        18
+      ]
+    },
+    {
+      "name": "Caul Shivers",
+      "time": "584 AU",
+      "stops": [
+        "The Heroes",
+        "Dow’s Hall",
+        "Osrung",
+        "The Heroes"
+      ],
+      "visits": [
+        {
+          "id": "shivers/heroes",
+          "place": "The Heroes",
+          "label": "Sent to watch Craw",
+          "locator": "Before the Battle",
+          "note": "He comes to make sure that the hill is held, and helps to hold it.",
+          "refs": [
+            19,
+            20
+          ]
+        },
+        {
+          "id": "shivers/hall",
+          "place": "Dow’s Hall",
+          "label": "At Craw’s side",
+          "locator": "Day One",
+          "note": "He walks Craw in to report.",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "id": "shivers/osrung",
+          "place": "Osrung",
+          "label": "A joke about a dog",
+          "locator": "The night after Day One",
+          "note": "He collects a prisoner for Dow. Another man calls him Dow’s dog, and he lets him bleed to death.",
+          "refs": [
+            16
+          ]
+        },
+        {
+          "id": "shivers/circle",
+          "place": "The Heroes",
+          "label": "He picks up the sword",
+          "locator": "After the Battle",
+          "note": "He steps into the duel and kills Dow.",
+          "refs": [
+            18,
+            21
+          ]
+        }
+      ],
+      "note": "Dow’s enforcer. People call him Dow’s dog, though not to his face.",
+      "refs": [
+        11,
+        16,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "name": "Prince Calder",
+      "time": "584 AU",
+      "stops": [
+        "The Old Bridge",
+        "Clail’s Wall",
+        "The Heroes",
+        "Clail’s Wall",
+        "The Heroes"
+      ],
+      "visits": [
+        {
+          "id": "calder/bridge",
+          "place": "The Old Bridge",
+          "label": "After the fight",
+          "locator": "Day One",
+          "note": "He strolls up when the bridge is won and talks his brother into digging in.",
+          "refs": [
+            22,
+            23
+          ]
+        },
+        {
+          "id": "calder/wall",
+          "place": "Clail’s Wall",
+          "label": "He does not move",
+          "locator": "Day Two",
+          "note": "He knows that there are Union men in the bogs on his flank. He stays behind the wall, and his brother’s men are broken at the bridge.",
+          "refs": [
+            3,
+            24
+          ]
+        },
+        {
+          "id": "calder/quarrel",
+          "place": "The Heroes",
+          "label": "A fight with Tenways",
+          "locator": "The night after Day Two",
+          "note": "Each blames the other for Scale. Calder asks Craw to kill Dow, and Craw says no.",
+          "refs": [
+            14,
+            24
+          ]
+        },
+        {
+          "id": "calder/pits",
+          "place": "Clail’s Wall",
+          "label": "Pits and flags",
+          "locator": "Day Three",
+          "note": "His men dig ditches by night and steal the enemy’s standards. At first light Mitterick’s cavalry charge the flags and ride into the ditches.",
+          "refs": [
+            3,
+            24
+          ]
+        },
+        {
+          "id": "calder/circle",
+          "place": "The Heroes",
+          "label": "The duel",
+          "locator": "After the Battle",
+          "note": "He has no chance against Dow and wins all the same. He puts their father’s chain on Scale.",
+          "refs": [
+            6,
+            24
+          ]
+        }
+      ],
+      "note": "Bethod’s clever younger son. He avoids the fighting for as long as he can and comes out of it on top.",
+      "refs": [
+        3,
+        6,
+        14,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "name": "Scale Ironhand",
+      "time": "584 AU",
+      "stops": [
+        "The Old Bridge"
+      ],
+      "note": "He takes the Old Bridge on the first day and loses it on the second, when Gorst cuts him down. He is thought dead, comes back in an exchange of prisoners without a hand, and is made king.",
+      "refs": [
+        3,
+        6,
+        22
+      ]
+    },
+    {
+      "name": "Caul Reachey",
+      "time": "584 AU",
+      "stops": [
+        "Osrung"
+      ],
+      "note": "He carries every flag the Northmen have so that his attack on the town looks like the main one. He takes the town on day one and fights for it house by house on the next two.",
+      "refs": [
+        3,
+        11
+      ]
+    },
+    {
+      "name": "Glama Golden",
+      "time": "584 AU",
+      "stops": [
+        "The Barley",
+        "The Shallows"
+      ],
+      "visits": [
+        {
+          "id": "golden/barley",
+          "place": "The Barley",
+          "label": "Caught in the open",
+          "locator": "Day One",
+          "note": "His men come out of the trees and cut down a Union regiment between the hill and the town.",
+          "refs": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "golden/river",
+          "place": "The Shallows",
+          "label": "Stopped",
+          "locator": "Day One",
+          "note": "He chases the men who run from the hill as far as the river, and Gorst.",
+          "refs": [
+            3
+          ]
+        }
+      ],
+      "note": "A war chief who thinks very well of himself.",
+      "refs": [
+        0,
+        3
+      ]
+    },
+    {
+      "name": "Cairm Ironhead",
+      "time": "584 AU",
+      "stops": [
+        "The Heroes",
+        "The Orchard"
+      ],
+      "visits": [
+        {
+          "id": "ironhead/heroes",
+          "place": "The Heroes",
+          "label": "Up the hill",
+          "locator": "Day One",
+          "note": "He attacks the stones with Dow and Tenways.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "ironhead/orchard",
+          "place": "The Orchard",
+          "label": "Among the trees",
+          "locator": "Days Two and Three",
+          "note": "He guards the shallows from the orchard. On the third day the shout of “the Bloody-Nine” sends his men running for the Children and past them.",
+          "refs": [
+            3,
+            25
+          ]
+        }
+      ],
+      "note": "He holds the middle of the line.",
+      "refs": [
+        3,
+        25
+      ]
+    },
+    {
+      "name": "Brodd Tenways",
+      "time": "584 AU",
+      "stops": [
+        "The Heroes",
+        "Clail’s Wall"
+      ],
+      "visits": [
+        {
+          "id": "tenways/heroes",
+          "place": "The Heroes",
+          "label": "In reserve",
+          "locator": "Days One and Two",
+          "note": "He helps to take the hill and is kept there. He does not go to help Scale at the bridge.",
+          "refs": [
+            3,
+            26
+          ]
+        },
+        {
+          "id": "tenways/wall",
+          "place": "Clail’s Wall",
+          "label": "Just in time",
+          "locator": "Day Three",
+          "note": "He brings his men in when Calder’s are about to break.",
+          "refs": [
+            3,
+            24
+          ]
+        }
+      ],
+      "note": "Dow’s most loyal chief and no friend of Calder’s.",
+      "refs": [
+        3,
+        24,
+        26
+      ]
+    },
+    {
+      "name": "Stranger-Come-Knocking",
+      "time": "584 AU",
+      "stops": [
+        "The East Wood",
+        "The Inn",
+        "The Heroes"
+      ],
+      "visits": [
+        {
+          "id": "stranger/wood",
+          "place": "The East Wood",
+          "label": "Out of the trees",
+          "locator": "Day Two",
+          "note": "He brings a raiding party through the forest to the east.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "stranger/inn",
+          "place": "The Inn",
+          "label": "Meed’s headquarters",
+          "locator": "Day Two",
+          "note": "He kills the governor and most of his staff and carries off Finree and Aliz. The Dogman’s men drive him off.",
+          "refs": [
+            3,
+            27
+          ]
+        },
+        {
+          "id": "stranger/circle",
+          "place": "The Heroes",
+          "label": "A shield for Calder",
+          "locator": "After the Battle",
+          "note": "He calls Calder the winner.",
+          "refs": [
+            27
+          ]
+        }
+      ],
+      "note": "A giant from beyond the Crinna who wants a good fight and civilised children.",
+      "refs": [
+        3,
+        27
       ]
     },
     {
       "name": "Union Valley Command",
-      "stops": [
-        "Barden",
-        "Union Camp",
-        "Cannon Ridge",
-        "Osrung",
-        "The Heroes"
-      ],
-      "note": "Lord Marshal Kroy, Bayaz, Finree dan Brock, and Harod dan Brock advance from Barden into Union Camp, deploy Bayaz's artillery on Cannon Ridge, and negotiate the final bloody settlement at Osrung.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
       "time": "584 AU",
       "members": [
         "Lord Marshal Kroy",
         "Bayaz",
         "Finree dan Brock",
-        "Harod dan Brock"
+        "General Mitterick",
+        "General Jalenhorm",
+        "Lord Governor Meed"
+      ],
+      "stops": [
+        "Kroy’s Farmhouse"
+      ],
+      "visits": [
+        {
+          "id": "command/council",
+          "place": "Kroy’s Farmhouse",
+          "label": "The plan for day two",
+          "locator": "The night after Day One",
+          "note": "In a run-down farmhouse Kroy sends Meed at Osrung and Mitterick at the Old Bridge, and keeps Jalenhorm back to mend his division.",
+          "refs": [
+            5,
+            28
+          ]
+        }
+      ],
+      "note": "Where the farmhouse lies on the south side is not given.",
+      "refs": [
+        5,
+        28
       ]
     },
     {
-      "name": "Curnden Craw",
+      "name": "Lord Marshal Kroy",
+      "time": "584 AU",
       "stops": [
-        "Northern Camp",
-        "Northern Woods",
-        "The Heroes",
-        "The Mill-House",
-        "The Heroes",
-        "Northern Camp"
+        "Kroy’s Farmhouse"
       ],
-      "note": "Holds the stones of The Heroes through fog, cannon fire, and betrayal before laying down his weapons after the truce.",
+      "note": "A careful man who is told to hurry. After the third day he will not order another attack, whatever Bayaz says.",
       "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
-    },
-    {
-      "name": "Prince Calder",
-      "stops": [
-        "Northern Camp",
-        "The Heroes",
-        "Osrung",
-        "Northern Woods",
-        "The Heroes",
-        "Northern Camp"
-      ],
-      "note": "Dodges Black Dow's death-trap in the valley, strikes secret bargains in Osrung and the Northern Woods, survives the Circle when Shivers kills Dow, and claims behind-the-throne rule.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
-    },
-    {
-      "name": "Finree dan Brock",
-      "stops": [
-        "Barden",
-        "Union Camp",
-        "Osrung",
-        "The New Bridge",
-        "Union Camp"
-      ],
-      "note": "Trapped in Osrung when the town falls to the Northmen, keeps her nerve before Black Dow, crosses back over the New Bridge, and secures Harod's governorship.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
-    },
-    {
-      "name": "Beck",
-      "stops": [
-        "Northern Camp",
-        "Northern Woods",
-        "The Heroes",
-        "Osrung",
-        "Northern Camp"
-      ],
-      "note": "Panics in his first fight, accidentally kills a comrade in Osrung's smoke to earn the grim nickname 'Red Beck', and abandons the warrior life.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
-    },
-    {
-      "name": "Corporal Tunny",
-      "stops": [
-        "Barden",
-        "Union Camp",
-        "The Old Bridge",
-        "Western Bogs",
-        "The Shallows",
-        "Osrung",
-        "Union Camp"
-      ],
-      "note": "Carries the First Cavalry standard through the mire of the Western Bogs near the Old Bridge, across The Shallows, and through Osrung's ruins.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
-    },
-    {
-      "name": "Black Dow",
-      "stops": [
-        "Northern Camp",
-        "The Heroes",
-        "Osrung",
-        "The Heroes"
-      ],
-      "note": "Directs three days of brutal attrition around The Heroes and Osrung before falling to Caul Shivers's blade inside the Circle.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
-    },
-    {
-      "name": "Scale Ironhand",
-      "stops": [
-        "Northern Camp",
-        "The New Bridge",
-        "Osrung",
-        "Northern Camp"
-      ],
-      "note": "Holds the New Bridge and Osrung's burning lanes with terrifying ferocity until grievously wounded, surviving to wear the northern crown.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
-    },
-    {
-      "name": "Caul Shivers",
-      "stops": [
-        "Northern Camp",
-        "The Heroes",
-        "Osrung",
-        "The Heroes",
-        "Northern Camp"
-      ],
-      "note": "Stalks the battlefield as Black Dow's deadliest enforcer until he ends Dow's tyranny with one stroke during Calder's duel.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
-    },
-    {
-      "name": "Whirrun of Bligh",
-      "stops": [
-        "Northern Camp",
-        "Northern Woods",
-        "The Heroes",
-        "The Mill-House",
-        "The Heroes"
-      ],
-      "note": "Joins Craw's Dozen in the Northern Woods, holds the stones of The Heroes with the Father of Swords, and falls in the Day Three melee.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
-    },
-    {
-      "name": "Wonderful",
-      "stops": [
-        "Northern Camp",
-        "Northern Woods",
-        "The Heroes",
-        "The Mill-House",
-        "The Heroes",
-        "Northern Camp"
-      ],
-      "note": "Keeps Craw's Dozen alive through three days of mud, smoke, and confusion on the slopes of The Heroes.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
+        3,
+        5,
+        28,
+        29
+      ]
     },
     {
       "name": "Bayaz",
+      "time": "584 AU",
       "stops": [
-        "Barden",
-        "Union Camp",
-        "Cannon Ridge",
-        "The Heroes",
-        "Union Camp"
+        "Kroy’s Farmhouse",
+        "The Cannon",
+        "Kroy’s Farmhouse"
       ],
-      "note": "Directs the devastating experimental artillery battery from Cannon Ridge and dictates terms to Prince Calder once the stones fall silent.",
+      "visits": [
+        {
+          "id": "bayaz/council",
+          "place": "Kroy’s Farmhouse",
+          "label": "Tea with the marshal",
+          "locator": "The night after Day One",
+          "note": "He sits in on the plans and stares Kroy down.",
+          "refs": [
+            5,
+            30
+          ]
+        },
+        {
+          "id": "bayaz/cannon",
+          "place": "The Cannon",
+          "label": "An experiment",
+          "locator": "Day Two",
+          "note": "His three cannon miss, then hit the stones and kill Splitfoot. He has them fired until they burst among their own crews.",
+          "refs": [
+            3,
+            30
+          ]
+        },
+        {
+          "id": "bayaz/offer",
+          "place": "Kroy’s Farmhouse",
+          "label": "No peace yet",
+          "locator": "The night after Day Two",
+          "note": "He turns down Dow’s offer when he hears that a Gurkish agent is on the other side.",
+          "refs": [
+            29,
+            30
+          ]
+        }
+      ],
+      "note": "First of the Magi. He says that he has come to observe.",
       "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
+        3,
+        5,
+        29,
+        30
+      ]
     },
     {
-      "name": "Yoru Sulfur",
+      "name": "Finree dan Brock",
+      "time": "584 AU",
       "stops": [
-        "Union Camp",
-        "Cannon Ridge",
-        "Northern Woods",
-        "Osrung",
-        "Union Camp"
+        "Kroy’s Farmhouse",
+        "The Inn",
+        "Kroy’s Farmhouse",
+        "Osrung"
       ],
-      "note": "Slips effortlessly between Cannon Ridge, Osrung, and Northern Woods to arrange Bayaz's secret pact.",
+      "visits": [
+        {
+          "id": "finree/council",
+          "place": "Kroy’s Farmhouse",
+          "label": "A cup of tea she does not want",
+          "locator": "The night after Day One",
+          "note": "She asks Bayaz for one so that he will notice her.",
+          "refs": [
+            5
+          ]
+        },
+        {
+          "id": "finree/raid",
+          "place": "The Inn",
+          "label": "Taken",
+          "locator": "Day Two",
+          "note": "She warns Meed that he has left himself without guards. The raiders prove her right and carry her off.",
+          "refs": [
+            3,
+            29
+          ]
+        },
+        {
+          "id": "finree/offer",
+          "place": "Kroy’s Farmhouse",
+          "label": "An offer from Dow",
+          "locator": "The night after Day Two",
+          "note": "Dow lets her go with some other prisoners and an offer of peace. Aliz is not freed.",
+          "refs": [
+            29
+          ]
+        },
+        {
+          "id": "finree/osrung",
+          "place": "Osrung",
+          "label": "In the rubble",
+          "locator": "Day Three",
+          "note": "She runs to the town after the explosion and finds her husband hurt but living.",
+          "refs": [
+            29,
+            31
+          ]
+        }
+      ],
+      "note": "The marshal’s daughter, with large plans for her husband.",
       "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
-    },
-    {
-      "name": "The Dogman",
-      "stops": [
-        "Barden",
-        "Union Camp",
-        "The Old Bridge",
-        "Western Bogs",
-        "The Heroes"
-      ],
-      "note": "Brings his Protectorate force across the Old Bridge and Western Bogs on the third day to tip the valley's balance.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
-    },
-    {
-      "name": "Lord Marshal Kroy",
-      "stops": [
-        "Barden",
-        "Union Camp",
-        "Cannon Ridge",
-        "The New Bridge",
-        "Osrung",
-        "Union Camp"
-      ],
-      "note": "Orchestrates the Union assaults across the New Bridge and The Shallows while resisting political interference from Bayaz and his own generals.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "584 AU"
+        3,
+        5,
+        29,
+        31
+      ]
     },
     {
       "name": "Harod dan Brock",
+      "time": "584 AU",
       "stops": [
-        "Barden",
-        "Union Camp",
-        "The Old Bridge",
-        "Osrung",
-        "Union Camp"
+        "The New Bridge",
+        "Osrung"
       ],
-      "note": "Leads his regiment toward the Old Bridge and Osrung before Finree's diplomacy lifts him to Governor of Angland.",
+      "visits": [
+        {
+          "id": "harod/bridge",
+          "place": "The New Bridge",
+          "label": "In charge",
+          "locator": "Day Three",
+          "note": "With Meed dead he leads the attack over the bridge and street by street beyond it.",
+          "refs": [
+            3,
+            31
+          ]
+        },
+        {
+          "id": "harod/osrung",
+          "place": "Osrung",
+          "label": "The powder goes off",
+          "locator": "Day Three",
+          "note": "Ishri’s trap brings down houses on both sides. He is dug out, and learns that he is to be governor of Angland.",
+          "refs": [
+            3,
+            31,
+            32
+          ]
+        }
+      ],
+      "note": "A traitor’s son who works twice as hard as anyone to be trusted.",
       "refs": [
-        0,
-        1,
-        2
+        3,
+        31,
+        32
+      ]
+    },
+    {
+      "name": "General Jalenhorm",
+      "time": "584 AU",
+      "stops": [
+        "The Heroes",
+        "The Shallows",
+        "The Orchard",
+        "The Children",
+        "The Heroes"
       ],
-      "time": "584 AU"
+      "visits": [
+        {
+          "id": "jalenhorm/heroes",
+          "place": "The Heroes",
+          "label": "Too thinly spread",
+          "locator": "Day One",
+          "note": "He holds the hill, the town and the Old Bridge with what has arrived, falls for Reachey’s show and loses all three.",
+          "refs": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "jalenhorm/shallows",
+          "place": "The Shallows",
+          "label": "Across the river",
+          "locator": "Day Three",
+          "note": "He leads three regiments over.",
+          "refs": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "jalenhorm/orchard",
+          "place": "The Orchard",
+          "label": "Through the trees",
+          "locator": "Day Three",
+          "note": "Ironhead’s men wait for him there and then run.",
+          "refs": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "jalenhorm/children",
+          "place": "The Children",
+          "label": "The lower stones",
+          "locator": "Day Three",
+          "note": "He takes them and goes on before the second line has come up.",
+          "refs": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "jalenhorm/dies",
+          "place": "The Heroes",
+          "label": "On the slope",
+          "locator": "Day Three",
+          "note": "The attack fails and he is killed.",
+          "refs": [
+            7,
+            14
+          ]
+        }
+      ],
+      "note": "An old friend of the king, promoted too far, who wants to make up for the first day.",
+      "refs": [
+        3,
+        7,
+        14
+      ]
+    },
+    {
+      "name": "General Mitterick",
+      "time": "584 AU",
+      "stops": [
+        "The Old Bridge",
+        "Clail’s Wall"
+      ],
+      "visits": [
+        {
+          "id": "mitterick/bridge",
+          "place": "The Old Bridge",
+          "label": "Three tries",
+          "locator": "Day Two",
+          "note": "Once straight over the bridge, once on rafts, and once more with Gorst, which works.",
+          "refs": [
+            3,
+            33
+          ]
+        },
+        {
+          "id": "mitterick/wall",
+          "place": "Clail’s Wall",
+          "label": "The charge",
+          "locator": "Day Three",
+          "note": "He sees his own stolen flags on the wall and sends his cavalry in before it is light. They fall into the ditches.",
+          "refs": [
+            3,
+            33
+          ]
+        }
+      ],
+      "note": "He ends the war as lord marshal.",
+      "refs": [
+        3,
+        33
+      ]
+    },
+    {
+      "name": "Lord Governor Meed",
+      "time": "584 AU, day two",
+      "stops": [
+        "The Inn"
+      ],
+      "note": "He sends nearly every man he has into Osrung and is killed at his headquarters behind them.",
+      "refs": [
+        3,
+        29
+      ]
+    },
+    {
+      "name": "Corporal Tunny",
+      "time": "584 AU",
+      "stops": [
+        "The Bogs",
+        "Clail’s Wall"
+      ],
+      "visits": [
+        {
+          "id": "tunny/bogs",
+          "place": "The Bogs",
+          "label": "Mud",
+          "locator": "Day One to Day Three",
+          "note": "He finds a way through. Klige steps off it after a lost boot and is swallowed. Their orders never arrive, because the man who was sent for them is killed, so the regiment sits out the second day.",
+          "refs": [
+            13,
+            34,
+            35
+          ]
+        },
+        {
+          "id": "tunny/wall",
+          "place": "Clail’s Wall",
+          "label": "A charge at nobody",
+          "locator": "Day Three",
+          "note": "They attack at last and find the wall empty.",
+          "refs": [
+            3,
+            35
+          ]
+        }
+      ],
+      "note": "He has survived a long time in the army by doing as little as he can.",
+      "refs": [
+        3,
+        13,
+        34,
+        35
+      ]
+    },
+    {
+      "name": "The Dogman",
+      "time": "584 AU",
+      "stops": [
+        "The Inn",
+        "The Orchard"
+      ],
+      "visits": [
+        {
+          "id": "dogman/inn",
+          "place": "The Inn",
+          "label": "Just too late",
+          "locator": "Day Two",
+          "note": "His men chase off the raiders.",
+          "refs": [
+            3,
+            25
+          ]
+        },
+        {
+          "id": "dogman/orchard",
+          "place": "The Orchard",
+          "label": "A dead man’s name",
+          "locator": "Day Three",
+          "note": "He has his men shout for the Bloody-Nine, and Ironhead’s men run.",
+          "refs": [
+            3,
+            25
+          ]
+        }
+      ],
+      "note": "He leads the Northmen who fight on the Union’s side.",
+      "refs": [
+        3,
+        25
+      ]
+    },
+    {
+      "name": "Ishri",
+      "time": "584 AU",
+      "stops": [
+        "Osrung"
+      ],
+      "note": "Dow’s Gurkish adviser. She brings the powder that blows up the town.",
+      "refs": [
+        3,
+        32
+      ]
     }
   ]
 }
