@@ -2096,7 +2096,8 @@
     const hlCol = c.dark ? "#ffca64" : "#d98218";
     const haloCol = c.dark ? c.paper : "#ffffff";
 
-    const drawReadoutChip = (label, cx, cy, col = hlCol) => {
+    const chips = [];
+    const drawReadoutChip = (label, cx, cy, col = hlCol, floating = false) => {
       if (!label) return;
       ctx.save();
       ctx.font = `700 8.2px ${c.font.face}`;
@@ -2104,8 +2105,27 @@
       const tw = ctx.measureText(label).width;
       const pw = Math.ceil(tw + 16);
       const ph = 18;
-      const px = Math.max(18, Math.min(1382 - pw, cx - pw / 2));
-      const py = Math.max(18, Math.min(930 - ph, cy - ph / 2));
+      const left = x => Math.max(18, Math.min(1382 - pw, x - pw / 2));
+      const top = y => Math.max(18, Math.min(930 - ph, y - ph / 2));
+      let px = left(cx), py = top(cy);
+      if (floating) {
+        // Prefer the original side of the travelling bead. At a turn in
+        // the curve, the selected event can already occupy that space.
+        position: for (const dy of [0, 48, -24, 72, -48, 96]) {
+          const y = top(cy + dy);
+          for (const x of [px, left(2 * sample.x - cx)]) {
+            const overlaps = b => b && x < b[2] + 3 && x + pw > b[0] - 3 &&
+              y < b[3] + 3 && y + ph > b[1] - 3;
+            if (chips.some(overlaps) || geom.events.some(e => !e._hidden && (overlaps(e._labelBox) ||
+              (e.at && e.at[0] > x - 8 && e.at[0] < x + pw + 8 &&
+                e.at[1] > y - 8 && e.at[1] < y + ph + 8)))) continue;
+            px = x;
+            py = y;
+            break position;
+          }
+        }
+      }
+      chips.push([px, py, px + pw, py + ph]);
       roundRectPath(ctx, px, py, pw, ph, 4);
       ctx.fillStyle = c.track || c.paper;
       ctx.globalAlpha = 0.97;
@@ -2268,7 +2288,7 @@
 
       drawReadoutChip(sample.primaryLabel, sample.x, axY + 20, hlCol);
       if (sample.secondaryLabel) drawReadoutChip(sample.secondaryLabel, Math.max(84, wm.yAxisX - 44), sample.y, hlCol);
-      if (sample.deltaLabel) drawReadoutChip(sample.deltaLabel, sample.x + 62, sample.y - 24, beadCol);
+      if (sample.deltaLabel) drawReadoutChip(sample.deltaLabel, sample.x + 62, sample.y - 24, beadCol, true);
       ctx.restore();
       return;
     }

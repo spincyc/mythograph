@@ -278,7 +278,7 @@ function timeline() {
       "At a break in play, Aurora drops her alias and tells Owen her assignment. Stephenson places the close of Polostan in 1934.", "Ch. 21", "main", "revelation"],
   ]);
   volume(1, "owen", "Prologue and the return to 1934", [
-    ["oslo", "Einar", "5 March 1940", 13, "water", oslo, [4],
+    ["oslo", "Einar’s puzzle", "5 March 1940", 13, "water", oslo, [4],
       "The second prologue opens in Oslo before the invasion. Einar expects ordinary water and cannot make sense of the order for canisters.", "Oslo", "prologue", "discovery"],
     ["posting", "Moscow in winter", "Six years earlier", 7, "owen", "Part One · Owen and the Newspaper", [4],
       "The heading takes the reader back six years. The paper needs someone who can make its readers laugh.", "Part One"],

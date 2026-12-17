@@ -316,3 +316,25 @@ test("reader HTML and built site bundle dynamic-ui.js, #dynamicBar, #dynamicPane
   const headerMain = (html.match(/<header\b[^>]*>[\s\S]*?<\/header>|<main\b[^>]*>[\s\S]*?<\/main>/gi) || []).join("\n");
   assert.ok(!/<select\b/i.test(headerMain), "must not contain <select> inside header/main");
 });
+
+test("the narrative playhead leaves the selected Oslo label clear", () => {
+  const { _AtlasCanvasInternals: AC } = createCanvasHarness();
+  const { worlds: [w] } = compile({ spec: path.join(DATA_DIR, "bomb-light-timeline/map.json") });
+  const geom = AtlasTimelineLayout.prepare(w.geography);
+  const event = geom.events.find(e => e.id === "oslo");
+  const index = geom.events.toSorted((a, b) => a.order - b.order).indexOf(event);
+  const playhead = { norm: index / (geom.events.length - 1) };
+  const sample = AtlasTimelineLayout.samplePlayhead(geom, playhead);
+  assert.ok(sample.activeEvents.includes(event));
+  const [x0, y0, x1, y1] = event._labelBox;
+  const ctx = createMockCtx();
+  let found = false;
+  ctx.fillText = (text, x, y) => {
+    if (text !== sample.deltaLabel) return;
+    const half = Math.ceil(ctx.measureText(text).width + 16) / 2;
+    assert.ok(x + half <= x0 || x - half >= x1 || y + 5.8 <= y0 || y - 12.2 >= y1, text);
+    found = true;
+  };
+  AC.drawTimelinePlayhead(ctx, w.styles.parchment, geom, playhead);
+  assert.ok(found);
+});
