@@ -85,7 +85,24 @@ function lake() {
     ...rough([[531, 926], [482, 837], [559, 785], [537, 732], [584, 633], [561, 581], shore,
       [444, 521], [368, 486], [279, 504], [213, 476], [106, 499], [0, 471]], { amp: 9, seed: 19, closed: false })];
   const isle = rough([[161, 684], [223, 635], [303, 650], [391, 699], [333, 737], [223, 735], [186, 718]], { amp: 7, seed: 7 });
-  const land = { coast: [coast, isle] };
+  // I · the cabin against the pine slope and the two supply routes.
+  // II · Bytsan looks north across the bowl from the southern switchback.
+  // Leave passes through the ridges for both carts and the meadow open.
+  const land = {
+    coast: [coast, isle],
+    ridges: [
+      [[419, 68], [461, 53], [524, 61], [581, 50], [667, 58], [763, 51], [826, 71], [934, 59], [1024, 88]],
+      [[709, 136], [765, 109], [833, 130], [907, 124], [962, 149], [1023, 143]],
+      [[954, 426], [996, 416], [1047, 425], [1115, 389], [1183, 382], [1242, 365], [1309, 380], [1340, 366]],
+      [[849, 563], [921, 552], [971, 561], [1030, 545], [1134, 552], [1213, 560], [1292, 591], [1340, 579]],
+      [[559, 901], [603, 867], [609, 824], [624, 790], [601, 750]],
+      [[806, 746], [842, 794], [851, 836], [909, 874], [997, 894], [1082, 879], [1153, 904], [1232, 886], [1311, 913]],
+    ],
+    hills: [
+      [[754, 170], [816, 179], [876, 169], [935, 189]],
+      [[766, 710], [822, 702], [864, 725]],
+    ],
+  };
   const spot = (at, dy = 32, kind = "illustrated") => ({ at, kind, major: true, offset: [0, dy] });
   const places = {
     settlements: {
@@ -113,7 +130,7 @@ function lake() {
     regions: { "The cabin and graves": panel(30, 70, 1092, 512), "Kuala Nor": panel(10, 400, 798, 940) },
   };
   const rng = dice(19);
-  const ridge = times(10, i => {
+  const pines = times(10, i => {
     const x = 59 + 32 * i, y = 292 - 12 * Math.sin(i / 4);
     return pine(x, y, { kind: "pine", h: rng(32, 54), tint: i % 2 ? "#557667" : "#7a8969" });
   });
@@ -126,7 +143,9 @@ function lake() {
     [-20, 18].map(x => shape(box(x, -24, 2, 24), "roof", dark)),
     horse(0, 0, { gait: "stand", flip: true }), line([[-22, 0], [22, 0]], 1.2)
   );
-  const fromSouth = [[714, 764], [695, 723], bend, [638, 584], [616, 491]];
+  const descent = [[714, 760], [657, 742], [702, 716]];
+  const lakeside = [[638, 584], [616, 491]];
+  const fromSouth = [...descent, bend, ...lakeside];
   const fromEast = [[1161, 496], [1089, 483], ravine, [863, 483], [726, 479]];
   const approach = (pts, tint) => shape(arrow(pts, { tail: 7, neck: 13, head: 36, length: 35 }), "roof", tint);
   const phase = (x, y, full) => group(
@@ -134,7 +153,7 @@ function lake() {
     shape(ring(x, y, 40, 40, 48), full ? "glass" : "roof", full ? paper : dark, full ? undefined : "diagonal")
   );
   const scene = group(
-    ridge, graves, cabin(...home), place(shed, 957, 341, { scale: 3.7 }),
+    pines, graves, cabin(...home), place(shed, 957, 341, { scale: 3.7 }),
     line([[462, 134], [462, 102], [476, 102]], 1.4),
     line([[772, 406], [772, 422]], 1.4),
     approach(fromSouth, red), approach(fromEast, jade),
@@ -150,7 +169,7 @@ function lake() {
   const routes = [
     route(southern, red, "Full moon", "I · The southern fort sends its cart when the moon is full. In II, Bytsan brings an extraordinary gift on paper.", [
       visit("tagur/fort", "Taguran fort", "Full moon", calls, "South of the lake the Tagurans have their own fort. They take the full moon turn so the two parties can avoid each other."),
-      visit("tagur/shore", "Lakeshore", "The bullock cart", calls, "The men descend a slope and come around the shore. Tai expects them by late morning."),
+      visit("tagur/shore", "Lakeshore", "The bullock cart", calls + " and II · Bytsan looks back", "The men descend a slope and come around the shore. Tai expects them by late morning. On the way back, Bytsan pauses at the switchback and looks north across the meadow to the mountains."),
       visit("tagur/chimney", "Tai’s cabin", "Chimney and letter", "I · repairs and II · farewell", "The Tagurans take on the stone chimney and bring a brazier. Bytsan brings news from court. " + grant,
         [{ label: "Open the letter", hash: "#under-heaven-letter?item=letter" }]),
     ]),
@@ -177,8 +196,8 @@ function lake() {
     }),
   ];
   const passages = [
-    { from: "Taguran fort", to: "Lakeshore", via: fromSouth.slice(0, 2) },
-    { from: "Lakeshore", to: "Tai’s cabin", via: fromSouth.slice(3) },
+    { from: "Taguran fort", to: "Lakeshore", via: descent },
+    { from: "Lakeshore", to: "Tai’s cabin", via: lakeside },
     { from: "Iron Gate", to: "Ravine", via: fromEast.slice(0, 2) },
     { from: "Ravine", to: "Tai’s cabin", via: fromEast.slice(3) },
     { from: "Water’s edge", to: "Island", names: ["Shen Tai · ice"], via: [[432, 581], [353, 649]] },
@@ -186,7 +205,7 @@ function lake() {
   ].map(p => ({ ...p, directed: true }));
   write("", "Two forts, one cabin",
     "How can two rival forts share the upkeep of Shen Tai’s cabin without ever calling together? Follow the full moon cart, then the party from Iron Gate. The chimney and the planks stay in place. The newcomers in chapter II arrive from the east on a different errand.",
-    "Chapters I–II. North is up. The forts lie days away. The shoreline, paths and island position are schematic. The enlarged cabin, letter, shed, forts and cart are emblems. The three rows show where both armies lie, without counting the graves.",
+    "Chapters I–II. North is up. The forts lie days away. The shoreline, ranges, paths and island position are schematic. The enlarged cabin, letter, shed, forts and cart are emblems. The three rows show where both armies lie, without counting the graves.",
     { chart: "land", cartouche: [211, 94], compass: [1300, 105], climate: "none" },
     routes, { anchors, places, land, passages, scene });
 }

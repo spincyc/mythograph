@@ -23,6 +23,24 @@ test("Under Heaven · the forts alternate, the two repairs stay", () => {
   assert.match(visits["boat/offering"].note, /weather permits/);
 });
 
+test("Under Heaven · the passes open onto the lake from the east and south", () => {
+  const { ridges, rivers } = lake.land;
+  const { Ravine: [east, floor], "Iron Gate": [gate], "Taguran fort": [south, fort],
+    Lakeshore: [, shore], "Tai’s cabin": [cabin, home] } = lake.places.settlements;
+  const spans = (line, left, right) => line.some(([x]) => x < left) && line.some(([x]) => x > right);
+  assert.ok(ridges.some(line => spans(line, cabin, cabin) && line.every(([, y]) => y < home)));
+  // The eastern track lies between cliffs. The Wai River belongs to the distant estate.
+  assert.equal(rivers.length, 0);
+  for (const side of [-1, 1]) {
+    assert.ok(ridges.some(line => spans(line, east, gate) && line.every(([, y]) => (y - floor) * side > 0)));
+    assert.ok(ridges.some(line => line.every(([x, y]) => (x - south) * side > 0 && y > shore) &&
+      line.some(([, y]) => y < fort) && line.some(([, y]) => y > fort)));
+  }
+  const { via } = lake.passages.find(p => p.from === "Taguran fort");
+  assert.ok(via.slice(1, -1).some(([x], i) => x < via[i][0] && x < via[i + 2][0]), "southern switchback");
+  assert.match(visits["tagur/shore"].note, /looks north/);
+});
+
 test("Under Heaven · the riders appear before Yan recalls his journey", () => {
   assert.ok(events.strangers.t < events.news.t && events.news.t < events.estate.t);
   assert.ok(events.estate.t < events.gate.t && events.gate.t < events.meadow.t);
