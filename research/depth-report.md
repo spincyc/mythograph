@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 97 | 662 | 275 | 231 | 156 | 253 | 189 |
+| Current inventory | 759 | 101 | 658 | 271 | 231 | 156 | 253 | 189 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 424 | 22 | 31 | 1 | 46 | 23 |
+| Current inventory | 420 | 21 | 31 | 1 | 46 | 23 |
 
 ## Family medians
 
@@ -29,11 +29,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 10 | 52 | 0 | 0 | 9 | 9 |
+| land | Current inventory | 172 | 10 | 54 | 0 | 0 | 9 | 9 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 5 | 51 | 35 | 0 | 0 | 9 |
+| timeline | Current inventory | 163 | 5 | 58 | 35 | 0 | 0 | 10 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-102 sheets in 21 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+106 sheets in 22 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -135,6 +135,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `three-kingdoms-kin` | 0 → 9 | 0 → 50 | 0 | 0 | 0 | 1 → 11 | 0 | 0 | 0 | Pass |
 | `three-kingdoms-land` | 5 → 13 | 11 → 46 | 0 | 0 | 25 | 5 → 7 | 6 → 33 | 247 → 203 | 0 | Pass |
 | `three-kingdoms-timeline` | 1 → 9 | 36 → 163 | 36 → 73 | 0 | 0 | 1 → 9 | 0 | 0 | 0 | Pass |
+| `tigana` | 3 → 11 | 5 → 71 | 0 | 0 | 4 → 21 | 1 → 12 | 2 → 53 | 309 | 0 | Pass |
+| `tigana-faces` | 0 | 0 | 0 | 31 → 72 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
+| `tigana-kin` | 0 → 7 | 0 → 43 | 0 | 0 | 0 | 4 → 11 | 0 | 0 | 0 | Pass |
+| `tigana-timeline` | 2 → 7 | 19 → 69 | 21 → 66 | 0 | 0 | 3 → 11 | 0 | 0 | 0 | Pass |
 | `under-heaven` | 5 → 12 | 13 → 56 | 0 | 0 | 8 → 20 | 1 → 12 | 6 → 42 | 157 | 0 | Pass |
 | `under-heaven-kin` | 0 → 9 | 0 → 47 | 0 | 0 | 0 | 1 → 10 | 0 | 0 | 0 | Pass |
 | `under-heaven-letter` | 0 | 0 | 0 | 23 → 58 | 0 | 2 → 5 | 0 | 0 | 0 | Pass |

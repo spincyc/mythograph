@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,861 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,906 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1258 connections, including 224 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1262 connections, including 224 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -145,7 +145,7 @@ The reader’s **Links** view lets you inspect 1258 connections, including 224 j
 | [The Lions of Al-Rassan](#the-lions-of-al-rassan) | warp · narrative | 1 book | 53 | 6 |
 | [Romance of the Three Kingdoms](#three-kingdoms) | chronicle | 1 book | 73 | 10 |
 | [History of the Peloponnesian War](#thucydides) | chronicle | 1 book | 48 | 7 |
-| [Tigana](#tigana) | chronicle | 1 book | 21 | 3 |
+| [Tigana](#tigana) | chronicle | 1 book | 66 | 7 |
 | [Tom Jones](#tom-jones) | chronicle | 1 book | 18 | 4 |
 | [House of Open Wounds](#tyrant-philosophers-tent) | chronicle | 1 book | 19 | 2 |
 | [City of Last Chances](#tyrant-philosophers) | chronicle | 1 book | 19 | 4 |
@@ -1510,13 +1510,13 @@ Spring opens the summer half. At lines 5630–5641 winter approaches before the 
 <a id="tigana"></a>
 ## [Tigana](../data/tigana-timeline/geography.json)
 
-Chapter 8 moves from an autumn naming day through a hungry winter to repeated spring encounters. The first comes in the morning. The wager comes after the spring Ember Days.
+The prologue and chapter 5 supply the war that precedes the memories in chapter 8. A break separates the tribute voyage from the main action, which runs from the autumn vigil through spring, battle and epilogue.
 
-Follow the boys to the corner in paragraph 52. Dianora can still hear and see them in the square. Their work site lies outside her view.
+In the square follow the boys only to the corner. After the long break, compare the southern route to the Sanctuary with the voyage to Senzio. The linked intervention at the battle joins the ridge and the castle without moving Elena across the Palm.
 
-Steps follow the telling. The break leaves the intervening years unmeasured. Webb pairs the siblings on a later Ember Day. Töyrylä places Alessan’s sense of kinship before the reader’s discovery.
+The intervals are unequal. Shared positions group related scenes, without implying identical clock times. Webb pairs the two Ember Day scenes. Chapter 17 looks back to the change of government already reported in chapter 16. The charts stop at the riders’ encounter.
 
-[Source 1](<https://brightweavings.com/tigana/>) · [Source 2](<https://brightweavings.com/ambiguities-and-divided-loyalties-focalization-in-guy-gavriel-kays-tigana/>) · [Source 3](<https://brightweavings.com/webbtigana/>)
+[Source 1](<https://brightweavings.com/tigana/>) · [Source 2](<https://brightweavings.com/index-5/>) · [Source 3](<https://brightweavings.com/ambiguities-and-divided-loyalties-focalization-in-guy-gavriel-kays-tigana/>) · [Source 4](<https://brightweavings.com/webbtigana/>) · [Source 5](<https://www.penguinrandomhouse.com/books/392080/tigana-by-guy-gavriel-kay/>) · [Source 6](<Guy Gavriel Kay, Tigana (1990) · Part I · A Blade in the Soul, chapters 1–6 · Sandre’s vigil and the history told in the wood>) · [Source 7](<Guy Gavriel Kay, Tigana (1990) · Part II · Dianora, chapters 7–8 · the tribute voyage, the square and the audience chamber>) · [Source 8](<Guy Gavriel Kay, Tigana (1990) · Part III · Ember to Ember, chapters 9–12 · Tregea, Castle Borso and the Braccio meeting>) · [Source 9](<Guy Gavriel Kay, Tigana (1990) · Part IV · The Price of Blood, chapters 13–16 · the garden, the Sanctuary and the divided company>) · [Source 10](<Guy Gavriel Kay, Tigana (1990) · Part V · The Memory of a Flame, chapters 17–20 · the Dive, Solinghi’s and the battle>) · [Source 11](<Guy Gavriel Kay, Tigana (1990) · Epilogue · the three riders above the Sperion>)
 
 <a id="tom-jones"></a>
 ## [Tom Jones](../data/tom-jones-timeline/geography.json)

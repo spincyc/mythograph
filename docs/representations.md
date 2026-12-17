@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,861 events and 1258 links each have a locator and at least one source. The 77 genealogies have 2089 cards and 659 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4579 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,906 events and 1262 links each have a locator and at least one source. The 77 genealogies have 2123 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4611 indexed stops.
 
 <!-- /guide -->
 
@@ -193,7 +193,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Lions of Al-Rassan | [warp · narrative · 53](../data/the-lions-of-al-rassan-timeline/geography.json) | [32 / 7 / 16](../data/the-lions-of-al-rassan-kin/geography.json) | [board · Garcia’s defence](../data/the-lions-of-al-rassan-testimony/map.json) | — |
 | Romance of the Three Kingdoms | [chronicle · 73](../data/three-kingdoms-timeline/geography.json) | [40 / 7 / 28](../data/three-kingdoms-kin/geography.json) | [board · Two claims to Han](../data/three-kingdoms/map.json) | — |
 | History of the Peloponnesian War | [chronicle · 48](../data/thucydides-timeline/geography.json) | — | [itinerary · The road out of Syracuse](../data/thucydides-itinerary/map.json) | — |
-| Tigana | [chronicle · 21](../data/tigana-timeline/geography.json) | [8 / 0 / 5](../data/tigana-kin/geography.json) | [board · The name on their faces](../data/tigana-faces/map.json) | — |
+| Tigana | [chronicle · 66](../data/tigana-timeline/geography.json) | [42 / 8 / 9](../data/tigana-kin/geography.json) | [board · The name on their faces](../data/tigana-faces/map.json) | — |
 | Tom Jones | [chronicle · 18](../data/tom-jones-timeline/geography.json) | — | [itinerary · Two hours ahead](../data/tom-jones-itinerary/map.json) | — |
 | House of Open Wounds | [chronicle · 19](../data/tyrant-philosophers-tent-timeline/geography.json) | — | [board · Three silences](../data/tyrant-philosophers-tent-voices/map.json) | — |
 | City of Last Chances | [chronicle · 19](../data/tyrant-philosophers-timeline/geography.json) | — | [board · A priest’s blessing](../data/tyrant-philosophers-gift/map.json) | — |

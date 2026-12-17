@@ -281,13 +281,13 @@ Checks [1](../../research/verification-v6/kay.md#tigana-1), [2](../../research/v
 
 **How do the soldiers know what Tigana means to the crowd when they cannot hold the name?**
 
-In the chapter 8 extract, four merchants fail to repeat Naddo’s word. After Dianora’s brother cries it three times, soldiers read the answer on residents’ faces. Only criticism supplies the brother’s name, Baerd.
+Four merchants fail to repeat the word Naddo speaks. When Dianora’s brother cries it three times, the soldiers see what it means to the people in the square. They read the answer on their faces.
 
 **Records** · Link each utterance in order to speaker, place name, witnesses and paragraph. Record hearing, understanding, repetition, retention and reading faces independently.
 
 **Design** · Give merchants, soldiers and residents parallel columns. In each response row, dots mark success, crosses failure and open circles untested cases. Keep the window fixed while stepping from Lower Corte in the morning to Tigana on the holiday afternoon. Select a mark for its passage.
 
-**Try it** · Soldiers show a cross for retention and a dot for reading faces. Critics identify Rhun as Valentin for readers. Alessan’s Ring Dive affinity never becomes recognition.
+**Try it** · Soldiers show a cross for retention and a dot for reading faces. Kay’s chapter 8 extract leaves the brother unnamed. Webb identifies him as Baerd. The shift to Rhun’s viewpoint in chapter 20 reveals Valentin’s identity to the reader. Alessan’s affinity at the Ring Dive never becomes recognition.
 
 **Kinds and names** · On Chiara’s first spring Ember Day, runners climb Sangarios at dawn to pick sonrai. Give the intoxicating berries a plant card with one summit collection point. Leave the wider range open and label Webb’s rowan comparison as folklore, without identifying sonrai as rowan. [Janeen Webb · Chiaran festival, note 11 · quotation from Tigana, Penguin 1990, p. 223](https://brightweavings.com/webbtigana/)
 

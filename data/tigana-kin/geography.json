@@ -1,263 +1,884 @@
 {
   "chart": "genealogy",
-  "note": "A bereaved king, a dead sculptor and a father hidden in plain sight. Read from Brandin’s revenge to the two boys he has made afraid to speak. The broken line to Naddo marks his apprenticeship. At the Ring Dive Alessan feels drawn to Rhun. Only the reader gets the explanation.",
+  "note": "The top row follows three fathers into the war at the Deisa. Below, a cradle song, a funeral and a marriage proposal change what children can inherit. The last row compares family obligations with the prince’s inherited claim on a wizard. Read across households with the journeys. Broken lines show apprenticeship, betrothal, hospitality and the informer’s allegiance. Erlein stands apart because Alessan’s claim on him comes from a gift handed down through a different family.",
   "sources": [
     "https://brightweavings.com/tigana/",
     "https://brightweavings.com/index-5/",
     "https://brightweavings.com/ambiguities-and-divided-loyalties-focalization-in-guy-gavriel-kays-tigana/",
-    "https://brightweavings.com/webbtigana/"
+    "https://brightweavings.com/webbtigana/",
+    "https://www.penguinrandomhouse.com/books/392080/tigana-by-guy-gavriel-kay/",
+    "Guy Gavriel Kay, Tigana (1990) · Part I · A Blade in the Soul, chapters 1–6 · Sandre’s vigil and the history told in the wood",
+    "Guy Gavriel Kay, Tigana (1990) · Part II · Dianora, chapters 7–8 · the tribute voyage, the square and the audience chamber",
+    "Guy Gavriel Kay, Tigana (1990) · Part III · Ember to Ember, chapters 9–12 · Tregea, Castle Borso and the Braccio meeting",
+    "Guy Gavriel Kay, Tigana (1990) · Part IV · The Price of Blood, chapters 13–16 · the garden, the Sanctuary and the divided company",
+    "Guy Gavriel Kay, Tigana (1990) · Part V · The Memory of a Flame, chapters 17–20 · the Dive, Solinghi’s and the battle",
+    "Guy Gavriel Kay, Tigana (1990) · Epilogue · the three riders above the Sperion"
   ],
   "houses": [
     { "id": "king", "name": "Ygrath", "color": "#963f29" },
-    { "id": "home", "name": "The sculptor’s family", "color": "#235f59" },
-    { "id": "prince", "name": "Tigana", "color": "#315b83" }
+    { "id": "home", "name": "Saevar’s family", "color": "#235f59" },
+    { "id": "prince", "name": "Tigana", "color": "#315b83" },
+    { "id": "garin", "name": "Avalle", "color": "#674882" },
+    { "id": "duke", "name": "Sandreni", "color": "#a46125" },
+    { "id": "ship", "name": "Rovigo’s family", "color": "#355e75" },
+    { "id": "ring", "name": "Ardin coast", "color": "#8c4351" },
+    { "id": "founder", "name": "Origins", "color": "#6d5430" },
+    { "id": "borso", "name": "Borso", "color": "#466238" }
   ],
   "nodes": [
     {
+      "id": "dorotea",
+      "at": [148, 153],
+      "name": "Dorotea",
+      "epithet": "Queen in Ygrath",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "king",
+      "solid": true,
+      "locator": "Chapter 7 · The absent queen",
+      "note": "Dorotea stays in Ygrath with Girald. The distance helps explain why Brandin conducts his household differently on Chiara. Isolla later speaks for those left behind.",
+      "refs": [6, 8]
+    },
+    {
       "id": "brandin",
+      "at": [326, 153],
       "name": "Brandin",
       "epithet": "King of Ygrath",
-      "w": 194,
-      "h": 80,
-      "size": 18,
+      "w": 126,
+      "h": 59,
+      "size": 16,
       "major": true,
-      "solid": true,
       "house": "king",
-      "locator": "Bright Weavings · Reading Passages · Tigana",
-      "refs": [1],
-      "note": "The king wants a realm for his younger son. Stevan’s death turns conquest into personal revenge.",
-      "at": [172, 247],
-      "generation": 0
+      "solid": true,
+      "locator": "Chapter 5 · The campaign divides at Corte",
+      "note": "The king wants a second realm for his younger son. After Stevan falls he punishes a whole province, binding the survival of the curse to his own life.",
+      "refs": [5, 1]
+    },
+    {
+      "id": "girald",
+      "at": [148, 267],
+      "name": "Girald",
+      "epithet": "The regent",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "king",
+      "solid": false,
+      "locator": "Chapter 8 · Isolla’s accusation",
+      "note": "The older son has the work of a ruler at home while his father remains king abroad. The charge concerns what Brandin owes the living child. Chapter 13 confirms the breach.",
+      "refs": [6, 8]
     },
     {
       "id": "stevan",
+      "at": [326, 267],
       "name": "Stevan",
-      "epithet": "Killed in battle",
-      "w": 194,
-      "h": 80,
-      "size": 18,
+      "epithet": "Son at the Deisa",
+      "w": 126,
+      "h": 59,
+      "size": 16,
       "major": true,
-      "solid": false,
       "house": "king",
-      "locator": "Bright Weavings · Reading Passages · Tigana",
-      "refs": [1],
-      "note": "His death prompts Brandin to take the province’s name from it. Its people must call it Lower Corte.",
-      "at": [172, 505],
-      "generation": 1
+      "solid": false,
+      "locator": "Chapter 5 · Valentin’s victory",
+      "note": "The intended beneficiary of conquest dies on the riverbank. His father gives his name to the ruined inland city of Avalle and strips Tigana of its own name.",
+      "refs": [5, 1, 6]
     },
     {
       "id": "sculptor",
+      "at": [596, 153],
       "name": "The sculptor",
-      "epithet": "Two statues lost",
-      "w": 194,
-      "h": 80,
-      "size": 18,
+      "epithet": "Saevar",
+      "w": 126,
+      "h": 59,
+      "size": 16,
       "major": true,
-      "solid": true,
       "house": "home",
-      "locator": "Chapter 8 · ¶20, 28, 36 · Töyrylä · Communal Viewpoints · Senzio, pp. 675–76",
-      "refs": [0, 2],
-      "note": "Dianora longs for her father while her brother faces the soldiers. The temples survive, but the figures of Morian and Eanna that he made are gone.",
-      "at": [700, 247],
-      "generation": 0
+      "solid": true,
+      "locator": "Prologue · A father by the Deisa",
+      "note": "Saevar remembers his wife and two children. In chapter 7 Dianora names him as her father. His statues of Morian and Eanna are lost, while their temples survive.",
+      "refs": [4, 0, 6],
+      "forms": [
+        {
+          "name": "Saevar",
+          "context": "Dianora gives her father’s name in chapter 7. The sculptor of the prologue talks with Valentin.",
+          "refs": [4, 6],
+          "kind": "identity"
+        }
+      ]
     },
     {
-      "id": "dianora",
-      "name": "Dianora",
-      "epithet": "At the window",
-      "w": 194,
-      "h": 80,
-      "size": 18,
+      "id": "mother",
+      "at": [765, 153],
+      "name": "Their mother",
+      "epithet": "After the news",
+      "w": 126,
+      "h": 59,
+      "size": 16,
       "major": true,
-      "solid": false,
       "house": "home",
-      "locator": "Chapter 8 · ¶2–3, 7–8, 35–37",
+      "solid": true,
+      "locator": "Chapter 8 · ¶2–6",
       "refs": [0],
-      "note": "She makes a cake for her brother’s naming day. Their mother and the apprentice share it. By spring she is watching the boys from her window.",
-      "at": [438, 505],
-      "generation": 1
+      "note": "She shares the naming cake and the hunger of the first winter. The news from the second battle has changed what she can do for her children."
     },
     {
       "id": "baerd",
+      "at": [625, 267],
       "name": "Her brother",
       "epithet": "Three cries",
-      "w": 194,
-      "h": 80,
-      "size": 18,
+      "w": 126,
+      "h": 59,
+      "size": 16,
       "major": true,
-      "solid": false,
       "house": "home",
-      "locator": "Chapter 8 · ¶34–46 · Webb · The first spring Ember Day",
-      "refs": [0, 3],
-      "note": "The extract never names him. Webb identifies him as Baerd when she pairs the siblings’ actions on a later spring Ember Day.",
+      "solid": false,
+      "locator": "Chapter 8 · At the square and later at the beach",
+      "note": "The selected paragraphs leave him unnamed. The longer memory and Webb identify Baerd. A riselka at the beach precedes his departure. Above the valley in the epilogue he still hopes to find his sister.",
+      "refs": [6, 0, 3, 10],
       "forms": [
         {
           "name": "Baerd",
           "kind": "name",
-          "context": "Webb names Dianora’s brother in the account of the spring Ember Days.",
+          "context": "Webb identifies Dianora’s brother in the parallel accounts of the spring Ember Day.",
           "refs": [3]
         }
-      ],
-      "at": [700, 505],
-      "generation": 1
+      ]
+    },
+    {
+      "id": "dianora",
+      "at": [779, 267],
+      "name": "Dianora",
+      "epithet": "At the window",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "home",
+      "solid": false,
+      "locator": "Chapter 8 · ¶2–3, 7–8, 35–37",
+      "refs": [0],
+      "note": "She makes a cake for her brother’s naming day. Their mother and the apprentice share it. By spring she is watching the boys from her window."
     },
     {
       "id": "naddo",
+      "at": [486, 267],
       "name": "Naddo",
-      "epithet": "The former apprentice",
-      "w": 194,
-      "h": 80,
-      "size": 18,
+      "epithet": "Apprentice",
+      "w": 126,
+      "h": 59,
+      "size": 16,
       "major": true,
       "solid": false,
-      "locator": "Chapter 8 · ¶8, 29–32, 51 · Töyrylä · Communal Viewpoints · Senzio, pp. 675–76",
-      "refs": [0, 2],
-      "note": "The first boy to say Tigana worked under the sculptor. When the two men meet years later, the people in the tavern misread their embrace.",
-      "at": [962, 505],
-      "generation": 1
+      "locator": "Chapter 18 · The tavern reunion",
+      "note": "Naddo trained with Saevar. He is first to say Tigana at the soldiers’ bidding. In Senzio strangers hear the two men’s names but misread their embrace.",
+      "refs": [9, 0, 2]
     },
     {
       "id": "rhun",
+      "at": [1061, 153],
       "name": "Rhun",
       "epithet": "Brandin’s fool",
-      "w": 194,
-      "h": 80,
-      "size": 18,
+      "w": 126,
+      "h": 59,
+      "size": 16,
       "major": true,
-      "solid": true,
       "house": "prince",
-      "locator": "Töyrylä · Multiple Focalization · Rhun’s viewpoint · Webb · Three strands of action",
-      "refs": [2, 3],
-      "note": "A late shift into Rhun’s thoughts discloses his identity to readers. As Webb points out, the discovery never reaches his son.",
+      "solid": true,
+      "locator": "Chapter 20 · The moment of release",
+      "note": "The prince who talked with the sculptor by the Deisa was kept alive and made to serve the conqueror. Even his own son saw him at the Dive without knowing him.",
+      "refs": [9, 2, 3, 4],
       "forms": [
         {
           "name": "Valentin",
-          "kind": "identity",
-          "context": "Töyrylä identifies him as the Prince of Tigana and Alessan’s father.",
-          "refs": [2, 3]
+          "context": "Töyrylä traces the recognition to Rhun’s viewpoint. Webb notes that Alessan remains ignorant.",
+          "refs": [2, 3, 9],
+          "kind": "identity"
         }
-      ],
-      "at": [1228, 247],
-      "generation": 0
+      ]
+    },
+    {
+      "id": "pasithea",
+      "at": [1242, 153],
+      "name": "Pasithea",
+      "epithet": "At the Sanctuary",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "prince",
+      "solid": true,
+      "locator": "Chapter 15 · The summons to her son",
+      "note": "Valentin’s wife has already lost two sons. She asks why the survivor has waited so long, even as Brandin secures the goodwill of the western provinces.",
+      "refs": [8]
+    },
+    {
+      "id": "corsin",
+      "at": [1004, 267],
+      "name": "Corsin",
+      "epithet": "Among the fires",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "prince",
+      "solid": false,
+      "locator": "Prologue · Valentin’s account of the camp",
+      "note": "One of the two princes who visit the men before the second battle. Saevar regrets never having sculpted either. Pasithea’s scene confirms the loss of both.",
+      "refs": [4, 8]
+    },
+    {
+      "id": "loredan",
+      "at": [1156, 267],
+      "name": "Loredan",
+      "epithet": "At the Deisa",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "prince",
+      "solid": false,
+      "locator": "Prologue · The two young princes",
+      "note": "Loredan shares the task of giving the soldiers heart. Their father would have sent the boys away if he could. No individual age is assigned here.",
+      "refs": [4, 8]
     },
     {
       "id": "alessan",
+      "at": [1301, 267],
       "name": "Alessan",
-      "epithet": "At the Ring Dive",
-      "w": 194,
-      "h": 80,
-      "size": 18,
+      "epithet": "The survivor",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "prince",
+      "solid": false,
+      "locator": "Chapter 17 · The Ring Dive",
+      "note": "At the harbour Alessan feels an affinity with Rhun. He never learns that the fool is his father. His mother’s judgment reaches him directly at the Sanctuary.",
+      "refs": [9, 2, 3, 8]
+    },
+    {
+      "id": "garin",
+      "at": [129, 426],
+      "name": "Garin",
+      "epithet": "Farmer in exile",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "garin",
+      "solid": true,
+      "locator": "Chapter 5 · After both battles",
+      "note": "Garin survives the Deisa and takes three boys north. His son’s idea of him as an uncommunicative farmer in Asoli cannot account for Alessan’s admiration.",
+      "refs": [5]
+    },
+    {
+      "id": "micaela",
+      "at": [312, 426],
+      "name": "Micaela",
+      "epithet": "Devin’s mother",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "garin",
+      "solid": true,
+      "locator": "Chapter 5 · An oath in her name",
+      "note": "Devin has just pledged himself in memory of the mother he lost to war. Baerd gives the personal name that Garin never spoke to his sons. The prince’s origin story has a different Micaela.",
+      "refs": [5]
+    },
+    {
+      "id": "povar",
+      "at": [82, 541],
+      "name": "Povar",
+      "epithet": "One of the twins",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "garin",
+      "solid": false,
+      "locator": "Chapter 2 · Childhood on the farm",
+      "note": "He joins Nico in teasing their little brother. When Devin returns after two nights away it is Povar who has already washed the sheets.",
+      "refs": [5]
+    },
+    {
+      "id": "nico",
+      "at": [224, 541],
+      "name": "Nico",
+      "epithet": "Povar’s twin",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "garin",
+      "solid": false,
+      "locator": "Chapter 15 · The games field",
+      "note": "Watching the boys play at the Sanctuary brings back an excursion to the woods with both twins. For Devin the memories of childhood still belong to Asoli.",
+      "refs": [8, 5]
+    },
+    {
+      "id": "devin",
+      "at": [366, 541],
+      "name": "Devin",
+      "epithet": "The singer",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "garin",
+      "solid": false,
+      "locator": "Chapter 5 · Naming himself in the wood",
+      "note": "The cradle song identifies his birthplace more securely than the provincial name he has used on tour. He can repeat the name that strangers cannot hold.",
+      "refs": [5],
+      "forms": [
+        {
+          "name": "Devin di Tigana",
+          "context": "Chapter 5 · he gives his origin together with his father’s name after the account of the war.",
+          "refs": [5],
+          "kind": "identity"
+        }
+      ]
+    },
+    {
+      "id": "sandre",
+      "at": [678, 426],
+      "name": "Sandre",
+      "epithet": "Duke of Astibar",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "duke",
+      "solid": true,
+      "locator": "Chapter 5 · The coffin and the dead",
+      "note": "The supposedly dead duke must reconstruct what his sons and grandson have done. His magic lets him reach the one son now most exposed to torture.",
+      "refs": [5, 9]
+    },
+    {
+      "id": "gianno",
+      "at": [534, 541],
+      "name": "Gianno",
+      "epithet": "Herado’s father",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "duke",
+      "solid": false,
+      "locator": "Chapter 4 · Tomasso’s introduction",
+      "note": "Gianno is absent from the meeting. His son Herado is present, trusted by Tomasso and already in the service of the enemy.",
+      "refs": [5]
+    },
+    {
+      "id": "tomasso",
+      "at": [678, 541],
+      "name": "Tomasso",
+      "epithet": "The escort",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "duke",
+      "solid": false,
+      "locator": "Chapter 6 · The last dream",
+      "note": "The son who helped devise the deception thinks he dreams his father’s forgiveness. The vial that appears with it will put him beyond further torture.",
+      "refs": [5]
+    },
+    {
+      "id": "taeri",
+      "at": [822, 541],
+      "name": "Taeri",
+      "epithet": "At the vigil",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "duke",
+      "solid": false,
+      "locator": "Chapter 5 · A family blade",
+      "note": "Looking at the bodies by the fire, Sandre credits Taeri with killing the informer and then turning the blade on himself. The father had heard events from inside a coffin.",
+      "refs": [5]
+    },
+    {
+      "id": "herado",
+      "at": [534, 621],
+      "name": "Herado",
+      "epithet": "Informer",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "duke",
+      "solid": false,
+      "locator": "Chapter 4 · Alberico names his source",
+      "note": "The grandson’s place among the pallbearers conceals a second allegiance. The revelation is particularly cruel to the uncle who thought so well of him.",
+      "refs": [5]
+    },
+    {
+      "id": "edinio",
+      "at": [974, 426],
+      "name": "Edinio",
+      "epithet": "Banker and grower",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "ship",
+      "solid": true,
+      "locator": "Chapter 16 · An offer of a house",
+      "note": "Catini’s father knows Rovigo through business. He offers the young pair a house above his vineyard.",
+      "refs": [8]
+    },
+    {
+      "id": "rovigo",
+      "at": [1140, 426],
+      "name": "Rovigo",
+      "epithet": "Sea Maid",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "ship",
+      "solid": true,
+      "locator": "Chapter 2 · Conversation at the Bird",
+      "note": "The captain presents himself to Devin as the father of four daughters. By the night of the vigil the singer meets the household that his new friend has been risking.",
+      "refs": [5, 8]
+    },
+    {
+      "id": "alix",
+      "at": [1309, 426],
+      "name": "Alix",
+      "epithet": "By the hearth",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "ship",
+      "solid": true,
+      "locator": "Chapter 6 · A late supper",
+      "note": "Rovigo’s wife and daughters welcome the singers in the night. The efficient hostess gives Devin reason to revise the description he heard from her husband.",
+      "refs": [5]
+    },
+    {
+      "id": "catini",
+      "at": [974, 541],
+      "name": "Catini",
+      "epithet": "Edinio’s son",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "ship",
+      "solid": false,
+      "locator": "Chapter 16 · Asking for Selvena",
+      "note": "Rovigo knows of the proposal before Catini makes it. The prospective bride has seen to that. Her father gives consent.",
+      "refs": [8]
+    },
+    {
+      "id": "selvena",
+      "at": [1140, 541],
+      "name": "Selvena",
+      "epithet": "The second child",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "ship",
+      "solid": false,
+      "locator": "Chapter 16 · The red glove",
+      "note": "Her delight in preparing for marriage makes her father feel how quickly his daughters have grown. In chapter 6 she had sat close to another young man, the singer.",
+      "refs": [8, 5]
+    },
+    {
+      "id": "alais",
+      "at": [1309, 541],
+      "name": "Alais",
+      "epithet": "Aboard at last",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "ship",
+      "solid": false,
+      "locator": "Chapter 16 · The captain’s invitation",
+      "note": "Alix understands her husband’s feelings over Selvena. What comes as a surprise to Alais is that he asks her to sail with him. Two younger girls remain at home.",
+      "refs": [8, 5]
+    },
+    {
+      "id": "fisher",
+      "at": [129, 731],
+      "name": "Her father",
+      "epithet": "Before the battle",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "ring",
+      "solid": true,
+      "locator": "Chapter 19 · Catriana’s confession",
+      "note": "She cannot forgive the choice to leave before either battle on the Deisa. Alessan asks her to consider what a father with an infant to protect might have feared.",
+      "refs": [9]
+    },
+    {
+      "id": "keeper",
+      "at": [312, 731],
+      "name": "Her mother",
+      "epithet": "Keeper of a ring",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "ring",
+      "solid": true,
+      "locator": "Chapter 10 · Remembering the cottage",
+      "note": "Catriana’s mother weeps when her daughter announces that she has discovered the meaning of the ring. Her husband’s anger and her own response differ.",
+      "refs": [7, 5]
+    },
+    {
+      "id": "brothers",
+      "at": [129, 843],
+      "name": "The boys",
+      "epithet": "At home",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "ring",
+      "solid": false,
+      "locator": "Chapter 10 · The family quarrel",
+      "note": "The youngest begins to cry. The brothers figure in the memory through the effect on them of an argument about the place from which their parents came.",
+      "refs": [7],
+      "kind": "composite"
+    },
+    {
+      "id": "catriana",
+      "at": [312, 843],
+      "name": "Catriana",
+      "epithet": "Bearer of the ring",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "ring",
+      "solid": false,
+      "locator": "Chapter 18 · The candle and the window",
+      "note": "She associates her act in Senzio with the forbidden candle lit by her mother. Surviving the fall allows her to say aloud what she has long felt obliged to redeem.",
+      "refs": [9, 7]
+    },
+    {
+      "id": "adaon",
+      "at": [596, 731],
+      "name": "Adaon",
+      "epithet": "God of the waves",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "founder",
+      "solid": true,
+      "locator": "Chapter 5 · A limited gift",
+      "note": "The other two members of the Triad forbid immortality. Instead Adaon gives his mortal son power over the magic of the Palm.",
+      "refs": [5],
+      "kind": "god"
+    },
+    {
+      "id": "first",
+      "at": [765, 731],
+      "name": "Micaela of old",
+      "epithet": "Mortal mother",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "founder",
+      "solid": true,
+      "locator": "Chapter 5 · Rahal’s parentage",
+      "note": "The origin story names this woman as the human parent of the first prince. Nothing in the episode identifies her with Devin’s much later mother.",
+      "refs": [5]
+    },
+    {
+      "id": "rahal",
+      "at": [680, 843],
+      "name": "Rahal",
+      "epithet": "First prince",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "founder",
+      "solid": false,
+      "locator": "Chapter 5 · The line of princes",
+      "note": "The gift descends in the direct line. The account includes daughters as well as sons. The intervening generations between Rahal and Valentin are left unnumbered.",
+      "refs": [5]
+    },
+    {
+      "id": "erlein",
+      "at": [839, 843],
+      "name": "Erlein",
+      "epithet": "Bound wizard",
+      "w": 126,
+      "h": 59,
+      "size": 16,
       "major": true,
       "solid": false,
-      "house": "prince",
-      "locator": "Töyrylä · Multiple Focalization · p. 661 · Webb · Three strands of action",
-      "refs": [2, 3],
-      "note": "Alessan feels an affinity with the man he sees. He never learns that Rhun is his father.",
-      "at": [1228, 505],
-      "generation": 1
+      "locator": "Chapter 9 · Protest by the river",
+      "note": "The descendant who can use the gift is Alessan. The wizard who bears its cost points to safety on the roads as one reason to question what the prince is doing.",
+      "refs": [7]
+    },
+    {
+      "id": "cornaro",
+      "at": [1058, 731],
+      "name": "Cornaro",
+      "epithet": "Lord of Borso",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "borso",
+      "solid": true,
+      "locator": "Chapter 10 · Alienor’s marriage",
+      "note": "Cornaro dies in the invasion of Certando. His marriage has lasted only two years. The songs Devin knows about the clan outlast the lord.",
+      "refs": [7]
+    },
+    {
+      "id": "alienor",
+      "at": [1240, 731],
+      "name": "Alienor",
+      "epithet": "Lady of Borso",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "house": "borso",
+      "solid": true,
+      "locator": "Chapter 10 · Receiving the musicians",
+      "note": "The widow receives her visitors in the castle below the Braccio Pass. In the battle chapter her hospitality extends to Elena, who can answer the summons from Senzio.",
+      "refs": [7, 9]
+    },
+    {
+      "id": "elena",
+      "at": [1240, 843],
+      "name": "Elena",
+      "epithet": "Night Walker",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "solid": false,
+      "locator": "Chapter 20 · Summons at the castle",
+      "note": "Waiting with Alienor, Elena hears the call and brings help from the Night Walkers to the wizards on the ridge. Baerd’s earlier service makes the response possible.",
+      "refs": [9, 3, 7]
+    },
+    {
+      "id": "alberico",
+      "at": [841, 621],
+      "name": "Alberico",
+      "epithet": "The informer’s lord",
+      "w": 126,
+      "h": 59,
+      "size": 16,
+      "major": true,
+      "solid": false,
+      "locator": "Chapter 4 · In the hunting lodge",
+      "note": "His agents turn the chance to eliminate him into a trap for the Sandreni. The ruined father eventually helps to decide his fate on the field at Senzio.",
+      "refs": [5, 9]
     }
   ],
   "edges": [
     {
-      "from": "brandin",
-      "to": "stevan",
-      "kind": "parent",
-      "label": "Younger son",
-      "pinLabel": true,
-      "note": "Bright Weavings · Reading Passages · Tigana · Younger son"
-    },
-    {
-      "from": "sculptor",
-      "to": "dianora",
-      "kind": "parent",
-      "label": "Daughter",
-      "pinLabel": true,
-      "note": "Chapter 8 · ¶20, 28 · Daughter"
-    },
-    {
-      "from": "sculptor",
-      "to": "baerd",
-      "kind": "parent",
-      "label": "Son",
-      "pinLabel": true,
-      "note": "Töyrylä · Communal Viewpoints · Senzio, pp. 675–76 · Son"
-    },
-    {
       "from": "sculptor",
       "to": "naddo",
       "kind": "bond",
-      "label": "Apprentice",
-      "pinLabel": true,
-      "note": "Töyrylä · Communal Viewpoints · Senzio, pp. 675–76 · Apprentice"
+      "note": "Chapter 8, paragraphs 8 and 29–32 · Töyrylä on chapter 18. Naddo’s apprenticeship accounts for the third young person at home.",
+      "dotted": true
     },
     {
-      "from": "rhun",
-      "to": "alessan",
+      "from": "sandre",
+      "to": "gianno",
       "kind": "parent",
-      "label": "Son",
-      "pinLabel": true,
-      "note": "Töyrylä · Multiple Focalization · Rhun’s viewpoint · Webb · Three strands of action · Son"
+      "note": "Chapters 4–6 · Sandre recalls the limits of his eldest son when speaking to Tomasso."
+    },
+    {
+      "from": "sandre",
+      "to": "tomasso",
+      "kind": "parent",
+      "note": "Chapters 4–6 · The father and son plan the circumstances of the supposed death together."
+    },
+    {
+      "from": "sandre",
+      "to": "taeri",
+      "kind": "parent",
+      "note": "Chapters 4–6 · The youngest son is among the men left dead beside the bier."
+    },
+    {
+      "from": "gianno",
+      "to": "herado",
+      "kind": "parent",
+      "note": "Chapter 4 · Tomasso introduces his nephew as Gianno’s son."
+    },
+    {
+      "from": "edinio",
+      "to": "catini",
+      "kind": "parent",
+      "note": "Chapter 16 · The suitor’s patronymic and his father’s offer of a house identify the family."
+    },
+    {
+      "from": "catini",
+      "to": "selvena",
+      "kind": "bond",
+      "note": "Chapter 16 · The couple are betrothed. The father consents, but this scene is not their marriage ceremony.",
+      "dotted": true
+    },
+    {
+      "from": "alienor",
+      "to": "elena",
+      "kind": "bond",
+      "note": "Chapter 20 · A guest at Castle Borso when the summons comes.",
+      "dotted": true
+    },
+    {
+      "from": "herado",
+      "to": "alberico",
+      "kind": "bond",
+      "note": "Chapter 4 · The duke’s grandson reports to the man his family hopes to kill.",
+      "dotted": true
     }
   ],
-  "unions": [],
+  "unions": [
+    {
+      "partners": ["dorotea", "brandin"],
+      "children": ["girald", "stevan"],
+      "kind": "marriage",
+      "note": "Chapters 7–8 and 13 · Dorotea and the elder son remain across the sea. Isolla charges Brandin with putting the dead child ahead of the living one and vindictiveness ahead of his wife."
+    },
+    {
+      "partners": ["sculptor", "mother"],
+      "children": ["baerd", "dianora"],
+      "kind": "marriage",
+      "note": "Prologue · Saevar’s farewell to his family. Chapter 8 · the temple sculptures and the children’s memories. The siblings later become lovers in their isolation. Their eventual separation is part of Dianora’s account."
+    },
+    {
+      "partners": ["rhun", "pasithea"],
+      "children": ["corsin", "loredan", "alessan"],
+      "kind": "marriage",
+      "note": "Prologue and chapters 15, 20 · The marriage belongs to Valentin and Pasithea. Rhun is the identity under which Brandin keeps her husband at his court."
+    },
+    {
+      "partners": ["garin", "micaela"],
+      "children": ["povar", "nico", "devin"],
+      "kind": "marriage",
+      "note": "Chapters 2, 5 and 15 · Garin, a widower, takes the three sons away from Tigana. Music retrieves the memory of his wife even though the boys grew up without hearing her name."
+    },
+    {
+      "partners": ["rovigo", "alix"],
+      "children": ["selvena", "alais"],
+      "kind": "marriage",
+      "note": "Chapters 2, 6 and 16 · Of the four daughters two have individual cards. The younger girls hear Selvena’s plans. Alais is older than Selvena."
+    },
+    {
+      "partners": ["fisher", "keeper"],
+      "children": ["brothers", "catriana"],
+      "kind": "marriage",
+      "note": "Chapters 10 and 19 · Catriana sees the departure from Tigana as a stain on the family. The prince questions the verdict. The parents are identified here by their relationship to her."
+    },
+    {
+      "partners": ["adaon", "first"],
+      "children": ["rahal"],
+      "kind": "liaison",
+      "note": "Chapter 5 · the origin account names the parents. No marriage ceremony or list of the intervening generations is supplied."
+    },
+    {
+      "partners": ["cornaro", "alienor"],
+      "children": [],
+      "kind": "marriage",
+      "note": "Chapter 10 · Cornaro’s death leaves Alienor a widow. A blank below the pair makes no claim about their descendants."
+    }
+  ],
   "vignettes": [
     {
-      "name": "A name imposed",
-      "locator": "Bright Weavings · Reading Passages · Tigana",
-      "refs": [1],
-      "note": "Brandin’s response to his son’s death gives the town the name the soldiers insist on.",
+      "name": "Ygrath · a divided succession",
+      "locator": "Chapter 13 · Brandin on the plot",
+      "note": "The king’s wife and surviving son in Ygrath stand to gain by the death that his captive in Chiara has just prevented.",
+      "refs": [8],
       "marks": [
-        { "at": [172, 143], "text": "A king’s loss", "size": 29, "italic": false },
-        { "at": [172, 651], "text": "Lower Corte", "size": 36, "italic": false },
-        { "path": "M54 680 L290 680", "weight": 4, "stroke": "trim" },
-        { "at": [172, 742], "text": "A father takes away", "size": 23, "italic": true },
-        { "at": [172, 776], "text": "the name of a province.", "size": 23, "italic": true }
+        { "text": "Ygrath · a divided succession", "at": [237, 101], "size": 22 }
       ]
     },
     {
-      "name": "The name returns",
-      "locator": "Chapter 8 · ¶13–17, 29–32, 44–47",
+      "name": "One home · three listeners",
+      "locator": "Chapter 8 · ¶2–3, 6–8",
       "refs": [0],
-      "note": "Dianora hears the two boys say the old and new names from the window. Only the people of the town keep the old one.",
+      "note": "The household includes the apprentice and the children’s mother. Two boys cross the square while the daughter listens at the upstairs window.",
       "marks": [
-        { "at": [700, 143], "text": "One household, two boys in the square", "size": 29, "italic": false },
-        { "at": [438, 606], "text": "She listens.", "size": 22, "italic": true },
-        { "at": [700, 606], "text": "He cries out.", "size": 22, "italic": true },
-        { "at": [962, 606], "text": "He speaks first.", "size": 22, "italic": true },
-        { "path": "M547 710 L418 669", "weight": 5, "stroke": "trim" },
-        { "path": "M547 722 L434 722", "weight": 5, "stroke": "trim" },
-        { "path": "M547 734 L418 775", "weight": 5, "stroke": "trim" },
-        { "path": "M853 710 L982 669", "weight": 5, "stroke": "trim" },
-        { "path": "M853 722 L966 722", "weight": 5, "stroke": "trim" },
-        { "path": "M853 734 L982 775", "weight": 5, "stroke": "trim" },
-        { "at": [700, 746], "text": "Tigana", "size": 48, "italic": false },
-        { "at": [700, 830], "text": "Webb calls her brother Baerd.", "size": 26, "italic": false },
-        { "at": [700, 869], "text": "At the window he is still unnamed.", "size": 23, "italic": true }
+        { "text": "One home · three listeners", "at": [700, 101], "size": 22 }
       ]
     },
     {
-      "name": "A father unseen",
-      "locator": "Töyrylä · Multiple Focalization · Rhun’s viewpoint · Webb · Three strands of action",
-      "refs": [2, 3],
-      "note": "The ending changes what a reader can make of the earlier look at Rhun.",
+      "name": "Tigana · the concealed prince",
+      "locator": "Chapter 20 · Rhun’s thoughts",
+      "note": "The ending changes the meaning of Alessan’s earlier look at Brandin’s fool. The reader knows the father. The surviving son never does.",
+      "refs": [9, 2, 3],
       "marks": [
-        { "at": [1228, 143], "text": "A son’s look", "size": 29, "italic": false },
-        {
-          "path": "M1152 660 L1159 649 L1169 639 L1179 631 L1190 624 L1202 619 L1215 616 L1228 615 L1241 616 L1254 619 L1266 624 L1277 631 L1287 639 L1297 649 L1304 660 L1304 656 L1297 667 L1287 677 L1277 685 L1266 692 L1254 697 L1241 700 L1228 701 L1215 700 L1202 697 L1190 692 L1179 685 L1169 677 L1159 667 L1152 656",
-          "weight": 4,
-          "stroke": "trim"
-        },
-        {
-          "path": "M1258 658 L1256 668 L1251 677 L1243 684 L1233 687 L1223 687 L1213 684 L1205 677 L1200 668 L1198 658 L1200 648 L1205 639 L1213 632 L1223 629 L1233 629 L1243 632 L1251 639 L1256 648",
-          "weight": 2,
-          "stroke": "pen",
-          "fill": "pen"
-        },
-        { "at": [1228, 765], "text": "Valentin", "size": 36, "italic": false },
-        { "at": [1228, 816], "text": "The reader knows.", "size": 23, "italic": true },
-        { "at": [1228, 851], "text": "His son never does.", "size": 23, "italic": true }
+        { "text": "Tigana · the concealed prince", "at": [1158, 101], "size": 22 }
+      ]
+    },
+    {
+      "name": "The song from Avalle",
+      "locator": "Chapter 5 · Baerd and Alessan remember",
+      "note": "Devin knew the tune before he knew his mother’s name. The other men can remember the woman herself.",
+      "refs": [5],
+      "marks": [
+        { "text": "The song from Avalle", "at": [222, 372], "size": 22 }
+      ]
+    },
+    {
+      "name": "A funeral in Astibar",
+      "locator": "Chapter 4 · The lodge",
+      "note": "Three generations have a stake in the death of the duke. The son on the bier’s escort knows one secret and his nephew another.",
+      "refs": [5],
+      "marks": [
+        { "text": "A funeral in Astibar", "at": [674, 372], "size": 22 }
+      ]
+    },
+    {
+      "name": "The merchant’s daughters",
+      "locator": "Chapter 16 · An invitation at breakfast",
+      "note": "One daughter’s engagement prompts her father to take another to sea. Alais had never ventured to ask for that privilege.",
+      "refs": [8],
+      "marks": [
+        { "text": "The merchant’s daughters", "at": [1154, 372], "size": 22 }
+      ]
+    },
+    {
+      "name": "A ring and a refusal",
+      "locator": "Chapter 19 · The talk after the rescue",
+      "note": "Catriana’s judgment on her own father meets a prince who knows what it means to be called a coward by a parent.",
+      "refs": [9],
+      "marks": [
+        { "text": "A ring and a refusal", "at": [222, 680], "size": 22 }
+      ]
+    },
+    {
+      "name": "A prince’s inherited power",
+      "locator": "Chapter 5 · The first prince",
+      "note": "The company tells the story of the god’s gift to his child to explain an authority that a living prince can still exercise.",
+      "refs": [5],
+      "marks": [
+        { "text": "A prince’s inherited power", "at": [678, 680], "size": 22 }
+      ]
+    },
+    {
+      "name": "Castle Borso",
+      "locator": "Chapter 10 · The widow’s castle",
+      "note": "The stories told on the road treat the castle as the setting of a romance. What cut the marriage short was a war.",
+      "refs": [7],
+      "marks": [
+        { "text": "Castle Borso", "at": [1154, 680], "size": 22 }
       ]
     }
   ],
-  "cartouche": [700, 48]
+  "cartouche": [700, 39]
 }

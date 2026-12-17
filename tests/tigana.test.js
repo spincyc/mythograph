@@ -32,7 +32,11 @@ test("At the window the soldiers lose the name but read the faces", () => {
 });
 
 test("The four traders and the two boys have separate routes. The window does not move", () => {
-  assert.deepEqual(dianora.stops, ["Dianora’s window"]);
+  const window = dianora.visits.filter(v => v.locator.startsWith("Chapter 8 · ¶"));
+  assert.deepEqual(window.map(v => v.place), ["Dianora’s window"]);
+  assert.equal(window[0].id, "window/ledge");
+  assert.ok(land.passages.find(p => p.from === window[0].place && p.to === dianora.stops[1])?.break);
+  assert.deepEqual(dianora.stops.slice(-6), ["King’s Garden", "Chiara", "Farsaro", "Landing beach", "Brandin’s hill", "Sea path"]);
   assert.deepEqual(merchants.stops, ["Harbour", "The square"]);
   assert.deepEqual(boys.stops, ["The square", "Street corner"]);
   assert.equal(boys.visits.at(-1).locator, "Chapter 8 · ¶50–52");
@@ -46,14 +50,18 @@ test("The four traders and the two boys have separate routes. The window does no
   }
 });
 
-test("Only the traders’ approach from the harbour climbs a hill", () => {
+test("In the square inset only the traders’ approach from the harbour climbs a hill", () => {
   const { coast, hills, ridges, rivers } = land.land;
   assert.ok(coast[0].some(([x, y]) => x === anchors.harbour[0] && y === anchors.harbour[1]));
-  assert.equal(ridges.length + rivers.length, 0);
-  const [slope, ...flanks] = hills;
+  const [split] = land.geography.panels.x;
+  for (const feature of [...ridges, ...rivers]) assert.ok(feature.every(([x]) => x > split));
+  assert.ok(ridges.length && rivers.length);
+  const local = hills.filter(line => line.some(([x]) => x < split));
+  assert.equal(local.length, 4);
+  const [slope, ...flanks] = local;
   assert.ok(flanks.some(line => line.every(([, y]) => y < anchors.hill[1])));
   assert.ok(flanks.some(line => line.every(([, y]) => y > anchors.harbour[1])));
-  for (const [x, y] of hills.flat()) {
+  for (const [x, y] of local.flat()) {
     assert.ok(x > anchors.harbour[0] && x < anchors.square[0]);
     assert.ok(contains(coast[0], x, y));
   }
@@ -86,16 +94,44 @@ test("The same cry reaches two audiences. The later discovery belongs to the rea
   assert.ok(events.affinity.t < events.reader.t);
   assert.doesNotMatch(events.affinity.note, /Valentin/);
   assert.match(events.reader.note, /Alessan never learns/);
-  const { nodes, edges } = family.geography;
+  const { nodes, edges, unions } = family.geography;
   const people = byId(nodes);
   assert.equal(people.baerd.name, "Her brother");
   assert.deepEqual(people.baerd.forms[0].refs.map(i => family.geography.sources[i]), ["https://brightweavings.com/webbtigana/"]);
   assert.equal(people.rhun.forms[0].name, "Valentin");
   assert.match(people.alessan.note, /never learns/);
   assert.deepEqual(edges.map(e => [e.from, e.to, e.kind]), [
-    ["brandin", "stevan", "parent"], ["sculptor", "dianora", "parent"], ["sculptor", "baerd", "parent"],
-    ["sculptor", "naddo", "bond"], ["rhun", "alessan", "parent"],
+    ["sculptor", "naddo", "bond"], ["sandre", "gianno", "parent"], ["sandre", "tomasso", "parent"],
+    ["sandre", "taeri", "parent"], ["gianno", "herado", "parent"], ["edinio", "catini", "parent"],
+    ["catini", "selvena", "bond"], ["alienor", "elena", "bond"], ["herado", "alberico", "bond"],
   ]);
+  assert.deepEqual(unions.map(u => [u.partners, u.children || []]), [
+    [["dorotea", "brandin"], ["girald", "stevan"]],
+    [["sculptor", "mother"], ["baerd", "dianora"]],
+    [["rhun", "pasithea"], ["corsin", "loredan", "alessan"]],
+    [["garin", "micaela"], ["povar", "nico", "devin"]],
+    [["rovigo", "alix"], ["selvena", "alais"]],
+    [["fisher", "keeper"], ["brothers", "catriana"]],
+    [["adaon", "first"], ["rahal"]],
+    [["cornaro", "alienor"], []],
+  ]);
+});
+
+test("The Palm, the divided company and the three riders stay in the same book", () => {
+  for (const { name, stops } of land.books[0].routes) {
+    for (const [i, to] of stops.entries()) {
+      if (!i) continue;
+      const from = stops[i-1];
+      const legs = land.passages.filter(p => p.from === from && p.to === to || !p.directed && p.to === from && p.from === to);
+      assert.equal(legs.length, 1, name + " · " + from + " to " + to);
+    }
+  }
+  assert.equal(events.rescue.t, events.baerd.t);
+  assert.ok(events.tribute.t < events.duke.t);
+  assert.ok(events.riders.t > events.reader.t);
+  assert.ok(events.riders.locator.startsWith("Epilogue"));
+  assert.deepEqual([matrix.reunion.from, matrix.reunion.to], ["reunion-before", "reunion-after"]);
+  assert.ok(matrix.release.locator.startsWith("Chapter 20"));
 });
 
 test("The four Tigana views fit the library and keep the evidence with each reading", () => {
@@ -108,6 +144,6 @@ test("The four Tigana views fit the library and keep the evidence with each read
   for (const item of [...Object.values(events), ...time.geography.links, ...Object.values(matrix)])
     assert.deepEqual(item.books, ["Tigana"]);
   for (const item of [...Object.values(events), ...time.geography.links, ...Object.values(matrix),
-    ...family.geography.nodes, ...family.geography.vignettes, ...land.books[0].routes.flatMap(r => r.visits)])
+    ...family.geography.nodes, ...family.geography.vignettes, ...[land, family, time].flatMap(view => view.books[0].routes.flatMap(r => r.visits))])
     assert.ok(item.locator && item.note && item.refs?.length, item.id);
 });
