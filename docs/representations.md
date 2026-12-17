@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 7,611 events and 1429 links each have a locator and at least one source. The 77 genealogies have 2416 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4830 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 7,932 events and 1473 links each have a locator and at least one source. The 77 genealogies have 2440 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4836 indexed stops.
 
 <!-- /guide -->
 
@@ -138,7 +138,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Zodiac | [warp · narrative · 79](../data/early-novels-zodiac-timeline/geography.json) | — | [board · One envelope](../data/early-novels-zodiac-press/map.json) | — |
 | Echoes of the Fall | [chronicle · 67](../data/echoes-of-the-fall-timeline/geography.json) | [15 / 0 / 13](../data/echoes-of-the-fall-kin/geography.json) | [board · A title and a debt](../data/echoes-of-the-fall-steps/map.json) | — |
 | Around the World in Eighty Days | [chronicle · 28](../data/eighty-days-timeline/geography.json) | — | [itinerary · Two messages for Fogg](../data/eighty-days-itinerary/map.json) | — |
-| Elder Race | [chronicle · 23](../data/elder-race-timeline/geography.json) | — | [board · Who hears?](../data/elder-race-voices/map.json) | — |
+| Elder Race | [chronicle · 103](../data/elder-race-timeline/geography.json) | — | [board · Who hears?](../data/elder-race-voices/map.json) | — |
 | The Empty Throne | [chronicle · 36](../data/empty-throne-timeline/geography.json) | [13 / 0 / 11](../data/empty-throne-kin/geography.json) | [board · Who gets the last word?](../data/empty-throne-claims/map.json) | — |
 | The Faerie Queene | [warp · narrative · 22](../data/faerie-queene-timeline/geography.json) | [11 / 2 / 7](../data/faerie-queene-kin/geography.json) | [board · At the porch](../data/faerie-queene-endings/map.json) | — |
 | The Final Architecture | [chronicle · 101](../data/final-architecture-timeline/geography.json) | — | [board · At the limit of sight](../data/final-architecture-signals/map.json) | — |
@@ -182,9 +182,9 @@ The last column preserves additional visual questions for each work. Empty cells
 | Snow Crash | [clock · 9](../data/snow-crash-timeline/geography.json) | — | [board · What changes hands?](../data/snow-crash-cards/map.json) | — |
 | The Space Trilogy | [warp · narrative · 24](../data/space-trilogy-timeline/geography.json) | — | [board · Reading the signs](../data/space-trilogy-signs/map.json) | — |
 | The Sprawl trilogy | [chronicle · 34](../data/sprawl-timeline/geography.json) | [12 / 1 / 7](../data/sprawl-kin/geography.json) | [board · What comes through](../data/sprawl/map.json) | — |
-| Dawnshard | [chronicle · 9](../data/stormlight-dawnshard-timeline/geography.json) | — | — | — |
-| Edgedancer | [chronicle · 12](../data/stormlight-edgedancer-timeline/geography.json) | — | — | — |
-| The Stormlight Archive | [chronicle · 30](../data/stormlight-timeline/geography.json) | [6 / 2 / 1](../data/stormlight-kin/geography.json) | [board · Two kinds of absence](../data/stormlight-accounts/map.json) | — |
+| Dawnshard | [chronicle · 77](../data/stormlight-dawnshard-timeline/geography.json) | — | — | — |
+| Edgedancer | [chronicle · 85](../data/stormlight-edgedancer-timeline/geography.json) | — | — | — |
+| The Stormlight Archive | [chronicle · 130](../data/stormlight-timeline/geography.json) | [30 / 10 / 4](../data/stormlight-kin/geography.json) | [board · Two kinds of absence](../data/stormlight-accounts/map.json) | — |
 | The Epic of Sundiata | [chronicle · 20](../data/sundiata-timeline/geography.json) | — | [board · Who speaks first?](../data/sundiata/map.json) · [itinerary · Who offers shelter?](../data/sundiata-itinerary/map.json) | — |
 | Tacitus, Annals | [chronicle · 29](../data/tacitus-timeline/geography.json) | [11 / 1 / 10](../data/tacitus-kin/geography.json) | [board · Libo’s accusers](../data/tacitus/map.json) · [itinerary · Two returns from the Amisia](../data/tacitus-itinerary/map.json) | — |
 | Termination Shock | [braid · 16](../data/termination-shock-timeline/geography.json) | — | [itinerary · Houston twice over](../data/termination-shock-itinerary/map.json) | — |

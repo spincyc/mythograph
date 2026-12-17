@@ -53,9 +53,39 @@ describe("The five treaty prologues", () => {
     const last = map.books[4].routes[0].visits.at(-1);
     assert.equal(last.links[0].hash, "#stormlight-timeline?event=appeal");
     assert.match(last.note, /Stormfather refuses/);
-    assert.equal(kin.geography.nodes.length, 6);
+  });
+  test("the king’s legacy reaches Gavinor, both remarriages and the allied houses", () => {
+    assert.equal(kin.geography.nodes.length, 30);
+    assert.deepEqual(kin.geography.nodes.filter(p => p.house === "kholin").map(p => p.id),
+      ["gavilar", "navani", "dalinar", "jasnah", "elhokar", "aesudan", "renarin", "adolin", "gavinor"]);
     assert.deepEqual(kin.geography.unions[0].children, ["jasnah", "elhokar"]);
-    assert.deepEqual(kin.geography.edges.map(e => [e.from, e.to, e.kind]), [["dalinar", "gavilar", "kin"]]);
+    assert.deepEqual(kin.geography.unions.map(u => u.partners.join("/")), [
+      "gavilar/navani", "elhokar/aesudan", "navani/dalinar", "dalinar/evi", "adolin/shallan",
+      "chana/lin", "lin/malise", "balat/eylita", "sadeas/ialai", "lirin/hesina",
+    ]);
+    assert.deepEqual(kin.geography.unions[1].children, ["gavinor"]);
+    assert.deepEqual(kin.geography.unions[5].children, ["shallan", "helaran", "balat", "wikim", "jushu"]);
+    assert.deepEqual(kin.geography.edges.map(e => [e.from, e.to, e.kind]), [
+      ["dalinar", "gavilar", "kin"], ["evi", "toh", "kin"], ["jaxlim", "eshonai", "parent"], ["jaxlim", "venli", "parent"],
+    ]);
+    for (const book of kin.books) {
+      assert.ok(book.routes.length >= 2);
+      for (const route of book.routes) for (const visit of route.visits) {
+        assert.ok(visit.locator.startsWith(book.title));
+        assert.ok(visit.refs.length && visit.refs.every(i => book.sources[i]));
+        if (visit.links?.length) assert.deepEqual(event(visit.links[0].hash.split("=")[1]).books, [book.title]);
+      }
+    }
+  });
+  test("the palace opens onto all five campaigns and their closing scenes", () => {
+    for (const [i, id] of ["herald", "return", "cryptic", "memory", "beach"].entries()) {
+      const book = map.books[i];
+      assert.ok(book.routes.some(route => route.visits.some(v => v.id.endsWith("/" + id))));
+      assert.equal(event(id).books[0], book.title);
+    }
+    assert.ok(event("hunt").readingOrder < event("brothers").readingOrder);
+    assert.ok(event("brothers").readingOrder < event("recovery").readingOrder);
+    assert.ok(event("release").t < event("retribution").t);
   });
 });
 describe("Edgedancer", () => {
@@ -84,6 +114,9 @@ describe("Edgedancer", () => {
     assert.equal(visits.find(v => v.id === "lift/roof").links[0].hash, "#stormlight-edgedancer-timeline?event=roof");
     assert.ok(event("mik").t < event("alley").t && event("alley").t < event("refugees").t);
     assert.equal(event("mik").track, "stump");
+    assert.ok(event("speak").t < event("records").t && event("records").t < event("mik").t);
+    assert.ok(event("hurt").t < event("trap").t && event("trap").t < event("roof").t);
+    assert.ok(event("heal").t < event("recognition").t);
     assert.equal(event("refugees").track, "lift");
     assert.equal(visits.at(-1).place, "Yeddaw gate");
   });
@@ -96,7 +129,9 @@ describe("Dawnshard", () => {
     assert.deepEqual(route.stops, ["Wandersail", "Submerged tunnel", "Cavern", "Mural chamber", "Wandersail"]);
     assert.ok(map.passages.at(-1).break);
     assert.equal(route.visits[3].links[0].hash, "#stormlight-dawnshard-timeline?event=trade");
-    const ranks = ["ship", "tunnel", "room", "transfer", "trade", "terms", "story", "depart"].map(id => event(id).t);
+    // Chapter 19 considers the version for the queens before Nikli returns
+    // with the two final conditions. The stair belongs to the other party.
+    const ranks = ["dummy", "steps", "truegate", "ship", "tunnel", "room", "transfer", "trade", "story", "growth", "terms", "depart"].map(id => event(id).t);
     assert.deepEqual(ranks, ranks.toSorted((a, b) => a - b));
     assert.match(event("trade").locator, /PT168/);
     assert.match(event("story").locator, /PT187/);

@@ -1,16 +1,21 @@
 {
   "title": "Edgedancer",
-  "limits": "The opening walk follows chapters 1–2. Chapter accounts supply the later route. The reread quotes Nale’s response and Lift’s care for the refugees. Only the start of her journey home appears.",
+  "limits": "The checkpoint marks an entrance to an unwalled city. Several visits share a doorstep. The shelf of fields above the cuts is also the roof. The journey home ends here on the plain.",
   "sources": [
-    "https://coppermind.net/wiki/Edgedancer_%28novella%29",
     "https://us.macmillan.com/books/9781250166548/edgedancer/",
+    "https://coppermind.net/wiki/Edgedancer_%28novella%29",
+    "Brandon Sanderson, Edgedancer (2016), chapters 3–6, the cart and the orphanage; checked against an unofficial English transcription",
+    "Brandon Sanderson, Edgedancer (2016), chapters 15–18, the search for the philosopher; checked against an unofficial English transcription",
     "https://coppermind.net/wiki/Edgedancer/Summary",
-    "https://reactormag.com/edgedancer-reread-chapters-19-and-20/"
+    "Brandon Sanderson, Edgedancer (2016), chapters 19–20, the storm and the road home; checked against an unofficial English transcription",
+    "https://reactormag.com/edgedancer-reread-chapters-19-and-20/",
+    "Brandon Sanderson, Edgedancer (2016), chapters 7–10, Hauka and the two hunts; checked against an unofficial English transcription",
+    "Brandon Sanderson, Edgedancer (2016), chapters 11–14, the Indicium; checked against an unofficial English transcription"
   ],
   "routes": [
     {
       "name": "Lift",
-      "note": "Chapters 1–20 · Lift goes to Yeddaw with Wyndle. Food brings her to the Stump’s house. On her return she protects the woman she now recognizes as a healer.",
+      "note": "Chapters 1–20 · From the palace to the queue, through three visits to the house and back to the waiting families. The arrows follow the outward and homeward passages.",
       "stops": [
         "Azimir", "Wooded path", "Hilltop", "Yeddaw gate", "Orphanage", "Alley", "Orphanage", "Roof", "Orphanage",
         "Yeddaw gate"
@@ -19,21 +24,21 @@
         {
           "id": "lift/leave",
           "place": "Azimir",
-          "label": "After Darkness",
-          "note": "The journey account puts Lift and Wyndle on the road from Azimir in pursuit of Darkness.",
-          "locator": "Edgedancer · Departure · Azimir",
-          "refs": [0],
+          "label": "Following the killer",
+          "note": "A report of Darkness in Yeddaw reaches Azimir. Lift and Wyndle leave the palace behind. On the road she will give her travelling companion another reason for heading south.",
+          "locator": "Edgedancer · Chapter 1 · the departure recalled in chapters 2 and 20",
+          "refs": [0, 1],
           "links": [
-            { "label": "After Darkness", "hash": "#stormlight-edgedancer-timeline?event=leave" }
+            { "label": "Following the killer", "hash": "#stormlight-edgedancer-timeline?event=leave" }
           ]
         },
         {
           "id": "lift/trees",
           "place": "Wooded path",
           "label": "A last look north",
-          "note": "On a cut path through trees with tangled branches, Lift looks back north toward Azir and says goodbye.",
+          "note": "The path cut among the tangled branches gives Lift a place to stop and look back toward Azir. Saying goodbye costs her more than the jokes she has been making about life at court suggest.",
           "locator": "Edgedancer · Chapter 1 · northern Tashikk",
-          "refs": [1],
+          "refs": [0],
           "links": [
             { "label": "A last look north", "hash": "#stormlight-edgedancer-timeline?event=trees" }
           ]
@@ -42,9 +47,9 @@
           "id": "lift/trenches",
           "place": "Hilltop",
           "label": "A city below ground",
-          "note": "From above, Lift sees trenches spiralling loosely toward a mound, with fields between them.",
-          "locator": "Edgedancer · Chapter 2 · hilltop",
-          "refs": [1],
+          "note": "The hill gives Lift a view across fields between curving cuts. The streets lead inward to a central mound. From inside the streets she will need another way to keep her bearings.",
+          "locator": "Edgedancer · Chapter 2 · first sight of Yeddaw",
+          "refs": [0],
           "links": [
             { "label": "A city below ground", "hash": "#stormlight-edgedancer-timeline?event=trenches" }
           ]
@@ -53,8 +58,8 @@
           "id": "lift/guard",
           "place": "Yeddaw gate",
           "label": "Pancakes",
-          "note": "Lift tells Wyndle she came for pancakes. The pursuit of Darkness gives her a second reason to draw attention at the checkpoint.",
-          "locator": "Edgedancer · Approach · Yeddaw guards",
+          "note": "Lift tells Wyndle about the pancakes she wants. She also knows where Darkness was last seen. Arranging for a guard to notice her will serve a purpose that stealing food alone cannot explain.",
+          "locator": "Edgedancer · Chapter 2 · the conversation on approach",
           "refs": [0, 1],
           "links": [
             { "label": "Pancakes", "hash": "#stormlight-edgedancer-timeline?event=guard" }
@@ -64,9 +69,9 @@
           "id": "lift/children",
           "place": "Orphanage",
           "label": "A meal with the Stump",
-          "note": "The search for food brings Lift to the orphanage. The children’s recoveries will matter when she tries to identify the healer.",
-          "locator": "Edgedancer · Orphanage · first visit",
-          "refs": [0],
+          "note": "The Stump takes the boy in and limits the meals Lift can claim without staying. Food comes out through the door. The first encounter takes place at the threshold.",
+          "locator": "Edgedancer · Chapter 6 · the doorstep",
+          "refs": [2, 1],
           "links": [
             { "label": "A meal with the Stump", "hash": "#stormlight-edgedancer-timeline?event=children" }
           ]
@@ -75,9 +80,9 @@
           "id": "lift/alley",
           "place": "Alley",
           "label": "Who healed him?",
-          "note": "Outside, Lift realizes that the Stump has been healing the children. She runs back to the orphanage.",
-          "locator": "Edgedancer · Chapter 18 · alley",
-          "refs": [2],
+          "note": "Lift finally listens to the earlier conversations together. She did not heal Mik. The woman exchanging spheres and looking after the children has been using their Light. Lift rushes back.",
+          "locator": "Edgedancer · Chapter 18 · the answers she has heard",
+          "refs": [3, 4],
           "links": [
             { "label": "Who healed him?", "hash": "#stormlight-edgedancer-timeline?event=alley" }
           ]
@@ -86,9 +91,9 @@
           "id": "lift/chase",
           "place": "Orphanage",
           "label": "The broken door",
-          "note": "Lift enters through the damaged door. She leads Darkness through the house. He wounds the Stump.",
-          "locator": "Edgedancer · Chapter 19 · chase",
-          "refs": [2],
+          "note": "Lift finds the door open in the storm. The clean cut in the bar tells her what sort of weapon has been here. She fits it back into place and listens to the children in the darkness.",
+          "locator": "Edgedancer · Chapter 19 · the severed bar",
+          "refs": [5],
           "links": [
             { "label": "The broken door", "hash": "#stormlight-edgedancer-timeline?event=chase" }
           ]
@@ -97,9 +102,9 @@
           "id": "lift/roof",
           "place": "Roof",
           "label": "Darkness on the roof",
-          "note": "Lift draws Darkness, also called Nale, onto the roof. As the Everstorm breaks, he confronts his failure. The quoted dialogue shows his distress.",
-          "locator": "Edgedancer · Chapter 19 · roof",
-          "refs": [2, 3],
+          "note": "Lift swears to listen to the ignored and points to the glowing eyes in the fields. Nale faces what he has failed to prevent. She holds him while he weeps, until he breaks away and flies off.",
+          "locator": "Edgedancer · Chapter 19 · the Everstorm and the embrace",
+          "refs": [5, 4, 6],
           "links": [
             { "label": "Darkness on the roof", "hash": "#stormlight-edgedancer-timeline?event=roof" }
           ]
@@ -108,9 +113,9 @@
           "id": "lift/heal",
           "place": "Orphanage",
           "label": "Lift heals the Stump",
-          "note": "Lift hurries down from the roof to heal the wounded Stump.",
+          "note": "Only now can Lift go down to heal the wounded woman. The person she saves here has already been doing this work for other people without understanding her own part in it.",
           "locator": "Edgedancer · Chapter 19 · after Nale leaves",
-          "refs": [2],
+          "refs": [5],
           "links": [
             { "label": "Lift heals the Stump", "hash": "#stormlight-edgedancer-timeline?event=heal" }
           ]
@@ -119,15 +124,826 @@
           "id": "lift/refugees",
           "place": "Yeddaw gate",
           "label": "Care at the city gate",
-          "note": "Setting out for Azir, Lift spends her remaining Stormlight healing refugees. The children recovered before this.",
-          "locator": "Edgedancer · Chapter 20 · city entrance",
-          "refs": [3, 2],
+          "note": "Lift moves down the line healing refugees until her power runs out. The girl who first met this queue feeling hungry has used the food she found in the city on their behalf.",
+          "locator": "Edgedancer · Chapter 20 · the line at the entrance",
+          "refs": [5, 6, 4],
           "links": [
             { "label": "Care at the city gate", "hash": "#stormlight-edgedancer-timeline?event=refugees" }
           ]
         }
       ],
-      "refs": [0, 1, 2, 3]
+      "refs": [0, 1, 2, 3, 4, 5, 6]
+    },
+    {
+      "name": "Hauka’s checkpoint",
+      "note": "Chapters 2–4 · Above the slots a disputed wagon, a window and a fall. Below them a rapidly diminishing load of grain and one stolen logbook.",
+      "stops": [
+        "Hilltop", "Yeddaw gate", "Grain cart", "Guard post", "Grain cart", "Gate ramp", "Shanties", "Slot street",
+        "Shanties"
+      ],
+      "visits": [
+        {
+          "id": "grain/watchtowers",
+          "place": "Hilltop",
+          "label": "Unwalled",
+          "note": "Towers mark the perimeter of a city without enclosing walls. Travellers still have to pass a checkpoint. The ramp below it matters more to the guards than the open fields do.",
+          "locator": "Edgedancer · Chapter 2 · towers and approaches",
+          "refs": [0],
+          "links": [
+            { "label": "Unwalled", "hash": "#stormlight-edgedancer-timeline?event=watchtowers" }
+          ]
+        },
+        {
+          "id": "grain/papers",
+          "place": "Yeddaw gate",
+          "label": "Hauka delays a cart",
+          "note": "The supposed farmer’s hands and his boots make Captain Hauka suspicious. She has him draw aside with the grain while she takes his papers to be checked.",
+          "locator": "Edgedancer · Chapter 3 · the farmer’s hands",
+          "refs": [2],
+          "links": [
+            { "label": "Hauka delays a cart", "hash": "#stormlight-edgedancer-timeline?event=papers" }
+          ]
+        },
+        {
+          "id": "grain/grain",
+          "place": "Grain cart",
+          "label": "An unexpected thief",
+          "note": "Hauka finds a girl eating uncooked grain from the cart. The driver who had reason to avoid a search now wants help from the officials checking his goods.",
+          "locator": "Edgedancer · Chapter 3 · the disputed load",
+          "refs": [2],
+          "links": [
+            { "label": "An unexpected thief", "hash": "#stormlight-edgedancer-timeline?event=grain" }
+          ]
+        },
+        {
+          "id": "grain/window",
+          "place": "Guard post",
+          "label": "The slot window",
+          "note": "The promise of a pancake gets Lift interested in the post. Hauka pursues her through the room. Even a slot in the wall lets the slippery intruder change levels and reach the roof.",
+          "locator": "Edgedancer · Chapter 3 · Sun Day pancakes",
+          "refs": [2],
+          "links": [
+            { "label": "The slot window", "hash": "#stormlight-edgedancer-timeline?event=window" }
+          ]
+        },
+        {
+          "id": "grain/spill",
+          "place": "Grain cart",
+          "label": "Over the edge",
+          "note": "The grain goes over the edge into the street below. Hauka sees the girl fall after it. The merchant will complain, leaving an official record that Darkness can follow.",
+          "locator": "Edgedancer · Chapter 3 · Hauka loses her grip",
+          "refs": [2],
+          "links": [
+            { "label": "Over the edge", "hash": "#stormlight-edgedancer-timeline?event=spill" }
+          ]
+        },
+        {
+          "id": "grain/grip",
+          "place": "Gate ramp",
+          "label": "A living handhold",
+          "note": "Wyndle is solid enough for Lift to hold. That advantage lets her survive a drop that looks disastrous from above. The scattered grain vanishes almost as quickly into the surrounding crowd.",
+          "locator": "Edgedancer · Chapter 4 · the fall into the slots",
+          "refs": [2],
+          "links": [
+            { "label": "A living handhold", "hash": "#stormlight-edgedancer-timeline?event=grip" }
+          ]
+        },
+        {
+          "id": "grain/stilts",
+          "place": "Shanties",
+          "label": "Raised shanties",
+          "note": "Smaller ways branch off the broad street. Even the poorest homes stand on supports. Lift wonders how a city below the level of the fields could survive the water in a storm.",
+          "locator": "Edgedancer · Chapter 4 · the immigrant quarter",
+          "refs": [2],
+          "links": [
+            { "label": "Raised shanties", "hash": "#stormlight-edgedancer-timeline?event=stilts" }
+          ]
+        },
+        {
+          "id": "grain/book",
+          "place": "Slot street",
+          "label": "A useless logbook",
+          "note": "A book stolen from the post contains routine entries. Wyndle can read it for Lift. When she discards it she hits a passerby and attracts the very kind of attention she knows how to escape.",
+          "locator": "Edgedancer · Chapter 4 · Wyndle reads the loot",
+          "refs": [2],
+          "links": [
+            { "label": "A useless logbook", "hash": "#stormlight-edgedancer-timeline?event=book" }
+          ]
+        },
+        {
+          "id": "grain/run",
+          "place": "Shanties",
+          "label": "Another guard",
+          "note": "A guard pursues Lift into the alley. The adjoining lanes that looked so narrow from the main street give a small fugitive a choice of hiding places.",
+          "locator": "Edgedancer · Chapter 4 · the woman with the yarn",
+          "refs": [2],
+          "links": [
+            { "label": "Another guard", "hash": "#stormlight-edgedancer-timeline?event=run" }
+          ]
+        }
+      ],
+      "refs": [0, 2]
+    },
+    {
+      "name": "Finding a meal",
+      "note": "Chapters 1–6 · A consuming need for food takes Lift to the ovens and then to an establishment with two very different entrances.",
+      "stops": [
+        "Tashikk plain", "Fallen tree", "Wooded path", "Yeddaw gate", "Shanties", "Ovens", "Amphitheatre",
+        "Orphanage", "Amphitheatre"
+      ],
+      "visits": [
+        {
+          "id": "food/rock",
+          "place": "Tashikk plain",
+          "label": "Moss on stone",
+          "note": "Grass withdraws from Lift’s path. The rock hidden by moss stays put. The difference matters to a girl moving too fast to change her line once she has begun to slide.",
+          "locator": "Edgedancer · Chapter 1 · a slide across the field",
+          "refs": [0],
+          "links": [
+            { "label": "Moss on stone", "hash": "#stormlight-edgedancer-timeline?event=rock" }
+          ]
+        },
+        {
+          "id": "food/fall",
+          "place": "Fallen tree",
+          "label": "A fallen tree",
+          "note": "Lift hits a drop-dead tree. Coming down is part of its defence against storms. Wyndle can see how much of her energy the performance has cost her even before her stomach complains.",
+          "locator": "Edgedancer · Chapter 1 · end of the skid",
+          "refs": [0],
+          "links": [
+            { "label": "A fallen tree", "hash": "#stormlight-edgedancer-timeline?event=fall" }
+          ]
+        },
+        {
+          "id": "food/trees",
+          "place": "Wooded path",
+          "label": "A last look north",
+          "note": "The path cut among the tangled branches gives Lift a place to stop and look back toward Azir. Saying goodbye costs her more than the jokes she has been making about life at court suggest.",
+          "locator": "Edgedancer · Chapter 1 · northern Tashikk",
+          "refs": [0],
+          "links": [
+            { "label": "A last look north", "hash": "#stormlight-edgedancer-timeline?event=trees" }
+          ]
+        },
+        {
+          "id": "food/guard",
+          "place": "Yeddaw gate",
+          "label": "Pancakes",
+          "note": "Lift tells Wyndle about the pancakes she wants. She also knows where Darkness was last seen. Arranging for a guard to notice her will serve a purpose that stealing food alone cannot explain.",
+          "locator": "Edgedancer · Chapter 2 · the conversation on approach",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Pancakes", "hash": "#stormlight-edgedancer-timeline?event=guard" }
+          ]
+        },
+        {
+          "id": "food/tarp",
+          "place": "Shanties",
+          "label": "Above a family",
+          "note": "Lift rests on top of a shack, close enough to hear the family beneath her. Wyndle presses her on why she ran away from a palace where people were starting to know her.",
+          "locator": "Edgedancer · Chapter 5 · the stretched tarp",
+          "refs": [2],
+          "links": [
+            { "label": "Above a family", "hash": "#stormlight-edgedancer-timeline?event=tarp" }
+          ]
+        },
+        {
+          "id": "food/ovens",
+          "place": "Ovens",
+          "label": "News from the ovens",
+          "note": "The children know where to ask for food. They also have a poor opinion of the woman in charge. Their directions distinguish the door for officials from the approach an urchin should take.",
+          "locator": "Edgedancer · Chapter 6 · directions from other children",
+          "refs": [2],
+          "links": [
+            { "label": "News from the ovens", "hash": "#stormlight-edgedancer-timeline?event=ovens" }
+          ]
+        },
+        {
+          "id": "food/theatre",
+          "place": "Amphitheatre",
+          "label": "Stone seats",
+          "note": "The orphanage turns an orange front to a through street and a side door toward a half circle of benches. Lift knocks on the side she was told to use and is sent to wait.",
+          "locator": "Edgedancer · Chapter 6 · Tashi’s Light",
+          "refs": [2],
+          "links": [
+            { "label": "Stone seats", "hash": "#stormlight-edgedancer-timeline?event=theatre" }
+          ]
+        },
+        {
+          "id": "food/children",
+          "place": "Orphanage",
+          "label": "A meal with the Stump",
+          "note": "The Stump takes the boy in and limits the meals Lift can claim without staying. Food comes out through the door. The first encounter takes place at the threshold.",
+          "locator": "Edgedancer · Chapter 6 · the doorstep",
+          "refs": [2, 1],
+          "links": [
+            { "label": "A meal with the Stump", "hash": "#stormlight-edgedancer-timeline?event=children" }
+          ]
+        },
+        {
+          "id": "food/bargain",
+          "place": "Amphitheatre",
+          "label": "A curious trade",
+          "note": "The man on the benches knows how Lift could earn the Stump’s favour. His information about her trade in spheres invites an explanation that will occupy Lift for most of her search.",
+          "locator": "Edgedancer · Chapter 6 · the old man’s information",
+          "refs": [2],
+          "links": [
+            { "label": "A curious trade", "hash": "#stormlight-edgedancer-timeline?event=bargain" }
+          ]
+        }
+      ],
+      "refs": [0, 1, 2]
+    },
+    {
+      "name": "The captain’s window",
+      "note": "Chapters 7–8 · Lift uses the ramp, the wall and the fields to find Darkness. She has to drop back into the slot to keep up with him.",
+      "stops": [
+        "Slot street", "Gate ramp", "Hauka’s rooms", "Upper fields", "Hauka’s rooms", "Upper fields", "Slot street",
+        "Market"
+      ],
+      "visits": [
+        {
+          "id": "captain/scheme",
+          "place": "Slot street",
+          "label": "Money for money",
+          "note": "Lift can account for the exchange as a scam. The difference between infused and drained spheres also admits another explanation, one that she has yet to consider.",
+          "locator": "Edgedancer · Chapter 7 · theories of the exchange",
+          "refs": [7],
+          "links": [
+            { "label": "Money for money", "hash": "#stormlight-edgedancer-timeline?event=scheme" }
+          ]
+        },
+        {
+          "id": "captain/ramp",
+          "place": "Gate ramp",
+          "label": "A place to wait",
+          "note": "The queue has grown. Lift withdraws to a cleft where she can watch for the captain coming down from her post. Retracing the journey into the city has brought her back to a source of information.",
+          "locator": "Edgedancer · Chapter 7 · the cleft at the foot",
+          "refs": [7],
+          "links": [
+            { "label": "A place to wait", "hash": "#stormlight-edgedancer-timeline?event=ramp" }
+          ]
+        },
+        {
+          "id": "captain/tail",
+          "place": "Hauka’s rooms",
+          "label": "The captain off duty",
+          "note": "Hauka is tired enough to pass without noticing the girl waiting for her. Lift follows until the captain disappears into a tenement and light from a window gives away her room.",
+          "locator": "Edgedancer · Chapter 7 · a few streets in",
+          "refs": [7],
+          "links": [
+            { "label": "The captain off duty", "hash": "#stormlight-edgedancer-timeline?event=tail" }
+          ]
+        },
+        {
+          "id": "captain/beds",
+          "place": "Upper fields",
+          "label": "Above the shutters",
+          "note": "Lift climbs Wyndle all the way past the captain’s window to the farmers’ level. She can spend the night there and come back down when her quarry arrives.",
+          "locator": "Edgedancer · Chapter 7 · Wyndle against the rock",
+          "refs": [7],
+          "links": [
+            { "label": "Above the shutters", "hash": "#stormlight-edgedancer-timeline?event=beds" }
+          ]
+        },
+        {
+          "id": "captain/question",
+          "place": "Hauka’s rooms",
+          "label": "An official call",
+          "note": "Darkness asks about the girl in the report. He distinguishes the city watch’s jurisdiction from that of the highway guard. Listening at the shutters, Lift hears the search for her take shape.",
+          "locator": "Edgedancer · Chapter 7 · the interview at dawn",
+          "refs": [7],
+          "links": [
+            { "label": "An official call", "hash": "#stormlight-edgedancer-timeline?event=question" }
+          ]
+        },
+        {
+          "id": "captain/bridges",
+          "place": "Upper fields",
+          "label": "Too few bridges",
+          "note": "The gardens give Lift a clear view. The bridges between them are too sparse to follow every turn the man below might take. A ladder gets her back into the crowd.",
+          "locator": "Edgedancer · Chapter 8 · following from above",
+          "refs": [7],
+          "links": [
+            { "label": "Too few bridges", "hash": "#stormlight-edgedancer-timeline?event=bridges" }
+          ]
+        },
+        {
+          "id": "captain/boxes",
+          "place": "Slot street",
+          "label": "In the crowd",
+          "note": "Darkness has room to walk because people move away from him. Lift makes a different use of the crowd. Climbing on crates with the other street children helps her blend in.",
+          "locator": "Edgedancer · Chapter 8 · farmers and children",
+          "refs": [7],
+          "links": [
+            { "label": "In the crowd", "hash": "#stormlight-edgedancer-timeline?event=boxes" }
+          ]
+        },
+        {
+          "id": "captain/tiqqa",
+          "place": "Market",
+          "label": "Tiqqa’s death",
+          "note": "Darkness catches a thief and kills her with his Blade. He makes the stunned shopkeeper sign a statement and distinguishes theft from the offence he says called for execution.",
+          "locator": "Edgedancer · Chapter 8 · at the fruit stall",
+          "refs": [7],
+          "links": [
+            { "label": "Tiqqa’s death", "hash": "#stormlight-edgedancer-timeline?event=tiqqa" }
+          ]
+        }
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "Darkness’s lunch",
+      "note": "Chapters 8–10 · After the market, follow Lift across the cistern bridge, through the shutters and to the room where two prospective Skybreakers take orders.",
+      "stops": ["Market", "Cistern", "Skybreaker house", "Meal tray", "Diamond hall", "Slot street", "Amphitheatre"],
+      "visits": [
+        {
+          "id": "lunch/late",
+          "place": "Market",
+          "label": "Too late for Tiqqa",
+          "note": "Lift tries to give the dead girl some of her power. A figure of light flickers and disappears. Wyndle suggests why the rescue of Gawx may have been different. He cannot give her a reliable interval.",
+          "locator": "Edgedancer · Chapter 8 · the attempt at healing",
+          "refs": [7],
+          "links": [
+            { "label": "Too late for Tiqqa", "hash": "#stormlight-edgedancer-timeline?event=late" }
+          ]
+        },
+        {
+          "id": "lunch/rim",
+          "place": "Cistern",
+          "label": "A raised rim",
+          "note": "The huge basin interrupts the pursuit. A raised lip separates the water supply from runoff in the streets. Crossing the bridge leaves Lift momentarily uncertain which way Darkness has gone.",
+          "locator": "Edgedancer · Chapter 8 · the bridge across the water",
+          "refs": [7],
+          "links": [
+            { "label": "A raised rim", "hash": "#stormlight-edgedancer-timeline?event=rim" }
+          ]
+        },
+        {
+          "id": "lunch/foliage",
+          "place": "Skybreaker house",
+          "label": "A screen of leaves",
+          "note": "Lift grows enough foliage to hide an entry through the shutters. Vines work the bar loose. Slick hinges let her slip silently into a room with practice gear and sheathed swords.",
+          "locator": "Edgedancer · Chapter 8 · the little tree",
+          "refs": [7],
+          "links": [
+            { "label": "A screen of leaves", "hash": "#stormlight-edgedancer-timeline?event=foliage" }
+          ]
+        },
+        {
+          "id": "lunch/tray",
+          "place": "Meal tray",
+          "label": "Darkness’s lunch",
+          "note": "A covered tray is just what Lift was hoping to find. The pancakes restore the strength she used to gain entry. Wyndle agrees that the danger to another person justifies staying to listen.",
+          "locator": "Edgedancer · Chapter 8 · behind the door",
+          "refs": [7],
+          "links": [
+            { "label": "Darkness’s lunch", "hash": "#stormlight-edgedancer-timeline?event=tray" }
+          ]
+        },
+        {
+          "id": "lunch/offender",
+          "place": "Diamond hall",
+          "label": "A second offender",
+          "note": "Darkness rebukes two would-be Skybreakers for missing a lead. Preventing an assault counted for less with him than finding someone who uses forbidden powers.",
+          "locator": "Edgedancer · Chapter 9 · the half-open door",
+          "refs": [7],
+          "links": [
+            { "label": "A second offender", "hash": "#stormlight-edgedancer-timeline?event=offender" }
+          ]
+        },
+        {
+          "id": "lunch/escape",
+          "place": "Slot street",
+          "label": "Out of the house",
+          "note": "The girl who went in to steal a meal comes out with a reason to act. There is someone else in Yeddaw who needs to be found before Darkness can reach them.",
+          "locator": "Edgedancer · Chapter 9 · a turn into cover",
+          "refs": [7],
+          "links": [
+            { "label": "Out of the house", "hash": "#stormlight-edgedancer-timeline?event=escape" }
+          ]
+        },
+        {
+          "id": "lunch/play",
+          "place": "Amphitheatre",
+          "label": "A place for games",
+          "note": "The seats outside the house let neighbours watch the children play. Seeing them together gives Lift a reason to stay and talk about the people she misses in Azimir.",
+          "locator": "Edgedancer · Chapter 10 · the children outdoors",
+          "refs": [7],
+          "links": [
+            { "label": "A place for games", "hash": "#stormlight-edgedancer-timeline?event=play" }
+          ]
+        }
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "The Grand Indicium",
+      "note": "Chapters 10–16 · Lift trades a street search for a search of the records. Going through the front door in borrowed finery is only the first step.",
+      "stops": [
+        "Amphitheatre", "Garden", "Upper fields", "Grand Indicium", "Spanreed room", "Grand Indicium", "Archive",
+        "Spanreed room", "Archive", "Indicium steps"
+      ],
+      "visits": [
+        {
+          "id": "paper/philosopher",
+          "place": "Amphitheatre",
+          "label": "What can she make?",
+          "note": "Lift asks the old man about responsibility. His question about what she intends to make of the city leaves her looking for a way to help that she can actually carry out.",
+          "locator": "Edgedancer · Chapter 10 · the old man after playtime",
+          "refs": [7],
+          "links": [
+            { "label": "What can she make?", "hash": "#stormlight-edgedancer-timeline?event=philosopher" }
+          ]
+        },
+        {
+          "id": "paper/records",
+          "place": "Garden",
+          "label": "Written down",
+          "note": "People who record every incident may have collected reports of powers appearing in the city. Lift has found a way to use a talent of the officials who spend so much time trying to catch her.",
+          "locator": "Edgedancer · Chapter 11 · the sunken garden",
+          "refs": [8],
+          "links": [
+            { "label": "Written down", "hash": "#stormlight-edgedancer-timeline?event=records" }
+          ]
+        },
+        {
+          "id": "paper/ascent",
+          "place": "Upper fields",
+          "label": "Up to the fields",
+          "note": "Lift climbs back to the cultivated surface in full view. The long wait for rain has made the farmers’ efforts visible. The mound she saw from outside is now close enough to approach.",
+          "locator": "Edgedancer · Chapter 12 · Wyndle along the wall",
+          "refs": [8],
+          "links": [
+            { "label": "Up to the fields", "hash": "#stormlight-edgedancer-timeline?event=ascent" }
+          ]
+        },
+        {
+          "id": "paper/centre",
+          "place": "Grand Indicium",
+          "label": "A fortress for books",
+          "note": "Streets bend in toward the same elevated building. Steps and ramps carry people in from below. Getting to the archives is easier than persuading anyone to let her use them.",
+          "locator": "Edgedancer · Chapter 12 · crowds at the centre",
+          "refs": [8],
+          "links": [
+            { "label": "A fortress for books", "hash": "#stormlight-edgedancer-timeline?event=centre" }
+          ]
+        },
+        {
+          "id": "paper/rack",
+          "place": "Spanreed room",
+          "label": "A wall of pens",
+          "note": "The rack of writing instruments offers a way to reach Azir. Outside, the scribes compare Lift with the description circulated by the immigration watch. Two searches converge here.",
+          "locator": "Edgedancer · Chapter 13 · the scribe steps out",
+          "refs": [8],
+          "links": [
+            { "label": "A wall of pens", "hash": "#stormlight-edgedancer-timeline?event=rack" }
+          ]
+        },
+        {
+          "id": "paper/storm",
+          "place": "Grand Indicium",
+          "label": "A city closes",
+          "note": "An order to clear the streets and confine the parshmen interrupts the investigation. While the scribes pack up, the people pursuing the unknown Surgebinder can still move.",
+          "locator": "Edgedancer · Chapter 14 · orders to take shelter",
+          "refs": [8],
+          "links": [
+            { "label": "A city closes", "hash": "#stormlight-edgedancer-timeline?event=storm" }
+          ]
+        },
+        {
+          "id": "paper/detour",
+          "place": "Archive",
+          "label": "A different search",
+          "note": "Lift loses her escort and passes rooms of paper. If the hunters have found a promising lead she can follow their enquiries instead of reading every account of something strange in the city.",
+          "locator": "Edgedancer · Chapter 14 · the quiet corridors",
+          "refs": [8],
+          "links": [
+            { "label": "A different search", "hash": "#stormlight-edgedancer-timeline?event=detour" }
+          ]
+        },
+        {
+          "id": "paper/team",
+          "place": "Spanreed room",
+          "label": "Bidlel’s team",
+          "note": "A scribe identifies the team that dealt with the other searchers. Knowing a room allows Wyndle to guide Lift up two floors even as the building is emptying.",
+          "locator": "Edgedancer · Chapter 15 · the scribe consults a ledger",
+          "refs": [3],
+          "links": [
+            { "label": "Bidlel’s team", "hash": "#stormlight-edgedancer-timeline?event=team" }
+          ]
+        },
+        {
+          "id": "paper/listen",
+          "place": "Archive",
+          "label": "Wyndle volunteers",
+          "note": "The man in white remains in the corridor. Wyndle can get close to the apprentices inside without sending Lift past him. Waiting quietly for the result is hard work for his partner.",
+          "locator": "Edgedancer · Chapter 15 · a guarded doorway",
+          "refs": [3],
+          "links": [
+            { "label": "Wyndle volunteers", "hash": "#stormlight-edgedancer-timeline?event=listen" }
+          ]
+        },
+        {
+          "id": "paper/landing",
+          "place": "Indicium steps",
+          "label": "The landing",
+          "note": "Lift slips through a window and lands among plants. The stairs that carried a crowd before the warning are almost empty. From concealment she can hear the party dividing.",
+          "locator": "Edgedancer · Chapter 16 · the window by the doors",
+          "refs": [3],
+          "links": [
+            { "label": "The landing", "hash": "#stormlight-edgedancer-timeline?event=landing" }
+          ]
+        }
+      ],
+      "refs": [7, 8, 3]
+    },
+    {
+      "name": "A race against flight",
+      "note": "Chapters 16–19 · The reported Lightweaver draws two apprentices one way and Lift another. The deaths in the alley send her back toward the house.",
+      "stops": [
+        "Indicium steps", "Slot street", "Orphanage", "Alley", "Orphanage", "Kitchen", "Bunks", "Bedroom", "Stair",
+        "Trapdoor", "Roof"
+      ],
+      "visits": [
+        {
+          "id": "race/sky",
+          "place": "Indicium steps",
+          "label": "Two take flight",
+          "note": "The apprentices take to the air. The Assassin in White stays on the landing. He tells Lift about the order against Surgebinding and the part her earlier escape played in its wording.",
+          "locator": "Edgedancer · Chapter 16 · the Assassin stays behind",
+          "refs": [3],
+          "links": [
+            { "label": "Two take flight", "hash": "#stormlight-edgedancer-timeline?event=sky" }
+          ]
+        },
+        {
+          "id": "race/sprint",
+          "place": "Slot street",
+          "label": "An empty street",
+          "note": "The emptied thoroughfare offers room to slide but no protection against hitting a corner. Lift reaches the house exhausted and hears a scream from deep in the neighbouring alley.",
+          "locator": "Edgedancer · Chapter 17 · intersections on the way back",
+          "refs": [3],
+          "links": [
+            { "label": "An empty street", "hash": "#stormlight-edgedancer-timeline?event=sprint" }
+          ]
+        },
+        {
+          "id": "race/shelter",
+          "place": "Orphanage",
+          "label": "Pulled indoors",
+          "note": "The Stump insists that Lift should be in shelter. Children are gathered on mats in the large front room. Their fear of the storm brings back memories of the time after Lift’s mother died.",
+          "locator": "Edgedancer · Chapter 17 · the Stump intercepts her",
+          "refs": [3],
+          "links": [
+            { "label": "Pulled indoors", "hash": "#stormlight-edgedancer-timeline?event=shelter" }
+          ]
+        },
+        {
+          "id": "race/dead",
+          "place": "Alley",
+          "label": "Two fallen hunters",
+          "note": "The people lying dead in the alley are the apprentices. A voice Lift recognizes as the old man’s is still speaking. Her assumptions about who needed rescuing collapse together.",
+          "locator": "Edgedancer · Chapter 18 · the bodies among the shacks",
+          "refs": [3],
+          "links": [
+            { "label": "Two fallen hunters", "hash": "#stormlight-edgedancer-timeline?event=dead" }
+          ]
+        },
+        {
+          "id": "race/chase",
+          "place": "Orphanage",
+          "label": "The broken door",
+          "note": "Lift finds the door open in the storm. The clean cut in the bar tells her what sort of weapon has been here. She fits it back into place and listens to the children in the darkness.",
+          "locator": "Edgedancer · Chapter 19 · the severed bar",
+          "refs": [5],
+          "links": [
+            { "label": "The broken door", "hash": "#stormlight-edgedancer-timeline?event=chase" }
+          ]
+        },
+        {
+          "id": "race/kitchen",
+          "place": "Kitchen",
+          "label": "Out of his sight",
+          "note": "Lift draws the hunter away from the children. She takes a tuber and climbs Wyndle to the ceiling. Darkness looks both ways when he comes in. He fails to look up.",
+          "locator": "Edgedancer · Chapter 19 · a handhold in the dark",
+          "refs": [5],
+          "links": [
+            { "label": "Out of his sight", "hash": "#stormlight-edgedancer-timeline?event=kitchen" }
+          ]
+        },
+        {
+          "id": "race/bunks",
+          "place": "Bunks",
+          "label": "The upper rooms",
+          "note": "The rooms upstairs hold bunks. Lift can now see why the children were crowded into the large room below. She eats as she searches, hoping to outlast a man who has to rely on spheres.",
+          "locator": "Edgedancer · Chapter 19 · longroot and a search",
+          "refs": [5],
+          "links": [
+            { "label": "The upper rooms", "hash": "#stormlight-edgedancer-timeline?event=bunks" }
+          ]
+        },
+        {
+          "id": "race/knife",
+          "place": "Bedroom",
+          "label": "Clothing pinned",
+          "note": "Darkness cuts off the way down. The Stump’s room is empty. When Lift tries to dart past him he uses a knife to pin her clothing, defeating her ability to slip out of his grasp.",
+          "locator": "Edgedancer · Chapter 19 · above the kitchen",
+          "refs": [5],
+          "links": [
+            { "label": "Clothing pinned", "hash": "#stormlight-edgedancer-timeline?event=knife" }
+          ]
+        },
+        {
+          "id": "race/hurt",
+          "place": "Stair",
+          "label": "The Stump intervenes",
+          "note": "The Stump has been up above with her spheres. She attacks with a length of wood. Darkness wounds her with the knife and leaves her breathing, expecting Lift to stop and heal her.",
+          "locator": "Edgedancer · Chapter 19 · the wet figure on the steps",
+          "refs": [5],
+          "links": [
+            { "label": "The Stump intervenes", "hash": "#stormlight-edgedancer-timeline?event=hurt" }
+          ]
+        },
+        {
+          "id": "race/trap",
+          "place": "Trapdoor",
+          "label": "The way up",
+          "note": "Lift takes the one direction Darkness has left open. A smaller flight of steps leads to the trapdoor. The roof is the exposed surface of the plain above the trenches.",
+          "locator": "Edgedancer · Chapter 19 · beyond the third floor",
+          "refs": [5],
+          "links": [
+            { "label": "The way up", "hash": "#stormlight-edgedancer-timeline?event=trap" }
+          ]
+        },
+        {
+          "id": "race/rod",
+          "place": "Roof",
+          "label": "A rod in her hands",
+          "note": "Wyndle supplies handholds on the rock. When Lift lets go to meet the descending Blade, the weapon she needs from him is a rod. She has found a way to defend without cutting.",
+          "locator": "Edgedancer · Chapter 19 · the defence against the Blade",
+          "refs": [5],
+          "links": [
+            { "label": "A rod in her hands", "hash": "#stormlight-edgedancer-timeline?event=rod" }
+          ]
+        }
+      ],
+      "refs": [3, 5]
+    },
+    {
+      "name": "Whom Lift hears",
+      "note": "Chapters 8–20 · Trace the people Lift has reason to remember, including the man who tried to kill her. The last act of healing happens outside the house.",
+      "stops": [
+        "Market", "Diamond hall", "Amphitheatre", "Spanreed room", "Indicium steps", "Orphanage", "Alley", "Roof",
+        "Orphanage", "Bedroom", "Gate ramp", "Yeddaw gate", "Tashikk plain"
+      ],
+      "visits": [
+        {
+          "id": "listening/tiqqa",
+          "place": "Market",
+          "label": "Tiqqa’s death",
+          "note": "Darkness catches a thief and kills her with his Blade. He makes the stunned shopkeeper sign a statement and distinguishes theft from the offence he says called for execution.",
+          "locator": "Edgedancer · Chapter 8 · at the fruit stall",
+          "refs": [7],
+          "links": [
+            { "label": "Tiqqa’s death", "hash": "#stormlight-edgedancer-timeline?event=tiqqa" }
+          ]
+        },
+        {
+          "id": "listening/white",
+          "place": "Diamond hall",
+          "label": "A voice in white",
+          "note": "The Shin man leaves an afterimage when he moves. He disputes Darkness’s certainty that the Voidbringers have yet to return. The disagreement will matter when the storm arrives.",
+          "locator": "Edgedancer · Chapter 9 · a figure by the doorway",
+          "refs": [7],
+          "links": [
+            { "label": "A voice in white", "hash": "#stormlight-edgedancer-timeline?event=white" }
+          ]
+        },
+        {
+          "id": "listening/speak",
+          "place": "Amphitheatre",
+          "label": "Mik speaks",
+          "note": "The boy from the steps asks when his mother will return. Lift gives him food but little hope. It is already possible to see a change in him before she recognizes it as healing.",
+          "locator": "Edgedancer · Chapter 10 · half a roll",
+          "refs": [7],
+          "links": [
+            { "label": "Mik speaks", "hash": "#stormlight-edgedancer-timeline?event=speak" }
+          ]
+        },
+        {
+          "id": "listening/breakfast",
+          "place": "Spanreed room",
+          "label": "After the end",
+          "note": "Gawx wants to discuss the emergency. Lift insists that even after disaster someone will have to arrange the next meal. As emperor he has responsibilities to people who will still be hungry.",
+          "locator": "Edgedancer · Chapter 14 · Ghenna takes dictation",
+          "refs": [8],
+          "links": [
+            { "label": "After the end", "hash": "#stormlight-edgedancer-timeline?event=breakfast" }
+          ]
+        },
+        {
+          "id": "listening/tip",
+          "place": "Indicium steps",
+          "label": "A man who vanishes",
+          "note": "A man who disappears might be a Lightweaver. The detail about an old philosopher in the immigrant quarter gives Lift enough to identify the amphitheatre by the orphanage.",
+          "locator": "Edgedancer · Chapter 16 · the description of a philosopher",
+          "refs": [3],
+          "links": [
+            { "label": "A man who vanishes", "hash": "#stormlight-edgedancer-timeline?event=tip" }
+          ]
+        },
+        {
+          "id": "listening/mik",
+          "place": "Orphanage",
+          "label": "Mik is well",
+          "note": "Mik talks freely with the others. Lift wonders if she has healed him without meaning to. Another healer in the same house could explain why she remembers no such act.",
+          "locator": "Edgedancer · Chapter 17 · the boy with the scar",
+          "refs": [3, 4],
+          "links": [
+            { "label": "Mik is well", "hash": "#stormlight-edgedancer-timeline?event=mik" }
+          ]
+        },
+        {
+          "id": "listening/alley",
+          "place": "Alley",
+          "label": "Who healed him?",
+          "note": "Lift finally listens to the earlier conversations together. She did not heal Mik. The woman exchanging spheres and looking after the children has been using their Light. Lift rushes back.",
+          "locator": "Edgedancer · Chapter 18 · the answers she has heard",
+          "refs": [3, 4],
+          "links": [
+            { "label": "Who healed him?", "hash": "#stormlight-edgedancer-timeline?event=alley" }
+          ]
+        },
+        {
+          "id": "listening/roof",
+          "place": "Roof",
+          "label": "Darkness on the roof",
+          "note": "Lift swears to listen to the ignored and points to the glowing eyes in the fields. Nale faces what he has failed to prevent. She holds him while he weeps, until he breaks away and flies off.",
+          "locator": "Edgedancer · Chapter 19 · the Everstorm and the embrace",
+          "refs": [5, 4, 6],
+          "links": [
+            { "label": "Darkness on the roof", "hash": "#stormlight-edgedancer-timeline?event=roof" }
+          ]
+        },
+        {
+          "id": "listening/heal",
+          "place": "Orphanage",
+          "label": "Lift heals the Stump",
+          "note": "Only now can Lift go down to heal the wounded woman. The person she saves here has already been doing this work for other people without understanding her own part in it.",
+          "locator": "Edgedancer · Chapter 19 · after Nale leaves",
+          "refs": [5],
+          "links": [
+            { "label": "Lift heals the Stump", "hash": "#stormlight-edgedancer-timeline?event=heal" }
+          ]
+        },
+        {
+          "id": "listening/recognition",
+          "place": "Bedroom",
+          "label": "The Stump understands",
+          "note": "The boy’s mother came back without knowing that he was well. Lift helps the Stump understand what she has been doing for the children and recognize the spren with her.",
+          "locator": "Edgedancer · Chapter 20 · Mik’s mother",
+          "refs": [5, 4],
+          "links": [
+            { "label": "The Stump understands", "hash": "#stormlight-edgedancer-timeline?event=recognition" }
+          ]
+        },
+        {
+          "id": "listening/captain",
+          "place": "Gate ramp",
+          "label": "Food for Hauka",
+          "note": "The captain is back at her post when Lift climbs the ramp. Lift remembers that the visit from Darkness was her doing. She has saved a pancake for the woman she used as bait.",
+          "locator": "Edgedancer · Chapter 20 · the guard back on duty",
+          "refs": [5],
+          "links": [
+            { "label": "Food for Hauka", "hash": "#stormlight-edgedancer-timeline?event=captain" }
+          ]
+        },
+        {
+          "id": "listening/refugees",
+          "place": "Yeddaw gate",
+          "label": "Care at the city gate",
+          "note": "Lift moves down the line healing refugees until her power runs out. The girl who first met this queue feeling hungry has used the food she found in the city on their behalf.",
+          "locator": "Edgedancer · Chapter 20 · the line at the entrance",
+          "refs": [5, 6, 4],
+          "links": [
+            { "label": "Care at the city gate", "hash": "#stormlight-edgedancer-timeline?event=refugees" }
+          ]
+        },
+        {
+          "id": "listening/plain",
+          "place": "Tashikk plain",
+          "label": "On the plain again",
+          "note": "Lift knows she cannot stay to heal everyone. The road to Azimir opens ahead of her and Wyndle. His closing question about the dignity of a fork earns a rare concession from his partner.",
+          "locator": "Edgedancer · Chapter 20 · the final exchange",
+          "refs": [5],
+          "links": [
+            { "label": "On the plain again", "hash": "#stormlight-edgedancer-timeline?event=plain" }
+          ]
+        }
+      ],
+      "refs": [7, 8, 3, 4, 5, 6]
     }
   ]
 }

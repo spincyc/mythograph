@@ -2,12 +2,226 @@
   {
     "from": "Wandersail",
     "to": "Submerged tunnel",
-    "via": [[450,397], [485,535], [578,668]],
+    "via": [[361,402], [464,469], [488,607], [534,712]],
     "directed": true,
     "mode": "sea"
   },
-  { "from": "Submerged tunnel", "to": "Cavern", "via": [[750,730], [810,680]], "directed": true, "mode": "sea" },
-  { "from": "Cavern", "to": "Mural chamber", "via": [[916,620], [969,705]], "directed": true, "mode": "land" },
+  { "from": "Submerged tunnel", "to": "Cavern", "via": [[752,708]], "directed": true, "mode": "sea" },
+  {
+    "from": "Cavern",
+    "to": "Mural chamber",
+    "via": [[898,639], [975,639], [1012,784]],
+    "directed": true,
+    "mode": "land"
+  },
+  { "from": "Cavern", "to": "Painted passage", "via": [[879,636]], "directed": true, "mode": "land" },
+  {
+    "from": "Painted passage",
+    "to": "Mural chamber",
+    "via": [[974,636], [1018,788]],
+    "directed": true,
+    "mode": "land"
+  },
+  { "from": "Port rail", "to": "Wandersail", "via": [[354,630], [354,341]], "directed": true, "mode": "land" },
+  { "from": "Boats", "to": "Beach", "via": [[575,353], [649,354]], "directed": true, "mode": "sea" },
+  { "from": "Beach", "to": "Boats", "via": [[649,354], [575,353]], "directed": true, "mode": "sea" },
+  { "from": "Beach", "to": "Akinah sky", "via": [[735,170]], "directed": true, "mode": "air" },
+  { "from": "Akinah sky", "to": "Upper gate", "via": [[1014,82]], "directed": true, "mode": "air" },
+  { "from": "Upper gate", "to": "Gate stair", "via": [[1062,196], [1010,212]], "directed": true, "mode": "land" },
+  { "from": "Gate stair", "to": "Buried gate", "via": [[1070,343]], "directed": true, "mode": "land" },
+  {
+    "from": "Deep water",
+    "to": "Cavern",
+    "via": [[488,607], [534,712], [656,737], [752,708]],
+    "directed": true,
+    "mode": "sea"
+  },
+  {
+    "from": "Port rail",
+    "to": "Skull gallery",
+    "directed": true,
+    "break": "The larkin disappears beneath the rocks. Her exact path to the skulls remains unknown."
+  },
+  {
+    "from": "Thaylen City",
+    "to": "Urithiru",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Urithiru",
+    "to": "Wandersail",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Wandersail",
+    "to": "Quarterdeck",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Quarterdeck",
+    "to": "Wandersail",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Wandersail",
+    "to": "Hexi",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Hexi",
+    "to": "Port rail",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Port rail",
+    "to": "Cove",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Cove",
+    "to": "Port rail",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Urithiru",
+    "to": "Quarterdeck",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Wandersail",
+    "to": "Cove",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Port rail",
+    "to": "Quarterdeck",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Wandersail",
+    "to": "Cavern",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Rigging",
+    "to": "First Dreams",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "First Dreams",
+    "to": "Urithiru",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Wandersail",
+    "to": "Port rail",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Wandersail",
+    "to": "Aimia",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Aimia",
+    "to": "Port rail",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Port rail",
+    "to": "Mural chamber",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Thaylen City",
+    "to": "Quarterdeck",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Quarterdeck",
+    "to": "Port rail",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Skull gallery",
+    "to": "Mural chamber",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Mural chamber",
+    "to": "Cabin",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Cove",
+    "to": "Quarterdeck",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Quarterdeck",
+    "to": "Boats",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Buried gate",
+    "to": "Beach",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Wandersail",
+    "to": "Storm ring",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Storm ring",
+    "to": "Boats",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Boats",
+    "to": "Wandersail",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Cove",
+    "to": "Wandersail",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
+  {
+    "from": "Wandersail",
+    "to": "Deep water",
+    "directed": true,
+    "break": "The expedition changes scene. The shore strip and shipboard rooms are separate enlargements."
+  },
   {
     "from": "Mural chamber",
     "to": "Wandersail",

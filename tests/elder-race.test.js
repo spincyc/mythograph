@@ -59,14 +59,14 @@ test("Only the shaft uses feet, and the exposed root band covers one tenth of it
   assert.deepEqual(roots.map(s => s.points[2][1] - y), [foot, foot]);
 });
 
-test("Both routes open the right passage and witness in the same volume", () => {
+test("All routes open the right passage and witness in the same volume", () => {
   const reader = loadReader();
   const address = reader.parseHashRoute("#elder-race?visit=moor%2Fslot");
   const slot = reader.findVisit(sections, address.params.visit);
   assert.equal(slot.route.visits[slot.index].place, "Metal lip");
   assert.deepEqual(slot.route.visits[slot.index].links.map(l => l.hash),
     ["#elder-race-timeline?event=touch", "#elder-race-voices?item=sendra"]);
-  for (const book of sections.books) for (const visit of book.routes[0].visits) {
+  for (const book of sections.books) for (const route of book.routes) for (const visit of route.visits) {
     assert.ok(visit.refs.length && visit.locator && visit.note);
     for (const { hash } of visit.links) {
       const { params } = reader.parseHashRoute(hash);
@@ -85,6 +85,40 @@ test("The three Elder Race views cite each selection and stay within the plate b
     for (const row of [...(g.events || []), ...(g.links || []), ...(g.spec || []).filter(m => m.id)]) {
       assert.ok(row.locator && row.refs.length && row.note && row.books.length);
       for (const ref of row.refs) assert.match(g.sources[ref], /^https:/);
+    }
+  }
+});
+
+test("The opening tests of identity lead to different decisions about admitting visitors", () => {
+  const path = id => sections.books.flatMap(b => b.routes).find(r => r.visits[0].id.startsWith(id + "/"));
+  assert.deepEqual(path("summons").stops, ["Round door", "Lineage test", "Tower base", "Suspension", "Tower base"]);
+  assert.deepEqual(path("home").stops, ["Flight", "Suspension", "Lannesite", "Tower base"]);
+  assert.match(items.test.note, /Astresse/);
+  assert.match(items.return.note, /worker home/);
+  assert.ok(events.flight.t < events.court.t && events.court.t < events.home.t);
+  assert.ok(events.beacon.t < events.silent.t && events.silent.t < events.apprentice.t);
+  assert.match(events.apprentice.locator, /Ch\. 18 · Nyr.+PT115/);
+  assert.match(events.bypass.note, /avoids/);
+  assert.match(events.needle.note, /Ilmoth/);
+  assert.match(events.origin.note, /Sophos IV/);
+  assert.deepEqual(path("brigand").stops, ["Chamber", "Edmen", "Hideout", "Tower cell", "Torn gate", "Edmen"]);
+  assert.match(items.ilmoth.locator, /PT52/);
+  assert.match(items.many.note, /single speaker/);
+  assert.ok(events.orbit.t < events.gate.t && events.gate.t < events.many.t && events.many.t < events.stone.t);
+  assert.ok(events.peace.t < events.specimen.t && events.specimen.t < events.future.t);
+  assert.match(events.future.locator, /Ch\. 18 · Everyone.+PT124–125/);
+});
+
+test("Each volume can be followed from its opening chapter to its last, without an invented time between scenes", () => {
+  for (const book of timeline.books) {
+    const selected = timeline.geography.events.filter(e => e.books.includes(book.title));
+    const headings = new Set(selected.map(e => Number(/^Ch\. (\d+)/.exec(e.locator)?.[1])));
+    assert.deepEqual([...headings], Array.from({ length: 18 }, (_, i) => i + 1), book.title);
+    assert.deepEqual(book.routes.flatMap(r => r.stops), selected.map(e => e.name));
+    for (const r of book.routes) {
+      const expected = new Set(selected.filter(e => r.stops.includes(e.name))
+        .flatMap(e => e.refs.map(i => timeline.geography.sources[i])));
+      assert.deepEqual(new Set(r.refs.map(i => book.sources[i])), expected);
     }
   }
 });

@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,611 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,932 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1429 connections, including 246 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1473 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -90,7 +90,7 @@ The reader’s **Links** view lets you inspect 1429 connections, including 246 j
 | [Zodiac](#early-novels-zodiac) | warp · narrative | 1 book | 79 | 10 |
 | [Echoes of the Fall](#echoes-of-the-fall) | chronicle | 2 books | 67 | 9 |
 | [Around the World in Eighty Days](#eighty-days) | chronicle | 1 book | 28 | 7 |
-| [Elder Race](#elder-race) | chronicle | 2 books | 23 | 7 |
+| [Elder Race](#elder-race) | chronicle | 2 books | 103 | 23 |
 | [The Empty Throne](#empty-throne) | chronicle | 2 books | 36 | 5 |
 | [The Faerie Queene](#faerie-queene) | warp · narrative | 1 book | 22 | 2 |
 | [The Final Architecture](#final-architecture) | chronicle | 3 books | 101 | 11 |
@@ -134,9 +134,9 @@ The reader’s **Links** view lets you inspect 1429 connections, including 246 j
 | [Snow Crash](#snow-crash) | clock | 1 book | 9 | 1 |
 | [The Space Trilogy](#space-trilogy) | warp · narrative | 3 books | 24 | 4 |
 | [The Sprawl trilogy](#sprawl) | chronicle | 3 books | 34 | 3 |
-| [Dawnshard](#stormlight-dawnshard) | chronicle | 1 book | 9 | 4 |
-| [Edgedancer](#stormlight-edgedancer) | chronicle | 1 book | 12 | 4 |
-| [The Stormlight Archive](#stormlight) | chronicle | 5 books | 30 | 7 |
+| [Dawnshard](#stormlight-dawnshard) | chronicle | 1 book | 77 | 12 |
+| [Edgedancer](#stormlight-edgedancer) | chronicle | 1 book | 85 | 13 |
+| [The Stormlight Archive](#stormlight) | chronicle | 5 books | 130 | 18 |
 | [The Epic of Sundiata](#sundiata) | chronicle | 1 book | 20 | 3 |
 | [Tacitus, Annals](#tacitus) | chronicle | 1 book | 29 | 5 |
 | [Termination Shock](#termination-shock) | braid | 1 book | 16 | 1 |
@@ -923,11 +923,11 @@ Keep both weekdays at Suez and both dates for the Carnatic. The story gives a th
 <a id="elder-race"></a>
 ## [Elder Race](../data/elder-race-timeline/geography.json)
 
-Read the Lynesse sample first, then Sendra and Nyr in Macmillan’s excerpt. Each step counts one selected passage. Lynesse remembers her first climb two Storm-seasons earlier.
+Count selected moments as the two books tell them. Each heading gives the chapter or range. The numbered scenes follow the speakers, including Lyn and Nyr’s two accounts in a single chapter.
 
-Sendra sees the shaft before Blennardt calls up about the metal. A scene break conceals the descent. The change of narrator gives no time for Nyr’s lesson relative to the chamber.
+Memories occupy the moment of recall. The break between the shaft and the slot hides the descent. The first classroom scene has no fixed time relative to the chamber. The intervals between sampled passages are unequal.
 
-[Source 1](<https://bingebooks.com/book/elder-race>) · [Source 2](<https://us.macmillan.com/books/9781250388308/enginesofreason/>)
+[Source 1](<https://bingebooks.com/book/elder-race>) · [Source 2](<https://us.macmillan.com/books/9781250388308/enginesofreason/>) · [Source 4](<https://samples.overdrive.com/?crid=e96ed0ed-409a-44c0-8f76-56048bf18c8c&.epub-sample.overdrive.com>) · [Source 5](<https://redkeybooks.com/linaje-ancestral/>) · [Source 6](<https://samples.overdrive.com/?crid=991edb8f-c9d2-4d1f-a762-149a8f4f60df&.epub-sample.overdrive.com>) · [Source 9](<https://books.google.com/books?id=JY4OEAAAQBAJ>) · [Source 10](<https://books.google.com/books?id=u8-fEQAAQBAJ>)
 
 <a id="empty-throne"></a>
 ## [The Empty Throne](../data/empty-throne-timeline/geography.json)
@@ -1399,29 +1399,29 @@ The gaps between volumes carry no dates. Two accounts place the last novel seven
 <a id="stormlight-dawnshard"></a>
 ## [Dawnshard](../data/stormlight-dawnshard-timeline/geography.json)
 
-Chapter 16 brings Cord and Rysn into the chamber. The Dawnshard changes hands before negotiations. Rysn’s proposed account looks back at their swim.
+Read across for the expedition, or along a single row to follow a question. The owner has to win over a crew, find help for Chiri-Chiri and negotiate with the people who want their island forgotten.
 
-The spacing follows scene order. The chapter guide supplies the tunnel and names the destination of the departing ship. PT168 and PT187 locate Rysn’s posture and proposed account in the ebook.
+Successive scenes within a band follow the order of disclosure. On the beach, aboard ship and at the mural the parties act in parallel. The exact intervals between them are open.
 
-[Source 1](<https://www.supersummary.com/dawnshard/chapter-16-epilogue-summary/>) · [Source 3](<https://books.google.com/books?id=c88HEAAAQBAJ&pg=PT187&vq=mural>) · [Source 2](<https://books.google.com/books?id=c88HEAAAQBAJ&pg=PT168&vq=mural>)
+[Source 4](<Brandon Sanderson, Dawnshard (2020), Prologue and chapters 1–4, First Dreams and the commission; checked against an unofficial English transcription>) · [Source 5](<Brandon Sanderson, Dawnshard (2020), chapters 5–10, the chair, the omens and the captive; checked against an unofficial English transcription>) · [Source 6](<Brandon Sanderson, Dawnshard (2020), chapters 11–15, the storm, landing party and double gate; checked against an unofficial English transcription>) · [Source 1](<https://reactormag.com/dawnshard-reread-chapter-15-epilogue/>) · [Source 7](<Brandon Sanderson, Dawnshard (2020), chapters 16–18, mural chamber and beach defence; checked against an unofficial English transcription>) · [Source 3](<https://books.google.com/books?id=c88HEAAAQBAJ&pg=PT187&vq=mural>) · [Source 2](<https://books.google.com/books?id=c88HEAAAQBAJ&pg=PT168&vq=mural>) · [Source 8](<Brandon Sanderson, Dawnshard (2020), chapter 19 and epilogue, the larkin, terms and return; checked against an unofficial English transcription>)
 
 <a id="stormlight-edgedancer"></a>
 ## [Edgedancer](../data/stormlight-edgedancer-timeline/geography.json)
 
-The opening chapters take Lift through northern Tashikk to Yeddaw. The later chapter accounts separate seeing Mik well, recognizing the Stump’s work and healing the refugees.
+Follow Lift from the first report of Darkness to the road back to Azir. Read down a band to compare what different people know about the same children, spheres or powers.
 
-The chapter 19 confrontation gives no clock for the Everstorm. Horizontal positions follow scenes. The chapter 20 return ends at the city entrance.
+The spacing follows successive scenes within each group of chapters. Lift’s earlier wish and her memories of her mother are placed where she speaks or thinks of them. The storm supplies no measured interval.
 
-[Source 2](<https://coppermind.net/wiki/Edgedancer_%28novella%29>) · [Source 1](<https://us.macmillan.com/books/9781250166548/edgedancer/>) · [Source 3](<https://coppermind.net/wiki/Edgedancer/Summary>) · [Source 4](<https://reactormag.com/edgedancer-reread-chapters-19-and-20/>)
+[Source 1](<https://us.macmillan.com/books/9781250166548/edgedancer/>) · [Source 2](<https://coppermind.net/wiki/Edgedancer_%28novella%29>) · [Source 5](<Brandon Sanderson, Edgedancer (2016), chapters 3–6, the cart and the orphanage; checked against an unofficial English transcription>) · [Source 6](<Brandon Sanderson, Edgedancer (2016), chapters 7–10, Hauka and the two hunts; checked against an unofficial English transcription>) · [Source 7](<Brandon Sanderson, Edgedancer (2016), chapters 11–14, the Indicium; checked against an unofficial English transcription>) · [Source 8](<Brandon Sanderson, Edgedancer (2016), chapters 15–18, the search for the philosopher; checked against an unofficial English transcription>) · [Source 3](<https://coppermind.net/wiki/Edgedancer/Summary>) · [Source 9](<Brandon Sanderson, Edgedancer (2016), chapters 19–20, the storm and the road home; checked against an unofficial English transcription>) · [Source 4](<https://reactormag.com/edgedancer-reread-chapters-19-and-20/>)
 
 <a id="stormlight"></a>
 ## [The Stormlight Archive](../data/stormlight-timeline/geography.json)
 
 The Way of Kings gives the gap of 4,500 years. Across the feast, follow each account in local sequence. The first and fifth prologues meet at the sphere. Switch to reading order to see them separate.
 
-Spacing within the night gives each account room to unfold. Only the courtyard exchange joins the two accounts here. The continuity editor pairs chapters 12 and 40 on one day, with one or two days unresolved elsewhere. The contest comes much later.
+Within the night only the courtyard exchange joins accounts. The editor pairs chapters 12 and 40 on one day, with one or two days unresolved elsewhere. Later bands follow disclosure, so Dalinar’s memories occupy the chapters that reveal them.
 
-[Source 1](<https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prelude>) · [Source 2](<https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prologue>) · [Source 8](<https://www.brandonsanderson.com/blogs/blog/oathbringers-timeline>) · [Source 3](<https://reactormag.com/excerpt-brandon-sanderson-words-of-radiance-prologue-chapter-one-and-two/>) · [Source 4](<https://reactormag.com/oathbringer-brandon-sanderson-prologue/>) · [Source 5](<https://www.hachette.co.uk/wp-content/uploads/2020/10/Rhythm-of-War-UK-Chapter-sampler.pdf>) · [Source 6](<https://bingebooks.com/book/wind-and-truth>) · [Source 7](<https://reactormag.com/read-wind-and-truth-by-brandon-sanderson-preface-and-prologue/>) · [Source 9](<https://www.supersummary.com/wind-and-truth/part-10-postlude-summary/>)
+[Source 1](<https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prelude>) · [Source 2](<https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prologue>) · [Source 9](<Brandon Sanderson, The Way of Kings (Tor, 2010), the Plains campaign and Kharbranth, chapters 3–75 and epilogue. Selected passages and chapter accounts in Reactor’s reread.>) · [Source 8](<https://www.brandonsanderson.com/blogs/blog/oathbringers-timeline>) · [Source 14](<https://reactormag.com/the-way-of-kings-reread-chapters-16-and-17/>) · [Source 15](<https://reactormag.com/the-way-of-kings-reread-chapter-47/>) · [Source 17](<https://reactormag.com/the-way-of-kings-reread-chapter-48/>) · [Source 16](<https://reactormag.com/the-way-of-kings-reread-chapters-50-and-51/>) · [Source 31](<https://reactormag.com/the-way-of-kings-reread-chapter-69/>) · [Source 3](<https://reactormag.com/excerpt-brandon-sanderson-words-of-radiance-prologue-chapter-one-and-two/>) · [Source 10](<Brandon Sanderson, Words of Radiance (Tor, 2014), the voyage, Davar memories, duels and storms, chapters 1–89 and epilogue. Selected passages and chapter accounts in Reactor’s reread.>) · [Source 18](<https://reactormag.com/excerpt-brandon-sanderson-words-of-radiance-prologue-chapter-three-four-and-five/>) · [Source 19](<https://reactormag.com/words-of-radiance-reread-chapter-32/>) · [Source 32](<https://reactormag.com/words-of-radiance-reread-chapter-86/>) · [Source 20](<https://reactormag.com/words-of-radiance-reread-epilogue-and-what-comes-next/>) · [Source 4](<https://reactormag.com/oathbringer-brandon-sanderson-prologue/>) · [Source 11](<Brandon Sanderson, Oathbringer (Tor, 2017), the Rift, Kholinar and Thaylen Field, chapters 4–122 and epilogue. Selected passages and chapter accounts in Reactor’s reread.>) · [Source 21](<https://reactormag.com/oathbringer-reread-chapters-thirty-six-and-thirty-seven/>) · [Source 22](<https://reactormag.com/oathbringer-reread-chapters-seventy-nine-and-eighty/>) · [Source 23](<https://reactormag.com/oathbringer-reread-chapter-one-hundred-nineteen/>) · [Source 33](<https://reactormag.com/oathbringer-reread-chapter-one-hundred-twenty-two/>) · [Source 24](<https://reactormag.com/oathbringer-reread-epilogue-and-ars-arcanum/>) · [Source 5](<https://www.hachette.co.uk/wp-content/uploads/2020/10/Rhythm-of-War-UK-Chapter-sampler.pdf>) · [Source 12](<Brandon Sanderson, Rhythm of War (Tor, 2020), the occupation and the trial, chapters 1–117 and epilogue. Selected passages and chapter accounts in Reactor’s reread.>) · [Source 34](<https://reactormag.com/read-rhythm-of-war-by-brandon-sanderson-chapters-two-and-three/>) · [Source 25](<https://reactormag.com/rhythm-of-war-reread-chapter-thirty-eight/>) · [Source 26](<https://reactormag.com/rhythm-of-war-reread-chapter-forty-four/>) · [Source 27](<https://reactormag.com/rhythm-of-war-reread-chapter-fifty/>) · [Source 35](<https://reactormag.com/rhythm-of-war-reread-chapter-one-hundred-nine/>) · [Source 6](<https://bingebooks.com/book/wind-and-truth>) · [Source 7](<https://reactormag.com/read-wind-and-truth-by-brandon-sanderson-preface-and-prologue/>) · [Source 13](<Brandon Sanderson, Wind and Truth (Tor, 2024), the ten days, chapters 19–147 and postlude. Selected passages and chapter accounts in Reactor’s reread.>) · [Source 36](<https://reactormag.com/read-wind-and-truth-by-brandon-sanderson-chapters-19-and-20/>) · [Source 28](<https://reactormag.com/wind-and-truth-reread-chapters-49-51/>) · [Source 29](<https://reactormag.com/wind-and-truth-reread-chapters-59-and-60/>) · [Source 30](<https://reactormag.com/wind-and-truth-reread-chapters-128-and-129/>) · [Source 37](<https://reactormag.com/wind-and-truth-reread-chapters-137-140/>) · [Source 38](<https://reactormag.com/wind-and-truth-reread-chapters-141-143/>) · [Source 39](<https://reactormag.com/wind-and-truth-reread-chapter-147-epilogue-and-postlude/>)
 
 <a id="sundiata"></a>
 ## [The Epic of Sundiata](../data/sundiata-timeline/geography.json)

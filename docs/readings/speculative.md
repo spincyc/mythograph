@@ -477,13 +477,13 @@ Checks [4 qualify · partial](../../research/verification-v7/speculative.md#stor
 
 **What changes between Lift’s first visit to the orphanage and her return?**
 
-The synopsis names Darkness as Lift’s quarry. Approaching Yeddaw, she tells Wyndle she came for pancakes. Guides trace her search for food to the orphanage, where the children’s recoveries point to the Stump as healer. Excerpts support Nale’s distress and Lift’s later care for refugees.
+Lift asks for food at the orphanage when the Stump takes in a silent boy. Later Mik speaks to Lift on the steps. When Lift returns to the house she sees him well. The Stump needs help recognizing her own part in his recovery.
 
-**Records** · Index visits by narrative order, place, stated purpose and witness. Link Darkness and Nale to one person. Keep Lift’s remembered wish outside the route.
+**Records** · Separate Mik’s arrival, his first speech on the steps, Lift’s recognition of his recovery and the Stump’s understanding in chapter 20. Darkness and Nale are one person.
 
-**Design** · Trace Lift from Azimir through Yeddaw’s checkpoint to the orphanage. Loop back for her return, rise to the roof as the Everstorm arrives in chapter 19, then close with the refugees. Select the checkpoint to compare Lift’s stated motive with the synopsis.
+**Design** · Start at the guard post and follow Lift’s search for food to the door. Trace her visits to the amphitheatre and Indicium. Return through the house to the roof and end with the refugees outside the gate.
 
-**Try it** · The two orphanage visits share one site. Lift’s healing of refugees never appears as the cause of the children’s recoveries.
+**Try it** · Selecting Mik’s speech in chapter 10 takes you back to the steps. Selecting the later recognition leads inside the house.
 
 **Encounters and relationships** · Draw a cutaway of the northern Tashikk field in chapter 1. As Lift skids, grass retreats into stone and moss holds the rock that trips her. Show a drop-dead tree toppling on impact. Its rebound after storms belongs in a separate panel marked as reported. [Macmillan · Edgedancer chapters 1–2, publisher excerpt](https://us.macmillan.com/books/9781250166548/edgedancer/)
 
@@ -515,15 +515,15 @@ Checks [6 qualify · partial](../../research/verification-v7/speculative.md#stor
 
 **How much of Cord and Rysn’s descent can Rysn reveal without betraying the bargain?**
 
-The original itinerary stops at a proposed sea voyage. Passages place Rysn against the mural and mention the swim in her proposed account. Guides supply the submerged tunnel and identify Thaylenah as the return destination.
+Cord carries Rysn over the side. Rysn pulls herself through the narrowing tunnel and surfaces first. Later, propped against the mural, she prepares to negotiate. She can tell the queens about the swim while keeping the transfer of the Dawnshard secret.
 
 **Records** · Link each leg to its travelers, chapter and witness. Give the Dawnshard’s passage from mural to Rysn a separate record before the bargain with the Sleepless.
 
-**Design** · Draw a cutaway of Akinah. Trace the pair from deck through water to cavern, dashing legs reconstructed from guides. Pin the negotiations to the mural and place Rysn’s proposed account alongside. Select a phrase to highlight the corresponding leg without redrawing the journey.
+**Design** · Draw the stair to the buried gate above the swimmers’ tunnel. Follow Cord and Rysn from the ship to the pool and along the worked corridor. Link the proposed account in chapter 19 back to the original swim. The epilogue ends beyond the storm.
 
 **Try it** · Selecting the swim never creates a second descent or a beach stop for the pair.
 
-**Development and transformation** · At Akinah, Chiri-Chiri bonds a mandra and regains her coloring before defending Rysn. Draw a growth strip for this one larkin, marking the bond that permits further growth. Leave adulthood and the timing of later stages open. [SuperSummary · Symbols & Motifs, Chiri-Chiri · literary guide](https://www.supersummary.com/dawnshard/symbols-and-motifs/)
+**Development and transformation** · Sketch Chiri-Chiri in flight. Nikli explains that a mandra helps bear a greatshell’s weight. Mark the need to return to Akinah every few years while she grows. Leave the larkin’s eventual size open. [Brandon Sanderson · Dawnshard, chapter 19, Nikli on mandras and Chiri-Chiri’s growth · passage quoted by Reactor](https://reactormag.com/dawnshard-reread-chapter-15-epilogue/)
 
 <a id="reading-556"></a>
 ### Rhythm of War
@@ -557,11 +557,11 @@ Szeth takes the sphere and records a message for Dalinar. The fifth prologue rev
 
 **Records** · Link one transfer to both prologues by witness and reading order. Record possession, intended listener and message destination separately.
 
-**Design** · Align Szeth’s and Gavilar’s accounts around one sphere. Draw a solid line to the hand that takes it and a dotted appeal ending at the refusal. A separate contest strip pairs Dalinar’s renunciation in excerpts from chapters 142–143 with the guides’ account of Taravangian holding Honor and Odium as Retribution. Reveal Gavilar’s account while keeping Szeth’s hand fixed. Date changes of holder independently of Roshar’s associations with each power.
+**Design** · Align Szeth’s account with Gavilar’s. A solid arrow follows the sphere to Szeth. A dotted arrow follows the plea to the Stormfather. In a separate strip place Dalinar’s appeal in chapter 139, the renunciation in chapter 142 and the rise of Retribution in chapter 143.
 
 **Try it** · Opening book five adds a refusal and leaves exactly one sphere transfer.
 
-**Habitats and boundaries** · Sketch a cross section into Shinovar from the mountains that shelter it from highstorms in chapter 19. Beside the slope, draw the grass that stays put under Kaladin’s touch on page 208. His encounter samples one patch and leaves the biome’s extent open. [SuperSummary · Part 2, chapter 19 summary and page 208 passage quoted in the analysis](https://www.supersummary.com/wind-and-truth/part-2-summary/)
+**Habitats and boundaries** · Sketch the crossing into Shinovar through the Misted Mountains. In chapter 19 Szeth touches the leaves of a dandelion and they stay open. Kaladin nudges it with his toe. Contrast the plant with the grass sheltered behind rocks on the approach. Leave the extent of this habitat open. [Brandon Sanderson · Wind and Truth, chapter 19, the Misted Mountains and the dandelions · publisher excerpt](https://reactormag.com/read-wind-and-truth-by-brandon-sanderson-chapters-19-and-20/)
 
 <a id="house-of-leaves"></a>
 <a id="reading-558"></a>

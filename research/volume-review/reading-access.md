@@ -239,6 +239,18 @@ In *Salvation’s Child*, the [first sequence](https://www.polygon.com/salvation
 
 The [creator interview](https://downthetubes.net/creating-comics-an-interview-with-adrian-tchaikovsky/) helps distinguish the contributions of pencils, colour and lettering. The timelines compare the three excerpts with Xavienne’s later rescue at Forthbridge. The Spanish appendix names the *Monumento*. The Orbit text and the Hungarian appendix give the *Samark*. The comparison leaves the date of the warning at the window open.
 
+### The Stormlight Archive
+
+The five novel readings follow the campaigns and family decisions through the end of each book. They draw on selected passages, including [Sanderson’s prelude](https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prelude), the [Gollancz sampler](https://www.hachette.co.uk/wp-content/uploads/2020/10/Rhythm-of-War-UK-Chapter-sampler.pdf) and the [crossing into Shinovar](https://reactormag.com/read-wind-and-truth-by-brandon-sanderson-chapters-19-and-20/). Reactor’s chapter accounts supply quotations and context. Additional checks of the Tower betrayal, the escape from Kholinar and Dalinar’s renunciation used unlinked unofficial English transcriptions. Complete publisher editions were unavailable for collation.
+
+For *Edgedancer*, the [opening chapters](https://us.macmillan.com/books/9781250166548/edgedancer/) and [later passages](https://reactormag.com/edgedancer-reread-chapters-19-and-20/) help distinguish Mik’s first speech from the Stump’s recognition of his recovery. Both novellas were checked through their endings in unofficial English transcriptions. The [closing chapters of Dawnshard](https://reactormag.com/dawnshard-reread-chapter-15-epilogue/) distinguish the swim from Rysn’s later account of it. The chapter references carry no claim about page numbers.
+
+### Elder Race and Engines of Reason
+
+The first novella follows all eighteen chapter headings in an unofficial transcription of Jesús Jiménez Cañadas’s Spanish translation, [Linaje ancestral](https://redkeybooks.com/linaje-ancestral/). Cross-checks in the English text include [the return](https://books.google.com/books?id=JY4OEAAAQBAJ&pg=PT111&vq=nineteen) and [the apprenticeship](https://books.google.com/books?id=JY4OEAAAQBAJ&pg=PT115&vq=apprentice). The two voices in chapter 10 share a single heading.
+
+For the sequel, the [Tor library sample](https://samples.overdrive.com/?crid=991edb8f-c9d2-4d1f-a762-149a8f4f60df&.epub-sample.overdrive.com) supplies the argument and opening chapters. Indexed passages cover the later chapters through the settlement and [Nyr’s conversation with Lyn](https://books.google.com/books?id=u8-fEQAAQBAJ&pg=PT125&vq=arrived) in chapter 18. The reading stops at PT125. PT126 and the exact final line remain unverified. [Acknowledgements](https://books.google.com/books?id=u8-fEQAAQBAJ&pg=PT127&vq=Everyone) follow at PT127.
+
 ### Made Things and Precious Little Things
 
 The [UK sample](https://samples.overdrive.com/?crid=9fecf24d-9fcf-4802-b619-37049d589ac5&.epub-sample.overdrive.com) reaches Shallis’s entrance in chapter 2. It gives Tef’s reasons for finding new settlements. The indexed passages at PT45, PT50, [PT55](https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT55&vq=golem) and [PT61](https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT61&vq=golem) cover parts of the palace job and the golem discussion. The survey leaves a gap before the reported rescue. The [complete prequel](https://reactormag.com/precious-little-things-adrian-tchaikovsky/) is available through the council at the end. Its locators follow [Tor.com Short Fiction, Fall 2019](https://reactormag.com/wp-content/uploads/2019/12/Tor.com-Fall-2019.pdf#page=142), pp. 143–159.

@@ -1,7 +1,14 @@
 {
   "title": "Elder Race",
-  "limits": "The BingeBooks sample ends at the door. Macmillan supplies the ban on intervention. Russ Allbery’s possible exception belongs to his review.",
-  "sources": ["https://bingebooks.com/book/elder-race", "https://us.macmillan.com/books/9781250768711/elderrace/"],
+  "limits": "BingeBooks stops at the door. Tor’s library sample includes the test and Nyr’s awakening. Later chapters use indexed passages from Tor’s e-book and Linaje ancestral, translated by Jesús Jiménez Cañadas (Red Key Books, 2023), checked in an unofficial transcription. The Red Key link identifies the edition. Chapter numbers count the speaker headings, including the paired account as one chapter.",
+  "sources": [
+    "https://bingebooks.com/book/elder-race",
+    "https://us.macmillan.com/books/9781250768711/elderrace/",
+    "https://samples.overdrive.com/?crid=e96ed0ed-409a-44c0-8f76-56048bf18c8c&.epub-sample.overdrive.com",
+    "https://redkeybooks.com/linaje-ancestral/",
+    "https://adriantchaikovsky.com/stand-alone-novellas.html",
+    "https://books.google.com/books?id=JY4OEAAAQBAJ"
+  ],
   "routes": [
     {
       "name": "Lynesse and Esha",
@@ -12,7 +19,7 @@
           "id": "climb/camp",
           "place": "Evening camp",
           "label": "A second look",
-          "locator": "Lynesse · Evening before the scene break",
+          "locator": "Ch. 1 · Lynesse, evening before the scene break",
           "note": "Lynesse sees the tower again. She wonders whether she stood here as a child. Esha would prefer a bell to summon the Elder.",
           "refs": [0],
           "links": [
@@ -23,7 +30,7 @@
           "id": "climb/compact",
           "place": "The pass",
           "label": "Esha hears the pact",
-          "locator": "Lynesse · Dawn, the question in the silent pass",
+          "locator": "Ch. 1 · Lynesse, dawn in the silent pass",
           "note": "Esha doubts the Elder will even let them in. Lynesse replies that her family can still call on his promise. The two women have yet to reach him.",
           "refs": [0],
           "links": [
@@ -35,7 +42,7 @@
           "id": "climb/door",
           "place": "Round door",
           "label": "No answer yet",
-          "locator": "Lynesse · Final sentence of the sample · Macmillan, Book Details",
+          "locator": "Ch. 1 · Lynesse, last sentence at BingeBooks · Macmillan, Book Details",
           "note": "The sample ends at a plain round door. Macmillan identifies the Elder as Nyr, an anthropologist under orders to stay out of local affairs.",
           "refs": [0, 1],
           "links": [
@@ -46,6 +53,368 @@
       ],
       "stops": ["Evening camp", "The pass", "Round door"],
       "refs": [0, 1]
+    },
+    {
+      "name": "The summons",
+      "major": true,
+      "note": "Follow the request into the outpost and down again with the man it wakes.",
+      "visits": [
+        {
+          "id": "summons/knock",
+          "place": "Round door",
+          "label": "No bell",
+          "locator": "Ch. 1 · Lynesse, a blow against metal",
+          "note": "Only once Lyn strikes the door do the women hear a voice. Esha takes the unseen questioner for a spirit guarding the entrance.",
+          "refs": [2],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=knock" },
+            { "label": "Who speaks?", "hash": "#elder-race-voices?item=test" }
+          ]
+        },
+        {
+          "id": "summons/finger",
+          "place": "Lineage test",
+          "label": "The price of admission",
+          "locator": "Ch. 1 · Lynesse, the little mouth in the stone",
+          "note": "Lyn invokes her ancestry. A small opening by the door takes blood from her finger and the test admits both visitors.",
+          "refs": [2],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=blood" },
+            { "label": "Who speaks?", "hash": "#elder-race-voices?item=test" }
+          ]
+        },
+        {
+          "id": "summons/wait",
+          "place": "Tower base",
+          "label": "The tower stirs",
+          "locator": "Ch. 1 · Lynesse, final exchange inside",
+          "note": "Esha wonders where the sorcerer is. Their instructions are to wait. A groan underfoot sounds to Lyn like big parts starting to move.",
+          "refs": [2],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=wait" }
+          ]
+        },
+        {
+          "id": "summons/log",
+          "place": "Suspension",
+          "label": "No messages",
+          "locator": "Ch. 2 · Nyr, suspension and the empty log",
+          "note": "The visitor alert has interrupted a wait of a different kind. Nyr checks for a message from the Explorer Corps and finds nothing after 291 Earth years.",
+          "refs": [2],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=log" }
+          ]
+        },
+        {
+          "id": "summons/mistake",
+          "place": "Tower base",
+          "label": "The wrong woman",
+          "locator": "Ch. 2–4 · Nyr’s greeting, Lynesse’s correction and his decision",
+          "note": "Nyr descends and welcomes Astresse. The petitioner corrects him by three generations. He refuses to settle a local quarrel but agrees to investigate the new threat.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=mistake" },
+            { "label": "Who speaks?", "hash": "#elder-race-voices?item=orders" }
+          ]
+        }
+      ],
+      "stops": ["Round door", "Lineage test", "Tower base", "Suspension", "Tower base"],
+      "refs": [2, 3]
+    },
+    {
+      "name": "Esha’s road",
+      "major": true,
+      "note": "The guide chooses a shortcut. At the river her contacts supply transport and a physical clue.",
+      "visits": [
+        {
+          "id": "road/start",
+          "place": "Tower base",
+          "label": "Leave to investigate",
+          "locator": "Ch. 4 · Nyr’s parting reply",
+          "note": "The concession is narrow. Nyr will see whether this is a matter in which he ought to act. Lyn has yet to tell him who authorised her expedition.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=offer" },
+            { "label": "Who speaks?", "hash": "#elder-race-voices?item=pact" }
+          ]
+        },
+        {
+          "id": "road/worker",
+          "place": "High passes",
+          "label": "A broken sword",
+          "locator": "Ch. 5–6 · Lynesse steps in front of Nyr, who identifies the worker",
+          "note": "Esha avoids the cart roads. When the flying machine dives at Nyr, Lyn puts herself between them. The weapon fails where the Elder’s instructions succeed.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=miner" }
+          ]
+        },
+        {
+          "id": "road/frost",
+          "place": "Last fire",
+          "label": "A warm night apart",
+          "locator": "Ch. 5–6 · Lynesse at the fire, Nyr on temperature control",
+          "note": "Lyn and Esha need a fire. The apparently impervious Elder keeps his distance and adjusts the temperature of his clothes.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=clothes" }
+          ]
+        },
+        {
+          "id": "road/inn",
+          "place": "Wherryover",
+          "label": "A dangerous lodging",
+          "locator": "Ch. 6 · Nyr at the inn, the cutting tool",
+          "note": "Esha secures shelter just inside the town. Men who mean to take Nyr’s horns flee with burns. His warning about the building sounds to the crowd like a sufficient sentence.",
+          "refs": [3, 5],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=horns" }
+          ]
+        },
+        {
+          "id": "road/dock",
+          "place": "Landing",
+          "label": "A royal announcement",
+          "locator": "Ch. 7 · Lynesse, copper gorget and replacement sword",
+          "note": "Lyn puts on the sign of authority and addresses refugees as if the queen had sent her. Esha obtains passage and supplies a new sword.",
+          "refs": [3, 5],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=gorget" }
+          ]
+        },
+        {
+          "id": "road/claw",
+          "place": "Ferry",
+          "label": "A mottled claw",
+          "locator": "Ch. 7 · Lynesse, three ferrywomen and the cloth",
+          "note": "The ferry crew belong to Esha’s people. On board, the sample Esha secured gives Nyr something tangible to test for signs of a machine.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=claw" }
+          ]
+        },
+        {
+          "id": "road/bank",
+          "place": "Far bank",
+          "label": "An argument delayed",
+          "locator": "Ch. 7 · Lynesse after Esha pays the crew",
+          "note": "Lyn waits until the boat has pulled away to challenge Nyr. She cannot quietly accept his dismissal of the accounts of people who have lost their homes.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=bank" }
+          ]
+        },
+        {
+          "id": "road/hill",
+          "place": "Watacha",
+          "label": "A throne too large",
+          "locator": "Ch. 8 · Nyr, Watacha’s palisade and wooden throne",
+          "note": "Refugees fill the slopes and crowd the settlement. A girl on an oversized throne has to answer for what happened to the expedition sent into the forest.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=hill" }
+          ]
+        },
+        {
+          "id": "road/assembly",
+          "place": "Petitioners",
+          "label": "A public hearing",
+          "locator": "Ch. 9 · Lynesse, heralds and the platform outside Watacha",
+          "note": "The walls enclose too little space for the gathering. Jerevesse’s heralds carry her words through the crowd. An exile comes forward with a route west.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=circle" }
+          ]
+        }
+      ],
+      "stops": [
+        "Tower base", "High passes", "Last fire", "Wherryover", "Landing", "Ferry", "Far bank", "Watacha",
+        "Petitioners"
+      ],
+      "refs": [3, 5]
+    },
+    {
+      "name": "Allwer’s way back",
+      "major": true,
+      "note": "Allwer retraces part of his escape with people who have finally believed him.",
+      "visits": [
+        {
+          "id": "guide/offer",
+          "place": "Petitioners",
+          "label": "The broken tree",
+          "locator": "Ch. 9 and 11 · Allwerith’s testimony and Lyn’s bargain",
+          "note": "Allwerith speaks with his mutilated hand visible. Birchari punished his warning. Watacha hears it. Lyn offers pardon and employment for his guidance, and the women begin to call him Allwer.",
+          "refs": [3, 5],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=guide" }
+          ]
+        },
+        {
+          "id": "guide/spiral",
+          "place": "The spiral",
+          "label": "A signal close by",
+          "locator": "Ch. 11 · Nyr, analysis of the spiral",
+          "note": "Small animals form one fused structure. Nyr can trace a pattern across several wavelengths only while he stands near it. Testing the tissue gives him no microbial explanation.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=spiral" }
+          ]
+        },
+        {
+          "id": "guide/ruins",
+          "place": "Birchari",
+          "label": "Already inside",
+          "locator": "Ch. 12 · Lynesse and Allwer at the burnt walls",
+          "note": "Allwer leads them to the ruined town that drove him away. Fire has been through it. He tells Esha the danger had already got in among the people.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=burnt" }
+          ]
+        },
+        {
+          "id": "guide/watch",
+          "place": "The shield",
+          "label": "A watch over the dead",
+          "locator": "Ch. 13 · Nyr wakes beneath a covering",
+          "note": "Allwer has been sitting beside Nyr’s apparently lifeless body. He helps the injured Elder to his feet and on to Esha, whose face now carries the mark.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=field" }
+          ]
+        }
+      ],
+      "stops": ["Petitioners", "The spiral", "Birchari", "The shield"],
+      "refs": [3, 5]
+    },
+    {
+      "name": "Through the Ordwood",
+      "major": true,
+      "note": "The route skirts Farbourand. A night without fire separates the walk from the attempt on the portal.",
+      "visits": [
+        {
+          "id": "wood/shield",
+          "place": "The shield",
+          "label": "Work under cover",
+          "locator": "Ch. 13 · Nyr extends the field",
+          "note": "Nyr’s protection can include Esha. While it interrupts the invading influence, Lyn and Allwer can help remove the growth. Esha will carry scars.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=surgery" }
+          ]
+        },
+        {
+          "id": "wood/rings",
+          "place": "Clearing",
+          "label": "The worker returns",
+          "locator": "Ch. 14 · Lynesse, Allwer’s cry at dawn",
+          "note": "The worker’s ring wings scatter dust in the clearing. The machine has lost a leg. It strips bark from a tree before Nyr sends it up again to conserve what power it has left.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=rings" }
+          ]
+        },
+        {
+          "id": "wood/skirt",
+          "place": "Farbourand bypass",
+          "label": "Keep clear of town",
+          "locator": "Ch. 14 · Lynesse, trees and the detour past Farbourand",
+          "note": "Animal bodies seem to grow straight into the wood. The company gives the outpost a wide berth. Allwer finds them a place to stop near the source.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=bypass" }
+          ]
+        },
+        {
+          "id": "wood/circle",
+          "place": "Fireless camp",
+          "label": "Stories in the dark",
+          "locator": "Ch. 14 · Lynesse, hands joined",
+          "note": "Nyr needs time to let his feelings through. Lyn offers the company of a fireside without lighting one. The four tell stories and make a circle with their hands.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=stories" }
+          ]
+        },
+        {
+          "id": "wood/blade",
+          "place": "The arch",
+          "label": "The cut",
+          "locator": "Ch. 16 · Lynesse and Nyr at the arch",
+          "note": "Lyn turns her blade on Nyr at his request. What he tears free and leaves at the arch looks to her like part of his body. His closing account identifies the locator.",
+          "refs": [3, 5],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=beacon" }
+          ]
+        },
+        {
+          "id": "wood/flight",
+          "place": "Flight",
+          "label": "Both aboard",
+          "locator": "Ch. 16 · Lynesse, the worker reactivated",
+          "note": "Lyn refuses to leave Nyr. The machine carries them clear as a violent light flares behind them. They still need a way to tell it where to go.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=flight" }
+          ]
+        }
+      ],
+      "stops": ["The shield", "Clearing", "Farbourand bypass", "Fireless camp", "The arch", "Flight"],
+      "refs": [3, 5]
+    },
+    {
+      "name": "The word for home",
+      "major": true,
+      "note": "The order to return takes two travellers back to the tower. A later invitation brings three.",
+      "visits": [
+        {
+          "id": "home/command",
+          "place": "Flight",
+          "label": "Esha’s command",
+          "locator": "Ch. 17 · Lynesse recalls the reunion with Esha and Allwer",
+          "note": "Lyn has given orders without effect. Esha has listened to Nyr and knows the forms a simple idea can take in many languages. Her word for home sends the worker away with Lyn and Nyr.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=home" },
+            { "label": "Who speaks?", "hash": "#elder-race-voices?item=return" }
+          ]
+        },
+        {
+          "id": "home/capsule",
+          "place": "Suspension",
+          "label": "Burial or treatment?",
+          "locator": "Ch. 17–18 · Lynesse’s memory and the recording Nyr reviews",
+          "note": "Lyn thinks she has laid the Elder to rest. The tower recording shows her getting his body into a healing capsule. The upper cutaway stands for the two uses of the tower, sleep and treatment.",
+          "refs": [3],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=capsule" }
+          ]
+        },
+        {
+          "id": "home/audience",
+          "place": "Lannesite",
+          "label": "Esha returns",
+          "locator": "Ch. 17 · Lynesse, the queen’s audience and the messenger",
+          "note": "Esha’s testimony makes the tale harder to dismiss. Nineteen days after her return a messenger reports a flying creature’s invitation for Lyn, Esha and Allwer.",
+          "refs": [3, 5],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=summons" }
+          ]
+        },
+        {
+          "id": "home/reunion",
+          "place": "Tower base",
+          "label": "Only the companions",
+          "locator": "Ch. 18 · Nyr, the escort and the offer",
+          "note": "The escort camps outside. Nyr watches Allwer’s fingers grow back and considers a life among Lyn’s people. His thought of taking an apprentice gives the tower a future beyond observation.",
+          "refs": [3, 4, 5],
+          "links": [
+            { "label": "In reading order", "hash": "#elder-race-timeline?event=apprentice" },
+            { "label": "Who speaks?", "hash": "#elder-race-voices?item=return" }
+          ]
+        }
+      ],
+      "stops": ["Flight", "Suspension", "Lannesite", "Tower base"],
+      "refs": [3, 5, 4]
     }
   ]
 }

@@ -1,7 +1,15 @@
 {
   "title": "The Way of Kings",
   "limits": "The Prologue places the feast 4,500 years after the Prelude. Szeth gives no position for the missing statue. The continuity editor supplies the later shared day.",
-  "sources": ["https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prologue"],
+  "sources": [
+    "https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prologue",
+    "Brandon Sanderson, The Way of Kings (Tor, 2010), the Plains campaign and Kharbranth, chapters 3–75 and epilogue. Selected passages and chapter accounts in Reactor’s reread.",
+    "https://reactormag.com/the-way-of-kings-reread-chapters-16-and-17/",
+    "https://reactormag.com/the-way-of-kings-reread-chapter-69/",
+    "https://reactormag.com/the-way-of-kings-reread-chapter-48/",
+    "https://reactormag.com/the-way-of-kings-reread-chapter-47/",
+    "https://reactormag.com/the-way-of-kings-reread-chapters-50-and-51/"
+  ],
   "routes": [
     {
       "name": "Szeth",
@@ -54,6 +62,242 @@
         }
       ],
       "refs": [0]
+    },
+    {
+      "name": "A bridge for the trapped",
+      "note": "Chapters 11–69 · The chance to abandon the army becomes an opportunity to save it. Dalinar’s debt to the carriers changes the camp’s order of service.",
+      "stops": ["Honor Chasm", "Bridgehead", "Tower plateau", "Bridgehead", "Tower plateau", "Sadeas’s camp"],
+      "visits": [
+        {
+          "id": "bridges/honorchasm",
+          "place": "Honor Chasm",
+          "label": "A leaf for Kaladin",
+          "note": "Kaladin has gone to the brink intending to die. Syl brings the leaf she thought he wanted. Her mistake gives him time to think of another choice and of the men who will have to run the next bridge.",
+          "locator": "The Way of Kings · Chapter 11 · Syl and the blackbane",
+          "refs": [1],
+          "links": [
+            { "label": "A leaf for Kaladin", "hash": "#stormlight-timeline?event=honorchasm" }
+          ]
+        },
+        {
+          "id": "bridges/aftermath",
+          "place": "Bridgehead",
+          "label": "The wounded",
+          "note": "The bridge has done its work and the wounded carriers are still lying in the field. As Kaladin tries to go back for them, Rock and Teft take over the search. Care for the crew begins on the battlefield.",
+          "locator": "The Way of Kings · Chapter 17 · the men left after a run",
+          "refs": [1, 2],
+          "links": [
+            { "label": "The wounded", "hash": "#stormlight-timeline?event=aftermath" }
+          ]
+        },
+        {
+          "id": "bridges/betray",
+          "place": "Tower plateau",
+          "label": "Withdrawal",
+          "note": "Sadeas takes his bridges away, leaving Dalinar and Adolin surrounded on the plateau. A mobile army has become a trapped one without any change in the rock beneath its feet.",
+          "locator": "The Way of Kings · Chapters 65–66 · Sadeas pulls back",
+          "refs": [1],
+          "links": [
+            { "label": "Withdrawal", "hash": "#stormlight-timeline?event=betray" }
+          ]
+        },
+        {
+          "id": "bridges/turn",
+          "place": "Bridgehead",
+          "label": "Bridge Four turns",
+          "note": "Kaladin and his men have a chance to disappear. Returning with a bridge instead gives the surrounded army a line of retreat. The bridgemen are choosing whom they will risk their lives to save.",
+          "locator": "The Way of Kings · Chapters 66–67 · the choice of a crossing",
+          "refs": [1],
+          "links": [
+            { "label": "Bridge Four turns", "hash": "#stormlight-timeline?event=turn" }
+          ]
+        },
+        {
+          "id": "bridges/stand",
+          "place": "Tower plateau",
+          "label": "A way off the Tower",
+          "note": "Kaladin reaches the enemy side to protect men who cannot protect themselves. The retreat depends on keeping a narrow crossing open while the Parshendi still command the slopes.",
+          "locator": "The Way of Kings · Chapter 67 · Kaladin at the far end",
+          "refs": [1],
+          "links": [
+            { "label": "A way off the Tower", "hash": "#stormlight-timeline?event=stand" }
+          ]
+        },
+        {
+          "id": "bridges/price",
+          "place": "Sadeas’s camp",
+          "label": "The price of freedom",
+          "note": "Dalinar gives Oathbringer to Sadeas for the bridgemen. Asked to value a life, Kaladin remembers his father’s answer. The price makes sense to the two men who have just bought each other’s freedom.",
+          "locator": "The Way of Kings · Chapter 69 · Dalinar’s exchange",
+          "refs": [1, 3],
+          "links": [
+            { "label": "The price of freedom", "hash": "#stormlight-timeline?event=price" }
+          ]
+        }
+      ],
+      "refs": [1, 2, 3]
+    },
+    {
+      "name": "A city of secrets",
+      "note": "Chapters 5–75 and epilogue · The scholars expose a false instrument. Szeth finds another secret in the king’s hospital. Compare the warnings reaching the camp and Kholinar.",
+      "stops": [
+        "Kharbranth", "King’s hospital", "Kharbranth", "King’s hospital", "Kharbranth", "Kholin camp",
+        "Kholinar gate"
+      ],
+      "visits": [
+        {
+          "id": "scholars/ward",
+          "place": "Kharbranth",
+          "label": "A would-be ward",
+          "note": "Shallan has crossed the sea to ask Jasnah to accept her as a pupil. Finding the scholar in the company of King Taravangian gives her access to a world in which a single device could save her house.",
+          "locator": "The Way of Kings · Chapters 3–5 · the king and Jasnah",
+          "refs": [1],
+          "links": [
+            { "label": "A would-be ward", "hash": "#stormlight-timeline?event=ward" }
+          ]
+        },
+        {
+          "id": "scholars/poison",
+          "place": "King’s hospital",
+          "label": "Kabsal’s visit",
+          "note": "Kabsal brings food to the hospitalized Shallan. As she collapses Jasnah calls for a garnet. Survival depends on the woman whose Soulcaster Shallan has stolen, and the theft is about to come to light.",
+          "locator": "The Way of Kings · Chapter 48 · bread and jam",
+          "refs": [1, 4],
+          "links": [
+            { "label": "Kabsal’s visit", "hash": "#stormlight-timeline?event=poison" }
+          ]
+        },
+        {
+          "id": "scholars/fake",
+          "place": "Kharbranth",
+          "label": "A false device",
+          "note": "The theft of the Soulcaster is finally out in the open. Shallan has seen Jasnah transform matter without it. A failed attempt to steal a tool becomes a request to learn the art itself.",
+          "locator": "The Way of Kings · Chapter 70 · Shallan confronts Jasnah",
+          "refs": [1],
+          "links": [
+            { "label": "A false device", "hash": "#stormlight-timeline?event=fake" }
+          ]
+        },
+        {
+          "id": "scholars/list",
+          "place": "King’s hospital",
+          "label": "A name for Szeth",
+          "note": "The king whose charity pays for hospitals also has access to the words of the dying. Szeth’s intended victim can command him. The next name on the list is Dalinar Kholin.",
+          "locator": "The Way of Kings · Chapter 71 · Taravangian’s orders",
+          "refs": [1],
+          "links": [
+            { "label": "A name for Szeth", "hash": "#stormlight-timeline?event=list" }
+          ]
+        },
+        {
+          "id": "scholars/warning",
+          "place": "Kharbranth",
+          "label": "A warning",
+          "note": "Shallan reaches Jasnah’s alarming conclusion about the parshmen. It is the scholars’ reading of the evidence available to them. The singers will have accounts of their own to give.",
+          "locator": "The Way of Kings · Chapters 72–73 · the scholars compare conclusions",
+          "refs": [1],
+          "links": [
+            { "label": "A warning", "hash": "#stormlight-timeline?event=warning" }
+          ]
+        },
+        {
+          "id": "scholars/recording",
+          "place": "Kholin camp",
+          "label": "No answer possible",
+          "note": "Dalinar asks why obedience led to betrayal. The speaker cannot answer a new question. The visions were left behind by someone who says Odium has killed him.",
+          "locator": "The Way of Kings · Chapter 75 · last vision",
+          "refs": [1],
+          "links": [
+            { "label": "No answer possible", "hash": "#stormlight-timeline?event=recording" }
+          ]
+        },
+        {
+          "id": "scholars/herald",
+          "place": "Kholinar gate",
+          "label": "At the city gates",
+          "note": "Wit sits among the guards at Kholinar when a man claiming the identity of Talenel arrives with a warning. The Herald left out of the opening group has finally entered the account.",
+          "locator": "The Way of Kings · Epilogue · Wit and the stranger",
+          "refs": [1],
+          "links": [
+            { "label": "At the city gates", "hash": "#stormlight-timeline?event=herald" }
+          ]
+        }
+      ],
+      "refs": [1, 4]
+    },
+    {
+      "name": "The cost of a life",
+      "note": "Chapters 16–69 · Read from a death in the surgeon’s village to the exchange in camp. While a scholar tries to save a life in Kharbranth, a soldier remembers the general who repaid him with a slave brand.",
+      "stops": ["Hearthstone", "Army camp", "King’s hospital", "Army camp", "Bridgehead", "Sadeas’s camp"],
+      "visits": [
+        {
+          "id": "lessons/brothers",
+          "place": "Hearthstone",
+          "label": "The surgeon’s sons",
+          "note": "Kaladin remembers coming home with Tien to news of Wistiow’s death. The surgeon’s household will have to live under a different citylord. A change in local succession can reach a family with no title.",
+          "locator": "The Way of Kings · Chapter 16 · the return home with Tien",
+          "refs": [1],
+          "links": [
+            { "label": "The surgeon’s sons", "hash": "#stormlight-timeline?event=brothers" }
+          ]
+        },
+        {
+          "id": "lessons/spear",
+          "place": "Army camp",
+          "label": "A Blade refused",
+          "note": "The Shardbearer who breaks through Amaram’s lines kills members of Kaladin’s squad. Kaladin brings him down. Reaching for the Blade would mean taking up the very weapon that killed his friends.",
+          "locator": "The Way of Kings · Chapter 47 · memory of the Shardbearer",
+          "refs": [1, 5],
+          "links": [
+            { "label": "A Blade refused", "hash": "#stormlight-timeline?event=spear" }
+          ]
+        },
+        {
+          "id": "lessons/poison",
+          "place": "King’s hospital",
+          "label": "Kabsal’s visit",
+          "note": "Kabsal brings food to the hospitalized Shallan. As she collapses Jasnah calls for a garnet. Survival depends on the woman whose Soulcaster Shallan has stolen, and the theft is about to come to light.",
+          "locator": "The Way of Kings · Chapter 48 · bread and jam",
+          "refs": [1, 4],
+          "links": [
+            { "label": "Kabsal’s visit", "hash": "#stormlight-timeline?event=poison" }
+          ]
+        },
+        {
+          "id": "lessons/brand",
+          "place": "Army camp",
+          "label": "The brand",
+          "note": "Amaram has the surviving men put to death and orders a slave’s mark for Kaladin. The general calls it mercy for the man who saved him. It explains why a later offer from a highprince is so difficult to trust.",
+          "locator": "The Way of Kings · Chapter 51 · memory of Amaram’s tent",
+          "refs": [1, 6],
+          "links": [
+            { "label": "The brand", "hash": "#stormlight-timeline?event=brand" }
+          ]
+        },
+        {
+          "id": "lessons/turn",
+          "place": "Bridgehead",
+          "label": "Bridge Four turns",
+          "note": "Kaladin and his men have a chance to disappear. Returning with a bridge instead gives the surrounded army a line of retreat. The bridgemen are choosing whom they will risk their lives to save.",
+          "locator": "The Way of Kings · Chapters 66–67 · the choice of a crossing",
+          "refs": [1],
+          "links": [
+            { "label": "Bridge Four turns", "hash": "#stormlight-timeline?event=turn" }
+          ]
+        },
+        {
+          "id": "lessons/price",
+          "place": "Sadeas’s camp",
+          "label": "The price of freedom",
+          "note": "Dalinar gives Oathbringer to Sadeas for the bridgemen. Asked to value a life, Kaladin remembers his father’s answer. The price makes sense to the two men who have just bought each other’s freedom.",
+          "locator": "The Way of Kings · Chapter 69 · Dalinar’s exchange",
+          "refs": [1, 3],
+          "links": [
+            { "label": "The price of freedom", "hash": "#stormlight-timeline?event=price" }
+          ]
+        }
+      ],
+      "refs": [1, 5, 4, 6, 3]
     }
   ]
 }

@@ -1,7 +1,15 @@
 {
   "title": "Rhythm of War",
   "limits": "Navani proposes the upper ballroom. Her walk takes her to the study. The proposal alone establishes no visit upstairs to the ballroom.",
-  "sources": ["https://www.hachette.co.uk/wp-content/uploads/2020/10/Rhythm-of-War-UK-Chapter-sampler.pdf"],
+  "sources": [
+    "https://www.hachette.co.uk/wp-content/uploads/2020/10/Rhythm-of-War-UK-Chapter-sampler.pdf",
+    "Brandon Sanderson, Rhythm of War (Tor, 2020), the occupation and the trial, chapters 1–117 and epilogue. Selected passages and chapter accounts in Reactor’s reread.",
+    "https://reactormag.com/read-rhythm-of-war-by-brandon-sanderson-chapters-two-and-three/",
+    "https://reactormag.com/rhythm-of-war-reread-chapter-thirty-eight/",
+    "https://reactormag.com/rhythm-of-war-reread-chapter-forty-four/",
+    "https://reactormag.com/rhythm-of-war-reread-chapter-one-hundred-nine/",
+    "https://reactormag.com/rhythm-of-war-reread-chapter-fifty/"
+  ],
   "routes": [
     {
       "name": "Navani",
@@ -32,6 +40,384 @@
         }
       ],
       "refs": [0]
+    },
+    {
+      "name": "The surgeon’s sons",
+      "note": "Chapters 1–108 · The flight from Hearthstone brings Kaladin’s family to a tower about to fall. He loses Teft before saving Lirin.",
+      "stops": ["Hearthstone", "Pillar", "Urithiru", "Infirmary", "Tower wall"],
+      "visits": [
+        {
+          "id": "surgeon/brother",
+          "place": "Hearthstone",
+          "label": "Oroden",
+          "note": "A year into the war, Kaladin returns to his family. Hesina holds Oroden out to him. The rescue of this household will put a surgeon and a soldier with different ideas about saving lives under the same roof.",
+          "locator": "Rhythm of War · Chapters 1–3 · the family reunion",
+          "refs": [1, 2],
+          "links": [
+            { "label": "Oroden", "hash": "#stormlight-timeline?event=brother" }
+          ]
+        },
+        {
+          "id": "surgeon/invasion",
+          "place": "Pillar",
+          "label": "The pillar",
+          "note": "While Navani looks for clues in the ruined laboratory, Raboniel reaches the pillar and begins turning the tower’s defences against its inhabitants. The resistance will have to work inside a stronghold built to protect them.",
+          "locator": "Rhythm of War · Chapter 38 · an attack from within",
+          "refs": [1, 3],
+          "links": [
+            { "label": "The pillar", "hash": "#stormlight-timeline?event=invasion" }
+          ]
+        },
+        {
+          "id": "surgeon/surgery",
+          "place": "Urithiru",
+          "label": "Teft carried out",
+          "note": "The occupiers come for the unconscious Radiants. Kaladin’s refusal to give up Teft sets him at odds with his father. He carries his friend into the dark passages of the tower.",
+          "locator": "Rhythm of War · Chapters 43–44 · the clinic and the dark passages",
+          "refs": [1, 4],
+          "links": [
+            { "label": "Teft carried out", "hash": "#stormlight-timeline?event=surgery" }
+          ]
+        },
+        {
+          "id": "surgeon/teft",
+          "place": "Infirmary",
+          "label": "A permanent loss",
+          "note": "Teft tries to defend the unconscious Radiants. Moash kills Phendorana and then Teft. What the experiments in the tower made possible has become a loss inside Bridge Four.",
+          "locator": "Rhythm of War · Chapter 104 · Moash arrives",
+          "refs": [1],
+          "links": [
+            { "label": "A permanent loss", "hash": "#stormlight-timeline?event=teft" }
+          ]
+        },
+        {
+          "id": "surgeon/fourth",
+          "place": "Tower wall",
+          "label": "The Fourth Ideal",
+          "note": "In the encounter with Tien that comes during the fall, Kaladin finds words for the limit he has resisted. Accepting that some lives lie beyond his protection gives him a chance to save his father.",
+          "locator": "Rhythm of War · Chapter 108 · the fall with Lirin",
+          "refs": [1],
+          "links": [
+            { "label": "The Fourth Ideal", "hash": "#stormlight-timeline?event=fourth" }
+          ]
+        }
+      ],
+      "refs": [1, 2, 3, 4]
+    },
+    {
+      "name": "The queen and the Sibling",
+      "note": "Chapters 69–111 · The danger to the nodes, two kinds of Light and an occupied tower bring Navani to the pillar.",
+      "stops": ["Urithiru", "Laboratory", "Urithiru", "Laboratory", "Pillar", "Urithiru"],
+      "visits": [
+        {
+          "id": "queen/node",
+          "place": "Urithiru",
+          "label": "A third node",
+          "note": "Navani tries to find a way for Kaladin to protect another node in the tower. Reaching the defender means trusting a means of communication that the occupiers may also be able to use.",
+          "locator": "Rhythm of War · Chapter 69 · protection for the Sibling",
+          "refs": [1],
+          "links": [
+            { "label": "A third node", "hash": "#stormlight-timeline?event=node" }
+          ]
+        },
+        {
+          "id": "queen/tones",
+          "place": "Laboratory",
+          "label": "Two voices",
+          "note": "Navani’s attempts to understand how different Lights can work together change the terms of her research with Raboniel. The women can cooperate on an experiment while pursuing opposed ends.",
+          "locator": "Rhythm of War · Chapter 69 · light and sound",
+          "refs": [1],
+          "links": [
+            { "label": "Two voices", "hash": "#stormlight-timeline?event=tones" }
+          ]
+        },
+        {
+          "id": "queen/heard",
+          "place": "Urithiru",
+          "label": "Overheard",
+          "note": "Raboniel recognized that the Sibling was awake and let the pretence continue. Navani discovers just how much her enemy could learn by listening while she tried to protect the tower.",
+          "locator": "Rhythm of War · Chapter 72 · Raboniel explains",
+          "refs": [1],
+          "links": [
+            { "label": "Overheard", "hash": "#stormlight-timeline?event=heard" }
+          ]
+        },
+        {
+          "id": "queen/weapon",
+          "place": "Laboratory",
+          "label": "Anti-Light",
+          "note": "The research gives Raboniel a way to kill Radiant spren. The possibility of permanent death also has meaning for a Fused mother whose daughter has endured return after return.",
+          "locator": "Rhythm of War · Chapters 97–102 · anti-Light",
+          "refs": [1],
+          "links": [
+            { "label": "Anti-Light", "hash": "#stormlight-timeline?event=weapon" }
+          ]
+        },
+        {
+          "id": "queen/offer",
+          "place": "Pillar",
+          "label": "Navani’s offer",
+          "note": "Rlain is still far from the pillar. Navani asks the Sibling to bond her instead. The first response is a refusal. Saving the tower will require consent from both parties.",
+          "locator": "Rhythm of War · Chapter 109 · the failing Sibling",
+          "refs": [1, 5],
+          "links": [
+            { "label": "Navani’s offer", "hash": "#stormlight-timeline?event=offer" }
+          ]
+        },
+        {
+          "id": "queen/bond",
+          "place": "Urithiru",
+          "label": "The tower relights",
+          "note": "Raboniel buys Navani time against Moash. Together Navani and the Sibling can make Towerlight. The occupied tower is once again able to sustain its defenders.",
+          "locator": "Rhythm of War · Chapters 110–111 · the new bond",
+          "refs": [1],
+          "links": [
+            { "label": "The tower relights", "hash": "#stormlight-timeline?event=bond" }
+          ]
+        }
+      ],
+      "refs": [1, 5]
+    },
+    {
+      "name": "Whose choice?",
+      "note": "Chapters 45–115 · Venli remembers the songs and the sisters’ loss. Adolin hears Maya speak. Shallan can finally name Testament as the listeners find their lost family.",
+      "stops": ["Listener camp", "Lasting Integrity", "Listener camp", "Lasting Integrity", "Shattered Plains"],
+      "visits": [
+        {
+          "id": "deadeyes/songs",
+          "place": "Listener camp",
+          "label": "A mother’s songs",
+          "note": "Venli practises with Jaxlim to prepare to carry the songs of her people. Preserving history by memory gives her a measure of what the loss of her mother would mean.",
+          "locator": "Rhythm of War · Chapter 45 · Venli recalls her training",
+          "refs": [1],
+          "links": [
+            { "label": "A mother’s songs", "hash": "#stormlight-timeline?event=songs" }
+          ]
+        },
+        {
+          "id": "deadeyes/maya",
+          "place": "Lasting Integrity",
+          "label": "Maya speaks",
+          "note": "The prosecution brings out a deadeye and presumes to speak for her. Maya’s own testimony about choice at the Recreance deprives the court of the simple account of betrayal it expected.",
+          "locator": "Rhythm of War · Chapter 94 · Adolin’s trial",
+          "refs": [1],
+          "links": [
+            { "label": "Maya speaks", "hash": "#stormlight-timeline?event=maya" }
+          ]
+        },
+        {
+          "id": "deadeyes/mother",
+          "place": "Listener camp",
+          "label": "Jaxlim’s loss",
+          "note": "Venli remembers an episode in which their mother treated the sisters as children again. The keeper of the songs was losing the ability to place the people around her in time.",
+          "locator": "Rhythm of War · Chapter 88 · memory of the sisters",
+          "refs": [1],
+          "links": [
+            { "label": "Jaxlim’s loss", "hash": "#stormlight-timeline?event=mother" }
+          ]
+        },
+        {
+          "id": "deadeyes/testament",
+          "place": "Lasting Integrity",
+          "label": "A first bond",
+          "note": "Shallan can speak about Testament and notice signs of recovery. Her relationship with Pattern no longer has to carry the whole buried history of her first bond.",
+          "locator": "Rhythm of War · Chapter 115 · Shallan and Adolin",
+          "refs": [1],
+          "links": [
+            { "label": "A first bond", "hash": "#stormlight-timeline?event=testament" }
+          ]
+        },
+        {
+          "id": "deadeyes/listeners",
+          "place": "Shattered Plains",
+          "label": "A people found",
+          "note": "Listeners who refused stormform have survived. Venli finds Jaxlim among them and hears her mother call to her again. A future with her people becomes possible after years of assuming them lost.",
+          "locator": "Rhythm of War · Part five · Venli finds the listeners",
+          "refs": [1],
+          "links": [
+            { "label": "A people found", "hash": "#stormlight-timeline?event=listeners" }
+          ]
+        }
+      ],
+      "refs": [1]
+    },
+    {
+      "name": "A contest agreed",
+      "note": "Chapters 109–113 and epilogue · A bond restores one source of Light. The contracting parties agree to terms before the power of Odium changes hands.",
+      "stops": ["Pillar", "Urithiru", "Prison cell", "Kholinar"],
+      "visits": [
+        {
+          "id": "bargain/offer",
+          "place": "Pillar",
+          "label": "Navani’s offer",
+          "note": "Rlain is still far from the pillar. Navani asks the Sibling to bond her instead. The first response is a refusal. Saving the tower will require consent from both parties.",
+          "locator": "Rhythm of War · Chapter 109 · the failing Sibling",
+          "refs": [1, 5],
+          "links": [
+            { "label": "Navani’s offer", "hash": "#stormlight-timeline?event=offer" }
+          ]
+        },
+        {
+          "id": "bargain/trial",
+          "place": "Urithiru",
+          "label": "A contest",
+          "note": "Dalinar and Odium agree to a meeting of willing champions at the summit of Urithiru. The deadline gives the next phase of the war a short and definite horizon.",
+          "locator": "Rhythm of War · Chapter 112 · the two champions",
+          "refs": [1],
+          "links": [
+            { "label": "A contest", "hash": "#stormlight-timeline?event=trial" }
+          ]
+        },
+        {
+          "id": "bargain/vessel",
+          "place": "Prison cell",
+          "label": "A new Odium",
+          "note": "Szeth comes to the captive king with Nightblood. Taravangian uses the sword against Rayse and takes up the power of Odium. A new person must now reckon with the old bargain.",
+          "locator": "Rhythm of War · Chapter 113 · Nightblood",
+          "refs": [1],
+          "links": [
+            { "label": "A new Odium", "hash": "#stormlight-timeline?event=vessel" }
+          ]
+        },
+        {
+          "id": "bargain/memory",
+          "place": "Kholinar",
+          "label": "A second performance",
+          "note": "Wit meets Odium and loses access to the memory of part of their encounter. The second version lets the new holder conceal the change from someone who knew the old one.",
+          "locator": "Rhythm of War · Epilogue · Wit in the corridor",
+          "refs": [1],
+          "links": [
+            { "label": "A second performance", "hash": "#stormlight-timeline?event=memory" }
+          ]
+        }
+      ],
+      "refs": [1, 5]
+    },
+    {
+      "name": "Who gets out?",
+      "note": "Chapters 2–3 to the end of part five · The airship takes a town out of occupied territory. The occupation follows the fugitives to the tower, which two women change as Venli finds her own people.",
+      "stops": ["Hearthstone", "Urithiru", "Laboratory", "Urithiru", "Shattered Plains"],
+      "visits": [
+        {
+          "id": "flight/airship",
+          "place": "Hearthstone",
+          "label": "The Fourth Bridge",
+          "note": "Kaladin asks his mother to gather the townspeople. An airborne bridge comes for people stranded in occupied territory. The man who once carried a bridge has a way to take an entire community to safety.",
+          "locator": "Rhythm of War · Chapters 2–3 · evacuation",
+          "refs": [1, 2],
+          "links": [
+            { "label": "The Fourth Bridge", "hash": "#stormlight-timeline?event=airship" }
+          ]
+        },
+        {
+          "id": "flight/node",
+          "place": "Urithiru",
+          "label": "A third node",
+          "note": "Navani tries to find a way for Kaladin to protect another node in the tower. Reaching the defender means trusting a means of communication that the occupiers may also be able to use.",
+          "locator": "Rhythm of War · Chapter 69 · protection for the Sibling",
+          "refs": [1],
+          "links": [
+            { "label": "A third node", "hash": "#stormlight-timeline?event=node" }
+          ]
+        },
+        {
+          "id": "flight/weapon",
+          "place": "Laboratory",
+          "label": "Anti-Light",
+          "note": "The research gives Raboniel a way to kill Radiant spren. The possibility of permanent death also has meaning for a Fused mother whose daughter has endured return after return.",
+          "locator": "Rhythm of War · Chapters 97–102 · anti-Light",
+          "refs": [1],
+          "links": [
+            { "label": "Anti-Light", "hash": "#stormlight-timeline?event=weapon" }
+          ]
+        },
+        {
+          "id": "flight/bond",
+          "place": "Urithiru",
+          "label": "The tower relights",
+          "note": "Raboniel buys Navani time against Moash. Together Navani and the Sibling can make Towerlight. The occupied tower is once again able to sustain its defenders.",
+          "locator": "Rhythm of War · Chapters 110–111 · the new bond",
+          "refs": [1],
+          "links": [
+            { "label": "The tower relights", "hash": "#stormlight-timeline?event=bond" }
+          ]
+        },
+        {
+          "id": "flight/listeners",
+          "place": "Shattered Plains",
+          "label": "A people found",
+          "note": "Listeners who refused stormform have survived. Venli finds Jaxlim among them and hears her mother call to her again. A future with her people becomes possible after years of assuming them lost.",
+          "locator": "Rhythm of War · Part five · Venli finds the listeners",
+          "refs": [1],
+          "links": [
+            { "label": "A people found", "hash": "#stormlight-timeline?event=listeners" }
+          ]
+        }
+      ],
+      "refs": [1, 2]
+    },
+    {
+      "name": "Judgement in two courts",
+      "note": "Chapters 38–115 · The loss of the tower changes the stakes in Emul. While Jasnah turns an old law against her opponent, Maya challenges the court’s assumptions about a different order of justice.",
+      "stops": ["Pillar", "Emul", "Lasting Integrity", "Urithiru", "Lasting Integrity"],
+      "visits": [
+        {
+          "id": "trials/invasion",
+          "place": "Pillar",
+          "label": "The pillar",
+          "note": "While Navani looks for clues in the ruined laboratory, Raboniel reaches the pillar and begins turning the tower’s defences against its inhabitants. The resistance will have to work inside a stronghold built to protect them.",
+          "locator": "Rhythm of War · Chapter 38 · an attack from within",
+          "refs": [1, 3],
+          "links": [
+            { "label": "The pillar", "hash": "#stormlight-timeline?event=invasion" }
+          ]
+        },
+        {
+          "id": "trials/ruthar",
+          "place": "Emul",
+          "label": "Wit’s champion",
+          "note": "Ruthar lets Wit provoke him into demanding trial by combat. Wit names Jasnah as his champion. The queen has arranged for the highprince to survive his disgrace and for this use of the law to end.",
+          "locator": "Rhythm of War · Chapter 50 · Ruthar and the queen",
+          "refs": [1, 6],
+          "links": [
+            { "label": "Wit’s champion", "hash": "#stormlight-timeline?event=ruthar" }
+          ]
+        },
+        {
+          "id": "trials/maya",
+          "place": "Lasting Integrity",
+          "label": "Maya speaks",
+          "note": "The prosecution brings out a deadeye and presumes to speak for her. Maya’s own testimony about choice at the Recreance deprives the court of the simple account of betrayal it expected.",
+          "locator": "Rhythm of War · Chapter 94 · Adolin’s trial",
+          "refs": [1],
+          "links": [
+            { "label": "Maya speaks", "hash": "#stormlight-timeline?event=maya" }
+          ]
+        },
+        {
+          "id": "trials/trial",
+          "place": "Urithiru",
+          "label": "A contest",
+          "note": "Dalinar and Odium agree to a meeting of willing champions at the summit of Urithiru. The deadline gives the next phase of the war a short and definite horizon.",
+          "locator": "Rhythm of War · Chapter 112 · the two champions",
+          "refs": [1],
+          "links": [
+            { "label": "A contest", "hash": "#stormlight-timeline?event=trial" }
+          ]
+        },
+        {
+          "id": "trials/testament",
+          "place": "Lasting Integrity",
+          "label": "A first bond",
+          "note": "Shallan can speak about Testament and notice signs of recovery. Her relationship with Pattern no longer has to carry the whole buried history of her first bond.",
+          "locator": "Rhythm of War · Chapter 115 · Shallan and Adolin",
+          "refs": [1],
+          "links": [
+            { "label": "A first bond", "hash": "#stormlight-timeline?event=testament" }
+          ]
+        }
+      ],
+      "refs": [1, 3, 6]
     }
   ]
 }
