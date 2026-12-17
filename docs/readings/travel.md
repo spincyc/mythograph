@@ -166,7 +166,7 @@ The twins trade bracelets. Úrsula suspects the switch lasted. In chapter 17 Jos
 
 **Records** · Give each person a stable identity. Record aliases, household care and parentage separately. Attach each account to its speaker, listener and chapter.
 
-**Design** · Arrange seven rows by longest line of descent. Draw solid parent links and a dotted arrow from survivor to pupil. Beside it, set the station denials against the survivor’s successive estimates, including his later claim of 3,408. Switch the twins’ childhood labels while holding adult names and testimony fixed. Reveal the aunt and nephew connection at the final decipherment.
+**Design** · Arrange seven rows by longest line of descent. Draw solid parent links and a dotted arrow from survivor to pupil. Beside it, set the station denials against the survivor’s successive estimates. In chapter 17 he tells Úrsula 3,408 and asks young Aureliano to remember more than 3,000. Switch the twins’ childhood labels while holding adult names and testimony fixed. Reveal the aunt and nephew connection at the final decipherment.
 
 **Try it** · Both settings show simultaneous deaths in separate rooms. Only the later funeral crosses the coffin paths.
 
