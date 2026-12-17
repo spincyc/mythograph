@@ -1,0 +1,533 @@
+{
+  "chart": "timeline",
+  "note": "Follow the numbers in chapter order. At the end of Book I the brother has taken ship. At the start of Book II the narrator is still indoors on Sunday night. Read down from the hedge to find what his brother saw that evening.",
+  "sources": ["https://www.gutenberg.org/cache/epub/36/pg36.txt"],
+  "archetype": "braid",
+  "calendar": "Two accounts of the invasion",
+  "cartouche": [290, 36],
+  "regions": [
+    { "id": "narrator", "label": "Narrator", "sublabel": "By the Thames", "tint": "#235972" },
+    { "id": "brother", "label": "Brother", "sublabel": "Out of London", "tint": "#963924" }
+  ],
+  "ribbons": [
+    {
+      "id": "voice-narrator",
+      "region": "narrator",
+      "label": "Narrator",
+      "color": "#235972",
+      "note": "I.10–15, II.1. He returns alone from Leatherhead. The curate joins him after the battle on the river."
+    },
+    {
+      "id": "voice-brother",
+      "region": "brother",
+      "label": "Brother",
+      "color": "#963924",
+      "note": "I.14–17. He reads about the fighting and questions the refugees. By Monday he too has fled."
+    }
+  ],
+  "events": [
+    {
+      "id": "part",
+      "name": "1 · Leatherhead",
+      "track": "narrator",
+      "t": 2,
+      "date": "Saturday night",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "I.10 · 1440–60",
+      "note": "He gets to Leatherhead about nine. The horse rests an hour while he eats with his cousins. He leaves his wife with them and drives back alone.",
+      "refs": [0],
+      "readingOrder": 1,
+      "major": false
+    },
+    {
+      "id": "river",
+      "name": "2 · Into the Thames",
+      "track": "narrator",
+      "t": 3,
+      "date": "Sunday",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "I.12–13 · 2069–72, 2278–88, 2341–69",
+      "note": "At the meeting of the Wey and Thames the narrator takes refuge in the water. He escapes downstream in a boat and lands on the Middlesex bank.",
+      "refs": [0],
+      "readingOrder": 2,
+      "major": false
+    },
+    {
+      "id": "hedge",
+      "name": "3 · Under the hedge",
+      "track": "narrator",
+      "t": 5,
+      "date": "Sunday evening",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "I.13, I.15 · 2370–84, 2921–24",
+      "note": "He asks for water. The curate says he has been asking for an hour. In I.15 the narrator tells us what his brother was watching while they spoke.",
+      "refs": [0],
+      "readingOrder": 3,
+      "major": true
+    },
+    {
+      "id": "news",
+      "name": "4 · Morning papers",
+      "track": "brother",
+      "t": 1,
+      "date": "Saturday morning",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "I.14 · 2519–33",
+      "note": "In London the younger brother first learns of the landing on Saturday morning. His story begins a day earlier than the conversation under the hedge.",
+      "refs": [0],
+      "readingOrder": 4,
+      "major": false
+    },
+    {
+      "id": "bridge",
+      "name": "5 · Westminster Bridge",
+      "track": "brother",
+      "t": 5,
+      "date": "Sunday evening",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "I.14–15 · 2738–56, 2921–24",
+      "note": "The younger brother watches people stream over Westminster Bridge. Wells gives the crossing to the refugees and leaves the watcher’s exact position open.",
+      "refs": [0],
+      "readingOrder": 5,
+      "major": true
+    },
+    {
+      "id": "cycle",
+      "name": "6 · A broken wheel",
+      "track": "brother",
+      "t": 8,
+      "date": "Monday morning",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "I.16 · 3241–58",
+      "note": "The tyre is punctured before he can ride away. Near Edgware even the rim gives out and he has to walk.",
+      "refs": [0],
+      "readingOrder": 6,
+      "major": false
+    },
+    {
+      "id": "chaise",
+      "name": "7 · The pony chaise",
+      "track": "brother",
+      "t": 9,
+      "date": "Monday",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "I.16 · 3272–89, 3378–85",
+      "note": "The brother intervenes in a struggle on a lane towards High Barnet. The two women in the chaise become his travelling companions.",
+      "refs": [0],
+      "readingOrder": 7,
+      "major": false
+    },
+    {
+      "id": "barnet",
+      "name": "8 · A roadside halt",
+      "track": "brother",
+      "t": 10,
+      "date": "Monday afternoon",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "I.16 · 3654–78",
+      "note": "Crowds force all three through Chipping Barnet. After seeing two trains go north near East Barnet they stop for the afternoon.",
+      "refs": [0],
+      "readingOrder": 8,
+      "major": false
+    },
+    {
+      "id": "watch",
+      "name": "9 · Miss Elphinstone",
+      "track": "brother",
+      "t": 14,
+      "date": "Tuesday night",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "I.17 · 3751–59, 3777–85",
+      "note": "The party presses east. Miss Elphinstone takes a turn keeping watch. She sees the seventh falling star.",
+      "refs": [0],
+      "readingOrder": 9,
+      "major": false
+    },
+    {
+      "id": "pony",
+      "name": "10 · Chelmsford",
+      "track": "brother",
+      "t": 15,
+      "date": "Wednesday",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "I.17 · 3784–95",
+      "note": "At Chelmsford a committee takes the pony for food. In exchange it offers a share the next day. The three travellers press on hungry.",
+      "refs": [0],
+      "readingOrder": 10,
+      "major": false
+    },
+    {
+      "id": "sail",
+      "name": "11 · Off the coast",
+      "track": "brother",
+      "t": 17,
+      "date": "Wednesday at sea",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "I.17 · 3834–49, 3991–4010",
+      "note": "The three board a paddle steamer. The men who send a boat for them name Ostend as their destination. The chapter ends at sea.",
+      "refs": [0],
+      "readingOrder": 11,
+      "major": true
+    },
+    {
+      "id": "return",
+      "name": "12 · Halliford again",
+      "track": "narrator",
+      "t": 6,
+      "date": "Sunday night",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "I.15, II.1 · 3131–35, 4023–30",
+      "note": "Book II resumes on Sunday night. The narrator and curate hide from Black Smoke until the next afternoon.",
+      "refs": [0],
+      "readingOrder": 12,
+      "major": true
+    },
+    {
+      "id": "leave",
+      "name": "13 · Out of hiding",
+      "track": "narrator",
+      "t": 11,
+      "date": "Next afternoon",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "II.1 · 4053–83",
+      "note": "Steam clears the Black Smoke. The narrator puts their departure for Sunbury at about five. The curate comes too.",
+      "refs": [0],
+      "readingOrder": 13,
+      "major": false
+    },
+    {
+      "id": "cross",
+      "name": "14 · Richmond Bridge",
+      "track": "narrator",
+      "t": 12,
+      "date": "That evening",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "II.1 · 4102–10",
+      "note": "The narrator and the curate cross at about half past eight. The younger brother’s account gave a different bridge to other travellers.",
+      "refs": [0],
+      "readingOrder": 14,
+      "major": false
+    },
+    {
+      "id": "impact",
+      "name": "15 · A second house",
+      "track": "narrator",
+      "t": 13,
+      "date": "Near midnight",
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "milestone",
+      "locator": "II.1 · 4161–99",
+      "note": "The two men eat in the dark in Sheen. A green glare fills the kitchen and masonry falls about them. Their confinement here has its own count of days.",
+      "refs": [0],
+      "readingOrder": 15,
+      "major": false
+    }
+  ],
+  "sessions": [
+    {
+      "id": "at-part",
+      "eventId": "part",
+      "name": "1 · Leatherhead",
+      "region": "narrator",
+      "members": ["voice-narrator"],
+      "segment": "invasion",
+      "t0": 2,
+      "t1": 2,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-river",
+      "eventId": "river",
+      "name": "2 · Into the Thames",
+      "region": "narrator",
+      "members": ["voice-narrator"],
+      "segment": "invasion",
+      "t0": 3,
+      "t1": 3,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-hedge",
+      "eventId": "hedge",
+      "name": "3 · Under the hedge",
+      "region": "narrator",
+      "members": ["voice-narrator"],
+      "segment": "invasion",
+      "t0": 5,
+      "t1": 5,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-news",
+      "eventId": "news",
+      "name": "4 · Morning papers",
+      "region": "brother",
+      "members": ["voice-brother"],
+      "segment": "invasion",
+      "t0": 1,
+      "t1": 1,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-bridge",
+      "eventId": "bridge",
+      "name": "5 · Westminster Bridge",
+      "region": "brother",
+      "members": ["voice-brother"],
+      "segment": "invasion",
+      "t0": 5,
+      "t1": 5,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-cycle",
+      "eventId": "cycle",
+      "name": "6 · A broken wheel",
+      "region": "brother",
+      "members": ["voice-brother"],
+      "segment": "invasion",
+      "t0": 8,
+      "t1": 8,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-chaise",
+      "eventId": "chaise",
+      "name": "7 · The pony chaise",
+      "region": "brother",
+      "members": ["voice-brother"],
+      "segment": "invasion",
+      "t0": 9,
+      "t1": 9,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-barnet",
+      "eventId": "barnet",
+      "name": "8 · A roadside halt",
+      "region": "brother",
+      "members": ["voice-brother"],
+      "segment": "invasion",
+      "t0": 10,
+      "t1": 10,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-watch",
+      "eventId": "watch",
+      "name": "9 · Miss Elphinstone",
+      "region": "brother",
+      "members": ["voice-brother"],
+      "segment": "invasion",
+      "t0": 14,
+      "t1": 14,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-pony",
+      "eventId": "pony",
+      "name": "10 · Chelmsford",
+      "region": "brother",
+      "members": ["voice-brother"],
+      "segment": "invasion",
+      "t0": 15,
+      "t1": 15,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-sail",
+      "eventId": "sail",
+      "name": "11 · Off the coast",
+      "region": "brother",
+      "members": ["voice-brother"],
+      "segment": "invasion",
+      "t0": 17,
+      "t1": 17,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-return",
+      "eventId": "return",
+      "name": "12 · Halliford again",
+      "region": "narrator",
+      "members": ["voice-narrator"],
+      "segment": "invasion",
+      "t0": 6,
+      "t1": 6,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-leave",
+      "eventId": "leave",
+      "name": "13 · Out of hiding",
+      "region": "narrator",
+      "members": ["voice-narrator"],
+      "segment": "invasion",
+      "t0": 11,
+      "t1": 11,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-cross",
+      "eventId": "cross",
+      "name": "14 · Richmond Bridge",
+      "region": "narrator",
+      "members": ["voice-narrator"],
+      "segment": "invasion",
+      "t0": 12,
+      "t1": 12,
+      "books": ["The War of the Worlds"]
+    },
+    {
+      "id": "at-impact",
+      "eventId": "impact",
+      "name": "15 · A second house",
+      "region": "narrator",
+      "members": ["voice-narrator"],
+      "segment": "invasion",
+      "t0": 13,
+      "t1": 13,
+      "books": ["The War of the Worlds"]
+    }
+  ],
+  "links": [
+    {
+      "from": "hedge",
+      "to": "bridge",
+      "kind": "convergence",
+      "label": "At the same hour",
+      "books": ["The War of the Worlds"],
+      "locator": "I.15 · 2921–24",
+      "note": "One sentence brings the two views together. The brothers remain miles apart.",
+      "refs": [0]
+    },
+    {
+      "from": "sail",
+      "to": "return",
+      "kind": "retrograde",
+      "label": "Back to Sunday",
+      "books": ["The War of the Worlds"],
+      "locator": "I.17, II.1 · 3784–95, 3834–49, 4023–30",
+      "note": "The next page leaves the steamer off Essex. The narrator picks up the Sunday night he put aside while telling his brother’s story.",
+      "refs": [0]
+    }
+  ],
+  "spans": [
+    {
+      "id": "shelter",
+      "label": "Indoors at Halliford",
+      "track": "narrator",
+      "t0": 6,
+      "t1": 11,
+      "segment": "invasion",
+      "books": ["The War of the Worlds"],
+      "kind": "location",
+      "tint": "#235972",
+      "note": "II.1 · 4023–30, 4078–82. The narrator and the curate stay through Sunday night and leave the next afternoon."
+    }
+  ],
+  "scale": {
+    "unit": "scene",
+    "xLeft": 162,
+    "xRight": 1360,
+    "segments": [
+      { "id": "invasion", "t0": 0, "t1": 18, "mode": "linear" }
+    ]
+  },
+  "axis": {
+    "ticks": [
+      { "t": 1, "label": "Saturday", "segment": "invasion", "major": true },
+      { "t": 3, "label": "Sunday", "segment": "invasion", "major": true },
+      { "t": 5, "label": "Evening", "segment": "invasion", "major": true },
+      { "t": 6, "label": "Night", "segment": "invasion", "major": true },
+      { "t": 8, "label": "Monday", "segment": "invasion", "major": true },
+      { "t": 11, "label": "About five", "segment": "invasion", "major": true },
+      { "t": 13, "label": "Midnight", "segment": "invasion", "major": true },
+      { "t": 14, "label": "Tuesday", "segment": "invasion", "major": true },
+      { "t": 15, "label": "Wednesday", "segment": "invasion", "major": true }
+    ]
+  },
+  "chronology": {
+    "basis": "Numbers follow the telling in I.10–17 and II.1. The weekdays follow the brothers. I.15, lines 2921–24 of Gutenberg 36, places the talk under the hedge and the sight of the refugees at the same time.",
+    "travel": "Read from Wednesday on the steamer in I.17 back to Sunday night in II.1, line 4027. The narrator resumes his stay in Halliford before the walk to Sheen.",
+    "uncertainty": "The spacing marks sequence. The brothers give no common clock beyond the pairing in I.15. The time of departure for Sunbury and the crossing at Richmond are the narrator’s estimates.",
+    "refs": [0]
+  },
+  "annotations": [
+    {
+      "at": [338, 185],
+      "width": 286,
+      "title": "The shared hour · I.15",
+      "text": "While the curate talks near Halliford, the brother watches refugees cross Westminster Bridge."
+    },
+    {
+      "at": [877, 186],
+      "width": 327,
+      "title": "Two chapters indoors · II.1",
+      "text": "The narrator tells the whole flight from London before he lets us back into the house on Sunday night.",
+      "kind": "warning"
+    },
+    {
+      "at": [176, 562],
+      "width": 268,
+      "title": "His first news · I.14",
+      "text": "The younger brother hears of the landing on Saturday. The narrator has already seen the pit."
+    },
+    {
+      "at": [1103, 357],
+      "width": 232,
+      "title": "Sheen · II.1–5",
+      "text": "The men find food in another house. This time the narrator counts to a fifteenth day before he gets out."
+    },
+    {
+      "at": [654, 828],
+      "width": 281,
+      "title": "The price of waiting · I.17",
+      "text": "The pony will feed the town. To get a share the travellers would have to wait until Thursday."
+    },
+    {
+      "at": [1034, 828],
+      "width": 306,
+      "title": "The last crossing · I.17",
+      "text": "The crew names Ostend. Our last view of the travellers is still at sea."
+    }
+  ],
+  "dynamic": {
+    "projections": ["story", "reading"],
+    "defaultProjection": "story",
+    "timeUnit": "scene",
+    "actors": [
+      { "id": "voice-narrator", "label": "Narrator", "color": "#235972", "kind": "character" },
+      { "id": "voice-brother", "label": "Brother", "color": "#963924", "kind": "character" }
+    ]
+  }
+}
