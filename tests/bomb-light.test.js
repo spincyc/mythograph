@@ -65,12 +65,31 @@ test("The only drawn journey is the freight train, and each return has its own a
       }
     }
   }
-  const data = require("../data/volume-locations.json");
-  const controls = Object.entries({ ...data.polostan, ...data["d-heavy-water"] }).map(([id, [lon, lat]]) =>
-    ({ id, lon, lat, at: map.places.settlements[id === "Leningrad" ? "Petrograd" : id].slice(0, 2) }));
-  assert.ok(fitProjection({ kind: "equirectangular", controls }).maxResidual < .1);
   for (const w of [map, timeline, names]) {
     assert.deepEqual(w.books.map(b => b.title), ["Polostan", "D: Heavy Water"]);
     assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w));
+  }
+});
+
+test("The Ural and Lake Michigan line up with the city pins and stay clear of the illustrations", () => {
+  const data = require("../data/volume-locations.json");
+  const locations = { ...data.polostan, ...data["d-heavy-water"], Oslo: [10.74609, 59.91273] };
+  const controls = Object.entries(locations).map(([id, [lon, lat]]) =>
+    ({ id, lon, lat, at: map.places.settlements[id === "Leningrad" ? "Petrograd" : id].slice(0, 2) }));
+  const fit = fitProjection({ kind: "equirectangular", controls });
+  assert.ok(fit.maxResidual < .1);
+  assert.deepEqual(fit.inversions, []);
+
+  const { coast, lakes, rivers, ridges, hills } = map.land;
+  const { Chicago, Magnitogorsk } = map.places.settlements;
+  const near = ([x, y], radius) => points => points.some(([a, b]) => Math.hypot(a - x, b - y) < radius);
+  assert.ok(lakes.some(near(Chicago, 2)));
+  const ural = rivers.find(near(Magnitogorsk, 1));
+  assert.ok(ural && lakes.some(near(ural.at(-1), 4)), "The Ural reaches the Caspian");
+  assert.ok(ridges.some(near(Magnitogorsk, 15)));
+  const [paper] = map.geography.structures;
+  const sceneTop = Math.min(...paper.points.map(([, y]) => y));
+  for (const layer of [coast, lakes, rivers, ridges, hills]) {
+    assert.ok(layer.every(points => points.every(([, y]) => y <= sceneTop)));
   }
 });
