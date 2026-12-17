@@ -36,7 +36,7 @@ test("every entry has something drawn for it, and nothing else is listed", () =>
   assert.equal(new Set(offered.entries.map(e => e.id)).size, offered.entries.length);
   for (const [id] of figures) assert.ok(listed.includes(id), id);
   for (const w of register.filter(w => destination(w) === "sheet")) assert.ok(sheets.has(w.atlas || w.sheet), w.id);
-  assert.equal(withdrawn.length, 278);
+  assert.equal(withdrawn.length, 277);
   for (const w of withdrawn) assert.ok(!w.atlas && !w.sheet && !w.bible && !figures.has(w.id), w.id);
 });
 

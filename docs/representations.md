@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 58 timelines. Their 2,524 events and 641 links each have a locator and at least one source. The 28 genealogies have 1152 cards and 635 named forms with context. Each card identifies a scene or passage and cites its evidence. The 70 analytical diagrams use 15 forms with 298 zoomable zones and 1003 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 58 timelines. Their 2,524 events and 641 links each have a locator and at least one source. The 28 genealogies have 1152 cards and 635 named forms with context. Each card identifies a scene or passage and cites its evidence. The 71 analytical diagrams use 15 forms with 298 zoomable zones and 1048 indexed stops.
 
 <!-- /guide -->
 
@@ -42,7 +42,7 @@ The [scene builder](../atlas/render/diagram-00-scene.js) records geometry, typog
 | `forks` | Choose a branch to examine one possible sequence. | 3 | [The Bas-Lag Trilogy](../data/bas-lag-forks/map.json), [The Ægypt Cycle](../data/aegypt-forks/map.json), [Pirate Freedom](../data/pirate-freedom-forks/map.json) |
 | `score` | Compare audible cues with simultaneous actions and memories. | 2 | [Ulysses](../data/ulysses-score/map.json), [Mrs Dalloway](../data/mrs-dalloway-score/map.json) |
 | `concordance` | Inspect measured word positions or follow a scene index when counts are unavailable. | 3 | [Piranesi](../data/piranesi-concordance/map.json), [Moby-Dick](../data/moby-dick-concordance/map.json), [Suttree](../data/suttree-concordance/map.json) |
-| `board` | Read a picture composed for one book. Select a card, dot or line for its passage. | 5 | [The Woman in White](../data/woman-in-white/map.json), [Frankenstein](../data/frankenstein/map.json), [The Eddas](../data/eddas-kin/map.json), [The Shahnameh](../data/iran-turan/map.json), [Invisible Cities](../data/invisible-cities/map.json) |
+| `board` | Read a picture composed for one book. Select a card, dot or line for its passage. | 6 | [The Woman in White](../data/woman-in-white/map.json), [Frankenstein](../data/frankenstein/map.json), [The Eddas](../data/eddas-kin/map.json), [The Shahnameh](../data/iran-turan/map.json), [Invisible Cities](../data/invisible-cities/map.json), [Othello](../data/handkerchief/map.json) |
 
 <!-- /guide -->
 
@@ -121,5 +121,6 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Eddas | — | — | [board · Kin and Killers](../data/eddas-kin/map.json) | — |
 | The Shahnameh | — | — | [board · Blood Across the Jayhun](../data/iran-turan/map.json) | — |
 | Invisible Cities | — | — | [board · Invisible Cities](../data/invisible-cities/map.json) | — |
+| Othello | — | — | [board · Spotted with Strawberries](../data/handkerchief/map.json) | — |
 
 <!-- /guide -->

@@ -56,6 +56,7 @@ A [companion sheet](maps.md#one-map) belongs to a group of works, outside the re
 * [Sherlock Holmes’s London](../data/sherlock-holmes/map.json) covers all nine books on one map drawn to scale. Invented addresses stand in the district the text names and are marked as estimates.
 * [Seven Hundred and Thirty Steps](../data/crime-and-punishment/map.json) follows Raskolnikov through the Haymarket in *Crime and Punishment* and up the back stairs to the pawnbroker’s flat.
 * [Two Women, One Name](../data/woman-in-white/map.json) follows the names of Laura Fairlie and Anne Catherick in *The Woman in White*, from the first white frock to the last word carved on the stone.
+* [Spotted with Strawberries](../data/handkerchief/map.json) follows the handkerchief in *Othello* from Desdemona to Cassio and sets what Othello sees beside what Iago tells him.
 * [Two Cities](../data/two-cities/map.json) follows Darnay through three trials on matching plans of London and Paris, with the Dover road and the packet crossing between them.
 * [Two roads from the lake](../data/betrothed/map.json) follows Lucy and Renzo from the shore near Lecco to their reunion in the lazaretto of Milan in *The Betrothed*.
 * [Paris above and below](../data/les-miserables/map.json) follows Valjean from the barricade at Corinthe to the Seine under the streets of Paris. A section shows where he lifts Marius clear of the quicksand.

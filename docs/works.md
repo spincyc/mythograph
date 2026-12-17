@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 416 have something drawn for them in the library: 329 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 278 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 417 have something drawn for them in the library: 330 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 277 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -820,7 +820,7 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | King Lear | William Shakespeare | [Atlas](https://spincyc.github.io/mythograph/#work/king-lear) | — | [Record](../data/works/stage.json#L21) · [Evidence](readings/stage.md#reading-560) · [Data](../data/plates/stage.json) |
 | Macbeth | William Shakespeare | [Atlas](https://spincyc.github.io/mythograph/#work/macbeth) | — | [Record](../data/works/stage.json#L39) · [Evidence](readings/stage.md#reading-561) · [Data](../data/plates/stage.json) |
 | The Tempest | William Shakespeare | — | — | [Record](../data/works/stage.json#L57) · [Evidence](readings/stage.md#reading-562) · [Data](../data/plates/stage.json) |
-| Othello | William Shakespeare | — | — | [Record](../data/works/stage.json#L75) · [Evidence](readings/stage.md#reading-563) · [Data](../data/plates/stage.json) |
+| Othello | William Shakespeare | [Atlas](https://spincyc.github.io/mythograph/#work/othello) | — | [Record](../data/works/stage.json#L75) · [Evidence](readings/stage.md#reading-563) · [Data](../data/plates/stage.json) |
 | The Merchant of Venice | William Shakespeare | — | — | [Record](../data/works/stage.json#L93) · [Evidence](readings/stage.md#reading-564) · [Data](../data/plates/stage.json) |
 | A Doll’s House | Henrik Ibsen | — | — | [Record](../data/works/stage.json#L112) · [Evidence](readings/stage.md#reading-565) · [Data](../data/plates/stage.json) |
 | The Bacchae | Euripides | — | — | [Record](../data/works/stage.json#L131) · [Evidence](readings/stage.md#reading-566) · [Data](../data/plates/stage.json) |
