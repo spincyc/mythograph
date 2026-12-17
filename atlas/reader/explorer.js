@@ -447,7 +447,7 @@
     }
     MR.cycles = MR.activeSeries ? MR.data.books.filter((b) => b.series === MR.activeSeries) : [];
     const ch = MR.data.geography.chart;
-    const hideTravel = !MR.cycles.length || ch === "genealogy" || ch === "diagram";
+    const hideTravel = !MR.cycles.length || ch === "genealogy" || (ch === "diagram" && !MR.hasBoardBooks());
     $("travel").hidden = hideTravel;
     $("journeyKey").hidden = !MR.cycles.length || !MR.usesJourneyOverlay();
     $("journeyNotes").hidden = !MR.cycles.length || !MR.usesJourneyOverlay();

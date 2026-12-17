@@ -269,6 +269,8 @@ Colours are names, never hex: `tint` is one of `red`, `orange`, `gold`, `green`,
 
 A `band`, `card`, `dot`, `link` or `shape` with an `id`, `note` and `locator` can be opened, searched and linked to as `#sheet?item=id`. Give it a `name` when it has no title or label. When the sheet has more than one source, give it `refs`, zero-based indices into `geography.sources`. Focusing it dims the marks that are not linked to it.
 
+For a board that compares volumes, a band, card, dot, link, rule, text or shape can list its `books` by exact volume title. Choosing a volume dims marks that belong only to other volumes. Leave `books` out of marks that apply throughout. Opening a mark highlights its neighbours across volumes.
+
 The compiler lays the board out with the same measurements as the drawing and refuses it, naming each mark by its words and its place in the list, when:
 
 - a field is unknown, a colour is not a palette name, or type is smaller than 11,

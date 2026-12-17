@@ -270,7 +270,7 @@ test("ordinary text and essential marks meet WCAG AA on all 39 solid chart surfa
   }
 });
 
-test("all 14 live diagram archetypes meet WCAG 2.2 AA for opaque base tokens in Folio, Obsidian and Ink", () => {
+test("the 14 diagram archetypes in the original theme proof meet WCAG 2.2 AA for opaque base tokens in Folio, Obsidian and Ink", () => {
   const { compile } = require("../engine/spec");
   const diagram = require("../atlas/render/diagram");
   const { AtlasScene } = require("../atlas/render/diagram-00-scene");
@@ -280,7 +280,7 @@ test("all 14 live diagram archetypes meet WCAG 2.2 AA for opaque base tokens in 
   const archetypes = new Set(worlds.map(w => w.geography.archetype));
   assert.equal(worlds.length, 65);
   assert.equal(archetypes.size, 14);
-  // A board has no live sheet. tests/board.test.js proves its inks.
+  // Boards came after this proof. tests/board.test.js checks their own palette and washes.
   assert.deepEqual([...archetypes].sort(), diagram.registry.list().filter(a => a !== "board"));
   assert.equal(thresholds.text, 4.5);
   assert.equal(thresholds.graphic, 3);

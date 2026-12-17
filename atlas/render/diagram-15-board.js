@@ -600,9 +600,12 @@ const AtlasBoard = ((S, registry, late) => {
   registry.register("board", function build(scene, spec, c, geo, data, view) {
     const p = painter(scene, c), laid = layout(Array.isArray(spec) ? spec : [], about(geo, data));
     const keep = view?.focusId ? lit(laid, view.focusId) : null;
+    const books = view?.activeBooks?.length ? new Set(view.activeBooks) : null;
     ground(scene, p.T);
     for (const m of laid.marks) {
-      const dim = keep && !keep.has(m) && ["card", "dot", "link", "shape"].includes(m.kind);
+      // Opening a mark temporarily brings its whole neighbourhood into focus.
+      const dim = keep ? !keep.has(m) && ["card", "dot", "link", "shape"].includes(m.kind)
+        : books && m.books && !m.books.some(b => books.has(b));
       scene.withAlpha(dim ? 0.24 : 1, () => draw[m.kind](scene, m, p));
     }
     if (laid.title) draw.cartouche(scene, laid.title, p);
@@ -610,7 +613,7 @@ const AtlasBoard = ((S, registry, late) => {
     for (const m of laid.marks) if (m.note) hit(scene, laid, m, p.T);
     const on = keep && laid.byId.get(view.focusId);
     scene.setMeta({
-      dynamicActive: Boolean(keep),
+      dynamicActive: Boolean(keep || books),
       readout: on ? { title: on.name, subtitle: on.locator || "", summary: on.name, metrics: [], note: on.note || "" } : null,
       geometry: { kind: "board", archetype: "board" },
     });

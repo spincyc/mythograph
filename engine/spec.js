@@ -161,6 +161,12 @@ function compileMap(input, at, owner, engine, options = {}) {
     at + ".books",
   );
   unique(books.flatMap(b => b.routes.flatMap(r => (r.visits || []).map(v => v.id))), at + ".visits");
+  if (shape.geography.archetype === "board") {
+    const titles = new Set(books.map(b => b.title));
+    for (const [i, mark] of shape.geography.spec.entries())
+      for (const title of mark.books || [])
+        expect(titles.has(title), at + ".geography.spec[" + i + "].books", "unknown volume " + title);
+  }
   const travelers = new Set(books.flatMap((b) => b.routes.map((r) => r.name)));
   for (const [i, p] of shape.passages.entries())
     for (const n of p.names || []) {

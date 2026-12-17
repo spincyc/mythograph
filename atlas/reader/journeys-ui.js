@@ -176,7 +176,7 @@
 
   function selectionLabel() {
     if (MR.data?.geography?.chart === "genealogy") return "Tours";
-    if (MR.data?.geography?.chart === "diagram") return "Reading overlays";
+    if (MR.data?.geography?.chart === "diagram" && !MR.hasBoardBooks()) return "Reading overlays";
     if (MR.cycles.some((b) => b.unit === "part")) return "Parts";
     if (MR.cycles.some((b) => b.unit === "season")) return "Seasons";
     return "Volumes";
@@ -230,6 +230,7 @@
     const q = fold(MR.bookQuery);
     const padNum = parts.length >= 10;
     const rows = [];
+    const board = MR.hasBoardBooks();
     for (let i = 0; i < total; i++) {
       const b = MR.cycles[i];
       const numStr = b.unit === "overview" ? "All" : String(parts.indexOf(b) + 1).padStart(padNum ? 2 : 1, "0");
@@ -244,7 +245,7 @@
         <button type="button" class="vol-pick" data-book-pick="${i}" aria-pressed="${isSel}" title="${esc(b.title)}">
           <span class="vol-num">${numStr}</span>
           <span class="vol-title">${esc(b.title)}</span>
-          <span class="vol-routes">${b.routes.length}</span>
+          ${board ? "" : `<span class="vol-routes">${b.routes.length}</span>`}
         </button>
       </div>`);
     }
@@ -253,7 +254,11 @@
 
     const chart = MR.data?.geography?.chart || "land";
     const hint = $("volHint");
-    if (chart === "genealogy") {
+    if (board) {
+      hint.hidden = false;
+      hint.className = "vol-hint";
+      hint.textContent = "Choose a volume to highlight its passages.";
+    } else if (chart === "genealogy") {
       hint.hidden = true;
     } else if (chart === "timeline" && selCount > 0 && MR.selectedBooks[0]?.unit !== "overview") {
       const ranges = formatIndexRanges(MR.selectedBooks.map((b) => parts.indexOf(b)).filter((n) => n >= 0));
@@ -454,13 +459,15 @@
         !MR.mergedCatalog.routes.some((r) => r.members) || !MR.mergedCatalog.routes.some((r) => !r.members);
     }
 
-    if (chart === "timeline" && MR.dynamicView && !opts.fromPreset) {
+    const boardBooks = MR.hasBoardBooks();
+    if ((chart === "timeline" || boardBooks) && MR.dynamicView && !opts.fromPreset) {
       const nextBooks =
         MR.selectedBooks.length > 0 && MR.selectedBooks[0]?.unit !== "overview"
           ? MR.selectedBooks.map((b) => b.title)
           : [];
       MR.dynamicView.activeBooks = nextBooks;
-      MR.dynamicView.domain = null;
+      if (boardBooks) MR.dynamicView.focusId = null;
+      else MR.dynamicView.domain = null;
       MR.lastGeom = null;
       MR.lastGeomKey = "";
       MR.plateKey = "";
@@ -835,7 +842,8 @@
     const entries = timeline ? g.events : g.chart === "genealogy" ? g.nodes : diagHits;
     const index = $("diagramIndex");
     index.hidden = !entries?.length;
-    index.open = !index.hidden && (window.innerWidth <= 720 || (diagram && !(MR.data.books || []).length));
+    // Keep the volume picker in reach on phones when the board has a long index.
+    index.open = !index.hidden && !MR.hasBoardBooks() && (window.innerWidth <= 720 || (diagram && !(MR.data.books || []).length));
     if (index.open && window.innerWidth <= 720) {
       setDrawerCollapsed(false);
       MR.dom.drawer.querySelector(".drawer-scroll").scrollTop = 0;

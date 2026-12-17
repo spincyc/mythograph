@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 390 have something drawn for them in the library: 302 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 304 are research notes in this repository and have no page in the reader.
+The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 392 have something drawn for them in the library: 304 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 302 are research notes in this repository and have no page in the reader.
 
 <!-- /guide -->
 
@@ -64,9 +64,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **87 literary and screen collections** contain **260 sheets** with 1,675 named regions and zones. Explore the 107 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 67 analytical diagrams](docs/representations.md).
+The **88 literary and screen collections** contain **262 sheets** with 1,682 named regions and zones. Explore the 108 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 68 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **349 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 751 local records, including 421 geographical selections, 300 timeline selections, 28 genealogy guides and 2 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **351 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 755 local records, including 423 geographical selections, 300 timeline selections, 28 genealogy guides and 4 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -177,7 +177,8 @@ The atlas sheets contain **349 distinct selections** across books, parts, season
 | [The Story of Burnt Njal · The Burning at Bergthorsknoll](data/njal-burning/map.json) | Elevation | 1 | 5 | 6 | 0 | 0 | 36 |
 | [The Nibelungenlied · The Ride to Etzel’s Hall](data/nibelungenlied/map.json) | Land | 1 | 5 | 6 | 1 | 0 | 36 |
 | [Grettir’s Saga · Nineteen Winters](data/grettir/map.json) | Land | 1 | 5 | 9 | 0 | 0 | 45 |
-| **Total** |  | **421** | **978** | **8,792** | **1,556** | **1,877** | **29,631** |
+| [The Eddas · The Ash Yggdrasil](data/yggdrasil/map.json) | Elevation | 2 | 7 | 9 | 0 | 0 | 51 |
+| **Total** |  | **423** | **985** | **8,801** | **1,556** | **1,877** | **29,682** |
 
 <!-- /guide -->
 

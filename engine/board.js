@@ -1,20 +1,20 @@
 // Read a board, a picture written as a list of marks, and refuse one that would print badly.
 // The renderer lays the marks out, so a fault found here is a fault that a reader would see.
-const { expect, record, list, number, string, boolean } = require("./validation");
+const { expect, record, list, number, string, boolean, unique } = require("./validation");
 const { layout, outline, hues, styles, bounds, corners, within, length, measurable } = require("../atlas/render/diagram-15-board");
 const { OBJECT_KINDS } = require("../atlas/render/elevation-objects");
 
 const SHEET = [22, 22, 1356, 916], LEAST = 11, SLACK = 2;
-const claim = ["id", "name", "note", "locator", "refs"];
+const claim = ["id", "name", "note", "locator", "refs", "books"];
 const fields = {
   grid: ["box", "columns", "rows", "gap"],
   band: ["box", "cell", "label", "side", "anchor", "tint", "line", "weight", "size", ...claim],
-  rule: ["points", "line", "tint", "weight"],
+  rule: ["points", "line", "tint", "weight", "books"],
   axis: ["from", "to", "range", "ticks", "label", "side", "tint", "weight", "size"],
   card: ["box", "cell", "title", "text", "shape", "align", "tint", "line", "weight", "size", ...claim],
   dot: ["at", "cell", "r", "shape", "tint", "label", "side", "width", "size", ...claim],
   link: ["from", "to", "via", "bend", "arrow", "line", "tint", "weight", "label", "labelAt", "side", "width", "size", ...claim],
-  text: ["at", "cell", "text", "style", "anchor", "angle", "width", "tint", "size"],
+  text: ["at", "cell", "text", "style", "anchor", "angle", "width", "tint", "size", "books"],
   shape: ["points", "path", "object", "at", "scale", "flip", "fill", "tint", "line", "weight", ...claim],
   key: ["at", "items", "columns", "width", "title", "size"],
 };
@@ -139,6 +139,10 @@ function read(spec, at, sourceCount) {
     });
     if (kind === "link") for (const key of ["from", "to"]) m[key] = typeof raw[key] === "string" ? raw[key] : point(raw[key], key);
 
+    if (has("books")) {
+      const key = loc + ".books";
+      m.books = unique(list(raw.books, key, 1).map((b, j) => string(b, key + "[" + j + "]")), key);
+    }
     if (m.note || m.locator || has("refs")) {
       no(m.id, "id", "a mark with a note needs an id, so that a link can open it");
       no(/^[a-z0-9][a-z0-9-]*$/.test(m.id), "id", "use small letters, digits and hyphens");

@@ -891,7 +891,7 @@
         }
       }
 
-      if (!parts.length) {
+      if (!parts.length && !MR.hasBoardBooks()) {
         parts.push(`<div class="dyn-hint">Use the bottom stage bar to switch modes or click any plate element to inspect.</div>`);
       }
     }
@@ -1356,7 +1356,7 @@
     if (!MR.isDynamicChart()) return;
     stopDynamicPlay();
     const ch = MR.data.geography.chart;
-    if (ch === "timeline" && MR.selectedBooks?.length) {
+    if ((ch === "timeline" || MR.hasBoardBooks()) && MR.selectedBooks?.length) {
       MR.setBooks?.([], { fromPreset: true });
     }
     const fresh = defaultDynamicViewFor(MR.data);
@@ -2026,7 +2026,15 @@
       }
     }
 
-    if (ch === "diagram") Object.assign(base, diagramParams(MR.data, params, ctrl));
+    if (ch === "diagram") {
+      Object.assign(base, diagramParams(MR.data, params, ctrl));
+      if (MR.hasBoardBooks()) {
+        const wanted = (params.books || "").split("|");
+        const matches = MR.cycles.filter(b => wanted.includes(b.title));
+        MR.setBooks?.(matches, { fromPreset: true });
+        base.activeBooks = matches.map(b => b.title);
+      }
+    }
 
     // 2. Layer explicit query parameters on top
     if (ch === "timeline") {

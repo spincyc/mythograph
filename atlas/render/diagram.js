@@ -1083,7 +1083,10 @@ const AtlasDiagram = ((sceneMod, registry) => {
 
     const playhead = normalizePlayhead(raw.playhead);
 
-    return { mode, lens, focusId, hops, filterIds, step, playhead };
+    const view = { mode, lens, focusId, hops, filterIds, step, playhead };
+    if (geo?.archetype === "board" && Array.isArray(raw.activeBooks) && raw.activeBooks.length)
+      view.activeBooks = [...new Set(raw.activeBooks)].sort();
+    return view;
   }
 
   function dynamicViewKey(geoOrDv, maybeDv) {
@@ -1098,6 +1101,7 @@ const AtlasDiagram = ((sceneMod, registry) => {
     if (n.mode) parts.push("m=" + n.mode);
     if (n.lens) parts.push("l=" + n.lens);
     if (n.focusId) parts.push("f=" + n.focusId);
+    if (n.activeBooks) parts.push("b=" + JSON.stringify(n.activeBooks));
     if (n.hops !== 1) parts.push("h=" + n.hops);
     if (n.filterIds && n.filterIds.length) parts.push("k=" + n.filterIds.join(","));
     if (n.step !== null) parts.push("s=" + n.step);
