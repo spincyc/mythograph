@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,228 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,382 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1399 connections, including 242 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1408 connections, including 246 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -117,7 +117,7 @@ The reader’s **Links** view lets you inspect 1399 connections, including 242 j
 | [The Book of Ser Marco Polo](#marco-polo) | chronicle | 1 book | 17 | 5 |
 | [Martín Fierro](#martin-fierro) | chronicle | 2 books | 15 | 6 |
 | [Metamorphoses](#metamorphoses) | chronicle | 1 book | 39 | 11 |
-| [Moll Flanders](#moll-flanders) | chronicle | 1 book | 31 | 6 |
+| [Moll Flanders](#moll-flanders) | chronicle | 1 book | 103 | 8 |
 | [Orlando Furioso](#orlando-furioso) | chronicle | 1 book | 91 | 7 |
 | [Os Sertões](#os-sertoes) | chronicle | 1 book | 103 | 8 |
 | [Paradise Lost](#paradise-lost) | warp · narrative | 1 book | 50 | 7 |
@@ -152,7 +152,7 @@ The reader’s **Links** view lets you inspect 1399 connections, including 242 j
 | [Under Heaven](#under-heaven) | chronicle | 1 book | 72 | 14 |
 | [The War of the Worlds](#war-worlds) | braid | 1 book | 15 | 2 |
 | [Water Margin](#water-margin) | chronicle | 1 book | 72 | 12 |
-| [Winesburg, Ohio](#winesburg) | warp · narrative | 1 book | 15 | 3 |
+| [Winesburg, Ohio](#winesburg) | warp · narrative | 1 book | 97 | 10 |
 | [Written on the Dark](#written-on-the-dark) | braid | 1 book | 69 | 11 |
 | [Ysabel](#ysabel) | chronicle | 1 book | 111 | 19 |
 | [The Decameron](#decameron) | clock | 1 book | 36 | 6 |
@@ -1220,7 +1220,7 @@ Moll announces boarding in lines 10426–10442 before returning to the prison. T
 
 James sees the first £100 before the disclosure. The later inventory follows the arrival of a cargo. Lines 12024–12053 look back, leaving the exact order of the inventory and disclosure open.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/370/pg370.txt>)
+[Source 1](<https://www.gutenberg.org/cache/epub/370/pg370.txt>) · [Source 2](<Daniel Defoe, Moll Flanders, Gutenberg 370, lines 30–222 · Title reckoning and the editor’s account of the manuscript>) · [Source 14](<Daniel Defoe, Moll Flanders, Gutenberg 370, lines 10373–11052 · A return to the press-yard, the highwayman’s account and the conditions of passage>) · [Source 15](<Daniel Defoe, Moll Flanders, Gutenberg 370, lines 11053–11320 · Boarding, the pledge at Gravesend, sailing from Ireland and the certificate>) · [Source 17](<Daniel Defoe, Moll Flanders, Gutenberg 370, lines 11702–11953 · The intercepted letter, the will, the watch and the first payment>) · [Source 18](<Daniel Defoe, Moll Flanders, Gutenberg 370, lines 11954–12067 · The English consignment, a later crossing and the dateline>)
 
 <a id="orlando-furioso"></a>
 ## [Orlando Furioso](../data/orlando-furioso-timeline/geography.json)
@@ -1585,11 +1585,11 @@ Each step is a selected passage. The breaks skip intervening chapters. Lu’s fi
 <a id="winesburg"></a>
 ## [Winesburg, Ohio](../data/winesburg-timeline/geography.json)
 
-The Strength of God ends at the Eagle. The Teacher returns to Thursday morning, recalls an earlier lesson and brings us through the same door with George listening. Read across for the order of telling and up for the order of scenes.
+Follow each column up to restore local scene order. Keep separate tales in book order. The four parts of Godliness and the winter pair each have a shared sequence. In the latter, three joins mark a vigil, a book and an entrance.
 
-The two accounts share one visit, marked by Hartman’s injury and message. The vigil lasts for hours. Kate sets out during it. Heights show sequence alone, and the entrance has no stated hour.
+Heights express sequence, with room for earlier lives and later recollections. They do not date one independent tale against another. In the winter pair Hartman waits for hours. Kate goes out during that interval. Neither telling fixes an hour for the arrival.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/416/pg416.txt>)
+[Source 1](<https://www.gutenberg.org/cache/epub/416/pg416.txt>) · [Source 4](<https://en.wikisource.org/wiki/Winesburg,_Ohio/Godliness_(Parts_I_and_II)>) · [Source 5](<https://en.wikisource.org/wiki/Winesburg,_Ohio/Terror_(Part_IV)>) · [Source 6](<https://en.wikisource.org/wiki/Winesburg,_Ohio/The_Thinker>) · [Source 2](<https://en.wikisource.org/wiki/Winesburg,_Ohio/The_Strength_of_God>) · [Source 3](<https://en.wikisource.org/wiki/Winesburg,_Ohio/The_Teacher>) · [Source 7](<https://en.wikisource.org/wiki/Winesburg,_Ohio/Death>) · [Source 8](<https://en.wikisource.org/wiki/Winesburg,_Ohio/Sophistication>) · [Source 9](<https://en.wikisource.org/wiki/Winesburg,_Ohio/Departure>)
 
 <a id="written-on-the-dark"></a>
 ## [Written on the Dark](../data/written-on-the-dark-timeline/geography.json)

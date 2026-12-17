@@ -1,14 +1,25 @@
 {
   "title": "Winesburg, Ohio",
-  "sources": ["https://www.gutenberg.org/cache/epub/416/pg416.txt"],
-  "limits": "Lines count from the header of Project Gutenberg 416. The winter walks follow the two stories. The town is schematic. Only Kate’s turn east at the barn fixes a bearing. Buildings, street lengths and the form of Wine Creek are imagined. George visits the pond in the morning. Sucker Road leads there, but the story leaves Kate’s path back to Main Street open.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/416/pg416.txt",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/The_Strength_of_God",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/The_Teacher",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/Godliness_(Parts_I_and_II)",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/Terror_(Part_IV)",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/The_Thinker",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/Death",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/Sophistication",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/Departure",
+    "https://digitalsc.lib.vt.edu/items/show/10209"
+  ],
+  "limits": "Lines count from the header of Project Gutenberg 416. The snow belongs to the two winter stories. The dotted line shows Hartman’s view. Sucker Road leads to the pond, but we lose Kate before she returns to Main Street. Harald Toksvig’s 1919 map places the hotel near the station (6 and 5) and the grocery near the office (2 and 1). It also keys the fairground and pond (7 and 8). Positions, turns and distances here are schematic. Distinct marks in one wood leave open whether the two clearings coincide. The stream beside the pike is unnamed.",
   "routes": [
     {
       "name": "Curtis Hartman",
       "note": "The Strength of God · While Kate is out Hartman waits in the tower. Her prayer sends him running to George.",
       "major": true,
       "tint": "#b1392c",
-      "refs": [0],
+      "refs": [0, 1, 2],
       "stops": ["Church", "Eagle office"],
       "visits": [
         {
@@ -41,7 +52,7 @@
       "note": "The Teacher · Before the heavy snow George walks past the pond. He thinks about an earlier visit to Kate.",
       "major": true,
       "tint": "#146884",
-      "refs": [0],
+      "refs": [0, 2],
       "stops": ["Waterworks Pond", "Beech grove"],
       "visits": [
         {
@@ -70,10 +81,10 @@
     },
     {
       "name": "Kate Swift",
-      "note": "The Teacher · Follow the walk after ten. The story leaves the road to recall Kate’s lessons, then finds her on Main Street.",
+      "note": "The Teacher · Follow the walk after ten. The story pauses to recall Kate’s lessons, then finds her on Main Street.",
       "major": true,
       "tint": "#ab6424",
-      "refs": [0],
+      "refs": [0, 1, 2],
       "stops": [
         "Kate’s house", "Hay scales", "Trunion Pike", "Ned Winters’ barn", "Gospel Hill", "Sucker Road",
         "Main Street", "Eagle office"
@@ -159,7 +170,7 @@
       "note": "The Teacher · After Hartman’s visit George locks the office and goes home. The text gives no street names on his way back.",
       "major": true,
       "tint": "#376641",
-      "refs": [0],
+      "refs": [0, 2],
       "stops": ["Eagle office", "New Willard House"],
       "visits": [
         {
@@ -182,6 +193,692 @@
           "note": "Upstairs in the hotel, George lies awake hearing the minister’s words. At four he is still trying to understand Kate.",
           "links": [
             { "label": "At four", "hash": "#winesburg-timeline?event=four" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Elizabeth in the corridors",
+      "note": "Mother · Elizabeth fears George will open the door. Farther away, she hears enough to want to confront Tom.",
+      "major": true,
+      "tint": "#965042",
+      "refs": [0],
+      "stops": ["Elizabeth’s room", "George’s room", "Hall corner", "Elizabeth’s room"],
+      "visits": [
+        {
+          "id": "mother/room",
+          "place": "Elizabeth’s room",
+          "label": "An absence",
+          "locator": "Mother · ll. 961–982",
+          "refs": [0],
+          "note": "Ill for days, Elizabeth has missed her son’s visits. From the obscure room she has chosen in her own hotel she sets out to find him."
+        },
+        {
+          "id": "mother/listens",
+          "place": "George’s room",
+          "label": "Outside the door",
+          "locator": "Mother · ll. 984–993",
+          "refs": [0],
+          "note": "She kneels in the hall. Hearing him speak to himself reassures her that he still has some private life of his own.",
+          "links": [
+            { "label": "Inside the July evening", "hash": "#winesburg-timeline?event=listen" }
+          ]
+        },
+        {
+          "id": "mother/corner",
+          "place": "Hall corner",
+          "label": "A second voice",
+          "locator": "Mother · ll. 995–1010 / Mother · ll. 1017–1026",
+          "refs": [0],
+          "note": "She has nearly reached another hallway when Tom appears at the door. He wants George to wake up and get ahead. She hears a threat in the advice."
+        },
+        {
+          "id": "mother/lamp",
+          "place": "Elizabeth’s room",
+          "label": "The lamp goes out",
+          "locator": "Mother · ll. 1096–1123 / Mother · ll. 1131–1147",
+          "refs": [0],
+          "note": "Her furious descent with scissors happens only in imagination. George comes to her with his own wish to leave. She cannot tell him how glad she is.",
+          "links": [
+            { "label": "George’s plan", "hash": "#winesburg-timeline?event=plan" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "David loses his way",
+      "note": "Godliness II · The first attempt to leave town ends with the boy hidden in plain sight while the search continues.",
+      "major": true,
+      "tint": "#9c7734",
+      "refs": [0, 3],
+      "stops": ["Bentley farm", "Elm Street", "Field fence", "Second road", "Hardy house"],
+      "visits": [
+        {
+          "id": "lost/farm",
+          "place": "Bentley farm",
+          "label": "End of a visit",
+          "locator": "Godliness · 2 · ll. 1894–1902",
+          "refs": [0],
+          "note": "David has been happy at his grandfather’s. A hired man brings him back to town in the fall twilight."
+        },
+        {
+          "id": "lost/street",
+          "place": "Elm Street",
+          "label": "Left at the head of the street",
+          "locator": "Godliness · 2 · ll. 1838–1851 / Godliness · 2 · ll. 1900–1907",
+          "refs": [0],
+          "note": "The hired man is in a hurry. Unable to face the Hardy house, David decides to make his own way back to the farm."
+        },
+        {
+          "id": "lost/fence",
+          "place": "Field fence",
+          "label": "Frightened by horses",
+          "locator": "Godliness · 2 · ll. 1906–1915",
+          "refs": [0],
+          "note": "Hours pass on unfamiliar roads. Lightning and wind fill the dark. A team approaches and David scrambles over a fence to get away."
+        },
+        {
+          "id": "lost/road",
+          "place": "Second road",
+          "label": "A cry in the rain",
+          "locator": "Godliness · 2 · ll. 1915–1921",
+          "refs": [0],
+          "note": "Across the field he kneels to feel the wet road. A farmer walking home from town hears him and brings him back."
+        },
+        {
+          "id": "lost/house",
+          "place": "Hardy house",
+          "label": "A search goes on",
+          "locator": "Godliness · 2 · ll. 1923–1945",
+          "refs": [0],
+          "note": "His father is still out searching. Louise feeds and holds David and has him keep quiet when the searchers come to the door. To him it seems a game.",
+          "links": [
+            { "label": "Before David moved", "hash": "#winesburg-timeline?event=lost" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The first appeal",
+      "note": "Godliness II · Jesse’s grandson hears two different men in the same voice during an afternoon drive.",
+      "major": true,
+      "tint": "#256d84",
+      "refs": [0, 3],
+      "stops": ["Bentley farm", "Valley road", "Wooded bank", "Prayer in the trees", "Tree roots", "Valley road"],
+      "visits": [
+        {
+          "id": "appeal/farm",
+          "place": "Bentley farm",
+          "label": "A summer of drives",
+          "locator": "Godliness · 2 · ll. 2115–2127",
+          "refs": [0],
+          "note": "Jesse takes the boy with him in his phaeton on his rounds of the farms along Wine Creek. An afternoon breaks their growing ease together."
+        },
+        {
+          "id": "appeal/road",
+          "place": "Valley road",
+          "label": "The buggy stops",
+          "locator": "Godliness · 2 · ll. 2129–2138",
+          "refs": [0],
+          "note": "Miles from home Jesse stops beside woods. Thoughts of the enemy he once imagined and the son he prayed for have returned."
+        },
+        {
+          "id": "appeal/bank",
+          "place": "Wooded bank",
+          "label": "A rabbit bolts",
+          "locator": "Godliness · 2 · ll. 2137–2147",
+          "refs": [0],
+          "note": "They cross the fence and follow the bank on foot. David throws a pebble into the bushes to rouse an animal."
+        },
+        {
+          "id": "appeal/prayer",
+          "place": "Prayer in the trees",
+          "label": "Over a log",
+          "locator": "Godliness · 2 · ll. 2159–2177",
+          "refs": [0],
+          "note": "In an opening Jesse turns the boy’s face upward. The harsh demand for a sign terrifies David.",
+          "links": [
+            { "label": "The first appeal", "hash": "#winesburg-timeline?event=first-flight" }
+          ]
+        },
+        {
+          "id": "appeal/hill",
+          "place": "Tree roots",
+          "label": "A head wound",
+          "locator": "Godliness · 2 · ll. 2179–2188",
+          "refs": [0],
+          "note": "David struggles free, runs downhill and trips. He tries to go on, then collapses among the trees."
+        },
+        {
+          "id": "appeal/buggy",
+          "place": "Valley road",
+          "label": "A familiar hand",
+          "locator": "Godliness · 2 · ll. 2188–2196",
+          "refs": [0],
+          "note": "Carried back to the buggy, David wakes to a caress. He begs to be taken away from the terrible man in the woods, even as that man drives him away."
+        }
+      ]
+    },
+    {
+      "name": "David and the lamb",
+      "note": "Terror · The phaeton returns to the old woods. This time the boy continues on foot alone.",
+      "major": true,
+      "tint": "#b35939",
+      "refs": [0, 4],
+      "stops": ["Bentley farm", "Sheep pasture", "Creek bridge", "Wooded bank", "Brush clearing", "Shallows", "Creek road"],
+      "visits": [
+        {
+          "id": "terror/bag",
+          "place": "Bentley farm",
+          "label": "A change of plans",
+          "locator": "Terror · 4 · ll. 2559–2572",
+          "refs": [0],
+          "note": "David is equipped for gathering nuts. Jesse interrupts him and the two set out together behind the white horse."
+        },
+        {
+          "id": "terror/lamb",
+          "place": "Sheep pasture",
+          "label": "A late lamb",
+          "locator": "Terror · 4 · ll. 2573–2578",
+          "refs": [0],
+          "note": "They catch a lamb born out of season. David holds the bound animal as they drive on."
+        },
+        {
+          "id": "terror/bridge",
+          "place": "Creek bridge",
+          "label": "A place recognized",
+          "locator": "Terror · 4 · ll. 2608–2614",
+          "refs": [0],
+          "note": "The sky clouds over. Before they stop by the bridge David knows these woods from the earlier appeal for a sign.",
+          "links": [
+            { "label": "An earlier fear", "hash": "#winesburg-timeline?event=return" }
+          ]
+        },
+        {
+          "id": "terror/wood",
+          "place": "Wooded bank",
+          "label": "The string comes off",
+          "locator": "Terror · 4 · ll. 2616–2625",
+          "refs": [0],
+          "note": "He follows Jesse over the fence. Feeling the lamb’s rapid heartbeat in his arms calms him enough to untie its legs."
+        },
+        {
+          "id": "terror/fire",
+          "place": "Brush clearing",
+          "label": "The knife",
+          "locator": "Terror · 4 · ll. 2627–2642",
+          "refs": [0],
+          "note": "Jesse builds a fire on rising ground. When he approaches with a knife the boy releases the lamb and both run. The story brings us back to the same wood without identifying the exact opening."
+        },
+        {
+          "id": "terror/stone",
+          "place": "Shallows",
+          "label": "Who is being chased?",
+          "locator": "Terror · 4 · ll. 2643–2655",
+          "refs": [0],
+          "note": "In the stream David turns, sees the knife and fires a stone. The narrator says Jesse is after the lamb. The blow drops him almost at his grandson’s feet.",
+          "links": [
+            { "label": "Two pursuits", "hash": "#winesburg-timeline?event=stone" }
+          ]
+        },
+        {
+          "id": "terror/west",
+          "place": "Creek road",
+          "label": "A departure on foot",
+          "locator": "Terror · 4 · ll. 2657–2664 / Terror · 4 · ll. 2666–2674",
+          "refs": [0],
+          "note": "Certain he has killed Jesse, David leaves along the road winding west. Behind him Jesse gets up and later explains the absence as the work of a divine messenger.",
+          "links": [
+            { "label": "The survivor speaks", "hash": "#winesburg-timeline?event=rises" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Seth goes to Helen",
+      "note": "The Thinker · Asked to speak for George, Seth makes his way to the Whites with a message of his own.",
+      "major": true,
+      "tint": "#5c793c",
+      "refs": [0, 5],
+      "stops": [
+        "Main Street", "New Willard House", "Hotel stairs", "Side window", "George’s room", "Station yard",
+        "Main Street", "Buckeye Street", "White house"
+      ],
+      "visits": [
+        {
+          "id": "seth/main",
+          "place": "Main Street",
+          "label": "After rain",
+          "locator": "The Thinker · ll. 3560–3565",
+          "refs": [0],
+          "note": "As the sky clears Seth walks through the business street on his way to see George. The hotel is around a corner."
+        },
+        {
+          "id": "seth/door",
+          "place": "New Willard House",
+          "label": "Voices in the office",
+          "locator": "The Thinker · ll. 3563–3568",
+          "refs": [0],
+          "note": "He turns in at the hotel. Tom and two traveling men are arguing about politics in the office below the stairs."
+        },
+        {
+          "id": "seth/stairs",
+          "place": "Hotel stairs",
+          "label": "Overheard",
+          "locator": "The Thinker · ll. 3564–3579",
+          "refs": [0],
+          "note": "He stops on his way up. Tom claims the bond between McKinley and Hanna runs deeper than money. A guest challenges him.",
+          "links": [
+            { "label": "On the stairs", "hash": "#winesburg-timeline?event=politics" }
+          ]
+        },
+        {
+          "id": "seth/window",
+          "place": "Side window",
+          "label": "A view of the bakery",
+          "locator": "The Thinker · ll. 3584–3594 / The Thinker · ll. 3610–3617",
+          "refs": [0],
+          "note": "From a side hall he watches Abner Groff clutch an empty bottle. Seth envies the very ease with which the baker gets angry."
+        },
+        {
+          "id": "seth/george",
+          "place": "George’s room",
+          "label": "A favor refused",
+          "locator": "The Thinker · ll. 3639–3646 / The Thinker · ll. 3655–3672",
+          "refs": [0],
+          "note": "George is trying to write a love story. Asked to tell Helen that George loves her, Seth slams the door and decides to find her himself.",
+          "links": [
+            { "label": "The favor refused", "hash": "#winesburg-timeline?event=favor" }
+          ]
+        },
+        {
+          "id": "seth/yard",
+          "place": "Station yard",
+          "label": "Over the railing",
+          "locator": "The Thinker · ll. 3674–3694",
+          "refs": [0],
+          "note": "He crosses the street from the hotel, climbs the rail and sits on the grass. Nearby the berry crop is going into express cars."
+        },
+        {
+          "id": "seth/decision",
+          "place": "Main Street",
+          "label": "A resolution",
+          "locator": "The Thinker · ll. 3696–3703",
+          "refs": [0],
+          "note": "Back in Main Street he decides to leave for a city and find work. He passes Wacker’s cigar store and the Town Hall."
+        },
+        {
+          "id": "seth/buckeye",
+          "place": "Buckeye Street",
+          "label": "Turk’s wheelbarrow",
+          "locator": "The Thinker · ll. 3702–3723",
+          "refs": [0],
+          "note": "Under a tree near Doctor Welling’s house he watches Turk Smollet balance boards. He imagines how readily George could join in the fun."
+        },
+        {
+          "id": "seth/white",
+          "place": "White house",
+          "label": "The brass knocker",
+          "locator": "The Thinker · ll. 3732–3747",
+          "refs": [0],
+          "note": "Helen answers him herself. He mentions Columbus as a possibility and asks if she will walk with him.",
+          "links": [
+            { "label": "The end of their walk", "hash": "#winesburg-timeline?event=hedge" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Elmer’s two attempts",
+      "note": "“Queer” · Elmer can bring George out twice in one night. He cannot deliver the challenge he has prepared.",
+      "major": true,
+      "tint": "#a1545c",
+      "refs": [0, 9],
+      "stops": [
+        "Eagle office", "Main Street", "Hern’s Grocery", "Cowley & Son", "New Willard House", "Station platform",
+        "Eastbound freight"
+      ],
+      "visits": [
+        {
+          "id": "elmer/door",
+          "place": "Eagle office",
+          "label": "Eight in the evening",
+          "locator": "“Queer” · ll. 5467–5473",
+          "refs": [0],
+          "note": "Elmer opens the front door while George is writing. Keeping a hand on the knob he insists the reporter come outside.",
+          "links": [
+            { "label": "Elmer’s fear", "hash": "#winesburg-timeline?event=shed" }
+          ]
+        },
+        {
+          "id": "elmer/main",
+          "place": "Main Street",
+          "label": "A possible story",
+          "locator": "“Queer” · ll. 5475–5483",
+          "refs": [0],
+          "note": "George is pleased at the chance of friendship. As they walk he tries to work out what news the young shopkeeper could have."
+        },
+        {
+          "id": "elmer/apples",
+          "place": "Hern’s Grocery",
+          "label": "Beside the brooms",
+          "locator": "“Queer” · ll. 5485–5499",
+          "refs": [0],
+          "note": "Elmer stops in the cold facing George. He can only tell him to go back. Three hours of wandering the residential streets follow."
+        },
+        {
+          "id": "elmer/cash",
+          "place": "Cowley & Son",
+          "label": "The barrel",
+          "locator": "“Queer” · ll. 5244–5254 / “Queer” · ll. 5505–5518",
+          "refs": [0],
+          "note": "Returning to the family store on Maumee, Elmer takes twenty dollars from the tin box under the shavings. He puts the box back."
+        },
+        {
+          "id": "elmer/hotel",
+          "place": "New Willard House",
+          "label": "A summons",
+          "locator": "“Queer” · ll. 5531–5543",
+          "refs": [0],
+          "note": "He pounds on the office door and orders the boy on the cot to get George out of bed. The meeting is to be down at the depot."
+        },
+        {
+          "id": "elmer/platform",
+          "place": "Station platform",
+          "label": "The money changes hands",
+          "locator": "“Queer” · ll. 5545–5567",
+          "refs": [0],
+          "note": "As the freight starts to move, the speech fails again. Elmer thrusts the bills at George for his father and knocks the reporter down."
+        },
+        {
+          "id": "elmer/train",
+          "place": "Eastbound freight",
+          "label": "Looking back",
+          "locator": "“Queer” · ll. 5520–5529 / “Queer” · ll. 5567–5571",
+          "refs": [0],
+          "note": "Elmer crosses the roofs and drops to a flat car. He looks back for George. Cleveland is the plan he made in town. The scene ends on the moving car.",
+          "links": [
+            { "label": "The midnight local", "hash": "#winesburg-timeline?event=freight" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Friday walk",
+      "note": "Death · George circles back to the room where his mother’s plan for his future lies hidden.",
+      "major": true,
+      "tint": "#78548d",
+      "refs": [0, 6, 9],
+      "stops": [
+        "Hotel hallway", "George’s room", "Station platform", "High school", "Main Street", "George’s room",
+        "Elizabeth’s room", "Hotel hallway"
+      ],
+      "visits": [
+        {
+          "id": "death/hall",
+          "place": "Hotel hallway",
+          "label": "A few words",
+          "locator": "Death · ll. 6379–6383",
+          "refs": [0],
+          "note": "In March, the year George turns eighteen, the doctor stops him with news of his mother’s death.",
+          "links": [
+            { "label": "The time of death", "hash": "#winesburg-timeline?event=friday" }
+          ]
+        },
+        {
+          "id": "death/door",
+          "place": "George’s room",
+          "label": "An empty feeling",
+          "locator": "Death · ll. 6385–6388",
+          "refs": [0],
+          "note": "He closes the door, sits a moment looking at the floor and jumps up to take a walk."
+        },
+        {
+          "id": "death/platform",
+          "place": "Station platform",
+          "label": "Out of doors",
+          "locator": "Death · ll. 6387–6394",
+          "refs": [0],
+          "note": "He walks the platform that will later be his point of departure. Just now he can hardly think beyond his own affairs."
+        },
+        {
+          "id": "death/school",
+          "place": "High school",
+          "label": "A date put off",
+          "locator": "Death · ll. 6388–6394",
+          "refs": [0],
+          "note": "He follows residential streets past the school. He resents having to postpone a visit to Helen, who has just answered his note."
+        },
+        {
+          "id": "death/return",
+          "place": "Main Street",
+          "label": "At dark",
+          "locator": "Death · ll. 6412–6415",
+          "refs": [0],
+          "note": "The narrative returns from the exact hour of Elizabeth’s death to George on his way home at dusk."
+        },
+        {
+          "id": "death/brush",
+          "place": "George’s room",
+          "label": "Hair and clothes",
+          "locator": "Death · ll. 6412–6416",
+          "refs": [0],
+          "note": "He brushes himself before going down the hall to his mother’s room. Reefy is there ahead of him."
+        },
+        {
+          "id": "death/bed",
+          "place": "Elizabeth’s room",
+          "label": "What he cannot see",
+          "locator": "Death · ll. 6415–6427 / Death · ll. 6448–6450 / Death · ll. 6463–6472",
+          "refs": [0],
+          "note": "Reefy withdraws his hand and leaves. George decides to try a city newspaper, then barely lifts the sheet. The money meant for that start remains sealed in the wall.",
+          "links": [
+            { "label": "The hidden money", "hash": "#winesburg-timeline?event=money" }
+          ]
+        },
+        {
+          "id": "death/hand",
+          "place": "Hotel hallway",
+          "label": "A hand accepted",
+          "locator": "Death · ll. 6450–6460",
+          "refs": [0],
+          "note": "George props himself against the wall. When Aunt Elizabeth Swift comes out he takes her hand and at last says his mother is dead.",
+          "links": [
+            { "label": "His first words of grief", "hash": "#winesburg-timeline?event=grief" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "George on fair night",
+      "note": "Sophistication · A flight from the crowd leads to a seat in the deserted grandstand.",
+      "major": true,
+      "tint": "#bd7530",
+      "refs": [0, 7, 9],
+      "stops": [
+        "Main Street", "Hern’s Grocery", "Moyer’s barn", "Vacant lot", "Side street", "Waterworks Pond",
+        "Grandstand", "Cornfield", "Waterworks Hill"
+      ],
+      "visits": [
+        {
+          "id": "fair/main",
+          "place": "Main Street",
+          "label": "Music everywhere",
+          "locator": "Sophistication · ll. 6559–6568 / Sophistication · ll. 6607–6619 / Sophistication · ll. 6620–6623",
+          "refs": [0],
+          "note": "Fiddles, voices and band music crowd in on George. Helen has a visitor from college and George is trying to convince himself he does not care.",
+          "links": [
+            { "label": "An earlier walk", "hash": "#winesburg-timeline?event=summer" }
+          ]
+        },
+        {
+          "id": "fair/shop",
+          "place": "Hern’s Grocery",
+          "label": "Through the shop",
+          "locator": "Sophistication · ll. 6620–6628",
+          "refs": [0],
+          "note": "He uses the grocery as a passage to a side street. The race that afternoon is still the talk of the barn ahead."
+        },
+        {
+          "id": "fair/barn",
+          "place": "Moyer’s barn",
+          "label": "A horseman boasts",
+          "locator": "Sophistication · ll. 6626–6639",
+          "refs": [0],
+          "note": "In the shadows George listens to Moyer celebrate Tony Tip’s victory. Tonight the story irritates a usually avid listener."
+        },
+        {
+          "id": "fair/lot",
+          "place": "Vacant lot",
+          "label": "A torn trouser leg",
+          "locator": "Sophistication · ll. 6641–6647",
+          "refs": [0],
+          "note": "A nail on a discarded barrel stops him. He mends the tear with a pin and climbs a fence, rehearsing how he will enter Helen’s house."
+        },
+        {
+          "id": "fair/tree",
+          "place": "Side street",
+          "label": "They meet outside",
+          "locator": "Sophistication · ll. 6666–6679",
+          "refs": [0],
+          "note": "George arrives still talking himself into a visit. Helen has come out to look for him. Taking her hand is easier than finding the right words.",
+          "links": [
+            { "label": "Helen’s approach", "hash": "#winesburg-timeline?event=tree" }
+          ]
+        },
+        {
+          "id": "fair/pond",
+          "place": "Waterworks Pond",
+          "label": "The climb",
+          "locator": "Sophistication · ll. 6682–6692",
+          "refs": [0],
+          "note": "The path passes the pond as they climb together. From the fairground one can see the town’s light above a cornfield."
+        },
+        {
+          "id": "fair/stand",
+          "place": "Grandstand",
+          "label": "Under the roof",
+          "locator": "Sophistication · ll. 6695–6700 / Sophistication · ll. 6720–6737 / Sophistication · ll. 6747–6755",
+          "refs": [0],
+          "note": "They sit close on a long bench in silence. At the upper end of the ground a fire under kettles of water lights the legs of men tending the racehorses.",
+          "links": [
+            { "label": "In daylight", "hash": "#winesburg-timeline?event=escort" }
+          ]
+        },
+        {
+          "id": "fair/corn",
+          "place": "Cornfield",
+          "label": "The walk back",
+          "locator": "Sophistication · ll. 6757–6761",
+          "refs": [0],
+          "note": "They set off toward town past standing corn. The wind in the dry leaves breaks the quiet of the empty stand."
+        },
+        {
+          "id": "fair/hill",
+          "place": "Waterworks Hill",
+          "label": "At the crest",
+          "locator": "Sophistication · ll. 6760–6782",
+          "refs": [0],
+          "note": "They draw apart at the tree, then tumble laughing down the slope. At the bottom Helen takes George’s arm and the two are quiet again.",
+          "links": [
+            { "label": "The descent", "hash": "#winesburg-timeline?event=descent" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The westbound train",
+      "note": "Departure · George rehearses leaving on a familiar road, then takes the morning train out of Winesburg.",
+      "major": true,
+      "tint": "#39775a",
+      "refs": [0, 2, 8, 9],
+      "stops": [
+        "George’s room", "New Willard House", "Main Street", "Trunion Pike", "Two-mile stream", "Main Street",
+        "New Willard House", "Station platform", "Westbound train"
+      ],
+      "visits": [
+        {
+          "id": "april/up",
+          "place": "George’s room",
+          "label": "Awake since two",
+          "locator": "Departure · ll. 6790–6803 / The Teacher · ll. 4547–4565",
+          "refs": [0],
+          "note": "April leaves are just opening. George gets up at four, the hour at which he finally slept on the night of the storm.",
+          "links": [
+            { "label": "Another four o’clock", "hash": "#winesburg-timeline?event=four" }
+          ]
+        },
+        {
+          "id": "april/cot",
+          "place": "New Willard House",
+          "label": "The sleeping boy",
+          "locator": "Departure · ll. 6796–6802",
+          "refs": [0],
+          "note": "His trunk packed, George carries a brown bag past the cot by the hotel office door. The boy sleeps on."
+        },
+        {
+          "id": "april/dawn",
+          "place": "Main Street",
+          "label": "A pink dawn",
+          "locator": "Departure · ll. 6800–6803",
+          "refs": [0],
+          "note": "He steps out while stars still show in the east. The street is empty."
+        },
+        {
+          "id": "april/fields",
+          "place": "Trunion Pike",
+          "label": "Beyond the last house",
+          "locator": "Departure · ll. 6805–6821",
+          "refs": [0],
+          "note": "Berry fields open into a flat basin. He has walked here in every season and wants to hear the silence once more."
+        },
+        {
+          "id": "april/turn",
+          "place": "Two-mile stream",
+          "label": "The dip in the road",
+          "locator": "Departure · ll. 6820–6823",
+          "refs": [0],
+          "note": "He turns beside a little stream two miles from town. Anderson gives it no name here.",
+          "links": [
+            { "label": "The return", "hash": "#winesburg-timeline?event=pike" }
+          ]
+        },
+        {
+          "id": "april/clerks",
+          "place": "Main Street",
+          "label": "The town wakes",
+          "locator": "Departure · ll. 6820–6825",
+          "refs": [0],
+          "note": "On his return clerks are sweeping the sidewalks. They call out to ask what it feels like to leave."
+        },
+        {
+          "id": "april/bag",
+          "place": "New Willard House",
+          "label": "Seven o’clock",
+          "locator": "Departure · ll. 6837–6839",
+          "refs": [0],
+          "note": "By seven he is back at the hotel. His father now carries the bag down the incline. George has grown taller than Tom."
+        },
+        {
+          "id": "april/goodbye",
+          "place": "Station platform",
+          "label": "A post office worker speaks",
+          "locator": "Departure · ll. 6837–6849",
+          "refs": [0],
+          "note": "After the handshakes, people fall to talking among themselves. Gertrude Wilmot stops just long enough to wish him luck.",
+          "links": [
+            { "label": "Helen runs", "hash": "#winesburg-timeline?event=train" }
+          ]
+        },
+        {
+          "id": "april/train",
+          "place": "Westbound train",
+          "label": "The view disappears",
+          "locator": "Departure · ll. 6827–6835 / Departure · ll. 6851–6857 / Departure · ll. 6870–6893",
+          "refs": [0],
+          "note": "George boards before Helen can reach him. The conductor punches his ticket. Later, after an interval of small memories, George looks again and the town has gone. His destination stays unnamed.",
+          "links": [
+            { "label": "The last look", "hash": "#winesburg-timeline?event=window" }
           ]
         }
       ]

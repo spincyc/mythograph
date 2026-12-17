@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 7,228 events and 1399 links each have a locator and at least one source. The 77 genealogies have 2416 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4828 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 7,382 events and 1408 links each have a locator and at least one source. The 77 genealogies have 2416 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4830 indexed stops.
 
 <!-- /guide -->
 
@@ -165,7 +165,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Book of Ser Marco Polo | [chronicle · 17](../data/marco-polo-timeline/geography.json) | — | [itinerary · Who stayed a year?](../data/marco-polo-itinerary/map.json) | — |
 | Martín Fierro | [chronicle · 15](../data/martin-fierro-timeline/geography.json) | — | [itinerary · Companions at the crossing](../data/martin-fierro-itinerary/map.json) | — |
 | Metamorphoses | [chronicle · 39](../data/metamorphoses-timeline/geography.json) | — | [board · Who names the bird?](../data/metamorphoses/map.json) | — |
-| Moll Flanders | [chronicle · 31](../data/moll-flanders-timeline/geography.json) | — | [itinerary · Eight years on either side](../data/moll-flanders-itinerary/map.json) | — |
+| Moll Flanders | [chronicle · 103](../data/moll-flanders-timeline/geography.json) | — | [itinerary · Eight years on either side](../data/moll-flanders-itinerary/map.json) | — |
 | Orlando Furioso | [chronicle · 91](../data/orlando-furioso-timeline/geography.json) | [28 / 4 / 14](../data/orlando-furioso-kin/geography.json) | [board · The borrowed face](../data/orlando-furioso-ring/map.json) | — |
 | Os Sertões | [chronicle · 103](../data/os-sertoes-timeline/geography.json) | — | [itinerary · Who reaches the square?](../data/os-sertoes-itinerary/map.json) | — |
 | Paradise Lost | [warp · narrative · 50](../data/paradise-lost-timeline/geography.json) | [25 / 6 / 14](../data/paradise-lost-kin/geography.json) | [board · One road, twice told](../data/paradise-lost-bridge/map.json) | — |
@@ -200,7 +200,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Under Heaven | [chronicle · 72](../data/under-heaven-timeline/geography.json) | [34 / 9 / 19](../data/under-heaven-kin/geography.json) | [board · The gift on paper](../data/under-heaven-letter/map.json) | — |
 | The War of the Worlds | [braid · 15](../data/war-worlds-timeline/geography.json) | — | [itinerary · Two houses, two waits](../data/war-worlds-itinerary/map.json) | — |
 | Water Margin | [chronicle · 72](../data/water-margin-timeline/geography.json) | [21 / 1 / 15](../data/water-margin-kin/geography.json) | [board · Chair and stone](../data/water-margin/map.json) | — |
-| Winesburg, Ohio | [warp · narrative · 15](../data/winesburg-timeline/geography.json) | — | [board · The bleeding fist](../data/winesburg/map.json) | — |
+| Winesburg, Ohio | [warp · narrative · 97](../data/winesburg-timeline/geography.json) | — | [board · The bleeding fist](../data/winesburg/map.json) | — |
 | Written on the Dark | [braid · 69](../data/written-on-the-dark-timeline/geography.json) | [36 / 6 / 27](../data/written-on-the-dark-kin/geography.json) | [board · After the laugh](../data/written-on-the-dark-score/map.json) | — |
 | Ysabel | [chronicle · 111](../data/ysabel-timeline/geography.json) | [14 / 2 / 16](../data/ysabel-kin/geography.json) | [board · What a year costs](../data/ysabel/map.json) | — |
 | The Decameron | [clock · 36](../data/decameron-timeline/geography.json) | — | [board · Dioneo’s bargain](../data/decameron/map.json) | — |

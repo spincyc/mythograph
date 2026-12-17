@@ -4,18 +4,18 @@
     "to": "Eagle office",
     "directed": true,
     "via": [
-      [845, 325],
+      [608.1, 234.2],
       "turn",
       "corner",
       "street"
     ]
   },
-  { "from": "Waterworks Pond", "to": "Beech grove", "directed": true, "via": [[343,757], [240,824]] },
-  { "from": "Kate’s house", "to": "Hay scales", "directed": true, "via": [[490,332]] },
-  { "from": "Hay scales", "to": "Trunion Pike", "directed": true, "via": [[164,332]] },
+  { "from": "Waterworks Pond", "to": "Beech grove", "directed": true, "via": [[261.7,532.3], [190.6,578.6]] },
+  { "from": "Kate’s house", "to": "Hay scales", "directed": true, "via": [[345.8,267.4]] },
+  { "from": "Hay scales", "to": "Trunion Pike", "directed": true, "via": [[138.2,267.4]] },
   { "from": "Trunion Pike", "to": "Ned Winters’ barn", "directed": true, "via": ["bend"] },
-  { "from": "Ned Winters’ barn", "to": "Gospel Hill", "directed": true, "via": [[220,542]] },
-  { "from": "Gospel Hill", "to": "Sucker Road", "directed": true, "via": [[451,534]] },
+  { "from": "Ned Winters’ barn", "to": "Gospel Hill", "directed": true, "via": [[176.8,384]] },
+  { "from": "Gospel Hill", "to": "Sucker Road", "directed": true, "via": [[336.2,378.5]] },
   {
     "from": "Sucker Road",
     "to": "Main Street",
@@ -30,8 +30,202 @@
     "via": [
       "street",
       "corner",
-      [1072, 824],
-      [1213, 824]
+      [764.7, 578.6],
+      [862, 578.6]
     ]
-  }
+  },
+  { "from": "Elizabeth’s room", "to": "George’s room", "directed": true, "via": [[973,152], [1041,152], [1136,152]] },
+  { "from": "George’s room", "to": "Hall corner", "directed": true, "via": [[1136,152]] },
+  { "from": "Hall corner", "to": "Elizabeth’s room", "directed": true, "via": [[1041,152], [973,152]] },
+  { "from": "Bentley farm", "to": "Elm Street", "directed": true, "via": [[704,812], [714,884]] },
+  {
+    "from": "Elm Street",
+    "to": "Field fence",
+    "directed": true,
+    "break": "Godliness II · David wanders for hours. His lost route through the storm has no recoverable turns."
+  },
+  { "from": "Field fence", "to": "Second road", "directed": true, "via": [[580,829], [581,720]] },
+  {
+    "from": "Second road",
+    "to": "Hardy house",
+    "directed": true,
+    "break": "Godliness II · The farmer gets David home. The narrator gives no route back to Elm Street."
+  },
+  { "from": "Bentley farm", "to": "Valley road", "directed": true, "via": [[732,804], [768,738], [897,738]] },
+  { "from": "Valley road", "to": "Wooded bank", "directed": true, "via": [[980,752], [1002,763]] },
+  { "from": "Wooded bank", "to": "Prayer in the trees", "directed": true, "via": [[1081,725], [1117,715]] },
+  { "from": "Prayer in the trees", "to": "Tree roots", "directed": true, "via": [[1244,713], [1273,755]] },
+  {
+    "from": "Tree roots",
+    "to": "Valley road",
+    "directed": true,
+    "break": "Godliness II · David falls in the forest and awakens back in the buggy. Jesse’s way back through the trees goes undescribed."
+  },
+  { "from": "Bentley farm", "to": "Sheep pasture", "directed": true, "via": [[732,804], [768,738], [812,738]] },
+  {
+    "from": "Sheep pasture",
+    "to": "Creek bridge",
+    "directed": true,
+    "via": [[812,738], [897,738], [937,750], [969,785]]
+  },
+  { "from": "Creek bridge", "to": "Wooded bank", "directed": true, "via": [[1018,813], [1025,766]] },
+  { "from": "Wooded bank", "to": "Brush clearing", "directed": true, "via": [[1094,780], [1135,787]] },
+  { "from": "Brush clearing", "to": "Shallows", "directed": true, "via": [[1118,839], [1105,855]] },
+  { "from": "Shallows", "to": "Creek road", "directed": true, "via": [[1066,887], [1023,890]] },
+  {
+    "from": "Main Street",
+    "to": "New Willard House",
+    "directed": true,
+    "via": [
+      "street",
+      "corner",
+      [764.7, 578.6],
+      [862, 578.6]
+    ]
+  },
+  {
+    "from": "New Willard House",
+    "to": "Hotel stairs",
+    "directed": true,
+    "break": "The hotel interior is enlarged above the station. The stairs join two different scales."
+  },
+  { "from": "Hotel stairs", "to": "Side window", "directed": true, "via": [[1228,152], [1307,152]] },
+  { "from": "Side window", "to": "George’s room", "directed": true, "via": [[1307,152], [1228,152], [1136,152]] },
+  {
+    "from": "George’s room",
+    "to": "Station yard",
+    "directed": true,
+    "break": "The Thinker · Seth takes the stairs and crosses a dusty street. The front door is on the exterior view."
+  },
+  {
+    "from": "Station yard",
+    "to": "Main Street",
+    "directed": true,
+    "via": [
+      [975, 512],
+      [975, 403],
+      [765, 403],
+      "corner",
+      "street"
+    ]
+  },
+  {
+    "from": "Main Street",
+    "to": "Buckeye Street",
+    "directed": true,
+    "via": [
+      "street",
+      "corner",
+      [765, 403],
+      [975, 403],
+      [1150, 403]
+    ]
+  },
+  { "from": "Buckeye Street", "to": "White house", "directed": true, "via": [[1150,306], [1240,306]] },
+  { "from": "Eagle office", "to": "Main Street", "directed": true, "via": ["street"] },
+  {
+    "from": "Main Street",
+    "to": "Hern’s Grocery",
+    "directed": true,
+    "via": [
+      "street",
+      "corner",
+      [765, 402],
+      [802, 340]
+    ]
+  },
+  {
+    "from": "Hern’s Grocery",
+    "to": "Cowley & Son",
+    "directed": true,
+    "break": "“Queer” · Three hours in unnamed residential streets intervene before Elmer returns to the shop."
+  },
+  {
+    "from": "Cowley & Son",
+    "to": "New Willard House",
+    "directed": true,
+    "via": [[1010,403], [975,403], [975,545], [942,578], [862,578]]
+  },
+  {
+    "from": "New Willard House",
+    "to": "Station platform",
+    "directed": true,
+    "via": [[862,578], [942,578], [975,545], [975,512], [1010,512]]
+  },
+  { "from": "Station platform", "to": "Eastbound freight", "directed": true, "via": [[1167,553], [1228,583]] },
+  { "from": "Hotel hallway", "to": "George’s room", "directed": true, "via": [[1136,152]] },
+  {
+    "from": "George’s room",
+    "to": "Station platform",
+    "directed": true,
+    "break": "Death · From the bedroom the narration cuts to George already outside walking the platform."
+  },
+  { "from": "Station platform", "to": "High school", "directed": true, "via": [[1238,503], [1251,478]] },
+  {
+    "from": "High school",
+    "to": "Main Street",
+    "directed": true,
+    "break": "Death · The account of Elizabeth’s last days interrupts George’s walk. We next see him coming home at dark."
+  },
+  {
+    "from": "Main Street",
+    "to": "George’s room",
+    "directed": true,
+    "break": "Death · George goes upstairs to brush his clothes before visiting his mother’s room."
+  },
+  { "from": "George’s room", "to": "Elizabeth’s room", "directed": true, "via": [[1136,152], [1041,152], [973,152]] },
+  { "from": "Elizabeth’s room", "to": "Hotel hallway", "directed": true, "via": [[973,152]] },
+  {
+    "from": "Hern’s Grocery",
+    "to": "Moyer’s barn",
+    "directed": true,
+    "break": "Sophistication · The grocery opens to a side street. The fair-night inset resumes where George hears the horsemen."
+  },
+  { "from": "Moyer’s barn", "to": "Vacant lot", "directed": true, "via": [[165,779]] },
+  { "from": "Vacant lot", "to": "Side street", "directed": true, "via": [[249,755], [307,772]] },
+  {
+    "from": "Side street",
+    "to": "Waterworks Pond",
+    "directed": true,
+    "break": "Sophistication · The two walk away together. The path they take up the hill passes the pond in the winter view."
+  },
+  {
+    "from": "Waterworks Pond",
+    "to": "Grandstand",
+    "directed": true,
+    "break": "Sophistication · The path climbs to the stand. The fairground is shown at a larger scale below the creek."
+  },
+  { "from": "Grandstand", "to": "Cornfield", "directed": true, "via": [[258,873]] },
+  { "from": "Cornfield", "to": "Waterworks Hill", "directed": true, "via": [[408,863]] },
+  {
+    "from": "George’s room",
+    "to": "New Willard House",
+    "directed": true,
+    "break": "The hotel interior is enlarged above the station. The stairs join two different scales."
+  },
+  {
+    "from": "New Willard House",
+    "to": "Main Street",
+    "directed": true,
+    "via": [
+      [862, 578.6],
+      [764.7, 578.6],
+      "corner",
+      "street"
+    ]
+  },
+  {
+    "from": "Main Street",
+    "to": "Trunion Pike",
+    "directed": true,
+    "break": "Departure · The text does not name the streets leading out to the pike."
+  },
+  { "from": "Trunion Pike", "to": "Two-mile stream", "directed": true, "via": [[60,248]] },
+  {
+    "from": "Two-mile stream",
+    "to": "Main Street",
+    "directed": true,
+    "break": "Departure · George retraces his walk in silence. No connecting streets are named on his return."
+  },
+  { "from": "Station platform", "to": "Westbound train", "directed": true, "via": [[1110,560], [1073,583]] }
 ]

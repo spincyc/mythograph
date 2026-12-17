@@ -1,263 +1,372 @@
 {
   "chart": "diagram",
-  "note": "Moll spends eight years in Virginia and another eight in Maryland. Her first stay ends with a damaged cargo. In the second she brings back £100 and lets James thank a cousin for her son’s care. Each bar starts at its own arrival. The Maryland bar looks back across the bay journeys. Steps in between give order alone. The cover’s eight years of transportation and Moll’s five-year term are separate claims (lines 33–37 and 10986–10995).",
-  "sources": ["https://www.gutenberg.org/cache/epub/370/pg370.txt"],
+  "note": "Moll spends eight years in Virginia and another eight in Maryland. Her first stay ends with a damaged cargo. In the second she brings back £100 and calls her son a cousin when she accounts for the money to James. Each bar starts at its own arrival. The Maryland bar looks back across the bay journeys. Steps give order alone. The final panel goes back within the second stay before following Moll to England. The cover’s eight years of transportation and Moll’s five-year term are separate claims (lines 33–37 and 10986–10995).",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/370/pg370.txt",
+    "Daniel Defoe, Moll Flanders, Gutenberg 370, lines 259–305 · Moll’s account of the separation and the parish officers",
+    "Daniel Defoe, Moll Flanders, Gutenberg 370, lines 2053–2745 · The Colchester marriage, London and the captain’s cousin",
+    "Daniel Defoe, Moll Flanders, Gutenberg 370, lines 2914–3732 · A third wedding, the pirate boarding and the eight years in Virginia",
+    "Daniel Defoe, Moll Flanders, Gutenberg 370, lines 3734–3774 · Kinsdale, the landing in Wales and the Bristol cargo",
+    "Daniel Defoe, Moll Flanders, Gutenberg 370, lines 5108–6752 · The Lancashire and Brickhill marriages and the bank clerk’s death",
+    "Daniel Defoe, Moll Flanders, Gutenberg 370, lines 6816–10353 · The first bundle, a return to Newgate and the reprieve",
+    "Daniel Defoe, Moll Flanders, Gutenberg 370, lines 10426–11061 · The two tellings of boarding and the unequal conditions of transportation",
+    "Daniel Defoe, Moll Flanders, Gutenberg 370, lines 11245–11292 · Gravesend, 10 April in the Downs and the second sailing from Ireland",
+    "Daniel Defoe, Moll Flanders, Gutenberg 370, lines 11293–11374 · The planter’s certificate and Mrs Owen’s identifications",
+    "Daniel Defoe, Moll Flanders, Gutenberg 370, lines 11621–11684 · The sloop, Philip’s Point and the Quaker’s directions",
+    "Daniel Defoe, Moll Flanders, Gutenberg 370, lines 11702–11953 · The creek, the will, the first silver and Humphrey’s sloop",
+    "Daniel Defoe, Moll Flanders, Gutenberg 370, lines 12018–12067 · The Maryland retrospective, the second visit to the son and the separate returns"
+  ],
   "archetype": "itinerary",
   "kicker": "Daniel Defoe · Moll Flanders",
-  "subtitle": "Two stays and the journeys between",
-  "edition": "Gutenberg 370 · lines 3046–12022",
+  "subtitle": "Two stays and the journeys around them",
+  "edition": "Gutenberg 370 · lines 259–12067",
   "spec": {
     "title": "Eight years on either side",
     "work": "Moll Flanders",
     "ordinate": "stop-sequence",
     "stations": [
       {
+        "id": "at-prison",
+        "name": "Newgate",
+        "sublabel": "Her mother leaves",
+        "row": 1,
+        "note": "Lines 259–280, 9684–9688 · Her mother leaves"
+      },
+      {
+        "id": "at-town",
+        "name": "Colchester",
+        "sublabel": "Parish care",
+        "row": 2,
+        "note": "Lines 289–305, 2053–2060 · Parish care"
+      },
+      {
+        "id": "at-redriff",
+        "name": "Redriff",
+        "sublabel": "The captain’s wife",
+        "row": 3,
+        "note": "Lines 2101–2114, 2269–2272, 2495–2504, 2727–2745, 2914–2936 · The captain’s wife"
+      },
+      {
         "id": "at-york",
         "name": "York River",
         "sublabel": "Her third husband",
-        "row": 1,
-        "note": "Lines 3046–3053, 3730–3732 · Moll arrives with her third husband. When she leaves him in August she says she has spent eight years in Virginia."
+        "row": 4,
+        "note": "Lines 3034–3053, 3730–3732 · Her third husband"
       },
       {
         "id": "at-ireland",
         "name": "Kinsdale",
         "sublabel": "About thirteen days",
-        "row": 2,
-        "note": "Lines 3734–3741 · They reach the English coast in thirty-two days but a storm drives them to Ireland. Moll gives the port as Kinsdale and the stay as about thirteen days."
+        "row": 5,
+        "note": "Lines 3734–3741 · About thirteen days"
       },
       {
         "id": "at-haven",
         "name": "Milford Haven",
         "sublabel": "The ship goes on",
-        "row": 3,
-        "note": "Lines 3740–3748 · The ship puts in at Milford Haven. Moll takes her clothes, papers and money ashore. The damaged vessel is bound for Bristol."
+        "row": 6,
+        "note": "Lines 3740–3748 · The ship goes on"
       },
       {
         "id": "at-london",
         "name": "London",
         "sublabel": "News of the cargo",
-        "row": 4,
-        "note": "Lines 3750–3754 · It takes her about three weeks to reach London. Here she hears that the ship has made Bristol with much of the cargo spoiled."
+        "row": 7,
+        "note": "Lines 3750–3754 · News of the cargo"
       },
       {
         "id": "at-bristol",
         "name": "Bristol",
         "sublabel": "The ship’s port",
-        "row": 5,
-        "note": "Lines 3768–3770 · The damaged goods bring Moll to Bristol by a different route from the ship."
+        "row": 8,
+        "note": "Lines 3768–3770 · The ship’s port"
       },
       {
         "id": "at-bath",
         "name": "Bath",
         "sublabel": "A diversion",
-        "row": 6,
-        "note": "Lines 3769–3774 · Moll takes a diversion to Bath while tending to her business in Bristol."
+        "row": 9,
+        "note": "Lines 3769–3774 · A diversion"
       },
       {
         "id": "at-thames",
         "name": "The Thames",
         "sublabel": "Bugby’s Hole",
-        "row": 7,
-        "note": "Lines 10426–10442, 10986–10995, 11048–11057, 11245–11248 · Years later, James goes aboard under guard. Moll waits three weeks aboard. Her earlier boarding story anticipates this voyage. Moll names a five-year term for herself and a lifetime ban on return for James."
+        "row": 10,
+        "note": "Lines 10426–10442, 10986–10995, 11048–11057, 11245–11248 · Bugby’s Hole"
       },
       {
         "id": "at-gravesend",
         "name": "Gravesend",
         "sublabel": "About ten days",
-        "row": 8,
-        "note": "Lines 11245–11252, 11266–11270 · The ship lies here for about ten more days. The couple spend one night ashore and return in the morning."
+        "row": 11,
+        "note": "Lines 11245–11252, 11266–11270 · About ten days"
       },
       {
         "id": "at-downs",
         "name": "The Downs",
         "sublabel": "10 April",
-        "row": 9,
-        "note": "Lines 11272–11281 · They part from the governess in the Downs and sail on 10 April. The gale interrupts the Atlantic passage."
+        "row": 12,
+        "note": "Lines 11272–11281 · 10 April"
       },
       {
         "id": "at-bay",
         "name": "An Irish bay",
         "sublabel": "At most five days",
-        "row": 10,
-        "note": "Lines 11278–11292 · The ship anchors near a river whose name Moll cannot remember. They stay no more than five days. The count of forty-two days begins when they sail again."
+        "row": 13,
+        "note": "Lines 11278–11292 · At most five days"
       },
       {
         "id": "at-coast",
         "name": "Virginia coast",
         "sublabel": "42 days from Ireland",
-        "row": 11,
-        "note": "Lines 11289–11313 · Moll ends the count at the Virginia coast. A planter buys the pair in a formal sale and gives them papers releasing them from his service."
+        "row": 14,
+        "note": "Lines 11289–11313 · 42 days from Ireland"
       },
       {
         "id": "at-potomac",
         "name": "Potomac",
         "sublabel": "The first plan",
-        "row": 12,
-        "note": "Lines 11321–11337, 11345–11374 · They change their minds about settling here. Moll sees Humphrey and his father near the landing and lets them pass without identifying herself."
+        "row": 15,
+        "note": "Lines 11321–11337, 11345–11374 · The first plan"
       },
       {
         "id": "at-point",
         "name": "Philip’s Point?",
         "sublabel": "Carolina ship gone",
-        "row": 13,
-        "note": "Lines 11621–11628, 11639–11652 · They cross to Maryland by sloop in five days. The Carolina ship left three days earlier. Moll is unsure of the name Philip’s Point."
+        "row": 16,
+        "note": "Lines 11621–11628, 11639–11652 · Carolina ship gone"
       },
       {
         "id": "at-farm",
         "name": "Maryland",
         "sublabel": "With the Quaker",
-        "row": 14,
-        "note": "Lines 11659–11684 · They buy an English woman and a Black man. Neither is named. The Quaker directs the clearing of nearly fifty acres that year, partly enclosed. Little goes to tobacco. Corn and garden produce help feed the workers."
+        "row": 17,
+        "note": "Lines 11659–11684 · With the Quaker"
       },
       {
         "id": "at-creek",
         "name": "Rappahannock",
         "sublabel": "By an unnamed creek",
-        "row": 15,
-        "note": "Lines 11702–11708, 11835–11843, 11910–11926 · She comes up the Rappahannock and a creek to reach the family. During a stay of about five weeks Humphrey pays her £100 from the York River estate."
+        "row": 18,
+        "note": "Lines 11702–11708, 11835–11843, 11910–11926 · By an unnamed creek"
+      },
+      {
+        "id": "at-landing",
+        "name": "Virginia landing",
+        "sublabel": "Port unnamed",
+        "row": 19,
+        "note": "Lines 12024–12028 · Port unnamed"
+      },
+      {
+        "id": "at-england",
+        "name": "England",
+        "sublabel": "James comes later",
+        "row": 20,
+        "note": "Lines 12057–12067 · James comes later"
       }
     ],
     "panels": [
+      { "id": "before", "label": "Origins", "unit": "step" },
       { "id": "first", "label": "Virginia", "unit": "year" },
       { "id": "east", "label": "Homeward", "unit": "step" },
       { "id": "west", "label": "Transport", "unit": "step" },
       { "id": "water", "label": "The bay", "unit": "step" },
-      { "id": "last", "label": "Maryland", "unit": "year" }
+      { "id": "last", "label": "Maryland", "unit": "year" },
+      { "id": "close", "label": "Return", "unit": "step" }
     ],
     "samples": [
+      {
+        "id": "birth",
+        "stationId": "at-prison",
+        "place": "Newgate",
+        "row": 1,
+        "kind": "stop",
+        "label": "Separated",
+        "panelId": "before",
+        "unit": "step",
+        "clock": "Origins",
+        "travelerId": "moll",
+        "order": 1,
+        "position": 1,
+        "evidence": "primary",
+        "books": ["Moll Flanders"],
+        "locator": "Lines 259–280, 9684–9688",
+        "note": "Moll recalls Newgate as her birthplace. Her mother’s transportation leaves her in England, dependent on others whose movements she cannot reconstruct.",
+        "refs": [0, 1, 6]
+      },
+      {
+        "id": "parish",
+        "stationId": "at-town",
+        "place": "Colchester",
+        "row": 2,
+        "kind": "stop",
+        "label": "In Essex",
+        "panelId": "before",
+        "unit": "step",
+        "clock": "Origins",
+        "travelerId": "moll",
+        "order": 2,
+        "position": 2,
+        "evidence": "primary",
+        "books": ["Moll Flanders"],
+        "locator": "Lines 289–305, 2053–2060",
+        "note": "Colchester takes responsibility for the child. She remembers a parting from her travelling companions, but who left whom remains uncertain. Here she grows up and marries Robin.",
+        "refs": [0, 1, 2],
+        "uncertain": true
+      },
+      {
+        "id": "match",
+        "stationId": "at-redriff",
+        "place": "Redriff",
+        "row": 3,
+        "kind": "stop",
+        "label": "A new cousin",
+        "panelId": "before",
+        "unit": "step",
+        "clock": "Origins",
+        "travelerId": "moll",
+        "order": 3,
+        "position": 3,
+        "evidence": "primary",
+        "books": ["Moll Flanders"],
+        "locator": "Lines 2101–2114, 2269–2272, 2495–2504, 2727–2745, 2914–2936",
+        "note": "Moll helps a friend secure a husband at Redriff. Later the two women pose as cousins elsewhere. The captain repeats his wife’s claims about Moll’s wealth. She names no port for her first voyage.",
+        "refs": [0, 2, 3]
+      },
       {
         "id": "virginia",
         "stationId": "at-york",
         "place": "York River",
-        "row": 1,
+        "row": 4,
         "kind": "dwell",
         "label": "Eight years",
         "panelId": "first",
         "unit": "year",
         "clock": "Virginia",
         "travelerId": "moll",
-        "order": 1,
+        "order": 4,
         "position": 0,
         "evidence": "primary",
         "books": ["Moll Flanders"],
-        "locator": "Lines 3046–3053, 3730–3732",
-        "note": "Moll arrives with her third husband. When she leaves him in August she says she has spent eight years in Virginia.",
-        "refs": [0],
+        "locator": "Lines 3034–3053, 3730–3732",
+        "note": "Two storms and a pirate boarding interrupt a passage for which neither spouse kept a journal. Moll arrives with her third husband. When she leaves him in August she says she has spent eight years in Virginia.",
+        "refs": [0, 3],
         "end": 8
       },
       {
         "id": "kinsdale",
         "stationId": "at-ireland",
         "place": "Kinsdale",
-        "row": 2,
+        "row": 5,
         "kind": "arrival",
         "label": "Storms intervene",
         "panelId": "east",
         "unit": "step",
         "clock": "Homeward",
         "travelerId": "moll",
-        "order": 2,
+        "order": 5,
         "position": 1,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 3734–3741",
         "note": "They reach the English coast in thirty-two days but a storm drives them to Ireland. Moll gives the port as Kinsdale and the stay as about thirteen days.",
-        "refs": [0]
+        "refs": [0, 4]
       },
       {
         "id": "ashore",
         "stationId": "at-haven",
         "place": "Milford Haven",
-        "row": 3,
+        "row": 6,
         "kind": "arrival",
         "label": "Moll gets off",
         "panelId": "east",
         "unit": "step",
         "clock": "Homeward",
         "travelerId": "moll",
-        "order": 3,
+        "order": 6,
         "position": 2,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 3740–3748",
         "note": "The ship puts in at Milford Haven. Moll takes her clothes, papers and money ashore. The damaged vessel is bound for Bristol.",
-        "refs": [0]
+        "refs": [0, 4]
       },
       {
         "id": "report",
         "stationId": "at-london",
         "place": "London",
-        "row": 4,
+        "row": 7,
         "kind": "arrival",
         "label": "Spoiled cargo",
         "panelId": "east",
         "unit": "step",
         "clock": "Homeward",
         "travelerId": "moll",
-        "order": 4,
+        "order": 7,
         "position": 3,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 3750–3754",
         "note": "It takes her about three weeks to reach London. Here she hears that the ship has made Bristol with much of the cargo spoiled.",
-        "refs": [0]
+        "refs": [0, 4]
       },
       {
         "id": "goods",
         "stationId": "at-bristol",
         "place": "Bristol",
-        "row": 5,
+        "row": 8,
         "kind": "stop",
         "label": "After her goods",
         "panelId": "east",
         "unit": "step",
         "clock": "Homeward",
         "travelerId": "moll",
-        "order": 5,
+        "order": 8,
         "position": 4,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 3768–3770",
         "note": "The damaged goods bring Moll to Bristol by a different route from the ship.",
-        "refs": [0]
+        "refs": [0, 4]
       },
       {
         "id": "pleasure",
         "stationId": "at-bath",
         "place": "Bath",
-        "row": 6,
+        "row": 9,
         "kind": "stop",
         "label": "A side trip",
         "panelId": "east",
         "unit": "step",
         "clock": "Homeward",
         "travelerId": "moll",
-        "order": 6,
+        "order": 9,
         "position": 5,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 3769–3774",
         "note": "Moll takes a diversion to Bath while tending to her business in Bristol.",
-        "refs": [0]
+        "refs": [0, 4]
       },
       {
         "id": "transport",
         "stationId": "at-thames",
         "place": "The Thames",
-        "row": 7,
+        "row": 10,
         "kind": "departure",
         "label": "With James",
         "panelId": "west",
         "unit": "step",
         "clock": "Transport",
         "travelerId": "moll",
-        "order": 7,
+        "order": 10,
         "position": 1,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 10426–10442, 10986–10995, 11048–11057, 11245–11248",
-        "note": "Years later, James goes aboard under guard. Moll waits three weeks aboard. Her earlier boarding story anticipates this voyage. Moll names a five-year term for herself and a lifetime ban on return for James.",
-        "refs": [0],
+        "note": "Moll waits aboard three weeks before James arrives under guard. Her earlier boarding story anticipates this voyage. Moll names a five-year term for herself and a lifetime ban on return for James.",
+        "refs": [0, 7, 8],
         "breakBefore": true,
         "breakLabel": "Years later"
       },
@@ -265,310 +374,413 @@
         "id": "shore",
         "stationId": "at-gravesend",
         "place": "Gravesend",
-        "row": 8,
+        "row": 11,
         "kind": "stop",
         "label": "A night ashore",
         "panelId": "west",
         "unit": "step",
         "clock": "Transport",
         "travelerId": "moll",
-        "order": 8,
+        "order": 11,
         "position": 2,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 11245–11252, 11266–11270",
         "note": "The ship lies here for about ten more days. The couple spend one night ashore and return in the morning.",
-        "refs": [0]
+        "refs": [0, 8]
       },
       {
         "id": "farewell",
         "stationId": "at-downs",
         "place": "The Downs",
-        "row": 9,
+        "row": 12,
         "kind": "departure",
         "label": "They sail",
         "panelId": "west",
         "unit": "step",
         "clock": "Transport",
         "travelerId": "moll",
-        "order": 9,
+        "order": 12,
         "position": 3,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 11272–11281",
         "note": "They part from the governess in the Downs and sail on 10 April. The gale interrupts the Atlantic passage.",
-        "refs": [0]
+        "refs": [0, 8]
       },
       {
         "id": "restart",
         "stationId": "at-bay",
         "place": "An Irish bay",
-        "row": 10,
+        "row": 13,
         "kind": "departure",
         "label": "Sail again",
         "panelId": "west",
         "unit": "step",
         "clock": "Transport",
         "travelerId": "moll",
-        "order": 10,
+        "order": 13,
         "position": 4,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 11278–11292",
         "note": "The ship anchors near a river whose name Moll cannot remember. They stay no more than five days. The count of forty-two days begins when they sail again.",
-        "refs": [0]
+        "refs": [0, 8]
       },
       {
         "id": "crossing",
         "stationId": "at-coast",
         "place": "Virginia coast",
-        "row": 11,
+        "row": 14,
         "kind": "arrival",
         "label": "After 42 days",
         "panelId": "west",
         "unit": "step",
         "clock": "Transport",
         "travelerId": "moll",
-        "order": 11,
+        "order": 14,
         "position": 5,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 11289–11313",
         "note": "Moll ends the count at the Virginia coast. A planter buys the pair in a formal sale and gives them papers releasing them from his service.",
-        "refs": [0]
+        "refs": [0, 8, 9]
       },
       {
         "id": "potomac",
         "stationId": "at-potomac",
         "place": "Potomac",
-        "row": 12,
+        "row": 15,
         "kind": "stop",
         "label": "No settlement",
         "panelId": "west",
         "unit": "step",
         "clock": "Transport",
         "travelerId": "moll",
-        "order": 12,
+        "order": 15,
         "position": 6,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 11321–11337, 11345–11374",
         "note": "They change their minds about settling here. Moll sees Humphrey and his father near the landing and lets them pass without identifying herself.",
-        "refs": [0]
+        "refs": [0, 9]
       },
       {
         "id": "late",
         "stationId": "at-point",
         "place": "Philip’s Point?",
-        "row": 13,
+        "row": 16,
         "kind": "arrival",
         "label": "Five days’ sail",
         "panelId": "water",
         "unit": "step",
         "clock": "The bay",
         "travelerId": "moll",
-        "order": 13,
+        "order": 16,
         "position": 1,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 11621–11628, 11639–11652",
         "note": "They cross to Maryland by sloop in five days. The Carolina ship left three days earlier. Moll is unsure of the name Philip’s Point.",
-        "refs": [0]
+        "refs": [0, 10]
       },
       {
         "id": "land",
         "stationId": "at-farm",
         "place": "Maryland",
-        "row": 14,
+        "row": 17,
         "kind": "stop",
         "label": "The land",
         "panelId": "water",
         "unit": "step",
         "clock": "The bay",
         "travelerId": "moll",
-        "order": 14,
+        "order": 17,
         "position": 2,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 11659–11684",
         "note": "They buy an English woman and a Black man. Neither is named. The Quaker directs the clearing of nearly fifty acres that year, partly enclosed. Little goes to tobacco. Corn and garden produce help feed the workers.",
-        "refs": [0],
+        "refs": [0, 10],
         "visit": 1
       },
       {
         "id": "payment",
         "stationId": "at-creek",
         "place": "Rappahannock",
-        "row": 15,
+        "row": 18,
         "kind": "stop",
         "label": "£100 · son",
         "panelId": "water",
         "unit": "step",
         "clock": "The bay",
         "travelerId": "moll",
-        "order": 15,
+        "order": 18,
         "position": 3,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 11702–11708, 11835–11843, 11910–11926",
         "note": "She comes up the Rappahannock and a creek to reach the family. During a stay of about five weeks Humphrey pays her £100 from the York River estate.",
-        "refs": [0]
+        "refs": [0, 11]
       },
       {
         "id": "home",
         "stationId": "at-farm",
         "place": "Maryland",
-        "row": 14,
+        "row": 17,
         "kind": "arrival",
         "label": "£100 · cousin",
         "panelId": "water",
         "unit": "step",
         "clock": "The bay",
         "travelerId": "moll",
-        "order": 16,
+        "order": 19,
         "position": 4,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 11924–11953",
         "note": "She returns in two days. Moll shows James £100 in silver. He hears that her cousin manages the estate.",
-        "refs": [0],
+        "refs": [0, 11],
         "visit": 2
       },
       {
         "id": "maryland",
         "stationId": "at-farm",
         "place": "Maryland",
-        "row": 14,
+        "row": 17,
         "kind": "dwell",
         "label": "Eight years",
         "panelId": "last",
         "unit": "year",
         "clock": "Maryland",
         "travelerId": "moll",
-        "order": 17,
+        "order": 20,
         "position": 0,
         "evidence": "primary",
         "books": ["Moll Flanders"],
         "locator": "Lines 12018–12022",
         "note": "Moll looks back over eight years on the new plantation. This includes the crossings just described. The account then returns to an earlier visit for another year’s income (lines 12024–12036).",
-        "refs": [0],
+        "refs": [0, 12],
         "end": 8,
         "breakLabel": "Whole stay"
+      },
+      {
+        "id": "news",
+        "stationId": "at-landing",
+        "place": "Virginia landing",
+        "row": 19,
+        "kind": "arrival",
+        "label": "A death",
+        "panelId": "close",
+        "unit": "step",
+        "clock": "Return",
+        "travelerId": "moll",
+        "order": 21,
+        "position": 1,
+        "evidence": "primary",
+        "books": ["Moll Flanders"],
+        "locator": "Lines 12024–12028",
+        "note": "A year after her earlier return to Maryland, Moll crosses to collect the next payment. At the landing she hears of her brother’s death. She gives no river for this approach.",
+        "refs": [0, 12],
+        "breakBefore": true,
+        "breakLabel": "Looking back"
+      },
+      {
+        "id": "consignment",
+        "stationId": "at-farm",
+        "place": "Maryland",
+        "row": 17,
+        "kind": "arrival",
+        "label": "A guest",
+        "panelId": "close",
+        "unit": "step",
+        "clock": "Return",
+        "travelerId": "moll",
+        "order": 22,
+        "position": 2,
+        "evidence": "primary",
+        "books": ["Moll Flanders"],
+        "locator": "Lines 12027–12043",
+        "note": "Humphrey receives her in his own house and sends her home with another £100. He accepts an invitation to visit and is there when the shipment from England arrives. She lets him think the goods belong to James.",
+        "refs": [0, 12],
+        "visit": 3
+      },
+      {
+        "id": "finish",
+        "stationId": "at-england",
+        "place": "England",
+        "row": 20,
+        "kind": "arrival",
+        "label": "Moll first",
+        "panelId": "close",
+        "unit": "step",
+        "clock": "Return",
+        "travelerId": "moll",
+        "order": 23,
+        "position": 3,
+        "evidence": "primary",
+        "books": ["Moll Flanders"],
+        "locator": "Lines 12057–12067",
+        "note": "Moll returns to England first. James follows despite the lifetime restriction she reported. The memoir gives no explanation. Both are alive when they resolve to live penitently. She once meant to go back to him. She dates the writing to 1683.",
+        "refs": [0, 12]
       }
     ],
     "legs": [
       {
+        "from": "birth",
+        "to": "parish",
+        "locator": "Lines 259–280, 9684–9688 · Lines 289–305, 2053–2060",
+        "refs": [0, 1, 6, 2],
+        "note": "Moll cannot trace the route between a relative’s care and the company she left at Colchester."
+      },
+      {
+        "from": "parish",
+        "to": "match",
+        "locator": "Lines 289–305, 2053–2060 · Lines 2101–2114, 2269–2272, 2495–2504, 2727–2745, 2914–2936",
+        "refs": [0, 1, 2, 3],
+        "note": "By the time of the elder brother’s wedding Moll and Robin have moved to London. The other marriage, to the draper, and a flight into the Mint intervene before Redriff."
+      },
+      {
+        "from": "match",
+        "to": "virginia",
+        "locator": "Lines 2101–2114, 2269–2272, 2495–2504, 2727–2745, 2914–2936 · Lines 3034–3053, 3730–3732",
+        "refs": [0, 2, 3],
+        "note": "The husband who expected £1,500 takes household furniture and trading stock aboard. Neither spouse can supply a dated itinerary."
+      },
+      {
         "from": "virginia",
         "to": "kinsdale",
-        "locator": "Lines 3046–3053, 3730–3732 · Lines 3734–3741",
-        "refs": [0],
-        "note": "They reach the English coast in thirty-two days but a storm drives them to Ireland. Moll gives the port as Kinsdale and the stay as about thirteen days."
+        "locator": "Lines 3034–3053, 3730–3732 · Lines 3734–3741",
+        "refs": [0, 3, 4],
+        "note": "The August departure starts the homeward voyage. Thirty-two days measure only the first reach to England."
       },
       {
         "from": "kinsdale",
         "to": "ashore",
         "locator": "Lines 3734–3741 · Lines 3740–3748",
-        "refs": [0],
-        "note": "The ship puts in at Milford Haven. Moll takes her clothes, papers and money ashore. The damaged vessel is bound for Bristol."
+        "refs": [0, 4],
+        "note": "With the passengers refreshed, the ship sails again. Damage to the mast helps explain why Moll will go no farther by sea."
       },
       {
         "from": "ashore",
         "to": "report",
         "locator": "Lines 3740–3748 · Lines 3750–3754",
-        "refs": [0],
-        "note": "It takes her about three weeks to reach London. Here she hears that the ship has made Bristol with much of the cargo spoiled."
+        "refs": [0, 4],
+        "note": "The passenger takes her papers to London and learns there how much worse the goods fared on the way to Bristol."
       },
       {
         "from": "report",
         "to": "goods",
         "locator": "Lines 3750–3754 · Lines 3768–3770",
-        "refs": [0],
-        "note": "The damaged goods bring Moll to Bristol by a different route from the ship."
+        "refs": [0, 4],
+        "note": "Moll doubles back to the west to attend to the cargo. Her journey from London follows the report of the ship’s arrival."
       },
       {
         "from": "goods",
         "to": "pleasure",
         "locator": "Lines 3768–3770 · Lines 3769–3774",
-        "refs": [0],
-        "note": "Moll takes a diversion to Bath while tending to her business in Bristol."
+        "refs": [0, 4],
+        "note": "The need to visit Bristol gives her an opportunity to try a change of scene."
       },
       {
         "from": "pleasure",
         "to": "transport",
-        "locator": "Lines 3769–3774 · Lines 10426–10442, 10986–10995, 11048–11057, 11245–11248",
-        "refs": [0],
-        "note": "Years later, James goes aboard under guard. Moll waits three weeks aboard. Her earlier boarding story anticipates this voyage. Moll names a five-year term for herself and a lifetime ban on return for James.",
+        "locator": "Lines 3769–3774 · Lines 5108–5111, 6548–6553, 6735–6752, 6816–6832, 10095–10100, 10261–10266 · Lines 10426–10442, 10986–10995, 11048–11057, 11245–11248",
+        "refs": [0, 4, 5, 6, 7, 8],
+        "note": "Two later marriages, widowhood, theft and a reprieve separate the pleasure trip from the ship in the Thames.",
         "uncertain": true
       },
       {
         "from": "transport",
         "to": "shore",
         "locator": "Lines 10426–10442, 10986–10995, 11048–11057, 11245–11248 · Lines 11245–11252, 11266–11270",
-        "refs": [0],
-        "note": "The ship lies here for about ten more days. The couple spend one night ashore and return in the morning."
+        "refs": [0, 7, 8],
+        "note": "Leaving Bugby’s Hole starts the river passage after a wait for James aboard ship."
       },
       {
         "from": "shore",
         "to": "farewell",
         "locator": "Lines 11245–11252, 11266–11270 · Lines 11272–11281",
-        "refs": [0],
-        "note": "They part from the governess in the Downs and sail on 10 April. The gale interrupts the Atlantic passage."
+        "refs": [0, 8],
+        "note": "The governess shares this last part of the voyage with them. She returns in the company of the captain’s wife."
       },
       {
         "from": "farewell",
         "to": "restart",
         "locator": "Lines 11272–11281 · Lines 11278–11292",
-        "refs": [0],
-        "note": "The ship anchors near a river whose name Moll cannot remember. They stay no more than five days. The count of forty-two days begins when they sail again."
+        "refs": [0, 8],
+        "note": "The ship sails in an easterly wind from the Downs. A subsequent gale drives it to shelter in Ireland."
       },
       {
         "from": "restart",
         "to": "crossing",
         "locator": "Lines 11278–11292 · Lines 11289–11313",
-        "refs": [0],
-        "note": "Moll ends the count at the Virginia coast. A planter buys the pair in a formal sale and gives them papers releasing them from his service."
+        "refs": [0, 8, 9],
+        "note": "Provisioning in Ireland precedes the renewed departure. The Atlantic count ends on reaching the coast."
       },
       {
         "from": "crossing",
         "to": "potomac",
         "locator": "Lines 11289–11313 · Lines 11321–11337, 11345–11374",
-        "refs": [0],
-        "note": "They change their minds about settling here. Moll sees Humphrey and his father near the landing and lets them pass without identifying herself."
+        "refs": [0, 8, 9],
+        "note": "Moll supplies the destination of the ship but withholds the settlement. No extra duration attaches to the move upriver."
       },
       {
         "from": "potomac",
         "to": "late",
         "locator": "Lines 11321–11337, 11345–11374 · Lines 11621–11628, 11639–11652",
-        "refs": [0],
-        "note": "They cross to Maryland by sloop in five days. The Carolina ship left three days earlier. Moll is unsure of the name Philip’s Point."
+        "refs": [0, 9, 10],
+        "note": "Their sloop carries all their belongings down the Potomac and across the Chesapeake. Moll leaves the last stretches unnamed."
       },
       {
         "from": "late",
         "to": "land",
         "locator": "Lines 11621–11628, 11639–11652 · Lines 11659–11684",
-        "refs": [0],
-        "note": "They buy an English woman and a Black man. Neither is named. The Quaker directs the clearing of nearly fifty acres that year, partly enclosed. Little goes to tobacco. Corn and garden produce help feed the workers."
+        "refs": [0, 10],
+        "note": "Without shelter for their goods at the landing, the pair accept the Quaker’s offer to go on with them."
       },
       {
         "from": "land",
         "to": "payment",
         "locator": "Lines 11659–11684 · Lines 11702–11708, 11835–11843, 11910–11926",
-        "refs": [0],
-        "note": "She comes up the Rappahannock and a creek to reach the family. During a stay of about five weeks Humphrey pays her £100 from the York River estate."
+        "refs": [0, 10, 11],
+        "note": "On this crossing Moll approaches the family by a different river and a navigable creek behind the plantation."
       },
       {
         "from": "payment",
         "to": "home",
         "locator": "Lines 11702–11708, 11835–11843, 11910–11926 · Lines 11924–11953",
-        "refs": [0],
-        "note": "She returns in two days. Moll shows James £100 in silver. He hears that her cousin manages the estate."
+        "refs": [0, 11],
+        "note": "Moll declines Humphrey’s company but accepts the use of his sloop for the return to the Quaker’s."
       },
       {
         "from": "home",
         "to": "maryland",
         "locator": "Lines 11924–11953 · Lines 12018–12022",
-        "refs": [0],
-        "note": "Moll looks back over eight years on the new plantation. This includes the crossings just described. The account then returns to an earlier visit for another year’s income (lines 12024–12036)."
+        "refs": [0, 11, 12],
+        "note": "The eight-year estimate looks back across the previous steps. The repeated row denotes a change of scale."
+      },
+      {
+        "from": "maryland",
+        "to": "news",
+        "locator": "Lines 12018–12022 · Lines 12024–12028",
+        "refs": [0, 12],
+        "note": "The narrative returns to a point inside those eight years. A landing brings fresh news of the family.",
+        "uncertain": true
+      },
+      {
+        "from": "news",
+        "to": "consignment",
+        "locator": "Lines 12024–12028 · Lines 12027–12043",
+        "refs": [0, 12],
+        "note": "Humphrey sends Moll home with gifts. The next traveller across the bay is her son, at the couple’s invitation."
+      },
+      {
+        "from": "consignment",
+        "to": "finish",
+        "locator": "Lines 12027–12043 · Lines 12057–12067",
+        "refs": [0, 12],
+        "note": "Moll leaves first, intending to return. James settles their affairs and asks her to remain in England."
       }
     ],
     "travelers": [
@@ -580,6 +792,9 @@
       }
     ],
     "colophon": "Read the steps in order. Each eight-year bar measures a separate stay.",
-    "notes": ["Lines 11289–11292 · The 42 days start off Ireland.", "Lines 11924–11953 · The silver returns in two days."]
+    "notes": [
+      "Lines 11289–11292 · The 42 days start off Ireland.",
+      "Lines 11924–12067 · The silver returns in two days. P6 covers eight years in Maryland. P7 looks back to a second payment, then follows Moll to England."
+    ]
   }
 }

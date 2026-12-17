@@ -34,10 +34,14 @@ test("The printed and reconstructed years stay apart from the birthday", () => {
 
 test("Two reports at the proposed bridge give way to the sound of threshing and singing", () => {
   const reader = loadReader();
+  const comparisons = {
+    bridge: [1, 2], cricket: [1, 5], ground: [1], song: [1, 3], forgotten: [1, 5],
+    race: [5], salad: [1, 2], vigil: [1, 4, 5],
+  };
   for (const mark of outing.geography.spec.filter(m => m.id)) {
     checkRoute(reader, outing, "#pillow-book-cuckoos?item=" + mark.id, mark.id);
     assert.match(mark.locator, /L\d+–\d+/);
-    assert.deepEqual(mark.refs, [0]);
+    assert.deepEqual(mark.refs, [0, ...(comparisons[mark.id] || [])], mark.id);
   }
   assert.match(item("bridge").note, /proposes.*No one says they reached it/);
   assert.equal(item("cricket").line, "dashed");
@@ -46,4 +50,41 @@ test("Two reports at the proposed bridge give way to the sound of threshing and 
   assert.match(item("song").note, /Two turn the machine.*never says the birds fall silent/);
   assert.match(item("letter").note, /spray he took from the carriage/);
   assert.match(item("salad").note, /Shōnagon adds the beginning/);
+});
+
+test("The suggested bridge and the month-four festival stay off the carriage route", () => {
+  const reader = loadReader();
+  const trip = reader.findVisit(house, "outing/palace").route;
+  assert.deepEqual(trip.stops, ["Palace", "Riding ground", "Road to Kamo", "Akinobu’s house", "First Ward", "Eastern Gate", "Palace"]);
+  assert.match(trip.visits[0].note, /suggest.*Northern Gate/);
+  assert.match(trip.visits[2].label, /memory of month four/);
+  assert.match(trip.visits[5].note, /Tsuchimikado/);
+  const spray = reader.findVisit(house, "spray/paper").route;
+  assert.deepEqual(spray.stops, ["First Ward", "Ichijō Avenue", "Eastern Gate", "First Ward", "Palace"]);
+  assert.match(spray.visits.at(-1).note, /messenger delivers/);
+  for (const [id, target] of [["outing/palace", "bridge"], ["outing/house", "song"], ["outing/confession", "salad"], ["spray/paper", "letter"]]) {
+    const { route, index } = reader.findVisit(house, id);
+    checkRoute(reader, outing, route.visits[index].links[0].hash, target);
+  }
+});
+
+test("Waley’s arrangement and the two numbered Japanese texts stay distinct", () => {
+  assert.match(item("bridge").note, /§99 in Yuku Koten.*§100 in Koten Library/);
+  assert.match(item("cricket").note, /cricket.*higurashi.*cicada/);
+  assert.match(item("song").note, /no lyrics.*§241.*another scene/);
+  assert.match(item("forgotten").text, /nearly forget the poem/);
+  assert.match(item("salad").note, /bracken shoots/);
+  assert.match(item("vigil").locator, /L828–845.*§§100–101/);
+  const visits = new Map(house.books[0].routes.flatMap(route => route.visits.map(v => [v.id, v])));
+  for (const [id, section] of [["pages/home", 320], ["service/lamp", 179], ["advice/bow", 8],
+    ["temple/lamps", 119], ["crowd/view", 309], ["village/yomogi", 202]]) {
+    const v = visits.get(id);
+    assert.match(v.locator, new RegExp("§" + section + "(?![0-9])"));
+    assert.ok(v.refs.some(i => house.books[0].sources[i].endsWith("/makura/" + String(section).padStart(3, "0") + "/")));
+  }
+  assert.match(visits.get("temple/lamps").note, /lamps light the Buddha/);
+  assert.match(visits.get("crowd/view").note, /block her sight/);
+  assert.match(visits.get("leave/address").note, /Minamoto no Narimasa.*Taira no Narimasa/);
+  assert.match(visits.get("advice/bow").note, /Korenaka.*interview.*Koten.*himself/);
+  assert.match(visits.get("pages/court").note, /circulation at court.*afterword/);
 });

@@ -1,7 +1,14 @@
 {
   "chart": "diagram",
-  "note": "Read down each column. The dashed boxes offer rival accounts of a sound at the bridge. The women hear cuckoos for themselves at Akinobu’s house. Follow the turn of the grain to hear what distracts them. A flower from the carriage comes back with a poem.",
-  "sources": ["https://www.gutenberg.org/cache/epub/76016/pg76016.txt"],
+  "note": "Read down each column. Dashed boxes give rival reports. Waley’s cricket becomes a cicada in Koten. The women hear cuckoos for themselves at Akinobu’s house. Follow the turn of the grain to hear what distracts them. A flower from the carriage comes back with a poem. Select the two verses at lower right to see who starts each exchange.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/76016/pg76016.txt",
+    "https://kotenlibrary.jp/en/makura/100/",
+    "https://koten.blog/makura-no-soshi-genbun-zenbun-6/",
+    "https://kotenlibrary.jp/en/makura/241/",
+    "https://kotenlibrary.jp/en/makura/101/",
+    "https://dl.ndl.go.jp/pid/991361"
+  ],
   "archetype": "board",
   "cartouche": [212, 118],
   "subtitle": "Day five of the fifth month",
@@ -51,9 +58,9 @@
       "weight": 2,
       "id": "bridge",
       "name": "The bridge proposed",
-      "locator": "Excursion · L665–673",
-      "note": "Rain has kept everyone indoors. Shōnagon wants to go out to hear a cuckoo. One woman proposes a bridge behind the shrine. No one says they reached it.",
-      "refs": [0],
+      "locator": "Waley · L665–673 · Koten Library §100 and Yuku Koten §99, opening",
+      "note": "Weary of rain, Shōnagon wants to hear a cuckoo. One woman proposes a bridge behind the shrine. No one says they reached it. The fifth-month abstinence opens §99 in Yuku Koten and §100 in Koten Library.",
+      "refs": [0, 1, 2],
       "books": ["The Pillow Book"]
     },
     {
@@ -104,7 +111,7 @@
       "line": "dashed",
       "id": "cuckoo",
       "name": "The first report",
-      "locator": "Excursion · L668–671",
+      "locator": "Waley · L668–671",
       "note": "One woman insists there is a cuckoo here every day. That is why she suggests the bridge.",
       "refs": [0],
       "books": ["The Pillow Book"]
@@ -113,7 +120,7 @@
       "mark": "card",
       "box": [223, 455, 154, 74],
       "title": "A cricket",
-      "text": "Another guess",
+      "text": "A cicada in Koten",
       "shape": "box",
       "size": 24,
       "tint": "ink",
@@ -121,9 +128,9 @@
       "line": "dashed",
       "id": "cricket",
       "name": "A rival voice",
-      "locator": "Excursion · L670–672",
-      "note": "Another woman identifies the sound as a cricket. The group sets out without settling what sings at the bridge.",
-      "refs": [0],
+      "locator": "Waley · L670–672 · Koten §100, opening · Kokubun taikan IX, scan 127",
+      "note": "Waley gives the rival voice a cricket. The 1903 text reads higurashi. Koten translates this as a cicada. The party sets out without settling what made the sound.",
+      "refs": [0, 1, 5],
       "books": ["The Pillow Book"]
     },
     {
@@ -145,7 +152,7 @@
       "weight": 1.8,
       "id": "departure",
       "name": "Leaving the Palace",
-      "locator": "Excursion · L672–680 · Notes 18–19, L3104–3107",
+      "locator": "Waley · L672–680 · Notes 18–19, L3104–3107",
       "note": "Waley gives the year as 995. The men propose collecting the party by their rooms and leaving by the Northern Gate. We know they set out that morning. Several women stay behind.",
       "refs": [0],
       "books": ["The Pillow Book"]
@@ -161,9 +168,9 @@
       "weight": 1.8,
       "id": "ground",
       "name": "Who can they see?",
-      "locator": "Excursion · L680–688",
-      "note": "People tell them the archers are about to shoot and the officers are here. The women see only a few gentlemen of the Sixth Rank wandering about. Someone wants to move on.",
-      "refs": [0],
+      "locator": "Waley · L680–688 · Koten §100, riding ground",
+      "note": "People tell them the archers are about to shoot. Officers of the Left in Waley, of the Right in Koten, are said to be there. All the women see are a few gentlemen of the Sixth Rank. Someone wants to move on.",
+      "refs": [0, 1],
       "books": ["The Pillow Book"]
     },
     {
@@ -175,14 +182,14 @@
       "weight": 3.5,
       "id": "halt",
       "name": "They pull up",
-      "locator": "Excursion · L680–687",
+      "locator": "Waley · L680–687",
       "note": "The crowd at the riding ground catches their eye. The party stops to ask what is happening.",
       "refs": [0],
       "books": ["The Pillow Book"]
     },
     { "mark": "text", "at": [212, 890], "text": "On towards Kamo", "size": 23, "style": "caption" },
     { "mark": "text", "at": [702, 82], "text": "At Akinobu’s house", "size": 20, "style": "heading", "tint": "teal" },
-    { "mark": "text", "at": [702, 139], "text": "Who makes them forget the birds?", "size": 34, "style": "label" },
+    { "mark": "text", "at": [702, 139], "text": "What do the visitors forget?", "size": 34, "style": "label" },
     {
       "mark": "shape",
       "points": [
@@ -716,7 +723,7 @@
       "weight": 1.8,
       "id": "heard",
       "name": "The birds at last",
-      "locator": "Excursion · L688–697 · Note 20, L3109",
+      "locator": "Waley · L688–697 · Note 20, L3109",
       "note": "The road recalls the festival of the fourth month. At Akinobu’s house the cuckoos are almost deafening. The women remember the others left behind at court and feel guilty.",
       "refs": [0],
       "books": ["The Pillow Book"]
@@ -732,9 +739,9 @@
       "weight": 1.8,
       "id": "song",
       "name": "The workers’ song",
-      "locator": "Excursion · L698–705",
-      "note": "Five or six girls show how they thresh rice. Two turn the machine and sing. The visitors laugh and forget the cuckoos. Shōnagon never says the birds fall silent.",
-      "refs": [0],
+      "locator": "Waley · L698–705 · Koten §§100 and 241, workers’ songs",
+      "note": "Five or six girls thresh rice. Two turn the machine and sing. The visitors laugh. Shōnagon never says the birds fall silent. Waley gives no lyrics here. Koten’s cuckoo song in §241 belongs to another scene, with women in a field.",
+      "refs": [0, 1, 3],
       "books": ["The Pillow Book"]
     },
     {
@@ -756,7 +763,7 @@
       "weight": 4,
       "id": "grain",
       "name": "Grain in motion",
-      "locator": "Excursion · L698–705",
+      "locator": "Waley · L698–705",
       "note": "Shōnagon supposes the grain is husked rice. She sees the machine go round. The rings stand for its motion and the women’s change of attention. She gives no account of its construction.",
       "refs": [0],
       "books": ["The Pillow Book"]
@@ -942,18 +949,27 @@
     },
     {
       "mark": "text",
-      "at": [702, 698],
+      "at": [702, 669],
       "text": "The birds may still be calling",
-      "size": 29,
+      "size": 27,
       "style": "label",
       "tint": "teal"
     },
     {
-      "mark": "text",
-      "at": [702, 740],
-      "text": "The visitors have stopped listening",
-      "size": 23,
-      "style": "caption"
+      "mark": "card",
+      "box": [472, 684, 460, 74],
+      "title": "Waley’s visitors forget the cuckoos",
+      "text": "In Koten they nearly forget the poem",
+      "shape": "plain",
+      "size": 24,
+      "tint": "teal",
+      "weight": 1.8,
+      "id": "forgotten",
+      "name": "The unwritten poem",
+      "locator": "Waley · L702–705, L715–719 · Koten §100, rice and bracken · Kokubun taikan IX, scans 127–128",
+      "note": "In Waley the laughter drives the birds from the visitors’ minds. In the 1903 text and Koten’s translation they nearly forget the plan to compose. As rain threatens, the question of where to write comes up again.",
+      "refs": [0, 1, 5],
+      "books": ["The Pillow Book"]
     },
     { "mark": "rule", "points": [[466,773], [940,773]], "tint": "gold", "weight": 1 },
     {
@@ -967,7 +983,7 @@
       "weight": 1.8,
       "id": "later",
       "name": "No cuckoo poem yet",
-      "locator": "Excursion · L715–720",
+      "locator": "Waley · L715–720",
       "note": "A man warns of rain. Shōnagon wants to write her cuckoo poem before they set out. The others say she can write it in the carriage.",
       "refs": [0],
       "books": ["The Pillow Book"]
@@ -999,7 +1015,7 @@
       "weight": 2,
       "id": "blossom",
       "name": "White flowers on show",
-      "locator": "Excursion · L719–741",
+      "locator": "Waley · L719–741",
       "note": "The party drapes the carriage in blossom and longs to be seen. They stop to ask for the Captain in the First Ward. He races after them and catches up at the Eastern Gate.",
       "refs": [0],
       "books": ["The Pillow Book"]
@@ -1300,9 +1316,9 @@
       "weight": 1.8,
       "id": "race",
       "name": "At the Eastern Gate",
-      "locator": "Excursion · L734–745",
-      "note": "The Captain runs so fast that he is still fastening his belt. When he asks to hear the poems Shōnagon says they are saving them for the Empress.",
-      "refs": [0],
+      "locator": "Waley · L734–745 · Kokubun taikan IX, scan 128",
+      "note": "The Captain runs so fast that he is still fastening his belt. When he asks to hear the poems Shōnagon says they are saving them for the Empress. The printed Japanese names the gate Tsuchimikado.",
+      "refs": [0, 5],
       "books": ["The Pillow Book"]
     },
     {
@@ -1316,7 +1332,7 @@
       "weight": 1.8,
       "id": "letter",
       "name": "A spray returns",
-      "locator": "Excursion · L761–780",
+      "locator": "Waley · L761–780",
       "note": "At the Palace the women admit to the Empress that they have written nothing. A messenger brings the Captain’s poem on flower-patterned paper attached to a spray he took from the carriage.",
       "refs": [0],
       "books": ["The Pillow Book"]
@@ -1330,7 +1346,7 @@
       "weight": 3.5,
       "id": "spray",
       "name": "From carriage to paper",
-      "locator": "Excursion · L753–759, L774–779",
+      "locator": "Waley · L753–759, L774–779",
       "note": "He goes home under an umbrella carrying white flowers. His note brings the flowers back to the women.",
       "refs": [0],
       "books": ["The Pillow Book"]
@@ -1346,16 +1362,16 @@
       "weight": 1.8,
       "id": "silence",
       "name": "An excuse to stop",
-      "locator": "Excursion · L780–800",
+      "locator": "Waley · L780–800",
       "note": "Thunder interrupts the argument over who should reply. Later a courtier says that only a poem addressed to a particular person needs an answer. The women let the matter drop.",
       "refs": [0],
       "books": ["The Pillow Book"]
     },
     { "mark": "rule", "points": [[1045,702], [1327,702]], "tint": "gold", "weight": 1 },
-    { "mark": "text", "at": [1186, 751], "text": "Two days later", "size": 18, "style": "heading", "tint": "red" },
+    { "mark": "text", "at": [1186, 730], "text": "Two days later", "size": 18, "style": "heading", "tint": "red" },
     {
       "mark": "card",
-      "box": [1029.5, 785, 313, 74],
+      "box": [1029.5, 754, 313, 74],
       "title": "A verse about salad",
       "text": "Shōnagon supplies the opening",
       "shape": "page",
@@ -1364,11 +1380,26 @@
       "weight": 1.8,
       "id": "salad",
       "name": "The cuckoo in a verse",
-      "locator": "Excursion · L802–817",
-      "note": "Saishō remembers the fern shoots. The Empress writes the end of a verse about salad. Shōnagon adds the beginning about the cuckoo’s song. It takes a joke about food to bring the cuckoo back.",
-      "refs": [0],
+      "locator": "Waley · L802–817 · Yuku Koten §99 and Koten §100, paired lines",
+      "note": "Saishō remembers the fern shoots. The Empress teases her with the end of a verse. Shōnagon adds the beginning about the cuckoo’s song. Where Waley writes of salad, both Japanese texts name the young bracken shoots.",
+      "refs": [0, 1, 2],
       "books": ["The Pillow Book"]
     },
-    { "mark": "text", "at": [1186, 901], "text": "The cuckoo sings on paper", "size": 23, "style": "caption" }
+    {
+      "mark": "card",
+      "box": [1017.5, 847, 337, 74],
+      "title": "Later · a slip of paper",
+      "text": "A poet’s daughter answers in verse",
+      "shape": "plain",
+      "size": 24,
+      "tint": "teal",
+      "weight": 1.8,
+      "id": "vigil",
+      "name": "A contest without an entry",
+      "locator": "Waley · L812–826, L828–845 · Koten §§100–101, the Kōshin vigil · Kokubun taikan IX, scan 129",
+      "note": "Shōnagon fears disgracing her poet father. The Empress promises to stop asking. At the vigil, a new section in Koten, she teases Motosuke’s daughter on a slip of paper. Shōnagon replies in verse without entering Korechika’s contest.",
+      "refs": [0, 1, 4, 5],
+      "books": ["The Pillow Book"]
+    }
   ]
 }

@@ -1,13 +1,23 @@
 {
   "title": "Winesburg, Ohio",
-  "sources": ["https://www.gutenberg.org/cache/epub/416/pg416.txt"],
-  "limits": "Lines count from the header of Project Gutenberg 416. The shared visit ties these two stories to one winter night. It cannot date the rest of the cycle. In Departure George has been awake since two when he gets up at four on an April morning (lines 6790–6803).",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/416/pg416.txt",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/The_Strength_of_God",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/The_Teacher",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/Godliness_(Parts_I_and_II)",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/Terror_(Part_IV)",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/The_Thinker",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/Death",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/Sophistication",
+    "https://en.wikisource.org/wiki/Winesburg,_Ohio/Departure"
+  ],
+  "limits": "Lines count from the header of Project Gutenberg 416. The heights compare earlier and later scenes within a story. The line resets at each colored border. Equal heights across separate tales give no common date. The April four in Departure is distinct from George’s four in the morning in The Teacher.",
   "routes": [
     {
       "name": "The two stories",
-      "note": "Follow the order of telling from the minister’s walk to George’s last words in bed.",
+      "note": "Follow the order of telling from Hartman’s walk to George’s last words in bed. Look for the vigil and the borrowed book before matching the two accounts of the bloody hand.",
       "major": true,
-      "refs": [0],
+      "refs": [0, 1, 2],
       "stops": [
         "To the tower",
         "The cold vigil",
@@ -24,6 +34,123 @@
         "The same fist",
         "An unlit stove",
         "George’s doubt"
+      ]
+    },
+    {
+      "name": "An audience for the page",
+      "note": "Whose experience will make a book? The carpenter distracts one writer, Reefy reads scraps to his wife, Parcival tries to recruit the reporter and Kate questions George’s understanding. At the end it is small scenes that hold George’s attention.",
+      "major": true,
+      "refs": [0, 2, 8],
+      "stops": [
+        "A higher bed", "A procession", "Unpublished", "Wing teaches", "Scraps of paper", "Reading aloud",
+        "A book for George", "A writer’s task", "George’s doubt", "Town gone"
+      ]
+    },
+    {
+      "name": "The Bentley inheritance",
+      "note": "Read the family history forward. Restore Louise’s youth before her son’s childhood, set the consent before the move, and keep the later search until after the last two views of the creek.",
+      "major": true,
+      "refs": [0, 3, 4],
+      "stops": [
+        "Four brothers lost",
+        "A son named David",
+        "A note for John",
+        "David is born",
+        "David lost",
+        "Louise agrees",
+        "David moves",
+        "The prayer",
+        "A squirrel sling",
+        "The wood",
+        "A stone flies",
+        "West on foot",
+        "Jesse rises",
+        "No return"
+      ]
+    },
+    {
+      "name": "From a window or a door",
+      "note": "Elizabeth hears a private murmur, George waits outside Joe’s door and Seth stops above the hotel office. Compare their access to what Elmer imagines the reporter can hear from across the alley.",
+      "major": true,
+      "refs": [0, 5],
+      "stops": [
+        "A closed door", "Tom at the door", "Two Kings wait", "An experiment", "Milkweed", "On the stairs",
+        "Seth refuses", "Through glass", "The town in one boy", "An aborted talk", "The midnight local"
+      ]
+    },
+    {
+      "name": "The end of a conversation",
+      "note": "A messenger misses a refusal and a caller gets a question in reply. Follow George as a listener, then step away from him to hear what Ray says too late for Hal. Tom Foster gets another chance to explain.",
+      "major": true,
+      "refs": [0],
+      "stops": [
+        "Nobody hears",
+        "A book for George",
+        "In the rain",
+        "A door barred",
+        "Wash speaks",
+        "The parlor",
+        "Back in Main",
+        "Tandy Hard",
+        "At the window",
+        "Hal asks",
+        "Ray runs",
+        "Already decided",
+        "An impossible shore",
+        "A comparison"
+      ]
+    },
+    {
+      "name": "The vigil in scene order",
+      "note": "Start with the summer lesson, then the Wednesday visit. The two sides of that visit, the two views of the vigil and the two accounts of the entrance share heights. Kate has gone before the minister comes.",
+      "major": true,
+      "refs": [0, 2, 1],
+      "stops": [
+        "A writer’s task",
+        "A book to borrow",
+        "A kiss on the cheek",
+        "Skates in a pocket",
+        "To the tower",
+        "The cold vigil",
+        "Three awake",
+        "Over Gospel Hill",
+        "By the stove",
+        "Kate runs out",
+        "Kate at prayer",
+        "Hartman runs in",
+        "The same fist",
+        "An unlit stove",
+        "George’s doubt"
+      ]
+    },
+    {
+      "name": "What the hotel keeps",
+      "note": "In reading order, trace Elizabeth’s private hopes for her son. Her father’s offer emerges in her story, the whereabouts of his gift only after George resolves to leave. Watch who carries the bag from the hotel.",
+      "major": true,
+      "refs": [0, 6, 2, 8],
+      "stops": [
+        "A closed door", "A year or two", "Reefy’s office", "Her father’s offer", "A loud bang", "In the hallway",
+        "Friday at three", "A changed answer", "Behind the plaster", "Four in April", "Good luck"
+      ]
+    },
+    {
+      "name": "Helen’s two seats",
+      "note": "First George would have Seth speak for him. Later Tom’s story rouses his jealousy. Compare a daytime grandstand under the eyes of schoolmates with the empty benches at night, then look for Helen once George has a seat of his own.",
+      "major": true,
+      "refs": [0, 5, 7, 8],
+      "stops": [
+        "Seth refuses", "Through the hedge", "An impossible shore", "The fair in town", "The visitor",
+        "The summer walk", "By the barn", "The empty stand", "Down the hill", "Helen runs", "Town gone"
+      ]
+    },
+    {
+      "name": "Ways out",
+      "note": "Compare the boy who vanishes on foot, the newspaperman who moves on to Chicago, a visitor going home, Elmer’s leap to the freight and George’s ticket. A line serving several cities supplies no destination for George.",
+      "major": true,
+      "refs": [0, 4, 6, 8],
+      "stops": [
+        "West on foot", "No return", "A promise", "The visitor goes", "The midnight local", "A changed answer",
+        "The turn", "Good luck", "Helen runs", "Town gone"
       ]
     }
   ]

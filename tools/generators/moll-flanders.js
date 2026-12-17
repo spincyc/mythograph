@@ -7,7 +7,7 @@ const { writeSheet, writeJSON, weigh } = require("../kit/write");
 const { plateLimit } = require("../build");
 const { fitProjection } = require("../fit-projection");
 const { flat, shores, streams } = require("../kit/map");
-const { shape, line, group, ring, box, times } = require("../kit/shapes");
+const { shape, line, group, ring, box, times, ribbon } = require("../kit/shapes");
 const { person, table } = require("../kit/figures");
 const companion = "moll-flanders", title = "Moll Flanders";
 const plate = require("../../data/plates/travel.json")[companion];
@@ -15,16 +15,12 @@ const pg = plate.sources[0][1];
 const red = "#9e382a", blue = "#225978", green = "#23614b", brown = "#814810";
 const book = (limits, routes = [], sources = [pg]) => [{ title, limits, routes, sources }];
 
-// Use the plate's line numbers as stable keys. The additional passages, e.g.
-// the actual silver payment, use the same 3 September 2026 text of PG 370.
-const lines = new Map(plate.events.map(([loc, , , source]) => [loc.slice(6), source - 1]));
-const evidence = (loc, note) => ({
-  locator: "Lines " + loc, note, refs: [...new Set(loc.split(", ").map(k => lines.get(k) ?? 0))],
-});
+// Source zero is the full text, including its original line breaks.
+const evidence = (loc, note, refs = [0]) => ({ locator: "Lines " + loc, note, refs });
 const trust = "His grandmother’s will gives Humphrey the income until Moll is found. The bequest to her includes the people who work on the York River plantation. Humphrey manages it through a steward.";
 const silver = "Humphrey undertakes to make up the yield to £100 a year. With the crop still in the ground he pays in pieces of eight, asking for a receipt through Christmas. The purse of gold is a separate gift.";
 const account = "Moll shows James £100 in silver. He hears that her cousin manages the estate.";
-const son = "Once her brother is dead, Moll tells James her “cousin” is her son. He blames her brother for urging secrecy.";
+const son = "Once her brother is dead, Moll tells James her “cousin” is her son. James blames her brother for urging secrecy.";
 const field = "They buy an English woman and a Black man. Neither is named. The Quaker directs the clearing of nearly fifty acres that year, partly enclosed. Little goes to tobacco. Corn and garden produce help feed the workers.";
 const ending = "Moll returns to England first. James follows despite the lifetime restriction she reported. The memoir gives no explanation. Both are alive when they resolve to live penitently.";
 
@@ -248,33 +244,306 @@ const rivers = [
   ]
 ];
 
-function paymentScenes(x) {
-  const scale = 9.5;
-  function pair(y, inVirginia) {
-    const moll = person(x + (inVirginia ? 109 : -109), y, {
+// An itinerary keyed to the text, separate from the projected shoreline.
+// The right leaf has its own order in each register. Nothing in it supplies
+// coordinates for the withheld Virginia landing or for Brickhill.
+function excursions() {
+  const stations = {
+    Liverpool: [799, 84, 0, -12], Warrington: [794, 141, 13, 4], "Black Rock": [926, 84, 0, -12],
+    Chester: [940, 130, -12, 5], Stone: [1155, 82, 0, -12], "Stony-Stratford": [1086, 136, 0, -12],
+    Brickhill: [1081, 188, 12, 5], Dunstable: [1074, 248, 12, 5],
+    Cambridge: [1234, 81, 0, -12], Newmarket: [1323, 81, 0, -12], "Bury Fair": [1351, 133, -12, 5],
+    Ipswich: [1321, 191, -13, 5], Harwich: [1358, 245, 0, 21], Colchester: [1242, 276, 0, 22],
+    Northampton: [955, 225, 0, -13], Oxford: [930, 269, -12, 5],
+    Gloucester: [796, 226, 0, -12], Bristol: [870, 317, 11, -6], Bath: [823, 362, 13, 3],
+    Shepton: [808, 405, 0, 22], Reading: [946, 388, 0, 22], Hammersmith: [1047, 388, 0, 22],
+    London: [1082, 329, 11, 6], "The Mint": [1179, 381, 0, 22], Redriff: [1305, 381, 0, 22],
+    "Holborn Bridge": [813, 520, 0, -13], "Field Lane": [913, 545, 0, 22], "Chick Lane": [1001, 520, 0, -13],
+    Smithfield: [1085, 545, 7, 21], "St John Street": [1179, 508, 0, -13], "Charterhouse Lane": [1309, 508, 0, -13],
+    "Aldersgate Street": [1310, 598, 0, 22], "Bartholomew Close": [1207, 572, 0, 22],
+    "Little Britain": [1070, 621, 7, 20], "Bluecoat Hospital": [951, 621, 0, -12],
+    "Newgate Street": [819, 621, 0, -12], Knightsbridge: [859, 569, 0, 21], Strand: [778, 565, 0, -12],
+    "Leadenhall Street": [1127, 674, 0, -12], "Fenchurch Street?": [1239, 696, 0, 22], "Thames Street": [1341, 667, 0, -12],
+    Cheapside: [1021, 677, 0, 22], "Newgate Prison": [916, 686, 0, -12], "Old Bailey": [800, 684, 0, 22],
+    Kinsdale: [862, 782, 0, 22], "Milford Haven": [998, 782, 0, 22],
+    "Bugby’s Hole": [795, 849, 0, 22], Gravesend: [922, 849, 0, 22], "The Downs": [1058, 849, 0, 22],
+    "Irish bay": [1193, 849, 0, 22], "Virginia coast": [1328, 849, 0, 22],
+    "Virginia landing": [795, 919, 0, -12], "Humphrey’s home": [969, 919, 0, -12],
+    Maryland: [1166, 919, 0, -12], England: [1328, 919, 0, -12],
+  };
+  const settlements = Object.fromEntries(Object.entries(stations).map(([key, [x, y, dx, dy]]) =>
+    [key, { at: [x, y], offset: [dx, dy], major: true, kind: "illustrated" }]));
+  const passages = [], roads = [], ways = [], junctions = new Map();
+  // Keep a single, reversible way between shared stations unless the
+  // journey itself changes, as with the return by wherry from Harwich.
+  function way(from, to, bends, tint, mode = "land", directed = false) {
+    const via = typeof bends[0] === "number" ? [bends] : bends;
+    const points = [settlements[from].at, ...via, settlements[to].at];
+    passages.push({ from, to, via, mode, ...(directed && { directed }) });
+    if (mode === "land" && points[0][1] < 725) {
+      roads.push({ name: from + " – " + to, points, kind: points[0][1] < 445 ? "road" : "street", minZoom: 1 });
+    }
+    ways.push(shape(ribbon(points, 1.6), "interior", tint));
+    for (const key of [from, to]) {
+      if (junctions.has(key) && junctions.get(key) !== tint) junctions.set(key, "#382b1b");
+      else junctions.set(key, tint);
+    }
+  }
+  function gap(from, to, loc, reason) {
+    passages.push({ from, to, directed: true, break: "Lines " + loc + ". " + reason });
+  }
+  gap("Newgate Prison", "York River", "259–272, 3109–3144", "The mother tells how she reached Virginia, without naming her route.");
+  gap("Newgate Prison", "Colchester", "274–305", "Moll cannot reconstruct her movements as an infant.");
+  way("Colchester", "London", [1160, 289], green);
+  way("London", "Oxford", [965, 299], brown);
+  way("Oxford", "Northampton", [915, 237], brown);
+  way("Northampton", "London", [1012, 263], brown);
+  way("London", "The Mint", [1134, 381], brown);
+  way("The Mint", "Redriff", [1245, 367], brown);
+  gap("Redriff", "York River", "2727–2734, 2925–2936, 3034–3049", "A country visit and a new address intervene before the wedding. Neither spouse kept a log. The departure port and pirate encounter cannot be placed.");
+  gap("York River", "Kinsdale", "3730–3738", "The ship reaches the English coast before a storm sends it to Ireland.");
+  way("Kinsdale", "Milford Haven", [928, 776], blue, "sea");
+  gap("Milford Haven", "London", "3740–3754", "Moll leaves the ship in Wales. She gives no intermediate stops before London.");
+  way("London", "Bristol", [[985, 337], [906, 324]], red);
+  way("Bristol", "Bath", [828, 342], red);
+  way("Bath", "Shepton", [833, 389], red);
+  way("Bristol", "Gloucester", [848, 267], red);
+  way("Gloucester", "Bath", [772, 290], red);
+  way("Bath", "Reading", [880, 390], red);
+  way("Reading", "Hammersmith", [995, 378], red);
+  way("Hammersmith", "London", [1078, 373], red);
+  way("London", "Warrington", [[1036, 238], [973, 171], [812, 177]], blue);
+  way("Warrington", "Liverpool", [781, 122], blue);
+  gap("Liverpool", "Black Rock", "5031–5038, 5072–5076, 5108–5111, 5131–5137", "An unnamed estate, village and wedding intervene before the pinnace. Holyhead is only a plan.");
+  way("Black Rock", "Chester", [956, 103], blue);
+  way("Chester", "Dunstable", [[1007, 132], [1048, 183]], blue);
+  way("Dunstable", "London", [1068, 292], blue);
+  way("London", "Stone", [[1176, 231], [1174, 156]], blue);
+  way("Stone", "Stony-Stratford", [1139, 141], blue);
+  way("Stony-Stratford", "Brickhill", [1080, 162], blue);
+  way("Brickhill", "Dunstable", [1087, 210], blue);
+  way("London", "Cambridge", [[1201, 237], [1237, 132]], green);
+  way("Cambridge", "Newmarket", [1286, 97], green);
+  way("Newmarket", "Bury Fair", [1349, 94], green);
+  way("Bury Fair", "Ipswich", [1348, 175], green);
+  way("Ipswich", "Harwich", [1352, 206], green, "land", true);
+  way("Harwich", "Ipswich", [1318, 232], blue, "river", true);
+  way("Ipswich", "Colchester", [1252, 236], green);
+
+  way("Leadenhall Street", "Fenchurch Street?", [1183, 693], brown);
+  gap("Fenchurch Street?", "Thames Street", "6837–6846", "Moll has lost her bearings. She recovers them near Billingsgate.");
+  way("Aldersgate Street", "Bartholomew Close", [1270, 579], red);
+  way("Bartholomew Close", "St John Street", [1182, 545], red);
+  way("St John Street", "Smithfield", [1124, 517], red);
+  way("Smithfield", "Chick Lane", [1045, 541], red);
+  way("Chick Lane", "Field Lane", [957, 523], red);
+  way("Field Lane", "Holborn Bridge", [852, 529], red);
+  way("Smithfield", "Knightsbridge", [[1030, 577], [931, 578]], brown);
+  way("Knightsbridge", "Strand", [804, 574], brown);
+  way("St John Street", "Charterhouse Lane", [1258, 521], green);
+  way("Charterhouse Lane", "Bartholomew Close", [1265, 551], green);
+  way("Bartholomew Close", "Little Britain", [1137, 582], green);
+  way("Little Britain", "Bluecoat Hospital", [1007, 634], green);
+  way("Bluecoat Hospital", "Newgate Street", [888, 637], green);
+  way("Cheapside", "Newgate Prison", [979, 678], blue);
+  way("Newgate Prison", "Old Bailey", [851, 697], blue);
+  gap("Newgate Prison", "Bugby’s Hole", "10426–10442, 11048–11057, 11245–11248", "The two accounts of boarding meet on one ship. No street route is given.");
+  way("Bugby’s Hole", "Gravesend", [859, 841], blue, "river");
+  way("Gravesend", "The Downs", [990, 841], blue, "sea");
+  way("The Downs", "Irish bay", [1125, 841], blue, "sea");
+  way("Irish bay", "Virginia coast", [1260, 841], blue, "sea");
+  gap("Virginia coast", "Potomac River", "11289–11325", "The coastal arrival ends the day count. Moll withholds the settlement.");
+  gap("Maryland", "Virginia landing", "12024–12027", "A year after coming home she crosses again. She names neither port nor river.");
+  way("Virginia landing", "Humphrey’s home", [877, 930], green);
+  way("Humphrey’s home", "Maryland", [1066, 930], green, "sea");
+  way("Maryland", "England", [1248, 930], blue, "sea");
+
+  const markers = Object.entries(stations).map(([key, [x, y]]) => {
+    const tint = junctions.get(key) || brown;
+    const hollow = ["Fenchurch Street?", "Stone", "Irish bay", "Virginia landing"].includes(key);
+    return group(shape(ring(x, y, 5, 5), "interior", tint),
+      hollow && shape(ring(x, y, 3, 3), "interior", "#fbf3d9"));
+  });
+  const scene = group(
+    shape(box(741, 13, 646, 934), "interior", "#f8edd4"),
+    shape(box(741, 444, 646, 284), "interior", "#f5e5c8"),
+    ways, markers, line([[755, 827], [1374, 827]], 0.8, "rail"),
+    line([[755, 886], [1374, 886]], 0.8, "rail"),
+  );
+  const titles = {
+    "From one household to the next": [1064, 40, 0, 22, "chamber"],
+    "London · Flight and pursuit": [1064, 472, 0, 21, "chamber"],
+    "Sea passages · In order of telling": [1064, 756, 0, 20, "chamber"],
+    "Moll lands in Wales": [1142, 786, 0, 17, "chamber"],
+    "Her ship goes on to Bristol": [1204, 810, 0, 16, "warning"],
+    "Routes at right are schematic": [1246, 431, 0, 15, "warning"],
+  };
+  return { settlements, scene, titles, passages, roads };
+}
+
+// Each visit points into the continuous memoir, not to an editorial chapter.
+// The event at the other end of a link can give the later consequence of a stop.
+function journeys() {
+  function route(key, name, tint, note, rows) {
+    const visits = rows.map(([id, place, label, loc, detail, event]) => ({
+      id: key + "/" + id, place, label, ...evidence(loc, detail),
+      ...(event && { links: [{ label: "In the telling", hash: "#moll-flanders-timeline?event=" + event }] }),
+    }));
+    return { name, tint, stops: visits.map(v => v.place), visits, time: "Lines " +
+      rows[0][3].split("–")[0] + "–" + rows.at(-1)[3].split("–").at(-1), note, refs: [0] };
+  }
+  return [
+    route("matron", "Her mother’s account", blue,
+      "Two women tell this story. The infant learns its beginning second-hand. On the York she hears the ending from her mother without yet acknowledging her.", [
+        ["linen", "Cheapside", "Three pieces of holland", "259–264", "Moll gives her mother’s offence as taking linen from a draper. She has heard incompatible versions and cannot certify the circumstances.", "origin"],
+        ["birth", "Newgate Prison", "A child left behind", "266–280, 9684–9688", "Pregnancy wins a respite. Her mother gives birth here and goes to the plantations while Moll is still an infant. The account of a relative acting as nurse is hearsay.", "origin"],
+        ["estate", "York River", "The widow improves the land", "3046–3053, 3109–3145", "The woman who welcomes Moll says her master married her after his wife died. They had a son and daughter. She credits much of the estate to her own work after his death.", "shared"],
+      ]),
+    route("names", "Betty, the countess and Mrs Flanders", brown,
+      "Follow the change from a parish child to a tradesman’s wife playing at being a countess. After the creditors close in, the widow’s dress serves a different purpose.", [
+        ["birth", "Newgate Prison", "No parish of her own", "274–287, 9684–9688", "Moll has no memory of who kept her alive. She can say neither how she joined the travelling company nor how she parted from it.", "alias"],
+        ["betty", "Colchester", "The two sons", "289–305, 619–625, 1018–1023, 2053–2060, 2071–2085", "The town provides for her. In the household that later educates her, the younger son Robin proposes. She marries him without telling him about his brother.", "robin"],
+        ["invitation", "London", "An invitation refused", "2101–2114", "Already living in London before Robin dies, Moll pleads illness to avoid his brother’s wedding. Her next lodging is in a draper’s house.", "widow"],
+        ["carriage", "Oxford", "Servants announce a lord", "2168–2191", "The draper takes his wife out with footmen, a page and a mounted attendant. They sound out college fellows about tutoring an imaginary lord’s nephew.", "coach"],
+        ["bill", "Northampton", "The last turn of the ramble", "2190–2193", "Leaving the scholars to hope for patronage, the pair go on to Northampton. Moll reckons about twelve days for the outing and £93 for the bill.", "coach"],
+        ["arrest", "London", "Credit runs out", "2192–2225", "Back home the show proves unsustainable. When the draper is arrested he calls her to the bailiff’s house and urges her to carry off what she can before the creditors seize it.", "draper"],
+        ["widow", "The Mint", "A widow in hiding", "2245–2272", "Although she hears from France, Moll dresses in mourning and takes the name Mrs Flanders. Discovery might bring an examination about the goods she saved.", "mint"],
+        ["captain", "Redriff", "A coach in narrow streets", "2495–2504, 2699–2721, 3794–3798", "Moll helps her friend pass off a married relation in a chariot as a rich suitor. The captain’s wife later proposes that Moll profit by a similar deception.", "captain"],
+        ["cargo", "York River", "Furniture and provisions", "3026–3049", "Her third husband loads the ship with household goods and cargo for sale. After two storms and a pirate boarding, the couple reach the plantation of his mother.", "third"],
+      ]),
+    route("wreck", "The homeward cargo", blue,
+      "The ship and its passenger reach different destinations. Moll needs a correspondent in Bristol and cheap lodging while she waits for help from Virginia.", [
+        ["leave", "York River", "An August departure", "3659–3665, 3715–3732", "The man she married has heard from Moll herself that they share a mother. They agree he may claim to hear of her death once she is home. She reckons eight years in Virginia as she leaves.", "pact"],
+        ["ireland", "Kinsdale", "Driven off course", "3734–3739", "Thirty-two days bring the ship to the coast of England. Storms drive it back out. At this Irish port, in Moll’s spelling, the passengers spend about thirteen days.", "storm"],
+        ["wales", "Milford Haven", "Her papers go ashore", "3739–3748", "With a sprung mainmast and more weather to fear, Moll takes her bills of loading, cash and clothes ashore. She leaves the ship to find its way to Bristol.", "storm"],
+        ["news", "London", "Loss by sea", "3750–3766", "The journey takes her some three weeks. News that much of her cargo has spoiled leaves her with two or three hundred pounds. Her friend and the captain are both reported dead.", "storm"],
+        ["goods", "Bristol", "Business at the port", "3746–3748, 3768–3774", "She goes after her goods in the port where her brother’s chief correspondent lives. A pleasure trip becomes possible during the wait."],
+        ["season", "Bath", "A poor marriage market", "3769–3774, 3794–3799", "Moll arrives hoping to repair her fortunes. The visitors she meets seem more interested in finding a mistress than a wife."],
+        ["sale", "Bristol", "Selling her effects", "3822–3825", "After the visitors disperse she still makes trips to Bristol. The sale of what she owns brings her ready money."],
+        ["lodgings", "Bath", "A winter bargain", "3824–3842", "Cheap winter lodging keeps her here. She writes to her mother and explains to her landlady why the Bristol ships are her best hope of a return from the York.", "letter"],
+      ]),
+    route("lover", "The gentleman at Bath", red,
+      "Two illnesses frame the affair. On the first occasion he sends for her. On the second his wife’s relations keep them apart.", [
+        ["plan", "Bath", "An invitation to London", "4009–4016", "He asks Moll to leave with him as the season ends. She hesitates over what her position in London would be. A message from Somerset interrupts their plans."],
+        ["fever", "Shepton", "A coach for Moll", "4013–4022", "His servant brings word that he is too ill to travel. Moll locks up the valuables he entrusted to her and goes to persuade him to return by litter."],
+        ["nurse", "Bath", "Five weeks by his bed", "4024–4031", "Back in Bath she nurses the fever herself, sleeping on a pallet at the foot of his bed when he insists that she stop sitting up.", "fever"],
+        ["business", "Bristol", "A shared carriage", "4066–4069", "Her own business takes her to the port again. This time he hires her coach and goes with her."],
+        ["inn", "Gloucester", "One room, two beds", "4069–4079", "A pleasure excursion brings them to an inn with just one room available. Their host draws a curtain between the beds. The gentleman pleads kinship.", "beds"],
+        ["cleve", "Bath", "Sir Walter’s supposed wife", "4105–4127, 4167–4178, 4193–4203", "Back in Bath the relationship changes. For the birth of a son the landlady invents a husband called Sir Walter Cleve and satisfies the parish officers.", "cleve"],
+        ["meeting", "Reading", "A change of carriage", "4201–4207", "She travels with a maid, a wet nurse and the child. He takes Moll into his chariot and leaves the child in the hired coach."],
+        ["apartments", "Hammersmith", "Three children in six years", "4205–4209, 4277–4286", "He brings her to furnished rooms. After two moves she is back at these lodgings when he writes about his illness. Only the first of the three children has survived.", "hammersmith"],
+        ["separation", "London", "An answer at last", "4292–4300, 4355–4373, 4404–4411", "She tracks his household to Bloomsbury. A copy of her letter reaches him at a coffee-house. He sends a bill, promises care for their child and ends the affair.", "remorse"],
+      ]),
+    route("north", "The supposed brother and sister", blue,
+      "Her northern friend vouches for an Irish estate. Follow the hired conveyances that make it look plausible and the separate arrangements for coming home.", [
+        ["trust", "London", "Someone to mind the bills", "4598–4605, 4628–4652, 5024–5030", "The promise of good company in Lancashire raises a question about her money. She asks a clerk at the bank for advice before setting off with the woman she calls her friend.", "adviser"],
+        ["reception", "Warrington", "A gentleman’s coach", "5024–5031", "Her companion covers the costs except coach hire. The man introduced as the woman’s brother meets them with a coach impressive enough to satisfy Moll.", "warrington"],
+        ["merchant", "Liverpool", "The host left unnamed", "5030–5041, 5072–5082", "She spends three or four days with a merchant. After a stay at an unidentified house, her companion brings her to a village said to be six miles from Liverpool.", "warrington"],
+        ["boat", "Black Rock", "A pinnace with six oars", "5108–5111, 5131–5138", "After their private marriage the pair take a boat to the place Moll describes as opposite Liverpool. Servants, horses and baggage cross separately on the ferry.", "james"],
+        ["inn", "Chester", "No departure for Ireland", "5140–5155, 5257–5260, 5445–5464", "At an inn near the cathedral the accounts come apart. The letter he leaves is signed with initials. When she calls him back she gives his name as James, familiarly Jemmy.", "fraud"],
+        ["part", "Dunstable", "Horse and stagecoach", "5539–5554, 10756–10763", "James rides alongside her coach from Chester. He says he cannot go farther with her toward London. Only in prison does she think she understands his reasons.", "parting"],
+        ["pregnancy", "London", "A private lodging", "5678–5686, 6069–6079", "Moll takes rooms near Clerkenwell after the seven-month journey. She learns she is pregnant. A later letter dated at Liverpool travels by messenger.", "dateline"],
+      ]),
+    route("clerk", "The bank clerk’s rendezvous", blue,
+      "Moll manufactures an arrival from the north. The inn where she stops to meet the clerk brings a second husband into view.", [
+        ["departure", "London", "A journey for appearances", "6340–6358", "Her departure persuades the governess that Moll’s suitor lives in Lancashire. Even the maid who takes the place in the coach is left behind.", "stone"],
+        ["coach", "Stone", "An empty errand", "6356–6364", "Moll is unsure of the county. She has neither business nor acquaintance in the town and waits two or three days to find a coach running back toward London.", "stone"],
+        ["missed", "Stony-Stratford", "Too little notice", "6362–6376", "She writes ahead naming the coachman’s intended lodging. Even with a Sunday delay the clerk cannot get there in time to join her that night."],
+        ["window", "Brickhill", "The other inn", "6373–6389, 6548–6553, 6582–6603, 6614–6621", "He meets her next morning and they marry here. She later sees James across the way, then hears him speak. His party rides west. She records no recognition in return.", "window"],
+        ["escort", "Dunstable", "The landlord rides out", "6672–6678", "On the fifth day the landlord follows the coach with his son and three armed men. Her husband pays for refreshments after they see the couple safely into town."],
+        ["house", "London", "A bride with somewhere to go", "6680–6688, 6735–6752", "Now married, Moll goes home with him without explaining why she has no acquaintance to receive her. A fellow clerk’s default will undo the security she finds here.", "loss"],
+      ]),
+    route("bundle", "The apothecary’s bundle", brown,
+      "The shop is vivid in memory. The first street after it is tentative, and the intervening turns cannot be recovered.", [
+        ["counter", "Leadenhall Street", "Two backs turned", "6816–6832", "A maid and a young man are both looking away. Moll pretends to make room for a passing cart and reaches behind her for the white bundle beside the counter.", "bundle"],
+        ["turn", "Fenchurch Street?", "The first turning", "6834–6839", "Moll barely dares quicken her pace at first. She thinks the side street led into Fenchurch Street, then loses all sense of her route."],
+        ["bench", "Thames Street", "A bench by a doorway", "6838–6856", "Exhaustion brings her to a seat near Billingsgate. She recognises where she is. Only after reaching her lodging does she discover the childbed linen and silver."],
+      ]),
+    route("beads", "The child’s necklace", red,
+      "The child knows the alley is wrong. Once Moll sends the child back toward home, the remaining turns belong to the thief alone.", [
+        ["child", "Aldersgate Street", "A child from dancing school", "6901–6905", "The child is walking alone. Moll takes her hand and talks as they go, leading her toward a paved alley.", "necklace"],
+        ["alley", "Bartholomew Close", "The child protests", "6905–6916", "In the alley leading here Moll pretends to mend a loose clog, unfastens the gold beads and turns the child back. She goes on through the Close alone.", "necklace"],
+        ["passage", "St John Street", "The second passage", "6915–6917", "Moll changes direction through a passage leading to this street. Her account now gives a connected sequence of names, unlike the flight with the first bundle."],
+        ["cross", "Smithfield", "Across to the market", "6916–6918", "She crosses into Smithfield on her way out of the maze of passages. She will come back for a different purpose during the fair.", "fair"],
+        ["chick", "Chick Lane", "Down the lane", "6917–6919", "Moll puts the market behind her and takes Chick Lane. She still needs the cover of a crowd to feel safe."],
+        ["field", "Field Lane", "The approach to the bridge", "6917–6919", "She turns into Field Lane on the last part of the escape. She gives no account of anyone following her."],
+        ["crowd", "Holborn Bridge", "Lost in the crowd", "6918–6925", "The passing crowd makes discovery seem impossible. Looking back, Moll says the new theft has driven out her reflections on the first."],
+      ]),
+    route("raffle", "A gentleman at the fair", brown,
+      "The governess can later tell the gentleman precisely where he went. Her retelling supplies the street withheld when Moll first describes the house.", [
+        ["cloister", "Smithfield", "An offer at the raffle", "7962–7983, 8233–8236", "In the cloister at Bartholomew Fair he pays for Moll to enter a raffle, gives her the prize and asks her to come out with him in a coach.", "fair"],
+        ["garden", "Knightsbridge", "The Spring Garden", "7984–7991", "At the gardens he drinks freely while she declines. They leave in the same coach. She still professes uncertainty about his intentions."],
+        ["house", "Strand", "An address half supplied", "7992–7999, 8230–8243", "He has the driver stop at a house familiar to him. When the governess recites the route to him she names the Strand, while the house itself remains blank.", "strand"],
+      ]),
+    route("parcel", "The carriers’ parcel", green,
+      "The apparent porter’s wife changes the look of both parcel and carrier before the maid comes back. Two of the streets also figured in the escape with the necklace.", [
+        ["gate", "St John Street", "The Three Cups", "8452–8466, 8491–8494", "Moll chooses the gate where parcels change hands for the evening coaches. In a straw hat and blue apron she looks the part. A maid leaves a bundle with her.", "cups"],
+        ["alehouse", "Charterhouse Lane", "No handover", "8495–8501", "She passes toward the alehouse where the porter’s wife has gone. She could still explain that she was carrying the parcel to her. Instead she turns into the lane."],
+        ["cross", "Bartholomew Close", "A different exit", "6915–6918, 8499–8501", "Moll crosses into the Close from Charterhouse Lane. In the necklace episode she left by a passage toward St John Street. Now she heads for Little Britain."],
+        ["apron", "Little Britain", "A conspicuous wrapping", "8499–8508", "This is the last named stage before the hospital. By the encounter there she has hidden the distinctive painted calico under her apron and wrapped up her hat too."],
+        ["maid", "Bluecoat Hospital", "She meets the maid", "8503–8510", "The same young woman comes hurrying through with her mistress toward the Barnet coaches. The bundle is on Moll’s head. The women pass each other.", "apron"],
+        ["escape", "Newgate Street", "Damask and lace", "8500–8517", "The street is the last named point on her way back to the governess. The prize proves to be clothing, Flanders lace and linen, without money or jewels."],
+      ]),
+    route("east", "The fairground gang and the trunk", green,
+      "The gang means to make money at country fairs. The richest opportunity comes at an inn. Compare the London boat the landlady hears about with the one Moll takes.", [
+        ["departure", "London", "Late in the season", "9307–9318", "With the city thin of customers she joins a gang accustomed to visiting Stourbridge and Bury fairs. She finds fewer opportunities than she expected.", "fairs"],
+        ["linen", "Cambridge", "An apprentice at the door", "9323–9337", "In the town itself she orders linen to an inn. A companion posing as her maid says the buyer is asleep. They leave before the apprentice returns for payment.", "fairs"],
+        ["horse", "Newmarket", "A horse before a coach", "9337–9340", "That evening Moll hires a horse and a man to ride ahead. Here she finds a place on a coach for St Edmund’s Bury."],
+        ["watch", "Bury Fair", "A watch at the opera", "9317–9321, 9339–9344, 11894–11900", "She credits the fair with just one prize, a watch taken at a small opera-house. The watch she will give Humphrey comes from a different theft in London.", "watch"],
+        ["out", "Ipswich", "Away with the watch", "9341–9348", "The watch goes with her through Ipswich toward the packet traffic at Harwich. On her return here she will need a story for the customs officers."],
+        ["inn", "Harwich", "Two different boats", "9345–9349, 9365–9371, 9389–9398", "Posing as a traveller from Holland, Moll gets a man to carry a stranger’s trunk onto the Ipswich boat. Her landlady believes she has taken the London wherry.", "wherry"],
+        ["customs", "Ipswich", "A missing key", "9396–9408, 9427–9438", "She tells the officers that her absent husband has the key. They insist on opening the trunk. Later she finds the London road by asking an elderly woman for directions.", "wherry"],
+        ["friends", "Colchester", "An old household dispersed", "9473–9497", "She avoids the Harwich coaches, stays incognito, learns that Robin’s elder brother is dead and that his sons have gone to London. She leaves by wagon.", "revisit"],
+        ["report", "London", "An approving listener", "9499–9509", "Moll tells the governess about Harwich. Her listener praises vigilance, but Moll has had enough of travelling the country in pursuit of theft.", "revisit"],
+      ]),
+    route("passage", "The prisoners and the governess", blue,
+      "A death sentence turns into transportation. The governess sees the pair as far as the Downs. An Irish delay divides the time aboard from the measured ocean passage.", [
+        ["threshold", "Newgate Prison", "A disputed step", "9640–9656, 9679–9688", "Two pieces of brocade and a servant’s account of stopping her on the threshold bring Moll back to her birthplace as a prisoner.", "prison"],
+        ["verdict", "Old Bailey", "Two charges", "9958–9962, 10050–10057, 10095–10100", "At the sessions the jury acquits her of burglary. The felony conviction alone is enough for a death sentence.", "verdict"],
+        ["hood", "Newgate Prison", "An interview in the press-yard", "10261–10266, 10373–10376, 10462–10491", "After a reprieve and the order to transport her, Moll lets a rumour spread that she can identify a highwayman. Alone with James she reveals her face.", "hood"],
+        ["thames", "Bugby’s Hole", "Three weeks on board", "10426–10442, 11048–11057, 11245–11248", "Moll waits aboard before three keepers bring James, still untried. The ship sails from this Thames anchorage. Her earlier announcement describes the same voyage.", "boarding"],
+        ["pledge", "Gravesend", "Eighty guineas", "11245–11260, 11266–11271", "Moll gives James a purse to pledge to the captain for shore leave. They sleep ashore, replenish supplies and return as promised next morning.", "pledge"],
+        ["leave", "The Downs", "The last farewell", "11272–11278", "Her governess turns back with the captain’s wife. Moll compares this parting with the one from her mother. They sail on 10 April.", "downs"],
+        ["weather", "Irish bay", "An unnamed river", "11278–11291", "In a gale they anchor near a river said to come from Limerick. James is seasick. The captain takes them ashore and lays in provisions before setting sail again.", "ocean"],
+        ["coast", "Virginia coast", "A formal sale", "11289–11318", "Forty-two days from the renewed sailing bring them to the coast. At the landing a planter buys them as servants, then supplies a discharge. The captain takes tobacco and a gift.", "sale"],
+        ["village", "Potomac River", "A new household", "11321–11337", "They hire lodgings and a warehouse. Inquiries reveal the death of Moll’s mother and the presence nearby of her brother, now living with a son.", "owen"],
+      ]),
+    route("return", "Humphrey’s second payment", green,
+      "After summarising eight years Moll goes back to a particular trip. Moll lets her son and her husband draw different conclusions about the goods from England.", [
+        ["year", "Maryland", "A year at home", "12018–12026", "Moll interrupts the summary of eight years on the plantation to recall a crossing made a year after her first collection of silver.", "yield"],
+        ["news", "Virginia landing", "A death reported", "12024–12029", "At the landing she learns that her brother has been buried for less than a fortnight. She supplies no name for the landing on this occasion.", "death"],
+        ["visit", "Humphrey’s home", "A different reception", "11805–11818, 12027–12036", "This time she can visit her son under his own roof. She speaks of possibly marrying a planter. Humphrey pays the next £100 and sends her home with gifts.", "death"],
+        ["cargo", "Maryland", "Two accounts of the cargo", "11995–12005, 12038–12048", "When Humphrey visits, she lets him suppose the incoming goods belong to James. James hears that she had kept money in England. After her brother’s death he also learns who Humphrey is.", "son"],
+        ["home", "England", "James follows later", "12057–12067", ending + " The closing date belongs to the writing. Neither return port is given.", "return"],
+      ]),
+  ];
+}
+
+function paymentScenes() {
+  const scale = 6.5;
+  function pair(x, y, inVirginia) {
+    const moll = person(x + (inVirginia ? 75 : -75), y, {
       pose: "reach", tint: red, dress: "gown", hat: "bonnet", flip: inVirginia, scale,
     });
-    const man = person(x + (inVirginia ? -109 : 109), y, {
+    const man = person(x + (inVirginia ? -75 : 75), y, {
       pose: inVirginia ? "reach" : "cheer", tint: inVirginia ? green : blue, hat: "long", flip: !inVirginia, scale,
     });
     const coins = [0, -21, 21].map((dx, i) => times(4 - i, j =>
       shape(ring(x + dx, y - scale * 9.2 - 3 - j * 2.8, 10, 3.4), "metal", "#c7d2d1")));
-    return group(line([[x - 175, y], [x + 175, y]], 1.7), moll, man, table(x, y, { w: 15, scale }), coins);
+    return group(line([[x - 112, y], [x + 112, y]], 1.7), moll, man, table(x, y, { w: 15, scale }), coins);
   }
   return group(
-    shape(box(931, 13, 457, 934), "interior", "#f8edd4"),
-    pair(289, true), pair(757, false),
-    [376, 448, 520].map(y => [-1, 1].map(side =>
-      line([[x + side * 182, y], [x + side * (y === 448 ? 112 : 76), y]], 1.2, "rail"))),
-    shape(ring(x, 448, 101, 91, 50), "metal", "#a7babd"),
-    shape(ring(x, 448, 92, 82, 50), "interior", "#f8f0dc"),
-    shape(ring(x, 448, 86, 76, 50), "interior", "#f8f0dc"),
-    line([[x - 175, 830], [x + 175, 830]], 1.4),
+    shape(box(13, 759, 725, 188), "interior", "#f8edd4"),
+    pair(167, 908, true), pair(571, 908, false),
+    shape(ring(369, 849, 66, 56, 36), "metal", "#a7babd"),
+    shape(ring(369, 849, 59, 49, 36), "interior", "#f8f0dc"),
+    shape(ring(369, 849, 55, 45, 36), "interior", "#f8f0dc"),
   );
 }
 
 function bay() {
-  const p = flat([0, 0, 930, 960], bounds);
+  const key = excursions();
+  const p = flat([0, 0, 736, 758], bounds);
   const controls = waters.map(([id, lon, lat]) => ({ id, lon, lat, at: p.at(lon, lat) }));
   const fit = fitProjection({ kind: "equirectangular", controls, barAtLatitude: 38, scale: { distance: 20, units: "mi" } });
   assert.ok(fit.maxResidual < 0.1 && fit.inversions.length === 0);
@@ -306,22 +575,22 @@ function bay() {
     ["cousin", crossing, "What crosses the bay", "11924–11953, 12045–12053",
       "Humphrey stays behind. His sloop takes Moll back in two days. " + account + " James learns the relationship after her brother dies.", 4, "cousin"],
   ].map(([id, place, label, loc, note, source, event]) => ({
-    id: "bay/" + id, place, label, ...evidence(loc, note), refs: [0, source],
+    id: "bay/" + id, place, label, ...evidence(loc, note, [0, source]),
     links: [{ label: "In the telling", hash: "#moll-flanders-timeline?event=" + event }],
   }));
   const passages = [
     { from: york, to: potomac, directed: true, break: "Lines 3730–3754 and 11245–11325. Moll returns to England. A second Atlantic voyage brings her back with James." },
-    { from: potomac, to: crossing, mode: "sea", via: [[490, 520]] },
+    { from: potomac, to: crossing, mode: "sea", via: [[387, 410]] },
     { from: crossing, to: creek, directed: true, break: "Lines 11639–11686 and 11702–11708. The sloop enters unnamed waters. Moll settles in Maryland and later crosses back without James." },
-    { from: creek, to: crossing, directed: true, mode: "sea", via: [[496, 663], [507, 621], [504, 562]] },
+    { from: creek, to: crossing, directed: true, mode: "sea", via: [[393, 524], [401, 491], [399, 444]] },
   ];
-  const centre = 1160;
+  Object.assign(settlements, key.settlements);
   const captions = [
-    [717, 209, crossing, "Moll and James buy two people", "An English woman and a Black man"],
-    [742, 324, crossing, "Nearly fifty acres cleared", "Only a little tobacco"],
-    [106, 371, potomac, "A first glimpse", "Her son walks past"],
-    [150, 571, creek, "A second approach", "The letter reaches him"],
-    [185, 717, york, "The inheritance", "His grandmother’s will"],
+    [568, 198, crossing, "Moll and James buy two people", "An English woman and a Black man"],
+    [582, 268, crossing, "Nearly fifty acres cleared", "Only a little tobacco"],
+    [90, 289, potomac, "A first glimpse", "Her son walks past"],
+    [124, 451, creek, "A second approach", "The letter reaches him"],
+    [139, 565, york, "The inheritance", "His grandmother’s will"],
   ];
   const rules = captions.map(([x, y, water]) => group(
     mark(x, y + 12, water),
@@ -329,38 +598,52 @@ function bay() {
   ));
   const [shoreX, shoreY] = p.at(-75.9167, 38.8);
   const titles = {
-    "Maryland": [shoreX + 66, shoreY, 0, 24, "region"],
-    "Virginia": [108, 476, 0, 23, "region"],
-    "Atlantic Ocean": [798, 648, -59, 24, "sea"],
+    "Maryland": [shoreX + 52, shoreY + 12, 0, 22, "region"],
+    "Virginia": [88, 381, 0, 21, "region"],
+    "Atlantic Ocean": [651, 495, -59, 21, "sea"],
     ...Object.fromEntries(captions.flatMap(([x, y, water, heading, detail]) => [
-      [heading, [x, y, 0, water === crossing ? 19 : 22, "chamber"]],
-      [detail, [x, y + 37, 0, 17, "warning"]],
+      [heading, [x, y, 0, water === crossing ? 17 : 19, "chamber"]],
+      [detail, [x, y + 33, 0, 15, "warning"]],
     ])),
-    "Humphrey pays Moll": [centre, 64, 0, 24, "chamber"],
-    "Her son": [centre, 335, 0, 29, "warning"],
-    "£100": [centre, 465, 0, 49, "chamber"],
-    "First year’s silver": [centre, 567, 0, 23, "chamber"],
-    "James hears of a cousin": [centre, 802, 0, 26, "warning"],
-    "Only after her brother dies": [centre, 873, 0, 19, "chamber"],
-    "does she name him as her son.": [centre, 902, 0, 19, "chamber"],
+    "Humphrey pays his mother": [167, 787, 0, 20, "chamber"],
+    "£100": [369, 862, 0, 37, "chamber"],
+    "First year’s silver": [369, 928, 0, 17, "chamber"],
+    "James hears of a cousin": [571, 787, 0, 20, "warning"],
+    "His gift of gold is separate": [167, 933, 0, 16, "warning"],
+    "She names her son later": [571, 933, 0, 16, "chamber"],
+    ...key.titles,
   };
-  const limits = "Named waters stand for the journeys. The modern river mouths locate neither a house nor a landing. The map stops at the bay where Moll leaves her course unnamed. Her two hundred miles are her estimate (lines 11630–11644).";
+  const limits = "Only the Chesapeake map has a distance scale. Named waters stand for the journeys. The modern mouths locate neither a house nor a landing. Moll’s two hundred miles are her estimate (lines 11630–11644). The right-hand diagrams connect named stages in the text. Gaps indicate a change of chart or a missing connection, including the unnamed stops before the Black Rock crossing. Open circles mark doubtful names or unnamed places.";
   return {
     name: "Silver across the bay", sources: geoSources, anchors,
-    note: "In Virginia Humphrey pays his mother. In Maryland James sees the silver and hears of a cousin. The two scenes imagine their gestures, clothes and tables (lines 11910–11953). The sum is the first year’s payment. The will includes the people working on the estate (11835–11843). The Maryland captions summarise lines 11668–11684. The lines at sea are schematic. Natural Earth supplies the modern shore and rivers. GeoNames (CC BY 4.0) locates the river mouths, bay and Maryland’s Eastern Shore. The symbols beneath the captions match the marks on the water.",
+    note: "In Virginia Humphrey pays his mother. In Maryland James sees the silver and hears of a cousin. The two scenes imagine their gestures, clothes and tables (lines 11910–11953). The sum is the first year’s payment. The will includes the people working on the estate (11835–11843). The Maryland captions summarise lines 11668–11684. Read the three sea routes separately from left to right. The red necklace trail and green parcel trail share the Close and St John Street. The Virginia landing and Humphrey’s home refer to the second payment (12024–12036). The Maryland and England markers name regions only. The lines at sea are schematic. Natural Earth supplies the modern shore and rivers. GeoNames (CC BY 4.0) locates the river mouths, bay and Maryland’s Eastern Shore. Caption symbols match the water marks.",
     geography: {
-      chart: "land", climate: "none", survey: true, compass: [803, 830], cartouche: [200, 127], panels: { x: [930] },
+      chart: "land", climate: "none", survey: true, compass: [640, 655], cartouche: [192, 106], panels: { x: [740] },
       scale: { ...fit.scale, width: +fit.scale.width.toFixed(1), label: "20 miles at 38° N" },
     },
-    scene: group(channels, rules, paymentScenes(centre)),
-    land: { coast: shores(p, shore), rivers: streams(p, rivers) },
-    places: { settlements, titles, regions: { "Chesapeake Bay": [0, 0, 930, 960], "The silver": [930, 0, 470, 960] } },
-    passages,
+    scene: group(channels, rules, paymentScenes(), key.scene),
+    land: { coast: shores(p, shore), rivers: streams(p, rivers), roads: key.roads },
+    places: { settlements, titles, regions: { "Chesapeake Bay": [0, 0, 740, 759], "The silver": [0, 759, 740, 201],
+      "English journeys": [740, 0, 660, 444], "London streets": [740, 444, 660, 284], "Sea passages": [740, 728, 660, 232] } },
+    passages: [...passages, ...key.passages],
     books: book(limits, [{
       name: "Moll", major: true, stops: visits.map(v => v.place), visits,
       time: "Lines 3046–11953", note: "Two visits to Virginia bring Moll first to her mother and then to her son. Return with her across the bay to see what she tells James.", refs: geoSources.map((_, i) => i),
-    }], geoSources),
+    }, ...journeys()], geoSources),
   };
+}
+
+// The memoir has no numbered chapters. These ranges refer to the raw
+// lines (including the header) of the same PG 370 revision as the plate.
+function readingsFor(ranges) {
+  const sources = [pg, ...ranges.map(([start, end, subject]) =>
+    "Daniel Defoe, Moll Flanders, Gutenberg 370, lines " + start + "–" + end + " · " + subject)];
+  function refs(loc) {
+    const parts = loc.split(", ").map(pair => pair.split("–").map(Number));
+    return [0, ...ranges.flatMap(([start, end], i) =>
+      parts.some(([a, b]) => a <= end && b >= start) ? [i + 1] : [])];
+  }
+  return { sources, refs };
 }
 
 function timeline() {
@@ -369,103 +652,244 @@ function timeline() {
     ["moll", "Moll", "What she knows", red],
     ["family", "Other voices", "What they hear", green],
     ["purse", "The reckoning", "Money and goods", brown],
+    ["law", "Judgement", "Evidence and custody", "#654073"],
   ].map(([id, label, sublabel, tint]) => ({ id, label, sublabel, tint, kind: "thread" }));
   // One step per selected passage. Neither the prison flash-forward nor
   // the survey of eight years at the end advances a historical calendar.
+  const { sources, refs } = readingsFor([
+    [30, 222, "Title reckoning and the editor’s account of the manuscript"],
+    [223, 618, "The Cheapside charge, the infant and the Colchester school"],
+    [619, 2100, "Lessons with the daughters, two brothers and the £500 bonds"],
+    [2101, 2924, "The draper’s creditors, the Mint and the captain’s wife"],
+    [2925, 3729, "The York household and the three stages of recognition"],
+    [3730, 4515, "Spoiled cargo, the gentleman at Bath and his last letter"],
+    [4516, 5677, "The clerk’s advice, the Lancashire wedding and the Chester reckoning"],
+    [5678, 6734, "The May child, a staged arrival and two inns at Brickhill"],
+    [6735, 7938, "Widowhood, theft, the pawnbroker and a new name"],
+    [7939, 9113, "Fire, the gentleman at the fair and two contested identifications"],
+    [9114, 9520, "The Mall, the eastern fairs and a return to Colchester"],
+    [9521, 10372, "Foster Lane, the disputed threshold, the verdict and the reprieve"],
+    [10373, 11052, "A return to the press-yard, the highwayman’s account and the conditions of passage"],
+    [11053, 11320, "Boarding, the pledge at Gravesend, sailing from Ireland and the certificate"],
+    [11321, 11701, "The encounter with Mrs Owen, the missed ship and the Maryland purchases"],
+    [11702, 11953, "The intercepted letter, the will, the watch and the first payment"],
+    [11954, 12067, "The English consignment, a later crossing and the dateline"],
+  ]);
   const readings = [
     ["cover", "family", "A penitent death", "33–37", "The title promises a penitent death. It counts five marriages and eight years as a transported felon.", "revelation"],
+    ["editor", "family", "Another pen", "58–65", "The prefatory writer says the earlier text sounded as if its author were still in prison. The language of penitence has passed through an editor’s hands."],
+    ["limit", "moll", "Who can finish?", "196–213", "The preface calls the highwayman a voluntary transport and appeals to a third person’s account for the couple’s return. Even there, it says, Moll’s first ardour in repentance cooled."],
     ["alias", "moll", "A name withheld", "226–238", "Moll fears the records of Newgate and the Old Bailey could betray her. She offers an alias."],
+    ["origin", "law", "A pregnancy plea", "259–272", "Accounts of the stolen linen disagree. On one thing they agree, Moll says. Her pregnant mother gets a respite, gives birth and is transported while her child is about six months old.", "birth"],
+    ["parish", "family", "Left or hiding?", "282–305", "Moll cannot tell whether her companions left her in Colchester or she hid to avoid going on. Unable to find them, the town takes charge of a child no older than three."],
+    ["gentlewoman", "moll", "A gentlewoman", "326–333, 452–466", "At eight she fears being put out to service. Asked what a gentlewoman does, she says what she can avoid doing. The money she earns goes to her nurse."],
+    ["nurse", "purse", "The school closes", "560–575", "Her nurse dies. The daughter takes away the goods and the churchwardens remove the parish children. Moll recalls the twenty-two shillings she had left in her nurse’s hands.", "death"],
+    ["lessons", "moll", "Borrowed lessons", "619–632", "A lady employs masters for her daughters. Moll learns French, song and dancing beside them. The family’s instruments are hers to practise on only when the daughters leave them free."],
+    ["purse", "purse", "A silk purse", "985–1002", "The elder son answers the possibility of a child with a hundred guineas and the promise of another purse every year until marriage. Moll remembers both the money and his assurances."],
+    ["garden", "match", "A proposal", "1016–1030", "The younger brother finds her in the garden. His offer of marriage puts her in a predicament he cannot see. She objects that the family has already been too generous to her."],
+    ["bond", "family", "A future sister", "1959–1969, 2077–2081", "Robin’s brother proposes to become simply a brother to her after she marries. He offers £500 in compensation. The bonds remain part of the fortune she counts as a widow."],
     ["robin", "match", "1 · Robin", "2053–2060", "Robin marries Moll. She keeps her history with his elder brother to herself."],
     ["widow", "purse", "About £1,200", "2071–2085", "After five years Robin dies. His parents take both children. Moll counts what she has left."],
     ["draper", "match", "2 · Draper", "2150–2166", "She chooses a husband who trades in cloth. His taste for living like a gentleman outruns their means."],
-    ["abroad", "purse", "Pawned linen", "2245–2262", "A letter from France lets her recover the linen her husband pawned. With him abroad, she doubts her freedom to remarry."],
+    ["coach", "moll", "A countess", "2171–2193", "For about twelve days the draper and his wife travel as people of rank. College fellows at Oxford hear about a nephew in need of tutors. Moll prices the performance at about £93."],
+    ["arrest", "law", "Out by the roof", "2195–2215, 2222–2243", "An arrest puts the draper in a bailiff’s house. He tells Moll to remove the valuables. She reports his escape by a neighbouring roof, though she never saw him again."],
+    ["abroad", "purse", "Pawned linen", "2245–2262", "A letter from France lets her recover linen her husband pawned. Their child has died. With her husband abroad, she doubts her freedom to remarry."],
+    ["mint", "moll", "Mrs Flanders", "2263–2274", "Fear of a sworn examination drives her into the Mint. Her widow’s clothes and assumed name let her make acquaintances without declaring what became of the shop’s stock."],
+    ["captain", "family", "The captain’s wife", "2495–2504, 2699–2721", "Moll helped circulate a story about a rich suitor arriving by carriage. Her grateful friend now proposes to turn men’s exaggerated fortunes to Moll’s advantage."],
+    ["kinship", "match", "Posing as cousins", "2727–2745", "Moll and the captain’s wife call each other cousin. After a visit in the country, the captain and his wife invite Moll to town. He presents her as a widow worth at least £1,500. He has only his wife’s word for it."],
+    ["calculation", "purse", "Under £500", "2914–2923", "Moll sets the sum she actually has against the £1,500 she thinks the suitor expects. He will acknowledge the shortfall without accusing her of making him a promise."],
     ["third", "match", "3 · Planter", "2925–2936, 3046–3053", "Each expects a richer spouse. After a fortnight Moll raises the question of her fortune. They go to Virginia and live with his mother."],
+    ["brand", "law", "A hand ungloved", "3070–3097", "The planter’s mother describes transported workers, credit against future crops and magistrates who bear a brand. She takes off her glove and shows the mark in her own palm.", "revelation"],
+    ["kin", "family", "A name escapes", "3106–3116, 3127–3145", "The older woman remembers carrying food into Newgate for a relative. She mentions her own name and tells how she married her master and bore him a son and a daughter. Moll reacts before she speaks."],
     ["shared", "moll", "My own brother", "3146–3151", "Her mother-in-law’s story reveals that the couple share a mother. Moll has borne two children and is expecting another.", "discovery"],
     ["daughter", "family", "A daughter", "3390–3411", "Moll tells her mother who she is. The older woman recognises the girl she bore in Newgate and counts three children of the marriage, two alive.", "revelation"],
+    ["sister", "match", "She tells him", "3523–3533, 3644–3665", "Moll resolves to speak for herself. Once her husband has signed the assurance she asks for, she tells him that the woman living with them bore them both.", "revelation"],
+    ["pact", "family", "A death to report", "3715–3728", "The siblings agree that after she reaches England he may claim to have heard of her death and marry again. He promises to write to her as a sister. Moll records the plan without establishing that he carried it out."],
     ["storm", "purse", "Damaged goods", "3730–3754", "Moll leaves Virginia after eight years. She is in London when she hears that much of her cargo has been spoiled."],
+    ["letter", "family", "A letter to Virginia", "3822–3842", "To her Bath landlady Moll acknowledges a mother and a brother in Virginia. She writes for help and waits near the port of Bristol, where her brother conducts his trade."],
+    ["fever", "moll", "The litter", "4013–4031", "Summoned to Shepton, Moll persuades the sick gentleman to be carried back to Bath. She nurses him for five weeks, measuring her care against what a wife would have done."],
+    ["beds", "match", "Two beds", "4066–4079, 4105–4127", "At Gloucester the innkeeper offers to separate the beds with a curtain. The gentleman pleads close kinship. Moll locates the change in their intimacy later, after their return to Bath."],
+    ["cleve", "family", "Lady Cleve", "4167–4178, 4193–4203", "A fictitious husband satisfies the parish officers. Three or four local wives attend the birth. The child’s actual father writes to arrange lodgings at Hammersmith.", "birth"],
+    ["hammersmith", "moll", "One child lives", "4205–4208, 4277–4286", "Moll reports three children in six years with the Bath gentleman, of whom only the first lives. Back at her original lodgings she learns that he is ill and she cannot nurse him."],
+    ["remorse", "match", "A last letter", "4364–4373, 4399–4411", "The gentleman says his conscience requires him to end the affair. He offers £50 to clear expenses and take her back to Bath, and promises care for the boy."],
+    ["release", "purse", "An unsigned release", "4504–4522", "With her mother’s help she gets a second consignment from her brother. She takes delivery before signing away further claims and keeps putting off the signature. A goldsmith’s failure costs her £70."],
+    ["adviser", "family", "A careful clerk", "4635–4652", "A bank clerk once gave her the balance when she counted out too little. Now she asks him for advice. He offers to stand behind the judgement of a man he recommends."],
+    ["warrington", "moll", "A waiting coach", "5024–5038, 5072–5082", "The supposed brother provides a coach at Warrington. By the time he courts her near Liverpool, the woman who introduced them is valuing his land at £1,500 a year."],
     ["james", "match", "4 · James", "5108–5111", "They go farther into the country for a private wedding. This is the Lancashire husband who will see the silver."],
+    ["broker", "family", "He denies the tie", "5221–5252", "James says the woman is a former lover who expected £500 for the match. She says others told her of the money in the bank. They disagree over responsibility for the story.", "revelation"],
     ["fraud", "purse", "Double fraud", "5257–5260", "He has no estate. She has no fortune of the size he expected. Moll calls the deception mutual."],
+    ["jemmy", "moll", "Jemmy", "5445–5464", "She finds ten guineas, two rings and a watch after the farewell signed J.E. When she cries out for him she gives her husband’s name as James and calls him Jemmy."],
+    ["parting", "match", "Dunstable", "5539–5554", "He accompanies the stagecoach on horseback and declines to go all the way to London. She persuades the coach to make an unscheduled stop at an inn."],
+    ["dateline", "moll", "Dated Liverpool", "5678–5686, 6060–6079", "Moll has discovered her pregnancy while lodging near Clerkenwell. She dates a reply to the bank clerk at Liverpool and has it delivered by messenger. The date line cannot establish a return north."],
+    ["may", "family", "A May child", "6081–6091", "The governess delivers a son about the middle of May. Moll likens the midwife’s care to a mother’s. This is the child whose nursing she must arrange before her next marriage.", "birth"],
+    ["divorce", "law", "News of divorce", "6093–6102", "About twenty-two days after the birth, by Moll’s reckoning, the clerk writes that he has obtained and served a final sentence of divorce. His letter supplies the news."],
+    ["care", "purse", "A nurse paid £10", "6280–6288, 6299–6322", "The proposed arrangement would keep the mother anonymous. Moll’s concern gives her away at once. She pays £10 through the governess and distinguishes a further promise from a binding annual charge."],
+    ["stone", "moll", "A false arrival", "6340–6364", "She lets her governess suppose that her lover is in Lancashire. A coach takes her to Stone. After a short stay without any business there, she secures a place on the return journey."],
     ["bank", "match", "5 · Bank clerk", "6548–6553", "The innkeeper plays several parts at the wedding to her friend from the bank."],
     ["window", "moll", "The second rider", "6582–6603", "At Brickhill her new husband is downstairs. Through the window she recognises James by his clothes, horse and face. Then she hears him. She records no answering recognition.", "discovery"],
-    ["loss", "purse", "A clerk defaults", "6735–6752", "Her husband sinks into melancholy and dies after a fellow clerk loses his money. Moll is forty-eight."],
+    ["loss", "purse", "A clerk defaults", "6735–6752", "Her husband sinks into melancholy and dies after a fellow clerk loses his money. Moll counts two children of this marriage and gives her own age as forty-eight."],
+    ["bundle", "law", "The first bundle", "6816–6832, 6843–6856", "At the apothecary’s counter Moll remembers a prompting voice behind her shoulder. She takes a white bundle and recognises her surroundings again only when she stops near Billingsgate."],
+    ["necklace", "moll", "The wrong way", "6901–6925", "A child knows that the paved alley does not lead home. Moll reassures her, takes her gold beads while apparently fixing a clog, sends her back and reaches the crowd at Holborn Bridge."],
+    ["tankard", "purse", "Silver by weight", "7110–7136, 7143–7151", "Moll confides in her former midwife about a stolen tankard. Now a pawnbroker, the governess offers to melt it. She pays Moll its full weight in silver, a favour other customers do not enjoy."],
+    ["tutor", "law", "A prison visitor", "7248–7263", "A draper’s assistant catches two women with cambric. Moll visits her former instructor in Newgate until memories of her own birth and her mother’s troubles keep her away."],
+    ["nickname", "family", "The trade names her", "7604–7625", "After more than five years of escapes, Moll says, other thieves give her the name by which Newgate knows her. She cannot explain why they hit on the name she once used in the Mint."],
+    ["search", "moll", "A cousin at work", "7694–7711", "The governess opens the house to a constable and calls out for her cousin. The searchers find a woman in a morning gown surrounded by enough work to account for the day."],
+    ["fire", "law", "A falling bed", "7939–7960", "Moll arrives too late to profit from a fire. A feather bed thrown out of a window knocks her down. Someone clearing it away finally helps her up."],
+    ["fair", "match", "A raffle prize", "7962–7997", "A stranger pays for Moll’s chance at a raffle. She thinks the prize was a feather muff. A coach takes them from the cloisters to the Spring Garden and on to an unnamed house."],
+    ["strand", "family", "A route retold", "8230–8243, 8380–8391", "The governess surprises the gentleman by reciting the day’s itinerary, down to the Strand. When he meets Moll again she claims nearly eight years of fidelity to a dead husband."],
+    ["cups", "moll", "The Three Cups", "8452–8465, 8491–8501", "At the carriers’ inn she passes for someone entitled to receive parcels. Once the maid is gone she heads toward the porter’s wife, ready with an explanation if challenged."],
+    ["apron", "purse", "The blue apron", "8503–8517", "She wraps the parcel in her apron and conceals her straw hat. The maid passes her at the hospital without reclaiming the damask, lace and linen."],
+    ["warehouse", "family", "A paper cousin", "8527–8549", "A real delivery letter gives her names, marks and contents. She writes another in the voice of a Newcastle sender addressing a cousin in London. The relationship belongs to her counterfeit letter."],
+    ["mercer", "law", "Wrong widow", "8563–8574, 8661–8675", "A mercer’s journeyman swears the woman in mourning is the thief. His master immediately doubts him. Moll goes from demanding her liberty to demanding redress for her treatment."],
+    ["mall", "moll", "Lady Betty", "9114–9137, 9140–9161", "A footman gives away enough family detail for Moll to greet the girl as an intimate. Helping the children see the royal procession gives her an opportunity to steal a watch."],
+    ["fairs", "purse", "The country fairs", "9307–9324, 9337–9346", "Moll’s disappointing tally distinguishes a parcel of linen in Cambridge from a watch at Bury. She carries the watch away to Ipswich before making for Harwich."],
+    ["wherry", "law", "Two destinations", "9389–9408", "The Harwich landlady thinks her visitor has gone to London. Instead Moll brings a stranger’s trunk to Ipswich, where customs officers insist on opening it despite the story of an absent husband."],
+    ["revisit", "family", "Colchester again", "9481–9504", "Keeping her identity to herself, she learns that her early benefactors and her first lover are dead. His two sons have gone to London. She follows by wagon."],
+    ["plate", "moll", "Six spoons", "9528–9551, 9636–9646", "Surprised at a silversmith’s in Foster Lane, she claims to be buying spoons. She escapes. The brocade case that follows begins three days later at a different house."],
     ["prison", "moll", "Newgate", "9680–9688, 9914–9919", "She returns to her birthplace a prisoner. She sees the same man she recognised through the window at Brickhill."],
+    ["blame", "match", "He walks past", "9921–9936, 9945–9954", "Moll says James fails to recognise her in Newgate. Remembering his debts at Chester, she blames herself for letting him believe in her fortune. She dates a change of heart to her grief for him."],
+    ["verdict", "law", "The threshold", "10050–10080, 10095–10100", "The two servants insist she carried the silk clear of the door. Moll disputes that last step. She is acquitted of breaking in and convicted of felony, enough to bring a death sentence."],
     ["penitent", "family", "The governess", "10123–10135", "Moll and the minister agree her governess repents. Only a report tells Moll that the change lasted until death."],
+    ["stay", "law", "A reprieve", "10236–10241, 10261–10266, 10343–10353, 10142–10147", "Her name appears on the death warrant. The minister sent by the governess brings a reprieve. He warns her that the decision still leaves the outcome open."],
+    ["advance", "moll", "Already aboard?", "10373–10376, 10426–10442", "After the order to transport her she jumps ahead about fifteen weeks to a ship in the Thames. Then she doubles back to something about her Lancashire husband that she cannot omit.", "jump"],
     ["hood", "match", "The hood falls", "10480–10491", "Moll changes her voice. After the keeper leaves, she drops her hood. Now it is James’s turn to recognise a spouse.", "revelation"],
+    ["letters", "family", "Letters unanswered", "10596–10610, 10756–10763", "James tells of robbing coaches near Lichfield and then five graziers. His letters reached her while she was with her last husband. She let him suppose they had gone astray."],
     ["terms", "match", "Bound for life", "10986–10995", "Moll reports five years for herself. Still untried, James must give security never to return to England."],
+    ["reserve", "purse", "A hidden drawer", "11028–11046", "Two watches are among the stolen things she takes abroad. Valuable goods travel in boxes consigned under her real name, which she still withholds from us. Cash travels separately."],
+    ["boarding", "law", "Three keepers", "11048–11061", "After three weeks waiting aboard she sees James brought to the ship under guard. His anger turns on the contrast between this public treatment and his untried status."],
+    ["pledge", "purse", "Eighty guineas", "11245–11260, 11266–11270", "The captain permits the pair to go ashore on their word. James hands him a purse from Moll as security. They sleep in Gravesend and come back next morning."],
+    ["downs", "family", "A last parting", "11272–11278", "The governess stays with Moll as far as the Downs, then leaves with the captain’s wife. Moll compares this farewell with parting from her own mother and says she never saw her friend again."],
+    ["ocean", "match", "Forty-two days", "11278–11292", "The captain takes the seasick James ashore in Ireland. After no more than five days they sail again. Moll measures the crossing to the Virginia coast from this second departure."],
+    ["sale", "law", "A discharge", "11302–11318", "A planter goes through a formal purchase and provides a certificate of service. By morning James and Moll can leave him. The captain collects tobacco for the freighter and a present for himself."],
     ["owen", "moll", "Humphrey", "11345–11374", "Mrs Owen knows the son’s first name and guesses his father’s. Moll recognises her own son beside her brother and lets them pass without speaking.", "discovery"],
+    ["plan", "match", "Proposed Carolina", "11600–11628", "Moll tells James enough of her Virginia relations to explain why they must get away before pressing her claim. The chance of passage to Carolina draws them across the bay."],
+    ["quaker", "family", "An invitation", "11649–11666", "The ship left three days earlier. Moll tentatively calls the place Philip’s Point. A Quaker recommends another location and accompanies them there."],
     ["purchases", "purse", "Two people bought", "11668–11684", field],
     ["mother", "family", "He calls her mother", "11730–11736, 11752–11762, 11789–11795", "Humphrey opens the letter to his father. He calls her mother when they meet. Further particulars remove his doubts.", "revelation"],
     ["aunt", "moll", "An aunt in public", "11811–11818", "Moll hears Humphrey call her his aunt before his tenants. She stays near him to avoid living under the same roof as his father."],
     ["will", "purse", "The will", "11835–11848", trust],
-    ["watch", "moll", "A stolen watch", "11894–11900", "Moll gives Humphrey a gold watch and leaves out the story of how she stole it in London."],
+    ["gift", "law", "One child, she says", "11874–11885", "Moll tells Humphrey she has no other child in the world and proposes to settle the inheritance on him after her death. Her account has left other children in other people’s care."],
+    ["watch", "moll", "A stolen watch", "11894–11900", "Moll gives Humphrey one of her two gold watches. She tells the reader, leaving her son in ignorance, that she stole this one in a London meeting-house."],
     ["silver", "purse", "£100 in silver", "11910–11922, 11829–11835", silver],
     ["cousin", "family", "A cousin", "11924–11953", account, "revelation"],
+    ["shipment", "family", "An order fulfilled", "11964–11993", "The governess sends goods against £250 left in England. Tools and servants’ clothing accompany the finery ordered for James. Three women selected for the plantation arrive aboard the ship."],
     ["count", "purse", "On his fingers", "11995–12016", "The cargo from England prompts a second reckoning. James counts £100 a year from the York. Moll has yet to tell the reader when she explained the relationship."],
+    ["yield", "moll", "Eight years", "12018–12026", "Moll estimates the new plantation’s annual yield after eight years at £300 or more in English value. In the next paragraph she takes us back to her second collection of silver.", "jump"],
     ["death", "moll", "News at landing", "12024–12036", "Moll goes to collect another year’s income. On landing she hears that her brother has died. Humphrey pays her another £100.", "death"],
+    ["arrival", "match", "A guest arrives", "12038–12043", "James joins in inviting Humphrey to visit. The young man happens to be there when the cargo from England arrives. Moll lets him attribute the whole consignment to her husband’s property."],
     ["son", "family", "Her son", "12045–12053", son, "revelation"],
-    ["return", "match", "Both in England", "12057–12067", ending],
+    ["return", "match", "Both in England", "12057–12067", ending + " The date 1683 closes the written account."],
   ];
   const events = readings.map(([id, track, name, loc, note, kind = "milestone"], i) => ({
     id, name, track, kind, major: true, books: [title], readingOrder: i + 1, t: i + 1, segment: "memoir",
-    date: "Line " + loc.split("–")[0], ...evidence(loc, note),
+    date: "Line " + loc.split("–")[0], ...evidence(loc, note, refs(loc)),
   }));
   function join(from, to, label, kind, note) {
     const ends = [from, to].map(id => readings.find(r => r[0] === id)[3]);
-    return { from, to, label, kind, books: [title], ...evidence(ends.join(", "), note) };
+    return { from, to, label, kind, books: [title], ...evidence(ends.join(", "), note, refs(ends.join(", "))) };
   }
   const links = [
+    join("bond", "widow", "Compensation saved", "causal", "The elder brother’s offer becomes an asset of his brother’s widow. Moll counts his bonds in the sum left after five years."),
     join("shared", "daughter", "One mother", "convergence", "What Moll has understood in private, her mother now acknowledges aloud."),
     join("fraud", "count", "A fortune after all", "divergence", "With the goods before him James revises his judgement of the Lancashire marriage."),
     join("window", "hood", "Recognition", "foreshadow", "At the inn she sees him. In prison she lets him see her."),
+    join("nickname", "search", "Unknown by sight", "divergence", "The name current in Newgate would betray Moll. In the search of the house, the governess introduces her as a cousin."),
     join("mother", "aunt", "Before the tenants", "divergence", "He knows who she is when he presents her to the tenants as his aunt."),
     join("silver", "cousin", "Same silver", "convergence", "The pieces of eight come home with Moll. She changes the relationship she claims to the payer."),
     join("cousin", "son", "One steward", "divergence", "The supposed cousin and the son are Humphrey. Moll explicitly makes her brother’s death the condition of disclosure."),
   ];
   const limits = "The numbers count marriages as Moll reports them. Their legal force remains open. The memoir dates the disclosure to after her brother’s death. Its position in the telling cannot date it against James’s later inventory.";
   const stops = events.map(e => e.name);
+  const byId = new Map(events.map(e => [e.id, e]));
+  function trail(name, ids, note) {
+    const chosen = ids.split(" ").map(id => byId.get(id));
+    return {
+      name, stops: chosen.map(e => e.name), refs: [...new Set(chosen.flatMap(e => e.refs))],
+      time: "Lines " + chosen[0].locator.slice(6).split("–")[0] + "–" + chosen.at(-1).locator.split("–").at(-1), note,
+    };
+  }
+  const routes = [
+    { name: "Moll’s account", stops, refs: sources.map((_, i) => i), note: "Read the changes of name and fortune in the order Moll tells them, from lines 33 to 12067." },
+    trail("A mother recognised twice", "origin parish brand kin shared daughter sister pact letter owen mother aunt will gift death son",
+      "The name in an older woman’s story identifies a mother. A letter intended for an older man later identifies another mother. At each encounter distinguish the person who recognises the tie from those allowed to hear it."),
+    trail("The promises behind five weddings", "purse garden bond robin widow draper abroad calculation third sister adviser james broker fraud parting divorce bank window loss hood terms return",
+      "The man who gives her the silk purse becomes her brother-in-law. The next four matches turn on an absent husband, a shared mother, two imagined fortunes and a long correspondence with a clerk. The last reunion takes place in prison."),
+    trail("Who gives the name?", "alias gentlewoman coach mint kinship cleve dateline nickname search warehouse mall revisit owen aunt cousin son",
+      "The guests in Colchester ask a child to define her ambition. In the Mint she names herself. Other thieves name her again, unaware of that disguise. Compare the captain’s cousin with the one who answers a knock at the door."),
+    trail("The governess and her clients", "may care tankard tutor search fire strand apron penitent stay downs shipment",
+      "The woman entrusted with the May child becomes a buyer of plate, a go-between and a visitor to Newgate. Her last contribution travels farther than she does. Compare the final farewell with the arrival of her consignment."),
+    trail("The gift of a watch", "fairs wherry reserve watch silver cousin count",
+      "The Bury watch, two watches packed for transportation and the one given to Humphrey cannot simply be added together. Moll specifies a London meeting-house for her gift. James later counts two watches among their assets."),
+    trail("The two faces of James", "warrington james broker jemmy parting window prison blame hood letters terms boarding pledge ocean count arrival son return",
+      "The gentleman whose servants and baggage travel separately is later brought aboard by keepers. Set the private conversation in the press-yard beside the first time James and Humphrey can meet."),
+    trail("The cost of leaving Newgate", "cover limit origin brand prison verdict penitent stay advance terms reserve boarding pledge downs ocean sale purchases yield return",
+      "Compare the mother’s account of work after transportation with the pair’s release certificate. The purchases on the far shore and the later crop belong in the same reckoning as the five-year term and the cover’s eight years."),
+    trail("The family accounts", "third storm letter release plan quaker purchases mother will gift watch silver cousin shipment count yield death arrival son",
+      "Moll puts off signing the release her brother demands. For Humphrey she signs a gift. Follow what he receives, what he promises to remit and what James is able to count before the family story is complete."),
+  ];
   return {
     name: "A son called a cousin",
     note: "Humphrey calls Moll his mother in private and his aunt before the tenants. She brings him into her own account as a cousin. Follow the silver to the later identification of her son.",
     geography: {
-      chart: "timeline", archetype: "chronicle", calendar: "Order of telling", cartouche: [700, 43],
+      chart: "timeline", archetype: "chronicle", sources, calendar: "Order of telling", cartouche: [700, 43],
       tracks, events, links,
       annotations: [
-        { at: [285, 188], width: 352, title: "Who knows first?", text: "At line 3146 Moll recognises her brother. At 3390 she explains their kinship to their mother." },
-        { at: [1024, 188], width: 275, title: "A change of name", text: "At 11936 James hears of a cousin. At 12045 Moll tells us when she called the same man her son.", kind: "warning" },
-        { at: [649, 565], width: 291, title: "A proof of penitence", text: "At 10133 Moll has to rely on a report to say that her governess repented to the end." },
-        { at: [760, 742], width: 299, title: "The price of a marriage", text: "At 5257 Moll calls their match a double fraud. By 12015 James thinks he married a fortune." },
+        { at: [32, 25], width: 247, title: "Who knows first?", text: "At line 3146 Moll recognises her brother. At 3390 she explains their kinship to their mother." },
+        { at: [1112, 25], width: 251, title: "A change of name", text: "At 11936 James hears of a cousin. At 12045 Moll tells us when she called the same man her son.", kind: "warning" },
+        { at: [304, 25], width: 249, title: "A proof of penitence", text: "At 10133 Moll has to rely on a report to say that her governess repented to the end." },
+        { at: [840, 25], width: 247, title: "The price of a marriage", text: "At 5257 Moll calls their match a double fraud. By 12015 James thinks he married a fortune." },
       ],
       chronology: {
         basis: "The steps follow selected passages from the title page to the resolution in England. Line numbers count from the header of Gutenberg 370, revised 3 September 2026.",
         travel: "Moll announces boarding in lines 10426–10442 before returning to the prison. The ship at 11053–11057 belongs to the same voyage.",
         uncertainty: "James sees the first £100 before the disclosure. The later inventory follows the arrival of a cargo. Lines 12024–12053 look back, leaving the exact order of the inventory and disclosure open.",
-        refs: [0],
+        refs: refs("33–37, 10426–10442, 11053–11057, 11936–11953, 11995–12053"),
       },
       scale: { unit: "passage", xLeft: 161, xRight: 1362, segments: [{ id: "memoir", t0: 0, t1: events.length + 1, mode: "linear", weight: 1 }] },
-      axis: { ticks: events.filter((_, i) => i % 3 === 0).map(e => ({ t: e.t, label: e.date, segment: "memoir", major: true })) },
+      axis: { ticks: events.filter((_, i) => i % 6 === 0).map(e => ({ t: e.t, label: e.date, segment: "memoir", major: true })) },
       dynamic: {
         defaultProjection: "reading", projections: ["reading"], timeUnit: "Passage", bookOrder: [title],
         presets: [
           { id: "all", label: "The whole account", projection: "reading" },
           { id: "names", label: "Known and spoken", projection: "reading", trackIds: ["moll", "family"] },
+          { id: "custody", label: "Accusation and judgement", projection: "reading", trackIds: ["family", "law"] },
           { id: "money", label: "Husbands and money", projection: "reading", trackIds: ["match", "purse"] },
         ],
       },
     },
-    books: book(limits, [{ name: "Moll’s account", stops, refs: [0], note: "Read the changes of name and fortune in the order Moll tells them, from lines 33 to 12067." }]),
+    books: book(limits, routes, sources),
   };
 }
 
 function itinerary() {
   const name = "Eight years on either side";
+  const { sources, refs } = readingsFor([
+    [259, 305, "Moll’s account of the separation and the parish officers"],
+    [2053, 2745, "The Colchester marriage, London and the captain’s cousin"],
+    [2914, 3732, "A third wedding, the pirate boarding and the eight years in Virginia"],
+    [3734, 3774, "Kinsdale, the landing in Wales and the Bristol cargo"],
+    [5108, 6752, "The Lancashire and Brickhill marriages and the bank clerk’s death"],
+    [6816, 10353, "The first bundle, a return to Newgate and the reprieve"],
+    [10426, 11061, "The two tellings of boarding and the unequal conditions of transportation"],
+    [11245, 11292, "Gravesend, 10 April in the Downs and the second sailing from Ireland"],
+    [11293, 11374, "The planter’s certificate and Mrs Owen’s identifications"],
+    [11621, 11684, "The sloop, Philip’s Point and the Quaker’s directions"],
+    [11702, 11953, "The creek, the will, the first silver and Humphrey’s sloop"],
+    [12018, 12067, "The Maryland retrospective, the second visit to the son and the separate returns"],
+  ]);
   const panels = [
+    { id: "before", label: "Origins", unit: "step" },
     { id: "first", label: "Virginia", unit: "year" },
     { id: "east", label: "Homeward", unit: "step" },
     { id: "west", label: "Transport", unit: "step" },
     { id: "water", label: "The bay", unit: "step" },
     { id: "last", label: "Maryland", unit: "year" },
+    { id: "close", label: "Return", unit: "step" },
   ];
   const stations = [
+    ["prison", "Newgate", "Her mother leaves"],
+    ["town", "Colchester", "Parish care"],
+    ["redriff", "Redriff", "The captain’s wife"],
     ["york", "York River", "Her third husband"],
     ["ireland", "Kinsdale", "About thirteen days"],
     ["haven", "Milford Haven", "The ship goes on"],
@@ -481,71 +905,116 @@ function itinerary() {
     ["point", "Philip’s Point?", "Carolina ship gone"],
     ["farm", "Maryland", "With the Quaker"],
     ["creek", "Rappahannock", "By an unnamed creek"],
+    ["landing", "Virginia landing", "Port unnamed"],
+    ["england", "England", "James comes later"],
   ].map(([key, name, sublabel], i) => ({ id: "at-" + key, name, sublabel, row: i + 1 }));
+  const passages = {
+    parish: "Moll cannot trace the route between a relative’s care and the company she left at Colchester.",
+    match: "By the time of the elder brother’s wedding Moll and Robin have moved to London. The other marriage, to the draper, and a flight into the Mint intervene before Redriff.",
+    virginia: "The husband who expected £1,500 takes household furniture and trading stock aboard. Neither spouse can supply a dated itinerary.",
+    kinsdale: "The August departure starts the homeward voyage. Thirty-two days measure only the first reach to England.",
+    ashore: "With the passengers refreshed, the ship sails again. Damage to the mast helps explain why Moll will go no farther by sea.",
+    report: "The passenger takes her papers to London and learns there how much worse the goods fared on the way to Bristol.",
+    goods: "Moll doubles back to the west to attend to the cargo. Her journey from London follows the report of the ship’s arrival.",
+    pleasure: "The need to visit Bristol gives her an opportunity to try a change of scene.",
+    transport: "Two later marriages, widowhood, theft and a reprieve separate the pleasure trip from the ship in the Thames.",
+    shore: "Leaving Bugby’s Hole starts the river passage after a wait for James aboard ship.",
+    farewell: "The governess shares this last part of the voyage with them. She returns in the company of the captain’s wife.",
+    restart: "The ship sails in an easterly wind from the Downs. A subsequent gale drives it to shelter in Ireland.",
+    crossing: "Provisioning in Ireland precedes the renewed departure. The Atlantic count ends on reaching the coast.",
+    potomac: "Moll supplies the destination of the ship but withholds the settlement. No extra duration attaches to the move upriver.",
+    late: "Their sloop carries all their belongings down the Potomac and across the Chesapeake. Moll leaves the last stretches unnamed.",
+    land: "Without shelter for their goods at the landing, the pair accept the Quaker’s offer to go on with them.",
+    payment: "On this crossing Moll approaches the family by a different river and a navigable creek behind the plantation.",
+    home: "Moll declines Humphrey’s company but accepts the use of his sloop for the return to the Quaker’s.",
+    maryland: "The eight-year estimate looks back across the previous steps. The repeated row denotes a change of scale.",
+    news: "The narrative returns to a point inside those eight years. A landing brings fresh news of the family.",
+    consignment: "Humphrey sends Moll home with gifts. The next traveller across the bay is her son, at the couple’s invitation.",
+    finish: "Moll leaves first, intending to return. James settles their affairs and asks her to remain in England.",
+  };
   const samples = [], legs = [];
-  function visit(panel, place, id, label, kind, loc, note, extra = {}) {
-    const { id: panelId, label: clock, unit } = panels[panel];
+  function visit(panelId, place, id, label, kind, loc, note, extra = {}) {
+    const { label: clock, unit } = panels.find(p => p.id === panelId);
     const at = stations.find(s => s.id === "at-" + place);
     const position = samples.filter(s => s.panelId === panelId).length + 1;
     const mark = {
       id, stationId: at.id, place: at.name, row: at.row, kind, label, panelId, unit, clock,
       travelerId: "moll", order: samples.length + 1, position, evidence: "primary", books: [title],
-      ...evidence(loc, note), ...extra,
+      ...evidence(loc, note, refs(loc)), ...extra,
     };
-    at.note ||= mark.locator + " · " + note;
+    at.note ||= mark.locator + " · " + at.sublabel;
     const prev = samples.at(-1);
-    if (prev) legs.push({ from: prev.id, to: id, locator: prev.locator + " · " + mark.locator, refs: [0], note,
-      ...(mark.breakBefore && { uncertain: true }) });
+    if (prev) {
+      // The years skipped between Bath and transportation include two
+      // marriages, widowhood, theft, trial and reprieve.
+      const between = id === "transport" ? "5108–5111, 6548–6553, 6735–6752, 6816–6832, 10095–10100, 10261–10266" : "";
+      const locator = [prev.locator, between && "Lines " + between, mark.locator].filter(Boolean).join(" · ");
+      const cited = [...new Set([...prev.refs, ...(between ? refs(between) : []), ...mark.refs])];
+      legs.push({ from: prev.id, to: id, locator, refs: cited, note: passages[id],
+        ...(mark.breakBefore && { uncertain: true }) });
+    }
     samples.push(mark);
   }
-  visit(0, "york", "virginia", "Eight years", "dwell", "3046–3053, 3730–3732",
-    "Moll arrives with her third husband. When she leaves him in August she says she has spent eight years in Virginia.", { position: 0, end: 8 });
-  visit(1, "ireland", "kinsdale", "Storms intervene", "arrival", "3734–3741",
+  visit("before", "prison", "birth", "Separated", "stop", "259–280, 9684–9688",
+    "Moll recalls Newgate as her birthplace. Her mother’s transportation leaves her in England, dependent on others whose movements she cannot reconstruct.");
+  visit("before", "town", "parish", "In Essex", "stop", "289–305, 2053–2060",
+    "Colchester takes responsibility for the child. She remembers a parting from her travelling companions, but who left whom remains uncertain. Here she grows up and marries Robin.", { uncertain: true });
+  visit("before", "redriff", "match", "A new cousin", "stop", "2101–2114, 2269–2272, 2495–2504, 2727–2745, 2914–2936",
+    "Moll helps a friend secure a husband at Redriff. Later the two women pose as cousins elsewhere. The captain repeats his wife’s claims about Moll’s wealth. She names no port for her first voyage.");
+  visit("first", "york", "virginia", "Eight years", "dwell", "3034–3053, 3730–3732",
+    "Two storms and a pirate boarding interrupt a passage for which neither spouse kept a journal. Moll arrives with her third husband. When she leaves him in August she says she has spent eight years in Virginia.", { position: 0, end: 8 });
+  visit("east", "ireland", "kinsdale", "Storms intervene", "arrival", "3734–3741",
     "They reach the English coast in thirty-two days but a storm drives them to Ireland. Moll gives the port as Kinsdale and the stay as about thirteen days.");
-  visit(1, "haven", "ashore", "Moll gets off", "arrival", "3740–3748",
+  visit("east", "haven", "ashore", "Moll gets off", "arrival", "3740–3748",
     "The ship puts in at Milford Haven. Moll takes her clothes, papers and money ashore. The damaged vessel is bound for Bristol.");
-  visit(1, "london", "report", "Spoiled cargo", "arrival", "3750–3754",
+  visit("east", "london", "report", "Spoiled cargo", "arrival", "3750–3754",
     "It takes her about three weeks to reach London. Here she hears that the ship has made Bristol with much of the cargo spoiled.");
-  visit(1, "bristol", "goods", "After her goods", "stop", "3768–3770",
+  visit("east", "bristol", "goods", "After her goods", "stop", "3768–3770",
     "The damaged goods bring Moll to Bristol by a different route from the ship.");
-  visit(1, "bath", "pleasure", "A side trip", "stop", "3769–3774",
+  visit("east", "bath", "pleasure", "A side trip", "stop", "3769–3774",
     "Moll takes a diversion to Bath while tending to her business in Bristol.");
-  visit(2, "thames", "transport", "With James", "departure", "10426–10442, 10986–10995, 11048–11057, 11245–11248",
-    "Years later, James goes aboard under guard. Moll waits three weeks aboard. Her earlier boarding story anticipates this voyage. Moll names a five-year term for herself and a lifetime ban on return for James.", { breakBefore: true, breakLabel: "Years later" });
-  visit(2, "gravesend", "shore", "A night ashore", "stop", "11245–11252, 11266–11270",
+  visit("west", "thames", "transport", "With James", "departure", "10426–10442, 10986–10995, 11048–11057, 11245–11248",
+    "Moll waits aboard three weeks before James arrives under guard. Her earlier boarding story anticipates this voyage. Moll names a five-year term for herself and a lifetime ban on return for James.", { breakBefore: true, breakLabel: "Years later" });
+  visit("west", "gravesend", "shore", "A night ashore", "stop", "11245–11252, 11266–11270",
     "The ship lies here for about ten more days. The couple spend one night ashore and return in the morning.");
-  visit(2, "downs", "farewell", "They sail", "departure", "11272–11281",
+  visit("west", "downs", "farewell", "They sail", "departure", "11272–11281",
     "They part from the governess in the Downs and sail on 10 April. The gale interrupts the Atlantic passage.");
-  visit(2, "bay", "restart", "Sail again", "departure", "11278–11292",
+  visit("west", "bay", "restart", "Sail again", "departure", "11278–11292",
     "The ship anchors near a river whose name Moll cannot remember. They stay no more than five days. The count of forty-two days begins when they sail again.");
-  visit(2, "coast", "crossing", "After 42 days", "arrival", "11289–11313",
+  visit("west", "coast", "crossing", "After 42 days", "arrival", "11289–11313",
     "Moll ends the count at the Virginia coast. A planter buys the pair in a formal sale and gives them papers releasing them from his service.");
-  visit(2, "potomac", "potomac", "No settlement", "stop", "11321–11337, 11345–11374",
+  visit("west", "potomac", "potomac", "No settlement", "stop", "11321–11337, 11345–11374",
     "They change their minds about settling here. Moll sees Humphrey and his father near the landing and lets them pass without identifying herself.");
-  visit(3, "point", "late", "Five days’ sail", "arrival", "11621–11628, 11639–11652",
+  visit("water", "point", "late", "Five days’ sail", "arrival", "11621–11628, 11639–11652",
     "They cross to Maryland by sloop in five days. The Carolina ship left three days earlier. Moll is unsure of the name Philip’s Point.");
-  visit(3, "farm", "land", "The land", "stop", "11659–11684",
+  visit("water", "farm", "land", "The land", "stop", "11659–11684",
     field, { visit: 1 });
-  visit(3, "creek", "payment", "£100 · son", "stop", "11702–11708, 11835–11843, 11910–11926",
+  visit("water", "creek", "payment", "£100 · son", "stop", "11702–11708, 11835–11843, 11910–11926",
     "She comes up the Rappahannock and a creek to reach the family. During a stay of about five weeks Humphrey pays her £100 from the York River estate.");
-  visit(3, "farm", "home", "£100 · cousin", "arrival", "11924–11953",
+  visit("water", "farm", "home", "£100 · cousin", "arrival", "11924–11953",
     "She returns in two days. " + account, { visit: 2 });
-  visit(4, "farm", "maryland", "Eight years", "dwell", "12018–12022",
+  visit("last", "farm", "maryland", "Eight years", "dwell", "12018–12022",
     "Moll looks back over eight years on the new plantation. This includes the crossings just described. The account then returns to an earlier visit for another year’s income (lines 12024–12036).", { position: 0, end: 8, breakLabel: "Whole stay" });
-  const limits = "Each bar starts at its own arrival. The Maryland bar looks back across the bay journeys. Steps in between give order alone. The cover’s eight years of transportation and Moll’s five-year term are separate claims (lines 33–37 and 10986–10995).";
+  visit("close", "landing", "news", "A death", "arrival", "12024–12028",
+    "A year after her earlier return to Maryland, Moll crosses to collect the next payment. At the landing she hears of her brother’s death. She gives no river for this approach.", { breakBefore: true, breakLabel: "Looking back" });
+  visit("close", "farm", "consignment", "A guest", "arrival", "12027–12043",
+    "Humphrey receives her in his own house and sends her home with another £100. He accepts an invitation to visit and is there when the shipment from England arrives. She lets him think the goods belong to James.", { visit: 3 });
+  visit("close", "england", "finish", "Moll first", "arrival", "12057–12067",
+    ending + " She once meant to go back to him. She dates the writing to 1683.");
+  const limits = "Each bar starts at its own arrival. The Maryland bar looks back across the bay journeys. Steps give order alone. The final panel goes back within the second stay before following Moll to England. The cover’s eight years of transportation and Moll’s five-year term are separate claims (lines 33–37 and 10986–10995).";
   return {
-    name, note: "Moll spends eight years in Virginia and another eight in Maryland. Her first stay ends with a damaged cargo. In the second she brings back £100 and lets James thank a cousin for her son’s care. " + limits,
+    name, note: "Moll spends eight years in Virginia and another eight in Maryland. Her first stay ends with a damaged cargo. In the second she brings back £100 and calls her son a cousin when she accounts for the money to James. " + limits,
     geography: {
-      chart: "diagram", archetype: "itinerary", kicker: "Daniel Defoe · Moll Flanders",
-      subtitle: "Two stays and the journeys between", edition: "Gutenberg 370 · lines 3046–12022",
+      chart: "diagram", archetype: "itinerary", sources, kicker: "Daniel Defoe · Moll Flanders",
+      subtitle: "Two stays and the journeys around them", edition: "Gutenberg 370 · lines 259–12067",
       spec: {
         title: name, work: title, ordinate: "stop-sequence", stations, panels, samples, legs,
         travelers: [{ id: "moll", name: "Moll", color: blue, note: "Moll sails with different husbands on her two outward voyages." }],
         colophon: "Read the steps in order. Each eight-year bar measures a separate stay.",
-        notes: ["Lines 11289–11292 · The 42 days start off Ireland.", "Lines 11924–11953 · The silver returns in two days."],
+        notes: ["Lines 11289–11292 · The 42 days start off Ireland.", "Lines 11924–12067 · The silver returns in two days. P6 covers eight years in Maryland. P7 looks back to a second payment, then follows Moll to England."],
       },
     },
-    books: book(limits),
+    books: book(limits, [], sources),
   };
 }
 
@@ -558,7 +1027,7 @@ for (const [id, build] of [[companion, bay], [companion + "-timeline", timeline]
   if (anchors) {
     // Bind names after the kit has checked the raw point spacing.
     writeJSON(spec, { ...JSON.parse(fs.readFileSync(spec, "utf8")), anchors });
-    for (const [key, pin] of Object.entries(sheet.places.settlements)) pin.at = key;
+    for (const key of Object.keys(anchors)) sheet.places.settlements[key].at = key;
     writeJSON(path.join(dir, "places.json"), sheet.places);
   }
   const { bytes } = weigh(spec), limit = plateLimit({ geography: { ...sheet.geography, ...sheet.scene } });
