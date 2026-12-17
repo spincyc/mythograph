@@ -1,13 +1,20 @@
 {
   "title": "River of Stars",
-  "limits": "The illustration stops where Daiyan leaves the road. The eastern village is the party’s destination. The text never brings him there.",
-  "sources": ["https://www.fantasybookcafe.com/wp-content/uploads/2013/02/river-of-stars-chapter1-excerpt.pdf"],
+  "limits": "Selected journeys in I–XXX. The poet’s route shows what his friends expect in II. V and VI confirm his time on Lingzhou and his return. The end of VIII and the later movements follow the Russian translation, AST 2014. No course is plotted for the rumour of Shan’s last journey.",
+  "sources": [
+    "https://www.fantasybookcafe.com/wp-content/uploads/2013/02/river-of-stars-chapter1-excerpt.pdf",
+    "https://brightweavings.com/hsriver/",
+    "https://www.everand.com/book/768305462/River-of-Stars",
+    "https://kcls.overdrive.com/media/1189694",
+    "https://gizmodo.com/your-exclusive-first-look-at-guy-gavriel-kays-epic-new-466102459",
+    "https://ast.ru/book/zvezdnaya-reka-154621/"
+  ],
   "routes": [
     {
       "name": "Ren Daiyan",
       "major": true,
-      "refs": [0],
-      "stops": ["Shengdu", "A bend", "Five riders", "Two swords", "Into the forest"],
+      "tint": "#9a4133",
+      "stops": ["Shengdu", "A bend", "Five riders", "Three bodies", "Last runner", "Two swords", "Into the forest"],
       "visits": [
         {
           "id": "east/village",
@@ -15,7 +22,7 @@
           "label": "Wang’s request",
           "locator": "I · Roc PDF 17–21",
           "refs": [0],
-          "note": "Wang asks Ren Yuan for his younger son. After midday Daiyan sets out with the party sent to investigate a death at Guan Family Village."
+          "note": "Wang asks Ren Yuan for his younger son. After midday Daiyan rides east to help investigate a death at Guan Family Village."
         },
         {
           "id": "east/bend",
@@ -41,12 +48,28 @@
           ]
         },
         {
+          "id": "east/rear",
+          "place": "Three bodies",
+          "label": "Back for the arrows",
+          "locator": "I · Roc PDF 28 · after the memoir",
+          "refs": [0],
+          "note": "Daiyan dismounts. He starts with the men who had blocked retreat. The five riders in the picture show the earlier moment when he saw them."
+        },
+        {
+          "id": "east/trees",
+          "place": "Last runner",
+          "label": "At the tree line",
+          "locator": "I · Roc PDF 25, 28",
+          "refs": [0],
+          "note": "One of the bodies lies at the edge of the wood. This was the last man Daiyan shot, the one who ran for cover."
+        },
+        {
           "id": "east/front",
           "place": "Two swords",
-          "label": "Back for the arrows",
-          "locator": "I · Roc PDF 28",
+          "label": "A different weight",
+          "locator": "I · Roc PDF 28 · the largest outlaw",
           "refs": [0],
-          "note": "Daiyan recovers his arrows from the men behind the party, then from the four who blocked the way. He takes two swords from one of them."
+          "note": "Daiyan retrieves the four arrows from the first group. He straps on two swords and has to shift his quiver. His practice blades were bamboo."
         },
         {
           "id": "east/wood",
@@ -60,7 +83,820 @@
           ]
         }
       ],
-      "note": "I · Roc PDF 17–29. Ride east with Wang. At the bend seven men surround the five riders. Daiyan leaves the path on foot."
+      "refs": [0],
+      "note": "I · Roc PDF 17–29. At the bend seven outlaws surround five riders. Follow Daiyan back to collect his arrows, then forward again on foot."
+    },
+    {
+      "name": "The runner and the bow",
+      "major": true,
+      "tint": "#426f59",
+      "stops": ["Bamboo grove", "Fields", "Ren house", "Shed", "Ren house", "Yamen"],
+      "visits": [
+        {
+          "id": "summons/grove",
+          "place": "Bamboo grove",
+          "label": "A solitary exercise",
+          "locator": "I · Roc PDF 2–3",
+          "refs": [0],
+          "note": "Daiyan turns and thrusts between bamboo trunks, leaving broken blades underfoot to make the ground more difficult."
+        },
+        {
+          "id": "summons/fields",
+          "place": "Fields",
+          "label": "A message",
+          "locator": "I · Roc PDF 19",
+          "refs": [0],
+          "note": "On his way across the fields he meets the runner the sub-prefect has sent. The order calls for the bow and arrows."
+        },
+        {
+          "id": "summons/home",
+          "place": "Ren house",
+          "label": "What his parents knew",
+          "locator": "I · Roc PDF 19–20",
+          "refs": [0],
+          "note": "His mother says Teacher Tuan explained his gift to them. The runner waits outside while she packs."
+        },
+        {
+          "id": "summons/shed",
+          "place": "Shed",
+          "label": "Hidden weapons",
+          "locator": "I · Roc PDF 20 · the satchel",
+          "refs": [0],
+          "note": "Daiyan fetches the bow and quiver from their hiding place."
+        },
+        {
+          "id": "summons/home-again",
+          "place": "Ren house",
+          "label": "A farewell",
+          "locator": "I · Roc PDF 20 · the doorway",
+          "refs": [0],
+          "note": "There is food, cold tea and a set of his father’s clothes. His mother tugs gently at his hair."
+        },
+        {
+          "id": "summons/office",
+          "place": "Yamen",
+          "label": "To his father",
+          "locator": "I · Roc PDF 20–21",
+          "refs": [0],
+          "note": "Back with the runner at the yamen, Daiyan mistakes the danger of the trip. He cannot understand his father’s fear."
+        }
+      ],
+      "refs": [0],
+      "note": "I · Roc PDF 2–3, 19–20. A runner intercepts Daiyan on his way back from practice. What he thought was a secret is already known at home and in the yamen."
+    },
+    {
+      "name": "Wang Fuyin",
+      "major": true,
+      "tint": "#44577c",
+      "stops": ["Yamen", "Shengdu", "Roadside halt", "A bend", "Five riders", "Guan Family Village"],
+      "visits": [
+        {
+          "id": "inquiry/office",
+          "place": "Yamen",
+          "label": "The duty falls to Wang",
+          "locator": "I · Roc PDF 12–16",
+          "refs": [0],
+          "note": "The sheriff has taken eight bowmen north and the magistrate five to the abbey. Lo Fong reminds Wang the rules allow four. Just three are available."
+        },
+        {
+          "id": "inquiry/village",
+          "place": "Shengdu",
+          "label": "The fourth bowman",
+          "locator": "I · Roc PDF 17–21",
+          "refs": [0],
+          "note": "The party rides with the clerk’s son making up the shortfall. Wang has chosen a broad-backed mare."
+        },
+        {
+          "id": "inquiry/rest",
+          "place": "Roadside halt",
+          "label": "Time to stretch",
+          "locator": "I · Roc PDF 22–23",
+          "refs": [0],
+          "note": "Wang keeps dismounting, then wants help back up at once. The single mark stands for several pauses. The villager on his donkey falls far behind."
+        },
+        {
+          "id": "inquiry/bend",
+          "place": "A bend",
+          "label": "The path turns",
+          "locator": "I · Roc PDF 23",
+          "refs": [0],
+          "note": "A night in Guan Family Village has begun to seem attractive. The four who block the path have three swords and a staff."
+        },
+        {
+          "id": "inquiry/riders",
+          "place": "Five riders",
+          "label": "A raised hand",
+          "locator": "I · Roc PDF 24",
+          "refs": [0],
+          "note": "Wang calls the halt about twenty paces short of the outlaws. Daiyan thinks a ransom for the sub-prefect may be the point."
+        },
+        {
+          "id": "inquiry/guan",
+          "place": "Guan Family Village",
+          "label": "A separate death",
+          "locator": "I · Roc PDF 13, 26",
+          "refs": [0],
+          "note": "The narrator reports a successful investigation and the execution of the murderer. Wang receives a commendation. The arrival and the rest of the ride go untold."
+        }
+      ],
+      "refs": [0],
+      "note": "I · Roc PDF 12–16, 21–27. A report before noon obliges the sub-prefect to go himself. Only the account of his later career takes us beyond the ambush."
+    },
+    {
+      "name": "Imperial flower post",
+      "major": true,
+      "tint": "#963852",
+      "stops": ["Yenling", "Six post stations", "Hanjin"],
+      "visits": [
+        {
+          "id": "relay/relay",
+          "place": "Yenling",
+          "label": "The first blooms",
+          "locator": "II · festival streets",
+          "refs": [2],
+          "note": "The first flowers of the season start a daily morning express east. The text never gives the flowers in Shan’s hands to a courier."
+        },
+        {
+          "id": "relay/post",
+          "place": "Six post stations",
+          "label": "The reserved lane",
+          "locator": "II · the postal express",
+          "refs": [2],
+          "note": "Riders and horses change along the middle lane of the imperial road. Select this stretch for all six stations together. Their names and intervals are unknown."
+        },
+        {
+          "id": "relay/hanjin",
+          "place": "Hanjin",
+          "label": "For the emperor",
+          "locator": "II · the express’s destination",
+          "refs": [2],
+          "note": "The relay can put fresh peonies within reach of the emperor in Hanjin while festival crowds are still filling Yenling."
+        }
+      ],
+      "refs": [2],
+      "note": "II · The peony express. Six unnamed stations lie between the cities. The six posts on the road show their count only. A day and a night is a fast run."
+    },
+    {
+      "name": "Flowers and Rocks",
+      "major": true,
+      "tint": "#755533",
+      "stops": ["Lake bed", "River landing", "Great Canal", "Hanjin", "First hill", "Genyue"],
+      "visits": [
+        {
+          "id": "stone/origin",
+          "place": "Lake bed",
+          "label": "A find under water",
+          "locator": "IV · the new rock",
+          "refs": [4],
+          "note": "A nearby sub-prefect learns of the rock beneath a lake and tells the Network. Neither the emperor nor the reader sees the lifting operation."
+        },
+        {
+          "id": "stone/quay",
+          "place": "River landing",
+          "label": "Overland first",
+          "locator": "IV · the year of transport",
+          "refs": [4],
+          "note": "The overland haul comes before the river journey. The lake and the point where the stone reached the Great River are drawn here for sequence alone."
+        },
+        {
+          "id": "stone/canal",
+          "place": "Great Canal",
+          "label": "From river to canal",
+          "locator": "IV · the rock’s journey and Penguin map · Great Canal",
+          "refs": [4, 3],
+          "note": "The stone travels by river and canal. The map places the canal east of the marsh and shows it running north towards the capital."
+        },
+        {
+          "id": "stone/hanjin",
+          "place": "Hanjin",
+          "label": "A year’s work",
+          "locator": "IV · arrival in Hanjin",
+          "refs": [4],
+          "note": "Wenzong understands that the journey from the lake to Hanjin has taken a year. He gives much more thought to where the stone will stand."
+        },
+        {
+          "id": "stone/hill",
+          "place": "First hill",
+          "label": "First placement",
+          "locator": "IV · consulting the geomancers",
+          "refs": [4],
+          "note": "He wants the rock to crown an artificial hill. Advice from his geomancers requires a move. Workers die during the handling in the Genyue."
+        },
+        {
+          "id": "stone/rock",
+          "place": "Genyue",
+          "label": "A mountain in miniature",
+          "locator": "IV · the ivory pavilion",
+          "refs": [4],
+          "note": "From his favourite pavilion the emperor looks up at the newly placed rock. To him it can stand for one of the Five Holy Mountains."
+        }
+      ],
+      "refs": [4, 3],
+      "note": "IV · The emperor’s recollection. A year for the great stone, then a second move inside the garden. The lake and landing have no names in this account."
+    },
+    {
+      "name": "Lu Chen’s sentence",
+      "major": true,
+      "tint": "#70518c",
+      "stops": ["Yenling", "Lu farm", "Rice country", "Two ranges"],
+      "visits": [
+        {
+          "id": "exile/relay",
+          "place": "Yenling",
+          "label": "A pause allowed",
+          "locator": "II · Chen joins the guests",
+          "refs": [3],
+          "note": "Chen tells Xi he may stay a night or two with four guards under orders to keep him moving south."
+        },
+        {
+          "id": "exile/farm",
+          "place": "Lu farm",
+          "label": "Family on the river",
+          "locator": "II · Chen answers about Chao and XXV · East Slope, AST 2014",
+          "refs": [3, 5],
+          "note": "The poet intends to go by his brother’s farm. His wife will remain there. The river map names the family estate East Slope. A later scene there finds Chen considering a new court."
+        },
+        {
+          "id": "exile/rice",
+          "place": "Rice country",
+          "label": "Beyond the river",
+          "locator": "II · Xi awaits the guests",
+          "refs": [3],
+          "note": "Xi imagines the journey across the river and the rice country. The southern line is the prospect facing his friend."
+        },
+        {
+          "id": "exile/passes",
+          "place": "Two ranges",
+          "label": "The way to Lingzhou",
+          "locator": "II · Xi on the worst exile",
+          "refs": [3],
+          "note": "Two mountain ranges and dense wet forest stand between the exiled poet and the island. His departure from Yenling still lies ahead."
+        }
+      ],
+      "refs": [3, 5],
+      "note": "II · Xi anticipates what lies south of Yenling. Chen plans to visit the farm on the way. The route shows what they expect as far as the ranges. Lingzhou lies off the sheet."
+    },
+    {
+      "name": "From marsh to court",
+      "major": true,
+      "tint": "#86602b",
+      "stops": ["Marsh camp", "Northern shore", "Dizeng", "Jingxian", "Hanjin"],
+      "visits": [
+        {
+          "id": "service/marsh",
+          "place": "Marsh camp",
+          "label": "Five names",
+          "locator": "VIII · after the return by ferry · AST 2014",
+          "refs": [5],
+          "note": "Daiyan discusses leaving with Ziji. They sound out five men, one by one. All agree to go."
+        },
+        {
+          "id": "service/watch",
+          "place": "Northern shore",
+          "label": "A different season",
+          "locator": "VIII · the last crossing · AST 2014",
+          "refs": [5],
+          "note": "The same boatman takes the enlarged party north in early autumn. For Daiyan the night crossing closes his years as an outlaw."
+        },
+        {
+          "id": "service/dizeng",
+          "place": "Dizeng",
+          "label": "A summons for Wang",
+          "locator": "X · the sickle in the field · AST 2014",
+          "refs": [5],
+          "note": "The band plans a killing that will require the chief magistrate to investigate. The men can approach the official who once needed a fourth bowman."
+        },
+        {
+          "id": "service/jing",
+          "place": "Jingxian",
+          "label": "Guards on the payroll",
+          "locator": "X · Wang’s proposal · AST 2014",
+          "refs": [5],
+          "note": "The chief magistrate and his new guards travel east together. Military service is still in the future. The river map supplies Jingxian’s position."
+        },
+        {
+          "id": "service/hanjin",
+          "place": "Hanjin",
+          "label": "A bow in pieces",
+          "locator": "XII · Ziji remembers the waterfall · AST 2014",
+          "refs": [5],
+          "note": "After Wang moves north, the two men serve him in Hanjin. Ziji drops pieces of a bow into a stream after the staged attack in the garden."
+        }
+      ],
+      "refs": [5],
+      "note": "VIII–XII · Outlaws enter Wang’s service. The marsh and river crossing follow Springett’s map. The cut north omits the interval before Wang’s promotion."
+    },
+    {
+      "name": "Daiyan beyond the border",
+      "major": true,
+      "tint": "#28625d",
+      "stops": ["Shuquian", "A crossing", "The lost prefectures", "A shed at night", "Xinan", "Little Gold Hill", "Hanjin"],
+      "visits": [
+        {
+          "id": "border/shu",
+          "place": "Shuquian",
+          "label": "An officer by the river",
+          "locator": "XIV · opening at Shuquian · AST 2014",
+          "refs": [5],
+          "note": "His new command numbers five thousand. He has spent time finding out what he can in and around the trading city near the Golden River."
+        },
+        {
+          "id": "border/gold",
+          "place": "A crossing",
+          "label": "A secret crossing",
+          "locator": "XIV · the retrospect · AST 2014",
+          "refs": [5],
+          "note": "He crosses the Golden River without announcing himself. The text identifies the crossing without giving its precise location."
+        },
+        {
+          "id": "border/northland",
+          "place": "The lost prefectures",
+          "label": "Braided hair",
+          "locator": "XIV · the disguise · AST 2014",
+          "refs": [5],
+          "note": "Inside one of the lost prefectures he can pass among the people with a change of clothing and hairstyle. He is trying to learn about the empire on the other side."
+        },
+        {
+          "id": "border/stable",
+          "place": "A shed at night",
+          "label": "Shelter on the return",
+          "locator": "XIV · the night in hiding · AST 2014",
+          "refs": [5],
+          "note": "The opening finds him hidden in a shed on the way south. The scene supplies neither a village name nor a distance from the water."
+        },
+        {
+          "id": "border/xinan",
+          "place": "Xinan",
+          "label": "Marks on his back",
+          "locator": "XVI · before the summons east · AST 2014",
+          "refs": [5],
+          "note": "Shan and Daiyan spend the night together in the old capital. She learns the story of the man who left his home as a boy."
+        },
+        {
+          "id": "border/little",
+          "place": "Little Gold Hill",
+          "label": "West of Yenling",
+          "locator": "XVI · on the imperial road and XVII · the guards · AST 2014",
+          "refs": [5],
+          "note": "Ziji catches up with Daiyan on the way east. They are surrounded in daylight to the west of Yenling. The hill locates the retired minister’s estate, not the exact point of interception."
+        },
+        {
+          "id": "border/hanjin",
+          "place": "Hanjin",
+          "label": "At the throne",
+          "locator": "XVIII · audience after the embassy · AST 2014",
+          "refs": [5],
+          "note": "Lu Mah watches his uncle report to the emperor. Daiyan also has business to put before the throne. No day by day account of the remainder of the ride survives in this scene."
+        }
+      ],
+      "refs": [5],
+      "note": "XIV–XVIII · The commander gathers information for himself, encounters Shan in the old capital and receives a summons east. The shed marks a night on the way back. Its exact location is unknown."
+    },
+    {
+      "name": "A prince taken out",
+      "major": true,
+      "tint": "#90482d",
+      "stops": ["Hanjin", "Tunnel mouth", "Altai camp", "Tunnel mouth", "Lu farm"],
+      "visits": [
+        {
+          "id": "hostage/hanjin",
+          "place": "Hanjin",
+          "label": "No sortie",
+          "locator": "XXI · the last proposal and XXII · the palace steps · AST 2014",
+          "refs": [5],
+          "note": "Daiyan proposes a night message to the western army. The emperor refuses. Guards escort the commander out of the hall and into the winter morning."
+        },
+        {
+          "id": "hostage/tunnel",
+          "place": "Tunnel mouth",
+          "label": "Snow in the bamboo",
+          "locator": "XXIII · three horses and XXIV · the return · AST 2014",
+          "refs": [5],
+          "note": "The city is burning. Ziji can supply horses. Two men ride into the night. The grove by the tunnel will give the people waiting there a place to regroup."
+        },
+        {
+          "id": "hostage/tent",
+          "place": "Altai camp",
+          "label": "Passing as riders",
+          "locator": "XXIV · the sentries in camp · AST 2014",
+          "refs": [5],
+          "note": "Daiyan and Kang Junwen leave the horses and enter on foot. Kang can speak to the men. Their deception takes them past the sentries."
+        },
+        {
+          "id": "hostage/tunnel-again",
+          "place": "Tunnel mouth",
+          "label": "Three come back",
+          "locator": "XXIV · an owl call · AST 2014",
+          "refs": [5],
+          "note": "Daiyan gives a bird call to identify himself. When he names Prince Zhizeng, the people in the grove kneel. The prince still needs proper clothing."
+        },
+        {
+          "id": "hostage/farm",
+          "place": "Lu farm",
+          "label": "East Slope",
+          "locator": "XXV · Chen considers a new court · AST 2014",
+          "refs": [5],
+          "note": "At the Lu family estate the poet considers where the court can gather now that Hanjin has fallen. Shan and Daiyan are both under his roof."
+        }
+      ],
+      "refs": [5],
+      "note": "XXI–XXV · A failed appeal, an escape from Hanjin and a prince brought back through the snow. The camp and grove are enlarged and placed for the sequence."
+    },
+    {
+      "name": "The command to return",
+      "major": true,
+      "tint": "#75416c",
+      "stops": ["Lu farm", "Red Cliff", "North of the Wai", "Shantong", "Hill prison"],
+      "visits": [
+        {
+          "id": "recall/farm",
+          "place": "Lu farm",
+          "label": "One night on family land",
+          "locator": "XXV · wind chimes at East Slope · AST 2014",
+          "refs": [5],
+          "note": "Lu Chen lies awake thinking about the future of the empire and the two people he believes are together in his house. The commander must leave again."
+        },
+        {
+          "id": "recall/red",
+          "place": "Red Cliff",
+          "label": "Another battle near Red Cliff",
+          "locator": "XXVI · the attempted crossing · AST 2014",
+          "refs": [5],
+          "note": "The Altai are trying to pass the Great River. The waiting defenders have learned of the horses taken upstream. The ambush stops the advance. Distance from the ancient site is uncertain."
+        },
+        {
+          "id": "recall/wai",
+          "place": "North of the Wai",
+          "label": "An invitation withheld",
+          "locator": "XXVIII · Hang Hsien and the latest dispatch · AST 2014",
+          "refs": [5],
+          "note": "The commander is now north of the Wai. The prime minister has held back his most recent letter to the emperor. An assault on Hanjin remains a plan."
+        },
+        {
+          "id": "recall/south",
+          "place": "Shantong",
+          "label": "An argument about peace",
+          "locator": "XXIX · the southern audience · AST 2014",
+          "refs": [5],
+          "note": "Recalled to Shantong, Daiyan asks what becomes of the people north of the Wai. Zhizeng insists on the agreement for peace, trade and a boundary."
+        },
+        {
+          "id": "recall/cell",
+          "place": "Hill prison",
+          "label": "A lake below",
+          "locator": "XXIX · six guards and XXX · the cups · AST 2014",
+          "refs": [5],
+          "note": "The prison stands beside the palace on a hill. The commander can see the lake through the bars by standing on a bench. The last scene in the cell leaves his choice unresolved."
+        }
+      ],
+      "refs": [5],
+      "note": "XXV–XXX · The defence of the river, a renewed advance and the end of a command. The river symbol marks a battle near the old site. The actual bank and the line of advance are uncertain."
+    },
+    {
+      "name": "Lin Shan",
+      "major": true,
+      "tint": "#95416a",
+      "stops": [
+        "City wall", "Long Life Temple Road", "Xi’s garden", "Painted gazebo", "Dining room", "Shan’s room",
+        "Corridor"
+      ],
+      "visits": [
+        {
+          "id": "lin/wall",
+          "place": "City wall",
+          "label": "Two flowers",
+          "locator": "II · Shan beside her father",
+          "refs": [2],
+          "note": "At seventeen Shan is out in the festival crowd. She has a crimson flower in her hair and carries a yellow one."
+        },
+        {
+          "id": "lin/long",
+          "place": "Long Life Temple Road",
+          "label": "Back up the road",
+          "locator": "II · the walk from the wall",
+          "refs": [2],
+          "note": "Shan and Lin Kuo walk back along the stalls. The grafting of flowers reminds her of fitting fresh words to a familiar melody."
+        },
+        {
+          "id": "lin/garden",
+          "place": "Xi’s garden",
+          "label": "A third bow",
+          "locator": "II · Xi receives the Lins",
+          "refs": [3],
+          "note": "Shan bows twice, then adds one to match her father. She singles out Xi’s essay about song. Their host grows no peonies."
+        },
+        {
+          "id": "lin/gazebo",
+          "place": "Painted gazebo",
+          "label": "An argument about a place",
+          "locator": "II · Lu Chen and Red Cliff",
+          "refs": [3],
+          "note": "When the exiled poet joins them, Shan asks what readers will believe if a poet repeatedly locates an old battle at the wrong cliff."
+        },
+        {
+          "id": "lin/dinner",
+          "place": "Dining room",
+          "label": "Withdrawing early",
+          "locator": "II · after leaving the dining room",
+          "refs": [3],
+          "note": "Shan and her father leave the two old friends together after dinner. The dining room lies between the front of the house and her quarters."
+        },
+        {
+          "id": "lin/lamp",
+          "place": "Shan’s room",
+          "label": "A light at the back",
+          "locator": "II · the desk and the lamp",
+          "refs": [3],
+          "note": "A servant has left the door ajar. Chen says he saw the light. His own chamber is at the front, so Shan knows he first had to come looking."
+        },
+        {
+          "id": "lin/door",
+          "place": "Corridor",
+          "label": "Her choice",
+          "locator": "II · last lines of the chapter",
+          "refs": [3],
+          "note": "Chen declines her offer and leaves. Shan opens the door again and holds out her hand. He is halfway down the corridor when he turns."
+        }
+      ],
+      "refs": [2, 3],
+      "note": "II · A morning walk and the end of the evening at Xi Wengao’s. The invitation is for Lin Kuo. By nightfall his daughter has made her own impression on both poets."
+    },
+    {
+      "name": "Visitors to the Wei garden",
+      "major": true,
+      "tint": "#477747",
+      "stops": ["Wei garden", "Pond", "Peony island"],
+      "visits": [
+        {
+          "id": "wei/wei",
+          "place": "Wei garden",
+          "label": "Ten cash",
+          "locator": "II · the Wei family’s price",
+          "refs": [2],
+          "note": "The family charges for entry to a walled garden where some of the festival’s most prized blooms grow."
+        },
+        {
+          "id": "wei/boat",
+          "place": "Pond",
+          "label": "A small boat",
+          "locator": "II · the pond crossing",
+          "refs": [2],
+          "note": "Admission includes the crossing to an island. No street or distance from the Lins’ route is supplied."
+        },
+        {
+          "id": "wei/island",
+          "place": "Peony island",
+          "label": "Look and smell",
+          "locator": "II · guards among the flowers",
+          "refs": [2],
+          "note": "The best peonies grow on the island. Anyone touching a blossom risks a beating. There is no indication that Shan visited it."
+        }
+      ],
+      "refs": [2],
+      "note": "II · Admission covers a trip in a small boat. The guards enforce a strict division between admiring a blossom and touching one."
+    },
+    {
+      "name": "Daiyan and Ziji",
+      "major": true,
+      "tint": "#386985",
+      "stops": [
+        "Great River", "North bank", "Hidden weapons", "Chunyu", "Market inn", "Singing house", "Alley",
+        "Moonlit lane", "Wooden gate", "Yard", "Shao house"
+      ],
+      "visits": [
+        {
+          "id": "crossing/river",
+          "place": "Great River",
+          "label": "Geese overhead",
+          "locator": "VIII · opening in the rain",
+          "refs": [1],
+          "note": "The two men cross early. They can hear geese through the rain without being able to see them."
+        },
+        {
+          "id": "crossing/bank",
+          "place": "North bank",
+          "label": "Land in sight",
+          "locator": "VIII · the far shore",
+          "refs": [1],
+          "note": "Only after passing the midpoint can they make out the northern bank. Chunyu is a little way inland."
+        },
+        {
+          "id": "crossing/cache",
+          "place": "Hidden weapons",
+          "label": "Knives only",
+          "locator": "VIII · approach and count of soldiers",
+          "refs": [1],
+          "note": "They hide their swords and Daiyan’s bow and quiver in a wood. Only when soldiers pursue them does the text place it to the east."
+        },
+        {
+          "id": "crossing/town",
+          "place": "Chunyu",
+          "label": "With the farmers",
+          "locator": "VIII · after dark",
+          "refs": [1],
+          "note": "Daiyan wears a straw hat. They join men heading home from the fields. There is a small barracks on the west side of town."
+        },
+        {
+          "id": "crossing/inn",
+          "place": "Market inn",
+          "label": "A familiar hand",
+          "locator": "VIII · two fires and a letter",
+          "refs": [1],
+          "note": "The innkeeper, once an outlaw, drops a letter on the table. Daiyan recognizes the writing before he reads what his father has chosen to say."
+        },
+        {
+          "id": "crossing/music",
+          "place": "Singing house",
+          "label": "Recognition",
+          "locator": "VIII · after the letter",
+          "refs": [1],
+          "note": "Daiyan insists on going despite Ziji’s warning. The girl recognizes him. Ziji notices her hurry out and hears soldiers approaching."
+        },
+        {
+          "id": "crossing/alley",
+          "place": "Alley",
+          "label": "Through the window",
+          "locator": "VIII · flight remembered",
+          "refs": [1],
+          "note": "Both men jump down from the bedroom. Daiyan left his cloak behind in the bedroom. The letter is still in his trousers."
+        },
+        {
+          "id": "crossing/lane",
+          "place": "Moonlit lane",
+          "label": "How many soldiers?",
+          "locator": "VIII · under the wall",
+          "refs": [1],
+          "note": "They crouch in shadow. Ziji thinks about twenty. A child listening across the lane suggests perhaps two hundred, counting another force passing through."
+        },
+        {
+          "id": "crossing/gate",
+          "place": "Wooden gate",
+          "label": "An offer from a boy",
+          "locator": "VIII · Pan challenges the fugitives",
+          "refs": [1],
+          "note": "Shao Pan opens a gate on his side. The men hesitate until they hear the sounds of pursuit closing in."
+        },
+        {
+          "id": "crossing/yard",
+          "place": "Yard",
+          "label": "A birch rod",
+          "locator": "VIII · a surprise in the yard",
+          "refs": [1],
+          "note": "Bian is waiting for her brother. Daiyan disarms her while Ziji bolts the gate. Daiyan decides to trust her."
+        },
+        {
+          "id": "crossing/room",
+          "place": "Shao house",
+          "label": "Into the dark",
+          "locator": "VIII · Bian invites them in",
+          "refs": [1],
+          "note": "There is only one room. Ziji watches the street through the window. Bian explains why her family has reason to resent the soldiers."
+        }
+      ],
+      "refs": [1],
+      "note": "VIII · From a wet morning crossing to a spring night in Chunyu. Follow the outlaws to the inn where a letter awaits, then to the house that hides them."
+    },
+    {
+      "name": "Shao Pan",
+      "major": true,
+      "tint": "#ae5a31",
+      "stops": ["Shao house", "Yard", "Fence", "Front door", "Shao house"],
+      "visits": [
+        {
+          "id": "scout/room",
+          "place": "Shao house",
+          "label": "An errand",
+          "locator": "VIII · can Chunyu be surrounded?",
+          "refs": [1],
+          "note": "Daiyan doubts that even two hundred soldiers could ring the town while searching houses. He tells Pan what he needs."
+        },
+        {
+          "id": "scout/yard",
+          "place": "Yard",
+          "label": "A shadow",
+          "locator": "VIII · the door opens a crack",
+          "refs": [1],
+          "note": "The boy is so hard to follow that the men can scarcely distinguish him in the yard."
+        },
+        {
+          "id": "scout/fence",
+          "place": "Fence",
+          "label": "Over the fence",
+          "locator": "VIII · leaving without the gate",
+          "refs": [1],
+          "note": "Pan vaults the fence instead of reopening the wooden gate through which he brought the men."
+        },
+        {
+          "id": "scout/street",
+          "place": "Front door",
+          "label": "Back past Bian",
+          "locator": "VIII · when the soldiers move on",
+          "refs": [1],
+          "note": "Bian waits outside the open door. A shadow slips past her. Pan has overheard the order she gave the men."
+        },
+        {
+          "id": "scout/room-again",
+          "place": "Shao house",
+          "label": "Two readings",
+          "locator": "VIII · the last exchange",
+          "refs": [1],
+          "note": "Pan complains that Bian told the soldiers to beat him. Ziji thinks she explained his being outside. The reading stops before Pan’s report. Follow A way out of Chunyu for what happens next."
+        }
+      ],
+      "refs": [1],
+      "note": "VIII · The boy goes out again to scout. His return surprises both men. No one in the room sees his whole circuit."
+    },
+    {
+      "name": "Shao Bian",
+      "major": true,
+      "tint": "#8a446c",
+      "stops": ["Yard", "Shao house", "Front door", "Shao house"],
+      "visits": [
+        {
+          "id": "sister/yard",
+          "place": "Yard",
+          "label": "Facing the men",
+          "locator": "VIII · the birch rod",
+          "refs": [1],
+          "note": "Bian resists Daiyan when he seizes her. His appeal to her feelings for her absent brother nearly misfires."
+        },
+        {
+          "id": "sister/room",
+          "place": "Shao house",
+          "label": "By the embers",
+          "locator": "VIII · her father’s former work",
+          "refs": [1],
+          "note": "Bian describes the public branding of her father. His son had fled a labour levy for Flowers and Rocks."
+        },
+        {
+          "id": "sister/street",
+          "place": "Front door",
+          "label": "Calling to Dou Yan",
+          "locator": "VIII · conversation with the patrol",
+          "refs": [1],
+          "note": "Bian steps out, calls one soldier by name and trades jokes with the men. She says her brother is out chasing excitement."
+        },
+        {
+          "id": "sister/room-again",
+          "place": "Shao house",
+          "label": "The door closes",
+          "locator": "VIII · after Pan slips in",
+          "refs": [1],
+          "note": "Bian follows Pan inside and closes the door. The troops have moved on without searching the room."
+        }
+      ],
+      "refs": [1],
+      "note": "VIII · A sister who knows soldiers by name keeps the search out of her house. Pan is away for much of what she tells the outlaws."
+    },
+    {
+      "name": "A way out of Chunyu",
+      "major": true,
+      "tint": "#764a2f",
+      "stops": ["Shao house", "Cordon", "North edge", "Turn east", "Hidden weapons"],
+      "visits": [
+        {
+          "id": "breakout/room",
+          "place": "Shao house",
+          "label": "A signal from Pan",
+          "locator": "VIII · Bian asks their names · AST 2014",
+          "refs": [5],
+          "note": "The men wait until Pan can signal that it is safe to cross. Ziji gives his name and tells Bian she can trust the innkeeper."
+        },
+        {
+          "id": "breakout/cordon",
+          "place": "Cordon",
+          "label": "Two uniforms",
+          "locator": "VIII · the thin line · AST 2014",
+          "refs": [5],
+          "note": "Their scout’s observations help the two men pick a place to break through. Each kills a soldier with a knife. They hide the bodies and put the uniforms over their own clothes."
+        },
+        {
+          "id": "breakout/northgate",
+          "place": "North edge",
+          "label": "In the line",
+          "locator": "VIII · the north edge · AST 2014",
+          "refs": [5],
+          "note": "They take the places of the two soldiers and wait. When they can, they step quietly backwards out of the cordon."
+        },
+        {
+          "id": "breakout/turn",
+          "place": "Turn east",
+          "label": "Farther north",
+          "locator": "VIII · before dawn · AST 2014",
+          "refs": [5],
+          "note": "Once they are beyond the line they keep heading north before turning to the east. The compass directions survive. The street names do not."
+        },
+        {
+          "id": "breakout/cache",
+          "place": "Hidden weapons",
+          "label": "The wood again",
+          "locator": "VIII · their weapons · AST 2014",
+          "refs": [5],
+          "note": "They reach the eastern wood near morning. Their next crossing of the Great River will come after several more days on this bank."
+        }
+      ],
+      "refs": [5],
+      "note": "VIII · Beyond the author’s reading. Pan locates a gap and the outlaws use the soldiers’ own line to escape."
     }
   ]
 }

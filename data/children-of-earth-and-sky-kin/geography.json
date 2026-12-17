@@ -1,103 +1,564 @@
 {
   "chart": "genealogy",
-  "note": "Read the family down the middle. The two outer lines leave the same grandfather. The one on the left carries a voice to Danica. The one on the right carries a name to her younger brother. Open the younger Neven for the later identification in Allbery’s review.",
+  "note": "Follow the two broken lines from the grandfather to his namesake and his listener. The marriage at the centre leads to another listener. Across the page a night visit nearly destroys a merchant alliance. Below, a daughter secures an office and a son loses an empire. Open the younger Neven for his other name.",
   "sources": [
     "https://www.fantasybookcafe.com/2016/03/excerpt-children-of-earth-and-sky-by-guy-gavriel-kay/",
+    "https://brightweavings.com/danica-and-leonora/",
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780451472977",
+    "https://brightweavings.com/children-of-earth-and-sky-author-questions/",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Principal characters · Seressa, Senjan, Dubrava, Asharias and the djanni",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part I, III–V · the Council of Twelve, the Valeri exile and the loading of the Blessed Ingacia",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part I, VI and Part II, VII–VIII · the raid, the trainees’ duel and the passengers left aboard",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part II, IX–XI · the Orsat attack, the settlement and Marin’s account of the wall",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part II, XII · Sinan, the succession and the Djivo caravan",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part III, XIII–XVII · the imperial road, the siblings in the wood and the parting at the village",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part IV, XVIII–XXI · the count on Sinan, Skandir’s camp and the fight for the guns",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part IV, XXII–XXIV · the two portraits, the succession and the withdrawal",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part IV, XXV · the farms, the road west, the artist and the sanctuary",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part IV, XXVI · Senjan, the Djivo guards, two cups in Obravic and the closing generations",
     "https://www.eyrie.org/~eagle/reviews/books/0-698-18327-4.html"
   ],
-  "cartouche": [700, 59],
-  "subtitle": "Who speaks in the boat?",
+  "cartouche": [700, 52],
+  "subtitle": "A voice across five generations",
   "houses": [
-    { "id": "voice", "name": "The private conversation", "color": "#295e6b" }
+    { "id": "voice", "name": "The private conversation", "color": "#295e6b" },
+    { "id": "gradek", "name": "Gradek", "color": "#746239" },
+    { "id": "djivo", "name": "Djivo and Matko", "color": "#694875" },
+    { "id": "orsat", "name": "Orsat", "color": "#983d38" },
+    { "id": "valeri", "name": "Valeri", "color": "#2e634d" },
+    { "id": "villani", "name": "Villani", "color": "#745738" },
+    { "id": "sinan", "name": "The island and the cover story", "color": "#3e5570" },
+    { "id": "court", "name": "Court of Gurçu", "color": "#884222" }
   ],
   "nodes": [
     {
       "id": "elder",
       "name": "Neven the elder",
       "epithet": "Danica’s zadek",
-      "size": 18,
-      "w": 206,
-      "h": 74,
-      "major": true,
       "house": "voice",
+      "generation": 0,
+      "at": [267, 126],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
       "solid": true,
       "locator": "Bay excerpt · pyre and first warning",
       "note": "After the pyre Danica hears her dead grandfather ask what has happened. The voice that warns her about the wind belongs to him.",
-      "refs": [0],
-      "at": [700, 169],
-      "generation": 0
+      "refs": [0]
     },
     {
       "id": "mother",
       "name": "Danica’s mother",
       "epithet": "Died in the plague",
-      "size": 18,
-      "w": 206,
-      "h": 74,
+      "house": "gradek",
+      "generation": 1,
+      "at": [181, 224],
       "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
       "locator": "Bay excerpt · first exchange about Obravic",
       "note": "She reaches Senjan with her daughter and her own father. Last summer the plague took her too. Danica hears only him.",
-      "refs": [0],
-      "at": [550, 471],
-      "generation": 1
+      "refs": [0]
     },
     {
       "id": "vuk",
       "name": "Vuk Gradek",
       "epithet": "Died at Antunic",
-      "size": 18,
-      "w": 206,
-      "h": 74,
+      "house": "gradek",
+      "generation": 1,
+      "at": [355, 224],
       "major": true,
-      "locator": "Bay excerpt · Antunic and the two sons of Vuk Gradek",
-      "refs": [0],
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "locator": "Bay excerpt · Antunic and Vuk’s sons",
       "note": "Danica’s father was a fighter. In Senjan his reputation weighs against his daughter when she asks to raid.",
-      "at": [850, 471],
-      "generation": 1
+      "refs": [0]
     },
     {
       "id": "danica",
       "name": "Danica Gradek",
       "epithet": "Hears her grandfather",
-      "size": 18,
-      "w": 206,
-      "h": 74,
-      "major": true,
       "house": "voice",
+      "generation": 2,
+      "at": [446, 335],
+      "major": true,
+      "size": 15,
+      "w": 158,
+      "h": 58,
       "solid": true,
       "locator": "Bay excerpt · first warning, just after Tico at the prow",
       "note": "The elder Neven notices the wind first. He borrows Danica’s senses. She becomes aware of the change as his warning reaches her in thought.",
-      "refs": [0],
-      "at": [379, 756],
-      "generation": 2
+      "refs": [0]
     },
     {
       "id": "brother",
       "name": "Older brother",
       "epithet": "Died with his father",
-      "size": 18,
-      "w": 206,
-      "h": 74,
+      "house": "gradek",
+      "generation": 2,
+      "at": [267, 335],
       "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
       "locator": "Bay excerpt · the pyre and the flight at ten",
       "note": "After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy.",
-      "refs": [0],
-      "at": [700, 756],
-      "generation": 2
+      "refs": [0]
     },
     {
       "id": "younger",
       "name": "Neven the younger",
       "epithet": "Taken at Antunic",
-      "size": 18,
-      "w": 206,
-      "h": 74,
+      "house": "gradek",
+      "generation": 2,
+      "at": [111, 335],
       "major": true,
-      "locator": "Bay excerpt · raid and namesake · Allbery’s review, final viewpoint character",
-      "refs": [0, 1],
-      "note": "The raiders abduct Danica’s little brother. The people of Senjan speculate about his fate. Russ Allbery’s review identifies him later as Damaz.",
-      "at": [1021, 756],
-      "generation": 2
+      "size": 15,
+      "w": 154,
+      "h": 58,
+      "solid": false,
+      "refs": [0, 14, 9, 13],
+      "locator": "II · abduction · Allbery, final viewpoint · XVI, the prisoner · XXVI, the gate",
+      "note": "The raiders abduct Danica’s little brother. Russ Allbery’s review identifies him later as Damaz. In the wood he insists on his soldier’s name. At the gate of Senjan he gives his name as Neven Gradek and names his grandfather."
+    },
+    {
+      "id": "djivo",
+      "name": "Andrij Djivo",
+      "epithet": "Merchant and father",
+      "house": "djivo",
+      "generation": 1,
+      "at": [625, 184],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [4, 7, 13],
+      "locator": "Cast · Dubrava · X, the indemnity · XXVI, the guards",
+      "note": "Andrij accepts compensation for an attack on his younger son. He later hires both surviving Gradeks, years apart."
+    },
+    {
+      "id": "marin",
+      "name": "Marin Djivo",
+      "epithet": "The younger son",
+      "house": "djivo",
+      "generation": 2,
+      "at": [630, 335],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": true,
+      "refs": [6, 9, 13],
+      "locator": "VI · the drawn sword · XVII, the village · XXVI, Obravic",
+      "note": "Danica’s arrow keeps Marin from fighting Kukar. She leaves the caravan, but he keeps a second cup ready for her wherever he sleeps."
+    },
+    {
+      "id": "zarko",
+      "name": "Zarko Djivo",
+      "epithet": "The elder son",
+      "house": "djivo",
+      "generation": 2,
+      "at": [802, 133],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [4, 6, 13],
+      "locator": "Cast · Dubrava · VIII, the council · XXVI, the two cups",
+      "note": "Marin describes his father and brother as men who can use their seats in council to help Leonora. His brother marries the woman Danica had in mind for Marin."
+    },
+    {
+      "id": "kata",
+      "name": "Kata Matko",
+      "epithet": "A merchant’s daughter",
+      "house": "djivo",
+      "generation": 2,
+      "at": [985, 133],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [4, 7, 13],
+      "locator": "IX · on the Straden · XXVI, Danica’s question",
+      "note": "Kata speaks to the women before the attack on Marin. Years later Danica still remembers her interest in the younger Djivo."
+    },
+    {
+      "id": "cousins",
+      "name": "Two children",
+      "epithet": "Kata and Zarko’s",
+      "house": "djivo",
+      "generation": 3,
+      "at": [893.5, 238],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [13],
+      "locator": "XXVI · news of Kata",
+      "note": "By the time Danica reaches Obravic, Marin can tell her that his brother and Kata have two children. He gives no names."
+    },
+    {
+      "id": "children",
+      "name": "Their children",
+      "epithet": "Danica and Marin’s",
+      "house": "djivo",
+      "generation": 3,
+      "at": [538, 430],
+      "major": true,
+      "size": 15,
+      "w": 165,
+      "h": 58,
+      "solid": false,
+      "refs": [13],
+      "locator": "XXVI · after the marriage",
+      "note": "The narrator passes over an entire generation in a few lines. The number of children and which of them has the speaking daughter remain unstated."
+    },
+    {
+      "id": "granddaughter",
+      "name": "A granddaughter",
+      "epithet": "Hears Danica",
+      "house": "voice",
+      "generation": 4,
+      "at": [538, 518],
+      "major": true,
+      "size": 15,
+      "w": 165,
+      "h": 58,
+      "solid": true,
+      "refs": [13],
+      "locator": "XXVI · final paragraph",
+      "note": "The silent exchange begins when Danica dies and continues for years. Its direction reverses Danica’s role on the bay. Nothing specifies that the girl can close the connection."
+    },
+    {
+      "id": "orsat",
+      "name": "Vlatko Orsat",
+      "epithet": "Blames Marin",
+      "house": "orsat",
+      "generation": 1,
+      "at": [1213, 135],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [4, 7],
+      "locator": "X · confrontation before the rector",
+      "note": "Marin was seen climbing down a wall. Vlatko takes it as evidence against him in the matter of Julia’s pregnancy. The two fathers negotiate a settlement."
+    },
+    {
+      "id": "elena",
+      "name": "Elena Orsat",
+      "epithet": "The elder sister",
+      "house": "orsat",
+      "generation": 2,
+      "at": [1002, 335],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [7],
+      "locator": "XI · Marin alone with wine",
+      "note": "It was Elena whom Marin visited the previous winter. He has protected her name with a different account of his climb over the wall."
+    },
+    {
+      "id": "julia",
+      "name": "Julia Orsat",
+      "epithet": "The younger sister",
+      "house": "orsat",
+      "generation": 2,
+      "at": [1170, 335],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [7, 11],
+      "locator": "X–XI · the island estate · XXIV, the terrace on Sinan",
+      "note": "Her absence troubles Leonora in the council chamber. When the women speak on Sinan, Julia fears that she has lost the chance for a home of her own."
+    },
+    {
+      "id": "vudrag",
+      "name": "Vudrag Orsat",
+      "epithet": "Marin’s old friend",
+      "house": "orsat",
+      "generation": 2,
+      "at": [1280, 235],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [4, 7],
+      "locator": "IX · the attack in the chamber",
+      "note": "Vudrag runs at Marin with a sword. Danica kills a childhood friend of the man she now guards."
+    },
+    {
+      "id": "valeri",
+      "name": "Count Valeri",
+      "epithet": "Father in Mylasia",
+      "house": "valeri",
+      "generation": 1,
+      "at": [313, 656],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [1, 5, 10],
+      "locator": "Kay · the exile · IV, the convent · XVIII, the visit to Sinan",
+      "note": "The count pays to keep his daughter in a convent. On Sinan she spares his life and makes him undertake to found a house in Paolo’s memory."
+    },
+    {
+      "id": "brothers-valeri",
+      "name": "Valeri’s sons",
+      "epithet": "Paolo’s killers",
+      "house": "valeri",
+      "generation": 2,
+      "at": [122, 656],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [10],
+      "locator": "XVIII · testimony on Sinan",
+      "note": "The testimony implicates the count’s sons and servants in the killing. Eudoxia hears the case against the father while the daughter gives evidence."
+    },
+    {
+      "id": "paolo",
+      "name": "Paolo",
+      "epithet": "Leonora’s lover",
+      "house": "valeri",
+      "generation": 2,
+      "at": [122, 762],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [1, 5],
+      "locator": "IV · Leonora remembers Mylasia",
+      "note": "The young man she loved was killed. She recalls that he has no grave as she contemplates a lifetime behind the convent walls."
+    },
+    {
+      "id": "leonora",
+      "name": "Leonora Valeri",
+      "epithet": "Head of Sinan",
+      "house": "valeri",
+      "generation": 2,
+      "at": [313, 762],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": true,
+      "refs": [1, 8, 12],
+      "locator": "XII · Eudoxia on the terrace · XXV, the sanctuary",
+      "note": "She fears that a religious house will close the world to her. At a second house, on Sinan, she acquires the authority to shape her life for more than twenty years."
+    },
+    {
+      "id": "baby",
+      "name": "Her child",
+      "epithet": "Taken at birth",
+      "house": "valeri",
+      "generation": 3,
+      "at": [217.5, 877],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [1, 5, 12],
+      "locator": "IV · the birth · XXV, Leonora’s last summer",
+      "note": "She never sees the child. She continues to pray morning and evening. She dies without learning what became of the baby."
+    },
+    {
+      "id": "viero",
+      "name": "Viero Villani",
+      "epithet": "The lagoon at dawn",
+      "house": "villani",
+      "generation": 1,
+      "at": [505, 656],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [2, 4, 11],
+      "locator": "I · Faleri’s study · Cast, Seressa · XXII, the dome",
+      "note": "Faleri recognizes a view of his city by the late Viero. From the former sanctuary in Asharias, Pero remembers his parents under one carved stone overlooking the lagoon."
+    },
+    {
+      "id": "pero",
+      "name": "Pero Villani",
+      "epithet": "Artist and lover",
+      "house": "villani",
+      "generation": 2,
+      "at": [505, 762],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": true,
+      "refs": [11, 12, 3],
+      "locator": "XXIV · the sitter named · XXV, the relief · Kay, answer 4",
+      "note": "Naming his second sitter changes the succession in Asharias. In later years Pero returns to Sinan each autumn and carves Leonora’s memorial."
+    },
+    {
+      "id": "doctor",
+      "name": "Jacopo Miucci",
+      "epithet": "Husband in public",
+      "house": "sinan",
+      "generation": 2,
+      "at": [505, 877],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [1, 5, 6],
+      "locator": "IV · assignment · VI, the raiders",
+      "note": "The physician and the spy travel as a married pair. The public story gives Leonora a widow’s position after the raid. It supplies no actual marriage."
+    },
+    {
+      "id": "eudoxia",
+      "name": "Eudoxia",
+      "epithet": "Empress in exile",
+      "house": "sinan",
+      "generation": 1,
+      "at": [721, 656],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [8, 10],
+      "locator": "XII · on the terrace · XVIII, an introduction",
+      "note": "The widow of one emperor and mother of another urges Leonora to take office. She later sits in judgment on the count."
+    },
+    {
+      "id": "filipa",
+      "name": "Filipa",
+      "epithet": "The previous head",
+      "house": "sinan",
+      "generation": 1,
+      "at": [721, 762],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [8],
+      "locator": "XII · burial on Sinan",
+      "note": "Her successor insists on proper burial for Filipa on the island. The dead servant’s family comes by fishing boat to take his body home."
+    },
+    {
+      "id": "gurcu",
+      "name": "Gurçu",
+      "epithet": "Grand khalif",
+      "house": "court",
+      "generation": 1,
+      "at": [1125, 655],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": true,
+      "refs": [4, 11],
+      "locator": "XXIV · the orders in the Palace of Silence",
+      "note": "The father orders the destruction of the incriminating portrait. He spares its maker and changes the position of each son."
+    },
+    {
+      "id": "cemal",
+      "name": "Cemal",
+      "epithet": "The expected heir",
+      "house": "court",
+      "generation": 2,
+      "at": [1015, 762],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [4, 11],
+      "locator": "XXIII–XXIV · the second sitter",
+      "note": "The elder prince poses in his brother’s palace to frame him. His father disowns and mutilates him. Someone else ends his life at the bazaar."
+    },
+    {
+      "id": "younger-prince",
+      "name": "Younger prince",
+      "epithet": "Succeeds Gurçu",
+      "house": "court",
+      "generation": 2,
+      "at": [1235, 762],
+      "major": true,
+      "size": 15,
+      "w": 150,
+      "h": 58,
+      "solid": false,
+      "refs": [4, 11],
+      "locator": "XXIV · the alibi and the account of the reign",
+      "note": "The younger son was gambling during a sitting. He survives the accusation and eventually succeeds his father. His reign is short."
+    },
+    {
+      "id": "vizier",
+      "name": "Grand vizier",
+      "epithet": "Tests Pero’s account",
+      "house": "court",
+      "generation": 1,
+      "at": [1125, 877],
+      "major": true,
+      "size": 15,
+      "w": 182,
+      "h": 58,
+      "solid": false,
+      "refs": [11],
+      "locator": "XXIV · servants and the alibi",
+      "note": "Servants confirm the nocturnal visits. The vizier thinks the impatient heir may have intended to eliminate his father as well. That remains his conjecture."
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["zarko", "kata"],
+      "at": [893.5, 133],
+      "kind": "marriage",
+      "children": ["cousins"],
+      "note": "XXVI · Marin identifies the husband and counts their children.",
+      "busY": 191
+    },
+    {
+      "partners": ["danica", "marin"],
+      "at": [538, 335],
+      "kind": "marriage",
+      "children": ["children"],
+      "note": "XXVI · They marry soon after meeting again in Obravic. The narrator places their graves side by side.",
+      "busY": 382
+    },
+    {
+      "partners": ["paolo", "leonora"],
+      "at": [217.5, 762],
+      "kind": "liaison",
+      "children": ["baby"],
+      "note": "IV · The pregnancy that leads to Leonora’s exile ends in the disappearance of her child.",
+      "busY": 817
+    },
+    {
+      "partners": ["leonora", "pero"],
+      "at": [409, 762],
+      "kind": "liaison",
+      "children": [],
+      "note": "XXV · The lovers meet again on the island. Pero’s autumn visits will continue for years."
     }
   ],
   "edges": [
@@ -105,129 +566,204 @@
       "from": "elder",
       "to": "mother",
       "kind": "parent",
-      "note": "Bay excerpt · the name zadek, after the wind warning · Neven is her father. [1]"
+      "note": "Bay excerpt · the name zadek, after the wind warning · Neven is her father."
     },
     {
       "from": "mother",
       "to": "danica",
       "kind": "parent",
-      "via": [[550,541], [700,561], [700,610], [379,654]],
-      "note": "Bay excerpt · Antunic and the two sons of Vuk Gradek · After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy. [1]"
+      "note": "II · Antunic. The siblings share both parents. Their father dies in the raid.",
+      "via": [[181,259], [267,266], [267,284], [446,294]]
     },
     {
       "from": "mother",
       "to": "brother",
       "kind": "parent",
-      "via": [[550,541], [700,561], [700,610]],
-      "note": "Bay excerpt · Antunic and the two sons of Vuk Gradek · After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy. [1]"
+      "note": "II · Antunic. The siblings share both parents. Their father dies in the raid.",
+      "via": [[181,259], [267,266], [267,284], [267,294]]
     },
     {
       "from": "mother",
       "to": "younger",
       "kind": "parent",
-      "via": [[550,541], [700,561], [700,610], [1021,654]],
-      "note": "Bay excerpt · Antunic and the two sons of Vuk Gradek · After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy. [1]"
+      "note": "II · Antunic. The siblings share both parents. Their father dies in the raid.",
+      "via": [[181,259], [267,266], [267,284], [111,294]]
     },
     {
       "from": "vuk",
       "to": "danica",
       "kind": "parent",
-      "via": [[850,541], [700,561], [700,610], [379,654]],
-      "note": "Bay excerpt · Antunic and the two sons of Vuk Gradek · After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy. [1]"
+      "note": "II · Antunic. The siblings share both parents. Their father dies in the raid.",
+      "via": [[355,259], [267,266], [267,284], [446,294]]
     },
     {
       "from": "vuk",
       "to": "brother",
       "kind": "parent",
-      "via": [[850,541], [700,561], [700,610]],
-      "note": "Bay excerpt · Antunic and the two sons of Vuk Gradek · After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy. [1]"
+      "note": "II · Antunic. The siblings share both parents. Their father dies in the raid.",
+      "via": [[355,259], [267,266], [267,284], [267,294]]
     },
     {
       "from": "vuk",
       "to": "younger",
       "kind": "parent",
-      "via": [[850,541], [700,561], [700,610], [1021,654]],
-      "note": "Bay excerpt · Antunic and the two sons of Vuk Gradek · After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy. [1]"
+      "note": "II · Antunic. The siblings share both parents. Their father dies in the raid.",
+      "via": [[355,259], [267,266], [267,284], [111,294]]
     },
     {
       "from": "elder",
       "to": "danica",
       "kind": "bond",
-      "via": [[145,169], [145,756]],
-      "label": "He speaks to her",
-      "dotted": false,
-      "note": "Bay excerpt · first warning, just after Tico at the prow · The elder Neven notices the wind first. He borrows Danica’s senses. She becomes aware of the change as his warning reaches her in thought. [1]"
+      "via": [[481,126], [481,275]],
+      "note": "Bay excerpt · first warning, just after Tico at the prow · The elder Neven notices the wind first. He borrows Danica’s senses. She becomes aware of the change as his warning reaches her in thought."
     },
     {
       "from": "elder",
       "to": "younger",
       "kind": "bond",
-      "via": [[1255,169], [1255,756]],
-      "label": "He gives his name",
+      "via": [[64,126], [64,275]],
       "dotted": true,
-      "note": "Bay excerpt · the name zadek, after the wind warning · Neven’s daughter tells Danica the family word for grandfather. The elder Neven also gives his name to the younger boy. [1]"
+      "note": "Bay excerpt · the name zadek, after the wind warning · Neven’s daughter tells Danica the family word for grandfather. The elder Neven also gives his name to the younger boy."
+    },
+    { "from": "djivo", "to": "marin", "kind": "parent", "note": "Cast · Dubrava. Marin is Andrij’s second son." },
+    { "from": "djivo", "to": "zarko", "kind": "parent", "note": "Cast · Dubrava. Zarko is Marin’s brother." },
+    {
+      "from": "children",
+      "to": "granddaughter",
+      "kind": "ancestor",
+      "note": "XXVI · One of the children is her parent. The text does not specify which."
+    },
+    {
+      "from": "orsat",
+      "to": "elena",
+      "kind": "parent",
+      "note": "Cast · Dubrava. Vlatko’s children appear on opposing sides of the family’s accusation."
+    },
+    {
+      "from": "orsat",
+      "to": "julia",
+      "kind": "parent",
+      "note": "Cast · Dubrava. Vlatko’s children appear on opposing sides of the family’s accusation."
+    },
+    {
+      "from": "orsat",
+      "to": "vudrag",
+      "kind": "parent",
+      "note": "Cast · Dubrava. Vlatko’s children appear on opposing sides of the family’s accusation."
+    },
+    {
+      "from": "marin",
+      "to": "elena",
+      "kind": "liaison",
+      "label": "Last winter",
+      "note": "XI · Alone with his wine, Marin remembers Elena’s room."
+    },
+    {
+      "from": "valeri",
+      "to": "brothers-valeri",
+      "kind": "parent",
+      "note": "XVIII · The family’s violence in Mylasia becomes evidence in a case on Sinan."
+    },
+    {
+      "from": "valeri",
+      "to": "leonora",
+      "kind": "parent",
+      "note": "IV · The count’s instructions follow his daughter into exile."
+    },
+    {
+      "from": "viero",
+      "to": "pero",
+      "kind": "parent",
+      "note": "XXV · The younger painter uses his father’s name in tribute."
+    },
+    {
+      "from": "leonora",
+      "to": "doctor",
+      "kind": "marriage",
+      "certainty": "false-belief",
+      "dotted": true,
+      "label": "Cover only",
+      "note": "Kay · Danica and Leonora. The supposed marriage is cover for her work as a spy."
+    },
+    {
+      "from": "gurcu",
+      "to": "cemal",
+      "kind": "parent",
+      "note": "Cast · Asharias. Cemal is the elder son and the presumed heir."
+    },
+    {
+      "from": "gurcu",
+      "to": "younger-prince",
+      "kind": "parent",
+      "note": "XXIV · The other son lives to succeed his father."
     }
   ],
   "vignettes": [
-    {
-      "name": "The voice",
-      "locator": "Bay excerpt · first warning, just after Tico at the prow",
-      "note": "The elder Neven notices the wind first. He borrows Danica’s senses. She becomes aware of the change as his warning reaches her in thought.",
-      "refs": [0],
-      "marks": [
-        { "text": "The voice", "at": [344, 94], "size": 34, "italic": false, "fill": "pen" },
-        { "text": "To the granddaughter", "at": [344, 131], "size": 24, "italic": true, "fill": "pen" },
-        {
-          "path": "M291 325L295.8 322.3L302.6 318.3L310.3 314.6L317.5 313L324.1 314.3L330.8 317.5L337.4 321.4L344 325L350.6 328.6L357.3 332.5L363.9 335.7L370.5 337L377.7 335.4L385.4 331.8L392.2 327.7L397 325",
-          "stroke": "trim",
-          "weight": 3
-        },
-        {
-          "path": "M276 350L280.6 347.3L287.2 343.2L294.8 338.9L302.7 335.4L310 334L316.8 335.2L323.6 338.1L330.4 342.1L337.2 346.3L344 350L350.8 353.7L357.6 357.9L364.4 361.9L371.2 364.8L378 366L385.3 364.6L393.2 361.1L400.8 356.8L407.4 352.7L412 350",
-          "stroke": "trim",
-          "weight": 3
-        },
-        {
-          "path": "M261 375L265.5 372.4L271.8 368.3L279.2 363.8L287.1 359.4L295.1 356.3L302.5 355L309.4 356L316.3 358.7L323.3 362.5L330.2 366.9L337.1 371.2L344 375L350.9 378.8L357.8 383.1L364.8 387.5L371.7 391.3L378.6 394L385.5 395L392.9 393.8L400.9 390.6L408.8 386.3L416.2 381.7L422.5 377.6L427 375",
-          "stroke": "trim",
-          "weight": 3
-        }
-      ]
-    },
     {
       "name": "The name",
       "locator": "Bay excerpt · the name zadek, after the wind warning",
       "note": "Neven’s daughter tells Danica the family word for grandfather. The elder Neven also gives his name to the younger boy.",
       "refs": [0],
       "marks": [
-        { "text": "The name", "at": [1056, 94], "size": 34, "italic": false, "fill": "pen" },
-        { "text": "To the grandson", "at": [1056, 131], "size": 24, "italic": true, "fill": "pen" },
-        { "path": "M1003 325L1029.5 313L1056 325L1082.5 313L1109 325", "stroke": "trim", "weight": 3 },
-        { "path": "M988 350L1022 334L1056 350L1090 334L1124 350", "stroke": "trim", "weight": 3 },
-        { "path": "M973 375L1014.5 355L1056 375L1097.5 355L1139 375", "stroke": "trim", "weight": 3 }
+        { "text": "The name", "at": [147, 93], "size": 19, "italic": true, "fill": "pen" }
       ]
     },
     {
       "name": "What Danica calls him",
-      "locator": "Bay excerpt · the name zadek, after the wind warning",
-      "note": "Neven’s daughter tells Danica the family word for grandfather. The elder Neven also gives his name to the younger boy.",
+      "locator": "Bay excerpt · the word zadek",
+      "note": "Danica’s mother tells her that zadek has been the family word for grandfather for a long time.",
       "refs": [0],
       "marks": [
+        { "text": "The voice", "at": [404, 93], "size": 19, "italic": true, "fill": "pen" }
+      ]
+    },
+    {
+      "name": "The voice",
+      "refs": [0, 13],
+      "locator": "II · the warning · XXVI, final paragraph",
+      "note": "Danica speaks first as a granddaughter, later as a grandmother.",
+      "marks": [
+        { "text": "He speaks to his granddaughter.", "at": [237, 435], "size": 23, "italic": false, "fill": "pen" },
+        { "text": "She lives to become a grandmother", "at": [237, 470], "size": 18, "italic": true, "fill": "pen" },
         {
-          "text": "His daughter teaches Danica the word zadek.",
-          "at": [754, 380],
-          "size": 22,
+          "text": "whose voice another girl will hear.",
+          "at": [237, 495],
+          "size": 18,
           "italic": true,
           "fill": "pen"
         },
+        { "path": "M91 516H385", "stroke": "trim", "weight": 2 }
+      ]
+    },
+    {
+      "name": "The two sisters",
+      "refs": [7],
+      "locator": "X–XI · the wall",
+      "note": "The wall connects Marin to one sister while the other is blamed.",
+      "marks": [
+        { "text": "Which sister did Marin visit?", "at": [1014, 432], "size": 25, "italic": false, "fill": "pen" },
+        { "text": "Someone saw him on the wall.", "at": [1014, 469], "size": 19, "italic": true, "fill": "pen" },
         {
-          "text": "Danica can answer one Neven. She can only remember the other.",
-          "at": [700, 853],
-          "size": 26,
+          "text": "Only Marin tells us whose room he left.",
+          "at": [1014, 496],
+          "size": 19,
           "italic": true,
           "fill": "pen"
         },
-        { "path": "M345 884L1055 884", "stroke": "trim", "weight": 2 }
+        { "path": "M734 516H1294", "stroke": "trim", "weight": 2 }
+      ]
+    },
+    {
+      "name": "A house and a court",
+      "refs": [8, 11],
+      "locator": "XII and XXIV · two successions",
+      "note": "Eudoxia argues for Leonora. Pero’s testimony costs Cemal his inheritance.",
+      "marks": [
+        { "path": "M47 568H1353", "stroke": "trim", "weight": 2 },
+        { "text": "Sinan  ·  A daughter takes office", "at": [428, 600], "size": 22, "italic": false, "fill": "pen" },
+        { "text": "Asharias  ·  An heir falls", "at": [1126, 600], "size": 22, "italic": false, "fill": "pen" },
+        { "text": "Eudoxia backs", "at": [721, 875], "size": 17, "italic": true, "fill": "pen" },
+        { "text": "Leonora’s succession.", "at": [721, 901], "size": 17, "italic": true, "fill": "pen" }
       ]
     }
   ]

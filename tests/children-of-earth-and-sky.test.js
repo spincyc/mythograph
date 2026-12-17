@@ -24,7 +24,13 @@ test("Danica’s turn north stays offshore and opens the private warning", () =>
   assert.deepEqual(watch.stops, ["The strand", "Senjan bay", "Within bowshot?"]);
   const [strand, pause, bow] = watch.stops.map(name => bay.places.settlements[name]);
   assert.ok(strand[0] > pause[0] && bow[1] < pause[1]);
-  assert.deepEqual(bay.passages.map(p => p.mode), ["sea", "sea"]);
+  const watchLegs = bay.passages.filter(p => watch.stops.includes(p.from) && watch.stops.includes(p.to));
+  assert.deepEqual(watchLegs.map(({ from, to, mode }) => [from, to, mode]), [
+    ["The strand", "Senjan bay", "sea"], ["Senjan bay", "Within bowshot?", "sea"]
+  ]);
+  for (const point of [pause, bow, ...watchLegs.flatMap(p => p.via)]) {
+    assert.ok(!bay.land.coast.some(poly => contains(poly, ...point.slice(0, 2))));
+  }
   const visit = watch.visits.find(v => v.id === "watch/wind");
   assert.equal(visit.links[0].hash, "#children-of-earth-and-sky-wind?item=warning");
   const { geom } = plate({ ...wind, assets: { grain: "", font: "" } }, Object.keys(wind.styles)[0]);
@@ -73,4 +79,41 @@ test("both memories interrupt the watch and the later shipboard meeting has its 
     assert.deepEqual(e.books, [bay.title]);
     assert.ok(e.locator && e.refs.length && e.refs.every(i => sources[i]), e.id);
   }
+});
+
+test("the hundred and the report take separate paths from the forest camp", () => {
+  const routes = bay.books[0].routes;
+  const march = routes.find(r => r.visits[0].id === "hundred/home");
+  const scout = routes.find(r => r.visits[0].id === "scout/wood");
+  assert.equal(march.stops.at(-1), "Forest camp");
+  assert.equal(scout.stops[0], "Forest camp");
+  assert.equal(scout.stops.at(-1), "Woberg");
+  assert.match(scout.visits.at(-1).locator, /XXI/);
+  for (const r of routes) {
+    assert.deepEqual(r.visits.map(v => v.place), r.stops);
+    assert.ok(r.visits.every(v => v.locator && v.refs.length && v.refs.every(i => bay.books[0].sources[i])), r.name);
+  }
+});
+
+test("the two Djivo marriages have different descendants and the cover remains a reported marriage", () => {
+  const { unions, edges } = family.geography;
+  const marriages = unions.filter(u => u.kind === "marriage");
+  assert.deepEqual(marriages.find(u => u.partners.includes("danica")).partners, ["danica", "marin"]);
+  assert.deepEqual(marriages.find(u => u.partners.includes("marin")).children, ["children"]);
+  assert.deepEqual(marriages.find(u => u.partners.includes("kata")).children, ["cousins"]);
+  assert.ok(edges.some(e => e.from === "children" && e.to === "granddaughter" && e.kind === "ancestor"));
+  assert.ok(edges.some(e => e.from === "leonora" && e.to === "doctor" && e.certainty === "false-belief"));
+});
+
+test("XXVI looks ahead to Senjan’s destruction and returns to the two cups before the new voice", () => {
+  const { events } = time.geography;
+  const [gate, walls, cups, voice] = ["gate", "walls", "cups", "voice"].map(id => events.find(e => e.id === id));
+  assert.ok(gate.order < walls.order && walls.order < cups.order && cups.order < voice.order);
+  assert.ok(gate.t < cups.t && cups.t < walls.t && cups.t < voice.t);
+  assert.equal(voice, events.at(-1));
+  const { geom } = plate({ ...wind, assets: { grain: "", font: "" } }, Object.keys(wind.styles)[0]);
+  const targets = time.books[0].routes.slice(1).flatMap(r => r.visits.flatMap(v => v.links || []))
+    .map(link => new URLSearchParams(link.hash.split("?")[1]).get("item"));
+  for (const id of ["push", "absence", "echo"]) assert.ok(targets.includes(id));
+  for (const id of targets) assert.ok(geom.hits.some(h => h.id === id && h.locator && h.refs.length), id);
 });

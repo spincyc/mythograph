@@ -2,8 +2,389 @@
   "title": "Children of Earth and Sky",
   "sources": [
     "https://www.fantasybookcafe.com/2016/03/excerpt-children-of-earth-and-sky-by-guy-gavriel-kay/",
+    "https://brightweavings.com/danica-and-leonora/",
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780451472977",
+    "https://brightweavings.com/children-of-earth-and-sky-author-questions/",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Principal characters · Seressa, Senjan, Dubrava, Asharias and the djanni",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part I, III–V · the Council of Twelve, the Valeri exile and the loading of the Blessed Ingacia",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part I, VI and Part II, VII–VIII · the raid, the trainees’ duel and the passengers left aboard",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part II, IX–XI · the Orsat attack, the settlement and Marin’s account of the wall",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part II, XII · Sinan, the succession and the Djivo caravan",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part III, XIII–XVII · the imperial road, the siblings in the wood and the parting at the village",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part IV, XVIII–XXI · the count on Sinan, Skandir’s camp and the fight for the guns",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part IV, XXII–XXIV · the two portraits, the succession and the withdrawal",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part IV, XXV · the farms, the road west, the artist and the sanctuary",
+    "Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part IV, XXVI · Senjan, the Djivo guards, two cups in Obravic and the closing generations",
     "https://www.eyrie.org/~eagle/reviews/books/0-698-18327-4.html"
   ],
-  "limits": "The bay passage names both Nevens and distinguishes their fates. The tradition of second sight in Danica’s mother’s family gives the elder Neven no precedent for their exchange.",
-  "routes": []
+  "limits": "Spoilers through the final paragraph. The generations run within each family. The doctor’s marriage is a public fiction. The child taken from Leonora and the unnamed parent of Danica’s granddaughter remain unidentified. Later scenes follow an unlinked Russian transcription. Chapter numbers refer to that text. Some names are transliterated.",
+  "routes": [
+    {
+      "name": "The word for grandfather",
+      "note": "A family word outlives the speakers. The final paragraph lets Danica take her grandfather’s place.",
+      "major": true,
+      "stops": ["Neven the elder", "Danica’s mother", "Danica Gradek", "Their children", "A granddaughter"],
+      "refs": [0, 13],
+      "visits": [
+        {
+          "id": "voices/elder",
+          "place": "Neven the elder",
+          "label": "The first voice",
+          "refs": [0],
+          "locator": "II · the pyre",
+          "note": "He begins speaking to Danica moments after his funeral."
+        },
+        {
+          "id": "voices/mother",
+          "place": "Danica’s mother",
+          "label": "A private word",
+          "refs": [0],
+          "locator": "II · zadek",
+          "note": "His daughter taught Danica their private word for him. She dies in the same plague."
+        },
+        {
+          "id": "voices/danica",
+          "place": "Danica Gradek",
+          "label": "The living listener",
+          "refs": [0],
+          "locator": "II · the wisewomen",
+          "note": "Her grandfather knows of second sight in this family but of no precedent for their conversations."
+        },
+        {
+          "id": "voices/children",
+          "place": "Their children",
+          "label": "The intervening generation",
+          "refs": [13],
+          "locator": "XXVI · marriage",
+          "note": "Danica and Marin have children. The narrator records no exchange with them like the one in the boat."
+        },
+        {
+          "id": "voices/granddaughter",
+          "place": "A granddaughter",
+          "label": "Another pair",
+          "refs": [13],
+          "locator": "XXVI · closing lines",
+          "note": "After Danica’s death a granddaughter speaks with her silently for years."
+        }
+      ]
+    },
+    {
+      "name": "Who comes back to Senjan?",
+      "note": "The name survives capture and military training. At the gate it must stand up to questions from strangers.",
+      "major": false,
+      "stops": ["Vuk Gradek", "Older brother", "Neven the younger", "Neven the elder", "Andrij Djivo"],
+      "refs": [0, 9, 6, 14, 13, 3],
+      "visits": [
+        {
+          "id": "names/vuk",
+          "place": "Vuk Gradek",
+          "label": "A father killed",
+          "refs": [0],
+          "locator": "II · Antunic",
+          "note": "The raiders kill Vuk at home."
+        },
+        {
+          "id": "names/brother",
+          "place": "Older brother",
+          "label": "The elder son",
+          "refs": [9],
+          "locator": "XVI · Skandir’s offer",
+          "note": "A mocking inflection in the young soldier’s voice brings the lost older brother back to Danica’s mind."
+        },
+        {
+          "id": "names/younger",
+          "place": "Neven the younger",
+          "label": "An unwanted name",
+          "refs": [6, 9, 14],
+          "locator": "VII · the duel · XVI, the prisoner · Allbery, final viewpoint",
+          "note": "He recalls his lost name after a duel. Faced with his sister, he refuses the name she gives him. Allbery identifies the trainee in his review."
+        },
+        {
+          "id": "names/elder",
+          "place": "Neven the elder",
+          "label": "Proof at the gate",
+          "refs": [13, 3],
+          "locator": "XXVI · Senjan · Kay, answer 4 on coming home",
+          "note": "The returning son tells the sentries who gave him his name."
+        },
+        {
+          "id": "names/djivo",
+          "place": "Andrij Djivo",
+          "label": "Following his sister",
+          "refs": [13],
+          "locator": "XXVI · Marin’s news",
+          "note": "Looking for Danica, the younger Neven finds her old employer. Andrij makes him a guard and then a trainer."
+        }
+      ]
+    },
+    {
+      "name": "The wrong sister",
+      "note": "An inference about a night visit turns two merchant houses against each other.",
+      "major": false,
+      "stops": ["Elena Orsat", "Julia Orsat", "Vlatko Orsat", "Vudrag Orsat", "Danica Gradek", "Andrij Djivo"],
+      "refs": [7, 12],
+      "visits": [
+        {
+          "id": "wall/elena",
+          "place": "Elena Orsat",
+          "label": "The winter visits",
+          "refs": [7],
+          "locator": "XI · the wine",
+          "note": "Elena was the sister Marin visited in secret."
+        },
+        {
+          "id": "wall/julia",
+          "place": "Julia Orsat",
+          "label": "The wrong conclusion",
+          "refs": [7, 12],
+          "locator": "X · the accusation · XXV, the herb garden",
+          "note": "Julia is pregnant. She never names the father."
+        },
+        {
+          "id": "wall/orsat",
+          "place": "Vlatko Orsat",
+          "label": "A glimpse at the wall",
+          "refs": [7],
+          "locator": "X · before the rector",
+          "note": "Her father has a report of Marin descending from their house."
+        },
+        {
+          "id": "wall/vudrag",
+          "place": "Vudrag Orsat",
+          "label": "Sword in hand",
+          "refs": [7],
+          "locator": "IX · the attack",
+          "note": "The brother attacks his childhood friend in full view of the chamber."
+        },
+        {
+          "id": "wall/danica",
+          "place": "Danica Gradek",
+          "label": "A guard intervenes",
+          "refs": [7],
+          "locator": "IX · the knife",
+          "note": "Danica kills Vudrag before he can reach Marin."
+        },
+        {
+          "id": "wall/djivo",
+          "place": "Andrij Djivo",
+          "label": "The cost to the houses",
+          "refs": [7],
+          "locator": "X · the agreement",
+          "note": "The two fathers agree on a payment to the Djivos."
+        }
+      ]
+    },
+    {
+      "name": "Which son marries Kata?",
+      "note": "Danica’s question in Obravic opens the older brother’s branch before the narrator completes the younger one.",
+      "major": false,
+      "stops": ["Danica Gradek", "Marin Djivo", "Kata Matko", "Zarko Djivo", "Two children"],
+      "refs": [13, 4],
+      "visits": [
+        {
+          "id": "branch/danica",
+          "place": "Danica Gradek",
+          "label": "A question about marriage",
+          "refs": [13],
+          "locator": "XXVI · the cups of wine",
+          "note": "Danica wants to know if Marin has married the clever woman she remembers."
+        },
+        {
+          "id": "branch/marin",
+          "place": "Marin Djivo",
+          "label": "His answer",
+          "refs": [13],
+          "locator": "XXVI · naming Kata",
+          "note": "Marin supplies the name and corrects the premise."
+        },
+        {
+          "id": "branch/kata",
+          "place": "Kata Matko",
+          "label": "A Dubrava match",
+          "refs": [4],
+          "locator": "Cast · Dubrava",
+          "note": "Her own father belongs to the Matko merchant house."
+        },
+        {
+          "id": "branch/zarko",
+          "place": "Zarko Djivo",
+          "label": "The elder son",
+          "refs": [4, 13],
+          "locator": "Cast · Dubrava · XXVI, the brother",
+          "note": "Marin identifies his brother as the bridegroom."
+        },
+        {
+          "id": "branch/cousins",
+          "place": "Two children",
+          "label": "The cousins",
+          "refs": [13],
+          "locator": "XXVI · the same reply",
+          "note": "The couple already have two children before Danica and Marin marry."
+        }
+      ]
+    },
+    {
+      "name": "The succession on Sinan",
+      "note": "Leonora trades a false public position for one she can actually exercise.",
+      "major": false,
+      "stops": ["Count Valeri", "Valeri’s sons", "Jacopo Miucci", "Filipa", "Eudoxia", "Leonora Valeri", "Julia Orsat"],
+      "refs": [1, 5, 10, 8, 12],
+      "visits": [
+        {
+          "id": "office/valeri",
+          "place": "Count Valeri",
+          "label": "A house of confinement",
+          "refs": [1, 5],
+          "locator": "IV · the father’s payment",
+          "note": "Her father expects the convent to keep her for life."
+        },
+        {
+          "id": "office/brothers-valeri",
+          "place": "Valeri’s sons",
+          "label": "The family’s enforcers",
+          "refs": [10],
+          "locator": "XVIII · the evidence about Paolo",
+          "note": "The later proceedings name the count’s sons among the killers of the father of Leonora’s child."
+        },
+        {
+          "id": "office/doctor",
+          "place": "Jacopo Miucci",
+          "label": "A borrowed name",
+          "refs": [1],
+          "locator": "Kay · the offer",
+          "note": "She gets out by posing as the doctor’s wife."
+        },
+        {
+          "id": "office/filipa",
+          "place": "Filipa",
+          "label": "A vacancy",
+          "refs": [8],
+          "locator": "XII · the deaths on the island",
+          "note": "Filipa’s death leaves the religious house without its head."
+        },
+        {
+          "id": "office/eudoxia",
+          "place": "Eudoxia",
+          "label": "The empress’s argument",
+          "refs": [8],
+          "locator": "XII · the terrace",
+          "note": "Eudoxia argues that Seressa will accept Leonora in office."
+        },
+        {
+          "id": "office/leonora",
+          "place": "Leonora Valeri",
+          "label": "A change in authority",
+          "refs": [10],
+          "locator": "XVIII · the count’s arrival",
+          "note": "Leonora now receives her father in the rooms she governs."
+        },
+        {
+          "id": "office/julia",
+          "place": "Julia Orsat",
+          "label": "Her guest stays",
+          "refs": [12],
+          "locator": "XXV · the herb garden",
+          "note": "Julia chooses to stay with Leonora, learning from the older women."
+        }
+      ]
+    },
+    {
+      "name": "The younger Villani",
+      "note": "A father’s reputation, a son’s dangerous commission and the work his friends leave behind.",
+      "major": false,
+      "stops": ["Viero Villani", "Pero Villani", "Eudoxia", "Leonora Valeri"],
+      "refs": [2, 4, 12, 3],
+      "visits": [
+        {
+          "id": "craft/viero",
+          "place": "Viero Villani",
+          "label": "The inherited name",
+          "refs": [2, 4],
+          "locator": "I · the painting in the study · Cast, Seressa",
+          "note": "Viero dies in the year of Faleri’s appointment. The ambassador owns two of his paintings and recognizes a third far from home."
+        },
+        {
+          "id": "craft/pero",
+          "place": "Pero Villani",
+          "label": "A son signs his work",
+          "refs": [12],
+          "locator": "XXV · the survey of Villani’s career",
+          "note": "He calls himself the younger Villani to honour his father. In Seressa he will paint three dukes for the council."
+        },
+        {
+          "id": "craft/eudoxia",
+          "place": "Eudoxia",
+          "label": "Pilgrims on the island",
+          "refs": [12],
+          "locator": "XXV · the chapel",
+          "note": "Visitors come to the island for the empress’s relics and to see the painter’s frescoes on the upper walls."
+        },
+        {
+          "id": "craft/leonora",
+          "place": "Leonora Valeri",
+          "label": "Hands and a face",
+          "refs": [3, 12],
+          "locator": "XXV · the first sculpture and the grave · Kay, answer 4",
+          "note": "The sculptor makes hands held in the sign of the sun. Much later he carves the likeness of the woman he loved for her tomb."
+        }
+      ]
+    },
+    {
+      "name": "The portrait and the heir",
+      "note": "A picture found in one prince’s palace appears to implicate him. The painter can identify the man who actually sat.",
+      "major": false,
+      "stops": ["Viero Villani", "Gurçu", "Cemal", "Pero Villani", "Grand vizier", "Younger prince"],
+      "refs": [2, 5, 11],
+      "visits": [
+        {
+          "id": "sitter/viero",
+          "place": "Viero Villani",
+          "label": "A painting in Obravic",
+          "refs": [2],
+          "locator": "I · the study",
+          "note": "An ambassador raises his glass to the artist of the lagoon. Soon that painter’s son will undertake a diplomatic mission of his own."
+        },
+        {
+          "id": "sitter/gurcu",
+          "place": "Gurçu",
+          "label": "The commission",
+          "refs": [5],
+          "locator": "IV · the duke’s offer",
+          "note": "The khalif wants a portrait in the western manner."
+        },
+        {
+          "id": "sitter/cemal",
+          "place": "Cemal",
+          "label": "A second commission",
+          "refs": [11],
+          "locator": "XXIII · the night summons",
+          "note": "The elder son has the artist led out at night."
+        },
+        {
+          "id": "sitter/pero",
+          "place": "Pero Villani",
+          "label": "The sitter named",
+          "refs": [11],
+          "locator": "XXIV · the interruption",
+          "note": "Pero interrupts the khalif to tell him which prince he painted."
+        },
+        {
+          "id": "sitter/vizier",
+          "place": "Grand vizier",
+          "label": "An alibi",
+          "refs": [11],
+          "locator": "XXIV · the servants",
+          "note": "The vizier establishes where the younger brother was while the portrait was being made."
+        },
+        {
+          "id": "sitter/younger-prince",
+          "place": "Younger prince",
+          "label": "The succession changes",
+          "refs": [11],
+          "locator": "XXIV · beyond the disturbances",
+          "note": "The surviving prince becomes khalif after his father dies."
+        }
+      ]
+    }
+  ]
 }

@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,718 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,861 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1232 connections, including 217 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1258 connections, including 224 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -77,7 +77,7 @@ The reader’s **Links** view lets you inspect 1232 connections, including 217 j
 | [Prince of Fools](#broken-empire-garden) | warp · narrative | 1 book | 34 | 5 |
 | [The Broken Empire](#broken-empire) | chronicle | 3 books | 36 | 6 |
 | [The Canterbury Tales](#canterbury-tales) | chronicle | 1 book | 49 | 12 |
-| [Children of Earth and Sky](#children-of-earth-and-sky) | warp · narrative | 1 book | 15 | 0 |
+| [Children of Earth and Sky](#children-of-earth-and-sky) | warp · narrative | 1 book | 66 | 11 |
 | [Children of Time](#children-of-time) | warp · narrative | 5 books | 35 | 6 |
 | [Cryptonomicon](#cryptonomicon) | chronicle | 1 book | 18 | 3 |
 | [The Culture · Borrowed names](#culture-names) | chronicle | 2 books | 14 | 5 |
@@ -124,7 +124,7 @@ The reader’s **Links** view lets you inspect 1232 connections, including 217 j
 | [The Pilgrim’s Progress](#pilgrims-progress) | chronicle | 2 parts | 32 | 6 |
 | [Vālmīki’s Rāmāyaṇa](#ramayana) | warp · narrative | 1 book | 29 | 0 |
 | [Reamde and Fall](#reamde-and-fall) | chronicle | 2 books | 22 | 5 |
-| [River of Stars](#river-of-stars) | chronicle | 1 book | 15 | 1 |
+| [River of Stars](#river-of-stars) | chronicle | 1 book | 107 | 16 |
 | [Robinson Crusoe](#robinson-crusoe) | chronicle | 1 book | 31 | 7 |
 | [The Song of Roland](#roland) | chronicle | 1 book | 38 | 6 |
 | [The Sarantine Mosaic](#sarantine-mosaic) | chronicle | 2 books | 24 | 4 |
@@ -790,13 +790,13 @@ Spacing gives the order of passages. April dates vary at B 5, and the hour varie
 <a id="children-of-earth-and-sky"></a>
 ## [Children of Earth and Sky](../data/children-of-earth-and-sky-timeline/geography.json)
 
-Read across the bay excerpt, then Kay’s account of a later raid. Height gives the sequence of events in Danica’s life. The curve drops back to the funeral and the flight from Antunic. Later it dips into Mirko’s memories.
+Height orders each strand. Faleri remembers the lagoon almost forty years before his audience and the fall of Sarantium twenty-five years before it. The family’s flight precedes the plague and the summer deaths precede the autumn audience.
 
-The downward turns return to memories. Only the later morning puts Danica and Leonora together.
+Drops return to a memory or a strand left behind. XXV looks forward through an artist’s career. XXVI leaps ahead to Senjan’s destruction before returning to the two cups. Zoom in for intervening scenes and links.
 
-The spacing shows order alone. Mirko gives an interval of three days between overhearing the plan and landing with wine. The interval from the watch to the later raid is open.
+Vertical gaps have no fixed duration. The exile simply precedes the offer. Spring scenes on different strands have approximate ranks. The deaths in the last chapters and the destruction of the walls span decades.
 
-[Source 1](<https://www.fantasybookcafe.com/2016/03/excerpt-children-of-earth-and-sky-by-guy-gavriel-kay/>) · [Source 2](<https://brightweavings.com/danica-and-leonora/>)
+[Source 1](<https://www.fantasybookcafe.com/2016/03/excerpt-children-of-earth-and-sky-by-guy-gavriel-kay/>) · [Source 2](<https://brightweavings.com/danica-and-leonora/>) · [Source 3](<https://www.penguinrandomhouseretail.com/book/?isbn=9780451472977>) · [Source 4](<https://brightweavings.com/children-of-earth-and-sky-author-questions/>) · [Source 6](<Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part I, III–V · the Council of Twelve, the Valeri exile and the loading of the Blessed Ingacia>) · [Source 7](<Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part I, VI and Part II, VII–VIII · the raid, the trainees’ duel and the passengers left aboard>) · [Source 10](<Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part III, XIII–XVII · the imperial road, the siblings in the wood and the parting at the village>) · [Source 11](<Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part IV, XVIII–XXI · the count on Sinan, Skandir’s camp and the fight for the guns>) · [Source 12](<Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part IV, XXII–XXIV · the two portraits, the succession and the withdrawal>) · [Source 13](<Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part IV, XXV · the farms, the road west, the artist and the sanctuary>) · [Source 14](<Guy Gavriel Kay, Дети земли и неба (AST, 2017, Russian transcription) · Part IV, XXVI · Senjan, the Djivo guards, two cups in Obravic and the closing generations>)
 
 <a id="children-of-time"></a>
 ## [Children of Time](../data/children-of-time-timeline/geography.json)
@@ -1289,13 +1289,13 @@ Steps show reading order. The reconstructed report has no exact date relative to
 <a id="river-of-stars"></a>
 ## [River of Stars](../data/river-of-stars-timeline/geography.json)
 
-The page numbers include the title page of the Roc sample. The birds go quiet when four men block the way. They sing again just before Daiyan takes to the woods.
+Reading order. Chapter I counts the title leaf. After page 29 the marks locate scenes within chapters. The opening of II looks ahead to a march before turning back to the festival.
 
-Follow the sixth shot down to Wang’s memoir. The man who falls is still alive when Daiyan turns to the last runner.
+Follow the sixth shot to Wang’s memoir. Compare Daiyan’s exit into the forest with the decision he reaches in Chunyu. Watch for his father again as he reaches for the cup.
 
-Daiyan wonders why the gibbons cry out. No tiger appears. Pages 26 and 27 bring in Wang’s later writing while the fighters are still on the road in the story.
+The gibbons could warn of a tiger. None appears. The emperor hears what sounds like crying. Shan leaves the Lu estate, but her destination is a rumour.
 
-[Source 1](<https://www.fantasybookcafe.com/wp-content/uploads/2013/02/river-of-stars-chapter1-excerpt.pdf>)
+[Source 1](<https://www.fantasybookcafe.com/wp-content/uploads/2013/02/river-of-stars-chapter1-excerpt.pdf>) · [Source 2](<https://brightweavings.com/hsriver/>) · [Source 3](<https://www.everand.com/book/768305462/River-of-Stars>) · [Source 4](<https://kcls.overdrive.com/media/1189694>) · [Source 5](<https://gizmodo.com/your-exclusive-first-look-at-guy-gavriel-kays-epic-new-466102459>) · [Source 6](<https://books.google.com/books?id=6Iz5qLUgj9kC&pg=PT45>) · [Source 7](<https://ast.ru/book/zvezdnaya-reka-154621/>)
 
 <a id="robinson-crusoe"></a>
 ## [Robinson Crusoe](../data/robinson-crusoe-timeline/geography.json)

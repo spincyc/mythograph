@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,718 events and 1232 links each have a locator and at least one source. The 77 genealogies have 2014 cards and 659 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4537 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,861 events and 1258 links each have a locator and at least one source. The 77 genealogies have 2089 cards and 659 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4579 indexed stops.
 
 <!-- /guide -->
 
@@ -125,7 +125,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Prince of Fools | [warp · narrative · 34](../data/broken-empire-garden-timeline/geography.json) | [18 / 1 / 13](../data/broken-empire-garden-kin/geography.json) | — | — |
 | The Broken Empire | [chronicle · 36](../data/broken-empire-timeline/geography.json) | [19 / 4 / 6](../data/broken-empire-kin/geography.json) | [board · Names, pages and votes](../data/broken-empire-voices/map.json) | — |
 | The Canterbury Tales | [chronicle · 49](../data/canterbury-tales-timeline/geography.json) | — | [board · Whose turn?](../data/canterbury-tales/map.json) | — |
-| Children of Earth and Sky | [warp · narrative · 15](../data/children-of-earth-and-sky-timeline/geography.json) | [6 / 0 / 9](../data/children-of-earth-and-sky-kin/geography.json) | [board · Who notices the wind first?](../data/children-of-earth-and-sky-wind/map.json) | — |
+| Children of Earth and Sky | [warp · narrative · 66](../data/children-of-earth-and-sky-timeline/geography.json) | [31 / 4 / 22](../data/children-of-earth-and-sky-kin/geography.json) | [board · Who notices the wind first?](../data/children-of-earth-and-sky-wind/map.json) | — |
 | Children of Time | [warp · narrative · 35](../data/children-of-time-timeline/geography.json) | — | [board · What gets through?](../data/children-of-time-thresholds/map.json) | — |
 | Cryptonomicon | [chronicle · 18](../data/cryptonomicon-timeline/geography.json) | — | [itinerary · Two arrivals in Tokyo](../data/cryptonomicon-itinerary/map.json) | — |
 | The Culture · Borrowed names | [chronicle · 14](../data/culture-names-timeline/geography.json) | — | [board · Who answers?](../data/culture-names/map.json) | — |
@@ -172,7 +172,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Pilgrim’s Progress | [chronicle · 32](../data/pilgrims-progress-timeline/geography.json) | [14 / 5 / 4](../data/pilgrims-progress-kin/geography.json) | [board · Who gets through?](../data/pilgrims-progress-crossings/map.json) | — |
 | Vālmīki’s Rāmāyaṇa | [warp · narrative · 29](../data/ramayana-timeline/geography.json) | [17 / 4 / 12](../data/ramayana-kin/geography.json) | [board · A pause in the telling](../data/ramayana-flight/map.json) | — |
 | Reamde and Fall | [chronicle · 22](../data/reamde-and-fall-timeline/geography.json) | — | [board · Late recognition](../data/reamde-and-fall/map.json) · [itinerary · Two nights with Richard](../data/reamde-and-fall-itinerary/map.json) | — |
-| River of Stars | [chronicle · 15](../data/river-of-stars-timeline/geography.json) | [7 / 0 / 5](../data/river-of-stars-kin/geography.json) | [board · The seventh death](../data/river-of-stars/map.json) | — |
+| River of Stars | [chronicle · 107](../data/river-of-stars-timeline/geography.json) | [57 / 9 / 34](../data/river-of-stars-kin/geography.json) | [board · The seventh death](../data/river-of-stars/map.json) | — |
 | Robinson Crusoe | [chronicle · 31](../data/robinson-crusoe-timeline/geography.json) | — | [itinerary · Two visits to the island](../data/robinson-crusoe-itinerary/map.json) | — |
 | The Song of Roland | [chronicle · 38](../data/roland-timeline/geography.json) | — | [itinerary · Twice at Rencesvals](../data/roland-itinerary/map.json) | — |
 | The Sarantine Mosaic | [chronicle · 24](../data/sarantine-mosaic-timeline/geography.json) | [13 / 4 / 4](../data/sarantine-mosaic-kin/geography.json) | [board · The seal and the gate](../data/sarantine-mosaic-gifts/map.json) | — |

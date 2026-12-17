@@ -1,6 +1,122 @@
 [
-  { "from": "Shengdu", "to": "A bend", "via": [[220,503], [301,549]] },
-  { "from": "A bend", "to": "Five riders", "via": [[502,507], [606,506], [686,521]] },
-  { "from": "Five riders", "to": "Two swords", "via": [[893,530], [993,524]] },
-  { "from": "Two swords", "to": "Into the forest", "via": [[1099,566], [1084,624]] }
+  { "from": "Bamboo grove", "to": "Fields", "via": [[129,366]] },
+  { "from": "Fields", "to": "Ren house", "via": [[138,323], [115,321]] },
+  { "from": "Ren house", "to": "Shed", "via": [[59,277]] },
+  { "from": "Ren house", "to": "Yamen", "via": [[129,274], [128,249]] },
+  { "from": "Yamen", "to": "Shengdu", "via": [[163,249], [175,267]] },
+  { "from": "Shengdu", "to": "Roadside halt", "via": [[253,288]] },
+  { "from": "Roadside halt", "to": "A bend", "via": [[307,309]] },
+  {
+    "from": "Shengdu",
+    "to": "A bend",
+    "via": [
+      "rest",
+      [307, 309]
+    ]
+  },
+  {
+    "from": "A bend",
+    "to": "Five riders",
+    "via": [
+      [379, 287],
+      "rear"
+    ]
+  },
+  { "from": "Five riders", "to": "Three bodies", "via": [[448,282]] },
+  { "from": "Three bodies", "to": "Last runner", "via": [[392,309]] },
+  { "from": "Last runner", "to": "Two swords", "via": [[459,323], [541,298]] },
+  { "from": "Two swords", "to": "Into the forest", "via": [[628,314], [608,342]] },
+  {
+    "from": "Five riders",
+    "to": "Guan Family Village",
+    "break": "I · Roc PDF 26. Wang’s dispatch supplies the result of the inquiry. Daiyan leaves before the ride resumes."
+  },
+  { "from": "Yenling", "to": "Six post stations", "via": [[1100,215], [1131,218], [1163,221]] },
+  { "from": "Six post stations", "to": "Hanjin", "via": [[1203,224], [1236,220], [1264,207]] },
+  { "from": "Lake bed", "to": "River landing", "via": [[1114,401], [1137,377]] },
+  { "from": "River landing", "to": "Great Canal", "via": [[1204,350], [1265,356], [1295,348]], "mode": "river" },
+  { "from": "Great Canal", "to": "Hanjin", "via": [[1316,291], [1326,245], [1322,211]], "mode": "river" },
+  { "from": "Hanjin", "to": "First hill", "via": [[1317,209]] },
+  { "from": "First hill", "to": "Genyue", "via": [[1361,198]] },
+  { "from": "Yenling", "to": "Lu farm", "via": [[1129,257], [1198,304]] },
+  { "from": "Lu farm", "to": "Rice country", "via": [[1191,371]] },
+  { "from": "Rice country", "to": "Two ranges", "via": [[1120,412]] },
+  { "from": "Marsh camp", "to": "Northern shore", "via": [[1008,369]], "mode": "river" },
+  { "from": "Northern shore", "to": "Dizeng", "via": [[1041,342]] },
+  { "from": "Dizeng", "to": "Jingxian", "via": [[1092,340], [1123,336]] },
+  {
+    "from": "Jingxian",
+    "to": "Hanjin",
+    "break": "XII · Ziji remembers the promotion and their move north. No itinerary is given."
+  },
+  { "from": "Shuquian", "to": "A crossing", "via": [[957,149]] },
+  { "from": "A crossing", "to": "The lost prefectures", "via": [[983,125]] },
+  { "from": "The lost prefectures", "to": "A shed at night", "via": [[997,126]] },
+  {
+    "from": "A shed at night",
+    "to": "Xinan",
+    "break": "XIV–XVI · The return includes the encounter by the lake. Its position relative to the shed is not plotted."
+  },
+  { "from": "Xinan", "to": "Little Gold Hill", "via": [[999,215], [1025,207]] },
+  {
+    "from": "Little Gold Hill",
+    "to": "Hanjin",
+    "break": "XVII–XVIII · The interception and the audience mark two different episodes."
+  },
+  { "from": "Hanjin", "to": "Tunnel mouth", "via": [[1314,198], [1324,205]] },
+  { "from": "Tunnel mouth", "to": "Altai camp", "via": [[1355,199]] },
+  {
+    "from": "Tunnel mouth",
+    "to": "Lu farm",
+    "break": "XXIV–XXV · The view changes from the bamboo to the house of the Lu brothers. No straight march is implied."
+  },
+  {
+    "from": "Lu farm",
+    "to": "Red Cliff",
+    "break": "XXV–XXVI · No distance along the river follows from either the poem or the battle’s later name."
+  },
+  {
+    "from": "Red Cliff",
+    "to": "North of the Wai",
+    "break": "XXVI–XXVIII · The crossing and the later northern command are separated by further fighting."
+  },
+  {
+    "from": "North of the Wai",
+    "to": "Shantong",
+    "break": "XXVIII–XXIX · A recall intervenes. The army does not retake Hanjin in these chapters."
+  },
+  { "from": "Shantong", "to": "Hill prison", "via": [[1345,425]] },
+  { "from": "City wall", "to": "Long Life Temple Road", "via": [[136,687], [181,697]] },
+  { "from": "Long Life Temple Road", "to": "Xi’s garden", "via": [[308,658], [374,624]] },
+  { "from": "Xi’s garden", "to": "Painted gazebo", "via": [[482,611], [530,597]] },
+  { "from": "Painted gazebo", "to": "Dining room", "via": [[674,670], [708,735]] },
+  { "from": "Dining room", "to": "Shan’s room", "via": ["door"] },
+  { "from": "Shan’s room", "to": "Corridor", "via": [[611,737]] },
+  { "from": "Wei garden", "to": "Pond", "via": [[206,844]] },
+  { "from": "Pond", "to": "Peony island", "via": [[314,849], [343,853]], "mode": "river" },
+  { "from": "Great River", "to": "North bank", "via": [[1249,884]], "mode": "river" },
+  { "from": "North bank", "to": "Hidden weapons", "via": [[1305,842], [1336,815]] },
+  { "from": "Hidden weapons", "to": "Chunyu", "via": [[1252,794]] },
+  { "from": "Chunyu", "to": "Market inn", "via": [[1076,783], [1003,765]] },
+  { "from": "Market inn", "to": "Singing house", "via": [[915,749], [879,727]] },
+  { "from": "Singing house", "to": "Alley", "via": [[888,661]] },
+  { "from": "Alley", "to": "Moonlit lane", "via": [[978,661]] },
+  { "from": "Moonlit lane", "to": "Wooden gate", "via": [[1074,682]] },
+  { "from": "Wooden gate", "to": "Yard", "via": [[1132,625]] },
+  { "from": "Yard", "to": "Shao house", "via": [[1192,612]] },
+  { "from": "Yard", "to": "Fence", "via": [[1115,609]] },
+  {
+    "from": "Fence",
+    "to": "Front door",
+    "break": "VIII · Pan disappears over the fence. His route outside the yard goes unseen."
+  },
+  { "from": "Front door", "to": "Shao house", "via": [[1226,562]] },
+  {
+    "from": "Shao house",
+    "to": "Cordon",
+    "break": "VIII · Pan gives them the opportunity. The path from the yard to the two soldiers goes untold."
+  },
+  { "from": "Cordon", "to": "North edge", "via": [[1308,517]] },
+  { "from": "North edge", "to": "Turn east", "via": [[1348,497]] },
+  { "from": "Turn east", "to": "Hidden weapons", "via": [[1370,604], [1364,681], [1347,723]] }
 ]
