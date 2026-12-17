@@ -6,7 +6,7 @@ const { writeSheet, writeJSON } = require("../kit/write");
 const { compile } = require("../data");
 const { renderThumbSVG, plateLimit } = require("../build");
 const { fitProjection, project } = require("../fit-projection");
-const { shores } = require("../kit/map");
+const { shores, streams } = require("../kit/map");
 const { ring, arc, smooth, round, shape, line, group, place, ribbon } = require("../kit/shapes");
 const plate = require("../../data/plates/poetry.json")["ovid-metamorphoses"];
 const locations = require("../../data/volume-locations.json")["ovid-metamorphoses"];
@@ -240,12 +240,58 @@ function land() {
     anchors[id] = at(lon,lat);
     settlements[id] = {at:anchors[id],major:true,
       kind:["illustrated","city","port","fortress","illustrated"][i],
-      offset:[[0,-24],[0,34],[0,-25],[0,-27],[0,34]][i]};
+      offset:[[0,-24],[0,34],[0,-19],[0,-27],[0,34]][i]};
     return {id,lat,lon,at:anchors[id]};
   });
   const fit = fitProjection({kind:"mercator",controls,barAtLatitude:39,scale:{units:"km",distance:50}});
   assert.ok(fit.maxResidual < .1 && !fit.inversions.length);
-  const coast = shores({at,box:[0,0,980,960]},coastlines());
+  // Keep the five visit references in their original order, then credit the ground.
+  sources.push("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson",
+    "https://registry.opendata.aws/terrain-tiles/");
+  const map = {at,box:[0,0,980,960]};
+  const coast = shores(map,coastlines());
+  // Natural Earth v5.1.2 ne_10m_rivers_lake_centerlines, kit/map.trace(file,
+  // [21.98,36.6,27.2,40.8],{reach:.007,names:["Haliacmon"]}).rivers.
+  const rivers = streams(map,[
+    [[21.98,40.25],[22.06,40.29],[22.1,40.3],[22.11,40.34],[22.14,40.35],[22.15,40.37],[22.2,40.4],
+      [22.24,40.48],[22.27,40.51],[22.43,40.59],[22.47,40.59],[22.54,40.55],[22.6,40.55],[22.65,40.48]],
+  ]);
+  // Sketch short spines through local highs on Mapzen Terrain Tiles,
+  // elevation-tiles-prod/terrarium/7/{71..73}/{48..49}.png. Heights
+  // (256R + G + B/256 - 32768 m) guide the symbols, not the story pins.
+  const ridges = streams(map,[
+    [[22.22,40.33],[22.16,40.23],[22.1,40.15]],
+    [[22.27,40.08],[22.35,40.08],[22.41,40.04],[22.49,39.95]],
+    [[22.62,39.84],[22.68,39.8],[22.73,39.76]],
+    [[23.04,39.44],[23.13,39.36]],
+    [[22.57,39.04],[22.69,39.05]],
+    [[22.08,38.86],[22.25,38.79]],
+    [[22.13,38.72],[22.25,38.65],[22.27,38.55],[22.26,38.46]],
+    [[22.44,38.61],[22.6,38.53],[22.68,38.53]],
+    [[22.82,38.34],[22.88,38.3],[23.01,38.32]], // Helicon
+    [[23.19,38.18],[23.27,38.18],[23.35,38.18]],
+    [[23.65,38.71],[23.85,38.62],[23.97,38.6]],
+    [[22.04,38.15],[22.14,38.08],[22.2,37.98]],
+    [[22.42,38.04],[22.4,37.94],[22.38,37.81],[22.41,37.69]],
+    [[22.11,37.58],[22.22,37.64],[22.31,37.58]],
+    [[22.24,37.2],[22.3,37.11],[22.35,36.95],[22.4,36.8]],
+    [[22.62,37.28],[22.66,37.14],[22.76,37.06]],
+    [[25.58,40.47],[25.63,40.43]],
+    [[26.75,39.67],[26.87,39.7],[26.97,39.76],[27.12,39.7]], // Ida, inland from Troy
+  ]);
+  const hills = streams(map,[
+    [[23.18,38.87],[23.31,38.86]],
+    [[23.59,38.16],[23.71,38.17]],
+    [[23,38],[23.12,38.02],[23.16,38.02]],
+    [[26.67,40.14],[26.79,40.11],[26.91,40.1]],
+    [[26.64,39.96],[26.81,39.86],[26.94,39.87]],
+    [[27.04,39.32],[26.99,39.23],[27.09,39.15]],
+    [[26.18,39.29],[26.24,39.33],[26.29,39.37]],
+    [[26.01,38.54],[26.05,38.41]],
+    [[26.5,38.55],[26.5,38.49]],
+    [[26.63,37.73],[26.83,37.75]],
+    [[26.05,37.54],[26.24,37.61]],
+  ]);
   // A schematic curve in drawing units. Only the two ends of the
   // Greek crossing are represented as stops.
   const via = [[311,567],[328,569],[368,574],[401,609],[432,687],[457,696],[487,692],
@@ -273,9 +319,9 @@ function land() {
   const titles = {
     "Aegean Sea":[524,365,-43,29,"sea"],
     "The Greek fleet":[638,529,-58,23,"plain"],
-    "V · Nine magpies":[139,512,0,19,"warning"],
+    "V · Nine magpies":[139,493,0,19,"warning"],
     "VIII · Scylla lets go":[225,736,0,19,"warning"],
-    "XII · Nine deaths":[344,491,0,19,"warning"],
+    "XII · Nine deaths":[336,466,0,19,"warning"],
     "XII · A white bird":[805,120,0,19,"warning"],
     "XIII · Anius tells of doves":[620,893,0,20,"warning"],
     "Aulis":[1189,77,0,31,"plain"],
@@ -289,11 +335,11 @@ function land() {
   };
   return {
     name:"Birds of the Aegean", sources, anchors,
-    geography:{chart:"land",cartouche:[212,128],compass:[511,114],panels:{x:[980]},climate:"none",
+    geography:{chart:"land",cartouche:[332,84],compass:[585,92],symbolScale:.78,panels:{x:[980]},climate:"none",
       scale:{...fit.scale,width:round(fit.scale.width),label:"50 km at 39° N"}},
-    note:"Start under the magpies on Helicon. Minerva mistakes their voices for human speech. On the other side of the Aegean Achilles finds armour without a body. Only the Greek fleet crosses on this map. Its bends are schematic. The two drawings at right interpret Book XII. Modern shores come from Natural Earth. The north-up Mercator map uses reference points from Pleiades contributors (CC BY 3.0).",
+    note:"Start under the magpies on Helicon. Minerva mistakes their voices for human speech. On the other side of the Aegean Achilles finds armour without a body. Only the Greek fleet crosses on this map. Its bends are schematic. The two drawings at right interpret Book XII. Natural Earth supplies the modern coast and the Haliacmon. The ridges and hills sketch high ground from Mapzen Terrain Tiles. The north-up Mercator map uses reference points from Pleiades contributors (CC BY 3.0).",
     places:{settlements,titles,regions:{"The Aegean":[0,0,980,960],"The omen and the armour":[980,0,420,960]}},
-    land:{coast,roads:[{kind:"sealane",points:crossing,minZoom:1}]}, passages,
+    land:{coast,rivers,ridges,hills,roads:[{kind:"sealane",points:crossing,minZoom:1}]}, passages,
     scene:group(line(crossing,2.5,"cable"),birdMark("Helicon","#605049"),birdMark("Delos",feather),place(omen(),1189,305,{scale:.93}),
       line([[1018,510],[1360,510]],1.5,"guide"),place(swan(),1189,742,{scale:.75})),
     books:books(sources,"A. S. Kline, Books V, VIII, XII and XIII. The pins locate the mountain, cities and island. No exact anchorage, flight or battlefield can be fixed. Delos marks the telling. At this scale its pin covers the island. The two imagined scenes have no geographic scale.",[

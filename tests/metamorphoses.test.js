@@ -55,3 +55,19 @@ test("Only the fleet connects two Aegean sites. Delos locates Anius’s telling"
   for (const w of worlds) assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w),w.id);
   assert.deepEqual(lintCanon({worlds, chapters:{}, comparisons:{atlases:[]}, tours:{tours:[]}}), []);
 });
+
+test("The Haliacmon and the ridges at Helicon and Ida stay on the geographic side of the plate", () => {
+  const { coast, rivers, ridges, hills } = land.land;
+  const [divider] = land.geography.panels.x;
+  for (const line of [...coast, ...rivers, ...ridges, ...hills])
+    assert.ok(line.every(([x]) => x <= divider), "Book XII scenes have no map scale");
+  const near = ([x,y], [u,v]) => Math.hypot(x - u, y - v) < 5;
+  const [ax, ay] = land.places.settlements.Aulis;
+  const [tx, ty] = land.places.settlements.Troy;
+  assert.ok(ridges.flat().some(p => near(p, land.places.settlements.Helicon)));
+  assert.ok(ridges.flat().some(([x,y]) => x > tx + 80 && y > ty + 40 && y < ty + 80));
+  const river = rivers.find(r => r[0][0] === 0 && r[0][1] < ty);
+  const [mx, my] = river.at(-1);
+  assert.ok(mx > 0 && mx < ax && my < ay && coast.flat().some(p => near(p, [mx,my])),
+    "The Haliacmon reaches the coast northwest of Aulis");
+});
