@@ -65,7 +65,7 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **307 literary and screen collections** contain **759 sheets** with 2,383 named regions and zones. Explore the 251 geographical sheets below, the [163 timelines](docs/chronology.md), or the [77 genealogies and 268 analytical diagrams](docs/representations.md).
+The **307 literary and screen collections** contain **759 sheets** with 2,392 named regions and zones. Explore the 251 geographical sheets below, the [163 timelines](docs/chronology.md), or the [77 genealogies and 268 analytical diagrams](docs/representations.md).
 
 The atlas sheets contain **675 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 1514 local records, including 666 geographical selections, 460 timeline selections, 116 genealogy guides and 272 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
@@ -305,7 +305,7 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [Chickamauga · The same brook twice](data/chickamauga-land/map.json) | Urban Survey | 1 | 2 | 8 | 0 | 0 | 33 |
 | [The Conference of the Birds · The seven valleys](data/conference-of-the-birds-land/map.json) | Land | 1 | 3 | 2 | 0 | 0 | 18 |
 | [Hindoo Tales, or The Adventures of Ten Princes · The supposed actress](data/hindoo-tales/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
-| [House of Leaves · Rulers and books](data/house-of-leaves/map.json) | Elevation | 1 | 4 | 2 | 0 | 0 | 21 |
+| [House of Leaves · Rulers and books](data/house-of-leaves/map.json) | Elevation | 1 | 13 | 10 | 0 | 0 | 72 |
 | [Jātaka Tales · Out of the demon’s reach](data/jataka-tales-pond/map.json) | Elevation | 1 | 0 | 8 | 0 | 0 | 27 |
 | [Kojiki · Two thresholds](data/kojiki-land/map.json) | Urban Survey | 1 | 5 | 17 | 0 | 0 | 69 |
 | [Made Things · Who gets in?](data/made-things-land/map.json) | Urban Survey | 2 | 7 | 18 | 0 | 0 | 78 |
@@ -322,7 +322,7 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [She Who Waits · By the light of a match](data/low-town-tin-rooms/map.json) | Urban Survey | 1 | 3 | 8 | 0 | 0 | 36 |
 | [Days of Shattered Faith · At the prison doors](data/tyrant-philosophers-gate/map.json) | Elevation | 1 | 0 | 6 | 0 | 0 | 21 |
 | [Lives of Bitter Rain · The high window](data/tyrant-philosophers-window/map.json) | Elevation | 1 | 0 | 7 | 0 | 0 | 24 |
-| **Total** |  | **666** | **1,590** | **10,253** | **1,558** | **1,927** | **36,282** |
+| **Total** |  | **666** | **1,599** | **10,261** | **1,558** | **1,927** | **36,333** |
 
 <!-- /guide -->
 

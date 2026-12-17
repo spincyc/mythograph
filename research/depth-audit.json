@@ -41,8 +41,8 @@
   },
   "counts": {
     "sheets": 759,
-    "pass": 305,
-    "P0": 122,
+    "pass": 307,
+    "P0": 120,
     "P1": 181,
     "P2": 151
   },
@@ -142,7 +142,7 @@
       },
       "elevation": {
         "sheets": 62,
-        "routes": 8,
+        "routes": 9,
         "stops": 45,
         "events": 0,
         "spec": 0,
@@ -830,8 +830,8 @@
     {"sheet":"hindoo-tales-testimony","chart":"diagram","archetype":"diagram:testimony","metrics":{"routes":0,"stops":0,"passages":0,"sources":1,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":8,"dirBytes":19666,"layers":{"propositions":6,"carriers":6,"witnesses":8,"actions":17,"attributions":4}},"weak":[],"group":"hindoo-tales","origin":"new","status":"thin","priority":"P1","required":{"dirBytes":20480,"sources":4,"layers":{"propositions":1,"carriers":1,"witnesses":1,"actions":4,"attributions":1}},"depthScore":0.8871791294642858,"band":"belowP25","deficits":["dirBytes: 19666 < 20480","sources: 1 < 4","dirBytes: 19666 < historical p25 23148"]},
     {"sheet":"home-world","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":2,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":210,"dirBytes":71000,"claims":77},"weak":[],"group":"home-world","origin":"new","status":"thin","priority":"P1","required":{"spec":50,"sources":4},"depthScore":0.75,"band":"atOrAboveP25","deficits":["sources: 2 < 4"]},
     {"sheet":"home-world-timeline","chart":"timeline","archetype":"timeline:chronicle","metrics":{"routes":2,"stops":31,"passages":0,"sources":2,"relief":0,"survey":false,"events":36,"tracks":5,"links":10,"structures":0,"spec":0,"dirBytes":31341},"weak":[],"group":"home-world","origin":"new","status":"stub","priority":"P0","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40],"sources":6},"depthScore":0.8216666666666667,"band":"belowP10","deficits":["routes: 2 < 5 and stops: 31 < 40","sources: 2 < 6","dirBytes: 31341 < historical p25 53907"]},
-    {"sheet":"house-of-leaves","chart":"elevation","archetype":"elevation","metrics":{"routes":2,"stops":7,"passages":5,"sources":5,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":147,"spec":0,"dirBytes":57951},"weak":["https://www.supersummary.com/house-of-leaves/chapters-4-8/"],"group":"house-of-leaves","origin":"new","status":"stub","priority":"P0","required":{"structures":350,"routes":6,"stops":30,"passages":15,"sources":5},"depthScore":0.46399999999999997,"band":"belowP10","deficits":["structures: 147 < 350","routes: 2 < 6","stops: 7 < 30","passages: 5 < 15","dirBytes: 57951 < historical p25 203295","weak_citation: supersummary.com"]},
-    {"sheet":"house-of-leaves-testimony","chart":"diagram","archetype":"diagram:testimony","metrics":{"routes":0,"stops":0,"passages":0,"sources":9,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":8,"dirBytes":15356,"layers":{"propositions":3,"carriers":6,"witnesses":4,"actions":10,"attributions":4}},"weak":[],"group":"house-of-leaves","origin":"new","status":"stub","priority":"P0","required":{"dirBytes":20480,"sources":4,"layers":{"propositions":1,"carriers":1,"witnesses":1,"actions":4,"attributions":1}},"depthScore":0.9642578125,"band":"belowP10","deficits":["dirBytes: 15356 < 20480","dirBytes: 15356 < historical p25 23148"]},
+    {"sheet":"house-of-leaves","chart":"elevation","archetype":"elevation","metrics":{"routes":10,"stops":63,"passages":53,"sources":119,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":1001,"spec":0,"dirBytes":274299},"weak":[],"group":"house-of-leaves","origin":"new","status":"pass","priority":"P2","required":{"structures":350,"routes":6,"stops":30,"passages":15,"sources":5},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
+    {"sheet":"house-of-leaves-testimony","chart":"diagram","archetype":"diagram:testimony","metrics":{"routes":0,"stops":0,"passages":0,"sources":27,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":8,"dirBytes":29190,"layers":{"propositions":5,"carriers":9,"witnesses":7,"actions":20,"attributions":6}},"weak":[],"group":"house-of-leaves","origin":"new","status":"pass","priority":"P2","required":{"dirBytes":20480,"sources":4,"layers":{"propositions":1,"carriers":1,"witnesses":1,"actions":4,"attributions":1}},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
     {"sheet":"jataka-tales","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":5,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":88,"dirBytes":32881,"claims":51},"weak":[],"group":"jataka-tales","origin":"new","status":"pass","priority":"P2","required":{"spec":50,"sources":4},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
     {"sheet":"jataka-tales-pond","chart":"elevation","archetype":"elevation","metrics":{"routes":8,"stops":45,"passages":25,"sources":5,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":516,"spec":0,"dirBytes":244297},"weak":[],"group":"jataka-tales","origin":"new","status":"pass","priority":"P2","required":{"structures":350,"routes":6,"stops":30,"passages":15,"sources":5},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
     {"sheet":"kojiki","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":8,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":85,"dirBytes":26043,"claims":26},"weak":[],"group":"kojiki","origin":"new","status":"pass","priority":"P2","required":{"spec":50,"sources":4},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
@@ -1046,7 +1046,6 @@
     {"group":"culture","file":"data/plates/speculative.json","work":"culture-matter","weak":["https://en.wikipedia.org/wiki/Matter_(novel)"],"priority":"P2","deficits":["weak_citation: en.wikipedia.org"]},
     {"group":"culture","file":"data/plates/speculative.json","work":"surface-detail","weak":["https://en.wikipedia.org/wiki/Surface_Detail"],"priority":"P2","deficits":["weak_citation: en.wikipedia.org"]},
     {"group":"culture","file":"data/plates/speculative.json","work":"the-hydrogen-sonata","weak":["https://en.wikipedia.org/wiki/The_Hydrogen_Sonata"],"priority":"P2","deficits":["weak_citation: en.wikipedia.org"]},
-    {"group":"house-of-leaves","file":"data/plates/speculative.json","work":"house-of-leaves","weak":["https://www.supersummary.com/house-of-leaves/chapters-4-8/"],"priority":"P2","deficits":["weak_citation: supersummary.com"]},
     {"group":"diamond-age","file":"data/plates/stephenson.json","work":"the-diamond-age","weak":["https://en.wikipedia.org/wiki/The_Diamond_Age","https://www.supersummary.com/the-diamond-age/part-2-chapters-61-73-summary/"],"priority":"P2","deficits":["weak_citation: en.wikipedia.org","weak_citation: supersummary.com"]},
     {"group":"termination-shock","file":"data/plates/stephenson.json","work":"termination-shock","weak":["https://en.wikipedia.org/wiki/Termination_Shock_%28novel%29"],"priority":"P2","deficits":["weak_citation: en.wikipedia.org"]},
     {"group":"bomb-light","file":"data/plates/stephenson.json","work":"polostan","weak":["https://www.supersummary.com/polostan/chapters-16-21-summary/","https://www.supersummary.com/polostan/summary/"],"priority":"P2","deficits":["weak_citation: supersummary.com"]},

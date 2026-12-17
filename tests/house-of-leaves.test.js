@@ -55,3 +55,37 @@ test("Each account has its own selectable passage and source", () => {
     assert.ok(geom.hitById.get(row.id)?.note, row.id);
   }
 });
+
+test("Revisits change what can be reached without joining the two openings", () => {
+  const { breakBefore } = require("../atlas/journeys");
+  const reader = loadReader();
+  const crossing = id => {
+    const { route, index } = reader.findVisit(house, id);
+    return breakBefore(house, route, index);
+  };
+  assert.match(crossing("children/echo"), /downstairs/);
+  assert.match(crossing("team/hall"), /next expedition/);
+  assert.ok(!crossing("rescue/hall"));
+  assert.match(crossing("return/lawn"), /no walking route/);
+  const { route, index } = reader.findVisit(house, "survey/return");
+  assert.match(route.visits[index].locator, /p\. 55/);
+  assert.match(route.visits[index].note, /greater dimension inside/);
+});
+
+test("Both sides of the interrupted sentence and the last shot have addresses", () => {
+  const reader = loadReader();
+  const { actions } = testimony.geography.spec;
+  const cursor = id => actions.find(a => a.id === id);
+  assert.match(cursor("screen").locator, /p\. 417/);
+  assert.match(cursor("blank").locator, /p\. 522/);
+  assert.ok(cursor("screen").order < cursor("credit").order);
+  assert.ok(cursor("child").order < cursor("blank").order);
+  assert.equal(cursor("rescue").carrier, "interview");
+  assert.equal(cursor("end").carrier, "film");
+  assert.match(cursor("end").locator, /p\. 528/);
+  for (const route of house.books[0].routes) for (const visit of route.visits) {
+    assert.ok(visit.refs.length && visit.refs.every(n => route.refs.includes(n)));
+    for (const { hash } of visit.links)
+      checkRoute(reader, testimony, hash, reader.parseHashRoute(hash).params.item);
+  }
+});

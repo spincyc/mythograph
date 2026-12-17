@@ -2,32 +2,355 @@
   {
     "from": "Johnny’s room",
     "to": "Will alone",
+    "names": ["The measurements"],
     "directed": true,
-    "break": "The introduction leaves Johnny’s apartment. Chapter IV belongs to the film account."
+    "break": "Johnny’s apartment and the house in the film have separate walls."
   },
   {
     "from": "Will alone",
     "to": "Will and Tom",
+    "names": ["The measurements"],
     "directed": true,
-    "break": "Chapter IV changes from Will’s first survey to the brothers’ comparison."
+    "break": "A second witness joins the survey."
   },
   {
     "from": "Will and Tom",
     "to": "Reston’s meter",
+    "names": ["The measurements"],
     "directed": true,
-    "break": "Chapter IV brings a new instrument into the survey."
+    "break": "The brothers borrow a different instrument."
   },
   {
     "from": "Reston’s meter",
     "to": "The gap",
+    "names": ["The measurements"],
     "directed": true,
-    "break": "Chapter IV turns from the house’s widths to the end of a bookshelf."
+    "break": "The shelf changes both endpoints of the comparison."
+  },
+  {
+    "from": "The gap",
+    "to": "New closet",
+    "names": ["The measurements"],
+    "directed": true,
+    "break": "Chapter V looks back over Reston’s later visits."
+  },
+  {
+    "from": "Shelf fitting",
+    "to": "Audrie’s shelves",
+    "names": ["The falling books"],
+    "directed": true,
+    "break": "Construction gives way to the later test."
   },
   {
     "from": "Audrie’s shelves",
     "to": "The floor",
+    "names": ["The falling books"],
     "directed": true,
-    "via": [[1160,579], [1206,648], [1223,729]],
+    "via": [[1169,270], [1185,295], [1191,324]],
     "mode": "air"
+  },
+  {
+    "from": "Main bedroom",
+    "to": "New closet",
+    "names": ["Where the children play"],
+    "directed": true,
+    "break": "The family leaves and returns across a cut in the film."
+  },
+  {
+    "from": "New closet",
+    "to": "Children’s beds",
+    "names": ["Where the children play"],
+    "directed": true,
+    "via": [[201,491], [222,493]]
+  },
+  {
+    "from": "Children’s beds",
+    "to": "Living room",
+    "names": ["Where the children play"],
+    "directed": true,
+    "break": "The next opening is downstairs. No corridor has been established between the two openings."
+  },
+  {
+    "from": "Living room",
+    "to": "The hallway",
+    "names": ["Where the children play"],
+    "directed": true,
+    "via": [[261,608], [309,628], [364,625]]
+  },
+  {
+    "from": "The hallway",
+    "to": "Steel door",
+    "names": ["Where the children play"],
+    "directed": true,
+    "break": "Tom later hangs the door across the opening."
+  },
+  {
+    "from": "Steel door",
+    "to": "Left branch",
+    "names": ["Will’s penny"],
+    "directed": true,
+    "break": "The dinner demonstration and Will’s own visit are separate entries."
+  },
+  {
+    "from": "Left branch",
+    "to": "The arch",
+    "names": ["Will’s penny"],
+    "directed": true,
+    "via": [[446,492], [476,480]]
+  },
+  {
+    "from": "The arch",
+    "to": "Penny",
+    "names": ["Will’s penny"],
+    "directed": true,
+    "break": "Will finds his marker sooner than expected. No path of fixed length connects the two accounts."
+  },
+  { "from": "Penny", "to": "T junction", "names": ["Will’s penny"], "directed": true, "via": [[559,500], [599,483]] },
+  {
+    "from": "T junction",
+    "to": "Living room",
+    "names": ["Will’s penny"],
+    "directed": true,
+    "break": "The calls establish direction without fixing a sequence of turns back to the living room."
+  },
+  {
+    "from": "The hallway",
+    "to": "Anteroom",
+    "names": ["Holloway, Jed and Wax"],
+    "directed": true,
+    "via": [[454,626], [485,622]]
+  },
+  {
+    "from": "Anteroom",
+    "to": "Great Hall",
+    "names": ["Holloway, Jed and Wax"],
+    "directed": true,
+    "break": "The next expedition presses beyond the Anteroom."
+  },
+  {
+    "from": "Great Hall",
+    "to": "Upper landing",
+    "names": ["Holloway, Jed and Wax"],
+    "directed": true,
+    "break": "The third departure takes the explorers to the stairs."
+  },
+  {
+    "from": "Upper landing",
+    "to": "Long descent",
+    "names": ["Holloway, Jed and Wax"],
+    "directed": true,
+    "via": [[737,476], [761,518], [776,543]]
+  },
+  {
+    "from": "Long descent",
+    "to": "Stair foot",
+    "names": ["Holloway, Jed and Wax"],
+    "directed": true,
+    "break": "The party turns back. Only the fourth trip continues below."
+  },
+  {
+    "from": "Stair foot",
+    "to": "Beyond the stair",
+    "names": ["Holloway, Jed and Wax"],
+    "directed": true,
+    "via": [[754,646], [728,650]]
+  },
+  {
+    "from": "Beyond the stair",
+    "to": "Long descent",
+    "names": ["Holloway, Jed and Wax"],
+    "directed": true,
+    "via": [[736,632], [745,602]]
+  },
+  {
+    "from": "Long descent",
+    "to": "Small room",
+    "names": ["Holloway, Jed and Wax"],
+    "directed": true,
+    "via": [[739,549], [715,551]]
+  },
+  { "from": "Radio desk", "to": "Living room", "names": ["A rescue by sound"], "directed": true, "via": [[162,602]] },
+  {
+    "from": "Living room",
+    "to": "Anteroom",
+    "names": ["A rescue by sound"],
+    "directed": true,
+    "via": [[277,627], [355,627], [464,629]]
+  },
+  { "from": "Anteroom", "to": "Great Hall", "names": ["A rescue by sound"], "directed": true, "via": [[566,614]] },
+  {
+    "from": "Great Hall",
+    "to": "Stair foot",
+    "names": ["A rescue by sound"],
+    "directed": true,
+    "via": [[677,614], [691,458], [749,455], [780,553], [740,623]]
+  },
+  {
+    "from": "Stair foot",
+    "to": "Small room",
+    "names": ["A rescue by sound"],
+    "directed": true,
+    "break": "The repeated corridors and doors defeat a continuous survey."
+  },
+  {
+    "from": "Small room",
+    "to": "Stair foot",
+    "names": ["A rescue by sound"],
+    "directed": true,
+    "break": "The stretcher comes back by a route of unknown length."
+  },
+  {
+    "from": "Stair foot",
+    "to": "Upper landing",
+    "names": ["A rescue by sound"],
+    "directed": true,
+    "break": "The narrative cuts to Tom’s preparations overhead."
+  },
+  {
+    "from": "Upper landing",
+    "to": "Stretcher",
+    "names": ["A rescue by sound"],
+    "directed": true,
+    "via": [[781,441], [815,442], [815,511]]
+  },
+  {
+    "from": "Stretcher",
+    "to": "Tom’s quarter",
+    "names": ["A rescue by sound"],
+    "directed": true,
+    "break": "The viewpoint shifts from the load to the return signal."
+  },
+  {
+    "from": "Tom’s quarter",
+    "to": "The slack",
+    "names": ["A rescue by sound"],
+    "directed": true,
+    "break": "During Reston’s lift the remaining length of rope changes."
+  },
+  {
+    "from": "The slack",
+    "to": "The hallway",
+    "names": ["A rescue by sound"],
+    "directed": true,
+    "break": "The scene cuts from Will below to the search from the house."
+  },
+  {
+    "from": "Beyond the stair",
+    "to": "Upper landing",
+    "names": ["Tom on the radio"],
+    "directed": true,
+    "break": "Will’s voice travels by radio from an unlocated marker."
+  },
+  {
+    "from": "Upper landing",
+    "to": "Radio desk",
+    "names": ["Tom on the radio"],
+    "directed": true,
+    "break": "Karen answers from the house on the radio."
+  },
+  {
+    "from": "Radio desk",
+    "to": "Upper landing",
+    "names": ["Tom on the radio"],
+    "directed": true,
+    "break": "Tom’s own tape supplies the view from inside his tent."
+  },
+  {
+    "from": "Upper landing",
+    "to": "Living room",
+    "names": ["Tom on the radio"],
+    "directed": true,
+    "break": "The account records Tom’s return without charting all the turns."
+  },
+  {
+    "from": "Living room",
+    "to": "Bedroom ceiling",
+    "names": ["The evacuation"],
+    "directed": true,
+    "break": "The film moves upstairs."
+  },
+  {
+    "from": "Bedroom ceiling",
+    "to": "Door frame",
+    "names": ["The evacuation"],
+    "directed": true,
+    "via": [[1126,485], [1088,495], [1031,503]]
+  },
+  {
+    "from": "Door frame",
+    "to": "Reston’s chair",
+    "names": ["The evacuation"],
+    "directed": true,
+    "break": "Reston switches from the couple’s escape to his own."
+  },
+  {
+    "from": "Reston’s chair",
+    "to": "Kitchen window",
+    "names": ["The evacuation"],
+    "directed": true,
+    "break": "The sequence cuts to Will outside the window."
+  },
+  {
+    "from": "Kitchen window",
+    "to": "The shaft",
+    "names": ["The evacuation"],
+    "directed": true,
+    "break": "The point of view changes from Will at the window to Tom on the floor."
+  },
+  {
+    "from": "Living room",
+    "to": "Bicycle",
+    "names": ["Will’s last light"],
+    "directed": true,
+    "break": "The account moves from speculation about his motives to footage of the trip."
+  },
+  {
+    "from": "Bicycle",
+    "to": "Overhead exit",
+    "names": ["Will’s last light"],
+    "directed": true,
+    "via": [[217,862], [267,845]]
+  },
+  {
+    "from": "Overhead exit",
+    "to": "Window frame",
+    "names": ["Will’s last light"],
+    "directed": true,
+    "break": "The climb and the window frame are separated by further changes of space."
+  },
+  {
+    "from": "Window frame",
+    "to": "Burning pages",
+    "names": ["Will’s last light"],
+    "directed": true,
+    "break": "The frame gives way to space without a reliable vertical."
+  },
+  {
+    "from": "Hi 8",
+    "to": "Vanished wall",
+    "names": ["Karen’s return"],
+    "directed": true,
+    "break": "The portrait gives way to Karen reviewing another tape."
+  },
+  {
+    "from": "Vanished wall",
+    "to": "Flashlight",
+    "names": ["Karen’s return"],
+    "directed": true,
+    "via": [[834,837], [868,856]]
+  },
+  {
+    "from": "Flashlight",
+    "to": "Front lawn",
+    "names": ["Karen’s return"],
+    "directed": true,
+    "break": "The interview supplies no walking route from the darkness to the lawn."
+  },
+  {
+    "from": "Front lawn",
+    "to": "Empty road",
+    "names": ["Karen’s return"],
+    "directed": true,
+    "break": "The closing scene is in Vermont."
   }
 ]

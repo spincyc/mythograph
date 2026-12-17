@@ -209,6 +209,10 @@ The Macondo survey, family tree and reading board use the Spanish column of Migu
 
 Kay’s extracts from [Sailing to Sarantium](https://brightweavings.com/sailing/) and [Lord of Emperors](https://brightweavings.com/lord1/) cover selected scenes. An unofficial English transcription supplied the rest of the first volume through the western light in chapter X. The closing descent and much of the second novel through its epilogue were checked in unofficial transcriptions of N. Ibragimova’s 2004 Russian translations of [volume I](https://fantlab.ru/edition1633) and [volume II](https://fantlab.ru/edition1632). For those passages the sheets paraphrase the events by chapter. Exact English wording is unverified. The chronology records when the reader can identify the visitor in the first book’s closing scene.
 
+### House of Leaves
+
+The [Pantheon edition](https://books.google.com/books?id=qGA_3RGqTkQC) supplies indexed passages across the 23 numbered chapters. The closing scenes include the death of the newborn on p. 521 and the lamp on p. 528, both quoted in [Ridvan Askin’s essay, p. 112](https://anglistik.kuwi.tu-dortmund.de/storages/islk-kuwi/r/Publikationen/poehlmann/rl.pdf#page=120). The placement of Karen on the lawn relies on [a discussion of the film sequence](https://www.diva-portal.org/smash/get/diva2%3A1921759/FULLTEXT02.pdf#page=44). Cuts in the film and changes of narrator interrupt the drawn journeys. The appendix readings are selective. The cause of the growl, the authorship behind the acrostic and the book’s passage into circulation remain unresolved.
+
 ### The Empty Throne
 
 The opening samples and indexed passages of the two Hodder e-books cover selected scenes through both endings. In *Those Above* the reviewer calls Bas’s new unit a legion. The [exchange about troop strength](https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT242&vq=new+thema) calls it a thema. The message from the Senate and the later count are separate witnesses. [Thistle’s naming](https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT377&vq=Edom) closes chapter 38. Its room and the wounded Prime’s fate are uncertain.
