@@ -335,7 +335,7 @@ The synopsis links displacement to lost memory and custom. Shyri’s correction 
 
 **Design** · Lay a translucent camp outline over a schematic village. Let its pale wall interrupt two parallel lines for memory and custom. List Maniye, Loud Thunder, Hesprec and Asman in the margin without implying a permanent alliance. Lift the overlay to recover the village. Toggle reader reports beside the fixed names.
 
-**Try it** · Hiding reports removes Maniye’s discovery on former Horse land and Loud Thunder’s coastal stand. Searching either name for the Champion still finds one row.
+**Try it** · The prologue places Maniye’s discovery on former Horse land and Loud Thunder’s stand on the coast. Both locations survive when you hide reader reports. Searching either name for the Champion still finds one row.
 
 **Another question** · Who counts as wildlife on the Plains? In Ola G’s account, the invaders collect children before realizing that attackers in animal form could be the children’s parents. Pair the sighting with the revised interpretation to show how a species list would preserve the original mistake. [Ola G, Re-enchantment Of The World · review of the advance across the Plains](https://reenchantmentoftheworld.blog/2018/06/20/adrian-czajkowski-the-hyena-and-the-hawk-2018/)
 
@@ -510,7 +510,7 @@ Checks [5 qualify · partial](../../research/verification-v7/tchaikovsky.md#fina
 
 **How long does the reader have to take the child’s warning on trust?**
 
-On preview pages 59–61 the girl warns her mother before the crew reports a breach. An Architect appears on the next page. The crew then questions her foreknowledge. The review places this childhood about fifty years after first arrival and connects her to the older Xavi.
+On preview pages 59–61 the girl warns her mother before the crew reports a breach. An Architect appears on the next page. The crew then questions her foreknowledge. On page 61 a speaker addresses her as Xavi. The estimate of fifty years since first arrival comes from the review.
 
 **Records** · Order actions by page and panel. Use the creators’ notes to identify Marta Torino and her daughter Xavienne, also called Xavi.
 

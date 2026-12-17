@@ -359,9 +359,9 @@ Checks [2 retain · indirect](../../research/verification-v7/speculative.md#low-
 
 **How does the search for Rhaine connect to the veterans protesting a tax on their benefits?**
 
-Hachette calls Roland’s death murder. Reader Dad says Rhaine doubts an apparent suicide. Reviews supply the protest and the three years since the first case. Chapter order remains unverified.
+Hachette calls Roland’s death murder. Reader Dad says Rhaine doubts an apparent suicide. The first two chapters show the visit to Edwin and Warden’s return to Low Town. The later protest and the three years since the first case come from reviews.
 
-**Records** · Link Edwin’s commission to Warden, his daughter Rhaine’s inquiry to her brother Roland’s earlier death, and Roland’s advocacy to the veterans. Attribute each claim.
+**Records** · Link Edwin’s request for help to Warden, his daughter Rhaine’s inquiry to her brother Roland’s earlier death, and Roland’s advocacy to the veterans. Attribute each claim.
 
 **Design** · Pair the search and protest in adjacent columns. Draw arrows for who seeks whom and brackets for shared affiliations. Give wartime friendship and Black House service separate rows of memories below. Select Adolphus to trace his friendship with Warden and his involvement in the protest alongside Wren. Keep both columns fixed.
 
@@ -378,7 +378,7 @@ Checks [3 retain · document](../../research/verification-v7/speculative.md#low-
 
 **Where does Warden’s break with Black House belong once She Who Waits explains it?**
 
-Polansky confirms he saved the motive for book three. Reviews place the drug inquiry and pursuit of the Old Man in the present. No novel passage fixes their chapter order.
+Polansky confirms he saved the motive for book three. Reviews place the drug inquiry and pursuit of the Old Man in the present. The opening chapters follow the tin from Reinhardt’s coat to the Professor. They leave the order of the two investigations open.
 
 **Records** · Link each event to its source and volume of disclosure. Give the Old Man one identity across his roles as patron and adversary.
 
