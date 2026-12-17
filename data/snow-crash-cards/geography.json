@@ -1,0 +1,616 @@
+{
+  "chart": "diagram",
+  "note": "At the pool two things pass between the same two people. At the Black Sun the cards go separate ways. Read the gift before the exposure. The dashes lead to a later sighting.",
+  "sources": [
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=29",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=30",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=48",
+    "https://is.muni.cz/el/phil/jaro2010/IM094/um/Stephenson__Neal_-_Snow_Crash.pdf?kod=bp1209%3Bpredmet%3D1413274%3Blang%3Den%3Bstahnout%3D1%3Bdk%3D5TM2co6z#page=39"
+  ],
+  "archetype": "board",
+  "cartouche": [231, 115],
+  "subtitle": "From the pool to the Black Sun",
+  "spec": [
+    { "mark": "text", "at": [887, 68], "text": "At the pool", "size": 18, "tint": "gold", "style": "heading" },
+    {
+      "mark": "text",
+      "at": [887, 125],
+      "text": "Two things leave the car",
+      "size": 53,
+      "tint": "ink",
+      "style": "label"
+    },
+    {
+      "mark": "text",
+      "at": [887, 167],
+      "text": "Only one has a deadline",
+      "size": 26,
+      "tint": "red",
+      "style": "caption"
+    },
+    {
+      "mark": "card",
+      "box": [68, 262, 232, 80],
+      "title": "Hiro",
+      "shape": "plain",
+      "size": 60,
+      "tint": "ink",
+      "id": "driver",
+      "name": "Hiro in the pool",
+      "locator": "Penguin, 2022 · pp. 20–21",
+      "refs": [0, 1],
+      "note": "Hiro can give the courier two addresses. He tells her where the pizza goes. Then he gives her a way to reach him.",
+      "books": ["Snow Crash"]
+    },
+    {
+      "mark": "text",
+      "at": [184, 399],
+      "text": "The driver stays behind",
+      "size": 22,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
+      "mark": "card",
+      "box": [1100, 262, 232, 80],
+      "title": "Y.T.",
+      "shape": "plain",
+      "size": 60,
+      "tint": "ink",
+      "id": "courier",
+      "name": "Y.T. in the pool",
+      "locator": "Penguin, 2022 · pp. 20–21",
+      "refs": [0, 1],
+      "note": "She takes the order on one pass across the pool and the card on another. Before departure she tells Hiro her own name.",
+      "books": ["Snow Crash"]
+    },
+    {
+      "mark": "text",
+      "at": [1216, 399],
+      "text": "The skater takes both",
+      "size": 22,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
+      "mark": "card",
+      "box": [498, 206, 404, 60],
+      "title": "The pizza box",
+      "shape": "plain",
+      "size": 41,
+      "tint": "red",
+      "id": "pizza",
+      "name": "The pizza box",
+      "locator": "Penguin, 2022 · pp. 20–21, 39",
+      "refs": [0, 1, 2],
+      "note": "The address belongs to the customer. Y.T. pulls the box out of the car and carries it sideways. At 29:54 it lands on his shoes.",
+      "books": ["Snow Crash"]
+    },
+    { "mark": "text", "at": [700, 290], "text": "Under her arm", "size": 23, "tint": "ink", "style": "caption" },
+    {
+      "mark": "link",
+      "from": "driver",
+      "to": "pizza",
+      "arrow": "end",
+      "tint": "red",
+      "weight": 4,
+      "id": "out-pizza",
+      "name": "Hiro opens the hatch",
+      "locator": "Penguin, 2022 · pp. 20–21",
+      "refs": [0, 1],
+      "note": "Y.T. asks for the destination before Hiro opens the hatch.",
+      "books": ["Snow Crash"],
+      "bend": "arc",
+      "via": [[390,236]]
+    },
+    {
+      "mark": "link",
+      "from": "pizza",
+      "to": "courier",
+      "arrow": "end",
+      "tint": "red",
+      "weight": 4,
+      "id": "in-pizza",
+      "name": "The order goes to Mr. Pudgely",
+      "locator": "Penguin, 2022 · pp. 20–21, 39",
+      "refs": [0, 1, 2],
+      "note": "The address belongs to the customer. Y.T. pulls the box out of the car and carries it sideways. At 29:54 it lands on his shoes.",
+      "books": ["Snow Crash"],
+      "bend": "arc",
+      "via": [[1010,236]]
+    },
+    {
+      "mark": "card",
+      "box": [498, 359, 404, 60],
+      "title": "His business card",
+      "shape": "plain",
+      "size": 41,
+      "tint": "teal",
+      "id": "business",
+      "name": "His business card",
+      "locator": "Penguin, 2022 · pp. 20–21",
+      "refs": [0, 1],
+      "note": "On one side is the driver’s name. On the other are several ways of reaching him, including a Metaverse address. Y.T. puts the card away.",
+      "books": ["Snow Crash"]
+    },
+    { "mark": "text", "at": [700, 443], "text": "In her pocket", "size": 23, "tint": "ink", "style": "caption" },
+    {
+      "mark": "link",
+      "from": "driver",
+      "to": "business",
+      "arrow": "end",
+      "tint": "teal",
+      "weight": 4,
+      "id": "out-business",
+      "name": "Hiro reaches out",
+      "locator": "Penguin, 2022 · pp. 20–21",
+      "refs": [0, 1],
+      "note": "The white card comes through the broken window.",
+      "books": ["Snow Crash"],
+      "bend": "arc",
+      "via": [[390,389]]
+    },
+    {
+      "mark": "link",
+      "from": "business",
+      "to": "courier",
+      "arrow": "end",
+      "tint": "teal",
+      "weight": 4,
+      "id": "in-business",
+      "name": "Y.T. keeps Hiro’s name",
+      "locator": "Penguin, 2022 · pp. 20–21",
+      "refs": [0, 1],
+      "note": "On one side is the driver’s name. On the other are several ways of reaching him, including a Metaverse address. Y.T. puts the card away.",
+      "books": ["Snow Crash"],
+      "bend": "arc",
+      "via": [[1010,389]]
+    },
+    { "mark": "rule", "points": [[48,497], [425,497]], "weight": 2, "tint": "gold", "line": "solid" },
+    {
+      "mark": "text",
+      "at": [700, 507],
+      "text": "Two cards at the Black Sun",
+      "size": 32,
+      "tint": "ink",
+      "style": "label"
+    },
+    { "mark": "rule", "points": [[975,497], [1352,497]], "weight": 2, "tint": "gold", "line": "solid" },
+    {
+      "mark": "rule",
+      "points": [[489,564], [870,564], [911,605], [911,702], [530,702], [489,661], [489,564]],
+      "weight": 4,
+      "tint": "teal",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[520,563], [520,579], [528,579], [528,563]],
+      "weight": 2,
+      "tint": "teal",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[872,703], [872,687], [880,687], [880,703]],
+      "weight": 2,
+      "tint": "teal",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[537,563], [537,579], [545,579], [545,563]],
+      "weight": 2,
+      "tint": "teal",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[855,703], [855,687], [863,687], [863,703]],
+      "weight": 2,
+      "tint": "teal",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[554,563], [554,579], [562,579], [562,563]],
+      "weight": 2,
+      "tint": "teal",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[838,703], [838,687], [846,687], [846,703]],
+      "weight": 2,
+      "tint": "teal",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[571,563], [571,579], [579,579], [579,563]],
+      "weight": 2,
+      "tint": "teal",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[821,703], [821,687], [829,687], [829,703]],
+      "weight": 2,
+      "tint": "teal",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[588,563], [588,579], [596,579], [596,563]],
+      "weight": 2,
+      "tint": "teal",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[804,703], [804,687], [812,687], [812,703]],
+      "weight": 2,
+      "tint": "teal",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[605,563], [605,579], [613,579], [613,563]],
+      "weight": 2,
+      "tint": "teal",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[787,703], [787,687], [795,687], [795,703]],
+      "weight": 2,
+      "tint": "teal",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[489,769], [870,769], [911,810], [911,907], [530,907], [489,866], [489,769]],
+      "weight": 4,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[520,768], [520,784], [528,784], [528,768]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[872,908], [872,892], [880,892], [880,908]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[554,768], [554,784], [562,784], [562,768]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[838,908], [838,892], [846,892], [846,908]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[605,768], [605,784], [613,784], [613,768]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[787,908], [787,892], [795,892], [795,908]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[622,768], [622,784], [630,784], [630,768]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[770,908], [770,892], [778,892], [778,908]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[639,768], [639,784], [647,784], [647,768]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[753,908], [753,892], [761,892], [761,908]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[690,768], [690,784], [698,784], [698,768]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[702,908], [702,892], [710,892], [710,908]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[724,768], [724,784], [732,784], [732,768]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[668,908], [668,892], [676,892], [676,908]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[741,768], [741,784], [749,784], [749,768]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[651,908], [651,892], [659,892], [659,908]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[775,768], [775,784], [783,784], [783,768]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[617,908], [617,892], [625,892], [625,908]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[792,768], [792,784], [800,784], [800,768]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[600,908], [600,892], [608,892], [608,908]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[826,768], [826,784], [834,784], [834,768]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[566,908], [566,892], [574,892], [574,908]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[843,768], [843,784], [851,784], [851,768]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[549,908], [549,892], [557,892], [557,908]],
+      "weight": 2,
+      "tint": "red",
+      "line": "solid"
+    },
+    { "mark": "text", "at": [211, 579], "text": "First · A gift", "size": 18, "tint": "teal", "style": "heading" },
+    {
+      "mark": "card",
+      "box": [69, 602.5, 284, 61],
+      "title": "Juanita",
+      "shape": "plain",
+      "size": 46,
+      "tint": "teal",
+      "id": "juanita",
+      "name": "Juanita’s gift",
+      "locator": "Black Sun · Juanita hands over her card",
+      "refs": [3],
+      "note": "She hands over a hypercard containing the Librarian and footage of L. Bob Rife. Hiro has it before Da5id opens anything.",
+      "books": ["Snow Crash"]
+    },
+    {
+      "mark": "card",
+      "box": [482, 601.5, 436, 63],
+      "title": "The Librarian",
+      "shape": "plain",
+      "size": 40,
+      "tint": "teal",
+      "id": "librarian",
+      "name": "The Librarian",
+      "locator": "Black Sun · Juanita hands over her card · Later, the Librarian names its programmer",
+      "refs": [3],
+      "note": "The Librarian identifies Emanuel Lagos as its programmer. Juanita passes the program to Hiro, who can continue the research.",
+      "books": ["Snow Crash"]
+    },
+    {
+      "mark": "card",
+      "box": [1049.5, 602.5, 279, 61],
+      "title": "Hiro",
+      "shape": "plain",
+      "size": 46,
+      "tint": "teal",
+      "id": "research",
+      "name": "Hiro receives the research",
+      "locator": "Black Sun · Juanita hands over her card",
+      "refs": [3],
+      "note": "Hiro already has Juanita’s card when the other sample comes into play. The two objects have different contents and different handlers.",
+      "books": ["Snow Crash"]
+    },
+    {
+      "mark": "text",
+      "at": [1189, 692],
+      "text": "He also gets footage of Rife",
+      "size": 21,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
+      "mark": "text",
+      "at": [700, 740],
+      "text": "Emanuel Lagos wrote the program",
+      "size": 20,
+      "tint": "teal",
+      "style": "caption"
+    },
+    {
+      "mark": "link",
+      "from": "juanita",
+      "to": "librarian",
+      "arrow": "end",
+      "tint": "teal",
+      "weight": 4,
+      "id": "gift",
+      "name": "What Juanita gives",
+      "locator": "Black Sun · Juanita hands over her card",
+      "refs": [3],
+      "note": "The research reaches Hiro by way of Juanita. She gives him access to a program written by Lagos.",
+      "books": ["Snow Crash"]
+    },
+    {
+      "mark": "link",
+      "from": "librarian",
+      "to": "research",
+      "arrow": "end",
+      "tint": "teal",
+      "weight": 4,
+      "id": "received",
+      "name": "Who takes the card?",
+      "locator": "Black Sun · Juanita hands over her card",
+      "refs": [3],
+      "note": "The first transfer puts the Librarian in Hiro’s hands. The program helps him pursue Lagos’s investigation.",
+      "books": ["Snow Crash"]
+    },
+    { "mark": "text", "at": [211, 785], "text": "Then · Exposure", "size": 18, "tint": "red", "style": "heading" },
+    {
+      "mark": "card",
+      "box": [69, 807, 284, 62],
+      "title": "Da5id",
+      "shape": "plain",
+      "size": 46,
+      "tint": "red",
+      "id": "da5id",
+      "name": "Da5id’s own sample",
+      "locator": "Black Sun · Da5id opens his sample",
+      "refs": [3],
+      "note": "The second object belongs to Da5id. He opens it himself after the handoff to Hiro.",
+      "books": ["Snow Crash"]
+    },
+    {
+      "mark": "card",
+      "box": [482, 806.5, 436, 63],
+      "title": "Snow Crash",
+      "shape": "plain",
+      "size": 40,
+      "tint": "red",
+      "id": "sample",
+      "name": "A separate sample",
+      "locator": "Black Sun · Da5id opens his sample",
+      "refs": [3],
+      "note": "The title of the novel now names the sample Da5id opens. The route of Juanita’s card ended with Hiro.",
+      "books": ["Snow Crash"]
+    },
+    {
+      "mark": "card",
+      "box": [1047.5, 807, 283, 62],
+      "title": "Mercy hospital",
+      "shape": "plain",
+      "size": 35,
+      "tint": "red",
+      "id": "mercy",
+      "name": "Da5id at Mercy",
+      "locator": "Mercy · Hiro at the bedside",
+      "refs": [3],
+      "note": "Hiro later sees Da5id in a hospital bed. The man outside the Metaverse bears the consequences of what his avatar opened.",
+      "books": ["Snow Crash"]
+    },
+    {
+      "mark": "text",
+      "at": [1189, 899],
+      "text": "Hiro sees him later",
+      "size": 21,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
+      "mark": "link",
+      "from": "da5id",
+      "to": "sample",
+      "arrow": "end",
+      "tint": "red",
+      "weight": 4,
+      "id": "opened",
+      "name": "Who opens the sample?",
+      "locator": "Black Sun · Da5id opens his sample",
+      "refs": [3],
+      "note": "It is Da5id who opens the sample. He does so after Juanita has given Hiro the other card.",
+      "books": ["Snow Crash"],
+      "label": "opens",
+      "size": 21
+    },
+    {
+      "mark": "link",
+      "from": "sample",
+      "to": "mercy",
+      "arrow": "end",
+      "tint": "red",
+      "weight": 4,
+      "id": "later",
+      "name": "A later sighting",
+      "locator": "Black Sun · Da5id opens his sample · Mercy, hospital visit",
+      "refs": [3],
+      "note": "The broken line skips to Hiro’s visit. It follows Da5id’s condition, without suggesting that a card travelled to the hospital.",
+      "books": ["Snow Crash"],
+      "line": "dashed"
+    }
+  ],
+  "preferDark": true
+}

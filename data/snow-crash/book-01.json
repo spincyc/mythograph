@@ -1,0 +1,154 @@
+{
+  "title": "Snow Crash",
+  "sources": [
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=27",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=28",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=29",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=30",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=42",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=43",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=44",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=45",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=46",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=47",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=48"
+  ],
+  "limits": "Penguin, 2022, chapters 2 and 4. The bends, buildings and distances are schematic. The text follows Y.T. out of the pool onto the grass and resumes on the grass after chapter 3. No street number identifies the pool.",
+  "routes": [
+    {
+      "name": "Hiro’s car",
+      "tint": "#df6637",
+      "major": true,
+      "stops": ["Heritage Boulevard", "Strawbridge Place", "Dry pool"],
+      "visits": [
+        {
+          "id": "car/heritage",
+          "place": "Heritage Boulevard",
+          "label": "Two abreast",
+          "locator": "Penguin, 2022 · p. 18",
+          "refs": [0],
+          "note": "Y.T. swings up beside Hiro’s car. He still has the order. She has a line on his bumper.",
+          "links": [
+            { "label": "Read the pizza clock", "hash": "#snow-crash-timeline?event=sticker" }
+          ]
+        },
+        {
+          "id": "car/strawbridge",
+          "place": "Strawbridge Place",
+          "label": "A shortcut",
+          "locator": "Penguin, 2022 · p. 19",
+          "refs": [1],
+          "note": "The car turns into the dead end. Hiro expects a familiar way through the yards."
+        },
+        {
+          "id": "car/pool",
+          "place": "Dry pool",
+          "label": "25:17 · Car stopped",
+          "locator": "Penguin, 2022 · pp. 19–20",
+          "refs": [1, 2],
+          "note": "A fence gives way. The far wall of the empty pool stops Hiro. The glowing numbers belong to the pizza behind his head.",
+          "links": [
+            { "label": "Read the pizza clock", "hash": "#snow-crash-timeline?event=pool" }
+          ]
+        }
+      ],
+      "refs": [0, 1, 2],
+      "note": "The shortcut ends against the wall of a dry pool. Hiro can tell Y.T. where to go even though he cannot drive her there."
+    },
+    {
+      "name": "Y.T.",
+      "tint": "#466786",
+      "major": true,
+      "stops": [
+        "Dry pool", "Homedale Mews", "Wheel tracks", "Cottage Heights Road", "Bellewoode Valley Road", "Mews exit",
+        "Oahu Road", "White Columns", "5 Oglethorpe Circle"
+      ],
+      "visits": [
+        {
+          "id": "board/pool",
+          "place": "Dry pool",
+          "label": "The hatch opens",
+          "locator": "Penguin, 2022 · pp. 20–21",
+          "refs": [2, 3],
+          "note": "Hiro gives Y.T. the address. She takes the pizza, then his business card. Both pass through the pool. Only one has to reach White Columns.",
+          "links": [
+            { "label": "Read the pizza clock", "hash": "#snow-crash-timeline?event=pool" },
+            { "label": "Hiro’s business card", "hash": "#snow-crash-cards?item=business" }
+          ]
+        },
+        {
+          "id": "board/mews",
+          "place": "Homedale Mews",
+          "label": "Downhill",
+          "locator": "Penguin, 2022 · pp. 33–34",
+          "refs": [4, 5],
+          "note": "After a look at the Metaverse, the story picks up Y.T. on the turf. She rolls down a driveway and looks for a tow."
+        },
+        {
+          "id": "board/lawn",
+          "place": "Wheel tracks",
+          "label": "A mark in the grass",
+          "locator": "Penguin, 2022 · p. 34",
+          "refs": [5],
+          "note": "The board cuts across a lawn. Each foot on a wheel leaves a hexagon. The RadiKS stamp in the dog scat tells us which came first."
+        },
+        {
+          "id": "board/cottage",
+          "place": "Cottage Heights Road",
+          "label": "A tow from a van",
+          "locator": "Penguin, 2022 · pp. 35–36",
+          "refs": [6, 7],
+          "note": "The magnet catches the van’s frame. The imagined thoughts of the driver are Y.T.’s own invention."
+        },
+        {
+          "id": "board/junction",
+          "place": "Bellewoode Valley Road",
+          "label": "The sharp turn",
+          "locator": "Penguin, 2022 · pp. 36–37",
+          "refs": [7, 8],
+          "note": "The driver brakes at the T. Y.T. reels in, shoots past the van and lets go. The van hits the street sign."
+        },
+        {
+          "id": "board/exit",
+          "place": "Mews exit",
+          "label": "Under the gate",
+          "locator": "Penguin, 2022 · p. 37",
+          "refs": [8],
+          "note": "Y.T. ducks under the barrier. At the next enclave, a different gate will open for her."
+        },
+        {
+          "id": "board/oahu",
+          "place": "Oahu Road",
+          "label": "A second tow",
+          "locator": "Penguin, 2022 · pp. 37–38",
+          "refs": [8, 9],
+          "note": "After a turn on the median barrier she sticks the magnet on the trunk of a passing car."
+        },
+        {
+          "id": "board/gate",
+          "place": "White Columns",
+          "label": "A visa",
+          "locator": "Penguin, 2022 · p. 38",
+          "refs": [9],
+          "note": "A barcode on Y.T.’s chest opens the gate of the segregated enclave. Once inside she still has speed to spare.",
+          "links": [
+            { "label": "Read the pizza clock", "hash": "#snow-crash-timeline?event=approach" }
+          ]
+        },
+        {
+          "id": "board/drive",
+          "place": "5 Oglethorpe Circle",
+          "label": "29:54 · On the shoes",
+          "locator": "Penguin, 2022 · pp. 38–39",
+          "refs": [9, 10],
+          "note": "The neighbours watch for a delivery car. Y.T. coasts up the drive and drops the box on Mr. Pudgely’s wing tips.",
+          "links": [
+            { "label": "Read the pizza clock", "hash": "#snow-crash-timeline?event=drop" }
+          ]
+        }
+      ],
+      "refs": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "note": "From the pool to the customer, Y.T. borrows speed from a van and then a car. The clock travels under her arm."
+    }
+  ]
+}

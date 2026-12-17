@@ -1,0 +1,305 @@
+{
+  "chart": "timeline",
+  "note": "Read the box in minutes and seconds. It starts the trip at 20:00. Compare the last reading in the car with the one at the door. Chapter 3 leaves the delivery for the Metaverse. Chapter 4 returns to the lawn.",
+  "sources": [
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=22",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=24",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=27",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=29",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=30",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=47",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=48"
+  ],
+  "archetype": "clock",
+  "cartouche": [280, 36],
+  "calendar": "Elapsed minutes and seconds",
+  "chronology": {
+    "basis": "The box is twenty minutes old when Hiro picks it up. The windshield echoes its timer. Six readings follow the order from the chute to Mr. Pudgely’s shoes.",
+    "uncertainty": "The 277 seconds after the pool include the conversation. The next reading comes inside White Columns. Neither the change of hands nor the gate scan has an exact time.",
+    "travel": "Count from the box in the pool to the one on the shoes. The first 255 seconds include the conversation and the ride through the gate. Y.T. has another 22 seconds to go. Together they make 277, with six to spare.",
+    "refs": [0, 1, 2, 3, 4, 5, 6]
+  },
+  "clock": {
+    "t0": 1200,
+    "t1": 1800,
+    "format": "mm:ss",
+    "stepMajor": 60,
+    "stepMinor": 30,
+    "phases": [
+      { "t0": 1200, "t1": 1517, "label": "Pickup to pool" },
+      { "t0": 1517, "t1": 1800, "label": "Pool to deadline" }
+    ],
+    "chimes": [
+      { "t": 1200, "label": "20:00", "major": true },
+      { "t": 1517, "label": "25:17", "major": true },
+      { "t": 1772, "label": "29:32", "major": true },
+      { "t": 1794, "label": "29:54", "major": true }
+    ]
+  },
+  "dynamic": { "projections": ["clock-strip", "reading"], "timeUnit": "seconds", "playheadLabel": "The pizza clock" },
+  "axis": {
+    "label": "Minutes and seconds",
+    "ticks": [
+      { "t": 1200, "label": "20:00", "major": true },
+      { "t": 1260, "label": "21:00", "major": true },
+      { "t": 1320, "label": "22:00", "major": true },
+      { "t": 1380, "label": "23:00", "major": true },
+      { "t": 1440, "label": "24:00", "major": true },
+      { "t": 1500, "label": "25:00", "major": true },
+      { "t": 1560, "label": "26:00", "major": true },
+      { "t": 1620, "label": "27:00", "major": true },
+      { "t": 1680, "label": "28:00", "major": true },
+      { "t": 1740, "label": "29:00", "major": true },
+      { "t": 1800, "label": "30:00", "major": true }
+    ]
+  },
+  "tracks": [
+    { "id": "car", "label": "Hiro", "weight": 1.3, "sublabel": "The car", "kind": "personal", "tint": "#286986" },
+    { "id": "box", "label": "The pizza", "sublabel": "One timer", "kind": "thread", "tint": "#a34333" },
+    { "id": "skater", "label": "Y.T.", "sublabel": "The board", "kind": "personal", "tint": "#328269" }
+  ],
+  "spans": [
+    {
+      "id": "box-1200-1794",
+      "label": "One order, two couriers",
+      "note": "The LEDs count up on the box from pickup to delivery (pp. 13, 20, 38–39).",
+      "track": "box",
+      "t0": 1200,
+      "t1": 1794,
+      "books": ["Snow Crash"],
+      "kind": "location",
+      "h": 32,
+      "tint": "#a34333"
+    },
+    {
+      "id": "box-1200-1326",
+      "label": "126 s · To the warning",
+      "note": "From pickup to the first news of a slowdown (pp. 13–15).",
+      "track": "box",
+      "t0": 1200,
+      "t1": 1326,
+      "books": ["Snow Crash"],
+      "kind": "location",
+      "h": 32,
+      "tint": "#a34333"
+    },
+    {
+      "id": "box-1326-1463",
+      "label": "137 s · To Heritage",
+      "note": "The next reading comes as Hiro tries to outrun his passenger (pp. 15–18).",
+      "track": "box",
+      "t0": 1326,
+      "t1": 1463,
+      "books": ["Snow Crash"],
+      "kind": "location",
+      "h": 32,
+      "tint": "#a34333"
+    },
+    {
+      "id": "box-1463-1517",
+      "label": "54 s · To the pool",
+      "note": "Between the sticker and the display in the pool (pp. 18–20).",
+      "track": "box",
+      "t0": 1463,
+      "t1": 1517,
+      "books": ["Snow Crash"],
+      "kind": "location",
+      "h": 32,
+      "tint": "#a34333"
+    },
+    {
+      "id": "box-1517-1794",
+      "label": "277 s · Two couriers",
+      "note": "The display gives one interval for the conversation, transfer and ride (pp. 20–21, 38–39).",
+      "track": "box",
+      "t0": 1517,
+      "t1": 1794,
+      "books": ["Snow Crash"],
+      "kind": "location",
+      "h": 32,
+      "tint": "#a34333"
+    },
+    {
+      "id": "car-1200-1517",
+      "label": "Pickup to pool",
+      "note": "The readings bracket Hiro’s shortcut. His car has stopped by the second mark (pp. 13–20).",
+      "track": "car",
+      "t0": 1200,
+      "t1": 1517,
+      "books": ["Snow Crash"],
+      "kind": "location",
+      "h": 32,
+      "tint": "#286986"
+    },
+    {
+      "id": "skater-1517-1772",
+      "label": "255 s · Talk and travel",
+      "note": "Between the two readings Y.T. speaks to Hiro, takes the pizza, skates out and passes the gate (pp. 20–21 and 33–38).",
+      "track": "skater",
+      "t0": 1517,
+      "t1": 1772,
+      "books": ["Snow Crash"],
+      "kind": "location",
+      "h": 32,
+      "tint": "#328269"
+    },
+    {
+      "id": "skater-1772-1794",
+      "label": "22 s",
+      "note": "From the display inside White Columns to the drop on the driveway (pp. 38–39).",
+      "track": "skater",
+      "t0": 1772,
+      "t1": 1794,
+      "books": ["Snow Crash"],
+      "kind": "location",
+      "h": 32,
+      "tint": "#328269"
+    }
+  ],
+  "events": [
+    {
+      "id": "chute",
+      "name": "Twenty minutes old",
+      "track": "box",
+      "t": 1200,
+      "date": "20:00",
+      "clockValue": "20:00",
+      "books": ["Snow Crash"],
+      "major": true,
+      "locator": "Penguin, 2022 · p. 13",
+      "refs": [0],
+      "note": "The kitchen has used up two thirds of the guarantee before Hiro even sees the order. The pizza arrives in the car through a hatch.",
+      "readingOrder": 1
+    },
+    {
+      "id": "echo",
+      "name": "Windshield lights up",
+      "track": "car",
+      "t": 1200,
+      "date": "20:00",
+      "clockValue": "20:00",
+      "books": ["Snow Crash"],
+      "major": true,
+      "locator": "Penguin, 2022 · p. 13",
+      "refs": [0],
+      "note": "One number glows in two places. The display facing Hiro repeats the reading on the box in the rack.",
+      "readingOrder": 2
+    },
+    {
+      "id": "traffic",
+      "name": "A slowdown ahead",
+      "track": "car",
+      "t": 1326,
+      "date": "22:06",
+      "clockValue": "22:06",
+      "books": ["Snow Crash"],
+      "major": true,
+      "locator": "Penguin, 2022 · p. 15",
+      "refs": [1],
+      "note": "The windshield gives the elapsed time. The late delivery Hiro pictures belongs to his fears. He thinks about a shortcut.",
+      "readingOrder": 3
+    },
+    {
+      "id": "sticker",
+      "name": "A second sticker",
+      "track": "car",
+      "t": 1463,
+      "date": "24:23",
+      "clockValue": "24:23",
+      "books": ["Snow Crash"],
+      "major": true,
+      "locator": "Penguin, 2022 · p. 18",
+      "refs": [2],
+      "note": "As the skater comes alongside on Heritage Boulevard, the time left to shake her off and deliver the pizza has dwindled to five minutes and thirty-seven seconds.",
+      "readingOrder": 4
+    },
+    {
+      "id": "pool",
+      "name": "Behind Hiro’s head",
+      "track": "box",
+      "t": 1517,
+      "date": "25:17",
+      "clockValue": "25:17",
+      "books": ["Snow Crash"],
+      "major": true,
+      "locator": "Penguin, 2022 · p. 20",
+      "refs": [3, 4],
+      "note": "After the crash the box still shows the elapsed time. Y.T. asks for the address. The hatch opens. She takes the pizza and then a card before leaving the pool.",
+      "readingOrder": 5
+    },
+    {
+      "id": "stopped",
+      "name": "Car at rest",
+      "track": "car",
+      "t": 1517,
+      "date": "25:17",
+      "clockValue": "25:17",
+      "books": ["Snow Crash"],
+      "major": true,
+      "locator": "Penguin, 2022 · p. 20",
+      "refs": [3],
+      "note": "By this reading the car is already motionless in the pool. The display gives no instant of impact.",
+      "readingOrder": 6
+    },
+    {
+      "id": "approach",
+      "name": "Inside White Columns",
+      "track": "skater",
+      "t": 1772,
+      "date": "29:32",
+      "clockValue": "29:32",
+      "books": ["Snow Crash"],
+      "major": true,
+      "locator": "Penguin, 2022 · p. 38",
+      "refs": [5],
+      "note": "The gate has already opened for Y.T. when we next see the LEDs. The waiting neighbours can see all the way to Oahu Road. Where is the car?",
+      "readingOrder": 7
+    },
+    {
+      "id": "drop",
+      "name": "On the wing tips",
+      "track": "box",
+      "t": 1794,
+      "date": "29:54",
+      "clockValue": "29:54",
+      "books": ["Snow Crash"],
+      "major": true,
+      "locator": "Penguin, 2022 · p. 39",
+      "refs": [6],
+      "note": "Y.T. can still read the box in the glare from above. It lands on Mr. Pudgely’s shoes with six seconds to spare.",
+      "readingOrder": 8
+    },
+    {
+      "id": "hand",
+      "name": "Y.T. lets go",
+      "track": "skater",
+      "t": 1794,
+      "date": "29:54",
+      "clockValue": "29:54",
+      "books": ["Snow Crash"],
+      "major": true,
+      "locator": "Penguin, 2022 · p. 39",
+      "refs": [6],
+      "note": "The skater and her customer meet at the top of the drive. From the last reading inside White Columns to this one, only twenty-two seconds have passed.",
+      "readingOrder": 9
+    }
+  ],
+  "links": [
+    {
+      "from": "pool",
+      "to": "drop",
+      "kind": "causal",
+      "channel": "top",
+      "label": "277 seconds",
+      "books": ["Snow Crash"],
+      "locator": "Penguin, 2022 · pp. 20–21 and 38–39",
+      "refs": [3, 4, 5, 6],
+      "note": "Without a second carrier, the pizza would still be in the pool. The interval between readings includes the conversation and both tows."
+    }
+  ],
+  "synchronies": [
+    { "id": "echo-1200", "t": 1200, "label": "Two displays", "tracks": ["box", "car"], "kind": "meeting" },
+    { "id": "echo-1517", "t": 1517, "label": "At rest", "tracks": ["box", "car"], "kind": "meeting" },
+    { "id": "echo-1794", "t": 1794, "label": "Delivery", "tracks": ["box", "skater"], "kind": "meeting" }
+  ]
+}
