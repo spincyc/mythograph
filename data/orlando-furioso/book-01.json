@@ -1,0 +1,176 @@
+{
+  "title": "Orlando Furioso",
+  "sources": ["https://www.gutenberg.org/cache/epub/615/pg615.txt"],
+  "routes": [
+    {
+      "name": "Orlando",
+      "note": "From a phantom chase to a real one. The window draws him back inside. Once Angelica shows herself he takes the road again.",
+      "time": "Canto XII",
+      "major": true,
+      "refs": [0],
+      "stops": ["Greenwood", "Meadow", "Golden gate", "Meadow", "Golden gate", "Forest", "Single path", "Overgrown way"],
+      "visits": [
+        {
+          "id": "orlando/pursuit",
+          "place": "Greenwood",
+          "label": "An apparent captive",
+          "locator": "XII.IV–VII",
+          "note": "A rider bears off a woman who seems to be Angelica. Orlando spurs after them through the trees.",
+          "refs": [0]
+        },
+        {
+          "id": "orlando/clearing",
+          "place": "Meadow",
+          "label": "Out of the wood",
+          "locator": "XII.VII",
+          "note": "The thicket opens on a broad meadow with a high mansion in it.",
+          "refs": [0]
+        },
+        {
+          "id": "orlando/empty",
+          "place": "Golden gate",
+          "label": "The pair vanish",
+          "locator": "XII.VIII–XII",
+          "note": "No trace of rider or captive at the golden gate. Orlando searches below and upstairs. Some of the other searchers have been here for months.",
+          "refs": [0]
+        },
+        {
+          "id": "orlando/tracks",
+          "place": "Meadow",
+          "label": "Eyes on the grass",
+          "locator": "XII.XIII–XV",
+          "note": "Outside again, he looks down for tracks until a cry from a window makes him look up.",
+          "refs": [0]
+        },
+        {
+          "id": "orlando/voice",
+          "place": "Golden gate",
+          "label": "The voice moves",
+          "locator": "XII.XVI, XX",
+          "note": "Wherever Orlando stands, the call comes from elsewhere. It sounds like Angelica to him. Rogero hears his own beloved.",
+          "refs": [0],
+          "links": [
+            { "label": "One voice, two names", "hash": "#orlando-furioso-ring?item=lure" }
+          ]
+        },
+        {
+          "id": "orlando/lost",
+          "place": "Forest",
+          "label": "Three pursuers",
+          "locator": "XII.XXVIII–XXXVI",
+          "note": "Orlando, Ferrau and Sacripant all catch sight of the woman herself. They follow her out until the ring hides her again.",
+          "refs": [0]
+        },
+        {
+          "id": "orlando/mistake",
+          "place": "Single path",
+          "label": "Only one path",
+          "locator": "XII.XXXVII",
+          "note": "The three take the path for granted. They cannot imagine their quarry riding behind them.",
+          "refs": [0]
+        },
+        {
+          "id": "orlando/halt",
+          "place": "Overgrown way",
+          "label": "The trail runs out",
+          "locator": "XII.XXXVIII",
+          "note": "The path disappears under the growth. They search the grass for footprints and Ferrau turns on the other two.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Rogero",
+      "note": "The narrator picks up a second chase. A giant leads this knight to the same golden portal.",
+      "time": "Canto XII",
+      "major": true,
+      "refs": [0],
+      "stops": ["Greenwood", "Meadow", "Golden gate", "Meadow", "Golden gate"],
+      "visits": [
+        {
+          "id": "rogero/giant",
+          "place": "Greenwood",
+          "label": "Behind a giant",
+          "locator": "XII.XVII",
+          "note": "Rogero follows a giant and a woman by a dark path out of the wood. His exact path through the trees is unknown.",
+          "refs": [0]
+        },
+        {
+          "id": "rogero/arrival",
+          "place": "Meadow",
+          "label": "The same meadow",
+          "locator": "XII.XVII",
+          "note": "The narrator puts Orlando here first, with a small reservation about his reading.",
+          "refs": [0]
+        },
+        {
+          "id": "rogero/search",
+          "place": "Golden gate",
+          "label": "Under the stair",
+          "locator": "XII.XVII–XIX",
+          "note": "Across the threshold the giant is gone. Rogero searches even under the stair.",
+          "refs": [0]
+        },
+        {
+          "id": "rogero/outside",
+          "place": "Meadow",
+          "label": "Outside again",
+          "locator": "XII.XIX",
+          "note": "He goes out to look towards the woods. A voice calls him back.",
+          "refs": [0]
+        },
+        {
+          "id": "rogero/return",
+          "place": "Golden gate",
+          "label": "Bradamant’s voice",
+          "locator": "XII.XIX–XXII",
+          "note": "Atlantes would keep his charge here until the danger to his life passes. Rogero takes the apparition for Bradamant.",
+          "refs": [0],
+          "links": [
+            { "label": "Rogero’s view", "hash": "#orlando-furioso-ring?item=rogero" },
+            { "label": "Atlantes names the twins", "hash": "#orlando-furioso-timeline?event=twins" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Angelica",
+      "note": "She can see her pursuers searching for her. A second use of the ring in the wood lets her watch them from behind.",
+      "time": "Canto XII",
+      "major": true,
+      "refs": [0],
+      "stops": ["Golden gate", "Forest", "Single path"],
+      "visits": [
+        {
+          "id": "angelica/hidden",
+          "place": "Golden gate",
+          "label": "She enters unseen",
+          "locator": "XII.XXIII–XXVIII",
+          "note": "The narrator turns to Angelica in XXIII. Only in XXVI is she inside, concealed by the ring. She means to show her face to Sacripant alone.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside unseen", "hash": "#orlando-furioso-ring?item=hidden" },
+            { "label": "The narrator turns", "hash": "#orlando-furioso-timeline?event=turn" }
+          ]
+        },
+        {
+          "id": "angelica/lips",
+          "place": "Forest",
+          "label": "The ring again",
+          "locator": "XII.XXXIII–XXXVI",
+          "note": "When she judges them beyond the spell, she slips the ring between her lips again. She can do without an escort.",
+          "refs": [0]
+        },
+        {
+          "id": "angelica/behind",
+          "place": "Single path",
+          "label": "Behind the three",
+          "locator": "XII.XXXVII",
+          "note": "While the knights gallop on, Angelica reins in and follows them more slowly. The ring here stands for the rider they cannot see.",
+          "refs": [0]
+        }
+      ]
+    }
+  ],
+  "limits": "William Stewart Rose’s translation, Project Gutenberg 615. The three routes follow Canto XII. The knights’ paths converge at the palace. Nothing in their first sightings puts Angelica or Bradamant there."
+}
