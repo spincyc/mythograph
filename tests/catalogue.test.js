@@ -22,6 +22,7 @@ test("the opening page counts live collections and supplies a reading question f
     assert.equal(feature.question, entries.find(w => w.id === feature.works[0][0]).question);
   }
   assert.match(catalogue.questions.Piranesi, /pages.*House/i);
+  assert.equal(catalogue.questions.Piranesi, entries.find(w => w.id === "piranesi").question);
   assert.equal(catalogue.register, undefined);
   assert.equal(links.register.length, entries.length);
 });
