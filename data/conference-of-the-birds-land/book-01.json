@@ -1,0 +1,138 @@
+{
+  "title": "The Conference of the Birds",
+  "sources": [
+    "https://remacle.org/bloodwolf/arabe/attar/oiseaux.htm",
+    "https://remacle.org/bloodwolf/arabe/attar/oiseaux1.htm",
+    "https://remacle.org/bloodwolf/arabe/attar/oiseaux3.htm",
+    "https://remacle.org/bloodwolf/arabe/attar/oiseaux4.htm"
+  ],
+  "limits": "Numbers mark the beginnings of sections in J. H. Garcin de Tassy’s French translation of 1863. The English valley names are glosses. The count belongs to the court. The account gives no losses by valley.",
+  "routes": [
+    {
+      "name": "The birds",
+      "note": "II, XV–XVI and XLV. The assembly chooses a guide. After the pause for questions, the poem passes over the individual crossings and counts the survivors.",
+      "major": true,
+      "stops": ["The assembly", "The halt for questions", "The Simorg’s court"],
+      "visits": [
+        {
+          "id": "birds/assembly",
+          "place": "The assembly",
+          "label": "Who will guide them?",
+          "locator": "II · from 658 and 712, III · from 725, XV · from 1565",
+          "refs": [0, 1],
+          "note": "The birds seek a king. A story tells of the Simorg’s feather falling in China. The nightingale needs only the rose. A later drawing of lots gives the hoopoe the lead."
+        },
+        {
+          "id": "birds/halt",
+          "place": "The halt for questions",
+          "label": "A pause on the road",
+          "locator": "XVI · from 1601, XXXVIII · from 3202",
+          "refs": [1, 2],
+          "note": "The guide takes a seat. Much later in this exchange a bird asks how many parasangs lie ahead. The hoopoe knows of no traveller who brought the distance back.",
+          "links": [
+            { "hash": "#conference-of-the-birds?item=measure", "label": "The unanswered measure" }
+          ]
+        },
+        {
+          "id": "birds/court",
+          "place": "The Simorg’s court",
+          "label": "Thirty reach the door",
+          "locator": "XLV · from 4104 and 4164",
+          "refs": [3],
+          "note": "Of the thousands who leave, thirty arrive exhausted. The chamberlain asks them to identify themselves. A door opens and the curtains part.",
+          "links": [
+            { "hash": "#conference-of-the-birds?item=deeds", "label": "What they can read" },
+            { "hash": "#conference-of-the-birds?item=otherwise", "label": "If forty or fifty came" }
+          ]
+        }
+      ],
+      "refs": [0, 1, 2, 3]
+    },
+    {
+      "name": "The hoopoe’s lessons",
+      "note": "XXXVIII–XLIV. Follow the seven descriptions in order. Each speaks of a condition of passage. The guide supplies neither dates nor distances.",
+      "major": true,
+      "stops": ["Search", "Love", "Knowledge", "Independence", "Unity", "Astonishment", "Poverty and annihilation"],
+      "visits": [
+        {
+          "id": "valleys/search",
+          "place": "Search",
+          "label": "Valley 1",
+          "locator": "Ch. 38 · from 3202",
+          "refs": [2],
+          "note": "The first valley demands repeated trials. It opens the answer to the question of distance.",
+          "links": [
+            { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
+          ]
+        },
+        {
+          "id": "valleys/love",
+          "place": "Love",
+          "label": "Valley 2",
+          "locator": "Ch. 39 · from 3313",
+          "refs": [2],
+          "note": "In the second valley the hoopoe asks the traveller to become fire.",
+          "links": [
+            { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
+          ]
+        },
+        {
+          "id": "valleys/knowledge",
+          "place": "Knowledge",
+          "label": "Valley 3",
+          "locator": "Ch. 40 · from 3456",
+          "refs": [2],
+          "note": "How each traveller passes through Knowledge depends on what that traveller can grasp. Even a single valley gives no common measure.",
+          "links": [
+            { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
+          ]
+        },
+        {
+          "id": "valleys/independence",
+          "place": "Independence",
+          "label": "Valley 4",
+          "locator": "Ch. 41 · from 3558",
+          "refs": [2],
+          "note": "A cold wind upsets familiar measures of size in the fourth valley.",
+          "links": [
+            { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
+          ]
+        },
+        {
+          "id": "valleys/unity",
+          "place": "Unity",
+          "label": "Valley 5",
+          "locator": "Ch. 42 · from 3673",
+          "refs": [3],
+          "note": "What seemed many comes together. The lesson anticipates a company that will hear its own number in one name.",
+          "links": [
+            { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
+          ]
+        },
+        {
+          "id": "valleys/wonder",
+          "place": "Astonishment",
+          "label": "Valley 6",
+          "locator": "Ch. 43 · from 3779",
+          "refs": [3],
+          "note": "The sixth valley gives bewilderment a voice. The traveller laments.",
+          "links": [
+            { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
+          ]
+        },
+        {
+          "id": "valleys/poverty",
+          "place": "Poverty and annihilation",
+          "label": "Valley 7",
+          "locator": "XXXVIII · from 3202, XLIV · from 3920",
+          "refs": [3, 2],
+          "note": "In XXXVIII the guide pairs pauvreté with anéantissement. The heading of XLIV pairs dénuement with mort. Both describe the seventh valley, where description itself falters.",
+          "links": [
+            { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
+          ]
+        }
+      ],
+      "refs": [2, 3]
+    }
+  ]
+}
