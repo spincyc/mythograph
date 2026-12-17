@@ -4,13 +4,14 @@
     "https://remacle.org/bloodwolf/arabe/attar/oiseaux.htm",
     "https://remacle.org/bloodwolf/arabe/attar/oiseaux1.htm",
     "https://remacle.org/bloodwolf/arabe/attar/oiseaux3.htm",
-    "https://remacle.org/bloodwolf/arabe/attar/oiseaux4.htm"
+    "https://remacle.org/bloodwolf/arabe/attar/oiseaux4.htm",
+    "https://remacle.org/bloodwolf/arabe/attar/oiseaux2.htm"
   ],
-  "limits": "Numbers mark the beginnings of sections in J. H. Garcin de Tassy’s French translation of 1863. The English valley names are glosses. The count belongs to the court. The account gives no losses by valley.",
+  "limits": "Verse numbers mark the beginnings of sections in J. H. Garcin de Tassy’s French translation of 1863. In his preface (p. ix) Garcin de Tassy reports that Persian manuscripts differ over the epilogue. Apart from the anecdote at 4516, the Hindustani and Turkish versions he consulted omit this ending. Our last scene follows his French text. The English valley names are glosses. No one reports losses by valley. The thirty winged signs count the survivors, who arrive without wings.",
   "routes": [
     {
       "name": "The birds",
-      "note": "II, XV–XVI and XLV. The assembly chooses a guide. After the pause for questions, the poem passes over the individual crossings and counts the survivors.",
+      "note": "II, XV–XVII and XLV. The assembly chooses a guide. After the pause for questions, the poem passes over the individual crossings and counts the survivors.",
       "major": true,
       "stops": ["The assembly", "The halt for questions", "The Simorg’s court"],
       "visits": [
@@ -18,17 +19,20 @@
           "id": "birds/assembly",
           "place": "The assembly",
           "label": "Who will guide them?",
-          "locator": "II · from 658 and 712, III · from 725, XV · from 1565",
+          "locator": "Invocation · opening, I · from 593, II · from 658 and 712, III · from 725, XV · from 1565",
           "refs": [0, 1],
-          "note": "The birds seek a king. A story tells of the Simorg’s feather falling in China. The nightingale needs only the rose. A later drawing of lots gives the hoopoe the lead."
+          "note": "The invocation names the hoopoe a messenger. Solomon’s envoy to Saba tells the birds of a king beyond Mount Câf. A feather falls in China. The nightingale prefers the rose. After San’ân’s story the lot falls to the hoopoe.",
+          "links": [
+            { "hash": "#conference-of-the-birds?item=feather", "label": "The first likeness" }
+          ]
         },
         {
           "id": "birds/halt",
           "place": "The halt for questions",
           "label": "A pause on the road",
-          "locator": "XVI · from 1601, XXXVIII · from 3202",
+          "locator": "XV–XVII · the deserted road and Solomon’s glance, XXXVII–XXXVIII · from 3139 and 3202",
           "refs": [1, 2],
-          "note": "The guide takes a seat. Much later in this exchange a bird asks how many parasangs lie ahead. The hoopoe knows of no traveller who brought the distance back.",
+          "note": "The seated hoopoe credits a glance from Solomon for the privilege of leading the birds. Asked what to bring, the guide suggests a sigh of love. Asked for a distance in parasangs, the hoopoe knows of no traveller who brought a measurement back.",
           "links": [
             { "hash": "#conference-of-the-birds?item=measure", "label": "The unanswered measure" }
           ]
@@ -37,12 +41,13 @@
           "id": "birds/court",
           "place": "The Simorg’s court",
           "label": "Thirty reach the door",
-          "locator": "XLV · from 4104 and 4164",
+          "locator": "XLV · from 4104, 4154, 4164 and 4176",
           "refs": [3],
-          "note": "Of the thousands who leave, thirty arrive exhausted. The chamberlain asks them to identify themselves. A door opens and the curtains part.",
+          "note": "Some die at the meeting. Others drown, die of thirst on peaks or fight over a grain. After years, thirty arrive wingless and withstand the chamberlain’s rebuff. Beyond a hundred curtains they read their record, recognise their faces and vanish.",
           "links": [
             { "hash": "#conference-of-the-birds?item=deeds", "label": "What they can read" },
-            { "hash": "#conference-of-the-birds?item=otherwise", "label": "If forty or fifty came" }
+            { "hash": "#conference-of-the-birds?item=otherwise", "label": "If forty or fifty came" },
+            { "hash": "#conference-of-the-birds?item=dissolve", "label": "Where the road ends" }
           ]
         }
       ],
@@ -50,7 +55,7 @@
     },
     {
       "name": "The hoopoe’s lessons",
-      "note": "XXXVIII–XLIV. Follow the seven descriptions in order. Each speaks of a condition of passage. The guide supplies neither dates nor distances.",
+      "note": "XXXVIII–XLIV. Follow the seven descriptions in order. Each includes a story about a condition of passage. The guide supplies neither dates nor distances.",
       "major": true,
       "stops": ["Search", "Love", "Knowledge", "Independence", "Unity", "Astonishment", "Poverty and annihilation"],
       "visits": [
@@ -58,9 +63,9 @@
           "id": "valleys/search",
           "place": "Search",
           "label": "Valley 1",
-          "locator": "Ch. 38 · from 3202",
+          "locator": "Mahmud and the gold seeker · from 3301 / Ch. 38 · from 3202",
           "refs": [2],
-          "note": "The first valley demands repeated trials. It opens the answer to the question of distance.",
+          "note": "The seeker gives up possessions and then the attachment that outlasts them. Mahmud drops a bracelet into a worker’s heaps of earth. Next night the man is still sifting. The find has given him a reason to keep searching.",
           "links": [
             { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
           ]
@@ -69,9 +74,9 @@
           "id": "valleys/love",
           "place": "Love",
           "label": "Valley 2",
-          "locator": "Ch. 39 · from 3313",
+          "locator": "Majnûn among the sheep · from 3345 / Ch. 39 · from 3313",
           "refs": [2],
-          "note": "In the second valley the hoopoe asks the traveller to become fire.",
+          "note": "The guide asks the traveller to become fire. Kept out of Laïla’s camp, Majnûn borrows a sheepskin and passes among the flock. A glimpse of her makes him faint. The shepherd takes him back to the plain and splashes water on his face.",
           "links": [
             { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
           ]
@@ -80,9 +85,9 @@
           "id": "valleys/knowledge",
           "place": "Knowledge",
           "label": "Valley 3",
-          "locator": "Ch. 40 · from 3456",
+          "locator": "The sentry in love · from 3510 / Ch. 40 · from 3456",
           "refs": [2],
-          "note": "How each traveller passes through Knowledge depends on what that traveller can grasp. Even a single valley gives no common measure.",
+          "note": "How each traveller passes through Knowledge depends on what that traveller can grasp. Can a spider match an elephant’s stride? In the story of the sentry, the sleeplessness of love equips a soldier for the particular work of keeping watch.",
           "links": [
             { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
           ]
@@ -91,9 +96,9 @@
           "id": "valleys/independence",
           "place": "Independence",
           "label": "Valley 4",
-          "locator": "Ch. 41 · from 3558",
+          "locator": "The astrologer’s tablet · from 3616 / Ch. 41 · from 3558",
           "refs": [2],
-          "note": "A cold wind upsets familiar measures of size in the fourth valley.",
+          "note": "A cold wind reduces the seven oceans to a pool. On a tablet covered in sand an astrologer draws the heavens, reads fortunes in the figures, then tips the tablet and empties the whole sky.",
           "links": [
             { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
           ]
@@ -102,9 +107,9 @@
           "id": "valleys/unity",
           "place": "Unity",
           "label": "Valley 5",
-          "locator": "Ch. 42 · from 3673",
+          "locator": "The lovers in the water · from 3731 / Ch. 42 · from 3673",
           "refs": [3],
-          "note": "What seemed many comes together. The lesson anticipates a company that will hear its own number in one name.",
+          "note": "Many heads emerge through one collar. When a woman falls into running water her lover jumps in after her. Asked why, he can no longer tell where one of them ends and the other begins.",
           "links": [
             { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
           ]
@@ -113,9 +118,9 @@
           "id": "valleys/wonder",
           "place": "Astonishment",
           "label": "Valley 6",
-          "locator": "Ch. 43 · from 3779",
+          "locator": "The lost key · from 3885 / Ch. 43 · from 3779",
           "refs": [3],
-          "note": "The sixth valley gives bewilderment a voice. The traveller laments.",
+          "note": "The traveller cannot say even whether it is day or night. A man cries out in the road for his lost key. A passing Sufi envies him for knowing which door to sit beside, even with the door locked.",
           "links": [
             { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
           ]
@@ -124,15 +129,489 @@
           "id": "valleys/poverty",
           "place": "Poverty and annihilation",
           "label": "Valley 7",
-          "locator": "XXXVIII · from 3202, XLIV · from 3920",
+          "locator": "The three moths · from 3958 / XXXVIII · from 3202, XLIV · from 3920",
           "refs": [3, 2],
-          "note": "In XXXVIII the guide pairs pauvreté with anéantissement. The heading of XLIV pairs dénuement with mort. Both describe the seventh valley, where description itself falters.",
+          "note": "In XXXVIII the guide pairs pauvreté with anéantissement. The heading of XLIV pairs dénuement with mort. One moth sees the candle. A second brushes the flame. The third becomes fire. It alone knows and cannot return to tell the others.",
           "links": [
             { "hash": "#conference-of-the-birds?item=measure", "label": "Why no distance?" }
           ]
         }
       ],
       "refs": [2, 3]
+    },
+    {
+      "name": "A feather and ten objections",
+      "note": "II–XIII. Read down the two left columns. These places belong to different speakers. A likeness carried round the world gives way to ten reasons to stay at home and a story about another way to see a king.",
+      "major": true,
+      "stops": [
+        "China", "The rose", "Khizr’s spring", "Paradise", "The stream", "The mountain", "The royal shadow",
+        "A king’s hand", "The seashore", "A ruined house", "The well", "The palace mirror"
+      ],
+      "visits": [
+        {
+          "id": "assembly/plume",
+          "place": "China",
+          "label": "The hall of pictures",
+          "locator": "II · from 658 and 712",
+          "note": "A single feather falls at midnight. People copy its shape and the king’s fame spreads. The hoopoe locates the feather in China and the king beyond Mount Câf.",
+          "refs": [0],
+          "links": [
+            { "hash": "#conference-of-the-birds?item=feather", "label": "The first likeness" }
+          ]
+        },
+        {
+          "id": "assembly/rose",
+          "place": "The rose",
+          "label": "The nightingale sings",
+          "locator": "III · from 725",
+          "note": "The nightingale sings all night for the rose. The hoopoe gives the flower about a week of beauty and points to the many thorns already lodged in the lover’s heart.",
+          "refs": [0]
+        },
+        {
+          "id": "assembly/spring",
+          "place": "Khizr’s spring",
+          "label": "The parakeet in a cage",
+          "locator": "IV · from 778",
+          "note": "The green parakeet longs to escape an iron cage and drink from the spring of immortality. The hoopoe asks whether a life one cannot give up is worth keeping.",
+          "refs": [0]
+        },
+        {
+          "id": "assembly/garden",
+          "place": "Paradise",
+          "label": "The peacock’s exile",
+          "locator": "V · from 795",
+          "note": "Once the serpent’s friend, the peacock wants readmission to the garden and would settle for the king’s doorkeeper. The hoopoe compares this paradise to a drop beside the ocean.",
+          "refs": [0]
+        },
+        {
+          "id": "assembly/stream",
+          "place": "The stream",
+          "label": "The duck’s prayer rug",
+          "locator": "VI · from 823, p. 46",
+          "note": "The duck comes out of the water to speak. The stream supplies food, shelter, ablutions and even a surface for prayer. One wave, says the hoopoe, can carry the sleeper away.",
+          "refs": [0]
+        },
+        {
+          "id": "assembly/jewels",
+          "place": "The mountain",
+          "label": "The partridge’s stones",
+          "locator": "VII · from 846, pp. 47–48",
+          "note": "The partridge eats gravel, sleeps on stone and feels bound to the mountain by its desire for gems. Take away their colour, the hoopoe replies, and only pebbles remain.",
+          "refs": [0]
+        },
+        {
+          "id": "assembly/shade",
+          "place": "The royal shadow",
+          "label": "The Humay makes kings",
+          "locator": "VIII · from 887 and 904",
+          "note": "The Humay boasts of bestowing kingship with its shadow. In the reply a sage dreams of Mahmud, who would gladly trade his sovereignty for the lot of a gleaner.",
+          "refs": [0]
+        },
+        {
+          "id": "assembly/glove",
+          "place": "A king’s hand",
+          "label": "The hooded falcon",
+          "locator": "IX · from 915",
+          "note": "The falcon willingly has its eyes covered to secure a perch on a king’s hand. The hoopoe asks how safe it is to sit so close to a ruler capable of injustice.",
+          "refs": [0]
+        },
+        {
+          "id": "assembly/shore",
+          "place": "The seashore",
+          "label": "The thirsty heron",
+          "locator": "X · from 950",
+          "note": "Waves reach the heron’s feet, yet the bird cannot bear to lose even one drop from the ocean. The hoopoe calls up crocodiles, shifting tides and wrecked ships.",
+          "refs": [0]
+        },
+        {
+          "id": "assembly/ruin",
+          "place": "A ruined house",
+          "label": "The owl’s treasure",
+          "locator": "XI · from 979",
+          "note": "The owl prefers ruins both for the peace they offer and for the hoard it hopes to find. What if it spends its remaining life sitting on that treasure?",
+          "refs": [0]
+        },
+        {
+          "id": "assembly/well",
+          "place": "The well",
+          "label": "The wagtail’s Joseph",
+          "locator": "XII · from 1002",
+          "note": "The wagtail pleads that it is too frail for the road. Yet it imagines flying from fish to moon if only it can rescue its own Joseph from a well. The hoopoe questions the comparison with Jacob.",
+          "refs": [0]
+        },
+        {
+          "id": "assembly/glass",
+          "place": "The palace mirror",
+          "label": "How to see the king",
+          "locator": "XIII · from 1030 and 1070",
+          "note": "The birds wonder how creatures as weak as themselves can approach the Simorg. A king whose face is unbearable to behold gives his people a mirror. The heart can serve the same purpose.",
+          "refs": [1],
+          "links": [
+            { "hash": "#conference-of-the-birds?item=palace", "label": "Another royal reflection" }
+          ]
+        }
+      ],
+      "refs": [0, 1]
+    },
+    {
+      "name": "San’ân and the Christian woman",
+      "note": "XIV. To explain the cost of love, the hoopoe follows a revered teacher from the Kaaba to a woman’s doorstep and on into service. Greece follows Garcin de Tassy’s wording.",
+      "major": true,
+      "stops": ["Mecca", "The balcony", "Her street", "The temple", "The church", "The swine"],
+      "visits": [
+        {
+          "id": "sanan/mecca",
+          "place": "Mecca",
+          "label": "A repeated dream",
+          "locator": "XIV · from 1159 · departure from the Kaaba",
+          "note": "San’ân has spent fifty years in retreat. Night after night he dreams of leaving Mecca for Greece and worshipping an idol. Determined to learn what this means, he takes four hundred disciples with him.",
+          "refs": [1]
+        },
+        {
+          "id": "sanan/balcony",
+          "place": "The balcony",
+          "label": "A lifted veil",
+          "locator": "XIV · from 1159 · arrival in Greece",
+          "note": "After crossing the country the travellers see a Christian woman seated high on a balcony. She lifts her veil. The teacher loses his footing and the disciples find that none of their advice can reach him.",
+          "refs": [1]
+        },
+        {
+          "id": "sanan/street",
+          "place": "Her street",
+          "label": "Waiting with the dogs",
+          "locator": "XIV · from 1159 · the vigil at her threshold",
+          "note": "At daylight he goes among the dogs in her street. For nearly a month he waits on the dusty ground. When she asks for four proofs of devotion, he agrees to only one, drinking wine.",
+          "refs": [1]
+        },
+        {
+          "id": "sanan/wine",
+          "place": "The temple",
+          "label": "The first concession",
+          "locator": "XIV · from 1159 · banquet in the temple of the Magi",
+          "note": "In the temple of the Magi she gives him a cup. With more wine he forgets the books he knows by heart. Things he refused while sober now seem possible.",
+          "refs": [1]
+        },
+        {
+          "id": "sanan/church",
+          "place": "The church",
+          "label": "A new girdle",
+          "locator": "XIV · from 1159 · the zunnâr",
+          "note": "Still drunk, San’ân is taken to the church. He fastens the Christian girdle around himself and throws his old robe into the fire. Now she asks him for money he does not have.",
+          "refs": [1]
+        },
+        {
+          "id": "sanan/herd",
+          "place": "The swine",
+          "label": "A year of service",
+          "locator": "XIV · from 1159 · the marriage payment",
+          "note": "She requires him to tend her pigs for a year. When a friend offers to stay, San’ân sends his companions back to the Kaaba and returns to the animals. The narrator asks what each of us harbours within.",
+          "refs": [1]
+        }
+      ],
+      "refs": [1]
+    },
+    {
+      "name": "The disciples retrace the road",
+      "note": "XIV. The party makes a second journey to Greece. Then a dream sends the woman out alone, and the travellers have to turn back once more.",
+      "major": true,
+      "stops": ["The retreat", "Greece", "The cell", "The reunion", "Hejaz road", "The desert"],
+      "visits": [
+        {
+          "id": "return/retreat",
+          "place": "The retreat",
+          "label": "A friend comes home",
+          "locator": "XIV · from 1159 · the empty retreat at the Kaaba",
+          "note": "A disciple who missed the departure returns to find the teacher gone. Hearing the others’ account, he asks what kind of friends abandon a man as soon as they fear for their own good name.",
+          "refs": [1]
+        },
+        {
+          "id": "return/vigil",
+          "place": "Greece",
+          "label": "Forty nights",
+          "locator": "XIV · from 1159 · the disciples’ second journey",
+          "note": "The disciples say they obeyed their teacher. The friend urges them to pray for him. Together they travel from Arabia back to Greece and keep vigil for forty days and nights.",
+          "refs": [1]
+        },
+        {
+          "id": "return/cell",
+          "place": "The cell",
+          "label": "A vision at dawn",
+          "locator": "XIV · from 1159 · the disciple’s vision",
+          "note": "Alone in his cell, the loyal disciple sees the Prophet. A speck of black dust had stood between San’ân and God. The Prophet tells him that the speck has been removed.",
+          "refs": [1]
+        },
+        {
+          "id": "return/reunion",
+          "place": "The reunion",
+          "label": "Memory returns",
+          "locator": "XIV · from 1159 · the companions approach San’ân",
+          "note": "At the sight of his friends in the distance San’ân tears his clothing in shame. All that he had forgotten of the Qur’an returns. They tell him of the Prophet’s intercession.",
+          "refs": [1]
+        },
+        {
+          "id": "return/hejaz",
+          "place": "Hejaz road",
+          "label": "The robe restored",
+          "locator": "XIV · from 1159 · setting out for the Hejaz",
+          "note": "San’ân washes, resumes his robe and sets out for the Hejaz with his companions. The woman dreams of the sun and starts after him without a guide.",
+          "refs": [1]
+        },
+        {
+          "id": "return/desert",
+          "place": "The desert",
+          "label": "A second reversal",
+          "locator": "XIV · from 1159 · the woman’s search and death",
+          "note": "Lost between plain and desert, she calls on God. San’ân and the disciples turn back and find her on the ground. At her request he teaches her Islam. She dies soon after taking leave of him.",
+          "refs": [1]
+        }
+      ],
+      "refs": [1]
+    },
+    {
+      "name": "Mahmud in the hoopoe’s stories",
+      "note": "XIII–XXXVI. Follow Mahmud’s appearances in separate tales. His secret path, a chance meeting on a riverbank and a seat in the ashes each put royal favour within reach in a different way.",
+      "major": true,
+      "stops": ["Ayâz’s bed", "The river", "The throne", "The hunt", "Royal parasol", "The furnace"],
+      "visits": [
+        {
+          "id": "mahmud/sickbed",
+          "place": "Ayâz’s bed",
+          "label": "Who got there first?",
+          "locator": "XIII · from 1110",
+          "note": "A messenger hurries to carry Mahmud’s words to the ailing Ayâz, only to find the king already at his bedside. Mahmud claims a secret way to his favourite.",
+          "refs": [1]
+        },
+        {
+          "id": "mahmud/net",
+          "place": "The river",
+          "label": "A fishing partnership",
+          "locator": "XVII · Mahmud and the fisherman, pp. 89–90",
+          "note": "Separated from his army, Mahmud rides up to a child fishing to feed a fatherless household. The two become partners. When the king casts the child’s net it brings up a hundred fish.",
+          "refs": [1]
+        },
+        {
+          "id": "mahmud/throne",
+          "place": "The throne",
+          "label": "The partner’s place",
+          "locator": "XVII · Mahmud and the fisherman, p. 90",
+          "note": "Back at his palace next day, Mahmud sends an officer for the child. A beggar cannot sit beside the king, the court objects. A partner can.",
+          "refs": [1]
+        },
+        {
+          "id": "mahmud/brush",
+          "place": "The hunt",
+          "label": "A fallen load",
+          "locator": "XVII · from 1680 · the woodcutter",
+          "note": "Out hunting, the king helps an old man reload thorny brushwood on a fallen donkey. Then he rides back to his army and orders the soldiers to block the woodcutter’s path.",
+          "refs": [1]
+        },
+        {
+          "id": "mahmud/parasol",
+          "place": "Royal parasol",
+          "label": "The price of thorns",
+          "locator": "XVII · from 1680 · the woodcutter names his price",
+          "note": "Forced to approach the royal parasol, the woodcutter recognises his helper. He asks a purse of gold for the brush. The king’s touch has made the thorns more precious to him than roses.",
+          "refs": [1]
+        },
+        {
+          "id": "mahmud/embers",
+          "place": "The furnace",
+          "label": "The stoker’s request",
+          "locator": "XXXIII · from 2835",
+          "note": "A bathhouse stoker seats Mahmud on ashes and offers embers for warmth and dry bread to eat. The king returns seven more times. Offered even a kingdom, the stoker asks only for more visits.",
+          "refs": [4]
+        }
+      ],
+      "refs": [1, 4]
+    },
+    {
+      "name": "The questions at the halt",
+      "note": "XVIII–XXXVI. Follow the guide’s replies from the fear of failing at the first stop to the refusal of a crown. The birds hear these stories from their ranks.",
+      "major": true,
+      "stops": ["Nishapur", "The fork", "The web", "Hindustan", "The sun", "The crown"],
+      "visits": [
+        {
+          "id": "halt/bread",
+          "place": "Nishapur",
+          "label": "How can the weak set out?",
+          "locator": "XVIII · Khircâni on the way to Nishapur, pp. 95–96",
+          "note": "The second bird doubts its strength. Told to sweep and sift the square at Nishapur, an exhausted sheikh finds enough gold dust to buy bread. Then he has to run back for the borrowed broom and sieve.",
+          "refs": [1]
+        },
+        {
+          "id": "halt/fork",
+          "place": "The fork",
+          "label": "Which way is safe?",
+          "locator": "XXIII · from 2051 and 2079",
+          "note": "The seventh bird wants gold in its hand. In a dark valley a disciple travelling with hidden coins fears both roads. His teacher advises getting rid of what frightens him. Then either road will do.",
+          "refs": [4]
+        },
+        {
+          "id": "halt/web",
+          "place": "The web",
+          "label": "Why leave a splendid home?",
+          "locator": "XXIV · from 2120 and 2151",
+          "note": "The eighth bird has a gilded palace. The spider too has a house of its own design, a net and a supply of food. A single sweep of the householder’s broom undoes the arrangement.",
+          "refs": [4]
+        },
+        {
+          "id": "halt/ashes",
+          "place": "Hindustan",
+          "label": "Can a long life help?",
+          "locator": "XXVI · from 2280 and 2295",
+          "note": "The tenth bird fears dying on the way. The solitary phoenix lives about a thousand years and sings through a beak like a flute. Its wings kindle the pyre. A little phoenix emerges from its ashes.",
+          "refs": [4]
+        },
+        {
+          "id": "halt/bat",
+          "place": "The sun",
+          "label": "Has the bat flown too far?",
+          "locator": "XXVII · from 2432",
+          "note": "A bat flies for years in search of the sun until its wings give out. Perhaps it has passed the sun already. A wiser bird asks how it could have gone a single step without even seeing the road.",
+          "refs": [4]
+        },
+        {
+          "id": "halt/crown",
+          "place": "The crown",
+          "label": "What would Ayâz accept?",
+          "locator": "XXXVI · from 3024 and 3057",
+          "note": "Mahmud gives Ayâz the throne, crown and command of the army. The soldiers envy him. Ayâz weeps because governing will keep him away from the king whose face he wants to see.",
+          "refs": [2]
+        }
+      ],
+      "refs": [1, 2, 4]
+    },
+    {
+      "name": "Joseph’s story retold",
+      "note": "XII–XLV. Read in the order of the poem. The cup, the prison and the receipt belong to different tellings. The last account goes back to the sale before bringing the brothers to Egypt again.",
+      "major": true,
+      "stops": [
+        "Jacob’s dream", "The sale in Egypt", "The veiled ruler", "Zalikha’s prison", "Malik’s receipt",
+        "Joseph’s court"
+      ],
+      "visits": [
+        {
+          "id": "joseph/dream",
+          "place": "Jacob’s dream",
+          "label": "A name suppressed",
+          "locator": "XII · from 1016",
+          "note": "Forbidden to say Joseph’s name, Jacob keeps repeating it in his heart. When he sees his son in a dream, a sigh reveals to Gabriel what the father has managed to keep off his lips.",
+          "refs": [0]
+        },
+        {
+          "id": "joseph/thread",
+          "place": "The sale in Egypt",
+          "label": "A small bid",
+          "locator": "XXX · from 2582",
+          "note": "An old woman offers ten balls of her own spun thread for Joseph. She knows she cannot meet an asking price measured in musk. She wants everyone to be able to count her among the bidders.",
+          "refs": [4]
+        },
+        {
+          "id": "joseph/bowl",
+          "place": "The veiled ruler",
+          "label": "What the cup says",
+          "locator": "XXXI · from 2688",
+          "note": "Ten hungry brothers seek help from a ruler whose face they cannot see. At each blow on his cup, Joseph interprets the sound. It names their lost brother, recalls the well and the innocent wolf, then accuses them of the sale.",
+          "refs": [4],
+          "links": [
+            { "hash": "#conference-of-the-birds?item=cup", "label": "Hear the cup again" }
+          ]
+        },
+        {
+          "id": "joseph/gaol",
+          "place": "Zalikha’s prison",
+          "label": "A cry heard at a distance",
+          "locator": "XXXVII · from 3149 · Joseph and Zalikha",
+          "note": "Zalikha orders Joseph beaten hard enough for her to hear him. The servant first strikes an animal skin while Joseph cries out. Only when the blows fall on Joseph does she hear the grief she wanted.",
+          "refs": [2]
+        },
+        {
+          "id": "joseph/receipt",
+          "place": "Malik’s receipt",
+          "label": "Ten brothers certify the sale",
+          "locator": "XLV · from 4176 · the sale",
+          "note": "The court’s reading lesson returns to the day the Egyptian Malik bought Joseph. He insists that all ten brothers certify the sale on the spot. When the ‘Azîz of Egypt buys Joseph in turn, the receipt comes into Joseph’s hands.",
+          "refs": [3]
+        },
+        {
+          "id": "joseph/egypt",
+          "place": "Joseph’s court",
+          "label": "Bread for the hungry",
+          "locator": "XLV · from 4176 · the Hebrew document",
+          "note": "In Egypt the brothers offer themselves as slaves for bread. Joseph promises gold if they can read a document in Hebrew. They know the language. Recognising the writing as their own, they fall silent.",
+          "refs": [3],
+          "links": [
+            { "hash": "#conference-of-the-birds?item=brothers", "label": "The hand they know" }
+          ]
+        }
+      ],
+      "refs": [0, 2, 3, 4]
+    },
+    {
+      "name": "The vizier hides his son",
+      "note": "XLV, after the reflection. The poet answers a request to explain immortality with a tale of concealment. Follow what the court knows and what the vizier alone can reveal.",
+      "major": true,
+      "stops": [
+        "The secret feast", "The prison", "The platform", "Below the scaffold", "Behind the curtain",
+        "The private room"
+      ],
+      "visits": [
+        {
+          "id": "vizier/feast",
+          "place": "The secret feast",
+          "label": "A jealous king",
+          "locator": "XLV · from 4263 · the midnight search",
+          "note": "The vizier’s son slips away to a feast with the woman he loves. At midnight the king searches for him with a dagger in hand. Finding them together, he orders the young man put to death.",
+          "refs": [3]
+        },
+        {
+          "id": "vizier/dungeon",
+          "place": "The prison",
+          "label": "A substitute",
+          "locator": "XLV · from 4263 · the ten diamonds",
+          "note": "The vizier gives each of the ten executioners a diamond. They fear the consequences of disobeying the king. He has a murderer taken from prison and his own son hidden.",
+          "refs": [3]
+        },
+        {
+          "id": "vizier/stake",
+          "place": "The platform",
+          "label": "A mistaken identity",
+          "locator": "XLV · from 4263 · the crowd at the stake",
+          "note": "The prisoner dies in the son’s place. The king rewards the executioners and orders the body to remain on display. No one in the crowd can identify it, yet the whole town mourns the vizier’s son.",
+          "refs": [3]
+        },
+        {
+          "id": "vizier/mourning",
+          "place": "Below the scaffold",
+          "label": "Forty nights of grief",
+          "locator": "XLV · from 4263 · the king’s dream",
+          "note": "When regret overcomes him the king puts on blue and sends everyone away from the scaffold at night. After forty days and nights he dreams of the youth demanding justice against him.",
+          "refs": [3]
+        },
+        {
+          "id": "vizier/curtain",
+          "place": "Behind the curtain",
+          "label": "The father waits",
+          "locator": "XLV · from 4263 · the father’s signal",
+          "note": "The vizier has been watching in hiding. When the king’s prayer gives way to silence and he collapses, the father finally brings out his son. The youth steps from behind the curtain wearing his tunic and sword.",
+          "refs": [3],
+          "links": [
+            { "hash": "#conference-of-the-birds?item=after", "label": "Life after disappearance" }
+          ]
+        },
+        {
+          "id": "vizier/chamber",
+          "place": "The private room",
+          "label": "Where testimony ends",
+          "locator": "XLV · from 4263 · seclusion before the epilogue",
+          "note": "The king and the young man withdraw together. No rival has access to the room. The poet set out to explain immortality. Now he cannot tell us what passes between these two.",
+          "refs": [3],
+          "links": [
+            { "hash": "#conference-of-the-birds?item=mercy", "label": "The epilogue’s last request" }
+          ]
+        }
+      ],
+      "refs": [3]
     }
   ]
 }

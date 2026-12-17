@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 361 | 398 | 82 | 165 | 151 | 220 | 149 |
+| Current inventory | 759 | 363 | 396 | 81 | 164 | 151 | 220 | 149 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 206 | 0 | 4 | 0 | 10 | 20 |
+| Current inventory | 204 | 0 | 3 | 0 | 10 | 20 |
 
 ## Family medians
 
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-341 sheets in 80 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+343 sheets in 81 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -342,6 +342,8 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `ysabel-timeline` | 1 → 11 | 19 → 265 | 19 → 111 | 0 | 0 | 5 → 13 | 0 | 0 | 0 | Pass |
 | `chickamauga` | 0 | 0 | 0 | 235 → 240 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `chickamauga-land` | 1 → 8 | 12 → 66 | 0 | 0 | 1 | 1 → 7 | 11 → 53 | 361 → 414 | 0 | Pass |
+| `conference-of-the-birds` | 0 | 0 | 0 | 156 → 160 | 0 | 2 → 5 | 0 | 0 | 0 | Pass |
+| `conference-of-the-birds-land` | 2 → 9 | 10 → 58 | 0 | 0 | 14 | 4 → 5 | 8 → 49 | 174 → 353 | 0 | Pass |
 | `house-of-leaves` | 2 → 10 | 7 → 63 | 0 | 0 | 0 | 5 → 119 | 5 → 53 | 147 → 1001 | 1 → 0 | Pass |
 | `house-of-leaves-testimony` | 0 | 0 | 0 | 8 | 0 | 9 → 27 | 0 | 0 | 0 | Pass |
 | `jataka-tales` | 0 | 0 | 0 | 79 → 88 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |

@@ -124,7 +124,7 @@ Asked for parasangs, the hoopoe describes seven valleys. Passage through Knowled
 
 **Try it** · Opening the court’s hypothetical forty or fifty changes neither the thirty arrivals nor their anonymity.
 
-**Encounters and relationships** · In VI the duck finds food and shelter in water, while in VII the partridge swallows gravel and sleeps on stone. Pair the stream and mountain in a habitat diagram showing how each speaker turns attachment into an excuse to stay. Neither speech establishes a species range. [Garcin de Tassy · French translation, VI–VII, printed pages 46–48](https://sufi.ir/books/download/french/attar-fr/manticuttair-attar-bw-fr.pdf#page=68)
+**Encounters and relationships** · In VI the duck finds food and shelter in water, while in VII the partridge swallows gravel and sleeps on stone. Pair the stream and mountain in a habitat diagram showing how each speaker turns attachment into an excuse to stay. Neither speech establishes a species range. [Garcin de Tassy · French translation, VI–VII, printed pages 46–48](https://archive.org/download/manticuttaroul00arfauoft/manticuttaroul00arfauoft.pdf#page=68)
 
 <a id="water-margin"></a>
 <a id="reading-479"></a>
