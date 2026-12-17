@@ -3,6 +3,8 @@ const assert = require("node:assert/strict");
 const { compile } = require("../tools/data");
 const { review } = require("../tools/review");
 const { blocking } = require("../tools/tasks");
+const { crosses, pierces } = require("../tools/kit/tree");
+const { prepareWorld } = require("../atlas/cartography");
 const diagram = require("../atlas/render/diagram");
 
 const ids = ["first-law", "first-law-board", "first-law-genealogy", "first-law-theaters", "first-law-timeline"];
@@ -27,6 +29,18 @@ test("the Mauthis selection links the Crown’s loans to the banker Monza finds 
   const visit = book.routes.flatMap(r => r.visits || []).find(v => v.id === "monza/mauthis");
   assert.match(visit.locator, /Westport/);
   for (const entry of [banker, stop]) assert.match(entry.note, /Westport/);
+});
+
+test("First Law family lines run clear of one another and the cards", () => {
+  const { nodes, edges, unions } = prepareWorld(sheet("first-law-genealogy"));
+  const lines = [...edges, ...unions.flatMap(u => [...u.partnerSegs, ...u.childSegs])];
+  const segments = lines.flatMap(({ pts }) => pts.slice(1).map((p, i) => [pts[i], p]));
+  for (const [i, segment] of segments.entries()) {
+    assert.deepEqual(segments.slice(i + 1).filter(other => crosses(segment, other)), [], String(segment));
+    for (const { name, _rect: { x, y, w, h } } of nodes) {
+      assert.ok(!pierces(segment, [x, y, w, h], 0), name + " at " + segment);
+    }
+  }
 });
 
 test("all five First Law sheets clear visual review", () => {
