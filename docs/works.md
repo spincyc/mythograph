@@ -2,13 +2,13 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 679 have something drawn for them in the library: 598 on atlas sheets, 8 in figures made for them, 0 in studies and 73 in the Bible reader. The other 15 lead to research notes through **All 694 works**.
+The register holds 694 works in 32 subjects and 235 research groups. The library illustrates 679 works, with 598 on atlas sheets, 8 in individual figures and 73 in the Bible reader. The other 15 lead to research notes through **All 694 works**.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
 **Record** opens the editable JSON. **Evidence** opens the reading note with its sources and reviews. **Group only** means the note has no individual numbered check. **Data** lists the dates, places, routes and relations collected for the work. [Figures and companion maps](volume-plates.md) explains how that data is kept and how a figure is made from it.
 
-A dash under **Basis** means that the reading rests on the work itself or a close account of it. **Notices** means blurbs, reviews and excerpts. **Records** means catalogue and publication records.
+A dash under **Basis** marks a reading of the work or a close account of it. The evidence notes identify the passages covered, including excerpts and individual contributions to anthologies. **Notices** rely on descriptions or reviews. **Records** document editions and credits. See the [access notes](../research/volume-review/reading-access.md) for the missing evidence.
 
 ## Subjects
 

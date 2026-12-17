@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 679 have something drawn for them in the library: 598 on atlas sheets, 8 in figures made for them, 0 in studies and 73 in the Bible reader. The other 15 link to their research notes under **All 694 works**.
+The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. The library illustrates 679 works, with 598 on atlas sheets, 8 in individual figures and 73 in the Bible reader. The other 15 link to their research notes under **All 694 works**.
 
 <!-- /guide -->
 

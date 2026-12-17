@@ -21,8 +21,10 @@ test("the public guides agree with the current release, including reviewed shelf
   assert.ok(next.readme.includes(`**${collections.size} literary and screen collections**`));
   const places = model.works.entries.map(destination);
   const count = place => places.filter(p => p === place).length;
-  assert.ok(next.readme.includes(`covers ${places.length} works in 32 subjects and 235 research groups. ${places.length - count(null)} have`));
-  assert.ok(next.readme.includes(`${count("sheet")} on atlas sheets, ${count("figure")} in figures made for them, ${count("study")} in studies and ${count("bible")} in the Bible reader. The other ${count(null)} `));
+  assert.ok(next.readme.includes(`covers ${places.length} works in 32 subjects and 235 research groups. The library illustrates ${places.length - count(null)} works`));
+  assert.ok(next.readme.includes(`${count("sheet")} on atlas sheets, ${count("figure")} in individual figures and ${count("bible")} in the Bible reader. The other ${count(null)} `));
+  assert.equal(count("study"), 0);
+  assert.doesNotMatch(next.readme, /\b0 in studies/);
   assert.match(next.readme, /675 distinct selections.*1514 local records/);
   assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*402 entries/);
   assert.match(next.readme, /\*\*9,463\*\*.*\*\*1,928\*\*.*\*\*33,228\*\*/);
