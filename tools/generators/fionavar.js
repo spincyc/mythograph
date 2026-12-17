@@ -60,6 +60,11 @@ function land() {
     [1272, 469], [1318, 398], [1314, 302], beach, [1188, 218], [1111, 228], [1044, 298], [984, 350], [1005, 224],
     [995, 161], [940, 142]
   ];
+  // The Darkest Road, chapter 6. Model the two arms of the bay around
+  // the wreck. Keep the beach below Lisen’s Tower and the swim clear.
+  const northPoint = [[1021, 265], [1044, 232], [1048, 201], [1073, 174], [1104, 154]];
+  const innerShore = [[1239, 534], [1275, 507], [1308, 495], [1330, 465], [1353, 404], [1350, 362]];
+  const outerShore = [[1242, 618], [1264, 650], [1256, 689], [1260, 718], [1234, 766]];
   // Scale-independent emblems. The stone shapes, tree crowns and rigging
   // distinguish landmarks, without assigning species or a historical vessel.
   const glade = group(
@@ -133,12 +138,12 @@ function land() {
     "Only the wolf looks up. The narrator lets us hear the vow with the dog and feel it gather strength.", "heard");
   return {
     ...series, id:"fionavar", name:"Three cries", sources:urls.slice(0,3),
-    note:"From the Tree Paul sees the wolf look up. Dave loses his bearings in the wood. From the beach Kim sees rocks hidden from the crew. Follow the dog, the hunters and the swimmers in three separate scenes. The glade is an emblem. North is up at the Latham and Anor Lisen. The shorelines, positions and bends are schematic, each at its own scale.",
+    note:"From the Tree Paul sees the wolf look up. Dave loses his bearings in the wood. From the beach Kim sees rocks hidden from the crew. Follow the dog, the hunters and the swimmers in three separate scenes. The glade is an emblem. North is up at the Latham and Anor Lisen. The shorelines, coastal slopes, positions and bends are schematic, each at its own scale.",
     geography:{ chart:"land", climate:"none", cartouche:[232,65], compass:[1306,833], panels:{x:[462,930]} },
     land:{
       coast:[[[0,0],[462,0],[462,960],[0,960]],[[462,0],[930,0],[930,960],[462,960]],bay],forests:[forest],
       lakes:[[[473,802],[550,772],[642,788],[722,819],[779,817],[854,803],[920,859],[920,950],[475,950]]],
-      rivers:[latham], roads:[],
+      rivers:[latham], hills:[northPoint, innerShore, outerShore], roads:[],
     },
     scene:group(glade,hunt,sea),
     places:{

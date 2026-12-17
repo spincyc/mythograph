@@ -276,9 +276,11 @@ function escarpment(divide, rocks) {
   ];
   const rim = section.map(([x, y]) => [x, y]);
   const foot = section.map(([x, , y]) => x === rocks[0] ? rocks : [x, y]);
-  // A single low escarpment, set back from the panel boundary. The
-  // crags above Castle Baude belong to a memory, off this island.
+  // The rim turns inland on both sides of the rope descent. Keep the
+  // plateau open between these shoulders. Castle Baude is a memory.
   const brow = rim.slice(2, -1).map(([x, y]) => [x, y - 13]);
+  const leftShoulder = [[799, 570], [822, 557], [840, 527], [838, 505], [852, 468], [881, 439]];
+  const rightShoulder = [[1252, 409], [1283, 386], [1299, 361], [1328, 355], [1359, 331]];
   const rng = dice(712);
   const seams = section.map(([x, top, base], i) => {
     const drift = () => x === divide || x === 1400 ? 0 : rng(-5, 5);
@@ -297,7 +299,7 @@ function escarpment(divide, rocks) {
     }),
     hachures(rim, { length: 17, gap: 6, weight: .7 }),
   );
-  return { face, foot, brow };
+  return { face, foot, hills: [brow, leftShoulder, rightShoulder] };
 }
 
 // Facing sketches of the same island at different scales. The plate
@@ -352,7 +354,7 @@ function island() {
     times(5, i => hedge(446, 583 + i * 33, 24, i + 8)),
     times(4, i => line(arc(...at(bench, -13, -42), 43 + 12 * i, 43 + 12 * i, 230, 310, 16), 1.6, "canal")),
   );
-  const { face, foot, brow } = escarpment(divide, rocks);
+  const { face, foot, hills } = escarpment(divide, rocks);
   const rng = dice(470);
   const rope = smooth([at(knot, 9, -24), at(knot, 24, 39), at(rocks, -5, -87), rocks], 10);
   const shore = group(
@@ -458,7 +460,7 @@ function island() {
       // The left frame is a full-bleed garden plan. Only the watch
       // panel has a shore, and only its plateau carries relief.
       coast: [box(0, 0, divide, 960), [[divide, 0], [1400, 0], ...foot.slice().reverse()]],
-      hills: [brow],
+      hills,
       forests: trees, roads: [{ kind: "track", minZoom: 1, points: pathToGarden.slice(0, 3) }],
     },
   };

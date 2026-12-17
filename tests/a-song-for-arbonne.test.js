@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { plate } = require("../atlas/cartography");
+const { contains } = require("../atlas/render/base");
 const { plateLimit, renderThumbSVG } = require("../tools/build");
 const [island, timeline, kin, score] = require("./companion")(
   "a-song-for-arbonne", "a-song-for-arbonne", "a-song-for-arbonne-timeline",
@@ -56,8 +57,10 @@ test("Vanne descends the plateau rim to the rocks, with relief confined to the w
   assert.ok(garden.length >= 120);
   assert.ok(coast[0].every(([x]) => x <= divide));
   assert.ok(coast[1].every(([x]) => x >= divide));
-  assert.ok(hills.length && hills.flat().every(([x]) => x > divide));
+  assert.ok(hills.flat().every(([x, y]) => x > divide && contains(coast[1], x, y)));
   const [x, y] = settlements.Rocks;
+  assert.ok(hills.some(line => line.every(([u]) => u < settlements["Rope tree"][0])));
+  assert.ok(hills.some(line => line.every(([u]) => u > x)));
   assert.ok(coast[1].some(([u, v]) => u === x && v === y));
   assert.ok(hills.flat().some(([u, v]) => u === x && v > settlements["Rope tree"][1] && v < y));
   assert.deepEqual(rivers, []);

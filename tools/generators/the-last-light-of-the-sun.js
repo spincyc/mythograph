@@ -97,8 +97,13 @@ function land() {
     turn: [350, 608], ride: [1066, 522], bend: [620, 699], south: [942, 864],
   };
   const { beech, fence: wait, yard, ridge, leap, fork, trees, shallows, turn, ride, bend, south } = anchors;
-  // One low crest above the yard. Only the pool in the other panel is water.
+  // The faerie goes down from the beech and returns to the crest.
   const crest = [[42, 809], [131, 801], [234, 820], ridge, [448, 818]];
+  const beechBank = [[43, 594], [79, 569], [111, 566], [145, 577], [180, 568]];
+  const rise = [[201, 757], [221, 733], [257, 716], [278, 691], [319, 680]];
+  // After the second break Alun recalls climbing the slope at the fork
+  // with Dai. The reading gives no route from the farm crest to that slope.
+  const forkSlope = [[695, 192], [746, 175], [789, 175], [820, 159], [836, 137], [856, 126]];
   const shoreline = smooth([[674, 512], [747, 429], [868, 407], [956, 251], [1152, 227],
     [1303, 312], [1351, 479], [1283, 661], [1105, 760], [943, 758], [813, 764], [682, 670]], 30, true);
   const woodlands = [
@@ -174,7 +179,7 @@ function land() {
       visit("alun/leap", "The leap", "After the archer", "After the second break · fence and path",
         "Alun has taken an unfamiliar Erling horse. He clears the fence with the archer well ahead of him."),
       visit("alun/fork", "The fork", "An afternoon with Dai", "Pursuit · branching trail",
-        "At the fork Alun remembers coming down with Dai and the cleric that afternoon. Now he rides off the path."),
+        "Where the slope meets the trail, Alun remembers climbing with Dai and coming down with the cleric that afternoon. Now he rides off the path."),
       visit("alun/trees", "Wood", "The clearing", "Pursuit · first sight of the pool",
         "Emerging from the trees he sees the other rider taking the long way round."),
       visit("alun/halt", "Shallows", "The horse stops", "Woodland pool · the shortcut",
@@ -201,9 +206,9 @@ function land() {
     ...view("", "A moonless ride",
       "The faerie rejoices at the first death. The diamond above the Cyngael returns above the mare. Alun can see the rider but cannot get past the bar in the shallows. The south bank belongs to the man he had been chasing.",
       { chart: "land", climate: "none", night: true, cartouche: [242, 48], compass: [1290, 110], panels: { x: [divide] } },
-      routes, "The farm and pool are separate sketches with north up. The paths, shore, scale, dress and staging are imagined. The diamonds identify one soul. The rays show the light of the Ride."),
+      routes, "The farm and pool are separate sketches with north up. The paths, slope contours, shore, scale, dress and staging are imagined. The diamonds identify one soul. The rays show the light of the Ride."),
     places, passages, anchors, scene,
-    land: { hills: [crest], lakes: [shoreline], forests: woodlands,
+    land: { hills: [crest, beechBank, rise, forkSlope], lakes: [shoreline], forests: woodlands,
       roads: [{ kind: "track", points: path, minZoom: 1 }] },
   };
 }

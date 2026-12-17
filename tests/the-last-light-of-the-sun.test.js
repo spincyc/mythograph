@@ -30,14 +30,24 @@ test("The sword strikes first, the axe kills first, and only the Cyngael joins t
   }
 });
 
-test("The ridge belongs to the farm and the pool separates Alun’s shortcut from the southern detour", () => {
-  const { coast, hills, lakes, rivers } = map.land;
+test("The farm ridge and the slope at Alun’s fork belong to separate sketches", () => {
+  const { hills } = map.land;
   const [divider] = map.geography.panels.x;
-  const [rx, ry] = map.places.settlements.Ridge;
+  const { Ridge: [rx, ry], Fence, "The fork": [fx, fy] } = map.places.settlements;
+  const farm = hills.filter(line => line.every(([x]) => x < divider));
+  const trail = hills.filter(line => line.every(([x]) => x > divider));
+  assert.equal(farm.length + trail.length, hills.length);
+  assert.ok(farm.length >= 3 && farm.flat().every(([, y]) => y > Fence[1]));
+  assert.ok(farm.flat().some(([x, y]) => x === rx && y === ry));
+  assert.ok(trail.some(line => line[0][0] < fx && line.at(-1)[0] > fx));
+  assert.ok(trail.flat().every(([, y]) => y < fy));
+});
+
+test("The pool separates Alun’s shortcut from the southern detour", () => {
+  const { coast, lakes, rivers } = map.land;
+  const [divider] = map.geography.panels.x;
   assert.deepEqual(coast, []);
   assert.deepEqual(rivers, []);
-  assert.ok(hills.flat().some(([x, y]) => x === rx && y === ry));
-  assert.ok(hills.flat().every(([x]) => x < divider));
   assert.equal(lakes.length, 1);
   assert.ok(lakes[0].every(([x]) => x > divider));
   const inPool = name => contains(lakes[0], ...map.places.settlements[name].slice(0, 2));

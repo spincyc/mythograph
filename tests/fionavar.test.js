@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
+const { contains } = require("../atlas/render/base");
 const { plateLimit, renderThumbSVG } = require("../tools/build");
 const [map, time, kin, voices] = require("./companion")(
   "fionavar", "fionavar", "fionavar-timeline", "fionavar-kin", "fionavar-voices",
@@ -29,6 +30,17 @@ test("Kevin turns before the warning, revealed after Dave blacks out", () => {
   const gap = map.passages.find(p => p.from === "First attack");
   assert.match(gap.break, /bearings/);
   assert.equal(gap.via, undefined);
+});
+
+test("The Latham stays in the hunt and the coastal slopes frame the bay at Anor Lisen", () => {
+  const { coast, rivers, hills } = map.land;
+  const [wood, shore] = map.geography.panels.x;
+  const [, water] = map.places.settlements["Still water"];
+  assert.equal(rivers.length, 1);
+  assert.ok(rivers[0].every(([x]) => x > wood && x < shore));
+  assert.ok(hills.flat().every(([x, y]) => x > shore && contains(coast[2], x, y)));
+  assert.ok(hills.some(line => line.every(([, y]) => y < water)));
+  assert.ok(hills.some(line => line.every(([, y]) => y > water)));
 });
 
 test("The wreck belongs to both tellings, Liranan’s reply to Paul alone", () => {

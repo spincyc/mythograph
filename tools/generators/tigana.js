@@ -280,9 +280,12 @@ function land() {
   const [cx, cy] = centre;
   const uphill = [harbour, [353, 651], hill, [554, 579], centre];
   const east = [centre, exit, [1108, 587], corner];
-  // Only the ascent from the harbour (¶23–26) carries relief. Leave the
-  // square, the window scenes and the boys' eastward street clear.
+  // Chapter 8 ¶23–26. The merchants walk on the upper verge of the hill.
+  // Its seaward end wraps around the quay. The square stays level.
   const slope = [[284, 625], [340, 610], [415, 585], [463, 570], [514, 561]];
+  const northBank = [[244, 539], [259, 517], [266, 493], [284, 474], [313, 462]];
+  const southBank = [[291, 693], [347, 681], [391, 663], [435, 636], [484, 625], [532, 606]];
+  const foot = [[288, 744], [311, 737], [342, 734], [371, 716], [396, 695]];
   const verge = slope.map(([x, y]) => [x, y-17]);
   const coast = [
     [309, -50], [314, 190], [286, 237], [279, 271], [298, 307], [293, 363],
@@ -364,7 +367,7 @@ function land() {
       routes, [extract], "A schematic of one district. Paragraphs 23–26 place the traders on the hill above the harbour. The shape of the hill, shore, street bends, window positions, architecture, spacing and costumes are imagined. Only the four merchants, the two boys and the three temples are counted. The traders are shown on approach and the boys’ route shows their departure. Their arrival at work lies beyond the passage."),
     anchors, scene: scenery,
     land: {
-      coast: [coast], hills: [slope],
+      coast: [coast], hills: [slope, northBank, southBank, foot],
       roads: [{ name: "Uphill from the harbour", points: uphill, kind: "street", minZoom: 1.75 },
         { name: "East to the corner", points: east, kind: "street", minZoom: 1.75 }],
       blocks,

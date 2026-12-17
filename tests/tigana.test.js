@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
+const { contains } = require("../atlas/render/base");
 const { renderThumbSVG, plateLimit } = require("../tools/build");
 const { loadReader, checkRoute } = require("./reader-route");
 const [land, time, family, faces] = require("./companion")(
@@ -49,11 +50,15 @@ test("Only the traders’ approach from the harbour climbs a hill", () => {
   const { coast, hills, ridges, rivers } = land.land;
   assert.ok(coast[0].some(([x, y]) => x === anchors.harbour[0] && y === anchors.harbour[1]));
   assert.equal(ridges.length + rivers.length, 0);
-  assert.equal(hills.length, 1);
-  const [slope] = hills;
+  const [slope, ...flanks] = hills;
+  assert.ok(flanks.some(line => line.every(([, y]) => y < anchors.hill[1])));
+  assert.ok(flanks.some(line => line.every(([, y]) => y > anchors.harbour[1])));
+  for (const [x, y] of hills.flat()) {
+    assert.ok(x > anchors.harbour[0] && x < anchors.square[0]);
+    assert.ok(contains(coast[0], x, y));
+  }
   assert.ok(slope[0][0] < anchors.hill[0] && slope.at(-1)[0] > anchors.hill[0]);
   for (const [i, [x, y]] of slope.entries()) {
-    assert.ok(x > anchors.harbour[0] && x < anchors.square[0]);
     if (i) assert.ok(x > slope[i-1][0] && y < slope[i-1][1]);
   }
 });
