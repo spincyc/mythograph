@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const { describe, test } = require("node:test");
 const { loadReader, checkRoute } = require("./reader-route");
 const { plateLimit, renderThumbSVG } = require("../tools/build");
+const { fitProjection } = require("../tools/fit-projection");
 
 function checkViews(views, title) {
   for (const w of views) {
@@ -48,6 +49,18 @@ describe("Fitzgerald · the exchanged cars", () => {
     assert.ok(!route.stops.includes("Queensboro Bridge"));
   });
 
+  test("The unnamed river bounds the ash heaps above the cars", () => {
+    const {coast,rivers,hills} = map.land;
+    const [divider] = map.geography.panels.y;
+    assert.equal(rivers.length,1);
+    assert.ok(hills.length);
+    const [river] = rivers;
+    assert.ok(coast.flat().some(([x,y])=>x===river.at(-1)[0] && y===river.at(-1)[1]));
+    assert.ok([...coast,...rivers,...hills].flat().every(([,y])=>y<=divider));
+    assert.match(map.books[0].limits,/river unnamed/);
+    assert.equal(map.land.ridges.length,0); // Ash heaps use the low hill symbols.
+  });
+
   test("The Cody disclosure comes late and the lost hours stay unresolved", () => {
     checkRoute(loadReader(),time,"#gatsby-shandy-timeline?event=confidence","confidence");
     const event = id=>time.geography.events.find(e=>e.id===id);
@@ -91,6 +104,25 @@ describe("Sterne · two chapters out of place", () => {
     assert.ok(route.visits.every(v=>v.refs.length>1));
     assert.match(route.visits[3].locator,/14669/);
     assert.match(route.visits[4].note,/Three single posts/);
+  });
+
+  test("The Seine meets the Marne by Paris and the rivers stay clear of the post list", () => {
+    const points = require("../data/plates/travel.json")["tristram-shandy"].places.slice(3,10);
+    const controls = points.map(([id,,,,lon,lat])=>({id,lon,lat,at:map.places.settlements[id].slice(0,2)}));
+    const fit = fitProjection({kind:"equirectangular",controls});
+    assert.ok(fit.maxResidual<0.1);
+    assert.deepEqual(fit.inversions,[]);
+    const [divider] = map.geography.panels.x;
+    const {rivers,coast} = map.land;
+    assert.ok([...rivers,...coast].flat().every(([x])=>x<=divider));
+    const [marne,seine,thames] = rivers;
+    const [x,y] = map.places.settlements.Paris;
+    assert.ok(seine.some(([a,b])=>Math.hypot(a-x,b-y)<10));
+    const [cx,cy] = marne.at(-1);
+    assert.ok(seine.some(([a,b])=>a===cx && b===cy));
+    assert.ok(thames.every(([,y])=>y<map.places.settlements.Dover[1]));
+    const {sources,routes} = map.books[0];
+    assert.ok(routes[0].visits.at(-1).refs.some(i=>sources[i].endsWith("ne_10m_rivers_lake_centerlines.geojson")));
   });
 
   test("The sermon falls twice, then the listener and reader trade places", () => {

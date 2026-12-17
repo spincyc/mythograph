@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { arc, box, group, line, place, ring, round, shape, skyline, smooth, times } = require("../kit/shapes");
 const { carriage } = require("../kit/figures");
-const { flat, shores } = require("../kit/map");
+const { flat, shores, streams } = require("../kit/map");
 const { writeSheet, writeJSON } = require("../kit/write");
 const { fitProjection } = require("../fit-projection");
 const { compile } = require("../data");
@@ -226,6 +226,50 @@ const channel = [
     [3.69,51.73], [3.73,51.74], [3.94,51.74]
   ]
 ];
+// Natural Earth 5.1.2 ne_10m_rivers_lake_centerlines, public domain.
+// kit/map.trace(file, [-.62,48.45,2.86,51.65], {reach:.01,
+//   names:["Thames","Seine","Marne"]}).rivers. Each line runs downstream.
+const waterways = [
+  [ // Marne
+    [2.86,48.93], [2.84,48.91], [2.8,48.94], [2.72,48.92], [2.77,48.9], [2.74,48.88], [2.55,48.88], [2.51,48.84],
+    [2.48,48.83], [2.52,48.81], [2.51,48.79], [2.46,48.81], [2.41,48.82]
+  ],
+  [ // Seine. Retain the Marne mouth as a common vertex after simplification.
+    [2.76,48.45], [2.76,48.48], [2.69,48.49], [2.66,48.54], [2.6,48.52], [2.54,48.55], [2.54,48.57], [2.49,48.58],
+    [2.48,48.63], [2.39,48.68], [2.44,48.74], [2.41,48.82], [2.39,48.83], [2.32,48.87], [2.24,48.83], [2.23,48.85], [2.25,48.89],
+    [2.33,48.93], [2.32,48.96], [2.25,48.94], [2.15,48.88], [2.12,48.89], [2.12,48.91], [2.18,48.98], [2.15,49],
+    [2.07,49], [2.02,48.94], [2,48.96], [2.01,48.98], [1.99,49], [1.96,49.01], [1.76,48.98], [1.7,49.01],
+    [1.62,49.02], [1.7,49.07], [1.65,49.08], [1.58,49.04], [1.55,49.05], [1.51,49.1], [1.35,49.2], [1.35,49.21],
+    [1.39,49.23], [1.38,49.25], [1.27,49.21], [1.23,49.22], [1.26,49.27], [1.25,49.31], [1.09,49.31], [1.01,49.29],
+    [0.99,49.31], [1,49.32], [1.12,49.36], [1.11,49.41], [1.09,49.44], [1.06,49.45], [1.02,49.43], [0.99,49.36],
+    [0.93,49.36], [0.91,49.39], [0.93,49.45], [0.92,49.49], [0.86,49.48], [0.87,49.43], [0.85,49.39], [0.81,49.43],
+    [0.82,49.47], [0.78,49.49], [0.76,49.52], [0.68,49.52], [0.66,49.47], [0.62,49.44], [0.57,49.44], [0.49,49.49]
+  ],
+  [ // Thames
+    [-0.62,51.5], [-0.58,51.48], [-0.58,51.45], [-0.53,51.43], [-0.47,51.39], [-0.37,51.41], [-0.32,51.4], [-0.31,51.42],
+    [-0.32,51.46], [-0.31,51.47], [-0.24,51.49], [-0.18,51.47], [-0.08,51.51], [0.05,51.49], [0.15,51.51], [0.27,51.46],
+    [0.38,51.45]
+  ],
+];
+
+// III, XCI. Tristram counts a buckle and its tongue among the fittings
+// forever in need of attention. The leather strap heads the post list.
+function buckle() {
+  const leather = "#8e412b", brass = "#d7a556";
+  return group(
+    shape([[754,67],[1298,67],[1325,84],[1298,101],[754,101]],"masonry",leather),
+    shape([[1115,69],[1140,84],[1115,99],[750,99],[750,69]],"masonry","#a65d37"),
+    [992,1010].map(x=>shape(box(x,61,9,46),"metal","#74412c")),
+    times(5,i=>shape(ring(1166+29*i,84,3),"roof","#361e16")),
+    times(5,i=>shape(ring(883+25*i,84,3),"roof","#361e16")),
+    shape([[1029,56],[1085,56],[1095,65],[1095,103],[1085,112],[1029,112]],"metal",brass),
+    shape(box(1038,65,48,38),"masonry",leather),
+    shape(ring(1058,84,4),"metal","#37261d"),
+    shape([[1026,81],[1061,81],[1065,84],[1061,87],[1026,87]],"metal",brass),
+    [786,846,1106].map(x=>shape(ring(x,84,5),"metal",brass)),
+    [73,95].map(y=>[ [758,978],[1154,1295] ].map(([x,end])=>line([[x,y],[end,y]],0.8))));
+}
+
 // Only the northern journey supplies an unbroken chain of named calls.
 // The three intermediate posts are words on the tariff, without map pins.
 function postRoad() {
@@ -234,16 +278,22 @@ function postRoad() {
   const controls = points.map(([id,,,ref,lon,lat])=>({id,lat,lon,at:projection.at(lon,lat)}));
   const fit = fitProjection({kind:"equirectangular",controls,barAtLatitude:50,scale:{distance:50,units:"km"}});
   assert.ok(fit.maxResidual < 0.1 && !fit.inversions.length);
-  const coast = shores({...projection,box:[-8,-8,1416,976]},channel);
+  const divider = 684;
+  const frame = {...projection,box:[-8,-8,divider+8,976]};
+  const coast = shores(frame,channel), rivers = streams(frame,waterways);
   const sources = [S.plate.sources[0][1],...points.map(p=>S.plate.sources[p[3]-1][1]),
-    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson"];
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson",
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson"];
   const anchors = {}, settlements = {}, roads = [], passages = [], visits = [];
   function town(key, offset, label, source, note) {
     const i = visits.length;
     const {id:name, at} = controls[i];
     anchors[key] = at;
     settlements[name] = {at,offset,major:i===0 || i===6,kind:i<3?"port":"city"};
-    visits.push({id:"post/"+key,place:name,label,...sterne(source,note),refs:i<3 ? [0,i+1,sources.length-1] : [0,i+1]});
+    const refs = [0,i+1];
+    if (i < 3) refs.push(points.length+1); // shore
+    if (key === "paris") refs.push(points.length+2); // Seine
+    visits.push({id:"post/"+key,place:name,label,...sterne(source,note),refs});
     if (!i) return;
     const {id:from,at:a} = controls[i-1];
     const mid = a.map((v,j)=>round((v+at[j])/2));
@@ -262,7 +312,7 @@ function postRoad() {
     "Three single posts follow the first stage. By the time Tristram gets here the people he wanted to see at work have gone to bed.");
   town("amiens",[16,-5],"No news of Amiens","III · XCVIII · lines 14799–14805",
     "A short list carries the reader through Ailly au clochers, Hixcourt and Pequignay to Amiens. Tristram has almost nothing to add about the town.");
-  town("paris",[17,8],"Nine at night",43,
+  town("paris",[17,-30],"Nine at night",43,
     "Three repetitions of the city’s name and the crack of a whip mark arrival. The traveller in black tells us the hour as he describes the postilion’s jacket.");
 
   // A strip measured only in the four intervals printed at III.14666–9.
@@ -271,7 +321,8 @@ function postRoad() {
   const left = 756, right = 1296, y = 371;
   const at = i => left + (right-left)*posts.slice(0,i).reduce((a,b)=>a+b,0)/total;
   const titles = {
-    "Across the Channel":[245,248,-21,21,"sea"],
+    "Across the Channel":[263,277,-21,21,"sea"],
+    "Seine":[454,741,30,19,"sea"],
     "A change of horses":[1030,174,0,26,"polity"],
     "III · XCIII · Lines 14666–14669":[1030,206,0,17,"chamber"],
     "Four stages in four lines":[1030,257,0,29,"warning"],
@@ -280,15 +331,21 @@ function postRoad() {
     "The post-chaise · III, XCI":[1054,802,0,18,"chamber"],
     "A strap, a buckle, a bolt":[1054,846,0,26,"warning"],
     "The driver must climb down again":[1054,880,0,18,"chamber"],
-    "To change horses":[297,571,0,21,"chamber"],
-    "To outrun Death":[297,607,0,24,"warning"],
-    "III · XC and XCIII":[297,637,0,16,"chamber"],
+    "To change horses":[209,380,0,21,"chamber"],
+    "To outrun Death":[209,416,0,24,"warning"],
+    "III · XC and XCIII":[209,446,0,16,"chamber"],
   };
   legs.forEach((name,i)=>titles[name[0].toUpperCase()+name.slice(1)] = [at(i),337,0,16,"chamber"]);
   titles["1½ posts"] = [(left+at(1))/2,412,0,17,"chamber"];
   titles["Three stages of one post each"] = [(at(1)+right)/2,412,0,17,"chamber"];
   const scene = group(
+    shape(box(divider-10,0,1410-divider,960),"masonry","#f8edcf"),
+    buckle(),
     posts.map((v,i)=>shape(box(at(i),y-10,at(i+1)-at(i),20),"interior",i%2?"#ac4633":"#ddba72",i%2?"diagonal":"horizontal")),
+    // Each small notch marks half a post. The rings mark actual calls.
+    times(2*total-1,i=>left+(right-left)*(i+1)/(2*total))
+      .filter(x=>!legs.some((_,i)=>at(i)===x))
+      .map(x=>line([[x,y+1],[x,y+13]],1.5)),
     legs.map((_,i)=>group(line([[at(i),y-19],[at(i),y+19]],1.7),shape(ring(at(i),y,5.5),"metal","#fff3d1"))),
     carriage(940,748,{scale:7,horses:1,tint:"#8b3e29"}),
     [[-8.5,6.2],[11.5,5]].map(([cx,r])=>line(arc(940+7*cx,748-7*r,7*r,7*r,0,360,36),4)),
@@ -298,9 +355,9 @@ function postRoad() {
     line([[711,295],[1341,295]],1.1),
     line([[1075,547],[1150,547]],1.5),line([[1044,555],[1111,555]],1),
     line([[739,618],[804,618]],1.4),line([[712,624],[796,624]],1));
-  const note = "The post road runs south to Paris. At Montreuil the prose turns into a list. Read the four lengths at right in French posts. Only the towns along the road have map positions. GeoNames supplies modern centres under CC BY 4.0. Natural Earth supplies the shore. North is up and the scale applies at 50° N.";
-  return { name:"A race with Death",note,anchors,sources,scene,land:{coast,roads},places:{settlements,titles},passages,
-    geography:{chart:"land",climate:"none",cartouche:[220,765],compass:[106,107],
+  const note = "The post road runs south to Paris on the Seine. At Montreuil the prose turns into a list. Read the four lengths at right in French posts. Each short notch marks half a post. Only the towns along the road have map positions. GeoNames supplies modern centres under CC BY 4.0. Natural Earth supplies the shore and rivers. North is up and the scale applies at 50° N.";
+  return { name:"A race with Death",note,anchors,sources,scene,land:{coast,rivers,roads},places:{settlements,titles},passages,
+    geography:{chart:"land",climate:"none",panels:{x:[divider]},cartouche:[208,793],compass:[106,134],
       scale:{...fit.scale,label:"50 km at 50° N",width:round(fit.scale.width)}},
     limits:"Gutenberg 1079, collected volume III. Straight connections show the order of calls. The precise roads, sea track and appearance of the chaise are conjectural. The four intervals in XCIII give neither hours nor modern distances. The later family walk at Auxerre belongs to another journey.",
     routes:[journey("Tristram","III · LXXXIV to C. First the crossing, then the rush south by post. Tristram gives an hour of arrival at Paris but no elapsed time for this whole trip.",visits,"#a33c2d")] };
@@ -341,11 +398,30 @@ function motor(touring) {
     ],
     shape(box(far+12,-60,8,30),"scaffold","#b2b1aa"),
     shape(ring(far+24,-48,6,8),"glass",ivory),
+    shape(box(far-37,-64,46,5),"metal","#b5a691"),
+    line([[near+20,-54],[near+20,-33],[far-44,-36],[far-44,-53]],1),
+    shape(box(near+26,-50,13,3),"metal",ivory),
     times(6,i=>line([[far-32+i*5,-51],[far-32+i*5,-43]],1.4)),
     line([[near-17,-56],[far-38,-53]],1.6),
     [near,far].map(x=>group(
       shape(ring(x,-23,23,23,22),"metal",ink),shape(ring(x,-23,16,16,22),"interior",ivory),
-      shape(ring(x,-23,6,6,12),"metal",ink),line(arc(x,-23,28,28,184,356),3.2))));
+      times(10,i=>line([6,16].map(r=>[x+r*Math.cos(i*Math.PI/5),-23+r*Math.sin(i*Math.PI/5)]),1.4)),
+      shape(ring(x,-23,6,6,12),"metal",ink),shape(ring(x,-23,3),"metal","#b5a691"),
+      line(arc(x,-23,28,28,184,356),3.2))));
+}
+
+// II. A train can wait beside the heaps while a barge goes through.
+// Show the drawbridge open and leave a break in the rails beneath it.
+function drawbridge() {
+  const beam = "#665448";
+  return group(
+    [-1,1].map(side=>place(group(
+      shape(box(18,-6,10,15),"foundation","#b39c7a","brick"),
+      shape([[25,-4],[13,-24],[8,-21],[18,-2]],"metal",beam),
+      shape(ring(21,-4,3),"metal","#e6bc71"),
+      line([[11,-22],[25,-22],[21,-6]],1.3),
+      line([[25,-22],[25,-6]],1.4)
+    ),744,476,{flip:side<0,turn:-8})));
 }
 
 function eggs() {
@@ -366,9 +442,16 @@ function eggs() {
   const head = x=>smooth([[-102,426],[-129,340],[-124,238],[-75,174],[0,151],[75,174],[124,238],[129,340],[102,426]].map(([a,b])=>[a+x,b]),16);
   const coast = [
     [[-12,223],[142,223],[210,330],[228,453],[201,565],[229,647],[220,674],[-12,674]],
-    [[323,674],[332,629],[307,535],[389,447],[501,453],[571,402],[735,448],
+    [[323,674],[332,629],[307,535],[390,415],[489,387],[590,377],[676,400],[719,435],[735,439],
       ...head(west[0]),[1046,477],...head(east[0]),[1420,432],[1420,674]],
-    [[-15,674],[1420,674],[1420,980],[-15,980]],
+  ];
+  // Nick leaves the river unnamed and never specifies the bank. Low
+  // hill symbols show the deposits of ash tipped beside the railway.
+  const rivers = [[[794,674],[779,650],[785,623],[767,608],[775,572],[751,552],
+    [746,535],[761,513],[757,501],[744,476],[744,461],[730,453],[719,435]]];
+  const hills = [
+    [[417,459],[469,451],[518,465],[570,454],[612,460],[682,441]],
+    [[492,429],[531,420],[577,423],[612,414],[667,426]],
   ];
   const passages = [], roads = [];
   function road(from,to,a,b,via) {
@@ -409,28 +492,41 @@ function eggs() {
     // The ash heaps and the advertisement sit west of the two Eggs.
     [413,647].map(x=>spectacle(x,273)),
     shape([...arc(530,277,38,33,189,351),...arc(530,277,29,24,351,189)],"metal",yellow),
-    [0,1,2].map(i=>shape([[345+51*i,451],[396+54*i,399-11*i],[454+57*i,428-17*i],[512+54*i,385+i*15],[570+66*i,452]],"foundation",["#a69b84","#8f887c","#b8aa97"][i],"diagonal")),
+    // Three overlapping deposits, with the foreground row of mounds
+    // carried by the relief itself.
+    shape([[411,443],[471,402],[498,413],[548,394],[609,442]],"foundation","#90887c","diagonal"),
+    shape([[496,443],[554,405],[573,408],[602,391],[686,443]],"foundation","#b8aa97","horizontal"),
+    shape([[454,449],[503,422],[526,425],[557,410],[611,449]],"foundation","#a69b84","diagonal"),
     skyline(38,359,150,{low:34,high:103,depth:18,step:[12,20],seed:12,tint:"#b3956b"}),
+    times(12,i=>times(3,j=>shape(box(44+12*i,330+j*14,5,8),"glass",i%3===j?"#fbde91":"#675f52"))),
     line([[204,593],[263,604],[333,592]],5),
     [215,312].map(x=>line([[x-5,596],[x-5,540],[x+5,540],[x+5,597]],2.5)),
     line([[181,581],[215,540],[265,575],[312,540],[361,577]],2.3),
     // Nick places road and rail side by side here (II, 782–784).
-    line([[492,492],[542,486],[657,489],[766,473]],2.5,"rail"),
-    times(22,i=>{const x=514+11*i;const y=x<542?486+(542-x)*.12:x<657?486+(x-542)*.026:489-(x-657)*.147;
+    line([[492,492],[542,486],[657,489],[724,479]],2.5,"rail"),
+    line([[764,473],[826,464]],2.5,"rail"),drawbridge(),
+    times(29,i=>514+11*i).filter(x=>x<717 || x>772).map(x=>{
+      const y=x<542?486+(542-x)*.12:x<657?486+(x-542)*.026:489-(x-657)*.147;
       return line([[x,y-6],[x,y+6]],1.4);}),
     shape(box(1085,332,59,8),"metal","#825434"),shape(ring(1082,336,8),"glass","#438049"),
+    // A separate paper strip for the order of the two cars.
+    shape(box(0,662,1400,298),"masonry","#f8edcf"),
     place(motor(false),320,849,{scale:1.04}),place(motor(true),1087,849,{scale:1.12}),
+    [189,893].map(x=>[0,1,2].map(i=>line([[x-59-i*18,791+i*13],[x,791+i*13]],1.2))),
+    shape([[550,787],[747,787],[740,772],[790,792],[740,812],[747,797],[550,797],[559,792]],"metal","#a66c38"),
     line([[149,856],[1235,856]],1.8),line([[262,862],[1133,862]],1));
-  return { name:"Twice at the garage",anchors,scene,passages,land:{coast,roads},
+  return { name:"Twice at the garage",anchors,scene,passages,land:{coast,rivers,hills,roads},
     note:"Start in East Egg for the drive to the Plaza. Tom first stops at Wilson’s pump in Gatsby’s car. When he stops again in the coupé, Myrtle has been killed. In the earlier drive to lunch Nick names the Queensboro Bridge. He leaves the bridge unnamed in VII.",
-    geography:{chart:"land",climate:"none",allEstimated:true,cartouche:[211,54],compass:[1298,101],panels:{y:[674]},
+    geography:{chart:"land",climate:"none",allEstimated:true,cartouche:[211,54],compass:[744,99],panels:{y:[674]},
       scale:{label:"Schematic · no distance scale"}},
     places:{settlements,titles:{
-      "Long Island Sound":[968,84,0,24,"sea"],
+      "Long Island Sound":[1070,84,0,24,"sea"],
       "Across the bay":[1047,304,90,15,"sea"],
       "Daisy’s light":[1148,380,0,17,"chamber"],
       "Eckleburg’s eyes":[550,159,0,23,"polity"],
-      "Valley of ashes":[560,373,0,22,"warning"],
+      "Valley of ashes":[537,366,0,22,"warning"],
+      "The drawbridge":[826,410,0,18,"chamber"],
+      "A foul river":[845,637,12,17,"sea"],
       "The motor road":[942,579,0,19,"chamber"],
       "Gatsby waits outside":[1220,595,0,19,"warning"],
       "VII · Lines 5194–5210":[1220,627,0,15,"chamber"],
@@ -438,7 +534,7 @@ function eggs() {
       "Nick arrives too late":[320,891,0,25,"warning"],"Gatsby says Daisy drove":[1090,891,0,25,"warning"],
       "VII · Lines 4812–4826, 5002–5010":[320,920,0,16,"chamber"],"VII · Lines 5133–5153":[1090,920,0,16,"chamber"],
     }},
-    limits:"The twin promontories, the bay, the ash heaps and the garage follow I, lines 174–209 and II, lines 782–836. Daisy’s dock follows V, lines 3210–3220. Every position, bend and skyline is schematic. The illustrated cars show the return from Manhattan, with the coupé behind. The driver on the return depends on Gatsby’s account.",
+    limits:"The twin promontories and bay follow I, lines 174–209. The ash heaps, river, drawbridge and garage follow II, lines 782–836. Nick leaves the river unnamed. Its course and the design of the bridge are guesses. Daisy’s dock follows V, lines 3210–3220. Every position, bend and skyline is schematic. The illustrated cars show the return from Manhattan, with the coupé behind. The driver on the return depends on Gatsby’s account.",
     routes:[
       journey("Nick at dinner","I · Nick drives across to the other Egg. No measured route survives.",visit,"#387351"),
       journey("Gatsby and Nick","IV · The July lunch drive names the bridge into New York. Gatsby is driving.",july,"#8c642b"),
