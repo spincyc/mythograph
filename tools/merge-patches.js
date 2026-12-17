@@ -71,7 +71,10 @@ function merge(root, patches) {
           throw Error("Missing research for " + id);
         validatePlate(evidence, id);
       }
-      if (patch.field?.[2]) checkCitation(patch.field[2]);
+      if (patch.field) {
+        checkSource(patch.field[1]);
+        if (patch.field[2]) checkCitation(patch.field[2]);
+      }
       Object.assign(row, patch);
       if (row.basis === "direct") delete row.basis;
       if (row.sheet && (row.basis || !slug.test(row.sheet) || load("data/" + row.sheet + "/map.json").companion !== group))
