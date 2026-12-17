@@ -69,7 +69,7 @@ The 203rd lands in England on 9 February. Near Reading the crowd parts for three
 
 **Design** · Set the two Teds in facing columns. A narrow central strip pairs each request with the soldiers’ response. Give the reported disappearance a hollow mark three days before the meeting. Select Speling’s explanation for choosing the team to reveal Regan’s private suspicion beside it. Keep speakers fixed.
 
-**Try it** · Selecting Jerome highlights no member of the Reading trio and shows no confirmed fate.
+**Try it** · Return to Reading after the castle sequence. Can you identify Jerome among the three Scions on the evidence available to Regan there?
 
 **Another question** · At Reading, Franken pushes closer to touch a passing Scion while the crowd gives way. In London, Speling offers no handshake. Pair the gestures to ask who can initiate contact across a divide of social rank. Scions are corporate heirs, a social category within humanity. [StoryBundle · Ironclads opening excerpt, Reading base and London boardroom](https://www.storybundle.com/books/4179)
 
@@ -107,7 +107,7 @@ In the briefing Attah confirms Hotep will join Mao and Lupé. Exceptional pay le
 
 **Design** · Draw the equatorial lift in section. An upward arrow shows the passengers’ goal. A horizontal arrow sends the crew into the heat. A dotted extension marked south shows Mao’s deduction. Select the pay offer to reveal the Estate label beside the dotted line. Keep both arrows visible.
 
-**Try it** · Searching either spelling finds one crew member. Revealing the Estate never marks the crew as having arrived.
+**Try it** · Search either spelling of Lupé. Select the pay offer to see Mao’s guess, then find the later scene that puts him at the Estate’s outer shell.
 
 **Habitats and boundaries** · Pair the old hotel view in Attah’s office photograph with the motorcade’s approach in chapter one. The Ogooué has become a road where a river ran. Label the grazers in tall grass as resembling cattle, leaving their species and wider fate open. [Solaris preview on Everand · Chapter one, Roach Hotel, motorcade and office photographs](https://www.everand.com/book/1058837244/Firewalkers-A-Climate-Crisis-Novella-by-the-British-Master-of-Science-Fiction)
 
@@ -143,9 +143,9 @@ Sir Peter expects Torquell to serve Gerald as headman. The narrator has already 
 
 **Records** · Link each son to his father. Record each prediction by speaker, addressee, position in the telling, projected role and source.
 
-**Design** · Run a solid line through the motorcade, introductions and kitchen. Above it, draw two open arcs from the moment each speaker imagines Torquell’s future. Label the tips hero and headman. Hide both forecasts to reread the same actions. Open the synopsis and review separately beyond the kitchen door.
+**Design** · Place the fathers above their sons. Break the predicted line of service at the blow in the kitchen. Compare the feast prepared for Sir Peter with the servants unpacking at Isadora’s table. Follow the general to the last speaker’s promise.
 
-**Try it** · With only the preview visible, Gerald receives the blow and neither exile nor revolutionary command appears as an event.
+**Try it** · Open the kitchen blow, the folding table and the account of a martyr. Which speaker gets to say what Torquell’s victory would mean?
 
 **Encounters and relationships** · At Roben’s camp the outlaws compete with stocked deer for scarce woodland food. Draw their shared food supply, then trace the doe and buck on the motorcade to Sir Peter’s feast. The seven outlaws are a momentary count in a changing band. [StoryBundle · Ogres opening excerpt, Roben’s camp and the deer in the kitchen](https://storybundle.com/books/3760)
 
@@ -200,9 +200,9 @@ The Rabbit community still exists when Amri scavenges for fuel. At camp she imag
 
 **Records** · Link each encounter to its source and participants. Distinguish actions, imagined voices, promises and possible roles.
 
-**Design** · Set two facing panels around Amri. On the left, three mouse tracks end at her fire, with imagined pleas in the margin. On the right, Vesten’s offer points toward her. Leave the circle for priestess open. Hide the synopsis to isolate the camp scene. Keep Amri in place as the direction of power changes.
+**Design** · Set two facing panels around Amri. On the left, three mouse tracks end at her fire, with imagined pleas in the margin. On the right, Vesten’s offer points toward her. Below, follow Guy’s voice up from his place beneath the temple. Keep Amri in sight as the direction of power changes.
 
-**Try it** · With the synopsis hidden, the Rabbit still need fuel. Restoring it never shows Amri accepting the office.
+**Try it** · Compare the pleas Amri imagines at camp with the voice she hears below the temple fifteen years later. Where does the text first show her serving as a priestess?
 
 **Encounters and relationships** · In Rabbit Scrounging, hedge roots hold the hillside fields together, so the Rabbit need fuel from elsewhere. Sketch the link between salvaged city wood, boiling water and irrigating crops. Label Rabbit as a community and leave the return of Amri’s cart unconfirmed. [Everand · The Hungry Gods, chapter 1, Rabbit Scrounging · text sample](https://www.everand.com/book/1058836874/The-Hungry-Gods-A-Post-Apocalyptic-Morality-Tale-by-the-British-Master-of-Science-Fiction)
 
@@ -234,9 +234,9 @@ Checks [10 retain · document](../../research/verification-v7/tchaikovsky.md#ter
 
 **How can Reynard Triumphant be tenth in Terrible Worlds yet second under Innovations?**
 
-Kobo and Backstory list 5 August 2027. Fantastic Fiction places the novella in Innovations. Both date and grouping remain provisional. The register cites no passage.
+Kobo lists the Solaris ebook for 5 August 2027. Backstory lists a different ISBN for the same date. Fantastic Fiction places the tenth Terrible Worlds book in Innovations, the cycle that began with The Hungry Gods. The announced date and grouping remain provisional.
 
-**Records** · Link one work to its series number and thematic group. Attach the scheduled date and ISBN 9781806493807 to the Solaris ebook. Cite each claim separately.
+**Records** · Keep Kobo’s Solaris ebook ISBN 9781806493807 separate from Backstory’s 9781806493814. Both listings give 5 August 2027. Compare the overall order with the author’s first Innovations title and the ninth book’s place in Transformations.
 
 **Design** · Set an outlined spine labelled Forthcoming after nine solid spines. Print the series number at its head and the expected date at its foot. Switch from publication order to thematic shelves. Spine 10 moves beside The Hungry Gods, keeping its number and outline.
 

@@ -1,161 +1,576 @@
 {
   "chart": "diagram",
-  "note": "How can answering one email cost a novelist more than the minutes spent typing? Each rectangle counts an hour. A dot begins a stretch of concentration. The central break divides the second strip without assigning the interruption a duration. The writer describes his own practice and gives no productivity rate.",
-  "sources": ["https://www.nealstephenson.com/why-i-am-a-bad-correspondent.html"],
+  "note": "How can answering one email cost a novelist more than the minutes spent typing? A dot begins each stretch of concentration. The zigzag separates the hours without measuring the interruption. Below, two sample calendars distribute three writing days over three weeks. The numbers illustrate the comparison. Stephenson gives no fixed day count or productivity rate.",
+  "sources": [
+    "https://www.nealstephenson.com/why-i-am-a-bad-correspondent.html",
+    "Neal Stephenson, Why I Am a Bad Correspondent (author’s web essay, undated), opening, the imagined friendship and the movie actor",
+    "Neal Stephenson, Why I Am a Bad Correspondent (author’s web essay, undated), the conference invitation and the FedEx drop box",
+    "Neal Stephenson, Why I Am a Bad Correspondent (author’s web essay, undated), four quiet hours and consecutive days",
+    "Neal Stephenson, Why I Am a Bad Correspondent (author’s web essay, undated), closing choice, daily writing and the cost of hiring staff"
+  ],
   "archetype": "board",
   "cartouche": [241, 114],
   "subtitle": "An undated essay collected in 2012",
   "spec": [
-    { "mark": "text", "at": [901, 85], "text": "The same four hours", "size": 54, "style": "title" },
+    { "mark": "text", "at": [895, 84], "text": "The same four hours", "size": 50, "style": "title" },
     {
       "mark": "text",
-      "at": [901, 142],
+      "at": [895, 138],
       "text": "How often must the novelist start again?",
       "size": 26,
       "style": "caption"
     },
     {
+      "mark": "rule",
+      "points": [[72,252], [160,252], [160,310], [72,310], [72,252], [116,286], [160,252]],
+      "tint": "teal",
+      "weight": 3
+    },
+    { "mark": "rule", "points": [[72,310], [104,278]], "tint": "teal", "weight": 2 },
+    { "mark": "rule", "points": [[160,310], [128,278]], "tint": "teal", "weight": 2 },
+    {
       "mark": "card",
-      "box": [63, 305, 353, 81],
+      "box": [178, 240, 241, 82],
+      "title": "A letter",
+      "size": 30,
+      "shape": "plain",
+      "tint": "teal",
+      "text": "A few minutes",
+      "id": "letter",
+      "name": "When a novel ends",
+      "locator": "Web essay · opening · the reader’s wish",
+      "note": "He knows the desire to write to an author from his own reading. Finishing a good book can feel like losing a correspondent. A letter offers a way to resume the conversation.",
+      "refs": [0, 1]
+    },
+    { "mark": "rule", "points": [[88,455], [80,386], [152,386], [144,455], [88,455]], "tint": "red", "weight": 3 },
+    { "mark": "rule", "points": [[73,386], [73,377], [159,377], [159,386], [73,386]], "tint": "red", "weight": 3 },
+    {
+      "mark": "rule",
+      "points": [
+        [126,377], [126.5,374.1], [127.3,369.8], [128.1,364.9], [128.9,359.9], [129.2,355.4], [129,352],
+        [126.7,348.3], [122.9,346.6], [119,346], [115,346.4], [110.9,347.9], [108,349]
+      ],
+      "tint": "red",
+      "weight": 3
+    },
+    { "mark": "rule", "points": [[106,349], [98,352]], "tint": "red", "weight": 8 },
+    {
+      "mark": "card",
+      "box": [178, 377, 241, 82],
+      "title": "A talk",
+      "size": 30,
+      "shape": "plain",
+      "tint": "red",
+      "text": "A day trip",
+      "id": "talk",
+      "name": "The public invitation",
+      "locator": "Web essay · conventions and the FedEx drop box",
+      "note": "A panel or signing sounds like a welcome addition to the occasional trip to mail a manuscript. The comparison changes when he counts how many times he must regain concentration.",
+      "refs": [0, 2]
+    },
+    {
+      "mark": "link",
+      "from": "letter",
+      "to": "talk",
+      "weight": 3,
+      "arrow": "none",
+      "tint": "ink",
+      "id": "requests",
+      "name": "A common demand",
+      "locator": "Web essay · conference invitation and email",
+      "note": "The essay puts private replies and public appearances on one scale. Both ask for direct access to the writer, even when the invitation is welcome.",
+      "refs": [0, 2],
+      "line": "dotted"
+    },
+    {
+      "mark": "card",
+      "box": [454, 182, 380, 57],
       "title": "In one stretch",
-      "size": 39,
+      "size": 31,
       "shape": "plain",
       "id": "whole",
       "name": "In one stretch",
       "locator": "Web essay · four quiet hours",
-      "note": "Stephenson describes four quiet hours as a useful resource for writing fiction.",
-      "refs": [0]
+      "note": "A single uninterrupted stretch lets him settle into the work. The four cells measure available time. They say nothing about when he begins producing finished sentences.",
+      "refs": [0, 3]
     },
-    { "mark": "text", "at": [239, 426], "text": "One start", "size": 28, "style": "heading", "tint": "teal" },
+    { "mark": "text", "at": [1110, 224], "text": "One start", "size": 21, "style": "heading", "tint": "teal" },
     {
       "mark": "shape",
-      "points": [[486,301], [677,301], [677,390], [486,390], [486,301]],
+      "points": [[486,245], [677,245], [677,300], [486,300], [486,245]],
       "fill": "teal",
       "tint": "teal",
       "weight": 2
     },
-    { "mark": "text", "at": [581.5, 357], "text": "1 hour", "size": 31, "style": "label" },
+    { "mark": "text", "at": [581.5, 283], "text": "1 hour", "size": 27, "style": "label" },
     {
       "mark": "shape",
-      "points": [[677,301], [868,301], [868,390], [677,390], [677,301]],
+      "points": [[677,245], [868,245], [868,300], [677,300], [677,245]],
       "fill": "teal",
       "tint": "teal",
       "weight": 2
     },
-    { "mark": "text", "at": [772.5, 357], "text": "1 hour", "size": 31, "style": "label" },
+    { "mark": "text", "at": [772.5, 283], "text": "1 hour", "size": 27, "style": "label" },
     {
       "mark": "shape",
-      "points": [[868,301], [1059,301], [1059,390], [868,390], [868,301]],
+      "points": [[868,245], [1059,245], [1059,300], [868,300], [868,245]],
       "fill": "teal",
       "tint": "teal",
       "weight": 2
     },
-    { "mark": "text", "at": [963.5, 357], "text": "1 hour", "size": 31, "style": "label" },
+    { "mark": "text", "at": [963.5, 283], "text": "1 hour", "size": 27, "style": "label" },
     {
       "mark": "shape",
-      "points": [[1059,301], [1250,301], [1250,390], [1059,390], [1059,301]],
+      "points": [[1059,245], [1250,245], [1250,300], [1059,300], [1059,245]],
       "fill": "teal",
       "tint": "teal",
       "weight": 2
     },
-    { "mark": "text", "at": [1154.5, 357], "text": "1 hour", "size": 31, "style": "label" },
-    { "mark": "rule", "points": [[486,284], [486,264], [1250,264], [1250,284]], "tint": "teal", "weight": 3 },
-    { "mark": "dot", "at": [486, 264], "r": 9, "shape": "circle", "tint": "teal" },
-    {
-      "mark": "text",
-      "at": [868, 239],
-      "text": "Pick up the thread",
-      "size": 23,
-      "style": "caption",
-      "tint": "teal"
-    },
+    { "mark": "text", "at": [1154.5, 283], "text": "1 hour", "size": 27, "style": "label" },
+    { "mark": "rule", "points": [[486,307], [486,322], [1250,322], [1250,307]], "tint": "teal", "weight": 3 },
+    { "mark": "dot", "at": [486, 322], "r": 9, "shape": "circle", "tint": "teal" },
     {
       "mark": "card",
-      "box": [63, 556, 353, 81],
+      "box": [454, 346, 380, 57],
       "title": "Two hours twice",
-      "size": 39,
+      "size": 31,
       "shape": "plain",
       "id": "pairs",
       "name": "Two hours twice",
       "locator": "Web essay · four quiet hours",
-      "note": "When the block is broken in two, Stephenson has to get back into the novel a second time.",
-      "refs": [0]
+      "note": "The two halves add up to four hours. Each demands a fresh start on the novel. The jagged gap leaves the length and cause of the interruption open.",
+      "refs": [0, 3]
     },
-    { "mark": "text", "at": [239, 677], "text": "Two starts", "size": 28, "style": "heading", "tint": "red" },
+    { "mark": "text", "at": [1110, 388], "text": "Two starts", "size": 21, "style": "heading", "tint": "red" },
     {
       "mark": "shape",
-      "points": [[458,552], [649,552], [649,641], [458,641], [458,552]],
+      "points": [[458,409], [649,409], [649,464], [458,464], [458,409]],
       "fill": "red",
       "tint": "red",
       "weight": 2
     },
-    { "mark": "text", "at": [553.5, 608], "text": "1 hour", "size": 31, "style": "label" },
+    { "mark": "text", "at": [553.5, 447], "text": "1 hour", "size": 27, "style": "label" },
     {
       "mark": "shape",
-      "points": [[649,552], [840,552], [840,641], [649,641], [649,552]],
+      "points": [[649,409], [840,409], [840,464], [649,464], [649,409]],
       "fill": "red",
       "tint": "red",
       "weight": 2
     },
-    { "mark": "text", "at": [744.5, 608], "text": "1 hour", "size": 31, "style": "label" },
+    { "mark": "text", "at": [744.5, 447], "text": "1 hour", "size": 27, "style": "label" },
     {
       "mark": "shape",
-      "points": [[896,552], [1087,552], [1087,641], [896,641], [896,552]],
+      "points": [[896,409], [1087,409], [1087,464], [896,464], [896,409]],
       "fill": "red",
       "tint": "red",
       "weight": 2
     },
-    { "mark": "text", "at": [991.5, 608], "text": "1 hour", "size": 31, "style": "label" },
+    { "mark": "text", "at": [991.5, 447], "text": "1 hour", "size": 27, "style": "label" },
     {
       "mark": "shape",
-      "points": [[1087,552], [1278,552], [1278,641], [1087,641], [1087,552]],
+      "points": [[1087,409], [1278,409], [1278,464], [1087,464], [1087,409]],
       "fill": "red",
       "tint": "red",
       "weight": 2
     },
-    { "mark": "text", "at": [1182.5, 608], "text": "1 hour", "size": 31, "style": "label" },
-    { "mark": "rule", "points": [[458,535], [458,515], [840,515], [840,535]], "tint": "red", "weight": 3 },
-    { "mark": "dot", "at": [458, 515], "r": 9, "shape": "circle", "tint": "red" },
-    { "mark": "text", "at": [649, 490], "text": "Pick up the thread", "size": 23, "style": "caption", "tint": "red" },
-    { "mark": "rule", "points": [[896,535], [896,515], [1278,515], [1278,535]], "tint": "red", "weight": 3 },
-    { "mark": "dot", "at": [896, 515], "r": 9, "shape": "circle", "tint": "red" },
-    { "mark": "text", "at": [1087, 490], "text": "Pick it up again", "size": 23, "style": "caption", "tint": "red" },
-    { "mark": "rule", "points": [[856,569], [880,583], [856,597], [880,611], [856,625]], "tint": "red", "weight": 4 },
-    { "mark": "rule", "points": [[79,695], [1321,695]], "weight": 1.5 },
+    { "mark": "text", "at": [1182.5, 447], "text": "1 hour", "size": 27, "style": "label" },
+    { "mark": "rule", "points": [[458,471], [458,486], [840,486], [840,471]], "tint": "red", "weight": 3 },
+    { "mark": "dot", "at": [458, 486], "r": 9, "shape": "circle", "tint": "red" },
+    { "mark": "rule", "points": [[896,471], [896,486], [1278,486], [1278,471]], "tint": "red", "weight": 3 },
+    { "mark": "dot", "at": [896, 486], "r": 9, "shape": "circle", "tint": "red" },
+    { "mark": "rule", "points": [[856,409], [880,423], [856,437], [880,451], [856,465]], "tint": "red", "weight": 4 },
+    { "mark": "rule", "points": [[70,519], [1330,519]], "weight": 1.5 },
     {
       "mark": "card",
-      "box": [70, 757, 550, 91],
+      "box": [70, 552, 363, 96],
       "title": "Before the message",
-      "size": 39,
+      "size": 30,
       "shape": "box",
       "tint": "red",
-      "text": "Anticipation alone can break concentration",
+      "text": "Expectation breaks the spell",
       "id": "anticipation",
       "name": "The cost of anticipation",
       "locator": "Web essay · four quiet hours · expected interruption",
-      "note": "Even suspecting that someone might interrupt can make it hard for Stephenson to concentrate. All four hours are still on the clock.",
-      "refs": [0]
+      "note": "Even the suspicion that someone might interrupt can keep him from working. Both strips still show four hours because this loss can occur before a minute actually goes missing.",
+      "refs": [0, 3]
     },
     {
+      "mark": "rule",
+      "points": [[487,552], [662,552], [662,647], [487,647], [487,552]],
+      "tint": "teal",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[512,572], [512,647]], "weight": 1 },
+    { "mark": "rule", "points": [[537,572], [537,647]], "weight": 1 },
+    { "mark": "rule", "points": [[562,572], [562,647]], "weight": 1 },
+    { "mark": "rule", "points": [[587,572], [587,647]], "weight": 1 },
+    { "mark": "rule", "points": [[612,572], [612,647]], "weight": 1 },
+    { "mark": "rule", "points": [[637,572], [637,647]], "weight": 1 },
+    { "mark": "rule", "points": [[487,572], [662,572]], "weight": 1.5 },
+    { "mark": "rule", "points": [[487,597], [662,597]], "weight": 1.5 },
+    { "mark": "rule", "points": [[487,622], [662,622]], "weight": 1.5 },
+    {
+      "mark": "rule",
+      "points": [
+        [517,555], [516.6,558.3], [515.4,561.1], [513.6,563.1], [511.4,564], [509.2,563.6], [507.3,562],
+        [505.8,559.5], [505.1,556.3], [505.2,553], [506,549.9], [507.6,547.6], [509.7,546.2], [511.9,546.1],
+        [514,547.2]
+      ],
+      "tint": "teal",
+      "weight": 3
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [644,555], [643.6,558.3], [642.4,561.1], [640.6,563.1], [638.4,564], [636.2,563.6], [634.3,562],
+        [632.8,559.5], [632.1,556.3], [632.2,553], [633,549.9], [634.6,547.6], [636.7,546.2], [638.9,546.1],
+        [641,547.2]
+      ],
+      "tint": "teal",
+      "weight": 3
+    },
+    { "mark": "rule", "points": [[517,584], [523,590], [532,577]], "tint": "teal", "weight": 4 },
+    { "mark": "rule", "points": [[542,584], [548,590], [557,577]], "tint": "teal", "weight": 4 },
+    { "mark": "rule", "points": [[567,584], [573,590], [582,577]], "tint": "teal", "weight": 4 },
+    {
       "mark": "card",
-      "box": [672, 757, 638, 91],
+      "box": [668, 554, 225, 95],
       "title": "A chapter across days",
-      "size": 37,
+      "size": 24,
       "shape": "plain",
       "tint": "teal",
-      "text": "Consecutive days help him hold the thread",
       "id": "chapter",
-      "name": "The larger pattern",
-      "locator": "Web essay · consecutive writing days",
-      "note": "Successive days can sustain a chapter. The same hours scattered across weeks are much less use to him. He gives neither a fixed day count nor a rate in pages.",
-      "refs": [0]
+      "name": "A chapter across days",
+      "locator": "Web essay · consecutive days and scattered hours",
+      "note": "Several days in succession, each with a quiet four hours, can yield a chapter. The calendar models three such days. The essay sets no fixed number.",
+      "refs": [0, 3]
+    },
+    {
+      "mark": "rule",
+      "points": [[921,552], [1096,552], [1096,647], [921,647], [921,552]],
+      "tint": "red",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[946,572], [946,647]], "weight": 1 },
+    { "mark": "rule", "points": [[971,572], [971,647]], "weight": 1 },
+    { "mark": "rule", "points": [[996,572], [996,647]], "weight": 1 },
+    { "mark": "rule", "points": [[1021,572], [1021,647]], "weight": 1 },
+    { "mark": "rule", "points": [[1046,572], [1046,647]], "weight": 1 },
+    { "mark": "rule", "points": [[1071,572], [1071,647]], "weight": 1 },
+    { "mark": "rule", "points": [[921,572], [1096,572]], "weight": 1.5 },
+    { "mark": "rule", "points": [[921,597], [1096,597]], "weight": 1.5 },
+    { "mark": "rule", "points": [[921,622], [1096,622]], "weight": 1.5 },
+    {
+      "mark": "rule",
+      "points": [
+        [951,555], [950.6,558.3], [949.4,561.1], [947.6,563.1], [945.4,564], [943.2,563.6], [941.3,562],
+        [939.8,559.5], [939.1,556.3], [939.2,553], [940,549.9], [941.6,547.6], [943.7,546.2], [945.9,546.1],
+        [948,547.2]
+      ],
+      "tint": "red",
+      "weight": 3
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [1078,555], [1077.6,558.3], [1076.4,561.1], [1074.6,563.1], [1072.4,564], [1070.2,563.6], [1068.3,562],
+        [1066.8,559.5], [1066.1,556.3], [1066.2,553], [1067,549.9], [1068.6,547.6], [1070.7,546.2], [1072.9,546.1],
+        [1075,547.2]
+      ],
+      "tint": "red",
+      "weight": 3
+    },
+    { "mark": "rule", "points": [[951,584], [957,590], [966,577]], "tint": "red", "weight": 4 },
+    { "mark": "rule", "points": [[951,609], [957,615], [966,602]], "tint": "red", "weight": 4 },
+    { "mark": "rule", "points": [[951,634], [957,640], [966,627]], "tint": "red", "weight": 4 },
+    {
+      "mark": "card",
+      "box": [1102, 554, 225, 95],
+      "title": "Across weeks",
+      "size": 24,
+      "shape": "plain",
+      "tint": "red",
+      "id": "weeks",
+      "name": "Across weeks",
+      "locator": "Web essay · consecutive days and scattered hours",
+      "note": "The same hours, scattered over weeks, are nearly useless to him. Read each calendar across by week. The example holds the total writing time constant.",
+      "refs": [0, 3]
     },
     {
       "mark": "text",
-      "at": [700, 905],
-      "text": "He denies withdrawing from society.",
-      "size": 22,
+      "at": [915, 690],
+      "text": "Each tick stands for a four-hour day in this example.",
+      "size": 20,
       "style": "caption"
+    },
+    { "mark": "rule", "points": [[70,718], [1330,718]], "weight": 1.5 },
+    {
+      "mark": "rule",
+      "points": [
+        [690,779], [687.4,778], [684.1,776.5], [680.1,774.8], [675.4,773], [670,771.4], [664,770], [660.3,769.4],
+        [656.3,768.7], [652,768.1], [647.5,767.5], [642.8,766.9], [637.9,766.4], [633,766], [628.1,765.6],
+        [623.3,765.3], [618.6,765.1], [614,765], [608.9,765.1], [603.5,765.3], [597.9,765.7], [592.4,766.1],
+        [586.9,766.7], [581.6,767.3], [576.8,767.8], [572.5,768.3], [568.8,768.7], [566,769], [566,865], [566,865],
+        [568.8,864.7], [572.5,864.3], [576.8,863.8], [581.6,863.3], [586.9,862.7], [592.4,862.1], [597.9,861.7],
+        [603.5,861.3], [608.9,861.1], [614,861], [618.6,861.1], [623.3,861.3], [628.1,861.6], [633,862],
+        [637.9,862.4], [642.8,862.9], [647.5,863.5], [652,864.1], [656.3,864.7], [660.3,865.4], [664,866],
+        [670,867.4], [675.4,869], [680.1,870.8], [684.1,872.5], [687.4,874], [690,875], [690,779]
+      ],
+      "tint": "teal",
+      "weight": 3
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [690,882], [687.4,881], [684.1,879.5], [680.1,877.8], [675.4,876], [670,874.4], [664,873], [660.4,872.4],
+        [656.4,871.7], [652.2,871.1], [647.8,870.5], [643.2,869.9], [638.4,869.4], [633.6,869], [628.6,868.6],
+        [623.7,868.3], [618.8,868.1], [614,868], [609.4,868], [604.5,868.2], [599.3,868.5], [594,868.8],
+        [588.7,869.2], [583.4,869.7], [578.3,870.2], [573.4,870.6], [569,871.1], [565,871.5], [561.7,871.8],
+        [559,872], [559,779]
+      ],
+      "tint": "ink",
+      "weight": 2
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [690,889], [687.4,888], [684.1,886.5], [680.1,884.8], [675.4,883], [670,881.4], [664,880], [660.4,879.4],
+        [656.4,878.7], [652.2,878.1], [647.8,877.5], [643.2,876.9], [638.4,876.4], [633.6,876], [628.6,875.6],
+        [623.7,875.3], [618.8,875.1], [614,875], [609.4,875], [604.5,875.2], [599.3,875.5], [594,875.8],
+        [588.7,876.2], [583.4,876.7], [578.3,877.2], [573.4,877.6], [569,878.1], [565,878.5], [561.7,878.8],
+        [559,879], [559,786]
+      ],
+      "tint": "ink",
+      "weight": 2
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [674,783], [671.3,782.3], [667.4,781.3], [662.9,780.1], [658.1,778.9], [653.3,777.8], [649,777],
+        [643.9,776.5], [638.6,776.2], [633.4,776.1], [629.1,776.1], [626,776]
+      ],
+      "tint": "ink",
+      "weight": 4
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [674,795], [671.8,794.3], [669.1,793.3], [665.8,792.1], [661.4,790.9], [655.9,789.8], [649,789],
+        [645.3,788.8], [640.9,788.6], [636,788.4], [630.7,788.3], [625.1,788.2], [619.3,788.2], [613.4,788.1],
+        [607.6,788.1], [602,788.1], [596.7,788.1], [591.8,788.1], [587.5,788], [583.9,788], [581,788]
+      ],
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [674,807], [671.8,806.3], [669.1,805.3], [665.7,804.1], [661.4,802.9], [655.9,801.8], [649,801],
+        [645.3,800.8], [641,800.6], [636.2,800.4], [631,800.3], [625.4,800.2], [619.7,800.2], [613.9,800.1],
+        [608.2,800.1], [602.7,800.1], [597.5,800.1], [592.7,800.1], [588.4,800], [584.8,800], [582,800]
+      ],
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [674,819], [671.8,818.3], [669.2,817.3], [665.9,816.1], [661.6,814.9], [656.1,813.8], [649,813],
+        [645.5,812.8], [641.4,812.6], [636.8,812.5], [631.7,812.3], [626.4,812.3], [620.9,812.2], [615.3,812.1],
+        [609.6,812.1], [604.1,812.1], [598.8,812.1], [593.8,812.1], [589.2,812.1], [585.2,812], [581.7,812],
+        [579,812]
+      ],
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [674,831], [671.4,830.3], [667.8,829.3], [663.5,828.1], [658.8,826.9], [653.9,825.8], [649,825],
+        [644.5,824.6], [639.4,824.3], [634.1,824.2], [628.8,824.1], [624,824.1], [620,824], [617,824]
+      ],
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [674,843], [671.8,842.3], [669.1,841.3], [665.8,840.1], [661.5,838.9], [656,837.8], [649,837],
+        [645.3,836.8], [640.8,836.6], [635.9,836.4], [630.5,836.3], [624.8,836.2], [618.9,836.2], [612.9,836.1],
+        [607.1,836.1], [601.4,836.1], [596,836.1], [591,836.1], [586.6,836], [582.9,836], [580,836]
+      ],
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [674,855], [671.7,854.3], [668.7,853.3], [665.1,852.1], [660.6,850.9], [655.3,849.8], [649,849],
+        [645.2,848.7], [640.7,848.5], [635.7,848.4], [630.3,848.3], [624.6,848.2], [618.9,848.1], [613.3,848.1],
+        [608,848.1], [603,848.1], [598.6,848.1], [594.9,848], [592,848]
+      ],
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [690,779], [692.6,778], [695.9,776.5], [699.9,774.8], [704.6,773], [710,771.4], [716,770], [719.7,769.4],
+        [723.7,768.7], [728,768.1], [732.5,767.5], [737.2,766.9], [742.1,766.4], [747,766], [751.9,765.6],
+        [756.7,765.3], [761.4,765.1], [766,765], [771.1,765.1], [776.5,765.3], [782.1,765.7], [787.6,766.1],
+        [793.1,766.7], [798.4,767.3], [803.2,767.8], [807.5,768.3], [811.2,768.7], [814,769], [814,865], [814,865],
+        [811.2,864.7], [807.5,864.3], [803.2,863.8], [798.4,863.3], [793.1,862.7], [787.6,862.1], [782.1,861.7],
+        [776.5,861.3], [771.1,861.1], [766,861], [761.4,861.1], [756.7,861.3], [751.9,861.6], [747,862],
+        [742.1,862.4], [737.2,862.9], [732.5,863.5], [728,864.1], [723.7,864.7], [719.7,865.4], [716,866],
+        [710,867.4], [704.6,869], [699.9,870.8], [695.9,872.5], [692.6,874], [690,875], [690,779]
+      ],
+      "tint": "teal",
+      "weight": 3
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [690,882], [692.6,881], [695.9,879.5], [699.9,877.8], [704.6,876], [710,874.4], [716,873], [719.6,872.4],
+        [723.6,871.7], [727.8,871.1], [732.2,870.5], [736.8,869.9], [741.6,869.4], [746.4,869], [751.4,868.6],
+        [756.3,868.3], [761.2,868.1], [766,868], [770.6,868], [775.5,868.2], [780.7,868.5], [786,868.8],
+        [791.3,869.2], [796.6,869.7], [801.7,870.2], [806.6,870.6], [811,871.1], [815,871.5], [818.3,871.8],
+        [821,872], [821,779]
+      ],
+      "tint": "ink",
+      "weight": 2
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [690,889], [692.6,888], [695.9,886.5], [699.9,884.8], [704.6,883], [710,881.4], [716,880], [719.6,879.4],
+        [723.6,878.7], [727.8,878.1], [732.2,877.5], [736.8,876.9], [741.6,876.4], [746.4,876], [751.4,875.6],
+        [756.3,875.3], [761.2,875.1], [766,875], [770.6,875], [775.5,875.2], [780.7,875.5], [786,875.8],
+        [791.3,876.2], [796.6,876.7], [801.7,877.2], [806.6,877.6], [811,878.1], [815,878.5], [818.3,878.8],
+        [821,879], [821,786]
+      ],
+      "tint": "ink",
+      "weight": 2
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [706,783], [708.7,782.3], [712.6,781.3], [717.1,780.1], [721.9,778.9], [726.7,777.8], [731,777],
+        [736.1,776.5], [741.4,776.2], [746.6,776.1], [750.9,776.1], [754,776]
+      ],
+      "tint": "ink",
+      "weight": 4
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [706,795], [708.2,794.3], [710.9,793.3], [714.3,792.1], [718.6,790.9], [724.1,789.8], [731,789],
+        [734.7,788.8], [739.1,788.6], [744,788.4], [749.3,788.3], [754.9,788.2], [760.7,788.2], [766.6,788.1],
+        [772.4,788.1], [778,788.1], [783.3,788.1], [788.2,788.1], [792.5,788], [796.1,788], [799,788]
+      ],
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [706,807], [708.2,806.3], [710.9,805.3], [714.3,804.1], [718.6,802.9], [724.1,801.8], [731,801],
+        [734.7,800.8], [739,800.6], [743.8,800.4], [749,800.3], [754.6,800.2], [760.3,800.2], [766.1,800.1],
+        [771.8,800.1], [777.3,800.1], [782.5,800.1], [787.3,800.1], [791.6,800], [795.2,800], [798,800]
+      ],
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [706,819], [708.2,818.3], [710.8,817.3], [714.1,816.1], [718.4,814.9], [723.9,813.8], [731,813],
+        [734.5,812.8], [738.6,812.6], [743.2,812.5], [748.3,812.3], [753.6,812.3], [759.1,812.2], [764.7,812.1],
+        [770.4,812.1], [775.9,812.1], [781.2,812.1], [786.2,812.1], [790.8,812.1], [794.8,812], [798.3,812],
+        [801,812]
+      ],
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [706,831], [708.6,830.3], [712.2,829.3], [716.5,828.1], [721.2,826.9], [726.1,825.8], [731,825],
+        [735.5,824.6], [740.6,824.3], [745.9,824.2], [751.2,824.1], [756,824.1], [760,824], [763,824]
+      ],
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [706,843], [708.2,842.3], [710.9,841.3], [714.2,840.1], [718.5,838.9], [724,837.8], [731,837],
+        [734.7,836.8], [739.2,836.6], [744.1,836.4], [749.5,836.3], [755.2,836.2], [761.1,836.2], [767.1,836.1],
+        [772.9,836.1], [778.6,836.1], [784,836.1], [789,836.1], [793.4,836], [797.1,836], [800,836]
+      ],
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [706,855], [708.3,854.3], [711.3,853.3], [714.9,852.1], [719.4,850.9], [724.7,849.8], [731,849],
+        [734.8,848.7], [739.3,848.5], [744.3,848.4], [749.7,848.3], [755.4,848.2], [761.1,848.1], [766.7,848.1],
+        [772,848.1], [777,848.1], [781.4,848.1], [785.1,848], [788,848]
+      ],
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "card",
+      "box": [68, 753, 449, 67],
+      "title": "Years between covers",
+      "size": 32,
+      "shape": "plain",
+      "tint": "teal",
+      "id": "cut",
+      "name": "The author and the actor",
+      "locator": "Web essay · opening · movie comparison",
+      "note": "He likens a novel to a film. Most of the labour disappears from the finished product. A reader who meets him hears an ordinary speaker without the benefit of years of revision.",
+      "refs": [0, 1]
+    },
+    {
+      "mark": "card",
+      "box": [68, 827, 449, 69],
+      "title": "Many possible readers",
+      "size": 30,
+      "shape": "plain",
+      "tint": "teal",
+      "id": "audience",
+      "name": "Who gets the result?",
+      "locator": "Web essay · what replaces the novel",
+      "note": "He thinks a book can outlast the occasion and reach more people. A reply goes to one person, and the talk reaches whoever came to hear it. The scale of that difference remains a hope.",
+      "refs": [0, 4]
+    },
+    {
+      "mark": "card",
+      "box": [868, 750, 465, 70],
+      "title": "Company after work",
+      "size": 31,
+      "shape": "plain",
+      "tint": "red",
+      "id": "company",
+      "name": "What keeps him sociable",
+      "locator": "Web essay · penultimate paragraph · daily fiction",
+      "note": "He opens by rejecting the label of recluse. Near the end he gives a reason. He finds himself easier to live with on days when he has written fiction.",
+      "refs": [0, 4]
+    },
+    {
+      "mark": "card",
+      "box": [868, 824, 465, 73],
+      "title": "An apology by form letter",
+      "size": 30,
+      "shape": "page",
+      "tint": "red",
+      "id": "apology",
+      "name": "A reply to many readers",
+      "locator": "Web essay · final paragraph · staffing and forgiveness",
+      "note": "Book sales support him without paying for staff to handle the mail. The essay itself offers one response to many readers. He ends by asking their forgiveness for the unanswered letters.",
+      "refs": [0, 4]
     }
   ]
 }

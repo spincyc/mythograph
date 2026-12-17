@@ -1,13 +1,30 @@
 {
   "chart": "diagram",
-  "note": "How can Amri be a hungry god one night and a prospective priestess later? Read towards Amri from both sides. At the fire she can spare a life or take it. After her loss a greater power can offer her what she wants. The open circle leaves her reply where the offer leaves it.",
+  "note": "How can Amri be a hungry god one night and a prospective priestess later? Read towards Amri from both sides. The broken arrow carries an imagined prayer. The ring holds open the question posed by Vesten’s offer. Read down to the temples to see who can hear a captive now. Their silhouettes and positions compare forms without mapping the city.",
   "sources": [
     "https://www.everand.com/book/1058836874/The-Hungry-Gods-A-Post-Apocalyptic-Morality-Tale-by-the-British-Master-of-Science-Fiction",
     "https://adriantchaikovsky.com/terrible-worlds-innovations.html",
-    "https://books.google.com/books?id=oB_o0AEACAAJ"
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT21&vq=sky",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT47&vq=Rabbit",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT10&vq=mice",
+    "https://books.google.com/books?id=oB_o0AEACAAJ",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT26&vq=Vesten",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT135&vq=fifteen",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT135&vq=temple",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT135&vq=Priestess",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT136&vq=temple",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT138&vq=Vesten",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT133&vq=Priestess",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT138&vq=Priestess",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT138&vq=maze",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT138&vq=suit",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT138&vq=sanctum",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT138&vq=caged",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT27&vq=Vesten",
+    "https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT139&vq=temple"
   ],
   "archetype": "board",
-  "cartouche": [700, 116],
+  "cartouche": [700, 110],
   "spec": [
     {
       "mark": "card",
@@ -27,19 +44,30 @@
       "mark": "card",
       "box": [950, 67, 406, 93],
       "title": "The loss of home",
-      "text": "The author looks beyond the camp",
+      "text": "New growth engulfs the village",
       "size": 30,
       "shape": "plain",
       "id": "loss",
-      "name": "After the loss of the Rabbit",
-      "locator": "Innovations · Amri and Guy Vesten",
-      "refs": [1],
-      "note": "Her home still needs supplies during the scavenging trip. The author’s account takes her beyond its destruction to an offer of revenge.",
+      "name": "The destruction of the village",
+      "locator": "Solaris · PT21 · the deluge of plants and PT47 · Remus speaks to Beaker",
+      "refs": [1, 2, 3],
+      "note": "Amri watches the village vanish under a rush of growth. Later Remus tells Beaker that his group is all that remains of the Rabbit. The loss of the settlement leaves people alive to tell of it.",
       "books": ["The Hungry Gods"]
     },
     {
+      "mark": "key",
+      "at": [471, 190],
+      "size": 17,
+      "columns": 2,
+      "width": 245,
+      "items": [
+        { "text": "Imagined prayer", "line": "dashed", "arrow": true, "tint": "red" },
+        { "text": "Prayer overheard", "line": "solid", "arrow": true, "tint": "red" }
+      ]
+    },
+    {
       "mark": "text",
-      "at": [280, 264],
+      "at": [254, 224],
       "text": "At camp · chapter 1",
       "size": 18,
       "style": "heading",
@@ -47,19 +75,19 @@
     },
     {
       "mark": "text",
-      "at": [1120, 264],
-      "text": "Later · the synopsis",
+      "at": [1138, 224],
+      "text": "Later · the offer",
       "size": 18,
       "style": "heading",
       "tint": "violet"
     },
-    { "mark": "rule", "points": [[75,290], [485,290]], "tint": "red", "weight": 1, "line": "solid" },
-    { "mark": "rule", "points": [[915,290], [1325,290]], "tint": "violet", "weight": 1, "line": "solid" },
+    { "mark": "rule", "points": [[64,243], [444,243]], "tint": "red", "weight": 1, "line": "solid" },
+    { "mark": "rule", "points": [[949,243], [1329,243]], "tint": "violet", "weight": 1, "line": "solid" },
     {
       "mark": "rule",
       "points": [
-        [146,397], [141,395.7], [133.8,393.9], [126,391.4], [119,388], [113.5,382.8], [108.5,376.2], [103.5,370],
-        [98,366], [91,365.3], [83.2,366.6], [76,368.7], [71,370]
+        [155,304], [150,302.7], [142.8,300.9], [135,298.4], [128,295], [122.5,289.8], [117.5,283.2], [112.5,277],
+        [107,273], [100,272.3], [92.2,273.6], [85,275.7], [80,277]
       ],
       "tint": "ink",
       "weight": 2,
@@ -68,11 +96,11 @@
     {
       "mark": "shape",
       "points": [
-        [144,397], [144.2,392.5], [145.6,386.4], [148,380.1], [151,375], [154.7,371.3], [159.1,368.2], [164.3,366],
-        [170,365], [175.2,365.1], [180.9,366], [186.9,367.4], [193,369.5], [199,372], [204.6,374.7], [211,378.1],
-        [217.4,381.8], [222.9,385.6], [226.8,389.1], [228,392], [225.5,394.8], [219.6,397.2], [211.7,399.3],
-        [203,400.9], [195,402], [188.4,402.5], [181.1,402.6], [173.6,402.4], [166.4,402], [160.1,401.5], [155,401],
-        [146.6,400.3], [144,397]
+        [153,304], [153.2,299.5], [154.6,293.4], [157,287.1], [160,282], [163.7,278.3], [168.1,275.2], [173.3,273],
+        [179,272], [184.2,272.1], [189.9,273], [195.9,274.4], [202,276.5], [208,279], [213.6,281.7], [220,285.1],
+        [226.4,288.8], [231.9,292.6], [235.8,296.1], [237,299], [234.5,301.8], [228.6,304.2], [220.7,306.3],
+        [212,307.9], [204,309], [197.4,309.5], [190.1,309.6], [182.6,309.4], [175.4,309], [169.1,308.5], [164,308],
+        [155.6,307.3], [153,304]
       ],
       "fill": "ink",
       "tint": "ink",
@@ -81,24 +109,24 @@
     {
       "mark": "shape",
       "points": [
-        [203,370], [202.9,371.6], [202.5,373.2], [201.9,374.8], [201.1,376.2], [200.1,377.5], [198.9,378.6],
-        [197.5,379.5], [196,380.2], [194.4,380.7], [192.8,381], [191.2,381], [189.6,380.7], [188,380.2],
-        [186.5,379.5], [185.1,378.6], [183.9,377.5], [182.9,376.2], [182.1,374.8], [181.5,373.2], [181.1,371.6],
-        [181,370], [181.1,368.4], [181.5,366.8], [182.1,365.2], [182.9,363.8], [183.9,362.5], [185.1,361.4],
-        [186.5,360.5], [188,359.8], [189.6,359.3], [191.2,359], [192.8,359], [194.4,359.3], [196,359.8],
-        [197.5,360.5], [198.9,361.4], [200.1,362.5], [201.1,363.8], [201.9,365.2], [202.5,366.8], [202.9,368.4],
-        [203,370]
+        [212,277], [211.9,278.6], [211.5,280.2], [210.9,281.8], [210.1,283.2], [209.1,284.5], [207.9,285.6],
+        [206.5,286.5], [205,287.2], [203.4,287.7], [201.8,288], [200.2,288], [198.6,287.7], [197,287.2],
+        [195.5,286.5], [194.1,285.6], [192.9,284.5], [191.9,283.2], [191.1,281.8], [190.5,280.2], [190.1,278.6],
+        [190,277], [190.1,275.4], [190.5,273.8], [191.1,272.2], [191.9,270.8], [192.9,269.5], [194.1,268.4],
+        [195.5,267.5], [197,266.8], [198.6,266.3], [200.2,266], [201.8,266], [203.4,266.3], [205,266.8],
+        [206.5,267.5], [207.9,268.4], [209.1,269.5], [210.1,270.8], [210.9,272.2], [211.5,273.8], [211.9,275.4],
+        [212,277]
       ],
       "fill": "paper",
       "tint": "ink",
       "weight": 2
     },
-    { "mark": "dot", "at": [210, 387], "r": 3, "tint": "ink", "shape": "circle" },
+    { "mark": "dot", "at": [219, 294], "r": 3, "tint": "ink", "shape": "circle" },
     {
       "mark": "rule",
       "points": [
-        [273,452], [268,450.7], [260.8,448.9], [253,446.4], [246,443], [240.5,437.8], [235.5,431.2], [230.5,425],
-        [225,421], [218,420.3], [210.2,421.6], [203,423.7], [198,425]
+        [256,366], [251,364.7], [243.8,362.9], [236,360.4], [229,357], [223.5,351.8], [218.5,345.2], [213.5,339],
+        [208,335], [201,334.3], [193.2,335.6], [186,337.7], [181,339]
       ],
       "tint": "ink",
       "weight": 2,
@@ -107,11 +135,11 @@
     {
       "mark": "shape",
       "points": [
-        [271,452], [271.2,447.5], [272.6,441.4], [275,435.1], [278,430], [281.7,426.3], [286.1,423.2], [291.3,421],
-        [297,420], [302.2,420.1], [307.9,421], [313.9,422.4], [320,424.5], [326,427], [331.6,429.7], [338,433.1],
-        [344.4,436.8], [349.9,440.6], [353.8,444.1], [355,447], [352.5,449.8], [346.6,452.2], [338.7,454.3],
-        [330,455.9], [322,457], [315.4,457.5], [308.1,457.6], [300.6,457.4], [293.4,457], [287.1,456.5], [282,456],
-        [273.6,455.3], [271,452]
+        [254,366], [254.2,361.5], [255.6,355.4], [258,349.1], [261,344], [264.7,340.3], [269.1,337.2], [274.3,335],
+        [280,334], [285.2,334.1], [290.9,335], [296.9,336.4], [303,338.5], [309,341], [314.6,343.7], [321,347.1],
+        [327.4,350.8], [332.9,354.6], [336.8,358.1], [338,361], [335.5,363.8], [329.6,366.2], [321.7,368.3],
+        [313,369.9], [305,371], [298.4,371.5], [291.1,371.6], [283.6,371.4], [276.4,371], [270.1,370.5], [265,370],
+        [256.6,369.3], [254,366]
       ],
       "fill": "ink",
       "tint": "ink",
@@ -120,24 +148,24 @@
     {
       "mark": "shape",
       "points": [
-        [330,425], [329.9,426.6], [329.5,428.2], [328.9,429.8], [328.1,431.2], [327.1,432.5], [325.9,433.6],
-        [324.5,434.5], [323,435.2], [321.4,435.7], [319.8,436], [318.2,436], [316.6,435.7], [315,435.2],
-        [313.5,434.5], [312.1,433.6], [310.9,432.5], [309.9,431.2], [309.1,429.8], [308.5,428.2], [308.1,426.6],
-        [308,425], [308.1,423.4], [308.5,421.8], [309.1,420.2], [309.9,418.8], [310.9,417.5], [312.1,416.4],
-        [313.5,415.5], [315,414.8], [316.6,414.3], [318.2,414], [319.8,414], [321.4,414.3], [323,414.8],
-        [324.5,415.5], [325.9,416.4], [327.1,417.5], [328.1,418.8], [328.9,420.2], [329.5,421.8], [329.9,423.4],
-        [330,425]
+        [313,339], [312.9,340.6], [312.5,342.2], [311.9,343.8], [311.1,345.2], [310.1,346.5], [308.9,347.6],
+        [307.5,348.5], [306,349.2], [304.4,349.7], [302.8,350], [301.2,350], [299.6,349.7], [298,349.2],
+        [296.5,348.5], [295.1,347.6], [293.9,346.5], [292.9,345.2], [292.1,343.8], [291.5,342.2], [291.1,340.6],
+        [291,339], [291.1,337.4], [291.5,335.8], [292.1,334.2], [292.9,332.8], [293.9,331.5], [295.1,330.4],
+        [296.5,329.5], [298,328.8], [299.6,328.3], [301.2,328], [302.8,328], [304.4,328.3], [306,328.8],
+        [307.5,329.5], [308.9,330.4], [310.1,331.5], [311.1,332.8], [311.9,334.2], [312.5,335.8], [312.9,337.4],
+        [313,339]
       ],
       "fill": "paper",
       "tint": "ink",
       "weight": 2
     },
-    { "mark": "dot", "at": [337, 442], "r": 3, "tint": "ink", "shape": "circle" },
+    { "mark": "dot", "at": [320, 356], "r": 3, "tint": "ink", "shape": "circle" },
     {
       "mark": "rule",
       "points": [
-        [139,513], [134,511.7], [126.8,509.9], [119,507.4], [112,504], [106.5,498.8], [101.5,492.2], [96.5,486],
-        [91,482], [84,481.3], [76.2,482.6], [69,484.7], [64,486]
+        [132,422], [127,420.7], [119.8,418.9], [112,416.4], [105,413], [99.5,407.8], [94.5,401.2], [89.5,395],
+        [84,391], [77,390.3], [69.2,391.6], [62,393.7], [57,395]
       ],
       "tint": "ink",
       "weight": 2,
@@ -146,11 +174,11 @@
     {
       "mark": "shape",
       "points": [
-        [137,513], [137.2,508.5], [138.6,502.4], [141,496.1], [144,491], [147.7,487.3], [152.1,484.2], [157.3,482],
-        [163,481], [168.2,481.1], [173.9,482], [179.9,483.4], [186,485.5], [192,488], [197.6,490.7], [204,494.1],
-        [210.4,497.8], [215.9,501.6], [219.8,505.1], [221,508], [218.5,510.8], [212.6,513.2], [204.7,515.3],
-        [196,516.9], [188,518], [181.4,518.5], [174.1,518.6], [166.6,518.4], [159.4,518], [153.1,517.5], [148,517],
-        [139.6,516.3], [137,513]
+        [130,422], [130.2,417.5], [131.6,411.4], [134,405.1], [137,400], [140.7,396.3], [145.1,393.2], [150.3,391],
+        [156,390], [161.2,390.1], [166.9,391], [172.9,392.4], [179,394.5], [185,397], [190.6,399.7], [197,403.1],
+        [203.4,406.8], [208.9,410.6], [212.8,414.1], [214,417], [211.5,419.8], [205.6,422.2], [197.7,424.3],
+        [189,425.9], [181,427], [174.4,427.5], [167.1,427.6], [159.6,427.4], [152.4,427], [146.1,426.5], [141,426],
+        [132.6,425.3], [130,422]
       ],
       "fill": "ink",
       "tint": "ink",
@@ -159,22 +187,22 @@
     {
       "mark": "shape",
       "points": [
-        [196,486], [195.9,487.6], [195.5,489.2], [194.9,490.8], [194.1,492.2], [193.1,493.5], [191.9,494.6],
-        [190.5,495.5], [189,496.2], [187.4,496.7], [185.8,497], [184.2,497], [182.6,496.7], [181,496.2],
-        [179.5,495.5], [178.1,494.6], [176.9,493.5], [175.9,492.2], [175.1,490.8], [174.5,489.2], [174.1,487.6],
-        [174,486], [174.1,484.4], [174.5,482.8], [175.1,481.2], [175.9,479.8], [176.9,478.5], [178.1,477.4],
-        [179.5,476.5], [181,475.8], [182.6,475.3], [184.2,475], [185.8,475], [187.4,475.3], [189,475.8],
-        [190.5,476.5], [191.9,477.4], [193.1,478.5], [194.1,479.8], [194.9,481.2], [195.5,482.8], [195.9,484.4],
-        [196,486]
+        [189,395], [188.9,396.6], [188.5,398.2], [187.9,399.8], [187.1,401.2], [186.1,402.5], [184.9,403.6],
+        [183.5,404.5], [182,405.2], [180.4,405.7], [178.8,406], [177.2,406], [175.6,405.7], [174,405.2],
+        [172.5,404.5], [171.1,403.6], [169.9,402.5], [168.9,401.2], [168.1,399.8], [167.5,398.2], [167.1,396.6],
+        [167,395], [167.1,393.4], [167.5,391.8], [168.1,390.2], [168.9,388.8], [169.9,387.5], [171.1,386.4],
+        [172.5,385.5], [174,384.8], [175.6,384.3], [177.2,384], [178.8,384], [180.4,384.3], [182,384.8],
+        [183.5,385.5], [184.9,386.4], [186.1,387.5], [187.1,388.8], [187.9,390.2], [188.5,391.8], [188.9,393.4],
+        [189,395]
       ],
       "fill": "paper",
       "tint": "ink",
       "weight": 2
     },
-    { "mark": "dot", "at": [203, 503], "r": 3, "tint": "ink", "shape": "circle" },
+    { "mark": "dot", "at": [196, 412], "r": 3, "tint": "ink", "shape": "circle" },
     {
       "mark": "card",
-      "box": [61, 541, 283, 88],
+      "box": [64, 435, 282, 84],
       "title": "Three mice",
       "text": "Amri imagines their pleas",
       "size": 32,
@@ -182,20 +210,20 @@
       "id": "mice",
       "name": "The mice at camp",
       "locator": "Solaris · chapter 1 · Rabbit Scrounging · the three mice",
-      "refs": [0],
-      "note": "Amri imagines the mice asking to be spared. Their plea comes from her imagination. She eats them.",
+      "refs": [0, 4],
+      "note": "Amri imagines the mice asking to be spared for the sake of their dependants. She has left home to provide for her own people. She eats them.",
       "books": ["The Hungry Gods"]
     },
     {
       "mark": "shape",
       "points": [
-        [897,501], [894.8,530.4], [888.2,559.1], [877.5,586.5], [862.8,612], [844.4,635], [822.8,655],
-        [798.5,671.6], [772,684.4], [743.8,693.1], [714.7,697.4], [685.3,697.4], [656.2,693.1], [628,684.4],
-        [601.5,671.6], [577.2,655], [555.6,635], [537.2,612], [522.5,586.5], [511.8,559.1], [505.2,530.4],
-        [503,501], [505.2,471.6], [511.8,442.9], [522.5,415.5], [537.2,390], [555.6,367], [577.2,347],
-        [601.5,330.4], [628,317.6], [656.2,308.9], [685.3,304.6], [714.7,304.6], [743.8,308.9], [772,317.6],
-        [798.5,330.4], [822.8,347], [844.4,367], [862.8,390], [877.5,415.5], [888.2,442.9], [894.8,471.6],
-        [897,501]
+        [885,409], [882.9,436.6], [876.8,463.5], [866.7,489.3], [852.9,513.2], [835.6,534.8], [815.3,553.6],
+        [792.5,569.2], [767.6,581.2], [741.2,589.4], [713.8,593.5], [686.2,593.5], [658.8,589.4], [632.4,581.2],
+        [607.5,569.2], [584.7,553.6], [564.4,534.8], [547.1,513.2], [533.3,489.3], [523.2,463.5], [517.1,436.6],
+        [515,409], [517.1,381.4], [523.2,354.5], [533.3,328.7], [547.1,304.8], [564.4,283.2], [584.7,264.4],
+        [607.5,248.8], [632.4,236.8], [658.8,228.6], [686.2,224.5], [713.8,224.5], [741.2,228.6], [767.6,236.8],
+        [792.5,248.8], [815.3,264.4], [835.6,283.2], [852.9,304.8], [866.7,328.7], [876.8,354.5], [882.9,381.4],
+        [885,409]
       ],
       "fill": "paper",
       "tint": "red",
@@ -204,12 +232,12 @@
     {
       "mark": "shape",
       "points": [
-        [700,502], [684.6,500.9], [671.4,494.9], [663.6,487.4], [657.1,477.3], [653.8,464.6], [654.8,451.1],
-        [658.1,434.6], [662.3,419.7], [665.9,410.7], [671.6,418.9], [675.8,428.9], [675.6,419.9], [674.3,404.6],
-        [675.8,388.7], [680.8,375.9], [688.2,361.4], [695.6,349.4], [700.6,344.2], [701.3,351.2], [699.2,367.7],
-        [700,384.3], [706.9,400.1], [716.7,415.9], [725.3,425], [734.2,415.2], [739.6,404.7], [739.6,412.3],
-        [737.7,426.1], [737.4,438.8], [743.9,451.5], [749,463.5], [745.3,478.7], [735.8,492.1], [725.2,497.4],
-        [712.2,500.7], [700,502]
+        [700,415], [684.8,414], [671.9,408], [664.3,400.6], [657.8,390.7], [654.6,378.3], [655.6,365],
+        [658.9,348.9], [663,334.2], [666.5,325.4], [672.1,333.4], [676.2,343.2], [676.1,334.4], [674.8,319.3],
+        [676.2,303.8], [681.2,291.2], [688.4,277], [695.6,265.2], [700.5,260], [701.3,267], [699.2,283.2],
+        [700,299.4], [706.8,314.9], [716.4,330.5], [724.8,339.4], [733.5,329.8], [738.9,319.4], [738.9,327],
+        [737,340.4], [736.7,352.9], [743.1,365.4], [748.1,377.2], [744.5,392.2], [735.1,405.3], [724.8,410.5],
+        [712,413.7], [700,415]
       ],
       "fill": "orange",
       "tint": "red",
@@ -218,10 +246,10 @@
     {
       "mark": "shape",
       "points": [
-        [700,497.6], [688.7,495.1], [679.1,488.3], [672.7,478.7], [670.9,466.3], [674.9,453.9], [681.7,440.3],
-        [686.8,433.3], [687.2,447.5], [687.9,459.1], [691.7,449.2], [697.1,431.6], [702.6,414.4], [706.6,405.2],
-        [708.1,410.4], [707.9,425.4], [709.4,439.3], [718.6,452.2], [727,463.5], [727,474.9], [722,485],
-        [712,493.2], [700,497.6]
+        [700,410.7], [688.9,408.2], [679.5,401.5], [673.2,392.2], [671.4,379.9], [675.4,367.8], [682,354.4],
+        [687,347.5], [687.4,361.5], [688.1,372.9], [691.9,363.1], [697.2,345.9], [702.6,329], [706.5,320],
+        [708,325.1], [707.8,339.8], [709.2,353.4], [718.3,366.1], [726.5,377.2], [726.5,388.4], [721.6,398.3],
+        [711.8,406.4], [700,410.7]
       ],
       "fill": "gold",
       "tint": "orange",
@@ -229,10 +257,10 @@
     },
     {
       "mark": "card",
-      "box": [563, 525, 274, 92],
+      "box": [562, 432, 276, 90],
       "title": "Amri",
       "text": "A hungry god to the mice",
-      "size": 46,
+      "size": 44,
       "shape": "plain",
       "id": "amri",
       "name": "Amri at the fire",
@@ -243,8 +271,8 @@
     },
     {
       "mark": "link",
-      "from": [348, 471],
-      "to": [495, 471],
+      "from": [353, 391],
+      "to": [508, 391],
       "tint": "red",
       "weight": 3,
       "arrow": "end",
@@ -261,7 +289,7 @@
     },
     {
       "mark": "card",
-      "box": [1034, 337, 320, 112],
+      "box": [1021, 271, 320, 94],
       "title": "Guy Vesten",
       "text": "A fallen god wants followers",
       "size": 31,
@@ -269,23 +297,23 @@
       "tint": "violet",
       "id": "vesten",
       "name": "Guy Vesten",
-      "locator": "Innovations · Amri and Guy Vesten and Solaris description",
-      "refs": [1, 2],
-      "note": "Vesten offers revenge. He needs someone who can serve him, and he holds out a place for Amri as a priestess.",
+      "locator": "Innovations · Amri and Guy Vesten and Solaris · PT26 · the introduction",
+      "refs": [1, 5, 6],
+      "note": "Vesten says he came from space. Amri has little more idea what this means than he has of the word Rabbit. The prospect of revenge gives them a reason to work together.",
       "books": ["The Hungry Gods"]
     },
     {
       "mark": "link",
       "from": "vesten",
-      "to": [904, 517],
+      "to": [894, 429],
       "tint": "violet",
-      "weight": 6,
+      "weight": 5,
       "arrow": "end",
       "bend": "arc",
-      "via": [[1081,507]],
+      "via": [[1041,428]],
       "label": "Revenge",
       "side": "below",
-      "size": 27,
+      "size": 26,
       "id": "revenge",
       "name": "Vesten’s promise",
       "locator": "Innovations · Amri and Guy Vesten",
@@ -295,8 +323,8 @@
     },
     {
       "mark": "dot",
-      "at": [1129, 732],
-      "r": 112,
+      "at": [1203, 512],
+      "r": 100,
       "tint": "violet",
       "shape": "ring",
       "id": "priestess",
@@ -306,13 +334,13 @@
       "note": "The offer would put Amri in service to a power greater than herself. The synopsis leaves her answer open.",
       "books": ["The Hungry Gods"]
     },
-    { "mark": "text", "at": [1129, 744], "text": "Priestess?", "size": 34, "style": "label", "tint": "violet" },
+    { "mark": "text", "at": [1203, 522], "text": "Priestess?", "size": 31, "style": "label", "tint": "violet" },
     {
       "mark": "card",
-      "box": [66, 696, 409, 119],
+      "box": [72, 540, 392, 90],
       "title": "City wood",
       "text": "For boiling water and tending crops",
-      "size": 30,
+      "size": 28,
       "shape": "page",
       "tint": "gold",
       "id": "wood",
@@ -322,13 +350,319 @@
       "note": "Scavenged wood might let the Rabbit boil water and irrigate crops. The camp scene gives no assurance her cart will make it home.",
       "books": ["The Hungry Gods"]
     },
+    { "mark": "rule", "points": [[61,665], [420,665]], "tint": "violet", "weight": 2, "line": "solid" },
+    { "mark": "rule", "points": [[980,665], [1338,665]], "tint": "violet", "weight": 2, "line": "solid" },
     {
       "mark": "text",
-      "at": [700, 884],
-      "text": "Who can answer a prayer?",
-      "size": 37,
-      "style": "caption",
-      "tint": "red"
+      "at": [700, 672],
+      "text": "Fifteen years on · the priestess hears a plea",
+      "size": 18,
+      "style": "heading",
+      "tint": "violet"
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [104,791], [135,757], [160,747], [179,708], [195,695], [207,708], [223,747], [244,761], [268,791],
+        [104,791]
+      ],
+      "fill": "gold",
+      "tint": "gold",
+      "weight": 3,
+      "id": "spire",
+      "name": "The insect god’s spire",
+      "locator": "Solaris · PT135 · the temple precinct fifteen years later",
+      "refs": [7, 8],
+      "note": "A spire survives the insect god. Channels cut into the paving radiate from the building. The god’s messengers still run through them.",
+      "books": ["The Hungry Gods"]
+    },
+    { "mark": "rule", "points": [[145.5,792], [104,816]], "tint": "gold", "weight": 2, "line": "solid" },
+    { "mark": "rule", "points": [[162,792], [137,816]], "tint": "gold", "weight": 2, "line": "solid" },
+    { "mark": "rule", "points": [[178.5,792], [170,816]], "tint": "gold", "weight": 2, "line": "solid" },
+    { "mark": "rule", "points": [[195,792], [203,816]], "tint": "gold", "weight": 2, "line": "solid" },
+    { "mark": "rule", "points": [[211.5,792], [236,816]], "tint": "gold", "weight": 2, "line": "solid" },
+    { "mark": "rule", "points": [[228,792], [269,816]], "tint": "gold", "weight": 2, "line": "solid" },
+    {
+      "mark": "card",
+      "box": [66, 823, 255, 86],
+      "title": "Insect god",
+      "text": "Channels in the paving",
+      "size": 25,
+      "shape": "plain",
+      "id": "robes",
+      "name": "The priestess’s robe",
+      "locator": "Solaris · PT135 · after the ceremony",
+      "refs": [9],
+      "note": "Amri looks regal until she stands up. The costume hangs loose on her small frame. Assistants put it away for her. She has come far from her place at the bottom of the Rabbit.",
+      "books": ["The Hungry Gods"]
+    },
+    {
+      "mark": "shape",
+      "points": [[364,726], [477,726], [477,807], [364,807], [364,726]],
+      "fill": "blue",
+      "tint": "blue",
+      "weight": 2,
+      "id": "plastics",
+      "name": "The god of plastics",
+      "locator": "Solaris · PT136 · the other temples",
+      "refs": [10],
+      "note": "A transparent box marks the god of plastics. Beside it in the description are a sealed stone building and a garden. Each form tells a different story about the power it honours.",
+      "books": ["The Hungry Gods"]
+    },
+    {
+      "mark": "rule",
+      "points": [[364,726], [384,708], [497,708], [497,789], [477,807]],
+      "tint": "blue",
+      "weight": 2,
+      "line": "solid"
+    },
+    { "mark": "rule", "points": [[477,726], [497,708]], "tint": "blue", "weight": 2, "line": "solid" },
+    { "mark": "rule", "points": [[384,708], [384,789], [497,789]], "tint": "blue", "weight": 1.5, "line": "dashed" },
+    { "mark": "rule", "points": [[364,807], [384,789]], "tint": "blue", "weight": 1.5, "line": "dashed" },
+    { "mark": "text", "at": [430, 861], "text": "Plastics god", "size": 25, "style": "label", "tint": "blue" },
+    { "mark": "text", "at": [430, 892], "text": "Clear walls", "size": 20, "style": "caption", "tint": "ink" },
+    {
+      "mark": "shape",
+      "points": [[565,804], [585,793], [658,800], [702,787], [753,807], [724,814], [590,814], [565,804]],
+      "fill": "green",
+      "tint": "green",
+      "weight": 2,
+      "id": "garden",
+      "name": "A garden for the plant god",
+      "locator": "Solaris · PT136 · Failboy’s experiments",
+      "refs": [10],
+      "note": "The plant god’s temple is a garden of young trees, unfamiliar flowers and fungi. What destroyed Amri’s village has become an object of curiosity for Failboy.",
+      "books": ["The Hungry Gods"]
+    },
+    { "mark": "rule", "points": [[607,805], [607,753.8]], "tint": "green", "weight": 3, "line": "solid" },
+    {
+      "mark": "shape",
+      "points": [
+        [607,778.3], [605.3,777.9], [602.5,776.4], [599,774.2], [595.3,771.5], [591.6,768.7], [588.4,765.9],
+        [586,763.6], [583,759.6], [580.9,755.5], [580.1,752], [581,750.4], [583,750.6], [586.3,751.6],
+        [590.3,753.3], [594.4,755.4], [598.2,757.8], [601,760.2], [603.5,763.8], [605.7,768.4], [607.2,773],
+        [607.8,776.6], [607,778.3]
+      ],
+      "fill": "green",
+      "tint": "green",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [607,778.3], [608.7,777.9], [611.5,776.4], [615,774.2], [618.7,771.5], [622.4,768.7], [625.6,765.9],
+        [628,763.6], [631,759.6], [633.1,755.5], [633.9,752], [633,750.4], [631,750.6], [627.7,751.6],
+        [623.7,753.3], [619.6,755.4], [615.8,757.8], [613,760.2], [610.5,763.8], [608.3,768.4], [606.8,773],
+        [606.2,776.6], [607,778.3]
+      ],
+      "fill": "green",
+      "tint": "green",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [607,757.7], [604.3,756.3], [601.4,752.7], [599,748.2], [598,744], [599,739.4], [601.4,734.1],
+        [604.3,729.8], [607,728], [609.7,729.8], [612.6,734.1], [615,739.4], [616,744], [615,748.2], [612.6,752.7],
+        [609.7,756.3], [607,757.7]
+      ],
+      "fill": "green",
+      "tint": "green",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[663,805], [663,731.4]], "tint": "green", "weight": 3, "line": "solid" },
+    {
+      "mark": "shape",
+      "points": [
+        [663,769.9], [661.6,769.5], [659.3,767.7], [656.4,764.9], [653.2,761.4], [649.9,757.6], [646.8,753.6],
+        [644,749.9], [642,746.8], [640,742.8], [638.2,738.4], [636.9,734], [636.2,730.2], [636.2,727.4], [637,726],
+        [638.7,726.2], [641.3,727.4], [644.6,729.4], [648.1,732], [651.6,735], [654.7,738.2], [657,741.4],
+        [658.6,744.7], [660.1,748.8], [661.5,753.4], [662.6,758.1], [663.3,762.4], [663.7,766.1], [663.6,768.7],
+        [663,769.9]
+      ],
+      "fill": "green",
+      "tint": "green",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [663,769.9], [664.4,769.5], [666.7,767.7], [669.6,764.9], [672.8,761.4], [676.1,757.6], [679.2,753.6],
+        [682,749.9], [684,746.8], [686,742.8], [687.8,738.4], [689.1,734], [689.8,730.2], [689.8,727.4], [689,726],
+        [687.3,726.2], [684.7,727.4], [681.4,729.4], [677.9,732], [674.4,735], [671.3,738.2], [669,741.4],
+        [667.4,744.7], [665.9,748.8], [664.5,753.4], [663.4,758.1], [662.7,762.4], [662.3,766.1], [662.4,768.7],
+        [663,769.9]
+      ],
+      "fill": "green",
+      "tint": "green",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [663,737.6], [660.9,735.9], [658.5,731.8], [656.3,726.3], [654.6,720.6], [654,716], [655,710.9],
+        [657.4,705.7], [660.3,701.6], [663,700], [665.7,701.6], [668.6,705.7], [671,710.9], [672,716],
+        [671.4,720.6], [669.7,726.3], [667.5,731.8], [665.1,735.9], [663,737.6]
+      ],
+      "fill": "green",
+      "tint": "green",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[706,809], [706,762.6]], "tint": "green", "weight": 3, "line": "solid" },
+    {
+      "mark": "shape",
+      "points": [
+        [706,784.1], [704.3,783.8], [701.5,782.5], [698,780.5], [694.3,778.2], [690.6,775.6], [687.4,773.2],
+        [685,771.2], [682,767.7], [679.9,764.1], [679.1,761], [680,759.6], [682,759.8], [685.3,760.7],
+        [689.3,762.2], [693.4,764], [697.2,766.1], [700,768.2], [702.5,771.4], [704.7,775.4], [706.2,779.5],
+        [706.8,782.6], [706,784.1]
+      ],
+      "fill": "green",
+      "tint": "green",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [706,784.1], [707.7,783.8], [710.5,782.5], [714,780.5], [717.7,778.2], [721.4,775.6], [724.6,773.2],
+        [727,771.2], [730,767.7], [732.1,764.1], [732.9,761], [732,759.6], [730,759.8], [726.7,760.7],
+        [722.7,762.2], [718.6,764], [714.8,766.1], [712,768.2], [709.5,771.4], [707.3,775.4], [705.8,779.5],
+        [705.2,782.6], [706,784.1]
+      ],
+      "fill": "green",
+      "tint": "green",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [706,766], [703.3,764.8], [700.4,761.8], [698,757.9], [697,754], [698,749.5], [700.4,744.2], [703.3,739.8],
+        [706,738], [708.7,739.8], [711.6,744.2], [714,749.5], [715,754], [714,757.9], [711.6,761.8], [708.7,764.8],
+        [706,766]
+      ],
+      "fill": "green",
+      "tint": "green",
+      "weight": 2
+    },
+    { "mark": "text", "at": [658, 861], "text": "Plant god", "size": 25, "style": "label", "tint": "green" },
+    { "mark": "text", "at": [658, 892], "text": "A garden", "size": 20, "style": "caption", "tint": "ink" },
+    {
+      "mark": "shape",
+      "points": [[799,784], [799,726], [896,695], [993,726], [993,784], [799,784]],
+      "fill": "violet",
+      "tint": "violet",
+      "weight": 3,
+      "id": "stone",
+      "name": "The good god’s stone temple",
+      "locator": "Solaris · PT136 · the mausoleum and PT138 · Guy’s approval",
+      "refs": [10, 11],
+      "note": "Vesten liked the imposing front of his windowless monument. He even approved the labyrinth beneath it. The shape here is a cutaway to show what a visitor cannot see.",
+      "books": ["The Hungry Gods"]
+    },
+    { "mark": "rule", "points": [[795,729], [997,729]], "tint": "violet", "weight": 3, "line": "solid" },
+    {
+      "mark": "card",
+      "box": [806, 733, 179, 48],
+      "title": "Amri",
+      "size": 26,
+      "shape": "plain",
+      "tint": "violet",
+      "id": "office",
+      "name": "High priestess",
+      "locator": "Solaris · PT133 · Guy’s plan and PT138 · the delegations",
+      "refs": [12, 13],
+      "note": "Guy imagines a clergy to screen his calls. When delegations come looking for divine wisdom, Amri goes to listen in the lowest sanctuary. She knows how much of her office is theatre and still believes in it.",
+      "books": ["The Hungry Gods"]
+    },
+    {
+      "mark": "shape",
+      "points": [[789,784], [1003,784], [1003,895], [789,895], [789,784]],
+      "fill": "paper",
+      "tint": "violet",
+      "weight": 2,
+      "id": "maze",
+      "name": "Beneath the temple",
+      "locator": "Solaris · PT138 · the suit and the seizure",
+      "refs": [14, 15],
+      "note": "Amri recalls separating Guy from his suit. He fought when Beaker and the others seized him. The drawing symbolises his imprisonment. The layout of the passages is unknown.",
+      "books": ["The Hungry Gods"]
+    },
+    {
+      "mark": "rule",
+      "points": [[802,798], [908,798], [908,815], [819,815], [819,852], [803,852], [803,827]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[923,798], [989,798], [989,847], [972,847], [972,814], [940,814]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[805,871], [836,871], [836,833], [954,833], [954,865], [989,865], [989,880]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    {
+      "mark": "card",
+      "box": [844, 837, 103, 49],
+      "title": "Guy",
+      "size": 24,
+      "shape": "plain",
+      "id": "captive",
+      "name": "The captive god",
+      "locator": "Solaris · PT138 · the voice from below",
+      "refs": [16],
+      "note": "Guy begs and offers Amri anything she wants. In the first scene she supplied the voices of her prey. Now a voice she can actually hear appeals to her in vain.",
+      "books": ["The Hungry Gods"]
+    },
+    {
+      "mark": "link",
+      "from": [1016, 865],
+      "to": [1016, 746],
+      "tint": "red",
+      "weight": 4,
+      "arrow": "end",
+      "id": "appeal",
+      "name": "The unanswered prayer",
+      "locator": "Solaris · PT138 · Amri’s answer",
+      "refs": [17],
+      "note": "Amri tells him that his dream made no more room for her people than the designs of his rivals. She knows better than to trust a captive god’s promises.",
+      "books": ["The Hungry Gods"]
+    },
+    {
+      "mark": "card",
+      "box": [1041, 724, 303, 91],
+      "title": "Guy begs Amri",
+      "text": "She hears him from below",
+      "size": 28,
+      "shape": "round",
+      "tint": "red",
+      "id": "echo",
+      "name": "From mice to a god",
+      "locator": "Solaris · PT10 · the snare, PT27 · the rations and PT138 · the temple",
+      "refs": [4, 18, 16],
+      "note": "The scale has changed. The scavenger who imagined three tiny voices now decides whether the god who once fed her can have what he asks for.",
+      "books": ["The Hungry Gods"]
+    },
+    {
+      "mark": "card",
+      "box": [1048, 831, 288, 76],
+      "title": "A meal shared",
+      "text": "A sense of family",
+      "size": 26,
+      "shape": "plain",
+      "id": "meal",
+      "name": "The final meal",
+      "locator": "Solaris · PT139 · last paragraph",
+      "refs": [19],
+      "note": "At the close Amri picks at her food among people who feel like family. Her solitary meal at the campfire had begun with hunger and a choice about mercy.",
+      "books": ["The Hungry Gods"]
     }
   ]
 }

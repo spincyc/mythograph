@@ -53,7 +53,9 @@ test("every work keeps its scope, sources and every recorded scene, leg and rela
             const item = view === "paths" ? owner.routes[r.ri] : owner.events.find(e => e.id === r.event);
             assert.ok(item.refs.some(i => owner.sources[i] === source[0]), w.id);
             assert.match(source[0], /; checked against an unofficial |^[^,]+, .+[,·] .+/i, w.id);
-          } else assert.match(source.at(-1), /^https?:\/\/|; checked against an unofficial /i, w.id);
+          } else if (source.length === 1) {
+            assert.match(source[0], /; checked against an unofficial |^[^,]+, .+ \([^)]+\), .+ · checked against (?:an unofficial|the unofficial [a-z]+) transcription$/i, w.id);
+          } else assert.match(source[1], /^https?:\/\//i, w.id);
         }
         if (view === "genealogy") assert.ok(["parent", "union", "kin", "descent", "claim"].includes(r.kind), w.id);
         if (view === "routes") for (const name of [r.a, r.b])
@@ -134,6 +136,8 @@ test("kinship keeps contested parents beside accepted ones and leaves false clai
 });
 
 test("works known only from notices or records say so and keep their sources", () => {
+  assert.deepEqual(book("crunch").aid.places.map(place => place[0]), ["London"]);
+  assert.equal(book("crunch").basis, "register");
   const listed = books.filter(w => w.basis);
   assert.equal(listed.length, 15);
   for (const w of listed) {

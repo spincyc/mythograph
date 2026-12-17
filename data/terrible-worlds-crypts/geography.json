@@ -1,9 +1,17 @@
 {
   "chart": "diagram",
-  "note": "How can Gary tell he has crossed a boundary in the Crypts when he cannot see it? Read the same torch twice. Gary’s chest and the flame register a change where his eyes find no line. The corridor repeats across a blank seam. Its dimensions and the size of each flame are illustrative.",
+  "note": "How can Gary tell he has crossed a boundary in the Crypts when he cannot see it? Read the same torch twice. Gary’s chest and the flame register a change where his eyes find no line. The corridor repeats across a blank seam. Its dimensions and the size of each flame are illustrative. Below the passage, a second act of reading turns on marks on a wrapper.",
   "sources": [
     "https://adriantchaikovsky.com/terrible-worlds-destinations.html",
-    "https://www.everand.com/book/1058837093/Walking-to-Aldebaran-A-Darkly-Hilarious-Sci-Fi-Horror-Novella-by-the-British-Master-of-Science-Fiction"
+    "https://www.everand.com/book/1058837093/Walking-to-Aldebaran-A-Darkly-Hilarious-Sci-Fi-Horror-Novella-by-the-British-Master-of-Science-Fiction",
+    "https://books.google.com/books?id=GFeGDwAAQBAJ&pg=PT64&vq=wrapper",
+    "https://books.google.com/books?id=GFeGDwAAQBAJ&pg=PT65&vq=wrapper",
+    "https://books.google.com/books?id=GFeGDwAAQBAJ&pg=PT115&vq=Mother",
+    "https://books.google.com/books?id=GFeGDwAAQBAJ&pg=PT118&vq=hunchback",
+    "https://books.google.com/books?id=GFeGDwAAQBAJ&pg=PT119&vq=hunchback",
+    "https://books.google.com/books?id=GFeGDwAAQBAJ&pg=PT121&vq=monsters",
+    "https://books.google.com/books?id=GFeGDwAAQBAJ&pg=PT121&vq=Toto",
+    "https://books.google.com/books?id=GFeGDwAAQBAJ&pg=PT122&vq=help"
   ],
   "archetype": "board",
   "cartouche": [700, 113],
@@ -299,10 +307,10 @@
     },
     {
       "mark": "card",
-      "box": [82, 783, 431, 89],
+      "box": [66, 568, 229, 103],
       "title": "Twelve legs",
-      "text": "Flesh for food, limbs for fuel",
-      "size": 30,
+      "text": "Food and fuel",
+      "size": 29,
       "shape": "plain",
       "id": "fuel",
       "name": "The carcass at camp",
@@ -313,11 +321,11 @@
     },
     {
       "mark": "card",
-      "box": [866, 775, 472, 102],
+      "box": [1106, 567, 232, 112],
       "title": "Carbon monoxide",
-      "text": "The brighter flame still brings danger",
-      "size": 33,
-      "shape": "round",
+      "text": "Danger in richer air",
+      "size": 24,
+      "shape": "box",
       "tint": "red",
       "line": "double",
       "weight": 2,
@@ -330,11 +338,129 @@
     },
     {
       "mark": "text",
-      "at": [700, 910],
-      "text": "The walls give nothing away.",
+      "at": [700, 781],
+      "text": "The Iron Hunchback",
+      "size": 18,
+      "style": "heading",
+      "tint": "gold"
+    },
+    {
+      "mark": "key",
+      "at": [120, 766],
+      "size": 19,
+      "columns": 1,
+      "items": [
+        { "text": "Signs of contact", "line": "solid", "arrow": true, "tint": "gold" }
+      ]
+    },
+    {
+      "mark": "key",
+      "at": [1051, 766],
+      "size": 19,
+      "columns": 1,
+      "items": [
+        { "text": "Threat and injury", "line": "solid", "arrow": true, "tint": "red" }
+      ]
+    },
+    {
+      "mark": "card",
+      "box": [52, 807, 242, 99],
+      "title": "A wrapper",
+      "text": "Danish in biro",
       "size": 27,
-      "style": "caption",
-      "tint": "blue"
+      "shape": "page",
+      "tint": "gold",
+      "id": "wrapper",
+      "name": "The writing on the wrapper",
+      "locator": "Solaris · PT64–65 · the food bar",
+      "refs": [2, 3],
+      "note": "Gary spots an ESA logo and a handwritten addition in Danish among the printed languages. The scrap suggests human contact. The violent scene he imagines is his own invention.",
+      "books": ["Walking to Aldebaran"]
+    },
+    {
+      "mark": "link",
+      "from": [303, 853],
+      "to": [389, 853],
+      "tint": "gold",
+      "weight": 3,
+      "arrow": "end",
+      "id": "recognition",
+      "name": "Back at the entrance",
+      "locator": "Solaris · PT115 · the entrance and exit",
+      "refs": [4],
+      "note": "Gary recognises the eye of the Frog God, the entrance to the Crypts. For the first time in this sequence his turn round a corner brings him back to the starting point.",
+      "books": ["Walking to Aldebaran"]
+    },
+    {
+      "mark": "card",
+      "box": [396, 807, 258, 99],
+      "title": "A handover",
+      "text": "A device changes hands",
+      "size": 27,
+      "shape": "plain",
+      "id": "exchange",
+      "name": "A different reading",
+      "locator": "Solaris · PT118 · the unfinished device",
+      "refs": [5],
+      "note": "The Hunchback gives a device to one of Gary’s former companions. Perhaps it has been helping the very people Gary imagined it killing.",
+      "books": ["Walking to Aldebaran"]
+    },
+    {
+      "mark": "link",
+      "from": [663, 853],
+      "to": [749, 853],
+      "tint": "red",
+      "weight": 3,
+      "arrow": "end",
+      "id": "prey",
+      "name": "Which one is dangerous?",
+      "locator": "Solaris · PT119 · an obstacle to Gary",
+      "refs": [6],
+      "note": "The Hunchback stands between Gary and the humans. Gary resents the barrier and calls the people on the other side his prey.",
+      "books": ["Walking to Aldebaran"]
+    },
+    {
+      "mark": "card",
+      "box": [752, 807, 244, 99],
+      "title": "The struggle",
+      "text": "Gary loses an arm",
+      "size": 27,
+      "shape": "plain",
+      "id": "wound",
+      "name": "The cost of a fight",
+      "locator": "Solaris · PT121 · the grip tightens",
+      "refs": [7],
+      "note": "The mechanical grip tears an arm away. The narrator who set out to explain how he survives monsters now includes himself among them.",
+      "books": ["Walking to Aldebaran"]
+    },
+    {
+      "mark": "link",
+      "from": [998, 853],
+      "to": [1081, 853],
+      "tint": "red",
+      "weight": 3,
+      "arrow": "end",
+      "id": "breath",
+      "name": "Another failing breath",
+      "locator": "Solaris · PT121 · the injured lung",
+      "refs": [8],
+      "note": "At the first crossing, the difficulty lay in the air. Now Gary describes a torn lung and a failing body. He still addresses Toto.",
+      "books": ["Walking to Aldebaran"]
+    },
+    {
+      "mark": "card",
+      "box": [1087, 807, 254, 99],
+      "title": "A last appeal",
+      "text": "Mother, avenge me",
+      "size": 27,
+      "shape": "round",
+      "tint": "red",
+      "id": "mother",
+      "name": "The call to Mother",
+      "locator": "Solaris · PT122 · the closing appeal",
+      "refs": [9],
+      "note": "Gary gives up on rescue arriving in time. He calls for Mother to wake and pursue his attackers. The call alone cannot tell us whether she hears him.",
+      "books": ["Walking to Aldebaran"]
     }
   ]
 }

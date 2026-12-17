@@ -1,29 +1,41 @@
 {
   "chart": "diagram",
-  "note": "What disappears when a quiet block becomes crime entertainment? The strip follows the front-window log in five-minute ticks. The daylight incident comes earlier. The dog has no timestamp. The film below represents the closing satire. Wired dates the column to 1996. The public bibliography’s 1998 date is disputed.",
-  "sources": ["https://www.wired.com/1996/11/global-neighborhood-watch/", "https://en.wikipedia.org/wiki/Neal_Stephenson"],
+  "note": "What disappears when a quiet block becomes crime entertainment? The strip follows the front-window log in five-minute ticks. The daylight incident comes earlier. The dog has no timestamp. The film below represents the closing satire. The camera, screen and window illustrate the proposed relay. Only a red alert returns to the sleeping neighbourhood.",
+  "sources": [
+    "https://www.wired.com/1996/11/global-neighborhood-watch/",
+    "Neal Stephenson, Global Neighborhood Watch (Wired, 27 November 1996), daylight theft attempt, then the front-window log from one to four",
+    "Neal Stephenson, Global Neighborhood Watch (Wired, 27 November 1996), the stray dog and motion-activated lighting",
+    "Neal Stephenson, Global Neighborhood Watch (Wired, 27 November 1996), the camera proposal and the Australian feed on the PowerBook",
+    "Neal Stephenson, Global Neighborhood Watch (Wired, 27 November 1996), closing satire, a warehouse in Malaysia and the filtered feed"
+  ],
   "archetype": "board",
   "cartouche": [241, 114],
   "subtitle": "Wired · 27 November 1996",
   "spec": [
     { "mark": "text", "at": [850, 100], "text": "The long wait at the window", "size": 46, "style": "title" },
-    { "mark": "text", "at": [850, 145], "text": "Only two arrivals make the log.", "size": 26, "style": "caption" },
+    {
+      "mark": "text",
+      "at": [850, 145],
+      "text": "Only two arrivals make the log the next weekend.",
+      "size": 26,
+      "style": "caption"
+    },
     {
       "mark": "card",
-      "box": [77, 241, 336, 94],
+      "box": [62, 231, 257, 91],
       "title": "Attempted theft",
-      "size": 36,
+      "size": 28,
       "shape": "page",
       "tint": "ink",
       "text": "Daylight · the weekend before",
       "id": "theft",
       "name": "An earlier weekend",
-      "locator": "Wired · opening incident and byline, public bibliography · nonfiction",
-      "note": "A group tries to steal a neighbour’s car in daylight. The incident prompts a rota on an unnamed West Coast block. Wired dates the column to 1996. The public bibliography gives 1998.",
+      "locator": "Wired · opening incident and byline",
+      "note": "A group tries to steal a neighbour’s car in daylight. The incident prompts an experiment at a front window on an unnamed West Coast block. Wired dates the column to November 1996.",
       "refs": [0, 1]
     },
-    { "mark": "rule", "points": [[448,226], [448,370]], "tint": "ink", "weight": 2, "line": "dashed" },
-    { "mark": "text", "at": [880, 307], "text": "The following weekend", "size": 25, "style": "heading" },
+    { "mark": "rule", "points": [[329,204], [329,350]], "tint": "ink", "weight": 2, "line": "dashed" },
+    { "mark": "text", "at": [191, 212], "text": "The earlier weekend", "size": 17, "style": "heading" },
     {
       "mark": "shape",
       "points": [[160,459], [1240,459], [1240,539], [160,539], [160,459]],
@@ -52,7 +64,7 @@
       "name": "The watch begins",
       "locator": "Wired · window log · 1 am",
       "note": "Stephenson takes his place at a front window for a three-hour shift.",
-      "refs": [0]
+      "refs": [0, 1]
     },
     { "mark": "text", "at": [160, 611], "text": "1 am", "size": 30, "style": "label" },
     { "mark": "text", "at": [160, 643], "text": "Start", "size": 21, "style": "caption" },
@@ -67,7 +79,7 @@
       "name": "A passing car",
       "locator": "Wired · window log · 1:15",
       "note": "A car goes by fifteen minutes into the watch. No connection to the attempted theft appears.",
-      "refs": [0]
+      "refs": [0, 1]
     },
     { "mark": "text", "at": [250, 412], "text": "1:15", "size": 30, "style": "label" },
     { "mark": "text", "at": [250, 378], "text": "A passing car", "size": 21, "style": "caption" },
@@ -82,7 +94,7 @@
       "name": "Paper carrier",
       "locator": "Wired · window log · 1:25",
       "note": "Ten minutes after the car, the paper carrier comes through. The next timed line records bedtime.",
-      "refs": [0]
+      "refs": [0, 1]
     },
     { "mark": "text", "at": [310, 611], "text": "1:25", "size": 30, "style": "label" },
     { "mark": "text", "at": [310, 643], "text": "Paper carrier", "size": 21, "style": "caption" },
@@ -97,7 +109,7 @@
       "name": "Bedtime",
       "locator": "Wired · window log · 4 am",
       "note": "His shift ends. The space after the paper delivery measures the silence of the log.",
-      "refs": [0]
+      "refs": [0, 1]
     },
     { "mark": "text", "at": [1240, 611], "text": "4 am", "size": 30, "style": "label" },
     { "mark": "text", "at": [1240, 643], "text": "Bedtime", "size": 21, "style": "caption" },
@@ -110,12 +122,12 @@
       "style": "caption",
       "tint": "red"
     },
-    { "mark": "rule", "points": [[72,681], [1328,681]], "weight": 1.2 },
+    { "mark": "rule", "points": [[72,662], [1328,662]], "weight": 1.2 },
     {
       "mark": "shape",
       "points": [
-        [220.3,783.5], [235.1,806.1], [232.4,837.6], [236.3,837.5], [226.3,837.5], [226.9,837.2], [228.2,807.9],
-        [213.1,788.6], [220.3,783.5]
+        [220.3,800.5], [235.1,823.1], [232.4,854.6], [236.3,854.5], [226.3,854.5], [226.9,854.2], [228.2,824.9],
+        [213.1,805.6], [220.3,800.5]
       ],
       "fill": "gold",
       "tint": "ink",
@@ -124,8 +136,8 @@
     {
       "mark": "shape",
       "points": [
-        [137.6,788.9], [117.5,812.4], [109,842.8], [113,842.3], [103,842.3], [103.7,841.5], [111.1,809.2],
-        [130.7,783.3], [137.6,788.9]
+        [137.6,805.9], [117.5,829.4], [109,859.8], [113,859.3], [103,859.3], [103.7,858.5], [111.1,826.2],
+        [130.7,800.3], [137.6,805.9]
       ],
       "fill": "gold",
       "tint": "ink",
@@ -134,12 +146,12 @@
     {
       "mark": "shape",
       "points": [
-        [201.2,761], [216.6,745.6], [223.3,725.7], [227.7,736.7], [234.3,734.5], [243.1,745.6], [263,752.2],
-        [263,759.9], [245.4,763.2], [234.3,765.4], [227.7,780.9], [221,789.8], [217.2,786.2], [215.3,815.3],
-        [204.4,844], [208.4,843.2], [198.5,843.2], [199.2,842.2], [208.2,813.9], [208.3,785.9], [196.7,798.6],
-        [168,792], [150.3,785.3], [138.7,787.5], [130.9,812.4], [138.8,844.2], [142.8,845.1], [132.9,845.1],
-        [133.5,845.8], [121.5,813], [125.7,784.6], [119.4,776.5], [112.8,767.7], [90.6,743.3], [75.2,738.9],
-        [88.4,752.2], [110.5,758.8], [134.9,758.8], [168,763.2], [201.2,761]
+        [201.2,778], [216.6,762.6], [223.3,742.7], [227.7,753.7], [234.3,751.5], [243.1,762.6], [263,769.2],
+        [263,776.9], [245.4,780.2], [234.3,782.4], [227.7,797.9], [221,806.8], [217.2,803.2], [215.3,832.3],
+        [204.4,861], [208.4,860.2], [198.5,860.2], [199.2,859.2], [208.2,830.9], [208.3,802.9], [196.7,815.6],
+        [168,809], [150.3,802.3], [138.7,804.5], [130.9,829.4], [138.8,861.2], [142.8,862.1], [132.9,862.1],
+        [133.5,862.8], [121.5,830], [125.7,801.6], [119.4,793.5], [112.8,784.7], [90.6,760.3], [75.2,755.9],
+        [88.4,769.2], [110.5,775.8], [134.9,775.8], [168,780.2], [201.2,778]
       ],
       "fill": "gold",
       "tint": "ink",
@@ -157,7 +169,7 @@
       "name": "A stray without a time",
       "locator": "Wired · memory after the log",
       "note": "He remembers a dog crossing the block. The observation comes after the list in the column but has no time of its own.",
-      "refs": [0]
+      "refs": [0, 2]
     },
     {
       "mark": "shape",
@@ -402,7 +414,316 @@
       "name": "A broadcaster’s choice",
       "locator": "Wired · closing satire",
       "note": "Imagine cutting the branches and dogs from view. A programme assembled from many quiet blocks could keep the screen full of crime.",
-      "refs": [0]
+      "refs": [0, 4]
+    },
+    {
+      "mark": "card",
+      "box": [346, 302, 274, 67],
+      "title": "A camera",
+      "size": 28,
+      "shape": "plain",
+      "tint": "teal",
+      "id": "camera",
+      "name": "A camera",
+      "locator": "Wired · The proposal",
+      "note": "The writer suggests cameras that would transmit when a motion detector fires. The lights that give away the dog on his own street have suggested a way to spare viewers a long, empty vigil.",
+      "refs": [0, 3]
+    },
+    {
+      "mark": "card",
+      "box": [675, 302, 274, 67],
+      "title": "A distant watcher",
+      "size": 28,
+      "shape": "plain",
+      "tint": "teal",
+      "id": "viewer",
+      "name": "A distant watcher",
+      "locator": "Wired · Australia and Britain",
+      "note": "In his example a West Coast writer sees an Australian street on his screen. A British watcher might see it too. The argument depends on different waking hours. The column reports no live trial.",
+      "refs": [0, 3]
+    },
+    {
+      "mark": "card",
+      "box": [1043, 302, 274, 67],
+      "title": "A local check",
+      "size": 28,
+      "shape": "plain",
+      "tint": "teal",
+      "id": "alarm",
+      "name": "A local check",
+      "locator": "Wired · The computer alarm",
+      "note": "A red choice wakes someone close enough to check the street and call for help. The visitor at the other end of the connection can alert a resident. The resident must still look out of the window.",
+      "refs": [0, 3]
+    },
+    {
+      "mark": "link",
+      "from": "camera",
+      "to": "viewer",
+      "weight": 3,
+      "arrow": "end",
+      "tint": "teal",
+      "id": "video",
+      "name": "Motion wakes a screen",
+      "locator": "Wired · prototype · Australian street",
+      "note": "A distant viewer sees a live feed. The time difference lets a distant watcher stay awake while the residents sleep. Only an alert would wake them.",
+      "refs": [0, 3]
+    },
+    {
+      "mark": "link",
+      "from": "viewer",
+      "to": "alarm",
+      "weight": 3,
+      "arrow": "end",
+      "tint": "red",
+      "id": "decision",
+      "name": "Only the red button",
+      "locator": "Wired · PowerBook · the two choices",
+      "note": "A waving branch or stray animal gets a green dismissal. The red button passes the interruption back to someone near the camera.",
+      "refs": [0, 3]
+    },
+    {
+      "mark": "shape",
+      "points": [[423,230], [464,208], [545,227], [507,250], [423,230]],
+      "fill": "teal",
+      "tint": "ink",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[423,230], [507,250], [507,285], [423,265], [423,230]],
+      "fill": "teal",
+      "tint": "ink",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[507,250], [545,227], [545,261], [507,285], [507,250]],
+      "fill": "paper",
+      "tint": "ink",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [544,257], [543.9,258.8], [543.6,260.6], [543.1,262.4], [542.4,264], [541.5,265.5], [540.5,266.9],
+        [539.3,268.1], [538,269.1], [536.6,269.9], [535.1,270.5], [533.6,270.9], [532,271], [530.4,270.9],
+        [528.9,270.5], [527.4,269.9], [526,269.1], [524.7,268.1], [523.5,266.9], [522.5,265.5], [521.6,264],
+        [520.9,262.4], [520.4,260.6], [520.1,258.8], [520,257], [520.1,255.2], [520.4,253.4], [520.9,251.6],
+        [521.6,250], [522.5,248.5], [523.5,247.1], [524.7,245.9], [526,244.9], [527.4,244.1], [528.9,243.5],
+        [530.4,243.1], [532,243], [533.6,243.1], [535.1,243.5], [536.6,244.1], [538,244.9], [539.3,245.9],
+        [540.5,247.1], [541.5,248.5], [542.4,250], [543.1,251.6], [543.6,253.4], [543.9,255.2], [544,257]
+      ],
+      "fill": "blue",
+      "tint": "ink",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[464,278], [464,293], [427,293]], "weight": 4 },
+    {
+      "mark": "rule",
+      "points": [
+        [555.8,241.5], [557.9,243.3], [559.7,245.3], [561.2,247.4], [562.4,249.7], [563.3,252.1], [563.8,254.6],
+        [564,257], [563.8,259.5], [563.3,262], [562.4,264.3], [561.2,266.6], [559.6,268.8]
+      ],
+      "tint": "teal",
+      "weight": 2
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [565.5,233.4], [568.7,236.2], [571.5,239.2], [573.8,242.5], [575.6,246], [576.9,249.6], [577.7,253.3],
+        [578,257], [577.7,260.8], [576.9,264.5], [575.6,268.1], [573.7,271.6], [571.4,274.9]
+      ],
+      "tint": "teal",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[739,206], [885,206], [885,284], [739,284], [739,206]],
+      "fill": "ink",
+      "tint": "ink",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[746,213], [878,213], [878,274], [746,274], [746,213]],
+      "fill": "paper",
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "shape",
+      "points": [[739,284], [885,284], [904,299], [720,299], [739,284]],
+      "fill": "teal",
+      "tint": "ink",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [803,243], [802.8,245.6], [802.3,248.2], [801.5,250.7], [800.3,253], [798.9,255.2], [797.1,257.1],
+        [795.2,258.9], [793,260.3], [790.7,261.5], [788.2,262.3], [785.6,262.8], [783,263], [780.4,262.8],
+        [777.8,262.3], [775.3,261.5], [773,260.3], [770.8,258.9], [768.9,257.1], [767.1,255.2], [765.7,253],
+        [764.5,250.7], [763.7,248.2], [763.2,245.6], [763,243], [763.2,240.4], [763.7,237.8], [764.5,235.3],
+        [765.7,233], [767.1,230.8], [768.9,228.9], [770.8,227.1], [773,225.7], [775.3,224.5], [777.8,223.7],
+        [780.4,223.2], [783,223], [785.6,223.2], [788.2,223.7], [790.7,224.5], [793,225.7], [795.2,227.1],
+        [797.1,228.9], [798.9,230.8], [800.3,233], [801.5,235.3], [802.3,237.8], [802.8,240.4], [803,243]
+      ],
+      "fill": "green",
+      "tint": "green",
+      "weight": 3
+    },
+    { "mark": "rule", "points": [[776,243], [790,243]], "tint": "green", "weight": 3 },
+    {
+      "mark": "shape",
+      "points": [
+        [861,243], [860.8,245.6], [860.3,248.2], [859.5,250.7], [858.3,253], [856.9,255.2], [855.1,257.1],
+        [853.2,258.9], [851,260.3], [848.7,261.5], [846.2,262.3], [843.6,262.8], [841,263], [838.4,262.8],
+        [835.8,262.3], [833.3,261.5], [831,260.3], [828.8,258.9], [826.9,257.1], [825.1,255.2], [823.7,253],
+        [822.5,250.7], [821.7,248.2], [821.2,245.6], [821,243], [821.2,240.4], [821.7,237.8], [822.5,235.3],
+        [823.7,233], [825.1,230.8], [826.9,228.9], [828.8,227.1], [831,225.7], [833.3,224.5], [835.8,223.7],
+        [838.4,223.2], [841,223], [843.6,223.2], [846.2,223.7], [848.7,224.5], [851,225.7], [853.2,227.1],
+        [855.1,228.9], [856.9,230.8], [858.3,233], [859.5,235.3], [860.3,237.8], [860.8,240.4], [861,243]
+      ],
+      "fill": "red",
+      "tint": "red",
+      "weight": 3
+    },
+    { "mark": "rule", "points": [[834,243], [848,243]], "tint": "red", "weight": 3 },
+    { "mark": "rule", "points": [[841,235], [841,251]], "tint": "red", "weight": 3 },
+    {
+      "mark": "shape",
+      "points": [[1117,207], [1243,207], [1243,295], [1117,295], [1117,207]],
+      "fill": "paper",
+      "tint": "ink",
+      "weight": 3
+    },
+    { "mark": "rule", "points": [[1159,207], [1159,295]], "weight": 3 },
+    { "mark": "rule", "points": [[1201,207], [1201,295]], "weight": 3 },
+    { "mark": "rule", "points": [[1117,251], [1243,251]], "weight": 3 },
+    {
+      "mark": "rule",
+      "points": [
+        [1114.7,286.2], [1112.1,280.7], [1109.9,275], [1108.2,269.1], [1107,263.2], [1106.2,257.1], [1106,251],
+        [1106.2,244.9], [1107,238.8], [1108.2,232.9], [1109.9,227], [1112.1,221.3], [1114.7,215.8]
+      ],
+      "tint": "red",
+      "weight": 2
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [1100.5,286.2], [1097.4,280.7], [1094.7,275], [1092.7,269.1], [1091.2,263.2], [1090.3,257.1], [1090,251],
+        [1090.3,244.9], [1091.2,238.8], [1092.7,232.9], [1094.7,227], [1097.4,221.3], [1100.5,215.8]
+      ],
+      "tint": "red",
+      "weight": 2
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [1245.3,215.8], [1247.9,221.3], [1250.1,227], [1251.8,232.9], [1253,238.8], [1253.8,244.9], [1254,251],
+        [1253.8,257.1], [1253,263.2], [1251.8,269.1], [1250.1,275], [1247.9,280.7], [1245.3,286.2]
+      ],
+      "tint": "red",
+      "weight": 2
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [1259.5,215.8], [1262.6,221.3], [1265.3,227], [1267.3,232.9], [1268.8,238.8], [1269.7,244.9], [1270,251],
+        [1269.7,257.1], [1268.8,263.2], [1267.3,269.1], [1265.3,275], [1262.6,280.7], [1259.5,286.2]
+      ],
+      "tint": "red",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [101,708], [100.9,709], [100.7,710.1], [100.4,711.1], [99.9,712], [99.3,712.9], [98.7,713.7], [97.9,714.3],
+        [97,714.9], [96.1,715.4], [95.1,715.7], [94,715.9], [93,716], [92,715.9], [90.9,715.7], [89.9,715.4],
+        [89,714.9], [88.1,714.3], [87.3,713.7], [86.7,712.9], [86.1,712], [85.6,711.1], [85.3,710.1], [85.1,709],
+        [85,708], [85.1,707], [85.3,705.9], [85.6,704.9], [86.1,704], [86.7,703.1], [87.3,702.3], [88.1,701.7],
+        [89,701.1], [89.9,700.6], [90.9,700.3], [92,700.1], [93,700], [94,700.1], [95.1,700.3], [96.1,700.6],
+        [97,701.1], [97.9,701.7], [98.7,702.3], [99.3,703.1], [99.9,704], [100.4,704.9], [100.7,705.9], [100.9,707],
+        [101,708]
+      ],
+      "fill": "gold",
+      "tint": "gold",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[106,708], [114,708]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[99.5,719.3], [103.5,726.2]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[86.5,719.3], [82.5,726.2]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[80,708], [72,708]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[86.5,696.7], [82.5,689.8]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[99.5,696.7], [103.5,689.8]], "tint": "gold", "weight": 2 },
+    {
+      "mark": "shape",
+      "points": [
+        [181,704], [180.9,705], [180.7,706.1], [180.4,707.1], [179.9,708], [179.3,708.9], [178.7,709.7],
+        [177.9,710.3], [177,710.9], [176.1,711.4], [175.1,711.7], [174,711.9], [173,712], [172,711.9],
+        [170.9,711.7], [169.9,711.4], [169,710.9], [168.1,710.3], [167.3,709.7], [166.7,708.9], [166.1,708],
+        [165.6,707.1], [165.3,706.1], [165.1,705], [165,704], [165.1,703], [165.3,701.9], [165.6,700.9],
+        [166.1,700], [166.7,699.1], [167.3,698.3], [168.1,697.7], [169,697.1], [169.9,696.6], [170.9,696.3],
+        [172,696.1], [173,696], [174,696.1], [175.1,696.3], [176.1,696.6], [177,697.1], [177.9,697.7],
+        [178.7,698.3], [179.3,699.1], [179.9,700], [180.4,700.9], [180.7,701.9], [180.9,703], [181,704]
+      ],
+      "fill": "gold",
+      "tint": "gold",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[186,704], [194,704]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[179.5,715.3], [183.5,722.2]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[166.5,715.3], [162.5,722.2]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[160,704], [152,704]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[166.5,692.7], [162.5,685.8]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[179.5,692.7], [183.5,685.8]], "tint": "gold", "weight": 2 },
+    {
+      "mark": "shape",
+      "points": [
+        [261,702], [260.9,703], [260.7,704.1], [260.4,705.1], [259.9,706], [259.3,706.9], [258.7,707.7],
+        [257.9,708.3], [257,708.9], [256.1,709.4], [255.1,709.7], [254,709.9], [253,710], [252,709.9],
+        [250.9,709.7], [249.9,709.4], [249,708.9], [248.1,708.3], [247.3,707.7], [246.7,706.9], [246.1,706],
+        [245.6,705.1], [245.3,704.1], [245.1,703], [245,702], [245.1,701], [245.3,699.9], [245.6,698.9],
+        [246.1,698], [246.7,697.1], [247.3,696.3], [248.1,695.7], [249,695.1], [249.9,694.6], [250.9,694.3],
+        [252,694.1], [253,694], [254,694.1], [255.1,694.3], [256.1,694.6], [257,695.1], [257.9,695.7],
+        [258.7,696.3], [259.3,697.1], [259.9,698], [260.4,698.9], [260.7,699.9], [260.9,701], [261,702]
+      ],
+      "fill": "gold",
+      "tint": "gold",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[266,702], [274,702]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[259.5,713.3], [263.5,720.2]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[246.5,713.3], [242.5,720.2]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[240,702], [232,702]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[246.5,690.7], [242.5,683.8]], "tint": "gold", "weight": 2 },
+    { "mark": "rule", "points": [[259.5,690.7], [263.5,683.8]], "tint": "gold", "weight": 2 },
+    {
+      "mark": "card",
+      "box": [297, 698, 325, 67],
+      "title": "Lights along the block",
+      "size": 26,
+      "shape": "page",
+      "tint": "gold",
+      "id": "lights",
+      "name": "The dog’s trail",
+      "locator": "Wired · paragraph after 4 am",
+      "note": "Motion-sensitive security lights flare in sequence. The light pattern gives a record of where the stray has passed without adding another timed entry to the list.",
+      "refs": [0, 2]
+    },
+    {
+      "mark": "card",
+      "box": [725, 680, 555, 50],
+      "title": "Paid viewers in Malaysia?",
+      "size": 27,
+      "shape": "plain",
+      "tint": "red",
+      "id": "malaysia",
+      "name": "From volunteers to employees",
+      "locator": "Wired · final paragraph · imagined monitoring centres",
+      "note": "After inviting volunteers he imagines paid workers watching distant American vehicles. A screen full of uneventful footage would make observation a job.",
+      "refs": [0, 4]
     }
   ],
   "preferDark": true

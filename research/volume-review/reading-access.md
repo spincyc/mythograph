@@ -329,6 +329,18 @@ The closing scenes move from the [Barrio studio](https://books.google.com/books?
 
 The [complete prequel](https://reactormag.com/precious-little-things-adrian-tchaikovsky/) is available through the council at the end. Its locators follow [Tor.com Short Fiction, Fall 2019](https://reactormag.com/wp-content/uploads/2019/12/Tor.com-Fall-2019.pdf#page=142), pp. 143–159.
 
+### Stephenson’s stories and essays
+
+The [Hieroglyph preview](https://www.everand.com/book/686558594/Hieroglyph-Stories-Visions-for-a-Better-Future) reaches the train conversation about flying the tower. The drawing follows Tess’s bar through the changes in altitude and pressure. The end of the ride and the story’s conclusion remain open. The [British](https://www.perlego.com/book/3522764/some-remarks-pdf) and [American](https://www.perlego.com/book/584518/some-remarks-essays-and-other-writing-pdf) previews of *Some Remarks* support a comparison of the contents and selection. They leave the extent of cuts to individual pieces uncertain.
+
+*Jipi and the Paranoid Chip* uses an unofficial transcription through the concert and Cardoza’s final exchange. It calls itself an excerpt. The printed Forbes issue remains unchecked. The Feep transcription of *In the Beginning… Was the Command Line* reaches the closing support call. It awaits comparison with Avon’s 1999 printing. Both transcriptions remain unlinked.
+
+In [Mother Earth Mother Board](https://www.wired.com/1996/12/ffglass/), the reporting team missed over half the countries on the route. The drawings distinguish reported visits from the projected line. They leave sea alignments approximate, the garbled George Town coordinate unresolved and the September 1997 completion date a forecast.
+
+### Terrible Worlds
+
+The nine readings draw on previews and indexed passages of the Solaris editions. These include the closing episodes, with gaps between extracts. In *Firewalkers*, Mao’s inference from the pay offer precedes the [later evidence at the Estate](https://books.google.com/books?id=ndrQDwAAQBAJ&pg=PT122&vq=Estate). In *The Hungry Gods*, [the temple scene](https://books.google.com/books?id=Wv9UEQAAQBAJ&pg=PT136&vq=temple) settles the question left open by the synopsis. The tenth title remains an [advance notice](#reynard-triumphant).
+
 ### Tchaikovsky’s collections and shared worlds
 
 These drawings examine particular questions in the stories. *Care*, *The God Shark* and *Raised in Darkness* were available through their endings. The archived reading of *Donald* ends with the warning about London. Indexed passages reach the final address in *Even in the Cannon’s Mouth* and the closing joke in *Belts and Bracers*. The latter distinguishes the canal journey in Athaln from the [earlier rescue in Dorhambri](https://books.google.com/books?id=PtoCEAAAQBAJ&pg=PT113&vq=Dorhambri).

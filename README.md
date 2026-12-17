@@ -65,7 +65,7 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **307 literary and screen collections** contain **759 sheets** with 2,412 named regions and zones. Explore the 251 geographical sheets below, the [163 timelines](docs/chronology.md), or the [77 genealogies and 268 analytical diagrams](docs/representations.md).
+The **307 literary and screen collections** contain **759 sheets** with 2,414 named regions and zones. Explore the 251 geographical sheets below, the [163 timelines](docs/chronology.md), or the [77 genealogies and 268 analytical diagrams](docs/representations.md).
 
 The atlas sheets contain **675 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 1514 local records, including 666 geographical selections, 460 timeline selections, 116 genealogy guides and 272 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
@@ -272,7 +272,7 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [The Sarantine Mosaic · Before the journey](data/sarantine-mosaic/map.json) | Land | 2 | 3 | 15 | 0 | 0 | 57 |
 | [Seveneves · Who stayed on Earth?](data/seveneves/map.json) | Star Chart | 1 | 0 | 13 | 0 | 0 | 42 |
 | [Shadows of the Apt · The stop at Helleron](data/shadows-of-the-apt/map.json) | Land | 10 | 9 | 17 | 0 | 0 | 81 |
-| [Mother Earth Mother Board · The FLAG proposal](data/shorter-works-cable/map.json) | Land | 1 | 3 | 5 | 0 | 0 | 27 |
+| [Mother Earth Mother Board · The FLAG proposal](data/shorter-works-cable/map.json) | Land | 1 | 5 | 12 | 0 | 0 | 54 |
 | [The Adventurous Simplicissimus · The book at sea](data/simplicissimus/map.json) | Land | 1 | 3 | 11 | 0 | 0 | 45 |
 | [Snow Crash · One pizza, two couriers](data/snow-crash/map.json) | Urban Survey | 1 | 0 | 12 | 0 | 0 | 39 |
 | [The Space Trilogy · The fourth ring](data/space-trilogy/map.json) | Star Chart | 3 | 4 | 4 | 0 | 0 | 27 |
@@ -322,7 +322,7 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [She Who Waits · By the light of a match](data/low-town-tin-rooms/map.json) | Urban Survey | 1 | 3 | 8 | 0 | 0 | 36 |
 | [Days of Shattered Faith · At the prison doors](data/tyrant-philosophers-gate/map.json) | Elevation | 1 | 0 | 6 | 0 | 0 | 21 |
 | [Lives of Bitter Rain · The high window](data/tyrant-philosophers-window/map.json) | Elevation | 1 | 0 | 7 | 0 | 0 | 24 |
-| **Total** |  | **666** | **1,619** | **10,316** | **1,558** | **1,927** | **36,558** |
+| **Total** |  | **666** | **1,621** | **10,323** | **1,558** | **1,927** | **36,585** |
 
 <!-- /guide -->
 

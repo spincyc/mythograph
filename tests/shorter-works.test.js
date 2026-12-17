@@ -191,3 +191,50 @@ test("the October announcement revises a forecast and precedes the planned relea
   assert.match(m.appeal.note, /invites volunteers/);
   assert.match(m.appeal.note, /hope/);
 });
+
+test("the sloth names himself online before the replacement totals and the skybox", () => {
+  const m = open("-beans", "codex");
+  assert.match(m.codex.locator, /set-top box/);
+  assert.match(m.paper.note, /new answers.*pencil/);
+  assert.match(m.gold.note, /in person/);
+  assert.match(m.flag.note, /program/);
+  assert.ok(m.codex.box[0] < m.paper.box[0] && m.paper.box[0] < m.gold.box[0]);
+});
+
+test("the existing APC has its own connections and the closing recollection is a break", () => {
+  const { passages, books: [book] } = compiled[group + "-cable"];
+  const apc = book.routes.find(r => r.visits[0].id === "apc/singapore");
+  assert.deepEqual(apc.stops, ["Singapore", "Miura", "Hong Kong"]);
+  assert.ok(!passages.some(p => p.from === "Singapore" && p.to === "Hong Kong"));
+  const last = book.routes.find(r => r.visits[0].id === "slack/songkhla").visits.at(-1);
+  assert.equal(last.place, "Silvermine Bay");
+  assert.ok(last.refs.some(i => book.sources[i].includes("The Legacy")));
+  assert.ok(passages.some(p => p.from === "Southampton" && p.to === last.place && p.break));
+  for (const route of book.routes) {
+    assert.deepEqual(route.stops, route.visits.map(v => v.place));
+    for (const visit of route.visits) {
+      assert.ok(visit.refs.some(i => book.sources[i].startsWith("Neal Stephenson, Mother Earth Mother Board")));
+    }
+  }
+});
+
+test("the interview continues through publishing and the editing tabs count all eighteen titles", () => {
+  const posts = open("-slashdot", "a12");
+  for (let n = 5; n <= 12; n++) assert.match(posts["a" + n].locator, new RegExp("answer " + n + " "));
+  assert.match(posts.a12.note, /publisher/);
+  const edit = open("-remarks", "titles-16");
+  const tabs = Object.values(edit).filter(m => m.id.startsWith("titles-"));
+  assert.deepEqual(tabs.map(m => m.title), ["1–3", "4–6", "7–9", "10–12", "13–15", "16–18"]);
+  assert.ok(tabs.every(m => m.refs.includes(0) && m.refs.includes(1)));
+  assert.match(tabs.at(-1).note, /Why I Am a Bad Correspondent/);
+});
+
+test("the camera is speculative and the newsletter's contest remains conditional", () => {
+  const essay = open("-smile", "video");
+  assert.match(essay.video.locator, /closing paragraph/);
+  assert.match(essay.video.note, /imagines/);
+  const posts = open("-graphomane", "contest");
+  assert.equal(posts.perform.from, "web");
+  assert.equal(posts.perform.to, "stage");
+  assert.match(posts.contest.note, /hopes/);
+});

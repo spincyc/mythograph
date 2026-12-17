@@ -252,8 +252,11 @@
       ["Profile", "One purchase", "Stark isolates a tattoo among a customer’s transactions.", 1],
       ["BodyMod · attribution", "A designer", "The purchase number yields an artist and a town.", 1, "Ketchikan"],
       ["BodyMod · market", "First audience", "The design catches on in a music scene.", 1, "Seattle"],
+      ["Train", "A different record", "The ownership chain and shift information lead Stark to a hotel desk. The design number alone could never supply that address.", 1],
       ["Reception", "Skull and fish", "Stark offers a visible sign of affinity.", 1, "Reception"],
-      ["Room 707", "Spawning", "A slogan accompanies the clerk’s tattoo.", 1, "Room 707"]
+      ["Reservation", "A room under Stark’s name", "A guitarist takes room 707. The tab and the network traffic give Stark different ways to watch the party.", 1, "Room 707"],
+      ["Room 707", "Spawning", "A slogan accompanies the clerk’s tattoo.", 1, "Room 707"],
+      ["Dresser", "An invitation for Chaz", "Stark copies the invitation, leaves the original and meets Chaz at the lift.", 1, "Room 707"]
     ],
     "places": [
       ["Ketchikan", "Attribution", "BodyMod associates Ray Troll with this town.", 1],
@@ -280,7 +283,11 @@
       ["Adjustment", "Three more", "Raster alters the answer to make it divisible by eight.", 1],
       ["Break", "A club off the street", "Still in Raster dress, the narrator turns off the main route.", 1, "Club"],
       ["Encounter", "A familiar ending", "A sloth repeats the secret answer down to the adjustment.", 1, "Club"],
-      ["Skybox", "Who knew", "Codex identifies himself and supplies his account of the disclosure.", 1, "Superdome"]
+      ["Doormat", "A key on paper", "The narrator types the key into the set-top box. The sloth returns on screen and names himself Codex.", 1],
+      ["Set-top box", "An interested source", "Codex says he has all twenty-seven totals and describes a leak through the cable company, the government and an insider.", 1],
+      ["Lakeshore", "The replacements", "On a bench Joe hears how the narrator worked out new answers in pencil at the accounting firm and put them in its vault.", 1],
+      ["Skybox", "The broker appears", "Codex introduces himself to the parents in person. They lift bars of gold from the crate.", 1, "Superdome"],
+      ["Halftime", "A price for the rescue", "The narrator admits a bargain when his father asks about the winners. His mother sketches a flag on the program.", 1, "Superdome"]
     ],
     "places": [
       ["Soldier Field", "Model", "The Chicago stadium supplies a volume to fill in imagination.", 1],
@@ -323,19 +330,26 @@
   },
   "jipi-and-the-paranoid-chip": {
     "focus": "The view from a tower and the view from a dashboard both require someone to interpret a stream of images.",
-    "limit": "A transcription headed Forbes, July 1997, calls itself an excerpt. Its floor assignment differs from a plot index. The printed issue remains unchecked.",
+    "limit": "The unofficial transcription identifies itself as an excerpt. The final exchange here is its last scene. The printed Forbes issue remains unchecked.",
     "sources": [
-      ["Neal Stephenson, Jipi and the Paranoid Chip (Forbes, 7 July 1997), account of the Intramuros wall, golf course and towers; checked against an unofficial transcription"]
+      ["Neal Stephenson, Jipi and the Paranoid Chip (Forbes, 7 July 1997), account of the Intramuros wall, golf course and towers; checked against an unofficial transcription"],
+      ["Some Remarks · UK introduction, omission of Jipi", "https://www.perlego.com/book/3522764/some-remarks-pdf"],
+      ["Neal Stephenson, Jipi and the Paranoid Chip (Forbes, 7 July 1997), opening camera exercise in the Manila Hotel lobby · checked against an unofficial transcription"],
+      ["Neal Stephenson, Jipi and the Paranoid Chip (Forbes, 7 July 1997), the Lamarck Logic whiteboard · checked against an unofficial transcription"],
+      ["Neal Stephenson, Jipi and the Paranoid Chip (Forbes, 7 July 1997), the switchbacks and the two minivans · checked against an unofficial transcription"],
+      ["Neal Stephenson, Jipi and the Paranoid Chip (Forbes, 7 July 1997), the concert and Cardoza’s closing count · checked against an unofficial transcription"]
     ],
     "events": [
-      ["Opening · display", "Looking at a guest", "Cardoza steers the view and Jipi studies a woman in a hotel lobby.", 1, "Hotel lobby"],
+      ["Opening · display", "Looking at a guest", "Cardoza steers the view and Jipi studies a woman in a hotel lobby.", 3, "Hotel lobby"],
       ["City section", "Inside the ring", "A golf course surrounds the old wall.", 1, "Intramuros"],
       ["Apartment", "Informal consulate", "Teeb’s family hosts Jipi in a home that also serves the Yapese community.", 1, "Floor 50"],
-      ["Whiteboard", "Two kinds of success", "Cardoza explains how software can improve at recognizing a person or at passing for one.", 1],
-      ["Vehicle dialogue", "Switchbacks", "Repeated changes in direction suggest a climb to Jipi.", 1]
+      ["Whiteboard", "Two kinds of success", "Cardoza explains how software can improve at recognizing a person or at passing for one.", 4],
+      ["Vehicle dialogue", "Switchbacks", "Repeated changes in direction suggest a climb to Jipi.", 5],
+      ["Concert", "Contact broken", "Cardoza reports that a police helicopter disabled the chips in Hawaii. Jipi disputes his assessment of who was hurt.", 6],
+      ["2012 introduction", "A later omission", "Stephenson decides against reprinting the story in Some Remarks.", 2]
     ],
     "places": [
-      ["Hotel lobby", "On screen", "A guest with tea and a magazine becomes the subject of an exercise in observation.", 1],
+      ["Hotel lobby", "On screen", "A guest with tea and a magazine becomes the subject of an exercise in observation.", 3],
       ["Intramuros", "Walled district", "The tower district lies beyond a belt of green.", 1],
       ["Golf course", "Ring", "The course lies between wall and towers.", 1],
       ["Floor 50", "Residence", "The apartment belongs to Teeb’s family.", 1],
@@ -343,39 +357,38 @@
     ],
     "links": [
       ["Teeb’s family", "houses", "Jipi", "The fiftieth floor is a domestic address.", 1, "bond"],
-      ["Cardoza", "briefs", "Jipi", "Jipi asks why human judgments should carry weight.", 1, "transmission"],
-      ["Mimics", "supply practice for", "Classifiers", "A simulated partner provides another round of judgments.", 1, "transmission"],
-      ["Vehicle system", "describes inputs to", "Jipi", "The dashboard camera and position data give her different clues.", 1, "transmission"]
+      ["Cardoza", "briefs", "Jipi", "Jipi asks why human judgments should carry weight.", 4, "transmission"],
+      ["Mimics", "supply practice for", "Classifiers", "A simulated partner provides another round of judgments.", 4, "transmission"],
+      ["Vehicle system", "describes inputs to", "Jipi", "The dashboard camera and position data give her different clues.", 5, "transmission"]
     ]
   },
   "crunch": {
-    "focus": "One breakfast has a second life in a novel. The publication trail is firmer than the proposed date of first appearance.",
-    "limit": "The anthology and novel have separate witnesses. Names and staging supplied only by a novel guide remain outside the excerpt.",
+    "focus": "A French page range identifies one story in a translated anthology. A reader supplies a glimpse of the protagonist.",
+    "limit": "The review describes an appetite for cereal and difficulty with dancing. The anthology text and the chapter in Cryptonomicon still need to be compared. An earlier publication remains unverified.",
     "sources": [
       ["Open British National Bibliography, Disco 2000, London, Sceptre, ISBN 0340707712", "https://obnb.uk/p11316083-disco-2000"],
       ["BDFI, Disco 2000 and Crunch dates in the French edition record", "https://bdfi.net/recueils/pages/disco_2000.php"],
-      ["Disco 2000 contents, section 1.17", "https://en.wikipedia.org/wiki/Disco_2000_%28anthology%29"],
+      ["Quarante-Deux · Neal Stephenson, Crunch in Disco 2000, J’ai lu 5798, 2001, pp. 355–364", "https://www.quarante-deux.org/exliibris/oeuvres/s/Neal_Stephenson/"],
       ["Dave Hook · A Deep Look · Crunch in Disco 2000 · 2025 review", "https://adeeplookbydavehook.wordpress.com/2025/03/19/iain-m-banks-neal-stephenson-short-fiction-by-two-writers-who-dont-publish-much-of-it/"]
     ],
     "events": [
       ["British catalogue", "Sceptre edition", "The London record dates Sarah Champion’s Disco 2000 to 1998.", 1, "London"],
       ["BDFI", "Conflicting years", "The collection carries 1997 here, while the individual Crunch record carries 1998.", 2],
-      ["Anthology index", "Breakfast", "The index places the meal in Manila and connects it with ballroom dancing.", 3, "Manila"],
-      ["Hook · review", "Appetite and awkwardness", "The diner likes cereal far more than his dancing suggests an aptitude for the ballroom.", 4]
+      ["French edition", "Pages 355–364", "Quarante-Deux dates the story to 1998 and locates it in J’ai lu’s 2001 edition.", 3],
+      ["Hook · 2025 review", "Appetite and awkwardness", "The reader describes a fondness for cereal and clumsy dancing. He is unsure whether a competition is coming.", 4]
     ],
     "places": [
-      ["London", "Publication", "The city belongs to the book’s imprint.", 1],
-      ["Manila", "Scene in index", "The meal provides the link to Cryptonomicon.", 3]
+      ["London", "Publication", "The city belongs to the book’s imprint.", 1]
     ],
     "links": [
-      ["Crunch", "shares material with", "Cryptonomicon", "The index identifies the passage as novel material.", 3, "contrast"],
-      ["Sarah Champion", "edits", "Disco 2000", "The contents place the piece in an anthology of millennium stories.", 3, "bond"],
-      ["Cereal", "paired with", "Ballroom dancing", "The reviewer describes pleasure at breakfast and difficulty on the floor.", 4, "contrast"]
+      ["Crunch", "appears in", "Disco 2000", "The French bibliography locates this contribution on pages 355–364.", 3, "bond"],
+      ["Sarah Champion", "edits", "Disco 2000", "BDFI identifies the editor of the collection.", 2, "bond"],
+      ["Cereal", "paired with", "Dancing", "Hook describes the protagonist’s enthusiasm for one and difficulty with the other.", 4, "contrast"]
     ]
   },
   "atmosphaera-incognita": {
     "focus": "Construction changes the address of a business without shifting its footprint. The same platform carries stock, customers and a rising need for shelter.",
-    "limit": "Thresholds follow the Hieroglyph passage. The height of the moving platform gives no orbital itinerary or exact site on a real map.",
+    "limit": "The Hieroglyph preview covers Tess’s bar, the memorial and part of the helirail conversation. It leaves the rest of Emma’s account open.",
     "sources": [
       ["Publishers Weekly · Atmosphæra Incognita", "https://www.publishersweekly.com/9781596069190"],
       ["Hieroglyph, Atmosphæra Incognita, First Bar in Space and Top Click paragraphs", "https://www.everand.com/book/686558594/Hieroglyph-Stories-Visions-for-a-Better-Future"]
@@ -386,8 +399,10 @@
       ["Above 4,000 m", "Oxygen", "The need for continuous oxygen changes work on the platform.", 2, "Top Click"],
       ["Above Everest", "Pressure", "The bar moves into a hut capable of holding air.", 2, "Pressurized hut"],
       ["Above 10,000 m", "A nickname", "Patrons can now speak of the First Bar in Space.", 2, "Pressurized hut"],
+      ["About 17 km", "A memorial", "Emma places a party for scattering Carl’s ashes at about this height.", 2, "Pressurized hut"],
       ["20,000 m", "Stockpile", "The Top Click reaches this height carrying supplies.", 2, "Top Click"],
-      ["Memorial drive", "A divided view", "Emma sees grazing bison to her left and shops to her right.", 2, "Swath"]
+      ["Memorial drive", "A divided view", "Emma sees grazing bison to her left and shops to her right.", 2, "Swath"],
+      ["Helirail", "A spiral upward", "Emma shares the car with Joe. She describes the corkscrew track around the vertical shafts.", 2]
     ],
     "places": [
       ["Top Click", "Platform", "The Square Kilometer rises when the builders add trusses below it.", 2],
@@ -432,7 +447,8 @@
       ["Variants", "Mood", "The same small vocabulary can suggest an emotional state.", 1],
       ["Directives", "A laugh refused", "The essayist resists an instruction about how to react.", 1],
       ["Fahlman anecdote", "A missing detail", "The account leaves the closing punctuation uncertain.", 1],
-      ["WELL", "A laugh earned", "Stephenson remembers writers making the smiley itself part of an ironic joke.", 1, "WELL"]
+      ["WELL", "A laugh earned", "Stephenson remembers writers making the smiley itself part of an ironic joke.", 1, "WELL"],
+      ["Closing speculation", "From characters to camera", "Stephenson imagines video replacing ASCII. He doubts that acting for a camera comes easily to everyone.", 1]
     ],
     "places": [
       ["WELL", "Online community", "A remembered exchange supplies the counterexample to the argument.", 1]
@@ -455,7 +471,10 @@
       ["Lounge", "A phone on display", "A businessman props up a conspicuously large handset.", 1, "Shenzhen"],
       ["Interpretation", "A visible network", "The phone could announce how many contacts need to reach its owner.", 1],
       ["Border", "Green across the river", "The view changes from building sites to hillside, wetlands and lakes.", 1, "Border fence"],
-      ["Leased lines", "Office and factory", "Private circuits cross the divide in the service of manufacturing.", 1, "Hong Kong"]
+      ["Leased lines", "Office and factory", "Private circuits cross the divide in the service of manufacturing.", 1, "Hong Kong"],
+      ["Street trade", "A call for cash", "On a card table the reporter finds a phone with a directory, a tariff and a cigar box of takings.", 1, "Shenzhen"],
+      ["Closing pages", "Who gains control?", "Stephenson considers whether an expanding network can also help those in power retain control.", 1],
+      ["Some Remarks", "A second look", "The introduction explains why only selected anecdotes went into the collection.", 2]
     ],
     "places": [
       ["Shenzhen", "City", "The reporter sees a city under construction.", 1],
@@ -476,11 +495,13 @@
     ],
     "events": [
       ["Daylight", "Attempted theft", "Someone tries to steal a neighbor’s car.", 1, "Block"],
-      ["Following weekend · 1 am", "On watch", "Stephenson takes a shift that will end at four.", 1, "Front window"],
+      ["Following weekend · 1 am", "On watch", "Stephenson begins his experiment at the front window.", 1, "Front window"],
       ["1:15 am", "A car", "A passing vehicle makes the short log.", 1, "Block"],
       ["1:25 am", "Papers", "The carrier gives the observer something else to record.", 1, "Block"],
       ["4 am", "End of shift", "The sparse record spans three hours.", 1, "Front window"],
       ["After the log", "Unclocked memory", "The observer adds a stray dog without a time.", 1, "Block"],
+      ["The proposal", "A viewer abroad", "He imagines seeing an Australian street on a laptop. A red button would alert a nearby resident.", 1],
+      ["Final paragraph", "A possible employer", "The proposal grows from volunteers to an imagined centre in Malaysia.", 1],
       ["Closing satire", "The broadcast", "Routine movements disappear from a thrilling version of the street.", 1]
     ],
     "places": [
@@ -488,13 +509,13 @@
       ["Front window", "Vantage", "The observer can record only what passes his view.", 1]
     ],
     "links": [
-      ["Stephenson", "watches for", "Neighbors", "A local incident motivates the rota.", 1, "bond"],
+      ["Stephenson", "watches for", "Neighbors", "A daylight incident prompts one night of experimental observation.", 1, "bond"],
       ["Window log", "contrasts with", "Crime broadcast", "The latter can concentrate events that would be rare in any one view.", 1, "contrast"]
     ]
   },
   "mother-earth-mother-board": {
     "focus": "Two routes pass through Penang. The earlier one carries rubber plants and the newer one carries light. In both cases the branch points matter.",
-    "limit": "The cable follows the proposed alignment in a 1996 report, with September 1997 still a forecast. Many countries were unvisited. The gardens and the production yard alone have clear position captions here.",
+    "limit": "September 1997 remains a forecast. The reporter missed many of the countries along the line. Usable GPS captions identify individual reporting sites, leaving the precise sea route open.",
     "sources": [
       ["Wired, the cable report", "https://www.wired.com/1996/12/ffglass/"]
     ],
@@ -508,7 +529,17 @@
       ["Arabian Peninsula", "Operations", "The network operations center is assigned to Dubai.", 1, "Dubai"],
       ["Thai crossing", "Back on land", "Two coastal towns define the planned terrestrial passage.", 1, "Ban Pak Bara"],
       ["East China Sea", "A fork", "One arm reaches Shanghai, the other runs to Korea.", 1, "East China Sea"],
-      ["Southern Thailand", "Infrastructure on shore", "A production site turns out manholes for the link.", 1, "Production yard"]
+      ["Southern Thailand", "Infrastructure on shore", "A production site turns out manholes for the link.", 1, "Production yard"],
+      ["Silvermine Bay", "Waiting for a call", "Crews based here work at Tong Fuk. Papa Doc’s becomes their meeting place.", 1, "Silvermine Bay"],
+      ["Japan", "KDD", "The visitors examine the equipment that combines multiple signals for transmission.", 1, "Ninomiya"],
+      ["Japan", "IDC", "At the other station the author tells how negotiations secured both landings.", 1, "Miura"],
+      ["Egypt", "New ducts needed", "The toll highway offers a ready passage. Its final approach to the city requires excavation.", 1, "Desert Road toll"],
+      ["Station visit", "Engineer Musalam", "Musalam shows the visitors the switching equipment inside a dark building.", 1, "Alexandria"],
+      ["Slack", "A captain’s problem", "The captain in a worked example must distribute extra length between Songkhla and Tong Fuk.", 1, "Songkhla"],
+      ["Cornwall", "A museum", "The coastal walk leads to a demonstration of how early telegraphers read weak signals.", 1, "Porthcurno"],
+      ["Survey office", "A profile", "Captain Evans explains how the team reads the slopes along a proposed route.", 1, "Chelmsford"],
+      ["Aboard Monarch", "Paying out", "Ship speed and the shape of the bottom both matter when laying cable.", 1, "Southampton"],
+      ["Closing argument", "A human skill", "The essay returns in memory to the crews at Papa Doc’s and their ability to work across cultures.", 1, "Silvermine Bay"]
     ],
     "places": [
       ["George Town", "Reporting stop", "The web caption contains stray numerals, so the position remains open.", 1],
@@ -534,7 +565,12 @@
       ["Ninomiya", "Japan", "One eastern landing.", 1],
       ["Miura", "Japan", "Another carrier controls this landing.", 1],
       ["Production yard", "Southern Thailand", "The photograph caption places the yard at 7°3.467′ N and 100°22.489′ E.", 1, 100.374817, 7.057783],
-      ["Ban Hat Yai", "Writing location", "Stephenson identifies a hotel here as a workplace for this section.", 1]
+      ["Ban Hat Yai", "Writing location", "Stephenson identifies a hotel here as a workplace for this section.", 1],
+      ["Silvermine Bay", "Crew base", "The reporters describe the crew’s waterfront haunt. The GPS reading is for the bay.", 1, 114.009283, 22.262417],
+      ["Desert Road toll", "Ducting", "Existing ducts stop short of the free approach into Alexandria.", 1, 29.825517, 30.971983],
+      ["Land’s End", "Walk", "A walk along the Cornish coast leads to Porthcurno.", 1, -5.712417, 50.066083],
+      ["Chelmsford", "Survey", "The survey office demonstrates how an operator can read a seabed profile.", 1],
+      ["Southampton", "Ship", "Two GPS readings bracket a berth aboard Monarch.", 1]
     ],
     "routes": [
       ["Rubber seeds", "Amazon", "Kew", "1876 · reported shipment to the British gardens.", 1],
@@ -553,7 +589,8 @@
       ["FLAG plan", "Songkhla", "Lan Tao Island", "The South China Sea section.", 1],
       ["FLAG plan", "Lan Tao Island", "East China Sea", "The alignment continues up the Chinese coast.", 1],
       ["FLAG plan", "East China Sea", "Shanghai", "One arm turns toward the mainland.", 1],
-      ["FLAG plan", "East China Sea", "Koje-do Island", "The second arm reaches Korea.", 1]
+      ["FLAG plan", "East China Sea", "Koje-do Island", "The second arm reaches Korea.", 1],
+      ["Reporter", "Land’s End", "Porthcurno", "Cornish coast · the walk takes two or three hours with stops.", 1]
     ],
     "links": [
       ["Andaman Sea span", "branches to", "Penang", "The report names the island without specifying the underwater junction.", 1, "transmission"],
@@ -564,7 +601,8 @@
     "focus": "The free vehicle comes with free repairs. Even that offer has to compete with the social evidence of what other people already drive.",
     "limit": "The road and its occupants form a parable. A web transcription supplies the wording and has yet to be collated with the Avon book.",
     "sources": [
-      ["Online transcription of the command line essay", "https://www.feep.org/content/articles/command.html"]
+      ["Neal Stephenson, In the Beginning… Was the Command Line (Avon, 1999), MGBs, Tanks, and Batmobiles and the Maharajah Jungle Trek frieze · checked against the unofficial Feep transcription"],
+      ["Neal Stephenson, In the Beginning… Was the Command Line (Avon, 1999), The Right Pinky of God, the command for a universe and the support call · checked against the unofficial Feep transcription"]
     ],
     "events": [
       ["Opening", "A hard product to see", "The essay compares selling a physical machine with selling its operating system.", 1],
@@ -574,7 +612,8 @@
       ["Service", "Repairs included", "Even a call to the customer’s home would cost nothing.", 1],
       ["Reply", "Visible demand", "The customer still prefers what everyone else drives.", 1],
       ["Maharajah Jungle Trek", "A tree falls", "Stephenson reads fleeing animals and a flood in a Disney frieze.", 1, "Maharajah Jungle Trek"],
-      ["Frieze · final scene", "A sapling", "Human and animal figures gather together around new growth.", 1, "Maharajah Jungle Trek"]
+      ["Frieze · final scene", "A sapling", "Human and animal figures gather together around new growth.", 1, "Maharajah Jungle Trek"],
+      ["The Right Pinky of God", "The last support call", "A free system for making universes still leaves its users asking an engineer for help.", 2]
     ],
     "places": [
       ["Dealer row", "Analogy", "Two established companies sell vehicles here.", 1],
@@ -602,7 +641,13 @@
       ["Question 3", "After the Singularity", "A reader speculates about the emergence of another species.", 1],
       ["Answer 3", "A resemblance", "Stephenson describes his own difficulty separating the Singularity from an apocalyptic vision.", 1],
       ["Question 4", "Call Me Black Cloud", "The reader imagines a contest with William Gibson.", 1],
-      ["Answer 4", "The swarm", "Stephenson describes escaping Vancouver as a swarm of locusts and flying to Seattle in a mock memoir.", 1, "Vancouver"]
+      ["Answer 4", "The swarm", "Stephenson describes escaping Vancouver as a swarm of locusts and flying to Seattle in a mock memoir.", 1, "Vancouver"],
+      ["Answer 4 · ending", "An alliance", "Gibson and Stephenson turn on Sterling before ordinary appointments interrupt their fictional battles.", 1],
+      ["Answers 5–6", "From reading to code", "A reading list includes a game. The next answer describes generating a mountain profile for an illustration.", 1],
+      ["Answers 7–8", "Two kinds of change", "A guess about the persistence of financial practices precedes confirmation of the author’s own move to OS X.", 1],
+      ["Answers 9–10", "Two kinds of security", "A story about travellers facing an attack precedes a conjecture about the relative security of dispersed storage.", 1],
+      ["Answer 11", "A limit on disclosure", "His agreement with Blue Origin constrains his reply about space flight.", 1],
+      ["Answer 12", "What survives", "Bookshops offer places to sit, coffee and readings. Stephenson sees a role for publishers even if copying a file costs little.", 1]
     ],
     "places": [
       ["Slashdot", "Forum", "The editor’s preface precedes the readers’ questions and the author’s answers.", 1],
@@ -627,7 +672,9 @@
       ["Example", "Asimov’s robots", "Imagined mechanisms provide common ground across disciplines.", 1],
       ["Executing the Big Stuff", "Island time", "Drawing on Harford’s account of Darwin, Stephenson compares isolation with giving ideas room to develop.", 1, "Galápagos"],
       ["Laptop · first result", "Previous failure", "Engineers could lose support when a search reveals a failed attempt.", 1],
-      ["Laptop · alternate result", "Previous success", "A success raises the specter of someone else’s patents.", 1]
+      ["Laptop · alternate result", "Previous success", "A success raises the specter of someone else’s patents.", 1],
+      ["Quarterly reports", "A temporary loss", "A manager may have trouble defending an investment with no immediate return.", 1],
+      ["Final comparison", "A valley between hills", "Pursuing a higher peak can mean losing ground at first. The final image gives no guarantee of the eventual payoff.", 1]
     ],
     "places": [
       ["Galápagos", "Analogy", "Island isolation supplies the model for a temporary interval of independence.", 1]
@@ -695,7 +742,9 @@
       ["Two plus two", "Two entries", "A split requires the writer to recover that thread again.", 1],
       ["Consecutive days", "Holding a chapter", "A series of daily sessions keeps an unfinished chapter available.", 1],
       ["Scattered days", "Starting again", "The same hours spread over weeks require more recovery.", 1],
-      ["Anticipation", "Before the knock", "Even expecting an interruption makes concentration difficult.", 1]
+      ["Anticipation", "Before the knock", "Even expecting an interruption makes concentration difficult.", 1],
+      ["Daily writing", "Company afterwards", "He thinks he is easier to live with on days when he has written fiction.", 1],
+      ["Final apology", "A reply to many", "Unable to hire staff to handle the mail, he asks readers to forgive him for leaving some letters unanswered.", 1]
     ],
     "links": [
       ["Four hours together", "compared with", "Two separate pairs", "The same total time requires different amounts of preparation.", 1, "contrast"],

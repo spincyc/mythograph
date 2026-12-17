@@ -1,7 +1,12 @@
 {
   "chart": "diagram",
-  "note": "Why does a buyer prefer a station wagon to a free vehicle with free repairs? The shops and camp belong to a fable. Vehicle sketches distinguish the offers. The numbered turns condense the exchange. At the end the buyer points to other drivers. The Feep transcription has yet to be compared with the Avon book.",
-  "sources": ["https://www.feep.org/content/articles/command.html"],
+  "note": "Why does a buyer prefer a station wagon to a free vehicle with free repairs? The shops and camp belong to a fable. Vehicle sketches distinguish the offers. The numbered turns condense the exchange. At the end the buyer points to other drivers. The unofficial Feep transcription has yet to be compared with the Avon book. The lower corners look back at Ames and forward to the final support call.",
+  "sources": [
+    "Neal Stephenson, In the Beginning… Was the Command Line (Avon, 1999), MGBs, Tanks, and Batmobiles, the four offers and the bullhorn exchange · checked against the unofficial Feep transcription",
+    "Neal Stephenson, In the Beginning… Was the Command Line (Avon, 1999), MGBs, Tanks, and Batmobiles, the opening drive in Ames · checked against the unofficial Feep transcription",
+    "Neal Stephenson, In the Beginning… Was the Command Line (Avon, 1999), The Right Pinky of God, the command for a universe and the support call · checked against the unofficial Feep transcription",
+    "https://www.nealstephenson.com/in-the-beginning-was-the-command-line.html"
+  ],
   "archetype": "board",
   "cartouche": [241, 114],
   "subtitle": "MGBs, Tanks, and Batmobiles",
@@ -515,19 +520,51 @@
       "id": "reply",
       "name": "Buyer · Look at all the wagons",
       "locator": "Feep · MGBs, Tanks, and Batmobiles · bullhorn dialogue",
-      "note": "Even after the promise of free service, the buyer points to the vehicles other people buy.",
+      "note": "The buyer first objects to having a stranger come to the house. The volunteer barely gets another word in before the buyer points to what other people drive.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[82,783], [1318,783]], "weight": 1.2 },
-    { "mark": "text", "at": [263, 855], "text": "Free tank", "size": 32, "style": "caption", "tint": "teal" },
     {
-      "mark": "text",
-      "at": [700, 865],
-      "text": "Other drivers make the sale.",
-      "size": 46,
-      "style": "title",
-      "tint": "red"
+      "mark": "card",
+      "box": [56, 806, 376, 90],
+      "title": "Before the pitch",
+      "size": 31,
+      "shape": "page",
+      "tint": "gold",
+      "text": "The MGB and the road",
+      "id": "mgb",
+      "name": "A ride in Ames",
+      "locator": "MGBs, Tanks, and Batmobiles · the friend’s father",
+      "note": "The MGB gives a bad account of itself as dependable transport. The teenager loves how it responds to the road. An attachment to an interface precedes the argument about rational purchases.",
+      "refs": [1]
     },
-    { "mark": "text", "at": [1146, 855], "text": "Familiar wagon", "size": 32, "style": "caption", "tint": "red" }
+    {
+      "mark": "card",
+      "box": [454, 806, 492, 90],
+      "title": "Readers mirror the essay",
+      "size": 33,
+      "shape": "plain",
+      "tint": "red",
+      "text": "The author on publication",
+      "id": "mirror",
+      "name": "A different kind of giveaway",
+      "locator": "Author’s note · posting the essay",
+      "note": "The essay had a distribution problem of its own. Stephenson recalls the traffic bringing down the publisher’s servers. Readers provided mirrors. The note explains how extra copies came about without authenticating this particular transcription.",
+      "refs": [3]
+    },
+    {
+      "mark": "card",
+      "box": [968, 806, 377, 90],
+      "title": "After the pitch",
+      "size": 31,
+      "shape": "page",
+      "tint": "teal",
+      "text": "Who would learn the commands?",
+      "id": "universe",
+      "name": "Free universes",
+      "locator": "The Right Pinky of God · final support call",
+      "note": "In the last thought experiment hackers rush to download a free system for making universes. Even its admirers want an easier interface. The imagined support engineer cannot make life itself simple.",
+      "refs": [2]
+    }
   ]
 }

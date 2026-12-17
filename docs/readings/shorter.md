@@ -185,13 +185,13 @@ Checks [2](../../research/verification-v6/shorter.md#shorter-works-2)
 
 Soldier Field supplies a hypothetical volume. In the Time story, Raster revises the estimate by three beans. The sloth repeats the revision exactly. Only Codex’s account explains how it reached him.
 
-**Records** · Link each utterance to its speaker, scene and count in reading order. Keep the measured six-inch cube, estimated stadium volume and undisclosed handwritten replacements separate.
+**Records** · Link each utterance to its speaker, scene and count in reading order. Keep the measured six-inch cube, estimated stadium volume and undisclosed handwritten replacements separate. The sloth names himself online after the narrator enters the key. On the lakeshore he explains the vault. The narrator finally acknowledges their bargain in the skybox.
 
 **Design** · Set a calculation down the left margin, from 3,101 beans in one cube to 24,808 per cubic foot. Align Raster’s two answers and the sloth’s number by digit on the right. Underline the endings that match. Reveal the club encounter after comparing Raster’s answers. Keep both figures visible.
 
 **Try it** · Dividing by eight leaves five beans for 537,824,167,717 and none for 537,824,167,720. Only the latter should match the sloth’s line.
 
-**Another question** · Who is behind the claws? Pair the shaggy sloth holding a drink in the virtual club with the human broker who identifies himself as Codex in the Superdome skybox. The animal features disclose an avatar choice and give no evidence of a species transformation. [Time · 1995 story text · Raster’s calculation, club encounter and Superdome skybox](https://time.com/archive/6726962/the-great-simoleon-caper/)
+**Another question** · Who is behind the claws? Pair the shaggy sloth holding a drink in the virtual club with Codex, the human broker who appears in the Superdome skybox. The animal features disclose an avatar choice and give no evidence of a species transformation. [Time · 1995 story text · Raster’s calculation, club encounter and Superdome skybox](https://time.com/archive/6726962/the-great-simoleon-caper/)
 
 <a id="reading-516"></a>
 ### Excerpt from the Third and Last Volume of ‘Tribes of the Pacific Coast’
@@ -223,11 +223,11 @@ Checks [4 correct · passage](../../research/verification-v7/stephenson.md#short
 
 **Which of the towers outside Intramuros houses Jipi, and where is Mindshare?**
 
-The transcription corrects the index. Floor 50 belongs to Teeb’s family apartment, where Jipi stays. Mindshare occupies another tower on an unspecified floor. The transcript calls itself an excerpt and awaits comparison with Forbes.
+In the transcription Jipi stays on floor 50 in Teeb’s family apartment. Mindshare occupies another tower on an unspecified floor. The transcript describes itself as an excerpt and awaits comparison with the printed Forbes issue.
 
 **Records** · Give each tower its own record. Link Jipi’s lodging and the informal Yapese consulate to one apartment. Keep the hotel guest seen on video separate from the observers.
 
-**Design** · Draw the Intramuros wall inside a green band for the golf course. Beyond it, show two unscaled tower outlines. Mark the apartment with a single numbered window and label Mindshare across its whole outline. Selecting either apartment use lights the same window. Open the conflicting index claim beside the transcription without moving the marker.
+**Design** · Draw the Intramuros wall inside a green band for the golf course. Beyond it, show two unscaled tower outlines. Mark the apartment with a single numbered window and label Mindshare across its whole outline. Selecting either apartment use lights the same window. Follow the office camera exercise out to the concert where contact breaks off.
 
 **Try it** · The consulate and lodging share one 50. No office floor appears on the diagram.
 
@@ -240,15 +240,15 @@ The transcription corrects the index. Floor 50 belongs to Teeb’s family apartm
 
 Checks [5 qualify · indirect](../../research/verification-v7/stephenson.md#shorter-works-5)
 
-**How much of the Manila breakfast can a reader recognize in both versions of Crunch?**
+**Which date belongs to Crunch, and what does a reader recall about the story?**
 
-The anthology index links breakfast and ballroom dancing to Cryptonomicon. Britain’s catalogue dates Sceptre’s Disco 2000 to 1998. BDFI gives 1997 for the collection but 1998 for Crunch. An earlier appearance remains unverified.
+Britain’s catalogue dates Sarah Champion’s Disco 2000 to 1998. BDFI gives 1997 for the collection and 1998 for Crunch. A second French bibliography locates the translated story on pages 355–364 of the 2001 edition.
 
-**Records** · Link Stephenson’s excerpt in Sarah Champion’s anthology and the novel chapter to one reported scene. Attach dates to editions and details to their sources.
+**Records** · Date the anthology, the contribution and the French reprint separately. Keep the reviewer’s recollections on a separate card.
 
-**Design** · Set the anthology index and novel guide in facing columns. A bracket joins the breakfast entries. Keep Randy, the instructional video and the hotel event in the guide’s margin until both texts can be compared. Select a detail to reveal its source while keeping both publication headings fixed.
+**Design** · Place the two catalogue years side by side. Open the translated edition to pages 355–364. Put Hook’s recollection beside the page range and leave the proposed competition uncertain.
 
-**Try it** · Hiding the guide leaves one Manila breakfast and no named diner or hotel event.
+**Try it** · Hide the review. The dates and page range remain. Which source supplied the cereal and the dancing?
 
 **Another question** · What does the diner enjoy and what does he struggle with? Pair his fondness for cereal with his awkward dancing in Dave Hook’s review of the anthology excerpt. Leave the competition tentative. One breakfast offers no evidence for a local food web. [Dave Hook · A Deep Look · Crunch in Disco 2000 · 2025 review](https://adeeplookbydavehook.wordpress.com/2025/03/19/iain-m-banks-neal-stephenson-short-fiction-by-two-writers-who-dont-publish-much-of-it/)
 
@@ -341,7 +341,7 @@ Checks [10](../../research/verification-v6/shorter.md#shorter-works-10)
 
 **What disappears when a quiet block becomes crime entertainment?**
 
-Stephenson recounts a daytime attempt to steal a neighbour’s car in an unnamed West Coast city. His watch comes the following weekend. Wired dates the column to 27 November 1996. Keep the bibliography’s 1998 as a disputed date for that same column.
+Stephenson recounts a daytime attempt to steal a neighbour’s car in an unnamed West Coast city. The next weekend he tries keeping watch himself. Wired dates the column to 27 November 1996.
 
 **Records** · Separate the incident, timed log, untimed observations and imagined broadcasts. Link recurring subjects across passages without merging sightings.
 
@@ -383,11 +383,11 @@ Stephenson imagines four dealerships, then breaks his own analogy. Linux occupie
 
 **Records** · Link each offer to its provider, operating system, vehicle and support terms. Preserve the order of introductions and the speakers’ turns separately.
 
-**Design** · Draw an imaginary crossroads with Microsoft and Apple together opposite Be and the Linux camp. Pair vehicle sketches with software names. Put the buyer’s objections and volunteer’s replies across the road from each other. Step through the exchange with all four sites fixed. Microsoft’s earlier bicycles and moped kit appear in a margin strip.
+**Design** · Draw an imaginary crossroads with Microsoft and Apple together opposite Be and the Linux camp. Pair vehicle sketches with software names. Put the buyer’s objections and volunteer’s replies across the road from each other. Step through the exchange with all four sites fixed. An earlier ride in Ames and the last imagined support call frame the sale.
 
 **Try it** · The buyer’s final appeal to popularity must appear after the offer of home repairs. No traffic count represents measured market share.
 
-**Encounters and relationships** · At Disney’s Maharajah Jungle Trek, Stephenson reads an ecological parable in a frieze. Trace animals scattering as the tree falls, a flood, then humans joining animals around a sapling. Label this sequence as his reading of staged art, with no claim of observed habitat recovery. [Feep transcription · MGBs, Tanks, and Batmobiles and the Maharajah Jungle Trek frieze](https://www.feep.org/content/articles/command.html)
+**Encounters and relationships** · At Disney’s Maharajah Jungle Trek, Stephenson reads an ecological parable in a frieze. Trace animals scattering as the tree falls, a flood, then humans joining animals around a sapling. Label this sequence as his reading of staged art, with no claim of observed habitat recovery. Neal Stephenson, In the Beginning… Was the Command Line (Avon, 1999), MGBs, Tanks, and Batmobiles and the Maharajah Jungle Trek frieze · checked against the unofficial Feep transcription
 
 <a id="reading-526"></a>
 ### Neal Stephenson Responds With Wit and Humor

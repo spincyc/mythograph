@@ -1,7 +1,13 @@
 {
   "chart": "diagram",
   "note": "Why does a report on an undersea cable stop at Penang Botanical Gardens? A botanical detour explains how early wires stayed insulated. The arrows track cultivation and have equal weight because the shipment split is unknown. The cable section is schematic and historical. The gardens mark a reporting stop. FLAG’s route appears separately.",
-  "sources": ["https://www.wired.com/1996/12/ffglass/"],
+  "sources": [
+    "https://www.wired.com/1996/12/ffglass/",
+    "Neal Stephenson, Mother Earth Mother Board (Wired, December 1996), George Town and Penang Botanical Gardens, location headings and project forecast",
+    "Neal Stephenson, Mother Earth Mother Board (Wired, December 1996), gardens, 1876 transfer and Kew greenhouse",
+    "Neal Stephenson, Mother Earth Mother Board (Wired, December 1996), gardens, bare conductors and salt-water immersion",
+    "Neal Stephenson, Mother Earth Mother Board (Wired, December 1996), Penang, migrant growers and George Town trade"
+  ],
   "archetype": "board",
   "cartouche": [241, 114],
   "subtitle": "A stop in Penang",
@@ -36,7 +42,7 @@
       "name": "England to Japan",
       "locator": "Wired · George Town · projected span",
       "note": "The 1996 report anticipates completion in September 1997. The expedition misses more than half the countries on the proposed route.",
-      "refs": [0]
+      "refs": [0, 1]
     },
     { "mark": "rule", "points": [[69,221], [1331,221]], "weight": 1.5 },
     {
@@ -82,7 +88,7 @@
       "name": "The gardens as a reporting stop",
       "locator": "Wired · Penang Botanical Gardens · caption",
       "note": "The caption gives 5°26.325′ N, 100°17.417′ E. Dividing minutes by sixty puts the gardens at 5.43875° N, 100.29028° E. These are the reporter’s coordinates. The George Town caption is garbled.",
-      "refs": [0]
+      "refs": [0, 1]
     },
     { "mark": "text", "at": [304, 296], "text": "1876 · Amazon to Kew", "size": 19, "style": "heading" },
     {
@@ -95,7 +101,7 @@
       "name": "From the Amazon",
       "locator": "Wired · gardens · 1876 shipment",
       "note": "Stephenson recounts the shipment of rubber seeds to Kew in Britain, where they were planted in a greenhouse.",
-      "refs": [0]
+      "refs": [0, 2]
     },
     {
       "mark": "card",
@@ -108,7 +114,7 @@
       "name": "Germination at Kew",
       "locator": "Wired · gardens · greenhouse",
       "note": "The reported germinations amount to roughly four percent of the shipment. The report does not apportion the surviving plants by destination.",
-      "refs": [0]
+      "refs": [0, 2]
     },
     {
       "mark": "link",
@@ -121,7 +127,7 @@
       "name": "From seeds to seedlings",
       "locator": "Wired · gardens · Kew",
       "note": "Only a fraction of the seeds germinate.",
-      "refs": [0]
+      "refs": [0, 2]
     },
     {
       "mark": "card",
@@ -133,7 +139,7 @@
       "name": "Plants to Sri Lanka",
       "locator": "Wired · gardens · onward shipment",
       "note": "The account names botanical gardens in Sri Lanka as one destination.",
-      "refs": [0]
+      "refs": [0, 2]
     },
     {
       "mark": "link",
@@ -146,7 +152,7 @@
       "name": "Kew to Sri Lanka",
       "locator": "Wired · gardens · onward shipment",
       "note": "People send young plants onward to Sri Lanka. Neither arrow represents a measured share.",
-      "refs": [0]
+      "refs": [0, 2]
     },
     {
       "mark": "link",
@@ -159,12 +165,12 @@
       "name": "Kew to Penang",
       "locator": "Wired · gardens · onward shipment",
       "note": "People send young plants onward to Penang. Neither arrow represents a measured share.",
-      "refs": [0]
+      "refs": [0, 2]
     },
     { "mark": "text", "at": [1117, 296], "text": "Early wire insulation", "size": 19, "style": "heading" },
     {
       "mark": "card",
-      "box": [898, 326, 438, 96],
+      "box": [966, 326, 281, 96],
       "title": "Rubber",
       "size": 47,
       "shape": "plain",
@@ -174,11 +180,11 @@
       "name": "Rubber for land lines",
       "locator": "Wired · gardens · telegraph insulation",
       "note": "Stephenson describes rubber becoming the usual covering for wires over land and in the air.",
-      "refs": [0]
+      "refs": [0, 3]
     },
     {
       "mark": "card",
-      "box": [898, 469, 438, 96],
+      "box": [958, 469, 302, 96],
       "title": "Gutta-percha",
       "size": 47,
       "shape": "plain",
@@ -188,27 +194,298 @@
       "name": "A second tree product",
       "locator": "Wired · gardens · a gum from Malaya",
       "note": "For early submarine cables the crucial insulation came from a different tree product, gutta-percha. The earlier seed shipment concerns rubber.",
-      "refs": [0]
+      "refs": [0, 3]
     },
     {
       "mark": "text",
-      "at": [1182, 632],
+      "at": [1152, 632],
       "text": "A gum from Malaya",
       "size": 27,
       "style": "caption",
       "tint": "teal"
     },
-    { "mark": "rule", "points": [[104,710], [1296,710]], "weight": 1.5 },
+    {
+      "mark": "shape",
+      "points": [[118,456], [118,429], [162,416], [206,429], [206,456], [118,456]],
+      "fill": "green",
+      "tint": "green",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[118,429], [206,429]], "tint": "green", "weight": 1.3 },
+    { "mark": "rule", "points": [[134,429], [134,456]], "tint": "green", "weight": 1.2 },
+    { "mark": "rule", "points": [[154,429], [154,456]], "tint": "green", "weight": 1.2 },
+    { "mark": "rule", "points": [[174,429], [174,456]], "tint": "green", "weight": 1.2 },
+    { "mark": "rule", "points": [[194,429], [194,456]], "tint": "green", "weight": 1.2 },
+    {
+      "mark": "shape",
+      "points": [[407,456], [407,429], [451,416], [495,429], [495,456], [407,456]],
+      "fill": "green",
+      "tint": "green",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[407,429], [495,429]], "tint": "green", "weight": 1.3 },
+    { "mark": "rule", "points": [[423,429], [423,456]], "tint": "green", "weight": 1.2 },
+    { "mark": "rule", "points": [[443,429], [443,456]], "tint": "green", "weight": 1.2 },
+    { "mark": "rule", "points": [[463,429], [463,456]], "tint": "green", "weight": 1.2 },
+    { "mark": "rule", "points": [[483,429], [483,456]], "tint": "green", "weight": 1.2 },
+    { "mark": "rule", "points": [[888,410], [888,327]], "weight": 5 },
+    { "mark": "rule", "points": [[868,338], [908,338]], "weight": 3 },
+    {
+      "mark": "shape",
+      "points": [[871,329], [877,329], [877,338], [871,338], [871,329]],
+      "fill": "paper",
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "shape",
+      "points": [[899,329], [905,329], [905,338], [899,338], [899,329]],
+      "fill": "paper",
+      "tint": "ink",
+      "weight": 1.5
+    },
+    { "mark": "rule", "points": [[868,359], [908,359]], "weight": 3 },
+    {
+      "mark": "shape",
+      "points": [[871,350], [877,350], [877,359], [871,359], [871,350]],
+      "fill": "paper",
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "shape",
+      "points": [[899,350], [905,350], [905,359], [899,359], [899,350]],
+      "fill": "paper",
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [902,328], [905,329.3], [909.3,331.2], [914.3,333.4], [919.6,335.6], [925,337.6], [930,339], [936,340],
+        [942.5,340.5], [948.8,340.8], [954.2,340.9], [958,341]
+      ],
+      "tint": "green",
+      "weight": 2
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [902,349], [905,350.3], [909.3,352.2], [914.3,354.4], [919.6,356.6], [925,358.6], [930,360], [936,361],
+        [942.5,361.5], [948.8,361.8], [954.2,361.9], [958,362]
+      ],
+      "tint": "green",
+      "weight": 2
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [860,480], [862.4,481.8], [864.8,482.9], [867.2,482.9], [869.6,481.8], [872,480], [874.4,478.2],
+        [876.8,477.1], [879.2,477.1], [881.6,478.2], [884,480], [886.4,481.8], [888.8,482.9], [891.2,482.9],
+        [893.6,481.8], [896,480], [898.4,478.2], [900.8,477.1], [903.2,477.1], [905.6,478.2], [908,480],
+        [910.4,481.8]
+      ],
+      "tint": "blue",
+      "weight": 1.6
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [860,493], [862.4,494.8], [864.8,495.9], [867.2,495.9], [869.6,494.8], [872,493], [874.4,491.2],
+        [876.8,490.1], [879.2,490.1], [881.6,491.2], [884,493], [886.4,494.8], [888.8,495.9], [891.2,495.9],
+        [893.6,494.8], [896,493], [898.4,491.2], [900.8,490.1], [903.2,490.1], [905.6,491.2], [908,493],
+        [910.4,494.8]
+      ],
+      "tint": "blue",
+      "weight": 1.6
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [860,506], [862.4,507.8], [864.8,508.9], [867.2,508.9], [869.6,507.8], [872,506], [874.4,504.2],
+        [876.8,503.1], [879.2,503.1], [881.6,504.2], [884,506], [886.4,507.8], [888.8,508.9], [891.2,508.9],
+        [893.6,507.8], [896,506], [898.4,504.2], [900.8,503.1], [903.2,503.1], [905.6,504.2], [908,506],
+        [910.4,507.8]
+      ],
+      "tint": "blue",
+      "weight": 1.6
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [858,532], [861,534], [865.3,536.9], [870.2,539.7], [875,541], [878.7,540.4], [882.5,538.8], [886.3,536.8],
+        [890.2,535], [894,534], [899.2,534.3], [904.7,535.6], [909.6,537], [913,538]
+      ],
+      "tint": "teal",
+      "weight": 4
+    },
+    { "mark": "rule", "points": [[1317,410], [1317,327]], "weight": 5 },
+    { "mark": "rule", "points": [[1297,338], [1337,338]], "weight": 3 },
+    {
+      "mark": "shape",
+      "points": [[1300,329], [1306,329], [1306,338], [1300,338], [1300,329]],
+      "fill": "paper",
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "shape",
+      "points": [[1328,329], [1334,329], [1334,338], [1328,338], [1328,329]],
+      "fill": "paper",
+      "tint": "ink",
+      "weight": 1.5
+    },
+    { "mark": "rule", "points": [[1297,359], [1337,359]], "weight": 3 },
+    {
+      "mark": "shape",
+      "points": [[1300,350], [1306,350], [1306,359], [1300,359], [1300,350]],
+      "fill": "paper",
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "shape",
+      "points": [[1328,350], [1334,350], [1334,359], [1328,359], [1328,350]],
+      "fill": "paper",
+      "tint": "ink",
+      "weight": 1.5
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [1303,328], [1300,329.3], [1295.7,331.2], [1290.8,333.4], [1285.4,335.6], [1280,337.6], [1275,339],
+        [1269,340], [1262.5,340.5], [1256.2,340.8], [1250.8,340.9], [1247,341]
+      ],
+      "tint": "green",
+      "weight": 2
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [1303,349], [1300,350.3], [1295.7,352.2], [1290.8,354.4], [1285.4,356.6], [1280,358.6], [1275,360],
+        [1269,361], [1262.5,361.5], [1256.2,361.8], [1250.8,361.9], [1247,362]
+      ],
+      "tint": "green",
+      "weight": 2
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [1289,480], [1291.4,481.8], [1293.8,482.9], [1296.2,482.9], [1298.6,481.8], [1301,480], [1303.4,478.2],
+        [1305.8,477.1], [1308.2,477.1], [1310.6,478.2], [1313,480], [1315.4,481.8], [1317.8,482.9], [1320.2,482.9],
+        [1322.6,481.8], [1325,480], [1327.4,478.2], [1329.8,477.1], [1332.2,477.1], [1334.6,478.2], [1337,480],
+        [1339.4,481.8]
+      ],
+      "tint": "blue",
+      "weight": 1.6
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [1289,493], [1291.4,494.8], [1293.8,495.9], [1296.2,495.9], [1298.6,494.8], [1301,493], [1303.4,491.2],
+        [1305.8,490.1], [1308.2,490.1], [1310.6,491.2], [1313,493], [1315.4,494.8], [1317.8,495.9], [1320.2,495.9],
+        [1322.6,494.8], [1325,493], [1327.4,491.2], [1329.8,490.1], [1332.2,490.1], [1334.6,491.2], [1337,493],
+        [1339.4,494.8]
+      ],
+      "tint": "blue",
+      "weight": 1.6
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [1289,506], [1291.4,507.8], [1293.8,508.9], [1296.2,508.9], [1298.6,507.8], [1301,506], [1303.4,504.2],
+        [1305.8,503.1], [1308.2,503.1], [1310.6,504.2], [1313,506], [1315.4,507.8], [1317.8,508.9], [1320.2,508.9],
+        [1322.6,507.8], [1325,506], [1327.4,504.2], [1329.8,503.1], [1332.2,503.1], [1334.6,504.2], [1337,506],
+        [1339.4,507.8]
+      ],
+      "tint": "blue",
+      "weight": 1.6
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [1287,532], [1290,534], [1294.3,536.9], [1299.2,539.7], [1304,541], [1307.7,540.4], [1311.5,538.8],
+        [1315.3,536.8], [1319.2,535], [1323,534], [1328.2,534.3], [1333.7,535.6], [1338.6,537], [1342,538]
+      ],
+      "tint": "teal",
+      "weight": 4
+    },
+    { "mark": "rule", "points": [[65,684], [1335,684]], "weight": 1.5 },
+    {
+      "mark": "card",
+      "box": [74, 702, 302, 56],
+      "title": "Malay Peninsula",
+      "size": 27,
+      "shape": "page",
+      "tint": "green",
+      "id": "estate",
+      "name": "Malay Peninsula",
+      "locator": "Wired · Penang · plantations and open market",
+      "note": "The reporter places most of the resulting plantations on the mainland. He describes Chinese immigrants setting up estates and hiring workers from India as well as local Malays.",
+      "refs": [0, 4]
+    },
+    {
+      "mark": "card",
+      "box": [553, 702, 302, 56],
+      "title": "George Town brokers",
+      "size": 27,
+      "shape": "page",
+      "tint": "green",
+      "id": "market",
+      "name": "George Town brokers",
+      "locator": "Wired · Penang · plantations and open market",
+      "note": "In his account Chinese brokers buy from producers of several backgrounds. The commercial centre occupies only a few blocks, small beside the plantations it serves.",
+      "refs": [0, 4]
+    },
+    {
+      "mark": "card",
+      "box": [1025, 702, 302, 56],
+      "title": "British buyers",
+      "size": 27,
+      "shape": "page",
+      "tint": "green",
+      "id": "buyers",
+      "name": "British buyers",
+      "locator": "Wired · Penang · plantations and open market",
+      "note": "The British appear here as purchasers on an open market. The garden story has turned from government strategy to the merchants and growers who actually exchange the crop.",
+      "refs": [0, 4]
+    },
+    {
+      "mark": "link",
+      "from": "estate",
+      "to": "market",
+      "weight": 3,
+      "arrow": "end",
+      "tint": "green",
+      "id": "crop",
+      "name": "Rubber for sale",
+      "locator": "Wired · Penang · Chinese brokers",
+      "note": "Read this arrow as a sale of plantation rubber. Gutta-percha enters the narrative separately in the explanation of insulation.",
+      "refs": [0, 4]
+    },
+    {
+      "mark": "link",
+      "from": "market",
+      "to": "buyers",
+      "weight": 3,
+      "arrow": "end",
+      "tint": "green",
+      "id": "sale",
+      "name": "A market with rules",
+      "locator": "Wired · Penang · contracts and currency",
+      "note": "Stephenson credits the market with enforceable contracts and a currency that traders can count on. His analogy with the Internet depends on cooperation among strangers.",
+      "refs": [0, 4]
+    },
     {
       "mark": "shape",
       "points": [
-        [786,824], [785.3,834.8], [783.2,845.5], [779.7,855.8], [774.9,865.5], [768.8,874.5], [761.7,882.7],
-        [753.5,889.8], [744.5,895.9], [734.8,900.7], [724.5,904.2], [713.8,906.3], [703,907], [692.2,906.3],
-        [681.5,904.2], [671.2,900.7], [661.5,895.9], [652.5,889.8], [644.3,882.7], [637.2,874.5], [631.1,865.5],
-        [626.3,855.8], [622.8,845.5], [620.7,834.8], [620,824], [620.7,813.2], [622.8,802.5], [626.3,792.2],
-        [631.1,782.5], [637.2,773.5], [644.3,765.3], [652.5,758.2], [661.5,752.1], [671.2,747.3], [681.5,743.8],
-        [692.2,741.7], [703,741], [713.8,741.7], [724.5,743.8], [734.8,747.3], [744.5,752.1], [753.5,758.2],
-        [761.7,765.3], [768.8,773.5], [774.9,782.5], [779.7,792.2], [783.2,802.5], [785.3,813.2], [786,824]
+        [764,845], [763.5,853], [761.9,860.8], [759.4,868.3], [755.8,875.5], [751.4,882.1], [746.1,888.1],
+        [740.1,893.4], [733.5,897.8], [726.3,901.4], [718.8,903.9], [711,905.5], [703,906], [695,905.5],
+        [687.2,903.9], [679.7,901.4], [672.5,897.8], [665.9,893.4], [659.9,888.1], [654.6,882.1], [650.2,875.5],
+        [646.6,868.3], [644.1,860.8], [642.5,853], [642,845], [642.5,837], [644.1,829.2], [646.6,821.7],
+        [650.2,814.5], [654.6,807.9], [659.9,801.9], [665.9,796.6], [672.5,792.2], [679.7,788.6], [687.2,786.1],
+        [695,784.5], [703,784], [711,784.5], [718.8,786.1], [726.3,788.6], [733.5,792.2], [740.1,796.6],
+        [746.1,801.9], [751.4,807.9], [755.8,814.5], [759.4,821.7], [761.9,829.2], [763.5,837], [764,845]
       ],
       "fill": "teal",
       "tint": "ink",
@@ -217,13 +494,13 @@
     {
       "mark": "shape",
       "points": [
-        [744,824], [743.6,829.4], [742.6,834.6], [740.9,839.7], [738.5,844.5], [735.5,849], [732,853], [728,856.5],
-        [723.5,859.5], [718.7,861.9], [713.6,863.6], [708.4,864.6], [703,865], [697.6,864.6], [692.4,863.6],
-        [687.3,861.9], [682.5,859.5], [678,856.5], [674,853], [670.5,849], [667.5,844.5], [665.1,839.7],
-        [663.4,834.6], [662.4,829.4], [662,824], [662.4,818.6], [663.4,813.4], [665.1,808.3], [667.5,803.5],
-        [670.5,799], [674,795], [678,791.5], [682.5,788.5], [687.3,786.1], [692.4,784.4], [697.6,783.4], [703,783],
-        [708.4,783.4], [713.6,784.4], [718.7,786.1], [723.5,788.5], [728,791.5], [732,795], [735.5,799],
-        [738.5,803.5], [740.9,808.3], [742.6,813.4], [743.6,818.6], [744,824]
+        [732,845], [731.8,848.8], [731,852.5], [729.8,856.1], [728.1,859.5], [726,862.7], [723.5,865.5],
+        [720.7,868], [717.5,870.1], [714.1,871.8], [710.5,873], [706.8,873.8], [703,874], [699.2,873.8],
+        [695.5,873], [691.9,871.8], [688.5,870.1], [685.3,868], [682.5,865.5], [680,862.7], [677.9,859.5],
+        [676.2,856.1], [675,852.5], [674.2,848.8], [674,845], [674.2,841.2], [675,837.5], [676.2,833.9],
+        [677.9,830.5], [680,827.3], [682.5,824.5], [685.3,822], [688.5,819.9], [691.9,818.2], [695.5,817],
+        [699.2,816.2], [703,816], [706.8,816.2], [710.5,817], [714.1,818.2], [717.5,819.9], [720.7,822],
+        [723.5,824.5], [726,827.3], [728.1,830.5], [729.8,833.9], [731,837.5], [731.8,841.2], [732,845]
       ],
       "fill": "paper",
       "tint": "ink",
@@ -232,23 +509,47 @@
     {
       "mark": "shape",
       "points": [
-        [729,824], [728.8,827.4], [728.1,830.7], [727,833.9], [725.5,837], [723.6,839.8], [721.4,842.4],
-        [718.8,844.6], [716,846.5], [712.9,848], [709.7,849.1], [706.4,849.8], [703,850], [699.6,849.8],
-        [696.3,849.1], [693.1,848], [690,846.5], [687.2,844.6], [684.6,842.4], [682.4,839.8], [680.5,837],
-        [679,833.9], [677.9,830.7], [677.2,827.4], [677,824], [677.2,820.6], [677.9,817.3], [679,814.1],
-        [680.5,811], [682.4,808.2], [684.6,805.6], [687.2,803.4], [690,801.5], [693.1,800], [696.3,798.9],
-        [699.6,798.2], [703,798], [706.4,798.2], [709.7,798.9], [712.9,800], [716,801.5], [718.8,803.4],
-        [721.4,805.6], [723.6,808.2], [725.5,811], [727,814.1], [728.1,817.3], [728.8,820.6], [729,824]
+        [722,845], [721.8,847.5], [721.4,849.9], [720.6,852.3], [719.5,854.5], [718.1,856.6], [716.4,858.4],
+        [714.6,860.1], [712.5,861.5], [710.3,862.6], [707.9,863.4], [705.5,863.8], [703,864], [700.5,863.8],
+        [698.1,863.4], [695.7,862.6], [693.5,861.5], [691.4,860.1], [689.6,858.4], [687.9,856.6], [686.5,854.5],
+        [685.4,852.3], [684.6,849.9], [684.2,847.5], [684,845], [684.2,842.5], [684.6,840.1], [685.4,837.7],
+        [686.5,835.5], [687.9,833.4], [689.6,831.6], [691.4,829.9], [693.5,828.5], [695.7,827.4], [698.1,826.6],
+        [700.5,826.2], [703,826], [705.5,826.2], [707.9,826.6], [710.3,827.4], [712.5,828.5], [714.6,829.9],
+        [716.4,831.6], [718.1,833.4], [719.5,835.5], [720.6,837.7], [721.4,840.1], [721.8,842.5], [722,845]
       ],
       "fill": "gold",
       "tint": "ink",
       "weight": 2
     },
-    { "mark": "text", "at": [322, 814], "text": "Insulation keeps", "size": 37, "style": "title" },
-    { "mark": "text", "at": [322, 860], "text": "water out", "size": 37, "style": "title" },
-    { "mark": "rule", "points": [[519,826], [643,826]], "tint": "teal", "weight": 2 },
-    { "mark": "rule", "points": [[703,826], [855,826]], "tint": "gold", "weight": 2 },
-    { "mark": "text", "at": [1090, 814], "text": "Wire carries", "size": 37, "style": "title" },
-    { "mark": "text", "at": [1090, 860], "text": "the signal", "size": 37, "style": "title" }
+    {
+      "mark": "card",
+      "box": [58, 792, 462, 96],
+      "title": "Submarine insulation",
+      "size": 35,
+      "shape": "plain",
+      "tint": "teal",
+      "text": "Gutta-percha around the core",
+      "id": "sheath",
+      "name": "A brown sheath",
+      "locator": "Wired · gardens · salt water",
+      "note": "The author describes the brown layer around the core of an old cable as roughly a centimetre thick. He says immersion in salt water improved it. This enlarged section shows the layers without a scale.",
+      "refs": [0, 3]
+    },
+    { "mark": "rule", "points": [[523,845], [660,845]], "tint": "teal", "weight": 2 },
+    { "mark": "rule", "points": [[703,845], [857,845]], "tint": "gold", "weight": 2 },
+    {
+      "mark": "card",
+      "box": [862, 792, 462, 96],
+      "title": "Signal in the core",
+      "size": 35,
+      "shape": "plain",
+      "tint": "gold",
+      "text": "The wire inside",
+      "id": "core",
+      "name": "The conductor",
+      "locator": "Wired · gardens · wet wires and early telegraphy",
+      "note": "Exposed conductors worked badly in wet weather. That difficulty explains why the history of telegraphy has led the traveller back to two different trees. The drawing represents old wire, before the fibre project.",
+      "refs": [0, 3]
+    }
   ]
 }

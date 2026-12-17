@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 322 | 437 | 106 | 180 | 151 | 222 | 154 |
+| Current inventory | 759 | 345 | 414 | 93 | 170 | 151 | 220 | 149 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 244 | 0 | 9 | 0 | 11 | 20 |
+| Current inventory | 222 | 0 | 9 | 0 | 10 | 20 |
 
 ## Family medians
 
@@ -49,11 +49,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | diagram | Original cohort | 72 | 0 | 0 | 0 | 12 | 0 | 7 |
 | diagram | Cold audit | 268 | 0 | 0 | 0 | 38 | 0 | 3 |
 | diagram | Starting inventory | 268 | 0 | 0 | 0 | 40 | 0 | 3 |
-| diagram | Current inventory | 268 | 0 | 0 | 0 | 56 | 0 | 5 |
+| diagram | Current inventory | 268 | 0 | 0 | 0 | 59 | 0 | 6 |
 
 ## Changed sheets
 
-301 sheets in 73 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+325 sheets in 75 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -222,6 +222,19 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `shadows-of-the-apt` | 10 → 17 | 27 → 76 | 0 | 0 | 5 → 6 | 13 → 22 | 17 → 59 | 136 → 289 | 0 | Pass |
 | `shadows-of-the-apt-kin` | 0 → 12 | 0 → 56 | 0 | 0 | 0 | 6 → 13 | 0 | 0 | 0 | Pass |
 | `shadows-of-the-apt-timeline` | 10 | 30 → 76 | 30 → 76 | 0 | 0 | 13 → 23 | 0 | 0 | 0 | Pass |
+| `shorter-works` | 0 | 0 | 0 | 49 → 74 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
+| `shorter-works-beans` | 0 | 0 | 0 | 38 → 82 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
+| `shorter-works-cable` | 5 → 12 | 20 → 53 | 0 | 0 | 30 | 17 → 20 | 15 → 36 | 0 | 0 | Pass |
+| `shorter-works-crossroads` | 0 | 0 | 0 | 59 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
+| `shorter-works-gardens` | 0 | 0 | 0 | 39 → 80 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
+| `shorter-works-jipi` | 0 | 0 | 0 | 60 → 101 | 0 | 2 → 6 | 0 | 0 | 1 → 0 | Pass |
+| `shorter-works-lounge` | 0 | 0 | 0 | 38 → 117 | 0 | 2 → 5 | 0 | 0 | 0 | Pass |
+| `shorter-works-mail` | 0 | 0 | 0 | 36 → 99 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
+| `shorter-works-search` | 0 | 0 | 0 | 38 → 68 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
+| `shorter-works-slashdot` | 0 | 0 | 0 | 40 → 71 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
+| `shorter-works-smile` | 0 | 0 | 0 | 61 → 82 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
+| `shorter-works-tower` | 0 | 0 | 0 | 87 → 118 | 0 | 2 → 4 | 0 | 0 | 0 | Pass |
+| `shorter-works-watch` | 0 | 0 | 0 | 64 → 115 | 0 | 2 → 5 | 0 | 0 | 1 → 0 | Pass |
 | `simplicissimus` | 2 → 11 | 11 → 81 | 0 | 0 | 1 → 6 | 2 → 13 | 8 → 63 | 158 → 246 | 0 | Pass |
 | `simplicissimus-itinerary` | 0 | 0 | 0 | 10 | 0 | 2 → 5 | 0 | 0 | 0 | Pass |
 | `simplicissimus-timeline` | 1 → 6 | 23 → 87 | 23 → 84 | 0 | 0 | 2 → 17 | 0 | 0 | 0 | Pass |
@@ -252,6 +265,15 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `termination-shock` | 3 → 14 | 12 → 77 | 0 | 0 | 2 → 24 | 6 → 18 | 9 → 63 | 95 → 265 | 0 | Pass |
 | `termination-shock-itinerary` | 0 | 0 | 0 | 10 | 0 | 2 → 8 | 0 | 0 | 0 | Pass |
 | `termination-shock-timeline` | 2 → 5 | 20 → 89 | 16 → 70 | 0 | 0 | 2 → 14 | 0 | 0 | 0 | Pass |
+| `terrible-worlds` | 0 | 0 | 0 | 26 → 101 | 0 | 2 → 17 | 0 | 0 | 0 | Pass |
+| `terrible-worlds-balcony` | 0 | 0 | 0 | 65 → 84 | 0 | 2 → 16 | 0 | 0 | 0 | Pass |
+| `terrible-worlds-crypts` | 0 | 0 | 0 | 145 → 154 | 0 | 2 → 10 | 0 | 0 | 0 | Pass |
+| `terrible-worlds-hunger` | 0 | 0 | 0 | 30 → 74 | 0 | 3 → 20 | 0 | 0 | 0 | Pass |
+| `terrible-worlds-lift` | 0 | 0 | 0 | 82 → 102 | 0 | 2 → 17 | 0 | 0 | 0 | Pass |
+| `terrible-worlds-meeting` | 0 | 0 | 0 | 140 → 129 | 0 | 4 → 15 | 0 | 0 | 0 | Pass |
+| `terrible-worlds-ogres` | 0 | 0 | 0 | 62 → 74 | 0 | 3 → 20 | 0 | 0 | 0 | Pass |
+| `terrible-worlds-underhill` | 0 | 0 | 0 | 70 → 80 | 0 | 2 → 8 | 0 | 0 | 0 | Pass |
+| `terrible-worlds-zone` | 0 | 0 | 0 | 30 → 92 | 0 | 2 → 14 | 0 | 0 | 0 | Pass |
 | `the-last-light-of-the-sun` | 3 → 15 | 14 → 83 | 0 | 0 | 4 → 17 | 1 → 17 | 11 → 59 | 358 → 368 | 0 | Pass |
 | `the-last-light-of-the-sun-claim` | 0 | 0 | 0 | 46 → 58 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
 | `the-last-light-of-the-sun-kin` | 0 → 6 | 0 → 35 | 0 | 0 | 0 | 3 → 21 | 0 | 0 | 0 | Pass |
@@ -353,6 +375,8 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `shared-worlds-ruin` | 0 | 0 | 0 | 63 → 96 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
 | `shared-worlds-stars` | 0 | 0 | 0 | 24 → 70 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
 | `shared-worlds-web` | 0 | 0 | 0 | 35 → 83 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
+| `shorter-works-graphomane` | 0 | 0 | 0 | 52 → 75 | 0 | 5 | 0 | 0 | 0 | Pass |
+| `shorter-works-remarks` | 0 | 0 | 0 | 46 → 53 | 0 | 4 | 0 | 0 | 0 | Pass |
 | `tyrant-philosophers-gate` | 1 → 6 | 3 → 42 | 0 | 0 | 0 | 1 → 80 | 2 → 36 | 204 → 1600 | 0 | P1 |
 | `tyrant-philosophers-gate-pay` | 0 | 0 | 0 | 136 → 137 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
 | `tyrant-philosophers-gate-timeline` | 1 → 6 | 16 → 94 | 16 → 55 | 0 | 0 | 1 → 84 | 1 | 0 | 0 | P1 |
