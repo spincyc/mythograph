@@ -1,0 +1,186 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const K = require("../tools/kit/shapes");
+const F = require("../tools/kit/figures");
+const B = require("../tools/kit/buildings");
+const M = require("../tools/kit/map");
+const { tree, bands } = require("../tools/kit/tree");
+const { PLATES } = require("../tools/kit/sheet");
+const { LIMIT, faults, writeSheet, tidy } = require("../tools/kit/write");
+const { cardRect } = require("../atlas/render/genealogy");
+
+const KINDS = ["masonry", "cutaway", "interior", "roof", "foundation", "water", "glass", "metal", "scaffold"];
+const LINES = ["wall", "deck", "shaft", "cable", "canal", "rail", "guide"];
+const HATCHES = ["horizontal", "diagonal", "cross", "brick", "wave"];
+const finite = (points, least) => points.length >= least && points.every((p) => p.length === 2 && p.every(Number.isFinite));
+const made = [];
+const scratch = () => made[made.push(fs.mkdtempSync(path.join(os.tmpdir(), "kit-"))) - 1];
+test.after(() => made.forEach((dir) => fs.rmSync(dir, { recursive: true, force: true })));
+
+function elevation(part, what) {
+  assert.ok(part.structures.length + part.lines.length, `${what} draws nothing`);
+  for (const s of part.structures) {
+    assert.ok(finite(s.points, 3), `${what}: a shape has bad points`);
+    assert.ok(KINDS.includes(s.kind), `${what}: shape kind ${s.kind}`);
+    if (s.hatch) assert.ok(HATCHES.includes(s.hatch), `${what}: hatch ${s.hatch}`);
+    if (s.tint) assert.match(s.tint, /^#[0-9a-f]{6}$/i, `${what}: tint ${s.tint}`);
+  }
+  for (const l of part.lines) {
+    assert.ok(finite(l.points, 1), `${what}: a line has bad points`);
+    assert.ok(!l.kind || LINES.includes(l.kind), `${what}: line kind ${l.kind}`);
+    assert.ok(Number.isFinite(l.weight ?? 1) && (l.weight ?? 1) > 0, `${what}: weight ${l.weight}`);
+  }
+}
+
+test("every part on the contact sheet draws valid elevation data, and every part is on it", () => {
+  const source = fs.readFileSync(require.resolve("../tools/kit/sheet.js"), "utf8");
+  for (const [name, mod] of [["F", F], ["B", B]]) {
+    for (const key of Object.keys(mod).filter((k) => typeof mod[k] === "function" && k !== "shade")) {
+      assert.match(source, new RegExp(`${name}\\.${key}\\(`), `${name}.${key} is missing from the contact sheet`);
+    }
+  }
+  for (const rows of PLATES) for (const { groups } of rows) for (const { items } of groups) {
+    for (const [label, , draw] of items) elevation(K.group(draw(200, 400)), label || "swatches");
+  }
+});
+
+test("a person can wear every hat and hold everything in every pose, flipped or not", () => {
+  for (const pose of Object.keys(F.POSES)) for (const hat of Object.keys(F.HATS)) {
+    elevation(F.person(50, 100, { pose, hat, scale: 3 }), `${pose} ${hat}`);
+  }
+  for (const hold of Object.keys(F.HELD)) for (const flip of [false, true]) {
+    elevation(F.person(50, 100, { pose: "hold", hold, flip, scale: 3, dress: "robe", mask: true }), hold);
+  }
+  const plain = F.person(0, 0, { scale: 1 });
+  assert.ok(plain.structures.length <= 3, "a small person is a plain silhouette");
+});
+
+test("place moves, scales and mirrors a part", () => {
+  const part = K.group(K.shape(K.box(0, -10, 4, 10)), K.line([[0, 0], [4, 0]], 1));
+  const moved = K.place(part, 100, 50, { scale: 2, flip: true });
+  assert.deepEqual(moved.structures[0].points[1], [92, 30]);
+  assert.equal(moved.lines[0].weight, 2);
+  assert.throws(() => K.shape([[0, 0], [1, Number.NaN], [2, 2]]), /not a pair of numbers/);
+});
+
+test("rooms of a cutaway and a hull are named, inside the drawing and stacked from the ground up", () => {
+  const house = B.cutaway(300, 500, { floors: [[1], [0.5, 0.5]], cellar: true, attic: true });
+  assert.deepEqual(house.rooms.map((r) => r.name), ["cellar", "0", "1.1", "1.2", "attic"]);
+  assert.ok(house.rooms.every((r) => r.left < r.right && r.top < r.y));
+  assert.ok(house.rooms[1].y > house.rooms[2].y, "the ground floor is below the first");
+  const ship = B.hull(700, 600, { scale: 0.5 });
+  assert.equal(ship.rooms.length, 9);
+  assert.ok(ship.rooms.every((r) => r.x > 600 && r.x < 800));
+});
+
+test("projections put places where they belong and give a true scale", () => {
+  const pole = M.polar([500, 480], 400, { edge: 0, up: 180 });
+  assert.deepEqual(pole.at(0, 90), [500, 480]);
+  const [, y] = pole.at(0, 0);
+  assert.equal(y, 880, "with up 180, longitude 0 hangs below the pole");
+  assert.ok(pole.at(90, 0)[0] > 500, "east lies anticlockwise round the north pole");
+  const india = M.conic([0, 0, 400, 800], [68, 6, 90, 32]);
+  const [bx, by] = india.at(72.83, 18.94), [cx, cy] = india.at(88.36, 22.57);
+  const miles = Math.hypot(cx - bx, cy - by) / india.unit("mi");
+  assert.ok(Math.abs(miles - 1035) < 25, `Bombay to Calcutta is about 1035 miles, not ${Math.round(miles)}`);
+  const bar = M.scale(india, 500);
+  assert.equal(bar.label, "500 miles");
+  assert.ok(bar.width > 0 && bar.width < 400);
+});
+
+test("traced coasts, rivers and land parts come out as valid land data", () => {
+  const dir = scratch(), file = path.join(dir, "bits.geojson");
+  const square = [[10, 10], [20, 10], [20, 20], [10, 20], [10, 10]];
+  fs.writeFileSync(file, JSON.stringify({ type: "FeatureCollection", features: [
+    { type: "Feature", properties: { name: "Isle" }, geometry: { type: "Polygon", coordinates: [square] } },
+    { type: "Feature", properties: { name: "Flow" }, geometry: { type: "LineString", coordinates: [[12, 5], [14, 15], [16, 25]] } },
+  ] }));
+  const traced = M.trace(file, [0, 0, 18, 30], { reach: 0.1 });
+  assert.equal(traced.land.length, 1);
+  assert.ok(traced.land[0].every(([lon]) => lon <= 18), "the outline is cut to the bounds");
+  const p = M.flat([100, 100, 600, 400], [0, 0, 30, 30]);
+  const coast = M.shores(p, traced.land), rivers = M.streams(p, traced.rivers);
+  assert.equal(coast.length, 1);
+  assert.ok(finite(coast[0], 3) && rivers.every((r) => finite(r, 2)));
+  assert.ok(finite(M.path(p, [[1, 1], [15, 15], [29, 2]]), 3));
+  assert.ok(M.range([[100, 100], [300, 140]], { rows: 2 }).every((r) => finite(r, 3)));
+  assert.ok(finite(M.wood([[0, 0], [100, 0], [100, 100], [0, 100]], [[50, 50, 10]]), 20));
+  const town = M.town([700, 480], { cols: 3, rows: 2, skip: ["0,0"], civic: ["1,1"] });
+  assert.equal(town.blocks.length, 5);
+  assert.equal(town.blocks.filter((b) => b.kind === "civic").length, 1);
+  assert.deepEqual(M.panel(952, 0, 1400, 960), [952, 0, 448, 960]);
+});
+
+test("a family tree hangs children under their parents, keeps cards apart and reports crossings", () => {
+  const rows = [200, 420, 640], family = (tie) => {
+    const t = tree({ rows });
+    t.person("a", 0, "Old Man", "The first");
+    t.person("b", 0, "Old Woman");
+    t.person("c", 1, "Elder Child");
+    t.person("d", 1, "Younger Child", "Who married late");
+    t.person("e", 1, "In-law");
+    t.person("f", 2, "Grandchild");
+    t.marry("a", "b", ["c", "d"]);
+    if (tie) t.link("a", "f", "kin");
+    return t;
+  };
+  const small = tree({ rows });
+  ["a", "b"].forEach((id) => small.person(id, 0, "Parent " + id));
+  ["c", "d", "e"].forEach((id) => small.person(id, 1, "Child " + id, "Of the house"));
+  small.marry("a", "b", ["c", "d", "e"]);
+  const one = small.layout(), x = Object.fromEntries(one.nodes.map((n) => [n.id, n.at[0]]));
+  assert.ok(Math.abs(one.unions[0].at[0] - (x.c + x.e) / 2) < 1, "the couple stands over the middle of their children");
+  assert.ok(one.unions[0].busY > rows[0] && one.unions[0].busY < rows[1]);
+
+  const drawn = family(false).layout();
+  const row1 = drawn.nodes.filter((n) => n.generation === 1).sort((p, q) => p.at[0] - q.at[0]);
+  row1.slice(1).forEach((n, i) => {
+    const a = cardRect(row1[i]), b = cardRect(n);
+    assert.ok(b.x - (a.x + a.w) >= 8, `${row1[i].name} and ${n.name} are too close`);
+  });
+  assert.deepEqual(drawn.crossings, []);
+  const tangled = family(true);
+  tangled.marry("d", "e", ["f"]);
+  assert.match(tangled.layout().crossings.join("\n"), /Old Man to Grandchild (crosses|runs through)/);
+  assert.equal(bands(rows, ["One", "Two", "Three"])[1].top, 360);
+
+  const bad = tree({ rows: [200] });
+  bad.person("x", 0, "X");
+  bad.person("y", 0, "Y");
+  bad.person("z", 0, "Z");
+  bad.marry("x", "z");
+  assert.throws(() => bad.layout(), /write them one after the other/);
+  assert.throws(() => tree({ rows: [200] }).person("p", 3, "P"), /there is no row 3/);
+});
+
+test("the writer refuses obvious mistakes before anything reaches the disk", () => {
+  const sheet = {
+    id: "Bad Id", name: "", sources: ["a book"],
+    geography: { chart: "elevation" },
+    places: { settlements: { Hall: [300, 300], Annex: [303, 302], Moon: [1500, 20] } },
+    passages: [{ from: "Hall", to: "Annex" }],
+    books: [{ title: "B", sources: ["https://example.org/"], routes: [{ name: "Walk", stops: ["Hall", "Garden"], refs: [3] }] }],
+  };
+  const wrong = faults(sheet).join("\n");
+  for (const want of [/^id:/m, /^name:/m, /^note:/m, /a book is not a web address/, /Moon .* outside the frame/, /Hall and Annex stand on top of each other/,
+    /Hall → Annex needs via/, /Walk: there is no source 3/, /Walk: no place called Garden/, /Hall → Garden needs a passage/]) assert.match(wrong, want);
+  const dir = path.join(scratch(), "bad");
+  assert.throws(() => writeSheet(dir, { ...sheet, scene: F.person(10, 10) }), /The sheet was not written/);
+  assert.equal(fs.existsSync(dir), false);
+  const tidied = tidy(K.group(K.line([[0, 0], [10, 0]], 0.8), K.line([[10, 0], [20, 0]], 0.8), K.line([[0, 0], [1, 1]], 0.3)));
+  assert.equal(tidied.lines.length, 2, "touching strokes are run together");
+  assert.equal(tidied.lines[1].minZoom, 1.5, "a speck waits for the close view");
+});
+
+for (const name of ["red-death", "eighty-days", "middlemarch"]) {
+  test(`the ${name} example compiles and stays under its plate limit`, () => {
+    const sheet = require(`../examples/kit/${name}.js`);
+    const { bytes, limit } = writeSheet(path.join(scratch(), name), sheet);
+    assert.equal(limit, LIMIT[sheet.geography.chart] * 1024);
+    assert.ok(bytes < limit, `${name}: the plate is ${Math.round(bytes / 1024)} KB`);
+    assert.ok(sheet.note.length > 80 && sheet.sources.every((s) => s.startsWith("https://")));
+  });
+}
