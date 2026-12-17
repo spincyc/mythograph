@@ -1,0 +1,163 @@
+{
+  "title": "Kalevala",
+  "sources": ["https://www.gutenberg.org/cache/epub/5186/pg5186.txt"],
+  "limits": "Crawford’s Runes X, XLII, XLIII and L. The strokes trace separate journeys. Pohya and Pohyola name the same northern home here. The poem gives no measure of the lid that Louhi carries.",
+  "routes": [
+    {
+      "name": "Ilmarinen",
+      "note": "How did the lid reach the sea? In Rune X a storm carries its maker north.",
+      "refs": [0],
+      "stops": ["The singer’s fir", "Northern woods"],
+      "visits": [
+        {
+          "id": "smith/tree",
+          "place": "The singer’s fir",
+          "label": "The moon in a fir",
+          "locator": "Rune X · L5367–5390",
+          "refs": [0],
+          "note": "Ilmarinen climbs for the moon and the Great Bear. The tree mocks him."
+        },
+        {
+          "id": "smith/wood",
+          "place": "Northern woods",
+          "label": "A ship of air",
+          "locator": "Rune X · L5391–5417",
+          "refs": [0],
+          "note": "The wind takes the smith out of the branches and lands him near the woods of Pohyola."
+        }
+      ],
+      "major": true
+    },
+    {
+      "name": "The Sampo",
+      "note": "Runes X, XLII and XLIII. The mountain holds the Sampo until a plough frees the roots. A ship carries it away.",
+      "refs": [0],
+      "stops": ["The forge", "Copper mountain", "Waiting ship", "Alue waters"],
+      "visits": [
+        {
+          "id": "sampo/forge",
+          "place": "The forge",
+          "label": "A rocking lid",
+          "locator": "Rune X · L5658–5676",
+          "refs": [0],
+          "note": "Ilmarinen finishes the Sampo. It makes flour, salt and money as the coloured lid rocks."
+        },
+        {
+          "id": "sampo/mount",
+          "place": "Copper mountain",
+          "label": "Nine locks",
+          "locator": "Rune X · L5678–5688",
+          "refs": [0],
+          "note": "Louhi secures the Sampo behind nine locks. Of the three roots, one runs beneath the mountain, another beneath the seabed and a third beneath the dwelling."
+        },
+        {
+          "id": "sampo/ship",
+          "place": "Waiting ship",
+          "label": "The roots give way",
+          "locator": "Rune XLII · L21453–21482",
+          "refs": [0],
+          "note": "After Lemminkainen ploughs around the roots with an ox, Wainamoinen hides the Sampo in the waiting ship."
+        },
+        {
+          "id": "sampo/sea",
+          "place": "Alue waters",
+          "label": "The lid sinks",
+          "locator": "Rune XLIII · L22119–22132",
+          "refs": [0],
+          "note": "Louhi drops the coloured lid over the red rim of the ship. The Sampo breaks in the deep. The scattered treasure enriches Ahto’s people.",
+          "links": [
+            { "label": "Read the three accounts", "hash": "#kalevala-lid?item=deep" }
+          ]
+        }
+      ],
+      "major": true
+    },
+    {
+      "name": "Pieces of the lid",
+      "note": "Rune XLIII. The waves carry fragments to the coast where the singer sees them.",
+      "refs": [0],
+      "stops": ["Alue waters", "Wainola shore"],
+      "visits": [
+        {
+          "id": "drift/sea",
+          "place": "Alue waters",
+          "label": "The Sampo breaks",
+          "locator": "Rune XLIII · L22119–22132",
+          "refs": [0],
+          "note": "Louhi drops the coloured lid over the red rim of the ship. The Sampo breaks in the deep. The scattered treasure enriches Ahto’s people.",
+          "links": [
+            { "label": "Read the three accounts", "hash": "#kalevala-lid?item=deep" }
+          ]
+        },
+        {
+          "id": "drift/shore",
+          "place": "Wainola shore",
+          "label": "A harvest foretold",
+          "locator": "Rune XLIII · L22134–22149",
+          "refs": [0],
+          "note": "Wainamoinen sees pieces of the lid drifting to Wainola. He predicts seed and good fortune from the fields.",
+          "links": [
+            { "label": "Read the three accounts", "hash": "#kalevala-lid?item=drift" }
+          ]
+        }
+      ],
+      "major": true
+    },
+    {
+      "name": "Louhi",
+      "note": "Rune XLIII. The account follows Louhi home after the struggle at sea. Crawford leaves her means of return open.",
+      "refs": [0],
+      "stops": ["Alue waters", "Pohya"],
+      "visits": [
+        {
+          "id": "louhi/sea",
+          "place": "Alue waters",
+          "label": "One talon",
+          "locator": "Rune XLIII · L22119–22132",
+          "refs": [0],
+          "note": "The eagle seizes the Sampo with one talon. The coloured lid falls to the bottom."
+        },
+        {
+          "id": "louhi/north",
+          "place": "Pohya",
+          "label": "The lid goes north",
+          "locator": "Rune XLIII · L22220–22228",
+          "refs": [0],
+          "note": "Louhi takes worthless fragments home. Crawford says she carries the lid to Pohya and leaves the handle at sea. The narrator traces northern famine to this homecoming.",
+          "links": [
+            { "label": "Read the three accounts", "hash": "#kalevala-lid?item=north" }
+          ]
+        }
+      ],
+      "major": true
+    },
+    {
+      "name": "Wainamoinen",
+      "note": "Rune L. A fresh departure to the west. The future return belongs to his song.",
+      "refs": [0],
+      "stops": ["Wainola", "Far horizon"],
+      "visits": [
+        {
+          "id": "singer/home",
+          "place": "Wainola",
+          "label": "His farewell",
+          "locator": "Rune L · L25255–25273",
+          "refs": [0],
+          "note": "Wainamoinen sings of a day when Suomi will need him to bring back the Sampo. His ship is sailing away.",
+          "links": [
+            { "label": "Read the three accounts", "hash": "#kalevala-lid?item=future" }
+          ]
+        },
+        {
+          "id": "singer/sunset",
+          "place": "Far horizon",
+          "label": "At anchor",
+          "locator": "Rune L · L25275–25288",
+          "refs": [0],
+          "note": "The singer reaches a purple harbour at the horizon and anchors there."
+        }
+      ],
+      "major": true
+    }
+  ]
+}
