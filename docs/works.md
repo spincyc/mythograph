@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 368 have something drawn for them in the library: 280 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 326 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 369 have something drawn for them in the library: 281 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 325 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -88,7 +88,7 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | Great Expectations | Charles Dickens | — | — | [Record](../data/works/britain.json#L3) · [Evidence](readings/britain.md#reading-345) · [Data](../data/plates/britain.json) |
 | Jane Eyre | Charlotte Brontë | [Atlas](https://spincyc.github.io/mythograph/#work/jane-eyre) | — | [Record](../data/works/britain.json#L21) · [Evidence](readings/britain.md#reading-346) · [Data](../data/plates/britain.json) |
 | Middlemarch | George Eliot | — | — | [Record](../data/works/britain.json#L39) · [Evidence](readings/britain.md#reading-347) · [Data](../data/plates/britain.json) |
-| The Moonstone | Wilkie Collins | — | — | [Record](../data/works/britain.json#L58) · [Evidence](readings/britain.md#reading-348) · [Data](../data/plates/britain.json) |
+| The Moonstone | Wilkie Collins | [Atlas](https://spincyc.github.io/mythograph/#work/the-moonstone) | — | [Record](../data/works/britain.json#L58) · [Evidence](readings/britain.md#reading-348) · [Data](../data/plates/britain.json) |
 | Pride and Prejudice | Jane Austen | — | — | [Record](../data/works/britain.json#L76) · [Evidence](readings/britain.md#reading-349) · [Data](../data/plates/britain.json) |
 | A Study in Scarlet | Arthur Conan Doyle | [Atlas](https://spincyc.github.io/mythograph/#work/a-study-in-scarlet) | — | [Record](../data/works/britain.json#L93) · [Evidence](readings/britain.md#reading-350) · [Data](../data/plates/britain.json) |
 | The Sign of the Four | Arthur Conan Doyle | [Atlas](https://spincyc.github.io/mythograph/#work/the-sign-of-the-four) | — | [Record](../data/works/britain.json#L111) · [Evidence](readings/britain.md#reading-351) · [Data](../data/plates/britain.json) |

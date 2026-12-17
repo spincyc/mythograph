@@ -24,6 +24,7 @@ A [companion sheet](maps.md#one-map) belongs to a group of works, outside the re
 * [Flint’s Island](../data/treasure-island/map.json) is drawn from the bearings and distances in *Treasure Island*. The coast between the named points is this atlas’s own.
 * [The Cattle-Raid of Cooley](../data/tain/map.json) sets Joseph Dunn’s translation of the *Táin* on the real coast and rivers of Ireland. Places follow the identifications in the University College Cork index where it gives one. The others are estimates.
 * [Five Houses](../data/jane-eyre/map.json) follows Jane Eyre from Gateshead to Ferndean and opens the third storey of Thornfield to show the door hidden behind the tapestry.
+* [The Night of the Birthday](../data/the-moonstone/map.json) follows Franklin down to Rachel’s cabinet in *The Moonstone* and traces the diamond from Somnauth and back. The rooms follow Collins’s account, and the dotted stretch marks a gap in the diamond’s story.
 * [Sherlock Holmes’s London](../data/sherlock-holmes/map.json) covers all nine books on one map drawn to scale. Invented addresses stand in the district the text names and are marked as estimates.
 
 ## Research data
