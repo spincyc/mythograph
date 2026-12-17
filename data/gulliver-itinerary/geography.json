@@ -1,0 +1,478 @@
+{
+  "chart": "diagram",
+  "note": "A missing ship gives Gulliver time to question the dead. On returning he must still wait a fortnight. The left path follows the order of calls. Each bar on the right starts at its own arrival. The expected delay at Maldonada is a forecast. The disputed three months in Luggnagg remain off the day scale.",
+  "sources": ["https://www.gutenberg.org/cache/epub/829/pg829.txt"],
+  "archetype": "itinerary",
+  "kicker": "Gulliver’s Travels · Part III",
+  "edition": "Swift · III.1–11",
+  "subtitle": "A forecast sends Gulliver to the dead",
+  "spec": {
+    "title": "Twice at Maldonada",
+    "work": "Gulliver’s Travels",
+    "ordinate": "stop-sequence",
+    "colophon": "Follow the calls on the left. On the right, count each stay from its own beginning.",
+    "notes": ["III.7 · The gentleman expects at least a month.", "III.9 · On returning, Gulliver waits a fortnight."],
+    "travelers": [
+      { "id": "gulliver", "name": "Gulliver", "color": "#205579" },
+      { "id": "sick", "name": "The crew", "color": "#25624c" },
+      { "id": "guests", "name": "Three visitors", "color": "#82501a" },
+      { "id": "waiting", "name": "Gulliver in port", "color": "#943b31" }
+    ],
+    "stations": [
+      {
+        "id": "fort",
+        "name": "Fort St. George",
+        "sublabel": "Sick crew",
+        "row": 1,
+        "note": "Part 3, chapter 1, lines 4701–4716 · Part 3, chapter 1, lines 4725–4729 · The Hopewell reaches Fort St. George with many of the crew ill. Their recovery delays the voyage."
+      },
+      {
+        "id": "tonquin",
+        "name": "Tonquin",
+        "sublabel": "A trading sloop",
+        "row": 2,
+        "note": "Part 3, chapter 1, lines 4727–4735 · The goods will take months. Robinson buys a sloop for local trade and gives Gulliver command. No departure date follows from the expected delay."
+      },
+      {
+        "id": "laputa",
+        "name": "Laputa",
+        "sublabel": "Aboard the island",
+        "row": 3,
+        "note": "Part 3, chapter 1, lines 4780–4785 · Part 3, chapter 1, lines 4871–4875 · After the pirates leave him to his fate Gulliver reaches the flying island in a seat on a chain. His earlier longitude of 183 cannot locate Laputa."
+      },
+      {
+        "id": "lagado",
+        "name": "Lagado",
+        "sublabel": "Back on land",
+        "row": 4,
+        "note": "Part 3, chapter 4, lines 5456–5462 · Part 3, chapter 4, lines 5464–5473 · The island hovers near the capital. Gulliver descends, walks to the city and finds lodging with Munodi."
+      },
+      {
+        "id": "port",
+        "name": "Maldonada",
+        "sublabel": "Two calls",
+        "row": 5,
+        "note": "Part 3, chapter 7, lines 6069–6075 · Part 3, chapter 7, lines 6081–6091 · Gulliver wants passage to Luggnagg. A gentleman expects at least a month’s delay and proposes a visit to Glubbdubdrib. His forecast leaves the departure date open."
+      },
+      {
+        "id": "ghosts",
+        "name": "Glubbdubdrib",
+        "sublabel": "The detour",
+        "row": 6,
+        "note": "Part 3, chapter 7, lines 6102–6118 · Part 3, chapter 7, lines 6133–6152 · The governor can summon the dead for a day. His visitors sleep in town and spend most of each day at the palace."
+      },
+      {
+        "id": "river",
+        "name": "Clumegnig",
+        "sublabel": "Luggnagg",
+        "row": 7,
+        "note": "Part 3, chapter 9, lines 6405–6411 · Part 3, chapter 9, lines 6419–6428 · Gulliver enters Luggnagg at the river of Clumegnig. He tells the customs officer he is Dutch to improve his chances of reaching Japan."
+      },
+      {
+        "id": "court",
+        "name": "The court",
+        "sublabel": "Luggnagg",
+        "row": 8,
+        "note": "Part 3, chapter 9, lines 6405–6411 · Part 3, chapter 9, lines 6508–6511 · Part 3, chapter 11, lines 6827–6838 · Three months in Luggnagg? Between 21 April 1708 and 6 May 1709 lie 380 days. A shorter court stay lacks a start date."
+      },
+      {
+        "id": "out",
+        "name": "Glanguenstald",
+        "sublabel": "Luggnagg",
+        "row": 9,
+        "note": "Part 3, chapter 11, lines 6836–6839 · The king’s escort conducts Gulliver to the southwestern port. He finds a vessel in six days. The text leaves the time spent in the port itself open."
+      },
+      {
+        "id": "xamoschi",
+        "name": "Xamoschi",
+        "sublabel": "Japan",
+        "row": 10,
+        "note": "Part 3, chapter 11, lines 6839–6849 · After fifteen days at sea, Gulliver lands in Japan. The customs officers recognise the seal on the king’s letter."
+      },
+      {
+        "id": "yedo",
+        "name": "Yedo",
+        "sublabel": "The audience",
+        "row": 11,
+        "note": "Part 3, chapter 11, lines 6847–6853 · Part 3, chapter 11, lines 6880–6897 · The Emperor receives the letter from Luggnagg. An officer later takes charge of the journey to Nangasac."
+      },
+      {
+        "id": "nang",
+        "name": "Nangasac",
+        "sublabel": "Dutch passage",
+        "row": 12,
+        "note": "Part 3, chapter 11, lines 6884–6892 · Part 3, chapter 11, lines 6880–6897 · The Dutch sailors ask where Gulliver has been. He cuts his adventures short, invents Dutch parents and arranges passage as surgeon."
+      }
+    ],
+    "panels": [
+      { "id": "sequence", "label": "The third voyage", "unit": "step", "min": 1, "max": 13 },
+      { "id": "stays", "label": "Three stays", "unit": "day", "min": 0, "max": 21 }
+    ],
+    "samples": [
+      {
+        "id": "fort",
+        "stationId": "fort",
+        "kind": "arrival",
+        "label": "11 April 1707",
+        "clock": "The third voyage",
+        "panelId": "sequence",
+        "unit": "step",
+        "position": 1,
+        "order": 1,
+        "travelerId": "gulliver",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 1, lines 4701–4716 · Part 3, chapter 1, lines 4725–4729",
+        "refs": [0],
+        "note": "The Hopewell reaches Fort St. George with many of the crew ill. Their recovery delays the voyage."
+      },
+      {
+        "id": "sloop",
+        "stationId": "tonquin",
+        "kind": "departure",
+        "label": "Goods delayed",
+        "clock": "The third voyage",
+        "panelId": "sequence",
+        "unit": "step",
+        "position": 2,
+        "order": 2,
+        "travelerId": "gulliver",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 1, lines 4727–4735",
+        "refs": [0],
+        "note": "The goods will take months. Robinson buys a sloop for local trade and gives Gulliver command. No departure date follows from the expected delay."
+      },
+      {
+        "id": "lift",
+        "stationId": "laputa",
+        "kind": "arrival",
+        "label": "Lifted by a seat",
+        "clock": "The third voyage",
+        "panelId": "sequence",
+        "unit": "step",
+        "position": 3,
+        "order": 3,
+        "travelerId": "gulliver",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 1, lines 4780–4785 · Part 3, chapter 1, lines 4871–4875",
+        "refs": [0],
+        "note": "After the pirates leave him to his fate Gulliver reaches the flying island in a seat on a chain. His earlier longitude of 183 cannot locate Laputa."
+      },
+      {
+        "id": "host",
+        "stationId": "lagado",
+        "kind": "arrival",
+        "label": "Munodi’s house",
+        "clock": "The third voyage",
+        "panelId": "sequence",
+        "unit": "step",
+        "position": 4,
+        "order": 4,
+        "travelerId": "gulliver",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 4, lines 5456–5462 · Part 3, chapter 4, lines 5464–5473",
+        "refs": [0],
+        "note": "The island hovers near the capital. Gulliver descends, walks to the city and finds lodging with Munodi."
+      },
+      {
+        "id": "first",
+        "stationId": "port",
+        "kind": "arrival",
+        "label": "No ship ready",
+        "clock": "The third voyage",
+        "panelId": "sequence",
+        "unit": "step",
+        "position": 5,
+        "order": 5,
+        "travelerId": "gulliver",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 7, lines 6069–6075 · Part 3, chapter 7, lines 6081–6091",
+        "refs": [0],
+        "note": "Gulliver wants passage to Luggnagg. A gentleman expects at least a month’s delay and proposes a visit to Glubbdubdrib. His forecast leaves the departure date open.",
+        "visit": 1
+      },
+      {
+        "id": "ghosts",
+        "stationId": "ghosts",
+        "kind": "stop",
+        "label": "An audience",
+        "clock": "The third voyage",
+        "panelId": "sequence",
+        "unit": "step",
+        "position": 6,
+        "order": 6,
+        "travelerId": "gulliver",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 7, lines 6102–6118 · Part 3, chapter 7, lines 6133–6152",
+        "refs": [0],
+        "note": "The governor can summon the dead for a day. His visitors sleep in town and spend most of each day at the palace."
+      },
+      {
+        "id": "again",
+        "stationId": "port",
+        "kind": "departure",
+        "label": "A second call",
+        "clock": "The third voyage",
+        "panelId": "sequence",
+        "unit": "step",
+        "position": 7,
+        "order": 7,
+        "travelerId": "gulliver",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 9, lines 6398–6404",
+        "refs": [0],
+        "note": "The three companions return to Maldonada. Gulliver waits another fortnight before departing. The crossing to Luggnagg then takes a month.",
+        "visit": 2
+      },
+      {
+        "id": "river",
+        "stationId": "river",
+        "kind": "arrival",
+        "label": "21 April 1708",
+        "clock": "The third voyage",
+        "panelId": "sequence",
+        "unit": "step",
+        "position": 8,
+        "order": 8,
+        "travelerId": "gulliver",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 9, lines 6405–6411 · Part 3, chapter 9, lines 6419–6428",
+        "refs": [0],
+        "note": "Gulliver enters Luggnagg at the river of Clumegnig. He tells the customs officer he is Dutch to improve his chances of reaching Japan."
+      },
+      {
+        "id": "farewell",
+        "stationId": "court",
+        "kind": "departure",
+        "label": "6 May 1709",
+        "clock": "The third voyage",
+        "panelId": "sequence",
+        "unit": "step",
+        "position": 9,
+        "order": 9,
+        "travelerId": "gulliver",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 9, lines 6405–6411 · Part 3, chapter 9, lines 6508–6511 · Part 3, chapter 11, lines 6827–6838",
+        "refs": [0],
+        "note": "Three months in Luggnagg? Between 21 April 1708 and 6 May 1709 lie 380 days. A shorter court stay lacks a start date."
+      },
+      {
+        "id": "out",
+        "stationId": "out",
+        "kind": "departure",
+        "label": "A ship for Japan",
+        "clock": "The third voyage",
+        "panelId": "sequence",
+        "unit": "step",
+        "position": 10,
+        "order": 10,
+        "travelerId": "gulliver",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 11, lines 6836–6839",
+        "refs": [0],
+        "note": "The king’s escort conducts Gulliver to the southwestern port. He finds a vessel in six days. The text leaves the time spent in the port itself open."
+      },
+      {
+        "id": "letter",
+        "stationId": "xamoschi",
+        "kind": "arrival",
+        "label": "The royal seal",
+        "clock": "The third voyage",
+        "panelId": "sequence",
+        "unit": "step",
+        "position": 11,
+        "order": 11,
+        "travelerId": "gulliver",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 11, lines 6839–6849",
+        "refs": [0],
+        "note": "After fifteen days at sea, Gulliver lands in Japan. The customs officers recognise the seal on the king’s letter."
+      },
+      {
+        "id": "yedo",
+        "stationId": "yedo",
+        "kind": "stop",
+        "label": "The interpreter",
+        "clock": "The third voyage",
+        "panelId": "sequence",
+        "unit": "step",
+        "position": 12,
+        "order": 12,
+        "travelerId": "gulliver",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 11, lines 6847–6853 · Part 3, chapter 11, lines 6880–6897",
+        "refs": [0],
+        "note": "The Emperor receives the letter from Luggnagg. An officer later takes charge of the journey to Nangasac."
+      },
+      {
+        "id": "nang",
+        "stationId": "nang",
+        "kind": "arrival",
+        "label": "9 June 1709",
+        "clock": "The third voyage",
+        "panelId": "sequence",
+        "unit": "step",
+        "position": 13,
+        "order": 13,
+        "travelerId": "gulliver",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 11, lines 6884–6892 · Part 3, chapter 11, lines 6880–6897",
+        "refs": [0],
+        "note": "The Dutch sailors ask where Gulliver has been. He cuts his adventures short, invents Dutch parents and arranges passage as surgeon."
+      },
+      {
+        "id": "recover",
+        "stationId": "fort",
+        "kind": "dwell",
+        "label": "Three weeks",
+        "clock": "Three stays",
+        "panelId": "stays",
+        "unit": "day",
+        "position": 0,
+        "order": 14,
+        "travelerId": "sick",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 1, lines 4725–4729",
+        "refs": [0],
+        "note": "The crew takes three weeks to recover. Count seven days to each week, starting at the fort.",
+        "end": 21
+      },
+      {
+        "id": "visit",
+        "stationId": "ghosts",
+        "kind": "dwell",
+        "label": "Ten days",
+        "clock": "Three stays",
+        "panelId": "stays",
+        "unit": "day",
+        "position": 0,
+        "order": 15,
+        "travelerId": "guests",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 7, lines 6102–6118 · Part 3, chapter 7, lines 6133–6152",
+        "refs": [0],
+        "note": "Gulliver gives ten days for the island visit. The limit of a day applies only to the dead summoned by the governor.",
+        "end": 10
+      },
+      {
+        "id": "wait",
+        "stationId": "port",
+        "kind": "dwell",
+        "label": "A fortnight",
+        "clock": "Three stays",
+        "panelId": "stays",
+        "unit": "day",
+        "position": 0,
+        "order": 16,
+        "travelerId": "waiting",
+        "evidence": "primary",
+        "books": ["Gulliver’s Travels"],
+        "locator": "Part 3, chapter 9, lines 6398–6404",
+        "refs": [0],
+        "note": "Wait fourteen days from the second arrival. Nothing fixes how long Gulliver stayed in port the first time.",
+        "end": 14,
+        "visit": 2
+      }
+    ],
+    "legs": [
+      {
+        "from": "fort",
+        "to": "sloop",
+        "locator": "Part 3, chapter 1, lines 4701–4716 · Part 3, chapter 1, lines 4725–4729 · Part 3, chapter 1, lines 4727–4735",
+        "refs": [0],
+        "note": "The goods will take months. Robinson buys a sloop for local trade and gives Gulliver command. No departure date follows from the expected delay."
+      },
+      {
+        "from": "sloop",
+        "to": "lift",
+        "locator": "Part 3, chapter 1, lines 4727–4735 · Part 3, chapter 1, lines 4780–4785 · Part 3, chapter 1, lines 4871–4875",
+        "refs": [0],
+        "note": "After the pirates leave him to his fate Gulliver reaches the flying island in a seat on a chain. His earlier longitude of 183 cannot locate Laputa."
+      },
+      {
+        "from": "lift",
+        "to": "host",
+        "locator": "Part 3, chapter 1, lines 4780–4785 · Part 3, chapter 1, lines 4871–4875 · Part 3, chapter 4, lines 5456–5462 · Part 3, chapter 4, lines 5464–5473",
+        "refs": [0],
+        "note": "The island hovers near the capital. Gulliver descends, walks to the city and finds lodging with Munodi."
+      },
+      {
+        "from": "host",
+        "to": "first",
+        "locator": "Part 3, chapter 4, lines 5456–5462 · Part 3, chapter 4, lines 5464–5473 · Part 3, chapter 7, lines 6069–6075 · Part 3, chapter 7, lines 6081–6091",
+        "refs": [0],
+        "note": "Gulliver wants passage to Luggnagg. A gentleman expects at least a month’s delay and proposes a visit to Glubbdubdrib. His forecast leaves the departure date open."
+      },
+      {
+        "from": "first",
+        "to": "ghosts",
+        "locator": "Part 3, chapter 7, lines 6069–6075 · Part 3, chapter 7, lines 6081–6091 · Part 3, chapter 7, lines 6102–6118 · Part 3, chapter 7, lines 6133–6152",
+        "refs": [0],
+        "note": "The governor can summon the dead for a day. His visitors sleep in town and spend most of each day at the palace."
+      },
+      {
+        "from": "ghosts",
+        "to": "again",
+        "locator": "Part 3, chapter 7, lines 6102–6118 · Part 3, chapter 7, lines 6133–6152 · Part 3, chapter 9, lines 6398–6404",
+        "refs": [0],
+        "note": "The three companions return to Maldonada. Gulliver waits another fortnight before departing. The crossing to Luggnagg then takes a month."
+      },
+      {
+        "from": "again",
+        "to": "river",
+        "locator": "Part 3, chapter 9, lines 6398–6404 · Part 3, chapter 9, lines 6405–6411 · Part 3, chapter 9, lines 6419–6428",
+        "refs": [0],
+        "note": "Gulliver enters Luggnagg at the river of Clumegnig. He tells the customs officer he is Dutch to improve his chances of reaching Japan."
+      },
+      {
+        "from": "river",
+        "to": "farewell",
+        "locator": "Part 3, chapter 9, lines 6405–6411 · Part 3, chapter 9, lines 6419–6428 · Part 3, chapter 9, lines 6405–6411 · Part 3, chapter 9, lines 6508–6511 · Part 3, chapter 11, lines 6827–6838",
+        "refs": [0],
+        "note": "Three months in Luggnagg? Between 21 April 1708 and 6 May 1709 lie 380 days. A shorter court stay lacks a start date."
+      },
+      {
+        "from": "farewell",
+        "to": "out",
+        "locator": "Part 3, chapter 9, lines 6405–6411 · Part 3, chapter 9, lines 6508–6511 · Part 3, chapter 11, lines 6827–6838 · Part 3, chapter 11, lines 6836–6839",
+        "refs": [0],
+        "note": "The king’s escort conducts Gulliver to the southwestern port. He finds a vessel in six days. The text leaves the time spent in the port itself open."
+      },
+      {
+        "from": "out",
+        "to": "letter",
+        "locator": "Part 3, chapter 11, lines 6836–6839 · Part 3, chapter 11, lines 6839–6849",
+        "refs": [0],
+        "note": "After fifteen days at sea, Gulliver lands in Japan. The customs officers recognise the seal on the king’s letter."
+      },
+      {
+        "from": "letter",
+        "to": "yedo",
+        "locator": "Part 3, chapter 11, lines 6839–6849 · Part 3, chapter 11, lines 6847–6853 · Part 3, chapter 11, lines 6880–6897",
+        "refs": [0],
+        "note": "The Emperor receives the letter from Luggnagg. An officer later takes charge of the journey to Nangasac."
+      },
+      {
+        "from": "yedo",
+        "to": "nang",
+        "locator": "Part 3, chapter 11, lines 6847–6853 · Part 3, chapter 11, lines 6880–6897 · Part 3, chapter 11, lines 6884–6892 · Part 3, chapter 11, lines 6880–6897",
+        "refs": [0],
+        "note": "The Dutch sailors ask where Gulliver has been. He cuts his adventures short, invents Dutch parents and arranges passage as surgeon."
+      }
+    ]
+  }
+}
