@@ -64,7 +64,7 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **89 literary and screen collections** contain **263 sheets** with 1,688 named regions and zones. Explore the 109 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 68 analytical diagrams](docs/representations.md).
+The **89 literary and screen collections** contain **263 sheets** with 1,689 named regions and zones. Explore the 109 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 68 analytical diagrams](docs/representations.md).
 
 The atlas sheets contain **352 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 756 local records, including 424 geographical selections, 300 timeline selections, 28 genealogy guides and 4 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
@@ -150,7 +150,7 @@ The atlas sheets contain **352 distinct selections** across books, parts, season
 | [Vineland · Northern California & Vineland County](data/vineland/map.json) | Land (2-Panel) | 1 | 9 | 28 | 4 | 0 | 114 |
 | [Inherent Vice · Gordita Beach & Los Angeles](data/inherent-vice/map.json) | Urban Survey (1970) | 1 | 9 | 26 | 3 | 0 | 108 |
 | [The Chronicles of Narnia · The Narnian World](data/narnia/map.json) | Land | 7 | 6 | 64 | 14 | 2 | 213 |
-| [Táin Bó Cúailnge · The Cattle-Raid of Cooley](data/tain/map.json) | Land | 1 | 4 | 12 | 7 | 0 | 51 |
+| [Táin Bó Cúailnge · Every Ford a Name](data/tain/map.json) | Land (2-Panel) | 1 | 5 | 12 | 7 | 0 | 54 |
 | [Treasure Island · Flint’s Island](data/treasure-island/map.json) | Land | 1 | 4 | 9 | 3 | 0 | 42 |
 | [Sherlock Holmes · Sherlock Holmes’s London](data/sherlock-holmes/map.json) | Urban Survey | 9 | 5 | 54 | 15 | 0 | 180 |
 | [Jane Eyre · Five Houses](data/jane-eyre/map.json) | Elevation | 1 | 6 | 5 | 0 | 0 | 36 |
@@ -179,7 +179,7 @@ The atlas sheets contain **352 distinct selections** across books, parts, season
 | [Grettir’s Saga · Nineteen Winters](data/grettir/map.json) | Land | 1 | 5 | 9 | 0 | 0 | 45 |
 | [The Eddas · The Ash Yggdrasil](data/yggdrasil/map.json) | Elevation | 2 | 7 | 9 | 0 | 0 | 51 |
 | [The Epic of Gilgamish · Erech and the Edge of the World](data/gilgamesh/map.json) | Elevation | 1 | 6 | 7 | 0 | 0 | 42 |
-| **Total** |  | **424** | **991** | **8,808** | **1,556** | **1,877** | **29,724** |
+| **Total** |  | **424** | **992** | **8,808** | **1,556** | **1,877** | **29,727** |
 
 <!-- /guide -->
 

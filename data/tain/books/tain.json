@@ -1,12 +1,10 @@
 {
   "title": "Táin Bó Cúailnge",
-  "limits": "The route follows the Lebor na hUidre and Yellow Book text that Faraday translated. Where that text gives two accounts, both are drawn. Lines between places join the stops and do not claim a road.",
+  "limits": "The raid runs from Samain to Candlemas. Faraday’s text gives two routes out of Cualnge. Both start at Findabair. The routes between named places, the course of each small river and the march west with the captive bull are guesses. Even the matches with modern towns are sometimes uncertain. The boys die while Cuchulainn sleeps, somewhere near the host. The figures stand for larger groups.",
   "sources": [
     "https://www.gutenberg.org/cache/epub/14391/pg14391.txt",
     "https://iso.ucc.ie/Tain-cualnge/Tain-cualnge-names.html",
-    "https://www.geonames.org/",
-    "https://www.openstreetmap.org/copyright",
-    "https://www.naturalearthdata.com/"
+    "https://www.gutenberg.org/cache/epub/16464/pg16464.txt"
   ],
   "routes": [
     {
@@ -27,66 +25,364 @@
         "Slane",
         "Ath Gabla",
         "Assi",
+        "Methe Togmaill",
+        "Methe n-Eoin",
+        "Ath Lethan",
         "Ath Fir Diad",
         "Delga",
         "Findabair Cuailnge"
       ],
-      "note": "The tale opens with a list of sixty-seven names along the road. These are the ones that can be placed. A night at Granard leads the army astray over bogs, snow catches it at Cul Sibrille, and at Ath Gabla a forked tree with four heads on it blocks the ford.",
+      "note": "The opening list gives sixty-seven names. The host strays over bogs before Granard and camps in deep snow at Cul Sibrille. At Ath Gabla a forked branch bearing four heads blocks the ford.",
       "refs": [0, 1],
       "time": "From the Monday after Samain",
-      "members": []
+      "members": [],
+      "major": true,
+      "tint": "#636c73",
+      "visits": [
+        {
+          "id": "host/cruachan",
+          "place": "Cruachan",
+          "label": "The host sets out",
+          "locator": "Faraday · The Cattle-Raid of Cualnge · lines 518–521, 689–694",
+          "note": "Medb and Ailill gather the host at Cruachan. They set out on the Monday after Samain.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/tuaim-mona",
+          "place": "Tuaim Mona",
+          "label": "Tuaim Mona",
+          "locator": "Faraday · The Cattle-Raid of Cualnge · lines 691–693",
+          "note": "The march begins to the south-east. Tuaim Mona is the fourth name in the list.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/cul-sibrinne",
+          "place": "Cul Sibrinne",
+          "label": "Medb inspects the camp",
+          "locator": "Faraday · This is the Story in Order · lines 716–729",
+          "note": "Medb calls for nine chariots to make a circuit of the camp. This is the stop near Cruachan, well west of the snow at Kells.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/bolga",
+          "place": "Bolga",
+          "label": "Bolga",
+          "locator": "Faraday · The Cattle-Raid of Cualnge · lines 692–694",
+          "note": "The host goes by Fid and Bolga. These early names come before the crossing of Tethba.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/glune-gabair",
+          "place": "Glune-gabair",
+          "label": "Glune-gabair",
+          "locator": "Faraday · The Cattle-Raid of Cualnge · lines 692–694",
+          "note": "The list puts Glune-gabair after Coltain. The route here is uncertain.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/mag-trego",
+          "place": "Mag Trego",
+          "label": "Mag Trego",
+          "locator": "Faraday · The Cattle-Raid of Cualnge · lines 693–694",
+          "note": "The march takes the host through Mag Trego. The names of North and South Tethba follow.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/granard",
+          "place": "Granard",
+          "label": "Astray over the bogs",
+          "locator": "Faraday · This is the Story in Order · lines 833–841",
+          "note": "After the bogs and streams the host spends a night at Granard. Fergus sends a warning to his own people in Ulster.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/indiuind",
+          "place": "Indiuind",
+          "label": "Indiuind",
+          "locator": "Faraday · The Cattle-Raid of Cualnge · lines 694–695",
+          "note": "The list turns south at Slais. Indiuind comes before Carnd, far from the fighting in Cualnge.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/delind",
+          "place": "Delind",
+          "label": "Delind",
+          "locator": "Faraday · The Cattle-Raid of Cualnge · lines 695–697",
+          "note": "Delind comes between Deilt and Sailig. The route through Meath is uncertain.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/iraird-cuillenn",
+          "place": "Iraird Cuillenn",
+          "label": "Fergus reads the withe",
+          "locator": "Faraday · This is the Story in Order · lines 847–850, 889–909",
+          "note": "Cuchulainn twists a twig into two loops and throws it on a pillar. Fergus reads the ogam. Nobody may pass until another man can do the same.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/cul-sibrille",
+          "place": "Cul Sibrille",
+          "label": "Snow to the girdles",
+          "locator": "Faraday · This is the Story in Order · lines 962–967",
+          "note": "The army camps here without preparing food. By morning snow reaches the men’s belts and the wheels of the chariots.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/ochaind",
+          "place": "Ochaind",
+          "label": "Ochaind",
+          "locator": "Faraday · The Cattle-Raid of Cualnge · lines 696–698",
+          "note": "The opening list takes the host south by Ochaind. The way turns north again at Uatu.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/slane",
+          "place": "Slane",
+          "label": "Slane on the Boyne",
+          "locator": "Faraday · The Cattle-Raid of Cualnge · lines 698–699",
+          "note": "The army turns east and reaches Slane on the Boyne. Gortslane comes next.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/ath-gabla",
+          "place": "Ath Gabla",
+          "label": "Four heads on the fork",
+          "locator": "Faraday · This is the Story in Order · lines 1000–1038",
+          "note": "Cuchulainn cuts a forked branch with one blow and sets it in the ford. He puts four men’s heads on its points. Nobody may pass until one of the host, Fergus excepted, throws it out with one hand.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/assi",
+          "place": "Assi",
+          "label": "Assi",
+          "locator": "Faraday · The Cattle-Raid of Cualnge · lines 699–702",
+          "note": "The host goes south by Assi. Ahead lie the two places named for the squirrel and the bird.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/methe-togmaill",
+          "place": "Methe Togmaill",
+          "label": "Medb’s squirrel",
+          "locator": "Faraday · The Death of the Squirrel · lines 1881–1888",
+          "note": "South of the ford a sling-stone kills the squirrel on Medb’s shoulder. Its death gives Methe Togmaill its name.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/methe-n-eoin",
+          "place": "Methe n-Eoin",
+          "label": "Ailill’s bird",
+          "locator": "Faraday · The Death of the Squirrel · lines 1881–1888",
+          "note": "The bird on Ailill’s shoulder falls north of the ford. In another telling Medb carries both creatures.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/ath-lethan",
+          "place": "Ath Lethan",
+          "label": "Lethan at the Nith",
+          "locator": "Faraday · The Death of Lethan · lines 1924–1930",
+          "note": "Lethan waits for Cuchulainn and loses his head. The ford takes his name, and the broken chariots give Ath Carpat its name.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/ath-fir-diad",
+          "place": "Ath Fir Diad",
+          "label": "The river at Ardee",
+          "locator": "Faraday · The Death of Lethan · lines 1924–1930",
+          "note": "The Nith runs east past Ardee. The ford here will bear Fer Diad’s name.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/delga",
+          "place": "Delga",
+          "label": "Delga on the plain",
+          "locator": "Faraday · Mac Roth’s Embassy · lines 2246–2255",
+          "note": "The way north runs past Delga, overlooking the plain. Fergus expects to find Cuchulainn here when the host sends Mac Roth.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "host/findabair-cuailnge",
+          "place": "Findabair Cuailnge",
+          "label": "The search begins",
+          "locator": "Faraday · The Cattle-Raid of Cualnge · lines 710–712",
+          "note": "The army spreads out from Findabair Cuailnge in search of the Dun. This Findabair is a place in Cooley.",
+          "refs": [0, 1]
+        }
+      ]
     },
     {
       "name": "The harrying of Cualnge",
-      "stops": [
-        "Findabair Cuailnge",
-        "The river Cronn",
-        "Bernas Bo Cuailnge",
-        "Colptha",
-        "Glass Gatlaig",
-        "Druim Fene"
-      ],
+      "stops": ["Findabair Cuailnge", "The river Cronn", "Bernas Bo Cuailnge", "Colptha", "Glass Gatlaig", "Druim Fene"],
       "note": "Nobody can find the Bull. The Cronn rises against the army, so Medb has a pass dug through the mountain, as an insult that will last. Two more rivers rise on the way out.",
       "refs": [0, 1],
       "time": "First account",
-      "members": []
+      "members": [],
+      "visits": [
+        {
+          "id": "harrying/findabair-cuailnge",
+          "place": "Findabair Cuailnge",
+          "label": "The Dun breaks free",
+          "locator": "Faraday · The Harrying of Cualnge · lines 1987–1998",
+          "note": "The bull turns on Lothar, his keeper, and charges the camp with a hundred and fifty heifers. The host loses him again.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "harrying/the-river-cronn",
+          "place": "The river Cronn",
+          "label": "The stone of Ualu",
+          "locator": "Faraday · The Harrying of Cualnge · lines 1997–2011",
+          "note": "The Cronn rises to the treetops. Ualu tries to cross with a great stone on his back and the flood drives him backwards. His stone by the stream is Lia Ualand.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "harrying/bernas-bo-cuailnge",
+          "place": "Bernas Bo Cuailnge",
+          "label": "A pass dug for an insult",
+          "locator": "Faraday · The Harrying of Cualnge · lines 2012–2025",
+          "note": "Medb wants the mark of the raid to last. The army spends three days and nights digging through the mountain. The gap may be the Windy Gap in Cooley.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "harrying/colptha",
+          "place": "Colptha",
+          "label": "Colptha floods",
+          "locator": "Faraday · The Harrying of Cualnge · lines 2026–2032",
+          "note": "The next river rises too. A hundred charioteers are swept out to sea.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "harrying/glass-gatlaig",
+          "place": "Glass Gatlaig",
+          "label": "Calves in withes",
+          "locator": "Faraday · The Harrying of Cualnge · lines 2032–2039",
+          "note": "Each pair of men carries a calf in a withe. The river rises against them and takes the name Glass Gatlaig.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "harrying/druim-fene",
+          "place": "Druim Fene",
+          "label": "The camp in Conaille",
+          "locator": "Faraday · The Harrying of Cualnge · lines 2036–2039",
+          "note": "After the crossing the host sleeps at Druim Fene. Here the first account of the journey out of Cualnge ends.",
+          "refs": [0, 1]
+        }
+      ]
     },
     {
       "name": "Ailill’s half, in another account",
-      "stops": [
-        "Findabair Cuailnge",
-        "The Midluachair road",
-        "Druim Fene"
-      ],
+      "stops": ["Findabair Cuailnge", "The Midluachair road", "Druim Fene"],
       "note": "“Other authors and books” divide the army at Findabair. Ailill goes by the Midluachair road.",
       "refs": [0, 1],
       "time": "Second account",
-      "members": []
+      "members": [],
+      "visits": [
+        {
+          "id": "ailill/findabair-cuailnge",
+          "place": "Findabair Cuailnge",
+          "label": "Medb divides the host",
+          "locator": "Faraday · The Harrying of Cualnge · lines 2044–2057",
+          "note": "Medb sees no way to bring home all the cattle together. She orders the host to divide at Findabair.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "ailill/the-midluachair-road",
+          "place": "The Midluachair road",
+          "label": "Ailill takes the road",
+          "locator": "Faraday · The Harrying of Cualnge · lines 2044–2057",
+          "note": "Half the host goes by Midluachair with Ailill. The old road links Tara and Emain Macha. Its course here is a guess.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "ailill/druim-fene",
+          "place": "Druim Fene",
+          "label": "Into Conaille",
+          "locator": "Faraday · The Harrying of Cualnge · lines 2035–2057",
+          "note": "The divided host heads into Conaille. Only the telling with the rivers names the night’s camp at Druim Fene.",
+          "refs": [0, 1]
+        }
+      ]
     },
     {
       "name": "Medb and Fergus’s half, in another account",
-      "stops": [
-        "Findabair Cuailnge",
-        "Bernas Bo Cuailnge",
-        "Druim Fene"
-      ],
-      "note": "In the same version Medb and Fergus drive the cattle over the mountain.",
+      "stops": ["Findabair Cuailnge", "Bernas Ulad", "Druim Fene"],
+      "note": "In the same version Medb and Fergus drive the cattle over the mountain. They take Bernas Ulad.",
       "refs": [0, 1],
       "time": "Second account",
-      "members": []
+      "members": [],
+      "visits": [
+        {
+          "id": "medb-and-fergus/findabair-cuailnge",
+          "place": "Findabair Cuailnge",
+          "label": "Medb divides the host",
+          "locator": "Faraday · The Harrying of Cualnge · lines 2044–2057",
+          "note": "Medb sees no way to bring home all the cattle together. She orders the host to divide at Findabair.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "medb-and-fergus/bernas-ulad",
+          "place": "Bernas Ulad",
+          "label": "The other pass",
+          "locator": "Faraday · The Harrying of Cualnge · lines 2044–2057",
+          "note": "Medb and Fergus take Bernas Ulad. Fergus says they must cut the mountain to get the cattle over. This telling gives no night beside the Cronn.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "medb-and-fergus/druim-fene",
+          "place": "Druim Fene",
+          "label": "Into Conaille",
+          "locator": "Faraday · The Harrying of Cualnge · lines 2035–2057",
+          "note": "The divided host heads into Conaille. Only the telling with the rivers names the night’s camp at Druim Fene.",
+          "refs": [0, 1]
+        }
+      ]
     },
     {
       "name": "Medb’s raid to the north",
-      "stops": [
-        "Druim Fene",
-        "Cuib",
-        "Toward Dun Sobairche",
-        "Cuib",
-        "Focherd"
-      ],
-      "note": "She takes a third of the army to look for the Bull and harries Ulster as far as Dun Sobairche on the north coast, beyond the top of this sheet.",
+      "stops": ["Druim Fene", "Cuib", "Toward Dun Sobairche", "Cuib", "Focherd"],
+      "note": "Medb takes a third of the army to look for the Bull. She raids Ulster as far as Dun Sobairche on the north coast.",
       "refs": [0, 1],
-      "time": "The finding of the Bull"
+      "time": "The finding of the Bull",
+      "visits": [
+        {
+          "id": "north/druim-fene",
+          "place": "Druim Fene",
+          "label": "The raid widens",
+          "locator": "Faraday · The Finding of the Bull · lines 2630–2637",
+          "note": "Medb takes a third of the host. The party’s starting point in Conaille is uncertain.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "north/cuib",
+          "place": "Cuib",
+          "label": "North to Cuib",
+          "locator": "Faraday · The Finding of the Bull · lines 2630–2637",
+          "note": "Medb goes to Cuib in search of the bull. Cuchulainn follows.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "north/toward-dun-sobairche",
+          "place": "Toward Dun Sobairche",
+          "label": "Dun Sobairche",
+          "locator": "Faraday · The Finding of the Bull · lines 2630–2637",
+          "note": "Medb’s raid reaches the north coast. Her men go as far as Dun Sobairche, now Dunseverick.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "north/cuib-again",
+          "place": "Cuib",
+          "label": "Back towards Focherd",
+          "locator": "Faraday · The Death of Redg · lines 2693–2701",
+          "note": "Medb turns back after a fortnight in the north. In Cuib the places where she plants a horse-switch keep her name.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "north/focherd",
+          "place": "Focherd",
+          "label": "The host gathers again",
+          "locator": "Faraday · The Death of Redg · lines 2687–2705",
+          "note": "Medb and Ailill come together again at Focherd. The bull is back with the host.",
+          "refs": [0, 1]
+        }
+      ]
     },
     {
       "name": "Cuchulainn",
@@ -97,99 +393,472 @@
         "Druim Fene",
         "Delga",
         "Focherd",
-        "Ath Da Ferta",
+        "Ath Darteisc",
         "The mound in Lerga",
+        "Breslech Mor",
+        "Ath Da Ferta",
+        "Fuilcarnn",
         "Ath Fir Diad",
         "Garach and Irgarach",
         "Ath Luain"
       ],
-      "note": "He holds the army one man at a time. He sleeps three days at the mound in Lerga while Lug heals him, kills his foster-brother Fer Diad at the ford, and comes into the battle at midday. He lets Medb go and sees her over the Shannon.",
+      "note": "One man at a time, Cuchulainn holds the host. He sleeps three days while Lug heals him, kills his foster-brother Fer Diad and joins the battle at midday. He spares Medb and sees her over the Shannon.",
       "refs": [0, 1],
-      "time": "From the warning to the battle"
+      "time": "From the warning to the battle",
+      "major": true,
+      "tint": "#252421",
+      "visits": [
+        {
+          "id": "cuchulainn/iraird-cuillenn",
+          "place": "Iraird Cuillenn",
+          "label": "A warning for the host",
+          "locator": "Faraday · This is the Story in Order · lines 833–850",
+          "note": "Cuchulainn and his father Sualtaim keep watch here. The other Ulstermen are helpless in the sickness.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cuchulainn/ath-gabla",
+          "place": "Ath Gabla",
+          "label": "The horses run back",
+          "locator": "Faraday · This is the Story in Order · lines 1000–1017",
+          "note": "Eirr, Indell and their two charioteers die in the ford. Their horses run back to the host with red cushions.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cuchulainn/temair-cuailnge",
+          "place": "Temair Cuailnge",
+          "label": "Into Cualnge",
+          "locator": "Faraday · The Death of Lochu · lines 1955–1966",
+          "note": "As the host reaches Cualnge, Cuchulainn mistakes Lochu for Medb. He kills her with stones thrown from Cuince. His position relative to the pillar at Temair is uncertain.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cuchulainn/druim-fene",
+          "place": "Druim Fene",
+          "label": "The road back to Conaille",
+          "locator": "Faraday · The Harrying of Cualnge · lines 2035–2039",
+          "note": "The host camps at Druim Fene. How close Cuchulainn comes to that camp is uncertain.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cuchulainn/delga",
+          "place": "Delga",
+          "label": "Mac Roth meets Loeg",
+          "locator": "Faraday · Mac Roth’s Embassy · lines 2246–2276",
+          "note": "Mac Roth asks Loeg whose man he is. Loeg points out the young warrior washing his shirt. Mac Roth still has to ask where Cuchulainn is.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cuchulainn/focherd",
+          "place": "Focherd",
+          "label": "The holly spear",
+          "locator": "Faraday · The Death of Ferbaeth · lines 3073–3092",
+          "note": "Cuchulainn pulls a holly spear out of his foot and throws it after Ferbaeth. It pierces his neck. Ferbaeth falls back into the glen.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cuchulainn/ath-darteisc",
+          "place": "Ath Darteisc",
+          "label": "The upper ford",
+          "locator": "Faraday · The Death of Loch Mac Emonis · lines 3344–3421",
+          "note": "Loch refuses to fight where his brother died. The Morrigan coils round Cuchulainn’s feet as an eel, drives cattle at him as a grey she-wolf and leads them as a hornless red heifer. Cuchulainn kills Loch.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cuchulainn/the-mound-in-lerga",
+          "place": "The mound in Lerga",
+          "label": "Lug watches over his son",
+          "locator": "Faraday · The Coming of Lug · lines 3532–3564",
+          "note": "Lug names himself as Cuchulainn’s father from the síd. He sends the youth to sleep on the mound for three days and three nights and tends his wounds.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cuchulainn/breslech-mor",
+          "place": "Breslech Mor",
+          "label": "The camp at sunset",
+          "locator": "Faraday · Breslech Mor · lines 3482–3504, 3778–3804",
+          "note": "Gold glints on the arms of four provinces. From the mound nearby Cuchulainn gives a shout that throws the camp into confusion. After waking he circles the camp in his chariot to avenge the boys.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cuchulainn/ath-da-ferta",
+          "place": "Ath Da Ferta",
+          "label": "Oengus holds the ford",
+          "locator": "Faraday · The Arming of Cuchulainn · lines 3920–3932",
+          "note": "Oengus pelts the host with stones until the men set on him together. After he falls Cuchulainn challenges them at Ath Da Ferta.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cuchulainn/fuilcarnn",
+          "place": "Fuilcarnn",
+          "label": "Twenty-nine spears",
+          "locator": "Faraday · Yellow Book continuation · lines 4008–4034",
+          "note": "Gaile Dana, his twenty-seven sons and a nephew attack Cuchulainn at the bog. Fiacha cuts off their arms. None of the twenty-nine gets back alive.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cuchulainn/ath-fir-diad",
+          "place": "Ath Fir Diad",
+          "label": "Foster-brothers in the ford",
+          "locator": "Faraday · The Combat of Fer Diad · lines 4473–4497",
+          "note": "Loeg sends the Gae Bolga along the stream. Cuchulainn takes it between his toes. When Fer Diad lowers his shield, Cuchulainn thrusts a spear over it into his heart.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cuchulainn/garach-and-irgarach",
+          "place": "Garach and Irgarach",
+          "label": "Cuchulainn joins the battle",
+          "locator": "Faraday · The Battle on Garach and Irgarach · lines 5310–5316, 5360–5367",
+          "note": "Cuchulainn hears the blows Fergus strikes. He enters the battle at midday and overtakes Medb.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cuchulainn/ath-luain",
+          "place": "Ath Luain",
+          "label": "At the Shannon",
+          "locator": "Faraday · The Battle on Garach and Irgarach · lines 5366–5377",
+          "note": "Medb asks Cuchulainn for protection. He escorts the retreating army west until it has passed Ath Luain on the Shannon.",
+          "refs": [0, 1]
+        }
+      ]
     },
     {
       "name": "The boys of Emain",
-      "stops": [
-        "Emain Macha",
-        "The mound in Lerga"
-      ],
+      "stops": ["Emain Macha", "The mound in Lerga"],
       "note": "Three times fifty boys come south under Folloman and fight the army three times. None of them goes home.",
       "refs": [0, 1],
       "time": "While Cuchulainn sleeps",
-      "members": []
+      "members": [],
+      "visits": [
+        {
+          "id": "boys/emain-macha",
+          "place": "Emain Macha",
+          "label": "The boys march south",
+          "locator": "Faraday · The Death of the Boys · lines 3567–3577",
+          "note": "Folloman leads three fifties of kings’ sons out from Emain. They fight the army three times.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "boys/the-mound-in-lerga",
+          "place": "The mound in Lerga",
+          "label": "While Cuchulainn sleeps",
+          "locator": "Faraday · The Death of the Boys · lines 3567–3580",
+          "note": "Folloman lives long enough to swear he will bring home Ailill’s head. He dies too. Faraday locates the sleeper on this mound but leaves the boys’ last stand unplaced.",
+          "refs": [0, 1]
+        }
+      ]
     },
     {
       "name": "Sualtaim",
-      "stops": [
-        "Rath Sualtaim",
-        "Focherd",
-        "Emain Macha"
-      ],
+      "stops": ["Rath Sualtaim", "Fuilcarnn", "Emain Macha"],
       "note": "Cuchulainn’s father hears him fighting against odds and carries the alarm to Emain. No one may speak before the king. His own shield cuts off his head, and the head goes on shouting.",
       "refs": [0, 1],
-      "time": "The long warning"
+      "time": "The long warning",
+      "visits": [
+        {
+          "id": "sualtaim/rath-sualtaim",
+          "place": "Rath Sualtaim",
+          "label": "Sualtaim hears his son",
+          "locator": "Faraday · The Long Warning of Sualtaim · lines 4503–4519",
+          "note": "A shout carries across the plain to Rath Sualtaim. The father recognises the cry of his son fighting against odds.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "sualtaim/fuilcarnn",
+          "place": "Fuilcarnn",
+          "label": "A pierced chariot",
+          "locator": "Faraday · The Long Warning of Sualtaim · lines 4503–4525",
+          "note": "Sualtaim sees the holes in his son’s chariot. The warning recalls the fight in the bog but gives a different number of attackers.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "sualtaim/emain-macha",
+          "place": "Emain Macha",
+          "label": "A head on a shield",
+          "locator": "Faraday · The Long Warning of Sualtaim · lines 4525–4565",
+          "note": "Sualtaim shouts the news at Emain. When he falls on his shield its rim cuts off his head. Brought back on the shield, the head repeats the warning.",
+          "refs": [0, 1]
+        }
+      ]
     },
     {
       "name": "The men of Ulster",
-      "stops": [
-        "Emain Macha",
-        "Iraird Cuillenn",
-        "Ath Fene",
-        "Slemon Midi",
-        "Garach and Irgarach"
-      ],
+      "stops": ["Emain Macha", "Iraird Cuillenn", "Ath Fene", "Slemon Midi", "Garach and Irgarach"],
       "note": "They rise from their sickness and march. Company by company they arrive on the hill at Slemon Midi, while Mac Roth describes each one and Fergus names it.",
       "refs": [0, 1],
       "time": "The muster",
-      "members": []
+      "members": [],
+      "visits": [
+        {
+          "id": "ulster/emain-macha",
+          "place": "Emain Macha",
+          "label": "Ulster rises",
+          "locator": "Faraday · The Muster of the Ulstermen · lines 4581–4587",
+          "note": "The chiefs come in from all round Emain Macha. The men of Ulster are strong enough to march at last.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "ulster/iraird-cuillenn",
+          "place": "Iraird Cuillenn",
+          "label": "Waiting for the king’s sons",
+          "locator": "Faraday · The Muster of the Ulstermen · lines 4586–4597",
+          "note": "The first march takes them back to the place of the withe. Conchobar will wait no longer for his sons.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "ulster/ath-fene",
+          "place": "Ath Fene",
+          "label": "The raid at Ath Fene",
+          "locator": "Faraday · The Muster of the Ulstermen · lines 4598–4603",
+          "note": "Conchobar and Celtchar take three fifties of chariots to the ford. They send the heads they take there to the camp.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "ulster/slemon-midi",
+          "place": "Slemon Midi",
+          "label": "Companies arrive",
+          "locator": "Faraday · The March of the Companies · lines 4694–4748",
+          "note": "Mac Roth watches each company come up the hill at Slemon Midi. Fergus tells him who leads it. The hill may be Slane More near Mullingar.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "ulster/garach-and-irgarach",
+          "place": "Garach and Irgarach",
+          "label": "The battle in Meath",
+          "locator": "Faraday · The Battle on Garach and Irgarach · lines 5307–5316, 5360–5367",
+          "note": "Fergus strikes three blows across the hills. His sword leaves three flat tops in Meath. The host breaks before the men of Ulster.",
+          "refs": [0, 1]
+        }
+      ]
     },
     {
       "name": "Medb’s army, going home",
-      "stops": [
-        "Focherd",
-        "Ath Fir Diad",
-        "Garach and Irgarach",
-        "Ath Luain",
-        "Cruachan"
-      ],
+      "stops": ["Focherd", "Ath Fir Diad", "Garach and Irgarach", "Ath Luain", "Cruachan"],
       "note": "Beaten on Garach and Irgarach, the army gets back over the Shannon. The road between the ford and the battlefield is this atlas’s own.",
       "refs": [0, 1],
       "time": "The battle and after",
-      "members": []
+      "members": [],
+      "visits": [
+        {
+          "id": "retreat/focherd",
+          "place": "Focherd",
+          "label": "The host gathers again",
+          "locator": "Faraday · The Death of Redg · lines 2687–2705",
+          "note": "Medb and Ailill come together again at Focherd. The bull is back with the host.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "retreat/ath-fir-diad",
+          "place": "Ath Fir Diad",
+          "label": "The army sends Fer Diad",
+          "locator": "Faraday · The Combat of Fer Diad · lines 4038–4063",
+          "note": "The men of four provinces choose Fer Diad to face his foster-brother. Medb has him brought to her tent.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "retreat/garach-and-irgarach",
+          "place": "Garach and Irgarach",
+          "label": "The battle in Meath",
+          "locator": "Faraday · The Battle on Garach and Irgarach · lines 5307–5316, 5360–5367",
+          "note": "Fergus strikes three blows across the hills. His sword leaves three flat tops in Meath. The host breaks before the men of Ulster.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "retreat/ath-luain",
+          "place": "Ath Luain",
+          "label": "At the Shannon",
+          "locator": "Faraday · The Battle on Garach and Irgarach · lines 5366–5377",
+          "note": "Medb asks Cuchulainn for protection. He escorts the retreating army west until it has passed Ath Luain on the Shannon.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "retreat/cruachan",
+          "place": "Cruachan",
+          "label": "Home to Connacht",
+          "locator": "Faraday · The Peace · lines 5430–5434",
+          "note": "Ailill and Medb make peace with Cuchulainn and the Ulstermen. The men of Connacht go home.",
+          "refs": [0, 1]
+        }
+      ]
     },
     {
       "name": "The Brown Bull, taken",
       "stops": [
-        "Temair Cuailnge",
-        "Sliab Culind",
-        "Findabair Cuailnge",
-        "Sliab Culind",
-        "Focherd",
-        "Ath Fir Diad",
-        "Garach and Irgarach",
-        "Ath Luain",
-        "Tarbga in Mag Ai"
+        "Temair Cuailnge", "Sliab Culind", "Findabair Cuailnge", "Sliab Culind", "Focherd", "Ath Fir Diad",
+        "Garach and Irgarach", "Ath Luain", "Tarbga in Mag Ai"
       ],
       "note": "The Morrigan warns him and he goes to Sliab Culind with fifty heifers. He is found, breaks out of the camp, and is found again. On the morning of the battle he is sent west, where he meets the White-horned.",
-      "refs": [0, 1],
-      "time": "From Cualnge to the fight"
+      "refs": [0, 1, 2],
+      "time": "From Cualnge to the fight",
+      "tint": "#663818",
+      "visits": [
+        {
+          "id": "captive/temair-cuailnge",
+          "place": "Temair Cuailnge",
+          "label": "The bull hears a warning",
+          "locator": "Faraday · The Death of Lethan · lines 1932–1948",
+          "note": "A bird sits on the pillar at Temair Cuailnge. The Morrigan speaks to the Brown Bull in this shape.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "captive/sliab-culind",
+          "place": "Sliab Culind",
+          "label": "The Dun on the mountain",
+          "locator": "Faraday · The Death of Lethan · lines 1947–1951 · Dunn, line 4581",
+          "note": "The Dun throws off the boys who play on his back. Fifty heifers go with him to Sliab Culind. Glenn na Samaisce is the glen named in the other version.",
+          "refs": [0, 1, 2]
+        },
+        {
+          "id": "captive/findabair-cuailnge",
+          "place": "Findabair Cuailnge",
+          "label": "The Dun breaks free",
+          "locator": "Faraday · The Harrying of Cualnge · lines 1987–1998",
+          "note": "The bull turns on Lothar, his keeper, and charges the camp with a hundred and fifty heifers. The host loses him again.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "captive/sliab-culind-again",
+          "place": "Sliab Culind",
+          "label": "After the escape",
+          "locator": "Faraday · The Harrying of Cualnge · lines 1997–2001",
+          "note": "A herdsman thinks the bull may be hiding on Sliab Culind. In another account Cuchulainn sees Bude driving him down with fifteen heifers.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "captive/focherd",
+          "place": "Focherd",
+          "label": "Taken back to camp",
+          "locator": "Faraday · The Finding of the Bull · lines 2630–2657, 2701–2706",
+          "note": "Cuchulainn kills Bude at the ford. The men bring the bull back into camp. The party with the bull meets Medb and Ailill at Focherd.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "captive/ath-fir-diad",
+          "place": "Ath Fir Diad",
+          "label": "With the host",
+          "locator": "Faraday · The Combat of Fer Diad · lines 4038–4045",
+          "note": "The men of Ireland send Fer Diad to the ford. The tale loses sight of the captive bull here.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "captive/garach-and-irgarach",
+          "place": "Garach and Irgarach",
+          "label": "The morning of battle",
+          "locator": "Faraday · The Meeting of the Bulls · lines 5385–5391",
+          "note": "The story turns back to the morning of the battle. The men take the Dun west.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "captive/ath-luain",
+          "place": "Ath Luain",
+          "label": "West over the Shannon",
+          "locator": "Faraday · The Meeting of the Bulls · lines 5385–5391",
+          "note": "The Dun must reach Mag Ai from Meath. The crossing at Ath Luain on this outward journey is a guess.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "captive/tarbga-in-mag-ai",
+          "place": "Tarbga in Mag Ai",
+          "label": "The fight at Tarbga",
+          "locator": "Faraday · The Meeting of the Bulls · lines 5385–5409",
+          "note": "The Brown Bull meets the White-horned in Mag Ai. They trample Bricriu. A horn flies into the mountain and gives Sliab n-Adarca its name.",
+          "refs": [0, 1]
+        }
+      ]
     },
     {
       "name": "The Brown Bull, going home",
       "stops": [
-        "Tarbga in Mag Ai",
-        "Cruachan",
-        "Findlethe",
-        "Ath Luain",
-        "Iraird Cuillenn",
-        "Tromma",
-        "Ath Da Ferta",
-        "Cuib",
-        "Druim Tairb"
+        "Tarbga in Mag Ai", "The loch by Cruachan", "Cruachan", "Findlethe", "Ath Luain", "Iraird Chuillend",
+        "Tromma", "Etan Tairb", "Gort Buraig", "Druim Tairb"
       ],
-      "note": "He carries the White-horned on his horns and drops him piece by piece: the shoulder-blade at Findlethe, the loin at Ath Luain, the liver at Tromma. He dies between Ulster and Iveagh, at Druim Tairb.",
-      "refs": [0, 1],
-      "time": "The end"
+      "note": "The Brown Bull carries pieces of the White-horned on his horns. The shoulder-blade falls at Findlethe, the loin at Ath Luain, the liver at Tromma. He dies between Ulster and Iveagh, at Druim Tairb.",
+      "refs": [0, 1, 2],
+      "time": "The end",
+      "major": true,
+      "tint": "#663818",
+      "visits": [
+        {
+          "id": "home/tarbga-in-mag-ai",
+          "place": "Tarbga in Mag Ai",
+          "label": "The fight at Tarbga",
+          "locator": "Faraday · The Meeting of the Bulls · lines 5385–5409",
+          "note": "The Brown Bull meets the White-horned in Mag Ai. They trample Bricriu. A horn flies into the mountain and gives Sliab n-Adarca its name.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "home/the-loch-by-cruachan",
+          "place": "The loch by Cruachan",
+          "label": "Out of the water",
+          "locator": "Faraday · The Meeting of the Bulls · lines 5410–5415",
+          "note": "After a day and night the Dun comes to a loch near Cruachan. He comes out carrying the loin, shoulder-blade and liver of the White-horned.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "home/cruachan",
+          "place": "Cruachan",
+          "label": "Fergus sets him free",
+          "locator": "Faraday · The Meeting of the Bulls · lines 5411–5415",
+          "note": "The host wants to kill the Dun. Fergus prevents it and lets him go where he pleases.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "home/findlethe",
+          "place": "Findlethe",
+          "label": "The shoulder-blade falls",
+          "locator": "Faraday · The Meeting of the Bulls · lines 5415–5417",
+          "note": "The Dun takes a drink at Findlethe. The shoulder-blade falls from his horns and gives the place its name.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "home/ath-luain",
+          "place": "Ath Luain",
+          "label": "The loin falls here",
+          "locator": "Faraday · The Meeting of the Bulls · lines 5417–5418",
+          "note": "The Brown Bull comes home carrying the dead White-horned on his horns. He drinks at the Shannon and drops the loin there. That, the tale says, is why the ford is called Athlone.",
+          "refs": [0, 1, 2]
+        },
+        {
+          "id": "home/iraird-chuillend",
+          "place": "Iraird Chuillend",
+          "label": "A roar across the province",
+          "locator": "Faraday · The Meeting of the Bulls · lines 5418–5420",
+          "note": "The bull reaches the place of Cuchulainn’s withe. The whole province hears him roar.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "home/tromma",
+          "place": "Tromma",
+          "label": "The liver falls",
+          "locator": "Faraday · The Meeting of the Bulls · lines 5420–5421 · Dunn, Account of the Brown Bull of Cualnge",
+          "note": "At Tromma the bull drinks again and the liver falls. Dunn gives another version that links the liver to Ath Truim, now Trim. The position here is a guess.",
+          "refs": [0, 1, 2]
+        },
+        {
+          "id": "home/etan-tairb",
+          "place": "Etan Tairb",
+          "label": "The bull’s forehead",
+          "locator": "Faraday · The Meeting of the Bulls · lines 5421–5424",
+          "note": "The Dun rests his forehead against the hill at Ath Da Ferta. The hill takes the name Etan Tairb.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "home/gort-buraig",
+          "place": "Gort Buraig",
+          "label": "The field of the trench",
+          "locator": "Faraday · The Meeting of the Bulls · lines 5424–5426",
+          "note": "The Dun comes to the Midluachair road in Cuib. His digging leaves a trench. The field takes its name from it.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "home/druim-tairb",
+          "place": "Druim Tairb",
+          "label": "The Brown Bull dies",
+          "locator": "Faraday · The Meeting of the Bulls · lines 5426–5428",
+          "note": "The Dun goes on alone to Druim Tairb. He dies between Ulster and Iveagh.",
+          "refs": [0, 1]
+        }
+      ]
     }
   ]
 }
