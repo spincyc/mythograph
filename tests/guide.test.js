@@ -117,3 +117,19 @@ test("a Bible journey needs consecutive distinct sites without a gap to draw a l
   assert.equal(counts.located, 1);
   assert.equal(counts.placed, 8);
 });
+
+test("companion chronology notes follow their sources without changing the original essays", () => {
+  const { companionNotes } = require("../tools/guide");
+  const w = { id: "story-timeline", title: "Story", companion: "story", geography: {
+    chronology: { basis: "Chapter order.", uncertainty: "Duration unknown.", refs: [1] },
+    sources: ["https://example.org/a", "https://example.org/b"],
+  } };
+  const source = "An essay.\n";
+  const text = companionNotes(source, [w]);
+  assert.ok(text.startsWith(source));
+  assert.match(text, /<a id="story"><\/a>/);
+  assert.ok(text.includes("Duration unknown.") && text.includes("[Source 2](<https://example.org/b>)"));
+  assert.equal(companionNotes(text, [w]), text);
+  w.geography.chronology.refs = [];
+  assert.throws(() => companionNotes(source, [w]), /Missing chronology evidence/);
+});

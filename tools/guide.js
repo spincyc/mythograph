@@ -212,6 +212,25 @@ function directory(works) {
   return { scope, summary, rest: entries.length - drawn, text: lines.join("\n") + "\n" };
 }
 
+// The atlas has longer, individually edited chronology essays. New
+// companion timelines carry their reading notes with the plotted evidence.
+function companionNotes(source, timelines) {
+  const notes = timelines.filter(w => w.companion).map(({ id, title, geography: g }) => {
+    const c = g.chronology;
+    if (!id.endsWith("-timeline") || !c?.refs.length) throw Error("Missing chronology evidence for " + id);
+    const anchor = id.slice(0, -"-timeline".length);
+    const heading = `<a id="${anchor}"></a>\n## [${title}](../data/${id}/geography.json)`;
+    const citations = c.refs.map(n => `[Source ${n + 1}](<${g.sources[n]}>)`);
+    return [heading, c.basis, c.travel, c.uncertainty, citations.join(" · ")].filter(Boolean).join("\n\n");
+  });
+  const marker = "<!-- guide companion-timelines -->";
+  if (!source.includes(marker)) {
+    if (!notes.length) return source;
+    source = source.trimEnd() + "\n\n" + marker + "\n<!-- /guide -->\n";
+  }
+  return blocks(source, { "companion-timelines": notes.join("\n\n") });
+}
+
 function generate(docs, model = compile(), bible = collection()) {
   const { worlds } = model;
   const works = directory(model.works);
@@ -226,7 +245,8 @@ function generate(docs, model = compile(), bible = collection()) {
   const table = Object.fromEntries(timelines.map(w => [w.id, w]));
   // Match the order in which the notes are read. A new sheet needs its
   // own evidence note before it can appear in a public guide.
-  const order = [...docs.chronology.matchAll(/<a id="([\w-]+)"><\/a>\n## \[.+?\]\(\.\.\/data\/([\w-]+)\/geography.json\)/g)];
+  const withNotes = companionNotes(docs.chronology, timelines);
+  const order = [...withNotes.matchAll(/<a id="([\w-]+)"><\/a>\n## \[.+?\]\(\.\.\/data\/([\w-]+)\/geography.json\)/g)];
   if (order.length !== timelines.length || new Set(order.map(m => m[2])).size !== timelines.length ||
       order.some(([, anchor, id]) => !table[id] || id !== anchor + "-timeline")) {
     throw Error("Check chronology notes and anchors for every timeline");
@@ -254,7 +274,7 @@ ${mapTable(docs.readme, model, spatial)}`,
   - ${companionLinks(trees)}
 - **Timelines** contain ${eventCount} events and ${links.length} links. Open **Event index** to find a scene. On narrative plots, switch between **Reading order** and **Story order**. Select **Links** to trace journeys through time, causation and alternate outcomes.`,
   });
-  const chronology = blocks(docs.chronology, {
+  const chronology = blocks(withNotes, {
     chronology: `For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the ${eventCount} event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
 The reader’s **Links** view lets you inspect ${links.length} connections, including ${jumps.length} jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
@@ -302,4 +322,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { generate, readGuides, bibleCounts };
+module.exports = { generate, readGuides, bibleCounts, companionNotes };
