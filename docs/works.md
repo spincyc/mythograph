@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 393 have something drawn for them in the library: 305 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 301 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 394 have something drawn for them in the library: 306 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 300 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -696,7 +696,7 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | The Nibelungenlied | Anonymous Middle High German poet | [Atlas](https://spincyc.github.io/mythograph/#work/nibelungenlied) | — | [Record](../data/works/legends.json#L91) · [Evidence](readings/legends.md#reading-412) · [Data](../data/plates/legends.json) |
 | Táin Bó Cúailnge | Irish epic tradition | [Atlas](https://spincyc.github.io/mythograph/#work/tain-bo-cuailnge) | — | [Record](../data/works/legends.json#L109) · [Evidence](readings/legends.md#reading-413) · [Data](../data/plates/legends.json) |
 | The Epic of Gilgamesh | Mesopotamian epic tradition | [Atlas](https://spincyc.github.io/mythograph/#work/epic-of-gilgamesh) | — | [Record](../data/works/legends.json#L127) · [Evidence](readings/legends.md#reading-414) · [Data](../data/plates/legends.json) |
-| Popol Vuh | K’iche’ tradition | — | — | [Record](../data/works/legends.json#L145) · [Evidence](readings/legends.md#reading-415) · [Data](../data/plates/legends.json) |
+| Popol Vuh | K’iche’ tradition | [Atlas](https://spincyc.github.io/mythograph/#work/popol-vuh) | — | [Record](../data/works/legends.json#L145) · [Evidence](readings/legends.md#reading-415) · [Data](../data/plates/legends.json) |
 | Ferdowsi’s Shahnameh | Ferdowsi | — | — | [Record](../data/works/legends.json#L163) · [Evidence](readings/legends.md#reading-416) · [Data](../data/plates/legends.json) |
 | The Tale of the Heike | Japanese war tale tradition | — | — | [Record](../data/works/legends.json#L181) · [Evidence](readings/legends.md#reading-417) · [Data](../data/plates/legends.json) |
 

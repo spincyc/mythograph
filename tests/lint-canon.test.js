@@ -37,7 +37,7 @@ function fixture() {
 
 test("the read-only CLI audits the live collection, comparisons and tours", () => {
   const cli = path.join(__dirname, "../tools/lint-canon.js");
-  assert.match(execFileSync(process.execPath, [cli], { encoding: "utf8" }), /^263 sheets, 0 errors/m);
+  assert.match(execFileSync(process.execPath, [cli], { encoding: "utf8" }), /^264 sheets, 0 errors/m);
 });
 
 test("diagnostics identify the source list, union, edge and timeline with broken references", () => {
