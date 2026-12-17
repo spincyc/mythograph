@@ -185,13 +185,13 @@ Checks [1 correct · passage](../../research/verification-v7/stephenson.md#reamd
 
 **How far behind Zula’s life is Richard’s knowledge of her?**
 
-At Thanksgiving in northwest Iowa, Richard corrects Sue to Zula. The excerpt recalls two adoptions where a review mentions one. The guide puts Richard’s news of Zula’s survival days after the sighting.
+Richard corrects Sue to Zula at Thanksgiving. He remembers two adoptions. [Anna McFarlane](https://eprints.gla.ac.uk/124481/1/124481.pdf#page=4) describes how he later searches for Zula in T’Rain. How much time might separate a sighting from the news reaching him?
 
-**Records** · Link one Zula to Patricia and Bob, then John and Alice, by adoption. Record each sighting, its source and when Richard learns of it.
+**Records** · Link one Zula to Patricia and Bob, then John and Alice, by adoption. Distinguish the reconstructed sighting from the moment Richard learns of it.
 
-**Design** · Align scenes above Richard’s knowledge in two rows. Connect each sighting to the moment he learns of it, labelling any delay. After a four-month break, mark Peter borrowing the drive in Elphinstone. Put the demand for a thousand gold pieces in a separate T’Rain inset. Advance to the report. Highlight the earlier sighting while leaving Zula’s current position blank.
+**Design** · Align scenes above Richard’s knowledge in two rows. Link the sighting to the report and label the delay as provisional. After a four-month break, mark Peter borrowing the drive in Elphinstone. Put the demand for a thousand gold pieces in a separate T’Rain inset. Advance to the report. Highlight the earlier sighting while leaving Zula’s current position blank.
 
-**Try it** · Olivia’s hypothesis cancels Richard’s planned China trip without adding a flight or locating Zula in North America.
+**Try it** · Test Olivia’s hypothesis by canceling Richard’s planned China trip without adding a flight or locating Zula in North America.
 
 **Encounters and relationships** · At Thanksgiving, draw a cross section from the Forthrast pasture to the icy creek. Richard remembers fencing cattle away from the steep, unstable banks. Label Osage orange as the wood of the posts without planting a grove beside the stream. [Los Angeles Times · authorized Reamde excerpt, Forthrast Farm fence and creek](https://www.latimes.com/entertainment/la-xpm-2011-oct-02-la-ca-neal-stephenson-excerpt-20111002-story.html)
 

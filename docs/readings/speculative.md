@@ -16,11 +16,11 @@ Checks [1](../../research/verification-v6/speculative.md#anathem-1), [2](../../r
 
 **When does Erasmas’s account establish who was in the room?**
 
-Excerpts trace the library walk. Guides distinguish the empty northward telescope, Erasmas’s tablet in Clesthyra’s Eye and Sammann’s later display. Any earlier recording remains untraced. Summaries leave Jad’s presence aboard disputed.
+The excerpt follows Erasmas through the libraries. The reconstruction separates his tablet in Clesthyra’s Eye from Sammann’s later display. [Bradley J. Nelson](https://dialnet.unirioja.es/descarga/libro/575050.pdf#page=1048) traces two outcomes at the keypad. [Zachary Gallagher Pirtle](https://sfrareview.org/wp-content/uploads/2025/05/sfra-5502-anathem.pdf#page=16) reads the surviving nightmares as evidence of a reset. A disputed hospital report would put Jad’s death before either encounter.
 
-**Records** · Index 29 selected occurrences across 13 parts by reading order, witness and source. Separate disclosure from reported time, permission from passage and sight.
+**Records** · Index 30 selected occurrences across 13 parts by reading order, witness and source. Separate disclosure from reported time, permission from passage and sight.
 
-**Design** · Draw footsteps through the Scriptorium to the Old Library and garden, with dotted sightlines to the Clock. End Orolo’s path at Orithena. Trace Erasmas and the visitor’s body separately in the guides’ evacuation account. Align command, captivity and hospital accounts in parallel rows from launch. A single itinerary would erase the disagreement. Select Flec to reveal exceptional repair access with communications disabled. Highlight a voyage account without moving the others.
+**Design** · Draw footsteps through the Scriptorium to the Old Library and garden, with dotted sightlines to the Clock. End Orolo’s path at Orithena. Trace Erasmas and the visitor’s body separately in the reconstructed evacuation. Align the fatal encounter at the door, captivity and the disputed hospital report in parallel rows from launch. A single itinerary would erase the disagreement. Select Flec to reveal exceptional repair access with communications disabled. Highlight a voyage account without moving the others.
 
 **Try it** · Only the hospital row links Jad’s reported death back to launch. The disclosure stays aboard ship.
 

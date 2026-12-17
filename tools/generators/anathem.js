@@ -7,17 +7,15 @@ const F = require("../kit/figures");
 const { writeSheet, writeJSON, weigh } = require("../kit/write");
 const common = { title: "Anathem", author: "Neal Stephenson", companion: "anathem",
   category: "Science fiction", preview: [0, 0, 1400, 960] };
-const [extract, guide, synopsis] = require("../../data/plates/speculative.json").anathem.sources.map(s => s[1]);
+const [extract, edition, pirtle, nelson, settlement] = require("../../data/plates/speculative.json").anathem.sources.map(s => s[1]);
 const harper = page => "https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=" + page;
-const summary = "https://www.supersummary.com/anathem/summary/";
-const review = "https://sfrareview.org/wp-content/uploads/2025/05/sfra-5502-anathem.pdf#page=16";
 const claim = (refs, locator, note) => ({ books: [common.title], refs, locator, note });
 const volume = (sources, limits, routes = []) => [{ title: common.title, sources, limits, routes }];
 const opening = [2, 5, 7, 8, 10].map(harper);
-const sharedLimits = "The voyage survives here in summaries. The break between Advent and Requiem is uncertain. The hospital report leaves Jad’s presence aboard in dispute.";
+const sharedLimits = "Nelson traces the keypad and capture. Pirtle reads a reset into the nightmares. The hospital report is a disputed reconstruction, with its place in Advent or Requiem still open.";
 
 function chronology() {
-  const sources = [...opening, extract, guide, summary, synopsis, review];
+  const sources = [...opening, extract, edition, pirtle, nelson, settlement];
   const scenes = [
     // Story position is ordinal. The two recollections run backwards.
     ["question", "Orolo asks Flec", 3, "New Library", [0,5], "Provener · Harper p. 2, rafter", "The repair admits Flec before Apert. Orolo asks the questions and Erasmas has the blank page."],
@@ -30,26 +28,26 @@ function chronology() {
     ["floor", "Smooth stone", 6, "Old Library", [2], "Provener · Harper p. 7, smaller doorway", "Erasmas compares the two floors underfoot. The difference of 2,300 years gives neither an absolute date."],
     ["dial", "Ten minutes left", 7, "Cloister garden", [3], "Provener · Harper p. 8, south dial", "Only when he steps onto the grass does Erasmas read the countdown on the Clock."],
     ["plant", "Lio and the ants", 7, "Under the apple tree", [3,4], "Provener · Harper pp. 8–11, slashberry", "Erasmas challenges Lio about the plant. By the time they discuss the two colours of ants only eight minutes remain."],
-    ["outside", "Cord’s workshop", 8, "Apert", [6,7], "Part 2 · Apert, extramuros", "The gate opens. Erasmas visits his sibling Cord at the workshop outside."],
-    ["blocked", "Starhenge closed", 8, "Apert", [6,7], "Part 2 · Apert, observation site", "The closure cuts Orolo off from his observing post."],
-    ["insert", "Clesthyra’s Eye", 9, "Eliger", [6,7], "Part 3 · Paphlagon’s summons", "Erasmas finds the northward telescope empty. He puts his own tablet in a different instrument, Clesthyra’s Eye."],
-    ["exclude", "The tablet returns", 10, "Anathem", [6,7], "Part 4 · Orolo’s expulsion", "As Orolo goes out, Erasmas recovers the tablet he placed in the Eye."],
-    ["sighting", "Ala and Erasmas", 11, "Voco", [6,7], "Part 5 · the camera obscura", "Ala and Erasmas see signs of the craft together. Sammann shows an image later."],
+    ["outside", "Cord’s workshop", 8, "Apert", [6], "Part 2 · Apert, extramuros", "The gate opens. Erasmas visits his sibling Cord at the workshop outside."],
+    ["blocked", "Starhenge closed", 8, "Apert", [6], "Part 2 · Apert, observation site", "The closure cuts Orolo off from his observing post."],
+    ["insert", "Clesthyra’s Eye", 9, "Eliger", [6], "Part 3 · Paphlagon’s summons", "Erasmas finds the northward telescope empty. He puts his own tablet in a different instrument, Clesthyra’s Eye."],
+    ["exclude", "The tablet returns", 10, "Anathem", [6], "Part 4 · Orolo’s expulsion", "As Orolo goes out, Erasmas recovers the tablet he placed in the Eye."],
+    ["sighting", "Ala and Erasmas", 11, "Voco", [6], "Part 5 · the camera obscura", "Ala and Erasmas see signs of the craft together. Sammann shows an image later."],
     ["summon", "The summons", 11, "Voco", [6], "Part 5 · call to the avout", "Jad is among those called out, despite the separation of the communities."],
-    ["detour", "Search for Orolo", 12, "Peregrin", [6,7], "Part 6 · the detour", "Cord and Sammann meet the party. Erasmas turns aside from the direct road to Tredegarh."],
-    ["image", "Sammann’s image", 12, "Peregrin", [6,7], "Part 6 · the icosahedron on the detour", "Sammann shows the geometric form of the ship. The guides leave the history of the earlier recording uncertain."],
-    ["cross", "Apart at the pole", 13, "Feral", [6,7], "Part 7 · polar crossing", "Erasmas takes the polar route separately from Cord and Sammann."],
-    ["teacher", "Orolo stays behind", 14, "Orithena", [6,7], "Part 8 · reunion and evacuation", "Erasmas finds his teacher on Ecba. Orolo gets the dead visitor onto the last craft and stays at the excavation."],
+    ["detour", "Search for Orolo", 12, "Peregrin", [6], "Part 6 · the detour", "Cord and Sammann meet the party. Erasmas turns aside from the direct road to Tredegarh."],
+    ["image", "Sammann’s image", 12, "Peregrin", [6], "Part 6 · the icosahedron on the detour", "Sammann shows the geometric form of the ship. The gap before this display leaves the origin of any earlier recording uncertain."],
+    ["cross", "Apart at the pole", 13, "Feral", [6], "Part 7 · polar crossing", "Erasmas takes the polar route separately from Cord and Sammann."],
+    ["teacher", "Orolo stays behind", 14, "Orithena", [6], "Part 8 · reunion and evacuation", "Erasmas finds his teacher on Ecba. Orolo gets the dead visitor onto the last craft and stays at the excavation."],
     ["convox", "Across a barrier", 15, "Inbrase", [6], "Part 9 · arrival at Tredegarh", "Erasmas can talk to his friends at Tredegarh through a barrier."],
     ["narratives", "Jad on narratives", 16, "Messal", [6], "Part 10 · first dinner discussion", "Jad discusses narratives before the voyage puts Erasmas in several of them."],
-    ["worlds", "Four worlds", 16, "Convox", [7,8], "Convox · origins of the Geometers", "Urnud, Tro, Laterre and Fthos describe the origins of the people aboard. They tell us little about which encounter Erasmas remembers."],
-    ["prepare", "Cell 317", 17, "Departure", [6,7,8], "Part 11 · Advent, training and launch", "Erasmas and Jad prepare for the mission. What happens to Jad at launch depends on the account."],
-    ["command", "Towards command", 18, "One account", [8], "Voyage · command account", "Jad wakes Erasmas aboard ship and leads him towards command."],
-    ["parley", "In custody", 18, "Another account", [8], "Voyage · captive account", "In another telling, soldiers take both men to negotiations."],
-    ["awake", "Ship’s hospital", 18, "Hospital account", [8], "Voyage · awakening in hospital", "Erasmas wakes on the ship. Here he learns of a death that would rule out both encounters with Jad."],
-    ["death", "Death at launch?", 17, "Departure as reported", [8,9], "Hospital · report about launch", "The report puts Jad’s death back at departure. A reading in which the story resets may explain the nightmares, but the accounts still disagree."],
-    ["rites", "Rites for both sides", 19, "After the crisis", [8], "Requiem · diplomatic summit", "The two sides commemorate their dead as talks begin. The exact site remains open."],
-    ["settle", "For Saunt Orolo", 20, "Reconstitution", [8], "Reconstitution · closing settlement", "Erasmas and his friends begin a new community dedicated to Orolo and open to the outside."],
+    ["worlds", "Four worlds", 16, "Convox", [6], "Convox · origins of the Geometers", "Urnud, Tro, Laterre and Fthos describe the origins of the people aboard. They tell us little about which encounter Erasmas remembers."],
+    ["prepare", "Cell 317", 17, "Departure", [6,7], "Part 11 · Advent, training and launch", "Erasmas and Jad prepare for the mission. What happens to Jad at launch depends on the account."],
+    ["command", "At the keypad", 18, "One account", [8], "Nelson, p. 1048 · Anathem, p. 825", "Jad tries a four-digit code. Nelson follows one branch past the door to a fatal encounter with soldiers."],
+    ["parley", "In custody", 18, "Another account", [8,7], "Nelson, p. 1048 · Pirtle, note 30", "In another branch soldiers take both men to the ship’s leaders. Pirtle describes a meeting with the invading commander."],
+    ["awake", "Ship’s hospital", 18, "Hospital account", [6], "Voyage · reconstructed hospital account", "Erasmas wakes on the ship. Here he learns of a death that would rule out both encounters with Jad."],
+    ["death", "Death at launch?", 17, "Departure as reported", [6], "Hospital · disputed report about launch", "The report puts Jad’s death back at departure. Its timing needs checking against the novel."],
+    ["rites", "Rites for both sides", 19, "After the crisis", [6], "Part 12 · Requiem, diplomatic summit", "The two sides commemorate their dead as talks begin. The exact site remains open."],
+    ["settle", "For Saunt Orolo", 20, "Reconstitution", [9], "Reconstitution · Pirtle, p. 43", "Erasmas and his friends begin a new community dedicated to Orolo and open to the outside."],
   ];
   const phases = [
     ["library", "Provener", 1, 10, "#815027"],
@@ -61,8 +59,10 @@ function chronology() {
   const tracks = phases.map(([id,label,,,tint]) => ({id,label,tint,kind:"thread"}));
   const events = scenes.map(([id,name,t,date,refs,locator,note],i) => {
     const order = i+1, track = eras.find(e => e.t1 > order).id;
+    const disputed = ["command","parley","awake","death"].includes(id);
+    const inferred = refs.every(ref => sources[ref] === edition);
     return {id,name,t,date,order,orderSegment:track,segment:"story",track,...claim(refs,locator,note),
-      ...(order >= 25 && order <= 28 && {certainty:"disputed"}),
+      ...(disputed ? {certainty:"disputed"} : inferred && {certainty:"inferred"}),
       ...([3,4,28].includes(order) && {narrativeRole:"flashback"}),
       ...(![2,5,7,11,15,16,21,23,29].includes(order) && {major:true})};
   });
@@ -77,9 +77,9 @@ function chronology() {
   };
   const axis = {label:"The order of the telling",ticks:eras.map(({id,label,t0,t1})=>({t:(t0+t1)/2,segment:id,label,major:true}))};
   const links = [{from:"awake",to:"prepare",kind:"retrograde",label:"Launch",certainty:"disputed",
-    ...claim([8],"Ship’s hospital · news of the launch","The news reaches Erasmas in hospital. The death it describes belongs at launch.")}];
+    ...claim([6],"Ship’s hospital · disputed report of the launch","The news reaches Erasmas in hospital. The death it describes belongs at launch.")}];
   const refs = sources.map((_,i)=>i);
-  const limits = "Harper’s excerpt fixes the opening walk. The part guide and plot summaries supply the later scenes. " + sharedLimits;
+  const limits = "Harper’s excerpt fixes the opening walk. Later scenes keyed to the table of contents alone are reconstructions. " + sharedLimits;
   const annotations = [
     {at:[190,355],width:316,title:"Two memories in one answer",text:"Flec’s new word prompts Orolo to date two older ones. He works backwards from Erasmas’s arrival ten years ago to his own almost thirty years ago."},
     {at:[190,491],width:275,title:"Two ways to tell time",text:"Erasmas hears the chime in the library. He sees the minutes left only after he crosses into the garden."},
@@ -92,7 +92,7 @@ function chronology() {
     places:{regions:Object.fromEntries(eras.map(({label,t0,t1})=>[label,[160+(t0-.5)*40,70,(t1-t0)*40,800]]))},
     geography:{chart:"timeline",archetype:"warp",cartouche:[290,36],calendar:"From Provener to Reconstitution",
       warp,axis,eras,tracks,events,links,annotations,chronology:{
-        basis:"The chime precedes the stone arch. The south dial follows the older floor. Later guides put the sighting with Ala before the detour and Sammann’s display during it.",
+        basis:"The chime precedes the stone arch. The south dial follows the older floor. The reconstruction puts the sighting with Ala before the detour and Sammann’s display during it.",
         uncertainty:"Each step gives relative order. A shared height can hold several moments or rival versions. " + sharedLimits,
         travel:"The last downward turn belongs to the hospital report. Erasmas stays aboard.",refs,
       }}};
@@ -121,7 +121,7 @@ if (require.main === module) build(process.argv[2]);
 // At Orithena the accounts can be drawn as three separate fates. The three
 // paths out of launch, by contrast, are alternatives about the same man.
 function witness() {
-  const sources = [guide,summary,synopsis,review], spec = [];
+  const sources = [edition,pirtle,nelson], spec = [];
   const put = (mark,attrs) => spec.push({mark,...attrs});
   const text = (x,y,text,size,style="label",tint="ink") => put("text",{at:[x,y],text,size,style,tint});
   const rule = (points,weight=1,line="solid",tint="ink") => put("rule",{points,weight,tint,line});
@@ -129,11 +129,11 @@ function witness() {
     put("card",{...info,box:[x-w/2,y-h/2,w,h],title,text,tint,shape,size});
   const link = (info,from,to,tint,more) => put("link",{...info,from,to,tint,arrow:"end",weight:2,...more});
   const scene = (refs,locator) => (id,name,note) => ({id,name,...claim(refs,locator,note)});
-  const reunion = scene([0,1],"Part 8 · Orithena on Ecba, the evacuation");
-  const departure = scene([0,1,2],"Part 11 · Advent, Cell 317");
-  const command = scene([2],"Voyage · command account");
-  const parley = scene([2],"Voyage · captive account");
-  const hospital = scene([2],"Ship’s hospital · report about the launch");
+  const reunion = scene([0],"Part 8 · Orithena, reconstructed evacuation");
+  const departure = scene([0,1],"Part 11 · Advent, Cell 317");
+  const command = scene([2],"Nelson, p. 1048 · Anathem, p. 825");
+  const parley = scene([2,1],"Nelson, p. 1048 · Pirtle, note 30");
+  const hospital = scene([0],"Ship’s hospital · disputed reconstruction");
 
   // Three people, one evacuation. The short bar after Orolo closes his path.
   text(584,68,"Orithena",22,"heading");
@@ -142,11 +142,11 @@ function witness() {
   const fates = [
     ["teacher","Orolo","Stays on Ecba","Orolo gives up his chance of escape. His path ends at the excavation."],
     ["visitor","The visitor","Leaves on the last craft","The visitor is already dead when the hatch opens. Orolo carries her body onto the last evacuation craft."],
-    ["student","Erasmas","Reaches Tredegarh","Erasmas survives the eruption and reaches the Convox. The guides leave his seat on the evacuation flight uncertain."],
+    ["student","Erasmas","Reaches Tredegarh","Erasmas survives the eruption and reaches the Convox. His seat on the evacuation flight is uncertain."],
   ];
   for (const [i,[id,name,text,note]] of fates.entries()) {
     const y = 56+i*62;
-    const source = i===2 ? scene([0,1],"Parts 8–9 · from Orithena to Tredegarh") : reunion;
+    const source = i===2 ? scene([0],"Parts 8–9 · reconstructed journey to Tredegarh") : reunion;
     card(source(id,name,note),814,y,160,46,name,undefined,"ink","plain",22);
     card({id:id+"-fate"},1206,y,288,46,text,undefined,"ink","plain",22);
     link(source(id+"-end",name+" at Orithena",["Orolo’s line ends here. The craft takes the visitor instead.","The last craft carries the dead woman away from Ecba.","When the next part begins, Erasmas has reached Tredegarh. The crossing remains open."][i]),id,id+"-fate","ink",
@@ -168,16 +168,16 @@ function witness() {
     put("shape",{points:[a,[x,y],c],fill:["teal","blue","teal","blue","green"][i/2],tint:"ink",weight:1.8});
     rule([[x,y],b],.9,"dotted","ink");
   }
-  put("dot",{at:[x,y],r:7,tint:"teal",...scene([0,1],"Part 6 · the projected image")("hedron","The icosahedron",
+  put("dot",{at:[x,y],r:7,tint:"teal",...scene([0],"Part 6 · reconstruction of the projected image")("hedron","The icosahedron",
     "Sammann’s image gives the ship its many triangular faces. The coloured facets distinguish faces in this view. They give no position for any room.")});
   text(x,792,"Sammann shows the ship.",25,"caption");
   text(x,830,"Who can place Jad inside?",25,"caption");
   card(departure("launch","Cell 317 at launch","Both men prepare for the mission. The accounts separate over what happens to Jad at departure."),
     634,y,190,90,"Launch","Cell 317","gold","round",29);
   const accounts = [
-    [command,"command",358,"Towards command","Jad wakes Erasmas","A guide","Jad leads him on","Jad wakes Erasmas aboard the ship. Soldiers interrupt their progress towards command."],
+    [command,"command",358,"At the keypad","Jad tries a code","Beyond the door","Soldiers kill both men","Nelson quotes Erasmas wondering how many versions of Jad could try the lock. In this branch both men die."],
     [parley,"parley",y,"In custody","Soldiers take both men","A fellow captive","Jad joins the talks","The soldiers deliver their captives to a leader willing to negotiate. This account also puts Jad beside Erasmas."],
-    [hospital,"hospital",706,"Ship’s hospital","Erasmas hears a report","News of Jad","He died at launch","Erasmas wakes aboard ship and hears that Jad died during launch. The other encounters would then be impossible."],
+    [hospital,"hospital",706,"Ship’s hospital","Erasmas hears a report","News of Jad","Death at launch?","Erasmas wakes aboard ship and hears that Jad died during launch. The other encounters would then be impossible."],
   ];
   for (const [s,id,cy,where,who,title,caption,note] of accounts) {
     const tint = id==="hospital" ? "red":"teal";
@@ -192,12 +192,12 @@ function witness() {
   rule([[634,585],[634,803]],1.5,"dotted","red");
   link(hospital("report","News about departure","The words reach Erasmas in hospital. The event they describe precedes either encounter aboard ship."),
     "hospital","death","red",{bend:"arc",via:[[897,838]],weight:4.5});
-  card(scene([3],"SFRA Review · p. 16, surviving dreams")("dreams","The surviving nightmares",
+  card(scene([1],"Pirtle, SFRA Review · p. 50, note 30")("dreams","The surviving nightmares",
     "One critical reading takes the nightmares as traces of a reset. They give the lost encounters consequences without settling Jad’s itinerary."),
     1186,859,310,90,"Nightmares linger","One reading suggests a reset","ink","plain",24);
   return {...common,id:"anathem-witness",name:"Was Jad aboard?",sources,
-    note:"At Orithena each line belongs to a different person. The dotted line skips to Erasmas’s next appearance. At launch the three broken lines tell rival stories about Jad. Only the hospital account points back. The ship’s shape comes from Sammann’s display. The colours and angle are imagined.",
-    books:volume(sources,"The evacuation follows the part guide and SuperSummary. " + sharedLimits),
+    note:"The reconstruction at Orithena gives each person a separate line. The dotted line skips to Erasmas’s next appearance. At launch the three broken lines tell rival stories about Jad. Only the hospital account points back. The ship’s shape comes from Sammann’s display. The colours and angle are imagined.",
+    books:volume(sources,"The evacuation and the display are reconstructions keyed to parts 8 and 6. " + sharedLimits),
     geography:{chart:"diagram",archetype:"board",cartouche:[234,113],subtitle:"What Erasmas sees and hears",spec}};
 }
 

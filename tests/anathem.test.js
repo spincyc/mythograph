@@ -25,6 +25,7 @@ test("Orolo recalls two arrivals backwards and the Eye supplies a different obse
   const stages = ["insert", "exclude", "sighting", "detour", "image"].map(id => scene(id).order);
   assert.deepEqual(stages, stages.slice().sort((a,b) => a-b));
   assert.match(scene("image").note, /earlier recording uncertain/);
+  assert.equal(scene("sighting").certainty, "inferred");
 });
 
 test("Orolo’s path stops at Orithena and only the hospital report points back to launch", () => {
@@ -42,6 +43,11 @@ test("Orolo’s path stops at Orithena and only the hospital report points back 
   assert.ok(scene("death").order > scene("awake").order);
   assert.equal(scene("death").t, scene("prepare").t);
   assert.equal(scene("death").certainty, "disputed");
+  for (const id of ["command", "parley"]) {
+    assert.match(time.geography.sources[scene(id).refs[0]], /575050\.pdf#page=1048$/);
+    assert.match(accounts.geography.sources[mark(id).refs[0]], /575050\.pdf#page=1048$/);
+  }
+  assert.match(mark("hospital").locator, /disputed/);
   assert.deepEqual(time.geography.links.map(l => [l.from,l.to,l.kind]), [["awake","prepare","retrograde"]]);
 });
 

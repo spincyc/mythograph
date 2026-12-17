@@ -9,7 +9,7 @@ const index = records => Object.fromEntries(records.filter(r => r.id).map(r => [
 const marks = index(names.geography.spec);
 const events = index(time.geography.events);
 
-test("Reamde · one adopted niece and news that arrives days late", () => {
+test("Reamde · one adopted niece and a possible delay in the news", () => {
   assert.deepEqual([marks["adopt-first"].to, marks["adopt-second"].to], ["zula", "zula"]);
   assert.deepEqual([marks.first.title, marks.second.title], ["Patricia and Bob", "John and Alice"]);
   assert.ok(events.correction.t < events.first.t && events.second.t < events.peter.t);
@@ -17,6 +17,8 @@ test("Reamde · one adopted niece and news that arrives days late", () => {
   assert.ok(events.seen.t < events.news.t && events.news.t < events.flight.t);
   assert.equal(events.news.date, "Days later");
   assert.match(events.news.note, /remains unknown/);
+  for (const id of ["seen", "news", "flight"]) assert.equal(events[id].certainty, "inferred");
+  assert.ok(events.avatar.refs.some(i => time.geography.sources[i].includes("eprints.gla.ac.uk")));
   assert.equal(events.gold.track, "digital");
   assert.ok(time.geography.links.some(l => l.from === "seen" && l.to === "news" && l.kind === "time-jump"));
   checkRoute(loadReader(), names, "#reamde-and-fall?item=delay", "delay");
@@ -43,6 +45,7 @@ test("Forthrasts · the note carries no location and the ferry sightings bracket
   const { earlier, heard, outward, stay, inward } = index(samples);
   assert.equal(earlier.place, "Place unknown");
   assert.equal(heard.kind, "report");
+  assert.equal(heard.evidence, "inferred");
   assert.deepEqual(samples.filter(s => s.dwellLen > 0).map(s => [s.id, s.dwellLen, s.travelerId]), [["stay", 48, "sophia"]]);
   assert.deepEqual([outward.kind, inward.kind], ["sighting", "sighting"]);
   assert.deepEqual([outward.position, inward.position], [stay.position, stay.end]);
