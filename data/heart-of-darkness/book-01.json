@@ -3,9 +3,12 @@
   "sources": [
     "https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0001",
     "https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0002",
-    "https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0003"
+    "https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0003",
+    "https://en.wikisource.org/wiki/Youth:_a_Narrative,_and_Two_Other_Stories/Heart_of_Darkness/Section_1",
+    "https://en.wikisource.org/wiki/Youth:_a_Narrative,_and_Two_Other_Stories/Heart_of_Darkness/Section_2",
+    "https://en.wikisource.org/wiki/Youth:_a_Narrative,_and_Two_Other_Stories/Heart_of_Darkness/Section_3"
   ],
-  "limits": "The river and city are unnamed. All positions, widths and bends are schematic. The creek, wooded islands, shoals and hill at the Inner Station follow I ¶50, 61, II ¶3–5, 18, 33 and III ¶4. The three distances count back from one destination. Each illustration has its own scale. The yawl, steamer, report and drawing room follow I ¶1–4, II ¶12 and ¶20, III ¶49 and III ¶52–53 with imagined details. The listeners have only Marlow’s account.",
+  "limits": "The river and city are unnamed. All positions, widths and bends are schematic. Read the footpaths below the river as three separate scenes in I ¶34–70. The hills belong to the station and the march. The forest trail and detour follow III ¶26–29. The Russian cannot give a bearing for the lake in his story. Paragraphs count from one in each part of Gutenberg 219. The collected edition divides them differently. The creek, wooded islands, shoals and hill at the Inner Station follow I ¶50, 61, II ¶3–5, 18, 33 and III ¶4. The three distances count back from one destination. Each illustration has its own scale. The yawl, steamer, report and drawing room follow I ¶1–4, II ¶12 and ¶20, III ¶44–46, III ¶49 and III ¶52–53 with imagined details. The listeners have only Marlow’s account.",
   "routes": [
     {
       "name": "Marlow’s steamer",
@@ -93,7 +96,7 @@
         "Island repairs"
       ],
       "major": true,
-      "refs": [0, 1, 2]
+      "refs": [0, 1, 2, 3, 4, 5]
     },
     {
       "name": "Three audiences",
@@ -139,7 +142,456 @@
       ],
       "stops": ["The Nellie", "The journalist", "The Intended"],
       "major": true,
-      "refs": [0, 1, 2]
+      "refs": [0, 2, 1, 3, 5, 4]
+    },
+    {
+      "name": "Below the rapids",
+      "note": "I ¶34–48. Follow Marlow up the hill, down into the grove and back up to the accounts office. His detour keeps two groups of workers distinct.",
+      "visits": [
+        {
+          "id": "rapids/jetty",
+          "place": "Jetty",
+          "label": "Three wooden buildings",
+          "locator": "I ¶32–34",
+          "note": "After the ocean passage Marlow rides with a Swedish captain. From the bridge he sees a jetty and houses scattered over a rocky slope. The captain singles out the Company buildings and offers to send up four boxes.",
+          "refs": [0]
+        },
+        {
+          "id": "rapids/blast",
+          "place": "Cliff blast",
+          "label": "A railway in pieces",
+          "locator": "I ¶35",
+          "note": "A boiler lies in the grass beside the ascent. Marlow passes an overturned railway truck and rusting rails. A warning sounds, people run and the cliff explodes in smoke. He can see no change in its face.",
+          "refs": [0],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=rail", "label": "A railway in pieces" }
+          ]
+        },
+        {
+          "id": "rapids/baskets",
+          "place": "Chain gang",
+          "label": "Six baskets of earth",
+          "locator": "I ¶36–37",
+          "note": "A chain linking six men by the neck sounds at every step. Their guard shoulders his rifle on seeing Marlow. The men pass close enough for Marlow to see their ribs. He turns downhill to avoid following them.",
+          "refs": [0],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=chains", "label": "Six baskets of earth" }
+          ]
+        },
+        {
+          "id": "rapids/ravine",
+          "place": "Broken pipes",
+          "label": "On the way down",
+          "locator": "I ¶37–38",
+          "note": "Marlow skirts a pit whose purpose he cannot explain. He almost falls into a second cut in the hillside, a ravine full of smashed drainage pipes. The roar of the rapids follows him under the trees.",
+          "refs": [0]
+        },
+        {
+          "id": "rapids/shade",
+          "place": "Grove",
+          "label": "A biscuit changes hands",
+          "locator": "I ¶39–41",
+          "note": "The men lying here have come from the coast under contracts, according to Marlow. One closes his fingers slowly over a biscuit Marlow offers. A man crawls to the river to drink. No name connects either man with the chain gang.",
+          "refs": [0],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=shade", "label": "A biscuit changes hands" }
+          ]
+        },
+        {
+          "id": "rapids/door",
+          "place": "Accounts",
+          "label": "Looking back downhill",
+          "locator": "I ¶42–48",
+          "note": "The accountant objects to a sick agent’s groans and the carriers’ voices because he wants accurate entries. From his doorway Marlow can still see the treetops below. This is where he first hears what Kurtz sends downriver.",
+          "refs": [0],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=clerk", "label": "Looking back downhill" }
+          ]
+        }
+      ],
+      "stops": ["Jetty", "Cliff blast", "Chain gang", "Broken pipes", "Grove", "Accounts"],
+      "major": true,
+      "refs": [0, 3]
+    },
+    {
+      "name": "The sixty carriers",
+      "note": "I ¶44–51. The march starts after the ten-day wait. Only the arrival at the fence has a numbered day.",
+      "visits": [
+        {
+          "id": "caravan/message",
+          "place": "Accounts",
+          "label": "A message by word of mouth",
+          "locator": "I ¶47–49",
+          "note": "The accountant asks Marlow to give Kurtz an assurance that all is well. He fears a letter might be intercepted at Central Station. Marlow leaves the next day. He never tells us whether the message reached Kurtz.",
+          "refs": [0]
+        },
+        {
+          "id": "caravan/yard",
+          "place": "Yard",
+          "label": "Goods moving both ways",
+          "locator": "I ¶44–49",
+          "note": "Cotton, beads and brass wire go upcountry. Ivory comes back in much smaller volume. After ten days here Marlow leaves with sixty men. His two hundred miles refer to the walk still ahead.",
+          "refs": [0]
+        },
+        {
+          "id": "caravan/walls",
+          "place": "Empty villages",
+          "label": "Where the walls remain",
+          "locator": "I ¶50",
+          "note": "The paths fan out through grass, scrub and ravines. Marlow sees the ruins of grass walls in several deserted villages. He asks the listeners to imagine armed men rounding up carriers along a road near Gravesend.",
+          "refs": [0],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=villages", "label": "Where the walls remain" }
+          ]
+        },
+        {
+          "id": "caravan/escort",
+          "place": "Road camp",
+          "label": "A claim to road work",
+          "locator": "I ¶50",
+          "note": "A man camping with an armed escort claims to maintain the road. Marlow can hardly see a road. Three miles farther on he stumbles over a man shot in the forehead. He gives no evidence identifying the killer.",
+          "refs": [0]
+        },
+        {
+          "id": "caravan/fever",
+          "place": "Hot hills",
+          "label": "A coat for shade",
+          "locator": "I ¶50",
+          "note": "On the exposed hills Marlow holds a coat above a companion prone to fainting. The man gives money as his reason for coming. When fever makes him unable to walk, the burden passes to the carriers.",
+          "refs": [0]
+        },
+        {
+          "id": "caravan/pole",
+          "place": "Hammock",
+          "label": "The carriers leave",
+          "locator": "I ¶50",
+          "note": "After quarrels over carrying a heavy man, Marlow sends the hammock ahead one morning. Within an hour he finds it in a bush, the passenger hurt and the carriers gone. He recalls the doctor’s wish to observe changes in travellers.",
+          "refs": [0]
+        },
+        {
+          "id": "caravan/gate",
+          "place": "Rush fence",
+          "label": "A break in the fence",
+          "locator": "I ¶50–51",
+          "note": "The river comes back into sight on the fifteenth day. Through a gap in the rush fence Marlow reaches Central Station. His first news there concerns a steamer already sunk. The salvage work will take months.",
+          "refs": [0],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=manager", "label": "A break in the fence" }
+          ]
+        }
+      ],
+      "stops": ["Accounts", "Yard", "Empty villages", "Road camp", "Hot hills", "Hammock", "Rush fence"],
+      "major": true,
+      "refs": [0, 3]
+    },
+    {
+      "name": "The brickmaker and the foreman",
+      "note": "I ¶54–72. A fire draws Marlow to the brickmaker. Back at the wreck he shares his expectations with a mechanic.",
+      "visits": [
+        {
+          "id": "repairs/hull",
+          "place": "Wreck",
+          "label": "A fire seen from the hull",
+          "locator": "I ¶54–55",
+          "note": "Marlow has turned his back on the station to work on the boat. A grass store full of cloth and beads goes up in flames. An agent runs to the water with a leaking pail and then hurries back.",
+          "refs": [0]
+        },
+        {
+          "id": "repairs/embers",
+          "place": "Store fire",
+          "label": "An accusation and a beating",
+          "locator": "I ¶56",
+          "note": "By the time Marlow walks up, a man is being beaten near the embers. The accusation of starting the fire comes from others. Marlow sees him sick for days afterwards and then sees him leave.",
+          "refs": [0],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=fire", "label": "An accusation and a beating" }
+          ]
+        },
+        {
+          "id": "repairs/torch",
+          "place": "Brickmaker’s room",
+          "label": "A blindfold and a torch",
+          "locator": "I ¶56–59",
+          "note": "The brickmaker takes Marlow into the main building. In the candlelight Marlow notices a painting of a blindfolded woman bearing a torch. He learns that Kurtz painted it here while waiting to go inland.",
+          "refs": [0],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=portrait", "label": "A blindfold and a torch" }
+          ]
+        },
+        {
+          "id": "repairs/creek",
+          "place": "Creek bank",
+          "label": "Who could send rivets?",
+          "locator": "I ¶60–61 · I ¶67–68",
+          "note": "The agent follows him down to the wreck. Marlow lets the man think he has powerful friends and tries to turn their presumed influence into rivets. The messenger goes out weekly and the caravans keep arriving without them.",
+          "refs": [0]
+        },
+        {
+          "id": "repairs/iron",
+          "place": "Iron deck",
+          "label": "Two men dancing",
+          "locator": "I ¶69–72",
+          "note": "Marlow tells the foreman to expect rivets within three weeks. The noise of their dance on the iron deck comes echoing back across the creek. In the next three weeks five parties arrive with supplies for a different enterprise.",
+          "refs": [0],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=expedition", "label": "Two men dancing" }
+          ]
+        }
+      ],
+      "stops": ["Wreck", "Store fire", "Brickmaker’s room", "Creek bank", "Iron deck"],
+      "major": true,
+      "refs": [0, 3]
+    },
+    {
+      "name": "Hands aboard",
+      "note": "II ¶7–35. Men push, fire the boiler, sound and steer. Read what Marlow sees alongside what he assumes about the men’s hunger.",
+      "visits": [
+        {
+          "id": "crew/push",
+          "place": "Shallows",
+          "label": "Pushing the steamer",
+          "locator": "II ¶7–8",
+          "note": "Marlow remembers men wading out to push the boat free more than once. Some joined en route. This mark represents repeated groundings of unknown position. The fireman works on board and keeps an eye on the water gauge.",
+          "refs": [1],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=fireman", "label": "Pushing the steamer" }
+          ]
+        },
+        {
+          "id": "crew/fuel",
+          "place": "The reed hut",
+          "label": "Two kinds of reading",
+          "locator": "II ¶9–12",
+          "note": "While Marlow puzzles over a book, the pile of fuel disappears onto the steamer. The manager and his companions shout to fetch him back. With the current growing stronger he tries to gauge progress against a tree but loses sight of it.",
+          "refs": [1]
+        },
+        {
+          "id": "crew/pay",
+          "place": "Night anchorage",
+          "label": "What can wire buy?",
+          "locator": "II ¶13–15",
+          "note": "The headman speaks briefly in the fog. Marlow then describes a weekly payment of three lengths of brass wire. Trading requires a village, willing sellers and permission to stop. The men cannot count on any of the three.",
+          "refs": [1],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=hunger", "label": "What can wire buy?" }
+          ]
+        },
+        {
+          "id": "crew/pole",
+          "place": "Western passage",
+          "label": "A hand on the pole",
+          "locator": "II ¶18–22",
+          "note": "The sounding pole shows deeper water along the steep bank. Its user drops flat but keeps hold of it as arrows fly. The fireman ducks by the furnace. In the pilot-house the helmsman reaches for a rifle and is struck by a spear.",
+          "refs": [1],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=loss", "label": "A hand on the pole" }
+          ]
+        },
+        {
+          "id": "crew/wheel",
+          "place": "Midstream",
+          "label": "Back at the wheel",
+          "locator": "II ¶30–32",
+          "note": "Marlow puts the helmsman’s body overboard. The men on the two decks murmur for reasons Marlow supplies. Taking the wheel again, he hears a passenger boast about the shooting. He credits the whistle with ending the attack.",
+          "refs": [1],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=burial", "label": "Back at the wheel" }
+          ]
+        },
+        {
+          "id": "crew/warning",
+          "place": "Inner Station",
+          "label": "A snag by the landing",
+          "locator": "II ¶33–35",
+          "note": "The steamer passes the clearing, stops its engines and drifts back. A man ashore warns Marlow of a submerged snag. Once on board he urges Marlow to keep up enough steam to sound the whistle again.",
+          "refs": [1],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=landing", "label": "A snag by the landing" }
+          ]
+        }
+      ],
+      "stops": ["Shallows", "The reed hut", "Night anchorage", "Western passage", "Midstream", "Inner Station"],
+      "major": true,
+      "refs": [1, 4]
+    },
+    {
+      "name": "The Russian trader",
+      "note": "II ¶33–37 and III ¶4–22. A remembered house, a warning from the shore and an accusation made in confidence. His earlier visits have no continuous track.",
+      "visits": [
+        {
+          "id": "trader/hut",
+          "place": "The reed hut",
+          "label": "His old home",
+          "locator": "II ¶36–37",
+          "note": "The Russian identifies the hut as his old house and says he arranged the stack of wood. He recalls setting out with goods from a Dutch firm on the coast. He cannot say if the ivory he sent back reached the firm.",
+          "refs": [1]
+        },
+        {
+          "id": "trader/wait",
+          "place": "Hill house",
+          "label": "What he tells of the house",
+          "locator": "III ¶4 · III ¶17",
+          "note": "He describes nursing Kurtz twice and waiting for days during his absences. He recalls a woman speaking to Kurtz and pointing at him inside the house. He guesses why she was angry but admits he could not follow her speech.",
+          "refs": [2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=ivory", "label": "What he tells of the house" }
+          ]
+        },
+        {
+          "id": "trader/shore",
+          "place": "Inner Station",
+          "label": "The man in patches",
+          "locator": "II ¶33–35",
+          "note": "Through his glasses Marlow sees a man waving from the water’s edge. His attention shifts from the man’s bright patches to his warnings about the landing. The manager and armed agents head uphill while the trader comes aboard.",
+          "refs": [1]
+        },
+        {
+          "id": "trader/deck",
+          "place": "Steamer deck",
+          "label": "A promise of discretion",
+          "locator": "II ¶37 · III ¶20–22",
+          "note": "Marlow returns the annotated manual. Later the Russian says Kurtz ordered the attack to frighten the steamer away and asks Marlow to keep quiet. He leaves with the book and cartridges. He speaks of a waiting canoe. Marlow does not describe its departure.",
+          "refs": [1, 2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=order", "label": "A promise of discretion" }
+          ]
+        }
+      ],
+      "stops": ["The reed hut", "Hill house", "Inner Station", "Steamer deck"],
+      "major": true,
+      "refs": [1, 2, 4, 5]
+    },
+    {
+      "name": "The midnight search",
+      "note": "III ¶23–31. A lit cabin stands empty. A trail in the grass and a dash ahead of Kurtz take Marlow near the fires, then back aboard.",
+      "visits": [
+        {
+          "id": "night/rail",
+          "place": "Steamer deck",
+          "label": "Two sets of fires",
+          "locator": "III ¶23",
+          "note": "Marlow wakes after midnight. A fire on the hill lights up a corner of the house where the ivory is under guard. Through the trees he sees a separate glow from the camp and hears a drum.",
+          "refs": [2]
+        },
+        {
+          "id": "night/light",
+          "place": "The cabin",
+          "label": "The light is still on",
+          "locator": "III ¶23–24",
+          "note": "A sudden outcry breaks through the drumming and chant. A glance into the lighted cabin shows Kurtz missing. Marlow nearly calls for help, then decides to keep the disappearance to himself.",
+          "refs": [2]
+        },
+        {
+          "id": "night/landing",
+          "place": "Inner Station",
+          "label": "Past a sleeping agent",
+          "locator": "III ¶25–26",
+          "note": "An agent bundled in a coat sleeps on a chair close by. Marlow leaves him asleep and jumps ashore alone. He describes the decision as an act of loyalty but admits he still cannot explain it.",
+          "refs": [2]
+        },
+        {
+          "id": "night/dew",
+          "place": "Grass trail",
+          "label": "A semicircle in the dark",
+          "locator": "III ¶26–27",
+          "note": "A broad track in the dewy grass leads Marlow to infer that Kurtz crawled. He follows it at first, then runs in a wide arc to get ahead of a movement he is unsure he has even seen.",
+          "refs": [2]
+        },
+        {
+          "id": "night/meeting",
+          "place": "Forest edge",
+          "label": "Short of the nearest fire",
+          "locator": "III ¶28–29",
+          "note": "Kurtz gets to his feet as Marlow reaches him. The closest fire is within thirty yards. Fearing the sound of Kurtz’s voice, Marlow switches from threats to assurances about the reception he will get in Europe.",
+          "refs": [2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=search", "label": "Short of the nearest fire" }
+          ]
+        },
+        {
+          "id": "night/couch",
+          "place": "Steamer deck",
+          "label": "Back aboard",
+          "locator": "III ¶29–31",
+          "note": "Marlow has supported Kurtz down the hill with an arm around his neck. Once Kurtz lies on the couch, Marlow’s legs shake. By departure the men have moved Kurtz to the airier pilot-house.",
+          "refs": [2]
+        }
+      ],
+      "stops": ["Steamer deck", "The cabin", "Inner Station", "Grass trail", "Forest edge", "Steamer deck"],
+      "major": true,
+      "refs": [2, 5]
+    },
+    {
+      "name": "The voice on the return",
+      "note": "III ¶30–48, 87. From the open shutter to dinner by lamplight, then to a different vessel and the listener’s final view.",
+      "visits": [
+        {
+          "id": "voice/shutter",
+          "place": "Inner Station",
+          "label": "An open shutter",
+          "locator": "III ¶30–35",
+          "note": "Kurtz looks out from the pilot-house. The people answer the woman’s call. Seeing rifles come out, Marlow repeatedly pulls the whistle. She holds her ground and reaches towards the boat. Smoke cuts off his view.",
+          "refs": [2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=response", "label": "An open shutter" }
+          ]
+        },
+        {
+          "id": "voice/bends",
+          "place": "Downstream",
+          "label": "Recognition in Europe",
+          "locator": "III ¶36–38",
+          "note": "As one bend gives way to another, Kurtz imagines kings meeting him at railway stations. His talk of motives and future recognition outlasts his physical strength. Marlow can still hear a powerful voice.",
+          "refs": [2]
+        },
+        {
+          "id": "voice/papers",
+          "place": "Island repairs",
+          "label": "A voice for print",
+          "locator": "III ¶39",
+          "note": "After asking Marlow to keep the packet, Kurtz murmurs a broken phrase. Marlow wonders whether it comes from a speech or a newspaper. He remembers that Kurtz wanted to write for the press again.",
+          "refs": [2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=packet", "label": "A voice for print" }
+          ]
+        },
+        {
+          "id": "voice/candle",
+          "place": "The cabin",
+          "label": "What the candle reveals",
+          "locator": "III ¶40–43",
+          "note": "Kurtz says he is waiting in darkness although a candle stands near his eyes. Marlow describes a sudden change of expression. His account gives the repeated cry but no reply from Kurtz explaining its object.",
+          "refs": [2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=whisper", "label": "What the candle reveals" }
+          ]
+        },
+        {
+          "id": "voice/dinner",
+          "place": "Mess room",
+          "label": "An announcement",
+          "locator": "III ¶44–46",
+          "note": "Marlow extinguishes the candle before leaving. Across the table the manager watches him. When the attendant announces the death, the others rush out. Marlow stays by the lamp and never goes back to Kurtz.",
+          "refs": [2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=death", "label": "An announcement" }
+          ]
+        },
+        {
+          "id": "voice/ebb",
+          "place": "The Nellie",
+          "label": "The listener takes over",
+          "locator": "III ¶47–48 · III ¶87",
+          "note": "Marlow compares Kurtz’s cry with his own silence when he nearly died. After the drawing-room story, the Director speaks of the tide. The last view down the Thames belongs to the unnamed listener.",
+          "refs": [2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=ebb", "label": "The listener takes over" }
+          ]
+        }
+      ],
+      "stops": ["Inner Station", "Downstream", "Island repairs", "The cabin", "Mess room", "The Nellie"],
+      "major": true,
+      "refs": [2, 5]
     }
   ]
 }

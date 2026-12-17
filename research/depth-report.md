@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 311 | 448 | 116 | 181 | 151 | 222 | 154 |
+| Current inventory | 759 | 316 | 443 | 112 | 180 | 151 | 222 | 154 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 255 | 0 | 11 | 0 | 11 | 20 |
+| Current inventory | 250 | 0 | 10 | 0 | 11 | 20 |
 
 ## Family medians
 
@@ -33,7 +33,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 9 | 98 | 47 | 0 | 0 | 15 |
+| timeline | Current inventory | 163 | 9 | 99 | 48 | 0 | 0 | 15 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
@@ -41,7 +41,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
-| elevation | Current inventory | 62 | 9 | 45 | 0 | 0 | 0 | 6 |
+| elevation | Current inventory | 62 | 9 | 45 | 0 | 0 | 0 | 7 |
 | stars | Original cohort | 10 | 84 | 345 | 0 | 0 | 0 | 11 |
 | stars | Cold audit | 17 | 37 | 176 | 0 | 0 | 0 | 8 |
 | stars | Starting inventory | 17 | 37 | 176 | 0 | 0 | 0 | 8 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-290 sheets in 70 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+295 sheets in 72 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -130,6 +130,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `golden-ass` | 1 → 12 | 6 → 72 | 0 | 0 | 10 | 9 → 18 | 5 → 60 | 261 → 312 | 0 | Pass |
 | `golden-ass-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
 | `golden-ass-timeline` | 1 → 6 | 22 → 112 | 22 → 95 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
+| `heart-of-darkness` | 2 → 9 | 10 → 50 | 0 | 0 | 3 → 8 | 3 → 6 | 8 → 37 | 134 → 194 | 0 | Pass |
+| `heart-of-darkness-itinerary` | 0 | 0 | 0 | 10 | 0 | 3 → 6 | 0 | 0 | 0 | Pass |
+| `heart-of-darkness-timeline` | 1 → 6 | 39 → 112 | 39 → 62 | 0 | 0 | 3 → 6 | 0 | 0 | 0 | Pass |
 | `hierarchy` | 2 → 10 | 15 → 81 | 0 | 0 | 2 → 9 | 8 → 21 | 13 → 60 | 98 → 216 | 1 → 0 | Pass |
 | `hierarchy-kin` | 0 → 10 | 0 → 53 | 0 | 0 | 0 | 7 → 18 | 0 | 0 | 1 → 0 | Pass |
 | `hierarchy-timeline` | 2 → 9 | 28 → 177 | 28 → 90 | 0 | 0 | 7 → 20 | 0 | 0 | 1 → 0 | Pass |
@@ -303,6 +306,8 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `kojiki-land` | 2 → 17 | 8 → 98 | 0 | 0 | 0 | 2 → 41 | 6 → 81 | 283 → 643 | 0 | Pass |
 | `made-things` | 0 | 0 | 0 | 113 | 0 | 8 → 13 | 0 | 0 | 0 | Pass |
 | `made-things-land` | 3 → 18 | 6 → 116 | 0 | 0 | 0 | 2 → 51 | 3 → 95 | 337 → 1109 | 0 | Pass |
+| `open-window` | 3 → 8 | 9 → 41 | 0 | 0 | 0 | 1 → 7 | 6 → 33 | 354 → 1032 | 0 | Pass |
+| `open-window-testimony` | 0 | 0 | 0 | 8 → 9 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
 | `pedro-paramo` | 1 → 8 | 8 → 70 | 0 | 0 | 0 | 2 → 5 | 7 → 62 | 280 → 787 | 0 | Pass |
 | `pedro-paramo-testimony` | 0 | 0 | 0 | 8 | 0 | 2 → 5 | 0 | 0 | 0 | Pass |
 | `pillow-book` | 3 → 15 | 9 → 59 | 0 | 0 | 0 → 6 | 3 → 14 | 6 → 44 | 266 → 460 | 0 | Pass |

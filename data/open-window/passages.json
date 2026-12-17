@@ -1,20 +1,127 @@
 [
-  { "from": "Receiving room", "to": "Hall door", "via": [[299,591]], "mode": "land", "directed": true },
+  { "from": "Receiving room", "to": "Hall door", "via": [[299,637]], "mode": "land", "directed": true },
   {
     "from": "Hall door",
     "to": "Gravel drive",
     "via": [
-      [115, 627],
+      [90, 670],
       "turn",
-      [114, 790],
-      [178, 854],
-      [237, 880]
+      [84, 818],
+      [124, 874],
+      [155, 893]
     ],
     "mode": "land",
     "directed": true
   },
-  { "from": "Gravel drive", "to": "Front gate", "via": [[484,881]], "mode": "land", "directed": true },
+  { "from": "Gravel drive", "to": "Front gate", "via": [[245,895]], "mode": "land", "directed": true },
   { "from": "Lawn", "to": "French window", "via": ["threshold"], "mode": "land", "directed": true },
-  { "from": "French window", "to": "Receiving room", "via": [[551,590]], "mode": "land", "directed": true },
-  { "from": "Road", "to": "Hedge", "via": [[1000,879], [946,881]], "mode": "land", "directed": true }
+  { "from": "French window", "to": "Receiving room", "via": [[551,637]], "mode": "land", "directed": true },
+  { "from": "Road", "to": "Hedge", "via": [[494,894], [466,894]], "mode": "land", "directed": true },
+  {
+    "from": "Framton",
+    "to": "Introduction",
+    "via": [[382.6666666666667,251], [285.3333333333333,251]],
+    "directed": true
+  },
+  {
+    "from": "Introduction",
+    "to": "Vera",
+    "break": "Lines 1274–1279. The memory of his sister’s warning ends. The niece breaks the silence.",
+    "directed": true
+  },
+  { "from": "Vera", "to": "Framton", "via": [[537.3333333333334,252], [508.6666666666667,252]], "directed": true },
+  { "from": "Framton", "to": "Vera", "via": [[508.6666666666667,238], [537.3333333333334,238]], "directed": true },
+  {
+    "from": "Vera",
+    "to": "Open at the visit",
+    "via": [[607.6666666666666,252], [649.3333333333334,252]],
+    "directed": true
+  },
+  {
+    "from": "Open at the visit",
+    "to": "Departure",
+    "break": "Lines 1305–1309. The view gives way to Vera’s account of an earlier departure.",
+    "directed": true
+  },
+  { "from": "Departure", "to": "Moor", "via": [[968.6666666666666,235], [1070.3333333333333,235]], "directed": true },
+  { "from": "Moor", "to": "Bog", "via": [[1212.3333333333333,251], [1252.6666666666667,251]], "directed": true },
+  {
+    "from": "Bog",
+    "to": "Coat over arm",
+    "break": "Lines 1313–1321. Vera goes back to the start of the outing to supply details she attributes to her aunt.",
+    "directed": true
+  },
+  {
+    "from": "Coat over arm",
+    "to": "Open at the visit",
+    "break": "Lines 1322–1326. Vera breaks off while imagining a return through the very window she has shown him.",
+    "directed": true
+  },
+  {
+    "from": "Hostess",
+    "to": "Receiving room",
+    "via": [[340.6666666666667,650], [380.3333333333333,650]],
+    "directed": true
+  },
+  {
+    "from": "Receiving room",
+    "to": "French window",
+    "via": [[516.3333333333334,651], [612.6666666666666,651]],
+    "directed": true
+  },
+  {
+    "from": "French window",
+    "to": "Lawn",
+    "via": [[822.6666666666666,651], [936.3333333333334,651]],
+    "directed": true
+  },
+  { "from": "Lawn", "to": "Receiving room", "via": [[840,634], [630,634]], "directed": true },
+  {
+    "from": "Receiving room",
+    "to": "Hostess",
+    "via": [[380.3333333333333,636], [340.6666666666667,636]],
+    "directed": true
+  },
+  {
+    "from": "Receiving room",
+    "to": "Niece",
+    "via": [[462.3333333333333,638], [504.6666666666667,638]],
+    "directed": true
+  },
+  { "from": "Niece", "to": "French window", "via": [[601,637], [655,637]], "directed": true },
+  {
+    "from": "French window",
+    "to": "Three guns",
+    "via": [[746.3333333333334,636], [783.6666666666666,636]],
+    "directed": true
+  },
+  { "from": "Three guns", "to": "White coat", "via": [[856,637], [891,637]], "directed": true },
+  {
+    "from": "White coat",
+    "to": "Spaniel",
+    "via": [[1000.6666666666666,633], [1075.3333333333333,633]],
+    "directed": true
+  },
+  { "from": "Spaniel", "to": "Lawn", "via": [[1116.6666666666667,651], [1083.3333333333333,651]], "directed": true },
+  { "from": "Newcomer", "to": "Aunt", "via": [[833,891], [743,891]], "directed": true },
+  { "from": "Aunt", "to": "Empty seat", "via": [[676.3333333333334,907], [699.6666666666666,907]], "directed": true },
+  {
+    "from": "Empty seat",
+    "to": "Vera speaks",
+    "via": [[752.3333333333334,907], [781.6666666666666,907]],
+    "directed": true
+  },
+  {
+    "from": "Vera speaks",
+    "to": "Pack",
+    "break": "Lines 1389–1391. The pack belongs to the tale Vera tells after Framton has left.",
+    "directed": true
+  },
+  { "from": "Pack", "to": "Ganges graveyard", "via": [[1148,908], [1190,908]], "directed": true },
+  {
+    "from": "Ganges graveyard",
+    "to": "Vera speaks",
+    "break": "Lines 1393–1395. Vera draws a moral about nerves. The narrator has the last word.",
+    "directed": true
+  }
 ]

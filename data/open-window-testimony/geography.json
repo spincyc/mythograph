@@ -1,35 +1,227 @@
 {
   "chart": "diagram",
-  "note": "At dusk a brown spaniel comes into view. Framton has already heard that a dog went missing. After his flight Vera makes the dog the reason he ran. Follow the accounts in speaking order. The broken lines from Vera mark what she attributes to others. The last story has an audience but no recorded reply.",
-  "sources": ["https://www.gutenberg.org/cache/epub/269/pg269.txt"],
+  "note": "At dusk a brown spaniel comes into view. Framton has already heard that a dog went missing. After his flight Vera makes the dog the reason he ran. Follow the accounts in speaking order, including his sister’s remembered warning. Broken links from Vera flag the stories she attributes to other people. The last story has an audience but no recorded reply.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/269/pg269.txt",
+    "Saki, “The Open Window”, Beasts and Super-Beasts (John Lane, 1914), p. 50 · A niece of fifteen and a sister’s proposed remedy for isolation · PG 269, ll. 1256–1274",
+    "Saki, “The Open Window”, Beasts and Super-Beasts (John Lane, 1914), p. 51 · The letter, the rectory, the two dates and the view onto the lawn · PG 269, ll. 1274–1303",
+    "Saki, “The Open Window”, Beasts and Super-Beasts (John Lane, 1914), p. 52 · The caller’s objection and Vera’s account of the bog, coat and song · PG 269, ll. 1305–1324",
+    "Saki, “The Open Window”, Beasts and Super-Beasts (John Lane, 1914), p. 53 · The shudder, Mrs Sappleton’s entrance, the carpets and the anniversary · PG 269, ll. 1326–1351",
+    "Saki, “The Open Window”, Beasts and Super-Beasts (John Lane, 1914), p. 54 · The doctors, the turn in the chair, the approaching party and the refrain · PG 269, ll. 1351–1376",
+    "Saki, “The Open Window”, Beasts and Super-Beasts (John Lane, 1914), p. 55 · The cyclist, the man entering by the window, the grave and the narrator’s verdict · PG 269, ll. 1376–1395"
+  ],
   "archetype": "testimony",
   "kicker": "Saki · The Open Window",
-  "edition": "Beasts and Super-Beasts · John Lane, 1914",
+  "edition": "Beasts and Super-Beasts · John Lane, 1914 · pp. 50–55",
   "subtitle": "Who can challenge Vera’s second tale?",
+  "dynamic": {
+    "defaultMode": "all",
+    "clickAction": "trace",
+    "modes": [
+      { "id": "all", "label": "The visit" },
+      { "id": "firsthand-only", "label": "Direct testimony" },
+      { "id": "disputed-highlight", "label": "Vera’s two claims" },
+      { "id": "channel-trace", "label": "Copies (none recorded)" }
+    ],
+    "lenses": [
+      { "id": "all", "label": "Everyone" },
+      { "id": "sibling", "label": "His sister", "group": "Voices" },
+      { "id": "framton", "label": "Framton", "group": "Voices" },
+      { "id": "vera", "label": "Vera", "group": "Voices" },
+      { "id": "aunt", "label": "Mrs Sappleton", "group": "Voices" },
+      { "id": "bearer", "label": "Coat bearer", "group": "Voices" },
+      { "id": "household", "label": "Household", "group": "Voices" },
+      { "id": "advice", "label": "The sister’s warning", "group": "Accounts" },
+      { "id": "visit", "label": "A letter and a visit", "group": "Accounts" },
+      { "id": "loss", "label": "Vera’s first tale", "group": "Accounts" },
+      { "id": "carpets", "label": "Her aunt’s greeting", "group": "Accounts" },
+      { "id": "health", "label": "The doctors’ advice", "group": "Accounts" },
+      { "id": "return", "label": "The view at dusk", "group": "Accounts" },
+      { "id": "absence", "label": "The newcomer’s question", "group": "Accounts" },
+      { "id": "dogs", "label": "Vera’s second tale", "group": "Accounts" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "In story order",
+      "min": 0,
+      "max": 17,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "The whole visit",
+      "stops": [
+        {
+          "id": "warning",
+          "value": 0,
+          "label": "ll. 1268–1272 · His sister",
+          "detail": "His sister fears he will shut himself away in the country. She promises introductions."
+        },
+        {
+          "id": "inquiry",
+          "value": 1,
+          "label": "ll. 1278–1279 · Vera",
+          "detail": "After a silence the niece asks how well he knows the people nearby."
+        },
+        {
+          "id": "sister",
+          "value": 2,
+          "label": "ll. 1281–1293 · Framton",
+          "detail": "His sister stayed about four years ago. He knows only his hostess’s name and address."
+        },
+        {
+          "id": "date",
+          "value": 3,
+          "label": "ll. 1295–1296 · Vera",
+          "detail": "Vera dates the loss after the sister’s stay, picking up Framton’s own words."
+        },
+        {
+          "id": "warmth",
+          "value": 4,
+          "label": "ll. 1301–1306 · Framton",
+          "detail": "He mentions the warmth and asks what connects the open window to a tragedy."
+        },
+        {
+          "id": "bog",
+          "value": 5,
+          "label": "ll. 1308–1324 · Vera",
+          "detail": "Vera puts the loss three years back. She says her aunt still waits for three men and a spaniel."
+        },
+        {
+          "id": "shudder",
+          "value": 6,
+          "label": "ll. 1322–1326 · Vera",
+          "detail": "After imagining a return through the window, Vera stops short with a shudder."
+        },
+        {
+          "id": "heard",
+          "value": 7,
+          "label": "ll. 1326–1332 · Framton",
+          "detail": "Asked if Vera has amused him, the visitor tells her aunt he found her interesting."
+        },
+        {
+          "id": "mud",
+          "value": 8,
+          "label": "ll. 1334–1338 · Mrs Sappleton",
+          "detail": "The hunters will be home soon and will spoil her carpets."
+        },
+        {
+          "id": "anniversary",
+          "value": 9,
+          "label": "ll. 1340–1347 · Framton",
+          "detail": "He tries to change the subject. He thinks he has called on the anniversary."
+        },
+        {
+          "id": "rest",
+          "value": 10,
+          "label": "ll. 1349–1354 · Framton",
+          "detail": "He reports orders to avoid excitement and exertion, then turns to diet."
+        },
+        {
+          "id": "yawn",
+          "value": 11,
+          "label": "ll. 1356–1358 · Mrs Sappleton",
+          "detail": "Mrs Sappleton substitutes a brief reply for a yawn. Something else takes her attention."
+        },
+        {
+          "id": "tea",
+          "value": 12,
+          "label": "ll. 1360–1361 · Mrs Sappleton",
+          "detail": "The party is in time for tea. Mrs Sappleton exclaims at the mud."
+        },
+        {
+          "id": "look",
+          "value": 13,
+          "label": "ll. 1363–1372 · Framton",
+          "detail": "He turns from Vera’s horrified face to three men and a brown spaniel on the lawn."
+        },
+        {
+          "id": "flight",
+          "value": 14,
+          "label": "ll. 1373–1379 · Framton",
+          "detail": "A young voice sings. Framton flees through the hall door and down the drive."
+        },
+        {
+          "id": "question",
+          "value": 15,
+          "label": "ll. 1381–1383 · Coat bearer",
+          "detail": "The man enters by the window. Most of the mud has dried. Who ran away?"
+        },
+        {
+          "id": "ghost",
+          "value": 16,
+          "label": "ll. 1385–1387 · Mrs Sappleton",
+          "detail": "She names Framton and says he acted as though he had seen a ghost."
+        },
+        {
+          "id": "cemetery",
+          "value": 17,
+          "label": "ll. 1389–1393 · Vera",
+          "detail": "Vera says Framton feared dogs after a pack kept him in a grave overnight. She blames the spaniel."
+        }
+      ]
+    },
+    "presets": [
+      {
+        "id": "before-her-aunt",
+        "label": "Before the hostess arrives",
+        "step": 6,
+        "lens": "vera",
+        "note": "Only the niece and caller take part in the conversation up to this point. Look for the interval the sister’s visit leaves Vera."
+      },
+      {
+        "id": "sighting",
+        "label": "Framton turns",
+        "step": 13,
+        "focusId": "look",
+        "note": "Compare the arm and the shoulders. The announcement and Vera’s look precede the sight of the coat."
+      },
+      {
+        "id": "vacant-chair",
+        "label": "The missing reply",
+        "step": 17,
+        "lens": "household",
+        "focusId": "cemetery",
+        "note": "The people left in the room are addressed. Saki gives the narrator the last word and leaves their response open."
+      },
+      {
+        "id": "two-stories",
+        "label": "Two audiences",
+        "mode": "disputed-highlight",
+        "note": "Follow the two broken lines. At first the aunt is Vera’s supposed source. Later the absent caller takes that part."
+      }
+    ]
+  },
   "spec": {
     "title": "One spaniel, two audiences",
     "work": "The Open Window",
     "colophon": "Follow Framton to his last turn. The household hears the cemetery story after he leaves.",
     "propositions": [
       {
+        "id": "advice-claim",
+        "key": "advice-claim",
+        "label": "A cure by calls",
+        "evidence": "primary",
+        "locator": "ll. 1259–1276",
+        "refs": [0, 1, 2],
+        "summary": "ll. 1259–1276 · Framton’s sister expects his health to suffer if he spends his time alone. He already doubts that visiting strangers will help."
+      },
+      {
         "id": "visit-claim",
         "key": "visit-claim",
         "label": "About four years",
         "evidence": "primary",
         "locator": "ll. 1278–1296",
-        "refs": [0],
-        "note": "His sister stayed about four years ago. Framton knows little beyond the name and address. Vera puts the tragedy three years back.",
-        "summary": "ll. 1278–1296 · His sister stayed about four years ago. Framton knows little beyond the name and address. Vera puts the tragedy three years back."
+        "refs": [0, 2],
+        "summary": "ll. 1278–1296 · Vera can date the supposed loss after the last time Framton’s sister stayed at the rectory."
       },
       {
         "id": "loss-claim",
         "key": "loss-claim",
         "label": "A spaniel lost",
         "evidence": "disputed",
-        "locator": "ll. 1308–1324",
-        "refs": [0],
-        "note": "Vera tells Framton that three men vanished in a bog. A little brown spaniel went missing with them. She attributes the details of their departure to her aunt.",
-        "summary": "ll. 1308–1324 · Vera tells Framton that three men vanished in a bog. A little brown spaniel went missing with them. She attributes the details of their departure to her aunt."
+        "locator": "ll. 1295–1326",
+        "refs": [0, 2, 3, 4],
+        "summary": "ll. 1295–1326 · Vera says a bog swallowed her aunt’s husband and two brothers. She adds the missing dog when she describes her aunt’s hopes."
       },
       {
         "id": "carpets-claim",
@@ -37,9 +229,17 @@
         "label": "Mud on the carpets",
         "evidence": "primary",
         "locator": "ll. 1334–1347",
-        "refs": [0],
-        "note": "Mrs Sappleton expects her husband and brothers back from shooting. The window is their usual way in. She worries about mud on her carpets.",
-        "summary": "ll. 1334–1347 · Mrs Sappleton expects her husband and brothers back from shooting. The window is their usual way in. She worries about mud on her carpets."
+        "refs": [0, 4],
+        "summary": "ll. 1334–1347 · Mrs Sappleton expects her husband and brothers home by their usual entrance after a day’s shooting."
+      },
+      {
+        "id": "health-claim",
+        "key": "health-claim",
+        "label": "Complete rest",
+        "evidence": "primary",
+        "locator": "ll. 1349–1358",
+        "refs": [0, 4, 5],
+        "summary": "ll. 1349–1358 · Framton says the doctors agree about avoiding excitement and strenuous exercise but disagree about diet."
       },
       {
         "id": "return-claim",
@@ -47,9 +247,8 @@
         "label": "A spaniel in sight",
         "evidence": "primary",
         "locator": "ll. 1360–1379",
-        "refs": [0],
-        "note": "The hostess announces the party. Framton turns from Vera to the lawn. Three armed men draw near with a tired brown spaniel. A voice sings and Framton bolts.",
-        "summary": "ll. 1360–1379 · The hostess announces the party. Framton turns from Vera to the lawn. Three armed men draw near with a tired brown spaniel. A voice sings and Framton bolts."
+        "refs": [0, 5, 6],
+        "summary": "ll. 1360–1379 · Three figures with guns approach the window. One carries a white coat. A tired brown spaniel follows. A young voice sings."
       },
       {
         "id": "absence-claim",
@@ -57,9 +256,8 @@
         "label": "A guest gone",
         "evidence": "primary",
         "locator": "ll. 1381–1387",
-        "refs": [0],
-        "note": "The man in the white coat asks who fled. Mrs Sappleton can name the guest. She has no farewell from him to report.",
-        "summary": "ll. 1381–1387 · The man in the white coat asks who fled. Mrs Sappleton can name the guest. She has no farewell from him to report."
+        "refs": [0, 6],
+        "summary": "ll. 1381–1387 · The man entering by the window saw someone flee. His need for a name leaves Mrs Sappleton to introduce the visitor in his absence."
       },
       {
         "id": "dogs-claim",
@@ -67,12 +265,21 @@
         "label": "The spaniel blamed",
         "evidence": "disputed",
         "locator": "ll. 1389–1395",
-        "refs": [0],
-        "note": "Vera now makes the spaniel explain the stranger’s departure. Only her account puts a pack of dogs over a grave by the Ganges.",
-        "summary": "ll. 1389–1395 · Vera now makes the spaniel explain the stranger’s departure. Only her account puts a pack of dogs over a grave by the Ganges."
+        "refs": [0, 6],
+        "summary": "ll. 1389–1395 · Vera says that Framton confessed a fear of dogs and suggests the spaniel caused his flight."
       }
     ],
     "carriers": [
+      {
+        "id": "advice",
+        "label": "The sister’s warning",
+        "medium": "Recalled speech",
+        "contentKey": "advice-claim",
+        "evidence": "primary",
+        "locator": "ll. 1259–1276",
+        "refs": [0, 1, 2],
+        "note": "The narrator goes back to the sister’s words before Framton left. The letters she promised have brought him to a house where he must wait with a girl of fifteen."
+      },
       {
         "id": "visit",
         "label": "A letter and a visit",
@@ -80,8 +287,8 @@
         "contentKey": "visit-claim",
         "evidence": "primary",
         "locator": "ll. 1278–1296",
-        "refs": [0],
-        "note": "His sister stayed about four years ago. Framton knows little beyond the name and address. Vera puts the tragedy three years back."
+        "refs": [0, 2],
+        "note": "Two questions establish how little the caller knows. He mentions his sister’s stay and admits that he knows only a name and address. His speculation about widowhood stays private."
       },
       {
         "id": "loss",
@@ -89,9 +296,9 @@
         "medium": "The moor",
         "contentKey": "loss-claim",
         "evidence": "disputed",
-        "locator": "ll. 1308–1324",
-        "refs": [0],
-        "note": "Vera tells Framton that three men vanished in a bog. A little brown spaniel went missing with them. She attributes the details of their departure to her aunt."
+        "locator": "ll. 1295–1326",
+        "refs": [0, 2, 3, 4],
+        "note": "The niece claims to be passing on her aunt’s memories of the shooting party. The wet summer, the absence of bodies and the habit of waiting until dusk all reach Framton through Vera."
       },
       {
         "id": "carpets",
@@ -100,8 +307,18 @@
         "contentKey": "carpets-claim",
         "evidence": "primary",
         "locator": "ll. 1334–1347",
-        "refs": [0],
-        "note": "Mrs Sappleton expects her husband and brothers back from shooting. The window is their usual way in. She worries about mud on her carpets."
+        "refs": [0, 4],
+        "note": "The hostess names snipe and the marshes, fears for her carpets and talks about the prospects for winter duck. The guest notices how often her gaze strays past him."
+      },
+      {
+        "id": "health",
+        "label": "The doctors’ advice",
+        "medium": "Framton’s account",
+        "contentKey": "health-claim",
+        "evidence": "primary",
+        "locator": "ll. 1349–1358",
+        "refs": [0, 4, 5],
+        "note": "A change of subject gives the visitor a chance to hold forth about his health. The narrator comments on his estimate of strangers’ interest. The hostess barely suppresses a yawn."
       },
       {
         "id": "return",
@@ -110,8 +327,8 @@
         "contentKey": "return-claim",
         "evidence": "primary",
         "locator": "ll. 1360–1379",
-        "refs": [0],
-        "note": "The hostess announces the party. Framton turns from Vera to the lawn. Three armed men draw near with a tired brown spaniel. A voice sings and Framton bolts."
+        "refs": [0, 5, 6],
+        "note": "The announcement, Vera’s expression, the turn in the chair and the view follow in that order. The narration follows Framton out to the gate without supplying a reason for his flight."
       },
       {
         "id": "absence",
@@ -120,8 +337,8 @@
         "contentKey": "absence-claim",
         "evidence": "primary",
         "locator": "ll. 1381–1387",
-        "refs": [0],
-        "note": "The man in the white coat asks who fled. Mrs Sappleton can name the guest. She has no farewell from him to report."
+        "refs": [0, 6],
+        "note": "He gives his verdict on the mud before he asks his question. Mrs Sappleton remembers the talk about illness and the missing goodbye. She likens the effect on him to a fright."
       },
       {
         "id": "dogs",
@@ -130,14 +347,40 @@
         "contentKey": "dogs-claim",
         "evidence": "disputed",
         "locator": "ll. 1389–1395",
-        "refs": [0],
-        "note": "Vera now makes the spaniel explain the stranger’s departure. Only her account puts a pack of dogs over a grave by the Ganges."
+        "refs": [0, 6],
+        "note": "The niece describes a chase by a pack, an unnamed cemetery near the Ganges and a night in an open grave. She gives the people left in the room a story that the departed guest cannot challenge."
       }
     ],
     "actions": [
       {
-        "id": "sister",
+        "id": "warning",
         "order": 1,
+        "actor": "His sister",
+        "kind": "report",
+        "carrier": "advice",
+        "recipient": "Framton",
+        "claim": "His sister fears he will shut himself away in the country. She promises introductions.",
+        "transmission": "direct",
+        "evidence": "primary",
+        "locator": "ll. 1268–1272",
+        "refs": [0, 1]
+      },
+      {
+        "id": "inquiry",
+        "order": 2,
+        "actor": "Vera",
+        "kind": "report",
+        "carrier": "visit",
+        "recipient": "Framton",
+        "claim": "After a silence the niece asks how well he knows the people nearby.",
+        "transmission": "direct",
+        "evidence": "primary",
+        "locator": "ll. 1278–1279",
+        "refs": [0, 2]
+      },
+      {
+        "id": "sister",
+        "order": 3,
         "actor": "Framton",
         "kind": "report",
         "carrier": "visit",
@@ -146,12 +389,11 @@
         "transmission": "direct",
         "evidence": "primary",
         "locator": "ll. 1281–1293",
-        "refs": [0],
-        "note": "His sister stayed about four years ago. He knows only his hostess’s name and address."
+        "refs": [0, 2]
       },
       {
         "id": "date",
-        "order": 2,
+        "order": 4,
         "actor": "Vera",
         "kind": "hear",
         "carrier": "visit",
@@ -159,12 +401,24 @@
         "transmission": "direct",
         "evidence": "primary",
         "locator": "ll. 1295–1296",
-        "refs": [0],
-        "note": "Vera dates the loss after the sister’s stay, picking up Framton’s own words."
+        "refs": [0, 2]
+      },
+      {
+        "id": "warmth",
+        "order": 5,
+        "actor": "Framton",
+        "kind": "report",
+        "carrier": "loss",
+        "recipient": "Vera",
+        "claim": "He mentions the warmth and asks what connects the open window to a tragedy.",
+        "transmission": "direct",
+        "evidence": "primary",
+        "locator": "ll. 1301–1306",
+        "refs": [0, 2, 3]
       },
       {
         "id": "bog",
-        "order": 3,
+        "order": 6,
         "actor": "Vera",
         "kind": "report",
         "carrier": "loss",
@@ -172,13 +426,24 @@
         "claim": "Vera puts the loss three years back. She says her aunt still waits for three men and a spaniel.",
         "transmission": "hearsay",
         "evidence": "disputed",
-        "locator": "ll. 1295–1296, 1308–1324",
-        "refs": [0],
-        "note": "Vera puts the loss three years back. She says her aunt still waits for three men and a spaniel."
+        "locator": "ll. 1308–1324",
+        "refs": [0, 3]
+      },
+      {
+        "id": "shudder",
+        "order": 7,
+        "actor": "Vera",
+        "kind": "act",
+        "carrier": "loss",
+        "claim": "After imagining a return through the window, Vera stops short with a shudder.",
+        "transmission": "direct",
+        "evidence": "primary",
+        "locator": "ll. 1322–1326",
+        "refs": [0, 3, 4]
       },
       {
         "id": "heard",
-        "order": 4,
+        "order": 8,
         "actor": "Framton",
         "kind": "hear",
         "carrier": "loss",
@@ -186,12 +451,11 @@
         "transmission": "direct",
         "evidence": "primary",
         "locator": "ll. 1326–1332",
-        "refs": [0],
-        "note": "Asked if Vera has amused him, the visitor tells her aunt he found her interesting."
+        "refs": [0, 4]
       },
       {
         "id": "mud",
-        "order": 5,
+        "order": 9,
         "actor": "Mrs Sappleton",
         "kind": "report",
         "carrier": "carpets",
@@ -200,12 +464,11 @@
         "transmission": "direct",
         "evidence": "primary",
         "locator": "ll. 1334–1338",
-        "refs": [0],
-        "note": "The hunters will be home soon and will spoil her carpets."
+        "refs": [0, 4]
       },
       {
         "id": "anniversary",
-        "order": 6,
+        "order": 10,
         "actor": "Framton",
         "kind": "act",
         "carrier": "loss",
@@ -213,25 +476,60 @@
         "transmission": "direct",
         "evidence": "primary",
         "locator": "ll. 1340–1347",
-        "refs": [0],
-        "note": "He tries to change the subject. He thinks he has called on the anniversary."
+        "refs": [0, 4]
+      },
+      {
+        "id": "rest",
+        "order": 11,
+        "actor": "Framton",
+        "kind": "report",
+        "carrier": "health",
+        "recipient": "Mrs Sappleton",
+        "claim": "He reports orders to avoid excitement and exertion, then turns to diet.",
+        "transmission": "direct",
+        "evidence": "primary",
+        "locator": "ll. 1349–1354",
+        "refs": [0, 4, 5]
+      },
+      {
+        "id": "yawn",
+        "order": 12,
+        "actor": "Mrs Sappleton",
+        "kind": "act",
+        "carrier": "health",
+        "claim": "Mrs Sappleton substitutes a brief reply for a yawn. Something else takes her attention.",
+        "transmission": "direct",
+        "evidence": "primary",
+        "locator": "ll. 1356–1358",
+        "refs": [0, 5]
+      },
+      {
+        "id": "tea",
+        "order": 13,
+        "actor": "Mrs Sappleton",
+        "kind": "report",
+        "carrier": "return",
+        "claim": "The party is in time for tea. Mrs Sappleton exclaims at the mud.",
+        "transmission": "direct",
+        "evidence": "primary",
+        "locator": "ll. 1360–1361",
+        "refs": [0, 5]
       },
       {
         "id": "look",
-        "order": 7,
+        "order": 14,
         "actor": "Framton",
         "kind": "act",
         "carrier": "return",
         "claim": "He turns from Vera’s horrified face to three men and a brown spaniel on the lawn.",
         "transmission": "direct",
         "evidence": "primary",
-        "locator": "ll. 1360–1372",
-        "refs": [0],
-        "note": "He turns from Vera’s horrified face to three men and a brown spaniel on the lawn."
+        "locator": "ll. 1363–1372",
+        "refs": [0, 5]
       },
       {
         "id": "flight",
-        "order": 8,
+        "order": 15,
         "actor": "Framton",
         "kind": "act",
         "carrier": "return",
@@ -239,26 +537,24 @@
         "transmission": "direct",
         "evidence": "primary",
         "locator": "ll. 1373–1379",
-        "refs": [0],
-        "note": "A young voice sings. Framton flees through the hall door and down the drive."
+        "refs": [0, 5, 6]
       },
       {
         "id": "question",
-        "order": 9,
+        "order": 16,
         "actor": "Coat bearer",
         "kind": "report",
         "carrier": "absence",
         "recipient": "Mrs Sappleton",
-        "claim": "Coming in through the window, the man asks who ran away.",
+        "claim": "The man enters by the window. Most of the mud has dried. Who ran away?",
         "transmission": "direct",
         "evidence": "primary",
         "locator": "ll. 1381–1383",
-        "refs": [0],
-        "note": "Coming in through the window, the man asks who ran away."
+        "refs": [0, 6]
       },
       {
         "id": "ghost",
-        "order": 10,
+        "order": 17,
         "actor": "Mrs Sappleton",
         "kind": "report",
         "carrier": "absence",
@@ -267,12 +563,11 @@
         "transmission": "direct",
         "evidence": "primary",
         "locator": "ll. 1385–1387",
-        "refs": [0],
-        "note": "She names Framton and says he acted as though he had seen a ghost."
+        "refs": [0, 6]
       },
       {
         "id": "cemetery",
-        "order": 11,
+        "order": 18,
         "actor": "Vera",
         "kind": "report",
         "carrier": "dogs",
@@ -281,44 +576,50 @@
         "transmission": "hearsay",
         "evidence": "disputed",
         "locator": "ll. 1389–1393",
-        "refs": [0],
-        "note": "Vera says Framton feared dogs after a pack kept him in a grave overnight. She blames the spaniel."
+        "refs": [0, 6]
       }
     ],
     "witnesses": [
       {
+        "id": "sibling",
+        "name": "His sister",
+        "locator": "ll. 1268–1276, 1281–1283",
+        "refs": [0, 1, 2],
+        "note": "ll. 1268–1276, 1281–1283 · She knew people in the district and offered introductions. Only Framton tells Vera when and where she stayed."
+      },
+      {
         "id": "framton",
         "name": "Framton",
         "locator": "ll. 1281–1293, 1344–1347, 1376–1379",
-        "refs": [0],
+        "refs": [0, 2, 4, 5, 6],
         "note": "ll. 1281–1293, 1344–1347, 1376–1379 · The guest speaks of his sister’s visit. Later he thinks in terms of the anniversary. His flight ends his part in the conversation."
       },
       {
         "id": "vera",
         "name": "Vera",
         "locator": "ll. 1295–1326, 1389–1395",
-        "refs": [0],
+        "refs": [0, 2, 3, 4, 6],
         "note": "ll. 1295–1326, 1389–1395 · Vera gives a different explanation of the dog to each audience. Saki’s closing line credits her with an unusual speed of invention."
       },
       {
         "id": "aunt",
         "name": "Mrs Sappleton",
         "locator": "ll. 1326–1338, 1385–1387",
-        "refs": [0],
+        "refs": [0, 4, 6],
         "note": "ll. 1326–1338, 1385–1387 · The hostess arrives after the bog story. She expects her family home and later describes the caller’s abrupt departure."
       },
       {
         "id": "bearer",
         "name": "Coat bearer",
         "locator": "ll. 1381–1383",
-        "refs": [0],
+        "refs": [0, 6],
         "note": "ll. 1381–1383 · He saw a man run away and wants a name. His greeting suggests the husband, though the narrator identifies him by his coat."
       },
       {
         "id": "household",
         "name": "Household",
         "locator": "ll. 1389–1395",
-        "refs": [0],
+        "refs": [0, 6],
         "note": "ll. 1389–1395 · The people left behind are the audience for Vera’s new story. No reply follows."
       }
     ],
@@ -330,7 +631,7 @@
         "speaker": "Vera and the narrator",
         "status": "attested",
         "locator": "ll. 1319–1321, 1369–1372",
-        "refs": [0],
+        "refs": [0, 3, 5],
         "note": "Vera puts a white coat over an arm. One man returns with it over his shoulders. The two moments differ."
       },
       {
@@ -340,7 +641,7 @@
         "speaker": "Vera",
         "status": "inferred",
         "locator": "ll. 1320–1322, 1373–1374",
-        "refs": [0],
+        "refs": [0, 3, 5],
         "note": "Vera names Ronnie. The young voice at dusk adds a few words to the refrain and goes unnamed."
       },
       {
@@ -350,7 +651,7 @@
         "speaker": "Narrator",
         "status": "attested",
         "locator": "ll. 1376–1379",
-        "refs": [0],
+        "refs": [0, 5, 6],
         "note": "A cyclist has to steer into the hedge to miss Framton."
       },
       {
@@ -360,7 +661,7 @@
         "speaker": "Vera",
         "status": "disputed",
         "locator": "ll. 1363–1372, 1389–1393",
-        "refs": [0],
+        "refs": [0, 5, 6],
         "note": "Framton feels a chill of fear before he looks outside. Only Vera says that he confessed a fear of dogs."
       },
       {
@@ -370,9 +671,13 @@
         "speaker": "Narrator",
         "status": "unknown",
         "locator": "ll. 1389–1395",
-        "refs": [0],
+        "refs": [0, 6],
         "note": "Framton has gone. Saki remarks on Vera’s quick invention. The story ends before any reply."
       }
+    ],
+    "bookmarkStepIds": [
+      "sister", "date", "bog", "heard", "mud", "anniversary", "look", "flight", "question", "ghost", "cemetery",
+      "warning", "inquiry", "warmth", "shudder", "rest", "yawn", "tea"
     ]
   }
 }

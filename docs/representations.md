@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,718 events and 1543 links each have a locator and at least one source. The 77 genealogies have 2609 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5118 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,741 events and 1543 links each have a locator and at least one source. The 77 genealogies have 2609 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5118 indexed stops.
 
 <!-- /guide -->
 
@@ -148,7 +148,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Great Gatsby | [warp · narrative · 23](../data/gatsby-shandy-timeline/geography.json) | — | [board · Who was at the wheel?](../data/gatsby-shandy/map.json) | — |
 | The Golden Ass | [chronicle · 95](../data/golden-ass-timeline/geography.json) | — | [itinerary · Who feeds the ass?](../data/golden-ass-itinerary/map.json) | — |
 | Gulliver’s Travels | [chronicle · 45](../data/gulliver-timeline/geography.json) | — | [itinerary · Twice at Maldonada](../data/gulliver-itinerary/map.json) | — |
-| Heart of Darkness | [chronicle · 39](../data/heart-of-darkness-timeline/geography.json) | — | [itinerary · Ten days below the rapids](../data/heart-of-darkness-itinerary/map.json) | — |
+| Heart of Darkness | [chronicle · 62](../data/heart-of-darkness-timeline/geography.json) | — | [itinerary · Ten days below the rapids](../data/heart-of-darkness-itinerary/map.json) | — |
 | Histories | [chronicle · 21](../data/herodotus-timeline/geography.json) | — | [itinerary · The army divides](../data/herodotus-itinerary/map.json) | — |
 | Hierarchy | [chronicle · 90](../data/hierarchy-timeline/geography.json) | [38 / 1 / 28](../data/hierarchy-kin/geography.json) | [board · Vis and Callidus](../data/hierarchy-witnesses/map.json) | — |
 | Ibn Battuta, Travels | [chronicle · 15](../data/ibn-battuta-timeline/geography.json) | — | [itinerary · How long did he stay?](../data/ibn-battuta-itinerary/map.json) | — |

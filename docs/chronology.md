@@ -2,7 +2,7 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,718 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,741 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
 The reader’s **Links** view lets you inspect 1543 connections, including 253 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
@@ -100,7 +100,7 @@ The reader’s **Links** view lets you inspect 1543 connections, including 253 j
 | [The Great Gatsby](#gatsby-shandy) | warp · narrative | 1 book | 23 | 4 |
 | [The Golden Ass](#golden-ass) | chronicle | 1 book | 95 | 13 |
 | [Gulliver’s Travels](#gulliver) | chronicle | 1 book | 45 | 8 |
-| [Heart of Darkness](#heart-of-darkness) | chronicle | 1 book | 39 | 7 |
+| [Heart of Darkness](#heart-of-darkness) | chronicle | 1 book | 62 | 7 |
 | [Histories](#herodotus) | chronicle | 1 book | 21 | 4 |
 | [Hierarchy](#hierarchy) | chronicle | 2 books | 90 | 5 |
 | [Ibn Battuta, Travels](#ibn-battuta) | chronicle | 1 book | 15 | 7 |
@@ -1033,7 +1033,7 @@ The two-month ascent ends in the summary at II ¶4 and again in the sighting at 
 
 The intervals show reading order alone. The woman’s call and its answer go untranslated. The Russian supplies the accusation against Kurtz. Marlow alone reports the cabin whisper and his reply to the Intended.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0001>) · [Source 2](<https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0002>) · [Source 3](<https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0003>)
+[Source 1](<https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0001>) · [Source 2](<https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0002>) · [Source 3](<https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0003>) · [Source 4](<https://en.wikisource.org/wiki/Youth:_a_Narrative,_and_Two_Other_Stories/Heart_of_Darkness/Section_1>) · [Source 5](<https://en.wikisource.org/wiki/Youth:_a_Narrative,_and_Two_Other_Stories/Heart_of_Darkness/Section_2>) · [Source 6](<https://en.wikisource.org/wiki/Youth:_a_Narrative,_and_Two_Other_Stories/Heart_of_Darkness/Section_3>)
 
 <a id="herodotus"></a>
 ## [Histories](../data/herodotus-timeline/geography.json)

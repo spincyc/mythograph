@@ -30,9 +30,18 @@ test("The Nellie stays at anchor while the steamer turns at the Inner Station", 
   assert.ok(river.geography.allEstimated);
   assert.deepEqual(voyage.stops,["Central Station","The reed hut","Night anchorage","Western passage",
     "Inner Station","Downstream","Island repairs"]);
-  assert.equal(river.passages.filter(p=>p.mode==="river" && p.via.length).length,6);
+  const water = river.passages.filter(p=>p.mode==="river" && p.via.length);
+  assert.deepEqual(water.map(p=>[p.from,p.to]),[
+    ...voyage.stops.slice(1).map((stop,i)=>[voyage.stops[i],stop]),
+    ["Shallows","The reed hut"],["Western passage","Midstream"],["Midstream","Inner Station"],
+  ]);
   assert.deepEqual(audiences.stops,["The Nellie","The journalist","The Intended"]);
-  assert.deepEqual(river.passages.filter(p=>p.break && !p.mode && !p.via).map(p=>p.to),audiences.stops.slice(1));
+  assert.deepEqual(river.passages.filter(p=>p.break && !p.mode && !p.via).map(p=>[p.from,p.to]),[
+    ["The Nellie","The journalist"],["The journalist","The Intended"],
+    ["The reed hut","Hill house"],["Hill house","Inner Station"],["Inner Station","Steamer deck"],
+    ["Steamer deck","The cabin"],["The cabin","Inner Station"],["Forest edge","Steamer deck"],
+    ["Island repairs","The cabin"],["The cabin","Mess room"],["Mess room","The Nellie"],
+  ]);
   assert.deepEqual(events.filter(e=>e.track==="deck").map(e=>e.id),["anchor","opening","dark","heckle","match","ebb"]);
   assert.equal(new Set(events.map(e=>Math.floor(e.t))).size,20);
   assert.ok(event("lie").t < event("landing").t);
@@ -63,7 +72,7 @@ test("The journalist alone takes the shortened report, with publication left ope
   assert.match(event("table").note,/Letters and a portrait/);
   assert.match(event("doubt").note,/different set of papers/);
   const reader = loadReader();
-  for (const visit of [...voyage.visits,...audiences.visits]) {
+  for (const visit of river.books[0].routes.flatMap(r=>r.visits)) {
     for (const {hash} of visit.links || []) {
       checkRoute(reader,hash.startsWith("#heart-of-darkness-itinerary")?itinerary:timeline,hash);
     }
@@ -80,9 +89,45 @@ test("The ten days below the rapids are the only measured stay", () => {
   for (const mark of [...events,...links,...samples]) {
     assert.deepEqual(mark.books,["Heart of Darkness"]);
     assert.match(mark.locator,/^I{1,3} ¶\d/);
-    assert.deepEqual(mark.refs,[...new Set([...mark.locator.matchAll(/(I+) ¶/g)].map(m=>m[1].length-1))]);
+    const parts = [...new Set([...mark.locator.matchAll(/(I+) ¶/g)].map(m=>m[1].length-1))];
+    assert.deepEqual(mark.refs,samples.includes(mark)?[...parts,...parts.map(n=>n+3)]:parts);
   }
   for (const view of [river,timeline,itinerary]) {
     assert.ok(Buffer.byteLength(renderThumbSVG(view)) < plateLimit(view));
   }
+});
+
+test("Every change of place has a path or a cited break, including the night search", () => {
+  for (const route of river.books[0].routes) {
+    for (const [i,to] of route.stops.entries()) {
+      if (i===0) continue;
+      const from = route.stops[i-1];
+      const leg = river.passages.find(p=>p.from===from && p.to===to);
+      assert.ok(leg?.via?.length || /I+ ¶/.test(leg?.break),from+" → "+to);
+    }
+  }
+  const night = river.books[0].routes.find(r=>r.visits[0].id==="night/rail");
+  assert.deepEqual(night.stops,["Steamer deck","The cabin","Inner Station","Grass trail","Forest edge","Steamer deck"]);
+  assert.ok(night.visits.every(v=>v.locator.startsWith("III ¶")));
+  assert.deepEqual(samples.filter(s=>s.panelId==="city").map(s=>s.id),["visitors","threshold","drawing"]);
+  assert.match(samples.at(-1).note,/missed ebb/);
+});
+
+test("The whole telling keeps event order and each shorter reading points to its own visits", () => {
+  const [all,...readings] = timeline.books[0].routes;
+  assert.deepEqual(all.stops,events.map(e=>e.name));
+  assert.deepEqual(all.visits.map(v=>v.locator),events.map(e=>e.locator));
+  assert.equal(readings.length,5);
+  for (const route of [all,...readings]) {
+    assert.deepEqual(route.visits.map(v=>v.place),route.stops);
+    for (const v of route.visits) {
+      const e = event(v.id.split("/")[1]);
+      assert.equal(v.locator,e.locator);
+      assert.deepEqual(v.refs,[...e.refs,...e.refs.map(n=>n+3)]);
+      assert.ok(v.refs.every(n=>route.refs.includes(n)));
+    }
+  }
+  assert.ok(event("portrait").t < event("mail").t);
+  assert.ok(event("smoke").t < event("example").t);
+  assert.ok(event("sure").t < event("ebb").t);
 });
