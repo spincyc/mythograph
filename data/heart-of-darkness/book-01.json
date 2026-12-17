@@ -1,0 +1,145 @@
+{
+  "title": "Heart of Darkness",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0001",
+    "https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0002",
+    "https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0003"
+  ],
+  "limits": "The river and city are unnamed. All positions, widths and bends are schematic. The three distances count back from one destination. Each illustration has its own scale. The yawl, steamer, report and drawing room follow I ¶1–4, II ¶12 and ¶20, III ¶49 and III ¶52–53 with imagined details. The listeners have only Marlow’s account.",
+  "routes": [
+    {
+      "name": "Marlow’s steamer",
+      "note": "I ¶50–53 to III ¶39. The river runs across the page in order of approach. The repair island has no known position relative to the outward stops.",
+      "visits": [
+        {
+          "id": "river/creek",
+          "place": "Central Station",
+          "label": "Out of the creek",
+          "locator": "I ¶50–53 · II ¶4",
+          "note": "The steamer is underwater when Marlow arrives. Months of work pass before it can leave the creek. He tells us how long the ascent takes before describing the first bend.",
+          "refs": [0, 1],
+          "links": [
+            { "hash": "#heart-of-darkness-itinerary?item=repairs", "label": "How long at Central?" }
+          ]
+        },
+        {
+          "id": "river/hut",
+          "place": "The reed hut",
+          "label": "Notes in the margin",
+          "locator": "II ¶9 · II ¶36–37",
+          "note": "The woodpile carries a warning. In the hut Marlow finds a manual dotted with what looks like code. At the Inner Station the Russian recognises his book. He wrote the notes in Russian.",
+          "refs": [1],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=manual", "label": "The lost book" }
+          ]
+        },
+        {
+          "id": "river/fog",
+          "place": "Night anchorage",
+          "label": "The headman answers",
+          "locator": "II ¶13–14",
+          "note": "In the fog a crewman tells Marlow what he would do if they caught the people on shore. Marlow goes on to wonder how the hungry men restrain themselves. His guesses are his own.",
+          "refs": [1],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=headman", "label": "The headman’s words" }
+          ]
+        },
+        {
+          "id": "river/passage",
+          "place": "Western passage",
+          "label": "The helmsman dies",
+          "locator": "II ¶18–23 · III ¶22",
+          "note": "Marlow picks the channel on the side where he expects the station. One man sounds in the bows while another steers. The helmsman dies in the attack. Later the Russian says Kurtz ordered it.",
+          "refs": [1, 2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=order", "label": "The Russian’s account" }
+          ]
+        },
+        {
+          "id": "river/inner",
+          "place": "Inner Station",
+          "label": "Voices on the bank",
+          "locator": "II ¶33 · III ¶15 · III ¶30–31",
+          "note": "A woman raises her arms as she faces the steamer. At departure she calls out and the people on shore answer. Marlow gives neither a translation nor a firm account of her ties to Kurtz.",
+          "refs": [1, 2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=gesture", "label": "She raises her arms" },
+            { "hash": "#heart-of-darkness-timeline?event=response", "label": "The crowd answers" }
+          ]
+        },
+        {
+          "id": "river/descent",
+          "place": "Downstream",
+          "label": "With the current",
+          "locator": "III ¶30–31 · III ¶36",
+          "note": "Marlow turns the steamer downstream. He puts their speed at twice that of the ascent. The next breakdown leaves the length of the return open.",
+          "refs": [2]
+        },
+        {
+          "id": "river/island",
+          "place": "Island repairs",
+          "label": "Tied with a shoestring",
+          "locator": "III ¶39 · III ¶60",
+          "note": "At the head of an island Kurtz entrusts Marlow with papers and a photograph. Marlow later wonders whether Kurtz had meant to give him another bundle.",
+          "refs": [2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=packet", "label": "Kurtz hands it over" },
+            { "hash": "#heart-of-darkness-timeline?event=doubt", "label": "The other bundle" }
+          ]
+        }
+      ],
+      "stops": [
+        "Central Station", "The reed hut", "Night anchorage", "Western passage", "Inner Station", "Downstream",
+        "Island repairs"
+      ],
+      "major": true,
+      "refs": [0, 1, 2]
+    },
+    {
+      "name": "Three audiences",
+      "note": "I ¶1–4, II ¶29 and III ¶42–85. Compare the words Marlow gives each audience. The three scenes take place at different times.",
+      "visits": [
+        {
+          "id": "words/nellie",
+          "place": "The Nellie",
+          "label": "What the listeners hear",
+          "locator": "I ¶1–4 · III ¶42–45 · III ¶87",
+          "note": "Four companions share the anchored yawl with Marlow. He repeats the words he says he heard in the cabin. By the time the attendant announces Kurtz’s death at dinner Marlow has left the cabin.",
+          "refs": [0, 2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=whisper", "label": "In the cabin" },
+            { "hash": "#heart-of-darkness-timeline?event=death", "label": "News at dinner" }
+          ]
+        },
+        {
+          "id": "words/report",
+          "place": "The journalist",
+          "label": "The torn report",
+          "locator": "II ¶29 · III ¶49",
+          "note": "Marlow tears off the genocidal postscript. A Company official examines what remains and leaves dissatisfied. The journalist takes the shortened report away. Whether it ever appears in print is unknown.",
+          "refs": [1, 2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=postscript", "label": "The addition" },
+            { "hash": "#heart-of-darkness-timeline?event=offer", "label": "An inspection" },
+            { "hash": "#heart-of-darkness-timeline?event=handoff", "label": "The handoff" }
+          ]
+        },
+        {
+          "id": "words/name",
+          "place": "The Intended",
+          "label": "The word he substitutes",
+          "locator": "III ¶52–53 · III ¶60 · III ¶80–85",
+          "note": "The Intended puts a hand over the packet on the table. When she asks for Kurtz’s last word, Marlow hears the cry again in the dusk. Aloud he tells her Kurtz said her name.",
+          "refs": [2],
+          "links": [
+            { "hash": "#heart-of-darkness-timeline?event=whisper", "label": "Compare the whisper" },
+            { "hash": "#heart-of-darkness-timeline?event=name", "label": "Marlow’s answer" }
+          ]
+        }
+      ],
+      "stops": ["The Nellie", "The journalist", "The Intended"],
+      "major": true,
+      "refs": [0, 1, 2]
+    }
+  ]
+}
