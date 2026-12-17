@@ -1,0 +1,644 @@
+{
+  "title": "Outer Wilds",
+  "sources": [
+    "https://hushbugger.github.io/outerwilds/text/",
+    "https://lutiaskokopelli.github.io/stories/outerwilds/owhtml/owdoc/loremap.html",
+    "https://outerwilds.fandom.com/wiki/Solar_System",
+    "https://outerwilds.fandom.com/wiki/Sun",
+    "https://outerwilds.fandom.com/wiki/Sun_Station",
+    "https://outerwilds.fandom.com/wiki/Hourglass_Twins",
+    "https://outerwilds.fandom.com/wiki/Ash_Twin_Project",
+    "https://outerwilds.fandom.com/wiki/Timber_Hearth",
+    "https://outerwilds.fandom.com/wiki/Attlerock",
+    "https://outerwilds.fandom.com/wiki/Brittle_Hollow",
+    "https://outerwilds.fandom.com/wiki/Hollow%27s_Lantern",
+    "https://outerwilds.fandom.com/wiki/White_Hole_Station",
+    "https://outerwilds.fandom.com/wiki/Giant%27s_Deep",
+    "https://outerwilds.fandom.com/wiki/Orbital_Probe_Cannon",
+    "https://outerwilds.fandom.com/wiki/Dark_Bramble",
+    "https://outerwilds.fandom.com/wiki/Anglerfish",
+    "https://outerwilds.fandom.com/wiki/Feldspar",
+    "https://outerwilds.fandom.com/wiki/Quantum_Moon",
+    "https://outerwilds.fandom.com/wiki/Interloper",
+    "https://outerwilds.fandom.com/wiki/Eye_of_the_Universe",
+    "https://outerwilds.fandom.com/wiki/Endings",
+    "https://outerwilds.fandom.com/wiki/Supernova"
+  ],
+  "limits": "The ruler starts at waking and assumes the warp core stays in place. Times are approximate. The Sun tower door starts to show at five minutes. The Lore Map times the first warp into Ash Twin at 7:53 and the loss of Sun Station at 11:30. Its recording places the first notes of “End Times” at 20:35, about 85 seconds before collapse. The explosion follows at 22:10.\n\nThe flight paths and cuts through the planets are guesses. The order of Feldspar’s visits on Giant’s Deep is uncertain. The last loop shows one ending. A ring turns inside the shell. Eight masks watch over the project. Two receive the travellers’ memories and a third receives records from the probe tracking module.",
+  "routes": [
+    {
+      "name": "The last loop",
+      "stops": ["Timber Hearth", "Ash Twin", "Ash Twin Project", "Dark Bramble", "The Vessel", "The Eye"],
+      "time": "Eye ending · A possible last flight",
+      "note": "Carry the warp core from Ash Twin to the Vessel. Fly to the Eye.",
+      "refs": [0, 1, 5, 6, 7, 14, 15, 19, 20],
+      "visits": [
+        {
+          "place": "Timber Hearth",
+          "label": "Timber Hearth",
+          "refs": [0, 7],
+          "locator": "English text 2425–28 · Village",
+          "note": "You wake under the launch tower in a crater. The statue that once turned to face you still stands in the observatory.",
+          "id": "last/timber-hearth"
+        },
+        {
+          "place": "Ash Twin",
+          "label": "Ash Twin",
+          "refs": [0, 5, 6, 1],
+          "locator": "English text 2506–15, 2737–42, 2870 · Warp towers",
+          "note": "The sand uncovers five groups of towers along the equator. One looks like two towers linked by a bridge. Stand on the pad under the broken roof when Ember Twin passes overhead.",
+          "id": "last/ash-twin"
+        },
+        {
+          "place": "Ash Twin Project",
+          "label": "The advanced warp core",
+          "refs": [0, 6],
+          "locator": "English text 2873–81 · Central chamber",
+          "note": "The Nomai meant to blow up the sun and send the result of each search back in time. The sun would not blow. Long after they died it ran down by itself, and the machine started.",
+          "id": "last/ash-twin-project"
+        },
+        {
+          "place": "Dark Bramble",
+          "label": "Past the red eggs",
+          "refs": [0, 14, 15],
+          "locator": "English text 2533–35, 2760 · Hub and Nest",
+          "note": "Behind each opening in the fog lies a whole new room. Drift silently past the blind anglerfish toward the red glow of the eggs. An unlit seed among the thorns leads to the wreck.",
+          "id": "last/dark-bramble"
+        },
+        {
+          "place": "The Vessel",
+          "label": "The Vessel",
+          "refs": [0, 14, 20],
+          "locator": "English text 2557–66, 2584 · The bridge",
+          "note": "Replace the Vessel’s dead core with the one from Ash Twin. The coordinates from Giant’s Deep give the ship a destination.",
+          "id": "last/the-vessel"
+        },
+        {
+          "place": "The Eye",
+          "label": "The Eye of the universe",
+          "refs": [0, 19, 20],
+          "locator": "English text 2522, 2844–46 · Eye ending",
+          "note": "The Vessel arrives far outside the familiar orbits. A violet storm rages over the dark surface. Beyond it, the travellers can gather round one last fire.",
+          "id": "last/the-eye"
+        }
+      ],
+      "major": true,
+      "tint": "#f45730"
+    },
+    {
+      "name": "Escape Pod 1",
+      "stops": ["The Vessel", "Escape Pod 1"],
+      "time": "Old Settlement · Third mural",
+      "note": "The first crew escape the thorns. They find only a thin crust between themselves and a black hole.",
+      "refs": [0, 9, 14],
+      "visits": [
+        {
+          "place": "The Vessel",
+          "label": "The Vessel",
+          "refs": [0, 14],
+          "locator": "English text 2484–92, 2557–59 · The crash",
+          "note": "The Nomai follow a signal older than the universe. Their ship lands among the thorns and its core breaks.",
+          "id": "first/the-vessel"
+        },
+        {
+          "place": "Escape Pod 1",
+          "label": "Escape Pod 1",
+          "refs": [0, 9],
+          "locator": "English text 2477–83 · Brittle Hollow",
+          "note": "The first pod comes to rest on Brittle Hollow. A trail leads down the cliff to the temporary shelter.",
+          "id": "first/escape-pod-1"
+        }
+      ]
+    },
+    {
+      "name": "Escape Pod 2",
+      "stops": ["The Vessel", "Escape Pod 2"],
+      "time": "Ember Twin · Crash Site Caves",
+      "note": "The second pod reaches Ember Twin. Its passengers find shelter below the wreck.",
+      "refs": [0, 5, 14],
+      "visits": [
+        {
+          "place": "The Vessel",
+          "label": "The Vessel",
+          "refs": [0, 14],
+          "locator": "English text 2484–92, 2557–59 · The crash",
+          "note": "The Nomai follow a signal older than the universe. Their ship lands among the thorns and its core breaks.",
+          "id": "second/the-vessel"
+        },
+        {
+          "place": "Escape Pod 2",
+          "label": "Escape Pod 2",
+          "refs": [0, 5],
+          "locator": "English text 2725–29, 2744 · Ember Twin",
+          "note": "The second pod tears a hole near Ember Twin’s south pole. The survivors descend into the caves.",
+          "id": "second/escape-pod-2"
+        }
+      ]
+    },
+    {
+      "name": "Escape Pod 3",
+      "stops": ["The Vessel", "Escape Pod 3"],
+      "time": "Dark Bramble · Distress signal",
+      "note": "The crew hear the Vessel in two places at once. The closer signal leads them to their graves.",
+      "refs": [0, 14],
+      "visits": [
+        {
+          "place": "The Vessel",
+          "label": "The Vessel",
+          "refs": [0, 14],
+          "locator": "English text 2484–92, 2557–59 · The crash",
+          "note": "The Nomai follow a signal older than the universe. Their ship lands among the thorns and its core breaks.",
+          "id": "third/the-vessel"
+        },
+        {
+          "place": "Escape Pod 3",
+          "label": "Escape Pod 3",
+          "refs": [0, 14],
+          "locator": "English text 2544–47 · Escape Pod node",
+          "note": "The last pod never leaves Dark Bramble. Its crew hear two signals from the Vessel in different directions.",
+          "id": "third/escape-pod-3"
+        }
+      ]
+    },
+    {
+      "name": "The probe",
+      "stops": ["Giant’s Deep", "Deep space"],
+      "time": "Orbital Probe Cannon · Launch log",
+      "note": "The cannon breaks apart at every launch. The narrow rays show other directions the probe could take.",
+      "refs": [0, 12, 13],
+      "visits": [
+        {
+          "place": "Giant’s Deep",
+          "label": "Giant’s Deep",
+          "refs": [0, 12, 13],
+          "locator": "English text 2570–80, 2589–93 · Orbital Probe Cannon",
+          "note": "Above Giant’s Deep the cannon fires at more power than it can stand. The control and launch modules stay in orbit. The tracking module sinks to the core.",
+          "id": "probe/giants-deep"
+        },
+        {
+          "place": "Deep space",
+          "label": "Deep space",
+          "refs": [0, 13],
+          "locator": "English text 2581–84, 2592 · Launch log",
+          "note": "Each loop sends the probe out in a new direction. One flight has already found the Eye.",
+          "id": "probe/deep-space"
+        }
+      ],
+      "tint": "#6dd8d5"
+    },
+    {
+      "name": "A piece of Brittle Hollow",
+      "stops": ["Brittle Hollow’s crust", "Black hole", "White hole"],
+      "time": "Brittle Hollow · Falling crust",
+      "note": "Lava knocks a piece of crust free. It drops into the black hole and reappears at the white hole.",
+      "refs": [0, 9, 11],
+      "visits": [
+        {
+          "place": "Brittle Hollow’s crust",
+          "label": "Brittle Hollow’s crust",
+          "refs": [0, 9],
+          "locator": "English text 2482–83 · Fractures under the surface",
+          "note": "Lava bombs from Hollow’s Lantern batter the crust. No two loops need lose precisely the same pieces.",
+          "id": "rock/brittle-hollows-crust"
+        },
+        {
+          "place": "Black hole",
+          "label": "Black hole",
+          "refs": [0, 9],
+          "locator": "English text 2457, 2887 · Brittle Hollow",
+          "note": "Fragments tumble toward the black hole. The tower on the equator can fall in too.",
+          "id": "rock/black-hole"
+        },
+        {
+          "place": "White hole",
+          "label": "White hole",
+          "refs": [0, 9, 11],
+          "locator": "English text 2887–93 · White Hole Station",
+          "note": "The rock emerges beside White Hole Station. When the tower follows, you can float up to its upper storeys.",
+          "id": "rock/white-hole"
+        }
+      ],
+      "tint": "#ae86ce"
+    },
+    {
+      "name": "The ore",
+      "stops": ["Nomai mines", "Hollow’s Lantern", "Ash Twin"],
+      "time": "Volcanic Testing Site · Projection stone",
+      "note": "The Nomai test samples of the metal in a volcano. They need a shell that can survive the start of a supernova.",
+      "refs": [0, 6, 7, 10],
+      "visits": [
+        {
+          "place": "Nomai mines",
+          "label": "Nomai mines",
+          "refs": [0, 7],
+          "locator": "English text 2440–43 · Timber Hearth",
+          "note": "Underground currents connect the geysers. Below the largest mountain the Nomai mine the ore they need to seal Ash Twin.",
+          "id": "ore/nomai-mines"
+        },
+        {
+          "place": "Hollow’s Lantern",
+          "label": "Hollow’s Lantern",
+          "refs": [0, 10],
+          "locator": "English text 2882–85 · Volcanic Testing Site",
+          "note": "One of four volcanoes houses the test site. As lava drains away, a Nomai skeleton emerges from a lava lake.",
+          "id": "ore/hollows-lantern"
+        },
+        {
+          "place": "Ash Twin",
+          "label": "Ash Twin",
+          "refs": [0, 6],
+          "locator": "English text 2873, 2884–85 · Protective shell",
+          "note": "The Nomai seal the central chamber against the blast. A single crack would ruin the project.",
+          "id": "ore/ash-twin"
+        }
+      ]
+    },
+    {
+      "name": "The pilgrims",
+      "stops": ["Tower of Quantum Trials", "Lakebed Cave", "Tower of Quantum Knowledge", "Quantum Moon"],
+      "time": "Quantum Moon · Three murals",
+      "note": "The shrine recalls three lessons. Follow its murals from the island to the cave and the tower, then to the moon. You can learn the rules in another order.",
+      "refs": [0, 5, 9, 12, 17],
+      "visits": [
+        {
+          "place": "Tower of Quantum Trials",
+          "label": "Tower of Quantum Trials",
+          "refs": [0, 12],
+          "locator": "English text 2817–22 · North pole",
+          "note": "The great cyclone hides a tower on the fifth island. A photograph can hold a quantum object in place while you look away.",
+          "id": "pilgrims/tower-of-quantum-trials"
+        },
+        {
+          "place": "Lakebed Cave",
+          "label": "Lakebed Cave",
+          "refs": [0, 5],
+          "locator": "English text 2767–71 · North pole",
+          "note": "Coleus vanishes from the cave below Chert’s camp. In darkness, a person in contact with the wandering rock can move with it.",
+          "id": "pilgrims/lakebed-cave"
+        },
+        {
+          "place": "Tower of Quantum Knowledge",
+          "label": "Tower of Quantum Knowledge",
+          "refs": [0, 9],
+          "locator": "English text 2462–67 · Equator",
+          "note": "The hanging tower teaches the last rule. The wandering shrine must be at the north pole to reach the sixth location.",
+          "id": "pilgrims/tower-of-quantum-knowledge"
+        },
+        {
+          "place": "Quantum Moon",
+          "label": "Quantum Moon",
+          "refs": [0, 17],
+          "locator": "English text 2831–48 · Quantum Shrine",
+          "note": "Travellers land at the south pole. At the sixth location, beneath the Eye, Solanum stands there. She wonders whether she is entirely alive.",
+          "id": "pilgrims/quantum-moon"
+        }
+      ]
+    },
+    {
+      "name": "The comet’s crew",
+      "stops": ["Gravity cannon", "Frozen shuttle", "Ruptured core"],
+      "time": "The Interloper · Frozen recordings",
+      "note": "Clary stays with the shuttle. Poke and Pye cross to the sunward side of the Interloper and descend through the ice.",
+      "refs": [0, 5, 18],
+      "visits": [
+        {
+          "place": "Gravity cannon",
+          "label": "Gravity cannon",
+          "refs": [0, 5, 18],
+          "locator": "English text 2721–22 · Ember Twin",
+          "note": "The cannon can recall the explorers’ shuttle from the comet. Its outward flight here follows that connection in reverse.",
+          "id": "crew/gravity-cannon"
+        },
+        {
+          "place": "Frozen shuttle",
+          "label": "Frozen shuttle",
+          "refs": [0, 18],
+          "locator": "English text 153–58, 2773–76 · Dark side",
+          "note": "Clary stays behind to keep the shuttle warm as the ice closes over it. She loses contact with Pye and her sister Poke.",
+          "id": "crew/frozen-shuttle"
+        },
+        {
+          "place": "Ruptured core",
+          "label": "Ruptured core",
+          "refs": [0, 18],
+          "locator": "English text 138–51, 2780–84 · Comet interior",
+          "note": "The two explorers enter a fissure on the sunward side. Pye sends Poke to warn the others, but both bodies lie by the burst stone.",
+          "id": "crew/ruptured-core"
+        }
+      ]
+    },
+    {
+      "name": "The growing sun",
+      "stops": ["Sun Station", "The Interloper", "Sun"],
+      "time": "Sun Station · Last orbit",
+      "note": "The widening sun reaches the station before it reaches the Interloper. The curve follows the comet on its last approach.",
+      "refs": [0, 1, 2, 3, 4, 18, 21],
+      "visits": [
+        {
+          "place": "Sun Station",
+          "label": "Sun Station",
+          "refs": [0, 4, 1],
+          "locator": "English text 2851–56 · Sun Station computer",
+          "note": "The walkway between the two modules lies in pieces. On the far side you learn that the station failed to trigger a supernova. The sun is dying of old age.",
+          "id": "comet/sun-station"
+        },
+        {
+          "place": "The Interloper",
+          "label": "The Interloper",
+          "refs": [1, 2, 3, 18, 21],
+          "locator": "Interloper · Last approach",
+          "note": "The comet clears the sun on earlier passes. This time the sun has swollen into its path.",
+          "id": "comet/the-interloper"
+        },
+        {
+          "place": "Sun",
+          "label": "Sun",
+          "refs": [0, 1, 2, 3, 21],
+          "locator": "English text 2856 · Supernova",
+          "note": "The sun consumes the comet before the music begins. At twenty-two minutes the star collapses. A blue flash follows ten seconds later.",
+          "id": "comet/sun"
+        }
+      ]
+    },
+    {
+      "name": "Five campfires",
+      "stops": ["Esker", "Chert", "Riebeck", "Gabbro", "Feldspar", "Bramble seed"],
+      "time": "Esker’s lookout · Traveller signals",
+      "note": "Listen from the Attlerock, then turn the signalscope toward the other fires. One tune comes from two worlds.",
+      "refs": [0, 5, 7, 8, 9, 12, 14, 16],
+      "visits": [
+        {
+          "place": "Esker",
+          "label": "Esker",
+          "refs": [0, 8],
+          "locator": "English text 2154, 2858–68 · The Attlerock",
+          "note": "Esker whistles beside the fire and listens to the others from the lunar lookout. On the far side of the moon the ruined locator cannot point to the Eye.",
+          "id": "music/esker"
+        },
+        {
+          "place": "Chert",
+          "label": "Chert",
+          "refs": [0, 5],
+          "locator": "English text 1369, 2712–16 · North pole camp",
+          "note": "The drummer keeps watch over the stars from a pillar above the dry lakebed. Chert counts more and more supernovae.",
+          "id": "music/chert"
+        },
+        {
+          "place": "Riebeck",
+          "label": "Riebeck",
+          "refs": [0, 9],
+          "locator": "English text 1369, 2453–58 · Crossroads",
+          "note": "Riebeck dreads the black hole. They play their banjo at the bottom of the Crossroads, just above it.",
+          "id": "music/riebeck"
+        },
+        {
+          "place": "Gabbro",
+          "label": "Gabbro",
+          "refs": [0, 12],
+          "locator": "English text 1369, 2792–96 · Gabbro’s Island",
+          "note": "Gabbro plays the flute by the shore of their island. After meeting a statue on another island, they remember earlier loops too.",
+          "id": "music/gabbro"
+        },
+        {
+          "place": "Feldspar",
+          "label": "Feldspar",
+          "refs": [0, 14, 16],
+          "locator": "English text 1370, 1707, 2534–36 · Camp",
+          "note": "The first Hearthian launched into space on purpose has been missing for ages. They are camped inside a dead anglerfish with a harmonica, and they are in no hurry to come home.",
+          "id": "music/feldspar"
+        },
+        {
+          "place": "Bramble seed",
+          "label": "Bramble seed",
+          "refs": [0, 7, 16],
+          "locator": "English text 1347, 2435–37, 2533 · Youngbark Crater",
+          "note": "A new seed puts down thorns on Timber Hearth. Feldspar’s harmonica comes through it so clearly that Esker can hear it from the moon.",
+          "id": "music/bramble-seed"
+        }
+      ]
+    },
+    {
+      "name": "Shelter under the ice",
+      "stops": ["Escape Pod 1", "Old Settlement", "Hanging City", "Black Hole Forge"],
+      "time": "Brittle Hollow · Settlement and forge",
+      "note": "The first survivors abandon their precarious refuge for the glacier. Later generations build the forge beside the city.",
+      "refs": [0, 9],
+      "visits": [
+        {
+          "place": "Escape Pod 1",
+          "label": "Escape Pod 1",
+          "refs": [0, 9],
+          "locator": "English text 2477–83 · Brittle Hollow",
+          "note": "The first pod comes to rest on Brittle Hollow. A trail leads down the cliff to the temporary shelter.",
+          "id": "ice/escape-pod-1"
+        },
+        {
+          "place": "Old Settlement",
+          "label": "Old Settlement",
+          "refs": [0, 9],
+          "locator": "English text 2482–95 · Refuge below the pod",
+          "note": "The murals here show the signal, the trapped Vessel and the three pods. Falling rocks drive the survivors north.",
+          "id": "ice/old-settlement"
+        },
+        {
+          "place": "Hanging City",
+          "label": "Hanging City",
+          "refs": [0, 9],
+          "locator": "English text 2495–2500 · Northern Glacier",
+          "note": "The Nomai suspend four districts under the northern ice. At the top they can walk upside down.",
+          "id": "ice/hanging-city"
+        },
+        {
+          "place": "Black Hole Forge",
+          "label": "Black Hole Forge",
+          "refs": [0, 9],
+          "locator": "English text 2504–10 · Forge District",
+          "note": "The forge runs on rails beside the Hanging City. Poke makes the advanced warp core here.",
+          "id": "ice/black-hole-forge"
+        }
+      ]
+    },
+    {
+      "name": "Below the canyon",
+      "stops": ["Escape Pod 2", "Sunless City", "High Energy Lab"],
+      "time": "Ember Twin · Sunless City",
+      "note": "The survivors descend to their new home. From its lowest level a trail leads to the lab.",
+      "refs": [0, 5],
+      "visits": [
+        {
+          "place": "Escape Pod 2",
+          "label": "Escape Pod 2",
+          "refs": [0, 5],
+          "locator": "English text 2725–29, 2744 · Ember Twin",
+          "note": "The second pod tears a hole near Ember Twin’s south pole. The survivors descend into the caves.",
+          "id": "city/escape-pod-2"
+        },
+        {
+          "place": "Sunless City",
+          "label": "Sunless City",
+          "refs": [0, 5],
+          "locator": "English text 2744–52, 2754–60 · The four districts",
+          "note": "The refugees build a city on four levels. The children play a blindfold game after learning from a fossil that anglerfish cannot see.",
+          "id": "city/sunless-city"
+        },
+        {
+          "place": "High Energy Lab",
+          "label": "High Energy Lab",
+          "refs": [0, 5],
+          "locator": "English text 2731–42 · Canyon",
+          "note": "The lowest district gives access to the trail to the lab. Here the Nomai find that extra energy can make an object arrive even earlier than it leaves.",
+          "id": "city/high-energy-lab"
+        }
+      ]
+    },
+    {
+      "name": "The nearer signal",
+      "stops": ["Escape Pod 3", "Nomai Grave"],
+      "time": "Dark Bramble · Survivors’ trail",
+      "note": "A line of lights leads away from the empty pod. At its end you can send a scout through the tiny opening for a glimpse of the Vessel.",
+      "refs": [0, 14],
+      "visits": [
+        {
+          "place": "Escape Pod 3",
+          "label": "Escape Pod 3",
+          "refs": [0, 14],
+          "locator": "English text 2544–47 · Escape Pod node",
+          "note": "The last pod never leaves Dark Bramble. Its crew hear two signals from the Vessel in different directions.",
+          "id": "grave/escape-pod-3"
+        },
+        {
+          "place": "Nomai Grave",
+          "label": "Nomai Grave",
+          "refs": [0, 14],
+          "locator": "English text 2550–55 · The small seed",
+          "note": "Short of air, the survivors follow the nearer signal. The seed will admit a scout, but even one Nomai is too big.",
+          "id": "grave/nomai-grave"
+        }
+      ]
+    },
+    {
+      "name": "Through the current",
+      "stops": ["Southern Observatory", "The current", "Tracking module"],
+      "time": "Southern Observatory · Cyclone models",
+      "note": "The Nomai build a model of a storm. Try what it shows you, then let a jellyfish carry you into the coral forest.",
+      "refs": [0, 9, 12, 13],
+      "visits": [
+        {
+          "place": "Southern Observatory",
+          "label": "Southern Observatory",
+          "refs": [0, 9],
+          "locator": "English text 2517–29 · South pole",
+          "note": "The new locator fails to find the Eye. But models of the cyclones show a way down through the waters of Giant’s Deep.",
+          "id": "current/southern-observatory"
+        },
+        {
+          "place": "The current",
+          "label": "The current",
+          "refs": [0, 12],
+          "locator": "English text 2527–29, 2788–90 · Ocean depths",
+          "note": "Most cyclones throw the islands into space. One turns the other way and drives you down through the current.",
+          "id": "current/the-current"
+        },
+        {
+          "place": "Tracking module",
+          "label": "Tracking module",
+          "refs": [0, 12, 13],
+          "locator": "English text 2540–42, 2581–84, 2790 · Coral forest",
+          "note": "Inside a jellyfish you can slip through the electric field. The lost module glows among the coral. It has recorded the coordinates of the Eye.",
+          "id": "current/tracking-module"
+        }
+      ]
+    },
+    {
+      "name": "The Nomai statue",
+      "stops": ["Statue Island", "Observatory"],
+      "time": "Statue Workshop · Eyes opening",
+      "note": "Gabbro brings one statue home. Another on Giant’s Deep lets them share your strange experience of time.",
+      "refs": [0, 7, 12],
+      "visits": [
+        {
+          "place": "Statue Island",
+          "label": "Statue Island",
+          "refs": [0, 12],
+          "locator": "English text 2805–16 · The rock arch",
+          "note": "A workshop lies within the island. Its statues record memories and send them to their partner masks in Ash Twin.",
+          "id": "statue/statue-island"
+        },
+        {
+          "place": "Observatory",
+          "label": "Observatory",
+          "refs": [0, 7],
+          "locator": "English text 2427–28, 2792 · Museum",
+          "note": "Gabbro brings a Nomai statue home to Timber Hearth. It opens its eyes as you pass.",
+          "id": "statue/observatory"
+        }
+      ]
+    },
+    {
+      "name": "The lost module",
+      "stops": ["Construction Yard", "Giant’s Deep", "Tracking module"],
+      "time": "Construction Yard · Assembly and launch",
+      "note": "The Nomai send the last module up to join the rest of the cannon. After the launch it comes down again through the sea.",
+      "refs": [0, 12, 13],
+      "visits": [
+        {
+          "place": "Construction Yard",
+          "label": "Construction Yard",
+          "refs": [0, 12, 13],
+          "locator": "English text 2797–2801 · Giant’s Deep",
+          "note": "The Nomai build the Orbital Probe Cannon here. Clockwise cyclones lift the pieces into orbit.",
+          "id": "module/construction-yard"
+        },
+        {
+          "place": "Giant’s Deep",
+          "label": "Giant’s Deep",
+          "refs": [0, 12, 13],
+          "locator": "English text 2570–80, 2589–93 · Orbital Probe Cannon",
+          "note": "Above Giant’s Deep the cannon fires at more power than it can stand. The control and launch modules stay in orbit. The tracking module sinks to the core.",
+          "id": "module/giants-deep"
+        },
+        {
+          "place": "Tracking module",
+          "label": "Tracking module",
+          "refs": [0, 12, 13],
+          "locator": "English text 2540–42, 2581–84, 2790 · Coral forest",
+          "note": "Inside a jellyfish you can slip through the electric field. The lost module glows among the coral. It has recorded the coordinates of the Eye.",
+          "id": "module/tracking-module"
+        }
+      ]
+    },
+    {
+      "name": "Feldspar’s flight",
+      "stops": ["Bramble Island", "Coral forest", "Feldspar"],
+      "time": "Giant’s Deep · Before the disappearance",
+      "note": "A frozen jellyfish marks the old campsite. Feldspar reaches the coral forest, then sets out for Dark Bramble.",
+      "refs": [0, 12, 14, 16],
+      "visits": [
+        {
+          "place": "Bramble Island",
+          "label": "Bramble Island",
+          "refs": [0, 12],
+          "locator": "English text 2803 · Frozen jellyfish",
+          "note": "Feldspar camps here before flying to Dark Bramble. The vines enclose a jellyfish in ice.",
+          "id": "flight/bramble-island"
+        },
+        {
+          "place": "Coral forest",
+          "label": "Coral forest",
+          "refs": [0, 12, 16],
+          "locator": "English text 2531, 2539–42, 2788–90 · Ocean depths",
+          "note": "Feldspar reaches the core long before the tracking module comes down. The jellyfish give a clue to a safe passage through the electricity.",
+          "id": "flight/coral-forest"
+        },
+        {
+          "place": "Feldspar",
+          "label": "Feldspar",
+          "refs": [0, 14, 16],
+          "locator": "English text 1370, 1707, 2534–36 · Camp",
+          "note": "The first Hearthian launched into space on purpose has been missing for ages. They are camped inside a dead anglerfish with a harmonica, and they are in no hurry to come home.",
+          "id": "flight/feldspar"
+        }
+      ]
+    }
+  ]
+}
