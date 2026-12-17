@@ -1,0 +1,448 @@
+{
+  "title": "Beowulf",
+  "sources": ["https://www.gutenberg.org/cache/epub/16328/pg16328.txt", "https://www.gutenberg.org/cache/epub/981/pg981.txt"],
+  "limits": "Sections follow J. Lesslie Hall’s 1892 translation. The coast compresses two countries and many years. We can only guess the paths, the ship’s course, the colour of Beowulf’s mail and the length of his beard. The people and weapons are drawn at different sizes. The pale sleeper and the servant appear as they were before the fights. The ship’s crew is a guess from the count in section XXIV. The stag belongs to Hrothgar’s tale. The little ship stands for the sailors Beowulf hopes will see his mound. The cup’s trail ends off the right edge.",
+  "routes": [
+    {
+      "name": "Beowulf",
+      "major": true,
+      "time": "Hall IV–XLIII",
+      "note": "Beowulf waits in Hrothgar’s hall for Grendel. He dives to fight Grendel’s mother in her own hall. As king in Geatland he goes to the dragon’s door.",
+      "stops": [
+        "The shore", "The feast", "The fight", "The track", "The mere", "The hall under the mere", "The feast",
+        "The ship", "The dragon’s barrow", "Beowulf’s barrow"
+      ],
+      "visits": [
+        {
+          "id": "beowulf/landing",
+          "place": "The shore",
+          "label": "The Danish coast",
+          "locator": "Hall IV–VII",
+          "note": "A lookout challenges the strangers from the cliffs. He shows them the way to Heorot. They follow the path of coloured stones and leave shields and spears by the wall.",
+          "refs": [0]
+        },
+        {
+          "id": "beowulf/welcome",
+          "place": "The feast",
+          "label": "Wealhtheow brings the cup",
+          "locator": "Hall II, VIII–X, XVI, XVIII",
+          "note": "A harper sings. Unferth sits at Hrothgar’s feet and taunts Beowulf. Wealhtheow offers the king a drink first, then carries the cup round the hall.",
+          "refs": [0]
+        },
+        {
+          "id": "beowulf/grip",
+          "place": "The fight",
+          "label": "Bare hands",
+          "locator": "Hall XI–XIII, XXX",
+          "note": "Beowulf lays aside his sword and mail before he lies down. His men strike Grendel with swords, but only Beowulf’s grip hurts him. Benches tear loose from the floor.",
+          "refs": [0]
+        },
+        {
+          "id": "beowulf/pursuit",
+          "place": "The track",
+          "label": "After Grendel’s mother",
+          "locator": "Hall XXI–XXII",
+          "note": "Beowulf promises to find the killer of Æschere. Hrothgar rides out with him and men bearing linden shields follow the tracks over the cliffs.",
+          "refs": [0]
+        },
+        {
+          "id": "beowulf/dive",
+          "place": "The mere",
+          "label": "An arrow in the water",
+          "locator": "Hall XXI–XXIII",
+          "note": "At night fire burns on the mere under frost-white trees. Among the serpents on the rocks and in the water, Beowulf shoots one with an arrow. Then he puts on his armour and dives.",
+          "refs": [0]
+        },
+        {
+          "id": "beowulf/knife",
+          "place": "The hall under the mere",
+          "label": "The broad knife",
+          "locator": "Hall XXIII.24–82",
+          "note": "Grendel’s mother seizes Beowulf underwater and takes him into a dry, firelit room. She pins him down and draws her knife. The rings of his mail turn the blade.",
+          "refs": [0]
+        },
+        {
+          "id": "beowulf/return",
+          "place": "The feast",
+          "label": "The head and the hilt",
+          "locator": "Hall XXIV.54–85, XXV",
+          "note": "Beowulf takes just two things from the hall. He hands Hrothgar a sword hilt, and four men carry Grendel’s head on a spear.",
+          "refs": [0]
+        },
+        {
+          "id": "beowulf/crossing",
+          "place": "The ship",
+          "label": "Hrothgar’s gifts",
+          "locator": "Hall IV, XXIV, XXVII–XXVIII",
+          "note": "Fourteen Geats return to Heorot from the mere. Here all fourteen sail for home with Hrothgar’s gifts of horses, armour and jewels.",
+          "refs": [0]
+        },
+        {
+          "id": "beowulf/bite",
+          "place": "The dragon’s barrow",
+          "label": "The dragon bites",
+          "locator": "Hall XXXI, XXXIII, XXXV–XXXVI",
+          "note": "After fifty winters as king, Beowulf faces the coiled dragon with an iron shield. His sword Nægling breaks. The dragon sinks its teeth into his neck.",
+          "refs": [0]
+        },
+        {
+          "id": "beowulf/burial",
+          "place": "Beowulf’s barrow",
+          "label": "Twelve riders",
+          "locator": "Hall XXXVIII, XLII–XLIII",
+          "note": "The Geats carry their king to Whale’s Ness. Twelve riders circle the walled mound singing his praises. Beowulf wants sailors to see it from far out at sea.",
+          "refs": [0, 1]
+        }
+      ],
+      "refs": [0, 1]
+    },
+    {
+      "name": "Grendel, his last night",
+      "major": true,
+      "time": "Hall XII–XV, XX–XXIV, XXX",
+      "note": "Grendel breaks in on the sleeping Geats. He leaves a hand, arm and shoulder behind when he flees to the mere.",
+      "stops": ["The mere", "The door", "The fight", "Grendel’s bed"],
+      "visits": [
+        {
+          "id": "grendel/moor",
+          "place": "The mere",
+          "label": "Out of the mist",
+          "locator": "Hall XII, XXI",
+          "note": "Grendel haunts the moors near the mere. He comes through the mist to the gold hall.",
+          "refs": [0]
+        },
+        {
+          "id": "grendel/hinges",
+          "place": "The door",
+          "label": "The hinges give way",
+          "locator": "Hall II, VI, XII, XVI",
+          "note": "Iron binds Heorot inside and out. Grendel forces the door, and by morning the roof is the only part of the hall left whole.",
+          "refs": [0]
+        },
+        {
+          "id": "grendel/hondscio",
+          "place": "The fight",
+          "label": "Hondscio dies first",
+          "locator": "Hall XII–XIII, XXX",
+          "note": "The pale sleeper is Hondscio. Grendel eats him before he reaches for Beowulf.",
+          "refs": [0]
+        },
+        {
+          "id": "grendel/death",
+          "place": "Grendel’s bed",
+          "label": "His last bed",
+          "locator": "Hall XIII–XIV, XXIV.27–33",
+          "note": "Grendel gets home alive, but dies of his wound. Beowulf finds him lying there and cuts off his head.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Grendel’s mother",
+      "major": true,
+      "time": "Hall XX–XXIII",
+      "note": "Grendel’s mother comes to avenge her only son. She takes back his hand and kills the man Hrothgar most trusts.",
+      "stops": ["The hall under the mere", "The third bay", "The cliff", "The hall under the mere"],
+      "visits": [
+        {
+          "id": "mother/loss",
+          "place": "The hall under the mere",
+          "label": "The mother",
+          "locator": "Hall XX–XXI",
+          "note": "Grendel dies in the home he shares with his mother. Hrothgar says she has the shape of a woman.",
+          "refs": [0]
+        },
+        {
+          "id": "mother/revenge",
+          "place": "The third bay",
+          "label": "Æschere and the arm",
+          "locator": "Hall XX.45–55, XXI",
+          "note": "Beowulf sleeps elsewhere the next night. The mother slips away with Æschere and her son’s bloody hand.",
+          "refs": [0]
+        },
+        {
+          "id": "mother/head",
+          "place": "The cliff",
+          "label": "The head on the cliff",
+          "locator": "Hall XXII.33–40",
+          "note": "The searchers follow her footprints. At the cliff they come upon Æschere’s head.",
+          "refs": [0]
+        },
+        {
+          "id": "mother/ambush",
+          "place": "The hall under the mere",
+          "label": "The water stops here",
+          "locator": "Hall XXIII.23–45",
+          "note": "She has guarded these waters for fifty winters. She catches Beowulf and carries him where the roof keeps the current out.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "The cup",
+      "major": true,
+      "time": "Hall XXXII–XXXIV",
+      "note": "A servant takes one cup to win his master’s pardon. The cup reaches Beowulf. The servant must go back as guide, but the poem never says the cup returns.",
+      "stops": ["The hoard", "The servant", "To the king"],
+      "visits": [
+        {
+          "id": "cup/sleep",
+          "place": "The hoard",
+          "label": "Three hundred winters",
+          "locator": "Hall XXXII.55–68",
+          "note": "For three hundred winters a dragon guards the old treasure. A fugitive finds the hoard while the dragon sleeps.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cup/theft",
+          "place": "The servant",
+          "label": "The servant creeps out",
+          "locator": "Hall XXXII.1–11, 59–68",
+          "note": "The servant comes here to escape a beating. He takes a precious cup and leaves a footprint by the dragon’s head.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "cup/gift",
+          "place": "To the king",
+          "label": "The king receives the cup",
+          "locator": "Hall XXXIV.11–20",
+          "note": "Beowulf learns what has brought fire on his people. The finder gives him the cup. The poem leaves the place unnamed.",
+          "refs": [0, 1]
+        }
+      ],
+      "refs": [0, 1]
+    },
+    {
+      "name": "Hrothgar",
+      "time": "Hall II, IX–XVI, XX–XXIV",
+      "note": "The king sees the arm torn from Grendel. Later he sees the water turn red again and thinks Beowulf is dead too.",
+      "stops": ["The feast", "The arm", "The track", "The hart", "The ninth hour", "The feast"],
+      "visits": [
+        {
+          "id": "hrothgar/king",
+          "place": "The feast",
+          "label": "The high seat",
+          "locator": "Hall II, IX–X, XVIII",
+          "note": "Hrothgar builds Heorot to give away his treasure. His men sit beneath its antlered gables and the queen passes the cup.",
+          "refs": [0]
+        },
+        {
+          "id": "hrothgar/trophy",
+          "place": "The arm",
+          "label": "The arm",
+          "locator": "Hall XIII.43–45, XV–XVI",
+          "note": "Hrothgar sees Grendel’s shoulder and arm under the roof. The nails look like steel. Gold hangings dress the broken hall for another feast.",
+          "refs": [0]
+        },
+        {
+          "id": "hrothgar/horse",
+          "place": "The track",
+          "label": "The king rides out",
+          "locator": "Hall XXII.17–33",
+          "note": "The old king has his horse bridled. The way narrows to a stony track above the water.",
+          "refs": [0]
+        },
+        {
+          "id": "hrothgar/hart",
+          "place": "The hart",
+          "label": "The hunted hart",
+          "locator": "Hall XXI.40–51",
+          "note": "Hrothgar imagines a stag hard pressed by hounds. Even then it would die on this bank before it put its head in the mere.",
+          "refs": [0]
+        },
+        {
+          "id": "hrothgar/blood",
+          "place": "The ninth hour",
+          "label": "The ninth hour",
+          "locator": "Hall XXIV.34–46",
+          "note": "Blood wells up from below. Hrothgar’s men fear the worst and start home at the ninth hour.",
+          "refs": [0]
+        },
+        {
+          "id": "hrothgar/wait",
+          "place": "The feast",
+          "label": "The Danes go home",
+          "locator": "Hall XXIV–XXV",
+          "note": "The Geats stay on the bank watching the water. Beowulf comes back alive, and the Danes see him enter Heorot.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Beowulf under the mere",
+      "time": "Hall XXII–XXV",
+      "note": "The sword Unferth lends Beowulf fails him under the water. He finds another blade against the wall.",
+      "stops": ["The mere", "Hrunting", "The giant’s sword", "Grendel’s bed"],
+      "visits": [
+        {
+          "id": "blades/loan",
+          "place": "The mere",
+          "label": "Unferth lends Hrunting",
+          "locator": "Hall XXII–XXIII",
+          "note": "Unferth lends his own sword for the dive. Hrunting has never failed anyone before.",
+          "refs": [0]
+        },
+        {
+          "id": "blades/floor",
+          "place": "Hrunting",
+          "label": "Hrunting falls",
+          "locator": "Hall XXIII.45–58",
+          "note": "The sword strikes the mother’s head without cutting her. Beowulf throws it to the floor.",
+          "refs": [0]
+        },
+        {
+          "id": "blades/giants",
+          "place": "The giant’s sword",
+          "label": "The giant’s sword",
+          "locator": "Hall XXIV.1–13, XXV.11–15",
+          "note": "Beowulf sees a blade on the wall so heavy that no other man could carry it into battle. He kills her with it.",
+          "refs": [0]
+        },
+        {
+          "id": "blades/melt",
+          "place": "Grendel’s bed",
+          "label": "Like ice",
+          "locator": "Hall XXIV.27–58",
+          "note": "He cuts off Grendel’s head. The hot blood melts the blade like ice, and only the hilt remains. Beowulf leaves all the other treasure behind.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "The servant",
+      "time": "Hall XXXII–XXXV",
+      "note": "The man who stole the cup has to show the king where he found it. He makes a reluctant thirteenth in the party.",
+      "stops": ["The servant", "To the king", "The stream"],
+      "visits": [
+        {
+          "id": "guide/escape",
+          "place": "The servant",
+          "label": "A bid for pardon",
+          "locator": "Hall XXXII",
+          "note": "The desperate man escapes with a cup. He offers it to his lord and asks for forgiveness.",
+          "refs": [0]
+        },
+        {
+          "id": "guide/summons",
+          "place": "To the king",
+          "label": "Thirteen in all",
+          "locator": "Hall XXXIV.11–20",
+          "note": "Beowulf picks eleven companions. The captive guide brings their number to thirteen.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "guide/return",
+          "place": "The stream",
+          "label": "The hot stream",
+          "locator": "Hall XXXIV–XXXV",
+          "note": "He points out the barrow near the sea. A stream pours out of it, too hot for the king to approach.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0, 1]
+    },
+    {
+      "name": "The ten companions",
+      "time": "Hall XXXV–XXXIX",
+      "note": "Ten men run for the trees. They wait until the dragon is dead before they dare return.",
+      "stops": ["The stream", "The wood", "The dragon’s barrow"],
+      "visits": [
+        {
+          "id": "men/cry",
+          "place": "The stream",
+          "label": "The challenge",
+          "locator": "Hall XXXV.81–94",
+          "note": "The king shouts under the stone arches. The dragon answers first with its breath.",
+          "refs": [0]
+        },
+        {
+          "id": "men/flight",
+          "place": "The wood",
+          "label": "Ten men hide",
+          "locator": "Hall XXXV.129–135, XXXIX.24–30",
+          "note": "The companions see their king in flames. All but Wiglaf hurry into the wood.",
+          "refs": [0]
+        },
+        {
+          "id": "men/shame",
+          "place": "The dragon’s barrow",
+          "label": "Too late",
+          "locator": "Hall XXXIX.24–40",
+          "note": "The ten return with their shields. They find Wiglaf trying to revive the dead king with water.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Wiglaf",
+      "time": "Hall XXXVI–XXXVIII",
+      "note": "Wiglaf goes to help when the others run. His wooden shield burns away and he takes shelter behind Beowulf’s iron one.",
+      "stops": ["The stream", "Wiglaf", "The golden banner", "The dragon’s barrow"],
+      "visits": [
+        {
+          "id": "wiglaf/shield",
+          "place": "The stream",
+          "label": "One shield for two",
+          "locator": "Hall XXXIII, XXXV–XXXVI",
+          "note": "Wiglaf reaches his kinsman as the dragon attacks again. He loses his shield in the flames.",
+          "refs": [0]
+        },
+        {
+          "id": "wiglaf/blow",
+          "place": "Wiglaf",
+          "label": "Wiglaf strikes low",
+          "locator": "Hall XXXVII.1–15",
+          "note": "Wiglaf drives his sword low into the dragon, and the fire dies down. Beowulf draws his own knife and cuts the dragon open. Together they kill it.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "wiglaf/light",
+          "place": "The golden banner",
+          "label": "The golden banner",
+          "locator": "Hall XXXVII.23–26, XXXVIII.7–19",
+          "note": "Wiglaf passes under stone arches held up by pillars. A golden banner shines over cups, rusted helmets and arm-rings.",
+          "refs": [0]
+        },
+        {
+          "id": "wiglaf/gifts",
+          "place": "The dragon’s barrow",
+          "label": "The last gifts",
+          "locator": "Hall XXXVIII",
+          "note": "Wiglaf brings out treasure for the dying king to see. Beowulf gives him his own necklace, helmet and mail.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0, 1]
+    },
+    {
+      "name": "The Geats with the hoard",
+      "time": "Hall XLII–XLIII",
+      "note": "The Geats load the gold on a wagon. They put it back into the earth on a different headland.",
+      "stops": ["The hoard", "Beowulf’s barrow"],
+      "visits": [
+        {
+          "id": "gold/wagon",
+          "place": "The hoard",
+          "label": "Gold on the wagon",
+          "locator": "Hall XLII.68–76",
+          "note": "The Geats tip the dead dragon into the sea. They carry out its treasure and load a wagon.",
+          "refs": [0]
+        },
+        {
+          "id": "gold/gold",
+          "place": "Beowulf’s barrow",
+          "label": "In the earth again",
+          "locator": "Hall XLIII.22–32",
+          "note": "The Geats build a mound around the ashes. They bury the treasure there, as little use to anyone as before.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    }
+  ]
+}

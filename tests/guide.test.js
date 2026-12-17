@@ -20,9 +20,9 @@ test("the public guides agree with the current release, including reviewed shelf
   const count = place => places.filter(p => p === place).length;
   assert.ok(next.readme.includes(`covers ${places.length} works in 32 subjects and 235 research groups. ${places.length - count(null)} have`));
   assert.ok(next.readme.includes(`${count("sheet")} on atlas sheets, ${count("figure")} in figures made for them, ${count("study")} in studies and ${count("bible")} in the Bible reader. The other ${count(null)} `));
-  assert.match(next.readme, /345 distinct selections.*747 local records/);
+  assert.match(next.readme, /346 distinct selections.*748 local records/);
   assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*402 entries/);
-  assert.match(next.readme, /\*\*8,761\*\*.*\*\*1,877\*\*.*\*\*29,469\*\*/);
+  assert.match(next.readme, /\*\*8,771\*\*.*\*\*1,877\*\*.*\*\*29,514\*\*/);
   assert.match(next.bible, /173 itineraries.*1,709 visits.*1,301 proposed locations/);
   assert.match(next.readme, /173 itineraries and 425 shorter passage journeys/);
   assert.equal(next.representations.match(/^\| `/gm).length, 15);

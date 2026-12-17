@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 387 have something drawn for them in the library: 299 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 307 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 388 have something drawn for them in the library: 300 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 306 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -688,7 +688,7 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Beowulf | Anonymous Old English poet | — | — | [Record](../data/works/legends.json#L3) · [Evidence](readings/legends.md#reading-407) · [Data](../data/plates/legends.json) |
+| Beowulf | Anonymous Old English poet | [Atlas](https://spincyc.github.io/mythograph/#work/beowulf) | — | [Record](../data/works/legends.json#L3) · [Evidence](readings/legends.md#reading-407) · [Data](../data/plates/legends.json) |
 | The Story of Burnt Njal | Anonymous Icelandic saga | [Figure](https://spincyc.github.io/mythograph/#work/burnt-njal) | — | [Record](../data/works/legends.json#L20) · [Evidence](readings/legends.md#reading-408) · [Data](../data/plates/legends.json) · [Figure](../data/figures/burnt-njal.json) |
 | Poetic Edda | Anonymous Norse poets | — | — | [Record](../data/works/legends.json#L38) · [Evidence](readings/legends.md#reading-409) · [Data](../data/plates/legends.json) |
 | Prose Edda | Snorri Sturluson | — | — | [Record](../data/works/legends.json#L55) · [Evidence](readings/legends.md#reading-410) · [Data](../data/plates/legends.json) |

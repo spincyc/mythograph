@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 387 have something drawn for them in the library: 299 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 307 are research notes in this repository and have no page in the reader.
+The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 388 have something drawn for them in the library: 300 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 306 are research notes in this repository and have no page in the reader.
 
 <!-- /guide -->
 
@@ -64,9 +64,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **83 literary and screen collections** contain **256 sheets** with 1,656 named regions and zones. Explore the 103 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 67 analytical diagrams](docs/representations.md).
+The **84 literary and screen collections** contain **257 sheets** with 1,660 named regions and zones. Explore the 104 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 67 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **345 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 747 local records, including 417 geographical selections, 300 timeline selections, 28 genealogy guides and 2 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **346 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 748 local records, including 418 geographical selections, 300 timeline selections, 28 genealogy guides and 2 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -173,7 +173,8 @@ The atlas sheets contain **345 distinct selections** across books, parts, season
 | [Les Misérables · Paris above and below](data/les-miserables/map.json) | Urban Survey (1832) | 5 | 5 | 10 | 0 | 0 | 48 |
 | [Madame Bovary · Yonville and Rouen](data/madame-bovary/map.json) | Urban Survey | 1 | 3 | 6 | 0 | 0 | 30 |
 | [The Red and the Black · Ladders and cells](data/red-and-black/map.json) | Elevation | 1 | 6 | 9 | 0 | 0 | 48 |
-| **Total** |  | **417** | **959** | **8,761** | **1,555** | **1,877** | **29,469** |
+| [Beowulf · Three Halls](data/beowulf/map.json) | Elevation | 1 | 4 | 10 | 0 | 0 | 45 |
+| **Total** |  | **418** | **963** | **8,771** | **1,555** | **1,877** | **29,514** |
 
 <!-- /guide -->
 
