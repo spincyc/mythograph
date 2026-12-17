@@ -1,0 +1,31 @@
+[
+  { "from": "Upper brink", "to": "Zigzag path", "via": [[566,199], [228,200]], "mode": "land" },
+  { "from": "Zigzag path", "to": "Foot of the path", "via": ["ledge", "bend", "shelf", "turn"], "mode": "land" },
+  { "from": "Foot of the path", "to": "Between the rails", "via": [[328,647]], "mode": "land" },
+  {
+    "from": "Between the rails",
+    "to": "Signal box",
+    "via": [
+      [686, 653],
+      "step",
+      "door"
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Foot of the path",
+    "to": "Signal box",
+    "via": [
+      [394, 632],
+      [717, 634],
+      "step",
+      "door"
+    ],
+    "mode": "land"
+  },
+  { "from": "Signal box", "to": "Box step", "via": ["door"], "mode": "land" },
+  { "from": "Foot of the path", "to": "Danger-light", "via": [[392,632], [817,634]], "mode": "land" },
+  { "from": "Box step", "to": "Danger-light", "via": [[754,630], [899,631]], "mode": "land" },
+  { "from": "Danger-light", "to": "Tunnel mouth", "via": [[1017,629]], "mode": "land" },
+  { "from": "Tunnel mouth", "to": "Inside the tunnel", "via": [[1175,610], [1213,582]], "mode": "land" }
+]
