@@ -1,0 +1,216 @@
+{
+  "chart": "genealogy",
+  "note": "Garcia invokes a cousin. Miranda asks if she and her sons must therefore pay. The curved line joins them only for their exchange at the wall. The two sons belong to the marriage below.",
+  "sources": ["https://brightweavings.com/lions-2/"],
+  "cartouche": [700, 53],
+  "houses": [
+    { "id": "rada", "name": "De Rada", "color": "#8a402e" },
+    { "id": "belmonte", "name": "Belmonte", "color": "#185e5a" }
+  ],
+  "nodes": [
+    {
+      "id": "parazor",
+      "name": "Parazor",
+      "epithet": "Killed near Fezana",
+      "w": 240,
+      "h": 82,
+      "house": "rada",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Chapter 5 · ¶2–4, 61–62",
+      "refs": [0],
+      "note": "For all his contempt for his cousin in private, Garcia invokes Parazor’s death in public when Miranda reminds him of his oath.",
+      "at": [205, 226],
+      "generation": 0
+    },
+    {
+      "id": "garcia",
+      "name": "Garcia de Rada",
+      "epithet": "Leads the raid",
+      "w": 240,
+      "h": 82,
+      "house": "rada",
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "locator": "Chapter 5 · ¶1–5, 51–65",
+      "refs": [0],
+      "note": "In the wood he has already chosen his revenge. He speaks first of horses when Miranda asks him to explain himself.",
+      "at": [700, 226],
+      "generation": 0
+    },
+    {
+      "id": "constable",
+      "name": "The constable",
+      "epithet": "Garcia’s brother",
+      "w": 240,
+      "h": 82,
+      "house": "rada",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Chapter 5 · ¶7, 10–13, 16, 19",
+      "refs": [0],
+      "note": "Garcia’s brother has taken Rodrigo’s former office. Garcia dispatches four men to report to him and to complain to the king.",
+      "at": [1195, 226],
+      "generation": 0
+    },
+    {
+      "id": "miranda",
+      "name": "Miranda",
+      "epithet": "On the wall",
+      "w": 240,
+      "h": 82,
+      "house": "belmonte",
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "locator": "Chapter 5 · ¶45–49, 65–77",
+      "refs": [0],
+      "note": "Miranda Belmonte d’Alveda asks why the raiders chose the wall. Then she asks whether she and her sons were to pay for Rodrigo’s actions.",
+      "at": [698.6, 489],
+      "generation": 0
+    },
+    {
+      "id": "rodrigo",
+      "name": "Rodrigo Belmonte",
+      "epithet": "Absent from the ranch",
+      "w": 240,
+      "h": 82,
+      "house": "belmonte",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Chapter 5 · ¶18–19, 51–62, 78–79",
+      "refs": [0],
+      "note": "Garcia blames Rodrigo for Parazor’s death. Miranda says that protecting the territory near Fezana was her husband’s duty as an officer of the king.",
+      "at": [1193.6, 489],
+      "generation": 0
+    },
+    {
+      "id": "fernan",
+      "name": "Fernan",
+      "epithet": "Identifies Garcia",
+      "w": 240,
+      "h": 82,
+      "house": "belmonte",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Chapter 5 · ¶35–38, 42–47, 78–80",
+      "refs": [0],
+      "note": "Fernan tells his mother who stands below her. Later he ventures an opinion about what his father would have wanted.",
+      "at": [698.5, 728],
+      "generation": 1
+    },
+    {
+      "id": "diego",
+      "name": "Diego",
+      "epithet": "Answers with Fernan",
+      "w": 240,
+      "h": 82,
+      "house": "belmonte",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Chapter 5 · ¶42–45, 77–81",
+      "refs": [0],
+      "note": "Miranda names Diego and Fernan when she orders them to take the mounts and weapons. Her sons answer together.",
+      "at": [1193.5, 728],
+      "generation": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "parazor",
+      "to": "garcia",
+      "kind": "kin",
+      "label": "Cousins",
+      "pinLabel": true,
+      "note": "Chapter 5 · ¶2–4, 61 · Garcia claims the right to avenge Parazor."
+    },
+    {
+      "from": "garcia",
+      "to": "constable",
+      "kind": "kin",
+      "label": "Brothers",
+      "pinLabel": true,
+      "note": "Chapter 5 · ¶10–13, 47 · Fernan identifies the stranger by his brother’s office."
+    },
+    {
+      "from": "miranda",
+      "to": "garcia",
+      "kind": "bond",
+      "label": "She questions him",
+      "pinLabel": true,
+      "note": "Chapter 5 · ¶49–76 · Miranda tests Garcia’s explanation and shoots him. The line marks their encounter at the wall."
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["miranda", "rodrigo"],
+      "children": ["fernan", "diego"],
+      "kind": "marriage",
+      "label": "Married",
+      "pinLabel": true,
+      "weight": 3,
+      "note": "Chapter 5 · ¶18–19, 42–47, 77–80 · Garcia remembers the marriage. The boys answer Miranda as their mother and Fernan speaks of his father.",
+      "at": [946.1, 489],
+      "busY": 608.5
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "The price",
+      "locator": "Chapter 5 · ¶45, 61–65, 69–76",
+      "refs": [0],
+      "note": "Miranda holds a bow as she asks who was to pay for the death of Garcia’s cousin.",
+      "marks": [
+        { "at": [282, 422], "text": "Who was to pay?", "size": 38, "italic": false },
+        {
+          "path": "M93 589 L94 576 L98 564 L105 551 L115 540 L126 529 L141 519 L157 510 L175 502 L194 495 L215 490 L237 486 L259 484 L282 483 L305 484 L327 486 L349 490 L370 495 L389 502 L407 510 L423 519 L438 529 L449 540 L459 551 L466 564 L470 576 L471 589",
+          "weight": 8,
+          "stroke": "trim"
+        },
+        { "path": "M93 589 L282 650 L471 589", "weight": 2, "stroke": "pen" },
+        { "path": "M282 665 L282 459", "weight": 3.1, "stroke": "pen" },
+        { "path": "M282 447 L272 472 L282 468 L292 472 L282 447", "weight": 2, "stroke": "pen", "fill": "pen" },
+        { "path": "M282 623 L272 635 L272 661 L282 650", "weight": 1, "stroke": "pen", "fill": "trim" },
+        { "path": "M282 623 L292 635 L292 661 L282 650", "weight": 1, "stroke": "pen", "fill": "trim" },
+        { "at": [282, 742], "text": "Garcia invokes his cousin.", "size": 26, "italic": true },
+        { "at": [282, 798], "text": "Miranda names her sons.", "size": 26, "italic": true }
+      ]
+    },
+    {
+      "name": "A father’s opinion",
+      "locator": "Chapter 5 · ¶77–81",
+      "refs": [0],
+      "note": "The sons answer in unison only after Fernan has spoken up about his father.",
+      "marks": [
+        { "at": [698.5, 827], "text": "He questions the shot.", "size": 20, "italic": true },
+        { "at": [1193.5, 827], "text": "Both obey their mother.", "size": 20, "italic": true }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "id": "rada",
+      "kind": "house",
+      "label": "The family Garcia invokes",
+      "left": 40,
+      "right": 1360,
+      "top": 109,
+      "bottom": 309
+    },
+    {
+      "id": "belmonte",
+      "kind": "house",
+      "label": "The household at risk",
+      "left": 514,
+      "right": 1360,
+      "top": 383,
+      "bottom": 865
+    }
+  ]
+}

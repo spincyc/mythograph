@@ -1,0 +1,301 @@
+{
+  "chart": "timeline",
+  "note": "The line drops from a wet wood to the reason for a raid. When the rain comes through the boot again, the line has climbed back to its first height. At the end Garcia’s complaint and Miranda’s account both have a destination, but neither has a confirmed audience.",
+  "sources": ["https://brightweavings.com/lions-2/"],
+  "archetype": "warp",
+  "calendar": "Order in chapter 5",
+  "cartouche": [290, 37],
+  "chronology": {
+    "basis": "In chapter 5 the split boot joins paragraphs 1 and 18. Between them Garcia remembers leaving Orvilla, getting mounts at Lobar and sending four men to Esteren.",
+    "uncertainty": "The steps show order. Paragraph 17 counts two days from the parting. The ten days in paragraph 18 follow that pause in the story. The whole journey has no stated length.",
+    "travel": "Follow the charge from the wood to the halt. At the wall Miranda asks why Garcia rode that way. Her permission to report in Esteren comes before the survivors set off west in paragraph 81.",
+    "refs": [0]
+  },
+  "warp": {
+    "mode": "narrative",
+    "readingScale": {
+      "unit": "passage",
+      "segments": [
+        { "id": "reading", "t0": 0, "t1": 14, "mode": "linear" }
+      ],
+      "xLeft": 166,
+      "xRight": 1365
+    },
+    "storyScale": {
+      "unit": "sequence",
+      "segments": [
+        { "id": "journey", "t0": 0, "t1": 13, "mode": "linear" }
+      ],
+      "yTop": 118,
+      "yBottom": 862
+    },
+    "storyLabel": "Order of events",
+    "storyTicks": [
+      { "t": 1, "label": "Near Fezana", "major": true },
+      { "t": 3, "label": "Lobar", "major": true },
+      { "t": 6, "label": "One wet wood", "major": true },
+      { "t": 8, "label": "The halt", "major": true },
+      { "t": 10, "label": "The question", "major": true },
+      { "t": 12, "label": "Westward", "major": true }
+    ]
+  },
+  "axis": {
+    "label": "Reading order",
+    "ticks": [
+      { "t": 0.75, "label": "¶1", "major": true },
+      { "t": 3, "label": "¶2–15", "major": true },
+      { "t": 5.5, "label": "¶16–17", "major": true },
+      { "t": 8, "label": "¶18–44", "major": true },
+      { "t": 10.5, "label": "¶45–75", "major": true },
+      { "t": 12.75, "label": "¶76–81", "major": true }
+    ]
+  },
+  "eras": [
+    { "id": "opening", "label": "The wood", "dates": "1", "t0": 0, "t1": 1.5 },
+    { "id": "past", "label": "The walk north", "dates": "2–15", "t0": 1.5, "t1": 4.5 },
+    { "id": "messages", "label": "Two errands", "dates": "16–17", "t0": 4.5, "t1": 6.5 },
+    { "id": "ride", "label": "The approach", "dates": "18–44", "t0": 6.5, "t1": 9.5 },
+    { "id": "wall", "label": "Before Miranda", "dates": "45–75", "t0": 9.5, "t1": 11.5 },
+    { "id": "leave", "label": "The survivors", "dates": "76–81", "t0": 11.5, "t1": 14 }
+  ],
+  "events": [
+    {
+      "id": "boot",
+      "name": "A wet stocking",
+      "t": 6,
+      "order": 1,
+      "readingOrder": 1,
+      "narrativeRole": "main",
+      "track": "journey",
+      "date": "¶1",
+      "kind": "revelation",
+      "major": true,
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶1",
+      "refs": [0],
+      "note": "Garcia rides through the western wood. His boot split on an earlier walk. For the moment the wet foot is all we know of that journey."
+    },
+    {
+      "id": "parazor",
+      "name": "Parazor dies",
+      "t": 1,
+      "order": 2,
+      "readingOrder": 2,
+      "narrativeRole": "flashback",
+      "track": "journey",
+      "date": "¶2–4",
+      "kind": "milestone",
+      "major": false,
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶2–4",
+      "refs": [0],
+      "note": "The narrative goes back to the death of Garcia’s cousin near Fezana. Garcia is sure the king will let the family take revenge."
+    },
+    {
+      "id": "orvilla",
+      "name": "Leaving Orvilla",
+      "t": 2,
+      "order": 3,
+      "readingOrder": 3,
+      "narrativeRole": "flashback",
+      "track": "journey",
+      "date": "¶5–7",
+      "kind": "milestone",
+      "major": false,
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶5–7",
+      "refs": [0],
+      "note": "Walking north, Garcia imagines an attack on Miranda. He knows from his brother where Rodrigo’s men are quartered."
+    },
+    {
+      "id": "lobar",
+      "name": "Mounts at Lobar",
+      "t": 3,
+      "order": 4,
+      "readingOrder": 4,
+      "narrativeRole": "flashback",
+      "track": "journey",
+      "date": "¶10–16",
+      "kind": "milestone",
+      "major": false,
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶10–16",
+      "refs": [0],
+      "note": "At the fort Garcia gets mounts and swords from a reluctant commander. He rests his party for one day before setting off again."
+    },
+    {
+      "id": "four",
+      "name": "Four men sent",
+      "t": 4,
+      "order": 5,
+      "readingOrder": 5,
+      "narrativeRole": "flashback",
+      "track": "word",
+      "date": "¶16",
+      "kind": "milestone",
+      "major": false,
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶16",
+      "refs": [0],
+      "note": "Garcia sends four men north to his brother. Their commission includes making a formal complaint to the king in Esteren. We see them leave the party."
+    },
+    {
+      "id": "two",
+      "name": "Two days later",
+      "t": 5,
+      "order": 6,
+      "readingOrder": 6,
+      "narrativeRole": "flashback",
+      "track": "word",
+      "date": "¶17",
+      "kind": "milestone",
+      "major": false,
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶17",
+      "refs": [0],
+      "note": "Garcia remembers that he promised replacements for the garrison. He considers sending another pair of men to Esteren and decides against it."
+    },
+    {
+      "id": "rain",
+      "name": "The same boot",
+      "t": 6,
+      "order": 7,
+      "readingOrder": 7,
+      "narrativeRole": "recap",
+      "track": "journey",
+      "date": "¶18–19",
+      "kind": "revelation",
+      "major": true,
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶18–19",
+      "refs": [0],
+      "note": "Ten days after that second thought, the rain comes through Garcia’s boot in the wood. We have caught up with the opening paragraph."
+    },
+    {
+      "id": "order",
+      "name": "Horses can wait",
+      "t": 7,
+      "order": 8,
+      "readingOrder": 8,
+      "narrativeRole": "main",
+      "track": "journey",
+      "date": "¶28–30",
+      "kind": "milestone",
+      "major": false,
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶28–30",
+      "refs": [0],
+      "note": "The rain stops. At the edge of the trees Garcia takes another man’s mount and orders an assault on the ranch before anyone goes after horses."
+    },
+    {
+      "id": "halt",
+      "name": "Reined in",
+      "t": 8,
+      "order": 9,
+      "readingOrder": 9,
+      "narrativeRole": "main",
+      "track": "journey",
+      "date": "¶31–38",
+      "kind": "milestone",
+      "major": false,
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶31–38",
+      "refs": [0],
+      "note": "Garcia stops on the grass as his men fall. He is still on horseback when he tries to pass the party off as visitors."
+    },
+    {
+      "id": "claim",
+      "name": "Only horses",
+      "t": 9,
+      "order": 10,
+      "readingOrder": 10,
+      "narrativeRole": "main",
+      "track": "journey",
+      "date": "¶45–56, 58–65",
+      "kind": "milestone",
+      "major": false,
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶45–56, 58–65",
+      "refs": [0],
+      "note": "Garcia walks towards the wall under guard. He admits his earlier parole and brings up his cousin’s death. Pressed to say what he meant to do, he comes back to horses."
+    },
+    {
+      "id": "question",
+      "name": "Why the wall?",
+      "t": 10,
+      "order": 11,
+      "readingOrder": 11,
+      "narrativeRole": "main",
+      "track": "journey",
+      "date": "¶66–75",
+      "kind": "revelation",
+      "major": true,
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶66–75",
+      "refs": [0],
+      "note": "Miranda locates the grazing horses south of the ranch. She asks what price Garcia meant to exact from her and the boys. His answer concerns her husband."
+    },
+    {
+      "id": "report",
+      "name": "Leave to report",
+      "t": 11,
+      "order": 12,
+      "readingOrder": 12,
+      "narrativeRole": "main",
+      "track": "word",
+      "date": "¶76–77",
+      "kind": "milestone",
+      "major": false,
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶76–77",
+      "refs": [0],
+      "note": "Miranda shoots Garcia. She tells the survivors what they may report in Esteren and offers to answer the king herself."
+    },
+    {
+      "id": "west",
+      "name": "West on foot",
+      "t": 12,
+      "order": 13,
+      "readingOrder": 13,
+      "narrativeRole": "main",
+      "track": "journey",
+      "date": "¶78–81",
+      "kind": "milestone",
+      "major": false,
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶78–81",
+      "refs": [0],
+      "note": "Fernan questions his mother’s decision. The boys obey her order to collect the mounts and arms. The survivors start walking west. The passage ends here."
+    }
+  ],
+  "tracks": [
+    { "id": "journey", "label": "The raid", "kind": "thread", "tint": "#96503a" },
+    { "id": "word", "label": "Word for Esteren", "kind": "thread", "tint": "#126159" }
+  ],
+  "links": [
+    {
+      "from": "boot",
+      "to": "rain",
+      "kind": "convergence",
+      "label": "One approach",
+      "books": ["The Lions of Al-Rassan"],
+      "locator": "Chapter 5 · ¶1, 18",
+      "refs": [0],
+      "note": "The same boot lets us recognize the return to the rainy afternoon."
+    }
+  ],
+  "annotations": [
+    {
+      "at": [373, 253],
+      "width": 351,
+      "title": "One ride through the wood",
+      "text": "By the time the split boot reappears, we know why Garcia is here. Miranda will have to work it out for herself."
+    },
+    {
+      "at": [945, 550],
+      "width": 347,
+      "title": "Who reaches the king?",
+      "text": "Garcia sends four men to complain. He decides against sending two more. The survivors may tell Miranda’s story. We hear no answer from Esteren."
+    }
+  ]
+}
