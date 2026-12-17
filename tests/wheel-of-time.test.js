@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { plate } = require("../atlas/cartography");
 const { compile } = require("../tools/data");
+const { crosses, pierces } = require("../tools/kit/tree");
 const { review } = require("../tools/review");
 const { blocking } = require("../tools/tasks");
 
@@ -25,6 +26,18 @@ test("the Age returns after its stories have been forgotten", () => {
   const claim = hitById.get("row-return_claim");
   assert.ok(claim.relatedIds.includes("age-return") && claim.relatedIds.includes("oblivion-node"));
   assert.match(claim.note, /comes again after its stories have vanished/);
+});
+
+test("Rand’s family, adoption and soul ties stay clear of cards and one another", () => {
+  const { nodes, edges, unions } = draw(worlds.find(w => w.id === "wheel-of-time-genealogy")).geom;
+  const ties = [...edges, ...unions.flatMap(u => [...u.partnerSegs, ...u.childSegs])];
+  const segments = ties.flatMap(({ pts }) => pts.slice(1).map((end, i) => [pts[i], end]));
+  for (const [i, segment] of segments.entries()) {
+    assert.deepEqual(segments.slice(i + 1).filter(other => crosses(segment, other)), [], `Crossing at ${segment}`);
+    for (const { name, _rect: { x, y, w, h } } of nodes) {
+      assert.ok(!pierces(segment, [x, y, w, h], 0), `${segment} passes through ${name}`);
+    }
+  }
 });
 
 test("all four Wheel of Time sheets pass mandatory and severe visual checks", () => {
