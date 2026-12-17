@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 382 have something drawn for them in the library: 294 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 312 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 383 have something drawn for them in the library: 295 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 311 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -246,7 +246,7 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | The Brothers Karamazov | Fyodor Dostoevsky | [Atlas](https://spincyc.github.io/mythograph/#work/the-brothers-karamazov) | — | [Record](../data/works/europe.json#L21) · [Evidence](readings/europe.md#reading-365) · [Data](../data/plates/europe.json) |
 | Crime and Punishment | Fyodor Dostoevsky | [Atlas](https://spincyc.github.io/mythograph/#work/crime-and-punishment) | — | [Record](../data/works/europe.json#L40) · [Evidence](readings/europe.md#reading-366) · [Data](../data/plates/europe.json) |
 | Dead Souls | Nikolai Gogol | [Atlas](https://spincyc.github.io/mythograph/#work/dead-souls) | — | [Record](../data/works/europe.json#L58) · [Evidence](readings/europe.md#reading-367) · [Data](../data/plates/europe.json) |
-| The Master and Margarita | Mikhail Bulgakov | — | — | [Record](../data/works/europe.json#L76) · [Evidence](readings/europe.md#reading-368) · [Data](../data/plates/europe.json) |
+| The Master and Margarita | Mikhail Bulgakov | [Atlas](https://spincyc.github.io/mythograph/#work/the-master-and-margarita) | — | [Record](../data/works/europe.json#L76) · [Evidence](readings/europe.md#reading-368) · [Data](../data/plates/europe.json) |
 | War and Peace | Leo Tolstoy | [Figure](https://spincyc.github.io/mythograph/#work/war-and-peace) | — | [Record](../data/works/europe.json#L95) · [Evidence](readings/europe.md#reading-369) · [Data](../data/plates/europe.json) · [Figure](../data/figures/war-and-peace.json) |
 | The Betrothed | Alessandro Manzoni | [Atlas](https://spincyc.github.io/mythograph/#work/the-betrothed) | — | [Record](../data/works/europe.json#L113) · [Evidence](readings/europe.md#reading-370) · [Data](../data/plates/europe.json) |
 | Germinal | Émile Zola | — | — | [Record](../data/works/europe.json#L132) · [Evidence](readings/europe.md#reading-371) · [Data](../data/plates/europe.json) |
