@@ -36,7 +36,7 @@ const voyage = (name, time, note, visits) =>
 // is a visit for al-Siyab. His projected turn north has no known duration.
 function plan(points) {
   const strokes = [];
-  const paint = pts => K.shape(pts, "roof", "#954338");
+  const paint = pts => K.shape(pts, "roof", "#c15b43");
   for (let k = 1; k < points.length; k++) {
     const a = points[k - 1], b = points[k], n = Math.ceil(K.dist(a, b) / 30);
     const p = u => a.map((v, i) => v + (b[i] - v) * u / n);
@@ -46,6 +46,23 @@ function plan(points) {
   }
   return K.group(strokes);
 }
+
+// Chapter I, units 12 and 46. The same lamp marks the change in the
+// ship's intentions. Keep its light well clear of Rafel's field of view.
+function lamp(x, y, lit) {
+  const brass = p => K.shape(p, "metal", "#d6a461");
+  const cast = angle => K.turned([[0, -20], [1.6, -25], [0, -33], [-1.6, -25]], angle);
+  return K.place(K.group(
+    lit && K.times(10, i => K.shape(cast(i * 36), "interior", "#ffd579")),
+    K.shape(K.ring(0, -17, 5, 6), "metal", "#d6a461"),
+    K.shape(K.ring(0, -17, 2.5, 3.5), "interior", "#24344b"),
+    brass([[-15, -10], [-5, -16], [5, -16], [15, -10], [13, 13], [-13, 13]]),
+    K.shape([[-12, -8], [12, -8], [10, 11], [-10, 11]], "interior", lit ? "#ffcd54" : "#293c53"),
+    lit && K.shape([[0, -7], [5, 4], [3, 9], [-3, 9], [-5, 4]], "interior", "#ffffdb"),
+    brass(K.box(-15, 12, 30, 4)),
+  ), x, y);
+}
+
 function land() {
   const anchors = {
     ship: [271, 312], sight: [661, 395], beach: [809, 572], rower: [403, 461],
@@ -62,16 +79,34 @@ function land() {
   const coast = clip([...shore, [1420, 990], [-20, 990]], frame).map(asPoint);
   const edge = coast.findIndex(([x, y]) => x === beach[0] && y === beach[1]);
   coast[edge] = beach;
+  // Units 14 and 46 give a stony strand and a rocky shore. Use the low
+  // relief brush for the stones alone. Leave the landing and inland way open.
+  const hills = [[32, 69, 97, 119], [188, 215, 243], [301, 339, 367],
+    [464, 500, 540, 565], [613, 647, 684], [928, 956, 986],
+    [1082, 1121, 1150, 1187], [1224, 1266, 1302, 1342, 1360]]
+    .map(xs => xs.map((x, i) => [x, K.round(K.heightAt(shore, x) + (i % 2 ? 25 : 18))]));
   const rnd = K.dice(24);
   const stone = shore.slice(1, -1).filter((_, i) => i % 2 === 1).map(([x,y], seed) =>
     F.rock(x, y + rnd(1, 6), {seed, w: rnd(6, 21), h: rnd(4, 14)}));
   const trail = [shift(ship, 142, -60), [554, 209], [832, 196], shift(east, -22, 0)];
   const ripple = ([x, y], w) => K.times(3, i =>
     K.line(K.arc(x, y, w - i * 14, 7 + i * 6, 17, 163, 13), 1.1, "canal"));
+  // Dark facets at the waterline, with a break around the returning boat.
+  const rocks = hills.map((line, i) => {
+    const [x, y] = line[1];
+    const h = K.dist([x, y], rower) < 150 || K.dist([x, y], beach) < 175 ? 14 : rnd(20, 32);
+    return K.group(
+      F.rock(x, y - 14, {seed: i, w: rnd(31, 48), h, tint: "#677483"}),
+      F.rock(x - rnd(13, 23), y - 8, {seed: i + 2, w: rnd(21, 33), h: h * rnd(.52, .82), tint: "#93a1a7"}),
+      F.rock(x + rnd(11, 24), y - 4, {seed: i + 3, w: rnd(18, 35), h: h * rnd(.3, .66), tint: "#7d8992"}),
+    );
+  });
   const scene = K.group(
     K.moon(906, 85, 40),
     K.times(3, i => K.line(K.arc(906, 85, 45 + i * 5, 45 + i * 5, 21, 148, 15), 1, "guide")),
     K.shape(K.arrow(trail, {tail: 2, neck: 6, head: 19}), "water", "#386f78"),
+    // Leave room for the selected stop and its numbered badge.
+    lamp(87, 219, false), lamp(...shift(east, 70, -4), true),
     // A fan of vision with a hard stop at the small boat. No beam from a lamp.
     K.shape([shift(ship, 114, -36), shift(sight, 110, -92), shift(sight, 114, 45), shift(sight, -59, 45)], "interior", "#ecd69d", "diagonal"),
     F.ship(...ship, {scale: 2.13, flag: null}),
@@ -82,7 +117,7 @@ function land() {
     K.shape(K.ring(...shift(rower, 0, -15), 45, 36, 24), "interior", "#ead8ad"),
     F.boat(...rower, {crew: 1, scale: 2.92, w: 54, flip: true}),
     ripple(shift(rower, 0, 14), 61),
-    stone,
+    stone, rocks,
     // The pair are still preparing on the beach.
     F.person(...shift(beach, 61, 92), {scale: 4.6, dress: "cloak", hat: "hood", tint: "#994233"}),
     F.person(...shift(beach, 104, 92), {scale: 4.6, dress: "robe", flip: true, tint: "#3f6b72"}),
@@ -92,7 +127,7 @@ function land() {
     K.times(3, i => K.line(K.smooth([[1081, 385 - 9*i], [1135, 390 - 9*i], [1214, 351 - 9*i], [1328, 344 - 9*i]], 28), 1.1, "guide")),
   );
   return {
-    ...view("", "Beyond the rail", "Rafel loses sight of the boat at the edge of the fan. Four land. One rows back. Only then does the ship turn east. The broken arrows show plans. The Majriti shore, the fan’s reach and the ships’ shapes and positions are schematic. The boats show successive moments on different scales.", [
+    ...view("", "Beyond the rail", "Rafel loses sight of the boat at the edge of the fan. Four land. One rows back. Only then does Elie light the lamps as the ship turns east. The broken arrows show plans. Low relief marks the stony beach and the rocks the ship keeps clear of (units 14 and 46). The Majriti shore, the fan’s reach and the ships’ shapes and positions are schematic. The boats show successive moments on different scales.", [
       voyage("Nadia and three men", "Chapter I · units 12–14, 39, 45",
         "Rafel sees the boat leave. Only the reader follows it all the way in.", [
           visit("boat/start", "Silver Wake", "Lights out", "12–14", "The last lantern goes dark as the ship enters a shallow bay under the white moon.", "rafel"),
@@ -113,17 +148,18 @@ function land() {
         visit("wake/east", "East under lights", "Elie lights the lamps", "46–48", "Elie anticipates the need for lights as they sail clear of the rocks. They are bound for Abeneven.", "east"),
       ]),
     ]),
-    geography: {chart: "land", night: true, climate: "none", cartouche: [248, 720], compass: [1278, 119]},
+    geography: {chart: "land", night: true, climate: "none", symbolScale: .65, cartouche: [248, 720], compass: [1278, 119]},
     scene, anchors,
-    land: {coast: [coast], roads: []},
+    land: {coast: [coast], hills, roads: []},
     places: {
       settlements: {
         "Silver Wake": mark(ship, -38, 58), "Last glimpse": mark(sight, 0, -124),
         "Majriti beach": mark(beach, -27, 55), "Al-Siyab rides off": mark(inland, -82, 0),
-        "One man returns": mark(rower, 0, 62), "East under lights": mark(east, 0, 37),
+        "One man returns": mark(rower, 0, 62), "East under lights": mark(east, 0, 49),
       },
       titles: {
         "Middle Sea": [554, 93, 0, 34, "sea"], "Rafel at the rail": [266, 400, 0, 17, "sea"],
+        "Lights out": [87, 260, 0, 17, "sea"],
         "Four aboard": [659, 467, 0, 17, "warning"], "Bound for Abeneven": [1025, 158, 0, 19, "sea"],
         "Majriti coast": [261, 650, 0, 31, "polity"], "Nadia and her companion": [942, 708, 0, 18, "plain"],
         "By the coast": [1147, 602, 0, 21, "warning"],

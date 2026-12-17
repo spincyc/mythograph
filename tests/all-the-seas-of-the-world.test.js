@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { renderThumbSVG, plateLimit } = require("../tools/build");
+const { heightAt } = require("../tools/kit/shapes");
 const [map, time, kin, watch] = require("./companion")(
   "all-the-seas-of-the-world", "all-the-seas-of-the-world", "all-the-seas-of-the-world-timeline",
   "all-the-seas-of-the-world-kin", "all-the-seas-of-the-world-watch",
@@ -8,6 +9,22 @@ const [map, time, kin, watch] = require("./companion")(
 const keyed = rows => Object.fromEntries(rows.filter(row => row.id).map(row => [row.id, row]));
 const marks = keyed(watch.geography.spec);
 const events = keyed(time.geography.events);
+
+test("The rocky strand flanks the Majriti landing without extending inland", () => {
+  const { coast, hills, rivers, ridges } = map.land;
+  const shore = coast[0].slice(1, -1); // Omit the two corners closing the land to the south.
+  const [beach, waterline] = map.places.settlements["Majriti beach"];
+  assert.equal(heightAt(shore, beach), waterline);
+  assert.ok(hills.some(line => line.every(([x]) => x < beach)));
+  assert.ok(hills.some(line => line.every(([x]) => x > beach)));
+  for (const line of hills) for (const [x, y] of line) {
+    const inland = y - heightAt(shore, x);
+    assert.ok(inland > 0 && inland < 35);
+    assert.ok(Math.abs(x - beach) > 80);
+  }
+  assert.deepEqual(rivers, []);
+  assert.deepEqual(ridges, []);
+});
 
 test("The view from the Silver Wake stops offshore and resumes with the boat’s return", () => {
   const [out, rider, back, wake] = map.books[0].routes;
