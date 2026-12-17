@@ -401,7 +401,7 @@
         return queueMicrotask(() => showPreview(image));
       previews ??= new IntersectionObserver(list => {
         for (const { target, isIntersecting } of list) if (isIntersecting) showPreview(target);
-      }, { rootMargin: "600px" });
+      }, { root: $("library"), rootMargin: "1100px 0px" });
       return previews.observe(image);
     }
     const canvas = el.querySelector("canvas");
