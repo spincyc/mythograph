@@ -713,13 +713,13 @@ The steps give order alone. The consultation has no fixed date. The two military
 <a id="anathem"></a>
 ## [Anathem](../data/anathem-timeline/geography.json)
 
-The chime precedes the stone arch. The south dial follows the older floor. Later guides put the sighting with Ala before the detour and Sammann’s display during it.
+The chime precedes the stone arch. The south dial follows the older floor. The reconstruction puts the sighting with Ala before the detour and Sammann’s display during it.
 
 The last downward turn belongs to the hospital report. Erasmas stays aboard.
 
-Each step gives relative order. A shared height can hold several moments or rival versions. The voyage survives here in summaries. The break between Advent and Requiem is uncertain. The hospital report leaves Jad’s presence aboard in dispute.
+Each step gives relative order. A shared height can hold several moments or rival versions. Nelson traces the keypad and capture. Pirtle reads a reset into the nightmares. The hospital report is a disputed reconstruction, with its place in Advent or Requiem still open.
 
-[Source 1](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=2>) · [Source 2](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=5>) · [Source 3](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=7>) · [Source 4](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=8>) · [Source 5](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=10>) · [Source 6](<https://www.perlego.com/book/3523335/anathem-pdf>) · [Source 7](<https://reboil.com/mediawiki/Anathem>) · [Source 8](<https://www.supersummary.com/anathem/summary/>) · [Source 9](<https://en.wikipedia.org/wiki/Anathem>) · [Source 10](<https://sfrareview.org/wp-content/uploads/2025/05/sfra-5502-anathem.pdf#page=16>)
+[Source 1](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=2>) · [Source 2](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=5>) · [Source 3](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=7>) · [Source 4](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=8>) · [Source 5](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=10>) · [Source 6](<https://www.perlego.com/book/3523335/anathem-pdf>) · [Source 7](<https://books.google.com/books/about/Anathem.html?id=ZnsZfWOpdukC>) · [Source 8](<https://sfrareview.org/wp-content/uploads/2025/05/sfra-5502-anathem.pdf#page=16>) · [Source 9](<https://dialnet.unirioja.es/descarga/libro/575050.pdf#page=1048>) · [Source 10](<https://sfrareview.org/wp-content/uploads/2025/05/sfra-5502-anathem.pdf#page=9>)
 
 <a id="argonautica"></a>
 ## [Argonautica](../data/argonautica-timeline/geography.json)
@@ -1055,7 +1055,7 @@ Follow the two mourners from the symbolic pyre to the greeting. Between their vi
 
 Spacing gives reading order. No common clock ties the blow at the pyramid to the voice in Res. Chapter III places both men at the funeral. The guides leave the final identification open to argument.
 
-[Source 1](<https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141172>) · [Source 2](<https://chapter-summaries.com/books/the-will-of-the-many/chapters/>) · [Source 3](<https://www.supersummary.com/the-will-of-the-many/part-3-chapters-52-60-summary/>) · [Source 4](<https://www.supersummary.com/the-will-of-the-many/summary/>) · [Source 5](<https://www.bookseriesrecaps.com/the-will-of-the-many-summary-recap/>) · [Source 6](<https://www.simonandschuster.com/books/The-Strength-of-the-Few/James-Islington/Hierarchy/9781982141233>) · [Source 7](<https://www.everand.com/book/933681800/The-Strength-of-the-Few>) · [Source 8](<https://chapter-summaries.com/books/the-strength-of-the-few/chapters/>) · [Source 9](<https://miscellanyoffiction.com/summaries/the-strength-of-the-few/>) · [Source 10](<https://www.supersummary.com/the-strength-of-the-few/summary/>)
+[Source 1](<https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141172>) · [Source 2](<https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141196>) · [Source 3](<https://www.simonandschuster.com/books/The-Strength-of-the-Few/James-Islington/Hierarchy/9781982141233>) · [Source 4](<https://www.everand.com/book/933681800/The-Strength-of-the-Few>) · [Source 5](<https://chapter-summaries.com/books/the-strength-of-the-few/chapters/>) · [Source 6](<https://miscellanyoffiction.com/summaries/the-strength-of-the-few/>) · [Source 7](<https://www.supersummary.com/the-strength-of-the-few/summary/>)
 
 <a id="ibn-battuta"></a>
 ## [Ibn Battuta, Travels](../data/ibn-battuta-timeline/geography.json)
@@ -1282,9 +1282,9 @@ Each step marks an episode, with no claim about elapsed time. Smith 6.111.14–1
 
 Follow selected scenes from the reunion and Day 0 into the search, then from Sophia’s visit to the attack in Bitworld. Martín places Daisy’s introduction on page 486 and Egdod’s recognition on page 491.
 
-Steps show reading order. The earlier sighting belongs to the report and has no exact date relative to the game search. The light and the recognition share a scene. Earth and Bitworld have no common clock here.
+Steps show reading order. The reconstructed report has no exact date relative to the game search. The light and the recognition share a scene. Earth and Bitworld have no common clock here.
 
-[Source 1](<https://dlil.overdrive.com/media/571921>) · [Source 2](<https://www.supersummary.com/reamde/summary/>) · [Source 4](<https://crimereads.com/fall-or-dodge-in-hell/>) · [Source 7](<https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=204>) · [Source 8](<https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=209>)
+[Source 1](<https://dlil.overdrive.com/media/571921>) · [Source 2](<https://atlantic-books.co.uk/book/Reamde/>) · [Source 3](<https://eprints.gla.ac.uk/124481/1/124481.pdf>) · [Source 4](<https://crimereads.com/fall-or-dodge-in-hell/>) · [Source 7](<https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=204>) · [Source 8](<https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=209>)
 
 <a id="river-of-stars"></a>
 ## [River of Stars](../data/river-of-stars-timeline/geography.json)

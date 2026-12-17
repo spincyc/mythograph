@@ -34,16 +34,16 @@
     "casualtyRailTitle": "BREACHES & DELAYS",
     "casualtyRailSubtitle": "Revocations, spikes & light-lag",
     "phases": {
-      "normal": { "label": "Scheduled Queue", "color": "#2d6a7a" },
+      "normal": { "label": "Scheduled queue", "color": "#2d6a7a" },
       "spike": { "label": "Unannounced Breach", "color": "#b87618" },
       "revoked": { "label": "Clearance Revoked", "color": "#a63429" },
       "recovery": { "label": "Braking & Hold", "color": "#2f6b47" },
-      "replay": { "label": "Delayed Replay", "color": "#6a3a7a" }
+      "replay": { "label": "Delayed replay", "color": "#6a3a7a" }
     },
     "legendEvents": [
       { "icon": "bolt", "label": "Breach / Revocation", "color": "#a63429" },
       { "icon": "shield", "label": "Aborted / Safe Hold", "color": "#2f6b47" },
-      { "icon": "diamond", "label": "Archived Telemetry", "color": "#6a3a7a" }
+      { "icon": "diamond", "label": "Archived telemetry", "color": "#6a3a7a" }
     ],
     "stages": [
       {
@@ -194,10 +194,10 @@
       },
       {
         "id": "counterfactual-loss",
-        "title": "Conditional Hypothesis · Possible Disappearance (Never Occurred)",
+        "title": "Conditional hypothesis · possible disappearance (never occurred)",
         "subtitle": "Open counterfactual considered by Drummer in replay",
         "badges": ["Conditional Only"],
-        "note": "In Ch. 1 (p. 25), Drummer considers what might have happened had Savage Landing continued through the gate on top of the Freehold ship's dual spike. No transit or loss occurred.",
+        "note": "In Ch. 1 (p. 25), Drummer considers what might have happened had Savage Landing continued through the gate on top of the Freehold ship’s dual spike. No transit or loss occurred.",
         "color": "#a63429",
         "projected": true,
         "waypoints": [
@@ -232,7 +232,7 @@
     "counterThreads": [
       {
         "id": "freehold-rogue",
-        "label": "Unannounced Freehold Vessel (Double-Gate Passage)",
+        "label": "Unannounced Freehold vessel (double-gate passage)",
         "keyLabel": "Freehold Runner (2 Gates)",
         "color": "#d49a2a",
         "outerColor": "#2a1f16",
@@ -295,9 +295,9 @@
         "yOffset": -128,
         "targetYOffset": -86,
         "icon": "bolt",
-        "title": "Risk Rises Twice",
+        "title": "Risk rises twice",
         "lines": ["One unannounced ship hits", "both Slow Zone & Auberon"],
-        "note": "Entering the Slow Zone from Freehold and exiting through the Auberon gate causes two distinct upward pulses on Medina's transit risk curve."
+        "note": "Entering the Slow Zone from Freehold and exiting through the Auberon gate causes two distinct upward pulses on Medina’s transit risk curve."
       },
       {
         "id": "up-replay-gap",
@@ -319,7 +319,7 @@
         "major": true,
         "delta": "SPIKE I",
         "pillSide": "right",
-        "title": "Unexpected Drive Signature",
+        "title": "Unexpected drive signature",
         "lines": ["Freehold vessel enters Slow", "Zone off Union schedule"],
         "note": "First pulse on the Dutchman mass-energy risk curve detected locally by Medina sensors."
       },
@@ -343,7 +343,7 @@
         "major": true,
         "delta": "SPIKE II",
         "pillSide": "right",
-        "title": "Auberon Second Gate",
+        "title": "Auberon second gate",
         "lines": ["Residual signal confirms", "completed rogue passage"],
         "note": "Exiting into Auberon triggers a second risk spike from the same unannounced ship."
       },
@@ -366,7 +366,7 @@
         "tier": 0,
         "delta": ">4h OLD",
         "pillSide": "left",
-        "title": "Delayed Channel Receipt",
+        "title": "Delayed channel receipt",
         "lines": ["Archived Medina log arrives", "after local crisis ends"],
         "note": "Drummer views an archived record more than four hours after local traffic control resolved the crossing."
       },
@@ -378,7 +378,7 @@
         "align": "end",
         "delta": "8-8.5h",
         "pillSide": "left",
-        "title": "Execution Floor & Hypothesis",
+        "title": "Execution floor & hypothesis",
         "lines": ["Earliest order at 8-8.5h;", "possible loss remains unreal"],
         "note": "Drummer weighs the counterfactual disappearance of Savage Landing and the resulting queue fallout across the Ring network."
       }
@@ -465,7 +465,7 @@
           "id": "ex-2",
           "anchors": ["unannounced-entry"],
           "relation": "revoked",
-          "heading": "II · First Risk Spike",
+          "heading": "II · first risk spike",
           "upperSource": "Ch. 1, pp. 24-25 (Slow Zone)",
           "upperText": "Unexpected drive signature bursts into the Slow Zone, spiking the transit risk curve without clearance.",
           "lowerText": "No general threshold equation or ship mass is stated; the text records only the sudden curve jump."
@@ -483,7 +483,7 @@
           "id": "ex-4",
           "anchors": ["auberon-transit"],
           "relation": "witnessed",
-          "heading": "IV · Second Spike at Auberon",
+          "heading": "IV · second spike at Auberon",
           "upperSource": "Ch. 1, p. 25 (Residual Signal)",
           "upperText": "Residual telemetry confirms the Freehold ship passed the second gate into Auberon, raising risk twice.",
           "lowerText": "The two spikes trace a single ship. Only the Freehold vessel crosses."
@@ -539,17 +539,17 @@
     "lenses": [
       { "id": "primary", "label": "Clearance Decisions", "group": "Traffic Streams" },
       { "id": "secondary", "label": "Traffic Log", "group": "Traffic Streams" },
-      { "id": "freehold-rogue", "label": "Unannounced Freehold Ship", "group": "Ship Tracks" },
+      { "id": "freehold-rogue", "label": "Unannounced Freehold ship", "group": "Ship Tracks" },
       { "id": "savage-landing-abort", "label": "Savage Landing (Aborted)", "group": "Ship Tracks" },
-      { "id": "counterfactual-loss", "label": "Hypothesis (Possible Loss)", "group": "Conditional & Replay" },
+      { "id": "counterfactual-loss", "label": "Hypothesis (possible loss)", "group": "Conditional & Replay" },
       { "id": "tsl5-command-window", "label": "TSL-5 8-8.5h Execution Floor", "group": "Conditional & Replay" },
-      { "id": "art-traffic-log", "label": ">4h Archived Replay Log", "group": "Conditional & Replay" }
+      { "id": "art-traffic-log", "label": ">4h archived replay log", "group": "Conditional & Replay" }
     ],
     "clickAction": "scrub",
     "presets": [
       {
         "id": "double-spike-breach",
-        "label": "Double Risk Spike (Slow Zone & Auberon)",
+        "label": "Double risk spike (Slow Zone & Auberon)",
         "note": "Halts the timeline as the unannounced Freehold vessel exits Auberon, driving the hazard curve up twice for a single ship.",
         "mode": "active-only",
         "step": 5
@@ -557,7 +557,7 @@
       {
         "id": "medina-revocation",
         "label": "Medina Revokes Savage Landing",
-        "note": "Focuses the exact moment local traffic control withdraws Savage Landing's clearance mid-communication without waiting for TSL-5.",
+        "note": "Focuses the exact moment local traffic control withdraws Savage Landing’s clearance mid-communication without waiting for TSL-5.",
         "step": 4,
         "focusId": "clearance-revoked"
       },
@@ -569,8 +569,8 @@
       },
       {
         "id": "conditional-loss-branch",
-        "label": "Counterfactual · Possible Disappearance",
-        "note": "Reveals Drummer's open conditional hypothesis ('had Savage Landing continued') without adding a false transit.",
+        "label": "Counterfactual · possible disappearance",
+        "note": "Reveals Drummer’s open conditional hypothesis (‘had Savage Landing continued’) without adding a false transit.",
         "lens": "counterfactual-loss"
       },
       {

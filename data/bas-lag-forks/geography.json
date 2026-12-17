@@ -3,9 +3,9 @@
   "archetype": "forks",
   "preferDark": false,
   "kicker": "MYTHOGRAPH · COUNTERFACTUAL & CONDITION FORK TREE · PLATE I",
-  "subtitle": "China Miéville (2000–2004) · Hedrigall's Destroyed Armada, Uther Doul's Possibility Mining & Judah's Time-Golem",
+  "subtitle": "China Miéville (2000–2004) · Hedrigall’s Destroyed Armada, Uther Doul’s Possibility Mining & Judah’s Time-Golem",
   "edition": "The Scar (2002) · Iron Council (2004)",
-  "note": "Guarded condition-fork state machine contrasting Bas-Lag's two signature counterfactual architectures: in The Scar, Hedrigall reports a wreck whose reality remains undecided while Bellis Coldwine leaves Uther Doul's Possibility Sword design unresolved; in Iron Council, Judah Low freezes the Perpetual Train in a time-golem to forestall slaughter by New Crobuzon's militia, leaving the train eternally poised without a release date.",
+  "note": "Guarded condition-fork state machine contrasting Bas-Lag’s two signature counterfactual architectures: in The Scar, Hedrigall reports a wreck whose reality remains undecided while Bellis Coldwine leaves Uther Doul’s Possibility Sword design unresolved; in Iron Council, Judah Low freezes the Perpetual Train in a time-golem to forestall slaughter by New Crobuzon’s militia, leaving the train eternally poised without a release date.",
   "sources": [
     "https://en.wikipedia.org/wiki/Bas-Lag",
     "https://en.wikipedia.org/wiki/The_Scar_(novel)",
@@ -20,14 +20,14 @@
     { "name": "Armada Drawn Over the Scar (Averted)", "at": [624, 212], "note": "Hedrigall's castaway account of an Armada destroyed at the rift's edge." },
     { "name": "Mutiny Turns Armada Back (Enacted)", "at": [624, 386], "note": "Armada abandons the Scar once the survivor's testimony spreads." },
     { "name": "Militia Destroys the Train (Averted)", "at": [624, 558], "note": "Projected destruction forestalled when Judah casts the time-golem." },
-    { "name": "Judah's Time-Golem Freezes the Train", "at": [624, 730], "major": true, "note": "Arrests the train's time; Ann-Hari kills Judah minutes later without releasing stasis." },
-    { "name": "Uther Doul's Design Unresolved", "at": [886, 300], "note": "Bellis's closing letter leaves real-branch fugitive vs staged warning open." },
+    { "name": "Judah’s Time-Golem Freezes the Train", "at": [624, 730], "major": true, "note": "Arrests the train's time; Ann-Hari kills Judah minutes later without releasing stasis." },
+    { "name": "Uther Doul’s Design Unresolved", "at": [886, 300], "note": "Bellis's closing letter leaves real-branch fugitive vs staged warning open." },
     { "name": "Train Poised — Unfinished Arrival", "at": [886, 670], "major": true, "note": "The Perpetual Train remains frozen at the city edge with no date for failure." }
   ],
   "spec": {
     "work": "The Bas-Lag Trilogy",
     "edition": "The Scar (2002) · Iron Council (2004)",
-    "summary": "Condition gates separating enacted outcomes from Hedrigall's counterfactual Armada, Doul's open design, and Judah's averted militia slaughter",
+    "summary": "Condition gates separating enacted outcomes from Hedrigall’s counterfactual Armada, Doul’s open design, and Judah’s averted militia slaughter",
     "start": "bl-nexus",
     "anchors": [
       "data/bas-lag-timeline/geography.json#bl-alternative",
@@ -47,9 +47,9 @@
     },
     "stages": [
       { "id": "st-juncture", "label": "Crisis Origin" },
-      { "id": "st-pivot", "label": "Condition Gate" },
+      { "id": "st-pivot", "label": "Condition gate" },
       { "id": "st-branch", "label": "Divergent Path" },
-      { "id": "st-verdict", "label": "Closing State" }
+      { "id": "st-verdict", "label": "Closing state" }
     ],
     "states": [
       {
@@ -65,14 +65,14 @@
       },
       {
         "id": "bl-armada-tow",
-        "label": "Avanc Hauls Armada Toward the Scar",
+        "label": "Avanc hauls Armada toward the Scar",
         "subtitle": "Hidden Ocean · Hedrigall vanishes",
         "scope": "narrated",
         "kind": "pivot",
         "stage": 1,
         "locator": "The Scar · Summoning & Hidden Ocean",
         "evidence": "primary",
-        "note": "Krüach Aum's ritual harnesses the avanc to tow Armada toward the reality-tearing Scar."
+        "note": "Krüach Aum’s ritual harnesses the avanc to tow Armada toward the reality-tearing Scar."
       },
       {
         "id": "bl-council-approach",
@@ -89,11 +89,11 @@
         "id": "bl-scar-abyss",
         "label": "Armada Drawn Over the Scar",
         "subtitle": "Wreck of the Arrogance",
-        "scope": "Hedrigall's account",
+        "scope": "Hedrigall’s account",
         "stage": 2,
         "locator": "The Scar · Castaway's testimony",
         "evidence": "disputed",
-        "note": "Recovered castaway Hedrigall claims he survived an Armada destroyed over the rift's edge."
+        "note": "Recovered castaway Hedrigall claims he survived an Armada destroyed over the rift’s edge."
       },
       {
         "id": "bl-armada-mutiny",
@@ -103,71 +103,71 @@
         "stage": 2,
         "locator": "The Scar · The mutiny",
         "evidence": "primary",
-        "note": "Efforts to suppress the castaway's story fail; Armada's citizens revolt and steer away from the Scar."
+        "note": "Efforts to suppress the castaway’s story fail; Armada’s citizens revolt and steer away from the Scar."
       },
       {
         "id": "bl-militia-clash",
-        "label": "Militia Destroys the Perpetual Train",
+        "label": "Militia destroys the Perpetual Train",
         "subtitle": "Projected slaughter in real time",
         "scope": "forecast",
         "stage": 2,
         "locator": "Iron Council · Waiting militia",
         "evidence": "inferred",
-        "note": "Expected annihilation if the returning train meets New Crobuzon's armed cordon without stasis."
+        "note": "Expected annihilation if the returning train meets New Crobuzon’s armed cordon without stasis."
       },
       {
         "id": "bl-time-stasis",
-        "label": "Judah's Time-Golem Freezes the Train",
+        "label": "Judah’s time-golem freezes the train",
         "subtitle": "Ann-Hari kills Judah minutes later",
         "scope": "narrated",
         "kind": "pivot",
         "stage": 2,
         "locator": "Iron Council · The time golem",
         "evidence": "primary",
-        "note": "Judah Low arrests the train's time; Ann-Hari kills him for seizing the Council's choice, yet stasis endures."
+        "note": "Judah Low arrests the train’s time; Ann-Hari kills him for seizing the Council’s choice, yet stasis endures."
       },
       {
         "id": "bl-doul-open",
-        "label": "Uther Doul's Design Left Open",
+        "label": "Uther Doul’s design left open",
         "subtitle": "Alternate survivor vs staged omen",
-        "scope": "Bellis's closing letter",
+        "scope": "Bellis’s closing letter",
         "kind": "convergent",
         "stage": 3,
         "terminal": true,
         "locator": "The Scar · Closing letter home",
         "evidence": "disputed",
-        "note": "Bellis reconsiders Doul's Possibility Sword manipulation without resolving whether Hedrigall came from another branch."
+        "note": "Bellis reconsiders Doul’s Possibility Sword manipulation without resolving whether Hedrigall came from another branch."
       },
       {
         "id": "bl-monument-poised",
-        "label": "Train Poised — Unfinished Arrival",
+        "label": "Train poised — unfinished arrival",
         "subtitle": "No date supplied for golem failure",
         "scope": "narrated",
         "stage": 3,
         "terminal": true,
         "locator": "Iron Council · Closing view",
         "evidence": "primary",
-        "note": "The frozen train stands at the city's threshold as a living monument perpetually about to arrive."
+        "note": "The frozen train stands at the city’s threshold as a living monument perpetually about to arrive."
       }
     ],
     "gates": [
       {
         "stateId": "bl-armada-tow",
-        "label": "Possibility Sword & Scar Gate",
-        "condition": "Hold course to the Scar vs mutiny upon hearing Hedrigall's castaway story",
-        "note": "Separates Hedrigall's wrecked-Armada testimony from the enacted mutiny that keeps Armada afloat."
+        "label": "Possibility sword & Scar gate",
+        "condition": "Hold course to the Scar vs mutiny upon hearing Hedrigall’s castaway story",
+        "note": "Separates Hedrigall’s wrecked-Armada testimony from the enacted mutiny that keeps Armada afloat."
       },
       {
         "stateId": "bl-council-approach",
         "label": "Time-Golem Intervention Gate",
         "condition": "Judah casts time-golem vs unchecked clash with New Crobuzon militia",
-        "note": "Contrasts the expected real-time destruction of the Perpetual Train against Judah's temporal arrest."
+        "note": "Contrasts the expected real-time destruction of the Perpetual Train against Judah’s temporal arrest."
       },
       {
         "stateId": "bl-time-stasis",
         "label": "Golem Persistence Gate",
-        "condition": "Judah's death does not break the time-golem",
-        "note": "Leaves the eventual release date unstated at the novel's close."
+        "condition": "Judah’s death does not break the time-golem",
+        "note": "Leaves the eventual release date unstated at the novel’s close."
       }
     ],
     "transitions": [
@@ -187,7 +187,7 @@
         "from": "bl-nexus",
         "to": "bl-council-approach",
         "event": "Iron Council votes to return",
-        "guard": "Word of New Crobuzon's unrest reaches the mobile train",
+        "guard": "Word of New Crobuzon’s unrest reaches the mobile train",
         "witness": "Narrator",
         "mode": "enacted",
         "evidence": "primary",
@@ -198,7 +198,7 @@
         "from": "bl-armada-tow",
         "to": "bl-scar-abyss",
         "event": "Alternative Armada wrecked",
-        "guard": "If the Lovers keep towing straight across the Scar's lip",
+        "guard": "If the Lovers keep towing straight across the Scar’s lip",
         "witness": "Hedrigall (castaway)",
         "mode": "averted",
         "evidence": "disputed",
@@ -232,7 +232,7 @@
         "to": "bl-doul-open",
         "event": "Competing branch enters doubt",
         "guard": "If Scar-possibility mechanics genuinely forked Hedrigall",
-        "witness": "Hedrigall's account",
+        "witness": "Hedrigall’s account",
         "mode": "open",
         "evidence": "disputed",
         "locator": "The Scar · Castaway's testimony"
@@ -243,7 +243,7 @@
         "to": "bl-militia-clash",
         "event": "Unchecked militia ambush",
         "guard": "If Judah withholds the time-golem at the city boundary",
-        "witness": "Judah Low's fear",
+        "witness": "Judah Low’s fear",
         "mode": "averted",
         "evidence": "inferred",
         "locator": "Iron Council · Waiting militia"
@@ -298,7 +298,7 @@
     },
     "lenses": [
       { "id": "all", "label": "All Outcomes", "group": "Outcome Mode" },
-      { "id": "enacted", "label": "Enacted History", "group": "Outcome Mode" },
+      { "id": "enacted", "label": "Enacted history", "group": "Outcome Mode" },
       { "id": "averted", "label": "Averted Ruin", "group": "Outcome Mode" },
       { "id": "disputed", "label": "Disputed / Open", "group": "Outcome Mode" },
       { "id": "bl-armada-tow", "label": "The Scar · Armada Gate", "group": "Gates" },
@@ -308,33 +308,33 @@
     "presets": [
       {
         "id": "enacted-bas-lag",
-        "label": "Enacted History Only",
-        "note": "Mutes averted counterfactuals to isolate Armada's turnback and the Perpetual Train frozen outside New Crobuzon.",
+        "label": "Enacted history only",
+        "note": "Mutes averted counterfactuals to isolate Armada’s turnback and the Perpetual Train frozen outside New Crobuzon.",
         "mode": "canonical-only"
       },
       {
         "id": "counterfactual-branches",
-        "label": "Averted Ruin & Open Ambiguities",
-        "note": "Highlights Hedrigall's wrecked Armada, the averted militia slaughter, and Bellis's unresolved assessment of Uther Doul.",
+        "label": "Averted ruin & open ambiguities",
+        "note": "Highlights Hedrigall’s wrecked Armada, the averted militia slaughter, and Bellis’s unresolved assessment of Uther Doul.",
         "mode": "counterfactual"
       },
       {
         "id": "flip-time-golem-gate",
         "label": "Flip Gate · No Time-Golem",
-        "note": "Inverts Judah's Iron Council gate—promoting the averted militia clash to active supposition while suspending stasis.",
+        "note": "Inverts Judah’s Iron Council gate—promoting the averted militia clash to active supposition while suspending stasis.",
         "mode": "flip-assumption",
         "focusId": "bl-council-approach"
       },
       {
         "id": "trace-armada-scar",
         "label": "Trace The Scar · Armada & Doul",
-        "note": "Isolates the Scar possibility fork from the avanc tow through Hedrigall's castaway testimony to Bellis's closing letter.",
+        "note": "Isolates the Scar possibility fork from the avanc tow through Hedrigall’s castaway testimony to Bellis’s closing letter.",
         "focusId": "bl-armada-tow"
       },
       {
         "id": "stage-closing-states",
         "label": "Stage IV · Unfinished Settlements",
-        "note": "Focuses the closing column pairing Doul's open ambiguity with the perpetually poised Iron Council.",
+        "note": "Focuses the closing column pairing Doul’s open ambiguity with the perpetually poised Iron Council.",
         "step": 3
       }
     ]

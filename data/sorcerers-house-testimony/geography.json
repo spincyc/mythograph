@@ -5,7 +5,7 @@
   "kicker": "MYTHOGRAPH · TESTIMONY & TRANSMISSION GRAPH · PLATE I",
   "subtitle": "Gene Wolfe (2010) · Epistolary Channels, Deed Revisions, Prison Hearsay & Disputed Letter 44 Authorship",
   "edition": "Tor Books (2010) · Letters 1–44",
-  "note": "Four-layer PROV-O testimony and correspondence graph tracing how claims circulate across the forty-four epistles of Gene Wolfe's The Sorcerer's House—from Bax's improvised notebook-paper Letter 1 to Shell, through Martha Murrey's revised deed disclosures and Shell's secondhand prison report on Alexander Skotos, to the closing Letter 44 ('Home'), printed under George's signature to Millie while leaving twin impersonation and Bax's passage into Faerie explicitly contested.",
+  "note": "Four-layer PROV-O testimony and correspondence graph tracing how claims circulate across the forty-four epistles of Gene Wolfe’s The Sorcerer’s House—from Bax’s improvised notebook-paper Letter 1 to Shell, through Martha Murrey’s revised deed disclosures and Shell’s secondhand prison report on Alexander Skotos, to the closing Letter 44 (‘Home’), printed under George’s signature to Millie while leaving twin impersonation and Bax’s passage into Faerie explicitly contested.",
   "sources": [
     "https://us.macmillan.com/books/9781429991773/thesorcerershouse/",
     "https://en.wikipedia.org/wiki/The_Sorcerer%27s_House",
@@ -21,16 +21,16 @@
   "stops": [
     { "name": "Letter 1 · Notebook Stationery", "at": [240, 270], "major": true, "note": "Bax constructs a reply channel to Shell from Medicine Man using bought envelopes and notebook paper." },
     { "name": "Black House Deed & Will (L2 & L34)", "at": [460, 320], "major": true, "note": "Bax credits Mr. Black in his report to George. In Letter 34 to Millie he says Martha claimed the choice as hers." },
-    { "name": "Letter 24 · Shell's Prison Hearsay", "at": [620, 360], "note": "Shell tells Bax about Iron Mike’s encounter with Alexander Skotos." },
-    { "name": "Letters 16–33 · Millie's Direct Channel", "at": [760, 390], "note": "Secret Bax–Millie correspondence warning of George and enclosing Millie's photograph." },
-    { "name": "Letter 44 · 'Home' (Signed George)", "at": [920, 420], "major": true, "note": "Closing epistle signed 'George' telling Millie that Bax has gone to Faerie; authorship disputed." },
+    { "name": "Letter 24 · Shell’s Prison Hearsay", "at": [620, 360], "note": "Shell tells Bax about Iron Mike’s encounter with Alexander Skotos." },
+    { "name": "Letters 16–33 · Millie’s Direct Channel", "at": [760, 390], "note": "Secret Bax–Millie correspondence warning of George and enclosing Millie's photograph." },
+    { "name": "Letter 44 · ‘Home’ (Signed George)", "at": [920, 420], "major": true, "note": "Closing epistle signed 'George' telling Millie that Bax has gone to Faerie; authorship disputed." },
     { "name": "Witness Access Matrix", "at": [1226, 390], "note": "Separates directly attested letter writers/readers from unconfirmed addressees and disputed signatures." }
   ],
   "spec": {
-    "title": "The Sorcerer's House — 44 Letters, Reports & Letter 44 Authorship",
-    "work": "The Sorcerer's House",
+    "title": "The Sorcerer’s House — 44 letters, reports & Letter 44 authorship",
+    "work": "The Sorcerer’s House",
     "edition": "Tor Books (2010) · Letters 1–44",
-    "colophon": "PROV-O provenance graph separating printed epistolary carriers, secondhand prison hearsay, and competing attributions on Letter 44 ('Home').",
+    "colophon": "PROV-O provenance graph separating printed epistolary carriers, secondhand prison hearsay, and competing attributions on Letter 44 (‘Home’).",
     "anchors": [
       "data/sorcerers-house-timeline/geography.json#sh-arrival",
       "data/sorcerers-house-timeline/geography.json#sh-shell",
@@ -41,7 +41,7 @@
       {
         "id": "prop-deed",
         "key": "house-deed",
-        "label": "Title & Grant of Black House",
+        "label": "Title & grant of Black House",
         "summary": "How Bax gained possession of Black House—first reported as routine title transfer (L2), then claimed by Martha Murrey (L34).",
         "locator": "Letters 1, 2 & 34",
         "evidence": "primary"
@@ -50,15 +50,15 @@
         "id": "prop-skotos",
         "key": "skotos-history",
         "label": "Alexander Skotos & Old Nick",
-        "summary": "Background of the house's former owner and Nicholas the Butler across prison rumor and Zwart's final disclosure.",
+        "summary": "Background of the house’s former owner and Nicholas the Butler across prison rumor and Zwart’s final disclosure.",
         "locator": "Letters 18, 24, 31 & 41",
         "evidence": "secondary"
       },
       {
         "id": "prop-letter44",
         "key": "letter-44-author",
-        "label": "Letter 44 · 'Home' Authorship",
-        "summary": "Closing letter signed 'George' tells Millie that Bax departed for Faerie; readers contest whether George or Bax held the pen.",
+        "label": "Letter 44 · ‘Home’ Authorship",
+        "summary": "Closing letter signed ‘George’ tells Millie that Bax departed for Faerie; readers contest whether George or Bax held the pen.",
         "locator": "Letter 44 · Home",
         "evidence": "disputed"
       }
@@ -76,7 +76,7 @@
       },
       {
         "id": "deed-record",
-        "label": "Deed Letters (L2, L22 & L34)",
+        "label": "Deed letters (L2, L22 & L34)",
         "medium": "epistolary & deed report",
         "contentKey": "house-deed",
         "locator": "Letters 2, 22 & 34",
@@ -86,12 +86,12 @@
       },
       {
         "id": "shell-letter",
-        "label": "Letter 24 · Shell's Report",
+        "label": "Letter 24 · Shell’s Report",
         "medium": "prison correspondence",
         "contentKey": "skotos-history",
-        "locator": "Letter 24 · Shell's Report",
+        "locator": "Letter 24 · Shell’s Report",
         "evidence": "secondary",
-        "note": "Relays a fellow prisoner's memory of Alexander Skotos rather than firsthand observation.",
+        "note": "Relays a fellow prisoner’s memory of Alexander Skotos rather than firsthand observation.",
         "color": "#7c4d1a"
       },
       {
@@ -106,19 +106,19 @@
       },
       {
         "id": "letter-44",
-        "label": "Letter 44 · 'Home' (Signed George)",
+        "label": "Letter 44 · ‘Home’ (Signed George)",
         "medium": "signed closing epistle",
         "contentKey": "letter-44-author",
         "locator": "Letter 44 · Home · Signed George",
         "evidence": "disputed",
-        "note": "Addressed to Millie under George's signature reporting Bax's exit to Faerie; authorship contested between twins.",
+        "note": "Addressed to Millie under George’s signature reporting Bax’s exit to Faerie; authorship contested between twins.",
         "color": "#9c2f24"
       }
     ],
     "witnesses": [
       { "id": "w:bax", "name": "Bax", "role": "Primary Epistoler", "color": "#1f5a7a", "note": "Recently paroled twin occupying Black House and authoring nearly the entire correspondence." },
       { "id": "w:george", "name": "George", "role": "Twin & Signatory", "color": "#9c2f24", "note": "George disrupts the will reading and helps confine Nicholas. The last letter bears his name, though its author is disputed." },
-      { "id": "w:millie", "name": "Millie", "role": "George's Wife", "color": "#6a3a7a", "note": "Opens a secret letter channel to Bax in Letter 16 and stands as addressee of Letter 44." },
+      { "id": "w:millie", "name": "Millie", "role": "George’s Wife", "color": "#6a3a7a", "note": "Opens a secret letter channel to Bax in Letter 16 and stands as addressee of Letter 44." },
       { "id": "w:shell", "name": "Shell", "role": "Former Cellmate", "color": "#7c4d1a", "note": "Recipient of Letter 1 and transmitter of prison hearsay about Skotos in Letter 24." },
       { "id": "w:martha", "name": "Martha Murrey", "role": "Deed Custodian", "color": "#2b6144", "note": "Bax reports what Martha told him about the house in Letters 2 and 34." },
       { "id": "w:doris", "name": "Doris Griffin", "role": "Broker & Witness", "color": "#3a5f6b", "note": "Leads Bax to Martha, leaves in Letter 40, and reports confining Nicholas alongside George in Letter 42." }
@@ -181,7 +181,7 @@
         "kind": "hearsay",
         "carrier": "shell-letter",
         "claim": "Shell relays Iron Mike’s account of meeting Skotos. The encounter remains undated.",
-        "locator": "Letter 24 · Shell's Report",
+        "locator": "Letter 24 · Shell’s Report",
         "evidence": "inferred",
         "transmission": "hearsay",
         "refs": [1, 2, 7]
@@ -192,7 +192,7 @@
         "actor": "Bax",
         "kind": "read",
         "carrier": "millie-channel",
-        "claim": "Bax receives Millie's private letter and enclosed portrait outside George's view.",
+        "claim": "Bax receives Millie’s private letter and enclosed portrait outside George’s view.",
         "locator": "Letter 33 · Millie Sends a Photograph",
         "evidence": "primary",
         "refs": [1, 2]
@@ -239,7 +239,7 @@
     "attributions": [
       {
         "id": "attr-printed-sig",
-        "label": "Printed Tor 2010 signature reads 'George'",
+        "label": "Printed Tor 2010 signature reads ‘George’",
         "speaker": "Surface Epistle Text",
         "carrier": "letter-44",
         "status": "attested",
@@ -248,12 +248,12 @@
       },
       {
         "id": "attr-bax-imposture",
-        "label": "Disputed reading: Bax writing in George's place",
+        "label": "Disputed reading: Bax writing in George’s place",
         "speaker": "Readers who suspect Bax",
         "carrier": "letter-44",
         "status": "disputed",
         "locator": "Letters 1–44 · twin voice continuity",
-        "note": "Critics debate whether Bax assumed George's identity after the strip battle; no explicit admission closes the gap."
+        "note": "Critics debate whether Bax assumed George’s identity after the strip battle; no explicit admission closes the gap."
       },
       {
         "id": "attr-martha-reframe",
@@ -270,8 +270,8 @@
         "speaker": "Iron Mike via Shell",
         "carrier": "shell-letter",
         "status": "inferred",
-        "locator": "Letter 24 · Shell's Report",
-        "note": "Transmitted without firsthand verification of Skotos's sorcery."
+        "locator": "Letter 24 · Shell’s Report",
+        "note": "Transmitted without firsthand verification of Skotos’s sorcery."
       }
     ]
   },
@@ -307,10 +307,10 @@
     "lenses": [
       { "id": "all", "label": "All Carriers & Witnesses", "group": "Scope" },
       { "id": "letter-1", "label": "Letter 1 · Notebook Mail", "group": "Carriers" },
-      { "id": "deed-record", "label": "Deed Letters (L2–L34)", "group": "Carriers" },
-      { "id": "shell-letter", "label": "Letter 24 · Prison Report", "group": "Carriers" },
+      { "id": "deed-record", "label": "Deed letters (L2–L34)", "group": "Carriers" },
+      { "id": "shell-letter", "label": "Letter 24 · prison report", "group": "Carriers" },
       { "id": "millie-channel", "label": "Letters 16–33 · Millie", "group": "Carriers" },
-      { "id": "letter-44", "label": "Letter 44 · 'Home'", "group": "Carriers" },
+      { "id": "letter-44", "label": "Letter 44 · ‘Home’", "group": "Carriers" },
       { "id": "w:bax", "label": "Bax", "group": "Witnesses" },
       { "id": "w:george", "label": "George", "group": "Witnesses" },
       { "id": "w:millie", "label": "Millie", "group": "Witnesses" }
@@ -320,7 +320,7 @@
       {
         "id": "attested-firsthand",
         "label": "Attested Direct Letters Only",
-        "note": "Filters out unconfirmed dispatch, Shell's prison hearsay, and the disputed Letter 44 authorship claim.",
+        "note": "Filters out unconfirmed dispatch, Shell’s prison hearsay, and the disputed Letter 44 authorship claim.",
         "mode": "firsthand-only"
       },
       {
@@ -343,7 +343,7 @@
       },
       {
         "id": "step-martha-deed",
-        "label": "Letter 34 · Martha's Deed Revision",
+        "label": "Letter 34 · Martha’s Deed Revision",
         "note": "Shows Letter 34, where Bax revises his account of the transfer of Black House.",
         "step": 6,
         "focusId": "sh-a7"
