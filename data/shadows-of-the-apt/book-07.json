@@ -1,14 +1,17 @@
 {
   "title": "Heirs of the Blade",
-  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780230761728"],
-  "limits": "The Windlass comes to rest below Barrier Ridge. Suon Ren remains a proposal. Tynisa understands the figure on deck as a memory. The synopsis describes a pursuit.",
+  "sources": [
+    "https://extracts.panmacmillan.com/extract?isbn=9780230761728",
+    "https://books.google.com/books?id=Gjt-VS_4fuMC"
+  ],
+  "limits": "The offer at the Hitch precedes a separate account of Tynisa in Suon Ren. Her response to the image of Tisamon aboard ship cannot settle what later happens in the museum.",
   "routes": [
     {
-      "name": "Tynisa and Allanbridge",
-      "note": "Barrier Ridge. The Windlass has flown over forest. Its next crossing still lies ahead.",
+      "name": "Tynisa and the Salmae",
+      "note": "The first offer of a landing proves less useful than the scenes that follow. They show Tynisa among the people of Suon Ren and then at the seat of Salma’s family.",
       "major": true,
-      "refs": [0],
-      "stops": ["Windlass", "The Hitch"],
+      "refs": [0, 1],
+      "stops": ["Windlass", "The Hitch", "Suon Ren", "Leose"],
       "visits": [
         {
           "id": "ridge/ship",
@@ -30,6 +33,61 @@
           "refs": [0],
           "links": [
             { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=offer" }
+          ]
+        },
+        {
+          "id": "ridge/suon",
+          "place": "Suon Ren",
+          "label": "A stranger in a village",
+          "locator": "PT27–31 · a view from above and a walk",
+          "note": "Allanbridge points out the village and the canals. When Tynisa walks through Suon Ren she discovers how deliberately its people can ignore her.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=guest" }
+          ]
+        },
+        {
+          "id": "ridge/leose",
+          "place": "Leose",
+          "label": "A scattered estate",
+          "locator": "PT66–76 and PT296–298 · Gaved’s directions and the audience",
+          "note": "Gaved explains that Leose covers villages around a castle. Tynisa tells Salma’s mother whom she has come about. In a later audience Elass asks for the use of her sword.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "Seda’s visitor after dark",
+      "note": "The private audience traces a passage through the imperial museum. A shared ancestor makes the visitor valuable to the Empress.",
+      "major": true,
+      "refs": [1],
+      "stops": ["Capitas", "Hall of helms", "Effigy"],
+      "visits": [
+        {
+          "id": "karrec/roof",
+          "place": "Capitas",
+          "label": "Favour at court",
+          "locator": "PT560–566 · an audience after closing",
+          "note": "A visit after hours seems a mark of distinction. This evening Major Karrec, an officer of the Consortium, has the Empress’s attention.",
+          "refs": [1]
+        },
+        {
+          "id": "karrec/hall",
+          "place": "Hall of helms",
+          "label": "The occupied Commonweal",
+          "locator": "PT566–567 · the gallery and the doorway",
+          "note": "Karrec recounts his exploits among the empty helmets of fallen nobles. Much less confident at the next doorway, he hesitates as Seda takes up a torch.",
+          "refs": [1]
+        },
+        {
+          "id": "karrec/effigy",
+          "place": "Effigy",
+          "label": "A shared grandfather",
+          "locator": "PT569–572 · the guards and a reply",
+          "note": "Seda tells Karrec they share a grandfather. Guards pin him to the effigy and collect his blood. When Seda claims the Masters’ legacy, a voice tells her she is the second to bear their mark.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=museum" }
           ]
         }
       ]

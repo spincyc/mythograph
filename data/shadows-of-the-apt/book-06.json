@@ -1,45 +1,144 @@
 {
   "title": "The Sea Watch",
-  "sources": ["https://shadowsoftheapt.fandom.com/wiki/Tomasso"],
-  "limits": "PT28 and PT178 leave the disappearances open. The voyage of the Tidenfree and the Bloodfly inheritance follow the community history of Tomasso.",
+  "sources": [
+    "https://extracts.panmacmillan.com/extract?isbn=9780330544924",
+    "https://books.google.com/books?id=RixCOwbCM5EC"
+  ],
+  "limits": "Evidence against ordinary piracy leaves individual disappearances open. The searches at the barge fail to secure the meeting. The quarrel over the succession is settled away from the surface ships.",
   "routes": [
     {
       "name": "The Tidenfree and escort",
-      "note": "The community history of Tomasso places an inquiry at Kanateris before the offshore meeting with Teornis. The return divides two voyages.",
+      "note": "Stenwold needs proof before accusing a powerful Spider house. He finds it in captured papers. Neither side can secure the open water where he goes to meet Teornis.",
       "major": true,
-      "refs": [0],
-      "stops": ["Collegium", "Kanateris", "Collegium", "Ocean raft"],
+      "refs": [1],
+      "stops": [
+        "Collegium", "Kanateris", "Collegium", "Meeting barge", "Hermatyre", "Collegium", "Hermatyre",
+        "Cathedra Edmir", "Collegium", "Collegium bay"
+      ],
       "visits": [
         {
           "id": "trade/city",
           "place": "Collegium",
-          "label": "A trade proposed",
-          "locator": "Tomasso · The Sea Watch, offer",
-          "note": "Tomasso offers help in return for a hearing on legitimate trade.",
-          "refs": [0]
+          "label": "Looking for pirates",
+          "locator": "PT92–95 · Tomasso’s factor",
+          "note": "Stenwold thinks he could use pirates. Tomasso’s people have already been looking for a suitable Assembler. Laszlo has been watching Stenwold’s home.",
+          "refs": [1]
         },
         {
           "id": "trade/port",
           "place": "Kanateris",
-          "label": "Trade under attack",
-          "locator": "Tomasso · Kanateris contacts",
-          "note": "Tomasso’s contacts implicate the Aldanrael. The earlier argument over piracy cannot settle every disappearance.",
-          "refs": [0]
+          "label": "On the island",
+          "locator": "PT135–143 · Kanateris waking",
+          "note": "Tomasso guides Stenwold through crowded streets on the island’s rocky sides. Precedence in the crowd depends on proximity to the centre.",
+          "refs": [1]
         },
         {
           "id": "trade/home",
           "place": "Collegium",
           "label": "Back in port",
-          "locator": "Tomasso · return",
-          "note": "The crew returns to Collegium before Stenwold goes to meet Teornis.",
-          "refs": [0]
+          "locator": "PT148, PT161–162 and PT186 · the Amphiophos and the study",
+          "note": "The suspicion that came back with Stenwold from the island now has the weight of written evidence. In his study he tells Drillen that papers taken from a ship name the Aldanrael.",
+          "refs": [1]
         },
         {
           "id": "trade/raft",
-          "place": "Ocean raft",
-          "label": "An escort divided",
-          "locator": "Tomasso · meeting with Teornis",
-          "note": "Arkeuthys pulls Laszlo beneath the water. The meeting gives the shipboard inquiry a new urgency.",
+          "place": "Meeting barge",
+          "label": "Under the barge",
+          "locator": "PT216–230 · Teornis and the searches",
+          "note": "Each side inspects the vessel. Laszlo waves a white cloth. Once the delegates are aboard, armed figures come over the side and Stenwold strikes at a tentacle.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=ambush" }
+          ]
+        },
+        {
+          "id": "trade/colony",
+          "place": "Hermatyre",
+          "label": "Captives below",
+          "locator": "PT237–260 · the Edmir’s prisoners",
+          "note": "Arkeuthys claims to have recognised the two leaders because they were trading insults. Laszlo learns that the tunnels run beneath the Edmir’s palace.",
+          "refs": [1]
+        },
+        {
+          "id": "trade/again",
+          "place": "Collegium",
+          "label": "Unexpected guests",
+          "locator": "PT479 · Laszlo’s introduction",
+          "note": "Laszlo introduces sea people to his uncle Tomasso. The two Flies’ warm greeting helps ease their guests’ discomfort.",
+          "refs": [1]
+        },
+        {
+          "id": "trade/heir",
+          "place": "Hermatyre",
+          "label": "Meeting an old enemy",
+          "locator": "PT581–588 · the return to Hermatyre",
+          "note": "Stenwold recognises the octopus that dragged him down. This time the returning claimant Aradocles can address Arkeuthys directly.",
+          "refs": [1]
+        },
+        {
+          "id": "trade/cathedra",
+          "place": "Cathedra Edmir",
+          "label": "A familiar centre",
+          "locator": "PT591–594 · the challenge",
+          "note": "Stenwold finally recognises the heart of Hermatyre. The young claimant steps out from the crowd and calls on his uncle Claeon to face him.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=nephew" }
+          ]
+        },
+        {
+          "id": "trade/surface",
+          "place": "Collegium",
+          "label": "A base on the cliffs",
+          "locator": "PT606–610 · the business of peace",
+          "note": "Stenwold calls a secret meeting on reaching land. Tomasso is to lease a disused wayhouse as a centre for trade. The Tidenfree must wait for the marriage below decks.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=wedding" }
+          ]
+        },
+        {
+          "id": "trade/harbour",
+          "place": "Collegium bay",
+          "label": "Mycella’s fleet",
+          "locator": "PT613–616 · the sinking ships",
+          "note": "Lady-Martial Mycella sees the Glorious Phaedris in distress. A second ship sinks faster. Stenwold warns that the whole fleet will go the same way unless she withdraws.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=fleet" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "A prince on land",
+      "note": "Four years earlier Aradocles escapes under the protection of a party from the sea. A change of name in a trading post helps hide the heir whose return will challenge Claeon.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Tree line", "Felyal", "Arvandine"],
+      "visits": [
+        {
+          "id": "oakleaves/beach",
+          "place": "Tree line",
+          "label": "Water at his calves",
+          "locator": "Chapter 1 · Four years ago, the landing",
+          "note": "The boy recoils from the forest before he has even left the water. Paladrya holds him against her. The sky above him seems to have no limits.",
+          "refs": [0]
+        },
+        {
+          "id": "oakleaves/hide",
+          "place": "Felyal",
+          "label": "Concealed among the trees",
+          "locator": "Chapter 1 · Cynthaen’s return",
+          "note": "His skin takes on the colours of the plants. Cynthaen returns with footwear so unfamiliar to the party that she has to help fasten the straps.",
+          "refs": [0]
+        },
+        {
+          "id": "oakleaves/post",
+          "place": "Arvandine",
+          "label": "Penhold’s household",
+          "locator": "Chapter 1 · the eighth knock",
+          "note": "Cynthaen leads the group out of the trees into Arvandine. The merchant hears Aradocles give his name and turns it into Arad Oakleaves. The boy accepts a home with him. A look ahead to the Second Army’s advance reveals that even this post will burn.",
           "refs": [0]
         }
       ]

@@ -1,6 +1,97 @@
 {
   "title": "The Sea Watch",
-  "sources": ["https://shadowsoftheapt.fandom.com/wiki/Tomasso"],
-  "limits": "PT28 and PT178 leave the disappearances open. The voyage of the Tidenfree and the Bloodfly inheritance follow the community history of Tomasso.",
-  "routes": []
+  "sources": ["https://books.google.com/books?id=RixCOwbCM5EC"],
+  "limits": "PT128 counts generations of pirates. The community history calls Tomasso the fourth Bloodfly. Those counts need not measure the same thing. The claim to Hermatyre and the succession aboard ship belong to separate families.",
+  "routes": [
+    {
+      "name": "Kin aboard the Tidenfree",
+      "note": "The Bloodfly crew makes a trade of family ties. An old man’s death changes who holds the title. A meeting arranged by a younger relative brings another people into the business.",
+      "major": true,
+      "stops": ["Tomasso’s father", "Tomasso", "Laszlo", "Wys"],
+      "visits": [
+        {
+          "id": "tidenfree/father",
+          "place": "Tomasso’s father",
+          "label": "A man aboard ship",
+          "locator": "PT92 and PT107 · care for Himself",
+          "note": "Tomasso checks whether the old man is asleep and describes paying a trusted friend to look after him. The older man’s identity matters when the title changes hands.",
+          "refs": [0]
+        },
+        {
+          "id": "tidenfree/tomasso",
+          "place": "Tomasso",
+          "label": "Condolences",
+          "locator": "PT128 and PT219 · the family business",
+          "note": "The crew explains how useful skills come into the family through marriages. Later, when Stenwold hears the news about the Bloodfly, he thinks of the old man and offers condolences.",
+          "refs": [0]
+        },
+        {
+          "id": "tidenfree/laszlo",
+          "place": "Laszlo",
+          "label": "New acquaintances",
+          "locator": "PT479 · introductions",
+          "note": "The Fly presents the sea people to Uncle Tomasso. The greeting between the two Flies eases the tension of the visitors filing in.",
+          "refs": [0]
+        },
+        {
+          "id": "tidenfree/wys",
+          "place": "Wys",
+          "label": "The voyage waits",
+          "locator": "PT610 · below decks",
+          "note": "The Tidenfree waits on a wedding. Wys and the silk-clad Tomasso bring kinship and sea commerce into the same ceremony.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "The claimant beneath the sea",
+      "note": "A vanished heir makes an uncle a plausible ruler. To undo the succession the returning nephew has to bargain with another leader before facing his own kin.",
+      "major": true,
+      "stops": ["Stenwold Maker", "The old Edmir", "Claeon", "Arkeuthys", "Aradocles"],
+      "visits": [
+        {
+          "id": "heir/stenwold",
+          "place": "Stenwold Maker",
+          "label": "A proposal in captivity",
+          "locator": "PT296 and PT444 · a missing heir",
+          "note": "Stenwold considers finding the heir a possible bargaining counter for getting home. He later argues that a living claimant could rally support better than a public trial.",
+          "refs": [0]
+        },
+        {
+          "id": "heir/edmir",
+          "place": "The old Edmir",
+          "label": "What the son remembers",
+          "locator": "PT546 · a king’s privileges",
+          "note": "Aradocles thinks his father cared only for his authority and the comfort of the Builders. His uncle’s desire for the throne seems all too easy to explain.",
+          "refs": [0]
+        },
+        {
+          "id": "heir/claeon",
+          "place": "Claeon",
+          "label": "A call to arms",
+          "locator": "PT581 · orders to Arkeuthys",
+          "note": "Claeon treats an attack on his rule as an attack on everything his ally governs. He orders a muster down to the last crevice.",
+          "refs": [0]
+        },
+        {
+          "id": "heir/arkeuthys",
+          "place": "Arkeuthys",
+          "label": "The value of allegiance",
+          "locator": "PT587–588 · the voice in the water",
+          "note": "The great octopus reminds the young claimant of the freedom Claeon has allowed him. Aradocles answers by recognising his authority over his people.",
+          "refs": [0]
+        },
+        {
+          "id": "heir/aradocles",
+          "place": "Aradocles",
+          "label": "A public challenge",
+          "locator": "PT593–594 · in front of the defenders",
+          "note": "Aradocles calls his uncle out. Every man turning to look at Claeon can see the youth whose supposed death had made the succession possible.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    }
+  ]
 }

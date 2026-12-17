@@ -1,6 +1,59 @@
 {
   "title": "Dragonfly Falling",
-  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780230739581"],
-  "limits": "Alvdan knows the voices. Places in the crescent and the final disposition of his sister are unknown here. Thalric’s orders belong to a different scene.",
-  "routes": []
+  "sources": [
+    "https://books.google.com/books?id=A54J9pyUf38C",
+    "https://extracts.panmacmillan.com/extract?isbn=9780230739581"
+  ],
+  "limits": "The audience explains what Maxin wants. The bargain with Uctebri belongs to a private exchange much later.",
+  "routes": [
+    {
+      "name": "The surviving sister",
+      "note": "Alvdan fears a rival his own mercy has left alive. Maxin and Uctebri each see a use for the princess. Her bargain in the dark gives her a choice of her own.",
+      "major": true,
+      "stops": ["Alvdan I", "Alvdan II", "Maxin", "Uctebri", "Seda"],
+      "visits": [
+        {
+          "id": "warrant/emperor",
+          "place": "Alvdan I",
+          "label": "A sudden illness",
+          "locator": "Chapter 1 · waking",
+          "note": "His death after a tenday of illness brings about the succession. His timetable for hearing the court survives him, to his eldest son’s dismay.",
+          "refs": [1]
+        },
+        {
+          "id": "warrant/alvdan",
+          "place": "Alvdan II",
+          "label": "One unsigned order",
+          "locator": "Chapter 1 · the survivor",
+          "note": "Alvdan spared an eight-year-old. Eight years later he plans to have her killed once he has a son to secure the line.",
+          "refs": [1]
+        },
+        {
+          "id": "warrant/maxin",
+          "place": "Maxin",
+          "label": "An alternative",
+          "locator": "Chapter 1 · audience",
+          "note": "The general proposes a philosophical order for the princess. Alvdan recognises the irony of hearing this from a man who used a knife on his behalf at the last succession.",
+          "refs": [1]
+        },
+        {
+          "id": "warrant/uctebri",
+          "place": "Uctebri",
+          "label": "An imperial prisoner",
+          "locator": "PT226–228 · the test and the missing box",
+          "note": "The Mosquito answers the Emperor’s questions about his sister’s suitability. The need to retrieve a box gives a prisoner something the sovereign wants.",
+          "refs": [0]
+        },
+        {
+          "id": "warrant/seda",
+          "place": "Seda",
+          "label": "A possible ally",
+          "locator": "PT231–234 · a hand in the dark",
+          "note": "She calls her brother mad for trusting the prisoner, then offers the same prisoner her hand. Uctebri’s teeth graze it when he kisses it.",
+          "refs": [0]
+        }
+      ],
+      "refs": [1, 0]
+    }
+  ]
 }

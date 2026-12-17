@@ -1,9 +1,56 @@
 {
   "title": "Empire in Black and Gold",
-  "sources": [
-    "https://extracts.panmacmillan.com/extract?isbn=9780230736450",
-    "https://shadowsoftheapt.fandom.com/wiki/Tisamon"
-  ],
-  "limits": "At the lookout nobody can say why the powder failed. The later account of Atryssa’s pregnancy comes from the community history of Tisamon.",
-  "routes": []
+  "sources": ["https://books.google.com/books?id=__eLJ3a27HUC"],
+  "limits": "The lookout scene leaves Atryssa’s absence unexplained. Later recognition establishes parentage without turning an accusation into proof.",
+  "routes": [
+    {
+      "name": "A daughter acknowledged",
+      "note": "Che can explain the household arrangement long before Tisamon can acknowledge it. Read back from the father and daughter holding their ground together to the portrait that nearly cost her a family.",
+      "major": true,
+      "stops": ["Cheerwell Maker", "Stenwold Maker", "Atryssa", "Tisamon", "Tynisa"],
+      "visits": [
+        {
+          "id": "recognition/che",
+          "place": "Cheerwell Maker",
+          "label": "Sister?",
+          "locator": "PT27 · waiting for an appointment",
+          "note": "Che tests the word for the girl raised alongside her. Although Stenwold treats both girls as daughters, Che can explain her own place more readily than Tynisa’s.",
+          "refs": [0]
+        },
+        {
+          "id": "recognition/stenwold",
+          "place": "Stenwold Maker",
+          "label": "The guardian speaks",
+          "locator": "PT266–271 · the delayed admission",
+          "note": "He tells Tisamon whose daughter the girl is. Recalling Atryssa’s deathbed, he imagines the danger of having brought her child to him any earlier.",
+          "refs": [0]
+        },
+        {
+          "id": "recognition/atryssa",
+          "place": "Atryssa",
+          "label": "The painted face",
+          "locator": "PT293–294 · looking at the likeness",
+          "note": "Stenwold compares the woman in the picture with the living girl. He remembers a resemblance that deepened year by year as well as the suspicion that divided the adults at Myna.",
+          "refs": [0]
+        },
+        {
+          "id": "recognition/tisamon",
+          "place": "Tisamon",
+          "label": "After the test",
+          "locator": "PT440–441 · the sword falls",
+          "note": "The same face returns in the fight. When Tisamon finally speaks of the girl as his daughter and Atryssa’s, Tynisa lets the sword fall.",
+          "refs": [0]
+        },
+        {
+          "id": "recognition/tynisa",
+          "place": "Tynisa",
+          "label": "Side by side",
+          "locator": "PT456 and PT584 · Art and resistance",
+          "note": "She looks for a sign of Mantis inheritance in her Art. Later Thalric sees what they can already do together. Wounded and slowing, father and daughter still hold the line.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    }
+  ]
 }

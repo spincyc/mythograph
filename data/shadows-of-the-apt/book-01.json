@@ -1,11 +1,14 @@
 {
   "title": "Empire in Black and Gold",
-  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780230736450"],
-  "limits": "At the lookout nobody can say why the powder failed. The later account of Atryssa’s pregnancy comes from the community history of Tisamon.",
+  "sources": [
+    "https://extracts.panmacmillan.com/extract?isbn=9780230736450",
+    "https://books.google.com/books?id=__eLJ3a27HUC"
+  ],
+  "limits": "The lookout leaves the question of betrayal open. The later scenes establish parentage and the alliance with Sarn. A forecast about Tark remains a forecast.",
   "routes": [
     {
       "name": "Stenwold Maker",
-      "note": "Opening. The ram gets through at Myna. The route ends over the villages that supply the city.",
+      "note": "The ram gets through at Myna. The route ends over the villages that supply the city. The next journey follows the resistance years later.",
       "major": true,
       "refs": [0],
       "stops": ["Myna lookout", "Street", "Airfield", "Outlying fields"],
@@ -44,6 +47,50 @@
           "locator": "Opening · appeal to Sarn",
           "note": "As the villages slip past, a soldier gives voice to Marius’s final thoughts.",
           "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Scuto and the Iron Road",
+      "note": "Follow the shift from hiding to sabotage. Helleron carries two stories, a fight for the workshop and the assault on the railway.",
+      "major": true,
+      "refs": [1],
+      "stops": ["Helleron", "Workshop", "Taverna Merro", "Pride siding"],
+      "visits": [
+        {
+          "id": "iron/rewind",
+          "place": "Helleron",
+          "label": "The danger at Helleron",
+          "locator": "PT469 and PT497 · Scuto’s warning",
+          "note": "A message has gone ahead to Scuto. The roads still carry ordinary caravans alongside the growing concentration of men and equipment.",
+          "refs": [1]
+        },
+        {
+          "id": "iron/works",
+          "place": "Workshop",
+          "label": "A roof torn open",
+          "locator": "PT539–542 · the first charge",
+          "note": "Scuto calls for bows and plans to withdraw. Iron hooks tear through the roof. Tynisa sees the Wasps picking off people in flight.",
+          "refs": [1]
+        },
+        {
+          "id": "iron/inn",
+          "place": "Taverna Merro",
+          "label": "Blue lanterns",
+          "locator": "PT545 · Taverna Merro",
+          "note": "The account follows the crooked streets to the tavern where blue lights show the way. The fallback position gives Scuto’s people a chance to exchange news.",
+          "refs": [1]
+        },
+        {
+          "id": "iron/pride",
+          "place": "Pride siding",
+          "label": "A new target",
+          "locator": "PT561–565 and PT574–588 · the Pride",
+          "note": "The engine is ready before the track. Scuto must destroy a machine Stenwold scarcely understands. A Wasp drives him from the cab. He survives the explosion to speak from a pallet near Che.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=pride" }
+          ]
         }
       ]
     }

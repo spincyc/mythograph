@@ -1,14 +1,17 @@
 {
   "title": "War Master’s Gate",
-  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780230771406"],
-  "limits": "The two holds have names and directions. The forest has no recorded name here. Khanaphes comes to Amnon in memory.",
+  "sources": [
+    "https://extracts.panmacmillan.com/extract?isbn=9780230771406",
+    "https://books.google.com/books?id=pVWmAAAAQBAJ"
+  ],
+  "limits": "The two Mantis holds have names and directions. The forest has no recorded name here. The account of occupation returns to the surface after the breach.",
   "routes": [
     {
-      "name": "Amnon",
-      "note": "Chapter one places a guard at the margin of the forest. The two Mantis holds orient him. He visits neither here.",
+      "name": "Amnon, the forest and the occupied city",
+      "note": "Amnon leaves the diplomat’s camp for fighting among the trees. The last stop switches to Stenwold’s resistance. Khanaphes remains a memory.",
       "major": true,
-      "refs": [0],
-      "stops": ["Collegium", "Forest camp"],
+      "refs": [0, 1],
+      "stops": ["Collegium", "Forest camp", "Forest fight", "Clearing", "Collegium"],
       "visits": [
         {
           "id": "guard/city",
@@ -23,10 +26,37 @@
           "place": "Forest camp",
           "label": "Facing the forest",
           "locator": "Chapter 1 · Sarnesh camp",
-          "note": "The forest casts shadows that remind him of sunlit Khanaphes. He stays by the camp.",
+          "note": "The forest casts shadows that remind him of sunlit Khanaphes. The two Mantis holds orient his view.",
           "refs": [0],
           "links": [
             { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=sun" }
+          ]
+        },
+        {
+          "id": "guard/trees",
+          "place": "Forest fight",
+          "label": "A fight among the trees",
+          "locator": "PT189–193 · Amnon and Tynisa",
+          "note": "Thalric thinks of the place Amnon comes from. Amnon gives voice to the same thought. Fighting here costs lives on both sides.",
+          "refs": [1]
+        },
+        {
+          "id": "guard/clearing",
+          "place": "Clearing",
+          "label": "Who has fallen behind?",
+          "locator": "PT288 · the body in the clearing",
+          "note": "Amnon’s shot has left a body just inside the clearing. Asked about the stragglers, he answers with such finality that Tynisa swears.",
+          "refs": [1]
+        },
+        {
+          "id": "guard/home",
+          "place": "Collegium",
+          "label": "An army in the streets",
+          "locator": "PT591–613 · Tomasso’s offer and the occupation",
+          "note": "In Collegium Tomasso offers a distraction. Students go into hiding. For a tenday after the battle, almost the only people in the streets are the occupiers.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=occupation" }
           ]
         }
       ]

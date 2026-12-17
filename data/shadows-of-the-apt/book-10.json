@@ -1,14 +1,17 @@
 {
   "title": "Seal of the Worm",
-  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780230770089"],
-  "limits": "Che loses count of time underground. The apparent stars offer no sure way out. Reports from the surface leave the outcome of Seda’s plan open.",
+  "sources": [
+    "https://extracts.panmacmillan.com/extract?isbn=9780230770089",
+    "https://books.google.com/books?id=KXCdAwAAQBAJ"
+  ],
+  "limits": "Che loses count of time below the Seal. The lights above the cave are lures. The last audience records the appearance of an ambassador but gives no itinerary to the surface.",
   "routes": [
     {
-      "name": "Che and Maure",
-      "note": "Chapter one. Both ends of this walk lie within the realm of the Worm.",
+      "name": "Che, the Hermit and the delegates",
+      "note": "The underground scenes are separate glimpses. The last jump carries the reader from the battle against the Worm to the return of a delegation from below.",
       "major": true,
-      "refs": [0],
-      "stops": ["Cave fire", "Cave mouth"],
+      "refs": [0, 1],
+      "stops": ["Cave fire", "Cave mouth", "Priests’ tunnel", "Last stand", "Collegium"],
       "visits": [
         {
           "id": "cave/fire",
@@ -30,6 +33,39 @@
           "refs": [0],
           "links": [
             { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=lights" }
+          ]
+        },
+        {
+          "id": "cave/tunnel",
+          "place": "Priests’ tunnel",
+          "label": "Hiding from the priests",
+          "locator": "PT228–237 · the Hermit and the Scarred Ones",
+          "note": "The Hermit explains the role of the priests while one passes in the distance. From the tunnel mouth he watches for his former fellows and urges a retreat.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=scars" }
+          ]
+        },
+        {
+          "id": "cave/duel",
+          "place": "Last stand",
+          "label": "A command ignored",
+          "locator": "PT513–514 and PT550 · Seda and Tisamon",
+          "note": "The fire gives Tynisa enough light to see. A blade stops her attack on Seda. Later the poised Tisamon looks at his daughter, ignores the Empress’s order and vanishes.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=smile" }
+          ]
+        },
+        {
+          "id": "cave/city",
+          "place": "Collegium",
+          "label": "A voice for the Underworld",
+          "locator": "PT573 and PT578–581 · the Games and the delegates",
+          "note": "Collegium has voted to hold the Games again. Che presents Thalric as her husband and Messel as an ambassador. He has come to speak for the peoples of the Underworld Assembly.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=envoy" }
           ]
         }
       ]

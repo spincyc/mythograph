@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,332 events and 1502 links each have a locator and at least one source. The 77 genealogies have 2576 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5090 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,378 events and 1508 links each have a locator and at least one source. The 77 genealogies have 2591 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5090 indexed stops.
 
 <!-- /guide -->
 
@@ -177,7 +177,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Song of Roland | [chronicle · 38](../data/roland-timeline/geography.json) | — | [itinerary · Twice at Rencesvals](../data/roland-itinerary/map.json) | — |
 | The Sarantine Mosaic | [chronicle · 131](../data/sarantine-mosaic-timeline/geography.json) | [40 / 9 / 17](../data/sarantine-mosaic-kin/geography.json) | [board · The seal and the gate](../data/sarantine-mosaic-gifts/map.json) | — |
 | Seveneves | [chronicle · 78](../data/seveneves-timeline/geography.json) | — | [board · Luisa’s seat](../data/seveneves-council/map.json) | — |
-| Shadows of the Apt | [chronicle · 30](../data/shadows-of-the-apt-timeline/geography.json) | [10 / 1 / 6](../data/shadows-of-the-apt-kin/geography.json) | [board · A question of proof](../data/shadows-of-the-apt-witnesses/map.json) | — |
+| Shadows of the Apt | [chronicle · 76](../data/shadows-of-the-apt-timeline/geography.json) | [25 / 2 / 19](../data/shadows-of-the-apt-kin/geography.json) | [board · A question of proof](../data/shadows-of-the-apt-witnesses/map.json) | — |
 | The Adventurous Simplicissimus | [chronicle · 84](../data/simplicissimus-timeline/geography.json) | — | [itinerary · Two fortnights](../data/simplicissimus-itinerary/map.json) | — |
 | Snow Crash | [clock · 9](../data/snow-crash-timeline/geography.json) | — | [board · What changes hands?](../data/snow-crash-cards/map.json) | — |
 | The Space Trilogy | [warp · narrative · 24](../data/space-trilogy-timeline/geography.json) | — | [board · Reading the signs](../data/space-trilogy-signs/map.json) | — |

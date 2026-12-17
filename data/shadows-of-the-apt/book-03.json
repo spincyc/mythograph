@@ -1,11 +1,14 @@
 {
   "title": "Blood of the Mantis",
-  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780230746954"],
-  "limits": "Two glimpses settle whether the crew resists. Taki needs an answer on deck about the passengers and the people held below.",
+  "sources": [
+    "https://extracts.panmacmillan.com/extract?isbn=9780230746954",
+    "https://books.google.com/books?id=8O-6j28Y5YcC"
+  ],
+  "limits": "The Darakyon occupies a different kind of space inside the box. A sighting there cannot place the whole party in a forest on the surface.",
   "routes": [
     {
       "name": "Taki in the Volenti",
-      "note": "Chapter one. The arrows show a turn past the crags and a return to the ships. Several passes for landing clearance follow.",
+      "note": "The arrows show a turn past the crags and a return to the ships. Several passes for landing clearance follow.",
       "major": true,
       "refs": [0],
       "stops": ["Exalsee", "Nine Fingers", "Ruinous"],
@@ -38,6 +41,56 @@
           "refs": [0],
           "links": [
             { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=captain" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Achaeos, Tisamon and the Shadow Box",
+      "note": "The northern lake is Limnia. Jerez stands beside it. The chase through its mud resumes in the physical city after an encounter inside the box.",
+      "major": true,
+      "refs": [1],
+      "stops": ["Collegium", "Jerez", "Nivit’s house", "Jerez"],
+      "visits": [
+        {
+          "id": "shadow/city",
+          "place": "Collegium",
+          "label": "Absence in a museum",
+          "locator": "PT24–30 · the decision for Jerez",
+          "note": "The empty space left by the box affects Achaeos. He insists on leaving for Jerez at once, although Che reminds him it lies inside the Empire.",
+          "refs": [1]
+        },
+        {
+          "id": "shadow/jerez",
+          "place": "Jerez",
+          "label": "Too much magic",
+          "locator": "PT150 and PT294–297 · the Skater city",
+          "note": "Rain ruffles Lake Limnia. In Jerez the very power Achaeos wants to trace prevents him pinpointing the box. He wakes with a cry that alarms Tisamon.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=jerez" }
+          ]
+        },
+        {
+          "id": "shadow/nivit",
+          "place": "Nivit’s house",
+          "label": "A forest within",
+          "locator": "PT367–373 · the opening of the box",
+          "note": "Achaeos tells Tisamon they are in the Darakyon inside the Shadow Box. Sykore gets away from Nivit’s house with the object bundled in her robes.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=darakyon" }
+          ]
+        },
+        {
+          "id": "shadow/alley",
+          "place": "Jerez",
+          "label": "An ordinary trail",
+          "locator": "PT374–378 · Tisamon’s pursuit",
+          "note": "Tisamon can follow tracks in mud without any magic. He returns to Tynisa with news of the woman’s death. The man who eventually finds the box in his hand thinks of promotion.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=theft" }
           ]
         }
       ]

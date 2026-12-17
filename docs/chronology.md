@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,332 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,378 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1502 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1508 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -129,7 +129,7 @@ The reader’s **Links** view lets you inspect 1502 connections, including 249 j
 | [The Song of Roland](#roland) | chronicle | 1 book | 38 | 6 |
 | [The Sarantine Mosaic](#sarantine-mosaic) | chronicle | 2 books | 131 | 12 |
 | [Seveneves](#seveneves) | chronicle | 1 book | 78 | 11 |
-| [Shadows of the Apt](#shadows-of-the-apt) | chronicle | 10 books | 30 | 10 |
+| [Shadows of the Apt](#shadows-of-the-apt) | chronicle | 10 books | 76 | 16 |
 | [The Adventurous Simplicissimus](#simplicissimus) | chronicle | 1 book | 84 | 10 |
 | [Snow Crash](#snow-crash) | clock | 1 book | 9 | 1 |
 | [The Space Trilogy](#space-trilogy) | warp · narrative | 3 books | 24 | 4 |
@@ -1344,13 +1344,13 @@ Horizontal distance counts selected scenes. The gap spans the change of era. At 
 <a id="shadows-of-the-apt"></a>
 ## [Shadows of the Apt](../data/shadows-of-the-apt-timeline/geography.json)
 
-Each number opens a novel. Within it the steps follow what a witness learns, from the accusation at Myna to the lights above Che. The breaks follow Tchaikovsky’s suggested pauses after books four and seven.
+Each numbered group opens a novel. The first four rows distinguish what a witness expects, sees, hears and concludes. The next four show how later events test those conclusions. Breaks follow Tchaikovsky’s suggested pauses after books four and seven.
 
-Taki’s view improves on her return over the ships in book three. Her stop at Helleron in book eight divides a different flight.
+Compare the pilot’s problems across the war. Taki has to circle back to see the fight in book three. In book eight she has to land because the engine needs winding. After the peace she leaves both cities behind.
 
-Spacing counts selected moments in the telling. Alvdan’s eight years belong to his recollection alone. Che cannot even count the days she has spent below the Seal.
+Spacing counts moments in the telling. A recollection appears where the speaker introduces it. PT numbers belong to the Google Books index of the UK editions. The closing episodes give outcomes without measuring time between concurrent fronts.
 
-[Source 1](<https://extracts.panmacmillan.com/extract?isbn=9780230736450>) · [Source 2](<https://extracts.panmacmillan.com/extract?isbn=9780230739581>) · [Source 3](<https://extracts.panmacmillan.com/extract?isbn=9780230746954>) · [Source 4](<https://extracts.panmacmillan.com/extract?isbn=9780330521260>) · [Source 5](<https://extracts.panmacmillan.com/extract?isbn=9780330533935>) · [Source 6](<https://books.google.com/books?id=RixCOwbCM5EC&pg=PT28&vq=pirates>) · [Source 7](<https://www.panmacmillan.com/authors/adrian-tchaikovsky/the-sea-watch/9781529050363>) · [Source 8](<https://books.google.com/books?id=RixCOwbCM5EC&pg=PT178&vq=pirates>) · [Source 9](<https://extracts.panmacmillan.com/extract?isbn=9780230761728>) · [Source 10](<https://extracts.panmacmillan.com/extract?isbn=9780230766068>) · [Source 11](<https://extracts.panmacmillan.com/extract?isbn=9780230771406>) · [Source 12](<https://extracts.panmacmillan.com/extract?isbn=9780230770089>) · [Source 13](<https://adriantchaikovsky.com/faq.html>)
+[Source 1](<https://extracts.panmacmillan.com/extract?isbn=9780230736450>) · [Source 2](<https://books.google.com/books?id=__eLJ3a27HUC>) · [Source 3](<https://extracts.panmacmillan.com/extract?isbn=9780230739581>) · [Source 4](<https://books.google.com/books?id=A54J9pyUf38C>) · [Source 5](<https://extracts.panmacmillan.com/extract?isbn=9780230746954>) · [Source 6](<https://books.google.com/books?id=8O-6j28Y5YcC>) · [Source 7](<https://extracts.panmacmillan.com/extract?isbn=9780330521260>) · [Source 8](<https://books.google.com/books?id=IAxbt-mVi9UC>) · [Source 9](<https://extracts.panmacmillan.com/extract?isbn=9780330533935>) · [Source 10](<https://books.google.com/books?id=dYN7d5mnzeAC>) · [Source 11](<https://books.google.com/books?id=RixCOwbCM5EC&pg=PT28&vq=pirates>) · [Source 12](<https://www.panmacmillan.com/authors/adrian-tchaikovsky/the-sea-watch/9781529050363>) · [Source 13](<https://books.google.com/books?id=RixCOwbCM5EC&pg=PT178&vq=pirates>) · [Source 14](<https://books.google.com/books?id=RixCOwbCM5EC>) · [Source 15](<https://extracts.panmacmillan.com/extract?isbn=9780230761728>) · [Source 16](<https://books.google.com/books?id=Gjt-VS_4fuMC>) · [Source 17](<https://extracts.panmacmillan.com/extract?isbn=9780230766068>) · [Source 18](<https://books.google.com/books?id=Yho6f5fiQHUC>) · [Source 19](<https://extracts.panmacmillan.com/extract?isbn=9780230771406>) · [Source 20](<https://books.google.com/books?id=pVWmAAAAQBAJ>) · [Source 21](<https://extracts.panmacmillan.com/extract?isbn=9780230770089>) · [Source 22](<https://books.google.com/books?id=KXCdAwAAQBAJ>) · [Source 23](<https://adriantchaikovsky.com/faq.html>)
 
 <a id="simplicissimus"></a>
 ## [The Adventurous Simplicissimus](../data/simplicissimus-timeline/geography.json)

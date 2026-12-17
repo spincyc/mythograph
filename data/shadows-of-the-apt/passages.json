@@ -25,11 +25,80 @@
     "directed": true
   },
   {
+    "from": "Helleron",
+    "to": "Workshop",
+    "mode": "land",
+    "via": [[627,524], [568,517], [507,516]],
+    "directed": true
+  },
+  { "from": "Workshop", "to": "Taverna Merro", "mode": "land", "via": [[477,475], [505,480]], "directed": true },
+  {
+    "from": "Taverna Merro",
+    "to": "Pride siding",
+    "mode": "land",
+    "via": [[592,463], [627,419], [659,402]],
+    "directed": true
+  },
+  {
+    "from": "Tark",
+    "to": "Collegium bay",
+    "directed": true,
+    "break": "The siege of Tark and the Vekken naval action off Collegium are separate operations."
+  },
+  {
+    "from": "Collegium bay",
+    "to": "Collegium",
+    "directed": true,
+    "break": "Stenwold sees fighting offshore. The attack in the streets unfolds on a different front."
+  },
+  {
     "from": "Collegium",
+    "to": "Battle of the Rails",
+    "directed": true,
+    "break": "The account turns from the fighting in Collegium to Che and Totho after the Battle of the Rails."
+  },
+  {
+    "from": "Collegium",
+    "to": "Jerez",
+    "directed": true,
+    "break": "Achaeos chooses Jerez in the museum. The intervening stages are omitted."
+  },
+  { "from": "Jerez", "to": "Nivit’s house", "mode": "land", "via": [[717,87], [747,131]], "directed": true },
+  {
+    "from": "Nivit’s house",
+    "to": "Jerez",
+    "mode": "land",
+    "via": [[759,143], [721,117], [695,96]],
+    "directed": true
+  },
+  {
+    "from": "Council",
+    "to": "East wall",
+    "mode": "land",
+    "via": [[142,543], [164,491], [157,438]],
+    "directed": true
+  },
+  { "from": "East wall", "to": "Tynan’s tent", "mode": "land", "via": [[207,442], [190,494]], "directed": true },
+  {
+    "from": "Tynan’s tent",
+    "to": "Peace talks",
+    "directed": true,
+    "break": "The field tent belongs to the siege. The army is gone before the signing outside Collegium."
+  },
+  { "from": "Collegium", "to": "Solarno", "mode": "air", "via": [[380,540], [488,522], [538,559]], "directed": true },
+  { "from": "Solarno", "to": "Ostrander", "mode": "air", "via": [[675,571], [735,584], [796,565]], "directed": true },
+  { "from": "Ostrander", "to": "Oasis", "mode": "land", "via": [[882,572], [913,588]], "directed": true },
+  { "from": "Oasis", "to": "Porta Rabi", "mode": "land", "via": [[987,610], [999,643]], "directed": true },
+  { "from": "Porta Rabi", "to": "Jamail delta", "mode": "sea", "via": [[1045,674], [1083,688]], "directed": true },
+  {
+    "from": "Jamail delta",
     "to": "Khanaphes",
     "directed": true,
-    "break": "The Assembly votes in chapter one. Doomscribe places Che in Khanaphes later. No stages of her crossing are shown here."
+    "break": "Trallo explains why a dredged channel shifts. The passages locate the party at the delta and then in Khanaphes without fixing its course between them."
   },
+  { "from": "Khanaphes", "to": "Pyramid", "mode": "land", "via": [[1232,535], [1251,513]], "directed": true },
+  { "from": "Pyramid", "to": "Tomb hall", "mode": "land", "via": [[1319,510], [1329,536]], "directed": true },
+  { "from": "Tomb hall", "to": "Pyramid", "mode": "land", "via": [[1353,504], [1332,480]], "directed": true },
   {
     "from": "Collegium",
     "to": "Kanateris",
@@ -44,8 +113,50 @@
     "via": [[184,828], [281,717], [314,596]],
     "directed": true
   },
-  { "from": "Collegium", "to": "Ocean raft", "mode": "sea", "via": [[339,615], [368,699]], "directed": true },
-  { "from": "Windlass", "to": "The Hitch", "mode": "air", "via": [[578,170], [602,147]], "directed": true },
+  { "from": "Collegium", "to": "Meeting barge", "mode": "sea", "via": [[339,615], [368,699]], "directed": true },
+  { "from": "Tree line", "to": "Felyal", "mode": "land", "via": [[72,645], [49,620]], "directed": true },
+  { "from": "Felyal", "to": "Arvandine", "mode": "land", "via": [[53,546], [46,522]], "directed": true },
+  {
+    "from": "Meeting barge",
+    "to": "Hermatyre",
+    "directed": true,
+    "break": "The attack on the barge ends the meeting. Stenwold and Laszlo next face imprisonment below the surface."
+  },
+  {
+    "from": "Hermatyre",
+    "to": "Collegium",
+    "directed": true,
+    "break": "The escape passes through other hands and vessels. The line resumes with the sea delegation and Tomasso."
+  },
+  {
+    "from": "Collegium",
+    "to": "Hermatyre",
+    "directed": true,
+    "break": "A new expedition returns with the heir. The position of the submerged city relative to the coast is illustrative."
+  },
+  {
+    "from": "Hermatyre",
+    "to": "Cathedra Edmir",
+    "directed": true,
+    "break": "Stenwold recognises the centre of Hermatyre only after re-entering the colony."
+  },
+  {
+    "from": "Cathedra Edmir",
+    "to": "Collegium",
+    "directed": true,
+    "break": "After the challenge to Claeon the story cuts back to business on land."
+  },
+  {
+    "from": "Collegium",
+    "to": "Collegium bay",
+    "directed": true,
+    "break": "Stenwold is transferred between boats before he can speak to Lady-Martial Mycella."
+  },
+  { "from": "Capitas", "to": "Hall of helms", "mode": "land", "via": [[1147,450], [1102,437]], "directed": true },
+  { "from": "Hall of helms", "to": "Effigy", "mode": "land", "via": [[1102,383], [1120,374]], "directed": true },
+  { "from": "Windlass", "to": "The Hitch", "mode": "air", "via": [[567,211], [586,186]], "directed": true },
+  { "from": "The Hitch", "to": "Suon Ren", "mode": "air", "via": [[546,178], [483,155], [459,98]], "directed": true },
+  { "from": "Suon Ren", "to": "Leose", "mode": "land", "via": [[469,49], [513,56]], "directed": true },
   {
     "from": "Collegium",
     "to": "Helleron",
@@ -54,6 +165,62 @@
     "directed": true
   },
   { "from": "Helleron", "to": "Capitas", "mode": "air", "via": [[817,372], [929,334], [1085,366]], "directed": true },
+  {
+    "from": "Capitas",
+    "to": "Imperial pit",
+    "directed": true,
+    "break": "The exhibition roof and the earlier imperial arena belong to different episodes in Capitas."
+  },
+  {
+    "from": "Imperial pit",
+    "to": "Peace talks",
+    "directed": true,
+    "break": "The struggle in the imperial arena ends before the public greetings outside Collegium."
+  },
+  {
+    "from": "Solarno",
+    "to": "Sentinel",
+    "directed": true,
+    "break": "The account leaves the free port for the battle at Collegium. Amnon’s position along the defences is schematic."
+  },
+  {
+    "from": "Sentinel",
+    "to": "Collegium",
+    "directed": true,
+    "break": "Amnon’s attack and the order to the Students are separate moments of the defence."
+  },
   { "from": "Collegium", "to": "Forest camp", "mode": "land", "via": [[341,432], [364,374]], "directed": true },
-  { "from": "Cave fire", "to": "Cave mouth", "mode": "land", "via": [[1102,833], [1147,858]], "directed": true }
+  { "from": "Forest camp", "to": "Forest fight", "mode": "land", "via": [[374,300], [353,307]], "directed": true },
+  {
+    "from": "Forest fight",
+    "to": "Clearing",
+    "mode": "land",
+    "via": [[297,284], [268,280], [243,290]],
+    "directed": true
+  },
+  {
+    "from": "Clearing",
+    "to": "Collegium",
+    "directed": true,
+    "break": "Amnon’s fighting in the forest and the last resistance in Collegium are separate fronts."
+  },
+  { "from": "Cave fire", "to": "Cave mouth", "mode": "land", "via": [[1032,846], [1059,835]], "directed": true },
+  {
+    "from": "Cave mouth",
+    "to": "Priests’ tunnel",
+    "directed": true,
+    "break": "The opening cave and the later passage used by the Hermit are not adjacent on any measured plan."
+  },
+  {
+    "from": "Priests’ tunnel",
+    "to": "Last stand",
+    "directed": true,
+    "break": "The story returns to the battle below. The intervening tunnels are uncharted."
+  },
+  {
+    "from": "Last stand",
+    "to": "Collegium",
+    "directed": true,
+    "break": "Che’s return to Collegium is a later event. No passage from this cavern to the surface is measured."
+  }
 ]

@@ -25,7 +25,7 @@ describe("Shadows of the Apt · novels", () => {
   const events = byId(time.geography.events);
   const claims = byId(board.geography.spec);
   const routes = land.books.map(b => b.routes[0]);
-  const visits = byId(routes.flatMap(r => r.visits));
+  const visits = byId(land.books.flatMap(b => b.routes.flatMap(r => r.visits)));
 
   test("Taki circles an inland lake, the Tidenfree sails the sea and the Jamail stays by Khanaphes", () => {
     const { coast, lakes, ridges, rivers } = land.land;
@@ -33,7 +33,7 @@ describe("Shadows of the Apt · novels", () => {
     const lake = lakes.find(poly => contains(poly, ...places.Exalsee.slice(0,2)));
     assert.ok(lake && lake.every(([x,y]) => coast.some(poly => contains(poly,x,y))));
     for (const stop of routes[2].stops) assert.ok(contains(lake, ...places[stop].slice(0,2)), stop);
-    assert.ok(![...coast,...lakes].some(poly => contains(poly, ...places["Ocean raft"].slice(0,2))));
+    assert.ok(![...coast,...lakes].some(poly => contains(poly, ...places["Meeting barge"].slice(0,2))));
     const [hx,hy] = places["The Hitch"];
     assert.ok(ridges.some(line => line.every(([,y]) => y<hy) && line[0][0]<hx && line.at(-1)[0]>hx));
     const [kx,ky] = places.Khanaphes;
@@ -48,18 +48,40 @@ describe("Shadows of the Apt · novels", () => {
     assert.deepEqual([...new Set(Object.values(claims).flatMap(m => m.books))].sort(), [...titles].sort());
     assert.equal(time.geography.scale.segments.length, 3);
     assert.ok(time.geography.chronology.refs.length);
+    const endings = ["allies","credit","theft","treaty","motive","fleet","rival","standdown","slings","envoy"];
     for (const [i,title] of titles.entries()) {
       const rows = time.geography.events.filter(e => e.books.includes(title));
       assert.deepEqual(rows.map(e => e.name), time.books[i].routes[0].stops);
-      assert.ok(rows.length > 1);
-      assert.ok(routes[i].note && routes[i].refs.length);
-      for (const visit of routes[i].visits) {
-        assert.ok(visit.note && visit.locator && visit.refs.length);
-        for (const link of visit.links) {
-          const match = link.hash.match(/^#shadows-of-the-apt-timeline\?event=([a-z-]+)$/);
-          assert.deepEqual(events[match[1]].books,[title],link.hash);
+      assert.ok(rows.length >= 6);
+      assert.equal(rows.at(-1).id,endings[i]);
+      assert.match(rows.at(-1).locator,/PT[0-9]+/);
+      const edition = time.geography.sources[rows.at(-1).refs[0]];
+      assert.match(edition,/^https:\/\/books\.google\.com\/books\?id=/);
+      for (const book of [land.books[i],kin.books[i]]) {
+        assert.equal(book.title,title);
+        assert.ok(book.routes.length);
+        for (const route of book.routes) {
+          assert.ok(route.note && route.refs.length);
+          assert.ok(route.stops.length >= 3);
+          assert.deepEqual(route.visits.map(v => v.place), route.stops);
+          for (const visit of route.visits) {
+            assert.ok(visit.note && visit.locator && visit.refs.length);
+            if (/PT[0-9]+/.test(visit.locator)) {
+              assert.ok(visit.refs.some(ref => book.sources[ref] === edition), visit.id);
+            }
+            for (const link of visit.links || []) {
+              const match = link.hash.match(/^#shadows-of-the-apt-timeline\?event=([a-z-]+)$/);
+              assert.deepEqual(events[match[1]].books,[title],link.hash);
+            }
+          }
         }
       }
+    }
+    for (const world of [land,kin]) {
+      const paths = world.books.flatMap(b => b.routes);
+      assert.equal(new Set(paths.map(r => JSON.stringify(r.stops))).size, paths.length);
+      const ids = paths.flatMap(r => r.visits.map(v => v.id));
+      assert.equal(new Set(ids).size, ids.length);
     }
   });
 
@@ -76,7 +98,25 @@ describe("Shadows of the Apt · novels", () => {
     assert.match(events.captain.note, /lands.*captain confirms.*enslaved/);
     assert.match(claims.vanished.locator, /PT28/);
     assert.match(claims.objection.locator, /PT178/);
-    assert.deepEqual(routes[5].stops,["Collegium","Kanateris","Collegium","Ocean raft"]);
+    assert.deepEqual(routes[5].stops,["Collegium","Kanateris","Collegium","Meeting barge",
+      "Hermatyre","Collegium","Hermatyre","Cathedra Edmir","Collegium","Collegium bay"]);
+    assert.match(visits["trade/home"].locator,/PT186/);
+    assert.match(visits["trade/raft"].locator,/PT216/);
+    assert.deepEqual(land.books[5].routes[1].stops,["Tree line","Felyal","Arvandine"]);
+    assert.ok(events.ambush.t < events.pretender.t && events.pretender.t < events.fleet.t);
+  });
+
+  test("The two inheritances at sea and the two branches of Alvric stay distinct", () => {
+    const {edges,unions} = kin.geography;
+    assert.deepEqual(unions.find(u => u.kind==="marriage").partners,["tomasso","wys"]);
+    assert.ok(edges.some(e => e.from==="edmir" && e.to==="aradocles" && e.kind==="parent"));
+    assert.ok(edges.some(e => e.from==="claeon" && e.to==="aradocles" && e.kind==="kin"));
+    assert.ok(edges.some(e => e.from==="alvric" && e.to==="karrec" && e.kind==="ancestor"));
+    const marriage=edges.find(e => e.from==="che" && e.to==="thalric");
+    assert.equal(marriage.kind,"marriage");
+    assert.ok(events.museum.t < events.rival.t);
+    assert.match(marriage.note,/PT581/);
+    assert.match(events.envoy.note,/husband Thalric.*Ambassador Messel/);
   });
 
   test("Stenwold’s ward refuses, his niece has no request yet, the Assembly later votes", () => {
@@ -89,19 +129,28 @@ describe("Shadows of the Apt · novels", () => {
     assert.match(claims.unasked.note,/yet to ask/);
     assert.ok(events.terms.t < events.invitation.t && events.invitation.t < events.vote.t);
     assert.match(events.terms.note, /Stenwold proposes/);
-    assert.match(land.passages.find(p => p.to==="Khanaphes").break, /Doomscribe/);
+    const crossing = land.passages.find(p => p.to==="Khanaphes");
+    assert.equal(crossing.from,"Jamail delta");
+    assert.match(crossing.break,/dredged channel/);
+    assert.match(visits["mission/delta"].locator,/PT105–106/);
+    assert.deepEqual(routes[4].stops.slice(1,7),["Solarno","Ostrander","Oasis","Porta Rabi","Jamail delta","Khanaphes"]);
     assert.match(land.passages.find(p => p.from==="Asta").break, /landing site is unknown/);
   });
 
-  test("An offer, a flight plan, a memory and an apparent sky add no arrivals", () => {
-    assert.deepEqual(routes[6].stops,["Windlass","The Hitch"]);
+  test("An offer and an apparent sky are separated from later arrivals", () => {
+    assert.deepEqual(routes[6].stops,["Windlass","The Hitch","Suon Ren","Leose"]);
+    assert.match(visits["ridge/hitch"].note,/offers a landing/);
+    assert.match(visits["ridge/suon"].locator,/PT27–31/);
+    assert.match(visits["ridge/suon"].note,/walks through Suon Ren/);
     assert.match(claims.comfort.note,/pursuer.*quietly/);
     assert.deepEqual(routes[7].stops,["Collegium","Helleron","Capitas"]);
     assert.equal(visits["magni/rewind"].links[0].hash,"#shadows-of-the-apt-timeline?event=rewind");
     assert.match(events.rewind.note,/in one go.*heavier-than-air/);
-    assert.deepEqual(routes[8].stops,["Collegium","Forest camp"]);
+    assert.deepEqual(routes[8].stops,["Collegium","Forest camp","Forest fight","Clearing","Collegium"]);
     assert.match(events.sun.note,/Praeda/);
-    assert.deepEqual(routes[9].stops,["Cave fire","Cave mouth"]);
+    assert.ok(events.breach.t < events.occupation.t && events.occupation.t < events.slings.t);
+    assert.deepEqual(routes[9].stops,["Cave fire","Cave mouth","Priests’ tunnel","Last stand","Collegium"]);
+    assert.match(land.passages.find(p => p.from==="Last stand").break,/No passage/);
     assert.match(events.lights.note,/lures/);
   });
 });

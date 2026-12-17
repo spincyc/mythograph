@@ -1,6 +1,48 @@
 {
   "title": "Blood of the Mantis",
-  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780230746954"],
-  "limits": "Two glimpses settle whether the crew resists. Taki needs an answer on deck about the passengers and the people held below.",
-  "routes": []
+  "sources": ["https://books.google.com/books?id=8O-6j28Y5YcC"],
+  "limits": "Tisamon’s explanation for Tynisa’s act is his own. Her response keeps agency in dispute.",
+  "routes": [
+    {
+      "name": "The cost of the search",
+      "note": "Achaeos needs two kinds of help. Stenwold cannot read the map as a Moth does. Tisamon can fight alongside him but only Achaeos can tell him where they are inside the box.",
+      "major": true,
+      "stops": ["Stenwold Maker", "Tisamon", "Achaeos", "Tynisa"],
+      "visits": [
+        {
+          "id": "reckoning/stenwold",
+          "place": "Stenwold Maker",
+          "label": "An unreadable map",
+          "locator": "PT30 · Moth conventions",
+          "note": "Stenwold cannot make sense of the way the Moths depict places and distances. The gap runs both ways. Achaeos is just as helpless with a lock.",
+          "refs": [0]
+        },
+        {
+          "id": "reckoning/tisamon",
+          "place": "Tisamon",
+          "label": "The watch outside",
+          "locator": "PT297 and PT301 · waking and pursuit",
+          "note": "At the sound of Achaeos crying out he nearly breaks down the door. In the later fight he confronts another Mantis wearing the greys of a Moth.",
+          "refs": [0]
+        },
+        {
+          "id": "reckoning/achaeos",
+          "place": "Achaeos",
+          "label": "Inside the box",
+          "locator": "PT369 · Darakyon",
+          "note": "Tisamon has to ask the magician where he has brought them. The reply identifies the very heart of the old forest inside the object they seek.",
+          "refs": [0]
+        },
+        {
+          "id": "reckoning/tynisa",
+          "place": "Tynisa",
+          "label": "Whose act?",
+          "locator": "PT376 · an argument over responsibility",
+          "note": "Her father insists someone else used magic on her. Tynisa answers first with a question about healing the injured man, then with her disbelief in magic.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    }
+  ]
 }

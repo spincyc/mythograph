@@ -1,9 +1,59 @@
 {
   "title": "Salute the Dark",
   "sources": [
-    "https://extracts.panmacmillan.com/extract?isbn=9780330521260",
-    "https://shadowsoftheapt.fandom.com/wiki/Tisamon"
+    "https://books.google.com/books?id=IAxbt-mVi9UC",
+    "https://extracts.panmacmillan.com/extract?isbn=9780330521260"
   ],
-  "limits": "Tynisa refuses at the door. Che has yet to be asked. Neither of the two musters reported at council guarantees Spider support.",
-  "routes": []
+  "limits": "The sequence follows the accounts of the games and their aftermath. A public story about who killed the Emperor can differ from what the reader sees.",
+  "routes": [
+    {
+      "name": "Two fathers’ legacies",
+      "note": "One fighter recognises his own dangerous example in his child. At the games the Sarcad sees a different inheritance at work, the magical authority conferred on a brother by his blood.",
+      "major": true,
+      "stops": ["Tynisa", "Tisamon", "Uctebri", "Alvdan II", "Seda"],
+      "visits": [
+        {
+          "id": "blood/tynisa",
+          "place": "Tynisa",
+          "label": "Outside the door",
+          "locator": "Chapter 1 · the ward",
+          "note": "Tynisa shrinks from her guardian’s touch. It is her foster-sister’s grief that wounds her most.",
+          "refs": [1]
+        },
+        {
+          "id": "blood/tisamon",
+          "place": "Tisamon",
+          "label": "His own example",
+          "locator": "PT289 · reckoning the odds",
+          "note": "He thinks of the skills he taught his daughter and the errand he himself might have attempted in her place. He can see the resemblance even while he fears it.",
+          "refs": [0]
+        },
+        {
+          "id": "blood/uctebri",
+          "place": "Uctebri",
+          "label": "A useful attack",
+          "locator": "PT385 and PT390 · waiting for blood",
+          "note": "The Mosquito watches a Mantis fighter drive through spears and stings. The assault offers an opportunity to someone close enough to the Emperor to act.",
+          "refs": [0]
+        },
+        {
+          "id": "blood/alvdan",
+          "place": "Alvdan II",
+          "label": "Two kinds of power",
+          "locator": "PT391–393 · the dagger",
+          "note": "In Uctebri’s calculation Alvdan is a brother as well as a sovereign. The blood that runs down the blade spatters the box.",
+          "refs": [0]
+        },
+        {
+          "id": "blood/seda",
+          "place": "Seda",
+          "label": "A blow of her own",
+          "locator": "PT393 and PT411 · the weapon and the succession",
+          "note": "She knocks the weapon aside. By the time Thalric speaks to Stenwold, the question is how much of the Empire will accept a woman’s rule.",
+          "refs": [0]
+        }
+      ],
+      "refs": [1, 0]
+    }
+  ]
 }

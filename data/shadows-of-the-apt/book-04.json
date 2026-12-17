@@ -1,14 +1,17 @@
 {
   "title": "Salute the Dark",
-  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780330521260"],
-  "limits": "Tynisa refuses at the door. Che has yet to be asked. Neither of the two musters reported at council guarantees Spider support.",
+  "sources": [
+    "https://extracts.panmacmillan.com/extract?isbn=9780330521260",
+    "https://books.google.com/books?id=IAxbt-mVi9UC"
+  ],
+  "limits": "The contest in Capitas and the peace talks outside Collegium belong to different scenes. News of the succession reaches Stenwold through Thalric.",
   "routes": [
     {
-      "name": "Stenwold at the College",
-      "note": "Chapter one. From the infirmary to the war council, Stenwold finds it hard to count his allies.",
+      "name": "Stenwold and the besieging army",
+      "note": "The distance between the infirmary and the council is a walk. The next passage jumps to the meeting with General Tynan.",
       "major": true,
-      "refs": [0],
-      "stops": ["Infirmary", "Council"],
+      "refs": [0, 1],
+      "stops": ["Infirmary", "Council", "East wall", "Tynan’s tent", "Peace talks"],
       "visits": [
         {
           "id": "council/bed",
@@ -31,6 +34,72 @@
           "links": [
             { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=musters" }
           ]
+        },
+        {
+          "id": "council/wall",
+          "place": "East wall",
+          "label": "An invitation",
+          "locator": "PT400 · a message from Tynan",
+          "note": "The general offers to delay the assault so that Stenwold can see something from the east wall. From the battlements he looks down on the Second Army.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=parley" }
+          ]
+        },
+        {
+          "id": "council/tent",
+          "place": "Tynan’s tent",
+          "label": "Through the pikes",
+          "locator": "PT401–403 · the general’s tent",
+          "note": "Stenwold walks through enemy ranks. An aviator’s signal interrupts the encounter with a general whose neck and jaw are swathed in bandages.",
+          "refs": [1]
+        },
+        {
+          "id": "council/treaty",
+          "place": "Peace talks",
+          "label": "The wind intervenes",
+          "locator": "PT404–412 · the walls of Collegium",
+          "note": "The besieging army has gone. The delegates have arranged to sign outdoors, where the papers have to be held in place with stones.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=treaty" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tynisa’s failed rescue",
+      "note": "The attempt to reach Tisamon ends with his daughter in chains. The last stop picks up the reunion outside Collegium. The return flight itself is recounted in Heirs of the Blade.",
+      "major": true,
+      "refs": [1],
+      "stops": ["Capitas", "Imperial pit", "Peace talks"],
+      "visits": [
+        {
+          "id": "arena/roof",
+          "place": "Capitas",
+          "label": "The palace problem",
+          "locator": "PT363 · barriers to the rescue",
+          "note": "In the imperial capital Tynisa weighs the cost of trying to enter the palace as a pit fighter. A genuine sale would put her in chains.",
+          "refs": [1]
+        },
+        {
+          "id": "arena/pit",
+          "place": "Imperial pit",
+          "label": "Hands bound",
+          "locator": "PT390–393 · guards drawn away",
+          "note": "While the guards commit to the fight, Uctebri acts beside Alvdan. Tynisa strains forward in manacles as Felise doubles over a sword.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=dagger" }
+          ]
+        },
+        {
+          "id": "arena/treaty",
+          "place": "Peace talks",
+          "label": "A sister again",
+          "locator": "PT411–412 · the delegates",
+          "note": "Che and Tynisa embrace as Stenwold guides Thalric towards the delegates. A child of the guardian’s household has returned, without the man she set out to save.",
+          "refs": [1]
         }
       ]
     }

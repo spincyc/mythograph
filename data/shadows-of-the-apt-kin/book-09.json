@@ -1,6 +1,56 @@
 {
   "title": "War Master’s Gate",
-  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780230771406"],
-  "limits": "The two holds have names and directions. The forest has no recorded name here. Khanaphes comes to Amnon in memory.",
-  "routes": []
+  "sources": ["https://books.google.com/books?id=pVWmAAAAQBAJ"],
+  "limits": "Seda’s explanation for Thalric’s loyalty reflects her assumptions about Che’s power over him.",
+  "routes": [
+    {
+      "name": "Who protects whom?",
+      "note": "A dead father defends the Empress. A living consort intervenes on the other side. Seda can still appeal to rank when the old obligations fail.",
+      "major": true,
+      "stops": ["Tisamon", "Tynisa", "Cheerwell Maker", "Thalric", "Seda"],
+      "visits": [
+        {
+          "id": "defender/tisamon",
+          "place": "Tisamon",
+          "label": "A dead escort",
+          "locator": "PT111 · Esmail’s recognition",
+          "note": "Esmail knows that the fighter accompanying Seda is no living man. What sounds like material for an old story now travels with imperial troops.",
+          "refs": [0]
+        },
+        {
+          "id": "defender/tynisa",
+          "place": "Tynisa",
+          "label": "Her sister’s face",
+          "locator": "PT252 · a moment of fear",
+          "note": "Tynisa recoils from what she sees taking hold of her sister. Familiarity with Che makes the change frightening.",
+          "refs": [0]
+        },
+        {
+          "id": "defender/che",
+          "place": "Cheerwell Maker",
+          "label": "An opponent too fast",
+          "locator": "PT381 · the snapbow shot",
+          "note": "Che can see the result of each movement of the armoured fighter better than the movement itself. Even as Amnon fires, Tisamon is moving again.",
+          "refs": [0]
+        },
+        {
+          "id": "defender/thalric",
+          "place": "Thalric",
+          "label": "A living shield",
+          "locator": "PT412 · in front of Che",
+          "note": "Thalric drops between the fighter and the Beetle. His shot catches the revenant in the side. Seda looks in vain for the magic she assumes is behind his choice.",
+          "refs": [0]
+        },
+        {
+          "id": "defender/seda",
+          "place": "Seda",
+          "label": "An old obligation",
+          "locator": "PT582 · the rival claims",
+          "note": "The Empress reminds the retreating Thalric that he is her consort. She makes his survival after treason into a debt to her.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    }
+  ]
 }

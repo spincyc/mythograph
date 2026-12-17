@@ -1,7 +1,10 @@
 {
   "title": "Dragonfly Falling",
-  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780230739581"],
-  "limits": "Alvdan knows the voices. Places in the crescent and the final disposition of his sister are unknown here. Thalric’s orders belong to a different scene.",
+  "sources": [
+    "https://extracts.panmacmillan.com/extract?isbn=9780230739581",
+    "https://books.google.com/books?id=A54J9pyUf38C"
+  ],
+  "limits": "The fighting at Tark, the attack on Collegium and the battle at the Rails unfold on separate fronts. Totho’s view of who deserves the credit is his own.",
   "routes": [
     {
       "name": "Thalric",
@@ -35,6 +38,56 @@
           "refs": [0],
           "links": [
             { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=voices" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "From Tark to the Rails",
+      "note": "The account switches fronts. Totho goes from facing the Empire’s machinery to making weapons for it. The defence of Collegium depends on help from the very city he saw under attack.",
+      "major": true,
+      "refs": [1],
+      "stops": ["Tark", "Collegium bay", "Collegium", "Battle of the Rails"],
+      "visits": [
+        {
+          "id": "fronts/tark",
+          "place": "Tark",
+          "label": "Flares above the city",
+          "locator": "PT120–122 and PT255–261 · the incendiaries",
+          "note": "By the fires Totho sees giant armoured figures. The flares come back to him as he asks whether Tark will be destroyed.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=tark" }
+          ]
+        },
+        {
+          "id": "fronts/harbour",
+          "place": "Collegium bay",
+          "label": "Sail against iron",
+          "locator": "PT536 · Stenwold’s view of the ships",
+          "note": "The Spider frigates turn more nimbly than the Vekken ironclads. Stenwold sees a ship listing before the telling turns inland.",
+          "refs": [1]
+        },
+        {
+          "id": "fronts/city",
+          "place": "Collegium",
+          "label": "A defender at every house",
+          "locator": "PT537–541 · the Vekken advance",
+          "note": "Every street costs the Vekken time. The intervention of several hundred soldiers from Tark forces the tactician to reassess the attack.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=streets" }
+          ]
+        },
+        {
+          "id": "fronts/rails",
+          "place": "Battle of the Rails",
+          "label": "Credit and blame",
+          "locator": "PT568–574 and PT597 · after the battle",
+          "note": "The victory credited to Drephos has broken the Ant advance. Totho wants the prisoner to know his own contribution. His claim makes him an enemy in her eyes. The rail line becomes a promise of safety for someone trying to find the way to Sarn.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=credit" }
           ]
         }
       ]

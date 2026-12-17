@@ -1,11 +1,14 @@
 {
   "title": "The Air War",
-  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780230766068"],
-  "limits": "The record concerns a single flight in a heavier-than-air machine. The chapter gives no speed. Solarno belongs to the story of the earlier craft.",
+  "sources": [
+    "https://extracts.panmacmillan.com/extract?isbn=9780230766068",
+    "https://books.google.com/books?id=Yho6f5fiQHUC"
+  ],
+  "limits": "The single flight record concerns Helleron. Solarno appears first in memory and later on a different front. The order to stand down gives Collegium a respite.",
   "routes": [
     {
       "name": "Taki in the Magni",
-      "note": "Chapter one. The first recorded single flight from Collegium to Helleron in a heavier-than-air craft falls short of Taki’s plan.",
+      "note": "The first recorded single flight from Collegium to Helleron in a heavier-than-air craft falls short of Taki’s plan.",
       "major": true,
       "refs": [0],
       "stops": ["Collegium", "Helleron", "Capitas"],
@@ -41,6 +44,48 @@
           "refs": [0],
           "links": [
             { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=roof" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Two cities under pressure",
+      "note": "Solarno returns as a theatre of the war in its own right. A change of scene takes the reader to the defence of Collegium.",
+      "major": true,
+      "refs": [1],
+      "stops": ["Solarno", "Sentinel", "Collegium"],
+      "visits": [
+        {
+          "id": "raids/solarno",
+          "place": "Solarno",
+          "label": "Gates opened and watched",
+          "locator": "PT236–240 · free port",
+          "note": "Laszlo finds a city opening to commerce. The wharves are clear for trade, yet both the gates and the docks remain under observation.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=freeport" }
+          ]
+        },
+        {
+          "id": "raids/combat",
+          "place": "Sentinel",
+          "label": "Holding on",
+          "locator": "PT603 · Amnon against the Sentinel",
+          "note": "Amnon gets on top of a machine that cannot reach him there. He keeps his hold as the Sentinel bucks and turns. When his sword breaks he prises at its armour.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=sentinel" }
+          ]
+        },
+        {
+          "id": "raids/city",
+          "place": "Collegium",
+          "label": "Time to stand down",
+          "locator": "PT605–611 · the counterattack",
+          "note": "Bombs fall from improvised cradles. The Students can stand down as the enemy draws off. Drillen sleeps at his desk behind boarded windows.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=standdown" }
           ]
         }
       ]

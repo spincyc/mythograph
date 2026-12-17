@@ -1,6 +1,48 @@
 {
   "title": "The Scarab Path",
-  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780330533935"],
-  "limits": "Chapter one gives Che time to think. Doomscribe describes her later journey in a different party from Thalric. The crossing of the Nem remains uncharted.",
-  "routes": []
+  "sources": ["https://books.google.com/books?id=dYN7d5mnzeAC"],
+  "limits": "Che hears the story from Thalric. He explicitly marks the limits of his own knowledge.",
+  "routes": [
+    {
+      "name": "A consort’s account",
+      "note": "The succession fixes Thalric’s position at court without telling him everything that happened in the royal box. Che learns where the testimony runs out.",
+      "major": true,
+      "stops": ["Alvdan II", "Seda", "Thalric", "Cheerwell Maker"],
+      "visits": [
+        {
+          "id": "regency/alvdan",
+          "place": "Alvdan II",
+          "label": "No surviving child",
+          "locator": "PT112 · the cost of a purge",
+          "note": "The Emperor dies without a surviving child. His ruthless precautions against rivals leave the dynasty dependent on a woman’s right to rule.",
+          "refs": [0]
+        },
+        {
+          "id": "regency/seda",
+          "place": "Seda",
+          "label": "A crowded throne room",
+          "locator": "PT126–130 · the hand extended",
+          "note": "Where her brother let the chamber empty after business, Seda keeps a court. Thalric has to step up in front of it when she offers her hand.",
+          "refs": [0]
+        },
+        {
+          "id": "regency/thalric",
+          "place": "Thalric",
+          "label": "What Thalric missed",
+          "locator": "PT526–528 · explaining the Empress",
+          "note": "He tells Che how unusual a female ruler is among his people and describes the fear Seda lived with under her brother. He was absent at the decisive moment.",
+          "refs": [0]
+        },
+        {
+          "id": "regency/che",
+          "place": "Cheerwell Maker",
+          "label": "An unanswered question",
+          "locator": "PT529 · leaving the box",
+          "note": "Che asks who killed the Emperor according to Seda’s account. Thalric says the Empress will not tell him. Access to a sovereign stops short of access to her secrets.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    }
+  ]
 }

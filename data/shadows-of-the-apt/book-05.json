@@ -2,16 +2,19 @@
   "title": "The Scarab Path",
   "sources": [
     "https://extracts.panmacmillan.com/extract?isbn=9780330533935",
-    "https://doomscribe.wordpress.com/2021/12/30/book-review-the-scarab-path/"
+    "https://books.google.com/books?id=dYN7d5mnzeAC"
   ],
-  "limits": "Chapter one gives Che time to think. Doomscribe describes her later journey in a different party from Thalric. The crossing of the Nem remains uncharted.",
+  "limits": "The Assembly can approve a journey before Che accepts. The stages of travel across the Nem remain uncertain. The return to the summit follows a passage through the halls below.",
   "routes": [
     {
       "name": "Che’s embassy",
-      "note": "Chapter one approves the expedition. The later journey follows Doomscribe, who puts Thalric in a separate delegation.",
+      "note": "Trallo plans the crossing in stages. The flight, caravan and ship keep the party in company. The descent under the pyramid brings Che closer to the Masters than a formal embassy could.",
       "major": true,
       "refs": [0, 1],
-      "stops": ["Collegium", "Khanaphes"],
+      "stops": [
+        "Collegium", "Solarno", "Ostrander", "Oasis", "Porta Rabi", "Jamail delta", "Khanaphes", "Pyramid",
+        "Tomb hall", "Pyramid"
+      ],
       "visits": [
         {
           "id": "mission/city",
@@ -25,12 +28,85 @@
           ]
         },
         {
+          "id": "mission/solarno",
+          "place": "Solarno",
+          "label": "Choosing a guide",
+          "locator": "PT67–76 · White Cloud and the chocolate house",
+          "note": "The airship brings Che and the scholars to Solarno. Trallo explains why a direct flight to Porta Rabi would be a bad risk.",
+          "refs": [1]
+        },
+        {
+          "id": "mission/ost",
+          "place": "Ostrander",
+          "label": "A stop behind wooden walls",
+          "locator": "PT78–83 · Ostrander, chapter 7",
+          "note": "The Vekken avoid venturing out in a hostile Ant city. Che and Trallo look for company for the road. Praeda is already in the hands of armed Ants when Che sees her.",
+          "refs": [1]
+        },
+        {
+          "id": "mission/oasis",
+          "place": "Oasis",
+          "label": "The second water stop",
+          "locator": "PT87–93 · the caravan",
+          "note": "A steam pump supplies the first stop. The next has dark water below a steep drop, fringed with ferns. Che sees an Iron Glove fighter face the raiders bearing down on the camp.",
+          "refs": [1]
+        },
+        {
+          "id": "mission/rabi",
+          "place": "Porta Rabi",
+          "label": "A cliff above shipping",
+          "locator": "PT98–99 · the Solarnese outpost",
+          "note": "Thorn scrub gives way to a cliff hung with vines. The party arrives near noon to find a harbour crowded with shipping.",
+          "refs": [1]
+        },
+        {
+          "id": "mission/delta",
+          "place": "Jamail delta",
+          "label": "A moving channel",
+          "locator": "PT105–106 · Trallo’s explanation on deck",
+          "note": "Trallo describes the yearly dredging of the main channel. The river still shifts through the delta. It sustains the towns further north.",
+          "refs": [1]
+        },
+        {
           "id": "mission/desert",
           "place": "Khanaphes",
-          "label": "Beyond the Nem",
-          "locator": "Doomscribe · the two delegations",
-          "note": "Che and Thalric both reach Khanaphes. The review’s account of Che’s enthusiasm goes beyond her first reply.",
+          "label": "Beyond the desert",
+          "locator": "PT189 and PT249 · the figures above the square",
+          "note": "Che reaches Khanaphes. She can see shining figures above the square long before she can get an answer about the Masters.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=summit" }
+          ]
+        },
+        {
+          "id": "mission/pyramid",
+          "place": "Pyramid",
+          "label": "Something Osgan sees",
+          "locator": "PT496 · halfway up",
+          "note": "Osgan points at something beyond Thalric. Che stops halfway up the pyramid when she realises that Osgan too can see Achaeos.",
           "refs": [1]
+        },
+        {
+          "id": "mission/tombs",
+          "place": "Tomb hall",
+          "label": "A light left burning",
+          "locator": "PT561–562 and PT586 · braziers and pursuit",
+          "note": "The light provided for intruders puzzles Che and Thalric. Later Thalric catches Accius in a room of tombs.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=tombs" }
+          ]
+        },
+        {
+          "id": "mission/return",
+          "place": "Pyramid",
+          "label": "Out of the halls",
+          "locator": "PT666–678 · after the Jamail rises",
+          "note": "The river overwhelms the attackers. The route returns to the summit after a struggle through hostile tunnels. Totho’s account of holding the bridge leaves Che horrified.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=flood" }
+          ]
         }
       ]
     }
