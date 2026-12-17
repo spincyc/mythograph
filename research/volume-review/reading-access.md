@@ -215,6 +215,10 @@ In *Salvation’s Child*, the [first sequence](https://www.polygon.com/salvation
 
 The [creator interview](https://downthetubes.net/creating-comics-an-interview-with-adrian-tchaikovsky/) helps distinguish the contributions of pencils, colour and lettering. The timelines compare the three excerpts with Xavienne’s later rescue at Forthbridge. The Spanish appendix names the *Monumento*. The Orbit text and the Hungarian appendix give the *Samark*. The comparison leaves the date of the warning at the window open.
 
+### Made Things and Precious Little Things
+
+The [UK sample](https://samples.overdrive.com/?crid=9fecf24d-9fcf-4802-b619-37049d589ac5&.epub-sample.overdrive.com) reaches Shallis’s entrance in chapter 2. It gives Tef’s reasons for finding new settlements. The indexed passages at PT45, PT50, [PT55](https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT55&vq=golem) and [PT61](https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT61&vq=golem) cover parts of the palace job and the golem discussion. The survey leaves a gap before the reported rescue. The [complete prequel](https://reactormag.com/precious-little-things-adrian-tchaikovsky/) is available through the council at the end. Its locators follow [Tor.com Short Fiction, Fall 2019](https://reactormag.com/wp-content/uploads/2019/12/Tor.com-Fall-2019.pdf#page=142), pp. 143–159.
+
 ## Open narrative coverage
 
 The depth audit reads this table. Keep each entry until a primary reading supports the missing part of the journey or timeline. Each sheet keeps its measured score while its coverage finding remains open.
@@ -225,3 +229,4 @@ The depth audit reads this table. Keep each entry until a primary reading suppor
 | `low-town-tin-rooms`, `low-town-tin-kin`, `low-town-tin-timeline` | After Chapter 4, paragraph 62 of She Who Waits |
 | `low-town-return`, `low-town-return-timeline` | After Day 1, paragraph 109 of The Soft Touch |
 | `final-architecture-child-flight`, `final-architecture-child-timeline` | Salvation’s Child pp. 12–34, 41–58 and 62 to the end, including the launch, refuges, rescue and aftermath |
+| `made-things-land` | After Shallis enters in chapter 2, including the consequences of the palace job, the rescue, the golem’s identity and the final workshop scene |

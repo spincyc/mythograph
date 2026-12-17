@@ -1,10 +1,153 @@
 [
+  { "from": "Box stage", "to": "Redfountain Square", "via": [[1056,460], [1021,463], [997,457]], "directed": true },
+  { "from": "Redfountain Square", "to": "Lancemill Alley bridge", "via": [[1005,463], [1117,460]], "directed": true },
+  { "from": "Lancemill Alley bridge", "to": "Barrio", "via": [[1190,431], [1217,440]], "directed": true },
+  { "from": "Barrio", "to": "Studio", "via": [[1256,427], [1267,413]], "directed": true },
+  { "from": "Studio", "to": "Workbench", "via": [[1294,395]], "directed": true },
+  { "from": "Redfountain Square", "to": "Box stage", "via": [[1007,429], [1031,415]], "directed": true },
+  {
+    "from": "Box stage",
+    "to": "Workbench",
+    "via": [[1103,463], [1159,431], [1209,438], [1244,435], [1276,398]],
+    "directed": true
+  },
+  { "from": "Workbench", "to": "Attic", "via": [[1304,364]], "directed": true },
+  { "from": "Attic", "to": "Beetle Chamber", "via": [[1306,338]], "directed": true },
+  {
+    "from": "Forest Tower",
+    "to": "Orvenizzo",
+    "break": "The five cities Tef visited before Loretz are only partly named. Orvenizzo has no plotted position here."
+  },
+  {
+    "from": "Orvenizzo",
+    "to": "Siderea",
+    "break": "The expedition followed magic to Loretz. Tef describes the night arrival without naming the intervening landmarks."
+  },
+  {
+    "from": "Siderea",
+    "to": "Dark streets",
+    "via": [[1097,274], [1160,303], [1203,304]],
+    "directed": true,
+    "mode": "air"
+  },
+  {
+    "from": "Dark streets",
+    "to": "Arcantel’s statue",
+    "break": "Tef remembers seeing the statue without dating that visit or naming the square."
+  },
+  {
+    "from": "Meeting place",
+    "to": "Palace wall",
+    "break": "PT45 gives a known rendezvous. PT50 resumes the action at the palace wall."
+  },
   {
     "from": "Palace wall",
     "to": "Cellars",
-    "directed": true,
-    "via": [[1291,523], [1190,565], [1105,650], [1082,748]]
+    "via": [[1097,678], [1050,697], [1010,731], [1002,786]],
+    "directed": true
   },
-  { "from": "Stripped book", "to": "Shelf", "directed": true, "via": [[194,705], [181,594], [207,471], [186,345]] },
-  { "from": "Lift", "to": "Shelf school", "directed": true, "via": [[688,495]] }
+  {
+    "from": "Cellars",
+    "to": "Golem",
+    "break": "The preview jumps from admission at PT50 to the crew’s close inspection at PT55."
+  },
+  { "from": "Stripped book", "to": "Stone wall", "via": [[92,381]], "directed": true },
+  { "from": "Stone wall", "to": "Lift shadow", "via": [[93,318], [92,296]], "directed": true },
+  { "from": "Lift shadow", "to": "Braided line", "via": [[103,243]], "directed": true },
+  { "from": "Braided line", "to": "Right Bookend", "via": [[90,184]], "directed": true },
+  { "from": "Right Bookend", "to": "Shelf", "via": [[81,142]], "directed": true },
+  { "from": "Lift", "to": "Shelf school", "via": [[315,266]], "directed": true },
+  {
+    "from": "Shelf school",
+    "to": "Source Hall",
+    "break": "Liat makes several study visits to the Source during her apprenticeship. The connecting corridors go undescribed."
+  },
+  {
+    "from": "Source Hall",
+    "to": "Maker’s gaze",
+    "via": [[170,742], [181,634], [216,598], [265,579]],
+    "directed": true,
+    "mode": "air"
+  },
+  {
+    "from": "Maker’s gaze",
+    "to": "Shelf school",
+    "break": "The next scene at school is Tam’s visit in Liat’s third year."
+  },
+  { "from": "Tam’s moulds", "to": "Cart road", "via": [[55,651], [39,693], [54,736]], "directed": true },
+  { "from": "Cart road", "to": "Caravans", "via": [[110,773]], "directed": true },
+  { "from": "Caravans", "to": "Source Hall", "via": [[170,804]], "directed": true },
+  { "from": "Source Hall", "to": "Parents’ line", "via": [[209,843]], "directed": true },
+  { "from": "Parents’ line", "to": "Circle", "via": [[267,838]], "directed": true },
+  { "from": "Circle", "to": "Source floor", "via": [[284,853]], "directed": true },
+  {
+    "from": "Shelf school",
+    "to": "Upper halls",
+    "break": "The bird climbs from Shelf Hall. The upper chamber is drawn separately."
+  },
+  { "from": "Upper halls", "to": "Bed", "via": [[514,222]], "directed": true, "mode": "air" },
+  { "from": "Bed", "to": "Window", "via": [[555,197]], "directed": true, "mode": "air" },
+  {
+    "from": "Window",
+    "to": "Foot of the Tower",
+    "via": [[648,201], [753,206], [821,229]],
+    "directed": true,
+    "mode": "air"
+  },
+  { "from": "Foot of the Tower", "to": "Landing", "via": [[878,295]], "directed": true, "mode": "air" },
+  { "from": "Landing", "to": "Undergrowth", "via": [[824,342], [737,324], [564,335], [508,389]], "directed": true },
+  { "from": "Undergrowth", "to": "Tussock", "via": [[514,455]], "directed": true },
+  { "from": "Tussock", "to": "Open ground", "via": [[542,473]], "directed": true },
+  { "from": "Open ground", "to": "Mouse Face", "via": [[575,458]], "directed": true },
+  { "from": "Mouse Face", "to": "Steel Hat", "via": [[599,449]], "directed": true },
+  { "from": "Steel Hat", "to": "Belt pouch", "via": [[653,481]], "directed": true },
+  { "from": "Belt pouch", "to": "Steel Hat’s feet", "via": [[725,487], [761,479]], "directed": true },
+  { "from": "Steel Hat’s feet", "to": "Red Coat", "via": [[823,455], [851,434]], "directed": true },
+  { "from": "Red Coat", "to": "Landing", "via": [[892,391]], "directed": true },
+  {
+    "from": "Landing",
+    "to": "Shelf school",
+    "break": "The raven returns to the Shelf. The passage back through the Tower is elided."
+  },
+  {
+    "from": "Shelf school",
+    "to": "Base",
+    "break": "The lower halls are drawn separately. The rider goes down and immediately returns."
+  },
+  {
+    "from": "Shelf school",
+    "to": "Tribal halls",
+    "break": "The messengers disperse throughout the Tower. The halls are shown together."
+  },
+  { "from": "Tribal halls", "to": "Council floor", "break": "The delegates converge on the floor below the Shelf." },
+  {
+    "from": "Maker’s gaze",
+    "to": "Campfire",
+    "break": "A rider takes Liat down to observe the camp. Her exact vantage point is unknown."
+  },
+  {
+    "from": "Campfire",
+    "to": "Window",
+    "via": [[801,366], [875,334], [817,257], [748,218], [622,212]],
+    "directed": true,
+    "mode": "air"
+  },
+  {
+    "from": "Window",
+    "to": "Council floor",
+    "break": "From the high halls Liat rides straight into the assembly in Shelf Hall."
+  },
+  { "from": "Tower door", "to": "Base", "via": [[580,807]], "directed": true },
+  { "from": "Base", "to": "Steps", "via": [[696,815]], "directed": true },
+  {
+    "from": "Candle shadow",
+    "to": "Base",
+    "break": "The spell moves through the hall. Liat and the other magicians remain hidden until the fire is over."
+  },
+  { "from": "Base", "to": "Abandoned gear", "via": [[689,811], [724,808]], "directed": true },
+  {
+    "from": "Abandoned gear",
+    "to": "Second council",
+    "break": "The next day’s meeting has no stated location. The coin stands for the proposal discussed there."
+  }
 ]

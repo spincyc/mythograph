@@ -1,7 +1,22 @@
 {
   "title": "Laxdæla Saga",
-  "sources": ["https://www.gutenberg.org/cache/epub/17803/pg17803.txt"],
-  "limits": "Press, chapters LIV–LV, LXII–LXIV and LXXI. Each route follows selected places in reading order. The first two end at separate dairies. The third follows the claim across two changes of scene. No modern farm locations are assumed.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/17803/pg17803.txt",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_IV",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_V",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XXI",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XXX",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XL",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XLIX",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LV",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXII",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXIV",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXXI",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXXIII",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXXVI",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXXVIII"
+  ],
+  "limits": "Press, chapters III–LXXVIII. Begin with the two attacks at separate dairies and the interrupted journey towards payment. The other routes follow the households before and after the feud. Repeated places carry episode labels. The drawing gives neither surveyed farm positions nor reconstructed courses.",
   "routes": [
     {
       "name": "Thorgerd and the raiders",
@@ -9,7 +24,7 @@
       "note": "The party leaves Herdholt to avenge Kjartan. At the dairy it encounters the man Thorgerd once welcomed as a child.",
       "tint": "#963728",
       "major": true,
-      "refs": [0],
+      "refs": [0, 7],
       "stops": ["Herdholt · LV", "Lea-shaws", "Oxgrove", "Bolli’s dairy"],
       "visits": [
         {
@@ -18,7 +33,7 @@
           "label": "Thorgerd joins",
           "locator": "Press · LIV–LV · 4740–4751, 4761–4763",
           "note": "Thorgerd makes ten riders. She insists on going because she thinks her sons need urging.",
-          "refs": [0]
+          "refs": [0, 7]
         },
         {
           "id": "raid/shore",
@@ -26,7 +41,7 @@
           "label": "Along the shore",
           "locator": "Press · LV · 4761–4766",
           "note": "The riders pass Lea-shaws early in the night and reach the woods of Saelingsdale in the morning.",
-          "refs": [0]
+          "refs": [0, 7]
         },
         {
           "id": "raid/wood",
@@ -34,15 +49,15 @@
           "label": "Horses in the wood",
           "locator": "Press · LV · 4771–4788",
           "note": "After crossing Ran-meads they reach Oxgrove and ride above Hammer-Meadow. A shepherd sees the horses. The raiders stop him before he can warn Bolli.",
-          "refs": [0]
+          "refs": [0, 7]
         },
         {
           "id": "raid/dairy",
           "place": "Bolli’s dairy",
           "label": "A pierced shield",
-          "locator": "Press · LV · 4765–4768, 4788–4793, 4832–4849",
-          "note": "At the dairy by the river Helgi thrusts his spear through the shield and into Bolli. Steinthor Olafson strikes with an axe.",
-          "refs": [0],
+          "locator": "Press · LV · 4765–4771, 4788–4793, 4800–4805, 4832–4849",
+          "note": "The workers are at Barni between the slope and the rise. Gudrun goes to the brook. At the dairy by the river Helgi thrusts his spear through the shield and into Bolli. Steinthor Olafson strikes with an axe.",
+          "refs": [0, 7],
           "links": [
             { "label": "Who killed the elder Bolli?", "hash": "#laxdaela?item=father" }
           ]
@@ -55,16 +70,19 @@
       "note": "Thorleik and Bolli ride together. Another dairy stands at the end of this road. This time the shepherd brings the warning home.",
       "tint": "#246063",
       "major": true,
-      "refs": [0],
+      "refs": [0, 8, 9],
       "stops": ["Hord-Dale", "Isleford", "Bankford", "Water-Nook wood", "Sarp"],
       "visits": [
         {
           "id": "sons/dale",
           "place": "Hord-Dale",
           "label": "Thorgils leads",
-          "locator": "Press · LXII · 5316–5323",
-          "note": "The brothers ride up Hord-Dale with Thorgils, then over Sweeping-Pass and across Long-waterdale.",
-          "refs": [0]
+          "locator": "Press · LXI–LXII · 5296–5304, 5316–5323",
+          "note": "The brothers leave Tongue in Hord-Dale with Thorgils, then cross Sweeping-Pass and Long-waterdale. This is a different Tongue from Snorri’s farm in Saelingsdale.",
+          "refs": [0, 8],
+          "links": [
+            { "label": "Lambi’s condition", "hash": "#laxdaela?item=pledge" }
+          ]
         },
         {
           "id": "sons/north",
@@ -72,7 +90,7 @@
           "label": "The first ford",
           "locator": "Press · LXII · 5322–5325",
           "note": "The party crosses North-river at Isleford.",
-          "refs": [0]
+          "refs": [0, 8]
         },
         {
           "id": "sons/white",
@@ -80,15 +98,15 @@
           "label": "The second ford",
           "locator": "Press · LXII · 5324–5327",
           "note": "They ford White-river below By and ride on through Reekdale.",
-          "refs": [0]
+          "refs": [0, 8]
         },
         {
           "id": "sons/wood",
           "place": "Water-Nook wood",
           "label": "An overnight halt",
-          "locator": "Press · LXII–LXIII · 5326–5337, 5355–5370, 5380–5388",
-          "note": "Thorgils learns that Helgi is at Sarp. The party spends the night in the wood. In the morning Helgi’s shepherd goes out and reports back.",
-          "refs": [0]
+          "locator": "Press · LXII–LXIII · 5326–5337, 5348–5370, 5380–5388",
+          "note": "Beside a lake, Thorgils poses as an outlaw and learns that Helgi is at Sarp. The party spends the night in the wood. In the morning Helgi’s shepherd goes out and reports back.",
+          "refs": [0, 8]
         },
         {
           "id": "sons/sarp",
@@ -96,7 +114,7 @@
           "label": "Footbiter strikes",
           "locator": "Press · LXIV · 5511–5526, 5535–5562, 5568–5571",
           "note": "The riders surround the dairy and break its roof beam. When Helgi comes out, Thorgils wounds him and young Bolli kills him. Bolli spares Helgi’s son.",
-          "refs": [0],
+          "refs": [0, 9],
           "links": [
             { "label": "The sword of both Bollis", "hash": "#laxdaela?item=footbiter" }
           ]
@@ -109,7 +127,7 @@
       "note": "Snorri rides out and back to negotiate. The two breaks separate his errand, the award and payment of the fines.",
       "tint": "#246063",
       "major": true,
-      "refs": [0],
+      "refs": [0, 10],
       "stops": ["Tongue", "Herdholt · LXXI", "Tongue", "Drangar", "Thorness Thing"],
       "visits": [
         {
@@ -118,7 +136,7 @@
           "label": "A fine for Helgi",
           "locator": "Press · LXXI · 6043–6049, 6064–6082",
           "note": "At Tongue the brothers speak of attacking Olaf’s sons. Snorri thinks Helgi’s death was enough. Bolli answers that Helgi’s death drew its own fine.",
-          "refs": [0],
+          "refs": [0, 10],
           "links": [
             { "label": "Bolli’s answer", "hash": "#laxdaela?item=reply" }
           ]
@@ -129,7 +147,7 @@
           "label": "The same farm",
           "locator": "Press · LXXI · 6083–6096, 6102–6112",
           "note": "Snorri rides to the farm the first raiders left. Halldor offers money for the father’s death if his terms are met.",
-          "refs": [0],
+          "refs": [0, 10],
           "links": [
             { "label": "Halldor’s conditions", "hash": "#laxdaela?item=offer" }
           ]
@@ -140,7 +158,7 @@
           "label": "Terms brought home",
           "locator": "Press · LVI, LXXI · 4908–4911, 6112–6119",
           "note": "Snorri rides home to Tongue and brings the brothers Halldor’s terms. Bolli asks Snorri to serve as their arbiter.",
-          "refs": [0]
+          "refs": [0, 10]
         },
         {
           "id": "peace/award",
@@ -148,7 +166,7 @@
           "label": "Two arbiters",
           "locator": "Press · LXXI · 6115–6127",
           "note": "After the winter the parties meet on Shawstrand. Snorri and Steinthor Thorlakson announce their award. Its value goes untold.",
-          "refs": [0],
+          "refs": [0, 10],
           "links": [
             { "label": "The two Steinthors", "hash": "#laxdaela?item=award" }
           ]
@@ -159,10 +177,502 @@
           "label": "The fines paid",
           "locator": "Press · LXXI · 6125–6131",
           "note": "The narrator confirms payment. Halldor gives Bolli a sword and Steinthor Olafson gives Thorleik a shield. The peace holds.",
-          "refs": [0],
+          "refs": [0, 10],
           "links": [
             { "label": "What the narrator tells us", "hash": "#laxdaela?item=paid" }
           ]
+        }
+      ]
+    },
+    {
+      "name": "Unn and her grandchildren",
+      "time": "IV",
+      "note": "Unn leaves Scotland after her father and son die. Two granddaughters remain in the island communities where she arranges their marriages.",
+      "tint": "#724131",
+      "major": true,
+      "refs": [0, 1, 2],
+      "stops": ["Caithness", "Orkneys", "Faroe Isles"],
+      "visits": [
+        {
+          "id": "islands/caithness",
+          "place": "Caithness",
+          "label": "A ship in the wood",
+          "locator": "Press · IV · 363–378",
+          "note": "Unn has a ship built secretly. She takes her surviving kin, her wealth and companions including Koll and Hord.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "islands/orkneys",
+          "place": "Orkneys",
+          "label": "Gro marries",
+          "locator": "Press · IV · 378–384",
+          "note": "Unn arranges a marriage for Gro, daughter of Thorstein the Red. The narrator traces the family forward through the earls.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "islands/faroes",
+          "place": "Faroe Isles",
+          "label": "Olof stays behind",
+          "locator": "Press · IV–V · 384–387, 397–400",
+          "note": "A second granddaughter marries here. Olaf Feilan and the unmarried sisters continue with Unn towards Iceland.",
+          "refs": [0, 1, 2]
+        }
+      ]
+    },
+    {
+      "name": "From the wreck to Hvamm",
+      "time": "III, V",
+      "note": "Press names the brothers but leaves their doors unnamed in V. Esjuberg and Bjornhaven stand for the homes described in III.",
+      "tint": "#246063",
+      "major": true,
+      "refs": [0, 2],
+      "stops": ["Pumice-Course", "Esjuberg", "Bjornhaven", "Daymealness", "Combness", "Hvamm"],
+      "visits": [
+        {
+          "id": "landing/pumice",
+          "place": "Pumice-Course",
+          "label": "The ship breaks up",
+          "locator": "Press · V · 397–404",
+          "note": "The crossing ends on the south coast. Everyone and all the goods survive even though the ship breaks to pieces.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "landing/helgi-home",
+          "place": "Esjuberg",
+          "label": "Ten welcome",
+          "locator": "Press · III, V · 339–341, 403–408",
+          "note": "Helgi offers room for Unn and ten of the twenty people who follow her. She leaves in anger.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "landing/bjorn-home",
+          "place": "Bjornhaven",
+          "label": "The entire party",
+          "locator": "Press · III, V · 321–335, 407–414",
+          "note": "Bjorn welcomes all of them. Unn winters with him before crossing Broadfirth in spring.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "landing/meal",
+          "place": "Daymealness",
+          "label": "A meal names a headland",
+          "locator": "Press · V · 414–417",
+          "note": "The company’s midday meal accounts for the name of the ness in this telling.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "landing/comb",
+          "place": "Combness",
+          "label": "A missing comb",
+          "locator": "Press · V · 417–420",
+          "note": "Unn steers up Hvammsfirth and loses her comb at the next stop. Here too an object leaves a place-name.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "landing/hvamm",
+          "place": "Hvamm",
+          "label": "The high seat",
+          "locator": "Press · V, VII · 421–429, 509–512, 525–530",
+          "note": "The pillars of Unn’s seat wash ashore at the head of the bay. Her grandson will take the house and its contents here.",
+          "refs": [0, 2]
+        }
+      ]
+    },
+    {
+      "name": "Olaf proves his descent",
+      "time": "XX–XXII",
+      "note": "The shipmaster chooses the course. On land Olaf’s Irish and the objects his mother sent secure a welcome. The Irish landing place remains unnamed.",
+      "tint": "#724131",
+      "major": true,
+      "refs": [0, 3],
+      "stops": ["Board-Ere", "Norway · XXI", "Irish reefs", "Dublin", "Hoskuldstead"],
+      "visits": [
+        {
+          "id": "ireland/board",
+          "place": "Board-Ere",
+          "label": "Orn takes Olaf aboard",
+          "locator": "Press · XX · 1515–1522, 1547–1562",
+          "note": "After his mother’s wedding Olaf takes passage with Orn. Melkorka has taught him Irish and given him her ring, a belt and a knife.",
+          "refs": [0]
+        },
+        {
+          "id": "ireland/norway",
+          "place": "Norway · XXI",
+          "label": "An escort of sixty",
+          "locator": "Press · XXI · 1577–1585, 1598–1607",
+          "note": "Gunnhild supplies a vessel and asks how many men he wants. Olaf asks for sixty men who look like warriors.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "ireland/reefs",
+          "place": "Irish reefs",
+          "label": "An anchor in the dark",
+          "locator": "Press · XXI · 1618–1645",
+          "note": "Fog and weak winds divide the crew over the heading. Olaf backs Orn. With rocks astern they anchor and recognise Ireland at daybreak.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "ireland/dublin",
+          "place": "Dublin",
+          "label": "Two kinds of proof",
+          "locator": "Press · XXI · 1730–1757, 1766–1779",
+          "note": "Myrkjartan recognises the ring at the shore. They ride to Dublin where Melkorka’s nurse knows the belt and knife. Olaf later declines the kingdom.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "ireland/home",
+          "place": "Hoskuldstead",
+          "label": "Questions for Olaf",
+          "locator": "Press · XXI–XXII · 1780–1789, 1819–1837, 1843–1851",
+          "note": "Olaf returns through Norway to Board-Ere and rides home. His mother learns that the king would not let him take her old nurse back with him.",
+          "refs": [0, 3]
+        }
+      ]
+    },
+    {
+      "name": "Kjartan’s last ride",
+      "time": "XLVIII–XLIX",
+      "note": "An’s warning dream frames the journey. At Hol he dreams of a wound. At Tongue he dreams of its healing as the dead are being watched.",
+      "tint": "#963728",
+      "major": true,
+      "refs": [0, 6],
+      "stops": ["Hol", "Whitedale", "Narrowsound", "Northdairies", "Goat-gill"],
+      "visits": [
+        {
+          "id": "ambush/hol",
+          "place": "Hol",
+          "label": "Aud sends help",
+          "locator": "Press · XLVIII · 4266–4287",
+          "note": "Kjartan laughs at An’s dream of the woman with a short sword. Aud persuades her sons to ride with him.",
+          "refs": [0]
+        },
+        {
+          "id": "ambush/whitedale",
+          "place": "Whitedale",
+          "label": "A promised errand",
+          "locator": "Press · XLVIII · 4285–4289",
+          "note": "Twelve ride together. Kjartan collects Thorhalla’s homespun before turning south through Swinedale.",
+          "refs": [0]
+        },
+        {
+          "id": "ambush/narrow",
+          "place": "Narrowsound",
+          "label": "The first dismissal",
+          "locator": "Press · XLVIII · 4324–4328",
+          "note": "As the dale opens Kjartan tells his escort to go home. Thorkell Whelp wants to see him through to the end of the dale.",
+          "refs": [0]
+        },
+        {
+          "id": "ambush/north-dairies",
+          "place": "Northdairies",
+          "label": "Three ride on",
+          "locator": "Press · XLVIII–XLIX · 4327–4337, 4349–4355",
+          "note": "Beyond the summer dairies the brothers turn back. Kjartan trusts Bolli. Only An and Thorarin continue beside him.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "ambush/gill",
+          "place": "Goat-gill",
+          "label": "The great stone",
+          "locator": "Press · XLIX · 4367–4379, 4411–4426, 4449–4459",
+          "note": "They see the ambush from the south side and make a stand by a stone. Kjartan drops his weapons before Bolli. At Tongue the watchers discover that An still lives.",
+          "refs": [0, 6],
+          "links": [
+            { "label": "The foster brothers", "hash": "#laxdaela?item=kjartan" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thured’s pursuit",
+      "time": "XXX",
+      "note": "Two small boats matter. Thured takes the one from her father’s ferry. Giermund’s men pursue her in the boat she has had disabled.",
+      "tint": "#724131",
+      "major": true,
+      "refs": [0, 4],
+      "stops": ["Herdholt · XXX", "Hvamfirth", "The ferry", "Oxe-isle", "Herdholt · gift"],
+      "visits": [
+        {
+          "id": "ship/herd",
+          "place": "Herdholt · XXX",
+          "label": "A daughter left behind",
+          "locator": "Press · XXX · 2392–2412, 2446–2449",
+          "note": "Giermund leaves Thured and Groa without money. While Olaf is away Thured orders his men to help her put out in his ferry.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "ship/firth",
+          "place": "Hvamfirth",
+          "label": "Sail and oars",
+          "locator": "Press · XXX · 2410–2416",
+          "note": "The party numbers ten with the child. They sail and row down the firth until they come to the islands.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "ship/ferry",
+          "place": "The ferry",
+          "label": "A smaller craft",
+          "locator": "Press · XXX · 2414–2422",
+          "note": "Thured takes Groa and two men in the small boat. She gives one man a gimlet and orders him to bore through the boat belonging to the merchant ship.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "ship/oxe",
+          "place": "Oxe-isle",
+          "label": "The hammock",
+          "locator": "Press · XXX · 2404–2407, 2422–2439",
+          "note": "Giermund’s ship has been waiting for wind. Thured leaves the child beside him and seizes Footbiter. By the time he wakes she is rowing away.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "ship/gift",
+          "place": "Herdholt · gift",
+          "label": "A sword for Bolli",
+          "locator": "Press · XXX · 2440–2450",
+          "note": "Giermund curses the weapon. At home Thured gives the blade to her cousin, the elder Bolli.",
+          "refs": [0, 4],
+          "links": [
+            { "label": "The sword at Sarp", "hash": "#laxdaela?item=footbiter" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The foster brothers leave",
+      "time": "XL–XLII",
+      "note": "Kjartan’s initial errand concerns half a ship. In Norway the king’s conditions keep him behind when Bolli comes home.",
+      "tint": "#724131",
+      "major": true,
+      "refs": [0, 5],
+      "stops": ["Burg", "Laugar", "Herdholt · XL", "Burgfirth", "Thrandhome", "Nidaross"],
+      "visits": [
+        {
+          "id": "partners/burg",
+          "place": "Burg",
+          "label": "A partnership",
+          "locator": "Press · XL · 3287–3309",
+          "note": "The foster brothers stay with Kjartan’s uncle Thorstein. Kjartan buys a half share in Kalf’s ship.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "partners/laugar",
+          "place": "Laugar",
+          "label": "Three winters",
+          "locator": "Press · XL · 3310–3326",
+          "note": "Gudrun asks to sail too. Kjartan asks her to wait for three winters and gets no promise.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "partners/hh",
+          "place": "Herdholt · XL",
+          "label": "The parting",
+          "locator": "Press · XL · 3325–3333",
+          "note": "Kjartan leaves home with Olaf and parts from his father in North-river-Dale. Bolli rides with him to the ship.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "partners/burgfirth",
+          "place": "Burgfirth",
+          "label": "A fair wind",
+          "locator": "Press · XL · 3332–3338",
+          "note": "Kalf welcomes them aboard with their goods. A light breeze takes the ship out along the firth.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "partners/thrand",
+          "place": "Thrandhome",
+          "label": "Another ruler",
+          "locator": "Press · XL · 3336–3343",
+          "note": "The Icelanders learn that Earl Hakon is dead. King Olaf Tryggvason now presses for conversion.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "partners/nidaross",
+          "place": "Nidaross",
+          "label": "Baptism and detention",
+          "locator": "Press · XL–XLII · 3341–3347, 3488–3496, 3525–3535, 3613–3627, 3643–3659",
+          "note": "The brothers and crew are baptised at Yule. Kjartan becomes a hostage. Back at Laugar, Bolli tells Gudrun about Kjartan’s friendship with the king’s sister.",
+          "refs": [0, 5]
+        }
+      ]
+    },
+    {
+      "name": "Bolli’s service and return",
+      "time": "LXXII–LXXVII",
+      "note": "The brothers first share a ship. Thorleik stays with King Olaf, while Bolli seeks service abroad. The passage back to Iceland is left out.",
+      "tint": "#246063",
+      "major": true,
+      "refs": [0, 11, 13],
+      "stops": ["White-river", "Thrandheim", "Sarpsborg", "Denmark", "Micklegarth", "Islefirth", "Tongue · return"],
+      "visits": [
+        {
+          "id": "varangian/ship",
+          "place": "White-river",
+          "label": "Joint owners",
+          "locator": "Press · LXXII–LXXIII · 6157–6163, 6173–6178",
+          "note": "Bolli buys the other half of the ship his brother owns in part. His daughter Herdis goes to live with Gudrun.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "varangian/winter",
+          "place": "Thrandheim",
+          "label": "A winter in town",
+          "locator": "Press · LXXIII · 6177–6199",
+          "note": "Bolli prefers waiting to following the king along the coast in autumn. He pays for his companions at the guild halls.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "varangian/court",
+          "place": "Sarpsborg",
+          "label": "A title deferred",
+          "locator": "Press · LXXIII · 6197–6219, 6220–6236",
+          "note": "The brothers find the king in spring. Bolli offers the ship to Thorleik and asks to defer entering the king’s service until he returns.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "varangian/south",
+          "place": "Denmark",
+          "label": "A second winter",
+          "locator": "Press · LXXIII · 6230–6241",
+          "note": "Bolli boards a round ship with money and some of his following. He spends a winter in Denmark before travelling on.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "varangian/guard",
+          "place": "Micklegarth",
+          "label": "The Varangian Guard",
+          "locator": "Press · LXXIII · 6239–6247",
+          "note": "Bolli serves for many winters at Constantinople. The narrator qualifies the claim that no Northman before him had drawn the emperor’s pay.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "varangian/return",
+          "place": "Islefirth",
+          "label": "A ship from abroad",
+          "locator": "Press · LXXVII · 6530–6546",
+          "note": "Four winters after Thorkell’s drowning, Bolli’s vessel reaches Iceland. He leaves the cargo with the crew and rides west wearing Footbiter.",
+          "refs": [0],
+          "links": [
+            { "label": "The sword with the gold grip", "hash": "#laxdaela?item=grip" }
+          ]
+        },
+        {
+          "id": "varangian/wife",
+          "place": "Tongue · return",
+          "label": "The winter reunion",
+          "locator": "Press · LXXVII–LXXVIII · 6549–6559, 6569–6582",
+          "note": "After a visit to Gudrun at Holyfell he joins Thordis and Snorri at Tongue. The couple take over the manor after Snorri’s death.",
+          "refs": [0, 13]
+        }
+      ]
+    },
+    {
+      "name": "Thorkell and the church timber",
+      "time": "LXXIV–LXXVI",
+      "note": "Thorkell has measured the king’s new church in Norway. Almost none of the timber destined for Holyfell reaches it.",
+      "tint": "#963728",
+      "major": true,
+      "refs": [0, 12],
+      "stops": ["Lea-shaws · Lent", "Ramfirth", "Lea-Eyr", "Herdholt · LXXV", "Lea-shaws · Lent", "Bjorn’s isle"],
+      "visits": [
+        {
+          "id": "timber/lea",
+          "place": "Lea-shaws · Lent",
+          "label": "Men and horses",
+          "locator": "Press · LXXIV–LXXV · 6280–6308, 6312–6319, 6338–6343",
+          "note": "The timber stays in the north after the return voyage. After Yule Thorkell rides to his kinsman Thorstein to recruit a hauling party.",
+          "refs": [0]
+        },
+        {
+          "id": "timber/ram",
+          "place": "Ramfirth",
+          "label": "One haul",
+          "locator": "Press · LXXV · 6341–6347",
+          "note": "Thorkell gathers horses around the firth. His insistence on bringing everything in one journey delays the expedition until Lent.",
+          "refs": [0]
+        },
+        {
+          "id": "timber/stack",
+          "place": "Lea-Eyr",
+          "label": "A stack by the water",
+          "locator": "Press · LXXV · 6346–6352",
+          "note": "More than twenty horses haul the timber. Here the men stack it ready for transport in Thorstein’s ferry.",
+          "refs": [0]
+        },
+        {
+          "id": "timber/manor",
+          "place": "Herdholt · LXXV",
+          "label": "An unwanted offer",
+          "locator": "Press · LXXV · 6351–6368, 6407–6426",
+          "note": "Thorstein thinks payment of the fines has left Halldor short of money. Halldor refuses to sell and predicts that Thorkell will embrace seaweed in Broadfirth.",
+          "refs": [0]
+        },
+        {
+          "id": "timber/launch",
+          "place": "Lea-shaws · Lent",
+          "label": "Trying to stop the boat",
+          "locator": "Press · LXXV–LXXVI · 6434–6435, 6445–6457",
+          "note": "They return to Lea-shaws. On Maundy Thursday Thorstein tries to delay departure by unloading the cargo as fast as the others load it.",
+          "refs": [0, 12]
+        },
+        {
+          "id": "timber/wreck",
+          "place": "Bjorn’s isle",
+          "label": "The squall",
+          "locator": "Press · LXXVI · 6463–6475, 6492–6500",
+          "note": "All ten drown. The corner posts wash up on Staff-isle. Skofnung is recovered elsewhere, still caught in the timbers of the boat.",
+          "refs": [0, 12]
+        }
+      ]
+    },
+    {
+      "name": "Gellir’s last journey",
+      "time": "LXXVIII",
+      "note": "The father’s sword had survived the wreck in Broadfirth. No one recovers it after the son’s pilgrimage.",
+      "tint": "#724131",
+      "major": true,
+      "refs": [0, 12, 13],
+      "stops": ["Holyfell", "Norway · LXXVIII", "Rome", "Denmark · LXXVIII", "Roskild"],
+      "visits": [
+        {
+          "id": "pilgrim/holy",
+          "place": "Holyfell",
+          "label": "Gellir’s church",
+          "locator": "Press · LXXVI, LXXVIII · 6497–6500, 6622–6628",
+          "note": "Gellir first shares responsibility with Gudrun at fourteen. At the close the saga credits him with a fine church here and cites Arnor’s funeral song.",
+          "refs": [0, 12, 13]
+        },
+        {
+          "id": "pilgrim/way",
+          "place": "Norway · LXXVIII",
+          "label": "A short stay",
+          "locator": "Press · LXXVIII · 6628–6631",
+          "note": "Gellir leaves Iceland in old age. The saga names Norway as the first stop without naming a port.",
+          "refs": [0, 13]
+        },
+        {
+          "id": "pilgrim/rome",
+          "place": "Rome",
+          "label": "Peter’s shrine",
+          "locator": "Press · LXXVIII · 6629–6632",
+          "note": "He travels south on pilgrimage to the apostle Peter. The journey takes a long time and the intervening stages are left out.",
+          "refs": [0, 13]
+        },
+        {
+          "id": "pilgrim/denmark",
+          "place": "Denmark · LXXVIII",
+          "label": "Ill on the way back",
+          "locator": "Press · LXXVIII · 6631–6635",
+          "note": "On the return from the south Gellir falls ill in Denmark. He receives the last rites after a long illness.",
+          "refs": [0, 13]
+        },
+        {
+          "id": "pilgrim/burial",
+          "place": "Roskild",
+          "label": "Burial abroad",
+          "locator": "Press · LXXVIII · 6634–6642",
+          "note": "The narrator identifies Gellir’s resting place. His son Thorkell takes over Holyfell when the news arrives in Iceland. Skofnung is lost.",
+          "refs": [0, 13]
         }
       ]
     }

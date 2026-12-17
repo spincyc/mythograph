@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,753 events and 1343 links each have a locator and at least one source. The 77 genealogies have 2244 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4756 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,753 events and 1343 links each have a locator and at least one source. The 77 genealogies have 2286 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4769 indexed stops.
 
 <!-- /guide -->
 
@@ -223,7 +223,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Wuthering Heights | — | [16 / 6 / 3](../data/wuthering-heights/geography.json) | — | — |
 | The Tale of Genji | — | [11 / 0 / 11](../data/genji-kin/geography.json) | [board · The warbler’s reply](../data/genji/map.json) | — |
 | One Hundred Years of Solitude | — | [22 / 8 / 10](../data/hundred-years-kin/geography.json) | [board · The open door](../data/hundred-years/map.json) | — |
-| Laxdæla Saga | — | [15 / 3 / 6](../data/laxdaela-kin/geography.json) | [board · Two Bollis, two debts](../data/laxdaela/map.json) | — |
+| Laxdæla Saga | — | [57 / 18 / 16](../data/laxdaela-kin/geography.json) | [board · Two Bollis, two debts](../data/laxdaela/map.json) | — |
 | The Oresteia | — | [33 / 6 / 23](../data/oresteia-kin/geography.json) | [board · Three choruses intervene](../data/oresteia/map.json) | — |
 | Pan Tadeusz | — | [27 / 4 / 21](../data/pan-tadeusz-kin/geography.json) | [board · A toast returned](../data/pan-tadeusz/map.json) | — |
 | Parallel Lives | — | [18 / 4 / 10](../data/parallel-lives-kin/geography.json) | [board · How two Lives meet](../data/parallel-lives/map.json) | — |

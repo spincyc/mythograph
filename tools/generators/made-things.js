@@ -11,14 +11,15 @@ const { writeSheet, writeJSON } = require("../kit/write");
 const plates = require("../../data/plates/worldbooks.json");
 const groupId = "made-things", novella = "Made Things", story = "Precious Little Things";
 const urls = id => plates[id].sources.map(([, url]) => url);
-const made = urls(groupId), precious = urls("precious-little-things");
+const sample = "https://samples.overdrive.com/?crid=9fecf24d-9fcf-4802-b619-37049d589ac5&.epub-sample.overdrive.com";
+const made = [...new Set([...urls(groupId), sample])], precious = urls("precious-little-things");
 const meta = {
   title: novella, author: "Adrian Tchaikovsky", category: "Science fiction",
   companion: groupId, preview: [0, 0, 1400, 960],
 };
 const stories = (city, tower, a = [], b = []) => [
-  { title: novella, sources: city, limits: "PT numbers refer to the Google Books preview. The purpose of the delegation and the peril beneath the city come from Publishers Weekly. The preview gives no continuous journey underground.", routes: a },
-  { title: story, sources: tower, limits: "Pages refer to the printed folios in Tor.com Short Fiction, Fall 2019. Tam’s climb takes a day. The year before Liat rides the lift is time spent growing up. The ride itself goes untimed.", routes: b },
+  { title: novella, sources: city, limits: "The UK OverDrive sample covers chapter 1 and part of chapter 2, including the reason for the colonies. PT numbers refer to separate Google Books passages through PT61. The later danger under the city comes from Publishers Weekly. The excerpts leave the rescue and ending open.", routes: a },
+  { title: story, sources: tower, limits: "Pages refer to the printed folios in Tor.com Short Fiction, Fall 2019. Tam’s climb takes a day. The year before Liat rides the lift is time spent growing up. The ride itself goes untimed. The council’s last proposal gives no itinerary.", routes: b },
 ];
 
 // Use the board palette for the engravings so that the same outlines are
@@ -45,8 +46,8 @@ function board() {
       "A crime boss forces the thief of Fountains Parish into a palace job. She already knows where Ferrulio’s crew gathers before a heist. The majordomo admits the crew after recognizing Doublet."));
   text(250, 126, "Break into a mage’s palace", 23, "caption");
   card(1150, 78, 390, "Her companions", 35,
-    claim("partners", "The homunculi", "Tchaikovsky · Made Things, final synopsis paragraph", [1],
-      "Coppelia knows how to work a puppet. The homunculi she works with came to the city on their own errand. She had no hand in making them."));
+    claim("partners", "The homunculi", "Tchaikovsky · Made Things, final synopsis paragraph and Made Things ch. 1 · the rolling file", [1, 7],
+      "Coppelia works a puppet by its strings. Her partners choose when to show themselves, rolling a file to bring her face level with theirs. She did not make them, though she can now assemble parts of new bodies."));
   text(1150, 126, "They have an errand of their own", 23, "caption");
   for (const x of [250, 1150]) rule([[x - 175, 162], [x + 175, 162]], "gold", 1.8);
 
@@ -108,19 +109,19 @@ function board() {
   }
   draw([[192, 584], [232, 571], [250, 527], [268, 571], [308, 584], [192, 584]], "teal", "teal", 3);
 
-  text(1147, 466, "Publishers Weekly", 18, "heading");
-  card(1050, 515, 126, "Tef", 31, claim("tef", "Tef", "Publishers Weekly · delegation", [6],
-    "The reviewer names Tef as a fellow member of Arc’s delegation. Its purpose helps explain the stakes for the little people."));
-  card(1242, 515, 130, "Arc", 31, claim("envoy", "Arc as envoy", "Publishers Weekly · delegation", [6],
-    "Arc belongs to a delegation sent to increase its people’s numbers. The review supplies this purpose. Arc’s assessment at PT61 stands on its own."));
+  text(1147, 466, "The colony · Ch. 2", 18, "heading");
+  card(1050, 515, 126, "Tef", 31, claim("tef", "Tef", "Ch. 2 · Tef remembers Orvenizzo and the spread of the colonies", [7],
+    "Tef has passed through five human cities on her way to Loretz. She remembers why the magicians sent them out. If more treasure seekers come and the Tower falls, another colony might survive."));
+  card(1242, 515, 130, "Arc", 31, claim("envoy", "Arc as envoy", "Ch. 2 · the Beetle Chamber and Publishers Weekly · delegation", [7, 6],
+    "Arc acts out his theft of a razor for the little colony. Only he and Tef have much taste for stealing, a perilous pursuit when their orders require secrecy. Publishers Weekly calls them members of a delegation."));
   add({ mark: "link", from: "tef", to: "envoy", line: "dashed", weight: 2.6,
-    ...claim("delegation", "A shared mission", "Publishers Weekly · delegation", [6],
-      "Tef and Arc serve on the same delegation. The reviewer distinguishes their errand from Coppelia’s inquiry with Auntie Countless.") });
-  text(1147, 567, "Two envoys seeking to increase", 21, "caption");
-  text(1147, 593, "their people’s numbers", 21, "caption");
+    ...claim("delegation", "A shared mission", "Publishers Weekly · delegation and Made Things ch. 2 · why the colonies spread", [6, 7],
+      "Publishers Weekly describes a delegation sent to increase its people’s numbers. Tef recalls the larger aim. The colonies need enough local magic to bring more bodies to life, in case the Tower itself is lost.") });
+  text(1147, 567, "Find magic to give life", 21, "caption");
+  text(1147, 593, "far from the Tower", 21, "caption");
 
   books = [story];
-  const page = (id, name, locator, note) => claim(id, name, locator, [7], note);
+  const page = (id, name, locator, note) => claim(id, name, locator, [made.length], note);
   rule([[68, 650], [482, 650]], "gold", 2);
   rule([[918, 650], [1332, 650]], "gold", 2);
   text(700, 657, story, 23, "heading");
@@ -144,11 +145,11 @@ function board() {
     "The giants look rich enough to share. Steel Hat’s reaction to a lost coin persuades Liat that her people would be taking a risk if they counted on that."));
   text(1076, 800, "A giant’s anger · p. 157", 21, "caption");
   card(1076, 856, 445, "Send our people out", 29, page("council", "Liat’s proposal", "pp. 158–159",
-    "Liat asks the council to send people into the giants’ world to learn their ways and magic. She names no members of a future delegation."));
+    "The giants’ gear survives the discharge at the Base. Liat proposes colonies around charged devices, then asks the council to send people into the giants’ world to learn their ways and magic. She names no members of a future delegation."));
   text(1076, 905, "A proposal to the council · p. 159", 21, "caption");
   return {
     ...meta, id: groupId, name: "One golem", sources: [...made, ...precious],
-    note: "Select the golem to bring Rosso’s question and Arc’s later assessment together. The dashed margin adds the reviewer’s account of the delegation. In the prequel, a coin presents another problem of judgment. What looks like wealth enough to share can also be a warning.",
+    note: "Select the golem to bring Rosso’s question and Arc’s later assessment together. Select Tef for the threat to the Tower in chapter 2. The dashed link adds the reviewer’s account of the delegation. In the prequel, a coin presents another problem of judgment. What looks like wealth enough to share can also be a warning.",
     geography: { chart: "diagram", archetype: "board", cartouche: [700, 95], spec },
     books: stories(made, precious),
   };
@@ -280,88 +281,524 @@ function palace() {
   );
 }
 
-function land() {
-  const anchors = {
-    book: [166, 824], bargain: [166, 190],
-    lift: [688, 824], school: [688, 190],
-    gate: [1304, 480], cellar: [1090, 828],
-  };
-  const { book, bargain, lift, school, gate, cellar } = anchors;
-  const first = [book, [194, 705], [181, 594], [207, 471], [186, 345], bargain];
-  const second = [lift, [688, 495], school];
-  const third = [gate, [1291, 523], [1190, 565], [1105, 650], [1082, 748], cellar];
-  const way = (pts, tint) =>
-    shape(K.arrow(pts, { tail: 5, neck: 8, head: 23, length: 26 }), "roof", tint);
-  // A fine metallic thread follows the bargain across the two illustrations.
-  // It ends at Liat’s filigree and is deliberately separate from the routes.
+const slate = "#354958", silver = "#a2b2b1";
+const way = (points, tint) =>
+  shape(K.arrow(points, { tail: 3.3, neck: 4.5, head: 13, length: 16 }), "roof", tint);
+const rule = (a, b, y) => band([[a, y], [b, y]], 1.8, oak);
+
+// A raven with the notch of its beak picked out against the sky. The
+// red bead and coil at the saddle identify the one-eyed Fabricker.
+function raven(x, y, scale, riders = false) {
+  const feather = (pts, tint = slate) => shape(pts, "interior", tint);
+  return place(group(
+    feather([[-24, -7], [-43, -26], [-60, -31], [-47, -16], [-55, -18], [-35, 2]], iron),
+    feather([[-55, 14], [-20, -3], [5, -7], [23, -17], [30, -16], [35, -12], [46, -10],
+      [51, -5], [34, -5], [25, 4], [12, 10], [-14, 9], [-45, 22], [-53, 22]]),
+    pin(30, -11, 1.9, lamp),
+    riders && [
+      plank(-19, -8, 30, 4, oak),
+      place(woodfolk(0, 0, "liat"), -13, -8, { scale: 0.24 }),
+      feather([[-6, -6], [0, -19], [-1, -25], [7, -25], [6, -16], [10, -9], [-1, -2]], silver),
+      pin(5, -22, 2, red), band([[3, -10], [-2, -5], [0, -1], [6, -1], [8, -6]], 3, silver),
+      band([[-19, -19], [-8, -14], [-12, -6]], 1.5, bone),
+    ],
+    feather([[-12, 2], [-40, -22], [-72, -28], [-83, -24], [-57, -17],
+      [-79, -13], [-53, -9], [-70, -3], [-45, -2], [-52, 4], [-27, 9]]),
+    K.line([[-70, -23], [-39, -14], [-20, 1], [-42, -8], [-64, -12]], 0.9)
+  ), x, y, { scale });
+}
+
+// The gilding bridges the two drawings of Shelf Hall. Red and green
+// arrows trace the climb and the ride at exactly the same scale.
+function shelfHall() {
   const thread = smooth([[202, 146], [180, 143], [194, 165], [283, 174], [356, 135], [452, 134], [492, 195],
     [464, 244], [431, 227], [454, 214], [530, 261], [581, 277], [636, 242], [742, 265],
     [767, 302], [737, 315], [750, 287], [790, 294], [822, 349], [867, 391]], 9);
-  const scene = group(hall(0, false), hall(500, true), palace(),
-    band(thread, 3.4, gold), way(first, red), way(second, green), way(third, red));
-  const point = (at, dx, dy) => ({ at, offset: [dx, dy], major: true, kind: "illustrated" });
+  const halls = group(hall(0, false), hall(500, true), band(thread, 4.5, gold),
+    shape(K.arrow([[166, 824], [194, 705], [181, 594], [207, 471], [186, 345], [166, 190]]), "roof", red),
+    shape(K.arrow([[688, 824], [688, 495], [688, 190]]), "roof", green));
+  return place(halls, 12, 47, { scale: 0.44 });
+}
+
+function sourceHall() {
+  // One loaded handcart on the road. The second view shows the instant
+  // after Tam has backed away from the edge of the circle.
+  const road = smooth([[57, 675], [50, 745], [155, 792], [194, 833], [280, 859]], 12);
+  const rays = times(12, i => {
+    const a = K.rad(i * 30);
+    const p = (r, t) => [334 + r * Math.cos(a + t), 779 + 0.5 * r * Math.sin(a + t)];
+    return band([p(76, 0), p(93, -0.06), p(98, 0.05), p(108, 0)], 2.6, lamp);
+  });
+  return group(
+    rule(42, 421, 468),
+    plank(44, 634, 109, 8, oak), plank(52, 642, 7, 28), plank(137, 642, 7, 28),
+    place(woodfolk(0, 0, "liat"), 73, 626, { scale: 0.55, turn: 90 }),
+    band([[115, 631], [122, 625], [120, 620], [129, 617]], 2, gold),
+    shape(ribbon(road, 19), "interior", "#caad83"),
+    plank(50, 735, 67, 9), plank(108, 739, 36, 3, oak), pin(76, 745, 12, oak), pin(76, 745, 6),
+    place(woodfolk(0, 0, "liat"), 59, 722, { scale: 0.55, turn: 90 }),
+    place(woodfolk(0, 0, "tam"), 152, 767, { scale: 0.67, flip: true }),
+    way([[145, 793], [186, 836], [234, 849]], green),
+    shape(ring(334, 779, 88, 44, 42), "metal", gold),
+    shape(ring(334, 779, 80, 39, 42), "metal", silver),
+    shape(ring(334, 779, 71, 35, 42), "metal", slate), rays,
+    F.person(334, 787, { pose: "spread", dress: "robe", scale: 13.5, tint: green }),
+    band([[323, 650], [334, 685], [345, 650]], 3, gold),
+    band([[334, 685], [334, 774]], 4, gold),
+    times(4, i => pin(334, 699 + i * 19, 3.4, lamp)),
+    raven(216, 598, 0.65),
+    band([[321, 810], [313, 821], [319, 822], [301, 835]], 3, lamp),
+    place(woodfolk(0, 0, "liat"), 289, 837, { scale: 0.36, turn: 90 }),
+    place(woodfolk(0, 0, "tam"), 237, 879, { scale: 0.37, flip: true })
+  );
+}
+
+function camp() {
+  const grass = (x, y) => group(...[-1, 0, 1].map(k =>
+    shape([[x - 2, y], [x + 12 * k, y - 22 + k * k * 8], [x + 3, y]], "interior", green)));
+  return group(
+    // The upper chamber. Cut-outs in the sheets are patterns for children.
+    K.wall(489, 101, 130, 147, { tint: "#b6ab95" }),
+    K.arch(540, 118, 64, 99, { tint: "#c2cfcd" }), plank(534, 216, 77, 7, ash),
+    plank(487, 245, 139, 10, oak), plank(495, 220, 6, 27), plank(555, 220, 6, 27),
+    shape([[495, 220], [553, 213], [565, 227], [559, 239], [498, 241]], "interior", bone),
+    times(3, i => band([[505 + i * 19, 225], [512 + i * 19, 230], [506 + i * 19, 235]], 4, oak)),
+    raven(705, 159, 1.1, true),
+    way([[589, 193], [741, 204], [866, 271], [885, 344]], green),
+    // A firelight view of the two sleepers and sentry. The small figure
+    // is Liat on foot. Her route passes behind Steel Hat, away from the fire.
+    plank(480, 488, 428, 5, oak),
+    shape(ring(689, 420, 40, 6, 18), "interior", "#ad9067"),
+    times(4, i => grass(488 + i * 17, 488)), grass(900, 488),
+    F.person(588, 486, { pose: "sit", scale: 7.3, tint: ash, flip: true }),
+    band([[585, 413], [578, 422], [573, 413]], 5, iron),
+    place(group(band([[656, 451], [716, 439]], 9, oak), band([[656, 439], [716, 451]], 9, ash),
+    shape([[658, 436], [667, 413], [680, 424], [679, 384], [693, 399], [700, 419],
+      [716, 406], [710, 435], [684, 446]], "interior", red),
+    shape([[673, 435], [688, 409], [692, 425], [701, 419], [698, 438], [685, 441]], "glass", gold)), 0, -31),
+    F.person(704, 474, { pose: "lie", scale: 7.9, tint: green }),
+    K.arch(603, 457, 23, 19, { tint: silver }), plank(600, 476, 30, 4, slate),
+    pin(698, 480, 10, oak), pin(698, 480, 6, gold), band([[694, 486], [701, 478]], 2, iron),
+    shape(ring(818, 427, 71, 7, 18), "interior", "#ad9067"),
+    F.person(816, 426, { pose: "lie", scale: 7.6, tint: red, flip: true }),
+    place(woodfolk(0, 0, "liat"), 552, 488, { scale: 0.34, flip: true })
+  );
+}
+
+function base() {
+  return group(
+    rule(487, 901, 548),
+    K.wall(484, 628, 420, 191, { tint: "#bb9974" }),
+    K.arch(497, 647, 392, 172, { style: "vault", tint: "#736051" }),
+    K.stairs(762, 819, 116, 105, 7, { tint: "#ceb28d" }),
+    K.door(510, 712, 80, 107, { tint: oak }),
+    [758, 801].map(y => plank(514, y, 71, 5, gold)),
+    plank(478, 819, 432, 10, oak),
+    F.person(600, 819, { pose: "walk", scale: 5.3, tint: ash }),
+    F.person(645, 819, { pose: "walk", scale: 5.8, tint: green, hat: "helmet" }),
+    F.person(702, 819, { pose: "point", scale: 6.2, tint: red }),
+    plank(836, 676, 12, 58, bone), shape([[841, 651], [849, 666], [842, 676], [836, 668]], "glass", gold),
+    plank(824, 734, 35, 5, gold),
+    place(woodfolk(0, 0, "liat"), 866, 712, { scale: 0.2 }),
+    band([[512, 738], [572, 701], [650, 719], [677, 689], [755, 734], [812, 696]], 3, lamp),
+    K.line([[559, 712], [602, 682], [651, 719], [629, 730]], 1.4),
+    pin(741, 802, 7, oak), pin(743, 802, 4, gold), plank(731, 807, 22, 4, silver),
+    way([[565, 823], [660, 823], [752, 823]], red),
+    // The final council has no stated room. Use the surviving gear as an
+    // emblem of the proposal instead of assigning another hall.
+    pin(521, 903, 21, gold), pin(521, 903, 16, oak), pin(521, 903, 12, gold),
+    raven(860, 903, 0.65)
+  );
+}
+
+function loretz() {
+  const water = smooth([[1166, 307], [1150, 356], [1162, 431], [1157, 470]]);
+  return group(
+    K.skyline(958, 368, 167, { low: 17, high: 41, depth: 16, tint: "#b5946a" }),
+    [0, 1, 2].map(i => {
+      const x = 973 + i * 44, y = i === 1 ? 293 : 320;
+      return group(K.wall(x, y, 38, 380 - y, { tint: "#bf9658" }),
+        K.roof(x, y, 38, i === 1 ? 35 : 23, { style: i === 1 ? "cone" : "dome", tint: green }),
+        times(3, j => K.window(x + 3 + j * 11, y + 9, 9, 23, { tint: lamp, bars: false })));
+    }),
+    raven(1185, 269, 0.66), way([[1113, 287], [1188, 308], [1269, 294]], slate),
+    shape(ribbon(water, 21), "interior", "#779d99"),
+    // Tef locates the monument only in one of the city squares.
+    F.person(1323, 278, { scale: 2.65, dress: "robe", pose: "point", tint: silver, skin: silver, flip: true }),
+    plank(1309, 278, 28, 6, slate), plank(1303, 284, 40, 5, iron),
+    shape(ribbon([[1128, 434], [1154, 428], [1194, 433]], 17), "roof", oak),
+    times(7, i => K.line([[1134 + i * 9, 425], [1134 + i * 9, 438]], 0.8)),
+    // A portable box stage and the fountain against which it is set.
+    shape(ring(978, 451, 25, 9, 16), "masonry", silver), plank(975, 411, 6, 39, slate),
+    shape(ring(978, 413, 17, 5, 16), "metal", green),
+    band([[967, 415], [963, 424], [959, 444]], 3, "#84acae"),
+    F.person(1027, 453, { pose: "hold", scale: 3.6, dress: "gown", tint: green }),
+    plank(1045, 437, 35, 16), place(woodfolk(0, 0, "tam"), 1063, 437, { scale: 0.21 }),
+    K.line([[1061, 420], [1040, 410], [1067, 430]], 0.6),
+    F.person(1100, 453, { dress: "robe", tint: slate, scale: 3.7, flip: true }),
+    K.skyline(1194, 393, 161, { low: 28, high: 60, depth: 60, tint: "#95694b" }),
+    K.wall(1260, 352, 88, 102, { tint: "#dcc79b" }),
+    K.roof(1257, 334, 94, 33, { tint: iron }),
+    plank(1260, 334, 88, 17, oak), plank(1261, 407, 87, 7, ash),
+    K.window(1323, 335, 15, 15, { tint: lamp, bars: false, style: "round" }),
+    K.window(1269, 361, 16, 28, { tint: lamp }), K.door(1306, 421, 26, 33),
+    plank(1298, 387, 43, 4, oak), plank(1300, 391, 4, 16), plank(1334, 391, 4, 16),
+    place(woodfolk(0, 0, "liat"), 1311, 387, { scale: 0.19 }),
+    F.person(1326, 387, { tint: silver, scale: 1.19, plain: false }),
+    way([[1017, 459], [1117, 460], [1159, 429], [1221, 434], [1243, 423]], green),
+    rule(960, 1363, 532)
+  );
+}
+
+function heist() {
+  // The gap on the paper between the vault and the golem marks a gap in
+  // coverage. It is not a surveyed connection to another cellar.
+  return group(
+    place(palace(), 500, 436, { scale: 0.46 }),
+    // A detached label for the rendezvous, with no implied street address.
+    plank(1200, 586, 24, 19, oak), plank(1204, 583, 17, 22, bone),
+    times(3, i => rule(1207, 1218, 589 + 4 * i)),
+    way([[1104, 657], [1097, 678], [1050, 697], [1010, 731], [1002, 786], [1002, 816]], red),
+    shape(ring(1264, 749, 75, 75, 40), "metal", gold),
+    shape(ring(1264, 749, 68, 68, 40), "interior", bone),
+    [-1, 1].map(s => {
+      const half = [[0, -54], [14, -49], [12, -34], [39, -26], [46, 8], [34, 22],
+        [28, 16], [25, -7], [17, 13], [24, 42], [9, 49], [0, 22]];
+      return shape(half.map(([u, v]) => [1264 + s * u, 749 + v]), "metal", s < 0 ? green : red);
+    }),
+    pin(1264, 746, 10), pin(1264, 746, 5, iron)
+  );
+}
+
+function land() {
+  const anchors = {
+    book: [85, 410], bargain: [85, 131], lift: [315, 410], school: [315, 131],
+    gate: [1104, 657], cellar: [1002, 816],
+  };
+  const point = (at, dx, dy, minZoom = 1) => ({
+    at, offset: [dx, dy], kind: "illustrated", ...(minZoom === 1 ? { major: true } : { minZoom }),
+  });
+  const detail = (x, y, dx = 0, dy = -15) => point([x, y], dx, dy, 2);
   const places = {
     settlements: {
-      "Stripped book": point(book, 0, 66), "Shelf": point(bargain, -28, -30),
-      "Lift": point(lift, 0, 66), "Shelf school": point(school, -22, -30),
-      "Palace wall": point(gate, -102, 56), "Cellars": point(cellar, 0, 62),
+      "Stripped book": point(anchors.book, 20, 37), "Stone wall": detail(96, 357, 15, 0),
+      "Lift shadow": detail(90, 265, 18, 10), "Braided line": detail(106, 203, 12, 8),
+      "Right Bookend": detail(82, 158, 12, 4), "Shelf": point(anchors.bargain, -10, -22),
+      "Lift": point(anchors.lift, -15, 37), "Shelf school": point(anchors.school, -9, -22),
+      "Tam’s moulds": point([120, 626], -6, -36),
+      "Cart road": point([75, 744], 0, 43),
+      "Caravans": detail(150, 790, 20, 5), "Source Hall": point([192, 831], -15, 31),
+      "Parents’ line": detail(234, 844, 0, -20), "Circle": point([305, 824], 36, 19),
+      "Source floor": detail(239, 868, 22, 7), "Maker’s gaze": point([308, 596], -19, -31),
+      "Upper halls": detail(505, 243, 0, 17), "Bed": detail(537, 225, -12, -20),
+      "Window": point([573, 186], 0, -24), "Foot of the Tower": detail(857, 257, 0, 25),
+      "Landing": point([886, 345], -12, 3), "Undergrowth": detail(500, 443, 4, -25),
+      "Tussock": point([533, 483], 0, 34), "Open ground": detail(555, 469, 0, -20),
+      "Mouse Face": point([583, 437], 0, -57), "Steel Hat": point([620, 467], 0, 50),
+      "Belt pouch": point([699, 481], 9, 36), "Steel Hat’s feet": detail(766, 463, 16, 14),
+      "Red Coat": point([870, 417], 0, -40), "Campfire": point([684, 400], 0, -53),
+      "Forest Tower": detail(509, 114, 0, -16), "Tribal halls": detail(495, 170, 0, -19), "Council floor": point([393, 409], 0, 38),
+      "Tower door": point([552, 783], 0, 72), "Base": point([649, 810], 0, 45),
+      "Steps": point([762, 812], 0, 43), "Candle shadow": point([866, 710], -55, -44),
+      "Abandoned gear": detail(742, 801, 17, -32), "Second council": detail(521, 903, 24, 3),
+      "Orvenizzo": { at: [982, 222], offset: [0, -16], minZoom: 2, kind: "city" }, "Siderea": point([1037, 285], 0, -38), "Dark streets": detail(1227, 342, 0, -14),
+      "Arcantel’s statue": point([1323, 261], 0, -38),
+      "Box stage": detail(1061, 441, 0, -24), "Redfountain Square": point([977, 440], 6, 49),
+      "Lancemill Alley bridge": point([1159, 431], 0, 83),
+      "Barrio": point([1235, 433], 0, 56), "Studio": point([1278, 397], 24, 92),
+      "Workbench": detail(1317, 384, 0, 16), "Attic": detail(1282, 343, 0, -25),
+      "Beetle Chamber": detail(1331, 342, 0, -25),
+      "Meeting place": point([1214, 598], 19, 4),
+      "Palace wall": point(anchors.gate, -50, 30), "Cellars": point(anchors.cellar, 28, 45),
+      "Golem": point([1264, 749], 0, 112),
     },
     titles: {
-      "A day on the wall": [250, 60, 0, 27, "region"],
-      "Tam climbs alone": [250, 91, 0, 22, "warning"],
-      "The lift descends": [337, 551, 0, 22, "warning"],
-      "Tam hides": [337, 597, 0, 23, "plain"],
-      "Gold for his child": [307, 897, 0, 21, "warning"],
-      "A place to study": [750, 60, 0, 27, "region"],
-      "Tam and Liat ride": [750, 91, 0, 22, "warning"],
-      "The lift rises": [840, 551, 0, 22, "warning"],
-      "Others risk refusal": [840, 597, 0, 20, "plain"],
-      "Liat has a summons": [840, 642, 0, 22, "warning"],
-      "After a year of growth": [839, 897, 0, 20, "plain"],
-      "The palace": [1200, 242, 0, 27, "region"],
-      "The majordomo lets them in": [1200, 280, 0, 20, "warning"],
-      "The crew enters": [1250, 897, 0, 21, "warning"],
+      "A day’s climb": [128, 47, 0, 20, "region"],
+      "Tam climbs alone": [128, 74, 0, 17, "warning"],
+      "To school": [336, 47, 0, 20, "region"],
+      "Tam and Liat ride": [336, 74, 0, 17, "warning"],
+      "Tam hides": [163, 303, 0, 17, "warning"],
+      "Liat’s summons": [382, 303, 0, 16, "warning"],
+      "Source-day": [230, 508, 0, 26, "region"],
+      "How close dare a parent go?": [230, 536, 0, 19, "warning"],
+      "The spark reaches Liat": [235, 915, 0, 21, "warning"],
+      "The raven flight": [691, 52, 0, 26, "region"],
+      "Beyond the high windows": [691, 81, 0, 20, "warning"],
+      "Within arm’s reach": [674, 291, 0, 21, "plain"],
+      "One missing coin": [674, 317, 0, 20, "warning"],
+      "The door gives way": [693, 584, 0, 24, "region"],
+      "The hidden magicians draw on the ward": [693, 611, 0, 18, "warning"],
+      "Liat’s proposal": [696, 898, 0, 20, "plain"],
+      "Take the magic abroad": [696, 924, 0, 18, "warning"],
+      "Loretz": [1165, 217, 0, 26, "region"],
+      "The crew enters": [1055, 562, 0, 19, "warning"],
+      "The palace": [1264, 565, 0, 22, "region"],
+      "A familiar face": [1264, 643, 0, 18, "warning"],
+      "How heavy?": [1042, 904, 0, 20, "plain"],
+      "How dangerous?": [1264, 904, 0, 20, "warning"],
     },
     regions: {
-      "Tam climbs": panel(0, 0, 500, 960), "Liat rides": panel(500, 0, 1000, 960),
-      "The palace": panel(1000, 0, 1400, 960),
+      "Tam climbs": panel(12, 15, 232, 467), "Liat rides": panel(232, 15, 457, 467),
+      "Source Hall": panel(15, 469, 457, 943), "The camp": panel(469, 20, 922, 546),
+      "The Base": panel(469, 548, 922, 943), "Loretz": panel(938, 187, 1380, 535),
+      "The palace": panel(938, 535, 1380, 943),
     },
   };
-  const visit = (id, place, label, locator, note, item, link) => ({
-    id, place, label, locator, refs: [0], note, links: [{ label: link, hash: "#made-things?item=" + item }],
+
+  const visit = (id, place, label, locator, note, ref = 0, item, link) => ({
+    id, place, label, locator, refs: [ref].flat(), note,
+    ...(item && { links: [{ label: link, hash: "#made-things?item=" + item }] }),
   });
   const trail = (name, tint, note, ...visits) => ({
-    name, tint, major: true, note, refs: [0], stops: visits.map(v => v.place), visits,
+    name, tint, major: true, note, refs: [...new Set(visits.flatMap(v => v.refs))],
+    stops: visits.map(v => v.place), visits,
   });
+  const city = [sample, made[2], made[3], made[4], made[5]];
+  const escape = trail("Coppelia", green,
+    "Chapter 1 · A puppet play holds the audience until the thieves are safe on Coppelia’s back. The bridge gets her within three streets of the Barrio.",
+    visit("moppet/stage", "Box stage", "Simeon confronts his makers", "Ch. 1 · Simeon the Garden-Born",
+      "Coppelia gives Simeon such a convincing voice that she loses track of the hat and the audience. By the time she looks up, the Broadcaps are watching."),
+    visit("moppet/splash", "Redfountain Square", "What brings the Catchpole down?", "Ch. 1 · Maulhands in the fountain",
+      "Her accomplices signal from under her shirt. She runs, then looks back at a splash. The marble figure seems to have seized Lucas Maulhands until she spots his tied boots."),
+    visit("moppet/bridge", "Lancemill Alley bridge", "One pursuer left", "Ch. 1 · Lynx gives chase",
+      "Belly Keach stays behind to pull Lucas out. Lynx sets off after the puppeteer, who crosses the bridge with both puppets still trailing."),
+    visit("moppet/barrio", "Barrio", "From run to walk", "Ch. 1 · leaning walls and torn awnings",
+      "The sight of the neighbourhood’s awnings marks the end of the sprint. Coppelia keeps walking fast until she reaches her room."),
+    visit("moppet/studio", "Studio", "Two streets from the bells", "Ch. 1 · return to the upper room",
+      "Bells from Beggar’s Chapel and voices from the family downstairs reach her studio. Her allies slip off her shoulders as she comes in."),
+    visit("moppet/file", "Workbench", "Eye to eye", "Ch. 1 · the rolling file",
+      "A file rolls towards the edge. In reaching to save one of the tools she owes Auntie Countless for, Coppelia brings herself level with Tef and Arc. A later commission interrupts her work on a tiny body.", 0, "partners", "Who made the thieves?"));
+  const partners = trail("Tef and Arc", slate,
+    "Chapters 1–2 · The accomplices can work under the audience’s feet, slip home on a hidden strap and divide the proceeds with their human partner.",
+    visit("tef/pockets", "Redfountain Square", "In among the spectators", "Ch. 1 · Coppelia recalls Tef at work",
+      "The Catchpole scans the crowd for accomplices. Tef can climb the spectators’ legs and get inside their bags. Coppelia remembers this agility when she examines Tef’s delicate hands."),
+    visit("tef/strap", "Box stage", "A signal on the shoulder", "Ch. 1 · two knocks",
+      "Both thieves clamber up Coppelia’s back. She has a strap under her shirt for them. Even hidden there, Arc makes himself felt by his steel weight and sharp knees."),
+    visit("tef/loot", "Workbench", "A pouch becomes a sack", "Ch. 1 · sorting the takings",
+      "To Tef, Coppelia’s spare pouch is a sack. She tips out a toy mouse, a doll, jewellery and other spoils. Coppelia can sell the jewellery while her partners have a use for enchantments."),
+    visit("tef/colony", "Attic", "The burden of the loot", "Chs. 1–2 · after the division",
+      "Coppelia reckons six or more live above her studio. On the way through the clutter Tef hauls the loot alone. She can already hear Arc boasting ahead."),
+    visit("tef/beetle", "Beetle Chamber", "Seven in the colony", "Ch. 2 · Arc’s performance",
+      "Tef finds Arc acting out the theft of his razor. Of the seven in the colony, those two have the appetite for theft. The performance ends when Shallis, the Folded One in charge of the expedition, enters.", 0, "delegation", "The colony’s purpose"));
+  const arrival = trail("Tef remembers Loretz", "#615484",
+    "Chapter 2 · Tef looks back to the flight from the forest Tower. The colony needs darkness to hide and conspicuous wealth to rob. It looks for the two on opposite banks.",
+    visit("arrival/tower", "Forest Tower", "Ravens from home", "Ch. 2 · Tef remembers the journey",
+      "The treasure hunters have shown how vulnerable the Tower is. The magicians send out settlers to find enough magic to animate new bodies elsewhere. Tef remembers riding birds bred in her birthplace.", 0, "tef", "A safeguard against loss"),
+    visit("arrival/orvenizzo", "Orvenizzo", "Five cities before Loretz", "Ch. 2 · the earlier colony",
+      "Tef visits five human cities before Loretz. She singles out Orvenizzo, whose colony leader believes Arcantel chose to stand in the circle for his creations. Tef doubts that story."),
+    visit("arrival/palace", "Siderea", "The palace never goes dark", "Ch. 2 · Shallis’s first choice",
+      "Shallis, their leader, aims for the greatest concentration of magic. Arriving at night, the raven riders circle the palace on high ground. They see lamps everywhere and no chance of staying hidden."),
+    visit("arrival/cover", "Dark streets", "A colony in the shadows", "Ch. 2 · choice of hunting grounds",
+      "They seek poorly lit streets for shelter. A missing charm matters to a poor owner. The colony plans to hunt across the river where losses will attract less notice."),
+    visit("arrival/statue", "Arcantel’s statue", "An old face in another square", "Ch. 2 · the story of the magus",
+      "In a separate recollection Tef recognises the mage who left Loretz and built the Tower. She knows the statue is a good likeness because she has seen Arcantel himself."));
   const crew = trail("Doublet and the crew", red,
-    "PT50 · The majordomo sees brown smocks and a face he knows. That is enough to get the crew into the cellars.",
+    "PT45–61 · Coppelia knows the gang’s rendezvous. The majordomo lets the crew into the cellars. Later glimpses give Rosso’s and Arc’s assessments of the same find.",
+    visit("crew/meeting", "Meeting place", "A known rendezvous", "PT45 · Ferrulio’s people",
+      "Coppelia knows the place where Ferrulio’s people assemble for a job. Its position and the streets to the palace remain open.", 1, "job", "The forced commission"),
     visit("crew/wall", "Palace wall", "A familiar face", "PT50",
-      "PT50 · The majordomo recognizes Doublet’s face among the brown smocks. A familiar face gives the crew a way in.", "job", "Coppelia’s job"),
+      "The majordomo sees brown smocks and recognises Doublet. The crew gets past the wall on the strength of that recognition.", 2, "job", "Coppelia’s job"),
     visit("crew/cellars", "Cellars", "Below the palace", "PT50",
-      "PT50 · The crew gains access to the cellars. The preview stops short of tracing any further descent.", "golem", "What the crew finds"));
+      "The crew gains access to the cellars. The steps here illustrate the change in level. The passage leaves the subsequent path to the golem uncharted.", 2, "golem", "What the crew finds"),
+    visit("crew/golem", "Golem", "Two assessments", "PT55 · Rosso and PT61 · Arc",
+      "Close to the golem, Rosso asks how heavy it is. Arc later asks about its danger. The seal groups the two questions without assigning Arc a second location.", [3, 4], "golem", "Weight and danger"));
+
   const climb = trail("Tam climbs", red,
-    "pp. 143–146 · Tam wants gold for a child he is making. The Folded Woman sees in his climb a quality she looks for in a magician.",
+    "pp. 143–146 · Tam wants gold for the child he is carving. The Folded Woman sees in his climb a quality she looks for in a magician.",
     visit("tam/book", "Stripped book", "The gold is gone", "p. 143",
-      "p. 143 · Others have already stripped the gold letters from the book. Tam digs his fingers between the stones and freezes as a platform descends past him.", "climb", "A day on the wall"),
+      "The fallen book once drew treasure seekers across the Tower. Its gold lettering, leather, thread and even glue are gone. Only the magicians still work the decaying paper for knowledge.", 0, "climb", "A day on the wall"),
+    visit("tam/stone", "Stone wall", "A labourer’s hands", "p. 143 · the first handholds",
+      "On the wall Tam’s rough hands come into their own. He digs at lichen and grips the gaps between stones. The ascent will take a day."),
+    visit("tam/shadow", "Lift shadow", "Beneath the passengers", "pp. 143–144 · the descending platform",
+      "Tam holds still as the lift descends. The patchy grey stone conceals his unvarnished wood. He cannot risk looking at passengers who might sense his gaze."),
+    visit("tam/rope", "Braided line", "A second halt", "p. 144 · the lift returns",
+      "The line starts to reel in. Tam freezes again as the platform swings by with its many shadows in the light of the ever-burning candles."),
+    visit("tam/bookend", "Right Bookend", "The gargoyle", "p. 144 · level with the Shelf",
+      "A gargoyle five times Tam’s height marks his arrival at Shelf level. A Scull with a spear stands ready to lever him off the wood as soon as he hauls himself up."),
     visit("tam/offer", "Shelf", "An unexpected price", "pp. 145–146",
-      "pp. 145–146 · Tam offers his labour. The Folded Woman asks him instead to send his child here to study. She gives him a shaving of gold.", "bargain", "The Folded Woman’s offer"));
+      "The Folded Woman looks down over the edge. Servants are plentiful, so Tam’s offer of labour counts for little. His determination wins a shaving of gold on condition that the child study here.", 0, "bargain", "The Folded Woman’s offer"));
   const ride = trail("Tam and Liat ride", green,
-    "pp. 146–149 · Tam fits gold to the carved body. The Source gives it life. After a year of growth, Liat goes to the Shelf with her father.",
+    "pp. 148–150 · The summons brings Liat to school. During her studies she goes back to the Source to examine the power that gave her life.",
     visit("liat/lift", "Lift", "A child sent for", "pp. 147–149",
-      "pp. 147–149 · Tam names her Liat when the Source brings her to life. A year passes before they ride. Other hopefuls risk rejection. The Folded Woman has already called for Liat.", "bargain", "Why Liat can stay"),
+      "Tam names her Liat when the Source brings her to life. A year passes before they ride. Other hopefuls risk rejection. The Folded Woman has already called for Liat.", 0, "bargain", "Why Liat can stay"),
     visit("liat/school", "Shelf school", "A pupil of magic", "pp. 148–150",
-      "pp. 148–150 · Despite the gold filigree, Liat looks poor beside the other students. By her third year of study it is Tam whose joints have warped.", "warning", "What Liat learns about wealth"));
-  const passage = (route, points) => ({
-    from: route.stops[0], to: route.stops[1], directed: true, via: points.slice(1, -1),
-  });
-  const city = [made[3]];
+      "Even her gold filigree looks poor beside the other pupils’ finery. Liat learns the tribes’ common name in her first year. By the second, persistence has earned her grudging respect.", 0, "warning", "What Liat learns about wealth"),
+    visit("liat/study", "Source Hall", "Gift or accident?", "pp. 149–150 · rival histories",
+      "Liat returns several times to study the workings. Tam taught her that the Maker chose to give them perpetual life. Some Folded Ones think a mistake trapped him in a spell that slows time."),
+    visit("liat/face", "Maker’s gaze", "A forbidden view", "p. 150 · the rider’s crossing",
+      "A raven-rider carries her through the line of the Maker’s gaze. She can see the model for her own eyes, nose and mouth. The curse she has heard about fails to materialise."),
+    visit("liat/reunion", "Shelf school", "Her father calls", "p. 150 · third year",
+      "Liat’s first impulse is to hide her shame at her father’s coarse workmanship. After the Folded Woman greets him with respect she runs to him. Tam’s joints have warped and a crack runs through his face."));
+  const source = trail("Tam on Source-day", "#8b532a",
+    "pp. 146–148 · A face costs Tam a year’s labour. Life depends on how far he will venture towards the Maker before he sets his child down.",
+    visit("source/moulds", "Tam’s moulds", "The price of an expression", "p. 146 · preparing the body",
+      "Tam melts the gold and casts fine threads for the grooves he cut in advance. An Artificer from Long Clock supplied the pattern for the face in return for a year’s work."),
+    visit("source/cart", "Cart road", "A body in a handcart", "p. 147 · setting out",
+      "On Source-day he loads his work into a handcart. At first he travels among other Woodfolk of his own station."),
+    visit("source/caravans", "Caravans", "A road shared with enemies", "p. 147 · the procession grows",
+      "Tam gives way to guarded caravans. Fabrickers, Sculls and Scrimshanders join the road. For a day even enemies remember their common origin."),
+    visit("source/hall", "Source Hall", "At the sight of the Maker", "p. 147 · the dropped handles",
+      "Tam lets go of the cart and falls to his knees. The Maker stands with outstretched arms in a circle of wood and metal. Even the knob of his ankle would be beyond Tam’s reach."),
+    visit("source/courage", "Parents’ line", "The cost of going too close", "pp. 147–148 · molten wax",
+      "Parents stoop to lay their work down as their courage fails. Tam presses on. A flash and the smell of melted wax tell him that one of the Candle Lords has come too close."),
+    visit("source/edge", "Circle", "At the limit", "p. 148 · silver light",
+      "The air tightens and his feet stop. Near the bright edge of the circle he sets the body down, hoping that the magic can still reach it."),
+    visit("source/first", "Source floor", "A daughter at last", "p. 148 · naming",
+      "Tam backs away to watch. The power brushes the wooden body almost last of all. When it begins to move he gives his daughter her name."));
+  const flight = trail("Liat and the Fabricker", green,
+    "pp. 150–152 · A one-eyed Fabricker brings news too frightening to name. Liat volunteers to see what lies outside.",
+    visit("flight/news", "Shelf school", "The rider’s warning", "pp. 150–151 · the volunteer",
+      "Mist soaks the cloth messenger. He fears a curse if he names what he has seen. Of the magicians who volunteer, the Folded Ones choose Liat."),
+    visit("flight/halls", "Upper halls", "An extra passenger", "p. 151 · mounting the raven",
+      "The rider persuades his bird to bear both their weights. It climbs through the halls towards the highest room. For Liat each wingbeat brings a new sense of freedom."),
+    visit("flight/bed", "Bed", "Patterns for children", "p. 151 · highest chamber",
+      "Below the riders lies the Bed. The holes in the sheets show where Fabrickers have cut out the shapes of their children."),
+    visit("flight/window", "Window", "Past the sill", "p. 151 · the open window",
+      "The rider coils his lower body round the saddle. Tied behind him, Liat feels the wind catch at her as they pass from the highest chamber into open sky."),
+    visit("flight/door", "Foot of the Tower", "Three figures below", "p. 151 · descent",
+      "From above she can see the magic guarding a door of wood and brass. By the fire sit three beings on the scale of the Maker. Like him they are flesh."),
+    visit("flight/landing", "Landing", "Two measures of safety", "pp. 151–152 · landing",
+      "The rider sets down as near as he dares. What looks a great distance to Liat is close enough for a seated giant to reach her."),
+    visit("flight/cover", "Undergrowth", "On her own feet", "p. 152 · following the glow",
+      "Liat unties herself and drops into cover. She skirts beetles and centipedes on her way towards the light."),
+    visit("flight/voices", "Tussock", "A familiar language", "p. 152 · the voices resolve",
+      "From a clump of grass Liat begins to pick words out of the thunder. The visitors speak the Maker’s language, which is her own."));
+  const spy = trail("Liat in the camp", "#695180",
+    "pp. 152–154 · The scout follows a sentry’s blind spot to a sleeping giant’s purse. She leaves before anyone can see her.",
+    visit("spy/watch", "Tussock", "Three names", "p. 152 · planning the next attempt",
+      "Red Coat plans to try Isomon’s Compass on the wards. Steel Hat favours an axe. Mouse Face doubts the tower belonged to Arcantel and gets the first watch."),
+    visit("spy/leaf", "Open ground", "Like a dry leaf", "p. 153 · the veil",
+      "She uses just enough magic to dull sight, scent and sound. A more powerful veil might itself give her away. Her erratic movements imitate windblown litter."),
+    visit("spy/sentry", "Mouse Face", "In the sentry’s shadow", "p. 153 · back to the fire",
+      "Mouse Face watches for animals large enough to endanger the giants. Liat moves through the shadow cast by the sentry’s own body."),
+    visit("spy/ring", "Steel Hat", "A fortune on one finger", "p. 153 · the helmet and ring",
+      "The sleeping giant’s helmet alone could supply the Sculls with metal. A single ring makes Liat’s precious gilding seem pitiful.", 0, "climb", "What gold cost Tam"),
+    visit("spy/pouch", "Belt pouch", "The cut", "p. 153 · the shard of glass",
+      "Using Steel Hat’s sleeping body to screen her from the fire and Red Coat, Liat cuts the bag at the giant’s waist. Inside are gold discs like those on the Shelf. She recoils.", 0, "coin", "Steel Hat’s loss"),
+    visit("spy/feet", "Steel Hat’s feet", "Round the sleeper", "p. 153 · Steel Hat’s feet",
+      "Liat trembles at every joint. To approach the other magician she makes her way round Steel Hat’s mountainous feet."),
+    visit("spy/contact", "Red Coat", "Almost a greeting", "pp. 153–154 · face to face",
+      "Red Coat faces her in sleep. The giant’s features are too mobile for her to read. She wants to greet a fellow magician, but the decision belongs to all her people."),
+    visit("spy/raven", "Landing", "Back to the bird", "p. 154 · breaking off",
+      "Liat runs to the waiting raven and rider. She has gathered enough to report without making the giants aware of their hosts."),
+    visit("spy/report", "Shelf school", "The rider backs her account", "p. 154 · report to the magicians",
+      "Some listeners call her a liar. The Fabricker can vouch for much of her report, though only Liat went among the sleeping giants."));
+  const alarm = trail("Riders of the Tower", slate,
+    "pp. 154–155 · Warnings move both down and up the Tower. To decide on a welcome the magicians have to bring every tribe to Shelf Hall.",
+    visit("alarm/dispatch", "Shelf school", "A door nobody uses", "p. 154 · Liat considers the door",
+      "The magicians speculate about the world outside. Liat remembers the attempt to open the door. Her people have always relied on ravens for their journeys beyond the walls."),
+    visit("alarm/down", "Base", "Two warnings meet", "p. 154 · message to the lower tribes",
+      "A rider goes down to warn the tribes of the Base and Cellar. Messengers from below have already begun climbing the Steps to alert the upper storeys."),
+    visit("alarm/return", "Shelf school", "An urgent return", "p. 154 · the raven comes back",
+      "The first bird returns quickly. The Folded Ones and the other magicians summon every rider willing to answer them."),
+    visit("alarm/tribes", "Tribal halls", "Beyond the magicians", "p. 154 · the general summons",
+      "The messengers fan out to gather leaders and advisers from every hall. The marked hall stands for many destinations, with no order of calls implied."),
+    visit("alarm/floor", "Council floor", "Below the Shelf", "pp. 154–156 · the first council",
+      "The birds bring delegates of a hundred tribes to the floor of Shelf Hall. The council plans to welcome the visitors on the Steps where some extra height might help."));
+  const returnFlight = trail("Liat’s second reconnaissance", "#225d71",
+    "p. 156 · While the leaders compete for a place in the delegation, Liat looks first at the Maker and then at his living kin.",
+    visit("watch/source", "Source Hall", "An independent inquiry", "p. 156 · leaving the debate to others",
+      "Liat takes a raven to the Source while the council is deciding how to impress its visitors. She has a question of her own about the welcome they might receive."),
+    visit("watch/maker", "Maker’s gaze", "No smile", "p. 156 · a second look",
+      "Flying past the Maker’s stern expression, she wonders why he left his children no smile if he knew of them."),
+    visit("watch/loss", "Campfire", "Only one coin", "p. 156 · the second watch",
+      "A rider takes her down to watch the giants. Mouse Face returns with rabbits. Steel Hat has found the cut and complains of a lost coin. Red Coat expects more treasure inside.", 0, "coin", "The value of a coin"),
+    visit("watch/horizon", "Window", "How far does their world go?", "p. 156 · the windowsill",
+      "Back in the high halls she looks across a wooded mountainside. To a whole nation of such beings, her world could amount to a tower among a handful of trees."),
+    visit("watch/council", "Council floor", "A landing among the grandees", "p. 156 · interruption",
+      "She flies into the council still in session. The raven’s wingbeats scatter the finely finished leaders before she demands a hearing.", 0, "warning", "The case against a welcome"));
+  const giants = trail("Red Coat and companions", red,
+    "pp. 155–158 · Red Coat finds a way through the ward. Enough power remains in the walls and floor for the Tower’s magicians to turn it on the intruders.",
+    visit("entry/ward", "Tower door", "A gap in the ward", "pp. 155–157 · the breach",
+      "The observers can see Red Coat unravelling the ward by degrees. The day after Liat’s interruption the magician opens a way through and leads the other two inside."),
+    visit("entry/base", "Base", "Evidence of habitation", "p. 157 · Fizzard’s Diviner",
+      "The instrument detects a mass of magic above. Mouse Face notices that candles are still burning here. Red Coat thinks an old enchantment could keep them lit."),
+    visit("entry/steps", "Steps", "A welcome withheld", "pp. 157–158 · the approach to the stairs",
+      "The three head towards the stairs where the council had planned a reception. The magicians are hiding. Red Coat senses the danger too late and Mouse Face tries to turn back."));
+  const defence = trail("Liat and the hidden magicians", "#8d5637",
+    "pp. 157–159 · A shaving of gold and a lost coin change the fate of the Tower. The survivors consider how they could raise children far from the Source.",
+    visit("ward/candle", "Candle shadow", "The price of trust", "pp. 157–158 · the Casket of the Hoard",
+      "Crouching with the magicians, Liat recalls the casket beside the Left Bookend. Its entire contents could fit in Steel Hat’s hands. Tam risked death for a shaving from one coin.", 0, "warning", "Why Liat changed her mind"),
+    visit("ward/web", "Base", "The ward turns inward", "p. 158 · the discharge",
+      "Working together from hiding, the magicians draw the force of the damaged ward through the hall. The white fire consumes all three giants and even the small animals living here."),
+    visit("ward/gear", "Abandoned gear", "What the fire spared", "p. 158 · emerging from cover",
+      "The Homunculi emerge unharmed to inspect the scene. The visitors’ gear has also survived intact. Its stores of magic give Liat another way to think about the Source."),
+    visit("ward/council", "Second council", "An outward proposal", "pp. 158–159 · the next day",
+      "Liat proposes colonies around charged devices and new sources of power to carry by raven. She wants to learn the giants’ ways in secret and gather enough strength to offer peace. The meeting room goes unnamed.", 0, "council", "Liat’s closing proposal"));
+
+  // Use the same break for a change of view in either direction. Keep
+  // different trajectories for outward and returning flights in one panel.
+  const leg = (from, to, ...via) => ({ from, to, via, directed: true });
+  const fly = (from, to, ...via) => ({ ...leg(from, to, ...via), mode: "air" });
+  const cut = (from, to, reason) => ({ from, to, break: reason });
+  const passages = [
+    leg("Box stage", "Redfountain Square", [1056, 460], [1021, 463], [997, 457]),
+    leg("Redfountain Square", "Lancemill Alley bridge", [1005, 463], [1117, 460]),
+    leg("Lancemill Alley bridge", "Barrio", [1190, 431], [1217, 440]),
+    leg("Barrio", "Studio", [1256, 427], [1267, 413]),
+    leg("Studio", "Workbench", [1294, 395]),
+    leg("Redfountain Square", "Box stage", [1007, 429], [1031, 415]),
+    leg("Box stage", "Workbench", [1103, 463], [1159, 431], [1209, 438], [1244, 435], [1276, 398]),
+    leg("Workbench", "Attic", [1304, 364]),
+    leg("Attic", "Beetle Chamber", [1306, 338]),
+    cut("Forest Tower", "Orvenizzo", "The five cities Tef visited before Loretz are only partly named. Orvenizzo has no plotted position here."),
+    cut("Orvenizzo", "Siderea", "The expedition followed magic to Loretz. Tef describes the night arrival without naming the intervening landmarks."),
+    fly("Siderea", "Dark streets", [1097, 274], [1160, 303], [1203, 304]),
+    cut("Dark streets", "Arcantel’s statue", "Tef remembers seeing the statue without dating that visit or naming the square."),
+    cut("Meeting place", "Palace wall", "PT45 gives a known rendezvous. PT50 resumes the action at the palace wall."),
+    leg("Palace wall", "Cellars", [1097, 678], [1050, 697], [1010, 731], [1002, 786]),
+    cut("Cellars", "Golem", "The preview jumps from admission at PT50 to the crew’s close inspection at PT55."),
+    leg("Stripped book", "Stone wall", [92, 381]),
+    leg("Stone wall", "Lift shadow", [93, 318], [92, 296]),
+    leg("Lift shadow", "Braided line", [103, 243]),
+    leg("Braided line", "Right Bookend", [90, 184]),
+    leg("Right Bookend", "Shelf", [81, 142]),
+    leg("Lift", "Shelf school", [315, 266]),
+    cut("Shelf school", "Source Hall", "Liat makes several study visits to the Source during her apprenticeship. The connecting corridors go undescribed."),
+    fly("Source Hall", "Maker’s gaze", [170, 742], [181, 634], [216, 598], [265, 579]),
+    cut("Maker’s gaze", "Shelf school", "The next scene at school is Tam’s visit in Liat’s third year."),
+    leg("Tam’s moulds", "Cart road", [55, 651], [39, 693], [54, 736]),
+    leg("Cart road", "Caravans", [110, 773]),
+    leg("Caravans", "Source Hall", [170, 804]),
+    leg("Source Hall", "Parents’ line", [209, 843]),
+    leg("Parents’ line", "Circle", [267, 838]),
+    leg("Circle", "Source floor", [284, 853]),
+    cut("Shelf school", "Upper halls", "The bird climbs from Shelf Hall. The upper chamber is drawn separately."),
+    fly("Upper halls", "Bed", [514, 222]),
+    fly("Bed", "Window", [555, 197]),
+    fly("Window", "Foot of the Tower", [648, 201], [753, 206], [821, 229]),
+    fly("Foot of the Tower", "Landing", [878, 295]),
+    leg("Landing", "Undergrowth", [824, 342], [737, 324], [564, 335], [508, 389]),
+    leg("Undergrowth", "Tussock", [514, 455]),
+    leg("Tussock", "Open ground", [542, 473]),
+    leg("Open ground", "Mouse Face", [575, 458]),
+    leg("Mouse Face", "Steel Hat", [599, 449]),
+    leg("Steel Hat", "Belt pouch", [653, 481]),
+    leg("Belt pouch", "Steel Hat’s feet", [725, 487], [761, 479]),
+    leg("Steel Hat’s feet", "Red Coat", [823, 455], [851, 434]),
+    leg("Red Coat", "Landing", [892, 391]),
+    cut("Landing", "Shelf school", "The raven returns to the Shelf. The passage back through the Tower is elided."),
+    cut("Shelf school", "Base", "The lower halls are drawn separately. The rider goes down and immediately returns."),
+    cut("Shelf school", "Tribal halls", "The messengers disperse throughout the Tower. The halls are shown together."),
+    cut("Tribal halls", "Council floor", "The delegates converge on the floor below the Shelf."),
+    cut("Maker’s gaze", "Campfire", "A rider takes Liat down to observe the camp. Her exact vantage point is unknown."),
+    fly("Campfire", "Window", [801, 366], [875, 334], [817, 257], [748, 218], [622, 212]),
+    cut("Window", "Council floor", "From the high halls Liat rides straight into the assembly in Shelf Hall."),
+    leg("Tower door", "Base", [580, 807]),
+    leg("Base", "Steps", [696, 815]),
+    cut("Candle shadow", "Base", "The spell moves through the hall. Liat and the other magicians remain hidden until the fire is over."),
+    leg("Base", "Abandoned gear", [689, 811], [724, 808]),
+    cut("Abandoned gear", "Second council", "The next day’s meeting has no stated location. The coin stands for the proposal discussed there."),
+  ];
+  const scene = group(shelfHall(), sourceHall(), camp(), base(), loretz(), heist());
   return {
     ...meta, id: groupId + "-land", name: "Who gets in?", scene, anchors, places,
-    geography: { chart: "land", survey: true, climate: "none", allEstimated: true, panels: { x: [500, 1000] }, cartouche: [1200, 59] },
+    geography: { chart: "land", survey: true, climate: "none", allEstimated: true, panels: { x: [460, 928] }, cartouche: [1164, 48] },
     land: { coast: [] }, sources: [...city, ...precious],
-    note: "Read Shelf Hall twice, from floor to Shelf. Tam’s climb wins gold on condition that his child study there. Follow the fine gold thread from the Folded Woman to Liat. The arrows follow movement. At right the crew gains admission to a palace on the strength of a familiar face. These are schematic illustrations at different scales. The stairs, costumes and proportions are imagined. There is no trail between the stories.",
-    passages: [passage(crew, third), passage(climb, first), passage(ride, second)],
-    books: stories(city, precious, [crew], [climb, ride]),
+    note: "Read Shelf Hall twice, from floor to Shelf. The gold thread runs from the Folded Woman to Liat. Below, a parent risks the circle. Follow the raven in the middle panel to see why the giants receive a different welcome. At right, Tef remembers arriving over Loretz and Doublet gains admission on the strength of a familiar face. Orvenizzo appears as an inset at high magnification. Arrows mark movement. The scenes change scale and the architecture, costumes and relative positions are illustrative. The golem seal gathers two judgments of the crew’s find.",
+    passages,
+    books: stories(city, precious, [crew, escape, partners, arrival],
+      [climb, ride, source, flight, spy, alarm, returnFlight, giants, defence]),
   };
 }
 

@@ -1,16 +1,606 @@
 {
   "chart": "genealogy",
-  "note": "Start at the two dark cards. Olaf raises the elder Bolli alongside his own sons. Gudrun later takes the younger Bolli’s daughter to Holyfell. The broken lines marked Fosters show these changes of household. Each row groups kin around the two families in the feud.",
-  "sources": ["https://www.gutenberg.org/cache/epub/17803/pg17803.txt"],
-  "cartouche": [700, 56],
+  "note": "Start at the two dark cards. Olaf raises the elder Bolli alongside his own sons. Gudrun later takes the younger Bolli’s daughter to Holyfell. The broken lines marked Fosters show these changes of household. Follow the other branches to compare inheritance at Hvamm, Herdholt, Tongue and Holyfell. The rows group families and do not give birth dates.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/17803/pg17803.txt",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_V",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_VII",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XIX",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XXI",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XXVI",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XXXIII",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LI",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXVI",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXXVIII",
+    "https://sagadb.org/laxdaela_saga.is#78"
+  ],
+  "cartouche": [733, 56],
   "subtitle": "His father dies before his birth",
   "houses": [
+    { "id": "hvamm", "name": "Unn and her heirs", "color": "#69527e" },
+    { "id": "ireland", "name": "Melkorka’s family", "color": "#7e4920" },
+    { "id": "laugar", "name": "Laugar", "color": "#657135" },
     { "id": "olaf", "name": "Olaf’s family", "color": "#25625f" },
     { "id": "bolli", "name": "Bolli’s family", "color": "#953820" },
     { "id": "tongue", "name": "Snorri’s family", "color": "#82541a" },
-    { "id": "sarp", "name": "Helgi’s family", "color": "#344b77" }
+    { "id": "sarp", "name": "Helgi’s family", "color": "#344b77" },
+    { "id": "holy", "name": "Holyfell", "color": "#6e3860" }
   ],
   "nodes": [
+    {
+      "id": "white",
+      "name": "Olaf the White",
+      "epithet": "Unn’s husband",
+      "house": "hvamm",
+      "locator": "Press · I · 255–257",
+      "note": "The opening account names Unn’s husband and traces his father Ingjald back to Frodi. His grandson Olaf Feilan will receive Unn’s home.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [293, 57],
+      "generation": 0
+    },
+    {
+      "id": "unn",
+      "name": "Unn",
+      "epithet": "Settles Hvamm",
+      "house": "hvamm",
+      "locator": "Press · I, IV–V, VII · 255–256, 365–373, 414–429, 509–529",
+      "note": "After the deaths of her father Ketill and her son Thorstein, Unn takes her kin out of Scotland. She gives her granddaughter land at marriage and hands over her own farm to her grandson before the guests.",
+      "refs": [0, 1, 2],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [458, 57],
+      "generation": 0
+    },
+    {
+      "id": "bjorn",
+      "name": "Bjorn the Eastman",
+      "epithet": "Winter host",
+      "house": "laugar",
+      "locator": "Press · I, III, V · 251–255, 321–336, 405–413",
+      "note": "Ketill’s son welcomes his sister Unn and her entire party to Broadfirth. Her other brother Helgi had offered to take only ten of the twenty people with her.",
+      "refs": [0, 1],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [1040, 57],
+      "generation": 0
+    },
+    {
+      "id": "red",
+      "name": "Thorstein the Red",
+      "epithet": "Dies in Scotland",
+      "house": "hvamm",
+      "locator": "Press · IV–V, VII · 358–366, 379–386, 398–400, 424–429, 475–478",
+      "note": "Unn survives her son. She arranges marriages for his daughters Gro in the Orkneys, Olof in the Faroes and Thorgerd in Iceland. Olaf Feilan is the youngest of his children.",
+      "refs": [0, 1, 2],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [393, 146],
+      "generation": 1
+    },
+    {
+      "id": "thurid",
+      "name": "Thurid",
+      "epithet": "Eyvind’s daughter",
+      "house": "hvamm",
+      "locator": "Press · IV · 358–363",
+      "note": "Thorstein marries Thurid, sister of Helgi the Lean. Their children’s grandmother Unn assumes charge of the family’s passage west.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [567, 146],
+      "generation": 1
+    },
+    {
+      "id": "ottar",
+      "name": "Ottar",
+      "epithet": "Bjorn’s son",
+      "house": "laugar",
+      "locator": "Press · III, XXXII · 333–339, 2514–2517",
+      "note": "The account of Bjorn’s household starts down his son Kjallak’s branch toward Steinthor of Eyr. The genealogy at Laugar turns back to his other son Ottar.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [1040, 146],
+      "generation": 1
+    },
+    {
+      "id": "king",
+      "name": "Myrkjartan",
+      "epithet": "King in Ireland",
+      "house": "ireland",
+      "locator": "Press · XIII, XXI · 897–904, 1728–1746, 1766–1778",
+      "note": "The king recognises the ring he gave his daughter and sees her family’s features in Olaf. He later offers that grandson the kingdom over his own sons.",
+      "refs": [0, 4],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [117, 235],
+      "generation": 2
+    },
+    {
+      "id": "koll",
+      "name": "Koll",
+      "epithet": "South of the river",
+      "house": "hvamm",
+      "locator": "Press · IV–V, VII · 374–377, 424–429, 545–553",
+      "note": "Koll accompanies Unn from Scotland and marries into her family. Their farm takes the name Hoskuldstead from the son who takes it over.",
+      "refs": [0, 1, 2],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [269, 235],
+      "generation": 2
+    },
+    {
+      "id": "dowry",
+      "name": "Thorgerd the elder",
+      "epithet": "Hoskuld’s mother",
+      "house": "hvamm",
+      "locator": "Press · V, VII–VIII · 424–429, 553–575, 588–605",
+      "note": "Thorstein’s daughter takes her share to Norway after Koll dies and chooses Herjolf there. Widowed again, she returns to Hoskuld in Iceland, leaving Hoskuld’s half-brother Hrut with his Norwegian kin.",
+      "refs": [0, 1, 2],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [434, 235],
+      "generation": 2
+    },
+    {
+      "id": "herjolf",
+      "name": "Herjolf",
+      "epithet": "Hrut’s father",
+      "house": "hvamm",
+      "locator": "Press · VII–VIII · 567–578, 588–601",
+      "note": "Thorgerd accepts his proposal in Norway. After his death her separate sons on the two sides of the sea have claims on her wealth.",
+      "refs": [0, 2],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [596, 235],
+      "generation": 2
+    },
+    {
+      "id": "feilan",
+      "name": "Olaf Feilan",
+      "epithet": "Inherits Hvamm",
+      "house": "hvamm",
+      "locator": "Press · VII, XIII · 475–491, 509–538, 879–883",
+      "note": "His grandmother’s last feast joins his wedding to her funeral. Hoskuld later names the child of Melkorka after this recently deceased uncle.",
+      "refs": [0, 2],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [766, 235],
+      "generation": 2
+    },
+    {
+      "id": "alfdis",
+      "name": "Alfdis",
+      "epithet": "Bride at Hvamm",
+      "house": "hvamm",
+      "locator": "Press · VII · 489–497, 533–544",
+      "note": "The account of her wedding leads to a catalogue of the couple’s children. Through their daughter Thora the family reaches Snorri the Priest.",
+      "refs": [0, 2],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [914, 235],
+      "generation": 2
+    },
+    {
+      "id": "ottar-son",
+      "name": "Helgi Ottarson",
+      "epithet": "Osvif’s father",
+      "house": "laugar",
+      "locator": "Press · XXXII · 2514–2518",
+      "note": "Osvif’s pedigree gives the chain from Ketill through Bjorn and Ottar to this Helgi. The man at Sarp is the son of Hardbien.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [1068, 235],
+      "generation": 2
+    },
+    {
+      "id": "thorbjorn",
+      "name": "Thorbjorn",
+      "epithet": "Provides goods",
+      "house": "ireland",
+      "locator": "Press · XX · 1512–1519, 1535–1552",
+      "note": "Melkorka once refused him. When Olaf wants goods for his voyage, Thorbjorn makes his help contingent on their marriage. The wedding takes place while Hoskuld is away.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [87, 326],
+      "generation": 3
+    },
+    {
+      "id": "melkorka",
+      "name": "Melkorka",
+      "epithet": "Gives Olaf a ring",
+      "house": "ireland",
+      "locator": "Press · XII–XIII, XX · 791–813, 877–904, 1552–1560",
+      "note": "Hoskuld buys her from Gilli. Only when he hears her talking to Olaf does she tell him about her capture in Ireland at fifteen. She teaches her son Irish and gives him two sets of tokens for her family.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [230, 326],
+      "generation": 3
+    },
+    {
+      "id": "hoskuld",
+      "name": "Hoskuld",
+      "epithet": "Koll’s heir",
+      "house": "hvamm",
+      "locator": "Press · VII–IX, XXVI · 545–553, 603–605, 645–657, 2139–2158",
+      "note": "Hoskuld takes his father’s household and keeps his mother’s money, including Hrut’s share. At the end of his own life he wants the two sons of his marriage to share with Olaf.",
+      "refs": [0, 2, 5],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [406, 326],
+      "generation": 3
+    },
+    {
+      "id": "jorunn",
+      "name": "Jorunn",
+      "epithet": "Urges peace",
+      "house": "hvamm",
+      "locator": "Press · IX, XIX · 630–646, 652–657, 1431–1467",
+      "note": "Jorunn takes charge of Hoskuldstead alongside Hoskuld. When he prepares to retaliate against Hrut she asks him to weigh his brother’s claim and the support he might command.",
+      "refs": [0, 3],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [560, 326],
+      "generation": 3
+    },
+    {
+      "id": "hrut",
+      "name": "Hrut",
+      "epithet": "Claims his half",
+      "house": "hvamm",
+      "locator": "Press · VIII, XIX · 598–605, 1378–1395, 1458–1468",
+      "note": "Only after returning from Norway can Hrut press his claim in person. His brother initially refuses. Friends eventually carry peace proposals between them.",
+      "refs": [0, 3],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [689, 326],
+      "generation": 3
+    },
+    {
+      "id": "yeller",
+      "name": "Thord Yeller",
+      "epithet": "Feilan’s son",
+      "house": "hvamm",
+      "locator": "Press · VII, XVI, XIX · 533–536, 1187–1194, 1442–1454",
+      "note": "When Thord Goddi makes Olaf his foster son and heir, Hoskuld sends presents to Thord Yeller. Jorunn later warns Hoskuld about a possible alliance between Yeller and Hrut.",
+      "refs": [0, 2, 3],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [828, 326],
+      "generation": 3
+    },
+    {
+      "id": "osvif",
+      "name": "Osvif",
+      "epithet": "Father at Laugar",
+      "house": "laugar",
+      "locator": "Press · XXXII, XXXIV, XLIII, LXVI · 2522–2533, 2711–2724, 3711–3729, 5672–5674, 5688–5692",
+      "note": "His wife is Thordis, daughter of Thjodolf. Their five sons are Ospak, Helgi, Vandrad, Jorrad and Thorolf. He arranges Gudrun’s first marriage and presses her to marry Bolli. He shares a grave with Gest at Holyfell.",
+      "refs": [0, 8],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [950, 326],
+      "generation": 3
+    },
+    {
+      "id": "lambi",
+      "name": "Lambi",
+      "epithet": "On both raids",
+      "house": "ireland",
+      "locator": "Press · XXII, XXXVIII, LV, LXI · 1852–1853, 3181–3186, 4825–4832, 5289–5304",
+      "note": "Olaf’s half-brother through Melkorka wounds the elder Bolli at the dairy. Before he agrees to ride with Bolli’s sons against Helgi he asks that Olaf’s sons be left in peace.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [78, 421],
+      "generation": 4
+    },
+    {
+      "id": "bard",
+      "name": "Bard",
+      "epithet": "Keeps the land",
+      "house": "hvamm",
+      "locator": "Press · IX, XXV–XXVI · 653–665, 2094–2100, 2144–2153, 2182–2185",
+      "note": "Bard, Astrid’s husband and father to Thorarin and Gudney, agrees to the proposed three-way division. When only two brothers inherit, he takes the farm and land. Thorliek takes more of the movables.",
+      "refs": [0, 5],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [681, 421],
+      "generation": 4
+    },
+    {
+      "id": "thorvald",
+      "name": "Thorvald",
+      "epithet": "First husband",
+      "house": "laugar",
+      "locator": "Press · XXXIV · 2709–2726, 2733–2748",
+      "note": "Osvif negotiates the contract without asking his fifteen-year-old daughter. After Thorvald strikes her she consults Thord. She leaves with half the wealth after two winters.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [839, 421],
+      "generation": 4
+    },
+    {
+      "id": "ingun",
+      "name": "Thord Ingunson",
+      "epithet": "Second husband",
+      "house": "laugar",
+      "locator": "Press · XXXIV–XXXV · 2738–2745, 2793–2807, 2881–2893",
+      "note": "He advises Gudrun how to separate from Thorvald, divorces Aud at the Law Rock and brings cattle to Laugar. His marriage to Gudrun ends when a breaker overturns his ship.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [1050, 421],
+      "generation": 4
+    },
+    {
+      "id": "cat",
+      "name": "Thord Cat",
+      "epithet": "Snorri’s ward",
+      "house": "laugar",
+      "locator": "Press · XXXVI, LXII, LXIV · 2905–2917, 5316–5322, 5568–5571",
+      "note": "Gudrun gives birth after the drowning and accepts Snorri’s offer to foster the child. Thord joins his half-brothers on the raid. Young Bolli stops him from attacking Hardbien.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [1322, 543],
+      "generation": 5
+    },
+    {
+      "id": "giermund",
+      "name": "Giermund",
+      "epithet": "Leaves Groa",
+      "house": "olaf",
+      "locator": "Press · XXIX–XXX · 2373–2382, 2392–2407, 2435–2454",
+      "note": "He leaves his wife and daughter without provision. When Thured takes Footbiter he offers whatever money she wants for its return and then puts a curse on it.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [84, 543],
+      "generation": 5
+    },
+    {
+      "id": "thured",
+      "name": "Thured",
+      "epithet": "Takes Footbiter",
+      "house": "olaf",
+      "locator": "Press · XXIV, XXX–XXXI · 1997–1998, 2408–2428, 2443–2450, 2464–2470",
+      "note": "Olaf’s daughter, also spelled Thurid, leaves Groa on board her father’s ship and takes his sword for her cousin Bolli. She later marries Gudmund of Asbjornness.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [217, 543],
+      "generation": 5
+    },
+    {
+      "id": "hrefna",
+      "name": "Hrefna",
+      "epithet": "Receives the coif",
+      "house": "olaf",
+      "locator": "Press · XLIV–XLVII · 3821–3846, 3981–3987, 4082–4094, 4174–4175",
+      "note": "Kalf’s sister tries on the head-dress when Kjartan comes home. It becomes his wedding present to her. She discovers its loss at Laugar and gives birth to their son that winter.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [675, 543],
+      "generation": 5
+    },
+    {
+      "id": "thorkell",
+      "name": "Thorkell",
+      "epithet": "Fourth husband",
+      "house": "holy",
+      "locator": "Press · LXVIII–LXX, LXXVI · 5833–5848, 5858–5893, 5933–5943, 5954–5958, 5983–5989, 6468–6499",
+      "note": "Thorkell Eyjolfson quarrels with Gudrun over Gunnar at their wedding. He rebuilds Holyfell, buys Thorleik a share in a ship and helps Bolli seek a wife. He drowns bringing home church timber.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [1196, 543],
+      "generation": 5
+    },
+    {
+      "id": "groa",
+      "name": "Groa",
+      "epithet": "One year old",
+      "house": "olaf",
+      "locator": "Press · XXX · 2392–2398, 2422–2431, 2450–2454",
+      "note": "Thured leaves her in Giermund’s hammock. Her crying wakes him in time to see the boat pulling away. The account of the later wreck does not separately name her.",
+      "refs": [0],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [150, 660],
+      "generation": 6
+    },
+    {
+      "id": "asgeir",
+      "name": "Asgeir",
+      "epithet": "Kjartan’s son",
+      "house": "olaf",
+      "locator": "Press · XLVII, LI · 4174–4175, 4552–4558",
+      "note": "Press gives Asgier at his birth and Asgeir at Thorness. The award bars Osvif’s sons from returning while this child or any son of Olaf lives.",
+      "refs": [0, 7],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [503, 660],
+      "generation": 6
+    },
+    {
+      "id": "gellir",
+      "name": "Gellir",
+      "epithet": "Holds Holyfell",
+      "house": "holy",
+      "locator": "Press · LXX, LXXVI, LXXVIII · 5933–5939, 6494–6500, 6594–6599, 6622–6640 · Icelandic 78, Gellir Þorkelsson",
+      "note": "Gellir takes charge alongside Gudrun at fourteen. Press calls him Thorleik’s son once in the marriage list, but names Thorkell at his birth and at the close. The Icelandic text reads Þorkelsson in both final passages.",
+      "refs": [0, 9, 10],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [1182, 660],
+      "generation": 6
+    },
+    {
+      "id": "valgerd",
+      "name": "Valgerd",
+      "epithet": "Of Reekness",
+      "house": "holy",
+      "locator": "Press · LXXVIII · 6594–6599 · Icelandic 78, Gellir Þorkelsson",
+      "note": "Daughter of Thorgils Arison, Valgerd marries Gellir. The same entry names his sons and takes one branch forward to Ari.",
+      "refs": [0, 9, 10],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [1311, 660],
+      "generation": 6
+    },
+    {
+      "id": "snorri-son",
+      "name": "Halldor Snorrason",
+      "epithet": "Away at succession",
+      "house": "tongue",
+      "locator": "Press · LXXVIII · 6571–6582",
+      "note": "Snorri singles out Halldor as the most promising of his sons and mentions his absence when asking Bolli to take over. The sons accept the succession at Tongue.",
+      "refs": [0, 9],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [598, 774],
+      "generation": 7
+    },
+    {
+      "id": "ospak",
+      "name": "Ospak",
+      "epithet": "Bolli’s son",
+      "house": "bolli",
+      "locator": "Press · LXXVIII · 6591–6594",
+      "note": "The genealogy turns from Herdis to her brother Ospak, whose grandson Brand establishes a benefice at Housefell.",
+      "refs": [0, 9],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [749, 774],
+      "generation": 7
+    },
+    {
+      "id": "orm",
+      "name": "Orm",
+      "epithet": "Hermund’s son",
+      "house": "bolli",
+      "locator": "Press · LXXVIII · 6582–6591",
+      "note": "Orm marries Herdis. Through their son Kodran and his son Hermund this branch leads to an abbot at the very place where Herdis grew up.",
+      "refs": [0, 9],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [1061, 774],
+      "generation": 7
+    },
+    {
+      "id": "heir",
+      "name": "Thorkell Gellirson",
+      "epithet": "The learned heir",
+      "house": "holy",
+      "locator": "Press · LXXVIII · 6597–6599, 6637–6641",
+      "note": "The last transfer of a farm happens when news of his father’s death reaches Iceland. Thorkell takes the inheritance at Holyfell. The narrator closes on his learning.",
+      "refs": [0, 9],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [1183, 774],
+      "generation": 7
+    },
+    {
+      "id": "thorgils",
+      "name": "Thorgils",
+      "epithet": "Gellir’s son",
+      "house": "holy",
+      "locator": "Press · LXXVIII · 6597–6600, 6637–6641",
+      "note": "Gellir’s other son drowns young in Broadfirth with everyone aboard. His line continues through his son Ari.",
+      "refs": [0, 9],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [1313, 774],
+      "generation": 7
+    },
+    {
+      "id": "ospak-daughter",
+      "name": "Gudrun Ospaksdottir",
+      "epithet": "Brand’s mother",
+      "house": "bolli",
+      "locator": "Press · LXXVIII · 6591–6594",
+      "note": "A second Gudrun in this branch marries Thorarin Brandson. Their son is the founder at Housefell.",
+      "refs": [0, 9],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [750, 871],
+      "generation": 8
+    },
+    {
+      "id": "kodran",
+      "name": "Kodran",
+      "epithet": "Herdis’s son",
+      "house": "bolli",
+      "locator": "Press · LXXVIII · 6584–6591",
+      "note": "Kodran marries Gudrun, daughter of Sigmund. The next generation includes Hermund, father of Kelill, abbot of Holyfell in Press’s spelling.",
+      "refs": [0, 9],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [995, 871],
+      "generation": 8
+    },
+    {
+      "id": "ari",
+      "name": "Ari",
+      "epithet": "Deep-in-lore",
+      "house": "holy",
+      "locator": "Press · LXXVIII · 6577–6579, 6597–6600",
+      "note": "The narrator has just cited Ari for the time of Snorri’s death. The family list supplies Ari’s own place in the succession of names, between two men named Thorgils.",
+      "refs": [0, 9],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [1288, 871],
+      "generation": 8
+    },
     {
       "id": "thorgerd",
       "name": "Thorgerd",
@@ -22,36 +612,36 @@
       "solid": false,
       "major": false,
       "size": 16,
-      "at": [357.3, 178],
-      "generation": 0
+      "at": [187, 421],
+      "generation": 4
     },
     {
       "id": "olaf",
       "name": "Olaf Peacock",
       "epithet": "Fosters Bolli",
       "house": "olaf",
-      "locator": "Press · XXVII, L–LI · 2230–2240, 4508–4518, 4575–4580",
-      "note": "Olaf offers to foster his brother’s son. Even after the boy kills Kjartan, Olaf’s men have orders to protect him.",
-      "refs": [0],
+      "locator": "Press · XVI, XXIV, XXVII, L–LI · 1173–1188, 1984–1991, 2230–2240, 4508–4518, 4575–4580",
+      "note": "Once fostered by Thord Goddi, Olaf takes charge of his foster father’s household and later offers to foster his brother’s son. Even after the boy kills Kjartan, Olaf’s men have orders to protect him.",
+      "refs": [0, 7],
       "solid": false,
       "major": false,
       "size": 16,
-      "at": [539.7, 178],
-      "generation": 0
+      "at": [346, 421],
+      "generation": 4
     },
     {
       "id": "thorliek",
       "name": "Thorliek",
       "epithet": "Olaf’s brother",
       "house": "bolli",
-      "locator": "Press · XXV, XXVII · 2124–2129, 2230–2240",
-      "note": "Thorliek accepts Olaf’s offer after a dispute over their father’s heirlooms. His little son goes home with Olaf.",
+      "locator": "Press · XX, XXV, XXVII · 1493–1499, 2124–2129, 2230–2240",
+      "note": "Thorliek marries Gjaflaug. He accepts Olaf’s offer after a dispute over their father’s heirlooms. His little son goes home with Olaf.",
       "refs": [0],
       "solid": false,
       "major": false,
       "size": 16,
-      "at": [739.1, 178],
-      "generation": 0
+      "at": [540, 421],
+      "generation": 4
     },
     {
       "id": "halldor",
@@ -64,8 +654,8 @@
       "solid": false,
       "major": false,
       "size": 16,
-      "at": [228.2, 378],
-      "generation": 1
+      "at": [341, 543],
+      "generation": 5
     },
     {
       "id": "steinthor",
@@ -78,8 +668,8 @@
       "solid": false,
       "major": false,
       "size": 16,
-      "at": [396.2, 378],
-      "generation": 1
+      "at": [448, 543],
+      "generation": 5
     },
     {
       "id": "kjartan",
@@ -92,22 +682,22 @@
       "solid": false,
       "major": false,
       "size": 16,
-      "at": [565.1, 378],
-      "generation": 1
+      "at": [560, 543],
+      "generation": 5
     },
     {
       "id": "gudrun",
       "name": "Gudrun",
       "epithet": "Bolli’s widow",
       "house": "bolli",
-      "locator": "Press · LVI, LIX, LXXVIII · 4904–4913, 5085–5098, 6614–6622",
-      "note": "Gudrun brings up the brothers at Holyfell and seeks Snorri’s help in avenging their father. She never names the man she loved best, even when her son asks.",
-      "refs": [0],
+      "locator": "Press · XXXIII, LVI, LIX, LXXVIII · 2623–2652, 4904–4913, 5085–5098, 6614–6622",
+      "note": "Gest predicts four marriages for Gudrun. She brings up the brothers at Holyfell and seeks Snorri’s help in avenging their father. She never names the man she loved best, even when her son asks.",
+      "refs": [0, 6, 9],
       "solid": false,
       "major": false,
       "size": 16,
-      "at": [733.9, 378],
-      "generation": 1
+      "at": [1004, 543],
+      "generation": 5
     },
     {
       "id": "father",
@@ -120,22 +710,22 @@
       "solid": true,
       "major": true,
       "size": 18,
-      "at": [938.5, 378],
-      "generation": 1
+      "at": [831, 543],
+      "generation": 5
     },
     {
       "id": "snorri",
       "name": "Snorri",
       "epithet": "Bolli’s arbiter",
       "house": "tongue",
-      "locator": "Press · LXX–LXXI · 5988–6005, 6064–6082, 6112–6119",
-      "note": "The brothers count on Snorri’s support through his daughter’s marriage. He disputes their claim at first, then takes their side as arbiter.",
-      "refs": [0],
+      "locator": "Press · VII, LXX–LXXI, LXXVIII · 536–538, 5988–6005, 6064–6082, 6112–6119, 6571–6582",
+      "note": "Feilan’s daughter Thora is Snorri’s grandmother through her son Thorgrim. The brothers count on Snorri’s support through his daughter’s marriage. He disputes their claim at first, then takes their side as arbiter.",
+      "refs": [0, 2, 9],
       "solid": false,
       "major": false,
       "size": 16,
-      "at": [1143, 378],
-      "generation": 1
+      "at": [629, 660],
+      "generation": 6
     },
     {
       "id": "helgi",
@@ -148,7 +738,7 @@
       "solid": false,
       "major": false,
       "size": 16,
-      "at": [1311, 378],
+      "at": [1220, 146],
       "generation": 1
     },
     {
@@ -162,8 +752,8 @@
       "solid": false,
       "major": false,
       "size": 16,
-      "at": [694.3, 594],
-      "generation": 2
+      "at": [1047, 660],
+      "generation": 6
     },
     {
       "id": "son",
@@ -176,8 +766,8 @@
       "solid": true,
       "major": true,
       "size": 18,
-      "at": [884.7, 594],
-      "generation": 2
+      "at": [911, 660],
+      "generation": 6
     },
     {
       "id": "thordis",
@@ -190,8 +780,8 @@
       "solid": false,
       "major": false,
       "size": 16,
-      "at": [1075.1, 594],
-      "generation": 2
+      "at": [752, 660],
+      "generation": 6
     },
     {
       "id": "hardbien",
@@ -204,7 +794,7 @@
       "solid": false,
       "major": false,
       "size": 16,
-      "at": [1311, 594],
+      "at": [1187, 235],
       "generation": 2
     },
     {
@@ -214,50 +804,209 @@
       "house": "bolli",
       "locator": "Press · LXXII, LXXVIII · 6160–6163, 6580–6584",
       "note": "Gudrun asks to bring up her son’s daughter. Herdis goes to Holyfell at one year old and grows up there.",
+      "refs": [0, 9],
+      "solid": false,
+      "major": false,
+      "size": 16,
+      "at": [923, 774],
+      "generation": 7
+    },
+    {
+      "id": "skorri",
+      "name": "Skorri",
+      "epithet": "At Gugland",
+      "house": "sarp",
+      "locator": "Press · LXIV, LXVII · 5572–5573, 5718–5723",
+      "note": "Helgi’s other son grows up at Gugland. When Thorgils and Thorstein offer compensation the narrative names the sons collectively with their other kin.",
       "refs": [0],
       "solid": false,
       "major": false,
       "size": 16,
-      "at": [957.5, 793],
-      "generation": 3
+      "at": [1311, 235],
+      "generation": 2
     }
   ],
   "unions": [
     {
-      "partners": ["thorgerd", "olaf"],
-      "children": ["halldor", "steinthor", "kjartan"],
+      "partners": ["white", "unn"],
       "kind": "marriage",
-      "note": "Press · XXIII, XXVIII · 1950–1970, 2250–2256 · Three of their sons. The couple also raise Thorliek’s boy.",
-      "at": [441.3, 178],
-      "busY": 278
+      "at": [383.8, 57],
+      "children": ["red"],
+      "note": "Press · I, IV · 255–256, 358–366 · Unn survives her son in Caithness."
+    },
+    {
+      "partners": ["red", "thurid"],
+      "kind": "marriage",
+      "at": [494.3, 146],
+      "children": ["dowry", "feilan"],
+      "note": "Press · IV–VII · 361–366, 379–387, 398–400, 424–429, 457–465, 475–478 · Two of Thorstein’s children. Press also names Gro, Olof, Osk, Thorhild and Vigdis."
+    },
+    {
+      "partners": ["koll", "dowry"],
+      "kind": "marriage",
+      "at": [336.2, 235],
+      "children": ["hoskuld"],
+      "note": "Press · V · 424–429 · The dowry is Salmonriver-Dale. Their son takes over the farm."
+    },
+    {
+      "partners": ["dowry", "herjolf"],
+      "kind": "marriage",
+      "at": [530.4, 235],
+      "children": ["hrut"],
+      "note": "Press · VII–VIII · 568–590 · The second marriage and the birth of Hrut take place in Norway."
+    },
+    {
+      "partners": ["feilan", "alfdis"],
+      "kind": "marriage",
+      "at": [843.5, 235],
+      "children": ["yeller"],
+      "note": "Press · VII · 489–491, 533–544 · Their daughters include Thora, grandmother of Snorri the Priest."
+    },
+    {
+      "partners": ["thorbjorn", "melkorka"],
+      "kind": "marriage",
+      "at": [158.9, 326],
+      "children": ["lambi"],
+      "note": "Press · XX, XXII · 1535–1552, 1852–1853 · The marriage enables Olaf to sail in search of his mother’s family."
+    },
+    {
+      "partners": ["melkorka", "hoskuld"],
+      "kind": "liaison",
+      "at": [318, 326],
+      "children": ["olaf"],
+      "note": "Press · XII–XIII, XXVI · 807–813, 877–883, 2144–2148 · The broken union line marks parentage outside marriage. Hoskuld bought Melkorka from a slave trader."
+    },
+    {
+      "partners": ["hoskuld", "jorunn"],
+      "kind": "marriage",
+      "at": [483, 326],
+      "children": ["thorliek", "bard"],
+      "note": "Press · IX · 645–657 · Their daughters are Hallgerd Long-Breeks and Thurid."
+    },
+    {
+      "partners": ["thorgerd", "olaf"],
+      "kind": "marriage",
+      "at": [259.4, 421],
+      "children": ["thured", "halldor", "steinthor", "kjartan"],
+      "note": "Press · XXIII–XXIV, XXVIII · 1950–1970, 1997–1998, 2250–2256 · They also have Helgi, Hoskuld, Bergthora, Thorgerd and Thorbjorg, and raise Thorliek’s son.",
+      "busY": 498
+    },
+    {
+      "partners": ["giermund", "thured"],
+      "kind": "marriage",
+      "at": [150.8, 543],
+      "children": ["groa"],
+      "note": "Press · XXIX–XXX · 2373–2382, 2392–2397 · The parents separate while their daughter is still an infant."
+    },
+    {
+      "partners": ["kjartan", "hrefna"],
+      "kind": "marriage",
+      "at": [618, 543],
+      "children": ["asgeir"],
+      "note": "Press · XLV, XLVII, LI · 3981–3995, 4174–4175, 4552–4558 · Asgeir is named in the settlement of his father’s death."
+    },
+    {
+      "partners": ["thorvald", "gudrun"],
+      "kind": "marriage",
+      "at": [884, 471],
+      "note": "Press · XXXIV · 2716–2726, 2744–2748 · The first marriage lasts two winters."
+    },
+    {
+      "partners": ["ingun", "gudrun"],
+      "kind": "marriage",
+      "at": [1050, 476],
+      "children": ["cat"],
+      "note": "Press · XXXV–XXXVI · 2802–2807, 2881–2893, 2905–2917 · Their son Thord Cat is born after the shipwreck.",
+      "busY": 500
     },
     {
       "partners": ["gudrun", "father"],
-      "children": ["thorleik", "son"],
       "kind": "marriage",
+      "at": [940, 543],
+      "children": ["thorleik", "son"],
       "note": "Press · XLIII, LVI · 3725–3738, 4904–4913 · The wedding is at Laugar. The second son is born the winter after Bolli’s death.",
       "color": "#a03828",
-      "weight": 4,
-      "at": [817.9, 378],
-      "busY": 486
+      "weight": 4
+    },
+    {
+      "partners": ["gudrun", "thorkell"],
+      "kind": "marriage",
+      "at": [1100, 543],
+      "children": ["gellir"],
+      "note": "Press · LXVIII, LXX · 5833–5848, 5933–5939 · The couple rebuild the household at Holyfell."
     },
     {
       "partners": ["son", "thordis"],
-      "children": ["herdis"],
       "kind": "marriage",
-      "note": "Press · LXX, LXXII · 6000–6017, 6160–6163 · Their daughter Herdis grows up with Gudrun.",
-      "at": [991.1, 594],
-      "busY": 694
+      "at": [810, 660],
+      "children": ["herdis", "ospak"],
+      "note": "Press · LXX, LXXII, LXXVIII · 6000–6017, 6160–6163, 6591–6594 · Their daughter Herdis grows up with Gudrun. Their son Ospak appears in the final genealogies."
+    },
+    {
+      "partners": ["herdis", "orm"],
+      "kind": "marriage",
+      "at": [992, 774],
+      "children": ["kodran"],
+      "note": "Press · LXXVIII · 6583–6588 · One of Kodran’s grandsons becomes abbot of Holyfell."
+    },
+    {
+      "partners": ["gellir", "valgerd"],
+      "kind": "marriage",
+      "at": [1246.5, 660],
+      "children": ["heir", "thorgils"],
+      "note": "Press · LXXVIII · 6594–6599, 6637–6641 · The sons are named in both passages. For Gellir’s patronymic see his card and the Icelandic text of chapter 78."
     }
   ],
   "edges": [
+    {
+      "from": "unn",
+      "to": "bjorn",
+      "kind": "kin",
+      "label": "Siblings",
+      "pinLabel": true,
+      "via": [[506,99], [991,99]],
+      "note": "Press · I, V · 251–257, 407–414 · Bjorn offers winter lodging to Unn’s entire party."
+    },
+    {
+      "from": "bjorn",
+      "to": "ottar",
+      "kind": "parent",
+      "note": "Press · III · 333–336 · Ottar is the brother of Kjallak."
+    },
+    {
+      "from": "ottar",
+      "to": "ottar-son",
+      "kind": "parent",
+      "note": "Press · XXXII · 2514–2516 · Osvif’s paternal grandfather."
+    },
+    {
+      "from": "ottar-son",
+      "to": "osvif",
+      "kind": "parent",
+      "note": "Press · XXXII · 2514–2516 · The Laugar line descends from Unn’s brother."
+    },
+    {
+      "from": "king",
+      "to": "melkorka",
+      "kind": "parent",
+      "note": "Press · XIII, XXI · 898–901, 1730–1737 · The ring given to Melkorka confirms her son’s story."
+    },
+    {
+      "from": "osvif",
+      "to": "gudrun",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "via": [[950,458], [986,488]],
+      "note": "Press · XXXII · 2522–2533 · His only named daughter is Gudrun."
+    },
     {
       "from": "olaf",
       "to": "thorliek",
       "kind": "kin",
       "label": "Brothers",
       "pinLabel": true,
-      "note": "Press · XXVII · 2230–2238 · Olaf offers his brother a way to end their quarrel."
+      "note": "Press · XXVII · 2230–2238 · Olaf offers his half-brother a way to end their quarrel."
     },
     {
       "from": "thorliek",
@@ -265,6 +1014,7 @@
       "kind": "parent",
       "label": "Father",
       "pinLabel": true,
+      "via": [[540,463], [774,463]],
       "note": "Press · XXV · 2124–2129 · Thorliek gives his son the name Bolli."
     },
     {
@@ -273,6 +1023,7 @@
       "kind": "foster",
       "label": "Fosters",
       "pinLabel": true,
+      "via": [[424,481], [674,481]],
       "note": "Press · XXVII · 2230–2240 · Bolli moves to Herdholt with Olaf."
     },
     {
@@ -284,12 +1035,26 @@
       "note": "Press · LXX · 5988–6005 · Snorri asks his daughter’s wishes."
     },
     {
+      "from": "snorri",
+      "to": "snorri-son",
+      "kind": "parent",
+      "note": "Press · LXXVIII · 6571–6577 · His son Halldor is abroad."
+    },
+    {
       "from": "helgi",
       "to": "hardbien",
       "kind": "parent",
       "label": "Father",
       "pinLabel": true,
+      "via": [[1187,185]],
       "note": "Press · LXIV · 5541–5544 · Hardbien is twelve at the attack on Sarp."
+    },
+    {
+      "from": "helgi",
+      "to": "skorri",
+      "kind": "parent",
+      "via": [[1311,171]],
+      "note": "Press · LXIV · 5572–5573 · Helgi’s other son grows up away from Sarp."
     },
     {
       "from": "gudrun",
@@ -297,8 +1062,20 @@
       "kind": "foster",
       "label": "Fosters",
       "pinLabel": true,
-      "note": "Press · LXXII · 6160–6163 · Herdis goes to her grandmother at Holyfell.",
-      "via": [[607.3,478], [607.3,730]]
+      "via": [[1101,599], [1101,716]],
+      "note": "Press · LXXII · 6160–6163 · Herdis goes to her grandmother at Holyfell."
+    },
+    {
+      "from": "ospak",
+      "to": "ospak-daughter",
+      "kind": "parent",
+      "note": "Press · LXXVIII · 6591–6594 · Ospak’s daughter marries Thorarin."
+    },
+    {
+      "from": "thorgils",
+      "to": "ari",
+      "kind": "parent",
+      "note": "Press · LXXVIII · 6597–6600 · Ari’s son is also called Thorgils."
     }
   ],
   "vignettes": [
@@ -308,9 +1085,9 @@
       "note": "Three-year-old Bolli leaves his father to grow up with his uncle.",
       "refs": [0],
       "marks": [
-        { "at": [165, 117], "text": "Herdholt", "size": 30, "italic": false },
-        { "at": [165, 154], "text": "Bolli goes to his uncle", "size": 21, "italic": true },
-        { "at": [165, 184], "text": "at three years old.", "size": 21, "italic": true }
+        { "at": [130, 81], "text": "Herdholt", "size": 26, "italic": false },
+        { "at": [130, 113], "text": "Bolli goes to his uncle", "size": 19, "italic": true },
+        { "at": [130, 137], "text": "at three years old.", "size": 19, "italic": true }
       ]
     },
     {
@@ -319,9 +1096,9 @@
       "note": "Gudrun takes in her granddaughter. Thordis also spends much time with Gudrun.",
       "refs": [0],
       "marks": [
-        { "at": [1195, 775], "text": "Holyfell", "size": 30, "italic": false },
-        { "at": [1195, 811], "text": "Herdis goes to Gudrun", "size": 21, "italic": true },
-        { "at": [1195, 841], "text": "at one year old.", "size": 21, "italic": true }
+        { "at": [125, 774], "text": "Holyfell", "size": 26, "italic": false },
+        { "at": [125, 806], "text": "Herdis goes to Gudrun", "size": 18, "italic": true },
+        { "at": [125, 830], "text": "at one year old.", "size": 18, "italic": true }
       ]
     },
     {
@@ -330,177 +1107,182 @@
       "note": "Halldor gives a sword to Bolli, Steinthor a shield to Thorleik. The narrator never tells us how much money changed hands. The shapes of the gifts are imagined.",
       "refs": [0],
       "marks": [
-        { "at": [302, 478], "text": "After they pay the fines", "size": 32, "italic": false },
-        { "at": [302, 510], "text": "Thorness Thing · LXXI", "size": 20, "italic": true },
-        { "path": "M214.2 586 L228.2 752 L242.2 586 L214.2 586", "stroke": "trim", "weight": 2, "fill": "card" },
-        { "path": "M228.2 586 L228.2 733", "stroke": "trim", "weight": 2 },
-        { "path": "M221.2 543 L235.2 543 L235.2 583 L221.2 583", "stroke": "trim", "weight": 2, "fill": "trim" },
+        { "at": [338.28, 665.9200000000001], "text": "The gifts at Thorness", "size": 21.44, "italic": false },
+        { "at": [338.28, 686.4000000000001], "text": "Thorness Thing · LXXI", "size": 13.4, "italic": true },
+        { "path": "M261.5 735 L270.4 841.3 L279.4 735 L261.5 735", "stroke": "trim", "weight": 2, "fill": "card" },
+        { "path": "M270.4 735 L270.4 829.1", "stroke": "trim", "weight": 2 },
+        { "path": "M266 707.5 L274.9 707.5 L274.9 733.1 L266 733.1", "stroke": "trim", "weight": 2, "fill": "trim" },
         {
-          "path": "M190.2 578 L266.2 578 L266.2 587 L190.2 587 L190.2 578",
+          "path": "M246.1 729.9 L294.8 729.9 L294.8 735.7 L246.1 735.7 L246.1 729.9",
           "stroke": "trim",
           "weight": 2,
           "fill": "trim"
         },
-        { "path": "M213.2 548 L228.2 534 L243.2 548 L213.2 548", "stroke": "trim", "weight": 2, "fill": "card" },
         {
-          "path": "M488.2 644 L487.5 655.5 L485.3 666.9 L481.7 677.9 L476.8 688.3 L470.6 698.1 L463.3 707 L454.8 714.9 L445.5 721.7 L435.4 727.2 L424.6 731.5 L413.4 734.4 L402 735.8 L390.4 735.8 L379 734.4 L367.8 731.5 L357 727.2 L346.9 721.7 L337.6 714.9 L329.1 707 L321.8 698.1 L315.6 688.3 L310.7 677.9 L307.1 666.9 L304.9 655.5 L304.2 644 L304.9 632.5 L307.1 621.1 L310.7 610.1 L315.6 599.7 L321.8 589.9 L329.1 581 L337.6 573.1 L346.9 566.3 L357 560.8 L367.8 556.5 L379 553.6 L390.4 552.2 L402 552.2 L413.4 553.6 L424.6 556.5 L435.4 560.8 L445.5 566.3 L454.8 573.1 L463.3 581 L470.6 589.9 L476.8 599.7 L481.7 610.1 L485.3 621.1 L487.5 632.5 L488.2 644",
+          "path": "M260.8 710.7 L270.4 701.8 L280 710.7 L260.8 710.7",
+          "stroke": "trim",
+          "weight": 2,
+          "fill": "card"
+        },
+        {
+          "path": "M487.4 772.2 L486.9 779.5 L485.6 786.8 L483.3 793.8 L480.1 800.5 L476.2 806.8 L471.4 812.5 L466.1 817.5 L460.1 821.9 L453.6 825.4 L446.7 828.2 L439.6 830 L432.2 830.9 L424.8 830.9 L417.5 830 L410.3 828.2 L403.5 825.4 L397 821.9 L391 817.5 L385.6 812.5 L380.9 806.8 L376.9 800.5 L373.8 793.8 L371.5 786.8 L370.1 779.5 L369.6 772.2 L370.1 764.8 L371.5 757.5 L373.8 750.5 L376.9 743.8 L380.9 737.6 L385.6 731.9 L391 726.8 L397 722.4 L403.5 718.9 L410.3 716.2 L417.5 714.3 L424.8 713.4 L432.2 713.4 L439.6 714.3 L446.7 716.2 L453.6 718.9 L460.1 722.4 L466.1 726.8 L471.4 731.9 L476.2 737.6 L480.1 743.8 L483.3 750.5 L485.6 757.5 L486.9 764.8 L487.4 772.2",
           "stroke": "trim",
           "weight": 3,
           "fill": "card"
         },
         {
-          "path": "M483.2 644 L482.5 654.9 L480.5 665.6 L477.1 676 L472.4 685.9 L466.6 695.1 L459.6 703.6 L451.7 711 L442.8 717.5 L433.2 722.7 L423.1 726.7 L412.5 729.5 L401.7 730.8 L390.7 730.8 L379.9 729.5 L369.3 726.7 L359.2 722.7 L349.6 717.5 L340.7 711 L332.8 703.6 L325.8 695.1 L320 685.9 L315.3 676 L311.9 665.6 L309.9 654.9 L309.2 644 L309.9 633.1 L311.9 622.4 L315.3 612 L320 602.1 L325.8 592.9 L332.8 584.4 L340.7 577 L349.6 570.5 L359.2 565.3 L369.3 561.3 L379.9 558.5 L390.7 557.2 L401.7 557.2 L412.5 558.5 L423.1 561.3 L433.2 565.3 L442.8 570.5 L451.7 577 L459.6 584.4 L466.6 592.9 L472.4 602.1 L477.1 612 L480.5 622.4 L482.5 633.1 L483.2 644",
+          "path": "M484.2 772.2 L483.8 779.1 L482.5 786 L480.3 792.7 L477.3 799 L473.6 804.9 L469.1 810.3 L464 815.1 L458.4 819.2 L452.2 822.5 L445.7 825.1 L439 826.9 L432 827.7 L425 827.7 L418.1 826.9 L411.3 825.1 L404.8 822.5 L398.7 819.2 L393 815.1 L387.9 810.3 L383.5 804.9 L379.7 799 L376.8 792.7 L374.6 786 L373.3 779.1 L372.8 772.2 L373.3 765.2 L374.6 758.3 L376.8 751.7 L379.7 745.3 L383.5 739.4 L387.9 734 L393 729.3 L398.7 725.1 L404.8 721.8 L411.3 719.2 L418.1 717.5 L425 716.6 L432 716.6 L439 717.5 L445.7 719.2 L452.2 721.8 L458.4 725.1 L464 729.3 L469.1 734 L473.6 739.4 L477.3 745.3 L480.3 751.7 L482.5 758.3 L483.8 765.2 L484.2 772.2",
           "stroke": "trim",
           "weight": 1
         },
         {
-          "path": "M471.2 644 L470.6 653.4 L468.8 662.7 L465.9 671.6 L461.9 680.1 L456.9 688.1 L450.9 695.3 L444 701.8 L436.4 707.3 L428.1 711.9 L419.4 715.3 L410.3 717.7 L400.9 718.9 L391.5 718.9 L382.1 717.7 L373 715.3 L364.3 711.9 L356 707.3 L348.4 701.8 L341.5 695.3 L335.5 688.1 L330.5 680.1 L326.5 671.6 L323.6 662.7 L321.8 653.4 L321.2 644 L321.8 634.6 L323.6 625.3 L326.5 616.4 L330.5 607.9 L335.5 599.9 L341.5 592.7 L348.4 586.2 L356 580.7 L364.3 576.1 L373 572.7 L382.1 570.3 L391.5 569.1 L400.9 569.1 L410.3 570.3 L419.4 572.7 L428.1 576.1 L436.4 580.7 L444 586.2 L450.9 592.7 L456.9 599.9 L461.9 607.9 L465.9 616.4 L468.8 625.3 L470.6 634.6 L471.2 644",
+          "path": "M476.5 772.2 L476.1 778.2 L475 784.1 L473.1 789.8 L470.6 795.3 L467.4 800.4 L463.5 805 L459.1 809.1 L454.2 812.7 L449 815.6 L443.4 817.8 L437.5 819.3 L431.5 820.1 L425.5 820.1 L419.5 819.3 L413.7 817.8 L408.1 815.6 L402.8 812.7 L397.9 809.1 L393.5 805 L389.7 800.4 L386.5 795.3 L383.9 789.8 L382 784.1 L380.9 778.2 L380.5 772.2 L380.9 766.1 L382 760.2 L383.9 754.5 L386.5 749 L389.7 743.9 L393.5 739.3 L397.9 735.2 L402.8 731.6 L408.1 728.7 L413.7 726.5 L419.5 725 L425.5 724.3 L431.5 724.3 L437.5 725 L443.4 726.5 L449 728.7 L454.2 731.6 L459.1 735.2 L463.5 739.3 L467.4 743.9 L470.6 749 L473.1 754.5 L475 760.2 L476.1 766.1 L476.5 772.2",
           "stroke": "trim",
           "weight": 2
         },
         {
-          "path": "M414.2 644 L414.1 646.3 L413.6 648.5 L412.9 650.6 L412 652.7 L410.8 654.6 L409.3 656.3 L407.7 657.9 L405.8 659.2 L403.9 660.3 L401.8 661.1 L399.6 661.7 L397.3 662 L395.1 662 L392.8 661.7 L390.6 661.1 L388.5 660.3 L386.6 659.2 L384.7 657.9 L383.1 656.3 L381.6 654.6 L380.4 652.7 L379.5 650.6 L378.8 648.5 L378.3 646.3 L378.2 644 L378.3 641.7 L378.8 639.5 L379.5 637.4 L380.4 635.3 L381.6 633.4 L383.1 631.7 L384.7 630.1 L386.6 628.8 L388.5 627.7 L390.6 626.9 L392.8 626.3 L395.1 626 L397.3 626 L399.6 626.3 L401.8 626.9 L403.9 627.7 L405.8 628.8 L407.7 630.1 L409.3 631.7 L410.8 633.4 L412 635.3 L412.9 637.4 L413.6 639.5 L414.1 641.7 L414.2 644",
+          "path": "M440 772.2 L439.9 773.6 L439.7 775 L439.2 776.4 L438.6 777.7 L437.8 778.9 L436.9 780 L435.9 781 L434.7 781.9 L433.4 782.6 L432.1 783.1 L430.7 783.5 L429.2 783.7 L427.8 783.7 L426.4 783.5 L425 783.1 L423.6 782.6 L422.3 781.9 L421.2 781 L420.1 780 L419.2 778.9 L418.4 777.7 L417.8 776.4 L417.4 775 L417.1 773.6 L417 772.2 L417.1 770.7 L417.4 769.3 L417.8 767.9 L418.4 766.6 L419.2 765.4 L420.1 764.3 L421.2 763.3 L422.3 762.4 L423.6 761.7 L425 761.2 L426.4 760.8 L427.8 760.7 L429.2 760.7 L430.7 760.8 L432.1 761.2 L433.4 761.7 L434.7 762.4 L435.9 763.3 L436.9 764.3 L437.8 765.4 L438.6 766.6 L439.2 767.9 L439.7 769.3 L439.9 770.7 L440 772.2",
           "stroke": "trim",
           "weight": 3
         },
         {
-          "path": "M408.2 644 L408.1 645.5 L407.8 647 L407.4 648.4 L406.7 649.8 L405.9 651.1 L404.9 652.2 L403.8 653.2 L402.6 654.1 L401.3 654.9 L399.9 655.4 L398.4 655.8 L397 656 L395.4 656 L394 655.8 L392.5 655.4 L391.1 654.9 L389.8 654.1 L388.6 653.2 L387.5 652.2 L386.5 651.1 L385.7 649.8 L385 648.4 L384.6 647 L384.3 645.5 L384.2 644 L384.3 642.5 L384.6 641 L385 639.6 L385.7 638.2 L386.5 636.9 L387.5 635.8 L388.6 634.8 L389.8 633.9 L391.1 633.1 L392.5 632.6 L394 632.2 L395.4 632 L397 632 L398.4 632.2 L399.9 632.6 L401.3 633.1 L402.6 633.9 L403.8 634.8 L404.9 635.8 L405.9 636.9 L406.7 638.2 L407.4 639.6 L407.8 641 L408.1 642.5 L408.2 644",
+          "path": "M436.2 772.2 L436.1 773.1 L436 774.1 L435.7 775 L435.3 775.9 L434.7 776.7 L434.1 777.4 L433.4 778.1 L432.6 778.6 L431.8 779.1 L430.9 779.5 L430 779.7 L429 779.8 L428 779.8 L427.1 779.7 L426.1 779.5 L425.3 779.1 L424.4 778.6 L423.6 778.1 L422.9 777.4 L422.3 776.7 L421.8 775.9 L421.4 775 L421.1 774.1 L420.9 773.1 L420.8 772.2 L420.9 771.2 L421.1 770.3 L421.4 769.3 L421.8 768.5 L422.3 767.6 L422.9 766.9 L423.6 766.2 L424.4 765.7 L425.3 765.2 L426.1 764.9 L427.1 764.6 L428 764.5 L429 764.5 L430 764.6 L430.9 764.9 L431.8 765.2 L432.6 765.7 L433.4 766.2 L434.1 766.9 L434.7 767.6 L435.3 768.5 L435.7 769.3 L436 770.3 L436.1 771.2 L436.2 772.2",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M479.2 644 L478.6 645.4 L477.2 646 L475.8 645.4 L475.2 644 L475.8 642.6 L477.2 642 L478.6 642.6 L479.2 644",
+          "path": "M481.6 772.2 L481.3 773.1 L480.4 773.4 L479.5 773.1 L479.1 772.2 L479.5 771.3 L480.4 770.9 L481.3 771.3 L481.6 772.2",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M475.2 669 L474.6 670.4 L473.2 671 L471.8 670.4 L471.2 669 L471.8 667.6 L473.2 667 L474.6 667.6 L475.2 669",
+          "path": "M479.1 788.2 L478.7 789.1 L477.8 789.5 L476.9 789.1 L476.5 788.2 L476.9 787.3 L477.8 786.9 L478.7 787.3 L479.1 788.2",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M463.7 691.6 L463.1 693 L461.7 693.6 L460.3 693 L459.7 691.6 L460.3 690.2 L461.7 689.6 L463.1 690.2 L463.7 691.6",
+          "path": "M471.7 802.6 L471.4 803.5 L470.5 803.9 L469.6 803.5 L469.2 802.6 L469.6 801.7 L470.5 801.4 L471.4 801.7 L471.7 802.6",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M445.8 709.5 L445.2 710.9 L443.8 711.5 L442.4 710.9 L441.8 709.5 L442.4 708.1 L443.8 707.5 L445.2 708.1 L445.8 709.5",
+          "path": "M460.3 814.1 L459.9 815 L459 815.4 L458.1 815 L457.7 814.1 L458.1 813.2 L459 812.8 L459.9 813.2 L460.3 814.1",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M423.2 721 L422.6 722.4 L421.2 723 L419.8 722.4 L419.2 721 L419.8 719.6 L421.2 719 L422.6 719.6 L423.2 721",
+          "path": "M445.8 821.5 L445.4 822.4 L444.5 822.7 L443.6 822.4 L443.3 821.5 L443.6 820.6 L444.5 820.2 L445.4 820.6 L445.8 821.5",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M398.2 725 L397.6 726.4 L396.2 727 L394.8 726.4 L394.2 725 L394.8 723.6 L396.2 723 L397.6 723.6 L398.2 725",
+          "path": "M429.8 824 L429.4 824.9 L428.5 825.3 L427.6 824.9 L427.2 824 L427.6 823.1 L428.5 822.7 L429.4 823.1 L429.8 824",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M373.2 721 L372.6 722.4 L371.2 723 L369.8 722.4 L369.2 721 L369.8 719.6 L371.2 719 L372.6 719.6 L373.2 721",
+          "path": "M413.8 821.5 L413.4 822.4 L412.5 822.7 L411.6 822.4 L411.2 821.5 L411.6 820.6 L412.5 820.2 L413.4 820.6 L413.8 821.5",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M350.6 709.5 L350 710.9 L348.6 711.5 L347.2 710.9 L346.6 709.5 L347.2 708.1 L348.6 707.5 L350 708.1 L350.6 709.5",
+          "path": "M399.3 814.1 L399 815 L398 815.4 L397.1 815 L396.8 814.1 L397.1 813.2 L398 812.8 L399 813.2 L399.3 814.1",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M332.7 691.6 L332.1 693 L330.7 693.6 L329.3 693 L328.7 691.6 L329.3 690.2 L330.7 689.6 L332.1 690.2 L332.7 691.6",
+          "path": "M387.9 802.6 L387.5 803.5 L386.6 803.9 L385.7 803.5 L385.3 802.6 L385.7 801.7 L386.6 801.4 L387.5 801.7 L387.9 802.6",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M321.2 669 L320.6 670.4 L319.2 671 L317.8 670.4 L317.2 669 L317.8 667.6 L319.2 667 L320.6 667.6 L321.2 669",
+          "path": "M380.5 788.2 L380.1 789.1 L379.2 789.5 L378.3 789.1 L377.9 788.2 L378.3 787.3 L379.2 786.9 L380.1 787.3 L380.5 788.2",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M317.2 644 L316.6 645.4 L315.2 646 L313.8 645.4 L313.2 644 L313.8 642.6 L315.2 642 L316.6 642.6 L317.2 644",
+          "path": "M378 772.2 L377.6 773.1 L376.7 773.4 L375.8 773.1 L375.4 772.2 L375.8 771.3 L376.7 770.9 L377.6 771.3 L378 772.2",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M321.2 619 L320.6 620.4 L319.2 621 L317.8 620.4 L317.2 619 L317.8 617.6 L319.2 617 L320.6 617.6 L321.2 619",
+          "path": "M380.5 756.1 L380.1 757 L379.2 757.4 L378.3 757 L377.9 756.1 L378.3 755.2 L379.2 754.9 L380.1 755.2 L380.5 756.1",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M332.7 596.4 L332.1 597.8 L330.7 598.4 L329.3 597.8 L328.7 596.4 L329.3 595 L330.7 594.4 L332.1 595 L332.7 596.4",
+          "path": "M387.9 741.7 L387.5 742.6 L386.6 743 L385.7 742.6 L385.3 741.7 L385.7 740.8 L386.6 740.4 L387.5 740.8 L387.9 741.7",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M350.6 578.5 L350 579.9 L348.6 580.5 L347.2 579.9 L346.6 578.5 L347.2 577.1 L348.6 576.5 L350 577.1 L350.6 578.5",
+          "path": "M399.3 730.2 L399 731.1 L398 731.5 L397.1 731.1 L396.8 730.2 L397.1 729.3 L398 728.9 L399 729.3 L399.3 730.2",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M373.2 567 L372.6 568.4 L371.2 569 L369.8 568.4 L369.2 567 L369.8 565.6 L371.2 565 L372.6 565.6 L373.2 567",
+          "path": "M413.8 722.9 L413.4 723.8 L412.5 724.1 L411.6 723.8 L411.2 722.9 L411.6 722 L412.5 721.6 L413.4 722 L413.8 722.9",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M398.2 563 L397.6 564.4 L396.2 565 L394.8 564.4 L394.2 563 L394.8 561.6 L396.2 561 L397.6 561.6 L398.2 563",
+          "path": "M429.8 720.3 L429.4 721.2 L428.5 721.6 L427.6 721.2 L427.2 720.3 L427.6 719.4 L428.5 719 L429.4 719.4 L429.8 720.3",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M423.2 567 L422.6 568.4 L421.2 569 L419.8 568.4 L419.2 567 L419.8 565.6 L421.2 565 L422.6 565.6 L423.2 567",
+          "path": "M445.8 722.9 L445.4 723.8 L444.5 724.1 L443.6 723.8 L443.3 722.9 L443.6 722 L444.5 721.6 L445.4 722 L445.8 722.9",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M445.8 578.5 L445.2 579.9 L443.8 580.5 L442.4 579.9 L441.8 578.5 L442.4 577.1 L443.8 576.5 L445.2 577.1 L445.8 578.5",
+          "path": "M460.3 730.2 L459.9 731.1 L459 731.5 L458.1 731.1 L457.7 730.2 L458.1 729.3 L459 728.9 L459.9 729.3 L460.3 730.2",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M463.7 596.4 L463.1 597.8 L461.7 598.4 L460.3 597.8 L459.7 596.4 L460.3 595 L461.7 594.4 L463.1 595 L463.7 596.4",
+          "path": "M471.7 741.7 L471.4 742.6 L470.5 743 L469.6 742.6 L469.2 741.7 L469.6 740.8 L470.5 740.4 L471.4 740.8 L471.7 741.7",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
         {
-          "path": "M475.2 619 L474.6 620.4 L473.2 621 L471.8 620.4 L471.2 619 L471.8 617.6 L473.2 617 L474.6 617.6 L475.2 619",
+          "path": "M479.1 756.1 L478.7 757 L477.8 757.4 L476.9 757 L476.5 756.1 L476.9 755.2 L477.8 754.9 L478.7 755.2 L479.1 756.1",
           "stroke": "trim",
           "weight": 1,
           "fill": "trim"
         },
-        { "path": "M414.2 644 L471.2 644", "stroke": "trim", "weight": 1.5 },
-        { "path": "M408.9 656.7 L449.2 697", "stroke": "trim", "weight": 1.5 },
-        { "path": "M396.2 662 L396.2 719", "stroke": "trim", "weight": 1.5 },
-        { "path": "M383.5 656.7 L343.2 697", "stroke": "trim", "weight": 1.5 },
-        { "path": "M378.2 644 L321.2 644", "stroke": "trim", "weight": 1.5 },
-        { "path": "M383.5 631.3 L343.2 591", "stroke": "trim", "weight": 1.5 },
-        { "path": "M396.2 626 L396.2 569", "stroke": "trim", "weight": 1.5 },
-        { "path": "M408.9 631.3 L449.2 591", "stroke": "trim", "weight": 1.5 },
-        { "at": [228.2, 789], "text": "A sword", "size": 25, "italic": false },
-        { "at": [228.2, 817], "text": "for Bolli", "size": 20, "italic": true },
-        { "at": [396.2, 789], "text": "A shield", "size": 25, "italic": false },
-        { "at": [396.2, 817], "text": "for Thorleik", "size": 20, "italic": true }
+        { "path": "M440 772.2 L476.5 772.2", "stroke": "trim", "weight": 1.5 },
+        { "path": "M436.7 780.3 L462.5 806.1", "stroke": "trim", "weight": 1.5 },
+        { "path": "M428.5 783.7 L428.5 820.2", "stroke": "trim", "weight": 1.5 },
+        { "path": "M420.4 780.3 L394.6 806.1", "stroke": "trim", "weight": 1.5 },
+        { "path": "M417 772.2 L380.5 772.2", "stroke": "trim", "weight": 1.5 },
+        { "path": "M420.4 764 L394.6 738.2", "stroke": "trim", "weight": 1.5 },
+        { "path": "M428.5 760.6 L428.5 724.2", "stroke": "trim", "weight": 1.5 },
+        { "path": "M436.7 764 L462.5 738.2", "stroke": "trim", "weight": 1.5 },
+        { "at": [270.44, 864.96], "text": "A sword", "size": 16.75, "italic": false },
+        { "at": [270.44, 882.88], "text": "for Bolli", "size": 13.4, "italic": true },
+        { "at": [428.52, 864.96], "text": "A shield", "size": 16.75, "italic": false },
+        { "at": [428.52, 882.88], "text": "for Thorleik", "size": 13.4, "italic": true }
       ]
     },
     {
@@ -509,9 +1291,8 @@
       "note": "Bolli kills the man who wounded his father, then saves that man’s son.",
       "refs": [0],
       "marks": [
-        { "at": [1090, 134], "text": "Two sons at Sarp", "size": 30, "italic": false },
-        { "at": [1090, 170], "text": "Bolli kills Helgi.", "size": 23, "italic": true },
-        { "at": [1090, 199], "text": "He spares Helgi’s son Hardbien.", "size": 23, "italic": true }
+        { "at": [1230, 66], "text": "Two sons at Sarp", "size": 22, "italic": false },
+        { "at": [1230, 94], "text": "Bolli spares Hardbien.", "size": 18, "italic": true }
       ]
     }
   ]

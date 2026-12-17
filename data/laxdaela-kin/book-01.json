@@ -1,6 +1,488 @@
 {
   "title": "Laxdæla Saga",
-  "sources": ["https://www.gutenberg.org/cache/epub/17803/pg17803.txt"],
-  "limits": "Selected relatives only, from Press’s translation. The rows show family relationships. Gudrun’s final answer in LXXVIII leaves her greatest love unnamed.",
-  "routes": []
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/17803/pg17803.txt",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_V",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_VII",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XIX",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XXI",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XXVI",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XXXIII",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LI",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXVI",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXXVIII",
+    "https://sagadb.org/laxdaela_saga.is#78"
+  ],
+  "limits": "Selected kin in Press, chapters I–LXXVIII. A route follows a claim or a family story across the cards. Gudrun’s final answer leaves her greatest love unnamed. The Icelandic text of chapter 78 clarifies Gellir’s patronymic.",
+  "routes": [
+    {
+      "name": "What Unn gives away",
+      "time": "IV–XIX",
+      "note": "Two grandchildren receive land. Follow the branch where a second marriage opens a dispute over the widow’s own property.",
+      "tint": "#69527e",
+      "major": true,
+      "stops": ["Thorstein the Red", "Unn", "Thorgerd the elder", "Olaf Feilan", "Hoskuld", "Hrut", "Jorunn"],
+      "visits": [
+        {
+          "id": "land/red",
+          "place": "Thorstein the Red",
+          "label": "The Scottish settlement breaks",
+          "locator": "Press · IV · 358–370",
+          "note": "Thorstein wins a share of Scotland but is killed. His mother has a ship built in secret to take the surviving family away.",
+          "refs": [0]
+        },
+        {
+          "id": "land/unn",
+          "place": "Unn",
+          "label": "The pillars wash up",
+          "locator": "Press · V · 414–424",
+          "note": "Unn claims land in the dales and builds at the head of the bay where she finds the pillars of her high seat.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "land/dowry",
+          "place": "Thorgerd the elder",
+          "label": "A wedding portion",
+          "locator": "Press · V · 424–429",
+          "note": "Unn pays for the wedding and gives the entire dale as Thorgerd’s dowry. The couple make their home south of the Salmon-river.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "land/feilan",
+          "place": "Olaf Feilan",
+          "label": "A wedding and a funeral",
+          "locator": "Press · VII · 509–530",
+          "note": "Unn announces the transfer in the hall. The next morning her grandson finds her dead. The same guests now honour both events.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "land/hoskuld",
+          "place": "Hoskuld",
+          "label": "Two inheritances",
+          "locator": "Press · VII–VIII · 545–553, 598–605",
+          "note": "The son who takes over Koll’s estate also keeps the whole sum his mother leaves on returning from Norway.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "land/hrut",
+          "place": "Hrut",
+          "label": "A half-share withheld",
+          "locator": "Press · VIII, XIX · 603–605, 1383–1398",
+          "note": "The narrator says half belongs to Hrut. His brother questions the second marriage, which Thorgerd arranged without consulting him.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "land/jorunn",
+          "place": "Jorunn",
+          "label": "A warning at home",
+          "locator": "Press · XIX · 1431–1467",
+          "note": "Jorunn urges Hoskuld to make an honourable offer while he can. Their friends bring the half-brothers to terms. No final figure is given.",
+          "refs": [0, 3]
+        }
+      ],
+      "refs": [0, 1, 2, 3]
+    },
+    {
+      "name": "Two rings and a foster son",
+      "time": "XIII–XXVIII",
+      "note": "Olaf’s standing changes twice. In Ireland his mother’s ring proves descent. In Iceland a different ring provokes his half-brother.",
+      "tint": "#7e4920",
+      "major": true,
+      "stops": ["Melkorka", "Myrkjartan", "Hoskuld", "Bard", "Thorliek", "Olaf Peacock", "Bolli Thorliekson"],
+      "visits": [
+        {
+          "id": "gifts/melkorka",
+          "place": "Melkorka",
+          "label": "A language and three objects",
+          "locator": "Press · XIII, XX · 890–901, 1551–1560",
+          "note": "Melkorka sends her Irish-speaking son away carrying a ring for the king and a knife and belt for the woman who raised her.",
+          "refs": [0]
+        },
+        {
+          "id": "gifts/king",
+          "place": "Myrkjartan",
+          "label": "An offer at the assembly",
+          "locator": "Press · XXI · 1728–1739, 1766–1779",
+          "note": "The ring and family likeness convince Myrkjartan. Olaf declines the succession, fearing how his uncles would react after the king dies.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "gifts/hoskuld",
+          "place": "Hoskuld",
+          "label": "A proposed third",
+          "locator": "Press · XXVI · 2139–2149",
+          "note": "Hoskuld asks the sons born in wedlock to let Olaf share equally in their inheritance.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "gifts/bard",
+          "place": "Bard",
+          "label": "One brother agrees",
+          "locator": "Press · XXVI · 2148–2151, 2166–2169",
+          "note": "Bard expects honour from a wealthier Olaf. Even after the argument he repeats that he will follow his father’s wishes.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "gifts/thorliek",
+          "place": "Thorliek",
+          "label": "Consent with a limit",
+          "locator": "Press · XXVI · 2150–2165",
+          "note": "Thorliek rejects the equal division but accepts a gift of twelve ounces. Hoskuld produces Hakon’s ring and the sword with gold on it.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "gifts/olaf",
+          "place": "Olaf Peacock",
+          "label": "The counteroffer",
+          "locator": "Press · XXVII · 2230–2236",
+          "note": "Olaf keeps the heirlooms but offers to raise Thorliek’s son. He invokes the saying that the fosterer takes the lesser position.",
+          "refs": [0]
+        },
+        {
+          "id": "gifts/father",
+          "place": "Bolli Thorliekson",
+          "label": "Herdholt at three",
+          "locator": "Press · XXVII–XXVIII · 2236–2240, 2250–2253, 2290–2295",
+          "note": "Bolli enters his uncle’s house on affectionate terms. The boys whose fathers disputed the gifts become close companions.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0, 4, 5]
+    },
+    {
+      "name": "Gudrun’s four dreams",
+      "time": "XXXIII–LXXVIII",
+      "note": "Read the marriages against Gest’s predictions. The resemblance is a reading of the sequence. Gest does not name the husbands.",
+      "tint": "#657135",
+      "major": true,
+      "stops": ["Gudrun", "Thorvald", "Thord Ingunson", "Bolli Thorliekson", "Thorkell", "Bolli Bollison"],
+      "visits": [
+        {
+          "id": "marriages/gudrun",
+          "place": "Gudrun",
+          "label": "Coif, silver, gold and helmet",
+          "locator": "Press · XXXIII · 2590–2626",
+          "note": "A coif comes off by choice. A silver ring slips away, a gold one breaks and bleeds, and a heavy helmet falls into the firth. Gest sees four marriages.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "marriages/thorvald",
+          "place": "Thorvald",
+          "label": "A coif discarded",
+          "locator": "Press · XXXIII–XXXIV · 2626–2634, 2716–2725, 2733–2748",
+          "note": "The first bride has no say in the match but leaves Thorvald after two winters, taking the half her father negotiated.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "marriages/ingun",
+          "place": "Thord Ingunson",
+          "label": "Silver in the water",
+          "locator": "Press · XXXIII, XXXV · 2633–2636, 2802–2808, 2881–2893",
+          "note": "Gudrun and Thord live happily until the wreck off Skalmness. His shield, keel and body wash ashore in different places.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "marriages/father",
+          "place": "Bolli Thorliekson",
+          "label": "A broken gold ring",
+          "locator": "Press · XXXIII, XLIII, LV · 2636–2645, 3714–3738, 4832–4853",
+          "note": "Her brothers press the third match. Years later Gudrun comes back from the brook to learn what the raiders have done to Bolli.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "marriages/thorkell",
+          "place": "Thorkell",
+          "label": "The helmet in the firth",
+          "locator": "Press · XXXIII, LXXVI · 2646–2652, 6465–6475, 6492–6499",
+          "note": "The powerful fourth husband drowns within sight of land. Gudrun and their fourteen-year-old son take charge of the household.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "marriages/son",
+          "place": "Bolli Bollison",
+          "label": "An unanswered name",
+          "locator": "Press · LXXVIII · 6603–6622",
+          "note": "Bolli hears his mother assess the four men in reverse order. He presses her further, but her reply still leaves the beloved unnamed.",
+          "refs": [0, 9]
+        }
+      ],
+      "refs": [0, 6, 9]
+    },
+    {
+      "name": "Footbiter in two generations",
+      "time": "XXX–LXXVII",
+      "note": "The first transfer is narrated. We see the sword in the next generation without being told who handed it over.",
+      "tint": "#953820",
+      "major": true,
+      "stops": ["Groa", "Thured", "Giermund", "Bolli Thorliekson", "Kjartan", "Bolli Bollison"],
+      "visits": [
+        {
+          "id": "blade/groa",
+          "place": "Groa",
+          "label": "Left without support",
+          "locator": "Press · XXX · 2392–2402",
+          "note": "Giermund prepares to leave his one-year-old daughter and her mother behind without money.",
+          "refs": [0]
+        },
+        {
+          "id": "blade/thured",
+          "place": "Thured",
+          "label": "The exchange",
+          "locator": "Press · XXX · 2415–2431",
+          "note": "Thured has a hole bored in the small pursuit boat, puts the child where her husband sleeps and takes the sword from its peg.",
+          "refs": [0]
+        },
+        {
+          "id": "blade/giermund",
+          "place": "Giermund",
+          "label": "A curse from the ship",
+          "locator": "Press · XXX · 2431–2446",
+          "note": "The leaking boat turns back. His offer of money fails and he predicts that the sword will kill the relative whose loss matters most.",
+          "refs": [0]
+        },
+        {
+          "id": "blade/father",
+          "place": "Bolli Thorliekson",
+          "label": "A cousin’s gift",
+          "locator": "Press · XXX · 2446–2450",
+          "note": "Thured gives the weapon to Bolli. The narrator puts her love for this cousin on a level with her love for her brothers.",
+          "refs": [0]
+        },
+        {
+          "id": "blade/kjartan",
+          "place": "Kjartan",
+          "label": "The foster brothers part",
+          "locator": "Press · XLIX · 4411–4423",
+          "note": "When Bolli draws Footbiter the exhausted Kjartan lets his own weapons fall. Bolli holds him as he dies.",
+          "refs": [0]
+        },
+        {
+          "id": "blade/son",
+          "place": "Bolli Bollison",
+          "label": "Gold on the hilt",
+          "locator": "Press · LIX, LXIV, LXXVII · 5078–5084, 5560–5562, 6540–6546",
+          "note": "The younger Bolli carries the blade at twelve and uses it against Helgi. It reappears on his return from abroad with gold on the hilt and grip.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Whom does kinship protect?",
+      "time": "XLVI–LXIV",
+      "note": "The first judgment treats members of the same ambush differently. Later each generation chooses someone to spare.",
+      "tint": "#25625f",
+      "major": true,
+      "stops": ["Hrefna", "Kjartan", "Osvif", "Asgeir", "Olaf Peacock", "Thorgerd", "Helgi", "Hardbien"],
+      "visits": [
+        {
+          "id": "reprisal/hrefna",
+          "place": "Hrefna",
+          "label": "An accusation after the feast",
+          "locator": "Press · XLVI · 4082–4098, 4102–4116, 4129–4131",
+          "note": "When her coif vanishes, Kjartan accuses Bolli and Bolli denies theft. The account of its burning is hearsay.",
+          "refs": [0]
+        },
+        {
+          "id": "reprisal/kjartan",
+          "place": "Kjartan",
+          "label": "A sale bound in public",
+          "locator": "Press · XLVII · 4180–4215",
+          "note": "Bolli and Gudrun agree on terms at Tongue without enough people present. Kjartan forces a second sale to himself at the same price.",
+          "refs": [0]
+        },
+        {
+          "id": "reprisal/osvif",
+          "place": "Osvif",
+          "label": "Five sons ride out",
+          "locator": "Press · XLVIII, L · 4308–4323, 4497–4506",
+          "note": "All five sons join the ambush. Ospak, already outlawed, is the exception when Olaf brings charges.",
+          "refs": [0]
+        },
+        {
+          "id": "reprisal/asgeir",
+          "place": "Asgeir",
+          "label": "A child in the sentence",
+          "locator": "Press · LI · 4552–4558, 4575–4579",
+          "note": "The exile of Osvif’s sons depends on who remains alive in Kjartan’s family, including this infant. None returns.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "reprisal/olaf",
+          "place": "Olaf Peacock",
+          "label": "An armed guard",
+          "locator": "Press · L–LI · 4508–4518, 4560–4565, 4577–4585",
+          "note": "Olaf protects his foster son, orders a fine and counts on keeping the peace himself. He lives three winters longer.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "reprisal/thorgerd",
+          "place": "Thorgerd",
+          "label": "A turn at Tongue",
+          "locator": "Press · LIII · 4650–4675",
+          "note": "Kjartan’s mother takes her sons past the killer’s home. She turns back once she has called their failure to avenge him shameful.",
+          "refs": [0]
+        },
+        {
+          "id": "reprisal/helgi",
+          "place": "Helgi",
+          "label": "The blood on the scarf",
+          "locator": "Press · LV · 4832–4839, 4850–4861",
+          "note": "Helgi wipes the spear on Gudrun’s scarf and speaks of the one who will undo him. Even Halldor protests.",
+          "refs": [0]
+        },
+        {
+          "id": "reprisal/hardbien",
+          "place": "Hardbien",
+          "label": "Another son spared",
+          "locator": "Press · LXIV · 5541–5552, 5560–5571",
+          "note": "After killing Helgi, young Bolli restrains his half-brother Thord Cat. Hardbien survives despite having wounded one of the attackers.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0, 7]
+    },
+    {
+      "name": "Who keeps Tongue?",
+      "time": "LI–LXXVIII",
+      "note": "The same estate passes out of the family of Bolli and eventually returns to the household of his son.",
+      "tint": "#82541a",
+      "major": true,
+      "stops": ["Bolli Thorliekson", "Gudrun", "Thordis", "Thorleik", "Snorri", "Halldor Snorrason", "Bolli Bollison"],
+      "visits": [
+        {
+          "id": "tongue/father",
+          "place": "Bolli Thorliekson",
+          "label": "Purchase after the suit",
+          "locator": "Press · LI · 4575–4586",
+          "note": "After the settlement for Kjartan, Bolli buys Tongue on his foster father’s advice.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "tongue/gudrun",
+          "place": "Gudrun",
+          "label": "A move instead of a payment",
+          "locator": "Press · LVI · 4890–4913",
+          "note": "Gudrun wants distance from the Herdholtings. She and Snorri exchange farms the following spring. She moves to Holyfell with Osvif.",
+          "refs": [0]
+        },
+        {
+          "id": "tongue/thordis",
+          "place": "Thordis",
+          "label": "A match at home",
+          "locator": "Press · LXX · 5990–6006, 6010–6020",
+          "note": "Thordis prefers someone from her own district. Her husband stays at Tongue after the wedding and Snorri shows him exceptional favour.",
+          "refs": [0]
+        },
+        {
+          "id": "tongue/thorleik",
+          "place": "Thorleik",
+          "label": "A new advantage",
+          "locator": "Press · LXXI · 6064–6069",
+          "note": "Thorleik weighs his own service to King Olaf alongside his brother’s marriage. Together they think these ties will let them confront Olaf Peacock’s sons.",
+          "refs": [0]
+        },
+        {
+          "id": "tongue/snorri",
+          "place": "Snorri",
+          "label": "A choice before the family",
+          "locator": "Press · LXXVIII · 6569–6577",
+          "note": "The dying chieftain summons his relations and asks his son-in-law to take the manor and chieftainship.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "tongue/snorri-son",
+          "place": "Halldor Snorrason",
+          "label": "The absent son",
+          "locator": "Press · LXXVIII · 6574–6582",
+          "note": "Halldor, the son Snorri especially esteems, is out of the country. The sons accept their father’s choice.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "tongue/son",
+          "place": "Bolli Bollison",
+          "label": "The couple takes over",
+          "locator": "Press · LXXVIII · 6579–6583",
+          "note": "The narrator expressly confirms that Bolli and Thordis take over the manor after Snorri’s burial at Tongue.",
+          "refs": [0, 9]
+        }
+      ],
+      "refs": [0, 7, 9]
+    },
+    {
+      "name": "The churches at Holyfell",
+      "time": "XXXIII, LXVI–LXXVIII",
+      "note": "Gudrun has a church built. Thorkell loses a cargo for his own project, Gellir builds a church and his son takes over the estate.",
+      "tint": "#6e3860",
+      "major": true,
+      "stops": ["Osvif", "Thorkell", "Gudrun", "Herdis", "Gellir", "Thorkell Gellirson", "Thorgils", "Ari"],
+      "visits": [
+        {
+          "id": "holy/osvif",
+          "place": "Osvif",
+          "label": "One grave for two friends",
+          "locator": "Press · XXXIII, LXVI · 2658–2664, 5672–5697",
+          "note": "Gest predicted that he and Osvif would one day live closer. When the ice briefly clears, a ship brings Gest to share Osvif’s grave at Holyfell. Gudrun has already had a church built here.",
+          "refs": [0, 6, 8]
+        },
+        {
+          "id": "holy/thorkell",
+          "place": "Thorkell",
+          "label": "A building site",
+          "locator": "Press · LXX, LXXVI · 5933–5938, 6465–6475, 6495–6498",
+          "note": "Thorkell marks out the site and fetches timber from Norway. Very little of the cargo can be salvaged from the wreck.",
+          "refs": [0]
+        },
+        {
+          "id": "holy/gudrun",
+          "place": "Gudrun",
+          "label": "A household shared",
+          "locator": "Press · LXXVI · 6495–6504",
+          "note": "Gudrun shares responsibility with Gellir. The narrative turns from her loss to her nights of prayer.",
+          "refs": [0]
+        },
+        {
+          "id": "holy/herdis",
+          "place": "Herdis",
+          "label": "Beneath the boards",
+          "locator": "Press · LXXII, LXXVI · 6160–6163, 6504–6520",
+          "note": "The granddaughter Gudrun has raised dreams of a woman troubled by hot drops. Beneath the place where Gudrun kneels they find bones, a brooch and a wand.",
+          "refs": [0]
+        },
+        {
+          "id": "holy/gellir",
+          "place": "Gellir",
+          "label": "What the poet records",
+          "locator": "Press · LXXVIII · 6622–6635 · Icelandic 78, Gellir Þorkelsson",
+          "note": "The saga cites Arnor’s funeral song for Gellir’s church. The narrator then describes Gellir’s death in Denmark on the way back from Rome.",
+          "refs": [0, 9, 10]
+        },
+        {
+          "id": "holy/heir",
+          "place": "Thorkell Gellirson",
+          "label": "Word reaches Iceland",
+          "locator": "Press · LXXVIII · 6635–6641",
+          "note": "The sword Skofnung disappears on the journey. The land at Holyfell passes to Thorkell, whom the narrator praises for his learning.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "holy/thorgils",
+          "place": "Thorgils",
+          "label": "A brother lost at sea",
+          "locator": "Press · LXXVIII · 6597–6600, 6637–6640",
+          "note": "Thorgils dies young in Broadfirth. The text names his descendants before it tells of the drowning.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "holy/ari",
+          "place": "Ari",
+          "label": "A source within the family",
+          "locator": "Press · LXXVIII · 6577–6579, 6597–6600",
+          "note": "The son of Thorgils in the family list is also the authority cited for dating Snorri’s death.",
+          "refs": [0, 9]
+        }
+      ],
+      "refs": [0, 6, 8, 9, 10]
+    }
+  ]
 }

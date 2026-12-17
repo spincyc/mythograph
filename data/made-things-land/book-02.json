@@ -1,15 +1,15 @@
 {
   "title": "Precious Little Things",
   "sources": ["https://reactormag.com/wp-content/uploads/2019/12/Tor.com-Fall-2019.pdf#page=142"],
-  "limits": "Pages refer to the printed folios in Tor.com Short Fiction, Fall 2019. Tam’s climb takes a day. The year before Liat rides the lift is time spent growing up. The ride itself goes untimed.",
+  "limits": "Pages refer to the printed folios in Tor.com Short Fiction, Fall 2019. Tam’s climb takes a day. The year before Liat rides the lift is time spent growing up. The ride itself goes untimed. The council’s last proposal gives no itinerary.",
   "routes": [
     {
       "name": "Tam climbs",
       "tint": "#963b31",
       "major": true,
-      "note": "pp. 143–146 · Tam wants gold for a child he is making. The Folded Woman sees in his climb a quality she looks for in a magician.",
+      "note": "pp. 143–146 · Tam wants gold for the child he is carving. The Folded Woman sees in his climb a quality she looks for in a magician.",
       "refs": [0],
-      "stops": ["Stripped book", "Shelf"],
+      "stops": ["Stripped book", "Stone wall", "Lift shadow", "Braided line", "Right Bookend", "Shelf"],
       "visits": [
         {
           "id": "tam/book",
@@ -17,10 +17,42 @@
           "label": "The gold is gone",
           "locator": "p. 143",
           "refs": [0],
-          "note": "p. 143 · Others have already stripped the gold letters from the book. Tam digs his fingers between the stones and freezes as a platform descends past him.",
+          "note": "The fallen book once drew treasure seekers across the Tower. Its gold lettering, leather, thread and even glue are gone. Only the magicians still work the decaying paper for knowledge.",
           "links": [
             { "label": "A day on the wall", "hash": "#made-things?item=climb" }
           ]
+        },
+        {
+          "id": "tam/stone",
+          "place": "Stone wall",
+          "label": "A labourer’s hands",
+          "locator": "p. 143 · the first handholds",
+          "refs": [0],
+          "note": "On the wall Tam’s rough hands come into their own. He digs at lichen and grips the gaps between stones. The ascent will take a day."
+        },
+        {
+          "id": "tam/shadow",
+          "place": "Lift shadow",
+          "label": "Beneath the passengers",
+          "locator": "pp. 143–144 · the descending platform",
+          "refs": [0],
+          "note": "Tam holds still as the lift descends. The patchy grey stone conceals his unvarnished wood. He cannot risk looking at passengers who might sense his gaze."
+        },
+        {
+          "id": "tam/rope",
+          "place": "Braided line",
+          "label": "A second halt",
+          "locator": "p. 144 · the lift returns",
+          "refs": [0],
+          "note": "The line starts to reel in. Tam freezes again as the platform swings by with its many shadows in the light of the ever-burning candles."
+        },
+        {
+          "id": "tam/bookend",
+          "place": "Right Bookend",
+          "label": "The gargoyle",
+          "locator": "p. 144 · level with the Shelf",
+          "refs": [0],
+          "note": "A gargoyle five times Tam’s height marks his arrival at Shelf level. A Scull with a spear stands ready to lever him off the wood as soon as he hauls himself up."
         },
         {
           "id": "tam/offer",
@@ -28,7 +60,7 @@
           "label": "An unexpected price",
           "locator": "pp. 145–146",
           "refs": [0],
-          "note": "pp. 145–146 · Tam offers his labour. The Folded Woman asks him instead to send his child here to study. She gives him a shaving of gold.",
+          "note": "The Folded Woman looks down over the edge. Servants are plentiful, so Tam’s offer of labour counts for little. His determination wins a shaving of gold on condition that the child study here.",
           "links": [
             { "label": "The Folded Woman’s offer", "hash": "#made-things?item=bargain" }
           ]
@@ -39,9 +71,9 @@
       "name": "Tam and Liat ride",
       "tint": "#316760",
       "major": true,
-      "note": "pp. 146–149 · Tam fits gold to the carved body. The Source gives it life. After a year of growth, Liat goes to the Shelf with her father.",
+      "note": "pp. 148–150 · The summons brings Liat to school. During her studies she goes back to the Source to examine the power that gave her life.",
       "refs": [0],
-      "stops": ["Lift", "Shelf school"],
+      "stops": ["Lift", "Shelf school", "Source Hall", "Maker’s gaze", "Shelf school"],
       "visits": [
         {
           "id": "liat/lift",
@@ -49,7 +81,7 @@
           "label": "A child sent for",
           "locator": "pp. 147–149",
           "refs": [0],
-          "note": "pp. 147–149 · Tam names her Liat when the Source brings her to life. A year passes before they ride. Other hopefuls risk rejection. The Folded Woman has already called for Liat.",
+          "note": "Tam names her Liat when the Source brings her to life. A year passes before they ride. Other hopefuls risk rejection. The Folded Woman has already called for Liat.",
           "links": [
             { "label": "Why Liat can stay", "hash": "#made-things?item=bargain" }
           ]
@@ -60,9 +92,452 @@
           "label": "A pupil of magic",
           "locator": "pp. 148–150",
           "refs": [0],
-          "note": "pp. 148–150 · Despite the gold filigree, Liat looks poor beside the other students. By her third year of study it is Tam whose joints have warped.",
+          "note": "Even her gold filigree looks poor beside the other pupils’ finery. Liat learns the tribes’ common name in her first year. By the second, persistence has earned her grudging respect.",
           "links": [
             { "label": "What Liat learns about wealth", "hash": "#made-things?item=warning" }
+          ]
+        },
+        {
+          "id": "liat/study",
+          "place": "Source Hall",
+          "label": "Gift or accident?",
+          "locator": "pp. 149–150 · rival histories",
+          "refs": [0],
+          "note": "Liat returns several times to study the workings. Tam taught her that the Maker chose to give them perpetual life. Some Folded Ones think a mistake trapped him in a spell that slows time."
+        },
+        {
+          "id": "liat/face",
+          "place": "Maker’s gaze",
+          "label": "A forbidden view",
+          "locator": "p. 150 · the rider’s crossing",
+          "refs": [0],
+          "note": "A raven-rider carries her through the line of the Maker’s gaze. She can see the model for her own eyes, nose and mouth. The curse she has heard about fails to materialise."
+        },
+        {
+          "id": "liat/reunion",
+          "place": "Shelf school",
+          "label": "Her father calls",
+          "locator": "p. 150 · third year",
+          "refs": [0],
+          "note": "Liat’s first impulse is to hide her shame at her father’s coarse workmanship. After the Folded Woman greets him with respect she runs to him. Tam’s joints have warped and a crack runs through his face."
+        }
+      ]
+    },
+    {
+      "name": "Tam on Source-day",
+      "tint": "#8b532a",
+      "major": true,
+      "note": "pp. 146–148 · A face costs Tam a year’s labour. Life depends on how far he will venture towards the Maker before he sets his child down.",
+      "refs": [0],
+      "stops": ["Tam’s moulds", "Cart road", "Caravans", "Source Hall", "Parents’ line", "Circle", "Source floor"],
+      "visits": [
+        {
+          "id": "source/moulds",
+          "place": "Tam’s moulds",
+          "label": "The price of an expression",
+          "locator": "p. 146 · preparing the body",
+          "refs": [0],
+          "note": "Tam melts the gold and casts fine threads for the grooves he cut in advance. An Artificer from Long Clock supplied the pattern for the face in return for a year’s work."
+        },
+        {
+          "id": "source/cart",
+          "place": "Cart road",
+          "label": "A body in a handcart",
+          "locator": "p. 147 · setting out",
+          "refs": [0],
+          "note": "On Source-day he loads his work into a handcart. At first he travels among other Woodfolk of his own station."
+        },
+        {
+          "id": "source/caravans",
+          "place": "Caravans",
+          "label": "A road shared with enemies",
+          "locator": "p. 147 · the procession grows",
+          "refs": [0],
+          "note": "Tam gives way to guarded caravans. Fabrickers, Sculls and Scrimshanders join the road. For a day even enemies remember their common origin."
+        },
+        {
+          "id": "source/hall",
+          "place": "Source Hall",
+          "label": "At the sight of the Maker",
+          "locator": "p. 147 · the dropped handles",
+          "refs": [0],
+          "note": "Tam lets go of the cart and falls to his knees. The Maker stands with outstretched arms in a circle of wood and metal. Even the knob of his ankle would be beyond Tam’s reach."
+        },
+        {
+          "id": "source/courage",
+          "place": "Parents’ line",
+          "label": "The cost of going too close",
+          "locator": "pp. 147–148 · molten wax",
+          "refs": [0],
+          "note": "Parents stoop to lay their work down as their courage fails. Tam presses on. A flash and the smell of melted wax tell him that one of the Candle Lords has come too close."
+        },
+        {
+          "id": "source/edge",
+          "place": "Circle",
+          "label": "At the limit",
+          "locator": "p. 148 · silver light",
+          "refs": [0],
+          "note": "The air tightens and his feet stop. Near the bright edge of the circle he sets the body down, hoping that the magic can still reach it."
+        },
+        {
+          "id": "source/first",
+          "place": "Source floor",
+          "label": "A daughter at last",
+          "locator": "p. 148 · naming",
+          "refs": [0],
+          "note": "Tam backs away to watch. The power brushes the wooden body almost last of all. When it begins to move he gives his daughter her name."
+        }
+      ]
+    },
+    {
+      "name": "Liat and the Fabricker",
+      "tint": "#316760",
+      "major": true,
+      "note": "pp. 150–152 · A one-eyed Fabricker brings news too frightening to name. Liat volunteers to see what lies outside.",
+      "refs": [0],
+      "stops": ["Shelf school", "Upper halls", "Bed", "Window", "Foot of the Tower", "Landing", "Undergrowth", "Tussock"],
+      "visits": [
+        {
+          "id": "flight/news",
+          "place": "Shelf school",
+          "label": "The rider’s warning",
+          "locator": "pp. 150–151 · the volunteer",
+          "refs": [0],
+          "note": "Mist soaks the cloth messenger. He fears a curse if he names what he has seen. Of the magicians who volunteer, the Folded Ones choose Liat."
+        },
+        {
+          "id": "flight/halls",
+          "place": "Upper halls",
+          "label": "An extra passenger",
+          "locator": "p. 151 · mounting the raven",
+          "refs": [0],
+          "note": "The rider persuades his bird to bear both their weights. It climbs through the halls towards the highest room. For Liat each wingbeat brings a new sense of freedom."
+        },
+        {
+          "id": "flight/bed",
+          "place": "Bed",
+          "label": "Patterns for children",
+          "locator": "p. 151 · highest chamber",
+          "refs": [0],
+          "note": "Below the riders lies the Bed. The holes in the sheets show where Fabrickers have cut out the shapes of their children."
+        },
+        {
+          "id": "flight/window",
+          "place": "Window",
+          "label": "Past the sill",
+          "locator": "p. 151 · the open window",
+          "refs": [0],
+          "note": "The rider coils his lower body round the saddle. Tied behind him, Liat feels the wind catch at her as they pass from the highest chamber into open sky."
+        },
+        {
+          "id": "flight/door",
+          "place": "Foot of the Tower",
+          "label": "Three figures below",
+          "locator": "p. 151 · descent",
+          "refs": [0],
+          "note": "From above she can see the magic guarding a door of wood and brass. By the fire sit three beings on the scale of the Maker. Like him they are flesh."
+        },
+        {
+          "id": "flight/landing",
+          "place": "Landing",
+          "label": "Two measures of safety",
+          "locator": "pp. 151–152 · landing",
+          "refs": [0],
+          "note": "The rider sets down as near as he dares. What looks a great distance to Liat is close enough for a seated giant to reach her."
+        },
+        {
+          "id": "flight/cover",
+          "place": "Undergrowth",
+          "label": "On her own feet",
+          "locator": "p. 152 · following the glow",
+          "refs": [0],
+          "note": "Liat unties herself and drops into cover. She skirts beetles and centipedes on her way towards the light."
+        },
+        {
+          "id": "flight/voices",
+          "place": "Tussock",
+          "label": "A familiar language",
+          "locator": "p. 152 · the voices resolve",
+          "refs": [0],
+          "note": "From a clump of grass Liat begins to pick words out of the thunder. The visitors speak the Maker’s language, which is her own."
+        }
+      ]
+    },
+    {
+      "name": "Liat in the camp",
+      "tint": "#695180",
+      "major": true,
+      "note": "pp. 152–154 · The scout follows a sentry’s blind spot to a sleeping giant’s purse. She leaves before anyone can see her.",
+      "refs": [0],
+      "stops": [
+        "Tussock", "Open ground", "Mouse Face", "Steel Hat", "Belt pouch", "Steel Hat’s feet", "Red Coat",
+        "Landing", "Shelf school"
+      ],
+      "visits": [
+        {
+          "id": "spy/watch",
+          "place": "Tussock",
+          "label": "Three names",
+          "locator": "p. 152 · planning the next attempt",
+          "refs": [0],
+          "note": "Red Coat plans to try Isomon’s Compass on the wards. Steel Hat favours an axe. Mouse Face doubts the tower belonged to Arcantel and gets the first watch."
+        },
+        {
+          "id": "spy/leaf",
+          "place": "Open ground",
+          "label": "Like a dry leaf",
+          "locator": "p. 153 · the veil",
+          "refs": [0],
+          "note": "She uses just enough magic to dull sight, scent and sound. A more powerful veil might itself give her away. Her erratic movements imitate windblown litter."
+        },
+        {
+          "id": "spy/sentry",
+          "place": "Mouse Face",
+          "label": "In the sentry’s shadow",
+          "locator": "p. 153 · back to the fire",
+          "refs": [0],
+          "note": "Mouse Face watches for animals large enough to endanger the giants. Liat moves through the shadow cast by the sentry’s own body."
+        },
+        {
+          "id": "spy/ring",
+          "place": "Steel Hat",
+          "label": "A fortune on one finger",
+          "locator": "p. 153 · the helmet and ring",
+          "refs": [0],
+          "note": "The sleeping giant’s helmet alone could supply the Sculls with metal. A single ring makes Liat’s precious gilding seem pitiful.",
+          "links": [
+            { "label": "What gold cost Tam", "hash": "#made-things?item=climb" }
+          ]
+        },
+        {
+          "id": "spy/pouch",
+          "place": "Belt pouch",
+          "label": "The cut",
+          "locator": "p. 153 · the shard of glass",
+          "refs": [0],
+          "note": "Using Steel Hat’s sleeping body to screen her from the fire and Red Coat, Liat cuts the bag at the giant’s waist. Inside are gold discs like those on the Shelf. She recoils.",
+          "links": [
+            { "label": "Steel Hat’s loss", "hash": "#made-things?item=coin" }
+          ]
+        },
+        {
+          "id": "spy/feet",
+          "place": "Steel Hat’s feet",
+          "label": "Round the sleeper",
+          "locator": "p. 153 · Steel Hat’s feet",
+          "refs": [0],
+          "note": "Liat trembles at every joint. To approach the other magician she makes her way round Steel Hat’s mountainous feet."
+        },
+        {
+          "id": "spy/contact",
+          "place": "Red Coat",
+          "label": "Almost a greeting",
+          "locator": "pp. 153–154 · face to face",
+          "refs": [0],
+          "note": "Red Coat faces her in sleep. The giant’s features are too mobile for her to read. She wants to greet a fellow magician, but the decision belongs to all her people."
+        },
+        {
+          "id": "spy/raven",
+          "place": "Landing",
+          "label": "Back to the bird",
+          "locator": "p. 154 · breaking off",
+          "refs": [0],
+          "note": "Liat runs to the waiting raven and rider. She has gathered enough to report without making the giants aware of their hosts."
+        },
+        {
+          "id": "spy/report",
+          "place": "Shelf school",
+          "label": "The rider backs her account",
+          "locator": "p. 154 · report to the magicians",
+          "refs": [0],
+          "note": "Some listeners call her a liar. The Fabricker can vouch for much of her report, though only Liat went among the sleeping giants."
+        }
+      ]
+    },
+    {
+      "name": "Riders of the Tower",
+      "tint": "#354958",
+      "major": true,
+      "note": "pp. 154–155 · Warnings move both down and up the Tower. To decide on a welcome the magicians have to bring every tribe to Shelf Hall.",
+      "refs": [0],
+      "stops": ["Shelf school", "Base", "Shelf school", "Tribal halls", "Council floor"],
+      "visits": [
+        {
+          "id": "alarm/dispatch",
+          "place": "Shelf school",
+          "label": "A door nobody uses",
+          "locator": "p. 154 · Liat considers the door",
+          "refs": [0],
+          "note": "The magicians speculate about the world outside. Liat remembers the attempt to open the door. Her people have always relied on ravens for their journeys beyond the walls."
+        },
+        {
+          "id": "alarm/down",
+          "place": "Base",
+          "label": "Two warnings meet",
+          "locator": "p. 154 · message to the lower tribes",
+          "refs": [0],
+          "note": "A rider goes down to warn the tribes of the Base and Cellar. Messengers from below have already begun climbing the Steps to alert the upper storeys."
+        },
+        {
+          "id": "alarm/return",
+          "place": "Shelf school",
+          "label": "An urgent return",
+          "locator": "p. 154 · the raven comes back",
+          "refs": [0],
+          "note": "The first bird returns quickly. The Folded Ones and the other magicians summon every rider willing to answer them."
+        },
+        {
+          "id": "alarm/tribes",
+          "place": "Tribal halls",
+          "label": "Beyond the magicians",
+          "locator": "p. 154 · the general summons",
+          "refs": [0],
+          "note": "The messengers fan out to gather leaders and advisers from every hall. The marked hall stands for many destinations, with no order of calls implied."
+        },
+        {
+          "id": "alarm/floor",
+          "place": "Council floor",
+          "label": "Below the Shelf",
+          "locator": "pp. 154–156 · the first council",
+          "refs": [0],
+          "note": "The birds bring delegates of a hundred tribes to the floor of Shelf Hall. The council plans to welcome the visitors on the Steps where some extra height might help."
+        }
+      ]
+    },
+    {
+      "name": "Liat’s second reconnaissance",
+      "tint": "#225d71",
+      "major": true,
+      "note": "p. 156 · While the leaders compete for a place in the delegation, Liat looks first at the Maker and then at his living kin.",
+      "refs": [0],
+      "stops": ["Source Hall", "Maker’s gaze", "Campfire", "Window", "Council floor"],
+      "visits": [
+        {
+          "id": "watch/source",
+          "place": "Source Hall",
+          "label": "An independent inquiry",
+          "locator": "p. 156 · leaving the debate to others",
+          "refs": [0],
+          "note": "Liat takes a raven to the Source while the council is deciding how to impress its visitors. She has a question of her own about the welcome they might receive."
+        },
+        {
+          "id": "watch/maker",
+          "place": "Maker’s gaze",
+          "label": "No smile",
+          "locator": "p. 156 · a second look",
+          "refs": [0],
+          "note": "Flying past the Maker’s stern expression, she wonders why he left his children no smile if he knew of them."
+        },
+        {
+          "id": "watch/loss",
+          "place": "Campfire",
+          "label": "Only one coin",
+          "locator": "p. 156 · the second watch",
+          "refs": [0],
+          "note": "A rider takes her down to watch the giants. Mouse Face returns with rabbits. Steel Hat has found the cut and complains of a lost coin. Red Coat expects more treasure inside.",
+          "links": [
+            { "label": "The value of a coin", "hash": "#made-things?item=coin" }
+          ]
+        },
+        {
+          "id": "watch/horizon",
+          "place": "Window",
+          "label": "How far does their world go?",
+          "locator": "p. 156 · the windowsill",
+          "refs": [0],
+          "note": "Back in the high halls she looks across a wooded mountainside. To a whole nation of such beings, her world could amount to a tower among a handful of trees."
+        },
+        {
+          "id": "watch/council",
+          "place": "Council floor",
+          "label": "A landing among the grandees",
+          "locator": "p. 156 · interruption",
+          "refs": [0],
+          "note": "She flies into the council still in session. The raven’s wingbeats scatter the finely finished leaders before she demands a hearing.",
+          "links": [
+            { "label": "The case against a welcome", "hash": "#made-things?item=warning" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Red Coat and companions",
+      "tint": "#963b31",
+      "major": true,
+      "note": "pp. 155–158 · Red Coat finds a way through the ward. Enough power remains in the walls and floor for the Tower’s magicians to turn it on the intruders.",
+      "refs": [0],
+      "stops": ["Tower door", "Base", "Steps"],
+      "visits": [
+        {
+          "id": "entry/ward",
+          "place": "Tower door",
+          "label": "A gap in the ward",
+          "locator": "pp. 155–157 · the breach",
+          "refs": [0],
+          "note": "The observers can see Red Coat unravelling the ward by degrees. The day after Liat’s interruption the magician opens a way through and leads the other two inside."
+        },
+        {
+          "id": "entry/base",
+          "place": "Base",
+          "label": "Evidence of habitation",
+          "locator": "p. 157 · Fizzard’s Diviner",
+          "refs": [0],
+          "note": "The instrument detects a mass of magic above. Mouse Face notices that candles are still burning here. Red Coat thinks an old enchantment could keep them lit."
+        },
+        {
+          "id": "entry/steps",
+          "place": "Steps",
+          "label": "A welcome withheld",
+          "locator": "pp. 157–158 · the approach to the stairs",
+          "refs": [0],
+          "note": "The three head towards the stairs where the council had planned a reception. The magicians are hiding. Red Coat senses the danger too late and Mouse Face tries to turn back."
+        }
+      ]
+    },
+    {
+      "name": "Liat and the hidden magicians",
+      "tint": "#8d5637",
+      "major": true,
+      "note": "pp. 157–159 · A shaving of gold and a lost coin change the fate of the Tower. The survivors consider how they could raise children far from the Source.",
+      "refs": [0],
+      "stops": ["Candle shadow", "Base", "Abandoned gear", "Second council"],
+      "visits": [
+        {
+          "id": "ward/candle",
+          "place": "Candle shadow",
+          "label": "The price of trust",
+          "locator": "pp. 157–158 · the Casket of the Hoard",
+          "refs": [0],
+          "note": "Crouching with the magicians, Liat recalls the casket beside the Left Bookend. Its entire contents could fit in Steel Hat’s hands. Tam risked death for a shaving from one coin.",
+          "links": [
+            { "label": "Why Liat changed her mind", "hash": "#made-things?item=warning" }
+          ]
+        },
+        {
+          "id": "ward/web",
+          "place": "Base",
+          "label": "The ward turns inward",
+          "locator": "p. 158 · the discharge",
+          "refs": [0],
+          "note": "Working together from hiding, the magicians draw the force of the damaged ward through the hall. The white fire consumes all three giants and even the small animals living here."
+        },
+        {
+          "id": "ward/gear",
+          "place": "Abandoned gear",
+          "label": "What the fire spared",
+          "locator": "p. 158 · emerging from cover",
+          "refs": [0],
+          "note": "The Homunculi emerge unharmed to inspect the scene. The visitors’ gear has also survived intact. Its stores of magic give Liat another way to think about the Source."
+        },
+        {
+          "id": "ward/council",
+          "place": "Second council",
+          "label": "An outward proposal",
+          "locator": "pp. 158–159 · the next day",
+          "refs": [0],
+          "note": "Liat proposes colonies around charged devices and new sources of power to carry by raven. She wants to learn the giants’ ways in secret and gather enough strength to offer peace. The meeting room goes unnamed.",
+          "links": [
+            { "label": "Liat’s closing proposal", "hash": "#made-things?item=council" }
           ]
         }
       ]

@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 167 | 592 | 227 | 210 | 155 | 249 | 184 |
+| Current inventory | 759 | 172 | 587 | 223 | 209 | 155 | 249 | 184 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 393 | 17 | 27 | 1 | 20 | 10 |
+| Current inventory | 387 | 16 | 26 | 1 | 20 | 11 |
 
 ## Family medians
 
@@ -29,7 +29,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 11 | 64 | 0 | 0 | 10 | 10 |
+| land | Current inventory | 172 | 11 | 65 | 0 | 0 | 10 | 10 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-134 sheets in 30 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+141 sheets in 33 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -106,6 +106,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `kalevala-kin` | 0 → 6 | 0 → 43 | 0 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
 | `kalevala-lid` | 0 | 0 | 0 | 46 → 56 | 0 | 1 → 7 | 0 | 0 | 0 | P1 |
 | `kalevala-timeline` | 1 → 8 | 20 → 94 | 20 → 72 | 0 | 0 | 1 → 18 | 0 | 0 | 0 | Pass |
+| `laxdaela` | 0 | 0 | 0 | 105 → 56 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
+| `laxdaela-kin` | 0 → 7 | 0 → 49 | 0 | 0 | 0 | 1 → 11 | 0 | 0 | 0 | Pass |
+| `laxdaela-land` | 3 → 12 | 14 → 62 | 0 | 0 | 0 → 8 | 1 → 14 | 11 → 50 | 279 → 848 | 0 | Pass |
 | `low-town` | 1 → 15 | 5 → 116 | 0 | 0 | 0 | 2 → 64 | 4 → 95 | 172 → 835 | 0 | Pass |
 | `low-town-alleys` | 0 | 0 | 0 | 81 → 88 | 0 | 2 → 12 | 0 | 0 | 0 | Pass |
 | `low-town-return` | 1 → 8 | 6 → 62 | 0 | 0 | 0 | 1 → 11 | 5 → 41 | 238 → 355 | 0 | P1 |
@@ -175,6 +178,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `chickamauga-land` | 1 → 8 | 12 → 66 | 0 | 0 | 1 | 1 → 7 | 11 → 53 | 361 → 414 | 0 | Pass |
 | `jataka-tales` | 0 | 0 | 0 | 79 → 88 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
 | `jataka-tales-pond` | 1 → 8 | 3 → 45 | 0 | 0 | 0 | 1 → 5 | 1 → 25 | 214 → 516 | 0 | Pass |
+| `kojiki` | 0 | 0 | 0 | 65 → 85 | 0 | 3 → 8 | 0 | 0 | 0 | Pass |
+| `kojiki-land` | 2 → 17 | 8 → 98 | 0 | 0 | 0 | 2 → 41 | 6 → 81 | 283 → 643 | 0 | Pass |
+| `made-things` | 0 | 0 | 0 | 113 | 0 | 8 → 9 | 0 | 0 | 0 | Pass |
+| `made-things-land` | 3 → 13 | 6 → 72 | 0 | 0 | 0 | 2 → 6 | 3 → 57 | 337 → 830 | 0 | P1 |
 | `broken-empire-solomon` | 0 | 0 | 0 | 102 → 107 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
 | `echoes-of-the-fall-basin` | 1 → 9 | 5 → 49 | 0 | 0 | 3 → 7 | 1 → 18 | 4 → 32 | 228 → 244 | 0 | Pass |
 | `echoes-of-the-fall-basin-farewells` | 0 | 0 | 0 | 34 → 56 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |

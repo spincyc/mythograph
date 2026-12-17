@@ -260,13 +260,13 @@ Checks [1 retain · partial](../../research/verification-v7/tchaikovsky.md#made-
 
 **Why does Rosso ask about the golem’s weight while Arc worries about its danger?**
 
-Preview passages confirm the palace entry and the golem’s discovery. Publishers Weekly supplies the delegation’s purpose and the danger beneath the city. Tchaikovsky distinguishes Coppelia’s puppetry from the origins of her companions.
+Rosso sees a problem of transport. Arc belongs to a colony that needs magic to give life to new bodies. Tef explains in chapter 2 why the survival of their people may depend on settlements far from the Tower.
 
 **Records** · Record each assessment by speaker, subject, passage order and witness. Give Tef and Arc separate identities linked to one delegation.
 
-**Design** · Centre a single golem between two columns headed Weight and Danger. Place Rosso’s question and Arc’s later assessment on successive lines. Put the delegation’s reported aim of increasing its people’s numbers in a shaded margin beside Arc. Hide review evidence while keeping both assessments and their passage numbers aligned.
+**Design** · Centre a single golem between two columns headed Weight and Danger. Place Rosso’s question and Arc’s later assessment on successive lines. Use the shaded margin for Tef’s account of the colony in chapter 2. A dashed link adds the reviewer’s description of the delegation.
 
-**Try it** · With reviews hidden, PT55 and PT61 still show the same golem. No line connects the palace cellars to the underground danger.
+**Try it** · Select Tef to learn why the colony needs magic. Select the golem to compare PT55 with PT61. The route from the palace cellars to the underground danger remains open.
 
 **Development and transformation** · A reviewer describes a father waiting for the daughter he fashioned to awaken. Draw a short sequence from crafting a body to awaiting animation, leaving the outcome open. One family’s wait gives no standard duration for this stage. [Books, Bones & Buffy · Made Things review, the father awaiting his daughter’s awakening](https://booksbonesbuffy.com/2019/11/11/made-things-by-adrian-tchaikovsky-review/)
 

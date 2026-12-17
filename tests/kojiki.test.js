@@ -20,7 +20,11 @@ test("Kojiki IX · only the two voices cross the stone", () => {
   assert.ok(exchanges[0].via[0][1] < y && y < exchanges[1].via[0][1]);
   assert.deepEqual(flight.stops, ["Palace door", "Inner room", "Grapes", "Shoots", "Three peaches"]);
   assert.match(byId.wish.note, /wishes to go/);
-  assert.deepEqual(plan.books[0].routes.map(r => r.name), ["Izanagi", "Amaterasu"]);
+  assert.deepEqual(plan.books[0].routes.map(r => r.name), [
+    "Izanagi", "Amaterasu", "Susanoo", "Ōkuninushi", "Fire-Subside",
+    "Jim-mu", "Homu-chi-wake", "Yamato-take", "The white bird", "Jin-gō and the heir", "The red jewel",
+    "Nin-toku", "Iha-no-hime", "Medori and Hayabusa-wake", "Ohoke and Woke", "Oki-me", "Three reigns",
+  ]);
   assert.ok(!Object.hasOwn(plan.places.settlements, "Nether Distant Land"));
 });
 
@@ -38,23 +42,32 @@ test("Kojiki XVI · the rope follows the hand and precedes the return of light",
   assert.equal(panels.y.length, 1);
   for (const route of [flight, emerging]) for (const place of route.stops) {
     const [x, y] = plan.places.settlements[place];
-    assert.equal(y < panels.y[0], route === flight);
-    assert.ok(x < 897, "The walk must stop before the separate picture of the barrier");
+    assert.ok(y < panels.y[0] && x < panels.x[0]);
+    assert.equal(y < plan.places.regions["The heavenly rock dwelling"][1], route === flight);
+    assert.ok(x < 441, "The walk must stop before the separate picture of the barrier");
   }
 });
 
 test("Kojiki · follow each visit to the same passage in Chamberlain", () => {
   const reader = loadReader();
   for (const mark of marks) {
-    const [section] = mark.locator.match(/\b[IXV]+\b/);
-    const n = { IX: 9, XII: 12, XVI: 16 }[section];
+    const section = mark.locator.split(" · ")[1];
+    const n = { IX: 9, XII: 12, XVI: 16, XXIII: 23, XLII: 42, LXXII: 72, CXXIV: 124, CLXIV: 164 }[section];
     assert.ok(board.geography.sources[mark.refs[0]].endsWith("/Section_" + n));
     checkRoute(reader, board, "#kojiki?item=" + mark.id, mark.id);
   }
-  for (const route of [flight, emerging]) {
+  for (const route of plan.books[0].routes) {
+    assert.deepEqual([...new Set(route.visits.flatMap(v => v.refs))], route.refs);
     for (const visit of route.visits) {
       assert.ok(visit.note && visit.locator);
-      assert.deepEqual(visit.refs, route.refs);
+      if (route.refs.length === 1) assert.deepEqual(visit.refs, route.refs);
+      assert.equal(visit.refs.length, 1);
+      const section = visit.locator.split(" · ").at(-2);
+      const number = plan.books[0].sources[visit.refs[0]].split("_").at(-1);
+      const values = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+      const n = [...section].reduce((total, c, i) => total +
+        (values[c] < values[section[i + 1]] ? -values[c] : values[c]), 0);
+      assert.equal(n, Number(number), visit.id);
       for (const { hash } of visit.links || []) {
         const { params } = reader.parseHashRoute(hash);
         checkRoute(reader, board, hash, params.item);
@@ -65,4 +78,17 @@ test("Kojiki · follow each visit to the same passage in Chamberlain", () => {
   const { params } = reader.parseHashRoute("#kojiki-land?visit=kojiki%2Foutside");
   const { route, index } = reader.findVisit(plan, params.visit);
   assert.equal(route.visits[index].links[0].hash, "#kojiki?item=rope");
+});
+
+test("Kojiki · the later notices keep the two transfers separate", () => {
+  const last = plan.books[0].routes.at(-1);
+  const legs = plan.passages.filter(p => last.stops.includes(p.from));
+  assert.equal(legs.length, last.stops.length - 1);
+  assert.deepEqual(legs.filter(p => !p.break).map(p => [p.from, p.to]), [
+    ["Lake Ihare", "Middle tomb"], ["Ohonu", "Great tomb"],
+  ]);
+  assert.match(last.visits.at(-1).locator, /volume III · CLXXX/);
+  assert.match(last.visits.at(-1).note, /Shinaga/);
+  assert.ok(plan.passages.some(p => p.from === "Harima" && p.to === "Furnace" && p.break));
+  assert.ok(plan.passages.some(p => p.from === "Naniha" && p.to === "The passage" && p.break));
 });

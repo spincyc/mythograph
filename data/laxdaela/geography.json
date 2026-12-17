@@ -1,14 +1,30 @@
 {
   "chart": "diagram",
-  "note": "Read the three deaths across the top. The sword between the shields is Footbiter, carried by both Bollis. Open either shield’s claims to compare Snorri’s reckoning with the son’s. The bottom line follows the father’s case from offer to payment. The shields frame the speakers’ arguments. Their designs are imagined.",
-  "sources": ["https://www.gutenberg.org/cache/epub/17803/pg17803.txt"],
+  "note": "Read the three deaths across the top. Names on the arrows identify who urges or advises the next attack. The sword between the shields is Footbiter, carried by both Bollis. Each shield pairs an argument at Tongue with an earlier scene below. Select the blade for the killings and the grip for Bolli’s return. The bottom line follows the father’s case from offer to payment. The shield designs are imagined.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/17803/pg17803.txt",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XXX",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_XLIX",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LIV",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LV",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LIX",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXI",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXIV",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXVII",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXXI",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXXV",
+    "https://www.gutenberg.org/files/17803/17803-h/17803-h.htm#Chap_LXXVII"
+  ],
   "archetype": "board",
   "cartouche": [226, 110],
   "subtitle": "Whose death did Helgi’s fine settle?",
   "spec": [
-    { "mark": "text", "at": [890, 56], "text": "Three deaths", "size": 19, "style": "heading", "tint": "ink" },
-    { "mark": "rule", "points": [[463,50], [757,50]], "weight": 1.4, "tint": "ink" },
-    { "mark": "rule", "points": [[1023,50], [1345,50]], "weight": 1.4, "tint": "ink" },
+    { "mark": "text", "at": [890, 44], "text": "Three deaths", "size": 19, "style": "heading", "tint": "ink" },
+    { "mark": "rule", "points": [[463,38], [757,38]], "weight": 1.4, "tint": "ink" },
+    { "mark": "rule", "points": [[1023,38], [1345,38]], "weight": 1.4, "tint": "ink" },
+    { "mark": "text", "at": [559, 76], "text": "XLIX", "size": 15, "style": "caption", "tint": "ink" },
+    { "mark": "text", "at": [889, 76], "text": "LV", "size": 15, "style": "caption", "tint": "ink" },
+    { "mark": "text", "at": [1222, 76], "text": "LXIV", "size": 15, "style": "caption", "tint": "ink" },
     {
       "mark": "card",
       "id": "kjartan",
@@ -19,7 +35,7 @@
       "size": 30,
       "locator": "Press · XLIX–LI · 4411–4423, 4508–4518, 4552–4565",
       "note": "Kjartan drops his weapons. Bolli kills him and holds him as he dies. Olaf sends men to guard his son’s killer at Laugar and orders Bolli to pay a fine. We hear the order but never see him pay.",
-      "refs": [0]
+      "refs": [0, 2]
     },
     {
       "mark": "card",
@@ -31,7 +47,7 @@
       "size": 30,
       "locator": "Press · LIV–LV · 4740–4751, 4832–4849",
       "note": "Thorgerd wants a life for Kjartan. At the dairy Helgi drives a spear through Bolli’s shield and body. Steinthor Olafson strikes the last blow with an axe.",
-      "refs": [0]
+      "refs": [0, 3, 4]
     },
     {
       "mark": "card",
@@ -43,7 +59,7 @@
       "size": 30,
       "locator": "Press · LVI, LIX, LXIV · 4904–4913, 5078–5084, 5560–5571",
       "note": "Gudrun’s son Bolli is born the winter after the raid. He bears his father’s name and carries his sword. He kills Helgi at Sarp and stops Thord from harming Helgi’s son Hardbien.",
-      "refs": [0]
+      "refs": [0, 5, 7]
     },
     {
       "mark": "link",
@@ -53,9 +69,12 @@
       "to": "father",
       "weight": 2,
       "arrow": "end",
-      "locator": "Press · LIV · 4737–4751",
-      "note": "Kjartan’s mother joins the raid from Herdholt. For her, the loss of Kjartan calls for Bolli’s life.",
-      "refs": [0]
+      "locator": "Press · LIII–LIV · 4650–4675, 4737–4751",
+      "note": "Thorgerd tells her sons to turn back at Tongue once she has reminded them who lives there. She joins the raid from Herdholt. For her, the loss of Kjartan calls for Bolli’s life.",
+      "refs": [0, 3],
+      "label": "Thorgerd",
+      "size": 15,
+      "side": "above"
     },
     {
       "mark": "link",
@@ -67,8 +86,13 @@
       "arrow": "end",
       "locator": "Press · LIX · 5094–5118",
       "note": "Gudrun wants revenge on Olaf’s sons. Snorri steers her away from such close kin and names Helgi among the men who dealt her husband his death.",
-      "refs": [0]
+      "refs": [0, 5],
+      "label": "Snorri",
+      "size": 15,
+      "side": "above"
     },
+    { "mark": "text", "at": [716, 141], "text": "urges", "size": 15, "style": "caption", "tint": "ink" },
+    { "mark": "text", "at": [1063, 141], "text": "advises", "size": 15, "style": "caption", "tint": "ink" },
     {
       "mark": "rule",
       "points": [
@@ -157,37 +181,9 @@
       "weight": 2,
       "tint": "teal"
     },
-    { "mark": "dot", "at": [599, 468], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [592.7, 524.3], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [573.9, 577.8], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [543.8, 625.7], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [503.7, 665.8], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [455.8, 695.9], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [402.3, 714.7], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [346, 721], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [289.7, 714.7], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [236.2, 695.9], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [188.3, 665.8], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [148.2, 625.7], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [118.1, 577.8], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [99.3, 524.3], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [93, 468], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [99.3, 411.7], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [118.1, 358.2], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [148.2, 310.3], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [188.3, 270.2], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [236.2, 240.1], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [289.7, 221.3], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [346, 215], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [402.3, 221.3], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [455.8, 240.1], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [503.7, 270.2], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [543.8, 310.3], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [573.9, 358.2], "r": 4.2, "shape": "diamond", "tint": "teal" },
-    { "mark": "dot", "at": [592.7, 411.7], "r": 4.2, "shape": "diamond", "tint": "teal" },
     { "mark": "text", "at": [346, 310], "text": "Snorri", "size": 24, "style": "heading", "tint": "teal" },
     { "mark": "rule", "points": [[203,330], [489,330]], "weight": 1.5, "tint": "teal" },
-    { "mark": "text", "at": [346, 650], "text": "Tongue · LXXI", "size": 19, "style": "caption", "tint": "teal" },
+    { "mark": "text", "at": [346, 269], "text": "Tongue · LXXI", "size": 17, "style": "caption", "tint": "teal" },
     {
       "mark": "rule",
       "points": [
@@ -276,37 +272,35 @@
       "weight": 2,
       "tint": "red"
     },
-    { "mark": "dot", "at": [1307, 468], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1300.7, 524.3], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1281.9, 577.8], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1251.8, 625.7], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1211.7, 665.8], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1163.8, 695.9], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1110.3, 714.7], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1054, 721], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [997.7, 714.7], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [944.2, 695.9], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [896.3, 665.8], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [856.2, 625.7], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [826.1, 577.8], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [807.3, 524.3], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [801, 468], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [807.3, 411.7], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [826.1, 358.2], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [856.2, 310.3], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [896.3, 270.2], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [944.2, 240.1], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [997.7, 221.3], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1054, 215], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1110.3, 221.3], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1163.8, 240.1], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1211.7, 270.2], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1251.8, 310.3], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1281.9, 358.2], "r": 4.2, "shape": "diamond", "tint": "red" },
-    { "mark": "dot", "at": [1300.7, 411.7], "r": 4.2, "shape": "diamond", "tint": "red" },
     { "mark": "text", "at": [1054, 310], "text": "Bolli the son", "size": 24, "style": "heading", "tint": "red" },
     { "mark": "rule", "points": [[911,330], [1197,330]], "weight": 1.5, "tint": "red" },
-    { "mark": "text", "at": [1054, 650], "text": "Tongue · LXXI", "size": 19, "style": "caption", "tint": "red" },
+    { "mark": "text", "at": [1054, 269], "text": "Tongue · LXXI", "size": 17, "style": "caption", "tint": "red" },
+    {
+      "mark": "card",
+      "id": "pledge",
+      "box": [221, 602, 250, 76],
+      "title": "Spare Olaf’s sons",
+      "text": "LXI · Lambi’s condition",
+      "shape": "plain",
+      "size": 21,
+      "locator": "Press · LV, LIX, LXI–LXII · 4825–4832, 5120–5124, 5289–5304, 5316–5322",
+      "note": "Lambi wounded Bolli at the dairy. Snorri proposes that he and Thorstein join the sons’ expedition. Lambi asks that Olaf’s sons be left in peace if Helgi is killed. Thorgils agrees on the brothers’ behalf.",
+      "refs": [0, 4, 5, 6],
+      "tint": "teal"
+    },
+    {
+      "mark": "card",
+      "id": "count",
+      "box": [928, 602, 252, 76],
+      "title": "Ten counted",
+      "text": "LXVII · Audgisl strikes",
+      "shape": "plain",
+      "size": 21,
+      "locator": "Press · LXVII · 5707–5717, 5748–5757",
+      "note": "Snorri gives Audgisl an inlaid axe after hearing his grievance against Thorgils. At the Thing Thorgils counts to ten before Audgisl strikes. Those present think they hear eleven from the severed head. The story leaves the last payment in doubt.",
+      "refs": [0, 8],
+      "tint": "red"
+    },
     {
       "mark": "shape",
       "points": [[677,312], [723,312], [716,676], [700,744], [684,676], [677,312]],
@@ -315,9 +309,9 @@
       "weight": 2,
       "id": "footbiter",
       "name": "Footbiter",
-      "locator": "Press · XXX, XLIX, LIX, LXIV · 2448–2450, 4411–4420, 5078–5084, 5560–5562",
-      "note": "Thured gives this sword to her cousin Bolli. He draws it against Kjartan. When we see Bolli’s twelve-year-old son on the crag he already carries Footbiter. With it he kills Helgi.",
-      "refs": [0]
+      "locator": "Press · XXX, XLIX, LIX, LXIV · 2423–2429, 2440–2450, 4411–4420, 5078–5084, 5560–5562",
+      "note": "Thured takes the sword from Giermund’s ship. He puts a curse on it. She gives it to her cousin Bolli. He draws it against Kjartan. When we see Bolli’s twelve-year-old son on the crag he already carries Footbiter. With it he kills Helgi.",
+      "refs": [0, 1, 2, 5, 7]
     },
     {
       "mark": "rule",
@@ -328,9 +322,14 @@
     {
       "mark": "shape",
       "points": [[684,220], [716,220], [716,304], [684,304]],
-      "fill": "red",
+      "fill": "gold",
       "tint": "ink",
-      "weight": 2
+      "weight": 2,
+      "id": "grip",
+      "name": "The gold grip on the return",
+      "locator": "Press · LXXI, LXXVII · 6127–6131, 6541–6546",
+      "note": "Halldor gives the younger Bolli a sword when the fines are paid. The text does not name that gift. On his return from abroad Bolli is wearing Footbiter, with gold worked around the grip.",
+      "refs": [0, 9, 11]
     },
     { "mark": "rule", "points": [[684,232], [716,224]], "weight": 2, "tint": "ink" },
     { "mark": "rule", "points": [[684,244], [716,236]], "weight": 2, "tint": "ink" },
@@ -372,7 +371,7 @@
       "size": 36,
       "locator": "Press · LXXI · 6064–6073",
       "note": "Thorleik tells Snorri that the brothers mean to attack the sons of Olaf. Snorri counts the life of Helgi against the life of their father.",
-      "refs": [0]
+      "refs": [0, 9]
     },
     {
       "mark": "card",
@@ -384,7 +383,7 @@
       "size": 36,
       "locator": "Press · LXXI · 6070–6073",
       "note": "Snorri says the family has suffered enough. In his reckoning the brothers already have their return for Bolli’s death.",
-      "refs": [0],
+      "refs": [0, 9],
       "tint": "teal",
       "line": "dashed",
       "weight": 2.5
@@ -399,7 +398,7 @@
       "arrow": "end",
       "locator": "Press · LXXI · 6070–6073",
       "note": "Snorri treats Helgi’s life as the price already paid for the elder Bolli.",
-      "refs": [0],
+      "refs": [0, 9],
       "tint": "teal",
       "label": "pays for Bolli",
       "size": 21
@@ -414,7 +413,7 @@
       "size": 36,
       "locator": "Press · LXVII, LXXI · 5717–5723, 5748–5756, 6073–6079",
       "note": "Thorstein pays two shares. Audgisl kills Thorgils as he counts out the third to Helgi’s sons. The scene breaks off there. Later Bolli describes the fine as paid.",
-      "refs": [0]
+      "refs": [0, 8, 9]
     },
     {
       "mark": "card",
@@ -426,7 +425,7 @@
       "size": 36,
       "locator": "Press · LXXI · 6076–6082",
       "note": "Bolli says the fine settled Helgi’s death alone. His father’s claim still stands. Snorri offers to make peace.",
-      "refs": [0],
+      "refs": [0, 9],
       "tint": "red",
       "weight": 5
     },
@@ -440,7 +439,7 @@
       "arrow": "end",
       "locator": "Press · LXXI · 6076–6079",
       "note": "Bolli puts the fine for Helgi beside the unpaid claim for his father.",
-      "refs": [0],
+      "refs": [0, 9],
       "tint": "red",
       "label": "pays for Helgi alone",
       "size": 21
@@ -465,7 +464,7 @@
       "size": 31,
       "locator": "Press · LXXI · 6083–6089, 6102–6112",
       "note": "At Herdholt Halldor offers to pay whatever the arbiters award if his brothers agree. He asks for protection against outlawry, loss of his chieftainship and forfeiture of their estates.",
-      "refs": [0]
+      "refs": [0, 9]
     },
     {
       "mark": "card",
@@ -477,7 +476,7 @@
       "size": 31,
       "locator": "Press · LXXI · 6112–6127",
       "note": "Bolli chooses Snorri. Halldor chooses Steinthor Thorlakson of Eyr. This Steinthor is a different man from Steinthor Olafson, who killed the elder Bolli.",
-      "refs": [0]
+      "refs": [0, 9]
     },
     {
       "mark": "card",
@@ -487,9 +486,9 @@
       "text": "Paid · the sum goes untold",
       "shape": "box",
       "size": 33,
-      "locator": "Press · LXXI · 6125–6131",
-      "note": "The narrator confirms that the money was paid and the peace held, but withholds the amount. Halldor gives Bolli a sword and Steinthor Olafson gives Thorleik a shield. These are gifts.",
-      "refs": [0],
+      "locator": "Press · LXXI, LXXV · 6125–6131, 6352–6357, 6409–6421",
+      "note": "The money was paid and peace held. The narrator withholds the amount. Gifts follow. Halldor gives Bolli a sword and Steinthor Olafson gives Thorleik a shield. Thorstein thinks the fine left Halldor short, but Halldor refuses to sell Herdholt.",
+      "refs": [0, 9, 10],
       "tint": "gold",
       "weight": 3
     },
@@ -502,8 +501,8 @@
       "weight": 2,
       "arrow": "end",
       "locator": "Press · LXXI · 6112–6119",
-      "note": "Snorri brings the terms home to the brothers. Both sides name arbiters.",
-      "refs": [0]
+      "note": "Snorri warns the brothers he will withdraw if they refuse these terms. Bolli agrees and names Snorri to represent them. Halldor names his man. They set the meeting for four weeks into summer.",
+      "refs": [0, 9]
     },
     {
       "mark": "link",
@@ -514,8 +513,8 @@
       "weight": 2,
       "arrow": "end",
       "locator": "Press · LXXI · 6121–6131",
-      "note": "The narrator gives the place of payment but leaves the size of the award untold.",
-      "refs": [0]
+      "note": "The meeting waits until after winter. The two sides each arrive fifteen strong. Snorri and Steinthor confer before they announce the award. The narrator gives the place of payment but leaves the size of the award untold.",
+      "refs": [0, 9]
     }
   ]
 }

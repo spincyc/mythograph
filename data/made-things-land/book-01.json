@@ -1,23 +1,40 @@
 {
   "title": "Made Things",
-  "sources": ["https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT50&vq=palace"],
-  "limits": "PT numbers refer to the Google Books preview. The purpose of the delegation and the peril beneath the city come from Publishers Weekly. The preview gives no continuous journey underground.",
+  "sources": [
+    "https://samples.overdrive.com/?crid=9fecf24d-9fcf-4802-b619-37049d589ac5&.epub-sample.overdrive.com",
+    "https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT45&vq=Coppelia",
+    "https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT50&vq=palace",
+    "https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT55&vq=golem",
+    "https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT61&vq=golem"
+  ],
+  "limits": "The UK OverDrive sample covers chapter 1 and part of chapter 2, including the reason for the colonies. PT numbers refer to separate Google Books passages through PT61. The later danger under the city comes from Publishers Weekly. The excerpts leave the rescue and ending open.",
   "routes": [
     {
       "name": "Doublet and the crew",
       "tint": "#963b31",
       "major": true,
-      "note": "PT50 · The majordomo sees brown smocks and a face he knows. That is enough to get the crew into the cellars.",
-      "refs": [0],
-      "stops": ["Palace wall", "Cellars"],
+      "note": "PT45–61 · Coppelia knows the gang’s rendezvous. The majordomo lets the crew into the cellars. Later glimpses give Rosso’s and Arc’s assessments of the same find.",
+      "refs": [1, 2, 3, 4],
+      "stops": ["Meeting place", "Palace wall", "Cellars", "Golem"],
       "visits": [
+        {
+          "id": "crew/meeting",
+          "place": "Meeting place",
+          "label": "A known rendezvous",
+          "locator": "PT45 · Ferrulio’s people",
+          "refs": [1],
+          "note": "Coppelia knows the place where Ferrulio’s people assemble for a job. Its position and the streets to the palace remain open.",
+          "links": [
+            { "label": "The forced commission", "hash": "#made-things?item=job" }
+          ]
+        },
         {
           "id": "crew/wall",
           "place": "Palace wall",
           "label": "A familiar face",
           "locator": "PT50",
-          "refs": [0],
-          "note": "PT50 · The majordomo recognizes Doublet’s face among the brown smocks. A familiar face gives the crew a way in.",
+          "refs": [2],
+          "note": "The majordomo sees brown smocks and recognises Doublet. The crew gets past the wall on the strength of that recognition.",
           "links": [
             { "label": "Coppelia’s job", "hash": "#made-things?item=job" }
           ]
@@ -27,11 +44,189 @@
           "place": "Cellars",
           "label": "Below the palace",
           "locator": "PT50",
-          "refs": [0],
-          "note": "PT50 · The crew gains access to the cellars. The preview stops short of tracing any further descent.",
+          "refs": [2],
+          "note": "The crew gains access to the cellars. The steps here illustrate the change in level. The passage leaves the subsequent path to the golem uncharted.",
           "links": [
             { "label": "What the crew finds", "hash": "#made-things?item=golem" }
           ]
+        },
+        {
+          "id": "crew/golem",
+          "place": "Golem",
+          "label": "Two assessments",
+          "locator": "PT55 · Rosso and PT61 · Arc",
+          "refs": [3, 4],
+          "note": "Close to the golem, Rosso asks how heavy it is. Arc later asks about its danger. The seal groups the two questions without assigning Arc a second location.",
+          "links": [
+            { "label": "Weight and danger", "hash": "#made-things?item=golem" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Coppelia",
+      "tint": "#316760",
+      "major": true,
+      "note": "Chapter 1 · A puppet play holds the audience until the thieves are safe on Coppelia’s back. The bridge gets her within three streets of the Barrio.",
+      "refs": [0],
+      "stops": ["Box stage", "Redfountain Square", "Lancemill Alley bridge", "Barrio", "Studio", "Workbench"],
+      "visits": [
+        {
+          "id": "moppet/stage",
+          "place": "Box stage",
+          "label": "Simeon confronts his makers",
+          "locator": "Ch. 1 · Simeon the Garden-Born",
+          "refs": [0],
+          "note": "Coppelia gives Simeon such a convincing voice that she loses track of the hat and the audience. By the time she looks up, the Broadcaps are watching."
+        },
+        {
+          "id": "moppet/splash",
+          "place": "Redfountain Square",
+          "label": "What brings the Catchpole down?",
+          "locator": "Ch. 1 · Maulhands in the fountain",
+          "refs": [0],
+          "note": "Her accomplices signal from under her shirt. She runs, then looks back at a splash. The marble figure seems to have seized Lucas Maulhands until she spots his tied boots."
+        },
+        {
+          "id": "moppet/bridge",
+          "place": "Lancemill Alley bridge",
+          "label": "One pursuer left",
+          "locator": "Ch. 1 · Lynx gives chase",
+          "refs": [0],
+          "note": "Belly Keach stays behind to pull Lucas out. Lynx sets off after the puppeteer, who crosses the bridge with both puppets still trailing."
+        },
+        {
+          "id": "moppet/barrio",
+          "place": "Barrio",
+          "label": "From run to walk",
+          "locator": "Ch. 1 · leaning walls and torn awnings",
+          "refs": [0],
+          "note": "The sight of the neighbourhood’s awnings marks the end of the sprint. Coppelia keeps walking fast until she reaches her room."
+        },
+        {
+          "id": "moppet/studio",
+          "place": "Studio",
+          "label": "Two streets from the bells",
+          "locator": "Ch. 1 · return to the upper room",
+          "refs": [0],
+          "note": "Bells from Beggar’s Chapel and voices from the family downstairs reach her studio. Her allies slip off her shoulders as she comes in."
+        },
+        {
+          "id": "moppet/file",
+          "place": "Workbench",
+          "label": "Eye to eye",
+          "locator": "Ch. 1 · the rolling file",
+          "refs": [0],
+          "note": "A file rolls towards the edge. In reaching to save one of the tools she owes Auntie Countless for, Coppelia brings herself level with Tef and Arc. A later commission interrupts her work on a tiny body.",
+          "links": [
+            { "label": "Who made the thieves?", "hash": "#made-things?item=partners" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tef and Arc",
+      "tint": "#354958",
+      "major": true,
+      "note": "Chapters 1–2 · The accomplices can work under the audience’s feet, slip home on a hidden strap and divide the proceeds with their human partner.",
+      "refs": [0],
+      "stops": ["Redfountain Square", "Box stage", "Workbench", "Attic", "Beetle Chamber"],
+      "visits": [
+        {
+          "id": "tef/pockets",
+          "place": "Redfountain Square",
+          "label": "In among the spectators",
+          "locator": "Ch. 1 · Coppelia recalls Tef at work",
+          "refs": [0],
+          "note": "The Catchpole scans the crowd for accomplices. Tef can climb the spectators’ legs and get inside their bags. Coppelia remembers this agility when she examines Tef’s delicate hands."
+        },
+        {
+          "id": "tef/strap",
+          "place": "Box stage",
+          "label": "A signal on the shoulder",
+          "locator": "Ch. 1 · two knocks",
+          "refs": [0],
+          "note": "Both thieves clamber up Coppelia’s back. She has a strap under her shirt for them. Even hidden there, Arc makes himself felt by his steel weight and sharp knees."
+        },
+        {
+          "id": "tef/loot",
+          "place": "Workbench",
+          "label": "A pouch becomes a sack",
+          "locator": "Ch. 1 · sorting the takings",
+          "refs": [0],
+          "note": "To Tef, Coppelia’s spare pouch is a sack. She tips out a toy mouse, a doll, jewellery and other spoils. Coppelia can sell the jewellery while her partners have a use for enchantments."
+        },
+        {
+          "id": "tef/colony",
+          "place": "Attic",
+          "label": "The burden of the loot",
+          "locator": "Chs. 1–2 · after the division",
+          "refs": [0],
+          "note": "Coppelia reckons six or more live above her studio. On the way through the clutter Tef hauls the loot alone. She can already hear Arc boasting ahead."
+        },
+        {
+          "id": "tef/beetle",
+          "place": "Beetle Chamber",
+          "label": "Seven in the colony",
+          "locator": "Ch. 2 · Arc’s performance",
+          "refs": [0],
+          "note": "Tef finds Arc acting out the theft of his razor. Of the seven in the colony, those two have the appetite for theft. The performance ends when Shallis, the Folded One in charge of the expedition, enters.",
+          "links": [
+            { "label": "The colony’s purpose", "hash": "#made-things?item=delegation" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tef remembers Loretz",
+      "tint": "#615484",
+      "major": true,
+      "note": "Chapter 2 · Tef looks back to the flight from the forest Tower. The colony needs darkness to hide and conspicuous wealth to rob. It looks for the two on opposite banks.",
+      "refs": [0],
+      "stops": ["Forest Tower", "Orvenizzo", "Siderea", "Dark streets", "Arcantel’s statue"],
+      "visits": [
+        {
+          "id": "arrival/tower",
+          "place": "Forest Tower",
+          "label": "Ravens from home",
+          "locator": "Ch. 2 · Tef remembers the journey",
+          "refs": [0],
+          "note": "The treasure hunters have shown how vulnerable the Tower is. The magicians send out settlers to find enough magic to animate new bodies elsewhere. Tef remembers riding birds bred in her birthplace.",
+          "links": [
+            { "label": "A safeguard against loss", "hash": "#made-things?item=tef" }
+          ]
+        },
+        {
+          "id": "arrival/orvenizzo",
+          "place": "Orvenizzo",
+          "label": "Five cities before Loretz",
+          "locator": "Ch. 2 · the earlier colony",
+          "refs": [0],
+          "note": "Tef visits five human cities before Loretz. She singles out Orvenizzo, whose colony leader believes Arcantel chose to stand in the circle for his creations. Tef doubts that story."
+        },
+        {
+          "id": "arrival/palace",
+          "place": "Siderea",
+          "label": "The palace never goes dark",
+          "locator": "Ch. 2 · Shallis’s first choice",
+          "refs": [0],
+          "note": "Shallis, their leader, aims for the greatest concentration of magic. Arriving at night, the raven riders circle the palace on high ground. They see lamps everywhere and no chance of staying hidden."
+        },
+        {
+          "id": "arrival/cover",
+          "place": "Dark streets",
+          "label": "A colony in the shadows",
+          "locator": "Ch. 2 · choice of hunting grounds",
+          "refs": [0],
+          "note": "They seek poorly lit streets for shelter. A missing charm matters to a poor owner. The colony plans to hunt across the river where losses will attract less notice."
+        },
+        {
+          "id": "arrival/statue",
+          "place": "Arcantel’s statue",
+          "label": "An old face in another square",
+          "locator": "Ch. 2 · the story of the magus",
+          "refs": [0],
+          "note": "In a separate recollection Tef recognises the mage who left Loretz and built the Tower. She knows the statue is a good likeness because she has seen Arcantel himself."
         }
       ]
     }
