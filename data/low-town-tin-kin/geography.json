@@ -1,0 +1,237 @@
+{
+  "chart": "genealogy",
+  "note": "How much can the Professor tell Warden about the two red disks? In one room Warden can only hear about Sarah. In another he asks Wren to leave before talking to Mazzie. Compare the family ties on the left with the work of caring and teaching on the right.",
+  "sources": ["https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub"],
+  "cartouche": [700, 58],
+  "nodes": [
+    {
+      "id": "gertrude",
+      "name": "Gertrude",
+      "epithet": "Mother",
+      "locator": "Chapter 1 ¶¶34, 57 · the living room",
+      "note": "Warden recognizes Gertrude. He remembers having met her only once or twice.",
+      "refs": [0],
+      "house": "flat",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "at": [189, 277],
+      "generation": 0
+    },
+    {
+      "id": "reinhardt",
+      "name": "Reinhardt",
+      "epithet": "Father",
+      "locator": "Chapter 1 ¶¶15, 45–51 · beside the stool",
+      "note": "Reinhardt says he can remember the killing but cannot say why he did it.",
+      "refs": [0],
+      "house": "flat",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "at": [521, 277],
+      "generation": 0
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "epithet": "At the station",
+      "locator": "Chapter 1 ¶¶24–26, 49–51 · two reports",
+      "note": "The lieutenant says the girl is at the station. Reinhardt says Sarah saw him kill her mother.",
+      "refs": [0],
+      "house": "flat",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "at": [355, 558],
+      "generation": 1
+    },
+    {
+      "id": "warden",
+      "name": "Warden",
+      "epithet": "Guardian",
+      "locator": "Chapter 2 ¶¶10–15 · at Mazzie’s",
+      "note": "Warden calls Wren his surrogate child. He cannot give a certain age or ancestry for him.",
+      "refs": [0],
+      "house": "lesson",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "at": [879, 277],
+      "generation": 0
+    },
+    {
+      "id": "mazzie",
+      "name": "Mazzie",
+      "epithet": "Teacher",
+      "locator": "Chapter 2 ¶¶13–14, 47, 53 · the lesson",
+      "note": "Warden arranged the lessons three years ago. Mazzie has also made it known that nobody here is to harm Wren.",
+      "refs": [0],
+      "house": "lesson",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "at": [1211, 277],
+      "generation": 0
+    },
+    {
+      "id": "wren",
+      "name": "Wren",
+      "epithet": "Sent ahead",
+      "locator": "Chapter 2 ¶¶37–48 · after the last card",
+      "note": "Wren expects a walk home. Warden asks him to go ahead and takes his place to talk to Mazzie.",
+      "refs": [0],
+      "house": "lesson",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "at": [1045, 558],
+      "generation": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "gertrude",
+      "to": "sarah",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Chapter 1 ¶¶13, 34, 49, 57 · The daughter’s alarm concerns her mother."
+    },
+    {
+      "from": "reinhardt",
+      "to": "sarah",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Chapter 1 ¶¶24–26, 49–51 · Reinhardt says Sarah saw him."
+    },
+    {
+      "from": "warden",
+      "to": "wren",
+      "kind": "bond",
+      "label": "Guardian",
+      "pinLabel": true,
+      "note": "Chapter 2 ¶¶10–15 · Warden describes the role he has taken in the boy’s life."
+    },
+    {
+      "from": "mazzie",
+      "to": "wren",
+      "kind": "bond",
+      "label": "Teaches",
+      "pinLabel": true,
+      "note": "Chapter 2 ¶¶13–14, 53 · The lesson follows three years of teaching."
+    }
+  ],
+  "houses": [
+    { "id": "flat", "name": "Sarah’s family", "color": "#ac4330" },
+    { "id": "lesson", "name": "Wren’s care", "color": "#346058" }
+  ],
+  "bands": [
+    {
+      "id": "flat",
+      "label": "Chapter 1 · The tenement",
+      "left": 32,
+      "right": 680,
+      "top": 117,
+      "bottom": 879,
+      "tint": "#ac4330"
+    },
+    {
+      "id": "lesson",
+      "label": "Chapter 2 · The lesson",
+      "left": 720,
+      "right": 1368,
+      "top": 117,
+      "bottom": 879,
+      "tint": "#346058"
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "The unforced door",
+      "locator": "Chapter 1 ¶¶6–14, 24–31, 49 · before Warden goes in",
+      "note": "Sarah is away. Warden knocks three times and finds the door unlocked.",
+      "refs": [0],
+      "marks": [
+        { "at": [355, 183], "text": "The girl who saw her father", "size": 32, "italic": false },
+        { "at": [130, 491], "text": "Karl brings", "size": 21, "italic": true },
+        { "at": [130, 518], "text": "the news.", "size": 21, "italic": true },
+        { "path": "M700 116 L700 881", "stroke": "trim", "weight": 1.8 },
+        { "path": "M84 662 L186 662 L186 796 L84 796 Z", "stroke": "pen", "weight": 3, "fill": "card" },
+        { "path": "M95 672 L175 672 L175 785 L95 785 Z", "stroke": "trim", "weight": 2, "fill": "paper" },
+        {
+          "path": "M164 728 L163.3 731 L161.4 733.5 L158.6 734.8 L155.4 734.8 L152.6 733.5 L150.7 731 L150 728 L150.7 725 L152.6 722.5 L155.4 721.2 L158.6 721.2 L161.4 722.5 L163.3 725 Z",
+          "stroke": "trim",
+          "weight": 2,
+          "fill": "trim"
+        },
+        {
+          "path": "M202.5 699.1 L205 701.5 L207.1 704.1 L208.8 707.1 L210 710.3 L210.7 713.6 L211 717 L210.7 720.4 L210 723.7 L208.8 726.9 L207.1 729.9 L205 732.5 L202.5 734.9",
+          "stroke": "trim",
+          "weight": 3
+        },
+        {
+          "path": "M211.9 687.5 L216 691.3 L219.5 695.8 L222.3 700.6 L224.3 705.9 L225.6 711.4 L226 717 L225.6 722.6 L224.3 728.1 L222.3 733.4 L219.5 738.2 L216 742.7 L211.9 746.5",
+          "stroke": "trim",
+          "weight": 3
+        },
+        {
+          "path": "M221.4 675.8 L227.1 681.2 L231.9 687.4 L235.8 694.2 L238.7 701.5 L240.4 709.2 L241 717 L240.4 724.8 L238.7 732.5 L235.8 739.8 L231.9 746.6 L227.1 752.8 L221.4 758.2",
+          "stroke": "trim",
+          "weight": 3
+        },
+        { "at": [427, 744], "text": "Sarah has already left.", "size": 28, "italic": false },
+        { "at": [427, 804], "text": "The guards wait at the door.", "size": 23, "italic": true }
+      ]
+    },
+    {
+      "name": "Two different cards",
+      "locator": "Chapter 2 ¶¶13, 36–48, 53 · the last turn",
+      "note": "Wren guesses the Broken Cage. Mazzie turns up Dashed Hopes, a ship breaking on a reef. The other cards are shown face down.",
+      "refs": [0],
+      "marks": [
+        { "at": [1045, 183], "text": "A guardian and a teacher", "size": 35, "italic": false },
+        { "at": [1258, 478], "text": "Three years", "size": 21, "italic": true },
+        { "at": [1258, 505], "text": "of lessons", "size": 21, "italic": true },
+        {
+          "path": "M1136.1 716.5 L1194.4 674.2 L1259.6 764 L1201.3 806.3 Z",
+          "stroke": "pen",
+          "weight": 2,
+          "fill": "card"
+        },
+        {
+          "path": "M1163.6 689.9 L1232.1 667.6 L1266.4 773.2 L1197.9 795.4 Z",
+          "stroke": "pen",
+          "weight": 2,
+          "fill": "card"
+        },
+        { "path": "M1198 673 L1270 673 L1270 784 L1198 784 Z", "stroke": "pen", "weight": 2, "fill": "card" },
+        {
+          "path": "M1235.9 667.6 L1304.4 689.9 L1270.1 795.4 L1201.6 773.2 Z",
+          "stroke": "pen",
+          "weight": 2,
+          "fill": "card"
+        },
+        {
+          "path": "M1273.6 674.2 L1331.9 716.5 L1266.7 806.3 L1208.4 764 Z",
+          "stroke": "pen",
+          "weight": 2,
+          "fill": "card"
+        },
+        { "path": "M1257 713 L1292 738 L1270 742 L1257 731 Z", "stroke": "trim", "weight": 2, "fill": "#346058" },
+        { "path": "M1261 712 L1277 697 L1281 725 Z", "stroke": "trim", "weight": 2, "fill": "trim" },
+        { "at": [940, 744], "text": "Wren goes on ahead.", "size": 28, "italic": false },
+        { "at": [940, 804], "text": "Warden stays with Mazzie.", "size": 23, "italic": true }
+      ]
+    }
+  ]
+}

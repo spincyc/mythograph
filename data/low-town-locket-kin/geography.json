@@ -1,0 +1,256 @@
+{
+  "chart": "genealogy",
+  "note": "What does Warden agree to do at the study door? Follow the central line from Edwin to Roland to Adolphus. Fatherhood gives way to loyalty between veterans. Edwin invokes an old friendship. Adolphus invokes a shared cause.",
+  "sources": ["https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub"],
+  "cartouche": [700, 54],
+  "nodes": [
+    {
+      "id": "mother",
+      "name": "Rhaine",
+      "epithet": "The girl’s mother",
+      "locator": "Chapter 1 ¶49 · naming his daughter",
+      "note": "Edwin says she died giving birth. The girl carries her name.",
+      "refs": [0],
+      "house": "house",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "at": [230, 212],
+      "generation": 0
+    },
+    {
+      "id": "edwin",
+      "name": "Edwin Montgomery",
+      "epithet": "The general",
+      "locator": "Chapter 1 ¶¶3, 49, 81–89 · the family",
+      "note": "Edwin recalls how his son and he could agree on at least one thing. They both doted on Rhaine.",
+      "refs": [0],
+      "house": "house",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "at": [700, 212],
+      "generation": 0
+    },
+    {
+      "id": "broker",
+      "name": "Iomhair Gilchrist",
+      "epithet": "A list of three",
+      "locator": "Chapter 1 ¶¶73–77, 85 · the list",
+      "note": "According to Edwin, Gilchrist put Warden first among three men who could help quietly.",
+      "refs": [0],
+      "house": "visits",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "at": [1170, 212],
+      "generation": 0
+    },
+    {
+      "id": "daughter",
+      "name": "Rhaine Montgomery",
+      "epithet": "Missing for two days",
+      "locator": "Chapter 1 ¶¶49–57, 81 · daughter and sister",
+      "note": "Edwin says his daughter idolizes her dead brother. She has yet to speak for herself here.",
+      "refs": [0],
+      "house": "house",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "at": [230, 460],
+      "generation": 1
+    },
+    {
+      "id": "roland",
+      "name": "Roland Montgomery",
+      "epithet": "Son and founder",
+      "locator": "Chapter 1 ¶¶81–89 and 2 ¶¶38–41 · two memories",
+      "note": "Edwin’s son and Warden’s friend founded the Veterans’ Association. Adolphus remembers him with admiration.",
+      "refs": [0],
+      "house": "house",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "at": [700, 460],
+      "generation": 1
+    },
+    {
+      "id": "warden",
+      "name": "Warden",
+      "epithet": "An old friend",
+      "locator": "Chapter 1 ¶¶87–94 · leaving the desk",
+      "note": "Warden admits that Roland was his friend. He remembers both pleasure and pain.",
+      "refs": [0],
+      "house": "visits",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "at": [1170, 460],
+      "generation": 1
+    },
+    {
+      "id": "hroudland",
+      "name": "Hroudland",
+      "epithet": "The Association",
+      "locator": "Chapter 2 ¶¶6–8, 25 · the invitation",
+      "note": "He offers fellowship to Warden but says he came for Adolphus.",
+      "refs": [0],
+      "house": "visits",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "at": [230, 712],
+      "generation": 2
+    },
+    {
+      "id": "adolphus",
+      "name": "Adolphus",
+      "epithet": "Publican and veteran",
+      "locator": "Chapter 2 ¶¶3–5, 38–40 · after the men go",
+      "note": "The pension means enough to Adolphus for him to argue with his old comrade.",
+      "refs": [0],
+      "house": "earl",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "at": [700, 712],
+      "generation": 2
+    },
+    {
+      "id": "adeline",
+      "name": "Adeline",
+      "epithet": "Keeps the bar solvent",
+      "locator": "Chapter 2 ¶3 · the empty bar",
+      "note": "Warden credits Adeline with keeping the business afloat. She is absent when he comes in.",
+      "refs": [0],
+      "house": "earl",
+      "w": 238,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "at": [1170, 712],
+      "generation": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": "mother",
+      "to": "daughter",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Chapter 1 ¶49 · Edwin names his daughter for her mother."
+    },
+    {
+      "from": "edwin",
+      "to": "daughter",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Chapter 1 ¶49 · The locket holds his daughter’s portrait."
+    },
+    {
+      "from": "edwin",
+      "to": "roland",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Chapter 1 ¶¶81–89 · Warden speaks to Edwin about his son."
+    },
+    {
+      "from": "broker",
+      "to": "warden",
+      "kind": "bond",
+      "label": "Recommends",
+      "pinLabel": true,
+      "note": "Chapter 1 ¶85 · The recommendation reaches us through Edwin."
+    },
+    {
+      "from": "daughter",
+      "to": "roland",
+      "kind": "kin",
+      "label": "Brother and sister",
+      "pinLabel": true,
+      "note": "Chapter 1 ¶¶81, 96 · Edwin describes his daughter’s devotion."
+    },
+    {
+      "from": "roland",
+      "to": "warden",
+      "kind": "bond",
+      "label": "Friends",
+      "pinLabel": true,
+      "note": "Chapter 1 ¶87 · Warden acknowledges the friendship."
+    },
+    {
+      "from": "roland",
+      "to": "adolphus",
+      "kind": "bond",
+      "label": "Defended by",
+      "pinLabel": true,
+      "note": "Chapter 2 ¶¶38–40 · Adolphus defends Roland’s ideas about standing up for veterans."
+    },
+    {
+      "from": "hroudland",
+      "to": "adolphus",
+      "kind": "bond",
+      "label": "Invites",
+      "pinLabel": true,
+      "note": "Chapter 2 ¶25 · Hroudland tells Adolphus he is welcome at a meeting."
+    },
+    {
+      "from": "adolphus",
+      "to": "adeline",
+      "kind": "marriage",
+      "label": "Married",
+      "pinLabel": true,
+      "note": "Chapter 2 ¶3 · Warden identifies his partner’s wife."
+    }
+  ],
+  "bands": [
+    { "id": "house", "label": "The general’s account", "top": 121, "bottom": 286, "left": 40, "right": 1360 },
+    { "id": "family", "label": "Siblings and a friend", "top": 383, "bottom": 542, "left": 40, "right": 1360 },
+    { "id": "earl", "label": "At the Staggering Earl", "top": 627, "bottom": 791, "left": 40, "right": 1360 }
+  ],
+  "vignettes": [
+    {
+      "name": "The same name",
+      "locator": "Chapter 1 ¶49",
+      "note": "Edwin explains who gave the missing girl her name.",
+      "refs": [0],
+      "marks": [
+        { "at": [116, 344], "text": "Two Rhaines", "size": 20, "italic": true }
+      ]
+    },
+    {
+      "name": "A name heard twice",
+      "locator": "Chapter 1 ¶¶81–89 and 2 ¶¶38–43",
+      "note": "Warden hears of Roland from his father, then from a fellow veteran.",
+      "refs": [0],
+      "marks": [
+        {
+          "at": [700, 860],
+          "text": "Roland founded the Association. Adolphus defends his cause.",
+          "size": 30,
+          "italic": true
+        },
+        { "path": "M104 847 L200 847", "stroke": "trim", "weight": 3 },
+        { "path": "M1200 847 L1296 847", "stroke": "trim", "weight": 3 }
+      ]
+    }
+  ],
+  "houses": [
+    { "id": "house", "name": "The Montgomery family", "color": "#ac4330" },
+    { "id": "visits", "name": "Intermediaries", "color": "#46575b" },
+    { "id": "earl", "name": "The Earl", "color": "#346058" }
+  ]
+}

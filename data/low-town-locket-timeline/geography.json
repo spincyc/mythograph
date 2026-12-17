@@ -1,0 +1,341 @@
+{
+  "chart": "timeline",
+  "note": "What does Warden agree to do at the study door? Read across for the telling, up for the order of events. Edwin reports the quarrel early in the interview. Warden learns its subject only after he offers to help.",
+  "sources": ["https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub"],
+  "cartouche": [285, 39],
+  "archetype": "warp",
+  "calendar": "Tomorrow, the Killing · Chapters 1–2",
+  "chronology": {
+    "basis": "Chapter 1 opens with Warden waiting. The letter came yesterday. Edwin says his daughter has been gone two days. His report of the quarrel sends the telling further back.",
+    "uncertainty": "The steps show order only. Edwin believes Rhaine left voluntarily. His description of Roland’s death tells us what the quarrel concerned. It leaves the facts of the death open.",
+    "travel": "Chapter 1 ends in the street. Chapter 2 resumes in Low Town and takes Warden through the empty bar to the voices behind it.",
+    "refs": [0]
+  },
+  "warp": {
+    "mode": "narrative",
+    "readingScale": {
+      "unit": "passage",
+      "segments": [
+        { "id": "turns", "mode": "linear", "t0": 0, "t1": 15 }
+      ],
+      "xLeft": 173,
+      "xRight": 1360
+    },
+    "storyScale": {
+      "unit": "sequence",
+      "segments": [
+        { "id": "turns", "mode": "linear", "t0": 0, "t1": 15 }
+      ],
+      "yBottom": 876,
+      "yTop": 126
+    },
+    "storyLabel": "Order of events",
+    "storyTicks": [
+      { "t": 2, "label": "Two days", "major": true },
+      { "t": 3, "label": "Yesterday", "major": true },
+      { "t": 5, "label": "The study", "major": true },
+      { "t": 8, "label": "Refusal", "major": true },
+      { "t": 10, "label": "The door", "major": true },
+      { "t": 12, "label": "Low Town", "major": true },
+      { "t": 14, "label": "The tax", "major": true }
+    ]
+  },
+  "axis": {
+    "label": "Reading order",
+    "ticks": [
+      { "t": 1, "label": "Heat", "major": true },
+      { "t": 3, "label": "Desk", "major": true },
+      { "t": 5, "label": "Absence", "major": true },
+      { "t": 8, "label": "Refusal", "major": true },
+      { "t": 11, "label": "Quarrel", "major": true },
+      { "t": 14, "label": "Pension", "major": true }
+    ]
+  },
+  "eras": [
+    { "id": "visit", "label": "Kor’s Heights · Chapter 1", "t0": 0, "t1": 11.5 },
+    { "id": "pub", "label": "Low Town · Chapter 2", "t0": 11.5, "t1": 15 }
+  ],
+  "annotations": [
+    {
+      "at": [624, 162],
+      "width": 322,
+      "title": "The general’s account",
+      "text": "Edwin says Rhaine finished school six months ago and has resisted being married off. We hear only his side of their argument."
+    },
+    {
+      "at": [249, 360],
+      "width": 315,
+      "title": "A summons recalled",
+      "text": "A man in crimson livery came to the Earl. Warden nearly sent him away. By the time he tells us, he is already waiting to see the general."
+    },
+    {
+      "at": [1018, 555],
+      "width": 308,
+      "title": "What the fight was about",
+      "text": "Only after the offer does Edwin name his son’s death as the cause of the quarrel. He calls it murder."
+    }
+  ],
+  "events": [
+    {
+      "id": "heat",
+      "name": "In the heat",
+      "books": ["Tomorrow, the Killing"],
+      "date": "Morning",
+      "track": "now",
+      "t": 4,
+      "order": 1,
+      "readingOrder": 1,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 ¶¶2–3 · waiting",
+      "note": "Warden is already at the mansion in Kor’s Heights.",
+      "refs": [0]
+    },
+    {
+      "id": "letter",
+      "name": "A summons",
+      "books": ["Tomorrow, the Killing"],
+      "date": "Yesterday",
+      "track": "then",
+      "t": 3,
+      "order": 2,
+      "readingOrder": 2,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "flashback",
+      "locator": "Chapter 1 ¶3 · the letter",
+      "note": "Edwin’s letter requested a meeting the following morning.",
+      "refs": [0]
+    },
+    {
+      "id": "desk",
+      "name": "Across the desk",
+      "books": ["Tomorrow, the Killing"],
+      "date": "After the bell",
+      "track": "now",
+      "t": 5,
+      "order": 3,
+      "readingOrder": 3,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 ¶¶15–24 · the study",
+      "note": "Botha admits Warden. He sits opposite the general.",
+      "refs": [0]
+    },
+    {
+      "id": "gold",
+      "name": "The miniature",
+      "books": ["Tomorrow, the Killing"],
+      "date": "In the study",
+      "track": "now",
+      "t": 6,
+      "order": 4,
+      "readingOrder": 4,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 ¶¶48–51 · the drawer",
+      "note": "Edwin shows Warden his daughter’s likeness in a gold locket.",
+      "refs": [0]
+    },
+    {
+      "id": "gone",
+      "name": "Rhaine missing",
+      "books": ["Tomorrow, the Killing"],
+      "date": "Two days earlier",
+      "track": "then",
+      "t": 2,
+      "order": 5,
+      "readingOrder": 5,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "flashback",
+      "locator": "Chapter 1 ¶¶53–57 · the absence",
+      "note": "Edwin says she has been missing for two days. He thinks she chose to go.",
+      "refs": [0]
+    },
+    {
+      "id": "row",
+      "name": "The quarrel",
+      "books": ["Tomorrow, the Killing"],
+      "date": "Before she went missing",
+      "track": "then",
+      "t": 1,
+      "order": 6,
+      "readingOrder": 6,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "flashback",
+      "locator": "Chapter 1 ¶¶59, 65 · Edwin’s account",
+      "note": "Edwin takes the quarrel as the occasion of her departure. He has yet to say what they argued about.",
+      "refs": [0]
+    },
+    {
+      "id": "ask",
+      "name": "Ask her back",
+      "books": ["Tomorrow, the Killing"],
+      "date": "In the study",
+      "track": "now",
+      "t": 7,
+      "order": 7,
+      "readingOrder": 7,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 ¶¶63–65 · the request",
+      "note": "He wants Warden to find Rhaine in Low Town and ask her to come home.",
+      "refs": [0]
+    },
+    {
+      "id": "refusal",
+      "name": "No leverage",
+      "books": ["Tomorrow, the Killing"],
+      "date": "Sitting down",
+      "track": "now",
+      "t": 8,
+      "order": 8,
+      "readingOrder": 8,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 ¶87 · a refusal",
+      "note": "He knows neither her friends nor her habits. Even if he found her he could not force her home.",
+      "refs": [0]
+    },
+    {
+      "id": "face",
+      "name": "A face returns",
+      "books": ["Tomorrow, the Killing"],
+      "date": "At the door",
+      "track": "now",
+      "t": 9,
+      "order": 9,
+      "readingOrder": 9,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 ¶92 · the handle",
+      "note": "Warden pictures a man with the same hair as the woman in the locket.",
+      "refs": [0]
+    },
+    {
+      "id": "offer",
+      "name": "Only to listen",
+      "books": ["Tomorrow, the Killing"],
+      "date": "At the door",
+      "track": "now",
+      "t": 10,
+      "order": 10,
+      "readingOrder": 10,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 ¶¶93–94 · the locket",
+      "note": "Warden offers to listen for news. He makes no promise.",
+      "refs": [0]
+    },
+    {
+      "id": "murder",
+      "name": "Her brother",
+      "books": ["Tomorrow, the Killing"],
+      "date": "After the offer",
+      "track": "now",
+      "t": 11,
+      "order": 11,
+      "readingOrder": 11,
+      "kind": "revelation",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 ¶¶95–96 · a last question",
+      "note": "The general says the quarrel concerned her brother’s murder. This is his description of the death.",
+      "refs": [0]
+    },
+    {
+      "id": "voices",
+      "name": "Voices",
+      "books": ["Tomorrow, the Killing"],
+      "date": "Back at the Earl",
+      "track": "pub",
+      "t": 12,
+      "order": 12,
+      "readingOrder": 12,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 2 ¶¶1–5 · the counter",
+      "note": "Warden follows the sound to Adolphus and three visitors.",
+      "refs": [0]
+    },
+    {
+      "id": "invite",
+      "name": "An invitation",
+      "books": ["Tomorrow, the Killing"],
+      "date": "Before they go",
+      "track": "pub",
+      "t": 13,
+      "order": 13,
+      "readingOrder": 13,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 2 ¶¶25–26 · Hroudland",
+      "note": "Hroudland invites Adolphus to a meeting of the Veterans’ Association.",
+      "refs": [0]
+    },
+    {
+      "id": "pension",
+      "name": "Roland again",
+      "books": ["Tomorrow, the Killing"],
+      "date": "After they go",
+      "track": "pub",
+      "t": 14,
+      "order": 14,
+      "readingOrder": 14,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 2 ¶¶37–43 · the pension",
+      "note": "Adolphus defends Roland and resents the proposed tax. Warden recalls that Roland founded the Association.",
+      "refs": [0]
+    }
+  ],
+  "links": [
+    {
+      "from": "heat",
+      "to": "letter",
+      "kind": "retrograde",
+      "label": "The letter",
+      "books": ["Tomorrow, the Killing"],
+      "locator": "Chapter 1 ¶¶2–3",
+      "note": "The heat brings the telling back to yesterday’s summons.",
+      "refs": [0]
+    },
+    {
+      "from": "gold",
+      "to": "gone",
+      "kind": "retrograde",
+      "label": "Two days",
+      "books": ["Tomorrow, the Killing"],
+      "locator": "Chapter 1 ¶¶48–57",
+      "note": "The miniature introduces the news of an absence.",
+      "refs": [0]
+    },
+    {
+      "from": "row",
+      "to": "ask",
+      "kind": "time-jump",
+      "label": "His request",
+      "books": ["Tomorrow, the Killing"],
+      "locator": "Chapter 1 ¶¶59–65",
+      "note": "Edwin asks Warden to find his daughter.",
+      "refs": [0]
+    }
+  ],
+  "tracks": [
+    { "id": "now", "label": "The visit", "tint": "#ac4330", "kind": "thread" },
+    { "id": "then", "label": "Before the visit", "tint": "#46575b", "kind": "thread" },
+    { "id": "pub", "label": "At the Earl", "tint": "#346058", "kind": "thread" }
+  ]
+}

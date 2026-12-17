@@ -615,6 +615,541 @@ function expressions() {
     {chart:"diagram",archetype:"board",cartouche:[240,106],spec:marks.flat(Infinity)},
     [],"The faces are signs for expressions Geraldine observes. The hat, freckles and cane come from the opening walk. The cane and blade compare first impressions with what she learns in the fight.");
 }
+
+// UK ebook samples. Number prose paragraphs within each chapter, skipping
+// the chapter numeral. Keep both samples independent of the US walk.
+const killing = {
+  id:"low-town-locket", title:"Tomorrow, the Killing", locator:"Chapter ",
+  question:"What does Warden agree to do at the study door?",
+  sources:["https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub"],
+  limits:"Hodder & Stoughton ebook sample, chapters 1–2. Count paragraphs after each chapter number. Edwin’s account gives Warden a reason to look in Low Town. Neither man has seen Rhaine there.",
+};
+const waits = {
+  id:"low-town-tin", title:"She Who Waits", locator:"Chapter ",
+  question:"How much can the Professor tell Warden about the two red disks?",
+  sources:["https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub"],
+  limits:"Hodder & Stoughton ebook sample, chapters 1–3. Count paragraphs after each chapter number. Finding the tin does not establish whether Reinhardt took the drug or what caused the killing.",
+};
+
+// The portrait in the locket and the face Warden remembers are different.
+// Only a lock of hair joins the two, with no second portrait inside the case.
+function locket() {
+  const turn = (...args)=>note(killing,...args);
+  const shell = smooth([[700,303],[639,254],[552,249],[478,304],[461,402],[507,509],
+    [593,593],[700,692],[806,593],[893,509],[939,402],[922,304],[848,249],[761,254]],9,true);
+  const inset = shell.map(([x,y])=>[700+(x-700)*.90,449+(y-449)*.90]);
+  const hair = smooth([[642,441],[612,427],[608,398],[641,363],[652,332],[689,315],
+    [723,320],[754,343],[787,334],[809,360],[796,385],[825,406],[810,435],[828,469],
+    [808,482],[816,521],[765,516],[713,485],[719,422],[682,382]],6,true);
+  const marks = [
+    words(227,98,"In the study",30,"blue","heading"), words(1173,98,"At the door",30,"red","heading"),
+    rule([[58,146],[404,146]],2,"blue"), rule([[996,146],[1342,146]],2,"red"),
+    turn("request","A father’s request","1 ¶¶53–65 · after the portrait",
+      "Edwin believes his daughter left freely. As he speaks he revises the instruction to bring her home. He wants Warden to find her and ask her to return.",
+      card([47,209,358,116],"Find Rhaine","Ask her to come home",35,"blue","page")),
+    turn("doubt","Where to look","1 ¶¶63–65 · Low Town",
+      "Edwin thinks he would know if she had stayed in her old circle. The quarrel suggests Low Town to him. He offers no sighting.",
+      card([47,420,358,108],"Low Town?","Her father’s guess",34,"blue")),
+    turn("refusal","No leverage","1 ¶87 · the refusal",
+      "Warden knew Roland but knows nothing of his sister’s habits. Even if he could find her, he says he has no right to force her back.",
+      card([47,614,358,123],"Warden refuses","He cannot compel her",32,"ink","box")),
+    turn("guess","The district in doubt","1 ¶¶63–65 · the quarrel",
+      "Only Edwin’s reasoning puts his daughter in the district.",
+      {mark:"link",from:"request",to:"doubt",line:"dashed",arrow:"end",weight:3,tint:"blue"}),
+    turn("limit","The limit of a search","1 ¶87 · even if he finds her",
+      "A search may fail. Even success would leave the decision to Rhaine.",
+      {mark:"link",from:"doubt",to:"refusal",arrow:"end",weight:3,tint:"ink"}),
+    cut(ring(700,247,37,42,28),"gold",6,"paper"), cut(ring(700,247,24,28,28),"gold",3,"paper"),
+    cut(shell,"gold",5), cut(inset,"gold",2,"paper"),
+    times(12,i=>cut(ring(442,354+7*i,8,5,10),"gold",1.6)),
+    cut(hair,"red",3),
+    cut([[684,366],[671,385],[662,399],[662,419],[641,444],[656,451],[654,460],[660,465],
+      [656,475],[662,489],[689,493],[687,515],[644,540],[699,575],[778,534],[733,506],[727,475],
+      [752,440],[734,417],[715,399]],"ink",3,"paper"),
+    rule([[670,420],[687,417],[679,424],[670,420]],3,"blue"),
+    rule(smooth([[737,373],[765,389],[751,414],[787,457],[776,478],[797,512]],8),4,"red"),
+    rule(smooth([[781,359],[765,370],[795,412],[777,426],[804,467]],7),3,"red"),
+    turn("portrait","The unreliable portrait","1 ¶¶48–51 · the gold locket",
+      "The general slides a miniature across his desk. Warden doubts the tiny painting will help him recognize Rhaine. Its red hair proves memorable all the same.",
+      card([492,700,416,102],"Rhaine in gold","Can he trust the likeness?",33,"gold")),
+    turn("eyes","A memory at the door","1 ¶¶89–92 · the brass handle",
+      "Warden has left the locket behind. At the handle he remembers a man with the painted girl’s hair. Roland is the friend he has just been talking about.",
+      card([995,209,358,116],"A man’s face","The same auburn hair",33,"red")),
+    turn("listen","A limited offer","1 ¶93 · one last offer",
+      "Warden offers to listen for news. He explicitly makes no promise. The general’s enthusiasm outruns the offer.",
+      {...card([973,406,401,133],"Only to listen","He promises nothing",40,"red","round"),weight:4}),
+    turn("hand","Back in his hand","1 ¶¶94–96 · the general rises",
+      "Edwin presses the locket into Warden’s hand and offers to pay. Only then does Warden ask what the quarrel was about. Edwin calls his son’s death murder.",
+      card([995,614,358,123],"The locket returns","Edwin offers to pay",30,"gold","box")),
+    turn("change","A change of mind","1 ¶¶92–93 · the remembered face",
+      "The image comes just before Warden speaks again.",
+      {mark:"link",from:"eyes",to:"listen",arrow:"end",weight:3,tint:"red"}),
+    turn("answer","Edwin’s response","1 ¶¶93–94 · at the door",
+      "Warden gets the locket back. The passage records an offer of payment.",
+      {mark:"link",from:"listen",to:"hand",arrow:"end",weight:3,tint:"gold"}),
+    rule([[55,837],[1345,837]],2),
+    words(700,892,"He can carry her portrait. Rhaine chooses whether to return.",35,"ink","caption"),
+  ];
+  return sheet(killing,"","A promise withheld",
+    "Follow the locket from the desk to Warden’s hand. The dashed arrow marks a guess. The face at the door comes to him in memory.",
+    {chart:"diagram",archetype:"board",cartouche:[700,101],spec:marks.flat(Infinity)},[],
+    "The profile imagines the miniature. The chapter supplies the gold heart, hair and eyes.");
+}
+
+function redFever() {
+  const ask = (...args)=>note(waits,...args);
+  // The open tin is a large cutaway. Its two disks have no inscriptions.
+  const tin = (left,top,w,h,chamfer) => {
+    const r=left+w, b=top+h, d=chamfer;
+    return [[left+d,top],[r-d,top],[r,top+d],[r,b-d],[r-d,b],[left+d,b],[left,b-d],[left,top+d]];
+  };
+  const marks = [
+    words(244,105,"Who holds it?",27,"teal","heading"),
+    words(1147,105,"Street talk",27,"gold","heading"),
+    rule([[54,153],[419,153]],1.8,"teal"),rule([[981,153],[1346,153]],1.8,"gold"),
+    ask("pocket","A winter coat","1 ¶59 · the windowless bedroom",
+      "By candlelight Warden searches a closet propped on a crate. He takes the tin from the coat’s front pocket.",
+      card([52,213,345,107],"A coat pocket","Warden finds the tin",33,"teal","page")),
+    ask("look","A second look","3 ¶50 · in the Professor’s room",
+      "Warden tosses the tin over. The Professor rattles it by his ear before opening it. He wants to know where Warden got it.",
+      card([52,405,345,104],"The Professor","He looks inside",33,"teal")),
+    ask("keep","Can he keep it?","3 ¶¶77–80 · the request",
+      "Warden still needs what is inside. The Professor holds on a moment longer, then gives the tin back. Warden puts it in his satchel.",
+      card([52,592,345,109],"Back to Warden","Into his satchel",32,"teal","box")),
+    ask("pass","A toss across the room","1 ¶59 and 3 ¶50 · the same tin",
+      "Warden says where the tin came from in his narration. He gives the Professor a joke for an answer.",
+      {mark:"link",from:"pocket",to:"look",arrow:"end",weight:4,tint:"teal"}),
+    ask("returned","A loan for a look","3 ¶¶77–80 · after the questions",
+      "The Professor asks to keep the tin. Its return settles the question.",
+      {mark:"link",from:"look",to:"keep",arrow:"end",weight:4,tint:"teal"}),
+    cut(tin(450,202,500,211,26),"ink",4), cut(tin(465,217,470,181,19),"ink",2,"paper"),
+    [515,791].map(x=>cut(box(x,406,94,25),"ink",3)),
+    cut(tin(450,425,500,258,27),"ink",5), cut(tin(466,441,468,226,21),"ink",2,"paper"),
+    cut(box(644,677,112,17),"ink",2),
+    ask("name","A borrowed name","3 ¶¶56–58 · the old epidemic",
+      "The Professor gives the drug a street name. It brings back the epidemic that killed Warden’s family when he was a small child.",
+      card([480,242,440,125],"Red fever","The name he knows",48,"red")),
+    [591,809].map(x=>[cut(ring(x,555,91,91,45),"red",5),rule(K.arc(x,555,75,75,200,304,20),7,"red")]),
+    ask("price","The quoted price","3 ¶¶59–62 · out of reach",
+      "The Professor quotes one argent for a dose. He says that is beyond his means. Warden says he has not tried it.",
+      card([995,203,352,109],"One argent","His price for a dose",34,"gold")),
+    ask("names","Two possible sellers","3 ¶¶63–68 · what he has heard",
+      "The Professor has heard that Truss has some and is less sure of Gerald the Idle. He rules out both as makers or importers.",
+      card([990,390,362,136],"Word of Truss","Less certain of Gerald",32,"gold","page")),
+    ask("unknown","The source stays open","3 ¶¶67–73 · who brings it in",
+      "The Professor cannot identify the supplier. A syndicate and a newcomer are possibilities raised in conversation.",
+      card([995,610,352,101],"Who supplies it?","He cannot say",31,"ink","box")),
+    ask("rumour","Names by hearsay","3 ¶¶63–68 · the source",
+      "A lead on who might sell it does not identify who makes it.",
+      {mark:"link",from:"names",to:"unknown",line:"dashed",arrow:"end",weight:3,tint:"gold"}),
+    rule([[58,757],[1342,757]],1.6),
+    ask("coins","What Warden pays","3 ¶76 · beside the candle",
+      "Warden sets down one argent and then another. The Professor has already opened the tin. Nobody sells Warden a disk.",
+      card([74,793,461,113],"Two coins left","Beside the candle",32,"teal")),
+    [650,750].map(x=>[cut(ring(x,850,41,41,30),"gold",4),cut(ring(x,850,31,31,30),"gold",2,"paper")]),
+    ask("purse","What the Professor returns","3 ¶¶83–86 · the parting joke",
+      "The Professor tosses back Warden’s purse after he has already returned the tin. The text leaves the instant of the theft unobserved.",
+      card([864,793,461,113],"One purse returned","A pickpocket’s farewell",32,"ink")),
+  ];
+  return sheet(waits,"","A name for the disks",
+    "Read down the left for the tin and down the right for what the Professor has heard. Compare the price he quotes with the coins Warden leaves behind.",
+    {chart:"diagram",archetype:"board",cartouche:[700,97],spec:marks.flat(Infinity)},[],
+    "The enlarged tin and coins compare what changes hands. The chapter gives the number of disks and their colour. The hinge and arrangement are imagined.");
+}
+
+const {chair,hearth,shelf,candle} = require("../kit/figures");
+const timber = "#7b4734", pine="#346058";
+const floorboard = (x,y,w) => group(
+  shape(box(x,y,w,14),"foundation",timber,"diagonal"),
+  shape(box(x-3,y-3,w+6,5),"roof","#9e6740"));
+const inside = (x,y,w,h,tint) => group(
+  shape(box(x,y-h,w,h),"interior",tint),
+  shape(box(x-5,y-h-8,w+10,10),"roof",timber),
+  [x,x+w-10].map(u=>shape(box(u,y-h,10,h),"roof",timber)),floorboard(x,y,w));
+const fixture = (x,y,s,tint,flip) => group(
+  chair(x,y,{scale:s,flip}),man(x,y,{pose:"sit",scale:s,tint,flip}));
+const roomsPlan = (work,suffix,name,reading,anchors,scene,split,places,route,passages,limit)=>({
+  ...sheet(work,suffix,name,reading,
+    {chart:"land",survey:true,climate:"none",panels:{y:[split]},allEstimated:true,
+      cartouche:[287,67],compass:[1230,129]},[route],limit),
+  anchors,places,scene,passages,land:{coast:[]},
+});
+
+function study() {
+  const split=556, y=445, bar=838;
+  // The way back through the hall runs left. In the pub the reader follows
+  // the voices to the right. There is no street joining the two interiors.
+  const anchors={wait:[438,y],desk:[959,y],handle:[674,y],hall:[306,y],
+    exit:[137,y],earl:[273,bar],back:[1042,bar],stairs:[1301,bar-109]};
+  const {wait,desk,handle,hall,exit,earl,back,stairs}=anchors;
+  const heart = [[0,-8],[-6,-13],[-13,-11],[-17,-4],[-13,4],[0,17],[13,4],[17,-4],[13,-11],[6,-13]];
+  const scene=group(
+    frame(31,33,1369,split-16,gold),frame(31,split+15,1369,927,pine),
+    inside(72,y,577,177,"#e0c493"),
+    K.door(103,y-133,67,133,{tint:gold}), K.column(89,y-158,12,158),K.column(182,y-158,12,158),
+    times(3,i=>group(K.column(232+64*i,y-154,11,154),shape(box(217+64*i,y-170,30,14),"roof",timber))),
+    chair(427,y,{scale:6}),man(557,y,{scale:6,flip:true,tint:slate}),
+    inside(647,y,678,215,"#ecd8a8"),
+    K.door(648,y-163,78,163,{tint:timber}),shape(ring(668,y-66,8,8,14),"metal",gold),
+    shelf(798,y,{scale:5.6,w:20,h:34,rows:4,tint:"#43352f"}),
+    shelf(1250,y,{scale:5.6,w:20,h:34,rows:4,tint:"#43352f",seed:40}),
+    hearth(964,y,{scale:6,w:32,h:33,lit:false}),
+    K.window(1080,y-184,83,123,{style:"vault",tint:"#f3d279"}),
+    fixture(888,y,6,rust,false),fixture(1062,y,6,slate,true),table(977,y,{w:25,scale:6}),
+    shape(box(908,y-48,137,26),"roof",timber),
+    [-1,1].map(i=>shape(ring(977+i*37,y-35,4),"metal",gold)),
+    K.place(shape(heart,"metal",gold),962,y-69,{scale:.75}),
+    onFoot([desk,handle,hall,exit],6),
+    // The brass handle singled out at the point of departure.
+    frame(579,58,1043,188,rust),shape(ring(634,120,31,31,22),"metal",gold),
+    shape(ring(634,120,19,19,18),"roof",timber),shape(box(630,113,67,14),"metal",gold),
+    inside(72,bar,1119,166,"#dabd91"),
+    K.door(95,bar-117,58,117,{open:true}),
+    [256,423,590].map(x=>table(x,bar,{w:22,scale:5,tint:timber})),
+    shape(box(684,bar-52,159,52),"masonry",timber,"horizontal"),
+    shape(box(675,bar-59,177,11),"roof",slate),
+    man(722,bar,{pose:"walk",scale:5,tint:rust}),
+    [[906,"#635143"],[966,"#655943"],[1028,"#725749"],[1131,pine]].map(([x,tint],i)=>
+      man(x,bar,{pose:i===0?"point":"stand",flip:i===3,tint,scale:i===3?6:5})),
+    K.stairs(1191,bar,110,109,10,{tint:"#b88764"}),
+    onFoot([earl,back,[1191,bar],stairs],5),
+  );
+  const places={
+    settlements:{"Drawing room":spot(wait,22,48),"The desk":spot(desk,0,48),"Brass handle":spot(handle,0,48),
+      "Long hall":spot(hall,0,48),"Gilded door":spot(exit,0,48),
+      "Staggering Earl":spot(earl,0,46),"Back room":spot(back,0,46),"Warden’s room":spot(stairs,0,-45)},
+    titles:{"Chapter 1 · Kor’s Heights":[277,234,0,24,"region"],"A hand on the door":[870,108,0,26,"plain"],
+      "One small offer":[870,151,0,26,"warning"],"Chapter 2 · Low Town":[275,623,0,26,"region"],
+      "He follows the voices":[710,630,0,26,"plain"],"A tax on pensions":[1094,630,0,28,"warning"]},
+    regions:{"At the general’s":panel(0,0,1400,split),"At the Earl":panel(0,split,1400,960)},
+  };
+  const route=walk(killing,"Warden","Chapters 1–2 · Warden hears Roland’s name at the general’s house and again at the Earl.",[
+    ["offer/wait","Drawing room","Yesterday’s letter","1 ¶¶2–8 · in the heat",
+      "A summons signed by Edwin Montgomery brought Warden north. He waits under Botha’s eye. The drought in Low Town seems to him a mere inconvenience up here."],
+    ["offer/desk","The desk","Gold across the desk","1 ¶¶20–24, 48–57 · the study",
+      "Edwin sits across from Warden and gives him a miniature to examine. His daughter has been missing for two days. He thinks she left of her own will.",
+      [target("Rhaine’s portrait","-locket?item=portrait")]],
+    ["offer/handle","Brass handle","A hand on the door","1 ¶¶87–96 · about to leave",
+      "Warden has refused. At the handle a remembered face stops him. He offers to listen for news. Edwin presses the locket into his hand.",
+      [target("What he offers","-locket?item=listen"),target("The quarrel","-locket-timeline?event=row")]],
+    ["offer/hall","Long hall","Past Botha","1 ¶97 · leaving",
+      "Warden passes Botha again and takes the long hall to the front room."],
+    ["offer/street","Gilded door","Into the sun","1 ¶97 · the street",
+      "He steps outside wishing he could undo the last few minutes."],
+    ["offer/earl","Staggering Earl","An empty room","2 ¶¶1–3 · the return",
+      "Low Town feels hotter still. Inside the cool common room the tables and counter stand unattended."],
+    ["offer/association","Back room","Three visitors","2 ¶¶3–11, 25–29, 37–43 · behind the counter",
+      "The three men are here for Adolphus. When they leave he defends Roland, founder of the Veterans’ Association, and objects to taxing the pension.",
+      [target("The pension","-locket-timeline?event=pension")]],
+    ["offer/room","Warden’s room","Out of the suit","2 ¶49 · narrow stair",
+      "The clothes he wore for the general come off upstairs. He goes back out in his usual clothes."],
+  ]);
+  return roomsPlan(killing,"-study","Two visits, one name",
+    "Read back from the desk to the gilded door, then follow the voices inside the Earl. Edwin speaks of his son. Adolphus remembers a man who stood up for soldiers.",
+    anchors,scene,split,places,route,[
+      {from:"Drawing room",to:"The desk",via:[handle]}, {from:"The desk",to:"Brass handle",via:[[804,y]]},
+      {from:"Brass handle",to:"Long hall",via:[wait]}, {from:"Long hall",to:"Gilded door",via:[[215,y]]},
+      {from:"Gilded door",to:"Staggering Earl",directed:true,break:"Chapters 1–2 · Warden describes the return without naming the intervening streets."},
+      {from:"Staggering Earl",to:"Back room",via:[[700,bar]]},
+      {from:"Back room",to:"Warden’s room",via:[[1191,bar]]}],
+    "Two imagined elevations. The furniture and exits follow the chapters. The red lines trace the order of rooms without assigning bearings or lengths.");
+}
+
+function bedroom() {
+  const y=425, z=831, split=514;
+  const anchors={stairs:[206,y],door:[397,y],stool:[639,y],wardrobe:[1177,y],
+    canal:[140,z],stoop:[517,z],room:[937,z]};
+  const {stairs,door,stool,wardrobe,canal,stoop,room}=anchors;
+  const scene=group(
+    frame(32,35,1368,split-14,slate),frame(32,split+13,1368,923,rust),
+    inside(65,y,295,182,"#c99271"),inside(357,y,470,199,"#edce99"),
+    inside(824,y,503,199,"#6c5043"),
+    man(122,y,{scale:6,hat:"cap"}),man(204,y,{scale:6,hat:"cap",pose:"point"}),
+    man(279,y,{scale:6,hat:"cap",flip:true}),
+    K.door(365,y-155,71,155,{style:"flat",open:true}),
+    man(493,y,{scale:6,tint:rust,pose:"walk"}),
+    times(3,i=>line(K.arc(437,y-90,16+10*i,16+10*i,136,224,8),2,"shaft")),
+    chair(639,y,{scale:5,back:5}),shape(box(703,y-121,90,9),"roof",timber),
+    shape([[722,296],[715,278],[719,268],[734,268],[738,277],[732,296]],"glass","#716055"),
+    times(3,i=>line([[725,270],[713+13*i,250],[709+13*i,253]],2)),
+    [754,769].map(x=>shape(ring(x,295,6),"metal",gold)),
+    bed(935,y,{scale:6,w:29}),
+    shape([[1008,303],[1111,238],[1281,413],[1057,413]],"interior","#e0ad63"),
+    candle(1008,y-67,{scale:6,h:6}),man(986,y,{tint:rust,scale:6,pose:"hold"}),
+    crate(1231,y,{scale:5.5}),shape(box(1098,y-46,12,46),"roof",timber),
+    K.place(group(shape(box(-87,-158,174,160),"roof",timber),
+      shape(box(-78,-150,156,143),"interior","#413b35"),
+      shape(box(-72,-135,144,5),"metal",gold),
+      shape([[-48,-104],[-14,-126],[14,-126],[48,-104],[63,-55],[46,-49],[35,-73],[40,-16],[-40,-16],[-35,-73],[-46,-49],[-63,-55]],"interior",pine),
+      shape(box(-30,-66,25,22),"roof","#213e38"),
+      shape(box(-27,-73,18,16),"metal",gold),line([[0,-125],[0,-16]],1.7)),
+    1178,y-44,{turn:1}),
+    onFoot([stairs,door,stool,wardrobe],6),
+    // At the Professor’s a match brings a room into view for a second time.
+    shape(box(65,740,142,94),"water","#528a90","wave"),
+    shape(box(207,730,18,104),"foundation",slate,"brick"),
+    times(4,i=>group(
+      shape(box(237+i*49,708-i%2*35,45,122+i%2*35),"masonry","#975b45","brick"),
+      K.roof(237+i*49,708-i%2*35,45,32,{tint:slate}),
+      times(2,j=>K.window(244+i*49+j*18,726-i%2*35,12,33,{style:"round",bars:false,tint:"#443932"})))),
+    floorboard(227,z,362),inside(590,z,739,210,"#6a564d"),
+    K.door(609,z-142,73,142,{style:"flat",open:true}),
+    [442,511,567].map(x=>group(chair(x,z,{scale:5,back:5}),man(x,z,{scale:5,pose:"sit",tint:slate}))),
+    K.place(shape(box(-29,-145,58,145),"roof","#996b46","horizontal"),717,z,{turn:-12}),
+    shape(ring(1062,z-128,135,78,30),"interior","#c28c4e"),
+    shape(ring(1062,z-128,88,57,24),"interior","#ecc775"),
+    table(1050,z,{scale:7,w:23}),candle(1062,z-65,{scale:7,h:7}),
+    chair(925,z,{scale:7,back:5}),man(925,z,{scale:7,tint:rust,pose:"sit"}),
+    shape(box(1164,z-113,100,112),"interior",pine,"diagonal"),
+    man(1196,z,{scale:7,pose:"sit",flip:true,tint:"#765177"}),
+    [-1,1].map(i=>shape(box(1198+i*40,z-55,24,55),"interior",pine)),
+    shape(box(1139,z-69,42,31),"metal","#d0c8a4"),
+    [-1,1].map(i=>shape(ring(1160+i*10,z-53,7),"roof",rust)),
+    onFoot([canal,stoop,room],5),
+  );
+  const places={
+    settlements:{"Second stairwell":spot(stairs,0,45),"Unlocked door":spot(door,13,45),
+      "Living room":spot(stool,0,45),"Bedroom":spot(wardrobe,0,45),
+      "Canal":spot(canal,0,47),"The stoop":spot(stoop,0,47),"Professor’s room":spot(room,55,47)},
+    titles:{"Chapter 1 · Near the docks":[811,101,0,26,"region"],
+      "No sign of a struggle":[653,190,0,23,"plain"],
+      "A winter coat":[1027,190,0,27,"warning"],
+      "Chapter 3 · North by the canal":[279,584,0,25,"region"],
+      "Another candle":[857,586,0,24,"plain"],"The same tin":[1198,586,0,29,"warning"]},
+    regions:{"Reinhardt’s flat":panel(0,0,1400,split),"To the Professor":panel(0,split,1400,960)},
+  };
+  const route=walk(waits,"Warden","Chapters 1 and 3 · Two rooms lit by matches, one small object.",[
+    ["tin/guards","Second stairwell","The guards wait","1 ¶¶20–28 · upstairs",
+      "The lieutenant has heard that a girl ran through the streets crying out about blood. He asks Warden to talk to her father.",
+      [target("What the guard heard","-tin-timeline?event=guard")]],
+    ["tin/door","Unlocked door","No answer","1 ¶¶29–31 · three knocks",
+      "Warden announces himself and goes in alone. The guards had been preparing to break down a door that was already unlocked."],
+    ["tin/stool","Living room","Reinhardt’s account","1 ¶¶34–36, 45–51, 58 · the stool",
+      "Warden finds Gertrude dead. Reinhardt can remember what he did but cannot explain it. Warden sees no broken furniture or crockery."],
+    ["tin/coat","Bedroom","Four matches","1 ¶¶59–60 · the closet",
+      "It takes three matches to find a candle and another to light it. In a coat pocket he finds a tin containing two red disks.",
+      [target("From coat to satchel","-tin?item=pocket")]],
+    ["tin/canal","Canal","Towards Hempden","3 ¶¶1–4 · leaving the bar",
+      "Warden follows the canal north from the docks towards the industrial districts. He remembers when the ironworks here still offered a living."],
+    ["tin/stoop","The stoop","Three men","3 ¶¶5–10 · the stairs",
+      "One of three men leans aside. Warden moves the broken door himself, then knocks at the end of the hall."],
+    ["tin/professor","Professor’s room","Another match","3 ¶¶14–22, 50, 56 · a green chair",
+      "The Professor lights a candle. He opens the tin Warden tosses him and gives the drug its street name.",
+      [target("Where does it come from?","-tin?item=unknown"),target("The old epidemic","-tin-timeline?event=plague")]],
+  ]);
+  return roomsPlan(waits,"-rooms","By the light of a match",
+    "Follow Warden indoors twice. One candle reveals the coat with the tin. Another lights the table where he leaves two coins.",
+    anchors,scene,split,places,route,[
+      {from:"Second stairwell",to:"Unlocked door",via:[[311,y]]},
+      {from:"Unlocked door",to:"Living room",via:[[523,y]]},
+      {from:"Living room",to:"Bedroom",via:[[825,y]]},
+      {from:"Bedroom",to:"Canal",directed:true,break:"Chapters 1–3 · Warden goes on his rounds, visits Mazzie and stops for a drink before following the canal."},
+      {from:"Canal",to:"The stoop",via:[[286,z]]},{from:"The stoop",to:"Professor’s room",via:[[684,z]]}],
+    "Imagined sections in reading order. The canal and old ironworks set the scene. Distances, room layouts and clothing are illustrative. Warden appears twice upstairs to show two moments.");
+}
+
+// In the telling the morning starts twice. A visit already under way makes
+// room for yesterday’s summons and, later, an earlier quarrel.
+function montgomeryTime() {
+  const segments=[{id:"turns",mode:"linear",t0:0,t1:15}];
+  return timeline(killing,"Before the offer",
+    "Read across for the telling, up for the order of events. Edwin reports the quarrel early in the interview. Warden learns its subject only after he offers to help.",
+    {
+      archetype:"warp",calendar:"Tomorrow, the Killing · Chapters 1–2",
+      chronology:{
+        basis:"Chapter 1 opens with Warden waiting. The letter came yesterday. Edwin says his daughter has been gone two days. His report of the quarrel sends the telling further back.",
+        uncertainty:"The steps show order only. Edwin believes Rhaine left voluntarily. His description of Roland’s death tells us what the quarrel concerned. It leaves the facts of the death open.",
+        travel:"Chapter 1 ends in the street. Chapter 2 resumes in Low Town and takes Warden through the empty bar to the voices behind it.",
+        refs:[0],
+      },
+      warp:{mode:"narrative",readingScale:{unit:"passage",segments,xLeft:173,xRight:1360},
+        storyScale:{unit:"sequence",segments,yBottom:876,yTop:126},storyLabel:"Order of events",
+        storyTicks:ticks([[2,"Two days"],[3,"Yesterday"],[5,"The study"],[8,"Refusal"],[10,"The door"],[12,"Low Town"],[14,"The tax"]])},
+      axis:{label:"Reading order",ticks:ticks([[1,"Heat"],[3,"Desk"],[5,"Absence"],[8,"Refusal"],[11,"Quarrel"],[14,"Pension"]])},
+      eras:[{id:"visit",label:"Kor’s Heights · Chapter 1",t0:0,t1:11.5},
+        {id:"pub",label:"Low Town · Chapter 2",t0:11.5,t1:15}],
+      annotations:[
+        {at:[624,162],width:322,title:"The general’s account",text:"Edwin says Rhaine finished school six months ago and has resisted being married off. We hear only his side of their argument."},
+        {at:[249,360],width:315,title:"A summons recalled",text:"A man in crimson livery came to the Earl. Warden nearly sent him away. By the time he tells us, he is already waiting to see the general."},
+        {at:[1018,555],width:308,title:"What the fight was about",text:"Only after the offer does Edwin name his son’s death as the cause of the quarrel. He calls it murder."},
+      ],
+    },
+    [["now","The visit",rust],["then","Before the visit",slate],["pub","At the Earl",pine]],
+    [
+      ["heat","now","In the heat","Morning","1 ¶¶2–3 · waiting","Warden is already at the mansion in Kor’s Heights.",4],
+      ["letter","then","A summons","Yesterday","1 ¶3 · the letter","Edwin’s letter requested a meeting the following morning.",3,"milestone","flashback"],
+      ["desk","now","Across the desk","After the bell","1 ¶¶15–24 · the study","Botha admits Warden. He sits opposite the general.",5],
+      ["gold","now","The miniature","In the study","1 ¶¶48–51 · the drawer","Edwin shows Warden his daughter’s likeness in a gold locket.",6],
+      ["gone","then","Rhaine missing","Two days earlier","1 ¶¶53–57 · the absence","Edwin says she has been missing for two days. He thinks she chose to go.",2,"milestone","flashback"],
+      ["row","then","The quarrel","Before she went missing","1 ¶¶59, 65 · Edwin’s account","Edwin takes the quarrel as the occasion of her departure. He has yet to say what they argued about.",1,"milestone","flashback"],
+      ["ask","now","Ask her back","In the study","1 ¶¶63–65 · the request","He wants Warden to find Rhaine in Low Town and ask her to come home.",7],
+      ["refusal","now","No leverage","Sitting down","1 ¶87 · a refusal","He knows neither her friends nor her habits. Even if he found her he could not force her home.",8],
+      ["face","now","A face returns","At the door","1 ¶92 · the handle","Warden pictures a man with the same hair as the woman in the locket.",9],
+      ["offer","now","Only to listen","At the door","1 ¶¶93–94 · the locket","Warden offers to listen for news. He makes no promise.",10],
+      ["murder","now","Her brother","After the offer","1 ¶¶95–96 · a last question","The general says the quarrel concerned her brother’s murder. This is his description of the death.",11,"revelation"],
+      ["voices","pub","Voices","Back at the Earl","2 ¶¶1–5 · the counter","Warden follows the sound to Adolphus and three visitors.",12],
+      ["invite","pub","An invitation","Before they go","2 ¶¶25–26 · Hroudland","Hroudland invites Adolphus to a meeting of the Veterans’ Association.",13],
+      ["pension","pub","Roland again","After they go","2 ¶¶37–43 · the pension","Adolphus defends Roland and resents the proposed tax. Warden recalls that Roland founded the Association.",14],
+    ],[
+      ["heat","letter","retrograde","The letter","1 ¶¶2–3","The heat brings the telling back to yesterday’s summons."],
+      ["gold","gone","retrograde","Two days","1 ¶¶48–57","The miniature introduces the news of an absence."],
+      ["row","ask","time-jump","His request","1 ¶¶59–65","Edwin asks Warden to find his daughter."],
+    ]);
+}
+function professorTime() {
+  return timeline(waits,"How news travels",
+    "Start with two versions of a child’s alarm. Follow what Warden sees and what the Professor has heard. The tin comes back before the purse.",
+    {
+      archetype:"chronicle",calendar:"She Who Waits · Chapters 1–3",
+      chronology:{
+        basis:"The order follows disclosure. Karl repeats an alarm near noon in chapter 1. After Wren’s lesson in chapter 2, Warden leaves a bar around dinner time in chapter 3 and visits the Professor.",
+        uncertainty:"A step is a passage. The two reports about Reinhardt’s daughter have no common clock. A childhood epidemic enters the telling when Warden hears the name of the drug.",
+        travel:"The rounds and Mazzie’s lesson intervene between the flat and the walk north beside the canal. The Professor names possible sellers. No visit to either follows in chapter 3.",
+        refs:[0],
+      },
+      scale:{unit:"passage",xLeft:166,xRight:1363,segments:[{id:"order",mode:"linear",t0:0,t1:17}]},
+      axis:{label:"Order of disclosure",ticks:ticks([[1,"Noon"],[4,"The stool"],[6,"Coat"],[8,"Canal"],[11,"The name"],[14,"Coins"],[16,"Purse"]])},
+      eras:[{id:"flat",label:"1 · The alarm",t0:0,t1:6.5},{id:"lesson",label:"2 · Cards",t0:6.5,t1:7.5},
+        {id:"teach",label:"3 · An old teacher",t0:7.5,t1:17}],
+      annotations:[
+        {at:[346,479],width:277,title:"Two tellings",text:"Karl reports a killing. The lieutenant has heard of a girl crying out about blood. Neither man has entered the flat with Warden."},
+        {at:[526,238],width:264,title:"Who heard Sarah?",text:"Her father says she saw the killing. Her words reach Warden through other people."},
+        {at:[950,741],width:305,title:"A familiar sound",text:"Warden knows the name of the epidemic that killed his family. It takes the Professor to tell him that the same name now sells a drug."},
+      ],
+    },
+    [["word","Reports",slate],["object","Things in hand",rust],["walk","Warden",pine]],
+    [
+      ["karl","word","Karl","Near noon","1 ¶¶6–14 · the Earl","Karl reports what a child cried out in the street."],
+      ["guard","word","The guard","On the stairs","1 ¶¶21–28 · the lieutenant","The officer has heard about a girl shouting about blood. He says she is at the station."],
+      ["entry","walk","Inside alone","After three knocks","1 ¶¶29–35 · the door","Warden enters to find Gertrude dead and Reinhardt in a corner."],
+      ["sarah","word","Sarah saw","On the stool","1 ¶¶45–51 · Reinhardt speaks","Reinhardt says Sarah saw him do it. Warden has yet to hear from her directly."],
+      ["candle","object","A candle","After the guards enter","1 ¶¶54–59 · the bedroom","Warden uses a fourth match to light the candle."],
+      ["tin","object","Two disks","In the coat","1 ¶59 · front pocket","He pockets a small tin with a pair of red disks inside."],
+      ["lesson","walk","The cards","On his rounds","2 ¶¶9–14, 36–39 · Mazzie","At Mazzie’s lesson Wren guesses the last card wrong."],
+      ["canal","walk","North","Around dinner time","3 ¶¶1–4 · the bar","Warden leaves the bar and follows the canal north."],
+      ["catch","object","The catch","With the Professor","3 ¶50 · the tin","The Professor catches it and looks inside."],
+      ["fever","word","Red fever","After a look","3 ¶¶55–56 · a name","The Professor tells Warden what people call the drug."],
+      ["plague","walk","An old loss","A memory of childhood","3 ¶57 · the epidemic","The name takes him back to a childhood epidemic in which his parents and sister died.",null,"milestone","flashback"],
+      ["price","word","One argent","A quoted price","3 ¶¶59–62 · a dose","The Professor says the price puts it beyond his reach."],
+      ["sellers","word","Two leads","By hearsay","3 ¶¶63–68 · who sells","He has heard of Truss and possibly Gerald the Idle. He cannot identify the supplier."],
+      ["coins","object","Two coins","Beside the candle","3 ¶76 · payment","Warden puts down an argent and then adds another."],
+      ["satchel","object","The satchel","After a request","3 ¶¶77–80 · the tin","The Professor wants to keep the tin. Warden takes it back."],
+      ["purse","object","His purse","Before he goes","3 ¶¶83–86 · parting","Another object flies back into Warden’s hand. The Professor still has the knack."],
+    ],[
+      ["karl","entry","causal","Breakfast waits","1 ¶¶13–16, 29–31","Karl’s news brings Warden to Reinhardt’s flat."],
+      ["fever","plague","retrograde","Childhood","3 ¶¶56–57","The drug shares its name with the epidemic."],
+      ["catch","fever","causal","Recognition","3 ¶¶50–56","Warden has brought the tin to someone who can name the contents."],
+    ]);
+}
+
+// The genealogy grammar cites the people. Ties carry their passage in the
+// note because the edge format has no separate source or locator fields.
+const {tree} = require("../kit/tree");
+function household(work,layout,people,ties) {
+  const family=tree(layout);
+  for (const [id,row,name,epithet,house,where,text,focus] of people) {
+    family.person(id,row,name,epithet,{...evidence(work,where,text),house,
+      w:238,h:84,size:18,major:true,...(focus && {solid:true})});
+  }
+  for(const [from,to,kind,label,where,text] of ties) {
+    family.link(from,to,kind,{label,pinLabel:true,note:work.locator+where+" · "+text});
+  }
+  const {nodes,edges,crossings}=family.layout();
+  if(crossings.length) throw Error(crossings.join("\n"));
+  return {nodes,edges};
+}
+const caption=(x,y,text,size=24,italic=false)=>({at:[x,y],text,size,italic});
+const inkPath=(list,fill,stroke="trim",weight=2)=>({
+  path:"M"+points(list).map(a=>a.join(" ")).join(" L")+(fill?" Z":""),stroke,weight,...(fill && {fill}),
+});
+function montgomeryFamily() {
+  const households=household(killing,{rows:[212,460,712],left:111,right:1289,gap:232},[
+    ["mother",0,"Rhaine","The girl’s mother","house","1 ¶49 · naming his daughter","Edwin says she died giving birth. The girl carries her name."],
+    ["edwin",0,"Edwin Montgomery","The general","house","1 ¶¶3, 49, 81–89 · the family","Edwin recalls how his son and he could agree on at least one thing. They both doted on Rhaine."],
+    ["broker",0,"Iomhair Gilchrist","A list of three","visits","1 ¶¶73–77, 85 · the list","According to Edwin, Gilchrist put Warden first among three men who could help quietly."],
+    ["daughter",1,"Rhaine Montgomery","Missing for two days","house","1 ¶¶49–57, 81 · daughter and sister","Edwin says his daughter idolizes her dead brother. She has yet to speak for herself here.",true],
+    ["roland",1,"Roland Montgomery","Son and founder","house","1 ¶¶81–89 and 2 ¶¶38–41 · two memories","Edwin’s son and Warden’s friend founded the Veterans’ Association. Adolphus remembers him with admiration.",true],
+    ["warden",1,"Warden","An old friend","visits","1 ¶¶87–94 · leaving the desk","Warden admits that Roland was his friend. He remembers both pleasure and pain."],
+    ["hroudland",2,"Hroudland","The Association","visits","2 ¶¶6–8, 25 · the invitation","He offers fellowship to Warden but says he came for Adolphus."],
+    ["adolphus",2,"Adolphus","Publican and veteran","earl","2 ¶¶3–5, 38–40 · after the men go","The pension means enough to Adolphus for him to argue with his old comrade."],
+    ["adeline",2,"Adeline","Keeps the bar solvent","earl","2 ¶3 · the empty bar","Warden credits Adeline with keeping the business afloat. She is absent when he comes in."],
+  ],[
+    ["mother","daughter","parent","Mother","1 ¶49","Edwin names his daughter for her mother."],
+    ["edwin","daughter","parent","Father","1 ¶49","The locket holds his daughter’s portrait."],
+    ["edwin","roland","parent","Father","1 ¶¶81–89","Warden speaks to Edwin about his son."],
+    ["broker","warden","bond","Recommends","1 ¶85","The recommendation reaches us through Edwin."],
+    ["daughter","roland","kin","Brother and sister","1 ¶¶81, 96","Edwin describes his daughter’s devotion."],
+    ["roland","warden","bond","Friends","1 ¶87","Warden acknowledges the friendship."],
+    ["roland","adolphus","bond","Defended by","2 ¶¶38–40","Adolphus defends Roland’s ideas about standing up for veterans."],
+    ["hroudland","adolphus","bond","Invites","2 ¶25","Hroudland tells Adolphus he is welcome at a meeting."],
+    ["adolphus","adeline","marriage","Married","2 ¶3","Warden identifies his partner’s wife."],
+  ]);
+  const bands=[
+    ["house","The general’s account",121,286],
+    ["family","Siblings and a friend",383,542],
+    ["earl","At the Staggering Earl",627,791],
+  ].map(([id,label,top,bottom])=>({id,label,top,bottom,left:40,right:1360}));
+  const vignettes=[
+    {name:"The same name",...evidence(killing,"1 ¶49","Edwin explains who gave the missing girl her name."),marks:[
+      caption(116,344,"Two Rhaines",20,true)]},
+    {name:"A name heard twice",...evidence(killing,"1 ¶¶81–89 and 2 ¶¶38–43",
+      "Warden hears of Roland from his father, then from a fellow veteran."),marks:[
+      caption(700,860,"Roland founded the Association. Adolphus defends his cause.",30,true),
+      inkPath([[104,847],[200,847]],null,"trim",3),inkPath([[1200,847],[1296,847]],null,"trim",3)]},
+  ];
+  return sheet(killing,"-kin","Roland in two rooms",
+    "Follow the central line from Edwin to Roland to Adolphus. Fatherhood gives way to loyalty between veterans. Edwin invokes an old friendship. Adolphus invokes a shared cause.",
+    {chart:"genealogy",cartouche:[700,54],...households,bands,vignettes,houses:[
+      {id:"house",name:"The Montgomery family",color:rust},{id:"visits",name:"Intermediaries",color:slate},
+      {id:"earl",name:"The Earl",color:pine}]},[],
+    "The two Rhaines are mother and daughter. The excerpt identifies no mother for Roland. The lower band brings the publican’s household together even though Adeline is away from the counter.");
+}
+function guardians() {
+  const flat=household(waits,{rows:[277,558],left:70,right:640,gap:94},[
+    ["gertrude",0,"Gertrude","Mother","flat","1 ¶¶34, 57 · the living room","Warden recognizes Gertrude. He remembers having met her only once or twice."],
+    ["reinhardt",0,"Reinhardt","Father","flat","1 ¶¶15, 45–51 · beside the stool","Reinhardt says he can remember the killing but cannot say why he did it."],
+    ["sarah",1,"Sarah","At the station","flat","1 ¶¶24–26, 49–51 · two reports","The lieutenant says the girl is at the station. Reinhardt says Sarah saw him kill her mother.",true],
+  ],[
+    ["gertrude","sarah","parent","Mother","1 ¶¶13, 34, 49, 57","The daughter’s alarm concerns her mother."],
+    ["reinhardt","sarah","parent","Father","1 ¶¶24–26, 49–51","Reinhardt says Sarah saw him."],
+  ]);
+  // Use a personal bond here. The shared foster legend says “adoptive”.
+  const lesson=household(waits,{rows:[277,558],left:760,right:1330,gap:94},[
+    ["warden",0,"Warden","Guardian","lesson","2 ¶¶10–15 · at Mazzie’s","Warden calls Wren his surrogate child. He cannot give a certain age or ancestry for him."],
+    ["mazzie",0,"Mazzie","Teacher","lesson","2 ¶¶13–14, 47, 53 · the lesson","Warden arranged the lessons three years ago. Mazzie has also made it known that nobody here is to harm Wren."],
+    ["wren",1,"Wren","Sent ahead","lesson","2 ¶¶37–48 · after the last card","Wren expects a walk home. Warden asks him to go ahead and takes his place to talk to Mazzie.",true],
+  ],[
+    ["warden","wren","bond","Guardian","2 ¶¶10–15","Warden describes the role he has taken in the boy’s life."],
+    ["mazzie","wren","bond","Teaches","2 ¶¶13–14, 53","The lesson follows three years of teaching."],
+  ]);
+  const bands=[{id:"flat",label:"Chapter 1 · The tenement",left:32,right:680,top:117,bottom:879,tint:rust},
+    {id:"lesson",label:"Chapter 2 · The lesson",left:720,right:1368,top:117,bottom:879,tint:pine}];
+  const vignettes=[
+    {name:"The unforced door",...evidence(waits,"1 ¶¶6–14, 24–31, 49 · before Warden goes in",
+      "Sarah is away. Warden knocks three times and finds the door unlocked."),marks:[
+      caption(355,183,"The girl who saw her father",32),
+      caption(130,491,"Karl brings",21,true),caption(130,518,"the news.",21,true),
+      inkPath([[700,116],[700,881]],undefined,"trim",1.8),
+      inkPath(box(84,662,102,134),"card","pen",3),inkPath(box(95,672,80,113),"paper"),
+      inkPath(ring(157,728,7),"trim"),...times(3,i=>inkPath(K.arc(188,717,23+i*15,23+i*15,-51,51,12),null,"trim",3)),
+      caption(427,744,"Sarah has already left.",28),caption(427,804,"The guards wait at the door.",23,true)]},
+    {name:"Two different cards",...evidence(waits,"2 ¶¶13, 36–48, 53 · the last turn",
+      "Wren guesses the Broken Cage. Mazzie turns up Dashed Hopes, a ship breaking on a reef. The other cards are shown face down."),marks:[
+      caption(1045,183,"A guardian and a teacher",35),
+      caption(1258,478,"Three years",21,true),caption(1258,505,"of lessons",21,true),
+      ...[-36,-18,0,18,36].map(a=>inkPath(box(-36,-117,72,111).map(([x,y])=>{
+        const c=Math.cos(K.rad(a)), s=Math.sin(K.rad(a));return [1234+x*c-y*s,790+x*s+y*c];
+      }),"card","pen")),
+      inkPath([[1257,713],[1292,738],[1270,742],[1257,731]],pine),inkPath([[1261,712],[1277,697],[1281,725]],"trim"),
+      caption(940,744,"Wren goes on ahead.",28),caption(940,804,"Warden stays with Mazzie.",23,true)]},
+  ];
+  return sheet(waits,"-kin","When the children leave",
+    "In one room Warden can only hear about Sarah. In another he asks Wren to leave before talking to Mazzie. Compare the family ties on the left with the work of caring and teaching on the right.",
+    {chart:"genealogy",cartouche:[700,58],nodes:[...flat.nodes,...lesson.nodes],edges:[...flat.edges,...lesson.edges],
+      houses:[{id:"flat",name:"Sarah’s family",color:rust},{id:"lesson",name:"Wren’s care",color:pine}],bands,vignettes},[],
+    "Warden describes a guardian’s duties. Wren’s ancestry and any formal adoption remain open. The two groups compare separate conversations.");
+}
+
 // Validate pairs first. Keep the shared vertices named on disk.
 function write(dir, drawing) {
   const {spec} = writeSheet(dir, drawing);
@@ -634,6 +1169,7 @@ function write(dir, drawing) {
   console.log(drawing.id,bytes,"bytes");
 }
 const dir = process.argv[2];
-for (const drawing of [warden(),geraldine(),wardenTime(),courtTime(),alleys(),expressions()]) {
+for (const drawing of [warden(),geraldine(),wardenTime(),courtTime(),alleys(),expressions(),
+  locket(),redFever(),study(),bedroom(),montgomeryTime(),professorTime(),montgomeryFamily(),guardians()]) {
   if (!dir || path.basename(dir) === drawing.id) write(dir || path.join("data", drawing.id), drawing);
 }
