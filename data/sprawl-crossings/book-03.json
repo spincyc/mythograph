@@ -1,12 +1,23 @@
 {
   "title": "Mona Lisa Overdrive",
-  "sources": ["https://www.everand.com/book/769291880/Mona-Lisa-Overdrive"],
-  "limits": "The sample opens the flight and the arrival at Factory. Later encounters follow summaries and criticism. The possibility of a meeting near Alpha Centauri gives no bodily journey.",
+  "sources": [
+    "https://www.everand.com/book/769291880/Mona-Lisa-Overdrive",
+    "William Gibson, Mona Lisa Overdrive (1988), chs. 3–8, Malibu and Brigitte, the Florida squat, Sally in London and Prior at the airport; checked against an unofficial transcription",
+    "William Gibson, Mona Lisa Overdrive (1988), chs. 9–16, the journey to the bar, the Drag, the visit to the loft and Becker’s family film; checked against an unofficial transcription",
+    "William Gibson, Mona Lisa Overdrive (1988), chs. 19–23, Gerald’s surgery, Angie’s inquiry, the retinal identification and the mirror; checked against an unofficial transcription",
+    "William Gibson, Mona Lisa Overdrive (1988), chs. 26–31, Colin’s recordings, Kumiko’s escape and Bobby’s explanation to Slick; checked against an unofficial transcription",
+    "William Gibson, Mona Lisa Overdrive (1988), chs. 32–36, the broken unit, rooftop meeting, the hover, Margate Road, the shot at Bird and Brigitte’s account; checked against an unofficial transcription",
+    "William Gibson, Mona Lisa Overdrive (1988), chs. 37–39, the cranes, Colin’s intervention and Molly at Factory; checked against an unofficial transcription",
+    "William Gibson, Mona Lisa Overdrive (1988), chs. 40–42, Angie’s vision, the call to Yanaka, the bodies and Mona’s denial; checked against an unofficial transcription",
+    "William Gibson, Mona Lisa Overdrive (1988), chs. 43–45, cable and Judge, Petal’s car, 3Jane’s visits, the young protégée and the ride with Colin; checked against an unofficial transcription",
+    "William Gibson, Mona Lisa Overdrive (1988), ch. 2, Slick and Little Bird at the window, the Dodge and Cherry; checked against an unofficial transcription"
+  ],
+  "limits": "The patient is identified after his arrival. The aleph permits meetings with constructs. Colin describes another intelligence on the final drive. The story ends before any arrival.",
   "routes": [
     {
       "name": "Kumiko",
       "time": "Chapter 1",
-      "note": "A passenger who appears in the seat beside Kumiko disappears when she lets go of the device.",
+      "note": "Follow Kumiko from the flight to chapter 44. Colin first appears in the air. By the time Kumiko reaches Brixton she has had to follow his London directions without the device that called him up.",
       "visits": [
         {
           "id": "flight/unit",
@@ -23,10 +34,234 @@
           "locator": "Ch. 1 · descent",
           "note": "Colin talks about Heathrow before Kumiko lands. Petal is the person waiting to collect her.",
           "refs": [0]
+        },
+        {
+          "id": "flight/room",
+          "place": "Notting Hill",
+          "label": "Swain’s house",
+          "locator": "Ch. 1 · upstairs",
+          "note": "A sense of her mother’s presence follows Kumiko into her room on the first night. Later the memory of her mother will be used against her.",
+          "refs": [0]
+        },
+        {
+          "id": "flight/street",
+          "place": "Portobello",
+          "label": "Out with Sally",
+          "locator": "Ch. 5 · Portobello Road",
+          "note": "Swain introduces Kumiko to Sally. A crowded road near the house becomes the setting for their first excursion together.",
+          "refs": [1]
+        },
+        {
+          "id": "flight/bar",
+          "place": "Earls Court",
+          "label": "An accusation",
+          "locator": "Ch. 9 · the bar",
+          "note": "Kumiko has accused her father of killing her mother. A walk through London ends with Sally taking her into a bar where she can recover.",
+          "refs": [2]
+        },
+        {
+          "id": "flight/shrine",
+          "place": "New York",
+          "label": "A voice in a shrine",
+          "locator": "Chs. 22 and 26 · visit to the Finn",
+          "note": "In the Sprawl the two visitors learn about the pressure on Sally to abduct Angie. Petal is waiting in their hotel when they return from the shrine.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "flight/record",
+          "place": "Notting Hill",
+          "label": "Listening again",
+          "locator": "Ch. 26 · the recordings",
+          "note": "Back in England she has Colin play back a conversation. It takes more than one hearing for her to follow what Swain has been discussing with Robin Lanier.",
+          "refs": [4]
+        },
+        {
+          "id": "flight/tube",
+          "place": "Brixton",
+          "label": "Without a ticket",
+          "locator": "Chs. 29 and 32 · the turnstiles",
+          "note": "After an attack in a tunnel, Kumiko has neither her purse nor a working unit. She remembers the stations, waits for an opening and gets past the gates. Brixton Road lies at the top of the stairs.",
+          "refs": [4, 5]
+        },
+        {
+          "id": "flight/tick",
+          "place": "Margate Road",
+          "label": "An address for Tick",
+          "locator": "Chs. 34, 37 and 41 · the screens",
+          "note": "At Tick’s, a figure resembling her mother turns out to be 3Jane. A later connection reaches her father. This time Kumiko can put her question to him directly.",
+          "refs": [5, 6, 7]
+        },
+        {
+          "id": "flight/jaguar",
+          "place": "Brixton",
+          "label": "Driving away",
+          "locator": "Ch. 44 · red leather",
+          "note": "Petal has her bags in the car and lodging arranged in Camden Town. As they drive away, she asks about Sally and revisits the memory of her mother.",
+          "refs": [8]
         }
       ],
-      "stops": ["Narita", "Heathrow"],
-      "refs": [0]
+      "stops": [
+        "Narita", "Heathrow", "Notting Hill", "Portobello", "Earls Court", "New York", "Notting Hill", "Brixton",
+        "Margate Road", "Brixton"
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "name": "Mona",
+      "time": "Chapters 4–42",
+      "note": "The clinic makes Mona resemble Angie. From the roof of the garage to the loft, the two women can be seen side by side.",
+      "visits": [
+        {
+          "id": "double/squat",
+          "place": "Florida",
+          "label": "With Eddy",
+          "locator": "Chs. 4 and 8 · the squat and the airport",
+          "note": "Eddy’s opportunity involves a recruiter from abroad and a trip north. By the time Mona meets Prior at the airport she is following arrangements made by the two men.",
+          "refs": [1]
+        },
+        {
+          "id": "double/drag",
+          "place": "Drag hotel",
+          "label": "A familiar avenue",
+          "locator": "Chs. 11 and 19 · the Drag",
+          "note": "Gerald examines Mona in the hotel, measuring how closely she resembles his target. The operation itself takes place outside the city.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "double/clinic",
+          "place": "Baltimore",
+          "label": "Gerald’s rooms",
+          "locator": "Chs. 19 and 23 · the mirror",
+          "note": "Prior identifies Baltimore. Mona recovers from surgery in a condo building. The woman she recognizes in the mirror is her favorite star.",
+          "refs": [3]
+        },
+        {
+          "id": "double/heli",
+          "place": "Garage roof",
+          "label": "The helicopter",
+          "locator": "Ch. 33 · running the heater",
+          "note": "Molly drives back from Baltimore and leaves Mona waiting in a car high above the street. When she comes back with Angie they descend five levels to a hovercraft.",
+          "refs": [5]
+        },
+        {
+          "id": "double/call",
+          "place": "Jersey stop",
+          "label": "Phoning England",
+          "locator": "Ch. 39 · highway rest area",
+          "note": "Angie’s changed voice supplies a destination and numbers on a map. At a rest area Molly makes a long call and throws the card out onto the slush.",
+          "refs": [6]
+        },
+        {
+          "id": "double/doors",
+          "place": "Factory",
+          "label": "Into the snow",
+          "locator": "Ch. 39 · approaching Factory",
+          "note": "The road has narrowed since the highway. The exchange between Molly and the voices speaking through Angie leaves Mona struggling to understand the terms of a proposed marriage.",
+          "refs": [6]
+        },
+        {
+          "id": "double/above",
+          "place": "Gentry’s loft",
+          "label": "The little screen",
+          "locator": "Chs. 39–42 · Angie and Bobby",
+          "note": "In the light among Gentry’s books, Mona sees Angie’s body at rest and a moving image of Angie with a young man. Downstairs the fighting continues.",
+          "refs": [6, 7]
+        },
+        {
+          "id": "double/below",
+          "place": "Factory",
+          "label": "Her own name",
+          "locator": "Ch. 42 · the open doors",
+          "note": "Mona climbs down the rope alone. A man takes her hand and calls Swift over. She insists she is not Angie. His response makes clear he already knows that.",
+          "refs": [7]
+        }
+      ],
+      "stops": ["Florida", "Drag hotel", "Baltimore", "Garage roof", "Jersey stop", "Factory", "Gentry’s loft", "Factory"],
+      "refs": [1, 2, 3, 5, 6, 7]
+    },
+    {
+      "name": "Slick",
+      "time": "Chapters 2–43",
+      "note": "Slick leaves a mechanical arm on a tarp. When he returns for the Judge, the machine will have to walk without it.",
+      "visits": [
+        {
+          "id": "steel/saw",
+          "place": "Machine room",
+          "label": "An unfinished repair",
+          "locator": "Ch. 2 · the window",
+          "note": "Slick and Little Bird are working on the Judge when the Dodge comes into view across the expanse of scrap.",
+          "refs": [9]
+        },
+        {
+          "id": "steel/hover",
+          "place": "Dog Solitude",
+          "label": "A favor",
+          "locator": "Ch. 2 · outside the building",
+          "note": "Slick walks around the hover to speak with Kid Afrika. Cherry has brought a patient who will have to stay here.",
+          "refs": [9]
+        },
+        {
+          "id": "steel/patient",
+          "place": "Factory",
+          "label": "The delivery",
+          "locator": "Ch. 2 · the stretcher",
+          "note": "The patient and the equipment that keeps him connected come inside. Identifying the man takes much longer than getting him through the door.",
+          "refs": [9, 3]
+        },
+        {
+          "id": "steel/words",
+          "place": "Gentry’s loft",
+          "label": "A name for the man",
+          "locator": "Chs. 21 and 31 · scan and conversation",
+          "note": "A retinal identification supplies Bobby Newmark’s name. A connection to the device brings Slick into conversation with Bobby himself.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "steel/wall",
+          "place": "Factory",
+          "label": "Through the gap",
+          "locator": "Ch. 38 · the airship",
+          "note": "Slick tries to get Cherry out through a gap low in the wall. The sudden fall of cargo wrecks the vehicle outside. He comes back through the opening alone.",
+          "refs": [6]
+        },
+        {
+          "id": "steel/molly",
+          "place": "Machine room",
+          "label": "A stranger in the beam",
+          "locator": "Ch. 38 · the flashlight",
+          "note": "Moving up the ramp to look for Cherry, Slick finds a woman with mirror eyes standing in front of his machine. She wants to get to Bobby.",
+          "refs": [6]
+        },
+        {
+          "id": "steel/cable",
+          "place": "Gentry’s loft",
+          "label": "A portable supply",
+          "locator": "Chs. 42–43 · the yellow wires",
+          "note": "Upstairs, Slick and Gentry scramble to get the lights on below. When Slick makes his way down, he has to carry the aleph and its battery.",
+          "refs": [7, 8]
+        },
+        {
+          "id": "steel/arm",
+          "place": "Machine room",
+          "label": "The arm on the tarp",
+          "locator": "Ch. 43 · the ramp",
+          "note": "Molly wants a machine strong enough to carry a load over rough ground. Slick returns to bring the Judge down the ramp on its own feet.",
+          "refs": [8]
+        },
+        {
+          "id": "steel/depart",
+          "place": "Dog Solitude",
+          "label": "Separate departures",
+          "locator": "Ch. 43 · beyond the gates",
+          "note": "Slick goes with Molly and Cherry in the hover. Beyond Factory the cargo changes hands. Molly sets out across the Solitude with the Judge behind her.",
+          "refs": [8]
+        }
+      ],
+      "stops": [
+        "Machine room", "Dog Solitude", "Factory", "Gentry’s loft", "Factory", "Machine room", "Gentry’s loft",
+        "Machine room", "Dog Solitude"
+      ],
+      "refs": [9, 3, 4, 6, 7, 8]
     }
   ]
 }

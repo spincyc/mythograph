@@ -10,9 +10,15 @@
     "https://www.geonames.org/2639268/",
     "https://www.geonames.org/2637802/",
     "https://www.geonames.org/7294902/",
-    "https://www.geonames.org/2653877/"
+    "https://www.geonames.org/2653877/",
+    "https://chaucer.fas.harvard.edu/pages/millers-prologue-and-tale",
+    "https://chaucer.fas.harvard.edu/pages/man-laws-introduction-prologue-tale-and-epilogue",
+    "https://chaucer.fas.harvard.edu/pages/second-nuns-prologue-and-tale",
+    "https://chaucer.fas.harvard.edu/pages/canons-yeomans-prologue-and-tale",
+    "https://chaucer.fas.harvard.edu/pages/manciples-prologue-and-tale",
+    "https://chaucer.fas.harvard.edu/pages/parsons-prologue-and-tale"
   ],
-  "limits": "The Tabard and the watering place stand in a schematic scene. The modern towns above give bearings. The road itself, Bob-up-and-down and the last unnamed village remain unplaced. At I 1–51 the party still has a tale to hear. No arrival at Canterbury follows.",
+  "limits": "The inn and watering place form a schematic first ride. Only the Kent panel uses Mercator coordinates. The lower strips trace scenes within nine tales and then the company’s last exchanges, with no scale or implied bearings. Bob-up-and-down and the last village remain unplaced. At I 1–51 the party still has a tale to hear. No arrival at Canterbury follows.",
   "routes": [
     {
       "name": "Pilgrims",
@@ -102,6 +108,768 @@
       ],
       "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
       "note": "A 19–34 and 790–855 give the meeting, departure and draw. Follow the later names as they occur in fragment order through G 554–592. Two sightings share a single speech. The threat at D 847 leaves Sittingbourne ahead."
+    },
+    {
+      "name": "The Knight · Two rivals for Emelye",
+      "note": "Follow Palamon and Arcite from the battlefield to a second combat. The ground on which they fought privately finally receives the funeral pyre.",
+      "stops": ["Thebes", "Tower", "Grove", "Lists", "Funeral pyre", "Athens"],
+      "visits": [
+        {
+          "id": "knight/field",
+          "place": "Thebes",
+          "label": "Two survivors",
+          "locator": "A 983–1025",
+          "note": "After Theseus defeats Creon his men find two wounded cousins among the dead. Their arms identify them as members of the royal house of Thebes.",
+          "refs": [0],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=knight" }
+          ]
+        },
+        {
+          "id": "knight/prison",
+          "place": "Tower",
+          "label": "A shared view",
+          "locator": "A 1020–1031, 1051–1079, 1112–1133",
+          "note": "Theseus sends the pair to Athens as prisoners for life. Through the bars Palamon catches sight of Emelye in the garden. When Arcite looks too, fellowship gives way to rivalry.",
+          "refs": [0],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=knight" }
+          ]
+        },
+        {
+          "id": "knight/duel",
+          "place": "Grove",
+          "label": "Two ways out",
+          "locator": "A 1204–1217, 1390–1429, 1462–1483, 1576–1609, 1631–1660",
+          "note": "Banished on pain of death, Arcite comes back in disguise. Palamon escapes and hides in a grove. He hears Arcite name himself there, then fights him the next day.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=knight-end" }
+          ]
+        },
+        {
+          "id": "knight/contest",
+          "place": "Lists",
+          "label": "A public verdict",
+          "locator": "A 1688–1713, 1848–1866, 2655–2695",
+          "note": "Theseus finds the duel and substitutes a public tournament. He awards Emelye to Arcite, but a fury sent at Saturn’s request startles the victor’s horse. The saddle injures his chest.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=knight-end" }
+          ]
+        },
+        {
+          "id": "knight/fire",
+          "place": "Funeral pyre",
+          "label": "A procession back",
+          "locator": "A 2801–2817, 2853–2870, 2894–2904, 2942–2956",
+          "note": "Arcite dies. Theseus chooses the very grove of the cousins’ first combat for the pyre. A procession bears the body through the main street.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=knight-end" }
+          ]
+        },
+        {
+          "id": "knight/union",
+          "place": "Athens",
+          "label": "The second settlement",
+          "locator": "A 2963–2985, 3071–3108",
+          "note": "Long after the funeral, Theseus brings Palamon and Emelye before the assembly. He asks them to turn loss into a lasting bond. Palamon marries her.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=knight-end" }
+          ]
+        }
+      ],
+      "tint": "#a4412a",
+      "refs": [0]
+    },
+    {
+      "name": "The Miller · Three tubs in Oxford",
+      "note": "Follow the carpenter’s household upstairs and down, then cross the street with Absolon. The cry that brings the tubs down means one thing outside the house and another inside.",
+      "stops": ["Oxford", "Locked room", "Rafters", "Window", "Forge", "John’s floor"],
+      "visits": [
+        {
+          "id": "miller/board",
+          "place": "Oxford",
+          "label": "A paying guest",
+          "locator": "A 3187–3218",
+          "note": "A carpenter takes in boarders. Nicholas, a scholar with an astrolabe and a taste for private intrigues, has a room to himself.",
+          "refs": [0, 10],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=miller" }
+          ]
+        },
+        {
+          "id": "miller/door",
+          "place": "Locked room",
+          "label": "A show of prophecy",
+          "locator": "A 3407–3448, 3466–3523",
+          "note": "Nicholas has provisions taken to his room and stays there motionless. John’s servant breaks the door down. Nicholas tells John a flood is due.",
+          "refs": [0, 10],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=miller" }
+          ]
+        },
+        {
+          "id": "miller/rafters",
+          "place": "Rafters",
+          "label": "Three vessels apart",
+          "locator": "A 3546–3575, 3619–3653",
+          "note": "John hangs a trough and two other vessels high under the roof. When he sleeps, Alison and Nicholas climb down their ladders and take his bed.",
+          "refs": [0, 10],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=miller-end" }
+          ]
+        },
+        {
+          "id": "miller/kiss",
+          "place": "Window",
+          "label": "A kiss in the dark",
+          "locator": "A 3694–3746",
+          "note": "Outside the carpenter’s wall Absolon begs Alison for a kiss. She offers him her backside through the open window. Nicholas laughs and Absolon resolves to get even.",
+          "refs": [0, 10],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=miller-end" }
+          ]
+        },
+        {
+          "id": "miller/smith",
+          "place": "Forge",
+          "label": "An iron on loan",
+          "locator": "A 3760–3786",
+          "note": "Across the street Gerveys is sharpening plough irons. Absolon takes a hot coulter by its cold end and slips out without telling the smith what it is for.",
+          "refs": [0, 10],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=miller-end" }
+          ]
+        },
+        {
+          "id": "miller/fall",
+          "place": "John’s floor",
+          "label": "Two meanings of water",
+          "locator": "A 3787–3847",
+          "note": "At the window this time Nicholas takes the burn. His cry for water wakes John, who cuts his rope and breaks an arm in the fall. The neighbours see the tubs and believe the lovers.",
+          "refs": [0, 10],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=miller-end" }
+          ]
+        }
+      ],
+      "tint": "#256666",
+      "refs": [0, 10]
+    },
+    {
+      "name": "The Man of Law · Custance twice adrift",
+      "note": "Custance leaves Rome under an agreement between rulers. Her two voyages in a rudderless ship and her later returns to her father unfold on very different terms.",
+      "stops": ["Rome", "Syria", "Northumbria", "Beach", "Senator’s home", "England", "Rome again"],
+      "visits": [
+        {
+          "id": "law/bride",
+          "place": "Rome",
+          "label": "A marriage treaty",
+          "locator": "B 232–252, 267–289, 316–322",
+          "note": "The emperor agrees to send his daughter to the Sultan of Syria on condition of conversion. Custance bids her parents farewell and goes aboard.",
+          "refs": [0, 11],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=law" }
+          ]
+        },
+        {
+          "id": "law/feast",
+          "place": "Syria",
+          "label": "A deadly welcome",
+          "locator": "B 393–410, 414–445",
+          "note": "The Sultan’s mother welcomes the bride and invites the party to a feast. Her conspirators kill the Sultan and his Christian company. Custance goes to sea in a ship without steering.",
+          "refs": [0, 11],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=law" }
+          ]
+        },
+        {
+          "id": "law/wreck",
+          "place": "Northumbria",
+          "label": "Caught in the sand",
+          "locator": "B 463–469, 505–535, 589–608, 659–694",
+          "note": "A constable finds Custance in a stranded ship and takes her in. After the murder of his wife Hermengild a knight accuses the guest. His false oath exposed, King Alla marries Custance.",
+          "refs": [0, 11],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=law-end" }
+          ]
+        },
+        {
+          "id": "law/letters",
+          "place": "Beach",
+          "label": "The same ship again",
+          "locator": "B 720–751, 785–809, 823–838, 864–875",
+          "note": "Alla’s mother Donegild substitutes letters on both legs of a messenger’s journey. A forged order sends Custance and her son Maurice back aboard the very ship in which she came.",
+          "refs": [0, 11],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=law-end" }
+          ]
+        },
+        {
+          "id": "law/kin",
+          "place": "Senator’s home",
+          "label": "Two reunions",
+          "locator": "B 967–987, 1010–1023, 1044–1075, 1100–1116",
+          "note": "A Roman senator finds mother and son at sea. In Rome, Maurice’s face prompts the visiting Alla to seek out Custance. She then reveals herself to her father.",
+          "refs": [0, 11],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=law-end" }
+          ]
+        },
+        {
+          "id": "law/widow",
+          "place": "England",
+          "label": "A short peace",
+          "locator": "B 1128–1145",
+          "note": "Custance goes back to England with Alla. The teller breaks into the account of their happiness to ask how long joy lasts. In about a year the king dies.",
+          "refs": [0, 11],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=law-end" }
+          ]
+        },
+        {
+          "id": "law/home",
+          "place": "Rome again",
+          "label": "The last homecoming",
+          "locator": "B 1146–1162",
+          "note": "Widowed, Custance returns to Rome of her own accord. She kneels before her father and devotes the remainder of her life to good works.",
+          "refs": [0, 11],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=law-end" }
+          ]
+        }
+      ],
+      "tint": "#a4412a",
+      "refs": [0, 11]
+    },
+    {
+      "name": "The Wife of Bath · Who chooses?",
+      "note": "The queen sends a condemned knight out to learn what women want. The answer that saves him in public becomes a choice he must make in private.",
+      "stops": ["From the river", "Arthur’s court", "Houses", "Forest edge", "Hearing", "Marriage bed"],
+      "visits": [
+        {
+          "id": "wife/violence",
+          "place": "From the river",
+          "label": "A crime on the way back",
+          "locator": "D 882–893",
+          "note": "Riding back from the river, a knight in Arthur’s household rapes a woman walking alone. Public outcry brings the crime before the king.",
+          "refs": [0],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=wife" }
+          ]
+        },
+        {
+          "id": "wife/trial",
+          "place": "Arthur’s court",
+          "label": "A stay of execution",
+          "locator": "D 891–912",
+          "note": "The queen and other ladies persuade Arthur to put the condemned knight in her hands. She allows him a year and a day to find a satisfactory answer to her question.",
+          "refs": [0],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=wife" }
+          ]
+        },
+        {
+          "id": "wife/quest",
+          "place": "Houses",
+          "label": "Incompatible answers",
+          "locator": "D 913–932",
+          "note": "The knight goes from house to house asking what women most desire. His informants suggest riches, honour, pleasure and much else. No two agree.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=wife-end" }
+          ]
+        },
+        {
+          "id": "wife/bargain",
+          "place": "Forest edge",
+          "label": "A promise first",
+          "locator": "D 983–1022",
+          "note": "As the knight turns home the dancers he sees at the edge of a forest vanish. An old woman on the green offers an answer in exchange for a future request.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=wife-end" }
+          ]
+        },
+        {
+          "id": "wife/assembly",
+          "place": "Hearing",
+          "label": "A second claim",
+          "locator": "D 1023–1068",
+          "note": "Before the assembled women he answers that women want sovereignty over husband or lover. No one objects. The old woman now asks the court to enforce his promise and make him marry her.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=wife-end" }
+          ]
+        },
+        {
+          "id": "wife/choice",
+          "place": "Marriage bed",
+          "label": "Authority in practice",
+          "locator": "D 1083–1108, 1219–1256",
+          "note": "His wife challenges the knight’s objections to her age, looks and birth. Offered a choice between beauty and fidelity, he leaves it to her. She promises him both.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=wife-end" }
+          ]
+        }
+      ],
+      "tint": "#256666",
+      "refs": [0]
+    },
+    {
+      "name": "The Clerk · Griselda’s lost children",
+      "note": "Watch the distance between the mother and her children. The reader learns where Walter sends them while Griselda has every reason to believe them dead.",
+      "stops": ["Saluzzo", "Village well", "Palace", "Bologna", "Father’s door", "Great hall"],
+      "visits": [
+        {
+          "id": "clerk/promise",
+          "place": "Saluzzo",
+          "label": "A question of succession",
+          "locator": "E 57–82, 113–151, 169–177",
+          "note": "Walter’s people fear what will happen to them if he dies without an heir. Their marquis agrees to marry on condition that they accept his choice.",
+          "refs": [0],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=clerk" }
+          ]
+        },
+        {
+          "id": "clerk/proposal",
+          "place": "Village well",
+          "label": "The wedding party turns",
+          "locator": "E 267–301, 344–365",
+          "note": "Griselda comes home with water, hoping to finish her chores in time to see the new bride pass. Walter calls her by name. He wants her own promise of obedience.",
+          "refs": [0],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=clerk" }
+          ]
+        },
+        {
+          "id": "clerk/marriage",
+          "place": "Palace",
+          "label": "A new ruler",
+          "locator": "E 372–392, 414–445",
+          "note": "The women dress her and Walter rides with her to the palace. Griselda soon proves adept at resolving disputes, including in her husband’s absence.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=clerk-end" }
+          ]
+        },
+        {
+          "id": "clerk/children",
+          "place": "Bologna",
+          "label": "A concealed household",
+          "locator": "E 538–561, 582–596, 676–686",
+          "note": "A servant takes first the daughter and later the son from Griselda. Walter has them secretly brought to Bologna, where his sister can raise them.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=clerk-end" }
+          ]
+        },
+        {
+          "id": "clerk/banishment",
+          "place": "Father’s door",
+          "label": "The old coat",
+          "locator": "E 805–821, 868–919",
+          "note": "Walter dismisses Griselda. Barefoot in her shift, she returns to her father. He has kept her old coat, fearing all along that one day she would need it.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=clerk-end" }
+          ]
+        },
+        {
+          "id": "clerk/feast",
+          "place": "Great hall",
+          "label": "The supposed bride",
+          "locator": "E 950–980, 1010–1016, 1028–1074, 1117–1136",
+          "note": "Called back to prepare a wedding, Griselda asks Walter to spare his new bride the trials she endured. He identifies the girl and boy as her children. The son will succeed him.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=clerk-end" }
+          ]
+        }
+      ],
+      "tint": "#a4412a",
+      "refs": [0]
+    },
+    {
+      "name": "The Franklin · What Dorigen can see",
+      "note": "Two shores, a garden and a busy street mark the changing force of a promise. The rocks disappear from view. Whether they move is another question.",
+      "stops": ["Penmark", "High bank", "Garden", "Orléans", "Breton coast", "High street"],
+      "visits": [
+        {
+          "id": "franklin/separation",
+          "place": "Penmark",
+          "label": "A knight goes overseas",
+          "locator": "F 797–817",
+          "note": "Dorigen and Arveragus settle near Penmark in Brittany. Seeking military distinction, Arveragus goes to England for two years.",
+          "refs": [0],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=franklin" }
+          ]
+        },
+        {
+          "id": "franklin/coast",
+          "place": "High bank",
+          "label": "Black rocks",
+          "locator": "F 836–870, 891–897",
+          "note": "Letters from her husband bring some comfort. Outside her seaside castle Dorigen watches the ships and sees in every black rock a danger to his return.",
+          "refs": [0],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=franklin" }
+          ]
+        },
+        {
+          "id": "franklin/condition",
+          "place": "Garden",
+          "label": "An impossible condition",
+          "locator": "F 898–920, 965–1005",
+          "note": "Her friends choose a garden to keep the sea out of view. Here Dorigen jokingly promises Aurelius her love if he clears every rock from the coast.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=franklin-end" }
+          ]
+        },
+        {
+          "id": "franklin/magic",
+          "place": "Orléans",
+          "label": "The price of an illusion",
+          "locator": "F 1157–1186, 1219–1234",
+          "note": "Aurelius and his brother encounter a magician just short of Orléans. He entertains them at his house and asks a thousand pounds for the removal of the rocks.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=franklin-end" }
+          ]
+        },
+        {
+          "id": "franklin/illusion",
+          "place": "Breton coast",
+          "label": "No rock in sight",
+          "locator": "F 1239–1245, 1261–1268, 1290–1307, 1326–1346",
+          "note": "Back in Brittany the magician makes all the rocks seem to have vanished. Aurelius reports success and offers Dorigen the chance to look. She goes home in despair.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=franklin-end" }
+          ]
+        },
+        {
+          "id": "franklin/release",
+          "place": "High street",
+          "label": "A meeting short of the garden",
+          "locator": "F 1471–1489, 1499–1548, 1592–1624",
+          "note": "Arveragus tells his wife to keep her word. Aurelius meets her on the way to the garden and releases her. On hearing why, the magician in turn cancels his fee.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=franklin-end" }
+          ]
+        }
+      ],
+      "tint": "#a4412a",
+      "refs": [0]
+    },
+    {
+      "name": "The Pardoner · Setting out to kill Death",
+      "note": "Three companions swear to stand together. A load too large to carry in daylight parts them long enough to make two murder plots possible.",
+      "stops": ["Tavern", "Stile", "Oak", "Apothecary", "Next street", "Grove again"],
+      "visits": [
+        {
+          "id": "pardoner/bell",
+          "place": "Tavern",
+          "label": "The passing bell",
+          "locator": "C 661–690",
+          "note": "Three drinkers hear a bell as a corpse passes. A boy recognizes a former companion and says that a thief called Death struck him down.",
+          "refs": [0],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=pardoner" }
+          ]
+        },
+        {
+          "id": "pardoner/old",
+          "place": "Stile",
+          "label": "Less than half a mile",
+          "locator": "C 695–718, 750–767",
+          "note": "The men swear brotherhood and set out to kill Death. At a stile they accost an old man. He directs them up a crooked path to an oak in a grove.",
+          "refs": [0],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=pardoner" }
+          ]
+        },
+        {
+          "id": "pardoner/money",
+          "place": "Oak",
+          "label": "A different quarry",
+          "locator": "C 768–810, 821–832",
+          "note": "The three find gold and forget the hunt. They draw lots for provisions while they wait for nightfall. The two who stay behind plan to kill the youngest.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=pardoner-end" }
+          ]
+        },
+        {
+          "id": "pardoner/poison",
+          "place": "Apothecary",
+          "label": "A story about rats",
+          "locator": "C 837–867",
+          "note": "The youngest imagines keeping all the gold. In town he tells an apothecary he has vermin to kill and buys poison to use against his companions.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=pardoner-end" }
+          ]
+        },
+        {
+          "id": "pardoner/wine",
+          "place": "Next street",
+          "label": "Three bottles",
+          "locator": "C 868–877",
+          "note": "In the next street he obtains three bottles. He puts poison into two and reserves the third for himself, expecting a long night carrying gold.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=pardoner-end" }
+          ]
+        },
+        {
+          "id": "pardoner/death",
+          "place": "Grove again",
+          "label": "The search succeeds",
+          "locator": "C 878–894",
+          "note": "On his return the pair murder him as planned. Before burying the body they settle down to drink. One passes the poisoned bottle to the other and both die.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=pardoner-end" }
+          ]
+        }
+      ],
+      "tint": "#256666",
+      "refs": [0]
+    },
+    {
+      "name": "The Shipman · A hundred francs",
+      "note": "Follow the money while the merchant travels. The monk can tell the merchant the truth about who has the money and still conceal what it paid for.",
+      "stops": ["Saint-Denis", "Garden walk", "After dinner", "Bruges", "Paris", "Bedchamber"],
+      "visits": [
+        {
+          "id": "shipman/guest",
+          "place": "Saint-Denis",
+          "label": "A visit before business",
+          "locator": "B 1191–1208, 1244–1262",
+          "note": "Before leaving for Bruges a merchant invites a familiar guest from Paris. The monk, Daun John, comes to Saint-Denis with gifts for the household.",
+          "refs": [0],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=shipman" }
+          ]
+        },
+        {
+          "id": "shipman/request",
+          "place": "Garden walk",
+          "label": "A private request",
+          "locator": "B 1266–1287, 1368–1394",
+          "note": "While the merchant works behind a closed door his wife asks Daun John for a hundred francs. He promises to bring the money while her husband is away.",
+          "refs": [0],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=shipman" }
+          ]
+        },
+        {
+          "id": "shipman/loan",
+          "place": "After dinner",
+          "label": "A second request",
+          "locator": "B 1439–1488",
+          "note": "After dinner the monk borrows exactly that sum from the merchant. He asks him to keep the transaction secret and leaves for his abbey.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=shipman-end" }
+          ]
+        },
+        {
+          "id": "shipman/double",
+          "place": "Bruges",
+          "label": "Meanwhile at home",
+          "locator": "B 1489–1513",
+          "note": "The merchant trades in Bruges. Back in Saint-Denis the monk pays the wife with the borrowed money in exchange for a night together.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=shipman-end" }
+          ]
+        },
+        {
+          "id": "shipman/payment",
+          "place": "Paris",
+          "label": "A claim of repayment",
+          "locator": "B 1514–1557",
+          "note": "Home again, the merchant needs to raise money in Paris. He calls on the monk, who says he has handed the sum to the merchant’s wife.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=shipman-end" }
+          ]
+        },
+        {
+          "id": "shipman/reckoning",
+          "place": "Bedchamber",
+          "label": "A debt transferred",
+          "locator": "B 1560–1624",
+          "note": "The merchant wants to know why his wife never reported receiving the money. She says she spent it on clothes and offers to settle the debt in bed.",
+          "refs": [0],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=shipman-end" }
+          ]
+        }
+      ],
+      "tint": "#a4412a",
+      "refs": [0]
+    },
+    {
+      "name": "The Second Nun · Cecilia’s house in Rome",
+      "note": "The house changes purpose with each return. Valerian brings his new faith back to the marriage chamber. Cecilia leaves the house to become a church.",
+      "stops": ["Wedding", "Appian Way", "Chamber", "Sacrifice", "Hot bath", "Church"],
+      "visits": [
+        {
+          "id": "second-nun/marriage",
+          "place": "Wedding",
+          "label": "An unseen guardian",
+          "locator": "G 120–170",
+          "note": "At their wedding Cecilia sings to God in her heart. Alone with Valerian she tells him of an angel guarding her. He demands to see the angel himself.",
+          "refs": [0, 12],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=second-nun" }
+          ]
+        },
+        {
+          "id": "second-nun/baptism",
+          "place": "Appian Way",
+          "label": "A hidden teacher",
+          "locator": "G 170–188, 200–217",
+          "note": "Cecilia sends Valerian to the poor on the Appian Way to find Urban. He finds him among the tombs of saints and receives baptism.",
+          "refs": [0, 12],
+          "links": [
+            { "label": "The teller", "hash": "#canterbury-tales-timeline?event=second-nun" }
+          ]
+        },
+        {
+          "id": "second-nun/garlands",
+          "place": "Chamber",
+          "label": "Two crowns",
+          "locator": "G 218–247, 349–356",
+          "note": "Home again, Valerian finds Cecilia and the angel with crowns of roses and lilies. His brother Tiburce notices the scent. In time he too goes to Urban.",
+          "refs": [0, 12],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=second-nun-end" }
+          ]
+        },
+        {
+          "id": "second-nun/trial",
+          "place": "Sacrifice",
+          "label": "The brothers refuse",
+          "locator": "G 359–380, 391–408",
+          "note": "Ordered to sacrifice, the brothers first convert Maximus and his people. At the place of sacrifice they kneel, refuse to offer incense and are beheaded.",
+          "refs": [0, 12],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=second-nun-end" }
+          ]
+        },
+        {
+          "id": "second-nun/bath",
+          "place": "Hot bath",
+          "label": "Three blows",
+          "locator": "G 512–538",
+          "note": "Almachius sends Cecilia home to be burned in the bath. The heat leaves her untouched. An executioner strikes three times and the law forbids another blow.",
+          "refs": [0, 12],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=second-nun-end" }
+          ]
+        },
+        {
+          "id": "second-nun/church",
+          "place": "Church",
+          "label": "Three days",
+          "locator": "G 537–553",
+          "note": "Cecilia lives long enough to teach and entrust her people to Urban. After her burial he consecrates her house as the church that bears her name.",
+          "refs": [0, 12],
+          "links": [
+            { "label": "Inside the tale", "hash": "#canterbury-tales-timeline?event=second-nun-end" }
+          ]
+        }
+      ],
+      "tint": "#256666",
+      "refs": [0, 12]
+    },
+    {
+      "name": "The last speakers · Beyond the map",
+      "note": "From a remembered departure to a spiritual destination. The closing cues belong to the travelling company and the maker. Their spacing gives no distances.",
+      "stops": ["Hostelry", "On the road", "Bob-up-and-down", "Back in saddle", "Village edge", "Heavenly city"],
+      "visits": [
+        {
+          "id": "close/lodging",
+          "place": "Hostelry",
+          "label": "Looking back",
+          "locator": "G 584–598",
+          "note": "The Yeoman recalls seeing the pilgrims ride out of their lodging that morning. He told his master about the company. The inn in this recollection gets no name.",
+          "refs": [0, 13],
+          "links": [
+            { "label": "The company", "hash": "#canterbury-tales-timeline?event=join" }
+          ]
+        },
+        {
+          "id": "close/loss",
+          "place": "On the road",
+          "label": "An elusive master",
+          "locator": "G 682–720",
+          "note": "As the Yeoman talks, the Canon pulls close enough to listen and tries to stop him. The Host urges the servant on. The Canon rides away in shame.",
+          "refs": [0, 13],
+          "links": [
+            { "label": "The company", "hash": "#canterbury-tales-timeline?event=flee" }
+          ]
+        },
+        {
+          "id": "close/fall",
+          "place": "Bob-up-and-down",
+          "label": "A rider at the rear",
+          "locator": "H 1–15, 26–30, 46–55",
+          "note": "At a little town under the Blean on the Canterbury road, the Host notices the Cook nodding in the rear. The Manciple offers to relieve him. The Cook falls.",
+          "refs": [0, 14],
+          "links": [
+            { "label": "The company", "hash": "#canterbury-tales-timeline?event=sleep" }
+          ]
+        },
+        {
+          "id": "close/wine",
+          "place": "Back in saddle",
+          "label": "The gourd changes hands",
+          "locator": "H 51–64, 75–104",
+          "note": "The company gets the Cook back onto his mount. The Manciple offers him wine, the Cook returns the gourd, and the Host calls for the Manciple’s tale.",
+          "refs": [0, 14],
+          "links": [
+            { "label": "The company", "hash": "#canterbury-tales-timeline?event=sleep" }
+          ]
+        },
+        {
+          "id": "close/end",
+          "place": "Village edge",
+          "label": "One more voice",
+          "locator": "I 1–25, 61–74",
+          "note": "The Manciple has finished when the riders enter the outskirts of an unnamed village. The Host calls for a last performance. The company agrees to make room for the Parson’s meditation.",
+          "refs": [0, 15],
+          "links": [
+            { "label": "The company", "hash": "#canterbury-tales-timeline?event=late" }
+          ]
+        },
+        {
+          "id": "close/vision",
+          "place": "Heavenly city",
+          "label": "A spiritual goal",
+          "locator": "I 47–51, prose §§1, 103–104",
+          "note": "The Parson shows the way to the heavenly Jerusalem by penance. The maker closes by asking his listeners and readers for prayers. No return feast takes place on the page.",
+          "refs": [0, 15],
+          "links": [
+            { "label": "Penance", "hash": "#canterbury-tales-timeline?event=parson-end" },
+            { "label": "The maker", "hash": "#canterbury-tales-timeline?event=leave" }
+          ]
+        }
+      ],
+      "tint": "#a4412a",
+      "refs": [0, 13, 14, 15]
     }
   ]
 }

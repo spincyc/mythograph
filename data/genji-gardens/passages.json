@@ -3,5 +3,465 @@
   { "from": "Spring quarter", "to": "Autumn quarter", "via": ["box"], "directed": true, "mode": "land" },
   { "from": "Winter quarter", "to": "Spring quarter", "via": ["song"], "directed": true, "mode": "land" },
   { "from": "Spring quarter", "to": "Winter quarter", "via": ["answer"], "directed": true, "mode": "land" },
-  { "from": "Spring quarter", "to": "Summer quarter", "via": ["visit"], "directed": true, "mode": "land" }
+  { "from": "Spring quarter", "to": "Summer quarter", "via": ["visit"], "directed": true, "mode": "land" },
+  {
+    "from": "Spring quarter",
+    "to": "Raised hills",
+    "directed": true,
+    "mode": "land",
+    "via": [[984,683], [1002,732]]
+  },
+  {
+    "from": "Spring pond",
+    "to": "Flowering bank",
+    "directed": true,
+    "mode": "land",
+    "via": [[1194,805], [1242,789]]
+  },
+  {
+    "from": "Flowering bank",
+    "to": "Old hills",
+    "directed": true,
+    "break": "The description turns to the empress’s garden."
+  },
+  { "from": "Old hills", "to": "Garden stream", "directed": true, "mode": "land", "via": [[148,786], [157,841]] },
+  { "from": "Garden stream", "to": "Waterfall", "directed": true, "mode": "land", "via": [[163,855], [107,842]] },
+  { "from": "Waterfall", "to": "Autumn meadow", "directed": true, "mode": "land", "via": [[155,802], [238,780]] },
+  {
+    "from": "Autumn meadow",
+    "to": "Cool spring",
+    "directed": true,
+    "break": "The next planting is in the northeast."
+  },
+  { "from": "Cool spring", "to": "Black bamboo", "directed": true, "mode": "land", "via": [[1090,185], [1070,150]] },
+  { "from": "Black bamboo", "to": "Storehouses", "directed": true, "break": "The account turns to Winter." },
+  { "from": "Storehouses", "to": "Pine fence", "directed": true, "mode": "land", "via": [[315,164], [234,172]] },
+  {
+    "from": "Summer quarter",
+    "to": "Autumn quarter",
+    "directed": true,
+    "break": "The empress delays her move by several days."
+  },
+  {
+    "from": "Autumn quarter",
+    "to": "Autumn meadow",
+    "directed": true,
+    "mode": "land",
+    "via": [[405,715], [349,772]]
+  },
+  {
+    "from": "Autumn meadow",
+    "to": "Arched bridge",
+    "directed": true,
+    "mode": "land",
+    "via": [[385,826], [451,888], [528,892], [630,869]]
+  },
+  {
+    "from": "Arched bridge",
+    "to": "Spring quarter",
+    "directed": true,
+    "mode": "land",
+    "via": [[764,867], [861,885], [978,868], [979,720]]
+  },
+  {
+    "from": "Carriage gate",
+    "to": "Spring quarter",
+    "directed": true,
+    "mode": "land",
+    "via": [[970,215], [980,301], [983,511]]
+  },
+  {
+    "from": "Spring quarter",
+    "to": "Murasaki’s wing",
+    "directed": true,
+    "mode": "land",
+    "via": [[1009,669], [1163,673], [1256,656]]
+  },
+  {
+    "from": "Murasaki’s wing",
+    "to": "Summer quarter",
+    "directed": true,
+    "break": "The girl arrives in the tenth month."
+  },
+  { "from": "Summer quarter", "to": "West wing", "directed": true, "mode": "land", "via": [[997,349], [1033,343]] },
+  {
+    "from": "West wing",
+    "to": "Summer hall",
+    "directed": true,
+    "break": "The account turns from the new arrival to Genji’s New Year visits.",
+    "names": ["A new sister in Summer"]
+  },
+  { "from": "West wing", "to": "Summer hall", "directed": true, "mode": "land", "via": [[1090,336], [1150,337]] },
+  { "from": "Summer hall", "to": "West wing", "directed": true, "mode": "land", "via": [[1151,341], [1079,343]] },
+  {
+    "from": "West wing",
+    "to": "Winter gallery",
+    "directed": true,
+    "mode": "land",
+    "via": [[1022,342], [932,310], [793,302], [607,303], [469,310]]
+  },
+  {
+    "from": "Winter gallery",
+    "to": "Winter quarter",
+    "directed": true,
+    "mode": "land",
+    "via": [[384,354], [420,350]]
+  },
+  {
+    "from": "Autumn quarter",
+    "to": "Raised hills",
+    "directed": true,
+    "mode": "river",
+    "via": [[482,786], [618,841], [779,841], [959,809]]
+  },
+  { "from": "Raised hills", "to": "Spring pond", "directed": true, "mode": "river", "via": [[1052,785], [1061,828]] },
+  { "from": "Spring pond", "to": "Island cove", "directed": true, "mode": "river", "via": [[1125,834], [1104,826]] },
+  {
+    "from": "Island cove",
+    "to": "Flowering bank",
+    "directed": true,
+    "mode": "river",
+    "via": [[1130,805], [1185,818], [1236,797]]
+  },
+  {
+    "from": "Flowering bank",
+    "to": "Fishing pavilion",
+    "directed": true,
+    "mode": "river",
+    "via": [[1284,803], [1274,821]]
+  },
+  {
+    "from": "Fishing pavilion",
+    "to": "Mossy steps",
+    "directed": true,
+    "mode": "land",
+    "via": [[1233,778], [1202,728]]
+  },
+  {
+    "from": "Mossy steps",
+    "to": "Raised hills",
+    "directed": true,
+    "break": "The next day the girls set out with the offerings."
+  },
+  {
+    "from": "Raised hills",
+    "to": "Empress’s steps",
+    "directed": true,
+    "mode": "river",
+    "via": [[991,795], [840,838], [613,843], [422,766], [274,679]]
+  },
+  {
+    "from": "Empress’s steps",
+    "to": "Autumn quarter",
+    "directed": true,
+    "mode": "land",
+    "via": [[293,668], [396,666]]
+  },
+  { "from": "West wing", "to": "Corner blind", "directed": true, "mode": "land", "via": [[1053,321]] },
+  { "from": "Corner blind", "to": "West wing", "directed": true, "break": "Genji calls again on the fifth day." },
+  {
+    "from": "Summer hall",
+    "to": "Viewing gallery",
+    "directed": true,
+    "mode": "land",
+    "via": [[1211,343], [1263,343]]
+  },
+  {
+    "from": "Viewing gallery",
+    "to": "Riding ground",
+    "directed": true,
+    "mode": "land",
+    "via": [[1316,282], [1313,191]]
+  },
+  {
+    "from": "Riding ground",
+    "to": "Spring quarter",
+    "directed": true,
+    "mode": "land",
+    "via": [[1336,209], [1342,473], [1057,479], [983,516]]
+  },
+  {
+    "from": "Summer quarter",
+    "to": "Fishing pavilion",
+    "directed": true,
+    "break": "A hot day in chapter 26 brings another party to the water."
+  },
+  {
+    "from": "Fishing pavilion",
+    "to": "West wing",
+    "directed": true,
+    "break": "By early autumn the evening scene has moved to Tamakazura."
+  },
+  { "from": "Autumn meadow", "to": "Spring quarter", "directed": true, "break": "The wind reaches another garden." },
+  {
+    "from": "Spring quarter",
+    "to": "East passage",
+    "directed": true,
+    "mode": "land",
+    "via": [[1020,676], [1173,677], [1282,664]]
+  },
+  {
+    "from": "East passage",
+    "to": "Summer quarter",
+    "directed": true,
+    "break": "Yūgiri spends the intervening night away at Sanjō."
+  },
+  {
+    "from": "Summer quarter",
+    "to": "Mossy steps",
+    "directed": true,
+    "mode": "land",
+    "via": [[980,394], [981,588], [1027,664], [1115,670]]
+  },
+  {
+    "from": "Mossy steps",
+    "to": "Autumn east wing",
+    "directed": true,
+    "mode": "land",
+    "via": [[1023,676], [867,710], [683,722], [499,684], [372,667]]
+  },
+  {
+    "from": "Autumn east wing",
+    "to": "Autumn meadow",
+    "directed": true,
+    "mode": "land",
+    "via": [[356,661], [368,727]]
+  },
+  {
+    "from": "Autumn meadow",
+    "to": "Autumn quarter",
+    "directed": true,
+    "break": "The account returns to Genji, who comes to call in person."
+  },
+  {
+    "from": "Autumn quarter",
+    "to": "Winter quarter",
+    "directed": true,
+    "mode": "land",
+    "via": [[418,557], [417,405]]
+  },
+  {
+    "from": "Winter quarter",
+    "to": "West wing",
+    "directed": true,
+    "mode": "land",
+    "via": [[572,299], [795,303], [977,347]]
+  },
+  { "from": "Corner blind", "to": "Summer hall", "directed": true, "mode": "land", "via": [[1075,339], [1140,342]] },
+  {
+    "from": "Murasaki’s wing",
+    "to": "Flowering bank",
+    "directed": true,
+    "mode": "land",
+    "via": [[1310,666], [1312,743]]
+  },
+  {
+    "from": "Flowering bank",
+    "to": "West passage",
+    "directed": true,
+    "mode": "land",
+    "via": [[1214,735], [1084,721], [1036,687]]
+  },
+  {
+    "from": "West passage",
+    "to": "Spring quarter",
+    "directed": true,
+    "mode": "land",
+    "via": [[1003,666], [972,651]]
+  },
+  {
+    "from": "Summer quarter",
+    "to": "Winter quarter",
+    "directed": true,
+    "break": "The judge turns to the Akashi lady’s contribution."
+  },
+  {
+    "from": "West rooms",
+    "to": "Murasaki’s wing",
+    "directed": true,
+    "mode": "land",
+    "via": [[1138,655], [1210,658], [1266,638]]
+  },
+  {
+    "from": "Murasaki’s wing",
+    "to": "West rooms",
+    "directed": true,
+    "mode": "land",
+    "via": [[1228,582], [1143,586]]
+  },
+  { "from": "West rooms", "to": "East rooms", "directed": true, "mode": "land", "via": [[1128,606], [1189,607]] },
+  { "from": "East rooms", "to": "Dividing door", "directed": true, "mode": "land", "via": [[1187,631]] },
+  {
+    "from": "Dividing door",
+    "to": "Winter quarter",
+    "directed": true,
+    "mode": "land",
+    "via": [[1019,666], [952,599], [717,427], [532,368]]
+  },
+  { "from": "Winter quarter", "to": "Middle wing", "directed": true, "mode": "land", "via": [[411,350], [286,351]] },
+  { "from": "Middle wing", "to": "Winter quarter", "directed": true, "mode": "land", "via": [[303,313], [402,316]] },
+  {
+    "from": "Winter quarter",
+    "to": "East rooms",
+    "directed": true,
+    "mode": "land",
+    "via": [[590,350], [834,470], [981,628], [1046,676], [1202,663]]
+  },
+  {
+    "from": "Summer quarter",
+    "to": "Main hall",
+    "directed": true,
+    "mode": "land",
+    "via": [[980,399], [980,531], [1021,598]]
+  },
+  { "from": "Main hall", "to": "Flowering bank", "directed": true, "mode": "land", "via": [[1223,662], [1260,720]] },
+  {
+    "from": "Flowering bank",
+    "to": "Mossy steps",
+    "directed": true,
+    "mode": "land",
+    "via": [[1225,718], [1187,668]]
+  },
+  { "from": "Mossy steps", "to": "West rooms", "directed": true, "mode": "land", "via": [[1122,649]] },
+  {
+    "from": "West rooms",
+    "to": "Spring quarter",
+    "directed": true,
+    "break": "Kashiwagi returns for the archery gathering in chapter 35.",
+    "names": ["The ball and the cat"]
+  },
+  { "from": "West rooms", "to": "Spring quarter", "directed": true, "mode": "land", "via": [[1042,652], [990,660]] },
+  { "from": "Spring quarter", "to": "West rooms", "directed": true, "mode": "land", "via": [[1004,657], [1068,653]] },
+  { "from": "West rooms", "to": "Main hall", "directed": true, "mode": "land", "via": [[1124,595]] },
+  { "from": "Main hall", "to": "West rooms", "directed": true, "mode": "land", "via": [[1148,626]] },
+  { "from": "Flowering bank", "to": "Main hall", "directed": true, "mode": "land", "via": [[1244,717], [1198,652]] },
+  {
+    "from": "Main hall",
+    "to": "Murasaki’s wing",
+    "directed": true,
+    "break": "Yūgiri brings a flute to the estate in chapter 37."
+  },
+  { "from": "Murasaki’s wing", "to": "East rooms", "directed": true, "mode": "land", "via": [[1253,634]] },
+  { "from": "East rooms", "to": "Murasaki’s wing", "directed": true, "mode": "land", "via": [[1239,614]] },
+  {
+    "from": "Murasaki’s wing",
+    "to": "West passage",
+    "directed": true,
+    "break": "The scene changes to the nun’s garden in autumn."
+  },
+  { "from": "West passage", "to": "West rooms", "directed": true, "mode": "land", "via": [[1072,649]] },
+  { "from": "East passage", "to": "West rooms", "directed": true, "mode": "land", "via": [[1267,661], [1134,660]] },
+  {
+    "from": "West rooms",
+    "to": "Winter quarter",
+    "directed": true,
+    "mode": "land",
+    "via": [[984,626], [848,511], [696,429], [527,367]]
+  },
+  {
+    "from": "Winter quarter",
+    "to": "Summer quarter",
+    "directed": true,
+    "break": "Hanachirusato sends a change of clothes when summer comes."
+  },
+  {
+    "from": "Summer quarter",
+    "to": "Spring quarter",
+    "directed": true,
+    "break": "Later in the year Genji begins to put his papers in order."
+  },
+  { "from": "Murasaki’s wing", "to": "Main hall", "directed": true, "mode": "land", "via": [[1234,642], [1181,633]] },
+  {
+    "from": "Main hall",
+    "to": "Summer quarter",
+    "directed": true,
+    "mode": "land",
+    "via": [[1061,564], [985,480], [979,381]]
+  },
+  {
+    "from": "Rokujō estate",
+    "to": "Summer quarter",
+    "directed": true,
+    "mode": "land",
+    "via": [[798,305], [883,307]]
+  },
+  {
+    "from": "Summer quarter",
+    "to": "Summer hall",
+    "directed": true,
+    "mode": "land",
+    "via": [[1006,349], [1121,350]]
+  },
+  {
+    "from": "Summer hall",
+    "to": "Summer quarter",
+    "directed": true,
+    "mode": "land",
+    "via": [[1114,301], [1008,306]]
+  },
+  {
+    "from": "Summer quarter",
+    "to": "South eaves",
+    "directed": true,
+    "mode": "land",
+    "via": [[1038,358], [1189,359]]
+  },
+  { "from": "South eaves", "to": "Summer east wing", "directed": true, "mode": "land", "via": [[1250,337]] },
+  {
+    "from": "Summer east wing",
+    "to": "Spring quarter",
+    "directed": true,
+    "mode": "land",
+    "via": [[1242,367], [1001,466], [980,556]]
+  },
+  {
+    "from": "Rokujō estate",
+    "to": "Empress’s household",
+    "directed": true,
+    "mode": "land",
+    "via": [[612,275], [506,263]]
+  },
+  {
+    "from": "Empress’s household",
+    "to": "Rokujō estate",
+    "directed": true,
+    "mode": "land",
+    "via": [[546,287], [648,294]]
+  },
+  { "from": "Rokujō estate", "to": "Serving room", "directed": true, "mode": "land", "via": [[795,271], [890,269]] },
+  { "from": "Serving room", "to": "Carriage gate", "directed": true, "mode": "land", "via": [[943,218], [949,189]] },
+  {
+    "from": "Carriage gate",
+    "to": "Rokujō estate",
+    "directed": true,
+    "break": "The next scene follows the loss of Ukifune in chapter 52."
+  },
+  {
+    "from": "Rokujō estate",
+    "to": "West passage",
+    "directed": true,
+    "mode": "land",
+    "via": [[796,335], [975,445], [982,597]]
+  },
+  {
+    "from": "West passage",
+    "to": "Fishing pavilion",
+    "directed": true,
+    "mode": "land",
+    "via": [[1019,716], [1150,777], [1217,785]]
+  },
+  {
+    "from": "Fishing pavilion",
+    "to": "Spring pond",
+    "directed": true,
+    "mode": "land",
+    "via": [[1236,847], [1181,850]]
+  },
+  { "from": "Spring pond", "to": "West passage", "directed": true, "mode": "land", "via": [[1075,776], [1033,711]] },
+  {
+    "from": "West passage",
+    "to": "Rokujō estate",
+    "directed": true,
+    "break": "The account widens to the empress’s household."
+  }
 ]

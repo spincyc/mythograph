@@ -1,22 +1,33 @@
 {
   "title": "Neuromancer",
   "sources": [
-    "https://www.everand.com/book/767483522/Neuromancer", "https://www.litcharts.com/lit/neuromancer/summary",
-    "https://www.litcharts.com/lit/neuromancer/terms/simstim"
+    "https://www.everand.com/book/767483522/Neuromancer",
+    "William Gibson, Neuromancer (1984), chs. 1–2, Cheap Hotel, Armitage’s offer, the operation and Linda at the arena; checked against an unofficial transcription",
+    "William Gibson, Neuromancer (1984), chs. 3–5, the BAMA opening, the relay test, Sense/Net and the Finn’s history of the jeweled head; checked against an unofficial transcription",
+    "William Gibson, Neuromancer (1984), chs. 6–7, the Corto search, Riviera in the alley and the ringing phones at the Istanbul Hilton; checked against an unofficial transcription",
+    "William Gibson, Neuromancer (1984), chs. 8–10, Zion, Maelcum, the Flatline’s request and the wasp nest; checked against an unofficial transcription",
+    "William Gibson, Neuromancer (1984), chs. 11–14, Riviera’s performance, the Turing agents and the Garvey; checked against an unofficial transcription",
+    "William Gibson, Neuromancer (1984), chs. 15–16, Molly’s climb, the dead Jane and the three-second freeze in the broadcast; checked against an unofficial transcription",
+    "William Gibson, Neuromancer (1984), chs. 17–19, the cryogenic program, 3Jane’s parents and the approach to the Villa; checked against an unofficial transcription",
+    "William Gibson, Neuromancer (1984), chs. 20–21, the library, Linda at the bunker, the boy’s offer and Maelcum’s music; checked against an unofficial transcription",
+    "William Gibson, Neuromancer (1984), chs. 22–23, Morocco, the key, the code and the Kuang run; checked against an unofficial transcription",
+    "William Gibson, Neuromancer (1984), ch. 24, the Hyatt, the transmissions, the jacket on the steps of data and the anonymous laugh; checked against an unofficial transcription",
+    "https://cyberartsweb.org/cpace/scifi/gibson/pillsbury.html",
+    "William Gibson, Neuromancer (1984), chs. 16–19, sealed suits, the Haniwa and the Straylight dock; checked against an unofficial transcription"
   ],
-  "limits": "The opening comes from chapter 1. Later scenes follow chapter guides and the final paragraph as quoted. Molly never confirms that she sees Linda.",
+  "limits": "Case sees the face change during a freeze in the feed. Molly never confirms the image. The closing paragraph names no source for the laugh.",
   "routes": [
     {
       "name": "Case",
       "time": "Chapter 1",
-      "note": "In Chiba, the Jarre de Thé lies two blocks west of the Chat. Sitting there, Case can cross a bay in memory.",
+      "note": "Start two blocks east of the teashop and follow Case through the night. His questions about Linda lead beyond the first chapter to the arena.",
       "visits": [
         {
           "id": "chiba/bar",
           "place": "Chat",
           "label": "A voice from home",
           "locator": "Ch. 1 · Chatsubo",
-          "note": "The bar in Chiba carries an accent that Case knows from the Sprawl.",
+          "note": "The bar in Chiba carries an accent that Case knows from the Sprawl. Ratz reaches over the counter with his artificial arm.",
           "refs": [0]
         },
         {
@@ -24,53 +35,217 @@
           "place": "Jarre de Thé",
           "label": "Linda at the table",
           "locator": "Ch. 1 · teashop door",
-          "note": "The bay crossing belongs to a memory. The cup, the warning and the mirror belong to this visit.",
+          "note": "The bay crossing belongs to a memory. The cup, the warning about Wage and the last glimpse of Linda in the mirror belong to this visit.",
           "refs": [0]
+        },
+        {
+          "id": "chiba/zone",
+          "place": "Chat",
+          "label": "A question for Zone",
+          "locator": "Ch. 1 · after Deane’s office",
+          "note": "Case has seen mirrored glasses in a shop window. He comes back carrying a telescoping whip. Zone’s description of Wage’s men fits neither the figure in the reflection nor the question Case has come to ask.",
+          "refs": [1]
+        },
+        {
+          "id": "chiba/glass",
+          "place": "Arcade",
+          "label": "The upstairs office",
+          "locator": "Ch. 1 · Matsuga’s old rooms",
+          "note": "He runs into the arcade where he first met Linda. Upstairs he punches out a window and drops into the alley. Once again all he can see of the pursuer is a flash of silver.",
+          "refs": [1]
+        },
+        {
+          "id": "chiba/lift",
+          "place": "Cheap Hotel",
+          "label": "Two unsuccessful calls",
+          "locator": "Ch. 1 · Baiitsu",
+          "note": "A lift outside an office building carries Case to his room. The buyer for the data in his computer fails to answer. A second client wants credit.",
+          "refs": [1]
+        },
+        {
+          "id": "chiba/wage",
+          "place": "Chat",
+          "label": "Before dawn",
+          "locator": "Ch. 1 · Wage and Ratz",
+          "note": "Case comes back armed. Meeting Wage in the bar lets him put the rumor of a death sentence to the one person who could have issued it.",
+          "refs": [1]
+        },
+        {
+          "id": "chiba/molly",
+          "place": "Cheap Hotel",
+          "label": "Someone waiting",
+          "locator": "Ch. 1 · the hatch",
+          "note": "Molly has reached the room before him. She confirms that Linda took the computer and answers his question about the arcade. The offer she brings leads to Armitage and the repair of his nervous system.",
+          "refs": [1]
+        },
+        {
+          "id": "chiba/pillar",
+          "place": "Arena",
+          "label": "The white shoe",
+          "locator": "Ch. 2 · the fights",
+          "note": "At the fights Case catches sight of Linda. Following her around the wall brings him to the foot of a pillar, too late to save her.",
+          "refs": [1]
         }
       ],
-      "stops": ["Chat", "Jarre de Thé"],
-      "refs": [0]
+      "stops": ["Chat", "Jarre de Thé", "Chat", "Arcade", "Cheap Hotel", "Chat", "Cheap Hotel", "Arena"],
+      "refs": [0, 1]
     },
     {
       "name": "Molly",
       "time": "Parts II–IV",
-      "note": "The guide takes the team from recruitment in Istanbul to orbit. Follow Molly from the public resort to a private room.",
+      "note": "Molly enters the family home ahead of Case. He experiences the climb from another vessel. A break in the transmission leaves him unsure what she saw at the bedside.",
       "visits": [
         {
           "id": "orbit/earth",
           "place": "Istanbul",
           "label": "Riviera joins",
-          "locator": "Part II · recruitment",
-          "note": "The team recruits Riviera here. The next frame leaves the surface of Earth.",
-          "refs": [1]
+          "locator": "Ch. 7 · the alley",
+          "note": "The team takes Riviera out of the alley after a spectacular illusion. The earlier robbery at Sense/Net has already shown what it costs Molly to go in on foot.",
+          "refs": [2, 3]
         },
         {
           "id": "orbit/pilot",
           "place": "Zion",
           "label": "Meeting Maelcum",
-          "locator": "Part III · Zion",
-          "note": "The pilot Maelcum becomes an ally on the way to Freeside.",
-          "refs": [1]
+          "locator": "Ch. 8 · the Garvey",
+          "note": "The team reaches a settlement built by Rastafarians. Its connections put Maelcum and his tug at their disposal.",
+          "refs": [4]
         },
         {
           "id": "orbit/resort",
           "place": "Freeside",
           "label": "A public resort",
-          "locator": "Part III · Freeside",
-          "note": "The resort brings the team close to the Tessier-Ashpools.",
-          "refs": [1]
+          "locator": "Ch. 11 · the performance",
+          "note": "Riviera exploits the likeness of Molly in a performance dedicated to 3Jane. The guest he wants to impress has access to the private end of Freeside.",
+          "refs": [5]
         },
         {
           "id": "orbit/relay",
           "place": "Villa Straylight",
           "label": "A borrowed view",
-          "locator": "Part IV · SimStim",
-          "note": "Molly enters the family home. Case receives her sensations at a distance. The sight of Linda reaches him alone.",
-          "refs": [1, 2]
+          "locator": "Ch. 15 · SimStim",
+          "note": "Molly enters the family home. Case receives her sensations at a distance. He feels an ache in her injured leg as she climbs the stairs.",
+          "refs": [6]
+        },
+        {
+          "id": "orbit/bed",
+          "place": "Ashpool’s room",
+          "label": "A three-second silence",
+          "locator": "Ch. 15 · the quilt",
+          "note": "Molly uncovers a dead girl. The picture freezes and on its return Case sees Linda. There is no matching account of the change from Molly.",
+          "refs": [6]
+        },
+        {
+          "id": "orbit/captive",
+          "place": "Pool",
+          "label": "The daughter’s guest",
+          "locator": "Chs. 18–19 · beside the pool",
+          "note": "3Jane can tell her captive how she came to know a father absent for much of her life. The family recordings preserve even the killing of her mother.",
+          "refs": [7]
+        },
+        {
+          "id": "orbit/demand",
+          "place": "Terminal",
+          "label": "A spoken word",
+          "locator": "Ch. 23 · facing the head",
+          "note": "Together again, Molly and Case need 3Jane to act. Molly presses for the code. Case describes the prospect of endless repetition in the Villa.",
+          "refs": [9]
         }
       ],
-      "stops": ["Istanbul", "Zion", "Freeside", "Villa Straylight"],
-      "refs": [1, 2]
+      "stops": ["Istanbul", "Zion", "Freeside", "Villa Straylight", "Ashpool’s room", "Pool", "Terminal"],
+      "refs": [2, 3, 4, 5, 6, 7, 9]
+    },
+    {
+      "name": "Case and Maelcum",
+      "time": "Chapters 13–24",
+      "note": "An abandoned transfer to Geneva, a trip through a connecting hatch and the journey to the library give three different answers to the question of where Case is.",
+      "visits": [
+        {
+          "id": "dock/agents",
+          "place": "Freeside",
+          "label": "The escort",
+          "locator": "Ch. 13 · Turing agents",
+          "note": "The agents expect to take Case back to Earth for questioning. Their plan collapses while they are still at the resort.",
+          "refs": [5]
+        },
+        {
+          "id": "dock/deck",
+          "place": "Garvey",
+          "label": "On the tug",
+          "locator": "Chs. 14–15 · the console",
+          "note": "From Maelcum’s vessel Case can enter the computer system or switch into Molly’s broadcast. Neither connection takes his body into the Villa.",
+          "refs": [5, 6]
+        },
+        {
+          "id": "dock/hatch",
+          "place": "Haniwa",
+          "label": "The passage between ships",
+          "locator": "Ch. 16 · the midbay hatch",
+          "note": "Maelcum and Case cross in sealed suits. They are close enough to feel the shock when part of the ship detaches, taking Armitage with it.",
+          "refs": [12]
+        },
+        {
+          "id": "dock/grapples",
+          "place": "Garvey",
+          "label": "Still attached",
+          "locator": "Chs. 17–19 · the grapples",
+          "note": "Back on the tug they face the problem of getting to Straylight with the other vessel still attached. The approaching dock appears as a square on the display.",
+          "refs": [12]
+        },
+        {
+          "id": "dock/gangway",
+          "place": "Villa Straylight",
+          "label": "The gangway",
+          "locator": "Ch. 19 · forward hatch",
+          "note": "The connection coming out from the Villa has to curve past the Haniwa to reach the tug. Maelcum and Case can finally enter the house in person.",
+          "refs": [7, 12]
+        },
+        {
+          "id": "dock/library",
+          "place": "Library",
+          "label": "Beside the monitor",
+          "locator": "Chs. 20–21 · the music",
+          "note": "Case knows where he is even as he lives through a reunion with Linda. The music that helps him leave her comes from Maelcum in this room.",
+          "refs": [8]
+        },
+        {
+          "id": "dock/arrows",
+          "place": "Pool",
+          "label": "Two arrows",
+          "locator": "Ch. 22 · Hideo",
+          "note": "The apparently empty room turns dangerous almost as soon as Maelcum hands over Case’s equipment. The pool illuminates the attack.",
+          "refs": [9]
+        },
+        {
+          "id": "dock/key",
+          "place": "Terminal",
+          "label": "At the axis",
+          "locator": "Ch. 23 · the key",
+          "note": "The key admits the group to the center of the Villa. A second, spoken key is needed before the two intelligences can come together.",
+          "refs": [9]
+        },
+        {
+          "id": "dock/screen",
+          "place": "Freeside",
+          "label": "The suite",
+          "locator": "Ch. 24 · the wall screen",
+          "note": "Molly leaves a note under the throwing star. A face on the screen tells Case about a signal from another star system. He throws the weapon into the display.",
+          "refs": [10]
+        },
+        {
+          "id": "dock/return",
+          "place": "Sprawl",
+          "label": "A ticket home",
+          "locator": "Ch. 24 · the October run",
+          "note": "After buying new organs, Case spends the balance on a deck and a ticket back. He finds work. On a later run he sees a boy, Linda and another version of himself, then hears an unidentified laugh.",
+          "refs": [10, 11]
+        }
+      ],
+      "stops": [
+        "Freeside", "Garvey", "Haniwa", "Garvey", "Villa Straylight", "Library", "Pool", "Terminal", "Freeside",
+        "Sprawl"
+      ],
+      "refs": [5, 6, 12, 7, 8, 9, 10, 11]
     }
   ]
 }

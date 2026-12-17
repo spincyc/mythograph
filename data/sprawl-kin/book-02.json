@@ -1,6 +1,153 @@
 {
   "title": "Count Zero",
-  "sources": ["https://www.supersummary.com/count-zero/summary/"],
-  "limits": "The sample covers Turner’s recovery and Marly’s arrival. The guide supplies the order of later events. Page 236 describes the materials in the box.",
-  "routes": []
+  "sources": [
+    "William Gibson, Count Zero (1986), Turner’s escape from the mall with Mitchell’s daughter and his memory of hunting with Rudy; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), the jet at the farm, Sally on the porch, Rudy’s scans and the borrowed hovercraft; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), drive north, the thermos and two accounts of absent mothers; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), Jammer’s office, Conroy’s account of Oakey at the farm and Turner’s farewell to Angie; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), the news about Marsha Newmark, the Athens boat two years later and the seven-year-old’s return to the clearing; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), Barrytown, Bobby’s run in his mother’s apartment, flight and presumed bereavement; checked against an unofficial transcription"
+  ],
+  "limits": "The three strands meet through the struggle over Angie and the cores. Marly catches two boxes in the dome. Only the later one contains material from her jacket.",
+  "routes": [
+    {
+      "name": "Rudy’s rifle",
+      "time": "The jet, the hover and the final clearing",
+      "note": "The same lesson about squirrels brackets the brothers’ reunion and passes to a child who has no memory of his uncle.",
+      "visits": [
+        {
+          "id": "clearing/turner",
+          "place": "Turner",
+          "label": "Beside his brother",
+          "locator": "Jet on the ground · hunting memory",
+          "note": "A memory of lying beside his brother with a rifle interrupts the escape. The advice about the animals returning to the same place will recur almost word for word on the last page.",
+          "refs": [0]
+        },
+        {
+          "id": "clearing/rudy",
+          "place": "Rudy",
+          "label": "The man who stayed",
+          "locator": "The farm · examination",
+          "note": "The boy in the memory has become a specialist able to read the evidence in Angie’s head. The man Turner left behind can do something a trained extraction team could not.",
+          "refs": [1]
+        },
+        {
+          "id": "clearing/turner-mother",
+          "place": "Their mother",
+          "label": "A reason for resentment",
+          "locator": "Hover · Angie asks where he was",
+          "note": "Speaking of his mother’s illness, Turner hears anger in his own answer. His description of Rudy’s failure to get away has become an account of what his own departure cost.",
+          "refs": [2]
+        },
+        {
+          "id": "clearing/sally",
+          "place": "Sally",
+          "label": "Absent from the report",
+          "locator": "Jammer’s office · Oakey’s visit",
+          "note": "Conroy has learned about the girl from the equipment at the farm. His people noticed that a woman had been living there but could not produce her. Turner’s question about Rudy also goes unanswered.",
+          "refs": [3]
+        },
+        {
+          "id": "clearing/boy",
+          "place": "Turner’s boy",
+          "label": "No live targets",
+          "locator": "Final clearing · lengths of pine",
+          "note": "Turner keeps his promise to Sally by using wood as a target. The boy tests the old claim about squirrels. His father passes on the lesson with a small reservation about how reliably it works.",
+          "refs": [4]
+        }
+      ],
+      "stops": ["Turner", "Rudy", "Their mother", "Sally", "Turner’s boy"],
+      "refs": [0, 1, 2, 3, 4]
+    },
+    {
+      "name": "Who can speak for Angie?",
+      "time": "From the extraction to the Projects",
+      "note": "A contract puts a daughter in a stranger’s care. The adults who can say what has happened to her change as she travels.",
+      "visits": [
+        {
+          "id": "custody/christopher",
+          "place": "Christopher Mitchell",
+          "label": "The expected passenger",
+          "locator": "Mall · evacuation",
+          "note": "An operation planned around the value of a scientist has to carry a teenage girl clear of the blast. Her father has made a choice his rescuers did not anticipate.",
+          "refs": [0]
+        },
+        {
+          "id": "custody/angie",
+          "place": "Angie Mitchell",
+          "label": "The patient",
+          "locator": "Farm · beside Rudy’s instruments",
+          "note": "The girl needs more than transport. Her condition brings Turner to his brother and raises a question about what was done to her long before the flight.",
+          "refs": [1]
+        },
+        {
+          "id": "custody/rudy",
+          "place": "Rudy",
+          "label": "A hidden structure",
+          "locator": "Driveway and recollection of the scans",
+          "note": "The shapes the machines find do not supply a motive or a history. They are physical evidence Turner must put alongside the account he is getting from Angie herself.",
+          "refs": [1]
+        },
+        {
+          "id": "custody/mitchell-mother",
+          "place": "Angie’s mother",
+          "label": "A second contract",
+          "locator": "Hover · Angie’s account",
+          "note": "The first question about her mother draws a short answer. Later Angie tells Turner what her father said about the split and the proposed terms for returning. He cannot compare the two parents’ accounts.",
+          "refs": [2]
+        },
+        {
+          "id": "custody/turner",
+          "place": "Turner",
+          "label": "An incomplete farewell",
+          "locator": "After the siege · news of Mitchell",
+          "note": "Turner finally tells the daughter her father is dead. The explanation of what follows for her passes to people better equipped to understand the voices and dreams.",
+          "refs": [3]
+        },
+        {
+          "id": "custody/bobby",
+          "place": "Bobby Newmark",
+          "label": "An invitation for two",
+          "locator": "News recap · Beauvoir’s offer",
+          "note": "Bobby learns that Angela is going to live in the Projects. He accepts the same invitation as the phone screen behind Beauvoir overturns one of his reasons for thinking he has nowhere to go.",
+          "refs": [4]
+        }
+      ],
+      "stops": ["Christopher Mitchell", "Angie Mitchell", "Rudy", "Angie’s mother", "Turner", "Bobby Newmark"],
+      "refs": [0, 1, 2, 3, 4]
+    },
+    {
+      "name": "A family on screen",
+      "time": "Barrytown to the rooftop",
+      "note": "A lost household and a new professional partnership emerge in scenes that Bobby shares with other people’s images.",
+      "visits": [
+        {
+          "id": "broadcast/marsha",
+          "place": "Marsha Newmark",
+          "label": "An apartment to himself",
+          "locator": "Barrytown · the failed run",
+          "note": "Bobby’s first dangerous run in cyberspace takes place at home. The address of the condo becomes a liability when the job goes wrong.",
+          "refs": [5]
+        },
+        {
+          "id": "broadcast/bobby",
+          "place": "Bobby Newmark",
+          "label": "An assumption of loss",
+          "locator": "After the bombing · remembering his mother",
+          "note": "He has reason to think that the destruction of the apartment has cost him his mother. The assumption persists as he tries to make sense of another loss, that of Lucas.",
+          "refs": [5]
+        },
+        {
+          "id": "broadcast/angie",
+          "place": "Angie Mitchell",
+          "label": "The other future",
+          "locator": "Two years later · the Athens boat",
+          "note": "On a roof below Tally Isham and the director, the rising performer is joined by a young man. His place in her life comes with him into the terms of her contract.",
+          "refs": [4]
+        }
+      ],
+      "stops": ["Marsha Newmark", "Bobby Newmark", "Angie Mitchell"],
+      "refs": [5, 4]
+    }
+  ]
 }

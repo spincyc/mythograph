@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,018 events and 1480 links each have a locator and at least one source. The 77 genealogies have 2457 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4848 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,098 events and 1490 links each have a locator and at least one source. The 77 genealogies have 2497 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4871 indexed stops.
 
 <!-- /guide -->
 
@@ -124,7 +124,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Bomb Light | [warp · narrative · 19](../data/bomb-light-timeline/geography.json) | — | [board · Under another name](../data/bomb-light-names/map.json) | — |
 | Prince of Fools | [warp · narrative · 43](../data/broken-empire-garden-timeline/geography.json) | [20 / 1 / 13](../data/broken-empire-garden-kin/geography.json) | — | — |
 | The Broken Empire | [chronicle · 80](../data/broken-empire-timeline/geography.json) | [26 / 6 / 9](../data/broken-empire-kin/geography.json) | [board · Names, pages and votes](../data/broken-empire-voices/map.json) | — |
-| The Canterbury Tales | [chronicle · 49](../data/canterbury-tales-timeline/geography.json) | — | [board · Whose turn?](../data/canterbury-tales/map.json) | — |
+| The Canterbury Tales | [chronicle · 80](../data/canterbury-tales-timeline/geography.json) | — | [board · Whose turn?](../data/canterbury-tales/map.json) | — |
 | Children of Earth and Sky | [warp · narrative · 66](../data/children-of-earth-and-sky-timeline/geography.json) | [31 / 4 / 22](../data/children-of-earth-and-sky-kin/geography.json) | [board · Who notices the wind first?](../data/children-of-earth-and-sky-wind/map.json) | — |
 | Children of Time | [warp · narrative · 35](../data/children-of-time-timeline/geography.json) | — | [board · What gets through?](../data/children-of-time-thresholds/map.json) | — |
 | Cryptonomicon | [chronicle · 90](../data/cryptonomicon-timeline/geography.json) | — | [itinerary · Two arrivals in Tokyo](../data/cryptonomicon-itinerary/map.json) | — |
@@ -181,7 +181,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Adventurous Simplicissimus | [chronicle · 23](../data/simplicissimus-timeline/geography.json) | — | [itinerary · Two fortnights](../data/simplicissimus-itinerary/map.json) | — |
 | Snow Crash | [clock · 9](../data/snow-crash-timeline/geography.json) | — | [board · What changes hands?](../data/snow-crash-cards/map.json) | — |
 | The Space Trilogy | [warp · narrative · 24](../data/space-trilogy-timeline/geography.json) | — | [board · Reading the signs](../data/space-trilogy-signs/map.json) | — |
-| The Sprawl trilogy | [chronicle · 34](../data/sprawl-timeline/geography.json) | [12 / 1 / 7](../data/sprawl-kin/geography.json) | [board · What comes through](../data/sprawl/map.json) | — |
+| The Sprawl trilogy | [chronicle · 83](../data/sprawl-timeline/geography.json) | [27 / 3 / 19](../data/sprawl-kin/geography.json) | [board · What comes through](../data/sprawl/map.json) | — |
 | Dawnshard | [chronicle · 77](../data/stormlight-dawnshard-timeline/geography.json) | — | — | — |
 | Edgedancer | [chronicle · 85](../data/stormlight-edgedancer-timeline/geography.json) | — | — | — |
 | The Stormlight Archive | [chronicle · 130](../data/stormlight-timeline/geography.json) | [30 / 10 / 4](../data/stormlight-kin/geography.json) | [board · Two kinds of absence](../data/stormlight-accounts/map.json) | — |
@@ -221,7 +221,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Lives of Bitter Rain | [chronicle · 55](../data/tyrant-philosophers-window-timeline/geography.json) | — | — | — |
 | Middlemarch | — | [45 / 14 / 16](../data/middlemarch/geography.json) | — | — |
 | Wuthering Heights | — | [16 / 6 / 3](../data/wuthering-heights/geography.json) | — | — |
-| The Tale of Genji | — | [11 / 0 / 11](../data/genji-kin/geography.json) | [board · The warbler’s reply](../data/genji/map.json) | — |
+| The Tale of Genji | — | [36 / 8 / 22](../data/genji-kin/geography.json) | [board · The warbler’s reply](../data/genji/map.json) | — |
 | One Hundred Years of Solitude | — | [37 / 14 / 15](../data/hundred-years-kin/geography.json) | [board · The open door](../data/hundred-years/map.json) | — |
 | Laxdæla Saga | — | [57 / 18 / 16](../data/laxdaela-kin/geography.json) | [board · Two Bollis, two debts](../data/laxdaela/map.json) | — |
 | The Oresteia | — | [33 / 6 / 23](../data/oresteia-kin/geography.json) | [board · Three choruses intervene](../data/oresteia/map.json) | — |

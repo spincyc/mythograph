@@ -1,6 +1,17 @@
 {
   "title": "New Rose Hotel",
-  "sources": ["William Gibson, New Rose Hotel (Omni, July 1984), from the airport capsule through the flight into Shinjuku; checked against an unofficial online text"],
+  "sources": [
+    "William Gibson, New Rose Hotel (Omni, July 1984), from the airport capsule through the flight into Shinjuku; checked against an unofficial online text",
+    "William Gibson, New Rose Hotel (Omni, July 1984), Singapore, the three Frankfurt watches and the first meeting in Yokohama; checked against an unofficial transcription",
+    "William Gibson, New Rose Hotel (Omni, July 1984), the Kamakura beach, Harajuku shops and changing childhood accounts; checked against an unofficial transcription",
+    "William Gibson, New Rose Hotel (Omni, July 1984), Barcelona walk, Vienna lobby, security sweep and the conference; checked against an unofficial transcription",
+    "William Gibson, New Rose Hotel (Omni, July 1984), Medina purchase, Djemaa-el-Fna and the Hilton message via the Vienna café; checked against an unofficial transcription",
+    "William Gibson, New Rose Hotel (Omni, July 1984), Berlin arrangements, the unnamed riverside hotel and the exchange of papers; checked against an unofficial transcription",
+    "William Gibson, New Rose Hotel (Omni, July 1984), October disappearance off Singerstrasse, Geneva call and JAL sushi bar; checked against an unofficial transcription",
+    "William Gibson, New Rose Hotel (Omni, July 1984), Hyatt suites, the Portuguese contact’s calls and the check on the accounts; checked against an unofficial transcription",
+    "William Gibson, New Rose Hotel (Omni, July 1984), service door, Shinjuku refusals, Ginza mezzanine and flight to New Rose; checked against an unofficial transcription",
+    "William Gibson, New Rose Hotel (Omni, July 1984), scaffolding, recycled capsules, ceiling screen, airport road and return of the helicopter; checked against an unofficial transcription"
+  ],
   "limits": "The narrator speaks from hiding. His account gives no reunion with Sandii in Shinjuku. The July 1984 date follows the Readercon bibliography.",
   "routes": [
     {
@@ -13,41 +24,41 @@
           "place": "Marrakech",
           "label": "The rooms",
           "locator": "Medina · preparations",
-          "note": "The narrator prepares a place for the scientist in Marrakech. Later the same city figures in the report he hears from Geneva.",
-          "refs": [0]
+          "note": "The narrator buys a converted laboratory with Hosaka’s money. Beyond the city walls he can see the High Atlas. Here he can offer Yomiuri the isolation his new employer wants.",
+          "refs": [0, 4]
         },
         {
           "id": "arrangements/bar",
           "place": "Berlin",
           "label": "Meeting in a bar",
           "locator": "Departure for Berlin",
-          "note": "He leaves Marrakech and meets the Welshman to arrange Yomiuri’s disappearance.",
-          "refs": [0]
+          "note": "He leaves Marrakech and meets the Welshman to arrange Yomiuri’s disappearance. The plan uses a vehicle to break the watchers’ view for a moment.",
+          "refs": [5]
         },
         {
           "id": "arrangements/call",
           "place": "Geneva",
           "label": "The Welshman calls",
           "locator": "October · hotel room",
-          "note": "In Geneva the narrator hears that Yomiuri has disappeared in Vienna and is on his way to Marrakech.",
-          "refs": [0]
+          "note": "In Geneva the narrator hears that Yomiuri has disappeared in Vienna and is on his way to Marrakech. The drink he pours belongs to the listener’s room.",
+          "refs": [6]
         },
         {
           "id": "arrangements/terminal",
           "place": "JAL terminal",
           "label": "Sushi with Fox",
           "locator": "Narita · a day later",
-          "note": "Fox joins him at the airport. The narrator recalls Sandii’s promise of a meeting in Shinjuku a month away.",
-          "refs": [0]
+          "note": "Fox has just stepped off an Air Maroc jet. His account of Yomiuri’s happiness reminds the narrator of Sandii’s promise to meet him in Shinjuku in a month.",
+          "refs": [6]
         }
       ],
       "stops": ["Marrakech", "Berlin", "Geneva", "JAL terminal"],
-      "refs": [0]
+      "refs": [0, 4, 5, 6]
     },
     {
       "name": "Fox and the narrator",
       "time": "After the credit check",
-      "note": "When the partners lose their credit they flee into the very district where the narrator had planned to meet Sandii.",
+      "note": "A flight through the promised district ends in a department store. Follow the survivor to the airport outskirts.",
       "visits": [
         {
           "id": "flight/exit",
@@ -55,19 +66,361 @@
           "label": "Their accounts vanish",
           "locator": "Credit refused · service exit",
           "note": "The partners run out of a service door into Tokyo traffic. The narrator gives no address for that door.",
-          "refs": [0]
+          "refs": [8]
         },
         {
           "id": "flight/district",
           "place": "Shinjuku",
           "label": "The wrong company",
           "locator": "Flight into Shinjuku",
-          "note": "Fox is with him in the district. The narrator describes their desperate search for shelter and gives no account of meeting Sandii there.",
-          "refs": [0]
+          "note": "Fox is with him in the district. People who dealt with them for two years now refuse to help. The narrator gives no account of meeting Sandii there.",
+          "refs": [8]
+        },
+        {
+          "id": "flight/store",
+          "place": "Ginza",
+          "label": "An hour before closing",
+          "locator": "Department store · first day",
+          "note": "The partners have had most of a day to run. At the store the narrator can distinguish the moment of Fox’s fall from the attack he never saw.",
+          "refs": [8]
+        },
+        {
+          "id": "flight/alone",
+          "place": "New Rose",
+          "label": "A hundred yen",
+          "locator": "Last money · flight from the store",
+          "note": "The gold went down with Fox. The fugitive still has a little cash and keeps running until he reaches the capsule hotel at Narita. He gives no street itinerary.",
+          "refs": [8, 9]
         }
       ],
-      "stops": ["Tokyo traffic", "Shinjuku"],
-      "refs": [0]
+      "stops": ["Tokyo traffic", "Shinjuku", "Ginza", "New Rose"],
+      "refs": [8, 9]
+    },
+    {
+      "name": "Sandii in memory",
+      "time": "From the bar to the shops",
+      "note": "The man in the capsule tries to choose between versions of one woman’s history. The meetings are his recollections. The childhood stories are hers.",
+      "visits": [
+        {
+          "id": "memory/room",
+          "place": "Capsule",
+          "label": "An absent listener",
+          "locator": "Opening · seven rented nights",
+          "note": "The man speaking to Sandii has her gun in his bag and the news of Fox’s death. His repeated address makes a companion of someone who is missing.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "memory/bar",
+          "place": "Yokohama",
+          "label": "A purse on the bed",
+          "locator": "First meeting · bar and hotel room",
+          "note": "After her entrance into the bar, he remembers an address book, a Japanese passport and a gun tumbling out with the makeup. The first account of her parents follows.",
+          "refs": [1]
+        },
+        {
+          "id": "memory/sand",
+          "place": "Kamakura",
+          "label": "A different childhood",
+          "locator": "Beach · the long night",
+          "note": "On the beach with Sandii he hears her past change. The speaker can name the coast where he listened, but he cannot use one version of her life to verify the others.",
+          "refs": [2]
+        },
+        {
+          "id": "memory/shops",
+          "place": "Harajuku",
+          "label": "New clothes",
+          "locator": "Boutique recollection · racks of leather",
+          "note": "The narrator closes his eyes in the hotel and pictures the mirrored shops. He remembers the smell of clothing and sometimes imagines holding her hand.",
+          "refs": [2]
+        },
+        {
+          "id": "memory/choice",
+          "place": "Yokohama",
+          "label": "Choosing the first version",
+          "locator": "After Harajuku · the narrator’s choice",
+          "note": "He returns in thought to the first account and elects to keep it. A story about summers in Amsterdam never takes the couple there together.",
+          "refs": [1, 2]
+        }
+      ],
+      "stops": ["Capsule", "Yokohama", "Kamakura", "Harajuku", "Yokohama"],
+      "refs": [0, 9, 1, 2]
+    },
+    {
+      "name": "Yomiuri under observation",
+      "time": "The three watches and the vanishing",
+      "note": "The target is visible at first and then almost entirely known by report. The stop in Geneva follows the news to its listener.",
+      "visits": [
+        {
+          "id": "watching/home",
+          "place": "Frankfurt",
+          "label": "Three visits",
+          "locator": "Frankfurt · before Sandii",
+          "note": "Fox sends the narrator three times to observe the engineer without approaching him. A renovated home and the change from kendo to fencing make him look settled.",
+          "refs": [1]
+        },
+        {
+          "id": "watching/hotel",
+          "place": "Vienna",
+          "label": "Alone at the hotel",
+          "locator": "Conference · security inspection",
+          "note": "The narrator places Sandii in the hotel that Yomiuri’s wife likes. She is away at a spa. An hour after the security sweep the engineer arrives without her.",
+          "refs": [3]
+        },
+        {
+          "id": "watching/plan",
+          "place": "Berlin",
+          "label": "A gap in the view",
+          "locator": "Welshman · description of the plan",
+          "note": "The narrator and the Welshman plan an effect for a dozen observers. A van is to occupy their attention at the instant the engineer moves out of sight.",
+          "refs": [5]
+        },
+        {
+          "id": "watching/corner",
+          "place": "Vienna",
+          "label": "Off Singerstrasse",
+          "locator": "October afternoon · two blocks away",
+          "note": "The reported disappearance is on a quiet side street two blocks from the hotel. The narrator does not repeat the proposed mechanics as an eyewitness account.",
+          "refs": [6]
+        },
+        {
+          "id": "watching/news",
+          "place": "Geneva",
+          "label": "An onward destination",
+          "locator": "The drink after the call",
+          "note": "The operative reports that the scientist is headed for Marrakech. The narrator can celebrate the success of the extraction without having seen the departure.",
+          "refs": [6]
+        },
+        {
+          "id": "watching/arrival",
+          "place": "Marrakech",
+          "label": "What the contact can see",
+          "locator": "Medina · later reports",
+          "note": "Subsequent reports place senior Hosaka researchers at Yomiuri’s laboratory. Fox’s impression of a happy defector at Narita will be overtaken by the news from this quarter.",
+          "refs": [7]
+        }
+      ],
+      "stops": ["Frankfurt", "Vienna", "Berlin", "Vienna", "Geneva", "Marrakech"],
+      "refs": [1, 3, 5, 6, 7]
+    },
+    {
+      "name": "The narrator and Sandii",
+      "time": "Barcelona and the Vienna operation",
+      "note": "A walk, a flight and a message hidden at a café let two people act together even once they have separated.",
+      "visits": [
+        {
+          "id": "couple/start",
+          "place": "Yokohama",
+          "label": "An opening for Fox",
+          "locator": "After the first meeting · recruiting Sandii",
+          "note": "The narrator thinks Fox quickly recognized a use for Sandii. Later he will reverse the direction of discovery and wonder whether she had been looking for men like them.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "couple/walk",
+          "place": "Barcelona",
+          "label": "A week to go",
+          "locator": "Ramblas · the old Ritz",
+          "note": "The couple walk past the glass-roofed market toward the harbor. In the hotel the narrator imagines the crowds around Shinjuku Station. The district enters this memory before the promise or the escape.",
+          "refs": [3]
+        },
+        {
+          "id": "couple/flight",
+          "place": "Vienna",
+          "label": "A room prepared",
+          "locator": "Flight · brass elevators",
+          "note": "The narrator puts Sandii in place before Yomiuri arrives. The lobby makes it easy for him to picture the absent wife. Neither wife nor husband accompanies the pair on the flight.",
+          "refs": [3]
+        },
+        {
+          "id": "couple/hilton",
+          "place": "Marrakech",
+          "label": "A message under linen",
+          "locator": "Hilton · message relayed by Fox",
+          "note": "Coming in out of the heat, he reads that Yomiuri will leave his wife. A waiter at the Viennese café takes messages Sandii leaves under a napkin.",
+          "refs": [4]
+        },
+        {
+          "id": "couple/cover",
+          "place": "Berlin",
+          "label": "A new identity",
+          "locator": "Final preparations · new cover",
+          "note": "The narrator buys papers for Sandii in Berlin. He arranges one more meeting, in a town whose name he cannot recall. The map ends this trail at the last town he can name.",
+          "refs": [5]
+        }
+      ],
+      "stops": ["Yokohama", "Barcelona", "Vienna", "Marrakech", "Berlin"],
+      "refs": [1, 2, 3, 4, 5]
+    },
+    {
+      "name": "The telephone watch",
+      "time": "After Hosaka has paid",
+      "note": "Follow the changing direction of information between the market and the suites. These calls send news across the map while both parties stay put.",
+      "visits": [
+        {
+          "id": "calls/square",
+          "place": "Marrakech",
+          "label": "The Portuguese contact",
+          "locator": "Djemaa-el-Fna · initial walk",
+          "note": "The local businessman walks with the narrator between bales of wool and tubs of microchips. Their discussion of fitting out the building gives the visitor someone to call later.",
+          "refs": [4]
+        },
+        {
+          "id": "calls/request",
+          "place": "Hyatt",
+          "label": "Adjoining rooms",
+          "locator": "Fifty-third floor · Fox’s request",
+          "note": "The brokers have been paid and officially forgotten. Fox cannot leave the matter alone. He asks the narrator to keep in touch with the businessman.",
+          "refs": [7]
+        },
+        {
+          "id": "calls/stall",
+          "place": "Marrakech",
+          "label": "A public line",
+          "locator": "Market stall · security arriving",
+          "note": "Vendors’ voices and panpipes can be heard behind the calls. The contact can see some of what is happening around the laboratory, including the arrival of guards.",
+          "refs": [7]
+        },
+        {
+          "id": "calls/window",
+          "place": "Hyatt",
+          "label": "A request for detail",
+          "locator": "Imperial gardens · Fox at the window",
+          "note": "A change in Fox’s manner precedes his request for a closer description of one visitor. The view down from his window is of the gardens in Tokyo.",
+          "refs": [7]
+        },
+        {
+          "id": "calls/people",
+          "place": "Marrakech",
+          "label": "Unexpected visitors",
+          "locator": "Subsequent calls · two researchers",
+          "note": "Fox identifies one researcher from the next call and thinks he can identify another. A concentration of people normally kept inside Hosaka worries the specialist who helped bring it about.",
+          "refs": [7]
+        },
+        {
+          "id": "calls/woken",
+          "place": "Hyatt",
+          "label": "A frightened voice",
+          "locator": "Satellite static · the call in the night",
+          "note": "The narrator wakes to news he struggles to understand. What sounded like a report of fire in the old city turns out to be an account of illness and deaths.",
+          "refs": [7, 9]
+        }
+      ],
+      "stops": ["Marrakech", "Hyatt", "Marrakech", "Hyatt", "Marrakech", "Hyatt"],
+      "refs": [4, 7, 9]
+    },
+    {
+      "name": "Fox’s reserve",
+      "time": "From the payment to the store",
+      "note": "The portable reserve in Fox’s case lasts longer than the bank balance. The narrator sees the gold come out and knows who takes it with him.",
+      "visits": [
+        {
+          "id": "gold/meal",
+          "place": "JAL terminal",
+          "label": "At the sushi bar",
+          "locator": "Green horseradish · the remaining week",
+          "note": "The narrator recalls Fox’s polished clothes and the confidence that came with the money. From New Rose he can count less than a week left in his partner’s life.",
+          "refs": [6]
+        },
+        {
+          "id": "gold/case",
+          "place": "Hyatt",
+          "label": "The knife and the case",
+          "locator": "The last call · before the check",
+          "note": "Fox cuts through the suitcase and uncovers three gold plates. He suspects that Sandii changed sides in Vienna. The narrator has no account from Sandii to set beside his.",
+          "refs": [7]
+        },
+        {
+          "id": "gold/out",
+          "place": "Service door",
+          "label": "What will still spend?",
+          "locator": "Credit check · denial of accounts",
+          "note": "The bank denies that they have ever held accounts. Fox has already taken the precaution of hiding something that does not depend on that bank.",
+          "refs": [7, 8]
+        },
+        {
+          "id": "gold/no",
+          "place": "Shinjuku",
+          "label": "Credit of another kind",
+          "locator": "The old contacts · closed doors",
+          "note": "The people they had counted on for shelter react so quickly that the pair leave before anyone can make a call. Their remaining money buys no protection here.",
+          "refs": [8]
+        },
+        {
+          "id": "gold/high",
+          "place": "Mezzanine",
+          "label": "The fall begins",
+          "locator": "Ginza · polished mezzanine",
+          "note": "The narrator sees Fox leave the upper level. He can identify the store and the floor beneath his partner more confidently than the person responsible.",
+          "refs": [8]
+        },
+        {
+          "id": "gold/low",
+          "place": "Sales floor",
+          "label": "The fortune lands",
+          "locator": "Ginza · second account of the fall",
+          "note": "In the closing recollection the other shoppers are still staring. The image fixes the end of Fox and his three plates, just before the noise the narrator remembers coming next.",
+          "refs": [8, 9]
+        }
+      ],
+      "stops": ["JAL terminal", "Hyatt", "Service door", "Shinjuku", "Mezzanine", "Sales floor"],
+      "refs": [6, 7, 8, 9]
+    },
+    {
+      "name": "A rented week",
+      "time": "The refuge and the final approach",
+      "note": "Read the structure from the road up to the sleeping compartment. The last turn of the helicopter leaves the outcome open.",
+      "visits": [
+        {
+          "id": "week/arrival",
+          "place": "New Rose",
+          "label": "A rack of rooms",
+          "locator": "Opening description · concrete lot",
+          "note": "The sleeping units stand in a lot off the airport road. A room measures a meter high and three long. The narrator later imagines the lives of the structures before they reached this site.",
+          "refs": [9]
+        },
+        {
+          "id": "week/paint",
+          "place": "Ladder",
+          "label": "Flaking enamel",
+          "locator": "Recycled scaffold · the climb",
+          "note": "Paint comes away beneath his feet. The hotel’s skeleton has its own history in the account, once rising around a tower on the Ginza.",
+          "refs": [9]
+        },
+        {
+          "id": "week/keys",
+          "place": "Catwalk",
+          "label": "Counting doors",
+          "locator": "Decals · a hand on the hatches",
+          "note": "He uses his left hand to count off the compartments. The decals warn of fines for a lost key in several languages. The aircraft over Narita make home seem very far away.",
+          "refs": [9]
+        },
+        {
+          "id": "week/tv",
+          "place": "Capsule",
+          "label": "A second screen",
+          "locator": "Ceiling television · the Cray",
+          "note": "The ceiling set fills the days with game shows and films. A much smaller display lets him replay the list Sandii entered on the computer Fox gave her.",
+          "refs": [9, 1]
+        },
+        {
+          "id": "week/road",
+          "place": "Narita road",
+          "label": "The lights and the shadows",
+          "locator": "Moths · the last address to Sandii",
+          "note": "He invokes neon, the floodlights and moths on the approach to Narita. A direction to stay in shadow never establishes a departure from the airport.",
+          "refs": [9]
+        },
+        {
+          "id": "week/shadow",
+          "place": "New Rose",
+          "label": "The return",
+          "locator": "Final turn · an unlit helicopter",
+          "note": "The narrator identifies the machine tracking back toward the hotel as Hosaka’s. An appeal for Sandii’s hand closes the story. It supplies neither her return nor an account of his capture.",
+          "refs": [9]
+        }
+      ],
+      "stops": ["New Rose", "Ladder", "Catwalk", "Capsule", "Narita road", "New Rose"],
+      "refs": [9, 1]
     }
   ]
 }

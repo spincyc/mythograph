@@ -1,11 +1,118 @@
 {
   "title": "Neuromancer",
   "sources": [
-    "https://www.litcharts.com/lit/neuromancer/characters/ashpool",
-    "https://www.litcharts.com/lit/neuromancer/characters/marie-france",
-    "https://www.litcharts.com/lit/neuromancer/chapter-19",
-    "https://www.litcharts.com/lit/neuromancer/chapter-15"
+    "William Gibson, Neuromancer (1984), ch. 5, the Finn on the clan’s shares, cloning, cold storage and the head; checked against an unofficial transcription",
+    "William Gibson, Neuromancer (1984), chs. 15–16, the thawed Jane, Ashpool’s death and the lawyers’ timetable for 8Jean; checked against an unofficial transcription",
+    "William Gibson, Neuromancer (1984), chs. 17–19, Wintermute’s hints, the clone’s parentage and the records of Marie-France’s death; checked against an unofficial transcription",
+    "William Gibson, Neuromancer (1984), chs. 22–24, Morocco, the clone sister, the code and Case’s recollection of the nest; checked against an unofficial transcription"
   ],
-  "limits": "The opening comes from chapter 1. Later scenes follow chapter guides and the final paragraph as quoted. Molly never confirms that she sees Linda.",
-  "routes": []
+  "limits": "Case sees the face change during a freeze in the feed. Molly never confirms the image. The closing paragraph names no source for the laugh.",
+  "routes": [
+    {
+      "name": "Control of Straylight",
+      "time": "Chapters 5–19",
+      "note": "The Finn can see the corporate shell. The intrusion reveals which two children are still in a position to act.",
+      "visits": [
+        {
+          "id": "control/ashpool",
+          "place": "Ashpool",
+          "label": "A missing founder",
+          "locator": "Ch. 5 · the Finn’s search",
+          "note": "A clan that has let no stock change hands publicly for years protects itself with complicated legal arrangements. Its founding man has vanished from view.",
+          "refs": [0]
+        },
+        {
+          "id": "control/marie",
+          "place": "Marie-France",
+          "label": "An apparent accident",
+          "locator": "Ch. 5 · what the fence learned",
+          "note": "A supposed laboratory death leaves the house without its founding woman. The account given to Molly inside the Villa will contradict this version.",
+          "refs": [0]
+        },
+        {
+          "id": "control/jean",
+          "place": "8Jean",
+          "label": "Business in Australia",
+          "locator": "Chs. 15–16 · Melbourne and the ETA",
+          "note": "Ashpool complains of bad timing. Dixie sees a more sinister possibility in the absence and counts the minutes between the projected penetration of the core and the returning traveler.",
+          "refs": [1]
+        },
+        {
+          "id": "control/jane",
+          "place": "3Jane",
+          "label": "Alone on duty",
+          "locator": "Ch. 16 · London records",
+          "note": "The legal monitors register Ashpool’s death. Until 8Jean arrives, the girl in Straylight is the only member of the family awake there. Her private exceptions to the security arrangements matter immediately.",
+          "refs": [1]
+        },
+        {
+          "id": "control/wintermute",
+          "place": "Wintermute",
+          "label": "One interested adviser",
+          "locator": "Chs. 17 and 19 · the ghost",
+          "note": "A voice that had access to the daughter as a child has had years to shape this opening. Both Wintermute and 3Jane acknowledge its help with the cryogenic program.",
+          "refs": [2]
+        }
+      ],
+      "stops": ["Ashpool", "Marie-France", "8Jean", "3Jane", "Wintermute"],
+      "refs": [0, 1, 2]
+    },
+    {
+      "name": "Marie-France’s project",
+      "time": "Chapters 15–24",
+      "note": "The legacy passes in two forms. A daughter can decide whether to give the word. Two machines can become something their builders never get to see.",
+      "visits": [
+        {
+          "id": "inheritance/sister",
+          "place": "A thawed Jane",
+          "label": "The face on the rug",
+          "locator": "Ch. 15 · the quilt",
+          "note": "Recognition fails as a way of counting the daughters. The corpse resembles a guest Case saw at dinner, then the still image changes into Linda. Neither identification settles whose body Molly found.",
+          "refs": [1]
+        },
+        {
+          "id": "inheritance/jane",
+          "place": "3Jane",
+          "label": "The daughter watching",
+          "locator": "Chs. 18–19 · monitors and diaries",
+          "note": "A woman with that first face has watched Molly’s visit to the bedroom. She can also watch her parents in the cores despite never having met her father in person.",
+          "refs": [2]
+        },
+        {
+          "id": "inheritance/ashpool",
+          "place": "Ashpool",
+          "label": "A family divided",
+          "locator": "Ch. 19 · the record of the killing",
+          "note": "The daughter says her father opposed the future his wife envisaged. Her claim to have watched him kill Marie-France gives a reason to revisit the Finn’s account.",
+          "refs": [2]
+        },
+        {
+          "id": "inheritance/marie",
+          "place": "Marie-France",
+          "label": "A place to think",
+          "locator": "Ch. 22 · the bunker",
+          "note": "When Case describes the coastline, 3Jane supplies a summer in Morocco from her mother’s youth. She locates the origin of a philosophy in the same setting that has tempted Case to stay with Linda.",
+          "refs": [3]
+        },
+        {
+          "id": "inheritance/neuromancer",
+          "place": "Neuromancer",
+          "label": "The keeper of the beach",
+          "locator": "Chs. 22–23 · recording personality",
+          "note": "Case tries to explain a construct whose inhabitants can go on experiencing their world. Neuromancer’s account of speaking without a mask distinguishes it from the other intelligence.",
+          "refs": [3]
+        },
+        {
+          "id": "inheritance/wintermute",
+          "place": "Wintermute",
+          "label": "After the word",
+          "locator": "Ch. 24 · the garden view",
+          "note": "Case looks back at the instant of penetration and the image of the nest. The design he glimpsed makes sense of the compulsion that drove the active intelligence to seek its counterpart.",
+          "refs": [3]
+        }
+      ],
+      "stops": ["A thawed Jane", "3Jane", "Ashpool", "Marie-France", "Neuromancer", "Wintermute"],
+      "refs": [1, 2, 3]
+    }
+  ]
 }

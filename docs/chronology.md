@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,018 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,098 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1480 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1490 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -76,7 +76,7 @@ The reader’s **Links** view lets you inspect 1480 connections, including 249 j
 | [Bomb Light](#bomb-light) | warp · narrative | 2 books | 19 | 5 |
 | [Prince of Fools](#broken-empire-garden) | warp · narrative | 1 book | 43 | 5 |
 | [The Broken Empire](#broken-empire) | chronicle | 3 books | 80 | 6 |
-| [The Canterbury Tales](#canterbury-tales) | chronicle | 1 book | 49 | 12 |
+| [The Canterbury Tales](#canterbury-tales) | chronicle | 1 book | 80 | 16 |
 | [Children of Earth and Sky](#children-of-earth-and-sky) | warp · narrative | 1 book | 66 | 11 |
 | [Children of Time](#children-of-time) | warp · narrative | 5 books | 35 | 6 |
 | [Cryptonomicon](#cryptonomicon) | chronicle | 1 book | 90 | 10 |
@@ -133,7 +133,7 @@ The reader’s **Links** view lets you inspect 1480 connections, including 249 j
 | [The Adventurous Simplicissimus](#simplicissimus) | chronicle | 1 book | 23 | 6 |
 | [Snow Crash](#snow-crash) | clock | 1 book | 9 | 1 |
 | [The Space Trilogy](#space-trilogy) | warp · narrative | 3 books | 24 | 4 |
-| [The Sprawl trilogy](#sprawl) | chronicle | 3 books | 34 | 3 |
+| [The Sprawl trilogy](#sprawl) | chronicle | 3 books | 83 | 9 |
 | [Dawnshard](#stormlight-dawnshard) | chronicle | 1 book | 77 | 12 |
 | [Edgedancer](#stormlight-edgedancer) | chronicle | 1 book | 85 | 13 |
 | [The Stormlight Archive](#stormlight) | chronicle | 5 books | 130 | 18 |
@@ -1388,13 +1388,13 @@ A step stands for a selected passage. The wait in England spans the whole absenc
 <a id="sprawl"></a>
 ## [The Sprawl trilogy](../data/sprawl-timeline/geography.json)
 
-Follow the novels in volume order. Each section follows selected scenes as they appear. A vertical pair can join a person’s location to what they experience there.
+The three sections follow the order of disclosure in the novels. Within a scene read vertically, from a body to an image or voice. The intervals are reading positions.
 
 At the door in Brussels, Marly can feel the railing in Güell Park. Find both places at the same instant.
 
-The gaps between volumes carry no dates. Two accounts place the last novel seven or eight years after Count Zero. Turner’s son being seven in a closing scene cannot settle that question.
+Count Zero marks two years before the rooftop scene, then gives the child’s age. Angie dates her father’s death seven years before Malibu. The boy’s age alone supplies no date for Kumiko’s flight.
 
-[Source 16](<https://www.penguinrandomhouse.com/series/C1E/sprawl-trilogy/>) · [Source 17](<https://fanac.org/fanzines/Paperback_Inferno/paperback_inferno_82_sawyer_1990-02_bsfa.pdf#page=3>) · [Source 18](<https://en.wikipedia.org/wiki/Mona_Lisa_Overdrive>) · [Source 11](<https://www.supersummary.com/count-zero/chapters-30-36-summary/>)
+[Source 34](<https://www.penguinrandomhouse.com/series/C1E/sprawl-trilogy/>) · [Source 22](<William Gibson, Count Zero (1986), the second catch, Turner’s farewell, Marsha on the news, the Athens boat and Rudy’s rifle; checked against an unofficial transcription>) · [Source 25](<William Gibson, Mona Lisa Overdrive (1988), chs. 3–8, Malibu and Brigitte, the Florida squat, Sally in London and Prior at the airport; checked against an unofficial transcription>)
 
 <a id="stormlight-dawnshard"></a>
 ## [Dawnshard](../data/stormlight-dawnshard-timeline/geography.json)

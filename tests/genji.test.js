@@ -87,3 +87,53 @@ test("Genji’s three views have sourced selections and fit the library", () => 
     }
   }
 });
+
+test("Children sit below their parents and the drawn lines clear unrelated families", () => {
+  const { prepare } = require("../atlas/render/genealogy");
+  const { crosses, pierces } = require("../tools/kit/tree");
+  const { nodes, edges, unions } = prepare(family.geography);
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  function descent(parent, child) {
+    const a = byId.get(parent), b = byId.get(child);
+    assert.ok(a.generation < b.generation && a._rect.y + a._rect.h < b._rect.y, parent + " above " + child);
+  }
+  const segments = [];
+  function checkLine(key, points, ends) {
+    for (let i = 1; i < points.length; i++) {
+      const segment = [points[i - 1], points[i]];
+      for (const node of nodes) {
+        if (ends.includes(node.id)) continue;
+        const { x, y, w, h } = node._rect;
+        assert.ok(!pierces(segment, [x, y, w, h], -2), key + " must clear " + node.id);
+      }
+      for (const [other, line] of segments) {
+        if (key !== other) assert.ok(!crosses(segment, line), key + " crosses " + other);
+      }
+      segments.push([key, segment]);
+    }
+  }
+  for (const { from, to, pts } of edges) {
+    descent(from, to);
+    checkLine(from + " to " + to, pts, [from, to]);
+  }
+  for (const { partners, children = [], partnerSegs, childSegs } of unions) {
+    for (const child of children) for (const parent of partners) descent(parent, child);
+    for (const { node, pts } of [...partnerSegs, ...childSegs]) checkLine(partners.join(" + "), pts, [node.id]);
+  }
+});
+
+test("The last memory at Rokujō leads to the unanswered letter at Ono", () => {
+  const reader = loadReader();
+  const visit = (world, id) => {
+    const { route, index } = reader.findVisit(world, id);
+    return route.visits[index];
+  };
+  const memory = visit(gardens, "open/sisters");
+  assert.match(memory.locator, /52060908/);
+  checkRoute(reader, board, memory.links[0].hash, "refusal");
+  assert.match(visit(family, "ono/alive").locator, /53010209/);
+  assert.match(visit(family, "ono/refuse").note, /hands back the letter/);
+  const last = visit(family, "ono/guess");
+  assert.match(last.locator, /54020608/);
+  assert.match(last.note, /imagines/);
+});

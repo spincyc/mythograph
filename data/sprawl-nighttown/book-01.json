@@ -2,38 +2,43 @@
   "title": "Johnny Mnemonic",
   "sources": [
     "https://www.everand.com/book/216436426/Burning-Chrome",
-    "William Gibson, Johnny Mnemonic (Omni, May 1981), opening through the contest and closing account, pp. 1–13; checked against an unofficial transcription"
+    "William Gibson, Johnny Mnemonic (Omni, May 1981), opening through the contest and closing account, pp. 1–13; checked against an unofficial transcription",
+    "William Gibson, Johnny Mnemonic (Omni, May 1981), pp. 1–5, Eddie Bax at the Drome and the replay of Ralfi’s death · pagination of the unofficial transcription",
+    "William Gibson, Johnny Mnemonic (Omni, May 1981), pp. 6–8, the market, Funland and the password in lights · pagination of the unofficial transcription",
+    "William Gibson, Johnny Mnemonic (Omni, May 1981), pp. 8–11, the pirate’s agency, the two recordings, the climb and Dog’s warning · pagination of the unofficial transcription",
+    "William Gibson, Johnny Mnemonic (Omni, May 1981), pp. 11–13, the suspended gallery, the gas tank and the recoil · pagination of the unofficial transcription",
+    "William Gibson, Johnny Mnemonic (Omni, May 1981), pp. 13–14, Johnny’s new face, the larger tank, the shed and a postponed operation · pagination of the unofficial transcription"
   ],
   "limits": "The closing account on page 13 of the transcription distinguishes where Johnny lives from where he works. The height of the Drome remains open.",
   "routes": [
     {
       "name": "Molly and Johnny",
       "time": "Flight and contest",
-      "note": "Molly takes Johnny to Jones and then up to the Lo Teks. Dog leads them to the platform.",
+      "note": "Four scenes frame their bargain. The first two are a broker’s table and a tank, the last two the refuge and the contest.",
       "visits": [
         {
           "id": "refuge/bar",
           "place": "Drome",
           "label": "Ralfi’s table",
-          "locator": "Opening confrontation · pp. 1–2",
-          "note": "Johnny’s cargo has a key that only Ralfi knows. Molly intervenes when the meeting turns dangerous.",
-          "refs": [1]
+          "locator": "Opening · pp. 1–4",
+          "note": "Johnny’s cargo has a key that only Ralfi knows. Molly takes a seat at their table, disables Lewis and offers Johnny her services.",
+          "refs": [0, 2]
         },
         {
           "id": "refuge/tank",
           "place": "Funland",
           "label": "Jones",
           "locator": "Funland · pp. 6–8",
-          "note": "Molly introduces a former naval dolphin. Jones can extract information that Johnny cannot read for himself.",
-          "refs": [0, 1]
+          "note": "The password would die with Ralfi if Jones could not read it from Johnny’s chip. Molly knows how to make the former naval dolphin cooperate.",
+          "refs": [3]
         },
         {
           "id": "refuge/climb",
           "place": "Lo Tek refuge",
           "label": "A place to hide",
-          "locator": "The ascent above Nighttown",
-          "note": "Molly’s offer of shelter leads them up into the dark. The people at the social bottom live high in the rafters.",
-          "refs": [0, 1]
+          "locator": "Climb · pp. 9–11",
+          "note": "Molly’s offer of shelter leads them up into the dark. Dog has sentries on the way up and knows that someone follows them without a light.",
+          "refs": [4]
         },
         {
           "id": "refuge/contest",
@@ -41,36 +46,322 @@
           "label": "Molly’s balance",
           "locator": "Contest · pp. 11–13",
           "note": "Dog leads them on. The eight-metre square shifts and amplifies the contest. Molly knows how to keep her footing.",
-          "refs": [1]
+          "refs": [1, 5]
         }
       ],
       "stops": ["Drome", "Funland", "Lo Tek refuge", "Killing Floor"],
-      "refs": [1, 0]
+      "refs": [0, 2, 3, 4, 1, 5]
     },
     {
       "name": "Johnny",
       "time": "Almost every night",
-      "note": "The man who came here to hide decides to live upstairs. A visit to his partner still takes him down to Funland.",
+      "note": "A visit to his partner takes Johnny down from his new home. The shed changes what he can learn from the trip.",
       "visits": [
         {
           "id": "partners/home",
           "place": "Lo Tek refuge",
           "label": "Home in the rafters",
-          "locator": "Closing paragraphs · PDF p. 13",
-          "note": "Johnny chooses to stay overhead. Molly handles the partners’ business separately at the Drome.",
-          "refs": [1]
+          "locator": "Closing account · p. 13",
+          "note": "Almost a year passes without another attack. Johnny has changed his appearance and lives among Dog’s people. Molly handles business at the Drome.",
+          "refs": [6]
         },
         {
           "id": "partners/jones",
           "place": "Funland",
           "label": "A regular descent",
-          "locator": "Closing paragraphs · PDF p. 13",
-          "note": "Johnny climbs down almost nightly. Jones has a larger tank, fresh seawater each week and a new display for his partner. The children still have their lights.",
-          "refs": [1]
+          "locator": "Closing paragraphs · p. 13",
+          "note": "Johnny climbs down almost nightly. Jones has a larger tank with fresh seawater each week. The children still have their lights.",
+          "refs": [1, 6]
+        },
+        {
+          "id": "partners/read",
+          "place": "Display shed",
+          "label": "His clients’ secrets",
+          "locator": "Closing account · pp. 13–14",
+          "note": "Jones can read traces of past transactions. In the shed Johnny rents, a display translates them into languages he can understand. He defers the surgery that would put an end to this trade.",
+          "refs": [6]
         }
       ],
-      "stops": ["Lo Tek refuge", "Funland"],
-      "refs": [1]
+      "stops": ["Lo Tek refuge", "Funland", "Display shed"],
+      "refs": [6, 1]
+    },
+    {
+      "name": "Eddie Bax and Ralfi",
+      "time": "The appointment at 2300",
+      "note": "Johnny’s precautions get him to the table. Outside the door neither the borrowed face nor the gun protects the man he needs alive.",
+      "visits": [
+        {
+          "id": "meeting/kiosk",
+          "place": "Coffee kiosk",
+          "label": "Checking a face",
+          "locator": "First page · tube detour",
+          "note": "Johnny rides three stops too far and walks back. A reflection in polished metal lets him inspect the face intended to carry him past the first challenge.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "meeting/table",
+          "place": "Drome",
+          "label": "A seat opposite Lewis",
+          "locator": "Table · neural disruptor",
+          "note": "His alias has secured a meeting. A little device in Ralfi’s hand takes away his ability to pull the trigger. Lewis misjudges the newcomer who interrupts them.",
+          "refs": [2]
+        },
+        {
+          "id": "meeting/sisters",
+          "place": "Door",
+          "label": "The Magnetic Dog Sisters",
+          "locator": "Exit · p. 4",
+          "note": "Molly occupies the two women on duty. Johnny gets his client through the doorway by pressing the bag to his spine.",
+          "refs": [2]
+        },
+        {
+          "id": "meeting/tile",
+          "place": "Pavement",
+          "label": "A break in the bargain",
+          "locator": "Playback · p. 5",
+          "note": "Looking up at the arches costs Johnny an instant. In replay he can trace the thumb tip and the filament that cuts Ralfi apart on the tiles.",
+          "refs": [2]
+        },
+        {
+          "id": "meeting/cover",
+          "place": "Shop gap",
+          "label": "A look back",
+          "locator": "Rain through the roof · p. 5",
+          "note": "Molly peers round the corner between a surgical shop and an antiques dealer. She sees one vehicle outside the Drome while Johnny still has part of the bag around his wrist.",
+          "refs": [2]
+        }
+      ],
+      "stops": ["Coffee kiosk", "Drome", "Door", "Pavement", "Shop gap"],
+      "refs": [0, 2]
+    },
+    {
+      "name": "Molly and Jones",
+      "time": "Recovering the key",
+      "note": "Molly’s questions turn a technical exception in Johnny’s sales pitch into a visit to a carnival attraction.",
+      "visits": [
+        {
+          "id": "squid/blades",
+          "place": "Shop gap",
+          "label": "Chiba workmanship",
+          "locator": "After the shot · p. 5",
+          "note": "Johnny identifies the pursuer as a Yakuza specialist. Molly demonstrates what her own trip to Chiba bought her.",
+          "refs": [2]
+        },
+        {
+          "id": "squid/wall",
+          "place": "Tube platform",
+          "label": "Past the lights",
+          "locator": "Graffiti · p. 6",
+          "note": "At the edge of the light she asks if anyone can open the store without the password. Johnny names the instrument he fears.",
+          "refs": [3]
+        },
+        {
+          "id": "squid/market",
+          "place": "Street market",
+          "label": "A contact nearby",
+          "locator": "Market square · p. 6",
+          "note": "The passage opens on the deserted stalls. Molly connects Johnny’s description of a SQUID with somebody she knows from the navy.",
+          "refs": [3]
+        },
+        {
+          "id": "squid/whistle",
+          "place": "Funland",
+          "label": "An old naval device",
+          "locator": "Galvanized tank · pp. 6–7",
+          "note": "A whistle makes Jones thrash. The equipment the navy left with him can do for Johnny what it once did in mine warfare.",
+          "refs": [3]
+        },
+        {
+          "id": "squid/lamps",
+          "place": "Light frame",
+          "label": "Reading the answer",
+          "locator": "Blue, white and red · pp. 7–8",
+          "note": "Jones answers in patterns of light. Johnny recognizes the clue to Ralfi’s password before Molly pays the dolphin for his help.",
+          "refs": [3]
+        }
+      ],
+      "stops": ["Shop gap", "Tube platform", "Street market", "Funland", "Light frame"],
+      "refs": [2, 3]
+    },
+    {
+      "name": "The two copies",
+      "time": "Recording and departure",
+      "note": "The recording takes three hours. Johnny later accounts for a version destined for Sydney and another used to threaten the owners.",
+      "visits": [
+        {
+          "id": "record/tank",
+          "place": "Light frame",
+          "label": "Recognition",
+          "locator": "Frame goes dark · p. 8",
+          "note": "The key has come out of Johnny’s own head. Knowing it still leaves him unable to explain what Ralfi put there.",
+          "refs": [3]
+        },
+        {
+          "id": "record/cube",
+          "place": "Pirate’s desk",
+          "label": "A travel agency as cover",
+          "locator": "Two machines · pp. 8–9",
+          "note": "Molly bargains for a transmission and reads the password. Johnny sets both machines recording. A pair of dipping birds on the ledge seems to accelerate as he changes state.",
+          "refs": [4]
+        },
+        {
+          "id": "record/yard",
+          "place": "Maintenance yard",
+          "label": "Leaving the equipment behind",
+          "locator": "Start of the climb · p. 9",
+          "note": "The next movement begins among discarded triangles of roofing. The story skips the walk from the pirate’s office. The partners have an intended recipient for each copy.",
+          "refs": [4]
+        },
+        {
+          "id": "record/stairs",
+          "place": "Stair",
+          "label": "Above the tags",
+          "locator": "Two hours climbing · p. 9",
+          "note": "Names and dates painted on the walls thin out as the pair climb stairs and ladders. One name persists and prompts Johnny’s question.",
+          "refs": [4]
+        },
+        {
+          "id": "record/gantry",
+          "place": "Gantry",
+          "label": "Tools left in the dust",
+          "locator": "Maintenance works · p. 9",
+          "note": "An abandoned service structure marks the ascent from the yard. The order of individual flights is a reconstruction.",
+          "refs": [4]
+        },
+        {
+          "id": "record/plastic",
+          "place": "Roof hatch",
+          "label": "Molly goes first",
+          "locator": "Corrugated sheet · p. 9",
+          "note": "She explains the Lo Teks through a hole in the plastic. Johnny follows on an aluminium ladder with the wrist hurt by the recoil.",
+          "refs": [4]
+        }
+      ],
+      "stops": ["Light frame", "Pirate’s desk", "Maintenance yard", "Stair", "Gantry", "Roof hatch"],
+      "refs": [3, 4]
+    },
+    {
+      "name": "Dog and the sentries",
+      "time": "The warning overhead",
+      "note": "Dog’s relay of taut cords gives way to a walk through the territory as Molly bargains for the Floor and its music.",
+      "visits": [
+        {
+          "id": "watch/plywood",
+          "place": "Dog’s platform",
+          "label": "Switch off the light",
+          "locator": "First sentry · pp. 9–10",
+          "note": "On the sagging wood Molly’s beam picks out cords secured to eyebolts. Dog orders darkness, then taps out a message by pulling the strings.",
+          "refs": [4]
+        },
+        {
+          "id": "watch/hammock",
+          "place": "Lo Tek refuge",
+          "label": "Over the settlement",
+          "locator": "Candlelight and hammocks · p. 10",
+          "note": "Johnny looks down on tiny lit windows. At this height the Lo Teks fix beds of netting to the frame of the mall.",
+          "refs": [4]
+        },
+        {
+          "id": "watch/bridge",
+          "place": "Catwalk",
+          "label": "A running negotiation",
+          "locator": "Dog’s objections · pp. 10–11",
+          "note": "The approach takes them along swaying walks and rope ladders. Molly presses her claim as they go. In places their path narrows to cuts in a strut.",
+          "refs": [4]
+        },
+        {
+          "id": "watch/shelf",
+          "place": "Gallery",
+          "label": "Separate supports",
+          "locator": "The gathering · pp. 11–12",
+          "note": "A worn plywood shelf circles the scrap. Its own suspension keeps the spectators apart from the surface that bucks below them.",
+          "refs": [5]
+        }
+      ],
+      "stops": ["Dog’s platform", "Lo Tek refuge", "Catwalk", "Gallery"],
+      "refs": [4, 5]
+    },
+    {
+      "name": "The pursuer",
+      "time": "From the gallery to the gap",
+      "note": "The visitor takes off his sandals with care. His calculation of a surface in motion lasts only as long as Molly allows it.",
+      "visits": [
+        {
+          "id": "silk/light",
+          "place": "Gallery",
+          "label": "Edge of the light",
+          "locator": "The crowd falls quiet · p. 12",
+          "note": "Johnny notices a silence and sees the visitor taking in the arrangement of the spectators and the Floor. Nothing here establishes how he passed the sentries.",
+          "refs": [5]
+        },
+        {
+          "id": "silk/shoes",
+          "place": "Bench",
+          "label": "The sandals",
+          "locator": "Bow · p. 12",
+          "note": "The crowd parts. He steps up, bows and leaves the sandals aligned beside one another before stepping down again.",
+          "refs": [5]
+        },
+        {
+          "id": "silk/advance",
+          "place": "Killing Floor",
+          "label": "A moving target",
+          "locator": "Approach to Johnny · p. 12",
+          "note": "The stranger crosses toward Johnny. Molly’s landing sets off the amplified noise of metal under load.",
+          "refs": [5]
+        },
+        {
+          "id": "silk/fall",
+          "place": "Floor gap",
+          "label": "The recoil",
+          "locator": "Final cast · p. 13",
+          "note": "The rebound carries him into the filament. He goes through a gap in the scrap. The account ends his descent there without identifying a landing site.",
+          "refs": [5]
+        }
+      ],
+      "stops": ["Gallery", "Bench", "Killing Floor", "Floor gap"],
+      "refs": [5]
+    },
+    {
+      "name": "Molly Millions",
+      "time": "The dance",
+      "note": "Track the weight of the dancer across the scrap. Johnny’s fear of a collapse gives way to a search for evidence.",
+      "visits": [
+        {
+          "id": "dance/entry",
+          "place": "Killing Floor",
+          "label": "A surface that speaks",
+          "locator": "First beat · p. 12",
+          "note": "Contact microphones carry her landing to speakers overhead. An electronic pulse begins. Molly has taken off her boots and jacket.",
+          "refs": [5]
+        },
+        {
+          "id": "dance/feet",
+          "place": "Tank plate",
+          "label": "Flexed knees",
+          "locator": "Flattened fuel tank · p. 12",
+          "note": "With her bare feet on the tank she sets the surface heaving. She drops flat and rolls out of the first cast.",
+          "refs": [5]
+        },
+        {
+          "id": "dance/spring",
+          "place": "Engine block",
+          "label": "Load on a coil",
+          "locator": "Sideways leap · pp. 12–13",
+          "note": "She lands with both feet on an engine block attached to a spring. From the sidelines Johnny imagines everything falling into Nighttown, but the wires hold.",
+          "refs": [5]
+        },
+        {
+          "id": "dance/search",
+          "place": "Killing Floor",
+          "label": "After the sound cuts out",
+          "locator": "Cut steel · p. 13",
+          "note": "The Floor slowly settles. Searching for the severed hand, they find only the fresh curve the weapon has left in the rust.",
+          "refs": [5]
+        }
+      ],
+      "stops": ["Killing Floor", "Tank plate", "Engine block", "Killing Floor"],
+      "refs": [5]
     }
   ]
 }

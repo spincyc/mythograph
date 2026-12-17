@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 237 | 522 | 170 | 199 | 153 | 238 | 170 |
+| Current inventory | 759 | 250 | 509 | 161 | 196 | 152 | 234 | 167 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 321 | 7 | 18 | 1 | 17 | 18 |
+| Current inventory | 309 | 5 | 16 | 1 | 17 | 18 |
 
 ## Family medians
 
@@ -29,15 +29,15 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 13 | 72 | 0 | 0 | 10 | 11 |
+| land | Current inventory | 172 | 13 | 74 | 0 | 0 | 10 | 11 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 8 | 94 | 43 | 0 | 0 | 14 |
+| timeline | Current inventory | 163 | 8 | 96 | 43 | 0 | 0 | 14 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
-| genealogy | Current inventory | 77 | 6 | 38 | 0 | 0 | 0 | 13 |
+| genealogy | Current inventory | 77 | 6 | 38 | 0 | 0 | 0 | 14 |
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-213 sheets in 51 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+226 sheets in 54 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -85,6 +85,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `broken-empire-timeline` | 3 → 16 | 12 → 196 | 12 → 80 | 0 | 0 | 6 → 10 | 0 | 0 | 0 | Pass |
 | `broken-empire-vault` | 1 → 8 | 3 → 47 | 0 | 0 | 0 | 1 → 5 | 2 → 39 | 142 → 1045 | 0 | Pass |
 | `broken-empire-voices` | 0 | 0 | 0 | 31 → 66 | 0 | 3 → 5 | 0 | 0 | 0 | Pass |
+| `canterbury-tales` | 0 | 0 | 0 | 51 → 66 | 0 | 1 → 8 | 0 | 0 | 0 | Pass |
+| `canterbury-tales-road` | 1 → 11 | 7 → 68 | 0 | 0 | 1 | 10 → 16 | 6 → 57 | 135 → 198 | 0 | Pass |
+| `canterbury-tales-timeline` | 2 → 6 | 48 → 102 | 49 → 80 | 0 | 0 | 3 → 12 | 0 | 0 | 0 | Pass |
 | `children-of-earth-and-sky` | 1 → 11 | 3 → 73 | 0 | 0 | 6 | 1 → 14 | 2 → 45 | 185 → 362 | 0 | Pass |
 | `children-of-earth-and-sky-kin` | 0 → 7 | 0 → 38 | 0 | 0 | 0 | 2 → 15 | 0 | 0 | 0 | Pass |
 | `children-of-earth-and-sky-timeline` | 1 → 8 | 15 → 129 | 15 → 66 | 0 | 0 | 2 → 14 | 0 | 0 | 0 | Pass |
@@ -111,6 +114,8 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `final-architecture` | 6 → 15 | 14 → 64 | 0 | 0 | 0 | 7 → 13 | 8 → 49 | 0 | 2 → 0 | Pass |
 | `final-architecture-signals` | 0 | 0 | 0 | 58 | 0 | 7 → 9 | 0 | 0 | 2 → 0 | Pass |
 | `final-architecture-timeline` | 3 → 13 | 27 → 104 | 27 → 101 | 0 | 0 | 10 → 15 | 0 | 0 | 2 → 0 | Pass |
+| `genji-gardens` | 3 → 16 | 8 → 130 | 0 | 0 | 4 → 5 | 10 → 31 | 5 → 103 | 340 → 433 | 0 | Pass |
+| `genji-kin` | 0 → 7 | 0 → 77 | 0 | 0 | 0 | 12 → 34 | 0 | 0 | 0 | Pass |
 | `golden-ass` | 1 → 12 | 6 → 72 | 0 | 0 | 10 | 9 → 18 | 5 → 60 | 261 → 312 | 0 | Pass |
 | `golden-ass-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
 | `golden-ass-timeline` | 1 → 6 | 22 → 112 | 22 → 95 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
@@ -183,6 +188,14 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `seveneves` | 1 → 13 | 2 → 70 | 0 | 0 | 0 | 4 → 14 | 1 → 57 | 0 | 2 → 0 | Pass |
 | `seveneves-council` | 0 | 0 | 0 | 68 → 69 | 0 | 7 → 13 | 0 | 0 | 2 → 0 | Pass |
 | `seveneves-timeline` | 1 → 9 | 20 → 166 | 20 → 78 | 0 | 0 | 7 → 16 | 0 | 0 | 2 → 0 | Pass |
+| `sprawl` | 0 | 0 | 0 | 76 | 0 | 10 → 15 | 0 | 0 | 6 → 0 | Pass |
+| `sprawl-crossings` | 4 → 9 | 10 → 74 | 0 | 0 | 32 | 13 → 45 | 6 → 61 | 43 → 134 | 2 → 0 | Pass |
+| `sprawl-escape` | 2 → 8 | 6 → 42 | 0 | 0 | 28 | 7 → 17 | 4 → 30 | 69 → 217 | 0 | Pass |
+| `sprawl-fare` | 0 | 0 | 0 | 61 | 0 | 2 → 4 | 0 | 0 | 0 | Pass |
+| `sprawl-hotel` | 0 | 0 | 0 | 63 → 103 | 0 | 2 → 11 | 0 | 0 | 0 | Pass |
+| `sprawl-kin` | 0 → 8 | 0 → 43 | 0 | 0 | 0 | 8 → 18 | 0 | 0 | 6 → 0 | Pass |
+| `sprawl-nighttown` | 2 → 8 | 6 → 35 | 0 | 0 | 0 | 2 → 7 | 4 → 27 | 193 → 947 | 0 | Pass |
+| `sprawl-timeline` | 3 → 9 | 34 → 125 | 34 → 83 | 0 | 0 | 18 → 34 | 0 | 0 | 10 → 0 | Pass |
 | `stormlight` | 5 → 30 | 16 → 151 | 0 | 0 | 0 | 9 → 39 | 11 → 96 | 450 → 1293 | 1 → 0 | Pass |
 | `stormlight-accounts` | 0 | 0 | 0 | 53 | 0 | 6 | 0 | 0 | 1 → 0 | Pass |
 | `stormlight-dawnshard` | 1 → 8 | 5 → 64 | 0 | 0 | 0 | 3 → 8 | 4 → 45 | 101 → 867 | 1 → 0 | Pass |

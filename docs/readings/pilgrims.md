@@ -20,7 +20,7 @@ Checks [1 retain · passage](../../research/verification-v7/fantastic.md#sprawl-
 
 **When Case sees Linda through Molly’s eyes, who can confirm the face?**
 
-The chapter 1 sample moves from memory to Linda across the table to her reflection. A summary supplies the SimStim encounter. Two quotations of the ending leave the laugh anonymous despite LitCharts’ attribution to Dixie.
+At the teashop Case remembers Linda, meets her again and sees her reflection. Later Molly’s broadcast freezes. When it resumes, only Case reports seeing Linda. Dixie’s earlier laugh suggests a source for the last sound, which the novel leaves unnamed.
 
 **Records** · Index each perception by scene order, observer, bodily location, medium and source. Link each likeness to a proposed identity.
 
@@ -39,13 +39,13 @@ Checks [2 qualify · partial](../../research/verification-v7/fantastic.md#sprawl
 
 **How does Marly become part of the art she was hired to investigate?**
 
-Page 236 identifies her jacket leather, seven numbered holofiche tabs and a Gauloise wrapper in the later box. Chapter guides place the snag before Paco reports Virek’s death and the delivery after he dismisses Marly.
+Marly catches a box of maps. A moving arm takes her jacket and then her purse. After Paco announces Virek’s death and ends her employment, Marly catches another box. Page 236 identifies her jacket leather, seven numbered holofiche tabs, a Gauloise wrapper and a matchbook.
 
 **Records** · Give each orbital box its own record. Link materials to owners, machines to assembly and proposed authors to their sources. Keep Virek’s seven works as a separate group.
 
-**Design** · Frame the box Marly catches and the one she receives on facing pages. Carry a strip of leather from her jacket across the gutter into the second frame. Dashed captions mark events reconstructed from guides. Select the strip to reveal its source passage while both frames stay visible.
+**Design** · Frame Marly’s first and second catches on facing pages. Carry a strip of leather from her jacket across the gutter into the second frame. Place Paco’s announcement between the two catches. Select the strip to reveal its source passage while both frames stay visible.
 
-**Try it** · Hiding guide evidence leaves seven tabs in the second frame and removes the delivery sequence.
+**Try it** · Find the missing leather in the second box. Check that the mirrored seas stay in the first and the seven numbered tabs in the second.
 
 **Kinds and names** · In chapter 1 gulls scatter as Turner approaches the ruined hotel. Wind in his companion’s hair brings a horse’s mane to mind. Give the gulls a sighting mark and the horse a speech bubble for her report of extinction thirty years earlier, with no coastal range implied. [Everand · Count Zero chapter 1, ruined hotel and beach picnic · ebook excerpt](https://www.everand.com/book/769144199/Count-Zero)
 
@@ -58,13 +58,13 @@ Checks [3 qualify · partial](../../research/verification-v7/fantastic.md#sprawl
 
 **How can Colin fill an empty seat while Bobby lies on a stretcher and talks to Slick elsewhere?**
 
-In the opening sample Colin disappears when Kumiko releases the device. Later accounts place Bobby Newmark inside the aleph. Critics quote dialogue about its battery cable. Contact with another matrix remains a possibility.
+Colin vanishes when Kumiko lets go of the device. At Factory, Slick can talk with Bobby inside the aleph while Bobby’s body lies on a stretcher. Molly can still touch the battery cable. On the last drive Colin describes another intelligence near Centauri.
 
 **Records** · Link each encounter in reading order to observer, body, perceived figure, medium and source. Record Mona’s resemblance to Angie Mitchell separately from identity.
 
 **Design** · Give each scene two panels. Place solid marks for bodies beside outlines for figures the observer perceives. Draw the aleph’s battery cable on the physical side. Replay Kumiko opening and closing her hand. Only Colin’s outline changes.
 
-**Try it** · The closing view distinguishes Bobby, Angie, the Finn and 3Jane inside the aleph. No bodily route reaches Alpha Centauri.
+**Try it** · Separate 3Jane’s dawn visit from the last ride. The Finn drives, Colin sits in the back and Bobby helps Angie into the car. No bodily route reaches Alpha Centauri.
 
 **Kinds and names** · In chapter one Kumiko recalls her mother pointing out cranes across Shinobazu Pond. Split a sighting card by observer. Give Kumiko the dark specks she takes for crows, reserve the folded neon cranes for a dream inset and leave the species identification open. [Penguin Random House Higher Education · chapter 1, The Smoke · publisher excerpt](https://penguinrandomhousehighereducation.com/book/?isbn=9780307831194)
 

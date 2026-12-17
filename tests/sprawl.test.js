@@ -65,6 +65,18 @@ describe("The Sprawl trilogy", () => {
     assert.equal(edges.filter(e => e.kind === "parent" && e.to === "kumiko").length, 2);
   });
 
+  test("the three closing journeys distinguish the ships, the two catches and the garage after Baltimore", () => {
+    const [caseTrip, marly, mona] = [crossings.books[0].routes[2], crossings.books[1].routes[1], crossings.books[2].routes[1]];
+    assert.deepEqual(caseTrip.stops.slice(1, 5), ["Garvey", "Haniwa", "Garvey", "Villa Straylight"]);
+    assert.equal(caseTrip.stops.at(-1), "Sprawl");
+    assert.deepEqual(marly.stops.slice(-4), ["Sweet Jane", "Old cores", "Dome", "Old cores"]);
+    assert.match(marly.visits.at(-2).note, /maps.*Paco.*second box/);
+    assert.deepEqual(mona.stops.slice(1, 5), ["Drag hotel", "Baltimore", "Garage roof", "Jersey stop"]);
+    assert.ok(event("denial").t < event("protegee").t && event("protegee").t < event("centauri").t);
+    assert.match(event("protegee").note, /Jamaica/);
+    assert.match(item(board, "#sprawl?item=company").note, /Finn drives.*Bobby.*Colin/);
+  });
+
   test("each volume opens only its own passages, with no trip to the beach or the park", () => {
     const volume = volumePlates([board, crossings, time, family]);
     for (const [i, id] of ["neuromancer", "count-zero", "mona-lisa-overdrive"].entries()) {
@@ -87,7 +99,7 @@ describe("Johnny Mnemonic", () => {
   const [night] = companion("sprawl", "sprawl-nighttown");
   test("Johnny’s home remains overhead while he makes his regular descent", () => {
     const [flight, visits] = night.books[0].routes;
-    assert.deepEqual(visits.stops, ["Lo Tek refuge", "Funland"]);
+    assert.deepEqual(visits.stops, ["Lo Tek refuge", "Funland", "Display shed"]);
     assert.ok(night.places.settlements[visits.stops[0]][1] < night.places.settlements[visits.stops[1]][1]);
     const jones = visits.visits.find(v => v.id === "partners/jones");
     assert.match(jones.note, /almost nightly/);
@@ -119,8 +131,8 @@ describe("New Rose Hotel", () => {
     assert.match(item(capsule, "#sprawl-hotel?item=promise").note, /no account/);
     const [earlier, later] = map.books[0].routes;
     assert.deepEqual(earlier.stops, ["Marrakech", "Berlin", "Geneva", "JAL terminal"]);
-    assert.deepEqual(later.stops, ["Tokyo traffic", "Shinjuku"]);
+    assert.deepEqual(later.stops, ["Tokyo traffic", "Shinjuku", "Ginza", "New Rose"]);
     assert.match(later.visits.find(v => v.id === "flight/district").note, /Fox/);
-    assert.deepEqual(map.passages.filter(p => !p.break).map(p => p.to), ["Shinjuku"]);
+    assert.deepEqual(map.passages.filter(p => !p.break).map(p => p.to), ["Shinjuku", "Vienna", "Service door", "Sales floor", "Ladder", "Catwalk", "Capsule"]);
   });
 });

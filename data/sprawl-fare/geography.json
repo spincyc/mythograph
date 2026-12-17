@@ -3,7 +3,9 @@
   "note": "Follow Chiba from the margin of Rikki’s announcement to the destination Jack gives the airline. Both stubs are imagined. The second shows his request. Neither marks an arrival. The eyes below belong to the posters Jack keeps seeing.",
   "sources": [
     "https://archive.mith.umd.edu/digitalstorytelling/wp-content/uploads/GibsonW_Burning_Chrome.pdf#page=1",
-    "https://archive.mith.umd.edu/digitalstorytelling/wp-content/uploads/GibsonW_Burning_Chrome.pdf#page=26"
+    "https://archive.mith.umd.edu/digitalstorytelling/wp-content/uploads/GibsonW_Burning_Chrome.pdf#page=26",
+    "William Gibson, Burning Chrome, pp. 211–213, Rikki’s Zeiss Ikon brochure and Tiger’s plans · Maryland archive pagination",
+    "William Gibson, Burning Chrome, pp. 218–219, café, glasses, Hollywood and the packed bags · Maryland archive pagination"
   ],
   "archetype": "board",
   "cartouche": [700, 103],
@@ -171,13 +173,26 @@
       "tint": "teal",
       "id": "hollywood",
       "name": "Rikki’s own fare",
-      "locator": "Closing pages · announcement",
-      "refs": [0],
+      "locator": "P. 219 · one-way ticket",
+      "refs": [0, 3],
       "note": "Rikki tells Jack she has a one-way ticket to Hollywood. Chiba comes up as something she might do later.",
       "books": ["Burning Chrome"]
     },
     { "mark": "text", "at": [923, 268], "text": "Speaker", "size": 17, "style": "heading", "tint": "teal" },
-    { "mark": "text", "at": [923, 340], "text": "Rikki", "size": 35, "style": "label", "tint": "ink" },
+    {
+      "mark": "card",
+      "shape": "plain",
+      "box": [837, 305, 172, 70],
+      "title": "Rikki",
+      "size": 35,
+      "tint": "ink",
+      "id": "tiger",
+      "name": "A place to stay",
+      "locator": "Pp. 211–213 and 219 · Tiger and the café",
+      "refs": [2, 3],
+      "note": "Tiger had talked of leaving for Hollywood. When Rikki names the destination on her ticket, she says he knows people who can put her up.",
+      "books": ["Burning Chrome"]
+    },
     { "mark": "rule", "points": [[1065,258], [1065,369]], "tint": "teal", "weight": 3, "line": "solid" },
     {
       "mark": "shape",
@@ -222,7 +237,20 @@
       "books": ["Burning Chrome"]
     },
     { "mark": "text", "at": [923, 559], "text": "Caller", "size": 17, "style": "heading", "tint": "red" },
-    { "mark": "text", "at": [923, 631], "text": "Jack", "size": 35, "style": "label", "tint": "ink" },
+    {
+      "mark": "card",
+      "shape": "plain",
+      "box": [837, 596, 172, 70],
+      "title": "Jack",
+      "size": 35,
+      "tint": "ink",
+      "id": "credit",
+      "name": "His card, her name",
+      "locator": "P. 220 · credit scan",
+      "refs": [1],
+      "note": "Jack supplies two different identities. He knows Rikki’s real name and the flight number, but the card and the identification code he enters are his own.",
+      "books": ["Burning Chrome"]
+    },
     { "mark": "rule", "points": [[1065,549], [1065,660]], "tint": "red", "weight": 3, "line": "solid" },
     { "mark": "text", "at": [1216, 250], "text": "Possibility", "size": 17, "style": "heading", "tint": "teal" },
     {
@@ -234,8 +262,8 @@
       "tint": "teal",
       "id": "wish",
       "name": "A later possibility",
-      "locator": "Closing pages · conversation with Jack",
-      "refs": [0],
+      "locator": "P. 219 · conversation with Jack",
+      "refs": [3],
       "note": "Rikki imagines that she might try Chiba after Hollywood. Her suggestion leaves the destination on her ticket unchanged.",
       "books": ["Burning Chrome"]
     },
@@ -468,9 +496,9 @@
       "tint": "ink",
       "id": "eyes",
       "name": "Jack and the posters",
-      "locator": "P. 220 · last paragraph",
-      "refs": [1],
-      "note": "On the posters the eyes keep turning up on faces Jack does not know. He cannot say where Rikki went or what became of her career.",
+      "locator": "Pp. 211–213 and 220 · brochure and posters",
+      "refs": [1, 2],
+      "note": "Rikki once studied Tally Isham’s eyes in a brochure. Jack now recognizes the eyes on other faces in posters. He cannot say where Rikki went or what became of her career.",
       "books": ["Burning Chrome"]
     },
     {

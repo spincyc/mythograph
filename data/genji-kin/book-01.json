@@ -2,18 +2,742 @@
   "title": "The Tale of Genji",
   "sources": [
     "https://www.genji-monogatari.com/en/volumes/volume_1/",
-    "https://www.genji-monogatari.com/en/volumes/volume_19/",
     "https://www.genji-monogatari.com/en/volumes/volume_7/",
+    "https://www.genji-monogatari.com/en/volumes/volume_19/",
+    "https://www.genji-monogatari.com/en/volumes/volume_21/",
+    "https://www.genji-monogatari.com/en/volumes/volume_45/",
+    "https://www.genji-monogatari.com/en/volumes/volume_14/",
     "https://www.genji-monogatari.com/en/volumes/volume_23/#23010205",
     "https://www.genji-monogatari.com/en/volumes/volume_36/",
+    "https://www.genji-monogatari.com/en/volumes/volume_9/",
+    "https://www.genji-monogatari.com/en/volumes/volume_29/",
+    "https://www.genji-monogatari.com/en/volumes/volume_4/",
+    "https://www.genji-monogatari.com/en/volumes/volume_22/",
+    "https://www.genji-monogatari.com/en/volumes/volume_34/",
+    "https://www.genji-monogatari.com/en/volumes/volume_35/",
+    "https://www.genji-monogatari.com/en/volumes/volume_44/",
+    "https://www.genji-monogatari.com/en/volumes/volume_33/",
+    "https://www.genji-monogatari.com/en/volumes/volume_31/",
     "https://www.genji-monogatari.com/en/volumes/volume_18/",
     "https://www.genji-monogatari.com/en/volumes/volume_23/#23010202",
     "https://www.genji-monogatari.com/en/volumes/volume_23/#23010102",
-    "https://www.genji-monogatari.com/en/volumes/volume_34/",
-    "https://www.genji-monogatari.com/en/volumes/volume_35/",
-    "https://www.genji-monogatari.com/en/volumes/volume_45/",
-    "https://www.genji-monogatari.com/en/volumes/volume_23/#23010207"
+    "https://www.genji-monogatari.com/en/volumes/volume_40/",
+    "https://www.genji-monogatari.com/en/volumes/volume_42/",
+    "https://www.genji-monogatari.com/en/volumes/volume_23/#23010207",
+    "https://www.genji-monogatari.com/en/volumes/volume_49/",
+    "https://www.genji-monogatari.com/en/volumes/volume_50/",
+    "https://www.genji-monogatari.com/en/volumes/volume_52/",
+    "https://www.genji-monogatari.com/en/volumes/volume_46/",
+    "https://www.genji-monogatari.com/en/volumes/volume_54/",
+    "https://www.genji-monogatari.com/en/volumes/volume_51/",
+    "https://www.genji-monogatari.com/en/volumes/volume_53/",
+    "https://www.genji-monogatari.com/en/volumes/volume_47/",
+    "https://www.genji-monogatari.com/en/volumes/volume_48/",
+    "https://www.genji-monogatari.com/en/volumes/volume_41/",
+    "https://www.genji-monogatari.com/en/volumes/volume_23/"
   ],
-  "limits": "This selection follows three children. The long dashes mark public fatherhood. The question marks indicate a secret revealed to the child. The diamond marks fostering. The quarters name the women’s later homes. Vertical spacing carries no measure of age.",
-  "routes": []
+  "limits": "Long dashes show the fathers known at court. Hide the question marks to set aside the two sons’ private discoveries. The diamond shows fostering. The routes follow claims, care and rivalry across the branches, including marriages and changes of guardian beyond the drawn lines. Heights separate parents from children within a branch. They give no ages. Reiwa paragraph numbers follow each chapter.",
+  "routes": [
+    {
+      "name": "The son who cannot succeed",
+      "tint": "#674575",
+      "major": true,
+      "note": "The decision to make Genji a subject returns as the reason he gives for refusing a throne. The succession eventually passes through his daughter.",
+      "stops": [
+        "Kokiden", "The emperor", "Fujitsubo", "Genji", "Suzaku", "Reizei", "Genji", "Reigning emperor",
+        "Crown prince"
+      ],
+      "visits": [
+        {
+          "id": "throne/first",
+          "place": "Kokiden",
+          "label": "A prince with backing",
+          "locator": "Chapter 1 · 01010201–02",
+          "refs": [0],
+          "note": "The Kiritsubo lady’s baby outshines the first prince in his father’s eyes. The first prince has something the baby lacks, a powerful maternal grandfather."
+        },
+        {
+          "id": "throne/reading",
+          "place": "The emperor",
+          "label": "The hidden consultation",
+          "locator": "Chapter 1 · 01030301–06",
+          "refs": [0],
+          "note": "A foreign visitor reads the boy’s face outside the palace. The prediction is dangerous. The emperor settles on a place for his son among the subjects of the realm."
+        },
+        {
+          "id": "throne/birth",
+          "place": "Fujitsubo",
+          "label": "Too close a likeness",
+          "locator": "Chapter 7 · 07030208–12",
+          "refs": [1],
+          "note": "Genji offers to describe the baby to the impatient emperor. Fujitsubo has a more pressing reason than shyness for keeping the child out of view."
+        },
+        {
+          "id": "throne/recognise",
+          "place": "Genji",
+          "label": "A comparison in public",
+          "locator": "Chapter 7 · 07030302–05",
+          "refs": [1],
+          "note": "When the emperor holds the baby and recalls Genji as a child, Genji can scarcely control the change in his own face."
+        },
+        {
+          "id": "throne/yield",
+          "place": "Suzaku",
+          "label": "The succession",
+          "locator": "Chapter 14 · 14010301–05",
+          "refs": [5],
+          "note": "Suzaku talks gently to the crown prince about handing over the throne. At the boy’s coming of age the narrator again remarks on his resemblance to Genji."
+        },
+        {
+          "id": "throne/told",
+          "place": "Reizei",
+          "label": "After his mother’s death",
+          "locator": "Chapter 19 · 190401–02",
+          "refs": [2],
+          "note": "A priest of his mother’s household speaks in private. He links disturbances in the world to a fault of which the young emperor has been unaware."
+        },
+        {
+          "id": "throne/refuse",
+          "place": "Genji",
+          "label": "His father’s decision",
+          "locator": "Chapter 19 · 190404–05",
+          "refs": [2],
+          "note": "Reizei’s offer would turn private kinship into public succession. Genji invokes the will of the late emperor who could have passed the throne to him and chose otherwise."
+        },
+        {
+          "id": "throne/succeed",
+          "place": "Reigning emperor",
+          "label": "A grown heir ready",
+          "locator": "Chapter 35 · 35020101–03",
+          "refs": [13],
+          "note": "Reizei retires after an illness. There is no son to follow him. Suzaku’s son has come of age and succeeds without a break in government."
+        },
+        {
+          "id": "throne/grandson",
+          "place": "Crown prince",
+          "label": "A different line continues",
+          "locator": "Chapter 35 · 35020107–09",
+          "refs": [13],
+          "note": "The eldest boy of the new ruler and the Akashi daughter becomes heir. The family connection survives, even as Genji privately regrets that Reizei has no successor of his own."
+        }
+      ],
+      "refs": [0, 1, 5, 2, 13]
+    },
+    {
+      "name": "Who raises the next child?",
+      "tint": "#176961",
+      "major": true,
+      "note": "A child moves from her mother’s house to a foster mother’s. At her own confinement the direction of care reverses.",
+      "stops": [
+        "Genji", "Murasaki", "Akashi lady", "Murasaki", "Akashi lady", "Akashi daughter", "Murasaki", "Akashi lady",
+        "Akashi daughter", "Crown prince", "Niou", "Genji", "First Princess"
+      ],
+      "visits": [
+        {
+          "id": "pine/news",
+          "place": "Genji",
+          "label": "A message from Akashi",
+          "locator": "Chapter 14 · 14020101–03",
+          "refs": [5],
+          "note": "He hears the date of the birth and the sex of the child. His delight is mixed with regret that he left the mother to give birth so far from the capital."
+        },
+        {
+          "id": "pine/agree",
+          "place": "Murasaki",
+          "label": "A question at Nijō",
+          "locator": "Chapter 18 · 180402",
+          "refs": [17],
+          "note": "On returning from Ōi Genji broaches the possibility of raising the girl at Nijō. The foster household enters the story before the mother has consented to part with her."
+        },
+        {
+          "id": "pine/snow",
+          "place": "Akashi lady",
+          "label": "The parting at Ōi",
+          "locator": "Chapter 19 · 190102–04",
+          "refs": [2],
+          "note": "Her own mother argues for the advantages of the transfer. The Akashi lady faces the loss immediately, in the snow, while the benefits remain in the future."
+        },
+        {
+          "id": "pine/receive",
+          "place": "Murasaki",
+          "label": "The girl reaches Nijō",
+          "locator": "Chapter 19 · 190105",
+          "refs": [2],
+          "note": "The scene changes households with the child. The woman who will raise her sees her for the first time."
+        },
+        {
+          "id": "pine/warbler",
+          "place": "Akashi lady",
+          "label": "A request across the gardens",
+          "locator": "Chapter 23 · 23010102, 23010201–02",
+          "refs": [19, 18],
+          "note": "The best young attendants have gone to the child’s rooms. Across the estate her own mother must ask for a sign of her through a gift of an artificial pine and a warbler."
+        },
+        {
+          "id": "pine/write",
+          "place": "Akashi daughter",
+          "label": "A voice from Spring",
+          "locator": "Chapter 23 · 23010202–07",
+          "refs": [33, 6, 22],
+          "note": "Her mother has asked to hear the warbler. With Genji prompting her she writes in her own hand and remembers the roots of the pine."
+        },
+        {
+          "id": "pine/exchange",
+          "place": "Murasaki",
+          "label": "Making room at court",
+          "locator": "Chapter 33 · 33020301–04",
+          "refs": [15],
+          "note": "Genji needs someone who can stay with the girl. Murasaki herself speaks in favour of the woman whose place she has occupied for years."
+        },
+        {
+          "id": "pine/court",
+          "place": "Akashi lady",
+          "label": "The change of attendants",
+          "locator": "Chapter 33 · 33020401–07",
+          "refs": [15],
+          "note": "After three days Murasaki leaves court. The two women meet as the Akashi lady takes her turn. Their new intimacy coexists with a very visible difference of rank."
+        },
+        {
+          "id": "pine/return",
+          "place": "Akashi daughter",
+          "label": "Three generations",
+          "locator": "Chapter 34 · 341001–04",
+          "refs": [12],
+          "note": "As the birth approaches, she moves into the Akashi lady’s quarter. There her grandmother’s memories let her hear about a past her mother has barely mentioned."
+        },
+        {
+          "id": "pine/boy",
+          "place": "Crown prince",
+          "label": "Back on the sixth day",
+          "locator": "Chapter 34 · 341005–07",
+          "refs": [12],
+          "note": "The boy is born safely. The move back to the usual residence makes it harder for his great-grandmother to see him. Caring for him draws the two mothers closer."
+        },
+        {
+          "id": "pine/grandmother",
+          "place": "Niou",
+          "label": "A favourite’s promise",
+          "locator": "Chapter 40 · 40010606–12",
+          "refs": [20],
+          "note": "This younger prince calls Murasaki dearer to him than either parent. She asks him to remember the plum and cherry by the wing and to offer blossoms to the Buddha."
+        },
+        {
+          "id": "pine/plum",
+          "place": "Genji",
+          "label": "The red plum tended",
+          "locator": "Chapter 41 · 41010404–06",
+          "refs": [32],
+          "note": "His mother leaves Niou to keep Genji company. The boy looks after the red plum because his grandmother asked him to. The Reiwa notes associate this tree with the west wing at Nijō."
+        },
+        {
+          "id": "pine/rooms",
+          "place": "First Princess",
+          "label": "The rooms survive",
+          "locator": "Chapter 42 · 42010103–42010201",
+          "refs": [21],
+          "note": "Niou lives at Nijō. The princess preserves the furnishings of the east wing at Rokujō and thinks of the woman who brought them up."
+        }
+      ],
+      "refs": [5, 17, 2, 19, 18, 33, 6, 22, 15, 12, 20, 32, 21]
+    },
+    {
+      "name": "A place in the minister’s house",
+      "tint": "#474e7c",
+      "major": true,
+      "note": "Yūgiri’s kinship gets him a place as a child at Sanjō. It fails to make him a welcome husband until his fortunes change.",
+      "stops": ["Aoi", "Yūgiri", "Aoi", "Genji", "Kumoi no Kari", "Tō no Chūjō", "Yūgiri", "Kumoi no Kari"],
+      "visits": [
+        {
+          "id": "sanjo/match",
+          "place": "Aoi",
+          "label": "A son-in-law received",
+          "locator": "Chapter 1 · 01030701–03",
+          "refs": [0],
+          "note": "Her father welcomes Genji into a family already closely connected to the emperor. Her brother is tied by marriage to the rival minister’s household."
+        },
+        {
+          "id": "sanjo/infant",
+          "place": "Yūgiri",
+          "label": "The other boy’s eyes",
+          "locator": "Chapter 9 · 09020504–09",
+          "refs": [8],
+          "note": "Aoi’s son is celebrated openly. To Genji his eyes recall the other son whom the court calls his brother."
+        },
+        {
+          "id": "sanjo/loss",
+          "place": "Aoi",
+          "label": "A house emptied",
+          "locator": "Chapter 9 · 09020601–04",
+          "refs": [8],
+          "note": "While the men are at court for the autumn appointments, the crisis comes suddenly. The family keeps her pillow in place in hope of a recovery."
+        },
+        {
+          "id": "sanjo/rank",
+          "place": "Genji",
+          "label": "No shortcut to fourth rank",
+          "locator": "Chapter 21 · 21020101–06",
+          "refs": [3],
+          "note": "Genji lets the grandmother have the ceremony at her house, but blocks the expected rank. The colour of the boy’s robe tells her how far his father has gone."
+        },
+        {
+          "id": "sanjo/rooms",
+          "place": "Kumoi no Kari",
+          "label": "Separate rooms",
+          "locator": "Chapter 21 · 21030201–05",
+          "refs": [3],
+          "note": "The cousins are told to live apart after they turn ten. Gifts of flowers and coloured leaves give them occasions to approach each other."
+        },
+        {
+          "id": "sanjo/overhear",
+          "place": "Tō no Chūjō",
+          "label": "A grandmother blamed",
+          "locator": "Chapter 21 · 210306–210402",
+          "refs": [3],
+          "note": "An overheard conversation alerts the minister. He takes their grandmother to task and turns on the women who have been looking after his daughter."
+        },
+        {
+          "id": "sanjo/invite",
+          "place": "Yūgiri",
+          "label": "A visit at last",
+          "locator": "Chapter 33 · 330103–04",
+          "refs": [15],
+          "note": "The invitation comes from the very man who had taken his daughter away. The visit opens the way to the marriage."
+        },
+        {
+          "id": "sanjo/home",
+          "place": "Kumoi no Kari",
+          "label": "Back at Sanjō",
+          "locator": "Chapter 33 · 33030201–02",
+          "refs": [15],
+          "note": "They occupy the restored rooms of their grandmother. In the meantime the small garden trees have grown big enough to cast deep shade."
+        }
+      ],
+      "refs": [0, 8, 3, 15]
+    },
+    {
+      "name": "A daughter in two successions",
+      "tint": "#89541e",
+      "major": true,
+      "note": "Tamakazura finds a place in two households. Her daughter’s story reopens the question of Reizei’s missing heir after the throne has passed elsewhere.",
+      "stops": [
+        "Genji", "Yūgao", "Tamakazura", "Genji", "Yūgiri", "Tō no Chūjō", "Tamakazura", "Higekuro", "Tamakazura",
+        "Genji", "Elder daughter", "Reizei"
+      ],
+      "visits": [
+        {
+          "id": "legacy/fan",
+          "place": "Genji",
+          "label": "An unknown hand",
+          "locator": "Chapter 4 · 04010112–33",
+          "refs": [10],
+          "note": "In the light brought by Koremitsu he examines a fan from the house beside his nurse’s. Its scent and the writing on it prompt him to enquire about the occupant."
+        },
+        {
+          "id": "legacy/absence",
+          "place": "Yūgao",
+          "label": "What the nurse knows",
+          "locator": "Chapter 22 · 220101–02",
+          "refs": [11],
+          "note": "After losing the mother, the nurse’s party considers contacting the father. Without a reliable intermediary they take the child away to the provinces."
+        },
+        {
+          "id": "legacy/find",
+          "place": "Tamakazura",
+          "label": "A reunion at Hase",
+          "locator": "Chapter 22 · 220304–08",
+          "refs": [11],
+          "note": "On the return from Kyushu the party’s encounter with Ukon at the temple restores a connection to Genji through a woman who knew the missing mother."
+        },
+        {
+          "id": "legacy/choose",
+          "place": "Genji",
+          "label": "Why tell her father?",
+          "locator": "Chapter 22 · 22040302–05",
+          "refs": [11],
+          "note": "Genji contrasts the minister’s many children with his own few. He proposes to receive the girl himself and keeps the discovery from her father."
+        },
+        {
+          "id": "legacy/brother",
+          "place": "Yūgiri",
+          "label": "A brother volunteers",
+          "locator": "Chapter 22 · 22040901–06",
+          "refs": [11],
+          "note": "Obeying his father, he welcomes the newcomer as an elder sister. His sincerity embarrasses the women who know the circumstances."
+        },
+        {
+          "id": "legacy/disclose",
+          "place": "Tō no Chūjō",
+          "label": "The old story recalled",
+          "locator": "Chapter 29 · 29020611–13",
+          "refs": [9],
+          "note": "When Genji explains, the minister remembers his search. Their long-ago talk on a rainy evening returns as the two men laugh and weep together."
+        },
+        {
+          "id": "legacy/cord",
+          "place": "Tamakazura",
+          "label": "Recognition at the ceremony",
+          "locator": "Chapter 29 · 29030401–04",
+          "refs": [9],
+          "note": "Her father is impatient to see her. Only when he is brought inside the blinds to fasten her skirts does he have his part in a public family rite."
+        },
+        {
+          "id": "legacy/son",
+          "place": "Higekuro",
+          "label": "The first birth",
+          "locator": "Chapter 31 · 310101, 31050201",
+          "refs": [16],
+          "note": "Higekuro’s delight in the child born in the eleventh month comes at the other end of a chapter that opened on Tamakazura’s anguish over the match."
+        },
+        {
+          "id": "legacy/five",
+          "place": "Tamakazura",
+          "label": "Plans interrupted",
+          "locator": "Chapter 44 · 44010101–03",
+          "refs": [14],
+          "note": "The new account comes from women of his household. His death leaves three sons and two daughters by Tamakazura and puts an end to immediate plans for court service."
+        },
+        {
+          "id": "legacy/will",
+          "place": "Genji",
+          "label": "A share by testament",
+          "locator": "Chapter 44 · 44010105",
+          "refs": [14],
+          "note": "The women recall that Genji continued to treat Tamakazura as a daughter. His provision for her survived his death, and Yūgiri still visits."
+        },
+        {
+          "id": "legacy/retired",
+          "place": "Elder daughter",
+          "label": "To the retired court",
+          "locator": "Chapter 44 · 440301–04",
+          "refs": [14],
+          "note": "With rival hopes attached to her marriage, Tamakazura’s elder daughter goes to Reizei after his abdication."
+        },
+        {
+          "id": "legacy/late",
+          "place": "Reizei",
+          "label": "A son too late",
+          "locator": "Chapter 44 · 44040301–02, 44040601",
+          "refs": [14],
+          "note": "A princess arrives first. Years later the birth of a boy provokes speculation about what might have happened during his reign. Neither child changes the succession already narrated."
+        }
+      ],
+      "refs": [10, 11, 9, 16, 14]
+    },
+    {
+      "name": "The sealed packet",
+      "tint": "#993f33",
+      "major": true,
+      "note": "Follow the two accounts of Kaoru’s birth. The public ceremonies come first. The written evidence survives through a woman at Uji.",
+      "stops": ["Suzaku", "Third Princess", "Kashiwagi", "Genji", "Third Princess", "Kaoru", "Reizei", "Kashiwagi", "Kaoru"],
+      "visits": [
+        {
+          "id": "letters/promise",
+          "place": "Suzaku",
+          "label": "A daughter to provide for",
+          "locator": "Chapter 34 · 340101–02, 340305",
+          "refs": [12],
+          "note": "Before taking vows Suzaku turns to his brother. His solicitude for the Third Princess brings her into the household of her uncle."
+        },
+        {
+          "id": "letters/wedding",
+          "place": "Third Princess",
+          "label": "The bride arrives",
+          "locator": "Chapter 34 · 34060101–02",
+          "refs": [12],
+          "note": "Genji himself receives the bride. Her women’s rooms spread along the western wings and galleries at Rokujō."
+        },
+        {
+          "id": "letters/intrude",
+          "place": "Kashiwagi",
+          "label": "A call for help",
+          "locator": "Chapter 35 · 35070501–02",
+          "refs": [13],
+          "note": "She expects Genji and discovers a different man. No one comes when she calls. The fear of discovery is shared very unequally."
+        },
+        {
+          "id": "letters/paper",
+          "place": "Genji",
+          "label": "The fan and the letter",
+          "locator": "Chapter 35 · 35090501–06",
+          "refs": [13],
+          "note": "Looking for a fan, he notices the twisted end of a pale green letter at the edge of the bedding. The attendant who recognises the paper hopes he has missed its meaning."
+        },
+        {
+          "id": "letters/vows",
+          "place": "Third Princess",
+          "label": "A son and a tonsure",
+          "locator": "Chapter 36 · 360105–06, 360201–03",
+          "refs": [7],
+          "note": "After giving birth she begs for vows. Her father comes down to her at night and consents, to Genji’s dismay."
+        },
+        {
+          "id": "letters/nurses",
+          "place": "Kaoru",
+          "label": "In Genji’s arms",
+          "locator": "Chapter 36 · 36040301–09",
+          "refs": [7],
+          "note": "Genji instructs the nurses, holds the laughing boy and thinks of the looks of his other descendants. No public change of father follows the private comparison."
+        },
+        {
+          "id": "letters/patron",
+          "place": "Reizei",
+          "label": "The former emperor’s care",
+          "locator": "Chapter 42 · 42020101–03",
+          "refs": [21],
+          "note": "Reizei carries out Genji’s wish to look after the boy. He provides for Kaoru’s coming of age at his own residence."
+        },
+        {
+          "id": "letters/past",
+          "place": "Kashiwagi",
+          "label": "A death recalled",
+          "locator": "Chapter 45 · 450403–05",
+          "refs": [4],
+          "note": "Ben describes the last illness and produces papers sewn into a bag. Kashiwagi had gathered them as he realised how little time he had left."
+        },
+        {
+          "id": "letters/seal",
+          "place": "Kaoru",
+          "label": "Opening the bag",
+          "locator": "Chapter 45 · 45040601–02",
+          "refs": [4],
+          "note": "At home he can scarcely bring himself to break the seal. The replies on coloured papers and the writing of a dying man give him evidence in two hands."
+        }
+      ],
+      "refs": [12, 13, 7, 21, 4]
+    },
+    {
+      "name": "The sisters’ incompatible plans",
+      "tint": "#69561f",
+      "major": true,
+      "note": "A displaced prince entrusts his daughters to Kaoru. Each attempt to secure the younger sister’s future changes the older sister’s prospects too.",
+      "stops": [
+        "Eighth Prince", "Ōigimi", "Kaoru", "Naka no Kimi", "Eighth Prince", "Ōigimi", "Kaoru", "Niou", "Ōigimi",
+        "Naka no Kimi", "Niou’s son"
+      ],
+      "visits": [
+        {
+          "id": "sisters/fire",
+          "place": "Eighth Prince",
+          "label": "A house in reserve",
+          "locator": "Chapter 45 · 45010503–04",
+          "refs": [4],
+          "note": "After the failed bid to replace the crown prince, the family is isolated. When their home burns they fall back on a villa at Uji."
+        },
+        {
+          "id": "sisters/music",
+          "place": "Ōigimi",
+          "label": "A glimpse through the fence",
+          "locator": "Chapter 45 · 450303–04",
+          "refs": [4],
+          "note": "Kaoru sees two young women in the moonlight with their instruments. In the conversation that follows he must address the elder through a blind."
+        },
+        {
+          "id": "sisters/trust",
+          "place": "Kaoru",
+          "label": "Charged with their care",
+          "locator": "Chapter 45 · 450402",
+          "refs": [4],
+          "note": "The prince draws the visitor into the question of the daughters’ future. Kaoru accepts a responsibility that will outlive the prince."
+        },
+        {
+          "id": "sisters/verse",
+          "place": "Naka no Kimi",
+          "label": "The first poems",
+          "locator": "Chapter 46 · 460101–04",
+          "refs": [26],
+          "note": "Niou’s return from a pilgrimage brings him close to the house. He exchanges poems with the younger sister while her father is still alive."
+        },
+        {
+          "id": "sisters/death",
+          "place": "Eighth Prince",
+          "label": "His last instructions",
+          "locator": "Chapter 46 · 460204–06",
+          "refs": [26],
+          "note": "The prince counsels the women before leaving for the mountain temple. He dies there. The visitor who promised to look after them comes in mourning."
+        },
+        {
+          "id": "sisters/substitute",
+          "place": "Ōigimi",
+          "label": "A sister put forward",
+          "locator": "Chapter 47 · 470201–06",
+          "refs": [30],
+          "note": "Ōigimi tries to give the younger girl the future Kaoru wants with her. He discovers which sister has been left with him."
+        },
+        {
+          "id": "sisters/counter",
+          "place": "Kaoru",
+          "label": "A second suitor",
+          "locator": "Chapter 47 · 470301–04",
+          "refs": [30],
+          "note": "He brings Niou to Uji, hoping a match for the younger sister will remove the obstacle to his own suit."
+        },
+        {
+          "id": "sisters/marriage",
+          "place": "Niou",
+          "label": "Three nights",
+          "locator": "Chapter 47 · 470306–08",
+          "refs": [30],
+          "note": "The morning letter is followed by the second and third nights. Distance and the demands of court make keeping up the visits much harder."
+        },
+        {
+          "id": "sisters/end",
+          "place": "Ōigimi",
+          "label": "The other engagement",
+          "locator": "Chapter 47 · 470602, 470609–470701",
+          "refs": [30],
+          "note": "Already ill, she hears of Niou’s engagement to the Sixth Lady. Kaoru stays close to her as she fades and dies."
+        },
+        {
+          "id": "sisters/move",
+          "place": "Naka no Kimi",
+          "label": "Leaving the villa",
+          "locator": "Chapter 48 · 480104–08, 480204",
+          "refs": [31],
+          "note": "Niou announces his intention to receive her in the capital. Kaoru visits Uji before she leaves and sees her again at Nijō in blossom time."
+        },
+        {
+          "id": "sisters/celebration",
+          "place": "Niou’s son",
+          "label": "The fifth night",
+          "locator": "Chapter 49 · 49080201–03",
+          "refs": [23],
+          "note": "Even after Niou’s marriage to Yūgiri’s daughter, the birth of this boy brings an array of gifts. Kaoru arranges a discreet but elaborate celebration."
+        }
+      ],
+      "refs": [4, 26, 30, 31, 23]
+    },
+    {
+      "name": "An unacknowledged sister",
+      "tint": "#375a83",
+      "major": true,
+      "note": "Two men compete for access to Ukifune. At the end even an appeal through her own brother fails. The stops follow the order of revelation, leaving the gap in her movements open.",
+      "stops": [
+        "Naka no Kimi", "Eighth Prince", "Lady Chūjō", "Ukifune", "Kaoru", "Niou", "Ukifune", "Lady Chūjō",
+        "Ukifune", "First Princess", "Kaoru", "Kogimi", "Ukifune", "Kogimi", "Kaoru"
+      ],
+      "visits": [
+        {
+          "id": "ono/likeness",
+          "place": "Naka no Kimi",
+          "label": "Someone who resembles her",
+          "locator": "Chapter 49 · 490603–04",
+          "refs": [23],
+          "note": "Kaoru imagines having an image made of Ōigimi. Her sister speaks of a living visitor whose resemblance has taken her by surprise."
+        },
+        {
+          "id": "ono/doubt",
+          "place": "Eighth Prince",
+          "label": "A father’s doubts",
+          "locator": "Chapter 49 · 49070402–04",
+          "refs": [23],
+          "note": "Ben tells Kaoru of the prince’s brief intimacy with Chūjō after his wife’s death. The prince suspected the child might be his but never received mother and child."
+        },
+        {
+          "id": "ono/step",
+          "place": "Lady Chūjō",
+          "label": "A suitor changes course",
+          "locator": "Chapter 50 · 500103, 500203–04",
+          "refs": [24],
+          "note": "When the proposed husband learns that the girl is a stepdaughter, her future in the provincial household looks much less secure. Her mother seeks her half-sister’s help."
+        },
+        {
+          "id": "ono/transfer",
+          "place": "Ukifune",
+          "label": "From Nijō to Sanjō",
+          "locator": "Chapter 50 · 500403–04, 500501–02",
+          "refs": [24],
+          "note": "An approach by Niou makes her stay with her sister unsafe. Her mother moves her again, this time to a hidden lodging at Sanjō."
+        },
+        {
+          "id": "ono/hide",
+          "place": "Kaoru",
+          "label": "The journey to Uji",
+          "locator": "Chapter 50 · 500605–07",
+          "refs": [24],
+          "note": "Kaoru takes her to Uji. The house associated with the sisters becomes the place where he can keep this third relationship out of sight."
+        },
+        {
+          "id": "ono/imitate",
+          "place": "Niou",
+          "label": "Another man’s voice",
+          "locator": "Chapter 51 · 51020412–27",
+          "refs": [28],
+          "note": "His imitation succeeds at the shutter. By the time Ukifune understands that another man has entered, he keeps her from calling out."
+        },
+        {
+          "id": "ono/boat",
+          "place": "Ukifune",
+          "label": "A boat by the island",
+          "locator": "Chapter 51 · 51040306–14",
+          "refs": [28],
+          "note": "Niou promises constancy like the evergreen island. She answers from the small boat, unsure where she herself will drift."
+        },
+        {
+          "id": "ono/mourn",
+          "place": "Lady Chūjō",
+          "label": "The papers left behind",
+          "locator": "Chapter 52 · 520105–06",
+          "refs": [25],
+          "note": "Her daughter is gone. The women find writing beneath the inkstone and look towards the river. Their explanation of the loss will shape the arrangements for mourning."
+        },
+        {
+          "id": "ono/alive",
+          "place": "Ukifune",
+          "label": "A different account",
+          "locator": "Chapter 53 · 53010209, 530107, 530407–08",
+          "refs": [29],
+          "note": "A monk sees a woman alive at the roots of a tree. Later, sheltered at Ono, she appeals for religious vows and obtains them. The interval before the discovery remains open."
+        },
+        {
+          "id": "ono/report",
+          "place": "First Princess",
+          "label": "A report at court",
+          "locator": "Chapter 53 · 530504–05",
+          "refs": [29],
+          "note": "Attending the First Princess, the prelate tells of a strange discovery on the way back from Hase. The story reaches the Akashi empress."
+        },
+        {
+          "id": "ono/inquiry",
+          "place": "Kaoru",
+          "label": "Testing a rumour",
+          "locator": "Chapter 54 · 540101–04",
+          "refs": [27],
+          "note": "At Yokawa he hears the prelate’s account. He invokes the suffering of the woman’s mother while asking for a way of reaching her."
+        },
+        {
+          "id": "ono/search",
+          "place": "Kogimi",
+          "label": "The mother must wait",
+          "locator": "Chapter 54 · 54020101–03",
+          "refs": [27],
+          "note": "Kaoru asks whether he remembers his dead sister’s face. He sends him to find out whether she is alive but forbids him to tell their mother yet."
+        },
+        {
+          "id": "ono/refuse",
+          "place": "Ukifune",
+          "label": "Only her mother",
+          "locator": "Chapter 54 · 54020303–10, 54020505–06",
+          "refs": [27],
+          "note": "Seeing the boy brings back their childhood. She wants to ask after her mother, but asks the nun to keep her hidden and hands back the letter open."
+        },
+        {
+          "id": "ono/return",
+          "place": "Kogimi",
+          "label": "No word to carry",
+          "locator": "Chapter 54 · 54020602–07",
+          "refs": [27],
+          "note": "He has asked for the smallest answer that could show his errand succeeded. He returns from Ono without one."
+        },
+        {
+          "id": "ono/guess",
+          "place": "Kaoru",
+          "label": "The last conjecture",
+          "locator": "Chapter 54 · 54020608",
+          "refs": [27],
+          "note": "Kaoru imagines another man keeping Ukifune hidden, as he once hid her himself. His guess is the last trace of the rivalry. It establishes nothing about her future."
+        }
+      ],
+      "refs": [23, 24, 28, 25, 29, 27]
+    }
+  ]
 }

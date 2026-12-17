@@ -1,19 +1,33 @@
 {
   "title": "Count Zero",
-  "sources": ["https://www.everand.com/book/769144199/Count-Zero"],
-  "limits": "The sample covers Turner’s recovery and Marly’s arrival. The guide supplies the order of later events. Page 236 describes the materials in the box.",
+  "sources": [
+    "https://www.everand.com/book/769144199/Count-Zero",
+    "William Gibson, Count Zero (1986), ch. 2, Brussels gallery, simulated Güell Park and the seven works; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), ch. 3 and the return to Barrytown, Bobby’s interrupted run and the search for Two-a-Day; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), the rig briefing, Arizona mall, arrival of Mitchell’s daughter and the flash over the border; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), the jet in the clearing, reunion with Rudy, medical scans and drive in the borrowed hovercraft; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), Marly in Paris with Andrea, Paco’s cash, the JAL toroid and the tug; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), Madison Avenue, the club, Turner’s conversation with Conroy and Bobby’s turn at the deck; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), the knotted line, the dome, the box of maps and the capture of jacket and purse; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), the dying flowers in Virek’s park, Samedi, Slide’s reprisal and Paco’s message to Marly; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), the second catch, Turner’s farewell, Marsha on the news, the Athens boat and Rudy’s rifle; checked against an unofficial transcription",
+    "https://books.google.com/books?id=dFX1xN7q-AgC&pg=PA236&vq=leather",
+    "William Gibson, Mona Lisa Overdrive (1988), ch. 3, Angie remembers Beauvoir bringing her and Bobby to New Jersey; checked against an unofficial transcription",
+    "William Gibson, Count Zero (1986), Bobby at Leon’s, the assault and his recovery in the Projects; checked against an unofficial transcription"
+  ],
+  "limits": "The three strands meet through the struggle over Angie and the cores. Marly catches two boxes in the dome. Only the later one contains material from her jacket.",
   "routes": [
     {
       "name": "Turner",
       "time": "Chapter 1",
-      "note": "His body reaches Singapore. His boyhood in New England comes to him there during reconstruction.",
+      "note": "The journey begins with a childhood the Dutch surgeon borrows for Turner. In the closing pages Turner can take a child back to a place that belonged to his own boyhood.",
       "visits": [
         {
           "id": "turner/attack",
           "place": "New Delhi",
           "label": "The attack",
           "locator": "Ch. 1 · opening",
-          "note": "An explosion ends Turner’s job. His evacuation is urgent enough to make his arrival a question of how much of him survives.",
+          "note": "An explosion ends Turner’s job. The last thing he can remember seeing in India is the front of a hotel.",
           "refs": [0]
         },
         {
@@ -21,12 +35,193 @@
           "place": "Singapore",
           "label": "Three months",
           "locator": "Ch. 1 · Dutch surgeon",
-          "note": "His body spends three months under repair. The childhood he experiences fills much of that interval.",
+          "note": "His body spends three months under repair. During much of the operation he lives through an invented childhood in New England.",
           "refs": [0]
+        },
+        {
+          "id": "turner/change",
+          "place": "Heathrow",
+          "label": "A change of ticket",
+          "locator": "Ch. 1 · in the corridor",
+          "note": "At Heathrow the return of memory makes Turner violently ill. He continues to the counter and changes his destination to Mexico.",
+          "refs": [0]
+        },
+        {
+          "id": "turner/shore",
+          "place": "Mexican coast",
+          "label": "The waking room",
+          "locator": "Ch. 1 · the maids",
+          "note": "Turner wakes to the sound of buckets and surf. The route here comes back to him in pieces, from the airport at Puerto Vallarta to a bus on a mountain road.",
+          "refs": [0]
+        },
+        {
+          "id": "turner/mall",
+          "place": "Arizona mall",
+          "label": "An unexpected arrival",
+          "locator": "Extraction · the surgery",
+          "note": "The party prepares to bring out a scientist. The passenger who reaches them at the abandoned mall is his daughter. Turner takes her up in the jet.",
+          "refs": [3]
+        },
+        {
+          "id": "turner/trees",
+          "place": "Clearing",
+          "label": "An old memory",
+          "locator": "After the flight · squirrels",
+          "note": "The trees bring Turner back to his own childhood with Rudy. The girl he has saved needs help his brother might be able to give.",
+          "refs": [4]
+        },
+        {
+          "id": "turner/scan",
+          "place": "Farm",
+          "label": "Rudy’s examination",
+          "locator": "At the farm · the scans",
+          "note": "The images reveal structures in Angie’s head. Rudy also has the vehicle that will take the pair away from the farm.",
+          "refs": [4]
+        },
+        {
+          "id": "turner/office",
+          "place": "Jammer’s",
+          "label": "Conroy on screen",
+          "locator": "Club · the call and farewell",
+          "note": "Conroy can explain what a search of the farm has revealed and why Virek wants Angie. Later Turner leaves her with people prepared to receive her in New Jersey.",
+          "refs": [6, 9]
+        },
+        {
+          "id": "turner/rifle",
+          "place": "Clearing",
+          "label": "Rudy’s Winchester",
+          "locator": "Final scene · the boy at seven",
+          "note": "Turner walks the old road with his son. The boy already knows something his father has left in the trees. His mother took him to see the plane the year before.",
+          "refs": [9]
         }
       ],
-      "stops": ["New Delhi", "Singapore"],
-      "refs": [0]
+      "stops": [
+        "New Delhi", "Singapore", "Heathrow", "Mexican coast", "Arizona mall", "Clearing", "Farm", "Jammer’s",
+        "Clearing"
+      ],
+      "refs": [0, 3, 4, 6, 9]
+    },
+    {
+      "name": "Marly",
+      "time": "Interview to the cores",
+      "note": "A door in Brussels gives Marly a view of Spain without moving her. To see the maker at work she has to leave Earth.",
+      "visits": [
+        {
+          "id": "art/door",
+          "place": "Brussels",
+          "label": "The door handle",
+          "locator": "Ch. 2 · Galerie Duperey",
+          "note": "Marly feels the handle turn into part of the railing of a Barcelona park. The interview takes place in this gallery. The seven boxes occupy her long after the simulation ends.",
+          "refs": [1]
+        },
+        {
+          "id": "art/paris",
+          "place": "Paris",
+          "label": "Andrea’s help",
+          "locator": "Paris · the investigation",
+          "note": "Marly has a friend in Paris to whom she can explain her extraordinary new job. The pursuit of a seller eventually puts her on a flight under a different family name.",
+          "refs": [5]
+        },
+        {
+          "id": "art/air",
+          "place": "JAL toroid",
+          "label": "A familiar interior",
+          "locator": "Orbital terminus · arrival",
+          "note": "The white ring and its ports give a good view on approach. Inside, it looks much like any other airport. Marly needs a ride beyond the terminal.",
+          "refs": [5]
+        },
+        {
+          "id": "art/pilot",
+          "place": "Sweet Jane",
+          "label": "A pilot’s license",
+          "locator": "Lorenz · the restraints",
+          "note": "Marly meets a woman in a vest bearing the name of one tug. The license on the console of the one she actually boards gives the name of another.",
+          "refs": [5]
+        },
+        {
+          "id": "art/guide",
+          "place": "Old cores",
+          "label": "An improvised guide",
+          "locator": "The cores · the line",
+          "note": "Jones leads her deeper into what remains of the former corporate installation. A knotted line helps her negotiate the weightless passages.",
+          "refs": [7]
+        },
+        {
+          "id": "art/leather",
+          "place": "Dome",
+          "label": "Two catches",
+          "locator": "Boxmaker · maps and jacket leather",
+          "note": "First she catches a box of maps. A moving arm takes her jacket. After Paco reports Virek’s death, she catches a second box lined with the missing leather.",
+          "refs": [7, 8, 9, 10]
+        },
+        {
+          "id": "art/lost",
+          "place": "Old cores",
+          "label": "The search for Wig",
+          "locator": "After the second box · a handhold",
+          "note": "Helping Jones search the corridors for Wigan Ludgate, Marly hears what the sale of the boxes brought him. The question of payment survives the end of her commission.",
+          "refs": [9]
+        }
+      ],
+      "stops": ["Brussels", "Paris", "JAL toroid", "Sweet Jane", "Old cores", "Dome", "Old cores"],
+      "refs": [1, 5, 7, 8, 9, 10]
+    },
+    {
+      "name": "Bobby",
+      "time": "From Barrytown to the rooftop",
+      "note": "Follow the boy who survives his first run, finds a place beside Jammer’s deck and looks out over the water two years later.",
+      "visits": [
+        {
+          "id": "count/run",
+          "place": "Barrytown",
+          "label": "A failed run",
+          "locator": "Ch. 3 · the interruption",
+          "note": "A girl intervenes just as Bobby is about to die. He needs to find Two-a-Day, the source of the program he has been asked to test.",
+          "refs": [2]
+        },
+        {
+          "id": "count/towers",
+          "place": "Projects",
+          "label": "Above the condos",
+          "locator": "After Leon’s · Beauvoir",
+          "note": "For someone raised in the shadow of the towers the interior comes as a surprise. Beauvoir explains what the residents have made of the buildings and why the place matters to him.",
+          "refs": [12]
+        },
+        {
+          "id": "count/lucas",
+          "place": "Madison",
+          "label": "Last sight of Lucas",
+          "locator": "Madison Avenue · the store",
+          "note": "Bobby will remember Lucas standing outside a department store. Jackie can introduce him to the retired cowboy who now runs a club.",
+          "refs": [6]
+        },
+        {
+          "id": "count/jammer",
+          "place": "Jammer’s",
+          "label": "At the desk",
+          "locator": "Club · the park and the news",
+          "note": "Sitting at Jammer’s deck, Bobby sees the flowers in Virek’s garden wither. With Beauvoir in the room he catches sight of his mother on the phone screen, alive after all.",
+          "refs": [6, 8, 9]
+        },
+        {
+          "id": "count/return",
+          "place": "Projects",
+          "label": "A place for two",
+          "locator": "Beauvoir’s offer · Angie’s later memory",
+          "note": "Beauvoir offers Angie and Bobby a home. The next novel confirms the journey when Angie remembers what Beauvoir taught her on the fifty-third level.",
+          "refs": [9, 11]
+        },
+        {
+          "id": "count/wake",
+          "place": "Rooftop",
+          "label": "A remembered skyline",
+          "locator": "Two years later · the Athens boat",
+          "note": "Tally Isham and a director watch a young man join Angie. Looking out over the wake of the boats he sees Barrytown and the towers again in his mind.",
+          "refs": [9]
+        }
+      ],
+      "stops": ["Barrytown", "Projects", "Madison", "Jammer’s", "Projects", "Rooftop"],
+      "refs": [2, 12, 6, 8, 9, 11]
     }
   ]
 }
