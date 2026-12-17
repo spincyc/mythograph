@@ -1,14 +1,17 @@
 {
   "chart": "diagram",
-  "note": "Read left to right in order of disclosure. Select the muleteer’s voice to follow the second telling underground. At the house Juan repeats the name for Eduviges. Compare the two readings of Abundio separately from Dorotea’s correction.",
+  "note": "Read left to right in order of disclosure. Trace the muleteer’s claim into Juan’s story, the buried woman’s words into his replies and the cry at the gate into Pedro’s expectation of another voice.",
   "sources": [
-    "https://robertosuazo.com/wp-content/uploads/2024/09/pedro-paramo-by-juan-rulfo.pdf",
-    "https://groveatlantic.com/book/pedro-paramo/"
+    "Juan Rulfo, Pedro Páramo (1955); checked against an unofficial Spanish transcription, Biblioteca Estudiantil CEIA, pp. 1–115",
+    "https://groveatlantic.com/book/pedro-paramo/",
+    "https://www.tallerdenovela.com/primera-entrega-de-pedro-paramo-en-1954/",
+    "https://www.revistadelauniversidad.mx/articles/8b61ef46-e938-4fe7-9d9d-3e6f5c1f4665/fragmento-de-la-novela-los-murmullos",
+    "https://centroderecursos.alboan.org/ebooks/0000/0087/UD_con_los_cinco_sentidos.pdf#page=154"
   ],
   "archetype": "testimony",
   "kicker": "Pedro Páramo · Voices in Comala",
   "edition": "Juan Rulfo · Biblioteca Estudiantil CEIA",
-  "subtitle": "Juan listens above, Dorotea below",
+  "subtitle": "From the road to Pedro’s last reply",
   "spec": {
     "work": "Pedro Páramo",
     "title": "Who heard the muleteer?",
@@ -36,6 +39,22 @@
         "summary": "Dorotea reminds Juan where she found him. He revises his account of the last moments of his life. CEIA pp. 53–55.",
         "locator": "CEIA · pp. 53–55",
         "refs": [0]
+      },
+      {
+        "id": "woman",
+        "key": "voice",
+        "label": "Is it Susana?",
+        "summary": "A woman remembers her mother. Juan thinks he has heard Dorotea. At the next interruption in her speech, Dorotea is the one who asks him to listen. The two buried listeners differ about what they can hear.",
+        "locator": "CEIA · pp. 69–73, 88, 92 · Los murmullos, pp. 6–7",
+        "refs": [0, 3]
+      },
+      {
+        "id": "reply",
+        "key": "answer",
+        "label": "Who answers?",
+        "summary": "Rentería listens for a repetition at Susana’s bed. Neighbours try to understand each other through the bells. At the gate, the narrator lets us hear words that never reach another person.",
+        "locator": "CEIA · pp. 104–108, 113–115 · ALBOAN, activity 18",
+        "refs": [0, 4]
       }
     ],
     "carriers": [
@@ -56,9 +75,9 @@
         "contentKey": "kinship",
         "derivedFrom": "road",
         "color": "#973f30",
-        "locator": "CEIA · pp. 1, 3, 54–56",
-        "refs": [0],
-        "note": "Dorotea asks what brought him here. Juan reminds her that he began with his search for his father. The answer takes her all the way back to the opening."
+        "locator": "CEIA · pp. 1, 3, 54–56 · Un cuento, opening",
+        "refs": [0, 2],
+        "note": "Dorotea asks what brought him here. Juan reminds her that he began with his search for his father. The change from going there in the 1954 opening to coming here in the novel matters once the listener’s location emerges."
       },
       {
         "id": "parting",
@@ -81,12 +100,12 @@
       },
       {
         "id": "memory",
-        "label": "Eduviges objects",
+        "label": "Eduviges remembers",
         "medium": "House by the bridge",
         "contentKey": "name",
-        "locator": "CEIA · p. 13",
+        "locator": "CEIA · pp. 13, 17–19",
         "refs": [0],
-        "note": "The man she remembers went deaf. When Juan says the guide could hear, Eduviges decides he must be someone else."
+        "note": "Her Abundio carried letters even after a rocket left him deaf. He gave up talking because his own speech meant nothing to his ears. Now Eduviges herself hears something Juan cannot hear, a galloping horse."
       },
       {
         "id": "square",
@@ -98,36 +117,99 @@
         "note": "Dorotea and Donis could carry and bury Juan. Where did they find the strength if there was no air? Juan recalls the murmurs."
       },
       {
+        "id": "bed-voice",
+        "label": "A woman recalls her mother’s funeral",
+        "medium": "A voice through the earth",
+        "contentKey": "voice",
+        "color": "#325061",
+        "locator": "CEIA · pp. 69–73, 88–89 · Los murmullos, pp. 6–7",
+        "refs": [0, 3],
+        "note": "A woman first puts herself in the bed she shared with her mother, then in a coffin. Her question to Justina belongs to that memory. Juan’s question to Dorotea interrupts it. The June 1954 version already has the false start and the two listeners."
+      },
+      {
+        "id": "heard-again",
+        "label": "Juan relays the words",
+        "medium": "Replies to Dorotea",
+        "contentKey": "voice",
+        "derivedFrom": "bed-voice",
+        "color": "#973f30",
+        "locator": "CEIA · pp. 71–73, 88–89, 92–93 · Los murmullos, pp. 6–7",
+        "refs": [0, 3],
+        "note": "Juan first reports a story about a mother, then only a moan. The voice shifts into the present at the sea. When Juan relays a memory of a man’s death he cannot give his name. The next dream can."
+      },
+      {
+        "id": "rites",
+        "label": "The priest’s prompt",
+        "medium": "At Susana’s bed",
+        "contentKey": "answer",
+        "locator": "CEIA · pp. 102, 104–107",
+        "refs": [0],
+        "note": "Susana speaks Florencio’s name after communion. On a later visit Rentería asks her to repeat words about burial. She imagines another mouth touching hers. The narrator lets the reader follow the change while the priest can only watch her lips."
+      },
+      {
+        "id": "peal",
+        "label": "Bells across Comala",
+        "medium": "Church and sanctuary",
+        "contentKey": "answer",
+        "locator": "CEIA · pp. 107–108",
+        "refs": [0],
+        "note": "The largest bell begins before the others. After three days sound overwhelms speech. People arrive from Contla. The town continues celebrating after the bells fall silent, while few in the crowd learn that the funeral has taken place."
+      },
+      {
         "id": "door",
         "label": "Abundio Martínez",
         "medium": "Shop and estate gate",
         "contentKey": "name",
         "locator": "CEIA · pp. 110–115",
         "refs": [0],
-        "note": "The customer at the shop asks for burial money at Pedro’s door. He hears Damiana crying out but cannot tell what she says. Pedro falls after the men lead Martínez away."
+        "note": "Inés shouts because Martínez is deaf. She too needs a sentence repeated when he tells her of Refugio’s death. At the gate the reader gets the words of Damiana’s cry. Martínez gets the noise. The narration does not show the blow."
+      },
+      {
+        "id": "expectation",
+        "label": "Pedro’s reply",
+        "medium": "The old chair at the gate",
+        "contentKey": "answer",
+        "color": "#325061",
+        "locator": "CEIA · pp. 114–115 · ALBOAN, activity 18",
+        "refs": [0, 4],
+        "note": "First Pedro sees the men moving away. He returns in thought to Susana’s face in moonlight. Now he anticipates having to listen to Abundio. The next words spoken to him are Damiana’s. His reply reaches the page. The plea that follows it stays inside."
       }
     ],
     "witnesses": [
       {
         "id": "juan",
         "name": "Juan Preciado",
-        "locator": "CEIA · pp. 1–7, 54–55",
-        "refs": [0],
-        "note": "The son who goes to find Pedro becomes the teller of the journey. CEIA pp. 1–7, 54–55."
+        "locator": "CEIA · pp. 1–7, 54–55 · Un cuento, opening",
+        "refs": [0, 2],
+        "note": "In the 1954 opening Juan went to Tuxcacuexco. Now he says he came to Comala. The change gives the teller a position before his listener has a name. Juan can recall the guide’s exact claim while missing his surname."
       },
       {
         "id": "eduviges",
         "name": "Eduviges Dyada",
-        "locator": "CEIA · p. 13",
+        "locator": "CEIA · pp. 13, 17–19",
         "refs": [0],
-        "note": "Juan tells her the name Abundio. She recalls a deaf man who used to send travellers to her house. CEIA p. 13."
+        "note": "The muleteer she recalls earned tips for sending visitors. She first thanks him, then doubts he could be Juan’s guide. When she tells the story at Miguel’s window, even she allows for an illusion."
       },
       {
         "id": "dorotea",
         "name": "Dorotea",
-        "locator": "CEIA · pp. 54–56",
+        "locator": "CEIA · pp. 54–56, 71–73, 107 · Los murmullos, pp. 6–7",
+        "refs": [0, 3],
+        "note": "Dorotea recalls carrying Juan and says she saw Susana die. She slept through the words about the empty chairs. She has to ask Juan for the words before she can explain why nobody came."
+      },
+      {
+        "id": "priest",
+        "name": "Father Rentería",
+        "locator": "CEIA · pp. 85–86, 102, 104–106",
         "refs": [0],
-        "note": "She helped bury Juan before she died. She hears about his journey from inside the grave they share. CEIA pp. 54–56."
+        "note": "One father is mistaken for another at the bedside. Later the priest tries to put words into Susana’s mouth. He can hear her telling him to go and still be unable to judge whether she needs forgiveness."
+      },
+      {
+        "id": "townspeople",
+        "name": "People in Comala",
+        "locator": "CEIA · pp. 107–108",
+        "refs": [0],
+        "note": "Some hear a signal for Mass. Others ask who died. The first reply gives a name, the next a relationship to Pedro. These are scattered speakers in the town. Their exchange gives no evidence that the arriving crowds understood it."
       },
       {
         "id": "martinez",
@@ -135,6 +217,13 @@
         "locator": "CEIA · pp. 110–113",
         "refs": [0],
         "note": "Inés raises her voice at the shop because Martínez is deaf. At Pedro’s door, a cry reaches him without its meaning. CEIA pp. 110–113."
+      },
+      {
+        "id": "patron",
+        "name": "Pedro Páramo",
+        "locator": "CEIA · pp. 109, 112–115 · ALBOAN, activity 18",
+        "refs": [0, 4],
+        "note": "Pedro asks Damiana to find out what the approaching man wants. He answers the men who disarm Martínez with a movement of his head. Later the text distinguishes words spoken aloud, a thought cast in the future and his last silent plea."
       }
     ],
     "actions": [
@@ -187,8 +276,20 @@
         "transmission": "hearsay"
       },
       {
-        "id": "retelling",
+        "id": "horse",
         "order": 5,
+        "actor": "Eduviges Dyada",
+        "carrier": "memory",
+        "kind": "report",
+        "claim": "Eduviges hears the Colorado. Juan hears nothing. She recalls a knock at her window and a voice she took for Miguel’s.",
+        "locator": "CEIA · pp. 17–19",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "retelling",
+        "order": 6,
         "actor": "Dorotea",
         "carrier": "grave",
         "kind": "hear",
@@ -200,7 +301,7 @@
       },
       {
         "id": "found",
-        "order": 6,
+        "order": 7,
         "actor": "Dorotea",
         "carrier": "square",
         "kind": "report",
@@ -212,7 +313,7 @@
       },
       {
         "id": "murmurs",
-        "order": 7,
+        "order": 8,
         "actor": "Dorotea",
         "carrier": "square",
         "kind": "hear",
@@ -223,8 +324,104 @@
         "transmission": "direct"
       },
       {
+        "id": "neighbour",
+        "order": 9,
+        "actor": "Dorotea",
+        "carrier": "bed-voice",
+        "kind": "report",
+        "claim": "Juan asks if she spoke. Dorotea suggests Susana in the next grave and asks what the woman said.",
+        "locator": "CEIA · pp. 71–72 · Los murmullos, pp. 6–7",
+        "refs": [0, 3],
+        "evidence": "disputed",
+        "transmission": "hearsay"
+      },
+      {
+        "id": "mother",
+        "order": 10,
+        "actor": "Dorotea",
+        "carrier": "heard-again",
+        "kind": "hear",
+        "claim": "Juan mentions the mother. Dorotea first denies there was one, then says she died of tuberculosis.",
+        "locator": "CEIA · p. 72 · Los murmullos, pp. 6–7",
+        "refs": [0, 3],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "stranger",
+        "order": 11,
+        "actor": "Dorotea",
+        "carrier": "bed-voice",
+        "kind": "hear",
+        "claim": "Dorotea distinguishes a man speaking farther off. He recalls Pedro questioning him about a wedding. She cannot identify him.",
+        "locator": "CEIA · pp. 72–73 · Los murmullos, pp. 6–7",
+        "refs": [0, 3],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "surf",
+        "order": 12,
+        "actor": "Dorotea",
+        "carrier": "bed-voice",
+        "kind": "report",
+        "claim": "Between two stretches of the sea memory Dorotea tells Juan she thinks the woman is speaking again. She asks for the words.",
+        "locator": "CEIA · pp. 88–89",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "relay",
+        "order": 13,
+        "actor": "Dorotea",
+        "carrier": "heard-again",
+        "kind": "hear",
+        "claim": "Juan repeats the account of cold feet wrapped in newspaper. Asked who died, he cannot say. The following dream names Florencio.",
+        "locator": "CEIA · pp. 92–93",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "mouth",
+        "order": 14,
+        "actor": "Father Rentería",
+        "carrier": "rites",
+        "kind": "act",
+        "claim": "Rentería asks Susana to repeat his words. He sees her lips move but hears nothing. Her silent reply changes earth into a kiss.",
+        "locator": "CEIA · pp. 104–105",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "refusal",
+        "order": 15,
+        "actor": "Father Rentería",
+        "carrier": "rites",
+        "kind": "hear",
+        "claim": "Susana asks him to go. At a sob from among the women she sits up and tells Justina to cry elsewhere.",
+        "locator": "CEIA · p. 106",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "bells",
+        "order": 16,
+        "actor": "People in Comala",
+        "carrier": "peal",
+        "kind": "hear",
+        "claim": "Some take the bells for a call to Mass. Voices strain to make clear whose wife has died. A crowd arrives for what becomes a fair.",
+        "locator": "CEIA · pp. 107–108",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
         "id": "appeal",
-        "order": 8,
+        "order": 17,
         "actor": "Abundio Martínez",
         "carrier": "door",
         "kind": "report",
@@ -236,13 +433,49 @@
       },
       {
         "id": "cry",
-        "order": 9,
+        "order": 18,
         "actor": "Abundio Martínez",
         "carrier": "door",
         "kind": "hear",
         "claim": "Martínez hears Damiana’s cries without understanding the words.",
         "locator": "CEIA · p. 113",
         "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "alarm",
+        "order": 19,
+        "actor": "Abundio Martínez",
+        "carrier": "door",
+        "kind": "act",
+        "claim": "Men lift Damiana, question Pedro and take a bloody knife from Martínez. He follows them. No voice describes the stroke itself.",
+        "locator": "CEIA · pp. 113–114",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "future",
+        "order": 20,
+        "actor": "Pedro Páramo",
+        "carrier": "expectation",
+        "kind": "act",
+        "claim": "After watching the men leave, Pedro thinks of Abundio coming in a few hours. The future tense belongs to his thought.",
+        "locator": "CEIA · pp. 114–115 · ALBOAN, activity 18",
+        "refs": [0, 4],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "answer",
+        "order": 21,
+        "actor": "Pedro Páramo",
+        "carrier": "expectation",
+        "kind": "hear",
+        "claim": "Damiana identifies herself. Pedro answers her and tries to walk. The narrator describes his inward plea as he falls without a word.",
+        "locator": "CEIA · p. 115 · ALBOAN, activity 18",
+        "refs": [0, 4],
         "evidence": "primary",
         "transmission": "direct"
       }
@@ -256,7 +489,7 @@
         "status": "attested",
         "locator": "CEIA · pp. 3, 54–56",
         "refs": [0],
-        "note": "Juan hears the guide. Dorotea hears Juan in their grave. She was never on that road with them."
+        "note": "Dorotea hears Juan, who heard the guide."
       },
       {
         "id": "joined",
@@ -287,9 +520,29 @@
         "locator": "CEIA · pp. 54–55",
         "refs": [0],
         "note": "Dorotea questions suffocation. Juan remembers the sound of a crowd in an empty plaza."
+      },
+      {
+        "id": "sleep",
+        "label": "Who slept through it?",
+        "carrier": "bed-voice",
+        "speaker": "Possibly Susana",
+        "status": "disputed",
+        "locator": "CEIA · pp. 69–72 · Los murmullos, pp. 6–7",
+        "refs": [0, 3],
+        "note": "Dorotea slept through the first account. The name is her inference."
+      },
+      {
+        "id": "saw",
+        "label": "Who saw Susana die?",
+        "carrier": "rites",
+        "speaker": "Dorotea",
+        "status": "attested",
+        "locator": "CEIA · pp. 106–107",
+        "refs": [0],
+        "note": "Dorotea tells Juan she saw Susana die."
       }
     ],
-    "colophon": "Juan hears a claim of kinship. Dorotea hears him tell it. The guide’s surname never reaches Juan."
+    "colophon": "Juan hears a claim of kinship. Dorotea hears him tell it. The guide’s surname never reaches Juan. At the gate a cry reaches Martínez without its meaning."
   },
   "dynamic": {
     "defaultMode": "all",
@@ -304,20 +557,28 @@
       { "id": "juan", "label": "Juan Preciado", "group": "People" },
       { "id": "eduviges", "label": "Eduviges Dyada", "group": "People" },
       { "id": "dorotea", "label": "Dorotea", "group": "People" },
+      { "id": "priest", "label": "Father Rentería", "group": "People" },
+      { "id": "townspeople", "label": "People in Comala", "group": "People" },
       { "id": "martinez", "label": "Abundio Martínez", "group": "People" },
+      { "id": "patron", "label": "Pedro Páramo", "group": "People" },
       { "id": "road", "label": "The muleteer speaks", "group": "Voices" },
       { "id": "grave", "label": "Juan tells the story", "group": "Voices" },
       { "id": "parting", "label": "Abundio", "group": "Voices" },
       { "id": "told", "label": "Juan names his guide", "group": "Voices" },
-      { "id": "memory", "label": "Eduviges objects", "group": "Voices" },
+      { "id": "memory", "label": "Eduviges remembers", "group": "Voices" },
       { "id": "square", "label": "The empty plaza", "group": "Voices" },
-      { "id": "door", "label": "Abundio Martínez", "group": "Voices" }
+      { "id": "bed-voice", "label": "A woman recalls her mother’s funeral", "group": "Voices" },
+      { "id": "heard-again", "label": "Juan relays the words", "group": "Voices" },
+      { "id": "rites", "label": "The priest’s prompt", "group": "Voices" },
+      { "id": "peal", "label": "Bells across Comala", "group": "Voices" },
+      { "id": "door", "label": "Abundio Martínez", "group": "Voices" },
+      { "id": "expectation", "label": "Pedro’s reply", "group": "Voices" }
     ],
     "scrubber": {
       "kind": "stage",
       "label": "Order of telling",
       "min": 0,
-      "max": 8,
+      "max": 20,
       "step": 1,
       "playable": true,
       "nullable": true,
@@ -327,11 +588,23 @@
         { "id": "first-name", "value": 1, "label": "The surname fades", "detail": "pp. 6–7" },
         { "id": "recommendation", "value": 2, "label": "The guide’s name", "detail": "p. 13" },
         { "id": "doubt", "value": 3, "label": "Eduviges doubts it", "detail": "p. 13" },
-        { "id": "retelling", "value": 4, "label": "A listener underground", "detail": "pp. 54–56" },
-        { "id": "found", "value": 5, "label": "The body in the plaza", "detail": "pp. 54–55" },
-        { "id": "murmurs", "value": 6, "label": "Juan changes his story", "detail": "pp. 54–55" },
-        { "id": "appeal", "value": 7, "label": "Money for a burial", "detail": "pp. 110–112" },
-        { "id": "cry", "value": 8, "label": "The sound gets through", "detail": "p. 113" }
+        { "id": "horse", "value": 4, "label": "The rider at the window", "detail": "pp. 17–19" },
+        { "id": "retelling", "value": 5, "label": "A listener underground", "detail": "pp. 54–56" },
+        { "id": "found", "value": 6, "label": "The body in the plaza", "detail": "pp. 54–55" },
+        { "id": "murmurs", "value": 7, "label": "Juan changes his story", "detail": "pp. 54–55" },
+        { "id": "neighbour", "value": 8, "label": "She had been asleep", "detail": "pp. 71–72" },
+        { "id": "mother", "value": 9, "label": "The mother returns", "detail": "p. 72" },
+        { "id": "stranger", "value": 10, "label": "A more distant voice", "detail": "pp. 72–73" },
+        { "id": "surf", "value": 11, "label": "At the water’s edge", "detail": "pp. 88–89" },
+        { "id": "relay", "value": 12, "label": "The man without a name", "detail": "pp. 92–93" },
+        { "id": "mouth", "value": 13, "label": "A mouth full of earth", "detail": "pp. 104–105" },
+        { "id": "refusal", "value": 14, "label": "An audible answer", "detail": "p. 106" },
+        { "id": "bells", "value": 15, "label": "A signal mistaken for Mass", "detail": "pp. 107–108" },
+        { "id": "appeal", "value": 16, "label": "Money for a burial", "detail": "pp. 110–112" },
+        { "id": "cry", "value": 17, "label": "The sound gets through", "detail": "p. 113" },
+        { "id": "alarm", "value": 18, "label": "The question after the cry", "detail": "pp. 113–114" },
+        { "id": "future", "value": 19, "label": "He will come", "detail": "pp. 114–115" },
+        { "id": "answer", "value": 20, "label": "Damiana offers food", "detail": "p. 115" }
       ]
     },
     "presets": [
@@ -357,8 +630,27 @@
         "id": "correction",
         "label": "Back to the plaza",
         "focusId": "found",
-        "step": 5,
+        "step": 6,
         "note": "Dorotea places the body far from the house. Listen for the change in Juan’s explanation."
+      },
+      {
+        "id": "sleeping",
+        "label": "While Dorotea slept",
+        "lens": "bed-voice",
+        "focusId": "neighbour",
+        "note": "Start with the words Juan thought were Dorotea’s. His account wakes a memory of the mother whom Dorotea had just declared absent."
+      },
+      {
+        "id": "two-mouths",
+        "label": "The silent reply",
+        "focusId": "mouth",
+        "note": "Follow the priest’s prompt. Compare the lover’s mouth in Susana’s private thought with the words she speaks aloud."
+      },
+      {
+        "id": "last-voice",
+        "label": "The last voice",
+        "focusId": "future",
+        "note": "Pedro anticipates a voice that would haunt him. Compare the words that actually reach him in the final exchange."
       }
     ]
   }

@@ -189,6 +189,14 @@ The [publisher’s sample](https://www.penguinrandomhouse.com/books/392080/tigan
 
 Kay’s [prologue](https://brightweavings.com/prologue-to-ysabel/) and [chapter 5 selection](https://brightweavings.com/hsysabel-2/) provide the English opening and café scene. The other chapter readings through the final descent use an unofficial, unlinked transcription of [Ibragimova’s translation](https://fantlab.ru/edition30384). The precise printing and complete English text remain unchecked. Chapter 13 gives water in the golden cup where [Gobble’s guide](https://brightweavings.com/ysabelguide/) gives wine. Chapter 19 supports the child and the sisters’ deduction but leaves the father unnamed.
 
+### The Fionavar Tapestry
+
+The locators marked PT refer to indexed passages in the Penguin e-books. Kay’s recaps in the later volumes confirm [who comes back from Starkadh](https://books.google.com/books?id=242aBAAAQBAJ&pg=PT12&vq=the+five) and [where the second volume ends](https://books.google.com/books?id=242aBAAAQBAJ&pg=PT18&vq=the+five). The company prepares to leave Cader Sedat in *The Wandering Fire*. The wreck opens a new thread in *The Darkest Road*. The index does not give continuous access to the closing pages. The last journey ends with [Kim and Dave’s exchange about Friday](https://books.google.com/books?id=242aBAAAQBAJ&pg=PT554&vq=Friday), leaving the crossing itself undrawn.
+
+### Pedro Páramo
+
+The CEIA references count from the opening of the unlinked, unofficial Spanish transcription of the 1955 novel through Pedro’s fall on p. 115. The [Grove opening](https://groveatlantic.com/book/pedro-paramo/), [Los murmullos in June 1954](https://www.revistadelauniversidad.mx/articles/8b61ef46-e938-4fe7-9d9d-3e6f5c1f4665/fragmento-de-la-novela-los-murmullos) and [closing passage in ALBOAN’s activity 18](https://centroderecursos.alboan.org/ebooks/0000/0087/UD_con_los_cinco_sentidos.pdf#page=154) provide independent points of comparison. The earlier *Dintel* version was unavailable. Juan misses the guide’s surname. The final scene shows the men taking away a knife, leaving the blow itself unseen.
+
 ### Things Fall Apart
 
 The [Anchor catalogue](https://www.penguinrandomhouse.com/books/565351/things-fall-apart-by-chinua-achebe/9780385474542/) identifies the edition. The [library excerpt](https://penguinrandomhouselibrary.com/book/?isbn=9780385474542) includes the opening of chapter 2. Readings through chapter 25 use unofficial, unlinked English transcriptions. The sources count individual chapters from the same edition. In chapter 5 Obiageli brings the first wife’s food from her mother’s hut. Chapter 19 calls her Ojiugo’s daughter. The chart shows her father and leaves the maternal link open.

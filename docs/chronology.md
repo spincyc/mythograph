@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,193 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,266 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1495 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1498 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -94,7 +94,7 @@ The reader’s **Links** view lets you inspect 1495 connections, including 249 j
 | [The Empty Throne](#empty-throne) | chronicle | 2 books | 36 | 5 |
 | [The Faerie Queene](#faerie-queene) | warp · narrative | 1 book | 22 | 2 |
 | [The Final Architecture](#final-architecture) | chronicle | 3 books | 101 | 11 |
-| [The Fionavar Tapestry](#fionavar) | warp · narrative | 3 books | 28 | 3 |
+| [The Fionavar Tapestry](#fionavar) | warp · narrative | 3 books | 101 | 6 |
 | [The Gallic War](#gallic-war) | chronicle | 1 book | 22 | 4 |
 | [Tristram Shandy](#gatsby-shandy-sterne) | chronicle | 1 book | 29 | 5 |
 | [The Great Gatsby](#gatsby-shandy) | warp · narrative | 1 book | 23 | 4 |
@@ -963,13 +963,13 @@ Steps count episodes and recollections. PT numbers mark ebook locations in Shard
 <a id="fionavar"></a>
 ## [The Fionavar Tapestry](../data/fionavar-timeline/geography.json)
 
-Chapters 8, 11 and 6 each let a second account change the meaning of a moment we have already seen. The horizontal order follows the telling. The vertical order follows the action.
+The three excerpts from Chapters 8, 11 and 6 each let a second account change the meaning of a moment we have already seen. The horizontal order follows the telling. The vertical order follows the action.
 
 Follow Dave to his blackout, then go back with Kevin to the turn that preceded Cavall’s warning.
 
-Spacing marks sequence only. The gaps between books carry no duration. Dave loses track of time in the fight, and neither telling settles what first drew his attention to the boar.
+Parallel threads follow reading order unless the text fixes a shared time. Book gaps have no duration. Dave loses track of time in the fight, and neither telling settles what first drew his attention to the boar.
 
-[Source 1](<https://brightweavings.com/hssummertree1/>) · [Source 2](<https://brightweavings.com/wanderingfire/>) · [Source 3](<https://brightweavings.com/darkestroad/>)
+[Source 1](<https://brightweavings.com/hssummertree1/>) · [Source 2](<https://brightweavings.com/wanderingfire/>) · [Source 3](<https://brightweavings.com/darkestroad/>) · [Source 6](<https://books.google.com/books?id=05ivBAAAQBAJ>) · [Source 7](<https://books.google.com/books?id=_bGaBAAAQBAJ>) · [Source 8](<https://books.google.com/books?id=242aBAAAQBAJ>)
 
 <a id="gallic-war"></a>
 ## [The Gallic War](../data/gallic-war-timeline/geography.json)

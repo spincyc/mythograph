@@ -1,203 +1,602 @@
 {
   "chart": "genealogy",
-  "note": "Follow the arrows from James to Darien. Finn is a brother in Darien’s eyes. Across the page, compare the twins and the princes with Liranan’s word for Paul. Kay’s interview supplies the household in Toronto. The wider story of Darien comes through Neil Randall and Dena Taylor. The flower is an imagined version of the one Vae sees.",
+  "note": "Start with the two families of Darien. The marriage line leads to Finn, the foster tie to the boy Finn treats as a brother. The princes share a father. The god of the sea calls Paul brother at the wreck. Follow the tours for changes of office, a rivalry and two very different futures for the children of rulers. PT numbers locate passages in the Penguin e-books.",
   "sources": [
     "https://brightweavings.com/hssummertree1/",
     "https://brightweavings.com/wanderingfire/",
     "https://brightweavings.com/darkestroad/",
     "https://brightweavings.com/thompson/",
     "https://brightweavings.com/randallfionavar/",
-    "https://brightweavings.com/denafionavar/"
+    "https://brightweavings.com/denafionavar/",
+    "https://books.google.com/books?id=05ivBAAAQBAJ",
+    "https://books.google.com/books?id=_bGaBAAAQBAJ",
+    "https://books.google.com/books?id=242aBAAAQBAJ"
   ],
   "cartouche": [695, 48],
   "houses": [
     { "id": "home", "name": "Jennifer’s family", "color": "#813d3a" },
+    { "id": "weavers", "name": "Vae and Shahar", "color": "#805782" },
+    { "id": "hunt", "name": "Brennin", "color": "#8a622e" },
+    { "id": "garden", "name": "Cathal", "color": "#833646" },
+    { "id": "plain", "name": "Third tribe", "color": "#356049" },
+    { "id": "mages", "name": "Mage and source", "color": "#395777" },
     { "id": "tree", "name": "The glade", "color": "#3c6952" },
-    { "id": "hunt", "name": "The hunt", "color": "#8a622e" },
     { "id": "bay", "name": "Anor Lisen", "color": "#365a83" }
   ],
   "bands": [
-    { "id": "home", "left": 34, "right": 756, "top": 96, "bottom": 881, "label": "Darien’s family" },
-    { "id": "tree", "left": 786, "right": 1366, "top": 96, "bottom": 345, "label": "The prophecy" },
-    { "id": "hunt", "left": 786, "right": 1366, "top": 364, "bottom": 613, "label": "The prince’s glance" },
-    { "id": "bay", "left": 786, "right": 1366, "top": 632, "bottom": 881, "label": "A private reply" }
+    { "id": "home", "label": "Darien’s two families", "left": 30, "right": 685, "top": 92, "bottom": 402 },
+    { "id": "hunt", "label": "The two crowns", "left": 705, "right": 1370, "top": 92, "bottom": 402 },
+    { "id": "plain", "label": "The children of the Aven", "left": 30, "right": 685, "top": 418, "bottom": 661 },
+    { "id": "mages", "label": "Power lent and power taken", "left": 705, "right": 1370, "top": 418, "bottom": 661 },
+    { "id": "tree", "label": "The prophecy", "left": 30, "right": 360, "top": 676, "bottom": 882 },
+    { "id": "andain", "label": "Cernan’s sons", "left": 376, "right": 698, "top": 676, "bottom": 882 },
+    { "id": "bay", "label": "A private reply", "left": 714, "right": 1043, "top": 676, "bottom": 882 },
+    { "id": "warrior", "label": "The last challenge", "left": 1059, "right": 1370, "top": 676, "bottom": 882 }
   ],
   "nodes": [
     {
       "id": "james",
       "name": "James",
       "epithet": "Jennifer’s father",
-      "w": 165,
-      "h": 61,
-      "size": 17,
+      "house": "home",
+      "at": [257, 149],
+      "w": 132,
+      "h": 49,
+      "size": 16,
       "locator": "Kay in Thompson · Guinevere answer",
       "refs": [3],
-      "note": "Kay names James as Jennifer’s father and Kim as her housemate. He says he deliberately withheld other facts about Jennifer’s life.",
+      "note": "Kay identifies Jennifer’s father and the housemate who shares her Toronto address. He describes deliberately leaving other parts of Jennifer’s life out of the narrative."
+    },
+    {
+      "id": "ysanne",
+      "name": "Ysanne",
+      "epithet": "Seer of Brennin",
       "house": "home",
-      "at": [394.5, 245],
-      "generation": 0
+      "at": [102, 149],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Summer Tree · PT228 · the Seer’s gift",
+      "note": "What Ysanne gives up at the lake leaves Kim able to read the patterns of a land she scarcely knows. Her office passes outside her family.",
+      "refs": [6]
     },
     {
       "id": "kim",
       "name": "Kim",
-      "epithet": "Her housemate",
-      "w": 165,
-      "h": 61,
-      "size": 17,
-      "locator": "Kay in Thompson · Guinevere answer",
-      "refs": [3],
-      "note": "Kay names James as Jennifer’s father and Kim as her housemate. He says he deliberately withheld other facts about Jennifer’s life.",
-      "at": [138.5, 436],
-      "generation": 1
+      "epithet": "The new Seer",
+      "house": "home",
+      "at": [102, 246],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT8 · recap of The Summer Tree · the Baelrath",
+      "note": "Ysanne knows her successor from a dream. Eilathen initiates Kim, who receives the Warstone. Back in Toronto Kim had shared a home with Jennifer, as Kay tells Thompson.",
+      "refs": [8, 3]
     },
     {
       "id": "jennifer",
       "name": "Jennifer",
       "epithet": "Darien’s mother",
-      "w": 165,
-      "h": 61,
-      "size": 17,
-      "locator": "Taylor · Darien’s birth and final choice",
-      "refs": [5],
-      "note": "Taylor places Darien’s birth at the start of The Wandering Fire. She reads Jennifer’s refusal to bind her son’s choice as an act of trust.",
       "house": "home",
-      "solid": true,
+      "at": [257, 246],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Wandering Fire · PT24–25, 33–35 · Chapters 1–2 · Paul’s visit and Vae’s door",
+      "note": "Carrying Rakoth’s child, Jennifer argues that the boy falls outside his father’s design. She tells Vae that her son will be one of the andain. Taylor reads her refusal to settle his fate as trust.",
+      "refs": [7, 5],
       "major": true,
-      "at": [394.5, 436],
-      "generation": 1
+      "solid": true,
+      "aliases": ["Guinevere"]
     },
     {
       "id": "rakoth",
       "name": "Rakoth Maugrim",
       "epithet": "Darien’s father",
-      "w": 165,
-      "h": 61,
-      "size": 17,
-      "locator": "Randall · public and private deaths",
-      "refs": [4],
-      "note": "Randall reads the meeting between father and son at Starkadh in light of Darien’s earlier sense of abandonment.",
       "house": "home",
-      "at": [650.5, 436],
-      "generation": 1
+      "at": [407, 149],
+      "w": 148,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT12, 442 · recap of the assault and Chapter 16 · the danger of a son",
+      "note": "Rakoth raped Jennifer at Starkadh. In the same fortress he tells the son he fathered that a child draws him into time. He understands this tie as a threat to his own existence.",
+      "refs": [8]
     },
     {
-      "id": "finn",
-      "name": "Finn",
-      "epithet": "Leaving home",
-      "w": 165,
-      "h": 61,
-      "size": 17,
-      "locator": "Randall · The Wandering Fire, pp. 117 and 133–134",
-      "refs": [4],
-      "note": "Darien thinks of Finn as his brother. Randall shows how the account shifts to Finn and Vae when Finn leaves.",
-      "at": [246.5, 647],
-      "generation": 2
+      "id": "shahar",
+      "name": "Shahar",
+      "epithet": "Finn’s father",
+      "house": "weavers",
+      "at": [598, 246],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT20, 463 · The Characters · Brennin and Finn’s last words",
+      "note": "The register distinguishes Shahar’s son Finn from his foster son Darien. Shahar reaches the boy who left in winter. At the end Finn can still take his father’s hand.",
+      "refs": [8]
+    },
+    {
+      "id": "vae",
+      "name": "Vae",
+      "epithet": "Foster mother",
+      "house": "weavers",
+      "at": [450, 246],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Wandering Fire · PT32–35 · Chapter 2 · a night at the shop",
+      "note": "Shahar is away when Jennifer comes to the door. Vae knows that Finn has been called away and that another boy may have strange powers. She accepts him before she knows what those powers are.",
+      "refs": [7]
     },
     {
       "id": "darien",
       "name": "Darien",
-      "epithet": "Seeking his father",
-      "w": 205,
-      "h": 73,
-      "size": 18,
-      "locator": "Randall · Starkadh and Taylor · Darien’s choice",
-      "refs": [4, 5],
-      "note": "At Starkadh Randall stresses despair after rejection. Taylor stresses Darien’s freedom to choose the Light. His mother’s trust and his own sense of isolation can coexist.",
+      "epithet": "Son of the Dark",
       "house": "home",
-      "solid": true,
+      "at": [354, 346],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT20, 436–443, 447 · The Characters and Chapter 16 · the stair at Starkadh",
+      "note": "He calls this return to his father a homecoming. When the pressure on his mind lets up, he steps forward. Gereint reports the choice for Light. Randall stresses the boy’s despair and Taylor his mother’s trust in his freedom.",
+      "refs": [8, 4, 5],
       "major": true,
-      "at": [522.5, 647],
-      "generation": 2
+      "solid": true
+    },
+    {
+      "id": "finn",
+      "name": "Finn",
+      "epithet": "The Longest Road",
+      "house": "weavers",
+      "at": [525, 346],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Wandering Fire · PT154, 169–171 · snow games and the call",
+      "note": "The brother who lifts Dari to the frosted branches remembers Leila choosing him in the counting game. Randall traces the shift away from Dari’s thoughts to Finn and Vae when Finn leaves.",
+      "refs": [7, 4]
+    },
+    {
+      "id": "leila",
+      "name": "Leila",
+      "epithet": "The caller",
+      "house": "weavers",
+      "at": [597, 149],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT10, 453, 509, 549 · recap of the ta’kiena, the broken pursuit and Leila in white",
+      "note": "Leila had called Finn in the children’s game. His last request is that she be told he heard her. At summer’s end she appears in white as Jaelle explains the transfer of office.",
+      "refs": [8]
+    },
+    {
+      "id": "garmisch",
+      "name": "Garmisch",
+      "epithet": "Before Ailell",
+      "house": "hunt",
+      "at": [790, 155],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Summer Tree · PT13 · The Characters · figures from the past",
+      "note": "Raederth served as First Mage under Garmisch. The register puts Garmisch immediately before Ailell without specifying their blood relationship.",
+      "refs": [6]
+    },
+    {
+      "id": "ailell",
+      "name": "Ailell",
+      "epithet": "High King",
+      "house": "hunt",
+      "at": [955, 155],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Summer Tree · PT10, 382 · The Characters and Chapter 15 · news in Seresh",
+      "note": "The cast list names the exiled elder prince by his predicament and the younger by name and office. The news reaching Seresh sets a funeral before the coronation.",
+      "refs": [6],
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "aileron",
+      "name": "Aileron",
+      "epithet": "The exile returns",
+      "house": "hunt",
+      "at": [795, 256],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Summer Tree · PT378–379, 410 · Chapters 15–16 · demand and Council",
+      "note": "Aileron comes back to claim his father’s crown from the younger son. At his Council the Dalrei pledge their swords. Much later Dave sees what the king can do with his own blade beside the Latham.",
+      "refs": [6, 1]
+    },
+    {
+      "id": "diarmuid",
+      "name": "Diarmuid",
+      "epithet": "His brother’s heir",
+      "house": "hunt",
+      "at": [961, 256],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Wandering Fire · Chapter 11 · written orders and the last wolves",
+      "note": "He organizes the hunt by his brother’s instructions and redirects Dave’s gaze from Arthur to Aileron. In the storm at sea the narrator still calls Diarmuid heir to Brennin.",
+      "refs": [1, 2]
+    },
+    {
+      "id": "shalhassan",
+      "name": "Shalhassan",
+      "epithet": "Lord of Cathal",
+      "house": "garden",
+      "at": [1194, 155],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Summer Tree · PT197–200, 410 · the report from the gardens and Chapter 16 · Cathal’s answer",
+      "note": "He has fostered a strong will in his daughter for the sake of the Ivory Throne. When Aileron asks for Cathal’s answer, the heir speaks up herself.",
+      "refs": [6]
+    },
+    {
+      "id": "marlen",
+      "name": "Marlen",
+      "epithet": "Died hunting",
+      "house": "garden",
+      "at": [1288, 256],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Summer Tree · PT125 · Sharra recalls the succession",
+      "note": "Her brother’s death made Sharra heir while she was still young enough to remember the ache of her knee more clearly than the ceremony.",
+      "refs": [6]
+    },
+    {
+      "id": "sharra",
+      "name": "Sharra",
+      "epithet": "The Dark Rose",
+      "house": "garden",
+      "at": [1123, 256],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT20, 125 · The Characters · Cathal and the scar",
+      "note": "Shalhassan’s heir is betrothed to Diarmuid. The memory of the knife she threw and the scar it left belongs to the prospect of their life together. The register records their engagement.",
+      "refs": [8],
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "ivor",
+      "name": "Ivor",
+      "epithet": "Aven of the Plain",
+      "house": "plain",
+      "at": [213, 488],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT20, 58–63 · The Characters and Chapter 2 · council of the tribes",
+      "note": "Chief of the third tribe and Aven of the Plain, Ivor sits with the other eight chieftains. His firstborn can bring guests to the council. He does not inherit the office here.",
+      "refs": [8],
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "leith",
+      "name": "Leith",
+      "epithet": "Ivor’s wife",
+      "house": "plain",
+      "at": [386, 488],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Summer Tree · PT11, 347–349 · The Characters and the return from the Wood",
+      "note": "Ivor remembers how his wife teases him about tears. The voice familiar to all their children comes through the wonder of the unicorn’s arrival. For Leith the rider is still her fourteen-year-old son.",
+      "refs": [6]
+    },
+    {
+      "id": "levon",
+      "name": "Levon",
+      "epithet": "Older son",
+      "house": "plain",
+      "at": [116, 604],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Wandering Fire · PT12, 68–70 · recap of Pendaran and Chapter 4 · the torches",
+      "note": "Levon leads the riders with whom Dave escapes into Pendaran. In the winter fighting, he and his younger brother ride together before the boy takes a course beyond the reach of a horse.",
+      "refs": [7]
+    },
+    {
+      "id": "tabor",
+      "name": "Tabor",
+      "epithet": "Younger son",
+      "house": "plain",
+      "at": [268, 604],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT11, 14, 425–429 · the vigil and the fall over Andarien",
+      "note": "Ivor’s youngest sees the winged unicorn in his vigil. The father sees the cost when flying takes Tabor farther from his people. The fall from that height puts his life in Arthur’s hands.",
+      "refs": [8]
+    },
+    {
+      "id": "liane",
+      "name": "Cordeliane",
+      "epithet": "Liane",
+      "house": "plain",
+      "at": [430, 604],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Summer Tree · PT285, 299 · the Outcast and the dance",
+      "note": "Ivor wants his daughter to bring Torc to his side, but she leaves to get ready for the dance. Her evasion matters in a household whose chief wants an end to Torc’s exclusion.",
+      "refs": [6],
+      "aliases": ["Liane"]
+    },
+    {
+      "id": "sorcha",
+      "name": "Sorcha",
+      "epithet": "Torc’s father",
+      "house": "plain",
+      "at": [594, 488],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT305, 310, 529 · Chapter 11 · scouts and the wedding",
+      "note": "Dave watches Torc and Sorcha keeping close together on the reconnaissance into Gwynir. Father and son leave the forest side by side. Sorcha joins Ivor in tears at the summer wedding.",
+      "refs": [8]
+    },
+    {
+      "id": "torc",
+      "name": "Torc",
+      "epithet": "The Outcast",
+      "house": "plain",
+      "at": [594, 604],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT57–58, 529 · the three hands and the wedding",
+      "note": "Torc asks for Levon’s promise, and Dave puts a hand over theirs. His eventual marriage to Liane makes the old outsider a member of the chieftain’s family.",
+      "refs": [8]
+    },
+    {
+      "id": "ama",
+      "name": "Amairgen",
+      "epithet": "First of the mages",
+      "house": "mages",
+      "at": [797, 488],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Wandering Fire · PT17, 346 · The Characters and the staff aboard Prydwen",
+      "note": "The first mage lends his name to the staff Loren takes to the prow with Matt. The power at the rail recalls another pair divided by a voyage.",
+      "refs": [7]
+    },
+    {
+      "id": "lisen",
+      "name": "Lisen",
+      "epithet": "Of the Wood",
+      "house": "mages",
+      "at": [968, 488],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Summer Tree · PT13, 329 · The Characters and the story of the Circlet",
+      "note": "Lisen was both wife and source to Amairgen. At their parting he gave her the Circlet. Its light will appear in the fortress of the Dark on a different brow.",
+      "refs": [6]
+    },
+    {
+      "id": "metran",
+      "name": "Metran",
+      "epithet": "At the Cauldron",
+      "house": "mages",
+      "at": [1125, 488],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Wandering Fire · PT335, 357–358 · Part IV · the shield in the Great Hall",
+      "note": "By drawing on many lives at once and reviving the dead, Metran overturns what the voyagers expect of the tie between a mage and a single source.",
+      "refs": [7]
+    },
+    {
+      "id": "denbarra",
+      "name": "Denbarra",
+      "epithet": "Beside Metran",
+      "house": "mages",
+      "at": [1287, 488],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Wandering Fire · PT335–336, 357 · Part IV · the argument at sea and the dais",
+      "note": "Loren and Matt disagree over how far Denbarra could choose what he did. In the hall his staring silence contrasts with the repeated traffic of bodies at the Cauldron.",
+      "refs": [7]
+    },
+    {
+      "id": "kaen",
+      "name": "Kaen",
+      "epithet": "In power",
+      "house": "mages",
+      "at": [797, 600],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT277–283 · Chapter 10 · the word-striving",
+      "note": "The right to speak first belongs to the holder of power. Kaen has that place now, as Matt had it forty years before. A claim about the Cauldron nearly decides the contest.",
+      "refs": [8]
+    },
+    {
+      "id": "matt",
+      "name": "Matt Sören",
+      "epithet": "King again",
+      "house": "mages",
+      "at": [968, 600],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT19, 354, 494 · The Characters, Calor Diman and the garden",
+      "note": "The former source returns to the kingship under the mountains. The man whose magic once depended on him now lives in Banir Lök as his adviser.",
+      "refs": [8],
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "loren",
+      "name": "Loren",
+      "epithet": "Silvercloak",
+      "house": "mages",
+      "at": [1125, 600],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Wandering Fire · PT358, 361, 367 · Part IV · the duel and Matt’s question",
+      "note": "Loren draws through Matt to break Metran’s power. The loss that follows is more than exhaustion. The companions’ relief at hearing Matt speak makes them jump to conclusions about the partnership.",
+      "refs": [7]
+    },
+    {
+      "id": "lancelot",
+      "name": "Lancelot",
+      "epithet": "Newly awake",
+      "house": "mages",
+      "at": [1287, 600],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Wandering Fire · PT364–367 · Part IV · the stone bed and the second recovery",
+      "note": "Arthur calls him out of death and Lancelot in turn restores Matt. He can name the special circumstances that let him help, among them the absence of a mortal wound.",
+      "refs": [7]
     },
     {
       "id": "macha",
       "name": "Macha",
       "epithet": "War goddess",
-      "kind": "god",
       "house": "tree",
-      "size": 17,
-      "h": 60,
-      "w": 177,
+      "at": [113, 767],
+      "w": 132,
+      "h": 49,
+      "size": 16,
       "locator": "The Summer Tree · Chapter 8 · prophecy",
-      "note": "Macha and Nemain are twins. Long before Paul’s vow they knew the wolf and dog would fight.",
+      "note": "The twins can name the two opponents in advance. The result of the fight between wolf and dog lies beyond their sight.",
       "refs": [0],
-      "at": [907.5, 204],
-      "generation": 0
+      "kind": "god"
     },
     {
       "id": "nemain",
       "name": "Nemain",
       "epithet": "War goddess",
-      "kind": "god",
       "house": "tree",
-      "size": 17,
-      "h": 60,
-      "w": 177,
+      "at": [278, 767],
+      "w": 132,
+      "h": 49,
+      "size": 16,
       "locator": "The Summer Tree · Chapter 8 · prophecy",
-      "note": "Macha and Nemain are twins. Long before Paul’s vow they knew the wolf and dog would fight.",
+      "note": "The twins can name the two opponents in advance. The result of the fight between wolf and dog lies beyond their sight.",
       "refs": [0],
-      "at": [1232.5, 204],
-      "generation": 0
+      "kind": "god"
     },
     {
-      "id": "diarmuid",
-      "name": "Diarmuid",
-      "epithet": "The prince",
-      "kind": "person",
-      "house": "hunt",
-      "size": 17,
-      "h": 60,
-      "w": 177,
-      "locator": "The Wandering Fire · Chapter 11 · redirected attention",
-      "note": "Diarmuid stops Dave and has him watch Aileron. He has already consulted his brother’s written instructions.",
-      "refs": [1],
-      "at": [907.5, 472],
-      "generation": 0
+      "id": "cernan",
+      "name": "Cernan",
+      "epithet": "Of the Beasts",
+      "house": "tree",
+      "at": [537, 738],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT203–205, 467 · the exchange of images and the final judgment",
+      "note": "Cernan sends an image to Flidais. The other son, who has avoided his father, must face him when Paul has the power to pass judgment.",
+      "refs": [8],
+      "kind": "god"
     },
     {
-      "id": "aileron",
-      "name": "Aileron",
-      "epithet": "The High King",
-      "kind": "person",
-      "house": "hunt",
-      "size": 17,
-      "h": 60,
-      "w": 177,
-      "locator": "The Wandering Fire · Chapter 11 · redirected attention",
-      "note": "Diarmuid stops Dave and has him watch Aileron. He has already consulted his brother’s written instructions.",
-      "refs": [1],
-      "at": [1232.5, 472],
-      "generation": 0
+      "id": "galadan",
+      "name": "Galadan",
+      "epithet": "Wolflord",
+      "house": "tree",
+      "at": [459, 838],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT78, 184, 467 · the wolf’s avoidance and the brothers",
+      "note": "The Wolflord’s estrangement from Cernan reaches his brother as well. Flidais hears Galadan laugh as he loses consciousness. At the end it costs Galadan an effort to stand before his father.",
+      "refs": [8]
+    },
+    {
+      "id": "flidais",
+      "name": "Flidais",
+      "epithet": "Younger son",
+      "house": "tree",
+      "at": [615, 838],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT203, 244, 251 · the father’s image and Chapter 9 · the grove",
+      "note": "Cernan’s younger son passes through the company at the edge of the grove. It is through him that we see Darien turning the blade about in his hands.",
+      "refs": [8]
     },
     {
       "id": "liranan",
       "name": "Liranan",
-      "epithet": "The answering voice",
-      "kind": "god",
+      "epithet": "Sea god",
       "house": "bay",
-      "size": 17,
-      "h": 60,
-      "w": 177,
+      "at": [797, 767],
+      "w": 132,
+      "h": 49,
+      "size": 16,
       "locator": "The Darkest Road · Chapter 6 · answer in the air",
-      "note": "At the wreck Liranan addresses Paul as brother. The address by itself gives no line of descent.",
+      "note": "He addresses Paul as brother as he stills the waters of the bay. His answer makes the difference between a compelled service and the present gift audible to Paul.",
       "refs": [2],
-      "at": [907.5, 740],
-      "generation": 0
+      "kind": "god"
     },
     {
       "id": "paul",
       "name": "Paul Schafer",
       "epithet": "Pwyll Twiceborn",
-      "kind": "person",
       "house": "bay",
-      "size": 17,
-      "h": 60,
-      "w": 177,
-      "locator": "The Darkest Road · Chapter 6 · answer in the air",
-      "note": "At the wreck Liranan addresses Paul as brother. The address by itself gives no line of descent.",
-      "refs": [2],
-      "at": [1232.5, 740],
-      "generation": 0
+      "at": [960, 767],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT472 · fourth call to the sea",
+      "note": "When Paul uses the fraternal address himself, he counts three previous calls. Only one was made at Anor Lisen. Now he has to reach the god from dry land.",
+      "refs": [8]
+    },
+    {
+      "id": "arthur",
+      "name": "Arthur",
+      "epithet": "The Warrior",
+      "house": "hunt",
+      "at": [1215, 738],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT383, 429, 470 · the challenge, a rescue and a missed death",
+      "note": "Arthur thinks his appointed end was combat against Uathach. Diarmuid’s intervention leaves the Warrior alive to save Tabor. It also leaves him able to take ship with Guinevere and Lancelot.",
+      "refs": [8]
+    },
+    {
+      "id": "uathach",
+      "name": "Uathach",
+      "epithet": "In white",
+      "house": "hunt",
+      "at": [1141, 838],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT21, 388–393 · commander of the Dark and the mounted fight",
+      "note": "The commander of Maugrim’s army rides a slaug against Diarmuid. The prince’s much smaller horse must keep moving in unpredictable arcs.",
+      "refs": [8]
+    },
+    {
+      "id": "dave",
+      "name": "Dave",
+      "epithet": "Davor",
+      "house": "hunt",
+      "at": [1289, 838],
+      "w": 132,
+      "h": 49,
+      "size": 16,
+      "locator": "The Darkest Road · PT56–58 · Chapter 2 · a promise among three",
+      "note": "Torc and Levon insist on facing the danger together. Dave, who first met them as a stranger on the Plain, puts his right hand over theirs.",
+      "refs": [8]
     }
   ],
   "edges": [
@@ -205,129 +604,255 @@
       "from": "james",
       "to": "jennifer",
       "kind": "parent",
-      "label": "Father",
-      "note": "Thompson interview · Kay supplies the name James.",
-      "pinLabel": true
+      "note": "Thompson interview · Kay gives the father’s name as James."
     },
     {
-      "from": "kim",
-      "to": "jennifer",
+      "from": "ysanne",
+      "to": "kim",
       "kind": "bond",
-      "label": "Housemates",
-      "note": "Thompson interview · Kay says Jennifer lives with Kim.",
-      "pinLabel": true
+      "note": "The Summer Tree · PT228 · inheritance of insight and office."
     },
+    { "from": "kim", "to": "jennifer", "kind": "bond", "note": "Thompson interview · housemates in Toronto." },
     {
       "from": "jennifer",
       "to": "darien",
       "kind": "parent",
-      "label": "Mother",
-      "note": "Taylor · Darien’s birth at the opening of The Wandering Fire.",
-      "pinLabel": true
+      "note": "The Wandering Fire · Chapter 2 · the infant in Vae’s arms."
     },
     {
       "from": "rakoth",
       "to": "darien",
       "kind": "parent",
-      "label": "Father",
-      "note": "Randall · Darien and Rakoth at Starkadh.",
-      "pinLabel": true
+      "via": [[354,196]],
+      "note": "The Darkest Road · PT20 · two parents named separately. No marriage connects them."
     },
     {
       "from": "darien",
       "to": "finn",
       "kind": "bond",
-      "label": "Brother to him",
-      "note": "Randall · The Wandering Fire, p. 117, in Darien’s thoughts.",
+      "note": "Randall · The Wandering Fire, p. 117 · the older boy as Darien understands him.",
+      "label": "Brother",
       "pinLabel": true
     },
     {
-      "from": "macha",
-      "to": "nemain",
-      "kind": "kin",
-      "label": "Twins",
-      "note": "The Summer Tree · Chapter 8 · prophecy · Macha and Nemain are twins. Long before Paul’s vow they knew the wolf and dog would fight.",
-      "pinLabel": true
+      "from": "leila",
+      "to": "finn",
+      "kind": "bond",
+      "via": [[674,149], [674,346]],
+      "note": "The Darkest Road · PT10, 509 · the counting game and the message Finn sends at the end."
+    },
+    {
+      "from": "vae",
+      "to": "darien",
+      "kind": "foster",
+      "note": "The Darkest Road · PT20 · both Vae and Shahar are foster parents."
     },
     {
       "from": "diarmuid",
       "to": "aileron",
       "kind": "kin",
-      "label": "Brothers",
-      "note": "The Wandering Fire · Chapter 11 · redirected attention · Diarmuid stops Dave and has him watch Aileron. He has already consulted his brother’s written instructions.",
+      "note": "The Wandering Fire · Chapter 11 · Diarmuid asks Dave to watch his brother."
+    },
+    {
+      "from": "garmisch",
+      "to": "ailell",
+      "kind": "bond",
+      "note": "The Summer Tree · PT13 · the crown passes between these reigns."
+    },
+    {
+      "from": "ailell",
+      "to": "aileron",
+      "kind": "parent",
+      "note": "The Summer Tree · PT10, 378 · elder son, exiled before the visitors arrive."
+    },
+    {
+      "from": "ailell",
+      "to": "diarmuid",
+      "kind": "parent",
+      "note": "The Summer Tree · PT10 · younger son and heir during his brother’s absence."
+    },
+    {
+      "from": "shalhassan",
+      "to": "marlen",
+      "kind": "parent",
+      "note": "The Summer Tree · PT125 · Sharra recalls losing her brother."
+    },
+    {
+      "from": "shalhassan",
+      "to": "sharra",
+      "kind": "parent",
+      "note": "The Summer Tree · PT410 · Sharra speaks as daughter and heir."
+    },
+    {
+      "from": "diarmuid",
+      "to": "sharra",
+      "kind": "bond",
+      "note": "The Darkest Road · PT20 · a betrothal between heirs."
+    },
+    {
+      "from": "sorcha",
+      "to": "torc",
+      "kind": "parent",
+      "note": "The Darkest Road · PT305–310 · a scout reunited with his father."
+    },
+    {
+      "from": "metran",
+      "to": "denbarra",
+      "kind": "bond",
+      "note": "The Wandering Fire · PT335–336 · the dispute over Denbarra’s service."
+    },
+    {
+      "from": "loren",
+      "to": "metran",
+      "kind": "bond",
+      "note": "The Wandering Fire · PT358 · opposed in the Great Hall.",
+      "label": "Duel",
       "pinLabel": true
+    },
+    {
+      "from": "kaen",
+      "to": "matt",
+      "kind": "bond",
+      "note": "The Darkest Road · PT277 · rival claims to govern the Dwarves."
+    },
+    {
+      "from": "matt",
+      "to": "loren",
+      "kind": "bond",
+      "note": "The Darkest Road · PT494 · the source becomes king, the mage his adviser."
+    },
+    {
+      "from": "loren",
+      "to": "lancelot",
+      "kind": "bond",
+      "note": "The Wandering Fire · PT367 · Lancelot gives Matt back to Loren and the company."
+    },
+    {
+      "from": "macha",
+      "to": "nemain",
+      "kind": "kin",
+      "note": "The Summer Tree · Chapter 8 · twin goddesses of war."
+    },
+    {
+      "from": "cernan",
+      "to": "galadan",
+      "kind": "parent",
+      "note": "The Darkest Road · PT184, 203, 467 · the brothers’ shared father."
+    },
+    {
+      "from": "cernan",
+      "to": "flidais",
+      "kind": "parent",
+      "note": "The Darkest Road · PT184, 203, 467 · the brothers’ shared father."
     },
     {
       "from": "liranan",
       "to": "paul",
       "kind": "bond",
-      "label": "Calls him brother",
-      "note": "The Darkest Road · Chapter 6 · answer in the air · At the wreck Liranan addresses Paul as brother. The address by itself gives no line of descent.",
-      "pinLabel": true
+      "note": "The Darkest Road · Chapter 6 · an address by itself establishes no descent."
+    },
+    {
+      "from": "arthur",
+      "to": "uathach",
+      "kind": "bond",
+      "note": "The Darkest Road · PT470 · the combat Arthur expected to fight."
+    },
+    {
+      "from": "dave",
+      "to": "uathach",
+      "kind": "bond",
+      "note": "The Darkest Road · Chapter 2 · Dave describes the killing stroke. Levon supplies the name of the urgach in white."
     }
   ],
   "vignettes": [
     {
       "name": "A flower in the snow",
-      "locator": "Randall · The Wandering Fire, pp. 117 and 133–134",
+      "locator": "Randall · The Wandering Fire, pp. 133–134",
       "refs": [4],
-      "note": "Darien thinks of Finn as his brother. Randall shows how the account shifts to Finn and Vae when Finn leaves.",
+      "note": "Vae sees Darien trace a flower as Finn goes. The petals here are an imagined version of the drawing.",
       "marks": [
-        { "path": "M145 244C110 314 180 314 145 244", "stroke": "trim", "weight": 1.75 },
-        { "path": "M145 244C67 249 102 309 145 244", "stroke": "trim", "weight": 1.75 },
-        { "path": "M145 244C102 179 67 239 145 244", "stroke": "trim", "weight": 1.75 },
-        { "path": "M145 244C180 174 110 174 145 244", "stroke": "trim", "weight": 1.75 },
-        { "path": "M145 244C223 239 188 179 145 244", "stroke": "trim", "weight": 1.75 },
-        { "path": "M145 244C188 309 223 249 145 244", "stroke": "trim", "weight": 1.75 },
-        { "text": "When Finn leaves,", "at": [585, 222], "size": 19, "italic": true },
-        { "text": "Vae sees Darien trace", "at": [585, 249], "size": 19, "italic": true },
-        { "text": "a flower in the snow.", "at": [585, 276], "size": 19, "italic": true }
+        { "text": "As Finn leaves,", "at": [203, 335], "size": 15, "italic": true },
+        { "text": "Vae sees the boy", "at": [203, 355], "size": 15, "italic": true },
+        { "text": "draw in snow.", "at": [203, 375], "size": 15, "italic": true },
+        { "path": "M99 348C82 384 116 384 99 348", "stroke": "trim", "weight": 1.5 },
+        { "path": "M99 348C59 351 76 381 99 348", "stroke": "trim", "weight": 1.5 },
+        { "path": "M99 348C76 315 59 345 99 348", "stroke": "trim", "weight": 1.5 },
+        { "path": "M99 348C116 312 82 312 99 348", "stroke": "trim", "weight": 1.5 },
+        { "path": "M99 348C139 345 122 315 99 348", "stroke": "trim", "weight": 1.5 },
+        { "path": "M99 348C122 381 139 351 99 348", "stroke": "trim", "weight": 1.5 }
       ]
     },
     {
-      "name": "Darien at Starkadh",
-      "locator": "Randall · public and private deaths and Taylor · final choice",
-      "refs": [4, 5],
-      "note": "The critics approach Darien’s choice through different members of the family.",
+      "name": "Two lines of succession",
+      "locator": "The Summer Tree · PT125, 378 and The Darkest Road · Chapter 6, PT20",
+      "refs": [6, 2, 8],
+      "note": "A change of king in Brennin leaves Diarmuid heir to his brother. Sharra’s place depends on Marlen’s death, long before her dealings with the princes.",
       "marks": [
-        { "text": "Starkadh", "at": [394, 768], "size": 28, "italic": false },
-        { "text": "Randall hears the son’s despair.", "at": [394, 804], "size": 20, "italic": true },
-        { "text": "Taylor sees the trust his mother placed in him.", "at": [394, 832], "size": 20, "italic": true }
+        {
+          "text": "Aileron comes home to claim the crown. Diarmuid stays next in line.",
+          "at": [1038, 330],
+          "size": 15,
+          "italic": true
+        },
+        {
+          "text": "Across the Saeren, a death makes Sharra heir. The two heirs are betrothed.",
+          "at": [1038, 350],
+          "size": 15,
+          "italic": true
+        }
       ]
     },
     {
-      "name": "The prophecy",
-      "locator": "The Summer Tree · Chapter 8 · prophecy",
-      "note": "Macha and Nemain are twins. Long before Paul’s vow they knew the wolf and dog would fight.",
+      "name": "A limit to foreknowledge",
+      "locator": "The Summer Tree · Chapter 8 · before Paul cries out",
+      "note": "The knowledge of the gods stops short of what the reader will see in the glade.",
       "refs": [0],
       "marks": [
-        { "text": "The Summer Tree · Chapter 8", "at": [1076, 149], "size": 19, "italic": false },
-        { "text": "Both knew which animals would meet.", "at": [1076, 280], "size": 18, "italic": true },
-        { "text": "Neither knew which would win.", "at": [1076, 306], "size": 18, "italic": true }
+        { "text": "Twins who know the opponents", "at": [195, 826], "size": 15, "italic": true },
+        { "text": "cannot name the winner.", "at": [195, 846], "size": 15, "italic": true }
       ]
     },
     {
-      "name": "The prince’s glance",
-      "locator": "The Wandering Fire · Chapter 11 · redirected attention",
-      "note": "Diarmuid stops Dave and has him watch Aileron. He has already consulted his brother’s written instructions.",
-      "refs": [1],
-      "marks": [
-        { "text": "The Wandering Fire · Chapter 11", "at": [1076, 417], "size": 19, "italic": false },
-        { "text": "Dave is looking toward Arthur.", "at": [1076, 548], "size": 18, "italic": true },
-        { "text": "Diarmuid wants him to watch his brother.", "at": [1076, 574], "size": 18, "italic": true }
-      ]
-    },
-    {
-      "name": "A private reply",
-      "locator": "The Darkest Road · Chapter 6 · answer in the air",
-      "note": "At the wreck Liranan addresses Paul as brother. The address by itself gives no line of descent.",
+      "name": "Sea brothers",
+      "locator": "The Darkest Road · Chapter 6 · replay on the beach",
+      "note": "Kim sees the result of an answer she cannot hear.",
       "refs": [2],
       "marks": [
-        { "text": "The Darkest Road · Chapter 6", "at": [1076, 685], "size": 19, "italic": false },
-        { "text": "Paul hears the word in the instant of the wreck.", "at": [1076, 816], "size": 18, "italic": true },
-        { "text": "On the beach Kim hears only a crash.", "at": [1076, 842], "size": 18, "italic": true }
+        { "text": "Only Paul hears ‘brother’.", "at": [879, 826], "size": 15, "italic": true },
+        { "text": "On shore Kim hears a crash.", "at": [879, 846], "size": 15, "italic": true }
       ]
     }
   ],
-  "unions": []
+  "unions": [
+    {
+      "id": "weavers",
+      "partners": ["vae", "shahar"],
+      "children": ["finn"],
+      "kind": "marriage",
+      "note": "The Darkest Road · PT20 · husband, wife and their son Finn.",
+      "busY": 299
+    },
+    {
+      "id": "aven",
+      "partners": ["ivor", "leith"],
+      "children": ["levon", "tabor", "liane"],
+      "kind": "marriage",
+      "note": "The Darkest Road · PT20 · the three children in the Dalrei register, with both sons distinguished by age.",
+      "busY": 546
+    },
+    {
+      "id": "summer",
+      "partners": ["liane", "torc"],
+      "children": [],
+      "kind": "marriage",
+      "note": "The Darkest Road · PT529 · the wedding after the war. Ivor and Sorcha both weep."
+    },
+    {
+      "id": "wood",
+      "partners": ["ama", "lisen"],
+      "children": [],
+      "kind": "marriage",
+      "note": "The Wandering Fire · PT17 · the first mage’s wife is also his source."
+    }
+  ]
 }

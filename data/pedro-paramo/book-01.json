@@ -1,15 +1,18 @@
 {
   "title": "Pedro Páramo",
   "sources": [
-    "https://robertosuazo.com/wp-content/uploads/2024/09/pedro-paramo-by-juan-rulfo.pdf",
-    "https://groveatlantic.com/book/pedro-paramo/"
+    "Juan Rulfo, Pedro Páramo (1955); checked against an unofficial Spanish transcription, Biblioteca Estudiantil CEIA, pp. 1–115",
+    "https://groveatlantic.com/book/pedro-paramo/",
+    "https://www.tallerdenovela.com/primera-entrega-de-pedro-paramo-en-1954/",
+    "https://www.revistadelauniversidad.mx/articles/8b61ef46-e938-4fe7-9d9d-3e6f5c1f4665/fragmento-de-la-novela-los-murmullos",
+    "https://centroderecursos.alboan.org/ebooks/0000/0087/UD_con_los_cinco_sentidos.pdf#page=154"
   ],
-  "limits": "Pages follow the Spanish CEIA copy. Weatherford’s translation supplies a second reading of the descent only. The guide’s claim of kinship reaches Dorotea through Juan. Whether the guide is Abundio Martínez remains open.",
+  "limits": "Pages count from the opening of the Spanish CEIA reading copy. Compare the descent with Weatherford, the opening and the grave voices with the 1954 versions, and Pedro’s last words with the Spanish excerpt in ALBOAN. The guide gives no surname Juan can hear. The men find a bloody knife. The narration leaves any blow unseen.",
   "routes": [
     {
       "name": "Juan Preciado",
       "major": true,
-      "refs": [0, 1],
+      "refs": [0, 1, 2],
       "stops": [
         "Los Encuentros", "Descent to Comala", "Comala", "Eduviges’s house", "Street of echoes", "Donis’s house",
         "Plaza", "Shared grave"
@@ -19,9 +22,9 @@
           "id": "juan/meeting",
           "place": "Los Encuentros",
           "label": "The crossing",
-          "note": "Juan has already begun describing the descent when he remembers meeting the muleteer at the crossing. He waits there before he follows the man downhill.",
-          "locator": "CEIA · pp. 1–3",
-          "refs": [0]
+          "note": "The descent is under way when Juan recalls meeting the muleteer at the crossing. He waits, then follows him downhill. In the 1954 opening he went to Tuxcacuexco. Now he says he came to Comala, speaking from the place he reached.",
+          "locator": "CEIA · pp. 1–3 · Un cuento, opening",
+          "refs": [0, 2]
         },
         {
           "id": "juan/kin",
@@ -38,9 +41,9 @@
           "id": "juan/town",
           "place": "Comala",
           "label": "A name half heard",
-          "note": "The guide names a roadrunner when Juan means the empty town. He says Pedro died years ago. As they part, Juan catches the name Abundio but misses the surname.",
-          "locator": "CEIA · pp. 4–7",
-          "refs": [0],
+          "note": "The guide names a roadrunner when Juan means the empty town. He says Pedro died years ago. Later, at parting, Juan catches the name Abundio but misses the surname.",
+          "locator": "CEIA · pp. 4–7 · Weatherford, opening",
+          "refs": [0, 1],
           "links": [
             { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=first-name" }
           ]
@@ -95,7 +98,634 @@
           ]
         }
       ],
-      "note": "CEIA pp. 1–8, 13, 28–29, 36–43, 53–56. The path follows Juan’s steps as he remembers them. His last stop is where he tells the story."
+      "note": "CEIA pp. 1–8, 13, 28–29, 36–43, 53–56. Juan’s remembered steps end at the plaza. In the shared grave the listener speaks back."
+    },
+    {
+      "name": "Fulgor Sedano",
+      "refs": [0],
+      "stops": [
+        "Eduviges’s house", "Mourning ribbons", "Corral", "Media Luna gate", "Dolores’s kitchen",
+        "Mourning ribbons", "Media Luna gate", "Pedro’s patio", "Media Luna gate"
+      ],
+      "visits": [
+        {
+          "id": "fulgor/record",
+          "place": "Eduviges’s house",
+          "label": "Already on paper",
+          "note": "After the cry in Juan’s room, the text gives Fulgor’s complaint against Aldrete. In the inn the two men drink over the document. Fulgor asks Eduviges for the corner room and its key.",
+          "locator": "CEIA · pp. 28–30",
+          "refs": [0]
+        },
+        {
+          "id": "fulgor/knock",
+          "place": "Mourning ribbons",
+          "label": "The second knock",
+          "note": "Fulgor taps the door with his whip handle. The black ribbons take him back to his first wait two weeks earlier, when he noticed the contrast between the faded cloth and the new.",
+          "locator": "CEIA · p. 30",
+          "refs": [0]
+        },
+        {
+          "id": "fulgor/names",
+          "place": "Corral",
+          "label": "A list of creditors",
+          "note": "On that first visit Fulgor follows Pedro to the corral. From his seat on a manger Pedro insists on being called don. He wants the names on the list before the sums. The Preciados are owed the most.",
+          "locator": "CEIA · pp. 30–32",
+          "refs": [0]
+        },
+        {
+          "id": "fulgor/enmedio",
+          "place": "Media Luna gate",
+          "label": "Land in prospect",
+          "note": "Sent to ask for Dolores on Pedro’s behalf, Fulgor lashes his own legs as he passes through the great gate, already imagining the Enmedio land added to the estate.",
+          "locator": "CEIA · pp. 32–33",
+          "refs": [0]
+        },
+        {
+          "id": "fulgor/proposal",
+          "place": "Dolores’s kitchen",
+          "label": "The shortened wait",
+          "note": "Dolores asks for time to prepare. Fulgor fixes the wedding for the day after tomorrow and reminds himself to arrange joint ownership. Left alone, she runs to heat water in the kitchen.",
+          "locator": "CEIA · pp. 33–34",
+          "refs": [0]
+        },
+        {
+          "id": "fulgor/orders",
+          "place": "Mourning ribbons",
+          "label": "The knock resumes",
+          "note": "After hearing the wedding terms Pedro orders a charge against Aldrete despite Fulgor’s defence of the measurements. The complaint says Fulgor is 54. In his thoughts he is 55. Back at the door he knocks again and reports the matter settled.",
+          "locator": "CEIA · pp. 29–30, 34–36",
+          "refs": [0]
+        },
+        {
+          "id": "fulgor/riders",
+          "place": "Media Luna gate",
+          "label": "A gate in the rain",
+          "note": "Rain heard underground gives way to drops in the furrows. Fulgor sends mounted men out in pairs to move the cattle. The last pair have barely cleared the gate when Miguel rides in.",
+          "locator": "CEIA · pp. 56–58",
+          "refs": [0]
+        },
+        {
+          "id": "fulgor/arrival",
+          "place": "Pedro’s patio",
+          "label": "The old house occupied",
+          "note": "Fulgor tells Pedro that Bartolomé unloaded his bags at Pedro’s old house. He takes the younger woman for Bartolomé’s wife. Pedro asks if she might be his daughter, then presses Fulgor to make her father disappear.",
+          "locator": "CEIA · pp. 74–78",
+          "refs": [0]
+        },
+        {
+          "id": "fulgor/message",
+          "place": "Media Luna gate",
+          "label": "A message brought by another",
+          "note": "El Tartamudo waits on horseback to tell Pedro what happened on the way to inspect the dwindling water. He says armed men ordered Fulgor to run back with a message and killed him as he ran.",
+          "locator": "CEIA · pp. 86–87",
+          "refs": [0]
+        }
+      ],
+      "note": "Follow the steward’s two knocks. The papers against Aldrete appear before Pedro tells him to make up the charge. The estate later depends on messages Fulgor can no longer deliver."
+    },
+    {
+      "name": "Miguel and the Colorado",
+      "refs": [0],
+      "stops": [
+        "Media Luna gate", "Kitchen door", "Stone wall", "Eduviges’s house", "Media Luna gate", "Comala church",
+        "Town edge", "Media Luna gate"
+      ],
+      "visits": [
+        {
+          "id": "miguel/arrival",
+          "place": "Media Luna gate",
+          "label": "The horse finds its own stall",
+          "note": "Miguel dismounts almost on top of Fulgor as the cattlemen ride out. He leaves his horse to find the manger. Later Fulgor sees it still saddled.",
+          "locator": "CEIA · pp. 57–58",
+          "refs": [0]
+        },
+        {
+          "id": "miguel/breakfast",
+          "place": "Kitchen door",
+          "label": "Breakfast with spurs on",
+          "note": "Fulgor’s taunt brings Dorotea to mind. Still wearing his spurs, Miguel asks Damiana about her over breakfast. The woman is already waiting outside.",
+          "locator": "CEIA · pp. 57–58",
+          "refs": [0]
+        },
+        {
+          "id": "miguel/jump",
+          "place": "Stone wall",
+          "label": "The shortcut",
+          "note": "In the story Eduviges tells Juan, Miguel recalls making the Colorado leap a new wall to avoid the long way round. Beyond it he remembers only smoke. Contla, his intended destination, drops out of view.",
+          "locator": "CEIA · pp. 18–19",
+          "refs": [0]
+        },
+        {
+          "id": "miguel/window",
+          "place": "Eduviges’s house",
+          "label": "A knock at the window",
+          "note": "Eduviges remembers hearing the horse pass early and then a knock. She questions even her own impression that Miguel stood there. When she asks Juan to listen now, he hears no horse.",
+          "locator": "CEIA · pp. 17–19",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=horse" }
+          ]
+        },
+        {
+          "id": "miguel/body",
+          "place": "Media Luna gate",
+          "label": "Two returns",
+          "note": "The messenger says the Colorado returned alone. In a separate scene men carry a bundle in old sacks. Fulgor names Miguel, another man blames the horse and Pedro orders the animal killed the next day.",
+          "locator": "CEIA · pp. 19, 60–62",
+          "refs": [0]
+        },
+        {
+          "id": "miguel/mass",
+          "place": "Comala church",
+          "label": "The body leaves first",
+          "note": "At Mass Rentería tries to withhold the blessing. He returns with holy water. Once the coffin is outside, Pedro stays behind to put gold on the kneeler, then joins the bearers.",
+          "locator": "CEIA · pp. 21–22",
+          "refs": [0]
+        },
+        {
+          "id": "miguel/sighting",
+          "place": "Town edge",
+          "label": "Who saw the horse?",
+          "note": "The narrator places a galloping horse where the main street meets the Contla road and says nobody saw it. The next sentence gives a woman’s report from the edge of town. She recognised Miguel’s chestnut.",
+          "locator": "CEIA · p. 24",
+          "refs": [0]
+        },
+        {
+          "id": "miguel/talk",
+          "place": "Media Luna gate",
+          "label": "News after the funeral",
+          "note": "The story reaches the Media Luna as the men rest after the long walk to the cemetery. Then the last cart from Contla brings a fresh rumour. Miguel’s spirit has been seen knocking on a woman’s window there.",
+          "locator": "CEIA · pp. 24–25",
+          "refs": [0]
+        }
+      ],
+      "note": "Compare a rider’s shortcut with the reports that survive him. Eduviges recalls a visit to her window. Other voices trace the horse and the body separately."
+    },
+    {
+      "name": "Father Rentería",
+      "refs": [0],
+      "stops": [
+        "Comala church", "Sacristy", "Street of echoes", "River", "Contla", "Comala", "Media Luna gate",
+        "Comala church", "Susana’s room"
+      ],
+      "visits": [
+        {
+          "id": "renteria/coins",
+          "place": "Comala church",
+          "label": "Gold at the altar",
+          "note": "Pedro names the injuries to the priest’s family when he asks forgiveness for Miguel. Rentería gathers the coins one by one and asks God whether that is the price. His own prayer asks for condemnation.",
+          "locator": "CEIA · pp. 21–22",
+          "refs": [0]
+        },
+        {
+          "id": "renteria/weeping",
+          "place": "Sacristy",
+          "label": "What Ana hears",
+          "note": "Rentería weeps in the sacristy. Over supper Ana tells him her attacker named himself in the dark. She had never met Miguel and could not know his voice. Her uncle keeps his pardon of Miguel to himself.",
+          "locator": "CEIA · pp. 22–24",
+          "refs": [0]
+        },
+        {
+          "id": "renteria/night",
+          "place": "Street of echoes",
+          "label": "A later recollection",
+          "note": "The narration looks ahead to the years when the priest would remember this night. His hard bed sends him out past dogs nosing in rubbish. These streets belong to the night Miguel died.",
+          "locator": "CEIA · p. 62",
+          "refs": [0]
+        },
+        {
+          "id": "renteria/stars",
+          "place": "River",
+          "label": "The infant in his hands",
+          "note": "Reflections of falling stars hold him by the water. He remembers delivering the newborn Miguel to Pedro on the word of the dying mother. Pedro acknowledged the boy and called Damiana. Passing carts bring the priest back to the riverbank.",
+          "locator": "CEIA · pp. 62–64",
+          "refs": [0]
+        },
+        {
+          "id": "renteria/refusal",
+          "place": "Contla",
+          "label": "A confession refused",
+          "note": "He walks against the cart traffic and quickens his pace out of town. Only after he returns does the account disclose his confession at Contla. The other priest refuses absolution. Under the vines they discuss sour fruit and the ownership of Comala.",
+          "locator": "CEIA · pp. 64–66",
+          "refs": [0]
+        },
+        {
+          "id": "renteria/return",
+          "place": "Comala",
+          "label": "A question about the air",
+          "note": "Ana finds him exhausted when he returns. He calls the air cool. She feels the heat. The exchange breaks off for the account of Contla and resumes with his decision to take another walk.",
+          "locator": "CEIA · pp. 64–67",
+          "refs": [0]
+        },
+        {
+          "id": "renteria/condolence",
+          "place": "Media Luna gate",
+          "label": "He declines a meal",
+          "note": "Rentería goes to the Media Luna to offer condolences. He leaves Pedro talking about the accusations against his son and turns down food because women await him at church.",
+          "locator": "CEIA · p. 67",
+          "refs": [0]
+        },
+        {
+          "id": "renteria/penitent",
+          "place": "Comala church",
+          "label": "The first woman in line",
+          "note": "He goes straight inside at dusk. Dorotea repeats her admission about procuring girls for Miguel. The priest declares heaven closed to her, yet gives her forgiveness and requires no penance.",
+          "locator": "CEIA · pp. 67–69",
+          "refs": [0]
+        },
+        {
+          "id": "renteria/candle",
+          "place": "Susana’s room",
+          "label": "Which father?",
+          "note": "The narration moves into the present. A gust darkens the room, then a flame appears. Susana asks if it is her father. Only after she imagines news of Florencio does the narrative name Father Rentería, who blows out his candle.",
+          "locator": "CEIA · pp. 84–86",
+          "refs": [0]
+        }
+      ],
+      "note": "A funeral, a night walk and two confessions turn the priest from judge to penitent and back. The walk is told after the funeral, as something he would remember years later."
+    },
+    {
+      "name": "Dorotea",
+      "refs": [0],
+      "stops": [
+        "Kitchen door", "Media Luna gate", "Comala church", "Susana’s room", "Plaza", "Shade of the arcade",
+        "Shared grave"
+      ],
+      "visits": [
+        {
+          "id": "dorotea/bundle",
+          "place": "Kitchen door",
+          "label": "A bundle in a shawl",
+          "note": "Damiana describes a woman who rocks a bundle and comes early for breakfast. Miguel calls her to the back door. The terms of the offer go unheard, but on his return he orders equal meals for her.",
+          "locator": "CEIA · pp. 57–58",
+          "refs": [0]
+        },
+        {
+          "id": "dorotea/wake",
+          "place": "Media Luna gate",
+          "label": "At Miguel’s wake",
+          "note": "The patio scene gives Pedro’s response to the mourners. Only when the priest notices alcohol on her breath does Dorotea say she was at the wake and drank too much cinnamon punch.",
+          "locator": "CEIA · pp. 61–62, 67",
+          "refs": [0]
+        },
+        {
+          "id": "dorotea/confession",
+          "place": "Comala church",
+          "label": "What the bargain cost",
+          "note": "Dorotea tells Rentería she sometimes brought girls to Miguel, sometimes arranged meetings and sometimes told him when to catch them alone. His question about her child brings her old wish to see him in heaven back into the exchange.",
+          "locator": "CEIA · pp. 67–69",
+          "refs": [0]
+        },
+        {
+          "id": "dorotea/witness",
+          "place": "Susana’s room",
+          "label": "A claim made later",
+          "note": "A group of women wait in shadow as Susana sends Justina away to cry. Dorotea tells Juan that she saw Susana die. Her claim supplies her presence. The description of the room never singles her out.",
+          "locator": "CEIA · pp. 106–107",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=saw" }
+          ]
+        },
+        {
+          "id": "dorotea/discovery",
+          "place": "Plaza",
+          "label": "A morning discovery",
+          "note": "Dorotea recalls Donis saying Juan was playing dead. That surprises Juan. Donis’s sister thought he would never return. Dorotea cannot tell Juan where Donis came from.",
+          "locator": "CEIA · pp. 54–55",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=found" }
+          ]
+        },
+        {
+          "id": "dorotea/shade",
+          "place": "Shade of the arcade",
+          "label": "The effort of carrying him",
+          "note": "Dorotea and Donis drag the rigid body into the shade. Their own exertion becomes her argument against suffocation. How could the two of them have carried Juan, much less buried him, without air?",
+          "locator": "CEIA · p. 54",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=murmurs" }
+          ]
+        },
+        {
+          "id": "dorotea/burial",
+          "place": "Shared grave",
+          "label": "Two dreams and one burial",
+          "note": "The first dream gave her the weight of a child. In the second she looked among identical faces in heaven. She now says she never had a son. After helping bury Juan she herself came to rest inside his arms.",
+          "locator": "CEIA · pp. 55–56",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=retelling" }
+          ]
+        }
+      ],
+      "note": "Dorotea knows the kitchen and the confessional from experience. She claims to have seen Susana die. She first encountered Juan in the plaza and learned his reasons for coming to Comala from him."
+    },
+    {
+      "name": "Susana and the neighbouring voice",
+      "refs": [0, 3],
+      "stops": [
+        "Next grave", "Empty chairs", "Mother’s grave", "Shared grave", "Susana’s room", "Rotten boards", "Skull",
+        "The sea", "Shared grave", "Plaza", "Susana’s room"
+      ],
+      "visits": [
+        {
+          "id": "susana/coffin",
+          "place": "Next grave",
+          "label": "The bed becomes a coffin",
+          "note": "An unnamed woman speaks in the present of lying in the bed where her mother died. She interrupts herself. The black wool blanket belongs to the past and the black box to the present. Only later does Dorotea suggest Susana.",
+          "locator": "CEIA · pp. 69–71 · Los murmullos, pp. 6–7",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=bed-voice" }
+          ]
+        },
+        {
+          "id": "susana/vigil",
+          "place": "Empty chairs",
+          "label": "A question to Justina",
+          "note": "A February wind shakes the branches. The speaker addresses Justina as if she were beside her again. The chairs along the corridor stand empty while the two keep vigil. The dead woman left no money for Gregorian Masses.",
+          "locator": "CEIA · pp. 70–71 · Los murmullos, pp. 6–7",
+          "refs": [0, 3]
+        },
+        {
+          "id": "susana/burial",
+          "place": "Mother’s grave",
+          "label": "The damp handkerchief",
+          "note": "Justina pays the hired men from her handkerchief, then kneels to kiss the earth. The woman remembers urging her to leave because her mother was elsewhere.",
+          "locator": "CEIA · p. 71 · Los murmullos, pp. 6–7",
+          "refs": [0, 3]
+        },
+        {
+          "id": "susana/listener",
+          "place": "Shared grave",
+          "label": "Who was speaking?",
+          "note": "Juan asks Dorotea if the words were hers. She was asleep. She places Susana next door, then corrects her own recollection about the mother. A man’s voice comes from farther away. Neither listener gives him a name.",
+          "locator": "CEIA · pp. 71–73 · Los murmullos, pp. 6–7",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=neighbour" }
+          ]
+        },
+        {
+          "id": "susana/news",
+          "place": "Susana’s room",
+          "label": "The weight on the bed",
+          "note": "Susana blames Justina’s cat until Justina reports Bartolomé dead and already buried. Now Susana smiles and calls the visit a farewell. Pedro’s order to Fulgor has preceded the news, but there is no scene of the killing.",
+          "locator": "CEIA · pp. 78, 81–82",
+          "refs": [0]
+        },
+        {
+          "id": "susana/rope",
+          "place": "Rotten boards",
+          "label": "The rope",
+          "note": "A third-person account goes back many years. As a child Susana steps onto rotten planks and through an opening. The rope hurts her waist and hands. Her father orders her farther down and sweeps a lamp past her.",
+          "locator": "CEIA · p. 83",
+          "refs": [0]
+        },
+        {
+          "id": "susana/skull",
+          "place": "Skull",
+          "label": "What comes up",
+          "note": "When her feet finally find support she lifts a skull. The jaw comes apart and she passes up bones joint by joint. Bartolomé asks for coins. Her laughter carries the story back to the woman in Justina’s arms.",
+          "locator": "CEIA · pp. 83–84",
+          "refs": [0]
+        },
+        {
+          "id": "susana/sea",
+          "place": "The sea",
+          "label": "The tide changes tense",
+          "note": "Pedro watches Susana turn in bed without learning what she sees. A first-person voice recalls warm sand. Dorotea asks Juan to listen. After the companion leaves, the water rises from ankles to shoulders in the present tense.",
+          "locator": "CEIA · pp. 87–89",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=surf" }
+          ]
+        },
+        {
+          "id": "susana/relay",
+          "place": "Shared grave",
+          "label": "A name withheld",
+          "note": "Juan tells Dorotea about cold feet wrapped in newspaper on the night a man died. He cannot name the man for her. The name Florencio sounds in the dream that follows. The reader gets more than Juan can tell his companion.",
+          "locator": "CEIA · pp. 92–93",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=relay" }
+          ]
+        },
+        {
+          "id": "susana/window",
+          "place": "Plaza",
+          "label": "A lamp goes out",
+          "note": "Leaving church, Ángeles and Fausta discuss the dark window. They think the man crossing the square is Dr Valencia, but Fausta doubts her eyesight. When the light returns the women go home. Neither can see Susana.",
+          "locator": "CEIA · pp. 103–104",
+          "refs": [0]
+        },
+        {
+          "id": "susana/last",
+          "place": "Susana’s room",
+          "label": "A reply without sound",
+          "note": "After communion Susana addresses Florencio. Later Rentería prompts her to repeat an image of earth in the mouth. He sees her lips move silently. Her private words concern a lover’s mouth. What she says aloud is that she wants to sleep.",
+          "locator": "CEIA · pp. 102, 104–107",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=mouth" }
+          ]
+        }
+      ],
+      "note": "Follow breaks in the telling. Dorotea proposes a name for the voice. The wake, the shaft and the sea appear in remembered or narrated scenes, with no bearings from the grave."
+    },
+    {
+      "name": "Pedro Páramo",
+      "refs": [0, 4],
+      "stops": [
+        "Pedro’s patio",
+        "Kite hill",
+        "Mourning ribbons",
+        "Corral",
+        "Media Luna gate",
+        "Comala church",
+        "Church threshold",
+        "Media Luna gate",
+        "Supper table",
+        "Media Luna gate",
+        "Sickroom doorway",
+        "Susana’s room",
+        "Media Luna gate",
+        "Last steps"
+      ],
+      "visits": [
+        {
+          "id": "pedro/drip",
+          "place": "Pedro’s patio",
+          "label": "After the storm",
+          "note": "Drops from the tiles strike a laurel leaf. When his mother calls, the boy says he is doing nothing. A private first person answers quite differently. He has been thinking of Susana.",
+          "locator": "CEIA · p. 9",
+          "refs": [0]
+        },
+        {
+          "id": "pedro/thread",
+          "place": "Kite hill",
+          "label": "Their hands on one string",
+          "note": "High above the living noise of the town, Susana helps him let out the hemp line. It snaps and the kite tumbles. His mother’s voice cuts across his address to Susana.",
+          "locator": "CEIA · p. 9",
+          "refs": [0]
+        },
+        {
+          "id": "pedro/lucas",
+          "place": "Mourning ribbons",
+          "label": "The news at dawn",
+          "note": "The sound of falling water returns. Pedro wakes to his mother weeping in the doorway. Later Dorotea recounts the reprisals against people at the Vilmayo wedding where Lucas died. She says nobody knew where the shot came from.",
+          "locator": "CEIA · pp. 20–21, 73",
+          "refs": [0]
+        },
+        {
+          "id": "pedro/credit",
+          "place": "Corral",
+          "label": "Marry the creditor",
+          "note": "Fulgor thinks the estate could sell land to pay its debts. Pedro chooses to marry Dolores. When the steward returns he describes a price of sixty pesos for dispensing with the banns.",
+          "locator": "CEIA · pp. 30–34",
+          "refs": [0]
+        },
+        {
+          "id": "pedro/wife",
+          "place": "Media Luna gate",
+          "label": "Whose choice to leave?",
+          "note": "Eduviges recalls Pedro arranging Dolores’s departure for her sister’s house. Months later he will not send for her. Juan adds what he heard in Colima. His mother was waiting for just that summons.",
+          "locator": "CEIA · pp. 15–16",
+          "refs": [0]
+        },
+        {
+          "id": "pedro/son",
+          "place": "Comala church",
+          "label": "The son he acknowledged",
+          "note": "Pedro kneels to ask the priest to forgive Miguel. The boy’s arrival as an infant appears much later in the book. In that scene Pedro names him as his son and gives him to Damiana to raise.",
+          "locator": "CEIA · pp. 21–22, 62–63",
+          "refs": [0]
+        },
+        {
+          "id": "pedro/procession",
+          "place": "Church threshold",
+          "label": "Two men waiting",
+          "note": "After leaving the coins Pedro joins two men at the door. The coffin has been waiting outside on the shoulders of four foremen from the estate. The procession goes on while the priest takes the money to the altar.",
+          "locator": "CEIA · p. 22",
+          "refs": [0]
+        },
+        {
+          "id": "pedro/land",
+          "place": "Media Luna gate",
+          "label": "A rider waits",
+          "note": "On hearing of Fulgor’s death Pedro sends for Damasio, called El Tilcuate, and invites the armed men to speak with him. Back in his office his mind goes to Susana. He cannot tell what is troubling her.",
+          "locator": "CEIA · pp. 86–88",
+          "refs": [0]
+        },
+        {
+          "id": "pedro/revolt",
+          "place": "Supper table",
+          "label": "An offer at supper",
+          "note": "Over chocolate, tortillas and beans the rebels hear Pedro offer a hundred thousand pesos and three hundred men. In private he names Damasio their leader and allots ten pesos per man. The rest, they are to be told, stays here.",
+          "locator": "CEIA · pp. 89–92",
+          "refs": [0]
+        },
+        {
+          "id": "pedro/knocking",
+          "place": "Media Luna gate",
+          "label": "Two accounts of a defeat",
+          "note": "Gerardo reports wounded men and a defeat, then tries to leave Pedro’s service. He comes back to his papers within half an hour. When armed men knock at the gate Damasio denies defeat and asks for money. Pedro suggests raiding Contla.",
+          "locator": "CEIA · pp. 94–96, 98–100",
+          "refs": [0]
+        },
+        {
+          "id": "pedro/arrival",
+          "place": "Sickroom doorway",
+          "label": "The late priest",
+          "note": "Justina fears the delay in bringing communion means Susana has fallen from grace. Pedro opens the door, letting a shaft of light across the bed.",
+          "locator": "CEIA · p. 102",
+          "refs": [0]
+        },
+        {
+          "id": "pedro/silence",
+          "place": "Susana’s room",
+          "label": "A silent estate",
+          "note": "Pedro crosses to the bed and supports Susana for communion. Later he waits by the door. Bells ringing for her death draw a fair to Comala. With the estate in mourning Pedro shuts himself in his own room and vows to let Comala starve.",
+          "locator": "CEIA · pp. 102–108",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=bells" }
+          ]
+        },
+        {
+          "id": "pedro/chair",
+          "place": "Media Luna gate",
+          "label": "The hour of departures",
+          "note": "Dorotea describes the abandoned fields and departing families. After Damasio’s shifting allegiances the narrative finds Pedro in an old chair waiting for day. He remembers Susana leaving. The shop opens to the reader at this same hour.",
+          "locator": "CEIA · pp. 73–74, 108–110, 113–115",
+          "refs": [0]
+        },
+        {
+          "id": "pedro/fall",
+          "place": "Last steps",
+          "label": "The answer and the fall",
+          "note": "He watches the men leave, yet in his thoughts Abundio will come in a few hours. Damiana offers food. Pedro answers, takes a few steps with her help and falls without a word, crumbling like a heap of stones.",
+          "locator": "CEIA · pp. 114–115 · ALBOAN, activity 18",
+          "refs": [0, 4],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=future" }
+          ]
+        }
+      ],
+      "note": "The boy who remembers losing a kite becomes the man who can offer an army. Listen for his words to Susana, from the patio to his last seat by the gate."
+    },
+    {
+      "name": "Abundio Martínez",
+      "refs": [0],
+      "stops": ["Gamaliel’s shop", "Wrong turn", "Media Luna gate", "Town edge"],
+      "visits": [
+        {
+          "id": "abundio/drink",
+          "place": "Gamaliel’s shop",
+          "label": "An errand for the dead",
+          "note": "Inés wakes Gamaliel with her broom, but he goes back to sleep. She has to shout at Martínez. He tells her Refugio died near eleven the night before. Inés wants the dead woman to pray for her.",
+          "locator": "CEIA · pp. 110–112",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=appeal" }
+          ]
+        },
+        {
+          "id": "abundio/turn",
+          "place": "Wrong turn",
+          "label": "A promise to go home",
+          "note": "He leaves twenty more centavos on the counter and promises to drink beside his wife. Outside he gulps the liquor, fans his mouth with his shirt and turns up the street away from home.",
+          "locator": "CEIA · p. 112",
+          "refs": [0]
+        },
+        {
+          "id": "abundio/cross",
+          "place": "Media Luna gate",
+          "label": "A cross made with hands",
+          "note": "When he asks for charity to bury his wife, Damiana makes a cross with her hands. He looks behind him, expecting to see something terrible. She cries out that they are killing Pedro. He hears the cries without the words.",
+          "locator": "CEIA · pp. 112–113",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=cry" }
+          ]
+        },
+        {
+          "id": "abundio/return",
+          "place": "Town edge",
+          "label": "The men take him away",
+          "note": "The men carry Damiana inside, question Pedro and take the bloody knife from Martínez. Short of town he steps aside to vomit. He leans on their shoulders as they drag him along, his toes scoring the earth.",
+          "locator": "CEIA · pp. 113–114",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=alarm" }
+          ]
+        }
+      ],
+      "note": "From the counter to the gate and back towards Comala. Martínez recalls selling his burros to bring the doctor. The guide’s missing surname keeps the identification open."
     }
   ]
 }

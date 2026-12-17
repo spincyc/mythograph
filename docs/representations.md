@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,193 events and 1495 links each have a locator and at least one source. The 77 genealogies have 2545 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5075 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,266 events and 1498 links each have a locator and at least one source. The 77 genealogies have 2575 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5090 indexed stops.
 
 <!-- /guide -->
 
@@ -142,7 +142,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Empty Throne | [chronicle · 36](../data/empty-throne-timeline/geography.json) | [13 / 0 / 11](../data/empty-throne-kin/geography.json) | [board · Who gets the last word?](../data/empty-throne-claims/map.json) | — |
 | The Faerie Queene | [warp · narrative · 22](../data/faerie-queene-timeline/geography.json) | [11 / 2 / 7](../data/faerie-queene-kin/geography.json) | [board · At the porch](../data/faerie-queene-endings/map.json) | — |
 | The Final Architecture | [chronicle · 101](../data/final-architecture-timeline/geography.json) | — | [board · At the limit of sight](../data/final-architecture-signals/map.json) | — |
-| The Fionavar Tapestry | [warp · narrative · 28](../data/fionavar-timeline/geography.json) | [12 / 0 / 8](../data/fionavar-kin/geography.json) | [board · Out of sight](../data/fionavar-voices/map.json) | — |
+| The Fionavar Tapestry | [warp · narrative · 101](../data/fionavar-timeline/geography.json) | [42 / 4 / 27](../data/fionavar-kin/geography.json) | [board · Out of sight](../data/fionavar-voices/map.json) | — |
 | The Gallic War | [chronicle · 22](../data/gallic-war-timeline/geography.json) | — | [itinerary · The two Gergovias](../data/gallic-war-itinerary/map.json) | — |
 | Tristram Shandy | [chronicle · 29](../data/gatsby-shandy-sterne-timeline/geography.json) | — | [board · A blush in advance](../data/gatsby-shandy-sterne/map.json) | — |
 | The Great Gatsby | [warp · narrative · 23](../data/gatsby-shandy-timeline/geography.json) | — | [board · Who was at the wheel?](../data/gatsby-shandy/map.json) | — |
