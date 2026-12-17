@@ -101,11 +101,22 @@ function landscape() {
     [[67, 807], [108, 764], [211, 756], a.near, [338, 761], [378, 805], [424, 830],
       [391, 882], [320, 914], [186, 925], [111, 872]],
   ];
-  const hills = ([x, y], scale) => K.place(K.group(
-    paint([[-62, 0], [-21, -45], [8, -27], [28, -36], [60, 0]], "#a69768", "foundation"),
-    paint([[-51, 0], [-9, -24], [1, -44], [53, 0]], gold, "foundation", "diagonal"),
-    paint([[1, -44], [5, -20], [31, 0], [53, 0]], green),
+  const summit = ([x, y], scale, name) => K.place(K.group(
+    paint([[-62, 0], [-31, -29], [-21, -45], [8, -27], [28, -36], [60, 0]], name === "Maināka" ? gold : "#a69768", "foundation"),
+    paint([[-51, 0], [-9, -24], [1, -53], [20, -32], [25, -30], [53, 0]], name === "Citrakūṭa" ? "#dbc187" : gold, "foundation", "diagonal"),
+    paint([[1, -53], [5, -20], [31, 0], [53, 0], [25, -30], [20, -32]], green),
+    // Rāma likens the gold on Ṛśyamūka to lightning (Yuddha 123.38).
+    name === "Ṛśyamūka" && paint([[5, -48], [12, -29], [21, -30], [36, -9], [18, -24], [9, -22]], ivory),
   ), x, y, { scale });
+  // Maināka rises from the sea for Hanumān (123.18). Leave it off the
+  // coast layer and out of the itinerary. It is neither a shore nor a halt.
+  const mainaka = K.group(
+    summit([464, 740], 1.12, "Maināka"),
+    K.times(3, i => {
+      const wave = K.times(9, j => [380 + i * 12 + j * (21 - i * 3), 737 + i * 9 + (j % 2 ? 3 : -3)]);
+      return paint(K.ribbon(K.smooth(wave, 6), 4), i === 1 ? green : ivory);
+    }),
+  );
   const skyline = (x, y, count) => K.times(count, i => {
     const dx = x + (i - (count - 1) / 2) * 25, h = 25 + 18 * (i % 2) + 12 * (i === Math.floor(count / 2));
     return [bar(dx - 10, y - h, 20, h, gold), bar(dx - 5, y - 20, 10, 20, green),
@@ -118,9 +129,12 @@ function landscape() {
   ), x, y, { scale });
   const scene = K.group(
     // Stones between the shores, distinct from the flight over them.
-    paint(K.ribbon([a.near, a.bridge, a.far], 56), gold, "foundation", "brick"),
+    paint(K.ribbon([a.near, a.bridge, a.far], 56), gold, "foundation", "brick"), mainaka,
+    // The flocks by the flowering banks of the Gaṅgā (123.53).
+    F.bird(90, 95, { tint: ivory, scale: 1.8 }), F.bird(123, 83, { tint: ivory, scale: 1.5 }),
+    F.bird(79, 64, { tint: ivory, scale: 1.25 }), F.bird(113, 52, { tint: ivory, scale: 1.1 }),
     skyline(328, 845, 3), skyline(650, 128, 5), skyline(281, 258, 4),
-    hills([1009, 171], 1), hills([1014, 388], 1.02),
+    summit([1009, 178], 1, "Citrakūṭa"), summit([1014, 388], 1.02, "Ṛśyamūka"),
     bar(1266, 170, 53, 31, "#a18554"),
     paint([[1254, 170], [1291, 131], [1333, 170]], green, "roof", "diagonal"),
     bar(1285, 181, 15, 20, ink),
@@ -131,25 +145,52 @@ function landscape() {
   );
   const land = {
     coast,
+    // This is a sequence of sights. No modern coordinates are assigned
+    // to epic places. Keep both banks clear of the central boarding scene.
+    rivers: [
+      // Gaṅgā before the sighting of Ayodhyā (Yuddha 123.53–55).
+      [[621, -8], [579, 37], [531, 61], [493, 56], [459, 79], [418, 82], [384, 112],
+        [352, 116], [307, 87], [266, 94], [233, 116], [186, 109], [144, 133], [116, 173],
+        [77, 180], [45, 209], [41, 237], [-8, 262]],
+      // Godāvarī by the leaf hut (123.45–46, Griffith III.XV).
+      [[1101, -8], [1112, 29], [1166, 54], [1210, 49], [1239, 70], [1281, 82],
+        [1318, 73], [1352, 100], [1348, 128], [1370, 159], [1408, 169]],
+    ],
+    // Trikūṭa under Laṅkā, Ṛśyamūka above Pampā, Citrakūṭa on the
+    // turn for home (123.3, 38–40, 51). The low strokes are their feet.
+    ridges: [
+      [[182, 873], [241, 865], [285, 850], [328, 846], [367, 858]],
+      [[976, 404], [994, 378], [1014, 358], [1045, 352], [1064, 337]],
+      [[853, 164], [897, 159], [940, 172], [971, 152], [1009, 154], [1052, 166], [1084, 143]],
+    ],
+    hills: [
+      [[132, 842], [161, 866], [204, 885], [266, 891], [305, 877]],
+      [[965, 439], [1000, 428], [1021, 406], [1062, 402]],
+      [[810, 186], [865, 202], [921, 191], [964, 196], [1002, 185]],
+    ],
     lakes: [K.rough([[1082, 373], [1121, 346], [1191, 356], [1293, 331], [1314, 380],
       [1267, 435], [1171, 447], [1098, 419]], { amp: 7 })],
     forests: [
-      wood([[132, 90], [258, 44], [388, 70], [501, 55], [574, 89], [553, 147], [427, 168],
-        [348, 145], [288, 191], [215, 181], [174, 218], [108, 181]]),
+      wood([[136, 90], [208, 40], [315, 38], [376, 57], [445, 38], [506, 36],
+        [409, 64], [373, 94], [314, 67], [257, 75], [220, 95], [181, 87], [146, 110]]),
+      wood([[159, 145], [191, 127], [244, 134], [293, 109], [352, 138], [394, 132], [468, 93],
+        [542, 85], [571, 129], [461, 150], [404, 164], [341, 155], [288, 190], [215, 181], [166, 212], [120, 198]]),
       wood([[74, 257], [161, 217], [221, 270], [291, 298], [251, 370], [182, 369], [124, 316]]),
       wood([[1053, 209], [1128, 166], [1179, 217], [1111, 245], [1039, 251]]),
       wood([[1256, 246], [1328, 207], [1384, 255], [1361, 366], [1306, 313], [1231, 304]]),
     ],
   };
   const titles = {
+    "Gaṅgā": [105, 137, -31, 19, "river"], "Godāvarī": [1299, 57, 7, 18, "river"],
+    "Maināka": [464, 787, 0, 20, "sea"], "Yuddha 123.18": [464, 810, 0, 15, "sea"],
     "The shorter flight": [669, 186, 0, 22, "chamber"], "Smith 6.111.14–17": [669, 218, 0, 16, "chamber"],
     "Sītā asks for company": [668, 329, 0, 28, "warning"],
     "Tārā calls the wives": [1112, 482, 0, 19, "chamber"],
     "Yuddha 123.33–36": [1112, 511, 0, 15, "chamber"],
     "The wives board": [682, 697, 0, 21, "warning"],
     "The ocean": [624, 876, 0, 32, "sea"],
-    "A ring marks a sighting": [1093, 638, 0, 17, "sea"],
-    "A square marks the halt": [1093, 668, 0, 17, "sea"],
+    "A ring marks a sighting": [1120, 638, 0, 17, "sea"],
+    "A square marks the halt": [1120, 668, 0, 17, "sea"],
   };
   const settlements = Object.fromEntries(Object.entries(points).map(([place, [key, dx, dy]]) =>
     [place, { at: a[key], offset: [dx, dy], kind: "illustrated", major: true }]));
@@ -168,15 +209,15 @@ function landscape() {
     "Smith 6.111." + verse + (earlier ? " · Griffith " + earlier : ""), earlier ? [2, 0] : [2], note, undefined, item);
   const routes = [
     flight("Sītā’s companions", wine, "Yuddha 123.1–56 · Follow the sights from Laṅkā. At Kiṣkindhā Sītā changes the company in the car.", [
-      long("island", "The city below", "1–5", "The car rises. Rāma directs Sītā’s eyes first to Laṅkā, then to the battlefield where he killed Rāvaṇa.", "battle"),
-      long("bridge", "Across the sea", "16", "Rāma points to Nala’s bridge. His host once crossed on it. Now the travellers see the crossing from the air.", "crossing", null, "VI.XXII"),
+      long("island", "The city below", "1–5", "The car rises. Rāma directs Sītā’s eyes first to Laṅkā on Mount Trikūṭa, then to the battlefield where he killed Rāvaṇa.", "battle"),
+      long("bridge", "Across the sea", "16–18", "Rāma points to Nala’s bridge. His host once crossed on it. Now the travellers see the crossing from the air. The golden mountain Maināka rose from the ocean to offer Hanumān a rest.", "crossing", null, "VI.XXII"),
       long("city", "Sītā speaks", "22–25", "Rāma recalls Vālin’s death. Sītā sees the city and asks to travel with Tārā and the other wives. At Sugrīva’s earlier installation, Rāma’s exile kept him outside the city.", "request", "request", "IV.XXVI"),
       long("halt", "Tārā and the wives board", "26–37", "Rāma halts the car. Sugrīva carries his words inside to Tārā. She summons the women, who circle the car clockwise and board it, eager to see Sītā.", "boarding", "board"),
       long("hill", "More passengers", "37–39", "The car has risen with the women aboard. Rāma speaks again, pointing out the mountain where he made common cause with Sugrīva.", "pact", "rise", "IV.V"),
       long("water", "The lament at Pampā", "40", "Rāma shows Sītā where he mourned her absence. In his spring lament a bee dusted with pollen leaves one flower to feed at other trees. The poem leaves pollination open.", "lament", "pampa", "IV.I"),
-      long("hut", "The leafy dwelling", "44–45", "Rāma shows her the hut from which Rāvaṇa took her. That scene returns in speech as the couple fly over it together.", "theft", null, "III.XV, XLIX"),
+      long("hut", "The leafy dwelling", "44–46", "Rāma shows her the hut from which Rāvaṇa took her. That scene returns in speech as the couple fly over it together. The Godāvarī comes into view next.", "theft", null, "III.XV, XLIX"),
       long("peak", "A brother’s plea", "51", "Rāma remembers Bharata coming to plead with him. Bharata went home with the sandals that would stand for his absent brother.", "plea", null, "II.CXII, CXV"),
-      long("home", "Ayodhyā in sight", "55–56", "Rāma invites Sītā to salute his father’s city. The travellers strain to see it. This glimpse precedes any welcome at the gates.", "sight"),
+      long("home", "Ayodhyā in sight", "53–56", "Birds crowd the banks of the Gaṅgā. Rāma invites Sītā to salute his father’s city. The travellers strain to see it. This glimpse precedes any welcome at the gates.", "sight"),
     ]),
     flight("Rāma’s shorter survey", green, "Smith 6.111.14–17 · Compare just these three landmarks. The survey continues from the city to the mountain.", [
       short("city", "A city among groves", "14", "Rāma points out Sugrīva’s city. Even here the earlier coronation belongs to a different scene. Rāma refused to enter the town on that occasion.", "short", "IV.XXVI"),
@@ -187,7 +228,7 @@ function landscape() {
   return {
     ...view("", "The halt at Kiṣkindhā",
       "Follow the open circles from Laṅkā to see what Rāma shows Sītā. At Kiṣkindhā only Yuddha 123 turns down to the square. Tārā and the other wives join Sītā there. Smith 6.111 goes straight on to the mountain.",
-      "The coast, bearings and spacing are schematic. The bend stands for the halt, with the car enlarged and its shape, colours and sample of passengers imagined. Each circle marks a sighting. The two passages give no basis for a family tree of manuscripts.",
+      "The coast, rivers, ridges, bearings and spacing are schematic. The bend stands for the halt, with the car enlarged and its shape, colours and sample of passengers imagined. Each circle marks a sighting. The two passages give no basis for a family tree of manuscripts.",
       [griffith, yuddha, smith], { chart: "land", climate: "none", allEstimated: true, symbolScale: .87,
         cartouche: [1124, 760], compass: [104, 539] }, routes),
     anchors, land, scene, places: { settlements, titles, regions: { "Sītā’s request": [276, 138, 817, 604] } }, passages,

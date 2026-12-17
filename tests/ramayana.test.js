@@ -8,6 +8,25 @@ const [expanded, shorter] = land.books[0].routes;
 const item = id => flight.geography.spec.find(m => m.id === id);
 const event = id => time.geography.events.find(e => e.id === id);
 
+test("The flight shows the high ground and rivers without adding a stop at Maināka", () => {
+  const { settlements, titles } = land.places;
+  const { coast, ridges, rivers } = land.land;
+  const near = (lines, [x, y], radius) =>
+    lines.some(line => line.some(([u, v]) => Math.hypot(x - u, y - v) < radius));
+  assert.equal(land.geography.allEstimated, true);
+  assert.match(land.books[0].limits, /schematic/);
+  for (const sight of ["Laṅkā", "Ṛśyamūka", "Citrakūṭa"]) {
+    assert.ok(near(ridges, settlements[sight], 125), sight);
+  }
+  for (const name of ["Gaṅgā", "Godāvarī"]) {
+    assert.ok(near(rivers, titles[name], 55), name);
+    assert.ok(expanded.visits.some(v => v.note.includes(name)), name);
+  }
+  assert.equal(coast.length, 2);
+  assert.match(expanded.visits.find(v => v.id === "yuddha/bridge").note, /Maināka/);
+  assert.ok(!expanded.stops.includes("Maināka"));
+});
+
 test("Only the longer flight halts between Kiṣkindhā and Ṛśyamūka", () => {
   assert.deepEqual(shorter.stops, ["Kiṣkindhā", "Ṛśyamūka", "Pampā"]);
   assert.deepEqual(expanded.stops.slice(2, 6), ["Kiṣkindhā", "The halt", "Ṛśyamūka", "Pampā"]);
