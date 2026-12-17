@@ -1,7 +1,12 @@
 {
   "title": "Quicksilver",
-  "sources": ["https://www.everand.com/book/234800812/The-Baroque-Cycle-Quicksilver-The-Confusion-and-The-System-of-the-World"],
-  "limits": "Book 1. Enoch recalls this English journey in October 1713. His listeners have just crossed the Charles. The heading supplies the year of his call on Clarke.",
+  "sources": [
+    "https://www.everand.com/book/234800812/The-Baroque-Cycle-Quicksilver-The-Confusion-and-The-System-of-the-World",
+    "Neal Stephenson, Quicksilver (2003), Book 1, Newtowne, Trinity College, the Plague Year, Epsom, Woolsthorpe and aboard Minerva; checked against an unofficial English transcription identifying PerfectBound 0-06-074831-1, edition unverified",
+    "Neal Stephenson, Quicksilver (2003), Book 3, Huygens’s dinner, Eliza’s letters and Rhine journal, December 1688 in London and the Bishopsgate operation; checked against an unofficial English transcription identifying PerfectBound 0-06-074831-1, edition unverified",
+    "Neal Stephenson, Quicksilver (2003), Book 2, London and Vienna through Bohemia, Joachimsthal, Leipzig, Harz, Amsterdam, The Hague, Paris and Lyon; checked against an unofficial English transcription identifying PerfectBound 0-06-074831-1, edition unverified"
+  ],
+  "limits": "Book 1. Enoch recalls this English journey in October 1713. His listeners have just crossed the Charles. The heading supplies the year of his call on Clarke. On the European panel start at Vienna. After Amsterdam, Jack rides west across the Netherlands while Eliza calls on the French delegation.",
   "routes": [
     {
       "name": "Enoch Root",
@@ -38,6 +43,387 @@
           "links": [
             { "label": "Ben’s clues", "hash": "#baroque-cycle-reckoning?item=ben" },
             { "label": "The year in print", "hash": "#baroque-cycle-timeline?event=grantham" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Daniel and Hooke’s list",
+      "time": "Summer 1665",
+      "note": "The Plague Year. Daniel has an invitation to Epsom and a list of things to fetch first. Trace his walk into the City on the sketch, then his much heavier journey out.",
+      "refs": [1],
+      "stops": [
+        "Newgate", "St Paul’s", "Cheapside", "Cornhill", "Bishopsgate", "Threadneedle", "Cheapside", "St Paul’s",
+        "Charing Cross", "Pall Mall"
+      ],
+      "visits": [
+        {
+          "id": "errands/gate",
+          "place": "Newgate",
+          "label": "The silent prison",
+          "locator": "Book 1 · The Plague Year, through Newgate",
+          "note": "Against his own good sense Daniel turns towards the infected town. The prison is still occupied even though no sound comes from it. He can hear a bell ahead of him.",
+          "refs": [1],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=plague" }
+          ]
+        },
+        {
+          "id": "errands/church",
+          "place": "St Paul’s",
+          "label": "A detour past the transept",
+          "locator": "Book 1 · The Plague Year, the south side of the cathedral",
+          "note": "Daniel goes round the long way to see the damage to the old church. In the burial ground, earth and graves are piling up around the fabric he has come to inspect.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "errands/orphans",
+          "place": "Cheapside",
+          "label": "A house under quarantine",
+          "locator": "Book 1 · The Plague Year, men on ladders",
+          "note": "Children are coming out of a boarded house through the upstairs windows. Daniel’s instructions take him on to St Lawrence Jewry, where a drainpipe leads to a font full of frogs.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "errands/hill",
+          "place": "Cornhill",
+          "label": "At the top of the City",
+          "locator": "Book 1 · The Plague Year, the receding tide",
+          "note": "Running water tells Daniel which way to climb. Above the goldsmiths’ district the streets divide. One leads straight down towards the river, another towards Bedlam.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "errands/college",
+          "place": "Bishopsgate",
+          "label": "The curator’s quarters",
+          "locator": "Book 1 · The Plague Year, Gresham’s College",
+          "note": "Hooke’s collection includes slices of tree trunks. Daniel sorts out parts for delicate machinery and takes charge of mail which has accumulated under a very odd name.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "errands/cart",
+          "place": "Threadneedle",
+          "label": "Thomas Ham lends a hand-cart",
+          "locator": "Book 1 · The Plague Year, the goldsmith’s cellar",
+          "note": "The heavy cart for moving lock-boxes to the Mint has been idle since the outbreak. Below the shop Daniel uncovers part of a mosaic near the buried Walbrook.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "errands/west",
+          "place": "Cheapside",
+          "label": "Pushing west",
+          "locator": "Book 1 · The Plague Year, the loaded hand-cart",
+          "note": "Daniel goes out with the cart that has made Hooke’s commission possible. This time he has the cathedral ahead of him. He is in a hurry to leave the burial ground behind.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "errands/ditch",
+          "place": "St Paul’s",
+          "label": "One breath to Ludgate",
+          "locator": "Book 1 · The Plague Year, the mound of graves",
+          "note": "Daniel holds his breath as he goes round the church. The crossing of Fleet Ditch lies on this side of the town, beyond the gate. The direction of travel has reversed.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "errands/cross",
+          "place": "Charing Cross",
+          "label": "Hard ground",
+          "locator": "Book 1 · The Plague Year, the dried mud",
+          "note": "The crossing Daniel expected to be impassable to his wheels has dried out in the heat. Ordinary traffic has fallen away. His last delivery now lies within reach.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "errands/mail",
+          "place": "Pall Mall",
+          "label": "The missing correspondent",
+          "locator": "Book 1 · The Plague Year, the packet addressed to Grubendol",
+          "note": "Oldenburg is still in town. Daniel leaves the mail at his door and on the walk away sorts its puzzling address into the surname of the man who has received it.",
+          "refs": [1],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "The measure of the Earth",
+      "time": "September 1666",
+      "note": "The account of Daniel’s ride south begins with two missing numbers. Isaac needs a dimension for his calculation. Drake thinks he knows the day the world will end.",
+      "refs": [1],
+      "stops": ["Woolsthorpe", "Cambridge", "London"],
+      "visits": [
+        {
+          "id": "orbit/radius",
+          "place": "Woolsthorpe",
+          "label": "A calculation interrupted",
+          "locator": "Book 1 · Early September, the planetary orbit theory",
+          "note": "Daniel has been helping Isaac with the arithmetic. To connect what happens to a weight at ground level with what happens in the heavens they need the distance from here to the Earth’s centre.",
+          "refs": [1],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=apple" }
+          ]
+        },
+        {
+          "id": "orbit/volume",
+          "place": "Cambridge",
+          "label": "A new book",
+          "locator": "Book 1 · Early September, the stop at Cambridge",
+          "note": "Plague drove the two men away from their college rooms in the spring. Daniel ventures back to collect a book which promises to settle the circumference of the Earth.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "orbit/spark",
+          "place": "London",
+          "label": "The fuse on Holborn",
+          "locator": "Book 1 · Early September, the ride through the Great Fire",
+          "note": "A messenger catches him twenty miles out. Daniel rides into a night lit by flame and follows the sound of explosions to his father’s house. The firebreak will cost Drake his life.",
+          "refs": [1],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=fire" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Daniel and Bob seek Jeffreys",
+      "time": "11 December 1688",
+      "note": "The search sends the pair west through the streets and back east in a hired boat. Read the passage under the bridge as Daniel remembers it on landing.",
+      "refs": [2],
+      "stops": ["Tower", "Charing Cross", "London Bridge", "Wapping"],
+      "visits": [
+        {
+          "id": "jeffreys/byward",
+          "place": "Tower",
+          "label": "Churchill on the causeway",
+          "locator": "Book 3 · 11 December, Byward Tower",
+          "note": "Bob suggests looking for a house at Charing Cross. The encounter on the way out of the Tower changes how he treats Daniel. He sees Churchill shake the philosopher’s hand.",
+          "refs": [2],
+          "links": []
+        },
+        {
+          "id": "jeffreys/bonfire",
+          "place": "Charing Cross",
+          "label": "Firelight on the windows",
+          "locator": "Book 3 · 11 December, the house near the bonfire",
+          "note": "In a room overlooking the changing colours of the fire Daniel finds Newton and Upnor. The inquiry about a box takes him back to Enoch. Bob and Daniel hire a boat nearby.",
+          "refs": [2],
+          "links": []
+        },
+        {
+          "id": "jeffreys/arch",
+          "place": "London Bridge",
+          "label": "Under Chapel Pier",
+          "locator": "Book 3 · 11 December, the flume recalled at Wapping",
+          "note": "To save a walk round the bridge Daniel insists on risking an arch. The current spins the boat and drives it into the pilings. Before he can look up they have swept past Traitor’s Gate.",
+          "refs": [2],
+          "links": []
+        },
+        {
+          "id": "jeffreys/tavern",
+          "place": "Wapping",
+          "label": "The fifth tavern",
+          "locator": "Book 3 · 11 December, King Henry’s Stairs and the Red Cow",
+          "note": "The waterman stays behind to bail. Bob and Daniel go up the stairs soaked through. Four fruitless calls bring them to the Red Cow, where their search for Jeffreys comes to an end.",
+          "refs": [2],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "Jack and Eliza go to market",
+      "time": "1683–84",
+      "note": "Read the upper two rows of the European panel. They carry what they can salvage from the siege into a world of mine shares, exchange rates and commodities.",
+      "refs": [3],
+      "stops": ["Vienna", "Bohemia", "Joachimsthal", "Leipzig", "Harz", "Amsterdam"],
+      "visits": [
+        {
+          "id": "fair/camp",
+          "place": "Vienna",
+          "label": "An ostrich in the camp",
+          "locator": "Book 2 · The Continent, Vienna in September 1683",
+          "note": "The search for an ostrich leads Jack into the defeated army’s camp and to Eliza. The silks and plumes they take with them will have to support them long after they leave Vienna.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=vienna" }
+          ]
+        },
+        {
+          "id": "fair/springs",
+          "place": "Bohemia",
+          "label": "A winter shelter",
+          "locator": "Book 2 · Bohemia, the hut at the end of 1683",
+          "note": "They go north through land still scarred by an older war. Their winter quarters at the springs give Jack a chance to tell Eliza where his brother and his own children fit into the story.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "fair/mint",
+          "place": "Joachimsthal",
+          "label": "Geidel’s wagons",
+          "locator": "Book 2 · Leipzig, the recollection of the mint",
+          "note": "In warmer weather the pair go down to see the mint in action. Talk of transporting goods to the fair gets Jack employment. They come north through the Ore Mountains in company with Herr Geidel.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "fair/silk",
+          "place": "Leipzig",
+          "label": "Duties and disguises",
+          "locator": "Book 2 · Leipzig, the town gate and the stall",
+          "note": "They pay duty on the silk. Eliza has sewn the plumes into the layers of her petticoats. Inside the town she explains how they might turn goods directly into shares in a mine.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=fair" }
+          ]
+        },
+        {
+          "id": "fair/enoch",
+          "place": "Harz",
+          "label": "An unexpected adviser",
+          "locator": "Book 2 · Saxony and the Harz Mountains, the apothecary",
+          "note": "Leibniz brings them to the workings. Eliza has been down a cold tunnel. Jack goes to the shop near a blackened church and encounters Enoch, whom he mistakes for the apothecary.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=harz" }
+          ]
+        },
+        {
+          "id": "fair/exchange",
+          "place": "Amsterdam",
+          "label": "On the Dam",
+          "locator": "Book 2 · The Place, the Maiden coffeehouse",
+          "note": "By the time Jack comes to collect her at the coffeehouse Eliza is doing business in her own right. His idea of putting money by for the twins is about to collide with her way of using it.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=dam" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jack carries the plumes",
+      "time": "1684–85",
+      "note": "A job with Geidel brought the pair to a market. Now Jack leaves the Dutch markets to try Paris. The road to Lyon makes him a carrier of news as well as merchandise.",
+      "refs": [3],
+      "stops": ["Amsterdam", "Haarlem", "Dunkirk", "Picardy", "Paris", "Lyon", "Paris"],
+      "visits": [
+        {
+          "id": "plumes/leaving",
+          "place": "Amsterdam",
+          "label": "The ride west",
+          "locator": "Book 2 · The Dutch Republic, Jack rides out",
+          "note": "Jack sets off on Turk. On the road his horse becomes the audience for an account of his earlier dealings with Bob and John Churchill.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "plumes/sands",
+          "place": "Haarlem",
+          "label": "Close to the water",
+          "locator": "Book 2 · The Dutch Republic, past Haarlem",
+          "note": "Once through the town he finds himself on a lonely stretch where there is hardly any ground above the water. He rides down past The Hague towards the Hook of Holland.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "plumes/cove",
+          "place": "Dunkirk",
+          "label": "A Channel storm",
+          "locator": "Book 2 · The Dutch Republic, the Bomb and Grapnel",
+          "note": "The boat carrying Jack, Turk and smuggled cloth shelters on the Flemish coast. He uses the low tide to reach an old haunt at night and finds the harbour much changed.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "plumes/arlanc",
+          "place": "Picardy",
+          "label": "A warning bell",
+          "locator": "Book 2 · The Dutch Republic, a village in Picardy",
+          "note": "Jack rides in hoping to buy oats for Turk. The bell draws him into a conversation about a feared regiment. The armed traveller from the south turns out to be Monsieur Arlanc.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "plumes/winter",
+          "place": "Paris",
+          "label": "The Armenian lodgers",
+          "locator": "Book 2 · Paris, winter of 1684–85",
+          "note": "St.-George has helped Jack find the Armenians. With rooms above them and the wig-maker he settles in for the winter and gets someone else to sell his ostrich plumes.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "plumes/news",
+          "place": "Lyon",
+          "label": "An exchange of news",
+          "locator": "Book 2 · France, early 1685, the journeys to Lyons",
+          "note": "On repeated rides between the two cities Jack carries intelligence of deaths and appointments. The road brings him a close view of a chain of galley slaves on the return in March.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "plumes/ball",
+          "place": "Paris",
+          "label": "The duke’s guests",
+          "locator": "Book 2 · Paris, spring 1685, the stables and the ball",
+          "note": "The return to Paris ends at the duke’s entertainment. Turk is in the stables, Churchill appears and the admiral’s son will leave the encounter short of one hand.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=hand" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Eliza, d’Avaux and the courts",
+      "time": "1685–88",
+      "note": "While Jack is away, Eliza’s conversations take her from frozen canals to the circle of a king. The dates pick out separate visits across three years.",
+      "refs": [3, 2],
+      "stops": ["The Hague", "Amsterdam", "The Hague", "Versailles"],
+      "visits": [
+        {
+          "id": "embassy/ice",
+          "place": "The Hague",
+          "label": "An audience on skates",
+          "locator": "Book 2 · The Hague, February 1685, the Hofvijver",
+          "note": "The French party is freezing. Only Eliza has arrived on skates. She and d’Avaux take to the canals, where another skater’s appearance complicates the encounter.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "embassy/duke",
+          "place": "Amsterdam",
+          "label": "Monmouth",
+          "locator": "Book 2 · Amsterdam, April 1685",
+          "note": "The Duke of Monmouth’s appearance in Amsterdam draws Eliza into another kind of political calculation. This visit falls between the account of the Lyon road and the Paris ball.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "embassy/table",
+          "place": "The Hague",
+          "label": "Fatio at the table",
+          "locator": "Book 3 · Het Kanaal and Huygens’s dinner, December 1687",
+          "note": "Back in Holland for the winter Eliza sits opposite Fatio. Daniel apologizes for taking her for a servant. The physicists at either end of the table have news of Newton’s work.",
+          "refs": [2],
+          "links": []
+        },
+        {
+          "id": "embassy/court",
+          "place": "Versailles",
+          "label": "A title recognized",
+          "locator": "Book 3 · Versailles, Eliza to Leibniz, 3 February 1688",
+          "note": "The name by which Eliza is summoned tells her that she is now a countess. Her correspondence passes through people able to put a private message into Sophie’s own hands.",
+          "refs": [2],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=title" }
           ]
         }
       ]

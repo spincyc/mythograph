@@ -1,6 +1,116 @@
 {
   "title": "Quicksilver",
-  "sources": ["https://www.everand.com/book/234800812/The-Baroque-Cycle-Quicksilver-The-Confusion-and-The-System-of-the-World"],
-  "limits": "Book 1. Godfrey’s parentage comes from the Charlestown passage.",
-  "routes": []
+  "sources": [
+    "Neal Stephenson, Quicksilver (2003), Dramatis personae following Book 3, entries by surname and title; checked against an unofficial English transcription identifying PerfectBound 0-06-074831-1, edition unverified",
+    "https://www.everand.com/book/234800812/The-Baroque-Cycle-Quicksilver-The-Confusion-and-The-System-of-the-World"
+  ],
+  "limits": "The register supplies relationships and dates for fictional and historical people alike. Read the titles as Stephenson uses them. The private birth account comes from Eliza.",
+  "routes": [
+    {
+      "name": "Two generations in the colonies",
+      "time": "1617–1713",
+      "refs": [0, 1],
+      "note": "Begin with Jane’s marriage and follow the eldest son. A second route to Massachusetts begins in the same household but goes through the second wife.",
+      "stops": ["Jane Wheelwright", "Drake Waterhouse", "Raleigh", "Elizabeth Flint", "Praise-God", "Anne Robertson"],
+      "visits": [
+        {
+          "id": "emigrants/jane",
+          "place": "Jane Wheelwright",
+          "label": "Leiden pilgrim",
+          "refs": [0, 1],
+          "locator": "Register · Jane Waterhouse",
+          "note": "Her four children make up the older half of the family. The register describes Jane as a pilgrim in Leiden."
+        },
+        {
+          "id": "emigrants/drake",
+          "place": "Drake Waterhouse",
+          "label": "1590–1666",
+          "refs": [0, 1],
+          "locator": "Register · Drake Waterhouse",
+          "note": "The register counts five children across the marriages. One son shares his name with a grandson."
+        },
+        {
+          "id": "emigrants/raleigh",
+          "place": "Raleigh",
+          "label": "Eldest son",
+          "refs": [0, 1],
+          "locator": "Register · Raleigh Waterhouse",
+          "note": "The firstborn keeps the surname that will turn up among the colonists in New England."
+        },
+        {
+          "id": "emigrants/flint",
+          "place": "Elizabeth Flint",
+          "label": "Raleigh’s wife",
+          "refs": [0, 1],
+          "locator": "Register · Elizabeth Waterhouse",
+          "note": "The surname Flint distinguishes the mother of Praise-God from his wife, another colonist."
+        },
+        {
+          "id": "emigrants/praise",
+          "place": "Praise-God",
+          "label": "Massachusetts",
+          "refs": [0, 1],
+          "locator": "Register · Praise-God Waterhouse",
+          "note": "Raleigh’s son settles in Massachusetts. The Boston pulpit belongs to his son Wait Still."
+        },
+        {
+          "id": "emigrants/anne",
+          "place": "Anne Robertson",
+          "label": "Colonist",
+          "refs": [0, 1],
+          "locator": "Register · Anne and Wait Still Waterhouse",
+          "note": "The register identifies Anne as the wife. It names Wait Still’s father separately, so his mother remains unassigned here."
+        }
+      ]
+    },
+    {
+      "name": "The apothecary’s question in Boston",
+      "time": "1645–1713",
+      "refs": [0, 1],
+      "note": "The youngest child of Drake’s second household is the father Enoch wants to find. Listen for the names on the other side of the ferry.",
+      "stops": ["Drake Waterhouse", "Hortense Bowden", "Daniel Waterhouse", "Faith Page", "Godfrey Waterhouse"],
+      "visits": [
+        {
+          "id": "family/drake",
+          "place": "Drake Waterhouse",
+          "label": "1590–1666",
+          "refs": [0, 1],
+          "locator": "Register · Drake’s marriages",
+          "note": "After Jane’s death Drake remarries. The younger branch has only one son."
+        },
+        {
+          "id": "family/hortense",
+          "place": "Hortense Bowden",
+          "label": "Second marriage",
+          "refs": [0, 1],
+          "locator": "Register · Hortense Bowden",
+          "note": "The marriage occurs in 1645. Daniel loses his mother well before he leaves for Trinity."
+        },
+        {
+          "id": "family/daniel",
+          "place": "Daniel Waterhouse",
+          "label": "Natural philosopher",
+          "refs": [0, 1],
+          "locator": "Book 1 · Charlestown, the search for the institute",
+          "note": "Enoch asks Ben to help find the scholar whose institute stands somewhere along the river."
+        },
+        {
+          "id": "family/faith",
+          "place": "Faith Page",
+          "label": "Boston household",
+          "refs": [0, 1],
+          "locator": "Register · Faith Page",
+          "note": "The branch meets the Massachusetts family through Daniel’s marriage. His wife is a generation younger."
+        },
+        {
+          "id": "family/godfrey",
+          "place": "Godfrey Waterhouse",
+          "label": "Boston · 1708",
+          "refs": [0, 1],
+          "locator": "Book 1 · Charlestown, Enoch guesses a namesake",
+          "note": "Ben’s playmate carries the English equivalents of Leibniz’s given names. Enoch thinks he can tell why."
+        }
+      ]
+    }
+  ]
 }

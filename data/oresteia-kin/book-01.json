@@ -1,6 +1,244 @@
 {
   "title": "Agamemnon",
-  "sources": ["https://www.uh.edu/~cldue/texts/agamemnon.html"],
-  "limits": "The watchman sees the last light. Clytaemestra names the stations. The text breaks off briefly after Athos. Neither sight lines nor a speed for the signal can be recovered.",
-  "routes": []
+  "sources": ["https://www.uh.edu/~cldue/texts/agamemnon.html", "https://www.theoi.com/Text/AeschylusAgamemnon.html"],
+  "limits": "The watchman sees the last light. Clytaemestra names the stations. The Houston revision marks a gap at Athos. Neither sight lines nor a speed for the signal can be recovered.",
+  "routes": [
+    {
+      "name": "The cost of a wedding",
+      "tint": "#96581e",
+      "note": "The elders begin with two brothers in arms. Follow their account back to the marriage that brought both kings to Troy.",
+      "refs": [0, 1],
+      "stops": ["Menelaus", "Helen", "Paris", "Priam", "Cassandra"],
+      "visits": [
+        {
+          "id": "wedding/menelaus",
+          "place": "Menelaus",
+          "label": "A king without his wife",
+          "locator": "Agamemnon 40–67, 399–419",
+          "refs": [1],
+          "note": "The man with a share in the sceptre is also the man left with a silent house. The elders imagine how little pleasure the statues of beautiful women now give him."
+        },
+        {
+          "id": "wedding/helen",
+          "place": "Helen",
+          "label": "The bride sails",
+          "locator": "Agamemnon 681–698",
+          "refs": [1],
+          "note": "The chorus hears destruction in Helen’s name. She leaves her chamber and sets sail. An army follows the vanished track of the oars."
+        },
+        {
+          "id": "wedding/paris",
+          "place": "Paris",
+          "label": "The second wedding",
+          "locator": "Agamemnon 699–715",
+          "refs": [1],
+          "note": "The groom’s family sang at the marriage. Now the same city sings for its dead and the elders put a bitter epithet on the bridegroom."
+        },
+        {
+          "id": "wedding/priam",
+          "place": "Priam",
+          "label": "An inheritance in ashes",
+          "locator": "Agamemnon 737–749, 810–828",
+          "refs": [1],
+          "note": "The song follows the bride to the children of Priam. When the victor speaks, smoke is still carrying away the wealth of the captured city."
+        },
+        {
+          "id": "wedding/cassandra",
+          "place": "Cassandra",
+          "label": "A daughter answers",
+          "locator": "Agamemnon 1156–1172",
+          "refs": [1],
+          "note": "The captive names Paris’ marriage as a disaster for those closest to him. Her father’s herds have gone to sacrifice without saving a single tower."
+        }
+      ]
+    },
+    {
+      "name": "A wife or a family curse?",
+      "tint": "#9d3928",
+      "note": "Cassandra, the elders and the queen propose different beginnings for the trouble. Follow the movement from a violated marriage to the queen’s claim that an avenger wore her face.",
+      "refs": [0, 1],
+      "stops": ["Cassandra", "Aerope", "Helen", "Clytaemestra", "Atreus"],
+      "visits": [
+        {
+          "id": "reckoning/cassandra",
+          "place": "Cassandra",
+          "label": "What the captive hears",
+          "locator": "Agamemnon 1178–1197",
+          "refs": [1],
+          "note": "She hears a band of kindred Furies sing of a wrong that survives in the house. To test her knowledge of the past she asks for the elders’ judgment."
+        },
+        {
+          "id": "reckoning/aerope",
+          "place": "Aerope",
+          "label": "A brother’s bed",
+          "locator": "Agamemnon 1185–1197 and Smyth’s note 42",
+          "refs": [1],
+          "note": "The vision concerns a brother who violated a marriage. Smyth identifies the wife as Aerope. The speaker leaves her unnamed."
+        },
+        {
+          "id": "reckoning/helen",
+          "place": "Helen",
+          "label": "One woman blamed",
+          "locator": "Agamemnon 1455–1467",
+          "refs": [1],
+          "note": "The elders lay the losses at Troy at Helen’s door. Clytaemestra challenges them for making a single woman responsible for all those deaths."
+        },
+        {
+          "id": "reckoning/mother",
+          "place": "Clytaemestra",
+          "label": "An older agent",
+          "locator": "Agamemnon 1468–1480, 1497–1504",
+          "refs": [1],
+          "note": "When they turn to the destructive power haunting the family, the queen approves. She now asks the elders to imagine a spirit in the likeness of the dead man’s wife."
+        },
+        {
+          "id": "reckoning/atreus",
+          "place": "Atreus",
+          "label": "The debt of the banquet",
+          "locator": "Agamemnon 1497–1512",
+          "refs": [1],
+          "note": "The spirit she invokes takes an adult victim for the children killed at the feast. The elders allow the possibility of an accomplice but refuse to clear the queen."
+        }
+      ]
+    },
+    {
+      "name": "The surviving son’s account",
+      "tint": "#96581e",
+      "note": "Aegisthus reruns the banquet after the king is dead. The grievance changes hands twice before he can call the corpse a payment.",
+      "refs": [0, 1],
+      "stops": ["Atreus", "Thyestes", "The children", "Aegisthus", "Agamemnon"],
+      "visits": [
+        {
+          "id": "feast/atreus",
+          "place": "Atreus",
+          "label": "Power in dispute",
+          "locator": "Agamemnon 1583–1590",
+          "refs": [1],
+          "note": "The ruler expels his brother in a quarrel over sovereignty. A return to the hearth under protection gives the defeated man a guarantee about his own life."
+        },
+        {
+          "id": "feast/thyestes",
+          "place": "Thyestes",
+          "label": "A suppliant fed",
+          "locator": "Agamemnon 1587–1595",
+          "refs": [1],
+          "note": "Personal safety leaves his children exposed. He accepts what looks like a generous meal laid on for a day of celebration."
+        },
+        {
+          "id": "feast/children",
+          "place": "The children",
+          "label": "The discovery",
+          "locator": "Agamemnon 1590–1602",
+          "refs": [1],
+          "note": "The father recognises what he has swallowed, kicks the table and calls down ruin on the line of Pelops."
+        },
+        {
+          "id": "feast/aegisthus",
+          "place": "Aegisthus",
+          "label": "A different childhood",
+          "locator": "Agamemnon 1603–1611",
+          "refs": [1],
+          "note": "The speaker identifies himself as the third child. Too small even to have left his swaddling clothes when driven out, he returns as the designer of a death."
+        },
+        {
+          "id": "feast/king",
+          "place": "Agamemnon",
+          "label": "The other brother’s son",
+          "locator": "Agamemnon 1577–1585, 1612–1616",
+          "refs": [1],
+          "note": "Aegisthus points to the slain king as payment for what the king’s father did. The elders predict that the planner now faces a penalty of his own."
+        }
+      ]
+    },
+    {
+      "name": "Who will mourn the father?",
+      "tint": "#9d3928",
+      "note": "Follow the queen’s answer to the elders. At Aulis the child calls out to a parent. In the queen’s imagined funeral the same child welcomes him.",
+      "refs": [0, 1],
+      "stops": ["Agamemnon", "Iphigenia", "Clytaemestra", "Aegisthus", "Iphigenia"],
+      "visits": [
+        {
+          "id": "sacrifice/king",
+          "place": "Agamemnon",
+          "label": "The commander chooses",
+          "locator": "Agamemnon 183–227",
+          "refs": [1],
+          "note": "As the wind holds the ships, the commander weighs what abandoning the allies would mean against the blood he would bring on his own hands."
+        },
+        {
+          "id": "sacrifice/iphigenia",
+          "place": "Iphigenia",
+          "label": "The interrupted song",
+          "locator": "Agamemnon 227–248",
+          "refs": [1],
+          "note": "The girl once sang at her father’s table. Now she is lifted above the altar with her voice restrained. The elders expressly stop at the limit of what they saw."
+        },
+        {
+          "id": "sacrifice/mother",
+          "place": "Clytaemestra",
+          "label": "Unequal penalties",
+          "locator": "Agamemnon 1412–1425, 1521–1529",
+          "refs": [1],
+          "note": "Threatened with exile, the queen asks why the same men never called for her husband’s banishment. She names the lost child and makes the sword the price of the sacrifice."
+        },
+        {
+          "id": "sacrifice/aegisthus",
+          "place": "Aegisthus",
+          "label": "The hearth has a protector",
+          "locator": "Agamemnon 1431–1440",
+          "refs": [1],
+          "note": "The queen invokes justice for her daughter and names the living defender on whom she relies. His presence at the hearth is her security against fear."
+        },
+        {
+          "id": "sacrifice/welcome",
+          "place": "Iphigenia",
+          "label": "Welcome at the ford",
+          "locator": "Agamemnon 1536–1559",
+          "refs": [1],
+          "note": "The elders want to know who will lament the king at his grave. The queen transfers the family welcome to the dead daughter on the far side of death."
+        }
+      ]
+    },
+    {
+      "name": "Two exiles and one throne",
+      "tint": "#21635b",
+      "note": "Cassandra’s prophecy and the elders’ last challenge give the absent heir a place in the struggle for power.",
+      "refs": [0, 1],
+      "stops": ["Cassandra", "Aegisthus", "Orestes", "Clytaemestra"],
+      "visits": [
+        {
+          "id": "exiles/cassandra",
+          "place": "Cassandra",
+          "label": "Another avenger",
+          "locator": "Agamemnon 1266–1294",
+          "refs": [1],
+          "note": "Stripping off the signs of Apollo, she predicts that an exile will come back, avenge his father and kill his mother."
+        },
+        {
+          "id": "exiles/aegisthus",
+          "place": "Aegisthus",
+          "label": "Rule by the king’s gold",
+          "locator": "Agamemnon 1633–1642",
+          "refs": [1],
+          "note": "He says his open enmity made the ambush a woman’s work. For the future he proposes to use the dead man’s money to control the people."
+        },
+        {
+          "id": "exiles/orestes",
+          "place": "Orestes",
+          "label": "An exile’s hope",
+          "locator": "Agamemnon 1643–1648, 1667–1669",
+          "refs": [1],
+          "note": "The elders answer the threat of coercion by naming the possible slayer of the pair. Aegisthus can speak from experience of how a banished man lives on hope."
+        },
+        {
+          "id": "exiles/mother",
+          "place": "Clytaemestra",
+          "label": "The last word",
+          "locator": "Agamemnon 1654–1661, 1672–end",
+          "refs": [1],
+          "note": "She checks a new outbreak of violence and sends the elders home. Her final claim to government couples her own authority with her lover’s."
+        }
+      ]
+    }
+  ]
 }

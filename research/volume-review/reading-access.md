@@ -191,6 +191,10 @@ The [She Who Waits preview](https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f
 
 The [September opening](https://spl.overdrive.com/media/152631) and [Grove Atlantic excerpt](https://groveatlantic.com/book/zodiac/) provide edition checks for the initial scenes. The later chapters were checked against unlinked English transcriptions whose editions could not be verified. Confirm the November offices beneath C Tower, the April partition and the Chapter 20 Biotronics meeting against print before citing page numbers.
 
+### The Baroque Cycle
+
+English previews of [Quicksilver](https://www.everand.com/book/163585877/Quicksilver-The-Baroque-Cycle-1), [The Confusion](https://www.everand.com/book/163631936/The-Confusion-Volume-Two-of-The-Baroque-Cycle) and [The System of the World](https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle) anchor the three openings. Later scenes use unofficial, unlinked English transcriptions bearing PerfectBound identifiers. The editions and page numbers remain unverified. The locators use the eight internal books, dated scenes and the order of the seventeen interleaved sections of *The Confusion*. In Book 2, Jack and Eliza winter in Bohemia and travel through Joachimsthal to the Leipzig fair. The map separates that journey and the longer sea passages from the London streets.
+
 ### Seveneves
 
 [Stephenson’s opening excerpt](https://nealstephenson.com/news/2015/04/13/seveneves-excerpt/) anchors Part One. The later journeys, the council at Cleft and the conversation aboard Ark Darwin in the epilogue were checked against an unofficial, unlinked English transcription. Its edition remains unverified. The scene locators distinguish the seven maternal lines from the proposed expedition party.

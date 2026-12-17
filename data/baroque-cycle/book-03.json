@@ -1,15 +1,40 @@
 {
   "title": "The System of the World",
-  "sources": ["https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle"],
-  "limits": "Book 6. Dartmoor stands for the district. The Saracen’s Head is near the meeting on the moor. Its site remains open. The coach skirts Bath and Winchester, taking a roundabout course to Woodstock.",
+  "sources": [
+    "https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle",
+    "Neal Stephenson, The System of the World (2004), Book 6, The Story Thus Far, the coach’s arrival, the explosions, Atalanta and the White Tower; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified",
+    "Neal Stephenson, The System of the World (2004), Book 7, the Hanover succession, Mr Arlanc’s evidence, Monmouth Street, the Black Dogg and the Walbrook; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified",
+    "Neal Stephenson, The System of the World (2004), Book 8, Jack’s custody, the Trial of the Pyx and the Tyburn procession; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified"
+  ],
+  "limits": "Book 6. Dartmoor stands for the district. The Saracen’s Head is near the meeting on the moor. Its site remains open. The coach skirts Bath and Winchester, taking a roundabout course to Woodstock. The 28 July rides overlap. Caroline reaches the club while Jack is negotiating at Newgate.",
   "routes": [
     {
       "name": "Daniel and Threader",
-      "time": "January 1714",
+      "time": "December 1713 – January 1714",
       "note": "Threader can afford to lose ground. The houses along his way matter more to him than reaching London quickly.",
-      "refs": [0],
-      "stops": ["Dartmoor", "Woodstock"],
+      "refs": [0, 1],
+      "stops": ["Plymouth", "Lostwithiel", "Dartmoor", "Woodstock", "Windsor", "London"],
       "visits": [
+        {
+          "id": "coach/landfall",
+          "place": "Plymouth",
+          "label": "Minerva needs repairs",
+          "locator": "Book 6 · The Story Thus Far, the storm off the Scillies",
+          "note": "Minerva makes harbour late in December. Daniel plans to continue to London overland and runs into Will Comstock, whom he once taught in England.",
+          "refs": [1],
+          "links": [
+            { "label": "After the pursuit", "hash": "#baroque-cycle-timeline?event=crossing" }
+          ]
+        },
+        {
+          "id": "coach/christmas",
+          "place": "Lostwithiel",
+          "label": "Twelve days with Will",
+          "locator": "Book 6 · The Story Thus Far, the earl’s invitation",
+          "note": "The earl takes Daniel home to his family for Christmas. The pin marks the town near his seat. He persuades his old teacher that there is time for a detour on the way to London.",
+          "refs": [1],
+          "links": []
+        },
         {
           "id": "coach/moor",
           "place": "Dartmoor",
@@ -30,6 +55,225 @@
           "refs": [0],
           "links": [
             { "label": "A balance in silver", "hash": "#baroque-cycle-reckoning?item=balance" }
+          ]
+        },
+        {
+          "id": "coach/windsor",
+          "place": "Windsor",
+          "label": "A bed near Eton",
+          "locator": "Book 6 · Southern England, the market towns",
+          "note": "Market traffic slows the coach. Threader welcomes a chance to call on the local gentry. Daniel has hardly started walking towards Slough when a Fellow of the Royal Society offers him a room.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "coach/london",
+          "place": "London",
+          "label": "The baggage-cart",
+          "locator": "Book 6 · Sunday, 31 January, and the arrival in Crane Court",
+          "note": "After a sermon on the London road Daniel returns to the streets of his youth. At the Royal Society Henry Arlanc helps him down. The blast that follows destroys his luggage.",
+          "refs": [1],
+          "links": [
+            { "label": "The explosion", "hash": "#baroque-cycle-timeline?event=cart" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Downstream on Atalanta",
+      "time": "23 April 1714",
+      "note": "Follow the sloop and the horse-barges out of the crowded Pool. The account keeps cutting back to the Tower, where a very different expedition is getting under way.",
+      "refs": [1],
+      "stops": ["London", "Erith", "Gravesend", "Grain"],
+      "visits": [
+        {
+          "id": "atalanta/alarm",
+          "place": "London",
+          "label": "A very short voyage",
+          "locator": "Book 6 · River Thames, the next morning",
+          "note": "Only one company is called to arms. Daniel takes the first bunk he can find aboard the sloop. On waking he discovers they have made a quarter of a mile from Tower Wharf.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "atalanta/bend",
+          "place": "Erith",
+          "label": "The soldiers on deck",
+          "locator": "Book 6 · River Thames, Long Reach between Erith and Greenhithe",
+          "note": "By the time Daniel comes up they have almost cleared Long Reach. To see over the rail he must get past a company of dragoons. Newton has news of the Muscovite’s interrogation.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "atalanta/barges",
+          "place": "Gravesend",
+          "label": "The horses go ashore",
+          "locator": "Book 6 · Sloop Atalanta, Gravesend",
+          "note": "A crowd collects near the tilt-boat berth. The two barges draw in to unload their horses. Part of the pursuit can now continue by land while the sloop takes the long bend in the river.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "atalanta/creek",
+          "place": "Grain",
+          "label": "Where the mainland ends",
+          "locator": "Book 6 · Sloop Atalanta, the Hope and off the Isle of Grain",
+          "note": "A falling tide exposes banks and creeks. Barnes traces Yantlet Creek on the map and explains how the road from Gravesend runs along the chalk. Shive Tor lies out in the tidal flats.",
+          "refs": [1],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=sloop" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Caroline rides as Charles",
+      "time": "28 July 1714",
+      "note": "Johann and Caroline hope to go east through London to a waiting boat. Eliza has put on a disguise of her own and is drawing attention towards the wrong carriage.",
+      "refs": [2],
+      "stops": ["Leicester Fields", "Monmouth St", "St Giles", "Drury Lane", "Kit-Cat"],
+      "visits": [
+        {
+          "id": "flight/stable",
+          "place": "Leicester Fields",
+          "label": "Two grey horses",
+          "locator": "Book 7 · Monmouth Street, the borrowed geldings",
+          "note": "Johann and Caroline leave the stables of Leicester House while the carriage goes south in view of the watchers in the square. The two riders take the opposite direction.",
+          "refs": [2],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=disguise" }
+          ]
+        },
+        {
+          "id": "flight/wig",
+          "place": "Monmouth St",
+          "label": "The princess in breeches",
+          "locator": "Book 7 · Monmouth Street, the ride north",
+          "note": "Johann calls his companion Charles. The princess cannot keep from looking back down the street. Her unfamiliar wig almost comes off and she has to steady it by hand.",
+          "refs": [2],
+          "links": []
+        },
+        {
+          "id": "flight/riders",
+          "place": "St Giles",
+          "label": "Horsemen from Dyot Street",
+          "locator": "Book 7 · Monmouth Street, the view across Broad St Giles’s",
+          "note": "Caroline thinks she understands why men are following them. In their disguises the pair might pass for messengers taking orders from Eliza to Ravenscar.",
+          "refs": [2],
+          "links": []
+        },
+        {
+          "id": "flight/sword",
+          "place": "Drury Lane",
+          "label": "A cry of recognition",
+          "locator": "Book 7 · Drury Lane, the rider on the chestnut",
+          "note": "Johann has gone into an alley. Someone takes the sword from Caroline’s scabbard and a pursuer shouts out her identity. When she is safely back in the saddle she is riding west.",
+          "refs": [2],
+          "links": []
+        },
+        {
+          "id": "flight/door",
+          "place": "Kit-Cat",
+          "label": "Is Waterhouse here?",
+          "locator": "Book 7 · The end of the pursuit, the waiting sedan chairs",
+          "note": "The pursuers have vanished and a porter opens a door for her. On hearing that she has arrived at the Kit-Cat Clubb she knows at once whom to ask for.",
+          "refs": [2],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "Jack on the running-board",
+      "time": "28 July 1714",
+      "note": "The story returns to Newgate a few minutes earlier. Three men have to fit into a carriage for two. Jack volunteers to take the footman’s place.",
+      "refs": [2],
+      "stops": ["Newgate", "Kit-Cat", "Charing Cross", "Hay Market"],
+      "visits": [
+        {
+          "id": "phaethon/terms",
+          "place": "Newgate",
+          "label": "The third beneficiary",
+          "locator": "Book 7 · The Black Dogg, the farm in Carolina",
+          "note": "Daniel thinks the bargain will cover Jack’s sons. Jack corrects him. Tomba, whom the party met near Acapulco, must have a share as well. The carriage waits in the Press-Yard.",
+          "refs": [2],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=farm" }
+          ]
+        },
+        {
+          "id": "phaethon/club",
+          "place": "Kit-Cat",
+          "label": "Taking the southern road",
+          "locator": "Book 7 · From the Press-Yard, the turn at the Old Bailey",
+          "note": "Bonfires make Holborn a dangerous choice. The driver heads for Fleet Street and the Strand instead. Jack speaks through a grate, commenting on the club as the carriage passes.",
+          "refs": [2],
+          "links": []
+        },
+        {
+          "id": "phaethon/crowd",
+          "place": "Charing Cross",
+          "label": "A pause in the commentary",
+          "locator": "Book 7 · The phaethon, the approach to Cockspur",
+          "note": "Amid the fires and fights Jack falls quiet. The driver gets them into the short street that leads to the fork between Pall Mall and the theatre.",
+          "refs": [2],
+          "links": []
+        },
+        {
+          "id": "phaethon/opera",
+          "place": "Hay Market",
+          "label": "The siege of the opera house",
+          "locator": "Book 7 · The Italian Opera House, Jack jumps",
+          "note": "What first looks like a crowd at the opera begins to look more like a body of militia. The carriage springs up as Jack jumps clear. Newton shouts after him that the deal is unfinished.",
+          "refs": [2],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "Jack goes to Tyburn",
+      "time": "29 October 1714",
+      "note": "Track Jack’s progress from prison on the street sketch. The changes of scene to Westminster follow a separate trial involving coins taken from the Pyx.",
+      "refs": [3],
+      "stops": ["Newgate", "Holborn", "St Giles", "Tyburn"],
+      "visits": [
+        {
+          "id": "sledge/gate",
+          "place": "Newgate",
+          "label": "Behind the portcullis",
+          "locator": "Book 8 · Procession, the gate between Newgate Street and Holborn",
+          "note": "Jack can hear the crowd waiting outside before he can see it. The soldiers between him and the gate block the view. Elsewhere William Ham is asking for his sample of metal.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=jury" }
+          ]
+        },
+        {
+          "id": "sledge/bridge",
+          "place": "Holborn",
+          "label": "The approach to Fleet Ditch",
+          "locator": "Book 8 · Procession, Cow Lane and Hooke’s bridge",
+          "note": "The sledge carries Jack backwards. At the eastern approach to the bridge the procession is within reach of the fishwives. Beyond the ditch the long road opens out between expensive squares.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "sledge/ale",
+          "place": "St Giles",
+          "label": "The last refreshment",
+          "locator": "Book 8 · Procession, the halt at St Giles’s",
+          "note": "The party stops for the customary bowls of ale. This pause in the journey comes just as the other account is following a change in the weight of the metal.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "sledge/birds",
+          "place": "Tyburn",
+          "label": "Three birds",
+          "locator": "Book 8 · Tyburn Cross, the hooded monk",
+          "note": "At the scaffold Jack recognizes Bob under the hood. Two larks and a blackbird carry a message that could scarcely be entrusted to a voice in this crowd. The report of the hanging will reach the jurors.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=larks" }
           ]
         }
       ]

@@ -1,7 +1,13 @@
 {
   "title": "The Confusion",
-  "sources": ["https://spl.overdrive.com/media/55200"],
-  "limits": "Book 5. Eliza tells where the papers were stolen and where they entered the post. The place between them belongs to a separate letter.",
+  "sources": [
+    "https://spl.overdrive.com/media/55200",
+    "Neal Stephenson, The Confusion (2004), Book 5, Dunkerque and the Juvisy letters, Ireland, St-Malo and the Cherbourg correspondence; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified",
+    "Neal Stephenson, The Confusion (2004), Book 5, London and Gresham’s College to Hamburg, Pretzsch, Leipzig, Dunkirk, the Meuse, Herrenhausen, Berlin and Hôtel Arcachon; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified",
+    "Neal Stephenson, The Confusion (2004), Book 4, southern Mogul frontier, Malabar, Japan, the Pacific, Mexico, Qwghlm and the Thames; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified",
+    "Neal Stephenson, The Confusion (2004), Book 4, Throne Room of the Pasha in Algiers, Gulf of Cadiz to Cairo, Ahmadabad and the Surat–Broach road; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified"
+  ],
+  "limits": "Book 5. Eliza tells where the papers were stolen and where they entered the post. The place between them belongs to a separate letter. Read the Bonanza panel back and forth from Algiers. The jump from Cairo to Ahmadabad omits intervening years. Jack and Padraig recall the loss of the prize in India.",
   "routes": [
     {
       "name": "Bob’s letter and Eliza’s account",
@@ -39,6 +45,503 @@
           "refs": [0],
           "links": [
             { "label": "The two books", "hash": "#baroque-cycle-reckoning?item=alternation" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bob with William’s army",
+      "time": "1689–90",
+      "note": "The Ireland chapter looks back from the Shannon. The places in Eliza’s report about stolen papers now have a second story, told by a soldier who had to make the march.",
+      "refs": [1],
+      "stops": ["Dundalk", "Boyne", "Dublin", "Limerick"],
+      "visits": [
+        {
+          "id": "boyne/winter",
+          "place": "Dundalk",
+          "label": "Winter in camp",
+          "locator": "Book 5 · Ireland, William’s arrival in Ulster",
+          "note": "The regiments have spent the winter here. William pauses on the way south to pick them up. The previous autumn Bob had been dictating a letter from this same camp.",
+          "refs": [1],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=dundalk" }
+          ]
+        },
+        {
+          "id": "boyne/ford",
+          "place": "Boyne",
+          "label": "A shot and a diversion",
+          "locator": "Book 5 · Ireland, the ricochet and the crossing",
+          "note": "The ball that hits William has already spent most of its force. A diversion draws James’s men to one crossing while William moves the attack. The mark stands for the battlefield near Oldbridge.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "boyne/stoop",
+          "place": "Dublin",
+          "label": "Teague on a doorstep",
+          "locator": "Book 5 · Ireland, the march south after the battle",
+          "note": "The army leaves piles of abandoned weapons behind it. Amid attacks on Catholic homes Bob looks for a quieter quarter and finds Teague Partry there, smoking on a step.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "boyne/wound",
+          "place": "Limerick",
+          "label": "A winter by the Shannon",
+          "locator": "Book 5 · Ireland, the siege and the south bank",
+          "note": "The regiment stays outside the fortified town. As his scalp heals Bob takes to walking downstream. From the bank he can watch the long approach by water that still lies open to the defenders.",
+          "refs": [1],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "The advance to Aughrim",
+      "time": "May–July 1691",
+      "note": "Follow the Black Torrent Guards from an unsuccessful siege to a crossing of the Shannon far upstream. For Bob the search for a missing household makes the fate of the prisoners personal.",
+      "refs": [1],
+      "stops": ["Limerick", "Mullingar", "Ballymore", "Athlone", "Aughrim"],
+      "visits": [
+        {
+          "id": "ginkel/convoy",
+          "place": "Limerick",
+          "label": "Sails in the estuary",
+          "locator": "Book 5 · Ireland, the French convoy in May",
+          "note": "Small groups on the opposite bank cheer the French ships. Limerick can count on supplies by sea. Before the fortnight is out Bob’s unit will be marching away from the river.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "ginkel/train",
+          "place": "Mullingar",
+          "label": "Rejoining Ginkel",
+          "locator": "Book 5 · Ireland, the withdrawal towards Mullingar",
+          "note": "The troops turn their backs on the west and make for the army assembling in Leinster. Ginkel has the heavy guns brought up from Dublin. The next march will take them back towards the Shannon.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "ginkel/outpost",
+          "place": "Ballymore",
+          "label": "A regiment captured",
+          "locator": "Book 5 · Ireland, the march of 8 June",
+          "note": "Taking a small outpost gives the attackers a prize out of proportion to the fort. One of the best regiments on the Irish side is now in their hands.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "ginkel/bridge",
+          "place": "Athlone",
+          "label": "A bridge in ruins",
+          "locator": "Book 5 · Ireland, 19–30 June and the wool warehouse",
+          "note": "The defenders hold the bridge under bombardment. A ford downstream decides the battle. Bob crosses into the wreckage looking for news of the Crackingtons. The wagons still have to get through.",
+          "refs": [1],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=shannon" }
+          ]
+        },
+        {
+          "id": "ginkel/causeway",
+          "place": "Aughrim",
+          "label": "The castle and the bog",
+          "locator": "Book 5 · Ireland, the charge by Aughrim Castle",
+          "note": "The road into the village runs past the castle. Bob sees colours in the bog and cavalry going in under fire. His own wound leaves him exposed to Upnor and dependent on help to get the boys away.",
+          "refs": [1],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "Eliza and the Golden Mercury",
+      "time": "June 1692",
+      "note": "Eliza makes two calls at the same banking house. Between them a visit to the Royal Society raises a question about what gives one sample of gold extraordinary value.",
+      "refs": [2],
+      "stops": ["London Bridge", "Cornhill", "’Change Alley", "Bishopsgate", "’Change Alley"],
+      "visits": [
+        {
+          "id": "factor/arrival",
+          "place": "London Bridge",
+          "label": "A view through a firebreak",
+          "locator": "Book 5 · London, 4 June New Style / 25 May Old Style",
+          "note": "The break in the houses lets Eliza see that the carriage is on a bridge. The horses pull uphill on the City side. At Nag’s Head Court she comes within sight of the Exchange.",
+          "refs": [2],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=nags" }
+          ]
+        },
+        {
+          "id": "factor/circuit",
+          "place": "Cornhill",
+          "label": "The carriage goes round again",
+          "locator": "Book 5 · London, Ravenscar’s triangular circuit",
+          "note": "The coach has been circling Cornhill, Threadneedle and Bishopsgate. Ravenscar has much to lose if silver falls. News that the invasion has failed makes him anxious to act.",
+          "refs": [2],
+          "links": []
+        },
+        {
+          "id": "factor/pennies",
+          "place": "’Change Alley",
+          "label": "Too much for the coach",
+          "locator": "Book 5 · London, the first visit to the Golden Mercury",
+          "note": "The factor keeps Eliza inside for over an hour. Then the boxes begin to come out. So much newly coined silver goes aboard that the driver protests and Ravenscar calls for another vehicle.",
+          "refs": [2],
+          "links": []
+        },
+        {
+          "id": "factor/alchemy",
+          "place": "Bishopsgate",
+          "label": "Newton’s unusual request",
+          "locator": "Book 5 · Gresham’s College, 10/20 June",
+          "note": "A fortnight has passed in London. Eliza learns that the sample Newton seeks might tell him how the particles of gold hold together. He cannot answer that question by weighing her silver.",
+          "refs": [2],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=solomon" }
+          ]
+        },
+        {
+          "id": "factor/lawyers",
+          "place": "’Change Alley",
+          "label": "Lawyers in place of silver",
+          "locator": "Book 5 · Gresham’s College, an hour later at the banking house",
+          "note": "The office now holds a company of English lawyers. Outside, City men are listening for news of the House of Hacklheber. The fate of bills falling due has become a public question.",
+          "refs": [2],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "Jack comes home",
+      "time": "October 1702",
+      "note": "The last passage of Bonanza takes the brig up the tidal Thames. These are places passed from the deck. Read back down the same reach with Daniel and Isaac twelve years later.",
+      "refs": [3],
+      "stops": ["Dover", "Gravesend", "Erith", "London"],
+      "visits": [
+        {
+          "id": "brig/cliffs",
+          "place": "Dover",
+          "label": "The green downs",
+          "locator": "Book 4 · En Route from Paris to London, the first land in sight",
+          "note": "After events in Paris Jack has been working by instinct. The English cliffs look as strange as anything he saw abroad. The brig turns north to work its way round the coast.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "brig/sands",
+          "place": "Gravesend",
+          "label": "A tide through the wrecks",
+          "locator": "Book 4 · En Route from Paris to London, the estuary",
+          "note": "The vessel turns west and takes advantage of the flood. The sands are strewn with broken ships. It takes a day of careful sailing to work up the estuary.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "brig/reach",
+          "place": "Erith",
+          "label": "The brothers’ horizon",
+          "locator": "Book 4 · En Route from Paris to London, Long Reach",
+          "note": "The settlements here once seemed impossibly far away to Jack, Bob and Dick. Anchored ships reach so much farther down the river now that Jack misjudges the distance to the place where Dick died.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "brig/mint",
+          "place": "London",
+          "label": "Jack the Coiner",
+          "locator": "Book 4 · En Route from Paris to London, the Pool",
+          "note": "After Wapping the lights of the bridge seem faint against the City. Above the sound of the machinery Jack calls out a challenge to the man he takes for Newton on the Tower.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=tower" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The road to the wedding",
+      "time": "1689–90",
+      "note": "Two journeys in the French correspondence turn on the business of the king. Eliza records the decision she makes at Juvisy after a long stay in Lyon.",
+      "refs": [1],
+      "stops": ["Dunkirk", "Lyon", "Juvisy", "Paris", "Versailles"],
+      "visits": [
+        {
+          "id": "chapel/timber",
+          "place": "Dunkirk",
+          "label": "A commission for timber",
+          "locator": "Book 5 · Dunkerque residence, the marquis and the shipyards",
+          "note": "D’Ozoir reminds Eliza where the money went. Since the king’s shipyards need timber she can buy it for the crown. Letters to the Place au Change will back her credit.",
+          "refs": [1],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=dunkerque" }
+          ]
+        },
+        {
+          "id": "chapel/business",
+          "place": "Lyon",
+          "label": "A month away",
+          "locator": "Book 5 · Eliza to Leibniz, late September 1690, the return from Lyon",
+          "note": "In the letter announcing her return to the Île-de-France Eliza reckons the time she has spent here on business at nearly a month. She has been away from Jean-Jacques.",
+          "refs": [1],
+          "links": []
+        },
+        {
+          "id": "chapel/choice",
+          "place": "Juvisy",
+          "label": "Rossignol’s house",
+          "locator": "Book 5 · Eliza to Leibniz, the roads from Juvisy",
+          "note": "On the left bank of the Seine the choice is suddenly concrete. She can go across country to Versailles and the child or follow the river to Paris. She chooses the city.",
+          "refs": [1],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=fork" }
+          ]
+        },
+        {
+          "id": "chapel/wedding",
+          "place": "Paris",
+          "label": "Two ceremonies",
+          "locator": "Book 5 · Eliza’s account of the reception at Hôtel Arcachon",
+          "note": "A report from Cairo makes it necessary to celebrate a funeral. By order of Louis the intended marriage takes place as well. Étienne is now both a duke and Eliza’s husband.",
+          "refs": [1],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=vows" }
+          ]
+        },
+        {
+          "id": "chapel/return",
+          "place": "Versailles",
+          "label": "The carriage home",
+          "locator": "Book 5 · Eliza to Leibniz, the departure of the newlyweds",
+          "note": "The couple drive out from the house in Paris. What Eliza finds on returning to the nursery will bind the fate of her son to a claim on the missing cargo.",
+          "refs": [1],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "Eliza goes after Johann",
+      "time": "March–May 1694",
+      "note": "Start with a letter from the port. By the time Eliza can speak to the man who has kept Johann, sickness has scattered the party that left the river.",
+      "refs": [2],
+      "stops": ["Hamburg", "Pretzsch", "Leipzig"],
+      "visits": [
+        {
+          "id": "saxony/captains",
+          "place": "Hamburg",
+          "label": "A choice of boats",
+          "locator": "Book 5 · Eliza to Rossignol, March 1694",
+          "note": "Rossignol’s letter reaches a household busy interviewing captains and buying provisions. Eliza describes the vessels that descend the Elbe and the changes local boatmen make to them.",
+          "refs": [2],
+          "links": []
+        },
+        {
+          "id": "saxony/landing",
+          "place": "Pretzsch",
+          "label": "A greeting from Adelaide",
+          "locator": "Book 5 · Pretzsch, the landing and the dower-house",
+          "note": "The little girl sees two women waiting and starts waving. The welcome gives way to a medical emergency. Caroline and Adelaide have to be sent on to Leipzig without Eliza.",
+          "refs": [2],
+          "links": []
+        },
+        {
+          "id": "saxony/banker",
+          "place": "Leipzig",
+          "label": "A son and heir",
+          "locator": "Book 5 · Leipzig, House of the Golden Mercury",
+          "note": "The fair town seems smaller on Eliza’s return. Lothar has lost money but insists he still has a son. The boy’s intervention when Yevgeny attacks the banker changes what returning home could mean.",
+          "refs": [2],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=leipzig" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The treasure brig and the Nile",
+      "time": "1689–90",
+      "note": "Begin at the upper left of the Bonanza panel. A proposal made by captives in Algiers ends in a fight for control of wagons in Cairo. The next turn takes the partners out of the Mediterranean.",
+      "refs": [4],
+      "stops": ["Algiers", "Gulf of Cadiz", "Malta", "Rosetta", "Cairo"],
+      "visits": [
+        {
+          "id": "bonanza/floor",
+          "place": "Algiers",
+          "label": "The floor of the Kasba",
+          "locator": "Book 4 · Throne Room of the Pasha, October 1689",
+          "note": "Jack, Dappa and Vrej keep their faces down as the plan is considered. Dappa knows enough Turkish to explain the Pasha’s last words when they reach the street. They can go ahead.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "bonanza/bars",
+          "place": "Gulf of Cadiz",
+          "label": "A coin for comparison",
+          "locator": "Book 4 · The Gulf of Cadiz, the ex-viceroy’s brig",
+          "note": "Jeronimo expects silver. Nasr throws a piece of eight on top of the captured metal. Against the bars the coin makes their colour unmistakable. All the calculations have to be done again.",
+          "refs": [4],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=bars" }
+          ]
+        },
+        {
+          "id": "bonanza/thirteen",
+          "place": "Malta",
+          "label": "What to tell the investor",
+          "locator": "Book 4 · Off Malta, the council on deck",
+          "note": "The Cabal argues over how much to disclose and when. The investor has friends in Egypt. By the time the fleet sails for Alexandria the partners still have a serious difference over their obligations.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "bonanza/jonzac",
+          "place": "Rosetta",
+          "label": "A French escort",
+          "locator": "Book 4 · After Malta, Street of the Wigmakers",
+          "note": "Alexandria would give the French too much power over them. At Rosetta de Jonzac’s dragoons set off along the bank while the galleot proceeds upstream. The winding channel makes keeping pace difficult.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "bonanza/khan",
+          "place": "Cairo",
+          "label": "The burning stables",
+          "locator": "Book 4 · Khan el-Khalili, the duke’s arrival",
+          "note": "The admiral rides in from his barge. Jack has a question for him about Eliza and her mother. Leaving de Jonzac alive to report the answer, the partners have to get the wagons out through barricades.",
+          "refs": [4],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=cairo" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "An estate and a ship",
+      "time": "1693–1700",
+      "note": "The middle row follows Bonanza from right to left. Years pass between sections. Work at an animal hospital, a battle and a grant of land precede the voyage for mercury.",
+      "refs": [4, 3],
+      "stops": ["Ahmadabad", "Broach road", "Teak clearing", "Malabar", "Japan"],
+      "visits": [
+        {
+          "id": "minerva/animals",
+          "place": "Ahmadabad",
+          "label": "Who may feed the animals?",
+          "locator": "Book 4 · Ahmadabad, September 1693",
+          "note": "Jack has found work at an animal hospital. Surendranath explains what governs the care of the creatures there. On the road the survivors will piece together how they lost the gold.",
+          "refs": [4],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=hospital" }
+          ]
+        },
+        {
+          "id": "minerva/elephant",
+          "place": "Broach road",
+          "label": "Mr Foot gives chase",
+          "locator": "Book 4 · The Surat–Broach Road, the oxbow",
+          "note": "Recollections of the pirates off India give way to fighting on land. As the phosphorus catches fire an elephant pursues the enemy instead of returning to the river.",
+          "refs": [4],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=phosphorus" }
+          ]
+        },
+        {
+          "id": "minerva/trees",
+          "place": "Teak clearing",
+          "label": "The king’s estate",
+          "locator": "Book 4 · Southern Fringes of the Mogul Empire, late 1696",
+          "note": "As Jack shows his sons the land under his control, they hear axes. Danny guesses why this particular wood can survive the insects of India. In the clearing the boys begin to see the scale of the enterprise.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=teak" }
+          ]
+        },
+        {
+          "id": "minerva/name",
+          "place": "Malabar",
+          "label": "A bottle of champagne",
+          "locator": "Book 4 · Malabar, the mast and the bowsprit",
+          "note": "The recovery of the great mast is followed by a salute. Jack is about to name the ship when Enoch intervenes. The next Bonanza section jumps ahead to a very different coastline.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=bottle" }
+          ]
+        },
+        {
+          "id": "minerva/flasks",
+          "place": "Japan",
+          "label": "A transfer offshore",
+          "locator": "Book 4 · Japan, May 1700, the cargo barge",
+          "note": "Minerva must remain offshore. The men move flasks between vessels, packing them with straw. A bead escapes across the deck. This is the metal used to separate silver from ore.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=flasks" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Minerva and the silver trade",
+      "time": "1700–02",
+      "note": "The third row carries the story into New Spain and back to the Atlantic. Ship and company part ways inland. The final island is a fictional rendezvous.",
+      "refs": [3],
+      "stops": ["Japan", "Golden Gate", "Port Marqués", "Mexico City", "Guanajuato", "Qwghlm"],
+      "visits": [
+        {
+          "id": "pacific/passage",
+          "place": "Japan",
+          "label": "Ready for the crossing",
+          "locator": "Book 4 · Japan, departure preparations after the transfer",
+          "note": "The crew has to take the weight of its new cargo across the Pacific. In the next section a burial at sea makes the length of that passage painfully apparent.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "pacific/bay",
+          "place": "Golden Gate",
+          "label": "A turn between headlands",
+          "locator": "Book 4 · The Pacific Ocean, ten days after Arlanc’s burial",
+          "note": "Arlanc has died of scurvy. After so much open water the headlands give way to an immense sheltered bay where fresh food can be obtained. The ship can continue south.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=gate" }
+          ]
+        },
+        {
+          "id": "pacific/port",
+          "place": "Port Marqués",
+          "label": "One watch at a time",
+          "locator": "Book 4 · The Pacific Ocean, the anchorage by Acapulco",
+          "note": "The crew may land in turns. The foremast has to be rigged while messages go inland. Edmund de Ath brings the viceroy’s sealed letters to the anchorage from Acapulco.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "pacific/trial",
+          "place": "Mexico City",
+          "label": "A hearing in public",
+          "locator": "Book 4 · Mexico City, New Spain, the auto-da-fé",
+          "note": "The Church and representatives of the crown have assembled. There are men in the city with good financial reasons to help the strangers who brought in the mercury.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=silver" }
+          ]
+        },
+        {
+          "id": "pacific/share",
+          "place": "Guanajuato",
+          "label": "Moseh’s share",
+          "locator": "Book 4 · After Mexico City, the journey north into the mining country",
+          "note": "The mines become smaller as the riders work north. Moseh uses piles of dried beans to show the result of years of reckoning. Jimmy, Danny and Tomba recover silver to pay his share.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "pacific/letter",
+          "place": "Qwghlm",
+          "label": "An untrustworthy letter",
+          "locator": "Book 4 · Qwghlm, the Dutch-hammer and de Gex’s visit",
+          "note": "A letter bearing Eliza’s name lures the ship to the reef. The pilot disappears overboard. In captivity Jack learns how de Gex substituted a forgery for the letter sealed in van Hoek’s chest.",
+          "refs": [3],
+          "links": [
+            { "label": "On the calendar", "hash": "#baroque-cycle-timeline?event=reef" }
           ]
         }
       ]

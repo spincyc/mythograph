@@ -1,139 +1,576 @@
 {
   "chart": "genealogy",
-  "note": "Aegisthus begins with two brothers. Follow the line from the marriage to the son who kills his mother. The Erinyes and Apollo disagree about the very bond that joins them. Their arguments stand below the family beside a picture of the queen’s dream. The table and serpent are emblems.",
+  "note": "Follow the two brothers and the children of the marriage at Argos. The row beneath Orestes groups those who care for him or assist his return. The three divine families below stand apart from the mortal generations. The Erinyes name Leto as Apollo’s mother before Apollo defends the claims of fathers alone. Phoebe gives Apollo an office. The Erinyes and Apollo dispute the maternal bond above them. The table and serpent are emblems. The routes follow arguments and claims on the house. Family details from Smyth’s prefatory Arguments are identified separately.",
   "sources": [
-    "https://www.uh.edu/~cldue/texts/agamemnon.html", "https://www.uh.edu/~cldue/texts/libationbearers.html",
-    "https://kosmossociety.org/eumenides-aeschylus/"
+    "https://www.uh.edu/~cldue/texts/agamemnon.html",
+    "https://www.uh.edu/~cldue/texts/libationbearers.html",
+    "https://kosmossociety.org/eumenides-aeschylus/",
+    "https://www.theoi.com/Text/AeschylusAgamemnon.html",
+    "https://www.theoi.com/Text/AeschylusLibation.html",
+    "https://www.theoi.com/Text/AeschylusEumenides.html"
   ],
-  "cartouche": [700, 59],
+  "cartouche": [700, 57],
   "nodes": [
     {
       "id": "atreus",
       "name": "Atreus",
       "epithet": "Host at the feast",
+      "at": [711, 134],
+      "generation": 0,
       "house": "atreus",
+      "kind": "person",
       "size": 18,
-      "w": 232,
-      "h": 92,
+      "w": 140,
+      "h": 64,
       "major": false,
       "solid": false,
       "locator": "Agamemnon 1583–1611",
-      "refs": [0],
-      "note": "Aegisthus begins with two brothers at odds over power. Atreus drives Thyestes out. On his return, Atreus serves him the flesh of his own children.",
-      "at": [242, 166],
-      "generation": 0
+      "refs": [0, 3],
+      "note": "Aegisthus begins with two brothers at odds over power. Atreus drives Thyestes out. When his brother returns, Atreus serves him the flesh of his own children."
     },
     {
       "id": "thyestes",
       "name": "Thyestes",
       "epithet": "Guest at the feast",
+      "at": [1100, 134],
+      "generation": 0,
       "house": "thyestes",
+      "kind": "person",
       "size": 18,
-      "w": 232,
-      "h": 92,
+      "w": 140,
+      "h": 64,
       "major": false,
       "solid": false,
       "locator": "Agamemnon 1583–1611",
-      "refs": [0],
-      "note": "Thyestes returns as a suppliant. Aegisthus says his father only understands what he has eaten after the meal. He kicks the table and curses the family.",
-      "at": [1158, 166],
-      "generation": 0
+      "refs": [0, 3],
+      "note": "Thyestes returns as a suppliant. Aegisthus says his father only understands what he has eaten after the meal. He kicks the table and curses the family."
     },
     {
       "id": "king",
       "name": "Agamemnon",
       "epithet": "Father of Iphigenia",
+      "at": [851, 307],
+      "generation": 1,
       "house": "atreus",
+      "kind": "person",
       "size": 18,
-      "w": 232,
-      "h": 92,
+      "w": 158,
+      "h": 64,
       "major": false,
       "solid": false,
       "locator": "Agamemnon 183–248, 782–828, 1412–1425",
-      "refs": [0],
-      "note": "The elders tell how the father consented to a sacrifice at Aulis. They stop short of its end. After his return and murder, the queen lays the death of their daughter at his door.",
-      "at": [242, 391],
-      "generation": 1
+      "refs": [0, 3],
+      "note": "The elders tell how the father consented to a sacrifice at Aulis. They stop short of its end. After his return and murder, the queen lays the death of their daughter at his door."
     },
     {
       "id": "mother",
       "name": "Clytaemestra",
       "epithet": "Mother of Orestes",
+      "at": [1060, 307],
+      "generation": 1,
       "house": "queen",
+      "kind": "person",
       "size": 18,
-      "w": 232,
-      "h": 92,
+      "w": 171,
+      "h": 74,
       "major": true,
       "solid": true,
-      "locator": "Agamemnon 1372–1392, 1412–1425 · The Libation Bearers 893–903 · The Eumenides 88–139",
-      "refs": [0, 1, 2],
-      "note": "She claims the blows that killed her husband and invokes her daughter. Facing Orestes, she reminds him of the breast that fed him. Her ghost later calls on the Erinyes to wake.",
-      "at": [700, 391],
-      "generation": 1
+      "locator": "Agamemnon 1372–1392, 1412–1425 · The Libation Bearers 893–903 · The Eumenides 94–139",
+      "refs": [0, 1, 2, 3, 4, 5],
+      "note": "She claims the blows that killed her husband and invokes her daughter. Facing Orestes, she reminds him of the breast that fed him. Her ghost later calls on the Erinyes to wake."
     },
     {
       "id": "aegisthus",
       "name": "Aegisthus",
       "epithet": "Son of the guest",
+      "at": [1269, 307],
+      "generation": 1,
       "house": "thyestes",
+      "kind": "person",
       "size": 18,
-      "w": 232,
-      "h": 92,
+      "w": 158,
+      "h": 64,
       "major": false,
       "solid": false,
-      "locator": "Agamemnon 1583–1611 · The Libation Bearers 838–847, 893–895",
-      "refs": [0, 1],
-      "note": "Exiled as a baby, he claims to have planned Agamemnon’s death to avenge his father’s feast. In the next play a messenger calls him back to the same house. The queen finds him dead.",
-      "at": [1158, 391],
-      "generation": 1
+      "locator": "Agamemnon 1583–1611 · The Libation Bearers 838–847, 875–895",
+      "refs": [0, 1, 3, 4],
+      "note": "Exiled as a baby, he claims to have planned Agamemnon’s death to avenge his father’s feast. In the next play a messenger calls him back to the same house. The queen finds him dead."
     },
     {
       "id": "iphigenia",
       "name": "Iphigenia",
       "epithet": "Daughter at Aulis",
+      "at": [180, 465],
+      "generation": 2,
       "house": "atreus",
+      "kind": "person",
       "size": 18,
-      "w": 232,
-      "h": 92,
+      "w": 198,
+      "h": 64,
       "major": false,
       "solid": false,
-      "locator": "Agamemnon 1412–1425, 1521–1529",
-      "refs": [0],
-      "note": "The queen gives the sacrifice a name. She pictures Iphigenia waiting to embrace the father who killed her.",
-      "at": [242, 622],
-      "generation": 2
+      "locator": "Agamemnon 1412–1425, 1521–1529, 1551–1559 · The Libation Bearers 235–245",
+      "refs": [0, 1, 3, 4],
+      "note": "The queen gives the sacrifice a name. She pictures Iphigenia waiting to embrace the father who killed her. Electra counts her dead sister among the loved ones she must find again in her brother."
     },
     {
       "id": "orestes",
       "name": "Orestes",
       "epithet": "Son on trial",
+      "at": [700, 465],
+      "generation": 2,
       "house": "atreus",
+      "kind": "person",
       "size": 18,
-      "w": 232,
-      "h": 92,
+      "w": 204,
+      "h": 74,
       "major": true,
       "solid": true,
       "locator": "Agamemnon 858–886 · The Libation Bearers 674–690, 893–903 · The Eumenides 582–608, 752",
-      "refs": [0, 1, 2],
-      "note": "His mother explains his absence. He comes back to report his own death. When he hesitates, Pylades recalls Apollo’s command. Orestes admits killing his mother and walks free on a tie.",
-      "at": [700, 622],
-      "generation": 2
+      "refs": [0, 1, 2, 3, 4, 5],
+      "note": "His mother explains his absence. He comes back to report his own death. When he hesitates, Pylades recalls Apollo’s command. Orestes admits killing his mother and walks free on a tie."
     },
     {
       "id": "electra",
       "name": "Electra",
       "epithet": "Sister at the tomb",
+      "at": [1200, 465],
+      "generation": 2,
       "house": "atreus",
+      "kind": "person",
       "size": 18,
-      "w": 232,
-      "h": 92,
+      "w": 198,
+      "h": 64,
       "major": false,
       "solid": false,
-      "locator": "The Libation Bearers 84–123, 169–245",
-      "refs": [1],
-      "note": "How can she offer her mother’s gifts to the father her mother killed? At his tomb a lock of hair and the shape of feet give her reason to hope her brother has returned.",
-      "at": [1158, 622],
-      "generation": 2
+      "locator": "The Libation Bearers 84–123, 169–245, 445–450, 486–488",
+      "refs": [1, 4],
+      "note": "How can she offer her mother’s gifts to the father her mother killed? A lock of hair and the shape of feet suggest her brother has returned. Once shut away to grieve alone, she now promises offerings at the tomb from her own inheritance."
+    },
+    {
+      "id": "aerope",
+      "name": "Aerope",
+      "epithet": "Wife of Atreus",
+      "at": [907, 61],
+      "generation": 0,
+      "house": "atreus",
+      "kind": "person",
+      "size": 18,
+      "w": 132,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon 1178–1197, 1583–1589, Smyth’s note 42 and Argument",
+      "refs": [3],
+      "note": "Cassandra hears a song about the violation of a brother’s bed. Smyth’s note identifies the woman as Aerope and the brother who wronged her husband as Thyestes. Aegisthus begins his story with a struggle over power."
+    },
+    {
+      "id": "children",
+      "name": "The children",
+      "epithet": "Victims at the feast",
+      "at": [1285, 134],
+      "generation": 1,
+      "house": "thyestes",
+      "kind": "lineage",
+      "size": 18,
+      "w": 158,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon 1090–1097, 1214–1222, 1583–1611 · The Libation Bearers 1065–end",
+      "refs": [0, 1, 3, 4],
+      "note": "Cassandra sees children displaying the flesh their father tasted. Aegisthus, the third child, says he went into exile in infancy. The women at the end of the second play count the feast as the first of three disasters."
+    },
+    {
+      "id": "priam",
+      "name": "Priam",
+      "epithet": "King of fallen Troy",
+      "at": [203, 134],
+      "generation": 0,
+      "house": "troy",
+      "kind": "person",
+      "size": 18,
+      "w": 158,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon, Smyth’s Argument and 40–46, 699–715, 1167–1172",
+      "refs": [3],
+      "note": "Smyth names both Paris and Cassandra as Priam’s children. Her father’s sacrifices could not save the towers of the city that sang for her brother’s marriage."
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "epithet": "Guest and bridegroom",
+      "at": [288, 307],
+      "generation": 1,
+      "house": "troy",
+      "kind": "person",
+      "size": 18,
+      "w": 138,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon, Smyth’s Argument and 54–67, 399–408, 699–715",
+      "refs": [3],
+      "note": "The elders call Helen’s companion Alexander and Paris. A guest violates his host’s marriage. The wedding song at Troy becomes the lament for its sons."
+    },
+    {
+      "id": "cassandra",
+      "name": "Cassandra",
+      "epithet": "Captive prophet",
+      "at": [112, 307],
+      "generation": 1,
+      "house": "troy",
+      "kind": "person",
+      "size": 18,
+      "w": 158,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon, Smyth’s Argument and 950–955, 1156–1172, 1202–1214, 1266–1294, 1370–1372",
+      "refs": [3],
+      "note": "Priam’s daughter remembers the Scamander and explains why no one believes her prophecies after she broke her word to Apollo. Enslaved in the victor’s train, she foresees a returning son who will avenge both deaths."
+    },
+    {
+      "id": "helen",
+      "name": "Helen",
+      "epithet": "Bride at Troy",
+      "at": [470, 307],
+      "generation": 1,
+      "house": "queen",
+      "kind": "person",
+      "size": 18,
+      "w": 138,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon, Smyth’s Argument and 399–419, 681–715, 1455–1467",
+      "refs": [3],
+      "note": "Smyth’s introduction calls her Clytaemestra’s sister and makes Zeus her father. The elders picture the husband she leaves and the bridegroom’s family singing at Troy. Clytaemestra objects when the elders lay every death at Helen’s door."
+    },
+    {
+      "id": "menelaus",
+      "name": "Menelaus",
+      "epithet": "The missing king",
+      "at": [658, 307],
+      "generation": 1,
+      "house": "atreus",
+      "kind": "person",
+      "size": 18,
+      "w": 148,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon 40–67, 615–635, 646–680",
+      "refs": [0, 3],
+      "note": "The sons of Atreus share the sceptre and command the fleet. The herald has seen the wreckage of the homeward voyage. He cannot certify whether the younger brother lives or dies."
+    },
+    {
+      "id": "tyndareos",
+      "name": "Tyndareos",
+      "epithet": "The elders name him",
+      "at": [1060, 219],
+      "generation": 0,
+      "house": "queen",
+      "kind": "person",
+      "size": 18,
+      "w": 144,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon 83–103",
+      "refs": [0, 3],
+      "note": "The elders address the queen as his daughter when they ask why she has ordered sacrifices throughout the city."
+    },
+    {
+      "id": "leda",
+      "name": "Leda",
+      "epithet": "The king names her",
+      "at": [894, 219],
+      "generation": 0,
+      "house": "queen",
+      "kind": "person",
+      "size": 18,
+      "w": 144,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon, Smyth’s Argument and 914–930",
+      "refs": [3],
+      "note": "Agamemnon calls his wife Leda’s child as he resists the purple cloths. Smyth’s prefatory account supplies the sisterhood with Helen. The play gives the queen’s paternal and maternal names to different speakers."
+    },
+    {
+      "id": "women",
+      "name": "Libation bearers",
+      "epithet": "Captives in the house",
+      "at": [146, 575],
+      "generation": 2,
+      "house": "household",
+      "kind": "lineage",
+      "size": 18,
+      "w": 190,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Libation Bearers 75–83, 106–123, 719–733, 766–779, 1048–1064",
+      "refs": [1, 4],
+      "note": "Captivity forces them to serve the palace. They tell Electra to pray for an avenger and instruct the nurse to change her message. At the end they question what the fleeing Orestes sees."
+    },
+    {
+      "id": "nurse",
+      "name": "Cilissa",
+      "epithet": "Orestes’ nurse",
+      "at": [390, 575],
+      "generation": 2,
+      "house": "household",
+      "kind": "person",
+      "size": 18,
+      "w": 172,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Libation Bearers 729–779",
+      "refs": [1, 4],
+      "note": "She recalls the infant who could not tell her whether he was thirsty or hungry, the soiled clothes and her double labour as nurse and laundress. She is carrying the queen’s summons when the women stop her."
+    },
+    {
+      "id": "pylades",
+      "name": "Pylades",
+      "epithet": "Companion under oath",
+      "at": [700, 575],
+      "generation": 2,
+      "house": "phocis",
+      "kind": "person",
+      "size": 18,
+      "w": 180,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Libation Bearers, Smyth’s Argument and 1–19, 560–570, 899–903, 929–930",
+      "refs": [4],
+      "note": "Smyth calls him Orestes’ cousin. The plan requires two travellers with a Phocian accent. Pylades speaks at the point of greatest doubt to remind Orestes of their oath and the oracle."
+    },
+    {
+      "id": "strophius",
+      "name": "Strophius",
+      "epithet": "Guardian in Phocis",
+      "at": [994, 575],
+      "generation": 2,
+      "house": "phocis",
+      "kind": "person",
+      "size": 18,
+      "w": 180,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "Agamemnon 858–886 · The Libation Bearers, Smyth’s Argument and 674–690, 912–917",
+      "refs": [3, 4],
+      "note": "The queen names an ally who keeps Orestes safe. Smyth calls the guardian his uncle. The supposed chance meeting with him belongs to the son’s deception. In their last exchange the son calls his absence a sale and the queen demands to see the price."
+    },
+    {
+      "id": "night",
+      "name": "Night",
+      "epithet": "Mother of the accusers",
+      "at": [200, 687],
+      "generation": 0,
+      "house": "night",
+      "kind": "god",
+      "size": 18,
+      "w": 154,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Eumenides 321–327, 415–417, 745, 837–846",
+      "refs": [2, 5],
+      "note": "The Erinyes invoke their own mother when they claim the son for a mother’s blood. When the counting begins, it is Night whom they call to look on."
+    },
+    {
+      "id": "fates",
+      "name": "The Fates",
+      "epithet": "Sisters of the Erinyes",
+      "at": [112, 793],
+      "generation": 1,
+      "house": "night",
+      "kind": "god",
+      "size": 18,
+      "w": 154,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Eumenides 956–967",
+      "refs": [2, 5],
+      "note": "In their prayer for Athenian marriages the Erinyes appeal to the powers who apportion each household’s lot. They explicitly call the Fates sisters born of the same mother."
+    },
+    {
+      "id": "erinyes",
+      "name": "The Erinyes",
+      "epithet": "Avengers of kindred",
+      "at": [302, 793],
+      "generation": 1,
+      "house": "night",
+      "kind": "god",
+      "size": 18,
+      "w": 154,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Eumenides 307–340, 415–423, 599–608, 916–926, 1032–end",
+      "refs": [2, 5],
+      "note": "They name themselves children of Night and describe the pursuit of kindred blood as their allotted task. At the end the escort still calls them children of Night as it welcomes them below."
+    },
+    {
+      "id": "earth",
+      "name": "Earth",
+      "epithet": "First at Delphi",
+      "at": [575, 687],
+      "generation": 0,
+      "house": "earth",
+      "kind": "god",
+      "size": 18,
+      "w": 154,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Eumenides 1–8",
+      "refs": [2, 5],
+      "note": "The Pythia opens her prayer with the first possessor of the oracle. The next two holders of the office are both daughters of Earth."
+    },
+    {
+      "id": "themis",
+      "name": "Themis",
+      "epithet": "Second at Delphi",
+      "at": [490, 793],
+      "generation": 1,
+      "house": "earth",
+      "kind": "god",
+      "size": 18,
+      "w": 154,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Eumenides 1–6",
+      "refs": [2, 5],
+      "note": "She succeeds her mother. The Pythia is careful to say that Themis consented to the transfer that followed."
+    },
+    {
+      "id": "phoebe",
+      "name": "Phoebe",
+      "epithet": "Third at Delphi",
+      "at": [670, 793],
+      "generation": 1,
+      "house": "earth",
+      "kind": "god",
+      "size": 18,
+      "w": 154,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Eumenides 4–8",
+      "refs": [2, 5],
+      "note": "The third prophet gives the seat as a birthday gift. The Pythia hears the giver’s name in the name Phoebus."
+    },
+    {
+      "id": "leto",
+      "name": "Leto",
+      "epithet": "Mother of Apollo",
+      "at": [807, 687],
+      "generation": 0,
+      "house": "olympus",
+      "kind": "god",
+      "size": 18,
+      "w": 154,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Eumenides 307–327, 657–666",
+      "refs": [2, 5],
+      "note": "When they complain to their mother about the god who took their prey, the Erinyes call him Leto’s son. In the courtroom he will argue that only the father counts as a parent."
+    },
+    {
+      "id": "cronus",
+      "name": "Cronus",
+      "epithet": "The father in chains",
+      "at": [1277, 687],
+      "generation": 0,
+      "house": "olympus",
+      "kind": "god",
+      "size": 18,
+      "w": 154,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Eumenides 640–651",
+      "refs": [2, 5],
+      "note": "The Erinyes recall the bondage of Cronus at the hands of his son Zeus. They ask the judges to hear the contradiction in Apollo’s appeal to a father."
+    },
+    {
+      "id": "zeus",
+      "name": "Zeus",
+      "epithet": "Source of the oracle",
+      "at": [1054, 687],
+      "generation": 0,
+      "house": "olympus",
+      "kind": "god",
+      "size": 18,
+      "w": 154,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Eumenides 14–19, 614–624, 640–651",
+      "refs": [2, 5],
+      "note": "Apollo appeals to his father’s authority for the command. The prosecutors ask how that father can favour fathers when he once bound his own. Apollo insists that binding can be undone."
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo",
+      "epithet": "Fourth at Delphi",
+      "at": [866, 793],
+      "generation": 1,
+      "house": "olympus",
+      "kind": "god",
+      "size": 18,
+      "w": 154,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Eumenides 7–19, 88–93, 576–581, 657–666",
+      "refs": [2, 5],
+      "note": "The Pythia credits Phoebe with the gift of the seat and Zeus with the gift of prophecy. Apollo testifies to his own responsibility for the killing and invokes Athena’s birth in defence of Orestes."
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "epithet": "Guide for the flight",
+      "at": [1060, 793],
+      "generation": 1,
+      "house": "olympus",
+      "kind": "god",
+      "size": 18,
+      "w": 154,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Eumenides 88–93",
+      "refs": [2, 5],
+      "note": "Apollo invokes their shared father as he entrusts the suppliant to Hermes. In Smyth’s stage direction the two travellers depart together just before the murdered mother appears."
+    },
+    {
+      "id": "athena",
+      "name": "Athena",
+      "epithet": "Founder of the court",
+      "at": [1263, 793],
+      "generation": 1,
+      "house": "olympus",
+      "kind": "god",
+      "size": 18,
+      "w": 154,
+      "h": 64,
+      "major": false,
+      "solid": false,
+      "locator": "The Eumenides 415–417, 470–489, 681–710, 734–752, 1003–1031",
+      "refs": [2, 5],
+      "note": "She says that no mother bore her and sides with the father. The tied vote releases Orestes. The goddess who appointed the jurors must then lead the escort for the losing side."
     }
   ],
   "unions": [
@@ -141,21 +578,46 @@
       "partners": ["king", "mother"],
       "children": ["iphigenia", "orestes", "electra"],
       "kind": "marriage",
+      "at": [952, 307],
+      "busY": 398,
       "label": "Marriage",
       "pinLabel": true,
       "weight": 3,
       "color": "#21635b",
-      "note": "Agamemnon 855–886, 1412–1425, 1521–1529 · The Libation Bearers 84–123, 225–245 · The queen names their son and their sacrificed child. Electra speaks of both parents at the tomb.",
-      "at": [471, 391],
-      "busY": 506.5
+      "note": "Agamemnon 855–886, 1412–1425, 1521–1529 · The Libation Bearers 84–123, 225–245 · The queen names their son and their sacrificed child. Electra speaks of both parents at the tomb."
     },
     {
       "partners": ["mother", "aegisthus"],
       "kind": "liaison",
       "label": "Lovers",
       "pinLabel": true,
-      "note": "Agamemnon 1625–1630 · The Libation Bearers 893–895, 973–979 · The elders taunt Aegisthus. Orestes pairs the lovers in death.",
-      "at": [929, 391]
+      "note": "Agamemnon 1625–1630 · The Libation Bearers 893–895, 973–979 · The elders taunt Aegisthus. Orestes pairs the lovers in death."
+    },
+    {
+      "partners": ["helen", "menelaus"],
+      "kind": "marriage",
+      "label": "Argos",
+      "pinLabel": true,
+      "note": "Agamemnon, Smyth’s Argument and 399–419 · The elders imagine the husband longing for the wife who sailed away."
+    },
+    {
+      "partners": ["paris", "helen"],
+      "kind": "marriage",
+      "label": "Troy",
+      "pinLabel": true,
+      "note": "Agamemnon 681–715, 1156–1158 · The city sang at their wedding. Cassandra mourns the marriage."
+    },
+    {
+      "partners": ["atreus", "aerope"],
+      "kind": "marriage",
+      "at": [811, 97],
+      "note": "Agamemnon 1178–1197, Smyth’s note 42 · Smyth identifies the wife of Atreus in Cassandra’s account of the oldest wrong in the house."
+    },
+    {
+      "partners": ["aerope", "thyestes"],
+      "kind": "liaison",
+      "at": [997, 97],
+      "note": "Agamemnon 1178–1197, Smyth’s note 42 and Argument · Smyth connects the song of the Furies to the early betrayal by Thyestes."
     }
   ],
   "edges": [
@@ -163,9 +625,9 @@
       "from": "atreus",
       "to": "thyestes",
       "kind": "kin",
+      "note": "Agamemnon 1583–1611 · Aegisthus identifies their kinship.",
       "label": "Brothers",
-      "pinLabel": true,
-      "note": "Agamemnon 1583–1611 · Aegisthus identifies their kinship."
+      "pinLabel": true
     },
     {
       "from": "atreus",
@@ -178,111 +640,253 @@
       "to": "aegisthus",
       "kind": "parent",
       "note": "Agamemnon 1583–1611 · The speaker calls Thyestes his father."
+    },
+    {
+      "from": "thyestes",
+      "to": "children",
+      "kind": "parent",
+      "note": "Agamemnon 1583–1611 · Thyestes learns what he ate. Aegisthus distinguishes himself from the children who died."
+    },
+    {
+      "from": "atreus",
+      "to": "menelaus",
+      "kind": "parent",
+      "note": "Agamemnon 40–46 · The elders name the two sons who went to Troy together."
+    },
+    {
+      "from": "tyndareos",
+      "to": "mother",
+      "kind": "parent",
+      "note": "Agamemnon 83–86 · The queen’s father in the elders’ address."
+    },
+    {
+      "from": "leda",
+      "to": "mother",
+      "kind": "parent",
+      "note": "Agamemnon 914–915 · Her husband addresses her by her mother’s name."
+    },
+    {
+      "from": "priam",
+      "to": "paris",
+      "kind": "parent",
+      "note": "Agamemnon, Smyth’s Argument and 699–715 · Smyth identifies the son of Priam whose wedding brought grief to Troy."
+    },
+    {
+      "from": "priam",
+      "to": "cassandra",
+      "kind": "parent",
+      "note": "Agamemnon, Smyth’s Argument and 1167–1172 · Smyth identifies the father whose sacrifices Cassandra recalls."
+    },
+    {
+      "from": "nurse",
+      "to": "orestes",
+      "kind": "foster",
+      "note": "The Libation Bearers 734–765 · Cilissa took charge of him at birth.",
+      "label": "Nurse",
+      "pinLabel": true
+    },
+    {
+      "from": "strophius",
+      "to": "orestes",
+      "kind": "foster",
+      "note": "Agamemnon 858–886 · The queen explains the boy’s absence.",
+      "label": "Guardian",
+      "pinLabel": true
+    },
+    {
+      "from": "pylades",
+      "to": "orestes",
+      "kind": "bond",
+      "note": "The Libation Bearers 899–903 · Pylades reminds him of their oath."
+    },
+    {
+      "from": "women",
+      "to": "nurse",
+      "kind": "bond",
+      "note": "The Libation Bearers 766–779 · The women ask Cilissa to change the summons.",
+      "label": "Summons",
+      "pinLabel": true
+    },
+    {
+      "from": "night",
+      "to": "erinyes",
+      "kind": "divine",
+      "note": "The Eumenides 321–327, 415–417 · The accusers name their mother."
+    },
+    {
+      "from": "night",
+      "to": "fates",
+      "kind": "divine",
+      "note": "The Eumenides 415–417, 956–967 · The daughters of Night name the Fates as their sisters by the same mother."
+    },
+    {
+      "from": "earth",
+      "to": "themis",
+      "kind": "divine",
+      "note": "The Eumenides 1–4 · Themis takes her mother’s oracular seat."
+    },
+    {
+      "from": "earth",
+      "to": "phoebe",
+      "kind": "divine",
+      "note": "The Eumenides 4–7 · Another daughter of Earth takes the seat with her sister’s consent."
+    },
+    {
+      "from": "phoebe",
+      "to": "apollo",
+      "kind": "bond",
+      "note": "The Eumenides 6–8 · Phoebe gives him the office as a birthday present.",
+      "label": "Gift",
+      "pinLabel": true
+    },
+    {
+      "from": "leto",
+      "to": "apollo",
+      "kind": "divine",
+      "note": "The Eumenides 321–327 · The Erinyes identify Apollo through his mother."
+    },
+    {
+      "from": "cronus",
+      "to": "zeus",
+      "kind": "divine",
+      "note": "The Eumenides 640–644 · The accusers identify the father Zeus bound."
+    },
+    {
+      "from": "zeus",
+      "to": "apollo",
+      "kind": "divine",
+      "note": "The Eumenides 14–19, 614–621 · The prophet claims to speak for his father."
+    },
+    {
+      "from": "zeus",
+      "to": "hermes",
+      "kind": "divine",
+      "note": "The Eumenides 14–19, 88–93 · Apollo calls Hermes his brother by the same father."
+    },
+    {
+      "from": "zeus",
+      "to": "athena",
+      "kind": "divine",
+      "note": "The Eumenides 415–417, 657–666 · Both sides name her as the child of Zeus."
     }
   ],
   "vignettes": [
     {
       "name": "The brothers’ meal",
       "locator": "Agamemnon 1583–1611",
-      "refs": [0],
-      "note": "The feast as Aegisthus remembers it. The serving dishes and the shape of the table are imagined.",
+      "refs": [0, 3],
+      "note": "The feast in the account of Aegisthus. The serving dishes and the shape of the table are imagined.",
       "marks": [
-        { "path": "M623 264.4L630.3 264.4L630.3 306L623 306Z", "fill": "card", "stroke": "pen", "weight": 1.5 },
-        { "path": "M769.7 264.4L777 264.4L777 306L769.7 306Z", "fill": "card", "stroke": "pen", "weight": 1.5 },
-        { "path": "M614.2 258.2L785.8 258.2L785.8 266L614.2 266Z", "fill": "card", "stroke": "pen", "weight": 1.5 },
+        { "path": "M403 145L410 145L410 185L403 185Z", "fill": "card", "stroke": "pen", "weight": 1.5 },
+        { "path": "M544 145L551 145L551 185L544 185Z", "fill": "card", "stroke": "pen", "weight": 1.5 },
+        { "path": "M394.5 139L559.5 139L559.5 146.5L394.5 146.5Z", "fill": "card", "stroke": "pen", "weight": 1.5 },
         {
-          "path": "M648.5 257.6L640.2 243.6L644.4 228L654.8 228L657.9 243.6L651.6 257.6Z",
+          "path": "M427.5 138.5L419.5 125L423.5 110L433.5 110L436.5 125L430.5 138.5Z",
+          "fill": "card",
+          "stroke": "pen",
+          "weight": 1.5
+        },
+        { "path": "M462 138L457 130L497 130L492 138Z", "fill": "card", "stroke": "pen", "weight": 1.5 },
+        {
+          "path": "M463 130L464.9 124L470 119.6L477 118L484 119.6L489.1 124L491 130Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.5
         },
         {
-          "path": "M684.4 257.1L679.2 248.8L720.8 248.8L715.6 257.1Z",
+          "path": "M508.3 123.3L519.6 123.3L517.1 130.8L514.6 133.3L517.1 138.3L510.8 138.3L513.3 133.3L510.8 130.8Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.5
         },
         {
-          "path": "M685.4 248.8L687.4 242.6L692.7 238L700 236.3L707.3 238L712.6 242.6L714.6 248.8Z",
+          "path": "M531.4 123.3L542.7 123.3L540.2 130.8L537.7 133.3L540.2 138.3L533.9 138.3L536.4 133.3L533.9 130.8Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.5
         },
-        {
-          "path": "M732.6 241.8L744.3 241.8L741.7 249.6L739.1 252.2L741.7 257.4L735.2 257.4L737.8 252.2L735.2 249.6Z",
-          "fill": "card",
-          "stroke": "pen",
-          "weight": 1.5
-        },
-        {
-          "path": "M756.6 241.8L768.3 241.8L765.7 249.6L763.1 252.2L765.7 257.4L759.2 257.4L761.8 252.2L759.2 249.6Z",
-          "fill": "card",
-          "stroke": "pen",
-          "weight": 1.5
-        },
-        { "text": "Atreus serves", "at": [500, 263], "size": 23, "italic": false },
-        { "text": "his brother’s children.", "at": [500, 294], "size": 21, "italic": true },
-        { "text": "Thyestes eats", "at": [900, 263], "size": 23, "italic": false },
-        { "text": "before he knows.", "at": [900, 294], "size": 21, "italic": true }
+        { "text": "Atreus serves the children.", "at": [467, 91], "size": 20, "italic": false },
+        { "text": "Thyestes eats before he knows.", "at": [477, 220], "size": 19, "italic": true }
       ]
     },
     {
       "name": "Two avengers",
       "locator": "Agamemnon 1372–1425, 1583–1611",
-      "refs": [0],
+      "refs": [0, 3],
       "note": "Clytaemestra claims the deed for her daughter. Aegisthus claims the plan for his father.",
       "marks": [
-        { "text": "Clytaemestra avenges Iphigenia.", "at": [239, 486], "size": 21, "italic": true },
-        { "text": "Aegisthus avenges Thyestes.", "at": [1128, 486], "size": 21, "italic": true }
+        { "text": "Clytaemestra avenges Iphigenia.", "at": [356, 379], "size": 21, "italic": true },
+        { "text": "Aegisthus avenges Thyestes.", "at": [1160, 379], "size": 21, "italic": true }
       ]
     },
     {
       "name": "The child in the dream",
       "locator": "The Libation Bearers 525–550, 925–930",
-      "refs": [1],
+      "refs": [1, 4],
       "note": "The queen dreams that she nurses a snake. Orestes sees himself in the creature. His mother recognises it too.",
       "marks": [
         {
-          "path": "M608.6 820.1L612.1 818.3L616.9 815.5L622.7 812.3L629.3 809.4L636.5 807.2L644 806.3L649.9 806.9L655.9 808.5L662.1 810.6L668.5 813.1L675.1 815.6L681.9 817.8L688.9 819.5L696.3 820.4L702.1 820.6L708.8 820.6L715.9 820.3L723.3 819.9L730.9 819.4L738.3 818.7L745.4 817.8L752.1 816.8L758 815.7L763 814.6L766.4 813.5L773.2 809.6L775.6 805.7L775.3 802.8L771.5 799.5L769 798.8L764.2 797.8L758.1 797L751.1 796.3L743.6 795.6L735.7 794.9L727.9 794.1L720.3 793.1L713.4 791.8L707.2 790.1L699.7 787.3L692.7 783.9L686.1 780.2L680.2 776.2L675.2 772L671 767.3L668 761.6L667.3 753.5L669.9 745.4L674.4 738.3L680.1 732.1L686.6 727.1L693.5 724.1L701.3 722.3L709.3 721.2L716.9 720.5L723.1 720L727.3 719.5L728.7 734.5L724.1 734.8L717.8 735L710.7 735.4L703.6 736.2L697.5 737.3L693.4 738.9L689.1 742.1L684.7 746.5L681.5 751.2L679.9 755.3L680 758.4L681.1 760.3L683.7 763.4L687.5 766.9L692.3 770.5L698 773.9L704.2 777.1L710.8 779.9L715.9 781.4L722.1 782.8L729.2 784L736.8 785L744.6 785.9L752.2 786.8L759.4 787.8L765.9 788.9L771.5 790.3L776.5 792.5L782.8 799L783.5 807.9L778.4 815.5L769.6 820.5L764.7 821.8L759.3 822.8L753.1 823.8L746.2 824.5L738.9 825.2L731.3 825.7L723.6 826L716.1 826.2L708.8 826.2L702 826L695.7 825.6L687.9 824.4L680.5 822.3L673.5 819.8L666.9 817L660.6 814.4L654.7 812.1L649.2 810.4L644 809.7L637.1 810.2L630.3 812.1L623.8 814.8L618 817.7L613.1 820.2L609.4 821.9Z",
+          "path": "M1156 591.6L1158.5 590.3L1161.8 588.4L1165.9 586.1L1170.5 584.1L1175.5 582.5L1180.8 581.9L1184.9 582.3L1189.1 583.4L1193.5 584.9L1197.9 586.7L1202.6 588.4L1207.3 590L1212.2 591.2L1217.4 591.8L1221.5 591.9L1226.1 591.9L1231.1 591.7L1236.3 591.5L1241.6 591.1L1246.8 590.6L1251.8 590L1256.5 589.3L1260.6 588.5L1264.1 587.7L1266.5 587L1271.2 584.2L1272.9 581.5L1272.7 579.5L1270 577.1L1268.3 576.7L1265 576L1260.7 575.4L1255.8 574.9L1250.5 574.4L1245 573.9L1239.5 573.4L1234.2 572.7L1229.4 571.8L1225 570.6L1219.8 568.6L1214.9 566.3L1210.3 563.7L1206.2 560.9L1202.6 557.9L1199.7 554.6L1197.6 550.6L1197.1 544.9L1198.9 539.3L1202.1 534.3L1206.1 530L1210.6 526.5L1215.4 524.4L1220.9 523.1L1226.5 522.3L1231.8 521.9L1236.2 521.5L1239.1 521.2L1240.1 531.6L1236.9 531.8L1232.5 532L1227.5 532.3L1222.5 532.8L1218.3 533.6L1215.4 534.7L1212.3 536.9L1209.3 540L1207 543.4L1205.9 546.2L1206 548.4L1206.8 549.7L1208.6 551.9L1211.2 554.4L1214.6 556.8L1218.6 559.3L1223 561.5L1227.6 563.4L1231.1 564.5L1235.5 565.5L1240.4 566.3L1245.8 567L1251.2 567.6L1256.5 568.3L1261.6 569L1266.1 569.7L1270 570.7L1273.6 572.3L1277.9 576.8L1278.4 583L1274.9 588.4L1268.7 591.8L1265.3 592.8L1261.5 593.5L1257.2 594.1L1252.4 594.7L1247.2 595.1L1241.9 595.5L1236.5 595.7L1231.2 595.9L1226.1 595.9L1221.4 595.7L1217 595.4L1211.6 594.6L1206.4 593.1L1201.5 591.4L1196.8 589.4L1192.5 587.6L1188.3 586L1184.4 584.8L1180.8 584.3L1176 584.7L1171.2 586L1166.7 587.8L1162.6 589.9L1159.2 591.7L1156.6 592.8Z",
           "fill": "trim",
           "stroke": "pen",
           "weight": 1.5
         },
-        { "path": "M722 717L752 719L767 730L749 736L724 735Z", "fill": "trim", "stroke": "pen", "weight": 1.5 },
         {
-          "path": "M746 726L745.7 727.3L744.9 728.3L743.7 728.9L742.3 728.9L741.1 728.3L740.3 727.3L740 726L740.3 724.7L741.1 723.7L742.3 723.1L743.7 723.1L744.9 723.7L745.7 724.7Z",
+          "path": "M1235.4 519.4L1256.4 520.8L1266.9 528.5L1254.3 532.7L1236.8 532Z",
+          "fill": "trim",
+          "stroke": "pen",
+          "weight": 1.5
+        },
+        {
+          "path": "M1252.5 526L1252.3 527.1L1251.6 528L1250.6 528.4L1249.4 528.4L1248.4 528L1247.7 527.1L1247.5 526L1247.7 524.9L1248.4 524L1249.4 523.6L1250.6 523.6L1251.6 524L1252.3 524.9Z",
           "fill": "paper"
         },
-        { "text": "The child in the dream", "at": [700, 870], "size": 25, "italic": false },
-        { "text": "She nursed a serpent.", "at": [700, 901], "size": 21, "italic": true }
+        { "text": "She nursed a serpent.", "at": [1220, 619], "size": 19, "italic": true }
       ]
     },
     {
       "name": "The Erinyes on kinship",
       "locator": "The Eumenides 599–608",
-      "refs": [2],
+      "refs": [2, 5],
       "note": "The Erinyes pursue the son because he shares his mother’s blood. A husband stands outside that bond.",
       "marks": [
-        { "text": "The Erinyes", "at": [274, 775], "size": 32, "italic": false },
-        { "text": "A son shares his mother’s blood.", "at": [274, 826], "size": 23, "italic": true },
-        { "text": "Her husband does not.", "at": [274, 858], "size": 23, "italic": true }
+        { "text": "The Erinyes on kinship", "at": [224, 861], "size": 23, "italic": false },
+        { "text": "A son shares his mother’s blood.", "at": [224, 890], "size": 19, "italic": true },
+        { "text": "Her husband does not.", "at": [224, 913], "size": 19, "italic": true }
+      ]
+    },
+    {
+      "name": "The seat at Delphi",
+      "locator": "The Eumenides 1–19",
+      "refs": [2, 5],
+      "note": "Earth and her daughters hold office in turn. Apollo gets the seat from Phoebe and the power of prophecy from his father.",
+      "marks": [
+        { "text": "The gift of an oracle", "at": [685, 861], "size": 23, "italic": false },
+        { "text": "Phoebe gives Apollo the seat.", "at": [685, 890], "size": 19, "italic": true },
+        { "text": "Zeus gives him his voice.", "at": [685, 913], "size": 19, "italic": true }
       ]
     },
     {
       "name": "Apollo on kinship",
       "locator": "The Eumenides 657–666",
-      "refs": [2],
+      "refs": [2, 5],
       "note": "Apollo invokes the birth of Athena to argue for the father’s exclusive claim. His plea leaves the descent above intact.",
       "marks": [
-        { "text": "Apollo", "at": [1126, 775], "size": 32, "italic": false },
-        { "text": "Only the father begets.", "at": [1126, 826], "size": 23, "italic": true },
-        { "text": "The mother tends the seed.", "at": [1126, 858], "size": 23, "italic": true }
+        { "text": "Apollo on kinship", "at": [1127, 861], "size": 23, "italic": false },
+        { "text": "Only the father begets.", "at": [1127, 890], "size": 19, "italic": true },
+        { "text": "The mother tends the seed.", "at": [1127, 913], "size": 19, "italic": true }
       ]
     }
   ],
   "houses": [
     { "id": "atreus", "name": "Atreus", "color": "#21635b" },
     { "id": "queen", "name": "Clytaemestra", "color": "#9d3928" },
-    { "id": "thyestes", "name": "Thyestes", "color": "#96581e" }
+    { "id": "thyestes", "name": "Thyestes", "color": "#96581e" },
+    { "id": "troy", "name": "Priam", "color": "#5a3f72" },
+    { "id": "household", "name": "Household", "color": "#74553d" },
+    { "id": "phocis", "name": "Phocis", "color": "#5a692c" },
+    { "id": "night", "name": "Night", "color": "#313755" },
+    { "id": "earth", "name": "Earth", "color": "#455e3c" },
+    { "id": "olympus", "name": "Zeus", "color": "#2e6385" }
   ]
 }

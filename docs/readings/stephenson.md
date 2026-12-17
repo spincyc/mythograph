@@ -103,7 +103,7 @@ Checks [1 qualify · partial](../../research/verification-v7/stephenson.md#baroq
 
 **Why can we time Enoch’s arrival on Boston Common to the second but have to puzzle out the year he reached Grantham?**
 
-In the preview, Ben and Godfrey’s apple fight prompts Enoch’s recollection. Ben estimates the mid-1650s before a section heading supplies 1655. Jack and Eliza’s 1683 meeting in Vienna still relies on a reader chronology.
+Ben and Godfrey’s apple fight prompts Enoch’s recollection. Ben works out the decade before the heading gives the year. Another journey begins outside Vienna in September 1683 when Jack pursues an ostrich and finds Eliza.
 
 **Records** · Nest three books within the 2003 volume. Give each scene a reading position and each date a speaker or heading, precision and source.
 
@@ -122,7 +122,7 @@ Checks [2 qualify · partial](../../research/verification-v7/stephenson.md#baroq
 
 **Why does Bob’s September letter come after Jack wakes in October?**
 
-Both strands span 1689–1702. The sample confirms Bob dictates his letter in Dundalk on 6 September 1689. Eliza reports the Dublin theft and Belfast posting. Bonanza anticipates silver. Only summaries and criticism attest the later discovery of gold.
+Jack wakes in October 1689. Bob’s letter takes the reader back to 6 September in Dundalk. Eliza distinguishes the theft in Dublin from the posting in Belfast. Later a piece of eight laid on a bar reveals what the captives have actually won.
 
 **Records** · Index each block by printed position and internal book. Link dated scenes to separate claims about papers or cargo, recording speaker and source.
 
@@ -141,7 +141,7 @@ Checks [3 qualify · indirect](../../research/verification-v7/stephenson.md#baro
 
 **How could wool pay a London rent without wagons full of pennies?**
 
-In the Book 6 preview Daniel sees Threader exchange papers and imagines settling debts by correspondence. Only criticism places Daniel’s and Newton’s knowledge of interference before the Trial of the Pyx. The gold’s behaviour remains disputed.
+Daniel watches Threader exchange papers and imagines how correspondents might settle debts. In Newgate, Jack warns Daniel and Newton about the sample coins. The Trial of the Pyx gives Threader a surprising weight to announce.
 
 **Records** · Nest books 6–8 in volume three. Attach each observation, discarded guess and proposed transaction to its speaker, passage and reading order.
 

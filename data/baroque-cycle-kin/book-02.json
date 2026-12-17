@@ -1,6 +1,168 @@
 {
   "title": "The Confusion",
-  "sources": ["https://en.wikipedia.org/wiki/The_Confusion"],
-  "limits": "Book 5. The Arcachon family and the child’s parentage follow the plot synopsis. The public opening stops short of the abduction.",
-  "routes": []
+  "sources": [
+    "Neal Stephenson, The Confusion (2004), Book 4, Throne Room of the Pasha in Algiers, Gulf of Cadiz to Cairo, Ahmadabad and the Surat–Broach road; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified",
+    "Neal Stephenson, The Confusion (2004), Book 5, Dunkerque and the Juvisy letters, Ireland, St-Malo and the Cherbourg correspondence; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified",
+    "Neal Stephenson, The Confusion (2004), Book 5, London and Gresham’s College to Hamburg, Pretzsch, Leipzig, Dunkirk, the Meuse, Herrenhausen, Berlin and Hôtel Arcachon; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified",
+    "Neal Stephenson, The Confusion (2004), Book 4, southern Mogul frontier, Malabar, Japan, the Pacific, Mexico, Qwghlm and the Thames; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified",
+    "Neal Stephenson, Quicksilver (2003), Book 3, Huygens’s dinner, Eliza’s letters and Rhine journal, December 1688 in London and the Bishopsgate operation; checked against an unofficial English transcription identifying PerfectBound 0-06-074831-1, edition unverified"
+  ],
+  "limits": "The boy’s father, foster parent and godfather hold three different positions. The April demand recalls the abduction. The boy’s own conduct at Leipzig changes what Eliza can do.",
+  "routes": [
+    {
+      "name": "Who inherits after Cairo?",
+      "time": "1690–94",
+      "refs": [0, 1, 2, 4],
+      "note": "Follow the ducal title to France and the kidnapped child to Saxony. In Leipzig a ruined banker can still name his heir.",
+      "stops": ["The elder duke", "Étienne", "Eliza", "Rossignol", "The stolen child", "Lothar von Hacklheber"],
+      "visits": [
+        {
+          "id": "inheritance/elder",
+          "place": "The elder duke",
+          "label": "Louis-François",
+          "refs": [0, 1, 2, 4],
+          "locator": "Book 4 · Cairo, Khan el-Khalili",
+          "note": "Jack’s blow finishes the admiral. De Jonzac survives to report it, making the deed a message to someone in France."
+        },
+        {
+          "id": "inheritance/etienne",
+          "place": "Étienne",
+          "label": "The younger duke",
+          "refs": [0, 1, 2, 4],
+          "locator": "Book 5 · Hôtel Arcachon, return of the admiral",
+          "note": "The son’s relief at the return of his father lasts only until the party learns what has actually come home."
+        },
+        {
+          "id": "inheritance/eliza",
+          "place": "Eliza",
+          "label": "Duchess d’Arcachon",
+          "refs": [0, 1, 2, 4],
+          "locator": "Book 5 · Hôtel Arcachon, royal orders",
+          "note": "Louis prescribes a funeral followed by a wedding. The new duchess leaves for Versailles by carriage."
+        },
+        {
+          "id": "inheritance/rossignol",
+          "place": "Rossignol",
+          "label": "Bonaventure",
+          "refs": [0, 1, 2, 4],
+          "locator": "Book 3 · The Hague, August letter to Leibniz",
+          "note": "Look back at Eliza’s earlier account of the Rhine encounter to see why the marriage cannot settle the question of paternity."
+        },
+        {
+          "id": "inheritance/child",
+          "place": "The stolen child",
+          "label": "Johann",
+          "refs": [0, 1, 2, 4],
+          "locator": "Book 5 · Eliza to Lothar, 12 April 1692",
+          "note": "A letter recalling the empty cradle asks for a supervised visit. The boy is already a bargaining counter for the gold."
+        },
+        {
+          "id": "inheritance/lothar",
+          "place": "Lothar von Hacklheber",
+          "label": "Banker in Leipzig",
+          "refs": [0, 1, 2, 4],
+          "locator": "Book 5 · Leipzig, May 1694",
+          "note": "Lothar says Johann would be losing his home if removed. The boy’s intervention when Yevgeny attacks proves how deep the attachment runs."
+        }
+      ]
+    },
+    {
+      "name": "Who gets the two duchies?",
+      "time": "1692–97",
+      "refs": [1, 2],
+      "note": "Eliza’s account of her children and the reply to Sophie at Herrenhausen give different answers as time passes. Follow the line of succession within the French household.",
+      "stops": ["Étienne", "Lucien", "Eliza", "Adelaide", "Louis"],
+      "visits": [
+        {
+          "id": "duchies/etienne",
+          "place": "Étienne",
+          "label": "The younger duke",
+          "refs": [1, 2],
+          "locator": "Book 5 · St-Malo, the hay-rick",
+          "note": "Eliza tells Bob how the duke counts her children. The boy born before their marriage has no place at all in her husband’s reckoning."
+        },
+        {
+          "id": "duchies/lucien",
+          "place": "Lucien",
+          "label": "Son of the duke",
+          "refs": [1, 2],
+          "locator": "Book 5 · St-Malo, the château",
+          "note": "The infant arrives with his parents and their household. Two years later the account of the journey to Leipzig brings news of his death."
+        },
+        {
+          "id": "duchies/eliza",
+          "place": "Eliza",
+          "label": "Duchess d’Arcachon",
+          "refs": [1, 2],
+          "locator": "Book 5 · Hamburg, Eliza to Rossignol, March 1694",
+          "note": "Talk of good fortune exasperates Eliza. She asks Rossignol if he has forgotten the child she lost in St-Malo the previous winter."
+        },
+        {
+          "id": "duchies/adelaide",
+          "place": "Adelaide",
+          "label": "Eliza’s daughter",
+          "refs": [1, 2],
+          "locator": "Book 5 · Pretzsch, the dower-house",
+          "note": "Illness overtakes the household. The little girl and Princess Caroline have to be sent away to Leipzig."
+        },
+        {
+          "id": "duchies/louis",
+          "place": "Louis",
+          "label": "Two duchies",
+          "refs": [1, 2],
+          "locator": "Book 5 · Herrenhausen Palace, August 1697",
+          "note": "Sophie already knows about the boy who follows her banker. The child who now stands to inherit Arcachon and Qwghlm is a younger son."
+        }
+      ]
+    },
+    {
+      "name": "A legacy for two sons",
+      "time": "1691–1702",
+      "refs": [1, 2, 3],
+      "note": "Two brothers each have a claim on the boys’ loyalty. Bob looks after them in Europe. By the return to Qwghlm, they are defending their father at sea.",
+      "stops": ["Abigail Frome", "Bob Shaftoe", "Jack Shaftoe", "Jimmy Shaftoe", "Danny Shaftoe"],
+      "visits": [
+        {
+          "id": "brothers/abigail",
+          "place": "Abigail Frome",
+          "label": "Meuse valley",
+          "refs": [1, 2, 3],
+          "locator": "Book 5 · Dunkirk, March 1696",
+          "note": "Daniel brings news that could release Abigail. Eliza explains how responsibility for the boys has limited Bob’s freedom to act."
+        },
+        {
+          "id": "brothers/bob",
+          "place": "Bob Shaftoe",
+          "label": "Sergeant",
+          "refs": [1, 2, 3],
+          "locator": "Book 5 · Ireland, after the crossing at Athlone",
+          "note": "Jack’s sons have entered regimental life with their uncle. Bob’s anxiety about relatives on the other side of the river complicates the victory."
+        },
+        {
+          "id": "brothers/jack",
+          "place": "Jack Shaftoe",
+          "label": "The Coiner",
+          "refs": [1, 2, 3],
+          "locator": "Book 4 · Southern Fringes of the Mogul Empire",
+          "note": "To his surprise the boys listen closely as he explains the dangers of attending court. He talks them through his estate."
+        },
+        {
+          "id": "brothers/jimmy",
+          "place": "Jimmy Shaftoe",
+          "label": "Twin · swivel gun",
+          "refs": [1, 2, 3],
+          "locator": "Book 4 · Qwghlm, Minerva on the reef",
+          "note": "The gun is loaded and the torch lit. Jimmy waits for his father’s word before opening fire."
+        },
+        {
+          "id": "brothers/danny",
+          "place": "Danny Shaftoe",
+          "label": "Twin · watered steel",
+          "refs": [1, 2, 3],
+          "locator": "Book 4 · Qwghlm, French boats closing",
+          "note": "Danny trains a second gun on the boats. His father’s decision binds the sons as well as the crew."
+        }
+      ]
+    }
+  ]
 }

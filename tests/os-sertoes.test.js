@@ -57,6 +57,43 @@ test("The mission reaches the square and the September party sees it from the ha
   }
 });
 
+test("The campaigns have different limits and the June advances converge on Favela", () => {
+  const route = id => street.books[0].routes.find(r => r.visits[0].id.startsWith(id + "/"));
+  assert.equal(route("pires").stops.at(-1), "Uauá");
+  assert.equal(route("febronio").stops.at(-1), "Tabuleirinhos");
+  assert.equal(route("pursuit").stops.at(-1), "Monte Santo");
+  assert.equal(route("cesar").stops.at(-1), "Canudos");
+  assert.ok(route("oscar").stops.includes("Juá"));
+  assert.ok(route("savaget").stops.includes("Cocorobó"));
+  for (const id of ["oscar", "savaget"]) assert.equal(route(id).stops.at(-1), "Favela");
+  assert.ok(street.passages.some(p => p.from === "Massete" && p.to === "Canudos" && p.break && !p.via));
+  for (const route of street.books[0].routes) {
+    for (const v of route.visits) assert.ok(v.locator && v.refs.length, v.id);
+  }
+});
+
+test("The second column and the story of the gun raid both turn the clock back", () => {
+  const { events, links } = days.geography;
+  const event = id => events.find(e => e.id === id);
+  for (const [earlier, later] of [["scouts", "trapped"], ["matadeira", "july"]]) {
+    assert.ok(event(earlier).t < event(later).t);
+    assert.ok(event(earlier).readingOrder > event(later).readingOrder);
+  }
+  assert.ok(links.some(l => l.from === "message" && l.to === "join" && l.kind === "convergence"));
+  assert.ok(links.some(l => l.from === "claims" && l.to === "matadeira" && l.kind === "retrograde"));
+  assert.ok(event("nation").readingOrder > event("skull").readingOrder);
+});
+
+test("The long return and the Fourth Infantry approach the square separately", () => {
+  const { samples, legs } = road.geography.spec;
+  const sequence = id => samples.filter(s => s.travelerId === id).map(s => s.id);
+  assert.ok(!legs.some(l => l.from === "fragment"));
+  assert.deepEqual(sequence("detour"), ["corridor", "yards", "fork", "forge", "ditch", "old", "cross", "height"]);
+  assert.deepEqual(sequence("fourth"), ["signal", "bank", "entrance", "blocks"]);
+  assert.match(samples.find(s => s.id === "old").locator, /Últimos Dias IV/);
+  assert.match(samples.find(s => s.id === "entrance").locator, /Últimos Dias V/);
+});
+
 test("All three Os Sertões plates fit their publication limits", () => {
   for (const world of [street, days, road]) {
     assert.ok(Buffer.byteLength(renderThumbSVG(world)) < plateLimit(world), world.id);

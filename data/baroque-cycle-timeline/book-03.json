@@ -1,13 +1,292 @@
 {
   "title": "The System of the World",
-  "sources": ["https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle"],
-  "limits": "The sheep graze beside Daniel before the forest on 27 January. Their appearance has no separate date in this passage.",
+  "sources": [
+    "Neal Stephenson, The System of the World (2004), Book 6, The Story Thus Far, the coach’s arrival, the explosions, Atalanta and the White Tower; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified",
+    "https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle",
+    "Neal Stephenson, The System of the World (2004), Book 7, the Hanover succession, Mr Arlanc’s evidence, Monmouth Street, the Black Dogg and the Walbrook; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified",
+    "Neal Stephenson, The System of the World (2004), Book 8, Jack’s custody, the Trial of the Pyx and the Tyburn procession; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified",
+    "Neal Stephenson, The System of the World (2004), Book 8 and Epilogs, Johann’s visit, the Shaftoes and the fate of Daniel’s project; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified"
+  ],
+  "limits": "The Hanover section pairs an English and a Continental date. The epilogs after Hanover are arranged as printed. Their exact dates and relative order remain open.",
   "routes": [
     {
-      "name": "The coach to Woodstock",
-      "stops": ["A coach in the wind", "Before cockcrow", "The turn to Woodstock"],
-      "refs": [0],
-      "note": "The sheep graze beside Daniel before the forest on 27 January. Their appearance has no separate date in this passage."
+      "name": "Solomon’s Gold",
+      "time": "Book 6",
+      "note": "The last voyage comes ashore in Devon. Follow the search for the source of a fire until the trail leads away from the most important chest in London.",
+      "refs": [0, 1],
+      "stops": [
+        "Plymouth landfall",
+        "A coach in the wind",
+        "Before cockcrow",
+        "The turn to Woodstock",
+        "The luggage erupts",
+        "Fire at Orney’s",
+        "The watchman’s trail",
+        "Out on Atalanta",
+        "Jack opens the Pyx",
+        "A figure on a spring"
+      ],
+      "visits": [
+        {
+          "id": "book-6/crossing",
+          "place": "Plymouth landfall",
+          "label": "Dec 1713",
+          "locator": "Book 6 · The Story Thus Far, Minerva’s repairs",
+          "refs": [0],
+          "note": "The summary resolves the naval danger suspended at the end of the first internal book. A stay with Will in the West Country will delay Daniel’s business in town."
+        },
+        {
+          "id": "book-6/moor",
+          "place": "A coach in the wind",
+          "label": "15 Jan 1714",
+          "locator": "Book 6 · Dartmoor, the Stannary Court",
+          "refs": [1],
+          "note": "Count the generations between the boy at Epsom and the earl beside the engineer. Daniel will see the working machine only in the epilogs."
+        },
+        {
+          "id": "book-6/pickup",
+          "place": "Before cockcrow",
+          "label": "16 Jan 1714",
+          "locator": "Book 6 · Southern England, first paragraph",
+          "refs": [1],
+          "note": "The coach is bound for London but has many other calls to make. The date attaches to the recollection of the start from the inn."
+        },
+        {
+          "id": "book-6/woodstock",
+          "place": "The turn to Woodstock",
+          "label": "27 Jan 1714",
+          "locator": "Book 6 · Southern England, the forest",
+          "refs": [1],
+          "note": "The scraps themselves are still unread. What the passengers see on the lawns is the beginning of an explanation Daniel supplies for himself."
+        },
+        {
+          "id": "book-6/cart",
+          "place": "The luggage erupts",
+          "label": "Winter 1714",
+          "locator": "Book 6 · Arrival in Crane Court, the baggage-cart",
+          "refs": [0],
+          "note": "Threader backs the request with an offer to pay. The chair gives the investigators a trail to follow, though it may be a deliberate distraction."
+        },
+        {
+          "id": "book-6/yard",
+          "place": "Fire at Orney’s",
+          "label": "12 Mar 1714",
+          "locator": "Book 6 · Rotherhithe, Kikin’s note and the bilge",
+          "refs": [0],
+          "note": "The test would connect a fire on the river with the wreck of a London cart. It is still Daniel’s hypothesis when he proposes looking in the bilge."
+        },
+        {
+          "id": "book-6/watch",
+          "place": "The watchman’s trail",
+          "label": "Apr 1714",
+          "locator": "Book 6 · Early April, Orney reports Pinewood’s pursuit",
+          "refs": [0],
+          "note": "What looked like an obvious suspect in the seconds after the blast has become a problem in timing. The conversation leaves the chair’s occupants unidentified."
+        },
+        {
+          "id": "book-6/sloop",
+          "place": "Out on Atalanta",
+          "label": "23 Apr 1714",
+          "locator": "Book 6 · The next morning, River Thames to the Hope",
+          "refs": [0],
+          "note": "The repeated afternoon headings keep two widely separated pursuits in view. One danger is inside the Tower while the other is drawing near the Shive."
+        },
+        {
+          "id": "book-6/pyx",
+          "place": "Jack opens the Pyx",
+          "label": "23 Apr 1714",
+          "locator": "Book 6 · White Tower at dusk, the hasps",
+          "refs": [0],
+          "note": "The book alternates Tower and estuary. Separate the sample box the coiners have reached from the trap that Daniel considers shooting open."
+        },
+        {
+          "id": "book-6/toy",
+          "place": "A figure on a spring",
+          "label": "23 Apr 1714",
+          "locator": "Book 6 · Shive Tor, the drifting vessel at twilight",
+          "refs": [0],
+          "note": "The toy has delivered a message. By the time the pursuers understand what they have missed, they can do little about the currents."
+        }
+      ]
+    },
+    {
+      "name": "Currency",
+      "time": "Book 7",
+      "note": "The royal succession gives a disguised princess and a man wanted for coining good reasons to turn up at the same club.",
+      "refs": [2],
+      "stops": [
+        "Sophie’s last walk", "The last letter home", "Caroline rides as Charles", "The price of a farm",
+        "Bells at Walbrook"
+      ],
+      "visits": [
+        {
+          "id": "book-7/garden",
+          "place": "Sophie’s last walk",
+          "label": "7 Jun 1714",
+          "locator": "Book 7 · Hanover, 18 June Continental / 7 June English",
+          "refs": [2],
+          "note": "Caroline tries out the title Princess of Wales. The two dates printed at the head of the section describe the same day."
+        },
+        {
+          "id": "book-7/arlanc",
+          "place": "The last letter home",
+          "label": "24 Jul 1714",
+          "locator": "Book 7 · Royal Society, Crane Court, Henry in irons",
+          "refs": [2],
+          "note": "Look back to the burial at sea in Bonanza. The story now reaches London through two sons who had already given their father up for dead once."
+        },
+        {
+          "id": "book-7/disguise",
+          "place": "Caroline rides as Charles",
+          "label": "28 Jul 1714",
+          "locator": "Book 7 · Monmouth Street and Leicester Fields, the same time",
+          "refs": [2],
+          "note": "The plan calls for the riders to reach Billingsgate. Danger in the streets sends Caroline to the Kit-Cat Clubb instead."
+        },
+        {
+          "id": "book-7/farm",
+          "place": "The price of a farm",
+          "label": "28 Jul 1714",
+          "locator": "Book 7 · Black Dogg of Newgate, Jack’s demands",
+          "refs": [2],
+          "note": "Listen for the third name when Daniel counts the beneficiaries. The importance of that correction will become clear on the scaffold."
+        },
+        {
+          "id": "book-7/walbrook",
+          "place": "Bells at Walbrook",
+          "label": "Summer 1714",
+          "locator": "Book 7 · End of Currency, beneath the Bank",
+          "refs": [2],
+          "note": "The news reaches them only when they emerge. The next book starts in August with the practical question of who can govern in the king’s absence."
+        }
+      ]
+    },
+    {
+      "name": "The System of the World",
+      "time": "Book 8",
+      "note": "Follow the two proceedings of 29 October separately before testing what each has established against the final scenes in France and Cornwall.",
+      "refs": [3, 4],
+      "stops": [
+        "Orders for regents",
+        "Bob knows the riders",
+        "Two philosophers",
+        "A deposition offered",
+        "The sentence",
+        "Daniel melts a ring",
+        "The juries assemble",
+        "Twelve grains",
+        "Bob’s birds",
+        "Ham’s verdict",
+        "Two barons in Hanover",
+        "Jack at Trianon",
+        "Water raised by fire"
+      ],
+      "visits": [
+        {
+          "id": "book-8/box",
+          "place": "Orders for regents",
+          "label": "4 Aug 1714",
+          "locator": "Book 8 · Marlborough House, the lock-box",
+          "refs": [3],
+          "note": "The transition from the electress to her son is complete. The struggle over how to exercise authority in London continues."
+        },
+        {
+          "id": "book-8/nephews",
+          "place": "Bob knows the riders",
+          "label": "15 Aug 1714",
+          "locator": "Book 8 · From Surrey into London, the mounted confrontation",
+          "refs": [3],
+          "note": "Both generations of Shaftoes have returned from campaigns abroad. Neither the family connection nor the common language guarantees that they will back the same side."
+        },
+        {
+          "id": "book-8/calculus",
+          "place": "Two philosophers",
+          "label": "18 Aug 1714",
+          "locator": "Book 8 · Leicester House library, the old proposal",
+          "refs": [3],
+          "note": "Caroline’s summons has finally brought the two men into a room together. Using their given names takes them only a little way toward reconciliation."
+        },
+        {
+          "id": "book-8/visitor",
+          "place": "A deposition offered",
+          "label": "4 Oct 1714",
+          "locator": "Book 8 · Black Dogg of Newgate, Jack’s visitor",
+          "refs": [3],
+          "note": "The offer makes an important distinction between the quality of the original money and the quality of the coins that might be produced at trial."
+        },
+        {
+          "id": "book-8/sentence",
+          "place": "The sentence",
+          "label": "20 Oct 1714",
+          "locator": "Book 8 · Newgate press-room and Old Bailey, the wig",
+          "refs": [3],
+          "note": "The threat of being drawn and quartered makes the fate of his body as important as the time of the hanging. Barnes will have to account for it."
+        },
+        {
+          "id": "book-8/mold",
+          "place": "Daniel melts a ring",
+          "label": "28 Oct 1714",
+          "locator": "Book 8 · Newton’s house in St Martin’s, Thursday evening",
+          "refs": [3],
+          "note": "A trial can be influenced at the scale of a fragment. Daniel’s claim about the ring’s weight startles Threader and remains part of the fictional experiment."
+        },
+        {
+          "id": "book-8/jury",
+          "place": "The juries assemble",
+          "label": "29 Oct 1714",
+          "locator": "Book 8 · Westminster, the King’s Remembrancer calls for the Pyx",
+          "refs": [3],
+          "note": "The day has a common heading for the two spectacles. The switches are much faster than the voyage and letters of The Confusion."
+        },
+        {
+          "id": "book-8/snips",
+          "place": "Twelve grains",
+          "label": "29 Oct 1714",
+          "locator": "Book 8 · Star Chamber, Threader at the scale",
+          "refs": [3],
+          "note": "The final weight is announced publicly. What happens while the spectators look away cannot be read off the final number."
+        },
+        {
+          "id": "book-8/larks",
+          "place": "Bob’s birds",
+          "label": "29 Oct 1714",
+          "locator": "Book 8 · Tyburn Cross, the monk below the scaffold",
+          "refs": [3],
+          "note": "The number of birds answers Jack’s correction to Daniel in July. The reader will see Jimmy, Danny and Tomba again in Carolina."
+        },
+        {
+          "id": "book-8/verdict",
+          "place": "Ham’s verdict",
+          "label": "29 Oct 1714",
+          "locator": "Book 8 · The jurors return, Barnes reports",
+          "refs": [3],
+          "note": "The same gathering receives both reports. One announces a successful assay. The other rests on what the colonel could see over a moving crowd."
+        },
+        {
+          "id": "book-8/barons",
+          "place": "Two barons in Hanover",
+          "label": "Nov 1714",
+          "locator": "Book 8 · Epilogs, Leibniz-Haus",
+          "refs": [4],
+          "note": "The child once caught between Eliza and Lothar has a voice in the future of the family. The heading dates this conversation to November."
+        },
+        {
+          "id": "book-8/trianon",
+          "place": "Jack at Trianon",
+          "label": "Epilogs",
+          "locator": "Book 8 · Epilogs, gardens at Versailles",
+          "refs": [4],
+          "note": "The vow in Paris was to avoid Jack until the day of his death. A public hanging and a private retirement give the wording a new force."
+        },
+        {
+          "id": "book-8/engine",
+          "place": "Water raised by fire",
+          "label": "Epilogs",
+          "locator": "Book 8 · Epilogs, Cornwall, the mine",
+          "refs": [4],
+          "note": "The working pump answers a question raised before the Stannary Court. The closing scene gives no timetable for the trip back to Boston."
+        }
+      ]
     }
   ]
 }

@@ -2,18 +2,265 @@
   "title": "Quicksilver",
   "sources": [
     "https://www.everand.com/book/163585877/Quicksilver-The-Baroque-Cycle-1",
-    "https://www.everand.com/book/234800812/The-Baroque-Cycle-Quicksilver-The-Confusion-and-The-System-of-the-World"
+    "https://www.everand.com/book/234800812/The-Baroque-Cycle-Quicksilver-The-Confusion-and-The-System-of-the-World",
+    "Neal Stephenson, Quicksilver (2003), Book 1, Newtowne, Trinity College, the Plague Year, Epsom, Woolsthorpe and aboard Minerva; checked against an unofficial English transcription identifying PerfectBound 0-06-074831-1, edition unverified",
+    "Neal Stephenson, Quicksilver (2003), Book 2, London and Vienna through Bohemia, Joachimsthal, Leipzig, Harz, Amsterdam, The Hague, Paris and Lyon; checked against an unofficial English transcription identifying PerfectBound 0-06-074831-1, edition unverified",
+    "Neal Stephenson, Quicksilver (2003), Book 3, Huygens’s dinner, Eliza’s letters and Rhine journal, December 1688 in London and the Bishopsgate operation; checked against an unofficial English transcription identifying PerfectBound 0-06-074831-1, edition unverified"
   ],
-  "limits": "The years the boys supply date the return of letters. Ben has to reckon how long Clarke kept writing before Enoch answered in person.",
+  "limits": "The calendar ranks selected dates. The dates the boys recall precede the visit they are trying to date. The October headings in the first and second volumes leave the day in 1689 open.",
   "routes": [
     {
-      "name": "The year Ben wants",
+      "name": "Memory and experiment",
+      "time": "Book 1",
+      "note": "Two boys date a journey. Follow Daniel’s memories between the passages aboard Minerva, then watch a London fire overtake the family.",
+      "refs": [0, 1, 2],
       "stops": [
-        "Boston · 10:33:52 am", "Ben dates the peace", "Godfrey dates the axe", "A French coronation",
-        "Clarke’s yard"
+        "Boston · 10:33:52 am",
+        "Ben dates the peace",
+        "Godfrey dates the axe",
+        "A French coronation",
+        "Clarke’s yard",
+        "Caroline’s letter",
+        "Newton’s eye",
+        "Aboard Minerva",
+        "Drake stays",
+        "A country laboratory",
+        "At Woolsthorpe",
+        "Fire on Holborn",
+        "A gap in the bridge",
+        "Blackbeard’s quarry"
       ],
-      "refs": [0, 1],
-      "note": "The years the boys supply date the return of letters. Ben has to reckon how long Clarke kept writing before Enoch answered in person."
+      "visits": [
+        {
+          "id": "book-1/boston",
+          "place": "Boston · 10:33:52 am",
+          "label": "12 Oct 1713",
+          "locator": "Book 1 · Boston Common, opening",
+          "refs": [0],
+          "note": "The time belongs to the gathering on the Common. By the time a horse has to be paid for, the pair are already at another scene."
+        },
+        {
+          "id": "book-1/peace",
+          "place": "Ben dates the peace",
+          "label": "1648",
+          "locator": "Book 1 · Charlestown, Clarke’s letters",
+          "refs": [1],
+          "note": "The event Ben supplies opens the correspondence. Enough time still has to pass for Clarke to send repeated requests."
+        },
+        {
+          "id": "book-1/king",
+          "place": "Godfrey dates the axe",
+          "label": "1649",
+          "locator": "Book 1 · Charlestown, the king’s death",
+          "refs": [1],
+          "note": "The second boy adds a check on Ben’s reckoning. Neither boy can remember the execution. They are dating a story heard in 1713."
+        },
+        {
+          "id": "book-1/coronation",
+          "place": "A French coronation",
+          "label": "1654",
+          "locator": "Book 1 · Charlestown, the detour to Paris",
+          "refs": [1],
+          "note": "The itinerary narrows the interval. The leap to the next point occurs as Enoch begins to date the pendulum clock he saw in The Hague."
+        },
+        {
+          "id": "book-1/grantham",
+          "place": "Clarke’s yard",
+          "label": "1655",
+          "locator": "Book 1 · End of Charlestown and heading 1655",
+          "refs": [1],
+          "note": "Inside the house the walls and dismantled objects in the boys’ room tell Enoch something about the child whose work he has come to inspect."
+        },
+        {
+          "id": "book-1/summons",
+          "place": "Caroline’s letter",
+          "label": "12 Oct 1713",
+          "locator": "Book 1 · Newtowne, Daniel’s numbered cards",
+          "refs": [2],
+          "note": "The two October headings enclose fifty-eight years of memory in a single day. Ben’s directions have brought Enoch to Daniel’s institute."
+        },
+        {
+          "id": "book-1/bodkin",
+          "place": "Newton’s eye",
+          "label": "1663",
+          "locator": "Book 1 · Trinity College, Daniel returns from the tavern",
+          "refs": [2],
+          "note": "Daniel’s alarm and Newton’s demand for precision belong to their years as students. The next switch takes Daniel back aboard a ship."
+        },
+        {
+          "id": "book-1/ship",
+          "place": "Aboard Minerva",
+          "label": "Oct 1713",
+          "locator": "Book 1 · Aboard Minerva, Massachusetts Bay",
+          "refs": [2],
+          "note": "The Massachusetts Bay headings initially give only October. Reading across the falls in the curve brings the college years forward between scenes at sea."
+        },
+        {
+          "id": "book-1/plague",
+          "place": "Drake stays",
+          "label": "Summer 1665",
+          "locator": "Book 1 · The Plague Year, dinner at Drake’s house",
+          "refs": [2],
+          "note": "The room and the unchanging meal give the epidemic a household scale. Epsom will provide space for the displaced investigators."
+        },
+        {
+          "id": "book-1/epsom",
+          "place": "A country laboratory",
+          "label": "1665–66",
+          "locator": "Book 1 · Epsom, John Comstock’s seat",
+          "refs": [2],
+          "note": "The country refuge gives the investigators time together. The later fear of Hooke’s blade draws on the very work Daniel helped him perform."
+        },
+        {
+          "id": "book-1/apple",
+          "place": "At Woolsthorpe",
+          "label": "Spring 1666",
+          "locator": "Book 1 · Woolsthorpe, the attic of the manor",
+          "refs": [2],
+          "note": "The next term at Cambridge lasts only until another plague death. Daniel is coming back from helping Newton with numbers when news reaches him on the road."
+        },
+        {
+          "id": "book-1/fire",
+          "place": "Fire on Holborn",
+          "label": "Sep 1666",
+          "locator": "Book 1 · After Woolsthorpe, the messenger north of London",
+          "refs": [2],
+          "note": "Follow Daniel’s way over the wreckage. The spark he sees below him and the explosion that follows leave no time to get Drake clear."
+        },
+        {
+          "id": "book-1/bridge",
+          "place": "A gap in the bridge",
+          "label": "1673",
+          "locator": "Book 1 · London Bridge, the Square",
+          "refs": [2],
+          "note": "The bridge is a place to do business as well as a means of crossing. A waterman trying to shoot the bridge sees it from an entirely different angle."
+        },
+        {
+          "id": "book-1/teach",
+          "place": "Blackbeard’s quarry",
+          "label": "Nov 1713",
+          "locator": "Book 1 · Last Cape Cod Bay section, Dappa on the quarterdeck",
+          "refs": [2],
+          "note": "The New England voyage breaks off while the danger is still fresh. The opening retrospective in volume three will supply the result."
+        }
+      ]
+    },
+    {
+      "name": "The vagabonds",
+      "time": "Book 2",
+      "note": "Start under London, follow Jack and Eliza through the markets of Europe and finish at sea with a cargo of cowries.",
+      "refs": [3],
+      "stops": [
+        "Three mudlarks", "Vienna · the rescue", "Leipzig fair", "Silver and mercury", "The Damplatz",
+        "The Paris ball", "Taken by corsairs"
+      ],
+      "visits": [
+        {
+          "id": "book-2/mud",
+          "place": "Three mudlarks",
+          "label": "1665",
+          "locator": "Book 2 · The Mud Below London, the taut rope",
+          "refs": [3],
+          "note": "The second internal book returns to the plague year through another family. The boys’ search for work eventually takes them to Newgate and the Tyburn crowds."
+        },
+        {
+          "id": "book-2/vienna",
+          "place": "Vienna · the rescue",
+          "label": "Sep 1683",
+          "locator": "Book 2 · The Continent and the Grand Vizier’s camp",
+          "refs": [3],
+          "note": "The horse and the plumes are valuable in different markets. The first obstacle is surviving long enough to reach the next fair."
+        },
+        {
+          "id": "book-2/fair",
+          "place": "Leipzig fair",
+          "label": "Apr 1684",
+          "locator": "Book 2 · Leipzig, the silk stall and the bourse",
+          "refs": [3],
+          "note": "Ten years later a newly wealthy Eliza will find this same town much smaller than the city she remembered from her trading days."
+        },
+        {
+          "id": "book-2/harz",
+          "place": "Silver and mercury",
+          "label": "Apr 1684",
+          "locator": "Book 2 · Saxony and the Harz Mountains, mine visit",
+          "refs": [3],
+          "note": "The silver can be minted. The recovered mercury can be used again. The value of this second metal will matter when Minerva takes on cargo in Japan."
+        },
+        {
+          "id": "book-2/dam",
+          "place": "The Damplatz",
+          "label": "Summer 1684",
+          "locator": "Book 2 · The Place, the Maiden coffeehouse",
+          "refs": [3],
+          "note": "The money he thinks of as the twins’ inheritance is already in circulation. The disagreement gives the journeys that follow a second purpose."
+        },
+        {
+          "id": "book-2/hand",
+          "place": "The Paris ball",
+          "label": "Spring 1685",
+          "locator": "Book 2 · Paris, the disturbance at Hôtel Arcachon",
+          "refs": [3],
+          "note": "The injured man is the admiral’s son. Seventeen years later the account returns to this house with a second duke and another armed guest."
+        },
+        {
+          "id": "book-2/capture",
+          "place": "Taken by corsairs",
+          "label": "1685",
+          "locator": "Book 2 · Coast of Europe and of Northern Africa, God’s Wounds",
+          "refs": [3],
+          "note": "Jack’s captivity begins here. A later volume will let him tell the difference between the remembered rhythm of rowing and his present surroundings."
+        }
+      ]
+    },
+    {
+      "name": "The court",
+      "time": "Book 3",
+      "note": "Read the reports twice. Official news and the text inside a letter give very different accounts of the birth and of the men who helped Eliza.",
+      "refs": [4],
+      "stops": ["Back at Whitehall", "A countess by name", "The journal translated", "A living boy", "Hooke’s blade"],
+      "visits": [
+        {
+          "id": "book-3/whitehall",
+          "place": "Back at Whitehall",
+          "label": "Feb 1685",
+          "locator": "Book 3 · Whitehall Palace, the return to court",
+          "refs": [4],
+          "note": "The future of the king’s brother now matters to everyone at court. The switch returns to events earlier in the year than Jack’s disturbance in Paris."
+        },
+        {
+          "id": "book-3/title",
+          "place": "A countess by name",
+          "label": "3 Feb 1688",
+          "locator": "Book 3 · Versailles, Eliza to Leibniz",
+          "refs": [4],
+          "note": "The letter gives the newly titled woman’s account of a decision made at the king’s rising. Its journey to Hanover depends on another woman at court."
+        },
+        {
+          "id": "book-3/decipher",
+          "place": "The journal translated",
+          "label": "Nov 1688",
+          "locator": "Book 3 · Rossignol’s covering report to Louis XIV",
+          "refs": [4],
+          "note": "In another letter Eliza will reveal just how much the translator had to gain by keeping his own role out of this version of the journal."
+        },
+        {
+          "id": "book-3/birth",
+          "place": "A living boy",
+          "label": "Aug 1689",
+          "locator": "Book 3 · Eliza to Leibniz, the concealed birth account",
+          "refs": [4],
+          "note": "Labor began on 27 June. The August date belongs to the account, which also tells what Rossignol omitted when he translated her Rhine journal."
+        },
+        {
+          "id": "book-3/stone",
+          "place": "Hooke’s blade",
+          "label": "Oct 1689",
+          "locator": "Book 3 · Bishopsgate, the going-away party",
+          "refs": [4],
+          "note": "The volume closes at the start of the cut. Daniel’s presence on Minerva in the opening book has already answered one question about his survival."
+        }
+      ]
     }
   ]
 }

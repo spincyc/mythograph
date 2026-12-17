@@ -1,6 +1,160 @@
 {
   "title": "The System of the World",
-  "sources": ["https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle"],
-  "limits": "Book 6. Daniel names his father on the road and describes two generations of Comstocks on Dartmoor.",
-  "routes": []
+  "sources": [
+    "https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle",
+    "Neal Stephenson, The System of the World (2004), Book 6, The Story Thus Far, the coach’s arrival, the explosions, Atalanta and the White Tower; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified",
+    "Neal Stephenson, The System of the World (2004), Book 7, the Hanover succession, Mr Arlanc’s evidence, Monmouth Street, the Black Dogg and the Walbrook; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified",
+    "Neal Stephenson, The System of the World (2004), Book 8, Jack’s custody, the Trial of the Pyx and the Tyburn procession; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified",
+    "Neal Stephenson, The System of the World (2004), Book 8 and Epilogs, Johann’s visit, the Shaftoes and the fate of Daniel’s project; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified"
+  ],
+  "limits": "The Earl traces a lesson. Caroline’s marriage creates a political opening. A message at Tyburn concerns the three men who will share a shack in Carolina.",
+  "routes": [
+    {
+      "name": "A title and a lesson",
+      "time": "Restoration to 1714",
+      "refs": [0, 1],
+      "note": "Read the rival branches together. Responsibility for a teaching experiment passes sideways before it passes down to the next generation.",
+      "stops": ["Roger Comstock", "John Comstock", "Charles Comstock", "Daniel Waterhouse", "Will Comstock"],
+      "visits": [
+        {
+          "id": "lesson/roger",
+          "place": "Roger Comstock",
+          "label": "Ravenscar",
+          "refs": [0, 1],
+          "locator": "Book 6 · The Story Thus Far, Will’s origins",
+          "note": "Roger’s political success contributes to the retirement of his distant cousin."
+        },
+        {
+          "id": "lesson/john",
+          "place": "John Comstock",
+          "label": "Earl of Epsom",
+          "refs": [0, 1],
+          "locator": "Book 6 · The Story Thus Far, the Royal Society",
+          "note": "The family’s reputation rests in part on John’s role in the Society after the Restoration."
+        },
+        {
+          "id": "lesson/charles",
+          "place": "Charles Comstock",
+          "label": "Pupil at Epsom",
+          "refs": [0, 1],
+          "locator": "Book 6 · Dartmoor, Daniel recalls the plague",
+          "note": "The boy excluded from the usual life of London finds an unexpected tutor in the country."
+        },
+        {
+          "id": "lesson/daniel",
+          "place": "Daniel Waterhouse",
+          "label": "Natural philosopher",
+          "refs": [0, 1],
+          "locator": "Book 6 · Dartmoor, the Connecticut visit",
+          "note": "In Connecticut, Daniel sees Charles repeat the lesson for his own son."
+        },
+        {
+          "id": "lesson/will",
+          "place": "Will Comstock",
+          "label": "Earl of Lostwithiel",
+          "refs": [0, 1],
+          "locator": "Book 6 · Dartmoor, Newcomen’s engine",
+          "note": "Daniel gives the experiment a third setting by invoking it before the Stannary Court."
+        }
+      ]
+    },
+    {
+      "name": "The crown after Anne",
+      "time": "June to October 1714",
+      "refs": [1, 2, 3],
+      "note": "The Jacobite claim runs sideways from the queen. The alternative passes through a woman in Hanover who dies before she can succeed.",
+      "stops": ["James Stuart", "Queen Anne", "Sophie", "George Louis", "George Augustus", "Princess Caroline"],
+      "visits": [
+        {
+          "id": "claimants/pretender",
+          "place": "James Stuart",
+          "label": "Jacobite claimant",
+          "refs": [1, 2, 3],
+          "locator": "Book 6 · The Story Thus Far, the Jacobites",
+          "note": "A claimant living under French protection gives the prospect of a Stuart restoration an international consequence."
+        },
+        {
+          "id": "claimants/queen",
+          "place": "Queen Anne",
+          "label": "Mary’s sister",
+          "refs": [1, 2, 3],
+          "locator": "Book 6 · The Story Thus Far, Anne’s health",
+          "note": "The opening crisis involves no heir of Anne’s body. Both parties have to look beyond the queen’s household."
+        },
+        {
+          "id": "claimants/sophie",
+          "place": "Sophie",
+          "label": "Electress",
+          "refs": [1, 2, 3],
+          "locator": "Book 7 · Hanover, the garden walk",
+          "note": "The old elector’s widow is still an active participant in politics. Her death changes who stands to benefit from the settlement."
+        },
+        {
+          "id": "claimants/george",
+          "place": "George Louis",
+          "label": "Sophie’s heir",
+          "refs": [1, 2, 3],
+          "locator": "Book 7 · Hanover, the encounter near the canal",
+          "note": "As Caroline remembers the earlier encounter, it is clear how much the elector’s son and his mother disagree."
+        },
+        {
+          "id": "claimants/augustus",
+          "place": "George Augustus",
+          "label": "Electoral prince",
+          "refs": [1, 2, 3],
+          "locator": "Book 7 · Hanover, the maze",
+          "note": "The carefully arranged meeting with a young princess is meant to produce a couple who can continue the dynasty."
+        },
+        {
+          "id": "claimants/caroline",
+          "place": "Princess Caroline",
+          "label": "Ansbach",
+          "refs": [1, 2, 3],
+          "locator": "Book 6 · The Story Thus Far, the summons",
+          "note": "Her marriage gives Caroline an urgent interest in keeping the English and Hanoverian natural philosophers on speaking terms."
+        }
+      ]
+    },
+    {
+      "name": "The three birds",
+      "time": "Tyburn and Carolina",
+      "refs": [3, 4],
+      "note": "At the gallows a family memory is turned into a signal. Follow the sons beyond the English crowd to the last appearance of their weapons.",
+      "stops": ["Bob Shaftoe", "Jack Shaftoe", "Jimmy Shaftoe", "Danny Shaftoe"],
+      "visits": [
+        {
+          "id": "signal/bob",
+          "place": "Bob Shaftoe",
+          "label": "Sergeant",
+          "refs": [3, 4],
+          "locator": "Book 8 · Tyburn, a monk parts his sleeves",
+          "note": "Two larks and a blackbird fly out as Bob raises his hands. Jack can read their number and their colors."
+        },
+        {
+          "id": "signal/jack",
+          "place": "Jack Shaftoe",
+          "label": "The Coiner",
+          "refs": [3, 4],
+          "locator": "Book 8 · Tyburn, the disappearing birds",
+          "note": "Watching Bob as he did when they were young, Jack understands that the three are bound for America."
+        },
+        {
+          "id": "signal/jimmy",
+          "place": "Jimmy Shaftoe",
+          "label": "Twin · swivel gun",
+          "refs": [3, 4],
+          "locator": "Epilogs · Carolina, the overseer’s call",
+          "note": "The conditions in the shack cast a different light on the freedom Jack hoped to buy for the boys and Tomba."
+        },
+        {
+          "id": "signal/danny",
+          "place": "Danny Shaftoe",
+          "label": "Twin · watered steel",
+          "refs": [3, 4],
+          "locator": "Epilogs · Carolina, the bed ripped open",
+          "note": "Hearing the overseer approach, Danny opens the sack. The blade brings the steel of the Indian voyage back into play."
+        }
+      ]
+    }
+  ]
 }

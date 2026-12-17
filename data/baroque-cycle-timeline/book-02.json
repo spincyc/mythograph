@@ -2,15 +2,285 @@
   "title": "The Confusion",
   "sources": [
     "https://www.everand.com/book/163631936/The-Confusion-Volume-Two-of-The-Baroque-Cycle",
-    "https://spl.overdrive.com/media/55200"
+    "https://spl.overdrive.com/media/55200",
+    "Neal Stephenson, The Confusion (2004), Book 5, Dunkerque and the Juvisy letters, Ireland, St-Malo and the Cherbourg correspondence; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified",
+    "Neal Stephenson, The Confusion (2004), Book 4, Throne Room of the Pasha in Algiers, Gulf of Cadiz to Cairo, Ahmadabad and the Surat–Broach road; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified",
+    "Neal Stephenson, The Confusion (2004), Book 5, London and Gresham’s College to Hamburg, Pretzsch, Leipzig, Dunkirk, the Meuse, Herrenhausen, Berlin and Hôtel Arcachon; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified",
+    "Neal Stephenson, The Confusion (2004), Book 4, southern Mogul frontier, Malabar, Japan, the Pacific, Mexico, Qwghlm and the Thames; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified"
   ],
-  "limits": "Both books cover 1689–1702. Nine parts of Bonanza alternate with eight of The Juncto. Only the opening dates are compared here.",
+  "limits": "The author interleaves the two books. Both routes below keep their own order on the page. At the London arrival New Style and Old Style name the same day.",
   "routes": [
     {
-      "name": "September follows October",
-      "stops": ["Jack wakes", "Bob dictates"],
-      "refs": [0, 1],
-      "note": "Both books cover 1689–1702. Nine parts of Bonanza alternate with eight of The Juncto. Only the opening dates are compared here."
+      "name": "Bonanza",
+      "time": "Book 4",
+      "note": "Track the metal from the brig to the caravan and from the Japanese barge to New Spain. The route closes at the Mint after the trap at Qwghlm.",
+      "refs": [0, 3, 5],
+      "stops": [
+        "Jack wakes",
+        "Silver on gold",
+        "The duke in Cairo",
+        "An animal hospital",
+        "Fire by the road",
+        "Father and sons",
+        "A name withheld",
+        "Mercury afloat",
+        "Through the Golden Gate",
+        "Silver in the scales",
+        "The Dutch-hammer",
+        "A challenge to Newton"
+      ],
+      "visits": [
+        {
+          "id": "book-4/jack",
+          "place": "Jack wakes",
+          "label": "Oct 1689",
+          "locator": "Book 4 · Bonanza, Barbary Coast",
+          "refs": [0],
+          "note": "The month is given without a day. The coincidence with the date of Hooke’s operation gives no order for those two scenes."
+        },
+        {
+          "id": "book-4/bars",
+          "place": "Silver on gold",
+          "label": "Aug 1690",
+          "locator": "Book 4 · Gulf of Cadiz, the captured brig",
+          "refs": [3],
+          "note": "The captives’ calculations assumed a different prize. Eliza later dates the loss of the Bonanza gold to August in her reply to Lothar."
+        },
+        {
+          "id": "book-4/cairo",
+          "place": "The duke in Cairo",
+          "label": "Late summer 1690",
+          "locator": "Book 4 · Khan el-Khalili, de Jonzac spared",
+          "refs": [3],
+          "note": "The survivors have two urgent tasks. Recover as much of the prize as possible and move the wagons through a city now in pursuit."
+        },
+        {
+          "id": "book-4/hospital",
+          "place": "An animal hospital",
+          "label": "Sep 1693",
+          "locator": "Book 4 · Ahmadabad, Surendranath’s explanation",
+          "refs": [3],
+          "note": "The story has passed over much of the journey from Egypt. This new job measures how far Jack’s fortunes have fallen since the rich prize."
+        },
+        {
+          "id": "book-4/phosphorus",
+          "place": "Fire by the road",
+          "label": "Oct 1693",
+          "locator": "Book 4 · Surat–Broach road, the oxbow",
+          "refs": [3],
+          "note": "The account of the fight brings the partners together in a new enterprise. An abrupt return to a London coffeehouse then takes the reader back a month."
+        },
+        {
+          "id": "book-4/teak",
+          "place": "Father and sons",
+          "label": "Late 1696",
+          "locator": "Book 4 · Southern Fringes of the Mogul Empire, the clearing",
+          "refs": [5],
+          "note": "The father who once wondered how to provide an inheritance is teaching the boys how an estate can survive the attentions of a ruler."
+        },
+        {
+          "id": "book-4/bottle",
+          "place": "A name withheld",
+          "label": "1696–97",
+          "locator": "Book 4 · Malabar, the champagne bottle",
+          "refs": [5],
+          "note": "A naming ceremony cut short closes this part of Bonanza. The next part of The Juncto takes Daniel back to the Thames earlier in 1696."
+        },
+        {
+          "id": "book-4/flasks",
+          "place": "Mercury afloat",
+          "label": "May 1700",
+          "locator": "Book 4 · Japan, transfer from the cargo barge",
+          "refs": [5],
+          "note": "A small spill shows the weight of a cargo the crew have to move by hand. The metal will be wanted in the silver districts of New Spain."
+        },
+        {
+          "id": "book-4/gate",
+          "place": "Through the Golden Gate",
+          "label": "1700–01",
+          "locator": "Book 4 · The Pacific Ocean, ten days after a burial at sea",
+          "refs": [5],
+          "note": "Years later Arlanc’s son Henry will recall his father’s last letter and the news that Jack himself brought about the death."
+        },
+        {
+          "id": "book-4/silver",
+          "place": "Silver in the scales",
+          "label": "Dec 1701",
+          "locator": "Book 4 · Mexico City, the auto-da-fé",
+          "refs": [5],
+          "note": "Outside the city the partners can settle accounts. A lower price for mercury has changed their calculations since the first sales."
+        },
+        {
+          "id": "book-4/reef",
+          "place": "The Dutch-hammer",
+          "label": "Aug 1702",
+          "locator": "Book 4 · Qwghlm, the pilot’s exit",
+          "refs": [5],
+          "note": "The boys wait at the guns but Jack wants no repeat of Cairo. Captivity for him and the loss of the cargo do not have identical consequences for the crew."
+        },
+        {
+          "id": "book-4/tower",
+          "place": "A challenge to Newton",
+          "label": "Oct 1702",
+          "locator": "Book 4 · En Route from Paris to London, Traitor’s Gate",
+          "refs": [5],
+          "note": "The volume ends within sight of the target. The man Jack sees is his own identification, made from the deck of a brig at night."
+        }
+      ]
+    },
+    {
+      "name": "The Juncto",
+      "time": "Book 5",
+      "note": "Follow correspondence across the war and back to a nursery. The two visits to Leipzig in the cycle are ten years apart.",
+      "refs": [1, 2, 4],
+      "stops": [
+        "Bob dictates",
+        "Two half-brothers",
+        "News of victory",
+        "The fork at Juvisy",
+        "Two rites in Paris",
+        "Athlone falls",
+        "Terms in a crib",
+        "Nag’s Head Court",
+        "Newton wants a sample",
+        "Fatio walks out",
+        "Johann’s bow",
+        "Eliza trusts Newton",
+        "A hinge-pin ring",
+        "Leibniz in Berlin",
+        "Caroline’s library",
+        "Vrej’s pistol"
+      ],
+      "visits": [
+        {
+          "id": "book-5/dundalk",
+          "place": "Bob dictates",
+          "label": "6 Sep 1689",
+          "locator": "Book 5 · The Juncto, Dundalk",
+          "refs": [1],
+          "note": "The theft takes place in Dublin according to Eliza. None of the three place names can stand in for the other two."
+        },
+        {
+          "id": "book-5/dunkerque",
+          "place": "Two half-brothers",
+          "label": "1689",
+          "locator": "Book 5 · Dunkerque, the marquis and Eliza",
+          "refs": [2],
+          "note": "D’Ozoir’s account of the duke’s fears makes a flattering offer look quite different. The conversation precedes the December heading for Cap Gris-Nez."
+        },
+        {
+          "id": "book-5/fleet",
+          "place": "News of victory",
+          "label": "Jul 1690",
+          "locator": "Book 5 · La Dunette, Étienne’s toast",
+          "refs": [2],
+          "note": "Eliza is now in the household’s orbit. The announcement lets her see the weight the new campaign gives the family at court."
+        },
+        {
+          "id": "book-5/fork",
+          "place": "The fork at Juvisy",
+          "label": "Sep 1690",
+          "locator": "Book 5 · Eliza to Leibniz, late September",
+          "refs": [2],
+          "note": "The decision separates mother from son just before a celebration at the duke’s house. Later she returns to the guilt of being away from the nursery."
+        },
+        {
+          "id": "book-5/vows",
+          "place": "Two rites in Paris",
+          "label": "Autumn 1690",
+          "locator": "Book 5 · Hôtel Arcachon, Louis orders a Mass",
+          "refs": [2],
+          "note": "Fatio subsequently glimpses Eliza’s account of her wedding clothes among Leibniz’s papers. In it a marriage can be described without mentioning the head."
+        },
+        {
+          "id": "book-5/shannon",
+          "place": "Athlone falls",
+          "label": "Jun 1691",
+          "locator": "Book 5 · Ireland, crossing the Shannon",
+          "refs": [2],
+          "note": "The book has gone back to William’s arrival in Ulster before following the army west from Mullingar. The ford takes the fight beyond the bridge."
+        },
+        {
+          "id": "book-5/crib",
+          "place": "Terms in a crib",
+          "label": "12 Apr 1692",
+          "locator": "Book 5 · Eliza to Lothar von Hacklheber",
+          "refs": [2],
+          "note": "The gold now has a second life as a claim on a mother. Her proposed financial arrangements turn preparations for an invasion into a source of credit."
+        },
+        {
+          "id": "book-5/nags",
+          "place": "Nag’s Head Court",
+          "label": "4 Jun 1692",
+          "locator": "Book 5 · London, 4 June New Style / 25 May Old Style",
+          "refs": [2],
+          "note": "The double heading describes one arrival in two calendars. The court and the Exchange lie within a short walk of each other."
+        },
+        {
+          "id": "book-5/solomon",
+          "place": "Newton wants a sample",
+          "label": "Jun 1692",
+          "locator": "Book 5 · Gresham’s College, the audience with Newton",
+          "refs": [4],
+          "note": "The conversation puts a question about the composition of matter alongside a banker’s question about ownership. Neither speaker has the cargo in hand."
+        },
+        {
+          "id": "book-5/fatio",
+          "place": "Fatio walks out",
+          "label": "Sep 1693",
+          "locator": "Book 5 · Mrs Bligh’s Coffee-house sequence, Newton’s admission",
+          "refs": [4],
+          "note": "The row exposes rival claims within Newton’s own circle. It precedes the letters about another struggle for recognition, Eliza’s attempt to recover her child."
+        },
+        {
+          "id": "book-5/leipzig",
+          "place": "Johann’s bow",
+          "label": "May 1694",
+          "locator": "Book 5 · Leipzig, House of the Golden Mercury",
+          "refs": [4],
+          "note": "The person Eliza came to recover has acted on his own behalf. She sends Yevgeny away and turns to arranging repayment of a loan."
+        },
+        {
+          "id": "book-5/notes",
+          "place": "Eliza trusts Newton",
+          "label": "Mar 1696",
+          "locator": "Book 5 · Dunkirk, the two lots of notes",
+          "refs": [4],
+          "note": "The settlement at Leipzig is still in force. The fencing pupil is living with the banker, even as his mother tries her hand at a new experiment with paper."
+        },
+        {
+          "id": "book-5/ring",
+          "place": "A hinge-pin ring",
+          "label": "Apr 1696",
+          "locator": "Book 5 · A House Overlooking the Meuse Valley",
+          "refs": [4],
+          "note": "Years spent looking after his nephews have delayed Bob’s pursuit of Abigail. The pace of their wedding is all the more striking."
+        },
+        {
+          "id": "book-5/academy",
+          "place": "Leibniz in Berlin",
+          "label": "Jan 1700",
+          "locator": "Book 5 · Berlin, Leibniz to Daniel",
+          "refs": [4],
+          "note": "The calendar turns back from May to January. The passage gives the state of a correspondence between men now separated by the Atlantic."
+        },
+        {
+          "id": "book-5/library",
+          "place": "Caroline’s library",
+          "label": "Jul 1701",
+          "locator": "Book 5 · Charlottenburg Palace, the closed room",
+          "refs": [4],
+          "note": "A household of patrons has become a school for a future princess of Wales. Her old tutor is still the correspondent she will call on during the succession crisis."
+        },
+        {
+          "id": "book-5/pistol",
+          "place": "Vrej’s pistol",
+          "label": "Oct 1702",
+          "locator": "Book 5 · Hôtel Arcachon, a toast to the Ten",
+          "refs": [4],
+          "note": "The king links Eliza’s prospects in France to the damage Jack can do to English money. The next heading gives Jack’s destination."
+        }
+      ]
     }
   ]
 }

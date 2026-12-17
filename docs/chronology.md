@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 6,597 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 6,753 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1328 connections, including 232 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1343 connections, including 237 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -72,7 +72,7 @@ The reader’s **Links** view lets you inspect 1328 connections, including 232 j
 | [Anabasis](#anabasis) | chronicle | 1 book | 25 | 4 |
 | [Anathem](#anathem) | warp · narrative | 1 book | 30 | 1 |
 | [Argonautica](#argonautica) | chronicle | 1 book | 55 | 10 |
-| [The Baroque Cycle](#baroque-cycle) | warp · narrative | 3 books | 10 | 0 |
+| [The Baroque Cycle](#baroque-cycle) | warp · narrative | 3 books | 82 | 9 |
 | [Bomb Light](#bomb-light) | warp · narrative | 2 books | 19 | 5 |
 | [Prince of Fools](#broken-empire-garden) | warp · narrative | 1 book | 43 | 5 |
 | [The Broken Empire](#broken-empire) | chronicle | 3 books | 80 | 6 |
@@ -119,7 +119,7 @@ The reader’s **Links** view lets you inspect 1328 connections, including 232 j
 | [Metamorphoses](#metamorphoses) | chronicle | 1 book | 39 | 11 |
 | [Moll Flanders](#moll-flanders) | chronicle | 1 book | 31 | 6 |
 | [Orlando Furioso](#orlando-furioso) | chronicle | 1 book | 91 | 7 |
-| [Os Sertões](#os-sertoes) | chronicle | 1 book | 19 | 2 |
+| [Os Sertões](#os-sertoes) | chronicle | 1 book | 103 | 8 |
 | [Paradise Lost](#paradise-lost) | warp · narrative | 1 book | 50 | 7 |
 | [The Pilgrim’s Progress](#pilgrims-progress) | chronicle | 2 parts | 32 | 6 |
 | [Vālmīki’s Rāmāyaṇa](#ramayana) | warp · narrative | 1 book | 29 | 0 |
@@ -735,13 +735,13 @@ Spacing gives reading order. A year-old massacre at I ¶72 and the later naming 
 <a id="baroque-cycle"></a>
 ## [The Baroque Cycle](../data/baroque-cycle-timeline/geography.json)
 
-Boston opens in 1713. Ben and Godfrey supply 1648 and 1649 before the heading gives 1655. In the next volume October comes first in print, followed by a letter dictated in September.
+The dates come from headings, letters and dated recollections. The opening jumps from 1713 to 1648. The second volume returns to Bob’s September dictation after an October opening. In the final book the hanging and the assay share a Friday.
 
-The curve follows the telling. The Barbary Coast and Dundalk open separate books.
+The curve follows the telling. A fall to an earlier story can change continent as well as protagonist.
 
-Ranks give the order of selected dates. Jack’s heading leaves the day in October open. Ben’s guess reaches only the middle of the 1650s.
+Ranks preserve sequence within a day where the account supplies it. Shared month headings do not establish an order for the hospital and the coffeehouse, or the beach and the operation. The final headings after Hanover give places alone.
 
-[Source 1](<https://www.everand.com/book/163585877/Quicksilver-The-Baroque-Cycle-1>) · [Source 2](<https://www.everand.com/book/234800812/The-Baroque-Cycle-Quicksilver-The-Confusion-and-The-System-of-the-World>) · [Source 3](<https://www.everand.com/book/163631936/The-Confusion-Volume-Two-of-The-Baroque-Cycle>) · [Source 4](<https://spl.overdrive.com/media/55200>) · [Source 5](<https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle>)
+[Source 1](<https://www.everand.com/book/163585877/Quicksilver-The-Baroque-Cycle-1>) · [Source 2](<https://www.everand.com/book/234800812/The-Baroque-Cycle-Quicksilver-The-Confusion-and-The-System-of-the-World>) · [Source 3](<https://www.everand.com/book/163631936/The-Confusion-Volume-Two-of-The-Baroque-Cycle>) · [Source 4](<https://spl.overdrive.com/media/55200>) · [Source 5](<https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle>) · [Source 6](<Neal Stephenson, Quicksilver (2003), Book 1, Newtowne, Trinity College, the Plague Year, Epsom, Woolsthorpe and aboard Minerva; checked against an unofficial English transcription identifying PerfectBound 0-06-074831-1, edition unverified>) · [Source 7](<Neal Stephenson, Quicksilver (2003), Book 2, London and Vienna through Bohemia, Joachimsthal, Leipzig, Harz, Amsterdam, The Hague, Paris and Lyon; checked against an unofficial English transcription identifying PerfectBound 0-06-074831-1, edition unverified>) · [Source 8](<Neal Stephenson, Quicksilver (2003), Book 3, Huygens’s dinner, Eliza’s letters and Rhine journal, December 1688 in London and the Bishopsgate operation; checked against an unofficial English transcription identifying PerfectBound 0-06-074831-1, edition unverified>) · [Source 9](<Neal Stephenson, The Confusion (2004), Book 4, Throne Room of the Pasha in Algiers, Gulf of Cadiz to Cairo, Ahmadabad and the Surat–Broach road; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified>) · [Source 10](<Neal Stephenson, The Confusion (2004), Book 4, southern Mogul frontier, Malabar, Japan, the Pacific, Mexico, Qwghlm and the Thames; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified>) · [Source 11](<Neal Stephenson, The Confusion (2004), Book 5, Dunkerque and the Juvisy letters, Ireland, St-Malo and the Cherbourg correspondence; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified>) · [Source 12](<Neal Stephenson, The Confusion (2004), Book 5, London and Gresham’s College to Hamburg, Pretzsch, Leipzig, Dunkirk, the Meuse, Herrenhausen, Berlin and Hôtel Arcachon; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified>) · [Source 13](<Neal Stephenson, The System of the World (2004), Book 6, The Story Thus Far, the coach’s arrival, the explosions, Atalanta and the White Tower; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified>) · [Source 14](<Neal Stephenson, The System of the World (2004), Book 7, the Hanover succession, Mr Arlanc’s evidence, Monmouth Street, the Black Dogg and the Walbrook; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified>) · [Source 15](<Neal Stephenson, The System of the World (2004), Book 8, Jack’s custody, the Trial of the Pyx and the Tyburn procession; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified>) · [Source 16](<Neal Stephenson, The System of the World (2004), Book 8 and Epilogs, Johann’s visit, the Shaftoes and the fate of Daniel’s project; checked against an unofficial English transcription identifying PerfectBound 0-06-078885-2, edition unverified>)
 
 <a id="bomb-light"></a>
 ## [Bomb Light](../data/bomb-light-timeline/geography.json)
@@ -1236,13 +1236,13 @@ Spacing within each section counts selected passages only. Two glances can share
 <a id="os-sertoes"></a>
 ## [Os Sertões](../data/os-sertoes-timeline/geography.json)
 
-Últimos Dias IV follows the walk of 28 September. After the break, VI gives the fall on the fifth and the destruction on the sixth. Spacing follows scenes within each passage.
+The opening scenes compare recurring accounts of drought and rain. The biography and four campaigns follow Da Cunha’s dates. The axis measures scenes. Passage order returns to Savaget’s departure after the other column has reached Favela.
 
-Switch to passage order. The count of houses now comes before the discovery of the body, as it does on the page.
+Try passage order. The two June advances separate, the attack on the Whitworth moves into the stories told after the retreat, and the count of houses comes before the discovery of the body.
 
-The last days keep the chapter’s day numbers. The commission finds the body at dawn before the destruction ends. The photograph and written record follow the discovery. Their position relative to the last demolition is uncertain.
+The seasons have no common year. One column may span several days. The text separates the fall on the fifth from destruction on the sixth. The photograph and record follow the discovery at dawn. Their time relative to demolition remains uncertain.
 
-[Source 1](<https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/%C3%9Altimos_Dias/IV&oldid=37898>) · [Source 2](<https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/%C3%9Altimos_Dias/VI&oldid=41001>)
+[Source 5](<https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/A_Terra/II&oldid=546676>) · [Source 6](<https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-terra-iv/>) · [Source 7](<https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/o-homem-iii/>) · [Source 23](<https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-quarta-expedicao-ii/>) · [Source 24](<https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-quarta-expedicao-iii/>) · [Source 27](<https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/Quarta_Expedi%C3%A7%C3%A3o/VI&oldid=35692>) · [Source 30](<https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-nova-fase-da-luta-iii/>) · [Source 2](<https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/%C3%9Altimos_Dias/VI&oldid=41001>)
 
 <a id="paradise-lost"></a>
 ## [Paradise Lost](../data/paradise-lost-timeline/geography.json)

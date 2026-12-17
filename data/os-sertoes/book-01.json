@@ -1,7 +1,24 @@
 {
   "title": "Os Sertões",
-  "sources": ["https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/%C3%9Altimos_Dias/IV&oldid=37898"],
-  "limits": "The street descends south. The walkers’ left is east, to the right on this plan. Building shapes, lanes, the barricade and the path under the roofs are sketches. The drawing follows the return only as far as the joined roofs. Favella and Favela name one hill.",
+  "sources": [
+    "https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/%C3%9Altimos_Dias/IV&oldid=37898",
+    "https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/A_Terra/II&oldid=546676",
+    "https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/O_Homem/V&oldid=29507",
+    "https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-terra-i/",
+    "https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/o-homem-iv/",
+    "https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-ii/",
+    "https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-travessia-do-cambaio-ii/",
+    "https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-travessia-do-cambaio-iii/",
+    "https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-travessia-do-cambaio-iv/",
+    "https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-travessia-do-cambaio-v/",
+    "https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-expedicao-moreira-cesar-ii/",
+    "https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-expedicao-moreira-cesar-iii/",
+    "https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-expedicao-moreira-cesar-iv/",
+    "https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-quarta-expedicao-ii/",
+    "https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-quarta-expedicao-iii/",
+    "https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/Quarta_Expedi%C3%A7%C3%A3o/VI&oldid=35692"
+  ],
+  "limits": "The colours distinguish branches. On a shared track the later journeys can be followed in the reader. The bends, relief and spacing are sketches. No track joins Massete to Canudos or follows the flag home once the account loses sight of it. On the street plan downhill is south and the walkers’ left is east. Buildings and barriers are schematic. The plan stops at the joined roofs. The itinerary continues through open yards to a second view of the churches. Favella and Favela name one hill.",
   "routes": [
     {
       "name": "The visitors",
@@ -45,6 +62,753 @@
           "refs": [0]
         }
       ]
+    },
+    {
+      "name": "The traveller",
+      "time": "A Terra · entering the sertão",
+      "tint": "#366143",
+      "note": "Da Cunha invites an imaginary traveller to look north. The same landmarks recur in reverse when the wounded make for the railway.",
+      "stops": ["Queimadas", "Jacurici", "Cansanção", "Quirinquinquá", "Monte Santo"],
+      "visits": [
+        {
+          "id": "ground/rail",
+          "place": "Queimadas",
+          "label": "A gentle start",
+          "locator": "A Terra I · Em caminho para Monte Santo · partida de Queimadas",
+          "note": "The first stretch to the northeast is remarkably easy. Sand covers a level road, with horizontal sheets of stone just breaking the surface.",
+          "refs": [3]
+        },
+        {
+          "id": "ground/banks",
+          "place": "Jacurici",
+          "label": "Water under trees",
+          "locator": "A Terra I · Em caminho para Monte Santo · barrancas",
+          "note": "Beyond the bends of the Itapicuru the narrator picks out little woods on the rocky banks of the Jacurici. Their greenery gives a poor idea of the road ahead.",
+          "refs": [3]
+        },
+        {
+          "id": "ground/green",
+          "place": "Cansanção",
+          "label": "An island of green",
+          "locator": "A Terra I · Em caminho para Monte Santo · areais",
+          "note": "Past the little dams the sandy rises repeat so insistently that even a fast traveller seems to stand still. Fertile soil at Cansanção breaks the repetition.",
+          "refs": [3]
+        },
+        {
+          "id": "ground/granite",
+          "place": "Quirinquinquá",
+          "label": "A change of level",
+          "locator": "A Terra I · Em caminho para Monte Santo · expansão granítica",
+          "note": "The site stands on a high exposure of granite. Look north from it and valleys and peaks replace the flat horizon.",
+          "refs": [3]
+        },
+        {
+          "id": "ground/wall",
+          "place": "Monte Santo",
+          "label": "The wall and the view",
+          "locator": "A Terra II · Golpe de vista do alto de Monte Santo · abertura",
+          "note": "From the ridge the observer reads the country as if it were a relief map. The ranges run north, with the intermittent headwaters of the Bendegó between them.",
+          "refs": [1]
+        }
+      ],
+      "refs": [3, 1]
+    },
+    {
+      "name": "Conselheiro and his followers",
+      "time": "1893",
+      "tint": "#73517e",
+      "note": "After the clash at Massete the writer follows the party north through unnamed ranges. The gap leaves those days open.",
+      "stops": ["Bom Conselho", "Monte Santo road", "Massete", "Canudos"],
+      "visits": [
+        {
+          "id": "flight/square",
+          "place": "Bom Conselho",
+          "label": "The tax notices",
+          "locator": "O Homem IV · Hégira para o sertão · dia de feira",
+          "note": "At market time Conselheiro orders the boards bearing municipal notices burned in the square. His sermon turns openly against the new laws.",
+          "refs": [4]
+        },
+        {
+          "id": "flight/road",
+          "place": "Monte Santo road",
+          "label": "Out of the town",
+          "locator": "O Homem IV · Hégira para o sertão · estrada de Monte Santo",
+          "note": "The party leaves on the road towards Monte Santo. Its name gives a direction of travel. The passage does not take the followers into that town.",
+          "refs": [4]
+        },
+        {
+          "id": "flight/police",
+          "place": "Massete",
+          "label": "The pursuit fails",
+          "locator": "O Homem IV · Hégira para o sertão · entre Tucano e Cumbe",
+          "note": "Police catch up between Tucano and Cumbe near the Ovó hills. They attack, break and flee. The party resumes its march, avoiding population centres.",
+          "refs": [4]
+        },
+        {
+          "id": "flight/ranch",
+          "place": "Canudos",
+          "label": "The ranch by the river",
+          "locator": "O Homem V · Canudos, antecedentes · chegada em 1893",
+          "note": "At the old cattle ranch beside the Vaza-Barris an earlier church still stands. The roofless house on a spur of Favela recalls the ranch’s former owners.",
+          "refs": [2]
+        }
+      ],
+      "refs": [4, 2]
+    },
+    {
+      "name": "Pires Ferreira",
+      "time": "First expedition · November 1896",
+      "tint": "#833323",
+      "note": "A train brings the detachment to Juazeiro. The march ends in Uauá. Four days of forced marches take the survivors back, with no return stages specified.",
+      "stops": ["Juazeiro", "Lagoa do Boi", "Caraibinhas", "Mari", "Mocambo", "Rancharia", "Uauá"],
+      "visits": [
+        {
+          "id": "pires/train",
+          "place": "Juazeiro",
+          "label": "The end of the line",
+          "locator": "A Luta II · Causas próximas da luta · 7 e 12 de novembro",
+          "note": "The men arrive by rail on the seventh and wait for supplies. When they leave at dusk on the twelfth they still lack essentials for the crossing.",
+          "refs": [5]
+        },
+        {
+          "id": "pires/pool",
+          "place": "Lagoa do Boi",
+          "label": "Remnants of water",
+          "locator": "A Luta II · Causas próximas da luta · lagoa do Boi e pousos",
+          "note": "After the first bivouac two leagues out, a forty-kilometre stretch of empty road leads to a hollow with a little water left in it.",
+          "refs": [5]
+        },
+        {
+          "id": "pires/car",
+          "place": "Caraibinhas",
+          "label": "The next shelter",
+          "locator": "A Luta II · Causas próximas da luta · lagoa do Boi e pousos · Caraibinhas",
+          "note": "This is the first named stage after the pool. The narrator groups several isolated farms and halts together. He gives no overnight schedule.",
+          "refs": [5]
+        },
+        {
+          "id": "pires/mari",
+          "place": "Mari",
+          "label": "Through the dry country",
+          "locator": "A Luta II · Causas próximas da luta · lagoa do Boi e pousos · Mari",
+          "note": "Mari follows Caraibinhas on a road where some stops already stand deserted. The passage leaves open which farms still have people in them.",
+          "refs": [5]
+        },
+        {
+          "id": "pires/mocambo",
+          "place": "Mocambo",
+          "label": "Flocks heading north",
+          "locator": "A Luta II · Causas próximas da luta · lagoa do Boi e pousos · Mocambo",
+          "note": "In this stretch of the march households have driven their goats north. Da Cunha leaves two explanations open, fear of drought and fear of the news.",
+          "refs": [5]
+        },
+        {
+          "id": "pires/ranch",
+          "place": "Rancharia",
+          "label": "The last name before Uauá",
+          "locator": "A Luta II · Causas próximas da luta · lagoa do Boi e pousos · Rancharia",
+          "note": "The list ends here but admits other unnamed halts. The detachment reaches the market town exhausted.",
+          "refs": [5]
+        },
+        {
+          "id": "pires/market",
+          "place": "Uauá",
+          "label": "Two streets and a square",
+          "locator": "A Luta II · Causas próximas da luta · dia 19 e saídas dos quatro caminhos",
+          "note": "On the nineteenth the soldiers halt in the square. Sentries guard four roads, yet nearly the whole population gets out in small groups the following evening.",
+          "refs": [5]
+        }
+      ],
+      "refs": [5]
+    },
+    {
+      "name": "The standard of the Divino",
+      "time": "21 November 1896",
+      "tint": "#73517e",
+      "note": "Follow the procession into Uauá and the withdrawal of the banner towards Canudos. Its disappearance into the scrub ends the view.",
+      "stops": ["The floodplain", "The pickets", "Uauá", "Canudos"],
+      "visits": [
+        {
+          "id": "banner/plain",
+          "place": "The floodplain",
+          "label": "A chorus before dawn",
+          "locator": "A Luta II · Primeiro combate · extremo da várzea",
+          "note": "The soldiers hear a procession approaching. A large wooden cross and the standard of the Holy Spirit lead people carrying images, palms and weapons.",
+          "refs": [5]
+        },
+        {
+          "id": "banner/guard",
+          "place": "The pickets",
+          "label": "The sentries fall back",
+          "locator": "A Luta II · Primeiro combate · linha de sentinelas",
+          "note": "The narrator thinks the crowd came almost up to the line before waking the guards. The sentries fire and run towards the square.",
+          "refs": [5]
+        },
+        {
+          "id": "banner/square",
+          "place": "Uauá",
+          "label": "Circling the houses",
+          "locator": "A Luta II · Primeiro combate · voltas ao largo",
+          "note": "After the first clash, people rally around the torn standard and circle through the streets. Their opponents make no pursuit.",
+          "refs": [5]
+        },
+        {
+          "id": "banner/return",
+          "place": "Canudos",
+          "label": "The banner goes home",
+          "locator": "A Luta II · Primeiro combate · bandeira sagrada",
+          "note": "Da Cunha names the destination as he loses sight of the flag at the edge of the caatinga. The intervening road and arrival remain off the page.",
+          "refs": [5]
+        }
+      ],
+      "refs": [5]
+    },
+    {
+      "name": "Febrônio’s column",
+      "time": "Second expedition · January 1897",
+      "tint": "#9d5c1f",
+      "note": "The shortest road costs the column its speed. Each obstacle to the artillery takes another bite out of the food supply.",
+      "stops": [
+        "Monte Santo", "Cariacá", "Acaru", "Laje de Dentro", "Ipueiras", "Penedo", "Mulungu", "Rancho das Pedras",
+        "Cambaio", "Tabuleirinhos"
+      ],
+      "visits": [
+        {
+          "id": "febronio/base",
+          "place": "Monte Santo",
+          "label": "A short road on paper",
+          "locator": "Travessia do Cambaio II · Em marcha para Canudos · partida",
+          "note": "On 12 January the expedition sets off along the Cambaio road. It has the shortest distance to cover of the alternatives Da Cunha describes.",
+          "refs": [6]
+        },
+        {
+          "id": "febronio/river",
+          "place": "Cariacá",
+          "label": "The easy valley",
+          "locator": "Travessia do Cambaio II · Em marcha para Canudos · vale do Cariacá",
+          "note": "A belt of fertile ground follows the valley under woodland so dense it resembles forest. The initial ease of the road proves misleading.",
+          "refs": [6]
+        },
+        {
+          "id": "febronio/ascent",
+          "place": "Acaru",
+          "label": "Three climbs",
+          "locator": "Travessia do Cambaio II · Em marcha para Canudos · sopé da serra",
+          "note": "Paths turn stony at the foot of the range. The road swings east into a succession of three steep climbs.",
+          "refs": [6]
+        },
+        {
+          "id": "febronio/divide",
+          "place": "Laje de Dentro",
+          "label": "Clearing the track",
+          "locator": "Travessia do Cambaio II · Em marcha para Canudos · dois dias",
+          "note": "The guns take two days to reach the high site. Men ahead of them clear obstructions and cut detours to avoid the worst gradients.",
+          "refs": [6]
+        },
+        {
+          "id": "febronio/camp",
+          "place": "Ipueiras",
+          "label": "A hollow camp",
+          "locator": "Travessia do Cambaio II · Em marcha para Canudos · bacia do Bendegó",
+          "note": "Beyond the watershed the column camps deep among the rocks. Da Cunha imagines the fire it might have drawn from above. Nobody attacks here.",
+          "refs": [6]
+        },
+        {
+          "id": "febronio/half",
+          "place": "Penedo",
+          "label": "Halfway north",
+          "locator": "Travessia do Cambaio II · Em marcha para Canudos · antemanhã",
+          "note": "Before daylight they move north out of the hollow. At about the halfway point tracks divide and plunge into gullies without shelter from the sun.",
+          "refs": [6]
+        },
+        {
+          "id": "febronio/oxen",
+          "place": "Mulungu",
+          "label": "The last two oxen",
+          "locator": "Travessia do Cambaio II · Em marcha para Canudos · amanhecer de 17",
+          "note": "Suspected scouts keep the soldiers sleeping under arms. By the seventeenth the last two oxen have to feed more than five hundred men.",
+          "refs": [6]
+        },
+        {
+          "id": "febronio/guide",
+          "place": "Rancho das Pedras",
+          "label": "Jesuíno stays",
+          "locator": "Travessia do Cambaio II · Em marcha para Canudos · Domingos Jesuíno",
+          "note": "Many pack animals disappear, and the commissary goes away. The guide Domingos Jesuíno leads the column on to camp roughly two leagues from Canudos.",
+          "refs": [6]
+        },
+        {
+          "id": "febronio/pass",
+          "place": "Cambaio",
+          "label": "A passage between walls",
+          "locator": "Travessia do Cambaio III · O Cambaio · estrada e primeiro recontro",
+          "note": "The column files into a cleft. Sunlight on broken slabs looks like the movement of weapons. Binoculars reveal nobody until the defenders open fire.",
+          "refs": [7]
+        },
+        {
+          "id": "febronio/water",
+          "place": "Tabuleirinhos",
+          "label": "Water from Cipó",
+          "locator": "Travessia do Cambaio IV · Nos Tabuleirinhos · lagoa do Cipó",
+          "note": "The troops halt near the settlement and drink from the small, dirty pool. During the night defenders close around the sleeping camp.",
+          "refs": [8]
+        }
+      ],
+      "refs": [6, 7, 8]
+    },
+    {
+      "name": "Withdrawal under Pajeú’s pursuit",
+      "time": "Second expedition · after the second fight",
+      "tint": "#833323",
+      "note": "The retreat takes the column back into the same cleft. Pajeú’s men run along the heights beside it.",
+      "stops": ["Tabuleirinhos", "Cambaio", "Bendegó de Baixo", "Monte Santo"],
+      "visits": [
+        {
+          "id": "pursuit/gun",
+          "place": "Tabuleirinhos",
+          "label": "A shell jams",
+          "locator": "Travessia do Cambaio IV · Segundo combate · Krupp",
+          "note": "To release a stuck shell the soldiers fire towards Canudos. The encircling men attack before the column can start its last advance.",
+          "refs": [8]
+        },
+        {
+          "id": "pursuit/rocks",
+          "place": "Cambaio",
+          "label": "Stones down the slopes",
+          "locator": "Travessia do Cambaio V · Retirada · gargantas",
+          "note": "Pajeú sends men along the flanks. From above they lever loose boulders while the troops below take such shelter as the angle of the road affords.",
+          "refs": [9]
+        },
+        {
+          "id": "pursuit/level",
+          "place": "Bendegó de Baixo",
+          "label": "A level defence",
+          "locator": "Travessia do Cambaio V · Retirada · três horas de marcha",
+          "note": "After three hours the road levels out on a little plateau. The last attack on the guns fails at nightfall. A flock of goats runs into the hungry camp.",
+          "refs": [9]
+        },
+        {
+          "id": "pursuit/silence",
+          "place": "Monte Santo",
+          "label": "A silent reception",
+          "locator": "Travessia do Cambaio V · Retirada · população",
+          "note": "The men set out again early. Even those carrying their companions limp on wounded feet. The people of Monte Santo watch them enter in silence.",
+          "refs": [9]
+        }
+      ],
+      "refs": [8, 9]
+    },
+    {
+      "name": "Moreira César’s march",
+      "time": "Third expedition · February and March 1897",
+      "tint": "#73517e",
+      "note": "A review becomes a forced march. The March account names Angico on both sides of the Pitombas encounter. The map leaves its disputed place in this sequence open.",
+      "stops": [
+        "Monte Santo", "Cumbe", "Cajazeiras", "Serra Branca · east", "Rosário", "Pitombas", "Umburanas", "Favela",
+        "Canudos"
+      ],
+      "visits": [
+        {
+          "id": "cesar/review",
+          "place": "Monte Santo",
+          "label": "The review turns into departure",
+          "locator": "Expedição Moreira César II · Partida de Monte Santo · revista",
+          "note": "Marching orders had set departure for the twenty-second. At the previous evening’s inspection the colonel suddenly puts the men on the road.",
+          "refs": [10]
+        },
+        {
+          "id": "cesar/ahead",
+          "place": "Cumbe",
+          "label": "A divided column",
+          "locator": "Expedição Moreira César II · Primeiros erros · vanguarda",
+          "note": "The advance guard takes three days to get here. The commander has been detained at a nearby farm after a seizure, and the rest of the force falls behind.",
+          "refs": [10]
+        },
+        {
+          "id": "cesar/night",
+          "place": "Cajazeiras",
+          "label": "A start before daylight",
+          "locator": "Expedição Moreira César II · Primeiros erros · antemanhã de 26",
+          "note": "The men reach the site on the twenty-fifth. Before dawn next morning they set out north again. Sandy flats make this road look easier than it is.",
+          "refs": [10]
+        },
+        {
+          "id": "cesar/thirst",
+          "place": "Serra Branca · east",
+          "label": "The missing water",
+          "locator": "Expedição Moreira César II · Nova estrada · chegada à Serra Branca",
+          "note": "After eight hours the men find only a little water. Their lifting jack cannot drive a pump tube. This Serra Branca lies on the way out of Cumbe. The road to the railway has a namesake.",
+          "refs": [10]
+        },
+        {
+          "id": "cesar/storm",
+          "place": "Rosário",
+          "label": "The false alarm",
+          "locator": "Expedição Moreira César II · Nova estrada · chuva de 1º de março",
+          "note": "An alarm during a shower sends the commander galloping towards the supposed enemy. What he meets is a supply train from a friendly farmer.",
+          "refs": [10]
+        },
+        {
+          "id": "cesar/bend",
+          "place": "Pitombas",
+          "label": "The bow of the stream",
+          "locator": "Expedição Moreira César III · Pitombas e O primeiro encontro",
+          "note": "The track cuts across the arc of a stream. Shots come from the side. The attackers escape under cover of the banks, leaving the soldiers little to fire at.",
+          "refs": [11]
+        },
+        {
+          "id": "cesar/guns",
+          "place": "Umburanas",
+          "label": "Two shots",
+          "locator": "Expedição Moreira César III · Dois cartões de visita ao Conselheiro",
+          "note": "After a headlong advance in which the soldiers shed equipment, the guns halt on the height. Jesuíno points out the direction and the commander orders two shots.",
+          "refs": [11]
+        },
+        {
+          "id": "cesar/sight",
+          "place": "Favela",
+          "label": "The roofs appear",
+          "locator": "Expedição Moreira César III · Um olhar sobre Canudos",
+          "note": "Canudos appears below, caught in the river bend. From above the men can take in at once the narrow streets that will break up their formation.",
+          "refs": [11]
+        },
+        {
+          "id": "cesar/houses",
+          "place": "Canudos",
+          "label": "Battalions disappear indoors",
+          "locator": "Expedição Moreira César IV · Conflitos parciais · casas marginais",
+          "note": "Some attackers cross the river and set fire to the first houses. Pursuit leads them deeper between the walls. A unit entering the lanes splits into isolated men.",
+          "refs": [12]
+        }
+      ],
+      "refs": [10, 11, 12]
+    },
+    {
+      "name": "Artur Oscar’s first column",
+      "time": "Fourth expedition · June 1897",
+      "tint": "#225672",
+      "note": "The guns, advance guard and baggage occupy different stretches at the same hour. The stages follow the column as a whole.",
+      "stops": [
+        "Monte Santo", "Rio Pequeno", "Caldeirão Grande", "Gitirana", "Juá", "Aracati", "Juetê", "Rosário",
+        "Rancho do Vigário", "Angico", "Pitombas", "Favela"
+      ],
+      "visits": [
+        {
+          "id": "oscar/departure",
+          "place": "Monte Santo",
+          "label": "The heavy gun",
+          "locator": "Quarta Expedição II · A marcha · dia 17",
+          "note": "The artillery leaves on 17 June. Twenty yokes of oxen struggle to haul the heavy gun through mud and over makeshift crossings.",
+          "refs": [13]
+        },
+        {
+          "id": "oscar/lag",
+          "place": "Rio Pequeno",
+          "label": "A league behind",
+          "locator": "Quarta Expedição II · A marcha · dez quilômetros",
+          "note": "When the light pieces reach the stream ten kilometres out, the heavy one already trails them by a league.",
+          "refs": [13]
+        },
+        {
+          "id": "oscar/delay",
+          "place": "Caldeirão Grande",
+          "label": "Three days for three leagues",
+          "locator": "Quarta Expedição II · A marcha · tarde de 19",
+          "note": "Only on the nineteenth does the slow gun catch up here. That gives the artillery a chance to put the brigade back together.",
+          "refs": [13]
+        },
+        {
+          "id": "oscar/engineers",
+          "place": "Gitirana",
+          "label": "Waiting for a track",
+          "locator": "Quarta Expedição II · Alteração da formatura · engenheiros",
+          "note": "The commander has gone on with a small escort. The artillery has to wait while the engineers clear a way through the scrub.",
+          "refs": [13]
+        },
+        {
+          "id": "oscar/meeting",
+          "place": "Juá",
+          "label": "The column closes up",
+          "locator": "Quarta Expedição II · Alteração da formatura · noite de 22",
+          "note": "The front reaches Juá quickly. By evening the brigades join it. The convoy alone remains somewhere on the road behind.",
+          "refs": [13]
+        },
+        {
+          "id": "oscar/repair",
+          "place": "Aracati",
+          "label": "Two departures",
+          "locator": "Quarta Expedição II · Alteração da formatura · manhã de 23",
+          "note": "The generals head here in the morning. The artillery cannot start until midday because the road still needs repairs.",
+          "refs": [13]
+        },
+        {
+          "id": "oscar/rain",
+          "place": "Juetê",
+          "label": "A night apart",
+          "locator": "Quarta Expedição II · Incidentes · pernoite de Oscar",
+          "note": "Oscar and his staff spend the night here while Barbosa heads for Rosário. Elsewhere on the road the big gun sticks in the cut through the scrub.",
+          "refs": [13]
+        },
+        {
+          "id": "oscar/bank",
+          "place": "Rosário",
+          "label": "The banks have to be cut",
+          "locator": "Quarta Expedição II · Incidentes · rio Rosário",
+          "note": "The commander reaches the farm before dawn. For the guns to cross, men have to slope the banks of the river.",
+          "refs": [13]
+        },
+        {
+          "id": "oscar/pass",
+          "place": "Rancho do Vigário",
+          "label": "On either side of a ridge",
+          "locator": "Quarta Expedição II · No Rosário · boqueirão",
+          "note": "The advance guard reaches the halt beyond the gorge while the heavy gun is still climbing on the other side. Rain descends on the scattered troops.",
+          "refs": [13]
+        },
+        {
+          "id": "oscar/bridges",
+          "place": "Angico",
+          "label": "A flank attack",
+          "locator": "Quarta Expedição II · Passagem nas Pitombas · antes do Angico",
+          "note": "After crossing the stream on two small bridges, the column comes under fire before reaching Angico at noon. Pajeú has brought the pickets together.",
+          "refs": [13]
+        },
+        {
+          "id": "oscar/memory",
+          "place": "Pitombas",
+          "label": "What March left behind",
+          "locator": "Quarta Expedição II · Passagem nas Pitombas · Recordações cruéis",
+          "note": "The marchers recognize the ground of the previous expedition’s first encounter. Strips of uniform still hang from branches and the dead remain beside the track.",
+          "refs": [13]
+        },
+        {
+          "id": "oscar/trapped",
+          "place": "Favela",
+          "label": "A hollow at the summit",
+          "locator": "Quarta Expedição II · O alto da Favela · chegada pelo sul",
+          "note": "The crest turns out to be a hollow among nearby heights. Anyone reaching it from the south must go farther before Canudos comes into view.",
+          "refs": [13]
+        }
+      ],
+      "refs": [13]
+    },
+    {
+      "name": "Savaget’s second column",
+      "time": "Fourth expedition · June 1897",
+      "tint": "#b15c38",
+      "note": "Savaget follows the river from the east. Instead of meeting the first column in Canudos he turns aside to relieve it on Favela.",
+      "stops": [
+        "Aracaju", "Jeremoabo", "Passagem", "Canabrava", "Brejinho", "Mauari", "Canché", "Estrada Velha",
+        "Serra Vermelha", "Cocorobó", "Macambira", "Plateau", "Favela"
+      ],
+      "visits": [
+        {
+          "id": "savaget/port",
+          "place": "Aracaju",
+          "label": "Separate brigades",
+          "locator": "Quarta Expedição III · Coluna Savaget · partida",
+          "note": "The brigades leave the coast separately and come through Sergipe. Da Cunha gives a total of seventy leagues for the march, without listing the early stages.",
+          "refs": [14]
+        },
+        {
+          "id": "savaget/union",
+          "place": "Jeremoabo",
+          "label": "The brigades unite",
+          "locator": "Quarta Expedição III · Coluna Savaget · dias 8 e 16",
+          "note": "The column reorganizes on 8 June. It leaves as a single body on the sixteenth, with two light guns.",
+          "refs": [14]
+        },
+        {
+          "id": "savaget/passage",
+          "place": "Passagem",
+          "label": "Following the river",
+          "locator": "Quarta Expedição III · Carlos Teles · roteiro pelo Vaza-Barris · Passagem",
+          "note": "Passagem begins the list of small sites along the river. The narrator gives a pace of two leagues per day for this stretch without dating every stop.",
+          "refs": [14]
+        },
+        {
+          "id": "savaget/cane",
+          "place": "Canabrava",
+          "label": "The reconnaissance",
+          "locator": "Quarta Expedição III · Carlos Teles · roteiro pelo Vaza-Barris · Canabrava",
+          "note": "Twenty men have already explored ahead of this march. Their report lets the column pass such intermediate sites as Canabrava without expecting immediate attack.",
+          "refs": [14]
+        },
+        {
+          "id": "savaget/brejo",
+          "place": "Brejinho",
+          "label": "An open road",
+          "locator": "Quarta Expedição III · Carlos Teles · roteiro pelo Vaza-Barris · Brejinho",
+          "note": "Brejinho comes between Canabrava and Mauari in the scouts’ cleared stretch. The place list follows the bank without recording individual crossings.",
+          "refs": [14]
+        },
+        {
+          "id": "savaget/mauari",
+          "place": "Mauari",
+          "label": "The middle reach",
+          "locator": "Quarta Expedição III · Carlos Teles · roteiro pelo Vaza-Barris · Mauari",
+          "note": "Mauari stands midway in the seven names Da Cunha gives between the assembled brigades and contact. The itinerary here measures progress by small holdings.",
+          "refs": [14]
+        },
+        {
+          "id": "savaget/canche",
+          "place": "Canché",
+          "label": "Still short of the hills",
+          "locator": "Quarta Expedição III · Carlos Teles · roteiro pelo Vaza-Barris · Canché",
+          "note": "The column passes Canché before turning up in the account at Estrada Velha. The anticipated obstruction lies farther on, where the ground begins to rise.",
+          "refs": [14]
+        },
+        {
+          "id": "savaget/old",
+          "place": "Estrada Velha",
+          "label": "Last approach",
+          "locator": "Quarta Expedição III · Carlos Teles · roteiro pelo Vaza-Barris · Estrada Velha",
+          "note": "One more named site, Serra Vermelha, separates Estrada Velha from the fighting. Beyond it the riverbed will become the only way through the gorge.",
+          "refs": [14]
+        },
+        {
+          "id": "savaget/ridge",
+          "place": "Serra Vermelha",
+          "label": "A warning confirmed",
+          "locator": "Quarta Expedição III · Carlos Teles · roteiro pelo Vaza-Barris · 25 de junho",
+          "note": "The scouts put the limit of the safe road here. On the twenty-fifth the column arrives expecting to fight.",
+          "refs": [14]
+        },
+        {
+          "id": "savaget/gorge",
+          "place": "Cocorobó",
+          "label": "A road in the riverbed",
+          "locator": "Quarta Expedição III · Cocorobó · Diante das trincheiras",
+          "note": "The river forks among steep hills. The soldiers stop short of the defences. Three hours of firing bring them no closer to the narrow passage.",
+          "refs": [14]
+        },
+        {
+          "id": "savaget/mouth",
+          "place": "Macambira",
+          "label": "One day for a few kilometres",
+          "locator": "Quarta Expedição III · Macambira · dia 26",
+          "note": "Continuous fighting consumes the next day in a short advance to the confluence. Huts on the heights now give the first signs of the settlement.",
+          "refs": [14]
+        },
+        {
+          "id": "savaget/guns",
+          "place": "Plateau",
+          "label": "Two kilometres out",
+          "locator": "Quarta Expedição III · Bombardeio · pequeno platô",
+          "note": "On the twenty-eighth the column opens fire from a small plateau. A detachment goes ahead to explore the left flank as far as Favela.",
+          "refs": [14]
+        },
+        {
+          "id": "savaget/relief",
+          "place": "Favela",
+          "label": "Two messengers",
+          "locator": "Quarta Expedição III · Emissário inesperado",
+          "note": "The first request for help seems incredible. A second messenger confirms it and Savaget brings the entire column to Favela around eleven.",
+          "refs": [14]
+        }
+      ],
+      "refs": [14]
+    },
+    {
+      "name": "The sick and wounded",
+      "time": "Fourth expedition · after the July attack",
+      "tint": "#366143",
+      "note": "Along the Rosário road the groups break up. The more fortunate reach Juá in four days. A single duration cannot describe everyone’s journey.",
+      "stops": [
+        "Favela", "Umburanas", "Rancho do Vigário", "Juá", "Caldeirão Grande", "Monte Santo", "Quirinquinquá",
+        "Cansanção", "Serra Branca", "Jacurici", "Queimadas"
+      ],
+      "visits": [
+        {
+          "id": "return/start",
+          "place": "Favela",
+          "label": "Leaving in batches",
+          "locator": "Quarta Expedição VI · Pelas estradas · Os feridos · saída",
+          "note": "Some go in hammocks or ride. Most walk. The hot hours force a halt, but the men who can move quickly soon outdistance their companions.",
+          "refs": [15]
+        },
+        {
+          "id": "return/convoy",
+          "place": "Umburanas",
+          "label": "The ruined house",
+          "locator": "Quarta Expedição VI · Pelas estradas · Os feridos · cercanias de Umburanas",
+          "note": "The wreck of a house recalls the attack on the ammunition convoy. Farther on, bones beside the road recall the earlier retreat.",
+          "refs": [15]
+        },
+        {
+          "id": "return/rag",
+          "place": "Rancho do Vigário",
+          "label": "Branches in uniform",
+          "locator": "Quarta Expedição VI · Pelas estradas · Os feridos · galhos dos angicos",
+          "note": "Near the ranch, scraps of blue and white coats and red trousers hang among the bare branches. From a distance the dead growth seems to flower.",
+          "refs": [15]
+        },
+        {
+          "id": "return/fork",
+          "place": "Juá",
+          "label": "The fork in three roads",
+          "locator": "Quarta Expedição VI · Os mais ditosos · trifurcação",
+          "note": "The tracks to Calumbi, Rosário and Monte Santo meet at a mud house under tall trees. Some travellers, four days out, begin to think themselves safe.",
+          "refs": [15]
+        },
+        {
+          "id": "return/farm",
+          "place": "Caldeirão Grande",
+          "label": "A more living green",
+          "locator": "Quarta Expedição VI · Os mais ditosos · mais um dia",
+          "note": "One more day brings these walkers to the farm on a height. For a few hours the greener little hills relieve the procession of scorched plains.",
+          "refs": [15]
+        },
+        {
+          "id": "return/town",
+          "place": "Monte Santo",
+          "label": "A promise of shelter",
+          "locator": "Quarta Expedição VI · Ao outro dia · velho tamarineiro",
+          "note": "A white chapel looks inviting from a distance. Close up the town stands nearly empty. The walkers sleep outdoors by the market, competing for a tree’s shade.",
+          "refs": [15]
+        },
+        {
+          "id": "return/cacti",
+          "place": "Quirinquinquá",
+          "label": "Two houses on stone",
+          "locator": "Quarta Expedição VI · Eram mais dezesseis léguas · mandacarus",
+          "note": "They leave early and separately. Here a granite outcrop carries two dwellings among tall cacti, a landmark the opening landscape chapter approaches from the opposite direction.",
+          "refs": [15]
+        },
+        {
+          "id": "return/dust",
+          "place": "Cansanção",
+          "label": "A ring of pools",
+          "locator": "Quarta Expedição VI · Eram mais dezesseis léguas · ipueiras",
+          "note": "The narrator now picks out a dozen houses surrounded by pools. The marchers depend on such stops for water throughout the crossing.",
+          "refs": [15]
+        },
+        {
+          "id": "return/shade",
+          "place": "Serra Branca",
+          "label": "Under the palms",
+          "locator": "Quarta Expedição VI · Eram mais dezesseis léguas · ouricurizeiros",
+          "note": "The shade of flowering palms gives this stop the air of a festive drovers’ camp. The journey from Monte Santo to the trains will take six or eight days.",
+          "refs": [15]
+        },
+        {
+          "id": "return/pool",
+          "place": "Jacurici",
+          "label": "Water of doubtful quality",
+          "locator": "Quarta Expedição VI · Eram mais dezesseis léguas · lagoas",
+          "note": "Jacurici closes the named sequence. The account goes on to mention other pools where the water looks green and suspect.",
+          "refs": [15]
+        },
+        {
+          "id": "return/train",
+          "place": "Queimadas",
+          "label": "The last scramble",
+          "locator": "Quarta Expedição VI · Incêndios · chegada aos trens",
+          "note": "The exhausted men arrive in scattered groups and crowd the trains. Da Cunha has also followed the damage some of them inflicted on the homes they passed.",
+          "refs": [15]
+        }
+      ],
+      "refs": [15]
     }
   ]
 }

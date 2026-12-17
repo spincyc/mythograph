@@ -1,23 +1,74 @@
 {
   "title": "The Eumenides",
-  "sources": ["https://kosmossociety.org/eumenides-aeschylus/"],
+  "sources": ["https://kosmossociety.org/eumenides-aeschylus/", "https://www.theoi.com/Text/AeschylusEumenides.html"],
   "limits": "The equal count is final. The division among the human judges remains open. Orestes speaks of a return to Argos. We see the escort of the Erinyes.",
   "routes": [
     {
+      "name": "Apollo comes to Delphi",
+      "time": "The Eumenides 1–33",
+      "tint": "#96581e",
+      "note": "In the Pythia’s opening prayer an older journey leads to the very shrine from which she will recoil.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Delos", "Attic shore", "Parnassus", "Delphi"],
+      "visits": [
+        {
+          "id": "oracle/gift",
+          "place": "Delos",
+          "label": "The gift and the island",
+          "locator": "The Eumenides 1–10",
+          "refs": [0, 1],
+          "note": "Phoebe gives the oracular seat to Phoebus. The new holder leaves Delos."
+        },
+        {
+          "id": "oracle/landing",
+          "place": "Attic shore",
+          "label": "A landing on Pallas’ shore",
+          "locator": "The Eumenides 9–12",
+          "refs": [0, 1],
+          "note": "The Pythia names the busy shores of Pallas on the way to Parnassus. She gives no harbour name."
+        },
+        {
+          "id": "oracle/builders",
+          "place": "Parnassus",
+          "label": "An escort of road builders",
+          "locator": "The Eumenides 10–15",
+          "refs": [0, 1],
+          "note": "The children of Hephaestus accompany him on the way to the dwellings of Parnassus. The people and Delphus receive him."
+        },
+        {
+          "id": "oracle/seat",
+          "place": "Delphi",
+          "label": "Fourth on the seat",
+          "locator": "The Eumenides 14–33",
+          "refs": [0, 1],
+          "note": "Zeus establishes the fourth prophet. After recalling this succession the Pythia calls on the Pleistus and the local gods before taking her own seat."
+        }
+      ]
+    },
+    {
       "name": "Orestes",
-      "time": "The Eumenides 64–84, 235–244",
+      "time": "The Eumenides 34–93, 235–244, 585–608, 752–776",
       "tint": "#21635b",
       "note": "Apollo tells Orestes to take refuge with Athena. The next scene finds him already in Athens.",
       "major": true,
-      "refs": [0],
-      "stops": ["Delphi", "Athena’s image"],
+      "refs": [0, 1],
+      "stops": ["Omphalos", "Delphi", "Athena’s image", "Hill of Ares"],
       "visits": [
+        {
+          "id": "flight/stone",
+          "place": "Omphalos",
+          "label": "Blood at the centre-stone",
+          "locator": "The Eumenides 34–60",
+          "refs": [0, 1],
+          "note": "The Pythia comes back terrified. She describes a bloody sword and a branch bound with wool in the hands of the suppliant seated on the stone."
+        },
         {
           "id": "flight/temple",
           "place": "Delphi",
           "label": "A way out",
           "locator": "The Eumenides 34–84",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "The Pythia reports a suppliant surrounded by sleepers. Apollo gives him his next destination."
         },
         {
@@ -25,35 +76,106 @@
           "place": "Athena’s image",
           "label": "A second sanctuary",
           "locator": "The Eumenides 235–244",
-          "refs": [0],
-          "note": "Orestes reaches Athena’s wooden image and speaks of his travels by land and sea."
+          "refs": [0, 1],
+          "note": "Orestes reaches Athena’s ancient image and speaks of his travels by land and sea."
+        },
+        {
+          "id": "flight/trial",
+          "place": "Hill of Ares",
+          "label": "An Argive again",
+          "locator": "The Eumenides 585–608, 734–776",
+          "refs": [0, 1],
+          "note": "Orestes admits the deed, wins release on a tie and swears an oath for the future of Argos and Athens. His return remains a promise.",
+          "links": [
+            { "label": "The Argive oath", "hash": "#oresteia?item=pledge" }
+          ]
         }
       ]
     },
     {
       "name": "The Erinyes",
-      "time": "The Eumenides 88–139, 230–255",
+      "time": "The Eumenides 94–139, 230–260, 582–608, 752–793",
       "tint": "#9d3928",
       "note": "Clytaemestra’s ghost wakes the sleeping pursuers. They take up the trail and find Orestes in Athens.",
       "major": true,
-      "refs": [0],
-      "stops": ["Delphi", "Athena’s image"],
+      "refs": [0, 1],
+      "stops": ["Delphi", "Athena’s image", "Hill of Ares"],
       "visits": [
         {
           "id": "hunt/ghost",
           "place": "Delphi",
           "label": "A mother’s reproach",
-          "locator": "The Eumenides 88–139",
-          "refs": [0],
-          "note": "The ghost calls on the sleeping band. Her killer has slipped away."
+          "locator": "The Eumenides 94–139",
+          "refs": [0, 1],
+          "note": "The ghost calls on the sleeping band. Her killer has slipped away.",
+          "links": [
+            { "label": "The summons from the dead", "hash": "#oresteia?item=ghost" }
+          ]
         },
         {
           "id": "hunt/blood",
           "place": "Athena’s image",
           "label": "A trail of blood",
-          "locator": "The Eumenides 243–255",
-          "refs": [0],
+          "locator": "The Eumenides 245–260",
+          "refs": [0, 1],
           "note": "Like hounds after a wounded fawn, the Erinyes follow the scent to their quarry."
+        },
+        {
+          "id": "hunt/charge",
+          "place": "Hill of Ares",
+          "label": "Blood kin and strangers",
+          "locator": "The Eumenides 582–608, 752–793",
+          "refs": [0, 1],
+          "note": "The accusers insist on the mother’s blood claim. After the tie they threaten to visit their anger on the land.",
+          "links": [
+            { "label": "The threat after acquittal", "hash": "#oresteia?item=blight" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Athena answers the call",
+      "time": "The Eumenides 287–298, 397–489, 566–710, 1003–end",
+      "tint": "#21635b",
+      "note": "Orestes speculates about where she might be. Athena herself names the river from which she heard him.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Scamander", "Athena’s image", "Hill of Ares", "Home below ground"],
+      "visits": [
+        {
+          "id": "pallas/river",
+          "place": "Scamander",
+          "label": "A share in the spoils",
+          "locator": "The Eumenides 397–405, Smyth’s note 16",
+          "refs": [0, 1],
+          "note": "Athena says she was taking possession of an allotment won by the Achaeans. The Kosmos text has a chariot at 405. Smyth brackets that line and discusses the uncertainty in note 16."
+        },
+        {
+          "id": "pallas/hearing",
+          "place": "Athena’s image",
+          "label": "Both sides heard",
+          "locator": "The Eumenides 405–489",
+          "refs": [0, 1],
+          "note": "She finds a stranger at her image. After hearing both parties she decides to choose sworn judges from among her citizens."
+        },
+        {
+          "id": "pallas/tribunal",
+          "place": "Hill of Ares",
+          "label": "A court for future cases",
+          "locator": "The Eumenides 566–581, 681–710",
+          "refs": [0, 1],
+          "note": "A herald and trumpet call for silence. Athena names the hill and establishes a court that will endure beyond this first case."
+        },
+        {
+          "id": "pallas/guide",
+          "place": "Home below ground",
+          "label": "The escort’s leader",
+          "locator": "The Eumenides 1003–1013, 1021–end",
+          "refs": [0, 1],
+          "note": "The goddess undertakes to show the new residents where they will live. Women who keep watch over her image go with her.",
+          "links": [
+            { "label": "A city for the prosecutors", "hash": "#oresteia?item=home" }
+          ]
         }
       ]
     },
@@ -63,7 +185,7 @@
       "tint": "#96581e",
       "note": "Athena names the hill when she establishes the court. After the verdict she must win over the prosecutors. A procession carries the settlement below ground.",
       "major": true,
-      "refs": [0],
+      "refs": [0, 1],
       "stops": ["Hill of Ares", "Home below ground"],
       "visits": [
         {
@@ -71,7 +193,7 @@
           "place": "Hill of Ares",
           "label": "The equal count",
           "locator": "The Eumenides 681–710, 734–752",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "The judges cast their ballots and Athena declares Orestes free. His accusers still have a claim on the city.",
           "links": [
             { "label": "The two outcomes", "hash": "#oresteia?item=tie" }
@@ -82,7 +204,7 @@
           "place": "Home below ground",
           "label": "Light for the descent",
           "locator": "The Eumenides 892–926, 1021–end",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "The Erinyes accept a place beside Athena. She promises a torchlit procession to their new home.",
           "links": [
             { "label": "A blessing for Athens", "hash": "#oresteia?item=home" }

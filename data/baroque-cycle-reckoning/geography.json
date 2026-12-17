@@ -6,7 +6,11 @@
     "https://www.everand.com/book/234800812/The-Baroque-Cycle-Quicksilver-The-Confusion-and-The-System-of-the-World",
     "https://www.everand.com/book/163631936/The-Confusion-Volume-Two-of-The-Baroque-Cycle",
     "https://spl.overdrive.com/media/55200",
-    "https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle"
+    "https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle",
+    "Neal Stephenson, The Confusion (2004), Book 4, Throne Room of the Pasha in Algiers, Gulf of Cadiz to Cairo, Ahmadabad and the Surat–Broach road; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified",
+    "Neal Stephenson, The Confusion (2004), Book 4, southern Mogul frontier, Malabar, Japan, the Pacific, Mexico, Qwghlm and the Thames; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified",
+    "Neal Stephenson, The Confusion (2004), Book 5, Dunkerque and the Juvisy letters, Ireland, St-Malo and the Cherbourg correspondence; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified",
+    "Neal Stephenson, The Confusion (2004), Book 5, London and Gresham’s College to Hamburg, Pretzsch, Leipzig, Dunkirk, the Meuse, Herrenhausen, Berlin and Hôtel Arcachon; checked against an unofficial English transcription identifying PerfectBound 0-06-075119-3, edition unverified"
   ],
   "archetype": "board",
   "cartouche": [226, 142],
@@ -22,7 +26,7 @@
       "books": ["The Confusion"],
       "locator": "The Confusion · author’s note, contents and the two openings",
       "refs": [3],
-      "note": "The contents alternate nine parts of Bonanza with eight of The Juncto. Both span 1689–1702. Filled squares locate the two openings enlarged at the right. The outlines count the remaining parts."
+      "note": "The contents alternate nine parts of Bonanza with eight of The Juncto. Both span 1689–1702. Filled squares locate the two openings enlarged at the right. Each square opens one scene from that part."
     },
     { "mark": "rule", "points": [[43,272], [1357,272]], "weight": 1.5, "tint": "gold", "line": "double" },
     { "mark": "rule", "points": [[43,584], [1357,584]], "weight": 1.5, "tint": "gold", "line": "double" },
@@ -74,8 +78,36 @@
     { "mark": "rule", "points": [[510,125.4], [534,151], [515.6,194]], "weight": 4, "tint": "ink", "line": "solid" },
     { "mark": "rule", "points": [[541.7,158], [489.6,111]], "weight": 1.5, "tint": "red", "line": "solid" },
     { "mark": "text", "at": [534, 244], "text": "Boston · 10:33:52 am", "size": 21, "style": "label", "tint": "ink" },
-    { "mark": "text", "at": [772, 125], "text": "1648 · Ben", "size": 23, "style": "label", "tint": "teal" },
-    { "mark": "text", "at": [772, 200], "text": "1649 · Godfrey", "size": 23, "style": "label", "tint": "teal" },
+    {
+      "mark": "card",
+      "id": "westphalia",
+      "name": "The return of the mails",
+      "books": ["Quicksilver"],
+      "locator": "Book 1 · Charlestown, Ben and Godfrey question Enoch",
+      "refs": [1],
+      "note": "Enoch could begin receiving Clarke’s letters in Leipzig when peace allowed the mails to get through. Ben supplies the date of the Peace of Westphalia.",
+      "box": [688, 114, 168, 39],
+      "title": "1648 · Ben",
+      "text": "Peace",
+      "tint": "teal",
+      "shape": "plain",
+      "size": 22
+    },
+    {
+      "mark": "card",
+      "id": "execution",
+      "name": "A second date",
+      "books": ["Quicksilver"],
+      "locator": "Book 1 · Charlestown, Ben and Godfrey question Enoch",
+      "refs": [1],
+      "note": "Godfrey Waterhouse contributes the year of the execution of Charles I. Both years belong to the prehistory of the visit to the apothecary.",
+      "box": [685, 162, 174, 39],
+      "title": "1649 · Godfrey",
+      "text": "Execution",
+      "tint": "teal",
+      "shape": "plain",
+      "size": 22
+    },
     { "mark": "rule", "points": [[649,91], [668,91], [1124,133]], "weight": 2, "tint": "teal", "line": "solid" },
     { "mark": "rule", "points": [[649,224], [668,224], [1124,182]], "weight": 2, "tint": "teal", "line": "solid" },
     {
@@ -131,111 +163,230 @@
       "points": [[193,404], [213,404], [213,424], [193,424], [193,404]],
       "tint": "red",
       "weight": 1.8,
-      "fill": "red"
+      "fill": "red",
+      "id": "part-1",
+      "name": "Moseh counts the winters",
+      "books": ["The Confusion"],
+      "locator": "Book 4 · Bonanza · section 1 · Barbary Coast",
+      "refs": [2],
+      "note": "Jack can still row without thought. To recover the intervals between voyages he needs a fellow captive who can remember what work they did when the ships came ashore."
     },
+    { "mark": "text", "at": [203, 395], "text": "1", "size": 15, "style": "label", "tint": "red" },
     { "mark": "dot", "at": [203, 414], "r": 6, "tint": "red", "shape": "square" },
     {
       "mark": "shape",
       "points": [[216,475], [236,475], [236,495], [216,495], [216,475]],
       "tint": "teal",
       "weight": 1.8,
-      "fill": "teal"
+      "fill": "teal",
+      "id": "part-2",
+      "name": "The papers turn up",
+      "books": ["The Confusion"],
+      "locator": "Book 5 · The Juncto · section 1 · Dundalk and the Dunkerque residence",
+      "refs": [3],
+      "note": "Bob’s dictated letter opens the second story. Farther south, Eliza’s explanation separates the town where the papers disappeared from the town where they went into the post."
     },
+    { "mark": "text", "at": [226, 516], "text": "1", "size": 15, "style": "label", "tint": "teal" },
     { "mark": "dot", "at": [226, 485], "r": 6, "tint": "teal", "shape": "square" },
     {
       "mark": "shape",
       "points": [[239,404], [259,404], [259,424], [239,424], [239,404]],
       "tint": "red",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-3",
+      "name": "Permission in Turkish",
+      "books": ["The Confusion"],
+      "locator": "Book 4 · Bonanza · section 2 · Throne Room of the Pasha, the Kasba, Algiers",
+      "refs": [5],
+      "note": "The petitioners have their faces to the floor while the Pasha hears their scheme. Outside the gate Dappa explains the last words to Jack. They have leave to proceed."
     },
+    { "mark": "text", "at": [249, 395], "text": "2", "size": 15, "style": "label", "tint": "red" },
     {
       "mark": "shape",
       "points": [[262,475], [282,475], [282,495], [262,495], [262,475]],
       "tint": "teal",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-4",
+      "name": "News of Beachy Head",
+      "books": ["The Confusion"],
+      "locator": "Book 5 · The Juncto · section 2 · La Dunette, the toast",
+      "refs": [7],
+      "note": "Étienne raises a glass to a French success at sea. His father is an admiral. The next return to the private enterprise at sea will make the family’s stake in it painfully clear."
     },
+    { "mark": "text", "at": [272, 516], "text": "2", "size": 15, "style": "label", "tint": "teal" },
     {
       "mark": "shape",
       "points": [[285,404], [305,404], [305,424], [285,424], [285,404]],
       "tint": "red",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-5",
+      "name": "The cargo changes colour",
+      "books": ["The Confusion"],
+      "locator": "Book 4 · Bonanza · section 3 · Gulf of Cadiz and Khan el-Khalili",
+      "refs": [5],
+      "note": "A silver coin laid on one of the bars reveals that the brig carries gold. The attempt to dispose of the treasure brings Jack face to face with the elder duke in Cairo. He lets de Jonzac go to carry the news."
     },
+    { "mark": "text", "at": [295, 395], "text": "3", "size": 15, "style": "label", "tint": "red" },
     {
       "mark": "shape",
       "points": [[308,475], [328,475], [328,495], [308,495], [308,475]],
       "tint": "teal",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-6",
+      "name": "A funeral and a wedding",
+      "books": ["The Confusion"],
+      "locator": "Book 5 · The Juncto · section 3 · Eliza to Leibniz, the Mass at Hôtel Arcachon",
+      "refs": [7],
+      "note": "Paris learns what happened to the admiral in Egypt. Louis insists on going through with the wedding in the chapel already prepared. Eliza has scarcely acquired a new family before her own child disappears."
     },
+    { "mark": "text", "at": [318, 516], "text": "3", "size": 15, "style": "label", "tint": "teal" },
     {
       "mark": "shape",
       "points": [[331,404], [351,404], [351,424], [331,424], [331,404]],
       "tint": "red",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-7",
+      "name": "An unfamiliar livelihood",
+      "books": ["The Confusion"],
+      "locator": "Book 4 · Bonanza · section 4 · Ahmadabad and the Surat–Broach road",
+      "refs": [5],
+      "note": "After the loss of the gold Jack finds employment among the animals at a hospital. By the end of the section an elephant is taking orders on the battlefield."
     },
+    { "mark": "text", "at": [341, 395], "text": "4", "size": 15, "style": "label", "tint": "red" },
     {
       "mark": "shape",
       "points": [[354,475], [374,475], [374,495], [354,495], [354,475]],
       "tint": "teal",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-8",
+      "name": "A rescue interrupted",
+      "books": ["The Confusion"],
+      "locator": "Book 5 · The Juncto · section 4 · Leipzig, House of the Golden Mercury",
+      "refs": [8],
+      "note": "The ruin of a banker has given Eliza a chance to recover her child. Johann’s quick shot with a blunt arrow saves Lothar. The boy has made a powerful argument about the home he wants."
     },
+    { "mark": "text", "at": [364, 516], "text": "4", "size": 15, "style": "label", "tint": "teal" },
     {
       "mark": "shape",
       "points": [[377,404], [397,404], [397,424], [377,424], [377,404]],
       "tint": "red",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-9",
+      "name": "The sons see the enterprise",
+      "books": ["The Confusion"],
+      "locator": "Book 4 · Bonanza · section 5 · Southern Fringes of the Mogul Empire, the teak clearing",
+      "refs": [6],
+      "note": "Jack explains the workings of his estate to Jimmy and Danny as they approach the felled trees. The size of the clearing is a clue to the vessel that will carry the company away."
     },
+    { "mark": "text", "at": [387, 395], "text": "5", "size": 15, "style": "label", "tint": "red" },
     {
       "mark": "shape",
       "points": [[400,475], [420,475], [420,495], [400,495], [400,475]],
       "tint": "teal",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-10",
+      "name": "A lesson and a choice",
+      "books": ["The Confusion"],
+      "locator": "Book 5 · The Juncto · section 5 · Dunkirk, Johann in the rigging",
+      "refs": [8],
+      "note": "The scene goes back to March 1696. Johann is fencing with his godfather, Jean Bart. Daniel and Eliza discuss getting the boy back to Leipzig and the value of paper promises in England."
     },
+    { "mark": "text", "at": [410, 516], "text": "5", "size": 15, "style": "label", "tint": "teal" },
     {
       "mark": "shape",
       "points": [[423,404], [443,404], [443,424], [423,424], [423,404]],
       "tint": "red",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-11",
+      "name": "Weight in a flask",
+      "books": ["The Confusion"],
+      "locator": "Book 4 · Bonanza · section 6 · Japan, the cargo barge",
+      "refs": [6],
+      "note": "Minerva has to keep her distance from the shore. A spill from the barge gives the sailors a closer look at the metallic liquid they have to stow for the long voyage to the silver mines."
     },
+    { "mark": "text", "at": [433, 395], "text": "6", "size": 15, "style": "label", "tint": "red" },
     {
       "mark": "shape",
       "points": [[446,475], [466,475], [466,495], [446,495], [446,475]],
       "tint": "teal",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-12",
+      "name": "The academy in Berlin",
+      "books": ["The Confusion"],
+      "locator": "Book 5 · The Juncto · section 6 · Berlin, Leibniz to Daniel",
+      "refs": [8],
+      "note": "This letter places the reader back in January 1700 after the Japanese episode in May. Daniel receives news of Leibniz’s plans for a learned society before we learn how the crossing went."
     },
+    { "mark": "text", "at": [456, 516], "text": "6", "size": 15, "style": "label", "tint": "teal" },
     {
       "mark": "shape",
       "points": [[469,404], [489,404], [489,424], [469,424], [469,404]],
       "tint": "red",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-13",
+      "name": "Scurvy and landfall",
+      "books": ["The Confusion"],
+      "locator": "Book 4 · Bonanza · section 7 · The Pacific Ocean, the two headlands",
+      "refs": [6],
+      "note": "The loss of Arlanc at sea precedes the turn in between the headlands of the Golden Gate. The company finds a bay and an opportunity to obtain fresh provisions."
     },
+    { "mark": "text", "at": [479, 395], "text": "7", "size": 15, "style": "label", "tint": "red" },
     {
       "mark": "shape",
       "points": [[492,475], [512,475], [512,495], [492,495], [492,475]],
       "tint": "teal",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-14",
+      "name": "Caroline wants a book",
+      "books": ["The Confusion"],
+      "locator": "Book 5 · The Juncto · section 7 · Charlottenburg Palace, the library",
+      "refs": [8],
+      "note": "Leibniz is taken back to a time when he too was shut out of a library. His pupil’s account of the freedom he normally gives her makes the locked door a surprise."
     },
+    { "mark": "text", "at": [502, 516], "text": "7", "size": 15, "style": "label", "tint": "teal" },
     {
       "mark": "shape",
       "points": [[515,404], [535,404], [535,424], [515,424], [515,404]],
       "tint": "red",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-15",
+      "name": "A dangerous invitation",
+      "books": ["The Confusion"],
+      "locator": "Book 4 · Bonanza · section 8 · Mexico City to Qwghlm, the reef",
+      "refs": [6],
+      "note": "The return from New Spain brings Minerva to a meeting suggested in a letter in Eliza’s name. When the pilot goes overboard and the ship strikes, the crew find themselves at the mercy of the French."
     },
+    { "mark": "text", "at": [525, 395], "text": "8", "size": 15, "style": "label", "tint": "red" },
     {
       "mark": "shape",
       "points": [[538,475], [558,475], [558,495], [538,495], [538,475]],
       "tint": "teal",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-16",
+      "name": "Vrej offers his hand",
+      "books": ["The Confusion"],
+      "locator": "Book 5 · The Juncto · section 8 · Hôtel Arcachon, a toast to the Ten",
+      "refs": [8],
+      "note": "At the duke’s house Jack receives an offer of friendship. A weapon slips from Vrej’s sleeve. Étienne falls, giving Eliza another reason to remember this room."
     },
+    { "mark": "text", "at": [548, 516], "text": "8", "size": 15, "style": "label", "tint": "teal" },
     {
       "mark": "shape",
       "points": [[561,404], [581,404], [581,424], [561,424], [561,404]],
       "tint": "red",
-      "weight": 1.8
+      "weight": 1.8,
+      "id": "part-17",
+      "name": "The challenge from the river",
+      "books": ["The Confusion"],
+      "locator": "Book 4 · Bonanza · section 9 · En Route from Paris to London, the Pool",
+      "refs": [6],
+      "note": "The lights of the Tower outshine those of the bridge. Jack calls up to a silhouette on the parapet. The man he thinks he sees will be his opponent in the contest over English money."
     },
+    { "mark": "text", "at": [571, 395], "text": "9", "size": 15, "style": "label", "tint": "red" },
     {
       "mark": "text",
       "at": [329, 565],
-      "text": "Nine parts alternate with eight.",
+      "text": "Read the squares from left to right.",
       "size": 18,
       "style": "caption",
       "tint": "ink"
@@ -331,12 +482,13 @@
       "weight": 3,
       "tint": "teal",
       "arrow": "end",
+      "via": [[1330,388], [1330,560], [917,560]],
       "id": "earlier",
       "name": "The second opening comes first",
       "books": ["The Confusion"],
       "locator": "The Confusion · author’s note, contents and the two openings",
       "refs": [3],
-      "note": "The crossing reverses the order of the openings. It gives Jack and Bob no meeting."
+      "note": "Follow the outer arrow back from the right-hand opening to the earlier date. The brothers are in different countries."
     },
     {
       "mark": "text",

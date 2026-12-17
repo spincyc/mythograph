@@ -1,23 +1,23 @@
 {
   "title": "The Libation Bearers",
-  "sources": ["https://www.uh.edu/~cldue/texts/libationbearers.html"],
-  "limits": "The nurse quotes her mistress before the women change the summons. Its delivery takes place offstage. Aegisthus confirms a summons without repeating it.",
+  "sources": ["https://www.uh.edu/~cldue/texts/libationbearers.html", "https://www.theoi.com/Text/AeschylusLibation.html"],
+  "limits": "The nurse reports her mistress’s order before the women change the summons. Its delivery takes place offstage. Aegisthus confirms a summons without repeating it.",
   "routes": [
     {
       "name": "Electra and the women",
-      "time": "The Libation Bearers 10–84",
+      "time": "The Libation Bearers 10–123",
       "tint": "#9d3928",
       "note": "The women say the palace sent them. They approach with offerings after the queen’s dream.",
       "major": true,
-      "refs": [0],
+      "refs": [0, 1],
       "stops": ["Palace at Argos", "Agamemnon’s tomb"],
       "visits": [
         {
           "id": "rites/palace",
           "place": "Palace at Argos",
           "label": "A troubled night",
-          "locator": "The Libation Bearers 22–48",
-          "refs": [0],
+          "locator": "The Libation Bearers 22–48, 523–539",
+          "refs": [0, 1],
           "note": "A cry breaks the night. Warned of anger among the dead, the queen sends the women out with offerings."
         },
         {
@@ -25,18 +25,61 @@
           "place": "Agamemnon’s tomb",
           "label": "An unwilling prayer",
           "locator": "The Libation Bearers 84–123",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Electra asks the women how she can speak to her father on behalf of her mother."
         }
       ]
     },
     {
+      "name": "The brother in hiding",
+      "time": "The Libation Bearers 1–19, 169–245",
+      "tint": "#21635b",
+      "note": "Smyth’s introduction places the exile in Phocis. His opening movement at the grave lets Electra find evidence of him before she can question him.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Phocis", "Agamemnon’s tomb", "In hiding", "Agamemnon’s tomb"],
+      "visits": [
+        {
+          "id": "recognition/exile",
+          "place": "Phocis",
+          "label": "The years away",
+          "locator": "The Libation Bearers · Smyth’s Argument and 1–10",
+          "refs": [0, 1],
+          "note": "Smyth’s introduction places Orestes with Strophius in Phocis before the murder of Agamemnon. The play opens with him already back in Argos."
+        },
+        {
+          "id": "recognition/locks",
+          "place": "Agamemnon’s tomb",
+          "label": "A lock for his father",
+          "locator": "The Libation Bearers 1–10",
+          "refs": [0, 1],
+          "note": "One lock is for the Inachus, another for the man whose funeral he missed. The opening has a gap."
+        },
+        {
+          "id": "recognition/watching",
+          "place": "In hiding",
+          "label": "The dark procession",
+          "locator": "The Libation Bearers 10–20",
+          "refs": [0, 1],
+          "note": "Believing he sees Electra among the mourners, Orestes asks Pylades to stand apart with him. Their exact hiding place is unspecified."
+        },
+        {
+          "id": "recognition/weaving",
+          "place": "Agamemnon’s tomb",
+          "label": "A test for the stranger",
+          "locator": "The Libation Bearers 169–245",
+          "refs": [0, 1],
+          "note": "After the hair and footprints comes a voice. The stranger invites his sister to compare the lock with his head and recognise her own weaving."
+        }
+      ]
+    },
+    {
       "name": "Orestes and Pylades",
-      "time": "The Libation Bearers 554–690",
+      "time": "The Libation Bearers 554–690, 766–779",
       "tint": "#21635b",
       "note": "Two visitors plan a deception beside the grave. They next appear at the palace asking for hospitality.",
       "major": true,
-      "refs": [0],
+      "refs": [0, 1],
       "stops": ["Agamemnon’s tomb", "Palace at Argos"],
       "visits": [
         {
@@ -44,7 +87,7 @@
           "place": "Agamemnon’s tomb",
           "label": "A plan at the grave",
           "locator": "The Libation Bearers 554–584",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Orestes tells Electra to go inside. He and Pylades will present themselves as strangers from Phocis."
         },
         {
@@ -52,11 +95,125 @@
           "place": "Palace at Argos",
           "label": "False news at the door",
           "locator": "The Libation Bearers 653–690, 766–779",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "The queen hears of her son’s death from the son himself. She sends for Aegisthus. The women tell the nurse to change the summons.",
           "links": [
             { "label": "Who says to come alone?", "hash": "#oresteia?item=alone" }
           ]
+        }
+      ]
+    },
+    {
+      "name": "The visitors and the summons",
+      "time": "The Libation Bearers 653–854",
+      "tint": "#96581e",
+      "note": "The queen assigns rooms to her guests. At the gate the women intervene. We hear from Aegisthus only after he arrives.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Palace gate", "Guest rooms", "Palace gate", "Palace at Argos"],
+      "visits": [
+        {
+          "id": "summons/knock",
+          "place": "Palace gate",
+          "label": "The third call",
+          "locator": "The Libation Bearers 653–668",
+          "refs": [0, 1],
+          "note": "Orestes calls three times at the outer door. The servant fetches the mistress, although the stranger would prefer to tell his news to a man."
+        },
+        {
+          "id": "summons/welcome",
+          "place": "Guest rooms",
+          "label": "A place for strangers",
+          "locator": "The Libation Bearers 691–718",
+          "refs": [0, 1],
+          "note": "The queen directs an attendant to lodge the travellers in the men’s guest rooms. She herself will send word to the master.",
+          "links": [
+            { "label": "The stranger’s story", "hash": "#oresteia?item=death" }
+          ]
+        },
+        {
+          "id": "summons/cilissa",
+          "place": "Palace gate",
+          "label": "A messenger intercepted",
+          "locator": "The Libation Bearers 729–740, 766–782",
+          "refs": [0, 1],
+          "note": "The women see the nurse at the gate. Their questions bring out the order about the spearmen. They ask for a different message.",
+          "links": [
+            { "label": "The changed summons", "hash": "#oresteia?item=alone" }
+          ]
+        },
+        {
+          "id": "summons/test",
+          "place": "Palace at Argos",
+          "label": "Aegisthus goes in",
+          "locator": "The Libation Bearers 838–853",
+          "refs": [0, 1],
+          "note": "He wants to see whether his informant actually saw the heir die. The women invite him inside to find out.",
+          "links": [
+            { "label": "What Aegisthus says", "hash": "#oresteia?item=arrival" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The two deaths",
+      "time": "The Libation Bearers 869–1064",
+      "tint": "#9d3928",
+      "note": "Follow the alarms at the house and the changes at the doorway as Smyth stages them. The final destination is announced before Orestes flees.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Palace at Argos", "Women’s door", "Palace gate", "Palace at Argos", "Palace gate", "Delphi"],
+      "visits": [
+        {
+          "id": "ambush/shout",
+          "place": "Palace at Argos",
+          "label": "A cry inside",
+          "locator": "The Libation Bearers 869–879",
+          "refs": [0, 1],
+          "note": "The cry comes from within and the women withdraw. A servant announces his master’s death."
+        },
+        {
+          "id": "ambush/alarm",
+          "place": "Women’s door",
+          "label": "A call to unbar the door",
+          "locator": "The Libation Bearers 875–891",
+          "refs": [0, 1],
+          "note": "The servant calls desperately for the women’s door to be opened. His riddle about the dead killing the living prompts the queen to demand an axe."
+        },
+        {
+          "id": "ambush/pity",
+          "place": "Palace gate",
+          "label": "The door opens",
+          "locator": "The Libation Bearers 887–903",
+          "refs": [0, 1],
+          "note": "With Aegisthus dead the mother asks for mercy. Orestes appeals to Pylades, who recalls the oracle and their oath."
+        },
+        {
+          "id": "ambush/within",
+          "place": "Palace at Argos",
+          "label": "The second victim",
+          "locator": "The Libation Bearers 924–930",
+          "refs": [0, 1],
+          "note": "Clytaemestra recognises the serpent of her dream. Orestes forces her inside and Pylades follows."
+        },
+        {
+          "id": "ambush/display",
+          "place": "Palace gate",
+          "label": "Two bodies and a robe",
+          "locator": "The Libation Bearers 961–989, 1048–1064",
+          "refs": [0, 1],
+          "note": "Orestes displays the lovers and the garment that bound his father. Soon he is calling attention to figures the women cannot see.",
+          "links": [
+            { "label": "Who sees the pursuers?", "hash": "#oresteia?item=vision" }
+          ]
+        },
+        {
+          "id": "ambush/goal",
+          "place": "Delphi",
+          "label": "A destination named",
+          "locator": "The Libation Bearers 1034–1042, 1061–1064",
+          "refs": [0, 1],
+          "note": "He has named Apollo’s temple as the one place he is to seek as a suppliant. He runs out. His arrival belongs to the next play."
         }
       ]
     }

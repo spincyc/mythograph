@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 157 | 602 | 234 | 213 | 155 | 250 | 187 |
+| Current inventory | 759 | 167 | 592 | 227 | 210 | 155 | 249 | 184 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 402 | 19 | 28 | 1 | 21 | 10 |
+| Current inventory | 393 | 17 | 27 | 1 | 20 | 10 |
 
 ## Family medians
 
@@ -29,15 +29,15 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 11 | 62 | 0 | 0 | 9 | 9 |
+| land | Current inventory | 172 | 11 | 64 | 0 | 0 | 10 | 10 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 7 | 71 | 36 | 0 | 0 | 13 |
+| timeline | Current inventory | 163 | 7 | 74 | 37 | 0 | 0 | 13 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
-| genealogy | Current inventory | 77 | 5 | 34 | 0 | 0 | 0 | 13 |
+| genealogy | Current inventory | 77 | 6 | 35 | 0 | 0 | 0 | 13 |
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-124 sheets in 27 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+134 sheets in 30 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -69,6 +69,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `all-the-seas-of-the-world-kin` | 0 → 8 | 0 → 47 | 0 | 0 | 0 | 1 → 21 | 0 | 0 | 0 | Pass |
 | `all-the-seas-of-the-world-timeline` | 1 → 14 | 11 → 132 | 11 → 91 | 0 | 0 | 1 → 25 | 0 | 0 | 0 | Pass |
 | `all-the-seas-of-the-world-watch` | 0 | 0 | 0 | 42 → 51 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
+| `baroque-cycle` | 3 → 22 | 8 → 105 | 0 | 0 | 10 | 14 → 27 | 5 → 83 | 49 → 53 | 0 | Pass |
+| `baroque-cycle-kin` | 0 → 8 | 0 → 42 | 0 | 0 | 0 | 3 → 13 | 0 | 0 | 1 → 0 | Pass |
+| `baroque-cycle-reckoning` | 0 | 0 | 0 | 68 → 85 | 0 | 5 → 9 | 0 | 0 | 0 | Pass |
+| `baroque-cycle-timeline` | 3 → 8 | 10 → 82 | 10 → 82 | 0 | 0 | 5 → 16 | 0 | 0 | 0 | Pass |
 | `broken-empire` | 3 → 16 | 9 → 106 | 0 | 0 | 0 → 8 | 6 → 10 | 6 → 90 | 214 → 617 | 0 | Pass |
 | `broken-empire-caravan` | 1 → 11 | 3 → 69 | 0 | 0 | 8 | 1 → 5 | 2 → 58 | 140 → 541 | 0 | Pass |
 | `broken-empire-garden` | 1 → 8 | 7 → 65 | 0 | 0 | 0 | 1 → 5 | 6 → 57 | 214 → 321 | 0 | Pass |
@@ -116,10 +120,16 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `malory-kin` | 0 → 6 | 0 → 38 | 0 | 0 | 0 | 1 → 16 | 0 | 0 | 0 | Pass |
 | `malory-shores` | 4 → 9 | 17 → 50 | 0 | 0 | 6 → 8 | 1 → 6 | 13 → 38 | 190 → 348 | 0 | Pass |
 | `malory-timeline` | 5 → 7 | 49 → 94 | 25 → 58 | 0 | 0 | 1 → 23 | 0 | 0 | 0 | Pass |
+| `oresteia` | 0 | 0 | 0 | 67 → 71 | 0 | 3 → 6 | 0 | 0 | 0 | Pass |
+| `oresteia-kin` | 0 → 13 | 0 → 65 | 0 | 0 | 0 | 3 → 6 | 0 | 0 | 0 | Pass |
+| `oresteia-land` | 6 → 15 | 19 → 61 | 0 | 0 | 0 → 12 | 3 → 6 | 12 → 38 | 231 → 233 | 0 | Pass |
 | `orlando-furioso` | 3 → 10 | 16 → 62 | 0 | 0 | 0 → 13 | 1 → 8 | 5 → 39 | 206 → 254 | 0 | Pass |
 | `orlando-furioso-kin` | 0 → 5 | 0 → 35 | 0 | 0 | 0 | 1 → 10 | 0 | 0 | 0 | Pass |
 | `orlando-furioso-ring` | 0 | 0 | 0 | 43 → 75 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
 | `orlando-furioso-timeline` | 1 → 7 | 42 → 188 | 42 → 91 | 0 | 0 | 1 → 14 | 0 | 0 | 0 | Pass |
+| `os-sertoes` | 1 → 11 | 4 → 83 | 0 | 0 | 0 → 10 | 3 → 16 | 3 → 67 | 209 → 263 | 0 | Pass |
+| `os-sertoes-itinerary` | 0 | 0 | 0 | 10 | 0 | 3 → 4 | 0 | 0 | 0 | Pass |
+| `os-sertoes-timeline` | 1 → 7 | 19 → 107 | 19 → 103 | 0 | 0 | 3 → 34 | 0 | 0 | 0 | Pass |
 | `pan-tadeusz` | 0 | 0 | 0 | 71 → 78 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
 | `pan-tadeusz-kin` | 0 → 6 | 0 → 41 | 0 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
 | `pan-tadeusz-land` | 2 → 12 | 7 → 70 | 0 | 0 | 0 → 7 | 1 → 13 | 5 → 54 | 153 → 280 | 0 | Pass |

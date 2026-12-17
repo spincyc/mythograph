@@ -1,7 +1,7 @@
 {
   "title": "Agamemnon",
-  "sources": ["https://www.uh.edu/~cldue/texts/agamemnon.html"],
-  "limits": "The watchman sees the last light. Clytaemestra names the stations. The text breaks off briefly after Athos. Neither sight lines nor a speed for the signal can be recovered.",
+  "sources": ["https://www.uh.edu/~cldue/texts/agamemnon.html", "https://www.theoi.com/Text/AeschylusAgamemnon.html"],
+  "limits": "The watchman sees the last light. Clytaemestra names the stations. The Houston revision marks a gap at Athos. Neither sight lines nor a speed for the signal can be recovered.",
   "routes": [
     {
       "name": "Clytaemestra’s fires",
@@ -9,7 +9,7 @@
       "tint": "#9d3928",
       "note": "Start at Ida. The queen’s eight transfers end on the roof where the watchman first saw the light. The elders still wait for a man to speak.",
       "major": true,
-      "refs": [0],
+      "refs": [0, 1],
       "stops": ["Ida", "Lemnos", "Athos", "Macistus", "Messapion", "Cithaeron", "Aegiplanctus", "Arachnaeus", "Palace roof"],
       "visits": [
         {
@@ -17,7 +17,7 @@
           "place": "Ida",
           "label": "Ida",
           "locator": "Agamemnon 281–284",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Clytaemestra begins on Ida. She attributes the first blaze to Hephaestus.",
           "links": [
             { "label": "The queen’s account", "hash": "#oresteia?item=ida" }
@@ -28,7 +28,7 @@
           "place": "Lemnos",
           "label": "Lemnos",
           "locator": "Agamemnon 281–285",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "The Hermaean crag on Lemnos receives the fire from Ida.",
           "links": [
             { "label": "The queen’s account", "hash": "#oresteia?item=lemnos" }
@@ -39,8 +39,8 @@
           "place": "Athos",
           "label": "Athos",
           "locator": "Agamemnon 284–289",
-          "refs": [0],
-          "note": "Athos comes third. The text breaks off briefly as the signal leaps over the sea.",
+          "refs": [0, 1],
+          "note": "Athos comes third. The Houston revision marks a gap as the signal leaps over the sea.",
           "links": [
             { "label": "The queen’s account", "hash": "#oresteia?item=athos" }
           ]
@@ -50,7 +50,7 @@
           "place": "Macistus",
           "label": "Macistus",
           "locator": "Agamemnon 286–292",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "The watch at Macistus stays awake and passes on the signal.",
           "links": [
             { "label": "The queen’s account", "hash": "#oresteia?item=macistus" }
@@ -61,7 +61,7 @@
           "place": "Messapion",
           "label": "Messapion",
           "locator": "Agamemnon 291–296",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Across the Euripus the men on Messapion kindle dry heather.",
           "links": [
             { "label": "The queen’s account", "hash": "#oresteia?item=messapion" }
@@ -72,7 +72,7 @@
           "place": "Cithaeron",
           "label": "Cithaeron",
           "locator": "Agamemnon 296–302",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Light crosses the Asopus plain to reach Cithaeron. The plain adds no station.",
           "links": [
             { "label": "The queen’s account", "hash": "#oresteia?item=cithaeron" }
@@ -83,8 +83,8 @@
           "place": "Aegiplanctus",
           "label": "Aegiplanctus",
           "locator": "Agamemnon 301–306",
-          "refs": [0],
-          "note": "The light crosses the water of Gorgopis before reaching Aegiplanctus.",
+          "refs": [0, 1],
+          "note": "The light crosses the water of Gorgopis before reaching Aegiplanctus. Smyth prints Gorgopus here.",
           "links": [
             { "label": "The queen’s account", "hash": "#oresteia?item=aegiplanctus" }
           ]
@@ -94,8 +94,8 @@
           "place": "Arachnaeus",
           "label": "Arachnaeus",
           "locator": "Agamemnon 305–310",
-          "refs": [0],
-          "note": "The queen names Arachnaeus as the last mountain watch near the city.",
+          "refs": [0, 1],
+          "note": "The light passes a headland above the Saronic Gulf. The queen names Arachnaeus as the last mountain watch near the city.",
           "links": [
             { "label": "The queen’s account", "hash": "#oresteia?item=arachnaeus" }
           ]
@@ -105,11 +105,206 @@
           "place": "Palace roof",
           "label": "Palace roof",
           "locator": "Agamemnon 1–39, 309–316",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Here the two accounts meet. The watchman sees the fire. Clytaemestra traces it back to Ida.",
           "links": [
             { "label": "Why the elders hesitate", "hash": "#oresteia?item=doubt" }
           ]
+        }
+      ]
+    },
+    {
+      "name": "Helen and Paris",
+      "time": "Agamemnon 399–419, 681–715",
+      "tint": "#96581e",
+      "note": "The elders follow the lost bride from the house of the sons of Atreus to the wedding song and the mourning at Troy.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Palace at Argos", "Aegean Sea", "Simois", "Troy"],
+      "visits": [
+        {
+          "id": "bride/departure",
+          "place": "Palace at Argos",
+          "label": "A guest takes a wife",
+          "locator": "Agamemnon 399–419",
+          "refs": [0, 1],
+          "note": "The chorus imagines her passing through the gates and leaving behind a husband whose house is full of reminders of her."
+        },
+        {
+          "id": "bride/sailing",
+          "place": "Aegean Sea",
+          "label": "A following wind",
+          "locator": "Agamemnon 681–692",
+          "refs": [0, 1],
+          "note": "Helen sails away on a west wind. Her pursuers must follow a wake that the sea has already erased."
+        },
+        {
+          "id": "bride/landing",
+          "place": "Simois",
+          "label": "A boat drawn up",
+          "locator": "Agamemnon 692–698",
+          "refs": [0, 1],
+          "note": "The elders place the quarry’s boat at the leafy banks of the Simois."
+        },
+        {
+          "id": "bride/song",
+          "place": "Troy",
+          "label": "The wedding song changes",
+          "locator": "Agamemnon 699–715",
+          "refs": [0, 1],
+          "note": "The kin who sang for the marriage now belong to a city mourning its sons."
+        }
+      ]
+    },
+    {
+      "name": "The sons of Atreus",
+      "time": "Agamemnon 40–67, 104–248, 782–974, 1343–1392",
+      "tint": "#21635b",
+      "note": "The elders give the departure and the crisis at Aulis. Agamemnon speaks for the victorious host when he returns alone of the two commanders.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Palace at Argos", "Aulis", "Troy", "Palace gate", "Palace at Argos"],
+      "visits": [
+        {
+          "id": "fleet/kings",
+          "place": "Palace at Argos",
+          "label": "The kings set out",
+          "locator": "Agamemnon 40–67, 104–138",
+          "refs": [0, 1],
+          "note": "Menelaus and Agamemnon leave their country together. Calchas reads the pair of eagles near the palace as the two leaders."
+        },
+        {
+          "id": "fleet/wind",
+          "place": "Aulis",
+          "label": "The wind holds",
+          "locator": "Agamemnon 183–248",
+          "refs": [0, 1],
+          "note": "Across from Chalcis provisions fail. The father agrees to the sacrifice. The elders stop before the final act."
+        },
+        {
+          "id": "fleet/sack",
+          "place": "Troy",
+          "label": "The city taken",
+          "locator": "Agamemnon 810–828",
+          "refs": [0, 1],
+          "note": "The king recalls the fighting men pouring over the walls and the smoke still rising from the spoils."
+        },
+        {
+          "id": "fleet/cloth",
+          "place": "Palace gate",
+          "label": "The purple path",
+          "locator": "Agamemnon 905–957",
+          "refs": [0, 1],
+          "note": "The king initially objects to trampling the costly cloths. He yields, asks for his sandals to be removed and commends his captive to the queen.",
+          "links": [
+            { "label": "The victor’s welcome", "hash": "#oresteia?item=king" }
+          ]
+        },
+        {
+          "id": "fleet/cry",
+          "place": "Palace at Argos",
+          "label": "Death inside",
+          "locator": "Agamemnon 1343–1392",
+          "refs": [0, 1],
+          "note": "The cries come from within. The elders debate what to do. When the bodies are revealed, Clytaemestra describes the net and the blows.",
+          "links": [
+            { "label": "How the elders respond", "hash": "#oresteia?item=cries" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The returning herald",
+      "time": "Agamemnon 489–680",
+      "tint": "#96581e",
+      "note": "Follow the man who confirms the victory and then has to tell the elders what he cannot confirm about Menelaus.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Troy", "Aegean Sea", "Argive shore", "Palace at Argos"],
+      "visits": [
+        {
+          "id": "survivor/campaign",
+          "place": "Troy",
+          "label": "The ruin he reports",
+          "locator": "Agamemnon 519–537, 551–582",
+          "refs": [0, 1],
+          "note": "He reports the destruction of sanctuaries and remembers how the men endured the cold of Ida and the heat by the sea."
+        },
+        {
+          "id": "survivor/wrecks",
+          "place": "Aegean Sea",
+          "label": "The missing ship",
+          "locator": "Agamemnon 615–635, 646–680",
+          "refs": [0, 1],
+          "note": "The storm scattered the fleet. The day broke on wreckage and bodies. Neither the missing king nor his ship remained in sight."
+        },
+        {
+          "id": "survivor/dust",
+          "place": "Argive shore",
+          "label": "Dust on the road",
+          "locator": "Agamemnon 489–500",
+          "refs": [0, 1],
+          "note": "The elders spot an olive-crowned man coming from the shore. Now they can ask for news in words.",
+          "links": [
+            { "label": "What a light cannot tell", "hash": "#oresteia?item=doubt" }
+          ]
+        },
+        {
+          "id": "survivor/home",
+          "place": "Palace at Argos",
+          "label": "A greeting to the roofs",
+          "locator": "Agamemnon 503–537, 615–635",
+          "refs": [0, 1],
+          "note": "At the royal halls he can announce Agamemnon’s return. When pressed about the other commander he refuses to offer pleasant news that might prove false.",
+          "links": [
+            { "label": "What the herald confirms", "hash": "#oresteia?item=herald" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cassandra",
+      "time": "Agamemnon 950–955, 1035–1372",
+      "tint": "#9d3928",
+      "note": "Her childhood river, her city and the doorway she calls the gates of death all appear in her last speech and song.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Scamander", "Troy", "Palace gate", "Palace at Argos"],
+      "visits": [
+        {
+          "id": "captive/river",
+          "place": "Scamander",
+          "label": "Memories of childhood",
+          "locator": "Agamemnon 1156–1161",
+          "refs": [0, 1],
+          "note": "The prophet recalls growing up beside her native river. She expects soon to be singing beside the rivers of the dead."
+        },
+        {
+          "id": "captive/towers",
+          "place": "Troy",
+          "label": "Her father’s sacrifices",
+          "locator": "Agamemnon 1167–1172, 1266–1294",
+          "refs": [0, 1],
+          "note": "She remembers the slaughter of her father’s cattle in a vain effort to save the city. She has seen the fall herself."
+        },
+        {
+          "id": "captive/prophecy",
+          "place": "Palace gate",
+          "label": "The captive waits",
+          "locator": "Agamemnon 1035–1050, 1242–1255, 1295–1321",
+          "refs": [0, 1],
+          "note": "Ordered out of the car, she remains outside long enough to predict the king’s death and recoil at the smell of the house.",
+          "links": [
+            { "label": "From warning to cries", "hash": "#oresteia?item=cries" }
+          ]
+        },
+        {
+          "id": "captive/death",
+          "place": "Palace at Argos",
+          "label": "The second body",
+          "locator": "Agamemnon 1322–1332, 1370–1372, 1431–1447",
+          "refs": [0, 1],
+          "note": "She calls for the murder of a slave to be avenged too. After she enters, her body is shown beside Agamemnon’s."
         }
       ]
     }

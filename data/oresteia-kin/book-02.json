@@ -1,6 +1,211 @@
 {
   "title": "The Libation Bearers",
-  "sources": ["https://www.uh.edu/~cldue/texts/libationbearers.html"],
-  "limits": "The nurse quotes her mistress before the women change the summons. Its delivery takes place offstage. Aegisthus confirms a summons without repeating it.",
-  "routes": []
+  "sources": ["https://www.uh.edu/~cldue/texts/libationbearers.html", "https://www.theoi.com/Text/AeschylusLibation.html"],
+  "limits": "The nurse reports her mistress’s order before the women change the summons. Its delivery takes place offstage. Aegisthus confirms a summons without repeating it.",
+  "routes": [
+    {
+      "name": "Electra’s four shares of love",
+      "tint": "#21635b",
+      "note": "At the grave Electra counts four kinds of love now concentrated in one returning man. Her list gives the recognition its stakes.",
+      "refs": [0, 1],
+      "stops": ["Electra", "Agamemnon", "Clytaemestra", "Iphigenia", "Orestes"],
+      "visits": [
+        {
+          "id": "shares/electra",
+          "place": "Electra",
+          "label": "The missing person appears",
+          "locator": "The Libation Bearers 205–224",
+          "refs": [1],
+          "note": "The footprints make her tremble. The arrival of a speaking stranger does not settle her doubts. She suspects he is taking pleasure in her grief."
+        },
+        {
+          "id": "shares/king",
+          "place": "Agamemnon",
+          "label": "A father recovered",
+          "locator": "The Libation Bearers 225–240",
+          "refs": [1],
+          "note": "The lock can be fitted to a head and the weaving recognised. Electra calls on her brother to recover their father’s house and gives him the place of a father."
+        },
+        {
+          "id": "shares/mother",
+          "place": "Clytaemestra",
+          "label": "Love withdrawn",
+          "locator": "The Libation Bearers 238–243",
+          "refs": [1],
+          "note": "The next share should have gone to the woman who bore her. Electra says plainly that she hates her and gives the love she owed her to Orestes."
+        },
+        {
+          "id": "shares/iphigenia",
+          "place": "Iphigenia",
+          "label": "A sister lost",
+          "locator": "The Libation Bearers 240–244",
+          "refs": [1],
+          "note": "Electra includes the love she gave the sister who was sacrificed. The speech identifies her by the way she died."
+        },
+        {
+          "id": "shares/orestes",
+          "place": "Orestes",
+          "label": "A brother still",
+          "locator": "The Libation Bearers 242–263",
+          "refs": [1],
+          "note": "The last claim is his own. Orestes replies with an image of a father eagle trapped by a snake and two young birds unable to sustain themselves."
+        }
+      ]
+    },
+    {
+      "name": "Claims against the occupants",
+      "tint": "#96581e",
+      "note": "The two children’s pleas at the grave specify what a recovery of the house would change for the dead as well as for the living.",
+      "refs": [0, 1],
+      "stops": ["Clytaemestra", "Orestes", "Agamemnon", "Electra", "Aegisthus"],
+      "visits": [
+        {
+          "id": "inheritance/mother",
+          "place": "Clytaemestra",
+          "label": "An exchange of children",
+          "locator": "The Libation Bearers 124–147",
+          "refs": [1],
+          "note": "Electra describes her mother’s alliance as a bargain that leaves the daughter in servitude and the son outside his home. The prayer for their good includes a prayer for their enemies’ deaths."
+        },
+        {
+          "id": "inheritance/orestes",
+          "place": "Orestes",
+          "label": "Several motives",
+          "locator": "The Libation Bearers 269–305",
+          "refs": [1],
+          "note": "He considers the threat attached to disobedience. Even apart from the oracle he has his own losses to reckon with, including poverty and the rule imposed on the Argives."
+        },
+        {
+          "id": "inheritance/king",
+          "place": "Agamemnon",
+          "label": "A petition for power",
+          "locator": "The Libation Bearers 479–485",
+          "refs": [1],
+          "note": "The heir asks his dead father for lordship of the halls. In return, the father could again receive his portion at the customary funeral feasts."
+        },
+        {
+          "id": "inheritance/electra",
+          "place": "Electra",
+          "label": "A daughter’s share",
+          "locator": "The Libation Bearers 481–488",
+          "refs": [1],
+          "note": "She asks to escape after bringing Aegisthus down. From her inheritance she promises a wedding offering to the father whose tomb she would honour first."
+        },
+        {
+          "id": "inheritance/aegisthus",
+          "place": "Aegisthus",
+          "label": "Imagining the throne",
+          "locator": "The Libation Bearers 560–578",
+          "refs": [1],
+          "note": "Orestes rehearses what he would do if he found the man sitting on his father’s seat. In the actual encounter the target has to be summoned."
+        }
+      ]
+    },
+    {
+      "name": "A report that clears the way",
+      "tint": "#9d3928",
+      "note": "The story of the heir’s death passes through people who knew him as a child. The change to the guard order takes place in a conversation at the door.",
+      "refs": [0, 1],
+      "stops": ["Strophius", "Clytaemestra", "Cilissa", "Libation bearers", "Aegisthus"],
+      "visits": [
+        {
+          "id": "summons/strophius",
+          "place": "Strophius",
+          "label": "Authority borrowed",
+          "locator": "The Libation Bearers 674–690",
+          "refs": [1],
+          "note": "In the stranger’s account a Phocian met on the road asks the family to choose between repatriation and burial abroad. Even the bronze urn exists only in that account."
+        },
+        {
+          "id": "summons/mother",
+          "place": "Clytaemestra",
+          "label": "Hospitality survives the news",
+          "locator": "The Libation Bearers 691–718",
+          "refs": [1],
+          "note": "The queen laments the loss of the house’s hope of a cure. She orders a welcome for the travellers in the men’s guest rooms."
+        },
+        {
+          "id": "summons/nurse",
+          "place": "Cilissa",
+          "label": "Two responses to loss",
+          "locator": "The Libation Bearers 729–765",
+          "refs": [1],
+          "note": "The nurse suspects laughter behind her mistress’s display of grief. Her own memory goes to the sleepless work of caring for a child before he could speak."
+        },
+        {
+          "id": "summons/women",
+          "place": "Libation bearers",
+          "label": "A revised summons",
+          "locator": "The Libation Bearers 766–782",
+          "refs": [1],
+          "note": "They elicit the order about the spearmen and tell the nurse to summon the master alone. Their hints offer her reason to believe the report might be mistaken."
+        },
+        {
+          "id": "summons/aegisthus",
+          "place": "Aegisthus",
+          "label": "A test of hearsay",
+          "locator": "The Libation Bearers 838–853, 869–879",
+          "refs": [1],
+          "note": "He confirms a summons and wants to test whether the visitor saw Orestes die. A cry from within and a servant’s announcement make the next death his own."
+        }
+      ]
+    },
+    {
+      "name": "The choice between two pursuers",
+      "tint": "#9d3928",
+      "note": "The queen’s serpent dream becomes a dispute about which parent’s vengeance a child can survive.",
+      "refs": [0, 1],
+      "stops": ["Libation bearers", "Orestes", "Clytaemestra", "Pylades", "Agamemnon", "Orestes"],
+      "visits": [
+        {
+          "id": "hounds/women",
+          "place": "Libation bearers",
+          "label": "Testimony to a dream",
+          "locator": "The Libation Bearers 523–539",
+          "refs": [1],
+          "note": "The women distinguish the queen’s account of the serpent from the household’s experience of her scream and the sudden blaze of lamps."
+        },
+        {
+          "id": "hounds/orestes",
+          "place": "Orestes",
+          "label": "The son interprets",
+          "locator": "The Libation Bearers 540–550",
+          "refs": [1],
+          "note": "He matches the serpent’s birthplace, wrapping and food to his own. Blood in the milk means to him that the child will kill the mother."
+        },
+        {
+          "id": "hounds/mother",
+          "place": "Clytaemestra",
+          "label": "The appeal to pity",
+          "locator": "The Libation Bearers 893–899",
+          "refs": [1],
+          "note": "At the sight of her dead lover she turns to her son. The breast on which the dream depended now gives the living son a reason to stop."
+        },
+        {
+          "id": "hounds/pylades",
+          "place": "Pylades",
+          "label": "A competing obligation",
+          "locator": "The Libation Bearers 899–903",
+          "refs": [1],
+          "note": "Asked for a decision, the companion invokes the oracle and their oath. Orestes accepts his advice."
+        },
+        {
+          "id": "hounds/king",
+          "place": "Agamemnon",
+          "label": "The other parent’s hounds",
+          "locator": "The Libation Bearers 924–930",
+          "refs": [1],
+          "note": "The queen warns of pursuers who avenge mothers. Her son asks how to escape his father’s if he spares her. She recognises the serpent."
+        },
+        {
+          "id": "hounds/flight",
+          "place": "Orestes",
+          "label": "Only Orestes sees them",
+          "locator": "The Libation Bearers 1021–1064",
+          "refs": [1],
+          "note": "The killer invokes the god’s promise of acquittal, then sees the avengers of his mother. He rushes out still insisting the women cannot see what he sees."
+        }
+      ]
+    }
+  ]
 }

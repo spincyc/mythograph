@@ -1,14 +1,15 @@
 {
   "chart": "diagram",
-  "note": "The Capuchin reaches the square. The September visitors see only a ruined part of a church. In between, the wounded see a white chapel at Monte Santo before they discover how little shelter the town can offer.",
+  "note": "The Capuchin reaches the square. The September visitors turn away at a barricade. The longer return opens a different view of both churches. On 1 October a battalion reaches the entrance in formation and breaks apart within steps.",
   "sources": [
     "https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/O_Homem/V&oldid=29507",
     "https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/Quarta_Expedi%C3%A7%C3%A3o/VI&oldid=35692",
-    "https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/%C3%9Altimos_Dias/IV&oldid=37898"
+    "https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/%C3%9Altimos_Dias/IV&oldid=37898",
+    "https://euclidesite.com.br/obras-de-euclides-da-cunha/os-sertoes/a-luta-ultimos-dias-v/"
   ],
   "archetype": "itinerary",
   "kicker": "Os Sertões · Canudos",
-  "subtitle": "A descent, a retreat and a glimpse",
+  "subtitle": "Crossings of the Vaza-Barris",
   "edition": "Euclides da Cunha · 1902",
   "spec": {
     "title": "Who reaches the square?",
@@ -19,7 +20,9 @@
       { "id": "escape", "label": "Outward", "unit": "step" },
       { "id": "camp", "label": "In town", "unit": "night" },
       { "id": "crossing", "label": "To the train", "unit": "step" },
-      { "id": "walk", "label": "28 September", "unit": "step" }
+      { "id": "walk", "label": "28 September", "unit": "step" },
+      { "id": "detour", "label": "Long return", "unit": "step" },
+      { "id": "october", "label": "4th · 1 Oct.", "unit": "step" }
     ],
     "travelers": [
       {
@@ -39,113 +42,164 @@
         "name": "The visitors",
         "color": "#2b6144",
         "note": "Últimos Dias IV · A party of officers sees a broken part of a church on 28 September."
+      },
+      {
+        "id": "detour",
+        "name": "Long return",
+        "color": "#76527d",
+        "note": "Últimos Dias IV · Beyond the roofs the text describes two possible returns and follows the longer one beside a ditch."
+      },
+      {
+        "id": "fourth",
+        "name": "4th Infantry",
+        "color": "#935b1a",
+        "note": "Últimos Dias V · At the October attack the Fourth Infantry comes into view at the entrance to the square."
       }
     ],
     "stations": [
       {
         "id": "place-1",
         "name": "Church square",
-        "sublabel": "At the foot of the street",
-        "row": 1,
-        "note": "O Homem V · Uma missão abortada · Frei João Evangelista reaches the crowded square and passes the chapel door. This is the earlier visit that actually takes us there."
+        "note": "At the foot of the street · O Homem V · Uma missão abortada · Frei João Evangelista reaches the crowded square and passes the chapel door. This is the earlier visit that actually takes us there.",
+        "row": 1
       },
       {
         "id": "place-2",
         "name": "First houses",
-        "sublabel": "Inside Canudos",
-        "row": 2,
-        "note": "O Homem V · Uma missão abortada · The first houses come after the crossing. The party advances into Canudos."
+        "note": "Inside Canudos · O Homem V · Uma missão abortada · The first houses come after the crossing. The party advances into Canudos.",
+        "row": 2
       },
       {
         "id": "place-3",
         "name": "Vaza-Barris",
-        "sublabel": "River crossing",
-        "row": 3,
-        "note": "O Homem V · Uma missão abortada · The friar crosses the river with Frei Caetano and the vicar of Cumbe. The earlier description places the low square by the Vaza-Barris."
+        "note": "River crossing · O Homem V · Uma missão abortada · The friar crosses the river with Frei Caetano and the vicar of Cumbe. The earlier description places the low square by the Vaza-Barris.",
+        "row": 3
       },
       {
         "id": "place-4",
         "name": "Favela",
-        "sublabel": "The height",
-        "row": 4,
-        "note": "O Homem V · Uma missão abortada · One morning in May 1895 a Capuchin appears with two companions on a spur of Favela. He looks down before beginning the descent."
+        "note": "The height · O Homem V · Uma missão abortada · One morning in May 1895 a Capuchin appears with two companions on a spur of Favela. He looks down before beginning the descent.",
+        "row": 4
       },
       {
         "id": "place-5",
         "name": "Juá",
-        "sublabel": "A fork in three roads",
-        "row": 5,
-        "note": "Quarta Expedição VI · Os mais ditosos · Only the more fortunate reach Juá in four days. At this junction the roads lead to Rosário, Monte Santo and Calumbi."
+        "note": "A fork in three roads · Quarta Expedição VI · Os mais ditosos · Only the more fortunate reach Juá in four days. At this junction the roads lead to Rosário, Monte Santo and Calumbi.",
+        "row": 5
       },
       {
         "id": "place-6",
         "name": "Caldeirão Grande",
-        "sublabel": "The farm",
-        "row": 6,
-        "note": "Quarta Expedição VI · Os mais ditosos · Another day on the road brings those travellers to the farm. Da Cunha gives a duration for the journey to it."
+        "note": "The farm · Quarta Expedição VI · Os mais ditosos · Another day on the road brings those travellers to a substantial farmhouse on a rise. Small hills and greener vegetation briefly lift their spirits.",
+        "row": 6
       },
       {
         "id": "place-7",
         "name": "Monte Santo",
-        "sublabel": "The tamarind tree",
-        "row": 7,
-        "note": "Quarta Expedição VI · Ao outro dia prosseguiam · The next day, two hours into their walk, the travellers see Monte Santo from a distance. The white chapel seems to beckon."
+        "note": "The tamarind tree · Quarta Expedição VI · Ao outro dia prosseguiam · The next day, two hours into their walk, the travellers see Monte Santo from a distance. The white chapel seems to beckon.",
+        "row": 7
       },
       {
         "id": "place-8",
         "name": "Quirinquinquá",
-        "sublabel": "Granite outcrop",
-        "row": 8,
-        "note": "Quarta Expedição VI · Eram mais dezesseis léguas · The onward journey passes water holes. Da Cunha describes two houses and tall cacti on a hump of exposed granite."
+        "note": "Granite outcrop · Quarta Expedição VI · Eram mais dezesseis léguas · The onward journey passes water holes. Da Cunha describes two houses and tall cacti on a hump of exposed granite.",
+        "row": 8
       },
       {
         "id": "place-9",
         "name": "Cansanção",
-        "sublabel": "A dusty hamlet",
-        "row": 9,
-        "note": "Quarta Expedição VI · Eram mais dezesseis léguas · The account names a handful of houses in the dust. The length of the pause here goes unrecorded."
+        "note": "A ring of pools · Quarta Expedição VI · Eram mais dezesseis léguas · The account names a handful of houses surrounded by pools. The length of the pause here goes unrecorded.",
+        "row": 9
       },
       {
         "id": "place-10",
         "name": "Serra Branca",
-        "sublabel": "Palms",
-        "row": 10,
-        "note": "Quarta Expedição VI · Eram mais dezesseis léguas · Serra Branca looks festive under the palms. The travellers still have Jacurici ahead."
+        "note": "Palms · Quarta Expedição VI · Eram mais dezesseis léguas · Serra Branca looks festive under the palms. The travellers still have Jacurici ahead.",
+        "row": 10
       },
       {
         "id": "place-11",
         "name": "Jacurici",
-        "sublabel": "Water holes",
-        "row": 11,
-        "note": "Quarta Expedição VI · Eram mais dezesseis léguas · The passage names Jacurici among the stops near water. Six or eight days describe the crossing from Monte Santo as a whole."
+        "note": "Water holes · Quarta Expedição VI · Eram mais dezesseis léguas · The passage names Jacurici among the stops near water. Six or eight days describe the crossing from Monte Santo as a whole.",
+        "row": 11
       },
       {
         "id": "place-12",
         "name": "Queimadas",
-        "sublabel": "The railway",
-        "row": 12,
-        "note": "Quarta Expedição VI · Incêndios · Chegavam a Queimadas · The travellers arrive separately, exhausted, and crowd onto the trains. The account also describes attacks on households along the way."
+        "note": "The railway · Quarta Expedição VI · Incêndios · Chegavam a Queimadas · The travellers arrive separately, exhausted, and crowd onto the trains. The account also describes attacks on households along the way.",
+        "row": 12
       },
       {
         "id": "place-13",
         "name": "The lanes",
-        "sublabel": "Household objects",
-        "row": 13,
-        "note": "Últimos Dias IV · Passeio dentro de Canudos · The commanders and their staffs pick their way through scattered household objects. The date is 28 September."
+        "note": "Household objects · Últimos Dias IV · Passeio dentro de Canudos · The commanders and their staffs pick their way through scattered household objects. The date is 28 September.",
+        "row": 13
       },
       {
         "id": "place-14",
         "name": "Monte Alegre",
-        "sublabel": "The straight street",
-        "row": 14,
-        "note": "Últimos Dias IV · Passeio dentro de Canudos · Rua do Monte Alegre · A left turn brings the party to the straight street that runs down to the square."
+        "note": "The straight street · Últimos Dias IV · Passeio dentro de Canudos · Rua do Monte Alegre · A left turn brings the party to the straight street that runs down to the square.",
+        "row": 14
       },
       {
         "id": "place-15",
         "name": "Barricade",
-        "sublabel": "The limit of the walk",
-        "row": 15,
-        "note": "Últimos Dias IV · Passeio dentro de Canudos · Descia-se por ela · The party halts at a barricade. The visitors turn left through the houses to return. The street continues downhill."
+        "note": "The limit of the walk · Últimos Dias IV · Passeio dentro de Canudos · Descia-se por ela · The party halts at a barricade. The visitors turn left through the houses to return. The street continues downhill.",
+        "row": 15
+      },
+      {
+        "id": "place-16",
+        "name": "Joined roofs",
+        "note": "After turning left · Últimos Dias IV · Passeio dentro de Canudos · Volvia-se dali · At the barricade the walkers turn into houses on the left. Soldiers have broken down internal walls. A continuous roof makes this return as dim as a tunnel.",
+        "row": 16
+      },
+      {
+        "id": "place-17",
+        "name": "Yards",
+        "note": "Fallen fences · Últimos Dias IV · Passeio dentro de Canudos · quintalejos · The way emerges into full daylight among yards with fallen fences and empty flower beds. The starving dogs encountered here are among the few inhabitants the account describes in the open.",
+        "row": 17
+      },
+      {
+        "id": "place-18",
+        "name": "The gully",
+        "note": "Two possible returns · Últimos Dias IV · Passeio dentro de Canudos · desvio longo · sanga · At the drainage gully one route goes directly to camp past the guns. The narrator turns right instead, following the earlier siege line.",
+        "row": 18
+      },
+      {
+        "id": "place-19",
+        "name": "Smithy",
+        "note": "The captured gun · Últimos Dias IV · Passeio dentro de Canudos · desvio longo · ferraria · Beside the longer way a smithy keeps broken tongs and an adobe forge. A gun captured from Moreira César has served as an anvil.",
+        "row": 19
+      },
+      {
+        "id": "place-20",
+        "name": "Black line",
+        "note": "The ditch · Últimos Dias IV · Passeio dentro de Canudos · desvio longo · linha negra · Moving along the bottom of the ditch, the observer sees the deserted square open on the right. This is a new approach after leaving the straight street.",
+        "row": 20
+      },
+      {
+        "id": "place-21",
+        "name": "By the old church",
+        "note": "Facing its walls · Últimos Dias IV · Passeio dentro de Canudos · desvio longo · igreja velha · A few steps after the view of the damaged towers, the route faces the burned old church. Four outer walls remain. Seeing both buildings here still leaves the earlier fragment unidentified.",
+        "row": 21
+      },
+      {
+        "id": "place-22",
+        "name": "Riverbank",
+        "note": "Above the crossing · Últimos Dias V · O canhoneio · 4º de Infantaria · barranca · The soldiers climb the bank still moving in formation. Other battalions are concealed among the houses or along the riverbed.",
+        "row": 22
+      },
+      {
+        "id": "place-23",
+        "name": "Square entrance",
+        "note": "The Fourth advances · Últimos Dias V · O canhoneio · 4º de Infantaria · entrada da praça · The Fourth appears in formation at the entrance to the square. Reaching this threshold and taking the church are separate propositions. The other columns have yet to converge.",
+        "row": 23
+      },
+      {
+        "id": "place-24",
+        "name": "Fallen blocks",
+        "note": "The façade · Últimos Dias V · O canhoneio · 4º de Infantaria · fachada destruída · After only a few more steps soldiers fall among the blocks of the ruined façade. Some turn back and others rush ahead. Fire from the edge of the square stops the battalion.",
+        "row": 24
       }
     ],
     "samples": [
@@ -278,7 +332,7 @@
         "travelerId": "wounded",
         "evidence": "primary",
         "locator": "Quarta Expedição VI · Os mais ditosos",
-        "note": "Another day on the road brings those travellers to the farm. Da Cunha gives a duration for the journey to it.",
+        "note": "Another day on the road brings those travellers to a substantial farmhouse on a rise. Small hills and greener vegetation briefly lift their spirits.",
         "refs": [1],
         "books": ["Os Sertões"]
       },
@@ -362,7 +416,7 @@
       {
         "id": "dust",
         "place": "Cansanção",
-        "label": "Dust",
+        "label": "Pools",
         "kind": "stop",
         "stationId": "place-9",
         "row": 9,
@@ -374,7 +428,7 @@
         "travelerId": "wounded",
         "evidence": "primary",
         "locator": "Quarta Expedição VI · Eram mais dezesseis léguas",
-        "note": "The account names a handful of houses in the dust. The length of the pause here goes unrecorded.",
+        "note": "The account names a handful of houses surrounded by pools. The length of the pause here goes unrecorded.",
         "refs": [1],
         "books": ["Os Sertões"]
       },
@@ -507,8 +561,236 @@
         "travelerId": "party",
         "evidence": "primary",
         "locator": "Últimos Dias IV · Passeio dentro de Canudos · Descia-se por ela",
-        "note": "Only the eye reaches the square. From the street the party sees part of a damaged church.",
+        "note": "From this barricade only the eye reaches the square. The party sees part of a damaged church. The view from the ditch comes later.",
         "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "id": "corridor",
+        "place": "Joined roofs",
+        "label": "Clay roofs",
+        "kind": "departure",
+        "stationId": "place-16",
+        "row": 16,
+        "order": 20,
+        "position": 1,
+        "panelId": "detour",
+        "clock": "Long return",
+        "unit": "step",
+        "travelerId": "detour",
+        "evidence": "primary",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · Volvia-se dali",
+        "note": "At the barricade the walkers turn into houses on the left. Soldiers have broken down internal walls. A continuous roof makes this return as dim as a tunnel.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "id": "yards",
+        "place": "Yards",
+        "label": "Daylight",
+        "kind": "stop",
+        "stationId": "place-17",
+        "row": 17,
+        "order": 21,
+        "position": 2,
+        "panelId": "detour",
+        "clock": "Long return",
+        "unit": "step",
+        "travelerId": "detour",
+        "evidence": "primary",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · quintalejos",
+        "note": "The way emerges into full daylight among yards with fallen fences and empty flower beds. The starving dogs encountered here are among the few inhabitants the account describes in the open.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "id": "fork",
+        "place": "The gully",
+        "label": "Two ways",
+        "kind": "stop",
+        "stationId": "place-18",
+        "row": 18,
+        "order": 22,
+        "position": 3,
+        "panelId": "detour",
+        "clock": "Long return",
+        "unit": "step",
+        "travelerId": "detour",
+        "evidence": "primary",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · desvio longo · sanga",
+        "note": "At the drainage gully one route goes directly to camp past the guns. The narrator turns right instead, following the earlier siege line.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "id": "forge",
+        "place": "Smithy",
+        "label": "Anvil",
+        "kind": "stop",
+        "stationId": "place-19",
+        "row": 19,
+        "order": 23,
+        "position": 4,
+        "panelId": "detour",
+        "clock": "Long return",
+        "unit": "step",
+        "travelerId": "detour",
+        "evidence": "primary",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · desvio longo · ferraria",
+        "note": "Beside the longer way a smithy keeps broken tongs and an adobe forge. A gun captured from Moreira César has served as an anvil.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "id": "ditch",
+        "place": "Black line",
+        "label": "In the ditch",
+        "kind": "stop",
+        "stationId": "place-20",
+        "row": 20,
+        "order": 24,
+        "position": 5,
+        "panelId": "detour",
+        "clock": "Long return",
+        "unit": "step",
+        "travelerId": "detour",
+        "evidence": "primary",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · desvio longo · linha negra",
+        "note": "Moving along the bottom of the ditch, the observer sees the deserted square open on the right. This is a new approach after leaving the straight street.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "id": "old",
+        "place": "By the old church",
+        "label": "Burnt shell",
+        "kind": "stop",
+        "stationId": "place-21",
+        "row": 21,
+        "order": 25,
+        "position": 6,
+        "panelId": "detour",
+        "clock": "Long return",
+        "unit": "step",
+        "travelerId": "detour",
+        "evidence": "primary",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · desvio longo · igreja velha",
+        "note": "A few steps after the view of the damaged towers, the route faces the burned old church. Four outer walls remain. Seeing both buildings here still leaves the earlier fragment unidentified.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "id": "cross",
+        "place": "Vaza-Barris",
+        "label": "River",
+        "kind": "stop",
+        "stationId": "place-3",
+        "row": 3,
+        "order": 26,
+        "position": 7,
+        "panelId": "detour",
+        "clock": "Long return",
+        "unit": "step",
+        "travelerId": "detour",
+        "evidence": "primary",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · desvio longo · Transpunha-se depois",
+        "note": "Beyond the church and the burial ground the account crosses the Vaza-Barris. The May mission crossed it in the opposite direction.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "id": "height",
+        "place": "Favela",
+        "label": "Look back",
+        "kind": "arrival",
+        "stationId": "place-4",
+        "row": 4,
+        "order": 27,
+        "position": 8,
+        "panelId": "detour",
+        "clock": "Long return",
+        "unit": "step",
+        "travelerId": "detour",
+        "evidence": "primary",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · desvio longo · baluarte Sete de Setembro",
+        "note": "Through the channel of the Providência and up a dangerous clearing, the route reaches the Sete de Setembro position on Favela. Fire damage and exposed roof timbers now break up the view below.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "id": "signal",
+        "place": "Vaza-Barris",
+        "label": "The signal",
+        "kind": "departure",
+        "stationId": "place-3",
+        "row": 3,
+        "order": 28,
+        "position": 1,
+        "panelId": "october",
+        "clock": "4th · 1 Oct.",
+        "unit": "step",
+        "travelerId": "fourth",
+        "evidence": "primary",
+        "locator": "Últimos Dias V · O canhoneio · 4º de Infantaria · clarim",
+        "note": "After the morning bombardment, a bugle sounds from the Fazenda Velha. Of the battalions advancing towards the new church only the Fourth Infantry is clearly visible to other troops as it crosses the river.",
+        "refs": [3],
+        "books": ["Os Sertões"]
+      },
+      {
+        "id": "bank",
+        "place": "Riverbank",
+        "label": "Climb",
+        "kind": "stop",
+        "stationId": "place-22",
+        "row": 22,
+        "order": 29,
+        "position": 2,
+        "panelId": "october",
+        "clock": "4th · 1 Oct.",
+        "unit": "step",
+        "travelerId": "fourth",
+        "evidence": "primary",
+        "locator": "Últimos Dias V · O canhoneio · 4º de Infantaria · barranca",
+        "note": "The soldiers climb the bank still moving in formation. Other battalions are concealed among the houses or along the riverbed.",
+        "refs": [3],
+        "books": ["Os Sertões"]
+      },
+      {
+        "id": "entrance",
+        "place": "Square entrance",
+        "label": "In line",
+        "kind": "arrival",
+        "stationId": "place-23",
+        "row": 23,
+        "order": 30,
+        "position": 3,
+        "panelId": "october",
+        "clock": "4th · 1 Oct.",
+        "unit": "step",
+        "travelerId": "fourth",
+        "evidence": "primary",
+        "locator": "Últimos Dias V · O canhoneio · 4º de Infantaria · entrada da praça",
+        "note": "The Fourth appears in formation at the entrance to the square. Reaching this threshold and taking the church are separate propositions. The other columns have yet to converge.",
+        "refs": [3],
+        "books": ["Os Sertões"]
+      },
+      {
+        "id": "blocks",
+        "place": "Fallen blocks",
+        "label": "Fire",
+        "kind": "stop",
+        "stationId": "place-24",
+        "row": 24,
+        "order": 31,
+        "position": 4,
+        "panelId": "october",
+        "clock": "4th · 1 Oct.",
+        "unit": "step",
+        "travelerId": "fourth",
+        "evidence": "primary",
+        "locator": "Últimos Dias V · O canhoneio · 4º de Infantaria · fachada destruída",
+        "note": "After only a few more steps soldiers fall among the blocks of the ruined façade. Some turn back and others rush ahead. Fire from the edge of the square stops the battalion.",
+        "refs": [3],
         "books": ["Os Sertões"]
       }
     ],
@@ -549,7 +831,7 @@
         "from": "jua",
         "to": "farm",
         "locator": "Quarta Expedição VI · Os mais ditosos",
-        "note": "Another day on the road brings those travellers to the farm. Da Cunha gives a duration for the journey to it.",
+        "note": "Another day on the road brings those travellers to a substantial farmhouse on a rise. Small hills and greener vegetation briefly lift their spirits.",
         "refs": [1],
         "books": ["Os Sertões"]
       },
@@ -589,7 +871,7 @@
         "from": "granite",
         "to": "dust",
         "locator": "Quarta Expedição VI · Eram mais dezesseis léguas",
-        "note": "The account names a handful of houses in the dust. The length of the pause here goes unrecorded.",
+        "note": "The account names a handful of houses surrounded by pools. The length of the pause here goes unrecorded.",
         "refs": [1],
         "books": ["Os Sertões"]
       },
@@ -637,12 +919,96 @@
         "from": "barrier",
         "to": "fragment",
         "locator": "Últimos Dias IV · Passeio dentro de Canudos · Descia-se por ela",
-        "note": "Only the eye reaches the square. From the street the party sees part of a damaged church.",
+        "note": "From this barricade only the eye reaches the square. The party sees part of a damaged church. The view from the ditch comes later.",
         "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "from": "corridor",
+        "to": "yards",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · quintalejos",
+        "note": "The way emerges into full daylight among yards with fallen fences and empty flower beds. The starving dogs encountered here are among the few inhabitants the account describes in the open.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "from": "yards",
+        "to": "fork",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · desvio longo · sanga",
+        "note": "At the drainage gully one route goes directly to camp past the guns. The narrator turns right instead, following the earlier siege line.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "from": "fork",
+        "to": "forge",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · desvio longo · ferraria",
+        "note": "Beside the longer way a smithy keeps broken tongs and an adobe forge. A gun captured from Moreira César has served as an anvil.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "from": "forge",
+        "to": "ditch",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · desvio longo · linha negra",
+        "note": "Moving along the bottom of the ditch, the observer sees the deserted square open on the right. This is a new approach after leaving the straight street.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "from": "ditch",
+        "to": "old",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · desvio longo · igreja velha",
+        "note": "A few steps after the view of the damaged towers, the route faces the burned old church. Four outer walls remain. Seeing both buildings here still leaves the earlier fragment unidentified.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "from": "old",
+        "to": "cross",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · desvio longo · Transpunha-se depois",
+        "note": "Beyond the church and the burial ground the account crosses the Vaza-Barris. The May mission crossed it in the opposite direction.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "from": "cross",
+        "to": "height",
+        "locator": "Últimos Dias IV · Passeio dentro de Canudos · desvio longo · baluarte Sete de Setembro",
+        "note": "Through the channel of the Providência and up a dangerous clearing, the route reaches the Sete de Setembro position on Favela. Fire damage and exposed roof timbers now break up the view below.",
+        "refs": [2],
+        "books": ["Os Sertões"]
+      },
+      {
+        "from": "signal",
+        "to": "bank",
+        "locator": "Últimos Dias V · O canhoneio · 4º de Infantaria · barranca",
+        "note": "The soldiers climb the bank still moving in formation. Other battalions are concealed among the houses or along the riverbed.",
+        "refs": [3],
+        "books": ["Os Sertões"]
+      },
+      {
+        "from": "bank",
+        "to": "entrance",
+        "locator": "Últimos Dias V · O canhoneio · 4º de Infantaria · entrada da praça",
+        "note": "The Fourth appears in formation at the entrance to the square. Reaching this threshold and taking the church are separate propositions. The other columns have yet to converge.",
+        "refs": [3],
+        "books": ["Os Sertões"]
+      },
+      {
+        "from": "entrance",
+        "to": "blocks",
+        "locator": "Últimos Dias V · O canhoneio · 4º de Infantaria · fachada destruída",
+        "note": "After only a few more steps soldiers fall among the blocks of the ruined façade. Some turn back and others rush ahead. Fire from the edge of the square stops the battalion.",
+        "refs": [3],
         "books": ["Os Sertões"]
       }
     ],
-    "notes": ["O Homem V · The mission crosses the square.", "Últimos Dias IV · The party turns away."],
-    "colophon": "The columns start afresh. Only the night at Monte Santo measures a stay."
+    "notes": [
+      "O Homem V · The mission crosses the square.",
+      "Últimos Dias IV · The party turns away. The ditch opens a second view.",
+      "V · The Fourth reaches the entrance."
+    ],
+    "colophon": "The ochre line follows the Fourth Infantry on 1 October. Each column starts afresh. Only the night at Monte Santo measures a stay."
   }
 }

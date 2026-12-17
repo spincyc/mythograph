@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,597 events and 1328 links each have a locator and at least one source. The 77 genealogies have 2172 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4734 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,753 events and 1343 links each have a locator and at least one source. The 77 genealogies have 2244 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4756 indexed stops.
 
 <!-- /guide -->
 
@@ -120,7 +120,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Anabasis | [chronicle · 25](../data/anabasis-timeline/geography.json) | — | [itinerary · Two ways past Cerasus](../data/anabasis-itinerary/map.json) | — |
 | Anathem | [warp · narrative · 30](../data/anathem-timeline/geography.json) | — | [board · Was Jad aboard?](../data/anathem-witness/map.json) | — |
 | Argonautica | [chronicle · 55](../data/argonautica-timeline/geography.json) | — | [itinerary · Who keeps the Argo ashore?](../data/argonautica-itinerary/map.json) | — |
-| The Baroque Cycle | [warp · narrative · 10](../data/baroque-cycle-timeline/geography.json) | [10 / 2 / 5](../data/baroque-cycle-kin/geography.json) | [board · Three reckonings](../data/baroque-cycle-reckoning/map.json) | — |
+| The Baroque Cycle | [warp · narrative · 82](../data/baroque-cycle-timeline/geography.json) | [57 / 16 / 16](../data/baroque-cycle-kin/geography.json) | [board · Three reckonings](../data/baroque-cycle-reckoning/map.json) | — |
 | Bomb Light | [warp · narrative · 19](../data/bomb-light-timeline/geography.json) | — | [board · Under another name](../data/bomb-light-names/map.json) | — |
 | Prince of Fools | [warp · narrative · 43](../data/broken-empire-garden-timeline/geography.json) | [20 / 1 / 13](../data/broken-empire-garden-kin/geography.json) | — | — |
 | The Broken Empire | [chronicle · 80](../data/broken-empire-timeline/geography.json) | [26 / 6 / 9](../data/broken-empire-kin/geography.json) | [board · Names, pages and votes](../data/broken-empire-voices/map.json) | — |
@@ -167,7 +167,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Metamorphoses | [chronicle · 39](../data/metamorphoses-timeline/geography.json) | — | [board · Who names the bird?](../data/metamorphoses/map.json) | — |
 | Moll Flanders | [chronicle · 31](../data/moll-flanders-timeline/geography.json) | — | [itinerary · Eight years on either side](../data/moll-flanders-itinerary/map.json) | — |
 | Orlando Furioso | [chronicle · 91](../data/orlando-furioso-timeline/geography.json) | [28 / 4 / 14](../data/orlando-furioso-kin/geography.json) | [board · The borrowed face](../data/orlando-furioso-ring/map.json) | — |
-| Os Sertões | [chronicle · 19](../data/os-sertoes-timeline/geography.json) | — | [itinerary · Who reaches the square?](../data/os-sertoes-itinerary/map.json) | — |
+| Os Sertões | [chronicle · 103](../data/os-sertoes-timeline/geography.json) | — | [itinerary · Who reaches the square?](../data/os-sertoes-itinerary/map.json) | — |
 | Paradise Lost | [warp · narrative · 50](../data/paradise-lost-timeline/geography.json) | [25 / 6 / 14](../data/paradise-lost-kin/geography.json) | [board · One road, twice told](../data/paradise-lost-bridge/map.json) | — |
 | The Pilgrim’s Progress | [chronicle · 32](../data/pilgrims-progress-timeline/geography.json) | [14 / 5 / 4](../data/pilgrims-progress-kin/geography.json) | [board · Who gets through?](../data/pilgrims-progress-crossings/map.json) | — |
 | Vālmīki’s Rāmāyaṇa | [warp · narrative · 29](../data/ramayana-timeline/geography.json) | [17 / 4 / 12](../data/ramayana-kin/geography.json) | [board · A pause in the telling](../data/ramayana-flight/map.json) | — |
@@ -224,7 +224,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Tale of Genji | — | [11 / 0 / 11](../data/genji-kin/geography.json) | [board · The warbler’s reply](../data/genji/map.json) | — |
 | One Hundred Years of Solitude | — | [22 / 8 / 10](../data/hundred-years-kin/geography.json) | [board · The open door](../data/hundred-years/map.json) | — |
 | Laxdæla Saga | — | [15 / 3 / 6](../data/laxdaela-kin/geography.json) | [board · Two Bollis, two debts](../data/laxdaela/map.json) | — |
-| The Oresteia | — | [8 / 2 / 3](../data/oresteia-kin/geography.json) | [board · Three choruses intervene](../data/oresteia/map.json) | — |
+| The Oresteia | — | [33 / 6 / 23](../data/oresteia-kin/geography.json) | [board · Three choruses intervene](../data/oresteia/map.json) | — |
 | Pan Tadeusz | — | [27 / 4 / 21](../data/pan-tadeusz-kin/geography.json) | [board · A toast returned](../data/pan-tadeusz/map.json) | — |
 | Parallel Lives | — | [18 / 4 / 10](../data/parallel-lives-kin/geography.json) | [board · How two Lives meet](../data/parallel-lives/map.json) | — |
 | Dream of the Red Chamber | — | [10 / 4 / 2](../data/red-chamber-kin/geography.json) | [board · Out of earshot](../data/red-chamber/map.json) | — |

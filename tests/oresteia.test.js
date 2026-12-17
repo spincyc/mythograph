@@ -67,3 +67,33 @@ test("Oresteia · each address resolves within its play and each view fits the r
     }
   }
 });
+
+test("The banquet, the recognition and the succession at Delphi have separate family readings", () => {
+  const [first, second, third] = kin.books.map(book => book.routes);
+  const trace = (routes, id) => routes.find(r => r.visits[0].id.startsWith(id + "/"));
+  assert.deepEqual(trace(first, "feast").stops, ["Atreus", "Thyestes", "The children", "Aegisthus", "Agamemnon"]);
+  assert.deepEqual(trace(second, "shares").stops, ["Electra", "Agamemnon", "Clytaemestra", "Iphigenia", "Orestes"]);
+  assert.deepEqual(trace(third, "succession").stops.slice(0, 4), ["Earth", "Themis", "Phoebe", "Apollo"]);
+  const ties = kin.geography.edges;
+  assert.equal(ties.find(e => e.from === "phoebe" && e.to === "apollo").kind, "bond");
+  assert.deepEqual(ties.filter(e => e.to === "apollo" && e.kind === "divine").map(e => e.from).sort(), ["leto", "zeus"]);
+  for (const book of kin.books) for (const route of book.routes) {
+    for (const v of route.visits) {
+      assert.ok(v.locator.startsWith(book.title) && v.refs.length && v.note);
+      assert.ok(kin.geography.nodes.some(n => n.name === v.place));
+    }
+  }
+});
+
+test("A reported voyage, a stated destination and a staged trial each retain their own evidence", () => {
+  const stop = (book, id) => book.routes.flatMap(r => r.visits).find(v => v.id === id);
+  assert.match(stop(agn, "survivor/wrecks").locator, /646–680/);
+  assert.equal(stop(agn, "captive/death").place, "Palace at Argos");
+  assert.equal(stop(lib, "ambush/goal").place, "Delphi");
+  assert.ok(land.passages.find(p => p.from === "Palace gate" && p.to === "Delphi").break);
+  assert.equal(stop(eum, "pallas/river").place, "Scamander");
+  assert.equal(stop(eum, "flight/trial").place, "Hill of Ares");
+  assert.equal(stop(eum, "escort/home").place, "Home below ground");
+  assert.equal(byId.vision.books[0], lib.title);
+  assert.equal(byId.ghost.books[0], eum.title);
+});
