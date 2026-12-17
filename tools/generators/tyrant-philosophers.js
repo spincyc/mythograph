@@ -1,5 +1,5 @@
 // node tools/generators/tyrant-philosophers.js [data/<sheet-id>]
-// The three settings have different witnesses and no shared route or clock.
+// The settings have different witnesses and no shared route or clock.
 const fs = require("node:fs");
 const path = require("node:path");
 const K = require("../kit/shapes");
@@ -398,7 +398,7 @@ function factions() {
 }
 
 // Passage ranks, including the page 5 cut in City, have no clock value.
-function chronicle(book, name, chronology, lanes, chapters, jumps, annotations) {
+function chronicle(book, name, chronology, lanes, chapters, jumps, annotations, source = ch, calendar = "Chapter 1 · Passage order") {
   const books = [book.title], tracks = lanes.map(([id, label, sublabel, tint]) => ({ id, label, sublabel, tint }));
   const events = [], eras = [], segments = [], ticks = [], passages = [];
   let split = false;
@@ -411,15 +411,15 @@ function chronicle(book, name, chronology, lanes, chapters, jumps, annotations) 
     for (const [id, name, track, date, note, kind = "milestone"] of rows) {
       const readingOrder = events.length + 1;
       events.push({ id, name, track, kind, era: segment, segment, readingOrder, t: readingOrder - 0.5,
-        major: true, narrativeRole: "main", books, date, ...ch(date, note) });
+        major: true, narrativeRole: "main", books, date, ...source(date, note, segment) });
     }
     split = cut;
   }
   const links = jumps.map(([from, to, label, pages, note]) => ({ from, to, kind: "causal", certainty: "canonical",
-    label, shortLabel: label, books, ...ch(pages, note) }));
+    label, shortLabel: label, books, ...source(pages, note) }));
   const note = chronology.basis + " " + chronology.uncertainty;
   return sheet(book, "-timeline", name, note, chronology.uncertainty, {
-    chart: "timeline", archetype: "chronicle", calendar: "Chapter 1 · Passage order", cartouche: [296, 38],
+    chart: "timeline", archetype: "chronicle", calendar, cartouche: [296, 38],
     chronology: { ...chronology, refs: [0] }, tracks, eras, events, links, axis: { ticks },
     scale: { unit: "passage", xLeft: 165, xRight: 1360, segments, breakGap: 28 }, annotations,
   }, [{ name, note: chronology.travel, refs: [0], stops: events.map(e => e.name) }], { passages });
@@ -514,6 +514,349 @@ function triage() {
   ]);
 }
 
+// Both public samples are reflowable. Name the chapter and exchange in
+// Days. In Rain count prose paragraphs from the opening bell, excluding the title.
+const days = { id: companion + "-gate", title: "Days of Shattered Faith",
+  sources: ["https://samples.overdrive.com/?crid=a38fdeca-2674-47b8-8f02-ecbd88c56c89&.epub-sample.overdrive.com"] };
+const rain = { id: companion + "-window", title: "Lives of Bitter Rain",
+  sources: ["https://samples.overdrive.com/?crid=c8bb0b0f-ccb7-4799-8910-65d50281a7fc&.epub-sample.overdrive.com"] };
+const bars = (where, note) => proof("Gil Behind Bars · " + where, note);
+const fire = (where, note) => proof("A Fire out of Season · " + where, note);
+function sceneVisit(book, id, place, label, evidence, event, item) {
+  const links = [{ label: "Read the sequence", hash: "#" + book.id + "-timeline?event=" + event }];
+  if (item) links.push({ label: "Follow the payments", hash: "#" + book.id + "-pay?item=" + item });
+  return { id, place, label, ...evidence, links };
+}
+
+function gate() {
+  const floor = 782, upper = 525, scale = 8.5;
+  const cel = "Coregan’s cellar", lane = "Sand Lanes", gate = "Prison threshold";
+  const anchors = { lock: [188, upper - 16], street: [565, floor - 15], door: [1048, floor - 15] };
+  const gil = { scale, tint: cloth, hat: "bun", hair: "#453129" };
+  // The cellar is shown in section, then the transfer in the street.
+  // The right-hand opening is the terminus, with no route into the prison.
+  const doorLeaf = (x, flip) => K.place(K.group(
+    K.shape([[0, 0], [0, -446], [119, -377], [119, -19]], "masonry", "#aaaa8e"),
+    K.shape([[13, -20], [13, -415], [105, -363], [105, -34]], "metal", "#806a49"),
+    K.times(5, i => {
+      const y = -66 - 67 * i;
+      return [
+        K.shape(diamond(58, y, 27), "glass", gold),
+        K.shape(diamond(58, y, 16), "interior", "#8d5441"),
+        K.shape(K.box(55, y - 11, 6, 22), "metal", "#ffe39c"),
+        K.line([[49, y + 3], [61, y - 6], [68, y]], 1.6, "wall", 1.5),
+      ];
+    }),
+  ), x, floor, { flip });
+  const slab = (x, w, h, tint) => [
+    K.wall(x, floor - h, w, h, { tint, stuff: "plain" }),
+    K.roof(x, floor - h, w, 33, { tint: "#554850", courses: false }),
+    K.times(3, i => K.window(x + i * (w - 25) / 3 + 10, floor - h + 20, 15, 33,
+      { style: "flat", tint: i === 1 ? "#f4d38b" : "#5b5b6a", bars: false })),
+  ];
+  const scene = K.group(
+    fill(0, 0, 1400, floor, "#9093a2"),
+    K.skyline(0, 381, 835, { low: 50, high: 134, depth: 390, tint: "#747484", step: [14, 54] }),
+    K.skyline(0, 493, 835, { low: 33, high: 127, depth: 282, tint: "#63616f", step: [25, 60] }),
+    slab(342, 118, 328, "#a08674"), slab(462, 103, 278, "#ad9986"), slab(568, 140, 327, "#807977"),
+    slab(704, 111, 274, "#968e89"), slab(649, 137, 189, "#baa485"),
+    K.ground([[0, upper], [356, upper], [511, floor], [1400, floor]], 960, { tint: "#b49b80" }),
+    K.wall(0, 236, 340, upper - 236, { tint: "#aba397" }),
+    fill(39, 271, 260, upper - 271, "#615660", "cutaway"),
+    K.stairs(44, upper, 114, 111, 8, { flip: true }),
+    F.person(231, upper, { ...gil, pose: "hold", hold: "candle", flip: true }),
+    K.times(6, i => fill(51 + 47 * i, 271, 6, upper - 271, "#4b4142", "metal")),
+    fill(39, 314, 261, 6, "#4b4142", "metal"),
+    K.shape(K.ribbon([[336, upper + 3], [487, floor], [745, floor]], 10), "masonry", "#ead4af"),
+    // Light comes from the doors themselves. The night is moonless.
+    K.wall(775, 212, 625, floor - 212, { tint: "#858086" }),
+    K.shape([[758, 229], [1072, 84], [1386, 229]], "roof", "#665a59", "diagonal"),
+    fill(758, 225, 628, 28, "#b2a082", "masonry"),
+    K.times(15, i => K.shape(diamond(792 + i * 40, 239, 9), "metal", gold)),
+    K.shape([[809, floor], [809, 309], [1072, 265], [1335, 309], [1335, floor]], "cutaway", "#383542"),
+    K.shape([[820, floor], [820, 327], [1072, 282], [1324, 327], [1324, floor]], "interior", "#f8d878"),
+    fill(843, 338, 458, floor - 338, "#3d3948", "cutaway"),
+    doorLeaf(836, false), doorLeaf(1308, true),
+    // Moths gather in the light above the opening.
+    [[1003, 472], [1136, 455], [1034, 516], [1107, 479], [1036, 453]].map(([x, y], i) =>
+      K.place(K.group(K.shape([[0, 0], [-10, -7], [-15, -4], [-11, 4], [-5, 6], [0, 2],
+        [7, 8], [13, 6], [15, -5], [10, -8]], "interior", "#c7b597"),
+      K.line([[-4, -9], [0, 0], [4, -9], [0, 0], [0, 8]], 1.4)), x, y, { turn: i * 53, scale: 0.5 + i * 0.1 })),
+    K.times(6, i => K.shape(diamond(980 + 37 * i, 322, 9), "metal", "#806142")),
+    // Gil appears a second time, her wrist cords broken. The gesture of
+    // returning her to Loret is Loret’s interpretation of Coregan’s lunge.
+    F.person(547, floor, { scale, pose: "walk", tint: "#766151" }),
+    F.person(641, floor, { scale, pose: "walk", tint: "#515965" }),
+    F.person(838, floor, { ...gil, pose: "spread" }),
+    K.line(K.smooth([[790, 678], [773, 690], [790, 710], [780, 740]], 8), 2),
+    K.line(K.smooth([[886, 678], [891, 694], [872, 713], [883, 739]], 8), 2),
+    F.person(1120, floor, { scale, pose: "stand", tint: "#657b79" }),
+    F.person(1180, floor, { scale, pose: "stand", hair: ash, tint: "#875d4e", flip: true }),
+    F.person(966, floor, { scale, pose: "reach", tint: "#635475", dress: "robe" }),
+    F.person(1048, floor, { scale, pose: "reach", tint: "#26767a", flip: true }),
+    fill(0, 837, 1400, 123, "#d9cbb5"),
+    K.line([[60, 853], [1340, 853]], 1.8),
+  );
+  const places = { settlements: {
+    [cel]: spot(anchors.lock, 59), [lane]: spot(anchors.street, 56), [gate]: spot(anchors.door, 56, true),
+  }, titles: {
+    "He gives her light": label(175, 658, 23),
+    "She gets no pen or paper": label(175, 702, 22, "warning"),
+    "Gil goes free at the door": label(1070, 55, 30, "warning"),
+    "House of Hard Angles": label(1071, 407, 21),
+    "Gil": label(834, 604, 23), "Loret": label(1048, 604, 23),
+    "Two Cotto": label(1157, 547, 20),
+    "Gil sees Loret coming out": label(350, 905, 24),
+    "Only later does she learn why": label(1038, 905, 24, "warning"),
+  }, details: {
+    "The candle stub": { at: [202, 405], offset: [-3, -40], minZoom: 1.9 },
+    "Coregan": { at: [968, 659], offset: [0, -28], minZoom: 1.7 },
+  } };
+  const visits = [
+    sceneVisit(days, "gil/cell", cel, "Behind bars", bars("cellar steps", "Coregan refuses writing materials. Gil has only the stub of a candle."), "cellar"),
+    sceneVisit(days, "gil/lanes", lane, "Under guard", bars("the descent", "The escort takes Gil down through the Sand Lanes. While the guards look outwards, she works at her bonds."), "escort"),
+    sceneVisit(days, "gil/free", gate, "A hand outstretched", bars("inscribed doors", "Gil cuts herself loose. Loret takes Coregan’s hand and thanks him for bringing Gil back. He steps away, leaving Gil free at the threshold."), "free", "doors"),
+  ];
+  return sheet(days, "", "At the prison doors",
+    "In the sample chapter Gil Behind Bars, Gil starts in Coregan’s cellar. Follow the escort down to the two stone doors. Gil is in red in both scenes. Loret meets her as the doors open.",
+    "The descent and encounter are in the text. The buildings, costume, pattern on the doors and spacing are illustrative. Loret explains herself later at Slate House. The opening excerpt leaves her original intentions unclear.",
+    { chart: "elevation", horizon: floor, cartouche: [301, 111], allEstimated: true, scale: { label: "Alkhalend · under guard" } },
+    [route("Gil under guard", "Gil Behind Bars · From the cellar to the threshold of the House of Hard Angles.", visits, cloth)],
+    { scene, places, anchors, passages: [leg(cel, lane, [[341, upper - 16], [492, floor - 15]]), leg(lane, gate, [[831, floor - 15]])] });
+}
+
+function refectory() {
+  const floor = 742, wall = 963, sill = 486, scale = 13.5;
+  const meal = "Class table", step = "Table by the wall", gap = "High window", mud = "Outside in the mud", door = "Only door", first = "Nearest table";
+  const anchors = { class: [523, floor - 15], lift: [842, floor - 15], window: [992, 451],
+    rain: [1234, floor - 15], door: [132, floor - 15], first: [310, floor - 15] };
+  // The outline follows the child’s single route out. The only other
+  // direction of movement drawn is the fire coming in through the door.
+  const rnd = K.dice(86);
+  const coil = K.smooth([[116, 584], [166, 481], [281, 508], [293, 597], [366, 621], [491, 487],
+    [543, 447], [632, 446], [695, 505]], 12);
+  const blaze = "#cf4a26", pale = "#ffe39c";
+  const scene = K.group(
+    fill(0, 0, 1400, floor, "#b1c9ca"),
+    K.times(92, i => {
+      const x = rnd(1050, 1399), y = rnd(0, floor - 77);
+      return K.line([[x, y], [x - 12, y + 64]], i % 3 ? 0.65 : 1.3, "guide", i % 4 ? undefined : 1.5);
+    }),
+    K.ground([[0, floor], [1054, floor], [1195, floor + 5], [1400, floor - 8]], 960, { tint: "#988375" }),
+    K.times(13, i => K.shape(K.ring(1060 + 24 * i, floor + (i % 3) * 9, 13 + i % 4, 3, 9), "water", "#9caaaa")),
+    fill(65, 205, 919, floor - 205, "#d1baa5", "cutaway"),
+    K.wall(7, 204, 69, floor - 204),
+    K.wall(wall, 210, 65, 202), K.wall(wall, sill, 65, floor - sill),
+    fill(10, 194, 1025, 42, wood, "roof"),
+    K.times(8, i => fill(72 + 115 * i, 236, 17, 31, wood, "roof")),
+    [285, 479, 679].map(x => [
+      fill(x, 355, 52, 105, "#52494b", "masonry"),
+      K.window(x + 9, 364, 34, 85, { style: "flat", tint: "#aac9c5", bars: false }),
+    ]),
+    K.door(77, 444, 116, 298, { style: "flat", open: true }),
+    K.times(5, i => F.fire(87 + i * 23, floor, { scale: 18 + 4 * (i % 3), logs: false })),
+    // Smoke gathers and curls beneath the dripping ceiling.
+    [[112, 379, 147], [240, 420, 106], [343, 371, 181], [561, 368, 88], [658, 382, 142]].map(([x, y, w], i) => {
+      const plume = K.smooth([[x, y], [x + 26, y - 30], [x + 18, 339], [x + 44, 300],
+        [x + w, 277], [x + w - 8, 308], [x + w * 0.6, 309], [x + w * 0.6 + 18, 292]], 10);
+      return [K.shape(K.ribbon(plume, 6, 22), "interior", i % 2 ? "#766b6a" : "#837574"),
+        K.shape(K.ribbon(K.offset(plume, 19), 4, 8), "interior", "#ab9b8e")];
+    }),
+    K.times(12, i => {
+      const x = rnd(100, 800), y = rnd(270, 342);
+      return K.shape([[x, y - 13], [x - 3, y], [x, y + 3], [x + 3, y]], "water", "#88a4a5");
+    }),
+    K.times(24, i => {
+      const [x, y] = coil[2 + i * 3];
+      const tongue = K.smooth([[x, y], [x - 18, y - 41], [x - 16, y - 61], [x - 32, y - rnd(69, 111)]], 10);
+      return K.shape(K.ribbon(tongue, 48, 1), "interior", i % 3 === 0 ? blaze : "#eb8729");
+    }),
+    K.shape(K.ribbon(coil, 114, 49), "roof", blaze),
+    K.shape(K.ribbon(coil, 58, 17), "interior", gold),
+    K.shape([[544, 437], [558, 461], [535, 494], [566, 524], [559, 513], [580, 516],
+      [567, 503], [584, 507], [559, 487], [586, 455]], "roof", blaze),
+    K.shape([[659, 451], [702, 462], [760, 484], [714, 503], [693, 503], [733, 536],
+      [685, 531], [646, 492]], "roof", blaze),
+    K.shape(K.ring(694, 481, 8, 6, 11), "glass", pale),
+    K.line([[712, 508], [760, 530], [778, 521], [760, 530], [767, 544]], 2.3),
+    F.table(307, floor, { w: 8, scale }), F.fire(307, 618, { scale: 10, logs: false }),
+    F.table(503, floor, { w: 18, scale }),
+    K.times(4, i => [
+      K.shape(K.ring(425 + i * 53, 603, 23, 12, 11), "interior", "#6a5745"),
+      K.shape(K.ring(426 + i * 53, 599, 17, 9, 11), "interior", "#a7ab68"),
+    ]),
+
+    F.table(833, floor, { w: 16, scale }),
+    F.fire(772, 618, { scale: 8.1, logs: false }),
+    F.person(861, 618, { scale, pose: "reach", tint: "#2d6062", hair: "#5a493c" }),
+    fill(950, sill, 89, 11, "#75665c", "masonry"),
+    K.shape([[1028, 412], [1071, 356], [1081, 360], [1037, 420]], "roof", wood),
+    F.person(913, 470, { scale: 10.8, pose: "reach", turn: 91, tint: cloth, hat: "bun" }),
+    K.times(6, i => K.shape(diamond(1049 + 10 * i, 413 + Math.cos(i * 2) * 16, 3), "interior", "#955739")),
+    K.line([[60, 835], [1340, 835]], 1.6),
+    // Two different crossings, door and window. The second child’s
+    // passage is only known later and has no separate route here.
+    K.times(2, i => K.shape(K.arrow([[117 + i * 682, 892], [224 + i * 682, 892]],
+      { tail: 7, neck: 9, head: 29, length: 38 }), "roof", i ? "#265e66" : blaze)),
+  );
+  const places = { settlements: {
+    [meal]: spot(anchors.class, 64), [step]: spot(anchors.lift, 64), [gap]: spot(anchors.window, -124, true),
+    [mud]: spot(anchors.rain, 64, true), [door]: spot(anchors.door, 64), [first]: spot(anchors.first, 64),
+  }, titles: {
+    "Her father lifts her through": label(921, 104, 31, "warning"),
+    "The shutter breaks open": label(1175, 276, 20),
+    "Fire enters the refectory": label(448, 900, 25),
+    "Angilly escapes into the rain": label(1151, 900, 25),
+  }, details: {
+    "The spoiled bread": { at: [538, 600], offset: [0, -32], minZoom: 1.7 },
+    "Her father": { at: [861, 411], offset: [-18, -25], minZoom: 1.8 },
+  } };
+  const exits = [
+    sceneVisit(rain, "angilly/lunch", meal, "Spoiled lunch", fire("¶¶ 7–13", "At lunch with her class, Angilly sees movement in the food that has just turned foul."), "bread"),
+    sceneVisit(rain, "angilly/lift", step, "A lift above the floor", fire("¶ 21", "Her father grabs her, carries her to the wall and climbs onto a smouldering table."), "lift"),
+    sceneVisit(rain, "angilly/gap", gap, "Shoulders wedged", fire("¶¶ 22–25", "She turns her shoulders diagonally. Her father pushes until the latch gives way. She gets through with a dislocated shoulder and a broken forearm."), "latch"),
+    sceneVisit(rain, "angilly/mud", mud, "Outside the wall", fire("¶ 27", "Angilly sees people running with torches and knives. Her knowledge of the next child comes later in the infirmary."), "mud"),
+  ];
+  const flames = [
+    sceneVisit(rain, "fire/door", door, "A hot handle", fire("¶ 16", "When the teacher opens the door the fire catches his shirt."), "handle"),
+    sceneVisit(rain, "fire/table", first, "Burning wet wood", fire("¶ 18", "Fire like a serpent bites the nearest table. The wood is soaked and still burns."), "flames"),
+  ];
+  return sheet(rain, "", "The high window",
+    "Jarokir in the opening sample of A Fire out of Season. The refectory has one door. As the fire enters, Angilly’s father takes her to a high window. Follow her through the opening and out into the rain.",
+    "Paragraphs 7–27 count from the first toll of the bell. This cutaway illustrates the escape. Room size, window count, the look of the fire and the tables’ relative positions are conjectural. The next rescue is known only in retrospect.",
+    { chart: "elevation", horizon: floor, cartouche: [275, 102], allEstimated: true, scale: { label: "Jarokir · garrison refectory" } },
+    [route("Angilly", "A Fire out of Season · ¶¶ 7–27. Her father lifts her to the opening. Gravity carries her outside.", exits, "#285c62"),
+      route("The fire", "A Fire out of Season · ¶¶ 16–18. The fire comes in through the only door.", flames, cloth)],
+    { scene, places, anchors, passages: [
+      leg(meal, step, [[714, floor - 15]]), leg(step, gap, [[929, 634], [930, 498]]),
+      leg(gap, mud, [[1136, 443], [1206, 539]]), leg(door, first, [[205, 685]]),
+    ] });
+}
+
+// A pair of scales would suggest an exchange rate. Count the two payments
+// directly, one circle per shilling and a visible separation between sums.
+function fees() {
+  const row = (y, tint) => K.times(10, i => {
+    const x = 570 + 50 * i;
+    return [patch(ring(x, y, 19), tint, { weight: 2 }),
+      patch(diamond(x, y, 10), tint, { fill: "paper" })];
+  });
+  return board(days, "-pay", "The cost of help",
+    "Gil Behind Bars · opening sample. At the prison doors, Loret has two Cotto at her shoulders. Only later, at Slate House, do we hear what she promised. Each circle below counts one shilling.",
+    "Loret says the Cotto found her after Gil’s arrest. Her first promise comes to light after the rescue. Gil adds a separate fee for a watch until dawn. We see the money counted out. We leave the watch at its beginning.",
+    [256, 112], "Gil Behind Bars · Slate House", [
+      card("doors", 696, 97, 372, "At the prison doors", "Loret appears with two Cotto",
+        bars("the doors open", "Gil sees her aide with the pirates and frees her own wrists. Coregan withdraws before Gil can be taken inside."), 34,
+        { shape: "round", tint: "teal" }),
+      card("account", 1123, 97, 358, "The wrong prisoner", "Loret explains afterwards",
+        bars("last exchange", "The Cotto told her a Pal was inside. Loret thought it must be Gil. They met on her way out."), 30, { shape: "page", line: "dashed" }),
+      link("doors", "account", "Her later account", bars("last exchange", "Loret explains her presence but cannot tell Gil just what she meant to do."), { line: "dashed" }),
+      line([[65, 199], [1335, 199]], 1.5, "gold"),
+      word(274, 266, "At Slate House", 20),
+      card("promise", 274, 363, 358, "Loret’s promise", "Fifty for the two pirates",
+        bars("where the pirates came from", "Loret has made the promise without knowing whether the Residence has the money."), 34, { shape: "round", line: "dotted" }),
+      card("key", 274, 586, 358, "Gil throws the key", "The emergency fund",
+        bars("the cabinet", "Gil directs Loret to the cabinet. She watches her aide open the bag."), 32, { shape: "box", tint: "teal" }),
+      link("promise", "key", "How to pay", bars("the cabinet", "Gil gives Loret access to the Residence’s money."), { weight: 3 }),
+      card("stay", 274, 802, 358, "Gil adds a watch", "Stay until dawn",
+        bars("servants’ quarters", "Gil asks for another payment to keep the pirates on hand in case of trouble."), 32),
+      link("key", "stay", "A second expense", bars("servants’ quarters", "Gil has Loret count out an additional fee.")),
+      word(794, 266, "One circle per shilling", 19, "heading", "gold"),
+      K.times(5, i => row(338 + 60 * i, "gold")),
+      card("fifty", 1192, 458, 269, "50 shillings", "The promise kept",
+        bars("first count", "Loret counts out the promised fifty shillings for the two Cotto together."), 45, { tint: "gold" }),
+      line([[529, 662], [1329, 662]], 1.7, "gold", "double"),
+      row(804, "teal"),
+      card("ten", 1192, 802, 269, "10 shillings", "The extra watch",
+        bars("second count", "The additional ten are for the servants’ quarters until dawn."), 43, { tint: "teal" }),
+      link("fifty", "ten", "Paid separately", bars("the two counts", "A separate instruction from Gil adds ten to the fifty already counted out."), { tint: "teal", weight: 3 }),
+      word(815, 908, "The Cotto go downstairs", 24, "caption", "teal"),
+    ]);
+}
+
+function orders() {
+  const chapters = { aide: "Fresh Off the Boat", fight: "Gil’s Best Diplomacy", prison: "Gil Behind Bars" };
+  const locator = (scene, note, section) => proof((section ? chapters[section] + " · " : "") + scene, note);
+  return chronicle(days, "A first duty", {
+    basis: "In three chapters from the opening sample the Resident first has to order Loret to help. At the prison she finds her aide already there. Select the last mark to see what Gil learns only at home.",
+    uncertainty: "Follow the passages in order. The break skips The Shadow of the Throne. The distances between marks say nothing about the hours of the night.",
+    travel: "Fresh Off the Boat, Gil’s Best Diplomacy and Gil Behind Bars. The arrest and the cellar lie on either side of the break. The return to Slate House happens between scenes.",
+  }, [
+    ["loret", "Loret", "The new aide", "#205963"], ["gil", "Gil", "The Resident", cloth], ["others", "Others", "Help and custody", "#765281"],
+  ], [
+    ["aide", "Fresh Off the Boat", "Slate House", [
+      ["guide", "A guide", "others", "the cups", "A pirate offers to show Loret the way to the Residence."],
+      ["papers", "The papers", "loret", "the doorstep", "Loret presents her papers to a woman she takes for a local."],
+      ["refuse", "She objects", "loret", "the lit room", "Asked to stand second in a duel, Loret insists she wants to see the Resident."],
+      ["duty", "First duty", "gil", "last exchange", "The woman identifies herself as Angilly and gives Loret her first assignment.", "revelation"],
+    ]],
+    ["fight", "Gil’s Best Diplomacy", "Palace gardens", [
+      ["climb", "Uphill", "loret", "cliff path", "Loret struggles to keep pace. Gil considers sending her home."],
+      ["pair", "Two seconds", "others", "the sand", "Tarcomir brings two members of his staff. Gil has only Loret."],
+      ["strike", "From the ground", "gil", "the fall", "Gil runs Tarcomir through while lying on her back."],
+      ["recover", "The rapier", "others", "the body", "Tarcomir’s seconds remove the body and leave Gil’s sword on the sand."],
+      ["arrest", "Arrest", "gil", "last exchange", "Gil returns to the circle for her rapier. The guards take her."],
+    ], "The Shadow of the Throne intervenes between the arrest and Gil Behind Bars."],
+    ["prison", "Gil Behind Bars", "From cellar to door", [
+      ["cellar", "A candle", "gil", "the cellar", "Coregan leaves Gil in his cellar with a little light."],
+      ["escort", "Under guard", "others", "Sand Lanes", "Coregan’s people march her down to the House of Hard Angles."],
+      ["meet", "At the doors", "loret", "inscribed doors", "Loret is there with two Cotto when the doors open."],
+      ["hand", "A clasp", "loret", "the razor", "Gil cuts her bonds. Loret takes Coregan’s hand and thanks him."],
+      ["free", "Free outside", "gil", "the threshold", "Coregan stands aside and Gil goes free before entering the prison."],
+      ["fees", "Two payments", "loret", "the cabinet", "Back at Slate House, Loret counts out fifty shillings and then ten more."],
+      ["account", "Her account", "loret", "last exchange", "She had expected to find Gil inside. Instead, Loret herself was coming out when they met.", "revelation"],
+    ]],
+  ], [
+    ["refuse", "duty", "An order", "Fresh Off the Boat · last exchange", "Gil turns a refusal into an assignment."],
+    ["hand", "free", "A release", "Gil Behind Bars · threshold", "Coregan steps away after the greeting and a movement in the dark behind the pirates."],
+  ], [
+    { at: [180, 699], width: 283, title: "Gil is Angilly", text: "The official Loret keeps asking for has her papers in her hand." },
+    { at: [527, 195], width: 265, title: "Into the circle", text: "Gil enters the circle to fight. Going back for her sword exposes her to arrest." },
+    { at: [1040, 801], width: 269, title: "Whose plan?", text: "Loret can explain why she went there. She is less clear about what she meant to do." },
+  ], locator, "Opening sample · Passage order");
+}
+
+function bell() {
+  return chronicle(rain, "When Angilly hears the bell", {
+    basis: "A Fire out of Season · opening sample. Start with the unreliable bell. The first warning anyone acts on is an officer’s cry. Angilly can hear the bell again once the only door is lost.",
+    uncertainty: "Count paragraphs from the opening toll. The spacing follows the telling. In paragraph 26 we look ahead to the infirmary, then return to the mud outside the wall. The unreliable clock cannot time the escape.",
+    travel: "The door admits the fire. Angilly’s father takes her to a high window. Paragraph 26 gives her later knowledge of his next act.",
+  }, [
+    ["warnings", "Warnings", "Sound and smell", "#6b5180"], ["angilly", "Angilly", "Her senses", "#1e6363"],
+    ["adults", "Adults", "Their actions", cloth],
+  ], [
+    ["meal", "Lunch in the garrison", "Paragraphs 1–13", [
+      ["clock", "Water clock", "warnings", "¶ 1", "Rain gets into the mechanism. The bell made from a temple construct strikes at odd times."],
+      ["age", "Twelve", "angilly", "¶ 2", "Angilly is a child of soldiers in Jarokir."],
+      ["lost", "Unheeded", "warnings", "¶ 7", "The bell tolls again as the class eats in the refectory. Nobody pays attention."],
+      ["boy", "A question", "warnings", "¶ 9", "A boy asks whether anyone else smells smoke."],
+      ["smoke", "Smoke above", "angilly", "¶¶ 11–12", "Angilly looks up. Smoke curls under the dripping ceiling."],
+      ["bread", "Spoiled bread", "angilly", "¶ 13", "She sees things crawling in her lunch."],
+    ]],
+    ["door", "The only door", "Paragraphs 14–20", [
+      ["cry", "An order", "adults", "¶¶ 14–15", "An officer calls it a curse attack and orders everyone out."],
+      ["handle", "The hot handle", "adults", "¶ 16", "The teacher opens the door and his shirt catches fire."],
+      ["flames", "Wet wood burns", "warnings", "¶ 18", "Fire in the shape of a serpent seizes the nearest table."],
+      ["toll", "Faintly audible", "angilly", "¶ 19", "Angilly now hears the bell through the high windows."],
+      ["think", "What to do?", "angilly", "¶ 20", "She stands trying to think of a way out."],
+    ]],
+    ["window", "Through the shutters", "Paragraphs 21–27", [
+      ["lift", "The lift", "adults", "¶ 21", "Her father climbs onto a table with her."],
+      ["turn", "A twist", "angilly", "¶ 24", "Her head goes through but her shoulders catch. She turns them diagonally."],
+      ["latch", "The latch snaps", "adults", "¶ 25", "Her father pushes. Her head breaks the latch and he forces her through."],
+      ["next", "Another child", "adults", "¶ 26", "He turns to another child. Angilly learns this later in the infirmary.", "revelation"],
+      ["mud", "In the mud", "angilly", "¶ 27", "Back outside the garrison, Angilly sees people with torches running through the compound."],
+    ]],
+  ], [
+    ["clock", "lost", "Ignored", "¶¶ 1, 7", "The troops have learned to disregard the bell during the rains."],
+    ["handle", "flames", "Fire enters", "¶¶ 16–18", "Opening the door lets in the blaze."],
+  ], [
+    { at: [227, 803], width: 311, title: "A bell out of time", text: "Rain gets into the clock. Its strike tells the garrison very little." },
+    { at: [1041, 226], width: 278, title: "Too high and too narrow", text: "The same windows that let in the sound of the bell seem to offer no escape." },
+    { at: [994, 707], width: 309, title: "A look ahead", text: "In the infirmary she learns what her father did next. Then we see her outside in the rain." },
+  ], fire, "Opening sample · Passage order");
+}
+
 function write(dir, view) {
   const { spec } = writeSheet(dir, view);
   if (view.anchors) {
@@ -539,7 +882,8 @@ function write(dir, view) {
   console.log(view.id, bytes, "bytes");
 }
 if (require.main === module) {
-  for (const view of [lodging(), tent(), gift(), voices(), factions(), nightfall(), triage()]) {
+  for (const view of [lodging(), tent(), gift(), voices(), factions(), nightfall(), triage(),
+    gate(), fees(), orders(), refectory(), bell()]) {
     if (!process.argv[2] || path.basename(process.argv[2]) === view.id)
       write(process.argv[2] || path.resolve(__dirname, "../../data", view.id), view);
   }

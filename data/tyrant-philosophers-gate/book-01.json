@@ -1,0 +1,51 @@
+{
+  "title": "Days of Shattered Faith",
+  "sources": ["https://samples.overdrive.com/?crid=a38fdeca-2674-47b8-8f02-ecbd88c56c89&.epub-sample.overdrive.com"],
+  "limits": "The descent and encounter are in the text. The buildings, costume, pattern on the doors and spacing are illustrative. Loret explains herself later at Slate House. The opening excerpt leaves her original intentions unclear.",
+  "routes": [
+    {
+      "name": "Gil under guard",
+      "note": "Gil Behind Bars · From the cellar to the threshold of the House of Hard Angles.",
+      "refs": [0],
+      "tint": "#ae4336",
+      "major": true,
+      "stops": ["Coregan’s cellar", "Sand Lanes", "Prison threshold"],
+      "visits": [
+        {
+          "id": "gil/cell",
+          "place": "Coregan’s cellar",
+          "label": "Behind bars",
+          "locator": "Gil Behind Bars · cellar steps",
+          "note": "Coregan refuses writing materials. Gil has only the stub of a candle.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=cellar" }
+          ]
+        },
+        {
+          "id": "gil/lanes",
+          "place": "Sand Lanes",
+          "label": "Under guard",
+          "locator": "Gil Behind Bars · the descent",
+          "note": "The escort takes Gil down through the Sand Lanes. While the guards look outwards, she works at her bonds.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=escort" }
+          ]
+        },
+        {
+          "id": "gil/free",
+          "place": "Prison threshold",
+          "label": "A hand outstretched",
+          "locator": "Gil Behind Bars · inscribed doors",
+          "note": "Gil cuts herself loose. Loret takes Coregan’s hand and thanks him for bringing Gil back. He steps away, leaving Gil free at the threshold.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-gate-timeline?event=free" },
+            { "label": "Follow the payments", "hash": "#tyrant-philosophers-gate-pay?item=doors" }
+          ]
+        }
+      ]
+    }
+  ]
+}

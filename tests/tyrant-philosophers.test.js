@@ -117,3 +117,67 @@ describe("Pretenders to the Throne of God", () => {
     }
   });
 });
+
+const { checkRoute, loadReader } = require("./reader-route");
+
+describe("Days of Shattered Faith", () => {
+  const [gate, fees, sequence] = companion(group, group + "-gate", group + "-gate-pay", group + "-gate-timeline");
+  evidence("Days of Shattered Faith", gate, fees, sequence);
+  test("The transfer ends at the threshold and the explanation follows at home", () => {
+    const [escort] = gate.books[0].routes;
+    assert.deepEqual(escort.stops, ["Coregan’s cellar", "Sand Lanes", "Prison threshold"]);
+    const last = escort.visits.at(-1);
+    assert.equal(last.id, "gil/free");
+    const reader = loadReader();
+    assert.equal(reader.findVisit(gate, last.id).index, 2);
+    checkRoute(reader, sequence, last.links[0].hash, "free");
+    checkRoute(reader, fees, last.links[1].hash, "doors");
+    const e = indexed(sequence.geography.events);
+    assert.ok(e.refuse.t < e.duty.t && e.duty.t < e.arrest.t);
+    assert.equal(sequence.passages[0].from, e.arrest.name);
+    assert.equal(sequence.passages[0].to, e.cellar.name);
+    assert.ok(e.meet.t < e.free.t && e.free.t < e.account.t);
+    assert.match(e.account.locator, /Gil Behind Bars/);
+  });
+  test("The promise and the watch have separate counts", () => {
+    const m = indexed(fees.geography.spec);
+    assert.match(m.promise.note, /promise/);
+    assert.equal(m.fifty.title, "50 shillings");
+    assert.equal(m.ten.title, "10 shillings");
+    assert.match(m.ten.note, /until dawn/);
+    const circles = fees.geography.spec.filter(mark => mark.mark === "shape" && mark.fill !== "paper");
+    assert.equal(circles.filter(mark => mark.tint === "gold").length, 50);
+    assert.equal(circles.filter(mark => mark.tint === "teal").length, 10);
+    for (const style of Object.keys(fees.styles)) {
+      const on = hits(fees, style, "fifty");
+      assert.ok(on.fifty.relatedIds.includes("ten"));
+      assert.equal(on.fifty.locator, "Gil Behind Bars · first count");
+      assert.deepEqual(on.fifty.refs, [0]);
+    }
+    checkRoute(loadReader(), fees, "#tyrant-philosophers-gate-pay?item=fifty", "fifty");
+  });
+});
+
+describe("Lives of Bitter Rain", () => {
+  const [hall, sequence] = companion(group, group + "-window", group + "-window-timeline");
+  evidence("Lives of Bitter Rain", hall, sequence);
+  test("The fire enters through the door and Angilly gets out through the window", () => {
+    const [child, fire] = hall.books[0].routes;
+    assert.deepEqual(fire.stops, ["Only door", "Nearest table"]);
+    assert.deepEqual(child.stops, ["Class table", "Table by the wall", "High window", "Outside in the mud"]);
+    const reader = loadReader();
+    const gap = reader.findVisit(hall, "angilly/gap");
+    assert.equal(gap.route, child);
+    assert.equal(gap.index, 2);
+    checkRoute(reader, sequence, child.visits[gap.index].links[0].hash, "latch");
+  });
+  test("The bell is heard too late and the next child belongs to a look ahead", () => {
+    const e = indexed(sequence.geography.events);
+    assert.ok(e.lost.t < e.handle.t && e.flames.t < e.toll.t);
+    assert.ok(e.latch.t < e.next.t && e.next.t < e.mud.t);
+    assert.equal(e.next.locator, "A Fire out of Season · ¶ 26");
+    assert.match(e.next.note, /later in the infirmary/);
+    assert.equal(e.next.kind, "revelation");
+    checkRoute(loadReader(), sequence, "#tyrant-philosophers-window-timeline?event=next", "next");
+  });
+});

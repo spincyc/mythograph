@@ -1,0 +1,93 @@
+{
+  "title": "Lives of Bitter Rain",
+  "sources": ["https://samples.overdrive.com/?crid=c8bb0b0f-ccb7-4799-8910-65d50281a7fc&.epub-sample.overdrive.com"],
+  "limits": "Paragraphs 7–27 count from the first toll of the bell. This cutaway illustrates the escape. Room size, window count, the look of the fire and the tables’ relative positions are conjectural. The next rescue is known only in retrospect.",
+  "routes": [
+    {
+      "name": "Angilly",
+      "note": "A Fire out of Season · ¶¶ 7–27. Her father lifts her to the opening. Gravity carries her outside.",
+      "refs": [0],
+      "tint": "#285c62",
+      "major": true,
+      "stops": ["Class table", "Table by the wall", "High window", "Outside in the mud"],
+      "visits": [
+        {
+          "id": "angilly/lunch",
+          "place": "Class table",
+          "label": "Spoiled lunch",
+          "locator": "A Fire out of Season · ¶¶ 7–13",
+          "note": "At lunch with her class, Angilly sees movement in the food that has just turned foul.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=bread" }
+          ]
+        },
+        {
+          "id": "angilly/lift",
+          "place": "Table by the wall",
+          "label": "A lift above the floor",
+          "locator": "A Fire out of Season · ¶ 21",
+          "note": "Her father grabs her, carries her to the wall and climbs onto a smouldering table.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=lift" }
+          ]
+        },
+        {
+          "id": "angilly/gap",
+          "place": "High window",
+          "label": "Shoulders wedged",
+          "locator": "A Fire out of Season · ¶¶ 22–25",
+          "note": "She turns her shoulders diagonally. Her father pushes until the latch gives way. She gets through with a dislocated shoulder and a broken forearm.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=latch" }
+          ]
+        },
+        {
+          "id": "angilly/mud",
+          "place": "Outside in the mud",
+          "label": "Outside the wall",
+          "locator": "A Fire out of Season · ¶ 27",
+          "note": "Angilly sees people running with torches and knives. Her knowledge of the next child comes later in the infirmary.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=mud" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The fire",
+      "note": "A Fire out of Season · ¶¶ 16–18. The fire comes in through the only door.",
+      "refs": [0],
+      "tint": "#ae4336",
+      "major": true,
+      "stops": ["Only door", "Nearest table"],
+      "visits": [
+        {
+          "id": "fire/door",
+          "place": "Only door",
+          "label": "A hot handle",
+          "locator": "A Fire out of Season · ¶ 16",
+          "note": "When the teacher opens the door the fire catches his shirt.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=handle" }
+          ]
+        },
+        {
+          "id": "fire/table",
+          "place": "Nearest table",
+          "label": "Burning wet wood",
+          "locator": "A Fire out of Season · ¶ 18",
+          "note": "Fire like a serpent bites the nearest table. The wood is soaked and still burns.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-window-timeline?event=flames" }
+          ]
+        }
+      ]
+    }
+  ]
+}
