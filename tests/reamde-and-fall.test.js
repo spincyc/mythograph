@@ -71,6 +71,23 @@ test("Forthrasts · Sokolov follows Olivia, Richard never flies, no invented fer
   }
 });
 
+test("Across the water · two separate landscapes and the Snohomish confluence", () => {
+  const { coast, hills, ridges, rivers, lakes } = land.land;
+  const inPanel = left => line => line.every(([x, y]) => left <= x && x <= left + 648 && 204 <= y && y <= 747);
+  for (const left of [26, 726]) {
+    assert.ok(coast.some(inPanel(left)));
+    assert.ok(ridges.some(inPanel(left)));
+    assert.ok(hills.some(inPanel(left)));
+  }
+  for (const line of [...coast, ...hills, ...ridges]) assert.ok(inPanel(26)(line) || inPanel(726)(line));
+  assert.ok(lakes.length && [...rivers, ...lakes].every(inPanel(726)));
+  const [skykomish, snoqualmie, snohomish] = rivers;
+  assert.deepEqual(skykomish.at(-1), snohomish[0]);
+  assert.deepEqual(snoqualmie.at(-1), snohomish[0]);
+  const [mouthX, mouthY] = snohomish.at(-1);
+  assert.ok(mouthX < snohomish[0][0] && mouthY < snohomish[0][1]);
+});
+
 test("Reamde and Fall · citations, volume filters and plate budgets", () => {
   for (const view of [names, time, land, journey]) {
     assert.deepEqual(view.books.map(b => b.title), ["Reamde", "Fall; or, Dodge in Hell"]);

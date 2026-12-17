@@ -373,11 +373,83 @@ function windows(file) {
 }
 if (process.argv[3] && path.basename(process.argv[2]) === group + "-land") writeJSON(coastFile, windows(process.argv[3]));
 
+// Natural Earth v5.1.2, ne_10m_{lakes,rivers}_north_america.geojson.
+// The global layers omit these local waters. Cut to bounds[1], simplify
+// at 0.002° and put the Skykomish, Snoqualmie and Snohomish downstream.
+const lakeWashington = [
+  [-122.34145, 47.64576], [-122.32979, 47.6489], [-122.32291, 47.65474], [-122.27348, 47.65286],
+  [-122.24628, 47.67759], [-122.24882, 47.68492], [-122.26912, 47.69019], [-122.27397, 47.69519],
+  [-122.28178, 47.72271], [-122.285, 47.74246], [-122.26757, 47.75672], [-122.2595, 47.75706],
+  [-122.2639, 47.73262], [-122.26051, 47.71929], [-122.25076, 47.70674], [-122.2361, 47.69913],
+  [-122.21696, 47.69981], [-122.20834, 47.66541], [-122.22194, 47.64661], [-122.2375, 47.63814],
+  [-122.24086, 47.62591], [-122.22746, 47.61434], [-122.21489, 47.60872], [-122.20841, 47.59156],
+  [-122.20249, 47.58313], [-122.194, 47.57932], [-122.19102, 47.56831], [-122.19995, 47.53785],
+  [-122.20739, 47.52694], [-122.20944, 47.50386], [-122.24114, 47.51067], [-122.2554, 47.51714],
+  [-122.26339, 47.52784], [-122.25939, 47.541], [-122.25089, 47.54918], [-122.24841, 47.55636],
+  [-122.26974, 47.56458], [-122.28384, 47.57728], [-122.2866, 47.59219], [-122.2761, 47.63809],
+  [-122.28431, 47.64327], [-122.30725, 47.64759], [-122.32627, 47.64297], [-122.32771, 47.63443],
+  [-122.33195, 47.63023], [-122.33807, 47.63269], [-122.34404, 47.64205],
+];
+const snohomishBasin = [
+  [
+    [-121.9, 47.847], [-121.95232, 47.84791], [-121.97672, 47.84337], [-122.00973, 47.8252],
+    [-122.03312, 47.82446], [-122.03296, 47.82076],
+  ],
+  [
+    [-121.92763, 47.66967], [-121.94263, 47.6782],
+    [-121.98408, 47.69147], [-121.99529, 47.70474], [-121.99694, 47.72197], [-121.98903, 47.74324],
+    [-121.97228, 47.76067], [-121.96724, 47.77619], [-122.0094, 47.80858], [-122.03296, 47.82076],
+  ],
+  [
+    [-122.03296, 47.82076], [-122.07465, 47.8472], [-122.08514, 47.86322], [-122.09414, 47.89783],
+    [-122.11299, 47.91383], [-122.17291, 47.93369], [-122.18396, 47.94604], [-122.19999, 47.99365],
+    [-122.20913, 47.9997],
+  ],
+];
+
+// High ground from Mapzen Terrarium z9 elevation tiles
+// (USGS via AWS Terrain Tiles, x423–424/y219–220 and x80–82/y177–178).
+// The lines join selected local highs to suggest relief.
+const uplands = [
+  {
+    ridges: [
+      [[117.949, 24.656], [117.957, 24.671], [117.968, 24.678], [117.987, 24.676]],
+    ],
+    hills: [
+      [[118.041, 24.685], [118.073, 24.671], [118.097, 24.639], [118.1, 24.625]],
+      [[118.339, 24.664], [118.345, 24.659], [118.372, 24.654]],
+      [[117.946, 24.512], [117.954, 24.504], [118.001, 24.507], [118.009, 24.512]],
+      [[118.11, 24.454], [118.135, 24.459], [118.149, 24.467]],
+      [[118.395, 24.452], [118.418, 24.464]],
+      [[117.962, 24.387], [117.985, 24.364], [118.001, 24.377], [118.037, 24.384]],
+      [[118.02, 24.284], [118.039, 24.307], [118.061, 24.332], [118.097, 24.314]],
+    ],
+  },
+  {
+    ridges: [
+      [[-123.092, 47.949], [-123.072, 47.931], [-123.01, 47.923], [-122.97, 47.901], [-122.965, 47.85]],
+      [[-123.105, 47.832], [-123.058, 47.84], [-123.023, 47.811], [-122.987, 47.776], [-122.929, 47.752]],
+      [[-123.108, 47.678], [-123.075, 47.663], [-123.085, 47.628]],
+    ],
+    hills: [
+      [[-123.078, 48.01], [-123.064, 47.978], [-123.009, 47.971]],
+      [[-122.951, 48.015], [-122.973, 47.996], [-122.921, 47.951]],
+      [[-122.855, 47.97], [-122.803, 47.912], [-122.781, 47.85], [-122.77, 47.783]],
+      [[-122.852, 47.569], [-122.808, 47.563], [-122.748, 47.545]],
+      [[-122.262, 48.145], [-122.24, 48.127], [-122.229, 48.109]],
+      [[-122.097, 48.149], [-122.07, 48.116], [-122.05, 48.061]],
+      [[-122.267, 47.924], [-122.265, 47.892], [-122.229, 47.864]],
+      [[-122.13, 47.554], [-122.108, 47.545], [-122.086, 47.528]],
+    ],
+  },
+];
+
 function coastMap() {
   const { group: draw, line, shape, box, times } = K;
   const shores = JSON.parse(fs.readFileSync(coastFile));
-  const anchors = {}, coast = [], titles = {}, settlements = {};
-  const title = (label, x, y, size, kind = "chamber") => { titles[label] = [x, y, 0, size, kind]; };
+  const anchors = {}, titles = {}, settlements = {};
+  const land = { coast: [], lakes: [], rivers: [], ridges: [], hills: [] };
+  const title = (label, x, y, size, kind = "chamber", angle = 0) => { titles[label] = [x, y, angle, size, kind]; };
   const kinmen = [118.376111, 24.445833, "GeoNames · Kinmen Island · CC BY 4.0",
     "https://www.geonames.org/advanced-search.html?q=Fukien"];
   const positions = { ...locations.reamde, Kinmen: kinmen, Seattle: locations.spew.Seattle,
@@ -387,7 +459,13 @@ function coastMap() {
     const x = 26 + i * 700, y = 204, w = 648, h = 543;
     const view = M.panel(x, y, x + w, y + h);
     const p = M.flat(view, i ? [-123.11, 47.52, -121.99, 48.195] : [117.93, 24.26, 118.51, 24.70]);
-    coast.push(...M.shores(p, shores[i], { smallest: 4 }));
+    land.coast.push(...M.shores(p, shores[i], { smallest: 4 }));
+    for (const key of ["ridges", "hills"])
+      land[key].push(...uplands[i][key].map(line => line.map(([lon, lat]) => p.at(lon, lat))));
+    if (i === 1) {
+      land.lakes = M.shores(p, [lakeWashington]);
+      land.rivers = M.streams(p, snohomishBasin);
+    }
     const points = controls.map(([id, name, offset, kind]) => {
       const [lon, lat] = positions[name];
       const at = anchors[id] = p.at(lon, lat);
@@ -397,7 +475,7 @@ function coastMap() {
     const lat = (bounds[i][1] + bounds[i][3]) / 2;
     const fit = fitProjection({ kind: "equirectangular", controls: points,
       barAtLatitude: lat, scale: { distance: km, units: "km" } });
-    assert.ok(fit.maxResidual < 4 && !fit.inversions.length);
+    assert.ok(fit.maxResidual < 0.1 && !fit.inversions.length);
     const width = fit.scale.width;
     const bx = i ? 1210 : 490, by = 149, nx = i ? 1340 : 635;
     bars.push(line([...box(x, y, w, h), [x, y]], 1.7),
@@ -411,19 +489,21 @@ function coastMap() {
     title(km + " km", bx, by - 22, 20);
     title(i ? "North" : "N", nx, 69, i ? 15 : 19, "polity");
   }
-  panel(0, [["xiamen", "Xiamen", [19, -18], "city"], ["isle", "Gulangyu", [-18, 29], "landmark"],
-    ["kinmen", "Kinmen", [0, 28], "landmark"]], 10);
-  panel(1, [["seattle", "Seattle", [20, -8], "city"], ["town", "Port Townsend", [22, 17], "port"]], 20);
+  panel(0, [["xiamen", "Xiamen", [29, -25], "city"], ["isle", "Gulangyu", [-18, 29], "landmark"],
+    ["kinmen", "Kinmen", [-15, -9], "landmark"]], 10);
+  panel(1, [["seattle", "Seattle", [-16, -8], "city"], ["town", "Port Townsend", [22, 17], "port"]], 20);
   title("Reamde", 494, 65, 25, "polity");
   title("Fall", 923, 65, 25, "polity");
   title("Sophia watches Zula", 923, 123, 27);
   title("Two views from Seattle", 923, 161, 18, "region");
-  title("China", 219, 290, 24, "polity");
-  title("Sokolov follows Olivia", 340, 617, 25);
-  title("They escape to Kinmen", 340, 657, 19, "region");
-  title("Puget Sound", 1013, 499, 23, "sea");
-  title("A weekend away", 864, 385, 19, "region");
-  title("The return", 1210, 571, 19, "region");
+  title("China", 123, 294, 22, "polity");
+  title("Sokolov follows Olivia", 383, 633, 25);
+  title("They escape to Kinmen", 383, 673, 19, "region");
+  title("Puget Sound", 1122, 504, 22, "sea", -73);
+  title("A weekend away", 853, 239, 18, "region");
+  title("The return", 1236, 532, 18, "region");
+  title("Snohomish", 1296, 396, 17, "river", 38);
+  title("Lake Washington", 1286, 611, 16, "sea");
   title("505   ·   Jones", 138, 819, 19);
   title("405   ·   Marlon", 138, 884, 19);
   title("Zula sends the raid upstairs", 463, 817, 26);
@@ -482,11 +562,13 @@ function coastMap() {
   return {
     id: group + "-land", name: "Across the water", anchors,
     sources: [search, terrace, chalk, "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
-      positions.Xiamen[3], positions.Gulangyu[3], kinmen[3], positions["Port Townsend"][3]],
-    note: "The guide takes Zula from Seattle to Xiamen, then follows Sokolov to two islands. In Fall the Seattle terrace frames a departure and a return. Port Townsend names the holiday destination. No flight path or ferry course is known. The panels use separate north-up scales. Natural Earth supplies coasts and cities, UNESCO marks Gulangyu and GeoNames supplies Kinmen and Port Townsend under CC BY 4.0. Pins mark places broadly. The floors and ferry below are schematic.",
+      positions.Xiamen[3], positions.Gulangyu[3], kinmen[3], positions["Port Townsend"][3],
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "https://registry.opendata.aws/terrain-tiles/"],
+    note: "The guide takes Zula from Seattle to Xiamen, then follows Sokolov to two islands. In Fall the Seattle terrace frames a departure and a return. Port Townsend names the holiday destination. No flight path or ferry course is known. The panels use separate north-up scales. Natural Earth supplies the coasts, cities and Washington waters. Mapzen Terrain Tiles guide the illustrative relief, with elevation data courtesy of the U.S. Geological Survey. UNESCO marks Gulangyu and GeoNames supplies Kinmen and Port Townsend under CC BY 4.0. Pins mark places broadly. The floors and ferry below are schematic.",
     geography: { chart: "land", survey: true, climate: "none", panels: { x: [700] }, cartouche: [196, 53],
       symbolScale: 0.9, scale: { label: "Two local scales" } },
-    land: { coast }, scene: draw(bars, flats, ferry), places: { settlements, titles,
+    land, scene: draw(bars, flats, ferry), places: { settlements, titles,
       regions: { "Xiamen and Kinmen": [0, 0, 700, 960], "Puget Sound": [700, 0, 700, 960] } },
     books: books(["A guide supplies the transpacific flight and island pursuit. The map leaves the exact buildings, landing and tracks open.",
       "Seattle and Port Townsend are broad references. The terrace and the sailing route have no precise positions here."],
