@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 427 have something drawn for them in the library: 340 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 267 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 429 have something drawn for them in the library: 342 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 265 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -830,8 +830,8 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | The Fall of the House of Usher | Edgar Allan Poe | [Atlas](https://spincyc.github.io/mythograph/#work/fall-of-the-house-of-usher) | — | [Record](../data/works/stage.json#L205) · [Evidence](readings/stage.md#reading-570) · [Data](../data/plates/stage.json) |
 | The Masque of the Red Death | Edgar Allan Poe | [Atlas](https://spincyc.github.io/mythograph/#work/masque-of-the-red-death) | — | [Record](../data/works/stage.json#L223) · [Evidence](readings/stage.md#reading-571) · [Data](../data/plates/stage.json) |
 | The Narrative of Arthur Gordon Pym | Edgar Allan Poe | [Atlas](https://spincyc.github.io/mythograph/#work/arthur-gordon-pym) | — | [Record](../data/works/stage.json#L242) · [Evidence](readings/stage.md#reading-572) · [Data](../data/plates/stage.json) |
-| Carmilla | J. Sheridan Le Fanu | — | — | [Record](../data/works/stage.json#L260) · [Evidence](readings/stage.md#reading-573) · [Data](../data/plates/stage.json) |
-| The Turn of the Screw | Henry James | — | — | [Record](../data/works/stage.json#L279) · [Evidence](readings/stage.md#reading-574) · [Data](../data/plates/stage.json) |
+| Carmilla | J. Sheridan Le Fanu | [Atlas](https://spincyc.github.io/mythograph/#work/carmilla) | — | [Record](../data/works/stage.json#L260) · [Evidence](readings/stage.md#reading-573) · [Data](../data/plates/stage.json) |
+| The Turn of the Screw | Henry James | [Atlas](https://spincyc.github.io/mythograph/#work/turn-of-the-screw) | — | [Record](../data/works/stage.json#L279) · [Evidence](readings/stage.md#reading-574) · [Data](../data/plates/stage.json) |
 
 <a id="subject-shorter"></a>
 ## Stephenson’s collaborations & shorter works
