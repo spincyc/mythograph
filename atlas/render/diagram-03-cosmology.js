@@ -1976,7 +1976,7 @@
             });
           }
           const nameY = hasPrefix ? ry + 35.5 : ry + 26;
-          const nf = fitText(String(row.name || ""), rhAvail, 12.2, 8.8, { ls: 0.75 });
+          const nf = fitText(String(row.name || ""), rhAvail * 0.88, 12.2, 8.8, { ls: 0.75 });
           scene.text(nf.text, p2x + 10, nameY, {
             size: nf.size,
             ls: 0.75,
@@ -2106,7 +2106,7 @@
                   title: `${row.name} · ${cell.badge || col.title}`,
                   subtitle: `${vLbl}${cell.sub ? " — " + cell.sub : ""}`,
                   badges: ["Vacant"],
-                  note: cell.note || `${col.title} seat currently open.`,
+                  note: cell.note || row.note || cell.sub,
                   color: T.muted,
                   relatedIds: cell.relatedIds || row.relatedIds || [],
                   meta: { kind: "matrix-row", action: "trace", entityId: rowIdStr },
@@ -2312,7 +2312,7 @@
               title: `${row.name} · ${cell.badge || col.title}`,
               subtitle: titleTxt + (cell.sub ? ` (${Array.isArray(cell.sub) ? cell.sub.join(" ") : cell.sub})` : ""),
               badges: cell.badges || [state === "occupied" ? col.title : state.charAt(0).toUpperCase() + state.slice(1)],
-              note: cell.note || "",
+              note: cell.note || row.note || "",
               color: borderCol,
               relatedIds: cell.relatedIds || row.relatedIds || [],
               meta: { kind: "matrix-row", action: "trace", entityId: rowIdStr },

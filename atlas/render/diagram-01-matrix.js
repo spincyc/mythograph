@@ -1844,7 +1844,13 @@
           symMap[s.id] = { ...s, _idx: idx };
         });
         const hasSym = syms.length > 0;
-        const inlineSpan = hasSym && Array.isArray(row.symmetryLegendSpan) ? row.symmetryLegendSpan : null;
+        // An inline key can share only empty cells, even after a filter changes the visible columns.
+        const span = row.symmetryLegendSpan;
+        const inlineSpan = hasSym && Array.isArray(span) && !cols.some((column, i) => {
+          if (origIdxs[i] < span[0] || origIdxs[i] > span[1]) return false;
+          const cell = getCell(spec, row.id, column, origIdxs[i]);
+          return cell?.tag || cell?.symmetryTag;
+        }) ? span : null;
         const dedicatedLegendH = hasSym && !inlineSpan ? 16 : 0;
         const tagChannelH = hasSym ? 20 : 0;
         const textAreaH = h - tagChannelH - dedicatedLegendH;

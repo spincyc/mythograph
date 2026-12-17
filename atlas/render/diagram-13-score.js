@@ -984,6 +984,7 @@
     }
 
     // 4. Render Backward Recollection / Echo Ties (drawn before cue heads so glyphs sit cleanly on top!)
+    const echoBoxes = [];
     for (const q of cues) {
       if (!q.echoOf || !cueById.has(q.echoOf)) continue;
       const src = cueById.get(q.echoOf);
@@ -1031,7 +1032,6 @@
         });
 
         // Micro "ECHO" tag at curve apex
-        const tm = 0.5;
         const mx = r2(0.125 * pFrom.x + 0.375 * cp1x + 0.375 * cp2x + 0.125 * pTo.x);
         const my = r2(0.125 * pFrom.y + 0.375 * cp1y + 0.375 * cp2y + 0.125 * pTo.y);
         const b = scene.badge(q.kind === "sung" ? "REPEAT" : "ECHO", mx, my, {
@@ -1043,6 +1043,7 @@
           color: pal.text,
           layer: "annotations",
         });
+        echoBoxes.push(b);
         scene.hit({
           id: tieId,
           x: b.x,
@@ -1064,7 +1065,7 @@
     // 5. Render Cue Glyphs, Sustained Voice Bars, Dynamic Intensity Marks & Collision-Free Callouts
     for (const st of staveList) {
       const sl = staveLayoutById.get(st.id);
-      const placedLabels = [];
+      const placedLabels = [...echoBoxes];
       const collides = (x, y, w, h) =>
         placedLabels.some((b) => x < b.x + b.w + 5 && x + w + 5 > b.x && y < b.y + b.h + 2 && y + h + 2 > b.y);
 

@@ -2562,16 +2562,19 @@
           };
           const rawW = measureRoute(stepSz, arrowStep, plusStep, dotStep, itemGap);
           if (rawW > routeAvailW && rawW > 1) {
-            const sc = Math.max(0.70, routeAvailW / rawW);
-            stepSz = Math.max(6.2, r1(stepSz * sc));
-            arrowStep = Math.max(7.2, arrowStep * sc);
-            plusStep = Math.max(6.0, plusStep * sc);
-            dotStep = Math.max(5.0, dotStep * sc);
-            itemGap = Math.max(1.5, itemGap * sc);
+            stepSz = Math.max(7, r1(stepSz * routeAvailW / rawW));
+            // Keep letters legible and spend the remaining space on separators.
+            const textW = measureRoute(stepSz, 0, 0, 0, 0);
+            const spacing = measureRoute(stepSz, arrowStep, plusStep, dotStep, itemGap) - textW;
+            const ratio = Math.max(0.6, Math.min(1, (routeAvailW - textW) / spacing));
+            arrowStep *= ratio;
+            plusStep *= ratio;
+            dotStep *= ratio;
+            itemGap *= ratio;
           }
 
           let rx = cx + 9.5;
-          const dotR = stepSz < 6.8 ? 2.0 : 2.4;
+          const dotR = stepSz <= 7 ? 2.0 : 2.4;
           for (let si = 0; si < route.length; si++) {
             const step = route[si];
             if (si > 0) {

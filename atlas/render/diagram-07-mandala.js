@@ -1680,7 +1680,7 @@
       if (coreItems.length) {
         const itemY = cy + medR * 0.50;
         const joined = coreItems.join(" · ");
-        const fi = fitText(joined, medR * 1.32, compactMed ? 7.4 : 8.2, 6.2, {});
+        const fi = fitText(joined, medR * 1.53, compactMed ? 7.4 : 8.2, 7, {});
         scene.text(fi.text, cx, itemY, {
           size: fi.size,
           fill: cAccent,
