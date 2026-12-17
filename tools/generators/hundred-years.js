@@ -291,7 +291,7 @@ function family() {
   t.marry("eldest", "pilar", ["arcadio"], { kind: "liaison", note: "Chapters 2–3 · Pilar’s first son goes to his grandparents." });
   t.marry("pilar", "colonel", ["jose"], { kind: "liaison", note: "Chapter 5 · Pilar bears Aureliano José." });
   t.marry("colonel", "remedios", ["unborn"], { busY: 250, note: "Chapter 5 · Remedios Moscote marries Aureliano." });
-  t.link("remedios", "jose", "foster", { via: [[1150, 271], [1368, 275], [1368, 393], [514, 393]], note: "Chapter 5 · Remedios accepts Aureliano José as her eldest." });
+  t.link("remedios", "jose", "foster", { via: [[1176, 271], [1368, 275], [1368, 393], [514, 393]], note: "Chapter 5 · Remedios accepts Aureliano José as her eldest." });
   t.link("colonel", "seventeen", "parent", { curve: 0, note: "Chapter 6 · The colonel has seventeen sons by seventeen women." });
   t.marry("sofia", "arcadio", ["beauty", witness, "grandfather"], { kind: "liaison", busY: 456, note: "Chapters 6–7 · Their daughter is born before the twins." });
   for (const id of ["triste", "centeno", "serrador", "arcaya", "amador"]) {

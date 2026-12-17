@@ -336,10 +336,10 @@ function households() {
   person("crispin", 1, 1254, "Crispín", "Held in the belfry", "sisa",
     noli("15 and 17 · L5292–5307, L5550–5560", "He faces an accusation of theft. His brother arrives home bleeding and without him."));
 
-  person("elias", 2, 146, "Elías", "The leap", "elias",
+  person("elias", 4, 146, "Elías", "The leap", "elias",
     noli("61 · L18657–18661", "Elías takes Ibarra’s hand, then pushes the boat away from him as he jumps. Ibarra lies on the bottom."));
   const family = (episode, note) => cite([0, 2], "Noli 50 · " + episode, note);
-  person("twin", 2, 339, "Elías’s twin", "The lost match", "elias",
+  person("twin", 4, 339, "Elías’s twin", "The lost match", "elias",
     family("The search after the flood", "Educated at Concordia, she expects to marry when the twins inherit. After the court inquiry her former suitor marries another. Elías identifies a body by descriptions he hears months after she disappears."));
   person("balat", 3, 139, "Bálat", "The elder son", "elias",
     family("The basket in the tree", "He remembers a happier childhood before the family fled Manila. He takes to banditry. After his execution his brother finds their mother dead beneath a tree where the authorities displayed his head."));
@@ -349,11 +349,11 @@ function households() {
     family("A request for marriage", "He finds work in Tayabas. A search of the records brings his past to light when he asks to marry. He goes to prison, then lives among his own children as a servant until a relative calls him to testify."));
   person("mother", 3, 710, "The twins’ mother", "From Tayabas", "elias",
     family("The secret birth", "Her father has the man she loves prosecuted. She gives birth to twins and dies while they are still very young. The children are brought up to believe their father dead."), { w: 170 });
-  person("clerk", 4, 139, "The bookkeeper", "Accused in Manila", "elias",
+  person("clerk", 2, 139, "The bookkeeper", "Accused in Manila", "elias",
     family("The warehouse fire", "Elías says no one knew how the fire started. His grandfather denies the charge, survives a public flogging and takes refuge in the mountains with his family."));
-  person("grandmother", 4, 347, "His wife", "Mother of three", "elias",
+  person("grandmother", 2, 347, "His wife", "Mother of three", "elias",
     family("The second sentence", "Denied work while her husband is recovering, she has to support him and their son. After his death the authorities wait until she has given birth to have her flogged."));
-  person("landowner", 4, 710, "The landowner", "Maternal grandfather", "elias",
+  person("landowner", 2, 710, "The landowner", "Maternal grandfather", "elias",
     family("The inheritance", "The same grandfather who has the twins’ father prosecuted leaves the children an estate. The twins return to farm it together after their schooling."));
   person("selo", 2, 1071, "Tandang Selo", "The woodcutter", "tales",
     fili("4 and 38 · L1258–1274, L12525–12531", "Selo helps clear the land. Much later a soldier recognizes his grandfather in a dying man on a rock."));
@@ -373,8 +373,8 @@ function households() {
   t.marry("sisa", "gamester", ["basilio", "crispin"], { busY: 360, note: "Noli 16–17 · Sisa saves supper for both boys. Their father eats it before Basilio returns alone." });
   t.marry("tiburcio", "victorina", [], { note: "Noli 42 · The couple arranges passage for Linares." });
   t.marry("paulita", "juanito", [], { note: "Fili 34–35 · Basilio recognizes Paulita in the wedding carriage. Victorina accompanies the couple into the reception." });
-  t.marry("clerk", "grandmother", ["balat", "infant", "servant"], { busY: 780, note: "Noli 50 · The couple have one son when the warehouse burns. A second child dies in hiding. The last is born after the father’s death." });
-  t.marry("servant", "mother", ["elias", "twin"], { kind: "liaison", busY: 633, note: "Noli 50 · The proposal brings prosecution. Their children are twins." });
+  t.marry("clerk", "grandmother", ["balat", "infant", "servant"], { busY: 620, note: "Noli 50 · The couple have one son when the warehouse burns. A second child dies in hiding. The last is born after the father’s death." });
+  t.marry("servant", "mother", ["elias", "twin"], { kind: "liaison", busY: 756, note: "Noli 50 · The proposal brings prosecution. Their children are twins." });
   t.marry("tales", "wife", ["juli", "lucia", "tano"], { busY: 780, note: "Fili 4 · Both parents and all three children help clear the land. Fili 38 confirms Tano’s identity." });
   const quiet = { pinLabel: false };
   tie("landowner", "mother", "parent", "Father", "Noli 50 · Her wealthy father intervenes when her suitor’s history becomes known.");
@@ -396,11 +396,10 @@ function households() {
   tie("tiago", "maria", "bond", "Acknowledges her", "Noli 6 · Tiago promises his daughter to Rafael’s son.", { dotted: true });
   tie("tiago", "basilio", "bond", "Employs", "Fili 6 · Tiago admits Basilio to his household and allows him to study.", { via: [[957, 348]] });
   tie("ibarra", "maria", "bond", "Broken betrothal", "Noli 6 and 36 · The fathers agree, then Dámaso intervenes.");
-  tie("elias", "ibarra", "bond", "Protects", "Noli 61 · Elías leaps away from Ibarra’s boat.");
+  tie("elias", "ibarra", "bond", "Protects", "Noli 61 · Elías leaps away from Ibarra’s boat.", { via: [[39, 810], [39, 487]] });
   tie("basilio", "juli", "bond", "Hopes to marry", "Fili 6 · Basilio imagines the future after graduation.", { via: [[871, 694]] });
   tie("selo", "tales", "parent", "Father", "Fili 4 · Selo helps his son cultivate the land.");
-  // Read down from the long Ibarra surname, and up from the family
-  // punished for the fire. The two accounts meet at the rescue.
+  // Keep Elías’s rescue outside the two lines of descent.
   const { nodes, edges, unions } = t.layout();
   const cohorts = [2, 3, 3, 2, 3, 0, 3];
   const elders = new Set(["saturnino", "rafael-mother", "florentino-mother", "selo", "clerk", "grandmother", "landowner"]);
@@ -421,7 +420,7 @@ function households() {
     path: "M" + pts.map(p => p.map(round).join(" ")).join("L") + (fill ? "Z" : ""), stroke, weight, fill,
   });
   const words = (x, y, text, size, italic = false) => marks.push({ text, at: [x, y], size, italic });
-  words(639, 490, "The price of a secret   ·   Noli 60", 19);
+  words(639, 780, "The price of a secret   ·   Noli 60", 19);
   const page = (x, y, a) => {
     const pose = pts => turned(pts.map(([px, py]) => [x + (px - x) * 0.46, y + (py - y) * 0.46]), a, x, y);
     ink(pose(box(x - 60, y - 69, 120, 138)), 2, "card");
@@ -431,19 +430,19 @@ function households() {
     }
     ink(pose([[x - 10, y + 45], [x + 4, y + 49], [x + 10, y + 40], [x + 18, y + 44], [x + 40, y + 42]]), 1.9);
   };
-  page(522, 540, -9);
-  page(717, 540, -12);
-  page(761, 540, 9);
-  ink([[578, 541], [661, 541]], 2);
-  ink([[594, 533], [578, 541], [594, 549]], 2);
-  ink([[645, 533], [661, 541], [645, 549]], 2);
-  words(522, 598, "Ibarra’s letter", 17);
-  words(739, 598, "Two letters from Pía", 17);
-  words(522, 617, "She gives it up.", 15, true);
-  words(739, 617, "She gets them back.", 15, true);
+  page(522, 830, -9);
+  page(717, 830, -12);
+  page(761, 830, 9);
+  ink([[578, 831], [661, 831]], 2);
+  ink([[594, 823], [578, 831], [594, 839]], 2);
+  ink([[645, 823], [661, 831], [645, 839]], 2);
+  words(522, 888, "Ibarra’s letter", 17);
+  words(739, 888, "Two letters from Pía", 17);
+  words(522, 907, "She gives it up.", 15, true);
+  words(739, 907, "She gets them back.", 15, true);
   return {
     ...common, id: "rizal-kin", sources: bibliography, name: "María Clara’s two fathers",
-    note: "Read the lines into María Clara separately. Pía’s husband arranges her marriage. Her godfather blocks it. The letter exchange hints at the second father, whom Derbyshire names in his introduction to the sequel. Ibarra and Simoun share one card in light of the final confession. The letter shapes are imagined. Read up from the bookkeeper to Elías and down from Selo to Juli and Tano. The row above Linares follows two marriages linked by Victorina. The two short bonds on either side of the man in the plaza trace a locket.",
+    note: "Read the lines into María Clara separately. Pía’s husband arranges her marriage. Her godfather blocks it. The letter exchange hints at the second father, whom Derbyshire names in his introduction to the sequel. Ibarra and Simoun share one card in light of the final confession. The letter shapes are imagined. Read down from the bookkeeper to Elías and from Selo to Juli and Tano. The line at the left returns from Elías to Ibarra’s boat. The row above Linares follows two marriages linked by Victorina. The two short bonds on either side of the man in the plaza trace a locket.",
     geography: {
       chart: "genealogy", cartouche: [700, 52], subtitle: "Two letters and a broken match",
       houses: [

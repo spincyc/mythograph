@@ -207,8 +207,10 @@ function family() {
     "Osvif negotiates the contract without asking his fifteen-year-old daughter. After Thorvald strikes her she consults Thord. She leaves with half the wealth after two winters.");
   person("ingun", 4, 1050, "Thord Ingunson", "Second husband", "laugar", "XXXIV–XXXV · 2738–2745, 2793–2807, 2881–2893",
     "He advises Gudrun how to separate from Thorvald, divorces Aud at the Law Rock and brings cattle to Laugar. His marriage to Gudrun ends when a breaker overturns his ship.");
-  person("cat", 5, 1322, "Thord Cat", "Snorri’s ward", "laugar", "XXXVI, LXII, LXIV · 2905–2917, 5316–5322, 5568–5571",
+  person("cat", 6, 1322, "Thord Cat", "Snorri’s ward", "laugar", "XXXVI, LXII, LXIV · 2905–2917, 5316–5322, 5568–5571",
     "Gudrun gives birth after the drowning and accepts Snorri’s offer to foster the child. Thord joins his half-brothers on the raid. Young Bolli stops him from attacking Hardbien.");
+  // Keep Thord Cat below Gudrun and clear of Valgerd’s marriage line.
+  who("cat").at[1] = 595;
   person("giermund", 5, 84, "Giermund", "Leaves Groa", "olaf", "XXIX–XXX · 2373–2382, 2392–2407, 2435–2454",
     "He leaves his wife and daughter without provision. When Thured takes Footbiter he offers whatever money she wants for its return and then puts a curse on it.");
   person("thured", 5, 217, "Thured", "Takes Footbiter", "olaf", "XXIV, XXX–XXXI · 1997–1998, 2408–2428, 2443–2450, 2464–2470",
