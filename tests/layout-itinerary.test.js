@@ -7,7 +7,7 @@ const { normalizeSpec } = require("../atlas/render/diagram-09-itinerary");
 const { compile } = require("../tools/data");
 const { review } = require("../tools/review");
 
-const ids = ["between-two-fires", "odyssey", "aeneid", "border-trilogy", "mason-dixon"].map(id => id + "-itinerary");
+const ids = ["between-two-fires", "odyssey", "aeneid", "border-trilogy", "mason-dixon", "cryptonomicon"].map(id => id + "-itinerary");
 const { worlds } = compile({ ids });
 
 test("each clock and its route fit without losing a stop, label or selection", () => {
@@ -22,10 +22,12 @@ test("each clock and its route fit without losing a stop, label or selection", (
       const geom = diagram.prepare(g);
       const scene = diagram.buildScene(style, g, geom, world);
       const lines = scene.cmds.filter(c => c.op === "text").map(c => c.text);
-      for (const panel of panels) {
+      const footer = lines.slice(lines.indexOf("LOCAL CLOCK ORIGINS & SCALE BREAKS") + 1, lines.indexOf("SOURCE ANCHORS & INVARIANTS"));
+      for (const [i, panel] of panels.entries()) {
         assert.ok(lines.includes(panel.clock.toUpperCase()), panel.clock);
+        assert.ok(footer.includes(`P${i + 1} · ${panel.clock}`), panel.clock);
         const route = [...new Set(panel.samples.map(s => s.place))].join(" → ");
-        assert.ok(lines.join(" ").includes(route), route);
+        assert.ok(footer.join(" ").includes(route), route);
       }
       for (const [step, sample] of samples.entries()) {
         if (sample.label) assert.ok(lines.includes(sample.label), sample.label);

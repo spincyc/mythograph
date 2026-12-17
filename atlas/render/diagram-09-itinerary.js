@@ -966,9 +966,9 @@
     // Keep its clock position and move just the mark within the station row.
     // Reserve all marks before placing any labels, including later visits.
     const occupied = [];
-    const overlapsAny = (box) =>
+    const overlapsAny = (box, gapX = 3, gapY = 2) =>
       occupied.some(
-        (b) => !(box.x + box.w + 3 < b.x || box.x > b.x + b.w + 3 || box.y + box.h + 2 < b.y || box.y > b.y + b.h + 2),
+        (b) => !(box.x + box.w + gapX < b.x || box.x > b.x + b.w + gapX || box.y + box.h + gapY < b.y || box.y > b.y + b.h + gapY),
       );
     for (const sc of [...sampleCoords].sort((a, b) => b.bar - a.bar)) {
       const box = {
@@ -1647,6 +1647,30 @@
             bestScore = score;
           }
         }
+        // In a narrow clock the three nearby rows can all be full.
+        // Search their remaining gaps before placing a more distant callout.
+        if (!chosen) {
+          const left = sc.panel.x0 + 2, right = sc.panel.x1 - lw - 2;
+          for (let offset = 0; offset <= 96 && !chosen; offset += 2) {
+            for (const top of [y - lh / 2 - offset, y - lh / 2 + offset]) {
+              if (top < plotY0 + 2 || top + lh > plotY1 - 2) continue;
+              for (const x of [clamp(sc.midX - lw / 2, left, right), left, right]) {
+                const box = { x, y: top, w: lw, h: lh };
+                if (overlapsAny(box, 1, 1)) continue;
+                chosen = box;
+                // Keep the long part of a leader outside the callouts.
+                const toRight = sc.midX >= (sc.panel.x0 + sc.panel.x1) / 2;
+                const side = toRight ? sc.panel.x1 - 1 : sc.panel.x0 + 1;
+                const end = toRight ? x + lw : x;
+                scene.path(`M${sc.midX} ${y} H${side} V${top + lh / 2} H${end}`, {
+                  fill: "none", stroke: col, sw: 0.8, strokeOp: 0.7, layer: "grid",
+                });
+                break;
+              }
+              if (chosen) break;
+            }
+          }
+        }
         if (chosen) {
           occupied.push(chosen);
           scene.rect(chosen.x, chosen.y, chosen.w, chosen.h, {
@@ -1942,7 +1966,22 @@
       sw: 1.0,
       layer: "bg",
     });
-    const fSplitX = r2(chrome.leftX + chrome.width * 0.62);
+    const chipGap = 8;
+    // Reserve space in proportion to the title, unit range or two lines of stops, whichever
+    // needs more. Keep a place together when the route turns onto the next line.
+    const chips = panelLayouts.map((pan, i) => {
+      const title = `P${i + 1} · ${pan.clock}`;
+      const places = Array.from(new Set(pan.samples.map(x => x.place)));
+      const range = `Unit: ${pan.unit} (${r1(pan.domMin)}–${r1(pan.domMax)})`;
+      const weight = 12 + Math.max(upperWidth(title, 8.4), upperWidth(range, 7.9), upperWidth(places.join(" → "), 7.9) / 2);
+      return { title, range, places, weight };
+    });
+    const chipWeight = chips.reduce((sum, chip) => sum + chip.weight, 0);
+    // Allow a long sequence to use more of the strip while reserving
+    // at least a fifth of its width for the source notes.
+    const gutters = 24 + (chips.length - 1) * chipGap;
+    const clocksW = clamp(chipWeight + gutters, chrome.width * 0.62, chrome.width * 0.8);
+    const fSplitX = r2(chrome.leftX + clocksW);
     scene.line(fSplitX, footerY + 8, fSplitX, footerY + footerH - 8, {
       stroke: T.border,
       sw: 0.8,
@@ -1958,19 +1997,9 @@
       anchor: "start",
       layer: "titles",
     });
-    const chipGap = 8;
-    // Reserve space in proportion to the title or two lines of stops, whichever
-    // needs more. Keep a place together when the route turns onto the next line.
-    const chips = panelLayouts.slice(0, 5).map((pan, i) => {
-      const title = `P${i + 1} · ${pan.clock}`;
-      const places = Array.from(new Set(pan.samples.map(x => x.place)));
-      const weight = 12 + Math.max(upperWidth(title, 8.4), upperWidth(places.join(" → "), 7.9) / 2);
-      return { pan, title, places, weight };
-    });
-    const chipAreaW = fSplitX - chrome.leftX - 24 - (chips.length - 1) * chipGap;
-    const chipWeight = chips.reduce((sum, chip) => sum + chip.weight, 0);
+    const chipAreaW = clocksW - gutters;
     let cx = chrome.leftX + 12;
-    for (const { pan, title, places, weight } of chips) {
+    for (const { title, range, places, weight } of chips) {
       const chipW = r2(chipAreaW * weight / chipWeight);
       const cy = footerY + 24;
       const ch = footerH - 32;
@@ -1985,7 +2014,7 @@
       const available = (chipW - 12) / TYPE_ALLOWANCE;
       const pHdr = fitText(title, available, 8.4, 7);
       scene.text(pHdr.text, cx + 6, cy + 12, { size: pHdr.size, weight: 700, fill: T.pen, anchor: "start", layer: "labels" });
-      const pRng = fitText(`Unit: ${pan.unit} (${r1(pan.domMin)}–${r1(pan.domMax)})`, available, 7.9, 7, { italic: true });
+      const pRng = fitText(range, available, 7.9, 7, { italic: true });
       scene.text(pRng.text, cx + 6, cy + 23, { size: pRng.size, italic: true, fill: T.muted, anchor: "start", layer: "labels" });
       const route = [];
       for (const place of places) {
