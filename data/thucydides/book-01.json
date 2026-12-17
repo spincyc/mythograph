@@ -1,0 +1,148 @@
+{
+  "title": "Thucydides, History of the Peloponnesian War",
+  "limits": "Richard Crawley, Project Gutenberg 7142, April 2026. Line numbers include the heading of the file. The pictures imagine clothing, gestures and buildings. The marks locate settlements and the island of Corcyra. The bays, camps and courses of the ships remain uncertain. Egesta marks the source of the scouts’ report inland. No landing place there is specified. The Pleiades contributors for these places (CC BY 3.0) are G. Reger, J. McK. Camp II, DARMC, R. Talbert, B. Kiesling, S. Gillies, J. Becker, T. Elliott, J. Traill, C. Lee, R. L Browning, J. Åhlfeldt, C. Bouras, G. Hawes, C. de Lisle, A. Mitchell, A. Rabinowitz, P. Motylewicz, A. Kissinger, E. Shea, R. Scott Smith, S. Wright, R. Horne, E. Yılandiloğlu, R. Wilson, V. Vitale, J. Prag, W. Murray, P. Scalfano, I. Luo, I. Edlund Berry, A. Small, R. Pradhan, F. Lubeck, K. Kocian, J. Mayfield, D. Mimno.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/7142/pg7142.txt",
+    "https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
+    "https://creativecommons.org/licenses/by/3.0/",
+    "https://pleiades.stoa.org/places/570474",
+    "https://pleiades.stoa.org/places/579885",
+    "https://pleiades.stoa.org/places/462487",
+    "https://pleiades.stoa.org/places/580062",
+    "https://pleiades.stoa.org/places/530835",
+    "https://pleiades.stoa.org/places/452416",
+    "https://pleiades.stoa.org/places/462270",
+    "https://pleiades.stoa.org/places/462503"
+  ],
+  "routes": [
+    {
+      "name": "The same winter",
+      "time": "V.116 to VI.7",
+      "tint": "#953628",
+      "note": "The scene changes from the end of a siege to a decision about Sicily. Chapter XVIII anticipates year seventeen. Winter sixteen lasts through VI.7.",
+      "visits": [
+        {
+          "id": "winter/melos",
+          "place": "Melos",
+          "label": "The surrender",
+          "locator": "V.116 · L12351–12363",
+          "note": "The Melians surrender. The Athenians kill the adult men they capture and sell the women and children into slavery.",
+          "refs": [0, 3, 2],
+          "links": [
+            { "label": "Winter sixteen", "hash": "#thucydides-timeline?event=war-16-w" }
+          ]
+        },
+        {
+          "id": "winter/athens",
+          "place": "Athens",
+          "label": "A new expedition",
+          "locator": "VI.1, 6–7 · L12376–12388, 12492–12518, 12536–12538",
+          "note": "Athens resolves to send a larger force to Sicily. Few of those in favour understand the size of the island or its population. The Athenians send envoys to check the Egestaeans’ promises of money. Only then does Thucydides close year sixteen.",
+          "refs": [0, 4, 2],
+          "links": [
+            { "label": "The heading looks ahead", "hash": "#thucydides-timeline?event=book-vi" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Melos", "Athens"],
+      "refs": [0, 3, 2, 4, 1]
+    },
+    {
+      "name": "The expedition",
+      "time": "Summer seventeen · VI",
+      "tint": "#1b6365",
+      "note": "The envoys return before the vote. Follow the force from Piraeus to the rendezvous, then along Italy to Rhegium. Only a detachment makes the first approach to Catana.",
+      "visits": [
+        {
+          "id": "fleet/departure",
+          "place": "Piraeus",
+          "label": "At daybreak",
+          "locator": "VI.8 and ch. XVIII · L12540–12555, 12977–12984, 13042–13050",
+          "note": "The envoys bring sixty talents, enough for one month’s pay for sixty ships. Athens votes to send sixty ships under three generals. The crews board at daybreak and race one another as far as Aegina.",
+          "refs": [0, 6, 2],
+          "links": [
+            { "label": "A summer vote", "hash": "#thucydides-timeline?event=war-17-s" }
+          ]
+        },
+        {
+          "id": "fleet/muster",
+          "place": "Corcyra",
+          "label": "Three divisions",
+          "locator": "VI · Ch. XIX · L13288–13312",
+          "note": "The generals divide the armament for ease of supply. At departure the tally of 134 galleys includes forty Athenian troopships. The two Rhodian fifty-oars are additional craft.",
+          "refs": [0, 7, 2],
+          "links": []
+        },
+        {
+          "id": "fleet/camp",
+          "place": "Rhegium",
+          "label": "Outside the walls",
+          "locator": "VI · Ch. XIX · L13314–13338",
+          "note": "The ships make land in Italy and follow the coast. At Rhegium the Athenians pitch camp outside the walls and wait for the three ships they sent ahead.",
+          "refs": [0, 8, 2],
+          "links": []
+        },
+        {
+          "id": "fleet/refusal",
+          "place": "Catana",
+          "label": "A refusal",
+          "locator": "VI · Ch. XIX · L13421–13431",
+          "note": "Sixty ships leave the main body at Rhegium. Naxos receives them, but Catana refuses them admission. They bivouac by the Terias.",
+          "refs": [0, 9, 2],
+          "links": []
+        },
+        {
+          "id": "fleet/harbour",
+          "place": "Syracuse",
+          "label": "Ten ships go ahead",
+          "locator": "VI · Ch. XIX · L13430–13442",
+          "note": "Ten ships go ahead to look for a fleet and make a proclamation. After inspecting the city and harbours the Athenians sail back to Catana.",
+          "refs": [0, 10, 2],
+          "links": []
+        },
+        {
+          "id": "fleet/return",
+          "place": "Catana",
+          "label": "The postern",
+          "locator": "VI · Ch. XIX · L13441–13455",
+          "note": "As Alcibiades speaks, soldiers break through a gate. The citizens vote for an alliance and invite the Athenians to bring the rest of their forces.",
+          "refs": [0, 9, 2],
+          "links": []
+        }
+      ],
+      "major": true,
+      "stops": ["Piraeus", "Corcyra", "Rhegium", "Catana", "Syracuse", "Catana"],
+      "refs": [0, 6, 2, 7, 8, 9, 10, 1]
+    },
+    {
+      "name": "The three ships",
+      "time": "VI · Ch. XIX",
+      "tint": "#365176",
+      "note": "At Rhegium the advance ships bring back a very different report of the silver at Egesta. The story of the borrowed cups looks back to the first visit.",
+      "visits": [
+        {
+          "id": "scouts/silver",
+          "place": "Egesta",
+          "label": "The same cups",
+          "locator": "VI · Ch. XIX · L13349–13373",
+          "note": "In a retrospect the narrator explains how the Egestaeans had shown borrowed gold and silver cups to the earlier visitors at one banquet after another.",
+          "refs": [0, 5, 2],
+          "links": []
+        },
+        {
+          "id": "scouts/report",
+          "place": "Rhegium",
+          "label": "Thirty talents",
+          "locator": "VI · Chs. XVIII–XIX · L12540–12544, 13349–13357",
+          "note": "The three ships bring word that only thirty talents can be raised. Earlier envoys had brought sixty talents to Athens as a month’s pay for sixty ships.",
+          "refs": [0, 8, 2],
+          "links": []
+        }
+      ],
+      "major": true,
+      "stops": ["Egesta", "Rhegium"],
+      "refs": [0, 5, 2, 8, 1]
+    }
+  ]
+}
