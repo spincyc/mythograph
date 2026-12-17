@@ -1,5 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
+const { contains } = require("../atlas/render/base");
 const { lintCanon } = require("../tools/lint-canon");
 const [sea, time, kin, lid] = require("./companion")(
   "kalevala", "kalevala", "kalevala-timeline", "kalevala-kin", "kalevala-lid",
@@ -9,6 +10,22 @@ const events = byId(time.geography.events);
 const marks = byId(lid.geography.spec);
 const routes = sea.books[0].routes;
 const visits = byId(routes.flatMap(r=>r.visits));
+
+test("Pohya’s river meets the northern shore while the smith’s cataract stays unplaced", () => {
+  const { coast, rivers, ridges, hills } = sea.land;
+  const at = name => sea.places.settlements[name].slice(0, 2);
+  const north = coast.find(p => contains(p, ...at("Pohya")));
+  const south = coast.find(p => contains(p, ...at("The singer’s fir")));
+  assert.ok(north && south && north !== south);
+  assert.equal(rivers.length, 1);
+  const [mouthX, mouthY] = rivers[0].at(-1);
+  assert.ok(rivers[0].slice(0, -1).every(p => contains(north, ...p)));
+  assert.ok(north.some(([x, y]) => x === mouthX && y === mouthY));
+  assert.ok(ridges.length && ridges.flat().every(p => contains(north, ...p)));
+  assert.ok(hills.some(line => line.every(p => contains(south, ...p))));
+  assert.match(sea.geography.note, /river mouth in XLIX.*cataract in XXXIX.*unplaced/);
+  assert.ok(!coast.some(p => contains(p, ...at("Wainola"))), "the western farewell starts afloat");
+});
 
 test("The lid sinks, floats ashore in pieces and goes north with Louhi", () => {
   const arms = lid.geography.spec.filter(m=>m.from==="lid");

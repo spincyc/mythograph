@@ -76,7 +76,7 @@ function coasts() {
     mount:["Copper mountain",1176,178,0,38],
     ship:["Waiting ship",962,324,0,44],
     sea:["Alue waters",700,553,0,93],
-    shore:["Wainola shore",393,634,0,48],
+    shore:["Wainola shore",393,634,0,46],
     north:["Pohya",1227,361,0,48],
     home:["Wainola",265,789,0,39],
     sunset:["Far horizon",115,430,0,69],
@@ -88,12 +88,32 @@ function coasts() {
   }
   const name = id => sites[id][0];
   const place = (id,part) => K.place(part,...anchors[id]);
+  // Louhi looks across the river to its meeting with the sea in XLIX.
+  // Leave the cataract of XXXIX unplaced. No watercourse marks a root.
+  const mouth = [1124,385];
+  const river = [[1323,112],[1345,151],[1338,188],[1294,212],[1301,229],[1271,247],
+    [1243,238],[1206,250],[1187,275],[1147,277],[1126,302],[1134,321],[1115,346],mouth];
+  const ridges = [
+    [[1068,98],[1108,69],[1132,74]],
+    [[1225,72],[1252,84],[1293,60],[1351,104],[1377,99]],
+  ];
+  const hills = [
+    [[813,47],[852,66],[864,117],[842,165],[875,207],[932,225],[989,213]],
+    [[1004,97],[1038,85],[1067,111]],
+    [[1309,265],[1345,242],[1376,243]],
+    [[691,813],[739,798],[774,826],[746,865],[783,907],[842,928]],
+  ];
   const north = [[519,0],[573,47],[543,105],[622,146],[571,198],[745,238],[803,216],
-    [871,283],[918,271],anchors.ship,[1010,298],[1087,337],[1070,401],[1115,430],
-    [1177,409],[1209,460],[1268,413],[1364,467],[1400,463],[1400,0]];
-  const south = [[118,960],[167,916],[128,849],[223,806],[192,765],[238,708],[301,726],
-    [325,672],anchors.shore,[446,623],[487,658],[477,696],[552,749],[652,719],
-    [716,775],[799,761],[849,824],[772,855],[823,895],[970,960]];
+    [866,247],[911,231],[944,259],[921,280],anchors.ship,[1010,298],[1087,337],
+    [1063,390],[1089,417],mouth,[1146,408],[1177,409],[1209,460],[1268,413],
+    [1364,467],[1400,463],[1400,0]];
+  // The singer gathers pieces by a wooded island (XLIII). His westward
+  // departure in L starts in a separate inlet on the Wainola side.
+  const island = [[287,638],[312,617],[345,609],[366,621],[376,615],anchors.shore,
+    [427,632],[448,643],[398,663],[363,657],[334,654],[310,644]];
+  const south = [[118,960],[167,916],[128,849],[202,801],[256,817],[306,802],
+    [312,767],[256,734],[300,703],[357,689],[383,695],[431,689],[490,693],
+    [552,730],[652,701],[716,755],[799,751],[849,824],[772,855],[823,895],[970,960]];
   const woods = [[567,10],[709,43],[816,74],[846,123],[753,82],[619,114],[571,84]];
   const treeLine = (x,y) => K.times(5,i=>F.tree(x+25*i,y-12*Math.sin(i*1.3),{kind:"pine",h:50+6*i,seed:i+2}));
   const wavelets = (x,y,w) => K.times(3,i=>K.line(wave(x+i*3,y+i*8,w-9*i),1.4,"canal"));
@@ -119,7 +139,7 @@ function coasts() {
     place("north",K.group(K.skyline(-74,-7,152,{high:47}),shard(0,7))),
     place("ship",F.boat(0,0,{scale:2.2,crew:3})),
     place("home",F.boat(0,0,{crew:1,scale:2,flip:true,tint:"#a35b32"})),
-    place("shore",K.group(K.place(K.group(treeLine(-61,0)),-30,2,{scale:.76}),shard(0,14,1.1,6))),
+    place("shore",K.group(K.place(K.group(treeLine(-61,0)),-34,8,{scale:.76}),shard(0,12,1.1,6))),
     place("sunset",K.group(K.sun(0,0,43),wavelets(-61,22,120))),
     // Louhi hangs above the red gunwale. The two arrows leave the
     // break independently. Neither joins the two shores to one another.
@@ -177,18 +197,25 @@ function coasts() {
   ];
   return {
     name:"Two shores of the Sampo",anchors,scene,passages:legs,
-    note:"At the eagle’s claw the Sampo breaks. One arrow follows pieces of the lid to Wainola. The other follows Louhi home with the lid. Their widths tell us nothing about quantities. These imagined coasts place Pohya to the north-east of the ship as the eagle approaches in Rune XLIII, lines 22033–22051. The paths, distances and torn colours are schematic. The smith builds his forge on Northland’s border in X, lines 5534–5548. Louhi shapes the eagle from her wreck in XLIII, lines 22011–22020.",
+    note:"At the eagle’s claw the Sampo breaks. One arrow follows pieces of the lid to Wainola. The other follows Louhi home with the lid. Their widths tell us nothing about quantities. "+
+      "These imagined coasts place Pohya to the north-east of the ship as the eagle approaches in Rune XLIII, lines 22033–22051. The paths, distances and torn colours are schematic. "+
+      "Louhi shapes the eagle from her wreck in XLIII, lines 22011–22020. The singer gathers pieces by the wooded island near the fog-point in XLIII, lines 22230–22239. "+
+      "The fir stands among Osmo’s fields and woods (X, lines 5337–5344). The tale of the barley adds hills (XX, lines 11099–11105). "+
+      "The smith builds his forge on Northland’s border and Louhi hides the Sampo in Sariola’s copper mountains (X, lines 5534–5548 and 5678–5688). "+
+      "Louhi sees the river mouth in XLIX, lines 24376–24403. The smith’s cataract in XXXIX, lines 20282–20292, remains unplaced.",
     geography:{chart:"land",climate:"none",compass:[1266,851],cartouche:[248,97]},
-    land:{coast:[north,south],roads,forests:[M.wood(woods),M.wood([[376,745],[484,785],[517,865],[429,910],[321,874]])]},
+    land:{coast:[north,south,island],rivers:[river],ridges,hills,roads,
+      forests:[M.wood(woods),M.wood([[376,763],[484,785],[517,865],[429,910],[321,874]])]},
     places:{settlements,titles:{
       "Louhi in flight":[701,274,0,20,"plain"],"Pieces drift ashore":[323,549,-12,20,"sea"],
       "Louhi carries the lid":[1014,563,-13,20,"warning"],"The handle stays at sea":[869,714,0,19,"sea"],
       "The singer sails west":[213,608,0,16,"plain"],"The storm wind":[344,292,-26,17,"sea"],
       "Northland":[1011,55,0,21,"region"],"The lid sinks":[696,612,0,19,"warning"],
       "The ship turns home":[998,404,-30,15,"sea"],"Famine":[1307,310,0,16,"warning"],
-      "Seed-grain hoped for":[419,706,0,16,"plain"],
+      "Seed-grain hoped for":[426,713,0,16,"plain"],
+      "Pohya’s river":[1220,283,-11,16,"sea"],"Osmo hills":[700,853,0,16,"plain"],
     },regions:{"The eagle’s grasp":[418,248,572,456],"The copper mountain":[640,12,737,471],"Wainola shore":[118,482,618,456]}},
-    books:books("Crawford’s Runes X, XLII, XLIII and L. The strokes trace separate journeys. Pohya and Pohyola name the same northern home here. The poem gives no measure of the lid that Louhi carries.",routes),
+    books:books("The strokes trace separate journeys in Crawford’s Runes X, XLII, XLIII and L. Pohya and Pohyola name the same northern home here. The poem gives no measure of the lid that Louhi carries.",routes),
   };
 }
 
