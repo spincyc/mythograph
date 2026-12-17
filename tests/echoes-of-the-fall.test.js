@@ -34,6 +34,25 @@ test("Both wounds survive a Step and Akrit imposes Running Deer as a title", () 
   }
 });
 
+test("Horse boats follow the river in memory and the water stays out of the raid", () => {
+  const { geography, places, passages } = land;
+  assert.deepEqual(land.land.coast, []);
+  assert.ok(geography.structures.length >= 120);
+  assert.equal(land.land.rivers.length, 1);
+  const [river] = land.land.rivers;
+  const [left, top, width, height] = places.regions["The river in memory"];
+  const inFrame = ([x, y]) => x > left && x < left + width && y > top && y < top + height;
+  assert.ok(river.every(inFrame));
+  const course = passages.find(p => p.from === "Crown of the World" && p.to === "Where the Fords Meet");
+  const at = name => places.settlements[name].slice(0, 2);
+  const leg = [at(course.from), ...course.via, at(course.to)];
+  const start = river.findIndex(([x, y]) => x === leg[0][0] && y === leg[0][1]);
+  assert.deepEqual(river.slice(start, start + leg.length), leg);
+  const channel = geography.structures.filter(s => s.kind === "water");
+  assert.equal(channel.length, 1);
+  assert.ok(channel[0].points.every(inFrame));
+});
+
 test("Only Asmander goes beyond the fords and Dog offers two different things", () => {
   assert.deepEqual(envoy.stops, ["Where the Fords Meet", "Farther south"]);
   assert.deepEqual(raid.stops, ["Plains", "Crown of the World", "Where the Fords Meet", "Plains Dogs",

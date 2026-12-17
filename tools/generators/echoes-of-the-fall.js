@@ -1,8 +1,8 @@
 // node tools/generators/echoes-of-the-fall.js [data/echoes-of-the-fall[-timeline|-kin|-steps]]
 const path = require("node:path");
 const fs = require("node:fs");
-const {group, place, shape, line, smooth, box, ring, arc, ribbon, moon, times, arrow, round} = require("../kit/shapes");
-const {tree, person, dog, boat, bird, fire} = require("../kit/figures");
+const {group, place, shape, line, smooth, box, ring, arc, ribbon, moon, times, arrow, round, offset, heightAt} = require("../kit/shapes");
+const {tree, person, dog, horse, boat, bird, fire} = require("../kit/figures");
 const {panel, wood} = require("../kit/map");
 const {tree: pedigree} = require("../kit/tree");
 const {writeSheet, writeJSON, weigh} = require("../kit/write");
@@ -78,6 +78,19 @@ const tiger = group(
     }),
 );
 
+// The two openings read down opposite columns. The horizontal rules change
+// scale within each, from the hunt to the mound and from memory to the raid.
+function divider(x, end, y) {
+  const mid = (x + end) / 2;
+  return group(
+    [x, mid, end].map(cx => shape([[cx - 9, y], [cx, y - 5], [cx + 9, y], [cx, y + 5]], "roof", "#9b562a")),
+    [[x, mid], [mid, end]].map(([a, b]) => [
+      line([[a + 6, y - 2], [b - 6, y - 2]], 1.4),
+      line([[a + 6, y + 2], [b - 6, y + 2]], .7),
+    ]),
+  );
+}
+
 function clearing({glade, mound, flank}) {
   const pack = [[-155, -16], [-119, -103], [-130, 62], [155, -75], [178, 10], [135, 99]];
   const bank = smooth([[52, 867], [133, 858], [189, 810], [254, 799], [383, 798], [446, 835], [496, 864], [550, 865]], 20);
@@ -89,19 +102,40 @@ function clearing({glade, mound, flank}) {
     place(wolf, ...point(flank, 1, -30), {scale: .49, turn: 8}),
     place(stag, ...point(glade, 0, -12), {scale: 1.32}),
     pack.map(([x, y]) => place(wolf, ...point(glade, x, y), {scale: .6, flip: x > 0})),
-    line([[47, 748], [556, 748]], 1.3, "rail"),
+    divider(43, 561, 739),
     shape([...bank, [550, 881], [52, 881]], "foundation", "#a78556", "diagonal"),
+    // The bank follows the profile below Maniye's smoke-hole.
+    [13, 30, 49].map((dy, i) => line(bank.filter(([, y]) => y + dy < 878).map(p => point(p, 0, dy)), 1.2 - .2 * i)),
     shape(box(mound[0] - 83, 772, 166, 33), "masonry", "#bb955f"),
+    times(10, i => shape(box(mound[0] - 83 + 18 * i, 775, 4, 30), "roof", "#695035")),
     shape([[mound[0] - 111, 777], [mound[0] - 61, 754], [mound[0] + 77, 754], [mound[0] + 100, 777]], "roof", "#60533e"),
-    shape(box(mound[0] - 33, 780, 23, 5), "metal", "#34291f"),
+    times(3, i => line([[211 + 14 * i, 772 - 6 * i], [404 - 6 * i, 772 - 6 * i]], .9)),
+    shape(box(mound[0] - 37, 779, 30, 11), "metal", "#34291f"),
+    shape(ring(mound[0] - 22, 785, 4.5, 3), "interior", "#eabe72"),
   );
 }
 
-function plains({crown, fords, south, grass, climb, lookout, firelight}) {
+// The text supplies the downriver journey but no survey. One line locates
+// the boats, their route, the engraved banks and the relief in the inset.
+function memory(river, {fords, south}) {
+  const channel = smooth(river, 14);
+  const row = (x, k, crew) => boat(x, heightAt(channel, x), {scale: k, crew});
+  return group(
+    shape(ribbon(channel, 42, 60), "water", "#619999", "wave"),
+    [-1, 1].map(side => [
+      line(offset(channel, side * 34).slice(2, -2), 1.1),
+      line(offset(channel, side * 39).slice(2, -2), .6),
+    ]),
+    row(738, 1.7, 1), row(821, 2.15, 2), row(958, 2.6, 3),
+    shape(arrow([point(fords, 30, 39), [1110, 267], south], {tail: 6, neck: 11, head: 30}), "roof", "#9a412d"),
+    divider(638, 1366, 364),
+  );
+}
+
+function plains({grass, climb, lookout, firelight}) {
   // The span of the climb is four standing figures. The base of the rock
   // is a profile, independent of the direction of the remembered journey.
   const scale = (climb[1] - lookout[1]) / 64;
-  const river = smooth([[644, 108], crown, [820, 140], [897, 191], fords, [1189, 157], [1352, 201]], 18);
   const slab = smooth(
     [climb, point(climb, 15, -97), point(lookout, -19, 36), lookout, point(lookout, 61, 9), [1187, 586], firelight, [1350, 758]], 15);
   const grassAt = (x, y, h) => times(4, i => {
@@ -109,10 +143,6 @@ function plains({crown, fords, south, grass, climb, lookout, firelight}) {
     return shape([foot, point(foot, i * 11 - 19, -h - (i % 3) * 11), point(foot, 4, 0)], "roof", "#998244");
   });
   return group(
-    shape(ribbon(river, 37, 59), "water", "#779d9d", "wave"),
-    boat(829, 148, {scale: 2.5, crew: 1}),
-    shape(arrow([point(fords, 14, 17), [1110, 267], south], {tail: 6, neck: 11, head: 30}), "roof", "#9a412d"),
-    line([[640, 364], [1355, 364]], 1.6, "rail"),
     moon(735, 468, 53, .5, "#efa45b"),
     shape([...slab, [1350, 806], [climb[0], 806]], "masonry", "#ae8856", "diagonal"),
     shape(
@@ -122,12 +152,24 @@ function plains({crown, fords, south, grass, climb, lookout, firelight}) {
       ],
       "roof", "#53666d"),
     line(slab, 2),
+    // The tiger grips cracks in the shaded face. The fire catches the
+    // facets on the opposite slope, above the foot of the climb.
+    shape([[1031, 501], [1048, 583], [1038, 668], [1066, 803], [1107, 803], [1106, 748], [1071, 670], [1077, 615]],
+          "roof", "#374850"),
+    shape([[1046, 494], [1088, 606], [1133, 677], [1115, 595]], "interior", "#c59b68"),
+    shape([[1102, 526], [1174, 674], [1303, 736], [1196, 605]], "roof", "#d99444"),
+    shape([[1117, 631], [1148, 736], [1253, 762], [1175, 705]], "interior", "#875636"),
+    shape([[1175, 705], [1240, 677], [1296, 733]], "interior", "#eab358"),
+    [[1010, 542], [1001, 582], [1006, 684], [1016, 735]].map(([x, y]) =>
+      line([[x, y], [x + 10, y - 7], [x + 11, y - 15], [x + 21, y - 23]], 1.6)),
     times(
       8,
       i => {
-        const x = 1097 + i * 29;
-        return line([[x, 783], [x + 14, 765 - i * 3], [x + 19, 765 - i * 3], [x + 28, 736 - i * 5]], 1.3, "rail", 1.6);
+        const x = 1118 + i * 25;
+        const tip = Math.max(736 - i * 5, heightAt(slab, x + 28) + 8);
+        return line([[x, 783], [x + 14, 765 - i * 3], [x + 19, 765 - i * 3], [x + 28, tip]], 1.3, "rail", 1.6);
       }),
+    person(...point(lookout, 18, -2), {scale, pose: "stand", flip: true, tint: "#863e25"}),
     fire(...firelight, {scale: 10}),
     person(...point(firelight, -54, -54), {scale, tint: "#c7a064", dress: "robe"}),
     place(wolf, ...point(grass, 7, 26), {scale: scale / 8}),
@@ -135,6 +177,13 @@ function plains({crown, fords, south, grass, climb, lookout, firelight}) {
     [644, 673, 791, 830, 895, 931].map((x, i) => grassAt(x, 772, 43 + i * 3)),
     line([[639, 778], climb], 2),
     line([[641, 841], [1355, 841]], 1.2, "rail"),
+    // Pair the invitation and the debt in the caption, outside the scene.
+    [911, 1000].map(x => group(
+      shape(ring(x, 891, 37, 37, 32), "interior", "#f6e5bf"),
+      shape(ring(x, 891, 33, 33, 32), "scaffold"),
+    )),
+    dog(911, 907, {scale: 3.7, tint: "#755840"}),
+    horse(1000, 911, {scale: 1.85, flip: true, tint: "#9a412d"}),
   );
 }
 
@@ -156,6 +205,8 @@ function land() {
     firelight: [1271, 663],
   };
   const {wait, flank, trees, glade, mound, crown, fords, south, grass, dogs, climb, lookout, firelight} = anchors;
+  const bends = [[820, 140], [897, 191]];
+  const river = [[631, 119], crown, ...bends, fords, [1170, 165], [1273, 218], [1371, 223]];
   const stop = (at, x, y) => ({at, offset: [x, y], kind: "illustrated", major: true});
   const places = {
     settlements: {
@@ -170,14 +221,14 @@ function land() {
       "Plains": stop(grass, -3, 65),
       "Plains Dogs": stop(dogs, -1, -112),
       "Shaded face": stop(climb, 31, 49),
-      "Lookout": stop(lookout, -4, -53),
+      "Lookout": stop(lookout, -61, -42),
       "Lion fire": stop(firelight, 0, 159),
     },
     titles: {
       "Akrit names him": [291, 633, 0, 23, "plain"],
       "Running Deer": [291, 684, 0, 35, "warning"],
       "The river in memory": [946, 55, 0, 24, "region"],
-      "Horse carries Maniye": [813, 247, 0, 24, "sea"],
+      "Horse carries Maniye": [813, 275, 0, 24, "sea"],
       "Asmander goes ahead": [1211, 336, 0, 21, "warning"],
       "A hunt together": [796, 592, 0, 25, "plain"],
       "The captive": [1224, 468, 0, 23, "plain"],
@@ -207,7 +258,7 @@ function land() {
       directed: true,
       break: "Chapter 1 · In the grass Maniye remembers why she left home. The river belongs to that memory."
     },
-    {from: "Crown of the World", to: "Where the Fords Meet", via: [[820, 140], [897, 191]]},
+    {from: "Crown of the World", to: "Where the Fords Meet", via: bends},
     {
       from: "Where the Fords Meet",
       to: "Plains Dogs",
@@ -301,13 +352,13 @@ function land() {
       "", "The glade and the rock",
       "The pack closes the glade around a man Akrit calls Running Deer. Across the Plains another hunt leaves Maniye free to answer Dog. Read the upper river as a memory, then climb the dark face of the rock. Only Asmander goes on south at the fords. The compass applies to the river alone.",
       {chart: "land", climate: "none", cartouche: [247, 47], compass: [1300, 100], panels: {x: [split]}}, [[chase], [raid, envoy]],
-      [layout, layout + " The rock rises four human heights in chapter one. Its profile and slope are imagined."]),
+      [layout, layout + " The river’s bends and width are illustrative. The rock rises four human heights in chapter one. Its profile and slope are imagined."]),
     anchors,
     places,
     passages,
-    scene: group(clearing(anchors), plains(anchors)),
+    scene: group(clearing(anchors), memory(river, anchors), plains(anchors)),
     land: {
-      coast: [box(0, 0, split, 960), box(split, 0, 1400 - split, 960)],
+      rivers: [river],
       forests: [
         wood([[40, 144], [158, 178], [209, 274], [164, 354], [192, 435], [92, 501], [45, 535]]),
         wood([[415, 124], [568, 107], [562, 482], [447, 413], [348, 340]]), wood([[40, 560], [171, 652], [216, 725], [50, 723]]),
