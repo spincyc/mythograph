@@ -1,5 +1,6 @@
 const {test} = require("node:test");
 const assert = require("node:assert/strict");
+const {fitProjection} = require("../tools/fit-projection");
 const {loadReader, checkRoute} = require("./reader-route");
 const {renderThumbSVG, plateLimit} = require("../tools/build");
 const [map, timeline, itinerary] = require("./companion")(
@@ -7,6 +8,24 @@ const [map, timeline, itinerary] = require("./companion")(
 const [narrator,brothers,family] = map.books[0].routes;
 const {events,links} = timeline.geography;
 const {samples,legs} = itinerary.geography.spec;
+
+test("The illuminated chapters sit above the Mercator map on their own paper", () => {
+  const {land,geography,places} = map;
+  const [top] = geography.panels.y;
+  assert.deepEqual(places.regions["The twelve chapters"],[0,0,1400,top]);
+  assert.ok(geography.structures.filter(s=>s.points.every(([,y])=>y<=top)).length>=120);
+  for (const paths of [land.coast,land.lakes,land.rivers]) {
+    assert.ok(paths.length && paths.every(path=>path.every(([,y])=>y>=top)));
+  }
+  const {places: references} = require("../data/plates/history.json")["book-of-marco-polo"];
+  const controls = Object.entries({...places.settlements,...places.estimates}).map(([id,point])=>{
+    const [,,,,lon,lat] = references.find(row=>row[0]===id);
+    return {id,lon,lat,at:point.slice(0,2)};
+  });
+  const fit = fitProjection({kind:"mercator",controls});
+  assert.ok(fit.maxResidual<.1);
+  assert.deepEqual(fit.inversions,[]);
+});
 
 test("The narrator turns back at Campichu, the family turns back at Jerusalem", () => {
   const chapter = id => events.find(e=>e.id===id);

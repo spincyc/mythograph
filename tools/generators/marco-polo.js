@@ -18,6 +18,7 @@ const title = "The Book of Ser Marco Polo";
 const shared = { companion, title, author:"Marco Polo with Rustichello of Pisa", category:"Literary & historical" };
 const volumes = plate.sources.slice(0,2).map(s => s[1]);
 const books = (limits, routes = [], sources = volumes) => [{title, limits, routes, sources}];
+const marginHeight = 310;
 const ruby = "#a53828", blue = "#225979", amber = "#d9a443", pale = "#f5e7bd", brown = "#613b29";
 
 // Cite by line as well as chapter so the editorial notes keep their own voice.
@@ -65,6 +66,39 @@ function quill() {
     shape(ribbon(smooth([[-47,-18],[-22,-72],[13,-116],[56,-158]]),4,.8),"metal",amber),
     times(7,i=>line([[-15+8*i,-83-9*i],[-9+8*i,-99-9*i]],.75,"wall",1.35)));
 }
+// The illuminated strip has its own paper and gilt frame, independent
+// of the map mask. Its two endpieces share the quill's blue and gold.
+function manuscript() {
+  const border = d => [[46,d],[1354,d],[1400-d,46],[1400-d,marginHeight-34],
+    [1366,marginHeight-d],[34,marginHeight-d],[d,marginHeight-34],[d,46]];
+  const sprig = group(
+    shape([[-5,0],[7,-4],[49,-2],[75,0],[49,2],[7,4]],"metal",amber),
+    times(2,i=>place(group(
+      shape([[0,0],[15,-9],[29,-9],[22,-4],[10,0]],"roof",blue),
+      shape([[26,0],[39,-6],[49,-6],[42,-2]],"roof",ruby)
+    ),0,0,{turn:i*180})),
+    shape(ring(0,0,7,7,8),"metal",amber),
+    shape(ring(0,0,4,4,8),"roof",ruby));
+  return group(
+    shape(box(0,0,1400,marginHeight),"masonry","#e7c988"),
+    shape(border(17),"foundation",blue),
+    shape(border(21),"metal",amber),
+    shape(border(24),"interior","#fbefcf"),
+    times(2,i=>group(
+      place(sprig,i ? 1300 : 100,22,{flip:!!i}),
+      place(sprig,i ? 1300 : 100,marginHeight-22,{flip:!!i}))));
+}
+function flourish() {
+  const leaf = group(
+    shape([[0,0],[13,-2],[39,0],[13,2]],"metal",amber),
+    shape([[0,0],[8,-8],[22,-11],[16,-5]],"roof",blue),
+    shape([[0,0],[8,8],[22,11],[16,5]],"roof",blue));
+  return group(
+    shape([[-91,0],[0,-2],[91,0],[0,2]],"metal",amber),
+    leaf,place(leaf,0,0,{flip:true}),
+    shape([[0,-10],[12,0],[0,10],[-12,0]],"metal",amber),
+    shape(ring(0,0,4,4,8),"roof",ruby));
+}
 function margin(titles) {
   const chapter = n => [312+n*62, 184-121*Math.sin(n*Math.PI/12)];
   const arc = times(49,i=>chapter(i/4));
@@ -74,17 +108,19 @@ function margin(titles) {
     times(12,i=>{
       const [x,y] = chapter(i+.5);
       titles[names[i]] = [x,round(y-17),0,15,"chamber"];
+      // Distinguish the Caracoron history and the return even in the ink style.
+      const turn = names[i]==="XLVI" || names[i]==="LVI";
       return group(shape(ring(x,y,10,10,12),"metal",amber),
-        shape(ring(x,y,5,5,12),i===1 || i===11 ? "roof":"interior",i===1 || i===11 ? blue:pale));
+        turn ? shape(ring(x,y,7,7,4),"roof",blue) : shape(ring(x,y,5,5,12),"interior",pale));
     }));
-  return group(place(travellers(),172,203),place(quill(),1209,209),band,
-    line([[312,239],[496,239]],1.6),line([[872,239],[1056,239]],1.6));
+  return group(manuscript(),place(travellers(),172,203),place(quill(),1209,209),band,
+    place(flourish(),404,236),place(flourish(),964,236));
 }
 function map() {
   // Mercator at the Silk Road frame’s 10.5 units per degree, moved down
   // 130 units for the illuminated chapter strip. All controls are modern.
   const projection = {kind:"mercator",kx:10.5,ky:10.5,offset:[7,1002.75]};
-  const frame = {box:[0,310,1400,650],at:(lon,lat)=>project(projection,{lon,lat}).map(round)};
+  const frame = {box:[0,marginHeight,1400,960-marginHeight],at:(lon,lat)=>project(projection,{lon,lat}).map(round)};
   const anchors = {}, settlements = {}, estimates = {}, refs = {}, controls = [];
   const sources = plate.sources.map(s=>s[1]);
   const natural = sources.push("https://www.naturalearthdata.com/downloads/50m-physical-vectors/")-1;
@@ -117,12 +153,12 @@ function map() {
   assert.ok(fit.maxResidual < .1 && !fit.inversions.length);
   const titles = {
     "Campichu · XLIV":[172,245,0,24,"polity"],
-    "Marco and Maffeo stay a year":[172,279,0,19,"chamber"],
+    "Marco and Maffeo stay a year":[172,272,0,19,"chamber"],
     "Twelve chapters north":[684,140,0,23,"polity"],
     "Who returns to Campichu?":[684,183,0,31,"chamber"],
     "The narrator":[684,248,0,48,"warning"],
     "Campichu · LVI":[1209,245,0,24,"polity"],
-    "“Let us, then, return”":[1209,279,0,22,"chamber"],
+    "“Let us, then, return”":[1209,272,0,22,"chamber"],
     "Prologue · Two brothers":[223,377,0,21,"polity"],
     "Marco joins them at Venice":[223,406,0,19,"chamber"],
     "Three years here":[711,580,0,18,"chamber"],
@@ -222,14 +258,14 @@ function map() {
   const [x,y] = anchors.Caracoron;
   return {
     name:"Back to Campichu",anchors,sources,passages,layout:"dense",
-    geography:{chart:"land",panels:{y:[310]},cartouche:[220,774],compass:[624,846],
+    geography:{chart:"land",panels:{y:[marginHeight]},cartouche:[220,774],compass:[624,846],
       climate:"none",scale:{...fit.scale,label:"1,000 km at 35° N"}},
     note:"Who returns to Campichu after twelve chapters in the north? Follow the arc from the two travellers to the pen. On the map the narrator turns pages without drawing a road. Compare the return from Jerusalem with the return from Caracoron.",
     scene:group(margin(titles), shape(ring(x,y,12,12,24),"metal",ruby),shape(ring(x,y,8,8,22),"interior",pale)),
-    land:{coast:[box(0,0,1400,310),...shores(frame,earth.land)],lakes:shores(frame,earth.water),
+    land:{coast:shores(frame,earth.land),lakes:shores(frame,earth.water),
       rivers:streams(frame,earth.rivers),roads},
     places:{settlements,estimates,titles,regions:{
-      "The twelve chapters":[0,0,1400,310],"The brothers":[48,404,461,321],"The two returns":[888,326,488,494]}},
+      "The twelve chapters":[0,0,1400,marginHeight],"The brothers":[48,404,461,321],"The two returns":[888,326,488,494]}},
     books:books("Yule and Cordier, both volumes. The arc counts Book I, XLV–LVI. Clothing, gate, pen and book are imagined. Modern GeoNames points (CC BY 4.0) give approximate locations. The open ring uses Kharkhorin near Karakorum. Zayton follows coastal Quanzhou. Modern shores and rivers come from Natural Earth. The prologue routes join named places schematically. No mileage follows from their bends.",
       [reading,brothers,family],sources),
   };
@@ -400,7 +436,7 @@ function itinerary() {
 
 // Modern ground only, simplified from Natural Earth v5.1.2 within
 // [-1,3,133,55] via tools/kit/map.trace. ne_50m_land (reach .16,
-// islands .25), ne_50m_lakes (.13, 6), and ne_50m_rivers_lake_centerlines
+// islands .25, Caspian interior ring), and ne_50m_rivers_lake_centerlines
 // (.15, major courses of the Mediterranean, Black Sea, Caspian and Asia).
 const earth = {
   "land": [
