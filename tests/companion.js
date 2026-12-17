@@ -8,6 +8,40 @@ const { lintCanon } = require("../tools/lint-canon");
 const { review } = require("../tools/review");
 const { blocking } = require("../tools/tasks");
 
+const { loadReader, checkRoute } = require("./reader-route");
+const diagram = require("../atlas/render/diagram");
+
+// Before a sheet is registered its work link is unavailable, but the reader
+// can already resolve individual scenes and visits against the compiled view.
+function checkAddress(reader, w) {
+  const g = w.geography;
+  const route = params => reader.formatHashRoute(w.id, params);
+  if (!reader.isDynamicChart(w)) {
+    checkRoute(reader, w, route());
+    for (const book of w.books) for (const path of book.routes) {
+      if (!path.visits?.length) continue;
+      const hash = route({ visit: path.visits[0].id });
+      const { worldId, params } = reader.parseHashRoute(hash);
+      assert.equal(worldId, w.id, hash);
+      const visit = reader.findVisit(w, params.visit);
+      assert.equal(visit?.book, book, hash);
+      assert.equal(visit.route, path, hash);
+      assert.equal(visit.index, 0, hash);
+    }
+    return;
+  }
+  let key, target;
+  if (g.chart === "timeline") [key, target] = ["event", g.events[0].id];
+  else if (g.chart === "genealogy") [key, target] = ["node", g.nodes[0].id];
+  else {
+    const geometry = diagram.prepare(g, {});
+    diagram.buildScene({}, g, geometry, w, { dynamicView: {} });
+    [key, target] = ["item", geometry.hitById.keys().next().value];
+  }
+  assert.ok(target, w.id);
+  checkRoute(reader, w, route({ [key]: target }), target);
+}
+
 module.exports = function companion(group, ...ids) {
   const views = ids.map(id => {
     const spec = path.resolve(__dirname, "../data", id, "map.json");
@@ -27,6 +61,10 @@ module.exports = function companion(group, ...ids) {
       assert.equal(w.title, views[0].title, w.id);
       assert.deepEqual(w.books.map(b => b.title), views[0].books.map(b => b.title), w.id);
     }
+  });
+  test(group + " opens its sheets and selections by address", () => {
+    const reader = loadReader();
+    for (const w of views) checkAddress(reader, w);
   });
   return views;
 };
