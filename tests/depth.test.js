@@ -4,6 +4,20 @@ const { floors, evaluate, measure, pct, thresholds } = require("../tools/depth")
 const { weakDomain } = require("../tools/citation-domains");
 const reference = require("../research/depth-reference.json");
 
+test("the depth report counts failing sheets once and rejects a moving reference", () => {
+  const { report } = require("../tools/depth-report");
+  const current = require("../research/depth-audit.json");
+  const { sheets, pass, P0, P1, P2 } = current.counts;
+  const same = report(current, current, current);
+  assert.ok(same.includes(`| Current inventory | ${sheets} | ${pass} | ${sheets - pass} | ${P0} | ${P1} | ${P2} |`));
+  assert.ok(!same.includes("## Changed sheets"));
+  assert.equal(P0 + P1 + P2 + pass, sheets);
+  const changed = structuredClone(current);
+  changed.sheets[0].metrics.stops++;
+  assert.ok(report(current, current, changed).includes("`" + changed.sheets[0].sheet + "`"));
+  assert.throws(() => report(current, current, { ...current, thresholds: {} }), /Different reference/);
+});
+
 test("historical comparisons use the frozen 288 and floor indices", () => {
   assert.equal(pct([6, 1, 9, 2], 0.25), 2);
   assert.equal(pct([], 0.25), 0);

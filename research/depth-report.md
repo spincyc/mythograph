@@ -12,11 +12,17 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
-Open priorities count each failing sheet once. Plate findings are tracked by work. 46 current sheets need review solely because of their historical size band. The structural score counts each floor at most once. Increasing the byte count alone cannot clear a missing structural layer.
+Open priorities count each failing sheet once. Plate findings are tracked by work. The following counts can overlap. Below a floor means the sheet scores less than 1 before citation, integrity and reading checks.
+
+| Revision | Below a floor | Kin without routes | Land with ≤2 routes | Boards with <25 marks | Historical size alone | Reading gaps |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
+| Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
+| Current inventory | 452 | 28 | 34 | 2 | 46 | 23 |
 
 ## Family medians
 
-Each row uses the same six metrics. A zero can mean that the family does not use that layer. For diagrams, spec counts board primitives or top-level keys of the analytical specification. Source counts refer to the geography bibliography.
+A zero can mean that the family does not use that layer. For diagrams, spec counts board primitives or top-level keys of the analytical specification. Source counts refer to the geography bibliography.
 
 | Family | Population | Sheets | Routes | Stops | Events | Spec | Relief | Sources |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -47,10 +53,10 @@ Each row uses the same six metrics. A zero can mean that the family does not use
 
 ## Changed sheets
 
-Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+74 sheets in 14 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `a-brightness-long-ago` | 1 → 9 | 4 → 65 | 0 | 0 | 0 → 1 | 1 → 7 | 3 → 50 | 122 → 173 | 0 | P1 |
 | `a-brightness-long-ago-kin` | 0 → 5 | 0 → 32 | 0 | 0 | 0 | 1 → 7 | 0 | 0 | 0 | P0 |
 | `a-brightness-long-ago-stairs` | 0 | 0 | 0 | 48 → 54 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
@@ -128,11 +134,12 @@ Each pair gives the starting and current count. The final column shows what rema
 
 ## Reproduction
 
-Run `node tools/depth.js --check` to verify the current inventory and `make depth-audit` for the strict gate. The report uses the counts, medians, sheets and plates in each manifest. To rebuild the cold audit using the current gate, run the following commands from the repository root.
+Run `node tools/depth.js --check` to verify the current inventory and `make depth-audit` for the strict gate. Regenerate this report in a checkout containing both historical revisions.
 
 ```sh
 mkdir -p .scratch/depth-main
 git archive e7d32d1c data | tar -x -C .scratch/depth-main
 node tools/depth.js --spec .scratch/depth-main/data/collection.json --write .scratch/depth-main/audit.json
 git show f94fd117:research/depth-audit.json > .scratch/depth-main/start.json
+node tools/depth-report.js .scratch/depth-main/audit.json .scratch/depth-main/start.json > research/depth-report.md
 ```
