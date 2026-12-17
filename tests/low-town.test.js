@@ -5,7 +5,37 @@ const { lintCanon } = require("../tools/lint-canon");
 const companion = require("./companion");
 
 const indexed = rows => Object.fromEntries(rows.filter(r => r.id).map(r => [r.id,r]));
+function checkSources(sources, refs) {
+  // Every claim retains all the edition links it shipped with. Extra
+  // references identify individual episodes in those editions.
+  const urls=sources.map((s,i)=>/^https:\/\//.test(s) ? i : -1).filter(i=>i>=0);
+  assert.ok(urls.length);
+  assert.deepEqual(refs.slice(0,urls.length),urls);
+  for (const i of refs.slice(urls.length)) assert.match(sources[i], /^Daniel Polansky, .+ · .+/);
+}
+function checkTours(world) {
+  const book=world.books[0], routes=book.routes;
+  assert.deepEqual(book.sources,world.geography.sources);
+  assert.equal(new Set(routes.map(r=>JSON.stringify(r.stops))).size,routes.length);
+  const visits=new Set();
+  for (const route of routes) {
+    assert.ok(route.stops.length>=3 && route.note,route.name);
+    checkSources(book.sources,route.refs);
+    if (world.geography.chart==="timeline") continue;
+    assert.deepEqual(route.stops,route.visits.map(v=>v.place));
+    for (const visit of route.visits) {
+      assert.ok(visit.label && visit.locator && visit.note,visit.id);
+      checkSources(book.sources,visit.refs);
+      assert.ok(!visits.has(visit.id),visit.id);
+      visits.add(visit.id);
+    }
+  }
+  assert.equal(new Set(routes.flatMap(r=>r.refs)).size,book.sources.length);
+}
+
 function checkReading(title, walk, time, board) {
+  checkTours(walk);
+  checkTours(time);
   const worlds = [walk,time,board];
   assert.deepEqual(lintCanon({worlds,chapters:{},comparisons:{atlases:[]},tours:{tours:[]}}), []);
   for (const w of worlds) {
@@ -15,13 +45,13 @@ function checkReading(title, walk, time, board) {
     for (const item of [...g.events || [], ...g.links || [], ...(g.spec || []).filter(s => s.id)]) {
       assert.ok(item.locator && item.note && item.refs.length);
       assert.deepEqual(item.books,[title]);
-      for (const i of item.refs) assert.match(g.sources[i], /^https:\/\//);
+      checkSources(g.sources,item.refs);
     }
   }
   assert.ok(time.geography.chronology.refs.length);
-  const route = walk.books[0].routes[0];
-  assert.deepEqual(route.stops, route.visits.map(v=>v.place));
-  for (const visit of route.visits) assert.ok(visit.refs.length && visit.locator && visit.note);
+  for(const event of time.geography.events) assert.match(time.geography.sources[event.refs.at(-1)],/^Daniel Polansky, /);
+  assert.ok(time.geography.tracks.length>=3 && time.geography.links.length>=4);
+  assert.ok(time.geography.events.length>=28 && time.books[0].routes.length>=5);
   assert.deepEqual(time.books[0].routes[0].stops, time.geography.events.map(e=>e.name));
 }
 
@@ -61,6 +91,14 @@ describe("Low Town · Warden’s errands", () => {
     assert.match(marks.child.note,/identification open/);
     assert.equal(marks.possible.line,"dashed");
     assert.match(marks.grate.note,/Nothing traces an outlet/);
+  });
+
+  test("The search and district descriptions stop at their insets", () => {
+    const extra=walk.books[0].routes.slice(1);
+    const search=extra.find(r=>r.visits[0].id==="search/home");
+    assert.deepEqual(search.stops,["Outside Tara’s home","Fishermen’s guild","Church of Prachetas","Guards","Door to door","Wells"]);
+    assert.ok(!extra.some(r=>r.stops.includes("Mac’s wall") && r.stops.includes("Food stand")));
+    assert.ok(events.sightings.t < events.missing.t && events.sightings.order > events.warning.order);
   });
 
   test("The question at breakfast brings back a disappearance three days earlier", () => {
@@ -103,6 +141,16 @@ describe("The Soft Touch · A visitor’s return", () => {
     assert.match(marks.name.note,/answer to one of McCourt’s men/);
   });
 
+  test("The inset separates the rival parties from the walk to the tower", () => {
+    const routes=walk.books[0].routes;
+    const eyal=routes.find(r=>r.visits[0].id==="eyal/entry");
+    const y=walk.geography.panels.y[0];
+    assert.equal(eyal.stops.at(-1),eyal.stops[0]);
+    assert.ok(eyal.stops.every(s=>walk.places.settlements[s][1]>y));
+    assert.ok(events.root.order<events.three.order && events.cane.order<events.arm.order);
+    assert.ok(events.arm.order<events.whistles.order && events.whistles.order<events.kneel.order);
+  });
+
   test("His lost smile precedes the introduction and the first frown follows the fight", () => {
     assert.equal(visits["girl/court"].links[1].hash,"#low-town-return-timeline?event=ring");
     const sequence = ["touch","ring","name","three","clash","kneel","frown"].map(k=>events[k].t);
@@ -117,12 +165,15 @@ const { loadReader, checkRoute } = require("./reader-route");
 
 function checkSample(title, rooms, time, board, kin) {
   checkReading(title,rooms,time,board);
+  checkTours(kin);
+  assert.ok(kin.books[0].routes.length>=4);
   elevationWater(rooms);
   const g = kin.geography;
   assert.equal(kin.title, title);
   assert.deepEqual(g.sources, board.geography.sources);
   for (const row of [...g.nodes,...g.vignettes]) {
-    assert.deepEqual(row.refs,[0]);
+    assert.equal(row.refs[0],0);
+    checkSources(g.sources,row.refs);
     assert.match(row.locator,/^Chapter [123] ¶/);
     assert.ok(row.note);
   }
@@ -148,6 +199,13 @@ describe("Tomorrow, the Killing · Edwin’s request", () => {
     assert.ok(events.refusal.t < events.offer.t && events.offer.t < events.murder.t);
     checkRoute(loadReader(),board,visits["offer/handle"].links[0].hash,"listen");
     checkRoute(loadReader(),time,visits["offer/handle"].links[1].hash,"row");
+  });
+
+  test("The rout comes last in the sample and before the pension in story time", () => {
+    assert.ok(events.pension.order<events.training.order && events.retreat.t<events.found.t);
+    assert.ok(events.hex.t<events.alone.t && events.alone.t<events.retreat.t);
+    assert.deepEqual(kin.geography.unions.map(u=>u.partners),[["adolphus","adeline"]]);
+    assert.ok(kin.geography.edges.some(e=>e.from==="hroudland" && e.to==="roussel" && e.label==="Restrains"));
   });
 
   test("Two Rhaines share a name and only Edwin is shown as Roland’s parent", () => {
@@ -179,9 +237,17 @@ describe("She Who Waits · Two red disks", () => {
     checkRoute(loadReader(),time,visits["tin/professor"].links[1].hash,"plague");
   });
 
+  test("The rounds visit Mazzie before the Professor and the return to Adolphus", () => {
+    assert.deepEqual(kin.geography.unions.map(u=>u.partners),[["gertrude","reinhardt"]]);
+    assert.ok(events.purser.t<events.lesson.t && events.decline.t<events.canal.t);
+    assert.ok(events.purse.t<events.return.t && events.return.t<events.trenches.t);
+    assert.match(events.trenches.locator,/^Chapter 4 ¶/);
+    assert.ok(kin.geography.edges.some(e=>e.from==="professor" && e.to==="warden" && e.kind==="bond"));
+  });
+
   test("Family, guardianship and teaching remain distinct", () => {
     const { edges } = kin.geography;
-    assert.deepEqual(edges.filter(e=>e.kind==="parent").map(e=>e.to),["sarah","sarah"]);
+    assert.deepEqual(edges.filter(e=>e.kind==="parent").map(e=>e.to),["sarah","sarah","warden"]);
     assert.deepEqual(edges.filter(e=>e.to==="wren").map(e=>[e.kind,e.label]),
       [["bond","Guardian"],["bond","Teaches"]]);
     checkRoute(loadReader(),kin,"#low-town-tin-kin?node=wren","wren");

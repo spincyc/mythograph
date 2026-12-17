@@ -108,3 +108,20 @@ test("a short-story reduction needs evidence for exactly one complete story belo
   assert.throws(() => attempt({}, ["tale", "sequel"]), /Invalid short-story/);
   assert.throws(() => attempt({}, ["tale"], 2), /Invalid short-story/);
 });
+
+test("known reading gaps keep even a well-populated sample open for review", () => {
+  const { coverage, classify } = require("../tools/depth");
+  const table = "## Open narrative coverage\n| Sheets | Missing |\n| --- | --- |\n| `sample`, `map` | Chapter 2 onward |";
+  const ids = new Set(["sample", "map"]);
+  const gaps = coverage(table, ids);
+  const metrics = { spec: 72, sources: 9, dirBytes: 60000 };
+  const result = evaluate(metrics, floors("diagram:board"));
+  result.failed.push("reading access: " + gaps.get("sample"));
+  const row = { chart: "diagram", archetype: "diagram:board", weak: [], metrics };
+  const recorded = classify(row, "new", { p10: 17006, p25: 23148 }, result);
+  assert.equal(recorded.depthScore, 1);
+  assert.equal(recorded.status, "thin");
+  assert.deepEqual(recorded.deficits, ["reading access: Chapter 2 onward"]);
+  assert.throws(() => coverage(table, new Set(["map"])), /Unknown/);
+  assert.throws(() => coverage(table.replace("`map`", "`sample`"), ids), /repeated/);
+});

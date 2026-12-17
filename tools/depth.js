@@ -251,6 +251,24 @@ function report(rows) {
     [name, { sheets: items.length, ...medians(items) }]));
 }
 
+// A chapter can contain dozens of scenes. Keep known gaps open even when
+// those scenes are enough to satisfy the numeric checks.
+function coverage(text, ids) {
+  const table = text.split("## Open narrative coverage")[1]?.split(/\n## /)[0];
+  if (!table) throw Error("Missing open narrative coverage section");
+  const gaps = new Map();
+  for (const row of table.split("\n").filter(line => line.startsWith("|")).slice(2)) {
+    const cells = row.split("|").map(s => s.trim());
+    if (cells.length !== 4 || !cells[2]) throw Error("Invalid coverage row " + row);
+    for (const key of cells[1].split(/,\s*/)) {
+      const id = /^`([a-z0-9-]+)`$/.exec(key)?.[1];
+      if (!ids.has(id) || gaps.has(id)) throw Error("Unknown or repeated coverage entry " + key);
+      gaps.set(id, cells[2]);
+    }
+  }
+  return gaps;
+}
+
 function classify(row, origin, limits, result, exception = false) {
   const { chart, archetype, metrics: m, weak } = row;
   const { failed, missing, depthScore } = result;
@@ -273,6 +291,10 @@ function audit(model, data = path.dirname(defaultSpec), baseline = read(referenc
   const { worlds, works } = model;
   const { groups, owner } = owners(works, data);
   const byGroup = Object.groupBy(worlds, owner);
+  const access = path.resolve(data, "../research/volume-review/reading-access.md");
+  // A data-only historical export does not have the later reading notes.
+  const gaps = data === path.dirname(defaultSpec) || fs.existsSync(access) ?
+    coverage(fs.readFileSync(access, "utf8"), new Set(worlds.map(w => w.id))) : new Map();
   const orig = new Set(baseline.sheets.map(r => r.sheet));
   if (orig.size !== 288 || baseline.revision !== original) throw Error("Invalid reference population");
   const thresholdsByFamily = thresholds(baseline.sheets);
@@ -287,6 +309,7 @@ function audit(model, data = path.dirname(defaultSpec), baseline = read(referenc
     const result = evaluate(m, required);
     const { failed } = result;
     failed.push(...integrity(w, m, required));
+    if (gaps.has(sheet)) failed.push("reading access: " + gaps.get(sheet));
     // A volume-wide title may have a much narrower reading than the count implies.
     if (sheet === "war-and-peace-roads") {
       const visits = w.books.flatMap(b => b.routes.flatMap(r => r.visits || []));
@@ -332,4 +355,4 @@ if (require.main === module) {
     if (!values.write && !values.check && (pass !== sheets || result.plates.length)) process.exitCode = 1;
   }
 }
-module.exports = { audit, checkNewMap, classify, evaluate, floors, integrity, storyFloors, measure, medians, report, summary, format, thresholds, pct, family };
+module.exports = { audit, checkNewMap, classify, coverage, evaluate, floors, integrity, storyFloors, measure, medians, report, summary, format, thresholds, pct, family };

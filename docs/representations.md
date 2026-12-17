@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,135 events and 1142 links each have a locator and at least one source. The 77 genealogies have 1779 cards and 659 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4465 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,276 events and 1170 links each have a locator and at least one source. The 77 genealogies have 1791 cards and 659 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4485 indexed stops.
 
 <!-- /guide -->
 
@@ -134,8 +134,8 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Culture · Fellow travellers | [chronicle · 15](../data/culture-timeline/geography.json) | — | [board · Who takes whom?](../data/culture-companions/map.json) | — |
 | The Dandelion Dynasty | [chronicle · 20](../data/dandelion-dynasty-timeline/geography.json) | [12 / 3 / 2](../data/dandelion-dynasty-kin/geography.json) | [board · Between the verses](../data/dandelion-dynasty-voices/map.json) | — |
 | Don Quixote | [chronicle · 25](../data/don-quixote-timeline/geography.json) | — | [itinerary · How long can a knight stay?](../data/don-quixote-itinerary/map.json) | — |
-| The Big U | [chronicle · 12](../data/early-novels-timeline/geography.json) | — | [board · Eight towers divided](../data/early-novels-towers/map.json) | — |
-| Zodiac | [warp · narrative · 17](../data/early-novels-zodiac-timeline/geography.json) | — | [board · One envelope](../data/early-novels-zodiac-press/map.json) | — |
+| The Big U | [chronicle · 44](../data/early-novels-timeline/geography.json) | — | [board · Eight towers divided](../data/early-novels-towers/map.json) | — |
+| Zodiac | [warp · narrative · 59](../data/early-novels-zodiac-timeline/geography.json) | — | [board · One envelope](../data/early-novels-zodiac-press/map.json) | — |
 | Echoes of the Fall | [chronicle · 23](../data/echoes-of-the-fall-timeline/geography.json) | [8 / 0 / 5](../data/echoes-of-the-fall-kin/geography.json) | [board · A title and a debt](../data/echoes-of-the-fall-steps/map.json) | — |
 | Around the World in Eighty Days | [chronicle · 28](../data/eighty-days-timeline/geography.json) | — | [itinerary · Two messages for Fogg](../data/eighty-days-itinerary/map.json) | — |
 | Elder Race | [chronicle · 23](../data/elder-race-timeline/geography.json) | — | [board · Who hears?](../data/elder-race-voices/map.json) | — |
@@ -156,8 +156,8 @@ The last column preserves additional visual questions for each work. Empty cells
 | Kebra Nagast | [chronicle · 32](../data/kebra-nagast-timeline/geography.json) | — | [board · What Zadok lifts](../data/kebra-nagast/map.json) | — |
 | The Library Trilogy | [chronicle · 19](../data/library-trilogy-timeline/geography.json) | [16 / 0 / 14](../data/library-trilogy-kin/geography.json) | [board · What can they tell?](../data/library-trilogy-witnesses/map.json) | — |
 | The Locked Tomb | [chronicle · 25](../data/locked-tomb-timeline/geography.json) | — | [board · Whose hands?](../data/locked-tomb-voices/map.json) | — |
-| The Soft Touch | [chronicle · 17](../data/low-town-return-timeline/geography.json) | — | [board · Before the frown](../data/low-town-return-face/map.json) | — |
-| Low Town | [warp · narrative · 14](../data/low-town-timeline/geography.json) | — | [board · An alley and a name](../data/low-town-alleys/map.json) | — |
+| The Soft Touch | [chronicle · 32](../data/low-town-return-timeline/geography.json) | — | [board · Before the frown](../data/low-town-return-face/map.json) | — |
+| Low Town | [warp · narrative · 29](../data/low-town-timeline/geography.json) | — | [board · An alley and a name](../data/low-town-alleys/map.json) | — |
 | The Lusiads | [warp · narrative · 22](../data/lusiads-timeline/geography.json) | — | [itinerary · Who goes ashore?](../data/lusiads-itinerary/map.json) | — |
 | The Four Branches of the Mabinogi | [chronicle · 28](../data/mabinogion-timeline/geography.json) | [13 / 4 / 6](../data/mabinogion-kin/geography.json) | [board · One child, two names](../data/mabinogion/map.json) | — |
 | Le Morte d’Arthur | [braid · 25](../data/malory-timeline/geography.json) | [8 / 0 / 9](../data/malory-kin/geography.json) | [board · The books at Salisbury](../data/malory/map.json) | — |
@@ -215,8 +215,8 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Hyena and the Hawk | [chronicle · 21](../data/echoes-of-the-fall-basin-timeline/geography.json) | [4 / 0 / 3](../data/echoes-of-the-fall-basin-kin/geography.json) | [board · Two farewells](../data/echoes-of-the-fall-basin-farewells/map.json) | — |
 | The Expert System | [chronicle · 27](../data/expert-system-timeline/geography.json) | — | [board · Who belongs?](../data/expert-system/map.json) | — |
 | Salvation’s Child | [chronicle · 19](../data/final-architecture-child-timeline/geography.json) | — | [board · One page turn](../data/final-architecture-child/map.json) | — |
-| Tomorrow, the Killing | [warp · narrative · 14](../data/low-town-locket-timeline/geography.json) | [9 / 0 / 9](../data/low-town-locket-kin/geography.json) | [board · A promise withheld](../data/low-town-locket/map.json) | — |
-| She Who Waits | [chronicle · 16](../data/low-town-tin-timeline/geography.json) | [6 / 0 / 4](../data/low-town-tin-kin/geography.json) | [board · A name for the disks](../data/low-town-tin/map.json) | — |
+| Tomorrow, the Killing | [warp · narrative · 32](../data/low-town-locket-timeline/geography.json) | [13 / 1 / 15](../data/low-town-locket-kin/geography.json) | [board · A promise withheld](../data/low-town-locket/map.json) | — |
+| She Who Waits | [chronicle · 35](../data/low-town-tin-timeline/geography.json) | [14 / 1 / 14](../data/low-town-tin-kin/geography.json) | [board · A name for the disks](../data/low-town-tin/map.json) | — |
 | Days of Shattered Faith | [chronicle · 16](../data/tyrant-philosophers-gate-timeline/geography.json) | — | [board · The cost of help](../data/tyrant-philosophers-gate-pay/map.json) | — |
 | Lives of Bitter Rain | [chronicle · 16](../data/tyrant-philosophers-window-timeline/geography.json) | — | — | — |
 | Middlemarch | — | [45 / 14 / 16](../data/middlemarch/geography.json) | — | — |

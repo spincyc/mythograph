@@ -1,6 +1,14 @@
 {
   "title": "Tomorrow, the Killing",
-  "sources": ["https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub"],
+  "sources": [
+    "https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶2–24 · the drawing room, Botha and the study",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶48–65 · opening the locket",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶81–97 · the offer at the brass handle and the way out",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 2 ¶¶1–26 · three visitors at the Earl",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 2 ¶¶27–49 · the partners disagree over the pension",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 3 ¶¶1–35 · the first battle and the retreat"
+  ],
   "routes": [
     {
       "name": "Warden",
@@ -12,7 +20,7 @@
           "label": "Yesterday’s letter",
           "locator": "Chapter 1 ¶¶2–8 · in the heat",
           "note": "A summons signed by Edwin Montgomery brought Warden north. He waits under Botha’s eye. The drought in Low Town seems to him a mere inconvenience up here.",
-          "refs": [0]
+          "refs": [0, 1]
         },
         {
           "id": "offer/desk",
@@ -20,7 +28,7 @@
           "label": "Gold across the desk",
           "locator": "Chapter 1 ¶¶20–24, 48–57 · the study",
           "note": "Edwin sits across from Warden and gives him a miniature to examine. His daughter has been missing for two days. He thinks she left of her own will.",
-          "refs": [0],
+          "refs": [0, 2],
           "links": [
             { "label": "Rhaine’s portrait", "hash": "#low-town-locket?item=portrait" }
           ]
@@ -31,7 +39,7 @@
           "label": "A hand on the door",
           "locator": "Chapter 1 ¶¶87–96 · about to leave",
           "note": "Warden has refused. At the handle a remembered face stops him. He offers to listen for news. Edwin presses the locket into his hand.",
-          "refs": [0],
+          "refs": [0, 3],
           "links": [
             { "label": "What he offers", "hash": "#low-town-locket?item=listen" },
             { "label": "The quarrel", "hash": "#low-town-locket-timeline?event=row" }
@@ -43,7 +51,7 @@
           "label": "Past Botha",
           "locator": "Chapter 1 ¶97 · leaving",
           "note": "Warden passes Botha again and takes the long hall to the front room.",
-          "refs": [0]
+          "refs": [0, 3]
         },
         {
           "id": "offer/street",
@@ -51,7 +59,7 @@
           "label": "Into the sun",
           "locator": "Chapter 1 ¶97 · the street",
           "note": "He steps outside wishing he could undo the last few minutes.",
-          "refs": [0]
+          "refs": [0, 3]
         },
         {
           "id": "offer/earl",
@@ -59,7 +67,7 @@
           "label": "An empty room",
           "locator": "Chapter 2 ¶¶1–3 · the return",
           "note": "Low Town feels hotter still. Inside the cool common room the tables and counter stand unattended.",
-          "refs": [0]
+          "refs": [0, 4]
         },
         {
           "id": "offer/association",
@@ -67,7 +75,7 @@
           "label": "Three visitors",
           "locator": "Chapter 2 ¶¶3–11, 25–29, 37–43 · behind the counter",
           "note": "The three men are here for Adolphus. When they leave he defends Roland, founder of the Veterans’ Association, and objects to taxing the pension.",
-          "refs": [0],
+          "refs": [0, 5],
           "links": [
             { "label": "The pension", "hash": "#low-town-locket-timeline?event=pension" }
           ]
@@ -78,7 +86,7 @@
           "label": "Out of the suit",
           "locator": "Chapter 2 ¶49 · narrow stair",
           "note": "The clothes he wore for the general come off upstairs. He goes back out in his usual clothes.",
-          "refs": [0]
+          "refs": [0, 5]
         }
       ],
       "stops": [
@@ -86,8 +94,526 @@
         "Warden’s room"
       ],
       "note": "Chapters 1–2 · Warden hears Roland’s name at the general’s house and again at the Earl.",
-      "refs": [0]
+      "refs": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "name": "Botha admits a visitor",
+      "major": true,
+      "visits": [
+        {
+          "id": "botha/wait",
+          "place": "Drawing room",
+          "label": "A familiar face",
+          "locator": "Chapter 1 ¶¶6–7",
+          "note": "From his chair Warden recognizes a man he remembers meeting just twice. The glare he gets seems excessive for so slight an acquaintance.",
+          "refs": [0]
+        },
+        {
+          "id": "botha/botha",
+          "place": "Botha’s post",
+          "label": "No refreshments",
+          "locator": "Chapter 1 ¶¶8–14",
+          "note": "From his post Botha disputes that Warden even qualifies as a guest. An appeal to family hospitality gets the visitor nowhere.",
+          "refs": [0]
+        },
+        {
+          "id": "botha/inside",
+          "place": "Study entrance",
+          "label": "The bell",
+          "locator": "Chapter 1 ¶15",
+          "note": "A sound from the other side sends Botha into the room.",
+          "refs": [0]
+        },
+        {
+          "id": "botha/botha-again",
+          "place": "Botha’s post",
+          "label": "A gesture",
+          "locator": "Chapter 1 ¶15",
+          "note": "He comes back out after a moment and waves Warden over.",
+          "refs": [0]
+        },
+        {
+          "id": "botha/frame",
+          "place": "Door frame",
+          "label": "A promise to repay",
+          "locator": "Chapter 1 ¶¶16–19",
+          "note": "A joke about a tip leaves both men squeezed in the doorway. Warden takes the suggestion of compensation seriously enough to stop.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "botha/handle",
+          "place": "Brass handle",
+          "label": "The door closes",
+          "locator": "Chapter 1 ¶24",
+          "note": "Botha closes the door after Warden enters. Only then do the two men at the desk begin to speak.",
+          "refs": [0]
+        }
+      ],
+      "stops": ["Drawing room", "Botha’s post", "Study entrance", "Botha’s post", "Door frame", "Brass handle"],
+      "note": "Botha alone moves freely across the threshold. Watch him decide what sort of welcome the caller deserves.",
+      "refs": [0, 1]
+    },
+    {
+      "name": "The general’s study",
+      "major": true,
+      "visits": [
+        {
+          "id": "desk/inside",
+          "place": "Study entrance",
+          "label": "A first impression",
+          "locator": "Chapter 1 ¶¶19–20",
+          "note": "From the door the eye goes to the expensive furnishings. Warden thinks the general could easily have afforded greater splendour.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "desk/books",
+          "place": "Bookshelves",
+          "label": "Leather and ebony",
+          "locator": "Chapter 1 ¶20",
+          "note": "Shelves reach into the corners. Warden puts a Low Town property value on what he sees in the room.",
+          "refs": [0]
+        },
+        {
+          "id": "desk/fire",
+          "place": "Cold fireplace",
+          "label": "A fireplace in a drought",
+          "locator": "Chapter 1 ¶¶2, 20",
+          "note": "Most of the back wall belongs to a stone fireplace. Even the memory of heat is oppressive today.",
+          "refs": [0]
+        },
+        {
+          "id": "desk/general",
+          "place": "General’s chair",
+          "label": "An old acquaintance",
+          "locator": "Chapter 1 ¶¶21–23",
+          "note": "The man behind the desk recalls a first winter in Nestria. Warden remembers him walking the line with just an adjutant.",
+          "refs": [0]
+        },
+        {
+          "id": "desk/seat",
+          "place": "Visitor’s chair",
+          "label": "Across from Edwin",
+          "locator": "Chapter 1 ¶¶24–31",
+          "note": "Warden waves the general back into his chair and takes the opposite seat. An offer of coffee brings Botha’s service back into the conversation.",
+          "refs": [0]
+        },
+        {
+          "id": "desk/desk",
+          "place": "The desk",
+          "label": "A request for business",
+          "locator": "Chapter 1 ¶¶34–48",
+          "note": "Family questions and talk of the weather get them nowhere. Warden asks what the general wants done.",
+          "refs": [0]
+        },
+        {
+          "id": "desk/window",
+          "place": "Study window",
+          "label": "Avoiding a face",
+          "locator": "Chapter 1 ¶¶81–84",
+          "note": "When Edwin speaks of Roland’s devotion to Rhaine, Warden looks at the dusty window behind him.",
+          "refs": [0]
+        },
+        {
+          "id": "desk/seat-again",
+          "place": "Visitor’s chair",
+          "label": "Getting up",
+          "locator": "Chapter 1 ¶¶87–91",
+          "note": "Warden refuses the search and rises from the sticky leather seat after a last assurance about his memories of the family.",
+          "refs": [0]
+        },
+        {
+          "id": "desk/handle",
+          "place": "Brass handle",
+          "label": "One hand on the brass",
+          "locator": "Chapter 1 ¶¶92–93",
+          "note": "Only now does a face come back to him. He stops long enough to offer to listen for news.",
+          "refs": [0],
+          "links": [
+            { "label": "The face he remembers", "hash": "#low-town-locket?item=eyes" }
+          ]
+        }
+      ],
+      "stops": [
+        "Study entrance", "Bookshelves", "Cold fireplace", "General’s chair", "Visitor’s chair", "The desk",
+        "Study window", "Visitor’s chair", "Brass handle"
+      ],
+      "note": "Follow Warden’s gaze through the furnishings, across the desk and finally out of the family conversation.",
+      "refs": [0, 1]
+    },
+    {
+      "name": "The locket’s two crossings",
+      "major": true,
+      "visits": [
+        {
+          "id": "gold/drawer",
+          "place": "Drawer",
+          "label": "At the bottom",
+          "locator": "Chapter 1 ¶48",
+          "note": "Edwin studies his visitor before reaching down into a drawer for an object.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "gold/desk",
+          "place": "The desk",
+          "label": "The first transfer",
+          "locator": "Chapter 1 ¶49",
+          "note": "He slides it across the desk while explaining how his daughter got her name.",
+          "refs": [0]
+        },
+        {
+          "id": "gold/seat",
+          "place": "Visitor’s chair",
+          "label": "The catch opens",
+          "locator": "Chapter 1 ¶¶50–51",
+          "note": "In his hand Warden finds a tiny oil portrait. It is hard to see a likeness to the old man beyond the blue eyes.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "gold/case",
+          "place": "Locket",
+          "label": "A trace of hair",
+          "locator": "Chapter 1 ¶¶51, 92",
+          "note": "The red of the painted hair stays with him. At the door it will connect the woman in the locket with the man he remembers.",
+          "refs": [0]
+        },
+        {
+          "id": "gold/desk-again",
+          "place": "The desk",
+          "label": "Left lying",
+          "locator": "Chapter 1 ¶92",
+          "note": "When his hand reaches the door the miniature is still on the table. The passage gives no instant for when he put it down.",
+          "refs": [0]
+        },
+        {
+          "id": "gold/general",
+          "place": "General’s chair",
+          "label": "A sudden movement",
+          "locator": "Chapter 1 ¶¶93–94",
+          "note": "The offer of a listening ear sends Edwin to his feet. He covers the space to his departing guest almost at a run.",
+          "refs": [0]
+        },
+        {
+          "id": "gold/handle",
+          "place": "Brass handle",
+          "label": "The second transfer",
+          "locator": "Chapter 1 ¶¶94–96",
+          "note": "Edwin presses the locket into Warden’s hand with an offer of money. The question about the quarrel follows.",
+          "refs": [0],
+          "links": [
+            { "label": "What goes with the locket", "hash": "#low-town-locket?item=hand" }
+          ]
+        }
+      ],
+      "stops": ["Drawer", "The desk", "Visitor’s chair", "Locket", "The desk", "General’s chair", "Brass handle"],
+      "note": "Follow the object from concealment to a second transfer. The last crossing takes Edwin himself away from the desk.",
+      "refs": [0, 2]
+    },
+    {
+      "name": "From the quarrel to the counter",
+      "major": true,
+      "visits": [
+        {
+          "id": "leave/handle",
+          "place": "Brass handle",
+          "label": "The last answer",
+          "locator": "Chapter 1 ¶¶95–96",
+          "note": "At the point of leaving Warden learns that the family quarrel concerned the circumstances of Roland’s death.",
+          "refs": [0]
+        },
+        {
+          "id": "leave/wait",
+          "place": "Drawing room",
+          "label": "Through the parlour",
+          "locator": "Chapter 1 ¶97",
+          "note": "The narration calls this room the parlour on the way out. Botha’s presence places the visitor back where he waited.",
+          "refs": [0]
+        },
+        {
+          "id": "leave/hall",
+          "place": "Long hall",
+          "label": "Past Botha",
+          "locator": "Chapter 1 ¶97",
+          "note": "The servant has another scowl for him. Warden goes straight along the hall in silence.",
+          "refs": [0]
+        },
+        {
+          "id": "leave/front",
+          "place": "Front room",
+          "label": "One more room",
+          "locator": "Chapter 1 ¶97",
+          "note": "The hall leads through a front room before he reaches the gilded door.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "leave/exit",
+          "place": "Gilded door",
+          "label": "A wish to undo the visit",
+          "locator": "Chapter 1 ¶97",
+          "note": "By the time he steps out into the sun he wants the last five minutes back.",
+          "refs": [0]
+        },
+        {
+          "id": "leave/earl",
+          "place": "Staggering Earl",
+          "label": "A different heat",
+          "locator": "Chapter 2 ¶¶1–2",
+          "note": "The street journey receives little space. A coin to a woman in the heat precedes his relief at reaching the cool bar.",
+          "refs": [0]
+        },
+        {
+          "id": "leave/tables",
+          "place": "Rough tables",
+          "label": "An unattended business",
+          "locator": "Chapter 2 ¶3",
+          "note": "He expects a drink. Neither his partner nor Adeline is out front among the rows of tables.",
+          "refs": [0]
+        },
+        {
+          "id": "leave/counter",
+          "place": "Long counter",
+          "label": "Following voices",
+          "locator": "Chapter 2 ¶3",
+          "note": "Sounds from behind the counter send him past the point where he expected to be served.",
+          "refs": [0]
+        },
+        {
+          "id": "leave/back",
+          "place": "Back room",
+          "label": "Unexpected company",
+          "locator": "Chapter 2 ¶¶4–5",
+          "note": "Adolphus is laughing in the middle of a group of three men. Recognition changes Warden’s mood.",
+          "refs": [0]
+        }
+      ],
+      "stops": [
+        "Brass handle", "Drawing room", "Long hall", "Front room", "Gilded door", "Staggering Earl", "Rough tables",
+        "Long counter", "Back room"
+      ],
+      "note": "Reconstruct the one itinerary the chapter gives in small steps. The long way back to Low Town remains a gap.",
+      "refs": [0, 3]
+    },
+    {
+      "name": "The three visitors",
+      "major": true,
+      "visits": [
+        {
+          "id": "visitors/chief",
+          "place": "Adolphus",
+          "label": "The host",
+          "locator": "Chapter 2 ¶¶4–5",
+          "note": "Adolphus dominates the gathering in size and good humour. Warden takes a moment to recognize the others.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "visitors/nod",
+          "place": "Hroudland",
+          "label": "A hand held out",
+          "locator": "Chapter 2 ¶¶6–8",
+          "note": "Hroudland has to withdraw a proffered hand. He speaks of neglected veterans as brothers.",
+          "refs": [0]
+        },
+        {
+          "id": "visitors/sword",
+          "place": "Roussel",
+          "label": "The man to watch",
+          "locator": "Chapter 2 ¶¶9–10",
+          "note": "The senior officer has rank on his side. Warden doubts it would count for much if Roussel wanted to hurt somebody.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "visitors/smile",
+          "place": "Rabbit",
+          "label": "A joke about a wife",
+          "locator": "Chapter 2 ¶¶11–16",
+          "note": "Rabbit comments on the suit and gets a story about his own wife in return. He laughs because he has never married.",
+          "refs": [0]
+        },
+        {
+          "id": "visitors/sword-again",
+          "place": "Roussel",
+          "label": "A hand on steel",
+          "locator": "Chapter 2 ¶¶16–20",
+          "note": "Roussel is already on edge. When Warden denies the men have anything in common his hand tightens on his sword.",
+          "refs": [0]
+        },
+        {
+          "id": "visitors/nod-again",
+          "place": "Hroudland",
+          "label": "No need to look",
+          "locator": "Chapter 2 ¶¶21–24",
+          "note": "Hroudland checks the impulse without turning. He presses the Association’s case until Warden flips him a copper.",
+          "refs": [0]
+        },
+        {
+          "id": "visitors/chief-again",
+          "place": "Adolphus",
+          "label": "The invitation",
+          "locator": "Chapter 2 ¶25",
+          "note": "Hroudland tells Warden who he really came to see. The man he calls the Hero of Aunis is welcome at a meeting.",
+          "refs": [0]
+        },
+        {
+          "id": "visitors/back",
+          "place": "Back room",
+          "label": "Three depart together",
+          "locator": "Chapter 2 ¶26",
+          "note": "Hroudland signals and the two men follow him out. The account supplies no route beyond the meeting.",
+          "refs": [0]
+        }
+      ],
+      "stops": ["Adolphus", "Hroudland", "Roussel", "Rabbit", "Roussel", "Hroudland", "Adolphus", "Back room"],
+      "note": "Follow the shifts of attention among Hroudland’s party. They are already together in the private area when Warden finds them.",
+      "refs": [0, 4]
+    },
+    {
+      "name": "When the party has gone",
+      "major": true,
+      "visits": [
+        {
+          "id": "partners/back",
+          "place": "Back room",
+          "label": "A cigarette at last",
+          "locator": "Chapter 2 ¶27",
+          "note": "Warden rolls the cigarette he wanted at the general’s. Left alone with him, his partner looks worried.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "partners/chief",
+          "place": "Adolphus",
+          "label": "What the visitors wanted",
+          "locator": "Chapter 2 ¶¶28–35",
+          "note": "Adolphus says they asked about the bill. It seems enough to him that they were soldiers too.",
+          "refs": [0]
+        },
+        {
+          "id": "partners/back-again",
+          "place": "Back room",
+          "label": "A name in dispute",
+          "locator": "Chapter 2 ¶¶36–39",
+          "note": "Warden asks his partner what happened the last time the Association had power. In reply he hears Roland defended by name.",
+          "refs": [0]
+        },
+        {
+          "id": "partners/chief-again",
+          "place": "Adolphus",
+          "label": "A soldier’s entitlement",
+          "locator": "Chapter 2 ¶¶40–45",
+          "note": "Adolphus objects to the tax on pensions. Warden remembers a benefit he usually leaves unclaimed.",
+          "refs": [0]
+        },
+        {
+          "id": "partners/foot",
+          "place": "Foot of the stairs",
+          "label": "Leaving a mess",
+          "locator": "Chapter 2 ¶¶46–49",
+          "note": "A warning about the Association and a cigarette ground into the floor finish the exchange. Warden heads upstairs.",
+          "refs": [0]
+        },
+        {
+          "id": "partners/stairs",
+          "place": "Warden’s room",
+          "label": "Out of the suit",
+          "locator": "Chapter 2 ¶49",
+          "note": "He changes out of his dress clothes in his room and takes pixie’s breath.",
+          "refs": [0]
+        },
+        {
+          "id": "partners/door",
+          "place": "Bar door",
+          "label": "Back to work",
+          "locator": "Chapter 2 ¶49",
+          "note": "He heads out into the street again. The way down and choice of exit are schematic.",
+          "refs": [0]
+        }
+      ],
+      "stops": ["Back room", "Adolphus", "Back room", "Adolphus", "Foot of the stairs", "Warden’s room", "Bar door"],
+      "note": "Follow the argument from the visitors’ departure to Warden’s change of clothes. The two partners disagree about what soldiers owe one another.",
+      "refs": [0, 5]
+    },
+    {
+      "name": "Warden at Beneharnum",
+      "major": true,
+      "visits": [
+        {
+          "id": "pikes/field",
+          "place": "Beneharnum",
+          "label": "Morning muster",
+          "locator": "Chapter 3 ¶¶1–6",
+          "note": "After weeks of transport and drill the private stands in formation. He cannot hear the mounted officer over the guns.",
+          "refs": [0]
+        },
+        {
+          "id": "pikes/line",
+          "place": "Front rank",
+          "label": "Two volunteers",
+          "locator": "Chapter 3 ¶¶7–10",
+          "note": "Adolphus is beside him. Both volunteered for double pay, and Warden also wants to attract the attention of his superiors.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "pikes/ranks",
+          "place": "Five ranks",
+          "label": "Five ranks at their backs",
+          "locator": "Chapter 3 ¶11",
+          "note": "An uneven drumbeat sets the unit moving. The five rows behind the volunteers move in step with them.",
+          "refs": [0]
+        },
+        {
+          "id": "pikes/pike",
+          "place": "Pikes",
+          "label": "Fifty paces",
+          "locator": "Chapter 3 ¶¶14–16",
+          "note": "He makes out a man remarkably like himself on the other side. The rank levels its spears and comes to a halt just out of reach.",
+          "refs": [0]
+        },
+        {
+          "id": "pikes/contact",
+          "place": "First contact",
+          "label": "A push from behind",
+          "locator": "Chapter 3 ¶¶17–21",
+          "note": "The men behind press forward and the two opposing pikes miss. Warden drops his spear for a dirk in the crush.",
+          "refs": [0]
+        },
+        {
+          "id": "pikes/dren",
+          "place": "Dren line",
+          "label": "The line starts to buckle",
+          "locator": "Chapter 3 ¶¶22–25",
+          "note": "Warden gets past a second man. Feeling the line bend he calls for one more push.",
+          "refs": [0]
+        },
+        {
+          "id": "pikes/flash",
+          "place": "Battle hex",
+          "label": "Light without sound",
+          "locator": "Chapter 3 ¶¶26–28",
+          "note": "A battle hex strikes his own side. Screams follow the silent flash. The Dren straighten their line.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "pikes/breach",
+          "place": "Exposed flank",
+          "label": "No support",
+          "locator": "Chapter 3 ¶¶28–31",
+          "note": "When Warden looks up from a third opponent, only Adolphus is still standing with him. His neighbour fights on.",
+          "refs": [0]
+        },
+        {
+          "id": "pikes/withdrawal",
+          "place": "Withdrawal",
+          "label": "Two calls",
+          "locator": "Chapter 3 ¶¶32–35",
+          "note": "Warden catches his comrade’s armour and calls twice. Adolphus nods and they begin to fall back together.",
+          "refs": [0, 6]
+        }
+      ],
+      "stops": [
+        "Beneharnum", "Front rank", "Five ranks", "Pikes", "First contact", "Dren line", "Battle hex",
+        "Exposed flank", "Withdrawal"
+      ],
+      "note": "Read the flashback as a sequence from muster to retreat. The strip gives no bearing, exact deployment or distance for the retreat.",
+      "refs": [0, 6]
     }
   ],
-  "limits": "Hodder & Stoughton ebook sample, chapters 1–2. Count paragraphs after each chapter number. Edwin’s account gives Warden a reason to look in Low Town. Neither man has seen Rhaine there. Two imagined elevations. The furniture and exits follow the chapters. The red lines trace the order of rooms without assigning bearings or lengths."
+  "limits": "Hodder & Stoughton ebook sample, chapters 1–2 and the opening of chapter 3 through the retreat at Beneharnum. Count paragraphs after each chapter number. Edwin’s account gives Warden a reason to look in Low Town. Neither man has seen Rhaine there. Two imagined elevations. The furniture and exits follow the chapters. The red lines trace the order of rooms without assigning bearings or lengths. Some tours follow a conversation or object across the room. The separate strip below shows phases of the battle in chapter 3. The armies, flash and retreat are illustrative and the excerpt breaks off as the men fall back."
 }

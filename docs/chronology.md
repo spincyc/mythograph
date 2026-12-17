@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,135 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,276 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1142 connections, including 200 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1170 connections, including 207 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -86,8 +86,8 @@ The reader’s **Links** view lets you inspect 1142 connections, including 200 j
 | [The Culture · Fellow travellers](#culture) | chronicle | 2 books | 15 | 6 |
 | [The Dandelion Dynasty](#dandelion-dynasty) | chronicle | 4 books | 20 | 9 |
 | [Don Quixote](#don-quixote) | chronicle | 2 parts | 25 | 5 |
-| [The Big U](#early-novels) | chronicle | 1 book | 12 | 5 |
-| [Zodiac](#early-novels-zodiac) | warp · narrative | 1 book | 17 | 0 |
+| [The Big U](#early-novels) | chronicle | 1 book | 44 | 11 |
+| [Zodiac](#early-novels-zodiac) | warp · narrative | 1 book | 59 | 7 |
 | [Echoes of the Fall](#echoes-of-the-fall) | chronicle | 2 books | 23 | 5 |
 | [Around the World in Eighty Days](#eighty-days) | chronicle | 1 book | 28 | 7 |
 | [Elder Race](#elder-race) | chronicle | 2 books | 23 | 7 |
@@ -108,8 +108,8 @@ The reader’s **Links** view lets you inspect 1142 connections, including 200 j
 | [Kebra Nagast](#kebra-nagast) | chronicle | 1 book | 32 | 8 |
 | [The Library Trilogy](#library-trilogy) | chronicle | 3 books | 19 | 5 |
 | [The Locked Tomb](#locked-tomb) | chronicle | 3 books | 25 | 5 |
-| [The Soft Touch](#low-town-return) | chronicle | 1 book | 17 | 4 |
-| [Low Town](#low-town) | warp · narrative | 1 book | 14 | 3 |
+| [The Soft Touch](#low-town-return) | chronicle | 1 book | 32 | 9 |
+| [Low Town](#low-town) | warp · narrative | 1 book | 29 | 5 |
 | [The Lusiads](#lusiads) | warp · narrative | 1 book | 22 | 3 |
 | [The Four Branches of the Mabinogi](#mabinogion) | chronicle | 1 book | 28 | 2 |
 | [Le Morte d’Arthur](#malory) | braid | 1 book | 25 | 5 |
@@ -167,8 +167,8 @@ The reader’s **Links** view lets you inspect 1142 connections, including 200 j
 | [The Hyena and the Hawk](#echoes-of-the-fall-basin) | chronicle | 1 book | 21 | 2 |
 | [The Expert System](#expert-system) | chronicle | 2 books | 27 | 11 |
 | [Salvation’s Child](#final-architecture-child) | chronicle | 1 book | 19 | 2 |
-| [Tomorrow, the Killing](#low-town-locket) | warp · narrative | 1 book | 14 | 3 |
-| [She Who Waits](#low-town-tin) | chronicle | 1 book | 16 | 3 |
+| [Tomorrow, the Killing](#low-town-locket) | warp · narrative | 1 book | 32 | 7 |
+| [She Who Waits](#low-town-tin) | chronicle | 1 book | 35 | 7 |
 | [Days of Shattered Faith](#tyrant-philosophers-gate) | chronicle | 1 book | 16 | 2 |
 | [Lives of Bitter Rain](#tyrant-philosophers-window) | chronicle | 1 book | 16 | 2 |
 
@@ -879,24 +879,24 @@ The positions give the sequence of disclosures. They cannot date the events in F
 <a id="early-novels"></a>
 ## [The Big U](../data/early-novels-timeline/geography.json)
 
-September’s walk opens the sequence. The roof description interrupts the detour. The reader’s index places the prank after finals and the division of the towers much later.
+The scenes follow the order of telling. The February section reports a January resignation and carries the strike through March. The April account looks back to Virgil’s challenge on March 31.
 
-Follow Casimir down to the street, then compare Tar City above him with Virgil’s January encounters below.
+Follow Sarah from E12S to the microphone or descend with Virgil. As students learn to bypass the controls that thwart Casimir, they also learn how to empty the building.
 
-Spacing counts selected passages. The roof description dates no sighting by Casimir. The unofficial transcription leaves the edition uncertain and the index supplies page references for its own copy.
+Spacing counts passages. The roof description dates no sighting by Casimir. The party offers competing explanations for the rats. The narrative gives no continuous route between their habitats.
 
-[Source 1](<https://spl.overdrive.com/media/152631>) · [Source 2](<Neal Stephenson, The Big U (Vintage, 1984), September exterior walk and January tunnel chase; checked against an unofficial English transcription, edition unverified>) · [Source 3](<https://russillosm.com/bigu.html>)
+[Source 1](<https://spl.overdrive.com/media/152631>) · [Source 2](<Neal Stephenson, The Big U (Vintage, 1984), September exterior walk and January tunnel chase; checked against an unofficial English transcription, edition unverified>) · [Source 10](<Neal Stephenson, The Big U (1984) · February section · the strike party and plans for March 31>) · [Source 11](<Neal Stephenson, The Big U (1984) · March 31 · the expedition, the light barrier and the dissection>) · [Source 19](<Neal Stephenson, The Big U (1984) · February · Sarah’s January resignation>) · [Source 20](<Neal Stephenson, The Big U (1984) · April · Virgil’s account of the Worm and Janus>) · [Source 21](<Neal Stephenson, The Big U (1984) · April · the trustees, the switches and Big Wheel>)
 
 <a id="early-novels-zodiac"></a>
 ## [Zodiac](../data/early-novels-zodiac-timeline/geography.json)
 
-The order across the page follows chapter one. Height sorts each scene by its relation to the ride. Points on the same line share a time category and may be far apart.
+Read left to right. Height gives the period being discussed. The lowest band includes all memories earlier than yesterday, including the 1956 photograph. The first mention of New Jersey is a plan.
 
-Trace the lock back to the gate, then follow the messages at Tricia’s desk. The planned return to New Jersey surfaces before the account of the earlier Blue Kills trip.
+Follow the first three drops after New Jersey. The barge takes Taylor back to Alison. A photograph raises a question about old transformers. At Biotronics he puts the two clues together.
 
-The lowest band gathers scenes before yesterday, from the hurricane two days ago to the gate last year. No date fixes the Blue Kills visit relative to the storm. The uppermost point is a plan.
+Grooten’s story appeared a day before the diversion. Its position just below that trip marks a short recollection. The phone book and the abandoned van send Taylor back to his opening day.
 
-[Source 1](<https://groveatlantic.com/book/zodiac/>)
+[Source 1](<https://groveatlantic.com/book/zodiac/>) · [Source 3](<Neal Stephenson, Zodiac (1988) · Chapters 6–8 · the diversion, Tom’s survey and the hardware store>) · [Source 5](<Neal Stephenson, Zodiac (1988) · Chapter 12 · the drilling expedition to Spectacle Island>) · [Source 6](<Neal Stephenson, Zodiac (1988) · Chapters 14–16 · the barge clipping, Tanya’s lab and repeat sampling>) · [Source 8](<Neal Stephenson, Zodiac (1988) · Chapter 20 · the 1956 Globe photograph and the Biotronics meeting>)
 
 <a id="echoes-of-the-fall"></a>
 ## [Echoes of the Fall](../data/echoes-of-the-fall-timeline/geography.json)
@@ -1115,22 +1115,22 @@ Equal steps count selected passages. The River alternatives have no common clock
 <a id="low-town-return"></a>
 ## [The Soft Touch](../data/low-town-return-timeline/geography.json)
 
-Geraldine notices a hostile audience in the alley. She misses the approach of McCourt’s five men. When three of the Unredeemed appear, the narrator tells us she had already noticed them.
+Follow the disclosure of each new danger. The second band of fighters enters the account only when it reaches the court. Geraldine had already caught sight of the men in the alley.
 
-The last part of the walk opens into the courtyard. From the correction about the Crane through the closing of the stranger’s eyes, the action stays by the tower.
+The walkers pass under the high line and continue east towards the canal. The action stays by the tower from the correction through the fight and the closing of the stranger’s eyes.
 
-Read in the order of disclosure. No clock times separate the encounters. We learn of her earlier glimpse when the second party arrives.
+No clock times separate these encounters. The Dren flotilla is due tomorrow. The fifteen years of absence are the visitor’s estimate. The only interval from the last novel comes from the introduction.
 
 [Source 1](<https://www.grimdarkmagazine.com/exclusive-excerpt-the-soft-touch-low-town-3-5-by-daniel-polansky/>)
 
 <a id="low-town"></a>
 ## [Low Town](../data/low-town-timeline/geography.json)
 
-Chapter 1 dates the promise of clean passes a fortnight before breakfast. A question at the bar takes Warden back three days to Tara’s disappearance.
+Warden dates the promise of passes a fortnight before breakfast. The women report about a week of sightings. The question at the bar takes him back three days to Tara’s disappearance.
 
 The afternoon collapses into a few lines. His encounter with Mac and the stop for food have no street between them in the telling.
 
-Each step marks one selected moment. The intervals differ in length. The last alley gives Warden a possible name for the child.
+The plot places reports at the times they reach Warden and the earlier episodes at their approximate beginnings. The guild, church and guard enter in the order listed. Their responses have no relative dates.
 
 [Source 1](<https://www.penguinrandomhouse.com/books/209621/low-town-by-daniel-polansky/9780307743343/>) · [Source 2](<https://www.books-express.ro/low-town/p/fm,9780307743343>)
 
@@ -1736,22 +1736,22 @@ Spacing counts selected moments. The excerpts leave two gaps and give no date fo
 <a id="low-town-locket"></a>
 ## [Tomorrow, the Killing](../data/low-town-locket-timeline/geography.json)
 
-Chapter 1 opens with Warden waiting. The letter came yesterday. Edwin says his daughter has been gone two days. His report of the quarrel sends the telling further back.
+The general’s letter arrived yesterday. His daughter has been missing two days. A quarrel precedes the absence. The next chapter takes the argument about pensions back to the end of the war. Chapter 3 goes further back to the front rank.
 
-Chapter 1 ends in the street. Chapter 2 resumes in Low Town and takes Warden through the empty bar to the voices behind it.
+The trip from Kor’s Heights to Low Town skips the streets in between. The switch from the Earl to Beneharnum is a memory.
 
-The steps show order only. Edwin believes Rhaine left voluntarily. His description of Roland’s death tells us what the quarrel concerned. It leaves the facts of the death open.
+Read relative order, not elapsed years. Placing the battle just after training before the first winter’s meeting with Edwin is an estimate. The excerpt gives no exact dates for either, or for Roland’s death.
 
 [Source 1](<https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub>)
 
 <a id="low-town-tin"></a>
 ## [She Who Waits](../data/low-town-tin-timeline/geography.json)
 
-The order follows disclosure. Karl repeats an alarm near noon in chapter 1. After Wren’s lesson in chapter 2, Warden leaves a bar around dinner time in chapter 3 and visits the Professor.
+The order follows disclosure from a report near noon to the opening of chapter 4. The last exchange sends both men back to their wartime service.
 
-The rounds and Mazzie’s lesson intervene between the flat and the walk north beside the canal. The Professor names possible sellers. No visit to either follows in chapter 3.
+The rounds and Mazzie’s lesson intervene between the flat and the walk north. The Professor names possible sellers. Warden returns to his partner at the Earl without a reported visit to either.
 
-A step is a passage. The two reports about Reinhardt’s daughter have no common clock. A childhood epidemic enters the telling when Warden hears the name of the drug.
+The two reports about Sarah have no shared clock. The plague enters when a drug takes its name. Two earlier cases enter as possible parallels. Warden offers no proof of a common cause.
 
 [Source 1](<https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub>)
 

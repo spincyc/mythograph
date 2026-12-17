@@ -1,37 +1,45 @@
 {
   "chart": "genealogy",
-  "note": "How much can the Professor tell Warden about the two red disks? In one room Warden can only hear about Sarah. In another he asks Wren to leave before talking to Mazzie. Compare the family ties on the left with the work of caring and teaching on the right.",
-  "sources": ["https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub"],
-  "cartouche": [700, 58],
+  "note": "How much can the Professor tell Warden about the two red disks? In one room Warden can only hear about Sarah. In another he asks Wren to leave before talking to Mazzie. Follow the teaching line back through Warden’s own education, then compare the families on the two sides.",
+  "sources": [
+    "https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 1 ¶59 and 2 ¶¶14–39 · the tin’s size and Mazzie’s oversized deck",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 1 ¶¶53–60 · the guards enter and Warden searches the flat",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶50–58 · a drug named for the epidemic",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶59–62 · the cost of one dose",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶63–75 · Truss, Gerald and the mystery of supply",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶76–86 · payment, warning and the return of two objects"
+  ],
+  "cartouche": [700, 54],
   "nodes": [
     {
       "id": "gertrude",
       "name": "Gertrude",
       "epithet": "Mother",
-      "locator": "Chapter 1 ¶¶34, 57 · the living room",
-      "note": "Warden recognizes Gertrude. He remembers having met her only once or twice.",
+      "locator": "Chapter 1 ¶¶34, 47, 57 · the living room",
+      "note": "Warden recognizes Gertrude. He remembers having met her only once or twice. Her last question, as her husband recalls it, was whether he wanted soup for lunch.",
       "refs": [0],
       "house": "flat",
-      "w": 238,
-      "h": 84,
-      "size": 18,
+      "w": 218,
+      "h": 76,
+      "size": 17,
       "major": true,
-      "at": [189, 277],
+      "at": [162, 217],
       "generation": 0
     },
     {
       "id": "reinhardt",
       "name": "Reinhardt",
-      "epithet": "Father",
+      "epithet": "Father and foreman",
       "locator": "Chapter 1 ¶¶15, 45–51 · beside the stool",
-      "note": "Reinhardt says he can remember the killing but cannot say why he did it.",
+      "note": "Reinhardt came from the far north, served in the war and settled near the docks. He says he can remember the killing but cannot say why he did it.",
       "refs": [0],
       "house": "flat",
-      "w": 238,
-      "h": 84,
-      "size": 18,
+      "w": 218,
+      "h": 76,
+      "size": 17,
       "major": true,
-      "at": [521, 277],
+      "at": [447, 217],
       "generation": 0
     },
     {
@@ -39,62 +47,184 @@
       "name": "Sarah",
       "epithet": "At the station",
       "locator": "Chapter 1 ¶¶24–26, 49–51 · two reports",
-      "note": "The lieutenant says the girl is at the station. Reinhardt says Sarah saw him kill her mother.",
+      "note": "The lieutenant says the girl is at the station. Reinhardt says Sarah saw him kill her mother. Her flight has saved her life, if his account of what he would have done next is true.",
       "refs": [0],
       "house": "flat",
-      "w": 238,
-      "h": 84,
-      "size": 18,
+      "w": 218,
+      "h": 76,
+      "size": 17,
       "major": true,
       "solid": true,
-      "at": [355, 558],
+      "at": [162, 405],
+      "generation": 1
+    },
+    {
+      "id": "others",
+      "name": "The other children",
+      "epithet": "Number unknown",
+      "locator": "Chapter 1 ¶¶15, 57 · the growing family",
+      "note": "Warden remembers setting limits on Reinhardt’s purchases out of concern for the children. He identifies Gertrude as their mother. Only Sarah is named or placed during the alarm.",
+      "refs": [0],
+      "house": "flat",
+      "w": 218,
+      "h": 76,
+      "size": 17,
+      "major": true,
+      "at": [447, 405],
+      "generation": 1,
+      "kind": "lineage"
+    },
+    {
+      "id": "karl",
+      "name": "Karl Widdershins",
+      "epithet": "A neighbour",
+      "locator": "Chapter 1 ¶¶7–19 · at the Earl",
+      "note": "The pensioner lives two doors away from the Earl and brings word of a child’s cry. His source is unclear. He leaves before Warden even reaches the guards.",
+      "refs": [0],
+      "house": "alarm",
+      "w": 218,
+      "h": 76,
+      "size": 17,
+      "major": true,
+      "at": [162, 588],
+      "generation": 2
+    },
+    {
+      "id": "haimlin",
+      "name": "Haimlin",
+      "epithet": "Lieutenant",
+      "locator": "Chapter 1 ¶¶22–28, 54–61 · the stairwell",
+      "note": "The lieutenant relays the report about a girl shouting in the streets. Warden remembers his name only after the guards rush in. He stays while his companion withdraws.",
+      "refs": [0, 2],
+      "house": "alarm",
+      "w": 218,
+      "h": 76,
+      "size": 17,
+      "major": true,
+      "at": [447, 588],
+      "generation": 2
+    },
+    {
+      "id": "sister",
+      "name": "Warden’s sister",
+      "epithet": "Lost in the epidemic",
+      "locator": "Chapter 3 ¶57 · a childhood memory",
+      "note": "Warden singles his sister out from the crowd of dead when he hears the name of the new drug. He gives no details about her age or the order in which his family died.",
+      "refs": [0],
+      "house": "loss",
+      "w": 218,
+      "h": 76,
+      "size": 17,
+      "major": true,
+      "at": [716, 217],
+      "generation": 0
+    },
+    {
+      "id": "parents",
+      "name": "Warden’s parents",
+      "epithet": "Lost in the epidemic",
+      "locator": "Chapter 3 ¶57 · the name red fever",
+      "note": "Warden was about five when the fever killed his parents and sister. He remembers the losses together. He gives neither parent a separate name here.",
+      "refs": [0, 3],
+      "house": "loss",
+      "w": 218,
+      "h": 76,
+      "size": 17,
+      "major": true,
+      "at": [980, 217],
+      "generation": 0,
+      "kind": "lineage"
+    },
+    {
+      "id": "professor",
+      "name": "The Professor",
+      "epithet": "Pickpocket",
+      "locator": "Chapter 3 ¶¶34–42, 76–86 · an old pupil",
+      "note": "The Professor trained Warden and many other young thieves. Former pupils still bring him money. Today he returns the pupil’s dagger and, much later, his purse.",
+      "refs": [0, 4, 6],
+      "house": "trade",
+      "w": 218,
+      "h": 76,
+      "size": 17,
+      "major": true,
+      "at": [1244, 217],
+      "generation": 0
+    },
+    {
+      "id": "crane",
+      "name": "Blue Crane",
+      "epithet": "Remembered lore",
+      "locator": "Chapter 2 ¶60 · the question of rank",
+      "note": "Warden learned scraps about the Art from the Crane. He tries to recall the boundary between apprentice and initiate. Mazzie disputes his very premise.",
+      "refs": [0],
+      "house": "trade",
+      "w": 218,
+      "h": 76,
+      "size": 17,
+      "major": true,
+      "at": [716, 405],
       "generation": 1
     },
     {
       "id": "warden",
       "name": "Warden",
       "epithet": "Guardian",
-      "locator": "Chapter 2 ¶¶10–15 · at Mazzie’s",
-      "note": "Warden calls Wren his surrogate child. He cannot give a certain age or ancestry for him.",
-      "refs": [0],
+      "locator": "Chapter 2 ¶¶10–15, 43–48 · at Mazzie’s",
+      "note": "Warden calls Wren his surrogate child. He cannot give a certain age or ancestry for him. He arranged the lessons and now wants to know how close the boy is to mastery.",
+      "refs": [0, 5],
       "house": "lesson",
-      "w": 238,
-      "h": 84,
-      "size": 18,
+      "w": 218,
+      "h": 76,
+      "size": 17,
       "major": true,
-      "at": [879, 277],
-      "generation": 0
+      "at": [980, 405],
+      "generation": 1
     },
     {
-      "id": "mazzie",
-      "name": "Mazzie",
-      "epithet": "Teacher",
-      "locator": "Chapter 2 ¶¶13–14, 47, 53 · the lesson",
-      "note": "Warden arranged the lessons three years ago. Mazzie has also made it known that nobody here is to harm Wren.",
+      "id": "yancey",
+      "name": "Yancey",
+      "epithet": "The Rhymer",
+      "locator": "Chapter 2 ¶¶74–80 · a trusted friend",
+      "note": "Yancey introduced Warden to Mazzie. He knows what Wren can do, a secret Warden guards closely. After Wren leaves, Warden asks for help with the Rhymer’s illness.",
       "refs": [0],
       "house": "lesson",
-      "w": 238,
-      "h": 84,
-      "size": 18,
+      "w": 218,
+      "h": 76,
+      "size": 17,
       "major": true,
-      "at": [1211, 277],
-      "generation": 0
+      "at": [1244, 405],
+      "generation": 1
     },
     {
       "id": "wren",
       "name": "Wren",
       "epithet": "Sent ahead",
-      "locator": "Chapter 2 ¶¶37–48 · after the last card",
-      "note": "Wren expects a walk home. Warden asks him to go ahead and takes his place to talk to Mazzie.",
-      "refs": [0],
+      "locator": "Chapter 2 ¶¶11, 37–48 · after the last card",
+      "note": "Wren expects a walk home. Warden asks him to go ahead and takes his place to talk to Mazzie. The boy Warden found in the street now stands taller than his guardian.",
+      "refs": [0, 1],
       "house": "lesson",
-      "w": 238,
-      "h": 84,
-      "size": 18,
+      "w": 218,
+      "h": 76,
+      "size": 17,
       "major": true,
       "solid": true,
-      "at": [1045, 558],
-      "generation": 1
+      "at": [980, 588],
+      "generation": 2
+    },
+    {
+      "id": "mazzie",
+      "name": "Mazzie",
+      "epithet": "Teacher",
+      "locator": "Chapter 2 ¶¶13–14, 47, 53, 65–69 · the lesson",
+      "note": "Warden arranged the lessons three years ago. Mazzie has made it known that nobody here is to harm Wren. She now says he needs a teacher who knows more than she does.",
+      "refs": [0],
+      "house": "lesson",
+      "w": 218,
+      "h": 76,
+      "size": 17,
+      "major": true,
+      "at": [1244, 588],
+      "generation": 2
     }
   ],
   "edges": [
@@ -115,12 +245,92 @@
       "note": "Chapter 1 ¶¶24–26, 49–51 · Reinhardt says Sarah saw him."
     },
     {
+      "from": "sarah",
+      "to": "others",
+      "kind": "kin",
+      "label": "Siblings",
+      "pinLabel": true,
+      "note": "Chapter 1 ¶¶15, 57 · Warden refers to the couple’s children in the plural and supplies no additional names."
+    },
+    {
+      "from": "sarah",
+      "to": "karl",
+      "kind": "bond",
+      "label": "Reported by",
+      "pinLabel": true,
+      "note": "Chapter 1 ¶13 · Karl repeats the alarm at the bar. He never says he heard the daughter in person."
+    },
+    {
+      "from": "sarah",
+      "to": "haimlin",
+      "kind": "bond",
+      "label": "Reported by",
+      "pinLabel": true,
+      "note": "Chapter 1 ¶¶24–26 · The officer has heard about a daughter running in the street and knows where she is now."
+    },
+    {
+      "from": "sister",
+      "to": "parents",
+      "kind": "kin",
+      "label": "Family",
+      "pinLabel": true,
+      "note": "Chapter 3 ¶57 · She is among the close relatives the plague took from Warden."
+    },
+    {
+      "from": "parents",
+      "to": "warden",
+      "kind": "parent",
+      "label": "Parents",
+      "pinLabel": true,
+      "note": "Chapter 3 ¶57 · Warden remembers the epidemic through his parents’ deaths."
+    },
+    {
+      "from": "sister",
+      "to": "warden",
+      "kind": "kin",
+      "label": "Siblings",
+      "pinLabel": true,
+      "note": "Chapter 3 ¶57 · The narrator names the relationship but gives no birth order."
+    },
+    {
+      "from": "professor",
+      "to": "warden",
+      "kind": "bond",
+      "label": "Trains",
+      "pinLabel": true,
+      "note": "Chapter 3 ¶¶30–34, 42 · Warden gives the Professor the credit for his quick progress as a pickpocket."
+    },
+    {
+      "from": "crane",
+      "to": "warden",
+      "kind": "bond",
+      "label": "Lore",
+      "pinLabel": true,
+      "note": "Chapter 2 ¶60 · The Crane is the source Warden recalls for what little he knows about magical ranks."
+    },
+    {
+      "from": "warden",
+      "to": "yancey",
+      "kind": "bond",
+      "label": "Trusts",
+      "pinLabel": true,
+      "note": "Chapter 2 ¶74 · Warden trusts him with the secret of Wren’s talent."
+    },
+    {
       "from": "warden",
       "to": "wren",
       "kind": "bond",
       "label": "Guardian",
       "pinLabel": true,
       "note": "Chapter 2 ¶¶10–15 · Warden describes the role he has taken in the boy’s life."
+    },
+    {
+      "from": "yancey",
+      "to": "mazzie",
+      "kind": "bond",
+      "label": "Introduces",
+      "pinLabel": true,
+      "note": "Chapter 2 ¶74 · Yancey brings Warden to the teacher who can keep the lessons secret."
     },
     {
       "from": "mazzie",
@@ -131,27 +341,40 @@
       "note": "Chapter 2 ¶¶13–14, 53 · The lesson follows three years of teaching."
     }
   ],
+  "unions": [
+    {
+      "partners": ["gertrude", "reinhardt"],
+      "kind": "marriage",
+      "label": "Married",
+      "pinLabel": true,
+      "note": "Chapter 1 ¶¶15, 24, 34, 53, 57–59 · The officer calls the absent woman Reinhardt’s wife. Warden recognizes Gertrude and finds their marital bed in the room behind.",
+      "at": [304.5, 217]
+    }
+  ],
   "houses": [
     { "id": "flat", "name": "Sarah’s family", "color": "#ac4330" },
-    { "id": "lesson", "name": "Wren’s care", "color": "#346058" }
+    { "id": "alarm", "name": "The alarm", "color": "#46575b" },
+    { "id": "lesson", "name": "Wren’s care", "color": "#346058" },
+    { "id": "loss", "name": "Warden’s family", "color": "#935c28" },
+    { "id": "trade", "name": "Warden’s teachers", "color": "#24588e" }
   ],
   "bands": [
     {
       "id": "flat",
       "label": "Chapter 1 · The tenement",
       "left": 32,
-      "right": 680,
-      "top": 117,
-      "bottom": 879,
+      "right": 576,
+      "top": 104,
+      "bottom": 882,
       "tint": "#ac4330"
     },
     {
       "id": "lesson",
-      "label": "Chapter 2 · The lesson",
-      "left": 720,
+      "label": "Chapters 2–3 · Two pupils",
+      "left": 587,
       "right": 1368,
-      "top": 117,
-      "bottom": 879,
+      "top": 104,
+      "bottom": 882,
       "tint": "#346058"
     }
   ],
@@ -159,38 +382,34 @@
     {
       "name": "The unforced door",
       "locator": "Chapter 1 ¶¶6–14, 24–31, 49 · before Warden goes in",
-      "note": "Sarah is away. Warden knocks three times and finds the door unlocked.",
+      "note": "Sarah is away. Warden knocks three times and finds the door unlocked. Karl has brought the news from the street, but the officer’s account is the one that places Sarah at the station.",
       "refs": [0],
       "marks": [
-        { "at": [355, 183], "text": "The girl who saw her father", "size": 32, "italic": false },
-        { "at": [130, 491], "text": "Karl brings", "size": 21, "italic": true },
-        { "at": [130, 518], "text": "the news.", "size": 21, "italic": true },
-        { "path": "M700 116 L700 881", "stroke": "trim", "weight": 1.8 },
-        { "path": "M84 662 L186 662 L186 796 L84 796 Z", "stroke": "pen", "weight": 3, "fill": "card" },
-        { "path": "M95 672 L175 672 L175 785 L95 785 Z", "stroke": "trim", "weight": 2, "fill": "paper" },
+        { "path": "M66 699 L160 699 L160 832 L66 832 Z", "stroke": "pen", "weight": 3, "fill": "card" },
+        { "path": "M76 708 L150 708 L150 821 L76 821 Z", "stroke": "trim", "weight": 2, "fill": "paper" },
         {
-          "path": "M164 728 L163.3 731 L161.4 733.5 L158.6 734.8 L155.4 734.8 L152.6 733.5 L150.7 731 L150 728 L150.7 725 L152.6 722.5 L155.4 721.2 L158.6 721.2 L161.4 722.5 L163.3 725 Z",
+          "path": "M145 766 L144.3 769 L142.4 771.5 L139.6 772.8 L136.4 772.8 L133.6 771.5 L131.7 769 L131 766 L131.7 763 L133.6 760.5 L136.4 759.2 L139.6 759.2 L142.4 760.5 L144.3 763 Z",
           "stroke": "trim",
           "weight": 2,
           "fill": "trim"
         },
         {
-          "path": "M202.5 699.1 L205 701.5 L207.1 704.1 L208.8 707.1 L210 710.3 L210.7 713.6 L211 717 L210.7 720.4 L210 723.7 L208.8 726.9 L207.1 729.9 L205 732.5 L202.5 734.9",
+          "path": "M171.1 739.6 L172.8 741.2 L174.3 743.1 L175.4 745.1 L176.3 747.3 L176.8 749.6 L177 752 L176.8 754.4 L176.3 756.7 L175.4 758.9 L174.3 760.9 L172.8 762.8 L171.1 764.4",
           "stroke": "trim",
           "weight": 3
         },
         {
-          "path": "M211.9 687.5 L216 691.3 L219.5 695.8 L222.3 700.6 L224.3 705.9 L225.6 711.4 L226 717 L225.6 722.6 L224.3 728.1 L222.3 733.4 L219.5 738.2 L216 742.7 L211.9 746.5",
+          "path": "M179.3 729.5 L182.4 732.4 L185 735.8 L187.2 739.5 L188.7 743.5 L189.7 747.7 L190 752 L189.7 756.3 L188.7 760.5 L187.2 764.5 L185 768.2 L182.4 771.6 L179.3 774.5",
           "stroke": "trim",
           "weight": 3
         },
         {
-          "path": "M221.4 675.8 L227.1 681.2 L231.9 687.4 L235.8 694.2 L238.7 701.5 L240.4 709.2 L241 717 L240.4 724.8 L238.7 732.5 L235.8 739.8 L231.9 746.6 L227.1 752.8 L221.4 758.2",
+          "path": "M187.4 719.4 L192 723.6 L195.8 728.5 L198.9 733.9 L201.2 739.7 L202.5 745.8 L203 752 L202.5 758.2 L201.2 764.3 L198.9 770.1 L195.8 775.5 L192 780.4 L187.4 784.6",
           "stroke": "trim",
           "weight": 3
         },
-        { "at": [427, 744], "text": "Sarah has already left.", "size": 28, "italic": false },
-        { "at": [427, 804], "text": "The guards wait at the door.", "size": 23, "italic": true }
+        { "at": [383, 750], "text": "Sarah has already left.", "size": 26, "italic": false },
+        { "at": [383, 799], "text": "The guards wait at the door.", "size": 22, "italic": true }
       ]
     },
     {
@@ -199,38 +418,35 @@
       "note": "Wren guesses the Broken Cage. Mazzie turns up Dashed Hopes, a ship breaking on a reef. The other cards are shown face down.",
       "refs": [0],
       "marks": [
-        { "at": [1045, 183], "text": "A guardian and a teacher", "size": 35, "italic": false },
-        { "at": [1258, 478], "text": "Three years", "size": 21, "italic": true },
-        { "at": [1258, 505], "text": "of lessons", "size": 21, "italic": true },
         {
-          "path": "M1136.1 716.5 L1194.4 674.2 L1259.6 764 L1201.3 806.3 Z",
+          "path": "M1112.1 744.5 L1170.4 702.2 L1235.6 792 L1177.3 834.3 Z",
           "stroke": "pen",
           "weight": 2,
           "fill": "card"
         },
         {
-          "path": "M1163.6 689.9 L1232.1 667.6 L1266.4 773.2 L1197.9 795.4 Z",
+          "path": "M1139.6 717.9 L1208.1 695.6 L1242.4 801.2 L1173.9 823.4 Z",
           "stroke": "pen",
           "weight": 2,
           "fill": "card"
         },
-        { "path": "M1198 673 L1270 673 L1270 784 L1198 784 Z", "stroke": "pen", "weight": 2, "fill": "card" },
+        { "path": "M1174 701 L1246 701 L1246 812 L1174 812 Z", "stroke": "pen", "weight": 2, "fill": "card" },
         {
-          "path": "M1235.9 667.6 L1304.4 689.9 L1270.1 795.4 L1201.6 773.2 Z",
+          "path": "M1211.9 695.6 L1280.4 717.9 L1246.1 823.4 L1177.6 801.2 Z",
           "stroke": "pen",
           "weight": 2,
           "fill": "card"
         },
         {
-          "path": "M1273.6 674.2 L1331.9 716.5 L1266.7 806.3 L1208.4 764 Z",
+          "path": "M1249.6 702.2 L1307.9 744.5 L1242.7 834.3 L1184.4 792 Z",
           "stroke": "pen",
           "weight": 2,
           "fill": "card"
         },
-        { "path": "M1257 713 L1292 738 L1270 742 L1257 731 Z", "stroke": "trim", "weight": 2, "fill": "#346058" },
-        { "path": "M1261 712 L1277 697 L1281 725 Z", "stroke": "trim", "weight": 2, "fill": "trim" },
-        { "at": [940, 744], "text": "Wren goes on ahead.", "size": 28, "italic": false },
-        { "at": [940, 804], "text": "Warden stays with Mazzie.", "size": 23, "italic": true }
+        { "path": "M1233 741 L1268 766 L1246 770 L1233 759 Z", "stroke": "trim", "weight": 2, "fill": "#346058" },
+        { "path": "M1237 740 L1253 725 L1257 753 Z", "stroke": "trim", "weight": 2, "fill": "trim" },
+        { "at": [840, 742], "text": "Wren goes on ahead.", "size": 28, "italic": false },
+        { "at": [840, 792], "text": "Warden stays with Mazzie.", "size": 23, "italic": true }
       ]
     }
   ]

@@ -1,7 +1,15 @@
 {
   "chart": "diagram",
   "note": "What does Warden agree to do at the study door? Follow the locket from the desk to Warden’s hand. The dashed arrow marks a guess. The face at the door comes to him in memory.",
-  "sources": ["https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub"],
+  "sources": [
+    "https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶7–19 · Botha and the signal from the study",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶48–51 · Edwin opens the drawer and names both Rhaines",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶53–65 · the quarrel, the school-leaver and the request",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶79–87 · Roland’s loyalties and the legal limit of a search",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶88–93 · a face remembered at the brass handle",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶94–97 · the locket changes hands and Edwin explains the quarrel"
+  ],
   "archetype": "board",
   "cartouche": [700, 101],
   "spec": [
@@ -22,7 +30,7 @@
       "books": ["Tomorrow, the Killing"],
       "locator": "Chapter 1 ¶¶53–65 · after the portrait",
       "note": "Edwin believes his daughter left freely. As he speaks he revises the instruction to bring her home. He wants Warden to find her and ask her to return.",
-      "refs": [0]
+      "refs": [0, 3]
     },
     {
       "mark": "card",
@@ -37,7 +45,7 @@
       "books": ["Tomorrow, the Killing"],
       "locator": "Chapter 1 ¶¶63–65 · Low Town",
       "note": "Edwin thinks he would know if she had stayed in her old circle. The quarrel suggests Low Town to him. He offers no sighting.",
-      "refs": [0]
+      "refs": [0, 3]
     },
     {
       "mark": "card",
@@ -52,7 +60,7 @@
       "books": ["Tomorrow, the Killing"],
       "locator": "Chapter 1 ¶87 · the refusal",
       "note": "Warden knew Roland but knows nothing of his sister’s habits. Even if he could find her, he says he has no right to force her back.",
-      "refs": [0]
+      "refs": [0, 4]
     },
     {
       "mark": "link",
@@ -67,7 +75,7 @@
       "books": ["Tomorrow, the Killing"],
       "locator": "Chapter 1 ¶¶63–65 · the quarrel",
       "note": "Only Edwin’s reasoning puts his daughter in the district.",
-      "refs": [0]
+      "refs": [0, 3]
     },
     {
       "mark": "link",
@@ -81,7 +89,7 @@
       "books": ["Tomorrow, the Killing"],
       "locator": "Chapter 1 ¶87 · even if he finds her",
       "note": "A search may fail. Even success would leave the decision to Rhaine.",
-      "refs": [0]
+      "refs": [0, 4]
     },
     {
       "mark": "shape",
@@ -379,7 +387,7 @@
       "books": ["Tomorrow, the Killing"],
       "locator": "Chapter 1 ¶¶48–51 · the gold locket",
       "note": "The general slides a miniature across his desk. Warden doubts the tiny painting will help him recognize Rhaine. Its red hair proves memorable all the same.",
-      "refs": [0]
+      "refs": [0, 2]
     },
     {
       "mark": "card",
@@ -394,7 +402,7 @@
       "books": ["Tomorrow, the Killing"],
       "locator": "Chapter 1 ¶¶89–92 · the brass handle",
       "note": "Warden has left the locket behind. At the handle he remembers a man with the painted girl’s hair. Roland is the friend he has just been talking about.",
-      "refs": [0]
+      "refs": [0, 5]
     },
     {
       "mark": "card",
@@ -410,7 +418,7 @@
       "books": ["Tomorrow, the Killing"],
       "locator": "Chapter 1 ¶93 · one last offer",
       "note": "Warden offers to listen for news. He explicitly makes no promise. The general’s enthusiasm outruns the offer.",
-      "refs": [0]
+      "refs": [0, 5]
     },
     {
       "mark": "card",
@@ -425,7 +433,7 @@
       "books": ["Tomorrow, the Killing"],
       "locator": "Chapter 1 ¶¶94–96 · the general rises",
       "note": "Edwin presses the locket into Warden’s hand and offers to pay. Only then does Warden ask what the quarrel was about. Edwin calls his son’s death murder.",
-      "refs": [0]
+      "refs": [0, 6]
     },
     {
       "mark": "link",
@@ -439,7 +447,7 @@
       "books": ["Tomorrow, the Killing"],
       "locator": "Chapter 1 ¶¶92–93 · the remembered face",
       "note": "The image comes just before Warden speaks again.",
-      "refs": [0]
+      "refs": [0, 5]
     },
     {
       "mark": "link",
@@ -453,8 +461,96 @@
       "books": ["Tomorrow, the Killing"],
       "locator": "Chapter 1 ¶¶93–94 · at the door",
       "note": "Warden gets the locket back. The passage records an offer of payment.",
-      "refs": [0]
+      "refs": [0, 6]
     },
+    { "mark": "rule", "points": [[64,774], [124,774]], "weight": 3, "tint": "blue", "line": "dashed" },
+    { "mark": "text", "at": [263, 781], "text": "Edwin’s reasoning", "size": 21, "tint": "blue", "style": "caption" },
+    { "mark": "rule", "points": [[1025,774], [1085,774]], "weight": 3, "tint": "red", "line": "solid" },
+    { "mark": "text", "at": [1220, 781], "text": "Warden’s answer", "size": 21, "tint": "red", "style": "caption" },
+    {
+      "mark": "shape",
+      "points": [[74,354], [92,354], [101,379], [106,385], [60,385], [65,379], [74,354]],
+      "tint": "blue",
+      "weight": 2,
+      "fill": "paper",
+      "id": "bell",
+      "name": "The bell from inside",
+      "books": ["Tomorrow, the Killing"],
+      "locator": "Chapter 1 ¶¶15–19 · entry to the study",
+      "note": "Botha goes through the door at a signal. He comes back and beckons the visitor in. At the other end of the interview Warden stops in this same doorway of his own accord.",
+      "refs": [0, 1]
+    },
+    { "mark": "rule", "points": [[59,386], [108,386]], "weight": 3, "tint": "blue", "line": "solid" },
+    {
+      "mark": "shape",
+      "points": [
+        [87,392], [86.6,393.7], [85.5,395.1], [83.9,395.9], [82.1,395.9], [80.5,395.1], [79.4,393.7], [79,392],
+        [79.4,390.3], [80.5,388.9], [82.1,388.1], [83.9,388.1], [85.5,388.9], [86.6,390.3], [87,392]
+      ],
+      "tint": "blue",
+      "weight": 2,
+      "fill": "blue"
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [50,383.6], [48.9,381.5], [48.1,379.4], [47.5,377.3], [47.1,375.1], [47,372.9], [47.1,370.7], [47.5,368.6],
+        [48.1,366.4], [49,364.3], [50.1,362.3], [51.4,360.3], [53,358.5]
+      ],
+      "weight": 2,
+      "tint": "blue",
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [111.8,358.5], [113.5,360.4], [114.8,362.4], [116,364.4], [116.9,366.6], [117.5,368.7], [117.9,371],
+        [118,373.2], [117.8,375.4], [117.4,377.6], [116.7,379.8], [115.8,381.9], [114.6,384]
+      ],
+      "weight": 2,
+      "tint": "blue",
+      "line": "solid"
+    },
+    { "mark": "text", "at": [155, 380], "text": "A bell", "size": 19, "tint": "blue", "style": "caption" },
+    {
+      "mark": "shape",
+      "points": [
+        [1323,368], [1322.5,372.6], [1321.1,376.9], [1318.8,380.9], [1315.7,384.3], [1312,387.1], [1307.8,388.9],
+        [1303.3,389.9], [1298.7,389.9], [1294.2,388.9], [1290,387.1], [1286.3,384.3], [1283.2,380.9],
+        [1280.9,376.9], [1279.5,372.6], [1279,368], [1279.5,363.4], [1280.9,359.1], [1283.2,355.1], [1286.3,351.7],
+        [1290,348.9], [1294.2,347.1], [1298.7,346.1], [1303.3,346.1], [1307.8,347.1], [1312,348.9], [1315.7,351.7],
+        [1318.8,355.1], [1321.1,359.1], [1322.5,363.4], [1323,368]
+      ],
+      "tint": "gold",
+      "weight": 3,
+      "fill": "paper",
+      "id": "brass",
+      "name": "The point of departure",
+      "books": ["Tomorrow, the Killing"],
+      "locator": "Chapter 1 ¶¶90–93 · at the study door",
+      "note": "Warden has stood, said his farewells and put his hand on the handle. The remembered hair and eyes interrupt a departure already in progress.",
+      "refs": [0, 5]
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [1314,368], [1313.6,371.4], [1312.3,374.5], [1310.2,377.2], [1307.5,379.3], [1304.4,380.6], [1301,381],
+        [1297.6,380.6], [1294.5,379.3], [1291.8,377.2], [1289.7,374.5], [1288.4,371.4], [1288,368], [1288.4,364.6],
+        [1289.7,361.5], [1291.8,358.8], [1294.5,356.7], [1297.6,355.4], [1301,355], [1304.4,355.4], [1307.5,356.7],
+        [1310.2,358.8], [1312.3,361.5], [1313.6,364.6], [1314,368]
+      ],
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold"
+    },
+    {
+      "mark": "shape",
+      "points": [[1243,363], [1304,363], [1304,373], [1243,373], [1243,363]],
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold"
+    },
+    { "mark": "text", "at": [1240, 398], "text": "Brass", "size": 17, "tint": "gold", "style": "caption" },
     { "mark": "rule", "points": [[55,837], [1345,837]], "weight": 2, "tint": "ink", "line": "solid" },
     {
       "mark": "text",

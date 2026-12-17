@@ -1,6 +1,14 @@
 {
   "title": "She Who Waits",
-  "sources": ["https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub"],
+  "sources": [
+    "https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 1 ¶¶20–31 · the stairwell and entry",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 1 ¶¶34–62 · the stool, windowless bedroom and winter coat",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 2 ¶¶1–8 · the market, the docks and the Isthmus",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 2 ¶¶9–90 · Mazzie’s cards and the request for Yancey",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶1–29 · the bar and the route into Hempden",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶35–86 · dagger, disks and purse"
+  ],
   "routes": [
     {
       "name": "Warden",
@@ -12,7 +20,7 @@
           "label": "The guards wait",
           "locator": "Chapter 1 ¶¶20–28 · upstairs",
           "note": "The lieutenant has heard that a girl ran through the streets crying out about blood. He asks Warden to talk to her father.",
-          "refs": [0],
+          "refs": [0, 1],
           "links": [
             { "label": "What the guard heard", "hash": "#low-town-tin-timeline?event=guard" }
           ]
@@ -23,7 +31,7 @@
           "label": "No answer",
           "locator": "Chapter 1 ¶¶29–31 · three knocks",
           "note": "Warden announces himself and goes in alone. The guards had been preparing to break down a door that was already unlocked.",
-          "refs": [0]
+          "refs": [0, 1]
         },
         {
           "id": "tin/stool",
@@ -31,7 +39,7 @@
           "label": "Reinhardt’s account",
           "locator": "Chapter 1 ¶¶34–36, 45–51, 58 · the stool",
           "note": "Warden finds Gertrude dead. Reinhardt can remember what he did but cannot explain it. Warden sees no broken furniture or crockery.",
-          "refs": [0]
+          "refs": [0, 2]
         },
         {
           "id": "tin/coat",
@@ -39,7 +47,7 @@
           "label": "Four matches",
           "locator": "Chapter 1 ¶¶59–60 · the closet",
           "note": "It takes three matches to find a candle and another to light it. In a coat pocket he finds a tin containing two red disks.",
-          "refs": [0],
+          "refs": [0, 2],
           "links": [
             { "label": "From coat to satchel", "hash": "#low-town-tin?item=pocket" }
           ]
@@ -50,7 +58,7 @@
           "label": "Towards Hempden",
           "locator": "Chapter 3 ¶¶1–4 · leaving the bar",
           "note": "Warden follows the canal north from the docks towards the industrial districts. He remembers when the ironworks here still offered a living.",
-          "refs": [0]
+          "refs": [0, 5]
         },
         {
           "id": "tin/stoop",
@@ -58,7 +66,7 @@
           "label": "Three men",
           "locator": "Chapter 3 ¶¶5–10 · the stairs",
           "note": "One of three men leans aside. Warden moves the broken door himself, then knocks at the end of the hall.",
-          "refs": [0]
+          "refs": [0, 5]
         },
         {
           "id": "tin/professor",
@@ -66,7 +74,7 @@
           "label": "Another match",
           "locator": "Chapter 3 ¶¶14–22, 50, 56 · a green chair",
           "note": "The Professor lights a candle. He opens the tin Warden tosses him and gives the drug its street name.",
-          "refs": [0],
+          "refs": [0, 6],
           "links": [
             { "label": "Where does it come from?", "hash": "#low-town-tin?item=unknown" },
             { "label": "The old epidemic", "hash": "#low-town-tin-timeline?event=plague" }
@@ -75,8 +83,569 @@
       ],
       "stops": ["Second stairwell", "Unlocked door", "Living room", "Bedroom", "Canal", "The stoop", "Professor’s room"],
       "note": "Chapters 1 and 3 · Two rooms lit by matches, one small object.",
-      "refs": [0]
+      "refs": [0, 1, 2, 5, 6]
+    },
+    {
+      "name": "Haimlin and the guards",
+      "major": true,
+      "visits": [
+        {
+          "id": "officers/guard",
+          "place": "Waiting guards",
+          "label": "A deployment",
+          "locator": "Chapter 1 ¶¶20–21",
+          "note": "A captain admits Warden downstairs. A second group waiting on the stair tells him which flat to try.",
+          "refs": [0]
+        },
+        {
+          "id": "officers/stair",
+          "place": "Second stairwell",
+          "label": "A request",
+          "locator": "Chapter 1 ¶¶22–28",
+          "note": "The lieutenant places the girl at the station. On hearing that Warden knows her father he asks him to negotiate.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "officers/hall",
+          "place": "Hallway",
+          "label": "Waiting behind",
+          "locator": "Chapter 1 ¶¶29–31",
+          "note": "Warden announces that he will enter by himself. The guards have been preparing to break in.",
+          "refs": [0]
+        },
+        {
+          "id": "officers/threshold",
+          "place": "Unlocked door",
+          "label": "No force required",
+          "locator": "Chapter 1 ¶31",
+          "note": "The door swings open freely. The men wait outside while the negotiation lasts.",
+          "refs": [0]
+        },
+        {
+          "id": "officers/step",
+          "place": "Inside the flat",
+          "label": "Two men enter",
+          "locator": "Chapter 1 ¶¶53–54",
+          "note": "Only after Reinhardt turns the knife on himself do two officers come through the door.",
+          "refs": [0]
+        },
+        {
+          "id": "officers/body",
+          "place": "Gertrude",
+          "label": "What sends one back",
+          "locator": "Chapter 1 ¶54",
+          "note": "The second man catches sight of Gertrude. He cannot stay.",
+          "refs": [0]
+        },
+        {
+          "id": "officers/hall-again",
+          "place": "Hallway",
+          "label": "Back in the hallway",
+          "locator": "Chapter 1 ¶¶54–60",
+          "note": "Warden hears him retching outside. Haimlin remains in the flat, barely moving while Warden searches.",
+          "refs": [0]
+        }
+      ],
+      "stops": ["Waiting guards", "Second stairwell", "Hallway", "Unlocked door", "Inside the flat", "Gertrude", "Hallway"],
+      "note": "The officer’s account stops outside. Read on for what his men do when Warden can no longer bring Reinhardt out.",
+      "refs": [0, 1]
+    },
+    {
+      "name": "Reinhardt and Warden",
+      "major": true,
+      "visits": [
+        {
+          "id": "talk/threshold",
+          "place": "Unlocked door",
+          "label": "Three knocks",
+          "locator": "Chapter 1 ¶29",
+          "note": "Warden identifies himself by name before he enters. No answer comes.",
+          "refs": [0]
+        },
+        {
+          "id": "talk/step",
+          "place": "Inside the flat",
+          "label": "A familiar reflex",
+          "locator": "Chapter 1 ¶¶30–33",
+          "note": "He goes through the door fast, braced for an attack as he was on raids for Black House.",
+          "refs": [0]
+        },
+        {
+          "id": "talk/body",
+          "place": "Gertrude",
+          "label": "A wide detour",
+          "locator": "Chapter 1 ¶¶34–36",
+          "note": "He sees Gertrude first. He gives the body a wide berth when he comes closer to her husband.",
+          "refs": [0]
+        },
+        {
+          "id": "talk/stool",
+          "place": "The stool",
+          "label": "The knife",
+          "locator": "Chapter 1 ¶¶36–42",
+          "note": "The man on the small stool stares at his hands. He ignores a request to throw the kitchen knife away.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "talk/living",
+          "place": "Living room",
+          "label": "A way out offered",
+          "locator": "Chapter 1 ¶¶44–47",
+          "note": "Warden offers to come outside with him. Reinhardt answers with a memory of how he took the knife.",
+          "refs": [0]
+        },
+        {
+          "id": "talk/stool-again",
+          "place": "The stool",
+          "label": "Sarah",
+          "locator": "Chapter 1 ¶¶49–51",
+          "note": "Only after naming his daughter does Reinhardt look up. He says she would have died too if she had stayed.",
+          "refs": [0]
+        },
+        {
+          "id": "talk/step-again",
+          "place": "Inside the flat",
+          "label": "A step back",
+          "locator": "Chapter 1 ¶¶52–54",
+          "note": "Warden recoils. Reinhardt kills himself before the officers rush in. The drawing separates the speakers without fixing a distance.",
+          "refs": [0]
+        }
+      ],
+      "stops": ["Unlocked door", "Inside the flat", "Gertrude", "The stool", "Living room", "The stool", "Inside the flat"],
+      "note": "Follow Warden’s attempts to keep the veteran talking. The stool marks where Reinhardt stays throughout.",
+      "refs": [0, 2]
+    },
+    {
+      "name": "What the search turns up",
+      "major": true,
+      "visits": [
+        {
+          "id": "search/living",
+          "place": "Living room",
+          "label": "An unexpected stillness",
+          "locator": "Chapter 1 ¶¶57–58",
+          "note": "No furniture or crockery appears smashed. Warden sees no sign of a struggle.",
+          "refs": [0]
+        },
+        {
+          "id": "search/shelf",
+          "place": "Keepsakes",
+          "label": "Ordinary possessions",
+          "locator": "Chapter 1 ¶58",
+          "note": "A vase of fading flowers, prayer medals and a candelabra give him nothing to work with.",
+          "refs": [0]
+        },
+        {
+          "id": "search/back",
+          "place": "Bedroom door",
+          "label": "A second door",
+          "locator": "Chapter 1 ¶59",
+          "note": "He opens the back bedroom. There is no window and too little light to search.",
+          "refs": [0]
+        },
+        {
+          "id": "search/match",
+          "place": "Candlelight",
+          "label": "Four matches",
+          "locator": "Chapter 1 ¶59",
+          "note": "Three matches go on finding a candle. The fourth lights it.",
+          "refs": [0]
+        },
+        {
+          "id": "search/bed",
+          "place": "Marital bed",
+          "label": "A shared bed",
+          "locator": "Chapter 1 ¶59",
+          "note": "The light reveals the couple’s bed and little else beyond a closet.",
+          "refs": [0]
+        },
+        {
+          "id": "search/box",
+          "place": "Leaning closet",
+          "label": "An improvised support",
+          "locator": "Chapter 1 ¶59",
+          "note": "A crate props up the closet where one leg has broken.",
+          "refs": [0]
+        },
+        {
+          "id": "search/coat",
+          "place": "Winter coat",
+          "label": "A question of size",
+          "locator": "Chapter 1 ¶59",
+          "note": "Warden attributes the winter coat to Reinhardt because of its size.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "search/bedroom",
+          "place": "Bedroom",
+          "label": "A hidden tin",
+          "locator": "Chapter 1 ¶¶59–60",
+          "note": "Two red disks lie inside a tin in the front pocket. He closes it, pockets it and goes back out after about ten minutes.",
+          "refs": [0],
+          "links": [
+            { "label": "The coat pocket", "hash": "#low-town-tin?item=pocket" }
+          ]
+        },
+        {
+          "id": "search/living-again",
+          "place": "Living room",
+          "label": "An officer still waiting",
+          "locator": "Chapter 1 ¶¶60–62",
+          "note": "Haimlin has scarcely moved. His claim never to have seen anything like this draws a troubling reply from Warden.",
+          "refs": [0]
+        }
+      ],
+      "stops": [
+        "Living room", "Keepsakes", "Bedroom door", "Candlelight", "Marital bed", "Leaning closet", "Winter coat",
+        "Bedroom", "Living room"
+      ],
+      "note": "Inspect the two rooms with Warden. Even a real discovery leaves the cause of the killing in doubt.",
+      "refs": [0, 2]
+    },
+    {
+      "name": "Business on the way east",
+      "major": true,
+      "visits": [
+        {
+          "id": "rounds/cove",
+          "place": "Cove Street",
+          "label": "An offer of hop",
+          "locator": "Chapter 2 ¶¶1–2",
+          "note": "A dealer tries to sell him a vial. Warden says he supplies the dealer’s own superiors.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "rounds/market",
+          "place": "Cross Market",
+          "label": "A tinker under protection",
+          "locator": "Chapter 2 ¶2",
+          "note": "One child distracts the tinker and another comes at him from the side. Warden keeps quiet despite taking money for the man’s protection.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "rounds/pritt",
+          "place": "Past Pritt Street",
+          "label": "A delivery",
+          "locator": "Chapter 2 ¶2",
+          "note": "Beyond Pritt Street he leaves dreamvine with a madam. The women on the balcony have news to trade.",
+          "refs": [0]
+        },
+        {
+          "id": "rounds/broad",
+          "place": "Broad Street",
+          "label": "Through Kirentown",
+          "locator": "Chapter 2 ¶3",
+          "note": "The way to the docks along Broad Street takes him through Ling Chi’s territory.",
+          "refs": [0]
+        },
+        {
+          "id": "rounds/men",
+          "place": "Ling Chi’s men",
+          "label": "A polite escort",
+          "locator": "Chapter 2 ¶3",
+          "note": "After a block and a half two men with machetes fall in with him. They see him on his way at a steady pace.",
+          "refs": [0]
+        },
+        {
+          "id": "rounds/docks",
+          "place": "Docks",
+          "label": "Work at last",
+          "locator": "Chapter 2 ¶4",
+          "note": "A Free Cities caravel means work unloading. Business has been slow since the Crown imposed its tariff on Nestrian goods.",
+          "refs": [0]
+        },
+        {
+          "id": "rounds/ship",
+          "place": "The caravel",
+          "label": "The purser",
+          "locator": "Chapter 2 ¶4",
+          "note": "Warden hands over a signed paper and receives a purse heavy with coin.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "rounds/bowl",
+          "place": "A beggar’s bowl",
+          "label": "The smallest coin",
+          "locator": "Chapter 2 ¶4",
+          "note": "On the way out Warden drops one coin into a beggar’s bowl. He believes the man can walk perfectly well.",
+          "refs": [0]
+        }
+      ],
+      "stops": [
+        "Cove Street", "Cross Market", "Past Pritt Street", "Broad Street", "Ling Chi’s men", "Docks",
+        "The caravel", "A beggar’s bowl"
+      ],
+      "note": "Warden makes his rounds before dark. Follow the changes of authority between a market he polices and a street where others police him.",
+      "refs": [0, 3]
+    },
+    {
+      "name": "A visit to the Isthmus",
+      "major": true,
+      "visits": [
+        {
+          "id": "guardian/docks",
+          "place": "Docks",
+          "label": "Business runs late",
+          "locator": "Chapter 2 ¶¶4–6",
+          "note": "The meeting on the docks is only one stop on his rounds. The daylight is going by the time he can turn to personal matters.",
+          "refs": [0]
+        },
+        {
+          "id": "guardian/bay",
+          "place": "Towards the bay",
+          "label": "East of the docks",
+          "locator": "Chapter 2 ¶6",
+          "note": "The Isthmus is a narrow projection into the bay. Warden distinguishes its poverty even from the rest of Low Town.",
+          "refs": [0]
+        },
+        {
+          "id": "guardian/roads",
+          "place": "Isthmus",
+          "label": "A changing street plan",
+          "locator": "Chapter 2 ¶¶7–8",
+          "note": "He hurries along unpaved streets. He has learned the route by heart, but shacks can spring up where a lane used to be.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "guardian/shack",
+          "place": "Mazzie’s",
+          "label": "At the hide curtain",
+          "locator": "Chapter 2 ¶¶9–10",
+          "note": "Skulls decorate the front. In a neighbourhood where a door is a luxury, a hide screens the one-room dwelling.",
+          "refs": [0]
+        },
+        {
+          "id": "guardian/wren",
+          "place": "Wren’s chair",
+          "label": "The other chair",
+          "locator": "Chapter 2 ¶¶10–16",
+          "note": "The boy is already sitting opposite his teacher. Warden offers to walk home with him.",
+          "refs": [0]
+        },
+        {
+          "id": "guardian/shack-again",
+          "place": "Mazzie’s",
+          "label": "The curtain closes",
+          "locator": "Chapter 2 ¶¶17–19",
+          "note": "Warden steps in and shuts the curtain. He paid for the lesson and tells Wren to finish it.",
+          "refs": [0]
+        },
+        {
+          "id": "guardian/table",
+          "place": "Card table",
+          "label": "A last mistake",
+          "locator": "Chapter 2 ¶¶36–39",
+          "note": "After five successes Wren predicts the Broken Cage. The ship on the next card belongs to Dashed Hopes.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "guardian/street",
+          "place": "Outside the shack",
+          "label": "Sent ahead",
+          "locator": "Chapter 2 ¶¶42–47",
+          "note": "Wren objects when Warden sends him out. Mazzie has already made the streets safe for her pupil by forbidding anyone to touch him.",
+          "refs": [0]
+        },
+        {
+          "id": "guardian/wren-again",
+          "place": "Wren’s chair",
+          "label": "A change of occupant",
+          "locator": "Chapter 2 ¶¶48–53",
+          "note": "Warden sits down in the chair Wren has just vacated. Mazzie reminds him how quickly the boy learned the trick.",
+          "refs": [0]
+        }
+      ],
+      "stops": [
+        "Docks", "Towards the bay", "Isthmus", "Mazzie’s", "Wren’s chair", "Mazzie’s", "Card table",
+        "Outside the shack", "Wren’s chair"
+      ],
+      "note": "The last part of a working day takes Warden out to the bay. His offer of company on the way home gives him a reason to watch Wren’s lesson.",
+      "refs": [0, 3, 4]
+    },
+    {
+      "name": "What Warden came to ask",
+      "major": true,
+      "visits": [
+        {
+          "id": "rhymer/wren",
+          "place": "Wren’s chair",
+          "label": "A contract remembered",
+          "locator": "Chapter 2 ¶¶48–59",
+          "note": "After taking Wren’s seat, Warden hears his original terms repeated. Keep the boy safe from his own gift and teach him some basic charms.",
+          "refs": [0]
+        },
+        {
+          "id": "rhymer/mazzie",
+          "place": "Mazzie’s chair",
+          "label": "The end of instruction",
+          "locator": "Chapter 2 ¶¶65–69",
+          "note": "Mazzie says Wren has gone as far with her as he can. He will need another teacher to have a chance at mastery.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "rhymer/wren-again",
+          "place": "Wren’s chair",
+          "label": "Another person at risk",
+          "locator": "Chapter 2 ¶¶70–78",
+          "note": "Warden finally brings up his real reason for coming. Yancey introduced them. Now he wants Mazzie to visit the sick man.",
+          "refs": [0]
+        },
+        {
+          "id": "rhymer/mazzie-again",
+          "place": "Mazzie’s chair",
+          "label": "No visit",
+          "locator": "Chapter 2 ¶¶79–87",
+          "note": "She asks how long he has been ill. She refuses to offer him hope she believes to be false.",
+          "refs": [0]
+        },
+        {
+          "id": "rhymer/shack",
+          "place": "Mazzie’s",
+          "label": "A promise to pay",
+          "locator": "Chapter 2 ¶¶88–89",
+          "note": "Warden offers to bring the next payment in a week. He puts out his cigarette and leaves.",
+          "refs": [0]
+        },
+        {
+          "id": "rhymer/street",
+          "place": "Outside the shack",
+          "label": "No companion",
+          "locator": "Chapter 2 ¶90",
+          "note": "Wren has gone on without him. Warden looks for trouble on the way home.",
+          "refs": [0]
+        },
+        {
+          "id": "rhymer/bar",
+          "place": "Near the pier",
+          "label": "Solitude",
+          "locator": "Chapter 3 ¶¶1–2",
+          "note": "Instead of going straight to the Earl he stops a few blocks from the pier. After two drinks he leaves as other customers come in.",
+          "refs": [0]
+        }
+      ],
+      "stops": [
+        "Wren’s chair", "Mazzie’s chair", "Wren’s chair", "Mazzie’s chair", "Mazzie’s", "Outside the shack",
+        "Near the pier"
+      ],
+      "note": "Read the private conversation across the table. Each change of speaker brings a different limit to Mazzie’s power.",
+      "refs": [0, 4]
+    },
+    {
+      "name": "Calling on an old teacher",
+      "major": true,
+      "visits": [
+        {
+          "id": "teacher/canal",
+          "place": "Canal",
+          "label": "North from the docks",
+          "locator": "Chapter 3 ¶¶2–3",
+          "note": "About dinner time Warden follows the canal towards the western industrial districts.",
+          "refs": [0]
+        },
+        {
+          "id": "teacher/hempden",
+          "place": "Hempden",
+          "label": "Dark forges",
+          "locator": "Chapter 3 ¶¶3–4",
+          "note": "He remembers when the ironworks still paid wages. The loss of the Nestrian market put out their furnaces.",
+          "refs": [0]
+        },
+        {
+          "id": "teacher/stoop",
+          "place": "The stoop",
+          "label": "Making room",
+          "locator": "Chapter 3 ¶¶5–9",
+          "note": "None of the three men answers him. One leans just far enough to let him through.",
+          "refs": [0]
+        },
+        {
+          "id": "teacher/broken",
+          "place": "Broken door",
+          "label": "No hinges",
+          "locator": "Chapter 3 ¶9",
+          "note": "The outside door has come off its hinges. Warden has to lift it out of his way.",
+          "refs": [0]
+        },
+        {
+          "id": "teacher/corridor",
+          "place": "Hall’s end",
+          "label": "A royal visitor",
+          "locator": "Chapter 3 ¶¶10–14",
+          "note": "He knocks at the end of the hall and announces himself as Queen Bess. He hesitates at the darkness inside.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "teacher/candle",
+          "place": "Table by the chair",
+          "label": "Light to enter by",
+          "locator": "Chapter 3 ¶¶15–22",
+          "note": "His teacher lights a candle, admits him and sets it down beside a green chair.",
+          "refs": [0]
+        },
+        {
+          "id": "teacher/stool2",
+          "place": "Wooden stool",
+          "label": "Face to face",
+          "locator": "Chapter 3 ¶29",
+          "note": "Warden drags a stool from the corner to sit opposite the Professor.",
+          "refs": [0]
+        },
+        {
+          "id": "teacher/seat",
+          "place": "Green chair",
+          "label": "A missing weapon",
+          "locator": "Chapter 3 ¶¶35–38",
+          "note": "The Professor has already picked his pocket. He produces the dagger and throws it back.",
+          "refs": [0]
+        },
+        {
+          "id": "teacher/room",
+          "place": "Professor’s room",
+          "label": "The pupil’s turn",
+          "locator": "Chapter 3 ¶¶49–50",
+          "note": "Warden sends the tin across the room. This is the object he has brought from the flat.",
+          "refs": [0]
+        },
+        {
+          "id": "teacher/packet",
+          "place": "Tin",
+          "label": "A street name",
+          "locator": "Chapter 3 ¶¶50–58",
+          "note": "The Professor shakes the tin beside his ear and opens it. The drug’s name brings back a childhood epidemic.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "teacher/candle-again",
+          "place": "Table by the chair",
+          "label": "Two coins",
+          "locator": "Chapter 3 ¶76",
+          "note": "Warden leaves an argent next to the candle and adds another at a look from his teacher.",
+          "refs": [0]
+        },
+        {
+          "id": "teacher/seat-again",
+          "place": "Green chair",
+          "label": "A request refused",
+          "locator": "Chapter 3 ¶¶77–80",
+          "note": "The Professor asks to keep the tin. Warden takes it back for his satchel and warns him off the drug.",
+          "refs": [0]
+        },
+        {
+          "id": "teacher/purse",
+          "place": "Warden’s hand",
+          "label": "The last throw",
+          "locator": "Chapter 3 ¶¶82–86",
+          "note": "At parting Warden holds out his hand. The Professor tosses him his own purse.",
+          "refs": [0, 6]
+        }
+      ],
+      "stops": [
+        "Canal", "Hempden", "The stoop", "Broken door", "Hall’s end", "Table by the chair", "Wooden stool",
+        "Green chair", "Professor’s room", "Tin", "Table by the chair", "Green chair", "Warden’s hand"
+      ],
+      "note": "Trace the last approach through Hempden and the exchange of objects between the two men.",
+      "refs": [0, 5, 6]
     }
   ],
-  "limits": "Hodder & Stoughton ebook sample, chapters 1–3. Count paragraphs after each chapter number. Finding the tin does not establish whether Reinhardt took the drug or what caused the killing. Imagined sections in reading order. The canal and old ironworks set the scene. Distances, room layouts and clothing are illustrative. Warden appears twice upstairs to show two moments."
+  "limits": "Hodder & Stoughton ebook sample, chapters 1–3 and the opening of chapter 4 through Adolphus’s trench memories. Count paragraphs after each chapter number. Finding the tin does not establish whether Reinhardt took the drug or what caused the killing. Imagined sections in reading order. The canal and old ironworks set the scene. Distances, room layouts and clothing are illustrative. Warden appears twice upstairs to show two moments. The narrow middle strip shows intervening encounters in reading order. The streets between the panels are unknown. Tours can follow a report or an object as well as a person."
 }

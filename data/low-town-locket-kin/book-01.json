@@ -1,6 +1,278 @@
 {
   "title": "Tomorrow, the Killing",
-  "sources": ["https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub"],
-  "routes": [],
-  "limits": "Hodder & Stoughton ebook sample, chapters 1–2. Count paragraphs after each chapter number. Edwin’s account gives Warden a reason to look in Low Town. Neither man has seen Rhaine there. The two Rhaines are mother and daughter. The excerpt identifies no mother for Roland. The lower band brings the publican’s household together even though Adeline is away from the counter."
+  "sources": [
+    "https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶7–19 · Botha and the signal from the study",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶48–51 · Edwin opens the drawer and names both Rhaines",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶53–65 · the quarrel, the school-leaver and the request",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶79–87 · Roland’s loyalties and the legal limit of a search",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶88–93 · a face remembered at the brass handle",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Chapter 1 ¶¶94–97 · the locket changes hands and Edwin explains the quarrel"
+  ],
+  "routes": [
+    {
+      "name": "The two Rhaines",
+      "major": true,
+      "visits": [
+        {
+          "id": "names/mother",
+          "place": "Rhaine",
+          "label": "A name passed on",
+          "locator": "Chapter 1 ¶49",
+          "note": "In a single introduction the general names the woman he lost in childbirth and the child who survived her. The two lives meet in the name on his lips.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "names/daughter",
+          "place": "Rhaine Montgomery",
+          "label": "A future in dispute",
+          "locator": "Chapter 1 ¶¶51, 53–61",
+          "note": "The miniature invites Warden to look for a family likeness. What the father actually says he shares with his daughter is an obstinate streak. Her schooling has ended and she resists his plans for marriage.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "A portrait in gold", "hash": "#low-town-locket?item=portrait" }
+          ]
+        },
+        {
+          "id": "names/roland",
+          "place": "Roland Montgomery",
+          "label": "A brother remembered",
+          "locator": "Chapter 1 ¶¶81–83",
+          "note": "By Edwin’s account the young woman makes a saint of her brother now that he is dead. His admiration for Warden lasted even through his anger at Black House.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "names/warden",
+          "place": "Warden",
+          "label": "A man at the door",
+          "locator": "Chapter 1 ¶¶87–93",
+          "note": "Warden admits the friendship but doubts his ability to find the sister. With his hand on the brass he pictures a man who shares her hair colour. He changes his answer.",
+          "refs": [0, 5],
+          "links": [
+            { "label": "The smaller offer", "hash": "#low-town-locket?item=listen" }
+          ]
+        },
+        {
+          "id": "names/edwin",
+          "place": "Edwin Montgomery",
+          "label": "The subject of the quarrel",
+          "locator": "Chapter 1 ¶¶94–97",
+          "note": "Edwin rushes over with the locket. When Warden presses him about the dispute, he finally names the circumstances of his son’s death. Calling it murder is Edwin’s judgment.",
+          "refs": [0, 6],
+          "links": [
+            { "label": "When the answer comes", "hash": "#low-town-locket-timeline?event=murder" }
+          ]
+        }
+      ],
+      "stops": ["Rhaine", "Rhaine Montgomery", "Roland Montgomery", "Warden", "Edwin Montgomery"],
+      "note": "A mother’s name passes to her daughter. At the other end of the family, an absent brother shapes the answer his father gets at the door.",
+      "refs": [0, 2, 3, 4, 5, 6]
+    },
+    {
+      "name": "Who can keep a confidence?",
+      "major": true,
+      "visits": [
+        {
+          "id": "confidence/daughter",
+          "place": "Rhaine Montgomery",
+          "label": "Out of reach",
+          "locator": "Chapter 1 ¶¶53–65",
+          "note": "Edwin reasons that someone in his circle would have seen his daughter if she had stayed in the Heights. Only the subject of their quarrel points him towards Low Town.",
+          "refs": [0],
+          "links": [
+            { "label": "What supports the guess", "hash": "#low-town-locket?item=doubt" }
+          ]
+        },
+        {
+          "id": "confidence/edwin",
+          "place": "Edwin Montgomery",
+          "label": "The price of official help",
+          "locator": "Chapter 1 ¶¶66–71",
+          "note": "Black House would be happy to oblige the general, by his own reckoning. The trouble is how long its people would remember the favour. He has already dealt with the Old Man enough.",
+          "refs": [0]
+        },
+        {
+          "id": "confidence/broker",
+          "place": "Iomhair Gilchrist",
+          "label": "Three possible agents",
+          "locator": "Chapter 1 ¶¶73–78, 85",
+          "note": "The general turns to a man who trades in acquaintances. Gilchrist’s list puts Warden first. His client can buy the broker’s good will but cannot buy Warden’s faith in him.",
+          "refs": [0]
+        },
+        {
+          "id": "confidence/botha",
+          "place": "Botha",
+          "label": "Company or family?",
+          "locator": "Chapter 1 ¶¶7–19",
+          "note": "The man recommended for the job cannot even get a sandwich. Botha refuses him the standing of a guest, and Warden jokingly claims a place in the family instead.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "confidence/warden",
+          "place": "Warden",
+          "label": "An admission",
+          "locator": "Chapter 1 ¶¶34–38, 87",
+          "note": "He gives little away about children of his own. What he will admit to is a friendship with Roland, and even that gives him no leverage over Rhaine.",
+          "refs": [0],
+          "links": [
+            { "label": "Why he refuses", "hash": "#low-town-locket?item=refusal" }
+          ]
+        }
+      ],
+      "stops": ["Rhaine Montgomery", "Edwin Montgomery", "Iomhair Gilchrist", "Botha", "Warden"],
+      "note": "Edwin has servants and official contacts at his disposal. Trace how the general comes to trust a man who has already left Crown service.",
+      "refs": [0, 1]
+    },
+    {
+      "name": "Roland’s political heirs",
+      "major": true,
+      "visits": [
+        {
+          "id": "silver/roland",
+          "place": "Roland Montgomery",
+          "label": "An army out of work",
+          "locator": "Chapter 2 ¶41",
+          "note": "The peace sends men back into Rigus with few skills anyone will pay for. Roland’s Association gives the ministers reason to fear what those men might do together.",
+          "refs": [0]
+        },
+        {
+          "id": "silver/chancellor",
+          "place": "High Chancellor",
+          "label": "The indemnity runs out",
+          "locator": "Chapter 2 ¶¶41–43",
+          "note": "The first payments drew on Dren reparations. Those funds ran out years ago. Now the High Chancellor wants a share of each veteran’s monthly half ochre as tax.",
+          "refs": [0]
+        },
+        {
+          "id": "silver/hroudland",
+          "place": "Hroudland",
+          "label": "Speaking for the men",
+          "locator": "Chapter 2 ¶¶6–8, 21–25",
+          "note": "Hroudland claims the Association stands between its members and destitution. He offers its protection even to a man who will not take his hand.",
+          "refs": [0]
+        },
+        {
+          "id": "silver/adolphus",
+          "place": "Adolphus",
+          "label": "A right to defend",
+          "locator": "Chapter 2 ¶¶29–40",
+          "note": "The visitors, he says, asked what he thought of the bill. When Warden invokes the last time their organization held power, Adolphus defends its founder by name.",
+          "refs": [0],
+          "links": [
+            { "label": "A second mention", "hash": "#low-town-locket-timeline?event=pension" }
+          ]
+        },
+        {
+          "id": "silver/warden",
+          "place": "Warden",
+          "label": "An unclaimed benefit",
+          "locator": "Chapter 2 ¶¶39, 42–48",
+          "note": "Warden seldom goes to the tax office to claim his money. He knows its value to his comrades, yet he sees danger for his partner in an alliance with the men who would protect it.",
+          "refs": [0]
+        }
+      ],
+      "stops": ["Roland Montgomery", "High Chancellor", "Hroudland", "Adolphus", "Warden"],
+      "note": "The founder, the minister and the veterans give three different answers to the question of who has a claim on the Crown’s money.",
+      "refs": [0]
+    },
+    {
+      "name": "Who gives the order?",
+      "major": true,
+      "visits": [
+        {
+          "id": "rank/adolphus",
+          "place": "Adolphus",
+          "label": "Double pay at the front",
+          "locator": "Chapter 3 ¶¶7–11, 29–31",
+          "note": "Adolphus and the private beside him both volunteer for the front rank. After a hex breaks the line, the rest of their division is gone by the time Warden looks up.",
+          "refs": [0]
+        },
+        {
+          "id": "rank/warden",
+          "place": "Warden",
+          "label": "A private calls the retreat",
+          "locator": "Chapter 3 ¶¶3, 32–35",
+          "note": "He cannot hold Adolphus back by main force. He calls out a second time, gets a nod and the two begin to withdraw together. Only in retrospect does he recognize a voice fit for command.",
+          "refs": [0]
+        },
+        {
+          "id": "rank/rabbit",
+          "place": "Rabbit",
+          "label": "The lieutenant’s suit",
+          "locator": "Chapter 2 ¶¶11–16",
+          "note": "Back in the bar, Rabbit addresses the former private as lieutenant. He laughs when Warden invents a visit to his wife and answers that he has never married.",
+          "refs": [0]
+        },
+        {
+          "id": "rank/roussel",
+          "place": "Roussel",
+          "label": "A dangerous answer",
+          "locator": "Chapter 2 ¶¶16–20",
+          "note": "Roussel takes the banter differently. When Warden rejects Hroudland’s appeal to their common service, his fingers tighten on his sword.",
+          "refs": [0]
+        },
+        {
+          "id": "rank/hroudland",
+          "place": "Hroudland",
+          "label": "An officer still obeyed",
+          "locator": "Chapter 2 ¶¶10, 21–26",
+          "note": "Without looking at his subordinate, Hroudland stops him. Later he signals both men to leave. The power to command his own party outlasts any authority he claims over Warden.",
+          "refs": [0]
+        }
+      ],
+      "stops": ["Adolphus", "Warden", "Rabbit", "Roussel", "Hroudland"],
+      "note": "Compare two claims to military authority, one in a collapsing line of pikes and one behind a pub counter.",
+      "refs": [0]
+    },
+    {
+      "name": "The business of the Earl",
+      "major": true,
+      "visits": [
+        {
+          "id": "counter/hroudland",
+          "place": "Hroudland",
+          "label": "The intended recruit",
+          "locator": "Chapter 2 ¶25",
+          "note": "The visit was for the man Hroudland calls the chief. Meeting the lieutenant was incidental, or so he tells the two partners as he pockets Warden’s copper.",
+          "refs": [0]
+        },
+        {
+          "id": "counter/rabbit",
+          "place": "Rabbit",
+          "label": "A disputed friend",
+          "locator": "Chapter 2 ¶¶26, 33–35",
+          "note": "For Adolphus the former infantryman’s smile speaks well of him. His partner asks what sort of work left the marks that surround it.",
+          "refs": [0]
+        },
+        {
+          "id": "counter/adolphus",
+          "place": "Adolphus",
+          "label": "A protest over the bill",
+          "locator": "Chapter 2 ¶¶3, 27–29, 35–40",
+          "note": "The nominal head of the business tells his partner what the meeting was about. He fears an argument but holds out on a principle. Soldiers have a right to defend their own interests.",
+          "refs": [0]
+        },
+        {
+          "id": "counter/warden",
+          "place": "Warden",
+          "label": "A warning at his own bar",
+          "locator": "Chapter 2 ¶¶2, 45–49",
+          "note": "Half the Earl belongs to Warden. He ends the argument with a warning about the danger of the Association and grinds out his cigarette on the floor.",
+          "refs": [0]
+        },
+        {
+          "id": "counter/adeline",
+          "place": "Adeline",
+          "label": "Work left behind",
+          "locator": "Chapter 2 ¶¶3, 48",
+          "note": "From first to last Warden counts on his partner’s wife. He credits her with keeping the books in the black and admits that his flourish at the end of the argument means more work for her.",
+          "refs": [0]
+        }
+      ],
+      "stops": ["Hroudland", "Rabbit", "Adolphus", "Warden", "Adeline"],
+      "note": "Three soldiers visit the man who nominally runs the bar. Listen for the absent member of the household who has to make the business work.",
+      "refs": [0]
+    }
+  ],
+  "limits": "Hodder & Stoughton ebook sample, chapters 1–2 and the opening of chapter 3 through the retreat at Beneharnum. Count paragraphs after each chapter number. Edwin’s account gives Warden a reason to look in Low Town. Neither man has seen Rhaine there. The two Rhaines are mother and daughter. The excerpt identifies no mother for Roland. Adeline is away from the counter. Hroudland speaks for the Association, with no claim here to be Roland’s formal successor."
 }

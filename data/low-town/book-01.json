@@ -2,7 +2,12 @@
   "title": "Low Town",
   "sources": [
     "https://www.penguinrandomhouse.com/books/209621/low-town-by-daniel-polansky/9780307743343/",
-    "https://www.books-express.ro/low-town/p/fm,9780307743343"
+    "https://www.books-express.ro/low-town/p/fm,9780307743343",
+    "Daniel Polansky, Low Town, Anchor, 2012, Chapter 1 · blocks 1–5 · waking, window and preparations",
+    "Daniel Polansky, Low Town, Anchor, 2012, Chapter 1 · block 3 · the panorama of the district",
+    "Daniel Polansky, Low Town, Anchor, 2012, Chapter 1 · blocks 6–16 · the pension, eggs and the missing child",
+    "Daniel Polansky, Low Town, Anchor, 2012, Chapter 1 · blocks 17–30 · the delivery and the canal report",
+    "Daniel Polansky, Low Town, Anchor, 2012, Chapter 1 · blocks 31–35 · the passes, the stand and the shortcut"
   ],
   "routes": [
     {
@@ -15,7 +20,7 @@
           "label": "At the window",
           "locator": "Chapter 1 · blocks 1–3, waking",
           "note": "Apres and Ives taught Warden to wake in an instant. He looks out on a district already at work. The porters are going north, the market lies east.",
-          "refs": [0, 1]
+          "refs": [0, 1, 2]
         },
         {
           "id": "warden/breakfast",
@@ -23,7 +28,7 @@
           "label": "The missing girl",
           "locator": "Chapter 1 · blocks 5–16, breakfast",
           "note": "Adolphus wants his pension. His wife Adeline brings eggs. A customer asks for news of Tara, the dockworker’s child who vanished outside her home three days ago.",
-          "refs": [0, 1],
+          "refs": [0, 1, 4],
           "links": [
             { "label": "When Tara vanished", "hash": "#low-town-timeline?event=missing" },
             { "label": "Outside her home", "hash": "#low-town-alleys?item=home" }
@@ -35,7 +40,7 @@
           "label": "One block east",
           "locator": "Chapter 1 · blocks 17–30, the cigarette",
           "note": "Warden sets off for the docks at midday. Kid Mac is still against the bricks when he relays the women’s sightings of Harelip’s men east of the canal.",
-          "refs": [0, 1]
+          "refs": [0, 1, 5]
         },
         {
           "id": "warden/supper",
@@ -43,7 +48,7 @@
           "label": "After the errands",
           "locator": "Chapter 1 · blocks 31–32, the passes and the beef",
           "note": "The customs officer has come through with the passes. Warden buys beef in chilli sauce. Yancey will be performing near the Old City.",
-          "refs": [0, 1]
+          "refs": [0, 1, 6]
         },
         {
           "id": "warden/shortcut",
@@ -51,7 +56,7 @@
           "label": "The visit must wait",
           "locator": "Chapter 1 · blocks 32–35, the dead end",
           "note": "He wants to save time. The sight of a child’s body stops him. He thinks it may be Tara. The chapter ends as he throws away his meal.",
-          "refs": [0, 1],
+          "refs": [0, 1, 6],
           "links": [
             { "label": "A name in doubt", "hash": "#low-town-alleys?item=child" },
             { "label": "The last gesture", "hash": "#low-town-timeline?event=grate" }
@@ -60,8 +65,555 @@
       ],
       "stops": ["Warden’s room", "Staggering Earl", "Mac’s wall", "Food stand", "Shortcut"],
       "note": "Chapter 1 · The walk east reaches Kid Mac. Pick up the thread after the errands, at a pot of beef.",
+      "refs": [0, 1, 2, 4, 5, 6]
+    },
+    {
+      "name": "Three men marked by violence",
+      "major": true,
+      "visits": [
+        {
+          "id": "scars/floor",
+          "place": "Mirror on the floor",
+          "label": "A shard and a street fight",
+          "locator": "Chapter 1 · block 4 · Warden’s reflection",
+          "note": "One thin mark on the cheek recalls how close a piece of artillery came to killing him. His left ear records an entirely different defeat in the street.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "scars/bar",
+          "place": "Adolphus",
+          "label": "A missing eye",
+          "locator": "Chapter 1 · block 6 · the man behind the bar",
+          "note": "The black cloth and scar can make Adolphus look slow and threatening. Warden knows how far appearances mislead and how useful that can be in a publican.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "scars/earl",
+          "place": "Staggering Earl",
+          "label": "What the eye cost",
+          "locator": "Chapter 1 · blocks 10–11 · the partners",
+          "note": "Adolphus brings up the lost eye as part of his claim on the Crown. Warden understands the point well enough to notice how often his friend makes it.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "scars/wall",
+          "place": "Mac’s wall",
+          "label": "Marks of the duel",
+          "locator": "Chapter 1 · blocks 17–18 · Mac’s face",
+          "note": "The fading scars under Kid Mac’s eyes go with immaculate clothes and a rapier. This time Warden says skill with a weapon helped win the man a territory.",
+          "refs": [0, 1]
+        }
+      ],
+      "stops": ["Mirror on the floor", "Adolphus", "Staggering Earl", "Mac’s wall"],
+      "note": "Warden reads faces all the way to the wall. Compare what a mark can tell him with the mistaken impressions it can give other people.",
       "refs": [0, 1]
+    },
+    {
+      "name": "The first minutes awake",
+      "major": true,
+      "visits": [
+        {
+          "id": "morning/bed",
+          "place": "Bed",
+          "label": "A soldier’s reflex",
+          "locator": "Chapter 1 · block 1",
+          "note": "He learned to wake instantly on the battlefields of Apres and Ives. He would gladly lose the habit now.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "morning/room",
+          "place": "Warden’s room",
+          "label": "What the light reveals",
+          "locator": "Chapter 1 · block 2",
+          "note": "Beyond bed, dresser and chipped table set there is little in the room to catch the light except grime.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "morning/pane",
+          "place": "Dusty window",
+          "label": "The alley underneath",
+          "locator": "Chapter 1 · block 2",
+          "note": "He empties his bedpan into the alley below. The account gives no connection between this alley and the one he will enter later.",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Where the throw lands", "hash": "#low-town-alleys?item=street" }
+          ]
+        },
+        {
+          "id": "morning/floor",
+          "place": "Mirror on the floor",
+          "label": "A hand mirror",
+          "locator": "Chapter 1 · block 4",
+          "note": "He picks it up from the floor. A mark on his cheek recalls an artillery shard and the damage to his ear recalls a lost street fight.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "morning/table",
+          "place": "Chipped table",
+          "label": "A half-empty vial",
+          "locator": "Chapter 1 · block 5",
+          "note": "He inhales some pixie’s breath and hears a familiar buzzing. The level in the bottle surprises him.",
+          "refs": [0, 1, 2]
+        },
+        {
+          "id": "morning/bag",
+          "place": "Under the bed",
+          "label": "Ready for the rounds",
+          "locator": "Chapter 1 · block 5",
+          "note": "He pulls on his boots and shirt and retrieves his satchel from beneath the bed.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "morning/stair",
+          "place": "Stairs",
+          "label": "Downstairs",
+          "locator": "Chapter 1 · block 5",
+          "note": "By the time he descends it is late morning.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "morning/earl",
+          "place": "Staggering Earl",
+          "label": "The quiet bar",
+          "locator": "Chapter 1 · blocks 6–7",
+          "note": "The great figure of his partner dominates the room. Warden takes the cleanest seat he can find.",
+          "refs": [0, 1]
+        }
+      ],
+      "stops": [
+        "Bed", "Warden’s room", "Dusty window", "Mirror on the floor", "Chipped table", "Under the bed", "Stairs",
+        "Staggering Earl"
+      ],
+      "note": "Look around the furnished room and descend with Warden to the bar. His inventory supplies the objects. Their positions are schematic.",
+      "refs": [0, 1, 2]
+    },
+    {
+      "name": "Low Town already at work",
+      "major": true,
+      "visits": [
+        {
+          "id": "district/sellers",
+          "place": "Fish sellers",
+          "label": "The first cries",
+          "locator": "Chapter 1 · block 3 · the catch",
+          "note": "Women advertise the day’s fish to men carrying crates.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "district/porters",
+          "place": "Northbound crates",
+          "label": "Traffic north",
+          "locator": "Chapter 1 · block 3 · the Old City",
+          "note": "The porters are headed north into the Old City. Warden never says what is in their crates.",
+          "refs": [0, 1, 3]
+        },
+        {
+          "id": "district/market",
+          "place": "Eastern market",
+          "label": "A market east",
+          "locator": "Chapter 1 · block 3 · middlemen",
+          "note": "A few blocks east the merchants sell short weight and the middlemen pay with clipped coins.",
+          "refs": [0, 1, 3]
+        },
+        {
+          "id": "district/light",
+          "place": "Light Street",
+          "label": "Children on watch",
+          "locator": "Chapter 1 · block 3 · Light Street",
+          "note": "Children look out for a careless vendor or a wealthy visitor far from home.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "district/alley",
+          "place": "In the alleys",
+          "label": "A second sales pitch",
+          "locator": "Chapter 1 · block 3 · the corners",
+          "note": "In the alleys the working boys call more softly than the fish sellers and charge more.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "district/women",
+          "place": "Early shift",
+          "label": "The early shift",
+          "locator": "Chapter 1 · block 3 · passersby",
+          "note": "Women on the street try to make enough from passing customers for another day’s drink or drugs.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "district/ledgers",
+          "place": "Quills at work",
+          "label": "The men awake longest",
+          "locator": "Chapter 1 · block 3 · the last contrast",
+          "note": "The men with blades are mostly still asleep. Warden thinks the men already at work with their pens are more dangerous.",
+          "refs": [0, 1]
+        }
+      ],
+      "stops": [
+        "Fish sellers", "Northbound crates", "Eastern market", "Light Street", "In the alleys", "Early shift",
+        "Quills at work"
+      ],
+      "note": "Read the street panorama in the order Warden gives it. Only two directions are known. No one walks this sequence.",
+      "refs": [0, 1, 3]
+    },
+    {
+      "name": "A pension and a plate of eggs",
+      "major": true,
+      "visits": [
+        {
+          "id": "breakfast/bar",
+          "place": "Adolphus",
+          "label": "A public grievance",
+          "locator": "Chapter 1 · blocks 6–7",
+          "note": "Adolphus works a rag along the bar as he airs his views. A Dren bolt cost him the eye beneath the patch.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "breakfast/drunk",
+          "place": "The patron",
+          "label": "One listener",
+          "locator": "Chapter 1 · blocks 7–8",
+          "note": "The publican’s captive audience consists of one relatively sober customer until Warden arrives.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "breakfast/earl",
+          "place": "Staggering Earl",
+          "label": "A request for eggs",
+          "locator": "Chapter 1 · blocks 8–9",
+          "note": "Warden gives the Chancellor’s wisdom and honesty equal praise and changes the subject to breakfast.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "breakfast/kitchen",
+          "place": "From the kitchen",
+          "label": "A call to the kitchen",
+          "locator": "Chapter 1 · block 10 · the order",
+          "note": "Adolphus turns his head long enough to pass the request on.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "breakfast/bar-again",
+          "place": "Adolphus",
+          "label": "Five years and an eye",
+          "locator": "Chapter 1 · block 10 · the pension",
+          "note": "He claims half an ochre a month as his due after five years in service and reminds his partner of his own entitlement.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "breakfast/eggs",
+          "place": "Breakfast plate",
+          "label": "A quiet answer",
+          "locator": "Chapter 1 · block 11",
+          "note": "Adeline brings the plate with a smile. Warden returns the smile while her husband keeps talking.",
+          "refs": [0, 1, 4]
+        },
+        {
+          "id": "breakfast/bread",
+          "place": "Black bread",
+          "label": "Plans for the day",
+          "locator": "Chapter 1 · block 12",
+          "note": "Eating black bread, Warden considers the missing passes, the distributors and his promise to Yancey.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "breakfast/drunk-again",
+          "place": "The patron",
+          "label": "A question at last",
+          "locator": "Chapter 1 · block 13",
+          "note": "The customer finds a gap in the stream of politics. He wants to know whether anyone has heard about the little girl.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "breakfast/earl-again",
+          "place": "Staggering Earl",
+          "label": "A silent finish",
+          "locator": "Chapter 1 · blocks 14–16",
+          "note": "The two veterans exchange a look. Their talk dies away and Warden asks his partner to hold his messages until after dark.",
+          "refs": [0, 1]
+        }
+      ],
+      "stops": [
+        "Adolphus", "The patron", "Staggering Earl", "From the kitchen", "Adolphus", "Breakfast plate",
+        "Black bread", "The patron", "Staggering Earl"
+      ],
+      "note": "The talk goes back and forth at the counter. Follow the voices, the food and the moment the loudest man falls silent.",
+      "refs": [0, 1, 4]
+    },
+    {
+      "name": "Three days of searching",
+      "major": true,
+      "visits": [
+        {
+          "id": "search/home",
+          "place": "Outside Tara’s home",
+          "label": "The disappearance",
+          "locator": "Chapter 1 · block 14 · three days earlier",
+          "note": "Tara, a dockworker’s child, vanishes from an alley outside her house. Its location within the district is unknown.",
+          "refs": [0, 1, 4],
+          "links": [
+            { "label": "The earlier alley", "hash": "#low-town-alleys?item=home" }
+          ]
+        },
+        {
+          "id": "search/guild",
+          "place": "Fishermen’s guild",
+          "label": "A reward",
+          "locator": "Chapter 1 · block 14 · the fishermen",
+          "note": "The fishermen’s guild puts up a reward. The occupation of Tara’s parent is the only connection to the docks supplied here.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "search/church",
+          "place": "Church of Prachetas",
+          "label": "A service offered",
+          "locator": "Chapter 1 · block 14 · Prachetas",
+          "note": "The Church of Prachetas offers a service for the girl. Warden gives no date for it.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "search/patrol",
+          "place": "Guards",
+          "label": "A few hours",
+          "locator": "Chapter 1 · block 14 · the guard",
+          "note": "Even the guard spends a few hours looking for her. Adolphus has little good to say of their efforts.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "search/doors",
+          "place": "Door to door",
+          "label": "Knocking",
+          "locator": "Chapter 1 · block 14 · the doors",
+          "note": "The men bang on doors. No house among those searched is identified.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "search/wells",
+          "place": "Wells",
+          "label": "Looking down",
+          "locator": "Chapter 1 · block 14 · the wells",
+          "note": "The wells yield no news either. After seventy-two hours in the crowded district Warden fears the worst.",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Three days before breakfast", "hash": "#low-town-timeline?event=missing" }
+          ]
+        }
+      ],
+      "stops": ["Outside Tara’s home", "Fishermen’s guild", "Church of Prachetas", "Guards", "Door to door", "Wells"],
+      "note": "The breakfast question brings back a neighbourhood response. Each stop names a reported action. No route for the child or the search party is known.",
+      "refs": [0, 1, 4]
+    },
+    {
+      "name": "The delivery at the wall",
+      "major": true,
+      "visits": [
+        {
+          "id": "shipment/table",
+          "place": "Chipped table",
+          "label": "His own supply",
+          "locator": "Chapter 1 · block 5 · the vial",
+          "note": "His day begins with pixie’s breath. The half-empty bottle stays distinct from the shipment he hands over outside.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "shipment/bread",
+          "place": "Black bread",
+          "label": "A steadier hand",
+          "locator": "Chapter 1 · block 12 · the rounds",
+          "note": "By breakfast his nerves are steadier. He thinks about the bartenders, dealers and other distributors who buy from him.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "shipment/exit",
+          "place": "Out to the street",
+          "label": "East at noon",
+          "locator": "Chapter 1 · blocks 15–17",
+          "note": "He asks Adolphus to keep any messages. The crowd outside the Earl contrasts with the quiet inside.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "shipment/street",
+          "place": "Passing traffic",
+          "label": "A reliable contact",
+          "locator": "Chapter 1 · blocks 17–18",
+          "note": "One block along this street he sees a man with whom he regularly trades information and favours.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "shipment/warden",
+          "place": "Beside the wall",
+          "label": "A question as cover",
+          "locator": "Chapter 1 · blocks 21–23",
+          "note": "Warden asks about the women. As the conversation turns to a rival he reaches into his purse.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "shipment/parcel",
+          "place": "Package",
+          "label": "An unobtrusive handover",
+          "locator": "Chapter 1 · block 23 · the shipment",
+          "note": "The package changes hands under cover of the talk. This time Warden supplies the goods.",
+          "refs": [0, 1, 5]
+        },
+        {
+          "id": "shipment/mac",
+          "place": "Kid Mac",
+          "label": "A free hand",
+          "locator": "Chapter 1 · block 24",
+          "note": "Mac puts the shipment into his back pocket while rolling a cigarette with the other hand.",
+          "refs": [0, 1]
+        }
+      ],
+      "stops": [
+        "Chipped table", "Black bread", "Out to the street", "Passing traffic", "Beside the wall", "Package",
+        "Kid Mac"
+      ],
+      "note": "Follow Warden’s trade from a private dose to the handover at the wall. The packet’s contents stay unnamed.",
+      "refs": [0, 1, 5]
+    },
+    {
+      "name": "Kid Mac’s intelligence",
+      "major": true,
+      "visits": [
+        {
+          "id": "mac/wall",
+          "place": "Mac’s wall",
+          "label": "A man at his post",
+          "locator": "Chapter 1 · blocks 17–18",
+          "note": "Mac leans against the brickwork with his silver-handled rapier. He has won a small territory since coming to the district.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "mac/mac",
+          "place": "Kid Mac",
+          "label": "An offered cigarette",
+          "locator": "Chapter 1 · blocks 19–20",
+          "note": "Their greeting is an exchange of names. Mac offers the cigarette he has been rolling.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "mac/warden",
+          "place": "Beside the wall",
+          "label": "A light",
+          "locator": "Chapter 1 · block 21",
+          "note": "Warden strikes a match from his belt and asks how Mac’s women are doing.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "mac/mac-again",
+          "place": "Kid Mac",
+          "label": "News of Red Annie",
+          "locator": "Chapter 1 · block 22",
+          "note": "Mac blames the missing child for a night of tears. He says Euphemia went after Annie with a switch.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "mac/warden-again",
+          "place": "Beside the wall",
+          "label": "A rival gone",
+          "locator": "Chapter 1 · blocks 23–25",
+          "note": "Warden asks about Eddie, run out earlier that week. He declines to wager against Mac’s bleak assessment of the man’s prospects.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "mac/street",
+          "place": "Passing traffic",
+          "label": "Watching the traffic",
+          "locator": "Chapter 1 · blocks 26–27",
+          "note": "Mac asks about the overdue passes. Warden says he means to see his contact today and hopes to have something for him soon.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "mac/rings",
+          "place": "Smoke rings",
+          "label": "One more warning",
+          "locator": "Chapter 1 · block 28",
+          "note": "As Warden turns away, Mac blows smoke rings and reports the women’s sightings of Harelip’s crew east of the canal for about a week.",
+          "refs": [0, 1, 5]
+        },
+        {
+          "id": "mac/wall-again",
+          "place": "Mac’s wall",
+          "label": "The talk ends",
+          "locator": "Chapter 1 · blocks 29–30",
+          "note": "Warden says he has heard the news already. Mac stays at his post. Neither man crosses the canal in this scene.",
+          "refs": [0, 1]
+        }
+      ],
+      "stops": [
+        "Mac’s wall", "Kid Mac", "Beside the wall", "Kid Mac", "Beside the wall", "Passing traffic", "Smoke rings",
+        "Mac’s wall"
+      ],
+      "note": "Both men stay by the bricks. The reading follows who holds the conversation and what each man has to offer.",
+      "refs": [0, 1, 5]
+    },
+    {
+      "name": "The last errand interrupted",
+      "major": true,
+      "visits": [
+        {
+          "id": "supper/stand",
+          "place": "Food stand",
+          "label": "A favourite stop",
+          "locator": "Chapter 1 · blocks 31–32",
+          "note": "The customs officer finally supplies the passes. Once the afternoon work is done Warden stops at a familiar food stand.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "supper/meal",
+          "place": "Pot of beef",
+          "label": "Beef in chilli sauce",
+          "locator": "Chapter 1 · block 32 · the order",
+          "note": "Supper comes in a pot. He expects to have some distance to walk with it.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "supper/take",
+          "place": "Supper in hand",
+          "label": "The outstanding promise",
+          "locator": "Chapter 1 · block 32 · the set",
+          "note": "Yancey is due to perform for aristocrats near the Old City. Warden still means to get there before the set.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "supper/mouth",
+          "place": "Alley mouth",
+          "label": "A way to save time",
+          "locator": "Chapter 1 · block 32 · the turn",
+          "note": "He tries to shorten the walk by cutting through an alley. The turns in the picture are illustrative.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "supper/stop",
+          "place": "Warden stops",
+          "label": "Pulled up short",
+          "locator": "Chapter 1 · block 32 · an abrupt stop",
+          "note": "The sight ahead stops him so abruptly that he almost falls.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "supper/end",
+          "place": "Shortcut",
+          "label": "A body ahead",
+          "locator": "Chapter 1 · blocks 33–34",
+          "note": "He sees a child wrapped in a stained sheet and thinks he has found Tara. The story leaves the identification tentative.",
+          "refs": [0, 1],
+          "links": [
+            { "label": "A possible answer", "hash": "#low-town-alleys?item=child" }
+          ]
+        },
+        {
+          "id": "supper/grate",
+          "place": "Sewer grate",
+          "label": "Supper abandoned",
+          "locator": "Chapter 1 · block 35",
+          "note": "Warden throws his meal into the sewer grate. The passage describes no outlet, return to the Earl or arrival at the performance.",
+          "refs": [0, 1, 6]
+        }
+      ],
+      "stops": ["Food stand", "Pot of beef", "Supper in hand", "Alley mouth", "Warden stops", "Shortcut", "Sewer grate"],
+      "note": "Start again at the stand after the deliveries. Follow the course of the meal from purchase to the grate.",
+      "refs": [0, 1, 6]
     }
   ],
-  "limits": "US excerpt of Low Town, also called The Straight Razor Cure. Blocks count from the opening memory of the war in the Penguin Random House sample. Books Express prints the same chapter with different paragraph breaks. Two schematic scenes. East runs to the right on the upper walk. The lower turn, street widths, clothing and building shapes are imagined. The afternoon supplies no connecting street."
+  "limits": "US excerpt of Low Town, also called The Straight Razor Cure. Blocks count from the opening memory of the war in the Penguin Random House sample. Books Express prints the same chapter with different paragraph breaks. Two schematic scenes. East runs to the right on the upper walk. The lower turn, street widths, clothing and building shapes are imagined. The afternoon supplies no connecting street. The two insets above the shortcut follow the order of a description and the responses to a disappearance. They give no walk between these places. The grate has no fixed position in the alley."
 }

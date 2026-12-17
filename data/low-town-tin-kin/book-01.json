@@ -1,6 +1,270 @@
 {
   "title": "She Who Waits",
-  "sources": ["https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub"],
-  "routes": [],
-  "limits": "Hodder & Stoughton ebook sample, chapters 1–3. Count paragraphs after each chapter number. Finding the tin does not establish whether Reinhardt took the drug or what caused the killing. Warden describes a guardian’s duties. Wren’s ancestry and any formal adoption remain open. The two groups compare separate conversations."
+  "sources": [
+    "https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 1 ¶59 and 2 ¶¶14–39 · the tin’s size and Mazzie’s oversized deck",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 1 ¶¶53–60 · the guards enter and Warden searches the flat",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶50–58 · a drug named for the epidemic",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶59–62 · the cost of one dose",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶63–75 · Truss, Gerald and the mystery of supply",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶76–86 · payment, warning and the return of two objects"
+  ],
+  "routes": [
+    {
+      "name": "Who speaks for Sarah?",
+      "major": true,
+      "visits": [
+        {
+          "id": "alarm/gertrude",
+          "place": "Gertrude",
+          "label": "An ordinary question",
+          "locator": "Chapter 1 ¶¶34, 45–48",
+          "note": "Warden can recognize the woman on the floor. For the last conversation between husband and wife he has only Reinhardt’s account of the lunch she was making.",
+          "refs": [0]
+        },
+        {
+          "id": "alarm/reinhardt",
+          "place": "Reinhardt",
+          "label": "A father’s admission",
+          "locator": "Chapter 1 ¶¶45–51",
+          "note": "He remembers getting the knife and acknowledges that his daughter was watching. His inability to explain why he did it leaves Warden with a question even after the admission.",
+          "refs": [0]
+        },
+        {
+          "id": "alarm/sarah",
+          "place": "Sarah",
+          "label": "A flight into the street",
+          "locator": "Chapter 1 ¶¶13, 24–26, 49–51",
+          "note": "Sarah escapes the flat. The narration leaves out the journey to the station. Warden gets news of the girl from three different men and never interviews her here.",
+          "refs": [0],
+          "links": [
+            { "label": "What her father says", "hash": "#low-town-tin-timeline?event=sarah" }
+          ]
+        },
+        {
+          "id": "alarm/karl",
+          "place": "Karl Widdershins",
+          "label": "The first version",
+          "locator": "Chapter 1 ¶¶7–14, 18–19",
+          "note": "Karl’s report names a father, a mother and a knife. Asked to do nothing further, he goes part of the way with Warden, accepts a coin and turns back.",
+          "refs": [0]
+        },
+        {
+          "id": "alarm/haimlin",
+          "place": "Haimlin",
+          "label": "An officer remembers blood",
+          "locator": "Chapter 1 ¶¶24–28, 54–60",
+          "note": "The lieutenant reports a girl crying out about blood. He delegates the approach to the father, then comes in after Reinhardt dies. He is still there when the bedroom search ends.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "alarm/warden",
+          "place": "Warden",
+          "label": "The question survives",
+          "locator": "Chapter 1 ¶¶57–62 and 4 ¶¶31–40",
+          "note": "Warden leaves with a tin from the bedroom. Back at the Earl he draws a distinction that puzzles his partner. He knows who killed Gertrude but wonders how much blame the man bears.",
+          "refs": [0],
+          "links": [
+            { "label": "What the bedroom yields", "hash": "#low-town-tin?item=pocket" }
+          ]
+        }
+      ],
+      "stops": ["Gertrude", "Reinhardt", "Sarah", "Karl Widdershins", "Haimlin", "Warden"],
+      "note": "The family breaks apart before Warden arrives. Separate what the child is said to have cried from what her father tells the man who comes to the flat.",
+      "refs": [0, 2]
+    },
+    {
+      "name": "A foreman’s wages",
+      "major": true,
+      "visits": [
+        {
+          "id": "bread/reinhardt",
+          "place": "Reinhardt",
+          "label": "An income on the docks",
+          "locator": "Chapter 1 ¶15",
+          "note": "After war service he finds work as a foreman. Warden reckons it pays well by neighbourhood standards and remembers the change from holiday purchases to more frequent calls.",
+          "refs": [0]
+        },
+        {
+          "id": "bread/warden",
+          "place": "Warden",
+          "label": "A limit at the Earl",
+          "locator": "Chapter 1 ¶15",
+          "note": "About a year or a year and a half before the alarm, he made an arrangement with the veteran for a limited allowance of breath. He remembers seeing little of him afterwards.",
+          "refs": [0]
+        },
+        {
+          "id": "bread/others",
+          "place": "The other children",
+          "label": "The people behind the bargain",
+          "locator": "Chapter 1 ¶¶15, 57",
+          "note": "Warden says he was worried that money would come away from the growing family. The children remain unnamed as a group here. Nothing tells us where the others were when Sarah fled.",
+          "refs": [0]
+        },
+        {
+          "id": "bread/gertrude",
+          "place": "Gertrude",
+          "label": "What the room preserves",
+          "locator": "Chapter 1 ¶¶34–35, 57–59",
+          "note": "After recognizing the children’s mother Warden searches the family’s rooms. The flowers and prayer medals are still on the shelf, and he sees no broken furniture to suggest a struggle.",
+          "refs": [0]
+        },
+        {
+          "id": "bread/sarah",
+          "place": "Sarah",
+          "label": "A limit to his knowledge",
+          "locator": "Chapter 1 ¶¶24–26, 49–51",
+          "note": "The only child he can place is already away from the flat. Her escape comes to him through her father’s confession. The opening gives no account of who will care for her next.",
+          "refs": [0]
+        }
+      ],
+      "stops": ["Reinhardt", "Warden", "The other children", "Gertrude", "Sarah"],
+      "note": "Follow Warden’s uneasy efforts to protect a household while supplying the father with a drug. The bargain predates the discovery of the disks.",
+      "refs": [0]
+    },
+    {
+      "name": "What survives a name",
+      "major": true,
+      "visits": [
+        {
+          "id": "fever/parents",
+          "place": "Warden’s parents",
+          "label": "An older meaning",
+          "locator": "Chapter 3 ¶¶56–57",
+          "note": "The Professor names a drug. Warden remembers a disaster that killed his parents when he was about five. People still make a protective sign at the very mention of it.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "The old epidemic", "hash": "#low-town-tin-timeline?event=plague" }
+          ]
+        },
+        {
+          "id": "fever/sister",
+          "place": "Warden’s sister",
+          "label": "One death among many",
+          "locator": "Chapter 3 ¶57",
+          "note": "Alongside the estimate that half the city died, the narrator sets a much smaller count. His sister and both parents are the three relatives he identifies.",
+          "refs": [0]
+        },
+        {
+          "id": "fever/professor",
+          "place": "The Professor",
+          "label": "A costly dose",
+          "locator": "Chapter 3 ¶¶54–62",
+          "note": "The teacher Warden consults about the new name knows a price. An argent puts the drug beyond his own reach. Warden says he has never tried it either.",
+          "refs": [0, 4],
+          "links": [
+            { "label": "A price for one", "hash": "#low-town-tin?item=price" }
+          ]
+        },
+        {
+          "id": "fever/warden",
+          "place": "Warden",
+          "label": "Two leads, no source",
+          "locator": "Chapter 3 ¶¶63–75",
+          "note": "His questions draw out a report about Truss and a less certain one about Gerald. Warden wonders whether a newcomer could be holding back supplies. Neither speaker can identify a supplier.",
+          "refs": [0, 5],
+          "links": [
+            { "label": "How far the rumour goes", "hash": "#low-town-tin?item=rumour" }
+          ]
+        }
+      ],
+      "stops": ["Warden’s parents", "Warden’s sister", "The Professor", "Warden"],
+      "note": "A lost family and a former teacher give Warden two kinds of knowledge about red fever. The first belongs to his childhood, the second to a new market.",
+      "refs": [0, 3, 4, 5]
+    },
+    {
+      "name": "A pupil becomes a guardian",
+      "major": true,
+      "visits": [
+        {
+          "id": "trade/professor",
+          "place": "The Professor",
+          "label": "A last lesson",
+          "locator": "Chapter 3 ¶¶31–42, 47–48, 76–86",
+          "note": "The old teacher once trained three of the five best pickpockets in Rigus by Warden’s reckoning. Now he lives on gifts from his pupils. Even so, he manages to take Warden’s purse unnoticed.",
+          "refs": [0, 6],
+          "links": [
+            { "label": "What comes back", "hash": "#low-town-tin?item=purse" }
+          ]
+        },
+        {
+          "id": "trade/warden",
+          "place": "Warden",
+          "label": "Nine months to point",
+          "locator": "Chapter 3 ¶¶30–34",
+          "note": "He remembers a trade in which a child carries away a stolen purse, then learns to distract a mark. In nine months he was making the lift himself. He credits the Professor.",
+          "refs": [0]
+        },
+        {
+          "id": "trade/crane",
+          "place": "Blue Crane",
+          "label": "The old scale",
+          "locator": "Chapter 2 ¶¶60–64",
+          "note": "Bits of second-hand lore come back to Warden. He reaches for a scale with apprentices, initiates and numbered ranks. Mazzie doubts that counting accomplishments tells anyone how the Art works.",
+          "refs": [0]
+        },
+        {
+          "id": "trade/mazzie",
+          "place": "Mazzie",
+          "label": "A teacher’s reckoning",
+          "locator": "Chapter 2 ¶¶53–59, 65–69",
+          "note": "She learned her card trick over years. Wren needed six months. He has already overtaken her expectations, and she says she has taught him everything she means to teach.",
+          "refs": [0]
+        },
+        {
+          "id": "trade/wren",
+          "place": "Wren",
+          "label": "Where the lesson ends",
+          "locator": "Chapter 2 ¶¶14, 36–39, 66–70",
+          "note": "The pupil has just missed his sixth prediction with Mazzie’s oversized cards. The teacher still believes he could attain mastery. The unanswered question is where to find the next person who can help him.",
+          "refs": [0, 1]
+        }
+      ],
+      "stops": ["The Professor", "Warden", "Blue Crane", "Mazzie", "Wren"],
+      "note": "Warden learned quickly as a boy. Watch him try to measure another boy’s progress in a discipline he barely understands.",
+      "refs": [0, 1, 6]
+    },
+    {
+      "name": "The price of secrecy",
+      "major": true,
+      "visits": [
+        {
+          "id": "secret/wren",
+          "place": "Wren",
+          "label": "A guarded talent",
+          "locator": "Chapter 2 ¶¶11–15, 55–57",
+          "note": "His guardian cannot trace his ancestry but has recognized his gift. The first aim of the lessons was simply to keep the boy alive while he learned to use it.",
+          "refs": [0]
+        },
+        {
+          "id": "secret/warden",
+          "place": "Warden",
+          "label": "A condition on the search",
+          "locator": "Chapter 2 ¶¶67–74",
+          "note": "The prospect of a new teacher reopens an old problem. Warden believes a licensed practitioner would refuse the boy, and he is determined to keep Wren’s abilities from the Crown.",
+          "refs": [0]
+        },
+        {
+          "id": "secret/yancey",
+          "place": "Yancey",
+          "label": "A trusted introduction",
+          "locator": "Chapter 2 ¶¶74–80",
+          "note": "The Rhymer solved the problem once by putting Warden in touch with Mazzie. Now the intermediary himself has been visibly ill for six months, perhaps longer.",
+          "refs": [0]
+        },
+        {
+          "id": "secret/mazzie",
+          "place": "Mazzie",
+          "label": "A request refused",
+          "locator": "Chapter 2 ¶¶78–90",
+          "note": "Warden offers payment for a visit. Mazzie describes what she can sometimes do for sick children but refuses to hold out hope for Yancey. Her powers have a second limit.",
+          "refs": [0]
+        }
+      ],
+      "stops": ["Wren", "Warden", "Yancey", "Mazzie"],
+      "note": "Two requests for help pass through the same circle. The first concerns a boy with a dangerous gift. The second concerns the man who found his teacher.",
+      "refs": [0]
+    }
+  ],
+  "limits": "Hodder & Stoughton ebook sample, chapters 1–3 and the opening of chapter 4 through Adolphus’s trench memories. Count paragraphs after each chapter number. Finding the tin does not establish whether Reinhardt took the drug or what caused the killing. Warden describes a guardian’s duties. Wren’s ancestry and any formal adoption remain open. The family groups record unnamed relatives together. The two sides compare separate conversations."
 }

@@ -1,260 +1,436 @@
 {
   "chart": "diagram",
-  "note": "The letters below name towers held by each group in a reader’s account. The gap between the two questions matters. The student wants to get to D. The later factions want to hold it.",
-  "sources": ["https://spl.overdrive.com/media/152631", "https://russillosm.com/bigu.html"],
+  "note": "Casimir needs a room. The groups that later occupy the towers need control of a lobby. Read down each color from the letters through the holder to the terms for getting everyone out.",
+  "sources": [
+    "https://spl.overdrive.com/media/152631",
+    "https://russillosm.com/bigu.html",
+    "Neal Stephenson, The Big U (1984) · November · Sarah’s appointment with Krupp beneath C Tower",
+    "Neal Stephenson, The Big U (1984) · April · the partition of the Plex and the sixth-floor lobbies",
+    "Neal Stephenson, The Big U (1984) · April · the six flashing towers and the evacuation negotiations",
+    "Neal Stephenson, The Big U (1984) · April and May · Virgil’s order, Sarah’s broadcast and the trustees",
+    "Neal Stephenson, The Big U (1984) · November · SUB and TUG in the Student Senate"
+  ],
   "archetype": "board",
-  "cartouche": [225, 111],
+  "cartouche": [225, 95],
   "subtitle": "A reading of the Plex",
   "spec": [
+    { "mark": "text", "at": [880, 69], "text": "Which tower is D?", "size": 36, "style": "title", "tint": "red" },
+    {
+      "mark": "key",
+      "at": [468, 119],
+      "columns": 4,
+      "width": 215,
+      "size": 17,
+      "items": [
+        { "tint": "blue", "text": "Administration" },
+        { "tint": "red", "text": "GASF" },
+        { "tint": "teal", "text": "SUB Axis" },
+        { "tint": "gold", "text": "TUG" }
+      ]
+    },
+    { "mark": "rule", "points": [[40,170], [1360,170]], "tint": "ink", "weight": 1.6, "line": "solid" },
     {
       "mark": "text",
-      "at": [885, 76],
-      "text": "September   ·   student housing",
-      "size": 17,
+      "at": [240, 205],
+      "text": "November   ·   under C",
+      "size": 16,
       "style": "heading",
-      "tint": "ink"
+      "tint": "blue"
     },
-    { "mark": "text", "at": [885, 140], "text": "Which tower is D?", "size": 51, "style": "title", "tint": "red" },
+    {
+      "mark": "text",
+      "at": [699, 205],
+      "text": "September   ·   arrival",
+      "size": 16,
+      "style": "heading",
+      "tint": "red"
+    },
+    { "mark": "text", "at": [1150, 205], "text": "The base", "size": 16, "style": "heading", "tint": "ink" },
     {
       "mark": "card",
-      "box": [60, 237, 336, 103],
+      "box": [48, 222, 384, 82],
       "title": "Administration Bloc",
-      "text": "A name in the account",
-      "size": 28,
-      "tint": "ink",
-      "shape": "plain",
+      "text": "Krupp’s offices below C",
+      "size": 24,
+      "tint": "blue",
+      "shape": "page",
       "id": "bloc",
       "name": "Administration Bloc",
-      "locator": "First semester · September · the base and eight towers",
-      "note": "The description identifies the Administration Bloc separately. Its name alone tells us too little to set aside a whole tower for it.",
-      "refs": [0]
+      "locator": "November · Sarah in Krupp’s anteroom",
+      "note": "September’s list of doors says too little to assign a tower to the Bloc. On her November visit Sarah finds the offices beneath C Tower.",
+      "refs": [2]
     },
     {
       "mark": "card",
-      "box": [531, 216, 264, 121],
+      "box": [500, 222, 400, 82],
       "title": "Casimir’s goal",
-      "text": "He wants D Tower",
-      "size": 30,
+      "text": "A single in D Tower",
+      "size": 24,
       "tint": "red",
       "shape": "round",
       "id": "goal",
       "name": "Casimir’s destination",
       "locator": "First semester · September · the crowded lifts",
-      "note": "Casimir’s first problem is getting across the building. D Tower is the residence he wants to reach.",
+      "note": "D Tower is a residence near the sciences. Casimir has an assignment there before he learns how to reach it.",
       "refs": [0]
     },
     {
       "mark": "card",
-      "box": [970, 237, 355, 103],
+      "box": [962, 222, 385, 82],
       "title": "Eight residences",
-      "text": "Four wings apiece",
-      "size": 29,
-      "tint": "teal",
-      "shape": "plain",
+      "text": "Each cross stands for four wings",
+      "size": 24,
+      "tint": "ink",
+      "shape": "page",
       "id": "eight",
       "name": "How to count the towers",
       "locator": "First semester · September · the Plex in plan",
-      "note": "The account places towers at the corners and sides of the base. Count the crosses below by holder. Their order gives no bearings.",
+      "note": "Each side and corner of the base supports a tower. The crosses below count them by holder and give no compass bearings.",
       "refs": [0]
     },
-    { "mark": "rule", "points": [[54,401], [524,401]], "tint": "ink", "weight": 1, "line": "solid" },
-    { "mark": "rule", "points": [[851,401], [1346,401]], "tint": "ink", "weight": 1, "line": "solid" },
-    { "mark": "text", "at": [690, 406], "text": "Later in the novel", "size": 18, "style": "heading", "tint": "ink" },
-    { "mark": "text", "at": [700, 471], "text": "Who holds D?", "size": 44, "style": "title", "tint": "red" },
+    { "mark": "rule", "points": [[43,352], [435,352]], "tint": "ink", "weight": 1, "line": "solid" },
+    { "mark": "rule", "points": [[965,352], [1357,352]], "tint": "ink", "weight": 1, "line": "solid" },
+    {
+      "mark": "text",
+      "at": [700, 359],
+      "text": "April   ·   Who holds the towers?",
+      "size": 21,
+      "style": "heading",
+      "tint": "ink"
+    },
+    { "mark": "band", "box": [66, 389, 308, 410], "tint": "blue" },
     {
       "mark": "shape",
       "points": [
-        [-21,-65], [21,-65], [21,-21], [65,-21], [65,21], [21,21], [21,65], [-21,65], [-21,21], [-65,21], [-65,-21],
-        [-21,-21], [-21,-65]
+        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
+        [-19,-19], [-19,-54]
       ],
-      "at": [140, 580],
+      "at": [140, 457],
       "tint": "blue",
       "fill": "blue",
       "weight": 2
     },
-    { "mark": "text", "at": [140, 590], "text": "B", "size": 30, "style": "title", "tint": "blue" },
+    { "mark": "text", "at": [140, 465], "text": "B", "size": 26, "style": "title", "tint": "blue" },
     {
       "mark": "shape",
       "points": [
-        [-21,-65], [21,-65], [21,-21], [65,-21], [65,21], [21,21], [21,65], [-21,65], [-21,21], [-65,21], [-65,-21],
-        [-21,-21], [-21,-65]
+        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
+        [-19,-19], [-19,-54]
       ],
-      "at": [300, 580],
+      "at": [300, 457],
       "tint": "blue",
       "fill": "blue",
       "weight": 2
     },
-    { "mark": "text", "at": [300, 590], "text": "C", "size": 30, "style": "title", "tint": "blue" },
+    { "mark": "text", "at": [300, 465], "text": "C", "size": 26, "style": "title", "tint": "blue" },
     {
       "mark": "rule",
-      "points": [[79,665], [79,680], [361,680], [361,665]],
+      "points": [[84,523], [84,535], [356,535], [356,523]],
       "tint": "blue",
-      "weight": 2.3,
+      "weight": 2,
       "line": "solid"
     },
     {
       "mark": "card",
-      "box": [65, 703, 310, 89],
+      "box": [72, 551, 296, 74],
       "title": "Administration",
       "text": "Two towers",
-      "size": 26,
+      "size": 22,
       "tint": "blue",
       "shape": "round",
       "id": "admin",
       "name": "Administration",
-      "locator": "Steve’s The Big U Page · reader’s index, p. 271",
-      "note": "The index gives B and C to the administration. This later occupation cannot settle where the Administration Bloc stood in September.",
-      "refs": [1]
+      "locator": "April · the division and the sixth-floor lobbies · Steve’s The Big U Page · reader’s index, p. 271",
+      "note": "The administration’s squads hold B and C. Their occupation of two towers is a separate matter from the location of Krupp’s office.",
+      "refs": [1, 3]
     },
+    {
+      "mark": "link",
+      "from": "admin",
+      "to": "admin-order",
+      "tint": "blue",
+      "arrow": "end",
+      "weight": 2.4,
+      "id": "admin-exit",
+      "name": "Administration · terms of departure",
+      "locator": "April · the first display and evacuation agreements",
+      "note": "The officials agree to clear both towers when the evacuation party gives the word.",
+      "refs": [4]
+    },
+    {
+      "mark": "card",
+      "box": [72, 662, 296, 74],
+      "title": "On request",
+      "text": "B and C will clear",
+      "size": 21,
+      "tint": "blue",
+      "shape": "box",
+      "id": "admin-order",
+      "name": "On request",
+      "locator": "April to May · evacuation orders",
+      "note": "The administration is ready to clear its towers on the group’s signal. From the sewer Bud pictures the trustees leaving by helicopter from C.",
+      "refs": [4, 5]
+    },
+    { "mark": "text", "at": [220, 773], "text": "Flash first", "size": 16, "style": "caption", "tint": "blue" },
+    { "mark": "band", "box": [386, 389, 148, 410], "tint": "red" },
     {
       "mark": "shape",
       "points": [
-        [-21,-65], [21,-65], [21,-21], [65,-21], [65,21], [21,21], [21,65], [-21,65], [-21,21], [-65,21], [-65,-21],
-        [-21,-21], [-21,-65]
+        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
+        [-19,-19], [-19,-54]
       ],
-      "at": [460, 580],
+      "at": [460, 457],
       "tint": "red",
       "fill": "red",
       "weight": 2
     },
-    { "mark": "text", "at": [460, 590], "text": "D", "size": 30, "style": "title", "tint": "red" },
+    { "mark": "text", "at": [460, 465], "text": "D", "size": 26, "style": "title", "tint": "red" },
     {
       "mark": "rule",
-      "points": [[399,665], [399,680], [521,680], [521,665]],
+      "points": [[404,523], [404,535], [516,535], [516,523]],
       "tint": "red",
-      "weight": 2.3,
+      "weight": 2,
       "line": "solid"
     },
     {
       "mark": "card",
-      "box": [385, 703, 150, 89],
+      "box": [392, 551, 136, 74],
       "title": "GASF",
       "text": "One tower",
-      "size": 26,
+      "size": 22,
       "tint": "red",
       "shape": "round",
       "id": "gasf",
       "name": "GASF",
-      "locator": "Steve’s The Big U Page · reader’s index, p. 271",
-      "note": "The reader’s index puts D Tower in GASF hands. It supplies no transfer from Casimir.",
-      "refs": [1]
+      "locator": "April · the division and the sixth-floor lobbies · Steve’s The Big U Page · reader’s index, p. 271",
+      "note": "The Grand Army of Shekondar the Fearsome holds D Tower. Its access to the Burrows matters in a fight over entrances.",
+      "refs": [1, 3]
     },
+    {
+      "mark": "link",
+      "from": "gasf",
+      "to": "gasf-order",
+      "tint": "red",
+      "arrow": "end",
+      "weight": 2.4,
+      "id": "gasf-exit",
+      "name": "GASF · terms of departure",
+      "locator": "April · the first display and evacuation agreements",
+      "note": "The army controlling D accepts Virgil’s authority to call an evacuation.",
+      "refs": [4]
+    },
+    {
+      "mark": "card",
+      "box": [392, 662, 136, 74],
+      "title": "Virgil",
+      "text": "Gives the order",
+      "size": 21,
+      "tint": "red",
+      "shape": "box",
+      "id": "gasf-order",
+      "name": "Virgil",
+      "locator": "April to May · evacuation orders",
+      "note": "Virgil can order the Grand Army out. He leads the remaining troops upstairs after the preparations in the sewer.",
+      "refs": [4, 5]
+    },
+    { "mark": "text", "at": [460, 773], "text": "Flash first", "size": 16, "style": "caption", "tint": "red" },
+    { "mark": "band", "box": [546, 389, 308, 410], "tint": "teal" },
     {
       "mark": "shape",
       "points": [
-        [-21,-65], [21,-65], [21,-21], [65,-21], [65,21], [21,21], [21,65], [-21,65], [-21,21], [-65,21], [-65,-21],
-        [-21,-21], [-21,-65]
+        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
+        [-19,-19], [-19,-54]
       ],
-      "at": [620, 580],
+      "at": [620, 457],
       "tint": "teal",
       "fill": "teal",
       "weight": 2
     },
-    { "mark": "text", "at": [620, 590], "text": "E", "size": 30, "style": "title", "tint": "teal" },
+    { "mark": "text", "at": [620, 465], "text": "E", "size": 26, "style": "title", "tint": "teal" },
     {
       "mark": "shape",
       "points": [
-        [-21,-65], [21,-65], [21,-21], [65,-21], [65,21], [21,21], [21,65], [-21,65], [-21,21], [-65,21], [-65,-21],
-        [-21,-21], [-21,-65]
+        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
+        [-19,-19], [-19,-54]
       ],
-      "at": [780, 580],
+      "at": [780, 457],
       "tint": "teal",
       "fill": "teal",
       "weight": 2
     },
-    { "mark": "text", "at": [780, 590], "text": "F", "size": 30, "style": "title", "tint": "teal" },
+    { "mark": "text", "at": [780, 465], "text": "F", "size": 26, "style": "title", "tint": "teal" },
     {
       "mark": "rule",
-      "points": [[559,665], [559,680], [841,680], [841,665]],
+      "points": [[564,523], [564,535], [836,535], [836,523]],
       "tint": "teal",
-      "weight": 2.3,
+      "weight": 2,
       "line": "solid"
     },
     {
       "mark": "card",
-      "box": [545, 703, 310, 89],
+      "box": [552, 551, 296, 74],
       "title": "SUB Axis",
       "text": "Two towers",
-      "size": 26,
+      "size": 22,
       "tint": "teal",
       "shape": "round",
       "id": "axis",
       "name": "SUB Axis",
-      "locator": "Steve’s The Big U Page · reader’s index, p. 271",
-      "note": "SUB Axis holds both E and F in this account. The earlier plumbing prank affected E.",
-      "refs": [1]
+      "locator": "April · the division and the sixth-floor lobbies · Steve’s The Big U Page · reader’s index, p. 271",
+      "note": "The Stalinist Underground Battalion and its Terrorist allies hold E and F despite the contest in the base.",
+      "refs": [1, 3, 6]
     },
+    {
+      "mark": "link",
+      "from": "axis",
+      "to": "axis-order",
+      "tint": "teal",
+      "arrow": "end",
+      "weight": 2.4,
+      "id": "axis-exit",
+      "name": "SUB Axis · terms of departure",
+      "locator": "April · the first display and evacuation agreements",
+      "note": "At midnight Sarah tries the signal again. The residents of E and F start switching their lights to follow her.",
+      "refs": [4]
+    },
+    {
+      "mark": "card",
+      "box": [552, 662, 296, 74],
+      "title": "Big Wheel",
+      "text": "Sarah speaks on the radio",
+      "size": 21,
+      "tint": "teal",
+      "shape": "box",
+      "id": "axis-order",
+      "name": "Big Wheel",
+      "locator": "April to May · evacuation orders",
+      "note": "The Axis wants the sign relit. Sarah directs her listeners out of the building toward Big Wheel as Hyacinth arranges for it to go dark.",
+      "refs": [4, 5]
+    },
+    { "mark": "text", "at": [700, 773], "text": "Join at midnight", "size": 16, "style": "caption", "tint": "teal" },
+    { "mark": "band", "box": [866, 389, 468, 410], "tint": "gold" },
     {
       "mark": "shape",
       "points": [
-        [-21,-65], [21,-65], [21,-21], [65,-21], [65,21], [21,21], [21,65], [-21,65], [-21,21], [-65,21], [-65,-21],
-        [-21,-21], [-21,-65]
+        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
+        [-19,-19], [-19,-54]
       ],
-      "at": [940, 580],
+      "at": [940, 457],
       "tint": "gold",
       "fill": "gold",
       "weight": 2
     },
+    { "mark": "text", "at": [940, 465], "text": "A", "size": 26, "style": "title", "tint": "gold" },
     {
       "mark": "shape",
       "points": [
-        [-21,-65], [21,-65], [21,-21], [65,-21], [65,21], [21,21], [21,65], [-21,65], [-21,21], [-65,21], [-65,-21],
-        [-21,-21], [-21,-65]
+        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
+        [-19,-19], [-19,-54]
       ],
-      "at": [1100, 580],
+      "at": [1100, 457],
       "tint": "gold",
       "fill": "gold",
       "weight": 2
     },
+    { "mark": "text", "at": [1100, 465], "text": "H", "size": 26, "style": "title", "tint": "gold" },
     {
       "mark": "shape",
       "points": [
-        [-21,-65], [21,-65], [21,-21], [65,-21], [65,21], [21,21], [21,65], [-21,65], [-21,21], [-65,21], [-65,-21],
-        [-21,-21], [-21,-65]
+        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
+        [-19,-19], [-19,-54]
       ],
-      "at": [1260, 580],
+      "at": [1260, 457],
       "tint": "gold",
       "fill": "gold",
       "weight": 2
     },
+    { "mark": "text", "at": [1260, 465], "text": "G", "size": 26, "style": "title", "tint": "gold" },
     {
       "mark": "rule",
-      "points": [[879,665], [879,680], [1321,680], [1321,665]],
+      "points": [[884,523], [884,535], [1316,535], [1316,523]],
       "tint": "gold",
-      "weight": 2.3,
+      "weight": 2,
       "line": "solid"
     },
     {
       "mark": "card",
-      "box": [865, 703, 470, 89],
+      "box": [872, 551, 456, 74],
       "title": "TUG",
       "text": "Three towers",
-      "size": 26,
+      "size": 22,
       "tint": "gold",
       "shape": "round",
       "id": "tug",
       "name": "TUG",
-      "locator": "Steve’s The Big U Page · reader’s index, p. 271",
-      "note": "The index assigns the remaining three towers to TUG. Their letters are left open here.",
-      "refs": [1]
+      "locator": "April · the division and the sixth-floor lobbies · Steve’s The Big U Page · reader’s index, p. 271",
+      "note": "The Temple of Unlimited Godhead holds the other three. The April account names A, H and G and Hyacinth sees a winning line in tic-tac-toe.",
+      "refs": [1, 3, 6]
     },
     {
+      "mark": "link",
+      "from": "tug",
+      "to": "tug-order",
+      "tint": "gold",
+      "arrow": "end",
+      "weight": 2.4,
+      "id": "tug-exit",
+      "name": "TUG · terms of departure",
+      "locator": "April · the first display and evacuation agreements",
+      "note": "A brief display of flashing lights gives way to a much longer interruption of services for these three towers.",
+      "refs": [4]
+    },
+    {
+      "mark": "card",
+      "box": [872, 662, 456, 74],
+      "title": "After twelve hours",
+      "text": "The loss of water and power",
+      "size": 21,
+      "tint": "gold",
+      "shape": "box",
+      "id": "tug-order",
+      "name": "After twelve hours",
+      "locator": "April to May · evacuation orders",
+      "note": "The Temple agrees to evacuate on command after the group cuts electricity and water to its towers for twelve hours.",
+      "refs": [4]
+    },
+    { "mark": "text", "at": [1100, 773], "text": "Flash first", "size": 16, "style": "caption", "tint": "gold" },
+    { "mark": "rule", "points": [[44,826], [430,826]], "tint": "ink", "weight": 1, "line": "solid" },
+    { "mark": "rule", "points": [[970,826], [1356,826]], "tint": "ink", "weight": 1, "line": "solid" },
+    {
       "mark": "text",
-      "at": [700, 851],
-      "text": "A reader’s account of the division",
-      "size": 19,
+      "at": [700, 832],
+      "text": "The first display   ·   six towers flash",
+      "size": 17,
       "style": "heading",
       "tint": "ink"
     },
-    { "mark": "rule", "points": [[63,845], [422,845]], "tint": "ink", "weight": 1, "line": "solid" },
-    { "mark": "rule", "points": [[977,845], [1337,845]], "tint": "ink", "weight": 1, "line": "solid" },
     {
-      "mark": "text",
-      "at": [700, 896],
-      "text": "The names sort the towers by allegiance. Their positions remain open.",
-      "size": 24,
-      "style": "caption",
-      "tint": "ink"
+      "mark": "card",
+      "box": [56, 851, 581, 65],
+      "title": "A handful of guards",
+      "text": "With the outer stairs blocked, the sixth-floor lobby controls access.",
+      "size": 19,
+      "tint": "ink",
+      "shape": "plain",
+      "id": "guards",
+      "name": "Why towers can be held",
+      "locator": "April · contrast with the base",
+      "note": "Block the fire stairs at the wings and the remaining routes into a tower run through a single lobby. In the base even a bathroom can change hands.",
+      "refs": [3]
+    },
+    {
+      "mark": "card",
+      "box": [756, 851, 592, 65],
+      "title": "A signal seen from E and F",
+      "text": "The sign goes dark while the other six towers blink in unison.",
+      "size": 19,
+      "tint": "teal",
+      "shape": "plain",
+      "id": "signal",
+      "name": "The view from the Axis",
+      "locator": "April · Dex at the window",
+      "note": "The switches in the Burrows make six towers flash. From E and F the effect surrounds the Axis just as the sign outside falls dark.",
+      "refs": [4]
     }
   ]
 }

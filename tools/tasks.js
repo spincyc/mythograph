@@ -53,7 +53,8 @@ function packets({ worlds, works }, findings, depth = audit({ worlds, works })) 
     const pending = (byGroup[group] || []).sort(rank);
     const researchPaths = [groups.get(group).target, ...index.filter(d => d.targets?.some(id => targets.has(id)))
       .flatMap(d => [d.path, d.brief])].filter(f => f?.startsWith("research/") && fs.existsSync(path.resolve(__dirname, "..", f)));
-    if (deferred) researchPaths.push("research/volume-review/reading-access.md");
+    if (deferred || pending.some(item => item.deficits.some(d => d.startsWith("reading access:"))))
+      researchPaths.push("research/volume-review/reading-access.md");
     return {
       group, subject, category: category[subject], works: details, existing_sheets: ids, review_findings: issues,
       plate_data_path: plate, research_paths: [...new Set(researchPaths)].sort(),

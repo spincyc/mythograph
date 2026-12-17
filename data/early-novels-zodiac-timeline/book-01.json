@@ -1,10 +1,29 @@
 {
   "title": "Zodiac",
-  "sources": ["https://groveatlantic.com/book/zodiac/"],
-  "limits": "Chapter 1 in the Grove Atlantic excerpt. The morning markers date Taylor’s actions, including the act of reading. His plans and recollections add no stops to the ride.",
+  "sources": [
+    "https://groveatlantic.com/book/zodiac/",
+    "Neal Stephenson, Zodiac (1988) · Chapter 4 · Project Lobster, from the club to the Scoundrel",
+    "Neal Stephenson, Zodiac (1988) · Chapters 6–8 · the diversion, Tom’s survey and the hardware store",
+    "Neal Stephenson, Zodiac (1988) · Chapters 9–11 · Fisk, the beach demonstration and the arrest",
+    "Neal Stephenson, Zodiac (1988) · Chapter 12 · the drilling expedition to Spectacle Island",
+    "Neal Stephenson, Zodiac (1988) · Chapters 14–16 · the barge clipping, Tanya’s lab and repeat sampling",
+    "Neal Stephenson, Zodiac (1988) · Chapters 18–19 · the Buffalo sewer and the trip to the Falls",
+    "Neal Stephenson, Zodiac (1988) · Chapter 20 · the 1956 Globe photograph and the Biotronics meeting",
+    "Neal Stephenson, Zodiac (1988) · Chapter 21 · the Dorchester Bay dive and the Cigarette",
+    "Neal Stephenson, Zodiac (1988) · Chapter 22 · the Charles and Bart’s overnight sewer survey",
+    "Neal Stephenson, Zodiac (1988) · Chapters 23–24 · the house explosion, flight and televised search",
+    "Neal Stephenson, Zodiac (1988) · Chapters 25–27 · Boone’s camp, Dolmacher’s house and Kelvin’s basement",
+    "Neal Stephenson, Zodiac (1988) · Chapters 28–30 · the festival, the news helicopter and Kelvin’s proposal",
+    "Neal Stephenson, Zodiac (1988) · Chapters 32–33 · Spectacle Island, the shrine and the dead fish",
+    "Neal Stephenson, Zodiac (1988) · Chapters 34–35 · the Explorer, Debbie and the hospital",
+    "Neal Stephenson, Zodiac (1988) · Chapters 36–37 · the mine, Joe’s tow and the new boat",
+    "Neal Stephenson, Zodiac (1988) · Chapter 2 · Wyman’s van and Basco Security at the bridge"
+  ],
+  "limits": "Grove Atlantic supplies chapter 1. Later events follow an English transcription of uncertain edition. The bands group episodes and recollections, with no equal intervals implied. Taylor offers the impact of the barge as an explanation.",
   "routes": [
     {
       "name": "Taylor’s account",
+      "note": "Follow the first chapter from garden damage to the mailing, including memories and plans.",
       "refs": [0],
       "stops": [
         "Roscommon’s car",
@@ -24,8 +43,64 @@
         "Sports pages",
         "Blue Kills visit",
         "The envelope"
-      ],
-      "note": "Chapter 1 · Each turn follows a change in Taylor’s subject, from the sound of the pumpkins to the dispatch of the article."
+      ]
+    },
+    {
+      "name": "The sports page",
+      "note": "Read from editorial research to the appearance of a story and the cameras on the beach.",
+      "refs": [0, 2, 3],
+      "stops": ["Sports pages", "Blue Kills visit", "The envelope", "Red in print", "On camera", "Disputed cargo"]
+    },
+    {
+      "name": "The offshore survey",
+      "note": "Follow Taylor and Tom from the diversion to an unexpected shopping list and the public action.",
+      "refs": [0, 2, 3],
+      "stops": ["Jersey planned", "The decoy", "Offshore end", "Dave’s ride", "On camera"]
+    },
+    {
+      "name": "After the first sample",
+      "note": "Follow Taylor from the disappointing tests in Boston through the campaign in Buffalo to the offer at Biotronics.",
+      "refs": [5, 6, 7],
+      "stops": ["The first jar", "Empty results", "Buffalo", "Biotronics"]
+    },
+    {
+      "name": "Project Lobster",
+      "note": "Compare samples linked to traps with repeat tests on the harbor floor and the company’s explanation.",
+      "refs": [1, 5, 7, 8, 9],
+      "stops": [
+        "A costly grid", "Trap sites", "Tanya’s bench", "The first jar", "Empty results", "Biotronics",
+        "Bay sludge", "Mixture", "Natick"
+      ]
+    },
+    {
+      "name": "A barge out of place",
+      "note": "Revisit the same storm through the island trip, the newspaper and Taylor’s theory about the transformers.",
+      "refs": [0, 4, 5, 7, 13],
+      "stops": [
+        "Hurricane Alison", "Cut foot", "Old barge", "Adrift", "1956 photo", "The impact?", "At the shrine",
+        "Fresh kill"
+      ]
+    },
+    {
+      "name": "Taylor in flight",
+      "note": "The explosion separates Taylor from Boston until symptoms bring him back to investigate with Boone and Jim.",
+      "refs": [10, 11, 12],
+      "stops": [
+        "The blast", "Jim’s truck", "School portrait", "Rash", "Boone joins", "In the book", "Medford",
+        "Two cameras", "Oxygen"
+      ]
+    },
+    {
+      "name": "Two roads back",
+      "note": "A telephone and a parked van bring back encounters from Taylor’s first day. One points toward Dolmacher and the other toward the ship.",
+      "refs": [16, 1, 11, 15],
+      "stops": ["Wyman’s van", "At the club", "In the book", "Medford", "Same shoulder", "Naval mine"]
+    },
+    {
+      "name": "Saving the evidence",
+      "note": "Follow Taylor back across the harbor, from the fight on the barge to the public tow and the next trip out.",
+      "refs": [13, 14, 15],
+      "stops": ["At the shrine", "Fresh kill", "Debbie afloat", "Naval mine", "Towline", "Media dawn", "A new boat"]
     }
   ]
 }

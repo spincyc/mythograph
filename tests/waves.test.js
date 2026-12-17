@@ -31,7 +31,8 @@ test("group assignments cover the register and all views exactly once", () => {
   for (const job of jobs) {
     const unresolved = job.works.filter(w => w.basis !== "direct").map(w => w.id);
     assert.equal(job.waves.includes(3), unresolved.length > 0);
-    assert.equal(job.research_paths.includes("research/volume-review/reading-access.md"), unresolved.length > 0);
+    const partial = job.depth.some(item => item.deficits.some(d => d.startsWith("reading access:")));
+    assert.equal(job.research_paths.includes("research/volume-review/reading-access.md"), unresolved.length > 0 || partial);
     assert.ok(!job.assigned_visual_complement.flatMap(a => a.works || []).some(id => unresolved.includes(id)));
     assert.ok(job.research_paths.every(f => fs.existsSync(path.resolve(__dirname, "..", f))));
   }

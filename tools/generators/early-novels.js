@@ -21,6 +21,13 @@ const red = "#b04b2d", blue = "#416470", gold = "#b68238", paper = "#efdfba";
 const { line, box, shape, times, ring } = K;
 
 function write({ id, title, name, sources, mapSources = [], note, limits, geography, routes = [], anchors, ...rest }) {
+  if (geography.survey) {
+    const used = new Set(routes.flatMap(r => r.refs));
+    const ordered = sources.filter((_, i) => used.has(i));
+    for (const entry of [...routes, ...routes.flatMap(r => r.visits)])
+      entry.refs = entry.refs.map(i => ordered.indexOf(sources[i]));
+    sources = ordered;
+  }
   const dir = process.argv[2] || path.join(__dirname, "../../data", id);
   if (path.basename(dir) !== id) return;
   // The kit checks web links. Also retain the printed citation, in order,
@@ -59,6 +66,195 @@ const cross = (a, w) => [[-w,-a],[w,-a],[w,-w],[a,-w],[a,w],[w,w],[w,a],[-w,a],[
 const survey = { chart: "land", survey: true, climate: "none" };
 const sept = "First semester · September · ";
 const toTime = (id, event) => "#" + id + "-timeline?event=" + event;
+
+// Section references avoid assuming pagination in the two transcriptions.
+const citeU = section => "Neal Stephenson, The Big U (1984) · " + section;
+const uSources = [sample, transcription, index,
+  citeU("September · the Plexus, the mall and Casimir’s migraine"),
+  citeU("September · the piano in Emeritus Row and the oxygen cylinder"),
+  citeU("September and October · E12S, the wing meeting and Sarah’s forest"),
+  citeU("October to December · Project Spike, the meatloaf and the flooded lab"),
+  citeU("December · the Big Flush, the tree and Virgil’s parallel pipes"),
+  citeU("January · the White Priest, Steven Wilson and the uncharted passage"),
+  citeU("February section · the strike party and plans for March 31"),
+  citeU("March 31 · the expedition, the light barrier and the dissection"),
+  citeU("April · Krupp’s tour of E Tower and the ambush"),
+  citeU("April · Fred Fine and the APPASMU in the kitchens"),
+  citeU("April · from E12S to the Women’s Center and the courts"),
+  citeU("April · the partition of the Plex and the sixth-floor lobbies"),
+  citeU("April and May · Sarah’s broadcast, the dump and the city sewer"),
+  citeU("May · the Greathouse Organ and the aftermath"),
+  citeU("November · Sarah’s appointment with Krupp beneath C Tower"),
+];
+
+// Each strip traces a separate trip. The same site can appear from different
+// approaches. Only changes in level explicitly given in the scene get steps.
+function profiles(id, rows, { start, pitch, left, right, side = false }) {
+  const settlements = {}, titles = {}, routes = [], passages = [], strokes = [];
+  rows.forEach(([key, name, note, items], i) => {
+    const y = start + i * pitch;
+    const tint = [blue, red, "#836137"][i % 3];
+    const pts = items.map(([, , , , rise = 0], j) =>
+      [K.round(left + j * (right - left) / (items.length - 1)), y - rise]);
+    const curve = [];
+    const visits = items.map(([place, ref, locator, account, rise, event], j) => {
+      const p = pts[j], prev = pts[j - 1];
+      assert.ok(!settlements[place], place);
+      settlements[place] = { at: p, offset: [0, side ? 18 : (j % 2 ? -13 : 22)] };
+      if (prev) {
+        const x = K.round((p[0] + prev[0]) / 2);
+        const bends = p[1] === prev[1] ? [[x, p[1]]] : [[x - 7, prev[1]], [x + 7, p[1]]];
+        passages.push(leg(items[j - 1][0], place, ...bends));
+        curve.push(...bends);
+      }
+      curve.push(p);
+      const link = event ? [["Find this scene in time", toTime(id, event)]] : [];
+      return visit(key + "/" + place.toLowerCase().replace(/[^a-z0-9]+/g, "-"), place, place, locator, account, link, [ref]);
+    });
+    const refs = [...new Set(visits.map(v => v.refs[0]))];
+    routes.push({ ...walk(name, note, refs, visits), tint });
+    const mid = (left + right) / 2;
+    if (side) {
+      titles[name] = caption(118, y + 7, 16, i % 3 === 1 ? "warning" : "chamber");
+    } else {
+      titles[name] = caption(mid, y - 43, 17, i % 3 === 1 ? "warning" : "chamber");
+      const half = name.length * 4.4 + 14;
+      for (const run of [[left - 25, mid - half], [mid + half, right + 25]])
+        strokes.push(line(run.map(x => [x, y - 49]), 1.2, "guide"));
+    }
+    const [x, end] = pts.at(-1);
+    strokes.push(shape(K.ribbon(curve, 3.4), "roof", tint),
+      shape([[x+9,end-6],[x+22,end],[x+9,end+6]], "roof", tint));
+  });
+  return { routes, passages, settlements, titles, strokes };
+}
+
+function campusWalks() {
+  return profiles(group, [
+    ["arrival", "September  ·  From the Plexus to D",
+      "Casimir helps Sarah with a housing problem. Bud meets Casimir outside and sees him all the way to his room.", [
+        ["Housing desk", 0, sept + "Mrs. Santucci and the forms", "Casimir helps Sarah decode her door number. His own assignment is a single in D Tower.", 0, "line"],
+        ["Wastebasket", 3, sept + "the Plexus", "He spreads his map over a bin lid. The colored intersections offer him what looks like an efficient route."],
+        ["Lift bank", 3, sept + "moving day", "The parents and their bundles crowd the lifts. The adjacent stairs look inviting.", 0, "crowd"],
+        ["Fire stairs", 3, sept + "one-way doors", "From the lower levels he cannot get back inside through the stair doors.", 0, "locked"],
+        ["Embankment", 3, sept + "above the Turnpike", "Bud and Casimir emerge from separate fire doors above the road. The plan at left follows their walk."],
+        ["Mall doors", 3, sept + "the main entrance", "The pair pass through revolving doors on the Parkway side into the mall.", 0, "south"],
+        ["ID booths", 3, sept + "the long escalators", "They ride to the third floor and the guards wave them past the turnstiles.", 8],
+        ["D single", 3, sept + "the migraine", "When Casimir can barely see, Bud takes his arm and leads him to his bed.", 8, "bed"],
+      ]],
+    ["oxygen", "September  ·  Oxygen for Sharon",
+      "The return trip from a lab makes Casimir carry a cylinder up two flights. He finds a lift on a second trip.", [
+        ["Sharon’s office", 4, sept + "the piano", "The piano has broken through the ceiling. Bert Nix stays with the injured professor as Casimir runs for help.", 7, "piano"],
+        ["Hall corner", 4, sept + "a collision", "Virgil is already on his way to investigate the crash when Casimir collides with him."],
+        ["Gas stores", 4, sept + "the master key", "Virgil unlocks a lab. Together they strap an oxygen bottle to a cart.", -7],
+        ["Stair foot", 4, sept + "two floors down", "The cart is no use without a freight lift. Casimir shoulders the load.", -7],
+        ["Wreckage", 4, sept + "Sharon’s side", "Back beside Sharon, Casimir releases the gas. Virgil deals with a fire in the pipe ash.", 7],
+        ["Burrows lift", 4, sept + "second run", "Casimir returns to the science bloc for a regulator and more oxygen. This time he finds a lift.", -7],
+        ["Oxygen tent", 4, sept + "waiting for the ambulance", "An improvised tent serves until the ambulance crew takes Sharon away.", 7],
+      ]],
+    ["forest", "September to October  ·  Sarah’s forest",
+      "Follow the borrowed colors from a communal project to a private wall, then trace the search for a finer brush.", [
+        ["E12 lobby", 5, sept + "move-in", "Wing residents greet Sarah at a card table as she comes through the stair door with her bags."],
+        ["Room 49", 5, sept + "the double", "Her assigned roommate lives with a boyfriend in A Tower. Sarah has the dark, symmetrical room to herself."],
+        ["Study lounge", 5, sept + "wing meeting", "Sarah walks down the hall in the second week. Almost everyone else at the meeting wears a bathrobe."],
+        ["Paint closet", 5, "October · before sunrise", "Abandoning the laundry, she finds paint left from the wing’s Castle in the Air."],
+        ["Forest wall", 5, "October · the mural", "Back in her room she mixes a range of greens and paints right over the light fixture.", 0, "forest"],
+        ["Sears", 5, "October · mall errand", "To add branches to her wall she goes down to buy fine brushes and black paint.", -9],
+        ["Cafeteria line", 5, "October · return from the mall", "She passes a long queue and the smell of food without stopping to eat."],
+        ["Sarah’s bed", 5, "October · looking at the forest", "She sits back to inspect the patches of color. The work can go on indefinitely."],
+      ]],
+    ["spike", "October to December  ·  Casimir’s sample",
+      "The first rats come from a trap. A later test of the food gives Casimir an answer just as water breaks into the lab.", [
+        ["Box trap", 6, "October · Project Spike, day three", "Casimir finds six live rats in his trap near the Cafeteria despite the poison scattered there.", 6],
+        ["Physics lab", 6, "October · Sharon’s former lab", "He brings the trap to the Burrows. He has even stored a sleeping bag in the lab.", -6, "trap"],
+        ["Cafeteria exit", 6, "December · Savory Meatloaf Night", "After weeks of sampling, Casimir gets a slice of meatloaf past the guards in his sock.", 6],
+        ["Lab terminal", 6, "December · the analysis", "The result persuades him there is rat meat in the food. Water starts coming through the walls.", -6, "meat"],
+        ["Freight door", 6, "December · opposite the lab", "Looking for the maintenance crew, he finds water and sparks in the elevator shaft. He leaves the doors open for drainage.", -6],
+        ["Neutron source", 6, "December · storage wall collapse", "Back inside, he sees the water carry his source out of the room and across the hall.", -6],
+        ["Shaft lip", 6, "December · after the torrent", "He looks into the dark and thinks he hears an alarm far below. He cannot see where the source has gone.", -6, "loss"],
+      ]],
+    ["priest", "January  ·  Virgil leaves the game",
+      "Virgil’s escape from the rats takes him beyond the sewer plan. The final doors are within sight, beyond his hiding place.", [
+        ["Spiral stair", 8, "January · mustering for the game", "Playing the White Priest, Virgil brings the flashing Sceptre underground.", 8],
+        ["Sewer main", 8, "January · Steven’s screams", "Separated from the others, he starts back toward Steven. A swarm turns him the other way.", -6],
+        ["Left branch", 8, "January · the apparent dead end", "Running his hand along the left wall, he finds a turning missing from the plans.", -6],
+        ["Rat junction", 8, "January · the Sceptre", "The flash clears a small space around him. He edges away from the press of animals.", -6, "rats"],
+        ["Bat passage", 8, "January · the headlamp", "A failing lamp reveals a ceiling covered in bats and a floor much easier to cross.", -6, "bats"],
+        ["Lookout", 8, "January · sliding doors", "He drops against the wall well short of the lit end. From there he sees armed guards and a cylinder disappear behind steel doors.", -6, "guard"],
+      ]],
+    ["expedition", "March 31  ·  The return to the tunnels",
+      "Virgil leads Bud, Hyacinth, Sarah, Casimir and Fred back below ground. A sample makes the return journey.", [
+        ["Burrows", 10, "March 31 · rendezvous", "The six find students still absorbed in research and games despite the strike."],
+        ["Pipe room", 10, "March 31 · lowest sublevel", "A freight lift and Fred’s directions bring them to the plumbing. Virgil opens the adjoining room.", -4],
+        ["Stair attack", 10, "March 31 · the descent", "One rat holds onto Virgil’s leg. Bud kills it and the party leaves it bagged on the stair.", -7],
+        ["Catwalks", 10, "March 31 · sewer mains", "The party keeps to narrow walks along the larger tunnels. Rats use them too.", -9],
+        ["Side tunnel", 10, "March 31 · the signal", "The instruments pick up an artificial tone coming from one branch.", -9],
+        ["Light barrier", 10, "March 31 · foil on the floor", "The group reaches a frame of lights. Sarah sees only one line of human footprints beyond it.", -9],
+        ["Tripod", 10, "March 31 · watch on the doors", "Sarah watches the delivery through binoculars as the counter registers a surge. The party stays outside.", -9, "cart"],
+        ["Stair cache", 10, "March 31 · return", "They collect the rat. Three men briefly descend again to test its fellows’ response to sound.", -7],
+        ["Lab sink", 10, "March 31 · dissection", "In Sharon’s old lab, the party opens the specimen and can find no heart. Fred’s watch signals midnight.", 0, "heart"],
+      ]],
+    ["tour", "April 1  ·  Krupp’s tour with Bud",
+      "A lift cuts the president off from the press. In the fire stairs Bud meets a friend travelling against the flow.", [
+        ["E Tower base", 11, "April · 11.35 a.m.", "Bud is the faculty guide for Krupp’s visit. Sixteen elevators and four fire stairs serve this lobby.", -7],
+        ["Ninth floor", 11, "April · the farewell", "The students in the car get off together. One gives Krupp a warning."],
+        ["Stalled car", 11, "April · passing twelve", "The lift lurches to a halt below the waiting ambush.", 6, "ambush"],
+        ["E13 lobby", 11, "April · above the car", "Krupp and Bud reach the lobby under fire and consider whether to try to hold the wing.", 9],
+        ["Landing", 11, "April · descent", "They find Casimir climbing toward Sarah. He means to continue despite the warnings.", 2],
+        ["Sixth floor", 11, "April · last flight", "They burst into the main lobby. Armed men wait behind the door and an explosion follows them down the stairs.", -7],
+        ["Wall phone", 11, "April · call to twelve", "Bud tries to reach Lucy and Hyacinth. Neither answers.", -7],
+      ]],
+    ["fine", "April 1  ·  Fred Fine changes vehicles",
+      "Fred leaves the cafeteria on foot. A blocked kitchen exit sends his miniature tank straight through the dining room.", [
+        ["Mess hall", 12, "April · after noon", "Fred recognizes the wider fighting while still in the Cafeteria and makes for the nearest serving bay.", 0, "riot"],
+        ["Steam tables", 12, "April · the serving bay", "He gets over the tables into kitchens already contested by several factions."],
+        ["Store lift", 12, "April · warehouse corridor", "A captain holds the elevator at the end of a hallway. Fred leaves food swelling in hot water behind him."],
+        ["Tank closet", 12, "April · the Burrows", "The APPASMU waits in storage. News of Krupp’s predicament sends Fred and three others back into the lift in the vehicle.", -9, "tank"],
+        ["Potato mound", 12, "April · return upstairs", "The mixture now blocks the elevator exit. The tank goes right through it."],
+        ["Vat aisle", 12, "April · back exit", "An overturned vat has sealed the back door with pasta. The crew turns back toward the serving bays."],
+        ["Salad bar", 12, "April · SUB bunker", "The crew drives the Axis from its position behind overturned tables and collects abandoned weapons."],
+        ["Below E", 12, "April · the rescue", "The tank breaks through glass on its way to E Tower. There it meets Bud and Krupp."],
+      ]],
+    ["escape", "April  ·  Sarah, Lucy and Hyacinth seek shelter",
+      "The roof offers a shortcut to the Union. A refusal at the Women’s Center sends the group into Axis custody.", [
+        ["E12S", 13, "April · leaving the wing", "The three leave the twelfth floor together, heading for the Women’s Center.", 9],
+        ["Bud’s suite", 13, "April · Lucy’s key", "They rest and borrow clothes, then break the picture window and lower themselves onto the roof."],
+        ["Tar City", 13, "April · the roof crossing", "Running across the roof keeps them out of the crowded corridors but exposes them to missiles from above.", -3, "crossing"],
+        ["Food stores", 13, "April · hole in the roof", "They descend through the hole and squeeze across the tops of stacked supplies, above a guard.", -8],
+        ["Kitchens", 13, "April · steam and partitions", "They pass through the door partly blocked by pasta and reach a service corridor. Four other women join them.", -8],
+        ["Union offices", 13, "April · student activities", "The seven pass along a quiet hall toward incense and chanting.", -8],
+        ["Women’s Center", 13, "April · Yllas at the door", "They decline the demanded rite of entry. Archers take them into the athletics area.", -8],
+        ["Courts", 13, "April · racquetball prison", "An empty court becomes their cell. Their captors have overlooked their weapons and the prisoners break out.", -8, "courts"],
+        ["GASF lines", 13, "April · fourth-floor outpost", "Sarah asks Fred for shelter for the refugees and access to the Science Shop. He gives her a platoon.", -8],
+      ]],
+    ["last", "May  ·  The last trip in the APPASMU",
+      "Bud, Casimir and Fred approach the dump in the tank. Only two ride it out to the city sewer.", [
+        ["Railgun", 15, "May · Sarah’s broadcast", "The team waits below while Sarah directs an evacuation above. The first fifty feet of the tunnel hold the gun.", -7],
+        ["Foil field", 15, "May · final approach", "The tank moves through the long stretch of foil and parks twenty feet short of the lights.", -7],
+        ["Spotlights", 15, "May · after the shot", "The crew destroys the barrier and follows the rats toward the opening.", -7],
+        ["Dump door", 15, "May · the breach", "Fred climbs out after a fleeing man. Bud cannot tell whether he wants to save him or kill him.", -7, "breach"],
+        ["City sewer", 15, "May · turning back", "Casimir turns the vehicle away from the dump. He and Bud reach the municipal network as the organ continues playing.", -7],
+        ["Manhole", 15, "May · first light", "Guardsmen wait at the opening and pull them up to the street.", 3],
+        ["Street reunion", 15, "May · dawn", "Their friends are waiting about half a mile from the Plex. Bud hears the organ and the generators coming into accord.", 3, "street"],
+      ]],
+  ], { left: 590, right: 1310, start: 99, pitch: 89 });
+}
+
+function traces(events) {
+  const byId = Object.fromEntries(events.map(e => [e.id,e]));
+  const refs = items => [...new Set(items.flatMap(e => e.refs))];
+  return {
+    links: rows => rows.map(([from,to,kind,note,options]) => {
+      const pair = [byId[from],byId[to]];
+      return { from,to,kind,note, books: pair[0].books, refs: refs(pair),
+        locator: pair.map(e => e.locator).join(" · "), ...options };
+    }),
+    journeys: rows => rows.map(([name,note,ids]) => {
+      const items = (typeof ids === "string" ? ids.split(" ") : ids).map(id => byId[id]);
+      return { name,note,refs: refs(items),stops: items.map(e => e.name) };
+    }),
+  };
+}
 
 function plex() {
   // The roof in plan. No assignment of a letter to a compass point.
@@ -121,28 +317,45 @@ function plex() {
       "Casimir comes in on the opposite side. His destination gives the detour its point, but this walk ends at the door.",
       [["Who later holds D Tower", "#" + group + "-towers?item=gasf"]]),
   ];
+  const walks = campusWalks();
+  const at = ([px, py]) => [K.round(42 + px * 0.43), K.round(198 + py * 0.43)];
+  const anchor = Object.fromEntries(Object.entries(a).map(([name, point]) => [name, at(point)]));
+  const streets = [
+    [209, 599].map(py => [line([[35,py],[470,py]], 1.7), line([[35,py+7],[470,py+7]], 1.7)]),
+    [467, 476].map(px => line([[px,209],[px,266],[px+7,312],[px,404],[px,606]], 1.5)),
+    [306, 489].map(py => line(K.smooth([[384, py],[456, py],[470, py+19],[495, py+14],[490, py-6],[470, py-8]]), 1.2)),
+    line([[35,616],[478,616]], 1.2, "guide"),
+  ];
   write({
-    id: group, title: U, name: "Outside the Plex", sources: [sample],
-    note: "September puts eight housing towers around a square base. Read the cross shapes from above and the single tower at right in section. Each of the four wings runs 160 feet. The outline follows Casimir from north to south along the east face. Door positions and proportions are schematic.",
-    limits: "First semester, September. D Tower is the goal. The walk fixes no tower letters on the plan or route through the interior. The separate mention of the Administration Bloc leaves its size open.",
-    geography: { ...survey, cartouche: [1132, 80], compass: [100, 96] },
-    anchors: a, scene: K.group(plan, section),
+    id: group, title: U, name: "Outside the Plex",
+    sources: uSources.slice(0, 16),
+    note: "The plan follows Casimir and Bud from the Turnpike around the east face to the Parkway. The section counts floors in one of eight residences. At right, read each trip from left to right. A step marks a climb or descent. The same room may appear in several trips.",
+    limits: "The plan fixes no tower letters or exact door positions. The strips give sequence, with no common scale for distance or height. Later scenes follow an English transcription of uncertain edition. The months and episode titles identify the passages.",
+    geography: { ...survey, cartouche: [202, 69], compass: [455, 111], panels: { x: [540] } },
+    anchors: anchor, scene: K.group(streets, K.place(K.group(plan),42,198,{ scale: 0.43 }),
+      K.place(K.group(section.slice(1)), -353, 530, { scale: 0.46 }), walks.strokes),
     places: {
-      settlements: { "North exits": spot(a.north, -20, -25), "East face": spot(a.east, 18, 6), "South entrance": spot(a.south, -20, 35) },
+      regions: { "Plex plan and section": [0,0,540,960], "Trips through the Plex": [540,0,860,960] },
+      settlements: {
+        "North exits": spot(anchor.north, -16, -14), "East face": spot(anchor.east, 0, 30),
+        "South entrance": spot(anchor.south, -15, 21), ...walks.settlements,
+      },
       titles: {
-        "Three blocks": caption(57, mid, 20, "tier", -90), "September": caption(c, mid - 105, 19, "tier"),
-        "Bound for D Tower": caption(c, mid - 27, 31), "Crowded elevators": caption(c, mid + 14, 21, "warning"),
-        "Locked stair doors": caption(c, mid + 48, 21, "warning"), "Eight residences": caption(c, mid + 115, 18, "tier"),
-        "25 storeys": caption(1265, 419, 24),
-        "Four wings": caption(1265, 486, 19), "160 ft each": caption(1265, 517, 19),
-        "6 above": caption(1282, 705, 22), "3 below": caption(1282, 786, 22),
-        "One tower and base in section": caption(1150, 861, 20),
+        "Turnpike": caption(139, 234, 16), "Reagan Parkway": caption(144, 584, 16),
+        "Three blocks": caption(52, 405, 15, "tier", -90), "September": caption(242, 362, 11, "tier"),
+        "Bound for D": caption(242, 390, 19), "Crowded lifts": caption(242, 408, 14,"warning"),
+        "Locked doors": caption(242, 424, 14,"warning"), "Eight residences": caption(242, 453, 11,"tier"),
+        "Tower section": caption(345, 679, 23),
+        "25 storeys": caption(345, 716, 18), "Four wings of 160 ft": caption(345, 745, 17),
+        "Base above grade · 6": caption(345, 852, 16), "Below grade · 3": caption(345, 899, 16),
+        ...walks.titles,
       },
     },
-    routes: [walk("Casimir Radon", "September · The north exits offer a way to the south entrance when the elevators and stairs fail him.", [0], visits)],
-    passages: [leg("North exits", "East face", a.out, [door + 26, a.out[1]], [east - 26, a.ne[1]], a.ne,
-      [east, a.ne[1] + 26]), leg("East face", "South entrance", [east, a.se[1] - 26],
-      a.se, [east - 26, a.se[1]], [door + 26, a.around[1]], a.around)],
+    routes: [walk("Casimir Radon", "September · The north exits offer a way to the south entrance when the elevators and stairs fail him.", [0], visits),
+      ...walks.routes],
+    passages: [leg("North exits", "East face", anchor.out, at([door + 26, a.out[1]]), at([east - 26, a.ne[1]]),
+      anchor.ne, at([east, a.ne[1] + 26])), leg("East face", "South entrance", at([east, a.se[1] - 26]),
+      anchor.se, at([east - 26, a.se[1]]), at([door + 26, a.around[1]]), anchor.around), ...walks.passages],
   });
 }
 plex();
@@ -170,54 +383,138 @@ function semester() {
     ["roof", "building", "Tar City", sept + "the exterior walk, roof description",
       "While Casimir walks below, the narrator describes rats and roaches up on the roof. Casimir cannot see them from here.", 1, "revelation"],
     ["south", "student", "South entrance", sept + "after the east face",
-      "Casimir reenters on the far side. The walk supplies no indoor shortcut."],
-    ["pipes", "building", "E Tower’s pipes", page(137),
-      "In the reader’s account Klein targets Fenrick. Shared plumbing spreads the effects of the prank through E Tower.", 2],
-    ["rats", "below", "Rats at a junction", "January · Virgil in the tunnels, junction",
-      "Virgil encounters rats underground. Nothing here identifies them with the animals the narrator described in September.", 1, "discovery"],
-    ["bats", "below", "Bats overhead", "January · tunnel chase, side passage",
-      "The side passage brings Virgil under bats. The change of scene gives us a second encounter.", 1, "discovery"],
-    ["party", "student", "Project Spike", page(201),
-      "At Bud’s party, according to the reader’s index, Virgil asks Casimir about Project Spike.", 2],
-    ["partition", "building", "Who holds D?", page(271),
-      "By the division described in the reader’s index GASF holds D. Casimir’s destination has become a political stake.", 2, "revelation"],
-  ]).map(e => ({ ...e, t: e.readingOrder, segment: "scenes" }));
-  const refs = [0, 1, 2];
+      "Bud and Casimir pass through a row of revolving doors. Escalators take them to a third-floor identity check."],
+    ["bed","student","D at last",sept + "the migraine",
+      "Casimir can no longer see well enough to find his room. Bud takes his arm, leads him there and draws the blinds.",3],
+    ["room","council","E12S",sept + "Sarah’s double",
+      "The student president discovers that her assigned roommate lives in A Tower. She can have both halves of their room.",5],
+    ["piano","student","The piano",sept + "Sharon’s office",
+      "A piano comes through the ceiling, leaving Sharon badly injured and the room open to the sky.",4],
+    ["oxygen","student","Two flights",sept + "the cylinder",
+      "Virgil’s key gets the men into a lab. With no freight elevator to help, Casimir carries oxygen upstairs to Sharon.",4],
+    ["forest","council","A forest","October · Sarah’s wall",
+      "Sarah borrows the colors of her wing’s Castle in the Air. She wants a room that will remind her of the world outside.",5],
+    ["trap","below","Six rats","October · Project Spike, day three",
+      "With Sharon in a coma, Casimir has taken over his lab. He transfers rats there from a trap near the Cafeteria.",6],
+    ["bloc","council","Beneath C","November · Sarah’s meeting with Krupp",
+      "Wood paneling, living plants and windows that open distinguish the administrative offices beneath C Tower from the rest of the Plex.",17],
+    ["pipes","building","E Tower’s pipes","December · the television cue · " + page(137),
+      "Klein’s allies flush on the same television cue. The cold water fails and steam pours from Fenrick’s stall.",7],
+    ["fire","building","A burning tree","December · the elevator fire",
+      "Someone sends a burning tree down in a lift. The fire hose near Bud’s suite yields only air.",7],
+    ["meat","below","Meatloaf","December · Casimir’s terminal",
+      "The meatloaf sample yields the result he has sought for weeks. He reads the high carbon-14 level as evidence of rats in the food.",6],
+    ["loss","below","Source lost","December · the storage wall gives way",
+      "Casimir opens the freight shaft to drain the flood. A wave sweeps the neutron source out of his lab.",6],
+    ["valves","building","Second supply","December · Virgil at the city mains",
+      "Eight uses of his master key get Virgil to the controls. He switches the Plex to the parallel supply.",7],
+    ["rats","below","Rats at a junction","January · Virgil in the tunnels, junction",
+      "Virgil encounters rats underground. Nothing here identifies them with the animals the narrator described in September.",1,"discovery"],
+    ["bats","below","Bats overhead","January · tunnel chase, side passage",
+      "The side passage brings Virgil under bats. The change of scene gives us a second encounter.",1,"discovery"],
+    ["guard","below","Steel doors","January · beyond the bat passage",
+      "An armed detail moves a cylinder through doors missing from the plans. Virgil watches from the floor of the tunnel.",8],
+    ["resign","council","Resignation","February · first sentence, looking back to January 1",
+      "The narrator reports that Sarah has resigned her student office. The date goes back to the start of the previous month.",18],
+    ["strike","council","Strike","February section · the walkout",
+      "After the MegaUnion walkout Bud sees more of his friends at his suite. He throws them a strike party.",9],
+    ["party","student","Project Spike","Strike party · Virgil’s question · " + page(201),
+      "Virgil questions Casimir about his lost source. He suspects the secret activity underground may be more important to the rats than the accident.",9],
+    ["date","student","A date set","Strike party · Hyacinth’s questions",
+      "Virgil describes what he saw underground. With Hyacinth pressing for specifics, the group chooses March 31 for its expedition.",9],
+    ["cart","below","A delivery","March 31 · Sarah at the binoculars",
+      "From the tunnel the party sees a cylinder go through the doors during a scheduled waste pickup. The Geiger counter responds.",10],
+    ["heart","below","No heart","March 31 · Sharon’s lab",
+      "The dissection of their rat leaves everyone looking at vessels with no heart between them. Fred’s watch beeps at midnight.",10,"discovery"],
+    ["ambush","building","Lift ambush","April 1 · Krupp’s tour",
+      "Above the twelfth floor the lift halts. Krupp and Bud use the roof hatch and climb up to the thirteenth-floor lobby.",11],
+    ["riot","building","Cafeteria","April 1 · the fight at lunch",
+      "In the midst of the fighting Fred recognizes the strategic value of the kitchens. He heads over the serving tables.",12],
+    ["tank","building","APPASMU","April · Fred at the controls",
+      "Fred brings the armored vehicle up from the Burrows. A blocked back exit forces him to cross the Cafeteria to get to E.",12],
+    ["crossing","council","Across the roof","April · Bud’s picture window",
+      "Lucy, Sarah and Hyacinth avoid crowded corridors by running over Tar City and descending through a hole into the food stores.",13],
+    ["courts","council","Courts","April · the Women’s Center and the prison",
+      "The women are taken to a racquetball court. The guards fail to disarm them. After the escape Sarah negotiates passage through Fred’s lines.",13],
+    ["partition","building","Who holds D?","April · tower entrances · " + page(271),
+      "The GASF holds D, the administration B and C, the Axis E and F and TUG the last three. A few people in a sixth-floor lobby can control a whole tower.",14,"revelation"],
+    ["worm","below","The Worm","April · Virgil recalls the March 31 challenge",
+      "Virgil remembers a message from the Worm and the next day’s lockout. He used the operator’s station to rejoin the contest.",19],
+    ["trustees","student","Two requests","April · Casimir at the board table",
+      "Casimir asks for the radio station and a person who can turn the Big Wheel sign on and off at the group’s request.",20],
+    ["six","council","Six blink","April · Electrical Control",
+      "Bud and the others switch six towers on and off in unison. Dex in E13S finds that Big Wheel has gone dark.",20],
+    ["radio","council","90.3","April · Sarah’s broadcasts",
+      "Sarah persuades the Axis to follow her on the radio. E and F begin to flash too, unevenly at first.",20],
+    ["clear","council","Leave now","May · Big Wheel goes dark",
+      "Hyacinth phones the sign’s controller. Sarah tells her audience to leave the Plex and walk toward Big Wheel.",15],
+    ["breach","below","The breach","May · attack on the dump",
+      "A shot opens the door and the rats pour through. Fred leaves the vehicle. Bud loses sight of him.",15],
+    ["street","student","First light","May · city sewer",
+      "Casimir turns the vehicle around. He and Bud emerge into daylight through a manhole about half a mile away.",15],
+    ["organ","building","Low C","May · Pertinax at the organ",
+      "Bud recognizes the sound matching the TUG generators and takes up a megaphone to warn the crowd. The windows blow out.",16],
+    ["collapse","building","Eight fall","May · the last pedal",
+      "The masonry breaks apart. The towers come down together and then the girders beneath them give way.",16,"apocalypse"],
+    ["fan","student","The fan","May · final paragraph",
+      "Virgil sits by his stack of discs. On a crushed sofa the Go Big Red Fan still turns in the breeze.",16],
+  ]).map(e => ({ ...e, t:e.readingOrder, segment:"scenes" }));
+  const sources = [...uSources, citeU("February · Sarah’s January resignation"),
+    citeU("April · Virgil’s account of the Worm and Janus"), citeU("April · the trustees, the switches and Big Wheel")];
+  for (const item of events) {
+    if (["pipes","party","partition"].includes(item.id)) item.refs.push(2);
+    if (["rats","bats"].includes(item.id)) item.refs.push(8);
+  }
+  const { links, journeys } = traces(events);
   write({
-    id: group + "-timeline", title: U, name: "D Tower, twice", sources: [sample, transcription, index],
-    note: "D Tower first matters to one student. By the later division of the Plex, holding it matters to a faction. Along the way, compare what the narrator knows about the roof with what Virgil finds below.",
-    limits: "The September sample fixes Casimir’s obstacles. The roof and tunnel accounts follow an unofficial transcription of uncertain edition. The later page numbers belong to a reader’s index.",
+    id: group + "-timeline", title: U, name: "D Tower, twice", sources,
+    note: "D Tower first matters to one transfer student. Holding it later matters to a faction. Follow the routes above and below ground until an evacuation turns on who can control the lights.",
+    limits: "The public sample covers September. Later scenes follow an English transcription of uncertain edition. Supplemental page numbers belong to a reader’s index.",
     geography: {
-      chart: "timeline", archetype: "chronicle", cartouche: [700, 44], calendar: "Scenes in reading order",
+      chart:"timeline", archetype:"chronicle", cartouche:[700,44], calendar:"Scenes in reading order",
       chronology: {
-        basis: "September’s walk opens the sequence. The roof description interrupts the detour. The reader’s index places the prank after finals and the division of the towers much later.",
-        travel: "Follow Casimir down to the street, then compare Tar City above him with Virgil’s January encounters below.",
-        uncertainty: "Spacing counts selected passages. The roof description dates no sighting by Casimir. The unofficial transcription leaves the edition uncertain and the index supplies page references for its own copy.", refs,
+        basis:"The scenes follow the order of telling. The February section reports a January resignation and carries the strike through March. The April account looks back to Virgil’s challenge on March 31.",
+        travel:"Follow Sarah from E12S to the microphone or descend with Virgil. As students learn to bypass the controls that thwart Casimir, they also learn how to empty the building.",
+        uncertainty:"Spacing counts passages. The roof description dates no sighting by Casimir. The party offers competing explanations for the rats. The narrative gives no continuous route between their habitats.",
+        refs:[0,1,9,10,18,19,20],
       },
-      tracks: [track("student", "Casimir", "Access", red), track("building", "Plex", "Above ground", blue),
-        track("below", "Virgil", "Underground", "#73502f")],
-      scale: { ...scale("scenes", events.length - 0.4, "scene"), xLeft: 159, xRight: 1360 },
-      axis: { ticks: [[1, "September"], [4, "Stairwell"], [6, "Outside"], [8, "After finals"], [9, "January"],
-        [11, "Party"], [12, "Division"]].map(([t, label]) => tick(t, label, "scenes")) },
+      tracks: [track("building","Plex","Shared services",blue), track("below","Below","Labs and tunnels","#73502f"),
+        track("student","Casimir and Bud","Access",red), track("council","Sarah and rivals","Control","#476b46")],
+      scale:{ ...scale("scenes",events.length,"scene"), xLeft:159,xRight:1360 },
+      axis:{ ticks:[["line","September"],["north","Outside"],["room","Housing"],["forest","Oct."],
+        ["bloc","Nov."],["fire","Dec."],["rats","January"],["resign","February"],["cart","March 31"],["ambush","April"],
+        ["partition","Division"],["trustees","Board"],["clear","May"],["organ","Dawn"]]
+        .map(([id,label]) => tick(events.find(e => e.id === id).t,label,"scenes")) },
       events,
-      links: [
-        { from: "crowd", to: "locked", kind: "causal", locator: sept + "elevators and stairwell",
-          books: [U], refs: [0], note: "The crowd at the elevators sends Casimir to the stairs." },
-        { from: "locked", to: "north", kind: "causal", locator: sept + "stairs and exits",
-          books: [U], refs: [0], note: "After the locked doors, Casimir tries going outside." },
-        { from: "north", to: "south", kind: "causal", curve: -127, label: "Around the east face",
-          books: [U], refs: [0], locator: sept + "walk outside", note: "Casimir gets to the far entrance by walking around the building." },
-        { from: "goal", to: "partition", kind: "foreshadow", certainty: "inferred",
-          via: [[392, 461], [1220, 461]], label: "The same D Tower", books: [U], refs: [0, 2],
-          locator: sept + "the elevators · " + page(271),
-          note: "The place Casimir needs to reach in September becomes one of the prizes in the struggle for control." },
-        { from: "roof", to: "rats", kind: "foreshadow", certainty: "inferred", label: "Rats above and below",
-          books: [U], refs: [1], locator: "September · exterior walk · January · tunnel junction",
-          note: "The rooftop animals anticipate Virgil’s encounter. No account traces their movement underground." },
-      ],
+      links: links([
+        ["crowd","locked","causal","The crowd at the elevators sends Casimir to the stairs."],
+        ["locked","north","causal","The locked doors leave Casimir looking for a way out."],
+        ["north","south","causal","The walk along the east side gets Casimir to the south entrance.",{curve:-45}],
+        ["goal","partition","foreshadow","The place Casimir needs to reach in September becomes a prize in the struggle for control.",{certainty:"inferred",curve:-135,label:"D Tower, room to stronghold"}],
+        ["roof","rats","foreshadow","The rooftop animals anticipate Virgil’s encounter. No account traces their movement underground.",{certainty:"inferred"}],
+        ["piano","oxygen","causal","Sharon’s injury sends Casimir running for oxygen.",{curve:-65}],
+        ["fire","valves","causal","The failed hose tells Virgil he must switch the water supply.",{curve:-55}],
+        ["party","date","causal","Virgil’s account of the guarded doors persuades the others to organize an expedition."],
+        ["riot","tank","causal","The outbreak sends Fred down for his armored vehicle."],
+        ["six","radio","causal","The dark sign and the display around E and F make the Axis receptive to Sarah’s orders."],
+        ["organ","collapse","causal","The last low note accompanies the failure of the walls and the steel frame."],
+      ]),
     },
-    routes: [{ name: "From registration to division", refs, stops: events.map(e => e.name),
-      note: "Read from September’s registration line through Virgil’s January chase to the later division of the towers." }],
+    routes: journeys([
+      ["From registration to division","Read from September’s registration through the January chase to the political division of the towers.",
+        "line goal crowd locked north roof south bed pipes rats bats party partition"],
+      ["Sarah and the residence","Follow Sarah’s search for space of her own through the crisis and her return to public life.",
+        "line room forest bloc resign strike crossing courts radio clear"],
+      ["Casimir and Virgil","A professor’s accident brings them together. Work in the lab soon crosses paths with an underground investigation.",
+        "piano oxygen trap meat loss party date cart heart"],
+      ["Pipework","Compare the effect on Fenrick, the dry fire hose, the flooded lab and the response at the mains.","pipes fire loss valves"],
+      ["Beyond the plans","The underground game and the later expedition take Virgil to the same guarded passage. Follow the final approach in the tank.",
+        "rats bats guard date cart heart breach street"],
+      ["Tower war","Follow the struggle over lifts and food, then see how six towers help Sarah reach the other two.",
+        "ambush riot tank crossing courts partition trustees six radio clear"],
+      ["Virgil and the end of the Plex","Follow the contest for control from the computer room to the last broadcast and the collapse.",
+        "worm trustees six clear breach street organ collapse fan"],
+    ]),
   });
 }
 semester();
@@ -228,50 +525,89 @@ const claim = (id, name, locator, note, refs = [0]) => ({ id, name, locator, not
 const card = (box, title, text, size, tint, shape, source) => ({ mark: "card", box, title, text, size, tint, shape, ...source });
 
 function towers() {
+  const sources = [sample,index,uSources[17],uSources[14],
+    citeU("April · the six flashing towers and the evacuation negotiations"),
+    citeU("April and May · Virgil’s order, Sarah’s broadcast and the trustees"),
+    citeU("November · SUB and TUG in the Student Senate")];
   const spec = [
-    text(885, 76, "September   ·   student housing", 17, "heading"),
-    text(885, 140, "Which tower is D?", 51, "title", "red"),
-    card([60, 237, 336, 103], "Administration Bloc", "A name in the account", 28, "ink", "plain",
-      claim("bloc", "Administration Bloc", sept + "the base and eight towers",
-        "The description identifies the Administration Bloc separately. Its name alone tells us too little to set aside a whole tower for it.")),
-    card([531, 216, 264, 121], "Casimir’s goal", "He wants D Tower", 30, "red", "round",
-      claim("goal", "Casimir’s destination", sept + "the crowded lifts",
-        "Casimir’s first problem is getting across the building. D Tower is the residence he wants to reach.")),
-    card([970, 237, 355, 103], "Eight residences", "Four wings apiece", 29, "teal", "plain",
-      claim("eight", "How to count the towers", sept + "the Plex in plan",
-        "The account places towers at the corners and sides of the base. Count the crosses below by holder. Their order gives no bearings.")),
-    rule([[54, 401], [524, 401]]), rule([[851, 401], [1346, 401]]),
-    text(690, 406, "Later in the novel", 18, "heading"),
-    text(700, 471, "Who holds D?", 44, "title", "red"),
+    text(880,69,"Which tower is D?",36,"title","red"),
+    { mark:"key", at:[468,119], columns:4, width:215, size:17, items:[
+      { tint:"blue", text:"Administration" }, { tint:"red", text:"GASF" },
+      { tint:"teal", text:"SUB Axis" }, { tint:"gold", text:"TUG" },
+    ] },
+    rule([[40,170],[1360,170]],"ink",1.6),
+    text(240,205,"November   ·   under C",16,"heading","blue"),
+    text(699,205,"September   ·   arrival",16,"heading","red"),
+    text(1150,205,"The base",16,"heading"),
+    card([48,222,384,82],"Administration Bloc","Krupp’s offices below C",24,"blue","page",
+      claim("bloc","Administration Bloc","November · Sarah in Krupp’s anteroom",
+        "September’s list of doors says too little to assign a tower to the Bloc. On her November visit Sarah finds the offices beneath C Tower.",[2])),
+    card([500,222,400,82],"Casimir’s goal","A single in D Tower",24,"red","round",
+      claim("goal","Casimir’s destination",sept + "the crowded lifts",
+        "D Tower is a residence near the sciences. Casimir has an assignment there before he learns how to reach it.")),
+    card([962,222,385,82],"Eight residences","Each cross stands for four wings",24,"ink","page",
+      claim("eight","How to count the towers",sept + "the Plex in plan",
+        "Each side and corner of the base supports a tower. The crosses below count them by holder and give no compass bearings.")),
+    rule([[43,352],[435,352]]),rule([[965,352],[1357,352]]),
+    text(700,359,"April   ·   Who holds the towers?",21,"heading"),
   ];
-  // The group widths count towers. There is no implied campus geography.
   const holdings = [
-    ["admin", "Administration", ["B", "C"], "blue", "The index gives B and C to the administration. This later occupation cannot settle where the Administration Bloc stood in September."],
-    ["gasf", "GASF", ["D"], "red", "The reader’s index puts D Tower in GASF hands. It supplies no transfer from Casimir."],
-    ["axis", "SUB Axis", ["E", "F"], "teal", "SUB Axis holds both E and F in this account. The earlier plumbing prank affected E."],
-    ["tug", "TUG", ["", "", ""], "gold", "The index assigns the remaining three towers to TUG. Their letters are left open here."],
+    ["admin","Administration",["B","C"],"blue",
+      "The administration’s squads hold B and C. Their occupation of two towers is a separate matter from the location of Krupp’s office.",
+      "On request","B and C will clear",
+      "The administration is ready to clear its towers on the group’s signal. From the sewer Bud pictures the trustees leaving by helicopter from C."],
+    ["gasf","GASF",["D"],"red",
+      "The Grand Army of Shekondar the Fearsome holds D Tower. Its access to the Burrows matters in a fight over entrances.",
+      "Virgil","Gives the order",
+      "Virgil can order the Grand Army out. He leads the remaining troops upstairs after the preparations in the sewer."],
+    ["axis","SUB Axis",["E","F"],"teal",
+      "The Stalinist Underground Battalion and its Terrorist allies hold E and F despite the contest in the base.",
+      "Big Wheel","Sarah speaks on the radio",
+      "The Axis wants the sign relit. Sarah directs her listeners out of the building toward Big Wheel as Hyacinth arranges for it to go dark."],
+    ["tug","TUG",["A","H","G"],"gold",
+      "The Temple of Unlimited Godhead holds the other three. The April account names A, H and G and Hyacinth sees a winning line in tic-tac-toe.",
+      "After twelve hours","The loss of water and power",
+      "The Temple agrees to evacuate on command after the group cuts electricity and water to its towers for twelve hours."],
   ];
   let n = 0;
-  for (const [id, name, letters, tint, note] of holdings) {
+  for (const [id,name,letters,tint,note,trigger,caption,exit] of holdings) {
     const start = 140 + n * 160, end = start + (letters.length - 1) * 160, middle = (start + end) / 2;
+    const first = id !== "axis", order = id + "-order", cause = id + "-exit";
+    const where = "April · the division and the sixth-floor lobbies · " + page(271);
+    const basis = id === "tug" ? [4] : [4,5];
+    spec.push({mark:"band",box:[start-74,389,end-start+148,410],tint});
     for (const letter of letters) {
       const x = 140 + 160 * n++;
-      spec.push({ mark: "shape", points: [...cross(65, 21), [-21,-65]], at: [x, 580], tint, fill: tint, weight: 2 });
-      if (letter) spec.push(text(x, 590, letter, 30, "title", tint));
+      spec.push({ mark:"shape",points:[...cross(54,19),[-19,-54]],at:[x,457],tint,fill:tint,weight:2 },
+        text(x,465,letter,26,"title",tint));
     }
-    spec.push(rule([[start - 61, 665], [start - 61, 680], [end + 61, 680], [end + 61, 665]], tint, 2.3),
-      card([middle - (end - start) / 2 - 75, 703, end - start + 150, 89], name,
-        ["", "One tower", "Two towers", "Three towers"][letters.length], 26, tint, "round",
-        claim(id, name, page(271), note, [1])));
+    spec.push(rule([[start-56,523],[start-56,535],[end+56,535],[end+56,523]],tint,2),
+      card([start-68,551,end-start+136,74],name,["","One tower","Two towers","Three towers"][letters.length],22,tint,"round",
+        claim(id,name,where,note,id === "axis" || id === "tug" ? [1,3,6] : [1,3])),
+      { mark:"link",from:id,to:order,tint,arrow:"end",weight:2.4,
+        ...claim(cause,name + " · terms of departure","April · the first display and evacuation agreements",{
+          admin:"The officials agree to clear both towers when the evacuation party gives the word.",
+          gasf:"The army controlling D accepts Virgil’s authority to call an evacuation.",
+          axis:"At midnight Sarah tries the signal again. The residents of E and F start switching their lights to follow her.",
+          tug:"A brief display of flashing lights gives way to a much longer interruption of services for these three towers.",
+        }[id],[4]) },
+      card([start-68,662,end-start+136,74],trigger,caption,21,tint,"box",
+        claim(order,trigger,"April to May · evacuation orders",exit,basis)),
+      text(middle,773,first ? "Flash first" : "Join at midnight",16,"caption",tint));
   }
-  spec.push(text(700, 851, "A reader’s account of the division", 19, "heading"),
-    rule([[63, 845], [422, 845]]), rule([[977, 845], [1337, 845]]),
-    text(700, 896, "The names sort the towers by allegiance. Their positions remain open.", 24, "caption"));
+  spec.push(rule([[44,826],[430,826]]), rule([[970,826],[1356,826]]),
+    text(700,832,"The first display   ·   six towers flash",17,"heading"),
+    card([56,851,581,65],"A handful of guards","With the outer stairs blocked, the sixth-floor lobby controls access.",19,"ink","plain",
+      claim("guards","Why towers can be held","April · contrast with the base",
+        "Block the fire stairs at the wings and the remaining routes into a tower run through a single lobby. In the base even a bathroom can change hands.",[3])),
+    card([756,851,592,65],"A signal seen from E and F","The sign goes dark while the other six towers blink in unison.",19,"teal","plain",
+      claim("signal","The view from the Axis","April · Dex at the window",
+        "The switches in the Burrows make six towers flash. From E and F the effect surrounds the Axis just as the sign outside falls dark.",[4])));
   write({
-    id: group + "-towers", title: U, name: "Eight towers divided", sources: [sample, index],
-    note: "The letters below name towers held by each group in a reader’s account. The gap between the two questions matters. The student wants to get to D. The later factions want to hold it.",
-    limits: "September describes the residences. The political division follows Steve’s index at page 271. Neither the arrangement here nor the later occupations locate the Administration Bloc.",
-    geography: { chart: "diagram", archetype: "board", cartouche: [225, 111], subtitle: "A reading of the Plex", spec },
+    id: group + "-towers", title: U, name: "Eight towers divided", sources,
+    note: "Casimir needs a room. The groups that later occupy the towers need control of a lobby. Read down each color from the letters through the holder to the terms for getting everyone out.",
+    limits: "The crosses count residences by allegiance. Their order gives no compass bearings. The April account supplies the letters and the later negotiations, checked in an English transcription of uncertain edition. The supplemental page number belongs to a reader’s index.",
+    geography: { chart:"diagram", archetype:"board", cartouche:[225,95], subtitle:"A reading of the Plex", spec },
   });
 }
 towers();
@@ -348,10 +684,12 @@ const harborShore = [
     [-70.92974,42.33365], [-70.92324,42.32595], [-70.9257,42.32555],
   ],
   [
-    [-70.9305,42.32174], [-70.92607,42.32134], [-70.92621,42.31799], [-70.9291,42.31791],
+    [-70.9305,42.32174], [-70.92908,42.32216], [-70.92607,42.32134], [-70.92562,42.31921],
+    [-70.92621,42.31799], [-70.92822,42.31735], [-70.9291,42.31791], [-70.93057,42.3198],
   ],
   [
-    [-70.94004,42.32454], [-70.94176,42.32663], [-70.9409,42.32773], [-70.93386,42.32641],
+    [-70.94004,42.32454], [-70.94074,42.32551], [-70.94176,42.32663], [-70.9409,42.32773],
+    [-70.9398,42.32766], [-70.93643,42.32666], [-70.93386,42.32641], [-70.93693,42.32591],
   ],
 ];
 // MassGIS HYDRO100K_POLY, Charles River (USGS 100k, feature 1899,
@@ -393,6 +731,124 @@ const charles = [
 ];
 
 // The five points are on the locator only. The ride below unfolds in profile.
+const citeZ = section => "Neal Stephenson, Zodiac (1988) · " + section;
+const zSources = [grove,
+  citeZ("Chapter 4 · Project Lobster, from the club to the Scoundrel"),
+  citeZ("Chapters 6–8 · the diversion, Tom’s survey and the hardware store"),
+  citeZ("Chapters 9–11 · Fisk, the beach demonstration and the arrest"),
+  citeZ("Chapter 12 · the drilling expedition to Spectacle Island"),
+  citeZ("Chapters 14–16 · the barge clipping, Tanya’s lab and repeat sampling"),
+  citeZ("Chapters 18–19 · the Buffalo sewer and the trip to the Falls"),
+  citeZ("Chapter 20 · the 1956 Globe photograph and the Biotronics meeting"),
+  citeZ("Chapter 21 · the Dorchester Bay dive and the Cigarette"),
+  citeZ("Chapter 22 · the Charles and Bart’s overnight sewer survey"),
+  citeZ("Chapters 23–24 · the house explosion, flight and televised search"),
+  citeZ("Chapters 25–27 · Boone’s camp, Dolmacher’s house and Kelvin’s basement"),
+  citeZ("Chapters 28–30 · the festival, the news helicopter and Kelvin’s proposal"),
+  citeZ("Chapters 32–33 · Spectacle Island, the shrine and the dead fish"),
+  citeZ("Chapters 34–35 · the Explorer, Debbie and the hospital"),
+  citeZ("Chapters 36–37 · the mine, Joe’s tow and the new boat"),
+];
+function fieldTrips() {
+  // Index zero is the publisher excerpt and the next five are gazetteer
+  // credits on the ride. Keep the chapter references in narrative order.
+  const stops = rows => rows.map(([place, chap, where, note, event]) => {
+    const ref = [4,8,11,12,16,19,20,21,22,24,27,30,33,35,37].findIndex(last => chap <= last) + 6;
+    return [place, ref, "Chapter " + chap + " · " + where, note, 0, event];
+  });
+  return profiles(ride, [
+    ["lobster", "4  ·  Project Lobster", "Taylor trades the street grid for open water. The fishermen give him both samples and the positions of their traps.", stops([
+      ["North End", 4, "from the T", "Taylor takes the train into Boston and walks across the North End to get to the boat."],
+      ["Yacht club", 4, "Dolmacher at lunch", "Questioned about his membership, Taylor meets Dolmacher. His old acquaintance hints at a process Taylor ought to like.", "grail"],
+      ["Club locker", 4, "ice for the trip", "Taylor takes a cooler from the locker. He can count on the cook for ice."],
+      ["Rope ladder", 4, "low tide", "The drop from the pier to the Zodiac is long enough to require the ladder."],
+      ["Boston Harbor", 4, "beyond the piers", "The narrow channels widen. Out on the water Taylor thinks through the cost of gathering samples on a grid.", "grid"],
+      ["Off Eastie", 4, "near the airport", "Taylor finds Gallagher’s Scoundrel. Its crew pass him lobsters and point to the trap sites on a chart.", "catch"],
+      ["North End pier", 4, "Commercial Street traffic", "Back near the North End he slows for people fishing from a pier. He gives up on warning them about flounder."],
+    ])],
+    ["survey", "6–8  ·  Tom’s dives", "While Artemis draws attention and Debbie and Tanya close the gate, Tom and Taylor follow a different line offshore.", stops([
+      ["Blowfish", 6, "briefing before dawn", "Taylor briefs Jim’s crew aboard the ketch. Artemis then heads conspicuously toward the Coast Guard.", "decoy"],
+      ["Off Blue Kills", 6, "second Zodiac", "Tom and Taylor leave quietly in a separate boat. They listen to the diversion by radio."],
+      ["Brush island", 7, "LANDSAT landmark", "A small island about a mile off Blue Kills Beach gives them a place to prepare for the dives."],
+      ["Black water", 7, "Tom goes under", "Taylor tows the submerged diver to the change of color. Tom goes on alone."],
+      ["Wooded shore", 7, "the right of way", "Taylor works along the shore checking features against his maps. Tom returns with film of the diffuser."],
+      ["Pipe end", 7, "compass course", "Repeated dives establish how far the pipe extends. Its end is surprisingly close to the island they started from.", "pipe"],
+      ["Public beach", 8, "leaving Tom", "Taylor wades ashore to think. A crowd has gathered around a dead dolphin."],
+      ["Hardware store", 8, "Dave’s Cadillac", "Hagenauer gives Taylor a ride. The store has supplies that could turn a survey into a demonstration.", "shop"],
+    ])],
+    ["flare", "12  ·  Island gas", "An experiment with landfill gas takes Wes and Taylor ashore. The injury on this trip changes what Taylor sees next.", stops([
+      ["Island anchorage", 12, "Saturday aboard the Blowfish", "The crew anchors off Spectacle Island with pipes and a rented rig."],
+      ["Landing site", 12, "ferrying the rig", "Another boat already occupies the best landing. The crew brings the equipment over by Zodiac."],
+      ["Water’s edge", 12, "the confrontation", "Wes returns for Taylor after a quarrel with the party on shore. Taylor cuts a foot getting into the boat.", "cut"],
+      ["Damaged rig", 12, "the return", "The men on shore have damaged the drill. The crew resorts to driving the pipe by hand."],
+      ["Ketch deck", 12, "treating the wound", "Taylor dresses his foot aboard the Blowfish. Walking hurts enough to make a Zodiac preferable."],
+      ["Stranded barge", 12, "northeast corner", "He investigates a rusty barge stranded far above the low water. Its position needs explaining.", "barge"],
+      ["Gas pipe", 12, "Frank’s breakthrough", "He returns to the crew. Gas is finally escaping and the experiment ends with a flare."],
+    ])],
+    ["chase", "21  ·  The Cigarette", "A dive for evidence ends with a pursuit. Taylor can get beneath a pier in a boat the size of the Zodiac.", stops([
+      ["Downtown fuel", 21, "after Gallagher’s chart", "Taylor brings the boat downtown to refuel. The trap location on the chart is only a lead."],
+      ["Gear pickup", 21, "the office", "He collects diving gear and hauls it back to the club. By launch time it is dark and foggy."],
+      ["Dorchester Bay", 21, "the alternative dive", "He opts to sample the bay. The shallower site offers another way to test the mismatch between the trap and the lab."],
+      ["Overflow", 21, "under the outfall", "Taylor retrieves lobster tissue and sludge. Back at the surface he hears a propeller.", "dive"],
+      ["Zodiac", 21, "the waiting speedboat", "He gets back aboard despite the Cigarette and its wake. The turn toward the city becomes a race.", "duel"],
+      ["South Boston piers", 21, "low water", "He takes the Zodiac between the piles while the tide is low."],
+      ["Fort Point Channel", 21, "the turn", "A change of course brings the pursuing speedboat into the pilings.", "wreck"],
+      ["Summer Street Bridge", 21, "ashore at last", "Taylor crosses the channel and lands near the bridge. He gets help repairing the boat."],
+    ])],
+    ["sewers", "22  ·  With Bart", "The sample goes to the lab. Taylor meets Bart upstream and they switch to the van for the overnight search.", stops([
+      ["Aquarium", 22, "pay phone and Seal Pool", "Taylor calls from the docks and gives a detective an account of the crash."],
+      ["MIT landing", 22, "a pause for tools", "He heads into the office for equipment to test the sewers."],
+      ["University lab", 22, "across the river", "The sludge contains an assortment of organic chlorine compounds. Forecast rain threatens to wash away the trail.", "test"],
+      ["Harvard bend", 22, "up the Charles", "He passes Harvard on his right and ties up beyond the cemeteries near the pancake restaurant."],
+      ["Soldiers Field Road", 22, "the riverbank", "Taylor meets Bart. They load the motor into the van and secure the boat on top."],
+      ["Roxbury", 22, "the four-lane street", "Finding a manhole over the right tunnel takes them into unfamiliar streets."],
+      ["Wellesley", 22, "the westward search", "As the trail leads west they begin sampling more frequently."],
+      ["Natick", 22, "the subdivision", "The signal vanishes across a housing development. The houses’ own discharge fails to explain the break.", "gap"],
+      ["TechDale", 22, "Cochituate Avenue", "Another mile brings them to an industrial development. They learn that Biotronics is among the tenants."],
+    ])],
+    ["fugitive", "23–26  ·  Flight", "Taylor loses track of time on the water. Compare his fragmentary recollection with the much tidier story on the news.", stops([
+      ["Brighton yard", 23, "the last messages", "Bart gets a chair through a window. They are outside when the house explodes.", "blast"],
+      ["Waterfront park", 23, "rain downtown", "Taylor assembles his Zodiac while the Coast Guard tows a yacht he recognizes."],
+      ["Past the airport", 23, "heading out", "He opens the throttle beyond the airport. A helicopter appears behind him."],
+      ["Maine coast", 23, "the gas station", "He reasons that he must have reached land to refuel. His account of the passage is already hazy."],
+      ["Smaller lake", 23, "running dry", "Taylor recalls sinking the deflated Zodiac in a lake reached by river. He gives no dependable course inland."],
+      ["Winnebago", 24, "waking up", "He recognizes Jim Grandfather’s truck through the curtains. Canada turns out to be a mistaken guess.", "jim"],
+      ["Boone’s tent", 25, "the trout", "After seeing the rash on his own skin, Taylor goes to Boone and explains the problem.", "rash"],
+      ["Medford", 26, "Dolmacher’s house", "Back in greater Boston, the three men find a dead Basco security man at Dolmacher’s home."],
+    ])],
+    ["festival", "28–30  ·  The rally", "Jim tracks Dolmacher with Taylor while Boone keeps Pleshy talking. Television provides two angles on the same moment.", stops([
+      ["Game cabin", 28, "northbound", "They trace Dolmacher to Survival Game headquarters, reaching the log cabin in the small hours."],
+      ["State park", 28, "Lumbermen’s Festival", "His car is easy to find at the New Hampshire festival. The man is harder to locate."],
+      ["Gas station", 29, "warning the police", "Taylor phones in a warning from down the road. The group divides the search."],
+      ["Forest trail", 29, "Jim’s detour", "Jim slips off the trail. Taylor finds him in the trees, trying to work out where Dolmacher went."],
+      ["Berry patch", 29, "above the festival", "Tracks lead Taylor up toward a raspberry patch. Boone has Pleshy’s attention and Dolmacher draws a gun.", "rally"],
+      ["Logan", 30, "the interview", "A news helicopter brings them back to Boston in exchange for Boone’s interview."],
+      ["Aquarium stop", 30, "Blue Line", "Boone checks the club while Taylor stays out of sight. A replacement Zodiac is there."],
+      ["Watertown Square", 30, "via Kenmore", "The two men ride a bus from Kenmore and finish on foot. Kelvin has a proposal for the harbor.", "kelvin"],
+    ])],
+    ["party", "32–35  ·  Rescue", "The party on Spectacle Island gives cover for a second look at the wreck. The search soon turns to Debbie.", stops([
+      ["GEE slip", 32, "Bart and Amy at the ladder", "Bart helps Amy down while Taylor and Boone attend to the outboard."],
+      ["Explorer approach", 32, "passing the ship", "The crew gets a look at the Basco Explorer on the way out to the party."],
+      ["Spectacle Island", 33, "through the crowd", "Taylor and Boone cut straight across the party to the old barge."],
+      ["Barge catwalks", 33, "the shrine", "They inspect the compartments. A fight drives them over a dividing wall.", "shrine"],
+      ["Opposite shore", 33, "fish in the surf", "The smell seems strongest near the ship. The state of the dead fish points toward a recent release.", "fish"],
+      ["Explorer deck", 34, "the diversion", "Taylor and Bart accept a tour from a sailor while Boone has slipped away."],
+      ["Unlit boat", 34, "the search for Debbie", "Bart spots a boat without lights. Taylor throws a flotation cushion toward Debbie and doubles back to pick her up.", "cushion"],
+      ["Emergency room", 35, "Storrow Drive", "The Zodiac gets them close enough to carry Debbie the rest of the way. They have to find the right doctor."],
+    ])],
+    ["tow", "36–37  ·  Joe’s tow", "Taylor and Boone free the Explorer. Joe takes the ship where reporters can board it.", stops([
+      ["Chelsea", 36, "the long way", "Taylor approaches Basco by van via Chelsea and the Revere Beach Parkway."],
+      ["Everett River", 36, "the bridge", "He drives beyond the plant before parking. The group gathers on the bank."],
+      ["Explorer hull", 36, "under the prow", "Taylor swims beneath the ship. His search for explosives turns up a naval mine.", "mine"],
+      ["Gangplank", 36, "evacuating the crew", "The departing crew take Laughlin off with them. Taylor wants everyone clear before the ship moves."],
+      ["Stern", 36, "the moorings", "Taylor and Boone work on freeing the ship from the pier under fire."],
+      ["Towing bitts", 36, "the hawser", "Taylor hauls on the line while the cameras watch. The explosion throws up a column of water.", "rope"],
+      ["Downriver", 37, "dawn", "Joe Gallagher tows them into the press coverage. Tanya and Bart raise a flag above the bridge.", "tow"],
+      ["New Zodiac", 37, "back at the club", "After leaving hospital Taylor marks Basco’s logo on the newly donated boat and takes it out on the harbor.", "new"],
+    ])],
+  ], { start: 582, pitch: 40, left: 266, right: 1304, side: true });
+}
+
 function boston() {
   const split = 354;
   const controls = [
@@ -483,25 +939,34 @@ function boston() {
       "Taylor carries his bicycle up four flights past campaign slogans and locks it to the radiator. Tricia has messages from Fotex. Taylor associates that company with Boston Harbor.",
       [["What he sends to Blue Kills", "#" + paperId + "?item=packet"]], [0, 5]),
   ];
+  const trips = fieldTrips();
+  const at = ([x,y]) => [K.round(475 + x * 0.335), K.round(242 + y * 0.335)];
+  const anchor = Object.fromEntries(Object.entries(a).map(([name, point]) => [name, at(point)]));
+  const panels = [shape(box(0, split, 1400, 960 - split), "cutaway"),
+    K.place(K.group(sky.slice(1)), 475, 242, { scale: 0.335 }),
+    line([[35,555],[1365,555]], 1.8), line([[207,572],[207,931]], 1.5),
+    line([[391,391],[391,517]], 1.1, "guide"), line([[1020,391],[1020,517]], 1.1, "guide")];
   write({
     id: ride, title: Z, name: "News travels farther",
-    sources: [grove, ...controls.map(({ id }) => locations[id][3])],
+    sources: [grove, ...controls.map(({ id }) => locations[id][3]), ...zSources.slice(1)],
     mapSources: [
       "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
       "https://www.mass.gov/info-details/massgis-data-state-outlines",
       "https://www.mass.gov/info-details/massgis-data-networked-hydro-centerlines",
       "https://www.mass.gov/info-details/massgis-data-hydrography-1100000",
     ],
-    note: "In chapter one the Globe brings news of a Southie fire to Brighton. The dashed arrow follows the report west. Above, GeoNames localities (CC BY 4.0) sit on a Mercator map of the Charles and Boston Harbor drawn from Natural Earth and MassGIS. Below, follow the solid line along the ride and up four flights. The spacing, bridge and stairs are schematic.",
-    limits: "Grove Atlantic, chapter 1. The scale applies only to the upper map near Brighton. The shoreline and riverbanks are simplified. Neither the house nor the fire has a precise address here. Taylor links Fotex to Boston Harbor. The source of the smell over the Charles stays open.",
-    geography: { ...survey, cartouche: [204, 184], compass: [1294, 108], panels: { y: [split] },
+    note: "The Globe carries news of the fire west. Taylor pedals east. The locator combines GeoNames localities (CC BY 4.0) with Natural Earth and MassGIS shorelines. Below the ride, read the numbered chapters from left to right. Each strip follows one outing or pursuit.",
+    limits: "The scale applies to the Mercator map near Brighton. The fire and house have no precise address here. The strips preserve sequence, with breaks between trips and no distance scale. Grove Atlantic supplies chapter 1. Later chapters follow an English transcription of uncertain edition. Taylor’s course inland is fragmentary.",
+    geography: { ...survey, cartouche: [204, 184], compass: [1294, 108], panels: { y: [split,555] },
       scale: { ...projection.scale, label: "Boston above · 2 km" } },
     land: { coast: shores(frame, harborShore), rivers: streams(frame, [charles]), lakes: shores(frame, [lowerBasin]) },
-    anchors: a, scene: K.group(locator, sky),
+    anchors: anchor, scene: K.group(locator, panels, trips.strokes),
     places: {
-      regions: { "Boston references": [0,0,1400,split], "Ride in profile": [0,split,1400,960 - split] },
-      settlements: { Brighton: spot(a.garden, 17, 35), "Charlesgate West": spot(a.traffic, -18, 37),
-        "Mass Ave Bridge": spot(a.river, 18, 37), MIT: spot(a.college, -16, 37), "GEE office": spot(a.radiator, -18, 63) },
+      regions: { "Boston references": [0,0,1400,split], "Ride in profile": [0,split,1400,555 - split],
+        "Field trips": [0,555,1400,405] },
+      settlements: { Brighton: spot(anchor.garden, -8, 24), "Charlesgate West": spot(anchor.traffic, -3, 49),
+        "Mass Ave Bridge": spot(anchor.river, 0, 24), MIT: spot(anchor.college, 0, 26),
+        "GEE office": spot(anchor.radiator, 16, 14), ...trips.settlements },
       titles: {
         "Brighton · reader": caption(hx + 48, hy - 26, 19),
         "Charles River": caption(360, 61, 21, "river"),
@@ -510,17 +975,18 @@ function boston() {
         "Southie · oil fire": caption(nx - 140, ny - 42, 20, "warning"),
         "Boston Harbor": caption(harbor[0] - 31, harbor[1] + 38, 21, "river"),
         "The Globe": caption(610, 253, 32), "A report travels west": caption(610, 328, 18, "tier"),
-        "At the bridge": caption(590, 448, 23, "tier"), "Dumping upstream?": caption(590, 508, 33, "warning"),
-        "Students": caption(853, 550, 20), "The Charles": caption(587, 841, 30, "river"),
-        "Morning paper": caption(134, 423, 19), "Signal out": caption(311, 464, 18, "warning"),
-        "On the bicycle": caption(209, 823, 25), "The ride in profile": caption(204, 856, 16, "tier"),
-        "Four flights": caption(1140, 657, 27, "chamber", -38), "Carrying the bike": caption(1131, 824, 25),
-        "The office stairs": caption(1131, 856, 16, "tier"), "Radiator": caption(1160, 394, 18),
+        "Chapter 1": caption(204,417,17,"tier"), "A ride across the Charles": caption(204,457,25),
+        "A fire in the morning paper": caption(204,490,18),
+        "Dumping upstream?": caption(706,398,22,"warning"), "Signal out": caption(565,397,14),
+        "Four flights": caption(863,478,17,"chamber",-37), "Radiator": caption(869,380,14),
+        "Later chapters": caption(1194,417,17,"tier"), "In the field": caption(1194,457,25),
+        "Reading the numbered trips": caption(1194,490,18), ...trips.titles,
       },
     },
-    routes: [walk("Sangamon Taylor", "Chapter 1 · From Brighton to the GEE radiator. The paper carries the fire across town before Taylor starts pedalling.", [0,1,2,3,4,5], visits)],
-    passages: [leg("Brighton", "Charlesgate West", [213, street]), leg("Charlesgate West", "Mass Ave Bridge", [420, street]),
-      leg("Mass Ave Bridge", "MIT", [745, street]), leg("MIT", "GEE office", a.foot, a.top)],
+    routes: [walk("Sangamon Taylor", "Chapter 1 · From Brighton to the GEE radiator. The paper carries the fire across town before Taylor starts pedalling.", [0,1,2,3,4,5], visits),
+      ...trips.routes],
+    passages: [leg("Brighton", "Charlesgate West", at([213,street])), leg("Charlesgate West", "Mass Ave Bridge", at([420,street])),
+      leg("Mass Ave Bridge", "MIT", at([745,street])), leg("MIT", "GEE office", anchor.foot, anchor.top), ...trips.passages],
   });
 }
 boston();
@@ -563,37 +1029,149 @@ function returns() {
       "Taylor recalls investigating a discharge on his previous trip. He draws on his findings while writing the article."],
     ["post", "today", "The envelope", ch1 + "the mailing",
       "Taylor sends his article and stock photographs to the senior sports editor’s home."],
-  ]).map(e => ({
-    ...e, order: e.readingOrder, orderSegment: "reading", segment: "time",
-    t: { past: 1, call: 2, today: 3, plan: 4 }[e.track],
-    narrativeRole: e.track === "past" || e.track === "call" ? "flashback" : "main",
-  }));
+    ["van","today","Wyman’s van","Chapter 2 · Revere Beach Parkway",
+      "Taylor and Gomez salvage parts from the abandoned van beside the Everett River. A Basco guard arrives as they are leaving.",16],
+    ["grail","today","At the club","Chapter 4 · Dolmacher in the dining room",
+      "Dolmacher hints at a process he thinks an environmentalist would welcome. He gives Taylor a way to find him again.",1],
+    ["grid","today","A costly grid","Chapter 4 · Project Lobster",
+      "A regular grid of samples from the bottom of the harbor would cost more than GEE can spend. Taylor wants to borrow the fishermen’s reach.",1],
+    ["catch","today","Trap sites","Chapter 4 · Scoundrel off East Boston",
+      "Gallagher’s crew mark the catch locations. The lobsters can now tell Taylor something about particular stretches of water.",1],
+    ["decoy","jersey","The decoy","Chapter 6 · the two departures",
+      "Artemis attracts attention while Taylor and Tom slip away in a second Zodiac. Debbie and Tanya have already closed off the gate on shore.",2],
+    ["byline","jersey","Red in print","Chapter 6 · the previous day’s sports section",
+      "The narration goes back a day to a story under Grooten’s name. GEE appears as an authority on the risk to fishing. A picture shows a dead flounder.",2],
+    ["pipe","jersey","Offshore end","Chapter 7 · Tom’s last sounding",
+      "A series of dives establishes a mile of pipe with openings on alternate sides. Closing one outlet will scarcely affect the discharge.",2],
+    ["shop","jersey","Dave’s ride","Chapter 8 · the hardware store",
+      "On the way to the store Taylor discovers that his driver, Dave Hagenauer, goes fishing with Red Grooten.",2],
+    ["beach","jersey","On camera","Chapter 10 · the Omni and the diffuser",
+      "Television crews surround the beach demonstration. The divers report that the flow through the diffuser has stopped.",3],
+    ["arrest","jersey","Disputed cargo","Chapter 11 · the lawyer",
+      "An arrest raises a difficulty for the company. His lawyer sees how the charge might force the company to identify the contents of the pipe in court.",3],
+    ["cut","summer","Cut foot","Chapter 12 · Spectacle Island landing",
+      "When Wes rescues Taylor from the party on the island, Taylor cuts his foot against metal. The wound makes walking painful.",4],
+    ["barge","summer","Old barge","Chapter 12 · northeast shore",
+      "Taylor explores by boat and studies a barge stranded well above low tide. Its position seems hard to account for.",4],
+    ["alison","past","Adrift","Chapter 14 · Esmerelda’s Globe search",
+      "A report takes the reader back to Hurricane Alison. A barge broke loose from Winthrop during exceptionally high water.",5],
+    ["tanya","summer","Tanya’s bench","Chapter 14 · university laboratory",
+      "A missed handoff sends Taylor to the lab, where he finds a lobster with almost no liver left and sacs full of oily material.",5],
+    ["mud","summer","The first jar","Chapter 15 · between Spectacle and South Boston",
+      "Taylor returns to the area indicated by the fishermen. The lab reports an extraordinary concentration of PCBs in his sample.",5],
+    ["blank","summer","Empty results","Chapter 16 · repeat survey",
+      "The larger collection comes back negative. Taylor retests it himself and still cannot reproduce the original result.",5],
+    ["buffalo","summer","Buffalo","Chapter 19 · the sewer protest",
+      "GEE takes its campaign to a manhole in Buffalo. Neighbors supply food while company security watches the group.",6],
+    ["photo","past","1956 photo","Chapter 20 · Globe business section, July 13, 1956",
+      "Esmerelda finds a photograph of new transformers at Basco in Everett. Taylor starts wondering where the old ones went. The picture alone cannot tell him.",7],
+    ["meeting","case","Biotronics","Chapter 20 · conference room",
+      "Laughlin and Dolmacher defend the release of a PCB-consuming organism. Taylor refuses to endorse the cleanup.",7],
+    ["spill","past","The impact?","Chapter 20 · Taylor’s account of the transformers",
+      "Taylor reconstructs a possible collision during Alison. He thinks the barge ruptured buried transformers. His explanation comes after the interview begins.",7],
+    ["dive","case","Bay sludge","Chapter 21 · Dorchester Bay outfall",
+      "A trap that smells of oil and a sick fishing family leave the laboratory puzzle unresolved. Taylor brings up tissue and sludge.",8],
+    ["duel","case","Speedboat","Chapter 21 · the return to the Zodiac",
+      "A propeller alerts the diver to the waiting Cigarette. He gets back into the Zodiac but cannot simply head home.",8],
+    ["wreck","case","Pilings","Chapter 21 · Fort Point Channel",
+      "The speedboat crashes in pursuit. Taylor reaches the shore near the Summer Street Bridge.",8],
+    ["test","case","Mixture","Chapter 22 · the laboratory",
+      "The Dorchester sample tests positive for a range of organic chlorine compounds. Rain could erase the evidence still in the sewers.",9],
+    ["gap","case","Natick","Chapter 22 · Bart’s van",
+      "Taylor and Bart follow the signal until it vanishes across a subdivision. They find Biotronics nearby, without a matching discharge from the houses.",9],
+    ["blast","flight","The blast","Chapter 23 · Brighton",
+      "Taylor and Bart are outside when the house explodes. Headlines cast Taylor as a bomber. He takes the Zodiac to sea.",10],
+    ["jim","flight","Jim’s truck","Chapter 24 · waking up",
+      "Through the curtains of a Winnebago Taylor sees Jim Grandfather’s truck. A televised map later supplies a route he cannot recognize as his own.",10],
+    ["portrait","past","School portrait","Chapter 24 · newspapers in hiding",
+      "The press digs out a school photograph to tell a story about Taylor’s childhood. He mocks the reporters’ attempt to explain an alleged crime through his school record.",10],
+    ["rash","flight","Rash","Chapter 25 · the Singletarys’ freezer",
+      "Taylor notices lesions on his own skin. The local freshwater fish he has been eating complicate his theory about contaminated lobsters.",11],
+    ["boone","flight","Boone joins","Chapters 25–26 · camp and return",
+      "Taylor explains his predicament to Boone. Boone and Jim accompany him back to Boston in search of Dolmacher.",11],
+    ["remember","today","In the book","Chapter 26 · driving past a pay phone",
+      "The sight of a pay phone brings back Dolmacher’s invitation at the yacht club. Taylor remembers that he can look the man up in the directory.",11],
+    ["house","flight","Medford","Chapter 26 · Dolmacher’s bathroom",
+      "The group enters Dolmacher’s home. A wallet identifies the dead man there as a member of Basco Security.",11],
+    ["rally","flight","Two cameras","Chapter 29 · the festival",
+      "Dolmacher aims at Pleshy. Cameras catch different parts of the intervention, including Boone knocking the candidate down. Boone takes a paint pellet in the face.",12],
+    ["kelvin","flight","Oxygen","Chapter 30 · return to Kelvin",
+      "A television interview buys the trip home. Kelvin explains why oxygen-poor water matters and proposes treating affected areas.",12],
+    ["shrine","return","At the shrine","Chapter 33 · the barge",
+      "Taylor and Boone search the compartments for evidence of the old dumping. A fight drives them out.",13],
+    ["fish","return","Fresh kill","Chapter 33 · surf below the barge",
+      "The fish appear to have died together. Taylor suspects another substance in the water near the Explorer and wants the ship intact.",13],
+    ["cushion","return","Debbie afloat","Chapters 34–35 · the unlit boat",
+      "Taylor and Bart double back for Debbie. She has lost both her samples and her camera to her captors.",14],
+    ["shoulder","today","Same shoulder","Chapter 36 · approaching the bridge",
+      "Another abandoned van recalls the one Taylor and Gomez stripped on the opening day. Taylor now wonders whether Wyman’s accident was a rehearsal.",15],
+    ["mine","return","Naval mine","Chapter 36 · under the Explorer",
+      "Taylor discovers a mine beneath the ship. The machinery he hoped to preserve as evidence is now in immediate danger.",15],
+    ["rope","return","Towline","Chapter 36 · on deck",
+      "Under fire Taylor hauls the line in front of the cameras. After the explosion he sees a bridge passing overhead.",15],
+    ["tow","return","Media dawn","Chapter 37 · Joe Gallagher’s tow",
+      "Gallagher brings the Explorer downriver. Tanya and Bart raise their flag and reporters have access to the ship.",15],
+    ["new","return","A new boat","Chapter 37 · release from hospital",
+      "The legal consequences are still unsettled. Taylor draws Basco’s emblem on the replacement Zodiac and goes back out on the harbor.",15],
+  ]);
+  const bands = [
+    ["past","Earlier",blue], ["call","Yesterday","#895639"], ["today","Opening day",red],
+    ["plan","Tomorrow","#476b46"], ["jersey","New Jersey","#92552f"], ["summer","Summer",blue],
+    ["case","Inquiry",red], ["flight","On the run","#476b46"], ["return","Return","#73502f"],
+  ];
+  for (const e of events) {
+    e.order = e.readingOrder;
+    e.orderSegment = "reading";
+    e.segment = "time";
+    e.t = 1 + bands.findIndex(row => row[0] === e.track);
+    if (e.id === "byline") e.t -= 0.55;
+    if (e.id === "spill") e.certainty = "inferred";
+    e.narrativeRole = ["past","call"].includes(e.track) || ["byline","remember","shoulder"].includes(e.id) ? "flashback" : "main";
+  }
+  const { links, journeys } = traces(events);
   write({
-    id: ride + "-timeline", title: Z, name: "The lock remembers", sources: [grove],
-    note: "Follow the chapter from left to right. Marks on a bicycle lock pull Taylor back a year. A message from Fotex sends him into yesterday’s conversation and forward to tomorrow’s plan.",
-    limits: "Chapter 1 in the Grove Atlantic excerpt. The morning markers date Taylor’s actions, including the act of reading. His plans and recollections add no stops to the ride.",
+    id: ride + "-timeline", title: Z, name: "The lock remembers", sources: [...zSources,citeZ("Chapter 2 · Wyman’s van and Basco Security at the bridge")],
+    note: "The bicycle lock sends Taylor back a year. Later a newspaper sends him back to a storm he has already described. Follow the falls in the line to see what he learns by looking back.",
+    limits: "Grove Atlantic supplies chapter 1. Later events follow an English transcription of uncertain edition. The bands group episodes and recollections, with no equal intervals implied. Taylor offers the impact of the barge as an explanation.",
     geography: {
-      chart: "timeline", archetype: "warp", calendar: "Chapter 1 in reading order", cartouche: [600, 65],
+      chart: "timeline", archetype: "warp", calendar: "Chapters in reading order", cartouche: [390,195],
       chronology: {
-        basis: "The order across the page follows chapter one. Height sorts each scene by its relation to the ride. Points on the same line share a time category and may be far apart.",
-        travel: "Trace the lock back to the gate, then follow the messages at Tricia’s desk. The planned return to New Jersey surfaces before the account of the earlier Blue Kills trip.",
-        uncertainty: "The lowest band gathers scenes before yesterday, from the hurricane two days ago to the gate last year. No date fixes the Blue Kills visit relative to the storm. The uppermost point is a plan.",
-        refs: [0],
+        basis: "Read left to right. Height gives the period being discussed. The lowest band includes all memories earlier than yesterday, including the 1956 photograph. The first mention of New Jersey is a plan.",
+        travel: "Follow the first three drops after New Jersey. The barge takes Taylor back to Alison. A photograph raises a question about old transformers. At Biotronics he puts the two clues together.",
+        uncertainty: "Grooten’s story appeared a day before the diversion. Its position just below that trip marks a short recollection. The phone book and the abandoned van send Taylor back to his opening day.",
+        refs: [0,2,4,5,7],
       },
-      tracks: [track("past", "Earlier", "Memories", blue), track("call", "Yesterday", "Fotex", "#895639"),
-        track("today", "Morning", "Taylor", red), track("plan", "Tomorrow", "Plan only", "#476b46")],
+      tracks: bands.map(([id,name,tint]) => track(id,name,"Story time",tint)),
       warp: {
         mode: "narrative", readingScale: { ...scale("reading", events.length, "scene"), xLeft: 158, xRight: 1365 },
-        storyScale: { unit: "period", segments: [{ id: "time", mode: "linear", t0: 0.5, t1: 4.22, weight: 1 }] },
+        storyScale: { unit: "period", segments: [{ id: "time", mode: "linear", t0: 0.45, t1: 9.55, weight: 1 }] },
         storyLabel: "Time in Taylor’s account",
-        storyTicks: ["Earlier", "Yesterday", "Morning", "Tomorrow"].map((label, i) => tick(i + 1, label, "time")),
+        storyTicks: bands.map(([,label],i) => tick(i+1,label,"time")),
       },
-      axis: { ticks: [[1,"Dawn"],[5,"Yard"],[7,"Streets"],[9,"Bridge"],[11,"Office"],[13,"Plans"],[15,"Files"],[17,"Mail"]]
-        .map(([t, label]) => tick(t, label, "reading")) },
+      axis: { ticks: ["garden","grail","decoy","beach","barge","blank","meeting","test","jim","rally","shrine","mine","new"]
+        .map(id => events.find(e => e.id === id)).map(e => tick(e.order,e.locator.split(" · ")[0].replace(/^Chapters? /,"Ch. "),"reading")) },
       events,
+      links: links([
+        ["bridge","lock","retrograde","Beyond the bridge, the scars on the bicycle lock recall last year’s action at a gate.",{ curve:26 }],
+        ["barge","alison","retrograde","The stranded barge prompts an archive search that takes Taylor back to Alison.",{ curve:28 }],
+        ["mud","blank","causal","The first sample leads Taylor to organize a much larger survey."],
+        ["meeting","spill","retrograde","Taylor reaches back to the storm to challenge the company’s claims.",{ certainty:"inferred", curve:28 }],
+        ["dive","test","causal","The jar from the dive supplies the material for the overnight test."],
+        ["rash","boone","causal","The rash convinces Taylor that going into hiding will not solve his problem."],
+        ["rope","tow","causal","The secured line allows Joe to move the Explorer away from its berth."],
+      ]),
     },
-    routes: [{ name: "Taylor’s account", refs: [0], stops: events.map(e => e.name),
-      note: "Chapter 1 · Each turn follows a change in Taylor’s subject, from the sound of the pumpkins to the dispatch of the article." }],
+    routes: journeys([
+      ["Taylor’s account","Follow the first chapter from garden damage to the mailing, including memories and plans.",events.slice(0,17).map(e => e.id)],
+      ["The sports page","Read from editorial research to the appearance of a story and the cameras on the beach.","copies kills post byline beach arrest"],
+      ["The offshore survey","Follow Taylor and Tom from the diversion to an unexpected shopping list and the public action.","jersey decoy pipe shop beach"],
+      ["After the first sample","Follow Taylor from the disappointing tests in Boston through the campaign in Buffalo to the offer at Biotronics.","mud blank buffalo meeting"],
+      ["Project Lobster","Compare samples linked to traps with repeat tests on the harbor floor and the company’s explanation.","grid catch tanya mud blank meeting dive test gap"],
+      ["A barge out of place","Revisit the same storm through the island trip, the newspaper and Taylor’s theory about the transformers.","storm cut barge alison photo spill shrine fish"],
+      ["Taylor in flight","The explosion separates Taylor from Boston until symptoms bring him back to investigate with Boone and Jim.","blast jim portrait rash boone remember house rally kelvin"],
+      ["Two roads back","A telephone and a parked van bring back encounters from Taylor’s first day. One points toward Dolmacher and the other toward the ship.","van grail remember house shoulder mine"],
+      ["Saving the evidence","Follow Taylor back across the harbor, from the fight on the barge to the public tow and the next trip out.","shrine fish cushion mine rope tow new"],
+    ]),
   });
 }
 returns();
@@ -602,68 +1180,97 @@ function article() {
   const evidence = (id, name, where, note) => claim(id, name, ch1 + where, note);
   const mail = (id, name, note) => evidence(id, name, "Blue Kills mailing", note);
   const arrow = (from, to, tint, source, more) =>
-    ({ mark: "link", from, to, arrow: "end", tint, weight: 3.3, ...source, ...more });
-  // The inverted pyramid belongs to the article. The photographs enter
-  // through the envelope only, leaving their locations unresolved.
-  const fish = F.fish(1175, 323, { scale: 6.5 });
+    ({ mark: "link", from, to, arrow: "end", tint, weight: 2.6, ...source, ...more });
+  // Compare the two flounder pictures without a link asserting identity.
+  const fish = F.fish(1174, 283, { scale: 5.4 });
   const spec = [
-    text(883, 73, "Blue Kills   ·   New Jersey", 20, "heading", "teal"),
-    text(883, 136, "What goes to the sports editor?", 44, "title"),
-    rule([[47, 197], [1353, 197]], "ink", 1.7),
-    text(209, 253, "On Taylor’s desk", 18, "heading"),
-    card([66, 300, 293, 101], "Newspaper copies", "Four sports stories", 27, "blue", "page",
-      evidence("copies", "Esmerelda’s copies", "microfilm and masthead",
-        "Esmerelda supplies examples of local reporting. Taylor borrows the sports section’s style for his pollution story.")),
-    card([66, 441, 293, 101], "Solvent research", "General effects", 27, "blue", "page",
-      evidence("studies", "General research", "files on fish and waterfowl",
-        "Taylor draws on his old summaries about organic solvents. Those paragraphs address possible effects across many waters.")),
-    card([66, 582, 293, 101], "His press release", "An earlier visit", 27, "teal", "page",
-      evidence("release", "Taylor’s local finding", "previous Blue Kills trip",
+    text(891, 77, "What goes to the sports editor?", 38, "title"),
+    { mark: "key", at: [517, 125], columns: 4, width: 202, size: 16, items: [
+      { text: "Borrowed material", tint: "blue" }, { text: "Local evidence", tint: "teal" },
+      { text: "Taylor’s pitch", tint: "red" }, { text: "Later account", tint: "gold" },
+    ] },
+    { mark:"band", box:[41,185,340,453], tint:"blue" },
+    { mark:"band", box:[419,185,532,453], tint:"red" },
+    { mark:"band", box:[988,185,371,453], tint:"blue" },
+    rule([[41,171],[1359,171]],"ink",1.4),
+    text(212, 218, "On Taylor’s desk", 16, "heading"),
+    card([63,245,293,78], "Newspaper copies", "Four sports stories", 23, "blue", "page",
+      evidence("copies","Esmerelda’s copies","microfilm and masthead",
+        "Four reporters cover a dump, a highway, a river film and a chemical plant. The common style tells Taylor how to sound like a local writer.")),
+    card([63,356,293,78], "Solvent research", "Fish and waterfowl", 23, "blue", "page",
+      evidence("studies","General research","files on fish and waterfowl",
+        "Taylor’s old summaries cover general effects on fish and birds. He even knows which word the paper prefers for a source.")),
+    card([63,467,293,78], "His press release", "An earlier visit", 23, "teal", "page",
+      evidence("release","Taylor’s local finding","previous Blue Kills trip",
         "Taylor’s earlier investigation identified a discharge into local waters. He inserts this material into the middle of the story.")),
-    text(206, 782, "At Blue Kills", 20, "heading", "teal"),
-    text(206, 839, "A discharge", 36, "title", "teal"),
-    text(206, 876, "Taylor’s own finding", 21, "caption"),
-    text(688, 253, "The inverted pyramid", 18, "heading"),
-    card([459, 296, 459, 96], "A risk to sportsmen", "Who might feel the effects first?", 32, "red", "box",
-      evidence("lead", "The opening claim", "topic sentence",
-        "The story warns sportsmen of possible harm. Taylor frames the risk as a prediction.")),
-    card([506, 439, 365, 103], "The body", "Research and a local finding", 29, "teal", "box",
-      evidence("body", "What supports the warning", "press release and old files",
+    text(210,579,"At Blue Kills",15,"heading","teal"),
+    text(210,611,"A discharge",24,"title","teal"),
+    text(683,218,"The inverted pyramid",16,"heading"),
+    card([458,245,452,78], "A risk to sportsmen", "Who might feel the effects first?", 25, "red", "box",
+      evidence("lead","The opening claim","topic sentence",
+        "The story warns people who hunt and fish of possible harm. Taylor frames the risk as a prediction.")),
+    card([505,356,358,78], "The body", "Research and a local finding", 23, "teal", "box",
+      evidence("body","What supports the warning","press release and old files",
         "Taylor blends his own findings with general research. Only his press release concerns what he found in Blue Kills water.")),
-    card([565, 584, 247, 95], "Last paragraph", "GEE may visit", 25, "ink", "box",
-      evidence("close", "A hint of a visit", "last paragraph",
+    card([562,467,244,74], "Last paragraph", "GEE may visit", 21, "ink", "box",
+      evidence("close","A hint of a visit","last paragraph",
         "The final paragraph suggests GEE could come to town soon. It leaves the visit open.")),
-    arrow("copies", "lead", "blue", evidence("style", "The local style", "four newspaper articles",
+    arrow("copies","lead","blue",evidence("style","Local style","four newspaper articles",
       "Taylor studies the paper’s habits before composing the opening sentence.")),
-    arrow("studies", "body", "blue", evidence("research", "Reused material", "solvent files",
-      "Taylor recycles his summaries about fish and waterfowl.")),
-    arrow("release", "body", "teal", evidence("local", "The central finding", "earlier press release",
-      "His press release supplies the local evidence."), { via: [[431, 614]], bend: "arc" }),
-    text(1167, 253, "In the photographs", 18, "heading"),
-    rule([[1020,271],[1314,271],[1314,379],[1020,379],[1020,271]], "blue", 1.8),
-    ...fish.structures.map((s, i) => ({ mark: "shape", points: [...s.points, s.points[0]], tint: "blue", fill: i ? "ink" : "blue" })),
-    rule(fish.lines[0].points, "blue", 2),
-    card([990, 413, 355, 100], "Stock photographs", "Dead flounder and two-headed ducks", 28, "blue", "page",
-      mail("photos", "GEE stock photographs", "The standard pictures fit the newspaper columns. Taylor gives no location for either scene.")),
-    text(1167, 578, "Where?", 37, "title", "red"),
-    rule([[1000,609],[1334,609]], "red", 2, "dashed"),
-    text(1167, 654, "No site given", 24, "caption", "red"),
-    card([501, 768, 374, 115], "One envelope", "To Red Grooten at home", 35, "red", "page",
-      mail("packet", "The editor’s envelope", "Taylor sends the article and the photographs to the senior sports editor’s home. The chapter leaves publication open.")),
-    arrow("close", "packet", "red", mail("article", "The finished story", "Taylor prints the article and puts it in the envelope.")),
-    arrow("photos", "packet", "blue", mail("enclosed", "Enclosed separately",
+    arrow("studies","body","blue",evidence("research","Reused material","solvent files",
+      "The wording changes when Taylor reuses his old files. A source becomes an authority.")),
+    arrow("release","body","teal",evidence("local","The central finding","earlier press release",
+      "The local material comes from his last trip to Blue Kills."),{ via:[[430,497]],bend:"arc" }),
+    text(1174,218,"In the photographs",16,"heading"),
+    rule([[1043,238],[1305,238],[1305,328],[1043,328],[1043,238]],"blue",1.6),
+    ...fish.structures.map((s,i) => ({ mark:"shape", points:[...s.points,s.points[0]], tint:"blue", fill:i ? "ink" : "blue" })),
+    rule(fish.lines[0].points,"blue",2),
+    card([1010,356,327,78],"Stock photographs","Dead flounder and two-headed ducks",22,"blue","page",
+      mail("photos","GEE stock photographs","The standard pictures fit the newspaper columns. Taylor gives no location for either scene.")),
+    text(1174,482,"Where?",30,"title","red"),
+    rule([[1043,504],[1305,504]],"red",1.8,"dashed"),
+    text(1174,539,"No site given",21,"caption","red"),
+    text(1174,589,"Local harm?",20,"heading","red"),
+    text(1174,615,"The photographs cannot say",16,"caption"),
+    card([497,565,374,70],"One envelope","To Red Grooten at home",25,"red","page",
+      mail("packet","The editor’s envelope","Taylor uses an old-fashioned typeface and plain paper. He addresses the package to the senior sports editor’s home in case Grooten rarely comes to the office.")),
+    arrow("close","packet","red",mail("article","The finished story","Taylor prints the article and puts it in the envelope.")),
+    arrow("photos","packet","blue",mail("enclosed","Enclosed separately",
       "The photos travel with the story. This does not establish that the animals came from Blue Kills."), {
-        bend: "elbow", via: [[953,463],[953,827]], label: "Enclosed", side: "left", labelAt: 0.72, size: 19,
+        bend:"elbow", via:[[947,395],[947,601]], label:"Enclosed", side:"left", labelAt:0.55, size:16,
       }),
-    text(1166, 782, "Still open", 20, "heading", "red"),
-    text(1166, 839, "Local harm?", 36, "title", "red"),
-    text(1166, 876, "The photographs cannot say", 21, "caption"),
+    rule([[41,662],[425,662]],"gold",1.6), rule([[945,662],[1359,662]],"gold",1.6),
+    text(685,667,"Blue Kills   ·   After the mailing",17,"heading","gold"),
+    { mark:"band", box:[41,690,1318,222], tint:"gold" },
+    text(208,721,"Chapter 6",15,"heading"),
+    text(527,721,"In the same issue",15,"heading"),
+    text(860,721,"Chapter 8",15,"heading"),
+    text(1184,721,"Chapter 10",15,"heading"),
+    card([61,741,293,81],"Red’s byline","Sportsmen and the estuary",20,"gold","page",
+      claim("red","The printed story","Chapter 6 · the previous day’s coverage",
+        "Taylor describes an article under Red’s name discussing effects on fishing. GEE is quoted on a possible closure. No comparison of the manuscripts is given.",[1])),
+    card([382,741,293,81],"One dead flounder","Pictured beside the story",20,"gold","page",
+      claim("printed","A photograph in print","Chapter 6 · beside the article",
+        "The printed photograph and Taylor’s stock picture have a subject in common. He never identifies the animal in print as a local catch.",[1])),
+    card([713,741,293,81],"Dave’s Cadillac","A fishing partner of Red’s",20,"gold","round",
+      claim("dave","The sports editor’s circle","Chapter 8 · the lift to the hardware store",
+        "Taylor shares a press release with Dave Hagenauer. On the drive Dave says he and Red have hunted and fished together for years.",[2])),
+    card([1041,741,293,81],"A beach of cameras","The office hint comes true",20,"gold","round",
+      claim("cameras","GEE on the beach","Chapter 10 · the Omni and the diffuser",
+        "On the beach television crews watch Taylor speak by phone about the pipe. Unlike the stock photos, the cameras record GEE on site.",[3])),
+    rule([[365,840],[365,887]],"gold"), rule([[694,840],[694,887]],"gold"), rule([[1023,840],[1023,887]],"gold"),
+    text(209,863,"GEE quoted as an authority",17,"caption"),
+    text(528,863,"Is it Taylor’s print?",17,"caption","red"),
+    text(858,863,"News travels by word of mouth",17,"caption"),
+    text(1184,863,"A visit on television",17,"caption"),
   ];
   write({
-    id: paperId, title: Z, name: "One envelope", sources: [grove],
-    note: "In chapter one Taylor studies local sports coverage, reuses general research and inserts a finding from Blue Kills. The article narrows to a hint of a visit. Follow the photographs separately to the envelope.",
-    limits: "Grove Atlantic, chapter 1, sports story and mailing. The fish serves as a sign for a photograph. No location accompanies the pictures. The width of the pyramid shows the order of the article, with no word counts assigned to its parts.",
-    geography: { chart: "diagram", archetype: "board", cartouche: [212, 105], subtitle: "The sports page", spec },
+    id: paperId, title: Z, name: "One envelope",
+    sources: [grove, citeZ("Chapter 6 · Grooten’s article and the flounder"),
+      citeZ("Chapter 8 · Hagenauer’s ride and his fishing partner"), citeZ("Chapter 10 · the Blue Kills beach press conference")],
+    note: "Taylor studies local sports coverage, reuses general research and inserts a finding from Blue Kills. Follow the stock pictures separately to the envelope. Compare what Red publishes with what Taylor sent.",
+    limits: "Grove Atlantic supplies chapter 1. The later scenes follow an English transcription of uncertain edition. The fish represents the subject of a photograph. Neither the text of Red’s story nor the source of his photograph can be matched exactly to Taylor’s packet.",
+    geography: { chart:"diagram", archetype:"board", cartouche:[212,95], subtitle:"The sports page", spec },
   });
 }
 article();

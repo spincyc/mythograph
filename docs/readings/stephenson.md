@@ -20,7 +20,7 @@ Checks [1 correct · passage](../../research/verification-v7/stephenson.md#early
 
 **How does Casimir’s best route to D Tower leave him outside the Plex?**
 
-September confirms eight housing towers. A reader’s assignment of one to the Administration Bloc remains unverified. Casimir Radon identifies himself as a junior physics transfer despite Perlego’s freshman label.
+September confirms eight housing towers. In November Sarah visits the Administration Bloc beneath C Tower. Casimir Radon identifies himself as a junior physics transfer despite Perlego’s freshman label.
 
 **Records** · Record the base in blocks, towers in storeys and wings in feet. Distinguish intended destinations from stops in encounter order.
 
@@ -39,7 +39,7 @@ Checks [3](../../research/verification-v6/stephenson.md#early-novels-3), [4](../
 
 **How far does news of pollution travel while Sangamon Taylor pedals to work?**
 
-In chapter one the Globe brings the Southie fire to Taylor. On the Mass Ave Bridge he sniffs the Charles and wonders about upstream dumping. Reviews place him in Basco’s offices later.
+In chapter one the Globe brings the Southie fire to Taylor. On the Mass Ave Bridge he sniffs the Charles and wonders about upstream dumping. In chapter 20 he meets Laughlin at Biotronics.
 
 **Records** · Number scenes in reading order. Link each mention to its speaker or medium, place and time. Distinguish Taylor’s earlier Blue Kills visit from tomorrow’s planned return.
 

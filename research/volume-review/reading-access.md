@@ -162,3 +162,25 @@ The [HarperVoyager preview](https://litres.com/book/guy-gavriel-kay/the-lions-of
 ### Written on the Dark
 
 The [Ace preview](https://www.everand.com/book/861423409/Written-on-the-Dark) includes Silvy’s third-floor view. Indexed passages support the extended chronology. [Page 114](https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA114&vq=leave) dates Thierry’s plans relative to the hearing. [Page 118](https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA118&vq=leave) gives de Vaux’s advice. The date of departure remains uncertain.
+
+### Low Town
+
+The [first novel](https://www.penguinrandomhouse.com/books/209621/low-town-by-daniel-polansky/9780307743343/) reaches Chapter 1, block 35. Warden’s walk breaks off for errands. The survey labels reported searches, objects and exchanges separately. [Tomorrow, the Killing](https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub) ends in Chapter 3, paragraph 35, after the retreat at Beneharnum. [She Who Waits](https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub) reaches the Earl’s conversation in Chapter 4, paragraph 62. [The Soft Touch](https://www.grimdarkmagazine.com/exclusive-excerpt-the-soft-touch-low-town-3-5-by-daniel-polansky/) ends on Day 1, paragraph 109. The fourteen sheets identify these readings by chapter or day.
+
+### The Big U and Zodiac
+
+The [September opening](https://spl.overdrive.com/media/152631) and [Grove Atlantic excerpt](https://groveatlantic.com/book/zodiac/) provide edition checks for the initial scenes. The later chapters were checked against unlinked English transcriptions whose editions could not be verified. Confirm the November offices beneath C Tower, the April partition and the Chapter 20 Biotronics meeting against print before citing page numbers.
+
+## Open narrative coverage
+
+The depth audit reads this table. Keep each entry until a primary reading supports the missing part of the journey or timeline. Each sheet keeps its measured score while its coverage finding remains open.
+
+| Sheets | Primary reading still needed |
+| --- | --- |
+| `a-brightness-long-ago`, `a-brightness-long-ago-timeline` | After the school garden through the rescue, race and later rivalry |
+| `all-the-seas-of-the-world`, `all-the-seas-of-the-world-timeline` | The rest of Chapter III through Chapter XVI |
+| `the-lions-of-al-rassan` | Campaigns after the ruling in Chapter 6 |
+| `low-town`, `low-town-timeline` | After Chapter 1, block 35 |
+| `low-town-locket`, `low-town-locket-kin`, `low-town-locket-timeline` | After Chapter 3, paragraph 35 of Tomorrow, the Killing |
+| `low-town-tin-rooms`, `low-town-tin-kin`, `low-town-tin-timeline` | After Chapter 4, paragraph 62 of She Who Waits |
+| `low-town-return`, `low-town-return-timeline` | After Day 1, paragraph 109 of The Soft Touch |

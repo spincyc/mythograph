@@ -22,14 +22,138 @@ const story = {
   id: "low-town-return", title: "The Soft Touch", locator: "Day 1 · ",
   question: "When does Geraldine’s easy mark start to look like a local?",
   sources: [plates["the-soft-touch"].sources[0][1]],
-  limits: "Day 1 in Grimdark Magazine. The traveller estimates his absence. Only Adrian Collins’s introduction measures fifteen years from She Who Waits.",
+  limits: "Day 1 in Grimdark Magazine. The traveller estimates his absence. Only Adrian Collins’s introduction measures fifteen years from She Who Waits. Count prose paragraphs from the man stepping off the boat.",
 };
+// Keep the electronic edition first, followed by the episodes used on this
+// particular plate. A locator gives the finer divisions within each episode.
+function indexScenes(work, suffix, geography, routes) {
+  const list=[...work.sources];
+  const series = work===novel ? "Anchor, 2012" : work===story ? "Grimdark Magazine, June 2026"
+    : work===killing ? "Hodder & Stoughton, 2012" : "Hodder & Stoughton, 2013";
+  const readings = {
+    "low-town-return-timeline":[
+      ["¶¶1–22 · the landing, the embassy and the coffee","boat crate embassy rooms coffee"],
+      ["¶¶23–40 · the estimate, the railway and the dram shop","voice absence train dram"],
+      ["¶¶41–50 · the familiar turn and the warnings","turn alms eyes family unsafe"],
+      ["¶¶51–62 · the tower, the correction and the introduction","square touch warning ring name"],
+      ["¶¶63–82 · the proposal and Eyal’s challenge","root bait three seen eyal"],
+      ["¶¶83–95 · the clash, the cane and the whistles","clash cane arm whistles"],
+      ["¶¶96–109 · a further invitation, a death and a departure","message kneel frown guard"],
+    ],
+    "low-town-tin-timeline":[
+      ["1 ¶¶6–51 · family history and three reports","karl bargain guard entry sarah"],
+      ["1 ¶¶52–62 · the knife and the search","knife search candle tin"],
+      ["2 ¶¶1–48 · the rounds and the cards","cross purser lesson ahead"],
+      ["2 ¶¶49–90 · teaching Wren and the request for Yancey","master rhymer decline"],
+      ["3 ¶¶1–48 · walk into Hempden and the pickpocket’s school","drink canal chair point dagger"],
+      ["3 ¶¶50–88 · a familiar name, a quoted price and the parting theft","catch fever plague price sellers coins satchel purse"],
+      ["4 ¶¶1–62 · a drink, two older cases and the war","return ale fault others cut trenches"],
+    ],
+    "low-town-locket-timeline":[
+      ["1 ¶¶2–24 · waiting, a letter and the first winter","heat letter bell winter desk"],
+      ["1 ¶¶48–65 · the locket and the family quarrel","gold gone row school ask"],
+      ["1 ¶¶66–97 · the shortlist, the refusal and the revised offer","silence broker refusal face offer murder exit"],
+      ["2 ¶¶1–26 · the unexpected party at the Earl","voices sword coin invite"],
+      ["2 ¶¶37–49 · Roland, the pension and a warning","pension found silver bill suit"],
+      ["3 ¶¶1–35 · Beneharnum, from training to retreat","training front pikes hex alone retreat"],
+    ],
+    "low-town-timeline":[
+      ["blocks 1–5 · war memories, waking and the hand mirror","war window traffic mirror dose"],
+      ["blocks 6–12 · pension and customs promises","eggs pension promise plans"],
+      ["blocks 13–16 · the search in retrospect","question missing reward service wells silence"],
+      ["blocks 17–27 · meeting Kid Mac","east wall annie parcel eddie due"],
+      ["blocks 28–31 · the canal report and deliveries","warning sightings rounds passes"],
+      ["blocks 32–35 · the shortcut, the child and the grate","beef shortcut child grate"],
+    ],
+    "low-town":[
+      ["blocks 1–5 · waking, window and preparations","warden/window morning/table"],
+      ["block 3 · the panorama of the district","district/porters district/market"],
+      ["blocks 6–16 · the pension, eggs and the missing child","warden/breakfast breakfast/eggs search/home"],
+      ["blocks 17–30 · the delivery and the canal report","warden/wall shipment/parcel mac/rings"],
+      ["blocks 31–35 · the passes, the stand and the shortcut","warden/supper warden/shortcut supper/grate"],
+    ],
+    "low-town-locket-study":[
+      ["1 ¶¶2–24 · the drawing room, Botha and the study","offer/wait botha/frame desk/inside"],
+      ["1 ¶¶48–65 · opening the locket","offer/desk gold/drawer gold/seat"],
+      ["1 ¶¶81–97 · the offer at the brass handle and the way out","offer/handle offer/hall offer/street leave/front"],
+      ["2 ¶¶1–26 · three visitors at the Earl","offer/earl visitors/sword visitors/chief"],
+      ["2 ¶¶27–49 · the partners disagree over the pension","offer/association offer/room partners/back"],
+      ["3 ¶¶1–35 · the first battle and the retreat","pikes/line pikes/flash pikes/withdrawal"],
+    ],
+    "low-town-tin-rooms":[
+      ["1 ¶¶20–31 · the stairwell and entry","tin/guards tin/door officers/stair"],
+      ["1 ¶¶34–62 · the stool, windowless bedroom and winter coat","tin/stool tin/coat talk/stool search/coat"],
+      ["2 ¶¶1–8 · the market, the docks and the Isthmus","rounds/cove rounds/market rounds/ship guardian/roads"],
+      ["2 ¶¶9–90 · Mazzie’s cards and the request for Yancey","guardian/table rhymer/mazzie"],
+      ["3 ¶¶1–29 · the bar and the route into Hempden","tin/canal tin/stoop teacher/corridor"],
+      ["3 ¶¶35–86 · dagger, disks and purse","tin/professor teacher/packet teacher/purse"],
+    ],
+    "low-town-return":[
+      ["¶¶1–22 · disembarkation, the embassy and Geraldine’s offers","girl/quay visitor/boat trade/crowd"],
+      ["¶¶23–40 · the high line, the canal and a dram shop","girl/rail girl/canal trade/wards"],
+      ["¶¶41–58 · the fishmonger, the watchers and the spire","girl/alley girl/fish visitor/spire"],
+      ["¶¶59–82 · a name, a proposed deal and the Unredeemed","girl/court escort/ground eyal/entry"],
+      ["¶¶83–90 · the flanking move and Wren’s duel","blade/duel eyal/edge"],
+      ["¶¶91–109 · the dispersal and the dead man","aftermath/fallen escort/entry"],
+    ],
+    "low-town-locket":[
+      ["1 ¶¶7–19 · Botha and the signal from the study","bell","confidence/botha"],
+      ["1 ¶¶48–51 · Edwin opens the drawer and names both Rhaines","portrait","names/mother"],
+      ["1 ¶¶53–65 · the quarrel, the school-leaver and the request","request doubt guess","names/daughter"],
+      ["1 ¶¶79–87 · Roland’s loyalties and the legal limit of a search","refusal limit","names/roland"],
+      ["1 ¶¶88–93 · a face remembered at the brass handle","eyes listen change brass","names/warden"],
+      ["1 ¶¶94–97 · the locket changes hands and Edwin explains the quarrel","hand answer","names/edwin"],
+    ],
+    "low-town-tin":[
+      ["1 ¶59 and 2 ¶¶14–39 · the tin’s size and Mazzie’s oversized deck","size","trade/wren"],
+      ["1 ¶¶53–60 · the guards enter and Warden searches the flat","pocket pass","alarm/haimlin"],
+      ["3 ¶¶50–58 · a drug named for the epidemic","look name","fever/parents"],
+      ["3 ¶¶59–62 · the cost of one dose","price","fever/professor"],
+      ["3 ¶¶63–75 · Truss, Gerald and the mystery of supply","market names leads unknown rumour","fever/warden"],
+      ["3 ¶¶76–86 · payment, warning and the return of two objects","keep returned coins purse light","trade/professor"],
+    ],
+    "low-town-alleys":[
+      ["blocks 2–3 · a throw from the upstairs window","window street"],
+      ["blocks 13–15 · Tara’s disappearance and the search","home bar days possible"],
+      ["blocks 32–35 · the shortcut and the sewer grate","pot dinner grate child possible"],
+    ],
+    "low-town-return-face":[
+      ["¶¶1–8 · a cane on the quay","smile cane"],
+      ["¶¶23–36 · the traveller’s accent and the passing train","accent"],
+      ["¶¶41–53 · the turn and the correction at the tower","turn crane order"],
+      ["¶¶59–65 · an introduction to McCourt’s party","name order"],
+      ["¶¶83–90 · a sword in the cane","blade"],
+      ["¶¶101–109 · a dead man and the guard’s whistles","frown"],
+    ],
+  };
+  const board = geography.chart==="diagram", kin = geography.chart==="genealogy";
+  const key = work.id + (kin ? "" : suffix);
+  const citations=readings[key] || [];
+  const claims = board ? geography.spec.filter(m=>m.id) : geography.events || routes.flatMap(r=>r.visits || []);
+  for (const [cue,marks,visits] of citations) {
+    const ids=(kin ? visits : marks).split(" ");
+    const next=list.push("Daniel Polansky, "+work.title+", "+series+", "+work.locator+cue)-1;
+    for(const id of ids) {
+      const claim=claims.find(c=>c.id===id);
+      if (!claim) throw Error("Unknown citation target "+id);
+      claim.refs=[...claim.refs,next];
+      if (kin) geography.nodes.find(n=>n.name===claim.place).refs.push(next);
+    }
+  }
+  for(const route of routes) {
+    const entries=route.visits || route.stops.map(name=>claims.find(c=>c.name===name));
+    route.refs=[...new Set(entries.flatMap(v=>v.refs))].sort((a,b)=>a-b);
+  }
+  return list;
+}
+
 function sheet(work, suffix, name, note, geography, routes = [], limit = "") {
   const { id, title, sources } = work;
+  const bibliography = geography.chart==="land" ? sources : indexScenes(work, suffix, geography, routes);
   return {
-    id: id + suffix, name, title, sources, geography, companion: groupId, category: "Science fiction",
+    id: id + suffix, name, title, sources, geography:{...geography,sources:bibliography}, companion: groupId, category: "Science fiction",
     author: "Daniel Polansky", preview: [0, 0, 1400, 960], note: work.question + " " + note,
-    books: [{ title, sources, routes, limits: [work.limits, limit].filter(Boolean).join(" ") }],
+    books: [{ title, sources:bibliography, routes, limits: [work.limits, limit].filter(Boolean).join(" ") }],
   };
 }
 function evidence(work, where, note) {
@@ -117,6 +241,43 @@ function blindAlley(wall) {
       return times(count,j=>line(joint(i,j/count),1.4));
     }));
 }
+// Secondary stops belong to a detail of the elevation. Main streets and
+// rooms keep their labels at rest. Close reading brings up the smaller ones.
+function detailWalks(work,view,points,readings,turns={}) {
+  const {settlements}=view.places;
+  const names={};
+  for (const [id,item] of Object.entries(points)) {
+    if (typeof item==="string") names[id]=item;
+    else {
+      const [name,x,y,dx=0,dy=-16]=item;
+      names[id]=name;
+      settlements[name]={at:[x,y],offset:[dx,dy],kind:"illustrated",minZoom:2.6};
+    }
+  }
+  const book=view.books[0];
+  const station=id=>settlements[names[id]].at;
+  for(const [path,name,note,scenes] of readings) {
+    const seen=new Set();
+    const visits=scenes.map(([key,label,where,text,focus])=>{
+      const id=path+"/"+key+(seen.has(key) ? "-again" : "");
+      seen.add(key);
+      return [id,names[key],label,where,text,focus && [target(...focus)]];
+    });
+    const route=walk(work,name,note,visits);
+    book.routes.push(route);
+    for(let i=1;i<scenes.length;i++) {
+      const a=scenes[i-1][0], b=scenes[i][0];
+      const from=names[a], to=names[b];
+      if(view.passages.some(p=>p.from===from && p.to===to || !p.directed && p.from===to && p.to===from)) continue;
+      const [x,y]=station(a), [u,v]=station(b);
+      const via=turns[a+" "+b] || turns[b+" "+a]?.toReversed() || [[(x+u)/2,(y+v)/2]];
+      view.passages.push({from,to,via});
+    }
+  }
+  view.geography.sources=book.sources=indexScenes(work,view.id.slice(work.id.length),view.geography,book.routes);
+  return view;
+}
+
 function warden() {
   const anchors = {
     room: [303,260], earl: [210,364], stairs: [445,364], wall: [686,364],
@@ -147,10 +308,26 @@ function warden() {
     times(3,i=>line([[1230+i*25,265],[1252+i*25,289],[1230+i*25,313]],3,"deck")),
     stall(stand[0],lower,rust,shape([[208,767],[212,786],[257,786],[262,767]],"metal","#634335")),
     times(2,i=>line(smooth([[220+i*23,763],[217+i*23,754],[224+i*23,748]],4),1.5)),
-    man(344,lower,{flip:true,tint:rust,pose:"reach"}),intention(507,596,380),
+    man(344,lower,{flip:true,tint:rust,pose:"reach"}),intention(653,895,205),
+    // Two independent insets, never a continuous street across the gutter.
+    frame(47,514,590,634,slate),frame(606,514,1083,634,gold),
+    shape(box(66,615,497,6),"foundation",slate),
+    fish(106,601,{scale:2}),crate(177,615,{scale:3}),
+    man(206,615,{pose:"walk",scale:3}),table(259,615,{scale:3}),
+    man(319,615,{hat:"cap",scale:3}),man(346,615,{scale:2.4}),
+    K.door(381,574,27,41),man(438,615,{dress:"gown",scale:3}),
+    table(515,615,{scale:3.5}),shape(box(506,579,26,8),"interior",gold),
+    line([[521,580],[534,558]],1.8),
+    K.door(652,570,33,45),fish(762,591,{scale:1.8}),shape(ring(781,604,7),"metal",gold),
+    shape(K.opening(810,566,38,49,"round"),"masonry",slate),
+    candle(827,607,{scale:3.5}),
+    man(902,615,{scale:3.2,hat:"cap",pose:"reach"}), K.door(929,571,31,44),
+    shape(box(993,589,54,26),"masonry",slate,"brick"),shape(ring(1020,590,28,7),"interior",timber),
     blindAlley(returnWall),onFoot(alley,11),
     shape(ring(...end,23,23,28),"roof",rust),shape(ring(...end,12),"interior","#f5d8a1"),
     frame(1100,638,1350,901,rust,"#f0e2ba"),
+    shape(box(927,796,55,10),"metal",slate),times(5,i=>line([[930+i*10,796],[936+i*10,806]],1.6)),
+    man(77,floor,{scale:3.3,tint:slate}),
   );
   const places = {
     settlements: {
@@ -162,13 +339,15 @@ function warden() {
       "Towards the docks": [908,335,0,22,"plain"],
       "Mac’s report": [1219,139,0,28,"warning"], "East of the canal": [1219,414,0,22,"plain"],
       "Rival dealers": [1274,241,0,19,"plain"],
-      "Afternoon errands": [237,551,0,23,"region"], "No streets named": [237,592,0,21,"plain"],
-      "Early evening": [233,676,0,23,"plain"], "Still to see Yancey": [686,563,0,28,"plain"],
-      "Near the Old City": [1092,603,0,22,"region"], "The walk stops": [1231,729,0,24,"plain"],
+      "The waking district · Block 3":[316,550,0,19,"region"],
+      "The search · Block 14":[845,550,0,19,"region"],
+      "Afternoon errands":[1222,544,0,17,"region"],"No streets named":[1222,584,0,18,"plain"],
+      "Early evening": [233,676,0,23,"plain"], "Still to see Yancey": [495,902,0,23,"plain"],
+      "Near the Old City": [972,902,0,18,"region"], "The walk stops": [1231,729,0,24,"plain"],
       "Tara?": [1231,799,0,54,"warning"], "Three days missing": [1231,855,0,20,"plain"],
     },
     details: {"Adeline": [320,308,2,"landmark"], "Adolphus": [128,323,2,"landmark"]},
-    regions: {"The Earl and the wall":panel(0,0,1400,split), "A shortcut":panel(0,split,1400,960)},
+    regions: {"The Earl and the wall":panel(0,0,1400,split), "A shortcut":panel(0,634,1400,960),"The district and the search":panel(40,505,1091,642)},
   };
   const route = walk(novel,"Warden","Chapter 1 · The walk east reaches Kid Mac. Pick up the thread after the errands, at a pot of beef.",[
     ["warden/window","Warden’s room","At the window","blocks 1–3, waking",
@@ -184,11 +363,11 @@ function warden() {
       "He wants to save time. The sight of a child’s body stops him. He thinks it may be Tara. The chapter ends as he throws away his meal.",
       [target("A name in doubt","-alleys?item=child"),target("The last gesture","-timeline?event=grate")]],
   ]);
-  return {
+  const view={
     ...sheet(novel,"","Where the walk breaks off",
       "Follow the solid path to Mac, then start again at the food stand. Both open arrows point to plans. The canal appears only in Mac’s account. The solid path stops in the blind alley.",
       {chart:"land",survey:true,climate:"none",panels:{y:[split]},cartouche:[619,92],compass:[928,143],allEstimated:true},
-      [route],"Two schematic scenes. East runs to the right on the upper walk. The lower turn, street widths, clothing and building shapes are imagined. The afternoon supplies no connecting street."),
+      [route],"Two schematic scenes. East runs to the right on the upper walk. The lower turn, street widths, clothing and building shapes are imagined. The afternoon supplies no connecting street. The two insets above the shortcut follow the order of a description and the responses to a disappearance. They give no walk between these places. The grate has no fixed position in the alley."),
     anchors, places, scene, land:{coast:[]},
     passages:[
       {from:"Warden’s room",to:"Staggering Earl",via:[[349,room[1]],stairs]},
@@ -198,6 +377,98 @@ function warden() {
       {from:"Food stand",to:"Shortcut",via:alley.slice(1,-1)},
     ],
   };
+  return detailWalks(novel,view,{
+    room:"Warden’s room", earl:"Staggering Earl", wall:"Mac’s wall", stand:"Food stand", end:"Shortcut",
+    bed:["Bed",139,256], pane:["Dusty window",261,213], floor:["Mirror on the floor",212,255],
+    table:["Chipped table",289,244], bag:["Under the bed",158,258], stair:["Stairs",389,311],
+    bar:["Adolphus",128,351], drunk:["The patron",77,354], kitchen:["From the kitchen",320,351],
+    eggs:["Breakfast plate",207,317], bread:["Black bread",248,317], exit:["Out to the street",447,364],
+    mac:["Kid Mac",715,355], warden:["Beside the wall",638,354], parcel:["Package",701,337],
+    street:["Passing traffic",586,364], rings:["Smoke rings",672,277],
+    sellers:["Fish sellers",107,601], porters:["Northbound crates",178,599], market:["Eastern market",257,592],
+    light:["Light Street",330,595], alley:["In the alleys",395,593], women:["Early shift",435,595],
+    ledgers:["Quills at work",516,579],
+    home:["Outside Tara’s home",669,601], guild:["Fishermen’s guild",767,592],
+    church:["Church of Prachetas",828,593], patrol:["Guards",902,599], doors:["Door to door",946,598],
+    wells:["Wells",1022,593], meal:["Pot of beef",232,774], take:["Supper in hand",341,813],
+    mouth:["Alley mouth",614,731], stop:["Warden stops",902,782], grate:["Sewer grate",954,802],
+  },[
+    ["scars","Three men marked by violence","Warden reads faces all the way to the wall. Compare what a mark can tell him with the mistaken impressions it can give other people.",[
+      ["floor","A shard and a street fight","block 4 · Warden’s reflection","One thin mark on the cheek recalls how close a piece of artillery came to killing him. His left ear records an entirely different defeat in the street."],
+      ["bar","A missing eye","block 6 · the man behind the bar","The black cloth and scar can make Adolphus look slow and threatening. Warden knows how far appearances mislead and how useful that can be in a publican."],
+      ["earl","What the eye cost","blocks 10–11 · the partners","Adolphus brings up the lost eye as part of his claim on the Crown. Warden understands the point well enough to notice how often his friend makes it."],
+      ["wall","Marks of the duel","blocks 17–18 · Mac’s face","The fading scars under Kid Mac’s eyes go with immaculate clothes and a rapier. This time Warden says skill with a weapon helped win the man a territory."],
+    ]],
+    ["morning","The first minutes awake","Look around the furnished room and descend with Warden to the bar. His inventory supplies the objects. Their positions are schematic.",[
+      ["bed","A soldier’s reflex","block 1","He learned to wake instantly on the battlefields of Apres and Ives. He would gladly lose the habit now."],
+      ["room","What the light reveals","block 2","Beyond bed, dresser and chipped table set there is little in the room to catch the light except grime."],
+      ["pane","The alley underneath","block 2","He empties his bedpan into the alley below. The account gives no connection between this alley and the one he will enter later.",["Where the throw lands","-alleys?item=street"]],
+      ["floor","A hand mirror","block 4","He picks it up from the floor. A mark on his cheek recalls an artillery shard and the damage to his ear recalls a lost street fight."],
+      ["table","A half-empty vial","block 5","He inhales some pixie’s breath and hears a familiar buzzing. The level in the bottle surprises him."],
+      ["bag","Ready for the rounds","block 5","He pulls on his boots and shirt and retrieves his satchel from beneath the bed."],
+      ["stair","Downstairs","block 5","By the time he descends it is late morning."],
+      ["earl","The quiet bar","blocks 6–7","The great figure of his partner dominates the room. Warden takes the cleanest seat he can find."],
+    ]],
+    ["district","Low Town already at work","Read the street panorama in the order Warden gives it. Only two directions are known. No one walks this sequence.",[
+      ["sellers","The first cries","block 3 · the catch","Women advertise the day’s fish to men carrying crates."],
+      ["porters","Traffic north","block 3 · the Old City","The porters are headed north into the Old City. Warden never says what is in their crates."],
+      ["market","A market east","block 3 · middlemen","A few blocks east the merchants sell short weight and the middlemen pay with clipped coins."],
+      ["light","Children on watch","block 3 · Light Street","Children look out for a careless vendor or a wealthy visitor far from home."],
+      ["alley","A second sales pitch","block 3 · the corners","In the alleys the working boys call more softly than the fish sellers and charge more."],
+      ["women","The early shift","block 3 · passersby","Women on the street try to make enough from passing customers for another day’s drink or drugs."],
+      ["ledgers","The men awake longest","block 3 · the last contrast","The men with blades are mostly still asleep. Warden thinks the men already at work with their pens are more dangerous."],
+    ]],
+    ["breakfast","A pension and a plate of eggs","The talk goes back and forth at the counter. Follow the voices, the food and the moment the loudest man falls silent.",[
+      ["bar","A public grievance","blocks 6–7","Adolphus works a rag along the bar as he airs his views. A Dren bolt cost him the eye beneath the patch."],
+      ["drunk","One listener","blocks 7–8","The publican’s captive audience consists of one relatively sober customer until Warden arrives."],
+      ["earl","A request for eggs","blocks 8–9","Warden gives the Chancellor’s wisdom and honesty equal praise and changes the subject to breakfast."],
+      ["kitchen","A call to the kitchen","block 10 · the order","Adolphus turns his head long enough to pass the request on."],
+      ["bar","Five years and an eye","block 10 · the pension","He claims half an ochre a month as his due after five years in service and reminds his partner of his own entitlement."],
+      ["eggs","A quiet answer","block 11","Adeline brings the plate with a smile. Warden returns the smile while her husband keeps talking."],
+      ["bread","Plans for the day","block 12","Eating black bread, Warden considers the missing passes, the distributors and his promise to Yancey."],
+      ["drunk","A question at last","block 13","The customer finds a gap in the stream of politics. He wants to know whether anyone has heard about the little girl."],
+      ["earl","A silent finish","blocks 14–16","The two veterans exchange a look. Their talk dies away and Warden asks his partner to hold his messages until after dark."],
+    ]],
+    ["search","Three days of searching","The breakfast question brings back a neighbourhood response. Each stop names a reported action. No route for the child or the search party is known.",[
+      ["home","The disappearance","block 14 · three days earlier","Tara, a dockworker’s child, vanishes from an alley outside her house. Its location within the district is unknown.",["The earlier alley","-alleys?item=home"]],
+      ["guild","A reward","block 14 · the fishermen","The fishermen’s guild puts up a reward. The occupation of Tara’s parent is the only connection to the docks supplied here."],
+      ["church","A service offered","block 14 · Prachetas","The Church of Prachetas offers a service for the girl. Warden gives no date for it."],
+      ["patrol","A few hours","block 14 · the guard","Even the guard spends a few hours looking for her. Adolphus has little good to say of their efforts."],
+      ["doors","Knocking","block 14 · the doors","The men bang on doors. No house among those searched is identified."],
+      ["wells","Looking down","block 14 · the wells","The wells yield no news either. After seventy-two hours in the crowded district Warden fears the worst.",["Three days before breakfast","-timeline?event=missing"]],
+    ]],
+    ["shipment","The delivery at the wall","Follow Warden’s trade from a private dose to the handover at the wall. The packet’s contents stay unnamed.",[
+      ["table","His own supply","block 5 · the vial","His day begins with pixie’s breath. The half-empty bottle stays distinct from the shipment he hands over outside."],
+      ["bread","A steadier hand","block 12 · the rounds","By breakfast his nerves are steadier. He thinks about the bartenders, dealers and other distributors who buy from him."],
+      ["exit","East at noon","blocks 15–17","He asks Adolphus to keep any messages. The crowd outside the Earl contrasts with the quiet inside."],
+      ["street","A reliable contact","blocks 17–18","One block along this street he sees a man with whom he regularly trades information and favours."],
+      ["warden","A question as cover","blocks 21–23","Warden asks about the women. As the conversation turns to a rival he reaches into his purse."],
+      ["parcel","An unobtrusive handover","block 23 · the shipment","The package changes hands under cover of the talk. This time Warden supplies the goods."],
+      ["mac","A free hand","block 24","Mac puts the shipment into his back pocket while rolling a cigarette with the other hand."],
+    ]],
+    ["mac","Kid Mac’s intelligence","Both men stay by the bricks. The reading follows who holds the conversation and what each man has to offer.",[
+      ["wall","A man at his post","blocks 17–18","Mac leans against the brickwork with his silver-handled rapier. He has won a small territory since coming to the district."],
+      ["mac","An offered cigarette","blocks 19–20","Their greeting is an exchange of names. Mac offers the cigarette he has been rolling."],
+      ["warden","A light","block 21","Warden strikes a match from his belt and asks how Mac’s women are doing."],
+      ["mac","News of Red Annie","block 22","Mac blames the missing child for a night of tears. He says Euphemia went after Annie with a switch."],
+      ["warden","A rival gone","blocks 23–25","Warden asks about Eddie, run out earlier that week. He declines to wager against Mac’s bleak assessment of the man’s prospects."],
+      ["street","Watching the traffic","blocks 26–27","Mac asks about the overdue passes. Warden says he means to see his contact today and hopes to have something for him soon."],
+      ["rings","One more warning","block 28","As Warden turns away, Mac blows smoke rings and reports the women’s sightings of Harelip’s crew east of the canal for about a week."],
+      ["wall","The talk ends","blocks 29–30","Warden says he has heard the news already. Mac stays at his post. Neither man crosses the canal in this scene."],
+    ]],
+    ["supper","The last errand interrupted","Start again at the stand after the deliveries. Follow the course of the meal from purchase to the grate.",[
+      ["stand","A favourite stop","blocks 31–32","The customs officer finally supplies the passes. Once the afternoon work is done Warden stops at a familiar food stand."],
+      ["meal","Beef in chilli sauce","block 32 · the order","Supper comes in a pot. He expects to have some distance to walk with it."],
+      ["take","The outstanding promise","block 32 · the set","Yancey is due to perform for aristocrats near the Old City. Warden still means to get there before the set."],
+      ["mouth","A way to save time","block 32 · the turn","He tries to shorten the walk by cutting through an alley. The turns in the picture are illustrative."],
+      ["stop","Pulled up short","block 32 · an abrupt stop","The sight ahead stops him so abruptly that he almost falls."],
+      ["end","A body ahead","blocks 33–34","He sees a child wrapped in a stained sheet and thinks he has found Tara. The story leaves the identification tentative.",["A possible answer","-alleys?item=child"]],
+      ["grate","Supper abandoned","block 35","Warden throws his meal into the sewer grate. The passage describes no outlet, return to the Earl or arrival at the performance."],
+    ]],
+  ],{
+    "table bread":[[324,260],stairs,[250,floor]],"floor bar":[[349,260],stairs,[166,364]],"bag stair":[[349,260]],"stair earl":[stairs],
+    "take mouth":[bend],"mouth stop":[turn,lane],"mac street":[[680,floor]],"warden mac":[[675,337]],
+  });
 }
 
 // The elevated train is seen head on. The red sigils belong to the metal
@@ -289,13 +560,13 @@ function geraldine() {
       "Beggar’s Ramparts": [853,252,0,24,"region"],
       "Fifteen years away?": [417,286,0,29,"warning"],
       "The Crane": [1053,137,0,39,"warning"], "He knows the name": [1053,182,0,22,"plain"],
-      "Oysters and eels": [173,523,0,23,"plain"], "An easy mark": [233,826,0,32,"plain"],
-      "A turn he seems to know": [678,826,0,31,"plain"], "His smile goes": [1145,826,0,36,"warning"],
-      "Geraldine follows": [233,875,0,22,"plain"], "She watches him tip a beggar": [678,875,0,22,"plain"],
-      "Then he gives his own name": [1145,875,0,22,"plain"],
+      "Oysters and eels": [173,523,0,23,"plain"],
+      "The court in detail": [208,816,0,23,"region"], "Five against three": [208,875,0,29,"warning"],
+      "From the alley": [486,808,0,18,"plain"], "Open ground":[760,808,0,19,"plain"],
+      "Boxed against the tower":[1136,808,0,21,"plain"],
     },
     details: {"Sigils": [461,514,2,"landmark"], "Stevedores": [621,571,2,"port"], "Graffiti": [1300,602,2,"landmark"]},
-    regions: {"Leaving the water":panel(0,240,712,750),"The tower court":panel(677,36,1400,750)},
+    regions: {"Leaving the water":panel(0,240,712,750),"The tower court":panel(677,36,1400,750),"Five against three":panel(356,761,1390,932)},
   };
   const scene = group(
     frame(26,38,1374,750,slate),
@@ -316,7 +587,13 @@ function geraldine() {
       house(x,y,{floors,tilt,scale:3,w:26,floor:20,chimney:false,lit:false,tint:"#d4bf99",roofTint:"#85543a"})),
     stall(counter[0],y,water,[-30,30].map(d=>fish(counter[0]+d,y-42,{scale:1.7}))),
     tower(court[0]+120,y),man(court[0]-29,y,{...guide}),man(court[0]+22,y,{...wren,pose:"reach"}),
-    frame(26,771,425,916,slate),frame(440,771,917,916,slate),frame(932,771,1374,916,rust),
+    frame(26,771,1374,921,slate),line([[375,781],[375,912]],2),
+    shape(box(397,824,190,12),"masonry",timber,"brick"),shape(box(397,893,190,12),"masonry",timber,"brick"),
+    shape(box(1235,827,87,79),"masonry",cobalt,"brick"),line([[1235,824],[1235,909]],5),
+    [454,494,534].map(x=>man(x,886,{tint:cobalt,scale:3.1})),
+    [666,710,756,802,844].map((x,i)=>man(x,865+26*(i%2),{tint:rust,scale:3.2,flip:true})),
+    man(1093,890,{...guide,scale:3.4}),man(1151,890,{...wren,scale:3.4}),
+    line([[1144,865],[1128,888]],3),crate(1198,890,{scale:2.9}),
     onFoot(close,6),
   );
   const route = walk(story,"Geraldine","Day 1 · She sets out to sell a stranger the help of a local. He leads the way.",[
@@ -335,17 +612,103 @@ function geraldine() {
       "The traveller touches the tower and stops smiling. He corrects Geraldine’s name for the magician. Only when McCourt’s men surround them does he give his own name, Wren Gustav.",
       [target("Two names","-return-face?item=crane"),target("The men arrive","-return-timeline?event=ring")]],
   ]);
-  return {
+  const view = {
     ...sheet(story,"","The traveller leads",
-      "Read from the boat to the blue spire. His accent eludes her. The turn looks familiar to him. At the tower he can supply a name she has forgotten.",
+      "Read from the boat to the blue spire. His accent eludes her. The turn looks familiar to him. At the tower he can supply a name she has forgotten. The lower inset enlarges the confrontation. Blue enters from the alley. Red closes around the two walkers.",
       {chart:"land",survey:true,climate:"none",panels:{y:[760]},cartouche:[258,105],compass:[670,132],allEstimated:true},
-      [route],"A schematic street elevation. Only the walk from the north–south high line to the canal is fixed eastward. The spire is blue in the story. Its shape, the cabin design, all widths and heights and the arrangement of stalls and houses are imagined."),
+      [route],"A schematic street elevation. Only the walk from the north–south high line to the canal is fixed eastward. The spire is blue in the story. Its shape, the cabin design, all widths and heights and the arrangement of stalls and houses are imagined. The inset separates actions for clarity. The story gives no precise positions or directions for fighters. Tours of attention and trade follow the walkers’ observations."),
     anchors, places:place, scene, land:{coast:[]},
     passages:route.stops.slice(1).map((to,i)=>({from:route.stops[i],to,via:[[(close[i][0]+close[i+1][0])/2,y]]})),
   };
+  return detailWalks(story,view,{
+    boat:["Boat",91,y], crate:["The crate",176,y-34], quay:"Quay", crowd:["Tourists",268,y],
+    rail:"High line", wards:["The wards",437,529], canal:"Canal", shop:["Dram shop",682,y],
+    alley:"Low Town", houses:["Leaning houses",789,y], women:["Streetwalkers",824,y],
+    prone:["Man in the road",860,y], fish:"Fishmonger", alms:["Beggar",982,y],
+    eyes:["Hostile eyes",1030,y], mouth:["Alley mouth",1093,y],
+    court:"Tower courtyard", spire:["Blue spire",1237,y],
+    entry:["Alley to the court",419,866], three:["The Unredeemed",534,866],
+    edge:["The flank",660,850], ground:["Open court",761,866], five:["McCourt’s five",846,851],
+    breach:["Break in the ring",916,865], fallen:["Fallen man",960,884], duel:["Cane and blade",1040,870],
+    wall:["Against the tower",1118,874], case:["Beside the case",1198,875],
+  },[
+    ["visitor","Wren Gustav","Follow the visitor’s own movements. His name is a later disclosure, after the walk from the boat to the spire.",[
+      ["boat","A cane and a case","¶1 · disembarking","He steps off the boat, sets down his case and takes in the air. Geraldine sees a smile that might be a smirk."],
+      ["quay","Across the quay","¶¶2–8 · a question of baggage","Her customer travels light. She has to get up from the crate to keep pace as he crosses the quay."],
+      ["crowd","An embassy expected","¶¶8–14 · the question of peace","Visitors hope to see a flotilla due tomorrow. Asked if he is here for the embassy, the man allows that he has other reasons too."],
+      ["rail","The time away","¶¶23–34 · home","Under the railway he says he grew up close by and has been away about fifteen years. He remembers a city without the line."],
+      ["canal","East on foot","¶¶35–37 · the train passes","The stranger would rather walk than pay the price of sorcery. They reach a canal whose smell makes even the docks seem mild."],
+      ["shop","A familiar eviction","¶¶38–40 · the bartender","A customer lands in the street in the middle of Geraldine’s account of a transformed city. The sight brings an even wider smile."],
+      ["alley","His choice of turn","¶41 · into Low Town","The stranger takes the turn into Low Town with apparent ease. The girl selling her local knowledge follows his lead."],
+      ["women","A lifted hat","¶41 · the two women","He acknowledges a pair of streetwalkers with a tip of his hat."],
+      ["prone","A step over","¶41 · an obstacle","He steps over a man lying in his way. Nothing has yet shaken the pleasure he takes in the district."],
+      ["fish","Time to talk","¶41 · a stall","He stops a long while to comment politely on the seller’s stock."],
+      ["alms","A neat throw","¶41 · the bound arm","He throws a coin to a beggar. Geraldine doubts the injury and suspects there is more to the throw."],
+      ["mouth","Still certain","¶¶43–51 · a question of safety","He says he has no family here any more. Asked if he knows where he is going, he answers without hesitation."],
+      ["court","Approaching the front","¶51 · the littered square","The alley widens and the man picks his way through the rubbish towards the front of the tower."],
+      ["spire","His hand on the surface","¶¶52–55 · the correction","Geraldine reaches for a forgotten name. The stranger touches the tower and supplies it. He takes his hand away and sets down his case.",["The change in his face","-return-face?item=crane"]],
+    ]],
+    ["trade","Work along the water","Read the street as Geraldine’s sales pitch. Follow the trades she passes and the opportunities the visitor declines.",[
+      ["crate","Waiting for business","¶¶2–8 · on the crate","Geraldine has waited most of the morning for a promising arrival. The man who finally appears looks like easy money."],
+      ["quay","A working harbour","¶8 · among the sellers","Pilots, porters and sailors share the quay with eel sellers, dealers, thieves and other people looking for customers."],
+      ["crowd","The rooms are full","¶¶8–14 · the embassy","The diplomatic visit has brought spectators. Geraldine points to overcrowding and tents at Offbend in an attempt to sell lodgings. He has rooms."],
+      ["rail","A cup of coffee","¶¶15–23 · the last offer","By the time they reach the high line he has turned down drinks, food and a long list of other diversions. Even a coffee might come spiked."],
+      ["wards","What the line costs","¶¶34–36 · the flash","Geraldine reckons thirty minutes to the Old City. They shield their eyes as the wards flare and the train carries passengers towards the river. Neither boards."],
+      ["canal","Cargo first","¶37 · the smaller quay","Two stevedores argue over which load takes precedence. The quarrel seems close to putting somebody in the water."],
+      ["shop","A customer ejected","¶¶38–40 · the dram shop","Geraldine has barely finished listing the signs of progress under the Queen when a bartender throws a drunk out."],
+    ]],
+    ["watch","What Geraldine misses","Her knowledge of local speech and signs usually serves her well. Follow the distractions that cost her the first sight of McCourt’s men.",[
+      ["rail","No street in his voice","¶¶24–31 · his accent","Usually a few sounds locate a speaker within a few streets. Even an admission that he grew up nearby fails to help her."],
+      ["alley","A local turn","¶41 · the turn","The man moves as if he has been this way often, though he dates his departure to long before the high line."],
+      ["houses","Something to admire","¶41 · the Ramparts","The leaning tenements and the shacks down the cliff seem to delight him. She watches the visitor taking them in."],
+      ["alms","A signal?","¶41 · the coin","Geraldine notices the precision of the throw and suspects a meaning behind it. The narration offers no explanation."],
+      ["eyes","An audience","¶42 · three syndicates","She feels herself watched with hostility. The district has three syndicates competing for power, but she puts no name to the watchers."],
+      ["mouth","A warning ignored","¶¶47–51 · the opening","She warns that things are unsafe here. Her companion remembers the danger as a constant."],
+      ["spire","A lost smile","¶¶51–55 · the magician","She follows him to the front of the spire. He knows the magician’s name. The change in his expression holds her attention."],
+      ["court","Too late","¶¶56–59 · turning round","His advice to get out of the square comes too late. When she turns, five men already have them surrounded.",["Five men","-return-timeline?event=ring"]],
+    ]],
+    ["escort","McCourt’s offer of an escort","Start inside the ring. Follow the spokesman’s account of the trap and the way his party breaks up.",[
+      ["five","Five already in place","¶¶59–63 · the escort","The approach is missing from Geraldine’s account. The sad-faced spokesman says Frank sent them and Wren greets them as an escort."],
+      ["ground","A second line of supply","¶¶64–74 · root","In the court the spokesman explains why Frank sees no profit in a second supply of root. A refusal from afar would have left Wren free to approach a rival."],
+      ["three","A rival party appears","¶¶75–79 · a challenge","The arrival catches the five unprepared. McCourt’s spokesman challenges Eyal’s right to operate here. Eyal answers by disputing control of the ground."],
+      ["edge","An advantage in numbers","¶¶78–83 · five against three","The court gives the larger party room to get around the sides. Two of the five corner the smallest of their opponents."],
+      ["ground","The fight breaks off","¶90 · the first whistles","The groups pull apart as whistles sound. The larger party has had the worse of the fight."],
+      ["fallen","One left behind","¶96 · dispersal","McCourt’s surviving men leave a body on the cobbles. The narration never gives the dead man a name."],
+      ["entry","Into the alleys","¶96 · louder whistles","The men disperse into side streets. The inset gives them one exit symbol without identifying individual alleys."],
+    ]],
+    ["eyal","Eyal and the Unredeemed","Three men come down the alley, face five in the open and leave a message for Wren.",[
+      ["entry","The approach Geraldine sees","¶75 · coming down the alley","Geraldine caught sight of the second party before its arrival surprised the first. We learn this only as the three appear."],
+      ["three","Distinctive weapons","¶75 · the Pockmarked Man’s servants","Their coats and long sickle swords identify the Unredeemed. Eyal is the largest of the three."],
+      ["ground","Ground in dispute","¶¶76–79 · who knew what","Eyal says he knew where the meeting would happen, who would be there and how many men Frank would send."],
+      ["edge","Room to swing","¶83 · the flank","The same space that lets the five flank them gives the three room to use their swords. A man closes too fast and Eyal strikes."],
+      ["three","A wounded companion","¶¶90–93 · regrouping","One of the Unredeemed is bleeding when the parties separate. Eyal challenges his rival to bring more men next time."],
+      ["ground","A message delivered","¶¶96–100 · the handkerchief","Eyal cleans his sword and tells Wren that Uriel Carabajal wants to speak to him. The conversation ends before the encounter can take place."],
+      ["entry","The same way out","¶100 · Eyal leaves","He tips his hat and returns the way he came. The account follows Eyal himself here."],
+    ]],
+    ["blade","The spokesman breaks away","Follow the man in the flat cap from the first greeting through the short duel. The diagram shows changes of position schematically.",[
+      ["five","A sheathed weapon","¶61 · the spokesman","He carries a trench blade, still in its sheath, when he identifies Frank as the sender."],
+      ["ground","Steel drawn","¶¶80–83 · the exchange with Eyal","The spokesman draws despite Wren’s attempt to stop the insults. The two parties collide."],
+      ["breach","A different target","¶84 · the sudden break","He breaks away from the fight and makes for Wren with the trench blade raised."],
+      ["duel","Sideways","¶84 · the cane opens","The visitor has a sword and an ebony sheath. The man from McCourt’s party tries to work around this unfamiliar guard."],
+      ["wall","Blunt wood first","¶¶85–87 · the rush","After beating down Wren’s blade he rushes in. A blow from the sheath stops him."],
+      ["duel","A wounded sword arm","¶¶88–90 · the next attack","His renewed attack meets the blade itself. Wren disables the sword arm and the sound of whistles follows.",["The weapon concealed","-return-face?item=blade"]],
+    ]],
+    ["aftermath","Geraldine and the stranger","Follow Geraldine’s view from the wall to the body. Both parties have gone by the time she urges Wren to leave.",[
+      ["case","When he puts the case down","¶¶55–58 · at the spire","Geraldine hears him tell her to leave. She has scarcely reacted before he withdraws the advice."],
+      ["wall","No way out","¶83 · against the tower","Boxed against the tower, she watches the fight. She is surprised by how much she enjoys watching it."],
+      ["ground","The first whistles","¶¶90–95 · a pause","Noise from the approaching guard makes the two parties draw apart. They find time to threaten one another again."],
+      ["entry","Two departures","¶¶96–101 · clearing the court","McCourt’s men scatter. Eyal leaves after delivering a message, and the whistles continue to sound through the streets."],
+      ["duel","A blade put away","¶102 · the rag","Wren cleans the tip and puts the sword away. Geraldine is ready to go, but he still has something to do."],
+      ["fallen","A gesture for the dead","¶¶104–106 · on the cobbles","He kneels beside the stranger. She pulls at his wrist and sees him close the dead man’s eyes. This is his first frown.",["The first frown","-return-face?item=frown"]],
+      ["ground","Leaving him standing","¶¶107–109 · the guard","Wren stands and seems willing to wait for the guard. Geraldine leaves without learning what happens to him. Her exit route is unspecified."],
+    ]],
+  ],{
+    "rail alley":[canal], "mouth spire":[court], "rail wards":[[417,585]],"wards canal":[[465,y]],
+    "fallen entry":[[830,886],[590,867]],"ground entry":[[592,862]],"ground three":[[642,873]],
+  });
 }
 
-function timeline(work, name, note, clock, tracks, rows, jumps) {
+function timeline(work, name, note, clock, tracks, rows, jumps, paths=[]) {
   const books = [work.title];
   const events = rows.map(([id, track, label, date, where, text, t, kind, role], i) => ({
     id, name: label, books, date, track, t: t ?? i+1, order:i+1, readingOrder:i+1,
@@ -355,109 +718,156 @@ function timeline(work, name, note, clock, tracks, rows, jumps) {
     from,to,kind,label,books,...evidence(work,where,text),
   }));
   const route = {name, stops:events.map(e=>e.name), note, refs:events[0].refs};
+  const tours=paths.map(([name,sequence,note])=>{
+    const stops=sequence.split(" ").map(id=>events.find(e=>e.id===id).name);
+    return {name,stops,note,refs:[]};
+  });
   return sheet(work,"-timeline",name,note,{
     chart:"timeline",cartouche:[285,39], ...clock, events, links,
     tracks:tracks.map(([id,label,tint])=>({id,label,tint,kind:"thread"})),
-  },[route]);
+  },[route,...tours]);
 }
 const ticks = entries => entries.map(([t,label])=>({t,label,major:true}));
 function wardenTime() {
-  // The three-day and fortnight intervals are known. Plot order only, since
-  // the age of the war and duration of the afternoon rounds are not given.
-  const segments = [{id:"steps",mode:"linear",t0:0,t1:15}];
   return timeline(novel,"Three days before breakfast",
     "Read across for Warden’s telling. Look down for the past. Breakfast takes him back twice. He remembers a promise about passes, then the disappearance of a child. Only the first matter is settled by supper.",
     {
       archetype:"warp", calendar:"Low Town · Chapter 1",
       chronology:{
-        basis:"Chapter 1 dates the promise of clean passes a fortnight before breakfast. A question at the bar takes Warden back three days to Tara’s disappearance.",
-        uncertainty:"Each step marks one selected moment. The intervals differ in length. The last alley gives Warden a possible name for the child.",
+        basis:"Warden dates the promise of passes a fortnight before breakfast. The women report about a week of sightings. The question at the bar takes him back three days to Tara’s disappearance.",
+        uncertainty:"The plot places reports at the times they reach Warden and the earlier episodes at their approximate beginnings. The guild, church and guard enter in the order listed. Their responses have no relative dates.",
         travel:"The afternoon collapses into a few lines. His encounter with Mac and the stop for food have no street between them in the telling.",
         refs:[0,1],
       },
-      warp:{mode:"narrative",readingScale:{unit:"passage",segments,xLeft:171,xRight:1365},
-        storyScale:{unit:"sequence",segments,yBottom:870,yTop:125},storyLabel:"Order of events",
-        storyTicks:ticks([[1,"Great War"],[2,"A fortnight"],[3,"Three days"],[5,"Breakfast"],[9,"Noon"],[11,"Afternoon"],[13,"Evening"]])},
-      axis:{label:"Reading order",ticks:ticks([[1.5,"Waking"],[4,"Passes"],[7,"Tara"],[10,"Mac"],[12,"Supper"],[14,"Grate"]])},
-      eras:[["room","Above the Earl",0,2.5],["bar","At the bar",2.5,8.5],["street","At the wall",8.5,10.5],
-        ["rounds","Errands",10.5,11.5],["alley","The turn",11.5,15]].map(([id,label,t0,t1])=>({id,label,t0,t1})),
+      warp:{mode:"narrative",readingScale:{unit:"passage",segments:[{t0:0,t1:30}],xLeft:171,xRight:1365},
+        storyScale:{unit:"sequence",segments:[{t0:0,t1:30}],yBottom:864,yTop:130},storyLabel:"Order of events",
+        storyTicks:ticks([[1,"Great War"],[4,"Three days"],[9,"Morning"],[15,"Breakfast"],[19,"Noon"],[24,"Afternoon"],[28,"Evening"]])},
+      axis:{label:"Reading order",ticks:ticks([[1.5,"Waking"],[7,"Breakfast"],[11,"Tara"],[16,"Outside"],[20,"Mac"],[25,"Passes"],[29,"Grate"]])},
+      eras:[["room","Above the Earl",0,5.5],["bar","At the bar",5.5,15.5],["street","At the wall",15.5,23.5],
+        ["rounds","Errands",23.5,25.5],["alley","The turn",25.5,30]].map(([id,label,t0,t1])=>({id,label,t0,t1})),
       annotations:[
-        {at:[245,246],width:306,title:"What wakes him?",text:"The Great War taught Warden to wake instantly. Today this means seeing his room all too well."},
-        {at:[1036,465],width:285,title:"An unanswered question",text:"Warden sees a body. The name he supplies is still a guess, even after three days of talk about Tara."},
-        {at:[968,669],width:321,title:"One promise kept",text:"The customs officer delivers. Warden still owes Yancey a visit when he turns into the alley."},
+        {at:[230,210],width:305,title:"What wakes him?",text:"The war taught Warden to wake instantly. Today this means seeing his room all too well."},
+        {at:[624,225],width:311,title:"An unanswered question",text:"The district has spent three days looking for Tara. Warden supplies a name for the child he sees, but it is still a guess."},
+        {at:[1141,614],width:195,title:"One promise kept",text:"The customs officer delivers. Warden still owes Yancey a visit when he turns into the alley."},
       ],
     },
-    [["walk","Warden’s day",rust],["past","Earlier",slate]],
+    [["walk","Warden’s day",rust],["past","Earlier",slate],["trade","Dealings",pine],["district","The neighbourhood",cobalt]],
     [
       ["war","past","Apres and Ives","Great War","block 1","On waking he remembers how sleeping soundly could get a soldier killed.",1,"milestone","flashback"],
-      ["window","walk","The window","Late autumn","blocks 2–3","Warden’s room looks out over the bustle of the district.",4],
-      ["eggs","walk","Eggs","Late morning","blocks 5–11","Adeline brings him breakfast while Adolphus pursues a grievance over his pension.",5],
+      ["window","walk","The window","Late autumn","blocks 2–3","Warden’s room looks out over the bustle of the district.",8],
+      ["traffic","district","Crates north","Late morning","block 3","Fish sellers call to porters making for the Old City. In the east the market is already trading.",9],
+      ["mirror","walk","Two scars","Getting up","block 4","In the mirror Warden can distinguish the effects of an artillery shard from the damage done by a street fight.",10],
+      ["dose","trade","A half vial","Upstairs","block 5","He takes pixie’s breath before picking up his satchel. There is less in the bottle than he expected.",11],
+      ["pension","district","Half an ochre","At the bar","blocks 8–11","Adolphus thinks the Crown owes him every monthly payment for five years of service and the loss of an eye. He wants Warden to speak up too.",12],
+      ["eggs","walk","Eggs","Late morning","blocks 5–11","Adeline brings him breakfast while Adolphus pursues a grievance over his pension.",13],
       ["promise","past","A promise","A fortnight earlier","block 12, customs","The man at customs promised clean passes. They have yet to arrive.",2,"milestone","flashback"],
-      ["plans","walk","Yancey’s set","At breakfast","block 12, the evening plan","Warden runs over the day ahead. He means to see Yancey before the performance.",6],
-      ["question","walk","A question","At the bar","block 13","The customer gets a word in. Has anyone heard news of the little girl?",7],
-      ["missing","past","Tara vanishes","Three days earlier","block 14, outside her house","A dockworker’s child goes missing from an alley by her home. The search has yielded nothing by breakfast.",3,"milestone","flashback"],
-      ["silence","walk","Silence","After the question","blocks 15–16","The subject of Tara finally stops Adolphus talking. Warden finishes his eggs.",8],
-      ["wall","walk","Kid Mac","Midday","blocks 17–20","One block beyond the Earl, Kid Mac offers him a cigarette.",9],
-      ["warning","walk","A warning","At the wall","blocks 22–30","Mac asks about passes, then relays the women’s reports of a rival crew across the canal.",10],
-      ["passes","walk","Passes in hand","Afternoon","block 31","Amid the deliveries the customs officer makes good on the promise.",11],
-      ["beef","walk","Beef to go","Early evening","block 32","Warden buys supper. He still has some way to go before he can see Yancey.",12],
-      ["child","walk","Tara?","In the shortcut","blocks 32–34","The sight of a dead child brings him up short. His identification is tentative.",13,"discovery"],
-      ["grate","walk","The grate","End of the excerpt","block 35","The meal he has just bought goes down the sewer grate.",14],
-    ],
-    [
+      ["plans","walk","Yancey’s set","At breakfast","block 12, the evening plan","Warden runs over the day ahead. He means to see Yancey before the performance.",14],
+      ["question","walk","A question","At the bar","block 13","The customer gets a word in. Has anyone heard news of the little girl?",15],
+      ["missing","past","Tara vanishes","Three days earlier","block 14, outside her house","A dockworker’s child goes missing from an alley by her home. The search has yielded nothing by breakfast.",4,"milestone","flashback"],
+      ["reward","district","A reward","During the search","block 14 · the guild","The fishermen’s guild puts up a reward for the dockworker’s child.",5],
+      ["service","district","A service","During the search","block 14 · the church","The Church of Prachetas offers a service in Tara’s honour.",6],
+      ["wells","district","Empty search","A few hours","block 14 · the guard","The guard tries doors and wells. Nothing has come to light in three days.",7],
+      ["silence","walk","Silence","After the question","blocks 15–16","The subject of Tara finally stops Adolphus talking. Warden finishes his eggs.",16],
+      ["east","walk","East on foot","Midday","blocks 15–17","Warden asks Adolphus to hold messages for him until after dark and sets out towards the docks.",17],
+      ["wall","walk","Kid Mac","Midday","blocks 17–20","One block beyond the Earl, Kid Mac offers him a cigarette.",18],
+      ["annie","district","Red Annie","At the wall","blocks 21–22","Mac reports that Annie’s weeping over the child kept the women up until Euphemia intervened.",19],
+      ["parcel","trade","The handover","At the wall","blocks 23–24","Warden passes Mac a shipment as they discuss a rival. Mac slips the parcel away while rolling a cigarette.",20],
+      ["eddie","trade","Eddie’s odds","At the wall","blocks 23–25","Mac doubts a man who failed to pay off the guard can last the winter. Warden declines the wager.",21],
+      ["due","trade","Still waiting","At the wall","blocks 26–27","Mac asks after the passes. Warden expects to have something for him soon.",22],
+      ["warning","walk","A warning","At the wall","blocks 22–30","Mac asks about passes, then relays the women’s reports of a rival crew across the canal.",23],
+      ["sightings","past","Across the canal","About a week","block 28","Mac dates the women’s intermittent sightings of Harelip’s crew to the past week or so.",3,"milestone","flashback"],
+      ["rounds","trade","Deliveries","Afternoon","block 31","Warden sums up the rest of the afternoon without naming the streets or placing each delivery.",24],
+      ["passes","walk","Passes in hand","Afternoon","block 31","Amid the deliveries the customs officer makes good on the promise.",25],
+      ["beef","walk","Beef to go","Early evening","block 32","Warden buys supper. He still has some way to go before he can see Yancey.",26],
+      ["shortcut","walk","The shortcut","Before the set","block 32","Yancey is due to perform near the Old City. Warden turns into an alley to save time and nearly stumbles to a halt.",27],
+      ["child","walk","Tara?","In the shortcut","blocks 32–34","The sight of a dead child brings him up short. His identification is tentative.",28,"discovery"],
+      ["grate","walk","The grate","End of the excerpt","block 35","The meal he has just bought goes down the sewer grate.",29],
+    ],[
       ["eggs","promise","retrograde","A fortnight","blocks 11–12","Over breakfast Warden thinks back to the overdue promise."],
       ["question","missing","retrograde","Three days","blocks 13–14","The question brings the disappearance into the story."],
       ["missing","silence","time-jump","Back to the bar","blocks 14–15","The recollection ends with Adolphus silent."],
+      ["warning","sightings","retrograde","A week","block 28","The warning ends with Mac’s estimate of how long the crew has been trading across the canal."],
+      ["child","grate","causal","Lost appetite","blocks 33–35","At the sight of the child Warden loses his appetite and throws away his supper."],
+    ],[
+      ["Tara and the district","question missing reward service wells silence annie child","A customer asks what the district has learned. The list of responses gives way to silence, then to news of a sleepless night and a possible sighting."],
+      ["The overdue passes","promise plans wall parcel due rounds passes","A fortnight-old promise lies behind Mac’s question. Follow what Warden actually hands over before the customs officer finally delivers."],
+      ["What the war leaves","war mirror eggs pension silence","Even looking in a hand mirror brings the war back to Warden. The mirror and his partner’s missing eye keep the cost of the war in view."],
+      ["A visit postponed","plans east wall warning rounds beef shortcut child grate","The intended call on Yancey survives an afternoon’s work and the stop for supper. A turn meant to save time brings the walk to an end."],
     ]);
 }
+
 function courtTime() {
   return timeline(story,"Who sees them coming?",
     "Watch Geraldine’s attention move between the visitor and the men around him. McCourt’s men catch her by surprise. When a second party arrives, she has already seen it coming.",
     {
-      archetype:"chronicle", calendar:"The Soft Touch · Day 1",
+      archetype:"chronicle",calendar:"The Soft Touch · Day 1",
       chronology:{
-        basis:"Geraldine notices a hostile audience in the alley. She misses the approach of McCourt’s five men. When three of the Unredeemed appear, the narrator tells us she had already noticed them.",
-        uncertainty:"Read in the order of disclosure. No clock times separate the encounters. We learn of her earlier glimpse when the second party arrives.",
-        travel:"The last part of the walk opens into the courtyard. From the correction about the Crane through the closing of the stranger’s eyes, the action stays by the tower.",
+        basis:"Follow the disclosure of each new danger. The second band of fighters enters the account only when it reaches the court. Geraldine had already caught sight of the men in the alley.",
+        uncertainty:"No clock times separate these encounters. The Dren flotilla is due tomorrow. The fifteen years of absence are the visitor’s estimate. The only interval from the last novel comes from the introduction.",
+        travel:"The walkers pass under the high line and continue east towards the canal. The action stays by the tower from the correction through the fight and the closing of the stranger’s eyes.",
         refs:[0],
       },
-      scale:{unit:"passage",xLeft:160,xRight:1366,segments:[{id:"day",mode:"linear",t0:0,t1:18}]},
+      scale:{unit:"passage",xLeft:160,xRight:1366,segments:[{id:"day",mode:"linear",t0:0,t1:33}]},
       axis:{label:"Day 1 · Order of disclosure",
-        ticks:ticks([[1,"Quay"],[3,"High line"],[5,"Alley"],[8,"Tower"],[11,"Second party"],[14,"Fight"],[17,"Whistles"]])},
-      eras:[["water","From the water",0,3.5],["turn","Into Low Town",3.5,6.5],
-        ["tower","At the spire",6.5,10.5],["fight","The courtyard fight",10.5,14.5],
-        ["guard","Afterwards",14.5,18]].map(([id,label,t0,t1])=>({id,label,t0,t1})),
+        ticks:ticks([[1,"Quay"],[6,"High line"],[10,"Alley"],[16,"Tower"],[19,"Wren"],[22,"Second party"],[25,"Fight"],[28,"Whistles"],[32,"Guard"]])},
+      eras:[["water","From the water",0,8.5],["turn","Into Low Town",8.5,14.5],
+        ["tower","At the spire",14.5,21.5],["fight","The courtyard fight",21.5,27.5],
+        ["guard","Afterwards",27.5,33]].map(([id,label,t0,t1])=>({id,label,t0,t1})),
       annotations:[
-        {at:[311,482],width:281,title:"Her own streets",text:"Geraldine usually knows where a person comes from after a few words. Here even the traveller’s claim to have grown up nearby gives her no clue."},
-        {at:[266,791],width:304,title:"An audience in the alley",text:"The eyes Geraldine notices have no names yet. She cannot tell us which men, if any, are following."},
-        {at:[1118,475],width:229,title:"A second surprise",text:"The newcomers surprise the first party. Geraldine has already caught sight of them."},
+        {at:[386,193],width:275,title:"Her own streets",text:"Geraldine usually knows where a speaker comes from after a few words. Here even the claim to have grown up nearby gives her no clue."},
+        {at:[381,786],width:280,title:"An audience in the alley",text:"The eyes she notices have no names yet. She cannot tell us which men, if any, are following."},
+        {at:[1084,195],width:215,title:"A second surprise",text:"The newcomers surprise the first party. Geraldine has already seen them coming."},
       ],
     },
     [["visitor","The visitor",cobalt],["girl","Geraldine",rust],["men","The two parties",slate]],
     [
+      ["boat","visitor","A smile","Landing","¶1 · ashore","The traveller sets down a case, leans on his cane and takes in the air. His expression might just as well be a smirk."],
       ["crate","girl","A likely mark","Morning","the crate","Geraldine has been waiting most of the morning for such a customer."],
+      ["embassy","girl","The flotilla","Expected tomorrow","¶¶8–13 · the quay","Tourists hope for an early glimpse of the visiting Dren leaders. Geraldine asks her mark which side he supports."],
+      ["rooms","visitor","Rooms taken","The first offer","¶¶13–14 · shelter","The city is booked solid and tents are going up in Offbend. The traveller already has a place to stay."],
       ["coffee","visitor","Coffee?","Leaving the quay","the last sales pitch","He suspects she might slip something into his coffee."],
       ["voice","girl","His accent","High line","the question of home","She cannot place his voice even when he claims to have grown up nearby."],
+      ["absence","visitor","Fifteen years?","An estimate","¶¶30–33 · away","He reckons he left long before the railway was built. The estimate measures his absence."],
+      ["train","visitor","A flash","Under the line","¶¶34–36 · the wards","The train passes overhead towards the river. As the wards fade the visitor declares a preference for going on foot."],
+      ["dram","girl","The old ways","At the canal","¶¶37–40 · the dram shop","Geraldine is explaining the changes under the Queen when a drunk flies out of the shop. Her companion’s smile widens."],
       ["turn","visitor","A familiar turn","After the canal","entering Low Town","He seems to know the way into the district."],
+      ["alms","visitor","A coin","Past the stall","¶41 · a throw","He has time for a conversation with a fishmonger. His throw to a beggar seems suspiciously accurate to Geraldine."],
       ["eyes","girl","Hostile eyes","The alley","after the fishmonger","She senses the attention he seems so ready to ignore."],
+      ["family","girl","Any family?","Approaching the court","¶¶43–48 · a question","He says he no longer has family here and shows no doubt about his destination."],
       ["unsafe","visitor","Always unsafe","Before the court","a warning","She warns him of danger here. He remembers danger here too."],
+      ["square","girl","A blue spire","The spire","¶¶51–52 · graffiti","Following the man through the square, Geraldine recalls an empty magician’s house. She can make only a guess at the name."],
       ["touch","visitor","The Crane","Courtyard","hand on the tower","His smile goes as he corrects her name for the magician."],
       ["warning","visitor","Too late","Courtyard","setting down the case","He tells her to go, then says she has missed her chance."],
       ["ring","men","Five men","Courtyard","Geraldine turns","McCourt’s men have surrounded them while she was absorbed in the traveller."],
       ["name","visitor","Wren Gustav","Courtyard","a greeting","He gives his name to McCourt’s men. The narration begins calling him Wren.",null,"revelation"],
+      ["root","men","A monopoly","Frank’s terms","¶¶64–69 · the root trade","McCourt’s spokesman explains why he wants a single supply line. Wren thinks his own arrangement would bring more profit."],
+      ["bait","visitor","The long trip","From the Commonwealth","¶¶68–74 · the trap","The visitor wanted an answer before making the journey. The spokesman says a refusal from a distance might have sent him to a rival."],
       ["three","men","Three more","Courtyard","the Unredeemed","Three men of a second party arrive. McCourt’s men are surprised."],
       ["seen","girl","Already seen","At their arrival","the Unredeemed in the alley","Only now do we learn she had spotted them coming up the alley. The exact moment is open.",null,"revelation"],
+      ["eyal","men","A challenge","In the square","¶¶76–82 · territory","Eyal claims advance knowledge of both the meeting and the numbers against him. Wren fails to stop the traded insults."],
       ["clash","men","The clash","Under the tower","the two parties fight","The same open ground gives one side flanking room and the other space to swing swords.",null,"battle"],
       ["cane","visitor","A sword","In the fight","the cane","An attacker comes for Wren. A twist of the cane reveals a blade."],
+      ["arm","visitor","Two attacks","The duel","¶¶85–89 · the sword arm","A blow with the sheath checks a rush. A renewed attack costs the spokesman the use of his sword arm."],
+      ["whistles","men","A warning sound","In the distance","¶¶90–96 · the guard","The parties separate when whistles sound. McCourt’s surviving men disperse without their dead companion."],
+      ["message","men","An invitation","Eyal leaves","¶¶96–100 · a name","Eyal says Uriel Carabajal wants to talk to Wren. He goes back the way he came."],
       ["kneel","visitor","A stranger","After the fight","the body","Wren kneels and shuts the dead stranger’s eyes."],
       ["frown","girl","A first frown","After the fight","watching his face","This is the first frown Geraldine has seen on his face."],
       ["guard","girl","She leaves","Whistles","the guard","It surprises her that he seems content to wait. Geraldine does not stay to find out."],
-    ],
-    [
+    ],[
       ["crate","coffee","causal","Sales talk","leaving the quay","Her attempts to sell him something draw a joke about the risks of accepting a drink."],
       ["clash","cane","causal","The hidden blade","the cane in the fight","An attacker breaks away to go for Wren with a trench blade. Wren draws a sword from the cane."],
       ["warning","ring","foreshadow","Surrounded","setting down the case","The warning anticipates what Geraldine sees when she turns."],
       ["three","seen","retrograde","Earlier glimpse","the Unredeemed arrive","Their arrival sends the telling briefly back to the alley. She saw them before they came into the courtyard."],
+      ["boat","crate","causal","A likely customer","¶¶1–2","The arrival brings Geraldine to her feet."],
+      ["eyes","ring","foreshadow","A risky walk","¶¶42, 56–59","The hostile looks precede the encirclement. The observers’ identities remain open."],
+      ["root","bait","causal","Why here?","¶¶65–74","A claim to the whole trade makes Wren ask why he was brought here at all."],
+      ["whistles","guard","causal","The guard","¶¶90–109","The sound grows louder while Wren attends to the dead. Geraldine refuses to wait for the guard."],
+      ["kneel","frown","convergence","A last look","¶¶104–106","Geraldine watches Wren close the stranger’s eyes. She registers his first frown as he kneels."],
+    ],[
+      ["The guide follows","crate embassy rooms coffee voice turn eyes family square touch","Geraldine tries to turn a visitor into a customer. At the tower the person who could not place his voice has to hear him supply a local name."],
+      ["A home remembered","boat voice absence train dram turn alms unsafe touch name","What the traveller says of his past competes with the way he moves, the sights he enjoys and the change in his manner at the spire."],
+      ["The trap at the tower","eyes warning ring name root bait three seen eyal clash","McCourt’s men expect an easy encounter. An earlier glimpse in the alley and Eyal’s knowledge put their control of the meeting in doubt."],
+      ["The cane and the stranger","boat cane arm whistles message kneel frown guard","The walking stick becomes a sword. After the spokesman’s defeat it is the unnamed casualty who holds Wren’s attention, even as the guard approaches."],
     ]);
 }
 
@@ -622,13 +1032,13 @@ const killing = {
   id:"low-town-locket", title:"Tomorrow, the Killing", locator:"Chapter ",
   question:"What does Warden agree to do at the study door?",
   sources:["https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub"],
-  limits:"Hodder & Stoughton ebook sample, chapters 1–2. Count paragraphs after each chapter number. Edwin’s account gives Warden a reason to look in Low Town. Neither man has seen Rhaine there.",
+  limits:"Hodder & Stoughton ebook sample, chapters 1–2 and the opening of chapter 3 through the retreat at Beneharnum. Count paragraphs after each chapter number. Edwin’s account gives Warden a reason to look in Low Town. Neither man has seen Rhaine there.",
 };
 const waits = {
   id:"low-town-tin", title:"She Who Waits", locator:"Chapter ",
   question:"How much can the Professor tell Warden about the two red disks?",
   sources:["https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub"],
-  limits:"Hodder & Stoughton ebook sample, chapters 1–3. Count paragraphs after each chapter number. Finding the tin does not establish whether Reinhardt took the drug or what caused the killing.",
+  limits:"Hodder & Stoughton ebook sample, chapters 1–3 and the opening of chapter 4 through Adolphus’s trench memories. Count paragraphs after each chapter number. Finding the tin does not establish whether Reinhardt took the drug or what caused the killing.",
 };
 
 // The portrait in the locket and the face Warden remembers are different.
@@ -687,6 +1097,22 @@ function locket() {
     turn("answer","Edwin’s response","1 ¶¶93–94 · at the door",
       "Warden gets the locket back. The passage records an offer of payment.",
       {mark:"link",from:"listen",to:"hand",arrow:"end",weight:3,tint:"gold"}),
+    // The two sides of the threshold bracket the miniature.
+    rule([[64,774],[124,774]],3,"blue","dashed"),
+    words(263,781,"Edwin’s reasoning",21,"blue","caption"),
+    rule([[1025,774],[1085,774]],3,"red"),
+    words(1220,781,"Warden’s answer",21,"red","caption"),
+    turn("bell","The bell from inside","1 ¶¶15–19 · entry to the study",
+      "Botha goes through the door at a signal. He comes back and beckons the visitor in. At the other end of the interview Warden stops in this same doorway of his own accord.",
+      cut([[74,354],[92,354],[101,379],[106,385],[60,385],[65,379]],"blue",2,"paper")),
+    rule([[59,386],[108,386]],3,"blue"),cut(ring(83,392,4),"blue"),
+    rule(K.arc(82,373,35,26,156,214,12),2,"blue"),rule(K.arc(82,373,36,26,-34,25,12),2,"blue"),
+    words(155,380,"A bell",19,"blue","caption"),
+    turn("brass","The point of departure","1 ¶¶90–93 · at the study door",
+      "Warden has stood, said his farewells and put his hand on the handle. The remembered hair and eyes interrupt a departure already in progress.",
+      cut(ring(1301,368,22,22,30),"gold",3,"paper")),
+    cut(ring(1301,368,13,13,24),"gold",2),
+    cut(box(1243,363,61,10),"gold",2),words(1240,398,"Brass",17,"gold","caption"),
     rule([[55,837],[1345,837]],2),
     words(700,892,"He can carry her portrait. Rhaine chooses whether to return.",35,"ink","caption"),
   ];
@@ -728,8 +1154,15 @@ function redFever() {
     cut(box(644,677,112,17),"ink",2),
     ask("name","A borrowed name","3 ¶¶56–58 · the old epidemic",
       "The Professor gives the drug a street name. It brings back the epidemic that killed Warden’s family when he was a small child.",
-      card([480,242,440,125],"Red fever","The name he knows",48,"red")),
+      card([480,230,440,107],"Red fever","The name he knows",48,"red")),
     [591,809].map(x=>[cut(ring(x,555,91,91,45),"red",5),rule(K.arc(x,555,75,75,200,304,20),7,"red")]),
+    // The three questions draw three different kinds of answers.
+    ask("market","When it appeared","3 ¶¶63–65 · a month on the streets",
+      "The Professor dates the first appearance to about a month ago. He is describing street knowledge, with no claim to have seen a shipment.",
+      card([494,337,412,48],"About a month on the streets","",19,"ink")),
+    ask("size","Two sorts of card","1 ¶59 and 2 ¶14 · the pocket and the lesson",
+      "Warden compares the tin to a playing card. The next chapter specifically calls Mazzie’s cards oversized. Her deck cannot give an exact scale for the tin.",
+      card([456,705,488,48],"About the size of a playing card","",21,"ink")),
     ask("price","The quoted price","3 ¶¶59–62 · out of reach",
       "The Professor quotes one argent for a dose. He says that is beyond his means. Warden says he has not tried it.",
       card([995,203,352,109],"One argent","His price for a dose",34,"gold")),
@@ -739,22 +1172,41 @@ function redFever() {
     ask("unknown","The source stays open","3 ¶¶67–73 · who brings it in",
       "The Professor cannot identify the supplier. A syndicate and a newcomer are possibilities raised in conversation.",
       card([995,610,352,101],"Who supplies it?","He cannot say",31,"ink","box")),
+    ask("leads","From a price to a rumour","3 ¶¶61–66 · the next questions",
+      "Warden asks first where the drug comes from, then where a customer could get hold of it. Only the second question yields names.",
+      {mark:"link",from:"price",to:"names",line:"dashed",arrow:"end",weight:3,tint:"gold"}),
     ask("rumour","Names by hearsay","3 ¶¶63–68 · the source",
       "A lead on who might sell it does not identify who makes it.",
       {mark:"link",from:"names",to:"unknown",line:"dashed",arrow:"end",weight:3,tint:"gold"}),
-    rule([[58,757],[1342,757]],1.6),
+    // A key for the material transfers and the hearsay on either side.
+    rule([[70,736],[126,736]],3,"teal"),words(259,744,"Custody of the tin",21,"teal","caption"),
+    rule([[1006,736],[1062,736]],3,"gold","dashed"),words(1200,744,"A reported lead",21,"gold","caption"),
+    rule([[58,769],[1342,769]],1.6),
+    // Payment sits beside a light. The last return is the stolen purse.
+    cut(box(479,837,27,43),"ink",2,"paper"),rule([[492,844],[492,829]],2),
+    cut(smooth([[492,796],[502,817],[499,827],[491,832],[482,825],[481,817]],4,true),"gold",3),
+    cut([[457,881],[529,881],[522,889],[464,889]],"ink",2,"gold"),
+    ask("light","Beside the flame","3 ¶¶15–22, 76 · the table",
+      "When he admits Warden the Professor sets the candle down on a table beside his green chair. The candle marks where Warden leaves his money.",
+      cut(box(471,890,43,6),"ink",2)),
+    cut(smooth([[907,818],[926,839],[936,875],[924,895],[875,895],[861,878],[869,843],[888,818]],6,true),"ink",3,"gold"),
+    cut([[884,818],[875,802],[897,809],[920,802],[913,818]],"ink",2,"gold"),
+    rule([[882,820],[916,820]],5),rule([[884,825],[913,825]],2),
+    rule(smooth([[915,824],[937,834],[944,817],[923,818],[912,822],[937,852]],3),2),
+    rule(smooth([[889,837],[881,856],[882,875]],5),2),
+    rule(smooth([[907,837],[913,856],[913,875]],5),2),
     ask("coins","What Warden pays","3 ¶76 · beside the candle",
       "Warden sets down one argent and then another. The Professor has already opened the tin. Nobody sells Warden a disk.",
-      card([74,793,461,113],"Two coins left","Beside the candle",32,"teal")),
+      card([59,793,380,113],"Two coins left","Beside the candle",32,"teal")),
     [650,750].map(x=>[cut(ring(x,850,41,41,30),"gold",4),cut(ring(x,850,31,31,30),"gold",2,"paper")]),
     ask("purse","What the Professor returns","3 ¶¶83–86 · the parting joke",
       "The Professor tosses back Warden’s purse after he has already returned the tin. The text leaves the instant of the theft unobserved.",
-      card([864,793,461,113],"One purse returned","A pickpocket’s farewell",32,"ink")),
+      card([960,793,398,113],"One purse returned","A pickpocket’s farewell",32,"ink")),
   ];
   return sheet(waits,"","A name for the disks",
     "Read down the left for the tin and down the right for what the Professor has heard. Compare the price he quotes with the coins Warden leaves behind.",
     {chart:"diagram",archetype:"board",cartouche:[700,97],spec:marks.flat(Infinity)},[],
-    "The enlarged tin and coins compare what changes hands. The chapter gives the number of disks and their colour. The hinge and arrangement are imagined.");
+    "The enlarged tin and coins compare what changes hands. The chapter gives the number of disks and their colour. The hinge, purse and arrangement are imagined.");
 }
 
 const {chair,hearth,shelf,candle} = require("../kit/figures");
@@ -776,7 +1228,7 @@ const roomsPlan = (work,suffix,name,reading,anchors,scene,split,places,route,pas
 });
 
 function study() {
-  const split=556, y=445, bar=838;
+  const split=508, y=423, bar=747;
   // The way back through the hall runs left. In the pub the reader follows
   // the voices to the right. There is no street joining the two interiors.
   const anchors={wait:[438,y],desk:[959,y],handle:[674,y],hall:[306,y],
@@ -784,7 +1236,7 @@ function study() {
   const {wait,desk,handle,hall,exit,earl,back,stairs}=anchors;
   const heart = [[0,-8],[-6,-13],[-13,-11],[-17,-4],[-13,4],[0,17],[13,4],[17,-4],[13,-11],[6,-13]];
   const scene=group(
-    frame(31,33,1369,split-16,gold),frame(31,split+15,1369,927,pine),
+    frame(31,33,1369,split-16,gold),frame(31,split+15,1369,792,pine),
     inside(72,y,577,177,"#e0c493"),
     K.door(103,y-133,67,133,{tint:gold}), K.column(89,y-158,12,158),K.column(182,y-158,12,158),
     times(3,i=>group(K.column(232+64*i,y-154,11,154),shape(box(217+64*i,y-170,30,14),"roof",timber))),
@@ -814,14 +1266,29 @@ function study() {
     K.stairs(1191,bar,110,109,10,{tint:"#b88764"}),
     onFoot([earl,back,[1191,bar],stairs],5),
   );
+  // The retreat belongs to a flashback. It shares no road with the Earl.
+  const war=group(
+    frame(31,802,1369,928,slate),
+    shape(box(333,895,990,5),"foundation",timber),
+    [397,439,481,523,565].map(x=>group(man(x,894,{scale:3.4}),line([[x+8,899],[x+8,834]],2))),
+    man(630,894,{tint:rust,scale:3.4}),man(682,894,{tint:pine,scale:4}),
+    line([[630,870],[777,854]],3),line([[682,880],[810,875]],3),
+    [849,887,925].map(x=>group(man(x,894,{tint:cobalt,scale:3.4,flip:true}),line([[x,866],[x-140,860]],2))),
+    shape([[966,873],[1009,859],[983,829],[1028,850],[1046,824],[1052,852],[1094,844],[1060,869],[1088,890],[1036,879],[1006,893],[1012,869]],"glass","#f5c756"),
+    man(1230,894,{scale:3.5,tint:rust,pose:"walk",flip:true}),man(1284,894,{scale:4,tint:pine,pose:"walk",flip:true}),
+    line([[1137,877],[1190,877]],2),line([[1152,870],[1137,877],[1152,884]],2),
+  );
   const places={
     settlements:{"Drawing room":spot(wait,22,48),"The desk":spot(desk,0,48),"Brass handle":spot(handle,0,48),
       "Long hall":spot(hall,0,48),"Gilded door":spot(exit,0,48),
-      "Staggering Earl":spot(earl,0,46),"Back room":spot(back,0,46),"Warden’s room":spot(stairs,0,-45)},
+      "Staggering Earl":spot(earl,0,28),"Back room":spot(back,0,28),"Warden’s room":spot(stairs,-16,-27)},
     titles:{"Chapter 1 · Kor’s Heights":[277,234,0,24,"region"],"A hand on the door":[870,108,0,26,"plain"],
-      "One small offer":[870,151,0,26,"warning"],"Chapter 2 · Low Town":[275,623,0,26,"region"],
-      "He follows the voices":[710,630,0,26,"plain"],"A tax on pensions":[1094,630,0,28,"warning"]},
-    regions:{"At the general’s":panel(0,0,1400,split),"At the Earl":panel(0,split,1400,960)},
+      "One small offer":[870,151,0,26,"warning"],"Chapter 2 · Low Town":[272,551,0,20,"region"],
+      "He follows the voices":[710,552,0,21,"plain"],"A tax on pensions":[1094,552,0,22,"warning"],
+      "3 · At Beneharnum":[183,850,0,20,"region"],"Before the Earl":[183,891,0,20,"plain"],
+      "Five ranks behind":[455,918,0,15,"plain"],"Two volunteers":[665,918,0,15,"plain"],
+      "Dren":[880,918,0,15,"plain"],"A silent hex":[1034,918,0,15,"warning"],"Retreat":[1240,918,0,16,"plain"]},
+    regions:{"At the general’s":panel(0,0,1400,split),"At the Earl":panel(0,split,1400,800),"Beneharnum":panel(0,801,1400,948)},
   };
   const route=walk(killing,"Warden","Chapters 1–2 · Warden hears Roland’s name at the general’s house and again at the Earl.",[
     ["offer/wait","Drawing room","Yesterday’s letter","1 ¶¶2–8 · in the heat",
@@ -844,15 +1311,103 @@ function study() {
     ["offer/room","Warden’s room","Out of the suit","2 ¶49 · narrow stair",
       "The clothes he wore for the general come off upstairs. He goes back out in his usual clothes."],
   ]);
-  return roomsPlan(killing,"-study","Two visits, one name",
+  const view=roomsPlan(killing,"-study","Two visits, one name",
     "Read back from the desk to the gilded door, then follow the voices inside the Earl. Edwin speaks of his son. Adolphus remembers a man who stood up for soldiers.",
-    anchors,scene,split,places,route,[
+    anchors,group(scene,war),split,places,route,[
       {from:"Drawing room",to:"The desk",via:[handle]}, {from:"The desk",to:"Brass handle",via:[[804,y]]},
       {from:"Brass handle",to:"Long hall",via:[wait]}, {from:"Long hall",to:"Gilded door",via:[[215,y]]},
       {from:"Gilded door",to:"Staggering Earl",directed:true,break:"Chapters 1–2 · Warden describes the return without naming the intervening streets."},
       {from:"Staggering Earl",to:"Back room",via:[[700,bar]]},
       {from:"Back room",to:"Warden’s room",via:[[1191,bar]]}],
-    "Two imagined elevations. The furniture and exits follow the chapters. The red lines trace the order of rooms without assigning bearings or lengths.");
+    "Two imagined elevations. The furniture and exits follow the chapters. The red lines trace the order of rooms without assigning bearings or lengths. Some tours follow a conversation or object across the room. The separate strip below shows phases of the battle in chapter 3. The armies, flash and retreat are illustrative and the excerpt breaks off as the men fall back.");
+  return detailWalks(killing,view,{
+    wait:"Drawing room", handle:"Brass handle", desk:"The desk", hall:"Long hall",exit:"Gilded door",
+    botha:["Botha’s post",557,y], frame:["Door frame",663,y-20], inside:["Study entrance",743,y],
+    books:["Bookshelves",796,y-104], fire:["Cold fireplace",964,y-125],
+    seat:["Visitor’s chair",884,y-25], general:["General’s chair",1062,y-25],
+    drawer:["Drawer",1013,y-32], case:["Locket",962,y-69], window:["Study window",1120,y-108],
+    front:["Front room",218,y],
+    earl:"Staggering Earl", back:"Back room", stairs:"Warden’s room", tables:["Rough tables",461,bar],
+    counter:["Long counter",742,bar], nod:["Hroudland",905,bar], sword:["Roussel",965,bar], smile:["Rabbit",1024,bar],
+    chief:["Adolphus",1132,bar], foot:["Foot of the stairs",1191,bar], door:["Bar door",123,bar],
+    field:["Beneharnum",342,893], ranks:["Five ranks",478,893], line:["Front rank",630,893],
+    pike:["Pikes",760,860], contact:["First contact",821,891], dren:["Dren line",908,892],
+    flash:["Battle hex",1034,859], breach:["Exposed flank",1112,892], withdrawal:["Withdrawal",1248,893],
+  },[
+    ["botha","Botha admits a visitor","Botha alone moves freely across the threshold. Watch him decide what sort of welcome the caller deserves.",[
+      ["wait","A familiar face","1 ¶¶6–7","From his chair Warden recognizes a man he remembers meeting just twice. The glare he gets seems excessive for so slight an acquaintance."],
+      ["botha","No refreshments","1 ¶¶8–14","From his post Botha disputes that Warden even qualifies as a guest. An appeal to family hospitality gets the visitor nowhere."],
+      ["inside","The bell","1 ¶15","A sound from the other side sends Botha into the room."],
+      ["botha","A gesture","1 ¶15","He comes back out after a moment and waves Warden over."],
+      ["frame","A promise to repay","1 ¶¶16–19","A joke about a tip leaves both men squeezed in the doorway. Warden takes the suggestion of compensation seriously enough to stop."],
+      ["handle","The door closes","1 ¶24","Botha closes the door after Warden enters. Only then do the two men at the desk begin to speak."],
+    ]],
+    ["desk","The general’s study","Follow Warden’s gaze through the furnishings, across the desk and finally out of the family conversation.",[
+      ["inside","A first impression","1 ¶¶19–20","From the door the eye goes to the expensive furnishings. Warden thinks the general could easily have afforded greater splendour."],
+      ["books","Leather and ebony","1 ¶20","Shelves reach into the corners. Warden puts a Low Town property value on what he sees in the room."],
+      ["fire","A fireplace in a drought","1 ¶¶2, 20","Most of the back wall belongs to a stone fireplace. Even the memory of heat is oppressive today."],
+      ["general","An old acquaintance","1 ¶¶21–23","The man behind the desk recalls a first winter in Nestria. Warden remembers him walking the line with just an adjutant."],
+      ["seat","Across from Edwin","1 ¶¶24–31","Warden waves the general back into his chair and takes the opposite seat. An offer of coffee brings Botha’s service back into the conversation."],
+      ["desk","A request for business","1 ¶¶34–48","Family questions and talk of the weather get them nowhere. Warden asks what the general wants done."],
+      ["window","Avoiding a face","1 ¶¶81–84","When Edwin speaks of Roland’s devotion to Rhaine, Warden looks at the dusty window behind him."],
+      ["seat","Getting up","1 ¶¶87–91","Warden refuses the search and rises from the sticky leather seat after a last assurance about his memories of the family."],
+      ["handle","One hand on the brass","1 ¶¶92–93","Only now does a face come back to him. He stops long enough to offer to listen for news.",["The face he remembers","-locket?item=eyes"]],
+    ]],
+    ["gold","The locket’s two crossings","Follow the object from concealment to a second transfer. The last crossing takes Edwin himself away from the desk.",[
+      ["drawer","At the bottom","1 ¶48","Edwin studies his visitor before reaching down into a drawer for an object."],
+      ["desk","The first transfer","1 ¶49","He slides it across the desk while explaining how his daughter got her name."],
+      ["seat","The catch opens","1 ¶¶50–51","In his hand Warden finds a tiny oil portrait. It is hard to see a likeness to the old man beyond the blue eyes."],
+      ["case","A trace of hair","1 ¶¶51, 92","The red of the painted hair stays with him. At the door it will connect the woman in the locket with the man he remembers."],
+      ["desk","Left lying","1 ¶92","When his hand reaches the door the miniature is still on the table. The passage gives no instant for when he put it down."],
+      ["general","A sudden movement","1 ¶¶93–94","The offer of a listening ear sends Edwin to his feet. He covers the space to his departing guest almost at a run."],
+      ["handle","The second transfer","1 ¶¶94–96","Edwin presses the locket into Warden’s hand with an offer of money. The question about the quarrel follows.",["What goes with the locket","-locket?item=hand"]],
+    ]],
+    ["leave","From the quarrel to the counter","Reconstruct the one itinerary the chapter gives in small steps. The long way back to Low Town remains a gap.",[
+      ["handle","The last answer","1 ¶¶95–96","At the point of leaving Warden learns that the family quarrel concerned the circumstances of Roland’s death."],
+      ["wait","Through the parlour","1 ¶97","The narration calls this room the parlour on the way out. Botha’s presence places the visitor back where he waited."],
+      ["hall","Past Botha","1 ¶97","The servant has another scowl for him. Warden goes straight along the hall in silence."],
+      ["front","One more room","1 ¶97","The hall leads through a front room before he reaches the gilded door."],
+      ["exit","A wish to undo the visit","1 ¶97","By the time he steps out into the sun he wants the last five minutes back."],
+      ["earl","A different heat","2 ¶¶1–2","The street journey receives little space. A coin to a woman in the heat precedes his relief at reaching the cool bar."],
+      ["tables","An unattended business","2 ¶3","He expects a drink. Neither his partner nor Adeline is out front among the rows of tables."],
+      ["counter","Following voices","2 ¶3","Sounds from behind the counter send him past the point where he expected to be served."],
+      ["back","Unexpected company","2 ¶¶4–5","Adolphus is laughing in the middle of a group of three men. Recognition changes Warden’s mood."],
+    ]],
+    ["visitors","The three visitors","Follow the shifts of attention among Hroudland’s party. They are already together in the private area when Warden finds them.",[
+      ["chief","The host","2 ¶¶4–5","Adolphus dominates the gathering in size and good humour. Warden takes a moment to recognize the others."],
+      ["nod","A hand held out","2 ¶¶6–8","Hroudland has to withdraw a proffered hand. He speaks of neglected veterans as brothers."],
+      ["sword","The man to watch","2 ¶¶9–10","The senior officer has rank on his side. Warden doubts it would count for much if Roussel wanted to hurt somebody."],
+      ["smile","A joke about a wife","2 ¶¶11–16","Rabbit comments on the suit and gets a story about his own wife in return. He laughs because he has never married."],
+      ["sword","A hand on steel","2 ¶¶16–20","Roussel is already on edge. When Warden denies the men have anything in common his hand tightens on his sword."],
+      ["nod","No need to look","2 ¶¶21–24","Hroudland checks the impulse without turning. He presses the Association’s case until Warden flips him a copper."],
+      ["chief","The invitation","2 ¶25","Hroudland tells Warden who he really came to see. The man he calls the Hero of Aunis is welcome at a meeting."],
+      ["back","Three depart together","2 ¶26","Hroudland signals and the two men follow him out. The account supplies no route beyond the meeting."],
+    ]],
+    ["partners","When the party has gone","Follow the argument from the visitors’ departure to Warden’s change of clothes. The two partners disagree about what soldiers owe one another.",[
+      ["back","A cigarette at last","2 ¶27","Warden rolls the cigarette he wanted at the general’s. Left alone with him, his partner looks worried."],
+      ["chief","What the visitors wanted","2 ¶¶28–35","Adolphus says they asked about the bill. It seems enough to him that they were soldiers too."],
+      ["back","A name in dispute","2 ¶¶36–39","Warden asks his partner what happened the last time the Association had power. In reply he hears Roland defended by name."],
+      ["chief","A soldier’s entitlement","2 ¶¶40–45","Adolphus objects to the tax on pensions. Warden remembers a benefit he usually leaves unclaimed."],
+      ["foot","Leaving a mess","2 ¶¶46–49","A warning about the Association and a cigarette ground into the floor finish the exchange. Warden heads upstairs."],
+      ["stairs","Out of the suit","2 ¶49","He changes out of his dress clothes in his room and takes pixie’s breath."],
+      ["door","Back to work","2 ¶49","He heads out into the street again. The way down and choice of exit are schematic."],
+    ]],
+    ["pikes","Warden at Beneharnum","Read the flashback as a sequence from muster to retreat. The strip gives no bearing, exact deployment or distance for the retreat.",[
+      ["field","Morning muster","3 ¶¶1–6","After weeks of transport and drill the private stands in formation. He cannot hear the mounted officer over the guns."],
+      ["line","Two volunteers","3 ¶¶7–10","Adolphus is beside him. Both volunteered for double pay, and Warden also wants to attract the attention of his superiors."],
+      ["ranks","Five ranks at their backs","3 ¶11","An uneven drumbeat sets the unit moving. The five rows behind the volunteers move in step with them."],
+      ["pike","Fifty paces","3 ¶¶14–16","He makes out a man remarkably like himself on the other side. The rank levels its spears and comes to a halt just out of reach."],
+      ["contact","A push from behind","3 ¶¶17–21","The men behind press forward and the two opposing pikes miss. Warden drops his spear for a dirk in the crush."],
+      ["dren","The line starts to buckle","3 ¶¶22–25","Warden gets past a second man. Feeling the line bend he calls for one more push."],
+      ["flash","Light without sound","3 ¶¶26–28","A battle hex strikes his own side. Screams follow the silent flash. The Dren straighten their line."],
+      ["breach","No support","3 ¶¶28–31","When Warden looks up from a third opponent, only Adolphus is still standing with him. His neighbour fights on."],
+      ["withdrawal","Two calls","3 ¶¶32–35","Warden catches his comrade’s armour and calls twice. Adolphus nods and they begin to fall back together."],
+    ]],
+  ],{
+    "botha inside":[handle],"general handle":[[1020,y],[792,y]],"stairs door":[[1191,bar]],
+    "seat handle":[[850,y]],"desk window":[[1032,y-67]],"line ranks":[[580,878]],
+  });
+
 }
 
 function bedroom() {
@@ -860,8 +1415,7 @@ function bedroom() {
   const anchors={stairs:[206,y],door:[397,y],stool:[639,y],wardrobe:[1177,y],
     canal:[140,z],stoop:[517,z],room:[937,z]};
   const {stairs,door,stool,wardrobe,canal,stoop,room}=anchors;
-  const scene=group(
-    frame(32,35,1368,split-14,slate),frame(32,split+13,1368,923,rust),
+  const flat=group(
     inside(65,y,295,182,"#c99271"),inside(357,y,470,199,"#edce99"),
     inside(824,y,503,199,"#6c5043"),
     man(122,y,{scale:6,hat:"cap"}),man(204,y,{scale:6,hat:"cap",pose:"point"}),
@@ -885,6 +1439,22 @@ function bedroom() {
       shape(box(-27,-73,18,16),"metal",gold),line([[0,-125],[0,-16]],1.7)),
     1178,y-44,{turn:1}),
     onFoot([stairs,door,stool,wardrobe],6),
+  );
+  // Make room between the two searches for the rounds and the lesson.
+  const level=y=>218+(y-218)*.73;
+  const scene=group(
+    frame(32,35,1368,401,slate),frame(32,split+13,1368,923,rust),
+    {structures:flat.structures.map(s=>({...s,points:s.points.map(([x,y])=>[x,level(y)])})),
+     lines:flat.lines.map(l=>({...l,points:l.points.map(([x,y])=>[x,level(y)])}))},
+    frame(32,408,1368,504,pine),shape(box(208,489,1116,4),"foundation",timber),
+    man(228,489,{tint:rust,pose:"walk",scale:3}),man(275,489,{scale:3,pose:"hold"}),
+    [355,402].map(x=>crate(x,489,{scale:2.5})),man(376,489,{scale:2.8}),
+    K.door(477,451,32,38),[556,592].map(x=>man(x,489,{tint:pine,scale:3})),
+    [664,688].map(x=>crate(x,489,{scale:3})),boat(746,487,{scale:1.9,crew:0,oars:false}),
+    [836,887,937].map((x,i)=>hut(x,489,{w:19,h:12,scale:1.87,tilt:i%2?3:-4})),
+    inside(993,489,219,47,"#c79972"),shape([[997,448],[1026,448],[1026,481],[1016,486],[997,482]],"interior",timber),
+    fixture(1075,489,3,pine,false),table(1107,489,{w:17,scale:3}),fixture(1140,489,3,rust,true),
+    shape(box(1251,468,65,21),"masonry",timber),man(1245,489,{scale:2.8}),
     // At the Professor’s a match brings a room into view for a second time.
     shape(box(65,740,142,94),"water","#528a90","wave"),
     shape(box(207,730,18,104),"foundation",slate,"brick"),
@@ -907,16 +1477,21 @@ function bedroom() {
     [-1,1].map(i=>shape(ring(1160+i*10,z-53,7),"roof",rust)),
     onFoot([canal,stoop,room],5),
   );
+  for(const p of [stairs,door,stool,wardrobe]) p[1]=level(y);
   const places={
-    settlements:{"Second stairwell":spot(stairs,0,45),"Unlocked door":spot(door,13,45),
-      "Living room":spot(stool,0,45),"Bedroom":spot(wardrobe,0,45),
+    settlements:{"Second stairwell":spot(stairs,0,21),"Unlocked door":spot(door,13,21),
+      "Living room":spot(stool,0,21),"Bedroom":spot(wardrobe,0,21),
       "Canal":spot(canal,0,47),"The stoop":spot(stoop,0,47),"Professor’s room":spot(room,55,47)},
     titles:{"Chapter 1 · Near the docks":[811,101,0,26,"region"],
       "No sign of a struggle":[653,190,0,23,"plain"],
       "A winter coat":[1027,190,0,27,"warning"],
+      "2 · Rounds":[124,453,0,19,"region"],"Cove Street":[277,434,0,15,"plain"],
+      "Cross Market":[395,434,0,15,"plain"],"Broad Street":[572,434,0,15,"plain"],
+      "Docks":[719,434,0,15,"plain"],"Isthmus":[890,434,0,15,"plain"],
+      "Mazzie’s lesson":[1098,430,0,16,"warning"],"A bar":[1277,434,0,15,"plain"],
       "Chapter 3 · North by the canal":[279,584,0,25,"region"],
       "Another candle":[857,586,0,24,"plain"],"The same tin":[1198,586,0,29,"warning"]},
-    regions:{"Reinhardt’s flat":panel(0,0,1400,split),"To the Professor":panel(0,split,1400,960)},
+    regions:{"Reinhardt’s flat":panel(0,0,1400,403),"The street and the lesson":panel(184,405,1365,507),"To the Professor":panel(0,split,1400,960)},
   };
   const route=walk(waits,"Warden","Chapters 1 and 3 · Two rooms lit by matches, one small object.",[
     ["tin/guards","Second stairwell","The guards wait","1 ¶¶20–28 · upstairs",
@@ -937,96 +1512,234 @@ function bedroom() {
       "The Professor lights a candle. He opens the tin Warden tosses him and gives the drug its street name.",
       [target("Where does it come from?","-tin?item=unknown"),target("The old epidemic","-tin-timeline?event=plague")]],
   ]);
-  return roomsPlan(waits,"-rooms","By the light of a match",
+  const view=roomsPlan(waits,"-rooms","By the light of a match",
     "Follow Warden indoors twice. One candle reveals the coat with the tin. Another lights the table where he leaves two coins.",
     anchors,scene,split,places,route,[
-      {from:"Second stairwell",to:"Unlocked door",via:[[311,y]]},
-      {from:"Unlocked door",to:"Living room",via:[[523,y]]},
-      {from:"Living room",to:"Bedroom",via:[[825,y]]},
+      {from:"Second stairwell",to:"Unlocked door",via:[[311,level(y)]]},
+      {from:"Unlocked door",to:"Living room",via:[[523,level(y)]]},
+      {from:"Living room",to:"Bedroom",via:[[825,level(y)]]},
       {from:"Bedroom",to:"Canal",directed:true,break:"Chapters 1–3 · Warden goes on his rounds, visits Mazzie and stops for a drink before following the canal."},
       {from:"Canal",to:"The stoop",via:[[286,z]]},{from:"The stoop",to:"Professor’s room",via:[[684,z]]}],
-    "Imagined sections in reading order. The canal and old ironworks set the scene. Distances, room layouts and clothing are illustrative. Warden appears twice upstairs to show two moments.");
+    "Imagined sections in reading order. The canal and old ironworks set the scene. Distances, room layouts and clothing are illustrative. Warden appears twice upstairs to show two moments. The narrow middle strip shows intervening encounters in reading order. The streets between the panels are unknown. Tours can follow a report or an object as well as a person.");
+  const floor=stairs[1];
+  return detailWalks(waits,view,{
+    stair:"Second stairwell", threshold:"Unlocked door", living:"Living room", bedroom:"Bedroom",
+    guard:["Waiting guards",120,floor], hall:["Hallway",282,floor], step:["Inside the flat",456,floor],
+    body:["Gertrude",515,floor], stool:["The stool",640,floor-15], shelf:["Keepsakes",749,284],
+    back:["Bedroom door",824,floor], bed:["Marital bed",919,floor], match:["Candlelight",1008,312],
+    coat:["Winter coat",1150,306], box:["Leaning closet",1230,floor],
+    cove:["Cove Street",252,489], market:["Cross Market",369,489], pritt:["Past Pritt Street",494,489],
+    broad:["Broad Street",531,489], men:["Ling Chi’s men",576,489], docks:["Docks",665,489],
+    ship:["The caravel",746,489], bowl:["A beggar’s bowl",792,489], bay:["Towards the bay",834,489],
+    roads:["Isthmus",913,489], shack:["Mazzie’s",1009,489], mazzie:["Mazzie’s chair",1075,477],
+    table:["Card table",1107,469], wren:["Wren’s chair",1140,477], street:["Outside the shack",972,489],
+    bar:["Near the pier",1279,489],
+    canal:"Canal", hempden:["Hempden",324,z], stoop:"The stoop", broken:["Broken door",675,z],
+    corridor:["Hall’s end",780,z], room:"Professor’s room", seat:["Green chair",1198,z-37],
+    candle:["Table by the chair",1062,z-65], packet:["Tin",1160,z-54], stool2:["Wooden stool",922,z-32],
+    purse:["Warden’s hand",951,z-54],
+  },[
+    ["officers","Haimlin and the guards","The officer’s account stops outside. Read on for what his men do when Warden can no longer bring Reinhardt out.",[
+      ["guard","A deployment","1 ¶¶20–21","A captain admits Warden downstairs. A second group waiting on the stair tells him which flat to try."],
+      ["stair","A request","1 ¶¶22–28","The lieutenant places the girl at the station. On hearing that Warden knows her father he asks him to negotiate."],
+      ["hall","Waiting behind","1 ¶¶29–31","Warden announces that he will enter by himself. The guards have been preparing to break in."],
+      ["threshold","No force required","1 ¶31","The door swings open freely. The men wait outside while the negotiation lasts."],
+      ["step","Two men enter","1 ¶¶53–54","Only after Reinhardt turns the knife on himself do two officers come through the door."],
+      ["body","What sends one back","1 ¶54","The second man catches sight of Gertrude. He cannot stay."],
+      ["hall","Back in the hallway","1 ¶¶54–60","Warden hears him retching outside. Haimlin remains in the flat, barely moving while Warden searches."],
+    ]],
+    ["talk","Reinhardt and Warden","Follow Warden’s attempts to keep the veteran talking. The stool marks where Reinhardt stays throughout.",[
+      ["threshold","Three knocks","1 ¶29","Warden identifies himself by name before he enters. No answer comes."],
+      ["step","A familiar reflex","1 ¶¶30–33","He goes through the door fast, braced for an attack as he was on raids for Black House."],
+      ["body","A wide detour","1 ¶¶34–36","He sees Gertrude first. He gives the body a wide berth when he comes closer to her husband."],
+      ["stool","The knife","1 ¶¶36–42","The man on the small stool stares at his hands. He ignores a request to throw the kitchen knife away."],
+      ["living","A way out offered","1 ¶¶44–47","Warden offers to come outside with him. Reinhardt answers with a memory of how he took the knife."],
+      ["stool","Sarah","1 ¶¶49–51","Only after naming his daughter does Reinhardt look up. He says she would have died too if she had stayed."],
+      ["step","A step back","1 ¶¶52–54","Warden recoils. Reinhardt kills himself before the officers rush in. The drawing separates the speakers without fixing a distance."],
+    ]],
+    ["search","What the search turns up","Inspect the two rooms with Warden. Even a real discovery leaves the cause of the killing in doubt.",[
+      ["living","An unexpected stillness","1 ¶¶57–58","No furniture or crockery appears smashed. Warden sees no sign of a struggle."],
+      ["shelf","Ordinary possessions","1 ¶58","A vase of fading flowers, prayer medals and a candelabra give him nothing to work with."],
+      ["back","A second door","1 ¶59","He opens the back bedroom. There is no window and too little light to search."],
+      ["match","Four matches","1 ¶59","Three matches go on finding a candle. The fourth lights it."],
+      ["bed","A shared bed","1 ¶59","The light reveals the couple’s bed and little else beyond a closet."],
+      ["box","An improvised support","1 ¶59","A crate props up the closet where one leg has broken."],
+      ["coat","A question of size","1 ¶59","Warden attributes the winter coat to Reinhardt because of its size."],
+      ["bedroom","A hidden tin","1 ¶¶59–60","Two red disks lie inside a tin in the front pocket. He closes it, pockets it and goes back out after about ten minutes.",["The coat pocket","-tin?item=pocket"]],
+      ["living","An officer still waiting","1 ¶¶60–62","Haimlin has scarcely moved. His claim never to have seen anything like this draws a troubling reply from Warden."],
+    ]],
+    ["rounds","Business on the way east","Warden makes his rounds before dark. Follow the changes of authority between a market he polices and a street where others police him.",[
+      ["cove","An offer of hop","2 ¶¶1–2","A dealer tries to sell him a vial. Warden says he supplies the dealer’s own superiors."],
+      ["market","A tinker under protection","2 ¶2","One child distracts the tinker and another comes at him from the side. Warden keeps quiet despite taking money for the man’s protection."],
+      ["pritt","A delivery","2 ¶2","Beyond Pritt Street he leaves dreamvine with a madam. The women on the balcony have news to trade."],
+      ["broad","Through Kirentown","2 ¶3","The way to the docks along Broad Street takes him through Ling Chi’s territory."],
+      ["men","A polite escort","2 ¶3","After a block and a half two men with machetes fall in with him. They see him on his way at a steady pace."],
+      ["docks","Work at last","2 ¶4","A Free Cities caravel means work unloading. Business has been slow since the Crown imposed its tariff on Nestrian goods."],
+      ["ship","The purser","2 ¶4","Warden hands over a signed paper and receives a purse heavy with coin."],
+      ["bowl","The smallest coin","2 ¶4","On the way out Warden drops one coin into a beggar’s bowl. He believes the man can walk perfectly well."],
+    ]],
+    ["guardian","A visit to the Isthmus","The last part of a working day takes Warden out to the bay. His offer of company on the way home gives him a reason to watch Wren’s lesson.",[
+      ["docks","Business runs late","2 ¶¶4–6","The meeting on the docks is only one stop on his rounds. The daylight is going by the time he can turn to personal matters."],
+      ["bay","East of the docks","2 ¶6","The Isthmus is a narrow projection into the bay. Warden distinguishes its poverty even from the rest of Low Town."],
+      ["roads","A changing street plan","2 ¶¶7–8","He hurries along unpaved streets. He has learned the route by heart, but shacks can spring up where a lane used to be."],
+      ["shack","At the hide curtain","2 ¶¶9–10","Skulls decorate the front. In a neighbourhood where a door is a luxury, a hide screens the one-room dwelling."],
+      ["wren","The other chair","2 ¶¶10–16","The boy is already sitting opposite his teacher. Warden offers to walk home with him."],
+      ["shack","The curtain closes","2 ¶¶17–19","Warden steps in and shuts the curtain. He paid for the lesson and tells Wren to finish it."],
+      ["table","A last mistake","2 ¶¶36–39","After five successes Wren predicts the Broken Cage. The ship on the next card belongs to Dashed Hopes."],
+      ["street","Sent ahead","2 ¶¶42–47","Wren objects when Warden sends him out. Mazzie has already made the streets safe for her pupil by forbidding anyone to touch him."],
+      ["wren","A change of occupant","2 ¶¶48–53","Warden sits down in the chair Wren has just vacated. Mazzie reminds him how quickly the boy learned the trick."],
+    ]],
+    ["rhymer","What Warden came to ask","Read the private conversation across the table. Each change of speaker brings a different limit to Mazzie’s power.",[
+      ["wren","A contract remembered","2 ¶¶48–59","After taking Wren’s seat, Warden hears his original terms repeated. Keep the boy safe from his own gift and teach him some basic charms."],
+      ["mazzie","The end of instruction","2 ¶¶65–69","Mazzie says Wren has gone as far with her as he can. He will need another teacher to have a chance at mastery."],
+      ["wren","Another person at risk","2 ¶¶70–78","Warden finally brings up his real reason for coming. Yancey introduced them. Now he wants Mazzie to visit the sick man."],
+      ["mazzie","No visit","2 ¶¶79–87","She asks how long he has been ill. She refuses to offer him hope she believes to be false."],
+      ["shack","A promise to pay","2 ¶¶88–89","Warden offers to bring the next payment in a week. He puts out his cigarette and leaves."],
+      ["street","No companion","2 ¶90","Wren has gone on without him. Warden looks for trouble on the way home."],
+      ["bar","Solitude","3 ¶¶1–2","Instead of going straight to the Earl he stops a few blocks from the pier. After two drinks he leaves as other customers come in."],
+    ]],
+    ["teacher","Calling on an old teacher","Trace the last approach through Hempden and the exchange of objects between the two men.",[
+      ["canal","North from the docks","3 ¶¶2–3","About dinner time Warden follows the canal towards the western industrial districts."],
+      ["hempden","Dark forges","3 ¶¶3–4","He remembers when the ironworks still paid wages. The loss of the Nestrian market put out their furnaces."],
+      ["stoop","Making room","3 ¶¶5–9","None of the three men answers him. One leans just far enough to let him through."],
+      ["broken","No hinges","3 ¶9","The outside door has come off its hinges. Warden has to lift it out of his way."],
+      ["corridor","A royal visitor","3 ¶¶10–14","He knocks at the end of the hall and announces himself as Queen Bess. He hesitates at the darkness inside."],
+      ["candle","Light to enter by","3 ¶¶15–22","His teacher lights a candle, admits him and sets it down beside a green chair."],
+      ["stool2","Face to face","3 ¶29","Warden drags a stool from the corner to sit opposite the Professor."],
+      ["seat","A missing weapon","3 ¶¶35–38","The Professor has already picked his pocket. He produces the dagger and throws it back."],
+      ["room","The pupil’s turn","3 ¶¶49–50","Warden sends the tin across the room. This is the object he has brought from the flat."],
+      ["packet","A street name","3 ¶¶50–58","The Professor shakes the tin beside his ear and opens it. The drug’s name brings back a childhood epidemic."],
+      ["candle","Two coins","3 ¶76","Warden leaves an argent next to the candle and adds another at a look from his teacher."],
+      ["seat","A request refused","3 ¶¶77–80","The Professor asks to keep the tin. Warden takes it back for his satchel and warns him off the drug."],
+      ["purse","The last throw","3 ¶¶82–86","At parting Warden holds out his hand. The Professor tosses him his own purse."],
+    ]],
+  ],{
+    "step stool":[[554,floor]],"bedroom living":[[824,floor]],"shack wren":[[1030,489]],
+    "street wren":[[1009,489]],"corridor candle":[[800,z],[978,z]],"seat purse":[[1080,759]],
+  });
+
 }
 
 // In the telling the morning starts twice. A visit already under way makes
 // room for yesterday’s summons and, later, an earlier quarrel.
 function montgomeryTime() {
-  const segments=[{id:"turns",mode:"linear",t0:0,t1:15}];
   return timeline(killing,"Before the offer",
     "Read across for the telling, up for the order of events. Edwin reports the quarrel early in the interview. Warden learns its subject only after he offers to help.",
     {
-      archetype:"warp",calendar:"Tomorrow, the Killing · Chapters 1–2",
+      archetype:"warp",calendar:"Tomorrow, the Killing · Chapters 1–3",
       chronology:{
-        basis:"Chapter 1 opens with Warden waiting. The letter came yesterday. Edwin says his daughter has been gone two days. His report of the quarrel sends the telling further back.",
-        uncertainty:"The steps show order only. Edwin believes Rhaine left voluntarily. His description of Roland’s death tells us what the quarrel concerned. It leaves the facts of the death open.",
-        travel:"Chapter 1 ends in the street. Chapter 2 resumes in Low Town and takes Warden through the empty bar to the voices behind it.",
+        basis:"The general’s letter arrived yesterday. His daughter has been missing two days. A quarrel precedes the absence. The next chapter takes the argument about pensions back to the end of the war. Chapter 3 goes further back to the front rank.",
+        uncertainty:"Read relative order, not elapsed years. Placing the battle just after training before the first winter’s meeting with Edwin is an estimate. The excerpt gives no exact dates for either, or for Roland’s death.",
+        travel:"The trip from Kor’s Heights to Low Town skips the streets in between. The switch from the Earl to Beneharnum is a memory.",
         refs:[0],
       },
-      warp:{mode:"narrative",readingScale:{unit:"passage",segments,xLeft:173,xRight:1360},
-        storyScale:{unit:"sequence",segments,yBottom:876,yTop:126},storyLabel:"Order of events",
-        storyTicks:ticks([[2,"Two days"],[3,"Yesterday"],[5,"The study"],[8,"Refusal"],[10,"The door"],[12,"Low Town"],[14,"The tax"]])},
-      axis:{label:"Reading order",ticks:ticks([[1,"Heat"],[3,"Desk"],[5,"Absence"],[8,"Refusal"],[11,"Quarrel"],[14,"Pension"]])},
-      eras:[{id:"visit",label:"Kor’s Heights · Chapter 1",t0:0,t1:11.5},
-        {id:"pub",label:"Low Town · Chapter 2",t0:11.5,t1:15}],
+      warp:{mode:"narrative",readingScale:{unit:"passage",segments:[{t0:0,t1:33}],xLeft:173,xRight:1360},
+        storyScale:{unit:"sequence",segments:[{t0:0,t1:33}],yBottom:855,yTop:130},storyLabel:"Order of events",
+        storyTicks:ticks([[2,"First battle"],[7,"First winter"],[9,"Pension"],[12,"Two days"],[16,"Visit"],[21,"Refusal"],[26,"At the Earl"],[31,"Warning"]])},
+      axis:{label:"Reading order",ticks:ticks([[1,"Heat"],[5,"Desk"],[7,"Absence"],[13,"Refusal"],[16,"Quarrel"],[20,"Visitors"],[24,"Tax"],[28,"Pikes"],[32,"Retreat"]])},
+      eras:[{id:"visit",label:"Kor’s Heights · Chapter 1",t0:0,t1:17.5},
+        {id:"pub",label:"Low Town · Chapter 2",t0:17.5,t1:26.5},
+        {id:"battle",label:"Beneharnum · Chapter 3",t0:26.5,t1:33}],
       annotations:[
-        {at:[624,162],width:322,title:"The general’s account",text:"Edwin says Rhaine finished school six months ago and has resisted being married off. We hear only his side of their argument."},
-        {at:[249,360],width:315,title:"A summons recalled",text:"A man in crimson livery came to the Earl. Warden nearly sent him away. By the time he tells us, he is already waiting to see the general."},
-        {at:[1018,555],width:308,title:"What the fight was about",text:"Only after the offer does Edwin name his son’s death as the cause of the quarrel. He calls it murder."},
+        {at:[225,181],width:304,title:"The general’s account",text:"Rhaine finished school six months ago and has resisted marriage. We hear only her father’s side of their argument."},
+        {at:[217,761],width:286,title:"A summons recalled",text:"The day before the interview, a man in crimson livery came to the Earl. Warden nearly sent him away."},
+        {at:[597,659],width:296,title:"The last question",text:"Only after the offer does Edwin name his son’s death as the cause of the quarrel. He calls it murder."},
       ],
     },
-    [["now","The visit",rust],["then","Before the visit",slate],["pub","At the Earl",pine]],
+    [["now","The visit",rust],["then","Before the visit",slate],["pub","At the Earl",pine],["battle","Under arms",cobalt]],
     [
-      ["heat","now","In the heat","Morning","1 ¶¶2–3 · waiting","Warden is already at the mansion in Kor’s Heights.",4],
-      ["letter","then","A summons","Yesterday","1 ¶3 · the letter","Edwin’s letter requested a meeting the following morning.",3,"milestone","flashback"],
-      ["desk","now","Across the desk","After the bell","1 ¶¶15–24 · the study","Botha admits Warden. He sits opposite the general.",5],
-      ["gold","now","The miniature","In the study","1 ¶¶48–51 · the drawer","Edwin shows Warden his daughter’s likeness in a gold locket.",6],
-      ["gone","then","Rhaine missing","Two days earlier","1 ¶¶53–57 · the absence","Edwin says she has been missing for two days. He thinks she chose to go.",2,"milestone","flashback"],
-      ["row","then","The quarrel","Before she went missing","1 ¶¶59, 65 · Edwin’s account","Edwin takes the quarrel as the occasion of her departure. He has yet to say what they argued about.",1,"milestone","flashback"],
-      ["ask","now","Ask her back","In the study","1 ¶¶63–65 · the request","He wants Warden to find Rhaine in Low Town and ask her to come home.",7],
-      ["refusal","now","No leverage","Sitting down","1 ¶87 · a refusal","He knows neither her friends nor her habits. Even if he found her he could not force her home.",8],
-      ["face","now","A face returns","At the door","1 ¶92 · the handle","Warden pictures a man with the same hair as the woman in the locket.",9],
-      ["offer","now","Only to listen","At the door","1 ¶¶93–94 · the locket","Warden offers to listen for news. He makes no promise.",10],
-      ["murder","now","Her brother","After the offer","1 ¶¶95–96 · a last question","The general says the quarrel concerned her brother’s murder. This is his description of the death.",11,"revelation"],
-      ["voices","pub","Voices","Back at the Earl","2 ¶¶1–5 · the counter","Warden follows the sound to Adolphus and three visitors.",12],
-      ["invite","pub","An invitation","Before they go","2 ¶¶25–26 · Hroudland","Hroudland invites Adolphus to a meeting of the Veterans’ Association.",13],
-      ["pension","pub","Roland again","After they go","2 ¶¶37–43 · the pension","Adolphus defends Roland and resents the proposed tax. Warden recalls that Roland founded the Association.",14],
+      ["heat","now","In the heat","Morning","1 ¶¶2–3 · waiting","Warden is already at the mansion in Kor’s Heights.",14],
+      ["letter","then","A summons","Yesterday","1 ¶3 · the letter","Edwin’s letter requested a meeting the following morning.",13,"milestone","flashback"],
+      ["bell","now","The bell","At the door","1 ¶¶7–19","Botha has been watching Warden. A signal from inside at last gets the visitor through the door.",15],
+      ["winter","battle","A night watch","First winter","1 ¶¶21–22","The sight of Edwin recalls a general in a muddy coat touring the lines with only an adjutant for company.",7,"milestone","flashback"],
+      ["desk","now","Across the desk","After the bell","1 ¶¶15–24 · the study","Botha admits Warden. He sits opposite the general.",16],
+      ["gold","now","The miniature","In the study","1 ¶¶48–51 · the drawer","Edwin shows Warden his daughter’s likeness in a gold locket.",17],
+      ["gone","then","Rhaine missing","Two days earlier","1 ¶¶53–57 · the absence","Edwin says she has been missing for two days. He thinks she chose to go.",12,"milestone","flashback"],
+      ["row","then","The quarrel","Before she went missing","1 ¶¶59, 65 · Edwin’s account","Edwin takes the quarrel as the occasion of her departure. He has yet to say what they argued about.",11,"milestone","flashback"],
+      ["school","then","School ends","Six months ago","1 ¶61","Edwin traces the family difficulties to the end of his daughter’s expensive schooling. She has resisted being married off.",10,"milestone","flashback"],
+      ["ask","now","Ask her back","In the study","1 ¶¶63–65 · the request","He wants Warden to find Rhaine in Low Town and ask her to come home.",18],
+      ["silence","now","Silence wanted","The alternatives","1 ¶¶66–71","Warden suggests Black House. Edwin fears the agency would remember the favour. Even the reputable firms Warden mentions would leave too many traces.",19],
+      ["broker","now","First of three","The shortlist","1 ¶¶73–77, 85","The name behind the request is Iomhair Gilchrist. Warden distrusts him. Edwin tells him that he came first on Gilchrist’s list.",20],
+      ["refusal","now","No leverage","Sitting down","1 ¶87 · a refusal","He knows neither her friends nor her habits. Even if he found her he could not force her home.",21],
+      ["face","now","A face returns","At the door","1 ¶92 · the handle","Warden pictures a man with the same hair as the woman in the locket.",22],
+      ["offer","now","Only to listen","At the door","1 ¶¶93–94 · the locket","Warden offers to listen for news. He makes no promise.",23],
+      ["murder","now","Her brother","After the offer","1 ¶¶95–96 · a last question","The general says the quarrel concerned her brother’s murder. This is his description of the death.",24,"revelation"],
+      ["exit","now","Into the sun","Leaving","1 ¶97","Warden passes Botha, crosses the long hall and comes out wishing he could take back the last five minutes.",25],
+      ["voices","pub","Voices","Back at the Earl","2 ¶¶1–5 · the counter","Warden follows the sound to Adolphus and three visitors.",26],
+      ["sword","pub","A sword hilt","In private","2 ¶¶16–21","Warden rejects Hroudland’s appeal to their common service. The officer reins in Roussel without needing to look at him.",27],
+      ["coin","pub","Dues","Before the invitation","2 ¶¶22–25","Warden flips Hroudland a tarnished copper and hopes it will satisfy the Association for good.",28],
+      ["invite","pub","An invitation","Before they go","2 ¶¶25–26 · Hroudland","Hroudland invites Adolphus to a meeting of the Veterans’ Association.",29],
+      ["pension","pub","Roland again","After they go","2 ¶¶37–43 · the pension","Adolphus defends Roland and resents the proposed tax. Warden recalls that Roland founded the Association.",30],
+      ["found","then","The founder","After the war","2 ¶41","In Warden’s account, Roland mobilized veterans when Rigus was full of unemployed soldiers and the Crown feared their return to arms.",8,"milestone","flashback"],
+      ["silver","then","Private’s Silver","Reparations","2 ¶¶41–42","A half ochre a month goes to each veteran for life. The first money comes from war reparations.",9,"milestone","flashback"],
+      ["bill","pub","The new bill","The argument","2 ¶¶43–48","The indemnity ran out years ago. Warden recalls the High Chancellor’s proposal and warns his partner of the danger of joining the visitors.",31],
+      ["suit","pub","The stairs","Leaving again","2 ¶49","The partners part without agreement. Upstairs Warden changes out of the clothes he wore to see the general.",32],
+      ["training","battle","The recruits","Weeks of drill","3 ¶¶1–3","The next chapter opens with Warden a private again. He remembers the move from Rigus to Nestria and the short period of drill.",1,"milestone","flashback"],
+      ["front","battle","Two volunteers","Beneharnum","3 ¶¶6–10","He and Adolphus take the front rank for double pay. The two men barely know each other yet.",2],
+      ["pikes","battle","The first push","The advance","3 ¶¶11–19","The two lines halt short of one another. The ranks behind force them together and Warden drops his pike.",3],
+      ["hex","battle","A silent flash","The line bends","3 ¶¶24–27","Warden thinks he feels the Dren line giving way. A battle hex tears his own ranks apart in silence.",4,"battle"],
+      ["alone","battle","Only two","The rout","3 ¶¶28–31","Warden looks up from a fallen enemy to find Adolphus the only comrade still fighting at his side.",5],
+      ["retreat","battle","Both fall back","In retreat","3 ¶¶32–35","Warden grabs Adolphus by the armour. It takes two calls to get his attention and bring him back from the fight.",6],
     ],[
       ["heat","letter","retrograde","The letter","1 ¶¶2–3","The heat brings the telling back to yesterday’s summons."],
       ["gold","gone","retrograde","Two days","1 ¶¶48–57","The miniature introduces the news of an absence."],
       ["row","ask","time-jump","His request","1 ¶¶59–65","Edwin asks Warden to find his daughter."],
+      ["bell","winter","retrograde","The front","1 ¶¶15–22","The visit brings back Warden’s first sight of the general."],
+      ["face","offer","causal","A smaller offer","1 ¶¶92–94","The face in Warden’s mind checks his departure just before he offers to listen."],
+      ["pension","found","retrograde","A founder","2 ¶¶38–41","A dispute between partners leads into Warden’s account of the Association’s origins."],
+      ["hex","alone","causal","The rout","3 ¶¶26–31","The hex leaves a flank unprotected and the division in flight. Two men remain fighting."],
+    ],[
+      ["Edwin’s entreaty","letter bell desk gold gone row school ask silence broker refusal face offer murder","Follow the general’s effort to turn a family quarrel into a private commission. Names of intermediaries come before the revelation about Roland."],
+      ["Two partners","front pikes hex alone retreat voices invite pension bill suit","Start with the day the two veterans had to leave a battlefield together. End at their own bar, where they cannot agree what the veterans’ cause demands."],
+      ["The cost of victory","found silver sword coin invite pension bill","Read from the peacetime emergency to the present dispute. A monthly entitlement is at stake when Hroudland pockets a single copper."],
+      ["What brings Warden back","winter heat desk refusal face offer exit","A general visited the line in person when Warden was a sentry. At their meeting years later respect for the father leaves room for a refusal, until a memory of another man intervenes."],
     ]);
 }
+
 function professorTime() {
   return timeline(waits,"How news travels",
     "Start with two versions of a child’s alarm. Follow what Warden sees and what the Professor has heard. The tin comes back before the purse.",
     {
-      archetype:"chronicle",calendar:"She Who Waits · Chapters 1–3",
+      archetype:"chronicle",calendar:"She Who Waits · Chapters 1–4",
       chronology:{
-        basis:"The order follows disclosure. Karl repeats an alarm near noon in chapter 1. After Wren’s lesson in chapter 2, Warden leaves a bar around dinner time in chapter 3 and visits the Professor.",
-        uncertainty:"A step is a passage. The two reports about Reinhardt’s daughter have no common clock. A childhood epidemic enters the telling when Warden hears the name of the drug.",
-        travel:"The rounds and Mazzie’s lesson intervene between the flat and the walk north beside the canal. The Professor names possible sellers. No visit to either follows in chapter 3.",
+        basis:"The order follows disclosure from a report near noon to the opening of chapter 4. The last exchange sends both men back to their wartime service.",
+        uncertainty:"The two reports about Sarah have no shared clock. The plague enters when a drug takes its name. Two earlier cases enter as possible parallels. Warden offers no proof of a common cause.",
+        travel:"The rounds and Mazzie’s lesson intervene between the flat and the walk north. The Professor names possible sellers. Warden returns to his partner at the Earl without a reported visit to either.",
         refs:[0],
       },
-      scale:{unit:"passage",xLeft:166,xRight:1363,segments:[{id:"order",mode:"linear",t0:0,t1:17}]},
-      axis:{label:"Order of disclosure",ticks:ticks([[1,"Noon"],[4,"The stool"],[6,"Coat"],[8,"Canal"],[11,"The name"],[14,"Coins"],[16,"Purse"]])},
-      eras:[{id:"flat",label:"1 · The alarm",t0:0,t1:6.5},{id:"lesson",label:"2 · Cards",t0:6.5,t1:7.5},
-        {id:"teach",label:"3 · An old teacher",t0:7.5,t1:17}],
+      scale:{unit:"passage",xLeft:166,xRight:1363,segments:[{id:"order",mode:"linear",t0:0,t1:36}]},
+      axis:{label:"Order of disclosure",ticks:ticks([[1,"Noon"],[5,"Sarah"],[9,"Coat"],[12,"Lesson"],[16,"Yancey"],[20,"Pupil"],[23,"Fever"],[27,"Payment"],[30,"Earl"],[35,"War"]])},
+      eras:[{id:"flat",label:"1 · The alarm",t0:0,t1:9.5},{id:"lesson",label:"2 · Wren and Yancey",t0:9.5,t1:16.5},
+        {id:"teach",label:"3 · An old teacher",t0:16.5,t1:29.5},{id:"partners",label:"4 · At the Earl",t0:29.5,t1:36}],
       annotations:[
-        {at:[346,479],width:277,title:"Two tellings",text:"Karl reports a killing. The lieutenant has heard of a girl crying out about blood. Neither man has entered the flat with Warden."},
-        {at:[526,238],width:264,title:"Who heard Sarah?",text:"Her father says she saw the killing. Her words reach Warden through other people."},
-        {at:[950,741],width:305,title:"A familiar sound",text:"Warden knows the name of the epidemic that killed his family. It takes the Professor to tell him that the same name now sells a drug."},
+        {at:[263,369],width:251,title:"Two tellings",text:"Karl reports a killing. The lieutenant has heard of a girl crying out about blood. Neither enters the flat with Warden."},
+        {at:[390,182],width:258,title:"The girl at the station",text:"Reinhardt names his daughter. Warden hears what she saw through him."},
+        {at:[992,795],width:251,title:"A familiar sound",text:"Warden knows the name of the epidemic. It takes the Professor to tell him that the same name now sells a drug."},
       ],
     },
-    [["word","Reports",slate],["object","Things in hand",rust],["walk","Warden",pine]],
+    [["word","Reports",slate],["object","Things in hand",rust],["walk","Warden",pine],["lesson","Lessons and debts",cobalt]],
     [
       ["karl","word","Karl","Near noon","1 ¶¶6–14 · the Earl","Karl reports what a child cried out in the street."],
+      ["bargain","lesson","An allowance","A year or more ago","1 ¶15","To keep Reinhardt from spending money his growing family needs, Warden had agreed to supply him only a limited amount of pixie’s breath.",null,"milestone","flashback"],
       ["guard","word","The guard","On the stairs","1 ¶¶21–28 · the lieutenant","The officer has heard about a girl shouting about blood. He says she is at the station."],
       ["entry","walk","Inside alone","After three knocks","1 ¶¶29–35 · the door","Warden enters to find Gertrude dead and Reinhardt in a corner."],
       ["sarah","word","Sarah saw","On the stool","1 ¶¶45–51 · Reinhardt speaks","Reinhardt says Sarah saw him do it. Warden has yet to hear from her directly."],
+      ["knife","object","The knife","On the stool","1 ¶¶51–54","Reinhardt turns the knife on himself. The officers rush in too late to intervene.",null,"death"],
+      ["search","walk","No struggle","With Haimlin","1 ¶¶55–58","Warden sees no broken crockery or furniture. The objects on the shelf give him no explanation either."],
       ["candle","object","A candle","After the guards enter","1 ¶¶54–59 · the bedroom","Warden uses a fourth match to light the candle."],
       ["tin","object","Two disks","In the coat","1 ¶59 · front pocket","He pockets a small tin with a pair of red disks inside."],
+      ["cross","walk","Cross Market","Rounds","2 ¶¶1–3","He lets two children approach a tinker without warning the man. In Kirentown two of Ling Chi’s men in turn keep watch on him."],
+      ["purser","object","A purse","Docks","2 ¶4","The caravel’s purser exchanges a purse of coin for a signed paper. On leaving Warden drops the smallest coin into a beggar’s bowl."],
       ["lesson","walk","The cards","On his rounds","2 ¶¶9–14, 36–39 · Mazzie","At Mazzie’s lesson Wren guesses the last card wrong."],
+      ["ahead","walk","Go ahead","After the miss","2 ¶¶42–48","Wren expected company on the way home. Instead Warden sends him ahead and takes his chair."],
+      ["master","lesson","A new teacher?","In private","2 ¶¶53–69","Mazzie has taught Wren as much as she intends to. She thinks he has the potential for mastery and needs another teacher."],
+      ["rhymer","word","Yancey","A request","2 ¶¶74–80","Warden says the man who introduced him to Mazzie has been visibly ill for at least six months. He offers to pay her to visit."],
+      ["decline","lesson","No visit","Leaving","2 ¶¶81–90","Mazzie refuses to give Yancey groundless hope. Warden finds that Wren has gone on without him."],
+      ["drink","walk","Two drinks","Near the pier","3 ¶¶1–2","Warden stops at a bar where he can be left alone. He goes when people start arriving for dinner."],
       ["canal","walk","North","Around dinner time","3 ¶¶1–4 · the bar","Warden leaves the bar and follows the canal north."],
+      ["chair","object","A second candle","Hempden","3 ¶¶9–22","A match lets Warden see inside. The Professor sets his candle down beside his chair."],
+      ["point","lesson","Nine months","A memory","3 ¶¶30–34","Warden remembers learning to work point, making the actual lift in a team of thieves. He credits his teacher for his speed.",null,"milestone","flashback"],
+      ["dagger","object","His dagger","At the stool","3 ¶¶35–40","The Professor has lifted Warden’s knife and returns it. The teacher sees the weapon as the end of a promising career."],
       ["catch","object","The catch","With the Professor","3 ¶50 · the tin","The Professor catches it and looks inside."],
       ["fever","word","Red fever","After a look","3 ¶¶55–56 · a name","The Professor tells Warden what people call the drug."],
       ["plague","walk","An old loss","A memory of childhood","3 ¶57 · the epidemic","The name takes him back to a childhood epidemic in which his parents and sister died.",null,"milestone","flashback"],
@@ -1035,119 +1748,269 @@ function professorTime() {
       ["coins","object","Two coins","Beside the candle","3 ¶76 · payment","Warden puts down an argent and then adds another."],
       ["satchel","object","The satchel","After a request","3 ¶¶77–80 · the tin","The Professor wants to keep the tin. Warden takes it back."],
       ["purse","object","His purse","Before he goes","3 ¶¶83–86 · parting","Another object flies back into Warden’s hand. The Professor still has the knack."],
+      ["return","walk","The bar again","Two hours","3 ¶¶87–88 and 4 ¶¶1–5","Warden comes back to a crowded Earl. His partner counts two hours of particularly determined brooding."],
+      ["ale","object","Denis’s ale","At the counter","4 ¶¶17–29","Adolphus teases a debtor at the bar and gives the man’s drink to Warden instead. The talk turns to the day’s events."],
+      ["fault","word","Whose fault?","The report","4 ¶¶31–40","Adolphus repeats the guard’s version. Warden agrees about who killed Gertrude. He is less certain about blame."],
+      ["others","word","Earlier cases","Prior weeks","4 ¶¶41–49","Warden recalls a greengrocer’s attack and the discovery of three bodies in a basement. Adolphus is less impressed by the pattern.",null,"milestone","flashback"],
+      ["cut","object","Cut off","At the counter","4 ¶¶50–58","Asked about the worst thing he has ever done, Adolphus takes away Warden’s beer and warns him what usually follows his melancholy."],
+      ["trenches","lesson","Five years","The war recalled","4 ¶¶59–62","Adolphus reminds Warden of their five years in the trenches. His partner doubts that the same kind of responsibility applies there.",null,"milestone","flashback"],
     ],[
       ["karl","entry","causal","Breakfast waits","1 ¶¶13–16, 29–31","Karl’s news brings Warden to Reinhardt’s flat."],
       ["fever","plague","retrograde","Childhood","3 ¶¶56–57","The drug shares its name with the epidemic."],
       ["catch","fever","causal","Recognition","3 ¶¶50–56","Warden has brought the tin to someone who can name the contents."],
+      ["knife","search","causal","Too late","1 ¶¶53–58","Unable to bring Reinhardt out, Warden turns to the rooms for an explanation."],
+      ["ahead","master","causal","A private word","2 ¶¶43–53, 65–69","Only after Wren is gone does his guardian ask for his teacher’s assessment."],
+      ["rhymer","decline","causal","No hope","2 ¶¶74–87","A request on Yancey’s behalf prompts Mazzie to explain why she refuses to visit."],
+      ["fault","others","retrograde","Prior weeks","4 ¶¶39–49","Looking for a reason to doubt the usual account of the killing, Warden brings up two earlier cases."],
+    ],[
+      ["What happened to Gertrude?","karl bargain guard entry sarah knife search tin fault others","Set Karl’s account beside the lieutenant’s and the father’s. The object Warden finds still leaves him arguing with his partner about responsibility."],
+      ["The interrupted lesson","cross purser lesson ahead master rhymer decline drink","A day of routine business ends with two answers Warden did not want. His ward needs a new teacher and the man who brought them together will get no visit."],
+      ["The old pickpocket","chair point dagger catch coins satchel purse","Follow the Professor’s hands. He returns a dagger, examines a tin and gives it back, then demonstrates a second theft when Warden is about to leave."],
+      ["What the name is worth","tin catch fever plague price sellers coins satchel","The old name has a price. Two rumours concern possession of the drug. Neither names a maker or importer, and the disks leave with the man who brought them."],
+      ["The partners after hours","return ale fault others cut trenches","Adolphus tries a drink before taking the beer away again. By the end of the available conversation both men are thinking of their service in the trenches."],
     ]);
 }
 
 // The genealogy grammar cites the people. Ties carry their passage in the
 // note because the edge format has no separate source or locator fields.
 const {tree} = require("../kit/tree");
-function household(work,layout,people,ties) {
+function household(work,layout,people,ties,couples=[]) {
   const family=tree(layout);
   for (const [id,row,name,epithet,house,where,text,focus] of people) {
     family.person(id,row,name,epithet,{...evidence(work,where,text),house,
-      w:238,h:84,size:18,major:true,...(focus && {solid:true})});
+      w:218,h:76,size:17,major:true,...(focus && {solid:true})});
   }
   for(const [from,to,kind,label,where,text] of ties) {
     family.link(from,to,kind,{label,pinLabel:true,note:work.locator+where+" · "+text});
   }
-  const {nodes,edges,crossings}=family.layout();
+  for(const [a,b,where,text] of couples) {
+    family.marry(a,b,[],{label:"Married",pinLabel:true,note:work.locator+where+" · "+text});
+  }
+  const {nodes,edges,unions,crossings}=family.layout();
   if(crossings.length) throw Error(crossings.join("\n"));
-  return {nodes,edges};
+  return {nodes,edges,unions};
 }
+// A person can figure in several arguments. Keep each reading’s evidence
+// on its own numbered stops so the same card never needs two identities.
+function trace(work,{nodes},id,name,note,entries) {
+  const visits=entries.map(([key,label,cue,text,reading])=>{
+    const place=nodes.find(n=>n.id===key).name;
+    return [id+"/"+key,place,label,cue,text,reading && [target(...reading)]];
+  });
+  return walk(work,name,note,visits);
+}
+
 const caption=(x,y,text,size=24,italic=false)=>({at:[x,y],text,size,italic});
 const inkPath=(list,fill,stroke="trim",weight=2)=>({
   path:"M"+points(list).map(a=>a.join(" ")).join(" L")+(fill?" Z":""),stroke,weight,...(fill && {fill}),
 });
 function montgomeryFamily() {
-  const households=household(killing,{rows:[212,460,712],left:111,right:1289,gap:232},[
-    ["mother",0,"Rhaine","The girl’s mother","house","1 ¶49 · naming his daughter","Edwin says she died giving birth. The girl carries her name."],
-    ["edwin",0,"Edwin Montgomery","The general","house","1 ¶¶3, 49, 81–89 · the family","Edwin recalls how his son and he could agree on at least one thing. They both doted on Rhaine."],
-    ["broker",0,"Iomhair Gilchrist","A list of three","visits","1 ¶¶73–77, 85 · the list","According to Edwin, Gilchrist put Warden first among three men who could help quietly."],
-    ["daughter",1,"Rhaine Montgomery","Missing for two days","house","1 ¶¶49–57, 81 · daughter and sister","Edwin says his daughter idolizes her dead brother. She has yet to speak for herself here.",true],
-    ["roland",1,"Roland Montgomery","Son and founder","house","1 ¶¶81–89 and 2 ¶¶38–41 · two memories","Edwin’s son and Warden’s friend founded the Veterans’ Association. Adolphus remembers him with admiration.",true],
-    ["warden",1,"Warden","An old friend","visits","1 ¶¶87–94 · leaving the desk","Warden admits that Roland was his friend. He remembers both pleasure and pain."],
-    ["hroudland",2,"Hroudland","The Association","visits","2 ¶¶6–8, 25 · the invitation","He offers fellowship to Warden but says he came for Adolphus."],
-    ["adolphus",2,"Adolphus","Publican and veteran","earl","2 ¶¶3–5, 38–40 · after the men go","The pension means enough to Adolphus for him to argue with his old comrade."],
-    ["adeline",2,"Adeline","Keeps the bar solvent","earl","2 ¶3 · the empty bar","Warden credits Adeline with keeping the business afloat. She is absent when he comes in."],
+  const households=household(killing,{rows:[172,368,561,760],left:106,right:1294,gap:104,couple:126},[
+    ["mother",0,"Rhaine","The girl’s mother","house","1 ¶49 · naming his daughter","Edwin says she died giving birth. The girl carries her name. The locket holds the daughter’s likeness, and he supplies the mother’s name from memory."],
+    ["edwin",0,"Edwin Montgomery","The general","house","1 ¶¶3, 49, 81–89 · the family","Edwin recalls how his son and he could agree on at least one thing. They both doted on Rhaine. The general now needs a man his son respected to do him a private kindness."],
+    ["broker",0,"Iomhair Gilchrist","A list of three","visits","1 ¶¶73–77, 85 · the list","According to Edwin, Gilchrist put Warden first among three men who could help quietly. Warden calls him a coward. Edwin thinks his taste for money makes him reliable."],
+    ["botha",0,"Botha","The door guard","visits","1 ¶¶6–19, 29–31, 97 · guarding the door","Warden recognizes the man on duty after two previous meetings. Edwin remembers Botha’s skill with a sword. The soldier’s new duties include deciding who crosses the threshold."],
+    ["daughter",1,"Rhaine Montgomery","Missing for two days","house","1 ¶¶49–61, 81 · daughter and sister","Edwin says his daughter idolizes her dead brother. She has yet to speak for herself here. Even the detail that she has opposed a marriage comes from the father who hopes to have her back.",true],
+    ["roland",1,"Roland Montgomery","Son and founder","house","1 ¶¶81–89 and 2 ¶¶38–41 · two memories","Edwin’s son and Warden’s friend founded the Veterans’ Association. Adolphus remembers him with admiration. Warden finds it unsettling to hear his name raised twice within hours.",true],
+    ["warden",1,"Warden","An old friend","visits","1 ¶¶87–94 · leaving the desk","Warden admits that Roland was his friend. He remembers both pleasure and pain. At the door his first concession to Edwin is an offer to listen for news."],
+    ["hroudland",2,"Hroudland","The Association","association","2 ¶¶6–8, 21–26 · the invitation","He offers fellowship to Warden but says he came for Adolphus. He speaks for the Association and gives orders to the two men with him. His precise office remains open."],
+    ["adolphus",2,"Adolphus","Publican and veteran","earl","2 ¶¶3–5, 38–40 · after the men go","The pension means enough to Adolphus for him to argue with his old comrade. Hroudland has just called him the Hero of Aunis and offered him a seat at a meeting."],
+    ["adeline",2,"Adeline","Keeps the bar solvent","earl","2 ¶¶3, 48 · the empty bar","Warden credits Adeline with keeping the business afloat. She is absent when he comes in. At the end of the argument he knows just who will have to clean up after him."],
+    ["roussel",3,"Roussel","Hand on his sword","association","2 ¶¶10, 16, 20–21 · a warning","Hroudland outranks Roussel. Warden knows the younger man’s violent history well enough to watch his hands. Hroudland checks him before he can draw."],
+    ["rabbit",3,"Rabbit","Former infantryman","association","2 ¶¶11–16, 26, 33–35 · a grin","Rabbit laughs off an insult. Adolphus takes his affability seriously, while Warden thinks the scars on his face tell a different story."],
+    ["chancellor",3,"High Chancellor","Proposes the tax","crown","2 ¶¶40–43 · the empty treasury","With the war indemnity exhausted, the High Chancellor wants the pension counted as regular income. Adolphus sees a government taking back what he earned at the front."],
   ],[
     ["mother","daughter","parent","Mother","1 ¶49","Edwin names his daughter for her mother."],
     ["edwin","daughter","parent","Father","1 ¶49","The locket holds his daughter’s portrait."],
     ["edwin","roland","parent","Father","1 ¶¶81–89","Warden speaks to Edwin about his son."],
+    ["edwin","broker","bond","Consults","1 ¶¶73–77, 85","Yesterday the general wanted a shortlist. He trusts Gilchrist to know who can keep a secret."],
     ["broker","warden","bond","Recommends","1 ¶85","The recommendation reaches us through Edwin."],
-    ["daughter","roland","kin","Brother and sister","1 ¶¶81, 96","Edwin describes his daughter’s devotion."],
+    ["botha","warden","bond","Admits","1 ¶¶13–19","Botha disputes his status as a guest but lets Warden into the study after a bell sounds."],
+    ["daughter","roland","kin","Siblings","1 ¶¶81, 96","Edwin describes his daughter’s devotion."],
     ["roland","warden","bond","Friends","1 ¶87","Warden acknowledges the friendship."],
     ["roland","adolphus","bond","Defended by","2 ¶¶38–40","Adolphus defends Roland’s ideas about standing up for veterans."],
+    ["roland","hroudland","bond","Founder","2 ¶¶8, 41","Roland founded the Association for which Hroudland now speaks. The title of its current leader is never given here."],
     ["hroudland","adolphus","bond","Invites","2 ¶25","Hroudland tells Adolphus he is welcome at a meeting."],
-    ["adolphus","adeline","marriage","Married","2 ¶3","Warden identifies his partner’s wife."],
+    ["warden","adolphus","bond","Partners","2 ¶¶2–4, 49 and 3 ¶¶7–10","Two men once side by side in the front rank now own the Earl together."],
+    ["hroudland","roussel","bond","Restrains","2 ¶¶20–21","A word from the ranking officer keeps the sword in its sheath."],
+    ["hroudland","rabbit","bond","Leads","2 ¶¶25–26","A gesture from Hroudland is enough to send both companions out with him."],
+    ["adolphus","chancellor","bond","Opposes","2 ¶¶40–45","The High Chancellor wants to tax the men’s silver. Adolphus defends their right to keep it."],
+  ],[
+    ["adolphus","adeline","2 ¶3","Warden identifies his partner’s wife and gives her credit for the bar’s survival."],
   ]);
+  const follow=(...args)=>trace(killing,households,...args);
+  const routes=[
+    follow("names","The two Rhaines","A mother’s name passes to her daughter. At the other end of the family, an absent brother shapes the answer his father gets at the door.",[
+      ["mother","A name passed on","1 ¶49","In a single introduction the general names the woman he lost in childbirth and the child who survived her. The two lives meet in the name on his lips."],
+      ["daughter","A future in dispute","1 ¶¶51, 53–61","The miniature invites Warden to look for a family likeness. What the father actually says he shares with his daughter is an obstinate streak. Her schooling has ended and she resists his plans for marriage.",["A portrait in gold","-locket?item=portrait"]],
+      ["roland","A brother remembered","1 ¶¶81–83","By Edwin’s account the young woman makes a saint of her brother now that he is dead. His admiration for Warden lasted even through his anger at Black House."],
+      ["warden","A man at the door","1 ¶¶87–93","Warden admits the friendship but doubts his ability to find the sister. With his hand on the brass he pictures a man who shares her hair colour. He changes his answer.",["The smaller offer","-locket?item=listen"]],
+      ["edwin","The subject of the quarrel","1 ¶¶94–97","Edwin rushes over with the locket. When Warden presses him about the dispute, he finally names the circumstances of his son’s death. Calling it murder is Edwin’s judgment.",["When the answer comes","-locket-timeline?event=murder"]],
+    ]),
+    follow("confidence","Who can keep a confidence?","Edwin has servants and official contacts at his disposal. Trace how the general comes to trust a man who has already left Crown service.",[
+      ["daughter","Out of reach","1 ¶¶53–65","Edwin reasons that someone in his circle would have seen his daughter if she had stayed in the Heights. Only the subject of their quarrel points him towards Low Town.",["What supports the guess","-locket?item=doubt"]],
+      ["edwin","The price of official help","1 ¶¶66–71","Black House would be happy to oblige the general, by his own reckoning. The trouble is how long its people would remember the favour. He has already dealt with the Old Man enough."],
+      ["broker","Three possible agents","1 ¶¶73–78, 85","The general turns to a man who trades in acquaintances. Gilchrist’s list puts Warden first. His client can buy the broker’s good will but cannot buy Warden’s faith in him."],
+      ["botha","Company or family?","1 ¶¶7–19","The man recommended for the job cannot even get a sandwich. Botha refuses him the standing of a guest, and Warden jokingly claims a place in the family instead."],
+      ["warden","An admission","1 ¶¶34–38, 87","He gives little away about children of his own. What he will admit to is a friendship with Roland, and even that gives him no leverage over Rhaine.",["Why he refuses","-locket?item=refusal"]],
+    ]),
+    follow("silver","Roland’s political heirs","The founder, the minister and the veterans give three different answers to the question of who has a claim on the Crown’s money.",[
+      ["roland","An army out of work","2 ¶41","The peace sends men back into Rigus with few skills anyone will pay for. Roland’s Association gives the ministers reason to fear what those men might do together."],
+      ["chancellor","The indemnity runs out","2 ¶¶41–43","The first payments drew on Dren reparations. Those funds ran out years ago. Now the High Chancellor wants a share of each veteran’s monthly half ochre as tax."],
+      ["hroudland","Speaking for the men","2 ¶¶6–8, 21–25","Hroudland claims the Association stands between its members and destitution. He offers its protection even to a man who will not take his hand."],
+      ["adolphus","A right to defend","2 ¶¶29–40","The visitors, he says, asked what he thought of the bill. When Warden invokes the last time their organization held power, Adolphus defends its founder by name.",["A second mention","-locket-timeline?event=pension"]],
+      ["warden","An unclaimed benefit","2 ¶¶39, 42–48","Warden seldom goes to the tax office to claim his money. He knows its value to his comrades, yet he sees danger for his partner in an alliance with the men who would protect it."],
+    ]),
+    follow("rank","Who gives the order?","Compare two claims to military authority, one in a collapsing line of pikes and one behind a pub counter.",[
+      ["adolphus","Double pay at the front","3 ¶¶7–11, 29–31","Adolphus and the private beside him both volunteer for the front rank. After a hex breaks the line, the rest of their division is gone by the time Warden looks up."],
+      ["warden","A private calls the retreat","3 ¶¶3, 32–35","He cannot hold Adolphus back by main force. He calls out a second time, gets a nod and the two begin to withdraw together. Only in retrospect does he recognize a voice fit for command."],
+      ["rabbit","The lieutenant’s suit","2 ¶¶11–16","Back in the bar, Rabbit addresses the former private as lieutenant. He laughs when Warden invents a visit to his wife and answers that he has never married."],
+      ["roussel","A dangerous answer","2 ¶¶16–20","Roussel takes the banter differently. When Warden rejects Hroudland’s appeal to their common service, his fingers tighten on his sword."],
+      ["hroudland","An officer still obeyed","2 ¶¶10, 21–26","Without looking at his subordinate, Hroudland stops him. Later he signals both men to leave. The power to command his own party outlasts any authority he claims over Warden."],
+    ]),
+    follow("counter","The business of the Earl","Three soldiers visit the man who nominally runs the bar. Listen for the absent member of the household who has to make the business work.",[
+      ["hroudland","The intended recruit","2 ¶25","The visit was for the man Hroudland calls the chief. Meeting the lieutenant was incidental, or so he tells the two partners as he pockets Warden’s copper."],
+      ["rabbit","A disputed friend","2 ¶¶26, 33–35","For Adolphus the former infantryman’s smile speaks well of him. His partner asks what sort of work left the marks that surround it."],
+      ["adolphus","A protest over the bill","2 ¶¶3, 27–29, 35–40","The nominal head of the business tells his partner what the meeting was about. He fears an argument but holds out on a principle. Soldiers have a right to defend their own interests."],
+      ["warden","A warning at his own bar","2 ¶¶2, 45–49","Half the Earl belongs to Warden. He ends the argument with a warning about the danger of the Association and grinds out his cigarette on the floor."],
+      ["adeline","Work left behind","2 ¶¶3, 48","From first to last Warden counts on his partner’s wife. He credits her with keeping the books in the black and admits that his flourish at the end of the argument means more work for her."],
+    ]),
+  ];
   const bands=[
-    ["house","The general’s account",121,286],
-    ["family","Siblings and a friend",383,542],
-    ["earl","At the Staggering Earl",627,791],
+    ["house","The general’s account",104,239],
+    ["family","Siblings and a friend",299,433],
+    ["earl","At the Staggering Earl",493,627],
+    ["visitors","Soldiers and the Crown",690,828],
   ].map(([id,label,top,bottom])=>({id,label,top,bottom,left:40,right:1360}));
   const vignettes=[
     {name:"The same name",...evidence(killing,"1 ¶49","Edwin explains who gave the missing girl her name."),marks:[
-      caption(116,344,"Two Rhaines",20,true)]},
+      caption(116,273,"Two Rhaines",20,true)]},
+    {name:"A miniature left behind",...evidence(killing,"1 ¶¶50–51, 90–94 · table and handle",
+      "When Warden rises, the locket stays on the table. The man whose face he sees as he turns to leave shares the young woman’s hair colour. Edwin puts the case back into Warden’s hand only after the offer."),marks:[
+      inkPath([[1220,350],[1209,342],[1196,344],[1188,355],[1189,367],[1200,381],[1220,398],[1240,381],[1251,367],[1252,355],[1244,344],[1231,342]],"card","trim",3),
+      inkPath(ring(1220,340,6,8,14),null,"trim",2), caption(1220,421,"The locket",19,true)]},
+    {name:"The Association calls",...evidence(killing,"2 ¶¶6–8, 21–25 · behind the counter",
+      "The former lieutenant declines a handshake and settles his dues with a tarnished copper. Hroudland pockets it before explaining that the delegation came for Adolphus."),marks:[
+      caption(214,550,"One copper",25),caption(214,585,"for a lifetime’s dues",21,true)]},
+    {name:"The monthly pension",...evidence(killing,"2 ¶¶41–43 · the Private’s Silver",
+      "The Private’s Silver is a recurring payment to each surviving veteran. The threatened tax explains why Adolphus listens to the men behind his counter even after his partner has made them unwelcome."),marks:[
+      caption(1212,750,"Half an ochre",24),caption(1212,784,"each month",21,true)]},
     {name:"A name heard twice",...evidence(killing,"1 ¶¶81–89 and 2 ¶¶38–43",
       "Warden hears of Roland from his father, then from a fellow veteran."),marks:[
-      caption(700,860,"Roland founded the Association. Adolphus defends his cause.",30,true),
-      inkPath([[104,847],[200,847]],null,"trim",3),inkPath([[1200,847],[1296,847]],null,"trim",3)]},
+      caption(700,881,"Roland founded the Association. Adolphus defends his cause.",28,true),
+      inkPath([[104,872],[200,872]],null,"trim",3),inkPath([[1200,872],[1296,872]],null,"trim",3)]},
   ];
   return sheet(killing,"-kin","Roland in two rooms",
-    "Follow the central line from Edwin to Roland to Adolphus. Fatherhood gives way to loyalty between veterans. Edwin invokes an old friendship. Adolphus invokes a shared cause.",
+    "Follow Edwin’s line to Roland and then to Adolphus. Fatherhood gives way to loyalty between veterans. Edwin invokes an old friendship. Adolphus invokes a shared cause.",
     {chart:"genealogy",cartouche:[700,54],...households,bands,vignettes,houses:[
       {id:"house",name:"The Montgomery family",color:rust},{id:"visits",name:"Intermediaries",color:slate},
-      {id:"earl",name:"The Earl",color:pine}]},[],
-    "The two Rhaines are mother and daughter. The excerpt identifies no mother for Roland. The lower band brings the publican’s household together even though Adeline is away from the counter.");
+      {id:"earl",name:"The Earl",color:pine},{id:"association",name:"The delegation",color:cobalt},
+      {id:"crown",name:"The Crown",color:"#8d5929"}]},routes,
+    "The two Rhaines are mother and daughter. The excerpt identifies no mother for Roland. Adeline is away from the counter. Hroudland speaks for the Association, with no claim here to be Roland’s formal successor.");
 }
+
 function guardians() {
-  const flat=household(waits,{rows:[277,558],left:70,right:640,gap:94},[
-    ["gertrude",0,"Gertrude","Mother","flat","1 ¶¶34, 57 · the living room","Warden recognizes Gertrude. He remembers having met her only once or twice."],
-    ["reinhardt",0,"Reinhardt","Father","flat","1 ¶¶15, 45–51 · beside the stool","Reinhardt says he can remember the killing but cannot say why he did it."],
-    ["sarah",1,"Sarah","At the station","flat","1 ¶¶24–26, 49–51 · two reports","The lieutenant says the girl is at the station. Reinhardt says Sarah saw him kill her mother.",true],
+  const rows=[217,405,588];
+  const flat=household(waits,{rows,left:53,right:556,gap:67,couple:67},[
+    ["gertrude",0,"Gertrude","Mother","flat","1 ¶¶34, 47, 57 · the living room","Warden recognizes Gertrude. He remembers having met her only once or twice. Her last question, as her husband recalls it, was whether he wanted soup for lunch."],
+    ["reinhardt",0,"Reinhardt","Father and foreman","flat","1 ¶¶15, 45–51 · beside the stool","Reinhardt came from the far north, served in the war and settled near the docks. He says he can remember the killing but cannot say why he did it."],
+    ["sarah",1,"Sarah","At the station","flat","1 ¶¶24–26, 49–51 · two reports","The lieutenant says the girl is at the station. Reinhardt says Sarah saw him kill her mother. Her flight has saved her life, if his account of what he would have done next is true.",true],
+    ["others",1,"The other children","Number unknown","flat","1 ¶¶15, 57 · the growing family","Warden remembers setting limits on Reinhardt’s purchases out of concern for the children. He identifies Gertrude as their mother. Only Sarah is named or placed during the alarm."],
+    ["karl",2,"Karl Widdershins","A neighbour","alarm","1 ¶¶7–19 · at the Earl","The pensioner lives two doors away from the Earl and brings word of a child’s cry. His source is unclear. He leaves before Warden even reaches the guards."],
+    ["haimlin",2,"Haimlin","Lieutenant","alarm","1 ¶¶22–28, 54–61 · the stairwell","The lieutenant relays the report about a girl shouting in the streets. Warden remembers his name only after the guards rush in. He stays while his companion withdraws."],
   ],[
     ["gertrude","sarah","parent","Mother","1 ¶¶13, 34, 49, 57","The daughter’s alarm concerns her mother."],
     ["reinhardt","sarah","parent","Father","1 ¶¶24–26, 49–51","Reinhardt says Sarah saw him."],
-  ]);
-  // Use a personal bond here. The shared foster legend says “adoptive”.
-  const lesson=household(waits,{rows:[277,558],left:760,right:1330,gap:94},[
-    ["warden",0,"Warden","Guardian","lesson","2 ¶¶10–15 · at Mazzie’s","Warden calls Wren his surrogate child. He cannot give a certain age or ancestry for him."],
-    ["mazzie",0,"Mazzie","Teacher","lesson","2 ¶¶13–14, 47, 53 · the lesson","Warden arranged the lessons three years ago. Mazzie has also made it known that nobody here is to harm Wren."],
-    ["wren",1,"Wren","Sent ahead","lesson","2 ¶¶37–48 · after the last card","Wren expects a walk home. Warden asks him to go ahead and takes his place to talk to Mazzie.",true],
+    ["sarah","others","kin","Siblings","1 ¶¶15, 57","Warden refers to the couple’s children in the plural and supplies no additional names."],
+    ["sarah","karl","bond","Reported by","1 ¶13","Karl repeats the alarm at the bar. He never says he heard the daughter in person."],
+    ["sarah","haimlin","bond","Reported by","1 ¶¶24–26","The officer has heard about a daughter running in the street and knows where she is now."],
   ],[
+    ["gertrude","reinhardt","1 ¶¶15, 24, 34, 53, 57–59","The officer calls the absent woman Reinhardt’s wife. Warden recognizes Gertrude and finds their marital bed in the room behind."],
+  ]);
+  // The narrator calls Wren a surrogate child. Preserve that distinction
+  // from both the biological family and a legally established adoption.
+  const lesson=household(waits,{rows,left:607,right:1353,gap:46},[
+    ["sister",0,"Warden’s sister","Lost in the epidemic","loss","3 ¶57 · a childhood memory","Warden singles his sister out from the crowd of dead when he hears the name of the new drug. He gives no details about her age or the order in which his family died."],
+    ["parents",0,"Warden’s parents","Lost in the epidemic","loss","3 ¶57 · the name red fever","Warden was about five when the fever killed his parents and sister. He remembers the losses together. He gives neither parent a separate name here."],
+    ["professor",0,"The Professor","Pickpocket","trade","3 ¶¶34–42, 76–86 · an old pupil","The Professor trained Warden and many other young thieves. Former pupils still bring him money. Today he returns the pupil’s dagger and, much later, his purse."],
+    ["crane",1,"Blue Crane","Remembered lore","trade","2 ¶60 · the question of rank","Warden learned scraps about the Art from the Crane. He tries to recall the boundary between apprentice and initiate. Mazzie disputes his very premise."],
+    ["warden",1,"Warden","Guardian","lesson","2 ¶¶10–15, 43–48 · at Mazzie’s","Warden calls Wren his surrogate child. He cannot give a certain age or ancestry for him. He arranged the lessons and now wants to know how close the boy is to mastery."],
+    ["yancey",1,"Yancey","The Rhymer","lesson","2 ¶¶74–80 · a trusted friend","Yancey introduced Warden to Mazzie. He knows what Wren can do, a secret Warden guards closely. After Wren leaves, Warden asks for help with the Rhymer’s illness."],
+    ["wren",2,"Wren","Sent ahead","lesson","2 ¶¶11, 37–48 · after the last card","Wren expects a walk home. Warden asks him to go ahead and takes his place to talk to Mazzie. The boy Warden found in the street now stands taller than his guardian.",true],
+    ["mazzie",2,"Mazzie","Teacher","lesson","2 ¶¶13–14, 47, 53, 65–69 · the lesson","Warden arranged the lessons three years ago. Mazzie has made it known that nobody here is to harm Wren. She now says he needs a teacher who knows more than she does."],
+  ],[
+    ["sister","parents","kin","Family","3 ¶57","She is among the close relatives the plague took from Warden."],
+    ["parents","warden","parent","Parents","3 ¶57","Warden remembers the epidemic through his parents’ deaths."],
+    ["sister","warden","kin","Siblings","3 ¶57","The narrator names the relationship but gives no birth order."],
+    ["professor","warden","bond","Trains","3 ¶¶30–34, 42","Warden gives the Professor the credit for his quick progress as a pickpocket."],
+    ["crane","warden","bond","Lore","2 ¶60","The Crane is the source Warden recalls for what little he knows about magical ranks."],
+    ["warden","yancey","bond","Trusts","2 ¶74","Warden trusts him with the secret of Wren’s talent."],
     ["warden","wren","bond","Guardian","2 ¶¶10–15","Warden describes the role he has taken in the boy’s life."],
+    ["yancey","mazzie","bond","Introduces","2 ¶74","Yancey brings Warden to the teacher who can keep the lessons secret."],
     ["mazzie","wren","bond","Teaches","2 ¶¶13–14, 53","The lesson follows three years of teaching."],
   ]);
-  const bands=[{id:"flat",label:"Chapter 1 · The tenement",left:32,right:680,top:117,bottom:879,tint:rust},
-    {id:"lesson",label:"Chapter 2 · The lesson",left:720,right:1368,top:117,bottom:879,tint:pine}];
+  const nodes=[...flat.nodes,...lesson.nodes],edges=[...flat.edges,...lesson.edges];
+  for(const n of nodes) if (["parents","others"].includes(n.id)) n.kind="lineage";
+  const follow=(...args)=>trace(waits,{nodes},...args);
+  const routes=[
+    follow("alarm","Who speaks for Sarah?","The family breaks apart before Warden arrives. Separate what the child is said to have cried from what her father tells the man who comes to the flat.",[
+      ["gertrude","An ordinary question","1 ¶¶34, 45–48","Warden can recognize the woman on the floor. For the last conversation between husband and wife he has only Reinhardt’s account of the lunch she was making."],
+      ["reinhardt","A father’s admission","1 ¶¶45–51","He remembers getting the knife and acknowledges that his daughter was watching. His inability to explain why he did it leaves Warden with a question even after the admission."],
+      ["sarah","A flight into the street","1 ¶¶13, 24–26, 49–51","Sarah escapes the flat. The narration leaves out the journey to the station. Warden gets news of the girl from three different men and never interviews her here.",["What her father says","-tin-timeline?event=sarah"]],
+      ["karl","The first version","1 ¶¶7–14, 18–19","Karl’s report names a father, a mother and a knife. Asked to do nothing further, he goes part of the way with Warden, accepts a coin and turns back."],
+      ["haimlin","An officer remembers blood","1 ¶¶24–28, 54–60","The lieutenant reports a girl crying out about blood. He delegates the approach to the father, then comes in after Reinhardt dies. He is still there when the bedroom search ends."],
+      ["warden","The question survives","1 ¶¶57–62 and 4 ¶¶31–40","Warden leaves with a tin from the bedroom. Back at the Earl he draws a distinction that puzzles his partner. He knows who killed Gertrude but wonders how much blame the man bears.",["What the bedroom yields","-tin?item=pocket"]],
+    ]),
+    follow("bread","A foreman’s wages","Follow Warden’s uneasy efforts to protect a household while supplying the father with a drug. The bargain predates the discovery of the disks.",[
+      ["reinhardt","An income on the docks","1 ¶15","After war service he finds work as a foreman. Warden reckons it pays well by neighbourhood standards and remembers the change from holiday purchases to more frequent calls."],
+      ["warden","A limit at the Earl","1 ¶15","About a year or a year and a half before the alarm, he made an arrangement with the veteran for a limited allowance of breath. He remembers seeing little of him afterwards."],
+      ["others","The people behind the bargain","1 ¶¶15, 57","Warden says he was worried that money would come away from the growing family. The children remain unnamed as a group here. Nothing tells us where the others were when Sarah fled."],
+      ["gertrude","What the room preserves","1 ¶¶34–35, 57–59","After recognizing the children’s mother Warden searches the family’s rooms. The flowers and prayer medals are still on the shelf, and he sees no broken furniture to suggest a struggle."],
+      ["sarah","A limit to his knowledge","1 ¶¶24–26, 49–51","The only child he can place is already away from the flat. Her escape comes to him through her father’s confession. The opening gives no account of who will care for her next."],
+    ]),
+    follow("fever","What survives a name","A lost family and a former teacher give Warden two kinds of knowledge about red fever. The first belongs to his childhood, the second to a new market.",[
+      ["parents","An older meaning","3 ¶¶56–57","The Professor names a drug. Warden remembers a disaster that killed his parents when he was about five. People still make a protective sign at the very mention of it.",["The old epidemic","-tin-timeline?event=plague"]],
+      ["sister","One death among many","3 ¶57","Alongside the estimate that half the city died, the narrator sets a much smaller count. His sister and both parents are the three relatives he identifies."],
+      ["professor","A costly dose","3 ¶¶54–62","The teacher Warden consults about the new name knows a price. An argent puts the drug beyond his own reach. Warden says he has never tried it either.",["A price for one","-tin?item=price"]],
+      ["warden","Two leads, no source","3 ¶¶63–75","His questions draw out a report about Truss and a less certain one about Gerald. Warden wonders whether a newcomer could be holding back supplies. Neither speaker can identify a supplier.",["How far the rumour goes","-tin?item=rumour"]],
+    ]),
+    follow("trade","A pupil becomes a guardian","Warden learned quickly as a boy. Watch him try to measure another boy’s progress in a discipline he barely understands.",[
+      ["professor","A last lesson","3 ¶¶31–42, 47–48, 76–86","The old teacher once trained three of the five best pickpockets in Rigus by Warden’s reckoning. Now he lives on gifts from his pupils. Even so, he manages to take Warden’s purse unnoticed.",["What comes back","-tin?item=purse"]],
+      ["warden","Nine months to point","3 ¶¶30–34","He remembers a trade in which a child carries away a stolen purse, then learns to distract a mark. In nine months he was making the lift himself. He credits the Professor."],
+      ["crane","The old scale","2 ¶¶60–64","Bits of second-hand lore come back to Warden. He reaches for a scale with apprentices, initiates and numbered ranks. Mazzie doubts that counting accomplishments tells anyone how the Art works."],
+      ["mazzie","A teacher’s reckoning","2 ¶¶53–59, 65–69","She learned her card trick over years. Wren needed six months. He has already overtaken her expectations, and she says she has taught him everything she means to teach."],
+      ["wren","Where the lesson ends","2 ¶¶14, 36–39, 66–70","The pupil has just missed his sixth prediction with Mazzie’s oversized cards. The teacher still believes he could attain mastery. The unanswered question is where to find the next person who can help him."],
+    ]),
+    follow("secret","The price of secrecy","Two requests for help pass through the same circle. The first concerns a boy with a dangerous gift. The second concerns the man who found his teacher.",[
+      ["wren","A guarded talent","2 ¶¶11–15, 55–57","His guardian cannot trace his ancestry but has recognized his gift. The first aim of the lessons was simply to keep the boy alive while he learned to use it."],
+      ["warden","A condition on the search","2 ¶¶67–74","The prospect of a new teacher reopens an old problem. Warden believes a licensed practitioner would refuse the boy, and he is determined to keep Wren’s abilities from the Crown."],
+      ["yancey","A trusted introduction","2 ¶¶74–80","The Rhymer solved the problem once by putting Warden in touch with Mazzie. Now the intermediary himself has been visibly ill for six months, perhaps longer."],
+      ["mazzie","A request refused","2 ¶¶78–90","Warden offers payment for a visit. Mazzie describes what she can sometimes do for sick children but refuses to hold out hope for Yancey. Her powers have a second limit."],
+    ]),
+  ];
+  const bands=[{id:"flat",label:"Chapter 1 · The tenement",left:32,right:576,top:104,bottom:882,tint:rust},
+    {id:"lesson",label:"Chapters 2–3 · Two pupils",left:587,right:1368,top:104,bottom:882,tint:pine}];
   const vignettes=[
     {name:"The unforced door",...evidence(waits,"1 ¶¶6–14, 24–31, 49 · before Warden goes in",
-      "Sarah is away. Warden knocks three times and finds the door unlocked."),marks:[
-      caption(355,183,"The girl who saw her father",32),
-      caption(130,491,"Karl brings",21,true),caption(130,518,"the news.",21,true),
-      inkPath([[700,116],[700,881]],undefined,"trim",1.8),
-      inkPath(box(84,662,102,134),"card","pen",3),inkPath(box(95,672,80,113),"paper"),
-      inkPath(ring(157,728,7),"trim"),...times(3,i=>inkPath(K.arc(188,717,23+i*15,23+i*15,-51,51,12),null,"trim",3)),
-      caption(427,744,"Sarah has already left.",28),caption(427,804,"The guards wait at the door.",23,true)]},
+      "Sarah is away. Warden knocks three times and finds the door unlocked. Karl has brought the news from the street, but the officer’s account is the one that places Sarah at the station."),marks:[
+      inkPath(box(66,699,94,133),"card","pen",3),inkPath(box(76,708,74,113),"paper"),
+      inkPath(ring(138,766,7),"trim"),...times(3,i=>inkPath(K.arc(161,752,16+i*13,16+i*13,-51,51,12),null,"trim",3)),
+      caption(383,750,"Sarah has already left.",26),caption(383,799,"The guards wait at the door.",22,true)]},
     {name:"Two different cards",...evidence(waits,"2 ¶¶13, 36–48, 53 · the last turn",
       "Wren guesses the Broken Cage. Mazzie turns up Dashed Hopes, a ship breaking on a reef. The other cards are shown face down."),marks:[
-      caption(1045,183,"A guardian and a teacher",35),
-      caption(1258,478,"Three years",21,true),caption(1258,505,"of lessons",21,true),
       ...[-36,-18,0,18,36].map(a=>inkPath(box(-36,-117,72,111).map(([x,y])=>{
-        const c=Math.cos(K.rad(a)), s=Math.sin(K.rad(a));return [1234+x*c-y*s,790+x*s+y*c];
+        const c=Math.cos(K.rad(a)), s=Math.sin(K.rad(a));return [1210+x*c-y*s,818+x*s+y*c];
       }),"card","pen")),
-      inkPath([[1257,713],[1292,738],[1270,742],[1257,731]],pine),inkPath([[1261,712],[1277,697],[1281,725]],"trim"),
-      caption(940,744,"Wren goes on ahead.",28),caption(940,804,"Warden stays with Mazzie.",23,true)]},
+      inkPath([[1233,741],[1268,766],[1246,770],[1233,759]],pine),inkPath([[1237,740],[1253,725],[1257,753]],"trim"),
+      caption(840,742,"Wren goes on ahead.",28),caption(840,792,"Warden stays with Mazzie.",23,true)]},
   ];
   return sheet(waits,"-kin","When the children leave",
-    "In one room Warden can only hear about Sarah. In another he asks Wren to leave before talking to Mazzie. Compare the family ties on the left with the work of caring and teaching on the right.",
-    {chart:"genealogy",cartouche:[700,58],nodes:[...flat.nodes,...lesson.nodes],edges:[...flat.edges,...lesson.edges],
-      houses:[{id:"flat",name:"Sarah’s family",color:rust},{id:"lesson",name:"Wren’s care",color:pine}],bands,vignettes},[],
-    "Warden describes a guardian’s duties. Wren’s ancestry and any formal adoption remain open. The two groups compare separate conversations.");
+    "In one room Warden can only hear about Sarah. In another he asks Wren to leave before talking to Mazzie. Follow the teaching line back through Warden’s own education, then compare the families on the two sides.",
+    {chart:"genealogy",cartouche:[700,54],nodes,edges,unions:flat.unions,
+      houses:[{id:"flat",name:"Sarah’s family",color:rust},{id:"alarm",name:"The alarm",color:slate},
+        {id:"lesson",name:"Wren’s care",color:pine},{id:"loss",name:"Warden’s family",color:"#935c28"},
+        {id:"trade",name:"Warden’s teachers",color:cobalt}],bands,vignettes},routes,
+    "Warden describes a guardian’s duties. Wren’s ancestry and any formal adoption remain open. The family groups record unnamed relatives together. The two sides compare separate conversations.");
 }
 
 // Validate pairs first. Keep the shared vertices named on disk.
