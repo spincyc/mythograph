@@ -1,0 +1,539 @@
+{
+  "chart": "diagram",
+  "note": "Follow the private directions to Bâlachandrika, then compare the proposal Mânasâra hears with the ceremony he sees. The broken line to the princess marks a possible delivery. The other guests admire the likeness of the supposed actress to the princess. Select a name to follow one person.",
+  "sources": ["https://www.gutenberg.org/cache/epub/11738/pg11738.txt"],
+  "archetype": "testimony",
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "All accounts" },
+      { "id": "firsthand-only", "label": "Acts and reports" },
+      { "id": "disputed-highlight", "label": "Gaps" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Revelations",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All scenes",
+      "stops": [
+        {
+          "id": "glance",
+          "value": 0,
+          "label": "Avantisundari · L1171–1176",
+          "detail": "Avantisundari catches sight of the young man and wonders who he is."
+        },
+        {
+          "id": "rank",
+          "value": 1,
+          "label": "Bâlachandrika · L1178–1184",
+          "detail": "Bâlachandrika introduces a learned brahman without naming the prince."
+        },
+        {
+          "id": "promise",
+          "value": 2,
+          "label": "Vidyeswara · L1341–1346",
+          "detail": "Vidyeswara promises a wedding before the king and explains how to brief the princess."
+        },
+        {
+          "id": "confided",
+          "value": 3,
+          "label": "Râjavâhana · L1348–1352",
+          "detail": "Râjavâhana receives the conjurer’s directions."
+        },
+        {
+          "id": "instruction",
+          "value": 4,
+          "label": "Râjavâhana · L1348–1352",
+          "detail": "The prince gives Bâlachandrika the directions and a message for Avantisundari."
+        },
+        {
+          "id": "messenger",
+          "value": 5,
+          "label": "Bâlachandrika · L1348–1352",
+          "detail": "Bâlachandrika receives the instructions when she comes back that evening."
+        },
+        {
+          "id": "delivery",
+          "value": 6,
+          "label": "Avantisundari · L1348–1352, 1378–1379",
+          "detail": "The princess later joins the players. We can only suppose the message reached her."
+        },
+        {
+          "id": "admission",
+          "value": 7,
+          "label": "Mânasâra · L1354–1359",
+          "detail": "Mânasâra admits the conjurer for a performance."
+        },
+        {
+          "id": "assent",
+          "value": 8,
+          "label": "Mânasâra · L1368–1376",
+          "detail": "He agrees to a theatrical wedding and the offer of ointment for his eyes."
+        },
+        {
+          "id": "entrance",
+          "value": 9,
+          "label": "Avantisundari · L1378–1379",
+          "detail": "Avantisundari slips unnoticed among the players."
+        },
+        {
+          "id": "rites",
+          "value": 10,
+          "label": "Vidyeswara · L1379–1383",
+          "detail": "Vidyeswara conducts the marriage rites for Avantisundari and Râjavâhana."
+        },
+        {
+          "id": "sight",
+          "value": 11,
+          "label": "Mânasâra · L1381–1384",
+          "detail": "Mânasâra sees his own daughter without recognising her."
+        },
+        {
+          "id": "likeness",
+          "value": 12,
+          "label": "Spectators · L1383–1385",
+          "detail": "The spectators admire the resemblance between the supposed actress and the princess."
+        },
+        {
+          "id": "silence",
+          "value": 13,
+          "label": "Attendants · L1389–1392",
+          "detail": "The attendants keep the marriage secret while the couple stay in her rooms."
+        },
+        {
+          "id": "alarm",
+          "value": 14,
+          "label": "Attendants · L1417–1422",
+          "detail": "Her attendants hear her scream at the sight of the chain and leave the doors open."
+        },
+        {
+          "id": "discovery",
+          "value": 15,
+          "label": "Guards · L1422–1423",
+          "detail": "The guards hear the commotion, enter and see the prince."
+        },
+        {
+          "id": "report",
+          "value": 16,
+          "label": "Guards · L1425–1427",
+          "detail": "The guards inform the regent, who comes at once."
+        }
+      ]
+    }
+  },
+  "kicker": "Daṇḍin  ·  Hindoo Tales",
+  "edition": "P. W. Jacob  ·  1873",
+  "subtitle": "One wedding, two promises",
+  "spec": {
+    "work": "Hindoo Tales",
+    "title": "What the king agreed to",
+    "propositions": [
+      {
+        "id": "about-introduction",
+        "key": "introduction",
+        "label": "Rank withheld",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1171–1184",
+        "summary": "Avantisundari wonders who he is. Her friend avoids naming him in public. Marriage of Avantisundari · L1171–1184",
+        "evidence": "primary"
+      },
+      {
+        "id": "about-directions",
+        "key": "directions",
+        "label": "A wedding promised",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1341–1352",
+        "summary": "Vidyeswara promises marriage before the king and asks that a trusted woman tell the princess her part. Marriage of Avantisundari · L1341–1352",
+        "evidence": "primary"
+      },
+      {
+        "id": "about-proposal",
+        "key": "proposal",
+        "label": "A play proposed",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1354–1376",
+        "summary": "Mânasâra admits the conjurer. The proposed finale is a mock wedding, with ointment to sharpen his sight. Marriage of Avantisundari · L1354–1376",
+        "evidence": "primary"
+      },
+      {
+        "id": "about-bride",
+        "key": "bride",
+        "label": "A daughter seen",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1378–1387",
+        "summary": "The wedding takes place in full view. The spectators take the real bride for an actress. Marriage of Avantisundari · L1378–1387",
+        "evidence": "primary"
+      },
+      {
+        "id": "about-secret",
+        "key": "secret",
+        "label": "A husband hidden",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1389–1396",
+        "summary": "The attendants protect the prince from discovery in the princess’s rooms. Marriage of Avantisundari · L1389–1396",
+        "evidence": "primary"
+      },
+      {
+        "id": "about-clamour",
+        "key": "clamour",
+        "label": "A husband found",
+        "refs": [0],
+        "locator": "Further Adventures of Râjavâhana · L1413–1427",
+        "summary": "The scream brings the women. Their cries bring the guards, who enter and see the prince. Further Adventures of Râjavâhana · L1413–1427",
+        "evidence": "primary"
+      }
+    ],
+    "carriers": [
+      {
+        "id": "glances",
+        "contentKey": "introduction",
+        "label": "The young brahman",
+        "medium": "garden talk",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1171–1184",
+        "note": "Avantisundari wonders who he is. Her friend avoids naming him in public.",
+        "evidence": "primary"
+      },
+      {
+        "id": "message",
+        "contentKey": "directions",
+        "label": "Private directions",
+        "medium": "spoken instructions",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1341–1352",
+        "note": "Vidyeswara promises marriage before the king and asks that a trusted woman tell the princess her part.",
+        "evidence": "primary"
+      },
+      {
+        "id": "offer",
+        "contentKey": "proposal",
+        "label": "Actors and ointment",
+        "medium": "speech at court",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1354–1376",
+        "note": "Mânasâra admits the conjurer. The proposed finale is a mock wedding, with ointment to sharpen his sight.",
+        "evidence": "primary"
+      },
+      {
+        "id": "performance",
+        "contentKey": "bride",
+        "label": "The wedding",
+        "medium": "sight of the bride",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1378–1387",
+        "note": "The wedding takes place in full view. The spectators take the real bride for an actress.",
+        "evidence": "primary"
+      },
+      {
+        "id": "rooms",
+        "contentKey": "secret",
+        "label": "The couple’s retreat",
+        "medium": "secrecy",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1389–1396",
+        "note": "The attendants protect the prince from discovery in the princess’s rooms.",
+        "evidence": "primary"
+      },
+      {
+        "id": "cries",
+        "contentKey": "clamour",
+        "label": "The open doors",
+        "medium": "sound and sight",
+        "refs": [0],
+        "locator": "Further Adventures of Râjavâhana · L1413–1427",
+        "note": "The scream brings the women. Their cries bring the guards, who enter and see the prince.",
+        "evidence": "primary"
+      }
+    ],
+    "witnesses": [
+      {
+        "id": "princess",
+        "name": "Avantisundari",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1171–1184",
+        "note": "She sees the young man but still wonders who he is. Marriage of Avantisundari · L1171–1184"
+      },
+      {
+        "id": "friend",
+        "name": "Bâlachandrika",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1178–1184",
+        "note": "She sees the attraction and keeps his rank secret. Marriage of Avantisundari · L1178–1184"
+      },
+      {
+        "id": "groom",
+        "name": "Râjavâhana",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1341–1352",
+        "note": "The prince passes on the directions he has received. Marriage of Avantisundari · L1341–1352"
+      },
+      {
+        "id": "conjurer",
+        "name": "Vidyeswara",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1341–1346",
+        "note": "He first promises the prince a marriage in the king’s presence. Marriage of Avantisundari · L1341–1346"
+      },
+      {
+        "id": "father",
+        "name": "Mânasâra",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1368–1387",
+        "note": "He hears the proposal and sees his daughter without suspecting her identity. Marriage of Avantisundari · L1368–1387"
+      },
+      {
+        "id": "audience",
+        "name": "Spectators",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1382–1385",
+        "note": "They take the likeness as a measure of the conjurer’s skill. Marriage of Avantisundari · L1382–1385"
+      },
+      {
+        "id": "women",
+        "name": "Attendants",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1389–1392",
+        "note": "They help the princess keep her husband hidden. Marriage of Avantisundari · L1389–1392"
+      },
+      {
+        "id": "guards",
+        "name": "Guards",
+        "refs": [0],
+        "locator": "Further Adventures of Râjavâhana · L1420–1427",
+        "note": "Hearing a clamour, the guards enter, see the prince and inform the regent. Further Adventures of Râjavâhana · L1420–1427"
+      }
+    ],
+    "actions": [
+      {
+        "id": "glance",
+        "order": 1,
+        "actor": "Avantisundari",
+        "carrier": "glances",
+        "kind": "receive",
+        "claim": "Avantisundari catches sight of the young man and wonders who he is.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1171–1176"
+      },
+      {
+        "id": "rank",
+        "order": 2,
+        "actor": "Bâlachandrika",
+        "carrier": "glances",
+        "kind": "report",
+        "claim": "Bâlachandrika introduces a learned brahman without naming the prince.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1178–1184"
+      },
+      {
+        "id": "promise",
+        "order": 3,
+        "actor": "Vidyeswara",
+        "carrier": "message",
+        "kind": "compose",
+        "claim": "Vidyeswara promises a wedding before the king and explains how to brief the princess.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1341–1346"
+      },
+      {
+        "id": "confided",
+        "order": 4,
+        "actor": "Râjavâhana",
+        "carrier": "message",
+        "kind": "receive",
+        "claim": "Râjavâhana receives the conjurer’s directions.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1348–1352"
+      },
+      {
+        "id": "instruction",
+        "order": 5,
+        "actor": "Râjavâhana",
+        "carrier": "message",
+        "kind": "dispatch",
+        "claim": "The prince gives Bâlachandrika the directions and a message for Avantisundari.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1348–1352"
+      },
+      {
+        "id": "messenger",
+        "order": 6,
+        "actor": "Bâlachandrika",
+        "carrier": "message",
+        "kind": "receive",
+        "claim": "Bâlachandrika receives the instructions when she comes back that evening.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1348–1352"
+      },
+      {
+        "id": "delivery",
+        "order": 7,
+        "actor": "Avantisundari",
+        "carrier": "message",
+        "kind": "receive",
+        "claim": "The princess later joins the players. We can only suppose the message reached her.",
+        "evidence": "inferred",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1348–1352, 1378–1379"
+      },
+      {
+        "id": "admission",
+        "order": 8,
+        "actor": "Mânasâra",
+        "carrier": "offer",
+        "kind": "act",
+        "claim": "Mânasâra admits the conjurer for a performance.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1354–1359"
+      },
+      {
+        "id": "assent",
+        "order": 9,
+        "actor": "Mânasâra",
+        "carrier": "offer",
+        "kind": "hear",
+        "claim": "He agrees to a theatrical wedding and the offer of ointment for his eyes.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1368–1376"
+      },
+      {
+        "id": "entrance",
+        "order": 10,
+        "actor": "Avantisundari",
+        "carrier": "performance",
+        "kind": "act",
+        "claim": "Avantisundari slips unnoticed among the players.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1378–1379"
+      },
+      {
+        "id": "rites",
+        "order": 11,
+        "actor": "Vidyeswara",
+        "carrier": "performance",
+        "kind": "act",
+        "claim": "Vidyeswara conducts the marriage rites for Avantisundari and Râjavâhana.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1379–1383"
+      },
+      {
+        "id": "sight",
+        "order": 12,
+        "actor": "Mânasâra",
+        "carrier": "performance",
+        "kind": "act",
+        "claim": "Mânasâra sees his own daughter without recognising her.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1381–1384"
+      },
+      {
+        "id": "likeness",
+        "order": 13,
+        "actor": "Spectators",
+        "carrier": "performance",
+        "kind": "receive",
+        "claim": "The spectators admire the resemblance between the supposed actress and the princess.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1383–1385"
+      },
+      {
+        "id": "silence",
+        "order": 14,
+        "actor": "Attendants",
+        "carrier": "rooms",
+        "kind": "act",
+        "claim": "The attendants keep the marriage secret while the couple stay in her rooms.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Marriage of Avantisundari · L1389–1392"
+      },
+      {
+        "id": "alarm",
+        "order": 15,
+        "actor": "Attendants",
+        "carrier": "cries",
+        "kind": "hear",
+        "claim": "Her attendants hear her scream at the sight of the chain and leave the doors open.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Further Adventures of Râjavâhana · L1417–1422"
+      },
+      {
+        "id": "discovery",
+        "order": 16,
+        "actor": "Guards",
+        "carrier": "cries",
+        "kind": "hear",
+        "claim": "The guards hear the commotion, enter and see the prince.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Further Adventures of Râjavâhana · L1422–1423"
+      },
+      {
+        "id": "report",
+        "order": 17,
+        "actor": "Guards",
+        "carrier": "cries",
+        "kind": "report",
+        "claim": "The guards inform the regent, who comes at once.",
+        "evidence": "primary",
+        "refs": [0],
+        "locator": "Further Adventures of Râjavâhana · L1425–1427"
+      }
+    ],
+    "attributions": [
+      {
+        "id": "received",
+        "label": "Did she get word?",
+        "carrier": "message",
+        "status": "inferred",
+        "note": "The messenger gets the directions. Her delivery to the princess goes untold.",
+        "refs": [0],
+        "locator": "L1348–1352"
+      },
+      {
+        "id": "permission",
+        "label": "What the king allows",
+        "carrier": "offer",
+        "status": "attested",
+        "note": "He expects two actors. He consents to a performance.",
+        "refs": [0],
+        "locator": "L1368–1376"
+      },
+      {
+        "id": "recognition",
+        "label": "A father’s mistake",
+        "carrier": "performance",
+        "status": "attested",
+        "note": "He sees his daughter and fails to recognise her.",
+        "refs": [0],
+        "locator": "L1381–1385"
+      },
+      {
+        "id": "consent",
+        "label": "Leave to marry",
+        "carrier": "performance",
+        "status": "excluded",
+        "note": "His assent gives no leave for a real marriage.",
+        "refs": [0],
+        "locator": "L1378–1387"
+      }
+    ],
+    "colophon": "At court the king sees his daughter without recognising her. In her rooms a cry gives the prince away."
+  }
+}
