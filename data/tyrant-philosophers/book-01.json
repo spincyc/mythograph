@@ -1,0 +1,87 @@
+{
+  "title": "City of Last Chances",
+  "sources": ["https://www.bloomsbury.com/media/csjbcjgq/city-of-last-chances-1st-chapter.pdf"],
+  "limits": "Chapter 1, printed pp. 1–10. The stairs, ground-floor room, samovar and back yard come from the chapter. Room sizes, paths, costume and the diamond pattern are illustrative. The two strips below compare the cloth.",
+  "routes": [
+    {
+      "name": "The embroidered blanket",
+      "note": "Chapter 1 · pp. 8–10. The student brings her blanket to Yasnic. He takes it into the yard.",
+      "refs": [0],
+      "tint": "#ae4336",
+      "major": true,
+      "stops": ["Student’s room", "Common room", "Back yard"],
+      "visits": [
+        {
+          "id": "cloth/room",
+          "place": "Student’s room",
+          "label": "By her own fireplace",
+          "locator": "Chapter 1 · p. 9",
+          "note": "The student fetches the better of the two blankets.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=fetch" },
+            { "label": "Follow the cloth", "hash": "#tyrant-philosophers-gift?item=student" }
+          ]
+        },
+        {
+          "id": "cloth/gift",
+          "place": "Common room",
+          "label": "Into his hands",
+          "locator": "Chapter 1 · p. 9",
+          "note": "She accepts the priest’s blessing and insists he keep the gift.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=gift" },
+            { "label": "Follow the cloth", "hash": "#tyrant-philosophers-gift?item=blessing" }
+          ]
+        },
+        {
+          "id": "cloth/fire",
+          "place": "Back yard",
+          "label": "A corner catches",
+          "locator": "Chapter 1 · pp. 9–10",
+          "note": "Yasnic burns the student’s embroidery. The thought of swapping the two blankets stays a thought.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=ash" },
+            { "label": "Follow the cloth", "hash": "#tyrant-philosophers-gift?item=ash" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Yasnic",
+      "note": "Chapter 1 · pp. 1–5. The morning request ends at the common table. The day’s search for work takes place elsewhere.",
+      "refs": [0],
+      "tint": "#335263",
+      "major": true,
+      "stops": ["Yasnic’s room", "Common room"],
+      "visits": [
+        {
+          "id": "priest/bed",
+          "place": "Yasnic’s room",
+          "label": "A cold morning",
+          "locator": "Chapter 1 · pp. 1–2",
+          "note": "The god on the shelf has shrunk again. Yasnic has a single blanket to offer.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=cold" },
+            { "label": "Follow the cloth", "hash": "#tyrant-philosophers-gift?item=own" }
+          ]
+        },
+        {
+          "id": "priest/tea",
+          "place": "Common room",
+          "label": "An extra blanket?",
+          "locator": "Chapter 1 · pp. 3–5",
+          "note": "Ellaime shakes her head. Yasnic imagines a poorer lodger losing a blanket to him.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the sequence", "hash": "#tyrant-philosophers-timeline?event=refusal" },
+            { "label": "Follow the cloth", "hash": "#tyrant-philosophers-gift?item=lodger" }
+          ]
+        }
+      ]
+    }
+  ]
+}

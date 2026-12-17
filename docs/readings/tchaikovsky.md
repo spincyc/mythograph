@@ -596,7 +596,7 @@ Checks [1](../../research/verification-v6/tchaikovsky.md#tyrant-philosophers-1)
 
 **Whose blanket does Yasnic sacrifice, and whose blessing can he give in return?**
 
-In [chapter one, pp. 3–5](https://www.bloomsbury.com/media/csjbcjgq/city-of-last-chances-1st-chapter.pdf#page=3), Yasnic fears that another lodger would have to give up a blanket for him. He asks Mother Ellaime anyway. He cannot afford her price. God refuses to bless the student. She accepts Yasnic’s personal blessing and gives him her embroidered blanket anyway.
+In [chapter one, pp. 3–5](https://www.bloomsbury.com/media/csjbcjgq/city-of-last-chances-1st-chapter.pdf#page=3), Yasnic asks Mother Ellaime for a blanket. When she shakes her head he imagines what a poorer lodger might lose if he could pay. He pleads again, still short of money. God refuses to bless the student. She accepts Yasnic’s personal blessing and gives him her embroidered blanket anyway.
 
 **Records** · Record requests, refusals, gifts and sacrifices in page order with speaker, recipient and object. Keep the two blankets distinct. Mark the imagined loss to another lodger as conjecture.
 
@@ -615,7 +615,7 @@ Checks [2](../../research/verification-v6/tchaikovsky.md#tyrant-philosophers-2)
 
 **Where does the silent man go while the tent rings with screams?**
 
-The Butcher counts three silent patients in [the opening survey, pp. 2–3](https://www.bloomsbury.com/media/csklqwul/house-of-open-wounds-1st-chapter.pdf#page=2). At his signal the man with broken ribs goes deeper into the tent. The patient taken to the far corner has a stomach wound. On page 10 more stretchers are on their way from the front. Their arrival lies beyond the scene.
+The Butcher counts three silent patients in [the opening survey, pp. 2–3](https://www.bloomsbury.com/media/csklqwul/house-of-open-wounds-1st-chapter.pdf#page=2). At his signal the man with broken ribs goes deeper into the tent. The patient taken to the far corner has an abdominal wound. On page 10 more stretchers are on their way from the front. Their arrival lies beyond the scene.
 
 **Records** · Link each report to speaker and listener, each movement to carrier and patient. Record sound, explicit silence and unreported sound separately in page order.
 
