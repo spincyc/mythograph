@@ -123,6 +123,16 @@ describe("The Liar’s Key", () => {
 describe("The Wheel of Osheim", () => {
   const [map] = companion(group, "broken-empire-caravan");
   verify(map);
+  test("Jalan sees the caravan in a valley between sand dunes", () => {
+    const { coast, deserts, hills, ridges } = map.land;
+    const [, y] = map.places.settlements["Meeting point"];
+    assert.ok(deserts.length);
+    assert.ok(hills.some(crest => crest.every(([, h]) => h < y)));
+    assert.ok(hills.some(crest => crest.every(([, h]) => h > y)));
+    assert.deepEqual(coast, []);
+    assert.deepEqual(ridges, []);
+    assert.match(map.books[0].routes[0].visits[0].note, /at least a hundred camels/);
+  });
   test("one eastbound journey, two proposed stops and no mapped river", () => {
     const route = map.books[0].routes[0], p = map.places.settlements;
     const [x, y] = p["Meeting point"];

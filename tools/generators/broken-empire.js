@@ -705,7 +705,52 @@ function vault() {
 write(vault());
 
 // A bearing, a distance and a duration cannot be plotted on one ruler.
-// The compass is centred where the caravan finds Jalan. It has only one track.
+// Wheel 1. From the crest Jalan sees part of the caravan first. On the
+// descent he can make out the cloth bales, the pairs of jars and the riders.
+function camel(tint, cloth, stride, rider) {
+  const leg = (x, far) => {
+    const foot = x + (far ? -stride : stride), knee = x + (x < 0 ? -7 : 3) + (foot - x) / 3;
+    return group(steel(ribbon([[x, -53], [knee, -29], [foot, -3]], 9, 2.5), far ? K.shade(tint, 0.58) : tint),
+      steel([[foot - 2, -5], [foot + 3, -5], [foot + 7, 0], [foot - 2, 0]], "#493423"));
+  };
+  const jar = x => group(
+    steel(smooth([[x - 3, -57], [x - 7, -50], [x, -16], [x + 7, -50], [x + 3, -57]], 6), "#c16f39"),
+    shape(box(x - 4, -60, 8, 4), "interior", "#f4d18c"), stroke([[x - 6, -44], [x + 6, -44]], 1.5));
+  const load = group(
+    shape(box(-21, -98, 42, 16), "interior", cloth), shape(box(-25, -84, 50, 17), "interior", "#e9bb6b"),
+    [-13, 13].map(x => stroke([[x, -98], [x - 1, -84], [x, -60]], 2)), jar(-8), jar(8));
+  return group(leg(-22, true), leg(23, true),
+    steel(ribbon(smooth([[-31, -63], [-41, -52], [-39, -41], [-43, -30]], 6), 3, 1), "#5c3923"),
+    steel(smooth([[-32, -46], [-32, -63], [-17, -73], [-2, -88], [12, -82], [26, -66], [38, -64],
+      [48, -76], [49, -99], [57, -108], [70, -105], [80, -97], [75, -92], [61, -95], [61, -75],
+      [55, -56], [41, -46], [25, -45], [0, -39]], 5, true), tint),
+    steel([[53, -101], [48, -112], [59, -106]], tint), steel(ring(63, -103, 1.6, 1.6, 6), "#372719"),
+    stroke([[73, -103], [69, -94], [58, -96]], 1.4),
+    leg(-24, false), leg(24, false),
+    shape([[-21, -73], [19, -76], [20, -41], [-19, -38]], "roof", cloth),
+    stroke([[-18, -43], [18, -46]], 1.7),
+    rider ? group(F.person(1, -83, { pose: "ride", scale: 5.3, tint: rider, hat: "turban", hatTint: rider }),
+      stroke(smooth([[19, -97], [41, -86], [70, -94]]), 1.2)) : load);
+}
+
+// The caravan vignette shares a ground line with the camels' feet. The
+// compass below it is centred where the caravan finds Jalan.
+function camelTrain() {
+  const sand = smooth([[441, 195], [568, 177], [743, 201], [909, 211], [1115, 177], [1337, 218]], 16);
+  const beast = (x, scale, ...args) => {
+    const y = at => K.heightAt(sand, at);
+    const turn = Math.atan((y(x + 27) - y(x - 27)) / 54) * 180 / Math.PI;
+    return place(camel(...args), x, y(x), { scale, turn });
+  };
+  return group(K.sun(1262, 97, 33, "#e69342"),
+    shape([...sand, ...smooth([[1219, 211], [1114, 203], [891, 241], [703, 211], [546, 190]], 16)],
+      "interior", "#db9b56"),
+    stroke(sand, 1.8),
+    beast(505, 0.72, "#a55b31", green, 10), beast(634, 0.84, "#d8944c", red, -14),
+    beast(788, 0.94, "#b26a3b", gold, 11, "#a9cece"), beast(958, 1, "#d69950", green, -15),
+    beast(1120, 0.93, "#a35e33", red, 14, "#fff1d1"));
+}
+
 function desert() {
   const urls = ["https://www.penguinrandomhouseretail.com/book/?isbn=9780425268834"];
   const a = { meeting: [640, 438], east: [936, 438], camp: [1216, 438] };
@@ -713,7 +758,7 @@ function desert() {
   const turn = route("malik", "Malik’s caravan", "Chapter 1 · the Sahar", red,
     "Jalan warns the sheik. Malik keeps the caravan moving, away from the oasis and east towards a place where Tahnoon says time runs differently.", [
       stop("meeting", "Meeting point", [0, 191], "The plan changes", "Chapter 1 · Sheik Malik raises his arm", [0],
-        "Jalan interrupts the order to make camp. Malik later puts the expected oasis stop three miles west of where they found Jalan. He gives two days for the journey south to Hamada."),
+        "In the valley Jalan sees at least a hundred camels. He interrupts the order to make camp. Malik later puts their intended oasis three miles west of the meeting point and Hamada two days south."),
       stop("east", "Eastward", [0, -56], "An unexpected bearing", "Chapter 1 · a mile after Malik gives the bearings", [0],
         "Jalan notices that the caravan is heading east. Malik credits Tahnoon with the idea. A place where time runs differently might let them put more ground between themselves and danger."),
       stop("camp", "Night camp", [0, 65], "The night comes early", "Chapter 1 · the halt and the sheep", [0],
@@ -722,10 +767,20 @@ function desert() {
   const [cx, cy] = a.meeting;
   const hollow = (x, y) => group(shape(ring(x, y, 28, 28, 36), "interior", "#eed8ae"),
     stroke(arc(x, y, 28, 28, 0, 360, 36), 4), stroke(arc(x, y, 20, 20, 0, 360, 36), 1.75));
-  const dune = (x, y, w, h) => group(times(5, i => line(smooth([[x, y], [x + w / 4, y + i * 3 - h * 0.4],
-    [x + w * 0.65, y - h + i * 5], [x + w, y + 9]], 12), 1.25, "wall")));
+  // Prologue and chapter 1. A valley between curved sand crests, with
+  // neither an alpine spine nor a watercourse for Tahnoon's "river".
+  const hills = [
+    [[74, 296], [153, 270], [217, 268], [277, 289]],
+    [[370, 345], [408, 276], [465, 250], [528, 262]],
+    [[397, 566], [454, 526], [467, 474]],
+    [[63, 660], [154, 591], [222, 578], [294, 603], [332, 645]],
+    [[80, 745], [187, 702], [278, 705], [386, 743], [433, 790]],
+    [[191, 852], [312, 830], [404, 852], [483, 891]],
+    [[733, 675], [779, 606], [831, 580], [907, 572], [1009, 598]],
+    [[1089, 580], [1161, 567], [1261, 581], [1324, 620]],
+  ];
   const scene = group(
-    dune(87, 756, 366, 94), dune(211, 828, 281, 64), dune(871, 194, 424, 95), dune(448, 205, 272, 108),
+    camelTrain(),
     // Four cardinal marks at the centre, one dark arrow and two open points.
     times(24, i => place(stroke([[0, -148], [0, i % 3 ? -137 : -127]], i % 3 ? 1.3 : 3.8), cx, cy, { turn: 15 * i })),
     [114, 120].map(radius => stroke(arc(cx, cy, radius, radius, 0, 360, 55))),
@@ -735,16 +790,18 @@ function desert() {
     ), cx, cy, { turn: 45 * i, scale: i % 2 ? 0.65 : 1 })),
     hollow(212, cy), hollow(cx, 777),
     pointer(roads[0].points, red, 1.9), steel(ring(cx, cy, 14), red),
-    B.tent(1236, 398, { scale: 4, tint: "#daab62", stripe: red }), F.fire(1126, 381, { scale: 3.3 }),
+    B.tent(1285, 375, { scale: 3.3, tint: "#eed094", stripe: green }),
+    B.tent(1216, 398, { scale: 4, tint: "#daab62", stripe: red }), F.fire(1121, 393, { scale: 4.5 }),
     // The recessed caption is second-hand counsel. No stream is drawn.
     frame(855, 639, 471, 213, 1.8), frame(861, 645, 459, 201, 0.7),
   );
   return { ...base, title: Wheel, id: companion + "-caravan", name: "The turn to the east", anchors: a, sources: urls,
-    note: "The open circles mark two places Malik mentions. The arrow alone shows the journey. Use the compass for direction only. Three miles west and two days south give different kinds of distance. The desert sketch invents dune shapes, spacing and colours. The night camp fixes the order of events, with no measured position.",
+    note: "The open circles mark two places Malik mentions. The arrow alone shows the journey. Use the compass for direction only. Three miles west and two days south give different kinds of distance. Jalan first sees the caravan between two dunes. The sketch shows a few camels and imagines the dunes’ shapes, spacing and colours. The night camp fixes the order of events, with no measured position.",
     geography: { chart: "land", cartouche: [232, 85], climate: "none", symbolScale: 1.7, scale: { label: "Bearings only" } },
-    scene, land: { coast: [], roads, deserts: [box(0, 0, 1400, 960)] }, passages, places: { settlements,
+    // Carry the desert beyond the page so the relief's feathered edge stays outside the frame.
+    scene, land: { coast: [], roads, hills, deserts: [box(-64, -64, 1528, 1088)] }, passages, places: { settlements,
       titles: {
-        "The Sahar": caption(1050, 70, 30), "North": caption(cx, 267, 21),
+        "The Sahar": caption(888, 58, 30), "North": caption(cx, 267, 21),
         "The abandoned stop": caption(212, 337, 23), "Oasis": emphasis(212, 384, 36),
         "Three miles west": caption(212, 511, 27), "Hamada": emphasis(cx, 720, 35), "Two days south": caption(cx, 859, 28),
         "Malik leads them east": emphasis(945, 317, 32), "Dusk comes early": caption(943, 502, 25),
