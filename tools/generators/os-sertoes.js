@@ -223,11 +223,14 @@ function timeline() {
     ["voice", "The account", "What can be told", "#366143"],
   ].map(([id, label, sublabel, tint]) => ({ id, label, sublabel, tint, kind: "thread" }));
   const route = "Passeio dentro de Canudos", last = "Canudos não se rendeu", body = "O cadáver do Conselheiro";
+  // Axis ticks are local to each passage. The work index orders both
+  // passages together, so their scene numbers must increase across the break.
+  const span = 6;
   function add(id, segment, t, track, name, kind, locator, note, refs = [segment === "walk" ? 0 : 1]) {
     const chapter = segment === "walk" ? "IV" : "VI";
     const date = segment === "walk" ? "28 September" : t === 1 ? "Days 3 and 4" :
       t === 2 ? "Day 5 · dusk" : t === 3 ? "Day 6 · dawn" : "Day 6";
-    events.push({ id, segment, t, track, name, kind, date, major: true, readingOrder: events.length + 1,
+    events.push({ id, segment, t: segment === "end" ? t + span : t, track, name, kind, date, major: true, readingOrder: events.length + 1,
       locator: "Últimos Dias " + chapter + " · " + locator, note, refs, books: [title] });
   }
   add("quiet", "walk", 1, "voice", "It seems over", "milestone", route + " · 28 de setembro",
@@ -277,7 +280,7 @@ function timeline() {
       locator: "Últimos Dias VI · Canudos não se rendeu and O cadáver do Conselheiro", refs: [1], books: [title] },
   ];
   const ticks = [["28 Sept.", "Lanes", "Street", "Halt", "Return"], ["3 and 4", "5 · dusk", "6 · dawn", "Identity", "6 · ruins"]]
-    .flatMap((row, i) => row.map((label, j) => ({ t: j+1, label, major: true, segment: i ? "end" : "walk" })));
+    .flatMap((row, i) => row.map((label, j) => ({ t: i * span + j + 1, label, major: true, segment: i ? "end" : "walk" })));
   const chronology = {
     basis: "Últimos Dias IV follows the walk of 28 September. After the break, VI gives the fall on the fifth and the destruction on the sixth. Spacing follows scenes within each passage.",
     uncertainty: "The last days keep the chapter’s day numbers. The commission finds the body at dawn before the destruction ends. The photograph and written record follow the discovery. Their position relative to the last demolition is uncertain.",
@@ -297,7 +300,7 @@ function timeline() {
         { at: [929,858], width: 287, title: "Back to dawn", text: "VI · After the house count, the word Antes takes us back to the discovery of the body. Try passage order." },
       ],
       scale: { unit: "scene", xLeft: 154, xRight: 1356, breakGap: 30,
-        segments: ["walk", "end"].map((id, i) => ({ id, t0: 0, t1: 6, mode: "linear", breakAfter: !i })) },
+        segments: ["walk", "end"].map((id, i) => ({ id, t0: i * span, t1: (i + 1) * span, mode: "linear", breakAfter: !i })) },
       dynamic: { defaultProjection: "story", projections: ["story", "reading"], bookOrder: [title], timeUnit: "Scene",
         presets: [
           { id: "sequence", label: "By scene", projection: "story" },

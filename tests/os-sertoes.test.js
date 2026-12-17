@@ -28,6 +28,7 @@ test("The published count follows the fall, then the account returns to dawn", (
   checkRoute(loadReader(), days, "#os-sertoes-timeline?event=count", "count");
   assert.match(event("fall").date, /Day 5/);
   assert.match(event("destruction").date, /Day 6/);
+  assert.ok(event("turn").t < event("silence").t);
   assert.ok(event("dawn").t < event("count").t);
   assert.ok(event("dawn").readingOrder > event("count").readingOrder);
   assert.ok(links.some(l => l.from === "count" && l.to === "dawn" && l.kind === "retrograde"));

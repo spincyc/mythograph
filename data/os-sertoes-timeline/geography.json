@@ -168,7 +168,7 @@
     {
       "id": "silence",
       "segment": "end",
-      "t": 1,
+      "t": 7,
       "track": "voice",
       "name": "Days beyond telling",
       "kind": "milestone",
@@ -183,7 +183,7 @@
     {
       "id": "redoubt",
       "segment": "end",
-      "t": 1,
+      "t": 7,
       "track": "sight",
       "name": "By the new church",
       "kind": "discovery",
@@ -198,7 +198,7 @@
     {
       "id": "fall",
       "segment": "end",
-      "t": 2,
+      "t": 8,
       "track": "ground",
       "name": "Canudos falls",
       "kind": "battle",
@@ -213,7 +213,7 @@
     {
       "id": "refusal",
       "segment": "end",
-      "t": 2,
+      "t": 8,
       "track": "voice",
       "name": "The last moments",
       "kind": "milestone",
@@ -228,7 +228,7 @@
     {
       "id": "destruction",
       "segment": "end",
-      "t": 5,
+      "t": 11,
       "track": "ground",
       "name": "Demolition",
       "kind": "milestone",
@@ -243,7 +243,7 @@
     {
       "id": "count",
       "segment": "end",
-      "t": 5,
+      "t": 11,
       "track": "voice",
       "name": "The house count",
       "kind": "revelation",
@@ -258,7 +258,7 @@
     {
       "id": "dawn",
       "segment": "end",
-      "t": 3,
+      "t": 9,
       "track": "ground",
       "name": "A prisoner’s lead",
       "kind": "discovery",
@@ -273,7 +273,7 @@
     {
       "id": "photograph",
       "segment": "end",
-      "t": 4,
+      "t": 10,
       "track": "sight",
       "name": "The photograph",
       "kind": "milestone",
@@ -288,7 +288,7 @@
     {
       "id": "identity",
       "segment": "end",
-      "t": 4,
+      "t": 10,
       "track": "voice",
       "name": "Identity in writing",
       "kind": "milestone",
@@ -337,11 +337,11 @@
       { "t": 3, "label": "Street", "major": true, "segment": "walk" },
       { "t": 4, "label": "Halt", "major": true, "segment": "walk" },
       { "t": 5, "label": "Return", "major": true, "segment": "walk" },
-      { "t": 1, "label": "3 and 4", "major": true, "segment": "end" },
-      { "t": 2, "label": "5 · dusk", "major": true, "segment": "end" },
-      { "t": 3, "label": "6 · dawn", "major": true, "segment": "end" },
-      { "t": 4, "label": "Identity", "major": true, "segment": "end" },
-      { "t": 5, "label": "6 · ruins", "major": true, "segment": "end" }
+      { "t": 7, "label": "3 and 4", "major": true, "segment": "end" },
+      { "t": 8, "label": "5 · dusk", "major": true, "segment": "end" },
+      { "t": 9, "label": "6 · dawn", "major": true, "segment": "end" },
+      { "t": 10, "label": "Identity", "major": true, "segment": "end" },
+      { "t": 11, "label": "6 · ruins", "major": true, "segment": "end" }
     ]
   },
   "annotations": [
@@ -377,7 +377,7 @@
     "breakGap": 30,
     "segments": [
       { "id": "walk", "t0": 0, "t1": 6, "mode": "linear", "breakAfter": true },
-      { "id": "end", "t0": 0, "t1": 6, "mode": "linear", "breakAfter": false }
+      { "id": "end", "t0": 6, "t1": 12, "mode": "linear", "breakAfter": false }
     ]
   },
   "dynamic": {
