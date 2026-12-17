@@ -1,0 +1,335 @@
+{
+  "chart": "diagram",
+  "note": "Follow one covering or one person. The numbers follow Radcliffe’s order of disclosure. Broken lines mark conjectures and a doubtful report. At the bedside Emily can reject one guess before the narrator explains how the man died. The last step returns to an earlier suspicion in the west chamber.",
+  "sources": ["https://www.gutenberg.org/cache/epub/3268/pg3268.txt"],
+  "archetype": "testimony",
+  "kicker": "Ann Radcliffe · The Mysteries of Udolpho",
+  "subtitle": "Two guesses, one answer in the turret",
+  "edition": "Project Gutenberg 3268 · Volumes II–IV",
+  "spec": {
+    "title": "What the voice settles",
+    "work": "The Mysteries of Udolpho",
+    "colophon": "Follow the numbers in reading order. The last step recalls an earlier suspicion.",
+    "propositions": [
+      {
+        "id": "west",
+        "key": "The west chamber",
+        "label": "What fills the frame?",
+        "summary": "A frame among paintings suggests another picture. Emily gets one look at what the silk conceals.",
+        "note": "A frame among paintings suggests another picture. Emily gets one look at what the silk conceals.",
+        "locator": "II.VI · 11031–11050",
+        "refs": [0],
+        "evidence": "primary"
+      },
+      {
+        "id": "east",
+        "key": "The east turret",
+        "label": "Who answers?",
+        "summary": "On her first climb Emily calls in vain (II.X · 14474–14479). On the second she hears a voice.",
+        "note": "On her first climb Emily calls in vain (II.X · 14474–14479). On the second she hears a voice.",
+        "locator": "III.III · 16288–16317",
+        "refs": [0],
+        "evidence": "primary"
+      },
+      {
+        "id": "gate",
+        "key": "The portal",
+        "label": "Whose body?",
+        "summary": "A second hanging runs the height of a different room. The sight of wounds cannot identify the dead.",
+        "note": "A second hanging runs the height of a different room. The sight of wounds cannot identify the dead.",
+        "locator": "III.I · 15593–15604",
+        "refs": [0],
+        "evidence": "primary"
+      }
+    ],
+    "carriers": [
+      {
+        "id": "veil",
+        "contentKey": "The west chamber",
+        "label": "Black silk",
+        "medium": "Veil over a recess",
+        "note": "A frame among paintings suggests another picture. Emily gets one look at what the silk conceals.",
+        "locator": "II.VI · 11031–11050",
+        "refs": [0],
+        "evidence": "primary"
+      },
+      {
+        "id": "bed",
+        "contentKey": "The east turret",
+        "label": "Upper chamber",
+        "medium": "Door and bed curtains",
+        "note": "On her first climb Emily calls in vain (II.X · 14474–14479). On the second she hears a voice.",
+        "locator": "III.III · 16288–16317",
+        "refs": [0],
+        "evidence": "primary"
+      },
+      {
+        "id": "curtain",
+        "contentKey": "The portal",
+        "label": "Dark curtain",
+        "medium": "Recess and couch",
+        "note": "A second hanging runs the height of a different room. The sight of wounds cannot identify the dead.",
+        "locator": "III.I · 15593–15604",
+        "refs": [0],
+        "evidence": "primary"
+      }
+    ],
+    "actions": [
+      {
+        "id": "light",
+        "order": 1,
+        "carrier": "veil",
+        "actor": "Annette",
+        "kind": "act",
+        "locator": "II.V · 10309–10320",
+        "refs": [0],
+        "claim": "Annette walks away with the light before Emily can lift the silk.",
+        "note": "Annette walks away with the light before Emily can lift the silk.",
+        "evidence": "primary"
+      },
+      {
+        "id": "lift",
+        "order": 2,
+        "carrier": "veil",
+        "actor": "Emily",
+        "kind": "act",
+        "locator": "II.VI · 11043–11050",
+        "refs": [0],
+        "claim": "Emily lifts the veil. The frame holds something other than a picture.",
+        "note": "Emily lifts the veil. The frame holds something other than a picture.",
+        "evidence": "primary"
+      },
+      {
+        "id": "silence",
+        "order": 3,
+        "carrier": "bed",
+        "actor": "Emily",
+        "kind": "act",
+        "locator": "II.X · 14465–14479",
+        "refs": [0],
+        "claim": "Emily calls at the fastened door. No one answers.",
+        "note": "Emily calls at the fastened door. No one answers.",
+        "evidence": "primary"
+      },
+      {
+        "id": "fear",
+        "order": 4,
+        "carrier": "bed",
+        "actor": "Emily",
+        "kind": "act",
+        "locator": "II.X · 14474–14479",
+        "refs": [0],
+        "claim": "Emily takes the blood for her aunt’s and cries out that she has been murdered.",
+        "note": "Emily takes the blood for her aunt’s and cries out that she has been murdered.",
+        "evidence": "inferred",
+        "transmission": "hearsay"
+      },
+      {
+        "id": "promise",
+        "order": 5,
+        "carrier": "curtain",
+        "actor": "Barnardine",
+        "kind": "report",
+        "locator": "III.I · 15499–15525",
+        "refs": [0],
+        "claim": "Barnardine says her aunt lies upstairs. He asks Emily to wait below.",
+        "note": "Barnardine says her aunt lies upstairs. He asks Emily to wait below.",
+        "evidence": "disputed",
+        "transmission": "hearsay"
+      },
+      {
+        "id": "guess",
+        "order": 6,
+        "carrier": "curtain",
+        "actor": "Emily",
+        "kind": "act",
+        "locator": "III.I · 15593–15598",
+        "refs": [0],
+        "claim": "Emily thinks the curtain conceals her murdered aunt.",
+        "note": "Emily thinks the curtain conceals her murdered aunt.",
+        "evidence": "inferred",
+        "transmission": "hearsay"
+      },
+      {
+        "id": "couch",
+        "order": 7,
+        "carrier": "curtain",
+        "actor": "Emily",
+        "kind": "act",
+        "locator": "III.I · 15598–15604",
+        "refs": [0],
+        "claim": "She draws the curtain and sees a wounded face on a low couch.",
+        "note": "She draws the curtain and sees a wounded face on a low couch.",
+        "evidence": "primary"
+      },
+      {
+        "id": "hearing",
+        "order": 8,
+        "carrier": "bed",
+        "actor": "Emily",
+        "kind": "hear",
+        "locator": "III.III · 16288–16304",
+        "refs": [0],
+        "claim": "A voice speaks twice. Emily parts the bed curtains and takes her aunt’s hand.",
+        "note": "A voice speaks twice. Emily parts the bed curtains and takes her aunt’s hand.",
+        "evidence": "primary"
+      },
+      {
+        "id": "voice",
+        "order": 9,
+        "carrier": "bed",
+        "actor": "Madame Montoni",
+        "kind": "report",
+        "locator": "III.III · 16306–16317",
+        "refs": [0],
+        "claim": "Madame Montoni answers Emily. The body at the portal cannot be hers.",
+        "note": "Madame Montoni answers Emily. The body at the portal cannot be hers.",
+        "evidence": "primary"
+      },
+      {
+        "id": "sleep",
+        "order": 10,
+        "carrier": "bed",
+        "actor": "Narrator",
+        "kind": "report",
+        "locator": "III.III · 16338–16349",
+        "refs": [0],
+        "claim": "A wounded bearer left the blood. Madame Montoni slept through Emily’s call.",
+        "note": "A wounded bearer left the blood. Madame Montoni slept through Emily’s call.",
+        "evidence": "primary"
+      },
+      {
+        "id": "man",
+        "order": 11,
+        "carrier": "curtain",
+        "actor": "Narrator",
+        "kind": "report",
+        "locator": "III.III · 16349–16357",
+        "refs": [0],
+        "claim": "The man on the couch died of wounds sustained in the affray.",
+        "note": "The man on the couch died of wounds sustained in the affray.",
+        "evidence": "primary"
+      },
+      {
+        "id": "wax",
+        "order": 12,
+        "carrier": "veil",
+        "actor": "Narrator",
+        "kind": "report",
+        "locator": "IV.XVII · 29461–29476",
+        "refs": [0],
+        "claim": "The figure in the recess was made of wax.",
+        "note": "The figure in the recess was made of wax.",
+        "evidence": "primary"
+      },
+      {
+        "id": "will",
+        "order": 13,
+        "carrier": "veil",
+        "actor": "Narrator",
+        "kind": "report",
+        "locator": "IV.XVII · 29478–29493",
+        "refs": [0],
+        "claim": "An ancestor’s penance became a condition in his will. His heirs must keep the image.",
+        "note": "An ancestor’s penance became a condition in his will. His heirs must keep the image.",
+        "evidence": "primary"
+      },
+      {
+        "id": "suspicion",
+        "order": 14,
+        "carrier": "veil",
+        "actor": "Narrator",
+        "kind": "report",
+        "locator": "IV.XVII · 29495–29512",
+        "refs": [0],
+        "claim": "Emily had taken the figure for Laurentini’s body and blamed Montoni.",
+        "note": "Emily had taken the figure for Laurentini’s body and blamed Montoni.",
+        "evidence": "primary"
+      }
+    ],
+    "witnesses": [
+      {
+        "id": "annette",
+        "name": "Annette",
+        "role": "Carries the light",
+        "note": "She takes the light away when Emily asks her to hold it.",
+        "locator": "II.V · 10309–10320",
+        "refs": [0]
+      },
+      {
+        "id": "barnardine",
+        "name": "Barnardine",
+        "role": "Leads Emily",
+        "note": "He claims Madame Montoni is upstairs and leaves Emily below.",
+        "locator": "III.I · 15499–15543",
+        "refs": [0]
+      },
+      {
+        "id": "emily",
+        "name": "Emily",
+        "role": "Looks and listens",
+        "note": "She recognises the danger of looking a second time, yet draws the curtain.",
+        "locator": "III.I · 15593–15604",
+        "refs": [0]
+      },
+      {
+        "id": "aunt",
+        "name": "Madame Montoni",
+        "role": "Answers her niece",
+        "note": "Her answer disposes of a mistaken identification.",
+        "locator": "III.III · 16306–16317",
+        "refs": [0]
+      },
+      {
+        "id": "narrator",
+        "name": "Narrator",
+        "role": "Returns to each room",
+        "note": "The account of the first sight comes last.",
+        "locator": "IV.XVII · 29461–29512",
+        "refs": [0]
+      }
+    ],
+    "attributions": [
+      {
+        "id": "picture",
+        "carrier": "veil",
+        "label": "The missing picture",
+        "speaker": "Emily",
+        "status": "attested",
+        "note": "Emily’s glance rules out a painting. Radcliffe leaves the material unnamed.",
+        "locator": "II.VI · 11043–11050",
+        "refs": [0]
+      },
+      {
+        "id": "stains",
+        "carrier": "bed",
+        "label": "Blood on the stair",
+        "speaker": "Emily",
+        "status": "conjecture",
+        "note": "Emily sees stains. Whose blood it is, she can only guess.",
+        "locator": "II.X · 14465–14479",
+        "refs": [0]
+      },
+      {
+        "id": "body",
+        "carrier": "curtain",
+        "label": "A face with wounds",
+        "speaker": "Emily",
+        "status": "conjecture",
+        "note": "She expects her aunt before she even moves the curtain.",
+        "locator": "III.I · 15593–15604",
+        "refs": [0]
+      },
+      {
+        "id": "reply",
+        "carrier": "bed",
+        "label": "A living voice",
+        "speaker": "Madame Montoni",
+        "status": "attested",
+        "note": "Her answer rules out one identity. It tells us nothing about the silk.",
+        "locator": "III.III · 16306–16317",
+        "refs": [0]
+      }
+    ]
+  }
+}
