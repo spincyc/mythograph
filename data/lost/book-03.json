@@ -1,0 +1,295 @@
+{
+  "title": "Season 3",
+  "unit": "season",
+  "series": "Lost",
+  "limits": "Only island journeys and the waters close by are shown. Days follow Lostpedia’s reconstruction and episodes follow TVmaze’s split order.",
+  "sources": [
+    "https://www.tvmaze.com/shows/123/lost/episodes",
+    "https://lostpedia.fandom.com/wiki/The_Hydra",
+    "https://lostpedia.fandom.com/wiki/Hydra_Island",
+    "https://lostpedia.fandom.com/wiki/Timeline:December_2004",
+    "https://en.wikipedia.org/wiki/A_Tale_of_Two_Cities_(Lost)",
+    "https://lostpedia.fandom.com/wiki/Pala_Ferry",
+    "https://lostpedia.fandom.com/wiki/Elizabeth_(sailboat)",
+    "https://lostpedia.fandom.com/wiki/Runway",
+    "https://lostpedia.fandom.com/wiki/The_Flame",
+    "https://lostpedia.fandom.com/wiki/Sonar_fence",
+    "https://lostpedia.fandom.com/wiki/Barracks",
+    "https://lostpedia.fandom.com/wiki/Ben%27s_maps",
+    "https://lostpedia.fandom.com/wiki/Beach_camp",
+    "https://lostpedia.fandom.com/wiki/The_Looking_Glass",
+    "https://en.wikipedia.org/wiki/Through_the_Looking_Glass_(Lost)",
+    "https://lostpedia.fandom.com/wiki/Radio_tower",
+    "https://lostpedia.fandom.com/wiki/Bays_and_coves"
+  ],
+  "routes": [
+    {
+      "name": "Out of the cages",
+      "major": true,
+      "time": "S3E6–9",
+      "note": "Alex helps Kate and Sawyer get away. They rescue Karl and cross the water before walking back to camp.",
+      "stops": ["Bear cages", "Room 23", "Outrigger beach", "Hydra Island", "Main shore", "Beach camp"],
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "escape/cages",
+          "place": "Bear cages",
+          "label": "Bear cages",
+          "locator": "S3E1–7",
+          "note": "The Others lock Kate and Sawyer in bear cages. Sawyer learns there are two miles of water between them and home.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "escape/room",
+          "place": "Room 23",
+          "label": "Room 23",
+          "locator": "S3E7",
+          "note": "Alex takes them to Room 23. They pull Karl from the chair facing a flickering screen.",
+          "refs": [1]
+        },
+        {
+          "id": "escape/outrigger",
+          "place": "Outrigger beach",
+          "label": "Outrigger beach",
+          "locator": "S3E7",
+          "note": "Kate and Sawyer take Karl to the shore. Alex has a boat for them.",
+          "refs": [2, 1]
+        },
+        {
+          "id": "escape/hydra",
+          "place": "Hydra Island",
+          "label": "Hydra Island",
+          "locator": "S3E7",
+          "note": "They leave the smaller island in a boat. Kate calls Jack as he operates on Ben.",
+          "refs": [2]
+        },
+        {
+          "id": "escape/shore",
+          "place": "Main shore",
+          "label": "Back across the channel",
+          "locator": "S3E7–9",
+          "note": "The fugitives reach the larger island. Karl goes his own way.",
+          "refs": [2]
+        },
+        {
+          "id": "escape/camp",
+          "place": "Beach camp",
+          "label": "Beach camp",
+          "locator": "S3E9",
+          "note": "Kate and Sawyer reach the beach camp. They still have to get Jack back.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "Jack at the Hydra",
+      "time": "S3E1–7",
+      "note": "Jack tests an underwater door. The Others need him alive to operate on Ben.",
+      "stops": ["Aquarium", "Operating room"],
+      "refs": [0, 1, 4],
+      "visits": [
+        {
+          "id": "hydra/tank",
+          "place": "Aquarium",
+          "label": "Aquarium",
+          "locator": "S3E1",
+          "note": "Jack wakes in an empty tank below sea level. He opens a door and water pours into the passage.",
+          "refs": [1, 4]
+        },
+        {
+          "id": "hydra/op",
+          "place": "Operating room",
+          "label": "Operating room",
+          "locator": "S3E6–7",
+          "note": "Jack cuts into Ben’s back. He halts the operation until Kate and Sawyer get away.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "Sun aboard the Elizabeth",
+      "time": "S3E2",
+      "note": "The crew sails on from the empty camp. The Others take the boat at the pier.",
+      "stops": ["Decoy village", "Pala Ferry"],
+      "refs": [0, 6, 5],
+      "visits": [
+        {
+          "id": "dock/decoy",
+          "place": "Decoy village",
+          "label": "Decoy village",
+          "locator": "S3E2",
+          "note": "Jack has still not appeared. Sayid urges the others to keep looking.",
+          "refs": [5]
+        },
+        {
+          "id": "dock/pala",
+          "place": "Pala Ferry",
+          "label": "Pala Ferry",
+          "locator": "S3E2",
+          "note": "Sayid and Jin wait on shore. Sun shoots one of the boarding party and jumps into the water.",
+          "refs": [5, 6]
+        }
+      ]
+    },
+    {
+      "name": "Sawyer and Kate at work",
+      "time": "S3E2–6",
+      "note": "The prisoners break rocks. They learn much later what they were clearing the ground for.",
+      "stops": ["Bear cages", "Quarry"],
+      "refs": [0, 7, 1],
+      "visits": [
+        {
+          "id": "quarry/cages",
+          "place": "Bear cages",
+          "label": "Bear cages",
+          "locator": "S3E2",
+          "note": "The Others take the pair out to work. Their cages stand opposite one another.",
+          "refs": [1]
+        },
+        {
+          "id": "quarry/quarry",
+          "place": "Quarry",
+          "label": "Quarry",
+          "locator": "S3E2",
+          "note": "Sawyer and Kate break and haul stones here. Part of this clearing becomes a runway.",
+          "refs": [7]
+        }
+      ]
+    },
+    {
+      "name": "Kate, Locke and Sayid",
+      "major": true,
+      "time": "S3E10–13 · Days 77–80",
+      "note": "Rousseau joins the search for Jack. A cowbell leads the walkers to the Flame, and a map takes them to a fence.",
+      "stops": ["Beach camp", "The Flame", "The fence", "Barracks"],
+      "refs": [0, 3, 8, 10],
+      "visits": [
+        {
+          "id": "flame/camp",
+          "place": "Beach camp",
+          "label": "Beach camp",
+          "locator": "S3E10",
+          "note": "Kate asks Sayid and Locke to help her. They need to find the Others before they can rescue Jack.",
+          "refs": [3]
+        },
+        {
+          "id": "flame/flame",
+          "place": "The Flame",
+          "label": "The Flame",
+          "locator": "S3E11",
+          "note": "Sayid reports two days on a bearing of 305°. The cable map puts the farmhouse northeast of the Barracks.",
+          "refs": [8, 3]
+        },
+        {
+          "id": "flame/fence",
+          "place": "The fence",
+          "label": "The fence",
+          "locator": "S3E12",
+          "note": "The pylons can kill at full power. After Locke pushes Mikhail through, the others climb over on a tree trunk.",
+          "refs": [9, 3]
+        },
+        {
+          "id": "flame/barracks",
+          "place": "Barracks",
+          "label": "Barracks",
+          "locator": "S3E12–13",
+          "note": "The team finds Jack playing football among the yellow houses. The village stands directly north of the Pearl.",
+          "refs": [10, 11]
+        }
+      ]
+    },
+    {
+      "name": "Charlie’s last dive",
+      "major": true,
+      "time": "S3E21–23",
+      "note": "Charlie and Desmond take an outrigger to the cable. Charlie dives to stop the jamming signal.",
+      "stops": ["Tents and kitchen", "Beach camp", "Cable beach", "The Looking Glass"],
+      "refs": [0, 13, 14],
+      "visits": [
+        {
+          "id": "dive/moved",
+          "place": "Tents and kitchen",
+          "label": "Tents and kitchen",
+          "locator": "S3E21",
+          "note": "Tents stand farther up the beach by a kitchen stocked from the Swan. Charlie says goodbye to Claire.",
+          "refs": [12, 3]
+        },
+        {
+          "id": "dive/camp",
+          "place": "Beach camp",
+          "label": "Beach camp",
+          "locator": "S3E21",
+          "note": "Charlie leaves his ring behind. He takes the boat with Desmond.",
+          "refs": [3]
+        },
+        {
+          "id": "dive/cable",
+          "place": "Cable beach",
+          "label": "Cable beach",
+          "locator": "S3E21",
+          "note": "The cable gives away the station’s position. Charlie knocks Desmond out to keep him from taking his place.",
+          "refs": [13]
+        },
+        {
+          "id": "dive/glass",
+          "place": "The Looking Glass",
+          "label": "The Looking Glass",
+          "locator": "S3E21–23",
+          "note": "Charlie surfaces inside a working station. He gets a warning to Desmond before the control room fills with water.",
+          "refs": [14, 13]
+        }
+      ]
+    },
+    {
+      "name": "Forty people to the tower",
+      "major": true,
+      "time": "S3E22–23 · Days 90 and 91",
+      "note": "Jack leads most of the camp inland. They need to turn off the old distress call before they can reach the ship.",
+      "stops": ["Beach camp", "Radio tower"],
+      "refs": [0, 15, 3, 14],
+      "visits": [
+        {
+          "id": "tower/camp",
+          "place": "Beach camp",
+          "label": "Beach camp",
+          "locator": "S3E22",
+          "note": "Three shooters stay behind. Jack and Rousseau take the others up into the western hills.",
+          "refs": [3]
+        },
+        {
+          "id": "tower/tower",
+          "place": "Radio tower",
+          "label": "Radio tower",
+          "locator": "S3E23",
+          "note": "Rousseau switches off her own message at the end of a day’s hike. Jack reaches the freighter.",
+          "refs": [15, 14]
+        }
+      ]
+    },
+    {
+      "name": "Locke and the submarine",
+      "time": "S3E13",
+      "note": "Locke slips away from the others. He wants to stop Jack from leaving.",
+      "stops": ["Barracks", "Barracks dock"],
+      "refs": [0, 3, 10],
+      "visits": [
+        {
+          "id": "submarine/barracks",
+          "place": "Barracks",
+          "label": "Barracks",
+          "locator": "S3E13",
+          "note": "Locke takes Alex with him from Ben’s house. He needs someone who knows the way down to the water.",
+          "refs": [3]
+        },
+        {
+          "id": "submarine/dock",
+          "place": "Barracks dock",
+          "label": "Barracks dock",
+          "locator": "S3E13",
+          "note": "A submarine lies alongside a short pier in the Bay of Crabs. Locke blows it up.",
+          "refs": [10, 16, 3]
+        }
+      ]
+    }
+  ]
+}

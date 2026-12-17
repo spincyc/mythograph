@@ -1,0 +1,190 @@
+{
+  "title": "Season 6",
+  "unit": "season",
+  "series": "Lost",
+  "limits": "Only island journeys and the waters close by are shown. Days follow Lostpedia’s reconstruction and episodes follow TVmaze’s split order.",
+  "sources": [
+    "https://www.tvmaze.com/shows/123/lost/episodes",
+    "https://lostpedia.fandom.com/wiki/The_Swan",
+    "https://lostpedia.fandom.com/wiki/Timeline:Post-Return",
+    "https://lostpedia.fandom.com/wiki/The_Temple",
+    "https://lostpedia.fandom.com/wiki/Timeline:Time_shifts",
+    "https://lostpedia.fandom.com/wiki/The_Heart_of_the_Island",
+    "https://lostpedia.fandom.com/wiki/Cliffside_cave",
+    "https://en.wikipedia.org/wiki/The_End_(Lost)",
+    "https://lostpedia.fandom.com/wiki/Caves",
+    "https://lostpedia.fandom.com/wiki/The_Lighthouse",
+    "https://lostpedia.fandom.com/wiki/Man_in_Black%27s_camp",
+    "https://lostpedia.fandom.com/wiki/Wells",
+    "https://lostpedia.fandom.com/wiki/Graves"
+  ],
+  "routes": [
+    {
+      "name": "Sayid carried",
+      "major": true,
+      "time": "S6E1–2",
+      "note": "Hurley wants to save Sayid. He leads his friends through the opening where the French team lost Montand.",
+      "stops": ["The Swan", "Hole in the wall", "The Temple"],
+      "refs": [0, 3, 2],
+      "visits": [
+        {
+          "id": "temple/swan",
+          "place": "The Swan",
+          "label": "The Swan",
+          "locator": "S6E1",
+          "note": "The travellers wake near the wrecked station in 2007. Sayid is dying of a gunshot wound.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "temple/hole",
+          "place": "Hole in the wall",
+          "label": "Hole in the wall",
+          "locator": "S5E5, S6E1–2",
+          "note": "The party carries Sayid under the wall. Montand lost an arm here in 1988.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "temple/temple",
+          "place": "The Temple",
+          "label": "The Temple",
+          "locator": "S6E2",
+          "note": "The Others hold Sayid underwater in the spring. After they pronounce him dead he sits up.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "Jack, the last walk",
+      "major": true,
+      "time": "S6E16–18",
+      "note": "Jack follows Jacob’s directions past the bamboo. He returns to the light a second time with a knife wound.",
+      "stops": ["Beach camp", "Hidden stream", "Cliff cave", "Hidden stream", "The Heart", "Bamboo grove"],
+      "refs": [0, 7, 5, 2],
+      "visits": [
+        {
+          "id": "last/camp",
+          "place": "Beach camp",
+          "label": "Beach camp",
+          "locator": "S6E16",
+          "note": "After losing friends on the submarine, Jack leaves the shore. At a fire in the jungle he accepts Jacob’s task.",
+          "refs": [2]
+        },
+        {
+          "id": "last/source",
+          "place": "Hidden stream",
+          "label": "Hidden stream",
+          "locator": "S6E16–17",
+          "note": "Jack can finally find the hidden stream. Desmond goes down into the light and removes the stone.",
+          "refs": [5]
+        },
+        {
+          "id": "last/cliff",
+          "place": "Cliff cave",
+          "label": "Cliff cave",
+          "locator": "S6E17–18",
+          "note": "Jack catches his enemy above the cave. Kate fires and Jack kicks him over the edge.",
+          "refs": [6, 7]
+        },
+        {
+          "id": "last/source-return",
+          "place": "Hidden stream",
+          "label": "Hidden stream",
+          "locator": "S6E18",
+          "note": "Jack returns to the stream with Hurley and Ben. Hurley accepts the task of protecting the island.",
+          "refs": [7]
+        },
+        {
+          "id": "last/heart",
+          "place": "The Heart",
+          "label": "The Heart",
+          "locator": "S6E18",
+          "note": "The enlarged view shows where the stream runs into the light. Jack goes down to save Desmond and puts the stone back.",
+          "refs": [7, 5]
+        },
+        {
+          "id": "last/bamboo",
+          "place": "Bamboo grove",
+          "label": "Bamboo grove",
+          "locator": "S6E18",
+          "note": "Jack wakes by the creek and makes it back to the bamboo. Vincent lies beside him as the plane flies over.",
+          "refs": [7, 2]
+        }
+      ]
+    },
+    {
+      "name": "Jack and Hurley",
+      "time": "S6E5",
+      "note": "Hurley leads Jack past the place they once lived. Beyond it a staircase climbs to a set of mirrors.",
+      "stops": ["The caves", "Lighthouse"],
+      "refs": [0, 9, 8],
+      "visits": [
+        {
+          "id": "mirror/caves",
+          "place": "The caves",
+          "label": "The caves",
+          "locator": "S6E5",
+          "note": "Jack finds his father’s broken coffin again. The two skeletons lie side by side.",
+          "refs": [8]
+        },
+        {
+          "id": "mirror/light",
+          "place": "Lighthouse",
+          "label": "Lighthouse",
+          "locator": "S6E5",
+          "note": "Jack sees his childhood home in a mirror above the sea. He smashes the glass.",
+          "refs": [9]
+        }
+      ]
+    },
+    {
+      "name": "The Man in Black and Desmond",
+      "time": "S6E12",
+      "note": "The Man in Black wants to know what Widmore has done to Desmond. He leads him away from camp.",
+      "stops": ["Man in Black’s camp", "Second well"],
+      "refs": [0, 11, 10],
+      "visits": [
+        {
+          "id": "well/mib",
+          "place": "Man in Black’s camp",
+          "label": "Man in Black’s camp",
+          "locator": "S6E12–13",
+          "note": "The Man in Black gathers his followers on the east coast. Sayid brings him Desmond.",
+          "refs": [10, 2]
+        },
+        {
+          "id": "well/well",
+          "place": "Second well",
+          "label": "Second well",
+          "locator": "S6E12",
+          "note": "South of camp the Man in Black shows Desmond an old well. He pushes him in.",
+          "refs": [11]
+        }
+      ]
+    },
+    {
+      "name": "Hurley visits Libby",
+      "time": "S6E12",
+      "note": "Hurley speaks to Libby at her grave. Ilana tells him about her plan to blow up the plane.",
+      "stops": ["Tents and kitchen", "Graves"],
+      "refs": [0, 2, 12],
+      "visits": [
+        {
+          "id": "libby/moved",
+          "place": "Tents and kitchen",
+          "label": "Tents and kitchen",
+          "locator": "S6E12",
+          "note": "Ilana’s party has returned to the beach. Hurley goes to visit Libby.",
+          "refs": [2]
+        },
+        {
+          "id": "libby/graves",
+          "place": "Graves",
+          "label": "Graves",
+          "locator": "S6E12",
+          "note": "Hurley wishes Libby would appear to him. Ilana comes instead.",
+          "refs": [2, 12]
+        }
+      ]
+    }
+  ]
+}

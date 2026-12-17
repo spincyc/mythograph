@@ -1,0 +1,173 @@
+{
+  "title": "Season 5",
+  "unit": "season",
+  "series": "Lost",
+  "limits": "Only island journeys and the waters close by are shown. Days follow Lostpedia’s reconstruction and episodes follow TVmaze’s split order.",
+  "sources": [
+    "https://www.tvmaze.com/shows/123/lost/episodes",
+    "https://lostpedia.fandom.com/wiki/Timeline:Time_shifts",
+    "https://lostpedia.fandom.com/wiki/Jughead_(bomb)",
+    "https://lostpedia.fandom.com/wiki/Bays_and_coves",
+    "https://lostpedia.fandom.com/wiki/Wells",
+    "https://lostpedia.fandom.com/wiki/Barracks",
+    "https://lostpedia.fandom.com/wiki/Runway",
+    "https://lostpedia.fandom.com/wiki/Timeline:Post-Return",
+    "https://lostpedia.fandom.com/wiki/The_Hydra",
+    "https://lostpedia.fandom.com/wiki/Hydra_Island",
+    "https://lostpedia.fandom.com/wiki/The_Temple",
+    "https://en.wikipedia.org/wiki/The_Incident_(Lost)",
+    "https://lostpedia.fandom.com/wiki/Statue_of_Taweret",
+    "https://lostpedia.fandom.com/wiki/The_Swan"
+  ],
+  "routes": [
+    {
+      "name": "Skipping through time",
+      "major": true,
+      "time": "S5E2–8 · 1954 to 1974, by way of 2004 and 1988",
+      "note": "The beach changes around the travellers. Locke finds a well where the greenhouse stood and goes down alone. His friends stay behind.",
+      "stops": ["Beach camp", "Hostiles’ camp", "Beach camp", "French camp", "The Orchid", "Barracks"],
+      "refs": [0, 1, 4],
+      "visits": [
+        {
+          "id": "time/camp",
+          "place": "Beach camp",
+          "label": "Beach camp",
+          "locator": "S5E2 · 1954",
+          "note": "The travellers try to make a fire on the beach. Flaming arrows drive them into the trees.",
+          "refs": [1]
+        },
+        {
+          "id": "time/host",
+          "place": "Hostiles’ camp",
+          "label": "Hostiles’ camp",
+          "locator": "S5E3 · 1954",
+          "note": "Richard meets the strangers at a camp near a creek. Daniel examines Jughead and tells Ellie to bury it.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "time/camp-return",
+          "place": "Beach camp",
+          "label": "Beach camp",
+          "locator": "S5E4 · 2007 or later",
+          "note": "The survivors find their tents abandoned. An Ajira bottle lies in one of two outriggers.",
+          "refs": [1]
+        },
+        {
+          "id": "time/french",
+          "place": "French camp",
+          "label": "French camp",
+          "locator": "S5E4 · 1988",
+          "note": "The outrigger comes through a storm. A piece of wreckage on the shore carries French writing.",
+          "refs": [1, 3]
+        },
+        {
+          "id": "time/orchid",
+          "place": "The Orchid",
+          "label": "The Orchid",
+          "locator": "S5E5 · Before 1974",
+          "note": "One flash takes away the greenhouse. Locke descends by rope and the next flash takes away the well.",
+          "refs": [1, 4]
+        },
+        {
+          "id": "time/barracks",
+          "place": "Barracks",
+          "label": "Barracks",
+          "locator": "S5E8 · 1974",
+          "note": "Sawyer calls himself LaFleur. He talks his way into a temporary stay that lasts three years.",
+          "refs": [1, 5]
+        }
+      ]
+    },
+    {
+      "name": "The other plane",
+      "major": true,
+      "time": "S5E7–17 · 2007",
+      "note": "Frank brings Flight 316 down on Hydra. Ben crosses to the larger island with a man who looks like Locke.",
+      "stops": ["Runway", "Outrigger beach", "Hydra Island", "Barracks dock", "Barracks", "Hole in the wall", "The statue"],
+      "refs": [0, 7, 6, 11],
+      "visits": [
+        {
+          "id": "ajira/strip",
+          "place": "Runway",
+          "label": "Runway",
+          "locator": "S5E9 · 2007",
+          "note": "Frank barely stops the plane before the trees. Jack, Kate, Hurley and Sayid have vanished.",
+          "refs": [6, 7]
+        },
+        {
+          "id": "ajira/outrigger",
+          "place": "Outrigger beach",
+          "label": "Outrigger beach",
+          "locator": "S5E12 · 2007",
+          "note": "Ben takes an outrigger with the man in Locke’s shape. Sun and Frank have already left.",
+          "refs": [7, 8]
+        },
+        {
+          "id": "ajira/hydra",
+          "place": "Hydra Island",
+          "label": "Hydra Island",
+          "locator": "S5E12 · 2007",
+          "note": "The two men paddle away from Hydra. They head for the old submarine dock.",
+          "refs": [7, 9]
+        },
+        {
+          "id": "ajira/dock",
+          "place": "Barracks dock",
+          "label": "Barracks dock",
+          "locator": "S5E12 · 2007",
+          "note": "The men land on the main island. Ben follows his companion inland.",
+          "refs": [7, 5]
+        },
+        {
+          "id": "ajira/barracks",
+          "place": "Barracks",
+          "label": "Barracks",
+          "locator": "S5E12 · 2007",
+          "note": "Sun waits at Ben’s house. Ben tries to summon the monster.",
+          "refs": [7, 5]
+        },
+        {
+          "id": "ajira/hole",
+          "place": "Hole in the wall",
+          "label": "Hole in the wall",
+          "locator": "S5E12 · 2007",
+          "note": "Ben goes below the wall to face judgment. The smoke shows him his daughter Alex.",
+          "refs": [10, 7]
+        },
+        {
+          "id": "ajira/foot",
+          "place": "The statue",
+          "label": "The statue",
+          "locator": "S5E16–17 · 2007",
+          "note": "Ben follows the impostor inside the foot. Outside, Ilana shows the others Locke’s body.",
+          "refs": [11, 12]
+        }
+      ]
+    },
+    {
+      "name": "The new recruits",
+      "time": "S5E9–17 · 1977",
+      "note": "Sawyer finds work for three of his friends. Their time with DHARMA ends at the drilling site.",
+      "stops": ["Barracks", "The Swan"],
+      "refs": [0, 7, 11],
+      "visits": [
+        {
+          "id": "recruits/barracks",
+          "place": "Barracks",
+          "label": "Barracks",
+          "locator": "S5E9 · 1977",
+          "note": "Jack, Kate and Hurley pose for the photograph Sun will see thirty years later. Sayid is held apart.",
+          "refs": [7, 5]
+        },
+        {
+          "id": "recruits/swan",
+          "place": "The Swan",
+          "label": "The Swan",
+          "locator": "S5E17 · 1977",
+          "note": "Jack drops the bomb core down the drill shaft. Metal starts sliding toward the hole.",
+          "refs": [11, 13]
+        }
+      ]
+    }
+  ]
+}

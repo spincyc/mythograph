@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 398 have something drawn for them in the library: 310 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 296 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 404 have something drawn for them in the library: 316 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 290 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -386,12 +386,12 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Lost · Season 1 | Jeffrey Lieber, J. J. Abrams and Damon Lindelof | — | — | [Record](../data/works/media.json#L3) · [Evidence](readings/media.md#reading-418) · [Data](../data/plates/media.json) |
-| Lost · Season 2 | Jeffrey Lieber, J. J. Abrams and Damon Lindelof | — | — | [Record](../data/works/media.json#L20) · [Evidence](readings/media.md#reading-419) · [Data](../data/plates/media.json) |
-| Lost · Season 3 | Jeffrey Lieber, J. J. Abrams and Damon Lindelof | — | — | [Record](../data/works/media.json#L37) · [Evidence](readings/media.md#reading-420) · [Data](../data/plates/media.json) |
-| Lost · Season 4 | Jeffrey Lieber, J. J. Abrams and Damon Lindelof | — | — | [Record](../data/works/media.json#L54) · [Evidence](readings/media.md#reading-421) · [Data](../data/plates/media.json) |
-| Lost · Season 5 | Jeffrey Lieber, J. J. Abrams and Damon Lindelof | — | — | [Record](../data/works/media.json#L72) · [Evidence](readings/media.md#reading-422) · [Data](../data/plates/media.json) |
-| Lost · Season 6 | Jeffrey Lieber, J. J. Abrams and Damon Lindelof | — | — | [Record](../data/works/media.json#L89) · [Evidence](readings/media.md#reading-423) · [Data](../data/plates/media.json) |
+| Lost · Season 1 | Jeffrey Lieber, J. J. Abrams and Damon Lindelof | [Atlas](https://spincyc.github.io/mythograph/#work/lost-season-1) | — | [Record](../data/works/media.json#L3) · [Evidence](readings/media.md#reading-418) · [Data](../data/plates/media.json) |
+| Lost · Season 2 | Jeffrey Lieber, J. J. Abrams and Damon Lindelof | [Atlas](https://spincyc.github.io/mythograph/#work/lost-season-2) | — | [Record](../data/works/media.json#L20) · [Evidence](readings/media.md#reading-419) · [Data](../data/plates/media.json) |
+| Lost · Season 3 | Jeffrey Lieber, J. J. Abrams and Damon Lindelof | [Atlas](https://spincyc.github.io/mythograph/#work/lost-season-3) | — | [Record](../data/works/media.json#L37) · [Evidence](readings/media.md#reading-420) · [Data](../data/plates/media.json) |
+| Lost · Season 4 | Jeffrey Lieber, J. J. Abrams and Damon Lindelof | [Atlas](https://spincyc.github.io/mythograph/#work/lost-season-4) | — | [Record](../data/works/media.json#L54) · [Evidence](readings/media.md#reading-421) · [Data](../data/plates/media.json) |
+| Lost · Season 5 | Jeffrey Lieber, J. J. Abrams and Damon Lindelof | [Atlas](https://spincyc.github.io/mythograph/#work/lost-season-5) | — | [Record](../data/works/media.json#L72) · [Evidence](readings/media.md#reading-422) · [Data](../data/plates/media.json) |
+| Lost · Season 6 | Jeffrey Lieber, J. J. Abrams and Damon Lindelof | [Atlas](https://spincyc.github.io/mythograph/#work/lost-season-6) | — | [Record](../data/works/media.json#L89) · [Evidence](readings/media.md#reading-423) · [Data](../data/plates/media.json) |
 | Return of the Obra Dinn | Lucas Pope | [Atlas](https://spincyc.github.io/mythograph/#work/return-of-the-obra-dinn) | — | [Record](../data/works/media.json#L107) · [Evidence](readings/media.md#reading-424) · [Data](../data/plates/media.json) |
 | Outer Wilds | Mobius Digital | — | — | [Record](../data/works/media.json#L124) · [Evidence](readings/media.md#reading-425) · [Data](../data/plates/media.json) |
 | Rashomon | Akira Kurosawa and Shinobu Hashimoto | [Atlas](https://spincyc.github.io/mythograph/#work/rashomon) | — | [Record](../data/works/media.json#L142) · [Evidence](readings/media.md#reading-426) · [Data](../data/plates/media.json) |

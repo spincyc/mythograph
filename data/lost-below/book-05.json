@@ -1,0 +1,156 @@
+{
+  "title": "Season 5",
+  "unit": "season",
+  "series": "Lost",
+  "limits": "Several dates share each room. The order follows TVmaze’s split episodes.",
+  "sources": [
+    "https://www.tvmaze.com/shows/123/lost/episodes",
+    "https://lostpedia.fandom.com/wiki/Wells",
+    "https://lostpedia.fandom.com/wiki/Timeline:Time_shifts",
+    "https://lostpedia.fandom.com/wiki/Frozen_wheel",
+    "https://en.wikipedia.org/wiki/The_Incident_(Lost)",
+    "https://lostpedia.fandom.com/wiki/The_Swan",
+    "https://lostpedia.fandom.com/wiki/The_Tunnels",
+    "https://lostpedia.fandom.com/wiki/Jughead_(bomb)",
+    "https://lostpedia.fandom.com/wiki/The_Temple",
+    "https://lostpedia.fandom.com/wiki/Timeline:Post-Return",
+    "https://lostpedia.fandom.com/wiki/Statue_of_Taweret"
+  ],
+  "routes": [
+    {
+      "name": "Locke, down the well",
+      "major": true,
+      "time": "S5E5 · Before 1974",
+      "note": "The greenhouse disappears. A much older entrance can still take Locke to the wheel.",
+      "stops": ["The well", "Locke", "Frozen wheel"],
+      "refs": [0, 1, 3, 2],
+      "visits": [
+        {
+          "id": "well/well",
+          "place": "The well",
+          "label": "The well",
+          "locator": "S5E5 · Before 1974",
+          "note": "Locke goes down a rope. Sawyer is holding the other end when a flash leaves him standing over solid ground.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "well/falling",
+          "place": "Locke",
+          "label": "Locke",
+          "locator": "S5E5 · Before 1974",
+          "note": "Locke falls and breaks his leg. Christian tells him to put the wheel back in place.",
+          "refs": [3]
+        },
+        {
+          "id": "well/wheel",
+          "place": "Frozen wheel",
+          "label": "Frozen wheel",
+          "locator": "S5E5 · Before 1974",
+          "note": "The wheel has slipped off its axis. Locke pushes it back and the jumps through time stop.",
+          "refs": [3, 2]
+        }
+      ]
+    },
+    {
+      "name": "Juliet, down the shaft",
+      "major": true,
+      "time": "S5E16–17 · 1977",
+      "note": "The drill reaches a pocket of energy. Everything metal slides toward the hole, including the chains tangled around Juliet.",
+      "stops": ["The rig · 1977", "Juliet"],
+      "refs": [0, 5, 4],
+      "visits": [
+        {
+          "id": "juliet/rig",
+          "place": "The rig · 1977",
+          "label": "The rig · 1977",
+          "locator": "S5E17 · 1977",
+          "note": "Sawyer catches Juliet’s hand. She slips from his grasp and falls into the shaft.",
+          "refs": [4, 5]
+        },
+        {
+          "id": "juliet/fall",
+          "place": "Juliet",
+          "label": "Juliet",
+          "locator": "S5E17 · 1977",
+          "note": "Juliet opens her eyes beside the bomb core. She hits it with a rock until everything turns white.",
+          "refs": [4, 5]
+        }
+      ]
+    },
+    {
+      "name": "Jack and Sayid, to the Swan",
+      "time": "S5E15–17 · 1977",
+      "note": "The bomb that Daniel inspected in 1954 lies in a tunnel under the Barracks. Jack wants to change the future.",
+      "stops": ["Jughead", "The rig · 1977"],
+      "refs": [0, 6, 7, 4],
+      "visits": [
+        {
+          "id": "jughead/bomb",
+          "place": "Jughead",
+          "label": "Jughead",
+          "locator": "S5E15–16 · 1977",
+          "note": "The Others hide Jughead below the Barracks. Sayid separates the core for the journey to the drill.",
+          "refs": [6, 7]
+        },
+        {
+          "id": "jughead/rig",
+          "place": "The rig · 1977",
+          "label": "The rig · 1977",
+          "locator": "S5E17 · 1977",
+          "note": "Jack drops the core down the shaft. The explosion he expects never comes while he waits by the rig.",
+          "refs": [4]
+        }
+      ]
+    },
+    {
+      "name": "Ben faces judgment",
+      "time": "S5E12 · 2007",
+      "note": "Ben goes under the Temple wall. The smoke shows him memories of Alex.",
+      "stops": ["The broken floor", "Ben faces the smoke"],
+      "refs": [0, 8, 9],
+      "visits": [
+        {
+          "id": "judgment/tunnel",
+          "place": "The broken floor",
+          "label": "The broken floor",
+          "locator": "S5E12 · 2007",
+          "note": "Ben walks ahead through the tunnels. The floor gives way under him.",
+          "refs": [8]
+        },
+        {
+          "id": "judgment/judge",
+          "place": "Ben faces the smoke",
+          "label": "Ben faces the smoke",
+          "locator": "S5E12 · 2007",
+          "note": "Ben faces a carving of a jackal-headed god and the monster. Smoke rises through the holes in a stone slab.",
+          "refs": [8]
+        }
+      ]
+    },
+    {
+      "name": "Ben and the false Locke",
+      "time": "S5E16–17 · 2007",
+      "note": "The man wearing Locke’s face takes Ben to Jacob. The real Locke lies dead outside.",
+      "stops": ["The statue", "Jacob’s room"],
+      "refs": [0, 10, 4],
+      "visits": [
+        {
+          "id": "statue/statue",
+          "place": "The statue",
+          "label": "The statue",
+          "locator": "S5E16–17 · 2007",
+          "note": "All that remains of the statue is one foot. Richard opens the entrance in its base.",
+          "refs": [10, 4]
+        },
+        {
+          "id": "statue/chamber",
+          "place": "Jacob’s room",
+          "label": "Jacob’s room",
+          "locator": "S5E16–17 · 2007",
+          "note": "Jacob weaves here by the fire. Ben comes in with a knife and kills him.",
+          "refs": [10, 4]
+        }
+      ]
+    }
+  ]
+}

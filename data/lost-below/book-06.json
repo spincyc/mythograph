@@ -1,0 +1,108 @@
+{
+  "title": "Season 6",
+  "unit": "season",
+  "series": "Lost",
+  "limits": "Several dates share each room. The order follows TVmaze’s split episodes.",
+  "sources": [
+    "https://www.tvmaze.com/shows/123/lost/episodes",
+    "https://lostpedia.fandom.com/wiki/The_Heart_of_the_Island",
+    "https://en.wikipedia.org/wiki/The_End_(Lost)",
+    "https://lostpedia.fandom.com/wiki/Caves",
+    "https://lostpedia.fandom.com/wiki/Cliffside_cave",
+    "https://lostpedia.fandom.com/wiki/Timeline:Post-Return"
+  ],
+  "routes": [
+    {
+      "name": "Jack, to the cork",
+      "major": true,
+      "time": "S6E17–18",
+      "note": "Jack hands his task to Hurley. He goes down into the cavern and sends Desmond up on the rope.",
+      "stops": ["The hidden stream", "Hurley and Ben", "The Heart", "The cork"],
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "jack/stream",
+          "place": "The hidden stream",
+          "label": "The hidden stream",
+          "locator": "S6E17",
+          "note": "Water runs into a cave past the bamboo grove. Desmond pulls the stone out and the light dies.",
+          "refs": [1]
+        },
+        {
+          "id": "jack/rope",
+          "place": "Hurley and Ben",
+          "label": "Hurley and Ben",
+          "locator": "S6E18",
+          "note": "After the fight on the cliff, Jack returns to the cave. Hurley and Ben lower him inside.",
+          "refs": [2, 1]
+        },
+        {
+          "id": "jack/pool",
+          "place": "The Heart",
+          "label": "The Heart",
+          "locator": "S6E18",
+          "note": "Below the waterfall Jack finds Desmond by the dry pool. Stone channels end at the rim.",
+          "refs": [1]
+        },
+        {
+          "id": "jack/cork",
+          "place": "The cork",
+          "label": "The cork",
+          "locator": "S6E18",
+          "note": "Jack pushes the carved stone back. Water flows again and the pool fills with light.",
+          "refs": [2, 1]
+        }
+      ]
+    },
+    {
+      "name": "Jacob and his brother",
+      "time": "S6E15",
+      "note": "After his brother kills Mother, Jacob carries him to the stream. He cannot undo what follows.",
+      "stops": ["The hidden stream", "Adam and Eve"],
+      "refs": [0, 1, 3],
+      "visits": [
+        {
+          "id": "brothers/stream",
+          "place": "The hidden stream",
+          "label": "The hidden stream",
+          "locator": "S6E15",
+          "note": "Jacob throws his brother into the light. Black smoke pours out of the cave.",
+          "refs": [1]
+        },
+        {
+          "id": "brothers/dead",
+          "place": "Adam and Eve",
+          "label": "Adam and Eve",
+          "locator": "S6E15",
+          "note": "Jacob lays his brother beside their adoptive mother. These are the two skeletons Jack and Kate find centuries later.",
+          "refs": [3, 1]
+        }
+      ]
+    },
+    {
+      "name": "Sawyer on the ladders",
+      "time": "S6E4",
+      "note": "The Man in Black takes Sawyer down the cliff. He wants to show him why Jacob brought him to the island.",
+      "stops": ["Rope ladder", "Cliff cave"],
+      "refs": [0, 4, 5],
+      "visits": [
+        {
+          "id": "sawyer/ladder",
+          "label": "Rope ladder",
+          "place": "Rope ladder",
+          "locator": "S6E4",
+          "note": "The ladders hang down the cliff. Sawyer nearly falls on the way to the cave.",
+          "refs": [4]
+        },
+        {
+          "id": "sawyer/scales",
+          "place": "Cliff cave",
+          "label": "Cliff cave",
+          "locator": "S6E4",
+          "note": "Names and numbers cover the ceiling. The Man in Black throws the white stone from the scales into the sea.",
+          "refs": [4]
+        }
+      ]
+    }
+  ]
+}

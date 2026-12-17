@@ -1,0 +1,226 @@
+{
+  "title": "Season 1",
+  "unit": "season",
+  "series": "Lost",
+  "limits": "Only island journeys and the waters close by are shown. Days follow Lostpedia’s reconstruction and episodes follow TVmaze’s split order.",
+  "sources": [
+    "https://www.tvmaze.com/shows/123/lost/episodes",
+    "https://lostpedia.fandom.com/wiki/Timeline:September_2004",
+    "https://lostpedia.fandom.com/wiki/Flight_815_pieces",
+    "https://lostpedia.fandom.com/wiki/Beach_camp",
+    "https://lostpedia.fandom.com/wiki/Caves",
+    "https://lostpedia.fandom.com/wiki/Golf_course",
+    "https://lostpedia.fandom.com/wiki/Timeline:October_2004",
+    "https://lostpedia.fandom.com/wiki/The_Looking_Glass",
+    "https://lostpedia.fandom.com/wiki/Timeline:November_2004",
+    "https://lostpedia.fandom.com/wiki/Black_Rock",
+    "https://en.wikipedia.org/wiki/Exodus_(Lost)",
+    "https://lostpedia.fandom.com/wiki/The_Hatch",
+    "https://lostpedia.fandom.com/wiki/The_Swan",
+    "https://lostpedia.fandom.com/wiki/Rafts"
+  ],
+  "routes": [
+    {
+      "name": "Jack wakes",
+      "major": true,
+      "time": "S1E1 · Day 1",
+      "note": "Jack runs through the bamboo. The noise he hears beyond the trees comes from the engine still turning on the beach.",
+      "stops": ["Bamboo grove", "First camp"],
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "jack/bamboo",
+          "place": "Bamboo grove",
+          "label": "Bamboo grove",
+          "locator": "S1E1",
+          "note": "Jack opens his eyes in a bamboo grove. A dog runs past him.",
+          "refs": [1]
+        },
+        {
+          "id": "jack/wreck",
+          "place": "First camp",
+          "label": "First camp",
+          "locator": "S1E1",
+          "note": "The middle of Flight 815 lies torn open on the sand. Jack starts pulling people clear.",
+          "refs": [2, 3]
+        }
+      ]
+    },
+    {
+      "name": "Jack, Kate and Charlie",
+      "time": "S1E1 · Day 1",
+      "note": "Three survivors walk inland for the radio. The pilot tells them how far off course the plane was.",
+      "stops": ["Beach camp", "Cockpit", "Flight deck"],
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "radio/camp",
+          "place": "Beach camp",
+          "label": "Beach camp",
+          "locator": "S1E1",
+          "note": "The survivors of the middle section make camp on the southwest shore. The beach narrows as the tide rises.",
+          "refs": [3]
+        },
+        {
+          "id": "radio/cock",
+          "place": "Cockpit",
+          "label": "Cockpit",
+          "locator": "S1E1",
+          "note": "The nose lands among the trees. The monster takes the pilot through the window.",
+          "refs": [2, 1]
+        },
+        {
+          "id": "radio/nose",
+          "place": "Flight deck",
+          "label": "Flight deck",
+          "locator": "S1E1",
+          "note": "Jack and Kate find a transceiver on the flight deck. Charlie runs from the wreck with them.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "Jack, fresh water",
+      "time": "S1E5–9",
+      "note": "Jack finds fresh water. He wants people to move inland, but some fear missing a rescue ship.",
+      "stops": ["First camp", "The caves", "Golf course"],
+      "refs": [0, 4, 5],
+      "visits": [
+        {
+          "id": "water/wreck",
+          "place": "First camp",
+          "label": "First camp",
+          "locator": "S1E5",
+          "note": "Drinking water runs short at the first camp. Jack keeps seeing his dead father.",
+          "refs": [1]
+        },
+        {
+          "id": "water/caves",
+          "place": "The caves",
+          "label": "The caves",
+          "locator": "S1E5–6",
+          "note": "A mile inland Jack finds running water and his father’s empty coffin. Some survivors move here.",
+          "refs": [4]
+        },
+        {
+          "id": "water/golf",
+          "place": "Golf course",
+          "label": "Golf course",
+          "locator": "S1E9",
+          "note": "Hurley lays out two holes on a hill. Sawyer bets on Jack’s putt.",
+          "refs": [5]
+        }
+      ]
+    },
+    {
+      "name": "Sayid follows the cable",
+      "major": true,
+      "time": "S1E8–10 · Days 10–16",
+      "note": "Sayid leaves to map the coast. He finds the cable on day twelve and escapes from Danielle the next day. He gets back to the caves on day sixteen.",
+      "stops": ["Beach camp", "Cable beach", "Rousseau’s camp", "The caves"],
+      "refs": [0, 6, 7],
+      "visits": [
+        {
+          "id": "sayid/camp",
+          "place": "Beach camp",
+          "label": "Beach camp",
+          "locator": "S1E8",
+          "note": "Sayid has tortured Sawyer for medicine. Ashamed, he sets off alone.",
+          "refs": [6]
+        },
+        {
+          "id": "sayid/cable",
+          "place": "Cable beach",
+          "label": "Cable beach",
+          "locator": "S1E9",
+          "note": "A cable runs into the sea. Sayid follows its other end inland.",
+          "refs": [7, 6]
+        },
+        {
+          "id": "sayid/rous",
+          "place": "Rousseau’s camp",
+          "label": "Rousseau’s camp",
+          "locator": "S1E9",
+          "note": "Danielle Rousseau catches Sayid in a trap. She asks about Alex and tells him how her ship ran aground.",
+          "refs": [6]
+        },
+        {
+          "id": "sayid/caves",
+          "place": "The caves",
+          "label": "The caves",
+          "locator": "S1E10",
+          "note": "Sayid staggers in with news of the Others. He has heard whispers on his way back.",
+          "refs": [6]
+        }
+      ]
+    },
+    {
+      "name": "For the dynamite",
+      "major": true,
+      "time": "S1E23–25 · Day 44",
+      "note": "Rousseau leads the party to a ship in the jungle. They carry its dynamite back to open the hatch.",
+      "stops": ["Beach camp", "Black Rock", "The Swan"],
+      "refs": [0, 8, 10],
+      "visits": [
+        {
+          "id": "dynamite/camp",
+          "place": "Beach camp",
+          "label": "Beach camp",
+          "locator": "S1E23",
+          "note": "Rousseau warns that the Others are coming. Jack wants a place to hide everyone.",
+          "refs": [8]
+        },
+        {
+          "id": "dynamite/rock",
+          "place": "Black Rock",
+          "label": "Black Rock",
+          "locator": "S1E23–24",
+          "note": "The Black Rock lies in the trees of the Dark Territory. Arzt handles a stick of dynamite and dies in the explosion.",
+          "refs": [9, 10]
+        },
+        {
+          "id": "dynamite/swan",
+          "place": "The Swan",
+          "label": "The Swan",
+          "locator": "S1E24–25",
+          "note": "The blast opens a shaft a mile from camp. Jack and Locke peer into the dark.",
+          "refs": [11, 12]
+        }
+      ]
+    },
+    {
+      "name": "The raft",
+      "major": true,
+      "time": "S1E23–25 · Day 44",
+      "note": "Michael takes Walt, Jin and Sawyer to sea. A light appears and they think rescue has come.",
+      "stops": ["Beach camp", "The raft", "Fishing boat"],
+      "refs": [0, 10, 13],
+      "visits": [
+        {
+          "id": "raft/camp",
+          "place": "Beach camp",
+          "label": "Beach camp",
+          "locator": "S1E23",
+          "note": "The survivors help launch the raft. Walt leaves Vincent with Shannon.",
+          "refs": [10]
+        },
+        {
+          "id": "raft/raft",
+          "place": "The raft",
+          "label": "The raft",
+          "locator": "S1E24–25",
+          "note": "The men fire a flare. The approaching boat pulls alongside them.",
+          "refs": [13, 8]
+        },
+        {
+          "id": "raft/boat",
+          "place": "Fishing boat",
+          "label": "Fishing boat",
+          "locator": "S1E24–25",
+          "note": "The men in the boat carry Walt away. Michael, Jin and Sawyer are left in the water.",
+          "refs": [13, 10]
+        }
+      ]
+    }
+  ]
+}

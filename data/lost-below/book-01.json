@@ -1,0 +1,66 @@
+{
+  "title": "Season 1",
+  "unit": "season",
+  "series": "Lost",
+  "limits": "Several dates share each room. The order follows TVmaze’s split episodes.",
+  "sources": [
+    "https://www.tvmaze.com/shows/123/lost/episodes",
+    "https://lostpedia.fandom.com/wiki/The_Hatch",
+    "https://lostpedia.fandom.com/wiki/The_Swan",
+    "https://en.wikipedia.org/wiki/Exodus_(Lost)",
+    "https://lostpedia.fandom.com/wiki/Caves"
+  ],
+  "routes": [
+    {
+      "name": "Jack and Locke, down the hatch",
+      "major": true,
+      "time": "S1E11, E19, E23–25",
+      "note": "Dynamite opens the door. The two men lean over the opening. The last shot looks down the shaft with them.",
+      "stops": ["The hatch", "Jack and Locke"],
+      "refs": [0, 1, 3],
+      "visits": [
+        {
+          "id": "hatch/lid",
+          "place": "The hatch",
+          "label": "The hatch",
+          "locator": "S1E11, E19",
+          "note": "A dropped torch rings on the steel. Locke and Boone dig in secret for weeks. One night Locke pounds on the door in despair and a light shines up through the window.",
+          "refs": [1]
+        },
+        {
+          "id": "hatch/rim",
+          "place": "Jack and Locke",
+          "label": "Jack and Locke",
+          "locator": "S1E24–25",
+          "note": "Hurley sees the Numbers too late to stop the blast. The ladder below the rim is broken.",
+          "refs": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "name": "Jack and Kate find the bones",
+      "time": "S1E6",
+      "note": "Fresh water draws the survivors inland. In the caves they discover that other people have lived here.",
+      "stops": ["Adam and Eve", "Two stones"],
+      "refs": [0, 4],
+      "visits": [
+        {
+          "id": "cave/dead",
+          "place": "Adam and Eve",
+          "label": "Adam and Eve",
+          "locator": "S1E6",
+          "note": "Two skeletons lie in the caves. Locke names the pair Adam and Eve.",
+          "refs": [4]
+        },
+        {
+          "id": "cave/stones",
+          "label": "Two stones",
+          "place": "Two stones",
+          "locator": "S1E6",
+          "note": "Jack finds a pouch near the bones. Inside he sees two stones, one black and one white.",
+          "refs": [4]
+        }
+      ]
+    }
+  ]
+}

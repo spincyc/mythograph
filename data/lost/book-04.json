@@ -1,0 +1,136 @@
+{
+  "title": "Season 4",
+  "unit": "season",
+  "series": "Lost",
+  "limits": "Only island journeys and the waters close by are shown. Days follow Lostpedia’s reconstruction and episodes follow TVmaze’s split order.",
+  "sources": [
+    "https://www.tvmaze.com/shows/123/lost/episodes",
+    "https://lostpedia.fandom.com/wiki/Timeline:December_2004",
+    "https://lostpedia.fandom.com/wiki/Radio_tower",
+    "https://lostpedia.fandom.com/wiki/Barracks",
+    "https://lostpedia.fandom.com/wiki/The_Orchid",
+    "https://lostpedia.fandom.com/wiki/The_Cabin",
+    "https://en.wikipedia.org/wiki/There%27s_No_Place_Like_Home_(Lost)",
+    "https://lostpedia.fandom.com/wiki/Kahana",
+    "https://lostpedia.fandom.com/wiki/The_Tempest"
+  ],
+  "routes": [
+    {
+      "name": "Locke to the Orchid",
+      "major": true,
+      "time": "S4E1–3, E11–13",
+      "note": "Locke wants the island to stay hidden. He takes his party to the Barracks, but the men from the freighter find them.",
+      "stops": ["Radio tower", "The Swan", "Barracks", "The Orchid"],
+      "refs": [0, 1, 5, 4],
+      "visits": [
+        {
+          "id": "locke/tower",
+          "place": "Radio tower",
+          "label": "Radio tower",
+          "locator": "S4E1",
+          "note": "Jack has called the freighter against Locke’s wishes. Locke leaves the group at the tower.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "locke/swan",
+          "place": "The Swan",
+          "label": "The Swan",
+          "locator": "S4E1",
+          "note": "At the crater Hurley tells the others about Charlie’s warning. He joins Locke’s party.",
+          "refs": [1]
+        },
+        {
+          "id": "locke/barracks",
+          "place": "Barracks",
+          "label": "Barracks",
+          "locator": "S4E3–9",
+          "note": "Locke takes over the houses inside the fence. Keamy’s men force their way in.",
+          "refs": [1, 3]
+        },
+        {
+          "id": "locke/orchid",
+          "place": "The Orchid",
+          "label": "The Orchid",
+          "locator": "S4E11–13",
+          "note": "Christian tells Locke to move the island. Ben takes him to an overgrown greenhouse near the statue.",
+          "refs": [4, 5]
+        }
+      ]
+    },
+    {
+      "name": "The helicopter",
+      "major": true,
+      "time": "S4E13–14",
+      "note": "Jack walks from the Orchid to the helicopter. A fuel leak forces Frank to land on the freighter just before it explodes.",
+      "stops": ["The Orchid", "Helicopter clearing", "Kahana", "Open sea", "Ditching site"],
+      "refs": [0, 6, 7, 1],
+      "visits": [
+        {
+          "id": "helicopter/orchid",
+          "place": "The Orchid",
+          "label": "The Orchid",
+          "locator": "S4E13",
+          "note": "Jack catches up with Locke outside the greenhouse. He takes Hurley back with him.",
+          "refs": [6]
+        },
+        {
+          "id": "helicopter/pad",
+          "place": "Helicopter clearing",
+          "label": "Helicopter clearing",
+          "locator": "S4E13",
+          "note": "The Others let the survivors take the helicopter. Frank lifts off with fuel leaking from the tank.",
+          "refs": [1, 6]
+        },
+        {
+          "id": "helicopter/ship",
+          "place": "Kahana",
+          "label": "Kahana",
+          "locator": "S4E5, E14",
+          "note": "The Kahana waits eighty nautical miles out, then forty. It gets much closer before Sun and Desmond scramble aboard the helicopter.",
+          "refs": [7, 6]
+        },
+        {
+          "id": "helicopter/sea",
+          "place": "Open sea",
+          "label": "Open sea",
+          "locator": "S4E14",
+          "note": "Frank flies back toward the island. Ben turns the wheel under the Orchid.",
+          "refs": [6]
+        },
+        {
+          "id": "helicopter/ditch",
+          "place": "Ditching site",
+          "label": "Ditching site",
+          "locator": "S4E14",
+          "note": "The helicopter goes down in open water. The survivors inflate a life raft.",
+          "refs": [1, 6]
+        }
+      ]
+    },
+    {
+      "name": "Daniel and Charlotte",
+      "time": "S4E6",
+      "note": "Two visitors from the Kahana slip out of camp. Juliet follows them to a station that can release poison gas.",
+      "stops": ["Beach camp", "The Tempest"],
+      "refs": [0, 8, 1],
+      "visits": [
+        {
+          "id": "gas/camp",
+          "place": "Beach camp",
+          "label": "Beach camp",
+          "locator": "S4E6",
+          "note": "Charlotte and Daniel disappear at dusk. Jack joins Juliet in the search.",
+          "refs": [1]
+        },
+        {
+          "id": "gas/tempest",
+          "place": "The Tempest",
+          "label": "The Tempest",
+          "locator": "S4E6",
+          "note": "A day’s walk up the west coast, Juliet tries to stop Daniel. He is making the gas harmless.",
+          "refs": [8, 1]
+        }
+      ]
+    }
+  ]
+}

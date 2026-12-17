@@ -1,0 +1,186 @@
+{
+  "title": "Season 2",
+  "unit": "season",
+  "series": "Lost",
+  "limits": "Several dates share each room. The order follows TVmaze’s split episodes.",
+  "sources": [
+    "https://www.tvmaze.com/shows/123/lost/episodes",
+    "https://lostpedia.fandom.com/wiki/The_Swan",
+    "https://en.wikipedia.org/wiki/Orientation_(Lost)",
+    "https://en.wikipedia.org/wiki/Live_Together,_Die_Alone",
+    "https://lostpedia.fandom.com/wiki/The_Hatch",
+    "https://lostpedia.fandom.com/wiki/Beechcraft",
+    "https://lostpedia.fandom.com/wiki/The_Pearl",
+    "https://lostpedia.fandom.com/wiki/Timeline:November_2004",
+    "https://lostpedia.fandom.com/wiki/Blast_door_map"
+  ],
+  "routes": [
+    {
+      "name": "Desmond, to the key",
+      "major": true,
+      "time": "S2E23–24",
+      "note": "Desmond realises what happened when he missed a reset. The plane came down. Now the countdown has run out again.",
+      "stops": ["Computer", "Under the floor", "Fail-safe"],
+      "refs": [0, 1, 3],
+      "visits": [
+        {
+          "id": "key/keyboard",
+          "place": "Computer",
+          "label": "Computer",
+          "locator": "S2E3, E24",
+          "note": "The watch changes hands. Every 108 minutes somebody must type six numbers and press a key.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "key/crawl",
+          "place": "Under the floor",
+          "label": "Under the floor",
+          "locator": "S2E24",
+          "note": "Metal flies across the Swan. Desmond gets under the floor and crawls past the pipes.",
+          "refs": [1]
+        },
+        {
+          "id": "key/key",
+          "place": "Fail-safe",
+          "label": "Fail-safe",
+          "locator": "S2E24",
+          "note": "Desmond fits the key into a lock under the station. He turns it and the sky goes white.",
+          "refs": [1, 3]
+        }
+      ]
+    },
+    {
+      "name": "Jack follows Kate",
+      "time": "S2E1–3",
+      "note": "Kate disappears down the shaft. Locke follows her and then Jack takes the same way in.",
+      "stops": ["Jack and Locke", "Concrete", "Computer"],
+      "refs": [0, 4, 1],
+      "visits": [
+        {
+          "id": "concrete/rim",
+          "place": "Jack and Locke",
+          "label": "Jack and Locke",
+          "locator": "S2E1",
+          "note": "Jack sees a warning on the inside of the door. A drop of about fifty feet separates him from the station below.",
+          "refs": [1, 4]
+        },
+        {
+          "id": "concrete/wall",
+          "place": "Concrete",
+          "label": "Concrete",
+          "locator": "S2E1, E4",
+          "note": "Jack’s key pulls toward two doors sealed with concrete. A mural by Desmond covers part of the passage.",
+          "refs": [1]
+        },
+        {
+          "id": "concrete/keyboard",
+          "place": "Computer",
+          "label": "Computer",
+          "locator": "S2E1–3",
+          "note": "Jack sees the computer and finds Locke at gunpoint. He has met the man with the gun before.",
+          "refs": [1, 2]
+        }
+      ]
+    },
+    {
+      "name": "Locke and Eko, below the plane",
+      "time": "S2E21",
+      "note": "Eko recognises a question mark on the ground. He and Locke find an entrance under the wreckage.",
+      "stops": ["Beechcraft", "The Pearl"],
+      "refs": [0, 6, 5],
+      "visits": [
+        {
+          "id": "watch/plane",
+          "place": "Beechcraft",
+          "label": "Beechcraft",
+          "locator": "S2E21",
+          "note": "The plane that fell with Boone inside now lies burnt at the foot of a cliff. A hatch leads down from here.",
+          "refs": [5, 6]
+        },
+        {
+          "id": "watch/pearl",
+          "place": "The Pearl",
+          "label": "The Pearl",
+          "locator": "S2E21",
+          "note": "Two chairs face nine screens. The orientation film asks watchers to fill notebooks while people in the Swan go about their work.",
+          "refs": [6]
+        }
+      ]
+    },
+    {
+      "name": "The notebooks",
+      "time": "S2E21, E24",
+      "note": "Locke tries the pneumatic tube. Sawyer finds his sketch among the discarded capsules.",
+      "stops": ["The Pearl", "Capsule heap"],
+      "refs": [0, 6, 7],
+      "visits": [
+        {
+          "id": "capsules/pearl",
+          "place": "The Pearl",
+          "label": "The Pearl",
+          "locator": "S2E21",
+          "note": "Locke puts a drawing of the blast door map into a capsule. The tube sucks it away.",
+          "refs": [6]
+        },
+        {
+          "id": "capsules/heap",
+          "place": "Capsule heap",
+          "label": "Capsule heap",
+          "locator": "S2E24",
+          "note": "The capsules fall into a field. Nobody collects the notebooks.",
+          "refs": [6, 7]
+        }
+      ]
+    },
+    {
+      "name": "Locke and the prisoner",
+      "time": "S2E14, E17",
+      "note": "Ben claims to be a balloonist. The man guarding him has to ask him for help.",
+      "stops": ["Gun room", "Blast door"],
+      "refs": [0, 1, 8],
+      "visits": [
+        {
+          "id": "lockdown/armory",
+          "place": "Gun room",
+          "label": "Gun room",
+          "locator": "S2E14–17",
+          "note": "The castaways keep their prisoner in the empty gun room. Locke lets him out during the lockdown.",
+          "refs": [1]
+        },
+        {
+          "id": "lockdown/door",
+          "place": "Blast door",
+          "label": "Blast door",
+          "locator": "S2E17",
+          "note": "Locke gets pinned under a blast door. In the strange light he sees a map painted on the steel.",
+          "refs": [1, 8]
+        }
+      ]
+    },
+    {
+      "name": "Inside Desmond’s home",
+      "time": "S2E1–3",
+      "note": "The station has the comforts of an apartment. The survivors find enough food for a feast.",
+      "stops": ["Bunks", "Pantry"],
+      "refs": [0, 1],
+      "visits": [
+        {
+          "id": "home/bunks",
+          "place": "Bunks",
+          "label": "Bunks",
+          "locator": "S2E1–3",
+          "note": "Desmond wakes to an alarm. His living quarters have bunks, shelves of books and a record player.",
+          "refs": [1]
+        },
+        {
+          "id": "home/pantry",
+          "place": "Pantry",
+          "label": "Pantry",
+          "locator": "S2E2–3",
+          "note": "Kate discovers the pantry while making her escape. The shelves are full of packaged food.",
+          "refs": [1]
+        }
+      ]
+    }
+  ]
+}

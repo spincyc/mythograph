@@ -1,0 +1,64 @@
+{
+  "title": "Season 4",
+  "unit": "season",
+  "series": "Lost",
+  "limits": "Several dates share each room. The order follows TVmaze’s split episodes.",
+  "sources": [
+    "https://www.tvmaze.com/shows/123/lost/episodes",
+    "https://lostpedia.fandom.com/wiki/The_Orchid",
+    "https://en.wikipedia.org/wiki/There%27s_No_Place_Like_Home_(Lost)",
+    "https://lostpedia.fandom.com/wiki/Frozen_wheel"
+  ],
+  "routes": [
+    {
+      "name": "Ben, to the wheel",
+      "major": true,
+      "time": "S4E13–14",
+      "note": "Ben leads Locke behind the plants. A working lift takes them far below the ruined greenhouse.",
+      "stops": ["The Orchid", "Lift", "Rabbit cages", "Vault", "Frozen wheel"],
+      "refs": [0, 1, 3, 2],
+      "visits": [
+        {
+          "id": "wheel/orchid",
+          "place": "The Orchid",
+          "label": "The Orchid",
+          "locator": "S4E13",
+          "note": "Ben tells Locke where to look for the hidden entrance. He has to show him how it opens.",
+          "refs": [1]
+        },
+        {
+          "id": "wheel/lift",
+          "place": "Lift",
+          "label": "Lift",
+          "locator": "S4E13",
+          "note": "A switch hidden behind the plants summons a lift. The two men ride down together.",
+          "refs": [1]
+        },
+        {
+          "id": "wheel/cages",
+          "place": "Rabbit cages",
+          "label": "Rabbit cages",
+          "locator": "S4E13–14",
+          "note": "The walls of the laboratory hold rabbit cages. An old film explains what DHARMA tried to do here.",
+          "refs": [1]
+        },
+        {
+          "id": "wheel/vault",
+          "place": "Vault",
+          "label": "Vault",
+          "locator": "S4E14",
+          "note": "Ben piles metal into the vault. The explosion tears a hole in the back wall.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "wheel/wheel",
+          "place": "Frozen wheel",
+          "label": "Frozen wheel",
+          "locator": "S4E14",
+          "note": "Ben chips the ice away and pushes. The island vanishes and he wakes in the Tunisian desert ten months later.",
+          "refs": [3, 2]
+        }
+      ]
+    }
+  ]
+}

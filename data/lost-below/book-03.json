@@ -1,0 +1,89 @@
+{
+  "title": "Season 3",
+  "unit": "season",
+  "series": "Lost",
+  "limits": "Several dates share each room. The order follows TVmaze’s split episodes.",
+  "sources": [
+    "https://www.tvmaze.com/shows/123/lost/episodes",
+    "https://lostpedia.fandom.com/wiki/The_Looking_Glass",
+    "https://lostpedia.fandom.com/wiki/Timeline:December_2004",
+    "https://en.wikipedia.org/wiki/Through_the_Looking_Glass_(Lost)"
+  ],
+  "routes": [
+    {
+      "name": "Charlie, to the keypad",
+      "major": true,
+      "time": "S3E21–23",
+      "note": "Charlie plays a tune on a keypad to stop the jamming signal. Penny answers and says she knows nothing about the freighter.",
+      "stops": ["Cable ashore", "Moon pool", "Keypad", "Not Penny’s boat"],
+      "refs": [0, 1, 3],
+      "visits": [
+        {
+          "id": "charlie/beach",
+          "place": "Cable ashore",
+          "label": "Cable ashore",
+          "locator": "S3E21",
+          "note": "Charlie and Desmond follow the cable out to sea. Charlie knocks Desmond out before he dives.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "charlie/moon",
+          "place": "Moon pool",
+          "label": "Moon pool",
+          "locator": "S3E21",
+          "note": "Charlie swims up through a hole in the station floor. He comes out of the water into a room full of air.",
+          "refs": [1]
+        },
+        {
+          "id": "charlie/code",
+          "place": "Keypad",
+          "label": "Keypad",
+          "locator": "S3E23",
+          "note": "Bonnie gives Charlie the code. He recognises the tune of a song by the Beach Boys.",
+          "refs": [1, 3]
+        },
+        {
+          "id": "charlie/window",
+          "place": "Not Penny’s boat",
+          "label": "Not Penny’s boat",
+          "locator": "S3E23",
+          "note": "A grenade breaks the porthole. Charlie seals himself inside and presses a warning written on his hand against the glass.",
+          "refs": [3, 1]
+        }
+      ]
+    },
+    {
+      "name": "Desmond follows Charlie",
+      "time": "S3E22–23",
+      "note": "Desmond dives after Charlie. He can see him through the door but cannot save him.",
+      "stops": ["Moon pool", "Looking Glass", "Not Penny’s boat"],
+      "refs": [0, 1, 3],
+      "visits": [
+        {
+          "id": "desmond/moon",
+          "place": "Moon pool",
+          "label": "Moon pool",
+          "locator": "S3E22",
+          "note": "Desmond climbs out of the water. He hides when Mikhail arrives.",
+          "refs": [1]
+        },
+        {
+          "id": "desmond/station",
+          "place": "Looking Glass",
+          "label": "Looking Glass",
+          "locator": "S3E22–23",
+          "note": "Desmond finds a spear gun in the station. Mikhail survives the shot and swims outside.",
+          "refs": [1, 3]
+        },
+        {
+          "id": "desmond/window",
+          "place": "Not Penny’s boat",
+          "label": "Not Penny’s boat",
+          "locator": "S3E23",
+          "note": "The door shuts in Desmond’s face. Only the control room floods.",
+          "refs": [3]
+        }
+      ]
+    }
+  ]
+}
