@@ -6,17 +6,18 @@ const { compile } = require("./data");
 const { research } = require("./inventory");
 const { destination, category } = require("./library");
 const { review } = require("./review");
+const { locations } = require("./volume-plates");
 
 const severe = new Set(["Bare ground", "Small type", "Mostly estimates", "Crowded corner", "Nothing to read"]);
 const blocking = f => f.level === "must" || severe.has(f.kind);
 
 // These are commissions, subject to the evidence gate on individual works.
 const forms = [
-  ["land timeline itinerary", "anabasis herodotus thucydides gallic-war tacitus marco-polo mandeville ibn-battuta argonautica lusiads os-sertoes don-quixote eighty-days gulliver heart-of-darkness moll-flanders robinson-crusoe simplicissimus tom-jones war-worlds termination-shock reamde-and-fall cryptonomicon"],
+  ["land timeline itinerary", "golden-ass martin-fierro roland sundiata anabasis herodotus thucydides gallic-war tacitus marco-polo mandeville ibn-battuta argonautica lusiads os-sertoes don-quixote eighty-days gulliver heart-of-darkness moll-flanders robinson-crusoe simplicissimus tom-jones war-worlds termination-shock reamde-and-fall cryptonomicon"],
   ["stars timeline diagram", "space-trilogy culture locked-tomb seveneves children-of-time final-architecture elder-race"],
-  ["land timeline genealogy diagram", "ramayana three-kingdoms malory faerie-queene fionavar sarantine-mosaic tigana under-heaven river-of-stars the-lions-of-al-rassan a-song-for-arbonne the-last-light-of-the-sun sprawl pilgrims-progress orlando-furioso kalevala water-margin terra-ignota hierarchy broken-empire library-trilogy dandelion-dynasty empty-throne stormlight baroque-cycle shadows-of-the-apt echoes-of-the-fall tyrant-philosophers"],
-  ["elevation testimony", "hindoo-tales house-of-leaves udolpho open-window story-of-an-hour signal-man"],
-  ["board genealogy land", "genji red-chamber rizal parallel-lives theban-plays oresteia hundred-years laxdaela things-fall-apart"],
+  ["land timeline genealogy diagram", "a-brightness-long-ago all-the-seas-of-the-world children-of-earth-and-sky written-on-the-dark anathem low-town ramayana three-kingdoms malory faerie-queene fionavar sarantine-mosaic tigana under-heaven river-of-stars the-lions-of-al-rassan a-song-for-arbonne the-last-light-of-the-sun sprawl pilgrims-progress orlando-furioso kalevala water-margin terra-ignota hierarchy broken-empire library-trilogy dandelion-dynasty empty-throne stormlight baroque-cycle shadows-of-the-apt echoes-of-the-fall tyrant-philosophers"],
+  ["elevation testimony", "pedro-paramo owl-creek hindoo-tales house-of-leaves udolpho open-window story-of-an-hour signal-man"],
+  ["board genealogy land", "pan-tadeusz genji red-chamber rizal parallel-lives theban-plays oresteia hundred-years laxdaela things-fall-apart"],
 ];
 function packets({ worlds, works }, findings) {
   const taxonomy = new Map(require("../data/taxonomy.json").collections.map(c => [c.id, c]));
@@ -34,7 +35,8 @@ function packets({ worlds, works }, findings) {
     const details = rows.map(w => {
       const p = plates[w.id];
       const sourced = (p?.events || []).filter(e => p.sources?.[e[3] - 1]).length;
-      return { ...w, basis: w.basis || "direct", sourced, research_required: !w.bible && (!!w.basis || sourced < 5) };
+      return { ...w, ...(locations[w.id] ? { locations: locations[w.id] } : {}),
+        basis: w.basis || "direct", sourced, research_required: !w.bible && (!!w.basis || sourced < 5) };
     });
     const issues = ids.flatMap(id => bySheet[id] || []);
     const missing = rows.filter(w => !destination(w) || destination(w) === "study" && !w.sheet);
