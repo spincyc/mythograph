@@ -1041,6 +1041,7 @@
       ? Math.min(480, Math.max(240, (MR.viewW - MR.drawerInsetLeft()) / 1.65))
       : Math.min(420, Math.max(185, (MR.viewW - MR.drawerInsetLeft()) / 1.85));
     const height = (width * 2) / 3;
+    let fitBox;
     if (!keepCamera && item && geom.sceneMeta?.geometry?.kind === "scene-index") {
       // Reserve the lower half of the view for the callout. This space
       // can extend past the plate when the last row is selected.
@@ -1050,10 +1051,14 @@
       MR.fit([item.x - 8, item.y - 8 - above, item.w + 16, item.h + 16 + above + below], false);
     } else if (!keepCamera) {
       const box = relation ? linkExtent(relation) : [a - width / 2, b - height / 2, width, height];
-      MR.fit(MR.clampBoxToWorldAndPanel(box, [a, b]), false);
+      const focus = MR.clampBoxToWorldAndPanel(box, [a, b]);
+      // A phone rarely has room for a card beside an event or person.
+      // Measure the card first so the camera also leaves the controls free.
+      if (mobile && !item) fitBox = focus;
+      else MR.fit(focus, false);
     }
+    openDiagramCallout(hit, { fitBox });
     MR.drawHover?.();
-    openDiagramCallout(hit);
     $("hideVisit").focus({ preventScroll: true });
     return true;
   }
@@ -1074,7 +1079,7 @@
     return locator + (links ? `<div class="claim-links"><strong>${esc(heading)}</strong>${links}</div>` : "");
   }
 
-  function openDiagramCallout(hit, { announce = true } = {}) {
+  function openDiagramCallout(hit, { announce = true, fitBox } = {}) {
     if (!hit) return;
     if (MR.data.geography.archetype === "board" && hit.item?.meta?.clickPatch) {
       const geom = MR.getCurrentGeom();
@@ -1355,6 +1360,7 @@
     $("visits").innerHTML = items.join("") || "<p class='muted-meta'>No additional notes.</p>";
     el.hidden = false;
     $("visits").scrollTop = 0;
+    if (fitBox) return MR.fit(fitBox, false, el);
     const box = hit.geom?.sceneMeta?.geometry?.focusBox;
     if (box && hit.item?.meta?.clickPatch && hit.item.id === MR.dynamicView?.focusId) {
       if (window.innerWidth <= 720) setDrawerCollapsed(true);

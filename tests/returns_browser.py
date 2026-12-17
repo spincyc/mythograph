@@ -91,6 +91,14 @@ def check(browser, source, width):
         jump("#piranesi-timeline?preset=london-notebooks&event=pir-battersea-trap")
         selected("event", "pir-battersea-trap", "Battersea")
         expect(get("#visits")).to_contain_text("15 November 2012")
+        if width <= 720:
+            page.wait_for_function("""() => {
+                const note = document.querySelector("#callout").getBoundingClientRect();
+                const bar = document.querySelector("#dynamicBar").getBoundingClientRect();
+                const event = _MR.selectedDiagHit.event;
+                const top = document.querySelector("#viewport").getBoundingClientRect().top;
+                return top + _MR.y + event.at[1] * _MR.scale < note.top && note.bottom <= bar.top;
+            }""")
         page.go_back()
         selected("event", "pir-part4-fragments", "Scraps")
         jump("#mrs-dalloway-score?item=septimus-evans")
