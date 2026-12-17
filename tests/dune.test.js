@@ -24,3 +24,15 @@ test("all five Dune sheets pass visual review", () => {
   const severe = ["Bare ground", "Small type", "Mostly estimates", "Crowded corner", "Nothing to read"];
   assert.deepEqual(worlds.flatMap(review).filter(f => f.level === "must" || severe.includes(f.kind)), []);
 });
+
+test("the selected landing ring leaves the zoomed name readable", () => {
+  const labels = require("../atlas/render/labels");
+  const name = "Landing after the Storm";
+  const [x, y] = arrakis.places.estimates[name];
+  for (const style of Object.values(arrakis.styles)) {
+    const layout = labels.layout(style, arrakis.places, [291, 200, 420, 450], 1,
+      { zoomRatio: 3.33, showDetails: true });
+    const [l, t, r, b] = layout.details.find(d => d.name === name).label.lb;
+    assert.ok(Math.hypot(Math.max(l - x, x - r, 0), Math.max(t - y, y - b, 0)) > 13);
+  }
+});

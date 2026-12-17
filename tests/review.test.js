@@ -126,3 +126,13 @@ test("preview.py draws a sheet of one's own, whole or in part", { skip: !process
   assert.equal(wrong.status, 1);
   assert.match(wrong.stderr, /nothing on broken-tree answers to node=aldrik\. Try node=a, node=b, node=c/);
 });
+
+test("a mixed map discloses estimates on the plate without marking known places uncertain", () => {
+  const [w] = compile({ spec: path.join(root, "data/journey-to-the-west/map.json") }).worlds;
+  const check = scale => review({ ...w, geography: { ...w.geography, allEstimated: false, scale } })
+    .some(f => f.kind === "Mostly estimates");
+  assert.ok(check({ label: "Ordinal sequence" }));
+  assert.ok(check({ label: "500 km", width: 120, units: "km" }));
+  assert.ok(!check({ label: "MOST POSITIONS ESTIMATED" }));
+  assert.ok(!check({ label: "50 miles · Most positions estimated", width: 245, units: "mi" }));
+});

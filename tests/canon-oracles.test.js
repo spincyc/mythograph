@@ -58,6 +58,8 @@ function expectedProjection(sheet, original) {
   // Ordinal steps no longer occupy the measured-stay summary. The ninth
   // arrival card now fits in each of the five projections.
   if (sheet === "aeneid-itinerary") p.hotspots = 54;
+  // The final return to Normandy has its own uncertain leg after Avignon.
+  if (sheet === "between-two-fires-itinerary") p.hotspots++;
   if (p.id === "claim-validity-floor") p.key = "m=evidence";
   // Compare only the two local branches in the strip. Every state stays on the tree.
   if (p.id === "flip-time-golem-gate") p.hotspots = 33;

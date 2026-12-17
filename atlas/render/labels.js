@@ -462,7 +462,8 @@ const AtlasLabels = ((base) => {
             y: ey,
             minZoom: 2.15,
             kind: "estimate",
-            offset: [6.5, 3],
+            // An active stop draws a larger ring around the estimate.
+            offset: [16, 3],
             rank: 6,
           });
         }
@@ -485,7 +486,9 @@ const AtlasLabels = ((base) => {
 
         let chosen = null;
         if (c.layers.names) {
-          const cands = [d.offset, [7, 3], [-7, 3], [0, -7], [0, 11], [7, -6], [-7, -6]];
+          const cands = d.kind === "estimate"
+            ? [d.offset, [-16, 3], [0, -16], [0, 22], [16, -6], [-16, -6]]
+            : [d.offset, [7, 3], [-7, 3], [0, -7], [0, 11], [7, -6], [-7, -6]];
           let bestScore = Infinity;
           for (let ci = 0; ci < cands.length; ci++) {
             const [ox, oy] = cands[ci];

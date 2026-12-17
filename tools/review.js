@@ -552,8 +552,15 @@ function reviewContent(world, plate, add) {
       add("look", "Place no journey visits", `${count(lone.length, "place")}: ${list(lone.map(quote))}`,
         "Take a traveller there, name it in the sheet’s note, or make it a title or a detail.");
     const guessed = Object.keys(places.estimates).length, known = Object.keys(places.settlements).length;
-    if (guessed > known && !g.allEstimated)
-      add("look", "Mostly estimates", `${guessed} of ${guessed + known} places are estimates`, "Set allEstimated on the geography, so that the title plaque says so.");
+    if (guessed > known && !g.allEstimated) {
+      // A mixed map must keep verified stops distinct from guesses, including
+      // in spoken route descriptions. Require the warning on the actual plate.
+      const label = g.scale?.label;
+      const disclosed = known && g.chart === "land" &&
+        /\bestimated\b/i.test(label) && marks(plate.ground).some(m => m.text === label);
+      if (!disclosed) add("look", "Mostly estimates", `${guessed} of ${guessed + known} places are estimates`,
+        "Mark a wholly schematic drawing allEstimated. For mixed evidence, identify estimated positions on the title plaque.");
+    }
   }
   // Only a list that is cited at all can have strays.
   const refs = value => !value || typeof value !== "object" ? [] : Array.isArray(value) ? value.flatMap(refs)

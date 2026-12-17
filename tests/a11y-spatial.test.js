@@ -75,7 +75,7 @@ test("scene descriptions include the annotation when no counts are available", (
 // steps, and the Dracula journal's current claim says only "shorthand".
 const examples = {
   matrix: ["cell_phase_crv01", /TIME & CUE\. Column First June Morning\. June 1 AM/],
-  flow: ["stage_train-halt", /Train Halt.*Day 1 · 0h.*tier 0\. Local calendar/],
+  flow: ["stage_train-halt", /Train Halt.*Day 1 · 0h\. Together\. Local calendar/],
   cosmology: ["spine_0", /Step I\. Malizia\. End Is Injury\. XI.22–24/],
   epistemic: ["ent-mother", /Mother\. Gives “Duny”.*pp\. 7–8.*stated/],
   "faction-board": ["joffrey", /King Joffrey.*Lord Tywin Lannister.*reported.*invoked by Cersei/],
