@@ -43,3 +43,15 @@ test("the on-demand list retains each work and question without shipping researc
   assert.equal(selected.catalogue, undefined);
   assert.equal(selected.links.register, undefined);
 });
+
+test("collection prompts travel with every companion title while individual works keep their own questions", () => {
+  const prompts = require("../data/questions.json");
+  const { companions, collections } = require("../data/taxonomy.json");
+  for (const { id } of [...collections, ...companions]) assert.match(prompts[id], /\?$/, id);
+  for (const w of worlds.filter(w => w.companion)) {
+    assert.equal(offered.catalogue.questions[w.title], prompts[w.companion], w.id);
+  }
+  const holmes = entries.find(w => w.group === "sherlock-holmes");
+  assert.notEqual(holmes.question, prompts[holmes.group]);
+  assert.equal(offered.links.register.find(r => r.id === holmes.id).question, holmes.question);
+});

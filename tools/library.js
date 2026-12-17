@@ -130,14 +130,11 @@ function curate({ entries: works, subjects }, worlds, { bible = false, studies =
     const questions = {};
     data.links.register = works.map(w => {
       const sheet = w.atlas || w.sheet, title = sheets.get(sheet)?.title;
-      if (title && w.question) questions[title] ??= w.question;
+      const question = groupQuestions[w.group] || w.question;
+      if (title && question) questions[title] ??= question;
       return { id: w.id, title: w.title, author: credit(w), category: shelf(w),
         ...(sheet ? { sheet } : {}), ...(w.question ? { question: w.question } : {}) };
     });
-    for (const w of works) {
-      const title = sheets.get(w.atlas || w.sheet)?.title;
-      if (title && groupQuestions[w.group]) questions[title] ??= groupQuestions[w.group];
-    }
     data.catalogue = {
       works: works.length, questions,
       tours: tours ? require("../data/tours.json").tours.length : 0,
