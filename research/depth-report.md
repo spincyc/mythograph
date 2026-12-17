@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 280 | 479 | 134 | 193 | 152 | 229 | 162 |
+| Current inventory | 759 | 283 | 476 | 134 | 190 | 152 | 229 | 162 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 280 | 2 | 13 | 0 | 14 | 21 |
+| Current inventory | 280 | 2 | 13 | 0 | 14 | 18 |
 
 ## Family medians
 
@@ -37,7 +37,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
-| genealogy | Current inventory | 77 | 6 | 38 | 0 | 0 | 0 | 14 |
+| genealogy | Current inventory | 77 | 6 | 38 | 0 | 0 | 0 | 15 |
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
@@ -123,10 +123,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `golden-ass` | 1 → 12 | 6 → 72 | 0 | 0 | 10 | 9 → 18 | 5 → 60 | 261 → 312 | 0 | Pass |
 | `golden-ass-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
 | `golden-ass-timeline` | 1 → 6 | 22 → 112 | 22 → 95 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
-| `hierarchy` | 2 → 10 | 15 → 76 | 0 | 0 | 2 → 9 | 8 → 15 | 13 → 57 | 98 → 200 | 1 → 0 | P1 |
-| `hierarchy-kin` | 0 → 9 | 0 → 46 | 0 | 0 | 0 | 7 → 13 | 0 | 0 | 1 → 0 | P1 |
-| `hierarchy-timeline` | 2 → 9 | 28 → 167 | 28 → 85 | 0 | 0 | 7 → 13 | 0 | 0 | 1 → 0 | P1 |
-| `hierarchy-witnesses` | 0 | 0 | 0 | 59 → 73 | 0 | 8 → 9 | 0 | 0 | 3 → 0 | Pass |
+| `hierarchy` | 2 → 10 | 15 → 81 | 0 | 0 | 2 → 9 | 8 → 21 | 13 → 60 | 98 → 216 | 1 → 0 | Pass |
+| `hierarchy-kin` | 0 → 10 | 0 → 53 | 0 | 0 | 0 | 7 → 18 | 0 | 0 | 1 → 0 | Pass |
+| `hierarchy-timeline` | 2 → 9 | 28 → 177 | 28 → 90 | 0 | 0 | 7 → 20 | 0 | 0 | 1 → 0 | Pass |
+| `hierarchy-witnesses` | 0 | 0 | 0 | 59 → 73 | 0 | 8 → 11 | 0 | 0 | 3 → 0 | Pass |
 | `hundred-years` | 0 | 0 | 0 | 80 → 102 | 0 | 4 → 6 | 0 | 0 | 0 | Pass |
 | `hundred-years-kin` | 0 → 6 | 0 → 42 | 0 | 0 | 0 | 15 → 20 | 0 | 0 | 0 | Pass |
 | `hundred-years-macondo` | 2 → 13 | 11 → 102 | 0 | 0 | 0 → 1 | 2 → 20 | 9 → 72 | 151 → 405 | 0 | Pass |

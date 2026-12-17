@@ -19,13 +19,24 @@ const close = second + "&pg=PA707&vq=familiar+voice";
 const cache = second + "&pg=PA378&vq=Belli";
 const households = second + "&pg=PA716&vq=Gr%C3%A1inne";
 const wagerText = print + "&pg=PA508&vq=draw";
+const alternate = "https://books.google.com/books?id=jlGUEAAAQBAJ";
+const signal = alternate + "&pg=PA561&vq=Callidus+trails";
+const scraps = alternate + "&pg=PA562&vq=charred";
+const blade = alternate + "&pg=PA684&vq=sleeve";
+const winch = second + "&pg=PA626&vq=the+winch";
+const keyAtDoor = second + "&pg=PA628&vq=Will+key";
+const medallion = second + "&pg=PA652&vq=rope";
+const confession = second + "&pg=PA693&vq=my+name+is+Caeror";
+const rescueSources = [winch, medallion, confession, keyAtDoor];
+const firstCheck = "The recess in LX and the closing scenes in Synchronism were checked in an unofficial English transcription against the alternate Saga Press preview on pp. 561–562 and 684.";
+const secondCheck = "For LXXI–LXXII, LXXIV–LXXV and LXXIX the indexed pages were compared with unofficial English transcriptions. Ruarc’s last warning comes from the transcription.";
 const republic = "https://jamesislington.com/hierarchy_map_labelled.png";
 const island = "https://jamesislington.com/solivagus_map_labelled.png";
 const unique = xs => [...new Set(xs)];
 const wager = "LX · Foundation, pp. 502–510";
 const last = "LXXX · the greeting, p. 707";
 const caveats = [
-  "In chapter LX Vis concedes his game against Emissa. He offers a draw in the game with the public wager. Vis sees Callidus’s signal during the break. The handoff happens out of sight.",
+  "In chapter LX Vis concedes his game against Emissa. He offers a draw in the game with the public wager. Vis sees Callidus’s signal during the break. The handoff happens out of sight. " + firstCheck,
   "Chapter III places Callidus in the crypt. The last page records a familiar voice behind Vis. The only name in the greeting belongs to the listener. Page numbers follow the US hardcover. The indexed excerpts cover parts of scenes.",
 ];
 
@@ -96,12 +107,13 @@ function foundation(x, y) {
 }
 
 function land() {
-  const { read } = series([[glossary, republic, island, first, print, prison, wagerText], [glossary, republic, island, funeral, recap, second, close, cache, ridge, households, guide]], [
+  const { read } = series([[glossary, republic, island, first, print, prison, wagerText, signal, blade],
+    [glossary, republic, island, funeral, recap, second, close, cache, ridge, households, guide, ...rescueSources]], [
     "Islington’s maps place the Academy on the south shore and Caten to the west. Solivagus is enlarged. The coasts and inner lines are sketches. The two mapped rivers bound the contest. The hills by the villa, the island cliffs, the ravine and the stream at school follow pp. 112–121, 95, 222, 527 and 544. The lower panels give sequences, with no shared scale. " + caveats[0],
-    "Res fills the main map. The lower insets give the order of encounters in other settings. The chapter accounts supplement partial passages for the prison rescue and the events at the lake. " + caveats[1],
+    "Res fills the main map. The lower insets give the order of encounters in other settings. The two Telimus homes have separate markers. " + caveats[1] + " " + secondCheck,
   ]);
   const anchors = {
-    caten: [249, 359], southPrison: [213, 437], eastPrison: [460, 372], villa: [173, 254], arena: [364, 294], necropolis: [566, 189],
+    domus: [529, 346], caten: [249, 359], southPrison: [213, 437], eastPrison: [460, 372], villa: [173, 254], arena: [364, 294], necropolis: [566, 189],
     academy: [1030, 794], start: [1049, 236], west: [884, 440], fortress: [1100, 489],
     river: [968, 383], dome: [1066, 660], docks: [375, 430],
     east: [1210, 699], south: [970, 833], bay: [354, 455], arrival: [905, 762],
@@ -111,6 +123,7 @@ function land() {
   const pin = (x, y, kind, dx = 0, dy = 23) => spot([x, y], dx, dy, kind);
   const places = {
     settlements: {
+      "Domus Telimus": spot(anchors.domus, 26, 1),
       "South Caten Prison": spot(southPrison, -17, 6, "fortress"),
       "East Caten Prison": spot(eastPrison, 17, 7, "fortress"), "Caten": spot(caten, -16, 25, "capital"), "Villa Telimus": spot(villa, 0, 33),
       "Arena": spot(arena, 0, 30), "Necropolis": spot(necropolis, 0, 43),
@@ -128,6 +141,7 @@ function land() {
       "Seawall": pin(450, 621, "illustrated"), "Qabr": pin(532, 673, "illustrated"),
       "Duat": pin(606, 615, "illustrated"), "Temple of Ka": pin(687, 674, "illustrated"),
       "Pyramid": pin(745, 617, "illustrated"),
+      "Cairns": pin(748, 783, "illustrated", 0, 22),
       "Bhailcnoc": pin(453, 800, "landmark"), "Farm": pin(512, 862, "illustrated"),
       "Caer Áras": pin(573, 813, "fortress"), "Loch Traenala": pin(635, 872, "camp"),
       "Fornax": pin(687, 801, "ruin"), "Lake Áras": pin(749, 851, "illustrated"),
@@ -212,10 +226,14 @@ function land() {
   const water = (x, y) => place(group(
     shape(rough([[-27, -7], [-21, -14], [-10, -13], [1, -18], [17, -13], [24, -7], [13, -2], [-14, 0]], { amp: 3, seed: 5 }), "roof", "#508480"),
     line([[-10, -8], [-5, -10], [0, -9], [6, -11], [11, -10]], 1.2, "rail")), x, y);
+  const cairn = (x, y) => group(
+    shape([[x - 15, y], [x - 12, y - 8], [x - 7, y - 13], [x + 1, y - 16],
+      [x + 9, y - 12], [x + 14, y - 5], [x + 15, y]], "masonry", "#bf9f6b"),
+    arch(x - 5, y - 11, 10, 11), masonry(x - 3, y - 7, 6, 7, slate));
   const scene = group(
     gatehouse(1100, 449, { w: 55, h: 47 }),
     [-1, 1].map(s => tower(fortress[0] + s * 35, 449, { w: 22, h: 64, windows: 1, gate: false, stuff: "plain" })),
-    walk(...villa, 84, 5), mourners(...necropolis),
+    walk(...villa, 84, 5), mourners(...necropolis), smallHall(...anchors.domus, 89, 5, .43),
     arcade(arena[0] - 50, arena[1] - 41, 100, 41, 6, { open: slate }),
     shape(ring(arena[0], arena[1] - 42, 52, 10, 20), "masonry", cream),
     shape(ring(arena[0], arena[1] - 42, 42, 6, 20), "roof", teal),
@@ -233,7 +251,7 @@ function land() {
     arcade(218, 598, 52, 24, 4, { open: slate }),
     masonry(145, 647, 38, 27, slate), times(5, i => masonry(148 + i * 7, 647, 3, 27, "#cfb381")),
     masonry(142, 641, 44, 6), masonry(142, 674, 44, 4),
-    water(330, 868), water(749, 851),
+    water(330, 868), water(749, 851), cairn(736, 782), cairn(760, 787),
     shape([[55, 804], [75, 799], [79, 789], [98, 786], [116, 787], [119, 806], [104, 809], [86, 814], [66, 810]], "masonry", "#b69665"),
     line([[59, 815], [70, 818], [91, 819], [109, 814]], 1.5, "rail"),
     arcade(500, 651, 64, 22, 4, { open: slate }), smallHall(687, 674, 106, 5, .53),
@@ -257,7 +275,8 @@ function land() {
     cut("Academy", "Iudicium start", "LXII–LXIV opens a new contest after the match."),
     cut("Academy", "Caten", "XLIII ends aboard the Transvect. LVII returns to the capital after Ostius takes Vis through Luceum."),
     cut("Caten", "South Caten Prison", "LXXI opens above the prison after the intelligence in LXVIII."),
-    cut("South Caten Prison", "Caten", "LXXX finds Vis with Eidhin in the burning capital after the rescue and the docks."),
+    { from: "South Caten Prison", to: "Domus Telimus", directed: true, via: [[253, 395], [311, 392], [405, 344], [491, 333]] },
+    cut("Domus Telimus", "Caten", "Vis leaves the others with Kadmos in LXXII. His departure for the docks intervenes before the fighting in the streets."),
     { from: "Caten", to: "Necropolis", directed: true, via: [[276, 376], [340, 399], anchors.docks, [430, 481], [559, 451], [686, 392], [790, 330], [812, 266], [738, 206], [690, 206]] },
   ];
   const visit = (id, place, label, locator, note, refs, ...links) =>
@@ -280,7 +299,7 @@ function land() {
         "At the Telimus tomb Vis discovers who Sedotia is. His adoptive father’s wife has a plan of her own for him.", [0, 1, 3],
         link("The team at school", "timeline?event=team")),
       visit("school/belli", "Academy", "Two promises", wager,
-        "Back from Suus, Vis offers Belli a draw in exchange for the papers. During the break Callidus signals that he has them. When Vis goes on playing, the seat in Three is still hers.", [3, 6],
+        "Back from Suus, Vis offers Belli a draw in exchange for the papers. Callidus returns just behind her, catches Vis’s eye and signals success. When Vis goes on playing, the seat in Three is still hers.", [3, 6, 7],
         link("At recess", "witnesses?item=papers")),
       visit("school/team", "Iudicium start", "The support team", "LXII–LXIV · Heart of Jovan",
         "Aequa and Callidus join Vis for the test. The author’s map places the start near the northern shore. The route ends before Vis breaks away.", [0, 2, 3, 4]),
@@ -299,8 +318,11 @@ function land() {
         "Diago boards the Transvect for Caten. After Ostius takes Vis through Luceum, this same Vis is back in the capital as violence erupts.", [0, 1, 4],
         link("Through Luceum", "timeline?event=ostius")),
       visit("res/rescue", "South Caten Prison", "Another prison", "LXVIII, LXXI–LXXII · rooftop and cells",
-        "After Aequa’s death Vis enters South Caten Prison and frees Lanistia and Ulciscor. He first heard Lanistia’s story in East Caten Prison.", [4, 5],
-        link("Two prisons", "timeline?event=rescue")),
+        "Vis first heard Lanistia’s account in East Caten Prison. Here he gets her out of her cell and leaves her by the stairs. Below, he questions Relucia on a Sapper before helping Ulciscor back up to Lanistia.", [5, 11],
+        link("Two prisons", "timeline?event=rescue"), link("The deep cells", "timeline?event=winch")),
+      visit("res/home", "Domus Telimus", "A family at the door", "LXXII · walk through Caten and farewell to Kadmos",
+        "Vis takes the two prisoners home through back streets. Kadmos has the patrol routes through East Caten. At the door Ulciscor acknowledges a debt to the young man he adopted.", [5],
+        link("After the prison", "timeline?event=domus")),
       visit("res/fire", "Caten", "A signal", "LXXX · the burning streets",
         "Vis draws Ka’s attention as he and Eidhin move through the burning capital. A man under Ka’s control answers.", [5]),
       visit("res/cascade", "Necropolis", "The last voice", last,
@@ -348,7 +370,7 @@ function land() {
     ["gate", "Western ruins", "The real course", "LXVI–LXVIII · pp. 554–571, red dome", "A scar helps Vis recognise Diago. Inside, the runner discovers what happened to Belli. Beyond the maze he hears commands and comes away with a wound. Diago helps him escape.", [0, 2, 4], "gate"],
     ["tower", "Fortress", "The diversion", "LXIX–LXXII · pp. 584–600, tower", "Marcellus describes Emissa’s plan for drawing off the guards. The tower brings her and Vis together against an attacker. Her reaction to his wound makes her the next danger.", [2, 4], "tower"],
     ["watch", "Lookout", "No answering signal", "LXXIII · p. 601, elevated position", "Callidus chose a place with a long view north. The nearer Vis comes without seeing his friend, the more alarming the silence becomes. The location between fortress and school is approximate.", [3, 4], "loss"],
-    ["choice", "Academy", "The survivor chooses", "LXXIV · infirmary, pp. 607–610 and closing passages", "Eidhin promises they will remember Callidus together. Vis chooses Governance. The closing passages return to the chamber and disclose two more lives, one of them in the company of Caeror.", [0, 3, 4], "office"],
+    ["choice", "Academy", "The survivor chooses", "LXXIV · infirmary, pp. 607–610 and closing passages", "Eidhin promises they will remember Callidus together. Vis chooses Governance. Synchronism returns to the chamber. In Obiteum Caeror puts a blade in Vis’s hand so that he can warn the Vis who remains in Res.", [0, 3, 4, 8], "office"],
   ]);
   thread(1, "aequa", "Aequa and the winner", "On the track, at school and on a prison roof, the award of rank repeatedly fails to tell Vis what Aequa will do for him.", [
     ["test", "Caten", "A change of venue", "XIX–XX · pp. 164–174, Placement", "Livia has just joined the group supplying Will to Vis. On the road out of the city, she names their destination. Sciacca lies away from Caten. The circus at the edge of this map stands for that separate journey.", [1, 5]],
@@ -356,13 +378,14 @@ function land() {
     ["return", "Academy", "An expedition together", "XXXIV–XXXVII · pp. 319–328, island party", "Aequa is among the friends who tease Vis about Emissa. Back on Solivagus she joins him on the expedition that brings Diago and the ruin back into his life.", [2, 4, 5], "dog"],
     ["cache", "Transvect", "A final promise", "XLII–XLIII · p. 378 and the departure", "Before the party leaves, Vis pockets the documents from Callidus’s bedpost. The alupi can accompany the party back to the capital. Their friend’s papers can travel with them too.", [2, 4, 7], "cache"],
     ["rank", "Caten", "Civil conflict", "LVII · p. 498, return after the Basilica", "A detour through another world ends in the capital. News of the confrontation with Military threatens the institutions that handed out rank at the track.", [1, 4, 5], "forum"],
-    ["ambush", "South Caten Prison", "An older grievance", "LXXI · pp. 605–609, rooftop", "Aequa jokes that Eidhin will be jealous of the adventure. Decimus holds her while confronting Vis over the death of his own daughter. The rescue attempt costs Aequa her life.", [4, 5], "aequa"],
+    ["ambush", "South Caten Prison", "An older grievance", "LXXI · pp. 605–609, rooftop", "Aequa jokes that Eidhin will be jealous of the adventure. Decimus holds her while confronting Vis over the death of his own daughter. He tells them Iro too is dead. The rescue attempt costs Aequa her life.", [5], "aequa"],
   ]);
   thread(1, "war", "Through the burning city", "The Basilica, the prisons and the docks belong to separate phases of the fighting. Only the last voyage takes both mourners back to the dead.", [
     ["entry", "Basilica", "An unexpected entrance", "LI–LII, LV · pp. 448–451 and 479–488", "Ostius aims for the inner chamber. Passing through Luceum gives his companion a way in. The traveller is still the Vis who attended Callidus’s funeral.", [4, 5], "ostius"],
     ["forum", "Caten", "After the confrontation", "LVII · Forum, p. 498", "Vis has to think about what news will already have reached the city. Conflict with the Military leadership is about to spread into the streets.", [4, 5]],
     ["harbour", "Docks", "A city stalled", "LXV–LXVIII · view towards the docks, pp. 581–582", "The great machines have fallen silent. A view of the waterfront gives the reader a measure of the damage before the attempt on the prison. This is a sighting from the city.", [5], "council"],
-    ["cells", "South Caten Prison", "A rescue in the dark", "LXXI–LXXII · roof and cells", "Decimus’s attack has injured Vis before he can reach the people he came for. He frees Lanistia and his adoptive father. Lanistia has changed prisons since their conversation.", [4, 5], "rescue"],
+    ["cells", "South Caten Prison", "Back upstairs", "LXXII · pp. 626–628, stairs and guardroom", "The Sapper has left Ulciscor barely able to walk. Vis cedes to Lanistia again so she can help. Both guards turn away as agreed. Lanistia kills them and Vis takes a Will key to open the outer door.", [5, 11, 14], "rescue"],
+    ["door", "Domus Telimus", "A plan for East Caten", "LXXII · Kadmos’s tea and the stone medallion", "The coming attack should draw patrols away from East Caten. Vis leaves Kadmos to guide the others. Outside with Diago, he crushes the medallion Ostius gave him before making for the docks.", [5], "domus"],
     ["mask", "Caten", "The man in the mask", "LXXVII and LXXX · pp. 674 and 695", "Supports from his legs can become an arm when he wears the mask. In smoke and darkness Vis wants word to spread that Carnifex has taken a side.", [5], "city"],
     ["guide", "Alta Semita", "An answer to the signal", "LXXX · p. 701, the silent guide", "The exchange with Ka has ended. The man who spoke for him still knows a route clear of patrols and blockades. Vis and Eidhin follow without further answers.", [5], "proxy"],
     ["ship", "Docks", "An empty bireme", "LXXX · p. 701, departure", "They board a ship with no one else aboard to explain its movement. The long interval before turning towards shore makes a short walk across town an inadequate picture of the return.", [1, 5]],
@@ -387,8 +410,11 @@ function land() {
     ["house", "Farm", "An apparent loss", "LVIII–LX · pp. 507–515, road to the trial", "The burned farm makes Vis fear for those who took him in. A second reversal on the road brings him face to face with Cristoval, the father he believed dead.", [4, 5], "father"],
     ["city", "Fornax", "A city out of water", "LXII–LXIV · pp. 538–558, Columnae", "Lir brings up a city for the trial. Its wet streets are empty. The Columnae expose the visitor’s Synchronism and he barely clears the archway as the city sinks.", [4, 5], "fornax"],
     ["siege", "Caer Áras", "A challenge at the wall", "LXXIV · pp. 641–647, siege and duel", "There is little food left inside. Tara fights outside the walls. When Gallchobhar gets the better of her he makes the watching king answer for his daughter.", [5], "siege"],
-    ["gift", "Lake Áras", "An execution interrupted", "LXXIV–LXXV · pp. 648–654, water’s edge", "A prisoner who expects to die sees the fate of Rónán. Cristoval surrenders his vitaerium. Deaglán rises from the water with a silver arm and overcomes Gallchobhar.", [4, 5], "lake"],
-    ["hut", "Caer Áras", "The old hut", "LXXIX · pp. 686–694, reunion and interview", "The farm household survived. In the hut where he was once a prisoner, Vis now visits Ruarc. The man gives his former name, Caeror, in Common.", [5, 9], "ruarc"],
+    ["gift", "Lake Áras", "On the lake floor", "LXXV · pp. 651–654, lake floor and shore", "Gallchobhar sends the wounded captive into the lake. Cristoval frees his son’s bound hand and moves the medallion from his own arm to Deaglán’s neck. The silver arm that dragged Deaglán down moves at his command as he walks ashore.", [5, 12], "lake"],
+    ["wake", "Caer Áras", "An invitation", "LXXIX · pp. 686–689, after the siege", "Deaglán wakes to find the fighting over. Gráinne and her family invite him back to rebuild the farm. He stays in the caer but shares a meal with them before they go.", [5, 9], "survivors"],
+    ["pyre", "Lake Áras", "A king’s funeral", "LXXIX · p. 690, dusk procession", "Tara has told the people of Caer Áras that the stranger was a king. They sing as his son helps carry him to the shore. Deaglán lights the pyre beside the water where Cristoval saved him.", [5], "cairns"],
+    ["burial", "Cairns", "Two fathers", "LXXIX · pp. 691–692, torchlit grove", "The bearers follow the shore and walk through the trees to a grove. Tara chose the three whorls above Cristoval’s burial place. Her own father’s cairn stands nearby.", [5], "cairns"],
+    ["hut", "Caer Áras", "The old hut", "LXXIX · pp. 692–694, Ruarc’s torc", "In the hut where he was once a prisoner, Deaglán hears Ruarc give his old name, Caeror. Ruarc blames a counterpart of Deaglán for a mistake. Deaglán crushes the offered torc but agrees to wait for an explanation before revealing his identity.", [5, 13], "ruarc"],
   ]);
   const bend = (from, to, ...via) => ({ from, to, via, directed: true });
   passages.push(
@@ -428,7 +454,9 @@ function land() {
     cut("Loch Traenala", "Farm", "The visit to the farm interrupts the expedition to Fornax."),
     cut("Farm", "Fornax", "The city is submerged until Lir intervenes. The intervening meeting with Cristoval takes place on the way."),
     cut("Fornax", "Caer Áras", "The escape from the trial precedes the siege."),
-    { from: "Caer Áras", to: "Lake Áras", via: [[614, 829], [684, 848], [718, 859]] }
+    { from: "Caer Áras", to: "Lake Áras", via: [[614, 829], [684, 848], [718, 859]] },
+    bend("Lake Áras", "Cairns", [768, 834], [769, 804]),
+    cut("Cairns", "Caer Áras", "After the visit to the two cairns LXXIX returns to the hut where Ruarc is held.")
   );
   return { ...read("", "From the Academy to the crypt",
     "Caten and the enlarged island of Solivagus face one another across the Sea of Quus. The two large rivers on the island mark limits of the contest. Buildings, streets and tracks give approximate positions. The Circus at the western margin stands for a trip out of Caten. Read the four lower panels separately in journey order. Each gathers scenes at a different scale. At the pyre and again after the war reaches the city, watch for the same two friends.",
@@ -441,10 +469,10 @@ write(land());
 // awakenings introduce the upper and lower tracks. A detour with Ostius
 // still belongs to the middle traveller, even when he visits Luceum.
 function timeline() {
-  const { sources, byBook, read, cite } = series([[prison, first, glossary, print, wagerText],
-    [ridge, funeral, second, recap, close, cache, households, guide]], [
+  const { sources, byBook, read, cite } = series([[prison, first, glossary, print, wagerText, signal, scraps, blade],
+    [ridge, funeral, second, recap, close, cache, households, guide, ...rescueSources]], [
     caveats[0] + " Pages follow the US hardcover. The two awakenings revisit the Gate after the choice in the infirmary.",
-    caveats[1] + " Chapter accounts supplement the indexed excerpts for the prison rescue and Ruarc’s warning. The effect of the blow in the pyramid remains open.",
+    caveats[1] + " " + secondCheck + " The effect of the blow in the pyramid remains open.",
   ]);
   const tracks = [
     ["obiteum", "Obiteum", "Siamun", "#714172"],
@@ -452,18 +480,25 @@ function timeline() {
     ["luceum", "Luceum", "Deaglán", teal],
   ].map(([id, label, sublabel, tint]) => ({ id, label, sublabel, tint }));
   const events = [], links = [], eras = [], segments = [], routes = [];
+  // An event indexes the sheet bibliography. A route visit indexes just
+  // its own novel, even when the same event appears on several paths.
+  function reading(v, key, name, note, chosen) {
+    const visits = chosen.map(e => ({
+      id: key + "/" + e.id, place: e.name, label: tracks.find(t => t.id === e.track).label + " · " + e.name,
+      locator: e.locator, note: e.note, refs: e.refs.map(i => byBook[v].indexOf(sources[i])),
+    }));
+    return { name, note, visits, stops: visits.map(s => s.place), refs: unique(visits.flatMap(s => s.refs)) };
+  }
   function novel(id, label, name, note, scenes) {
     const v = eras.length, t0 = events.length, t1 = t0 + scenes.length;
-    segments.push({ id, t0, t1, mode: "linear", weight: v ? 6 : 4, breakAfter: !v });
+    segments.push({ id, t0, t1, mode: "linear", weight: v ? 62 : 38, breakAfter: !v });
     eras.push({ id, label, dates: titles[v], segment: id, t0, t1 });
-    const stops = [];
     for (const [key, track, title, date, urls, detail, kind = "milestone"] of scenes) {
       const readingOrder = events.length + 1;
-      events.push({ id: key, track, name: title, date: date.split(" · ")[0].replace("Closing passages", "Coda").replace("After the Arena", "After XXI").replace("After the ruin", "After XLI"), kind, readingOrder, t: readingOrder - .5,
+      events.push({ id: key, track, name: title, date: date.split(" · ")[0].replace("Closing passages", "Coda").replace("After the ruin", "After XLI"), kind, readingOrder, t: readingOrder - .5,
         era: id, segment: id, major: true, books: [titles[v]], ...cite(urls, titles[v] + " · " + date, detail) });
-      stops.push(title);
     }
-    routes.push([{ name, note, stops, refs: byBook[v].map((_, i) => i) }]);
+    routes.push([reading(v, id, name, note, events.slice(t0))]);
   }
   novel("school", "I · One past", "Vis and Callidus", "Read the promises in the order they are made. Only after the recess does the class list change.", [
     ["feint", "res", "Hrolf’s feint", "I · Letens", [prison], "Vis spots the ruse in Hrolf’s red formation. A visitor interrupts this first game of Foundation."],
@@ -475,7 +510,7 @@ function timeline() {
     ["villa", "res", "Instruction", "XI–XIII · Villa Telimus, pp. 106–137", [print, glossary], "The household introduces a second kind of contest. Lanistia trains his body while the moving walls at the villa prepare him to use Will in the Academy’s Labyrinth."],
     ["sedotia", "res", "Below the Arena", "XIX–XX · sewers, pp. 167–173", [print], "Sedotia leads Vis out of the crowd and into the muck beneath the spectacle. She wants him as close as possible to the top of the graduating class."],
     ["teacher", "res", "Melior", "XX–XXI · naumachia, pp. 182–195", [glossary, print], "The leader before him knows him as Diago. Recognising his former tutor Estevan changes the meaning of a death for which the crowd gives Vis the credit.", "revelation"],
-    ["cipher", "res", "A cipher", "After the Arena · pp. 198–200", [print], "Ulciscor describes the game of spies he played with his brother. The decoded message brings the word Luceum back into the story, beside Obiteum."],
+    ["cipher", "res", "A cipher", "XXII · after the Arena, pp. 198–200", [print], "Ulciscor describes the game of spies he played with his brother. The decoded message brings the word Luceum back into the story, beside Obiteum."],
     ["stables", "res", "Stable duty", "XXV–XXVIII · tables and stables, pp. 226–230", [glossary, first, print], "Vis should keep his head down in Seven. He takes Callidus’s side against Eidhin instead. His punishment gives him time in Emissa’s company."],
     ["code", "res", "Cymrian", "XXX–XXXI · teaching maze, pp. 264–276 and 404", [print], "A shared language turns Eidhin into an ally. The issue for Dultatis is whether their way of communicating counts as a prohibited code."],
     ["dome", "res", "The warning", "XXXIII · first ruin, pp. 292–293", [print], "Vis can read the message by the images on the wall. Then he sees lips moving. Another voice in the dome knows the warning against opening the Gate.", "discovery"],
@@ -486,8 +521,8 @@ function timeline() {
     ["home", "res", "A guest on Suus", "LII–LVII · beach and palace, pp. 443–484", [print, glossary], "Indol meets his father. Vis can only remember his. From the palace passages he overhears political dealings. Fadrique shows him what remains of the old household."],
     ["emissa", "res", "Vis concedes", "LX · mess, pp. 502–504", [print], "The first game with Emissa is bait. Vis gives up a game he expects to lose, then sets up the stones again where Belli can see him."],
     ["terms", "res", "Two offers", wager, [first, wagerText], "Two Praeceptors hear Vis risk a Governance pledge against Belli’s seat in Three. Vis quietly offers Belli a draw if she returns Callidus’s papers."],
-    ["recess", "res", "Papers back", "LX · recess, pp. 508–509", [first, print], "Callidus signals to Vis that he has the papers back. Belli’s seat has yet to change hands."],
-    ["win", "res", "Belli yields", "LX · resumed play, pp. 509–510", [first, print], "Vis breaks his private promise. Belli concedes and Vis takes her place in Three."],
+    ["recess", "res", "Papers back", "LX · recess, alternate edition p. 561", [first, signal], "Belli returns after ten minutes. Callidus follows, meets Vis’s eyes, signals success and goes back upstairs. Vis takes time over a plate of food so that Callidus can hide the papers."],
+    ["win", "res", "Belli yields", "LX · resumed play, p. 510 and alternate edition p. 562", [print, scraps], "Vis breaks his private promise. When Belli threatens a search, Callidus shows her burnt scraps. Belli concedes and Vis takes her place in Three. The next visit to Seven shows what survived."],
     ["records", "res", "Seven’s dorm", "LXI–LXII · papers, pp. 517–518", [print], "When their practice ends, Callidus leads Vis up to the empty dormitory. This time Vis can read the documents for himself. They record deaths at the Academy."],
     ["team", "res", "The team", "LXII–LXIV · Iudicium, pp. 524–538", [first, print], "Callidus and Aequa support Vis in the test. Belli’s invitation tempts one of them away, but Callidus refuses to go without Vis."],
     ["gate", "res", "The Gate", "LXVI–LXVIII · Labyrinth, pp. 558–566", [first, print], "Vis finds Belli dead during his attempt on the real maze. Warnings and a wound follow his passage. Only the closing scenes disclose what happened on the other side.", "divergence"],
@@ -496,7 +531,7 @@ function timeline() {
     ["loss", "res", "Callidus dies", "LXXIII–LXXIV · lookout and infirmary, pp. 601–608", [first, print], "The friend with a view to the north fails to signal. Vis survives, losing an arm. In the infirmary Eidhin offers to remember Callidus with him.", "death"],
     ["office", "res", "Governance", "LXXIV · the Censor’s office, p. 610", [print], "Veridius urges a choice that would keep Vis close to Religion. Vis remembers how Callidus spoke of his father and chooses to work in Governance."],
     ["toll", "luceum", "A toll", "Closing passages · Luceum, pp. 616–617", [print, first], "At a version of the chamber that demands payment, Vis sees two circles at shoulder width. The man he meets speaks Vetusian and predicts another arrival.", "divergence"],
-    ["return", "obiteum", "Caeror lives", "Closing passages · Obiteum, greeting at the Gate", [first, glossary], "The brother whose death prompted an investigation is here to meet Vis. The sequel opens with the two of them making their escape.", "revelation"],
+    ["return", "obiteum", "Caeror lives", "Closing passages · Synchronism, Obiteum, alternate edition p. 684", [first, blade], "Caeror asks after Ulciscor but interrupts himself. The connection between the three versions is fading. To get a warning to the Vis still in the Gate in Res, he puts a knife into this Vis’s hand.", "revelation"],
   ]);
   novel("worlds", "II · Three lives", "The three versions", "Read in chapter order. Each new name belongs to one continuation of Vis’s life.", [
     ["wall", "obiteum", "The Seawall", "I · red glass", [ridge], "Vis recognises Solivagus by the way the white pillars tame the waves. The forests and rivers he remembers have disappeared. Caeror says two other versions of Vis exist.", "discovery"],
@@ -540,33 +575,36 @@ function timeline() {
     ["council", "res", "At the docks", "LXVIII · council, pp. 581–588", [second], "The machines stand idle and smoke hangs over Praedium. Livia is with her father when the council gathers. News of the coming attack leaves little time to act."],
     ["water", "obiteum", "The well", "LXIX · Qabr, garden and well", [second, recap], "The garden is dying. The purification beneath the well depends on the ruined bodies of Gleaners. The means to keep a settlement alive carries a cost concealed from its surface."],
     ["crook", "obiteum", "Crook and flail", "LXX · golden chamber, pp. 602–604", [second], "What had been a symbol on a sealed door becomes a pair of objects Siamun can take in his hands. He tests the flail against stone and sees how little resistance it offers."],
-    ["aequa", "res", "The rooftop", "LXXI · South Caten Prison, pp. 605–609", [second, recap], "Decimus holds Aequa while he recalls his daughter’s death at the Arena. Aequa dies in the ambush. The rescue now depends on a badly injured Vis.", "death"],
-    ["rescue", "res", "South Caten Prison", "LXXI–LXXII · cells and departure", [second, recap], "Vis makes his way into a different prison to free Lanistia and Ulciscor. The next destination is the docks."],
+    ["aequa", "res", "The rooftop", "LXXI · South Caten Prison, pp. 605–609", [second], "Decimus holds Aequa while he recalls his daughter’s death at the Arena. Iro, he says, died three days ago. Aequa dies in the ambush. The rescue now depends on a badly injured Vis.", "death"],
+    ["stairs", "res", "Lanistia waits", "LXXII · South Caten Prison, first level and the news on the stairs, pp. 622–623", [second], "Vis reaches Lanistia first. His Will helps her walk but brings back the voice. On the stairs she relinquishes it. When Vis says Caeror may still live, she refuses to hide that possibility from his brother."],
+    ["winch", "res", "The winch", "LXXII · lower cells, pp. 623–626", [second, winch], "Searching for Ulciscor, Vis finds Relucia. He lifts her off the Sapper to question her about the Anguis. He releases the winch and leaves her behind. The account resumes as Vis helps Ulciscor upstairs."],
+    ["rescue", "res", "South Caten Prison", "LXXII · stairs and guardroom, pp. 626–628", [second, winch, keyAtDoor], "Vis helps Ulciscor upstairs past his wife’s alcove and cedes to Lanistia again. The guards turn their backs as agreed. Lanistia kills both. Vis takes a key and opens the door."],
+    ["domus", "res", "Home to Kadmos", "LXXII · walk to Domus Telimus and departure", [second], "Vis denies seeing Relucia. He brings Ulciscor and Lanistia to Kadmos. Leaving the house with Diago, Vis destroys Ostius’s stone medallion. His next destination is the docks."],
     ["bridge", "obiteum", "Back to Duat", "LXXIII · the crossing, p. 637", [second, recap], "Siamun uses the crook to break up the ground as he moves. He returns to the city with weapons taken from the place where he first learnt how it was governed."],
-    ["siege", "luceum", "Tara’s duel", "LXXIV · siege, pp. 641–648", [second], "Tara holds her own at first. As Gallchobhar’s greater reach and endurance tell, he turns his attention to her father. Rónán must decide what he will surrender for her."],
-    ["lake", "luceum", "A father’s gift", "LXXV · Lake Áras, pp. 651–654", [second, recap], "Rónán dies. Cristoval gives up his vitaerium for his son. A silver arm breaks the surface of the lake and Deaglán walks towards Gallchobhar."],
+    ["siege", "luceum", "Tara’s duel", "LXXIV · siege, pp. 641–648", [second], "Tara cuts Deaglán free. Gallchobhar intercepts them and outlasts her in the duel. Rónán must decide what he will surrender for his daughter."],
+    ["lake", "luceum", "A father’s gift", "LXXV · Lake Áras, pp. 651–652", [second, medallion], "Gallchobhar kills Rónán and kicks Deaglán into the lake. Cristoval tears away the rope and fastens his own medallion around his son’s neck. He stops Deaglán from taking it off."],
+    ["silver", "luceum", "Silverhand", "LXXV · lake floor and shore, pp. 653–654, then Lir’s staff and the duel", [second, medallion], "The medallion sustains Deaglán underwater. He realises he has imbued the silver arm when it moves without the straps. On shore he takes up Lir’s staff and challenges Gallchobhar. The rival’s blade breaks against the arm."],
     ["kiya", "obiteum", "Kiya decides", "LXXVI · the request, pp. 666–667", [second], "At her mother’s request Kiya connects to the Nomarch to divert attention from Siamun. She whispers to Netiqret, who catches her before she hits the floor."],
     ["city", "res", "A city divided", "LXXVII · in the armour, p. 674", [second, guide], "The mask settles into place. Vis forms an arm from the supports of his legs as he admits that he let others use him. The figure in the armour will take the name Carnifex into the streets."],
     ["blow", "obiteum", "The sleeper", "LXXVIII · pyramid, pp. 680–683", [second], "Beyond the scarab door Siamun finds a body and traces of Will. As the Gleaners break through the door he drives a knife into the man’s heart. Neither the identification as Ka nor its effect elsewhere is certain."],
     ["survivors", "luceum", "The family lives", "LXXIX · Caer Áras, pp. 686–689", [second, households], "Tara and the warriors greet Deaglán. Gráinne, the children and Onchú are there too. What he saw at the farm was insufficient to tell him who had died.", "revelation"],
-    ["ruarc", "luceum", "Ruarc’s warning", "LXXIX · surrender, pp. 692–694", [second, guide], "In the hut where Vis was once held, the prisoner switches to Common and gives his former name as Caeror. The warning leaves the counterpart responsible for a mistake unnamed.", "revelation"],
+    ["cairns", "luceum", "Burial", "LXXIX · procession, pyre and grove, pp. 690–692", [second], "Deaglán lights his father’s pyre at the lakeside. Tara has chosen a triskeles for the entrance to Cristoval’s cairn. Nearby, she stops at the stone that seals her own father’s resting place."],
+    ["ruarc", "luceum", "Ruarc’s warning", "LXXIX · the prisoner, the torc and the door, pp. 692–694", [second, confession], "Ruarc calls himself Caeror in Common. He blames an unnamed counterpart of Vis for a mistake. Deaglán crushes the offered torc but agrees to keep his identity from the draoi until he has heard Ruarc out.", "revelation"],
     ["proxy", "res", "Ka’s guide", "LXXX · Alta Semita to the docks, pp. 695–701", [second], "A man speaks for Ka amid the smoke. Once he stops conversing he still takes Vis and Eidhin around patrols and onto an empty bireme."],
     ["cascade", "res", "The Cascade", "LXXX · Necropolis, pp. 704–707", [second, guide], "Three iunctii will cede and use their remaining Will to wake others. Vis begins the process despite Eidhin’s objections. His mother and sister recognise him."],
     ["greeting", "res", "A voice", last, [close, second], "Eidhin smiles past Vis for the first time since the Iudicium. Before Vis can turn a familiar voice addresses him. The only name in the words is his own.", "revelation"],
   ]);
   const select = id => events.find(e => e.id === id);
-  function strand(v, name, note, keys) {
-    const chosen = keys.split(" ").map(select);
-    routes[v].push({ name, note, stops: chosen.map(e => e.name),
-      refs: unique(chosen.flatMap(e => e.refs.map(i => byBook[v].indexOf(sources[i])))) });
+  function strand(v, key, name, note, keys) {
+    routes[v].push(reading(v, key, name, note, keys.split(" ").map(select)));
   }
-  strand(0, "The Telimus investigation", "Follow the secret language of the brothers from a question in the prison to Caeror himself beyond the maze.", "nateo adopt cipher dome wife trial gate return");
-  strand(0, "A seat in Three", "Which rules are left to the teachers and which promises are known only to the players?", "feint stables code emissa terms recess win records team loss office");
-  strand(0, "The Anguis and the heir", "Sedotia can speak to the prince under either of his names. Follow her changes of role into the old palace.", "adopt attack sedotia teacher wife festival home");
-  strand(1, "The Censor’s household", "From the funeral to the last voice, follow what the dead son leaves to his family and to the winner.", "pyre father-papers livia challenge race grave cache council cascade greeting");
-  strand(1, "The route to the sleeper", "The man who sees a Gleaner kill can learn to direct one. Each further barrier requires an ally inside the city.", "wall djedef tash duat ahmose name nomarch rehearsal temple alarm escape daughter water crook bridge kiya blow");
-  strand(1, "Who protects Deaglán?", "Compare an oath, a family’s hospitality, the school’s choice of a fighter and two fathers’ answers at the lake.", "cian flight farm lir oath duel traenala band selection father fornax siege lake survivors ruarc");
-  strand(1, "Prisoners and messengers", "Lanistia’s account of compulsion anticipates other voices speaking through bodies in Res. Keep the excursion with Ostius on this path.", "chains lanistia grave dog marcus ostius basilica forum baine aequa rescue city proxy cascade");
+  strand(0, "inquiry", "The Telimus investigation", "Follow the secret language of the brothers from a question in the prison to Caeror himself beyond the maze.", "nateo adopt cipher dome wife trial gate return");
+  strand(0, "three", "A seat in Three", "Which rules are left to the teachers and which promises are known only to the players?", "feint stables code emissa terms recess win records team loss office");
+  strand(0, "anguis", "The Anguis and the heir", "Sedotia can speak to the prince under either of his names. Follow her changes of role into the old palace.", "adopt attack sedotia teacher wife festival home");
+  strand(1, "censor", "The Censor’s household", "From the funeral to the last voice, follow what the dead son leaves to his family and to the winner.", "pyre father-papers livia challenge race grave cache council cascade greeting");
+  strand(1, "sleeper", "The route to the sleeper", "The man who sees a Gleaner kill can learn to direct one. Each further barrier requires an ally inside the city.", "wall djedef tash duat ahmose name nomarch rehearsal temple alarm escape daughter water crook bridge kiya blow");
+  strand(1, "protection", "Who protects Deaglán?", "Compare an oath, a family’s hospitality, the school’s choice of a fighter and two fathers’ answers at the lake.", "cian flight farm lir oath duel traenala band selection father fornax siege lake silver survivors cairns ruarc");
+  strand(1, "prisoners", "Prisoners and messengers", "Lanistia’s account of compulsion anticipates other voices speaking through bodies in Res. Keep the excursion with Ostius on this path.", "chains lanistia grave dog marcus ostius basilica forum baine aequa stairs winch rescue domus city proxy cascade");
   function link(from, to, kind, label, note, certainty = "canonical") {
     const pair = [from, to].map(id => events.find(e => e.id === id));
     links.push({ from, to, kind, label, shortLabel: label, note, certainty, ...(kind === "foreshadow" && { curve: -168 }),
@@ -587,7 +625,7 @@ function timeline() {
     chart: "timeline", archetype: "chronicle", calendar: "Selected scenes in chapter order",
     cartouche: [348, 43], tracks, eras, events, links, chronology,
     scale: { unit: "scene", xLeft: 163, xRight: 1360, breakGap: 23, segments },
-    axis: { ticks: [["nateo", "I · Prison"], ["cipher", "XXI · Cipher"], ["terms", "LX · Match"],
+    axis: { ticks: [["nateo", "I · Prison"], ["cipher", "XXII · Cipher"], ["terms", "LX · Match"],
       ["pyre", "III · Funeral"], ["grave", "XXXIII · Grave"], ["ostius", "LI · Detour"], ["cascade", "LXXX · Return"]]
       .map(([id, label]) => ({ t: select(id).t, segment: select(id).segment, label, major: true })) },
     annotations: [
@@ -601,10 +639,10 @@ function timeline() {
 write(timeline());
 
 function family() {
-  const { byBook, cite, read } = series([[glossary, prison, first, print, wagerText],
-    [ridge, funeral, second, close, cache, households, guide, recap]], [
-    "Read the upper lines as family ties. A diamond marks adoption. The routes trace changes of obligation as well as descent. The glossary identifies the fathers, and the page numbers refer to the Saga Press hardcover.",
-    "Three paths start with the same childhood. A name used in another world can hide different memories. The partial previews establish the farm household and the greeting. Chapter accounts supplement the warning in the hut and the detailed sequence of the prison rescue.",
+  const { byBook, cite, read } = series([[glossary, prison, first, print, wagerText, signal, blade],
+    [ridge, funeral, second, close, cache, households, guide, ...rescueSources]], [
+    "Read the upper lines as family ties. A diamond marks adoption. The routes trace changes of obligation as well as descent. The glossary identifies the fathers. Page numbers follow the Saga Press hardcover unless marked otherwise. " + firstCheck,
+    "Three paths start with the same childhood. A name used in another world can hide different memories. The farm household and the greeting appear in the indexed excerpts. " + secondCheck,
   ]);
   const houses = [
     ["telimus", "Telimus", "#5c4573", "A senator acts on his brother’s disappearance. His wife has a separate use for their adopted son."],
@@ -629,12 +667,14 @@ function family() {
     "Lerius presides over the family rite for Caeror. As the surviving brother and Lanistia trade memories, the reader sees what a place in this household costs its newest member.");
   member("caeror", 116, 256, "telimus", "Caeror", "Reported dead", suus, "I · glossary, Caeror Telimus and the brothers’ cipher, pp. 198–200",
     "His school record ends in the Iudicium. A private code the brothers used in childhood lets Ulciscor read a warning about two places he has never seen. The warning outlives its author in Res.");
-  member("relucia", 278, 256, "telimus", "Relucia", "Also Sedotia", suus, "I · VII–VIII, pp. 79–81 and XXXVII–XXXVIII, pp. 333–338",
-    "Before Vis knows her as Ulciscor’s wife, Sedotia knows him as Diago. The same woman can claim the confidence of an adopted son and appeal to the dispossessed heir of Suus.", { aliases: ["Sedotia"] });
-  member("ulciscor", 457, 256, "telimus", "Ulciscor", "Adopts Vis", [glossary, prison, first], "I · Hospius in the glossary, I, east forty-one and V–VI, orphanage",
-    "The man who pays for discretion after the visit to Nateo becomes Vis’s legal father. Sending a student into the Academy gives him a way to continue investigating his brother.", { aliases: ["Sextus Hospius", "Hospius"] });
-  member("cristoval", 602, 137, "suus", "Cristoval", "King of Suus", [glossary, second, recap], "I · glossary, Cristoval and Diago. II · LIX–LX, p. 514 and LXXV, Lake Áras",
-    "His son knows of the hanging from Fadrique. When Cristoval appears in Luceum, Diago’s first questions concern the other people he lost. Later his father gives him the protection of a vitaerium.");
+  member("relucia", 278, 256, "telimus", "Relucia", "Also Sedotia", [...suus, winch], "I · VII–VIII, pp. 79–81 and XXXVII–XXXVIII, pp. 333–338. II · LXXII, pp. 623–626",
+    "Before Vis knows her as Ulciscor’s wife, Sedotia knows him as Diago. She still uses that name when he finds her in prison. Vis leaves her behind. Her husband passes the alcove without looking in.", { aliases: ["Sedotia"] });
+  member("ulciscor", 457, 256, "telimus", "Ulciscor", "Adopts Vis", [glossary, prison, first, second, winch], "I · Hospius in the glossary, I, east forty-one and V–VI, orphanage. II · LXXII, stairs and farewell",
+    "The man who pays for discretion after the visit to Nateo becomes Vis’s legal father. On the prison stairs he admits that sending his adopted son into the Labyrinth could have killed him.", { aliases: ["Sextus Hospius", "Hospius"] });
+  member("lanistia", 416, 407, "telimus", "Lanistia", "Tutor", [glossary, second, keyAtDoor], "I · XI–XIII, tutor at the villa. II · XIV–XV, East Caten Prison and LXXII, pp. 622–623 and 627–628",
+    "The tutor belongs here as a friend of the Telimus family. When Vis confides that Caeror might still be alive, she says his brother deserves to know. She later helps Ulciscor walk out of prison.", { w: 105 });
+  member("cristoval", 602, 137, "suus", "Cristoval", "King of Suus", [glossary, second, medallion], "I · glossary, Cristoval and Diago. II · LIX–LX, p. 514, LXXV, p. 652 and LXXIX, pp. 690–692",
+    "His son knows of the hanging from Fadrique. When Cristoval appears in Luceum, Diago’s first questions concern the other people he lost. The father who fastens his own medallion around his son’s neck receives a king’s funeral at Lake Áras.");
   member("mother", 805, 137, "suus", "Vis’s mother", "At the reunion", [second, guide], "II · LXXX, the crowd at the Necropolis, p. 707",
     "A woman addresses the prince by his old name before the final greeting. Vis finds his mother and sister in the crowd. Their recognition and the next voice come from different directions.", { w: 157 });
   member("ysabel", 710, 256, "suus", "Ysabel", "Elder sister", [...suus, second], "I · glossary, Ysabel and Suus, p. 455. II · p. 77 and LXXX, p. 707",
@@ -643,22 +683,22 @@ function family() {
     "Cari built sandcastles on Suus. Her brother remembers giving her a handicap at Foundation and recalls her again when Netiqret must decide whether to ask her own child for help.", { aliases: ["Cari"] });
   member("father", 1115, 137, "ericius", "Ericius", "Censor", [funeral, second], "II · III, pp. 23–30 and Placement, pp. 164–166",
     "Ericius gives the eulogy, then speaks privately to the surviving student. He later presides when his daughter cedes Will to the young man his son had helped.");
-  member("callidus", 1020, 256, "ericius", "Callidus", "Class Seven", [glossary, first, print, funeral, cache], "I · LX, pp. 508–510 and LXII–LXIV. II · III and XLII, p. 378",
-    "He signals when the documents are safe. Joining Vis’s support team puts him in danger again. His father’s papers remain at school after his funeral.", { solid: true });
+  member("callidus", 1020, 256, "ericius", "Callidus", "Class Seven", [glossary, first, print, signal, funeral, cache], "I · LX, pp. 508–510 and alternate edition p. 561, then LXII–LXIV. II · III and XLII, p. 378",
+    "He catches Vis’s eye to signal that he has the papers, then leaves again to hide them. Joining Vis’s support team puts him in danger again. His father’s papers remain at school after his funeral.", { solid: true });
   member("livia", 1220, 256, "ericius", "Livia", "Callidus’s sister", [second], "II · reception before Placement, pp. 158, 164–167 and council, p. 582",
     "When Vis says how often her brother spoke of her, the formal manner slips. Later he must receive her Will with the others as Ericius looks on.");
   member("vis", 568, 386, "suus", "Vis", "Born Diago", [glossary, first, wagerText], "I · glossary, Vis, Solum and Diago. V–VI and LX, pp. 504–510",
     "Solum records an orphan’s status. Telimus records an adoption. At the school table he stakes his political future for a friend while concealing the private terms from the teachers.", { solid: true, aliases: ["Diago", "Vis Solum", "Vis Telimus"], w: 174 });
-  member("caeror-east", 106, 407, "telimus", "Caeror in Obiteum", "Guide at the Seawall", [ridge, second], "I · closing passages. II · I, amulet and descent, pp. 5–6",
-    "The man beside Vis in the ruined world knows the significance of the device on his arm. He learns of Ulciscor’s investigation from the boy who undertook it.", { size: 15, w: 163 });
-  member("ruarc", 286, 407, "telimus", "Ruarc", "In Luceum", [second, guide], "II · LXXIX, surrender and the hut at Caer Áras, pp. 686 and 692–694",
-    "The prisoner has surrendered by choice. He gives his old name, Caeror, in Common. His warning does not specify which version of Vis made the mistake.");
+  member("caeror-east", 106, 407, "telimus", "Caeror in Obiteum", "Guide at the Seawall", [blade, ridge, second], "I · Synchronism, alternate edition p. 684. II · I, amulet and descent, pp. 5–6",
+    "Hearing that his brother thinks him dead, Caeror starts to ask about Ulciscor. The need to warn Vis in Res cuts him short. On the descent Vis can tell him more about his brother’s inquiry.", { size: 15, w: 163 });
+  member("ruarc", 286, 407, "telimus", "Ruarc", "In Luceum", [second, confession], "II · LXXIX, surrender, the torc and the plea at the door, pp. 686 and 692–694",
+    "The prisoner speaks Common to give his old name, Caeror. He is startled to learn that Vis knows Ulciscor. He says a counterpart of Vis made a mistake, without identifying which one. He asks Deaglán to conceal his identity from the draoi.");
   member("siamun", 372, 542, "suus", "Vis in Obiteum", "Siamun", [ridge, second, guide], "II · I, XXXI–XXXII, LXXVI and LXXVIII, pp. 666–667 and 680–683",
     "The name he offers in Duat fails a check against the records. Kiya knows him by it when her mother asks for access. At the table in the pyramid he still has to guess whose body he sees.", { aliases: ["Siamun"], w: 156 });
   member("catenicus", 568, 542, "suus", "Vis in Res", "Catenicus", [ridge, funeral, second, close], "II · I, III and LXXX, pp. 704–707",
     "The public title survives the funeral. A woman in the crowd calls him Diago. Only after Eidhin looks past him does a new voice address him as Vis.", { aliases: ["Catenicus"], solid: true });
-  member("deaglan", 750, 542, "suus", "Vis in Luceum", "Deaglán", [ridge, second, households], "II · I, XIII, pp. 105–107 and LXXIV–LXXV, pp. 647–654",
-    "Gráinne’s household settles on a familiar local name for him. The stranger the king later hands over at the lake emerges from the water with a silver arm.", { aliases: ["Deaglán"], w: 151 });
+  member("deaglan", 750, 542, "suus", "Vis in Luceum", "Deaglán", [ridge, second, households, medallion], "II · I, XIII, pp. 105–107 and LXXIV–LXXV, pp. 647–654",
+    "Gráinne’s household settles on a familiar local name for him. His father’s medallion preserves him underwater. The silver arm was already strapped to him when he sank. He can now move its fingers.", { aliases: ["Deaglán"], w: 151 });
   const siblings = [
     ["quiscil", "Quiscil", "Military", "indol", "Indol", "Host on Suus", suus, "I · glossary, Indol, and LII–LVII, pp. 443–455",
       "Dimidius Quiscil greets his son with an embrace. Their family’s position makes the old royal residence available to the visiting students.",
@@ -669,9 +709,9 @@ function family() {
     ["volenis", "Aemilius", "Sytrece", "belli", "Belli", "Class Three", [second, wagerText, print], "II · III, p. 30 and glossary, p. 713. I · LX, pp. 508–510",
       "The proconsul of Sytrece is the father to whom Belli threatens to deliver the Census documents. The threat alone has consequences for Callidus.",
       "Callidus shows her a pattern of deaths in the contest. She turns his concern into leverage, then gives up the documents on the understanding that Vis will draw."],
-    ["decimus", "Decimus", "Magnus Tertius", "iro", "Iro", "Charioteer", [second], "II · XXVI–XXX, pp. 233–236 and 254–264, rooftop, p. 607 and glossary, p. 713",
+    ["decimus", "Decimus", "Magnus Tertius", "iro", "Iro", "Charioteer", [second], "II · XXVI–XXX, pp. 233–236 and 254–264, LXXI, pp. 607–608, and glossary, p. 713",
       "The senator challenges Vis before the race. On the prison roof he tells a much older story about the daughter he lost at the Arena.",
-      "The son contests the track while his father contests Vis’s standing. The danger of a collision makes it hard to distinguish race tactics from a personal quarrel."],
+      "The son contests the track while his father contests Vis’s standing. On the prison roof Decimus tells Vis that Iro died three days earlier despite the vitaerium."],
   ];
   siblings.forEach(([house, parent, role, id, child, part, urls, where, elder, younger], i) => {
     const x = 897 + i * 132;
@@ -688,8 +728,8 @@ function family() {
     "He teases Deaglán about his usefulness to the household. Their joking resumes at the reunion. The narrative spells his name Tadhg where the glossary prints Tadgh.", { aliases: ["Tadgh"] });
   member("ronan", 583, 728, "aras", "Rónán", "King", [second], "II · XXIV, pp. 207–212 and LXXIV–LXXV, pp. 646–651",
     "He insists that an oath gives him authority to judge the newcomer. When Gallchobhar holds his daughter at spear point, the king must weigh her life against that protection.");
-  member("tara", 583, 855, "aras", "Tara", "The king’s daughter", [second, recap], "II · XXXV, pp. 316–317 and LXXIV, pp. 644–647",
-    "Training shows what she can do against Conor. At the siege she faces a warrior who can outlast her. His appeal to her father changes a duel into a demand for terms.", { w: 151 });
+  member("tara", 583, 855, "aras", "Tara", "The king’s daughter", [second], "II · XXXV, pp. 316–317, LXXIV, rescue attempt and duel, LXXIX, pp. 690–692",
+    "She cuts Deaglán’s bonds before Gallchobhar intercepts them and forces a choice on her father. In the grove she shows Deaglán the cairns of both their fathers.", { w: 151 });
   member("gallchobhar", 795, 855, "aras", "Gallchobhar", "Rival", [second], "II · XXVII, p. 241 and LXXIV–LXXV, pp. 644–654",
     "Rónán can halt an earlier fight. At the lake his former authority offers little protection. Gallchobhar’s treatment of the surrendered king is visible to the captive Deaglán.");
   member("baine", 1041, 728, "cymr", "Baine", "A secret visit", [second], "II · LXV–LXVI, the warning, pp. 569–573",
@@ -698,7 +738,7 @@ function family() {
     "Vis learns only now that the two boys were born minutes apart. Baine dates the boy’s death to the Republic’s attack four years earlier.", { w: 110 });
   member("eidhin", 1107, 855, "cymr", "Eidhin", "Younger twin", [second, funeral, close], "II · III, LXV–LXVI, p. 572 and LXXX, pp. 705–707",
     "After listening to Baine, Vis wonders how much of his friend’s grief he has missed. It is Eidhin who later objects to commanding the dead and who smiles before the greeting.", { w: 110 });
-  member("netiqret", 1277, 728, "duat", "Netiqret", "Mother", [second, recap], "II · LXI, p. 531 and LXXVI, pp. 666–667",
+  member("netiqret", 1277, 728, "duat", "Netiqret", "Mother", [second], "II · LXI, p. 531 and LXXVI, pp. 666–667",
     "On the escape route she tells Siamun how the child is related to her. When she finally asks Kiya to act, she kneels to speak to her and catches her as she collapses.");
   member("kiya", 1277, 855, "duat", "Kiya", "Child iunctus", [second], "II · pp. 355, 408–411 and LXXVI, pp. 666–667",
     "The child who can deliver a blunt verdict on a dance can also speak to the system that controls the dead. The price of diverting its attention falls on her.");
@@ -714,6 +754,7 @@ function family() {
   tie("mother", "ysabel", "parent", "Mother", "II · LXXX, p. 707, the returning women. The identification of Ysa as the older sister draws on the memory on p. 77.");
   tie("father", "callidus", "parent", "Father", "II · III, the funeral. Ericius speaks of the son already laid in the crypt.");
   tie("father", "livia", "parent", "Father", "II · pp. 164–166. Ericius defends the choice of his daughter to Vis.");
+  tie("ulciscor", "lanistia", "bond", "Friends", "II · LXXII, stairs and reunion. Lanistia invokes their friendship when she refuses to hide the news of Caeror from Ulciscor.");
   tie("vis", "callidus", "bond", "Friends", "I · LX and LXII–LXIV. Vis wins the papers back. Callidus joins the support team.");
   for (const id of ["siamun", "catenicus", "deaglan"]) {
     tie("vis", id, "world-split", "The Gate", "II · I, crater ridge. Caeror explains why three people now remember a single childhood.");
@@ -745,6 +786,7 @@ function family() {
     ["ulciscor", "A way inside", "I, V–VI · census and adoption", "An identity borrowed for one visit to a prison gives way to a name Vis can use at school. Each disguise gives access to someone otherwise out of reach.", [prison, first, glossary]],
     ["vis", "Following the clue", "XXXIII · dome, pp. 292–293", "A warning in the ruin repeats the name Obiteum. The schoolboy can now test the brothers’ message against something he has seen for himself.", [print]],
     ["relucia", "The second request", "XXXVII–XXXVIII · family service, pp. 333–338", "Ulciscor sees his wife take their new son for a walk. Only Vis recognises the woman who had already approached him on behalf of the Anguis.", suus],
+    ["caeror-east", "A brother remembered", "Synchronism · Obiteum, alternate edition p. 684", "Beyond the Gate, the missing brother recognises Ulciscor’s name. He has to set his questions aside to help Vis warn his counterpart.", [blade, first], "return"],
   ]);
   trace(0, "suus", "Guests in the prince’s house", "The Quiscil welcome gives the heir entry to his former home. On the shore it is the absent children who give the place its meaning.", [
     ["quiscil", "A public welcome", "LII–LVII · p. 443, arrival", "A Military officer welcomes his son before his guests. The boy from Suus must conceal that the host occupies his own family’s house.", suus],
@@ -756,7 +798,7 @@ function family() {
   ]);
   trace(0, "seat", "Who inherits a seat in Three?", "Two students lose their places for different reasons. The winner still needs the help of the boy in Seven.", [
     ["callidus", "An appeal", "LIX · papers and the challenge", "The position of the documents matters to Callidus more than his standing in school. Vis withholds the nature of the missing property even from Emissa.", [first, print]],
-    ["belli", "A temporary reprieve", "LX · private offer, p. 508", "Belli can keep her seat by returning what she took. The guarantee she accepts is known only to the other player.", [wagerText]],
+    ["belli", "A temporary reprieve", "LX · private offer, p. 508 and recess, alternate edition p. 561", "The offer lets Belli keep her seat if she returns what she took. Callidus catches Vis’s eye behind her to confirm that she kept her part.", [wagerText, signal], "recess"],
     ["vis", "The replacement", "LX · p. 510, concession", "Once Belli yields, the public wager settles the place in Three. The teachers have no public promise of a draw to enforce.", [print], "win"],
     ["aequa", "A new alliance", "LXII–LXIV · support team, pp. 536–538", "Belli’s approach makes it appear that the young woman from the Claudius family might desert the entrant she agreed to assist.", [first, print]],
     ["callidus", "Refusing to leave", "LXIV · p. 536, Belli’s invitation", "The boy relegated to Seven refuses to go without Vis. In the field it is his loyalty that resists the rival’s appeal.", [print], "team"],
@@ -772,7 +814,7 @@ function family() {
     ["caeror-east", "An answer in person", "I · descent from the sphere", "Here the missing man can hear about his brother’s efforts in Res. Vis tells him about the mission while keeping back the story of Suus.", [ridge], "wall"],
     ["siamun", "A borrowed identity", "XXXI–XXXII · Netiqret’s enquiry", "The name offered in Duat will not stand a records check. His adopted and birth names would both have been equally foreign here.", [second, guide]],
     ["deaglan", "Local recognition", "XIII, pp. 105–109 and LXXIX, pp. 686–689", "In another world a household supplies a name that neighbours understand. The welcome after the siege shows the boy who bore it still belongs with them.", [second, households]],
-    ["ruarc", "A private admission", "LXXIX · p. 693, in the hut", "The captive switches to Common to give his former name. He dates his arrival almost eight years back, a reckoning local to his experience.", [second], "ruarc"],
+    ["ruarc", "A private admission", "LXXIX · pp. 693–694, interview and departure", "The captive dates his arrival almost eight years back. Deaglán refuses the torc and crushes it in his silver hand, but agrees to wait for an explanation before telling the draoi who he is.", [second, confession], "ruarc"],
     ["catenicus", "The limit of recognition", "LXXX · p. 707, Necropolis", "The man in Res cannot draw on the conversation in the hut. The last speaker behind him supplies no comparable statement of identity.", [close], "greeting"],
   ]);
   trace(1, "hospitality", "The family at the farm", "Follow the household’s work across three generations. A burned farm later proves a poor register of who survived.", [
@@ -780,15 +822,16 @@ function family() {
     ["grainne", "The working day", "XIII · p. 107, early rising", "Gráinne leaves early with her father and works late. The injured man can repay some of his keep by staying with the children.", inn],
     ["roisin", "Learning to speak", "XIII · pp. 107–108", "Her conversation fills the day. A young stranger learning local words has time to listen while the adults are away.", inn],
     ["tadhg", "A child’s verdict", "XIII · p. 109 and LXXIX, pp. 688–689", "The boy calls their guest a good slave. By the time they meet again the two can joke over the misreading of an animal’s burial.", inn],
-    ["deaglan", "A mistaken loss", "LVIII–LX and LXXIX · return to Caer Áras", "The fire raised the fear that none survived. Even after seeing Gráinne and the children, he is surprised to hear the grandfather answer in person.", [second, recap]],
+    ["deaglan", "A mistaken loss", "LVIII–LX and LXXIX · return to Caer Áras", "The fire raised the fear that none survived. Even after seeing Gráinne and the children, he is surprised to hear the grandfather answer in person.", inn],
   ]);
   trace(1, "king", "The king’s protection", "An oath places a stranger under royal judgement. A daughter in danger forces a choice between the sworn bond and the claim of blood.", [
     ["ronan", "Claim of jurisdiction", "XXIV · pp. 211–212", "Rónán holds that the oath lets him judge the stranger despite an objection from the druids. He sends him to train.", [second], "oath"],
     ["tara", "The king’s child", "XXXV · pp. 316–317", "Tara’s skill with a sudden change of direction costs Conor his balance. In the siege she will need a different answer to a much stronger opponent.", [second]],
     ["gallchobhar", "The terms of surrender", "LXXIV · pp. 644–648", "The longer the contest goes on, the more it favours Gallchobhar. Once he has Tara on the ground he addresses the king over her head.", [second]],
-    ["ronan", "The price", "LXXV · p. 651", "The captive Vis watches the king die. Gallchobhar uses that death as a threat against anyone else who enjoyed royal favour.", [second]],
-    ["cristoval", "Another father", "LXXV · the water at Lake Áras", "The cost now falls to the father of the captive himself. Cristoval parts with his vitaerium so that Diago can survive.", [second, recap], "lake"],
-    ["deaglan", "The return", "LXXV · p. 654", "What the onlookers see first as the young man comes out of the water is the silver arm. They have no similar view of the gift that preceded it.", [second]],
+    ["ronan", "The price", "LXXV · p. 651", "Gallchobhar taunts Rónán with the wound he has inflicted on Deaglán. The wounded captive watches him withdraw the sword and kill the king.", [second]],
+    ["cristoval", "Another father", "LXXV · p. 652, underwater", "Cristoval rips the rope loose and moves his medallion from his own arm to his son’s neck. Diago reaches to take it off. His father holds his hand to stop him.", [second, medallion], "lake"],
+    ["deaglan", "The return", "LXXV · p. 654", "The soldiers watch the silver arm rise clear of the lake. They have no similar view of the gift that preceded it.", [second], "silver"],
+    ["tara", "Beside the two cairns", "LXXIX · pp. 690–692, grove", "Tara arranges royal honours for Cristoval. At her own father’s cairn she tells Deaglán that Rónán gave up his life for her.", [second], "cairns"],
   ]);
   trace(1, "brother", "Baine’s appeal", "One father has already lost a son. A second father needs the information that could cost him the other.", [
     ["baine", "A private warning", "LXV–LXVI · pp. 569–570, the fleet", "Baine tells Vis about an approaching attack. He has made his own way into Caten without the knowledge of the son he hopes to save.", [second]],
@@ -802,6 +845,13 @@ function family() {
     ["netiqret", "A reason for secrecy", "LXI · p. 531", "The woman who had restricted access to the child identifies herself as her mother. This makes the rescue a family undertaking.", [second]],
     ["kiya", "A whispered answer", "LXXVI · pp. 666–667", "Kiya can divert the Nomarch’s attention. Her last private words to her mother are beyond Siamun’s hearing.", [second]],
     ["siamun", "Beyond the scarab", "LXXVIII · pp. 680–683", "The beneficiary must make a decision on his own. He can see the table, the body and the lines of Will. He can only infer who lies there.", [second], "blow"],
+  ]);
+  trace(1, "telimus", "Whom Vis brings home", "The family that once sent Vis to investigate a death now depends on his choices in South Caten Prison.", [
+    ["lanistia", "News on the stairs", "LXXII · first level and stairs, pp. 622–623", "The extra Will gives Lanistia strength but brings back the voice. She returns it to Vis and hears why he thinks Caeror might be alive.", [second], "stairs"],
+    ["relucia", "A name from Suus", "LXXII · the Sapper, pp. 623–626", "Ulciscor’s wife calls him Diago as he questions her about the Anguis. Vis lets the chain run out. The account shifts to Ulciscor without confirming what becomes of Relucia.", [second, winch], "winch"],
+    ["ulciscor", "A debt questioned", "LXXII · the ascent, pp. 626–627", "The man who sent Vis into the Labyrinth needs his help to walk. He admits knowing that his plan could have cost Vis his life.", [second, winch], "rescue"],
+    ["catenicus", "One secret kept", "LXXII · outside the prison, p. 628", "Lanistia would not hide news of Ulciscor’s brother from him. When he asks about his wife, Vis says he has not seen her.", [second, keyAtDoor]],
+    ["ulciscor", "A son acknowledged", "LXXII · farewell at Domus Telimus", "At Kadmos’s door the father who said Vis owed him nothing acknowledges a debt of his own. This time Vis hears no joke in being called his son.", [second], "domus"],
   ]);
   const words = (x, y, text, size = 20) => ({ at: [x, y], text, size, italic: true });
   const vignettes = [
@@ -834,7 +884,7 @@ write(family());
 // The arrow ends at recess. The torn red line ends separately, at the
 // unkept promise. Below, two pairs of dots stand for the same two mourners.
 function witnesses() {
-  const { read, cite } = series([[glossary, first, print, wagerText], [funeral, second, recap, close, cache]], caveats);
+  const { read, cite } = series([[glossary, first, print, wagerText, signal, scraps], [funeral, second, recap, close, cache]], caveats);
   const spec = [];
   let volume = 0;
   const put = mark => spec.push({ ...mark, books: [titles[volume]] });
@@ -864,16 +914,16 @@ function witnesses() {
   rule([[421, 247], [421, 181], [1331, 181], [1331, 247]], "gold", 3);
   plaque("public", 564, 219, 266, "Two Praeceptors", "ink", 31, cite([print, wagerText], "LX · teachers and players, pp. 505–506 and 508",
     "Nequias and Scitus can attest to a wager about a pledge and a seat. Nothing in that announcement gives them the terms the players discuss while the game is under way."));
-  plaque("seat", 869, 219, 278, "Belli holds her seat", "teal", 31, pact("the break",
-    "The handoff during the recess settles custody of the papers. Play has yet to decide who will sit in Three."));
-  plaque("result", 1195, 219, 252, "Belli concedes", "ink", 34, pact("the result",
-    "Only when Belli concedes does Vis take her seat. This is the outcome that the public wager recognises."));
+  plaque("seat", 869, 219, 278, "Belli holds her seat", "teal", 31, cite([signal], "LX · the break, alternate edition p. 561",
+    "Callidus returns behind Belli and catches Vis’s eye. His brief confirmation settles custody of the papers. Play has yet to decide who will sit in Three."));
+  plaque("result", 1195, 219, 252, "Belli concedes", "ink", 34, cite([scraps, print], "LX · p. 510 and alternate edition p. 562, the result",
+    "Callidus shows Belli charred scraps when she threatens a search. The scraps do not prove he burnt the documents. Only when she concedes does Vis take her seat."));
   words(565, 283, "To Belli alone", 23);
   plaque("promise", 565, 332, 266, "Vis offers a draw", "red", 31,
     pact("the private terms", "Vis has already conceded to Emissa. Now he offers Belli a draw if she returns the census papers and Callidus confirms he has them all. A draw would leave Belli in Three."), "round");
   sketch("papers", "Papers to Callidus", [869, 311],
     "M-64 -24 V45 H50 V35 H62 V-44 H-44 V-34 H-54 V-24 Z M-44 -34 V34 H50 M-54 -24 V39 H39", "teal", "paper",
-    pact("the recess", "Vis sees Callidus signal that he has the census papers. The handoff itself takes place out of sight. Belli still holds her seat."));
+    pact("the recess", "Vis sees Callidus signal that he has the census papers. He delays resuming play so Callidus can hide them. The exchange took place out of sight. Belli still holds her seat."));
   for (const [i, end] of [45, 28, 43, 9].entries()) rule([[842, 287 + 14 * i], [869 + end, 287 + 14 * i]], "teal", 3);
   put({ mark: "link", id: "handoff", from: "promise", to: "papers", arrow: "end", weight: 6, tint: "teal",
     name: "Belli keeps her part", ...pact("the handoff", "Belli acts on the private bargain while play is suspended.") });

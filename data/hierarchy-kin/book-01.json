@@ -5,9 +5,11 @@
     "https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141172",
     "https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141196",
     "https://books.google.com/books?id=53u7EAAAQBAJ",
-    "https://books.google.com/books?id=53u7EAAAQBAJ&pg=PA508&vq=draw"
+    "https://books.google.com/books?id=53u7EAAAQBAJ&pg=PA508&vq=draw",
+    "https://books.google.com/books?id=jlGUEAAAQBAJ&pg=PA561&vq=Callidus+trails",
+    "https://books.google.com/books?id=jlGUEAAAQBAJ&pg=PA684&vq=sleeve"
   ],
-  "limits": "Read the upper lines as family ties. A diamond marks adoption. The routes trace changes of obligation as well as descent. The glossary identifies the fathers, and the page numbers refer to the Saga Press hardcover.",
+  "limits": "Read the upper lines as family ties. A diamond marks adoption. The routes trace changes of obligation as well as descent. The glossary identifies the fathers. Page numbers follow the Saga Press hardcover unless marked otherwise. The recess in LX and the closing scenes in Synchronism were checked in an unofficial English transcription against the alternate Saga Press preview on pp. 561–562 and 684.",
   "routes": [
     {
       "name": "The Telimus inquiry",
@@ -52,10 +54,21 @@
           "locator": "XXXVII–XXXVIII · family service, pp. 333–338",
           "note": "Ulciscor sees his wife take their new son for a walk. Only Vis recognises the woman who had already approached him on behalf of the Anguis.",
           "refs": [0, 3]
+        },
+        {
+          "id": "brothers/caeror-east",
+          "place": "Caeror in Obiteum",
+          "label": "A brother remembered",
+          "locator": "Synchronism · Obiteum, alternate edition p. 684",
+          "note": "Beyond the Gate, the missing brother recognises Ulciscor’s name. He has to set his questions aside to help Vis warn his counterpart.",
+          "refs": [6, 2],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=return" }
+          ]
         }
       ],
-      "stops": ["Lerius", "Caeror", "Ulciscor", "Vis", "Relucia"],
-      "refs": [0, 3, 1, 2]
+      "stops": ["Lerius", "Caeror", "Ulciscor", "Vis", "Relucia", "Caeror in Obiteum"],
+      "refs": [0, 3, 1, 2, 6]
     },
     {
       "name": "Guests in the prince’s house",
@@ -132,9 +145,12 @@
           "id": "seat/belli",
           "place": "Belli",
           "label": "A temporary reprieve",
-          "locator": "LX · private offer, p. 508",
-          "note": "Belli can keep her seat by returning what she took. The guarantee she accepts is known only to the other player.",
-          "refs": [4]
+          "locator": "LX · private offer, p. 508 and recess, alternate edition p. 561",
+          "note": "The offer lets Belli keep her seat if she returns what she took. Callidus catches Vis’s eye behind her to confirm that she kept her part.",
+          "refs": [4, 5],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=recess" }
+          ]
         },
         {
           "id": "seat/vis",
@@ -168,7 +184,7 @@
         }
       ],
       "stops": ["Callidus", "Belli", "Vis", "Aequa", "Callidus"],
-      "refs": [2, 3, 4]
+      "refs": [2, 3, 4, 5]
     }
   ]
 }

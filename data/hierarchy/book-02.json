@@ -11,9 +11,13 @@
     "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA378&vq=Belli",
     "https://www.simonandschuster.com/books/The-Strength-of-the-Few/James-Islington/Hierarchy/9781982141233",
     "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA716&vq=Gr%C3%A1inne",
-    "https://chapter-summaries.com/books/the-strength-of-the-few/chapters/"
+    "https://chapter-summaries.com/books/the-strength-of-the-few/chapters/",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA626&vq=the+winch",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA652&vq=rope",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA693&vq=my+name+is+Caeror",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA628&vq=Will+key"
   ],
-  "limits": "Res fills the main map. The lower insets give the order of encounters in other settings. The chapter accounts supplement partial passages for the prison rescue and the events at the lake. Chapter III places Callidus in the crypt. The last page records a familiar voice behind Vis. The only name in the greeting belongs to the listener. Page numbers follow the US hardcover. The indexed excerpts cover parts of scenes.",
+  "limits": "Res fills the main map. The lower insets give the order of encounters in other settings. The two Telimus homes have separate markers. Chapter III places Callidus in the crypt. The last page records a familiar voice behind Vis. The only name in the greeting belongs to the listener. Page numbers follow the US hardcover. The indexed excerpts cover parts of scenes. For LXXI–LXXII, LXXIV–LXXV and LXXIX the indexed pages were compared with unofficial English transcriptions. Ruarc’s last warning comes from the transcription.",
   "routes": [
     {
       "name": "Vis in Res",
@@ -74,10 +78,22 @@
           "place": "South Caten Prison",
           "label": "Another prison",
           "locator": "LXVIII, LXXI–LXXII · rooftop and cells",
-          "note": "After Aequa’s death Vis enters South Caten Prison and frees Lanistia and Ulciscor. He first heard Lanistia’s story in East Caten Prison.",
-          "refs": [4, 5],
+          "note": "Vis first heard Lanistia’s account in East Caten Prison. Here he gets her out of her cell and leaves her by the stairs. Below, he questions Relucia on a Sapper before helping Ulciscor back up to Lanistia.",
+          "refs": [5, 11],
           "links": [
-            { "label": "Two prisons", "hash": "#hierarchy-timeline?event=rescue" }
+            { "label": "Two prisons", "hash": "#hierarchy-timeline?event=rescue" },
+            { "label": "The deep cells", "hash": "#hierarchy-timeline?event=winch" }
+          ]
+        },
+        {
+          "id": "res/home",
+          "place": "Domus Telimus",
+          "label": "A family at the door",
+          "locator": "LXXII · walk through Caten and farewell to Kadmos",
+          "note": "Vis takes the two prisoners home through back streets. Kadmos has the patrol routes through East Caten. At the door Ulciscor acknowledges a debt to the young man he adopted.",
+          "refs": [5],
+          "links": [
+            { "label": "After the prison", "hash": "#hierarchy-timeline?event=domus" }
           ]
         },
         {
@@ -101,10 +117,10 @@
         }
       ],
       "stops": [
-        "Necropolis", "East Caten Prison", "Necropolis", "Academy", "Caten", "South Caten Prison", "Caten",
-        "Necropolis"
+        "Necropolis", "East Caten Prison", "Necropolis", "Academy", "Caten", "South Caten Prison", "Domus Telimus",
+        "Caten", "Necropolis"
       ],
-      "refs": [0, 1, 3, 5, 4, 2, 7, 6]
+      "refs": [0, 1, 3, 5, 4, 2, 7, 11, 6]
     },
     {
       "name": "Aequa and the winner",
@@ -168,8 +184,8 @@
           "place": "South Caten Prison",
           "label": "An older grievance",
           "locator": "LXXI · pp. 605–609, rooftop",
-          "note": "Aequa jokes that Eidhin will be jealous of the adventure. Decimus holds her while confronting Vis over the death of his own daughter. The rescue attempt costs Aequa her life.",
-          "refs": [4, 5],
+          "note": "Aequa jokes that Eidhin will be jealous of the adventure. Decimus holds her while confronting Vis over the death of his own daughter. He tells them Iro too is dead. The rescue attempt costs Aequa her life.",
+          "refs": [5],
           "links": [
             { "label": "On the timeline", "hash": "#hierarchy-timeline?event=aequa" }
           ]
@@ -216,12 +232,23 @@
         {
           "id": "war/cells",
           "place": "South Caten Prison",
-          "label": "A rescue in the dark",
-          "locator": "LXXI–LXXII · roof and cells",
-          "note": "Decimus’s attack has injured Vis before he can reach the people he came for. He frees Lanistia and his adoptive father. Lanistia has changed prisons since their conversation.",
-          "refs": [4, 5],
+          "label": "Back upstairs",
+          "locator": "LXXII · pp. 626–628, stairs and guardroom",
+          "note": "The Sapper has left Ulciscor barely able to walk. Vis cedes to Lanistia again so she can help. Both guards turn away as agreed. Lanistia kills them and Vis takes a Will key to open the outer door.",
+          "refs": [5, 11, 14],
           "links": [
             { "label": "On the timeline", "hash": "#hierarchy-timeline?event=rescue" }
+          ]
+        },
+        {
+          "id": "war/door",
+          "place": "Domus Telimus",
+          "label": "A plan for East Caten",
+          "locator": "LXXII · Kadmos’s tea and the stone medallion",
+          "note": "The coming attack should draw patrols away from East Caten. Vis leaves Kadmos to guide the others. Outside with Diago, he crushes the medallion Ostius gave him before making for the docks.",
+          "refs": [5],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=domus" }
           ]
         },
         {
@@ -266,8 +293,11 @@
           ]
         }
       ],
-      "stops": ["Basilica", "Caten", "Docks", "South Caten Prison", "Caten", "Alta Semita", "Docks", "Necropolis"],
-      "refs": [4, 5, 1, 6, 10]
+      "stops": [
+        "Basilica", "Caten", "Docks", "South Caten Prison", "Domus Telimus", "Caten", "Alta Semita", "Docks",
+        "Necropolis"
+      ],
+      "refs": [4, 5, 11, 14, 1, 6, 10]
     },
     {
       "name": "Siamun in Obiteum",
@@ -462,28 +492,64 @@
         {
           "id": "deaglan/gift",
           "place": "Lake Áras",
-          "label": "An execution interrupted",
-          "locator": "LXXIV–LXXV · pp. 648–654, water’s edge",
-          "note": "A prisoner who expects to die sees the fate of Rónán. Cristoval surrenders his vitaerium. Deaglán rises from the water with a silver arm and overcomes Gallchobhar.",
-          "refs": [4, 5],
+          "label": "On the lake floor",
+          "locator": "LXXV · pp. 651–654, lake floor and shore",
+          "note": "Gallchobhar sends the wounded captive into the lake. Cristoval frees his son’s bound hand and moves the medallion from his own arm to Deaglán’s neck. The silver arm that dragged Deaglán down moves at his command as he walks ashore.",
+          "refs": [5, 12],
           "links": [
             { "label": "On the timeline", "hash": "#hierarchy-timeline?event=lake" }
+          ]
+        },
+        {
+          "id": "deaglan/wake",
+          "place": "Caer Áras",
+          "label": "An invitation",
+          "locator": "LXXIX · pp. 686–689, after the siege",
+          "note": "Deaglán wakes to find the fighting over. Gráinne and her family invite him back to rebuild the farm. He stays in the caer but shares a meal with them before they go.",
+          "refs": [5, 9],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=survivors" }
+          ]
+        },
+        {
+          "id": "deaglan/pyre",
+          "place": "Lake Áras",
+          "label": "A king’s funeral",
+          "locator": "LXXIX · p. 690, dusk procession",
+          "note": "Tara has told the people of Caer Áras that the stranger was a king. They sing as his son helps carry him to the shore. Deaglán lights the pyre beside the water where Cristoval saved him.",
+          "refs": [5],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=cairns" }
+          ]
+        },
+        {
+          "id": "deaglan/burial",
+          "place": "Cairns",
+          "label": "Two fathers",
+          "locator": "LXXIX · pp. 691–692, torchlit grove",
+          "note": "The bearers follow the shore and walk through the trees to a grove. Tara chose the three whorls above Cristoval’s burial place. Her own father’s cairn stands nearby.",
+          "refs": [5],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=cairns" }
           ]
         },
         {
           "id": "deaglan/hut",
           "place": "Caer Áras",
           "label": "The old hut",
-          "locator": "LXXIX · pp. 686–694, reunion and interview",
-          "note": "The farm household survived. In the hut where he was once a prisoner, Vis now visits Ruarc. The man gives his former name, Caeror, in Common.",
-          "refs": [5, 9],
+          "locator": "LXXIX · pp. 692–694, Ruarc’s torc",
+          "note": "In the hut where he was once a prisoner, Deaglán hears Ruarc give his old name, Caeror. Ruarc blames a counterpart of Deaglán for a mistake. Deaglán crushes the offered torc but agrees to wait for an explanation before revealing his identity.",
+          "refs": [5, 13],
           "links": [
             { "label": "On the timeline", "hash": "#hierarchy-timeline?event=ruarc" }
           ]
         }
       ],
-      "stops": ["Bhailcnoc", "Farm", "Caer Áras", "Loch Traenala", "Farm", "Fornax", "Caer Áras", "Lake Áras", "Caer Áras"],
-      "refs": [5, 10, 9, 4]
+      "stops": [
+        "Bhailcnoc", "Farm", "Caer Áras", "Loch Traenala", "Farm", "Fornax", "Caer Áras", "Lake Áras", "Caer Áras",
+        "Lake Áras", "Cairns", "Caer Áras"
+      ],
+      "refs": [5, 10, 9, 4, 12, 13]
     }
   ]
 }

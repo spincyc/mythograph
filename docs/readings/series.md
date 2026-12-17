@@ -105,9 +105,9 @@ In chapter LX of [The Will of the Many](https://www.simonandschuster.com/books/T
 
 **Records** · Link each promise to its maker, audience, condition and outcome. Track custody of the papers independently of school placement.
 
-**Design** · Align two rows of terms across the Foundation match. Above, bracket the witnessed stakes through Belli’s concession. Below, draw a handoff arrow to Callidus at recess and break Vis’s promise line when play resumes. Reveal the private row beneath the official result without moving the recess marker.
+**Design** · Align two rows of terms across the Foundation match. Above, bracket the witnessed stakes through Belli’s concession. Below, mark the signal Callidus gives Vis at recess and break Vis’s promise line when play resumes. Reveal the private row beneath the official result without moving the recess marker.
 
-**Try it** · At recess Callidus has the papers and Belli still holds her seat. Only the later concession advances Vis.
+**Try it** · [Callidus signals at recess](https://books.google.com/books?id=jlGUEAAAQBAJ&pg=PA561&vq=Callidus+trails) while Belli still holds her seat. What might she infer from the [burnt scraps](https://books.google.com/books?id=jlGUEAAAQBAJ&pg=PA562&vq=charred) that Vis’s later visit to Seven rules out?
 
 **Kinds and names** · On Solivagus, Vis rescues an alupi pup and gives it his birth name, Diago. Pair an individual portrait with a species entry for the island’s native alupi. Their resemblance to wolves gives a visual cue but establishes no ancestry. [James Islington · The Will of the Many, author glossary entries for Diago and Alupi](https://jamesislington.com/hierarchy_world.html)
 

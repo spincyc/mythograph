@@ -22,11 +22,19 @@ test("Hierarchy · each passage links to the same novel and its cited scene", ()
   for (const [i, book] of land.books.entries()) {
     assert.deepEqual(time.books[i].routes[0].stops, time.geography.events.filter(e => e.books.includes(book.title)).map(e => e.name));
   }
-  for (const sheet of [land, family]) for (const book of sheet.books) for (const trail of book.routes) {
+  for (const sheet of [land, family, time]) for (const book of sheet.books) for (const trail of book.routes) {
     assert.deepEqual(trail.stops, trail.visits.map(v => v.place));
     for (const visit of trail.visits) {
       assert.ok(visit.locator && visit.note && visit.refs.length);
-      for (const ref of visit.refs) assert.match(sheet.geography.sources[ref], /^https:\/\//);
+      for (const ref of visit.refs) {
+        assert.match(sheet.geography.sources[ref], /^https:\/\//);
+        assert.match(book.sources[ref], /^https:\/\//);
+      }
+      if (sheet === time) {
+        const e = events[visit.id.split("/")[1]];
+        assert.equal(e.name, visit.place);
+        assert.deepEqual(visit.refs.map(i => book.sources[i]), e.refs.map(i => sheet.geography.sources[i]));
+      }
       for (const { hash } of visit.links) {
         const [, target, id] = hash.match(/^#hierarchy-(timeline\?event|witnesses\?item)=([a-z-]+)$/);
         assert.deepEqual((target.startsWith("timeline") ? events : claims)[id].books, [book.title], hash);
@@ -91,4 +99,19 @@ test("Hierarchy · the papers and each counterpart can be followed to the end", 
     assert.equal(events[scene].date, chapter);
   }
   assert.match(events.greeting.locator, /707/);
+});
+
+test("Hierarchy · the prison, lake and torc follow the witnesses in each world", () => {
+  const late = ["stairs", "winch", "rescue", "domus", "lake", "silver", "survivors", "cairns", "ruarc"];
+  assert.deepEqual(time.geography.events.filter(e => late.includes(e.id)).map(e => e.id), late);
+  for (const key of late) {
+    for (const ref of events[key].refs) assert.match(time.geography.sources[ref], /^https:\/\/books\.google\.com\//);
+  }
+  assert.match(events.winch.note, /Relucia/);
+  assert.match(events.lake.note, /medallion.*neck/);
+  assert.match(events.ruarc.note, /unnamed counterpart.*torc.*draoi/);
+  assert.equal(visits["res/home"].place, "Domus Telimus");
+  assert.equal(visits["school/villa"].place, "Villa Telimus");
+  const telimus = family.books[1].routes.find(r => r.visits[0].id === "telimus/lanistia");
+  assert.deepEqual(telimus.stops, ["Lanistia", "Relucia", "Ulciscor", "Vis in Res", "Ulciscor"]);
 });

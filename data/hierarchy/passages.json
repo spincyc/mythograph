@@ -71,9 +71,15 @@
   },
   {
     "from": "South Caten Prison",
+    "to": "Domus Telimus",
+    "directed": true,
+    "via": [[253,395], [311,392], [405,344], [491,333]]
+  },
+  {
+    "from": "Domus Telimus",
     "to": "Caten",
     "directed": true,
-    "break": "LXXX finds Vis with Eidhin in the burning capital after the rescue and the docks."
+    "break": "Vis leaves the others with Kadmos in LXXII. His departure for the docks intervenes before the fighting in the streets."
   },
   {
     "from": "Caten",
@@ -230,5 +236,12 @@
     "break": "The city is submerged until Lir intervenes. The intervening meeting with Cristoval takes place on the way."
   },
   { "from": "Fornax", "to": "Caer Áras", "directed": true, "break": "The escape from the trial precedes the siege." },
-  { "from": "Caer Áras", "to": "Lake Áras", "via": [[614,829], [684,848], [718,859]] }
+  { "from": "Caer Áras", "to": "Lake Áras", "via": [[614,829], [684,848], [718,859]] },
+  { "from": "Lake Áras", "to": "Cairns", "via": [[768,834], [769,804]], "directed": true },
+  {
+    "from": "Cairns",
+    "to": "Caer Áras",
+    "directed": true,
+    "break": "After the visit to the two cairns LXXIX returns to the hut where Ruarc is held."
+  }
 ]

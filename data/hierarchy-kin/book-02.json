@@ -8,9 +8,12 @@
     "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA378&vq=Belli",
     "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA716&vq=Gr%C3%A1inne",
     "https://chapter-summaries.com/books/the-strength-of-the-few/chapters/",
-    "https://miscellanyoffiction.com/summaries/the-strength-of-the-few/"
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA626&vq=the+winch",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA652&vq=rope",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA693&vq=my+name+is+Caeror",
+    "https://books.google.com/books?id=2PNQEQAAQBAJ&pg=PA628&vq=Will+key"
   ],
-  "limits": "Three paths start with the same childhood. A name used in another world can hide different memories. The partial previews establish the farm household and the greeting. Chapter accounts supplement the warning in the hut and the detailed sequence of the prison rescue.",
+  "limits": "Three paths start with the same childhood. A name used in another world can hide different memories. The farm household and the greeting appear in the indexed excerpts. For LXXI–LXXII, LXXIV–LXXV and LXXIX the indexed pages were compared with unofficial English transcriptions. Ruarc’s last warning comes from the transcription.",
   "routes": [
     {
       "name": "What the Censor receives",
@@ -98,9 +101,9 @@
           "id": "double/ruarc",
           "place": "Ruarc",
           "label": "A private admission",
-          "locator": "LXXIX · p. 693, in the hut",
-          "note": "The captive switches to Common to give his former name. He dates his arrival almost eight years back, a reckoning local to his experience.",
-          "refs": [2],
+          "locator": "LXXIX · pp. 693–694, interview and departure",
+          "note": "The captive dates his arrival almost eight years back. Deaglán refuses the torc and crushes it in his silver hand, but agrees to wait for an explanation before telling the draoi who he is.",
+          "refs": [2, 9],
           "links": [
             { "label": "On the timeline", "hash": "#hierarchy-timeline?event=ruarc" }
           ]
@@ -118,7 +121,7 @@
         }
       ],
       "stops": ["Caeror in Obiteum", "Vis in Obiteum", "Vis in Luceum", "Ruarc", "Vis in Res"],
-      "refs": [0, 2, 6, 5, 3]
+      "refs": [0, 2, 6, 5, 9, 3]
     },
     {
       "name": "The family at the farm",
@@ -162,11 +165,11 @@
           "label": "A mistaken loss",
           "locator": "LVIII–LX and LXXIX · return to Caer Áras",
           "note": "The fire raised the fear that none survived. Even after seeing Gráinne and the children, he is surprised to hear the grandfather answer in person.",
-          "refs": [2, 7]
+          "refs": [5, 2]
         }
       ],
       "stops": ["Onchú", "Gráinne", "Róisín", "Tadhg", "Vis in Luceum"],
-      "refs": [5, 2, 7]
+      "refs": [5, 2]
     },
     {
       "name": "The king’s protection",
@@ -204,16 +207,16 @@
           "place": "Rónán",
           "label": "The price",
           "locator": "LXXV · p. 651",
-          "note": "The captive Vis watches the king die. Gallchobhar uses that death as a threat against anyone else who enjoyed royal favour.",
+          "note": "Gallchobhar taunts Rónán with the wound he has inflicted on Deaglán. The wounded captive watches him withdraw the sword and kill the king.",
           "refs": [2]
         },
         {
           "id": "king/cristoval",
           "place": "Cristoval",
           "label": "Another father",
-          "locator": "LXXV · the water at Lake Áras",
-          "note": "The cost now falls to the father of the captive himself. Cristoval parts with his vitaerium so that Diago can survive.",
-          "refs": [2, 7],
+          "locator": "LXXV · p. 652, underwater",
+          "note": "Cristoval rips the rope loose and moves his medallion from his own arm to his son’s neck. Diago reaches to take it off. His father holds his hand to stop him.",
+          "refs": [2, 8],
           "links": [
             { "label": "On the timeline", "hash": "#hierarchy-timeline?event=lake" }
           ]
@@ -223,12 +226,26 @@
           "place": "Vis in Luceum",
           "label": "The return",
           "locator": "LXXV · p. 654",
-          "note": "What the onlookers see first as the young man comes out of the water is the silver arm. They have no similar view of the gift that preceded it.",
-          "refs": [2]
+          "note": "The soldiers watch the silver arm rise clear of the lake. They have no similar view of the gift that preceded it.",
+          "refs": [2],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=silver" }
+          ]
+        },
+        {
+          "id": "king/tara-again",
+          "place": "Tara",
+          "label": "Beside the two cairns",
+          "locator": "LXXIX · pp. 690–692, grove",
+          "note": "Tara arranges royal honours for Cristoval. At her own father’s cairn she tells Deaglán that Rónán gave up his life for her.",
+          "refs": [2],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=cairns" }
+          ]
         }
       ],
-      "stops": ["Rónán", "Tara", "Gallchobhar", "Rónán", "Cristoval", "Vis in Luceum"],
-      "refs": [2, 7]
+      "stops": ["Rónán", "Tara", "Gallchobhar", "Rónán", "Cristoval", "Vis in Luceum", "Tara"],
+      "refs": [2, 8]
     },
     {
       "name": "Baine’s appeal",
@@ -323,6 +340,66 @@
       ],
       "stops": ["Vis in Obiteum", "Kiya", "Netiqret", "Kiya", "Vis in Obiteum"],
       "refs": [2]
+    },
+    {
+      "name": "Whom Vis brings home",
+      "note": "The family that once sent Vis to investigate a death now depends on his choices in South Caten Prison.",
+      "visits": [
+        {
+          "id": "telimus/lanistia",
+          "place": "Lanistia",
+          "label": "News on the stairs",
+          "locator": "LXXII · first level and stairs, pp. 622–623",
+          "note": "The extra Will gives Lanistia strength but brings back the voice. She returns it to Vis and hears why he thinks Caeror might be alive.",
+          "refs": [2],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=stairs" }
+          ]
+        },
+        {
+          "id": "telimus/relucia",
+          "place": "Relucia",
+          "label": "A name from Suus",
+          "locator": "LXXII · the Sapper, pp. 623–626",
+          "note": "Ulciscor’s wife calls him Diago as he questions her about the Anguis. Vis lets the chain run out. The account shifts to Ulciscor without confirming what becomes of Relucia.",
+          "refs": [2, 7],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=winch" }
+          ]
+        },
+        {
+          "id": "telimus/ulciscor",
+          "place": "Ulciscor",
+          "label": "A debt questioned",
+          "locator": "LXXII · the ascent, pp. 626–627",
+          "note": "The man who sent Vis into the Labyrinth needs his help to walk. He admits knowing that his plan could have cost Vis his life.",
+          "refs": [2, 7],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=rescue" }
+          ]
+        },
+        {
+          "id": "telimus/catenicus",
+          "place": "Vis in Res",
+          "label": "One secret kept",
+          "locator": "LXXII · outside the prison, p. 628",
+          "note": "Lanistia would not hide news of Ulciscor’s brother from him. When he asks about his wife, Vis says he has not seen her.",
+          "refs": [2, 10]
+        },
+        {
+          "id": "telimus/ulciscor-again",
+          "place": "Ulciscor",
+          "label": "A son acknowledged",
+          "locator": "LXXII · farewell at Domus Telimus",
+          "note": "At Kadmos’s door the father who said Vis owed him nothing acknowledges a debt of his own. This time Vis hears no joke in being called his son.",
+          "refs": [2],
+          "links": [
+            { "label": "On the timeline", "hash": "#hierarchy-timeline?event=domus" }
+          ]
+        }
+      ],
+      "stops": ["Lanistia", "Relucia", "Ulciscor", "Vis in Res", "Ulciscor"],
+      "refs": [2, 7, 10]
     }
   ]
 }
