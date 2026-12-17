@@ -98,15 +98,18 @@ function floors(chart, m) {
 
 function evaluate(metrics, required) {
   const failed = [], ratios = [];
+  let missing = 0;
   function minimum(k, actual, floor) {
     if (!Number.isFinite(actual)) throw Error("Missing metric " + k);
     ratios.push(Math.min(1, actual / floor));
+    missing += Math.max(0, floor - actual);
     if (actual < floor) failed.push(k + ": " + actual + " < " + floor);
   }
   for (const [k, floor] of Object.entries(required)) {
     if (k === "routesOrStops") {
       const [routes, stops] = floor;
       ratios.push(Math.min(1, Math.max(metrics.routes / routes, metrics.stops / stops)));
+      missing += Math.max(0, Math.min(routes - metrics.routes, stops - metrics.stops));
       if (metrics.routes < routes && metrics.stops < stops)
         failed.push("routes: " + metrics.routes + " < " + routes + " and stops: " + metrics.stops + " < " + stops);
     } else if (k === "coastVertices") {
@@ -116,20 +119,83 @@ function evaluate(metrics, required) {
       for (const [name, limit] of Object.entries(floor)) minimum("layers." + name, metrics.layers[name], limit);
     } else minimum(k, metrics[k], floor);
   }
-  return { failed, depthScore: ratios.reduce((a, b) => a + b, 0) / ratios.length };
+  return { failed, missing, depthScore: ratios.reduce((a, b) => a + b, 0) / ratios.length };
 }
 
+// Keep the requested raw counts and normalized score reproducible. A second
+// check catches cases where repeats alone would turn a shortfall into a pass.
+function integrity(w, metrics, required) {
+  const failures = [];
+  function verify(key, count) {
+    if (metrics[key] >= required[key] && count < required[key])
+      failures.push("distinct " + key + ": " + count + " < " + required[key]);
+  }
+  const g = w.geography;
+  verify("sources", distinct(g.sources.map(s => s.trim().replace(/\s+/g, " "))).length);
+  if (required.routes || required.routesOrStops) {
+    // The same places can carry two readings. Keep both only when the
+    // evidence differs. A two-stop scene counts only with separate cited
+    // visits, as in the returns to the lumber room in The Trial.
+    const paths = w.books.flatMap(book => [...new Map(book.routes.filter(r =>
+      (r.stops.length > 2 && new Set(r.stops).size > 1) ||
+      (r.visits?.length === 2 && r.visits[0].locator !== r.visits[1].locator)).map(r => [
+      JSON.stringify([r.stops, r.visits?.map(v => v.locator)]), r])).values()]);
+    const stops = paths.reduce((n, r) => n + r.stops.length, 0);
+    const or = required.routesOrStops;
+    if (or && (metrics.routes >= or[0] || metrics.stops >= or[1]) && paths.length < or[0] && stops < or[1])
+      failures.push("distinct journeys: " + paths.length + " < " + or[0] + " and stops: " + stops + " < " + or[1]);
+    if (!or) {
+      verify("routes", paths.length);
+      verify("stops", stops);
+    }
+  }
+  const unique = rows => distinct((rows || []).map(row => JSON.stringify(row))).length;
+  if (required.passages) verify("passages", unique(w.passages));
+  if (required.relief) verify("relief", ["ridges", "rivers", "hills"].reduce((n, k) => n + unique(w.land?.[k]), 0));
+  if (required.structures) verify("structures", unique(g.structures));
+  if (required.events) verify("events", unique(g.events.map(e => [e.name, e.locator, e.track])));
+  if (required.spec) {
+    verify("spec", unique(g.spec));
+    if (metrics.spec >= required.spec && (!metrics.claims || distinct(g.spec.map(m => m.mark)).length < 2))
+      failures.push("board: missing sourced claims or visual layers");
+  }
+  return failures;
+}
+
+// Only individually documented readings can receive a reduced narrative
+// floor. A short excerpt, an episode or a small directory is never evidence
+// of the length of the complete work. No exemptions have been granted.
+const shortStories = {};
+function storyFloors(entry, w, works, sheetCount, required) {
+  if (entry.form !== "short story" || !Number.isInteger(entry.words) || entry.words < 1 || entry.words >= 15000 ||
+      !entry.edition?.trim() || !entry.evidence?.trim() || weakDomain(entry.evidence) ||
+      sheetCount !== 1 || works.length !== 1 || works[0].id !== entry.work || w.books.length > 1)
+    throw Error("Invalid short-story evidence for " + w.id);
+  const adjusted = { ...required };
+  for (const [key, n] of Object.entries(entry.minimum)) {
+    if (!["routes", "stops", "events", "links", "passages", "structures", "spec"].includes(key) ||
+        !Number.isInteger(n) || n < 1 || !(n < required[key])) throw Error("Invalid short-story floor for " + w.id);
+    adjusted[key] = n;
+  }
+  return adjusted;
+}
+
+function directoryBytes(dir) {
+  return fs.readdirSync(dir).filter(f => f.endsWith(".json"))
+    .reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
+}
 function measureAll(worlds, data) {
-  const dirs = new Map(read(path.join(data, "collection.json")).maps.map(file => {
-    const dir = path.dirname(path.join(data, file));
-    return [read(path.join(data, file)).id, dir];
-  }));
-  return worlds.map(w => {
-    const dir = dirs.get(w.id);
-    const bytes = fs.readdirSync(dir).filter(f => f.endsWith(".json"))
-      .reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
-    return measure(w, bytes);
-  });
+  return worlds.map(w => measure(w, directoryBytes(path.join(data, w.id))));
+}
+// Evaluate new maps before writing any shared registers. They have no
+// historical review yet, so this guard uses structural floors directly.
+function checkNewMap(spec) {
+  const [w] = compile({ spec, reliefTier: "none" }).worlds;
+  const { metrics, archetype, weak } = measure(w, directoryBytes(path.dirname(spec)));
+  const required = floors(archetype, metrics);
+  const { failed } = evaluate(metrics, required);
+  failed.push(...integrity(w, metrics, required), ...citationFailures(weak));
+  if (failed.length) throw Error("Depth check failed for " + w.id + " — " + failed.join(", "));
 }
 // Freeze the original IDs and the file sizes observed in the cold audit.
 // The two snapshots differ: some original directories were edited on main.
@@ -179,9 +245,28 @@ function report(rows) {
     [name, { sheets: items.length, ...medians(items) }]));
 }
 
+function classify(row, origin, limits, result, exception = false) {
+  const { chart, archetype, metrics: m, weak } = row;
+  const { failed, missing, depthScore } = result;
+  const { p10, p25 } = limits;
+  const band = m.dirBytes < p10 ? "belowP10" : m.dirBytes < p25 ? "belowP25" : "atOrAboveP25";
+  const stub = depthScore < 0.5 || (chart === "genealogy" && !m.routes) ||
+    (!exception && (band === "belowP10" || (chart === "land" && m.routes <= 2) || (archetype === "diagram:board" && m.spec < 25)));
+  const historical = !exception && band !== "atOrAboveP25";
+  // "Minor" means the original is one item shy on a single floor.
+  // Evidence, scope and integrity findings do not benefit from that rule.
+  const minor = origin === "orig" && missing === 1 && failed.length === 1;
+  const priority = stub ? "P0" : historical || (failed.length && !minor) ? "P1" : "P2";
+  const deficits = [...failed];
+  if (historical) deficits.push("dirBytes: " + m.dirBytes + " < historical p25 " + p25);
+  deficits.push(...citationFailures(weak));
+  return { status: stub ? "stub" : deficits.length ? "thin" : "pass", priority, depthScore, band, deficits };
+}
+
 function audit(model, data = path.dirname(defaultSpec), baseline = read(referenceFile)) {
   const { worlds, works } = model;
   const { groups, owner } = owners(works, data);
+  const byGroup = Object.groupBy(worlds, owner);
   const orig = new Set(baseline.sheets.map(r => r.sheet));
   if (orig.size !== 288 || baseline.revision !== original) throw Error("Invalid reference population");
   const thresholdsByFamily = thresholds(baseline.sheets);
@@ -189,28 +274,28 @@ function audit(model, data = path.dirname(defaultSpec), baseline = read(referenc
     const { sheet, chart, archetype, metrics: m } = row;
     const w = worlds[i], group = owner(w);
     const origin = orig.has(sheet) ? "orig" : "new";
-    const required = floors(archetype, m);
-    const { failed, depthScore } = evaluate(m, required);
-    const { p10, p25 } = thresholdsByFamily[chart];
-    const band = m.dirBytes < p10 ? "belowP10" : m.dirBytes < p25 ? "belowP25" : "atOrAboveP25";
+    const exception = Object.hasOwn(shortStories, sheet) && shortStories[sheet];
+    const standard = floors(archetype, m);
+    const required = exception ? storyFloors(exception, w, works.entries.filter(x => x.group === group),
+      byGroup[group].length, standard) : standard;
+    const result = evaluate(m, required);
+    const { failed } = result;
+    failed.push(...integrity(w, m, required));
     // A volume-wide title may have a much narrower reading than the count implies.
-    if (sheet === "war-and-peace-roads" && !w.books.some(b => b.routes.some(r =>
-      r.visits?.some(v => /\bBook [1-8],/i.test(v.locator)))))
-      failed.push("scope: no pre-1812 journey with a book and chapter");
+    if (sheet === "war-and-peace-roads") {
+      const visits = w.books.flatMap(b => b.routes.flatMap(r => r.visits || []));
+      const books = new Set(visits.flatMap(v => [...v.locator.matchAll(/\bBook (\d+),/gi)].map(m => +m[1])));
+      const absent = Array.from({ length: 15 }, (_, i) => i + 1).filter(n => !books.has(n));
+      if (absent.length) failed.push("scope: no located visits for book " + absent.join(", "));
+    }
     if (sheet === "sorcerers-house-timeline") {
       const letters = distinct(w.geography.events.map(e => /\bLetter (\d+)\b/i.exec(e.locator)?.[1])
         .filter(n => n >= 1 && n <= 44));
       if (letters.length < 44) failed.push("letter coverage: " + letters.length + " < 44");
       if (!m.passages) failed.push("passages: 0 < 1");
     }
-    const stub = depthScore < 0.5 || band === "belowP10" || (chart === "genealogy" && !m.routes) ||
-      (chart === "land" && m.routes <= 2) || (archetype === "diagram:board" && m.spec < 25);
-    const priority = stub ? "P0" : band === "belowP25" || (failed.length && origin === "new") ? "P1" : "P2";
-    if (band !== "atOrAboveP25")
-      failed.push("dirBytes: " + m.dirBytes + " < historical p25 " + p25);
-    failed.push(...citationFailures(row.weak));
-    return { ...row, group, origin, status: stub ? "stub" : failed.length ? "thin" : "pass",
-      priority, required, depthScore, band, deficits: failed };
+    const { status, priority, ...details } = classify(row, origin, thresholdsByFamily[chart], result, exception);
+    return { ...row, group, origin, status, priority, required, ...details, ...(exception ? { exception } : {}) };
   });
   const plates = plateFindings(data, groups);
   return { reference: baseline.revision, measuredAt: baseline.measuredAt, thresholds: thresholdsByFamily, counts: summary(sheets),
@@ -241,4 +326,4 @@ if (require.main === module) {
     if (!values.write && !values.check && (pass !== sheets || result.plates.length)) process.exitCode = 1;
   }
 }
-module.exports = { audit, evaluate, floors, measure, medians, report, summary, format, thresholds, pct, family };
+module.exports = { audit, checkNewMap, classify, evaluate, floors, integrity, storyFloors, measure, medians, report, summary, format, thresholds, pct, family };

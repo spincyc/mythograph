@@ -51,3 +51,51 @@ test("citation exclusions respect DNS boundaries, paths and primary author posts
   assert.equal(weakDomain("https://notreddit.com/?site=reddit.com"), null);
   assert.equal(weakDomain("First edition, book II"), null);
 });
+
+test("priority combines capped structural scores, historical bands and explicit stub rules", () => {
+  const { classify } = require("../tools/depth");
+  function rank(ch, values, origin = "new", weak = []) {
+    const metrics = { dirBytes: 100000, survey: false, ...values };
+    const row = { chart: ch.split(":")[0], archetype: ch, metrics, weak };
+    return classify(row, origin, { p10: 1000, p25: 2000 }, evaluate(metrics, floors(ch, metrics)));
+  }
+  const board = { spec: 50, sources: 4 };
+  assert.equal(rank("diagram:board", board).status, "pass");
+  assert.equal(rank("diagram:board", { ...board, dirBytes: 999 }).priority, "P0");
+  assert.equal(rank("diagram:board", { ...board, dirBytes: 1000 }).priority, "P1");
+  assert.equal(rank("diagram:board", { ...board, dirBytes: 2000 }).status, "pass");
+  assert.equal(rank("diagram:board", { ...board, sources: 3 }, "orig").priority, "P2");
+  assert.equal(rank("diagram:board", { ...board, sources: 2 }, "orig").priority, "P1");
+  assert.equal(rank("diagram:board", { ...board, spec: 24 }).priority, "P0");
+  assert.equal(rank("diagram:board", board, "new", ["https://www.reddit.com/r/books"]).priority, "P2");
+  assert.equal(rank("genealogy", { routes: 0, stops: 20, sources: 6 }).priority, "P0");
+  assert.equal(rank("land", { routes: 2, survey: true, stops: 60, passages: 30, sources: 5 }).priority, "P0");
+  assert.equal(rank("stars", { routes: 10, stops: 45, passages: 0, sources: 0 }).priority, "P1");
+  assert.equal(rank("stars", { routes: 10, stops: 44, passages: 0, sources: 0 }).priority, "P0");
+});
+
+test("padding a floor with repeated routes, unlocated hops, sources or identical marks fails", () => {
+  const { integrity } = require("../tools/depth");
+  const route = { stops: ["a", "b", "c"] };
+  const w = { geography: { sources: ["Book one", "Book one"] },
+    books: [{ routes: [route, route, { stops: ["b", "c"] }] }] };
+  const required = { sources: 2, routes: 3, stops: 8 };
+  assert.deepEqual(integrity(w, required, required),
+    ["distinct sources: 1 < 2", "distinct routes: 1 < 3", "distinct stops: 3 < 8"]);
+  w.geography.spec = Array(50).fill({ mark: "dot" });
+  assert.equal(integrity(w, { spec: 50 }, { spec: 50 }).length, 2);
+});
+
+test("a short-story reduction needs evidence for exactly one complete story below 15,000 words", () => {
+  const { storyFloors } = require("../tools/depth");
+  const proof = { work: "tale", form: "short story", words: 14999, edition: "Example edition",
+    evidence: "Word count of the complete text", minimum: { routes: 3 } };
+  const attempt = (entry, ids = ["tale"], sheets = 1) => storyFloors({ ...proof, ...entry },
+    { id: "sheet", books: [{}] }, ids.map(id => ({ id })), sheets, { routes: 8, sources: 5 });
+  assert.deepEqual(attempt({}), { routes: 3, sources: 5 });
+  for (const invalid of [{ words: 15000 }, { words: 0 }, { form: "novel" }, { evidence: "" },
+    { evidence: "https://reddit.com/r/books" }, { minimum: { sources: 1 } }])
+    assert.throws(() => attempt(invalid), /Invalid short-story/);
+  assert.throws(() => attempt({}, ["tale", "sequel"]), /Invalid short-story/);
+  assert.throws(() => attempt({}, ["tale"], 2), /Invalid short-story/);
+});

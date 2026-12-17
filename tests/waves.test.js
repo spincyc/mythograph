@@ -21,6 +21,8 @@ test("group assignments cover the register and all views exactly once", () => {
   assert.deepEqual(jobs.flatMap(j => j.existing_sheets).sort(), model.worlds.map(w => w.id).sort());
   assert.deepEqual(jobs.filter(j => j.waves.includes(1)).map(j => j.group), ["solar-cycle"]);
   assert.ok(!blocking({ level: "look", kind: "Long caption" }));
+  assert.ok(blocking({ level: "look", kind: "Crossing lines" }));
+  assert.ok(blocking({ level: "look", kind: "Line through a card" }));
   assert.ok(blocking({ level: "must", kind: "Type over type" }));
   assert.deepEqual(jobs.filter(j => j.waves.includes(2)).map(j => j.group), []);
   const access = fs.readFileSync(path.resolve(__dirname, "../research/volume-review/reading-access.md"), "utf8");
@@ -62,7 +64,12 @@ test("a wave merges companion addresses in stable order and rejects cross-group 
   write("data/works/index.json", { subjects: [{ file: "shelf.json" }] });
   write("data/works/shelf.json", [{ id: "one", group: "a" }, { id: "two", group: "b", basis: "notice" }]);
   write("data/plates/shelf.json", {});
-  for (const id of ["a", "b"]) write("data/" + id + "/map.json", { id, companion: id });
+  const fixture = path.resolve(__dirname, "../data/iran-turan");
+  const register = id => write("data/" + id + "/map.json", { ...require(fixture + "/map.json"), id, companion: id });
+  for (const id of ["a", "b"]) {
+    fs.cpSync(fixture, path.join(root, "data", id), { recursive: true });
+    register(id);
+  }
   const a = { group: "a", maps: ["a"], works: { one: { sheet: "a", book: "One" } } };
   const b = { group: "b", maps: ["b"], works: { two: {
     marks: [["I", "The gate", "A visitor arrives.", "observed"], ["II", "The door", "The host answers.", "observed"]],
@@ -86,7 +93,12 @@ test("a wave merges companion addresses in stable order and rejects cross-group 
   write("data/a/map.json", { id: "a", companion: "a", geography: "geo.json" });
   write("data/a/geo.json", { sources: ["https://old.reddit.com/r/books"] });
   assert.throws(() => merge(root, [a]), /Blocked citation/);
-  write("data/a/geo.json", { sources: ["A novel, chapter 4"] });
+  register("a");
+  const geography = require(fixture + "/geography.json");
+  write("data/a/geography.json", { ...geography, sources: [geography.sources[0]],
+    spec: geography.spec.map(mark => mark.refs ? { ...mark, refs: [0] } : mark) });
+  assert.throws(() => merge(root, [a]), /Depth check failed for a .*sources: 1 < 4/);
+  write("data/a/geography.json", geography);
   write("patches/a.json", a);
   write("incoming/b.json", b);
   write("patches/notes.txt", "Keep");

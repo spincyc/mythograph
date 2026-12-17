@@ -10,7 +10,8 @@ const { audit } = require("./depth");
 const { locations } = require("./volume-plates");
 
 const severe = new Set(["Bare ground", "Small type", "Mostly estimates", "Crowded corner", "Nothing to read"]);
-const blocking = f => f.level === "must" || severe.has(f.kind);
+const blocking = f => f.level === "must" || severe.has(f.kind) ||
+  f.kind === "Line through a card" || f.kind === "Crossing lines";
 
 // These are commissions, subject to the evidence gate on individual works.
 const forms = [

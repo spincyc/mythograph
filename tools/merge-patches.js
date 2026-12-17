@@ -7,6 +7,7 @@ const { isDeepStrictEqual: same } = require("node:util");
 const { validatePlate } = require("../engine/plates");
 const { document } = require("../engine/validation");
 const { weakDomain } = require("./citation-domains");
+const { checkNewMap } = require("./depth");
 
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const json = v => JSON.stringify(v, null, 2) + "\n";
@@ -88,7 +89,10 @@ function merge(root, patches) {
         for (const source of item?.sources || []) if (weakDomain(source)) throw Error("Blocked citation " + source);
       }
       const list = load("data/collection.json").maps;
-      if (!list.includes(ref)) list.push(ref);
+      if (!list.includes(ref)) {
+        checkNewMap(path.join(root, "data", ref));
+        list.push(ref);
+      }
     }
     if (taxonomy) {
       if (taxonomy.id !== group) throw Error("Wrong taxonomy owner " + group);
