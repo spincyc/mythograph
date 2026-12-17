@@ -26,6 +26,29 @@ test("Only the escape from Corinth crosses the map at scale", () => {
   assert.ok(beach.refs.some(i => coast.books[0].sources[i].includes("apuleius10")));
 });
 
+test("The Corinthian streams and heights end at the edge of the map, above the rose frieze", () => {
+  const { coast: shore, rivers, ridges, hills } = coast.land;
+  const [edge] = coast.geography.panels.y;
+  assert.equal(shore.length, 1);
+  assert.ok(shore[0].length > 4);
+  assert.ok(hills.length && ridges.length);
+  for (const trace of [...shore, ...rivers, ...ridges, ...hills]) {
+    assert.ok(trace.every(([, y]) => y <= edge));
+  }
+  const [corinth, cityY] = coast.places.settlements.Corinth;
+  const [port, portY] = coast.places.settlements.Cenchris;
+  // The Raizani and Potamia run north on either side of the town.
+  assert.equal(rivers.length, 2);
+  for (const channel of rivers) assert.ok(channel[0][1] > channel.at(-1)[1]);
+  assert.ok(rivers.some(line => line.every(([x]) => x < corinth)));
+  assert.ok(rivers.some(line => line.every(([x]) => x > corinth && x < port)
+    && shore[0].some(([x,y]) => x === line.at(-1)[0] && y === line.at(-1)[1])));
+  // Acrocorinth rises just south of Corinth. The Oneian ridge lies inland of the port.
+  assert.ok(ridges.some(line => line.some(([x,y]) => Math.abs(x-corinth) < 15 && y > cityY && y < portY)));
+  assert.ok(ridges.some(line => line.every(([x,y]) => x > corinth && x < port && y > portY)));
+  assert.deepEqual(visits.find(v => v.place === "The river").refs, [0]);
+});
+
 test("Lucius refuses garden roses and keeps his hooves through the offer", () => {
   const reader = loadReader();
   const stop = id => visits[reader.findVisit(coast, "lucius/"+id).index];

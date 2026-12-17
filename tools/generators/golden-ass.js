@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const path = require("node:path");
 const { writeSheet, writeJSON } = require("../kit/write");
-const { flat, shores } = require("../kit/map");
+const { flat, shores, streams } = require("../kit/map");
 const { fitProjection } = require("../fit-projection");
 const { shape, box, line, times, arc, ring, group, place, smooth, column, arch, moon, ribbon } = require("../kit/shapes");
 const { person, crowd, sack } = require("../kit/figures");
@@ -121,8 +121,23 @@ function frieze() {
     place(ass(),985,y,{scale:1.63}),
     person(1248,y,{scale:11,flip:true,dress:"robe",pose:"reach",hair:"#e0bb8e",tint:paper}),
     garland(1162,647,33));
+  // The lower register is a paper frieze, outside the coastal projection.
+  const frame = group(
+    shape(box(0,432,1400,528),"masonry",paper),
+    [267,537,803].map(x => group(
+      line([[x,565],[x,786]],1.1,"guide"),
+      shape([[x,541],[x+4,551],[x,561],[x-4,551]],"metal",gold))),
+    [1,-1].map(dir => {
+      const x = n => 700 + dir*n;
+      return group(
+        line([[x(304),478],[x(633),478]],1.3),
+        [313,332,351].map((n,i) => [-1,1].map(d => shape(
+          [[x(n),478],[x(n+10),478-d*(10-i*2)],[x(n+24),478-d*(14-i*2)],[x(n+14),478-d*3]],
+          "interior",green))),
+        bloom(x(292),478,13));
+    }));
   // Open rings register the three missed bites, then one filled rosette.
-  return group(stable,garden,river,offering,
+  return group(frame,stable,garden,river,offering,
     [[46,252],[291,518],[822,1355]].map(([a,b])=>line([[a,y+5],[b,y+5]],1.4)),
     [[70,140],[162,393],[415,652],[674,1069],[1111,1330]].map(([a,b]) => line([[a,866],[b,866]],1.4,"guide")),
     [151,404,663].map(x => shape(ring(x,866,10), "interior", paper)),
@@ -143,6 +158,43 @@ const shore = [
   [22.95297,37.94941],[22.97315,37.97362],[22.97535,37.97899],[22.9745,37.98],
 ];
 
+// Natural Earth v5.1.2 has no stream at this scale in this crop. Use the
+// geodata.gov.gr lines distributed by ASCSA (Rivers_geodatagovgr.shp).
+// Join OBJECTIDs 951+954 (Raizani) and 956+957 (Potamia) upstream first,
+// simplify at 0.001 degrees, then round to five places. Snap the latter
+// mouth to the nearest Natural Earth coastal vertex.
+const channels = [
+  [[22.79864,37.83925],[22.79971,37.84198],[22.79768,37.84617],[22.80063,37.85269],
+   [22.80547,37.85544],[22.80522,37.85981],[22.80757,37.86157],[22.81211,37.86718],
+   [22.81073,37.87341],[22.81267,37.87405],[22.81188,37.87588],[22.81625,37.88032],
+   [22.81732,37.88657],[22.81879,37.88662],[22.8175,37.89552],[22.82151,37.90909],
+   [22.8256,37.91472],[22.82736,37.92025],[22.8313,37.92396],[22.83005,37.93133],
+   [22.83263,37.93853],[22.83126,37.94499],[22.8332,37.94846],[22.83364,37.95303]],
+  [[22.88552,37.87377],[22.89736,37.88556],[22.89629,37.88894],[22.90192,37.89903],
+   [22.89904,37.90331],[22.90072,37.9058],[22.89969,37.90845],[22.90705,37.91155],
+   [22.9099,37.91615],[22.9101,37.92016],[22.92577,37.93182],[22.92652,37.9387],
+   [22.92237,37.94636]],
+];
+
+// Selected high points from Mapzen Terrain Tiles, skadi/N37/N37E02{2,3}.hgt.gz.
+// Join local maxima along each crest. The lines guide illustrative shading.
+const crests = [
+  // Acrocorinth above the city, then the Oneian Mountains behind Kenchreai.
+  [[22.8569,37.8836],[22.8614,37.8867],[22.8697,37.8894],[22.8758,37.8919],[22.8822,37.8919]],
+  [[22.9058,37.8686],[22.9139,37.8672],[22.9208,37.8639],[22.9269,37.8658],
+   [22.9339,37.8661],[22.9419,37.8639],[22.9472,37.8667],[22.9542,37.8681],
+   [22.9611,37.8667],[22.9683,37.8711],[22.9753,37.8725]],
+  [[22.8364,37.8519],[22.8472,37.8511],[22.8511,37.8514],[22.8639,37.8517],
+   [22.8678,37.8547],[22.8731,37.8528],[22.8786,37.8508]],
+];
+const uplands = [
+  [[22.8297,37.8808],[22.8358,37.8814],[22.8419,37.8742]],
+  [[22.9675,37.9000],[22.9736,37.8989],[22.9811,37.8972],[22.9922,37.8989]],
+  [[23.0119,37.9469],[23.0211,37.9317],[23.0292,37.9356]],
+  [[23.0406,37.9456],[23.0497,37.9419],[23.0594,37.9461],[23.0675,37.9458]],
+  [[23.0772,37.9469],[23.0869,37.9469],[23.0961,37.9469],[23.1058,37.9461]],
+];
+
 function coast() {
   const sources = [text, "https://www.thelatinlibrary.com/apuleius/apuleius10.shtml",
     "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
@@ -153,11 +205,18 @@ function coast() {
     const [,,,source,lon,lat] = plate.places.find(r => r[0] === id);
     sources.push(plate.sources[source-1][1]);
     const at = anchors[id] = p.at(lon,lat);
-    settlements[id] = {at, kind:index ? "port" : "city", major:true, offset:index ? [-4,38] : [0,-32]};
+    settlements[id] = {at, kind:index ? "port" : "city", major:true, offset:index ? [23,26] : [0,-32]};
     return {id,lon,lat,at};
   });
+  sources.push(
+    "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece",
+    "https://registry.opendata.aws/terrain-tiles/",
+    "https://www.ascsa.edu.gr/uploads/media/hesperia/147578.pdf");
+  const ridges = streams(p,crests), hills = streams(p,uplands), rivers = streams(p,channels);
+  const [lon,lat] = crests[0][3];
+  controls.push({id:"Acrocorinth",lon,lat,at:ridges[0][3]});
   const fit = fitProjection({kind:"equirectangular",controls,barAtLatitude:37.9,scale:{distance:3,units:"km"}});
-  assert.ok(fit.maxResidual < 4 && !fit.inversions.length);
+  assert.ok(fit.maxResidual < 0.1 && !fit.inversions.length);
   const via = [[485,208],[584,221],[636,246],[709,252]];
   const road = {points:[anchors.Corinth,...via,anchors.Cenchris],kind:"road"};
   const passage = {from:"Corinth",to:"Cenchris",via,directed:true,mode:"land"};
@@ -194,11 +253,12 @@ function coast() {
   ];
   const passages = breaks.map((reason,i) => reason ?
     {from:visits[i].place,to:visits[i+1].place,directed:true,break:reason} : passage);
-  const route = {name:"Lucius and the roses",major:true,refs:[0,1,2,3,4,5],visits,stops:visits.map(v => v.place),
+  const route = {name:"Lucius and the roses",major:true,refs:sources.map((_,i) => i),visits,stops:visits.map(v => v.place),
     note:"III.17–XI.47. Read the encounters below from left to right. The only mapped journey is the escape to the coast in X.46, before the final garland."};
-  const gate = group(shape(box(88,200,123,116),"masonry","#ceb382","brick"),
-    arch(108,211,82,105,{tint:dark}),place(ass(true),209,316,{scale:0.81}),
-    line([[66,319],[318,319]],1.4));
+  const gate = group(
+    shape(box(33,213,91,88),"masonry","#ceb382","brick"),
+    arch(47,221,63,80,{tint:dark}),place(ass(true),119,301,{scale:0.65}),
+    line([[25,303],[187,303]],1.4));
   const surf = group(moon(1200,217,39), times(6, i => {
     const w = 76 - i*8;
     return line(smooth(times(13, j => [1200-w + j*w/6,258+i*7+2*Math.sin(j*1.4+i)])),1.4,"canal");
@@ -206,17 +266,19 @@ function coast() {
   return {
     name:"They make way",sources,anchors,layout:"dense",
     note:"Why walk into a crowd after running from one? In the garden Lucius fears the robbers will see him change. At Cenchris Isis has told the people to make way. The open rings mark three missed bites. The flower marks the one he takes.",
-    geography:{chart:"land",panels:{y:[432]},compass:[1301,106],cartouche:[182,40],climate:"none",survey:true,
+    geography:{chart:"land",panels:{y:[432]},compass:[1301,106],cartouche:[182,40],climate:"none",survey:true,symbolScale:0.78,
       scale:{...fit.scale,label:"3 km at 37.9° N"}},
-    land:{coast:[...shores(p,[shore]),box(0,432,1400,528)],roads:[road]},passages,
+    land:{coast:shores(p,[shore]),rivers,ridges,hills,roads:[road]},passages,
     scene:group(gate,surf,frieze()),
     places:{settlements,regions:{"The escape":[0,0,1400,432],"Four encounters":[0,432,1400,528],"The escape and the roses":[0,0,1400,960]},
       titles:{
-        "Through the gate":[192,351,0,19,"chamber"],
-        "X.46 · Nobody looks":[192,376,0,16,"chamber"],
-        "Flight from the games":[612,108,0,20,"polity"],
-        "A shore away from people":[545,335,0,19,"chamber"],
-        "X.46 · After sunset":[545,364,0,16,"chamber"],
+        "Through the gate":[100,336,0,18,"chamber"],
+        "X.46 · Nobody looks":[100,362,0,16,"chamber"],
+        "Flight from the games":[664,130,0,18,"polity"],
+        "Acrocorinth":[351,306,-12,17,"range"],
+        "Oneian Mountains":[611,377,-3,18,"range"],
+        "A shore away from people":[951,323,0,18,"chamber"],
+        "X.46 · After sunset":[951,351,0,16,"chamber"],
         "Saronic Gulf":[975,244,0,26,"sea"],
         "XI.47 · Midnight":[1200,336,0,18,"chamber"],
         "Who sees Lucius change?":[700,486,0,30,"polity"],
@@ -229,7 +291,11 @@ function coast() {
         "IV.18 · Poisonous laurel":[663,914,0,17,"chamber"],
         "XI.47 · He eats, then toes return":[1090,916,0,22,"chamber"],
       }},
-    books:book("The gate, moon and four scenes illustrate Adlington’s narrative outside the map scale. Poses, clothing and the number of onlookers are imagined. The upper coast follows modern Natural Earth land. G. Reger and J. McK. Camp II supply the two Pleiades points, projected under CC BY 3.0. Kenchreai is a likely match. The change of body is plain, the extent of inward reform disputed.",[route],sources),
+    books:book("The gate, moon and four scenes illustrate Adlington’s narrative outside the map scale. Poses, clothing and the number of onlookers are imagined. Kenchreai is a likely match. The change of body is plain, the extent of inward reform disputed. " +
+      "The upper coast follows modern Natural Earth land. G. Reger and J. McK. Camp II supply the two Pleiades points, projected under CC BY 3.0. " +
+      "The Raizani and Potamia follow modern geodata.gov.gr lines via ASCSA, simplified under CC BY. Neither locates the river in Book IV. " +
+      "Relief sketches heights sampled from Mapzen Terrain Tiles. Europe terrain data produced using Copernicus data and information funded by the European Union – EU-DEM layers. " +
+      "Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.",[route],sources),
   };
 }
 draw(companion,coast);
