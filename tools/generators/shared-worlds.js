@@ -10,6 +10,9 @@ const works = require("../../data/works/worldbooks.json");
 const group = "shared-worlds";
 const sample = key => "https://samples.overdrive.com/?crid=" + key + "&.epub-sample.overdrive.com";
 const sources = {
+  "the-private-life-of-elder-things": "https://read.amazon.com/kp/embed?asin=B01LJY091U",
+  "written-in-stars": "https://read.amazon.com/kp/embed?asin=B0DM1V12CD",
+  "web-of-ruin": "https://read.amazon.com/kp/embed?asin=B0CN7FJDWD",
   "the-bloody-deluge": "https://samples.overdrive.com/bloody-deluge?.epub-sample.overdrive.com",
   "even-in-the-cannons-mouth": sample("d90dab0b-404f-4917-8cbb-c796a60fe01a"),
   "redemptions-blade": sample("71b10a08-e97e-404e-8dbf-4a305c3f28cf"),
@@ -464,6 +467,157 @@ function ruin() {
     "The OverDrive sample opens with Vael’s shifting perceptions. His memories supply neither a dated sequence of sieges nor an identification of the temple with the wreck sought in the synopsis.",spec);
 }
 
+// Each envelope counts a letter received since Donald was reported missing.
+// The fish stands for the narrator’s example, without a species reconstruction.
+function donald() {
+  const witness = (id,name,where,note) => cite(id,name,"Donald · "+where,note);
+  const spec = [
+    head(909,76,"Donald · Adrian Tchaikovsky","teal"),
+    text(909,153,"A visitor sees an ugly fish",46),
+    head(233,278,"Before the visit to Hull","teal"),
+    label(233,351,374,88,"At the conference","teal",witness("meeting","Two specialities","conference recollection",
+      "Donald Toomey wins the narrator over to sustainable fishing. Donald listens in turn to his new friend’s enthusiasm for classifying fish."),31),
+    gloss(233,426,"A grant opens a door."),
+    label(233,503,374,90,"One year together","teal",witness("grant","A start in research","the assistantship",
+      "The narrator blames Donald’s difficulties finding a post on his activism. A year as the narrator’s assistant leaves Donald time for marine ecology."),31),
+    label(233,621,374,90,"Letters and gifts","blue",witness("parcels","Packages from a friend","the post at Hull",
+      "Once Donald takes a post at Hull he sends letters and specimens at intervals the narrator puts at four or five months."),31),
+    form("M537 269H863V302Q945 315 945 404V716Q945 763 899 763H501Q455 763 455 716V404Q455 315 537 302Z","blue",4,"blue"),
+    form("M517 230H883V270H517ZM549 289H850","gold",4,"gold"),
+    form("M473 397Q562 382 695 397Q827 411 927 397M472 429V693M920 465V702","blue",2),
+    form("M503 513Q551 437 677 457L732 416L774 445L749 470Q800 501 831 505L898 451L876 521L895 574L826 535Q771 552 728 562L767 597L695 584L662 568Q540 565 503 533L564 530Z",
+      "teal",5,"teal",witness("fish","The juvenile Xiphactinus","the office cases",
+        "The narrator points out a juvenile Xiphactinus. The visitor remarks on its looks. A genus and a life stage leave both species and origin open.")),
+    form(oval(569,492,9)+"M604 476Q641 505 610 549M655 504L733 532L660 529ZM520 512L531 523L534 515L546 523L550 517","teal",3),
+    text(700,662,"Xiphactinus",41,"teal"),
+    gloss(700,710,"juvenile · species unstated"),
+    head(1166,278,"At the institute","red"),
+    label(1166,355,380,90,"Missing three years","red",witness("absence","The institute’s account","unannounced visit",
+      "Colleagues at Hull agree on how long Donald has been missing. The narrator only guesses what they think has happened to him."),30),
+    ...times(5,i => {
+      const x = 995 + 70*i;
+      return form("M"+x+" 458H"+(x+59)+"V503H"+x+"ZM"+x+" 458L"+(x+30)+" 484L"+(x+59)+" 458","blue",2.5,"blue");
+    }),
+    label(1166,577,380,89,"Five letters since","blue",witness("letters","Five letters with specimens","after the disappearance",
+      "The narrator counts five letters with specimens since that disappearance and has written back to a post office box. The correspondence supplies no whereabouts."),31,"round"),
+    label(1166,711,380,99,"Private collection","gold",witness("private","Beyond publication","the later gifts",
+      "The specimens get harder to classify. Worried about his reputation, the narrator keeps them for himself and stops trying to publish."),30),
+    rule([[47,793],[1353,793]],"gold",2),
+    label(249,863,409,96,"A typed demand","red",witness("demands","A different messenger","the summit",
+      "Donald’s friend types out demands for fishing restrictions and cleaner oceans and tells the interrogator to pass them on. He denies knowing Donald’s location."),32),
+    gloss(698,861,"Who is questioning whom?"),
+    label(1151,863,409,96,"A warning","red",witness("warning","The example of Portsmouth","closing warning",
+      "The narrator cites a wave at Portsmouth and asks the visitor to imagine London in its place. His threat leaves responsibility for the wave unproved."),32),
+  ];
+  board("the-private-life-of-elder-things","donald","Five letters","Donald · Tchaikovsky · story 1",[226,121],
+    "Start with the fish. For the collector it has a genus and a life stage. For the interrogator it looks ugly. Count the letters that complicate the report from Hull, then open the demands the collector wants delivered.",
+    "The Alchemy Press Kindle sample includes Adrian Tchaikovsky’s complete Donald, from its byline to the warning before Adam Gauntlett’s Pitter Patter. The narrator gives one side of the interview. The jar illustrates the act of naming a fish.",spec);
+}
+
+// Fragments run up both slopes. The suspended throne and the round mirror
+// separate the student's first view of the chamber from his teacher's guesses.
+function stars() {
+  const opening = (id,name,where,note) => cite(id,name,"Written in Stars · opening · "+where,note);
+  const spec = [
+    head(899,64,"Aboard the Celestial Eye of Tepok","violet"),
+    text(899,137,"What can Acamatl read in Irixi?",49),
+    head(227,266,"Acamatl’s judgment","green"),
+    label(227,345,367,92,"Small Irixi","green",opening("clutch","The skink in the brood pools","Irixi’s hatching",
+      "Acamatl thinks of Irixi as his least promising pupil. The account suggests that early magic may have saved the little skink from his clutchmates."),36),
+    label(227,475,367,86,"Dutiful","green",opening("duty","The minimum virtue","the pupil’s merits",
+      "Acamatl can commend Irixi for doing his duty. The praise amounts to little because he demands as much of every seraphon."),32),
+    form("M226 690Q214 600 300 547Q320 629 226 690ZM221 670Q155 670 126 577Q220 580 221 670ZM228 728Q214 641 281 576M222 663L150 597",
+      "green",4,"green",opening("garden","A future among plants","the ship’s gardens",
+        "Irixi prepares robes and performs minor ritual tasks. His skill with plants leads Acamatl to imagine a life for him in the temple-ship’s gardens.")),
+    gloss(227,767,"A gardener, perhaps."),
+    form("M425 733L700 196L975 733","violet",4),
+    ...[false,true].map(flip => ({
+      ...form("M-210 630L-178 639L-128 571L-156 526ZM-139 493L-105 489L-93 463L-101 417ZM-85 393L-49 371L-30 305L-50 322Z","gold",3,"gold"),
+      at:[700,0],flip,
+    })),
+    form("M630 505L603 404L640 422L652 370H748L760 422L797 404L770 505H802V557H598V505ZM630 505H770M618 528H782",
+      "violet",4,"violet",opening("throne","Sek’atta’s throne","inside the chamber",
+        "Sek’atta sits with eyes closed on a stone throne that floats above a circular mirror of obsidian in the middle of the chamber.")),
+    form(oval(700,709,231,55),"violet",5,"violet"),
+    form(oval(700,709,199,40),"violet",1.8),
+    label(700,610,297,61,"Sek’atta","violet",opening("walls","The incomplete prophecy","the sloping walls",
+      "Fragments of scripture cover parts of the chamber walls. Sek’atta supplements visions with pieces his servants recover. Centuries of work still lie ahead."),30),
+    text(700,712,"Obsidian mirror",31,"violet"),
+    head(1174,266,"A teacher’s burden","violet"),
+    label(1174,342,378,91,"The Old Ones’ plan","violet",opening("plan","Each has a part","the imagined emissary",
+      "The narrator imagines a foreigner asking Acamatl to pick a future star. For the priesthood, high and low alike already serve the Old Ones’ design."),29),
+    label(1174,467,378,93,"Doing too much","gold",opening("excess","A peril in excelling","individual ambition",
+      "Acamatl fears the consequences of someone exceeding an assigned role as much as those of someone falling short."),31),
+    label(1174,593,378,94,"No time for sleep","violet",opening("interpreter","An exhausted interpreter","the senior Starseers",
+      "Acamatl interprets the wishes of the mage-priest Sek’atta. Other Starseers can sleep in restorative pools while his strength drains away."),30),
+    label(1174,722,378,96,"A choice ahead","violet",opening("choice","A teacher’s doubts","the likely candidates",
+      "He expects to pass on some duties to a pupil. Just as he seems sure of the likely candidates, he finds himself reconsidering Irixi."),31),
+    rule([[51,809],[1349,809]],"gold",2),
+    gloss(231,877,"The pupil enters."),
+    label(700,873,557,83,"Irixi’s first visit here","green",opening("summons","An unfamiliar room","the meditation chamber",
+      "Acamatl has summoned Irixi to Sek’atta’s meditation chamber. Irixi has never seen inside it. His oversized robe trails on the stone and his tail twitches."),32,"round"),
+    gloss(1161,877,"The prophecy has gaps."),
+  ];
+  board("written-in-stars","stars","The unlikely pupil","Opening · Kindle sample",[227,112],
+    "Acamatl sees a future gardener in Irixi. Read his own duties on the right, then look inside Sek’atta’s chamber. The gaps along the slopes stand for the pieces still missing from the prophecy.",
+    "The Kindle opening reaches the unfinished prophecy aboard the Celestial Eye of Tepok. Acamatl has yet to settle the succession to his duties. The later encounter at the tower in Ghyran lies beyond this sample.",spec);
+}
+
+// Leave a gap in every turn of the web. A few spiders escaping through it
+// represent the departing brood. The story never counts them.
+function web() {
+  const opening = (id,name,where,note) => cite(id,name,"Web of Ruin · opening · "+where,note);
+  const strands = ring(700,475,266,289,12);
+  const point = (i,k) => strands[i].map((v,n) => round([700,475][n]+(v-[700,475][n])*k));
+  const turn = k => {
+    let path = "M"+point(2,k).join(" ");
+    for (let i=2;i<12;i++) {
+      const end = point((i+1)%12,k);
+      const mid = point(i,k).map((v,n) => round(0.43*(v+end[n])+0.14*[700,475][n]));
+      path += "Q"+mid.join(" ")+" "+end.join(" ");
+    }
+    return form(path,"gold",2);
+  };
+  const spider = "M-4 -4L-20 -23L-32 -16M-4 0L-24 -9L-36 -2M-4 3L-25 7L-34 17M-4 6L-18 16L-19 30M4 -4L20 -23L32 -16M4 0L24 -9L36 -2M4 3L25 7L34 17M4 6L18 16L19 30";
+  const spec = [
+    head(898,61,"The Hollow Barbs · opening","red"),
+    text(898,130,"Why does Vexen claim the brood?",47),
+    head(224,267,"After the ambush","red"),
+    label(224,342,369,90,"Many Sockets","red",opening("canyon","An ambush recalled","the Darkoath column",
+      "The band attacked in a canyon near exhausted varanite workings Vexen calls Many Sockets. The Darkoath rallied. Four others of the band fell besides Oruthir."),32),
+    label(224,474,369,95,"Oruthir is dead","red",opening("death","A fallen Broodmaster","the boulders",
+      "Vexen finds the body of Oruthir of the Hollow Barbs across the boulders, with three dead Darkoath Savages around him."),31),
+    head(224,585,"Who failed whom?","red"),
+    gloss(224,641,"Did he go too far?"),
+    label(224,722,369,89,"Could they follow?","gold",opening("blame","Two explanations","the counterattack",
+      "The account leaves open whether Oruthir pushed too far or his followers lacked the strength to keep up."),30),
+    ...times(12,i => i===1 ? [] : [rule([point(i,0.41),point(i,1)],"gold",2.3)]).flat(),
+    ...[0.46,0.61,0.76,0.91].map(turn),
+    form("M654 405Q700 426 746 405L761 463L821 538L765 520L742 551L684 533L628 547L570 525L634 467ZM653 461L631 513M736 447L766 504",
+      "red",4,"red",opening("cloak","An abandoned cloak","the escaping brood",
+        "The spiders that lived in Oruthir’s cloak leave his cold body. Some seek cover under stones and others burrow into the bloodied sand.")),
+    ...[[793,518,0.54],[856,553,0.75],[924,633,1]].map(([x,y,scale]) => ({
+      ...form(spider+oval(0,-10,10,12)+oval(0,8,7,7),"ink",3,"ink"),at:[x,y],scale,
+    })),
+    head(1171,267,"Elmeash sees defeat","violet"),
+    label(1171,342,379,90,"The Watcher’s gifts","violet",opening("gifts","Elmeash’s evidence","the Doomweaver’s objection",
+      "Elmeash points to Oruthir’s extra limbs and clawed feet as signs of favour from the Eightfold Watcher. His death leaves her doubting the band’s standing."),29),
+    label(1171,471,379,93,"Join Tostveg?","violet",opening("rival","A rumoured transformation","another survivor speaks",
+      "A survivor repeats a rumour about Tostveg growing a third arm and fangs and expects him to accept the band. Vexen predicts sacrifice instead."),32),
+    head(1171,585,"Vexen sees a test","teal"),
+    label(1171,689,379,123,"Favour to earn","teal",opening("test","A different reading","Vexen answers Elmeash",
+      "Vexen calls the loss an opportunity to prove strength. In his account, favour must be earned."),32),
+    rule([[55,799],[1345,799]],"gold",2),
+    label(345,872,600,91,"The spiders escape him","red",opening("reach","A failed attempt","Vexen reaches for the brood",
+      "Vexen tries to claim the fleeing brood through the seeds of Chaos in their shells. He lacks the power of a Broodmaster."),35),
+    label(1055,872,600,91,"He claims the title","teal",opening("claim","A declaration","end of sample",
+      "Vexen declares that he will be Broodmaster. The sample ends before the band answers him."),35,"round"),
+  ];
+  board("web-of-ruin","web","The broken web","Oruthir’s cloak · Kindle sample",[227,112],
+    "Open the cloak to see what escapes Vexen, then compare the readings Elmeash and Vexen offer the survivors. The last pair sets an unsuccessful attempt beside a confident declaration.",
+    "The Kindle opening ends with Vexen’s claim to leadership. The few spiders in the drawing stand for an uncounted brood. The sample gives no sighting of Garat-Ulm and leaves the later hunt outside the frame.",spec);
+}
+
 // Build all. A single output directory restricts the run to one title.
 care();
 deluge();
@@ -475,3 +629,6 @@ ascension();
 road();
 giants();
 ruin();
+donald();
+stars();
+web();

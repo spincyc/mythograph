@@ -105,3 +105,28 @@ reading("Starseer’s Ruin", "-ruin", "lightning", "Vael recalls orruks but figh
   assert.match(find("hands").note, /first rat/);
   assert.match(find("lightning").note, /no measured time/);
 });
+
+reading("The Private Life of Elder Things", "-donald", "letters", "Donald writes after the date given at Hull.", (find, rows) => {
+  assert.ok(rows.every(row => row.locator.startsWith("Donald · ")));
+  assert.equal(find("absence").title, "Missing three years");
+  assert.match(find("letters").note, /five letters with specimens since that disappearance/);
+  assert.match(find("fish").note, /species and origin open/);
+  assert.match(find("demands").note, /interrogator to pass them on/);
+  assert.match(find("warning").note, /responsibility for the wave unproved/);
+});
+
+reading("Written in Stars", "-stars", "summons", "The chamber is new to Irixi and the prophecy remains unfinished.", find => {
+  assert.match(find("garden").note, /imagine a life/);
+  assert.match(find("choice").note, /reconsidering Irixi/);
+  assert.match(find("summons").note, /never seen inside/);
+  assert.match(find("throne").note, /above a circular mirror/);
+  assert.match(find("walls").note, /Centuries of work still lie ahead/);
+});
+
+reading("Web of Ruin", "-web", "reach", "Vexen cannot command the brood when he claims the title.", find => {
+  assert.match(find("cloak").note, /Oruthir’s cloak/);
+  assert.match(find("reach").note, /lacks the power/);
+  assert.match(find("gifts").note, /doubting/);
+  assert.match(find("test").note, /favour must be earned/);
+  assert.match(find("claim").note, /before the band answers/);
+});
