@@ -1,0 +1,528 @@
+{
+  "chart": "timeline",
+  "note": "Rufus knows the boar by name before Saskia can tell what kind of animal has crossed her path. Follow the two accounts of the impact down the page, then follow both voices to the runway.",
+  "sources": [
+    "https://bingebooks.com/book/termination-shock",
+    "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-442-31681-6.pdf"
+  ],
+  "archetype": "braid",
+  "cartouche": [290, 36],
+  "calendar": "Texas · Before and after impact",
+  "chronology": {
+    "basis": "The chapter opens in the cockpit, then goes back to Adele. Follow Rufus from the July call to the lake at midnight and the airport road at 16:06. The two accounts describe one collision on Goldmann pages 18–19 and 66.",
+    "uncertainty": "The intervals show sequence. The time on the road belongs to Rufus’s sighting. The cockpit gives no matching minute. The local thunderstorm and the hurricane threatening Houston are separate events.",
+    "travel": "Switch to reading order to see how the chapter delays the history of the animal Rufus recognizes.",
+    "refs": [0, 1]
+  },
+  "scale": {
+    "unit": "moment",
+    "xLeft": 162,
+    "xRight": 1368,
+    "segments": [
+      { "id": "texas", "t0": 0, "t1": 16, "mode": "linear" }
+    ]
+  },
+  "axis": {
+    "label": "Texas",
+    "ticks": [
+      { "t": 1, "label": "Adele", "major": true },
+      { "t": 2, "label": "July", "major": true },
+      { "t": 4, "label": "Midnight", "major": true },
+      { "t": 5, "label": "Rain", "major": true },
+      { "t": 7, "label": "Turn", "major": true },
+      { "t": 8, "label": "16:06", "major": true },
+      { "t": 10, "label": "Impact", "major": true },
+      { "t": 12, "label": "Meeting", "major": true },
+      { "t": 14, "label": "Bosque", "major": true },
+      { "t": 15, "label": "Delay", "major": true }
+    ]
+  },
+  "events": [
+    {
+      "id": "heat",
+      "name": "Too hot to leave",
+      "track": "sky",
+      "t": 6,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "milestone",
+      "date": "Before descent",
+      "locator": "Texas · Goldmann pp. 9–10",
+      "refs": [0, 1],
+      "note": "The jet has burned enough fuel on the flight from Schiphol to land at Houston. A full tank would make a safe takeoff impossible in the heat.",
+      "readingOrder": 1,
+      "major": false
+    },
+    {
+      "id": "turn",
+      "name": "Waco at 45 °C",
+      "track": "sky",
+      "t": 7,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "milestone",
+      "date": "Weather report",
+      "locator": "Texas · Goldmann pp. 10–11",
+      "refs": [0, 1],
+      "note": "Willem and the controllers bring news of the storm. Waco is now just cool enough to put the jet back within the manufacturer’s tables.",
+      "readingOrder": 2,
+      "major": false
+    },
+    {
+      "id": "camera",
+      "name": "Under the nose",
+      "track": "sky",
+      "t": 9,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "milestone",
+      "date": "Final approach",
+      "locator": "Texas · Goldmann pp. 17–18",
+      "refs": [1],
+      "note": "The angle of the windscreen hides the ground ahead. Cries from the cabin make Saskia look down at the camera display. Something is crossing the runway.",
+      "readingOrder": 3,
+      "major": false
+    },
+    {
+      "id": "impact",
+      "name": "A blow in the air",
+      "track": "sky",
+      "t": 10,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "milestone",
+      "date": "Before touchdown",
+      "locator": "Texas · Goldmann pp. 18–19",
+      "refs": [1],
+      "note": "The blow comes before the wheels touch down. As the jet slews sideways, the camera picture goes red.",
+      "readingOrder": 4,
+      "major": true
+    },
+    {
+      "id": "pigs",
+      "name": "Pigs at last",
+      "track": "sky",
+      "t": 11,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "revelation",
+      "date": "During the skid",
+      "locator": "Texas · Goldmann pp. 19–20",
+      "refs": [1],
+      "note": "Only now can Saskia name the animals she saw on the screen. The answer comes too late to change the landing.",
+      "readingOrder": 5,
+      "major": false
+    },
+    {
+      "id": "adele",
+      "name": "Adele’s name",
+      "track": "hunt",
+      "t": 1,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "milestone",
+      "date": "Years earlier",
+      "locator": "Texas · Goldmann pp. 27–29",
+      "refs": [0, 1],
+      "note": "Adele’s pet name for the boar survives her death. Snout in English becomes Schnauz in German. The story goes back to the beginning of Rufus’s pursuit.",
+      "readingOrder": 6,
+      "major": false
+    },
+    {
+      "id": "sample",
+      "name": "One exact match",
+      "track": "hunt",
+      "t": 2,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "discovery",
+      "date": "Mid-July",
+      "locator": "Texas · Goldmann pp. 51–54",
+      "refs": [0, 1],
+      "note": "Dr Rutledge calls. Rufus has found the very boar he seeks. Looking again at his photographs, he spots turtle shells and fish bones. He thinks the heat keeps Snout close to water.",
+      "readingOrder": 7,
+      "major": true
+    },
+    {
+      "id": "fork",
+      "name": "Which branch?",
+      "track": "hunt",
+      "t": 3,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "milestone",
+      "date": "Days upstream",
+      "locator": "Texas · Goldmann pp. 55–56",
+      "refs": [0, 1],
+      "note": "Rufus decides to search upstream. At Waco he and Beau must choose between the Bosque and the Brazos. Rufus explores both in an inflatable.",
+      "readingOrder": 8,
+      "major": false
+    },
+    {
+      "id": "cove",
+      "name": "One larger shape",
+      "track": "hunt",
+      "t": 4,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "milestone",
+      "date": "Near midnight",
+      "locator": "Texas · Goldmann pp. 60–61",
+      "refs": [1],
+      "note": "A bright mass on the infrared sight breaks into animals. Rufus picks out Snout. The boat turns and the herd disappears.",
+      "readingOrder": 9,
+      "major": false
+    },
+    {
+      "id": "storm",
+      "name": "Rain at the dam",
+      "track": "hunt",
+      "t": 5,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "milestone",
+      "date": "After dawn",
+      "locator": "Texas · Goldmann pp. 62–63",
+      "refs": [1],
+      "note": "Rufus follows signs of the herd over the dam. Lightning sends him back to his boat. Rain pins him inside the truck until well after noon.",
+      "readingOrder": 10,
+      "major": false
+    },
+    {
+      "id": "road",
+      "name": "Under the fence",
+      "track": "hunt",
+      "t": 8,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "milestone",
+      "date": "16:06",
+      "locator": "Texas · Goldmann pp. 64–66",
+      "refs": [1],
+      "note": "From his pickup Rufus sees Snout cross the road with the herd behind him. The boar finds a gap under the airport fence.",
+      "readingOrder": 11,
+      "major": false
+    },
+    {
+      "id": "crash",
+      "name": "From the truck",
+      "track": "hunt",
+      "t": 10,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "milestone",
+      "date": "The same impact",
+      "locator": "Texas · Goldmann pp. 66–67",
+      "refs": [1],
+      "note": "Rufus hears a noise to his left and watches the jet strike the herd. The broken fence lets his truck through.",
+      "readingOrder": 12,
+      "major": false
+    },
+    {
+      "id": "meeting",
+      "name": "Beside Snout",
+      "track": "ground",
+      "t": 12,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "convergence",
+      "date": "On the runway",
+      "locator": "Texas · Goldmann pp. 67–69",
+      "refs": [1],
+      "note": "Rufus is crying. Saskia has seen his truck and needs help for two injured men. She walks over and asks whether he is all right.",
+      "readingOrder": 13,
+      "major": true
+    },
+    {
+      "id": "request",
+      "name": "Houston again",
+      "track": "ground",
+      "t": 13,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "milestone",
+      "date": "Introductions",
+      "locator": "Texas · Goldmann pp. 72–73",
+      "refs": [1],
+      "note": "She tells Rufus who she is and where she wants to go. He can offer a way off the field without passing the emergency crews.",
+      "readingOrder": 14,
+      "major": false
+    },
+    {
+      "id": "launch",
+      "name": "Untying the line",
+      "track": "ground",
+      "t": 14,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "milestone",
+      "date": "Below the dam",
+      "locator": "Texas · Goldmann pp. 77–79",
+      "refs": [1],
+      "note": "Saskia releases the inflatable Rufus tied to the tree before the rain. On the Bosque he has the controls.",
+      "readingOrder": 15,
+      "major": false
+    },
+    {
+      "id": "wait",
+      "name": "Wait out the storm",
+      "track": "ground",
+      "t": 15,
+      "segment": "texas",
+      "books": ["Termination Shock"],
+      "kind": "milestone",
+      "date": "Past the stadium",
+      "locator": "Texas · Goldmann pp. 84–85",
+      "refs": [1],
+      "note": "A hurricane is approaching Houston. Rufus suggests spending the next two or three days on Beau’s pontoon. The estimate concerns a future delay.",
+      "readingOrder": 16,
+      "major": false
+    }
+  ],
+  "regions": [
+    { "id": "sky", "label": "Cockpit", "sublabel": "Saskia", "tint": "#a63926" },
+    { "id": "ground", "label": "Together", "sublabel": "After the crash", "tint": "#36734e" },
+    { "id": "hunt", "label": "Pursuit", "sublabel": "Rufus Grant", "tint": "#1b6277" }
+  ],
+  "ribbons": [
+    {
+      "id": "saskia",
+      "label": "Saskia",
+      "color": "#a63926",
+      "region": "sky",
+      "note": "Texas, pp. 9–24 and 67–85. Saskia loses the controls and then finds another driver."
+    },
+    {
+      "id": "rufus",
+      "label": "Rufus Grant",
+      "color": "#1b6277",
+      "region": "hunt",
+      "note": "Texas, pp. 27–85. Rufus knows which animal he has seen before he sees the jet."
+    }
+  ],
+  "sessions": [
+    {
+      "id": "at-heat",
+      "eventId": "heat",
+      "name": "Too hot to leave",
+      "region": "sky",
+      "segment": "texas",
+      "t0": 6,
+      "t1": 6,
+      "books": ["Termination Shock"],
+      "members": ["saskia"]
+    },
+    {
+      "id": "at-turn",
+      "eventId": "turn",
+      "name": "Waco at 45 °C",
+      "region": "sky",
+      "segment": "texas",
+      "t0": 7,
+      "t1": 7,
+      "books": ["Termination Shock"],
+      "members": ["saskia"]
+    },
+    {
+      "id": "at-camera",
+      "eventId": "camera",
+      "name": "Under the nose",
+      "region": "sky",
+      "segment": "texas",
+      "t0": 9,
+      "t1": 9,
+      "books": ["Termination Shock"],
+      "members": ["saskia"]
+    },
+    {
+      "id": "at-impact",
+      "eventId": "impact",
+      "name": "A blow in the air",
+      "region": "sky",
+      "segment": "texas",
+      "t0": 10,
+      "t1": 10,
+      "books": ["Termination Shock"],
+      "members": ["saskia"]
+    },
+    {
+      "id": "at-pigs",
+      "eventId": "pigs",
+      "name": "Pigs at last",
+      "region": "sky",
+      "segment": "texas",
+      "t0": 11,
+      "t1": 11,
+      "books": ["Termination Shock"],
+      "members": ["saskia"]
+    },
+    {
+      "id": "at-adele",
+      "eventId": "adele",
+      "name": "Adele’s name",
+      "region": "hunt",
+      "segment": "texas",
+      "t0": 1,
+      "t1": 1,
+      "books": ["Termination Shock"],
+      "members": ["rufus"]
+    },
+    {
+      "id": "at-sample",
+      "eventId": "sample",
+      "name": "One exact match",
+      "region": "hunt",
+      "segment": "texas",
+      "t0": 2,
+      "t1": 2,
+      "books": ["Termination Shock"],
+      "members": ["rufus"]
+    },
+    {
+      "id": "at-fork",
+      "eventId": "fork",
+      "name": "Which branch?",
+      "region": "hunt",
+      "segment": "texas",
+      "t0": 3,
+      "t1": 3,
+      "books": ["Termination Shock"],
+      "members": ["rufus"]
+    },
+    {
+      "id": "at-cove",
+      "eventId": "cove",
+      "name": "One larger shape",
+      "region": "hunt",
+      "segment": "texas",
+      "t0": 4,
+      "t1": 4,
+      "books": ["Termination Shock"],
+      "members": ["rufus"]
+    },
+    {
+      "id": "at-storm",
+      "eventId": "storm",
+      "name": "Rain at the dam",
+      "region": "hunt",
+      "segment": "texas",
+      "t0": 5,
+      "t1": 5,
+      "books": ["Termination Shock"],
+      "members": ["rufus"]
+    },
+    {
+      "id": "at-road",
+      "eventId": "road",
+      "name": "Under the fence",
+      "region": "hunt",
+      "segment": "texas",
+      "t0": 8,
+      "t1": 8,
+      "books": ["Termination Shock"],
+      "members": ["rufus"]
+    },
+    {
+      "id": "at-crash",
+      "eventId": "crash",
+      "name": "From the truck",
+      "region": "hunt",
+      "segment": "texas",
+      "t0": 10,
+      "t1": 10,
+      "books": ["Termination Shock"],
+      "members": ["rufus"]
+    },
+    {
+      "id": "at-meeting",
+      "eventId": "meeting",
+      "name": "Beside Snout",
+      "region": "ground",
+      "segment": "texas",
+      "t0": 12,
+      "t1": 12,
+      "books": ["Termination Shock"],
+      "members": ["saskia", "rufus"]
+    },
+    {
+      "id": "at-request",
+      "eventId": "request",
+      "name": "Houston again",
+      "region": "ground",
+      "segment": "texas",
+      "t0": 13,
+      "t1": 13,
+      "books": ["Termination Shock"],
+      "members": ["saskia", "rufus"]
+    },
+    {
+      "id": "at-launch",
+      "eventId": "launch",
+      "name": "Untying the line",
+      "region": "ground",
+      "segment": "texas",
+      "t0": 14,
+      "t1": 14,
+      "books": ["Termination Shock"],
+      "members": ["saskia", "rufus"]
+    },
+    {
+      "id": "at-wait",
+      "eventId": "wait",
+      "name": "Wait out the storm",
+      "region": "ground",
+      "segment": "texas",
+      "t0": 15,
+      "t1": 15,
+      "books": ["Termination Shock"],
+      "members": ["saskia", "rufus"]
+    }
+  ],
+  "links": [
+    {
+      "from": "impact",
+      "to": "crash",
+      "kind": "convergence",
+      "label": "One collision",
+      "books": ["Termination Shock"],
+      "locator": "Texas · Goldmann pp. 18–19 and 66",
+      "refs": [1],
+      "note": "Saskia feels a blow. Rufus sees what the jet hits. They have yet to speak."
+    }
+  ],
+  "annotations": [
+    {
+      "at": [238, 225],
+      "width": 255,
+      "title": "The fuel · pp. 9–11",
+      "text": "Houston could receive the jet. What happens when a full tank makes it heavier again?"
+    },
+    {
+      "at": [237, 470],
+      "width": 260,
+      "title": "The sample · pp. 51–55",
+      "text": "The match puts one animal beside a tributary. Rufus must still decide which way it went."
+    },
+    {
+      "at": [548, 470],
+      "width": 222,
+      "title": "The storm · pp. 10, 63",
+      "text": "Rain that delays a driver makes a landing possible."
+    },
+    {
+      "at": [1035, 743],
+      "width": 239,
+      "title": "The greeting · pp. 67–69",
+      "text": "Rufus hears a stranger ask if he is all right. Then we see Saskia cross the grass to ask him."
+    }
+  ],
+  "dynamic": {
+    "projections": ["story", "reading"],
+    "defaultProjection": "story",
+    "timeUnit": "moment",
+    "actors": [
+      { "id": "saskia", "label": "Saskia", "color": "#a63926", "kind": "character" },
+      { "id": "rufus", "label": "Rufus Grant", "color": "#1b6277", "kind": "character" }
+    ]
+  }
+}
