@@ -1,8 +1,8 @@
-// node tools/generators/echoes-of-the-fall.js [data/echoes-of-the-fall[-timeline|-kin|-steps]]
+// node tools/generators/echoes-of-the-fall.js [data/<sheet-id>]
 const path = require("node:path");
 const fs = require("node:fs");
-const {group, place, shape, line, smooth, box, ring, arc, ribbon, moon, times, arrow, round, offset, heightAt} = require("../kit/shapes");
-const {tree, person, dog, horse, boat, bird, fire} = require("../kit/figures");
+const {group, place, shape, stroke, line, smooth, box, ring, arc, ribbon, moon, times, arrow, round, offset, heightAt} = require("../kit/shapes");
+const {tree, person, dog, horse, boat, bird, fire, rider} = require("../kit/figures");
 const {panel, wood} = require("../kit/map");
 const {tree: pedigree} = require("../kit/tree");
 const {writeSheet, writeJSON, weigh} = require("../kit/write");
@@ -826,7 +826,352 @@ function steps() {
     ]);
 }
 
-for (const build of [land, timeline, kin, steps]) {
+// The third volume has its own opening and a distinct question. Its four
+// views share the sampled edition, not a clock or a continuous itinerary.
+const basinId = groupId + "-basin", finale = "The Hyena and the Hawk";
+const sample = "https://samples.overdrive.com/?crid=27b4a543-7b4e-499c-81f1-67ed5f30e619&.epub-sample.overdrive.com";
+const atScene = (where, note, refs = [0]) => ({locator: finale + " · " + where, note, refs});
+const opening = (where, note) => atScene("Chapter 1 · " + where, note);
+function third(suffix, name, note, geography, limit, routes = [], sources = [sample]) {
+  const limits = "Pan Macmillan ebook sample · Prologue and chapter 1. " + limit;
+  return {
+    id: basinId + suffix, title: finale, name, note, geography, sources, companion: groupId,
+    author: "Adrian Tchaikovsky", category: "Science fiction", preview: [0, 0, 1400, 960],
+    books: [{title: finale, sources, limits, routes}],
+  };
+}
+
+// A profile of Hesprec’s ride above an enlargement of the view from
+// the rim. The rivers belong to the basin. The riders never cross them.
+function basin() {
+  const anchors = {
+    sand: [141, 305], fire: [404, 341], cactus: [657, 317], brink: [1071, 329], slope: [1295, 431],
+    bend: [557, 692], fork: [743, 796], city: [1022, 728],
+  };
+  const {sand, fire: ash, cactus, brink, slope, bend, fork, city} = anchors;
+  const placeName = (at, x, y) => ({at, offset: [x, y], kind: "illustrated", major: true});
+  const places = {
+    settlements: {
+      "Dry lands": placeName(sand, 0, 83), "The fire": placeName(ash, 0, 66),
+      "Cactus": placeName(cactus, 20, 79), "The brink": placeName(brink, 0, 73),
+      "Descent": placeName(slope, 0, -141),
+    },
+    titles: {
+      "Hesprec follows the tracks": [647, 86, 0, 27, "region"],
+      "Therumit leads": [1056, 80, 0, 28, "warning"],
+      "Two watchers": [692, 169, 0, 22, "plain"],
+      "What the riders see": [255, 523, 0, 31, "region"],
+      "Orchards in the forest": [272, 864, 0, 27, "plain"],
+      "The Oldest Kingdom": [986, 525, 0, 34, "region"],
+      "White strands over warm stone": [1085, 890, 0, 27, "warning"],
+    },
+    regions: {"The crossing": panel(0, 0, 1400, 469), "The basin": panel(0, 469, 1400, 960)},
+  };
+  const route = [
+    ["sand", "Dry lands", "A loan from Horse", "first view of the riders",
+      "The priestesses leave the south bank behind. Their borrowed mounts carry water and supplies. Hesprec is already sore after three days."],
+    ["ashes", "The fire", "Therumit has gone", "waking at the fire",
+      "Hesprec scatters the ashes and packs up alone. She follows the hoofprints south without trying to close the gap quickly."],
+    ["sign", "Cactus", "A sign with two readings", "the watchers at mid-morning",
+      "Two figures gesture before they Step and hurry away. Hesprec cannot decide whether they are warding her off or doing her honour."],
+    ["rim", "The brink", "What looks like mist", "the two riders look down",
+      "The city Therumit longs for lies among cultivated trees. Hesprec sees pale strands that persist in sunlight. She can make out no life inside the city.",
+      [{label: "The strands", hash: "#" + basinId + "-timeline?event=veil"}]],
+    ["slope", "Descent", "Therumit leads", "a way down",
+      "Therumit smiles and looks for a path down the slope. Her companion’s mount follows. Their view from above cannot establish that the city is empty."],
+  ];
+  const visits = route.map(([key, place, label, where, note, links]) =>
+    ({id: "riders/" + key, place, label, ...opening(where, note), links}));
+  const stops = visits.map(v => v.place);
+  const turns = [[[235, 324], [314, 321]], [[483, 332], [560, 344]], [[770, 329], [908, 343]], [[1159, 333], [1220, 371]]];
+  const passages = turns.map((via, i) => ({from: stops[i], to: stops[i + 1], via}));
+  const riding = {name: "Hesprec", major: true, stops, visits, refs: [0],
+    note: "Chapter 1 · Follow Hesprec from the dry lands to the start of the descent. The lower view shows what she sees."};
+  const rivers = [
+    [[485, 497], [498, 549], [593, 578], [623, 638], bend, [564, 738], [649, 779], fork, [791, 832], [724, 910]],
+    [[84, 552], [193, 577], [341, 568], [425, 628], bend],
+    [[1348, 773], [1228, 801], [983, 803], [904, 834], fork],
+  ];
+  const earth = [[39, 312], sand, ...turns[0], ash, ...turns[1], cactus, ...turns[2], brink, ...turns[3], slope, [1353, 445]];
+  const mound = group(
+    shape([[-66, 0], [-38, -41], [-26, -120], [-19, -72], [-9, -161], [4, -169], [15, -123],
+      [19, -72], [32, -102], [39, -40], [61, 0]], "foundation", "#b67a41", "diagonal"),
+    shape([[-30, -9], [-18, -37], [-9, -153], [-7, -66], [9, -20]], "interior", "#dfac65"),
+    line([[-4, -13], [10, -45], [5, -99]], 1.3));
+  const prickles = group(
+    shape(ribbon(smooth([[0, 0], [3, -59], [-2, -94]], 14), 19, 11), "roof", "#597657"),
+    ...[-1, 1].map(d => shape(ribbon(smooth([[1, -16], [d * 21, -30], [d * 26, -63 + 10 * d]], 10), 13, 10), "roof", "#50754a")),
+    shape(ring(-2, -96, 6, 4), "interior", "#bd442a"));
+  const crossing = group(
+    shape([...earth, [1353, 452], [39, 452]], "foundation", "#cfaa78", "diagonal"),
+    line(earth, 1.6),
+    place(mound, ...sand, {scale: .54}), place(mound, 222, 320, {scale: .43, flip: true}),
+    times(5, i => shape(ring(ash[0] - 35 + i * 15, ash[1] - 12 - (i % 2) * 9, 10, 5), "roof", "#625851")),
+    times(8, i => line(arc(455 + 15 * i, 300 - i * 3 + i % 2 * 15, 4, 7, -120, 120, 6), 3)),
+    place(prickles, ...point(cactus, -13, 4)), place(prickles, ...point(cactus, -63, 14), {scale: .62}),
+    person(711, 323, {pose: "hold", scale: 6.1, tint: "#97623b", flip: true, dress: "robe"}),
+    person(758, 327, {pose: "hold", scale: 6.1, tint: "#796343", flip: true, dress: "robe"}),
+    rider(...point(brink, -153, 12), {scale: 6.3, tint: "#3a7075", horseTint: "#764834", hat: "long"}),
+    rider(...point(brink, 25, 2), {scale: 6.3, tint: "#8c3432", horseTint: "#b67536", gait: "stand", hat: "bun"}),
+    divider(42, 1356, 470),
+  );
+  const crown = group(
+    shape(box(-4, -35, 8, 35), "roof", "#673e26"),
+    shape(ring(0, -42, 26, 22, 10), "interior", "#597659"),
+    shape(ring(-4, -51, 20, 16, 9), "interior", "#8e9a50"));
+  const temple = group(
+    shape([[-82, 0], [-46, -72], [46, -72], [82, 0]], "masonry", "#d69a45"),
+    shape(box(-43, -110, 86, 45), "masonry", "#efc072"),
+    shape(box(-52, -116, 104, 10), "roof", "#995c29"),
+    shape(box(-16, -102, 32, 34), "roof", "#593923"),
+    times(5, i => stroke([[-48 - 6 * i, -58 + 11 * i], [48 + 6 * i, -58 + 11 * i]], "scaffold", "#6e4726")),
+  );
+  // The strands sag from canopy to roof without obscuring the stone below.
+  const veil = [[-284, -97], [-177, -89], [-39, -119], [39, -115], [172, -82], [251, -119]];
+  const strand = (a, b, drop) => shape(ribbon(smooth([a, [(a[0] + b[0]) / 2, a[1] + drop], b], 12), 5, 3),
+    "interior", "#fff6de");
+  const valley = group(
+    rivers.map((p, i) => shape(ribbon(smooth(p, 14), i ? 7 : 12, i ? 17 : 35), "water", i ? "#7fa8a0" : "#34737b", "wave")),
+    times(3, i => stroke([[54 + 25 * i, 678 + 69 * i], [241 + 27 * i, 683 + 69 * i], [400 + 34 * i, 665 + 69 * i]], "scaffold", "#776339")),
+    times(3, i => times(6, j => place(crown, 87 + 58 * j + 31 * i, 664 + 70 * i + 14 * Math.sin(j), {scale: .88}))),
+    place(group(
+      [[-286, -32], [-242, -12], [-114, 1], [99, -22], [213, 12], [249, -51], [281, -9]].map(
+        ([x, y], i) => place(crown, x, y, {scale: 1.08 + (i % 3) * .38})),
+      place(temple, -173, -8, {scale: .71}), temple, place(temple, 165, 4, {scale: .75}),
+      times(5, i => [strand(veil[i], veil[i + 1], 35), strand(veil[i], veil[i + 1], 64),
+        strand(veil[i], [-239 + 111 * i, 14], 52), strand(veil[i + 1], [-249 + 111 * i, 14], 68)]),
+      times(8, i => place(crown, -235 + 66 * i, 54 - 13 * (i % 2), {scale: 1.17})),
+    ), ...city),
+  );
+  return {
+    ...third("", "Above the city",
+      "Trace the hoofprints to Therumit. Below the rim, follow the trees from the rows of the orchard into the city. What looks at first like mist stays caught on the roofs.",
+      {chart: "land", climate: "none", cartouche: [204, 66], panels: {y: [469]}},
+      "Read the ride from left to right, south from the fire. The views have independent scales. The river courses, arrangement of buildings, costumes and shapes of the strands are illustrative.", [riding]),
+    anchors, places, passages, scene: group(crossing, valley), land: {rivers},
+  };
+}
+
+// Separate what the prologue tells us from what Asman hears. On the
+// second bank, the most important interval is between seeing and knowing.
+function openingOrder() {
+  const tracks = [
+    ["motion", "Travel", "Who goes?", "#325558"],
+    ["words", "News", "Who tells?", "#94382c"],
+    ["sight", "Sight", "What shows?", "#60743d"],
+    ["doubt", "Doubt", "What holds?", "#714170"],
+  ].map(([id, label, sublabel, tint]) => ({id, label, sublabel, tint}));
+  const segments = [], eras = [], events = [], ticks = [];
+  function section(id, label, title, rows) {
+    const t0 = events.length, t1 = t0 + rows.length, dates = id === "tale" ? "Prologue" : "Chapter 1";
+    segments.push({id, t0, t1, mode: "linear", weight: rows.length, breakAfter: id !== "ride"});
+    eras.push({id, label, dates, segment: id, t0, t1});
+    ticks.push({segment: id, t: (t0 + t1) / 2, label: title, major: true});
+    rows.forEach(([key, track, name, where, note, role, certainty]) => {
+      events.push({
+        id: key, name, date: where, era: id, segment: id, track, t: events.length + .5, readingOrder: events.length + 1,
+        major: true, kind: key === "veil" ? "revelation" : "milestone", narrativeRole: role || "main", certainty,
+        books: [finale], ...atScene(dates + " · " + where, note),
+      });
+    });
+  }
+  section("tale", "The tale", "Told of the past", [
+    ["ocean", "motion", "A flight", "the three brothers", "In the old story, fire called down to shield the fugitives makes an ocean.", "prologue"],
+    ["camp", "words", "Horse land", "the list of defenders", "The teller puts the camp Maniye found where the Horse once lived.", "prologue"],
+    ["coast", "words", "The coast", "Loud Thunder", "Loud Thunder fought on the northern coast. The list gives no interval between the two encounters.", "prologue"],
+  ]);
+  section("barge", "Atahlan", "The Tsotec", [
+    ["mask", "sight", "The mask", "opening recollection", "Tecumet has already shown herself to her subjects.", "flashback"],
+    ["speech", "words", "Esumit", "the public address", "The priestess spoke in place of the ruler. Few in Atahlan have heard the news from the Plains.", "flashback"],
+    ["deck", "motion", "Aboard", "the docks", "Asman boards the barge. The force at his disposal is a fraction of the one being raised."],
+    ["door", "doubt", "A threat?", "the cabin door", "When Venat stops, Asman expects a fight and Steps into his Champion’s shape."],
+    ["visit", "sight", "Tecumet", "inside the cabin", "The person waiting is his mate. Esumit arranged her visit."],
+    ["river", "motion", "Cast off", "the prow", "Only when Tecumet has left does the barge move into the river. Umethret is still ahead."],
+    ["fall", "words", "Fords lost?", "Asman at the rail", "Asman has heard that Where the Fords Meet is taken. He and Venat have yet to see it.", "main", "disputed"],
+    ["doubt", "doubt", "Venat doubts", "the pirate’s reply", "Venat questions the report even after Asman recalls how well the Horse defended their home."],
+  ]);
+  section("ride", "The dry lands", "South of the river", [
+    ["horses", "motion", "Two mounts", "after the scene break", "Hesprec and Therumit have left the River behind on horses borrowed from the Horse Society."],
+    ["news", "words", "Word of loss", "the Pale Shadow invitation", "Hesprec recalls the news about the Fords that made her reconsider a dangerous offer.", "flashback"],
+    ["alone", "sight", "One trail", "the fire", "Therumit has gone. The hoofprints lead south."],
+    ["sign", "doubt", "A warning?", "by the cactus", "Hesprec sees the gesture clearly but cannot decide what it means."],
+    ["edge", "motion", "Together", "Therumit waiting", "Hesprec’s horse draws alongside Therumit’s at the sharp drop."],
+    ["trees", "sight", "Orchards", "first view of the basin", "Fields and orchards emerge from what looks like unbroken forest."],
+    ["home", "words", "A question", "Therumit turns to Hesprec", "Therumit asks whether Hesprec shares her feeling. Hesprec says she does not."],
+    ["veil", "sight", "White strands", "second look at the city", "Hesprec’s first thought was mist. The strands over the trees and buildings neither move nor burn away."],
+    ["life", "doubt", "Anyone there?", "fields and city", "She cannot be sure she sees workers in the fields. Within the city she sees nothing stir."],
+    ["down", "motion", "Descent", "the slope", "Therumit seeks a way down. Hesprec’s mount follows."],
+  ]);
+  const links = [
+    ["fall", "doubt", "A challenge", "Venat explicitly questions whether the news Asman has just repeated is true."],
+    ["veil", "life", "A closer look", "The strands hold still in sunlight. Hesprec searches the city beneath them for signs of life."],
+  ].map(([from, to, label, note]) => ({
+    from, to, label, shortLabel: label, kind: "causal", books: [finale],
+    ...opening(events.find(e => e.id === from).date + " · " + events.find(e => e.id === to).date, note),
+  }));
+  const chronology = {
+    basis: "Read the prologue’s account of the camp first. On the barge, Venat challenges what Asman has heard. On the other side of the Tsotec, Hesprec tests her own first impression of the city.",
+    uncertainty: "The spaces count selected moments in reading order. No common clock joins the two journeys. The prologue lists defenders without dating their encounters.",
+    travel: "The barge casts off. Asman’s disembarkation at Umethret is still a plan. The riders begin their descent without reaching the city in this view.",
+    refs: [0],
+  };
+  const routes = [{name: "From story to sight", stops: events.map(e => e.name), refs: [0], note: chronology.basis}];
+  return third("-timeline", "What holds up?",
+    "Begin with the tale of a camp, then listen to the doubts on the river. At the rim above the forest, follow Hesprec from first glance to second thoughts.", {
+      chart: "timeline", archetype: "chronicle", calendar: "Prologue and chapter 1 · Reading order", cartouche: [221, 42],
+      tracks, events, links, chronology, eras, axis: {ticks},
+      scale: {unit: "passage", xLeft: 154, xRight: 1370, breakGap: 25, segments},
+      annotations: [
+        {at: [367, 187], width: 290, title: "Already over", text: "The chapter opens after the ceremony. Only Esumit spoke for the ruler there."},
+        {at: [850, 190], width: 300, title: "The same news", text: "Venat questions it. For Hesprec, it makes the offer of help worth the risk."},
+        {at: [904, 778], width: 288, title: "Two kinds of stillness", text: "The veil does not lift. The city shows no movement either."},
+      ],
+    }, chronology.uncertainty, routes);
+}
+
+// Kin across the centre, commands below. A consort’s bond says nothing
+// about descent. The father is deliberately unnamed in the opening.
+function consort() {
+  const family = pedigree({rows: [239, 483], left: 85, right: 1315, gap: 225});
+  const card = {w: 260, h: 102, major: true, size: 18};
+  const champion = {house: "river", ...card}, palace = {house: "throne", ...card};
+  family.person("father", 0, "Asman’s father", "Venat brings news", {
+    ...champion, ...opening("news at the docks", "Venat has brought word of his death. Asman acknowledges ordering it.")});
+  family.person("asman", 1, "Asman", "Champion of the River", {
+    ...champion, solid: true, aliases: ["Asmander"],
+    ...atScene("Chapter 1 · docks and cabin · Google Books PT179, Shyri’s correction",
+      "The opening calls him newly named. Shyri’s later switch from Asmander to Asman identifies the same man without explaining the change.", [0, 1]),
+    forms: [{name: "Champion", kind: "transformation", refs: [0],
+      context: "Chapter 1 · At the cabin door Asman takes the shape of a lizard that runs on two legs."}],
+  });
+  family.person("tecumet", 1, "Tecumet", "Kasra", {
+    ...palace, solid: true, ...opening("the cabin", "The woman in the cabin rules the Sun River Nation. Asman is her mate.")});
+  family.person("tecuman", 1, "Tecuman", "Sailing for the levy", {
+    ...palace, ...opening("rivals for the throne", "Her brother once had his own supporters. Hesprec persuaded him to stand down.")});
+  family.link("father", "asman", "parent", {label: "Father", pinLabel: true, note: "Chapter 1 · Venat’s news at the docks."});
+  family.link("asman", "tecumet", "bond", {label: "Consort", pinLabel: true,
+    note: "Prologue · the list of defenders. Chapter 1 · Asman’s thoughts aboard the war-barge."});
+  family.link("tecumet", "tecuman", "kin", {label: "Siblings", pinLabel: true,
+    note: "Chapter 1 · Asman remembers the two parties among the priests."});
+  const {nodes, edges, unions, crossings} = family.layout();
+  if (crossings.length) throw Error(crossings.join("\n"));
+  const [a, b, c] = nodes.slice(1).map(n => n.at[0]);
+  const text = (x, y, text, size, italic = false) => ({at: [x, y], text, size, italic});
+  const ink = (points, fill, weight = 1.4) => ({path: "M" + points.map(p => p.map(round).join(" ")).join(" L") + " Z",
+    fill, stroke: "pen", weight});
+  const crest = (x, y, tint) => [
+    ink([[x - 19, y + 45], [x + 13, y - 64], [x + 18, y - 64], [x - 12, y + 45]], "#9c7745"),
+    ink([[x + 7, y - 60], [x + 25, y - 93], [x + 25, y - 54]], "#4b4e4a"),
+    ink(ring(x, y, 42, 49, 20), tint), ink(ring(x, y, 28, 34, 20), "#cd9654"), ink(ring(x, y, 13), tint)];
+  const vignettes = [
+    {name: "The order", ...opening("Venat’s news", "Asman has ordered his own father’s death. Few people know of it."), marks: [
+      text(528, 183, "Asman ordered", 29, true), text(528, 222, "his father’s death.", 29, true),
+    ]},
+    {name: "The succession", ...opening("Asman recalls the dispute",
+      "Different groups of priests backed each sibling. Hesprec helped Tecumet take the throne."), marks: [
+      text(1188, 183, "Hesprec persuades", 26, true), text(1188, 222, "Tecuman to yield.", 26, true),
+      ink(arc(905, 252, 79, 79, 180, 360, 30), "#edb24b"),
+      ...times(4, i => ink(box(815 - 14 * i, 252 + 13 * i, 180 + 28 * i, 11), "#a96332")),
+      text(905, 359, "Two rivals for the Daybreak Throne", 29, true),
+    ]},
+    {name: "The first to go", ...opening("the expedition", "The troops on the barge salute Asman with their spears and shields. Their immediate task includes scouting."), marks: [
+      ...crest(a + 40, 677, "#355d5a"),
+      ink([[74, 717], [140, 724], [370, 724], [461, 710], [411, 759], [122, 759]], "#895332"),
+      text(a + 40, 803, "The vanguard", 32), text(a + 40, 847, "Scouts and soldiers cast off.", 25, true),
+    ]},
+    {name: "Tecumet’s part", ...opening("plans for the levy", "Asman expects Tecumet to bring half the army. These troops have yet to join him."), marks: [
+      ...crest(b, 694, "#993f2f"), text(b, 803, "Still to come", 32), text(b, 847, "She is to bring half the army.", 25, true),
+    ]},
+    {name: "The other half", ...opening("Tecuman’s voyage", "Tecuman is already sailing to raise the other half from the Estuary. The two forces have yet to meet."), marks: [
+      ...crest(c - 40, 677, "#993f2f"),
+      ink([[945, 717], [1011, 724], [1241, 724], [1332, 710], [1282, 759], [993, 759]], "#895332"),
+      text(c - 40, 803, "The Estuary", 32), text(c - 40, 847, "He sails to raise the rest.", 25, true),
+    ]},
+  ];
+  const houses = [{id: "river", name: "The Champion", color: "#275d5c"}, {id: "throne", name: "The Daybreak Throne", color: "#8c392d"}];
+  return third("-kin", "Kin and command",
+    "Begin at Asman. His father is dead, his mate holds the throne and her brother is raising troops. Only the vanguard goes aboard with him.", {
+      chart: "genealogy", cartouche: [700, 54], nodes, houses, edges, unions, vignettes,
+      bands: [{id: "kin", kind: "house", label: "Kin at the River", left: 38, top: 110, right: 1362, bottom: 553},
+        {id: "command", kind: "house", label: "The muster", left: 38, top: 568, right: 1362, bottom: 884}],
+    }, "Shyri’s correction comes from the separate PT179 passage. Each shield marks a responsibility. The emblems give no troop numbers or heraldry.",
+    [], [sample, plates["the-hyena-and-the-hawk"].sources[3][1]]);
+}
+
+// Esumit joins two audiences but plays a different part in each.
+// One mask, one open door. The shapes are emblems, not replicas.
+function farewells() {
+  const spec = [];
+  const mark = m => spec.push({books: [finale], ...m});
+  const claim = (id, name, where, note) => ({id, name, ...opening(where, note)});
+  const words = (x, y, text, size, tint = "ink", style = "caption") =>
+    mark({mark: "text", at: [x, y], text, size, tint, style});
+  const rule = (points, tint, weight) => mark({mark: "rule", points, tint, weight});
+  const emblem = (points, fill, evidence) => mark({mark: "shape", points, fill, tint: fill === "paper" ? "ink" : fill, weight: 2, ...evidence});
+  const face = [[156, 292], [309, 255], [462, 292], [439, 412], [366, 502], [309, 529], [252, 502], [179, 412]];
+  const palace = "the farewell at Atahlan", cabin = "Tecumet inside the cabin";
+  words(881, 76, "Who speaks for Tecumet?", 53, "ink", "title");
+  words(881, 126, "One priestess makes both farewells possible.", 29);
+  rule([[440, 168], [1353, 168]], "gold", 2);
+  words(309, 226, "Before the palace", 37, "gold", "title");
+  words(1086, 226, "Below decks", 37, "teal", "title");
+  emblem(face, "gold", claim("mask", "The ruler in the mask", palace,
+    "Robed and masked, Tecumet descends from the Daybreak Throne and opens her arms to the people."));
+  for (const d of [-1, 1]) {
+    const wing = points => points.map(([x, y]) => [309 + x * d, y]);
+    emblem(wing([[23, 367], [47, 346], [114, 340], [84, 378], [43, 381]]), "paper");
+    rule(wing([[23, 393], [93, 396], [40, 453]]), "orange", 5);
+    rule(wing([[24, 333], [69, 312], [111, 320]]), "ink", 5);
+  }
+  emblem([[309, 340], [325, 421], [309, 431], [293, 421]], "orange");
+  rule([[272, 461], [346, 461]], "ink", 7);
+  const frame = [[966, 518], [966, 266], [1206, 266], [1206, 518], [1178, 518], [1178, 291],
+    [994, 291], [994, 518]];
+  emblem(frame, "teal", claim("door", "An unexpected visitor", "Venat at the door",
+    "Venat stops short. Asman gets ready to fight. He opens the door to find his mate without her mask."));
+  emblem([[1178, 291], [1281, 329], [1281, 548], [1178, 518]], "green");
+  emblem(ring(1254, 437, 8), "paper");
+  const silhouettes = group(
+    person(1054, 514, {pose: "kneel", scale: 9.8}),
+    person(1115, 514, {pose: "reach", scale: 10.6, flip: true, dress: "gown", hat: "long"}));
+  const path = silhouettes.structures.map(s => "M" + s.points.map(p => p.map(round).join(" ")).join(" L") + " Z").join(" ");
+  mark({mark: "shape", path, fill: "teal", tint: "teal", weight: 1.6, ...claim("kneel", "A hand on his head", cabin,
+    "Asman kneels and Tecumet puts a hand on his head. Here he can look up at her face.")});
+  words(309, 901, "The people see the mask.", 28);
+  words(1086, 901, "Asman sees her face.", 28);
+  const speaker = (id, title, x, y, tint, scene, note) => mark({
+    mark: "card", box: [x - 152, y - 46, 304, 92], title, tint, weight: 3, size: 36, shape: "round",
+    ...claim(id, title, scene, note),
+  });
+  speaker("priestess", "Esumit", 697, 392, "red", "palace ceremony and private visit",
+    "The chief priestess voices the ruler’s message at the palace. She also arranges for Tecumet to come aboard.");
+  speaker("crowd", "The crowd", 309, 755, "gold", palace,
+    "The people hear their ruler’s reassuring words through Esumit. News from the eastern Plains is still scarce.");
+  speaker("asman", "Asman", 1086, 755, "teal", cabin,
+    "Tecumet tells him she wanted a more personal parting. He waits on deck until she is safely away.");
+  const link = (to, where, tint, name, note) => mark({mark: "link", from: "priestess", to, weight: 5,
+    tint, arrow: "end", ...claim("to-" + to, name, where, note)});
+  link("mask", palace, "gold", "She speaks", "The Kasra acknowledges the crowd. Esumit delivers the words.");
+  link("door", cabin, "teal", "She arranges", "Esumit has found a way for Tecumet to board. Asman has to ask how she did it.");
+  words(697, 312, "Chief priestess", 27, "red");
+  words(697, 482, "Speaks at the palace", 23, "gold");
+  words(697, 518, "Arranges the visit", 23, "teal");
+  for (const [x, tint, from, to, where, name, note] of [
+    [309, "gold", "mask", "crowd", palace, "Through Esumit", "The ruler appears in person while another speaks."],
+    [1086, "teal", "door", "asman", cabin, "In her own voice", "In the cabin Tecumet can speak for herself."],
+  ]) {
+    mark({mark: "link", from, to, via: [[x, 646]], arrow: "end", tint, weight: 4, ...claim(from + "-" + to, name, where, note)});
+    words(x, 854, name, 36, tint, "title");
+  }
+  words(697, 740, "Who hears", 31);
+  words(697, 785, "her words?", 31);
+  return third("-farewells", "Two farewells",
+    "Open Esumit and follow the two lines. At the palace she supplies the ruler’s voice. On the barge she makes it possible for Tecumet to speak for herself.",
+    {chart: "diagram", archetype: "board", cartouche: [205, 100], subtitle: "Chapter one", spec},
+    "The mask, door and gestures are emblems. Asman hopes the crew have failed to guess the visitor’s identity. We never hear their verdict.");
+}
+
+for (const build of [land, timeline, kin, steps, basin, openingOrder, consort, farewells]) {
   const sheet = build();
   if (!process.argv[2] || path.basename(process.argv[2]) === sheet.id) write(process.argv[2] || path.join("data", sheet.id), sheet);
 }

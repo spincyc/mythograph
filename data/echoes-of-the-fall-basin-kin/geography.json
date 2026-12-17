@@ -1,0 +1,260 @@
+{
+  "chart": "genealogy",
+  "note": "Begin at Asman. His father is dead, his mate holds the throne and her brother is raising troops. Only the vanguard goes aboard with him.",
+  "sources": [
+    "https://samples.overdrive.com/?crid=27b4a543-7b4e-499c-81f1-67ed5f30e619&.epub-sample.overdrive.com",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT179&vq=Asmander"
+  ],
+  "cartouche": [700, 54],
+  "nodes": [
+    {
+      "id": "father",
+      "name": "Asman’s father",
+      "epithet": "Venat brings news",
+      "house": "river",
+      "w": 260,
+      "h": 102,
+      "major": true,
+      "size": 18,
+      "locator": "The Hyena and the Hawk · Chapter 1 · news at the docks",
+      "note": "Venat has brought word of his death. Asman acknowledges ordering it.",
+      "refs": [0],
+      "at": [215, 239],
+      "generation": 0
+    },
+    {
+      "id": "asman",
+      "name": "Asman",
+      "epithet": "Champion of the River",
+      "house": "river",
+      "w": 260,
+      "h": 102,
+      "major": true,
+      "size": 18,
+      "solid": true,
+      "aliases": ["Asmander"],
+      "locator": "The Hyena and the Hawk · Chapter 1 · docks and cabin · Google Books PT179, Shyri’s correction",
+      "note": "The opening calls him newly named. Shyri’s later switch from Asmander to Asman identifies the same man without explaining the change.",
+      "refs": [0, 1],
+      "forms": [
+        {
+          "name": "Champion",
+          "kind": "transformation",
+          "refs": [0],
+          "context": "Chapter 1 · At the cabin door Asman takes the shape of a lizard that runs on two legs."
+        }
+      ],
+      "at": [215, 483],
+      "generation": 1
+    },
+    {
+      "id": "tecumet",
+      "name": "Tecumet",
+      "epithet": "Kasra",
+      "house": "throne",
+      "w": 260,
+      "h": 102,
+      "major": true,
+      "size": 18,
+      "solid": true,
+      "locator": "The Hyena and the Hawk · Chapter 1 · the cabin",
+      "note": "The woman in the cabin rules the Sun River Nation. Asman is her mate.",
+      "refs": [0],
+      "at": [700, 483],
+      "generation": 1
+    },
+    {
+      "id": "tecuman",
+      "name": "Tecuman",
+      "epithet": "Sailing for the levy",
+      "house": "throne",
+      "w": 260,
+      "h": 102,
+      "major": true,
+      "size": 18,
+      "locator": "The Hyena and the Hawk · Chapter 1 · rivals for the throne",
+      "note": "Her brother once had his own supporters. Hesprec persuaded him to stand down.",
+      "refs": [0],
+      "at": [1185, 483],
+      "generation": 1
+    }
+  ],
+  "houses": [
+    { "id": "river", "name": "The Champion", "color": "#275d5c" },
+    { "id": "throne", "name": "The Daybreak Throne", "color": "#8c392d" }
+  ],
+  "edges": [
+    {
+      "from": "father",
+      "to": "asman",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Chapter 1 · Venat’s news at the docks."
+    },
+    {
+      "from": "asman",
+      "to": "tecumet",
+      "kind": "bond",
+      "label": "Consort",
+      "pinLabel": true,
+      "note": "Prologue · the list of defenders. Chapter 1 · Asman’s thoughts aboard the war-barge."
+    },
+    {
+      "from": "tecumet",
+      "to": "tecuman",
+      "kind": "kin",
+      "label": "Siblings",
+      "pinLabel": true,
+      "note": "Chapter 1 · Asman remembers the two parties among the priests."
+    }
+  ],
+  "unions": [],
+  "vignettes": [
+    {
+      "name": "The order",
+      "locator": "The Hyena and the Hawk · Chapter 1 · Venat’s news",
+      "note": "Asman has ordered his own father’s death. Few people know of it.",
+      "refs": [0],
+      "marks": [
+        { "at": [528, 183], "text": "Asman ordered", "size": 29, "italic": true },
+        { "at": [528, 222], "text": "his father’s death.", "size": 29, "italic": true }
+      ]
+    },
+    {
+      "name": "The succession",
+      "locator": "The Hyena and the Hawk · Chapter 1 · Asman recalls the dispute",
+      "note": "Different groups of priests backed each sibling. Hesprec helped Tecumet take the throne.",
+      "refs": [0],
+      "marks": [
+        { "at": [1188, 183], "text": "Hesprec persuades", "size": 26, "italic": true },
+        { "at": [1188, 222], "text": "Tecuman to yield.", "size": 26, "italic": true },
+        {
+          "path": "M826 252 L826.4 243.7 L827.7 235.6 L829.9 227.6 L832.8 219.9 L836.6 212.5 L841.1 205.6 L846.3 199.1 L852.1 193.3 L858.6 188.1 L865.5 183.6 L872.9 179.8 L880.6 176.9 L888.6 174.7 L896.7 173.4 L905 173 L913.3 173.4 L921.4 174.7 L929.4 176.9 L937.1 179.8 L944.5 183.6 L951.4 188.1 L957.9 193.3 L963.7 199.1 L968.9 205.6 L973.4 212.5 L977.2 219.9 L980.1 227.6 L982.3 235.6 L983.6 243.7 L984 252 Z",
+          "fill": "#edb24b",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        { "path": "M815 252 L995 252 L995 263 L815 263 Z", "fill": "#a96332", "stroke": "pen", "weight": 1.4 },
+        { "path": "M801 265 L1009 265 L1009 276 L801 276 Z", "fill": "#a96332", "stroke": "pen", "weight": 1.4 },
+        { "path": "M787 278 L1023 278 L1023 289 L787 289 Z", "fill": "#a96332", "stroke": "pen", "weight": 1.4 },
+        { "path": "M773 291 L1037 291 L1037 302 L773 302 Z", "fill": "#a96332", "stroke": "pen", "weight": 1.4 },
+        { "at": [905, 359], "text": "Two rivals for the Daybreak Throne", "size": 29, "italic": true }
+      ]
+    },
+    {
+      "name": "The first to go",
+      "locator": "The Hyena and the Hawk · Chapter 1 · the expedition",
+      "note": "The troops on the barge salute Asman with their spears and shields. Their immediate task includes scouting.",
+      "refs": [0],
+      "marks": [
+        { "path": "M236 722 L268 613 L273 613 L243 722 Z", "fill": "#9c7745", "stroke": "pen", "weight": 1.4 },
+        { "path": "M262 617 L280 584 L280 623 Z", "fill": "#4b4e4a", "stroke": "pen", "weight": 1.4 },
+        {
+          "path": "M297 677 L294.9 692.1 L289 705.8 L279.7 716.6 L268 723.6 L255 726 L242 723.6 L230.3 716.6 L221 705.8 L215.1 692.1 L213 677 L215.1 661.9 L221 648.2 L230.3 637.4 L242 630.4 L255 628 L268 630.4 L279.7 637.4 L289 648.2 L294.9 661.9 Z",
+          "fill": "#355d5a",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M283 677 L281.6 687.5 L277.7 697 L271.5 704.5 L263.7 709.3 L255 711 L246.3 709.3 L238.5 704.5 L232.3 697 L228.4 687.5 L227 677 L228.4 666.5 L232.3 657 L238.5 649.5 L246.3 644.7 L255 643 L263.7 644.7 L271.5 649.5 L277.7 657 L281.6 666.5 Z",
+          "fill": "#cd9654",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M268 677 L266.7 682.6 L263.1 687.2 L257.9 689.7 L252.1 689.7 L246.9 687.2 L243.3 682.6 L242 677 L243.3 671.4 L246.9 666.8 L252.1 664.3 L257.9 664.3 L263.1 666.8 L266.7 671.4 Z",
+          "fill": "#355d5a",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M74 717 L140 724 L370 724 L461 710 L411 759 L122 759 Z",
+          "fill": "#895332",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        { "at": [255, 803], "text": "The vanguard", "size": 32, "italic": false },
+        { "at": [255, 847], "text": "Scouts and soldiers cast off.", "size": 25, "italic": true }
+      ]
+    },
+    {
+      "name": "Tecumet’s part",
+      "locator": "The Hyena and the Hawk · Chapter 1 · plans for the levy",
+      "note": "Asman expects Tecumet to bring half the army. These troops have yet to join him.",
+      "refs": [0],
+      "marks": [
+        { "path": "M681 739 L713 630 L718 630 L688 739 Z", "fill": "#9c7745", "stroke": "pen", "weight": 1.4 },
+        { "path": "M707 634 L725 601 L725 640 Z", "fill": "#4b4e4a", "stroke": "pen", "weight": 1.4 },
+        {
+          "path": "M742 694 L739.9 709.1 L734 722.8 L724.7 733.6 L713 740.6 L700 743 L687 740.6 L675.3 733.6 L666 722.8 L660.1 709.1 L658 694 L660.1 678.9 L666 665.2 L675.3 654.4 L687 647.4 L700 645 L713 647.4 L724.7 654.4 L734 665.2 L739.9 678.9 Z",
+          "fill": "#993f2f",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M728 694 L726.6 704.5 L722.7 714 L716.5 721.5 L708.7 726.3 L700 728 L691.3 726.3 L683.5 721.5 L677.3 714 L673.4 704.5 L672 694 L673.4 683.5 L677.3 674 L683.5 666.5 L691.3 661.7 L700 660 L708.7 661.7 L716.5 666.5 L722.7 674 L726.6 683.5 Z",
+          "fill": "#cd9654",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M713 694 L711.7 699.6 L708.1 704.2 L702.9 706.7 L697.1 706.7 L691.9 704.2 L688.3 699.6 L687 694 L688.3 688.4 L691.9 683.8 L697.1 681.3 L702.9 681.3 L708.1 683.8 L711.7 688.4 Z",
+          "fill": "#993f2f",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        { "at": [700, 803], "text": "Still to come", "size": 32, "italic": false },
+        { "at": [700, 847], "text": "She is to bring half the army.", "size": 25, "italic": true }
+      ]
+    },
+    {
+      "name": "The other half",
+      "locator": "The Hyena and the Hawk · Chapter 1 · Tecuman’s voyage",
+      "note": "Tecuman is already sailing to raise the other half from the Estuary. The two forces have yet to meet.",
+      "refs": [0],
+      "marks": [
+        { "path": "M1126 722 L1158 613 L1163 613 L1133 722 Z", "fill": "#9c7745", "stroke": "pen", "weight": 1.4 },
+        { "path": "M1152 617 L1170 584 L1170 623 Z", "fill": "#4b4e4a", "stroke": "pen", "weight": 1.4 },
+        {
+          "path": "M1187 677 L1184.9 692.1 L1179 705.8 L1169.7 716.6 L1158 723.6 L1145 726 L1132 723.6 L1120.3 716.6 L1111 705.8 L1105.1 692.1 L1103 677 L1105.1 661.9 L1111 648.2 L1120.3 637.4 L1132 630.4 L1145 628 L1158 630.4 L1169.7 637.4 L1179 648.2 L1184.9 661.9 Z",
+          "fill": "#993f2f",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M1173 677 L1171.6 687.5 L1167.7 697 L1161.5 704.5 L1153.7 709.3 L1145 711 L1136.3 709.3 L1128.5 704.5 L1122.3 697 L1118.4 687.5 L1117 677 L1118.4 666.5 L1122.3 657 L1128.5 649.5 L1136.3 644.7 L1145 643 L1153.7 644.7 L1161.5 649.5 L1167.7 657 L1171.6 666.5 Z",
+          "fill": "#cd9654",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M1158 677 L1156.7 682.6 L1153.1 687.2 L1147.9 689.7 L1142.1 689.7 L1136.9 687.2 L1133.3 682.6 L1132 677 L1133.3 671.4 L1136.9 666.8 L1142.1 664.3 L1147.9 664.3 L1153.1 666.8 L1156.7 671.4 Z",
+          "fill": "#993f2f",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M945 717 L1011 724 L1241 724 L1332 710 L1282 759 L993 759 Z",
+          "fill": "#895332",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        { "at": [1145, 803], "text": "The Estuary", "size": 32, "italic": false },
+        { "at": [1145, 847], "text": "He sails to raise the rest.", "size": 25, "italic": true }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "id": "kin",
+      "kind": "house",
+      "label": "Kin at the River",
+      "left": 38,
+      "top": 110,
+      "right": 1362,
+      "bottom": 553
+    },
+    { "id": "command", "kind": "house", "label": "The muster", "left": 38, "top": 568, "right": 1362, "bottom": 884 }
+  ]
+}

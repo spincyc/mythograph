@@ -117,3 +117,66 @@ test("Every opening, scene and deep link leads to the right volume", () => {
     }
   }
 });
+
+require("node:test").describe("The Hyena and the Hawk · the opening", () => {
+  const {loadReader, checkRoute} = require("./reader-route");
+  const id = group + "-basin";
+  const [basin, sequence, family, departure] = require("./companion")(
+    group, id, id + "-timeline", id + "-kin", id + "-farewells",
+  );
+  const moments = byId(sequence.geography.events);
+  const [ride] = basin.books[0].routes;
+  const reader = loadReader();
+
+  test("The city is a sight from the rim, never an arrival", () => {
+    assert.deepEqual(ride.stops, ["Dry lands", "The fire", "Cactus", "The brink", "Descent"]);
+    const rim = ride.visits.find(v => v.id === "riders/rim");
+    assert.match(rim.note, /no life inside the city/);
+    assert.match(ride.visits.at(-1).note, /cannot establish/);
+    assert.equal(basin.land.rivers.length, 3);
+    assert.ok(basin.geography.structures.length >= 120);
+    assert.ok(basin.land.rivers.flat().every(([, y]) => y > basin.places.regions["The basin"][1]));
+    checkRoute(reader, sequence, rim.links[0].hash, "veil");
+    assert.ok(moments.veil.t < moments.life.t && moments.life.t < moments.down.t);
+    assert.match(moments.life.note, /cannot be sure/);
+  });
+
+  test("The prologue names both places, but Venat can still challenge Asman’s report", () => {
+    assert.equal(moments.camp.narrativeRole, "prologue");
+    assert.match(moments.camp.note, /Maniye.*Horse/);
+    assert.match(moments.coast.note, /northern coast/);
+    assert.equal(moments.fall.certainty, "disputed");
+    assert.equal(moments.news.narrativeRole, "flashback");
+    assert.match(sequence.geography.chronology.uncertainty, /No common clock/);
+    assert.ok(sequence.geography.links.some(l => l.from === "fall" && l.to === "doubt"));
+    assert.deepEqual(sequence.geography.events.map(e => e.readingOrder), sequence.geography.events.map((_, i) => i + 1));
+  });
+
+  test("One consort, two names, and a brother still raising troops", () => {
+    const {nodes, edges, vignettes} = family.geography;
+    assert.deepEqual(byId(nodes).asman.aliases, ["Asmander"]);
+    assert.equal(nodes.filter(n => n.name === "Asmander").length, 0);
+    assert.deepEqual(edges.map(e => [e.from, e.to, e.kind]), [
+      ["father", "asman", "parent"], ["asman", "tecumet", "bond"], ["tecumet", "tecuman", "kin"],
+    ]);
+    assert.match(vignettes.find(v => v.name === "The other half").note, /yet to meet/);
+    checkRoute(reader, family, "#" + family.id + "?node=asman", "asman");
+  });
+
+  test("Esumit speaks in public and arranges the private meeting", () => {
+    const marks = byId(departure.geography.spec);
+    assert.equal(marks.priestess.title, "Esumit");
+    assert.deepEqual(Object.values(marks).filter(m => m.from === "priestess").map(m => m.to), ["mask", "door"]);
+    assert.equal(marks["door-asman"].name, "In her own voice");
+    checkRoute(reader, departure, "#" + departure.id + "?item=priestess", "priestess");
+    for (const world of [basin, sequence, family, departure]) {
+      const {nodes = [], events = [], links = [], spec = [], vignettes = [], sources} = world.geography;
+      assert.deepEqual(world.books.map(b => b.title), ["The Hyena and the Hawk"]);
+      assert.match(world.books[0].limits, /ebook sample/);
+      for (const m of [...nodes, ...events, ...links, ...vignettes, ...spec.filter(m => m.id), ...world.books[0].routes.flatMap(r => r.visits || [])]) {
+        assert.ok(m.locator && m.note && m.refs.length);
+        for (const ref of m.refs) assert.ok(sources[ref]);
+      }
+    }
+  });
+});
