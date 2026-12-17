@@ -64,7 +64,7 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **247 literary and screen collections** contain **655 sheets** with 2,086 named regions and zones. Explore the 231 geographical sheets below, the [147 timelines](docs/chronology.md), or the [74 genealogies and 203 analytical diagrams](docs/representations.md).
+The **247 literary and screen collections** contain **655 sheets** with 2,087 named regions and zones. Explore the 231 geographical sheets below, the [147 timelines](docs/chronology.md), or the [74 genealogies and 203 analytical diagrams](docs/representations.md).
 
 The atlas sheets contain **612 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 1404 local records, including 645 geographical selections, 443 timeline selections, 113 genealogy guides and 203 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
@@ -286,7 +286,7 @@ The atlas sheets contain **612 distinct selections** across books, parts, season
 | [Termination Shock · Waco · 45 °C](data/termination-shock/map.json) | Land | 1 | 2 | 3 | 0 | 0 | 18 |
 | [Terra Ignota · Within earshot](data/terra-ignota/map.json) | Elevation | 4 | 0 | 6 | 0 | 1 | 21 |
 | [The Last Light of the Sun · A moonless ride](data/the-last-light-of-the-sun/map.json) | Land | 1 | 2 | 3 | 0 | 0 | 18 |
-| [The Lions of Al-Rassan · The road Garcia chose](data/the-lions-of-al-rassan/map.json) | Land | 1 | 2 | 1 | 0 | 0 | 12 |
+| [The Lions of Al-Rassan · The road Garcia chose](data/the-lions-of-al-rassan/map.json) | Land | 1 | 3 | 1 | 0 | 0 | 15 |
 | [The Theban Plays · Three departures](data/theban-plays-land/map.json) | Urban Survey | 3 | 3 | 5 | 0 | 0 | 27 |
 | [Things Fall Apart · News comes to Mbanta](data/things-fall-apart-land/map.json) | Land | 1 | 0 | 11 | 0 | 0 | 36 |
 | [Romance of the Three Kingdoms · Mourning in Chengdu](data/three-kingdoms-land/map.json) | Land | 1 | 4 | 5 | 0 | 0 | 30 |
@@ -301,7 +301,7 @@ The atlas sheets contain **612 distinct selections** across books, parts, season
 | [Winesburg, Ohio · Light on the snow](data/winesburg-land/map.json) | Urban Survey | 1 | 0 | 4 | 0 | 0 | 15 |
 | [Written on the Dark · Ice in Orane](data/written-on-the-dark/map.json) | Elevation | 1 | 3 | 2 | 0 | 0 | 18 |
 | [Ysabel · Looking back](data/ysabel-aix/map.json) | Urban Survey | 1 | 2 | 3 | 0 | 0 | 18 |
-| **Total** |  | **645** | **1,322** | **9,422** | **1,558** | **1,928** | **32,925** |
+| **Total** |  | **645** | **1,323** | **9,422** | **1,558** | **1,928** | **32,928** |
 
 <!-- /guide -->
 
