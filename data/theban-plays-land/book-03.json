@@ -1,0 +1,81 @@
+{
+  "title": "Antigone",
+  "sources": ["https://www.gutenberg.org/cache/epub/31/pg31.txt"],
+  "limits": "Francis Storr translation · Gutenberg 31 · File lines. The guard saw Antigone at the second rite. Her responsibility for the first remains an open question.",
+  "routes": [
+    {
+      "name": "The guard with Antigone",
+      "note": "Storr 7228–7237, 7282–7309 · The guard brings Antigone to Creon and retraces her arrest. The mound belongs to a later visit.",
+      "visits": [
+        {
+          "id": "guard/arrest",
+          "place": "Edge of the plain",
+          "label": "The second rite",
+          "locator": "Storr · lines 7282–7309, 8616–8619",
+          "refs": [0],
+          "note": "The returning guard saw Antigone pour three libations where the body lay. The messenger later locates the body at the margin of the plain.",
+          "links": [
+            { "label": "Which act did he see?", "hash": "#theban-plays?item=seen" }
+          ]
+        },
+        {
+          "id": "guard/gates",
+          "place": "Palace gates",
+          "label": "The prisoner arrives",
+          "locator": "Storr · lines 6671, 7228–7237",
+          "refs": [0],
+          "note": "The guard brings Antigone in. Creon returns from the palace to hear his account.",
+          "links": [
+            { "label": "The earlier report", "hash": "#theban-plays?item=dust" }
+          ]
+        }
+      ],
+      "stops": ["Edge of the plain", "Palace gates"],
+      "refs": [0],
+      "major": true,
+      "tint": "#ac7840"
+    },
+    {
+      "name": "Creon and his attendants",
+      "note": "Storr 8451–8482, 8612–8665 · The chorus puts release first. The messenger tells Eurydice that the party completed the burial first.",
+      "visits": [
+        {
+          "id": "creon/advice",
+          "place": "Palace gates",
+          "label": "Release her first",
+          "locator": "Storr · lines 8451–8453, 8474–8482",
+          "refs": [0],
+          "note": "The elders name the living girl before the unburied man. Creon declares that he will free her."
+        },
+        {
+          "id": "creon/mound",
+          "place": "Edge of the plain",
+          "label": "Burial comes first",
+          "locator": "Storr · lines 8612–8625",
+          "refs": [0],
+          "note": "The attendant remembers crossing the plain with Creon, washing the mauled remains, lighting the pyre and piling up earth for Polyneices."
+        },
+        {
+          "id": "creon/cry",
+          "place": "Rock chamber",
+          "label": "A cry before a sight",
+          "locator": "Storr · lines 8625–8665",
+          "refs": [0],
+          "note": "Creon thinks he recognizes Haemon’s voice. The messenger sees Haemon alive beside the dead Antigone. Only then does Haemon turn his sword against himself."
+        },
+        {
+          "id": "creon/return",
+          "place": "Palace gates",
+          "label": "The king returns",
+          "locator": "Storr · lines 8665–8684, 8693–8711, 8724–8739",
+          "refs": [0],
+          "note": "After Eurydice’s silent exit, Creon appears mourning his son. A second messenger brings fresh news from inside."
+        }
+      ],
+      "stops": ["Palace gates", "Edge of the plain", "Rock chamber", "Palace gates"],
+      "refs": [0],
+      "major": true,
+      "tint": "#2b6665"
+    }
+  ]
+}

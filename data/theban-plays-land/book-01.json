@@ -1,0 +1,79 @@
+{
+  "title": "Oedipus the King",
+  "sources": ["https://www.gutenberg.org/cache/epub/31/pg31.txt"],
+  "limits": "Francis Storr translation · Gutenberg 31 · File lines. Oedipus remembers killing everyone. The servant who comes to Thebes gives no new count of the attackers.",
+  "routes": [
+    {
+      "name": "Oedipus remembers",
+      "note": "Storr 1584–1626 · A question about his birth sends Oedipus to Delphi. His recollection of killing strangers raises a second question.",
+      "visits": [
+        {
+          "id": "king/corinth",
+          "place": "Corinth",
+          "label": "The taunt",
+          "locator": "Storr · lines 1584–1598",
+          "refs": [0],
+          "note": "A man at a banquet challenges Oedipus’s parentage. Polybus and Merope try to comfort him.",
+          "links": [
+            { "label": "The man called father", "hash": "#theban-plays?item=polybus" }
+          ]
+        },
+        {
+          "id": "king/delphi",
+          "place": "Delphi",
+          "label": "A different answer",
+          "locator": "Storr · lines 1598–1605",
+          "refs": [0],
+          "note": "Apollo tells him what he will do to his parents. Oedipus still lacks their names."
+        },
+        {
+          "id": "king/roads",
+          "place": "Three roads",
+          "label": "A stranger struck",
+          "locator": "Storr · lines 1472–1478, 1606–1626",
+          "refs": [0],
+          "note": "Jocasta names the roads from Delphi and Daulis. Oedipus recalls a clash at a junction. Its exact position remains unknown.",
+          "links": [
+            { "label": "What Oedipus remembers", "hash": "#theban-plays?item=memory" }
+          ]
+        }
+      ],
+      "stops": ["Corinth", "Delphi", "Three roads"],
+      "refs": [0],
+      "major": true,
+      "tint": "#a54230"
+    },
+    {
+      "name": "The infant Oedipus",
+      "note": "Storr 2014–2121, 2432–2498 · The two shepherds account for the baby’s arrival in Corinth long before the trip to Delphi.",
+      "visits": [
+        {
+          "id": "child/mountain",
+          "place": "Mount Cithaeron",
+          "label": "A child passed on",
+          "locator": "Storr · lines 2050–2121, 2317–2329, 2481–2490",
+          "refs": [0],
+          "note": "The Corinthian remembers three summers on Cithaeron with the Theban shepherd. He took the child from him there. Neither man dates the handover.",
+          "links": [
+            { "label": "Why he spared the child", "hash": "#theban-plays?item=herdsman" }
+          ]
+        },
+        {
+          "id": "child/gift",
+          "place": "Corinth",
+          "label": "A child received",
+          "locator": "Storr · lines 1584–1586, 2014–2047",
+          "refs": [0],
+          "note": "The Corinthian describes giving the baby to Polybus. Oedipus grew up calling Polybus his father.",
+          "links": [
+            { "label": "The gift to Polybus", "hash": "#theban-plays?item=gift" }
+          ]
+        }
+      ],
+      "stops": ["Mount Cithaeron", "Corinth"],
+      "refs": [0],
+      "major": true,
+      "tint": "#2b6665"
+    }
+  ]
+}
