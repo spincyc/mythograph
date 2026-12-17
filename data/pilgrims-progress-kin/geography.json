@@ -1,0 +1,547 @@
+{
+  "chart": "genealogy",
+  "note": "Follow the four sons down from Christian and Christiana. Read up from the hosts to the three brides who are their daughters. Mercy already belongs to the travelling company. The prisoners join the road by rescue. Offor’s line numbers count blank lines.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+    "https://publish.uwo.ca/~shroyer/authors/Bunyan/texts/Pilgrim_2_ch.html"
+  ],
+  "cartouche": [700, 45],
+  "houses": [
+    { "id": "home", "name": "Christian’s family", "color": "#873b37" },
+    { "id": "inn", "name": "Gaius’s house", "color": "#826030" },
+    { "id": "vanity", "name": "Mnason’s house", "color": "#456445" },
+    { "id": "freed", "name": "The two prisoners", "color": "#31636a" }
+  ],
+  "bands": [
+    { "left": 40, "right": 1360, "top": 87, "bottom": 247, "label": "At home" },
+    { "left": 40, "right": 1360, "top": 696, "bottom": 908, "label": "The freed prisoners" }
+  ],
+  "nodes": [
+    {
+      "id": "christian",
+      "name": "Christian",
+      "epithet": "Leaves first",
+      "house": "home",
+      "w": 180,
+      "h": 58,
+      "size": 18,
+      "locator": "I · Offor 64–145",
+      "refs": [0],
+      "note": "His wife and children cry after him when he runs from home. None of them takes this first road with him.",
+      "major": true,
+      "at": [581, 162],
+      "generation": 0
+    },
+    {
+      "id": "christiana",
+      "name": "Christiana",
+      "epithet": "Follows later",
+      "house": "home",
+      "w": 180,
+      "h": 58,
+      "size": 18,
+      "locator": "II · Offor 9424–9465",
+      "refs": [0],
+      "note": "Secret brings a letter from her husband’s King. Christiana immediately asks to take the children.",
+      "major": true,
+      "at": [803, 162],
+      "generation": 0
+    },
+    {
+      "id": "james",
+      "name": "James",
+      "epithet": "Youngest",
+      "house": "home",
+      "w": 121,
+      "h": 58,
+      "size": 18,
+      "locator": "II · Offor 11092–11125 and 12897–12899",
+      "refs": [0],
+      "note": "Prudence questions the youngest first at Beautiful. At the inn he marries the host’s daughter.",
+      "solid": true,
+      "major": true,
+      "at": [115.5, 377],
+      "generation": 1
+    },
+    {
+      "id": "phoebe",
+      "name": "Phoebe",
+      "epithet": "Gaius’s daughter",
+      "house": "inn",
+      "w": 121,
+      "h": 58,
+      "size": 18,
+      "locator": "II · Offor 12896–12905",
+      "refs": [0],
+      "note": "Matthew marries Mercy and James marries Gaius’s daughter Phoebe. More than ten days of hospitality follow.",
+      "at": [278.5, 377],
+      "generation": 1
+    },
+    {
+      "id": "mercy",
+      "name": "Mercy",
+      "epithet": "A neighbour",
+      "w": 121,
+      "h": 58,
+      "size": 18,
+      "locator": "II · Offor 9642–9693 and 12896–12905",
+      "refs": [0],
+      "note": "Mercy joins Christiana near the beginning. By the time she marries Matthew the two have travelled a long way together.",
+      "at": [445.5, 377],
+      "generation": 1
+    },
+    {
+      "id": "matthew",
+      "name": "Matthew",
+      "epithet": "Eldest",
+      "house": "home",
+      "w": 121,
+      "h": 58,
+      "size": 18,
+      "locator": "II · Offor 11178–11182 and 12896–12905",
+      "refs": [0],
+      "note": "Prudence questions the eldest last. Matthew marries Mercy while the pilgrims are staying with Gaius.",
+      "solid": true,
+      "major": true,
+      "at": [608.5, 377],
+      "generation": 1
+    },
+    {
+      "id": "samuel",
+      "name": "Samuel",
+      "epithet": "Also Simon",
+      "house": "home",
+      "w": 121,
+      "h": 58,
+      "size": 18,
+      "locator": "II · Offor 11154–11156, 13205–13208, 13357–13361 · 1684, pp. 78, 172, 178",
+      "refs": [0, 1],
+      "note": "Prudence calls the second son Samuel at Beautiful. The 1684 transcription calls him Simon at his marriage to Grace and at the stile. Offor has Samuel throughout these scenes.",
+      "solid": true,
+      "major": true,
+      "aliases": ["Simon"],
+      "at": [775.5, 377],
+      "generation": 1
+    },
+    {
+      "id": "grace",
+      "name": "Grace",
+      "epithet": "Mnason’s daughter",
+      "house": "vanity",
+      "w": 121,
+      "h": 58,
+      "size": 18,
+      "locator": "II · Offor 13205–13208 · 1684, pp. 78, 172, 178",
+      "refs": [0, 1],
+      "note": "At Vanity she marries Christiana’s second son. The 1684 transcription names her husband Simon here.",
+      "at": [938.5, 377],
+      "generation": 1
+    },
+    {
+      "id": "martha",
+      "name": "Martha",
+      "epithet": "Mnason’s daughter",
+      "house": "vanity",
+      "w": 121,
+      "h": 58,
+      "size": 18,
+      "locator": "II · Offor 13205–13208",
+      "refs": [0],
+      "note": "Mnason’s daughter Martha marries Joseph during the long stay in Vanity.",
+      "at": [1105.5, 377],
+      "generation": 1
+    },
+    {
+      "id": "joseph",
+      "name": "Joseph",
+      "epithet": "Next youngest",
+      "house": "home",
+      "w": 121,
+      "h": 58,
+      "size": 18,
+      "locator": "II · Offor 11120–11127 and 13205–13208",
+      "refs": [0],
+      "note": "Prudence turns to Joseph after James. His marriage to Martha brings another of Mnason’s daughters into the family.",
+      "solid": true,
+      "major": true,
+      "at": [1268.5, 377],
+      "generation": 1
+    },
+    {
+      "id": "gaius",
+      "name": "Gaius",
+      "epithet": "Host at the inn",
+      "house": "inn",
+      "w": 180,
+      "h": 58,
+      "size": 18,
+      "locator": "II · Offor 12896–12905",
+      "refs": [0],
+      "note": "Two marriages take place at the inn. Gaius gives his own daughter Phoebe to James.",
+      "at": [278.5, 601],
+      "generation": 0
+    },
+    {
+      "id": "mnason",
+      "name": "Mnason",
+      "epithet": "Host in Vanity",
+      "house": "vanity",
+      "w": 180,
+      "h": 58,
+      "size": 18,
+      "locator": "II · Offor 13205–13220",
+      "refs": [0],
+      "note": "Grace marries Samuel and Martha marries Joseph. Both women are Mnason’s daughters. The prolonged stay permits Mercy’s service to the poor.",
+      "at": [1022, 601],
+      "generation": 0
+    },
+    {
+      "id": "despondency",
+      "name": "Despondency",
+      "epithet": "Receives a summons",
+      "house": "freed",
+      "w": 184,
+      "h": 65,
+      "size": 18,
+      "locator": "II · Offor 13392–13408 and 14395–14403",
+      "refs": [0],
+      "note": "The rescuers find him close to starvation. Later he is called to be with the King by the next Lord’s Day.",
+      "at": [378, 807],
+      "generation": 0
+    },
+    {
+      "id": "afraid",
+      "name": "Much-afraid",
+      "epithet": "Chooses to go too",
+      "house": "freed",
+      "w": 184,
+      "h": 65,
+      "size": 18,
+      "solid": true,
+      "locator": "II · Offor 14403–14419",
+      "refs": [0],
+      "note": "When her father receives his summons, Much-afraid chooses to go with him. She sings as she crosses. Nobody can make out the words.",
+      "at": [742, 807],
+      "generation": 1
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["christian", "christiana"],
+      "children": ["james", "matthew", "samuel", "joseph"],
+      "kind": "marriage",
+      "note": "Offor I · 64–145 and II · 9424–9465, 13357–13361, 14524–14528. These are the four sons who volunteer at the stile.",
+      "weight": 4,
+      "at": [692, 162],
+      "busY": 269.5
+    },
+    {
+      "partners": ["james", "phoebe"],
+      "kind": "marriage",
+      "weight": 3,
+      "color": "#826030",
+      "note": "Offor II · 12896–12905. Two weddings at Gaius’s inn.",
+      "at": [197, 377]
+    },
+    {
+      "partners": ["mercy", "matthew"],
+      "kind": "marriage",
+      "weight": 3,
+      "color": "#826030",
+      "note": "Offor II · 12896–12905. Two weddings at Gaius’s inn.",
+      "at": [527, 377]
+    },
+    {
+      "partners": ["samuel", "grace"],
+      "kind": "marriage",
+      "weight": 3,
+      "color": "#456445",
+      "note": "Offor II · 13205–13208. Two weddings in Vanity. The 1684 transcription calls Grace’s husband Simon here.",
+      "at": [857, 377]
+    },
+    {
+      "partners": ["martha", "joseph"],
+      "kind": "marriage",
+      "weight": 3,
+      "color": "#456445",
+      "note": "Offor II · 13205–13208. Two weddings in Vanity. The 1684 transcription calls Grace’s husband Simon here.",
+      "at": [1187, 377]
+    }
+  ],
+  "edges": [
+    {
+      "from": "gaius",
+      "to": "phoebe",
+      "kind": "parent",
+      "note": "Offor II · 12897–12899. The account of the weddings names Phoebe as Gaius’s daughter."
+    },
+    {
+      "from": "mnason",
+      "to": "grace",
+      "kind": "parent",
+      "note": "Offor II · 13205–13208. Mnason gives both his daughters in marriage."
+    },
+    {
+      "from": "mnason",
+      "to": "martha",
+      "kind": "parent",
+      "note": "Offor II · 13205–13208. Mnason gives both his daughters in marriage."
+    },
+    {
+      "from": "despondency",
+      "to": "afraid",
+      "kind": "parent",
+      "label": "His daughter",
+      "pinLabel": true,
+      "note": "Offor II · 13394–13403. Father and daughter leave the castle together."
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "Departure",
+      "locator": "I · Offor 64–145",
+      "refs": [0],
+      "note": "A single pilgrim turns away from his family.",
+      "marks": [
+        { "at": [258, 159], "text": "I   ·   They call him back", "size": 24, "italic": false },
+        { "at": [258, 198], "text": "One man sets out alone.", "size": 19, "italic": true }
+      ]
+    },
+    {
+      "name": "The letter",
+      "locator": "II · Offor 9444–9462",
+      "refs": [0],
+      "note": "The letter brings his wife and children onto the road.",
+      "marks": [
+        { "at": [1140, 159], "text": "II   ·   The King calls her", "size": 24, "italic": false },
+        { "at": [1140, 198], "text": "She asks to bring the boys.", "size": 19, "italic": true }
+      ]
+    },
+    {
+      "name": "Two hosts",
+      "locator": "II · Offor 12896–12905 and 13205–13220",
+      "refs": [0],
+      "note": "The first marriages take place at the inn. Two more follow in Vanity.",
+      "marks": [
+        { "at": [362, 321], "text": "Two weddings at Gaius’s inn", "size": 22, "italic": false },
+        { "at": [1022, 321], "text": "Two weddings in Vanity", "size": 22, "italic": false }
+      ]
+    },
+    {
+      "name": "The four mothers",
+      "locator": "II · Offor 13304–13339",
+      "refs": [0],
+      "note": "All four mothers agree to care at the King’s expense. The dreamer never describes the handover.",
+      "marks": [
+        { "at": [697, 474], "text": "At the riverside", "size": 25, "italic": false },
+        { "at": [697, 508], "text": "Four mothers agree. The King pays.", "size": 18, "italic": true },
+        { "path": "M676 562 L724 562 L724 582 L676 582 Z", "stroke": "trim", "weight": 1.2, "fill": "card" },
+        { "path": "M673 562 L700 535.6 L727 562 Z", "stroke": "trim", "weight": 1.2, "fill": "trim" },
+        {
+          "path": "M709.6 534.3 L714 534.3 L714 550.3 L709.6 546 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M685.8 566.5 L690.2 566.5 L690.2 573.5 L685.8 573.5 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M709.8 566.5 L714.2 566.5 L714.2 573.5 L709.8 573.5 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M697 582 L697 573 L697.2 571.9 L697.9 570.9 L698.9 570.2 L700 570 L701.1 570.2 L702.1 570.9 L702.8 571.9 L703 573 L703 582 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "trim"
+        },
+        { "path": "M683.1 554.1 L716.9 554.1", "stroke": "pen", "weight": 0.8 },
+        { "path": "M689.9 547.5 L710.2 547.5", "stroke": "pen", "weight": 0.8 },
+        { "path": "M696.1 541.4 L703.9 541.4", "stroke": "pen", "weight": 0.8 },
+        { "path": "M700 582 L700 571.4", "stroke": "pen", "weight": 0.8 },
+        { "path": "M700.7 577 L700.8 577", "stroke": "pen", "weight": 0.8 },
+        {
+          "path": "M506 594 L516 597.6 L526 597.2 L536 593.4 L546 590.2 L556 591.2 L566 595.2 L576 598 L586 596.3 L596 592.2 L606 590 L616 592.2 L626 596.4 L636 597.9 L646 595.2 L656 591.2 L666 590.2 L676 593.4 L686 597.3 L696 597.5 L706 594 L716 590.4 L726 590.8 L736 594.7 L746 597.8 L756 596.8 L766 592.7 L776 590 L786 591.7 L796 595.9 L806 598 L816 595.8 L826 591.6 L836 590.1 L846 592.8 L856 596.9 L866 597.8",
+          "stroke": "trim",
+          "weight": 1.2
+        },
+        {
+          "path": "M506 603 L516 606.6 L526 606.2 L536 602.4 L546 599.2 L556 600.2 L566 604.2 L576 607 L586 605.3 L596 601.2 L606 599 L616 601.2 L626 605.4 L636 606.9 L646 604.2 L656 600.2 L666 599.2 L676 602.4 L686 606.3 L696 606.5 L706 603 L716 599.4 L726 599.8 L736 603.7 L746 606.8 L756 605.8 L766 601.7 L776 599 L786 600.7 L796 604.9 L806 607 L816 604.8 L826 600.6 L836 599.1 L846 601.8 L856 605.9 L866 606.8",
+          "stroke": "trim",
+          "weight": 1.2
+        },
+        {
+          "path": "M506 612 L516 615.6 L526 615.2 L536 611.4 L546 608.2 L556 609.2 L566 613.2 L576 616 L586 614.3 L596 610.2 L606 608 L616 610.2 L626 614.4 L636 615.9 L646 613.2 L656 609.2 L666 608.2 L676 611.4 L686 615.3 L696 615.5 L706 612 L716 608.4 L726 608.8 L736 612.7 L746 615.8 L756 614.8 L766 610.7 L776 608 L786 609.7 L796 613.9 L806 616 L816 613.8 L826 609.6 L836 608.1 L846 610.8 L856 614.9 L866 615.8",
+          "stroke": "trim",
+          "weight": 1.2
+        },
+        { "at": [697, 649], "text": "The handover goes unseen.", "size": 19, "italic": true }
+      ]
+    },
+    {
+      "name": "At the crossing",
+      "locator": "II · Offor 13392–13408 and 14403–14419",
+      "refs": [0],
+      "note": "When her father receives his summons, Much-afraid chooses to go with him. She sings as she crosses. Nobody can make out the words.",
+      "marks": [
+        {
+          "path": "M147.6 765.5 L181.4 765.5 L181.4 852 L147.6 852 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M144.8 760.8 L184.3 760.8 L184.3 766.5 L144.8 766.5 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M144.8 763.6 L144.8 756.1 L144.8 756.1 L150.4 756.1 L150.4 760.8 L156.1 760.8 L156.1 756.1 L161.7 756.1 L161.7 760.8 L167.3 760.8 L167.3 756.1 L173 756.1 L173 760.8 L178.6 760.8 L178.6 756.1 L184.3 756.1 L184.3 760.8 L184.3 763.6 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M162.1 788.1 L162.1 780.5 L162.4 778.5 L163.2 777 L164.5 775.9 L165.8 777 L166.6 778.5 L167 780.5 L167 788.1 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M162.1 814.9 L162.1 807.4 L162.4 805.3 L163.2 803.8 L164.5 802.7 L165.8 803.8 L166.6 805.3 L167 807.4 L167 814.9 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M116.6 782.4 L133.5 782.4 L133.5 852 L116.6 852 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        { "path": "M113.8 782.4 L125 763 L136.3 782.4 Z", "stroke": "trim", "weight": 1.2, "fill": "trim" },
+        {
+          "path": "M122.6 803 L122.6 795.4 L122.9 793.3 L123.8 791.9 L125 790.8 L126.3 791.9 L127.1 793.3 L127.5 795.4 L127.5 803 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M98.7 816.3 L215.3 816.3 L215.3 852 L98.7 852 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M98.7 819.1 L98.7 811.6 L98.7 811.6 L103 811.6 L103 816.3 L107.4 816.3 L107.4 811.6 L111.7 811.6 L111.7 816.3 L116 816.3 L116 811.6 L120.3 811.6 L120.3 816.3 L124.6 816.3 L124.6 811.6 L128.9 811.6 L128.9 816.3 L133.3 816.3 L133.3 811.6 L137.6 811.6 L137.6 816.3 L141.9 816.3 L141.9 811.6 L146.2 811.6 L146.2 816.3 L150.5 816.3 L150.5 811.6 L154.8 811.6 L154.8 816.3 L159.2 816.3 L159.2 811.6 L163.5 811.6 L163.5 816.3 L167.8 816.3 L167.8 811.6 L172.1 811.6 L172.1 816.3 L176.4 816.3 L176.4 811.6 L180.7 811.6 L180.7 816.3 L185.1 816.3 L185.1 811.6 L189.4 811.6 L189.4 816.3 L193.7 816.3 L193.7 811.6 L198 811.6 L198 816.3 L202.3 816.3 L202.3 811.6 L206.6 811.6 L206.6 816.3 L211 816.3 L211 811.6 L215.3 811.6 L215.3 816.3 L215.3 819.1 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        { "path": "M87.4 797.5 L110 797.5 L110 852 L87.4 852 Z", "stroke": "trim", "weight": 1.2, "fill": "card" },
+        {
+          "path": "M84.6 792.8 L112.8 792.8 L112.8 798.4 L84.6 798.4 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M84.6 795.6 L84.6 788.1 L84.6 788.1 L88.6 788.1 L88.6 792.8 L92.7 792.8 L92.7 788.1 L96.7 788.1 L96.7 792.8 L100.7 792.8 L100.7 788.1 L104.8 788.1 L104.8 792.8 L108.8 792.8 L108.8 788.1 L112.8 788.1 L112.8 792.8 L112.8 795.6 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M96.3 816.2 L96.3 808.7 L96.6 806.6 L97.4 805.1 L98.7 804 L100 805.1 L100.8 806.6 L101.2 808.7 L101.2 816.2 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        { "path": "M204 797.5 L226.6 797.5 L226.6 852 L204 852 Z", "stroke": "trim", "weight": 1.2, "fill": "card" },
+        {
+          "path": "M201.2 792.8 L229.4 792.8 L229.4 798.4 L201.2 798.4 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M201.2 795.6 L201.2 788.1 L201.2 788.1 L205.2 788.1 L205.2 792.8 L209.2 792.8 L209.2 788.1 L213.3 788.1 L213.3 792.8 L217.3 792.8 L217.3 788.1 L221.3 788.1 L221.3 792.8 L225.4 792.8 L225.4 788.1 L229.4 788.1 L229.4 792.8 L229.4 795.6 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M212.8 816.2 L212.8 808.7 L213.2 806.6 L214 805.1 L215.3 804 L216.6 805.1 L217.4 806.6 L217.7 808.7 L217.7 816.2 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        { "path": "M141 806.9 L173 806.9 L173 852 L141 852 Z", "stroke": "trim", "weight": 1.2, "fill": "card" },
+        {
+          "path": "M139.6 809.7 L139.6 802.2 L139.6 802.2 L143.5 802.2 L143.5 806.9 L147.3 806.9 L147.3 802.2 L151.2 802.2 L151.2 806.9 L155.1 806.9 L155.1 802.2 L158.9 802.2 L158.9 806.9 L162.8 806.9 L162.8 802.2 L166.7 802.2 L166.7 806.9 L170.5 806.9 L170.5 802.2 L174.4 802.2 L174.4 806.9 L174.4 809.7 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M148.7 852 L148.7 833.1 L149.4 830 L151.2 827.3 L153.8 825.5 L157 824.9 L160.2 825.5 L162.8 827.3 L164.6 830 L165.3 833.1 L165.3 852 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M150.6 852 L150.6 833.1 L151.1 830.7 L152.5 828.6 L154.6 827.2 L157 826.7 L159.4 827.2 L161.5 828.6 L162.9 830.7 L163.4 833.1 L163.4 852 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "trim"
+        },
+        {
+          "path": "M144 825.3 L144 818.8 L144.2 817.5 L144.7 816.6 L145.5 815.9 L146.3 816.6 L146.8 817.5 L147 818.8 L147 825.3 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M167 825.3 L167 818.8 L167.2 817.5 L167.7 816.6 L168.5 815.9 L169.3 816.6 L169.8 817.5 L170 818.8 L170 825.3 Z",
+          "stroke": "trim",
+          "weight": 1.2,
+          "fill": "card"
+        },
+        {
+          "path": "M153.2 830.3 L153.2 852 L155.7 852 L155.7 830.3 L158.3 830.3 L158.3 852 L160.8 852 L160.8 830.3",
+          "stroke": "pen",
+          "weight": 0.8
+        },
+        {
+          "path": "M150.6 845.7 L163.4 845.7 L163.4 839.4 L150.6 839.4 L150.6 833.8 L163.4 833.8",
+          "stroke": "pen",
+          "weight": 0.8
+        },
+        { "at": [1104, 786], "text": "He goes to the river.", "size": 23, "italic": false },
+        { "at": [1104, 821], "text": "She crosses singing.", "size": 23, "italic": true },
+        {
+          "path": "M979 847 L989 850.6 L999 850.2 L1009 846.4 L1019 843.2 L1029 844.2 L1039 848.2 L1049 851 L1059 849.3 L1069 845.2 L1079 843 L1089 845.2 L1099 849.4 L1109 850.9 L1119 848.2 L1129 844.2 L1139 843.2 L1149 846.4 L1159 850.3 L1169 850.5 L1179 847 L1189 843.4 L1199 843.8 L1209 847.7 L1219 850.8 L1229 849.8",
+          "stroke": "trim",
+          "weight": 1.2
+        },
+        {
+          "path": "M979 854 L989 857.6 L999 857.2 L1009 853.4 L1019 850.2 L1029 851.2 L1039 855.2 L1049 858 L1059 856.3 L1069 852.2 L1079 850 L1089 852.2 L1099 856.4 L1109 857.9 L1119 855.2 L1129 851.2 L1139 850.2 L1149 853.4 L1159 857.3 L1169 857.5 L1179 854 L1189 850.4 L1199 850.8 L1209 854.7 L1219 857.8 L1229 856.8",
+          "stroke": "trim",
+          "weight": 1.2
+        },
+        {
+          "path": "M979 861 L989 864.6 L999 864.2 L1009 860.4 L1019 857.2 L1029 858.2 L1039 862.2 L1049 865 L1059 863.3 L1069 859.2 L1079 857 L1089 859.2 L1099 863.4 L1109 864.9 L1119 862.2 L1129 858.2 L1139 857.2 L1149 860.4 L1159 864.3 L1169 864.5 L1179 861 L1189 857.4 L1199 857.8 L1209 861.7 L1219 864.8 L1229 863.8",
+          "stroke": "trim",
+          "weight": 1.2
+        }
+      ]
+    }
+  ]
+}
