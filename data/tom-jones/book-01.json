@@ -1,6 +1,6 @@
 {
   "title": "Tom Jones",
-  "limits": "Town marks use modern GeoNames centres (CC BY 4.0). Upton upon Severn and Stony Stratford are possible identifications. The paths connect episodes schematically. No building or unplaced inn has a measured position. The coach’s lead appears only in Tom’s account in XII.13. The two pursuits occupy the same stretch of time.",
+  "limits": "Town marks use modern GeoNames centres (CC BY 4.0). Upton upon Severn and Stony Stratford are possible identifications. The paths connect episodes schematically. The three scene panels group settings in Somerset, on the road and in London. Pins there identify houses and other settings for the reader. The scale applies only to the town map. The coach’s lead appears only in Tom’s account in XII.13. The two pursuits occupy the same stretch of time.",
   "routes": [
     {
       "name": "Sophia",
@@ -13,11 +13,11 @@
           "id": "sophia/bell",
           "place": "Gloucester",
           "label": "Eleven at night",
-          "refs": [0, 1],
+          "refs": [0, 2],
           "locator": "Book 10, ch. 9 · lines 19831–19843",
           "note": "Sophia rests for about two hours while the horses are made ready. She takes the Worcester road and reaches Upton in under four hours.",
           "links": [
-            { "label": "At the inn", "hash": "#tom-jones-timeline?event=road" },
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=road" },
             { "label": "On the road", "hash": "#tom-jones-itinerary?item=tea" }
           ]
         },
@@ -25,11 +25,11 @@
           "id": "sophia/bed",
           "place": "Upton upon Severn",
           "label": "The empty bed",
-          "refs": [0, 2],
+          "refs": [0, 3],
           "locator": "Book 10, ch. 5 · lines 19020–19026 · Book 10, ch. 5 · lines 19069–19083 · Book 11, ch. 2 · lines 20050–20054",
           "note": "Susan finds Tom absent. Sophia pins her name to the muff and pays Susan to put it in his bed. She rides on across the Severn. Upton upon Severn is a likely identification on the Worcester road.",
           "links": [
-            { "label": "At the inn", "hash": "#tom-jones-timeline?event=pin" },
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=pin" },
             { "label": "On the road", "hash": "#tom-jones-itinerary?item=send" }
           ]
         },
@@ -37,16 +37,19 @@
           "id": "sophia/ahead",
           "place": "Dunstable",
           "label": "A few hours ahead",
-          "refs": [0, 6],
+          "refs": [0, 7],
           "locator": "Book 12, ch. 13 · lines 23826–23835",
           "note": "The first account hurries straight to London. In the second we learn that Sophia left this town a few hours before Tom arrived.",
-          "links": []
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=lead" },
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=prior" }
+          ]
         },
         {
           "id": "sophia/relay",
           "place": "St Albans",
           "label": "Fresh horses",
-          "refs": [0, 7],
+          "refs": [0, 8],
           "locator": "Book 12, ch. 13 · lines 23837–23843",
           "note": "Tom expects the coach to stop here for dinner. The peer has arranged dinner in London and a relay of horses here. Tom learns that the coach left two hours ago.",
           "links": [
@@ -57,7 +60,7 @@
           "id": "sophia/london",
           "place": "London",
           "label": "The second evening",
-          "refs": [0, 9],
+          "refs": [0, 10],
           "locator": "Book 11, ch. 9 · lines 21562–21568",
           "note": "The coach carries Sophia to London in two days. The narrator gives those ninety miles to the coach journey alone.",
           "links": [
@@ -79,7 +82,7 @@
           "id": "tom/bell",
           "place": "Gloucester",
           "label": "Five strikes",
-          "refs": [0, 1],
+          "refs": [0, 2],
           "locator": "Book 8, ch. 8 · lines 14930–14940 · Book 8, ch. 9 · lines 15125–15135 · Book 8, ch. 9 · lines 15170–15175 · Book 9, ch. 2 · lines 17195–17209 · Book 9, ch. 2 · lines 17298–17302",
           "note": "After stopping at the Bell, Tom and Partridge leave Gloucester as the clock strikes five. Tom turns towards the hills. At dawn he looks south from Mazard Hill towards Gloucester. The Man of the Hill directs him to Upton.",
           "links": []
@@ -88,11 +91,11 @@
           "id": "tom/hearing",
           "place": "Upton upon Severn",
           "label": "Susan speaks",
-          "refs": [0, 2],
+          "refs": [0, 3],
           "locator": "Book 9, ch. 2 · lines 17341–17348 · Book 10, ch. 6 · lines 19152–19169 · Book 10, ch. 7 · lines 19356–19366 · Book 10, ch. 7 · lines 19368–19382",
           "note": "At Upton the muff in Tom’s hand looks like theft. Partridge explains where he found it. Susan adds that Sophia sent it. The justice acquits Tom. The narrator leaves Susan’s motive open.",
           "links": [
-            { "label": "At the inn", "hash": "#tom-jones-timeline?event=susan" },
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=susan" },
             { "label": "On the road", "hash": "#tom-jones-itinerary?item=walk" }
           ]
         },
@@ -100,7 +103,7 @@
           "id": "tom/detour",
           "place": "Coventry",
           "label": "Eleven miles for six",
-          "refs": [0, 3],
+          "refs": [0, 4],
           "locator": "Book 12, ch. 3 · lines 22054–22058 · Book 12, ch. 13 · lines 23813–23819",
           "note": "They leave Upton on foot. On the approach to Coventry a wrong turn costs Tom five extra miles. He arrives near noon and gets back into the saddle after two.",
           "links": [
@@ -111,7 +114,7 @@
           "id": "tom/post",
           "place": "Daventry",
           "label": "By post",
-          "refs": [0, 4],
+          "refs": [0, 5],
           "locator": "Book 12, ch. 13 · lines 23826–23835",
           "note": "The narrator speeds up with Tom. Daventry and Stratford go by in a single sentence.",
           "links": []
@@ -120,7 +123,7 @@
           "id": "tom/stratford",
           "place": "Stony Stratford",
           "label": "Which Stratford?",
-          "refs": [0, 5],
+          "refs": [0, 6],
           "locator": "Book 12, ch. 13 · lines 23826–23835",
           "note": "Fielding names only Stratford. The road from Daventry to Dunstable suggests Stony Stratford.",
           "links": []
@@ -129,7 +132,7 @@
           "id": "tom/smith",
           "place": "Dunstable",
           "label": "The smith takes time",
-          "refs": [0, 6],
+          "refs": [0, 7],
           "locator": "Book 12, ch. 13 · lines 23826–23835",
           "note": "Tom arrives a little after noon. Sophia has gone. The smith takes his time shoeing Tom’s next horse.",
           "links": [
@@ -140,7 +143,7 @@
           "id": "tom/dinner",
           "place": "St Albans",
           "label": "Who stops for dinner?",
-          "refs": [0, 7],
+          "refs": [0, 8],
           "locator": "Book 12, ch. 13 · lines 23837–23843 · Book 12, ch. 13 · lines 23854–23863 · Book 12, ch. 13 · lines 23982–23986",
           "note": "Tom expects the coach to stop here for dinner. The peer has arranged dinner in London and a relay of horses here. Tom learns that the coach left two hours ago. Tom and Partridge are the ones who eat here.",
           "links": [
@@ -151,16 +154,19 @@
           "id": "tom/dusk",
           "place": "Barnet",
           "label": "Two miles beyond",
-          "refs": [0, 8],
+          "refs": [0, 9],
           "locator": "Book 12, ch. 14 · lines 23995–24003",
           "note": "They pass Barnet. About two miles farther on, at dusk, a stranger rides up on a shabby horse.",
-          "links": []
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=gift" },
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=dusk" }
+          ]
         },
         {
           "id": "tom/gilt",
           "place": "London",
           "label": "Her name again",
-          "refs": [0, 9],
+          "refs": [0, 10],
           "locator": "Book 13, ch. 2 · lines 24293–24299 · Book 13, ch. 2 · lines 24370–24376 · Book 12, ch. 4 · lines 22247–22264 · Book 13, ch. 11 · lines 25824–25833",
           "note": "Tom enters by Gray’s Inn Lane and misses Sophia by about ten minutes at Mrs Fitzpatrick’s door. Later he meets her and returns the pocket-book.",
           "links": [
@@ -173,10 +179,877 @@
         "Gloucester", "Upton upon Severn", "Coventry", "Daventry", "Stony Stratford", "Dunstable", "St Albans",
         "Barnet", "London"
       ]
+    },
+    {
+      "name": "Tom’s military venture",
+      "time": "VI.12–VIII.8",
+      "tint": "#20587b",
+      "note": "Bristol is the destination when Tom sets out. The Quaker, a sergeant and an ensign each change the course of what was to have been a voyage.",
+      "major": true,
+      "visits": [
+        {
+          "id": "volunteer/bills",
+          "place": "Brook meadow",
+          "label": "Starting without his money",
+          "refs": [0],
+          "locator": "Book 6, ch. 12 · lines 10918–10936 · Book 7, ch. 2 · lines 11460–11466",
+          "note": "The pocket-book Tom thinks lost is already in the gamekeeper’s pocket. His plan when he hires horses is to go to sea at Bristol.",
+          "links": []
+        },
+        {
+          "id": "volunteer/quaker",
+          "place": "Hambrook",
+          "label": "A bed for the night",
+          "refs": [0],
+          "locator": "Book 7, ch. 10 · lines 12583–12593 · Book 7, ch. 10 · lines 12607–12617 · Book 7, ch. 11 · lines 12819–12832 · Book 10, ch. 9 · lines 19725–19731",
+          "note": "Heading the wrong way for Bristol, Tom accepts the Quaker’s advice to stay the night. A sergeant’s account of the march against the rebels makes Tom want to volunteer.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=wrong" }
+          ]
+        },
+        {
+          "id": "volunteer/bottle",
+          "place": "Officers’ inn",
+          "label": "A volunteer laid low",
+          "refs": [0],
+          "locator": "Book 7, ch. 11 · lines 12882–12892 · Book 7, ch. 11 · lines 12900–12912 · Book 7, ch. 12 · lines 13087–13106",
+          "note": "Tom volunteers at the evening halt. After felling him with a bottle, Northerton tells the lieutenant he was joking about Sophia.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=bottle" }
+          ]
+        },
+        {
+          "id": "volunteer/bell",
+          "place": "Gloucester",
+          "label": "A different companion",
+          "refs": [0, 2],
+          "locator": "Book 8, ch. 6 · lines 14767–14784 · Book 8, ch. 8 · lines 14930–14940 · Book 8, ch. 8 · lines 14971–14976",
+          "note": "Partridge will carry a few shirts and leave the heavy clothes behind. At the Bell Tom dines in company with the Salisbury messenger.",
+          "links": []
+        }
+      ],
+      "refs": [0],
+      "stops": ["Brook meadow", "Hambrook", "Officers’ inn", "Gloucester"]
+    },
+    {
+      "name": "Mrs Honour’s enquiries",
+      "time": "X.9",
+      "tint": "#9e392c",
+      "note": "Sophia thinks of going straight to London. A guide remembers his fare. A landlady’s stories anger Honour. A chance meeting sends the women out of their way.",
+      "major": true,
+      "visits": [
+        {
+          "id": "honour/midnight",
+          "place": "Western’s seat",
+          "label": "The door unbarred",
+          "refs": [0],
+          "locator": "Book 10, ch. 9 · lines 19595–19602 · Book 10, ch. 9 · lines 19644–19661 · Book 10, ch. 9 · lines 19698–19712",
+          "note": "Sophia slips out at midnight. Going first a little way along the London road, she persuades the guide to take the Bristol turning.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=flight" }
+          ]
+        },
+        {
+          "id": "honour/question",
+          "place": "Hambrook",
+          "label": "The same guide",
+          "refs": [0],
+          "locator": "Book 10, ch. 9 · lines 19720–19731",
+          "note": "Sophia sends Honour to find out which way Tom went. The guide they already have could have told her.",
+          "links": [
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=hambrook" }
+          ]
+        },
+        {
+          "id": "honour/story",
+          "place": "Officers’ inn",
+          "label": "The pillow",
+          "refs": [0],
+          "locator": "Book 10, ch. 9 · lines 19733–19757 · Book 10, ch. 9 · lines 19766–19783",
+          "note": "The landlady describes a lovesick Tom clutching his pillow. Honour thinks him wrong to talk of her mistress by name in public. At Upton she will bring this up again.",
+          "links": [
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=enquiry" }
+          ]
+        },
+        {
+          "id": "honour/change",
+          "place": "Gloucester",
+          "label": "A chance conversation",
+          "refs": [0, 2],
+          "locator": "Book 10, ch. 9 · lines 19813–19835 · Book 10, ch. 9 · lines 19831–19843",
+          "note": "Honour has told an attorney where they are going. Afraid her father could follow straight up the London road, Sophia leaves by the Worcester road.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=road" },
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=tea" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "stops": ["Western’s seat", "Hambrook", "Officers’ inn", "Gloucester"]
+    },
+    {
+      "name": "Partridge’s reckoning",
+      "time": "II.6–XVIII.7",
+      "tint": "#6b4c86",
+      "note": "The man who lost his livelihood on the strength of a false identification now recognises a visitor at the prison. This time he is right about her name and wrong about her child.",
+      "major": true,
+      "visits": [
+        {
+          "id": "schoolmaster/charge",
+          "place": "Paradise Hall",
+          "label": "An annuity withdrawn",
+          "refs": [0],
+          "locator": "Book 2, ch. 6 · lines 3199–3207 · Book 2, ch. 6 · lines 3304–3314",
+          "note": "At Paradise Hall the schoolmaster denies fathering the child. Allworthy accepts the case against him and takes his annuity away.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=sentence" }
+          ]
+        },
+        {
+          "id": "schoolmaster/razor",
+          "place": "Officers’ inn",
+          "label": "The barber Benjamin",
+          "refs": [0],
+          "locator": "Book 8, ch. 6 · lines 14709–14720 · Book 8, ch. 6 · lines 14724–14743 · Book 18, ch. 6 · lines 33610–33623",
+          "note": "Partridge later tells Allworthy of prison at Winchester and teaching at Cork. Back in England, he takes a barber’s place between Bristol and Gloucester and asks to travel with Tom.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=benjamin" }
+          ]
+        },
+        {
+          "id": "schoolmaster/return",
+          "place": "Gloucester",
+          "label": "The road they know",
+          "refs": [0, 2],
+          "locator": "Book 8, ch. 9 · lines 15125–15135 · Book 8, ch. 9 · lines 15147–15175",
+          "note": "Almost frozen on the road out of Gloucester, Partridge can recommend just one direction with confidence. He thinks they could get back to the inn in an hour.",
+          "links": []
+        },
+        {
+          "id": "schoolmaster/host",
+          "place": "Hillside house",
+          "label": "A life within the story",
+          "refs": [0],
+          "locator": "Book 8, ch. 10 · lines 15470–15481 · Book 8, ch. 10 · lines 15584–15610 · Book 8, ch. 11 · lines 15626–15633",
+          "note": "Tom has driven off his attackers. The old man agrees to tell his history. Mark in Somerset is where he says he was born. The listeners stay at the house in the hills.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=hill" }
+          ]
+        },
+        {
+          "id": "schoolmaster/floor",
+          "place": "Upton upon Severn",
+          "label": "Something familiar",
+          "refs": [0, 3],
+          "locator": "Book 10, ch. 6 · lines 19152–19169",
+          "note": "Partridge has seen the muff on a woman’s arm. He can describe picking it up, but has no explanation of its presence on the floor.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=floor" }
+          ]
+        },
+        {
+          "id": "schoolmaster/ghost",
+          "place": "Hamlet gallery",
+          "label": "The ghost",
+          "refs": [0],
+          "locator": "Book 16, ch. 5 · lines 30439–30447 · Book 16, ch. 5 · lines 30456–30470",
+          "note": "In the gallery beside Tom, Partridge finds the actor playing Hamlet’s terror contagious.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=play" }
+          ]
+        },
+        {
+          "id": "schoolmaster/alarm",
+          "place": "Gatehouse",
+          "label": "A mistaken inference",
+          "refs": [0],
+          "locator": "Book 18, ch. 2 · lines 32835–32853",
+          "note": "He learns the visitor was Tom’s companion at Upton. Still believing the story about Jenny Jones, he tells Tom she is his mother.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=alarm" }
+          ]
+        },
+        {
+          "id": "schoolmaster/cleared",
+          "place": "Bond Street",
+          "label": "Back before Allworthy",
+          "refs": [0],
+          "locator": "Book 18, ch. 5 · lines 33499–33512 · Book 18, ch. 6 · lines 33670–33675 · Book 18, ch. 7 · lines 33689–33699",
+          "note": "Mrs Miller introduces him to the man who once sat in judgement on him. After he leaves the room Mrs Waters confirms that he had no part in Tom’s birth.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=denial" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "stops": [
+        "Paradise Hall", "Officers’ inn", "Gloucester", "Hillside house", "Upton upon Severn", "Hamlet gallery",
+        "Gatehouse", "Bond Street"
+      ]
+    },
+    {
+      "name": "Tom in Somerset",
+      "time": "III.2–VI.12",
+      "tint": "#20587b",
+      "note": "A boy who would rather take a beating than name a friend grows into a young man ready to take a fall for Sophia. Black George has a different idea of what friends owe each other.",
+      "major": true,
+      "visits": [
+        {
+          "id": "country/secret",
+          "place": "Paradise Hall",
+          "label": "Who was with Tom?",
+          "refs": [0],
+          "locator": "Book 3, ch. 2 · lines 4068–4076 · Book 3, ch. 4 · lines 4330–4337",
+          "note": "Tom will take the consequences of trespassing alone. Blifil tells their elders that the gamekeeper Black George was with him.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=cover" }
+          ]
+        },
+        {
+          "id": "country/bird",
+          "place": "Garden canal",
+          "label": "Little Tommy",
+          "refs": [0],
+          "locator": "Book 4, ch. 3 · lines 5355–5389 · Book 4, ch. 3 · lines 5398–5404",
+          "note": "Blifil lets Sophia’s bird go. A branch breaks as Tom tries to catch it, and the water proves shallow enough for him to stand up.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=bird" }
+          ]
+        },
+        {
+          "id": "country/molly",
+          "place": "Churchyard",
+          "label": "His coat for Molly",
+          "refs": [0],
+          "locator": "Book 4, ch. 8 · lines 6170–6202",
+          "note": "Tom leaps the wall to defend Molly Seagrim. He turns his horsewhip on the crowd, covers her with his coat and sends for a saddle.",
+          "links": []
+        },
+        {
+          "id": "country/fracture",
+          "place": "Western’s seat",
+          "label": "An arm for a life",
+          "refs": [0],
+          "locator": "Book 4, ch. 13 · lines 6853–6866 · Book 4, ch. 13 · lines 6900–6915",
+          "note": "Tom breaks his arm catching Sophia when she falls from her horse. Western walks the two of them back to his house.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=catch" }
+          ]
+        },
+        {
+          "id": "country/rug",
+          "place": "Molly’s room",
+          "label": "The makeshift curtain",
+          "refs": [0],
+          "locator": "Book 5, ch. 5 · lines 7840–7859",
+          "note": "The rug drops and reveals Square crouching behind it in Molly’s nightcap. Fielding gives several possible causes for its fall.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=rug" }
+          ]
+        },
+        {
+          "id": "country/branch",
+          "place": "Garden canal",
+          "label": "Under the same tree",
+          "refs": [0],
+          "locator": "Book 5, ch. 6 · lines 8160–8188",
+          "note": "Where two garden walks meet, Sophia brings up the accident with the bird. Tom can still point to the branch.",
+          "links": []
+        },
+        {
+          "id": "country/exile",
+          "place": "Paradise Hall",
+          "label": "Dinner and dismissal",
+          "refs": [0],
+          "locator": "Book 6, ch. 11 · lines 10764–10787",
+          "note": "Allworthy asks Tom to defend his conduct during the illness. He leaves out the part that most offended him, so Tom hardly knows what charge to answer.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=exile" }
+          ]
+        },
+        {
+          "id": "country/loss",
+          "place": "Brook meadow",
+          "label": "A search in the grass",
+          "refs": [0],
+          "locator": "Book 6, ch. 12 · lines 10918–10936 · Book 6, ch. 12 · lines 10947–10961",
+          "note": "Tom returns to the meadow to look for Allworthy’s pocket-book. George helps him search, keeping the contents himself, then agrees to take a letter to Sophia.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=lost" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "stops": [
+        "Paradise Hall", "Garden canal", "Churchyard", "Western’s seat", "Molly’s room", "Garden canal",
+        "Paradise Hall", "Brook meadow"
+      ]
+    },
+    {
+      "name": "Jenny Jones · Mrs Waters",
+      "time": "I.6, IX.2–7, X.7, XVII.9, XVIII.7",
+      "tint": "#286242",
+      "note": "Read the opening scenes again with the woman who calls herself Mrs Waters. The child actually passes through two houses before Allworthy sees him. She can explain both transfers.",
+      "major": true,
+      "visits": [
+        {
+          "id": "waters/employment",
+          "place": "Jenny’s home",
+          "label": "An invitation to read",
+          "refs": [0],
+          "locator": "Book 18, ch. 7 · lines 33747–33761",
+          "note": "In her eventual account Bridget calls at Jenny’s mother’s house and asks the young woman to come and read to her.",
+          "links": []
+        },
+        {
+          "id": "waters/birth",
+          "place": "Paradise Hall",
+          "label": "Two confidantes",
+          "refs": [0],
+          "locator": "Book 18, ch. 7 · lines 33762–33772 · Book 18, ch. 7 · lines 33781–33788",
+          "note": "Jenny remembers how Bridget sent Deborah away. Only Jenny and her mother attended the birth.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=hidden" }
+          ]
+        },
+        {
+          "id": "waters/keeping",
+          "place": "Jenny’s home",
+          "label": "An infant out of sight",
+          "refs": [0],
+          "locator": "Book 18, ch. 7 · lines 33785–33791",
+          "note": "Jenny’s mother keeps the child in her house until the evening Allworthy returns.",
+          "links": []
+        },
+        {
+          "id": "waters/bed",
+          "place": "Paradise Hall",
+          "label": "The child in the bed",
+          "refs": [0],
+          "locator": "Book 18, ch. 7 · lines 33729–33746 · Book 18, ch. 7 · lines 33785–33791 · Book 1, ch. 3 · lines 1074–1082",
+          "note": "Jenny says she put the infant in Allworthy’s bed at Bridget’s command. The narrator begins with the discovery between the sheets.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=foundling" }
+          ]
+        },
+        {
+          "id": "waters/worcester",
+          "place": "Worcester",
+          "label": "On foot before dawn",
+          "refs": [0, 1],
+          "locator": "Book 9, ch. 7 · lines 18143–18164 · Book 9, ch. 7 · lines 18184–18213",
+          "note": "Years later, after Captain Waters leaves, she goes off with Northerton at five. He says the road leads to Hereford, then takes her into a wood.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=escape" }
+          ]
+        },
+        {
+          "id": "waters/upton",
+          "place": "Upton upon Severn",
+          "label": "The hill and the inn",
+          "refs": [0, 3],
+          "locator": "Book 9, ch. 7 · lines 18215–18234 · Book 9, ch. 2 · lines 17341–17348 · Book 10, ch. 7 · lines 19401–19404",
+          "note": "Tom rescues her at the foot of Mazard Hill and brings her to Upton. She leaves by coach for Bath with Fitzpatrick and his companion.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=rescue" }
+          ]
+        },
+        {
+          "id": "waters/visit",
+          "place": "Gatehouse",
+          "label": "News of the wounded man",
+          "refs": [0],
+          "locator": "Book 17, ch. 9 · lines 32627–32639 · Book 17, ch. 9 · lines 32661–32695",
+          "note": "Having heard from Fitzpatrick who wounded him, she leaves him with a nurse and calls on Tom. She expects the wounded man to survive.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=visitor" }
+          ]
+        },
+        {
+          "id": "waters/parents",
+          "place": "Bond Street",
+          "label": "Naming the parents",
+          "refs": [0],
+          "locator": "Book 18, ch. 7 · lines 33689–33699 · Book 18, ch. 7 · lines 33719–33725 · Book 18, ch. 7 · lines 33729–33746 · Book 18, ch. 8 · lines 34103–34113",
+          "note": "At Allworthy’s lodgings she clears Partridge and identifies Summer and Bridget. Allworthy tells Mrs Miller that her friend is his nephew.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=parents" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "stops": [
+        "Jenny’s home", "Paradise Hall", "Jenny’s home", "Paradise Hall", "Worcester", "Upton upon Severn",
+        "Gatehouse", "Bond Street"
+      ]
+    },
+    {
+      "name": "Squire Western",
+      "time": "VI.7–XVIII.13",
+      "tint": "#87511b",
+      "note": "Western follows people who have seen Sophia or Tom. His pursuit ends twice, first with a hunt and then with a coach ride under his own supervision.",
+      "major": true,
+      "visits": [
+        {
+          "id": "western/command",
+          "place": "Western’s seat",
+          "label": "A threat",
+          "refs": [0],
+          "locator": "Book 6, ch. 7 · lines 10276–10294",
+          "note": "When Sophia pleads against marrying Blifil, her father threatens to leave her penniless. Her escape at midnight comes much later in the telling.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=refusal" }
+          ]
+        },
+        {
+          "id": "western/postboy",
+          "place": "Gloucester",
+          "label": "Information from a post-boy",
+          "refs": [0, 2],
+          "locator": "Book 10, ch. 9 · lines 19844–19852",
+          "note": "The boy who took Sophia to Hambrook gives the first clue. Western traces her to Gloucester, then follows the trail Partridge has left.",
+          "links": []
+        },
+        {
+          "id": "western/muff",
+          "place": "Upton upon Severn",
+          "label": "His daughter’s property",
+          "refs": [0, 3],
+          "locator": "Book 10, ch. 7 · lines 19292–19304 · Book 10, ch. 7 · lines 19384–19391",
+          "note": "Western calls attention to the muff in Tom’s hand. He rides off so fast after the hearing that he forgets to claim it.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=supple" }
+          ]
+        },
+        {
+          "id": "western/hunt",
+          "place": "Western’s seat",
+          "label": "Turning back",
+          "refs": [0],
+          "locator": "Book 12, ch. 2 · lines 21898–21914 · Book 12, ch. 2 · lines 21966–21976 · Book 12, ch. 2 · lines 22015–22029 · Book 15, ch. 6 · lines 28531–28539 · Book 15, ch. 6 · lines 28559–28576",
+          "note": "Beyond the Severn, Western picks the Worcester road and joins a hunt. His host and Supple persuade him to turn back to Somerset. Harriet’s letter sends him after Sophia again.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=hunt" }
+          ]
+        },
+        {
+          "id": "western/interruption",
+          "place": "Bellaston’s",
+          "label": "His voice outside",
+          "refs": [0],
+          "locator": "Book 15, ch. 5 · lines 28285–28298 · Book 15, ch. 5 · lines 28304–28318",
+          "note": "Bellaston has taken care to put help beyond earshot. The squire’s loud demand for his daughter interrupts Fellamar’s assault.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=interrupt" }
+          ]
+        },
+        {
+          "id": "western/custody",
+          "place": "Piccadilly",
+          "label": "By hackney-coach",
+          "refs": [0],
+          "locator": "Book 15, ch. 5 · lines 28475–28484 · Book 16, ch. 2 · lines 29733–29745",
+          "note": "He takes Sophia to the rooms in Piccadilly that the landlord of the Hercules Pillars recommended.",
+          "links": []
+        },
+        {
+          "id": "western/choice",
+          "place": "Doctors’ Commons",
+          "label": "A small wedding",
+          "refs": [0],
+          "locator": "Book 18, ch. 13 · lines 35160–35168",
+          "note": "Western is one of only three people present besides the couple when Sophia marries the man he had pursued.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=chapel" }
+          ]
+        },
+        {
+          "id": "western/toast",
+          "place": "Piccadilly",
+          "label": "A public toast",
+          "refs": [0],
+          "locator": "Book 18, ch. 13 · lines 35158–35178",
+          "note": "Sophia wants the guests at dinner kept in the dark. Her father drinks to the bride, but the news has already passed from guest to guest.",
+          "links": []
+        },
+        {
+          "id": "western/nursery",
+          "place": "Western’s seat",
+          "label": "A room of his own",
+          "refs": [0],
+          "locator": "Book 18, ch. 13 · lines 35252–35274",
+          "note": "Western gives up the seat and moves to a house better placed for hunting. On his visits his granddaughter’s voice rivals the music of his hounds.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=estate" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "stops": [
+        "Western’s seat", "Gloucester", "Upton upon Severn", "Western’s seat", "Bellaston’s", "Piccadilly",
+        "Doctors’ Commons", "Piccadilly", "Western’s seat"
+      ]
+    },
+    {
+      "name": "Sophia in London",
+      "time": "XI.10–XVIII.13",
+      "tint": "#9e392c",
+      "note": "Sophia seeks protection in one house after another. When she explains her flight to Allworthy she draws a precise distinction between needing leave to marry and being ordered to marry.",
+      "major": true,
+      "visits": [
+        {
+          "id": "choice/cousin",
+          "place": "Harriet’s first rooms",
+          "label": "One night with Harriet",
+          "refs": [0],
+          "locator": "Book 11, ch. 10 · lines 21627–21632 · Book 11, ch. 10 · lines 21646–21652",
+          "note": "With the peer’s wife away, Harriet refuses a bed at his mansion. Sophia stays at her cousin’s lodging that evening.",
+          "links": []
+        },
+        {
+          "id": "choice/glass",
+          "place": "Bellaston’s",
+          "label": "Tom in the mirror",
+          "refs": [0],
+          "locator": "Book 13, ch. 11 · lines 25787–25808 · Book 13, ch. 11 · lines 25824–25833",
+          "note": "A noisy first act sends Sophia home early. Expecting an empty room, she sees Tom in a looking glass before she turns round.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=restore" }
+          ]
+        },
+        {
+          "id": "choice/father",
+          "place": "Piccadilly",
+          "label": "Under her father’s eye",
+          "refs": [0],
+          "locator": "Book 16, ch. 2 · lines 29733–29746 · Book 16, ch. 4 · lines 30286–30297",
+          "note": "Taken from Bellaston’s to Piccadilly, she next leaves in her aunt’s charge. Her father approves the change of lodgings.",
+          "links": []
+        },
+        {
+          "id": "choice/aunt",
+          "place": "Mrs Western’s",
+          "label": "A second unwelcome suitor",
+          "refs": [0],
+          "locator": "Book 17, ch. 4 · lines 31796–31815 · Book 17, ch. 8 · lines 32492–32508",
+          "note": "Mrs Western favours Fellamar. Sophia says that leaving her father’s custody has simply exposed her to another attempt to direct her choice.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=aunt" }
+          ]
+        },
+        {
+          "id": "choice/veto",
+          "place": "Piccadilly",
+          "label": "What consent means",
+          "refs": [0],
+          "locator": "Book 18, ch. 9 · lines 34159–34165 · Book 18, ch. 9 · lines 34278–34289 · Book 18, ch. 12 · lines 34907–34942 · Book 18, ch. 12 · lines 35019–35032",
+          "note": "Back at her father’s, Sophia defends her right to refuse a match. She asks Tom how he will prove faithful before she agrees to marry him.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=consent" }
+          ]
+        },
+        {
+          "id": "choice/marriage",
+          "place": "Doctors’ Commons",
+          "label": "A private ceremony",
+          "refs": [0],
+          "locator": "Book 18, ch. 13 · lines 35160–35168",
+          "note": "Sophia gives Tom her hand in the chapel. She has asked for secrecy at the dinner to follow.",
+          "links": []
+        },
+        {
+          "id": "choice/return",
+          "place": "Western’s seat",
+          "label": "Within two days",
+          "refs": [0],
+          "locator": "Book 18, ch. 13 · lines 35252–35259 · Book 18, ch. 13 · lines 35270–35274",
+          "note": "The couple return to the country with Allworthy and Western. The narrator jumps ahead to the nursery and their two children.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=estate" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "stops": [
+        "Harriet’s first rooms", "Bellaston’s", "Piccadilly", "Mrs Western’s", "Piccadilly", "Doctors’ Commons",
+        "Western’s seat"
+      ]
+    },
+    {
+      "name": "Tom and Lady Bellaston",
+      "time": "XIII.2–11",
+      "tint": "#805089",
+      "note": "Tom looks for Sophia through her cousin, follows the wrong woman out of a masquerade and finally finds Sophia in the very house where he has arranged to meet someone else.",
+      "major": true,
+      "visits": [
+        {
+          "id": "mask/door",
+          "place": "Harriet’s first rooms",
+          "label": "Too late by minutes",
+          "refs": [0],
+          "locator": "Book 13, ch. 2 · lines 24352–24377 · Book 13, ch. 5 · lines 24704–24710",
+          "note": "A footman knows the way, but Sophia has just left. The next morning Tom watches the street and still fails to gain admission.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=miss" }
+          ]
+        },
+        {
+          "id": "mask/rooms",
+          "place": "Bond Street",
+          "label": "Two floors apart",
+          "refs": [0],
+          "locator": "Book 13, ch. 5 · lines 24725–24736 · Book 13, ch. 6 · lines 24962–24976",
+          "note": "Partridge finds rooms in the house Allworthy uses. Tom lodges on the second floor and Partridge on the fourth. A mask and a ticket arrive.",
+          "links": []
+        },
+        {
+          "id": "mask/chair",
+          "place": "Masquerade",
+          "label": "No shilling for a chair",
+          "refs": [0],
+          "locator": "Book 13, ch. 7 · lines 25307–25323",
+          "note": "The masked woman leaves. Tom follows her chair on foot past the jeering chairmen.",
+          "links": []
+        },
+        {
+          "id": "mask/face",
+          "place": "Near Hanover Sq.",
+          "label": "The unexpected face",
+          "refs": [0],
+          "locator": "Book 13, ch. 7 · lines 25326–25349",
+          "note": "In a street near Hanover Square the woman unmasks. Tom had expected Mrs Fitzpatrick. Bellaston promises to arrange an interview with Sophia.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=mask" }
+          ]
+        },
+        {
+          "id": "mask/anderson",
+          "place": "Bond Street",
+          "label": "A man from the road",
+          "refs": [0],
+          "locator": "Book 13, ch. 10 · lines 25701–25722 · Book 13, ch. 10 · lines 25760–25776",
+          "note": "Mrs Miller’s cousin Anderson thanks Tom. Tom is careful to keep the circumstances of their encounter on the high road from his landlady.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=anderson" }
+          ]
+        },
+        {
+          "id": "mask/return",
+          "place": "Bellaston’s",
+          "label": "An early caller",
+          "refs": [0],
+          "locator": "Book 13, ch. 10 · lines 25757–25764 · Book 13, ch. 11 · lines 25787–25808 · Book 13, ch. 11 · lines 25824–25833",
+          "note": "Tom reaches Lady Bellaston’s before his hostess. Sophia’s early return from the play gives him the chance to hand her the pocket-book.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=restore" },
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=restore" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "stops": ["Harriet’s first rooms", "Bond Street", "Masquerade", "Near Hanover Sq.", "Bond Street", "Bellaston’s"]
+    },
+    {
+      "name": "The Nightingale marriage",
+      "time": "XIV.6–XV.10",
+      "tint": "#844b32",
+      "note": "Tom accepts a commission from Mrs Miller. The marriage he announces to the father still has to take place, a difficulty the uncle brings right back to the supper table.",
+      "major": true,
+      "visits": [
+        {
+          "id": "nancy/letter",
+          "place": "Bond Street",
+          "label": "Left with a letter",
+          "refs": [0],
+          "locator": "Book 14, ch. 6 · lines 26983–27010",
+          "note": "Mrs Miller tells Tom that Nancy is pregnant. Nightingale has left a letter saying his father expects him to marry for money.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=nancy" }
+          ]
+        },
+        {
+          "id": "nancy/plan",
+          "place": "Young Nightingale’s",
+          "label": "A suggestion from the son",
+          "refs": [0],
+          "locator": "Book 14, ch. 7 · lines 27126–27135 · Book 14, ch. 7 · lines 27277–27290",
+          "note": "Tom finds Nightingale at his new lodgings. The son thinks his father might accept a marriage if he believed it had already happened.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=bluff" }
+          ]
+        },
+        {
+          "id": "nancy/supper",
+          "place": "Bond Street",
+          "label": "Congratulated too soon",
+          "refs": [0],
+          "locator": "Book 14, ch. 8 · lines 27434–27443 · Book 14, ch. 9 · lines 27561–27577 · Book 14, ch. 9 · lines 27606–27614",
+          "note": "After telling old Nightingale that the two are married, Tom returns with the uncle. His congratulations embarrass Nancy. His nephew admits they have yet to marry.",
+          "links": []
+        },
+        {
+          "id": "nancy/coach",
+          "place": "Doctors’ Commons",
+          "label": "Four in a coach",
+          "refs": [0],
+          "locator": "Book 15, ch. 8 · lines 28989–28996",
+          "note": "Tom goes with Mrs Miller, Nancy and Nightingale to Doctors’ Commons. The couple finally make the story Tom told the father true.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=wedding" }
+          ]
+        },
+        {
+          "id": "nancy/title",
+          "place": "Bond Street",
+          "label": "Mrs Nightingale",
+          "refs": [0],
+          "locator": "Book 15, ch. 10 · lines 29273–29285 · Book 15, ch. 10 · lines 29325–29343",
+          "note": "Allworthy needs his rooms. While discussing who will move out, Tom calls Nancy by her married name for the first time in her mother’s hearing.",
+          "links": []
+        }
+      ],
+      "refs": [0],
+      "stops": ["Bond Street", "Young Nightingale’s", "Bond Street", "Doctors’ Commons", "Bond Street"]
+    },
+    {
+      "name": "Tom and Fitzpatrick",
+      "time": "X.2–XVIII.12",
+      "tint": "#20587b",
+      "note": "An interruption at Upton leads to a fresh quarrel in London. The magistrate first hears a surgeon predict death. Two surgeons later give evidence that Fitzpatrick is out of danger.",
+      "major": true,
+      "visits": [
+        {
+          "id": "duel/mistake",
+          "place": "Upton upon Severn",
+          "label": "A husband in the wrong room",
+          "refs": [0, 3],
+          "locator": "Book 10, ch. 2 · lines 18475–18492 · Book 10, ch. 2 · lines 18504–18513",
+          "note": "Fitzpatrick is looking for his wife. The woman in the room with Tom is Mrs Waters, who remembers the door between the chambers.",
+          "links": []
+        },
+        {
+          "id": "duel/gallery",
+          "place": "Hamlet gallery",
+          "label": "An appointment",
+          "refs": [0],
+          "locator": "Book 16, ch. 5 · lines 30434–30446 · Book 16, ch. 5 · lines 30456–30470 · Book 16, ch. 5 · lines 30579–30586",
+          "note": "Partridge watches the ghost in Hamlet. Mrs Fitzpatrick sees Tom from across the gallery and invites him to her rooms.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=play" }
+          ]
+        },
+        {
+          "id": "duel/blow",
+          "place": "Harriet’s new rooms",
+          "label": "Recognition in the street",
+          "refs": [0],
+          "locator": "Book 16, ch. 9 · lines 30966–30973 · Book 16, ch. 10 · lines 31176–31199 · Book 16, ch. 10 · lines 31201–31209",
+          "note": "Outside her new lodgings Tom recalls the incident at Upton. Her husband strikes first and draws his sword. Tom wounds him.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=fight" }
+          ]
+        },
+        {
+          "id": "duel/custody",
+          "place": "Gatehouse",
+          "label": "The surgeon’s prediction",
+          "refs": [0],
+          "locator": "Book 16, ch. 10 · lines 31216–31226 · Book 16, ch. 10 · lines 31239–31246",
+          "note": "Fellamar’s men hand Tom to a constable. The justice commits him after hearing that Fitzpatrick’s wound will probably prove fatal.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=gate" }
+          ]
+        },
+        {
+          "id": "duel/liberty",
+          "place": "Bond Street",
+          "label": "Home to his uncle",
+          "refs": [0],
+          "locator": "Book 18, ch. 10 · lines 34411–34419 · Book 18, ch. 11 · lines 34607–34613 · Book 18, ch. 11 · lines 34759–34775",
+          "note": "Tom meets Allworthy at his lodgings. Only in the next chapter do we learn how he got free. He offers forgiveness to his half-brother Blifil, who confesses at last.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=reunion" }
+          ]
+        },
+        {
+          "id": "duel/proof",
+          "place": "Piccadilly",
+          "label": "A harder question",
+          "refs": [0],
+          "locator": "Book 18, ch. 12 · lines 34852–34869 · Book 18, ch. 12 · lines 34907–34943",
+          "note": "At Western’s the two men leave the lovers to talk. Sophia can accept an explanation of a letter and still ask for proof of constancy.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=time" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "stops": ["Upton upon Severn", "Hamlet gallery", "Harriet’s new rooms", "Gatehouse", "Bond Street", "Piccadilly"]
+    },
+    {
+      "name": "Nightingale’s search",
+      "time": "XVII.5–XVIII.5",
+      "tint": "#286242",
+      "note": "Now it is Nightingale who works for his friend. The men he tracks down seem to condemn Tom, until a chance sighting in Bond Street connects them with a lawyer.",
+      "major": true,
+      "visits": [
+        {
+          "id": "witness/defence",
+          "place": "Gatehouse",
+          "label": "Self-defence?",
+          "refs": [0],
+          "locator": "Book 17, ch. 5 · lines 31969–31982 · Book 17, ch. 5 · lines 32046–32051",
+          "note": "Nightingale thinks there should be little danger to Tom if he merely defended himself. He undertakes to seek evidence.",
+          "links": []
+        },
+        {
+          "id": "witness/ship",
+          "place": "Deptford",
+          "label": "The crew have gone ashore",
+          "refs": [0],
+          "locator": "Book 17, ch. 9 · lines 32538–32549",
+          "note": "He learns that men who saw the start of the fight belong to a warship at Deptford. Arriving there, he finds they have gone ashore.",
+          "links": []
+        },
+        {
+          "id": "witness/tavern",
+          "place": "Aldersgate",
+          "label": "Two men and a third",
+          "refs": [0],
+          "locator": "Book 17, ch. 9 · lines 32544–32551 · Book 17, ch. 9 · lines 32577–32587",
+          "note": "He finds two of the men in a tavern near Aldersgate. He takes the third man questioning them for a seafarer.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=sailors" }
+          ]
+        },
+        {
+          "id": "witness/report",
+          "place": "Gatehouse",
+          "label": "The first blow disputed",
+          "refs": [0],
+          "locator": "Book 17, ch. 9 · lines 32552–32578",
+          "note": "Back with Tom he reports that both men say Tom struck first. Tom insists he received the first blow.",
+          "links": []
+        },
+        {
+          "id": "witness/lawyer",
+          "place": "Bond Street",
+          "label": "The third man again",
+          "refs": [0],
+          "locator": "Book 18, ch. 5 · lines 33349–33368 · Book 18, ch. 8 · lines 34024–34038",
+          "note": "At Allworthy’s he recognises the lawyer who questioned the men. Dowling later admits suggesting they would lose nothing by testifying.",
+          "links": [
+            { "label": "In the story", "hash": "#tom-jones-timeline?event=lawyer" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "stops": ["Gatehouse", "Deptford", "Aldersgate", "Gatehouse", "Bond Street"]
     }
   ],
   "sources": [
     "https://www.gutenberg.org/cache/epub/6593/pg6593.txt",
+    "https://www.geonames.org/2633563/",
     "https://www.geonames.org/2648404/",
     "https://www.geonames.org/2635080/",
     "https://www.geonames.org/2652221/",

@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,388 events and 1604 links each have a locator and at least one source. The 77 genealogies have 2658 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5347 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,621 events and 1627 links each have a locator and at least one source. The 77 genealogies have 2658 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5365 indexed stops.
 
 <!-- /guide -->
 
@@ -194,7 +194,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Romance of the Three Kingdoms | [chronicle · 73](../data/three-kingdoms-timeline/geography.json) | [40 / 7 / 28](../data/three-kingdoms-kin/geography.json) | [board · Two claims to Han](../data/three-kingdoms/map.json) | — |
 | History of the Peloponnesian War | [chronicle · 48](../data/thucydides-timeline/geography.json) | — | [itinerary · The road out of Syracuse](../data/thucydides-itinerary/map.json) | — |
 | Tigana | [chronicle · 66](../data/tigana-timeline/geography.json) | [42 / 8 / 9](../data/tigana-kin/geography.json) | [board · The name on their faces](../data/tigana-faces/map.json) | — |
-| Tom Jones | [chronicle · 18](../data/tom-jones-timeline/geography.json) | — | [itinerary · Two hours ahead](../data/tom-jones-itinerary/map.json) | — |
+| Tom Jones | [chronicle · 100](../data/tom-jones-timeline/geography.json) | — | [itinerary · Two hours ahead](../data/tom-jones-itinerary/map.json) | — |
 | House of Open Wounds | [chronicle · 58](../data/tyrant-philosophers-tent-timeline/geography.json) | — | [board · Three silences](../data/tyrant-philosophers-tent-voices/map.json) | — |
 | City of Last Chances | [chronicle · 58](../data/tyrant-philosophers-timeline/geography.json) | — | [board · A priest’s blessing](../data/tyrant-philosophers-gift/map.json) | — |
 | Under Heaven | [chronicle · 72](../data/under-heaven-timeline/geography.json) | [34 / 9 / 19](../data/under-heaven-kin/geography.json) | [board · The gift on paper](../data/under-heaven-letter/map.json) | — |
@@ -209,9 +209,9 @@ The last column preserves additional visual questions for each work. Empty cells
 | Les Liaisons dangereuses | [clock · 47](../data/liaisons-timeline/geography.json) | — | [board · Two letters exposed](../data/liaisons/map.json) | — |
 | The Thousand and One Nights | [clock · 50](../data/thousand-nights-timeline/geography.json) | — | [board · A wedding above a tray](../data/thousand-nights/map.json) | — |
 | The Culture · Linter’s choice | [chronicle · 56](../data/culture-earth-timeline/geography.json) | — | [board · The words Sma misses](../data/culture-earth/map.json) | — |
-| Bear Head | [chronicle · 15](../data/dogs-of-war-bear-head-timeline/geography.json) | — | [board · Who gets a share?](../data/dogs-of-war-bear-head/map.json) | — |
-| Bee Speaker | [chronicle · 16](../data/dogs-of-war-bee-speaker-timeline/geography.json) | — | [board · Who sent help?](../data/dogs-of-war-bee-speaker/map.json) | — |
-| Dogs of War | [chronicle · 16](../data/dogs-of-war-timeline/geography.json) | — | [board · Who is the enemy?](../data/dogs-of-war/map.json) | — |
+| Bear Head | [chronicle · 61](../data/dogs-of-war-bear-head-timeline/geography.json) | — | [board · Who gets a share?](../data/dogs-of-war-bear-head/map.json) | — |
+| Bee Speaker | [chronicle · 69](../data/dogs-of-war-bee-speaker-timeline/geography.json) | — | [board · Who sent help?](../data/dogs-of-war-bee-speaker/map.json) | — |
+| Dogs of War | [chronicle · 68](../data/dogs-of-war-timeline/geography.json) | — | [board · Who is the enemy?](../data/dogs-of-war/map.json) | — |
 | The Hyena and the Hawk | [chronicle · 72](../data/echoes-of-the-fall-basin-timeline/geography.json) | [13 / 1 / 10](../data/echoes-of-the-fall-basin-kin/geography.json) | [board · Two farewells](../data/echoes-of-the-fall-basin-farewells/map.json) | — |
 | The Expert System | [chronicle · 27](../data/expert-system-timeline/geography.json) | — | [board · Who belongs?](../data/expert-system/map.json) | — |
 | Salvation’s Child | [chronicle · 74](../data/final-architecture-child-timeline/geography.json) | — | [board · One page turn](../data/final-architecture-child/map.json) | — |

@@ -22,7 +22,28 @@ function readings(title, id, item, event) {
       }
     }
     assert.deepEqual(chronology.books[0].routes[0].stops, events.map(e => e.name));
-    assert.deepEqual(chronology.geography.chronology.refs, [0]);
+    const book = chronology.books[0];
+    assert.deepEqual(chronology.geography.chronology.refs, chronology.geography.sources.map((_, i) => i));
+    assert.deepEqual([...new Set(events.flatMap(e => e.refs))].sort((a, b) => a - b), chronology.geography.chronology.refs);
+    assert.ok(chronology.geography.sources.length >= 6);
+    assert.ok(events.length >= 40 && book.routes.length >= 5);
+    const byName = Object.fromEntries(events.map(e => [e.name, e]));
+    for (const route of book.routes) {
+      assert.ok(route.stops.length >= 3);
+      assert.deepEqual(route.visits.map(v => v.place), route.stops);
+      for (const v of route.visits) {
+        const e = byName[v.place];
+        assert.equal(v.locator, e.locator);
+        assert.notEqual(v.note, e.note);
+        assert.deepEqual(v.refs.map(i => book.sources[i]), e.refs.map(i => chronology.geography.sources[i]));
+        for (const link of v.links) assert.ok(spec.some(m => m.id && link.hash === "#" + id + "?item=" + m.id));
+      }
+    }
+    for (const event of events) {
+      const leaf = event.locator.match(/PT[0-9]+$/)?.[0];
+      if (leaf) assert.equal(new URL(chronology.geography.sources[event.refs[0]]).searchParams.get("pg"), leaf);
+      else assert.deepEqual(event.refs, [0]);
+    }
     const layout = timeline.prepare(chronology.geography, {});
     for (const { at: [x, y], width, h, title } of layout.annotations) {
       for (const { _hitBox: [left, top, right, bottom], id } of layout.events) {
@@ -48,10 +69,20 @@ describe("Dogs of War", () => {
   test("swarm integrity falls through four readings before a request for replacements", () => {
     const bars = [99, 81, 74, 67].map(n => marks["swarm-" + n]);
     assert.deepEqual(bars.map(b => Math.round((b.points[2][1] - b.points[0][1]) / 1.27)), [99, 81, 74, 67]);
-    assert.deepEqual(Object.values(events).filter(e => e.track === "swarm").map(e => e.name),
+    assert.deepEqual(Object.values(events).filter(e => e.track === "swarm" && e.locator.startsWith("Chapter 1 ·")).map(e => e.name),
       ["99% intact", "81% intact", "74% intact", "67% intact"]);
     assert.equal(marks.hatch.line, "dashed");
     assert.match(marks.hatch.note, /no further reading/);
+    assert.ok(events.restore.t > events.replace.t);
+    assert.match(events.restore.locator, /PT181/);
+  });
+
+  test("Rex separates a command from an incentive before his own last verdict", () => {
+    assert.ok(events.admit.t < events.verdict.t && events.verdict.t < events.return.t);
+    assert.ok(events.hierarchy.t < events.burn.t && events.burn.t < events.river.t);
+    assert.ok(events.workers.t < events.timer.t && events.timer.t < events.toast.t);
+    assert.match(events.toast.locator, /Chapter 48 .*PT271/);
+    assert.match(marks.decide.note, /HumOS/);
   });
 });
 
@@ -67,13 +98,21 @@ describe("Bear Head", () => {
   });
 
   test("the city rents seventeen percent while Honey’s claim stays off the dial", () => {
-    const ticks = spec.filter(m => m.mark === "rule" && m.points.length === 2 && m.points[0][1] < 700);
+    const ticks = spec.filter(m => m.mark === "rule" && m.points.length === 2 && m.points[0][1] < 610);
     assert.equal(ticks.length, 100);
     assert.equal(ticks.filter(m => m.tint === "teal").length, 17);
     assert.equal(marks.lease.title, "17%");
     assert.match(marks.honey.locator, /synopsis/);
     assert.equal(marks["honey-contact"].line, "dotted");
-    assert.ok(!Object.values(events).some(e => /Honey/.test(e.name + e.note)));
+    const ride = Object.values(events).filter(e => e.t <= events.pay.t);
+    assert.equal(ride.length, 15);
+    assert.ok(!ride.some(e => /Honey/.test(e.name + e.note)));
+    assert.ok(events.pay.t < events.deposit.t && events.deposit.t < events.speech.t);
+    assert.match(events.locked.note, /Honey/);
+    assert.ok(events.patch.t < events.release.t && events.release.t < events.refusal.t);
+    assert.match(events.centuries.locator, /Chapter 28 .*PT351/);
+    assert.ok(events.launch.t < events.centuries.t);
+    assert.match(marks.release.locator, /Chapter 26/);
   });
 });
 
@@ -93,6 +132,15 @@ describe("Bee Speaker", () => {
     assert.match(marks["mars-earth"].note, /Wells/);
     assert.deepEqual(marks["earth-mars"].refs, [1]);
     assert.equal(marks["earth-mars"].line, "dotted");
+  });
+
+  test("Tecumo’s story runs back to the signal and Deacon yields before the signal is lost", () => {
+    assert.ok(events.overlook.t < events.signal.t && events.signal.t < events.interface.t);
+    assert.ok(events.accuse.t < events.culprit.t && events.culprit.t < events.escape.t);
+    assert.ok(events.threat.t < events.break.t && events.break.t < events.static.t);
+    assert.ok(events.tribute.t < events.successor.t && events.earpiece.t < events.new.t);
+    assert.match(events.new.locator, /Chapter 66 .*PT422/);
+    assert.match(marks.kneel.note, /Bellman/);
   });
 
   test("the repeated eleven compares two units without predicting a survival rate", () => {

@@ -5,6 +5,7 @@ const { renderThumbSVG, plateLimit } = require("../tools/build");
 const [map, timeline, itinerary] = require("./companion")(
   "tom-jones", "tom-jones", "tom-jones-timeline", "tom-jones-itinerary",
 );
+const { chapters } = require("../research/expansion-v4/tom-jones.json");
 const { events, links } = timeline.geography;
 const event = id => events.find(e => e.id === id);
 const [sophia, tom] = map.books[0].routes;
@@ -66,16 +67,55 @@ test("The London coach is already gone when Tom expects to find it at dinner", (
   checkRoute(reader, itinerary, "#tom-jones-itinerary?item=relay", relay.id);
 });
 
+function chaptersOf(record) {
+  const matches = [...record.locator.matchAll(/Book (\d+), ch\. (\d+) · lines (\d+)–(\d+)/g)];
+  assert.ok(matches.length, record.locator);
+  return matches.map(([, book, chapter, start, end]) => {
+    const found = chapters.find(c => c.book === +book && c.chapter === +chapter);
+    assert.ok(found && found.start <= +start && +start <= +end && +end <= found.end, record.locator);
+    return found;
+  });
+}
+
+test("Early actions and late explanations stay separate across all eighteen books", () => {
+  const all = Array.from({ length: 18 }, (_, i) => i + 1);
+  for (const view of [map, timeline]) {
+    const visits = view.books[0].routes.flatMap(r => r.visits);
+    const covered = new Set(visits.flatMap(v => chaptersOf(v).map(c => c.book)));
+    assert.deepEqual([...covered].sort((a, b) => a - b), all);
+  }
+  for (const [before, after] of [["hidden", "foundling"], ["tip", "interrupt"], ["release", "reunion"]]) {
+    assert.ok(event(before).t < event(after).t);
+    assert.ok(event(before).readingOrder > event(after).readingOrder);
+  }
+  assert.equal(event("play").t, event("arrival").t);
+  assert.ok(event("gilt").t < event("london").t);
+  assert.ok(event("gilt").readingOrder > event("london").readingOrder);
+  assert.match(event("brother").note, /half-brother/);
+  assert.match(event("estate").note, /two children/);
+  assert.match(samples.find(s => s.id === "finder").note, /two miles.*more than three miles/);
+});
+
 test("Every mark and jump in Tom Jones leads back to its source", () => {
   const reader = loadReader();
   for (const mark of [...events, ...links, ...samples, ...legs]) {
-    assert.deepEqual(mark.refs, [0]);
+    // Citation 0 is the complete text. Each cited passage must also
+    // identify the corresponding episode in this particular sheet.
+    const schedule = samples.includes(mark) || legs.includes(mark);
+    const refs = new Set([0]);
+    for (const { book, chapter } of chaptersOf(mark)) {
+      if (!schedule) refs.add(book === 18 && chapter >= 6 ? 10 : Math.ceil(book / 2));
+      else if (book === 12) refs.add(chapter < 8 ? 3 : chapter < 14 ? 4 : 5);
+      else refs.add({ 10: 1, 11: 2, 13: 5 }[book]);
+    }
+    assert.deepEqual(mark.refs, [...refs], mark.id || mark.from);
     assert.match(mark.locator, /^Book \d+, ch\. \d+ · lines \d+–\d+/);
     if (!legs.includes(mark)) assert.deepEqual(mark.books, ["Tom Jones"]);
   }
-  for (const visit of [...sophia.visits, ...tom.visits]) {
+  for (const route of map.books[0].routes) for (const visit of route.visits) {
     assert.equal(visit.refs[0], 0);
-    assert.match(map.books[0].sources[visit.refs[1]], /^https:\/\/www\.geonames\.org\/\d+\//);
+    if (route === sophia || route === tom || visit.place === "Worcester")
+      assert.match(map.books[0].sources[visit.refs[1]], /^https:\/\/www\.geonames\.org\/\d+\//);
     for (const { hash } of visit.links) {
       const { worldId, params } = reader.parseHashRoute(hash);
       checkRoute(reader, worldId === timeline.id ? timeline : itinerary, hash, params.event ?? params.item);
