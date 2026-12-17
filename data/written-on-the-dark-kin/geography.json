@@ -1,0 +1,229 @@
+{
+  "chart": "genealogy",
+  "note": "Silvy gives Thierry a place to sleep away from his mother’s house. The provost knows just where that house is. The spokes above Thierry show family ties. Follow the broken lines to hear what each speaker tells him.",
+  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034"],
+  "cartouche": [700, 43],
+  "nodes": [
+    {
+      "id": "rochon",
+      "name": "Rochon Larraigne",
+      "epithet": "A fatal fall",
+      "house": "family",
+      "w": 248,
+      "h": 76,
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Chapter I · units 14–15",
+      "refs": [0],
+      "note": "Thierry was too young to know what his father was like. After Rochon died, mother and child came to Orane in search of food and shelter.",
+      "at": [281, 273],
+      "generation": 0
+    },
+    {
+      "id": "mother",
+      "name": "Thierry’s mother",
+      "epithet": "Came to Orane with him",
+      "house": "family",
+      "w": 248,
+      "h": 76,
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Chapter I · units 14–15, 47, 65",
+      "refs": [0],
+      "note": "She credited divine protection for their survival. De Vaux knows where she lives. At the end of the excerpt Thierry imagines her crying on Gallows Hill.",
+      "at": [700, 273],
+      "generation": 0
+    },
+    {
+      "id": "husband",
+      "name": "Her husband",
+      "epithet": "Thierry’s stepfather",
+      "house": "family",
+      "w": 248,
+      "h": 76,
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Chapter I · units 14–15, 47",
+      "refs": [0],
+      "note": "The poet thinks of his mother and stepfather’s piety as he prepares to rob a sanctuary. De Vaux knows their address.",
+      "at": [1119, 273],
+      "generation": 0
+    },
+    {
+      "id": "silvy",
+      "name": "Silvy",
+      "epithet": "Keeps his confidence",
+      "house": "friends",
+      "w": 248,
+      "h": 76,
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Chapter I · units 6, 17–21, 27–29",
+      "refs": [0],
+      "note": "She lends her room without pressing him to explain the night away from home. She once asked a harder question about his love for the city.",
+      "at": [281, 543]
+    },
+    {
+      "id": "villar",
+      "name": "Thierry Villar",
+      "epithet": "A poet in debt",
+      "house": "family",
+      "w": 248,
+      "h": 76,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "locator": "Chapter I · units 6, 14–15, 47, 60–65",
+      "refs": [0],
+      "note": "Thierry sleeps away from his mother’s house before the planned theft. When the provost names his family, even that household is within reach. His first hope comes when de Vaux admits to a fear of his own.",
+      "at": [700, 543],
+      "generation": 1
+    },
+    {
+      "id": "vaux",
+      "name": "Robbin de Vaux",
+      "epithet": "The king’s provost",
+      "house": "street",
+      "w": 248,
+      "h": 76,
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Chapter I · units 32–35, 44–49, 60–64",
+      "refs": [0],
+      "note": "He tells Thierry he knows where his family lives. When the poet asks why he sounds uneasy, de Vaux answers him. There may be more at stake than a thwarted theft.",
+      "at": [1119, 543]
+    },
+    {
+      "id": "maar",
+      "name": "Lambert Maar",
+      "epithet": "The provost’s report",
+      "house": "street",
+      "w": 248,
+      "h": 76,
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Chapter I · units 47–49, 65",
+      "refs": [0],
+      "note": "According to de Vaux, someone reported what Maar said in a tavern. De Vaux had him taken in. Thierry hears only the provost’s account.",
+      "at": [1119, 796]
+    }
+  ],
+  "edges": [
+    {
+      "from": "rochon",
+      "to": "villar",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Chapter I · unit 14 [1] · Rochon died when Thierry was a child."
+    },
+    {
+      "from": "mother",
+      "to": "villar",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Chapter I · unit 14 [1] · She brought the child to Orane."
+    },
+    {
+      "from": "husband",
+      "to": "villar",
+      "kind": "kin",
+      "label": "Stepfather",
+      "pinLabel": true,
+      "note": "Chapter I · units 14, 47 [1] · The provost names the household Thierry now belongs to.",
+      "dotted": true
+    },
+    {
+      "from": "silvy",
+      "to": "villar",
+      "kind": "bond",
+      "label": "Trust",
+      "pinLabel": true,
+      "note": "Chapter I · unit 6 [1] · They have agreed to protect their friendship."
+    },
+    {
+      "from": "vaux",
+      "to": "villar",
+      "kind": "bond",
+      "label": "Questions him",
+      "pinLabel": true,
+      "note": "Chapter I · units 47–49 [1] · The provost knows more than Thierry expected."
+    },
+    {
+      "from": "vaux",
+      "to": "maar",
+      "kind": "bond",
+      "label": "Reports on",
+      "pinLabel": true,
+      "note": "Chapter I · unit 49 [1] · De Vaux says that Maar talked."
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["mother", "husband"],
+      "kind": "marriage",
+      "label": "Marriage",
+      "pinLabel": true,
+      "note": "Chapter I · units 14, 47 [1] · Thierry’s mother and stepfather share a home.",
+      "at": [909.5, 273]
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "A household within reach",
+      "locator": "Chapter I · units 14–15, 47",
+      "refs": [0],
+      "note": "The family came to Orane for shelter. De Vaux can now identify their home.",
+      "marks": [
+        { "at": [700, 120], "text": "Whose address does the provost know?", "size": 34, "italic": false },
+        { "at": [281, 193], "text": "Before Orane", "size": 24, "italic": true },
+        {
+          "path": "M584 222 L658 152 L735 152 L735 133 L773 133 L773 152 L1165 152 L1235 222",
+          "stroke": "trim",
+          "weight": 2
+        },
+        { "at": [910, 202], "text": "The house in Orane", "size": 24, "italic": true }
+      ]
+    },
+    {
+      "name": "Silvy’s question",
+      "locator": "Chapter I · units 17–21, 47",
+      "refs": [0],
+      "note": "She asks him why he hates loving Orane as much as he does. His answer turns on the fear of losing what one loves.",
+      "marks": [
+        { "at": [281, 420], "text": "She asks about love.", "size": 22, "italic": true },
+        { "at": [1119, 420], "text": "He speaks of home.", "size": 22, "italic": true }
+      ]
+    },
+    {
+      "name": "A question changes hands",
+      "locator": "Chapter I · units 17–21, 58–65",
+      "refs": [0],
+      "note": "Twice a question takes someone by surprise. First Thierry has to find an answer. Later he has to wait for one.",
+      "marks": [
+        { "path": "M108 653 H861 M108 660 H861", "stroke": "trim", "weight": 1.5 },
+        { "at": [484, 716], "text": "The question changes hands", "size": 32, "italic": false },
+        {
+          "at": [484, 764],
+          "text": "Silvy asks why loving Orane hurts. Thierry pauses.",
+          "size": 23,
+          "italic": true
+        },
+        { "at": [484, 804], "text": "Thierry asks why de Vaux sounds uneasy.", "size": 23, "italic": true },
+        { "at": [484, 844], "text": "This time the silence belongs to the provost.", "size": 23, "italic": true }
+      ]
+    }
+  ],
+  "houses": [
+    { "id": "family", "name": "Thierry’s family", "color": "#873c31" },
+    { "id": "friends", "name": "Friendship", "color": "#216455" },
+    { "id": "street", "name": "The provost’s account", "color": "#324f70" }
+  ]
+}

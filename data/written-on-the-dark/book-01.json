@@ -1,0 +1,68 @@
+{
+  "title": "Written on the Dark",
+  "limits": "The publisher’s Chapter I excerpt. The Mule belongs to the earlier evening. The sample leaves Silvy’s address uncertain and gives Thierry no encounter with wolves.",
+  "routes": [
+    {
+      "name": "Thierry Villar",
+      "major": true,
+      "stops": ["Silvy’s room", "Stairs", "The Lamb"],
+      "refs": [0],
+      "visits": [
+        {
+          "id": "villar/room",
+          "place": "Silvy’s room",
+          "label": "A borrowed bed",
+          "locator": "Chapter I · units 6–8",
+          "refs": [0],
+          "note": "Silvy takes the candle upstairs. Thierry lies awake in the dark and counts the bells. The two tavern names leave the address of this room open."
+        },
+        {
+          "id": "villar/stairs",
+          "place": "Stairs",
+          "label": "A quiet descent",
+          "locator": "Chapter I · units 27–30",
+          "refs": [0],
+          "note": "Thierry closes the door softly behind him and descends. At the divider the narration passes to the waiting provost."
+        },
+        {
+          "id": "villar/door",
+          "place": "The Lamb",
+          "label": "A voice in the cold",
+          "locator": "Chapter I · units 32–35, 44–65",
+          "refs": [0],
+          "note": "The small door opens. Three torches flare. The horsemen keep quiet while de Vaux laughs, then admits he is uneasy. Only now can Thierry imagine escaping the gallows.",
+          "links": [
+            { "label": "Hear the laugh", "hash": "#written-on-the-dark-score?item=laugh" },
+            { "label": "Follow the reply", "hash": "#written-on-the-dark-timeline?event=admission" }
+          ]
+        }
+      ],
+      "note": "Chapter I · Units 6–8, 27–35 and 44–65. Follow the poet down the stairs. After the break, find him outside The Lamb."
+    },
+    {
+      "name": "The evening recalled",
+      "stops": ["The Mule", "The Lamb"],
+      "refs": [0],
+      "note": "Chapter I · Units 11–12 and 44–49. The first name belongs to a memory, the second to the meeting. No walk between inns is described.",
+      "visits": [
+        {
+          "id": "signs/mule",
+          "place": "The Mule",
+          "label": "Dice and wine",
+          "locator": "Chapter I · units 11–12",
+          "refs": [0],
+          "note": "Thierry recalls The Mule and imagines Eudes vouching for him. The dice belong to that memory. It gives no certain address for Silvy’s bed."
+        },
+        {
+          "id": "signs/lamb",
+          "place": "The Lamb",
+          "label": "A door at the side",
+          "locator": "Chapter I · units 32–35, 44–49",
+          "refs": [0],
+          "note": "The large door remains shut. The provost listens for the smaller door recessed beside it. Here the account names The Lamb."
+        }
+      ]
+    }
+  ],
+  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034"]
+}
