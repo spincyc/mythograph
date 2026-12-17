@@ -120,9 +120,9 @@ def read_offline(browser, base):
     tab.wait("workReader.open && volumeFigure.textContent.includes('Stringer') && volumeDetail.querySelector('a[href]') !== null")
     tab.close()
     # An earlier address looks up where the work went.
-    tab = Tab(browser, base + "#work/tale-of-genji")
-    tab.wait("!libraryNotice.hidden && libraryNotice.textContent.includes('The Tale of Genji')")
-    tab.js("location.hash = '#work/travels-of-mandeville'")
+    tab = Tab(browser, base + "#work/kay-editorial-radio-and-screen-credits")
+    tab.wait("!libraryNotice.hidden && libraryNotice.textContent.includes('radio and screen credits')")
+    tab.js("location.hash = '#study/mandeville'")
     tab.wait("document.querySelector('#workPlateDialog[open] iframe#workPlate')?.getClientRects().length")
     assert tab.js("location.hash === '#study/mandeville'")
     # Chromium isolates the sandboxed study. The snapshot includes its

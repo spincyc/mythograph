@@ -76,7 +76,7 @@ def check(browser, source, width):
         # The library is one list. Everything in it has a picture of its own.
         page.goto(base)
         expect(entries.first).to_be_visible()
-        library = page.evaluate("""() => _MR.libraryEntries().map(e => ({title: e.title, kinds: [...e.kinds],
+        library = page.evaluate("""() => _MR.libraryEntries().map(e => ({id: e.id, title: e.title, kinds: [...e.kinds],
             shelf: e.category, sheets: (e.sheets || []).length, works: e.works}))""")
         expect(entries).to_have_count(48)
         assert len(library) == len({e["title"] + str(e["sheets"] > 0) + e["kinds"][0] for e in library})
@@ -122,12 +122,12 @@ def check(browser, source, width):
         get("#catalogScope [data-scope=all]").click()
         expect(get("#shelves [data-work]").first).to_be_visible()
         assert fragment() == "library?scope=all"
-        query.fill("tale of genji")
+        query.fill("radio and screen credits")
         expect(entries).to_have_count(1)
-        expect(entries.locator("a")).to_have_attribute("href", "#work/tale-of-genji")
+        expect(entries.locator("a")).to_have_attribute("href", "#work/kay-editorial-radio-and-screen-credits")
         expect(entries.locator(".plate")).to_have_count(0)
         entries.locator("a").click()
-        expect(notice).to_contain_text("The Tale of Genji")
+        expect(notice).to_contain_text("Guy Gavriel Kay’s editorial, radio and screen credits")
         expect(notice).to_be_in_viewport()
         notice.locator("button").click()
         get("#catalogReset").click()
@@ -181,7 +181,7 @@ def check(browser, source, width):
         for words, title in (("Mordor", "The Lord of the Rings"), ("wire season 3", "The Wire"), ("Kate Chopin", "The Story of an Hour")):
             query.fill(words)
             expect(names.first).to_have_text(title)
-        query.fill("Romance of the Three Kingdoms")
+        query.fill("radio and screen credits")
         expect(entries).to_have_count(0)
         # A name from inside a sheet carries over to the search.
         query.fill("Barad-dûr")
@@ -285,12 +285,20 @@ def check(browser, source, width):
         # Every study opens at its own place, also from a work it covers.
         plate = page.frame_locator("#workPlate")
         for entry in [e for e in library if "study" in e["kinds"] and e["works"]]:
-            for work, *_ in entry["works"]:
+            for work, _, *section in entry["works"]:
                 visit("#work/" + work)
                 page.wait_for_function("() => !/^#work/.test(location.hash)")
+                address = "study/" + entry["id"] + ("?at=" + work if section else "")
                 if not fragment().startswith("study/"):
-                    continue  # An atlas sheet comes before a section of a study.
+                    # A sheet or Bible book takes precedence. Keep the study accessible.
+                    if work == "bible-act":
+                        bible = page if site else page.frame_locator("#bibleDialog iframe")
+                        expect(bible.locator("#reference")).to_contain_text("Acts 1:1", timeout=20000)
+                    else:
+                        expect(get("main")).to_be_visible()
+                    visit("#" + address)
                 expect(plate.locator("h1")).to_be_visible()
+                assert fragment() == address, fragment()
                 get("#workPlateClose").click()
                 expect(get("#workPlateDialog")).to_be_hidden()
                 assert fragment() == ""
@@ -325,7 +333,7 @@ def check(browser, source, width):
         get("#workClose").click()
         if not get("#query").is_visible():
             page.keyboard.press("Control+k")
-        get("#query").fill("Tale of Genji")
+        get("#query").fill("radio and screen credits")
         page.wait_for_timeout(400)
         expect(get("#matches .hit-kind").filter(has_text=re.compile("^(Work|Figure|Study)$"))).to_have_count(0)
         get("#finder .close").click()
@@ -349,11 +357,11 @@ def check(browser, source, width):
         expect(bible.locator("#reference")).to_contain_text("Tobias 1:1", timeout=20000)
 
         # A work without a visual says so, once, and points to its notes.
-        visit("#work/romance-of-the-three-kingdoms?view=atlas")
+        visit("#work/kay-editorial-radio-and-screen-credits?view=atlas")
         expect(notice).to_contain_text("has no visual in the library")
-        expect(notice.locator("b")).to_contain_text("Three Kingdoms")
+        expect(notice.locator("b")).to_contain_text("radio and screen credits")
         expect(notice.locator("a")).to_have_attribute("href", re.compile(
-            r"^https://github\.com/spincyc/mythograph/blob/main/docs/readings/asia\.md#reading-\d{3}$"))
+            r"^https://github\.com/spincyc/mythograph/blob/main/docs/readings/kayextras\.md#reading-406$"))
         assert fragment() == ""
         fits()
         notice.locator("button").click()
@@ -366,8 +374,8 @@ def check(browser, source, width):
             expect(reader).to_be_hidden()
             assert fragment() == "", old
         # The same journeys work without loading the page again.
-        page.evaluate("location.hash = '#work/tale-of-genji'")
-        expect(notice).to_contain_text("The Tale of Genji")
+        page.evaluate("location.hash = '#work/kay-editorial-radio-and-screen-credits'")
+        expect(notice).to_contain_text("Guy Gavriel Kay’s editorial, radio and screen credits")
         page.evaluate("location.hash = '#work/the-moonstone'")
         page.wait_for_function("() => _MR.data?.id === 'the-moonstone' && location.hash === '#the-moonstone'")
         page.evaluate("location.hash = '#work/hamlet'")
