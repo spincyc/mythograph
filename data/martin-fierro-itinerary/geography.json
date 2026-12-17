@@ -1,0 +1,449 @@
+{
+  "chart": "diagram",
+  "note": "Fierro rides out with Cruz and back with a woman who has survived captivity. The first panel measures the service Fierro recalls. A step in the next two panels advances one scene or report. The two estancias may be different places. Fierro’s song includes racist abuse and violence against Black and Indigenous people.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/14765/pg14765.txt",
+    "https://www.gutenberg.org/cache/epub/15066/pg15066.txt"
+  ],
+  "archetype": "itinerary",
+  "kicker": "José Hernández · Martín Fierro",
+  "edition": "El Gaucho · 1872   /   La Vuelta · 1879",
+  "subtitle": "Cruz goes out. A woman returns.",
+  "spec": {
+    "title": "Who rides back with Fierro?",
+    "work": "Martín Fierro",
+    "ordinate": "stop-sequence",
+    "colophon": "Only the first panel measures years. Read the other two by scene. The slopes give no speed.",
+    "notes": [
+      "El Gaucho III and VI · Six months promised, three years away.",
+      "La Vuelta II and X · Cruz rides out with Fierro. A woman rides back with him."
+    ],
+    "stations": [
+      {
+        "id": "line",
+        "name": "The frontier",
+        "sublabel": "Service",
+        "note": "Fierro gives the judge’s promised term in III. In La Vuelta XI he counts three years of frontier service.",
+        "row": 1
+      },
+      {
+        "id": "rancho",
+        "name": "The rancho",
+        "sublabel": "One ruin",
+        "note": "Fierro deserts and comes home after three years. The ruin in VI, stanza 169, is the one he named in III.",
+        "row": 2
+      },
+      {
+        "id": "start",
+        "name": "An estancia",
+        "sublabel": "Horses",
+        "note": "The two friends drive off a herd. The return journey also ends at an estancia. They may be different places.",
+        "row": 3
+      },
+      {
+        "id": "border",
+        "name": "The crossing",
+        "sublabel": "Two voices",
+        "note": "The first narrator leaves the riders’ fate open. Fierro resumes the story in La Vuelta.",
+        "row": 4
+      },
+      {
+        "id": "sight",
+        "name": "Last settlements",
+        "sublabel": "Seen behind them",
+        "note": "Cruz asks Fierro to look back after they have crossed the frontier.",
+        "row": 5
+      },
+      {
+        "id": "tents",
+        "name": "First tents",
+        "sublabel": "The two separated",
+        "note": "Fierro recalls at least about two years apart from Cruz. These fall within the five beyond the frontier.",
+        "row": 6
+      },
+      {
+        "id": "escape",
+        "name": "Open country",
+        "sublabel": "A horse offered",
+        "note": "Fierro gives his mount to the woman and takes the dead man’s horse.",
+        "row": 7
+      },
+      {
+        "id": "end",
+        "name": "An estancia again",
+        "sublabel": "A farewell",
+        "note": "In La Vuelta X the two part here. The ensuing search for the children belongs to XI.",
+        "row": 8
+      },
+      {
+        "id": "race",
+        "name": "The races",
+        "sublabel": "Two sons",
+        "note": "Of all his children Fierro has found just two. They are tending racehorses when they hear his name. They come forward to identify themselves, though they fail to recognise his face.",
+        "row": 9
+      },
+      {
+        "id": "singers",
+        "name": "The gathering",
+        "sublabel": "A singer appears",
+        "note": "Picardía already knew how the sergeant had defended a man against a patrol. What his inquiries revealed was that Sergeant Cruz was his father.",
+        "row": 10
+      },
+      {
+        "id": "stream",
+        "name": "The stream",
+        "sublabel": "Three listeners",
+        "note": "The listeners intervene before a fight breaks out. Fierro and the young men ride to a stream, unsaddle their horses and sit in a circle.",
+        "row": 11
+      }
+    ],
+    "travelers": [
+      { "id": "alone", "name": "Fierro", "color": "#9b3828" },
+      { "id": "outward", "name": "With Cruz", "color": "#275f71" },
+      { "id": "inward", "name": "With the woman", "color": "#94602b" },
+      { "id": "family", "name": "With the sons", "color": "#326247" }
+    ],
+    "panels": [
+      { "id": "levy", "label": "Frontier service", "unit": "year", "min": 0, "max": 3 },
+      { "id": "out", "label": "Beyond the line", "unit": "step", "min": 1, "max": 6 },
+      { "id": "back", "label": "The return", "unit": "step", "min": 1, "max": 7 }
+    ],
+    "samples": [
+      {
+        "id": "service",
+        "travelerId": "alone",
+        "stationId": "line",
+        "panelId": "levy",
+        "clock": "Frontier service",
+        "unit": "year",
+        "position": 0,
+        "kind": "dwell",
+        "label": "Three years",
+        "evidence": "primary",
+        "order": 1,
+        "locator": "El Gaucho III · L604–640, VI · L1456–1491 and La Vuelta XI · L2421–2436",
+        "refs": [0, 1],
+        "books": ["El Gaucho Martín Fierro", "La Vuelta de Martín Fierro"],
+        "note": "The judge promises relief in six months. Fierro recalls three years at the frontier. His reckoning covers service throughout the region.",
+        "end": 3
+      },
+      {
+        "id": "return",
+        "travelerId": "alone",
+        "stationId": "rancho",
+        "panelId": "levy",
+        "clock": "Frontier service",
+        "unit": "year",
+        "position": 3,
+        "kind": "arrival",
+        "label": "The ruin",
+        "evidence": "primary",
+        "order": 2,
+        "locator": "El Gaucho VI · L1456–1491",
+        "refs": [0],
+        "books": ["El Gaucho Martín Fierro"],
+        "note": "Fierro deserts and comes home after three years. The ruin in VI, stanza 169, is the one he named in III."
+      },
+      {
+        "id": "horses",
+        "travelerId": "outward",
+        "stationId": "start",
+        "panelId": "out",
+        "clock": "Beyond the line",
+        "unit": "step",
+        "position": 1,
+        "kind": "departure",
+        "label": "The herd",
+        "evidence": "primary",
+        "order": 3,
+        "locator": "El Gaucho XIII · L3227–3248",
+        "refs": [0],
+        "books": ["El Gaucho Martín Fierro"],
+        "note": "The closing voice takes the story up in the third person. Fierro and Cruz drive horses ahead of them."
+      },
+      {
+        "id": "passed",
+        "travelerId": "outward",
+        "stationId": "border",
+        "panelId": "out",
+        "clock": "Beyond the line",
+        "unit": "step",
+        "position": 2,
+        "kind": "elapsed",
+        "label": "They cross",
+        "evidence": "primary",
+        "order": 4,
+        "locator": "El Gaucho XIII · L3227–3248",
+        "refs": [0],
+        "books": ["El Gaucho Martín Fierro"],
+        "note": "They have already passed the line when Cruz tells Fierro to look back."
+      },
+      {
+        "id": "behind",
+        "travelerId": "outward",
+        "stationId": "sight",
+        "panelId": "out",
+        "clock": "Beyond the line",
+        "unit": "step",
+        "position": 3,
+        "kind": "sighting",
+        "label": "A look back",
+        "evidence": "primary",
+        "order": 5,
+        "locator": "El Gaucho XIII · L3227–3248",
+        "refs": [0],
+        "books": ["El Gaucho Martín Fierro"],
+        "note": "At dawn Cruz points out the last settlements. Fierro weeps. The narrator leaves the men’s fate open."
+      },
+      {
+        "id": "retold",
+        "travelerId": "outward",
+        "stationId": "border",
+        "panelId": "out",
+        "clock": "Beyond the line",
+        "unit": "step",
+        "position": 4,
+        "kind": "report",
+        "label": "Fierro retells it",
+        "evidence": "primary",
+        "order": 6,
+        "locator": "La Vuelta II · L561–567",
+        "refs": [1],
+        "books": ["La Vuelta de Martín Fierro"],
+        "note": "La Vuelta II resumes the same crossing from within the travelling party."
+      },
+      {
+        "id": "arrive",
+        "travelerId": "outward",
+        "stationId": "tents",
+        "panelId": "out",
+        "clock": "Beyond the line",
+        "unit": "step",
+        "position": 5,
+        "kind": "arrival",
+        "label": "The first tents",
+        "evidence": "primary",
+        "order": 7,
+        "locator": "La Vuelta II · L561–567",
+        "refs": [1],
+        "books": ["La Vuelta de Martín Fierro"],
+        "note": "The first tents Fierro and Cruz reach belong to an Indigenous community. Fierro’s word for desert can obscure the people living there."
+      },
+      {
+        "id": "separate",
+        "travelerId": "outward",
+        "stationId": "tents",
+        "panelId": "out",
+        "clock": "Beyond the line",
+        "unit": "step",
+        "position": 6,
+        "kind": "report",
+        "label": "Two years apart?",
+        "evidence": "primary",
+        "order": 8,
+        "locator": "La Vuelta III · L824–842",
+        "refs": [1],
+        "books": ["La Vuelta de Martín Fierro"],
+        "note": "Fierro recalls at least about two years apart from Cruz. These fall within the five beyond the frontier."
+      },
+      {
+        "id": "mount",
+        "travelerId": "inward",
+        "stationId": "escape",
+        "panelId": "back",
+        "clock": "The return",
+        "unit": "step",
+        "position": 1,
+        "kind": "departure",
+        "label": "An offer",
+        "evidence": "primary",
+        "order": 9,
+        "locator": "La Vuelta X · L2147–2164",
+        "refs": [1],
+        "books": ["La Vuelta de Martín Fierro"],
+        "note": "Fierro offers his own horse to a woman who had been held captive. Their ride back begins without Cruz."
+      },
+      {
+        "id": "part",
+        "travelerId": "inward",
+        "stationId": "end",
+        "panelId": "back",
+        "clock": "The return",
+        "unit": "step",
+        "position": 2,
+        "kind": "arrival",
+        "label": "They part",
+        "evidence": "primary",
+        "order": 10,
+        "locator": "La Vuelta X · L2373–2387",
+        "refs": [1],
+        "books": ["La Vuelta de Martín Fierro"],
+        "note": "Fierro and his companion reach an estancia. He bids her farewell here."
+      },
+      {
+        "id": "name-heard",
+        "travelerId": "family",
+        "stationId": "race",
+        "panelId": "back",
+        "clock": "The return",
+        "unit": "step",
+        "position": 3,
+        "kind": "report",
+        "label": "They hear Fierro",
+        "evidence": "primary",
+        "order": 11,
+        "locator": "La Vuelta XI · L2487–2512",
+        "refs": [1],
+        "books": ["La Vuelta de Martín Fierro"],
+        "note": "Of all his children Fierro has found just two. They are tending racehorses when they hear his name. They come forward to identify themselves, though they fail to recognise his face."
+      },
+      {
+        "id": "stranger",
+        "travelerId": "family",
+        "stationId": "singers",
+        "panelId": "back",
+        "clock": "The return",
+        "unit": "step",
+        "position": 4,
+        "kind": "report",
+        "label": "Picardía",
+        "evidence": "primary",
+        "order": 12,
+        "locator": "La Vuelta XX · L4182–4222",
+        "refs": [1],
+        "books": ["La Vuelta de Martín Fierro"],
+        "note": "In XX, Picardía joins the gathering with Fierro and his sons. The singer has yet to disclose who his father was."
+      },
+      {
+        "id": "answer",
+        "travelerId": "family",
+        "stationId": "singers",
+        "panelId": "back",
+        "clock": "The return",
+        "unit": "step",
+        "position": 5,
+        "kind": "report",
+        "label": "His father’s name",
+        "evidence": "primary",
+        "order": 13,
+        "locator": "La Vuelta XXVI · L5061–5083",
+        "refs": [1],
+        "books": ["La Vuelta de Martín Fierro"],
+        "note": "Picardía already knew how the sergeant had defended a man against a patrol. What his inquiries revealed was that Sergeant Cruz was his father."
+      },
+      {
+        "id": "bank",
+        "travelerId": "family",
+        "stationId": "stream",
+        "panelId": "back",
+        "clock": "The return",
+        "unit": "step",
+        "position": 6,
+        "kind": "arrival",
+        "label": "Four dismount",
+        "evidence": "primary",
+        "order": 14,
+        "locator": "La Vuelta XXXI · L6455–6478",
+        "refs": [1],
+        "books": ["La Vuelta de Martín Fierro"],
+        "note": "The listeners intervene before a fight breaks out. Fierro and the young men ride to a stream, unsaddle their horses and sit in a circle."
+      },
+      {
+        "id": "listeners",
+        "travelerId": "family",
+        "stationId": "stream",
+        "panelId": "back",
+        "clock": "The return",
+        "unit": "step",
+        "position": 7,
+        "kind": "stop",
+        "label": "Fierro advises three",
+        "evidence": "primary",
+        "order": 15,
+        "locator": "La Vuelta XXXI · L6518–6529",
+        "refs": [1],
+        "books": ["La Vuelta de Martín Fierro"],
+        "note": "Fierro’s two sons listen with the son of Cruz. XXXIII gives no destinations when the four separate."
+      }
+    ],
+    "legs": [
+      {
+        "from": "service",
+        "to": "return",
+        "locator": "El Gaucho VI · L1456–1491",
+        "refs": [0],
+        "note": "Fierro deserts and comes home after three years. The ruin in VI, stanza 169, is the one he named in III."
+      },
+      {
+        "from": "horses",
+        "to": "passed",
+        "locator": "El Gaucho XIII · L3227–3248",
+        "refs": [0],
+        "note": "They have already passed the line when Cruz tells Fierro to look back."
+      },
+      {
+        "from": "passed",
+        "to": "behind",
+        "locator": "El Gaucho XIII · L3227–3248",
+        "refs": [0],
+        "note": "At dawn Cruz points out the last settlements. Fierro weeps. The narrator leaves the men’s fate open."
+      },
+      {
+        "from": "behind",
+        "to": "retold",
+        "locator": "La Vuelta II · L561–567",
+        "refs": [1],
+        "note": "La Vuelta II resumes the same crossing from within the travelling party."
+      },
+      {
+        "from": "retold",
+        "to": "arrive",
+        "locator": "La Vuelta II · L561–567",
+        "refs": [1],
+        "note": "The first tents Fierro and Cruz reach belong to an Indigenous community. Fierro’s word for desert can obscure the people living there."
+      },
+      {
+        "from": "arrive",
+        "to": "separate",
+        "locator": "La Vuelta III · L824–842",
+        "refs": [1],
+        "note": "Fierro recalls at least about two years apart from Cruz. These fall within the five beyond the frontier."
+      },
+      {
+        "from": "mount",
+        "to": "part",
+        "locator": "La Vuelta X · L2373–2387",
+        "refs": [1],
+        "note": "Fierro and his companion reach an estancia. He bids her farewell here."
+      },
+      {
+        "from": "name-heard",
+        "to": "stranger",
+        "locator": "La Vuelta XX · L4182–4222",
+        "refs": [1],
+        "note": "In XX, Picardía joins the gathering with Fierro and his sons. The singer has yet to disclose who his father was."
+      },
+      {
+        "from": "stranger",
+        "to": "answer",
+        "locator": "La Vuelta XXVI · L5061–5083",
+        "refs": [1],
+        "note": "Picardía already knew how the sergeant had defended a man against a patrol. What his inquiries revealed was that Sergeant Cruz was his father."
+      },
+      {
+        "from": "answer",
+        "to": "bank",
+        "locator": "La Vuelta XXXI · L6455–6478",
+        "refs": [1],
+        "note": "The listeners intervene before a fight breaks out. Fierro and the young men ride to a stream, unsaddle their horses and sit in a circle."
+      },
+      {
+        "from": "bank",
+        "to": "listeners",
+        "locator": "La Vuelta XXXI · L6518–6529",
+        "refs": [1],
+        "note": "Fierro’s two sons listen with the son of Cruz. XXXIII gives no destinations when the four separate."
+      }
+    ]
+  }
+}
