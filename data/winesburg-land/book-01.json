@@ -1,0 +1,190 @@
+{
+  "title": "Winesburg, Ohio",
+  "sources": ["https://www.gutenberg.org/cache/epub/416/pg416.txt"],
+  "limits": "Lines count from the header of Project Gutenberg 416. The winter walks follow the two stories. The town is schematic. Only Kate’s turn east at the barn fixes a bearing. Buildings, street lengths and the form of Wine Creek are imagined. George visits the pond in the morning. Sucker Road leads there, but the story leaves Kate’s path back to Main Street open.",
+  "routes": [
+    {
+      "name": "Curtis Hartman",
+      "note": "The Strength of God · While Kate is out Hartman waits in the tower. Her prayer sends him running to George.",
+      "major": true,
+      "tint": "#b1392c",
+      "refs": [0],
+      "stops": ["Church", "Eagle office"],
+      "visits": [
+        {
+          "id": "hartman/tower",
+          "place": "Church",
+          "label": "The tower window",
+          "locator": "The Strength of God · ll. 4215–4222 / The Strength of God · ll. 4250–4260",
+          "refs": [0],
+          "note": "The room next door stays dark for hours. When the lamp comes on, Hartman sees Kate weep and pray.",
+          "links": [
+            { "label": "What he sees", "hash": "#winesburg?item=prayer" }
+          ]
+        },
+        {
+          "id": "hartman/door",
+          "place": "Eagle office",
+          "label": "The bleeding fist",
+          "locator": "The Strength of God · ll. 4262–4286 / The Teacher · ll. 4540–4544",
+          "refs": [0],
+          "note": "Hartman runs in and declares that Kate carries a message from God. The Teacher returns to this entrance after Kate has left.",
+          "links": [
+            { "label": "One visit", "hash": "#winesburg?item=one-visit" },
+            { "label": "The second telling", "hash": "#winesburg-timeline?event=replay" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "George Willard in the morning",
+      "note": "The Teacher · Before the heavy snow George walks past the pond. He thinks about an earlier visit to Kate.",
+      "major": true,
+      "tint": "#146884",
+      "refs": [0],
+      "stops": ["Waterworks Pond", "Beech grove"],
+      "visits": [
+        {
+          "id": "george/pond",
+          "place": "Waterworks Pond",
+          "label": "Skates in his pocket",
+          "locator": "The Teacher · ll. 4307–4315",
+          "refs": [0],
+          "note": "George walks up after the morning train passes. He goes on without skating.",
+          "links": [
+            { "label": "Back to morning", "hash": "#winesburg-timeline?event=walk" }
+          ]
+        },
+        {
+          "id": "george/fire",
+          "place": "Beech grove",
+          "label": "A fire by a log",
+          "locator": "The Teacher · ll. 4311–4324",
+          "refs": [0],
+          "note": "He follows Wine Creek and stops to build a fire. He thinks Kate may be in love with him.",
+          "links": [
+            { "label": "What he remembers", "hash": "#winesburg-timeline?event=book" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kate Swift",
+      "note": "The Teacher · Follow the walk after ten. The story leaves the road to recall Kate’s lessons, then finds her on Main Street.",
+      "major": true,
+      "tint": "#ab6424",
+      "refs": [0],
+      "stops": [
+        "Kate’s house", "Hay scales", "Trunion Pike", "Ned Winters’ barn", "Gospel Hill", "Sucker Road",
+        "Main Street", "Eagle office"
+      ],
+      "visits": [
+        {
+          "id": "kate/home",
+          "place": "Kate’s house",
+          "label": "Into the snow",
+          "locator": "The Teacher · ll. 4378–4395 / The Strength of God · ll. 4079–4083",
+          "refs": [0],
+          "note": "Kate takes a cloak and goes out. George is at the printshop. Hartman waits in the church beside Kate’s house.",
+          "links": [
+            { "label": "Three awake", "hash": "#winesburg-timeline?event=three" }
+          ]
+        },
+        {
+          "id": "kate/scales",
+          "place": "Hay scales",
+          "label": "The feed barn",
+          "locator": "The Teacher · ll. 4409–4414",
+          "refs": [0],
+          "note": "At the end of her street Kate crosses the hay scales in front of a feed barn."
+        },
+        {
+          "id": "kate/pike",
+          "place": "Trunion Pike",
+          "label": "Out on the pike",
+          "locator": "The Teacher · ll. 4411–4414",
+          "refs": [0],
+          "note": "The scales bring her onto Trunion Pike."
+        },
+        {
+          "id": "kate/barn",
+          "place": "Ned Winters’ barn",
+          "label": "The turn east",
+          "locator": "The Teacher · ll. 4413–4415",
+          "refs": [0],
+          "note": "She follows the pike as far as Ned Winters’ barn and turns east."
+        },
+        {
+          "id": "kate/hill",
+          "place": "Gospel Hill",
+          "label": "Frame houses",
+          "locator": "The Teacher · ll. 4414–4417",
+          "refs": [0],
+          "note": "Low frame houses line the street leading over the hill.",
+          "links": [
+            { "label": "On the hill", "hash": "#winesburg-timeline?event=hill" }
+          ]
+        },
+        {
+          "id": "kate/road",
+          "place": "Sucker Road",
+          "label": "Toward the pond",
+          "locator": "The Teacher · ll. 4414–4418",
+          "refs": [0],
+          "note": "The street leads into Sucker Road. The road goes past the chicken farm to the pond. How far Kate follows it stays open."
+        },
+        {
+          "id": "kate/main",
+          "place": "Main Street",
+          "label": "Light on the snow",
+          "locator": "The Teacher · ll. 4505–4521",
+          "refs": [0],
+          "note": "After memories of teaching and of George, the story finds Kate on Main Street. She sees lamplight on the snow."
+        },
+        {
+          "id": "kate/office",
+          "place": "Eagle office",
+          "label": "Beside the stove",
+          "locator": "The Teacher · ll. 4505–4521 / The Teacher · ll. 4530–4538",
+          "refs": [0],
+          "note": "Kate comes in from the cold and talks with George for an hour. When she runs out, he is alone.",
+          "links": [
+            { "label": "Kate’s fists", "hash": "#winesburg?item=fists" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "George Willard at night",
+      "note": "The Teacher · After Hartman’s visit George locks the office and goes home. The text gives no street names on his way back.",
+      "major": true,
+      "tint": "#376641",
+      "refs": [0],
+      "stops": ["Eagle office", "New Willard House"],
+      "visits": [
+        {
+          "id": "george/lamp",
+          "place": "Eagle office",
+          "label": "The lamp goes out",
+          "locator": "The Teacher · ll. 4540–4544 / The Teacher · ll. 4547–4565",
+          "refs": [0],
+          "note": "The minister’s announcement leaves George bewildered. He puts out the lamp by the window and locks the door.",
+          "links": [
+            { "label": "What George hears", "hash": "#winesburg?item=george" }
+          ]
+        },
+        {
+          "id": "george/room",
+          "place": "New Willard House",
+          "label": "The last to sleep",
+          "locator": "The Teacher · ll. 4331–4334 / The Teacher · ll. 4547–4565",
+          "refs": [0],
+          "note": "Upstairs in the hotel, George lies awake hearing the minister’s words. At four he is still trying to understand Kate.",
+          "links": [
+            { "label": "At four", "hash": "#winesburg-timeline?event=four" }
+          ]
+        }
+      ]
+    }
+  ]
+}
