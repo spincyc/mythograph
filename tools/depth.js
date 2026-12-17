@@ -13,6 +13,9 @@ const read = file => JSON.parse(fs.readFileSync(file, "utf8"));
 const length = a => a?.length || 0;
 const distinct = a => [...new Set(a)];
 const summaryKeys = ["routes", "stops", "events", "spec", "relief", "sources"];
+// Lower decile of each graph dimension in the original 28 genealogies.
+// This is the compact-graph alternative to the 28 KiB floor.
+const graph = { nodes: 24, unions: 3, houses: 4, edges: 11 };
 // The compiler checks types and references. Require the content layers of
 // each analytical form as well, even when a schema permits an empty array.
 const layers = {
@@ -86,7 +89,10 @@ function floors(chart, m) {
     case "land": return m.survey ? { routes: 8, stops: 60, passages: 30, sources: 5 }
       : { routes: 8, stops: 40, passages: 18, sources: 5, relief: 6, coastVertices: 5 };
     case "timeline": return { events: 28, [chart === "timeline:braid" ? "strands" : "tracks"]: 3, links: 4, routesOrStops: [5, 40], sources: 6 };
-    case "genealogy": return { routes: 4, stops: 20, sources: 6, dirBytes: 28 * 1024 };
+    case "genealogy": {
+      const compact = m?.dirBytes < 28 * 1024 && Object.entries(graph).every(([k, n]) => m[k] >= n);
+      return { routes: 4, stops: 20, sources: 6, ...(compact ? graph : { dirBytes: 28 * 1024 }) };
+    }
     case "elevation": return { structures: 350, routes: 6, stops: 30, passages: 15, sources: 5 };
     case "stars": return { routes: 10, stops: 45, passages: 15, sources: 6 };
     case "diagram:board": return { spec: 50, sources: 4 };

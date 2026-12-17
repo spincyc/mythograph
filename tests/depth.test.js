@@ -45,6 +45,15 @@ test("every family floor counts, including the layers inside analytical diagrams
     ["layers.stations: 3 < 4", "layers.samples: 0 < 1"]);
 });
 
+test("a compact genealogy must match the original lower decile on every graph dimension", () => {
+  const rows = reference.sheets.filter(s => s.chart === "genealogy");
+  const graph = Object.fromEntries(["nodes", "unions", "houses", "edges"].map(k =>
+    [k, pct(rows.map(s => s.metrics[k]), 0.1)]));
+  const metrics = { dirBytes: 27000, ...graph };
+  assert.deepEqual(floors("genealogy", metrics), { routes: 4, stops: 20, sources: 6, ...graph });
+  assert.equal(floors("genealogy", { ...metrics, unions: graph.unions - 1 }).dirBytes, 28672);
+});
+
 test("citation exclusions respect DNS boundaries, paths and primary author posts", () => {
   assert.equal(weakDomain("https://www.Goodreads.com./en/book%2Fshow/23"), "goodreads.com/book/show/");
   assert.equal(weakDomain("https://www.goodreads.com/author_blog_posts/123"), null);
