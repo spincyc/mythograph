@@ -701,6 +701,8 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
     "book-1-darien.json#/routes/4/stops/5": "book-1-darien.json#/routes/4/stops/3",
     "exp-02.json#/routes/19/stops/2": "exp-02.json#/routes/18/stops/2",
     "md-01.json#/routes/1/stops/10": "md-01.json#/routes/1/stops/7",
+    // Flicker now sets out from Reliant City, so the trail is his second stop.
+    "tale-04.json#/routes/0/stops/0": "tale-04.json#/routes/0/stops/1",
   };
   const places = rules.filter(r => r.kind === "must_be_co_located" && r.register === "places.json");
   assert.equal(places.length, 74);
@@ -747,6 +749,14 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       assert.deepEqual([doc.stops[0], shasta.stops[0]], [house, house]);
       assert.equal(doc.stops[1], r.place);
       assert.ok(!shasta.stops.includes(r.place));
+      continue;
+    }
+    if (r.id === "red-rising.must_be_co_located.3") {
+      // No source places an approach at Caliban. Both fleets arrive from orbit.
+      const orbit = "Above Mercury";
+      const [darrow, orion] = require("../data/red-rising-mercury/books/mercury-04.json").routes;
+      assert.ok(gazetteer.estimates[orbit]);
+      assert.deepEqual([darrow.stops[0], orion.stops[0]], [orbit, orbit]);
       continue;
     }
     const stops = r.operands.map(operand => {

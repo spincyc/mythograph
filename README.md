@@ -64,7 +64,7 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **62 literary and screen collections** contain **232 sheets** with 1,531 named regions and zones. Explore the 83 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
+The **62 literary and screen collections** contain **232 sheets** with 1,535 named regions and zones. Explore the 83 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
 
 The atlas sheets contain **318 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 709 local records, including 383 geographical selections, 300 timeline selections and 26 genealogy guides. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
@@ -81,7 +81,7 @@ The atlas sheets contain **318 distinct selections** across books, parts, season
 | [The Faithful and the Fallen & Of Blood and Bone](data/banished/map.json) | Land | 7 | 24 | 509 | 109 | 112 | 1,602 |
 | [Malazan world](data/malazan/map.json) | Land | 23 | 27 | 1,390 | 221 | 558 | 4,254 |
 | [Malazan · Kurald Galain](data/kharkanas/map.json) | Land | 2 | 10 | 116 | 17 | 38 | 381 |
-| [Malazan · Bauchelain and Korbal Broach](data/necromancers/map.json) | Land | 7 | 6 | 128 | 16 | 37 | 405 |
+| [Malazan · Bauchelain and Korbal Broach](data/necromancers/map.json) | Elevation | 7 | 7 | 147 | 16 | 23 | 465 |
 | [The Black Company](data/black-company/map.json) | Land | 10 | 12 | 146 | 18 | 7 | 477 |
 | [The Second Apocalypse](data/second-apocalypse/map.json) | Land | 7 | 18 | 188 | 31 | 11 | 621 |
 | [The Chronicles of Thomas Covenant](data/covenant/map.json) | Land | 10 | 19 | 211 | 29 | 15 | 693 |
@@ -106,12 +106,12 @@ The atlas sheets contain **318 distinct selections** across books, parts, season
 | [The Dying Earth · Ascolais & The Overworld](data/dying-earth/map.json) | Land | 4 | 11 | 72 | 19 | 15 | 252 |
 | [The Solar Cycle · Urth](data/urth/map.json) | Land | 5 | 10 | 162 | 33 | 91 | 519 |
 | [The Solar Cycle · The Whorl](data/solar-whorl/map.json) | Elevation (Cutaway) | 5 | 8 | 86 | 15 | 17 | 285 |
-| [The Solar Cycle · Blue & Green](data/solar-blue-green/map.json) | Land (Twin Worlds) | 3 | 7 | 50 | 11 | 13 | 174 |
+| [The Solar Cycle · Blue & Green](data/solar-blue-green/map.json) | Land (Twin Worlds) | 3 | 7 | 59 | 12 | 18 | 201 |
 | [The Sun Eater · The Settled Galaxy](data/sun-eater/map.json) | Star Chart | 7 | 24 | 233 | 53 | 112 | 774 |
 | [The Sun Eater · Emesh](data/sun-eater-emesh/map.json) | Land (Planetary) | 1 | 4 | 34 | 9 | 3 | 117 |
 | [The Sun Eater · Worlds of the Imperium](data/sun-eater-worlds/map.json) | Land (6-Planet Atlas) | 7 | 6 | 106 | 21 | 15 | 339 |
 | [The Broken Earth · The Stillness](data/broken-earth/map.json) | Land | 3 | 10 | 70 | 14 | 5 | 243 |
-| [Dune · Arrakis (Dune)](data/dune-arrakis/map.json) | Land (Polar) | 5 | 10 | 70 | 14 | 15 | 243 |
+| [Dune · Arrakis (Dune)](data/dune-arrakis/map.json) | Land (Polar) | 5 | 12 | 70 | 14 | 20 | 249 |
 | [Dune · The Known Universe](data/dune-imperium/map.json) | Star Chart | 6 | 6 | 84 | 14 | 23 | 273 |
 | [Foundation · The Galactic Empire](data/foundation/map.json) | Star Chart | 7 | 5 | 68 | 13 | 14 | 222 |
 | [Foundation · Trantor](data/foundation-trantor/map.json) | Urban Survey | 6 | 6 | 37 | 7 | 1 | 132 |
@@ -126,7 +126,7 @@ The atlas sheets contain **318 distinct selections** across books, parts, season
 | [The Rifters Trilogy · Pacific Northwest & The Maelstrom](data/rifters/map.json) | Land | 3 | 8 | 36 | 21 | 7 | 135 |
 | [Red Rising · The Solar System](data/red-rising/map.json) | Orbital | 6 | 11 | 210 | 29 | 11 | 666 |
 | [Red Rising · Mars & The Institute](data/red-rising-mars/map.json) | Land (Planetary) | 6 | 7 | 135 | 25 | 18 | 429 |
-| [Red Rising · Mercury (Helios)](data/red-rising-mercury/map.json) | Land (Planetary) | 3 | 6 | 46 | 10 | 1 | 159 |
+| [Red Rising · Mercury (Helios)](data/red-rising-mercury/map.json) | Land (Planetary) | 3 | 6 | 46 | 13 | 7 | 159 |
 | [Dark · Winden](data/dark-winden/map.json) | Urban Survey | 3 | 7 | 21 | 0 | 0 | 87 |
 | [The Iliad · The Troad & The Trojan Plain](data/iliad/map.json) | Land | 4 | 7 | 33 | 1 | 1 | 123 |
 | [The Odyssey · The Mediterranean & The Wine-Dark Sea](data/odyssey/map.json) | Land (Classical) | 4 | 11 | 68 | 9 | 17 | 240 |
@@ -153,7 +153,7 @@ The atlas sheets contain **318 distinct selections** across books, parts, season
 | [Táin Bó Cúailnge · The Cattle-Raid of Cooley](data/tain/map.json) | Land | 1 | 4 | 12 | 7 | 0 | 51 |
 | [Treasure Island · Flint’s Island](data/treasure-island/map.json) | Land | 1 | 4 | 9 | 3 | 0 | 42 |
 | [Sherlock Holmes · Sherlock Holmes’s London](data/sherlock-holmes/map.json) | Urban Survey | 9 | 4 | 54 | 15 | 0 | 177 |
-| **Total** |  | **383** | **851** | **8,564** | **1,549** | **1,862** | **28,494** |
+| **Total** |  | **383** | **854** | **8,592** | **1,553** | **1,864** | **28,587** |
 
 <!-- /guide -->
 
@@ -164,7 +164,7 @@ The geographic table counts each book, season, part or overview once per map. A 
 <!-- guide companions -->
 
 - **Analytical diagrams** use 14 [visual forms](docs/representations.md#analytical-diagrams) in Folio, Obsidian and Ink. Compare the sound of clocks in *Mrs Dalloway*, the order of witnesses in *Dracula* or the terms of an offer in *The Iliad*.
-- **Genealogies** contain 1081 cards and 629 named forms. Use **People & entities** to trace kinship, adoption, hosts, composites and alternate worlds. A shared name alone cannot establish an identity.
+- **Genealogies** contain 1091 cards and 630 named forms. Use **People & entities** to trace kinship, adoption, hosts, composites and alternate worlds. A shared name alone cannot establish an identity.
 - **Timelines** contain 2,524 events and 641 links. Open **Event index** to find a scene. On narrative plots, switch between **Reading order** and **Story order**. Select **Links** to trace journeys through time, causation and alternate outcomes.
 
 <!-- /guide -->

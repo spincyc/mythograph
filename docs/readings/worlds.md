@@ -124,7 +124,7 @@ Darathama’s note places the birth aboard Demiurge on the return from Danu. The
 <a id="reading-193"></a>
 ### Dune
 
-[Record](../../data/dune-arrakis/books/dune-01.json#L216) · [View](../../data/dune-arrakis/passages.json) · [Wave 41](../../research/verification-v6/worlds.md#dune) · [Wave 42](../../research/verification-v7/worlds.md#dune)
+[Record](../../data/dune-arrakis/books/dune-01.json) · [View](../../data/dune-arrakis/passages.json) · [Wave 41](../../research/verification-v6/worlds.md#dune) · [Wave 42](../../research/verification-v7/worlds.md#dune)
 
 Checks [1 qualify · partial](../../research/verification-v7/worlds.md#dune-1)
 
@@ -154,7 +154,7 @@ Leto’s six stops jump from birth to the sandtrout in Children of Dune. The tim
 <a id="reading-195"></a>
 ### Children of Dune
 
-[Record](../../data/dune-arrakis/books/dune-03.json#L49) · [View](../../data/dune-arrakis/passages.json) · [Wave 41](../../research/verification-v6/worlds.md#dune) · [Wave 42](../../research/verification-v7/worlds.md#dune)
+[Record](../../data/dune-arrakis/books/dune-03.json) · [View](../../data/dune-arrakis/passages.json) · [Wave 41](../../research/verification-v6/worlds.md#dune) · [Wave 42](../../research/verification-v7/worlds.md#dune)
 
 Checks [4](../../research/verification-v6/worlds.md#dune-4)
 
@@ -169,7 +169,7 @@ Leto’s route visits Shuloch once. The shared walk from the Great Bled to Arrak
 <a id="reading-196"></a>
 ### God Emperor of Dune
 
-[Record](../../data/dune-arrakis/books/dune-04.json#L135) · [View](../../data/dune-arrakis/passages.json) · [Wave 41](../../research/verification-v6/worlds.md#dune) · [Wave 42](../../research/verification-v7/worlds.md#dune)
+[Record](../../data/dune-arrakis/books/dune-04.json) · [View](../../data/dune-arrakis/passages.json) · [Wave 41](../../research/verification-v6/worlds.md#dune) · [Wave 42](../../research/verification-v7/worlds.md#dune)
 
 Checks [5 correct · partial](../../research/verification-v7/worlds.md#dune-5)
 
@@ -184,7 +184,7 @@ Siona’s route leads from the Forbidden Forest to the Citadel. That first leg r
 <a id="reading-197"></a>
 ### Heretics of Dune
 
-[Record](../../data/dune-arrakis/books/dune-05.json#L59) · [View](../../data/dune-imperium/books/imperium-05.json) · [Wave 41](../../research/verification-v6/worlds.md#dune) · [Wave 42](../../research/verification-v7/worlds.md#dune)
+[Record](../../data/dune-arrakis/books/dune-05.json) · [View](../../data/dune-imperium/books/imperium-05.json) · [Wave 41](../../research/verification-v6/worlds.md#dune) · [Wave 42](../../research/verification-v7/worlds.md#dune)
 
 Checks [6](../../research/verification-v6/worlds.md#dune-6)
 
@@ -579,7 +579,7 @@ Lyria’s solar route puts Lagalos before Camp 121, yet its note puts the massac
 <a id="reading-231"></a>
 ### Dark Age
 
-[Record](../../data/red-rising-mercury/books/mercury-05.json#L90) · [View](../../atlas/reader/journeys-ui.js) · [Wave 41](../../research/verification-v6/worlds.md#red-rising) · [Wave 42](../../research/verification-v7/worlds.md#red-rising)
+[Record](../../data/red-rising-mercury/books/mercury-05.json) · [View](../../atlas/reader/journeys-ui.js) · [Wave 41](../../research/verification-v6/worlds.md#red-rising) · [Wave 42](../../research/verification-v7/worlds.md#red-rising)
 
 Checks [6 correct · partial](../../research/verification-v7/worlds.md#red-rising-6)
 

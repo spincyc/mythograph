@@ -2,260 +2,180 @@
   "title": "Return to the Whorl",
   "series": "The Book of the Short Sun",
   "sources": [
-    "https://en.wikipedia.org/wiki/Return_to_the_Whorl",
-    "https://en.wikipedia.org/wiki/The_Book_of_the_Short_Sun",
-    "https://www.siriusfiction.com/lexicon.html",
+    "https://us.macmillan.com/books/9780312873646/returntothewhorl",
+    "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=TheBookOfTheShortSun.Names",
+    "https://mbc1955.wordpress.com/2018/09/05/a-lycanthrope-in-wolfs-clothing-gene-wolfes-return-to-the-whorl/",
     "https://www.propagule.co/musings-motes/babbies-horn-s",
+    "https://web.archive.org/web/2015/http://lists.urth.net/pipermail/urth-urth.net/2011-November/thread.html",
     "https://fakegeekboy.wordpress.com/2024/03/18/gene-wolfes-solar-cycle-part-3-a-short-sun-coming-full-circle/",
-    "https://mbc1955.wordpress.com/2018/09/05/a-lycanthrope-in-wolfs-clothing-gene-wolfes-return-to-the-whorl/"
+    "https://urth.net/whorl/archives/v0012/0519.shtml"
   ],
-  "limits": "The journey on Blue continues from Dorp to Lizard and New Viron. The companion Whorl sheet follows the earlier visit recounted in the same volume, between the events on Green and the return to Gaon. Mint receives the travelers in Viron on the Whorl.",
+  "limits": "Only what happens on Blue. The other half of the book, between Horn’s death on Green and the return to Gaon, is on the sheet of the Whorl. Horn’s sons and their wives finish the story.",
   "routes": [
     {
       "name": "Silkhorn",
-      "stops": [
-        "Dorp",
-        "Archipelago",
-        "New Viron",
-        "Mucor's Rock",
-        "Lizard",
-        "New Viron"
+      "stops": ["The Snow Road", "Dorp", "New Viron", "Mucor's Rock", "Lizard", "New Viron", "Toward Pajarocu"],
+      "visits": [
+        {
+          "id": "home/bandits",
+          "place": "The Snow Road",
+          "label": "Nine bandits",
+          "locator": "Chapter 1",
+          "note": "He beats one to death with his staff. They go on downhill, round the north side of a marsh, and meet four merchants who quarrel.",
+          "refs": [0]
+        },
+        {
+          "id": "home/trial",
+          "place": "Dorp",
+          "label": "The trial at Dorp",
+          "locator": "The chapters in Dorp",
+          "note": "Arrested on one merchant’s charge and lodged in Beroep’s house, he is beaten and tried. Neighbours speak for him in court. When he is condemned the town rises against its judges.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "home/harbour",
+          "place": "New Viron",
+          "label": "New Viron at last",
+          "locator": "After the voyage south",
+          "note": "Wijzer’s boat passes Lizard without landing. Marrow is dead. He has left Horn a yawl, now called Seanettle.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "home/eye",
+          "place": "Mucor's Rock",
+          "label": "Maytera Marble’s eye",
+          "locator": "The yawl’s first voyage",
+          "note": "He fits the eye her daughter Olivine gave him on the Whorl.",
+          "refs": [2]
+        },
+        {
+          "id": "home/beach",
+          "place": "Lizard",
+          "label": "Nettle on the beach",
+          "locator": "The end of his own account",
+          "note": "He comes home. While Nettle sleeps he finds Jahlee feeding on her, and kills her.",
+          "refs": [2]
+        },
+        {
+          "id": "home/wedding",
+          "place": "New Viron",
+          "label": "The wedding",
+          "locator": "Told by Hoof, Hide, Daisy and Vadsig",
+          "note": "Hide marries Vadsig, and the inhumi attack in great numbers. Afterwards he talks with Remora in the priest’s garden.",
+          "refs": [2, 5]
+        },
+        {
+          "id": "home/west",
+          "place": "Toward Pajarocu",
+          "label": "West again",
+          "locator": "The last pages",
+          "note": "With Nettle, Seawrack and Maytera Marble he sails for Pajarocu to look for a lander.",
+          "refs": [2, 5]
+        }
       ],
-      "note": "Escapes Dorp, reaches New Viron, and sails to Mucor’s Rock before the reunion with Nettle on Lizard. The family narrates the later wedding siege in New Viron and the party’s departure for the Whorl.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "time": "Dorp escape, New Viron defense & departure for the Whorl"
+      "note": "The way home runs through snow, a courtroom and the sea. He has kept Horn’s promise as far as he can, and leaves again.",
+      "refs": [0, 2, 5]
     },
     {
       "name": "Oreb",
-      "stops": [
-        "Dorp",
-        "Archipelago",
-        "Mucor's Rock",
-        "New Viron",
-        "Lizard",
-        "New Viron"
-      ],
-      "note": "Flies with Silkhorn's sloop north from Dorp through the Archipelago to New Viron and Lizard Island, then joins Silk, Nettle, Seawrack, and Marble for the final return to the Whorl.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "Dorp escape, homecoming & Hide's wedding"
+      "stops": ["The Snow Road", "Dorp", "Lizard", "Dorp", "New Viron", "Toward Pajarocu"],
+      "note": "He scouts for the sea, and from Dorp flies to Nettle and back with news.",
+      "refs": [0, 2]
     },
     {
       "name": "Babbie",
-      "stops": [
-        "Dorp",
-        "Archipelago",
-        "New Viron",
-        "Lizard"
-      ],
-      "note": "The eight-legged hus returns north with Silkhorn from Dorp across Blue's Waters to New Viron and Lizard.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "Dorp escape & homecoming to Lizard"
+      "stops": ["Dorp", "New Viron"],
+      "note": "He finds the narrator in Dorp. The writers disagree about where he goes at the end.",
+      "refs": [3, 4, 6]
     },
     {
       "name": "Jahlee",
-      "stops": [
-        "Dorp",
-        "Archipelago",
-        "New Viron",
-        "Mucor's Rock",
-        "Lizard"
-      ],
-      "note": "After New Viron she sails with the narrator, Hide and Vadsig to Mucor’s Rock. On Lizard the narrator finds her feeding on Nettle. Jahlee dies there before the wedding.",
-      "refs": [
-        0,
-        1,
-        2,
-        5
-      ],
-      "time": "Dorp escape to Lizard Island"
+      "stops": ["The Snow Road", "Dorp", "New Viron", "Mucor's Rock", "Lizard"],
+      "note": "She frees the party from the bandits and is lodged apart in Dorp. On Lizard she feeds on Nettle and means to kill her.",
+      "refs": [0, 2]
     },
     {
       "name": "Hide",
-      "stops": [
-        "Dorp",
-        "Archipelago",
-        "New Viron",
-        "Lizard",
-        "New Viron"
-      ],
-      "note": "Aids the escape from Dorp, participates in dream-travel with Silkhorn, and weds Vadsig in New Viron amid an inhumi siege.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "Dorp escape & wedding in New Viron"
+      "stops": ["The Snow Road", "Dorp", "New Viron", "Mucor's Rock", "Lizard", "New Viron"],
+      "note": "Put on trial in Dorp, he wins Vadsig there and marries her at home.",
+      "refs": [0, 2]
+    },
+    {
+      "name": "Vadsig",
+      "stops": ["Dorp", "New Viron", "Mucor's Rock", "Lizard", "New Viron"],
+      "note": "The servant in Beroep’s house shows the narrator where Jahlee is lodged, and later sails away with Hide.",
+      "refs": [1, 2]
     },
     {
       "name": "Hoof",
-      "stops": [
-        "Lizard",
-        "New Viron",
-        "Lizard"
-      ],
-      "note": "Weds Daisy, fights beside his family at New Viron, and co-compiles the final Solar Cycle manuscript.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "Weddings, New Viron defense & final manuscript"
+      "stops": ["Dorp", "Lizard", "New Viron"],
+      "note": "The other twin has been looking for his father and turns up in Dorp. He goes home ahead of him, and later writes part of the book.",
+      "refs": [2, 5]
     },
     {
       "name": "Nettle",
-      "stops": [
-        "Lizard",
-        "New Viron",
-        "Lizard"
-      ],
-      "note": "Reunites with the narrator on Lizard, where Jahlee attacks her. The family continues the account after Jahlee’s death. Nettle later joins Silk, Seawrack, Marble and Oreb to return to the Whorl.",
-      "refs": [
-        0,
-        1,
-        5
-      ],
-      "time": "Lizard reunion, Hide’s wedding and departure for the Whorl"
+      "stops": ["Lizard", "New Viron", "Toward Pajarocu"],
+      "note": "She meets the stranger on the beach and takes him for her husband. At the end she leaves with him.",
+      "refs": [2, 5]
     },
     {
       "name": "Seawrack",
-      "stops": [
-        "New Viron",
-        "Lizard",
-        "New Viron"
-      ],
-      "note": "Resides in New Viron, stands with Silkhorn's household during the wedding siege, visits Lizard, and embarks with Silk, Nettle, Marble, and Oreb for the Whorl at the close of the cycle.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "New Viron wedding defense & Lizard"
+      "stops": ["New Viron", "Toward Pajarocu"],
+      "note": "She is waiting in the boat.",
+      "refs": [2, 5]
     },
     {
       "name": "Maytera Marble",
-      "stops": [
-        "Mucor's Rock",
-        "New Viron"
-      ],
-      "note": "Emerges from Mucor's Rock to reconnect with the colonists in New Viron and joins Silk, Nettle, Seawrack, and Oreb on the final voyage back to the Whorl to repair Mainframe and rejoin Olivine.",
-      "refs": [
-        0,
-        2
-      ],
-      "time": "Climax at New Viron · return from Mucor's Rock"
+      "stops": ["Mucor's Rock", "Lizard", "New Viron", "Toward Pajarocu"],
+      "note": "She can see again, and goes to find her daughter.",
+      "refs": [2, 5]
     },
+    { "name": "Mucor", "stops": ["Mucor's Rock"], "note": "At the rock when the yawl comes.", "refs": [2] },
     {
-      "name": "Mucor",
-      "stops": [
-        "Mucor's Rock",
-        "New Viron"
-      ],
-      "note": "Aids Silkhorn from Mucor's Rock and New Viron while bridging distances across Blue and the departing Whorl.",
-      "refs": [
-        0,
-        2
-      ],
-      "time": "Climax at New Viron · Mucor's Rock to New Viron"
+      "name": "Wijzer",
+      "stops": ["Dorp", "New Viron"],
+      "note": "The trader who drew the map years before lodges Jahlee and then carries them all south.",
+      "refs": [2]
     },
     {
       "name": "Patera Remora",
-      "stops": [
-        "New Viron"
-      ],
-      "note": "Prolocutor of New Viron who officiates and helps steady the city during the inhumi attack.",
-      "refs": [
-        0,
-        2
-      ],
-      "time": "Hide's wedding & inhumi siege in New Viron"
+      "stops": ["New Viron"],
+      "note": "The old priest talks with the narrator in his garden after the wedding.",
+      "refs": [2, 3]
     },
     {
-      "name": "Sinew",
-      "stops": [
-        "Sinew's Camp"
-      ],
-      "note": "Remains on Green with his wife Bala at their jungle settlement far from Blue's Waters.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "Concurrent with homecoming · Green"
+      "name": "Gyrfalcon",
+      "stops": ["New Viron"],
+      "note": "Now master of the town. He takes the seed corn, and his guards save the wedding party.",
+      "refs": [1, 2]
     },
     {
-      "name": "Homeward Sloop",
-      "stops": [
-        "Dorp",
-        "Archipelago",
-        "New Viron"
-      ],
-      "note": "Silkhorn, Oreb, Babbie, Jahlee, and Hide flee Dorp's harbor and sail north through the Archipelago to New Viron.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "Escape from Dorp to New Viron",
-      "members": [
-        "Silkhorn",
-        "Oreb",
-        "Babbie",
-        "Jahlee",
-        "Hide"
-      ]
+      "name": "Wijzer's Boat",
+      "stops": ["Dorp", "New Viron"],
+      "note": "The voyage south, past Lizard without a landing.",
+      "refs": [2],
+      "members": ["Silkhorn", "Hide", "Vadsig", "Jahlee", "Wijzer"]
     },
     {
       "name": "Defenders of Hide's Wedding",
-      "stops": [
-        "New Viron"
-      ],
-      "note": "Silkhorn, Nettle, Hide, Hoof, Seawrack, Oreb, and Prolocutor Remora defend New Viron when inhumi descend upon Hide's wedding.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "Hide's wedding · inhumi siege of New Viron",
-      "members": [
-        "Silkhorn",
-        "Nettle",
-        "Hide",
-        "Hoof",
-        "Seawrack",
-        "Oreb",
-        "Patera Remora"
-      ]
+      "stops": ["New Viron"],
+      "note": "Nearly two hundred inhumi die in the attack on the church.",
+      "refs": [2],
+      "members": ["Silkhorn", "Hide", "Hoof", "Vadsig", "Gyrfalcon"]
     },
     {
       "name": "Final Departure for the Whorl",
-      "stops": [
-        "New Viron",
-        "Lizard",
-        "New Viron"
-      ],
-      "note": "After reuniting at the Lizard paper mill, Silk (having integrated Horn's memory) gathers Nettle, Seawrack, Maytera Marble, and Oreb to return to the Whorl and repair Mainframe, leaving Hoof and Hide to compile the completed Short Sun manuscript.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "Close of the Solar Cycle · Lizard & departure for the Whorl",
-      "members": [
-        "Silkhorn",
-        "Nettle",
-        "Seawrack",
-        "Maytera Marble",
-        "Oreb"
-      ]
+      "stops": ["New Viron", "Toward Pajarocu"],
+      "note": "They hope to find a lander at Pajarocu. The book ends as they sail.",
+      "refs": [2, 5],
+      "members": ["Silkhorn", "Nettle", "Seawrack", "Maytera Marble", "Oreb"]
+    },
+    {
+      "name": "The Journeys in Sleep",
+      "stops": ["Dorp", "The Tower by the Cliffs", "Dorp"],
+      "note": "From the inn, and again while he lies beaten, the narrator goes in sleep to a room above the clouds on Green. Jahlee is there as a woman. The tower stands by high cliffs. Where is not told.",
+      "refs": [2],
+      "members": ["Silkhorn", "Jahlee"]
     }
   ]
 }

@@ -1,12 +1,21 @@
 {
   "title": "Dune",
   "series": "Dune",
-  "limits": "Tracks surface movements on Arrakis from House Atreides's arrival at Arrakeen (10191 AG) through the Harkonnen coup, Paul and Jessica's desert flight, two years among the Fremen and southern Palmaries, and the Battle of Arrakeen (10193 AG). Off-world scenes on Caladan, Giedi Prime, and Kaitain appear on the companion Known Universe chart.",
+  "limits": "From the arrival of House Atreides at Arrakeen to the battle that makes Paul Emperor, about two years later. Scenes on Caladan and Giedi Prime are on the star chart. The novel never places Kynes's testing station or the spot where the storm sets Paul and Jessica down, so both are estimates.",
   "sources": [
     "https://en.wikipedia.org/wiki/Dune_(novel)",
-    "https://dune.fandom.com/wiki/Dune_(novel)",
-    "https://dune.fandom.com/wiki/Arrakis",
-    "https://dune.fandom.com/wiki/Sietch_Tabr"
+    "https://dune.fandom.com/wiki/Paul_Atreides",
+    "https://dune.fandom.com/wiki/Arrakeen",
+    "https://dune.fandom.com/wiki/Sietch_Tabr",
+    "https://dune.fandom.com/wiki/Tuono_Basin",
+    "https://dune.fandom.com/wiki/Cave_of_the_Ridges",
+    "https://dune.fandom.com/wiki/Carthag",
+    "https://dune.fandom.com/wiki/Gurney_Halleck",
+    "https://dune.fandom.com/wiki/Duncan_Idaho",
+    "https://dune.fandom.com/wiki/Chani_Kynes",
+    "https://dune.fandom.com/wiki/Liet-Kynes",
+    "https://elordenmundial.com/mapas-y-graficos/mapa-arrakis-planeta-dune/",
+    "https://en.wikipedia.org/wiki/List_of_Dune_characters"
   ],
   "routes": [
     {
@@ -14,21 +23,23 @@
       "stops": [
         "Arrakeen",
         "Botanical Testing Station",
-        "Deep Desert (Great Bled)",
+        "Landing after the Storm",
         "Tuono Basin",
         "Cave of Ridges",
         "Sietch Tabr",
-        "Palmaries of the South",
-        "Great Flat",
+        "Habbanya Ridge",
+        "Cave of Birds",
         "Shield Wall",
         "Arrakeen"
       ],
-      "note": "Arrives with House Atreides; escapes the Harkonnen coup via Kynes's testing station and a Coriolis storm; kills Jamis in the Cave of Ridges and becomes Muad'Dib at Sietch Tabr; survives the Water of Life in the Deep South; breaches the Shield Wall with Family Atomics and claims the Imperial throne in Arrakeen.",
+      "note": "Comes to Arrakeen with his family and is driven out in the Harkonnen attack. He flies into a sandstorm with his mother, crosses open sand to Tuono Basin, and kills Jamis at the Cave of Ridges. Two years on he leads the desert war, drinks the Water of Life alone in the Cave of Birds, breaks the Shield Wall with his family's atomics and takes Arrakeen.",
       "refs": [
         0,
         1,
-        2,
-        3
+        3,
+        4,
+        5,
+        11
       ],
       "time": "10191–10193 AG"
     },
@@ -37,21 +48,87 @@
       "stops": [
         "Arrakeen",
         "Botanical Testing Station",
-        "Deep Desert (Great Bled)",
+        "Landing after the Storm",
         "Tuono Basin",
         "Cave of Ridges",
         "Sietch Tabr"
       ],
-      "note": "Paul and Jessica's desperate escape from the fall of Arrakeen through Kynes's ecological station and a raging Coriolis storm into Fremen sanctuary.",
+      "note": "How do Paul and Jessica get from Arrakeen to Sietch Tabr? The city falls behind them, the testing station falls, and a storm carries them out over the sand. They walk the rest, until Stilgar's people find them.",
       "refs": [
         0,
-        1,
-        3
+        3,
+        4,
+        5,
+        11
       ],
       "time": "10191 AG",
       "members": [
         "Paul Atreides",
         "Lady Jessica"
+      ],
+      "visits": [
+        {
+          "id": "flight/arrakeen",
+          "place": "Arrakeen",
+          "label": "The city falls",
+          "locator": "Dune, end of Book One",
+          "note": "Dr. Yueh betrays the Duke, but leaves Jessica and Paul the means to live in the desert.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "flight/station",
+          "place": "Botanical Testing Station",
+          "label": "Kynes's station",
+          "locator": "Dune, early Book Two",
+          "note": "Duncan Idaho finds them and brings them here. Sardaukar attack, and he kills nineteen of them before he falls. The novel gives no position, so this is an estimate.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "flight/storm",
+          "place": "Landing after the Storm",
+          "label": "Out of the storm",
+          "locator": "Dune, early Book Two",
+          "note": "They fly into a sandstorm that no one expects them to survive, and come down in open desert. The spot is an estimate.",
+          "refs": [
+            1,
+            11
+          ]
+        },
+        {
+          "id": "flight/tuono",
+          "place": "Tuono Basin",
+          "label": "Stilgar's people",
+          "locator": "Dune, ch. 29 and 31–33",
+          "note": "Stilgar's band finds them in the hidden basin.",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "id": "flight/ridges",
+          "place": "Cave of Ridges",
+          "label": "Jamis",
+          "locator": "Dune, ch. 33",
+          "note": "Jamis challenges them, and Paul kills him with a knife.",
+          "refs": [
+            5
+          ]
+        },
+        {
+          "id": "flight/tabr",
+          "place": "Sietch Tabr",
+          "label": "Sietch Tabr",
+          "locator": "Dune, later Book Two",
+          "note": "Their new home. Here Jessica drinks the Water of Life.",
+          "refs": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -59,16 +136,16 @@
       "stops": [
         "Tuono Basin",
         "Cave of Ridges",
-        "Sietch Tabr",
-        "Palmaries of the South"
+        "Sietch Tabr"
       ],
-      "note": "Stilgar's Fremen band guiding Paul and Jessica to Sietch Tabr before relocating the household to the hidden southern Palmaries beyond Harkonnen patrols.",
+      "note": "Stilgar's band meets the two strangers at Tuono Basin, rests at the Cave of Ridges, where Paul fights Jamis, and brings them home to Sietch Tabr.",
       "refs": [
         0,
-        1,
-        3
+        3,
+        4,
+        5
       ],
-      "time": "10191–10193 AG",
+      "time": "10191 AG",
       "members": [
         "Stilgar",
         "Chani",
@@ -79,11 +156,10 @@
     {
       "name": "Muad'Dib's Assault Force",
       "stops": [
-        "Great Flat",
         "Shield Wall",
         "Arrakeen"
       ],
-      "note": "Worm-riding Fedaykin vanguard riding out of the Great Flat through the atomics-breached Shield Wall to smash the Imperial-Harkonnen host on the Arrakeen plain.",
+      "note": "Under cover of a great storm, atomics open the Shield Wall and the Fremen ride their worms through the gap. The storm's static shorts out the shields of the Emperor's camp below.",
       "refs": [
         0,
         1,
@@ -101,36 +177,37 @@
       "stops": [
         "Arrakeen",
         "Botanical Testing Station",
-        "Deep Desert (Great Bled)",
+        "Landing after the Storm",
         "Tuono Basin",
         "Cave of Ridges",
         "Sietch Tabr",
-        "Palmaries of the South",
+        "Cave of Birds",
         "Arrakeen"
       ],
-      "note": "Flees Arrakeen with Paul; endures the Water of Life agony at Sietch Tabr to become a Fremen Reverend Mother while pregnant with Alia; moves to the southern Palmaries before returning to Arrakeen.",
+      "note": "Escapes with Paul, and at Sietch Tabr drinks the Water of Life and becomes the Fremen Reverend Mother while pregnant with Alia. Two years later she helps Chani to wake Paul, and returns to Arrakeen after the battle.",
       "refs": [
         0,
-        1,
-        3
+        3,
+        4,
+        5
       ],
       "time": "10191–10193 AG"
     },
     {
       "name": "Chani",
       "stops": [
-        "Sietch Tabr",
         "Tuono Basin",
         "Cave of Ridges",
         "Sietch Tabr",
         "Palmaries of the South",
+        "Cave of Birds",
         "Arrakeen"
       ],
-      "note": "Liet-Kynes's daughter; guides Paul from Tuono Basin to Sietch Tabr, bears their first son Leto in the Deep South (slain in the Sardaukar raid), and rejoins Paul in Arrakeen.",
+      "note": "Daughter of Liet-Kynes. She is with Stilgar's band when they find Paul. Later she lives in the deep south with their first son, Leto, who is killed there in a raid. Called north, she understands what Paul has drunk and brings him back.",
       "refs": [
         0,
-        1,
-        3
+        9,
+        12
       ],
       "time": "10191–10193 AG"
     },
@@ -143,16 +220,16 @@
         "Tuono Basin",
         "Cave of Ridges",
         "Sietch Tabr",
-        "Palmaries of the South",
-        "Great Flat",
+        "Habbanya Ridge",
+        "Cave of Birds",
         "Shield Wall",
         "Arrakeen"
       ],
-      "note": "Naib of Sietch Tabr; parleys with Duke Leto in Arrakeen, shelters Paul and Jessica at Tuono Basin, and leads the worm-riding assault through the breached Shield Wall.",
+      "note": "Leader of Sietch Tabr. He visits Duke Leto in Arrakeen and shares Duncan Idaho's loyalty with him. He takes in Paul and Jessica at Tuono Basin and rides with Paul to the end of the war.",
       "refs": [
         0,
-        1,
-        3
+        3,
+        8
       ],
       "time": "10191–10193 AG"
     },
@@ -162,14 +239,12 @@
         "Arrakeen",
         "Sietch Tabr",
         "Arrakeen",
-        "Hagga Basin",
         "Botanical Testing Station"
       ],
-      "note": "Atreides Swordmaster living as envoy with Stilgar's Fremen; rescues Paul and Jessica after the Harkonnen ambush and dies holding Kynes's Hagga Basin station against Sardaukar.",
+      "note": "The Duke's envoy to the Fremen. Stilgar is the first leader he wins over. After the fall of Arrakeen he finds Paul and Jessica and takes them to Kynes's station, where he dies fighting the Sardaukar so that they can get away.",
       "refs": [
         0,
-        1,
-        2
+        8
       ],
       "time": "10191 AG"
     },
@@ -177,17 +252,17 @@
       "name": "Gurney Halleck",
       "stops": [
         "Arrakeen",
+        "Sietch Tuek",
         "Habbanya Ridge",
-        "Great Flat",
+        "Cave of Birds",
         "Sietch Tabr",
         "Shield Wall",
         "Arrakeen"
       ],
-      "note": "Survives the fall of Arrakeen and joins Esmar Tuek's spice smugglers along the Habbanya frontier; captured by Paul's Fedaykin raiding party, reconciles with Jessica, and fights at Arrakeen.",
+      "note": "Survives the attack and joins the smugglers, whose base is Tuek's Sietch on the False Wall. Two years later Paul's men raid his spice harvester and he finds his Duke alive. At Sietch Tabr he nearly kills Jessica, whom he believes a traitor.",
       "refs": [
         0,
-        1,
-        2
+        7
       ],
       "time": "10191–10193 AG"
     },
@@ -198,11 +273,11 @@
         "Palmaries of the South",
         "Arrakeen"
       ],
-      "note": "Born pre-awakened in Sietch Tabr; captured during the Sardaukar raid on the southern Palmaries and brought before Shaddam IV in Arrakeen, where she kills Baron Harkonnen with a gom jabbar.",
+      "note": "Born at Sietch Tabr already awake to her mother's memories. She is taken in the raid on the south, brought before the Emperor at Arrakeen, and kills her grandfather the Baron.",
       "refs": [
         0,
-        1,
-        3
+        2,
+        12
       ],
       "time": "10191–10193 AG"
     },
@@ -213,11 +288,10 @@
         "Botanical Testing Station",
         "Deep Desert (Great Bled)"
       ],
-      "note": "Imperial Planetologist and secret Fremen leader; shelters Paul and Jessica at his ecological station before Harkonnen captors abandon him stillsuit-less to die in a deep-desert spice blow.",
+      "note": "The Emperor's planetologist and the Fremen's leader. He hides Paul and Jessica at his station. Harkonnen soldiers then leave him in the open desert without water, and a spice blow kills him.",
       "refs": [
         0,
-        1,
-        2
+        10
       ],
       "time": "10191 AG"
     },
@@ -226,10 +300,10 @@
       "stops": [
         "Arrakeen"
       ],
-      "note": "Governs Arrakis from the Arrakeen Residency; betrayed by Dr. Yueh during the Harkonnen-Sardaukar coup and dies biting a poison-gas tooth aimed at Baron Harkonnen.",
+      "note": "Chooses Arrakeen for his capital because it is small and easier to defend. Betrayed by Dr. Yueh, he dies trying to poison the Baron with a gas hidden in a false tooth.",
       "refs": [
         0,
-        1
+        2
       ],
       "time": "10191 AG"
     },
@@ -238,39 +312,32 @@
       "stops": [
         "Arrakeen"
       ],
-      "note": "Suk physician coerced by Harkonnen capture of his wife; lowers the Residency house shields, equips Paul and Jessica with a Fremen survival kit, and is slain by Piter de Vries.",
+      "note": "The family doctor. The Harkonnens hold his wife, and to reach the Baron he gives up the Duke. He leaves Paul and Jessica the means to live in the desert, and Piter kills him.",
       "refs": [
-        0,
-        1
+        0
       ],
       "time": "10191 AG"
     },
     {
       "name": "Thufir Hawat",
       "stops": [
-        "Arrakeen",
-        "Carthag",
         "Arrakeen"
       ],
-      "note": "Atreides Mentat Master of Assassins captured after the coup and coerced into serving the Baron; returns with the Imperial-Harkonnen expedition to Arrakeen and chooses death over harming Paul.",
+      "note": "The Duke's Mentat and master of assassins. Captured after the attack, he serves the Baron off the planet and comes back to Arrakeen for the last scene, where he will not harm Paul.",
       "refs": [
-        0,
-        1
+        0
       ],
       "time": "10191–10193 AG"
     },
     {
       "name": "Baron Vladimir Harkonnen",
       "stops": [
-        "Carthag",
-        "Arrakeen",
-        "Carthag",
         "Arrakeen"
       ],
-      "note": "Directs the destruction of House Atreides from Carthag and Arrakeen; returns with Emperor Shaddam IV to quell the Fremen revolt and is killed by young Alia.",
+      "note": "Comes to Arrakeen to see the Duke destroyed, and again two years later with the Emperor. Alia kills him in the Emperor's camp.",
       "refs": [
         0,
-        1
+        2
       ],
       "time": "10191–10193 AG"
     },
@@ -280,10 +347,11 @@
         "Carthag",
         "Arrakeen"
       ],
-      "note": "Brutal Harkonnen governor squeezing Arrakis from Carthag; slain during the Fremen storming of Arrakeen.",
+      "note": "The Baron's nephew, sent to squeeze the planet. Carthag is the Harkonnens' own city, two hundred kilometres north-east of Arrakeen. The Fremen and the townspeople kill him when Arrakeen falls.",
       "refs": [
         0,
-        1
+        6,
+        12
       ],
       "time": "10191–10193 AG"
     },
@@ -292,10 +360,10 @@
       "stops": [
         "Arrakeen"
       ],
-      "note": "Na-Baron arriving with the Baron's final retinue; killed by Paul in formal kanly blade combat inside the Imperial pavilion.",
+      "note": "The Baron's heir, meant to be welcomed after Rabban. Paul kills him in a duel with knives in front of the Emperor.",
       "refs": [
         0,
-        1
+        12
       ],
       "time": "10193 AG"
     },
@@ -304,10 +372,10 @@
       "stops": [
         "Arrakeen"
       ],
-      "note": "Lands his massive military pavilion on the Arrakeen plain with five Sardaukar legions; forced to abdicate after Paul threatens to destroy the spice cycle.",
+      "note": "Lands at Arrakeen with legions of Sardaukar to end the revolt. When Paul threatens to destroy the spice, he gives up his throne.",
       "refs": [
         0,
-        1
+        2
       ],
       "time": "10193 AG"
     },
@@ -316,10 +384,10 @@
       "stops": [
         "Arrakeen"
       ],
-      "note": "Accompanies Shaddam IV to Arrakeen and agrees to a political marriage legitimizing Paul's ascension to the Golden Lion Throne.",
+      "note": "The Emperor's eldest daughter. She marries Paul to settle the succession.",
       "refs": [
         0,
-        1
+        12
       ],
       "time": "10193 AG"
     },
@@ -328,10 +396,10 @@
       "stops": [
         "Arrakeen"
       ],
-      "note": "Imperial Truthsayer attending Shaddam IV at Arrakeen; shaken by pre-born Alia and silenced by Paul's Voice.",
+      "note": "The Emperor's Truthsayer, shaken by the four-year-old Alia and then silenced by Paul.",
       "refs": [
         0,
-        1
+        12
       ],
       "time": "10193 AG"
     },
@@ -340,10 +408,9 @@
       "stops": [
         "Arrakeen"
       ],
-      "note": "Imperial envoy and genetic near-Kwisatz Haderach who refuses Shaddam IV's command to assassinate Paul after the duel with Feyd-Rautha.",
+      "note": "Held the palace at Arrakeen before the Atreides came. At the end the Emperor asks him to kill Paul, and he refuses.",
       "refs": [
-        0,
-        1
+        0
       ],
       "time": "10193 AG"
     }

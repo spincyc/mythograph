@@ -2,13 +2,17 @@
   "title": "On Blue's Waters",
   "series": "The Book of the Short Sun",
   "sources": [
-    "https://en.wikipedia.org/wiki/On_Blue%27s_Waters",
-    "https://en.wikipedia.org/wiki/The_Book_of_the_Short_Sun",
-    "https://www.siriusfiction.com/lexicon.html",
+    "https://us.macmillan.com/books/9780312872571/onblueswaters/",
+    "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=TheBookOfTheShortSun.Names",
+    "https://mbc1955.wordpress.com/2018/08/29/a-lycanthrope-in-wolfes-clothing-gene-wolfes-on-blues-waters/",
+    "https://ultan.org.uk/review-on-blues-waters/",
     "https://www.propagule.co/musings-motes/babbies-horn-s",
-    "https://fakegeekboy.wordpress.com/2024/03/18/gene-wolfes-solar-cycle-part-3-a-short-sun-coming-full-circle/"
+    "https://urth.net/whorl/archives/v0010/0155.shtml",
+    "https://web.archive.org/web/2015/http://lists.urth.net/pipermail/urth-urth.net/2011-November/thread.html",
+    "https://web.archive.org/web/2015/http://lists.urth.net/pipermail/urth-urth.net/2011-October/thread.html",
+    "https://urth.net/whorl/archives/v0012/0519.shtml"
   ],
-  "limits": "The Rajan of Gaon remembers Horn’s voyage to Pajarocu. On Blue’s Waters ends the voyage account at the lander. The crossing to Green is included to connect the next volume’s recollections.",
+  "limits": "The ruler of Gaon remembers Horn’s voyage and writes down his own days between the chapters. The voyage stops at the lander. The book says little of what follows on Green.",
   "routes": [
     {
       "name": "Horn",
@@ -16,266 +20,245 @@
         "Lizard",
         "New Viron",
         "Mucor's Rock",
-        "Seawrack's Island",
-        "Archipelago",
+        "Where Seawrack Comes Aboard",
+        "The Weed Island",
         "The Pit",
+        "He-pen-sheep's Camp",
+        "The River Mouth",
+        "Wichote",
         "Pajarocu",
-        "Landing Beach"
+        "The Landing"
       ],
-      "note": "Horn falls into a pit on an island on Blue before reaching Pajarocu. Krait helps him escape. Whether he briefly dies there is disputed. His later fatal wound occurs on Green.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4
+      "visits": [
+        {
+          "id": "horn/leave",
+          "place": "Lizard",
+          "label": "Horn leaves home",
+          "locator": "Chapter 1 · Horn’s Book",
+          "note": "He takes the sloop down the coast by night. Sinew throws a hunting knife after him.",
+          "refs": [0]
+        },
+        {
+          "id": "horn/map",
+          "place": "New Viron",
+          "label": "Wijzer’s map",
+          "locator": "The evening at Marrow’s house, pp. 110 to 113",
+          "note": "Robbed in the harbour, he is fitted out again by the merchant Marrow. A trader from Dorp tells him the way and draws it.",
+          "refs": [1, 2, 4]
+        },
+        {
+          "id": "horn/rock",
+          "place": "Mucor's Rock",
+          "label": "Mucor’s Rock",
+          "locator": "Pages 77 to 108",
+          "note": "Maytera Marble is blind and asks for a new eye. Mucor finds Silk in her trance and says he does not want to be found. Her pet Babbie leaps from the cliff into the boat’s wake. The rock is a full day’s sail away, in a direction no source gives.",
+          "refs": [2, 4, 5]
+        },
+        {
+          "id": "horn/seawrack",
+          "place": "Where Seawrack Comes Aboard",
+          "label": "Seawrack",
+          "locator": "The voyage north along Main",
+          "note": "A girl climbs over the side at night and Babbie takes off her arm. Later the sea-goddess she calls Mother sends her back to him. The place is a guess.",
+          "refs": [0, 2, 3]
+        },
+        {
+          "id": "horn/weed",
+          "place": "The Weed Island",
+          "label": "The green plain",
+          "locator": "Page 161",
+          "note": "Far from land they walk on floating weed with a pool in the middle. That night the storm tears it apart under them. The place is a guess.",
+          "refs": [3, 7]
+        },
+        {
+          "id": "horn/pit",
+          "place": "The Pit",
+          "label": "The pit",
+          "locator": "Chapters 7 to 9",
+          "note": "Hunting in a ring of old ruins, he falls. Seawrack thinks him dead and goes. The inhumu Krait helps him out, and Horn swears never to betray what he is. Readers dispute whether Horn really died here.",
+          "refs": [2, 4, 6]
+        },
+        {
+          "id": "horn/neighbours",
+          "place": "He-pen-sheep's Camp",
+          "label": "The Neighbours",
+          "locator": "Chapter 11",
+          "note": "Lights lead them to a hunter’s family on the shore of Shadelow. In the forest the Vanished People ask him, as a man speaking for all men, whether they may visit Blue again.",
+          "refs": [2, 4]
+        },
+        {
+          "id": "horn/sinew",
+          "place": "The River Mouth",
+          "label": "Sinew overtakes them",
+          "locator": "Before the river to Pajarocu",
+          "note": "His son has crossed the sea alone to go with him, and is shocked to find Seawrack aboard.",
+          "refs": [2]
+        },
+        {
+          "id": "horn/wichote",
+          "place": "Wichote",
+          "label": "Up the river",
+          "locator": "The river to Pajarocu",
+          "note": "A village on the river. Its place between the sea and Pajarocu is inferred.",
+          "refs": [1]
+        },
+        {
+          "id": "horn/pajarocu",
+          "place": "Pajarocu",
+          "label": "The lander",
+          "locator": "Chapter 14, p. 348, to the end",
+          "note": "The town moves when its river rises or its streets grow foul. Its lander is a trap set by the inhumi, and he boards it knowing that.",
+          "refs": [1, 2, 3]
+        },
+        {
+          "id": "horn/landing",
+          "place": "The Landing",
+          "label": "Down on Green",
+          "locator": "Told later, in In Green’s Jungles, chapter 1",
+          "note": "The passengers take the ship, and the inhumi take them again when it lands.",
+          "refs": [2]
+        }
       ],
-      "time": "Past quest · Lizard Island to Green"
+      "note": "Papermaker of Lizard, sent to bring Silk home to govern New Viron. He sails down the coast, out across the sea and up a river to Pajarocu.",
+      "refs": [0, 1, 2, 3, 4, 5]
     },
     {
       "name": "Silkhorn",
-      "stops": [
-        "Gaon",
-        "Han",
-        "Gaon"
-      ],
-      "note": "As Rajan of Gaon the narrator recounts Horn’s sea voyage while dealing with the war against Han.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "time": "Present · Gaon"
-    },
-    {
-      "name": "Nettle",
-      "stops": [
-        "Lizard",
-        "New Viron",
-        "Lizard"
-      ],
-      "note": "Horn's devoted wife runs the paper mill on Lizard Island and sees Horn off from New Viron before enduring long years of waiting.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "Past quest · Farewell & years of waiting"
-    },
-    {
-      "name": "Sinew",
-      "stops": [
-        "Lizard",
-        "New Viron",
-        "Archipelago",
-        "Pajarocu",
-        "Landing Beach",
-        "Sinew's Camp"
-      ],
-      "note": "Horn and Nettle's estranged eldest son—bitten in boyhood by the inhuma Jahlee—leaves Lizard for Pajarocu, rides the diverted lander to Green, and establishes a camp in the southern jungle.",
-      "refs": [
-        0,
-        1,
-        2
-      ],
-      "time": "Past quest · Voyage to Pajarocu & Green"
-    },
-    {
-      "name": "Hoof",
-      "stops": [
-        "Lizard",
-        "New Viron"
-      ],
-      "note": "One of Horn and Nettle's twin sons; remains on Lizard and in New Viron helping Nettle while later co-compiling his father's manuscript.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "Past quest to later manuscript compilation"
-    },
-    {
-      "name": "Hide",
-      "stops": [
-        "Lizard",
-        "New Viron"
-      ],
-      "note": "Hoof's twin brother; works at Lizard and New Viron before later setting out to seek his father across Main.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "Past quest · Lizard & New Viron"
-    },
-    {
-      "name": "Babbie",
-      "stops": [
-        "Mucor's Rock",
-        "New Viron",
-        "Seawrack's Island",
-        "Archipelago",
-        "The Pit",
-        "Pajarocu"
-      ],
-      "note": "Babbie is the hus Mucor sends with Horn. He looks down into the pit on Blue where Horn lies injured.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "time": "Past quest · To Pajarocu"
-    },
-    {
-      "name": "Seawrack",
-      "stops": [
-        "Seawrack's Island",
-        "Archipelago",
-        "The Pit",
-        "Pajarocu"
-      ],
-      "note": "Seawrack sails with Horn and Babbie. She believes Horn died in the pit on Blue.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "time": "Past quest · Voyage to Pajarocu"
-    },
-    {
-      "name": "Maytera Marble",
-      "stops": [
-        "Mucor's Rock"
-      ],
-      "note": "The ancient chem sibyl from Sun Street now dwells quietly on the black islet of Mucor's Rock off New Viron.",
-      "refs": [
-        0,
-        2
-      ],
-      "time": "Decades after Exodus · Mucor's Rock"
-    },
-    {
-      "name": "Mucor",
-      "stops": [
-        "Mucor's Rock"
-      ],
-      "note": "Lives with Maytera Marble on Mucor's Rock and gifts the hus Babbie to Horn before his voyage west.",
-      "refs": [
-        0,
-        2
-      ],
-      "time": "Past quest · Gift of Babbie on Mucor's Rock"
-    },
-    {
-      "name": "Krait",
-      "stops": [
-        "The Pit",
-        "Pajarocu",
-        "Landing Beach"
-      ],
-      "note": "Krait helps Horn out of the pit on Blue and accompanies him to Pajarocu before the lander leaves for Green.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "time": "Past quest · Blue to Green"
-    },
-    {
-      "name": "Patera Remora",
-      "stops": [
-        "New Viron"
-      ],
-      "note": "Former Coadjutor of Viron, now presiding as Prolocutor of New Viron on Blue's eastern continent.",
-      "refs": [
-        0,
-        2
-      ],
-      "time": "Decades after Exodus · New Viron"
-    },
-    {
-      "name": "Lizard Paper Mill Family",
-      "stops": [
-        "Lizard",
-        "New Viron"
-      ],
-      "note": "Horn, Nettle, Sinew, Hoof, and Hide cross Lizard Strait between their island paper mill and New Viron before the family scatters.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "Past quest · Before the family scatters",
-      "members": [
-        "Horn",
-        "Nettle",
-        "Sinew",
-        "Hoof",
-        "Hide"
-      ]
+      "stops": ["Gaon", "The Front against Han", "Gaon", "The Nadi Landing", "Brother and Sister's Hut"],
+      "note": "The one who writes. He calls himself Horn, and everyone in Gaon takes him for Silk. He judges, has a channel cut round the cataracts, is wounded in the war with Han, and at last escapes down the river. He leaves the boat and goes north-west, where he thinks New Viron must be.",
+      "refs": [1, 2, 3, 6]
     },
     {
       "name": "Sloop to Pajarocu",
       "stops": [
-        "Seawrack's Island",
-        "Archipelago",
+        "Lizard",
+        "New Viron",
+        "Mucor's Rock",
+        "Where Seawrack Comes Aboard",
+        "The Weed Island",
         "The Pit",
+        "He-pen-sheep's Camp",
+        "The River Mouth",
+        "Wichote",
         "Pajarocu"
       ],
-      "note": "Horn, the hus Babbie, and Seawrack sail west through Blue's Waters and the Archipelago to Shadelow's hidden lander port.",
-      "refs": [
-        0,
-        1,
-        3,
-        4
+      "note": "Horn’s own boat, built by his own hands. Those named here sail in her for part of the way.",
+      "refs": [0, 2, 3, 4],
+      "members": ["Horn", "Babbie", "Seawrack", "Krait"]
+    },
+    {
+      "name": "Nettle",
+      "stops": ["Lizard"],
+      "note": "Horn’s wife and the other author of The Book of Silk. She stays to run the mill.",
+      "refs": [0]
+    },
+    {
+      "name": "Sinew",
+      "stops": ["Lizard", "The River Mouth", "Pajarocu", "The Landing"],
+      "note": "The eldest son quarrels with his father at parting and then sails after him alone. He stands beside him on the lander.",
+      "refs": [0, 2]
+    },
+    { "name": "Hoof", "stops": ["Lizard"], "note": "One of the twins left at home.", "refs": [0] },
+    { "name": "Hide", "stops": ["Lizard"], "note": "The other twin.", "refs": [0] },
+    {
+      "name": "Babbie",
+      "stops": ["Mucor's Rock", "Where Seawrack Comes Aboard", "The Weed Island", "The Pit", "He-pen-sheep's Camp", "Pajarocu"],
+      "note": "Mucor’s hus, a tusked beast, goes as Horn’s watchman. Left behind near Pajarocu, he finds his way back to her.",
+      "refs": [2, 4, 8]
+    },
+    {
+      "name": "Seawrack",
+      "stops": [
+        "Where Seawrack Comes Aboard",
+        "The Weed Island",
+        "The Pit",
+        "He-pen-sheep's Camp",
+        "The River Mouth",
+        "Pajarocu"
       ],
-      "time": "Past quest · Voyage across Blue's Waters",
-      "members": [
-        "Horn",
-        "Babbie",
-        "Seawrack"
-      ]
+      "note": "The one-armed girl from the sea becomes Horn’s lover and gives him the ring that the Neighbours know. She is left on Shadelow when the lander goes.",
+      "refs": [1, 2, 3, 4]
+    },
+    {
+      "name": "Krait",
+      "stops": ["The Pit", "He-pen-sheep's Camp", "The River Mouth", "Pajarocu", "The Landing"],
+      "note": "An inhumu in the shape of a boy. He holds Horn to his promise and comes to call him father.",
+      "refs": [1, 2, 4]
+    },
+    {
+      "name": "Maytera Marble",
+      "stops": ["Mucor's Rock"],
+      "note": "The old sibyl, a machine, looks after Mucor. She is blind, and asks Horn to find her an eye.",
+      "refs": [2, 4]
+    },
+    {
+      "name": "Mucor",
+      "stops": ["Mucor's Rock"],
+      "note": "She sends her spirit to look for Silk on the Whorl.",
+      "refs": [1, 2, 4]
+    },
+    {
+      "name": "Marrow",
+      "stops": ["New Viron"],
+      "note": "The merchant who leads the five visitors to Lizard and later pays for a second start.",
+      "refs": [0, 1, 2]
+    },
+    {
+      "name": "Wijzer",
+      "stops": ["New Viron"],
+      "note": "A trader from Dorp who knows the way to Pajarocu.",
+      "refs": [1, 2, 4]
+    },
+    {
+      "name": "He-pen-sheep",
+      "stops": ["He-pen-sheep's Camp"],
+      "note": "A hunter of Shadelow, at ease with the Neighbours. He sees that Horn has shared blood with them.",
+      "refs": [1, 2, 4]
+    },
+    {
+      "name": "Evensong",
+      "stops": ["Han", "Gaon", "The Nadi Landing"],
+      "note": "Han gives her to the Rajan as a wife. She plans the escape with him and is left behind with the boat.",
+      "refs": [1, 2, 6]
+    },
+    {
+      "name": "Hari Mau",
+      "stops": ["Gaon", "The Front against Han", "Gaon"],
+      "note": "He fetched the Rajan from the Whorl, believing him to be Silk, and leads Gaon’s army against Han.",
+      "refs": [1, 2]
+    },
+    {
+      "name": "Jahlee",
+      "stops": ["Gaon", "The Front against Han"],
+      "note": "An inhuma buried alive under a stone in Gaon. The Rajan digs her out, and she and others of her kind fight for him against Han.",
+      "refs": [1, 2]
+    },
+    {
+      "name": "Oreb",
+      "stops": ["Gaon", "Brother and Sister's Hut"],
+      "note": "Silk’s night chough flies off from Gaon for most of a year and finds his master again in the forest.",
+      "refs": [1, 6]
+    },
+    {
+      "name": "Lizard Paper Mill Family",
+      "stops": ["Lizard"],
+      "note": "The household on Tail Bay, where the spring from the Tor turns the mill.",
+      "refs": [0],
+      "members": ["Horn", "Nettle", "Sinew", "Hoof", "Hide"]
     },
     {
       "name": "Pajarocu Lander to Green",
-      "stops": [
-        "Pajarocu",
-        "Landing Beach"
-      ],
-      "note": "The lander carries Horn, Sinew and Krait to Green. The narrator recalls what happened there in In Green’s Jungles.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "time": "Past quest · Crossing from Blue to Green",
-      "members": [
-        "Horn",
-        "Sinew",
-        "Krait"
-      ]
+      "stops": ["Pajarocu", "The Landing"],
+      "note": "Travellers from many towns have come for the voyage to the Whorl. They are meant for the inhumi of Green.",
+      "refs": [1, 2],
+      "members": ["Horn", "Sinew", "Krait"]
     },
     {
       "name": "Mucor's Rock Household",
-      "stops": [
-        "Mucor's Rock"
-      ],
-      "note": "Chem Maytera Marble and psychic Mucor maintain their secluded refuge on the rocky islet off New Viron.",
-      "refs": [
-        0,
-        2
-      ],
-      "time": "Decades after Exodus · Mucor's Rock",
-      "members": [
-        "Maytera Marble",
-        "Mucor"
-      ]
+      "stops": ["Mucor's Rock"],
+      "note": "A hut on a bare rock.",
+      "refs": [1, 2],
+      "members": ["Mucor", "Maytera Marble", "Babbie"]
     }
   ]
 }

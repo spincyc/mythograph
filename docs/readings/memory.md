@@ -231,7 +231,7 @@ The timeline gives Horn’s fall on Blue its own milestone before Pajarocu. The 
 <a id="reading-181"></a>
 ### In Green's Jungles
 
-[Record](../../data/solar-blue-green/books/short-02.json#L280) · [View](../../data/solar-cycle-timeline/geography.json) · [Wave 41](../../research/verification-v6/memory.md#solar-cycle) · [Wave 42](../../research/verification-v7/speculative.md#solar-cycle)
+[Record](../../data/solar-blue-green/books/short-02.json) · [View](../../data/solar-cycle-timeline/geography.json) · [Wave 41](../../research/verification-v6/memory.md#solar-cycle) · [Wave 42](../../research/verification-v7/speculative.md#solar-cycle)
 
 Checks [11 correct · partial](../../research/verification-v7/speculative.md#solar-cycle-11)
 
@@ -246,7 +246,7 @@ The map keeps Incanto’s storytelling household in Blanko and Horn’s remember
 <a id="reading-182"></a>
 ### Return to the Whorl
 
-[Record](../../data/solar-blue-green/books/short-03.json#L79) · [View](../../data/solar-cycle-timeline/geography.json) · [Wave 41](../../research/verification-v6/memory.md#solar-cycle) · [Wave 42](../../research/verification-v7/speculative.md#solar-cycle)
+[Record](../../data/solar-blue-green/books/short-03.json) · [View](../../data/solar-cycle-timeline/geography.json) · [Wave 41](../../research/verification-v6/memory.md#solar-cycle) · [Wave 42](../../research/verification-v7/speculative.md#solar-cycle)
 
 Checks [12 correct · partial](../../research/verification-v7/speculative.md#solar-cycle-12)
 

@@ -1,564 +1,97 @@
 {
   "settlements": {
-    "Tyche": {
-      "at": [
-        274,
-        298
-      ],
-      "offset": [
-        -10,
-        -8
-      ],
-      "major": true,
-      "kind": "port"
-    },
-    "Red Reach": {
-      "at": [
-        514,
-        312
-      ],
-      "offset": [
-        10,
-        -6
-      ],
-      "major": true,
-      "kind": "city"
-    },
-    "Erebos": {
-      "at": [
-        266,
-        536
-      ],
-      "offset": [
-        11,
-        5
-      ],
-      "major": true,
-      "kind": "city"
-    },
-    "Naran": {
-      "at": [
-        362,
-        466
-      ],
-      "offset": [
-        10,
-        -6
-      ],
-      "major": false
-    },
-    "Angelia": {
-      "at": [
-        606,
-        480
-      ],
-      "offset": [
-        10,
-        4
-      ],
-      "major": false,
-      "kind": "city"
-    },
-    "Heliopolis": {
-      "at": [
-        328,
-        742
-      ],
-      "offset": [
-        20,
-        4
-      ],
-      "major": true,
-      "kind": "capital"
-    },
-    "Kydon": {
-      "at": [
-        686,
-        336
-      ],
-      "offset": [
-        -10,
-        8
-      ],
-      "major": false
-    },
-    "Pan": {
-      "at": [
-        648,
-        214
-      ],
-      "offset": [
-        -10,
-        -5
-      ],
-      "major": false
-    },
-    "Kaikos": {
-      "at": [
-        736,
-        196
-      ],
-      "offset": [
-        0,
-        -10
-      ],
-      "major": false
-    },
-    "Priapos": {
-      "at": [
-        818,
-        220
-      ],
-      "offset": [
-        10,
-        -5
-      ],
-      "major": false
-    },
-    "Arabos": {
-      "at": [
-        850,
-        272
-      ],
-      "offset": [
-        10,
-        4
-      ],
-      "major": false
-    },
-    "Keryx": {
-      "at": [
-        872,
-        534
-      ],
-      "offset": [
-        -10,
-        4
-      ],
-      "major": false
-    },
-    "Polybos": {
-      "at": [
-        754,
-        808
-      ],
-      "offset": [
-        -10,
-        5
-      ],
-      "major": false
-    },
-    "The Storm Wall": {
-      "at": [
-        1262,
-        184
-      ],
-      "offset": [
-        -8,
-        -18
-      ],
-      "major": true,
-      "kind": "fortress"
-    },
-    "Glirastes's Spire": {
-      "at": [
-        1304,
-        344
-      ],
-      "offset": [
-        -10,
-        -10
-      ],
-      "major": false
-    },
-    "Via Triumphia": {
-      "at": [
-        1206,
-        434
-      ],
-      "offset": [
-        -10,
-        4
-      ],
-      "major": true
-    },
-    "The Hippodrome": {
-      "at": [
-        1274,
-        616
-      ],
-      "offset": [
-        0,
-        38
-      ],
-      "major": true
-    },
-    "The Mound of Votum": {
-      "at": [
-        1116,
-        692
-      ],
-      "offset": [
-        14,
-        18
-      ],
-      "major": true,
-      "kind": "battlefield"
-    }
+    "Tyche": { "at": [404, 322], "offset": [0, -17], "major": true, "kind": "capital" },
+    "Plains of Caduceus": { "at": [562, 316], "offset": [9, 4], "kind": "battlefield" },
+    "Red Reach": { "at": [600, 376], "offset": [10, 4], "major": true, "kind": "ruin" },
+    "Skyhook 11": { "at": [570, 430], "offset": [9, 5] },
+    "Erebos": { "at": [466, 510], "offset": [-8, -8], "kind": "ruin" },
+    "Naran": { "at": [528, 462], "offset": [9, 4] },
+    "Angelia": { "at": [722, 464], "offset": [10, 4], "major": true, "kind": "ruin" },
+    "Eleusis": { "at": [758, 556], "offset": [-9, 4] },
+    "The Storm God": { "at": [552, 566], "offset": [0, 30], "kind": "battlefield" },
+    "Ajax’s Landing": { "at": [676, 690], "offset": [12, 4], "kind": "camp" },
+    "Graveyard of Tyrants": { "at": [506, 690], "offset": [9, 4], "kind": "ruin" },
+    "Gorgon Caves": { "at": [386, 450], "offset": [-9, 4], "kind": "camp" },
+    "Heliopolis": { "at": [428, 762], "offset": [-16, 4], "major": true, "kind": "capital" },
+    "Kydon": { "at": [772, 338], "offset": [-4, -12], "kind": "camp" },
+    "Pan": { "at": [656, 186], "offset": [9, 6] },
+    "Kaikos": { "at": [738, 168], "offset": [0, 16] },
+    "Priapos": { "at": [824, 186], "offset": [-9, 10] },
+    "Arabos": { "at": [894, 258], "offset": [-9, 4] },
+    "Keryx": { "at": [904, 548], "offset": [-9, 4] },
+    "Polybos": { "at": [868, 808], "offset": [-9, 4] },
+    "Blue Reach One": { "at": [560, 222], "offset": [9, 4] },
+    "The Storm God Dig": { "at": [812, 48], "offset": [9, 0], "kind": "camp" },
+    "The Ash Armada": { "at": [60, 878], "offset": [10, 4], "major": true, "kind": "city" },
+    "Wreck of the White Fleet": { "at": [48, 826], "offset": [10, 4], "kind": "ruin" },
+    "The Storm Wall": { "at": [1156, 267], "offset": [10, 22], "major": true, "kind": "fortress" },
+    "The Water Plaza": { "at": [1174, 430], "offset": [-30, 4], "kind": "landmark" },
+    "GravLoop Station": { "at": [1197, 430], "offset": [9, 4] },
+    "Via Triumphia": { "at": [1150, 540], "offset": [12, 4] },
+    "The Hippodrome": { "at": [1290, 358], "offset": [0, 34], "major": true, "kind": "city" },
+    "The Prison Camp": { "at": [1235, 358], "offset": [0, -24], "kind": "landmark" },
+    "The Mound of Votum": { "at": [1044, 668], "offset": [18, 14], "major": true, "kind": "fortress" },
+    "Lady Beatrice": { "at": [1344, 566], "offset": [-9, 4], "kind": "landmark" },
+    "The Spaceport": { "at": [1204, 819], "offset": [0, 28], "major": true, "kind": "city" },
+    "The Mountain Tunnels": { "at": [1344, 650], "offset": [-8, -10], "kind": "pass" }
   },
-  "estimates": {
-    "Storm Gods Array": [
-      412,
-      268
-    ],
-    "Kylor Pass": [
-      212,
-      446
-    ],
-    "Waste of Ladon": [
-      474,
-      524
-    ],
-    "Caliban Orbital Approach": [
-      96,
-      668
-    ]
+  "estimates": { "Kylor Pass": [430, 420], "Waste of Ladon": [612, 540], "Above Mercury": [176, 884] },
+  "titles": {
+    "Polar ice": { "at": [650, 25], "angle": 0, "size": 11, "kind": "sea" },
+    "Sycorax Sea": { "at": [868, 124], "angle": 0, "size": 16, "kind": "sea" },
+    "Trasmian Sea": { "at": [180, 410], "angle": 0, "size": 14, "kind": "sea" },
+    "Caliban Sea": { "at": [314, 796], "angle": 0, "size": 14, "kind": "sea" },
+    "Bay of Sirens": { "at": [336, 738], "angle": 0, "size": 10.5, "kind": "sea" },
+    "Talarian Peninsula": { "at": [166, 232], "angle": 0, "size": 12, "kind": "region" },
+    "Hesperides Mountains": { "at": [300, 506], "angle": 0, "size": 13, "kind": "range" },
+    "Aigle Mountains": { "at": [582, 796], "angle": 22, "size": 12, "kind": "range" },
+    "The Waste of Ladon": { "at": [584, 500], "angle": 0, "size": 16, "kind": "desert" },
+    "Petasos Peninsula": { "at": [764, 236], "angle": 0, "size": 12, "kind": "region" },
+    "The Children": { "at": [764, 254], "angle": 0, "size": 11, "kind": "plain" },
+    "In orbit": { "at": [74, 786], "angle": 0, "size": 12, "kind": "polity" },
+    "edge of the southern shields": { "at": [770, 640], "angle": 8, "size": 11.5, "kind": "plain" },
+    "Heliopolis": { "at": [1218, 46], "angle": 0, "size": 20, "kind": "polity" },
+    "5 January to 5 February 754": { "at": [1218, 64], "angle": 0, "size": 11, "kind": "plain" },
+    "First Army": { "at": [1206, 116], "angle": 0, "size": 12, "kind": "plain" },
+    "Darrow": { "at": [524, 420], "angle": 0, "size": 12, "kind": "plain" },
+    "Thraxa": { "at": [732, 400], "angle": 0, "size": 12, "kind": "plain" },
+    "Ash Legions": { "at": [226, 300], "angle": 17, "size": 12, "kind": "plain" },
+    "the southern jungles": { "at": [744, 856], "angle": 0, "size": 11.5, "kind": "forest" },
+    "Ajax": { "at": [1330, 130], "angle": 0, "size": 12, "kind": "plain" },
+    "barricades": { "at": [1326, 462], "angle": 0, "size": 11.5, "kind": "plain" },
+    "lavender fields": { "at": [1204, 922], "angle": 0, "size": 12, "kind": "plain" },
+    "munitions works": { "at": [1138, 752], "angle": 0, "size": 12, "kind": "plain" },
+    "1 · reactors overloaded": { "at": [766, 480], "angle": 0, "size": 12, "kind": "plain" },
+    "2 · Second Army lost": { "at": [652, 391], "angle": 0, "size": 12, "kind": "plain" },
+    "3 · landing at 10:00": { "at": [742, 707], "angle": 0, "size": 12, "kind": "plain" },
+    "4 · Votum legions broken": { "at": [622, 331], "angle": 0, "size": 12, "kind": "plain" },
+    "5 · a third of the city drowned": { "at": [262, 374], "angle": 0, "size": 12, "kind": "plain" },
+    "6 · brought down at 03:00": { "at": [560, 611], "angle": 0, "size": 12, "kind": "plain" },
+    "7 · relieved": { "at": [362, 779], "angle": 0, "size": 12, "kind": "plain" },
+    "8 · the pulse from the Morning Star": { "at": [1204, 862], "angle": 0, "size": 12, "kind": "plain" },
+    "9 · the riders gather": { "at": [1300, 409], "angle": 0, "size": 12, "kind": "plain" },
+    "10 · the charge": { "at": [1212, 520], "angle": 0, "size": 12, "kind": "plain" },
+    "11 · the way out": { "at": [1314, 696], "angle": 0, "size": 12, "kind": "plain" },
+    "12 · the last stand": { "at": [1104, 702], "angle": 0, "size": 12, "kind": "plain" }
   },
   "details": {
-    "Tyche GravLoop Terminal": {
-      "at": [
-        260,
-        322
-      ],
-      "minZoom": 2,
-      "kind": "station",
-      "offset": [
-        -8,
-        4
-      ]
-    },
-    "Talarian Seawall": {
-      "at": [
-        134,
-        256
-      ],
-      "minZoom": 2.2,
-      "kind": "fort",
-      "offset": [
-        8,
-        4
-      ]
-    },
-    "Forest of the Impaled": {
-      "at": [
-        586,
-        502
-      ],
-      "minZoom": 2,
-      "kind": "ruin",
-      "offset": [
-        -8,
-        6
-      ]
-    },
-    "Dumped Sovereign Statues": {
-      "at": [
-        452,
-        484
-      ],
-      "minZoom": 2.2,
-      "kind": "landmark",
-      "offset": [
-        -8,
-        -4
-      ]
-    },
-    "Erebos Snowmelt Dam": {
-      "at": [
-        250,
-        514
-      ],
-      "minZoom": 2.1,
-      "kind": "landmark",
-      "offset": [
-        -8,
-        -4
-      ]
-    },
-    "Atlas's Hesperides Redoubt": {
-      "at": [
-        190,
-        492
-      ],
-      "minZoom": 2.3,
-      "kind": "fort",
-      "offset": [
-        -8,
-        4
-      ]
-    },
-    "Hesperides Gun Batteries": {
-      "at": [
-        1166,
-        134
-      ],
-      "minZoom": 2,
-      "kind": "fort",
-      "offset": [
-        -8,
-        -4
-      ]
-    },
-    "Sun-Industries Complex": {
-      "at": [
-        1286,
-        494
-      ],
-      "minZoom": 1.9,
-      "kind": "station",
-      "offset": [
-        8,
-        4
-      ]
-    },
-    "Morning Star Landing Field": {
-      "at": [
-        1148,
-        396
-      ],
-      "minZoom": 2.1,
-      "kind": "landmark",
-      "offset": [
-        -8,
-        4
-      ]
-    },
-    "Statue of Helios": {
-      "at": [
-        1114,
-        670
-      ],
-      "minZoom": 2.2,
-      "kind": "landmark",
-      "offset": [
-        8,
-        -8
-      ]
-    },
-    "Bay of Sirens Wharves": {
-      "at": [
-        1080,
-        566
-      ],
-      "minZoom": 2.1,
-      "kind": "port",
-      "offset": [
-        8,
-        4
-      ]
-    },
-    "Aigle Iron Railhead": {
-      "at": [
-        1306,
-        774
-      ],
-      "minZoom": 2.2,
-      "kind": "station",
-      "offset": [
-        -8,
-        4
-      ]
-    }
-  },
-  "titles": {
-    "SYCORAX SEA": {
-      "at": [
-        528,
-        114
-      ],
-      "angle": 0,
-      "size": 17,
-      "kind": "sea"
-    },
-    "CALIBAN SEA": {
-      "at": [
-        252,
-        878
-      ],
-      "angle": 0,
-      "size": 16,
-      "kind": "sea"
-    },
-    "Bay of Sirens": {
-      "at": [
-        246,
-        766
-      ],
-      "angle": -16,
-      "size": 10.5,
-      "kind": "sea"
-    },
-    "CONTINENT OF HELIOS": {
-      "at": [
-        516,
-        386
-      ],
-      "angle": 0,
-      "size": 15.5,
-      "kind": "polity"
-    },
-    "THE WASTE OF LADON": {
-      "at": [
-        518,
-        594
-      ],
-      "angle": 0,
-      "size": 14.5,
-      "kind": "desert"
-    },
-    "Talarian Peninsula": {
-      "at": [
-        142,
-        266
-      ],
-      "angle": -16,
-      "size": 9.8,
-      "kind": "region"
-    },
-    "Petasos Peninsula": {
-      "at": [
-        770,
-        336
-      ],
-      "angle": 0,
-      "size": 9.8,
-      "kind": "region"
-    },
-    "The Children": {
-      "at": [
-        742,
-        228
-      ],
-      "angle": 0,
-      "size": 9.2,
-      "kind": "region"
-    },
-    "Hesperides Mountains": {
-      "at": [
-        194,
-        554
-      ],
-      "angle": -78,
-      "size": 12,
-      "kind": "range"
-    },
-    "Aigle Mountains": {
-      "at": [
-        436,
-        886
-      ],
-      "angle": 8,
-      "size": 11,
-      "kind": "range"
-    },
-    "CALIBAN ORBIT": {
-      "at": [
-        96,
-        622
-      ],
-      "angle": 0,
-      "size": 9.2,
-      "kind": "region"
-    },
-    "SIEGE OF HELIOPOLIS": {
-      "at": [
-        1218,
-        42
-      ],
-      "angle": 0,
-      "size": 13.5,
-      "kind": "polity"
-    },
-    "Hesperides Escarpment": {
-      "at": [
-        1226,
-        74
-      ],
-      "angle": 7,
-      "size": 10.5,
-      "kind": "range"
-    },
-    "Aigle Escarpment": {
-      "at": [
-        1238,
-        898
-      ],
-      "angle": -5,
-      "size": 11.2,
-      "kind": "range"
-    },
-    "Sirens Harbor": {
-      "at": [
-        1018,
-        560
-      ],
-      "angle": -86,
-      "size": 11,
-      "kind": "sea"
-    },
-    "Ladon Approach": {
-      "at": [
-        1363,
-        488
-      ],
-      "angle": 90,
-      "size": 9.5,
-      "kind": "plain"
-    }
+    "Vespasian Island": { "at": [437, 265], "minZoom": 2, "kind": "landmark", "offset": [8, 3] },
+    "Western Wall": { "at": [376, 330], "minZoom": 2.2, "kind": "fort", "offset": [-8, 3] },
+    "Harper’s Plaza": { "at": [412, 334], "minZoom": 3, "kind": "landmark", "offset": [8, 3] },
+    "The broken dam": { "at": [479, 533], "minZoom": 2, "kind": "landmark", "offset": [8, 6] },
+    "The hill above the Storm Wall": { "at": [462, 722], "minZoom": 2, "kind": "landmark", "offset": [8, 3] },
+    "The breaches": { "at": [1284, 264], "minZoom": 1.9, "kind": "battlefield", "offset": [0, -8] },
+    "Poseidon’s fountain": { "at": [1174, 441], "minZoom": 2.4, "kind": "landmark", "offset": [0, 11] },
+    "The Bank of Heliopolis": { "at": [1104, 604], "minZoom": 1.9, "kind": "landmark", "offset": [8, 3] },
+    "Statue of Helios": { "at": [1036, 680], "minZoom": 2, "kind": "landmark", "offset": [0, 12] },
+    "The Morning Star": { "at": [1250, 811], "minZoom": 1.8, "kind": "station", "offset": [0, -8] }
   },
   "regions": {
-    "Continent of Helios": [
-      0,
-      0,
-      980,
-      960
-    ],
-    "Siege of Heliopolis": [
-      980,
-      0,
-      420,
-      960
-    ],
-    "Northern Helios & Tyche": [
-      50,
-      160,
-      565,
-      260
-    ],
-    "Hesperides & Kylor Pass": [
-      130,
-      250,
-      275,
-      535
-    ],
-    "The Waste of Ladon": [
-      230,
-      285,
-      470,
-      490
-    ],
-    "Petasos & Eastern Helios": [
-      575,
-      145,
-      395,
-      775
-    ]
-  },
-  "within": {
-    "The Storm Wall": "Heliopolis",
-    "Glirastes's Spire": "Heliopolis",
-    "Via Triumphia": "Heliopolis",
-    "The Hippodrome": "Heliopolis",
-    "The Mound of Votum": "Heliopolis"
+    "Continent of Helios": [0, 0, 948, 960],
+    "Siege of Heliopolis": [948, 0, 452, 960],
+    "Northern Helios & Tyche": [20, 180, 700, 270],
+    "Hesperides & Kylor Pass": [340, 280, 260, 520],
+    "The Waste of Ladon": [370, 360, 500, 440],
+    "Petasos & Eastern Helios": [540, 130, 400, 720]
   }
 }

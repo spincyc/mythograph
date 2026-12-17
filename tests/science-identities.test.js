@@ -8,6 +8,7 @@ const chart = (id) => worlds.find((w) => w.id === id + "-genealogy").geography;
 const node = (g, id) => g.nodes.find((n) => n.id === id);
 const forms = (g, id) => node(g, id).forms.map((f) => f.name);
 const link = (g, from, to, kind) => g.edges.some((e) => e.from === from && e.to === to && e.kind === kind);
+const parents = (g, child) => g.unions.filter((u) => u.children?.includes(child)).flatMap((u) => u.partners).sort();
 
 test("Each identity has a scene locator, source and unambiguous tour stop", () => {
   for (const { id, geography: g, books } of worlds) {
@@ -27,15 +28,15 @@ test("Each identity has a scene locator, source and unambiguous tour stop", () =
 test("Dune gives both parents of the twins and keeps the two sons named Leto separate", () => {
   const g = chart("dune");
   assert.equal(node(g, "faroula").status, "canonical");
-  assert.ok(link(g, "faroula", "chani", "parent"));
+  assert.deepEqual(parents(g, "chani"), ["faroula", "liet_kynes"]);
   assert.ok(!node(g, "pardot_kynes").aliases?.includes("Uliet"));
   for (const child of ["leto_firstborn", "leto_ii", "ghanima"]) {
-    for (const parent of ["paul_atreides", "chani"]) assert.ok(link(g, parent, child, "parent"));
+    assert.deepEqual(parents(g, child), ["chani", "paul_atreides"]);
   }
   assert.ok(forms(g, "leto_ii").includes("Sandtrout skin"));
   assert.ok(forms(g, "paul_atreides").includes("The Preacher"));
   assert.ok(link(g, "baron_harkonnen", "alia_atreides", "possession"));
-  assert.ok(link(g, "leto_ii", "ghanima", "marriage"));
+  assert.ok(g.unions.some((u) => u.kind === "marriage" && u.partners.includes("leto_ii") && u.partners.includes("ghanima") && !u.children?.length));
   assert.ok(g.unions.some((u) => u.partners.includes("faradn_corrino") && u.children.includes("golden_path_line")));
 });
 

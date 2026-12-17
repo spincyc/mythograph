@@ -32,7 +32,7 @@ test("polar Arrakis has no fixed compass or distance bar and each book stays in 
   assert.equal(g.compass, undefined);
   assert.doesNotMatch(ornament.scaleBar(w.styles.parchment, g), /<rect/);
   const p = map.plate(w, "parchment");
-  assert.match(p.ground, /THREE ERAS · NOT TO SCALE/);
+  assert.match(p.ground, /SCALES DIFFER FROM PANEL TO PANEL/);
   assert.match(p.labels, /North toward the Polar Sink/);
   const [divider] = g.panels.x;
   const inEra = (book, x, y, width = 0, height = 0) =>

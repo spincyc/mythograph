@@ -42,9 +42,12 @@ test("Dune records Tanidia as Jessica’s mother and keeps the prequel alias dis
   const mother = g.nodes.find((n) => n.name === "Tanidia Nerus");
   assert.equal(mother.status, "canonical");
   cites(g, mother, /dunenewsnet/);
-  assert.ok(g.edges.some((e) => e.from === mother.id && e.to === "lady_jessica" && e.certainty === "canonical"));
+  const parents = g.unions.find((u) => u.children?.includes("lady_jessica"));
+  assert.deepEqual([...parents.partners].sort(), ["baron_harkonnen", mother.id]);
+  assert.equal(parents.certainty, "canonical");
   assert.ok(g.edges.some((e) => e.from === mother.id && e.to === "mohiam" && e.kind === "identity" && e.certainty === "disputed"));
   assert.ok(!g.edges.some((e) => e.from === "mohiam" && e.to === "lady_jessica"));
+  assert.ok(!g.unions.some((u) => u.partners.includes("mohiam")));
 });
 
 test("Foundation separates Gaal’s arrival and trial from Seldon’s death two years later", () => {

@@ -1,296 +1,87 @@
 [
+  { "from": "Lizard", "to": "New Viron", "mode": "sea", "via": [[862, 356], [840, 380], [852, 424], [930, 456]] },
+  { "from": "New Viron", "to": "Mucor's Rock", "mode": "sea", "via": [[1004, 486], [940, 552]] },
+  { "from": "Mucor's Rock", "to": "Where Seawrack Comes Aboard", "mode": "sea", "via": [[800, 490], [786, 370]] },
+  { "from": "Where Seawrack Comes Aboard", "to": "The Weed Island", "mode": "sea", "via": [[770, 230]] },
+  { "from": "The Weed Island", "to": "The Pit", "mode": "sea", "via": [[626, 290], [604, 352], [628, 396]] },
+  { "from": "The Pit", "to": "He-pen-sheep's Camp", "mode": "sea", "via": [[622, 424], [590, 444]] },
   {
-    "from": "Pajarocu",
-    "to": "Landing Beach",
-    "via": [
-      [
-        544,
-        492
-      ],
-      [
-        840,
-        456
-      ]
-    ],
-    "mode": "starship"
+    "from": "He-pen-sheep's Camp",
+    "to": "The River Mouth",
+    "mode": "sea",
+    "via": [[580, 490], [596, 560], [600, 620]]
   },
   {
     "from": "Lizard",
-    "to": "New Viron",
-    "via": [
-      [
-        474,
-        188
-      ]
-    ],
-    "mode": "sea"
+    "to": "The River Mouth",
+    "mode": "sea",
+    "via": [[840, 382], [810, 470], [740, 560], [640, 640]]
   },
+  { "from": "The River Mouth", "to": "Wichote", "mode": "river", "via": [[528, 637], [490, 650]] },
+  { "from": "Wichote", "to": "Pajarocu", "mode": "river", "via": [[433, 594], [446, 552]] },
   {
-    "from": "New Viron",
-    "to": "Mucor's Rock",
-    "via": [
-      [
-        452,
-        274
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Mucor's Rock",
-    "to": "Seawrack's Island",
-    "via": [
-      [
-        328,
-        358
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Seawrack's Island",
-    "to": "Archipelago",
-    "via": [
-      [
-        292,
-        478
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Archipelago",
+    "from": "The River Mouth",
     "to": "Pajarocu",
-    "via": [
-      [
-        278,
-        544
-      ]
-    ],
-    "mode": "sea"
+    "mode": "river",
+    "via": [[528, 637], [490, 650], [452, 636], [433, 594], [446, 552]]
   },
-  {
-    "from": "New Viron",
-    "to": "Archipelago",
-    "via": [
-      [
-        432,
-        392
-      ]
-    ],
-    "mode": "sea"
-  },
+  { "from": "He-pen-sheep's Camp", "to": "Pajarocu", "mode": "land", "via": [[498, 470]] },
   {
     "from": "Pajarocu",
-    "to": "New Viron",
-    "via": [
-      [
-        324,
-        412
-      ],
-      [
-        434,
-        314
-      ]
-    ],
-    "mode": "sea"
+    "to": "The Landing",
+    "mode": "starship",
+    "directed": true,
+    "via": [[412, 458], [394, 390], [372, 290]]
   },
+  { "from": "Gaon", "to": "The Nadi Landing", "mode": "river", "via": [[1172, 674]] },
+  { "from": "Gaon", "to": "The Front against Han", "mode": "land", "via": [[1242, 740]] },
+  { "from": "Han", "to": "Gaon", "mode": "river", "via": [[1250, 790], [1240, 730]] },
+  { "from": "The Nadi Landing", "to": "Brother and Sister's Hut", "mode": "land", "via": [[1120, 640]] },
+  { "from": "Gaon", "to": "Brother and Sister's Hut", "mode": "air", "via": [[1176, 640]] },
+  { "from": "Brother and Sister's Hut", "to": "Blanko", "mode": "land", "via": [[1150, 530], [1170, 460]] },
+  { "from": "Blanko", "to": "Fava's Hill", "mode": "land", "via": [[1220, 386]] },
+  { "from": "Inclito's Farm", "to": "Fava's Hill", "mode": "land", "via": [[1228, 386]] },
+  { "from": "Soldo", "to": "The Cornfields", "mode": "land", "via": [[1262, 372]] },
+  { "from": "The Road from Blanko", "to": "The Last Inn", "mode": "land", "via": [[1146, 306]] },
+  { "from": "The Snow Road", "to": "Dorp", "mode": "land", "via": [[1060, 218], [1014, 168]] },
+  { "from": "The Landing", "to": "City of the Inhumi", "mode": "land", "via": [[288, 224], [262, 264]] },
+  {
+    "from": "City of the Inhumi",
+    "to": "The Small Settlement",
+    "mode": "land",
+    "via": [[128, 340], [116, 400], [146, 484], [220, 540]]
+  },
+  { "from": "City of the Inhumi", "to": "Where Krait Dies", "mode": "land", "via": [[250, 380], [240, 430]] },
+  {
+    "from": "City of the Inhumi",
+    "to": "The Broken Lander",
+    "mode": "land",
+    "via": [[250, 380], [270, 480], [262, 600]]
+  },
+  { "from": "Where Krait Dies", "to": "The Broken Lander", "mode": "land", "via": [[206, 540], [212, 620]] },
+  { "from": "The Broken Lander", "to": "Sinew's Village", "mode": "land", "via": [[276, 750]] },
   {
     "from": "Dorp",
-    "to": "Archipelago",
-    "via": [
-      [
-        438,
-        494
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Archipelago",
-    "to": "Mucor's Rock",
-    "via": [
-      [
-        362,
-        444
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Gaon",
-    "to": "Dorp",
-    "via": [
-      [
-        482,
-        588
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Gaon",
-    "to": "Han",
-    "via": [
-      [
-        612,
-        804
-      ]
-    ],
-    "mode": "land"
-  },
-  {
-    "from": "Gaon",
-    "to": "Blanko",
-    "via": [
-      [
-        592,
-        662
-      ]
-    ],
-    "mode": "land"
-  },
-  {
-    "from": "Blanko",
-    "to": "Neighbor Ruins",
-    "via": [
-      [
-        654,
-        464
-      ]
-    ],
-    "mode": "land"
-  },
-  {
-    "from": "Neighbor Ruins",
-    "to": "Soldo",
-    "via": [
-      [
-        728,
-        456
-      ]
-    ],
-    "mode": "land"
-  },
-  {
-    "from": "Blanko",
-    "to": "Soldo",
-    "via": [
-      [
-        676,
-        566
-      ]
-    ],
-    "mode": "land"
-  },
-  {
-    "from": "Blanko",
-    "to": "Dorp",
-    "via": [
-      [
-        558,
-        502
-      ]
-    ],
-    "mode": "land"
-  },
-  {
-    "from": "New Viron",
-    "to": "Blanko",
-    "via": [
-      [
-        554,
-        394
-      ]
-    ],
-    "mode": "land"
-  },
-  {
-    "from": "Landing Beach",
-    "to": "Sinew's Camp",
-    "via": [
-      [
-        982,
-        586
-      ]
-    ],
-    "mode": "land"
-  },
-  {
-    "from": "Landing Beach",
-    "to": "Ruined City",
-    "via": [
-      [
-        1044,
-        418
-      ]
-    ],
-    "mode": "land"
-  },
-  {
-    "from": "Ruined City",
-    "to": "Inhumi Marshes",
-    "via": [
-      [
-        1188,
-        496
-      ]
-    ],
-    "mode": "land"
-  },
-  {
-    "from": "Inhumi Marshes",
-    "to": "Sinew's Camp",
-    "via": [
-      [
-        1148,
-        654
-      ]
-    ],
-    "mode": "land"
-  },
-  {
-    "from": "Sinew's Camp",
-    "to": "Ruined City",
-    "via": [
-      [
-        1112,
-        566
-      ]
-    ],
-    "mode": "land"
-  },
-  {
-    "from": "Ruined City",
-    "to": "Lander Clearing",
-    "via": [
-      [
-        1184,
-        594
-      ]
-    ],
-    "mode": "land"
-  },
-  {
-    "from": "Archipelago",
-    "to": "The Pit",
+    "to": "New Viron",
     "mode": "sea",
-    "via": [
-      [
-        342,
-        533
-      ]
-    ]
+    "via": [[950, 126], [872, 150], [826, 220], [818, 330], [824, 424], [912, 476]]
   },
+  { "from": "Mucor's Rock", "to": "Lizard", "mode": "sea", "via": [[822, 520], [812, 430], [836, 378], [862, 356]] },
   {
-    "from": "The Pit",
-    "to": "Pajarocu",
+    "from": "Dorp",
+    "to": "Lizard",
     "mode": "sea",
-    "via": [
-      [
-        267,
-        505
-      ]
-    ]
-  }
+    "via": [[950, 126], [872, 150], [826, 220], [820, 340], [838, 378], [862, 356]]
+  },
+  { "from": "New Viron", "to": "Toward Pajarocu", "mode": "sea", "via": [[1006, 498], [960, 620], [840, 700]] },
+  { "from": "Fava's Hill", "to": "City of the Inhumi", "break": "A journey in sleep. Their bodies stay on Blue." },
+  { "from": "City of the Inhumi", "to": "Soldo", "break": "A journey in sleep. Their bodies stay on Blue." },
+  { "from": "Soldo", "to": "Fava's Hill", "break": "They wake on the hillside, where their bodies lay." },
+  {
+    "from": "The Road from Blanko",
+    "to": "Sinew's Village",
+    "break": "A journey in sleep. Their bodies stay on Blue."
+  },
+  { "from": "Dorp", "to": "The Tower by the Cliffs", "break": "A journey in sleep. Their bodies stay on Blue." },
+  { "from": "Fava's Hill", "to": "The Farmhouse", "break": "Another night, after the battle." }
 ]

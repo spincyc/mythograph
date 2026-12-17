@@ -132,7 +132,7 @@ A notice in Moll folds the advertisement and Reese’s hiring into one milestone
 <a id="reading-079"></a>
 ### The Lees of Laughter’s End
 
-[Record](../../data/necromancers/tale-03.json#L129) · [View](../../data/necromancers/places.json) · [Wave 41](../../research/verification-v6/malazan.md#malazan) · [Wave 42](../../research/verification-v7/malazan.md#malazan)
+[Record](../../data/necromancers/tale-03.json) · [View](../../data/necromancers/places.json) · [Wave 41](../../research/verification-v6/malazan.md#malazan) · [Wave 42](../../research/verification-v7/malazan.md#malazan)
 
 Checks [9 retain · partial](../../research/verification-v7/malazan.md#malazan-9)
 
@@ -147,7 +147,7 @@ The shared crossing from Moll suits the Suncurl’s company. At Laughter’s End
 <a id="reading-080"></a>
 ### The Wurms of Blearmouth
 
-[Record](../../data/necromancers/tale-05.json#L271) · [View](../../data/necromancers/passages.json) · [Wave 41](../../research/verification-v6/malazan.md#malazan) · [Wave 42](../../research/verification-v7/malazan.md#malazan)
+[Record](../../data/necromancers/tale-05.json) · [View](../../data/necromancers/passages.json) · [Wave 41](../../research/verification-v6/malazan.md#malazan) · [Wave 42](../../research/verification-v7/malazan.md#malazan)
 
 Checks [10](../../research/verification-v6/malazan.md#malazan-10)
 
@@ -162,7 +162,7 @@ The single path from Strand to Spendrugle makes the climb legible. It leaves the
 <a id="reading-081"></a>
 ### The Healthy Dead
 
-[Record](../../data/necromancers/tale-02.json#L37) · [View](../../data/necromancers/passages.json) · [Wave 41](../../research/verification-v6/malazan.md#malazan) · [Wave 42](../../research/verification-v7/malazan.md#malazan)
+[Record](../../data/necromancers/tale-02.json) · [View](../../data/necromancers/passages.json) · [Wave 41](../../research/verification-v6/malazan.md#malazan) · [Wave 42](../../research/verification-v7/malazan.md#malazan)
 
 Checks [11 correct · passage](../../research/verification-v7/malazan.md#malazan-11)
 
@@ -267,7 +267,7 @@ Expanding the Y’Ghatan survivors pin draws the first seven routes in roster or
 <a id="reading-088"></a>
 ### Crack’d Pot Trail
 
-[Record](../../data/necromancers/tale-04.json#L291) · [View](../../atlas/reader/journeys-ui.js) · [Wave 41](../../research/verification-v6/malazan.md#malazan) · [Wave 42](../../research/verification-v7/malazan.md#malazan)
+[Record](../../data/necromancers/tale-04.json) · [View](../../atlas/reader/journeys-ui.js) · [Wave 41](../../research/verification-v6/malazan.md#malazan) · [Wave 42](../../research/verification-v7/malazan.md#malazan)
 
 Checks [18 retain · partial](../../research/verification-v7/malazan.md#malazan-18)
 
@@ -282,7 +282,7 @@ The caravan note warns that some travelers die before the river. Expanding the g
 <a id="reading-089"></a>
 ### The Fiends of Nightmaria
 
-[Record](../../data/necromancers/tale-06.json#L90) · [View](../../data/malazan-timeline/geography.json) · [Wave 41](../../research/verification-v6/malazan.md#malazan) · [Wave 42](../../research/verification-v7/malazan.md#malazan)
+[Record](../../data/necromancers/tale-06.json) · [View](../../data/malazan-timeline/geography.json) · [Wave 41](../../research/verification-v6/malazan.md#malazan) · [Wave 42](../../research/verification-v7/malazan.md#malazan)
 
 Checks [19 correct · partial](../../research/verification-v7/malazan.md#malazan-19)
 
@@ -297,7 +297,7 @@ Ophal’s lone palace pin captures the declaration of war. The timeline stops at
 <a id="reading-090"></a>
 ### Upon a Dark of Evil Overlords
 
-[Record](../../data/necromancers/tale-07.json#L157) · [View](../../data/malazan-timeline/geography.json) · [Wave 41](../../research/verification-v6/malazan.md#malazan) · [Wave 42](../../research/verification-v7/malazan.md#malazan)
+[Record](../../data/necromancers/tale-07.json) · [View](../../data/malazan-timeline/geography.json) · [Wave 41](../../research/verification-v6/malazan.md#malazan) · [Wave 42](../../research/verification-v7/malazan.md#malazan)
 
 Checks [20 disputed · indirect](../../research/verification-v7/malazan.md#malazan-20)
 

@@ -1,367 +1,665 @@
 {
   "title": "Dark Age",
   "series": "Iron Gold Tetralogy",
-  "limits": "Chronicles the full terrestrial war across Mercury's Continent of Helios and the Siege of Heliopolis urban inset (December 753 – March 754 PCE): Orion's Storm Gods hypercane, the atomic obliteration of Red Reach, the flooding of Tyche, Alexandar's march through Kylor Pass, the 39-hour Battle of the Ladon, Atlas's terror campaign at Angelia and Erebos, Glirastes's EMP, Lysander's Hippodrome cavalry charge down Via Triumphia, and Cassius's Archimedes extraction from the Mound of Votum.",
+  "limits": "Covers the Mercury chapters only, from the wreck of the fleet to the pact at the Graveyard of Tyrants. Days and hours follow the Red Rising Wiki’s reckoning from the chapters. Crossings of open desert are drawn as likely lines.",
   "sources": [
-    "https://en.wikipedia.org/wiki/Dark_Age_(novel)",
-    "https://red-rising.fandom.com/wiki/Dark_Age",
-    "https://red-rising.fandom.com/wiki/Helios",
-    "https://red-rising.fandom.com/wiki/Tyche",
-    "https://red-rising.fandom.com/wiki/Heliopolis",
-    "https://red-rising.fandom.com/wiki/Battle_of_the_Ladon",
     "https://manatoastmedia.com/dark-age-recap/",
-    "https://red-rising.fandom.com/wiki/Cicero_au_Votum"
+    "https://bookworm.wiki/red-rising-saga/books/dark-age",
+    "https://red-rising.fandom.com/wiki/The_Battle_of_the_Ladon",
+    "https://red-rising.fandom.com/wiki/The_Long_Night",
+    "https://red-rising.fandom.com/wiki/Heliopolis",
+    "https://red-rising.fandom.com/wiki/Tyche",
+    "https://red-rising.fandom.com/wiki/Mercury",
+    "https://red-rising.fandom.com/wiki/Cicero_au_Votum",
+    "https://red-rising.fandom.com/wiki/Alexandar_au_Arcos",
+    "https://red-rising.fandom.com/wiki/Atlas_au_Raa",
+    "https://red-rising.fandom.com/wiki/Orion_xe_Aquarii",
+    "https://red-rising.fandom.com/wiki/Glirastes"
   ],
   "routes": [
     {
       "name": "Darrow of Lykos",
       "stops": [
+        "Wreck of the White Fleet",
         "Heliopolis",
-        "Storm Gods Array",
-        "Red Reach",
+        "The Storm God Dig",
+        "Angelia",
+        "Skyhook 11",
+        "Plains of Caduceus",
         "Tyche",
-        "Waste of Ladon",
-        "Heliopolis",
+        "Kylor Pass",
+        "The Storm God",
+        "Graveyard of Tyrants",
         "The Storm Wall",
+        "The Mound of Votum",
+        "Lady Beatrice",
+        "The Water Plaza",
         "Via Triumphia",
         "The Mound of Votum",
-        "Caliban Orbital Approach"
+        "Above Mercury"
       ],
-      "note": "Overrides and executes a rogue Orion at the Storm Gods Array to halt planetary genocide, survives the Society's atomic strike on Red Reach, abandons flooded Tyche to save Heliopolis across the Waste of Ladon, breaks Ajax's breach along the Storm Wall and Via Triumphia, and is extracted from the Mound of Votum by Cassius aboard the Archimedes after Glirastes's EMP shatters his defense.",
-      "refs": [0, 1, 2, 3, 4, 5],
-      "time": "753–754 PCE · Storm Gods to the Fall of Heliopolis"
+      "visits": [
+        {
+          "id": "darrow/wreck",
+          "place": "Wreck of the White Fleet",
+          "label": "Hiding in the wreckage",
+          "locator": "Prologue · Blood Red",
+          "note": "Darrow and a few Howlers wait for three weeks among the dead ships, then board the craft carrying Orion to Atalantia and bring her out.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "darrow/camp",
+          "place": "Heliopolis",
+          "label": "The wounded outside the city",
+          "locator": "Chapter 1 · Till the Vale",
+          "note": "He visits soldiers blinded by Atlas’s men. An old friend from the mines gives him a tin of Martian soil.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "darrow/ice",
+          "place": "The Storm God Dig",
+          "label": "Under the polar ice",
+          "locator": "Chapters 3 and 5",
+          "note": "Engineers free the last of seven buried weather machines. Darrow plans to use them to blind the invaders.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "darrow/angelia",
+          "place": "Angelia",
+          "label": "The reactors",
+          "locator": "Chapters 7 and 9",
+          "note": "Atlas has impaled the garrison and poisoned the city. From here he overloads the linked reactors, and the northern shields go down.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "darrow/skyhook",
+          "place": "Skyhook 11",
+          "label": "The bomb on Red Reach",
+          "locator": "Chapter 11 · Red Reach",
+          "note": "From a platform in the hills Darrow speaks to the men in the base as the bomb falls. Then he arms with the Helldiver Legion.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "darrow/plains",
+          "place": "Plains of Caduceus",
+          "label": "Scorpio’s landing",
+          "locator": "Chapter 13 · Plains of Caduceus",
+          "note": "The Helldivers catch four Votum legions unloading in the storm. Darrow kills Scorpio au Votum.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "darrow/tyche",
+          "place": "Tyche",
+          "label": "Orion and the flood",
+          "locator": "Chapter 15 · Tyche",
+          "note": "Waves cover a third of the city. Orion refuses to stop, and Darrow cuts her out of the machine, knowing it will kill her. He turns south to save Heliopolis.",
+          "refs": [0, 2, 5]
+        },
+        {
+          "id": "darrow/pass",
+          "place": "Kylor Pass",
+          "label": "Avalanches",
+          "locator": "Chapter 17 · Heliopolis",
+          "note": "Darrow tries to stay under cover of the mountains. Avalanches drive the column out onto the desert.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "darrow/machine",
+          "place": "The Storm God",
+          "label": "Lysander’s line",
+          "locator": "Chapter 16 · Rider of the Storm",
+          "note": "His column overruns the survivors at the fallen machine and moves on.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "darrow/graveyard",
+          "place": "Graveyard of Tyrants",
+          "label": "Ambush above the city",
+          "locator": "Chapter 17 · Heliopolis",
+          "note": "Past the dumped statues he looks down on the siege. Atlas’s men seize him, and the Morning Star arrives in time to free him.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "darrow/wall",
+          "place": "The Storm Wall",
+          "label": "The city holds",
+          "locator": "Chapter 17 · Heliopolis",
+          "note": "The First Army breaks Ajax’s lines against the wall. Darrow fights until his heart gives way.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "darrow/war-room",
+          "place": "The Mound of Votum",
+          "label": "Terms refused",
+          "locator": "Chapters 32 to 35",
+          "note": "Atalantia offers to spare the soldiers as slaves in exchange for the officers. The officers refuse and ask Darrow to take them home.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "darrow/estate",
+          "place": "Lady Beatrice",
+          "label": "Alexandar dead",
+          "locator": "Chapter 81 · Dark Age",
+          "note": "Darrow learns that Cato is Lysander and reaches Glirastes’s house too late.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "darrow/fall",
+          "place": "The Water Plaza",
+          "label": "The lights go out",
+          "locator": "Chapters 81 and 83",
+          "note": "He is chasing Lysander over the city when the pulse brings every flier down. He digs himself out and gathers what men he can.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "darrow/street",
+          "place": "Via Triumphia",
+          "label": "The last line",
+          "locator": "Chapters 84 and 85",
+          "note": "Infantry with spears cut from fences meet the charge. The line breaks. Lysander puts a blade through Darrow’s lung.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "darrow/tower",
+          "place": "The Mound of Votum",
+          "label": "Cassius in the tower",
+          "locator": "Chapter 86 · Legion’s End",
+          "note": "Darrow waits for the end with Pax’s key and the soil from Lykos. Cassius walks in alive.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "darrow/away",
+          "place": "Above Mercury",
+          "label": "Away in the Archimedes",
+          "locator": "Chapter 87 · Ghost",
+          "note": "The ship cuts its way out of the Mound and vanishes under its cloak. About two hundred escape in it.",
+          "refs": [0, 3]
+        }
+      ],
+      "note": "Darrow crosses the continent in little more than a day, losing two thirds of the men who left Tyche with him. A month later he loses the city too.",
+      "refs": [0, 1, 2, 3],
+      "time": "November 753 to February 754"
     },
     {
       "name": "Lysander au Lune",
       "stops": [
-        "Caliban Orbital Approach",
+        "The Ash Armada",
+        "Ajax’s Landing",
+        "The Storm God",
         "Waste of Ladon",
-        "Angelia",
         "Erebos",
+        "Gorgon Caves",
         "Heliopolis",
+        "Lady Beatrice",
+        "The Water Plaza",
         "The Hippodrome",
         "Via Triumphia",
         "The Mound of Votum",
         "Heliopolis",
-        "Waste of Ladon"
+        "Tyche",
+        "Graveyard of Tyrants"
       ],
-      "note": "Rejects Apollonius’s first offer in the Ladon. After entering Heliopolis with Alexandar, Lysander kills him at Glirastes’s estate. The blackout follows. Lysander rallies the Praetorians at the Hippodrome and later returns to the Ladon to recruit Apollonius.",
-      "refs": [0, 1, 2, 4, 5, 6],
-      "time": "753–754 PCE · Ladon Iron Rain to the pact"
+      "visits": [
+        {
+          "id": "lysander/fleet",
+          "place": "The Ash Armada",
+          "label": "Atalantia’s flagship",
+          "locator": "Chapters 2 to 8",
+          "note": "Lysander comes with the Rim’s envoys. To prove himself he agrees to fall with Ajax’s legion.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "lysander/landing",
+          "place": "Ajax’s Landing",
+          "label": "The sandstorm",
+          "locator": "Chapter 12 · White Golems",
+          "note": "A thousand Praetorians kneel to him. Then a wall of sand wrecks the landing.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "lysander/machine",
+          "place": "The Storm God",
+          "label": "In the eye of the storm",
+          "locator": "Chapters 14 and 16",
+          "note": "He and Cicero’s men bring the machine down about three in the morning. Ajax refuses to fetch him. Darrow’s column arrives, and a burning boot thruster destroys half of Lysander’s face.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "lysander/desert",
+          "place": "Waste of Ladon",
+          "label": "The walk north",
+          "locator": "Chapters 34, 38 and 39",
+          "note": "Another storm parts him from his companions. He shelters in a hydra’s burrow, kills the assassins Ajax has sent, and turns down an offer from Apollonius.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "lysander/erebos",
+          "place": "Erebos",
+          "label": "The drowned library",
+          "locator": "Chapter 42 · A Chorus upon the Pale",
+          "note": "The dam has broken over the city. He stops to help a man on one of Atlas’s stakes and is caught in a net.",
+          "refs": [0, 1, 6]
+        },
+        {
+          "id": "lysander/caves",
+          "place": "Gorgon Caves",
+          "label": "Cato",
+          "locator": "Chapters 43 and 59",
+          "note": "He passes himself off as Cato to his cousin Alexandar. Atlas recognises him, and the two of them stage an escape.",
+          "refs": [0, 1, 9]
+        },
+        {
+          "id": "lysander/city",
+          "place": "Heliopolis",
+          "label": "Into the city",
+          "locator": "Chapters 60 to 62",
+          "note": "Darrow himself picks up the fugitives and flies them through the shield. Lysander is questioned and released to Glirastes.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "lysander/estate",
+          "place": "Lady Beatrice",
+          "label": "Turning Glirastes",
+          "locator": "Chapters 64, 78 and 80",
+          "note": "Lysander wins over his old teacher and the servants. On the night of the rising he shoots Alexandar there.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "lysander/plaza",
+          "place": "The Water Plaza",
+          "label": "Into the fountain",
+          "locator": "Chapters 81 and 82",
+          "note": "He kicks off his boots, the missiles follow them, and he falls into the pool as the pulse goes off.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "lysander/horses",
+          "place": "The Hippodrome",
+          "label": "The Horn of Helios",
+          "locator": "Chapter 82 · This Summons Legions",
+          "note": "He mounts Blood of Empire and calls the rest of the herd with the horn. The freed Praetorians ride with him.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "lysander/charge",
+          "place": "Via Triumphia",
+          "label": "The charge",
+          "locator": "Chapters 84 and 85",
+          "note": "More than four hundred riders break the barricade at the plaza. He runs Darrow down beyond the bank.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "lysander/mound",
+          "place": "The Mound of Votum",
+          "label": "The ship escapes",
+          "locator": "Chapter 87 · Ghost",
+          "note": "Outside the Mound he sees Cassius in the open bay of the departing ship.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "lysander/triumph",
+          "place": "Heliopolis",
+          "label": "The Triumph",
+          "locator": "Chapter 89 · Triumph of the Long Night",
+          "note": "He kneels to Atalantia and offers marriage before her sniper can fire.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "lysander/rebuilding",
+          "place": "Tyche",
+          "label": "The ruined capital",
+          "locator": "Chapter 89",
+          "note": "Atalantia puts him and Glirastes in charge of rebuilding the city.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "lysander/pact",
+          "place": "Graveyard of Tyrants",
+          "label": "The pact",
+          "locator": "Chapter 92 · Graveyard of Tyrants",
+          "note": "As ships raise the statues again he makes an alliance with Apollonius.",
+          "refs": [0, 1, 6]
+        }
+      ],
+      "note": "Lysander comes to earn his scar. Abandoned by Ajax and taken by Atlas, he enters Heliopolis under a false name and leads the rising that takes it.",
+      "refs": [0, 1, 2, 3],
+      "time": "January to March 754"
     },
     {
       "name": "Free Legions Retreat to Heliopolis",
-      "stops": [
-        "Tyche",
-        "Waste of Ladon",
-        "Heliopolis",
-        "The Storm Wall",
-        "Via Triumphia",
-        "The Mound of Votum"
-      ],
-      "note": "Darrow's battered Republic core breaks away from flooded Tyche, fights across the scorching Waste of Ladon to relieve Heliopolis, holds the Storm Wall and Via Triumphia against Ajax, and makes its final stand inside the Mound of Votum.",
-      "refs": [0, 1, 3, 4, 5],
-      "time": "January–March 754 PCE",
-      "members": [
-        "Darrow of Lykos",
-        "Harnassus",
-        "Rhonna O'Lykos",
-        "Thraxa au Telemanus",
-        "Screwface"
-      ]
+      "stops": ["Tyche", "Kylor Pass", "The Storm God", "Graveyard of Tyrants", "Heliopolis"],
+      "note": "Chapters 15 to 17. The Helldiver Legion rides through the night and most of it does not arrive. It reaches the wall on the morning of 6 January, short of power and sick from radiation.",
+      "refs": [0, 2],
+      "time": "5 and 6 January 754",
+      "members": ["Darrow of Lykos", "Screwface"]
+    },
+    {
+      "name": "Thraxa’s Relief Column",
+      "stops": ["Kydon", "Waste of Ladon", "Heliopolis"],
+      "note": "Chapters 15 and 17. Rhonna finds Thraxa and gives her Darrow’s order. The First Army crosses the desert in the lee of the Morning Star and falls on the besiegers. Its exact line is not given.",
+      "refs": [0, 1, 2],
+      "time": "5 and 6 January 754",
+      "members": ["Thraxa au Telemanus", "Rhonna O'Lykos", "Colloway xe Char"]
+    },
+    {
+      "name": "Refugees of Tyche",
+      "stops": ["Tyche", "Heliopolis", "GravLoop Station"],
+      "note": "Chapters 15 and 32. More than 83,000 people escape through the tunnel under the mountains while Alexandar’s knights hold the station. Darrow later has the Heliopolis end brought down.",
+      "refs": [0, 1, 5],
+      "time": "5 to 8 January 754",
+      "members": []
     },
     {
       "name": "Lysander & Rim Iron Rain",
-      "stops": [
-        "Caliban Orbital Approach",
-        "Waste of Ladon"
-      ],
-      "note": "Joint Core–Rim vanguard dropping through hypercane winds onto the Waste of Ladon to spring the Battle of the Ladon before Seraphina au Raa is killed by a railgun slug.",
-      "refs": [0, 1, 5],
-      "time": "January 754 PCE",
-      "members": [
-        "Lysander au Lune",
-        "Seraphina au Raa",
-        "Kalindora au San",
-        "Cicero au Votum"
-      ]
+      "stops": ["The Ash Armada", "Ajax’s Landing", "The Storm God"],
+      "note": "Chapters 10, 12 and 14. Lysander, Seraphina and Kalindora fall with Ajax’s legion, then march west with the Praetorians to find the machine behind the sandstorm.",
+      "refs": [0, 1, 2],
+      "time": "5 January 754",
+      "members": ["Lysander au Lune", "Seraphina au Raa", "Kalindora au San"]
     },
     {
       "name": "Ladon Survival Trek",
-      "stops": [
-        "Waste of Ladon",
-        "Angelia",
-        "Erebos"
-      ],
-      "note": "Lysander, Kalindora and Cicero cross the Ladon together until a storm separates them. Republic scouts take Kalindora and Cicero to Heliopolis. Only Lysander continues toward Erebos.",
-      "refs": [0, 1, 2, 5, 6, 7],
-      "time": "January–February 754 PCE",
-      "members": [
-        "Lysander au Lune",
-        "Kalindora au San",
-        "Cicero au Votum"
-      ]
-    },
-    {
-      "name": "Praetorian Cavalry Charge",
-      "stops": [
-        "The Hippodrome",
-        "Via Triumphia",
-        "The Mound of Votum"
-      ],
-      "note": "After the blackout, Kalindora and the freed Praetorians join Lysander at the Hippodrome. He rides Blood of Empire down Via Triumphia. Cicero reaches the Mound separately.",
-      "refs": [0, 1, 4, 6, 7],
-      "time": "March 754 PCE · The Long Night",
-      "members": [
-        "Lysander au Lune",
-        "Kalindora au San"
-      ]
+      "stops": ["The Storm God", "Waste of Ladon"],
+      "note": "Chapters 34 and 38. Lysander, Kalindora and Cicero walk north together until a storm parts them. Republic scouts take Kalindora and Cicero to Heliopolis. Lysander goes on alone.",
+      "refs": [0, 1, 7],
+      "time": "January 754",
+      "members": ["Lysander au Lune", "Kalindora au San", "Cicero au Votum"]
     },
     {
       "name": "Society Siege of Heliopolis",
-      "stops": [
-        "Caliban Orbital Approach",
-        "Tyche",
-        "Waste of Ladon",
-        "Heliopolis",
-        "The Storm Wall",
-        "Via Triumphia"
-      ],
-      "note": "Atalantia au Grimmus and Ajax au Grimmus drive the Ash Legions and Iron Leopards from orbit across Tyche and the Waste of Ladon to hammer Heliopolis's Storm Wall and Via Triumphia.",
-      "refs": [0, 1, 3, 4, 5],
-      "time": "753–754 PCE",
-      "members": [
-        "Atalantia au Grimmus",
-        "Ajax au Grimmus"
-      ]
+      "stops": ["The Ash Armada", "Ajax’s Landing", "Heliopolis", "The Storm Wall"],
+      "note": "Chapters 12 and 17. Two Society legions attack Heliopolis through the night of 5 January and breach the wall. The First Army destroys them the next day.",
+      "refs": [0, 2, 4],
+      "time": "5 and 6 January 754",
+      "members": ["Ajax au Grimmus"]
+    },
+    {
+      "name": "Ash Legions",
+      "stops": ["The Ash Armada", "Tyche"],
+      "note": "Chapter 15. They land on the Talarian Peninsula and break the western wall of Tyche. The sea then cuts off and drowns a third of them.",
+      "refs": [0, 2, 5],
+      "time": "5 January 754",
+      "members": []
+    },
+    {
+      "name": "Praetorian Cavalry Charge",
+      "stops": ["The Hippodrome", "Via Triumphia"],
+      "note": "Chapters 82 to 85. The riders come out of the Hippodrome, round the Water Plaza and down the main avenue. Cicero reaches the Mound separately.",
+      "refs": [0, 3, 7],
+      "time": "5 February 754, the Long Night",
+      "members": ["Lysander au Lune", "Kalindora au San", "Rhone ti Flavinius"]
+    },
+    {
+      "name": "Support Troops",
+      "stops": ["Heliopolis", "The Mountain Tunnels"],
+      "note": "Chapters 83 and 84. Two million clerks, medics and engineers are quartered south of the Hippodrome. Darrow holds the avenues to give them time to reach the tunnels. Few get away.",
+      "refs": [0, 3],
+      "time": "5 February 754, the Long Night",
+      "members": []
     },
     {
       "name": "Archimedes Extraction",
-      "stops": [
-        "The Mound of Votum",
-        "Caliban Orbital Approach"
-      ],
-      "note": "Swooping over the Bay of Sirens as Heliopolis collapses, Cassius au Bellona lands the Archimedes atop the Mound of Votum to pull Darrow, Harnassus, Thraxa, and Screwface out of Mercury's gravity well.",
-      "refs": [0, 1, 4],
-      "time": "March 754 PCE",
-      "members": [
-        "Cassius au Bellona",
-        "Darrow of Lykos",
-        "Harnassus",
-        "Thraxa au Telemanus",
-        "Screwface"
-      ]
+      "stops": ["The Mound of Votum", "Heliopolis", "Above Mercury"],
+      "note": "Chapters 86 and 87. Cassius takes Darrow, Harnassus, Thraxa, Screwface and nearly two hundred others off the planet.",
+      "refs": [0, 3],
+      "time": "5 February 754, the Long Night",
+      "members": ["Cassius au Bellona", "Darrow of Lykos", "Harnassus", "Thraxa au Telemanus", "Screwface"]
     },
     {
       "name": "Alexandar au Arcos",
       "stops": [
-        "Red Reach",
+        "Waste of Ladon",
+        "Angelia",
+        "Skyhook 11",
+        "Plains of Caduceus",
         "Tyche",
         "Kylor Pass",
-        "Erebos",
-        "Heliopolis"
-      ],
-      "note": "Stays behind in flooded Tyche to help evacuate civilians, survives capture and reaches Heliopolis with Lysander. During a visit to Glirastes’s estate with Rhonna, Alexandar challenges Lysander to a duel. Lysander refuses and kills him before the blackout.",
-      "refs": [0, 1, 2, 3, 4, 6],
-      "time": "753–754 PCE"
-    },
-    {
-      "name": "Harnassus",
-      "stops": [
-        "Red Reach",
-        "Tyche",
-        "Waste of Ladon",
+        "Gorgon Caves",
         "Heliopolis",
-        "The Storm Wall",
-        "Via Triumphia",
-        "The Mound of Votum",
-        "Caliban Orbital Approach"
+        "Lady Beatrice"
       ],
-      "note": "Free Legions Orange Imperator who argues fiercely with Darrow across Red Reach, Tyche, and the Ladon before escaping the Mound of Votum aboard Cassius's Archimedes.",
-      "refs": [0, 1, 3, 4, 5],
-      "time": "753–754 PCE"
-    },
-    {
-      "name": "Rhonna O'Lykos",
-      "stops": [
-        "Red Reach",
-        "Tyche",
-        "Waste of Ladon",
-        "Heliopolis",
-        "The Storm Wall",
-        "Via Triumphia",
-        "The Mound of Votum"
+      "visits": [
+        {
+          "id": "alexandar/hunt",
+          "place": "Waste of Ladon",
+          "label": "Losing the trail",
+          "locator": "Chapter 7 · The Calm",
+          "note": "After six days without sleep he crashes while following Atlas across the desert.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "alexandar/angelia",
+          "place": "Angelia",
+          "label": "The impaled",
+          "locator": "Chapter 9 · Angelia",
+          "note": "Darrow has to stop him from going to the dying men, who are rigged with traps.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "alexandar/skyhook",
+          "place": "Skyhook 11",
+          "label": "Shielding Rhonna",
+          "locator": "Chapter 11 · Red Reach",
+          "note": "He covers Rhonna with his armour when the bomb falls.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "alexandar/plains",
+          "place": "Plains of Caduceus",
+          "label": "The banner",
+          "locator": "Chapter 13 · Plains of Caduceus",
+          "note": "He drags Scorpio from his war machine and plants the captured standard on Rhonna’s.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "alexandar/tyche",
+          "place": "Tyche",
+          "label": "The tunnel station",
+          "locator": "Chapter 15 · Tyche",
+          "note": "Darrow gives him his wolfcloak. Alexandar and his knights hold the station while the city empties.",
+          "refs": [0, 5, 8]
+        },
+        {
+          "id": "alexandar/pass",
+          "place": "Kylor Pass",
+          "label": "Taken",
+          "locator": "Chapter 43, told afterwards",
+          "note": "He and eight surviving knights walk south through the mountains and are captured.",
+          "refs": [8, 9]
+        },
+        {
+          "id": "alexandar/caves",
+          "place": "Gorgon Caves",
+          "label": "Prisoners",
+          "locator": "Chapters 43 and 59",
+          "note": "Atlas’s men torture the knights for weeks. Alexandar goes on believing that Darrow is alive.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "alexandar/rescue",
+          "place": "Heliopolis",
+          "label": "Back in the city",
+          "locator": "Chapters 60 and 61",
+          "note": "He rides a gravBike straight into Darrow’s shuttle and returns the cloak.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "alexandar/duel",
+          "place": "Lady Beatrice",
+          "label": "Shot by his cousin",
+          "locator": "Chapter 80 · Heir of Arcos",
+          "note": "He challenges Lysander to a duel. Lysander says there is no time and shoots him.",
+          "refs": [0, 8]
+        }
       ],
-      "note": "Darrow's niece and drachenjäger pilot who fights alongside Alexandar and Darrow from Red Reach and Tyche into Heliopolis before being separated and left stranded during the Long Night.",
-      "refs": [0, 1, 3, 4, 5],
-      "time": "753–754 PCE"
+      "note": "Darrow’s lancer saves the people of Tyche, survives the caves and is killed by the cousin he helped to rescue.",
+      "refs": [0, 8],
+      "time": "January and February 754"
     },
     {
       "name": "Thraxa au Telemanus",
       "stops": [
-        "Red Reach",
+        "Waste of Ladon",
+        "Angelia",
+        "Kydon",
+        "Waste of Ladon",
+        "Heliopolis",
+        "Via Triumphia",
+        "The Mound of Votum",
+        "Heliopolis",
+        "Above Mercury"
+      ],
+      "note": "She hunts Atlas with Alexandar, then takes the Third Army at Kydon and brings the relief across the desert. On the Long Night she nearly kills Lysander before she is carried to the Mound.",
+      "refs": [0, 2, 3],
+      "time": "January and February 754"
+    },
+    {
+      "name": "Rhonna O'Lykos",
+      "stops": [
+        "Wreck of the White Fleet",
+        "Heliopolis",
+        "Angelia",
+        "Skyhook 11",
+        "Plains of Caduceus",
         "Tyche",
         "Waste of Ladon",
         "Heliopolis",
-        "The Storm Wall",
-        "Via Triumphia",
-        "The Mound of Votum",
-        "Caliban Orbital Approach"
+        "Lady Beatrice",
+        "The Spaceport"
       ],
-      "note": "Telemanus hammer-wielder anchoring Darrow's front line from Red Reach and Tyche through the Ladon and Via Triumphia before evacuating atop the Mound of Votum.",
-      "refs": [0, 1, 3, 4, 5],
-      "time": "753–754 PCE"
+      "note": "Darrow’s niece drives one of the great machines from the hills to Tyche, then crosses the storm to find Thraxa. On the Long Night Lysander breaks her jaw, and she is taken to the Morning Star.",
+      "refs": [0, 2, 3],
+      "time": "December 753 to February 754"
+    },
+    {
+      "name": "Harnassus",
+      "stops": ["The Storm God Dig", "Heliopolis", "The Storm Wall", "The Mound of Votum", "Heliopolis", "Above Mercury"],
+      "note": "He digs out the last machine, then holds Heliopolis until relief comes. Ordered by the Senate to arrest Darrow, he refuses.",
+      "refs": [0, 1, 2, 3],
+      "time": "January and February 754"
+    },
+    {
+      "name": "Orion xe Aquarii",
+      "stops": ["Gorgon Caves", "Above Mercury", "Tyche", "The Storm God Dig", "Blue Reach One"],
+      "note": "Prologue and chapters 1 to 15. Tortured in Atlas’s mountain base, she is rescued on the way to the enemy fleet. She commands the storm machines from a station at sea and drives them far past Darrow’s limit. The place of the station is inferred.",
+      "refs": [0, 9, 10],
+      "time": "November 753 to 5 January 754"
+    },
+    {
+      "name": "Glirastes",
+      "stops": ["The Storm God Dig", "Heliopolis", "The Spaceport", "Lady Beatrice", "The Spaceport"],
+      "note": "The Master Maker wakes the storm machines on a promise that cities will be spared. After Tyche he helps the army only out of fear, and Lysander persuades him to turn the pulse weapon on it.",
+      "refs": [0, 1, 11],
+      "time": "January and February 754"
     },
     {
       "name": "Screwface",
       "stops": [
-        "Waste of Ladon",
         "Tyche",
-        "Waste of Ladon",
+        "Kylor Pass",
+        "Graveyard of Tyrants",
         "Heliopolis",
         "The Storm Wall",
-        "Via Triumphia",
         "The Mound of Votum",
-        "Caliban Orbital Approach"
+        "Heliopolis",
+        "Above Mercury"
       ],
-      "note": "Deep-cover Howler infiltrator who races into flooded Tyche with urgent warnings of Ajax's march on Heliopolis, fights through the siege, and escapes aboard the Archimedes.",
-      "refs": [0, 1, 3, 4, 5],
-      "time": "753–754 PCE"
+      "note": "After nearly three years as a spy in the Society’s legions he breaks cover at Tyche to warn Darrow about Ajax. On the Long Night he holds the avenue nearest the tunnels and is carried to the Mound without his right foot.",
+      "refs": [0, 2, 3],
+      "time": "January and February 754"
     },
     {
-      "name": "Orion xe Aquarii",
-      "stops": [
-        "Caliban Orbital Approach",
-        "Erebos",
-        "Storm Gods Array"
-      ],
-      "note": "Rescued shattered from Atlas's Hesperides torture prison, she links into the ancient Storm Gods along the Sycorax coast and drives them toward a planet-killing hypercane until Darrow severs her life to save Mercury.",
+      "name": "Colloway xe Char",
+      "stops": ["Wreck of the White Fleet", "Heliopolis", "Angelia", "Skyhook 11", "Kydon", "Waste of Ladon", "Heliopolis"],
+      "note": "Darrow’s pilot carries his orders to Kydon and returns with the Morning Star. After the Long Night he hides in the mountains with two thousand survivors until smugglers take them off.",
       "refs": [0, 1, 2, 3],
-      "time": "December 753 – January 754 PCE"
+      "time": "December 753 to February 754"
     },
     {
-      "name": "Glirastes",
-      "stops": [
-        "Heliopolis",
-        "Storm Gods Array",
-        "Heliopolis",
-        "Glirastes's Spire",
-        "The Mound of Votum"
-      ],
-      "note": "Eccentric Orange Master Maker of Heliopolis who helps Darrow revive the Storm Gods before Lysander convinces him to unleash the EMP from his Spire—dooming Republic forces and sealing his own captivity.",
-      "refs": [0, 1, 4],
-      "time": "753–754 PCE"
+      "name": "Ajax au Grimmus",
+      "stops": ["The Ash Armada", "Ajax’s Landing", "Heliopolis", "The Storm Wall", "The Mound of Votum"],
+      "note": "He goes for Heliopolis behind the Votums’ backs, leaves Lysander to die, and loses the battle. A month later he leads the attack on the Mound and finds his own soldiers cheering Lysander.",
+      "refs": [0, 2, 3],
+      "time": "January and February 754"
+    },
+    {
+      "name": "Atalantia au Grimmus",
+      "stops": ["The Ash Armada", "Heliopolis"],
+      "note": "The Dictator commands the invasion and then the siege. She plans to gas Heliopolis. She comes down to it for the Triumph, where Lysander offers her marriage.",
+      "refs": [0, 1, 2],
+      "time": "November 753 to February 754"
+    },
+    {
+      "name": "Atlas au Raa",
+      "stops": ["Gorgon Caves", "Angelia", "Heliopolis", "Gorgon Caves", "Heliopolis", "The Spaceport"],
+      "note": "The Fear Knight works from caves in the Hesperides. He brings down the northern shields from Angelia, ambushes Darrow above Heliopolis, and at last lets Lysander take him there as a prisoner. He is held aboard the Morning Star.",
+      "refs": [0, 2, 9],
+      "time": "November 753 to February 754"
     },
     {
       "name": "Kalindora au San",
       "stops": [
-        "Caliban Orbital Approach",
+        "The Ash Armada",
+        "Ajax’s Landing",
+        "The Storm God",
         "Waste of Ladon",
         "Heliopolis",
+        "The Prison Camp",
         "The Hippodrome",
         "Via Triumphia"
       ],
-      "note": "Taken prisoner after a storm separates her from Lysander in the Ladon. Freed in Heliopolis, she joins the riders at the Hippodrome and suffers grave wounds on Via Triumphia.",
-      "refs": [0, 1, 4, 5, 6, 7],
-      "time": "753–754 PCE"
+      "note": "The Love Knight guards Lysander and loses an arm to Darrow at the fallen machine. Captured after the storm, she is freed on the Long Night and rides in the charge. She dies soon afterwards.",
+      "refs": [0, 2, 3],
+      "time": "January and February 754"
+    },
+    {
+      "name": "Rhone ti Flavinius",
+      "stops": ["Ajax’s Landing", "The Storm God", "Heliopolis", "The Prison Camp", "The Hippodrome", "Via Triumphia"],
+      "note": "The old Praetorian brings a thousand guards to kneel to Lysander. He is captured while going back for stranded men, and is freed for the charge.",
+      "refs": [0, 2, 3],
+      "time": "January and February 754"
     },
     {
       "name": "Cicero au Votum",
-      "stops": [
-        "Caliban Orbital Approach",
-        "Waste of Ladon",
-        "Heliopolis",
-        "The Mound of Votum"
-      ],
-      "note": "Taken to Heliopolis as a prisoner after the storm in the Ladon. Cicero escapes during the blackout and reaches the Mound with his own men, where he declares for Lysander.",
-      "refs": [0, 1, 4, 5, 6, 7],
-      "time": "753–754 PCE"
+      "stops": ["The Ash Armada", "Plains of Caduceus", "The Storm God", "Waste of Ladon", "Heliopolis", "The Mound of Votum"],
+      "note": "Sent south to keep Ajax out of Heliopolis, he joins Lysander in the storm. He is captured in the desert. On the Long Night he reaches the Mound with his own men and declares for Lysander.",
+      "refs": [0, 3, 7],
+      "time": "January and February 754"
     },
     {
-      "name": "Atalantia au Grimmus",
-      "stops": [
-        "Caliban Orbital Approach",
-        "Tyche",
-        "Waste of Ladon",
-        "Heliopolis",
-        "The Storm Wall",
-        "Via Triumphia",
-        "The Mound of Votum"
-      ],
-      "note": "Dictator of the Society Remnant who atom-bombs Red Reach, drives the siege across Tyche and the Ladon to Heliopolis, threatens chemical annihilation, and enters the fallen Mound of Votum to forge an uneasy political alliance with Lysander.",
-      "refs": [0, 1, 3, 4, 5],
-      "time": "753–754 PCE"
-    },
-    {
-      "name": "Ajax au Grimmus",
-      "stops": [
-        "Caliban Orbital Approach",
-        "Tyche",
-        "Waste of Ladon",
-        "Heliopolis",
-        "The Storm Wall",
-        "Via Triumphia"
-      ],
-      "note": "Volatile Storm Knight spearheading the Ash Legions' assault from Tyche across the Ladon to breach Heliopolis's Storm Wall and Via Triumphia until Darrow and the Morning Star repel him.",
-      "refs": [0, 1, 3, 4, 5],
-      "time": "753–754 PCE"
-    },
-    {
-      "name": "Atlas au Raa",
-      "stops": [
-        "Caliban Orbital Approach",
-        "Erebos",
-        "Angelia",
-        "Kylor Pass",
-        "Erebos",
-        "Heliopolis",
-        "The Mound of Votum"
-      ],
-      "note": "Fear Knight operating from hidden Hesperides redoubts near Erebos; overloads Angelia's nuclear grid to erect his forest of impaled prisoners, ambushes Alexandar in Kylor Pass, and captures Lysander before converging on Heliopolis.",
-      "refs": [0, 1, 2, 4, 5],
-      "time": "753–754 PCE"
-    },
-    {
-      "name": "Apollonius au Valii-Rath",
-      "stops": [
-        "Caliban Orbital Approach",
-        "Waste of Ladon"
-      ],
-      "note": "Lysander refuses his offer in the Ladon. The two meet there again after the fall of Heliopolis and agree to an alliance.",
-      "refs": [0, 1, 4, 6],
-      "time": "754 PCE · Two meetings in the Ladon"
-    },
-    {
-      "name": "Diomedes au Raa",
-      "stops": [
-        "Caliban Orbital Approach",
-        "Tyche",
-        "Heliopolis"
-      ],
-      "note": "Rim Storm Knight deploying onto Helios alongside Core allies while growing deeply unsettled by Society brutality.",
-      "refs": [0, 1, 2],
-      "time": "753–754 PCE"
+      "name": "Scorpio au Votum",
+      "stops": ["The Ash Armada", "Plains of Caduceus"],
+      "note": "Chapter 13. Mercury’s ruler lands with four legions to take back his capital. Darrow and Alexandar kill him on his own war machine.",
+      "refs": [0, 2],
+      "time": "5 January 754"
     },
     {
       "name": "Seraphina au Raa",
-      "stops": [
-        "Caliban Orbital Approach",
-        "Waste of Ladon"
-      ],
-      "note": "Drops into Mercury's Iron Rain beside Lysander and is abruptly cut in half by a Republic railgun round during the Battle of the Ladon.",
-      "refs": [0, 1, 5],
-      "time": "January 754 PCE"
+      "stops": ["The Ash Armada", "Ajax’s Landing", "The Storm God"],
+      "note": "Chapters 6 to 14. She fights in her brother’s place to show the Rim’s good faith. A railgun shot kills her as she laughs at Lysander for ducking.",
+      "refs": [0, 1, 2],
+      "time": "5 and 6 January 754"
+    },
+    {
+      "name": "Diomedes au Raa",
+      "stops": ["The Ash Armada"],
+      "note": "Chapters 2 to 6. He refuses to join the landing because he has come as an ambassador, and stays with the fleet.",
+      "refs": [0, 1],
+      "time": "January 754"
+    },
+    {
+      "name": "Apollonius au Valii-Rath",
+      "stops": ["Waste of Ladon", "Graveyard of Tyrants"],
+      "note": "Chapters 39 and 92. Lysander refuses his first offer in the desert. After the fall of Heliopolis the two meet at the Graveyard and agree.",
+      "refs": [0, 1],
+      "time": "January and March 754"
     },
     {
       "name": "Cassius au Bellona",
-      "stops": [
-        "Caliban Orbital Approach",
-        "The Mound of Votum",
-        "Caliban Orbital Approach"
-      ],
-      "note": "Having survived Io's Bleeding Place with Diomedes's secret aid, flies the Archimedes down over the Bay of Sirens to rescue Darrow and surviving Free Legion leaders from the Mound of Votum.",
-      "refs": [0, 1, 4],
-      "time": "March 754 PCE"
+      "stops": ["Above Mercury", "Heliopolis", "The Mound of Votum", "Heliopolis", "Above Mercury"],
+      "note": "Chapters 86 and 87. Believed dead since Io, he comes at Kavax’s request to bring Darrow home if the city falls.",
+      "refs": [0, 3],
+      "time": "5 February 754, the Long Night"
     }
   ]
 }

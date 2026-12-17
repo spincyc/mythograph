@@ -103,7 +103,7 @@ test("Krait encounters Horn on Blue before the lander leaves for Green", () => {
   const [left, top, width, height] = places.regions.Blue;
   assert.ok(x > left && y > top && x < left + width && y < top + height);
   for (const name of ["Krait", "Horn"]) {
-    ordered(route(book("solar-blue-green"), name).stops, "The Pit", "Pajarocu", "Landing Beach");
+    ordered(route(book("solar-blue-green"), name).stops, "The Pit", "Pajarocu", "The Landing");
   }
   const pit = event("solar-cycle", "sc-horn-pit");
   const death = event("solar-cycle", "sc-horn-green");

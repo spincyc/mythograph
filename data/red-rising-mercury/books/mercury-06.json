@@ -1,142 +1,106 @@
 {
   "title": "Light Bringer",
   "series": "Iron Gold Tetralogy",
-  "limits": "Tracks Part I (Circus, October 754 PCE) on conquered Mercury: Lysander's triumphal chariot games with Cicero at Heliopolis's Hippodrome, postwar management from the Mound of Votum across flooded Tyche, Core–Rim strategic councils, and fleet departures aboard the rebuilt Lightbringer (formerly the Morning Star) toward Venus, Phobos, and Io.",
+  "limits": "Lysander’s chapters 5, 7 and 10 only, eight months after the fall of the city. Darrow is elsewhere, and so is Atalantia.",
   "sources": [
-    "https://en.wikipedia.org/wiki/Light_Bringer_(novel)",
-    "https://red-rising.fandom.com/wiki/Light_Bringer",
+    "https://manatoastmedia.com/light-bringer-recap/",
+    "https://bookworm.wiki/red-rising-saga/books/light-bringer",
     "https://red-rising.fandom.com/wiki/Heliopolis",
-    "https://red-rising.fandom.com/wiki/Tyche",
-    "https://red-rising.fandom.com/wiki/Mercury"
+    "https://red-rising.fandom.com/wiki/Glirastes",
+    "https://red-rising.fandom.com/wiki/Cicero_au_Votum",
+    "https://red-rising.fandom.com/wiki/Atlas_au_Raa"
   ],
   "routes": [
     {
       "name": "Lysander au Lune",
-      "stops": [
-        "The Mound of Votum",
-        "The Hippodrome",
-        "Heliopolis",
-        "Tyche",
-        "Caliban Orbital Approach"
+      "stops": ["The Hippodrome", "Lady Beatrice", "Heliopolis", "Above Mercury"],
+      "visits": [
+        {
+          "id": "lysander-games/games",
+          "place": "The Hippodrome",
+          "label": "The games",
+          "locator": "Chapter 5 · Games",
+          "note": "He opens days of races for a people still recovering from the storms, and looks for allies in the stands.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "lysander-games/brandy",
+          "place": "Lady Beatrice",
+          "label": "A drink with Glirastes",
+          "locator": "Chapter 7 · The Ally Idiot",
+          "note": "He has heard that Apollonius has captured Darrow and Cassius, and that Atlas has come to watch him.",
+          "refs": [1, 3]
+        },
+        {
+          "id": "lysander-games/launch",
+          "place": "Heliopolis",
+          "label": "The ship rises",
+          "locator": "Chapter 10 · Iron Fist",
+          "note": "The Morning Star, rebuilt and renamed Lightbringer, lifts off over the city.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "lysander-games/summons",
+          "place": "Above Mercury",
+          "label": "Taken to Earth",
+          "locator": "Chapter 10 · Iron Fist",
+          "note": "Atlas kills one of the guests at the party on board and takes Lysander away to answer to Atalantia.",
+          "refs": [0, 1]
+        }
       ],
-      "note": "Presides over postwar Mercury as its acclaimed savior, hosts grand chariot games with Cicero in the Heliopolis Hippodrome, oversees Tyche's reconstruction while covertly supplying Apollonius, and departs aboard his renamed flagship Lightbringer.",
-      "refs": [0, 1, 2, 3, 4],
-      "time": "October 754 PCE · Circus & Departure"
+      "note": "Master of Mercury in name, Lysander courts the people and rebuilds a captured flagship. Atlas ends his freedom in one evening.",
+      "refs": [0, 1],
+      "time": "October 754"
     },
     {
       "name": "Lysander's Mercurian Court",
-      "stops": [
-        "The Mound of Votum",
-        "The Hippodrome",
-        "Heliopolis",
-        "Tyche",
-        "Caliban Orbital Approach"
-      ],
-      "note": "Lysander, Cicero au Votum, and Blue pilot Pytha xe Vir manage House Votum's postwar holdings from the Mound of Votum and Hippodrome up to flooded Tyche before launching aboard the Lightbringer for Venus and Phobos.",
-      "refs": [0, 1, 2, 3],
-      "time": "October 754 PCE",
-      "members": [
-        "Lysander au Lune",
-        "Cicero au Votum",
-        "Pytha xe Vir"
-      ]
-    },
-    {
-      "name": "Core & Rim War Council",
-      "stops": [
-        "The Mound of Votum",
-        "Heliopolis",
-        "Caliban Orbital Approach"
-      ],
-      "note": "Atalantia, Ajax, Atlas, and Diomedes confer in conquered Heliopolis over the division of spoils and the coming assault on Mars before departing Mercury with their respective fleets.",
-      "refs": [0, 1, 2, 4],
-      "time": "October 754 PCE",
-      "members": [
-        "Atalantia au Grimmus",
-        "Ajax au Grimmus",
-        "Atlas au Raa",
-        "Diomedes au Raa"
-      ]
+      "stops": ["The Hippodrome", "Heliopolis"],
+      "note": "Lysander, Cicero, Horatia and Pytha share out the work of restoring the planet, the Votum name and the ship.",
+      "refs": [0, 1, 4],
+      "time": "October 754",
+      "members": ["Lysander au Lune", "Cicero au Votum", "Horatia au Votum", "Pytha xe Vir"]
     },
     {
       "name": "Cicero au Votum",
-      "stops": [
-        "The Mound of Votum",
-        "The Hippodrome",
-        "Heliopolis",
-        "Tyche",
-        "Caliban Orbital Approach"
-      ],
-      "note": "Races beside Lysander in the Heliopolis Hippodrome, restores House Votum's rule across Heliopolis and Tyche, and sails off Mercury as Lysander's staunchest ally.",
-      "refs": [0, 1, 2, 3],
-      "time": "October 754 PCE"
+      "stops": ["The Hippodrome"],
+      "note": "Chapters 5 and 7. He races in the opening event although Lysander has asked him not to, for his father’s sake and his house’s.",
+      "refs": [1, 4],
+      "time": "October 754"
+    },
+    {
+      "name": "Horatia au Votum",
+      "stops": ["Heliopolis", "Above Mercury"],
+      "note": "Chapters 5 to 10. She directs the repair of the flagship and finds Lysander support among the ruling families.",
+      "refs": [0, 3],
+      "time": "October 754"
     },
     {
       "name": "Pytha xe Vir",
-      "stops": [
-        "The Mound of Votum",
-        "The Hippodrome",
-        "Heliopolis",
-        "Tyche",
-        "Caliban Orbital Approach"
-      ],
-      "note": "Serves in Lysander's Mercurian household across Heliopolis and Tyche before piloting him off Mercury toward Phobos and Io.",
-      "refs": [0, 1, 2],
-      "time": "October 754 PCE"
-    },
-    {
-      "name": "Atalantia au Grimmus",
-      "stops": [
-        "The Mound of Votum",
-        "Heliopolis",
-        "Caliban Orbital Approach"
-      ],
-      "note": "Asserts Core Dictator dominance over conquered Heliopolis, claims Glirastes as spoils, and departs Mercury for Venus and Earth.",
-      "refs": [0, 1, 2, 4],
-      "time": "October 754 PCE"
-    },
-    {
-      "name": "Ajax au Grimmus",
-      "stops": [
-        "The Mound of Votum",
-        "Heliopolis",
-        "Caliban Orbital Approach"
-      ],
-      "note": "Joins Atalantia and Lysander in conquered Heliopolis before launching for Venus and the Battle of Phobos.",
-      "refs": [0, 1, 2],
-      "time": "October 754 PCE"
-    },
-    {
-      "name": "Atlas au Raa",
-      "stops": [
-        "The Mound of Votum",
-        "Heliopolis",
-        "Caliban Orbital Approach"
-      ],
-      "note": "Departs Mercury after Heliopolis's conquest to execute his covert Kalyke trap and Eidmi theft in the Rim.",
-      "refs": [0, 1, 2],
-      "time": "October 754 PCE"
-    },
-    {
-      "name": "Diomedes au Raa",
-      "stops": [
-        "The Mound of Votum",
-        "Heliopolis",
-        "Caliban Orbital Approach"
-      ],
-      "note": "Represents the Rim Dominion in conquered Heliopolis before sailing toward Phobos and the Jovian crisis.",
-      "refs": [0, 1, 2],
-      "time": "October 754 PCE"
+      "stops": ["Heliopolis", "Above Mercury"],
+      "note": "Chapter 10. She takes the rebuilt ship up.",
+      "refs": [0, 1],
+      "time": "October 754"
     },
     {
       "name": "Glirastes",
-      "stops": [
-        "The Mound of Votum",
-        "Heliopolis"
-      ],
-      "note": "Left behind by Lysander as a political concession to Atalantia inside conquered Heliopolis after betraying the Republic.",
-      "refs": [0, 1, 2],
-      "time": "October 754 PCE"
+      "stops": ["The Hippodrome", "Lady Beatrice", "Above Mercury"],
+      "note": "Chapters 5, 7 and 10. He opens the games with Lysander and wants him to keep to rebuilding. Atlas later takes him to Earth as a hostage.",
+      "refs": [0, 3, 5],
+      "time": "October 754"
+    },
+    {
+      "name": "Atlas au Raa",
+      "stops": ["Heliopolis", "Above Mercury"],
+      "note": "Chapters 7 and 10. He arrives to inspect Lysander’s accounts, and at the party on board he acts for Atalantia.",
+      "refs": [0, 1, 5],
+      "time": "October 754"
+    },
+    {
+      "name": "Diomedes au Raa",
+      "stops": ["Heliopolis"],
+      "note": "Chapter 7. He meets Lysander at an amphitheatre with Helios au Lux, the Rim’s commander, and admits that he protected Cassius.",
+      "refs": [0, 1],
+      "time": "October 754"
     }
   ]
 }
