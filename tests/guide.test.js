@@ -85,6 +85,19 @@ test("each sheet has its own guide entry, and every timeline has a linked readin
   }
 });
 
+test("the chronology and family guides can point to a passage for every event, jump and person", () => {
+  for (const { id, geography: g } of model.worlds) {
+    const entries = g.chart === "timeline" ? [...g.events, ...(g.links || [])]
+      : g.chart === "genealogy" ? g.nodes : [];
+    for (const entry of entries) {
+      const where = id + " " + (entry.id || entry.from + " to " + entry.to);
+      assert.ok(entry.locator?.trim(), where);
+      assert.ok(entry.refs?.length, where);
+      for (const ref of entry.refs) assert.ok(g.sources[ref], where);
+    }
+  }
+});
+
 test("regeneration repairs damaged counts but keeps local map captions and editorial directions", () => {
   const edited = {
     ...docs,
