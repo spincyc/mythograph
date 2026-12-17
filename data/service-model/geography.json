@@ -1,0 +1,478 @@
+{
+  "chart": "diagram",
+  "note": "Follow both ticks back to a single day. Open the morning check or the fresh suit to see which order Charles obeys. The arrows below follow his errands, with some chores omitted. The jackets are schematic twins. Their colours distinguish tasks.",
+  "sources": ["https://us.macmillan.com/books/9781250290298/servicemodel/"],
+  "archetype": "board",
+  "cartouche": [226, 109],
+  "subtitle": "The evening and the morning",
+  "spec": [
+    { "mark": "text", "at": [874, 94], "text": "The master stays home", "size": 53, "style": "title" },
+    {
+      "mark": "text",
+      "at": [874, 143],
+      "text": "Why does Charles lay out a travelling suit?",
+      "size": 31,
+      "style": "caption",
+      "tint": "red"
+    },
+    { "mark": "rule", "points": [[446,177], [1340,177]], "weight": 1.2, "tint": "ink", "line": "double" },
+    { "mark": "text", "at": [232, 228], "text": "Today’s travel", "size": 19, "style": "heading" },
+    { "mark": "rule", "points": [[49,245], [415,245]], "weight": 1, "tint": "ink" },
+    { "mark": "text", "at": [700, 228], "text": "Charles checks", "size": 19, "style": "heading" },
+    { "mark": "rule", "points": [[517,245], [883,245]], "weight": 1, "tint": "ink" },
+    { "mark": "text", "at": [1152, 228], "text": "Standing orders", "size": 19, "style": "heading" },
+    { "mark": "rule", "points": [[969,245], [1335,245]], "weight": 1, "tint": "ink" },
+    {
+      "mark": "card",
+      "box": [67, 281, 330, 91],
+      "title": "No journeys",
+      "size": 55,
+      "shape": "box",
+      "tint": "red",
+      "weight": 3,
+      "id": "today",
+      "name": "One empty itinerary",
+      "locator": "Chapter 1 · opening, first three paragraphs",
+      "note": "The evening search looks ahead to the day that begins with the second search. Both give Charles the same answer.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    {
+      "mark": "card",
+      "box": [53, 391, 358, 66],
+      "title": "2,230 days at home",
+      "size": 31,
+      "shape": "plain",
+      "id": "home",
+      "name": "The master stays home",
+      "locator": "Chapter 1 · opening, first three paragraphs",
+      "note": "Charles counts the preceding days his master has spent at home. The family wedding he recalls a little later belongs to an earlier time.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    {
+      "mark": "card",
+      "box": [545, 261, 260, 70],
+      "title": "Last night",
+      "size": 36,
+      "shape": "plain",
+      "id": "evening",
+      "name": "Last night’s check",
+      "locator": "Chapter 1 · opening, first three paragraphs",
+      "note": "Charles finishes the evening by checking the following day’s travel. He already knows his master will stay home.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    {
+      "mark": "shape",
+      "points": [[815,276], [855,276], [855,316], [815,316], [815,276]],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 1.8
+    },
+    { "mark": "rule", "points": [[822,296], [833,308], [865,269]], "weight": 6, "tint": "teal" },
+    {
+      "mark": "link",
+      "from": "evening",
+      "to": "today",
+      "weight": 3,
+      "arrow": "end",
+      "tint": "teal",
+      "id": "evening-result",
+      "name": "Last night’s result",
+      "locator": "Chapter 1 · opening, first three paragraphs",
+      "note": "Tomorrow’s itinerary has no trips on it.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    {
+      "mark": "card",
+      "box": [545, 385, 260, 70],
+      "title": "This morning",
+      "size": 36,
+      "shape": "plain",
+      "id": "morning",
+      "name": "This morning’s check",
+      "locator": "Chapter 1 · opening, first three paragraphs",
+      "note": "An order given two years ago makes this his first task on waking. The master forgot he had already set Charles the same task for the evening.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    {
+      "mark": "shape",
+      "points": [[815,400], [855,400], [855,440], [815,440], [815,400]],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 1.8
+    },
+    { "mark": "rule", "points": [[822,420], [833,432], [865,393]], "weight": 6, "tint": "teal" },
+    {
+      "mark": "link",
+      "from": "morning",
+      "to": "today",
+      "weight": 3,
+      "arrow": "end",
+      "tint": "teal",
+      "id": "morning-result",
+      "name": "This morning’s result",
+      "locator": "Chapter 1 · opening, first three paragraphs",
+      "note": "Today’s itinerary still has no trips on it.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    {
+      "mark": "card",
+      "box": [976, 263, 352, 82],
+      "title": "Two years ago",
+      "size": 34,
+      "shape": "page",
+      "text": "Check every morning",
+      "id": "repeat",
+      "name": "A second check",
+      "locator": "Chapter 1 · opening, first three paragraphs",
+      "note": "The master told Charles to check each morning. He has never withdrawn that order.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    {
+      "mark": "card",
+      "box": [976, 370, 352, 82],
+      "title": "2,235 days ago",
+      "size": 34,
+      "shape": "page",
+      "text": "Keep fresh travel clothes ready",
+      "id": "clothes",
+      "name": "The clothing order",
+      "locator": "Chapter 1 · travelling suit and shoes",
+      "note": "Charles dates the clothing order to the last time they travelled together. The account leaves its five-day difference from the count of days at home unexplained.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    {
+      "mark": "link",
+      "from": "repeat",
+      "to": "morning",
+      "weight": 3,
+      "arrow": "end",
+      "tint": "teal",
+      "bend": "elbow",
+      "via": [[917,304], [917,370], [675,370]],
+      "onFocus": "morning",
+      "line": "dashed",
+      "id": "check-order",
+      "name": "The morning duty",
+      "locator": "Chapter 1 · opening, first three paragraphs",
+      "note": "The extra check survives because the master never cancelled it.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    { "mark": "rule", "points": [[50,485], [1350,485]], "weight": 1.2, "tint": "ink", "line": "double" },
+    { "mark": "text", "at": [236, 532], "text": "Charles at work", "size": 21, "style": "heading" },
+    {
+      "mark": "shape",
+      "at": [232, 584],
+      "path": "M0 15V0C0 -8 12 -7 12 -19C12 -35 -12 -35 -12 -19M0 10L-85 40H85Z",
+      "tint": "gold",
+      "weight": 3
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [232,605], [254,605], [261,614], [305,629], [314,641], [335,759], [312,766], [293,689], [287,717],
+        [293,792], [252,796], [240,791], [232,778], [224,791], [212,796], [171,792], [177,717], [171,689],
+        [152,766], [129,759], [150,641], [159,629], [203,614], [210,605], [232,605]
+      ],
+      "fill": "teal",
+      "tint": "teal",
+      "weight": 3,
+      "id": "return",
+      "name": "Yesterday’s suit",
+      "locator": "Chapter 1 · travelling suit and shoes",
+      "note": "Charles dusts the unworn clothes and puts them back on their hangers. The valet has done this work once already.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    {
+      "mark": "shape",
+      "points": [[210,605], [254,605], [232,695], [210,605]],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 1.5
+    },
+    {
+      "mark": "shape",
+      "points": [[226,614], [238,614], [235,622], [239,659], [232,681], [225,659], [229,622], [226,614]],
+      "fill": "teal",
+      "tint": "teal",
+      "weight": 1.5
+    },
+    {
+      "mark": "shape",
+      "points": [[254,605], [277,626], [264,630], [276,636], [232,710], [254,605]],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[293,689], [296,644]], "weight": 1.4, "tint": "teal" },
+    { "mark": "rule", "points": [[311,756], [333,750]], "weight": 1.2, "tint": "teal" },
+    {
+      "mark": "shape",
+      "points": [[251,728], [281,725], [281,734], [251,737], [251,728]],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 1.5
+    },
+    {
+      "mark": "shape",
+      "points": [[210,605], [187,626], [200,630], [188,636], [232,710], [210,605]],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[171,689], [168,644]], "weight": 1.4, "tint": "teal" },
+    { "mark": "rule", "points": [[153,756], [131,750]], "weight": 1.2, "tint": "teal" },
+    {
+      "mark": "shape",
+      "points": [[213,728], [183,725], [183,734], [213,737], [213,728]],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 1.5
+    },
+    { "mark": "rule", "points": [[232,710], [232,778]], "weight": 1.6, "tint": "teal" },
+    { "mark": "rule", "points": [[260,673], [283,669]], "weight": 2.3, "tint": "teal" },
+    {
+      "mark": "shape",
+      "points": [
+        [229.4,713], [229.1,714.5], [228.1,715.7], [226.8,716.3], [225.2,716.3], [223.9,715.7], [222.9,714.5],
+        [222.6,713], [222.9,711.5], [223.9,710.3], [225.2,709.7], [226.8,709.7], [228.1,710.3], [229.1,711.5],
+        [229.4,713]
+      ],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [229.4,741], [229.1,742.5], [228.1,743.7], [226.8,744.3], [225.2,744.3], [223.9,743.7], [222.9,742.5],
+        [222.6,741], [222.9,739.5], [223.9,738.3], [225.2,737.7], [226.8,737.7], [228.1,738.3], [229.1,739.5],
+        [229.4,741]
+      ],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [229.4,769], [229.1,770.5], [228.1,771.7], [226.8,772.3], [225.2,772.3], [223.9,771.7], [222.9,770.5],
+        [222.6,769], [222.9,767.5], [223.9,766.3], [225.2,765.7], [226.8,765.7], [228.1,766.3], [229.1,767.5],
+        [229.4,769]
+      ],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [700,605], [722,605], [729,614], [773,629], [782,641], [803,759], [780,766], [761,689], [755,717],
+        [761,792], [720,796], [708,791], [700,778], [692,791], [680,796], [639,792], [645,717], [639,689],
+        [620,766], [597,759], [618,641], [627,629], [671,614], [678,605], [700,605]
+      ],
+      "fill": "red",
+      "tint": "red",
+      "weight": 3,
+      "id": "fresh",
+      "name": "A fresh travelling suit",
+      "locator": "Chapter 1 · travelling suit and shoes · Charles considers the wording",
+      "note": "Charles suspects his master meant travel days only. His orders leave out that condition, so he lays out an identical fresh suit and checks the shine on the shoes.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    {
+      "mark": "shape",
+      "points": [[678,605], [722,605], [700,695], [678,605]],
+      "fill": "paper",
+      "tint": "red",
+      "weight": 1.5
+    },
+    {
+      "mark": "shape",
+      "points": [[694,614], [706,614], [703,622], [707,659], [700,681], [693,659], [697,622], [694,614]],
+      "fill": "red",
+      "tint": "red",
+      "weight": 1.5
+    },
+    {
+      "mark": "shape",
+      "points": [[722,605], [745,626], [732,630], [744,636], [700,710], [722,605]],
+      "fill": "paper",
+      "tint": "red",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[761,689], [764,644]], "weight": 1.4, "tint": "red" },
+    { "mark": "rule", "points": [[779,756], [801,750]], "weight": 1.2, "tint": "red" },
+    {
+      "mark": "shape",
+      "points": [[719,728], [749,725], [749,734], [719,737], [719,728]],
+      "fill": "paper",
+      "tint": "red",
+      "weight": 1.5
+    },
+    {
+      "mark": "shape",
+      "points": [[678,605], [655,626], [668,630], [656,636], [700,710], [678,605]],
+      "fill": "paper",
+      "tint": "red",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[639,689], [636,644]], "weight": 1.4, "tint": "red" },
+    { "mark": "rule", "points": [[621,756], [599,750]], "weight": 1.2, "tint": "red" },
+    {
+      "mark": "shape",
+      "points": [[681,728], [651,725], [651,734], [681,737], [681,728]],
+      "fill": "paper",
+      "tint": "red",
+      "weight": 1.5
+    },
+    { "mark": "rule", "points": [[700,710], [700,778]], "weight": 1.6, "tint": "red" },
+    { "mark": "rule", "points": [[728,673], [751,669]], "weight": 2.3, "tint": "red" },
+    {
+      "mark": "shape",
+      "points": [
+        [697.4,713], [697.1,714.5], [696.1,715.7], [694.8,716.3], [693.2,716.3], [691.9,715.7], [690.9,714.5],
+        [690.6,713], [690.9,711.5], [691.9,710.3], [693.2,709.7], [694.8,709.7], [696.1,710.3], [697.1,711.5],
+        [697.4,713]
+      ],
+      "fill": "paper",
+      "tint": "red",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [697.4,741], [697.1,742.5], [696.1,743.7], [694.8,744.3], [693.2,744.3], [691.9,743.7], [690.9,742.5],
+        [690.6,741], [690.9,739.5], [691.9,738.3], [693.2,737.7], [694.8,737.7], [696.1,738.3], [697.1,739.5],
+        [697.4,741]
+      ],
+      "fill": "paper",
+      "tint": "red",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [697.4,769], [697.1,770.5], [696.1,771.7], [694.8,772.3], [693.2,772.3], [691.9,771.7], [690.9,770.5],
+        [690.6,769], [690.9,767.5], [691.9,766.3], [693.2,765.7], [694.8,765.7], [696.1,766.3], [697.1,767.5],
+        [697.4,769]
+      ],
+      "fill": "paper",
+      "tint": "red",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[1076,590], [1228,590], [1228,796], [1076,796], [1076,590]],
+      "fill": "teal",
+      "tint": "teal",
+      "weight": 3,
+      "id": "tablet",
+      "name": "Charles at the bedside",
+      "locator": "Chapter 1 · reading list, after the tea arrives",
+      "note": "After consulting House and setting out slippers and a gown, Charles loads the reading onto the tablet and goes to his master’s bedside.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    {
+      "mark": "shape",
+      "points": [[1085,603], [1219,603], [1219,773], [1085,773], [1085,603]],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 1.5
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [1156,785], [1155.6,786.7], [1154.5,788.1], [1152.9,788.9], [1151.1,788.9], [1149.5,788.1], [1148.4,786.7],
+        [1148,785], [1148.4,783.3], [1149.5,781.9], [1151.1,781.1], [1152.9,781.1], [1154.5,781.9], [1155.6,783.3],
+        [1156,785]
+      ],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 1.5
+    },
+    { "mark": "rule", "points": [[1098,626], [1185,626]], "weight": 4, "tint": "teal" },
+    { "mark": "rule", "points": [[1098,637], [1205,637]], "weight": 1.3, "tint": "teal" },
+    { "mark": "rule", "points": [[1098,645], [1205,645]], "weight": 1.3, "tint": "teal" },
+    { "mark": "rule", "points": [[1098,681], [1185,681]], "weight": 4, "tint": "teal" },
+    { "mark": "rule", "points": [[1098,692], [1205,692]], "weight": 1.3, "tint": "teal" },
+    { "mark": "rule", "points": [[1098,700], [1205,700]], "weight": 1.3, "tint": "teal" },
+    { "mark": "rule", "points": [[1098,736], [1185,736]], "weight": 4, "tint": "teal" },
+    { "mark": "rule", "points": [[1098,747], [1205,747]], "weight": 1.3, "tint": "teal" },
+    { "mark": "rule", "points": [[1098,755], [1205,755]], "weight": 1.3, "tint": "teal" },
+    {
+      "mark": "link",
+      "from": "clothes",
+      "to": "fresh",
+      "weight": 4,
+      "arrow": "end",
+      "tint": "red",
+      "bend": "elbow",
+      "via": [[1152,544], [700,544]],
+      "line": "dashed",
+      "label": "Every day",
+      "size": 25,
+      "onFocus": "fresh",
+      "id": "suit-order",
+      "name": "The missing condition",
+      "locator": "Chapter 1 · travelling suit and shoes",
+      "note": "Charles can guess what his master probably meant, but the valet must follow the words he heard.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    {
+      "mark": "link",
+      "from": "return",
+      "to": "fresh",
+      "weight": 4,
+      "arrow": "end",
+      "tint": "red",
+      "label": "replace",
+      "size": 23,
+      "id": "twin",
+      "name": "Two identical suits",
+      "locator": "Chapter 1 · travelling suit and shoes",
+      "note": "The fresh suit takes the place of yesterday’s. The different inks distinguish the tasks.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    {
+      "mark": "link",
+      "from": "fresh",
+      "to": "tablet",
+      "weight": 3,
+      "arrow": "end",
+      "tint": "teal",
+      "label": "later",
+      "size": 23,
+      "id": "next",
+      "name": "On to the bedside",
+      "locator": "Chapter 1 · from clothes to reading matter",
+      "note": "More chores intervene. The tablet is a later errand in the same morning.",
+      "refs": [0],
+      "books": ["Service Model"]
+    },
+    { "mark": "text", "at": [232, 842], "text": "Hang up yesterday’s", "size": 32, "style": "label", "tint": "teal" },
+    { "mark": "text", "at": [700, 842], "text": "Lay out its twin", "size": 32, "style": "label", "tint": "red" },
+    { "mark": "text", "at": [1152, 842], "text": "Bring the tablet", "size": 32, "style": "label", "tint": "teal" },
+    { "mark": "rule", "points": [[117,869], [1283,869]], "weight": 1, "tint": "ink" },
+    {
+      "mark": "text",
+      "at": [700, 908],
+      "text": "The two counts differ by five days. How long the last trip took is unknown.",
+      "size": 24,
+      "style": "caption"
+    }
+  ]
+}
