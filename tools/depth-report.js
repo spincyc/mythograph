@@ -2,10 +2,12 @@
 // and the current branch. Only reproduction of the first two needs Git.
 const fs = require("node:fs");
 const { isDeepStrictEqual: same } = require("node:util");
+const { weakLinks } = require("./citation-domains");
 
 function report(cold, start, current) {
   const audits = [["Cold audit", cold], ["Starting inventory", start], ["Current inventory", current]];
-  const changes = new Map(start.sheets.map(s => [s.sheet, s]));
+  // Count addresses consistently when a legacy source string names two URLs.
+  const changes = new Map(start.sheets.map(s => [s.sheet, { ...s, weak: [...new Set(s.weak.flatMap(weakLinks))].sort() }]));
   for (const [name, audit] of audits) {
     if (audit.reference !== cold.reference || audit.measuredAt !== cold.measuredAt ||
         !same(audit.thresholds, cold.thresholds)) throw Error("Different reference for " + name);

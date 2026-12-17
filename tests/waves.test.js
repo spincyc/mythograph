@@ -47,6 +47,10 @@ test("new citations, plate sources and work links exclude study guides but admit
   for (const url of ["https://www.goodreads.com/author_blog_posts/123", "https://notreddit.com/?ref=reddit.com"])
     assert.ok(submit(url).has("data/citations.json"));
   const url = "https://www.litcharts.com/example";
+  assert.throws(() => submit("https://example.org/book with notes at " + url), /Blocked citation/);
+  assert.throws(() => merge(root, [{ group: "mahabharata", plates: {
+    mahabharata: { sources: [["Study guide " + url, "https://example.org/edition"]] },
+  } }]), /Blocked citation/);
   for (const edits of [{ works: { mahabharata: { field: ["Study", "Notes", url] } } },
     { plates: { mahabharata: { sources: [["Notes", url]] } } }])
     assert.throws(() => merge(root, [{ group: "mahabharata", ...edits }]), /Blocked citation/);

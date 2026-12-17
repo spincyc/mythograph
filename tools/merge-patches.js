@@ -6,15 +6,20 @@ const { execFileSync } = require("node:child_process");
 const { isDeepStrictEqual: same } = require("node:util");
 const { validatePlate } = require("../engine/plates");
 const { document } = require("../engine/validation");
-const { weakDomain } = require("./citation-domains");
+const { weakLinks } = require("./citation-domains");
 const { checkNewMap } = require("./depth");
 
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const json = v => JSON.stringify(v, null, 2) + "\n";
 
+function checkSource(source) {
+  const [weak] = weakLinks(source);
+  if (weak) throw Error("Blocked citation " + weak);
+}
+
 function checkCitation(url) {
   if (!URL.canParse(url) || !/^https?:\/\//i.test(url)) throw Error("Invalid citation " + url);
-  if (weakDomain(url)) throw Error("Blocked citation " + url);
+  checkSource(url);
 }
 
 // Plate tables use one physical line per event, stop or relation.
@@ -66,7 +71,7 @@ function merge(root, patches) {
           throw Error("Missing research for " + id);
         validatePlate(evidence, id);
       }
-      if (patch.field?.[2] && patch.field[2] !== row.field?.[2]) checkCitation(patch.field[2]);
+      if (patch.field?.[2]) checkCitation(patch.field[2]);
       Object.assign(row, patch);
       if (row.basis === "direct") delete row.basis;
       if (row.sheet && (row.basis || !slug.test(row.sheet) || load("data/" + row.sheet + "/map.json").companion !== group))
@@ -74,7 +79,10 @@ function merge(root, patches) {
     }
     for (const id of Object.keys(plates).sort()) {
       const table = load(file.replace("/works/", "/plates/"));
-      for (const [, url] of plates[id].sources || []) if (url) checkCitation(url);
+      for (const [label, url] of plates[id].sources || []) {
+        checkSource(label);
+        if (url) checkCitation(url);
+      }
       table[id] = plates[id];
     }
     for (const id of [...maps].sort()) {
@@ -86,7 +94,7 @@ function merge(root, patches) {
       // already exists in the shared register.
       for (const part of [map.geography, ...(map.books || [])]) {
         const [item] = document(path.join(root, "data", ref), part, id);
-        for (const source of item?.sources || []) if (weakDomain(source)) throw Error("Blocked citation " + source);
+        for (const source of item?.sources || []) checkSource(source);
       }
       const list = load("data/collection.json").maps;
       if (!list.includes(ref)) {
@@ -119,13 +127,12 @@ function merge(root, patches) {
       else list[index] = taxonomy;
     }
     for (const c of citations.toSorted((a, b) => a.url.localeCompare(b.url, "en"))) {
+      checkCitation(c.url);
+      checkSource(c.label);
       const list = load("data/citations.json");
       const old = list.find(r => r.url === c.url);
       if (old && !same(old, c)) throw Error("Conflicting citation " + c.url);
-      if (!old) {
-        checkCitation(c.url);
-        list.push(c);
-      }
+      if (!old) list.push(c);
     }
   }
   for (const [file, { data, source }] of files) {

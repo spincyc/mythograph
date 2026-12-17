@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { parseArgs } = require("node:util");
 const { compile, defaultSpec } = require("../engine/spec");
-const { weakDomain } = require("./citation-domains");
+const { weakDomain, weakLinks } = require("./citation-domains");
 
 const original = "0d0aa65ca81de29a97ad4d29796865ac3e98d89f";
 const referenceFile = path.resolve(__dirname, "../research/depth-reference.json");
@@ -67,7 +67,7 @@ function measure(w, dirBytes) {
     metrics.layers = Object.fromEntries(names.map(key => [key, length(key.split(".").reduce((p, k) => p?.[k], g.spec))]));
   }
   if (board.length) metrics.claims = board.filter(m => m.id && m.note && m.locator).length;
-  return { sheet: w.id, chart, archetype, metrics, weak: urls.filter(weakDomain).sort() };
+  return { sheet: w.id, chart, archetype, metrics, weak: distinct(urls.flatMap(weakLinks)).sort() };
 }
 
 function pct(values, p) {
@@ -174,7 +174,7 @@ function integrity(w, metrics, required) {
 const shortStories = {};
 function storyFloors(entry, w, works, sheetCount, required) {
   if (entry.form !== "short story" || !Number.isInteger(entry.words) || entry.words < 1 || entry.words >= 15000 ||
-      !entry.edition?.trim() || !entry.evidence?.trim() || weakDomain(entry.evidence) ||
+      !entry.edition?.trim() || !entry.evidence?.trim() || weakLinks(entry.evidence).length ||
       sheetCount !== 1 || works.length !== 1 || works[0].id !== entry.work || w.books.length > 1)
     throw Error("Invalid short-story evidence for " + w.id);
   const adjusted = { ...required };
@@ -229,7 +229,7 @@ function plateFindings(data, groups) {
   const dir = path.join(data, "plates");
   for (const file of fs.readdirSync(dir).filter(f => f.endsWith(".json")).sort()) {
     for (const [work, plate] of Object.entries(read(path.join(dir, file)))) {
-      const weak = distinct((plate.sources || []).map(s => s[1]).filter(weakDomain)).sort();
+      const weak = distinct((plate.sources || []).flatMap(([label, url]) => [...weakLinks(label), ...weakLinks(url)])).sort();
       if (!weak.length) continue;
       if (!groups.has(work)) throw Error("Unowned plate " + work);
       plates.push({ group: groups.get(work), file: "data/plates/" + file, work, weak, priority: "P2",

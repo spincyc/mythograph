@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { floors, evaluate, measure, pct, thresholds } = require("../tools/depth");
-const { weakDomain } = require("../tools/citation-domains");
+const { weakDomain, weakLinks } = require("../tools/citation-domains");
 const reference = require("../research/depth-reference.json");
 
 test("the depth report counts failing sheets once and rejects a moving reference", () => {
@@ -73,6 +73,8 @@ test("citation exclusions respect DNS boundaries, paths and primary author posts
   assert.equal(weakDomain("https://www.goodreads.com/author_blog_posts/123"), null);
   assert.equal(weakDomain("https://notreddit.com/?site=reddit.com"), null);
   assert.equal(weakDomain("First edition, book II"), null);
+  assert.deepEqual(weakLinks("Preface https://example.org/a with https://reddit.com/b and https://sparknotes.com/c"),
+    ["https://reddit.com/b", "https://sparknotes.com/c"]);
 });
 
 test("priority combines capped structural scores, historical bands and explicit stub rules", () => {

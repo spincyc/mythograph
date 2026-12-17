@@ -11,4 +11,11 @@ function weakDomain(url) {
   return blockedDomains.find(matches) || null;
 }
 
-module.exports = { weakDomain };
+// A printed locator can include a link, and some legacy records carry a
+// second address after an editorial note. Inspect each separately.
+function weakLinks(source) {
+  const links = typeof source === "string" && source.match(/https?:\/\/[^\s<>"\x60]+/gi);
+  return (links || [source]).filter(weakDomain);
+}
+
+module.exports = { weakDomain, weakLinks };
