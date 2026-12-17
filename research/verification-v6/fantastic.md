@@ -76,11 +76,11 @@ The preview fixes the family memory and the planned journey. Clute supplies the 
 | Timeline selection | Checks | Evidence cited |
 |---|---|---|
 | [Book One: Edgewood](../../data/little-big-timeline/vol-01-book-one-edgewood.json) | [1](#little-big-1) | text, guide |
-| [Book Two: Brother North-Wind's Secret](../../data/little-big-timeline/vol-02-book-two-brother-north-winds-secret.json) | [2](#little-big-2) | guide, community |
+| [Book Two: Brother North-Wind’s Secret](../../data/little-big-timeline/vol-02-book-two-brother-north-winds-secret.json) | [2](#little-big-2) | guide, community |
 | [Book Three: Old Law Farm](../../data/little-big-timeline/vol-03-book-three-old-law-farm.json) | [3](#little-big-3) | text, guide |
 | [Book Four: The Wild Wood](../../data/little-big-timeline/vol-04-book-four-the-wild-wood.json) | [4](#little-big-4) | text, guide, community |
 | [Book Five: The Art of Memory](../../data/little-big-timeline/vol-05-book-five-the-art-of-memory.json) | [5](#little-big-5) | guide, community |
-| [Book Six: The Fairies' Parliament](../../data/little-big-timeline/vol-06-book-six-the-fairies-parliament.json) | [6](#little-big-6) | text, guide, community |
+| [Book Six: The Fairies’ Parliament](../../data/little-big-timeline/vol-06-book-six-the-fairies-parliament.json) | [6](#little-big-6) | text, guide, community |
 
 ### Evidence by location
 
@@ -422,7 +422,7 @@ The opening of The Obelisk Gate directly supports Nassun’s departure while qua
 |---|---|---|
 | [The Dying Earth](../../data/dying-earth-timeline/vol-01-the-dying-earth.json) | [1](#dying-earth-1) | reference |
 | [The Eyes of the Overworld](../../data/dying-earth-timeline/vol-02-the-eyes-of-the-overworld.json) | [2](#dying-earth-2) | reference |
-| [Cugel's Saga](../../data/dying-earth-timeline/vol-03-cugels-saga.json) | [3](#dying-earth-3) | text, reference |
+| [Cugel’s Saga](../../data/dying-earth-timeline/vol-03-cugels-saga.json) | [3](#dying-earth-3) | text, reference |
 | [Rhialto the Marvellous](../../data/dying-earth-timeline/vol-04-rhialto-the-marvellous.json) | [4](#dying-earth-4) | reference |
 
 ### Evidence by location

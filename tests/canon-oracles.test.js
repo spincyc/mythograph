@@ -215,8 +215,8 @@ function checkContent(fixture, rule, g) {
     }
     case "tier-order": {
       const [, a, b] = g.strata;
-      assert.match(a.label, /Library/);
-      assert.match(b.label, /Scriptorium/);
+      assert.match(a.label, /library/);
+      assert.match(b.label, /scriptorium/);
       assert.ok(a.top < a.bottom && a.bottom <= b.top && b.top < b.bottom, id);
       break;
     }
@@ -376,7 +376,7 @@ const destinations = {
   "selves/0": assembly, "selves/1": assembly, "selves/2": assembly,
   "siege/7": { state: { lens: "secondary" } },
   "patronage/8": { state: { focusId: "buckkeep-crown", hops: 1 } },
-  "flight/3": { date: "Galaxy year 409", eventLocator: "Death's End · Part VI, Our Star" },
+  "flight/3": { date: "Galaxy year 409", eventLocator: "Death’s End · Part VI, Our Star" },
   "calendar/9": { step: 930 },
   "houses/4": { state: { lens: "departures" } },
   "selves/7": { date: "Parallel to events on Rakis", eventLocator: "Heretics of Dune · Refuge in the no-globe" },
@@ -901,7 +901,7 @@ test("Wave 14 · aliases stay on one record and relatives retain their own ident
 
 test("Wave 14 · the projected scenes retain their places and passage sources", () => {
   for (const [work, id, place] of [
-    ["aeneid", "aen-cupid-banquet", /Dido's banquet/],
+    ["aeneid", "aen-cupid-banquet", /Dido’s banquet/],
     ["iliad", "il-wall-breached", /Wall gate/],
     ["iliad", "il-wall-erasure", /Achaean Wall/],
     ["dracula", "dr-buda-wedding", /Buda-Pesth/],

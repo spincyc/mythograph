@@ -18,7 +18,7 @@ test("the rescue of the Plan and resistance to its rescuers share the exposed re
     const hit = scene.hits.find(h => h.id === id);
     assert.equal(hit.meta.clickPatch.focusId, id);
     const { xBand, yBand, activeIds } = scene.meta.readout;
-    assert.equal(xBand, "Existence Exposed");
+    assert.equal(xBand, "Existence exposed");
     assert.equal(yBand, "Row II Recovery / Conflict");
     assert.ok(activeIds.includes("response") && activeIds.includes("conflict"));
     assert.ok(!activeIds.includes("fall"));

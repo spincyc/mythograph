@@ -91,7 +91,7 @@ test("Westeros: the royal party passes the inn before Darry, and Jaime passes Ha
 });
 
 test("Glanton's company follows the chapters of Blood Meridian", () => {
-  const company = route("blood-meridian/bm-01.json", "Glanton's Scalp-Hunting Company");
+  const company = route("blood-meridian/bm-01.json", "Glanton’s Scalp-Hunting Company");
   const order = ["Corralitos", "Janos", "Santa Rita del Cobre", "Dry Lake Bed Massacre", "Hueco Tanks", "Nácori", "Jesús María", "Ures", "Santa Cruz", "Tucson"];
   assert.deepEqual(company.filter(stop => order.includes(stop)), order);
   const kid = route("blood-meridian/bm-01.json", "The Kid (The Man)");
@@ -133,7 +133,7 @@ test("Schematic sheets do not claim to follow a published map", () => {
   assert.match(geography("elric").note, /does not follow/);
   assert.match(geography("first-law").note, /does not follow the published Best Served Cold map/);
   assert.match(geography("first-law-theaters").note, /differ from the published maps/);
-  assert.match(geography("broken-earth").note, /coastline.*this atlas's own/);
+  assert.match(geography("broken-earth").note, /coastline.*this atlas’s own/);
   assert.match(geography("dune-arrakis").note, /bearings and distances from the pole are approximate/);
-  assert.match(geography("divine-comedy").note, /opposite side of the globe.*not Dante's geometry/);
+  assert.match(geography("divine-comedy").note, /opposite side of the globe.*not Dante’s geometry/);
 });

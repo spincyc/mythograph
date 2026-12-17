@@ -16,7 +16,7 @@ test("Jurador appears on closer inspection and stays on Mat and Tuon’s escape 
   assert.doesNotMatch(map.labels, /Jurador/);
   assert.match(map.labelsAt(undefined, 1, { zoomRatio: 1.4 }), /Jurador/);
   const book = land.books.find(b => b.title === "Crossroads of Twilight");
-  const escape = book.routes.find(r => r.name === "Valan Luca's Altara Escape");
+  const escape = book.routes.find(r => r.name === "Valan Luca’s Altara Escape");
   assert.deepEqual(escape.stops, ["Jurador", "Maderin"]);
   assert.ok(escape.members.includes("Mat Cauthon") && escape.members.includes("Tuon"));
 });

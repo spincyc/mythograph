@@ -14,7 +14,7 @@ A map with a statistical pattern, a letter with a deadline and a carefully stage
 | Timeline selection | Checks | Evidence cited |
 |---|---|---|
 | [Part I: Beyond the Zero](../../data/gravitys-rainbow-timeline/vol-01-part-i-beyond-the-zero.json) | [1](#gravitys-rainbow-1) · [5](#gravitys-rainbow-5) | text, guide, reference |
-| [Part II: Un Perm' au Casino Hermann Goering](../../data/gravitys-rainbow-timeline/vol-02-part-ii-un-perm-au-casino-hermann-goerin.json) | [2](#gravitys-rainbow-2) | guide, reference |
+| [Part II: Un Perm’ au Casino Hermann Goering](../../data/gravitys-rainbow-timeline/vol-02-part-ii-un-perm-au-casino-hermann-goerin.json) | [2](#gravitys-rainbow-2) | guide, reference |
 | [Part III: In the Zone](../../data/gravitys-rainbow-timeline/vol-03-part-iii-in-the-zone.json) | [3](#gravitys-rainbow-3) | community |
 | [Part IV: The Counterforce](../../data/gravitys-rainbow-timeline/vol-04-part-iv-the-counterforce.json) | [4](#gravitys-rainbow-4) | criticism, guide, community |
 

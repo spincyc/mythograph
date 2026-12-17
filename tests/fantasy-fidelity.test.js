@@ -51,7 +51,7 @@ test("Saxif precedes the Duke’s voyage to the ancestral city", () => {
   const d = data("elric/elric-02");
   assert.match(d.limits, /Sailing to the Past adapts The Jade Man/);
   const city = "R'lin K'ren A'a";
-  const party = route(d, "Voyage to " + city);
+  const party = route(d, "Voyage to R’lin K’ren A’a");
   assert.ok(party.members.includes("Duke Avan Astran"));
   for (const name of party.members) assert.ok(route(d, name).stops.includes(city));
   const g = timeline("elric");

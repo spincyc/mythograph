@@ -129,7 +129,7 @@ test("Vineland links Sasha to both Jess and Eula", () => {
 
 test("Inherent Vice ends Bigfoot’s trail at the handoff and excludes the film encounter", () => {
   const [map, time, board] = sheets("inherent-vice", "inherent-vice-timeline", "inherent-vice-board");
-  const name = 'Christian "Bigfoot" Bjornsen';
+  const name = 'Christian “Bigfoot” Bjornsen';
   const trade = event(time, "iv-heroin-trade");
   assert.equal(route(time, name).stops.at(-1), trade.name);
   assert.match(trade.note, /Bigfoot following/);

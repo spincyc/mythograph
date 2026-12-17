@@ -22,8 +22,8 @@ Test Severian’s recall against what his companions say. Follow Aenea through R
 | [Lake of the Long Sun](../../data/solar-cycle-timeline/vol-07-lake-of-the-long-sun.json) | [7](#solar-cycle-7) | guide |
 | [Caldé of the Long Sun](../../data/solar-cycle-timeline/vol-08-calde-of-the-long-sun.json) | [8](#solar-cycle-8) | guide |
 | [Exodus from the Long Sun](../../data/solar-cycle-timeline/vol-09-exodus-from-the-long-sun.json) | [9](#solar-cycle-9) | guide |
-| [On Blue's Waters](../../data/solar-cycle-timeline/vol-10-on-blues-waters.json) | [10](#solar-cycle-10) | criticism |
-| [In Green's Jungles](../../data/solar-cycle-timeline/vol-11-in-greens-jungles.json) | [11](#solar-cycle-11) | criticism, community |
+| [On Blue’s Waters](../../data/solar-cycle-timeline/vol-10-on-blues-waters.json) | [10](#solar-cycle-10) | criticism |
+| [In Green’s Jungles](../../data/solar-cycle-timeline/vol-11-in-greens-jungles.json) | [11](#solar-cycle-11) | criticism, community |
 | [Return to the Whorl](../../data/solar-cycle-timeline/vol-12-return-to-the-whorl.json) | [12](#solar-cycle-12) | guide |
 
 ### Evidence by location
@@ -537,7 +537,7 @@ Page numbers follow the freely distributed Feedbooks files, including the combin
 |---|---|---|
 | [Season 1 (Nov 2019 · 1986 · 1953)](../../data/dark-timeline/vol-01-season-1-nov-2019-1986-1953.json) | [1](#dark-1) · [2](#dark-2) | criticism, guide, reference |
 | [Season 2 (June 2020 · 1921 · 1954 · 1987 · 2053)](../../data/dark-timeline/vol-02-season-2-june-2020-1921-1954-1987-2053.json) | [3](#dark-3) | guide, reference |
-| [Season 3 (1888 · Eva's World · Origin World)](../../data/dark-timeline/vol-03-season-3-1888-evas-world-origin-world.json) | [4](#dark-4) · [5](#dark-5) · [6](#dark-6) | text, criticism, guide, reference |
+| [Season 3 (1888 · Eva’s World · Origin World)](../../data/dark-timeline/vol-03-season-3-1888-evas-world-origin-world.json) | [4](#dark-4) · [5](#dark-5) · [6](#dark-6) | text, criticism, guide, reference |
 
 ### Evidence by location
 
@@ -662,7 +662,7 @@ The opening flood is directly available. The later entries rely chiefly on part 
 | Timeline selection | Checks | Evidence cited |
 |---|---|---|
 | [The Shadow of the Wind](../../data/zafon-timeline/vol-01-the-shadow-of-the-wind.json) | [1](#zafon-1) · [2](#zafon-2) | text, guide |
-| [The Angel's Game](../../data/zafon-timeline/vol-02-the-angels-game.json) | [3](#zafon-3) | publisher, guide |
+| [The Angel’s Game](../../data/zafon-timeline/vol-02-the-angels-game.json) | [3](#zafon-3) | publisher, guide |
 | [The Prisoner of Heaven](../../data/zafon-timeline/vol-03-the-prisoner-of-heaven.json) | [4](#zafon-4) | guide |
 | [The Labyrinth of the Spirits](../../data/zafon-timeline/vol-04-the-labyrinth-of-the-spirits.json) | [5](#zafon-5) · [6](#zafon-6) | guide, community, reference |
 

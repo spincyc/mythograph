@@ -124,11 +124,11 @@ test("Veracruz compares the unchosen stay with the narrated Miami flight and pre
 
 test("the other forks keep retractions, parallel plots and convergent endings", () => {
   const fuel = draw("aegypt-forks", "flip-fuel-pump-gate");
-  assert.match(fuel.meta.readout.summary, /Diesel Pumped.*Petrol Taken/);
+  assert.match(fuel.meta.readout.summary, /Diesel pumped.*Petrol Taken/);
   assert.match(hit(fuel, "ae-diesel-mistake").subtitle, /retracted/);
   assert.ok(hit(fuel, "ae-book-renounced").badges.includes("CONVERGENT"));
   const train = draw("bas-lag-forks", "flip-time-golem-gate");
-  assert.match(train.meta.readout.summary, /Militia Destroys.*Time-Golem/);
+  assert.match(train.meta.readout.summary, /Militia destroys.*time-golem/);
   assert.doesNotMatch(train.meta.readout.summary, /Armada/);
   const armada = draw("bas-lag-forks", { mode: "flip-assumption", focusId: "bl-armada-tow" });
   assert.deepEqual(hit(armada, "bl-doul-open"), hit(train, "bl-doul-open"));

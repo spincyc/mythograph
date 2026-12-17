@@ -138,15 +138,15 @@ function trace(worldId, focusId) {
 test("hearing the wax cylinders does not give the typescript a listener", () => {
   assert.match(trace("dracula-testimony", "phonograph").inspector, /Heard by Mina Harker/);
   const copy = trace("dracula-testimony", "typescript").inspector;
-  assert.match(copy, /Copied from Dr. Seward's Phonograph Cylinders/);
+  assert.match(copy, /Copied from Dr. Seward’s phonograph cylinders/);
   assert.match(copy, /Copy made by Mina Harker/);
   assert.doesNotMatch(copy, /Heard by Mina Harker/);
 });
 
 test("the Whitby report includes both sources and credits its correspondent once", () => {
   for (const text of Object.values(trace("dracula-testimony", "demeter-digest"))) {
-    assert.match(text, /Includes Demeter Ship's Log/);
-    assert.match(text, /Includes Bottled Addendum/);
+    assert.match(text, /Includes Demeter Ship’s Log/);
+    assert.match(text, /Includes Bottled addendum/);
     assert.equal(text.match(/Whitby correspondent/g)?.length, 1);
     assert.doesNotMatch(text, /Copied from|Copy made by|Derived Copy/);
   }

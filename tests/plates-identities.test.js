@@ -28,7 +28,7 @@ test("each family record has a locator, direct evidence and navigable lineage st
 });
 
 test("the Dragon's rebirth, the exchange of bodies and the two souls of Slayer stay distinct", () => {
-  assert.deepEqual(forms(wheel, "moridin"), ["Elan Morin Tedronai", "Ishamael", "Ba'alzamon", "Moridin"]);
+  assert.deepEqual(forms(wheel, "moridin"), ["Elan Morin Tedronai", "Ishamael", "Ba’alzamon", "Moridin"]);
   assert.equal(edge(wheel, "lews-therin", "rand").kind, "reincarnation");
   assert.equal(edge(wheel, "rand", "moridin").kind, "possession");
   assert.equal(person(wheel, "slayer").kind, "composite");

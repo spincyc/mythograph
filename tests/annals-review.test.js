@@ -58,7 +58,7 @@ test("new recruits and captives do not inherit the Company’s entire itinerary"
   assert.ok(!route(id, "Shadow Games", "The Black Company").members.includes("Mogaba"));
   assert.ok(event("bc-gate").actors.includes("rb-6"));
   assert.ok(!event("bc-ice-stasis").actors.includes("rb-6"));
-  assert.ok(!route(id, "Water Sleeps", "Sleepy's Underground").members.includes("Suvrin"));
+  assert.ok(!route(id, "Water Sleeps", "Sleepy’s Underground").members.includes("Suvrin"));
   assert.equal(route(id, "Water Sleeps", "Suvrin").stops[0], "Shadowgate");
 });
 
@@ -95,7 +95,7 @@ test("the two bargains, the Staff, and the ring have distinct participants and e
 });
 
 test("Avan joins after the gate, and the three Tower rescuers differ from the earlier four", () => {
-  const voyage = route("elric", "The Sailor on the Seas of Fate", "Voyage to R'lin K'ren A'a");
+  const voyage = route("elric", "The Sailor on the Seas of Fate", "Voyage to R’lin K’ren A’a");
   assert.ok(voyage.members.includes("Duke Avan Astran"));
   assert.ok(!voyage.stops.includes("Crimson Gate"));
   assert.ok(event("el-four-who-are-one").actors.includes("champions"));

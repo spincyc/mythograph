@@ -610,9 +610,9 @@ def run_canvas_svg_parity(shot_dir: Path | None = None):
     # Check each selected preset in both exports, including the words it must never show.
     diagrams = {
         "mrs-dalloway-mandala": ("six-pm-septimus-leap", ["The passenger is unnamed", "6:00 PM"], []),
-        "mrs-dalloway-score": ("eleven-thirty-double-chime", ["Harcourt · p. 74", "St Margaret's"], ["simultaneous"]),
+        "mrs-dalloway-score": ("eleven-thirty-double-chime", ["Harcourt · p. 74", "St Margaret’s"], ["simultaneous"]),
         "ulysses-matrix": ("wandering-rocks-hub", ["19 SECTIONS IN READING ORDER", "APPROXIMATE WINDOW"], []),
-        "babel-flow": ("market-separation-split", ["Missing Trunk", "No transfer seen"], ["90%", "attrition"]),
+        "babel-flow": ("market-separation-split", ["Missing trunk", "No transfer seen"], ["90%", "attrition"]),
         "gravitys-rainbow-phase": ("claim-validity-floor", ["EVIDENCE AND LIMITS", "Refused prediction"], ["swordholder"]),
         "moby-dick-hierarchy": ("boats-layer-pairs", ["BOAT PAIRINGS", "THREE EQUAL BOAT ASSIGNMENTS"], ["insurgencies"]),
         "name-of-the-rose-testimony": ("trace-poisoned-codex", ["PROVENANCE TRACE", "Adso’s Tablet"], []),

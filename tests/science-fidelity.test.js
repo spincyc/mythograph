@@ -89,8 +89,8 @@ test("Death’s End runs the Galaxy Era alongside Earth and preserves the three 
   assert.ok(points[0].at[0] < event(g, "halo-city-standoff").at[0]);
   assert.ok(!g.links.some((l) => l.from === points[2].id && l.certainty === "canonical"));
   assert.ok(g.links.some((l) => l.from === points[1].id && l.to === points[3].id));
-  assert.match(route(book("three-body-galaxy", "Death's End"), "Singer").time, /Year 67/);
-  assert.match(route(book("three-body-sol", "Death's End"), "Luo Ji").time, /Year 68/);
+  assert.match(route(book("three-body-galaxy", "Death’s End"), "Singer").time, /Year 67/);
+  assert.match(route(book("three-body-sol", "Death’s End"), "Luo Ji").time, /Year 68/);
   cites(g, points[2], /deaths-end/);
 });
 

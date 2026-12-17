@@ -99,7 +99,7 @@ test("the Aslevjal accounts identify Swift and Burrich’s part in defeating the
   const g = geography("elderlings-timeline");
   const e = byId(g.events, "re-aslevjal-voyage");
   assert.match(e.note, /Burrich.*stone dragon.*Swift/);
-  const volume = book("elderlings", "Fool's Fate");
+  const volume = book("elderlings", "Fool’s Fate");
   for (const name of ["Burrich", "Swift"]) {
     const r = route(volume, name);
     assert.ok(r.stops.includes("Aslevjal"));
@@ -157,7 +157,7 @@ test("Goblin and One-Eye avoid the stasis trap and help Sleepy in Taglios", () =
   for (const name of ["Goblin", "One-Eye"]) {
     assert.ok(!route(before, "The Captured").members.includes(name));
     assert.ok(!route(before, name).stops.includes("Shadowgate"));
-    assert.ok(route(after, "Sleepy's Underground").members.includes(name));
+    assert.ok(route(after, "Sleepy’s Underground").members.includes(name));
     assert.equal(route(after, name).stops[0], "Taglios");
   }
   for (const name of ["The Lady", "Murgen", "Croaker"]) {

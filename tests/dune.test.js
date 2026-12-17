@@ -13,7 +13,7 @@ test("Paul escapes through a storm and returns with the Fremen through the Shiel
   const storm = routes.flatMap(r => r.visits || []).find(v => v.id === "flight/storm");
   assert.equal(storm.place, "Landing after the Storm");
   assert.ok(journeys.estimated(arrakis, storm.place));
-  const assault = routes.find(r => r.name === "Muad'Dib's Assault Force");
+  const assault = routes.find(r => r.name === "Muad’Dib’s Assault Force");
   assert.deepEqual(assault.stops, ["Shield Wall", "Arrakeen"]);
   assert.ok(assault.members.includes("Paul Atreides"));
   assert.match(assault.note, /Fremen ride their worms/);

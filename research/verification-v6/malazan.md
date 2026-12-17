@@ -13,9 +13,9 @@ Enesdia reaches her new home. Paran watches a fire below him. Rhulad declares hi
 |---|---|---|
 | [Forge of Darkness](../../data/malazan-timeline/vol-01-forge-of-darkness.json) | [1](#malazan-1) | text, guide, community |
 | [Fall of Light](../../data/malazan-timeline/vol-02-fall-of-light.json) | [2](#malazan-2) | community |
-| [Dancer's Lament](../../data/malazan-timeline/vol-03-dancers-lament.json) | [3](#malazan-3) | text, guide, community |
+| [Dancer’s Lament](../../data/malazan-timeline/vol-03-dancers-lament.json) | [3](#malazan-3) | text, guide, community |
 | [Deadhouse Landing](../../data/malazan-timeline/vol-04-deadhouse-landing.json) | [4](#malazan-4) | criticism |
-| [Kellanved's Reach](../../data/malazan-timeline/vol-05-kellanveds-reach.json) | [5](#malazan-5) | author, community |
+| [Kellanved’s Reach](../../data/malazan-timeline/vol-05-kellanveds-reach.json) | [5](#malazan-5) | author, community |
 | [Forge of the High Mage](../../data/malazan-timeline/vol-06-forge-of-the-high-mage.json) | [6](#malazan-6) | text, author, publisher, criticism, guide, community |
 | [Night of Knives](../../data/malazan-timeline/vol-07-night-of-knives.json) | [7](#malazan-7) | guide |
 | [Blood Follows](../../data/malazan-timeline/vol-08-blood-follows.json) | [8](#malazan-8) | guide |

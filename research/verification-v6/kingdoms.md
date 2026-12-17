@@ -13,22 +13,22 @@ A survivor can report an earlier loss. When the map keeps sending Sig on new jou
 
 | Timeline selection | Checks | Evidence cited |
 |---|---|---|
-| [Assassin's Apprentice](../../data/elderlings-timeline/vol-01-assassins-apprentice.json) | [1](#elderlings-1) | text, reference |
+| [Assassin’s Apprentice](../../data/elderlings-timeline/vol-01-assassins-apprentice.json) | [1](#elderlings-1) | text, reference |
 | [Royal Assassin](../../data/elderlings-timeline/vol-02-royal-assassin.json) | [2](#elderlings-2) | guide |
-| [Assassin's Quest](../../data/elderlings-timeline/vol-03-assassins-quest.json) | [3](#elderlings-3) | guide |
+| [Assassin’s Quest](../../data/elderlings-timeline/vol-03-assassins-quest.json) | [3](#elderlings-3) | guide |
 | [Ship of Magic](../../data/elderlings-timeline/vol-04-ship-of-magic.json) | [4](#elderlings-4) | community, reference |
 | [The Mad Ship](../../data/elderlings-timeline/vol-05-the-mad-ship.json) | [5](#elderlings-5) | community, reference |
 | [Ship of Destiny](../../data/elderlings-timeline/vol-06-ship-of-destiny.json) | [6](#elderlings-6) | guide |
-| [Fool's Errand](../../data/elderlings-timeline/vol-07-fools-errand.json) | [7](#elderlings-7) | text, guide |
+| [Fool’s Errand](../../data/elderlings-timeline/vol-07-fools-errand.json) | [7](#elderlings-7) | text, guide |
 | [The Golden Fool](../../data/elderlings-timeline/vol-08-the-golden-fool.json) | [8](#elderlings-8) | guide |
-| [Fool's Fate](../../data/elderlings-timeline/vol-09-fools-fate.json) | [9](#elderlings-9) | community |
+| [Fool’s Fate](../../data/elderlings-timeline/vol-09-fools-fate.json) | [9](#elderlings-9) | community |
 | [Dragon Keeper](../../data/elderlings-timeline/vol-10-dragon-keeper.json) | [10](#elderlings-10) | text |
 | [Dragon Haven](../../data/elderlings-timeline/vol-11-dragon-haven.json) | [11](#elderlings-11) | guide |
 | [City of Dragons](../../data/elderlings-timeline/vol-12-city-of-dragons.json) | [12](#elderlings-12) | guide |
 | [Blood of Dragons](../../data/elderlings-timeline/vol-13-blood-of-dragons.json) | [13](#elderlings-13) | guide |
-| [Fool's Assassin](../../data/elderlings-timeline/vol-14-fools-assassin.json) | [14](#elderlings-14) | text, guide |
-| [Fool's Quest](../../data/elderlings-timeline/vol-15-fools-quest.json) | [15](#elderlings-15) · [16](#elderlings-16) | guide, reference |
-| [Assassin's Fate](../../data/elderlings-timeline/vol-16-assassins-fate.json) | [17](#elderlings-17) · [18](#elderlings-18) | guide, community |
+| [Fool’s Assassin](../../data/elderlings-timeline/vol-14-fools-assassin.json) | [14](#elderlings-14) | text, guide |
+| [Fool’s Quest](../../data/elderlings-timeline/vol-15-fools-quest.json) | [15](#elderlings-15) · [16](#elderlings-16) | guide, reference |
+| [Assassin’s Fate](../../data/elderlings-timeline/vol-16-assassins-fate.json) | [17](#elderlings-17) · [18](#elderlings-18) | guide, community |
 
 ### Evidence by location
 

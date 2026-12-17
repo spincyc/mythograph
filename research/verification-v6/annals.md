@@ -237,7 +237,7 @@ Bakker’s own recap condenses several volumes by strand. The Caraskand guides a
 
 | Timeline selection | Checks | Evidence cited |
 |---|---|---|
-| [Lord Foul's Bane](../../data/covenant-timeline/vol-01-lord-fouls-bane.json) | [1](#covenant-1) | text, reference |
+| [Lord Foul’s Bane](../../data/covenant-timeline/vol-01-lord-fouls-bane.json) | [1](#covenant-1) | text, reference |
 | [The Illearth War](../../data/covenant-timeline/vol-02-the-illearth-war.json) | [2](#covenant-2) · [3](#covenant-3) | text, publisher, reference |
 | [The Power That Preserves](../../data/covenant-timeline/vol-03-the-power-that-preserves.json) | [4](#covenant-4) | text, guide, reference |
 | [The Wounded Land](../../data/covenant-timeline/vol-04-the-wounded-land.json) | [5](#covenant-5) | text |

@@ -69,7 +69,7 @@ test("the last moth escapes the station trap and reaches Lin in Motley’s wareh
     const stops = route(city, 1, name).stops;
     assert.equal(stops[stops.lastIndexOf("Perdido Street Station") + 1], warehouse);
   }
-  for (const name of ["Mr. Motley", "Motley's Syndicate"]) {
+  for (const name of ["Mr. Motley", "Motley’s Syndicate"]) {
     assert.equal(route(city, 1, name).stops.at(-1), warehouse);
   }
 });

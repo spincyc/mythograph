@@ -15,9 +15,9 @@ test("The proclamation starts the imperial count at seventy and leaves earlier t
   assert.equal(proclamation.certainty, "disputed");
   assert.match(proclamation.note, /claims to be seventy/);
   const stages = [
-    ["Dancer's Lament", /before the empire/i],
+    ["Dancer’s Lament", /before the empire/i],
     ["Deadhouse Landing", /before proclamation/i],
-    ["Kellanved's Reach", /founding/i],
+    ["Kellanved’s Reach", /founding/i],
     ["Forge of the High Mage", /after proclamation/i],
   ];
   for (const [title, stage] of stages) {

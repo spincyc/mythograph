@@ -116,13 +116,13 @@ The publisher excerpts give direct checks for the openings. The crypt passage co
 | Timeline selection | Checks | Evidence cited |
 |---|---|---|
 | [Leviathan Wakes](../../data/expanse-timeline/vol-01-leviathan-wakes.json) | [1](#expanse-1) | text, community |
-| [Caliban's War](../../data/expanse-timeline/vol-02-calibans-war.json) | [2](#expanse-2) | guide |
-| [Abaddon's Gate](../../data/expanse-timeline/vol-03-abaddons-gate.json) | [3](#expanse-3) | text |
+| [Caliban’s War](../../data/expanse-timeline/vol-02-calibans-war.json) | [2](#expanse-2) | guide |
+| [Abaddon’s Gate](../../data/expanse-timeline/vol-03-abaddons-gate.json) | [3](#expanse-3) | text |
 | [Cibola Burn](../../data/expanse-timeline/vol-04-cibola-burn.json) | [4](#expanse-4) | guide |
 | [Nemesis Games](../../data/expanse-timeline/vol-05-nemesis-games.json) | [5](#expanse-5) | text, guide |
-| [Babylon's Ashes](../../data/expanse-timeline/vol-06-babylons-ashes.json) | [6](#expanse-6) | text, guide |
+| [Babylon’s Ashes](../../data/expanse-timeline/vol-06-babylons-ashes.json) | [6](#expanse-6) | text, guide |
 | [Persepolis Rising](../../data/expanse-timeline/vol-07-persepolis-rising.json) | [7](#expanse-7) | text |
-| [Tiamat's Wrath](../../data/expanse-timeline/vol-08-tiamats-wrath.json) | [8](#expanse-8) · [9](#expanse-9) | text, guide |
+| [Tiamat’s Wrath](../../data/expanse-timeline/vol-08-tiamats-wrath.json) | [8](#expanse-8) · [9](#expanse-9) | text, guide |
 | [Leviathan Falls](../../data/expanse-timeline/vol-09-leviathan-falls.json) | [10](#expanse-10) | guide |
 
 ### Evidence by location
@@ -232,7 +232,7 @@ The four publisher excerpts are Spanish translations. The chronology of the Anub
 | [Foundation](../../data/foundation-timeline/vol-03-foundation.json) | [3](#foundation-3) · [4](#foundation-4) | text, guide, community |
 | [Foundation and Empire](../../data/foundation-timeline/vol-04-foundation-and-empire.json) | [5](#foundation-5) | guide |
 | [Second Foundation](../../data/foundation-timeline/vol-05-second-foundation.json) | [6](#foundation-6) | reference |
-| [Foundation's Edge](../../data/foundation-timeline/vol-06-foundations-edge.json) | [7](#foundation-7) | guide |
+| [Foundation’s Edge](../../data/foundation-timeline/vol-06-foundations-edge.json) | [7](#foundation-7) | guide |
 | [Foundation and Earth](../../data/foundation-timeline/vol-07-foundation-and-earth.json) | [8](#foundation-8) | criticism, community, reference |
 
 ### Evidence by location
@@ -511,7 +511,7 @@ The primary excerpt checks Darrow’s opening recollection. It does not cover th
 |---|---|---|
 | [The Three-Body Problem](../../data/three-body-timeline/vol-01-the-three-body-problem.json) | [1](#three-body-1) | guide |
 | [The Dark Forest](../../data/three-body-timeline/vol-02-the-dark-forest.json) | [2](#three-body-2) · [6](#three-body-6) | text, guide |
-| [Death's End](../../data/three-body-timeline/vol-03-deaths-end.json) | [3](#three-body-3) · [4](#three-body-4) · [5](#three-body-5) | guide, community |
+| [Death’s End](../../data/three-body-timeline/vol-03-deaths-end.json) | [3](#three-body-3) · [4](#three-body-4) · [5](#three-body-5) | guide, community |
 
 ### Evidence by location
 

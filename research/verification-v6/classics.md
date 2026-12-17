@@ -15,8 +15,8 @@ When does the wall fall, who recognizes the scar, and which way is the ship head
 |---|---|---|
 | [The Iliad — Full Poem (Books I–XXIV)](../../data/iliad-timeline/vol-01-the-iliad-full-poem-books-i-xxiv.json) | [1](#iliad-1) · [2](#iliad-2) · [3](#iliad-3) · [4](#iliad-4) · [5](#iliad-5) | text |
 | [Books I–XII · The Quarrel & Assault on the Wall](../../data/iliad-timeline/vol-02-quarrel-and-wall-books-i-xii.json) | [1](#iliad-1) | text |
-| [Books XIII–XVIII · Patroclus's Aristeia & Achilles' Return](../../data/iliad-timeline/vol-03-patroclus-and-return-books-xiii-xviii.json) | [2](#iliad-2) | text |
-| [Books XIX–XXIV · Hector's Death & Priam's Ransom](../../data/iliad-timeline/vol-04-hector-and-ransom-books-xix-xxiv.json) | [3](#iliad-3) · [4](#iliad-4) · [5](#iliad-5) | text |
+| [Books XIII–XVIII · Patroclus’s Aristeia & Achilles’ Return](../../data/iliad-timeline/vol-03-patroclus-and-return-books-xiii-xviii.json) | [2](#iliad-2) | text |
+| [Books XIX–XXIV · Hector’s Death & Priam’s Ransom](../../data/iliad-timeline/vol-04-hector-and-ransom-books-xix-xxiv.json) | [3](#iliad-3) · [4](#iliad-4) · [5](#iliad-5) | text |
 
 ### Evidence by location
 
@@ -251,9 +251,9 @@ Longfellow supplies the English wording. The chart’s April dates and derived h
 | Timeline selection | Checks | Evidence cited |
 |---|---|---|
 | [Havoc in Heaven & Origins (Ch. 1–12)](../../data/journey-to-the-west-timeline/vol-01-havoc-in-heaven-origins-ch-1-12.json) | [1](#journey-to-the-west-1) | text |
-| [Departure from Chang'an & Early Tribulations (Ch. 13–49)](../../data/journey-to-the-west-timeline/vol-02-departure-from-changan-early-tribulation.json) | [2](#journey-to-the-west-2) · [4](#journey-to-the-west-4) | text |
+| [Departure from Chang’an & Early Tribulations (Ch. 13–49)](../../data/journey-to-the-west-timeline/vol-02-departure-from-changan-early-tribulation.json) | [2](#journey-to-the-west-2) · [4](#journey-to-the-west-4) | text |
 | [The Western Kingdoms & Flaming Mountains (Ch. 50–77)](../../data/journey-to-the-west-timeline/vol-03-the-western-kingdoms-flaming-mountains-c.json) | [3](#journey-to-the-west-3) | text |
-| [Vulture Peak & Return to Chang'an (Ch. 78–100)](../../data/journey-to-the-west-timeline/vol-04-vulture-peak-return-to-changan-ch-78-100.json) | [4](#journey-to-the-west-4) · [5](#journey-to-the-west-5) | text |
+| [Vulture Peak & Return to Chang’an (Ch. 78–100)](../../data/journey-to-the-west-timeline/vol-04-vulture-peak-return-to-changan-ch-78-100.json) | [4](#journey-to-the-west-4) · [5](#journey-to-the-west-5) | text |
 
 ### Evidence by location
 
@@ -389,7 +389,7 @@ The year remains conventional. The log, edited papers and closing Note offer no 
 
 | Timeline selection | Checks | Evidence cited |
 |---|---|---|
-| [Part I · Marseille, Betrayal & Château d'If (1815–1829)](../../data/monte-cristo-timeline/mc-01.json) | [1](#monte-cristo-1) · [2](#monte-cristo-2) | text |
+| [Part I · Marseille, Betrayal & Château d’If (1815–1829)](../../data/monte-cristo-timeline/mc-01.json) | [1](#monte-cristo-1) · [2](#monte-cristo-2) | text |
 | [Part II · Monte Cristo, Disguises & Rome (1829–1838)](../../data/monte-cristo-timeline/mc-02.json) | [3](#monte-cristo-3) · [4](#monte-cristo-4) | text |
 | [Part III · The Paris Reckoning & Departure (1838)](../../data/monte-cristo-timeline/mc-03.json) | [5](#monte-cristo-5) · [6](#monte-cristo-6) · [7](#monte-cristo-7) | text |
 

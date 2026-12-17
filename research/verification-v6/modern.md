@@ -77,8 +77,8 @@ Lineation follows the downloaded PG 4300 text, SHA-256 e03094626f9528cf3fc287a49
 |---|---|---|
 | [A Day in June — Full Day](../../data/mrs-dalloway-timeline/vol-01-a-day-in-june-full-day-10-00-03-00.json) | [1](#mrs-dalloway-1) · [2](#mrs-dalloway-2) · [3](#mrs-dalloway-3) · [4](#mrs-dalloway-4) · [5](#mrs-dalloway-5) | text, community |
 | [Morning Walks & The Motor Car](../../data/mrs-dalloway-timeline/vol-02-morning-walks-the-motor-car-10-00-11-30.json) | [1](#mrs-dalloway-1) | text |
-| [Regent's Park, Whitehall & Harley Street (11:30–15:30)](../../data/mrs-dalloway-timeline/vol-03-regents-park-whitehall-harley-street-11-.json) | [2](#mrs-dalloway-2) | text |
-| [Afternoon, Bloomsbury & Clarissa's Party](../../data/mrs-dalloway-timeline/vol-04-afternoon-bloomsbury-clarissas-party-15-.json) | [3](#mrs-dalloway-3) · [4](#mrs-dalloway-4) · [5](#mrs-dalloway-5) | text, community |
+| [Regent’s Park, Whitehall & Harley Street (11:30–15:30)](../../data/mrs-dalloway-timeline/vol-03-regents-park-whitehall-harley-street-11-.json) | [2](#mrs-dalloway-2) | text |
+| [Afternoon, Bloomsbury & Clarissa’s Party](../../data/mrs-dalloway-timeline/vol-04-afternoon-bloomsbury-clarissas-party-15-.json) | [3](#mrs-dalloway-3) · [4](#mrs-dalloway-4) · [5](#mrs-dalloway-5) | text, community |
 
 ### Evidence by location
 

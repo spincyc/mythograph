@@ -129,7 +129,7 @@ The First Age years follow a constructed chronology across incompatible drafts. 
 | [Lord of Chaos](../../data/wheel-of-time-timeline/vol-07-lord-of-chaos.json) | [7](#wheel-of-time-7) | guide |
 | [A Crown of Swords](../../data/wheel-of-time-timeline/vol-08-a-crown-of-swords.json) | [8](#wheel-of-time-8) | guide, reference |
 | [The Path of Daggers](../../data/wheel-of-time-timeline/vol-09-the-path-of-daggers.json) | [9](#wheel-of-time-9) | guide |
-| [Winter's Heart](../../data/wheel-of-time-timeline/vol-10-winters-heart.json) | [10](#wheel-of-time-10) · [11](#wheel-of-time-11) | guide |
+| [Winter’s Heart](../../data/wheel-of-time-timeline/vol-10-winters-heart.json) | [10](#wheel-of-time-10) · [11](#wheel-of-time-11) | guide |
 | [Crossroads of Twilight](../../data/wheel-of-time-timeline/vol-11-crossroads-of-twilight.json) | [12](#wheel-of-time-12) | guide |
 | [Knife of Dreams](../../data/wheel-of-time-timeline/vol-12-knife-of-dreams.json) | [13](#wheel-of-time-13) · [14](#wheel-of-time-14) | guide |
 | [The Gathering Storm](../../data/wheel-of-time-timeline/vol-13-the-gathering-storm.json) | [15](#wheel-of-time-15) | author, guide |
