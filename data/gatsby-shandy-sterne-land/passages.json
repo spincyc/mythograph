@@ -1,8 +1,102 @@
 [
-  { "from": "Dover", "to": "Calais", "via": [[441,161.9]], "mode": "sea" },
-  { "from": "Calais", "to": "Boulogne-sur-Mer", "via": [[471.7,225.6]], "mode": "land" },
-  { "from": "Boulogne-sur-Mer", "to": "Montreuil", "via": [[462.2,303]], "mode": "land" },
-  { "from": "Montreuil", "to": "Abbeville", "via": [[484.8,401.3]], "mode": "land" },
-  { "from": "Abbeville", "to": "Amiens", "via": [[539.5,490.8]], "mode": "land" },
-  { "from": "Amiens", "to": "Paris", "via": [[591.8,689.3]], "mode": "land" }
+  { "from": "Dover", "to": "Calais", "via": [[286.7,128.5]], "mode": "sea" },
+  { "from": "Calais", "to": "Boulogne-sur-Mer", "via": [[296.4,147.7]], "mode": "land" },
+  { "from": "Boulogne-sur-Mer", "to": "Montreuil", "via": [[293.4,171.1]], "mode": "land" },
+  { "from": "Montreuil", "to": "Abbeville", "via": [[300.6,200.8]], "mode": "land" },
+  { "from": "Abbeville", "to": "Amiens", "via": [[318,227.9]], "mode": "land" },
+  { "from": "Amiens", "to": "Paris", "via": [[334.7,287.9]], "mode": "land" },
+  {
+    "from": "Namur",
+    "to": "London",
+    "break": "Toby returns across Flanders. Tristram gives neither a port nor a crossing place."
+  },
+  {
+    "from": "London",
+    "to": "Mrs Wadman’s",
+    "break": "The carriage journey to Yorkshire skips the intervening road. The village has its own scale."
+  },
+  { "from": "Mrs Wadman’s", "to": "Toby’s house", "via": [[1214,520], [1144,512], [1035,521]], "mode": "land" },
+  { "from": "Toby’s house", "to": "Yew hedge", "via": [[983,587], [983,617], [963,645], [952,670]], "mode": "land" },
+  { "from": "Yew hedge", "to": "Six guns", "via": [[958,713], [1086,715]], "mode": "land" },
+  { "from": "Sentry box", "to": "Six guns", "via": [[1121,742]], "mode": "land" },
+  { "from": "Bowling green", "to": "Kitchen garden", "via": [[958,731], [939,699], [969,656]], "mode": "land" },
+  { "from": "Holly lane", "to": "Bowling green", "via": [[944,892], [932,818], [973,782]], "mode": "land" },
+  { "from": "Bowling green", "to": "Drawbridge", "via": [[1030,818], [1031,840]], "mode": "land" },
+  {
+    "from": "Village inn",
+    "to": "Toby’s house",
+    "via": [[871,788], [904,714], [905,558], [945,512]],
+    "mode": "land"
+  },
+  { "from": "Village inn", "to": "Chancel", "via": [[825,884], [866,871]], "mode": "land" },
+  { "from": "Stable yard", "to": "Lane bend", "via": [[786,724], [759,738], [740,756]], "mode": "land" },
+  { "from": "Lane bend", "to": "Parlour", "via": [[744,726], [782,702], [806,651]], "mode": "land" },
+  { "from": "Walter’s room", "to": "Gallery", "via": [[763,578], [806,580]], "mode": "land" },
+  { "from": "Gallery", "to": "Dressing room", "via": [[829,577], [860,578]], "mode": "land" },
+  { "from": "Nursery", "to": "Toby’s house", "via": [[890,626], [901,609], [906,535], [946,511]], "mode": "land" },
+  {
+    "from": "Toby’s house",
+    "to": "Shandy Hall",
+    "via": [[934,516], [908,540], [899,639], [861,660]],
+    "mode": "land"
+  },
+  { "from": "Arbour", "to": "Wicker gate", "via": [[1215,751], [1202,765]], "mode": "land" },
+  { "from": "Wicker gate", "to": "Sentry box", "via": [[1161,757], [1156,742]], "mode": "land" },
+  {
+    "from": "Toby’s house",
+    "to": "Avenue",
+    "via": [[974,508], [1163,507], [1334,515], [1348,749], [1321,833]],
+    "mode": "land"
+  },
+  {
+    "from": "Avenue",
+    "to": "Mrs Wadman’s",
+    "via": [[1322,823], [1341,748], [1335,663], [1292,645], [1260,623]],
+    "mode": "land"
+  },
+  { "from": "Mrs Wadman’s", "to": "Sofa", "via": [[1270,588], [1286,587]], "mode": "land" },
+  { "from": "Sofa", "to": "Kitchen", "via": [[1262,590], [1241,590]], "mode": "land" },
+  {
+    "from": "Kitchen",
+    "to": "Toby’s house",
+    "break": "Bridget tells Trim what she knows. The next private conference with Toby comes only after Tristram sums up their separate campaigns."
+  },
+  { "from": "Shandy Hall", "to": "Parlour", "via": [[792,643], [788,623]], "mode": "land" },
+  { "from": "Paris", "to": "Auxerre", "via": [[348,365], [380,399]], "mode": "land" },
+  { "from": "Auxerre", "to": "Lyon", "via": [[456,490], [486,527], [499,581]], "mode": "land" },
+  {
+    "from": "Lyon",
+    "to": "Avignon",
+    "via": [
+      [554.7,640.7], [550.1,645.5], [547.5,644.6], [544.3,638.8], [496.9,636.9], [498.2,638.8], [498.2,642.6],
+      [495.6,648.4], [495.6,651.3], [500.1,655.1], [498.8,658], [494.9,662.8], [493,665.7], [493,669.5],
+      [494.3,675.3], [496.2,679.1], [496.2,688.7], [497.5,692.5], [496.9,697.3], [498.2,698.3], [498.2,699.2],
+      [499.5,701.2], [498.8,706], [501.4,712.7], [499.5,719.4], [494.9,726.1], [493.6,729], [493.6,732.8],
+      [495.6,736.7], [494.9,740.5], [490.4,749.1], [489.1,758.7], [487.1,763.5], [486.5,777], [490.4,785.6],
+      [490.4,794.2], [491,795.2], [492.3,794.2], [493.6,795.2], [498.8,801], [498.8,802.9], [496.9,803.8],
+      [496.9,806.7]
+    ],
+    "mode": "river"
+  },
+  {
+    "from": "Avignon",
+    "to": "Lunel",
+    "break": "Tristram promises to cross the bridge on a mule. He resumes the named towns in the middle of a dance."
+  },
+  { "from": "Lunel", "to": "Montpellier", "via": [[444,838]], "mode": "land" },
+  { "from": "Montpellier", "to": "Pezenas", "via": [[420.9,848.4]], "mode": "land" },
+  { "from": "Pezenas", "to": "Beziers", "via": [[399.3,861.3]], "mode": "land" },
+  { "from": "Beziers", "to": "Narbonne", "via": [[385.6,874.6]], "mode": "land" },
+  { "from": "Narbonne", "to": "Carcassonne", "via": [[357.5,880.6]], "mode": "land" },
+  { "from": "Carcassonne", "to": "Castelnaudary", "via": [[323.5,874.2]], "mode": "land" },
+  {
+    "from": "Sofa",
+    "to": "Moulins",
+    "break": "At LXXXIII Tristram drops the thread and offers his pen to anyone. The journey belongs to his aside."
+  },
+  {
+    "from": "Moulins",
+    "to": "Mrs Wadman’s",
+    "break": "Only after the inn and the direction to turn back does Bridget admit her callers in the delayed chapter."
+  }
 ]

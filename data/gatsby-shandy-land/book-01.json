@@ -1,6 +1,17 @@
 {
   "title": "The Great Gatsby",
-  "sources": ["https://www.gutenberg.org/cache/epub/64317/pg64317.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/64317/pg64317.txt",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · I · Carraway comes east, dinner at the Buchanans’ and the light across the bay · from line 63",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · II · The railway halt, Wilson’s premises and the party on 158th Street · from line 780",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · III · An invitation, the library, the wreck and Jordan’s rule for driving · from line 1327",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · IV · Nick’s list, the lunch in town and Jordan’s account of Louisville · from line 2057",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · V · Tea in the rain, the tour of the mansion and the green light · from line 2762",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · VI · The yacht, the mounted callers and Daisy’s night at Gatsby’s party · from line 3335",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · VII · The change of cars, the Plaza quarrel, Myrtle’s death and Gatsby’s vigil · from line 3872",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · VIII · The last confidence, Michaelis’s account, Wilson’s walk and the pool · from line 5213",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · IX · The inquest, funeral, meeting with Tom and return to the beach · from line 5764"
+  ],
   "routes": [
     {
       "name": "Nick at dinner",
@@ -13,7 +24,7 @@
           "place": "West Egg",
           "label": "Nick’s house",
           "locator": "Ch. 1 · lines 174–202",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Nick’s small house stands near the tip of West Egg beside Gatsby’s mansion."
         },
         {
@@ -21,16 +32,159 @@
           "place": "East Egg",
           "label": "Dinner across the bay",
           "locator": "Ch. 1 · lines 204–209",
-          "refs": [0],
+          "refs": [0, 1],
           "note": "Nick drives over to dine with his cousin Daisy and her husband Tom. The road around the bay is a guess."
+        },
+        {
+          "id": "dinner/back",
+          "place": "West Egg",
+          "label": "The grass roller",
+          "locator": "I · lines 744–777",
+          "refs": [0, 1],
+          "note": "Nick comes back from the bright porch across the bay. A cat turns his head just in time for him to see his neighbour reach toward a single point of light. Only later does the light acquire an owner."
         }
       ],
-      "stops": ["West Egg", "East Egg"],
-      "refs": [0]
+      "stops": ["West Egg", "East Egg", "West Egg"],
+      "refs": [0, 1]
+    },
+    {
+      "name": "Myrtle’s Sunday",
+      "note": "II · Start with Tom and Nick at the railway fence. Myrtle joins them in another carriage. The last cuts belong to Nick alone.",
+      "tint": "#734654",
+      "major": true,
+      "visits": [
+        {
+          "id": "sunday/halt",
+          "place": "Rail stop",
+          "label": "An enforced stop",
+          "locator": "II · lines 805–827",
+          "refs": [0, 2],
+          "note": "A train can wait half an hour if a barge needs the channel. This afternoon the ordinary halt is long enough for Tom to take Nick by the arm and make him scramble over the fence."
+        },
+        {
+          "id": "sunday/chairs",
+          "place": "Wilson’s garage",
+          "label": "A private instruction",
+          "locator": "II · lines 827–836, 871–889",
+          "refs": [0, 2],
+          "note": "The repair shop is one of three premises in a block of yellow brick. Wilson has barely time to fetch two chairs before Tom has arranged to see his wife at the newsstand."
+        },
+        {
+          "id": "sunday/arrival",
+          "place": "New York",
+          "label": "Another railway car",
+          "locator": "II · lines 898–922, 934–959",
+          "refs": [0, 2],
+          "note": "Myrtle sits apart in case the neighbours see them. On the platform Tom helps her down. She buys magazines and scent, chooses a taxi and has it reverse for the man with the puppies."
+        },
+        {
+          "id": "sunday/cab",
+          "place": "Fifth Avenue",
+          "label": "Nick tries to leave",
+          "locator": "II · lines 962–975",
+          "refs": [0, 2],
+          "note": "The avenue suggests a pastoral scene to Nick, who promptly tries to get out of the cab. Tom insists he would offend Myrtle. She offers her sister Catherine as another reason to come."
+        },
+        {
+          "id": "sunday/across",
+          "place": "Central Park",
+          "label": "The cab cuts back",
+          "locator": "II · lines 976–980",
+          "refs": [0, 2],
+          "note": "A few words carry the cab back across the park and into the West Hundreds. Nick gives us the turn in the drive but leaves the precise crossing open."
+        },
+        {
+          "id": "sunday/flat",
+          "place": "158th Street",
+          "label": "The top floor",
+          "locator": "II · lines 977–988, 1281–1300",
+          "refs": [0, 2],
+          "note": "Myrtle arrives with the dog and calls in company. By midnight a quarrel over Daisy’s name ends with Tom breaking Myrtle’s nose. Her magazine reappears in her hands as Nick follows McKee out."
+        },
+        {
+          "id": "sunday/dawn",
+          "place": "Penn Station",
+          "label": "Waiting for four",
+          "locator": "II · lines 1300–1324",
+          "refs": [0, 2],
+          "note": "An invitation in the elevator, a portfolio beside a bed and finally the morning paper. Nick leaves the connections unstated. At the end of the chapter he is still waiting for the train."
+        }
+      ],
+      "stops": ["Rail stop", "Wilson’s garage", "New York", "Fifth Avenue", "Central Park", "158th Street", "Penn Station"],
+      "refs": [0, 2]
+    },
+    {
+      "name": "Nick’s first invitation",
+      "note": "III · Jordan helps Nick look for his host. The man they meet among the books reappears by the wreck and, much later, at the cemetery.",
+      "tint": "#295e70",
+      "major": true,
+      "visits": [
+        {
+          "id": "invited/card",
+          "place": "Cottage",
+          "label": "A chauffeur crosses over",
+          "locator": "III · lines 1388–1406",
+          "refs": [0, 3],
+          "note": "Others simply arrive by car. Nick makes a point of his written invitation, delivered that morning and signed with a flourish. As yet he cannot pick out the man who sent it."
+        },
+        {
+          "id": "invited/arrival",
+          "place": "Garden",
+          "label": "An uneasy arrival",
+          "locator": "III · lines 1406–1435",
+          "refs": [0, 3],
+          "note": "In white flannels, just after seven, Nick recognises commuters but has little success asking for Gatsby. Interest in money seems more legible to him than his host’s arrangements."
+        },
+        {
+          "id": "invited/books",
+          "place": "Mansion",
+          "label": "A search through the house",
+          "locator": "Ch. 3 · lines 1534–1542 · Ch. 3 · lines 1556–1567",
+          "refs": [0, 3],
+          "note": "Jordan and Nick reach the library after trying the bar, steps and veranda. A visitor in thick glasses demonstrates that the books are real. The uncut pages set a limit to his discovery."
+        },
+        {
+          "id": "invited/host",
+          "place": "Garden",
+          "label": "A stranger at the table",
+          "locator": "III · lines 1591–1610 · Ch. 3 · lines 1638–1648",
+          "refs": [0, 3],
+          "note": "Laughter and dancing have reached the garden by midnight. Nick confides his failure to find his host to a man sharing the table. The stranger turns out to be Gatsby."
+        },
+        {
+          "id": "invited/exit",
+          "place": "Mansion",
+          "label": "Jordan comes out",
+          "locator": "III · lines 1804–1848",
+          "refs": [0, 3],
+          "note": "Nick waits for his hat. Jordan emerges with Gatsby from the library, mentions an extraordinary confidence and refuses to repeat it. Only in IV do we hear what Gatsby wants."
+        },
+        {
+          "id": "invited/crash",
+          "place": "Ditch",
+          "label": "A detached wheel",
+          "locator": "Ch. 3 · lines 1848–1856 · Ch. 3 · lines 1876–1899",
+          "refs": [0, 3],
+          "note": "At the ditch the bespectacled man disclaims the driving. The second man emerges very slowly. The wreck involves a coupé, but the novel supplies no connection to the one Daisy takes into town in VII.",
+          "links": [
+            { "label": "Follow this scene", "hash": "#gatsby-shandy?item=coupe" }
+          ]
+        },
+        {
+          "id": "invited/back",
+          "place": "Garden",
+          "label": "One figure left",
+          "locator": "III · lines 1930–1942",
+          "refs": [0, 3],
+          "note": "Nick abandons the horns and crosses the lawn toward home. Looking back he can separate one figure on the porch from the bright garden. Gatsby’s hand is still raised in farewell."
+        }
+      ],
+      "stops": ["Cottage", "Garden", "Mansion", "Garden", "Mansion", "Ditch", "Garden"],
+      "refs": [0, 3]
     },
     {
       "name": "Gatsby and Nick",
-      "note": "IV · The July lunch drive names the bridge into New York. Gatsby is driving.",
+      "note": "IV · The July lunch drive names the bridge into New York. Gatsby is driving. Nick joins Jordan for tea afterward.",
       "tint": "#8c642b",
       "major": true,
       "visits": [
@@ -39,15 +193,23 @@
           "place": "West Egg",
           "label": "Gatsby calls",
           "locator": "Ch. 4 · lines 2139–2147",
-          "refs": [0],
+          "refs": [0, 4],
           "note": "Late one July morning Gatsby arrives to take Nick to lunch."
+        },
+        {
+          "id": "july/ships",
+          "place": "Port Roosevelt",
+          "label": "Red belts on the ships",
+          "locator": "IV · lines 2289–2300",
+          "refs": [0, 4],
+          "note": "Still wondering why Gatsby wants him to talk to Jordan, Nick catches sight of oceangoing ships. The saloons and then the valley come next. Wilson walks the other way in VIII."
         },
         {
           "id": "july/garage",
           "place": "Wilson’s garage",
           "label": "Myrtle at work",
           "locator": "IV · lines 2295–2301",
-          "refs": [0],
+          "refs": [0, 4],
           "note": "They pass Port Roosevelt. At the pump Nick glimpses Myrtle working the handle."
         },
         {
@@ -55,7 +217,7 @@
           "place": "Astoria",
           "label": "A policeman",
           "locator": "IV · lines 2303–2317",
-          "refs": [0],
+          "refs": [0, 4],
           "note": "A motorcycle comes alongside. The policeman recognises Gatsby after he shows a card."
         },
         {
@@ -63,7 +225,7 @@
           "place": "Queensboro Bridge",
           "label": "Between the girders",
           "locator": "IV · lines 2319–2324",
-          "refs": [0],
+          "refs": [0, 4],
           "note": "Sunlight flickers through the girders onto the moving cars."
         },
         {
@@ -71,12 +233,131 @@
           "place": "New York",
           "label": "Lunch in town",
           "locator": "IV · lines 2322–2350",
-          "refs": [0],
+          "refs": [0, 4],
           "note": "Nick sees the city from the bridge. In town Gatsby introduces him to Wolfshiem."
+        },
+        {
+          "id": "july/jordan",
+          "place": "Plaza Hotel",
+          "label": "An earlier afternoon at the Plaza",
+          "locator": "IV · lines 2540–2560",
+          "refs": [0, 4],
+          "note": "Gatsby vanishes after a brief introduction to Tom. Later that afternoon Jordan starts her story in the tea garden. She puts an officer beside Daisy in a white car, years before the two parties meet here later that summer."
+        },
+        {
+          "id": "july/park",
+          "place": "Central Park",
+          "label": "The request in a victoria",
+          "locator": "IV · lines 2670–2726",
+          "refs": [0, 4],
+          "note": "By the time Jordan has connected the name she heard at dinner with the officer in Louisville the carriage is in the park. Now she can ask Nick to invite Daisy to his cottage."
         }
       ],
-      "stops": ["West Egg", "Wilson’s garage", "Astoria", "Queensboro Bridge", "New York"],
-      "refs": [0]
+      "stops": [
+        "West Egg", "Port Roosevelt", "Wilson’s garage", "Astoria", "Queensboro Bridge", "New York", "Plaza Hotel",
+        "Central Park"
+      ],
+      "refs": [0, 4]
+    },
+    {
+      "name": "Daisy at tea",
+      "note": "V · The weather gives the tour its limits. Gatsby takes the long way to his front door, then the rain prevents the promised walk outside.",
+      "tint": "#378076",
+      "major": true,
+      "visits": [
+        {
+          "id": "tour/tea",
+          "place": "Cottage",
+          "label": "A guest comes back",
+          "locator": "V · lines 2913–2959, 2970–2999",
+          "refs": [0, 5],
+          "note": "Daisy’s chauffeur gets an hour off. When she comes in, Gatsby has slipped out. He knocks and enters again as a visitor. A few minutes later his head tips Nick’s clock off balance."
+        },
+        {
+          "id": "tour/sun",
+          "place": "Nick’s lawn",
+          "label": "An invitation next door",
+          "locator": "V · lines 3091–3128",
+          "refs": [0, 5],
+          "note": "Gatsby and Nick wait on the grass at Nick’s while Daisy washes her face. Across the lawn the whole front catches the sun. Gatsby’s account of earning the purchase money brings up the question of his inheritance."
+        },
+        {
+          "id": "tour/gate",
+          "place": "Postern",
+          "label": "A detour to the road",
+          "locator": "V · lines 3135–3142",
+          "refs": [0, 5],
+          "note": "The three could take the short way by the Sound. Instead they go down to the road and come in by the great gate. It gives Daisy the full view of the house against the sky."
+        },
+        {
+          "id": "tour/flowers",
+          "place": "Garden",
+          "label": "The approach through flowers",
+          "locator": "V · lines 3135–3143",
+          "refs": [0, 5],
+          "note": "Jonquils, hawthorn and plum blossom mark the approach. The sound of birds where the crowds used to be gives Nick his first impression of the house emptied for its guests."
+        },
+        {
+          "id": "tour/shirts",
+          "place": "Mansion",
+          "label": "The window replaces the walk",
+          "locator": "V · lines 3144–3158, 3183–3220",
+          "refs": [0, 5],
+          "note": "After the library and bedrooms come the shirts and Daisy’s tears. The rain stops the tour short of the pool and plane. Gatsby names her light though they cannot see the house through the mist."
+        }
+      ],
+      "stops": ["Cottage", "Nick’s lawn", "Postern", "Garden", "Mansion"],
+      "refs": [0, 5]
+    },
+    {
+      "name": "The Buchanans at the party",
+      "note": "VI · The Saturday after the riders’ visit, Daisy finally comes to a party. Watch where she goes with Gatsby and where Nick keeps watch.",
+      "tint": "#825930",
+      "major": true,
+      "visits": [
+        {
+          "id": "saturday/company",
+          "place": "Garden",
+          "label": "A different audience",
+          "locator": "VI · lines 3588–3639",
+          "refs": [0, 6],
+          "note": "Tom accompanies his wife at twilight. Gatsby points out a film star and identifies Tom as a polo player. The company resembles the earlier crowds. Nick feels the atmosphere change."
+        },
+        {
+          "id": "saturday/steps",
+          "place": "Cottage",
+          "label": "A private half hour",
+          "locator": "VI · lines 3651–3655",
+          "refs": [0, 6],
+          "note": "After the foxtrot the pair withdraw to Nick’s steps. Daisy asks him to watch from the garden. Their brief refuge is the house where he first brought them together."
+        },
+        {
+          "id": "saturday/supper",
+          "place": "Garden",
+          "label": "Different tables",
+          "locator": "VI · lines 3657–3674",
+          "refs": [0, 6],
+          "note": "At supper Tom wants to go elsewhere to hear a man’s jokes. Daisy offers him her pencil. The two have found different ways of leaving the party while remaining on the grounds."
+        },
+        {
+          "id": "saturday/car",
+          "place": "Ditch",
+          "label": "A limousine comes up",
+          "locator": "VI · lines 3728–3743, 3764–3779",
+          "refs": [0, 6],
+          "note": "On the gravel Tom guesses that the host is a bootlegger. Daisy says he built up drugstores. The car finally arrives while music is still coming from the steps."
+        },
+        {
+          "id": "saturday/wait",
+          "place": "Garden",
+          "label": "After the swimmers return",
+          "locator": "VI · lines 3789–3829",
+          "refs": [0, 6],
+          "note": "Nick waits among the last signs of the party. Gatsby cares little about the dance itself. He wants Daisy to erase the interval since Louisville by telling Tom she never loved him."
+        }
+      ],
+      "stops": ["Garden", "Cottage", "Garden", "Ditch", "Garden"],
+      "refs": [0, 6]
     },
     {
       "name": "Tom, Jordan and Nick",
@@ -89,7 +370,7 @@
           "place": "East Egg",
           "label": "They change cars",
           "locator": "Ch. 7 · lines 4203–4228",
-          "refs": [0],
+          "refs": [0, 7],
           "note": "Tom gets into Gatsby’s car with Jordan and Nick. The coupé is left to Daisy and Gatsby.",
           "links": [
             { "label": "Compare the accounts", "hash": "#gatsby-shandy?item=tom-out" }
@@ -100,7 +381,7 @@
           "place": "Wilson’s garage",
           "label": "At the pump",
           "locator": "Ch. 7 · lines 4306–4313 · Ch. 7 · lines 4360–4368",
-          "refs": [0],
+          "refs": [0, 7],
           "note": "Tom tells Wilson he bought the car. Myrtle looks down at Jordan from a window above them.",
           "links": [
             { "label": "Compare the accounts", "hash": "#gatsby-shandy?item=bought" }
@@ -111,7 +392,7 @@
           "place": "Astoria",
           "label": "A glimpse of blue",
           "locator": "Ch. 7 · lines 4373–4379",
-          "refs": [0],
+          "refs": [0, 7],
           "note": "The coupé has flashed past the garage. Tom speeds up and sees the blue car towards Astoria."
         },
         {
@@ -119,7 +400,7 @@
           "place": "Plaza Hotel",
           "label": "The return arranged",
           "locator": "Ch. 7 · lines 4407–4423 · Ch. 7 · lines 4787–4796 · Ch. 7 · lines 4812–4821",
-          "refs": [0],
+          "refs": [0, 7],
           "note": "After the argument Tom sends Daisy and Gatsby ahead in Gatsby’s car. Nick and Jordan leave with Tom in the coupé at seven.",
           "links": [
             { "label": "Compare the accounts", "hash": "#gatsby-shandy?item=daisy-home" }
@@ -130,7 +411,7 @@
           "place": "Wilson’s garage",
           "label": "After the collision",
           "locator": "Ch. 7 · lines 4861–4878 · Ch. 7 · lines 4973–4980 · Ch. 7 · lines 5002–5010",
-          "refs": [0],
+          "refs": [0, 7],
           "note": "Michaelis describes the car going on. Nick arrives later and hears Tom disclaim ownership. The man who reports yellow missed the collision.",
           "links": [
             { "label": "Compare the accounts", "hash": "#gatsby-shandy?item=yellow" }
@@ -141,7 +422,7 @@
           "place": "East Egg",
           "label": "On the drive",
           "locator": "VII · lines 5052–5059, 5092–5095 · Ch. 7 · lines 5133–5153",
-          "refs": [0],
+          "refs": [0, 7],
           "note": "After Tom stops by the porch Nick finds Gatsby outside. Gatsby names Daisy as driver and describes taking over afterward.",
           "links": [
             { "label": "Compare the accounts", "hash": "#gatsby-shandy?item=daisy" }
@@ -149,8 +430,424 @@
         }
       ],
       "stops": ["East Egg", "Wilson’s garage", "Astoria", "Plaza Hotel", "Wilson’s garage", "East Egg"],
-      "refs": [0]
+      "refs": [0, 7]
+    },
+    {
+      "name": "Daisy and Gatsby",
+      "note": "VII · Follow the pair in the blue coupé, then the touring car. Nick watches the first leg from the other car. For the crash he has to rely on Gatsby.",
+      "tint": "#aa7b22",
+      "major": true,
+      "visits": [
+        {
+          "id": "ahead/choice",
+          "place": "East Egg",
+          "label": "Daisy chooses the coupé",
+          "locator": "Ch. 7 · lines 4203–4228",
+          "refs": [0, 7],
+          "note": "Tom proposes the exchange. Daisy tells him to take Nick and Jordan, leaving the other car for her and Gatsby. Nothing in her choice settles which of the pair drives it.",
+          "links": [
+            { "label": "Follow this scene", "hash": "#gatsby-shandy?item=daisy-out" }
+          ]
+        },
+        {
+          "id": "ahead/wave",
+          "place": "Wilson’s garage",
+          "label": "Past the pump",
+          "locator": "Ch. 7 · lines 4317–4327",
+          "refs": [0, 7],
+          "note": "While the others stop for fuel, the coupé flashes past with a hand waving. The passing pair cannot be given Nick’s view up into Myrtle’s window."
+        },
+        {
+          "id": "ahead/blue",
+          "place": "Astoria",
+          "label": "An identification",
+          "locator": "Ch. 7 · lines 4373–4379",
+          "refs": [0, 7],
+          "note": "The coupé comes back into sight as Tom gains on it. Nick now calls it blue. The glimpse tells us which vehicle is ahead.",
+          "links": [
+            { "label": "Follow this scene", "hash": "#gatsby-shandy?item=daisy-out" }
+          ]
+        },
+        {
+          "id": "ahead/hotel",
+          "place": "Plaza Hotel",
+          "label": "After the failed denial",
+          "locator": "Ch. 7 · lines 4684–4703 · Ch. 7 · lines 4787–4796",
+          "refs": [0, 7],
+          "note": "Daisy cannot deny having loved Tom. By the time he sends her home with Gatsby, Tom is confident enough to insist on their taking Gatsby’s own car.",
+          "links": [
+            { "label": "Follow this scene", "hash": "#gatsby-shandy?item=daisy-home" }
+          ]
+        },
+        {
+          "id": "ahead/impact",
+          "place": "Roadside",
+          "label": "Two hands and a wheel",
+          "locator": "Ch. 7 · lines 5133–5153",
+          "refs": [0, 7],
+          "note": "Gatsby tells Nick that Daisy swerved twice and his own hand reached the wheel just as the car struck Myrtle. He describes the brake and taking over as separate, later acts.",
+          "links": [
+            { "label": "Follow this scene", "hash": "#gatsby-shandy?item=daisy" }
+          ]
+        },
+        {
+          "id": "ahead/hide",
+          "place": "Motor house",
+          "label": "The side road",
+          "locator": "VII · lines 5121–5126, 5150–5152",
+          "refs": [0, 7],
+          "note": "Gatsby says he drove on and left the car in his own garage in West Egg. He hopes they escaped notice. Neither his words nor the bend drawn here identifies the side road."
+        },
+        {
+          "id": "ahead/watch",
+          "place": "Shrubbery",
+          "label": "A signal to watch for",
+          "locator": "VII · lines 5092–5117 · Ch. 7 · lines 5154–5157 · IX · lines 6382–6388",
+          "refs": [0, 7, 9],
+          "note": "Nick meets Gatsby among the bushes outside Daisy’s house. The agreed signal for trouble is a change of light. Even at the end Nick is still guessing about the taxi ride back across the bay."
+        }
+      ],
+      "stops": ["East Egg", "Wilson’s garage", "Astoria", "Plaza Hotel", "Roadside", "Motor house", "Shrubbery"],
+      "refs": [0, 7, 9]
+    },
+    {
+      "name": "Michaelis next door",
+      "note": "VII–VIII · A neighbour sees Wilson ill, returns to his own door and comes back to help. Keep the man reporting a yellow car separate.",
+      "tint": "#865375",
+      "major": true,
+      "visits": [
+        {
+          "id": "neighbour/visit",
+          "place": "Wilson’s garage",
+          "label": "After five",
+          "locator": "Ch. 7 · lines 4833–4845",
+          "refs": [0, 7],
+          "note": "Michaelis finds Wilson shaking in the office. A noise upstairs draws the admission that Myrtle is locked in and that Wilson means to move away. This precedes the accident."
+        },
+        {
+          "id": "neighbour/customers",
+          "place": "Café",
+          "label": "The excuse to leave",
+          "locator": "VII · lines 4854–4869",
+          "refs": [0, 7],
+          "note": "Workmen bound for food give Michaelis a chance to get away. He forgets to return. It is from his own doorway a little after seven that he hears Myrtle downstairs."
+        },
+        {
+          "id": "neighbour/dash",
+          "place": "Roadside",
+          "label": "Myrtle runs out",
+          "locator": "VII · lines 4865–4886",
+          "refs": [0, 7],
+          "note": "The car vanishes around the bend. Michaelis is unsure of its colour. The driver of an oncoming car stops farther along and hurries back. A separate motorist later reports yellow.",
+          "links": [
+            { "label": "Follow this scene", "hash": "#gatsby-shandy?item=michaelis" }
+          ]
+        },
+        {
+          "id": "neighbour/night",
+          "place": "Wilson’s garage",
+          "label": "Keeping Wilson company",
+          "locator": "VIII · lines 5543–5568, 5677–5697",
+          "refs": [0, 8],
+          "note": "After midnight the company dwindles. At dawn Michaelis follows Wilson’s gaze and identifies the eyes across the waste as an advertisement. Help arrives about six. When he returns after sleeping, Wilson is gone."
+        }
+      ],
+      "stops": ["Wilson’s garage", "Café", "Roadside", "Wilson’s garage"],
+      "refs": [0, 7, 8]
+    },
+    {
+      "name": "Nick on the drive",
+      "note": "VII · At East Egg the scene narrows to a window. The view belongs to Nick. He has heard a plan for a signal and sees something else.",
+      "tint": "#4a7053",
+      "major": true,
+      "visits": [
+        {
+          "id": "window/home",
+          "place": "Porch",
+          "label": "The offer of supper",
+          "locator": "VII · lines 5052–5090",
+          "refs": [0, 7],
+          "note": "Tom stops beside the porch, concludes from the lights that Daisy is home and proposes food in the kitchen. Nick refuses even when Jordan urges him to come inside."
+        },
+        {
+          "id": "window/lawn",
+          "place": "Shrubbery",
+          "label": "The wait outside",
+          "locator": "VII · lines 5092–5117 · Ch. 7 · lines 5154–5157",
+          "refs": [0, 7],
+          "note": "On the way to the gate Nick finds Gatsby waiting to see whether Tom hurts Daisy. Gatsby has to ask Nick if Myrtle died. He has been told to watch for a signal."
+        },
+        {
+          "id": "window/veranda",
+          "place": "Porch",
+          "label": "The dinner porch",
+          "locator": "VII · lines 5173–5181",
+          "refs": [0, 7],
+          "note": "Nick retraces the edge of the lawn. The drawing room is empty. He recognises the porch of that June dinner on his way toward the smaller patch of light."
+        },
+        {
+          "id": "window/blind",
+          "place": "Pantry window",
+          "label": "Light at the sill",
+          "locator": "Ch. 7 · lines 5176–5192",
+          "refs": [0, 7],
+          "note": "A gap beneath the blind gives Nick a view of two bottles, cold chicken and Tom’s hand on Daisy’s. The appearance of a shared plan is his reading. He supplies no words from the conversation.",
+          "links": [
+            { "label": "Follow this scene", "hash": "#gatsby-shandy?item=window" }
+          ]
+        },
+        {
+          "id": "window/leave",
+          "place": "Shrubbery",
+          "label": "No news for Gatsby",
+          "locator": "Ch. 7 · lines 5194–5210",
+          "refs": [0, 7],
+          "note": "Nick goes back to the man still outside and tries to persuade him to leave. Gatsby intends to stay until Daisy goes to bed. Nick ends the chapter by walking away.",
+          "links": [
+            { "label": "Follow this scene", "hash": "#gatsby-shandy?item=pantry" }
+          ]
+        }
+      ],
+      "stops": ["Porch", "Shrubbery", "Porch", "Pantry window", "Shrubbery"],
+      "refs": [0, 7]
+    },
+    {
+      "name": "George Wilson on foot",
+      "note": "VIII–IX · The reported trail runs out at noon. West Egg comes back into view at half past two. In October Tom tells Nick about the visitor at his door.",
+      "tint": "#97442d",
+      "major": true,
+      "visits": [
+        {
+          "id": "wilson/gone",
+          "place": "Wilson’s garage",
+          "label": "No departure time",
+          "locator": "VIII · lines 5692–5699",
+          "refs": [0, 8],
+          "note": "Michaelis goes home exhausted after another man arrives. When he wakes four hours later and comes back, Wilson has gone. The absence was discovered after the fact."
+        },
+        {
+          "id": "wilson/port",
+          "place": "Port Roosevelt",
+          "label": "Past the ships",
+          "locator": "VIII · lines 5699–5705",
+          "refs": [0, 8],
+          "note": "Nick says the walk was traced as far as Port Roosevelt and on toward Gad’s Hill. He mentions reports from boys and passing drivers without giving each sighting a time or address."
+        },
+        {
+          "id": "wilson/lunch",
+          "place": "Gad’s Hill",
+          "label": "The uneaten sandwich",
+          "locator": "Ch. 8 · lines 5699–5712",
+          "refs": [0, 8],
+          "note": "It is noon when Wilson buys lunch. Nick gives him three missing hours but only 150 minutes separate this stop from the next report. No repairman comes forward to support the police theory of a search."
+        },
+        {
+          "id": "wilson/ask",
+          "place": "West Egg",
+          "label": "He has a name",
+          "locator": "Ch. 8 · lines 5699–5712 · Ch. 9 · lines 6344–6361",
+          "refs": [0, 8, 9],
+          "note": "By half past two Wilson can ask for Gatsby’s house. In October Tom will tell Nick he named the owner of the car. His account gives neither a time for Wilson’s visit nor a route for the walk.",
+          "links": [
+            { "label": "Follow this scene", "hash": "#gatsby-shandy?item=gatsby" }
+          ]
+        },
+        {
+          "id": "wilson/grass",
+          "place": "Pool",
+          "label": "Off to one side",
+          "locator": "Ch. 8 · lines 5742–5761",
+          "refs": [0, 8],
+          "note": "The gardener sees Wilson’s body on the grass only after the others start back with Gatsby. The chauffeur heard shots. The approach and the shooting itself stay outside the scene."
+        }
+      ],
+      "stops": ["Wilson’s garage", "Port Roosevelt", "Gad’s Hill", "West Egg", "Pool"],
+      "refs": [0, 8, 9]
+    },
+    {
+      "name": "Nick’s last commute to Gatsby",
+      "note": "VIII · A missed train, a timetable and a drive back from the station bracket the last working day Nick describes in detail.",
+      "tint": "#3c657b",
+      "major": true,
+      "visits": [
+        {
+          "id": "day/taxi",
+          "place": "Cottage",
+          "label": "A taxi toward dawn",
+          "locator": "VIII · lines 5215–5224",
+          "refs": [0, 8],
+          "note": "Nick gets up when he hears a car on the neighbouring drive. What he wants to tell Gatsby seems so urgent that he crosses the lawn without waiting for daylight."
+        },
+        {
+          "id": "day/smoke",
+          "place": "Mansion",
+          "label": "Two stale cigarettes",
+          "locator": "VIII · lines 5222–5247 · Ch. 8 · lines 5250–5254",
+          "refs": [0, 8],
+          "note": "Gatsby reports the last movement at Daisy’s window. They search the dark rooms for cigarettes. Nick proposes flight, then dates Gatsby’s account of Dan Cody to this night."
+        },
+        {
+          "id": "day/goodbye",
+          "place": "Garden",
+          "label": "Only one compliment",
+          "locator": "VIII · lines 5431–5474",
+          "refs": [0, 8],
+          "note": "Nick misses two trains before leaving. At the hedge he turns and shouts a comparison in Gatsby’s favour. The pink suit against the steps recalls the host sending away the guests."
+        },
+        {
+          "id": "day/train",
+          "place": "Rail stop",
+          "label": "Changing sides",
+          "locator": "VIII · lines 5526–5533",
+          "refs": [0, 8],
+          "note": "On the morning train Nick deliberately crosses the carriage as he passes the heaps. He imagines the crowd he avoids looking at. The narrative now takes us back there."
+        },
+        {
+          "id": "day/office",
+          "place": "New York",
+          "label": "A pencilled train",
+          "locator": "VIII · lines 5478–5488, 5513–5522",
+          "refs": [0, 8],
+          "note": "A strained call from Jordan wakes Nick in his office. He cannot get through to Gatsby. At noon he circles the three-fifty in his timetable. We never see him board that particular train."
+        },
+        {
+          "id": "day/station",
+          "place": "West Egg",
+          "label": "The drive back",
+          "locator": "VIII · lines 5742–5745",
+          "refs": [0, 8],
+          "note": "Nick picks up his own journey at the station on his way back to Gatsby. The direct drive tells us where he goes. It cannot time the shots heard by the chauffeur."
+        },
+        {
+          "id": "day/alarm",
+          "place": "Mansion",
+          "label": "Up the steps",
+          "locator": "VIII · lines 5742–5748",
+          "refs": [0, 8],
+          "note": "The chauffeur thought little of the sounds at first. According to Nick his own haste on the front steps gives the alarm. The butler, gardener and chauffeur join him."
+        },
+        {
+          "id": "day/water",
+          "place": "Pool",
+          "label": "The turning mattress",
+          "locator": "Ch. 8 · lines 5742–5761",
+          "refs": [0, 8],
+          "note": "The water moves toward the drain. Leaves push the floating mattress into a slow turn. Nick describes what he can see here with extraordinary precision after imagining Gatsby’s final thoughts."
+        }
+      ],
+      "stops": ["Cottage", "Mansion", "Garden", "Rail stop", "New York", "West Egg", "Mansion", "Pool"],
+      "refs": [0, 8]
+    },
+    {
+      "name": "Gatsby’s afternoon",
+      "note": "VIII · The house, garage and pool form a short walk. A message might still reach him at any point.",
+      "tint": "#a56c24",
+      "major": true,
+      "visits": [
+        {
+          "id": "float/message",
+          "place": "Mansion",
+          "label": "Two o’clock",
+          "locator": "VIII · lines 5716–5719",
+          "refs": [0, 8],
+          "note": "In his bathing suit Gatsby leaves instructions with the butler. If a call comes, the message is to be brought straight to the pool he has asked the gardener to spare."
+        },
+        {
+          "id": "float/mattress",
+          "place": "Motor house",
+          "label": "A car kept indoors",
+          "locator": "VIII · lines 5718–5723",
+          "refs": [0, 8],
+          "note": "The chauffeur helps inflate the mattress used by the summer guests. Gatsby forbids anyone to take out the open car. Its damaged fender makes the order seem strange."
+        },
+        {
+          "id": "float/leaves",
+          "place": "Pool",
+          "label": "Among yellowing trees",
+          "locator": "VIII · lines 5724–5742",
+          "refs": [0, 8],
+          "note": "Carrying the mattress, Gatsby turns down an offer of help and disappears into the trees. The butler waits until four. No telephone message comes. What Gatsby expects is Nick’s guess."
+        }
+      ],
+      "stops": ["Mansion", "Motor house", "Pool"],
+      "refs": [0, 8]
+    },
+    {
+      "name": "Nick and the absent guests",
+      "note": "IX · Nick tries a personal visit in town. At West Egg he finds one man eager to talk about Gatsby, then takes him to the cemetery.",
+      "tint": "#765335",
+      "major": true,
+      "visits": [
+        {
+          "id": "funeral/office",
+          "place": "New York",
+          "label": "An unsuccessful invitation",
+          "locator": "IX · lines 6017–6030, 6090–6117",
+          "refs": [0, 9],
+          "note": "On the morning of the funeral Nick goes to see Wolfshiem. The story that he is in Chicago gives way to an interview. Even face to face Nick cannot persuade him to come."
+        },
+        {
+          "id": "funeral/change",
+          "place": "West Egg",
+          "label": "A change of clothes",
+          "locator": "IX · lines 6116–6121",
+          "refs": [0, 9],
+          "note": "It is drizzling when Nick gets back. He stops to change before going next door. The short distance once crossed by a chauffeur with an invitation now falls to the man who received it."
+        },
+        {
+          "id": "funeral/picture",
+          "place": "Mansion",
+          "label": "A house in a wallet",
+          "locator": "IX · lines 6117–6129 · Ch. 9 · lines 6142–6171 · IX · lines 6188–6194",
+          "refs": [0, 9],
+          "note": "Gatz shows Nick a worn photograph of the very house they are standing in. He has a boy’s book to show him too. Their attention shifts to the windows as they wait in vain for more cars."
+        },
+        {
+          "id": "funeral/grave",
+          "place": "Cemetery",
+          "label": "Three cars at the gate",
+          "locator": "Ch. 9 · lines 6198–6217",
+          "refs": [0, 9],
+          "note": "The hearse leads, with Gatz, the minister and Nick in the limousine. A station wagon brings the servants and the postman. The library guest catches up on foot after another car stops."
+        }
+      ],
+      "stops": ["New York", "West Egg", "Mansion", "Cemetery"],
+      "refs": [0, 9]
+    },
+    {
+      "name": "Nick’s last night",
+      "note": "IX · Music and cars keep returning in memory. For his farewell Nick makes the distance between his own door and the water on foot.",
+      "tint": "#315c54",
+      "major": true,
+      "visits": [
+        {
+          "id": "shore/packed",
+          "place": "Cottage",
+          "label": "Ready to go",
+          "locator": "IX · lines 6382–6400",
+          "refs": [0, 9],
+          "note": "The mansion is empty. Nick has been avoiding the village driver who points it out and spending Saturdays in town. His trunk is packed and the grocer has bought his car."
+        },
+        {
+          "id": "shore/word",
+          "place": "Mansion",
+          "label": "White stone",
+          "locator": "Ch. 9 · lines 6398–6404",
+          "refs": [0, 9],
+          "note": "On the steps where he last saw Gatsby alive Nick finds a word scrawled in brick. His shoe scrapes across the stone until the writing is gone."
+        },
+        {
+          "id": "shore/water",
+          "place": "Beach",
+          "label": "The last light",
+          "locator": "Ch. 9 · lines 6398–6404 · Ch. 9 · lines 6419–6432",
+          "refs": [0, 9],
+          "note": "From the beach Nick imagines the island before the shore houses. The ferry’s moving light gives way to the memory of Daisy’s fixed green one. In his last image the current takes the boats backward."
+        }
+      ],
+      "stops": ["Cottage", "Mansion", "Beach"],
+      "refs": [0, 9]
     }
   ],
-  "limits": "The twin promontories and bay follow I, lines 174–209. The ash heaps, river, drawbridge and garage follow II, lines 782–836. Nick leaves the river unnamed. Its course and the design of the bridge are guesses. Daisy’s dock follows V, lines 3210–3220. Every position, bend and skyline is schematic. The illustrated cars show the return from Manhattan, with the coupé behind. The driver on the return depends on Gatsby’s account."
+  "limits": "The twin promontories and bay follow I, lines 174–209. The ash heaps, river, drawbridge and garage follow II, lines 782–836. Nick leaves the river unnamed. Its course and the design of the bridge are guesses. Daisy’s dock follows V, lines 3210–3220. Every position, bend and skyline is schematic. The illustrated cars show the return from Manhattan, with the coupé behind. The driver on the return depends on Gatsby’s account. The grounds and city streets are enlarged to separate the walks. The pin at the ditch stands for the drive at other parties. The rail stop marks the train halt by the heaps. Breaks leave the uncertain parts of Wilson’s walk, the taxi transfer and the cemetery road untraced."
 }

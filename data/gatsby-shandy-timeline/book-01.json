@@ -1,38 +1,488 @@
 {
   "title": "The Great Gatsby",
-  "sources": ["https://www.gutenberg.org/cache/epub/64317/pg64317.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/64317/pg64317.txt",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · I · Carraway comes east, dinner at the Buchanans’ and the light across the bay · from line 63",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · II · The railway halt, Wilson’s premises and the party on 158th Street · from line 780",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · III · An invitation, the library, the wreck and Jordan’s rule for driving · from line 1327",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · IV · Nick’s list, the lunch in town and Jordan’s account of Louisville · from line 2057",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · V · Tea in the rain, the tour of the mansion and the green light · from line 2762",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · VI · The yacht, the mounted callers and Daisy’s night at Gatsby’s party · from line 3335",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · VII · The change of cars, the Plaza quarrel, Myrtle’s death and Gatsby’s vigil · from line 3872",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · VIII · The last confidence, Michaelis’s account, Wilson’s walk and the pool · from line 5213",
+    "F. Scott Fitzgerald, The Great Gatsby · Gutenberg 64317 · IX · The inquest, funeral, meeting with Tom and return to the beach · from line 5764"
+  ],
   "routes": [
     {
       "name": "Nick’s telling",
-      "note": "I to IX. Follow the order of the selected passages through Nick’s returns to earlier scenes.",
+      "note": "I to IX · Follow the summer through nine turns of Nick’s account. Each change of scene also changes what he can say for himself.",
+      "tint": "#236679",
       "major": true,
-      "stops": [
-        "East by spring",
-        "A wheel comes off",
-        "Jordan on drivers",
-        "A July drive",
-        "Daisy in Louisville",
-        "The mantel clock",
-        "James becomes Jay",
-        "Sunday with Tom",
-        "At Wilson’s pump",
-        "Five months",
-        "The parties split",
-        "Myrtle runs out",
-        "Tom reverses",
-        "Gatsby’s answer",
-        "The kitchen",
-        "When Nick heard",
-        "Why did she run?",
-        "Wilson disappears",
-        "Two bodies",
-        "Henry Gatz arrives",
-        "A boy’s schedule",
-        "Jordan’s rebuke",
-        "Tom names the owner"
+      "visits": [
+        {
+          "id": "nick/light",
+          "place": "An arm toward water",
+          "label": "After dinner",
+          "locator": "Ch. 1 · lines 762–777",
+          "refs": [0, 1],
+          "note": "In June the distance across the bay keeps Nick from identifying what Gatsby reaches for. Watch the same distance contract when the light acquires a name in V."
+        },
+        {
+          "id": "nick/train",
+          "place": "A Sunday stop",
+          "label": "Before the Fourth",
+          "locator": "Ch. 2 · lines 808–819 · Ch. 2 · lines 873–889 · Ch. 2 · lines 898–906",
+          "refs": [0, 2],
+          "note": "The jump from the carriage gives Nick access to the private arrangement behind the call that interrupted dinner. For once Tom wants someone else to see it."
+        },
+        {
+          "id": "nick/host",
+          "place": "An introduction",
+          "label": "At the garden table",
+          "locator": "Ch. 3 · lines 1638–1648",
+          "refs": [0, 3],
+          "note": "The encounter reverses the first view of the lawn. Previously Nick identified a silent figure at a distance. Now he cannot recognise the man sitting beside him."
+        },
+        {
+          "id": "nick/plan",
+          "place": "Jordan’s errand",
+          "label": "In Central Park",
+          "locator": "Ch. 4 · lines 2695–2706",
+          "refs": [0, 4],
+          "note": "Two accounts converge. Jordan has connected her memory of an officer to the man from the library. Nick can connect his neighbour’s house to his cousin."
+        },
+        {
+          "id": "nick/tea",
+          "place": "The mantel clock",
+          "label": "Tea at Nick’s",
+          "locator": "Ch. 5 · lines 2970–2999",
+          "refs": [0, 5],
+          "note": "Nick has arranged a meeting. He did not expect to have to keep the conversation going or to watch his own clock nearly fall."
+        },
+        {
+          "id": "nick/reporter",
+          "place": "An enquiry",
+          "label": "One morning",
+          "locator": "VI · lines 3337–3358",
+          "refs": [0, 6],
+          "note": "Instead of reporting Gatsby’s words to a journalist, Nick takes over the task of explaining who his neighbour is. His authority to do so remains unexplained."
+        },
+        {
+          "id": "nick/kitchen",
+          "place": "The kitchen",
+          "label": "That night",
+          "locator": "Ch. 7 · lines 5176–5192",
+          "refs": [0, 7],
+          "note": "The opening beneath the blind admits light. Nick gives Tom’s gestures, then adds his own impression of intimates acting together."
+        },
+        {
+          "id": "nick/confidence",
+          "place": "When Nick heard",
+          "label": "After the crash",
+          "locator": "Ch. 8 · lines 5250–5254",
+          "refs": [0, 8],
+          "note": "Only here does the reader catch up with Nick’s source for the life already told in VI. The timing of the confidence changes the tone of the earlier account."
+        },
+        {
+          "id": "nick/sand",
+          "place": "On the beach",
+          "label": "The last night",
+          "locator": "Ch. 9 · lines 6398–6404",
+          "refs": [0, 9],
+          "note": "The final act at the house is an erasure. Nick has spent most of the book supplying words for absent people. Here he refuses to repeat the word he removes."
+        },
+        {
+          "id": "nick/current",
+          "place": "Against the current",
+          "label": "The closing lines",
+          "locator": "Ch. 9 · lines 6419–6432",
+          "refs": [0, 9],
+          "note": "At the last turn a first-person plural takes the place of two neighbours looking out from the shore. The resistance of the current belongs to everyone in Nick’s sentence."
+        }
       ],
-      "refs": [0]
+      "stops": [
+        "An arm toward water", "A Sunday stop", "An introduction", "Jordan’s errand", "The mantel clock",
+        "An enquiry", "The kitchen", "When Nick heard", "On the beach", "Against the current"
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    {
+      "name": "How James became Jay",
+      "note": "VI and VIII explain one another. Start even earlier with the page the father shows Nick in IX.",
+      "tint": "#78512a",
+      "major": true,
+      "visits": [
+        {
+          "id": "claims/flyleaf",
+          "place": "A boy’s schedule",
+          "label": "12 September 1906",
+          "locator": "Ch. 9 · lines 6142–6171",
+          "refs": [0, 9],
+          "note": "The father treats an old routine in a book as an explanation of his son. The reader can set the hours for practice and self-improvement beside the later change of name."
+        },
+        {
+          "id": "claims/cody",
+          "place": "James becomes Jay",
+          "label": "At seventeen",
+          "locator": "Ch. 6 · lines 3360–3374",
+          "refs": [0, 6],
+          "note": "A seventeen-year-old on the shore already has the name with which he will go out to meet Cody. The episode comes to us well before we know who told Nick."
+        },
+        {
+          "id": "claims/inheritance",
+          "place": "A legacy lost",
+          "label": "After the voyages",
+          "locator": "Ch. 6 · lines 3423–3438 · Ch. 6 · lines 3447–3453",
+          "refs": [0, 6],
+          "note": "This interrupted inheritance complicates the story of wealth offered to Nick during the drive. The expected money and the fortune on display in West Egg need separate explanations."
+        },
+        {
+          "id": "claims/portrait",
+          "place": "A photograph",
+          "label": "In the car",
+          "locator": "Ch. 4 · lines 2193–2214 · Ch. 4 · lines 2218–2221 · Ch. 4 · lines 2260–2268",
+          "refs": [0, 4],
+          "note": "The Oxford group is something Nick can inspect for himself. The family account remains something he must take on trust."
+        },
+        {
+          "id": "claims/oxford",
+          "place": "Five months",
+          "label": "1919",
+          "locator": "Ch. 7 · lines 4539–4547",
+          "refs": [0, 7],
+          "note": "Tom’s cross-examination elicits the date, the duration and the opportunity available to officers. Nick’s renewed faith goes further than any of those particulars."
+        },
+        {
+          "id": "claims/confidence",
+          "place": "When Nick heard",
+          "label": "After the crash",
+          "locator": "Ch. 8 · lines 5250–5254",
+          "refs": [0, 8],
+          "note": "The confidence follows the collapse of Gatsby’s hopes at the Plaza. The earlier interruption in VI now has a place in the last hours the two men shared."
+        },
+        {
+          "id": "claims/father",
+          "place": "Henry Gatz arrives",
+          "label": "September",
+          "locator": "Ch. 9 · lines 5899–5906",
+          "refs": [0, 9],
+          "note": "The arrival from Minnesota puts a living relative beside the figure who once claimed to have lost his family. The father has his own version ready."
+        }
+      ],
+      "stops": [
+        "A boy’s schedule", "James becomes Jay", "A legacy lost", "A photograph", "Five months", "When Nick heard",
+        "Henry Gatz arrives"
+      ],
+      "refs": [0, 9, 6, 4, 7, 8]
+    },
+    {
+      "name": "Daisy’s five years",
+      "note": "IV–VIII · Set Jordan’s memories beside the time Gatsby hopes to recover. The dates in the two accounts do not always fit.",
+      "tint": "#855a74",
+      "major": true,
+      "visits": [
+        {
+          "id": "louisville/roadster",
+          "place": "Daisy in Louisville",
+          "label": "October 1917",
+          "locator": "Ch. 4 · lines 2557–2595",
+          "refs": [0, 4],
+          "note": "Jordan’s white car belongs to October 1917. Recognition comes years later, after she has heard the name again in East Egg."
+        },
+        {
+          "id": "louisville/delay",
+          "place": "Sent to Oxford",
+          "label": "After the armistice",
+          "locator": "Ch. 8 · lines 5332–5341",
+          "refs": [0, 8],
+          "note": "Only in VIII does Nick tell us why the officer did not immediately return. While he is in Oxford his understanding of Daisy’s letters grows more urgent."
+        },
+        {
+          "id": "louisville/pearls",
+          "place": "The bridal letter",
+          "label": "On the eve of marriage",
+          "locator": "Ch. 4 · lines 2606–2614 · IV · lines 2615–2626 · Ch. 4 · lines 2627–2643",
+          "refs": [0, 4],
+          "note": "Jordan can report what happened to the paper and the pearls. The identity of the correspondent is left open."
+        },
+        {
+          "id": "louisville/alone",
+          "place": "Louisville alone",
+          "label": "During the honeymoon",
+          "locator": "Ch. 8 · lines 5394–5402",
+          "refs": [0, 8],
+          "note": "Follow the bridegroom’s rival through the places he and Daisy once visited. The trip in the white car can be repeated on foot without recovering the passenger."
+        },
+        {
+          "id": "louisville/santa",
+          "place": "A wheel in California",
+          "label": "August in Jordan’s story",
+          "locator": "Ch. 4 · lines 2645–2656",
+          "refs": [0, 4],
+          "note": "Take the dates literally and the interval from June to August is short for a three-month trip. Preserve both pieces of Jordan’s account."
+        },
+        {
+          "id": "louisville/tea",
+          "place": "The mantel clock",
+          "label": "Tea at Nick’s",
+          "locator": "Ch. 5 · lines 2970–2999",
+          "refs": [0, 5],
+          "note": "Daisy gives the duration loosely. Gatsby knows the month that would complete five years. A tipping clock gives the comparison a precarious physical setting."
+        },
+        {
+          "id": "louisville/repeat",
+          "place": "The past again",
+          "label": "After the guests leave",
+          "locator": "Ch. 6 · lines 3812–3829",
+          "refs": [0, 6],
+          "note": "What the proposal would require of Daisy is a statement about all that has happened since Louisville. Her affection for him now would fall short."
+        },
+        {
+          "id": "louisville/loves",
+          "place": "She loved them both",
+          "label": "In the suite",
+          "locator": "VII · lines 4655–4703",
+          "refs": [0, 7],
+          "note": "Tom uses specific days to challenge an absolute denial. The qualification Daisy makes in front of the others survives Gatsby’s effort to speak to her alone."
+        }
+      ],
+      "stops": [
+        "Daisy in Louisville", "Sent to Oxford", "The bridal letter", "Louisville alone", "A wheel in California",
+        "The mantel clock", "The past again", "She loved them both"
+      ],
+      "refs": [0, 4, 8, 5, 6, 7]
+    },
+    {
+      "name": "Different invitations",
+      "note": "III–IX · The library door opens twice. The last occasion for a crowd is a funeral.",
+      "tint": "#23664f",
+      "major": true,
+      "visits": [
+        {
+          "id": "parties/shelves",
+          "place": "Uncut books",
+          "label": "The first invitation",
+          "locator": "Ch. 3 · lines 1534–1542 · Ch. 3 · lines 1556–1567",
+          "refs": [0, 3],
+          "note": "The man in the library demonstrates his critical powers to strangers. Three months later the assurance of his voice at the grave will single him out again."
+        },
+        {
+          "id": "parties/secret",
+          "place": "An hour together",
+          "label": "When the library opens",
+          "locator": "III · lines 1804–1822",
+          "refs": [0, 3],
+          "note": "Now the same door separates the guests from a private audience. The promise Jordan has made delays the request for tea until the next chapter."
+        },
+        {
+          "id": "parties/party",
+          "place": "A wheel comes off",
+          "label": "After the party",
+          "locator": "Ch. 3 · lines 1848–1856 · Ch. 3 · lines 1876–1899",
+          "refs": [0, 3],
+          "note": "Outside there is another mistaken identification. The man nearest the wreck is obliged to explain that he was not driving."
+        },
+        {
+          "id": "parties/plan",
+          "place": "Jordan’s errand",
+          "label": "In Central Park",
+          "locator": "Ch. 4 · lines 2695–2706",
+          "refs": [0, 4],
+          "note": "Jordan’s explanation makes the great gatherings seem like invitations addressed to a single absent neighbour. She arranges a smaller one in Nick’s name."
+        },
+        {
+          "id": "parties/saturday",
+          "place": "Daisy at the party",
+          "label": "The next Saturday",
+          "locator": "Ch. 6 · lines 3588–3600 · VI · lines 3651–3658",
+          "refs": [0, 6],
+          "note": "Before Tom’s visit one could ask when Daisy would ever turn up. Afterwards Gatsby presses Nick to say whether she liked it."
+        },
+        {
+          "id": "parties/dark",
+          "place": "No party",
+          "label": "Saturday",
+          "locator": "VII · lines 3874–3878 · Ch. 7 · lines 3897–3919",
+          "refs": [0, 7],
+          "note": "The change in staff explains why there is less to see and hear. The same discretion that permits Daisy to visit closes the house to casual guests."
+        },
+        {
+          "id": "parties/shoes",
+          "place": "A pair of shoes",
+          "label": "Before the funeral",
+          "locator": "IX · lines 5992–6009",
+          "refs": [0, 9],
+          "note": "Nick takes the call in the hope of securing another mourner. The guest’s errand concerns his own abandoned possessions."
+        },
+        {
+          "id": "parties/refusal",
+          "place": "Wolfshiem refuses",
+          "label": "That morning",
+          "locator": "IX · lines 6090–6117",
+          "refs": [0, 9],
+          "note": "An interview with the man who takes credit for making Gatsby secures no promise to stand by the grave."
+        },
+        {
+          "id": "parties/cemetery",
+          "place": "At the gate",
+          "label": "About five",
+          "locator": "Ch. 9 · lines 6198–6217",
+          "refs": [0, 9],
+          "note": "The man from the library arrives independently and late. Nick can name several absentees much more easily than this unexpected mourner."
+        }
+      ],
+      "stops": [
+        "Uncut books", "An hour together", "A wheel comes off", "Jordan’s errand", "Daisy at the party", "No party",
+        "A pair of shoes", "Wolfshiem refuses", "At the gate"
+      ],
+      "refs": [0, 3, 4, 6, 7, 9]
+    },
+    {
+      "name": "Who was driving?",
+      "note": "VII · Match each car to its occupants twice. At the garage the separate accounts concern different moments.",
+      "tint": "#984630",
+      "major": true,
+      "visits": [
+        {
+          "id": "wheel/exchange",
+          "place": "Two borrowed cars",
+          "label": "Before the drive",
+          "locator": "Ch. 7 · lines 4203–4228",
+          "refs": [0, 7],
+          "note": "Two parties of travellers set out. Only Tom’s place behind the wheel is explicit in this exchange."
+        },
+        {
+          "id": "wheel/pump",
+          "place": "At Wilson’s pump",
+          "label": "On the way in",
+          "locator": "Ch. 7 · lines 4306–4313",
+          "refs": [0, 7],
+          "note": "Calling himself the owner is part of Tom’s talk of selling the car to Wilson. He will have reason to correct that claim in a few hours."
+        },
+        {
+          "id": "wheel/window",
+          "place": "Myrtle watches",
+          "label": "During the stop",
+          "locator": "Ch. 7 · lines 4360–4368",
+          "refs": [0, 7],
+          "note": "Myrtle’s attention is on the woman beside Tom. Nick interprets her expression but has no conversation with her to report."
+        },
+        {
+          "id": "wheel/return",
+          "place": "The parties split",
+          "label": "At the Plaza",
+          "locator": "Ch. 7 · lines 4787–4796 · Ch. 7 · lines 4812–4821",
+          "refs": [0, 7],
+          "note": "The companions have stayed together but changed cars. The delay before Tom’s party leaves the hotel will determine who can be at the scene."
+        },
+        {
+          "id": "wheel/impact",
+          "place": "Myrtle runs out",
+          "label": "A little after seven",
+          "locator": "Ch. 7 · lines 4861–4878",
+          "refs": [0, 7],
+          "note": "The man standing by the café reports a movement, a wavering car and its disappearance. He is uncertain of the colour."
+        },
+        {
+          "id": "wheel/yellow",
+          "place": "A motorist speaks",
+          "label": "In the crowd",
+          "locator": "Ch. 7 · lines 4973–4980",
+          "refs": [0, 7],
+          "note": "The man who seems to correct the colour places his sighting down the road. He explicitly missed the collision."
+        },
+        {
+          "id": "wheel/denial",
+          "place": "Tom reverses",
+          "label": "At the garage",
+          "locator": "Ch. 7 · lines 5002–5010",
+          "refs": [0, 7],
+          "note": "The correction at the pump concerns ownership. Nick is close enough to hear it. The policeman is attracted by the speaker’s tone."
+        },
+        {
+          "id": "wheel/wheel",
+          "place": "Gatsby’s answer",
+          "label": "On the drive",
+          "locator": "Ch. 7 · lines 5133–5153",
+          "refs": [0, 7],
+          "note": "A participant now names a driver. His immediate offer to name himself instead makes the distinction between two statements particularly sharp."
+        }
+      ],
+      "stops": [
+        "Two borrowed cars", "At Wilson’s pump", "Myrtle watches", "The parties split", "Myrtle runs out",
+        "A motorist speaks", "Tom reverses", "Gatsby’s answer"
+      ],
+      "refs": [0, 7]
+    },
+    {
+      "name": "Who named the owner?",
+      "note": "VIII–IX · Separate the movements Nick can follow from the explanation he thinks he has in October.",
+      "tint": "#8e4e36",
+      "major": true,
+      "visits": [
+        {
+          "id": "wilson/motive",
+          "place": "Why did she run?",
+          "label": "The same collision",
+          "locator": "Ch. 8 · lines 5635–5650",
+          "refs": [0, 8],
+          "note": "What Michaelis and Wilson dispute is whether Myrtle knew someone in the passing car. The effect of that question will outlast the uncertainty about colour."
+        },
+        {
+          "id": "wilson/eyes",
+          "place": "An advertisement",
+          "label": "At dawn",
+          "locator": "VIII · lines 5677–5688",
+          "refs": [0, 8],
+          "note": "Wilson needs a gaze that can reach what he did not see. Michaelis reminds him where the enormous eyes came from."
+        },
+        {
+          "id": "wilson/gap",
+          "place": "Wilson disappears",
+          "label": "Noon to 2.30",
+          "locator": "Ch. 8 · lines 5699–5712",
+          "refs": [0, 8],
+          "note": "A reported walk, an unconfirmed search and a final request for directions. The second is the only one of these for which Nick can find no observer."
+        },
+        {
+          "id": "wilson/float",
+          "place": "The unanswered phone",
+          "label": "Two in the afternoon",
+          "locator": "Ch. 8 · lines 5716–5733",
+          "refs": [0, 8],
+          "note": "At two, before Wilson is reported in West Egg, the man he will ask for is changing for a swim and making arrangements for a telephone call."
+        },
+        {
+          "id": "wilson/pool",
+          "place": "Two bodies",
+          "label": "At the pool",
+          "locator": "Ch. 8 · lines 5742–5761",
+          "refs": [0, 8],
+          "note": "The gardener’s discovery establishes where Wilson ended. It cannot supply the steps missing from the walk that led him there."
+        },
+        {
+          "id": "wilson/inquest",
+          "place": "Catherine’s oath",
+          "label": "At the inquest",
+          "locator": "Ch. 9 · lines 5777–5789",
+          "refs": [0, 9],
+          "note": "Catherine’s version of the marriage leaves no place for what Nick saw in the apartment. The coroner’s hearing lets a much simpler story stand."
+        },
+        {
+          "id": "wilson/ownership",
+          "place": "Tom names the owner",
+          "label": "Late October",
+          "locator": "Ch. 9 · lines 6329–6337 · Ch. 9 · lines 6344–6361",
+          "refs": [0, 9],
+          "note": "The account on Fifth Avenue identifies the person who gave Wilson an owner’s name. The accusation Tom then makes to Nick concerns a different question."
+        }
+      ],
+      "stops": [
+        "Why did she run?", "An advertisement", "Wilson disappears", "The unanswered phone", "Two bodies",
+        "Catherine’s oath", "Tom names the owner"
+      ],
+      "refs": [0, 8, 9]
     }
   ],
-  "limits": "Gutenberg 64317. The axes count selected scenes, with no fixed duration. Recollections sit at the time of the event recalled. The conversations in the drive and on Fifth Avenue sit at the time Nick hears each account."
+  "limits": "Gutenberg 64317. The axes count selected scenes, with no fixed duration. Recollections sit at the time of the event recalled. The inquest and Jordan’s honeymoon dates are approximate. The conversations in the drive and on Fifth Avenue sit at the time Nick hears each account."
 }

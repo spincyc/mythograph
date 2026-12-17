@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,741 events and 1543 links each have a locator and at least one source. The 77 genealogies have 2609 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5118 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,839 events and 1552 links each have a locator and at least one source. The 77 genealogies have 2609 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5151 indexed stops.
 
 <!-- /guide -->
 
@@ -144,8 +144,8 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Final Architecture | [chronicle · 101](../data/final-architecture-timeline/geography.json) | — | [board · At the limit of sight](../data/final-architecture-signals/map.json) | — |
 | The Fionavar Tapestry | [warp · narrative · 101](../data/fionavar-timeline/geography.json) | [42 / 4 / 27](../data/fionavar-kin/geography.json) | [board · Out of sight](../data/fionavar-voices/map.json) | — |
 | The Gallic War | [chronicle · 22](../data/gallic-war-timeline/geography.json) | — | [itinerary · The two Gergovias](../data/gallic-war-itinerary/map.json) | — |
-| Tristram Shandy | [chronicle · 29](../data/gatsby-shandy-sterne-timeline/geography.json) | — | [board · A blush in advance](../data/gatsby-shandy-sterne/map.json) | — |
-| The Great Gatsby | [warp · narrative · 23](../data/gatsby-shandy-timeline/geography.json) | — | [board · Who was at the wheel?](../data/gatsby-shandy/map.json) | — |
+| Tristram Shandy | [chronicle · 86](../data/gatsby-shandy-sterne-timeline/geography.json) | — | [board · A blush in advance](../data/gatsby-shandy-sterne/map.json) | — |
+| The Great Gatsby | [warp · narrative · 64](../data/gatsby-shandy-timeline/geography.json) | — | [board · Who was at the wheel?](../data/gatsby-shandy/map.json) | — |
 | The Golden Ass | [chronicle · 95](../data/golden-ass-timeline/geography.json) | — | [itinerary · Who feeds the ass?](../data/golden-ass-itinerary/map.json) | — |
 | Gulliver’s Travels | [chronicle · 45](../data/gulliver-timeline/geography.json) | — | [itinerary · Twice at Maldonada](../data/gulliver-itinerary/map.json) | — |
 | Heart of Darkness | [chronicle · 62](../data/heart-of-darkness-timeline/geography.json) | — | [itinerary · Ten days below the rapids](../data/heart-of-darkness-itinerary/map.json) | — |

@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,741 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,839 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1543 connections, including 253 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1552 connections, including 257 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -96,8 +96,8 @@ The reader’s **Links** view lets you inspect 1543 connections, including 253 j
 | [The Final Architecture](#final-architecture) | chronicle | 3 books | 101 | 11 |
 | [The Fionavar Tapestry](#fionavar) | warp · narrative | 3 books | 101 | 6 |
 | [The Gallic War](#gallic-war) | chronicle | 1 book | 22 | 4 |
-| [Tristram Shandy](#gatsby-shandy-sterne) | chronicle | 1 book | 29 | 5 |
-| [The Great Gatsby](#gatsby-shandy) | warp · narrative | 1 book | 23 | 4 |
+| [Tristram Shandy](#gatsby-shandy-sterne) | chronicle | 1 book | 86 | 10 |
+| [The Great Gatsby](#gatsby-shandy) | warp · narrative | 1 book | 64 | 8 |
 | [The Golden Ass](#golden-ass) | chronicle | 1 book | 95 | 13 |
 | [Gulliver’s Travels](#gulliver) | chronicle | 1 book | 45 | 8 |
 | [Heart of Darkness](#heart-of-darkness) | chronicle | 1 book | 62 | 7 |
@@ -985,7 +985,7 @@ A step advances one selected passage or clause. The breaks skip intervening chap
 <a id="gatsby-shandy-sterne"></a>
 ## [Tristram Shandy](../data/gatsby-shandy-sterne-timeline/geography.json)
 
-Volume I, XL–XLII, runs from the loose sermon in Toby’s book to the account of a second loss. Read the line numbers across. Lines 4148–4176 take extra space so that the dropped paper, repeated sentence and change of reader stay distinct.
+Read in print order through four collected volumes. The sermon in I, XL–XLII and the displaced chapters in IV have extra space. Line numbers include the file header and blank lines.
 
 The axis measures print. The prisoner remains unnamed. Trim fears it is Tom, while Walter insists he is hearing a description. Only after the reading do we learn how the sermon came to be in Stevinus.
 
@@ -998,7 +998,7 @@ Read across in chapter order and up through the lives Nick describes. In VI he m
 
 VIII, lines 5699–5712, allows at most 150 minutes from Gad’s Hill at noon to West Egg by half past two. Nick calls the gap three hours.
 
-Heights give a reading of the sequence. Gatsby’s youth is undated. The repeated height for Myrtle’s movement marks one disputed event. The meeting on Fifth Avenue fixes when Tom tells Nick about Wilson, leaving the hour of Wilson’s visit open.
+Gatsby’s youth is undated. One height marks the disputed collision twice. Nick dates his conversation with Tom to October but cannot time Wilson’s visit. The date on the timetable fixes no individual party.
 
 [Source 1](<https://www.gutenberg.org/cache/epub/64317/pg64317.txt>)
 

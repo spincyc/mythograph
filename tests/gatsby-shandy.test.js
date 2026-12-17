@@ -9,6 +9,18 @@ function checkViews(views, title) {
     assert.equal(w.title, title);
     assert.deepEqual(w.books.map(b=>b.title),[title]);
     assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w),w.id);
+    const {sources, routes} = w.books[0];
+    const ids = new Set();
+    for (const route of routes) {
+      assert.equal(route.visits.length,route.stops.length);
+      for (const v of route.visits) {
+        assert.ok(v.id && !ids.has(v.id), v.id);
+        ids.add(v.id);
+        assert.match(v.locator,/lines? \d+/);
+        assert.ok(v.refs.every(i=>sources[i]),v.id);
+        assert.ok(v.refs.some(i=>sources[i].includes("Gutenberg")),v.id);
+      }
+    }
     const g = w.geography;
     for (const e of [...g.events || [], ...g.links || []]) {
       assert.ok(e.locator && e.refs.length);
@@ -47,6 +59,19 @@ describe("Fitzgerald · the exchanged cars", () => {
       checkRoute(reader,board,link.hash,reader.parseHashRoute(link.hash).params.item);
     }
     assert.ok(!route.stops.includes("Queensboro Bridge"));
+  });
+
+  test("The wreck on Nick’s first visit precedes Daisy’s party and the last walk to the beach", () => {
+    const reader = loadReader();
+    const visit = (w,id)=> {
+      const {route,index} = reader.findVisit(w,id);
+      return route.visits[index];
+    };
+    assert.match(visit(map,"invited/crash").locator,/Ch. 3 · lines 1848/);
+    assert.match(visit(map,"saturday/company").locator,/VI · lines 3588/);
+    const end = visit(time,"nick/current");
+    assert.match(end.locator,/6419–6432/);
+    assert.ok(visit(map,"shore/water").locator.includes(end.locator));
   });
 
   test("The unnamed river bounds the ash heaps above the cars", () => {
@@ -123,6 +148,19 @@ describe("Sterne · two chapters out of place", () => {
     assert.ok(thames.every(([,y])=>y<map.places.settlements.Dover[1]));
     const {sources,routes} = map.books[0];
     assert.ok(routes[0].visits.at(-1).refs.some(i=>sources[i].endsWith("ne_10m_rivers_lake_centerlines.geojson")));
+  });
+
+  test("Maria intervenes before the two restorations and Obadiah interrupts at the end", () => {
+    const {events,links} = time.geography;
+    const at = id=>events.find(e=>e.id===id).t;
+    assert.deepEqual(["empty","second","blush","maria","back","declare","tone","map","complaint","bull"].map(at),
+      [19116,19118,19127,19345,19426,19453,19519,19610,19879,19937]);
+    assert.ok(links.some(l=>l.from==="empty" && l.to==="declare"));
+    assert.ok(links.some(l=>l.from==="second" && l.to==="tone"));
+    const reader = loadReader();
+    const {route,index} = reader.findVisit(map,"visitor/end");
+    assert.match(route.visits[index].locator,/XCII · lines 19937–19940/);
+    checkRoute(reader,board,route.visits[index].links[0].hash,"obadiah");
   });
 
   test("The sermon falls twice, then the listener and reader trade places", () => {
