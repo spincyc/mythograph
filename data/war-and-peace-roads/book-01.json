@@ -1,0 +1,850 @@
+{
+  "title": "War and Peace",
+  "limits": "Seven journeys follow the armies and families of 1812. Five tours bring together scenes from different viewpoints. Distances along a line cannot measure a day’s travel. Mary’s roads south and north continue behind the Borodino inset. Short arrows point off the map.",
+  "sources": ["https://www.gutenberg.org/cache/epub/2600/pg2600.txt", "https://empirenapoleon.com/en/batailles/berezina"],
+  "routes": [
+    {
+      "name": "Napoleon’s army",
+      "tint": "#767977",
+      "major": true,
+      "time": "Books 9–15 · June–December 1812",
+      "note": "The army goes east on the wide grey band. It tries a new road south before coming back west along the narrow one.",
+      "refs": [0, 1],
+      "stops": [
+        "Kovno", "Vilna", "Vitebsk", "Smolensk", "Vyazma", "Borodino", "Moscow", "Maloyaroslavets", "Mozhaysk",
+        "Vyazma", "Smolensk", "Krasnoe", "The Berezina", "Vilna"
+      ],
+      "visits": [
+        {
+          "id": "french/kovno",
+          "place": "Kovno",
+          "label": "Kovno",
+          "note": "The French cross the Niemen on 12 June 1812. Napoleon studies the far bank through his spyglass.",
+          "locator": "Book 9, ch. 1–2",
+          "refs": [0]
+        },
+        {
+          "id": "french/vilna",
+          "place": "Vilna",
+          "label": "Vilna",
+          "note": "Alexander is at a ball outside Vilna. Word reaches him that the French have crossed the frontier.",
+          "locator": "Book 9, ch. 3–4",
+          "refs": [0]
+        },
+        {
+          "id": "french/vitebsk",
+          "place": "Vitebsk",
+          "label": "Vitebsk",
+          "note": "Orders come from Vitebsk to the Russian cavalry. The French advance through the town on their way to Smolensk.",
+          "locator": "Book 9, ch. 9, 14 · Book 10, ch. 1–2",
+          "refs": [0]
+        },
+        {
+          "id": "french/smolensk",
+          "place": "Smolensk",
+          "label": "Smolensk",
+          "note": "Alpatych goes to town on errands for the old prince. As Smolensk burns, Andrew sends him back with a warning for Mary.",
+          "locator": "Book 10, ch. 4",
+          "refs": [0]
+        },
+        {
+          "id": "french/vyazma",
+          "place": "Vyazma",
+          "label": "Vyazma",
+          "note": "Napoleon orders a direct advance on Moscow. On the way back, the columns crowd together beyond Vyazma.",
+          "locator": "Book 10, ch. 7 · Book 14, ch. 12, 16",
+          "refs": [0]
+        },
+        {
+          "id": "french/borodino",
+          "place": "Borodino",
+          "label": "Borodino",
+          "note": "The armies fight on 26 August. Neither leaves the field with the strength it brought there.",
+          "locator": "Book 10, ch. 19, 39",
+          "refs": [0]
+        },
+        {
+          "id": "french/moscow",
+          "place": "Moscow",
+          "label": "Moscow",
+          "note": "Napoleon waits for a deputation that never comes. By the time his troops enter Moscow, most of the inhabitants have left.",
+          "locator": "Book 11, ch. 19–20",
+          "refs": [0]
+        },
+        {
+          "id": "french/maloyaroslavets",
+          "place": "Maloyaroslavets",
+          "label": "Maloyaroslavets",
+          "note": "The French turn away from Kaluga. They have to retreat over ground they have already stripped bare.",
+          "locator": "Book 13, ch. 8, 18",
+          "refs": [0]
+        },
+        {
+          "id": "french/mozhaysk",
+          "place": "Mozhaysk",
+          "label": "Back to the old road",
+          "note": "The retreat brings the army back to Mozhaysk. Ahead lies the road it has already laid waste.",
+          "locator": "Book 13, ch. 8, 18",
+          "refs": [0]
+        },
+        {
+          "id": "french/vyazma-again",
+          "place": "Vyazma",
+          "label": "The columns close up",
+          "note": "After Vyazma, men and carts crowd together. The prisoners march among them.",
+          "locator": "Book 14, ch. 12, 16",
+          "refs": [0]
+        },
+        {
+          "id": "french/smolensk-again",
+          "place": "Smolensk",
+          "label": "Back in Smolensk",
+          "note": "The returning troops plunder Smolensk. The retreat continues towards the Berezina.",
+          "locator": "Book 13, ch. 18 · Book 14, ch. 16–17",
+          "refs": [0]
+        },
+        {
+          "id": "french/krasnoe",
+          "place": "Krasnoe",
+          "label": "Krasnoe",
+          "note": "Kutuzov tries to spare his men another battle. The Russians take thousands of prisoners in the pursuit.",
+          "locator": "Book 15, ch. 4–6",
+          "refs": [0]
+        },
+        {
+          "id": "french/the-berezina",
+          "place": "The Berezina",
+          "label": "The Berezina",
+          "note": "Men drown at the crossing. Tolstoy names the river but leaves out the village, Studianka.",
+          "locator": "Book 14, ch. 17 · Book 15, ch. 10",
+          "refs": [0, 1]
+        },
+        {
+          "id": "french/vilna-again",
+          "place": "Vilna",
+          "label": "Back to Vilna",
+          "note": "Men still fall away after the crossing. The remnant of the army retreats to Vilna.",
+          "locator": "Book 14, ch. 16–17 · Book 15, ch. 10",
+          "refs": [0]
+        }
+      ],
+      "members": []
+    },
+    {
+      "name": "Kutuzov’s army",
+      "tint": "#1c1b19",
+      "major": true,
+      "time": "Books 10–15 · August–November 1812",
+      "note": "Kutuzov yields Moscow. The army takes the Ryazan road, swings west to Tarutino and follows the French as they turn back.",
+      "refs": [0],
+      "stops": ["Borodino", "Fili", "Moscow", "Ryazan road", "Kaluga road", "Tarutino", "Maloyaroslavets", "Krasnoe"],
+      "visits": [
+        {
+          "id": "russian/borodino",
+          "place": "Borodino",
+          "label": "Borodino",
+          "note": "The armies fight on 26 August. Neither leaves the field with the strength it brought there.",
+          "locator": "Book 10, ch. 19, 39",
+          "refs": [0]
+        },
+        {
+          "id": "russian/fili",
+          "place": "Fili",
+          "label": "Fili",
+          "note": "Malasha watches the council from the top of the stove in a peasant’s hut. Kutuzov orders the army to retreat.",
+          "locator": "Book 11, ch. 4",
+          "refs": [0]
+        },
+        {
+          "id": "russian/moscow",
+          "place": "Moscow",
+          "label": "The city is given up",
+          "note": "The army files out of Moscow. The rearguard is still in the Dorogomilov suburb as the French arrive.",
+          "locator": "Book 11, ch. 19, 21",
+          "refs": [0]
+        },
+        {
+          "id": "russian/ryazan-road",
+          "place": "Ryazan road",
+          "label": "Ryazan road",
+          "note": "The army leaves Moscow and turns southeast onto the Ryazan road. The next turn takes it west towards its supplies.",
+          "locator": "Book 13, ch. 1–2",
+          "refs": [0]
+        },
+        {
+          "id": "russian/kaluga-road",
+          "place": "Kaluga road",
+          "label": "The flank march",
+          "note": "The Russians cross the Tula road to reach the Kaluga road. The bend is a guess.",
+          "locator": "Book 13, ch. 1–2",
+          "refs": [0]
+        },
+        {
+          "id": "russian/tarutino",
+          "place": "Tarutino",
+          "label": "Tarutino",
+          "note": "Kutuzov makes camp between the roads to Kaluga and Tula. A Cossack chasing a hare discovers a way round the French flank.",
+          "locator": "Book 13, ch. 1–7",
+          "refs": [0]
+        },
+        {
+          "id": "russian/maloyaroslavets",
+          "place": "Maloyaroslavets",
+          "label": "The road south",
+          "note": "Dokhturov leads the way to Maloyaroslavets. Kutuzov hangs back before following.",
+          "locator": "Book 13, ch. 15–18",
+          "refs": [0]
+        },
+        {
+          "id": "russian/krasnoe",
+          "place": "Krasnoe",
+          "label": "Krasnoe",
+          "note": "Kutuzov tries to spare his men another battle. The Russians take thousands of prisoners in the pursuit.",
+          "locator": "Book 15, ch. 4–6",
+          "refs": [0]
+        }
+      ],
+      "members": []
+    },
+    {
+      "name": "Andrew, 1812",
+      "tint": "#2b5fae",
+      "major": true,
+      "time": "Books 9–12 · Spring–autumn 1812",
+      "note": "Andrew comes from the Turkish front and sees Bald Hills twice before Borodino. Wounded there, he leaves Moscow with the Rostovs.",
+      "refs": [0],
+      "stops": ["Bald Hills", "Drissa", "Smolensk", "Bald Hills", "Borodino", "Moscow", "Mytishchi", "Troitsa", "Yaroslavl"],
+      "visits": [
+        {
+          "id": "andrew/bald-hills",
+          "place": "Bald Hills",
+          "label": "Home from the Turkish front",
+          "note": "On his way from Moldavia to Drissa, Andrew returns to the house where he once took leave of his father in the study. They quarrel over Mary. The spot is a guess.",
+          "locator": "Book 1, ch. 25–28 · Book 9, ch. 8",
+          "refs": [0]
+        },
+        {
+          "id": "andrew/drissa",
+          "place": "Drissa",
+          "label": "Drissa",
+          "note": "Andrew joins the Western Army at its fortified camp. The generals cannot agree whether to stay.",
+          "locator": "Book 9, ch. 8–11",
+          "refs": [0]
+        },
+        {
+          "id": "andrew/smolensk",
+          "place": "Smolensk",
+          "label": "Smolensk",
+          "note": "Alpatych goes to town on errands for the old prince. As Smolensk burns, Andrew sends him back with a warning for Mary.",
+          "locator": "Book 10, ch. 4",
+          "refs": [0]
+        },
+        {
+          "id": "andrew/bald-hills-again",
+          "place": "Bald Hills",
+          "label": "The green plums",
+          "note": "Andrew rides down the avenue on 10 August. His family has gone and two girls run out of the hothouse with green plums. The spot is a guess.",
+          "locator": "Book 10, ch. 4–5, 8",
+          "refs": [0]
+        },
+        {
+          "id": "andrew/borodino",
+          "place": "Borodino",
+          "label": "In the oats",
+          "note": "Andrew’s regiment waits in reserve between Semenovsk and the battery. A shell bursts beside him in the trampled oats.",
+          "locator": "Book 10, ch. 36",
+          "refs": [0]
+        },
+        {
+          "id": "andrew/moscow",
+          "place": "Moscow",
+          "label": "A place in the convoy",
+          "note": "The wounded prince spends a night at the Rostovs’ house. His carriage leaves with the family.",
+          "locator": "Book 11, ch. 14–17",
+          "refs": [0]
+        },
+        {
+          "id": "andrew/mytishchi",
+          "place": "Mytishchi",
+          "label": "Mytishchi",
+          "note": "The household watches the glow over Moscow. Natasha slips across the yard to Andrew’s hut and asks him to forgive her.",
+          "locator": "Book 11, ch. 30–32",
+          "refs": [0]
+        },
+        {
+          "id": "andrew/troitsa",
+          "place": "Troitsa",
+          "label": "At the monastery",
+          "note": "The pain eases for a time. Andrew and Natasha can talk about the past.",
+          "locator": "Book 12, ch. 14, 16",
+          "refs": [0]
+        },
+        {
+          "id": "andrew/yaroslavl",
+          "place": "Yaroslavl",
+          "label": "Yaroslavl",
+          "note": "Mary brings Andrew’s little boy to his bedside. Natasha has been nursing Andrew since Mytishchi. He dies here.",
+          "locator": "Book 12, ch. 14–16",
+          "refs": [0]
+        }
+      ],
+      "aliases": ["Prince Andrew Bolkonski"]
+    },
+    {
+      "name": "Pierre, 1812",
+      "tint": "#d19a1e",
+      "major": true,
+      "time": "Books 10–15 · August 1812–January 1813",
+      "note": "Pierre goes out to watch the battle. On his next journey west he is a prisoner, until the raid at Shamshevo.",
+      "refs": [0],
+      "stops": ["Moscow", "Mozhaysk", "Borodino", "Moscow", "Kaluga road", "Vyazma", "Shamshevo", "Orel", "Moscow"],
+      "visits": [
+        {
+          "id": "pierre/moscow",
+          "place": "Moscow",
+          "label": "Off to watch",
+          "note": "Pierre hears rumours of fighting. He leaves Moscow to see the army for himself.",
+          "locator": "Book 10, ch. 18–20",
+          "refs": [0]
+        },
+        {
+          "id": "pierre/mozhaysk",
+          "place": "Mozhaysk",
+          "label": "Mozhaysk",
+          "note": "Pierre leaves town on the morning of 25 August. He passes carts coming the other way with the wounded.",
+          "locator": "Book 10, ch. 20",
+          "refs": [0]
+        },
+        {
+          "id": "pierre/borodino",
+          "place": "Borodino",
+          "label": "At the battery",
+          "note": "Pierre in his white hat wanders among the gunners. They accept him as one of their own.",
+          "locator": "Book 10, ch. 31–32",
+          "refs": [0]
+        },
+        {
+          "id": "pierre/moscow-again",
+          "place": "Moscow",
+          "label": "Taken prisoner",
+          "note": "Pierre returns to Moscow and stays as the French enter. After rescuing a child from the fire he is arrested.",
+          "locator": "Book 11, ch. 8–10, 33–34",
+          "refs": [0]
+        },
+        {
+          "id": "pierre/kaluga-road",
+          "place": "Kaluga road",
+          "label": "Kaluga road",
+          "note": "The prisoners cross the Crimean bridge and reach the Kaluga road. The carts are so thick it takes over an hour to go a few hundred paces.",
+          "locator": "Book 13, ch. 14",
+          "refs": [0]
+        },
+        {
+          "id": "pierre/vyazma",
+          "place": "Vyazma",
+          "label": "Among the baggage carts",
+          "note": "Beyond Vyazma the French columns close together. Pierre and the other prisoners have to keep up.",
+          "locator": "Book 14, ch. 12–14",
+          "refs": [0]
+        },
+        {
+          "id": "pierre/shamshevo",
+          "place": "Shamshevo",
+          "label": "Shamshevo",
+          "note": "Petya dies in the raid that frees Pierre. We hear of the rescue twice, first with the riders and then with the prisoners. This spot west of Vyazma is a guess.",
+          "locator": "Book 14, ch. 3–11, 15",
+          "refs": [0]
+        },
+        {
+          "id": "pierre/orel",
+          "place": "Orel",
+          "label": "Orel",
+          "note": "Pierre means to go on to Kiev. On his third day here he falls ill and spends three months in bed.",
+          "locator": "Book 15, ch. 12–13",
+          "refs": [0]
+        },
+        {
+          "id": "pierre/moscow-return",
+          "place": "Moscow",
+          "label": "Back in Moscow",
+          "note": "Pierre comes back from Orel. In Mary’s house he recognizes Natasha only when she smiles.",
+          "locator": "Book 15, ch. 13–17",
+          "refs": [0]
+        }
+      ],
+      "aliases": ["Pierre Bezukhov"]
+    },
+    {
+      "name": "The Rostovs",
+      "tint": "#c2451b",
+      "major": true,
+      "time": "Books 11–12 · September–autumn 1812",
+      "note": "Natasha makes room for the wounded on the carts. Only later does she learn that Andrew is travelling with them.",
+      "refs": [0],
+      "stops": ["Moscow", "Mytishchi", "Troitsa", "Yaroslavl"],
+      "visits": [
+        {
+          "id": "rostovs/moscow",
+          "place": "Moscow",
+          "label": "The carts leave",
+          "note": "The yard of the Rostovs’ house fills with carts. Natasha insists that the family leave its things behind to carry the wounded.",
+          "locator": "Book 11, ch. 13–17",
+          "refs": [0]
+        },
+        {
+          "id": "rostovs/mytishchi",
+          "place": "Mytishchi",
+          "label": "Mytishchi",
+          "note": "The household watches the glow over Moscow. Natasha slips across the yard to Andrew’s hut and asks him to forgive her.",
+          "locator": "Book 11, ch. 30–32",
+          "refs": [0]
+        },
+        {
+          "id": "rostovs/troitsa",
+          "place": "Troitsa",
+          "label": "Troitsa",
+          "note": "The Rostovs stop a whole day at the monastery. Sonya writes to release Nicholas from his promise.",
+          "locator": "Book 12, ch. 7–8, 14",
+          "refs": [0]
+        },
+        {
+          "id": "rostovs/yaroslavl",
+          "place": "Yaroslavl",
+          "label": "Yaroslavl",
+          "note": "Mary brings Andrew’s little boy to his bedside. Natasha has been nursing Andrew since Mytishchi. He dies here.",
+          "locator": "Book 12, ch. 14–16",
+          "refs": [0]
+        }
+      ],
+      "members": []
+    },
+    {
+      "name": "Mary",
+      "tint": "#163f3b",
+      "major": true,
+      "time": "Books 10–12 · August–autumn 1812",
+      "note": "Mary takes her father as far as Bogucharovo. She goes on with her nephew and brings him to see his dying father in Yaroslavl.",
+      "refs": [0],
+      "stops": ["Bald Hills", "Bogucharovo", "Moscow", "Voronezh", "Yaroslavl"],
+      "visits": [
+        {
+          "id": "mary/bald-hills",
+          "place": "Bald Hills",
+          "label": "The old prince falls",
+          "note": "Mary sees her father carried from the avenue after a stroke. The next day they take him to Bogucharovo. In 1820 Mary and Nicholas live at Bald Hills with their children.",
+          "locator": "Book 10, ch. 8 · First Epilogue, ch. 9–16",
+          "refs": [0]
+        },
+        {
+          "id": "mary/bogucharovo",
+          "place": "Bogucharovo",
+          "label": "Bogucharovo",
+          "note": "Mary’s father dies here. The peasants refuse her the horses she needs to leave until Nicholas rides in. The house is about twenty-five miles from Bald Hills, but its direction is a guess.",
+          "locator": "Book 5, ch. 8, 11–12 · Book 10, ch. 8–14",
+          "refs": [0]
+        },
+        {
+          "id": "mary/moscow",
+          "place": "Moscow",
+          "label": "A letter from Andrew",
+          "note": "Mary finds her nephew and his tutor safe. Andrew has sent instructions for the journey to Voronezh.",
+          "locator": "Book 12, ch. 6",
+          "refs": [0]
+        },
+        {
+          "id": "mary/voronezh",
+          "place": "Voronezh",
+          "label": "Voronezh",
+          "note": "Nicholas comes to buy horses. At the governor’s party he learns that Mary is in town. They meet again at her aunt’s house.",
+          "locator": "Book 12, ch. 4–8",
+          "refs": [0]
+        },
+        {
+          "id": "mary/yaroslavl",
+          "place": "Yaroslavl",
+          "label": "Yaroslavl",
+          "note": "Mary brings Andrew’s little boy to his bedside. Natasha has been nursing Andrew since Mytishchi. He dies here.",
+          "locator": "Book 12, ch. 14–16",
+          "refs": [0]
+        }
+      ],
+      "aliases": ["Princess Mary Bolkonskaya"]
+    },
+    {
+      "name": "Nicholas",
+      "tint": "#2e9c86",
+      "major": true,
+      "time": "Books 9–12 · July–September 1812",
+      "note": "Nicholas is looking for hay when he first meets Mary. He is buying horses when they meet again.",
+      "refs": [0],
+      "stops": ["Ostrovna", "Bogucharovo", "Voronezh"],
+      "visits": [
+        {
+          "id": "nicholas/ostrovna",
+          "place": "Ostrovna",
+          "label": "Ostrovna",
+          "note": "Nicholas charges and takes a prisoner. He cannot forget the dimple in the frightened young officer’s chin.",
+          "locator": "Book 9, ch. 14–15",
+          "refs": [0]
+        },
+        {
+          "id": "nicholas/bogucharovo",
+          "place": "Bogucharovo",
+          "label": "An unexpected rescue",
+          "note": "Out foraging, Nicholas finds the peasants gathered against Mary. He makes them load her carts.",
+          "locator": "Book 10, ch. 13–14",
+          "refs": [0]
+        },
+        {
+          "id": "nicholas/voronezh",
+          "place": "Voronezh",
+          "label": "Voronezh",
+          "note": "Nicholas comes to buy horses. At the governor’s party he learns that Mary is in town. They meet again at her aunt’s house.",
+          "locator": "Book 12, ch. 4–8",
+          "refs": [0]
+        }
+      ],
+      "aliases": ["Nicholas Rostov"]
+    },
+    {
+      "name": "The campaign of 1805",
+      "time": "Books 2–3",
+      "note": "Andrew carries news to court while the army falls back. At Austerlitz he runs forward with the flag.",
+      "refs": [0],
+      "stops": ["Braunau", "Enns", "Krems", "Brünn", "Vienna", "Schön Grabern", "Olmütz", "Pratzen Heights"],
+      "visits": [
+        {
+          "id": "austria/braunau",
+          "place": "Braunau",
+          "label": "Braunau",
+          "note": "Kutuzov inspects a regiment after a long march. He wants the Austrian general to see the state of the men’s boots.",
+          "locator": "Book 2, ch. 1–3",
+          "refs": [0]
+        },
+        {
+          "id": "austria/enns",
+          "place": "Enns",
+          "label": "Enns",
+          "note": "The army crosses the river on 23 October. Nicholas goes back with the hussars to burn the bridge.",
+          "locator": "Book 2, ch. 6–8",
+          "refs": [0]
+        },
+        {
+          "id": "austria/krems",
+          "place": "Krems",
+          "label": "Krems",
+          "note": "The Russians make a stand on the Danube. Kutuzov sends Andrew to the Austrian court with news of the victory over Mortier.",
+          "locator": "Book 2, ch. 9",
+          "refs": [0]
+        },
+        {
+          "id": "austria/brunn",
+          "place": "Brünn",
+          "label": "Brünn",
+          "note": "Andrew brings his dispatch to court. The fall of Vienna overshadows his news.",
+          "locator": "Book 2, ch. 9–12",
+          "refs": [0]
+        },
+        {
+          "id": "austria/vienna",
+          "place": "Vienna",
+          "label": "Vienna",
+          "note": "The court has fled to Brünn. The French take the bridge at Vienna by trickery.",
+          "locator": "Book 2, ch. 9–12",
+          "refs": [0]
+        },
+        {
+          "id": "austria/schon-grabern",
+          "place": "Schön Grabern",
+          "label": "Schön Grabern",
+          "note": "Tushin’s battery sets fire to the village. Nicholas loses his horse and flees with an injured arm.",
+          "locator": "Book 2, ch. 15–21",
+          "refs": [0]
+        },
+        {
+          "id": "austria/olmutz",
+          "place": "Olmütz",
+          "label": "Olmütz",
+          "note": "The allied armies prepare for the emperors’ review. Nicholas can hardly contain his delight at seeing Alexander.",
+          "locator": "Book 3, ch. 7–8",
+          "refs": [0]
+        },
+        {
+          "id": "austria/pratzen-heights",
+          "place": "Pratzen Heights",
+          "label": "Pratzen Heights",
+          "note": "At Austerlitz Andrew takes up the flag and falls. From his back he sees the high grey sky and even Napoleon seems small.",
+          "locator": "Book 3, ch. 16–19",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "On the field of Borodino",
+      "time": "Book 10 · 24–26 August 1812",
+      "note": "Pierre rides out the day before the battle. Next morning the commanders watch from opposite sides of the field and Andrew falls between Semenovsk and the guns.",
+      "refs": [0],
+      "stops": [
+        "Gorki", "Borodino village", "The flèches", "Knyazkovo", "Shevardino", "Knoll Battery", "Semenovsk",
+        "Oatfield", "Dressing station"
+      ],
+      "visits": [
+        {
+          "id": "battle/gorki",
+          "place": "Gorki",
+          "label": "Gorki",
+          "note": "Kutuzov sits on a bench covered with a rug. He listens to the officers bringing reports from the line.",
+          "locator": "Book 10, ch. 35",
+          "refs": [0]
+        },
+        {
+          "id": "battle/borodino-village",
+          "place": "Borodino village",
+          "label": "Borodino village",
+          "note": "The Kolocha and Voyna meet at the village. A bridge over the Kolocha takes the highroad through the position.",
+          "locator": "Book 10, ch. 19–23",
+          "refs": [0]
+        },
+        {
+          "id": "battle/the-fleches",
+          "place": "The flèches",
+          "label": "The flèches",
+          "note": "Pierre finds men still digging these earthworks the day before the battle. Smoke hides the fighting from Napoleon.",
+          "locator": "Book 10, ch. 23, 33–35",
+          "refs": [0]
+        },
+        {
+          "id": "battle/knyazkovo",
+          "place": "Knyazkovo",
+          "label": "Knyazkovo",
+          "note": "Andrew lies in a broken shed the evening before the battle. Pierre comes to see him. The shed’s position is a guess.",
+          "locator": "Book 10, ch. 24–25",
+          "refs": [0]
+        },
+        {
+          "id": "battle/shevardino",
+          "place": "Shevardino",
+          "label": "Shevardino",
+          "note": "The French take the redoubt on 24 August. Two days later Napoleon sits on his campstool here, trying to see through the smoke.",
+          "locator": "Book 10, ch. 19, 26–29, 33, 38",
+          "refs": [0]
+        },
+        {
+          "id": "battle/knoll-battery",
+          "place": "Knoll Battery",
+          "label": "Knoll Battery",
+          "note": "Pierre in his white hat wanders among the gunners. They accept him as one of their own.",
+          "locator": "Book 10, ch. 31–32",
+          "refs": [0]
+        },
+        {
+          "id": "battle/semenovsk",
+          "place": "Semenovsk",
+          "label": "Semenovsk",
+          "note": "News reaches Kutuzov that the French have taken the village. Reports of the fighting keep changing.",
+          "locator": "Book 10, ch. 33–35",
+          "refs": [0]
+        },
+        {
+          "id": "battle/oatfield",
+          "place": "Oatfield",
+          "label": "Oatfield",
+          "note": "Andrew’s regiment waits in reserve between Semenovsk and the battery. A shell bursts beside him in the trampled oats.",
+          "locator": "Book 10, ch. 36",
+          "refs": [0]
+        },
+        {
+          "id": "battle/dressing-station",
+          "place": "Dressing station",
+          "label": "Dressing station",
+          "note": "Three tents stand at the edge of a birch wood. Andrew recognizes Anatole among the wounded. The site is a guess.",
+          "locator": "Book 10, ch. 36–37",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Moscow and the fire",
+      "time": "Books 8–11",
+      "note": "Pierre sees a comet over the city. Months later the council meets at Fili and the Rostovs load their carts.",
+      "refs": [0],
+      "stops": [
+        "Arbat Square", "Kremlin", "Poklonny Hill", "Fili", "Povarskaya", "Bazdeev’s house", "Dorogomilov gate",
+        "Dorogomilov bridge"
+      ],
+      "visits": [
+        {
+          "id": "moscow/arbat-square",
+          "place": "Arbat Square",
+          "label": "Arbat Square",
+          "note": "Pierre sees the comet of 1812 above the Prechistenka boulevard. The sight fills him with hope.",
+          "locator": "Book 8, ch. 22",
+          "refs": [0]
+        },
+        {
+          "id": "moscow/kremlin",
+          "place": "Kremlin",
+          "label": "Kremlin",
+          "note": "Petya pushes into the crowd to see Alexander. He nearly gets crushed.",
+          "locator": "Book 9, ch. 21",
+          "refs": [0]
+        },
+        {
+          "id": "moscow/poklonny-hill",
+          "place": "Poklonny Hill",
+          "label": "Poklonny Hill",
+          "note": "Kutuzov sits on a bench and faces the loss of Moscow. The next day Napoleon waits on the hill for the boyars.",
+          "locator": "Book 11, ch. 3, 19",
+          "refs": [0]
+        },
+        {
+          "id": "moscow/fili",
+          "place": "Fili",
+          "label": "Fili",
+          "note": "Malasha watches the council from the top of the stove in a peasant’s hut. Kutuzov orders the army to retreat.",
+          "locator": "Book 11, ch. 4",
+          "refs": [0]
+        },
+        {
+          "id": "moscow/povarskaya",
+          "place": "Povarskaya",
+          "label": "Povarskaya",
+          "note": "The yard of the Rostovs’ house fills with carts. Natasha insists that the family leave its things behind to carry the wounded.",
+          "locator": "Book 11, ch. 13–17",
+          "refs": [0]
+        },
+        {
+          "id": "moscow/bazdeev-s-house",
+          "place": "Bazdeev’s house",
+          "label": "Bazdeev’s house",
+          "note": "Pierre takes a cab to the Patriarch’s Ponds. At the house of Bazdeev’s widow he finds refuge in his old friend’s study.",
+          "locator": "Book 11, ch. 18, 27",
+          "refs": [0]
+        },
+        {
+          "id": "moscow/dorogomilov-gate",
+          "place": "Dorogomilov gate",
+          "label": "Dorogomilov gate",
+          "note": "Napoleon rides down from the hill. At the gate he stops again.",
+          "locator": "Book 11, ch. 19–20",
+          "refs": [0]
+        },
+        {
+          "id": "moscow/dorogomilov-bridge",
+          "place": "Dorogomilov bridge",
+          "label": "Dorogomilov bridge",
+          "note": "The city burns. By the bridge, the timber yards are ablaze.",
+          "locator": "Book 11, ch. 33",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Pierre in captivity",
+      "tint": "#d19a1e",
+      "time": "Books 12–13",
+      "note": "Pierre watches five prisoners die. Weeks later his captors march him out of the city.",
+      "refs": [0],
+      "stops": ["Virgin’s Field", "Convent", "Khamovniki church", "Crimean bridge", "Kaluga road exit"],
+      "visits": [
+        {
+          "id": "prisoners/virgin-s-field",
+          "place": "Virgin’s Field",
+          "label": "Virgin’s Field",
+          "note": "The French lead Pierre across the field. He faces questioning in a large house by the convent.",
+          "locator": "Book 12, ch. 10",
+          "refs": [0]
+        },
+        {
+          "id": "prisoners/convent",
+          "place": "Convent",
+          "label": "Convent",
+          "note": "The prisoners pass to the left of the convent. Pierre watches the French shoot five of them.",
+          "locator": "Book 12, ch. 10–11",
+          "refs": [0]
+        },
+        {
+          "id": "prisoners/khamovniki-church",
+          "place": "Khamovniki church",
+          "label": "Khamovniki church",
+          "note": "The column of prisoners stops beside a church in one of the few quarters the fire has spared. The church’s position is a guess.",
+          "locator": "Book 13, ch. 13–14",
+          "refs": [0]
+        },
+        {
+          "id": "prisoners/crimean-bridge",
+          "place": "Crimean bridge",
+          "label": "Crimean bridge",
+          "note": "The baggage train blocks the way. Pierre and the other prisoners inch across the Moskva.",
+          "locator": "Book 13, ch. 14",
+          "refs": [0]
+        },
+        {
+          "id": "prisoners/kaluga-road-exit",
+          "place": "Kaluga road exit",
+          "label": "Kaluga road exit",
+          "note": "Beyond the bridge the prisoners are squeezed between the carts. Once clear of the square they march quickly.",
+          "locator": "Book 13, ch. 14",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Before the invasion",
+      "time": "Books 1, 5–7",
+      "note": "The armies are far away when Pierre visits his estates. On his way to the Rostovs’, Andrew passes an oak he will hardly recognize in June.",
+      "refs": [0],
+      "stops": ["Petersburg", "Kiev estates", "Tilsit", "The oak", "Otradnoe", "The oak"],
+      "visits": [
+        {
+          "id": "peace/petersburg",
+          "place": "Petersburg",
+          "label": "Petersburg",
+          "note": "Anna Scherer gathers her guests in Petersburg. They talk about Napoleon before Andrew goes off to war.",
+          "locator": "Book 1, ch. 1–5",
+          "refs": [0]
+        },
+        {
+          "id": "peace/kiev-estates",
+          "place": "Kiev estates",
+          "label": "Kiev estates",
+          "note": "Pierre gathers his stewards in Kiev. He wants to free his serfs, but his stewards have other plans.",
+          "locator": "Book 5, ch. 10",
+          "refs": [0]
+        },
+        {
+          "id": "peace/tilsit",
+          "place": "Tilsit",
+          "label": "Tilsit",
+          "note": "Nicholas tries to help Denisov. He watches two emperors make friends of yesterday’s enemies.",
+          "locator": "Book 5, ch. 19–21",
+          "refs": [0]
+        },
+        {
+          "id": "peace/the-oak",
+          "place": "The oak",
+          "label": "The oak",
+          "note": "In spring Andrew finds the old oak bare among the birches. In June he hardly knows it under its new leaves. Its place on the Ryazan estate road is a guess.",
+          "locator": "Book 6, ch. 1, 3",
+          "refs": [0]
+        },
+        {
+          "id": "peace/otradnoe",
+          "place": "Otradnoe",
+          "label": "Otradnoe",
+          "note": "Andrew hears Natasha at the open window at night. Another autumn brings the wolf hunt and the visit to Uncle’s cottage. The spot near Ryazan is a guess.",
+          "locator": "Book 6, ch. 1–3 · Book 7, ch. 3–7",
+          "refs": [0]
+        },
+        {
+          "id": "peace/the-oak-again",
+          "place": "The oak",
+          "label": "June",
+          "note": "Andrew looks for the oak he remembers. The tree he admires for its young leaves turns out to be the same one.",
+          "locator": "Book 6, ch. 3",
+          "refs": [0]
+        }
+      ]
+    }
+  ]
+}

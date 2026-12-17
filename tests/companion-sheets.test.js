@@ -19,7 +19,7 @@ test("a companion sheet stays out of the taxonomy, and every volume on it opens 
     "two-cities", "middlemarch", "baker-street", "great-expectations",
     "satis-house", "the-last-man", "frankenstein", "frankenstein-pursuit",
     "wuthering-heights", "anna-karenina", "brothers-karamazov", "crime-and-punishment",
-    "dead-souls", "betrothed",
+    "dead-souls", "betrothed", "war-and-peace-roads",
   ]);
   const roots = new Set(require("../data/taxonomy.json").collections.map(c => c.title));
   for (const w of companions) {
@@ -212,4 +212,13 @@ test("Victor’s pursuit leads the other routes to the ice", () => {
   const [book] = companions.find(w => w.id === "frankenstein-pursuit").books;
   assert.deepEqual(book.routes.filter(r => r.major).map(r => r.name),
     ["Victor’s pursuit"]);
+});
+
+test("the roads of 1812 keep the colours of War and home", () => {
+  const [book] = companions.find(w => w.id === "war-and-peace-roads").books;
+  const tint = name => book.routes.find(r => r.name === name).tint;
+  assert.deepEqual(["Nicholas", "Andrew, 1812", "Pierre, 1812", "The Rostovs", "Mary"].map(tint),
+    ["#2e9c86", "#2b5fae", "#d19a1e", "#c2451b", "#163f3b"]);
+  assert.equal(tint("Pierre in captivity"), tint("Pierre, 1812"));
+  assert.equal(book.routes.filter(r => r.major).length, 7);
 });

@@ -40,6 +40,7 @@ A [companion sheet](maps.md#one-map) belongs to a group of works, outside the re
 * [Voices within Voices](../data/frankenstein/map.json) follows the storytellers in the 1831 *Frankenstein* by word count and gives the corresponding 1818 chapters for the Creature’s tale. [The Pursuit to the Ice](../data/frankenstein-pursuit/map.json) traces Victor’s chase and Walton’s voyage. The map uses [Natural Earth](https://www.naturalearthdata.com/downloads/50m-physical-vectors/) coasts and rivers in the public domain and town positions rounded and projected from [GeoNames](https://download.geonames.org/export/dump/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 * [Wuthering Heights](../data/wuthering-heights/map.json) pairs the two Catherines with the names on the window ledge and follows Heathcliff’s claims to both houses.
 * [The Line](../data/anna-karenina/map.json) opens Anna Karenina’s night train between Moscow and Petersburg, with the rooms of the two cities above the rails and Levin’s mowers below.
+* [The roads of 1812](../data/war-and-peace-roads/map.json) follows the families of *War and Peace* along the roads the two armies take, with larger views of Moscow and Borodino and a map of the 1805 campaign. Rivers and coast from [Natural Earth](https://www.naturalearthdata.com/), towns and landmarks from [GeoNames](https://www.geonames.org/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 ## Research data
 

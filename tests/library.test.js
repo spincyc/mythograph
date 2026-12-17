@@ -157,6 +157,15 @@ test("--work builds one work with what was drawn for it, and refuses a work with
   const play = select("hamlet");
   assert.ok(!play.worlds.length && !play.bible && !play.tours);
   assert.deepEqual(Object.keys(play.offered.studies), ["hamlet"]);
+  // In single-work builds these works keep their existing figures alongside the new maps.
+  for (const [id, figure, sheet] of [
+    ["war-and-peace", "war-and-peace", "war-and-peace-roads"],
+  ]) {
+    const work = select(id);
+    assert.deepEqual(work.worlds.map(w => w.id), [sheet], id);
+    assert.deepEqual(work.offered.entries.map(e => e.id), [figure], id);
+    assert.ok(work.offered.figures[figure].works[id], id);
+  }
   const season = select("the-wire-season-3");
   assert.deepEqual(season.offered.entries.map(e => e.id), ["the-wire"]);
   assert.throws(() => select("tale-of-genji"), /Nothing is drawn for tale-of-genji/);

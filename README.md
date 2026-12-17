@@ -64,9 +64,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **77 literary and screen collections** contain **250 sheets** with 1,626 named regions and zones. Explore the 97 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 67 analytical diagrams](docs/representations.md).
+The **78 literary and screen collections** contain **251 sheets** with 1,631 named regions and zones. Explore the 98 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 67 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **335 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 737 local records, including 407 geographical selections, 300 timeline selections, 28 genealogy guides and 2 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **336 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 738 local records, including 408 geographical selections, 300 timeline selections, 28 genealogy guides and 2 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -167,7 +167,8 @@ The atlas sheets contain **335 distinct selections** across books, parts, season
 | [Crime and Punishment · Seven Hundred and Thirty Steps](data/crime-and-punishment/map.json) | Urban Survey (1860s) | 1 | 4 | 8 | 0 | 0 | 39 |
 | [Dead Souls · The Road out of N.](data/dead-souls/map.json) | Elevation | 1 | 8 | 4 | 0 | 0 | 39 |
 | [The Betrothed · Two roads from the lake](data/betrothed/map.json) | Land | 1 | 6 | 8 | 0 | 0 | 45 |
-| **Total** |  | **407** | **929** | **8,710** | **1,549** | **1,877** | **29,208** |
+| [War and Peace · The roads of 1812](data/war-and-peace-roads/map.json) | Land | 1 | 5 | 12 | 3 | 0 | 54 |
+| **Total** |  | **408** | **934** | **8,722** | **1,552** | **1,877** | **29,262** |
 
 <!-- /guide -->
 
