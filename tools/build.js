@@ -1198,11 +1198,12 @@ function deduplicateModel(data, comparisons) {
 
 // Compact v4 search index: string table, entity rows, grouped visits and optional person aliases.
 // p: [worldIdx, nodeNameIdx, ...otherNameIndices]
-// entityRows: [worldIdx, labelIdx or consecutive label indices, typeCode, bookIdx?]
+// entityRows: [worldIdx, label or consecutive labels, typeCode, bookIdx?]
+// A label or stop is a table index, or a literal string when it occurs once.
 //   typeCode: 0=Map, 1=Collection, 2=Region, 3=Book (bookTitle=label),
 //             4=Traveler (routeName=label), 5=Group (routeName=label), 7=Landmark, 8=Detail,
 //             9=Figure, 10=Event, 11=Diagram Stop
-// groupedVisits: one array of stop indices per route in entity order, including empty routes.
+// groupedVisits: one array of stops per route in entity order, including empty routes.
 // c: [atlas id, title, index into d (domains), question]. No witnesses in the search payload.
 function buildCompactSearch(worlds, comparisons, tours) {
   const entries = [];
@@ -1255,13 +1256,19 @@ function buildCompactSearch(worlds, comparisons, tours) {
       }
     }
   }
-  // Frequency-sort string table deterministically so frequent references use 1-2 digit indices.
-  const sorted = [...entries].sort((a, b) => b.count - a.count || a.order - b.order);
-  const remap = new Int32Array(entries.length);
-  const t = new Array(sorted.length);
-  for (let i = 0; i < sorted.length; i++) {
-    t[i] = sorted[i].s;
-    remap[sorted[i].order] = i;
+  // A one-use name costs more in the table than in its row. Keep book
+  // and alias references numeric, since other rows look them up by ID.
+  const referenced = new Set();
+  for (const [, , , book] of rawR) if (book !== undefined) referenced.add(book);
+  for (const [, ...names] of [...people, ...aliasesByRoute]) {
+    for (const name of names) referenced.add(name);
+  }
+  const remap = entries.map(e => e.s);
+  const t = [];
+  for (const entry of entries.sort((a, b) => b.count - a.count || a.order - b.order)) {
+    if (entry.count === 1 && !referenced.has(entry.order)) continue;
+    remap[entry.order] = t.length;
+    t.push(entry.s);
   }
   // Keep the ranking tie-break (encounter order) while sharing the sheet,
   // kind and book across consecutive labels. A route already carries every

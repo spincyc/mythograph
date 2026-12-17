@@ -91,6 +91,8 @@
         if (raw && !Array.isArray(raw) && (raw.v === 3 || raw.v === 4) && Array.isArray(raw.t) && Array.isArray(raw.r)) {
           const table = raw.t;
           const folded = table.map(fold);
+          const nameOf = ref => typeof ref === "string" ? ref : table[ref] ?? "";
+          const termOf = ref => typeof ref === "string" ? fold(ref) : folded[ref] ?? "";
           const visits = [];
           let routeIndex = 0;
           for (const [wRef, labels, typeCode, book] of raw.r) {
@@ -100,13 +102,13 @@
             for (const lIdx of Array.isArray(labels) ? labels : [labels]) {
               const stops = route && raw.v === 4 ? raw.g[routeIndex++] : [];
               if (!item) continue;
-              const label = table[lIdx] ?? "";
+              const label = nameOf(lIdx);
               const bookTitle = typeCode === 3 ? label : book >= 0 && book != null ? table[book] : null;
               const routeName = route ? label : null;
-              idx.push({ item, label, type, bookTitle, routeName, stop: null, term: folded[lIdx] ?? "" });
+              idx.push({ item, label, type, bookTitle, routeName, stop: null, term: termOf(lIdx) });
               for (const sIdx of stops) {
-                const stop = table[sIdx] ?? "";
-                visits.push({ item, label: stop, type: "Visit", bookTitle, routeName, stop, term: folded[sIdx] ?? "" });
+                const stop = nameOf(sIdx);
+                visits.push({ item, label: stop, type: "Visit", bookTitle, routeName, stop, term: termOf(sIdx) });
               }
             }
           }

@@ -8,6 +8,22 @@ const { buildCompactSearch, companions } = require("../tools/build");
 // Exercise the reader's own folding, v4 decoder, ranking and first-page rendering.
 // Stub the network and the finder controls.
 const { worlds } = compile();
+test("single-use names stay literal while repeated stops, book and alias references share the table", () => {
+  const item = { name: "Bay", title: "Bay", geography: {}, places: { regions: {}, settlements: {} }, books: [
+    { title: "Crossing", routes: [
+      { name: "Guide", aliases: ["Pilot"], stops: ["Hill", "0"] },
+      { name: "Return", stops: ["Hill", "Gate"] },
+    ] },
+  ] };
+  const { t, r, g, a } = buildCompactSearch([item]);
+  const hill = t.indexOf("Hill");
+  assert.ok(hill >= 0);
+  assert.deepEqual(g, [[hill, "0"], [hill, "Gate"]]);
+  assert.equal(t.includes("Gate"), false);
+  assert.deepEqual(r.at(-1), [0, [t.indexOf("Guide"), "Return"], 4, t.indexOf("Crossing")]);
+  assert.deepEqual(a[0].slice(1).map(i => t[i]), ["Crossing", "Guide", "Pilot"]);
+});
+
 const comparisons = require("../data/comparisons.json");
 const index = buildCompactSearch(worlds, comparisons);
 assert.equal(index.v, 4);
