@@ -73,6 +73,11 @@ test("every library plate is complete, repeatable and within the budget for its 
     for (const [, ref] of svg.matchAll(/(?:href="#|url\(#)([\w-]+)/g)) {
       assert.ok(ids.includes(ref), world.id + " missing thumbnail reference " + ref);
     }
+    const paint = [...svg.matchAll(/ class="(paint[0-9a-z]+)"/g)].map(m => m[1]);
+    const rules = [...svg.matchAll(/\.(paint[0-9a-z]+)\{([^}]+)\}/g)];
+    assert.deepEqual(new Set(paint), new Set(rules.map(m => m[1])), world.id);
+    for (const [, , declarations] of rules) assert.doesNotMatch(declarations, /font-size|letter-spacing/);
+    if (world.id === "poe") assert.ok(paint.length > 1000 && rules.length < paint.length / 2);
     const bytes = Buffer.byteLength(svg, "utf8");
     const { chart } = world.geography;
     if (!(largest[chart]?.bytes > bytes)) largest[chart] = { id: world.id, bytes };

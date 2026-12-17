@@ -640,6 +640,37 @@ function compactLand(svg) {
     .replace(/(<use href="#c" [^>]+) stroke-linejoin="round"/g, "$1");
 }
 
+// A cutaway can repeat the same paint on thousands of small marks. Share
+// the paint declarations in the thumbnail only. Leave lengths that need
+// units in CSS (such as font-size) and all geometry in SVG. The land
+// renderer already compacts its own layers, some with their own CSS.
+function compactPaint(svg) {
+  const marks = /<(?:circle|ellipse|path|rect|polyline|polygon|line|text|g) [^>]*>/g;
+  const paint = / (fill(?:-opacity|-rule)?|opacity|stroke(?:-opacity|-width|-linejoin|-linecap|-dasharray)?|text-anchor)="([a-zA-Z0-9, .#-]+)"/g;
+  const attributes = tag => / (?:class|style)=/.test(tag) ? "" : tag.match(paint)?.join("");
+  const counts = new Map();
+  for (const [tag] of svg.matchAll(marks)) {
+    const attrs = attributes(tag);
+    if (attrs) counts.set(attrs, (counts.get(attrs) || 0) + 1);
+  }
+  const classes = new Map();
+  let css = "";
+  for (const [attrs, n] of counts) {
+    if (n < 2) continue;
+    const name = "paint" + classes.size.toString(36);
+    const rule = "." + name + "{" + attrs.replace(paint, "$1:$2;") + "}";
+    const ref = ' class="' + name + '"';
+    if (n * (attrs.length - ref.length) <= rule.length) continue;
+    classes.set(attrs, ref);
+    css += rule;
+  }
+  if (!css) return svg;
+  return svg.replace(marks, tag => {
+    const ref = classes.get(attributes(tag));
+    return ref ? tag.replace(paint, "").replace(/^<[a-z]+/, "$&" + ref) : tag;
+  }).replace("</style>", css + "</style>");
+}
+
 // Library plates share one shape. Grow the published crop to fit it, and trim
 // only where the sheet itself runs out.
 function previewBox(world) {
@@ -682,8 +713,9 @@ function renderThumbSVG(world) {
   if (chart === "land") labels = labels.replace(/<use [^>]*\/>/g, "");
   // Images cannot reach the page's font. Match its x-height in whatever serif
   // the system has, or its wider letters would overrun the frames.
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(" ")}" preserveAspectRatio="xMidYMid slice">` +
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(" ")}" preserveAspectRatio="xMidYMid slice">` +
     `<style>text{font-size-adjust:.4}</style>${body}${labels}</svg>`;
+  return chart === "land" ? svg : compactPaint(svg);
 }
 
 // Figures are drawn from their data like the sheets. Studies and the Bible
