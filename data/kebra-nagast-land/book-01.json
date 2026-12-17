@@ -1,0 +1,128 @@
+{
+  "title": "Kebra Nagast",
+  "sources": [
+    "https://sacred.plzhalp.us/afr/kn/kn042.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn043.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn044.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn047.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn056.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn060.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn061.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn064.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn066.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn067.htm",
+    "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+    "https://pleiades.stoa.org/places/687902"
+  ],
+  "limits": "Budge, chapters 34–59. The city points give geographical bearings only. The camp by the Takkazî, the border at Mesrîn and the meeting with the envoy remain unplaced. Neither account fixes a historical route.",
+  "routes": [
+    {
+      "name": "Bayna Leḥkem",
+      "time": "Chs. 34–53",
+      "note": "At Gâzâ some think the visitor is Solomon. On the return he bears the name of Solomon’s father. The two curves separate the directions of travel.",
+      "visits": [
+        {
+          "id": "son/likeness",
+          "place": "Gâzâ",
+          "label": "Which king?",
+          "locator": "Ch. 34",
+          "refs": [0, 11],
+          "note": "The youth looks so much like Solomon that people send riders to Jerusalem to see if the king is there.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=likeness", "label": "The dispute" }
+          ]
+        },
+        {
+          "id": "son/cloth",
+          "place": "Jerusalem",
+          "label": "A gift for David",
+          "locator": "Chs. 35, 36, 39, 48, 52",
+          "refs": [1, 2, 3, 4, 5, 10],
+          "note": "The commander meets Bayna Leḥkem. Solomon recognises his son. Anointed as David, he leaves with a covering while Azâryâs keeps the greater gift secret.",
+          "links": [
+            { "hash": "#kebra-nagast?item=gift", "label": "What David receives" },
+            { "hash": "#kebra-nagast-timeline?event=anoint", "label": "A king’s name" }
+          ]
+        },
+        {
+          "id": "son/halt",
+          "place": "Gâzâ",
+          "label": "The wagons halt",
+          "locator": "Chs. 52, 53",
+          "refs": [5, 6, 11],
+          "note": "Michael leads the wagons. From this halt the story gives them one day to Mesrîn. Only by the Takkazî does David learn what travels with him.",
+          "links": [
+            { "hash": "#kebra-nagast?item=camp", "label": "The disclosure" },
+            { "hash": "#kebra-nagast-timeline?event=border", "label": "The day to Mesrîn" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Gâzâ", "Jerusalem", "Gâzâ"],
+      "refs": [0, 11, 1, 2, 3, 4, 5, 10, 6],
+      "aliases": ["David", "Menyelek"]
+    },
+    {
+      "name": "Solomon",
+      "time": "Chs. 56–58",
+      "note": "After Zadok’s discovery Solomon follows the road his son took. At Gâzâ he asks a question the people cannot answer.",
+      "visits": [
+        {
+          "id": "king/discovery",
+          "place": "Jerusalem",
+          "label": "Zadok returns",
+          "locator": "Chs. 56, 58",
+          "refs": [7, 8, 10],
+          "note": "The priest reports what he did with the coverings. Sent back to check, he finds wood. Solomon sets out in pursuit.",
+          "links": [
+            { "hash": "#kebra-nagast?item=zadok", "label": "The priest looks" }
+          ]
+        },
+        {
+          "id": "king/witnesses",
+          "place": "Gâzâ",
+          "label": "Wagons in the air",
+          "locator": "Ch. 58",
+          "refs": [8, 11],
+          "note": "The people say David left three days ago. They can describe how the wagons moved. Asked if Zion went with them, they say they saw nothing.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=witnesses", "label": "What they tell Solomon" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Jerusalem", "Gâzâ"],
+      "refs": [7, 8, 10, 11]
+    },
+    {
+      "name": "Pharaoh’s envoy",
+      "time": "Ch. 59",
+      "note": "After leaving Gâzâ Solomon meets an envoy. Only the envoy’s reported journey appears in Egypt. The meeting place remains unnamed.",
+      "visits": [
+        {
+          "id": "envoy/start",
+          "place": "Alexandria",
+          "label": "A gift from Pharaoh",
+          "locator": "Ch. 59",
+          "refs": [9, 10],
+          "note": "The messenger tells Solomon that Pharaoh sent him from Alexandria. He begins his story here.",
+          "links": []
+        },
+        {
+          "id": "envoy/encounter",
+          "place": "Kâhĕrâ",
+          "label": "The wagons arrive",
+          "locator": "Ch. 59",
+          "refs": [9, 10],
+          "note": "Budge gives Cairo for Kâhĕrâ. The envoy says he and the Ethiopians arrived together. He reports the priests’ explanation of the broken idols. Zion was with the travellers.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=envoy", "label": "The envoy’s story" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Alexandria", "Kâhĕrâ"],
+      "refs": [9, 10]
+    }
+  ]
+}

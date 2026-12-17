@@ -1,0 +1,107 @@
+{
+  "title": "The Canterbury Tales",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/22120/pg22120.txt",
+    "https://chaucer.fas.harvard.edu/fragments-or-groups-tales",
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson",
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson",
+    "https://www.geonames.org/2651349/",
+    "https://www.geonames.org/2647937/",
+    "https://www.geonames.org/2639268/",
+    "https://www.geonames.org/2637802/",
+    "https://www.geonames.org/7294902/",
+    "https://www.geonames.org/2653877/"
+  ],
+  "limits": "The Tabard and the watering place stand in a schematic scene. The modern towns above give bearings. The road itself, Bob-up-and-down and the last unnamed village remain unplaced. At I 1–51 the party still has a tale to hear. No arrival at Canterbury follows.",
+  "routes": [
+    {
+      "name": "Pilgrims",
+      "major": true,
+      "stops": [
+        "Southwark · Tabard", "St Thomas’s watering", "Deptford", "Greenwich", "Sittingbourne", "Rochester",
+        "Boughton under Blean"
+      ],
+      "visits": [
+        {
+          "id": "pilgrims/meet",
+          "place": "Southwark · Tabard",
+          "label": "A supper on return",
+          "note": "The narrator joins the pilgrims at the Tabard in Southwark. Canterbury lies ahead. Supper here is the proposed prize, and it depends on their return.",
+          "locator": "A 19–34, 790–805",
+          "refs": [0],
+          "links": [
+            { "label": "Open the telling", "hash": "#canterbury-tales-timeline?event=meet" }
+          ]
+        },
+        {
+          "id": "pilgrims/lot",
+          "place": "St Thomas’s watering",
+          "label": "The first draw",
+          "note": "At dawn the company rides to St Thomas’s watering. The Host halts his horse to call for lots. The Knight draws first place.",
+          "locator": "A 822–855",
+          "refs": [0],
+          "links": [
+            { "label": "Open the telling", "hash": "#canterbury-tales-timeline?event=lot" }
+          ]
+        },
+        {
+          "id": "pilgrims/prime",
+          "place": "Deptford",
+          "label": "One prompt, two sights",
+          "note": "The Host wants the Reeve to begin. He calls attention to Deptford and to the time of day.",
+          "locator": "A 3905–3908",
+          "refs": [0, 4],
+          "links": [
+            { "label": "Open the telling", "hash": "#canterbury-tales-timeline?event=prime" }
+          ]
+        },
+        {
+          "id": "pilgrims/view",
+          "place": "Greenwich",
+          "label": "The second name",
+          "note": "Greenwich follows in the very next line of the same speech. The Reeve will answer a tale against carpenters with one against millers.",
+          "locator": "A 3905–3917",
+          "refs": [0, 5],
+          "links": [
+            { "label": "Open the telling", "hash": "#canterbury-tales-timeline?event=prime" }
+          ]
+        },
+        {
+          "id": "pilgrims/quarrel",
+          "place": "Sittingbourne",
+          "label": "A deadline ahead",
+          "note": "Before he reaches Sittingbourne the Summoner will make the Friar sorry. That threat comes before the Rochester cue in fragment order and after it in Skeat. Neither sequence demands a ride back.",
+          "locator": "D 840–853",
+          "refs": [0, 7, 1],
+          "links": [
+            { "label": "Open the telling", "hash": "#canterbury-tales-timeline?event=quarrel" }
+          ]
+        },
+        {
+          "id": "pilgrims/near",
+          "place": "Rochester",
+          "label": "A town close by",
+          "note": "The Host urges the Monk to ride on and tell a tale. Rochester is close by. The party need never halt there.",
+          "locator": "B 3114–3117",
+          "refs": [0, 6],
+          "links": [
+            { "label": "Open the telling", "hash": "#canterbury-tales-timeline?event=near" }
+          ]
+        },
+        {
+          "id": "pilgrims/join",
+          "place": "Boughton under Blean",
+          "label": "Two riders catch up",
+          "note": "At Boughton under Blean the Canon and his Yeoman overtake the pilgrims. The company has ridden less than five miles since the end of Cecilia’s story. The Canon later flees. His Yeoman stays to talk.",
+          "locator": "G 554–592, 694–726",
+          "refs": [0, 8],
+          "links": [
+            { "label": "Open the telling", "hash": "#canterbury-tales-timeline?event=join" }
+          ]
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "note": "A 19–34 and 790–855 give the meeting, departure and draw. Follow the later names as they occur in fragment order through G 554–592. Two sightings share a single speech. The threat at D 847 leaves Sittingbourne ahead."
+    }
+  ]
+}
