@@ -242,6 +242,16 @@ def check(browser, source, width):
         get('[data-book-pick="1"]').click()
         get('[data-map-id="name-of-the-rose-timeline"]').first.click()
         assert "Cipher" in page.evaluate("_MR.selectedBooks[0].title")
+        if width <= 720:
+            # Zoom moves to the top while the explorer is open.
+            if get("#drawerToggle").is_visible():
+                get("#drawerToggle").click()
+            get("#reset").click()
+            page.wait_for_function("""() => {
+                const sheetTop = _MR.y + _MR.frame[1] * _MR.scale;
+                const controls = document.querySelector(".zoom").getBoundingClientRect();
+                return sheetTop + document.querySelector("#viewport").getBoundingClientRect().top >= controls.bottom;
+            }""")
         get('#mapTabs [data-map-id="name-of-the-rose"]').click()
         assert "Severinus" in page.evaluate("_MR.selectedBooks[0].title")
         assert not errors, errors

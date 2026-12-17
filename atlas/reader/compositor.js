@@ -928,7 +928,7 @@
     // On phones the open drawer puts the zoom control at the top. With
     // the drawer closed, keep route badges below the Explorer button.
     const toggle = $("drawerToggle");
-    let topInset = mobileDrawerH && MR.hasFamilyTours() ? $("percent").parentElement.offsetHeight :
+    let topInset = mobileDrawerH ? $("percent").parentElement.offsetHeight :
       window.innerWidth <= 720 && dockHeight && toggle && !toggle.hidden ? toggle.offsetTop + toggle.offsetHeight : 0;
     const pad = MR.viewW < 620 ? 10 : 24;
     let availW = Math.max(120, MR.viewW - leftInset - 2 * pad);
