@@ -1,6 +1,50 @@
-// Command-palette search with v2 compact index support, O(N) 6-tier bucketing, and debounced race-safe queries.
+// Reader navigation, compact search indexes and the command palette.
 ((MR) => {
   const { trips, esc, $, fold } = MR;
+
+  // The explorer and header use the same loaded shelf and selection path.
+  // Keep the buttons mounted when moving within a shelf to retain focus.
+  const chartNames = { timeline: "Timeline", genealogy: "Genealogy", diagram: "Diagram" };
+  let displayedShelf;
+  MR.renderCompanions = function renderCompanions() {
+    const group = $("companions");
+    const shelf = MR.shelfItems;
+    group.hidden = shelf.length < 2;
+    if (group.hidden) return;
+    if (shelf !== displayedShelf) {
+      displayedShelf = shelf;
+      const labels = shelf.map(w => chartNames[MR.chartKeyFor(w)] || "Map");
+      const buttons = shelf.map((w, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        const kind = labels[index];
+        const number = labels.slice(0, index + 1).filter(label => label === kind).length;
+        const repeated = labels[index - 1] === kind;
+        const suffix = labels.indexOf(kind) === labels.lastIndexOf(kind) ? "" : " " + number;
+        button.innerHTML = (repeated ? `<span class="repeat-kind">${kind}</span>` : kind) + suffix;
+        button.title = MR.shortMapLabel(w);
+        button.setAttribute("aria-label", kind + suffix + " · " + button.title);
+        button.dataset.mapId = w.id;
+        button.onclick = () => {
+          if (w.id !== MR.data.id) MR.selectCompanion(w);
+        };
+        return button;
+      });
+      group.replaceChildren(...buttons);
+      group.onkeydown = e => {
+        const i = buttons.indexOf(e.target);
+        const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step || i < 0) return;
+        e.preventDefault();
+        buttons[(i + step + buttons.length) % buttons.length].focus();
+      };
+    }
+    for (const button of group.children) {
+      const selected = button.dataset.mapId === MR.data.id;
+      button.setAttribute("aria-pressed", String(selected));
+      if (selected) button.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  };
 
   const SEARCH_TYPE_CODES = [
     "Map",
@@ -17,7 +61,10 @@
     "Entry",
   ];
 
-  let comparisons = [];
+  let comparisons = [], tours = [];
+  function tourHit(tourId, title, theme) {
+    return { type: "Tour", tourId, label: title, item: { name: theme }, term: fold(title), theme: fold(theme) };
+  }
   function comparisonHit(id, title, domain, question) {
     return {
       type: "Comparison", compareId: id, label: title, item: { name: domain },
@@ -32,12 +79,14 @@
     MR.searchIndexPromise = (async () => {
       const idx = [];
       comparisons = [];
+      tours = [];
       const { atlasData, worlds, worldsById } = MR;
 
       if (atlasData._searchUrl) {
         const resp = await fetch(atlasData._searchUrl);
         if (!resp.ok) throw new Error("Failed to load search index (HTTP " + resp.status + ")");
         const raw = await resp.json();
+        if (raw._gzip) await MR.unpack(raw);
 
         if (raw && !Array.isArray(raw) && raw.v === 3 && Array.isArray(raw.t) && Array.isArray(raw.r)) {
           const table = raw.t;
@@ -73,6 +122,7 @@
           if (raw.c && raw.d) {
             comparisons = raw.c.map(([id, title, d, question]) => comparisonHit(id, title, raw.d[d], question));
           }
+          if (raw.tours) tours = raw.tours.map(row => tourHit(...row));
           const groups = Array.isArray(raw.g) ? raw.g : [];
           for (let i = 0; i < groups.length; i++) {
             const gRow = groups[i];
@@ -137,6 +187,10 @@
         const { atlases } = await MR.loadComparisons();
         comparisons = atlases.map(({ id, title, domain, question }) => comparisonHit(id, title, domain, question));
       }
+      const inlineTours = $("tours-data");
+      if (inlineTours) {
+        tours = JSON.parse(inlineTours.textContent).tours.map(({ id, title, theme }) => tourHit(id, title, theme));
+      }
       // Standalone offline build: derive index directly from loaded worlds
       const add = (item, label, type, b = null, r = null, stop = null) =>
         idx.push({ item, label, type, b, r, stop, term: fold(label) });
@@ -188,14 +242,20 @@
     return MR.searchIndexPromise;
   }
 
-  async function search(token) {
-    const myToken = token !== undefined ? token : ++MR.searchToken;
+  let pendingSearch;
+  function search(token = ++MR.searchToken) {
+    pendingSearch = rankMatches(token);
+    return pendingSearch;
+  }
+
+  async function rankMatches(myToken) {
     let idx;
     try {
       idx = await ensureSearchIndex();
     } catch (err) {
       if (myToken !== MR.searchToken) return;
       console.error(err);
+      MR.searchMatches = [];
       $("matches").classList.remove("is-searching");
       $("matches").innerHTML = '<p class="roster-empty">Could not load search index. Check connection and try again.</p>';
       return;
@@ -206,15 +266,22 @@
     const scopeTitle = MR.searchFilterTitle;
 
     if (!q) {
-      const out = [];
+      // A short set of starting points from each available section.
+      const works = [], people = [], places = [];
       for (let i = 0; i < idx.length; i++) {
         const hit = idx[i];
         if (scopeTitle && hit.item.title !== scopeTitle) continue;
-        if (hit.type === "Book" || (!hit.item.books?.length && !hit.item._bookCount && hit.type === "Map")) {
-          out.push(hit);
+        const work = hit.type === "Book" || (!hit.item.books?.length && !hit.item._bookCount && hit.type === "Map");
+        if (scopeTitle) {
+          if (work) works.push(hit);
+          continue;
         }
+        if (work && works.length < 3 && !works.some(w => w.item.title === hit.item.title)) works.push(hit);
+        if (people.length < 2 && (hit.type === "Person" || hit.type === "Traveler")) people.push(hit);
+        if (places.length < 2 && (hit.type === "Landmark" || hit.type === "Region")) places.push(hit);
+        if (!scopeTitle && works.length >= 3 && people.length >= 2 && places.length >= 2) break;
       }
-      MR.searchMatches = out;
+      MR.searchMatches = scopeTitle ? works : [...works, ...people, ...places, ...tours.slice(0, 2), ...comparisons.slice(0, 2)];
     } else {
       // O(N) 6-tier score bucketing (exact, prefix, substring × non-visit/visit) — zero O(M log M) sort!
       const identities = [];
@@ -378,35 +445,65 @@
       MR.searchMatches.splice(6, 0, ...related);
       MR.searchMatches.splice(MR.searchMatches[0]?.type === "Person" ? 1 : 0, 0, ...exact);
     }
+    if (!scopeTitle && q.length > 1 && tours.length) {
+      const exact = [], related = [];
+      for (const hit of tours) {
+        if (hit.term === q) exact.push(hit);
+        else if (hit.term.includes(q) || hit.theme.includes(q) || fold(hit.tourId) === q ||
+            ["tour", "tours", "guided tours"].includes(q)) related.push(hit);
+      }
+      MR.searchMatches.splice(6, 0, ...related);
+      MR.searchMatches.unshift(...exact);
+    }
     $("matches").classList.remove("is-searching");
     listMatches(0);
   }
 
+  function sectionFor(hit) {
+    if (hit.type === "Tour") return "Tours";
+    if (hit.type === "Comparison") return "Comparisons";
+    if (hit.track || ["Person", "Traveler", "Group"].includes(hit.type)) return "People & Groups";
+    if (["Visit", "Region", "Landmark", "Detail"].includes(hit.type)) return "Places";
+    return "Works";
+  }
+
+  const PAGE_SIZE = 40;
+  let pageStart = 0;
   function listMatches(start) {
     MR.searchKbIndex = 0;
+    pageStart = start;
     const matches = MR.searchMatches;
-    const end = start + 40;
-    $("matches").innerHTML =
-      matches
-        .slice(start, end)
-        .map(({ item, label, type, b, r, bookTitle, routeName, stop, matchedName }, i) => {
-          const bName = b?.title || bookTitle;
-          const rName = r?.name || routeName;
-          const context = [matchedName, stop ? rName : null, bName && type !== "Book" ? bName : null, item.name]
-            .filter(Boolean)
-            .join(" · ");
-          return `<button type="button" class="search-hit${i === 0 ? " kb-active" : ""}" data-hit="${start + i}">
-            <div><strong>${esc(label)}</strong>${context ? `<small>${esc(context)}</small>` : ""}</div>
-            <span class="hit-kind">${esc(type)}</span>
-          </button>`;
-        })
-        .join("") || '<p class="roster-empty">No matches. Try a shorter name.</p>';
-    if (matches.length > 40) {
+    const end = Math.min(start + PAGE_SIZE, matches.length);
+    // Rank determines both the page and the order of sections. Keep the
+    // original indices for navigation and restoring a result after Back.
+    const groups = new Map();
+    for (let i = start; i < end; i++) {
+      const hit = matches[i];
+      const name = sectionFor(hit);
+      if (!groups.has(name)) groups.set(name, []);
+      const { item, label, type, b, r, bookTitle, routeName, stop, matchedName } = hit;
+      const context = [matchedName, stop && (r?.name || routeName), type !== "Book" && (b?.title || bookTitle), item.name]
+        .filter(value => value && value !== label).join(" · ");
+      groups.get(name).push(`<button type="button" role="option" tabindex="-1" id="result-${i}"
+        class="search-hit${i === start ? " kb-active" : ""}" data-hit="${i}" aria-selected="${i === start}">
+        <div><strong>${esc(label)}</strong>${context ? `<small>${esc(context)}</small>` : ""}</div>
+        <span class="hit-kind">${esc(type)}</span>
+      </button>`);
+    }
+    const sections = Array.from(groups, ([name, buttons], i) =>
+      `<div role="group" aria-labelledby="result-group-${i}"><h4 id="result-group-${i}">${esc(name)}</h4>${buttons.join("")}</div>`);
+    $("matches").innerHTML = `<div id="paletteList" role="listbox" aria-label="Search results">${sections.join("")}</div>`;
+    if (groups.size) $("query").setAttribute?.("aria-activedescendant", "result-" + start);
+    else {
+      $("query").removeAttribute?.("aria-activedescendant");
+      $("matches").insertAdjacentHTML("beforeend", '<p class="roster-empty" role="status">No matches. Try a shorter name.</p>');
+    }
+    if (matches.length > PAGE_SIZE) {
       $("matches").insertAdjacentHTML(
         "beforeend",
         '<div class="row">' +
-          (start ? `<button type="button" data-page="${start - 40}">← Previous</button>` : "<span></span>") +
-          `<small>${start + 1}–${Math.min(end, matches.length)} of ${matches.length}</small>` +
+          (start ? `<button type="button" data-page="${start - PAGE_SIZE}">← Previous</button>` : "<span></span>") +
+          `<small>${start + 1}–${end} of ${matches.length}</small>` +
           (end < matches.length ? `<button type="button" data-page="${end}">Next →</button>` : "<span></span>") +
           "</div>",
       );
@@ -437,7 +534,7 @@
     const hit = MR.searchMatches[index];
     if (!hit || hit.label !== saved.label || hit.item.id !== saved.world ||
         (hit.r?.name || hit.routeName) !== saved.route) return;
-    listMatches(Math.floor(index / 40) * 40);
+    listMatches(Math.floor(index / PAGE_SIZE) * PAGE_SIZE);
     const button = $("matches").querySelector(`[data-hit="${index}"]`);
     $("matches").scrollTop = saved.scroll;
     button?.focus({ preventScroll: true });
@@ -450,7 +547,8 @@
     list.innerHTML = indices.map((index, i) => {
       const label = route.visits?.[index]?.label || "Visit " + (i + 1) + " of " + indices.length;
       const context = [route.stops[index - 1], hit.stop, route.stops[index + 1]].filter(Boolean).join(" → ");
-      return `<button class="search-hit" type="button" data-hit="${button.dataset.hit}" data-stop="${index}">
+      return `<button class="search-hit" type="button" role="option" tabindex="-1" aria-selected="false"
+        id="${button.id}-stop-${index}" data-hit="${button.dataset.hit}" data-stop="${index}">
         <div><strong>${esc(label)}</strong><small>${esc(context)}</small></div>
         <span class="hit-kind">Stop ${index + 1}</span></button>`;
     }).join("");
@@ -459,13 +557,14 @@
   }
 
   function find(saved = null) {
+    if ($("finder").open && !saved) return $("query").select();
     MR.closePopovers(false);
     if (MR.searchTimer) {
       clearTimeout(MR.searchTimer);
       MR.searchTimer = 0;
     }
     const inWorld = !MR.dom.main.hidden && MR.data;
-    MR.searchFilterTitle = saved?.scope ?? (inWorld ? MR.data.title : "");
+    MR.searchFilterTitle = saved?.scope || "";
     $("findScope").hidden = !inWorld;
     if (inWorld) {
       for (const b of $("findScope").children) b.setAttribute("aria-pressed", String((b.dataset.scope === "world") === Boolean(MR.searchFilterTitle)));
@@ -475,6 +574,59 @@
     if (saved?.index == null) search();
     $("finder").showModal();
     $("query").focus();
+  }
+
+  function activate(button) {
+    const box = $("matches");
+    const previous = box.querySelector(".kb-active");
+    previous?.classList.remove("kb-active");
+    previous?.setAttribute("aria-selected", "false");
+    button.classList.add("kb-active");
+    button.setAttribute("aria-selected", "true");
+    $("query").setAttribute("aria-activedescendant", button.id);
+    MR.searchKbIndex = [...box.querySelectorAll("[data-hit]")].indexOf(button);
+  }
+
+  async function navigateResults(e) {
+    if (e.isComposing || e.altKey || e.shiftKey || e.ctrlKey || e.metaKey) return;
+    const input = e.target === $("query");
+    const key = e.key;
+    if (!input && e.target.dataset.hit == null) return;
+    if (key === "Enter" && !input) return; // Native button activation
+    if (!["Enter", "ArrowDown", "ArrowUp", "Home", "End", "PageDown", "PageUp"].includes(key)) return;
+    e.preventDefault();
+    const token = MR.searchToken;
+    if (MR.searchTimer) {
+      clearTimeout(MR.searchTimer);
+      MR.searchTimer = 0;
+      search(token);
+    }
+    await pendingSearch;
+    if (token !== MR.searchToken || !$("finder").open || !MR.searchMatches.length) return;
+    let buttons = $("matches").querySelectorAll("[data-hit]");
+    let index = MR.searchKbIndex;
+    if (key === "Enter") return buttons[index]?.click();
+
+    const lastPage = Math.floor((MR.searchMatches.length - 1) / PAGE_SIZE) * PAGE_SIZE;
+    if (key === "PageDown" || key === "PageUp") {
+      const next = pageStart + (key === "PageDown" ? PAGE_SIZE : -PAGE_SIZE);
+      if (next >= 0 && next <= lastPage) listMatches(next);
+      index = next > lastPage ? -1 : 0;
+    } else if (key === "Home" || key === "End") {
+      index = key === "Home" ? 0 : -1;
+    } else {
+      index += key === "ArrowDown" ? 1 : -1;
+      if (index < 0 && lastPage) listMatches(pageStart ? pageStart - PAGE_SIZE : lastPage);
+      if (index >= buttons.length) {
+        if (lastPage) listMatches(pageStart < lastPage ? pageStart + PAGE_SIZE : 0);
+        index = 0;
+      }
+    }
+    buttons = $("matches").querySelectorAll("[data-hit]");
+    const button = buttons[index < 0 ? buttons.length - 1 : index];
+    if (input) activate(button);
+    else button.focus();
+    button.scrollIntoView({ block: "nearest" });
   }
 
   function bindSearchEvents() {
@@ -489,6 +641,7 @@
         MR.searchTimer = 0;
       }
       search();
+      $("query").focus();
     };
 
     $("query").oninput = () => {
@@ -497,43 +650,34 @@
       // Keep previous list softly visible (zero flicker) while detaching stale data-hit attributes during debounce
       const matchBox = $("matches");
       matchBox.classList.add("is-searching");
-      for (const btn of matchBox.querySelectorAll("[data-hit]")) {
-        btn.dataset.staleHit = btn.dataset.hit;
-        btn.removeAttribute("data-hit");
-      }
+      $("query").removeAttribute("aria-activedescendant");
+      for (const btn of matchBox.querySelectorAll("[data-hit]")) btn.removeAttribute("data-hit");
+      for (const btn of matchBox.querySelectorAll("[data-page]")) btn.disabled = true;
       MR.searchTimer = setTimeout(() => {
         MR.searchTimer = 0;
         search(myToken);
       }, 80);
     };
 
-    $("query").onkeydown = async (e) => {
-      if (e.key === "Enter") {
+    $("query").onkeydown = $("matches").onkeydown = navigateResults;
+    $("matches").addEventListener?.("focusin", e => {
+      if (e.target.dataset.hit != null) activate(e.target);
+    });
+    $("finder").onkeydown = e => {
+      if (e.key === "Escape" && !e.isComposing) {
         e.preventDefault();
-        if (MR.searchTimer) {
-          clearTimeout(MR.searchTimer);
-          MR.searchTimer = 0;
-          await search(MR.searchToken);
-        }
-        const btns = [...$("matches").querySelectorAll("[data-hit]")];
-        (btns[MR.searchKbIndex] || btns[0])?.click();
-        return;
-      }
-      const btns = [...$("matches").querySelectorAll("[data-hit]")];
-      if (!btns.length) return;
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-        e.preventDefault();
-        btns[MR.searchKbIndex]?.classList.remove("kb-active");
-        MR.searchKbIndex = (MR.searchKbIndex + (e.key === "ArrowDown" ? 1 : btns.length - 1)) % btns.length;
-        btns[MR.searchKbIndex]?.classList.add("kb-active");
-        btns[MR.searchKbIndex]?.scrollIntoView({ block: "nearest" });
+        e.stopPropagation();
+        $("finder").close();
       }
     };
 
     $("matches").onclick = async (e) => {
       const button = e.target.closest("button");
       if (!button) return;
-      if (button.dataset.page !== undefined) return listMatches(+button.dataset.page);
+      if (button.dataset.page !== undefined) {
+        listMatches(+button.dataset.page);
+        return $("query").focus();
+      }
       const hitIdx = button.dataset.hit;
       const hit = hitIdx !== undefined ? MR.searchMatches[+hitIdx] : null;
       if (!hit) return;
@@ -557,6 +701,10 @@
       if (hit.type === "Comparison") {
         $("finder").close();
         return MR.openCompare(hit.compareId, { query: "", domain: "" });
+      }
+      if (hit.type === "Tour") {
+        $("finder").close();
+        return MR.openTour(hit.tourId);
       }
       const queryToken = MR.searchToken;
       const myNav = ++MR.navToken;
@@ -624,7 +772,8 @@
       }
     };
 
-    $("searchAll").onclick = $("searchWorld").onclick = () => find();
+    $("searchAll").onclick = () => find();
+    $("searchWorld").onclick = () => find({ scope: MR.data.title });
   }
 
   MR.restoreFinder = restoreFinder;

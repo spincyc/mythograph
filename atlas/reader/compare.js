@@ -38,6 +38,19 @@
     copyTimer: 0,
   };
 
+  // A second card, a filter change or closing the dialog cancels the
+  // pending choice. A late completion must never clear a newer loading state.
+  let opening;
+  function clearOpening() {
+    if (!opening) return;
+    const { trigger, label, text } = opening;
+    opening = null;
+    trigger.textContent = text;
+    trigger.setAttribute("aria-label", label);
+    trigger.removeAttribute("aria-disabled");
+    $("compareDialog").removeAttribute("aria-busy");
+  }
+
   function loadComparisons() {
     if (cmpState.data) return Promise.resolve(cmpState.data);
     if (MR.comparisonsData) {
@@ -140,6 +153,8 @@
   }
 
   function renderCompareBody() {
+    clearOpening();
+    if ($("compareError")) $("compareError").textContent = "";
     const body = $("compareBody");
     if (!body) return;
     if (!cmpState.data) {
@@ -350,6 +365,8 @@
     if (!atlas || !entry) return false;
 
     const dialog = $("compareDialog");
+    if (opening?.trigger === trigger) return false;
+    clearOpening();
 
     if (entry.bibleRef) {
       if (typeof MR.openBible !== "function") {
@@ -379,17 +396,32 @@
       return false;
     }
 
-    if ($("compareError")) $("compareError").textContent = "";
-    const opened = await MR.openReading(entry.deepLinkHash || "#" + target.id, {
-      stillWanted: () => dialog.open && cmpState.activeId === atlas.id && (!trigger || trigger.isConnected),
-      beforeCommit() {
-        const snap = pushCompareReturn(atlas, entryIdx);
-        history.replaceState({ ...history.state, compareReturn: snap }, "");
-        if (dialog?.open) dialog.close();
-      },
-    });
-    if (opened) MR.renderNavBackPill?.();
-    return opened;
+    $("compareError").textContent = "";
+    const request = opening = { trigger, label: trigger.getAttribute("aria-label"), text: trigger.textContent };
+    const stillWanted = () => opening === request && dialog.open && trigger.isConnected;
+    dialog.setAttribute("aria-busy", "true");
+    // Keep keyboard focus here so a failure can be retried with Enter.
+    trigger.setAttribute("aria-disabled", "true");
+    trigger.setAttribute("aria-label", "Loading " + target.name + "…");
+    trigger.textContent = "Loading sheet…";
+    try {
+      return await MR.openReading(entry.deepLinkHash || "#" + target.id, {
+        stillWanted,
+        beforeCommit() {
+          const snap = pushCompareReturn(atlas, entryIdx);
+          history.replaceState({ ...history.state, compareReturn: snap }, "");
+          dialog.close();
+        },
+      });
+    } catch (err) {
+      if (stillWanted()) {
+        console.error(err);
+        $("compareError").textContent = "Could not open " + target.name + ". Please retry.";
+      }
+      return false;
+    } finally {
+      if (opening === request) clearOpening();
+    }
   }
 
   async function openCompare(atlasId = "", opts = {}) {
@@ -470,6 +502,7 @@
     const pill = $("navBackPill");
     if (pill) pill.onclick = () => MR.navigateBack?.();
 
+    dialog.addEventListener("close", () => { if (!dialog.open) clearOpening(); });
     dialog.addEventListener("click", (e) => {
       if (e.target === dialog) {
         dialog.close();
@@ -531,6 +564,7 @@
     const queryEl = $("compareQuery");
     if (queryEl) {
       queryEl.addEventListener("input", () => {
+        clearOpening();
         if (cmpState.searchTimer) clearTimeout(cmpState.searchTimer);
         cmpState.searchTimer = setTimeout(() => {
           cmpState.searchTimer = 0;

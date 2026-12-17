@@ -1,0 +1,6 @@
+/* Keep the current view and its title on paper. */
+@media print {
+  header { background: white; color: black; }
+  #back, .hdr-center, .hdr-right, #drawer, #drawerToggle, #navBackPill,
+  #dynamicBar, #dock, .controls-br, #toast, #tooltip, #tourResume { display: none; }
+}

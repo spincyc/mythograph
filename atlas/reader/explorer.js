@@ -314,6 +314,7 @@
     MR.dom.header.hidden = MR.dom.main.hidden = false;
     MR.updateUrlHash(item.id);
     MR.renderNavBackPill?.();
+    MR.renderCompanions?.();
     MR.updateViewMetrics();
 
     MR.renderOpening?.(MR.data);
@@ -521,7 +522,7 @@
       const match = book._selectionId && target.books.find(b => b._selectionId === book._selectionId);
       return match || target.books.find(b => b.title === book.title);
     }).filter(Boolean);
-    selectMap(target, books[0]?.series || MR.activeSeries, books.map(b => b.title));
+    return MR.commitReading(() => selectMap(target, books[0]?.series || MR.activeSeries, books.map(b => b.title)));
   }
 
   async function openShelf(target, series = null, opts = {}) {
@@ -539,7 +540,7 @@
     }
     if (myToken !== MR.navToken) return false;
 
-    return displayShelf(target, series, opts);
+    return MR.commitReading(() => displayShelf(target, series, opts));
   }
 
   // Commit a fully loaded shelf synchronously so a late response can never

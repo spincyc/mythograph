@@ -22,6 +22,7 @@
   const figure = id => inline ? inline.figures[id] : load("data/figures/" + id + ".json");
   const study = id => inline ? inline.studies[id] : load("data/studies/" + id + ".html", true);
   const links = () => inline ? inline.links : load("data/links.json");
+  MR.workLinks = links;
 
   function closeReader() {
     if ($("workPlateDialog").open) $("workPlateDialog").close();

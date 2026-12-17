@@ -1,12 +1,13 @@
 // What the library offers. A work is listed when something was drawn for it:
 // an atlas sheet, a figure, a study, or its own book in the Bible reader.
-// Everything else in data/works remains research in the repository.
+// A separate, on-demand register keeps individual titles and research addresses.
 const fs = require("node:fs");
 const path = require("node:path");
 const { expect } = require("../engine/validation");
 const { figures } = require("./volume-plates");
 const { catalog } = require("./studies");
 const reader = require("../atlas/reader/volume-figure");
+const groupQuestions = require("../data/questions.json");
 
 const root = path.resolve(__dirname, "..");
 const repo = "https://github.com/spincyc/mythograph/blob/main/";
@@ -81,10 +82,11 @@ function figurePayload(records, works) {
   };
 }
 
-function curate({ entries: works, subjects }, worlds, { bible = false, studies = false } = {}) {
+function curate({ entries: works, subjects }, worlds, { bible = false, studies = false, tours = false, taxonomy = false } = {}) {
   for (const id of Object.keys(subjects)) expect(category[id], "library", "no shelf for subject " + id);
   const entries = [], links = {}, data = { figures: {}, studies: {}, links: { notes: repo + "docs/readings/", works: links } };
-  const shelf = w => worlds.find(s => s.id === w.atlas)?.category || category[w.subject];
+  const sheets = new Map(worlds.map(s => [s.id, s]));
+  const shelf = w => sheets.get(w.atlas || w.sheet)?.category || category[w.subject];
   // Some credits go on to explain themselves.
   const credit = w => w.author.split(" · ")[0];
 
@@ -97,7 +99,7 @@ function curate({ entries: works, subjects }, worlds, { bible = false, studies =
     const id = records.length > 1 ? members[0].id : records[0].file.replace(/\.json$/, "");
     const name = shared(members.map(w => w.title)) || members[0].title;
     data.figures[id] = figurePayload(records, members);
-    entries.push({ kind: "figure", id, title: name, author: credit(members[0]), category: shelf(members[0]),
+    entries.push({ kind: "figure", id, title: name, author: credit(members[0]), category: shelf(members[0]), question: members[0].question,
       label: records.map(r => reader.names[r.view]).join(" · "),
       views: records.map(({ view }) => ({ view, label: reader.names[view], ...(alike[view] ? { kind: alike[view] } : {}) })), works: members.map(w => [w.id, w.title.slice(name.length).replace(/^ · /, "") || w.title]) });
   }
@@ -114,10 +116,35 @@ function curate({ entries: works, subjects }, worlds, { bible = false, studies =
     const one = members.length === 1 && members[0];
     entries.push({ kind: "study", id, title: one ? one.title : label, label: one ? label : members.length + " books",
       author: one ? credit(one) : members.map(w => w.title).join(" · "), category: shelf(members[0]),
+      question: one ? one.question : "How do these writers distinguish what they saw from what they heard?",
       works: members.map(w => [w.id, w.title, ...plates[w.guide].slice(1)]) });
   }
   if (bible) entries.push({ kind: "bible", id: "bible", title: "Douay-Rheims Bible", author: "73 books · 1899 American edition",
-    category: "Scripture", label: "Maps, timelines, genealogies" });
+    category: "Scripture", label: "Maps, timelines, genealogies",
+    question: "Where do the journeys of Abraham and his descendants cross?" });
+
+  // Only collection questions and counts travel with the opening page. Keep
+  // the individual titles beside the existing #work addresses, including
+  // those that lead to figures or studies instead of a sheet.
+  if (works.length > 1) {
+    const questions = {};
+    data.links.register = works.map(w => {
+      const sheet = w.atlas || w.sheet, title = sheets.get(sheet)?.title;
+      if (title && w.question) questions[title] ??= w.question;
+      return { id: w.id, title: w.title, author: credit(w), category: shelf(w),
+        ...(sheet ? { sheet } : {}), ...(w.question ? { question: w.question } : {}) };
+    });
+    for (const w of works) {
+      const title = sheets.get(w.atlas || w.sheet)?.title;
+      if (title && groupQuestions[w.group]) questions[title] ??= groupQuestions[w.group];
+    }
+    data.catalogue = {
+      works: works.length, questions,
+      tours: tours ? require("../data/tours.json").tours.length : 0,
+      themes: taxonomy ? require("../data/taxonomy.json").collections.length : 0,
+      comparisons: (studies || bible) ? require("../data/comparisons.json").atlases.length : 0,
+    };
+  }
 
   // Addresses from before this library. A withdrawn work keeps its title and
   // the place of its research notes.

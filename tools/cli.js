@@ -21,7 +21,7 @@ function cli(name, run) {
             "no-minify": { type: "boolean" },
           }
         : name === "check"
-          ? { "all-levels": { type: "boolean" } }
+          ? { "all-levels": { type: "boolean" }, id: { type: "string", multiple: true } }
           : {};
   const usage =
     "Mythograph · " +
@@ -51,7 +51,7 @@ function cli(name, run) {
     if (values.minify && values["no-minify"]) throw Error("--minify and --no-minify are mutually exclusive");
     const out =
       name === "export" && !values.plan && !values.hash ? positionals.shift() || "sheets" : values.out;
-    const options = { ...values, ids: positionals, out };
+    const options = { ...values, ids: [...positionals, ...(values.id || [])], out };
     if (values["all-levels"] !== undefined) options.allLevels = values["all-levels"];
     if (values["world-only"] !== undefined) options.worldOnly = values["world-only"];
     if (values["vector-only"] || values["no-relief"]) options.vectorOnly = true;

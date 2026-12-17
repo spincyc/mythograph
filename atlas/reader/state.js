@@ -231,7 +231,6 @@ var _MR = (() => {
     navToken: 0,
     navReturnStack: [],
     _syncingHash: false,
-    _replaceNextHash: false,
     data: null,
     shelfItems: [],
     activeSeries: "",
@@ -662,20 +661,18 @@ var _MR = (() => {
     return params;
   };
 
-  MR.updateUrlHash = function updateUrlHash(worldId, { replace = false, params = null } = {}) {
+  MR.updateUrlHash = function updateUrlHash(worldId, { replace = false, params = null, force = false, state = null } = {}) {
     if (MR._syncingHash || typeof location === "undefined") return;
-    const useReplace = Boolean(replace || MR._replaceNextHash);
-    if (MR._replaceNextHash) MR._replaceNextHash = false;
     const nextId = worldId ? String(worldId) : "";
     const nextHash = MR.formatHashRoute(nextId, params);
     const cur = MR.parseHashRoute();
     const curHash = MR.formatHashRoute(cur.worldId, cur.params);
-    if (curHash === nextHash) return;
+    if (!force && curHash === nextHash) return;
     const targetUrl = nextHash || (location.pathname || "") + (location.search || "");
     try {
       if (typeof history !== "undefined" && typeof history.pushState === "function") {
-        if (useReplace) history.replaceState(null, "", targetUrl || "#");
-        else history.pushState(null, "", targetUrl || "#");
+        if (replace) history.replaceState(state, "", targetUrl || "#");
+        else history.pushState(state, "", targetUrl || "#");
         return;
       }
     } catch {
@@ -709,6 +706,17 @@ var _MR = (() => {
     } catch {}
     title = title.replace(/\.html?\b/g, "").replace(/[-_]+/g, " ").trim();
     return `<a target="_blank" rel="noopener" href="${esc(url.href)}">${index + 1}. ${kind}${esc(host)}${title ? "<span>" + esc(title) + "</span>" : ""}</a>`;
+  };
+
+  // Only the published site packs large JSON fields. A rejected decode
+  // follows the same retry path as a failed network request.
+  MR.unpack = async function unpack(record) {
+    if (!record._gzip) return record;
+    const bytes = Uint8Array.from(atob(record._gzip), c => c.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    const fields = await new Response(stream).json();
+    delete record._gzip;
+    return Object.assign(record, fields);
   };
 
   MR.hydrateWorld = function hydrateWorld(item) {
@@ -750,6 +758,7 @@ var _MR = (() => {
         }
         return resp.json();
       })
+      .then(MR.unpack)
       .then((payload) => {
         Object.assign(item, payload);
         MR.hydrateWorld(item);

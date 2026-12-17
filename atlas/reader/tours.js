@@ -53,7 +53,7 @@
     document.body.append(dialog, resume);
     launch.hidden = false;
 
-    let tours, tour, stop, importDraft;
+    let tours, tour, stop, importDraft, requestedTour;
     let policy = { enabled: false, completed: {} };
     let sequence = 0;
     let pending = false;
@@ -164,9 +164,18 @@
       if (!dialog.open) dialog.showModal();
     }
 
+    function chooseRequestedTour() {
+      if (!requestedTour) return;
+      const next = tours.find(t => t.id === requestedTour);
+      requestedTour = null;
+      if (next) selectTour(next);
+      else status("This tour is unavailable in this edition.");
+    }
+
     async function open() {
       show();
-      if (tours || pending) return;
+      if (tours) return chooseRequestedTour();
+      if (pending) return;
       pending = true;
       status("Loading tours…");
       $("tourRetry").hidden = true;
@@ -186,6 +195,7 @@
         $("tourChoice").innerHTML = tours.map(t => option(t.id, t.title)).join("");
         readSaved();
         if (!tour) selectTour(tours[0]);
+        chooseRequestedTour();
         $("tourPlayer").hidden = false;
         if (dialog.open) $("tourChoice").focus();
       } catch {
@@ -337,7 +347,12 @@
       message("Restored for this session. Choose Save here to keep it.");
       $("tourCursor").focus();
     };
-    launch.onclick = $("tourRetry").onclick = open;
+    MR.openTour = id => {
+      requestedTour = id;
+      return open();
+    };
+    launch.onclick = () => MR.openTour();
+    $("tourRetry").onclick = open;
     function cancelPendingVisit() {
       if ($("tourPlayer").inert) MR.navToken++;
     }

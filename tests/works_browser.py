@@ -34,7 +34,7 @@ def check(browser, source, width):
         page.set_default_timeout(12000)
         base = "http://mythograph.test/index.html" if site else source.as_uri()
         get = page.locator
-        query, entries, reader = get("#catalogFilter"), get("#shelves > li"), get("#workReader")
+        query, entries, reader = get("#catalogFilter"), get("#shelves .holding"), get("#workReader")
         status, notice = get("#catalogMatchCount"), get("#libraryNotice")
 
         def fits():
@@ -65,12 +65,20 @@ def check(browser, source, width):
         def fragment():
             return unquote(urlsplit(page.url).fragment)
 
+        def all_batches(total):
+            more = get("#catalogMore")
+            expect(entries).to_have_count(min(48, total))
+            for start in range(48, total, 36):
+                more.evaluate("button => button.click()")
+                expect(entries).to_have_count(min(start + 36, total))
+            expect(more).to_be_hidden()
+
         # The library is one list. Everything in it has a picture of its own.
         page.goto(base)
         expect(entries.first).to_be_visible()
         library = page.evaluate("""() => _MR.libraryEntries().map(e => ({title: e.title, kinds: [...e.kinds],
             shelf: e.category, sheets: (e.sheets || []).length, works: e.works}))""")
-        expect(entries).to_have_count(len(library))
+        expect(entries).to_have_count(48)
         assert len(library) == len({e["title"] + str(e["sheets"] > 0) + e["kinds"][0] for e in library})
         for gone in ("All works", "Reading list"):
             expect(get("#library")).not_to_contain_text(gone)
@@ -84,22 +92,62 @@ def check(browser, source, width):
             data = [p for p in fetched if p.startswith("/data/")]
             assert set(data) <= {"/data/manifest.json"}, data
             for image in get("#shelves img").all()[:4]:
+                # A phone's fourth plate can be outside the lazy-load margin.
+                image.scroll_into_view_if_needed()
                 assert image.evaluate("i => i.decode().then(() => i.naturalWidth > 100)")
         else:
             page.wait_for_function("""() => {
-                const seen = [...document.querySelectorAll('#shelves canvas')].filter(c => c.getBoundingClientRect().top < innerHeight);
+                const seen = [...document.querySelectorAll('#library canvas')].filter(c => c.getBoundingClientRect().top < innerHeight);
                 return seen.length && seen.every(c => c.width > 150 && c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data[3]);
             }""")
         fits()
+        expect(get(".ways button span")).to_have_text(["14", "40", "58", "12", "73"])
+        for title, address in [("The Wire", "the-wire-season-1"), ("War and Peace", "war-and-peace"), ("Piranesi", "piranesi")]:
+            get("#featureChoice button").filter(has_text=title).click()
+            expect(get("#featureLink")).to_have_attribute("href", "#work/" + address)
+            expect(get("#featureLink")).to_contain_text("?")
+        expect(get("#shelves .holding-parts")).to_have_count(48)
+        expect(get("#shelves .holding-question")).to_have_count(48)
+        get("#catalogMore").evaluate("button => button.scrollIntoView()")
+        expect(entries).to_have_count(84)
+        later = entries.nth(64).locator("a").first
+        later.click()
+        expect(get("main")).to_be_visible()
+        page.go_back()
+        expect(later).to_be_focused()
+        expect(later).to_be_in_viewport()
+        get("#openVisualStudies").click()
+        expect(entries).to_have_count(12)
+        get("#catalogReset").click()
+        get("#catalogScope [data-scope=all]").click()
+        expect(get("#shelves [data-work]").first).to_be_visible()
+        assert fragment() == "library?scope=all"
+        query.fill("tale of genji")
+        expect(entries).to_have_count(1)
+        expect(entries.locator("a")).to_have_attribute("href", "#work/tale-of-genji")
+        expect(entries.locator(".plate")).to_have_count(0)
+        entries.locator("a").click()
+        expect(notice).to_contain_text("The Tale of Genji")
+        expect(notice).to_be_in_viewport()
+        notice.locator("button").click()
+        get("#catalogReset").click()
+        get("#viewMode [data-mode=index]").click()
+        all_batches(694)
+        assert len(set(entries.evaluate_all("els => els.map(e => e.dataset.work)"))) == 694
+        get("#viewMode [data-mode=subject]").click()
+        expect(get(".shelf h2").first).to_have_css("position", "sticky")
+        fits()
+        get("#catalogScope [data-scope=library]").click()
+        get("#viewMode [data-mode=plates]").click()
 
         # Kinds, shelves and words narrow the same list and stay in the address.
         names = get("#shelves strong")
-        for button in get("#kinds button").all()[1:]:
+        for button in get("#kinds button:not([hidden])").all()[1:]:
             kind = button.get_attribute("data-kind")
             button.click()
             count = sum(kind in e["kinds"] for e in library)
             assert count
-            expect(entries).to_have_count(count)
+            all_batches(count)
             expect(button).to_have_attribute("aria-pressed", "true")
             expect(status).to_have_text(f"{count} of {len(library)}")
             assert fragment() == "library?kind=" + kind
@@ -115,7 +163,7 @@ def check(browser, source, width):
         get('#kinds [data-kind="map"]').click()
         get("#categories").select_option("Fantasy")
         count = sum("map" in e["kinds"] and e["shelf"] == "Fantasy" for e in library)
-        expect(entries).to_have_count(count)
+        all_batches(count)
         query.fill("tolkien")
         expect(names).to_have_text(["The Lord of the Rings"])
         assert fragment() == "library?kind=map&shelf=Fantasy&q=tolkien"
@@ -126,7 +174,7 @@ def check(browser, source, width):
         query.fill("no such book")
         expect(status).to_have_text("Nothing in the library matches.")
         get("#catalogReset").click()
-        expect(entries).to_have_count(len(library))
+        expect(entries).to_have_count(48)
         expect(query).to_be_focused()
         assert fragment() == ""
         # A region of a map, a part of a series and a person's work are all ways in.
@@ -147,7 +195,7 @@ def check(browser, source, width):
 
         # The index lists the same entries by title.
         get('#viewMode [data-mode="index"]').click()
-        expect(entries).to_have_count(len(library))
+        all_batches(len(library))
         listed = [re.sub(r"^(The|An?) ", "", t) for t in names.all_text_contents()]
         assert listed[:2] == ["Ægypt Cycle", "Aeneid"] and len(listed) == len(library)
         fits()
@@ -314,7 +362,7 @@ def check(browser, source, width):
         expect(notice).to_contain_text("names no work in the library")
         for old in ("#works?subject=stage&form=stage&page=2", "#atlases", "#works"):
             visit(old)
-            expect(entries).to_have_count(len(library))
+            expect(entries).to_have_count(48)
             expect(reader).to_be_hidden()
             assert fragment() == "", old
         # The same journeys work without loading the page again.

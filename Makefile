@@ -1,0 +1,108 @@
+SHELL := /bin/bash
+.SHELLFLAGS := -euo pipefail -c
+.DEFAULT_GOAL := site
+.DELETE_ON_ERROR:
+NODE ?= node
+PYTHON ?= python3
+export PYTHON
+SITE ?= _site
+BUILD := .build
+EMIT := $(NODE) tools/emit.js
+ENGINE := $(wildcard engine/*.js engine/*.json engine/styles/*.json)
+RENDER := $(wildcard atlas/render/*.js) atlas/cartography.js atlas/journeys.js
+JS := $(RENDER) $(wildcard atlas/canvas/*.js atlas/reader/*.js)
+CSS := $(wildcard atlas/*.css atlas/reader/*.css)
+COMPILER := $(ENGINE) atlas/render/base.js atlas/render/timeline-layout.js tools/inventory.js data/selection-identity.json
+BUILDER := tools/emit.js tools/build.js tools/data.js tools/library.js tools/volume-plates.js tools/bible.js tools/studies.js tools/passage.js
+REGISTER := $(wildcard data/*.json data/works/*.json data/figures/*.json data/plates/*.json data/bible/*.json \
+  docs/*.html studies/*/* atlas/bible/* assets/plates/* research/volume-review/*.json)
+FONTS := $(wildcard assets/*.woff2) assets/OFL.txt
+ASSETS := $(BUILD)/assets/app.min.js $(BUILD)/assets/app.min.css
+DEPS := $(BUILD)/deps.mk
+
+ifneq ($(MAKECMDGOALS),clean)
+include $(DEPS)
+endif
+
+$(DEPS): data/collection.json tools/make-deps.js $(ENGINE) $(wildcard data/*/map.json data/*/geography.json data/*/land.json)
+	@mkdir -p $(@D)
+	@$(NODE) tools/make-deps.js > $@.tmp && mv $@.tmp $@
+
+WORLDS := $(SHEETS:%=$(BUILD)/worlds/%.json)
+THUMBS := $(SHEETS:%=$(SITE)/thumbs/%.svg)
+JSONS := $(SHEETS:%=$(SITE)/data/%.json)
+TERRAIN := $(LAND_SHEETS:%=$(SITE)/relief/%.webp) $(LAND_SHEETS:%=$(SITE)/relief-hd/%.webp)
+STATE := $(BUILD)/$(SITE)/site.json
+INDEXES := $(addprefix $(SITE)/data/,manifest.json search.json links.json comparisons.json taxonomy.json tours.json) \
+  $(SITE)/bible.html $(SITE)/studies.html $(STATE)
+ifneq ($(wildcard $(STATE)),)
+INDEXES += $(addprefix $(SITE)/,$(shell $(NODE) -p 'JSON.parse(require("fs").readFileSync("$(STATE)")).extras.join(" ")'))
+endif
+SHELL_FILES := $(addprefix $(SITE)/,index.html sw.js app.js app.css icon.svg manifest.webmanifest)
+FONT_FILES := $(SITE)/fonts/fonts.css $(patsubst assets/%,$(SITE)/fonts/%,$(FONTS))
+RASTER := tools/relief.py requirements-terrain.txt engine/relief.js
+CHECKS := $(SHEETS:%=$(BUILD)/checks/%.ok)
+EXAMPLES := $(shell find examples -type f ! -name atlas.html)
+STATIC := atlas/index.html atlas/icon.svg atlas/symbols.svg
+
+$(BUILD)/assets/app.min.js: $(JS) $(BUILDER)
+	@$(EMIT) js $@
+$(BUILD)/assets/app.min.css: $(CSS) $(BUILDER)
+	@$(EMIT) css $@
+$(FONT_FILES) &: $(FONTS) engine/assets.js $(BUILDER)
+	@$(EMIT) fonts $(SITE)
+$(BUILD)/worlds/%.json: $(COMPILER) tools/emit.js
+	@$(EMIT) world $@ $*
+$(BUILD)/checks/%.ok: $(BUILD)/worlds/%.json $(RENDER) $(COMPILER) $(BUILDER) $(FONTS) tools/check.js tools/export.js tools/review.js tools/tasks.js tools/type.js
+	@$(EMIT) check $@ $* $^ >/dev/null
+$(SITE)/thumbs/%.svg: $(BUILD)/worlds/%.json $(RENDER) $(BUILDER)
+	@$(EMIT) thumb $@ $*
+
+# The terrain engine computes both WebP tiers together and verifies their
+# content-addressed cache. Group the outputs so two jobs never render a pair.
+define sheet
+$(SITE)/data/$(1).json $(if $(filter $(1),$(LAND_SHEETS)),$(SITE)/relief/$(1).webp $(SITE)/relief-hd/$(1).webp) &: $(BUILD)/worlds/$(1).json $(BUILDER) $(if $(filter $(1),$(LAND_SHEETS)),$(RASTER))
+	@$$(EMIT) sheet $$(SITE) $(1) $$(DEFAULT_LAYOUT)
+endef
+$(foreach id,$(SHEETS),$(eval $(call sheet,$(id))))
+
+$(sort $(INDEXES)) &: $(JSONS) $(TERRAIN) $(THUMBS) $(REGISTER) $(BUILDER) $(FONTS) $(DEPS) $(JS)
+	@$(EMIT) indexes $(STATE) $(SITE)
+$(SHELL_FILES) &: $(sort $(INDEXES)) $(ASSETS) $(FONT_FILES) $(STATIC)
+	@$(EMIT) shell $(SITE) $(STATE)
+$(SITE)/examples/index.html: $(ASSETS) $(EXAMPLES) $(STATIC) $(COMPILER) $(RASTER) $(FONTS)
+	@$(EMIT) examples $(SITE)/examples
+
+dist/mythograph-vector.html: $(ASSETS) $(STATIC) $(WORLDS) $(REGISTER) $(FONTS)
+	@$(EMIT) offline $@
+dist/offline-%.html: $(ASSETS) $(STATIC) $(FONTS) $(RASTER) data/citations.json data/collection.json
+	@$(EMIT) offline $@ $(or $(IDS),$(error Unknown collection $*))
+dist/plates-%.tar.zst: $(BUILD)/worlds/%.json $(RASTER) $(RENDER) tools/package.sh tools/verify.py tools/world.py tools/export.js $(FONTS)
+	@mkdir -p dist
+	tools/package.sh --out .scratch/plates $*
+	$(PYTHON) tools/verify.py --out .scratch/plates $*
+	tar --format=gnu --sort=name --mtime=@0 --mode=u=rwX,go=rX --owner=0 --group=0 --numeric-owner \
+	  -I "zstd -10 -T1 -q" -cf $@ -C .scratch/plates -- $*
+	zstd -tq $@
+
+.PHONY: check check-sheets check-register test tasks merge-patches site budgets release-bundles plate-packs clean
+check: check-sheets check-register test
+check-sheets: $(CHECKS)
+check-register: $(WORLDS)
+	$(EMIT) register
+	$(NODE) tools/lint-canon.js
+	$(NODE) tools/check.js --spec examples/collection.json --engine examples/custom-engine
+test:
+	$(NODE) --test tests/*.test.js
+tasks:
+	$(NODE) tools/tasks.js
+merge-patches:
+	$(NODE) tools/merge-patches.js
+	$(MAKE) check
+site: $(SHELL_FILES) $(SITE)/examples/index.html
+budgets: site
+	$(NODE) tools/check-budgets.js $(SITE)
+release-bundles: dist/mythograph-vector.html $(COLLECTIONS:%=dist/offline-%.html)
+plate-packs: $(SHEETS:%=dist/plates-%.tar.zst)
+clean:
+	rm -rf $(BUILD)/assets $(BUILD)/worlds $(BUILD)/checks $(DEPS) $(STATE) _site dist

@@ -3,6 +3,7 @@
 // No current time, absolute paths, or filesystem discovery enters generated outputs.
 const { createHash } = require("node:crypto");
 const fs = require("node:fs");
+const { gzipSync } = require("node:zlib");
 const path = require("node:path");
 const vm = require("node:vm");
 const { library } = require("./data");
@@ -20,6 +21,7 @@ function hasComparisons(data) {
   return enabled && fs.existsSync(COMPARISONS_PATH);
 }
 const companions = (data) => ({
+  ...(data.offered?.catalogue ? { catalogue: data.offered.catalogue } : {}),
   ...(data.bible ? { travels: travelIndex(), bible: bibleIndex() } : {}),
   ...(data.studies ? { studies: catalog.map((row) => row.slice()) } : {}),
   ...(hasComparisons(data) ? { comparisons: true } : {}),
@@ -1169,7 +1171,7 @@ function deduplicateModel(data, comparisons) {
 //             9=Figure, 10=Event, 11=Diagram Stop
 // groupedVisits: [worldIdx, bookIdx, routeIdx, stopIdx1, stopIdx2, ...]
 // c: [atlas id, title, index into d (domains), question]. No witnesses in the search payload.
-function buildCompactSearch(worlds, comparisons) {
+function buildCompactSearch(worlds, comparisons, tours) {
   const entries = [];
   const map = new Map();
   const intern = (s) => {
@@ -1250,6 +1252,7 @@ function buildCompactSearch(worlds, comparisons) {
     index.c = comparisons.atlases.map(({ id, title, domain, question }) =>
       [id, title, index.d.indexOf(domain), question]);
   }
+  if (tours) index.tours = tours.map(({ id, title, theme }) => [id, title, theme]);
   return index;
 }
 
@@ -1472,14 +1475,13 @@ function decodeReliefDataUri(uri) {
 }
 
 function readerCSS() {
-  return [read("reader.css").replace("/* HEADER */", read("header.css").trimEnd()),
-    read("library.css"), read("works.css"), read("tours.css"), read("taxonomy.css")].join("\n");
+  return ["reader/tokens.css", "header.css", "reader/chrome.css", "reader/drawer.css", "reader/dock.css",
+    "reader/dialogs.css", "reader/print.css", "library.css", "works.css", "tours.css", "taxonomy.css"].map(read).join("\n");
 }
 
 function renderHTML(data, options = {}) {
   const shouldMinify = options.minify !== false;
-  const rawScripts = loadScripts();
-  const rawCss = readerCSS();
+
   const cmpData = hasComparisons(data) ? readComparisonsData() : null;
   const compact = deduplicateModel(data, cmpData);
   const embed = (id, html) =>
@@ -1499,9 +1501,9 @@ function renderHTML(data, options = {}) {
     SUBTITLE: esc(data.subtitle),
     ICON: encodeURIComponent(read("icon.svg").trim()),
     FONTS: data.shared.font,
-    STYLES: shouldMinify ? minifyCSS(rawCss) : rawCss,
+    STYLES: options.assets?.css ?? (shouldMinify ? minifyCSS(readerCSS()) : readerCSS()),
     DATA_TAG: `<script type="application/json" id="atlas-data">${json}</script>${embedded}`,
-    LOGIC: shouldMinify ? minifyJS(rawScripts) : rawScripts,
+    LOGIC: options.assets?.js ?? (shouldMinify ? minifyJS(loadScripts()) : loadScripts()),
   };
   // One pass prevents template-like text inside a map from being interpreted.
   return read("index.html").replace(
@@ -1510,9 +1512,84 @@ function renderHTML(data, options = {}) {
   );
 }
 
-function buildSite(data, dir, options = {}) {
-  const shouldMinify = options.minify !== false;
+// Pages has a fixed size allowance and no per-file Content-Encoding
+// configuration. Keep addressing metadata readable and losslessly pack
+// the bulky fields. Ordinary CLI builds retain their plain JSON format.
+function siteJSON(record, options, fields) {
+  if (!options.pack) return JSON.stringify(record);
+  const publicFields = { ...record }, packed = {};
+  for (const key of fields) {
+    packed[key] = publicFields[key];
+    delete publicFields[key];
+  }
+  publicFields._gzip = gzipSync(JSON.stringify(packed)).toString("base64");
+  return JSON.stringify(publicFields);
+}
+
+function writeSheet(w, dir, defaults, options = {}) {
   const vectorOnly = Boolean(options.vectorOnly || options.reliefTier === "none");
+  const customLayout = w.layout && JSON.stringify(w.layout) !== defaults.layout;
+  const customJourneys = w.journeys && JSON.stringify(w.journeys) !== defaults.journeys;
+
+  // Draw the library plate for each sheet.
+  if (!options.skipThumb) fs.writeFileSync(path.join(dir, `thumbs/${w.id}.svg`), renderThumbSVG(w));
+
+  // Dual-tier WebP relief emission via strict content-addressed engine/relief.js.
+  let reliefUrl = null;
+  let reliefHdUrl = null;
+  if (!vectorOnly) {
+    let webAsset = getReliefAsset(w, { ...options, tier: "web" });
+    if (!webAsset && w.relief) webAsset = decodeReliefDataUri(w.relief);
+    if (webAsset) {
+      const relFile = `relief/${w.id}.${webAsset.ext}`;
+      fs.mkdirSync(path.join(dir, "relief"), { recursive: true });
+      fs.writeFileSync(path.join(dir, relFile), webAsset.bytes);
+      reliefUrl = relFile;
+      if (options.reliefFormat !== "jpg") {
+        let hdAsset = null;
+        try {
+          hdAsset = getReliefAsset(w, { ...options, tier: "print", reliefFormat: "webp" });
+        } catch (error) {
+          if (options.requireHD) throw error;
+          hdAsset = null;
+        }
+        if (hdAsset && hdAsset.ext === "webp") {
+          const hdFile = `relief-hd/${w.id}.webp`;
+          fs.mkdirSync(path.join(dir, "relief-hd"), { recursive: true });
+          fs.writeFileSync(path.join(dir, hdFile), hdAsset.bytes);
+          reliefHdUrl = hdFile;
+        }
+      }
+    }
+  }
+
+  // Per-world lazy payload holds geometry, places, passages, and books.
+  const worldPayload = {
+    id: w.id,
+    ...(w.companion ? { companion: w.companion } : {}),
+    geography: w.geography,
+    land: w.land,
+    places: w.places,
+    passages: w.passages,
+    books: w.books,
+    ...(customLayout ? { layout: w.layout } : {}),
+    ...(customJourneys ? { journeys: w.journeys } : {}),
+    ...(reliefUrl ? { _reliefUrl: reliefUrl } : {}),
+    ...(reliefHdUrl ? { _reliefHdUrl: reliefHdUrl } : {}),
+  };
+  fs.writeFileSync(path.join(dir, "data", w.id + ".json"), siteJSON(worldPayload, options,
+    ["geography", "land", "places", "passages", "books"]));
+
+  return { _reliefUrl: reliefUrl, _reliefHdUrl: reliefHdUrl };
+}
+
+function buildSite(data, dir, options = {}) {
+  const state = writeIndexes(data, dir, options);
+  writeFonts(dir);
+  writeShell(dir, state, options);
+}
+
+function writeIndexes(data, dir, options = {}) {
   fs.mkdirSync(path.join(dir, "data"), { recursive: true });
   fs.mkdirSync(path.join(dir, "thumbs"), { recursive: true });
   fs.mkdirSync(path.join(dir, "fonts"), { recursive: true });
@@ -1526,56 +1603,9 @@ function buildSite(data, dir, options = {}) {
     const chart = w.geography?.chart || "land";
     const styleKey = w.geography?.night ? "night" : chart;
     if (!styles[styleKey]) styles[styleKey] = w.styles;
-    const customLayout = w.layout && JSON.stringify(w.layout) !== defLayout.json;
-    const customJourneys = w.journeys && JSON.stringify(w.journeys) !== defJourneys.json;
-
-    // Draw the library plate for each sheet.
-    const thumbFile = `thumbs/${w.id}.svg`;
-    fs.writeFileSync(path.join(dir, thumbFile), renderThumbSVG(w));
-
-    // Dual-tier WebP relief emission via strict content-addressed engine/relief.js.
-    let reliefUrl = null;
-    let reliefHdUrl = null;
-    if (!vectorOnly) {
-      let webAsset = getReliefAsset(w, { ...options, tier: "web" });
-      if (!webAsset && w.relief) webAsset = decodeReliefDataUri(w.relief);
-      if (webAsset) {
-        const relFile = `relief/${w.id}.${webAsset.ext}`;
-        fs.mkdirSync(path.join(dir, "relief"), { recursive: true });
-        fs.writeFileSync(path.join(dir, relFile), webAsset.bytes);
-        reliefUrl = relFile;
-        if (options.reliefFormat !== "jpg") {
-          let hdAsset = null;
-          try {
-            hdAsset = getReliefAsset(w, { ...options, tier: "print", reliefFormat: "webp" });
-          } catch {
-            hdAsset = null;
-          }
-          if (hdAsset && hdAsset.ext === "webp") {
-            const hdFile = `relief-hd/${w.id}.webp`;
-            fs.mkdirSync(path.join(dir, "relief-hd"), { recursive: true });
-            fs.writeFileSync(path.join(dir, hdFile), hdAsset.bytes);
-            reliefHdUrl = hdFile;
-          }
-        }
-      }
-    }
-
-    // Per-world lazy payload holds geometry, places, passages, and books.
-    const worldPayload = {
-      id: w.id,
-      ...(w.companion ? { companion: w.companion } : {}),
-      geography: w.geography,
-      land: w.land,
-      places: w.places,
-      passages: w.passages,
-      books: w.books,
-      ...(customLayout ? { layout: w.layout } : {}),
-      ...(customJourneys ? { journeys: w.journeys } : {}),
-      ...(reliefUrl ? { _reliefUrl: reliefUrl } : {}),
-      ...(reliefHdUrl ? { _reliefHdUrl: reliefHdUrl } : {}),
-    };
-    fs.writeFileSync(path.join(dir, "data", w.id + ".json"), JSON.stringify(worldPayload));
+    const { _reliefUrl: reliefUrl, _reliefHdUrl: reliefHdUrl } = options.prepared
+      ? JSON.parse(fs.readFileSync(path.join(dir, "data", w.id + ".json"), "utf8"))
+      : writeSheet(w, dir, { layout: defLayout.json, journeys: defJourneys.json }, options);
 
     // The library needs only what it shows and filters by. The rest of a
     // sheet arrives when it is opened.
@@ -1595,7 +1625,7 @@ function buildSite(data, dir, options = {}) {
       _bookCount: w.books.length,
       _series: [...new Set(w.books.map((b) => b.series))],
       _titles: w.books.map((b) => b.title),
-      _thumbUrl: thumbFile,
+      _thumbUrl: `thumbs/${w.id}.svg`,
       _url: `data/${w.id}.json`,
       ...(reliefUrl ? { _reliefUrl: reliefUrl } : {}),
       ...(reliefHdUrl ? { _reliefHdUrl: reliefHdUrl } : {}),
@@ -1627,10 +1657,11 @@ function buildSite(data, dir, options = {}) {
   if (data.tours) {
     fs.copyFileSync(path.join(__dirname, "../data/tours.json"), path.join(dir, "data", "tours.json"));
   }
-  fs.writeFileSync(path.join(dir, "data", "search.json"), JSON.stringify(buildCompactSearch(data.worlds, cmpData)));
+  const search = buildCompactSearch(data.worlds, cmpData, data.tours && require("../data/tours.json").tours);
+  fs.writeFileSync(path.join(dir, "data", "search.json"), siteJSON(search, options, ["t", "r", "g", "p", "a"]));
   fs.writeFileSync(
     path.join(dir, "data", "manifest.json"),
-    JSON.stringify({
+    siteJSON({
       title: data.title,
       subtitle: data.subtitle,
       sizes: data.sizes,
@@ -1646,9 +1677,17 @@ function buildSite(data, dir, options = {}) {
       ...(cmpData ? { _comparisonsUrl: "data/comparisons.json" } : {}),
       _pwa: true,
       worlds: manifestWorlds,
-    }),
+    }, options, ["worlds", "citations", "styles", "travels"]),
   );
 
+  if (data.bible) fs.writeFileSync(path.join(dir, "bible.html"), renderBible(undefined, data.shared.font));
+  if (data.studies) fs.writeFileSync(path.join(dir, "studies.html"), renderStudies(data.shared.font));
+  return { title: data.title, subtitle: data.subtitle, taxonomy: data.taxonomy, tours: data.tours,
+    bible: data.bible, studies: data.studies, comparisons: !!cmpData, extras, manifestWorlds };
+}
+
+function writeFonts(dir) {
+  fs.mkdirSync(path.join(dir, "fonts"), { recursive: true });
   // External cacheable fonts (fonts/Bold.woff2, SemiBoldItalic.woff2, OFL.txt, fonts.css).
   for (const f of fontFiles()) {
     fs.writeFileSync(path.join(dir, "fonts", f.name), f.bytes);
@@ -1656,10 +1695,13 @@ function buildSite(data, dir, options = {}) {
   // URLs inside fonts/fonts.css resolve relative to fonts/, so baseUrl is "".
   fs.writeFileSync(path.join(dir, "fonts", "fonts.css"), fontsCSS({ baseUrl: "" }));
 
-  const rawCss = readerCSS();
-  const rawJs = loadScripts();
-  fs.writeFileSync(path.join(dir, "app.css"), shouldMinify ? minifyCSS(rawCss) : rawCss);
-  fs.writeFileSync(path.join(dir, "app.js"), shouldMinify ? minifyJS(rawJs) : rawJs);
+}
+
+function writeShell(dir, data, options = {}) {
+  const { extras, manifestWorlds, comparisons: cmpData } = data;
+  const shouldMinify = options.minify !== false;
+  fs.writeFileSync(path.join(dir, "app.css"), options.assets?.css ?? (shouldMinify ? minifyCSS(readerCSS()) : readerCSS()));
+  fs.writeFileSync(path.join(dir, "app.js"), options.assets?.js ?? (shouldMinify ? minifyJS(loadScripts()) : loadScripts()));
 
   // PWA icon & web app manifest.
   const iconSvg = read("icon.svg").trim();
@@ -1712,9 +1754,6 @@ function buildSite(data, dir, options = {}) {
     .replace("<style></style>", '<link rel="stylesheet" href="app.css">')
     .replace("<script></script>", '<script defer src="app.js"></script>');
   fs.writeFileSync(path.join(dir, "index.html"), html);
-
-  if (data.bible) fs.writeFileSync(path.join(dir, "bible.html"), renderBible(undefined, data.shared.font));
-  if (data.studies) fs.writeFileSync(path.join(dir, "studies.html"), renderStudies(data.shared.font));
 
   // Keep lazy payloads and positional indexes in the same generation. Only
   // shell files install eagerly. Explicit atlas saves include all reading
@@ -1769,9 +1808,11 @@ function build(options = {}) {
 
 if (require.main === module) cli("build", build);
 module.exports = {
+  readerCSS, writeSheet, writeIndexes, writeFonts, writeShell,
   readerCitations,
   companions,
   renderHTML,
+  siteJSON,
   buildSite,
   build,
   renderThumbSVG,

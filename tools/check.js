@@ -9,10 +9,11 @@ const map = require("../atlas/cartography");
 const journeys = require("../atlas/journeys");
 
 function check(options) {
-  const model = library({ ...options, reliefTier: "none" });
+  const compiled = compile(options);
+  const model = library({ ...options, reliefTier: "none" }, compiled);
   // The register is checked whole, including the works the library leaves out.
   if (model.offered && !options.work) {
-    const { works, worlds } = compile();
+    const { works, worlds } = compiled;
     const { entries, groups } = packWorks(works, { worlds }).index;
     console.log(entries.length, "works in", Object.keys(groups).length, "groups,", model.offered.entries.length, "figures and studies");
   }
@@ -20,6 +21,11 @@ function check(options) {
     const { books } = require("./bible").collection();
     console.log("Douay-Rheims", books.length, "books,", books.flatMap((b) => b.sections).length, "sections");
   }
+  if (options.registerOnly) return;
+  return checkSheets(model);
+}
+
+function checkSheets(model) {
   const outputs = plan(model);
   const totals = [];
   for (const [i, w] of model.worlds.entries()) {
@@ -66,4 +72,5 @@ function check(options) {
   for (const key of Object.keys(totals[0]).slice(1)) sum[key] = totals.reduce((n, v) => n + v[key], 0);
   console.table([...totals, sum]);
 }
-cli("check", check);
+if (require.main === module) cli("check", check);
+module.exports = { check, checkSheets };

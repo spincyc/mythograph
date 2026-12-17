@@ -287,9 +287,43 @@ Open the standalone HTML file directly in a browser. To try the site, run `pytho
 | Reader title, route appearance, export sizes, framing, or default `allLevels` | [Engine settings](engine/atlas.json) or a separate [override directory](examples/custom-engine/) |
 | Colors, symbols, layer visibility, typography and stroke weights | [Style definitions](engine/styles/) |
 | How an element is drawn across all maps | [Rendering modules](atlas/render/), [Canvas modules](atlas/canvas/) or [journeys](atlas/journeys.js) |
-| How users explore the compiled data | [Reader modules](atlas/reader/), [HTML template](atlas/index.html) and [CSS](atlas/reader.css) |
+| How users explore the compiled data | [Reader modules](atlas/reader/), [HTML template](atlas/index.html) and [reader styles](atlas/reader/tokens.css) |
 
 See the [map specification](docs/maps.md) and [style guide](docs/styles.md) for all available fields, examples and extension points.
+
+### Parallel builds
+
+Use GNU Make 4.3 or newer, Node.js 26, Python with the packages in `requirements.txt`, and Chromium. Set `PYTHON` to your interpreter if needed.
+
+```sh
+make -j"$(nproc)" check site budgets
+make -j"$(nproc)" release-bundles
+make -j2 dist/plates-piranesi.tar.zst
+```
+
+The first command checks the register and individual sheets, runs the tests, and builds both sites in `_site/`. The second writes the vector reader and collection readers to `dist/`. Print packs also need zstd and enough memory for Chromium to render each plate. Use `plate-packs` to make them all.
+
+The published site losslessly compresses large JSON fields. The reader expands them with the browser’s native `DecompressionStream` API. For plain JSON use `node tools/build.js --site <folder>`. Standalone files open without fetching or unpacking these resources.
+
+Make tracks the parts and volumes named by each map. The cached worlds in `.build/worlds/` feed the checks, thumbnails, site and offline editions. Both sizes of terrain share the renderer’s existing cache. Use `make clean` to discard generated sites, bundles and compilation results. It keeps authoring patches and terrain.
+
+### Drawing in parallel
+
+Run `make tasks` to review the live collection and write one packet per source group in `.build/tasks/`. Each packet links its reading notes, research and plate tables. The first wave repairs existing drawings, the second draws researched works, and the third checks works known through notices or registers. A group can have works in both later waves. A proposed form needs supporting material. Omit an unsupported view and record the evidence gap.
+
+Assign one group to a fresh worker. Change only its sheet directories, figures or studies, its generator in `tools/generators/`, and its own regression test. Send shared changes through `.build/patches/<group>.json`. For example, a new companion could submit this patch.
+
+```json
+{
+  "group": "genji",
+  "maps": ["genji"],
+  "works": {"tale-of-genji": {"sheet": "genji", "book": "The Tale of Genji"}}
+}
+```
+
+The optional `plates` object replaces complete plate tables by work ID. `citations` adds bibliography records by URL. `taxonomy` supplies one complete collection record. Companion sheets stay out of the taxonomy. A research upgrade uses `basis: "direct"` with a new question, opening, field and sourced plate table. The register expresses direct reading by omitting the basis field. Retain a notice or bibliographic record when the text is unavailable.
+
+Inspect the actual plate and a selection in the reader with [the preview tool](tools/preview.py), including the phone layout and the available themes. For a new map use `--spec data/<id>/map.json` before registration. Check the question, selection and return in the group’s test. Run `node tools/review.js <id> --all` and `node tools/check.js --id <id>`. When all workers have finished, run `make -j"$(nproc)" merge-patches` once. This applies patches in group order, updates the guides and runs the checks. Remove the applied patch files after reviewing the diff.
 
 ### Editorial checks and guides
 

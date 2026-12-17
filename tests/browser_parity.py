@@ -224,7 +224,12 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
 
         def open_collection(title):
             wait_for("!document.getElementById('library').hidden && document.querySelector('#shelves a')?.getClientRects().length")
-            eval_js(cdp, sid, find % json.dumps(title) + ".querySelector('.holding-parts a').click()")
+            eval_js(cdp, sid, """(() => {
+                const more = document.getElementById('catalogMore');
+                while (!more.hidden) more.click();
+                const card = %s;
+                (card.querySelector('.holding-parts a') || card.querySelector('a')).click();
+            })()""" % (find % json.dumps(title)))
 
         wait_for("window.atlasData?.library && document.querySelector('#shelves img')?.getClientRects().length")
         load_s = time.perf_counter() - t0
@@ -261,8 +266,9 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         }))()""")
         print(f"Loaded --site in {load_s:.2f}s:", landing)
         assert landing["worlds"] == expected_worlds, (landing, expected_worlds)
-        assert landing["entries"] == expected_entries, (landing, expected_entries)
-        assert landing["images"] == expected_entries, "Every --site entry must use a lazily loaded image"
+        assert landing["entries"] == min(expected_entries, 48), (landing, expected_entries)
+        assert landing["images"] == landing["entries"], "Every --site entry must use a lazily loaded image"
+        assert eval_js(cdp, sid, "_MR.libraryEntries().length") == expected_entries
         assert landing["plateCanvases"] == 0, "Zero <canvas> elements should exist on --site library plates"
         m_landing = snap_metrics(cdp, sid, "site-landing@1440x900@2x")
 
@@ -282,7 +288,11 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         # A kind shows every collection that has such a sheet, and every figure of
         # that kind, with the sheet or figure as its plate.
         kinds = eval_js(cdp, sid, """(() => {
-            const titles = () => [...document.querySelectorAll('#shelves strong')].map(e => e.textContent);
+            const titles = () => {
+                const more = document.getElementById('catalogMore');
+                while (!more.hidden) more.click();
+                return [...document.querySelectorAll('#shelves strong')].map(e => e.textContent);
+            };
             const pick = kind => { document.querySelector(`#kinds [data-kind="${kind}"]`).click(); return titles(); };
             const type = text => {
                 const box = document.getElementById('catalogFilter');
@@ -567,12 +577,15 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
                 travelers: [...new Set([...document.querySelectorAll('#visits [data-traveler]')].map(b=>b.dataset.traveler))],
             };
             document.querySelector('#visits [data-traveler="Dancer"]').click();
-            answer.route = _MR.routes[0].name;
-            answer.follow = document.getElementById('follow').textContent.includes('Cotillion');
-            document.querySelector('#follow [data-person]').click();
-            answer.back = document.getElementById('visitName').textContent;
             return answer;
         })()""")
+        # Both directions now commit through the asynchronous reading loader.
+        wait_for("_MR.routes[0]?.name === 'Dancer' && document.querySelector('#follow [data-person]') !== null")
+        identity["route"] = eval_js(cdp, sid, "_MR.routes[0].name")
+        identity["follow"] = eval_js(cdp, sid, "document.getElementById('follow').textContent.includes('Cotillion')")
+        eval_js(cdp, sid, "document.querySelector('#follow [data-person]').click()")
+        wait_for("!document.getElementById('callout').hidden && document.getElementById('visitName').textContent === 'Dancer / Cotillion'")
+        identity["back"] = eval_js(cdp, sid, "document.getElementById('visitName').textContent")
         assert identity["open"] and identity["era"] and identity["name"] == identity["back"] == "Dancer / Cotillion", identity
         assert sorted(identity["travelers"]) == ["Cotillion", "Dancer"] and identity["route"] == "Dancer", identity
         assert identity["forms"] == ["Dorin Rav", "Dancer", "Cotillion", "The Rope"] and identity["follow"], identity

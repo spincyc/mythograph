@@ -1,0 +1,104 @@
+:root {
+  --ink-deep: #0c1d1e;
+  --pine: #142f30;
+  --pine-mid: #1d4443;
+  --green: #1e5b53;
+  --green-hover: #174942;
+  --paper: #f9f6ee;
+  --paper-glass: rgba(249, 246, 238, 0.975);
+  --paper-soft: #f1ede2;
+  --muted: #5d6359;
+  --line: #dad5c6;
+  --line-dark: rgba(255, 255, 255, 0.14);
+  --gold: #e4bf74;
+  --gold-soft: rgba(228, 191, 116, 0.2);
+  --display: Cartographer, Georgia, serif;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius: 10px;
+  --shadow-lg: 0 12px 36px rgba(6, 18, 19, 0.34), 0 2px 8px rgba(6, 18, 19, 0.18);
+  --shadow-md: 0 6px 20px rgba(6, 18, 19, 0.24);
+  color: var(--pine);
+  font: 13.5px/1.45 var(--sans);
+  background: var(--ink-deep);
+}
+* { box-sizing: border-box; }
+[hidden], .sprite { display: none !important; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+button, select, input {
+  color: inherit;
+  font: inherit;
+}
+button, select { cursor: pointer; border: none; background: none; }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s ease, opacity 0.14s ease;
+}
+button:disabled { cursor: wait; opacity: 0.55; }
+:focus-visible { outline: 2.5px solid #e4bf74; outline-offset: 2px; }
+#drawer :focus-visible, .popover :focus-visible, .callout :focus-visible, dialog :focus-visible, .library-body :focus-visible { outline-color: #174942; }
+button svg, .filter-wrap svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex: none;
+}
+h1, h2, h3, h4, p { margin: 0; }
+kbd {
+  font: 600 10.5px/1 var(--sans);
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: inherit;
+  opacity: 0.82;
+}
+dialog kbd {
+  background: #e9e4d7;
+  border-color: #cbc4b2;
+  color: var(--pine);
+}
+
+/* Shared chart-mode color dots in the drawer and comparisons */
+.chart-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  flex: none;
+  background: #6f8656;
+}
+.chart-dot.stars { background: #d49e38; }
+.chart-dot.survey { background: #2d7a6c; }
+.chart-dot.elevation { background: #5a7fa3; }
+.chart-dot.genealogy { background: #a85483; }
+.chart-dot.timeline { background: #338dab; }
+.chart-dot.diagram { background: #c9862c; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -2073,6 +2073,10 @@
         } else {
           base.activeBooks = [...rawBooks];
         }
+      } else if (MR.selectedBooks?.length) {
+        // A bare event following a book preset must clear the old drawer
+        // selection as well as the timeline's filter and highlighting.
+        MR.setBooks?.([], { fromPreset: true });
       }
       const rawDomain = params.domain;
       if (rawDomain) {
@@ -2204,6 +2208,7 @@
     const leftInset = MR.drawerInsetLeft ? MR.drawerInsetLeft() : 0;
     return {
       worldId: w.id,
+      hash: MR.parseHashWorldId() === w.id ? location.hash : MR.formatHashRoute(w.id),
       worldName: w.name || w.title || w.id,
       title: w.title || "",
       chart: w.geography?.chart || "land",
@@ -2262,109 +2267,33 @@
   function navigateCrossSheet(targetWorld, applyTargetFn = null, opts = {}) {
     if (!targetWorld) return Promise.resolve(false);
     const snap = opts.skipSnapshot ? null : captureNavSnapshot();
-    const myToken = ++MR.navToken;
-    const finish = (inShelf) => {
-      if (snap && snap.worldId !== targetWorld.id) {
-        pushNavReturn(snap);
-      }
-      if ($("callout")) $("callout").hidden = true;
-      MR.selectedDiagHit = null;
-      if (opts.previousName) MR.previousName = opts.previousName;
-      if (inShelf) {
-        MR.selectMap(targetWorld, opts.series ?? null, opts.bookTitles ?? null);
-      }
-      if (typeof applyTargetFn === "function") {
-        applyTargetFn(targetWorld);
-      }
-      renderNavBackPill();
-      return true;
-    };
-
-    const inShelf = Boolean(MR.shelfItems?.some((w) => w.id === targetWorld.id));
-    if (inShelf && (targetWorld._loaded || !targetWorld._url)) {
-      MR.hydrateWorld?.(targetWorld);
-      return Promise.resolve(finish(true));
-    }
-
-    return (async () => {
-      try {
-        await MR.ensureWorldLoaded(targetWorld);
-      } catch (err) {
-        if (myToken === MR.navToken) {
-          console.error(err);
-          MR.showToast(
-            "Could not load " + (targetWorld.name || targetWorld.id) + ". Retaining current view.",
-            4200,
-          );
+    return MR.openReading(MR.formatHashRoute(targetWorld.id, opts.params), {
+      configure(target) {
+        if (opts.previousName) MR.previousName = opts.previousName;
+        if (opts.series || opts.bookTitles || opts.previousName) {
+          MR.selectMap(target, opts.series ?? null, opts.bookTitles ?? null);
         }
-        return false;
-      }
-      if (myToken !== MR.navToken) return false;
-
-      if (MR.shelfItems?.some((w) => w.id === targetWorld.id)) {
-        return finish(true);
-      }
-      if (snap && snap.worldId !== targetWorld.id) {
-        pushNavReturn(snap);
-      }
-      if ($("callout")) $("callout").hidden = true;
-      MR.selectedDiagHit = null;
-      if (opts.previousName) MR.previousName = opts.previousName;
-      const opened = await MR.openShelf(targetWorld, opts.series ?? null, { preserveReturnStack: true });
-      if (!opened) return false;
-      if (opts.previousName) MR.previousName = opts.previousName;
-      if (opts.bookTitles) MR.selectMap(targetWorld, opts.series ?? null, opts.bookTitles);
-      if (typeof applyTargetFn === "function") {
-        applyTargetFn(targetWorld);
-      }
-      renderNavBackPill();
-      return true;
-    })();
+        applyTargetFn?.(target);
+      },
+      returnTo: snap && snap.worldId !== targetWorld.id ? snap : null,
+    });
   }
 
   async function navigateBack() {
-    const stack = MR.navReturnStack;
-    if (!Array.isArray(stack) || !stack.length) return false;
-    const snap = stack[stack.length - 1];
-    const target =
-      MR.worldsById?.get(snap.worldId) ||
-      (MR.shelfItems || []).find((w) => w.id === snap.worldId) ||
-      null;
-    if (!target) {
-      stack.pop();
-      renderNavBackPill();
-      return false;
+    const snap = MR.navReturnStack.at(-1);
+    if (!snap?.hash) return false;
+    // On a direct return, use the existing entry. Replacing the current
+    // entry with a copy would make the next browser Back appear to do nothing.
+    if (history.state?.sheetFrom === snap.hash) {
+      history.back();
+      return true;
     }
+    return MR.openReading(snap.hash, { replace: true });
+  }
 
-    const myToken = ++MR.navToken;
-    try {
-      await MR.ensureWorldLoaded(target);
-    } catch (err) {
-      if (myToken === MR.navToken) {
-        console.error(err);
-        MR.showToast("Could not restore " + (snap.label || snap.worldId) + ".", 4000);
-      }
-      return false;
-    }
-    if (myToken !== MR.navToken) return false;
-
-    stack.pop();
-    if ($("callout")) $("callout").hidden = true;
-    MR.selectedDiagHit = null;
-    MR._replaceNextHash = true;
-
-    const booksToPass = snap.selectedBookTitles?.length ? snap.selectedBookTitles : null;
-    if (MR.shelfItems?.some((w) => w.id === target.id)) {
-      MR.selectMap(target, snap.series || null, booksToPass);
-    } else {
-      const opened = await MR.openShelf(target, snap.series || null, { preserveReturnStack: true });
-      if (!opened) return false;
-      if (booksToPass && MR.cycles?.length) {
-        const matched = MR.cycles.filter((b) => booksToPass.includes(b.title));
-        if (matched.length) MR.setBooks?.(matched);
-      }
-    }
-
+  function restoreNavSnapshot(snap) {
+    const target = MR.worldsById.get(snap.worldId);
+    MR.selectMap(target, snap.series || null, snap.selectedBookTitles);
     if (MR.isDynamicChart(target) && snap.dynamicView) {
       const restored = cloneDynamicView(snap.dynamicView);
       const savedPlayhead = restored.playhead || null;
@@ -2409,10 +2338,6 @@
     } else if (snap.viewBox) {
       MR.fit?.(snap.viewBox, false);
     }
-
-    syncDynamicUrlHash();
-    renderNavBackPill();
-    return true;
   }
 
   // ─────────────────────────── TYPED CROSS-SHEET TARGET RESOLVERS ───────────────────────────
@@ -2767,30 +2692,14 @@
     if (act === "tl-follow") {
       const actorId = d.xrefActor || "";
       const eventId = d.xrefEvent || "";
-      navigateCrossSheet(targetWorld, () => {
-        if (actorId) {
-          updateDynamicView({ actor: actorId, fitAxes: true }, { tier: 1, refit: true });
-          if (eventId) {
-            const geom = MR.getCurrentGeom?.();
-            const ev = geom?.eventById?.get(eventId) || (MR.data.geography.events || []).find((e) => e.id === eventId);
-            if (ev) focusTimelinePlayheadOn(ev);
-          }
-        } else if (eventId) {
-          const geom = MR.getCurrentGeom?.();
-          const ev = geom?.eventById?.get(eventId) || (MR.data.geography.events || []).find((e) => e.id === eventId);
-          if (ev) focusTimelinePlayheadOn(ev);
-          MR.focusDiagramEntry?.({ diagEvent: eventId });
-        }
-      });
+      navigateCrossSheet(targetWorld, null, { params: { actor: actorId, event: eventId } });
       return true;
     }
 
     if (act === "gen-cone") {
       const nodeId = d.xrefNode;
       if (!nodeId) return false;
-      navigateCrossSheet(targetWorld, () => {
-        focusGenealogyCone(nodeId);
-      });
+      navigateCrossSheet(targetWorld, null, { params: { mode: "cone", focus: nodeId, node: nodeId } });
       return true;
     }
 
@@ -2859,6 +2768,7 @@
   MR.copyDynamicLink = copyDynamicLink;
   MR.applyDynamicParams = applyDynamicParams;
   MR.captureNavSnapshot = captureNavSnapshot;
+  MR.restoreNavSnapshot = restoreNavSnapshot;
   MR.renderNavBackPill = renderNavBackPill;
   MR.pushNavReturn = pushNavReturn;
   MR.clearNavReturnStack = clearNavReturnStack;

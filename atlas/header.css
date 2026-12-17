@@ -57,10 +57,38 @@ header {
   color: var(--gold);
   opacity: 0.88;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 @media (min-width: 1460px) {
   .series { display: block; }
 }
+
+#companions {
+  display: flex;
+  gap: 2px;
+  border-radius: 20px;
+  padding: 3px;
+  max-width: 100%;
+  border: 1px solid rgba(228, 191, 116, 0.42);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #967f53 transparent;
+}
+#companions button {
+  flex: 1 0 auto;
+  min-width: 26px;
+  gap: 3px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f2ebdb;
+}
+#companions button:hover { background: rgba(228, 191, 116, 0.16); }
+#companions button[aria-pressed="true"] { color: var(--ink-deep); background: var(--gold); }
+#companions button:focus-visible { outline: 2px solid white; outline-offset: -2px; }
 
 #styles {
   display: inline-flex;

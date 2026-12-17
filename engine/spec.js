@@ -205,7 +205,7 @@ function bibliography(file, value) {
   return Object.fromEntries(pairs);
 }
 
-function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels } = {}) {
+function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels, readWorld } = {}) {
   if (allLevels !== undefined) boolean(allLevels, "allLevels");
   const engine = loadEngine(directory);
   const file = path.resolve(spec);
@@ -230,7 +230,12 @@ function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels } 
       "unknown map " + id,
     );
   const selected = ids.length ? ids.map((id) => maps.find((m) => m.source.id === id)) : maps;
-  const worlds = selected.map((m) => compileMap(m.source, m.at, m.owner, engine, { allLevels }));
+  const worlds = selected.map(m => {
+    if (!readWorld) return compileMap(m.source, m.at, m.owner, engine, { allLevels });
+    const world = readWorld(m.source.id);
+    expect(world.id === m.source.id, m.at, "wrong cached sheet");
+    return world;
+  });
   const categories = new Map();
   for (const w of worlds) {
     if (categories.has(w.title))

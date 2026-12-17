@@ -959,26 +959,36 @@
     return focusDiagramEntry(btn.dataset, true);
   }
 
-  // Widening a view or applying a mark's click patch normally replaces the
-  // URL. Defer that write so Back restores the previous mark AND its view.
-  function selectDiagramMark(choose) {
+  // One synchronous commit for a tap, an index entry, a companion or a
+  // prepared deep link. Nested view changes must never write an intermediate
+  // address. An explicit selection also supersedes a pending load.
+  function commitReading(choose, { fromHash = false, replace = false, params, beforeCommit, returnTo } = {}) {
     if (MR._syncingHash) return choose();
+    ++MR.navToken;
     const previousView = MR.dynamicViewKey?.();
     MR._syncingHash = true;
     try {
-      if (!choose()) return false;
+      if (choose() === false) return false;
     } finally {
       MR._syncingHash = false;
     }
-    MR.syncDynamicUrlHash?.({ replace: false, preserveView: previousView === MR.dynamicViewKey?.() });
+    // Only a successful destination may dismiss the source dialog and save
+    // its return address. Distinct cards can point at the exact same mark.
+    beforeCommit?.();
+    if (!fromHash) {
+      if (returnTo) MR.pushNavReturn(returnTo);
+      const state = returnTo ? { sheetFrom: returnTo.hash } : null;
+      if (params) MR.updateUrlHash(MR.data.id, { replace, params, force: !!beforeCommit, state });
+      else MR.syncDynamicUrlHash?.({ replace, preserveView: previousView === MR.dynamicViewKey?.() });
+    }
     return true;
   }
 
-  function focusDiagramEntry(target, trace = false) {
-    return selectDiagramMark(() => focusMark(target, trace));
+  function focusDiagramEntry(target, trace = false, keepCamera = false) {
+    return commitReading(() => focusMark(target, trace, keepCamera));
   }
 
-  function focusMark({ diagNode, diagEvent, diagLink, diagItem }, trace) {
+  function focusMark({ diagNode, diagEvent, diagLink, diagItem }, trace, keepCamera) {
     const chart = MR.data.geography.chart;
     const readGeom = () => {
       const g = MR.getCurrentGeom ? MR.getCurrentGeom() : MR.map.prepareWorld(MR.data, chart, { maxLod: 0 });
@@ -999,7 +1009,7 @@
         MR.updateDynamicView?.({ mode: "atlas", panelId: null, focusId: null, eraIndex: null }, { tier: 1, refit: false });
       } else if (chart === "timeline") {
         MR.setBooks?.([], { fromPreset: true });
-        MR.updateDynamicView?.({ activeBooks: [], domain: null, actor: null, phaseId: null, loopId: null }, { tier: 1, refit: false });
+        MR.updateDynamicView?.({ activeBooks: [], domain: null, actor: null, trackIds: null, phaseId: null, loopId: null }, { tier: 1, refit: false });
       } else if (chart === "diagram") {
         MR.updateDynamicView?.({ mode: null, lens: null, focusId: null, filterIds: null, step: null }, { tier: 1, refit: false, skipIndexRefresh: true });
       }
@@ -1025,19 +1035,20 @@
     if (mobile) {
       setDrawerCollapsed(true);
     }
+    MR.hoveredHit = null;
     MR.selectedDiagHit = hit;
     const width = item
       ? Math.min(480, Math.max(240, (MR.viewW - MR.drawerInsetLeft()) / 1.65))
       : Math.min(420, Math.max(185, (MR.viewW - MR.drawerInsetLeft()) / 1.85));
     const height = (width * 2) / 3;
-    if (item && geom.sceneMeta?.geometry?.kind === "scene-index") {
+    if (!keepCamera && item && geom.sceneMeta?.geometry?.kind === "scene-index") {
       // Reserve the lower half of the view for the callout. This space
       // can extend past the plate when the last row is selected.
       const unitsPerPixel = item.w / Math.max(1, MR.viewW - MR.drawerInsetLeft());
       const above = mobile ? unitsPerPixel * (($("drawerToggle").offsetHeight || 34) + 24) : 0;
       const below = unitsPerPixel * MR.viewH / 2;
       MR.fit([item.x - 8, item.y - 8 - above, item.w + 16, item.h + 16 + above + below], false);
-    } else {
+    } else if (!keepCamera) {
       const box = relation ? linkExtent(relation) : [a - width / 2, b - height / 2, width, height];
       MR.fit(MR.clampBoxToWorldAndPanel(box, [a, b]), false);
     }
@@ -1545,7 +1556,7 @@
       const person = people.get(e.target.closest("[data-person]")?.dataset.person);
       if (person) {
         if (typeof MR.navigateCrossSheet === "function") {
-          MR.navigateCrossSheet(person.item, () => focusDiagramEntry({ diagNode: person.node.id }));
+          MR.navigateCrossSheet(person.item, null, { params: { node: person.node.id } });
         } else {
           MR.selectMap(person.item);
           focusDiagramEntry({ diagNode: person.node.id });
@@ -1764,7 +1775,7 @@
   MR.stopPlayback = stopPlayback;
   MR.openCallout = openCallout;
   MR.renderDiagramIndex = renderDiagramIndex;
-  MR.selectDiagramMark = selectDiagramMark;
+  MR.commitReading = MR.selectDiagramMark = commitReading;
   MR.focusDiagramEntry = focusDiagramEntry;
   MR.openDiagramCallout = openDiagramCallout;
   MR.bindJourneyEvents = bindJourneyEvents;

@@ -58,16 +58,15 @@
 
   function bindGlobalShortcuts() {
     window.addEventListener("keydown", (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        if ($("workReader")?.open) return;
-        return MR.find();
-      }
       if (e.key === "Escape" && !document.querySelector("dialog[open]") && MR.hasOpenPopover()) {
         e.preventDefault();
         return MR.closePopovers(true);
       }
       if (document.querySelector("dialog[open]")) return;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        return MR.find();
+      }
       if (
         e.altKey &&
         !e.ctrlKey &&
@@ -97,12 +96,11 @@
         return;
       }
 
-      if (inInteractive) return;
-
-      if (e.key === "/") {
+      if (e.key === "/" && !inTextInput && !target?.isContentEditable) {
         e.preventDefault();
         return MR.find();
       }
+      if (inInteractive) return;
       if (MR.dom.main.hidden) return;
       if (e.key.toLowerCase() === "b") {
         e.preventDefault();
@@ -371,7 +369,9 @@
 
   // Hash navigation, comparisons and tours share the same commit point.
   // Do not suppress unrelated URL writes during the asynchronous prepare step.
-  async function openReading(hash, { fromHash = false, beforeCommit, stillWanted, preserveReturnStack = true } = {}) {
+  async function openReading(hash, {
+    fromHash = false, replace = false, beforeCommit, stillWanted, preserveReturnStack = true, configure, returnTo,
+  } = {}) {
     const token = ++MR.navToken;
     const { worldId, params, hasParams } = MR.parseHashRoute(hash);
     const current = () => token === MR.navToken && (!stillWanted || stillWanted());
@@ -381,7 +381,7 @@
     try {
       await Promise.all(shelf.map(w => MR.ensureWorldLoaded(w)));
     } catch {
-      if (!current() || await MR.renewEdition?.(() => { if (!fromHash) history.pushState(null, "", hash); })) return false;
+      if (!current() || await MR.renewEdition?.(() => { if (current() && !fromHash) history.pushState(null, "", hash); })) return false;
       return current() && unavailable("Could not load " + target.name + ". Check your connection and retry.");
     }
     if (!current()) return false;
@@ -415,9 +415,9 @@
       }
     }
 
-    beforeCommit?.();
-    MR._syncingHash = true;
-    try {
+    const top = MR.navReturnStack.at(-1);
+    const restore = (replace || fromHash) && top?.hash === hash ? top : null;
+    const opened = MR.commitReading(() => {
       const same = !MR.dom.main.hidden && MR.data?.id === worldId;
       if (!same && !MR.dom.main.hidden && MR.shelfItems.includes(target)) {
         MR.selectCompanion(target);
@@ -426,26 +426,31 @@
       }
       $("callout").hidden = true;
       MR.selectedDiagHit = MR.hoveredHit = null;
-      if (visit) MR.selectVisit(visit);
+      if (restore) MR.restoreNavSnapshot(restore);
+      else if (visit) MR.selectVisit(visit);
       else if (MR.isDynamicChart()) {
         if (hasParams) MR.applyDynamicParams(params, { fromHash: true, refit: true });
         else MR.resetDynamicView({ refit: true, fromHash: true });
-        if (selectors.length) {
-          const found = MR.focusDiagramEntry({ diagEvent: params.event, diagNode: params.node, diagItem: params.item });
-          if (!found) return unavailable();
-          if (params.event) MR.focusTimelinePlayheadOn?.(MR.selectedDiagHit.event);
-        }
       } else if (same && MR.routes[MR.activeRoute]?.visits) MR.setBook(null);
-    } finally {
-      MR._syncingHash = false;
+      if (!visit && selectors.length) {
+        const found = MR.focusDiagramEntry({
+          diagEvent: params.event, diagNode: params.node, diagItem: params.item,
+        }, false, !!restore);
+        if (!found) return unavailable();
+        if (params.event) MR.focusTimelinePlayheadOn?.(MR.selectedDiagHit.event);
+      }
+      configure?.(target);
+      if (restore) {
+        MR.navReturnStack.pop();
+        MR.renderNavBackPill();
+      }
+      return true;
+    }, { fromHash, replace, params, beforeCommit, returnTo });
+    // The source modal made the destination inert until it closed.
+    if (opened && beforeCommit && selectors.length) {
+      $(visit ? "step" : "hideVisit").focus({ preventScroll: true });
     }
-    if (!fromHash) {
-      const here = MR.parseHashRoute();
-      const sameAddress = MR.formatHashRoute(here.worldId, here.params) === MR.formatHashRoute(worldId, params);
-      if (sameAddress && beforeCommit) history.pushState(null, "");
-      else MR.updateUrlHash(worldId, { params });
-    }
-    return true;
+    return opened;
   }
 
   async function syncFromHash() {
@@ -504,7 +509,7 @@
     } else {
       const resp = await fetch("data/manifest.json");
       if (!resp.ok) throw new Error("Failed to load manifest.json (HTTP " + resp.status + ")");
-      MR.atlasData = await resp.json();
+      MR.atlasData = await MR.unpack(await resp.json());
     }
 
     const fontCSS = $("atlas-fonts")?.textContent || MR.atlasData.shared?.font || "";
