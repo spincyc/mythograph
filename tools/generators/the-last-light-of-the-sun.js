@@ -41,8 +41,6 @@ function journey(name, note, visits) {
   return { name, note, visits, stops: visits.map(v => v.place), major: true, refs: citedBy(visits) };
 }
 function view(suffix, name, note, geography, routes = [], extra = "") {
-  // Source indices stay local to a sheet. The kit checks URLs, while the
-  // compiler takes edition and chapter references alongside them.
   const citations = [];
   function collect(item) {
     if (!item || typeof item !== "object") return;
@@ -55,7 +53,7 @@ function view(suffix, name, note, geography, routes = [], extra = "") {
   for (const item of citations) item.refs = item.refs.map(index => used.indexOf(index));
   return {
     title, companion, id: companion + suffix, name, note, category: "Fantasy", author: "Guy Gavriel Kay",
-    preview: [0, 0, 1400, 960], geography: { ...geography, sources }, sources: sources.filter(s => s.startsWith("https:")),
+    preview: [0, 0, 1400, 960], geography, sources,
     books: [{ title, sources, limits: [limits, extra].filter(Boolean).join(" "), routes }],
   };
 }

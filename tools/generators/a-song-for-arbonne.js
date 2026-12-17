@@ -52,9 +52,7 @@ const cite = (range, note) => ({ locator: "Chapter 1 · ¶" + range, refs: [0], 
 function view(suffix, name, note, limits, geography, routes = [], sources = [chapter]) {
   return {
     ...base, id: companion + suffix, name, note,
-    // The drawing kit checks links. The sheet compiler also accepts
-    // printed references, indexed in the same order as the route notes.
-    geography: { ...geography, sources }, sources: sources.filter(s => /^https?:/.test(s)),
+    geography, sources,
     books: [{ title, limits, routes, sources }],
   };
 }

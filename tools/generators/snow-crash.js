@@ -23,9 +23,7 @@ function publish({ limits, routes = [], sources, ...sheet }) {
   const dir = process.argv[2] || path.join(__dirname, "../../data", sheet.id);
   if (path.basename(dir) !== sheet.id) return;
   const { spec } = writeSheet(dir, { ...volume, ...sheet,
-    // The kit checks the linked bibliography. Keep the complete local index,
-    // including print citations, on both the geography and its book.
-    sources:sources.filter(s=>s.startsWith("https://")), geography:{...sheet.geography,sources}, books: [{ title, sources, limits, routes }] });
+    sources, geography:{...sheet.geography,sources}, books: [{ title, sources, limits, routes }] });
   if (sheet.anchors) {
     // Validate numeric positions first. Store shared vertices by name in the map.
     const keys = new Map(Object.entries(sheet.anchors).map(([id, point]) => [point, id]));

@@ -44,7 +44,7 @@ function publish(suffix, sheet, anchors) {
   const bibliography = sheet.sources || sources;
   const { spec } = writeSheet(dir, { id: group + suffix, companion: group, title,
     author: "Neal Stephenson", category: "Science fiction", preview: bounds, ...sheet,
-    sources:bibliography.filter(s=>s.startsWith("https://")),
+    sources: bibliography,
     geography:{...sheet.geography,sources:bibliography} });
   // The kit checks uncompressed coordinates. Name common points in the final files.
   if (anchors) {

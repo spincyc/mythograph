@@ -742,12 +742,7 @@ function journeys() {
 
 function write(dir, sheet) {
   // Kit checks resolved positions. Preserve named vertices on the land chart.
-  // Keep the kit’s linked-source check on web references. The compiler
-  // also accepts unlinked print citations in the full geography list.
-  const {spec} = writeSheet(dir, {...sheet,
-    sources:sheet.sources.filter(source=>source.startsWith("https://")),
-    geography:{...sheet.geography,sources:sheet.sources},
-  });
+  const {spec} = writeSheet(dir, sheet);
   if (sheet.anchors) {
     const map = JSON.parse(require("node:fs").readFileSync(spec, "utf8"));
     writeJSON(spec,{...map,anchors:sheet.anchors});

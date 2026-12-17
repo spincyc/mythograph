@@ -1240,10 +1240,7 @@ for (const make of [sky,chronicle,signals,warningBoard,flights,alarms]) {
   const sheet = make();
   if (process.argv[2] && path.basename(process.argv[2]) !== sheet.id) continue;
   const out = process.argv[2] || path.join(__dirname,"../../data",sheet.id);
-  // The kit checks web citations. Supply the complete ordered list,
-  // including unlinked print witnesses, to the geography it compiles.
-  const {spec} = writeSheet(out, {...sheet, sources:sheet.sources.filter(s=>/^https:/.test(s)),
-    geography:{...sheet.geography, sources:sheet.sources}});
+  const {spec} = writeSheet(out, sheet);
   if (sheet.anchors) {
     // The kit validates resolved points. Keep their keys in the source
     // files so that moving a pin moves its beacon, body and lanes with it.

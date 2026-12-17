@@ -40,9 +40,7 @@ function write(suffix, name, note, limits, geography, routes = [], more = {}, so
   if (process.argv[2] && path.basename(process.argv[2]) !== id) return;
   const dir = process.argv[2] || path.join("data", id);
   const sheet = { id, name, title, companion, author, category: "Fantasy", preview: [0, 0, 1400, 960],
-    // The drawing kit validates URLs. Keep the complete, ordered bibliography,
-    // including edition citations without links, in both compiled source lists.
-    note, geography: { ...geography, sources }, sources: sources.filter(s => s.startsWith("https:")),
+    note, geography, sources,
     books: [{ title, limits, sources, routes }], ...more };
   const { spec } = writeSheet(dir, sheet);
   // The kit checks numeric points. Restore the shared anchor names for the reader.

@@ -1356,10 +1356,7 @@ if (require.main === module) {
   for (const id of dir ? [path.basename(dir)] : Object.keys(sheets)) {
     const {anchors, ...sheet} = sheets[id]();
     const output = dir || path.join("data", id);
-    // The kit checks the web bibliography. Keep the edition locators in
-    // geography and books as plain citations with the same reference order.
-    const {spec} = writeSheet(output, {...sheet, sources: sheet.sources.filter(s => s.startsWith("https:")),
-      geography: {...sheet.geography, sources: sheet.sources}});
+    const {spec} = writeSheet(output, sheet);
     if (anchors) {
       // The kit checks concrete positions. Retain named anchors in the
       // portable spec, including the doorway on the way out of the café.

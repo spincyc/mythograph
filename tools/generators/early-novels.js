@@ -30,12 +30,10 @@ function write({ id, title, name, sources, mapSources = [], note, limits, geogra
   }
   const dir = process.argv[2] || path.join(__dirname, "../../data", id);
   if (path.basename(dir) !== id) return;
-  // The kit checks web links. Also retain the printed citation, in order,
-  // where the chronology cites a passage with no public link.
   const { spec } = writeSheet(dir, {
     id, name, title, category: "Science fiction", author: "Neal Stephenson",
     companion: group, preview: [0, 0, 1400, 960], note,
-    sources: sources.filter(s => s.startsWith("https://")), geography: { ...geography, sources: [...sources, ...mapSources] },
+    sources, geography: { ...geography, sources: [...sources, ...mapSources] },
     books: [{ title, sources, limits, routes }], ...rest,
   });
   if (anchors) {

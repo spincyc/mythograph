@@ -156,6 +156,19 @@ test("a family tree hangs children under their parents, keeps cards apart and re
   assert.throws(() => tree({ rows: [200] }).person("p", 3, "P"), /there is no row 3/);
 });
 
+test("the writer validates the bibliography it writes, including unlinked edition references", () => {
+  const sheet = { id: "reading", name: "Reading", note: "The witnesses use different editions." };
+  const sources = ["https://example.org/", "Iain M. Banks, The Player of Games (1988), Part 2", "The Player of Games · Part 2"];
+  assert.deepEqual(faults({ ...sheet, sources }), []);
+  assert.deepEqual(faults({ ...sheet, geography: { sources } }), []);
+  for (const bad of ["a book", "example.org/book", "javascript:read(), chapter 3", "https://exa mple.org/", 4]) {
+    const messages = faults({ ...sheet, sources, geography: { sources: [bad] } });
+    assert.equal(messages.length, 1);
+    assert.match(messages[0], /^sources:/);
+  }
+  assert.ok(faults({ ...sheet, sources, geography: { sources: [] } }).length);
+});
+
 test("the writer refuses obvious mistakes before anything reaches the disk", () => {
   const sheet = {
     id: "Bad Id", name: "", sources: ["a book"],

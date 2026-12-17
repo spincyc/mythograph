@@ -31,8 +31,6 @@ const chapters = {
   search: "III · The robe, the empty chain and the order to the guards",
   shop: "III · The disused shop and Nadia’s judgment of Ghazzali",
 };
-// Print locators belong in the sheet and book. Only web addresses go to
-// the kit’s top-level URL check. Assign each sheet its own local indices.
 // The later witness is the Russian translation. Use episode locators
 // rather than page numbers, which vary by device and edition.
 const laterChapters = {
@@ -70,7 +68,7 @@ function view(suffix, name, note, routes, reading) {
   const {sources} = reading;
   return {
     id: group + suffix, companion: group, title, name, author: "Guy Gavriel Kay", category: "Fantasy",
-    preview: frame, sources: sources.filter(u => u.startsWith("https://")), note, books: [{
+    preview: frame, sources, note, books: [{
       title, limits: suffix === "-watch" ? "Penguin Random House’s Chapter I excerpt only. Count nonblank lines, including the heading and dividers, as units. The sample ends before anyone reaches Abeneven." : laterLimits,
       sources, routes,
     }],

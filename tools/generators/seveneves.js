@@ -56,11 +56,10 @@ function write({ id, name, geography, note, limits, routes = [], anchors, ...res
   const local = indices.map(i => sources[i]);
   for (const o of cited) o.refs = unique(o.refs.map(i => indices.indexOf(i)));
   if (geography.chronology) geography.chronology.refs = local.map((_, i) => i);
-  // Supply web links to the drawing kit and the full bibliography to the chart.
   geography.sources = local;
   const { spec } = writeSheet(dir, {
     id, name, title, companion, author: "Neal Stephenson", category: "Science fiction",
-    preview: [0, 0, 1400, 960], sources: local.filter(s => s.startsWith("https://")), geography, note, ...rest,
+    preview: [0, 0, 1400, 960], sources: local, geography, note, ...rest,
     books: [{ title, sources: local, limits: limits + " " + provenance, routes }],
   });
   if (anchors) {

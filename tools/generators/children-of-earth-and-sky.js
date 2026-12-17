@@ -46,8 +46,7 @@ const lamp = cite("second flash on the headland",
 const sheet = (suffix, name, note, limits, geography, sources = [bay], routes = [], extra = {}) => ({
   id: group + suffix, companion: group, title, name, author: "Guy Gavriel Kay", category: "Fantasy",
   preview: [0, 0, 1400, 960], note, geography: { ...geography, sources },
-  // The kit checks linked citations. The compiler also accepts printed ones.
-  sources: sources.filter(s => s.startsWith("https://")), books: [{ title, sources, limits, routes }], ...extra
+  sources, books: [{ title, sources, limits, routes }], ...extra
 });
 const rounded = points => points.map(p => p.map(K.round));
 const close = points => [...points, points[0]];

@@ -60,7 +60,7 @@ function volume(id, title, books, sources) {
   }
   const sheet = (suffix, name, note, geography, other = {}, routes = {}) => ({
     id: id + suffix, name, title, author: "Brandon Sanderson", category: "Science fiction", companion: "stormlight",
-    layout: "dense", preview: [0, 0, 1400, 960], note, geography: { ...geography, sources }, sources: sources.filter(url => url.startsWith("https://")), ...other,
+    layout: "dense", preview: [0, 0, 1400, 960], note, geography: { ...geography, sources }, sources, ...other,
     books: books.map(title => book(title, routes[title])),
   });
   return { id, books, refs, sheet };

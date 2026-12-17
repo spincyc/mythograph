@@ -32,8 +32,7 @@ const sheet = (id, name, note, books, sources, geography, extra = {}) => ({
   id, name, title: books.length === 1 ? books[0].title : title,
   author: N.author, category: "Fantasy", companion: "sprawl", preview: [0, 0, 1400, 960],
   note, books,
-  // The kit checks URLs. The reader also accepts printed sources, kept unlinked here.
-  sources: sources.filter(s => s.startsWith("https://")), geography: { ...geography, sources }, ...extra
+  sources, geography, ...extra
 });
 const text = (x, y, text, size = 23, style = "label", tint = "ink") =>
   ({ mark: "text", at: [x, y], text, size, style, tint });

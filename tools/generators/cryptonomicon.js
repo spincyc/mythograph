@@ -670,8 +670,6 @@ function profile() {
 
 // The URL of an edition is useful for identification. Keep the evidence for
 // later scenes with the passage itself, including in the packed volume index.
-// The kit takes web references at the top level and the full bibliography in
-// geography and the book. Both lists use the same indexes for literary marks.
 function indexChapters({sources:urls,geography:g,books:[book]}) {
   const chapters = [
     "Novus Ordo Seclorum|Forays|Pedestrian|Galleon|Corregidor",

@@ -729,9 +729,6 @@ for (const [id, draw] of [[companion, map], [companion + "-timeline", timeline],
   const { anchors, ...sheet } = draw();
   const { spec } = writeSheet(dir, { id, companion, title: "Bomb Light", author: "Neal Stephenson",
     category: "Science fiction", preview: [0, 0, 1400, 960], ...sheet,
-    // The drawing kit checks URLs. The engine also accepts edition locators
-    // directly on geography, in the same indexed order as the evidence below.
-    sources: (sheet.sources || sources).filter(s => s.startsWith("https://")),
     geography: { sources: sheet.sources || sources, ...sheet.geography } });
   const read = file => JSON.parse(fs.readFileSync(file, "utf8"));
   if (anchors) {

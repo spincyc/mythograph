@@ -17,10 +17,8 @@ const sources = [
   "https://www.revistadelauniversidad.mx/articles/8b61ef46-e938-4fe7-9d9d-3e6f5c1f4665/fragmento-de-la-novela-los-murmullos",
   "https://centroderecursos.alboan.org/ebooks/0000/0087/UD_con_los_cinco_sentidos.pdf#page=154",
 ];
-// The drawing kit takes a URL list. Geography and books retain the complete
-// bibliography, with the unlinked Spanish reading copy in position zero.
 const common = { companion: group, title, author: "Juan Rulfo", category: "Literary & historical",
-  sources:sources.slice(1), preview:[0,0,1400,960] };
+  sources, preview:[0,0,1400,960] };
 const comparisons = ["", "Weatherford, opening", "Un cuento, opening", "Los murmullos, pp. 6–7", "ALBOAN, activity 18"];
 const cite = (pages, comparison = 0) => ({
   locator:"CEIA · " + pages + (comparison ? " · " + comparisons[comparison] : ""),

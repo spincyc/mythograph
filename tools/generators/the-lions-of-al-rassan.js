@@ -49,8 +49,6 @@ const book = (routes = []) => [{
   limits: "Paragraphs count the 81 nonempty paragraphs after the chapter heading on Bright Weavings, including fragments. That extract ends as the survivors leave. The HarperVoyager text also gives the preparations earlier in chapter 5 and the king’s hearing in chapter 6.",
 }];
 // Preserve the same index for the same witness across a sheet and its book.
-// The drawing kit takes web addresses at top level. The engine also accepts
-// print citations in geography and books.
 function references(sheet) {
   const lists = [];
   function collect(value) {
@@ -62,7 +60,6 @@ function references(sheet) {
   const indices = [...new Set(lists.flatMap(item => item.refs))].sort((a, b) => a - b);
   for (const item of lists) item.refs = item.refs.map(i => indices.indexOf(i));
   sheet.geography.sources = sheet.books[0].sources = indices.map(i => sources[i]);
-  sheet.sources = sheet.geography.sources.filter(s => s.startsWith("https://"));
   if (indices.some(i => i >= 13)) {
     sheet.books[0].limits = "Paragraphs count all 81 nonempty paragraphs of the Bright Weavings extract. The HarperVoyager preview ends in chapter 6. Later scenes follow unofficial English and Russian transcriptions. Page numbers belong to the editions cited by the critics.";
   }

@@ -3,6 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { round, dist } = require("./shapes");
+const { sources: validateSources } = require("../../engine/geography");
 
 // The largest plate the library takes for each kind of chart, in KB of SVG.
 const LIMIT = { land: 48, genealogy: 96, timeline: 96, diagram: 224, stars: 224, elevation: 320 };
@@ -67,14 +68,26 @@ function tidy(part) {
 }
 
 // ---- the sheet ----
+// The compiler accepts unlinked print references. Ask for enough detail
+// here to distinguish a citation like “Author, Title” from a placeholder.
+function checkSource(value) {
+  try {
+    validateSources([value], "sources");
+  } catch {
+    return false;
+  }
+  return /^https?:\/\//.test(value) || /\S.*[,·]\s*\S/u.test(value);
+}
+
 // Everything wrong with a sheet that can be seen without drawing it.
 function faults({ id, name, note, sources = [], geography = {}, places = {}, passages = [], books = [] }) {
   const out = [], say = (ok, what) => ok || out.push(what);
   say(/^[a-z][a-z0-9-]*$/.test(id || ""), "id: use lowercase letters, digits and hyphens");
   say(name, "name: the sheet needs one");
   say(note, "note: say what is known, what is estimated and what is invented");
-  say(sources.length, "sources: list at least one");
-  for (const s of sources) say(/^https?:\/\//.test(s), `sources: ${s} is not a web address`);
+  const bibliography = geography.sources ?? sources;
+  say(bibliography.length, "sources: list at least one");
+  for (const s of bibliography) say(checkSource(s), `sources: ${s} is not a web address or a printed citation`);
   const spots = { ...places.settlements, ...places.estimates }, at = (v) => (Array.isArray(v) ? v : v.at);
   const stops = new Set([...Object.keys(spots), ...(geography.nodes || []).map((n) => n.name), ...(geography.events || []).map((e) => e.name), ...(geography.stops || []).map((s) => s.name)]);
   for (const k of Object.keys(places.settlements || {})) say(!places.estimates || !(k in places.estimates), `places: ${k} is both a settlement and an estimate`);

@@ -1203,8 +1203,6 @@ function expand(view) {
   return view;
 }
 
-// The drawing kit checks the live links at sheet level. The reader also
-// displays a numbered bibliography for precise passages without stable URLs.
 // These locators follow the public samples, including their printed page
 // numbers where available. The last element selects the events and their matching visits.
 const passagesByWork = {

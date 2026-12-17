@@ -109,6 +109,8 @@ Every figure and building takes `(x, y, options)`: the middle of the thing and t
 
 A map follows the same steps with a projection instead of a floor plan, and a tree with generations instead of floors.
 
+The sheet writer accepts HTTP and HTTPS addresses and printed citations. For an unlinked edition, give the author, title, edition and passage, as in `H. G. Wells, The War of the Worlds (1898), II.10, The Epilogue`. A middle dot can also separate the title from the locator. Each list has its own numbering. When `geography.sources` is supplied, the writer uses that list for the sheet. Keep book references in the order their route and visit indices expect.
+
 ## Real ground
 
 Coasts and rivers come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain. Download the GeoJSON files from `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/<name>.geojson`: `ne_110m_land` for the whole world, `ne_50m_land` for a continent, `ne_10m_land` for a coast or an island, with the matching `rivers_lake_centerlines` and `lakes` files. Read them; never run anything downloaded.

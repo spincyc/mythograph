@@ -21,7 +21,6 @@ const sources = [
 ];
 const work = { companion, title, author: "Guy Gavriel Kay", category: "Fantasy", sources, preview: [0, 0, 1400, 960] };
 // The Russian text is a chapter witness. Keep the transcription unlinked.
-// The drawing kit validates the web references separately from this book citation.
 const names = "https://brightweavings.com/danica-and-leonora/";
 const editions = [...sources, "Guy Gavriel Kay, Блеск минувших дней (A Brightness Long Ago), trans. N. Kh. Ibragimova, AST, 2021, ISBN 978-5-17-135648-4, Chapters I–XVII", names];
 const chapter = (number, episode, note, extra = []) => ({
@@ -1439,7 +1438,6 @@ function stairsBoard() {
 
 function write(dir, { anchors, ...sheet }) {
   if (sheet.books[0].sources === editions) {
-    sheet.sources = [...sheet.sources, names];
     sheet.geography.sources = editions;
   }
   const { spec } = writeSheet(dir, sheet);

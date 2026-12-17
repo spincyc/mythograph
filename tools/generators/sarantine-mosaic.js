@@ -558,8 +558,7 @@ function land() {
 }
 
 function write(dir, {anchors, ...sheet}) {
-  const { spec } = writeSheet(dir, {...sheet, sources:sheet.sources.filter(s=>s.startsWith("https://")),
-    geography:{...sheet.geography, sources:sheet.sources}});
+  const { spec } = writeSheet(dir, sheet);
   if (anchors) {
     // writeSheet checks resolved positions. Store the shared vertices in the
     // canonical source so the three passes use one and the same gate.

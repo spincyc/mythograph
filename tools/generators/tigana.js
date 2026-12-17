@@ -31,8 +31,7 @@ function sheet(id, name, note, geography, routes = [], bibliography = sources, e
   return {
     id: companion + id, name, title, author: "Guy Gavriel Kay", category: "Fantasy", companion,
     preview: [0, 0, 1400, 960], note,
-    // The drawing kit takes URLs here. The compiler also accepts print citations in both source lists.
-    sources: bibliography.filter(s => s.startsWith("https://")), geography: { ...geography, sources: bibliography },
+    sources: bibliography, geography,
     books: [{ title, routes, sources: bibliography, limits: [limits, extra].filter(Boolean).join(" ") }],
   };
 }

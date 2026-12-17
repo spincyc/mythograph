@@ -63,9 +63,7 @@ function write(suffix, draw) {
   }
   const { limits, routes = [], anchors, ...view } = draw(cite);
   const books = [{ title, sources, limits, routes }];
-  // The kit checks the web links. The geography and each book carry the
-  // same ordered bibliography, including the unlinked print references.
-  const { spec } = writeSheet(dir, { id, ...shared, sources: sources.filter(s => s.startsWith("https://")),
+  const { spec } = writeSheet(dir, { id, ...shared, sources,
     books, ...view, geography: { ...view.geography, sources } });
   // The kit validates numeric positions. Preserve the named positions in the
   // manifest so a path will always end at the corresponding settlement.
