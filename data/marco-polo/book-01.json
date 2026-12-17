@@ -1,0 +1,263 @@
+{
+  "title": "The Book of Ser Marco Polo",
+  "limits": "Yule and Cordier, both volumes. The arc counts Book I, XLV–LVI. Clothing, gate, pen and book are imagined. Modern GeoNames points (CC BY 4.0) give approximate locations. The open ring uses Kharkhorin near Karakorum. Zayton follows coastal Quanzhou. Modern shores and rivers come from Natural Earth. The prologue routes join named places schematically. No mileage follows from their bends.",
+  "routes": [
+    {
+      "name": "The narrator",
+      "time": "Prologue to Book IV",
+      "note": "Each step turns a page. Two passages mention Campichu and two mention Caracoron. Look for the people each passage names.",
+      "major": true,
+      "visits": [
+        {
+          "id": "book/writing",
+          "place": "Genoa",
+          "label": "A book in prison",
+          "locator": "I · Prologue · L12510–12515",
+          "note": "In prison at Genoa in 1298, Marco has Rusticiano of Pisa put his account into writing.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "book/stay",
+          "place": "Campichu",
+          "label": "A year on a mission",
+          "locator": "I · I.XLIV · L24397–24402",
+          "note": "The last lines at Campichu name Maffeo and Marco on a mission. They stay a whole year. In the next sentence the teller offers to take the reader north.",
+          "refs": [0, 2],
+          "links": [
+            { "label": "The year", "hash": "#marco-polo-timeline?event=year" },
+            { "label": "Yule’s variant", "hash": "#marco-polo-timeline?event=nicolo" },
+            { "label": "The stay", "hash": "#marco-polo-itinerary?item=campichu" }
+          ]
+        },
+        {
+          "id": "book/history",
+          "place": "Caracoron",
+          "label": "The history opens",
+          "locator": "I · I.XLVI · L24664–24669",
+          "note": "A few lines about Caracoron open a history of how the Tartars came to power. The chapter makes no claim that Marco visited the city.",
+          "refs": [0, 12],
+          "links": [
+            { "label": "The change of subject", "hash": "#marco-polo-timeline?event=city" },
+            { "label": "Chinghis becomes Kaan", "hash": "#marco-polo-timeline?event=kaan" }
+          ]
+        },
+        {
+          "id": "book/return",
+          "place": "Campichu",
+          "label": "The narrator returns",
+          "locator": "I · I.LVI · L27082–27086",
+          "note": "Having reached the ocean, the narrator invites the reader back to Campichu. He describes no ride back. The next chapter starts east from the same place.",
+          "refs": [0, 2],
+          "links": [
+            { "label": "The invitation", "hash": "#marco-polo-timeline?event=return" },
+            { "label": "Five marches east", "hash": "#marco-polo-timeline?event=east" }
+          ]
+        },
+        {
+          "id": "book/west",
+          "place": "Cambaluc",
+          "label": "Four months west",
+          "locator": "II · II.XXXV · L1388–1394",
+          "note": "The Emperor sends Marco on business in the western provinces. Here the book names the traveller and gives him four months on the road west from Cambaluc.",
+          "refs": [1, 6],
+          "links": [
+            { "label": "On the road", "hash": "#marco-polo-itinerary?item=west" }
+          ]
+        },
+        {
+          "id": "book/yanju",
+          "place": "Yanju",
+          "label": "A disputed office",
+          "locator": "II · II.LXVIII · L8956–8965 and note 3, L9052–9069",
+          "note": "The book gives Marco three years governing Yanju. Yule discusses a reading in which he simply stayed there and doubts the grander title of Governor-General.",
+          "refs": [1, 3]
+        },
+        {
+          "id": "book/kinsay",
+          "place": "Kinsay",
+          "label": "The queen’s letter",
+          "locator": "II · II.LXXVI · L10609–10627",
+          "note": "The queen wants Bayan to pass her plea to the Kaan. Her document gives Kinsay 12,000 bridges. The narrator says Marco later saw the city for himself. He never credits Marco with counting the bridges.",
+          "refs": [1, 5]
+        },
+        {
+          "id": "book/port",
+          "place": "Zayton",
+          "label": "Back to the port",
+          "locator": "II · II.LXXXII · L13063–13075 and III.IV · L14434–14440",
+          "note": "The instructions take the reader five days from Fuju to Zayton. Later the teller says Marco never visited the region just described at sea and takes up the book again at this port.",
+          "refs": [1, 4]
+        },
+        {
+          "id": "book/princes",
+          "place": "Caracoron",
+          "label": "Nomogan and George",
+          "locator": "II · IV.II · L25068–25076",
+          "note": "Caidu draws near Caracoron. The two princes waiting there are Nomogan, the Kaan’s son, and George, Prester John’s grandson. Marco has no part in this scene.",
+          "refs": [1, 12],
+          "links": [
+            { "label": "The first description", "hash": "#marco-polo-timeline?event=city" }
+          ]
+        }
+      ],
+      "stops": ["Genoa", "Campichu", "Caracoron", "Campichu", "Cambaluc", "Yanju", "Kinsay", "Zayton", "Caracoron"],
+      "refs": [0, 11, 2, 12, 1, 6, 3, 5, 4, 17, 18]
+    },
+    {
+      "name": "Nicolas and Maffeo",
+      "time": "Prologue I–IX",
+      "note": "The brothers cross the Black Sea and later make their way back to Venice. Young Marco joins them on the next journey.",
+      "major": true,
+      "visits": [
+        {
+          "id": "brothers/crossing",
+          "place": "Constantinople",
+          "label": "A disputed year",
+          "locator": "I · Prologue I · L12526–12549",
+          "note": "The brothers already have their wares from Venice. For their crossing to Soldaia, Yule prints 1260 in place of the 1250 he finds in the chief texts.",
+          "refs": [0, 14]
+        },
+        {
+          "id": "brothers/jewels",
+          "place": "Soldaia",
+          "label": "Across the sea",
+          "locator": "I · Prologue I · L12526–12533",
+          "note": "Nicolas, Marco’s father, and Maffeo, his uncle, take jewels across the sea to Soldaia.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "brothers/wait",
+          "place": "Bocara",
+          "label": "Unable to leave",
+          "locator": "I · Prologue III · L12943–12952",
+          "note": "In Bocara the brothers can neither go forward nor turn back. They spend three years there and meet envoys bound for the Kaan.",
+          "refs": [0, 16],
+          "links": [
+            { "label": "Three years", "hash": "#marco-polo-itinerary?item=bocara" }
+          ]
+        },
+        {
+          "id": "brothers/legate",
+          "place": "Acre",
+          "label": "The Pope has died",
+          "locator": "I · Prologue IX · L13250–13262",
+          "note": "In April 1269 the brothers come to Acre. The legate tells them to wait for the election of a new Pope.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "brothers/home",
+          "place": "Negropont",
+          "label": "A sea passage",
+          "locator": "I · Prologue IX · L13263–13265",
+          "note": "The brothers leave Acre for Negropont and continue by sea to Venice.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "brothers/son",
+          "place": "Venice",
+          "label": "A son of fifteen",
+          "locator": "I · Prologue IX · L13265–13269",
+          "note": "Nicolas finds his wife dead and his son Marco fifteen years old. The brothers wait a couple of years.",
+          "refs": [0, 10]
+        }
+      ],
+      "stops": ["Constantinople", "Soldaia", "Bocara", "Acre", "Negropont", "Venice"],
+      "refs": [0, 14, 15, 16, 9, 7, 10, 17, 18]
+    },
+    {
+      "name": "The three Polos",
+      "time": "Prologue X–XVIII",
+      "note": "Marco leaves Venice with the brothers. The break between Acre and Trebizond holds the embassy to the Kaan and the voyage with Cocachin.",
+      "major": true,
+      "visits": [
+        {
+          "id": "family/depart",
+          "place": "Venice",
+          "label": "Marco joins them",
+          "locator": "I · Prologue X · L13320–13324",
+          "note": "The brothers decide to wait no longer. They take Marco with them to Acre.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "family/permission",
+          "place": "Acre",
+          "label": "A request",
+          "locator": "I · Prologue X · L13323–13327",
+          "note": "The travellers ask the legate for permission to fetch oil in Jerusalem.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "family/oil",
+          "place": "Jerusalem",
+          "label": "Oil for the Kaan",
+          "locator": "I · Prologue X · L13325–13329",
+          "note": "The Polos take oil from the lamp at the Sepulchre for the Kaan.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "family/back",
+          "place": "Acre",
+          "label": "Back with the oil",
+          "locator": "I · Prologue X · L13327–13329",
+          "note": "The three return from Jerusalem with the oil. Here the book gives the journey back to Acre as plainly as the journey out.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "family/trebizond",
+          "place": "Trebizond",
+          "label": "After Kiacatu",
+          "locator": "I · Prologue XVIII · L14086–14089",
+          "note": "After leaving Kiacatu the travellers reach Trebizond. The prologue has just recounted their voyage escorting Cocachin.",
+          "refs": [0, 13]
+        },
+        {
+          "id": "family/constantinople",
+          "place": "Constantinople",
+          "label": "On the way home",
+          "locator": "I · Prologue XVIII · L14086–14089",
+          "note": "This time Constantinople comes between Trebizond and Negropont on the way home.",
+          "refs": [0, 14]
+        },
+        {
+          "id": "family/negropont",
+          "place": "Negropont",
+          "label": "A familiar passage",
+          "locator": "I · Prologue XVIII · L14086–14089",
+          "note": "Marco now shares the passage from Negropont to Venice that the brothers made in chapter IX.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "family/venice",
+          "place": "Venice",
+          "label": "Venice in 1295",
+          "locator": "I · Prologue XVIII · L14086–14089",
+          "note": "The prologue ends the journey at Venice in 1295. Its opening has already carried the reader forward to prison in Genoa.",
+          "refs": [0, 10]
+        }
+      ],
+      "stops": ["Venice", "Acre", "Jerusalem", "Acre", "Trebizond", "Constantinople", "Negropont", "Venice"],
+      "refs": [0, 10, 9, 8, 13, 14, 7, 17, 18]
+    }
+  ],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+    "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+    "https://www.geonames.org/1785036/",
+    "https://www.geonames.org/1787227/",
+    "https://www.geonames.org/1797353/",
+    "https://www.geonames.org/1808926/",
+    "https://www.geonames.org/1816670/",
+    "https://www.geonames.org/260133/",
+    "https://www.geonames.org/281184/",
+    "https://www.geonames.org/295721/",
+    "https://www.geonames.org/3164603/",
+    "https://www.geonames.org/3176219/",
+    "https://www.geonames.org/7648891/",
+    "https://www.geonames.org/738648/",
+    "https://www.geonames.org/745044/",
+    "https://www.geonames.org/692315/",
+    "https://www.geonames.org/1217662/",
+    "https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ]
+}

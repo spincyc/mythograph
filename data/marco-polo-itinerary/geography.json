@@ -1,0 +1,365 @@
+{
+  "chart": "diagram",
+  "note": "At Acre the travellers come back with oil. At Campichu the narrator comes back to a place in the book. Look for the single year beside the names of Marco and Maffeo.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+    "https://www.gutenberg.org/cache/epub/12410/pg12410.txt"
+  ],
+  "archetype": "itinerary",
+  "kicker": "Marco Polo",
+  "subtitle": "Three stays in two volumes",
+  "edition": "Yule and Cordier",
+  "spec": {
+    "title": "Who stayed a year?",
+    "work": "The Book of Ser Marco Polo",
+    "edition": "Yule and Cordier",
+    "ordinate": "stop-sequence",
+    "travelers": [
+      {
+        "id": "prologue",
+        "name": "Maffeo’s journeys",
+        "color": "#225979",
+        "note": "Maffeo first travels with his brother Nicolas. Marco joins his father and uncle at Venice."
+      },
+      {
+        "id": "pair",
+        "name": "Marco and Maffeo",
+        "color": "#a53828",
+        "note": "The two names in the printed account of the year at Campichu."
+      },
+      {
+        "id": "voice",
+        "name": "The narrator",
+        "color": "#854878",
+        "note": "Only the narration returns from the north."
+      },
+      {
+        "id": "marco",
+        "name": "Marco",
+        "color": "#366c49",
+        "note": "The traveller named on the western mission and in the account of Samara."
+      }
+    ],
+    "panels": [
+      { "id": "bocara-years", "label": "At Bocara", "unit": "year" },
+      { "id": "prologue", "label": "In the prologue", "unit": "step" },
+      { "id": "year", "label": "At Campichu", "unit": "year" },
+      { "id": "reading", "label": "As the book unfolds", "unit": "step" },
+      { "id": "weather", "label": "At Samara", "unit": "month" }
+    ],
+    "stations": [
+      {
+        "id": "at-bocara",
+        "name": "Bocara",
+        "row": 1,
+        "sublabel": "The two brothers",
+        "note": "I · Prologue III · L12943–12952 · Nicolas and Maffeo can neither go on nor turn back. They stay three years in Bocara. The young Marco has yet to join them."
+      },
+      {
+        "id": "at-depart",
+        "name": "Venice",
+        "row": 2,
+        "sublabel": "Marco joins them",
+        "note": "I · Prologue X · L13320–13324 · The two brothers have come back from their first journey. Now they take Marco with them."
+      },
+      {
+        "id": "at-permission",
+        "name": "Acre",
+        "row": 3,
+        "sublabel": "Oil for the Kaan",
+        "note": "I · Prologue X · L13323–13327 · The three go back to Acre and seek permission to go to Jerusalem."
+      },
+      {
+        "id": "at-oil",
+        "name": "Jerusalem",
+        "row": 4,
+        "sublabel": "The Sepulchre",
+        "note": "I · Prologue X · L13325–13329 · The Kaan had asked for oil from the lamp. The legate gives permission and the three obtain the oil."
+      },
+      {
+        "id": "at-campichu",
+        "name": "Campichu",
+        "row": 5,
+        "sublabel": "Marco and Maffeo",
+        "note": "I · I.XLIV · L24397–24402 · The last lines at Campichu name Maffeo and Marco on a mission. They stay a whole year. In the next sentence the teller offers to take the reader north."
+      },
+      {
+        "id": "at-history",
+        "name": "Caracoron",
+        "row": 6,
+        "sublabel": "A history opens",
+        "note": "I · I.XLVI · L24664–24669 · A few lines about Caracoron open a history of how the Tartars came to power. The chapter makes no claim that Marco visited the city."
+      },
+      {
+        "id": "at-west",
+        "name": "Cambaluc",
+        "row": 7,
+        "sublabel": "The Kaan sends him",
+        "note": "II · II.XXXV · L1388–1394 · The Emperor sends Marco on business in the western provinces. Here the book names the traveller and gives him four months on the road west from Cambaluc."
+      },
+      {
+        "id": "at-samara",
+        "name": "Samara",
+        "row": 8,
+        "sublabel": "Contrary winds",
+        "note": "II · III.X · L16019–16027 · In the kingdom of Samara the weather keeps Marco from sailing on for five months. The account of the delay stands apart from the prologue’s sailing times."
+      }
+    ],
+    "samples": [
+      {
+        "id": "bocara",
+        "stationId": "at-bocara",
+        "place": "Bocara",
+        "row": 1,
+        "order": 1,
+        "panelId": "bocara-years",
+        "clock": "At Bocara",
+        "unit": "year",
+        "position": 0,
+        "end": 3,
+        "label": "Three years",
+        "kind": "dwell",
+        "travelerId": "prologue",
+        "books": ["The Book of Ser Marco Polo"],
+        "evidence": "primary",
+        "locator": "I · Prologue III · L12943–12952",
+        "note": "Nicolas and Maffeo can neither go on nor turn back. They stay three years in Bocara. The young Marco has yet to join them.",
+        "refs": [0]
+      },
+      {
+        "id": "depart",
+        "stationId": "at-depart",
+        "place": "Venice",
+        "row": 2,
+        "order": 2,
+        "panelId": "prologue",
+        "clock": "In the prologue",
+        "unit": "step",
+        "position": 1,
+        "label": "Three set out",
+        "kind": "departure",
+        "travelerId": "prologue",
+        "books": ["The Book of Ser Marco Polo"],
+        "evidence": "primary",
+        "locator": "I · Prologue X · L13320–13324",
+        "note": "The two brothers have come back from their first journey. Now they take Marco with them.",
+        "refs": [0]
+      },
+      {
+        "id": "permission",
+        "stationId": "at-permission",
+        "place": "Acre",
+        "row": 3,
+        "order": 3,
+        "panelId": "prologue",
+        "clock": "In the prologue",
+        "unit": "step",
+        "position": 2,
+        "label": "With the legate",
+        "kind": "arrival",
+        "travelerId": "prologue",
+        "books": ["The Book of Ser Marco Polo"],
+        "evidence": "primary",
+        "locator": "I · Prologue X · L13323–13327",
+        "note": "The three go back to Acre and seek permission to go to Jerusalem.",
+        "refs": [0]
+      },
+      {
+        "id": "oil",
+        "stationId": "at-oil",
+        "place": "Jerusalem",
+        "row": 4,
+        "order": 4,
+        "panelId": "prologue",
+        "clock": "In the prologue",
+        "unit": "step",
+        "position": 3,
+        "label": "They fetch oil",
+        "kind": "stop",
+        "travelerId": "prologue",
+        "books": ["The Book of Ser Marco Polo"],
+        "evidence": "primary",
+        "locator": "I · Prologue X · L13325–13329",
+        "note": "The Kaan had asked for oil from the lamp. The legate gives permission and the three obtain the oil.",
+        "refs": [0]
+      },
+      {
+        "id": "back",
+        "stationId": "at-permission",
+        "place": "Acre",
+        "row": 3,
+        "order": 5,
+        "panelId": "prologue",
+        "clock": "In the prologue",
+        "unit": "step",
+        "position": 4,
+        "label": "With the oil",
+        "kind": "arrival",
+        "travelerId": "prologue",
+        "books": ["The Book of Ser Marco Polo"],
+        "evidence": "primary",
+        "locator": "I · Prologue X · L13328–13329",
+        "note": "The three return to Acre with the oil. Compare the very different return to Campichu in the last sentence of I.LVI.",
+        "refs": [0]
+      },
+      {
+        "id": "campichu",
+        "stationId": "at-campichu",
+        "place": "Campichu",
+        "row": 5,
+        "order": 6,
+        "panelId": "year",
+        "clock": "At Campichu",
+        "unit": "year",
+        "position": 0,
+        "end": 1,
+        "label": "One year",
+        "kind": "dwell",
+        "travelerId": "pair",
+        "books": ["The Book of Ser Marco Polo"],
+        "evidence": "primary",
+        "locator": "I · I.XLIV · L24397–24402",
+        "note": "The last lines at Campichu name Maffeo and Marco on a mission. They stay a whole year. In the next sentence the teller offers to take the reader north.",
+        "refs": [0]
+      },
+      {
+        "id": "history",
+        "stationId": "at-history",
+        "place": "Caracoron",
+        "row": 6,
+        "order": 7,
+        "panelId": "reading",
+        "clock": "As the book unfolds",
+        "unit": "step",
+        "position": 1,
+        "label": "A description",
+        "kind": "report",
+        "travelerId": "voice",
+        "books": ["The Book of Ser Marco Polo"],
+        "evidence": "primary",
+        "locator": "I · I.XLVI · L24664–24669",
+        "note": "A few lines about Caracoron open a history of how the Tartars came to power. The chapter makes no claim that Marco visited the city.",
+        "refs": [0]
+      },
+      {
+        "id": "resume",
+        "stationId": "at-campichu",
+        "place": "Campichu",
+        "row": 5,
+        "order": 8,
+        "panelId": "reading",
+        "clock": "As the book unfolds",
+        "unit": "step",
+        "position": 2,
+        "label": "The narrator",
+        "kind": "report",
+        "travelerId": "voice",
+        "books": ["The Book of Ser Marco Polo"],
+        "evidence": "primary",
+        "locator": "I · I.LVI · L27082–27086",
+        "note": "Having reached the ocean, the narrator invites the reader back to Campichu. He describes no ride back. The next chapter starts east from the same place.",
+        "refs": [0]
+      },
+      {
+        "id": "west",
+        "stationId": "at-west",
+        "place": "Cambaluc",
+        "row": 7,
+        "order": 9,
+        "panelId": "reading",
+        "clock": "As the book unfolds",
+        "unit": "step",
+        "position": 3,
+        "label": "Four months west",
+        "kind": "departure",
+        "travelerId": "marco",
+        "books": ["The Book of Ser Marco Polo"],
+        "evidence": "primary",
+        "locator": "II · II.XXXV · L1388–1394",
+        "note": "The Emperor sends Marco on business in the western provinces. Here the book names the traveller and gives him four months on the road west from Cambaluc.",
+        "refs": [1]
+      },
+      {
+        "id": "samara",
+        "stationId": "at-samara",
+        "place": "Samara",
+        "row": 8,
+        "order": 10,
+        "panelId": "weather",
+        "clock": "At Samara",
+        "unit": "month",
+        "position": 0,
+        "end": 5,
+        "label": "Five months",
+        "kind": "dwell",
+        "travelerId": "marco",
+        "books": ["The Book of Ser Marco Polo"],
+        "evidence": "primary",
+        "locator": "II · III.X · L16019–16027",
+        "note": "In the kingdom of Samara the weather keeps Marco from sailing on for five months. The account of the delay stands apart from the prologue’s sailing times.",
+        "refs": [1]
+      }
+    ],
+    "legs": [
+      {
+        "from": "bocara",
+        "to": "depart",
+        "note": "Prologue III–X. The brothers visit the Kaan and return to Venice. Marco joins them there.",
+        "dashed": true,
+        "books": ["The Book of Ser Marco Polo"],
+        "locator": "I · Prologue III · L12943–12952 and I · Prologue X · L13320–13324",
+        "refs": [0]
+      },
+      {
+        "from": "depart",
+        "to": "permission",
+        "note": "Prologue X. Marco goes with the brothers from Venice to Acre.",
+        "dashed": false,
+        "books": ["The Book of Ser Marco Polo"],
+        "locator": "I · Prologue X · L13320–13324 and I · Prologue X · L13323–13327",
+        "refs": [0]
+      },
+      {
+        "from": "permission",
+        "to": "oil",
+        "note": "Prologue X. The legate lets the travellers go to Jerusalem.",
+        "dashed": false,
+        "books": ["The Book of Ser Marco Polo"],
+        "locator": "I · Prologue X · L13323–13327 and I · Prologue X · L13325–13329",
+        "refs": [0]
+      },
+      {
+        "from": "oil",
+        "to": "back",
+        "note": "Prologue X. They carry the oil back to Acre.",
+        "dashed": false,
+        "books": ["The Book of Ser Marco Polo"],
+        "locator": "I · Prologue X · L13325–13329 and I · Prologue X · L13328–13329",
+        "refs": [0]
+      },
+      {
+        "from": "history",
+        "to": "resume",
+        "note": "I.XLVI–LVI. The book moves from a history to a return in the telling. Marco’s whereabouts remain open.",
+        "dashed": true,
+        "books": ["The Book of Ser Marco Polo"],
+        "locator": "I · I.XLVI · L24664–24669 and I · I.LVI · L27082–27086",
+        "refs": [0]
+      },
+      {
+        "from": "west",
+        "to": "samara",
+        "note": "II.XXXV and III.X. The book makes many changes of scene before Marco’s delay on the island.",
+        "dashed": true,
+        "books": ["The Book of Ser Marco Polo"],
+        "locator": "II · II.XXXV · L1388–1394 and II · III.X · L16019–16027",
+        "refs": [1]
+      }
+    ],
+    "notes": [
+      "I.XLIV names two travellers. Yule’s note 5 adds Nicolo in the G. Text.",
+      "II.XXXV counts travel west. III.X counts time ashore."
+    ],
+    "colophon": "Read down in book order. Each bar starts at zero. The narrator returns to Campichu in chapter LVI."
+  }
+}

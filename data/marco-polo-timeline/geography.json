@@ -1,0 +1,381 @@
+{
+  "chart": "timeline",
+  "note": "Read across the changes of voice. The history begins at Caracoron. When the chapter numbers reach LVI, the teller brings us back to Campichu. The last named stay is still in XLIV.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+    "https://www.gutenberg.org/cache/epub/12410/pg12410.txt"
+  ],
+  "archetype": "chronicle",
+  "calendar": "Book I · chapters",
+  "cartouche": [700, 42],
+  "chronology": {
+    "basis": "Each step on the axis is one chapter of Book I in Yule and Cordier. Switch to passage order to separate the invitations to travel from the stay and from the falcon country.",
+    "travel": "Twelve chapters after XLIV, the narrator returns to Campichu. The line for the Polos stays empty through the history of the Kaans. In II.XXXV the book explicitly sends Marco west from Cambaluc.",
+    "uncertainty": "Yule’s notes to XLIV and LVI give different parties and different distances. The promise of sixty days cannot date a northern journey for Marco.",
+    "refs": [0, 1]
+  },
+  "events": [
+    {
+      "id": "year",
+      "name": "Marco and Maffeo",
+      "track": "polo",
+      "t": 44,
+      "date": "One year",
+      "kind": "milestone",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 1,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.XLIV · L24397–24402",
+      "note": "The last lines at Campichu name Maffeo and Marco on a mission. They stay a whole year. In the next sentence the teller offers to take the reader north.",
+      "refs": [0]
+    },
+    {
+      "id": "north",
+      "name": "North with the reader",
+      "track": "voice",
+      "t": 44,
+      "kind": "divergence",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 2,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.XLIV · L24400–24402",
+      "note": "The last sentence changes the travelling party. The promise is to take “you” sixty days north.",
+      "refs": [0]
+    },
+    {
+      "id": "nicolo",
+      "name": "Nicolo in note 5",
+      "track": "polo",
+      "t": 44,
+      "date": "G. Text",
+      "kind": "revelation",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 3,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.XLIV · note 5 · L24552–24554",
+      "note": "Yule follows Pauthier for the mission. The G. Text adds Nicolo and gives the party private business.",
+      "refs": [0]
+    },
+    {
+      "id": "xlv",
+      "name": "Etzina",
+      "track": "voice",
+      "t": 45,
+      "kind": "milestone",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 4,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.XLV · L24564–24578",
+      "note": "The voice addresses a rider. Twelve days bring you to Etzina, where you must provision for forty days of desert. The province beyond it goes unnamed here.",
+      "refs": [0]
+    },
+    {
+      "id": "city",
+      "name": "Caracoron",
+      "track": "history",
+      "t": 46,
+      "kind": "divergence",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 5,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.XLVI · L24664–24669",
+      "note": "A few lines about Caracoron open a history of how the Tartars came to power. The chapter makes no claim that Marco visited the city.",
+      "refs": [0]
+    },
+    {
+      "id": "kaan",
+      "name": "Chinghis chosen",
+      "track": "history",
+      "t": 47,
+      "kind": "milestone",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 6,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.XLVII · L25461–25470",
+      "note": "The story goes back to the election of Chinghis Kaan. The narrator gives the year as 1187 and turns to his conquests.",
+      "refs": [0]
+    },
+    {
+      "id": "xlviii",
+      "name": "The summons",
+      "track": "history",
+      "t": 48,
+      "kind": "milestone",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 7,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.XLVIII · L25545–25558",
+      "note": "Prester John’s message enrages Chinghis. He musters his forces and warns Prester John to defend himself.",
+      "refs": [0]
+    },
+    {
+      "id": "xlix",
+      "name": "The split cane",
+      "track": "history",
+      "t": 49,
+      "kind": "milestone",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 8,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.XLIX · L25584–25608",
+      "note": "At Tanduc the astrologers give each half of a split cane the name of one of the rivals. The half called Chinghis rises above the other.",
+      "refs": [0]
+    },
+    {
+      "id": "l",
+      "name": "Prester John falls",
+      "track": "history",
+      "t": 50,
+      "kind": "battle",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 9,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.L · L25731–25737",
+      "note": "After two days of rest the armies fight. In this telling Chinghis wins and Prester John dies.",
+      "refs": [0]
+    },
+    {
+      "id": "li",
+      "name": "Cublay reigns",
+      "track": "history",
+      "t": 51,
+      "kind": "milestone",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 10,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.LI · L25804–25816",
+      "note": "The teller lists rulers down to Cublay, whom he calls the sixth and the strongest. He promises to show the extent of Cublay’s power.",
+      "refs": [0]
+    },
+    {
+      "id": "lii",
+      "name": "Felt houses",
+      "track": "custom",
+      "t": 52,
+      "kind": "divergence",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 11,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.LII · L26189–26198",
+      "note": "The story turns to the annual movement between winter plains and summer pastures. The narrator describes round houses that go with their owners.",
+      "refs": [0]
+    },
+    {
+      "id": "liii",
+      "name": "Natigay",
+      "track": "custom",
+      "t": 53,
+      "kind": "milestone",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 12,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.LIII · L26398–26409",
+      "note": "Natigay watches over children, cattle and crops in this account. At meals the household greases the mouths of figures made from cloth and felt.",
+      "refs": [0]
+    },
+    {
+      "id": "liv",
+      "name": "Bows and armour",
+      "track": "custom",
+      "t": 54,
+      "kind": "milestone",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 13,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.LIV · L26594–26602",
+      "note": "The narrator praises archery, describes armour of hardened hide and turns to how soldiers find food on the march.",
+      "refs": [0]
+    },
+    {
+      "id": "lv",
+      "name": "Marks on cattle",
+      "track": "custom",
+      "t": 55,
+      "kind": "milestone",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 14,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.LV · L26913–26924",
+      "note": "A list of punishments for theft leads to a description of owners’ brands on animals sent to graze without a keeper.",
+      "refs": [0]
+    },
+    {
+      "id": "bargu",
+      "name": "Beyond Bargu",
+      "track": "custom",
+      "t": 56,
+      "kind": "milestone",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 15,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.LVI · L27054–27080",
+      "note": "Beyond Caracoron comes the plain of Bargu. Beyond the plain are the ocean and the mountains where the Kaan sends for peregrines.",
+      "refs": [0]
+    },
+    {
+      "id": "return",
+      "name": "Campichu again",
+      "track": "voice",
+      "t": 56,
+      "kind": "convergence",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 16,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.LVI · L27082–27086",
+      "note": "Having reached the ocean, the narrator invites the reader back to Campichu. He describes no ride back. The next chapter starts east from the same place.",
+      "refs": [0]
+    },
+    {
+      "id": "east",
+      "name": "East to Erguiul",
+      "track": "voice",
+      "t": 57,
+      "kind": "divergence",
+      "major": true,
+      "segment": "north",
+      "readingOrder": 17,
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.LVII · L27333–27338",
+      "note": "Five marches east from Campichu take the reader to Erguiul. The new direction begins with another “you”.",
+      "refs": [0]
+    }
+  ],
+  "tracks": [
+    { "id": "voice", "label": "The reader", "sublabel": "Directions", "tint": "#a53828", "kind": "thread" },
+    { "id": "history", "label": "The Kaans", "sublabel": "War and rule", "tint": "#225979", "kind": "thread" },
+    { "id": "custom", "label": "Descriptions", "sublabel": "Houses to hawks", "tint": "#906423", "kind": "thread" },
+    { "id": "polo", "label": "The Polos", "sublabel": "Named at rest", "tint": "#376548", "kind": "thread" }
+  ],
+  "links": [
+    {
+      "from": "year",
+      "to": "north",
+      "kind": "divergence",
+      "label": "From them to you",
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.XLIV · L24397–24402 and I · I.XLIV · L24400–24402",
+      "note": "Maffeo and Marco are the last named travellers before the narrator addresses the reader.",
+      "refs": [0]
+    },
+    {
+      "from": "xlv",
+      "to": "city",
+      "kind": "divergence",
+      "label": "From road to history",
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.XLV · L24564–24578 and I · I.XLVI · L24664–24669",
+      "note": "Etzina ends on a promise to name a province. The next chapter opens on a city and begins a history.",
+      "refs": [0]
+    },
+    {
+      "from": "xlix",
+      "to": "l",
+      "kind": "foreshadow",
+      "label": "An omen",
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.XLIX · L25584–25608 and I · I.L · L25731–25737",
+      "note": "The movement of the cane anticipates the battle’s outcome.",
+      "refs": [0]
+    },
+    {
+      "from": "li",
+      "to": "lii",
+      "kind": "divergence",
+      "label": "From rulers to tents",
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.LI · L25804–25816 and I · I.LII · L26189–26198",
+      "note": "The present reign gives way to the movements of people and houses through the seasons.",
+      "refs": [0]
+    },
+    {
+      "from": "bargu",
+      "to": "return",
+      "kind": "convergence",
+      "label": "Back on the page",
+      "books": ["The Book of Ser Marco Polo"],
+      "locator": "I · I.LVI · L27054–27080 and I · I.LVI · L27082–27086",
+      "note": "The northern sea and Campichu share chapter LVI. The narrator changes the subject in a sentence.",
+      "refs": [0]
+    }
+  ],
+  "scale": {
+    "unit": "chapter",
+    "xLeft": 154,
+    "xRight": 1360,
+    "segments": [
+      { "id": "north", "t0": 43, "t1": 58, "mode": "linear", "weight": 1 }
+    ]
+  },
+  "axis": {
+    "ticks": [
+      { "t": 44, "label": "XLIV", "major": true, "segment": "north" },
+      { "t": 45, "label": "XLV", "major": true, "segment": "north" },
+      { "t": 46, "label": "XLVI", "major": true, "segment": "north" },
+      { "t": 47, "label": "XLVII", "major": true, "segment": "north" },
+      { "t": 48, "label": "XLVIII", "major": true, "segment": "north" },
+      { "t": 49, "label": "XLIX", "major": true, "segment": "north" },
+      { "t": 50, "label": "L", "major": true, "segment": "north" },
+      { "t": 51, "label": "LI", "major": true, "segment": "north" },
+      { "t": 52, "label": "LII", "major": true, "segment": "north" },
+      { "t": 53, "label": "LIII", "major": true, "segment": "north" },
+      { "t": 54, "label": "LIV", "major": true, "segment": "north" },
+      { "t": 55, "label": "LV", "major": true, "segment": "north" },
+      { "t": 56, "label": "LVI", "major": true, "segment": "north" },
+      { "t": 57, "label": "LVII", "major": true, "segment": "north" }
+    ]
+  },
+  "annotations": [
+    {
+      "at": [715, 201],
+      "width": 365,
+      "title": "“Let us, then, return”",
+      "text": "Between the last lines of XLIV and LVI the book turns north, looks back to Chinghis and reaches the ocean."
+    },
+    {
+      "at": [878, 403],
+      "width": 266,
+      "title": "The date in the story",
+      "text": "XLVII gives 1187 for the choice of Chinghis. It supplies no date for Marco."
+    },
+    {
+      "at": [398, 620],
+      "width": 312,
+      "title": "Forty days twice?",
+      "text": "LVI, note 1. Yule prints two stretches of forty days. He also reports one stretch of forty or sixty days with an uncertain starting point."
+    },
+    {
+      "at": [858, 803],
+      "width": 372,
+      "title": "The last named stay",
+      "text": "Marco and Maffeo stay a year in Campichu. The G. Text adds Nicolo. None of them is said to ride back from the ocean.",
+      "kind": "warning"
+    }
+  ],
+  "dynamic": {
+    "defaultProjection": "story",
+    "projections": ["story", "reading"],
+    "bookOrder": ["The Book of Ser Marco Polo"],
+    "timeUnit": "Chapter",
+    "presets": [
+      { "id": "chapters", "label": "Book I", "projection": "story" },
+      { "id": "passages", "label": "Passage order", "projection": "reading" },
+      { "id": "compare", "label": "Reader and Polos", "projection": "story", "trackIds": ["voice", "polo"] }
+    ]
+  }
+}
