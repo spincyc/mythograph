@@ -1,0 +1,384 @@
+{
+  "title": "The Trial",
+  "sources": [
+    "https://de.wikisource.org/wiki/Der_Prozess/1._Kapitel",
+    "https://de.wikisource.org/wiki/Der_Prozess/2._Kapitel",
+    "https://de.wikisource.org/wiki/Der_Prozess/3._Kapitel",
+    "https://de.wikisource.org/wiki/Der_Prozess/4._Kapitel",
+    "https://de.wikisource.org/wiki/Der_Prozess/5._Kapitel",
+    "https://de.wikisource.org/wiki/Der_Prozess/6._Kapitel",
+    "https://de.wikisource.org/wiki/Der_Prozess/7._Kapitel",
+    "https://de.wikisource.org/wiki/Der_Prozess/8._Kapitel",
+    "https://de.wikisource.org/wiki/Der_Prozess/9._Kapitel",
+    "https://de.wikisource.org/wiki/Der_Prozess/10._Kapitel"
+  ],
+  "limits": "The gate belongs to the chaplain’s story. The order and the ending follow Max Brod’s first German edition.",
+  "routes": [
+    {
+      "name": "The arrest",
+      "major": true,
+      "time": "Ch. 1 · Verhaftung · Gespräch mit Frau Grubach · Dann Fräulein Bürstner (Arrest · Conversation with Frau Grubach · Then Fräulein Bürstner)",
+      "note": "Two warders arrest Josef K. in his lodgings. The inspector lets him go to work.",
+      "refs": [0],
+      "stops": ["K.’s room", "Living room", "Fräulein Bürstner", "Bank"],
+      "visits": [
+        {
+          "id": "arrest/bed",
+          "place": "K.’s room",
+          "label": "A missing breakfast",
+          "locator": "Ch. 1 · pp. 1–3, 7",
+          "refs": [0],
+          "note": "On Josef’s thirtieth birthday Franz appears in place of the cook. An old woman watches Josef from the window opposite."
+        },
+        {
+          "id": "arrest/window",
+          "place": "Living room",
+          "label": "An open window",
+          "locator": "Ch. 1 · pp. 3–5, 11–12",
+          "refs": [0],
+          "note": "Willem looks up from his book. Furniture, rugs, china and photographs crowd Frau Grubach’s living room."
+        },
+        {
+          "id": "arrest/table",
+          "place": "Fräulein Bürstner",
+          "label": "A borrowed table",
+          "locator": "Ch. 1 · pp. 17–18, 26–28",
+          "refs": [0],
+          "note": "The inspector sits at Fräulein Bürstner’s bedside table. Rabensteiner, Kullich and Kaminer examine her photographs."
+        },
+        {
+          "id": "arrest/car",
+          "place": "Bank",
+          "label": "Off to work",
+          "locator": "Ch. 1 · pp. 25–29",
+          "refs": [0],
+          "note": "Josef recognises the three men from the bank. They share a car to work."
+        }
+      ]
+    },
+    {
+      "name": "The first hearing",
+      "major": true,
+      "time": "Ch. 2 · Erste Untersuchung (First examination)",
+      "note": "K. asks at each door for a carpenter called Lanz. He invents the name to get inside.",
+      "refs": [1, 2],
+      "stops": ["Bank", "K.’s room", "Juliusstraße", "The courtroom"],
+      "visits": [
+        {
+          "id": "hearing/call",
+          "place": "Bank",
+          "label": "A telephone call",
+          "locator": "Ch. 2 · pp. 54–57",
+          "refs": [1],
+          "note": "The caller gives an address for Sunday. With no time set, K. decides on nine in the morning."
+        },
+        {
+          "id": "hearing/sunday",
+          "place": "K.’s room",
+          "label": "In a hurry",
+          "locator": "Ch. 2 · pp. 57–58",
+          "refs": [1],
+          "note": "K. almost oversleeps. He dresses and runs to the suburb without breakfast."
+        },
+        {
+          "id": "hearing/stairs",
+          "place": "Juliusstraße",
+          "label": "Five flights up",
+          "locator": "Ch. 2 · pp. 59–64",
+          "refs": [1],
+          "note": "K. passes a fruit cart, a pump and a line of washing. The tenants try to help him find Lanz."
+        },
+        {
+          "id": "hearing/flat",
+          "place": "The courtroom",
+          "label": "The court usher’s flat",
+          "locator": "Ch. 2 · pp. 64–69 and Ch. 3, pp. 85–86",
+          "refs": [1, 2],
+          "note": "The clock shows ten as the usher’s wife washes children’s clothes. On the far side of the door the magistrate sits on a platform. People in the gallery stoop under the ceiling."
+        }
+      ]
+    },
+    {
+      "name": "The offices",
+      "major": true,
+      "time": "Ch. 3 · Im leeren Sitzungssaal · Der Student · Die Kanzleien (In the empty courtroom · The student · The offices)",
+      "note": "K. returns on Sunday and finds the courtroom empty. He follows a court usher into the attics.",
+      "refs": [2, 6],
+      "stops": ["The courtroom", "Attic stair", "Attic offices", "Open air"],
+      "visits": [
+        {
+          "id": "offices/return",
+          "place": "The courtroom",
+          "label": "No hearing",
+          "locator": "Ch. 3 · pp. 84–86",
+          "refs": [2],
+          "note": "The couple clear their living room for sittings. Today K. finds the furniture back in place."
+        },
+        {
+          "id": "offices/sign",
+          "place": "Attic stair",
+          "label": "A childlike hand",
+          "locator": "Ch. 3 · pp. 102–104",
+          "refs": [2],
+          "note": "A wooden staircase turns out of sight opposite the flat. A sign reads “Aufgang zu den Gerichtskanzleien”, stairs to the court offices."
+        },
+        {
+          "id": "offices/heat",
+          "place": "Attic offices",
+          "label": "Heat under the roof",
+          "locator": "Ch. 3 · pp. 108–109, 117 and Ch. 7, p. 200",
+          "refs": [2, 6],
+          "note": "The accused wait on benches while clerks work behind wooden lattices. A lawyer can put his foot through a hole in the floor above. The sun beats on the rafters."
+        },
+        {
+          "id": "offices/exit",
+          "place": "Open air",
+          "label": "The door opens",
+          "locator": "Ch. 3 · pp. 124–127",
+          "refs": [2],
+          "note": "Two members of the court staff hold K. up. A breath of fresh air revives him."
+        }
+      ]
+    },
+    {
+      "name": "Bürstner’s friend",
+      "major": true,
+      "time": "Ch. 4 · Die Freundin des Fräulein Bürstner (Fräulein Bürstner’s friend)",
+      "note": "Fräulein Montag moves in with Fräulein Bürstner. She calls K. to the dining room.",
+      "refs": [3],
+      "stops": ["K.’s room", "Dining room"],
+      "visits": [
+        {
+          "id": "friend/call",
+          "place": "K.’s room",
+          "label": "A message",
+          "locator": "Ch. 4 · pp. 128–135",
+          "refs": [3],
+          "note": "K. hears Montag moving her things. A maid brings her invitation."
+        },
+        {
+          "id": "friend/table",
+          "place": "Dining room",
+          "label": "Sunday dinner",
+          "locator": "Ch. 4 · pp. 136–138",
+          "refs": [3],
+          "note": "A long table set for the tenants almost blocks the window. Montag tells K. his friend will not see him."
+        }
+      ]
+    },
+    {
+      "name": "The lumber room",
+      "major": true,
+      "time": "Ch. 5 · Der Prügler (The whipper)",
+      "note": "K. hears groans behind a door at the bank. Next evening he opens it again and finds the same scene.",
+      "refs": [4, 6],
+      "stops": ["K.’s office", "Lumber room"],
+      "visits": [
+        {
+          "id": "lumber/late",
+          "place": "K.’s office",
+          "label": "After work",
+          "locator": "Ch. 5 · p. 143 and Ch. 7, pp. 229–240",
+          "refs": [4, 6],
+          "note": "K. leaves his office late. On another day, clients wait while snow falls outside his window."
+        },
+        {
+          "id": "lumber/warders",
+          "place": "Lumber room",
+          "label": "Franz and Willem",
+          "locator": "Ch. 5 · pp. 143–146, 154–155",
+          "refs": [4],
+          "note": "A whipper bends under the low ceiling with the two warders. A candle burns on a shelf above old forms and empty ink bottles."
+        }
+      ]
+    },
+    {
+      "name": "The uncle",
+      "major": true,
+      "time": "Ch. 6 · Der Onkel · Leni (The uncle · Leni)",
+      "note": "K.’s uncle comes to the bank. They drive to see a lawyer in the same suburb as the court.",
+      "refs": [5],
+      "stops": ["Bank", "Huld"],
+      "visits": [
+        {
+          "id": "uncle/uncle",
+          "place": "Bank",
+          "label": "A family visit",
+          "locator": "Ch. 6 · pp. 156–158",
+          "refs": [5],
+          "note": "His uncle has heard about the case. He wants K. to see his friend Huld."
+        },
+        {
+          "id": "uncle/leni",
+          "place": "Huld",
+          "label": "The dark corner",
+          "locator": "Ch. 6 · pp. 169–181",
+          "refs": [5],
+          "note": "They ring at the first door on the ground floor. Leni’s candle lights the long beard of the lawyer in bed. At first K. misses the court’s chief clerk sitting in the corner."
+        }
+      ]
+    },
+    {
+      "name": "The painter",
+      "major": true,
+      "time": "Ch. 7 · Advokat · Fabrikant · Maler (Lawyer · Manufacturer · Painter)",
+      "note": "Titorelli paints portraits for judges. To avoid the girls outside his door, K. tries another exit.",
+      "refs": [6],
+      "stops": ["Bank", "Painter’s gate", "Titorelli’s studio", "Behind the bed", "Court corridor"],
+      "visits": [
+        {
+          "id": "painter/snow",
+          "place": "Bank",
+          "label": "Snow in the street",
+          "locator": "Ch. 7 · pp. 233–244",
+          "refs": [6],
+          "note": "A manufacturer recommends the painter. K. hurries off to the opposite suburb."
+        },
+        {
+          "id": "painter/girls",
+          "place": "Painter’s gate",
+          "label": "One wing open",
+          "locator": "Ch. 7 · pp. 244–247, 261–262",
+          "refs": [6],
+          "note": "Hammer blows ring out from a workshop. Girls crowd the stairs and Titorelli orders them to sit down."
+        },
+        {
+          "id": "painter/heaths",
+          "place": "Titorelli’s studio",
+          "label": "Three identical heaths",
+          "locator": "Ch. 7 · pp. 251, 266–280, 284–286",
+          "refs": [6],
+          "note": "The wooden room measures two long strides each way. Titorelli can help with apparent acquittal or endless delay. He sells K. the same landscape three times."
+        },
+        {
+          "id": "painter/bed",
+          "place": "Behind the bed",
+          "label": "A foot on the quilt",
+          "locator": "Ch. 7 · pp. 284–288",
+          "refs": [6],
+          "note": "The painter unlocks a door behind the bed. K. draws his foot back before climbing across."
+        },
+        {
+          "id": "painter/corridor",
+          "place": "Court corridor",
+          "label": "Another court office",
+          "locator": "Ch. 7 · pp. 262, 287–289",
+          "refs": [6],
+          "note": "“Es gehört ja alles zum Gericht.” Everything belongs to the court, Titorelli says. K. recognises the servant in this second corridor by his gold button."
+        }
+      ]
+    },
+    {
+      "name": "Block",
+      "major": true,
+      "time": "Ch. 8 · Kaufmann Block · Kündigung des Advokaten (Block the merchant · Dismissing the lawyer)",
+      "note": "Block must be ready whenever Huld sends for him. Leni lets the merchant sleep in a tiny room.",
+      "refs": [7],
+      "stops": ["Huld", "Maid’s room"],
+      "visits": [
+        {
+          "id": "block/night",
+          "place": "Huld",
+          "label": "A client at the door",
+          "locator": "Ch. 8 · pp. 292–296, 318",
+          "refs": [7],
+          "note": "Block opens Huld’s door with a candle in his hand. The lawyer can summon him even at night."
+        },
+        {
+          "id": "block/shaft",
+          "place": "Maid’s room",
+          "label": "One page all day",
+          "locator": "Ch. 8 · pp. 318–319, 341",
+          "refs": [7],
+          "note": "The bed fills the room. A candle, ink, pen and papers fit in a niche. Leni sees Block kneeling on the bed to read by the faint light of an air shaft."
+        }
+      ]
+    },
+    {
+      "name": "The cathedral",
+      "major": true,
+      "time": "Ch. 9 · Im Dom (In the cathedral)",
+      "note": "K. expects to meet an Italian visitor in the cathedral. The prison chaplain calls him by name.",
+      "refs": [8],
+      "stops": ["Bank", "Cathedral", "Side pulpit"],
+      "visits": [
+        {
+          "id": "cathedral/guest",
+          "place": "Bank",
+          "label": "An Italian client",
+          "locator": "Ch. 9 · pp. 347–357",
+          "refs": [8],
+          "note": "The bank asks K. to show a visitor the city. They agree to meet at the cathedral."
+        },
+        {
+          "id": "cathedral/crosses",
+          "place": "Cathedral",
+          "label": "Two gold crosses",
+          "locator": "Ch. 9 · pp. 357–364",
+          "refs": [8],
+          "note": "Rain darkens the windows. The great pulpit has two gold crosses on its roof and angels among stone leaves."
+        },
+        {
+          "id": "cathedral/album",
+          "place": "Side pulpit",
+          "label": "Josef K.",
+          "locator": "Ch. 9 · pp. 364–372",
+          "refs": [8],
+          "note": "A lamp burns over the bare side pulpit near the choir. K. has just picked up his album when the chaplain calls out."
+        }
+      ]
+    },
+    {
+      "name": "The end",
+      "major": true,
+      "time": "Ch. 10 · Ende (End)",
+      "note": "Two men collect K. They walk together through the streets and out to the fields.",
+      "refs": [9],
+      "stops": ["K.’s room", "Moonlit bridge", "The quarry"],
+      "visits": [
+        {
+          "id": "end/hats",
+          "place": "K.’s room",
+          "label": "Two men in top hats",
+          "locator": "Ch. 10 · pp. 392–394",
+          "refs": [9],
+          "note": "Two men in frock coats enter his room. K. is already dressed in black."
+        },
+        {
+          "id": "end/moon",
+          "place": "Moonlit bridge",
+          "label": "Moonlight",
+          "locator": "Ch. 10 · pp. 397–398",
+          "refs": [9],
+          "note": "The three cross a bridge in step. The city gives way almost at once to fields."
+        },
+        {
+          "id": "end/window",
+          "place": "The quarry",
+          "label": "The open window",
+          "locator": "Ch. 10 · pp. 398–401",
+          "refs": [9],
+          "note": "K. is led out of the town on the eve of his thirty-first birthday. A window opens in the house beside the quarry, and someone leans out. He never learns who."
+        }
+      ]
+    },
+    {
+      "name": "The countryman",
+      "major": false,
+      "time": "Ch. 9 · Im Dom (In the cathedral)",
+      "note": "In the chaplain’s story a man asks to enter the Law. The doorkeeper says he must wait. The man even begs the fleas in the doorkeeper’s fur for help.",
+      "refs": [8],
+      "stops": ["Before the Law"],
+      "visits": [
+        {
+          "id": "law/gate",
+          "place": "Before the Law",
+          "label": "A gate for one",
+          "locator": "Ch. 9 · pp. 375–378",
+          "refs": [8],
+          "note": "The countryman never enters. He spends his life on a stool beside the open gate. As he dies, he sees light streaming from inside."
+        }
+      ]
+    }
+  ]
+}

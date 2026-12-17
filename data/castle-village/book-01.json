@@ -1,0 +1,318 @@
+{
+  "title": "The Castle",
+  "sources": [
+    "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_erste_Kapitel",
+    "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_zweite_Kapitel",
+    "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_dritte_Kapitel",
+    "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_f%C3%BCnfte_Kapitel",
+    "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_siebente_Kapitel",
+    "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_achte_Kapitel",
+    "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_zehnte_Kapitel",
+    "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_elfte_Kapitel",
+    "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_f%C3%BCnfzehnte_Kapitel",
+    "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_sechzehnte_Kapitel",
+    "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_siebzehnte_Kapitel",
+    "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_achtzehnte_Kapitel"
+  ],
+  "limits": "Brod’s 1926 edition ends with a door closing in the Herrenhof. K. never reaches the castle. The meadow belongs to Olga’s account of a summer festival.",
+  "routes": [
+    {
+      "name": "Arrival",
+      "major": true,
+      "time": "Ch. 1 · pp. 1–8",
+      "note": "A man calling himself a surveyor comes to the village late at night. He finds a straw mattress in the inn.",
+      "refs": [0, 1, 6],
+      "stops": ["Wooden bridge", "Brückenhof"],
+      "visits": [
+        {
+          "id": "arrival/night",
+          "place": "Wooden bridge",
+          "label": "No light above",
+          "locator": "Ch. 1 · pp. 1–2",
+          "refs": [0],
+          "note": "K. stands on the wooden bridge from the highway. He sees no light from Count Westwest’s castle."
+        },
+        {
+          "id": "arrival/inn",
+          "place": "Brückenhof",
+          "label": "The first inn",
+          "locator": "Ch. 1 · pp. 1–8, Ch. 2, pp. 44–49 and Ch. 10, p. 229",
+          "refs": [0, 1, 6],
+          "note": "Schwarzer telephones the castle while K. lies in the taproom. The landlady comes from the kitchen. Later K. gets a little room in the attic."
+        }
+      ]
+    },
+    {
+      "name": "Toward the castle",
+      "major": true,
+      "time": "Ch. 1–2 · pp. 13–32",
+      "note": "The main street seems to promise a way up. When K. leaves it for a narrow lane, he sinks deep in snow.",
+      "refs": [0, 1],
+      "stops": ["Brückenhof", "The church", "The bend", "Lasemann’s house", "Gerstäcker’s sledge", "Brückenhof"],
+      "visits": [
+        {
+          "id": "toward/morning",
+          "place": "Brückenhof",
+          "label": "First morning",
+          "locator": "Ch. 1 · pp. 13–15",
+          "refs": [0],
+          "note": "K. sets out on foot. Snow reaches the cottage windows, but barely dusts the hill."
+        },
+        {
+          "id": "toward/chapel",
+          "place": "The church",
+          "label": "A teacher and his pupils",
+          "locator": "Ch. 1 · pp. 16–18",
+          "refs": [0],
+          "note": "A chapel has grown as wide as a barn. Behind it stand the school and its fenced garden."
+        },
+        {
+          "id": "toward/bend",
+          "place": "The bend",
+          "label": "No closer",
+          "locator": "Ch. 1 · pp. 18–19",
+          "refs": [0],
+          "note": "The street runs almost to the hill and bends away. The houses and their iced windows seem endless."
+        },
+        {
+          "id": "toward/bath",
+          "place": "Lasemann’s house",
+          "label": "A hot bath",
+          "locator": "Ch. 1 · pp. 19–25",
+          "refs": [0],
+          "note": "A snowball brings someone to the door. Amid the smoke K. sees two men bathing in a huge tub. Lasemann is a tanner."
+        },
+        {
+          "id": "toward/sledge",
+          "place": "Gerstäcker’s sledge",
+          "label": "One horse",
+          "locator": "Ch. 1 · pp. 28–30",
+          "refs": [0],
+          "note": "Gerstäcker walks beside his little horse. Near the church K. hits him in the ear with a snowball."
+        },
+        {
+          "id": "toward/return",
+          "place": "Brückenhof",
+          "label": "Home in the dark",
+          "locator": "Ch. 2 · p. 32",
+          "refs": [1],
+          "note": "K. steps off the sledge just before the inn. The innkeeper raises a lantern to greet him."
+        }
+      ]
+    },
+    {
+      "name": "Following Barnabas",
+      "major": true,
+      "time": "Ch. 2–3 · pp. 40–71",
+      "note": "K. follows the messenger, hoping to reach the castle. Instead he meets Barnabas’s family.",
+      "refs": [1, 2, 9],
+      "stops": ["Brückenhof", "Barnabas’s house", "Herrenhof", "Taproom", "Peephole"],
+      "visits": [
+        {
+          "id": "barnabas/letter",
+          "place": "Brückenhof",
+          "label": "A letter",
+          "locator": "Ch. 2 · pp. 40–50",
+          "refs": [1],
+          "note": "K. cannot make out the signature. Barnabas tells him it is Klamm’s."
+        },
+        {
+          "id": "barnabas/descent",
+          "place": "Barnabas’s house",
+          "label": "A few steps down",
+          "locator": "Ch. 2 · pp. 56–61 and Ch. 16, p. 448",
+          "refs": [1, 9],
+          "note": "The path drops just before the house. Barnabas brings K. home to his sisters Olga and Amalia."
+        },
+        {
+          "id": "barnabas/olga",
+          "place": "Herrenhof",
+          "label": "The nearer inn",
+          "locator": "Ch. 2 · pp. 61–63",
+          "refs": [1],
+          "note": "Olga takes K. to the Herrenhof. It is much nearer than his own inn."
+        },
+        {
+          "id": "barnabas/frieda",
+          "place": "Taproom",
+          "label": "Behind the bar",
+          "locator": "Ch. 3 · pp. 67–69",
+          "refs": [2],
+          "note": "Frieda serves in the taproom. She offers K. a glimpse of Klamm."
+        },
+        {
+          "id": "barnabas/klamm",
+          "place": "Peephole",
+          "label": "A glimpse",
+          "locator": "Ch. 3 · pp. 69–72",
+          "refs": [2],
+          "note": "K. looks through a tiny hole in the door. Frieda plugs it again with a sliver of wood."
+        }
+      ]
+    },
+    {
+      "name": "The village head",
+      "major": true,
+      "time": "Ch. 5 · pp. 109–117",
+      "note": "The village head receives K. in bed. He says the village has no use for a surveyor.",
+      "refs": [3, 1],
+      "stops": ["Brückenhof", "Village head’s house"],
+      "visits": [
+        {
+          "id": "village/visit",
+          "place": "Brückenhof",
+          "label": "A visit to make",
+          "locator": "Ch. 5 · pp. 109–112 and Ch. 2, p. 43",
+          "refs": [3, 1],
+          "note": "K. expects a straightforward meeting. The letter names the village head as his superior."
+        },
+        {
+          "id": "village/files",
+          "place": "Village head’s house",
+          "label": "Bundles of papers",
+          "locator": "Ch. 5 · pp. 112–117",
+          "refs": [3],
+          "note": "His wife opens the cupboard. Out tumble two bundles of files tied like firewood."
+        }
+      ]
+    },
+    {
+      "name": "School servant",
+      "major": true,
+      "time": "Ch. 7 and 11 · pp. 176–186, 240–244",
+      "note": "K. takes the job of school caretaker. One of the two classrooms becomes his home.",
+      "refs": [4, 7],
+      "stops": ["Brückenhof", "The school"],
+      "visits": [
+        {
+          "id": "school/offer",
+          "place": "Brückenhof",
+          "label": "The offer",
+          "locator": "Ch. 7 · pp. 176–186",
+          "refs": [4],
+          "note": "The teacher offers K. the post. There are only two classrooms and no spare rooms."
+        },
+        {
+          "id": "school/lodging",
+          "place": "The school",
+          "label": "A classroom at night",
+          "locator": "Ch. 11 · pp. 240–244",
+          "refs": [7],
+          "note": "The assistants guide K. inside. Frieda is half asleep in the room where the children exercise."
+        }
+      ]
+    },
+    {
+      "name": "Waiting for Klamm",
+      "major": true,
+      "time": "Ch. 8 · pp. 190–206",
+      "note": "K. hears that Klamm is about to leave. He hurries into the courtyard to intercept him.",
+      "refs": [5, 4],
+      "stops": ["Brückenhof", "Herrenhof", "Klamm’s sledge"],
+      "visits": [
+        {
+          "id": "waiting/start",
+          "place": "Brückenhof",
+          "label": "A new plan",
+          "locator": "Ch. 7 · p. 189 and Ch. 8, pp. 190–191",
+          "refs": [4, 5],
+          "note": "K. leaves his assistants to help Frieda move. He wants to speak to Klamm."
+        },
+        {
+          "id": "waiting/yard",
+          "place": "Herrenhof",
+          "label": "The courtyard",
+          "locator": "Ch. 8 · pp. 196–197",
+          "refs": [5],
+          "note": "The inn surrounds a square yard on three sides. A high wall shuts it off from a side street."
+        },
+        {
+          "id": "waiting/horses",
+          "place": "Klamm’s sledge",
+          "label": "Waiting in the cold",
+          "locator": "Ch. 8 · pp. 197–206",
+          "refs": [5],
+          "note": "A closed sledge and two horses stand outside a doorway with no door. The coachman sits deep in his furs. Klamm never comes."
+        }
+      ]
+    },
+    {
+      "name": "Amalia’s secret",
+      "major": true,
+      "time": "Ch. 15 · pp. 359–369",
+      "note": "Olga remembers the fire brigade festival. The next morning Amalia tears up a letter from Sortini.",
+      "refs": [8],
+      "stops": ["Barnabas’s house", "Meadow by the brook"],
+      "visits": [
+        {
+          "id": "amalia/olga",
+          "place": "Barnabas’s house",
+          "label": "Olga looks back",
+          "locator": "Ch. 15 · pp. 359–363",
+          "refs": [8],
+          "note": "Olga tells K. about her father before the family’s disgrace. A few hours change his life."
+        },
+        {
+          "id": "amalia/festival",
+          "place": "Meadow by the brook",
+          "label": "3 July",
+          "locator": "Ch. 15 · pp. 359–365",
+          "refs": [8],
+          "note": "In Olga’s story the village celebrates by the brook. Sortini stands by the new fire engine."
+        }
+      ]
+    },
+    {
+      "name": "Erlanger",
+      "major": true,
+      "time": "Ch. 16–18 · pp. 448–491",
+      "note": "Barnabas brings a summons from a secretary. K. hurries back to the Herrenhof.",
+      "refs": [9, 10, 11],
+      "stops": ["Barnabas’s house", "Herrenhof", "The corridor"],
+      "visits": [
+        {
+          "id": "erlanger/summons",
+          "place": "Barnabas’s house",
+          "label": "News from Barnabas",
+          "locator": "Ch. 16 · pp. 448–460",
+          "refs": [9],
+          "note": "K. meets Jeremias near the house. Barnabas brings word that Erlanger wants to see K."
+        },
+        {
+          "id": "erlanger/lanterns",
+          "place": "Herrenhof",
+          "label": "A group at the gate",
+          "locator": "Ch. 17 · pp. 461–467",
+          "refs": [10],
+          "note": "Several people wait with lanterns outside the inn. A servant finally leads them in."
+        },
+        {
+          "id": "erlanger/doors",
+          "place": "The corridor",
+          "label": "A closing door",
+          "locator": "Ch. 17 · pp. 467–469 and Ch. 18, pp. 470–491",
+          "refs": [10, 11],
+          "note": "Electric light fills the low, sloping corridor where the secretaries sleep. Frieda takes Jeremias away. A door closes and the 1926 edition ends."
+        }
+      ]
+    },
+    {
+      "name": "The crows",
+      "major": false,
+      "time": "Ch. 1 · pp. 14–15",
+      "note": "Crows circle the only tower K. can see. He looks up from the village.",
+      "refs": [0],
+      "stops": ["The castle"],
+      "visits": [
+        {
+          "id": "tower/hill",
+          "place": "The castle",
+          "label": "Count Westwest’s castle",
+          "locator": "Ch. 1 · pp. 14–15",
+          "refs": [0],
+          "note": "The low buildings look like a small town. Ivy covers part of the single round tower. Its battlements look “wie von ängstlicher oder nachlässiger Kinderhand gezeichnet”, as if a child drew them anxiously or carelessly."
+        }
+      ]
+    }
+  ]
+}

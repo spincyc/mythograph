@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 412 have something drawn for them in the library: 325 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 282 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 414 have something drawn for them in the library: 327 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 280 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -407,8 +407,8 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | Ficciones | Jorge Luis Borges | [Atlas](https://spincyc.github.io/mythograph/#work/ficciones) | — | [Record](../data/works/media.json#L316) · [Evidence](readings/media.md#reading-436) · [Data](../data/plates/media.json) |
 | Labyrinths | Jorge Luis Borges | [Atlas](https://spincyc.github.io/mythograph/#work/labyrinths) | — | [Record](../data/works/media.json#L333) · [Evidence](readings/media.md#reading-437) · [Data](../data/plates/media.json) |
 | Invisible Cities | Italo Calvino | [Atlas](https://spincyc.github.io/mythograph/#work/invisible-cities) | — | [Record](../data/works/media.json#L350) · [Evidence](readings/media.md#reading-438) · [Data](../data/plates/media.json) |
-| The Trial | Franz Kafka | — | — | [Record](../data/works/media.json#L367) · [Evidence](readings/media.md#reading-439) · [Data](../data/plates/media.json) |
-| The Castle | Franz Kafka | — | — | [Record](../data/works/media.json#L385) · [Evidence](readings/media.md#reading-440) · [Data](../data/plates/media.json) |
+| The Trial | Franz Kafka | [Atlas](https://spincyc.github.io/mythograph/#work/the-trial) | — | [Record](../data/works/media.json#L367) · [Evidence](readings/media.md#reading-439) · [Data](../data/plates/media.json) |
+| The Castle | Franz Kafka | [Atlas](https://spincyc.github.io/mythograph/#work/the-castle) | — | [Record](../data/works/media.json#L385) · [Evidence](readings/media.md#reading-440) · [Data](../data/plates/media.json) |
 
 <a id="subject-kay"></a>
 ## Guy Gavriel Kay
