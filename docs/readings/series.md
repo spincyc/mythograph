@@ -101,7 +101,7 @@ Checks [1](../../research/verification-v6/series.md#hierarchy-1), [2 qualify · 
 
 **How can Vis keep faith with Callidus by breaking his word to Belli?**
 
-The rebuke quoted from page 509 names betrayal. The chapter guide supplies the sequence. Two Praeceptors witness the wager of a Governance pledge against Belli’s Class Three seat. Only Belli hears the offer for the census papers. [Chapter Summaries, chapter LX](https://chapter-summaries.com/books/the-will-of-the-many/chapters/) describes a draw. The [earlier review](../../research/verification-v7/worlds.md#hierarchy-2) describes a concession by Vis. The quoted rebuke leaves the exact terms open.
+In chapter LX of [The Will of the Many](https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141196), Vis concedes his game against Emissa. Two Praeceptors then witness a wager of a Governance pledge against Belli’s Class Three seat. During that game Vis quietly offers a draw if Belli returns the papers and Callidus confirms that he has them all. At recess Vis sees Callidus’s signal. The exchange itself happens out of his sight.
 
 **Records** · Link each promise to its maker, audience, condition and outcome. Track custody of the papers independently of school placement.
 
@@ -469,7 +469,7 @@ Checks [4 retain · document](../../research/verification-v7/worlds.md#library-t
 
 **If I own Overdue and the Returns ebook, what does Missing Pages add?**
 
-Lawrence confirms Tabula Rasa as the addition. Its catalogue names Livira and Arpix in the immortality search. One review misnames Livira as Lisa. The blank book still needs a passage.
+Lawrence lists Tabula Rasa alongside the three earlier stories in the ebook, paperback and hardcover. His announcement leaves the reported search for immortality by Livira and Arpix unconfirmed.
 
 **Records** · Give each story one identity. Link it to editions by inclusion and attach reading advice to the story or collection it covers.
 
@@ -483,7 +483,7 @@ Lawrence confirms Tabula Rasa as the addition. Its catalogue names Livira and Ar
 
 **Textual evidence** · In Overdue, Kindle locations 169–244, Marie blames dust for the cat’s stare. Wentworth then chases the key Sarah pretends to throw. Yute only seems to nod her way. The introduction (locations 38–72) mentions a blank page in Tabula Rasa, the one story added to the earlier ebooks. The sample ends during Overdue, leaving the reported blank book unconfirmed.
 
-[Mark Lawrence · Overdue, Kindle locations 169–200 · Wentworth follows Sarah’s gesture](https://read.amazon.com/kp/embed?asin=B0DNZM5TL3) · [Mark Lawrence · Missing Pages, 15 December 2024](https://www.marklawrence.buzz/2024/12/missing-pages.html) · [Goodreads · Tabula Rasa, story description](https://www.goodreads.com/book/show/223594104-tabula-rasa)
+[Mark Lawrence · Overdue, Kindle locations 169–200 · Wentworth follows Sarah’s gesture](https://read.amazon.com/kp/embed?asin=B0DNZM5TL3) · [Mark Lawrence · Missing Pages, 15 December 2024](https://www.marklawrence.buzz/2024/12/missing-pages.html) · [Mark Lawrence · A Year in Numbers, editions containing Tabula Rasa](https://www.marklawrence.buzz/2024/12/a-year-in-numbers.html)
 
 <a id="dandelion-dynasty"></a>
 ## The Dandelion Dynasty

@@ -125,6 +125,13 @@ describe("Missing Pages · Overdue", () => {
   const { checkRoute, loadReader } = require("./reader-route");
   const scene = index(pages.geography.spec);
 
+  test("Lawrence lists Tabula Rasa in all three formats of Missing Pages", () => {
+    const { sources, events } = require("../data/plates/series.json")["missing-pages"];
+    const formats = events.find(([when]) => when.startsWith("Tabula Rasa"));
+    assert.match(formats[2], /ebook, paperback and hardcover/);
+    assert.equal(new URL(sources[formats[3] - 1][1]).hostname, "www.marklawrence.buzz");
+  });
+
   test("Only Sarah’s throw is imaginary. Wentworth follows the gesture.", () => {
     const { toss, chase, key, marie, nod } = scene;
     assert.deepEqual([toss.from, toss.to, toss.line], ["sarah", "key", "dashed"]);

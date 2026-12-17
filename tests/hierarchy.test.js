@@ -36,10 +36,17 @@ test("Hierarchy · each passage links to the same novel and its cited scene", ()
 test("Hierarchy · the papers move before the seat does", () => {
   assert.equal(visits["school/belli"].links[0].hash, "#hierarchy-witnesses?item=papers");
   assert.equal(claims.handoff.to, "papers");
-  assert.match(claims.promise.note, /draw.*concession/);
+  assert.match(claims.promise.note, /conceded to Emissa.*offers Belli a draw/);
   assert.match(claims.papers.note, /Belli still holds her seat/);
   assert.ok(events.terms.t < events.recess.t && events.recess.t < events.win.t);
-  assert.match(claims.broken.locator, /509/);
+  const plate = require("../data/plates/series.json")["the-will-of-the-many"];
+  const offer = plate.events.find(([when]) => when === "LX · during play");
+  const edition = plate.sources[offer[3] - 1][1];
+  assert.match(edition, /simonandschuster\.com.*The-Will-of-the-Many/);
+  for (const mark of [claims.promise, claims.papers, claims.broken]) {
+    assert.match(mark.locator, /^LX · Foundation/);
+    assert.deepEqual(mark.refs.map(i => board.geography.sources[i]), [edition]);
+  }
   const incoming = family.geography.edges.filter(e => e.to === "vis");
   assert.deepEqual(incoming.map(e => [e.from, e.kind]), [["ulciscor", "adoptive"], ["cristoval", "parent"]]);
   assert.equal(family.geography.edges.find(e => e.to === "callidus" && e.from === "vis").kind, "bond");

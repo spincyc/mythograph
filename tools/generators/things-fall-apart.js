@@ -14,9 +14,7 @@ const { renderThumbSVG, plateLimit } = require("../build");
 const companion = "things-fall-apart", title = "Things Fall Apart";
 const shared = { companion, title, author: "Chinua Achebe", category: "Classical & mythic", preview: [0, 0, 1400, 960] };
 const plate = require("../../data/plates/asia.json")[companion];
-const transcription = "https://paperzz.com/doc/9143679/achebe--chinua---things-fall-apart";
-const excerpt = plate.sources[0][1], ending = plate.sources[27][1], isaac = plate.sources[23][1];
-const chapter = n => plate.sources.find(([label]) => label === "LitCharts, chapter " + n + ", Summary column")[1];
+const [excerpt, edition, irele, ending] = plate.sources.map(([, url]) => url);
 
 function write(suffix, draw) {
   const id = companion + suffix;
@@ -63,7 +61,7 @@ function voices(cite) {
     ["Seed yams", "The story turns back to Nwakibie’s help and a growing season of drought and flood."],
     ["The Week of Peace", "Okonkwo beats Ojiugo in the Week of Peace. When planting comes, Nwoye and Ikemefuna help count seed yams."],
     ["The New Yam", "Ekwefi and Ezinma prepare food on the second day of the festival."],
-    ["Maduka’s victory", "Obierika’s son Maduka wins an early wrestling bout so quickly that everyone wants to know his name."],
+    ["Maduka’s victory", "Obierika’s son Maduka wins the third bout among the boys. The crowd learns his name as his teammates carry him aloft.", edition, irele],
     ["Ikemefuna’s death", "After three years in the household Ikemefuna dies at the hands of men including Okonkwo. Nwoye senses what has happened."],
     ["At Obierika’s", "After two days without food, Okonkwo goes to see his friend. He stays for the marriage negotiations."],
     ["Ekwefi remembers", "When Ezinma falls ill, the story returns to the children Ekwefi has already lost."],
@@ -71,18 +69,18 @@ function voices(cite) {
     ["Outside the cave", "Chielo carries Ezinma away in the night. Ekwefi follows her child and waits at the cave."],
     ["Palm wine", "At Obierika’s compound the arrival of the palm wine marks the new alliance between families."],
     ["The funeral", "At Ezeudu’s funeral Okonkwo accidentally kills the dead man’s son. His household flees to Mbanta."],
-    ["His mother’s kin", "Uchendu once received his sister for burial. Now he welcomes her son Okonkwo and helps him start again.", transcription],
-    ["News of Abame", "Obierika brings the proceeds of Okonkwo’s yams. In Uchendu’s obi he tells how a stranger came to Abame and what befell the people there.", transcription],
-    ["A mother’s account", "Nearly two years later Obierika has seen Nwoye with the converts in Umuofia. He hears how it happened from Nwoye’s mother in Mbanta.", transcription],
+    ["His mother’s kin", "Uchendu once received his sister for burial. Now he welcomes her son Okonkwo and helps him start again."],
+    ["News of Abame", "Obierika brings the proceeds of Okonkwo’s yams. In Uchendu’s obi he tells how a stranger came to Abame and what befell the people there."],
+    ["A mother’s account", "Nearly two years later Obierika has seen Nwoye with the converts in Umuofia. He hears how it happened from Nwoye’s mother in Mbanta."],
     ["The Evil Forest", "The story goes back to the church in Mbanta’s Evil Forest and the break between Nwoye and his father."],
-    ["The empty pots", "Women return to the church with empty pots. Two men give different accounts of the charge against Okoli. Neither offers eyewitness testimony.", transcription],
+    ["The empty pots", "Women return to the church with empty pots. Two men give different accounts of the charge against Okoli. Neither offers eyewitness testimony."],
     ["The farewell feast", "At the end of his seven years in Mbanta, Okonkwo gives a feast to thank his mother’s kin."],
-    ["The homecoming", "Obierika tells Okonkwo about the church and the court. When they discuss resistance, Abame comes up again.", transcription],
-    ["Brown’s news", "Brown tells Okonkwo that Nwoye, now called Isaac, has gone away to train as a teacher.", isaac],
+    ["The homecoming", "Obierika tells Okonkwo about the church and the court. When they discuss resistance, Abame comes up again."],
+    ["Brown’s news", "Brown has sent Nwoye, now called Isaac, to train as a teacher in Umuru. Okonkwo drives Brown away."],
     ["The unmasking", "Enoch unmasks an egwugwu. The church destroyed in the confrontation stands in Umuofia."],
-    ["The hidden 50 bags", "The Commissioner sets the fine for releasing the six men at 200 bags of cowries. The messengers demand 250. The villagers know nothing of the 50 the messengers intend to keep.", transcription],
+    ["The hidden 50 bags", "The Commissioner sets the fine for releasing the six men at 200 bags of cowries. The messengers demand 250. The villagers know nothing of the 50 the messengers intend to keep."],
     ["The assembly", "Okonkwo kills the head court messenger at the marketplace. The crowd lets the others go."],
-    ["Obierika speaks", "Obierika leads the Commissioner to the tree behind the compound and holds him responsible for Okonkwo’s suicide. A messenger orders Obierika to be quiet.", transcription],
+    ["Obierika speaks", "Obierika leads the Commissioner to the tree behind the compound and holds him responsible for Okonkwo’s suicide. A messenger orders Obierika to be quiet."],
   ];
   words(185, 75, "Achebe’s novel", 34, "title");
   const yAt = n => 117 + (n - 1) * 30 + (n > 13 ? 22 : 0) + (n > 19 ? 22 : 0);
@@ -91,23 +89,23 @@ function voices(cite) {
     rule([[78, top], [65, top], [65, bottom], [78, bottom]], "gold", 2);
     words(44, (top + bottom) / 2 + 5, part, 18, "heading", "gold");
   }
-  chapters.forEach(([name, note, source], i) => {
+  chapters.forEach(([name, note, source = edition, ...also], i) => {
     const n = i + 1, y = yAt(n), featured = [15, 16, 18, 25].includes(n);
     words(105, y + 5, String(n), 20, "label", featured ? "teal" : "ink");
     const locator = "Part " + (n < 14 ? "I" : n < 20 ? "II" : "III") + ", chapter " + n;
     add({ mark: "card", box: [128, y - 13, 212, 26], title: name, align: "left", shape: "plain", size: 20,
-      ...item("ch-" + n, name, locator, note, source || chapter(n)) });
+      ...item("ch-" + n, name, locator, note, source, ...also) });
     if (featured) rule([[127, y + 14], [315, y + 14]], "teal", 2.2);
   });
   rule([[355, 53], [355, 920]], "gold", 1.6, "double");
 
   function speaker(id, name, label, text, x, y, w, size, ch, note, tint = "teal") {
     add({ mark: "card", title: label, text, box: [x-w/2, y-34, w, 68], size, weight: 2.4, tint, shape: "round",
-      ...item(id, name, mbanta(ch), note, transcription) });
+      ...item(id, name, mbanta(ch), note, edition) });
   }
   function tell(from, to, name, ch, note, via) {
     add({ mark: "link", from, to, via, bend: via ? "arc" : "straight", tint: "teal", weight: 3.8, line: "dotted", arrow: "end",
-      ...item(from + "-" + to, name, mbanta(ch), note, transcription) });
+      ...item(from + "-" + to, name, mbanta(ch), note, edition) });
   }
 
   words(693, 219, "15 · Second year of exile", 17, "heading", "teal");
@@ -159,22 +157,22 @@ function voices(cite) {
   page(195, 282, 23, 15);
   page(658, 88, 0, 3);
   add({ mark: "card", box: [1048, 133, 304, 52], title: "A chapter", size: 35, shape: "plain",
-    ...item("chapter", "A chapter for Okonkwo?", plan, "The Commissioner thinks the killing of a messenger and the death of Okonkwo might almost fill a chapter in the book he plans to write.", transcription, ending) });
+    ...item("chapter", "A chapter for Okonkwo?", plan, "The Commissioner thinks the killing of a messenger and the death of Okonkwo might almost fill a chapter in the book he plans to write.", edition, ending) });
   add({ mark: "card", box: [1048, 758, 304, 60], title: "A paragraph", size: 42, shape: "plain",
-    ...item("paragraph", "The proposed paragraph", plan, "Still on the way back to court, the Commissioner reduces Okonkwo’s share to a paragraph. He is planning a book. Achebe’s twenty-five chapters remain before us.", ending, transcription) });
+    ...item("paragraph", "The proposed paragraph", plan, "Still on the way back to court, the Commissioner reduces Okonkwo’s share to a paragraph. He is planning a book. Achebe’s twenty-five chapters remain before us.", ending, edition) });
   add({ mark: "link", from: [cx, 500], to: [cx, 634], arrow: "end", weight: 7, tint: "red",
-    ...item("revision", "A change of mind", plan, "He thinks of the other material he must fit into his book. Both estimates come from this single walk.", ending, transcription) });
+    ...item("revision", "A change of mind", plan, "He thinks of the other material he must fit into his book. Both estimates come from this single walk.", ending, edition) });
   for (const side of [-1, 1]) rule([[cx + 137*side, 490], [cx + 25*side, 631]], "red", 1.8, "dashed");
 
   rule([[392, 825], [1348, 825]], "gold", 1.3);
   words(481, 865, "25 · At the tree", 15, "heading", "teal");
   add({ mark: "card", box: [390, 872, 939, 53], shape: "plain", size: 32, title: "Obierika holds the Commissioner responsible.",
-    ...item("rebuke", "Obierika’s accusation", finish, "Obierika speaks of his friend’s standing in Umuofia. He blames the Commissioner for driving Okonkwo to suicide. A messenger tells him to stop talking.", transcription) });
+    ...item("rebuke", "Obierika’s accusation", finish, "Obierika speaks of his friend’s standing in Umuofia. He blames the Commissioner for driving Okonkwo to suicide. A messenger tells him to stop talking.", edition) });
   return {
     name: "Who gets to speak?",
     geography: { chart: "diagram", archetype: "board", cartouche: [690, 105], subtitle: "The voices heard in Mbanta", spec },
     note: "Read Achebe’s chapters down the left. In the middle the dotted arrows follow a report to its listeners. On Obierika’s second visit the arrow turns back towards him. At right the Commissioner revises his plan for Okonkwo on the walk back to court.",
-    limits: "The chapter margin follows reading order, including memories. Chapter guides supplement the publisher’s opening and the transcription. Snyder quotes the final revision in chapter 25. The ruled pages are emblems of the two proposals. Their lines give no measure of length.",
+    limits: "The chapter margin follows reading order, including memories. The extract covers the opening. Chapter numbers refer to the full novel. Snyder quotes the final revision in chapter 25. The ruled pages are emblems of the two proposals. Their lines give no measure of length.",
   };
 }
 write("", voices);
@@ -188,30 +186,30 @@ function household(cite) {
     t.person(id, row, name, epithet, { house, locator, note, refs, w: 191, h: 63, size: 18, ...options });
   }
   node("uchendu", 0, "mbanta", "Uchendu", "Mother’s younger brother", "Chapters 14–15",
-    "He received his sister’s body for burial. Years later he makes room in Mbanta for her son and listens with him to Obierika’s account of Abame.", cite(transcription));
+    "He received his sister’s body for burial. Years later he makes room in Mbanta for her son and listens with him to Obierika’s account of Abame.", cite(edition));
   node("grandmother", 0, "mbanta", "Okonkwo’s mother", "Buried in Mbanta", "Chapter 14",
-    "Okonkwo first came to Uchendu as a boy bringing his mother home for burial. The same bond gives his family somewhere to go after the funeral in Umuofia.", cite(transcription));
+    "Okonkwo first came to Uchendu as a boy bringing his mother home for burial. The same bond gives his family somewhere to go after the funeral in Umuofia.", cite(edition));
   node("unoka", 0, "family", "Unoka", "The flute player", "Chapter 1",
     "Unoka’s post-harvest music fills two or three moons. His son Okonkwo remembers the debts he left behind.", cite(excerpt));
   node("obierika", 1, "friend", "Obierika", "Okonkwo’s friend", "Chapters 6, 15–16, 25",
-    "Maduka’s father visits the exiles twice. He tells of Abame on his first visit. On the second he hears about Nwoye from the boy’s mother. At the tree he speaks up for his friend.", cite(chapter(6), transcription), { major: true });
+    "Maduka’s father visits the exiles twice. He tells of Abame on his first visit. On the second he hears about Nwoye from the boy’s mother. At the tree he speaks up for his friend.", cite(edition, irele), { major: true });
   node("mother", 1, "family", "Nwoye’s mother", "The first wife", "Chapters 2, 4, 16",
-    "The senior wife takes Ikemefuna to her hut. Years after Nwoye and the boy from Mbaino helped count yams, it is she who tells Obierika about her son’s conversion.", cite(transcription, chapter(4)), { major: true });
+    "The senior wife takes Ikemefuna to her hut. Years after Nwoye and the boy from Mbaino helped count yams, it is she who tells Obierika about her son’s conversion.", cite(edition), { major: true });
   node("okonkwo", 1, "family", "Okonkwo", "Unoka’s son", "Chapters 1–2, 4–5, 14, 16",
-    "Okonkwo brings Ikemefuna to his first wife. When Obierika comes to ask about the son of that marriage, Okonkwo will say nothing.", cite(excerpt, transcription, chapter(4), chapter(5)), { major: true });
+    "Okonkwo brings Ikemefuna to his first wife. When Obierika comes to ask about the son of that marriage, Okonkwo will say nothing.", cite(excerpt, edition), { major: true });
   node("ekwefi", 1, "family", "Ekwefi", "The second wife", "Chapters 5, 9, 11",
-    "Ezinma’s illness recalls Ekwefi’s earlier losses. When Chielo takes the child to the cave, Ekwefi follows and waits outside.", cite(chapter(5), chapter(9), chapter(11)));
+    "Ezinma’s illness recalls Ekwefi’s earlier losses. When Chielo takes the child to the cave, Ekwefi follows and waits outside.", cite(edition));
   node("ojiugo", 2, "family", "Ojiugo", "The youngest wife", "Chapter 4",
-    "Okonkwo beats Ojiugo during the Week of Peace. He has broken the observance that precedes planting.", cite(chapter(4), plate.sources[28][1]));
+    "Okonkwo beats Ojiugo during the Week of Peace. He has broken the observance that precedes planting.", cite(edition));
   node("maduka", 3, "friend", "Maduka", "Obierika’s son", "Chapters 6, 8",
-    "He makes his name in a wrestling bout. When Okonkwo visits Obierika, he calls Maduka over to congratulate him.", cite(chapter(6), transcription));
+    "He makes his name in a wrestling bout. When Okonkwo visits Obierika, he calls Maduka over to congratulate him.", cite(edition, irele));
   node("ikemefuna", 3, "mbaino", "Ikemefuna", "In the first wife’s care", "Chapters 2, 4, 7",
-    "Umuofia places the boy from Mbaino with Okonkwo. His death after three years in the household leaves Nwoye with a loss he can feel before he hears of it.", cite(transcription, chapter(4), chapter(7)));
+    "Umuofia places the boy from Mbaino with Okonkwo. His death after three years in the household leaves Nwoye with a loss he can feel before he hears of it.", cite(edition));
   node("nwoye", 3, "family", "Nwoye", "Later called Isaac", "Chapters 2, 4, 7, 16–17, 21",
-    "He and Ikemefuna count seed yams together. Obierika later finds him with the missionaries in Umuofia. Brown brings word of his teacher training and his new name.", cite(transcription, chapter(4), chapter(7), chapter(17), isaac),
-    { major: true, aliases: ["Isaac"], forms: [{ name: "Isaac", kind: "alias", context: "Chapter 21 · Brown’s report of teacher training", refs: cite(isaac) }] });
+    "He and Ikemefuna count seed yams together. Obierika later finds him with the missionaries in Umuofia. By the time Brown visits Okonkwo, Nwoye has begun teacher training under a new name.", cite(edition),
+    { major: true, aliases: ["Isaac"], forms: [{ name: "Isaac", kind: "alias", context: "Chapter 21 · Brown’s visit", refs: cite(edition) }] });
   node("ezinma", 3, "family", "Ezinma", "Ekwefi’s daughter", "Chapters 5, 11, 23–24",
-    "As a child she is carried to the cave. Later, when her father is detained, she seeks out Obierika for news and prepares food for Okonkwo on his release.", cite(chapter(5), chapter(11), transcription));
+    "As a child she is carried to the cave. Later, when her father is detained, she seeks out Obierika for news and prepares food for Okonkwo on his release.", cite(edition));
 
   const tie = (from, to, kind, label, note, more) => t.link(from, to, kind, { label, note, ...more });
   tie("uchendu", "grandmother", "kin", "Siblings", "Chapter 14 · Uchendu is the younger brother of Okonkwo’s mother.");
@@ -243,15 +241,15 @@ function household(cite) {
     ];
   }
   const vignettes = [
-    { name: "Uchendu’s two welcomes", locator: "Chapter 14", refs: cite(transcription),
+    { name: "Uchendu’s two welcomes", locator: "Chapter 14", refs: cite(edition),
       note: "Uchendu once received his sister for burial. He now receives her son and his family.",
       marks: [text(215, 166, "Two homecomings", 28), text(215, 206, "First he buries his sister.", 21, true),
         text(215, 234, "Then he shelters her son.", 21, true)] },
-    { name: "Obierika listens", locator: "Chapter 16", refs: cite(transcription),
+    { name: "Obierika listens", locator: "Chapter 16", refs: cite(edition),
       note: "Obierika goes to see his friend about Nwoye. His friend’s first wife gives him the story.",
       marks: [text(172, 476, "A friend asks", 28), text(172, 516, "The father says nothing.", 22, true),
         text(172, 545, "The mother answers.", 22, true)] },
-    { name: "Counting the seeds", locator: "Chapter 4 · after the Week of Peace", refs: cite(transcription),
+    { name: "Counting the seeds", locator: "Chapter 4 · after the Week of Peace", refs: cite(edition),
       note: "The boys bring yams from the barn in long baskets and count the prepared seeds in groups of four hundred. The baskets here stand for the work they share.",
       marks: [...basket(236, 848), ...basket(1164, 848), text(700, 845, "The boys count together", 32),
         text(700, 882, "Four hundred seed yams to a group.", 24, true)] },
@@ -259,7 +257,7 @@ function household(cite) {
   return {
     name: "Nwoye’s mother speaks",
     note: "In Mbanta Obierika turns to the same woman who once took Ikemefuna into her hut. Follow her line of care down to the boy from Mbaino and the line of descent to her son Nwoye. Her husband refuses to talk about Nwoye. She will.",
-    limits: "Selected relationships in chapters 1–25. The sons and daughters shown here enter the stories these families tell each other. The first wife’s care for Ikemefuna and the two boys’ companionship have their own signs. Brown calls Nwoye Isaac in the report summarized in the chapter 21 guide.",
+    limits: "Selected relationships in chapters 1–25. The sons and daughters shown here enter the stories these families tell each other. The first wife’s care for Ikemefuna and the two boys’ companionship have their own signs. Chapter 21 gives Nwoye’s new name, Isaac, when Brown visits Okonkwo.",
     geography: { chart: "genealogy", cartouche: [700, 58], subtitle: "Things Fall Apart · three generations",
       houses: [{ id: "family", name: "Okonkwo’s family", color: "#924632" }, { id: "mbanta", name: "Maternal kin", color: "#285e5a" },
         { id: "friend", name: "Obierika’s family", color: "#3d547a" }, { id: "mbaino", name: "Mbaino", color: "#84581b" }],
@@ -286,8 +284,8 @@ function visits(cite) {
   const on = (name, ...parts) => place(group(parts), ...anchors[name]);
   const clay = "#a2462c", pale = "#ddb67b", teal = "#226466", waterBlue = "#488a9d";
   const paths = [], passages = [], routes = [];
-  const stop = (place, slug, label, locator, note, target, source = transcription) => ({
-    place, slug, label, locator, note, refs: cite(source),
+  const stop = (place, slug, label, locator, note, target) => ({
+    place, slug, label, locator, note, refs: cite(edition),
     ...(target && { links: [{ label: target[1], hash: "#" + companion + "?item=" + target[0] }] }),
   });
   function travel(slug, name, time, note, stops, legs, tint = "#775537", weight = 4) {
@@ -310,7 +308,7 @@ function visits(cite) {
       stop(home, "hut", "In the first wife’s hut", "Chapter 2 · the compound", "Behind the only gate stands Okonkwo’s obi. The wives’ three huts form a half moon behind it. Nwoye’s mother takes the boy to hers.")],
     [[[586,193],[562,336],[511,376]]]);
   travel("night", "Chielo and Ezinma", "Chapter 11", "Ekwefi follows and hears the priestess salute Umuachi before they turn towards the caves.",
-    [stop(home,"call","The interrupted story","Chapter 11 · at home","Chielo comes for Ezinma while Ekwefi is telling her a story.", ["ch-11","Ekwefi follows"], chapter(11)),
+    [stop(home,"call","The interrupted story","Chapter 11 · at home","Chielo comes for Ezinma while Ekwefi is telling her a story.", ["ch-11","Ekwefi follows"]),
       stop("Umuachi","salute","The priestess calls","Chapter 11 · Umuachi","Ekwefi’s guess that they are heading for the farthest village finds confirmation when she hears Chielo greet Umuachi."),
       stop("Cave mouth","wait","Ekwefi waits","Chapter 11 · the cave","Chielo carries Ezinma inside. Ekwefi stays at the mouth of the cave.")],
     [[[239,365],[200,204],[175,120]],[[57,199],[68,286]]]);
@@ -332,7 +330,7 @@ function visits(cite) {
       stop(church,"pots","Empty water pots","Chapters 17–18 · the church in the clearing","The women return to the church in Mbanta’s Evil Forest. Two men repeat the accusation and denial about Okoli. Neither says he saw the python killed.", ["denial","Who heard the denial?"])],
     [[[1296,800],[1262,737],[1177,706]]]);
   travel("return", "Home from exile", "Chapters 19–20", "Okonkwo goes home to a place that Obierika now has to explain to him.",
-    [stop(exile,"feast","Thanks to the family","Chapter 19 · farewell","As the seven years draw to a close Okonkwo thanks his maternal kin with a feast.", null, chapter(19)),
+    [stop(exile,"feast","Thanks to the family","Chapter 19 · farewell","As the seven years draw to a close Okonkwo thanks his maternal kin with a feast."),
       stop(umi,"court","A new court","Chapter 20 · the homecoming","Obierika tells Okonkwo how church and court have changed Umuofia. The two men return to their argument about Abame.", ["ch-20","The changed village"])],
     [[[895,614],[739,668],[544,646]]], clay, 7);
   travel("spirits", "The egwugwu", "Chapter 22", "After the unmasking, the spirits go to Enoch’s compound and then to the church in Umuofia.",

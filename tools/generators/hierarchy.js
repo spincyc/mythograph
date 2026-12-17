@@ -10,19 +10,17 @@ const { writeSheet, writeJSON } = require("../kit/write");
 const plates = require("../../data/plates/series.json");
 const companion = "hierarchy", titles = ["The Will of the Many", "The Strength of the Few"];
 const sourcesOf = id => plates[id].sources.map(s => s[1]);
-const [prison, first, epilogue, glossary] = sourcesOf("the-will-of-the-many");
+const [prison, first, glossary] = sourcesOf("the-will-of-the-many");
 const [ridge, second, funeral, recap, close] = sourcesOf("the-strength-of-the-few");
-const challenge = "https://www.supersummary.com/the-will-of-the-many/part-3-chapters-52-60-summary/";
-const draw = "https://www.bookseriesrecaps.com/the-will-of-the-many-summary-recap/";
 const listeners = "https://www.reddit.com/r/HierarchySeries/comments/1romw2y/finished_sotf/";
 const readers = "https://www.reddit.com/r/HierarchySeries/comments/1p2pfbd/sotf_very_last_line_discussion_spoilers/";
 const republic = "https://jamesislington.com/hierarchy_map_labelled.png";
 const island = "https://jamesislington.com/solivagus_map_labelled.png";
 const unique = xs => [...new Set(xs)];
-const wager = "LIX–LX · Foundation";
+const wager = "LX · Foundation";
 const last = "LXXX · the greeting";
 const caveats = [
-  "Chapter Summaries and Book Series Recaps describe an offer to draw. The account based on SuperSummary gives a concession. Vis’s rebuke on page 509 concerns betrayal. It leaves the exact terms open.",
+  "In chapter LX Vis concedes his game against Emissa. He offers a draw in the game with the public wager. Vis sees Callidus’s signal during the break. The handoff happens out of sight.",
   "The chapter III preview places the body in the crypt. Guides supply Emissa’s visit and the Cascade. The greeting itself gives no name.",
 ];
 
@@ -93,7 +91,7 @@ function foundation(x, y) {
 }
 
 function land() {
-  const { read } = series([[glossary, republic, island, first, challenge, draw], [glossary, republic, island, funeral, recap, second, close]], [
+  const { read } = series([[glossary, republic, island, first], [glossary, republic, island, funeral, recap, second, close]], [
     "Islington’s maps place the Academy on the south shore and Caten to the west. Solivagus is enlarged. The coasts, buildings, rivers and tracks are sketches. " + caveats[0],
     "The journeys follow Vis in Res. The island and capital share the Sea of Quus. The order of scenes fixes neither a distance nor a street plan. " + caveats[1],
   ]);
@@ -188,7 +186,7 @@ function land() {
         "At the Telimus tomb Vis discovers who Sedotia is. His adoptive father’s wife has a plan of her own for him.", [0, 1, 3],
         link("The team at school", "timeline?event=team")),
       visit("school/belli", "Academy", "Two promises", wager,
-        "Back from Suus, Vis offers Belli a draw in the chapter account. She gives back the papers during the break. When Vis goes on playing, the seat in Three is still hers.", [3, 4, 5],
+        "Back from Suus, Vis offers Belli a draw in exchange for the papers. During the break Callidus signals that he has them. When Vis goes on playing, the seat in Three is still hers.", [3],
         link("At recess", "witnesses?item=papers")),
       visit("school/team", "Iudicium start", "The support team", "LXII–LXIV · Heart of Jovan",
         "Aequa and Callidus join Vis for the test. The author’s map places the start near the northern shore. The route ends before Vis breaks away.", [0, 2, 3]),
@@ -226,8 +224,8 @@ write(land());
 // Book order determines the horizontal coordinate. The rows follow people,
 // so the traveller with Ostius stays in the middle row even in Luceum.
 function timeline() {
-  const { sources, byBook, read, cite } = series([[prison, first, challenge, epilogue, draw], [ridge, funeral, second, recap, close]], [
-    caveats[0] + " The first novel’s closing scenes come from the guides.",
+  const { sources, byBook, read, cite } = series([[prison, first], [ridge, funeral, second, recap, close]], [
+    caveats[0],
     caveats[1] + " Caeror explains the split. The three versions share a past and subsequently learn different things.",
   ]);
   const tracks = [
@@ -251,11 +249,11 @@ function timeline() {
   }
   novel("school", "I · One past", "Vis and Callidus", "Read the promises in the order they are made. Only after the recess does the class list change.", [
     ["feint", "res", "Hrolf’s feint", "I · Letens", [prison], "Vis spots the ruse in Hrolf’s red formation. A visitor interrupts this first game of Foundation."],
-    ["terms", "res", "Two offers", wager, [first, challenge, draw], "Two Praeceptors hear the public terms. Vis quietly offers Belli a different bargain. Chapter Summaries and Book Series Recaps describe a draw in exchange for Callidus’s papers."],
-    ["recess", "res", "Papers back", "LX · recess", [challenge, first], "Callidus gets the papers back. Belli’s seat has yet to change hands."],
-    ["win", "res", "Belli yields", "LX · resumed play", [first, challenge], "Vis breaks his private promise. Belli concedes and Vis takes her place in Three."],
+    ["terms", "res", "Two offers", wager, [first], "Two Praeceptors hear Vis risk a Governance pledge against Belli’s seat in Three. Vis quietly offers Belli a draw if she returns Callidus’s papers."],
+    ["recess", "res", "Papers back", "LX · recess", [first], "Callidus signals to Vis that he has the papers back. Belli’s seat has yet to change hands."],
+    ["win", "res", "Belli yields", "LX · resumed play", [first], "Vis breaks his private promise. Belli concedes and Vis takes her place in Three."],
     ["team", "res", "The team", "LXII–LXIV · Iudicium", [first], "Callidus and Aequa support Vis in the test."],
-    ["gate", "res", "The Gate", "LXVI–LXVIII · Labyrinth", [first, epilogue], "Vis finds Belli dead before reaching the Gate. The closing passages reveal two more awakenings.", "divergence"],
+    ["gate", "res", "The Gate", "LXVI–LXVIII · Labyrinth", [first], "Vis finds Belli dead before reaching the Gate. The closing passages reveal two more awakenings.", "divergence"],
     ["loss", "res", "Callidus dies", "LXXIII–LXXIV", [first], "The account of the loss follows the Gate in the telling. In Res, Vis survives and chooses Governance.", "death"],
   ]);
   novel("worlds", "II · Three lives", "The three versions", "Read in chapter order. Each new name belongs to one continuation of Vis’s life.", [
@@ -319,8 +317,8 @@ function timeline() {
 write(timeline());
 
 function family() {
-  const { cite, read } = series([[glossary, first, challenge], [ridge, funeral, second, recap, close]], [
-    "Islington’s glossary gives the birth names and the Telimus family. The adoption and school friendship follow the guides.",
+  const { cite, read } = series([[glossary, first], [ridge, funeral, second, recap, close]], [
+    "Islington’s glossary gives the birth names and the Telimus family. Chapters V–VI and LX trace the adoption and the bargain for Callidus’s papers.",
     "Caeror gives his account on the ridge in chapter I. Each branch carries the same family history to the Gate. Only the Vis in Res hears the final greeting.",
   ]);
   const houses = [
@@ -345,10 +343,10 @@ function family() {
     "The king is Diago’s father. In Luceum the restored Cristoval gives up his vitaerium to save his son."));
   member("father", 1, "ericius", "Ericius", "Gives the eulogy", cite([funeral], "The Strength of the Few · III · symbolic pyre",
     "Vis and Eidhin stand together as Ericius speaks of the son who already lies in the family crypt."));
-  member("vis", 2, "suus", "Vis", "Born Diago", cite([glossary, first, challenge], "Glossary · Vis and Diago, V–VI, LIX–LX",
+  member("vis", 2, "suus", "Vis", "Born Diago", cite([glossary, first], "Glossary · Vis and Diago, V–VI, LIX–LX",
     "Diago of Suus takes the name Vis. The Telimus adoption opens the Academy to him. There he plays for a class seat and for his friend’s papers under different terms."), { aliases: ["Diago"], w: 217 });
-  member("callidus", 2, "ericius", "Callidus", "The friend in Seven", cite([glossary, challenge, first, funeral], "Glossary · Callidus, LIX–LX, LXII–LXIV and The Strength of the Few · III",
-    "Callidus took his father’s census papers. Vis gets them back during the match. Callidus supports Vis in the Iudicium, and his father later delivers the eulogy."), { w: 217 });
+  member("callidus", 2, "ericius", "Callidus", "The friend in Seven", cite([glossary, first, funeral], "Glossary · Callidus, LIX–LX, LXII–LXIV and The Strength of the Few · III",
+    "Callidus took his father’s census papers. During the match he signals to Vis that he has them back. Callidus supports Vis in the Iudicium, and his father later delivers the eulogy."), { w: 217 });
   member("siamun", 3, "suus", "Vis in Obiteum", "Siamun", split("Here Vis follows Caeror outside and learns that he has counterparts in two other worlds."));
   member("catenicus", 3, "suus", "Vis in Res", "Catenicus", cite([ridge, funeral, second, close], "The Strength of the Few · I, III and LXXX",
     "This Vis stands beside Eidhin twice at the Necropolis. SuperSummary includes Callidus among those restored. The familiar voice that greets Vis gives no name."));
@@ -373,7 +371,7 @@ function family() {
       words(1053, 141, "Cristoval’s son leaves Suus.", 32),
       words(1053, 185, "Ulciscor’s son enters the Academy.", 30),
     ] },
-    { name: "The papers", ...cite([glossary, challenge, first], "Glossary · Foundation, LIX–LX and LXII–LXIV",
+    { name: "The papers", ...cite([glossary, first], "Glossary · Foundation, LIX–LX and LXII–LXIV",
       "The red and white stones recall the game in which Vis recovers Callidus’s papers."), marks: [
       { path: "M155 486 L213 396 L271 486 Z", stroke: "pen", weight: 2, fill: red },
       { path: "M257 396 L373 396 L315 486 Z", stroke: "pen", weight: 2, fill: "card" },
@@ -398,7 +396,7 @@ write(family());
 // The arrow ends at recess. The torn red line ends separately, at the
 // unkept promise. Below, two pairs of dots stand for the same two mourners.
 function witnesses() {
-  const { read, cite } = series([[glossary, challenge, first, draw], [funeral, second, recap, close, listeners, readers]], caveats);
+  const { read, cite } = series([[glossary, first], [funeral, second, recap, close, listeners, readers]], caveats);
   const spec = [];
   let volume = 0;
   const put = mark => spec.push({ ...mark, books: [titles[volume]] });
@@ -410,7 +408,7 @@ function witnesses() {
   const sketch = (id, name, at, path, tint, fill, info) => put({
     mark: "shape", id, name, at, path, tint, fill, weight: 4, ...info,
   });
-  const pact = (scene, note) => cite([challenge, first], wager + " · " + scene, note);
+  const pact = (scene, note) => cite([first], wager + " · " + scene, note);
   words(882, 77, "I · Who gives way at Foundation?", 42, "title");
   words(882, 117, "Two promises run through a single match.", 25);
   rule([[429, 141], [1350, 141]]);
@@ -434,18 +432,18 @@ function witnesses() {
     "Only when Belli concedes does Vis take her seat. This is the outcome that the public wager recognises."));
   words(565, 329, "To Belli alone", 23);
   plaque("promise", 565, 382, 266, "Vis offers a draw", "red", 31,
-    cite([first, draw, challenge], wager + " · the private terms", "Callidus took census papers from his father. Chapter Summaries and Book Series Recaps say Vis offers a draw if Belli returns them. Another account gives a concession. Both readings leave Belli in Three if Vis keeps his word."), "round");
+    pact("the private terms", "Vis has already conceded to Emissa. Now he offers Belli a draw if she returns the census papers and Callidus confirms he has them all. A draw would leave Belli in Three."), "round");
   sketch("papers", "Papers to Callidus", [869, 361],
     "M-64 -24 V45 H50 V35 H62 V-44 H-44 V-34 H-54 V-24 Z M-44 -34 V34 H50 M-54 -24 V39 H39", "teal", "paper",
-    pact("the recess", "Belli returns the census papers to Callidus. Vis has secured what he wanted for his friend before he breaks his word. Belli still holds her seat."));
+    pact("the recess", "Vis sees Callidus signal that he has the census papers. The handoff itself takes place out of sight. Belli still holds her seat."));
   for (const [i, end] of [45, 28, 43, 9].entries()) rule([[842, 337 + 14 * i], [869 + end, 337 + 14 * i]], "teal", 3);
   put({ mark: "link", id: "handoff", from: "promise", to: "papers", arrow: "end", weight: 6, tint: "teal",
     name: "Belli keeps her part", ...pact("the handoff", "Belli acts on the private bargain while play is suspended.") });
   words(869, 441, "Callidus has the papers.", 27, "caption", "teal");
   rule([[947, 370], [984, 370], [997, 350]], "red", 5);
   rule([[1010, 389], [1023, 370], [1053, 370]], "red", 5);
-  plaque("broken", 1195, 370, 263, "Vis plays on", "red", 37, pact("page 509 and the resumed match",
-    "Vis’s rebuke invokes the betrayal of a confidence. In the chapter account, he keeps faith with Callidus by refusing to keep his word to Belli."), "round");
+  plaque("broken", 1195, 370, 263, "Vis plays on", "red", 37, pact("the resumed match",
+    "Vis rebukes Belli for betraying a confidence. He keeps faith with Callidus by breaking his promise to Belli."), "round");
   words(1195, 441, "A promise broken", 25, "caption", "red");
   rule([[49, 470], [1350, 470]], "gold", 2.4, "double");
 

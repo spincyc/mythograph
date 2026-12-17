@@ -199,9 +199,9 @@ Checks [1 retain · passage](../../research/verification-v7/traditions.md#things
 
 **Whose voices can we still hear beside the Commissioner’s proposed paragraph?**
 
-A transcription corrects the guide-based chronology. Obierika brings yam proceeds in the second year of exile and returns nearly two years later. Snyder quotes the final revision that the chapter guide omits.
+In chapters 15–16 of [Things Fall Apart](https://www.penguinrandomhouse.com/books/565351/things-fall-apart-by-chinua-achebe/paperback/), Obierika brings yam proceeds in the second year of exile and returns nearly two years later. [Snyder quotes the final revision](https://cur.ac.rw/mis/main/library/documents/book_file/digital-65d4b393ae37a1.34453067.pdf#page=186) in chapter 25.
 
-**Records** · Link each report to speaker, listener, place discussed and place heard. Keep chapter order separate from remembered time. Give Nwoye the later alias Isaac.
+**Records** · Link each report to speaker, listener, place discussed and place heard. Keep chapter order separate from remembered time. Give Nwoye the later alias Isaac. Link Maduka’s victory in chapter 6 to [Obierika’s response to his son’s wrestling](https://asq.africa.ufl.edu/wp-content/uploads/sites/168/ASQ-Vol-4-Issue-3-Irele.pdf#page=11) in chapter 8.
 
 **Design** · Set 25 chapter rows in three parts. Across settlement columns draw solid lines for journeys and dotted lines for reports. Beside chapter 25 shrink a frame labelled as the Commissioner’s plan from chapter to paragraph while Achebe’s rows stay visible. Pin Obierika’s second visit to Mbanta. Beneath his sighting of Nwoye among converts, unfold the explanation he hears from Nwoye’s mother.
 

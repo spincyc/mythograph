@@ -16,6 +16,13 @@ test("Achebe’s 25 chapters stay beside both of the Commissioner’s estimates"
     assert.ok(ch.refs.length && ch.note);
     if (i > 1) assert.ok(ch.box[1] > mark("ch-" + (i-1)).box[1]);
   }
+  const bout = mark("ch-6");
+  assert.match(bout.note, /Obierika’s son Maduka/);
+  const maduka = kin.geography.nodes.find(n => n.id === "maduka");
+  const sources = bout.refs.map(i => board.geography.sources[i]);
+  assert.deepEqual(maduka.refs.map(i => kin.geography.sources[i]), sources);
+  assert.ok(sources.some(url => url.includes("penguinrandomhouse.com")));
+  assert.ok(sources.some(url => url.includes("asq.africa.ufl.edu")));
   assert.match(mark("chapter").note, /plans to write/);
   assert.equal(mark("chapter").locator, mark("paragraph").locator);
   assert.match(mark("rebuke").note, /blames the Commissioner/);
