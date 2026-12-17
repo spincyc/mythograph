@@ -45,6 +45,19 @@ test("The four traders and the two boys have separate routes. The window does no
   }
 });
 
+test("Only the traders’ approach from the harbour climbs a hill", () => {
+  const { coast, hills, ridges, rivers } = land.land;
+  assert.ok(coast[0].some(([x, y]) => x === anchors.harbour[0] && y === anchors.harbour[1]));
+  assert.equal(ridges.length + rivers.length, 0);
+  assert.equal(hills.length, 1);
+  const [slope] = hills;
+  assert.ok(slope[0][0] < anchors.hill[0] && slope.at(-1)[0] > anchors.hill[0]);
+  for (const [i, [x, y]] of slope.entries()) {
+    assert.ok(x > anchors.harbour[0] && x < anchors.square[0]);
+    if (i) assert.ok(x > slope[i-1][0] && y < slope[i-1][1]);
+  }
+});
+
 test("The square opens the soldiers’ answer and all visit links have real destinations", () => {
   const reader = loadReader();
   assert.equal(reader.formatHashRoute(land.id, { visit: "boys/cry" }), "#tigana?visit=boys%2Fcry");

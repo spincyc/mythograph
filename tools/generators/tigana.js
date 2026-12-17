@@ -6,7 +6,7 @@ const { plateLimit } = require("../build");
 const { tree } = require("../kit/tree");
 const { panel, town } = require("../kit/map");
 const { person, crowd, bird } = require("../kit/figures");
-const { arc, arch, arrow, box, group, line, place, ribbon, ring, shape, times } = require("../kit/shapes");
+const { arc, arch, arrow, box, group, hachures, heightAt, line, place, ribbon, ring, roof, shape, smooth, times } = require("../kit/shapes");
 
 const companion = "tigana", title = "Tigana", books = [title];
 const [extract, introduction, toyryla, webb] = require("../../data/plates/kay.json").tigana.sources.map(s => s[1]);
@@ -206,7 +206,12 @@ const scale = 6;
 function ledge(x, y, central) {
   const w = central ? 176 : 120, h = central ? 158 : 115;
   const masonry = (a, b, width, depth) => shape(box(a, b, width, depth), "masonry", stone);
-  const figure = (dx, flip, hat) => person(dx, 38, { scale, dress: "robe", hat, flip, tint: teal });
+  const figure = (dx, flip, hat) => {
+    const watcher = person(dx, 38, { scale, dress: "robe", hat, flip, tint: teal });
+    // Detail strokes render above masonry. Keep robe folds behind the sill.
+    watcher.lines = watcher.lines.filter(l => l.points.every(([, y]) => y < -3));
+    return watcher;
+  };
   return place(group(
     arch(-w/2, -h, w, h, { tint: stone, kind: "masonry" }),
     arch(12-w/2, 12-h, w-24, h-12, { tint: "#fff0c6", kind: "glass" }),
@@ -255,6 +260,17 @@ function square(x, y) {
     crowd(0, 187, { scale, w: 95, n: 13, rows: 1, tint: teal }),
   ), x, y);
 }
+// The cry travels over the roofs in both directions (¶46).
+function rooftops(blocks) {
+  return blocks.map(({ points: [a, , c] }, i) => {
+    const h = [17, 21, 19][i % 3];
+    return place(group(
+      shape(box(-16, 16-h, 32, h), "masonry", stone),
+      roof(-16, 16-h, 32, 12, { style: i % 3 ? "hip" : "gable", tint: "#b66c48" }),
+      [-8, 8].map(x => arch(x-3, 21-h, 6, 9, { tint: "#71543d" })),
+    ), (a[0]+c[0])/2, (a[1]+c[1])/2);
+  });
+}
 function land() {
   const anchors = {
     harbour: [239, 673], hill: [454, 605], square: [700, 579], exit: [989, 579],
@@ -264,21 +280,41 @@ function land() {
   const [cx, cy] = centre;
   const uphill = [harbour, [353, 651], hill, [554, 579], centre];
   const east = [centre, exit, [1108, 587], corner];
+  // Only the ascent from the harbour (¶23–26) carries relief. Leave the
+  // square, the window scenes and the boys' eastward street clear.
+  const slope = [[284, 625], [340, 610], [415, 585], [463, 570], [514, 561]];
+  const verge = slope.map(([x, y]) => [x, y-17]);
   const coast = [
-    [309, -50], [314, 190], [286, 237], [294, 363], [242, 425], [236, 489],
-    [172, 556], [202, 574], [228, 560], [269, 577], [269, 640], harbour,
-    [176, 667], [183, 698], [262, 729], [234, 814], [246, 903], [195, 990], [1450, 990], [1450, -50],
+    [309, -50], [314, 190], [286, 237], [279, 271], [298, 307], [293, 363],
+    [263, 388], [257, 412], [242, 425], [243, 472], [236, 489], [207, 515],
+    [202, 531], [172, 556], [185, 569], [202, 574], [228, 560], [269, 577],
+    [269, 640], harbour, [176, 667], [183, 698], [262, 729], [254, 761],
+    [238, 791], [234, 814], [242, 830], [234, 867], [246, 903], [225, 933],
+    [207, 943], [195, 990], [1450, 990], [1450, -50],
+  ];
+  const blocks = [
+    ...town([1213, 466], { cols: 4, rows: 2, block: [51, 49], street: 15 }).blocks,
+    ...town([1302, 641], { cols: 2, rows: 2, block: [47, 55], street: 13 }).blocks,
+    ...town([323, 830], { cols: 2, rows: 2, block: [49, 45], street: 12, turn: 9 }).blocks,
   ];
   const scenery = group(
+    rooftops(blocks),
+    line(smooth(verge), 1), hachures(verge, { length: 8, gap: 6, weight: .6 }),
     // Keep the western approach and the last sight of the boys separate.
     shape(arrow(uphill.slice(0, -1), { tail: 6, neck: 11, head: 30 }), "roof", "#865326"),
     shape(arrow([[cx+89, cy], ...east.slice(1)], { tail: 7, neck: 12, head: 33 }), "interior", blue),
-    times(4, i => person(305+i*49, 595-i*15, {
-      scale, pose: "walk", hat: "brim", tint: ["#935f35", "#b47d32", "#895133", "#c18846"][i],
-    })),
-    times(6, i => {
-      const y = 510+i*40;
-      return line([[48, y], [80, y-4], [115, y+3], [156, y-4]], 1.1, "canal");
+    times(4, i => {
+      const x = 305+i*49;
+      return person(x, heightAt(slope, x)-27, {
+        scale, pose: "walk", hat: "brim", tint: ["#935f35", "#b47d32", "#895133", "#c18846"][i],
+      });
+    }),
+    times(9, i => {
+      const x = [48, 77, 61][i % 3], y = 510+i*42;
+      return group(
+        line(smooth([[x, y], [x+24, y-5], [x+55, y+2], [x+78, y-3]], 9), 1.2, "canal"),
+        line([[x+7, y+6], [x+24, y+2], [x+38, y+5]], .8, "canal"),
+      );
     }),
     ledge(...sill, true),
     [-1, 1].map(d => ledge(cx+262*d, 302, false)),
@@ -324,18 +360,14 @@ function land() {
   return {
     ...sheet("", "Dianora’s window",
       "Chapter 8 · Paragraphs 7–22, 23–32 and 44–52. Through one upstairs window Dianora hears the new name and then the old one. Follow the four traders uphill, then the two boys east. The blue tunic marks the boy who cries out. Three fans carry his voice towards the people at the windows. The soldiers read their faces. Below the turn the two figures show the same boys leaving. The birds recall paragraph 50. The sea lies west and the three temples east. Paragraph 20 distinguishes the buildings from the two works by Dianora’s father that were smashed. The two empty bases stand for those losses.",
-      { chart: "land", survey: true, climate: "none", compass: [138, 335], cartouche: [220, 78] },
-      routes, [extract], "A schematic of one district. The shore, street bends, window positions, architecture, spacing and costumes are imagined. Only the four merchants, the two boys and the three temples are counted. The traders are shown on approach and the boys’ route shows their departure. Their arrival at work lies beyond the passage."),
+      { chart: "land", survey: true, climate: "none", symbolScale: .7, compass: [138, 335], cartouche: [220, 78] },
+      routes, [extract], "A schematic of one district. Paragraphs 23–26 place the traders on the hill above the harbour. The shape of the hill, shore, street bends, window positions, architecture, spacing and costumes are imagined. Only the four merchants, the two boys and the three temples are counted. The traders are shown on approach and the boys’ route shows their departure. Their arrival at work lies beyond the passage."),
     anchors, scene: scenery,
     land: {
-      coast: [coast],
-      roads: [{ name: "Uphill from the harbour", points: uphill, kind: "street" },
-        { name: "East to the corner", points: east, kind: "street" }],
-      blocks: [
-        ...town([1213, 466], { cols: 4, rows: 2, block: [51, 49], street: 15 }).blocks,
-        ...town([1302, 641], { cols: 2, rows: 2, block: [47, 55], street: 13 }).blocks,
-        ...town([323, 830], { cols: 2, rows: 2, block: [49, 45], street: 12, turn: 9 }).blocks,
-      ],
+      coast: [coast], hills: [slope],
+      roads: [{ name: "Uphill from the harbour", points: uphill, kind: "street", minZoom: 1.75 },
+        { name: "East to the corner", points: east, kind: "street", minZoom: 1.75 }],
+      blocks,
     },
     places: {
       settlements: {
