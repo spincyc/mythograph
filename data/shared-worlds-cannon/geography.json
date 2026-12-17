@@ -1,6 +1,6 @@
 {
   "chart": "diagram",
-  "note": "The open ring marks the appeal the party hoped to make. The wave opens the stage direction. Below it, compare what the three figures on shore can do with their weapons.",
+  "note": "The open ring marks the appeal the party hoped to make. The wave opens the stage direction. Compare the dashed sword Parolles lost with the one Benedick still has. The young archer has one shaft left. The prints trace two walkers without measuring their steps.",
   "sources": [
     "https://samples.overdrive.com/?crid=d90dab0b-404f-4917-8cbb-c796a60fe01a&.epub-sample.overdrive.com",
     "https://shop.rebellion.com/products/aba755-even-in-the-cannons-mouth-ebook?variant=51650823422289"
@@ -11,7 +11,7 @@
   "spec": [
     {
       "mark": "text",
-      "at": [616, 86],
+      "at": [643, 65],
       "text": "Rebellion’s synopsis",
       "size": 19,
       "tint": "gold",
@@ -19,9 +19,9 @@
     },
     {
       "mark": "card",
-      "box": [405, 113, 456, 66],
+      "box": [415, 81, 456, 60],
       "title": "A mission to Prospero",
-      "size": 31,
+      "size": 34,
       "tint": "ink",
       "shape": "plain",
       "id": "envoys",
@@ -31,8 +31,16 @@
       "refs": [1]
     },
     {
+      "mark": "text",
+      "at": [643, 167],
+      "text": "Don Pedro, John, Jacques and Helena",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
       "mark": "dot",
-      "at": [1220, 136],
+      "at": [1220, 116],
       "r": 36,
       "shape": "ring",
       "tint": "gold",
@@ -44,11 +52,11 @@
     },
     {
       "mark": "link",
-      "from": [893, 136],
+      "from": [893, 116],
       "to": "milan",
       "tint": "gold",
       "line": "dotted",
-      "weight": 4,
+      "weight": 3,
       "arrow": "end",
       "bend": "straight",
       "id": "appeal",
@@ -57,10 +65,18 @@
       "note": "The delegation means to see Prospero in Milan. The weather interrupts the voyage.",
       "refs": [1]
     },
-    { "mark": "text", "at": [1220, 74], "text": "Milan", "size": 34, "tint": "gold", "style": "label" },
+    { "mark": "text", "at": [1220, 63], "text": "Milan", "size": 32, "tint": "gold", "style": "label" },
+    {
+      "mark": "text",
+      "at": [1034, 91],
+      "text": "Intended destination",
+      "size": 24,
+      "tint": "gold",
+      "style": "caption"
+    },
     {
       "mark": "shape",
-      "path": "M48 397Q85 335 171 354C392 390 349 206 568 236C469 256 497 332 564 325Q653 308 684 401Q729 346 812 376C986 444 1042 218 1245 256Q1148 275 1193 332Q1237 386 1348 353V495Q1160 538 1030 486Q900 446 745 498Q582 531 428 488Q232 456 48 506Z",
+      "path": "M48 318Q98 284 175 307C327 353 326 191 508 211C410 243 464 320 528 299Q580 285 625 333Q723 397 814 306Q872 250 943 294C997 324 1042 217 927 208C1092 167 1139 346 1259 302Q1316 278 1352 309V405C1170 461 1072 372 861 408Q684 434 533 413C340 378 235 470 48 407Z",
       "tint": "blue",
       "weight": 4,
       "fill": "blue",
@@ -72,22 +88,128 @@
     },
     {
       "mark": "shape",
-      "path": "M154 393Q411 420 445 281M766 420Q939 473 1105 312M114 443Q312 398 393 434M1126 403Q1190 450 1288 417",
+      "path": "M50 338Q93 310 154 325C324 396 342 238 427 235C394 303 455 348 520 323Q557 310 612 351",
       "tint": "blue",
       "weight": 2
     },
     {
       "mark": "shape",
-      "path": "M565 376L677 234L668 263L690 245L596 389ZM632 317L772 278L776 291L638 335Z",
+      "path": "M824 331C895 256 939 364 1001 305Q1043 267 1004 225C1102 257 1126 391 1267 324Q1315 301 1350 331",
+      "tint": "blue",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M82 354Q216 394 305 348M168 396Q351 362 411 293M290 393Q381 377 413 345",
+      "tint": "blue",
+      "weight": 2.4
+    },
+    {
+      "mark": "shape",
+      "path": "M1055 289Q1128 388 1211 374M1026 292Q1063 358 1120 371M1165 389Q1255 392 1323 346",
+      "tint": "blue",
+      "weight": 2.4
+    },
+    {
+      "mark": "shape",
+      "path": "M64 391Q118 415 209 410M380 380Q456 368 528 390M975 376Q1032 359 1091 386M1245 411Q1291 411 1331 392",
+      "tint": "blue",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M464 269Q494 276 512 262C501 278 481 286 464 269ZM974 243Q962 258 940 253Q957 269 974 243Z",
+      "tint": "blue",
+      "weight": 2,
+      "fill": "paper"
+    },
+    {
+      "mark": "shape",
+      "path": "M493 233Q541 198 568 223M506 240Q535 228 551 240M895 222Q871 202 842 221M913 237Q895 224 878 238",
+      "tint": "blue",
+      "weight": 2.4
+    },
+    { "mark": "dot", "at": [566, 244], "r": 6, "shape": "ring", "tint": "blue" },
+    { "mark": "dot", "at": [588, 228], "r": 4, "shape": "ring", "tint": "blue" },
+    { "mark": "dot", "at": [846, 250], "r": 7, "shape": "ring", "tint": "blue" },
+    { "mark": "dot", "at": [830, 229], "r": 4, "shape": "ring", "tint": "blue" },
+    {
+      "mark": "shape",
+      "path": "M0 0Q29 -5 44 13Q61 -12 91 -13Q61 -1 45 28Q31 8 0 0Z",
+      "tint": "ink",
+      "weight": 2,
+      "fill": "ink",
+      "at": [77, 246],
+      "scale": 1
+    },
+    {
+      "mark": "shape",
+      "path": "M0 0Q29 -5 44 13Q61 -12 91 -13Q61 -1 45 28Q31 8 0 0Z",
+      "tint": "ink",
+      "weight": 2,
+      "fill": "ink",
+      "at": [202, 260],
+      "scale": 0.72
+    },
+    {
+      "mark": "shape",
+      "path": "M0 0Q29 -5 44 13Q61 -12 91 -13Q61 -1 45 28Q31 8 0 0Z",
+      "tint": "ink",
+      "weight": 2,
+      "fill": "ink",
+      "at": [1123, 213],
+      "scale": 0.86
+    },
+    {
+      "mark": "shape",
+      "path": "M0 0Q29 -5 44 13Q61 -12 91 -13Q61 -1 45 28Q31 8 0 0Z",
+      "tint": "ink",
+      "weight": 2,
+      "fill": "ink",
+      "at": [1237, 249],
+      "scale": 1.12
+    },
+    {
+      "mark": "shape",
+      "path": "M571 384L701 194L694 232L721 208L602 398Z",
       "tint": "ink",
       "weight": 3,
       "fill": "gold"
     },
+    { "mark": "shape", "path": "M585 378L676 247M600 368L644 304", "tint": "ink", "weight": 2 },
+    {
+      "mark": "shape",
+      "path": "M654 290Q693 349 762 311Q787 351 849 375C783 359 710 412 664 352L645 339Z",
+      "tint": "ink",
+      "weight": 3,
+      "fill": "paper"
+    },
+    {
+      "mark": "shape",
+      "path": "M670 307Q692 364 742 366M710 326Q754 353 783 342M767 353Q785 359 803 357M661 321L673 343",
+      "tint": "ink",
+      "weight": 2
+    },
+    { "mark": "shape", "path": "M537 315L826 234L833 252L542 335Z", "tint": "ink", "weight": 3, "fill": "gold" },
+    { "mark": "shape", "path": "M552 322L614 305M724 274L813 248", "tint": "ink", "weight": 1.7 },
+    {
+      "mark": "shape",
+      "path": "M645 279L666 295M653 276L674 294M661 273L682 292M642 291L680 278M633 300L675 286",
+      "tint": "ink",
+      "weight": 3
+    },
+    {
+      "mark": "shape",
+      "path": "M552 332C542 375 461 367 473 343C494 309 545 363 449 378M820 257C813 315 875 375 929 342C951 326 920 306 900 335Q877 363 954 368",
+      "tint": "ink",
+      "weight": 2.6
+    },
+    { "mark": "shape", "path": "M506 397Q567 378 619 399M733 396Q810 372 884 391", "tint": "blue", "weight": 3 },
     {
       "mark": "card",
-      "box": [493, 393.5, 404, 75],
+      "box": [498, 436.5, 404, 69],
       "title": "Illyria · 1601",
-      "size": 44,
+      "size": 42,
       "tint": "blue",
       "shape": "round",
       "id": "shore",
@@ -96,50 +218,272 @@
       "note": "One bundle on the shore begins to move and cough. The entrance names the survivor as Parolles.",
       "refs": [0]
     },
-    { "mark": "text", "at": [249, 569], "text": "Parolles", "size": 19, "tint": "red", "style": "heading" },
-    { "mark": "text", "at": [701, 569], "text": "Benedick", "size": 19, "tint": "teal", "style": "heading" },
-    { "mark": "text", "at": [1157, 569], "text": "The young archer", "size": 19, "tint": "red", "style": "heading" },
+    { "mark": "rule", "points": [[51,471], [462,471]], "tint": "blue", "weight": 2 },
+    { "mark": "rule", "points": [[938,471], [1349,471]], "tint": "blue", "weight": 2 },
+    { "mark": "text", "at": [244, 551], "text": "Parolles", "size": 19, "tint": "red", "style": "heading" },
+    { "mark": "text", "at": [700, 551], "text": "Benedick", "size": 19, "tint": "teal", "style": "heading" },
+    { "mark": "text", "at": [1156, 551], "text": "The young archer", "size": 19, "tint": "red", "style": "heading" },
+    { "mark": "rule", "points": [[465,530], [465,796]], "tint": "gold", "weight": 1.8 },
+    { "mark": "rule", "points": [[935,530], [935,796]], "tint": "gold", "weight": 1.8 },
     {
       "mark": "shape",
-      "path": "M127 686L277 619L302 622L287 642L139 711ZM133 663L163 733M137 700L83 722L89 737L145 711",
+      "path": "M-75 662L88 584L132 579L101 610L-62 690L-126 721L-135 703Z",
       "tint": "red",
-      "weight": 3,
+      "weight": 3.5,
       "line": "dashed",
       "id": "lost",
       "name": "Parolles reaches for a sword",
       "locator": "Act I · the first reply on the beach",
       "note": "A stranger answers his vow to stay ashore. Parolles reaches for the sword he has lost to the sea.",
-      "refs": [0]
+      "refs": [0],
+      "at": [244, 0]
     },
     {
       "mark": "shape",
-      "path": "M580 686L730 619L755 622L740 642L592 711ZM586 663L616 733M590 700L536 722L542 737L598 711",
-      "tint": "teal",
+      "path": "M-68 676L114 588M-55 659L-45 665L-46 678",
+      "tint": "red",
+      "weight": 2,
+      "line": "dashed",
+      "at": [244, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M-98 638L-90 634L-39 712L-49 718L-67 688L-83 660Z",
+      "tint": "red",
       "weight": 3,
+      "line": "dashed",
+      "at": [244, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M-138 699L-120 702L-119 721L-135 731L-150 721L-151 707Z",
+      "tint": "red",
+      "weight": 3,
+      "line": "dashed",
+      "at": [244, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M-118 695L-110 713M-108 690L-100 708M-98 685L-90 703M-88 680L-80 698",
+      "tint": "red",
+      "weight": 2,
+      "line": "dashed",
+      "at": [244, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M-75 662L88 584L132 579L101 610L-62 690L-126 721L-135 703Z",
+      "tint": "teal",
+      "weight": 3.5,
       "fill": "teal",
+      "line": "solid",
       "id": "help",
       "name": "An outstretched hand",
       "locator": "Act I · the introductions",
       "note": "Benedick still has his sword. He offers a hand and the two men exchange names.",
-      "refs": [0]
+      "refs": [0],
+      "at": [700, 0]
     },
     {
       "mark": "shape",
-      "path": "M1073 599Q1273 665 1073 746L1137 675ZM1113 675L1260 675L1231 660M1260 675L1231 691",
+      "path": "M-68 676L114 588M-55 659L-45 665L-46 678",
+      "tint": "teal",
+      "weight": 2,
+      "line": "solid",
+      "at": [700, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M-98 638L-90 634L-39 712L-49 718L-67 688L-83 660Z",
+      "tint": "teal",
+      "weight": 3,
+      "fill": "paper",
+      "line": "solid",
+      "at": [700, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M-138 699L-120 702L-119 721L-135 731L-150 721L-151 707Z",
+      "tint": "teal",
+      "weight": 3,
+      "fill": "teal",
+      "line": "solid",
+      "at": [700, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M-118 695L-110 713M-108 690L-100 708M-98 685L-90 703M-88 680L-80 698",
+      "tint": "teal",
+      "weight": 2,
+      "line": "solid",
+      "at": [700, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M1018 590L1054 718Q1071 739 1084 709L1071 579ZM1095 591C1126 590 1170 587 1212 622C1247 664 1249 707 1247 740L1237 719C1231 676 1222 656 1202 633C1179 613 1159 605 1116 601ZM1315 669L1331 696L1303 681L1313 679Z",
       "tint": "red",
-      "weight": 4,
+      "weight": 3,
+      "fill": "red",
       "id": "halt",
       "name": "One remaining arrow",
       "locator": "Act I · the challenge on the beach",
       "note": "A youth orders Benedick to stop. Benedick notes the empty quiver and a single shaft. The youth lowers the bow and recognises him.",
       "refs": [0]
     },
-    { "mark": "text", "at": [228, 793], "text": "A lost sword", "size": 30, "tint": "red", "style": "label" },
-    { "mark": "text", "at": [692, 793], "text": "A helping hand", "size": 30, "tint": "teal", "style": "label" },
-    { "mark": "text", "at": [1153, 793], "text": "A lowered bow", "size": 30, "tint": "red", "style": "label" },
+    {
+      "mark": "shape",
+      "path": "M1018 590C1015 577 1068 566 1071 579C1075 591 1020 605 1018 590Z",
+      "tint": "red",
+      "weight": 3,
+      "fill": "paper"
+    },
+    { "mark": "shape", "path": "M1025 615L1073 605M1048 699L1082 691M1038 625L1059 679", "tint": "red", "weight": 2 },
+    {
+      "mark": "shape",
+      "path": "M1095 591L1247 740M1192 626L1203 615M1199 631L1210 620M1206 638L1218 629M1211 645L1223 636",
+      "tint": "red",
+      "weight": 2.5
+    },
+    { "mark": "shape", "path": "M1213 579L1313 679", "tint": "red", "weight": 3 },
+    {
+      "mark": "shape",
+      "path": "M1216 583V599L1237 619V603L1254 604L1234 584Z",
+      "tint": "red",
+      "weight": 2.5,
+      "fill": "paper"
+    },
+    { "mark": "text", "at": [244, 771], "text": "A lost sword", "size": 30, "tint": "red", "style": "label" },
+    { "mark": "text", "at": [700, 771], "text": "A helping hand", "size": 30, "tint": "teal", "style": "label" },
+    { "mark": "text", "at": [1156, 771], "text": "A lowered bow", "size": 30, "tint": "red", "style": "label" },
+    {
+      "mark": "text",
+      "at": [244, 802],
+      "text": "He reaches for it in vain.",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
+      "mark": "text",
+      "at": [700, 802],
+      "text": "He still has his blade.",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
+      "mark": "text",
+      "at": [1156, 802],
+      "text": "The quiver is empty.",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
+      "mark": "shape",
+      "path": "M50 822Q204 806 326 820Q499 835 718 818Q892 805 1106 821Q1224 831 1350 813",
+      "tint": "gold",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M0 -6Q-7 0 0 6H11V-6ZM19 -6C26 -10 44 -9 44 0C44 9 26 10 19 6Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold",
+      "at": [74, 850]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 -7Q-9 0 0 7H12V-7ZM20 -6C29 -10 49 -11 49 0C49 11 29 10 20 6Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold",
+      "at": [103, 904]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 -6Q-7 0 0 6H11V-6ZM19 -6C26 -10 44 -9 44 0C44 9 26 10 19 6Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold",
+      "at": [153, 864]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 -7Q-9 0 0 7H12V-7ZM20 -6C29 -10 49 -11 49 0C49 11 29 10 20 6Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold",
+      "at": [180, 890]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 -6Q-7 0 0 6H11V-6ZM19 -6C26 -10 44 -9 44 0C44 9 26 10 19 6Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold",
+      "at": [232, 850]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 -7Q-9 0 0 7H12V-7ZM20 -6C29 -10 49 -11 49 0C49 11 29 10 20 6Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold",
+      "at": [257, 904]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 -6Q-7 0 0 6H11V-6ZM19 -6C26 -10 44 -9 44 0C44 9 26 10 19 6Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold",
+      "at": [311, 864]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 -7Q-9 0 0 7H12V-7ZM20 -6C29 -10 49 -11 49 0C49 11 29 10 20 6Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold",
+      "at": [334, 890]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 -6Q-7 0 0 6H11V-6ZM19 -6C26 -10 44 -9 44 0C44 9 26 10 19 6Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold",
+      "at": [390, 850]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 -7Q-9 0 0 7H12V-7ZM20 -6C29 -10 49 -11 49 0C49 11 29 10 20 6Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold",
+      "at": [411, 904]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 -6Q-7 0 0 6H11V-6ZM19 -6C26 -10 44 -9 44 0C44 9 26 10 19 6Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold",
+      "at": [469, 864]
+    },
+    {
+      "mark": "shape",
+      "path": "M0 -7Q-9 0 0 7H12V-7ZM20 -6C29 -10 49 -11 49 0C49 11 29 10 20 6Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold",
+      "at": [488, 890]
+    },
     {
       "mark": "card",
-      "box": [120, 832.5, 1160, 75],
+      "box": [603, 838, 620, 52],
       "title": "Two tracks lead towards a voice",
       "size": 33,
       "tint": "blue",
@@ -149,6 +493,20 @@
       "locator": "Act I · the walk before the challenge",
       "note": "The men find no earlier human tracks on the beach. Benedick silences Parolles, and they hear a voice lamenting the sea.",
       "refs": [0]
+    },
+    {
+      "mark": "text",
+      "at": [913, 910],
+      "text": "Someone laments the sea.",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
+      "mark": "shape",
+      "path": "M1320 855Q1303 875 1320 895M1296 846Q1273 875 1296 904M1271 837Q1239 875 1271 913",
+      "tint": "blue",
+      "weight": 3
     }
   ]
 }

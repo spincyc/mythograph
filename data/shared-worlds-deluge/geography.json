@@ -1,6 +1,6 @@
 {
   "chart": "diagram",
-  "note": "Follow the arrows from teacher to student, then from driver to passenger. The dashed arrow gives Katy’s aim in the author’s synopsis. The bracket joins two people at the same table.",
+  "note": "The van runs out of diesel outside Wrocław. Follow the arrows from teacher to student, then from driver to passenger. The dashed arrow gives Katy’s aim in the author’s synopsis. The bracket joins two people at the same table. The van and place settings are emblems.",
   "sources": [
     "https://samples.overdrive.com/bloody-deluge?.epub-sample.overdrive.com",
     "https://adriantchaikovsky.com/abaddon-collection-novellas.html",
@@ -13,11 +13,86 @@
   "cartouche": [700, 115],
   "subtitle": "The stranded van · chapter 1",
   "spec": [
-    { "mark": "text", "at": [263, 135], "text": "Former student", "size": 19, "tint": "teal", "style": "heading" },
-    { "mark": "text", "at": [1137, 135], "text": "Former tutor", "size": 19, "tint": "red", "style": "heading" },
+    { "mark": "shape", "path": "M53 142H238M67 155H131M156 155H222", "tint": "ink", "weight": 2 },
+    {
+      "mark": "shape",
+      "path": "M61 123V67Q61 56 73 56H164Q178 56 184 66L209 93L225 98Q231 100 231 112V125H61Z",
+      "tint": "teal",
+      "weight": 3,
+      "fill": "teal"
+    },
+    {
+      "mark": "shape",
+      "path": "M72 67H136V95H72ZM151 67H174L199 95H151Z",
+      "tint": "teal",
+      "weight": 2.2,
+      "fill": "paper"
+    },
+    {
+      "mark": "shape",
+      "path": "M145 57V125M153 105H165M64 108H75V116H64M230 106H220V114H230",
+      "tint": "teal",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M-17 0C-17 -23 17 -23 17 0C17 23 -17 23 -17 0Z",
+      "tint": "ink",
+      "weight": 3,
+      "fill": "paper",
+      "at": [96, 125]
+    },
+    { "mark": "dot", "at": [96, 125], "r": 7, "shape": "ring", "tint": "ink" },
+    {
+      "mark": "shape",
+      "path": "M-17 0C-17 -23 17 -23 17 0C17 23 -17 23 -17 0Z",
+      "tint": "ink",
+      "weight": 3,
+      "fill": "paper",
+      "at": [196, 125]
+    },
+    { "mark": "dot", "at": [196, 125], "r": 7, "shape": "ring", "tint": "ink" },
+    { "mark": "text", "at": [376, 98], "text": "Flight from Forst", "size": 30, "tint": "teal", "style": "label" },
+    {
+      "mark": "text",
+      "at": [376, 139],
+      "text": "After the executions",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
+      "mark": "shape",
+      "path": "M1166 151V143C1166 26 1340 26 1340 143V151Z",
+      "tint": "red",
+      "weight": 3,
+      "fill": "paper"
+    },
+    { "mark": "shape", "path": "M1181 127C1199 53 1307 53 1325 127", "tint": "ink", "weight": 2.5 },
+    {
+      "mark": "shape",
+      "path": "M1179.3 124.6L1193.8 128.2M1189.3 101.6L1196.8 106.5M1206.2 83.1L1215.4 94.9M1228.3 71.1L1231.2 79.7M1253 67L1253 82M1277.7 71.1L1274.8 79.7M1299.8 83.1L1290.6 94.9M1316.7 101.6L1309.2 106.5M1326.7 124.6L1312.2 128.2",
+      "tint": "ink",
+      "weight": 2.5
+    },
+    { "mark": "text", "at": [1184, 171], "text": "E", "size": 19, "tint": "red", "style": "label" },
+    { "mark": "text", "at": [1322, 171], "text": "F", "size": 19, "tint": "ink", "style": "label" },
+    { "mark": "shape", "path": "M1255 137L1192 128L1250 146Z", "tint": "red", "weight": 2.5, "fill": "red" },
+    { "mark": "dot", "at": [1253, 142], "r": 8, "shape": "circle", "tint": "red" },
+    { "mark": "text", "at": [1021, 98], "text": "The van stops", "size": 30, "tint": "red", "style": "label" },
+    {
+      "mark": "text",
+      "at": [1021, 139],
+      "text": "Out of fuel at dusk",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
+    },
+    { "mark": "text", "at": [262, 208], "text": "Former student", "size": 19, "tint": "teal", "style": "heading" },
+    { "mark": "text", "at": [1138, 208], "text": "Former tutor", "size": 19, "tint": "red", "style": "heading" },
     {
       "mark": "card",
-      "box": [66, 218, 392, 88],
+      "box": [66, 227, 392, 78],
       "title": "Katy Lewkowitz",
       "size": 38,
       "tint": "teal",
@@ -30,7 +105,7 @@
     },
     {
       "mark": "card",
-      "box": [942, 218, 392, 88],
+      "box": [942, 227, 392, 78],
       "title": "Emil Weber",
       "size": 38,
       "tint": "red",
@@ -56,12 +131,15 @@
       "note": "Katy remembers the days when Emil was her tutor. Then his careful speech never wore on her.",
       "refs": [0]
     },
-    { "mark": "text", "at": [700, 237], "text": "Taught", "size": 29, "tint": "red", "style": "label" },
+    { "mark": "text", "at": [700, 243], "text": "Taught", "size": 29, "tint": "red", "style": "label" },
+    { "mark": "shape", "path": "M59 366H133M391 366H465M935 366H1010M1268 366H1341", "tint": "gold", "weight": 2 },
+    { "mark": "text", "at": [262, 372], "text": "At the wheel", "size": 19, "tint": "teal", "style": "heading" },
+    { "mark": "text", "at": [1138, 372], "text": "In the back", "size": 19, "tint": "red", "style": "heading" },
     {
       "mark": "card",
-      "box": [75.5, 375, 383, 60],
+      "box": [70.5, 393.5, 383, 55],
       "title": "Rest before driving",
-      "size": 31,
+      "size": 33,
       "tint": "teal",
       "shape": "plain",
       "id": "sleep",
@@ -70,12 +148,12 @@
       "note": "The van runs out of fuel outside Wrocław. Katy insists she must sleep before she can drive safely.",
       "refs": [0]
     },
-    { "mark": "text", "at": [267, 460], "text": "She fears a crash.", "size": 24, "tint": "ink", "style": "caption" },
+    { "mark": "text", "at": [262, 472], "text": "She fears a crash.", "size": 24, "tint": "ink", "style": "caption" },
     {
       "mark": "card",
-      "box": [937, 375, 392, 60],
+      "box": [942, 393.5, 392, 55],
       "title": "Siphon more diesel",
-      "size": 31,
+      "size": 33,
       "tint": "red",
       "shape": "plain",
       "id": "fuel",
@@ -84,45 +162,26 @@
       "note": "Emil offers to look for diesel while Katy sleeps. The offer alone tells us nothing about what he finds.",
       "refs": [0]
     },
-    { "mark": "text", "at": [1133, 460], "text": "He fears pursuit.", "size": 24, "tint": "ink", "style": "caption" },
+    { "mark": "text", "at": [1138, 472], "text": "He fears pursuit.", "size": 24, "tint": "ink", "style": "caption" },
     {
-      "mark": "shape",
-      "path": "M835 455L833.8 472.6L830.4 489.9L824.7 506.7L816.9 522.5L807.1 537.2L795.5 550.5L782.2 562.1L767.5 571.9L751.7 579.7L734.9 585.4L717.6 588.8L700 590L682.4 588.8L665.1 585.4L648.3 579.7L632.5 571.9L617.8 562.1L604.5 550.5L592.9 537.2L583.1 522.5L575.3 506.7L569.6 489.9L566.2 472.6L565 455L566.2 437.4L569.6 420.1L575.3 403.3L583.1 387.5L592.9 372.8L604.5 359.5L617.8 347.9L632.5 338.1L648.3 330.3L665.1 324.6L682.4 321.2L700 320L717.6 321.2L734.9 324.6L751.7 330.3L767.5 338.1L782.2 347.9L795.5 359.5L807.1 372.8L816.9 387.5L824.7 403.3L830.4 420.1L833.8 437.4ZM818 455L817 470.4L814 485.5L809 500.2L802.2 514L793.6 526.8L783.4 538.4L771.8 548.6L759 557.2L745.2 564L730.5 569L715.4 572L700 573L684.6 572L669.5 569L654.8 564L641 557.2L628.2 548.6L616.6 538.4L606.4 526.8L597.8 514L591 500.2L586 485.5L583 470.4L582 455L583 439.6L586 424.5L591 409.8L597.8 396L606.4 383.2L616.6 371.6L628.2 361.4L641 352.8L654.8 346L669.5 341L684.6 338L700 337L715.4 338L730.5 341L745.2 346L759 352.8L771.8 361.4L783.4 371.6L793.6 383.2L802.2 396L809 409.8L814 424.5L817 439.6ZM738 455L737.7 460L736.7 464.8L735.1 469.5L732.9 474L730.1 478.1L726.9 481.9L723.1 485.1L719 487.9L714.5 490.1L709.8 491.7L705 492.7L700 493L695 492.7L690.2 491.7L685.5 490.1L681 487.9L676.9 485.1L673.1 481.9L669.9 478.1L667.1 474L664.9 469.5L663.3 464.8L662.3 460L662 455L662.3 450L663.3 445.2L664.9 440.5L667.1 436L669.9 431.9L673.1 428.1L676.9 424.9L681 422.1L685.5 419.9L690.2 418.3L695 417.3L700 417L705 417.3L709.8 418.3L714.5 419.9L719 422.1L723.1 424.9L726.9 428.1L730.1 431.9L732.9 436L735.1 440.5L736.7 445.2L737.7 450ZM587 422L667 435M582 454L666 469M733 435L813 422M734 469L818 454M681 489L673 569M719 489L727 569",
+      "mark": "text",
+      "at": [262, 540],
+      "text": "Two days and half a night",
+      "size": 27,
       "tint": "teal",
-      "weight": 5,
-      "id": "wheel",
-      "name": "Who has the wheel?",
-      "locator": "Chapter 1 · opening and recollection of Forst",
-      "note": "The pair have fled the executions at Forst. Katy drives while Emil speaks from the back. His objections have to contend with the driver’s limits.",
-      "refs": [0]
+      "style": "label"
     },
     {
       "mark": "text",
-      "at": [700, 624],
-      "text": "Out of fuel at dusk",
+      "at": [262, 575],
+      "text": "How long Katy has driven",
       "size": 24,
       "tint": "ink",
       "style": "caption"
     },
     {
-      "mark": "link",
-      "from": [182, 650],
-      "to": [1218, 650],
-      "tint": "teal",
-      "line": "dashed",
-      "weight": 6,
-      "arrow": "end",
-      "bend": "straight",
-      "id": "guide",
-      "name": "Katy tries to protect Emil",
-      "locator": "Author’s synopsis · The Bloody Deluge",
-      "note": "Tchaikovsky describes Katy guiding her former mentor towards safety in Poland. The two arrows show who helps whom.",
-      "refs": [1]
-    },
-    { "mark": "text", "at": [341, 612], "text": "Tries to protect", "size": 32, "tint": "teal", "style": "label" },
-    {
       "mark": "card",
-      "box": [898.5, 520.5, 427, 73],
+      "box": [954, 507.5, 368, 53],
       "title": "A threat to hang Emil",
       "size": 26,
       "tint": "red",
@@ -134,14 +193,104 @@
       "refs": [2]
     },
     {
-      "mark": "rule",
-      "points": [[181,689], [181,727], [682,727], [700,745], [718,727], [1219,727], [1219,689]],
-      "tint": "gold",
-      "weight": 4
+      "mark": "text",
+      "at": [1138, 593],
+      "text": "The place is uncertain.",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
     },
     {
+      "mark": "shape",
+      "path": "M851 453L849.7 472.7L845.9 492.1L839.5 510.8L830.8 528.5L819.8 544.9L806.8 559.8L791.9 572.8L775.5 583.8L757.8 592.5L739.1 598.9L719.7 602.7L700 604L680.3 602.7L660.9 598.9L642.2 592.5L624.5 583.8L608.1 572.8L593.2 559.8L580.2 544.9L569.2 528.5L560.5 510.8L554.1 492.1L550.3 472.7L549 453L550.3 433.3L554.1 413.9L560.5 395.2L569.2 377.5L580.2 361.1L593.2 346.2L608.1 333.2L624.5 322.2L642.2 313.5L660.9 307.1L680.3 303.3L700 302L719.7 303.3L739.1 307.1L757.8 313.5L775.5 322.2L791.9 333.2L806.8 346.2L819.8 361.1L830.8 377.5L839.5 395.2L845.9 413.9L849.7 433.3Z",
+      "tint": "teal",
+      "weight": 5,
+      "fill": "teal",
+      "id": "wheel",
+      "name": "Who has the wheel?",
+      "locator": "Chapter 1 · opening and recollection of Forst",
+      "note": "The pair have fled the executions at Forst. Katy drives while Emil speaks from the back. His objections have to contend with the driver’s limits.",
+      "refs": [0]
+    },
+    {
+      "mark": "shape",
+      "path": "M831 453L829.9 470.1L826.5 486.9L821 503.1L813.4 518.5L803.9 532.7L792.6 545.6L779.7 556.9L765.5 566.4L750.1 574L733.9 579.5L717.1 582.9L700 584L682.9 582.9L666.1 579.5L649.9 574L634.5 566.4L620.3 556.9L607.4 545.6L596.1 532.7L586.6 518.5L579 503.1L573.5 486.9L570.1 470.1L569 453L570.1 435.9L573.5 419.1L579 402.9L586.6 387.5L596.1 373.3L607.4 360.4L620.3 349.1L634.5 339.6L649.9 332L666.1 326.5L682.9 323.1L700 322L717.1 323.1L733.9 326.5L750.1 332L765.5 339.6L779.7 349.1L792.6 360.4L803.9 373.3L813.4 387.5L821 402.9L826.5 419.1L829.9 435.9Z",
+      "tint": "teal",
+      "weight": 3.5,
+      "fill": "paper"
+    },
+    { "mark": "shape", "path": "M599 381H801M617 366H680M753 350H775", "tint": "gold", "weight": 2 },
+    { "mark": "shape", "path": "M677 381C677 348 723 348 723 381Z", "tint": "gold", "weight": 2.5, "fill": "gold" },
+    { "mark": "shape", "path": "M606 421L692 381H708L794 421M644 392H613M763 396H797", "tint": "ink", "weight": 2 },
+    { "mark": "shape", "path": "M700 385V389M700 393V398", "tint": "ink", "weight": 3 },
+    {
+      "mark": "shape",
+      "path": "M577 408L669 426L650 469L569 449ZM823 408L731 426L750 469L831 449Z",
+      "tint": "teal",
+      "weight": 3.5,
+      "fill": "teal"
+    },
+    {
+      "mark": "shape",
+      "path": "M670 580L681 486H719L730 580Q700 588 670 580Z",
+      "tint": "teal",
+      "weight": 3.5,
+      "fill": "teal"
+    },
+    { "mark": "shape", "path": "M592 431L636 440M808 431L764 440M700 516V565", "tint": "teal", "weight": 2.5 },
+    {
+      "mark": "shape",
+      "path": "M752 453L751.6 459.8L750.2 466.5L748 472.9L745 479L741.3 484.7L736.8 489.8L731.7 494.3L726 498L719.9 501L713.5 503.2L706.8 504.6L700 505L693.2 504.6L686.5 503.2L680.1 501L674 498L668.3 494.3L663.2 489.8L658.7 484.7L655 479L652 472.9L649.8 466.5L648.4 459.8L648 453L648.4 446.2L649.8 439.5L652 433.1L655 427L658.7 421.3L663.2 416.2L668.3 411.7L674 408L680.1 405L686.5 402.8L693.2 401.4L700 401L706.8 401.4L713.5 402.8L719.9 405L726 408L731.7 411.7L736.8 416.2L741.3 421.3L745 427L748 433.1L750.2 439.5L751.6 446.2Z",
+      "tint": "teal",
+      "weight": 4,
+      "fill": "paper"
+    },
+    {
+      "mark": "shape",
+      "path": "M736 453L735.7 457.7L734.8 462.3L733.3 466.8L731.2 471L728.6 474.9L725.5 478.5L721.9 481.6L718 484.2L713.8 486.3L709.3 487.8L704.7 488.7L700 489L695.3 488.7L690.7 487.8L686.2 486.3L682 484.2L678.1 481.6L674.5 478.5L671.4 474.9L668.8 471L666.7 466.8L665.2 462.3L664.3 457.7L664 453L664.3 448.3L665.2 443.7L666.7 439.2L668.8 435L671.4 431.1L674.5 427.5L678.1 424.4L682 421.8L686.2 419.7L690.7 418.2L695.3 417.3L700 417L704.7 417.3L709.3 418.2L713.8 419.7L718 421.8L721.9 424.4L725.5 427.5L728.6 431.1L731.2 435L733.3 439.2L734.8 443.7L735.7 448.3Z",
+      "tint": "teal",
+      "weight": 2,
+      "fill": "teal"
+    },
+    {
+      "mark": "shape",
+      "path": "M716 453L708 466.9L692 466.9L684 453L692 439.1L708 439.1Z",
+      "tint": "teal",
+      "weight": 2.5,
+      "fill": "paper"
+    },
+    {
+      "mark": "shape",
+      "path": "M700 426L700 431M723.4 439.5L719.1 442M723.4 466.5L719.1 464M700 480L700 475M676.6 466.5L680.9 464M676.6 439.5L680.9 442",
+      "tint": "teal",
+      "weight": 3
+    },
+    {
+      "mark": "link",
+      "from": [206, 661],
+      "to": [1194, 661],
+      "tint": "teal",
+      "line": "dashed",
+      "weight": 5,
+      "arrow": "end",
+      "bend": "straight",
+      "id": "guide",
+      "name": "Katy tries to protect Emil",
+      "locator": "Author’s synopsis · The Bloody Deluge",
+      "note": "Tchaikovsky describes Katy guiding her former mentor towards safety in Poland. The two arrows show who helps whom.",
+      "refs": [1]
+    },
+    { "mark": "text", "at": [700, 644], "text": "Tries to protect", "size": 32, "tint": "teal", "style": "label" },
+    {
+      "mark": "rule",
+      "points": [[206,682], [206,707], [680,707], [700,725], [720,707], [1194,707], [1194,682]],
+      "tint": "gold",
+      "weight": 3
+    },
+    { "mark": "text", "at": [700, 765], "text": "Jasna Góra", "size": 19, "tint": "gold", "style": "heading" },
+    {
       "mark": "card",
-      "box": [409.5, 754.5, 581, 75],
+      "box": [409.5, 776.5, 581, 65],
       "title": "Together at the abbot’s table",
       "size": 38,
       "tint": "ink",
@@ -153,8 +302,64 @@
       "refs": [3, 4]
     },
     {
+      "mark": "shape",
+      "path": "M268 797L267.5 805.1L265.9 813L263.3 820.7L259.7 828L255.2 834.7L249.8 840.8L243.7 846.2L237 850.7L229.7 854.3L222 856.9L214.1 858.5L206 859L197.9 858.5L190 856.9L182.3 854.3L175 850.7L168.3 846.2L162.2 840.8L156.8 834.7L152.3 828L148.7 820.7L146.1 813L144.5 805.1L144 797L144.5 788.9L146.1 781L148.7 773.3L152.3 766L156.8 759.3L162.2 753.2L168.3 747.8L175 743.3L182.3 739.7L190 737.1L197.9 735.5L206 735L214.1 735.5L222 737.1L229.7 739.7L237 743.3L243.7 747.8L249.8 753.2L255.2 759.3L259.7 766L263.3 773.3L265.9 781L267.5 788.9Z",
+      "tint": "gold",
+      "weight": 2.6,
+      "fill": "gold"
+    },
+    {
+      "mark": "shape",
+      "path": "M253 797L252.6 803.1L251.4 809.2L249.4 815L246.7 820.5L243.3 825.6L239.2 830.2L234.6 834.3L229.5 837.7L224 840.4L218.2 842.4L212.1 843.6L206 844L199.9 843.6L193.8 842.4L188 840.4L182.5 837.7L177.4 834.3L172.8 830.2L168.7 825.6L165.3 820.5L162.6 815L160.6 809.2L159.4 803.1L159 797L159.4 790.9L160.6 784.8L162.6 779L165.3 773.5L168.7 768.4L172.8 763.8L177.4 759.7L182.5 756.3L188 753.6L193.8 751.6L199.9 750.4L206 750L212.1 750.4L218.2 751.6L224 753.6L229.5 756.3L234.6 759.7L239.2 763.8L243.3 768.4L246.7 773.5L249.4 779L251.4 784.8L252.6 790.9Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "paper"
+    },
+    {
+      "mark": "shape",
+      "path": "M-94 749V778Q-94 790 -85 790Q-76 790 -76 778V749M-85 749V854",
+      "tint": "gold",
+      "weight": 3,
+      "at": [206, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M85 854V784C69 784 73 747 85 747C97 747 101 784 85 784",
+      "tint": "gold",
+      "weight": 3,
+      "at": [206, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M1256 797L1255.5 805.1L1253.9 813L1251.3 820.7L1247.7 828L1243.2 834.7L1237.8 840.8L1231.7 846.2L1225 850.7L1217.7 854.3L1210 856.9L1202.1 858.5L1194 859L1185.9 858.5L1178 856.9L1170.3 854.3L1163 850.7L1156.3 846.2L1150.2 840.8L1144.8 834.7L1140.3 828L1136.7 820.7L1134.1 813L1132.5 805.1L1132 797L1132.5 788.9L1134.1 781L1136.7 773.3L1140.3 766L1144.8 759.3L1150.2 753.2L1156.3 747.8L1163 743.3L1170.3 739.7L1178 737.1L1185.9 735.5L1194 735L1202.1 735.5L1210 737.1L1217.7 739.7L1225 743.3L1231.7 747.8L1237.8 753.2L1243.2 759.3L1247.7 766L1251.3 773.3L1253.9 781L1255.5 788.9Z",
+      "tint": "gold",
+      "weight": 2.6,
+      "fill": "gold"
+    },
+    {
+      "mark": "shape",
+      "path": "M1241 797L1240.6 803.1L1239.4 809.2L1237.4 815L1234.7 820.5L1231.3 825.6L1227.2 830.2L1222.6 834.3L1217.5 837.7L1212 840.4L1206.2 842.4L1200.1 843.6L1194 844L1187.9 843.6L1181.8 842.4L1176 840.4L1170.5 837.7L1165.4 834.3L1160.8 830.2L1156.7 825.6L1153.3 820.5L1150.6 815L1148.6 809.2L1147.4 803.1L1147 797L1147.4 790.9L1148.6 784.8L1150.6 779L1153.3 773.5L1156.7 768.4L1160.8 763.8L1165.4 759.7L1170.5 756.3L1176 753.6L1181.8 751.6L1187.9 750.4L1194 750L1200.1 750.4L1206.2 751.6L1212 753.6L1217.5 756.3L1222.6 759.7L1227.2 763.8L1231.3 768.4L1234.7 773.5L1237.4 779L1239.4 784.8L1240.6 790.9Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "paper"
+    },
+    {
+      "mark": "shape",
+      "path": "M-94 749V778Q-94 790 -85 790Q-76 790 -76 778V749M-85 749V854",
+      "tint": "gold",
+      "weight": 3,
+      "at": [1194, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M85 854V784C69 784 73 747 85 747C97 747 101 784 85 784",
+      "tint": "gold",
+      "weight": 3,
+      "at": [1194, 0]
+    },
+    {
       "mark": "card",
-      "box": [320, 850, 760, 58],
+      "box": [345, 859, 710, 58],
       "title": "SFBook’s separate rescue trip remains open",
       "size": 24,
       "tint": "ink",

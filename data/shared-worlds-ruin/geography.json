@@ -1,6 +1,6 @@
 {
   "chart": "diagram",
-  "note": "The lightning cuts from a plaza to battlements. Read down the right side to separate the enemy Vael sees from the fighters he remembers. The fallen hammer opens his response.",
+  "note": "The lightning cuts from a plaza to battlements. Read down the right side to separate the enemy Vael sees from the fighters he remembers. The fallen hammer opens his response. The columns and gate frame the scenes.",
   "sources": ["https://samples.overdrive.com/?crid=8918a30f-aa0d-4f66-92d1-1bad0e335a51&.epub-sample.overdrive.com"],
   "archetype": "board",
   "cartouche": [229, 118],
@@ -8,7 +8,7 @@
   "spec": [
     {
       "mark": "text",
-      "at": [917, 73],
+      "at": [743, 82],
       "text": "Vael · chapter one",
       "size": 19,
       "tint": "violet",
@@ -16,19 +16,89 @@
     },
     {
       "mark": "text",
-      "at": [917, 145],
+      "at": [743, 144],
       "text": "Which battle is he fighting?",
-      "size": 45,
+      "size": 44,
       "tint": "ink",
       "style": "label"
     },
-    { "mark": "text", "at": [235, 301], "text": "Temple plaza", "size": 19, "tint": "gold", "style": "heading" },
-    { "mark": "text", "at": [1160, 301], "text": "City walls", "size": 19, "tint": "teal", "style": "heading" },
+    { "mark": "rule", "points": [[1066,57], [1066,174]], "tint": "gold", "weight": 2 },
+    {
+      "mark": "key",
+      "at": [1102, 79],
+      "size": 20,
+      "items": [
+        { "tint": "gold", "text": "At the temple" },
+        { "tint": "teal", "text": "On the battlements" },
+        { "tint": "red", "line": "dashed", "text": "In Vael’s memory" }
+      ]
+    },
+    { "mark": "shape", "path": "M50 277L284 214L518 277V329H50Z", "tint": "gold", "weight": 3, "fill": "gold" },
+    { "mark": "shape", "path": "M61 280H506M90 276L284 225L476 276", "tint": "gold", "weight": 2 },
+    { "mark": "shape", "path": "M249 277C252 235 314 235 319 277Z", "tint": "gold", "weight": 3, "fill": "paper" },
+    {
+      "mark": "shape",
+      "path": "M237 269L213 261M245 256L233 248M284 240V231M323 256L335 248M331 269L355 261",
+      "tint": "gold",
+      "weight": 2
+    },
+    { "mark": "text", "at": [284, 313], "text": "Temple plaza", "size": 24, "tint": "gold", "style": "heading" },
+    {
+      "mark": "shape",
+      "path": "M-31 329H31V345H23L16 361H-16L-23 345H-31ZM-28 345H28",
+      "tint": "gold",
+      "weight": 2.6,
+      "fill": "gold",
+      "at": [87, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M-16 361H16L19 625H-19Z",
+      "tint": "gold",
+      "weight": 2.5,
+      "fill": "paper",
+      "at": [87, 0]
+    },
+    { "mark": "shape", "path": "M-7 370L-10 616M7 370L10 616", "tint": "gold", "weight": 1.5, "at": [87, 0] },
+    {
+      "mark": "shape",
+      "path": "M-22 625H22V636H31V649H-31V636H-22ZM-22 636H22",
+      "tint": "gold",
+      "weight": 2.6,
+      "fill": "gold",
+      "at": [87, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M-31 329H31V345H23L16 361H-16L-23 345H-31ZM-28 345H28",
+      "tint": "gold",
+      "weight": 2.6,
+      "fill": "gold",
+      "at": [481, 0]
+    },
+    {
+      "mark": "shape",
+      "path": "M-16 361H16L19 625H-19Z",
+      "tint": "gold",
+      "weight": 2.5,
+      "fill": "paper",
+      "at": [481, 0]
+    },
+    { "mark": "shape", "path": "M-7 370L-10 616M7 370L10 616", "tint": "gold", "weight": 1.5, "at": [481, 0] },
+    {
+      "mark": "shape",
+      "path": "M-22 625H22V636H31V649H-31V636H-22ZM-22 636H22",
+      "tint": "gold",
+      "weight": 2.6,
+      "fill": "gold",
+      "at": [481, 0]
+    },
+    { "mark": "shape", "path": "M464 496L482 478L472 466L498 442M482 478L498 474", "tint": "gold", "weight": 3 },
     {
       "mark": "card",
-      "box": [48.5, 336, 373, 88],
+      "box": [128, 348.5, 312, 51],
       "title": "Scaled fighters",
-      "size": 32,
+      "size": 35,
       "tint": "gold",
       "shape": "plain",
       "id": "plaza",
@@ -38,10 +108,18 @@
       "refs": [0]
     },
     {
+      "mark": "text",
+      "at": [284, 420],
+      "text": "Their heads bear crests.",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
       "mark": "card",
-      "box": [41.5, 428.5, 387, 93],
+      "box": [128, 448.5, 312, 51],
       "title": "Crosillan questions",
-      "size": 30,
+      "size": 33,
       "tint": "gold",
       "shape": "plain",
       "id": "doubt",
@@ -51,10 +129,18 @@
       "refs": [0]
     },
     {
+      "mark": "text",
+      "at": [284, 520],
+      "text": "Are these Sigmar’s enemies?",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
       "mark": "card",
-      "box": [39.5, 533.5, 391, 101],
+      "box": [128, 548.5, 312, 51],
       "title": "Empty space below",
-      "size": 29,
+      "size": 33,
       "tint": "gold",
       "shape": "plain",
       "id": "void",
@@ -64,8 +150,58 @@
       "refs": [0]
     },
     {
+      "mark": "text",
+      "at": [284, 620],
+      "text": "The stone gives way.",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
       "mark": "shape",
-      "path": "M625 240L786 240L699 373H853L672 646L697 474H566Z",
+      "path": "M50 649H275L243 672L265 699L228 689L212 718L170 705L155 735H50Z",
+      "tint": "gold",
+      "weight": 3,
+      "fill": "gold"
+    },
+    {
+      "mark": "shape",
+      "path": "M50 684H161L170 705M122 649V684M97 684V735M161 684H214L243 672",
+      "tint": "gold",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M304 649H518V702H453L434 718L402 701L365 713L341 689L293 675Z",
+      "tint": "gold",
+      "weight": 3,
+      "fill": "gold"
+    },
+    { "mark": "shape", "path": "M319 683H427L453 702M395 649V683M469 649V682H518", "tint": "gold", "weight": 2 },
+    {
+      "mark": "shape",
+      "path": "M287 699L320 708L343 741L301 748L271 722ZM287 699L305 726L331 723M305 726L301 748",
+      "tint": "gold",
+      "weight": 2.5,
+      "fill": "gold"
+    },
+    {
+      "mark": "shape",
+      "path": "M202 750L238 729L254 749L224 771ZM386 749L414 747L397 782Z",
+      "tint": "gold",
+      "weight": 2.5,
+      "fill": "gold"
+    },
+    {
+      "mark": "shape",
+      "path": "M251 792L273 784L260 819ZM338 779L358 792L341 801Z",
+      "tint": "gold",
+      "weight": 2,
+      "fill": "gold"
+    },
+    {
+      "mark": "shape",
+      "path": "M626 220H788L692 385H847L648 652L700 462H561Z",
       "tint": "violet",
       "weight": 5,
       "fill": "violet",
@@ -76,10 +212,57 @@
       "refs": [0]
     },
     {
+      "mark": "shape",
+      "path": "M635 232H664L590 449H578ZM678 398H820L681 586L789 412H669Z",
+      "tint": "violet",
+      "weight": 2,
+      "fill": "paper"
+    },
+    {
+      "mark": "shape",
+      "path": "M606 295L572 330L577 345L538 385M573 330L553 327L535 341",
+      "tint": "violet",
+      "weight": 3
+    },
+    {
+      "mark": "shape",
+      "path": "M752 281L784 259L801 271L843 227M801 271L822 280L861 260",
+      "tint": "violet",
+      "weight": 3
+    },
+    {
+      "mark": "shape",
+      "path": "M759 503L786 489L807 525L836 516L863 549M807 525L808 559L830 590",
+      "tint": "violet",
+      "weight": 3
+    },
+    {
+      "mark": "shape",
+      "path": "M679 539L644 560L637 550L585 613M644 560L640 587L616 628",
+      "tint": "violet",
+      "weight": 3
+    },
+    {
+      "mark": "shape",
+      "path": "M918 267Q939 236 983 247C999 204 1070 196 1103 238C1116 235 1131 237 1147 249Q1184 202 1236 241Q1282 226 1310 267Z",
+      "tint": "teal",
+      "weight": 3,
+      "fill": "teal"
+    },
+    {
+      "mark": "shape",
+      "path": "M957 267Q990 250 1020 261Q1053 225 1088 263M1147 249Q1163 245 1175 261M1210 267Q1243 246 1273 260",
+      "tint": "teal",
+      "weight": 1.8
+    },
+    { "mark": "shape", "path": "M882 282H1350V329H882Z", "tint": "teal", "weight": 3, "fill": "teal" },
+    { "mark": "text", "at": [1116, 313], "text": "City walls", "size": 24, "tint": "teal", "style": "heading" },
+    { "mark": "shape", "path": "M882 329V626H896M1350 329V626H1336", "tint": "teal", "weight": 3 },
+    {
       "mark": "card",
-      "box": [973, 336, 374, 88],
+      "box": [922, 348.5, 388, 51],
       "title": "Rats at the gates",
-      "size": 32,
+      "size": 35,
       "tint": "teal",
       "shape": "plain",
       "id": "rats",
@@ -89,10 +272,19 @@
       "refs": [0]
     },
     {
+      "mark": "text",
+      "at": [1116, 420],
+      "text": "They climb over each other.",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
+    },
+    { "mark": "shape", "path": "M927 640H904V441H1328V640H1305", "tint": "red", "weight": 2.5, "line": "dashed" },
+    {
       "mark": "card",
-      "box": [960, 428.5, 400, 93],
+      "box": [921, 448.5, 390, 51],
       "title": "Orruks in memory",
-      "size": 30,
+      "size": 33,
       "tint": "red",
       "shape": "plain",
       "id": "orruks",
@@ -102,10 +294,18 @@
       "refs": [0]
     },
     {
+      "mark": "text",
+      "at": [1116, 520],
+      "text": "He recalls the gates breaking.",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
       "mark": "card",
-      "box": [962, 533.5, 396, 101],
+      "box": [921, 548.5, 390, 51],
       "title": "The dead he expects",
-      "size": 29,
+      "size": 33,
       "tint": "red",
       "shape": "plain",
       "id": "dead",
@@ -115,24 +315,90 @@
       "refs": [0]
     },
     {
+      "mark": "text",
+      "at": [1116, 620],
+      "text": "Where are Nagash’s hosts?",
+      "size": 24,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
       "mark": "shape",
-      "path": "M55 803V680H132V728H190V680H272V728H330V680H412V728H470V680H535V803ZM866 803V680H928V728H989V680H1071V728H1129V680H1211V728H1269V680H1345V803Z",
+      "path": "M878 822V695H974V723H992V695H1043V723H1092V695H1145V723H1193V695H1248V723H1297V695H1350V822Z",
       "tint": "teal",
       "weight": 3,
       "fill": "teal"
     },
     {
       "mark": "shape",
-      "path": "M552 725L592 674L696 741L663 798L616 776L559 819L542 803L600 764ZM793 694L825 690L808 742L776 729ZM730 796L749 738L771 783Z",
-      "tint": "red",
+      "path": "M878 744H1071M1161 744H1350M878 781H1040M1192 781H1350",
+      "tint": "teal",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M915 744V781M999 744V781M964 781V822M1023 781V822M1208 781V822M1301 781V822M1235 744V781M1319 744V781",
+      "tint": "teal",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M1038 822C1038 706 1194 706 1194 822ZM1054 822C1054 730 1178 730 1178 822",
+      "tint": "teal",
       "weight": 3,
-      "fill": "red",
+      "fill": "paper"
+    },
+    {
+      "mark": "shape",
+      "path": "M1075 822V772M1095 822V757M1116 822V754M1137 822V757M1157 822V772M1060 790H1172M1055 806H1177",
+      "tint": "teal",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M1056 680Q1096 701 1142 676C1186 649 1208 669 1244 660",
+      "tint": "ink",
+      "weight": 3.5
+    },
+    {
+      "mark": "shape",
+      "path": "M934 674L963 656Q963 633 983 650C1020 624 1067 650 1056 680L1042 695H1026L1020 680L988 679L971 695H953L971 679Z",
+      "tint": "ink",
+      "weight": 3,
+      "fill": "ink"
+    },
+    {
+      "mark": "shape",
+      "path": "M1020 681Q999 658 1032 657M973 651L981 658M954 672L925 666M954 675L924 683",
+      "tint": "ink",
+      "weight": 2
+    },
+    { "mark": "dot", "at": [958, 665], "r": 3.5, "shape": "circle", "tint": "ink" },
+    {
+      "mark": "shape",
+      "path": "M593 727L635 668L753 746L712 805L661 771L588 829L570 806L639 757Z",
+      "tint": "violet",
+      "weight": 4,
+      "fill": "violet",
       "id": "hands",
       "name": "A dropped hammer",
       "locator": "Part 1 · chapter 1, Vael · the first rat",
       "note": "Vael drops his hammer. When the first rat crests the wall, he kills it with his hands before he can think.",
       "refs": [0]
     },
+    {
+      "mark": "shape",
+      "path": "M608 737L649 678M696 795L737 736M658 734L678 710L687 741L666 764Z",
+      "tint": "violet",
+      "weight": 2.5
+    },
+    {
+      "mark": "shape",
+      "path": "M580 798L598 820M591 790L608 813M603 781L620 804M614 773L631 795",
+      "tint": "violet",
+      "weight": 2
+    },
+    { "mark": "shape", "path": "M762 653L737 707M801 657L768 725M808 695L785 737", "tint": "violet", "weight": 2.5 },
     {
       "mark": "text",
       "at": [700, 897],

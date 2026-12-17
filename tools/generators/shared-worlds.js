@@ -102,39 +102,86 @@ function care() {
 
 function deluge() {
   const spec = [
-    head(263,135,"Former student", "teal"),head(1137,135,"Former tutor","red"),
-    label(262,262,392,88,"Katy Lewkowitz","teal",cite("katy","Katy drives","Chapter 1 · Amidst the Bones, opening",
+    // The road ends at an empty fuel gauge. Only the two arrows between the names
+    // and below the wheel describe the relationship between the travellers.
+    form("M53 142H238M67 155H131M156 155H222","ink",2),
+    form("M61 123V67Q61 56 73 56H164Q178 56 184 66L209 93L225 98Q231 100 231 112V125H61Z","teal",3,"teal"),
+    form("M72 67H136V95H72ZM151 67H174L199 95H151Z","teal",2.2,"paper"),
+    form("M145 57V125M153 105H165M64 108H75V116H64M230 106H220V114H230","teal",2),
+    ...[96,196].flatMap(x => [
+      { ...form("M-17 0C-17 -23 17 -23 17 0C17 23 -17 23 -17 0Z","ink",3,"paper"),at:[x,125] },
+      dot(x,125,7,"ring","ink"),
+    ]),
+    text(376,98,"Flight from Forst",30,"teal"),
+    gloss(376,139,"After the executions"),
+    form("M1166 151V143C1166 26 1340 26 1340 143V151Z","red",3,"paper"),
+    form("M1181 127C1199 53 1307 53 1325 127","ink",2.5),
+    form(times(9,i => line(turned([[1253,67],[1253,i%2 ? 76 : 82]],(i-4)*19,1253,143))).join(""),"ink",2.5),
+    text(1184,171,"E",19,"red"),text(1322,171,"F",19),
+    form("M1255 137L1192 128L1250 146Z","red",2.5,"red"),
+    dot(1253,142,8,"circle","red"),
+    text(1021,98,"The van stops",30,"red"),
+    gloss(1021,139,"Out of fuel at dusk"),
+
+    head(262,208,"Former student","teal"),head(1138,208,"Former tutor","red"),
+    label(262,266,392,78,"Katy Lewkowitz","teal",cite("katy","Katy drives","Chapter 1 · Amidst the Bones, opening",
       "Katy has driven for two days and half a night. Her exhaustion makes the abandoned cars hard to avoid."),38,"round"),
-    label(1138,262,392,88,"Emil Weber","red",cite("emil","Emil argues","Chapter 1 · argument about diesel",
+    label(1138,266,392,78,"Emil Weber","red",cite("emil","Emil argues","Chapter 1 · argument about diesel",
       "Emil challenges Katy’s assumption that the other vehicles are empty. His familiar voice reminds her of her old tutor."),38,"round"),
     arrow("emil","katy","red",cite("teacher","Emil taught Katy","Chapter 1 · Katy settles back in the driver’s seat",
       "Katy remembers the days when Emil was her tutor. Then his careful speech never wore on her.")),
-    text(700,237,"Taught",29,"red"),
-    label(267,405,383,60,"Rest before driving","teal",cite("sleep","Katy wants to stop","Chapter 1 · outskirts of Wrocław",
-      "The van runs out of fuel outside Wrocław. Katy insists she must sleep before she can drive safely."),31),
-    gloss(267,460,"She fears a crash."),
-    label(1133,405,392,60,"Siphon more diesel","red",cite("fuel","Emil offers to look","Chapter 1 · the other vehicles",
-      "Emil offers to look for diesel while Katy sleeps. The offer alone tells us nothing about what he finds."),31),
-    gloss(1133,460,"He fears pursuit."),
-    form(oval(700,455,135)+oval(700,455,118)+oval(700,455,38)+
-      "M587 422L667 435M582 454L666 469M733 435L813 422M734 469L818 454M681 489L673 569M719 489L727 569","teal",5,
-      undefined,cite("wheel","Who has the wheel?","Chapter 1 · opening and recollection of Forst",
-        "The pair have fled the executions at Forst. Katy drives while Emil speaks from the back. His objections have to contend with the driver’s limits.")),
-    gloss(700,624,"Out of fuel at dusk"),
-    arrow([182,650],[1218,650],"teal",cite("guide","Katy tries to protect Emil","Author’s synopsis · The Bloody Deluge",
-      "Tchaikovsky describes Katy guiding her former mentor towards safety in Poland. The two arrows show who helps whom.",1),"dashed",6),
-    text(341,612,"Tries to protect",32,"teal"),
-    label(1112,557,427,73,"A threat to hang Emil","red",cite("threat","An unplaced threat","Journal of the Plague Year · PT308",
+    text(700,243,"Taught",29,"red"),
+
+    form("M59 366H133M391 366H465M935 366H1010M1268 366H1341","gold",2),
+    head(262,372,"At the wheel","teal"),head(1138,372,"In the back","red"),
+    label(262,421,383,55,"Rest before driving","teal",cite("sleep","Katy wants to stop","Chapter 1 · outskirts of Wrocław",
+      "The van runs out of fuel outside Wrocław. Katy insists she must sleep before she can drive safely."),33),
+    gloss(262,472,"She fears a crash."),
+    label(1138,421,392,55,"Siphon more diesel","red",cite("fuel","Emil offers to look","Chapter 1 · the other vehicles",
+      "Emil offers to look for diesel while Katy sleeps. The offer alone tells us nothing about what he finds."),33),
+    gloss(1138,472,"He fears pursuit."),
+    text(262,540,"Two days and half a night",27,"teal"),
+    gloss(262,575,"How long Katy has driven"),
+    label(1138,534,368,53,"A threat to hang Emil","red",cite("threat","An unplaced threat","Journal of the Plague Year · PT308",
       "The travellers report a threat to hang Emil. Its location remains uncertain.",2),26,"page"),
-    rule([[181,689],[181,727],[682,727],[700,745],[718,727],[1219,727],[1219,689]],"gold",4),
-    label(700,792,581,75,"Together at the abbot’s table","ink",cite("table","A shared table","Journal of the Plague Year · PT321–322",
+    gloss(1138,593,"The place is uncertain."),
+
+    // The view through the upper spoke is a road vanishing into dusk.
+    form(oval(700,453,151),"teal",5,"teal",cite("wheel","Who has the wheel?","Chapter 1 · opening and recollection of Forst",
+      "The pair have fled the executions at Forst. Katy drives while Emil speaks from the back. His objections have to contend with the driver’s limits.")),
+    form(oval(700,453,131),"teal",3.5,"paper"),
+    form("M599 381H801M617 366H680M753 350H775","gold",2),
+    form("M677 381C677 348 723 348 723 381Z","gold",2.5,"gold"),
+    form("M606 421L692 381H708L794 421M644 392H613M763 396H797","ink",2),
+    form("M700 385V389M700 393V398","ink",3),
+    form("M577 408L669 426L650 469L569 449ZM823 408L731 426L750 469L831 449Z","teal",3.5,"teal"),
+    form("M670 580L681 486H719L730 580Q700 588 670 580Z","teal",3.5,"teal"),
+    form("M592 431L636 440M808 431L764 440M700 516V565","teal",2.5),
+    form(oval(700,453,52),"teal",4,"paper"),
+    form(oval(700,453,36),"teal",2,"teal"),
+    form(line(ring(700,453,16,16,6))+"Z","teal",2.5,"paper"),
+    form(times(6,i => line(turned([[700,426],[700,431]],i*60,700,453))).join(""),"teal",3),
+    arrow([206,661],[1194,661],"teal",cite("guide","Katy tries to protect Emil","Author’s synopsis · The Bloody Deluge",
+      "Tchaikovsky describes Katy guiding her former mentor towards safety in Poland. The two arrows show who helps whom.",1),"dashed",5),
+    text(700,644,"Tries to protect",32,"teal"),
+
+    // At the shared table each traveller has a place. The separate trip stays outside.
+    rule([[206,682],[206,707],[680,707],[700,725],[720,707],[1194,707],[1194,682]],"gold",3),
+    head(700,765,"Jasna Góra","gold"),
+    label(700,809,581,65,"Together at the abbot’s table","ink",cite("table","A shared table","Journal of the Plague Year · PT321–322",
       "At Jasna Góra the abbot addresses Doctor Weber. Katy and Emil sit together at the table.",3,4),38),
-    label(700,879,760,58,"SFBook’s separate rescue trip remains open","ink",
+    ...[206,1194].flatMap(x => [
+      form(oval(x,797,62),"gold",2.6,"gold"),
+      form(oval(x,797,47),"gold",2,"paper"),
+      { ...form("M-94 749V778Q-94 790 -85 790Q-76 790 -76 778V749M-85 749V854","gold",3),at:[x,0] },
+      { ...form("M85 854V784C69 784 73 747 85 747C97 747 101 784 85 784","gold",3),at:[x,0] },
+    ]),
+    label(700,888,710,58,"SFBook’s separate rescue trip remains open","ink",
       cite("return","A second crossing?","SFBook · Journal of the Plague Year, Katy’s return",
         "The review describes a return to Poland to rescue Emil. The van scene and the two passages at the monastery leave that extra journey unconfirmed.",5,0,3,4),24,"page"),
   ];
   board("the-bloody-deluge","deluge","Who leads whom?", "The stranded van · chapter 1", [700,115],
-    "Follow the arrows from teacher to student, then from driver to passenger. The dashed arrow gives Katy’s aim in the author’s synopsis. The bracket joins two people at the same table.",
+    "The van runs out of diesel outside Wrocław. Follow the arrows from teacher to student, then from driver to passenger. The dashed arrow gives Katy’s aim in the author’s synopsis. The bracket joins two people at the same table. The van and place settings are emblems.",
     "Chapter 1 follows the standalone OverDrive sample. The threat and monastery meal follow passage checks in Journal of the Plague Year. Neither establishes a separate rescue trip.",spec,4,2,5,6,7);
 }
 
@@ -177,39 +224,94 @@ function belts() {
 }
 
 function cannon() {
+  // The same blade, hilt and pommel, drawn once as an absence and once as a possession.
+  function sword(x, tint, claim, lost) {
+    const engrave = (path, weight, fill, note) => ({
+      ...form(path,tint,weight,lost ? undefined : fill,note,lost ? "dashed" : "solid"),at:[x,0],
+    });
+    return [
+      engrave("M-75 662L88 584L132 579L101 610L-62 690L-126 721L-135 703Z",3.5,tint,claim),
+      engrave("M-68 676L114 588M-55 659L-45 665L-46 678",2),
+      engrave("M-98 638L-90 634L-39 712L-49 718L-67 688L-83 660Z",3,"paper"),
+      engrave("M-138 699L-120 702L-119 721L-135 731L-150 721L-151 707Z",3,tint),
+      engrave("M-118 695L-110 713M-108 690L-100 708M-98 685L-90 703M-88 680L-80 698",2),
+    ];
+  }
   const spec = [
-    head(616,86,"Rebellion’s synopsis","gold"),
-    label(633,146,456,66,"A mission to Prospero","ink",cite("envoys","The embassy","Rebellion · standalone synopsis",
-      "Don Pedro, John, Jacques and Helena travel to seek help from Prospero. The names in this summary are only part of the cast.",1),31),
-    dot(1220,136,36,"ring","gold",cite("milan","Intended Milan","Act I · Parolles’s boast and Rebellion’s synopsis",
+    head(643,65,"Rebellion’s synopsis","gold"),
+    label(643,111,456,60,"A mission to Prospero","ink",cite("envoys","The embassy","Rebellion · standalone synopsis",
+      "Don Pedro, John, Jacques and Helena travel to seek help from Prospero. The names in this summary are only part of the cast.",1),34),
+    gloss(643,167,"Don Pedro, John, Jacques and Helena"),
+    dot(1220,116,36,"ring","gold",cite("milan","Intended Milan","Act I · Parolles’s boast and Rebellion’s synopsis",
       "Parolles boasts he could reach Milan on foot over water. It remains the intended destination here.",0,1)),
-    arrow([893,136],"milan","gold",cite("appeal","An intended appeal","Rebellion · the appeal to Prospero",
-      "The delegation means to see Prospero in Milan. The weather interrupts the voyage.",1),"dotted"),
-    text(1220,74,"Milan",34,"gold"),
-    // A crest cut away from the wave leaves the wreck exposed.
-    form("M48 397Q85 335 171 354C392 390 349 206 568 236C469 256 497 332 564 325Q653 308 684 401Q729 346 812 376C986 444 1042 218 1245 256Q1148 275 1193 332Q1237 386 1348 353V495Q1160 538 1030 486Q900 446 745 498Q582 531 428 488Q232 456 48 506Z",
+    arrow([893,116],"milan","gold",cite("appeal","An intended appeal","Rebellion · the appeal to Prospero",
+      "The delegation means to see Prospero in Milan. The weather interrupts the voyage.",1),"dotted",3),
+    text(1220,63,"Milan",32,"gold"),
+    gloss(1034,91,"Intended destination","gold"),
+
+    // The two crests frame the wreck. Keep the shore label and its hit area below the tide.
+    form("M48 318Q98 284 175 307C327 353 326 191 508 211C410 243 464 320 528 299Q580 285 625 333Q723 397 814 306Q872 250 943 294C997 324 1042 217 927 208C1092 167 1139 346 1259 302Q1316 278 1352 309V405C1170 461 1072 372 861 408Q684 434 533 413C340 378 235 470 48 407Z",
       "blue",4,"blue",cite("wreck","A wreck in Illyria","Act I · Illyria, 1601, first stage direction",
         "The storm is over when the scene opens. Ropes, spars and wet cloth lie on the shore. Birds cast shadows over the sand.")),
-    form("M154 393Q411 420 445 281M766 420Q939 473 1105 312M114 443Q312 398 393 434M1126 403Q1190 450 1288 417","blue",2),
-    form("M565 376L677 234L668 263L690 245L596 389ZM632 317L772 278L776 291L638 335Z","ink",3,"gold"),
-    label(695,431,404,75,"Illyria · 1601","blue",cite("shore","After the storm","Act I · opening stage directions and the moving heap",
-      "One bundle on the shore begins to move and cough. The entrance names the survivor as Parolles."),44,"round"),
-    head(249,569,"Parolles","red"),head(701,569,"Benedick","teal"),head(1157,569,"The young archer","red"),
-    form("M127 686L277 619L302 622L287 642L139 711ZM133 663L163 733M137 700L83 722L89 737L145 711","red",3,undefined,
-      cite("lost","Parolles reaches for a sword","Act I · the first reply on the beach",
-        "A stranger answers his vow to stay ashore. Parolles reaches for the sword he has lost to the sea."),"dashed"),
-    form("M580 686L730 619L755 622L740 642L592 711ZM586 663L616 733M590 700L536 722L542 737L598 711","teal",3,"teal",
-      cite("help","An outstretched hand","Act I · the introductions",
-        "Benedick still has his sword. He offers a hand and the two men exchange names.")),
-    form("M1073 599Q1273 665 1073 746L1137 675ZM1113 675L1260 675L1231 660M1260 675L1231 691","red",4,undefined,
-      cite("halt","One remaining arrow","Act I · the challenge on the beach",
+    form("M50 338Q93 310 154 325C324 396 342 238 427 235C394 303 455 348 520 323Q557 310 612 351","blue",2),
+    form("M824 331C895 256 939 364 1001 305Q1043 267 1004 225C1102 257 1126 391 1267 324Q1315 301 1350 331","blue",2),
+    form("M82 354Q216 394 305 348M168 396Q351 362 411 293M290 393Q381 377 413 345","blue",2.4),
+    form("M1055 289Q1128 388 1211 374M1026 292Q1063 358 1120 371M1165 389Q1255 392 1323 346","blue",2.4),
+    form("M64 391Q118 415 209 410M380 380Q456 368 528 390M975 376Q1032 359 1091 386M1245 411Q1291 411 1331 392","blue",2),
+    form("M464 269Q494 276 512 262C501 278 481 286 464 269ZM974 243Q962 258 940 253Q957 269 974 243Z","blue",2,"paper"),
+    form("M493 233Q541 198 568 223M506 240Q535 228 551 240M895 222Q871 202 842 221M913 237Q895 224 878 238","blue",2.4),
+    ...[[566,244,6],[588,228,4],[846,250,7],[830,229,4]].map(([x,y,r]) => dot(x,y,r,"ring","blue")),
+
+    // The stage direction gives bird shadows, wet cloth, ropes and spars.
+    ...[[77,246,1],[202,260,0.72],[1123,213,0.86],[1237,249,1.12]].map(([x,y,scale]) => ({
+      ...form("M0 0Q29 -5 44 13Q61 -12 91 -13Q61 -1 45 28Q31 8 0 0Z","ink",2,"ink"),at:[x,y],scale,
+    })),
+    form("M571 384L701 194L694 232L721 208L602 398Z","ink",3,"gold"),
+    form("M585 378L676 247M600 368L644 304","ink",2),
+    form("M654 290Q693 349 762 311Q787 351 849 375C783 359 710 412 664 352L645 339Z","ink",3,"paper"),
+    form("M670 307Q692 364 742 366M710 326Q754 353 783 342M767 353Q785 359 803 357M661 321L673 343","ink",2),
+    form("M537 315L826 234L833 252L542 335Z","ink",3,"gold"),
+    form("M552 322L614 305M724 274L813 248","ink",1.7),
+    form("M645 279L666 295M653 276L674 294M661 273L682 292M642 291L680 278M633 300L675 286","ink",3),
+    form("M552 332C542 375 461 367 473 343C494 309 545 363 449 378M820 257C813 315 875 375 929 342C951 326 920 306 900 335Q877 363 954 368","ink",2.6),
+    form("M506 397Q567 378 619 399M733 396Q810 372 884 391","blue",3),
+    label(700,471,404,69,"Illyria · 1601","blue",cite("shore","After the storm","Act I · opening stage directions and the moving heap",
+      "One bundle on the shore begins to move and cough. The entrance names the survivor as Parolles."),42,"round"),
+    rule([[51,471],[462,471]],"blue",2),rule([[938,471],[1349,471]],"blue",2),
+
+    head(244,551,"Parolles","red"),head(700,551,"Benedick","teal"),head(1156,551,"The young archer","red"),
+    rule([[465,530],[465,796]],"gold",1.8),rule([[935,530],[935,796]],"gold",1.8),
+    ...sword(244,"red",cite("lost","Parolles reaches for a sword","Act I · the first reply on the beach",
+      "A stranger answers his vow to stay ashore. Parolles reaches for the sword he has lost to the sea."),true),
+    ...sword(700,"teal",cite("help","An outstretched hand","Act I · the introductions",
+      "Benedick still has his sword. He offers a hand and the two men exchange names."),false),
+
+    // The only shaft lies alongside the lowered bow. No arrow protrudes from the quiver.
+    form("M1018 590L1054 718Q1071 739 1084 709L1071 579Z"+
+      "M1095 591C1126 590 1170 587 1212 622C1247 664 1249 707 1247 740L1237 719C1231 676 1222 656 1202 633C1179 613 1159 605 1116 601Z"+
+      "M1315 669L1331 696L1303 681L1313 679Z","red",3,"red",cite("halt","One remaining arrow","Act I · the challenge on the beach",
         "A youth orders Benedick to stop. Benedick notes the empty quiver and a single shaft. The youth lowers the bow and recognises him.")),
-    text(228,793,"A lost sword",30,"red"),text(692,793,"A helping hand",30,"teal"),text(1153,793,"A lowered bow",30,"red"),
-    label(700,870,1160,75,"Two tracks lead towards a voice","blue",cite("voice","A voice interrupts the walk",
+    form("M1018 590C1015 577 1068 566 1071 579C1075 591 1020 605 1018 590Z","red",3,"paper"),
+    form("M1025 615L1073 605M1048 699L1082 691M1038 625L1059 679","red",2),
+    form("M1095 591L1247 740M1192 626L1203 615M1199 631L1210 620M1206 638L1218 629M1211 645L1223 636","red",2.5),
+    form("M1213 579L1313 679","red",3),
+    form("M1216 583V599L1237 619V603L1254 604L1234 584Z","red",2.5,"paper"),
+    text(244,771,"A lost sword",30,"red"),text(700,771,"A helping hand",30,"teal"),text(1156,771,"A lowered bow",30,"red"),
+    gloss(244,802,"He reaches for it in vain."),gloss(700,802,"He still has his blade."),gloss(1156,802,"The quiver is empty."),
+
+    // Two walkers leave staggered prints. Spacing and count are illustrative.
+    form("M50 822Q204 806 326 820Q499 835 718 818Q892 805 1106 821Q1224 831 1350 813","gold",2),
+    ...times(6,i => [
+      { ...form("M0 -6Q-7 0 0 6H11V-6ZM19 -6C26 -10 44 -9 44 0C44 9 26 10 19 6Z","gold",2,"gold"),at:[74+i*79,850+14*(i%2)] },
+      { ...form("M0 -7Q-9 0 0 7H12V-7ZM20 -6C29 -10 49 -11 49 0C49 11 29 10 20 6Z","gold",2,"gold"),at:[103+i*77,904-14*(i%2)] },
+    ]).flat(),
+    label(913,864,620,52,"Two tracks lead towards a voice","blue",cite("voice","A voice interrupts the walk",
       "Act I · the walk before the challenge","The men find no earlier human tracks on the beach. Benedick silences Parolles, and they hear a voice lamenting the sea."),33),
+    gloss(913,910,"Someone laments the sea."),
+    form("M1320 855Q1303 875 1320 895M1296 846Q1273 875 1296 904M1271 837Q1239 875 1271 913","blue",3),
   ];
   board("even-in-the-cannons-mouth","cannon","After the storm","Act I · the standalone novella",[220,119],
-    "The open ring marks the appeal the party hoped to make. The wave opens the stage direction. Below it, compare what the three figures on shore can do with their weapons.",
+    "The open ring marks the appeal the party hoped to make. The wave opens the stage direction. Compare the dashed sword Parolles lost with the one Benedick still has. The young archer has one shaft left. The prints trace two walkers without measuring their steps.",
     "Act I in the OverDrive sample establishes the shore and the exchange. Rebellion names the delegation and its purpose. The scene gives no meeting in Milan.",spec,1);
 }
 
@@ -438,32 +540,93 @@ function giants() {
 function ruin() {
   const memory = (id,name,where,note) => cite(id,name,"Part 1 · chapter 1, Vael · "+where,note);
   const spec = [
-    head(917,73,"Vael · chapter one","violet"),
-    text(917,145,"Which battle is he fighting?",45),
-    head(235,301,"Temple plaza","gold"),head(1160,301,"City walls","teal"),
-    label(235,380,373,88,"Scaled fighters","gold",memory("plaza","A first descent","the temple",
-      "Lightning brings Vael to a temple plaza under a clear sky. He fights scaled opponents with crested heads."),32),
-    label(235,475,387,93,"Crosillan questions","gold",memory("doubt","Crosillan objects","the commander’s order",
-      "Crosillan doubts that these are enemies of Sigmar. The commander insists that the fight continue."),30),
-    label(235,584,391,101,"Empty space below","gold",memory("void","A broken surface","the stone breaks",
-      "Stone and statues break as more Stormcasts arrive. Vael glimpses empty space before the account cuts away."),29),
-    form("M625 240L786 240L699 373H853L672 646L697 474H566Z",
+    head(743,82,"Vael · chapter one","violet"),
+    text(743,144,"Which battle is he fighting?",44),
+    rule([[1066,57],[1066,174]],"gold"),
+    { mark:"key",at:[1102,79],size:20,items:[
+      { tint:"gold",text:"At the temple" },
+      { tint:"teal",text:"On the battlements" },
+      { tint:"red",line:"dashed",text:"In Vael’s memory" },
+    ] },
+
+    // A lintel under a clear sky. The fracture in the paving carries on below the column.
+    form("M50 277L284 214L518 277V329H50Z","gold",3,"gold"),
+    form("M61 280H506M90 276L284 225L476 276","gold",2),
+    form("M249 277C252 235 314 235 319 277Z","gold",3,"paper"),
+    form("M237 269L213 261M245 256L233 248M284 240V231M323 256L335 248M331 269L355 261","gold",2),
+    text(284,313,"Temple plaza",24,"gold","heading"),
+    ...[87,481].flatMap(x => [
+      { ...form("M-31 329H31V345H23L16 361H-16L-23 345H-31ZM-28 345H28","gold",2.6,"gold"),at:[x,0] },
+      { ...form("M-16 361H16L19 625H-19Z","gold",2.5,"paper"),at:[x,0] },
+      { ...form("M-7 370L-10 616M7 370L10 616","gold",1.5),at:[x,0] },
+      { ...form("M-22 625H22V636H31V649H-31V636H-22ZM-22 636H22","gold",2.6,"gold"),at:[x,0] },
+    ]),
+    form("M464 496L482 478L472 466L498 442M482 478L498 474","gold",3),
+    label(284,374,312,51,"Scaled fighters","gold",memory("plaza","A first descent","the temple",
+      "Lightning brings Vael to a temple plaza under a clear sky. He fights scaled opponents with crested heads."),35),
+    gloss(284,420,"Their heads bear crests."),
+    label(284,474,312,51,"Crosillan questions","gold",memory("doubt","Crosillan objects","the commander’s order",
+      "Crosillan doubts that these are enemies of Sigmar. The commander insists that the fight continue."),33),
+    gloss(284,520,"Are these Sigmar’s enemies?"),
+    label(284,574,312,51,"Empty space below","gold",memory("void","A broken surface","the stone breaks",
+      "Stone and statues break as more Stormcasts arrive. Vael glimpses empty space before the account cuts away."),33),
+    gloss(284,620,"The stone gives way."),
+    form("M50 649H275L243 672L265 699L228 689L212 718L170 705L155 735H50Z","gold",3,"gold"),
+    form("M50 684H161L170 705M122 649V684M97 684V735M161 684H214L243 672","gold",2),
+    form("M304 649H518V702H453L434 718L402 701L365 713L341 689L293 675Z","gold",3,"gold"),
+    form("M319 683H427L453 702M395 649V683M469 649V682H518","gold",2),
+    form("M287 699L320 708L343 741L301 748L271 722ZM287 699L305 726L331 723M305 726L301 748","gold",2.5,"gold"),
+    form("M202 750L238 729L254 749L224 771ZM386 749L414 747L397 782Z","gold",2.5,"gold"),
+    form("M251 792L273 784L260 819ZM338 779L358 792L341 801Z","gold",2,"gold"),
+
+    // The flash is a cut between the two scenes. It has no time scale.
+    form("M626 220H788L692 385H847L648 652L700 462H561Z",
       "violet",5,"violet",memory("lightning","Another descent","Vael forgets",
         "Vael loses his sense of self in the lightning. He comes down on walls under cloud. The cut gives no measured time between scenes.")),
-    label(1160,380,374,88,"Rats at the gates","teal",memory("rats","The threat he sees","the battlements",
-      "Vael looks out at a mass of rodents. Allies call to him as they begin to climb over each other."),32),
-    label(1160,475,400,93,"Orruks in memory","red",memory("orruks","The gates in memory","Vael turns",
-      "He remembers orruks breaking gates he sees under assault by rats. The memory competes with the danger before him."),30),
-    label(1160,584,396,101,"The dead he expects","red",memory("dead","A different enemy","Vael calls for Nagash’s hosts",
-      "He asks where the armies of Nagash are. He recalls his death at their hands in a lost city."),29),
-    form("M55 803V680H132V728H190V680H272V728H330V680H412V728H470V680H535V803ZM866 803V680H928V728H989V680H1071V728H1129V680H1211V728H1269V680H1345V803Z","teal",3,"teal"),
-    form("M552 725L592 674L696 741L663 798L616 776L559 819L542 803L600 764ZM793 694L825 690L808 742L776 729ZM730 796L749 738L771 783Z","red",3,"red",
+    form("M635 232H664L590 449H578ZM678 398H820L681 586L789 412H669Z","violet",2,"paper"),
+    form("M606 295L572 330L577 345L538 385M573 330L553 327L535 341","violet",3),
+    form("M752 281L784 259L801 271L843 227M801 271L822 280L861 260","violet",3),
+    form("M759 503L786 489L807 525L836 516L863 549M807 525L808 559L830 590","violet",3),
+    form("M679 539L644 560L637 550L585 613M644 560L640 587L616 628","violet",3),
+
+    // The present danger sits above two memories, both set off by a broken edge.
+    form("M918 267Q939 236 983 247C999 204 1070 196 1103 238C1116 235 1131 237 1147 249Q1184 202 1236 241Q1282 226 1310 267Z","teal",3,"teal"),
+    form("M957 267Q990 250 1020 261Q1053 225 1088 263M1147 249Q1163 245 1175 261M1210 267Q1243 246 1273 260","teal",1.8),
+    form("M882 282H1350V329H882Z","teal",3,"teal"),
+    text(1116,313,"City walls",24,"teal","heading"),
+    form("M882 329V626H896M1350 329V626H1336","teal",3),
+    label(1116,374,388,51,"Rats at the gates","teal",memory("rats","The threat he sees","the battlements",
+      "Vael looks out at a mass of rodents. Allies call to him as they begin to climb over each other."),35),
+    gloss(1116,420,"They climb over each other."),
+    form("M927 640H904V441H1328V640H1305","red",2.5,undefined,undefined,"dashed"),
+    label(1116,474,390,51,"Orruks in memory","red",memory("orruks","The gates in memory","Vael turns",
+      "He remembers orruks breaking gates he sees under assault by rats. The memory competes with the danger before him."),33),
+    gloss(1116,520,"He recalls the gates breaking."),
+    label(1116,574,390,51,"The dead he expects","red",memory("dead","A different enemy","Vael calls for Nagash’s hosts",
+      "He asks where the armies of Nagash are. He recalls his death at their hands in a lost city."),33),
+    gloss(1116,620,"Where are Nagash’s hosts?"),
+
+    // A rat crests the parapet as the hammer falls.
+    form("M878 822V695H974V723H992V695H1043V723H1092V695H1145V723H1193V695H1248V723H1297V695H1350V822Z","teal",3,"teal"),
+    form("M878 744H1071M1161 744H1350M878 781H1040M1192 781H1350","teal",2),
+    form("M915 744V781M999 744V781M964 781V822M1023 781V822M1208 781V822M1301 781V822M1235 744V781M1319 744V781","teal",2),
+    form("M1038 822C1038 706 1194 706 1194 822ZM1054 822C1054 730 1178 730 1178 822","teal",3,"paper"),
+    form("M1075 822V772M1095 822V757M1116 822V754M1137 822V757M1157 822V772M1060 790H1172M1055 806H1177","teal",2),
+    form("M1056 680Q1096 701 1142 676C1186 649 1208 669 1244 660","ink",3.5),
+    form("M934 674L963 656Q963 633 983 650C1020 624 1067 650 1056 680L1042 695H1026L1020 680L988 679L971 695H953L971 679Z","ink",3,"ink"),
+    form("M1020 681Q999 658 1032 657M973 651L981 658M954 672L925 666M954 675L924 683","ink",2),
+    dot(958,665,3.5,"circle","ink"),
+
+    form("M593 727L635 668L753 746L712 805L661 771L588 829L570 806L639 757Z","violet",4,"violet",
       memory("hands","A dropped hammer","the first rat",
         "Vael drops his hammer. When the first rat crests the wall, he kills it with his hands before he can think.")),
+    form("M608 737L649 678M696 795L737 736M658 734L678 710L687 741L666 764Z","violet",2.5),
+    form("M580 798L598 820M591 790L608 813M603 781L620 804M614 773L631 795","violet",2),
+    form("M762 653L737 707M801 657L768 725M808 695L785 737","violet",2.5),
     text(700,897,"His hands answer the rat on the wall.",41,"teal"),
   ];
   board("starseers-ruin","ruin","Battles in memory","Part 1 · Raised from Dust · sample",[229,118],
-    "The lightning cuts from a plaza to battlements. Read down the right side to separate the enemy Vael sees from the fighters he remembers. The fallen hammer opens his response.",
+    "The lightning cuts from a plaza to battlements. Read down the right side to separate the enemy Vael sees from the fighters he remembers. The fallen hammer opens his response. The columns and gate frame the scenes.",
     "The OverDrive sample opens with Vael’s shifting perceptions. His memories supply neither a dated sequence of sieges nor an identification of the temple with the wreck sought in the synopsis.",spec);
 }
 
