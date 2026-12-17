@@ -561,7 +561,7 @@ Belletto gives Will’s initial excess as ¼ inch and the brothers’ result as 
 
 **Design** · Stack two rulers in sixteenths for inside minus outside width. Mark each excess with a tick. Below, set an equality sign beside the guide credit, then draw a separate shelf section with a dimension bracket. Step through the surveys with the rulers aligned. Open the margin to compare Johnny’s tapes in his own room on page xviii.
 
-**Try it** · Hiding guide reports removes the match and shelf bracket. The two ticks remain one sixteenth apart without implying growth.
+**Try it** · Set aside the guide’s account of the meter. The two measured excesses remain one sixteenth apart. The falling books give a lower bound for a different distance, from the end of the shelf to the plaster. Compare [Pressman on page 30](https://www.jessicapressman.com/wp-content/uploads/2012/07/Pressman-House-of-Leaves.pdf#page=5), [Belletto on page 32](https://sites.lafayette.edu/belletts/files/2010/07/House-of-Leaves.pdf#page=7) and [Roostma on page 40](https://dspace.ut.ee/bitstreams/ba279d81-052d-4f1a-ace1-35abdf63b943/download#page=116).
 
 **Encounters and relationships** · In chapter VI, Hillary the dog chases Mallory the cat. Pair the living room pursuit with the backyard scene on page 75, Mallory in a tree and Hillary howling. Leave the route blank. One chase supplies no rule about which species can enter the labyrinth. [Maureen Hosay · master’s thesis pp. 88–89, quoting chapter VI, pp. 74–75](https://www.academia.edu/40459888/_A_maze_meant_What_did_it_mean_The_Labyrinth_Motif_and_the_Readers_Response_in_Mark_Z_Danielewskis_House_of_Leaves)
 
