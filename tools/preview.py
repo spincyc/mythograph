@@ -41,14 +41,15 @@ draw = """
 const { library } = require("./tools/data");
 const { plateStyle } = require("./tools/build");
 const map = require("./atlas/cartography");
-const { ids, spec, style: wanted } = JSON.parse(process.argv[1]);
+const { ids, spec, allStyles, style: wanted } = JSON.parse(process.argv[1]);
 const { worlds, shared } = library({ ids, spec, vectorOnly: true });
 const out = worlds.map(w => {
   const names = Object.keys(w.styles);
   const style = wanted ? names.find(n => [n, w.styles[n].label.toLowerCase()].includes(wanted.toLowerCase()))
     : plateStyle(w);
   if (!style) throw Error(`No style ${wanted} on ${w.id}. Choose from ${names.join(", ")}`);
-  const plate = map.plate({ ...w, assets: shared }, style);
+  const plates = (allStyles ? names : [style]).map(key => [key, map.plate({ ...w, assets: shared }, key)]);
+  const plate = plates.find(([key]) => key === style)[1];
   const routes = w.books.flatMap(b => b.routes);
   const g = w.geography;
   const picks = (g.nodes || []).map(n => "node=" + n.id).concat(
@@ -56,8 +57,8 @@ const out = worlds.map(w => {
     routes.flatMap(r => r.visits || []).map(v => "visit=" + v.id),
     ["genealogy", "timeline", "diagram"].includes(g.chart) ? [] : routes.map(r => "journey=" + r.name),
     plate.geom.hits?.map(h => "item=" + h.id) || []);
-  return { id: w.id, title: w.title, style, picks: [...new Set(picks)], svg:
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960"><style>${shared.font}</style>${plate.ground}${plate.labels}</svg>` };
+  return { id: w.id, title: w.title, style, picks: [...new Set(picks)], drawings: plates.map(([style, plate]) => ({ style, svg:
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960"><style>${shared.font}</style>${plate.ground}${plate.labels}</svg>` })) };
 });
 process.stdout.write(JSON.stringify(out));
 """
@@ -124,9 +125,9 @@ def report(path, errors):
     return bool(errors)
 
 
-def whole_sheet(browser, sheet, args, name):
+def whole_sheet(browser, drawing, args, name):
     x, y, w, h = args.crop or (0, 0, 1400, 960)
-    svg = sheet["svg"].replace('viewBox="0 0 1400 960"', f'viewBox="{x:g} {y:g} {w:g} {h:g}"', 1)
+    svg = drawing["svg"].replace('viewBox="0 0 1400 960"', f'viewBox="{x:g} {y:g} {w:g} {h:g}"', 1)
     page = browser.new_page(viewport={"width": args.width, "height": max(1, round(args.width * h / w))})
     errors = watch(page)
     page.set_content("<style>body{margin:0}svg{display:block;width:100vw;height:100vh;"
@@ -140,7 +141,35 @@ def whole_sheet(browser, sheet, args, name):
     return report(path, errors)
 
 
-def reader(browser, sheet, args, name):
+def proof_name(sheet, drawing, args):
+    return sheet["id"] + ("-" + drawing["style"] if args.style or args.all_styles else "")
+
+
+def check_return(page, pick, errors):
+    if pick.startswith("journey="):
+        # Only a scene, unlike a plain route, has an address in history.
+        return
+    panel, label = ("#dock", "#place") if pick.startswith("visit=") else ("#callout", "#visitName")
+    previous = page.evaluate("""([panel, label]) => [
+        location.hash, document.querySelector(label).textContent, panel, label
+    ]""", [panel, label])
+    if not page.evaluate("() => _MR.openReading('#' + _MR.data.id)"):
+        errors.append(f"could not leave {pick}")
+        return
+    page.go_back(timeout=15000)
+    restored = page.evaluate("""async ([hash, title, panel, label]) => {
+        for (let i = 0; i < 100; i++) {
+          if (location.hash === hash && !document.querySelector(panel).hidden && title &&
+              document.querySelector(label).textContent === title) return true;
+          await new Promise(resolve => setTimeout(resolve, 40));
+        }
+        return false;
+    }""", previous)
+    if not restored:
+        errors.append(f"Back did not restore {pick}")
+
+
+def reader(browser, sheet, args):
     failed = False
     with TemporaryDirectory(dir=args.out, prefix="site.") as site:
         source = ["--spec", str(args.spec)] if args.spec else []
@@ -156,15 +185,19 @@ def reader(browser, sheet, args, name):
                 page.goto(f"http://127.0.0.1:{server.server_port}/index.html#{sheet['id']}", timeout=120000)
                 page.wait_for_selector("main:not([hidden])", timeout=120000)
                 page.evaluate("document.fonts.ready")
-                if args.style:
-                    page.dispatch_event(f'#styles [data-id="{sheet["style"]}"]', "click")
                 if pick and not page.evaluate(follow if key == "journey" else select, value if key == "journey" else pick):
                     errors.append(f"the reader would not open {pick}")
-                page.wait_for_timeout(args.wait)
                 suffix = "-" + re.sub(r"[^\w]+", "-", pick).strip("-") if pick else ""
-                path = args.out / f"{name}-{view}{suffix}.png"
-                page.screenshot(path=path, timeout=120000)
-                failed |= report(path, errors)
+                for drawing in sheet["drawings"]:
+                    if args.style or args.all_styles:
+                        page.dispatch_event(f'#styles [data-id="{drawing["style"]}"]', "click")
+                    page.wait_for_timeout(args.wait)
+                    name = proof_name(sheet, drawing, args)
+                    path = args.out / f"{name}-{view}{suffix}.png"
+                    page.screenshot(path=path, timeout=120000)
+                    if args.check_back and pick and drawing == sheet["drawings"][-1] and not errors:
+                        check_return(page, pick, errors)
+                    failed |= report(path, errors)
                 open_page.close()
         server.shutdown()
         server.server_close()
@@ -177,7 +210,10 @@ def main():
     parser.add_argument("--spec", type=Path, metavar="FILE", help="draw a map of your own instead of the library's")
     parser.add_argument("--width", type=int, default=1400, help="width of the picture in pixels (default 1400)")
     parser.add_argument("--crop", type=crop_box, metavar="X,Y,W,H", help="enlarge this part of the 1400 by 960 grid")
-    parser.add_argument("--style", metavar="NAME", help="such as parchment, relief, ink, Folio or Obsidian")
+    styles = parser.add_mutually_exclusive_group()
+    styles.add_argument("--all-styles", action="store_true", help="draw each available style of the sheet")
+    parser.add_argument("--check-back", action="store_true", help="check browser Back for each addressed selection")
+    styles.add_argument("--style", metavar="NAME", help="such as parchment, relief, ink, Folio or Obsidian")
     parser.add_argument("--reader", action="store_true", help="also open the sheet in the reader, at desk and phone size")
     parser.add_argument("--select", action="append", default=[], metavar="KEY=VALUE",
                         help="what to select in the reader (repeat for several)")
@@ -186,6 +222,8 @@ def main():
     args = parser.parse_args()
     if not args.ids and not args.spec:
         parser.error("name a sheet, or give --spec FILE")
+    if args.check_back and not args.select:
+        parser.error("--check-back needs --select")
     if args.select and not args.reader:
         parser.error("--select needs --reader")
     for pick in args.select:
@@ -202,7 +240,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     if args.spec:
         args.spec = args.spec.resolve()
-    sheets = json.loads(node("-e", draw, json.dumps({"ids": args.ids, "style": args.style,
+    sheets = json.loads(node("-e", draw, json.dumps({"ids": args.ids, "style": args.style, "allStyles": args.all_styles,
                                                      **({"spec": str(args.spec)} if args.spec else {})})))
     wrong = [line for sheet in sheets for line in unknown(sheet, args.select)]
     if wrong:
@@ -211,10 +249,10 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=chromium)
         for sheet in sheets:
-            name = sheet["id"] + ("-" + sheet["style"] if args.style else "")
-            failed |= whole_sheet(browser, sheet, args, name)
+            for drawing in sheet["drawings"]:
+                failed |= whole_sheet(browser, drawing, args, proof_name(sheet, drawing, args))
             if args.reader:
-                failed |= reader(browser, sheet, args, name)
+                failed |= reader(browser, sheet, args)
                 if not args.select and sheet["picks"]:
                     print("  see a selection with --select", " or ".join(json.dumps(t, ensure_ascii=False) for t in sheet["picks"][:4]))
         browser.close()

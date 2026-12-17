@@ -4,6 +4,9 @@ SHELL := /bin/bash
 .DELETE_ON_ERROR:
 NODE ?= node
 PYTHON ?= python3
+# Several suites each load the entire corpus or start Chromium. Keep their
+# subprocesses bounded while Make also runs the independent sheet jobs.
+TEST_JOBS ?= 3
 export PYTHON
 SITE ?= _site
 BUILD := .build
@@ -93,7 +96,7 @@ check-register: $(WORLDS)
 	$(NODE) tools/lint-canon.js
 	$(NODE) tools/check.js --spec examples/collection.json --engine examples/custom-engine
 test:
-	$(NODE) --test tests/*.test.js
+	$(NODE) --test --test-concurrency=$(TEST_JOBS) tests/*.test.js
 tasks:
 	$(NODE) tools/tasks.js
 merge-patches:

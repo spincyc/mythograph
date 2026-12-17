@@ -323,7 +323,15 @@ Assign one group to a fresh worker. Change only its sheet directories, figures o
 
 The optional `plates` object replaces complete plate tables by work ID. `citations` adds bibliography records by URL. `taxonomy` supplies one complete collection record. Companion sheets stay out of the taxonomy. A research upgrade uses `basis: "direct"` with a new question, opening, field and sourced plate table. The register expresses direct reading by omitting the basis field. Retain a notice or bibliographic record when the text is unavailable.
 
-Inspect the actual plate and a selection in the reader with [the preview tool](tools/preview.py), including the phone layout and the available themes. For a new map use `--spec data/<id>/map.json` before registration. Check the question, selection and return in the group’s test. Run `node tools/review.js <id> --all` and `node tools/check.js --id <id>`. When all workers have finished, run `make -j"$(nproc)" merge-patches` once. This applies patches in group order, updates the guides and runs the checks. Remove the applied patch files after reviewing the diff.
+Inspect the actual plate and a selection in the reader with [the preview tool](tools/preview.py), including the phone layout and the available themes. This command also checks that browser Back restores Hector’s address and card.
+
+```sh
+python3 tools/preview.py iliad-genealogy --reader --select node=hector --all-styles --check-back
+```
+
+The Back check applies to linked visits, events, nodes and diagram items. Plain journeys without a visit address can still be previewed with `--select journey=NAME`.
+
+For a new map use `--spec data/<id>/map.json` before registration. Check the question, selection and return in the group’s test. Run `node tools/review.js <id> --all` and `node tools/check.js --id <id>`. When all workers have finished, run `make -j"$(nproc)" merge-patches` once. This applies patches in group order, updates the guides and runs the checks. Remove the applied patch files after reviewing the diff.
 
 ### Editorial checks and guides
 

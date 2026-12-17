@@ -136,3 +136,21 @@ test("a mixed map discloses estimates on the plate without marking known places 
   assert.ok(!check({ label: "MOST POSITIONS ESTIMATED" }));
   assert.ok(!check({ label: "50 miles · Most positions estimated", width: 245, units: "mi" }));
 });
+
+test("preview can check one linked card on desktop and phone in every style",
+  { skip: !process.env.PYTHON && "Set PYTHON to an interpreter with Playwright" }, t => {
+    const dir = path.join(fixture(t).dir, "proof");
+    const spec = "data/iliad-genealogy/map.json";
+    const result = spawnSync(process.env.PYTHON, ["tools/preview.py", "--spec", spec, "--reader",
+      "--select", "node=hector", "--all-styles", "--check-back", "--out", dir, "--wait", "200"],
+    { cwd: root, encoding: "utf8", timeout: 300000 });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    const names = fs.readdirSync(dir);
+    const [sheet] = compile({ spec: path.resolve(root, spec) }).worlds;
+    for (const style of Object.keys(sheet.styles)) {
+      for (const suffix of ["", "-desktop", "-phone", "-desktop-node-hector", "-phone-node-hector"]) {
+        const name = sheet.id + "-" + style + suffix + ".png";
+        assert.ok(names.includes(name) && fs.statSync(path.join(dir, name)).size > 0, name);
+      }
+    }
+  });
