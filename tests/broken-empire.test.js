@@ -144,3 +144,24 @@ describe("The Wheel of Osheim", () => {
     assert.deepEqual(map.land.rivers, []);
   });
 });
+
+describe("Solomon · first page", () => {
+  const [view] = companion(group, "broken-empire-solomon");
+  const marks = index(view.geography.spec);
+  verify(view);
+  test("six paragraphs of reflection precede the reported claim and threat", () => {
+    const opening = ["rule", "comma", "heroes", "slopes", "books", "stamp", "yours"];
+    assert.deepEqual(opening.map(id => marks[id].locator.split(" ").at(-1)), ["1", "2", "3", "4", "5", "6", "7"]);
+    assert.match(marks.rule.note, /good reason/);
+    assert.match(marks.yours.note, /no proof of parentage/);
+    assert.match(marks.threat.note, /excerpt ends/);
+    assert.deepEqual([marks.warning.from, marks.warning.to, marks.warning.line], ["yours", "threat", "dashed"]);
+    assert.equal(marks.yours.locator, marks.threat.locator);
+    assert.deepEqual(view.books[0].routes, []);
+  });
+
+  test("Makin’s exact turn of phrase opens under the arch", () => {
+    const { loadReader, checkRoute } = require("./reader-route");
+    checkRoute(loadReader(), view, "#broken-empire-solomon?item=yours", "yours");
+  });
+});

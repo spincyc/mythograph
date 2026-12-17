@@ -863,3 +863,100 @@ function redMarch() {
     books: gardenBook([]) };
 }
 write(redMarch());
+
+// The seven paragraphs are the continuous excerpt above the divider in
+// Lawrence’s post. The gate frames the turn from a general rule to “yours”.
+function solomon() {
+  const title = "Solomon", spec = [];
+  const urls = ["https://www.marklawrence.buzz/2022/10/critiquing-my-own-first-pages-solomon.html"];
+  const claim = (id, name, paragraph, note) => ({ id, name, books: [title],
+    ...ref("Solomon · first page · paragraph " + paragraph, [0], note) });
+  const words = (x, y, text, size, style = "label", tint = "ink") =>
+    spec.push({ mark: "text", at: [x, y], text, size, style, tint });
+  const rule = (points, tint = "ink", weight = 1.6) => spec.push({ mark: "rule", points, tint, weight });
+  const face = (points, fill, tint = "ink", weight = 2) =>
+    spec.push({ mark: "shape", path: pathOf(points), fill, tint, weight });
+
+  words(894, 81, "What makes the dilemma Jorg’s?", 52, "title");
+  words(894, 127, "The first page of Solomon", 27, "caption");
+  rule([[53, 169], [1347, 169]]);
+  // A mountain behind the gate recalls the terrain of paragraphs 4–5.
+  // These silhouettes illustrate comparisons, without locating the speakers.
+  face(ring(700, 345, 126, 126, 64), "gold", "gold");
+  for (const [ridge, tint] of [
+    [[[453, 435], [545, 299], [582, 333], [680, 239], [759, 343], [825, 276], [947, 435]], "ink"],
+    [[[453, 435], [564, 347], [623, 370], [712, 309], [770, 364], [860, 338], [947, 435]], "teal"],
+  ]) face(K.rough(ridge, { seed: 41, closed: false, amp: 8 }), tint, tint);
+  face([[620, 311], [680, 239], [728, 308], [692, 288], [681, 301], [663, 282]], "paper");
+  const merlons = (x, y, width, n) => face(K.battlement(x, y, width, { h: 19, n }).structures[0].points, "ink");
+  face(box(510, 406, 380, 315), "ink");
+  merlons(510, 406, 380, 10);
+  face(box(510, 414, 380, 12), "gold");
+  const arch = r => [[700 - r, 721], ...arc(700, 613, r, r, 180, 360, 45), [700 + r, 721]];
+  face(arch(162), "teal");
+  face(arch(137), "paper", "ink", 3);
+  for (let i = 1; i < 15; i++) {
+    const a = Math.PI * i / 15;
+    rule([137, 162].map(r => [700 + Math.round(r * Math.cos(a)), 613 - Math.round(r * Math.sin(a))]));
+  }
+  for (const x of [484, 916]) {
+    face(box(x - 47, 350, 94, 371), "paper");
+    face(box(x + 22, 350, 25, 371), "ink");
+    merlons(x - 55, 342, 110, 4);
+    face(box(x - 55, 346, 110, 17), "gold");
+    for (const y of [383, 527]) {
+      face(K.opening(x - 27, y, 33, 86, "pointed"), "teal", "teal");
+      face(K.opening(x - 19, y + 16, 17, 60, "pointed"), "ink");
+      face(box(x - 36, y + 86, 51, 7), "gold");
+    }
+    for (const y of [492, 655]) face(box(x - 50, y, 100, 11), "ink");
+    face(box(x - 57, 697, 114, 25), "teal");
+    rule([[x, 341], [x, 217]], "ink", 3);
+    face([[x, 224], [x + 77, 242], [x + 40, 252], [x + 62, 276], [x, 261]], "red", "red");
+  }
+
+  const passage = (n, id, name, a, b, note) => {
+    const x = n < 4 ? 230 : 1170, y = 264 + (n - 1) % 3 * 176;
+    const tint = n < 4 ? "red" : "teal";
+    words(x, y - 37, String(n), 23, "heading", tint);
+    for (const sign of [-1, 1]) rule([[x + sign * 105, y - 44], [x + sign * 26, y - 44]], tint);
+    spec.push({ mark: "card", ...claim(id, name, n, note), title: name, box: [x - 174, y - 25, 348, 53],
+      size: 34, shape: "plain" });
+    words(x, y + 61, a, 25, "caption");
+    words(x, y + 93, b, 25, "caption");
+  };
+  passage(1, "rule", "Dividing a baby", "Most see no good reason.", "Jorg leaves room for one.",
+    "Jorg thinks most people would rule out dividing a baby under any circumstances. He rules it out only in the absence of a good reason.");
+  passage(2, "comma", "A single comma", "How much can it hide?", "All of hell, Jorg says.",
+    "The familiar devil in the details gives way to a whole hell concealed by punctuation. Jorg has just asked us to notice a change of wording.");
+  passage(3, "heroes", "What stops a hero?", "A moral dilemma.", "Jorg often misses his.",
+    "Gilgamesh and Superman belong to ancient literature for Jorg. He declines to call himself a hero. His usual way past a moral difficulty is to overlook it.");
+  passage(4, "slopes", "A steep kingdom", "The road made morals easy.", "Ruling brings rocky slopes.",
+    "Jorg contrasts the level moral ground of life with the brothers and the peaks and gorges of his tiny realm. He places his accession in his fourteenth year.");
+  passage(5, "books", "His uncle’s books", "The mountains look still.", "The books tell of a struggle.",
+    "Jorg attributes the story of fire demons at work underground to books in the castle library. Human lives are too short to register the upheaval, he says.");
+  passage(6, "stamp", "A postage stamp", "The phrase survives.", "The object puzzles him.",
+    "Jorg can guess the size of a stamp because he knows what the phrase means. A closer look at the books will have to wait.");
+
+  words(700, 559, "7", 23, "heading", "red");
+  words(700, 601, "Makin reports", 27, "caption");
+  spec.push({ mark: "card", ...claim("yours", "The word “yours”", 7,
+    "Makin reports a claim that the baby is Jorg’s. His word “yours” makes the dilemma personal, but gives us no proof of parentage."),
+    box: [591, 618, 218, 82], title: "“yours”", shape: "box", line: "dashed", weight: 3.5, tint: "red", size: 60 });
+  spec.push({ mark: "card", ...claim("threat", "The threat at the gates", 7,
+    "Makin reports what the speakers intend to do before the gates. The excerpt ends here. We have yet to hear Jorg’s answer or see anyone carry out the threat."),
+    box: [414, 778, 572, 78], title: "A threat before the gates", shape: "box", line: "dashed", weight: 2.4, tint: "red", size: 38 });
+  spec.push({ mark: "link", ...claim("warning", "Two parts of one report", 7,
+    "In a single sentence Makin passes on a claim and warns of a threat. The gates belong to the threat. The page gives no position for the speakers."),
+    from: "yours", to: "threat", weight: 3, tint: "red", line: "dashed" });
+  words(700, 911, "Makin’s words leave the baby’s paternity open.", 30, "caption");
+  for (const x of [71, 1032]) {
+    rule([[x, 817], [x + 297, 817]], "red");
+    face(ring(x + 148, 817, 12, 12, 4), "gold", "red");
+  }
+  return { ...base, title, id: companion + "-solomon", name: "A claim at the gates", sources: urls,
+    note: "Read paragraphs one to three on the left and four to six on the right. The arch holds the seventh, when Lord Makin interrupts. Broken outlines mark the words he reports. The gate and peaks are imagined. The page gives no view of a child.",
+    geography: { chart: "diagram", archetype: "board", cartouche: [229, 93], spec },
+    books: [{ title, sources: urls, routes: [], limits: "Lawrence’s first page, printed above his commentary on 18 October 2022. Makin’s warning leaves the claim and the outcome open." }] };
+}
+write(solomon());
