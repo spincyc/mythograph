@@ -1,0 +1,83 @@
+{
+  "title": "Those Below",
+  "sources": [
+    "https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT9",
+    "https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT10",
+    "https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT11",
+    "https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT12",
+    "https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT14",
+    "https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT20",
+    "https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT21",
+    "https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT22",
+    "https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT8"
+  ],
+  "limits": "Hodder UK preview, chapters 1–2 and opening of chapter 3. The two visits to the Fifth Rung have no common date. The embassy warning survives here in a later quotation.",
+  "routes": [
+    {
+      "name": "Seed",
+      "time": "Chapter 1 · The Fifth Rung",
+      "note": "Seed follows Thistle east, then down. He knows his old enemy by one name and hears another.",
+      "stops": ["Near the docks", "Pumphouse", "Meeting chamber"],
+      "visits": [
+        {
+          "id": "seed/docks",
+          "place": "Near the docks",
+          "label": "A rumour of Pyre",
+          "locator": "Those Below · 1 · PT8, PT9",
+          "note": "Seed, Dray and Quail follow Thistle east. Seed remembers what he has heard about Pyre.",
+          "refs": [8, 0]
+        },
+        {
+          "id": "seed/pumps",
+          "place": "Pumphouse",
+          "label": "Water goes up",
+          "locator": "Those Below · 1 · PT10, PT11",
+          "note": "The pumps lift water from the bay. Thistle uncovers an opening and leads the others down.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "seed/chamber",
+          "place": "Meeting chamber",
+          "label": "The current runs back",
+          "locator": "Those Below · 1 · PT12, PT14",
+          "note": "Water rushes towards the bay. The speaker for the Five-Fingers is Thistle to Seed and Pyre to the narrator.",
+          "refs": [3, 4],
+          "links": [
+            { "label": "One speaker, two names", "hash": "#empty-throne-claims?item=thistle" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [8, 0, 1, 2, 3, 4]
+    },
+    {
+      "name": "Calla",
+      "time": "Chapter 3 · Opening",
+      "note": "Calla enters the Fifth in disguise. Her old guides fail her. She locates the quay by the eastern base.",
+      "stops": ["Basalt walls", "Eastern quay"],
+      "visits": [
+        {
+          "id": "calla/walls",
+          "place": "Basalt walls",
+          "label": "Below the Third",
+          "locator": "Those Below · 3 · opening only · PT20, PT21",
+          "note": "Pipes run among the tenements. Calla remembers the clocks above her, but the signs here leave her lost.",
+          "refs": [5, 6],
+          "links": [
+            { "label": "The previous evening", "hash": "#empty-throne-timeline?event=summons" }
+          ]
+        },
+        {
+          "id": "calla/quay",
+          "place": "Eastern quay",
+          "label": "Goods climb uphill",
+          "locator": "Those Below · 3 · opening only · PT22",
+          "note": "At the eastern base Calla sees porters carrying goods uphill. Her account distinguishes plantation food from tribute and trade.",
+          "refs": [7]
+        }
+      ],
+      "major": true,
+      "refs": [5, 6, 7]
+    }
+  ]
+}

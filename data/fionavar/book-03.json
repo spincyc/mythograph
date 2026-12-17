@@ -1,0 +1,65 @@
+{
+  "title": "The Darkest Road",
+  "limits": "The chapter 6 excerpt ends on the beach. Only Paul hears Liranan’s reply. Kay identifies Arthur as unconscious in his interview with Raymond H. Thompson.",
+  "routes": [
+    {
+      "name": "Prydwen",
+      "time": "Chapter 6",
+      "note": "Coll gives up trying to regain the unnamed port. Arthur and then Lancelot join him at the tiller.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Prydwen", "Southern rocks"],
+      "visits": [
+        {
+          "id": "ship/course",
+          "place": "Prydwen",
+          "label": "Running northeast",
+          "locator": "Ch. 6 · change of course",
+          "note": "Paul recognizes the Weaver’s storm but leaves Coll to choose the course.",
+          "refs": [0]
+        },
+        {
+          "id": "ship/impact",
+          "place": "Southern rocks",
+          "label": "The hull breaks",
+          "locator": "Ch. 6 · southern entrance",
+          "note": "The people on the beach can see the rocks. The crew cannot steer clear. Paul calls to Liranan at impact.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the two accounts", "hash": "#fionavar-voices?item=rocks" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Swimmers",
+      "time": "Chapter 6",
+      "note": "The ship breaks apart. The survivors swim through calm water beneath the tower. In Thompson’s interview Kay says Lancelot carries the unconscious Arthur.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Still water", "The beach"],
+      "visits": [
+        {
+          "id": "swim/gift",
+          "place": "Still water",
+          "label": "A private answer",
+          "locator": "Ch. 6 · Liranan’s reply",
+          "note": "The gale still runs beyond the bay. Only Paul hears Liranan call the rescue a gift.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the two accounts", "hash": "#fionavar-voices?item=gift" }
+          ]
+        },
+        {
+          "id": "swim/shore",
+          "place": "The beach",
+          "label": "Five waiting",
+          "locator": "Ch. 6 · reunion",
+          "note": "Cavall comes out of the water beside the man carrying Arthur. Jennifer steps forward alone.",
+          "refs": [0]
+        }
+      ]
+    }
+  ],
+  "sources": ["https://brightweavings.com/darkestroad/", "https://brightweavings.com/thompson/"]
+}

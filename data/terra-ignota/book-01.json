@@ -1,0 +1,116 @@
+{
+  "title": "Too Like the Lightning",
+  "sources": [
+    "https://reactormag.com/excerpts-ada-palmer-too-like-the-lightning-chapters-1-and-2/",
+    "https://reactormag.com/excerpts-ada-palmer-too-like-the-lightning-chapter-3/",
+    "https://www.worldswithoutend.com/novel.asp?id=18590"
+  ],
+  "limits": "The authorized chapters establish the opening journeys. Their order on the page leaves the order of landings open. Neither visitor makes Canner an eyewitness to the drawing’s transformation.",
+  "routes": [
+    {
+      "name": "Carlyle Foster",
+      "major": true,
+      "refs": [0, 2],
+      "note": "Chapter 2 · A private approach beneath the front bridge.",
+      "stops": ["Service stairs", "Flower trench", "Thisbe’s door", "Thisbe’s table"],
+      "visits": [
+        {
+          "id": "carlyle/stairs",
+          "place": "Service stairs",
+          "label": "The private approach",
+          "locator": "Chapter 2 · 23 March 2454",
+          "note": "Carlyle Foster lands by the maintenance steps. We have the morning of the visit, but no order for the two arrivals.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "carlyle/trench",
+          "place": "Flower trench",
+          "label": "Beneath the bridge",
+          "locator": "Chapter 2 · descent through the trench",
+          "note": "Birds feed among wildflowers and seed grasses on the way to Thisbe’s door.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "carlyle/door",
+          "place": "Thisbe’s door",
+          "label": "A confidence",
+          "locator": "Chapter 2 · at the lower door",
+          "note": "The lower approach leads Carlyle into the part of the house where Thisbe has raised Bridger in secret.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "carlyle/vial",
+          "place": "Thisbe’s table",
+          "label": "From paper to glass",
+          "locator": "Chapter 2 · the fallen soldier and the drawing",
+          "note": "Canner says Carlyle sees a drawing turn to medicine in a glass vial at Bridger’s touch. Canner himself has yet to come downstairs.",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Whose eyes saw the change?", "hash": "#terra-ignota-witnesses?item=vial" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Martin Guildbreaker",
+      "major": true,
+      "refs": [1],
+      "note": "Chapter 3 · The investigator called Martin is also named Mycroft.",
+      "stops": ["Front entrance", "Mukta hall", "Delivery bin"],
+      "visits": [
+        {
+          "id": "martin/warrant",
+          "place": "Front entrance",
+          "label": "The warrant",
+          "locator": "Chapter 3 · intercom",
+          "note": "Guildbreaker invokes Romanova’s authority over the infrastructure of the Humanist home.",
+          "refs": [1]
+        },
+        {
+          "id": "martin/mukta",
+          "place": "Mukta hall",
+          "label": "A projection for guests",
+          "locator": "Chapter 3 · Ockham’s demonstration",
+          "note": "Ockham points out three systems of traffic. Gold marks his own, blue the Utopians and red the emergency network.",
+          "refs": [1]
+        },
+        {
+          "id": "martin/scan",
+          "place": "Delivery bin",
+          "label": "Another piece of paper",
+          "locator": "Chapter 3 · Seven-Ten list",
+          "note": "Martin scans the list found in the bin and studies its folds. He is still here when Canner calls from over the Pacific.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "Mycroft Canner",
+      "major": true,
+      "refs": [1, 0],
+      "note": "Chapters 3 and 2 · The voice telling both stories hears the call from upstairs.",
+      "stops": ["Delivery bin", "Thisbe’s table"],
+      "visits": [
+        {
+          "id": "canner/cry",
+          "place": "Delivery bin",
+          "label": "One call, two paths",
+          "locator": "Chapter 3 · reconstruction of the paper",
+          "note": "While Martin studies the creases, Canner hears a cry through his earpiece and up the stairs. Read alongside chapter 2, the cry puts Canner beside the wrong piece of paper to see the change.",
+          "refs": [1, 0],
+          "links": [
+            { "label": "Compare the two Mycrofts", "hash": "#terra-ignota-witnesses?item=cry" }
+          ]
+        },
+        {
+          "id": "canner/late",
+          "place": "Thisbe’s table",
+          "label": "Too late for the change",
+          "locator": "Chapter 2 · Canner comes down",
+          "note": "Canner reaches the room after the call for help. Even the people who called cannot give him Carlyle’s exact words.",
+          "refs": [1, 0]
+        }
+      ]
+    }
+  ]
+}

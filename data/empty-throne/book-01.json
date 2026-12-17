@@ -1,0 +1,53 @@
+{
+  "title": "Those Above",
+  "sources": [
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT11",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT17",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT18",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT19",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT20",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT21",
+    "https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT22"
+  ],
+  "limits": "Hodder UK preview, prologue and chapter 1. PT numbers identify digital leaves. Bas predicts settlement. Only the refusal takes place here.",
+  "routes": [
+    {
+      "name": "Bas and Hamilcar",
+      "time": "Chapter 1 · Late summer",
+      "note": "Isaac keeps command in camp. The others ride south, but Bas cannot secure Mykhailo’s agreement.",
+      "stops": ["Western Army camp", "South road", "Plain between camps"],
+      "visits": [
+        {
+          "id": "bas/camp",
+          "place": "Western Army camp",
+          "label": "Isaac holds command",
+          "locator": "Those Above · 1 · PT11, PT17",
+          "note": "Bas stands at the centre of the Western Army’s temporary city. He leaves Isaac in charge.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "bas/south",
+          "place": "South road",
+          "label": "A ride to the parley",
+          "locator": "Those Above · 1 · PT18",
+          "note": "Hamilcar rides with Bas to the meeting between camps.",
+          "refs": [2]
+        },
+        {
+          "id": "bas/parley",
+          "place": "Plain between camps",
+          "label": "Terms refused",
+          "locator": "Those Above · 1 · PT19, PT20, PT21, PT22",
+          "note": "Mykhailo recalls moving freely between the Salt Flats and the Pau. He rejects Bas’s terms. Bas expects settlers even after a defeat.",
+          "refs": [3, 4, 5, 6],
+          "links": [
+            { "label": "Hear Bas’s forecast", "hash": "#empty-throne-claims?item=settlers" },
+            { "label": "The parley in sequence", "hash": "#empty-throne-timeline?event=refusal" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [0, 1, 2, 3, 4, 5, 6]
+    }
+  ]
+}

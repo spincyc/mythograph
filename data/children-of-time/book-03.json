@@ -1,0 +1,73 @@
+{
+  "title": "Children of Memory",
+  "limits": "The opening fixes the toast before arrival. The crash and the explanation of Liff’s origin come from Tchaikovsky’s recap, which compresses that interval.",
+  "sources": [
+    "https://bingebooks.com/book/children-of-memory",
+    "https://www.panmacmillan.com/blogs/science-fiction-and-fantasy/children-of-time-recap"
+  ],
+  "routes": [
+    {
+      "name": "Enkidu",
+      "major": true,
+      "stops": ["Enkidu", "Imir orbit"],
+      "visits": [
+        {
+          "id": "enkidu/toast",
+          "place": "Enkidu",
+          "label": "A toast to Imir",
+          "locator": "Opening · Holt remembers the naming",
+          "note": "Holt names the distant planet over drinks in Command. The crew return to their beds for the last stretch of the flight.",
+          "refs": [0],
+          "links": [
+            { "label": "When we learn it", "hash": "#children-of-time-timeline?event=toast" }
+          ]
+        },
+        {
+          "id": "enkidu/orbit",
+          "place": "Imir orbit",
+          "label": "Enkidu in orbit",
+          "locator": "Opening · Olf’s damage report",
+          "note": "Centuries have passed since the toast. For Holt they have taken barely a moment. Despite the damage the ship reaches stable orbit.",
+          "refs": [0],
+          "links": [
+            { "label": "When we learn it", "hash": "#children-of-time-timeline?event=orbit" }
+          ]
+        }
+      ],
+      "note": "The crew name their destination before the final stretch of cold sleep.",
+      "refs": [0]
+    },
+    {
+      "name": "The shuttles",
+      "major": true,
+      "stops": ["Imir orbit", "Imir"],
+      "visits": [
+        {
+          "id": "shuttles/orbit",
+          "place": "Imir orbit",
+          "label": "Enkidu in orbit",
+          "locator": "Opening · Olf’s damage report",
+          "note": "Centuries have passed since the toast. For Holt they have taken barely a moment. Despite the damage the ship reaches stable orbit.",
+          "refs": [0],
+          "links": [
+            { "label": "When we learn it", "hash": "#children-of-time-timeline?event=orbit" }
+          ]
+        },
+        {
+          "id": "shuttles/crash",
+          "place": "Imir",
+          "label": "The shuttles crash",
+          "locator": "Recap · Memory, correction after the escape",
+          "note": "Only after her release does Miranda learn what happened before any village could be founded. The machine drew possible lives from the passengers’ minds.",
+          "refs": [1],
+          "links": [
+            { "label": "When we learn it", "hash": "#children-of-time-timeline?event=crash" },
+            { "label": "What gets through", "hash": "#children-of-time-thresholds?item=crash" }
+          ]
+        }
+      ],
+      "note": "Tchaikovsky’s closing correction gives the descent a very different end from the one first reported.",
+      "refs": [0, 1]
+    }
+  ]
+}

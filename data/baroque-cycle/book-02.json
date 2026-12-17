@@ -1,0 +1,47 @@
+{
+  "title": "The Confusion",
+  "sources": ["https://spl.overdrive.com/media/55200"],
+  "limits": "Book 5. Eliza tells where the papers were stolen and where they entered the post. The place between them belongs to a separate letter.",
+  "routes": [
+    {
+      "name": "Bob’s letter and Eliza’s account",
+      "time": "September 1689",
+      "note": "Dundalk lies between the two towns Eliza names. The date on Bob’s letter belongs to Dundalk.",
+      "refs": [0],
+      "stops": ["Dundalk", "Dublin", "Belfast"],
+      "visits": [
+        {
+          "id": "letters/dundalk",
+          "place": "Dundalk",
+          "label": "Bob dictates",
+          "locator": "Book 5 · Dundalk, 6 September 1689",
+          "note": "The Juncto opens here. The reader has already met Jack in October on the Barbary Coast.",
+          "refs": [0],
+          "links": [
+            { "label": "The earlier opening", "hash": "#baroque-cycle-timeline?event=dundalk" }
+          ]
+        },
+        {
+          "id": "letters/dublin",
+          "place": "Dublin",
+          "label": "Theft",
+          "locator": "Book 5 · Dunkerque, Eliza’s account",
+          "note": "Eliza places the theft of d’Avaux’s papers in Dublin. Her report leaves their path north open.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "letters/belfast",
+          "place": "Belfast",
+          "label": "Into the post",
+          "locator": "Book 5 · Dunkerque, Eliza’s account",
+          "note": "Eliza names Belfast as the place of posting. Bob dictated his own letter in Dundalk.",
+          "refs": [0],
+          "links": [
+            { "label": "The two books", "hash": "#baroque-cycle-reckoning?item=alternation" }
+          ]
+        }
+      ]
+    }
+  ]
+}

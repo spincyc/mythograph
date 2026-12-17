@@ -1,0 +1,260 @@
+{
+  "chart": "timeline",
+  "note": "Read across in the order of the telling. Read up from earlier to later dates. A fall means a turn back in time. The gaps count steps between selected dates, so a month can take as much room as a generation. In Charlestown the first dates belong to clues in a conversation.",
+  "sources": [
+    "https://www.everand.com/book/163585877/Quicksilver-The-Baroque-Cycle-1",
+    "https://www.everand.com/book/234800812/The-Baroque-Cycle-Quicksilver-The-Confusion-and-The-System-of-the-World",
+    "https://www.everand.com/book/163631936/The-Confusion-Volume-Two-of-The-Baroque-Cycle",
+    "https://spl.overdrive.com/media/55200",
+    "https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle"
+  ],
+  "archetype": "warp",
+  "cartouche": [290, 36],
+  "calendar": "From Ben’s clues to Daniel’s coach",
+  "warp": {
+    "mode": "narrative",
+    "readingScale": {
+      "unit": "reading order",
+      "segments": [
+        { "id": "quicksilver", "t0": 0.5, "t1": 5.5, "weight": 5, "mode": "linear" },
+        { "id": "the-confusion", "t0": 5.5, "t1": 7.5, "weight": 2, "mode": "linear" },
+        { "id": "the-system-of-the-world", "t0": 7.5, "t1": 10.5, "weight": 3, "mode": "linear" }
+      ]
+    },
+    "storyScale": {
+      "unit": "date order",
+      "segments": [
+        { "id": "dates", "t0": 0.5, "t1": 10.5, "weight": 1, "mode": "linear" }
+      ]
+    },
+    "storyTicks": [
+      { "t": 1, "label": "1648", "segment": "dates", "major": true },
+      { "t": 2, "label": "1649", "segment": "dates", "major": true },
+      { "t": 3, "label": "1654", "segment": "dates", "major": true },
+      { "t": 4, "label": "1655", "segment": "dates", "major": true },
+      { "t": 5, "label": "6 Sep 1689", "segment": "dates", "major": true },
+      { "t": 6, "label": "Oct 1689", "segment": "dates", "major": true },
+      { "t": 7, "label": "12 Oct 1713", "segment": "dates", "major": true },
+      { "t": 8, "label": "15 Jan 1714", "segment": "dates", "major": true },
+      { "t": 9, "label": "16 Jan 1714", "segment": "dates", "major": true },
+      { "t": 10, "label": "27 Jan 1714", "segment": "dates", "major": true }
+    ],
+    "storyLabel": "Later dates above"
+  },
+  "axis": {
+    "label": "Reading order · one step per date",
+    "ticks": [
+      { "t": 3, "label": "The year Ben wants", "segment": "quicksilver", "major": true },
+      { "t": 6.5, "label": "September follows October", "segment": "the-confusion", "major": true },
+      { "t": 9, "label": "The coach to Woodstock", "segment": "the-system-of-the-world", "major": true }
+    ]
+  },
+  "eras": [
+    { "id": "quicksilver", "segment": "quicksilver", "label": "Quicksilver", "kind": "era", "t0": 0.5, "t1": 5.5 },
+    {
+      "id": "the-confusion",
+      "segment": "the-confusion",
+      "label": "The Confusion",
+      "kind": "era",
+      "t0": 5.5,
+      "t1": 7.5
+    },
+    {
+      "id": "the-system-of-the-world",
+      "segment": "the-system-of-the-world",
+      "label": "The System of the World",
+      "kind": "era",
+      "t0": 7.5,
+      "t1": 10.5
+    }
+  ],
+  "tracks": [
+    { "id": "quicksilver", "label": "Book 1 · Charlestown", "kind": "thread", "tint": "#83512b" },
+    { "id": "the-confusion", "label": "Books 4 and 5", "kind": "thread", "tint": "#a13336" },
+    { "id": "the-system-of-the-world", "label": "Book 6 · The coach", "kind": "thread", "tint": "#136766" }
+  ],
+  "events": [
+    {
+      "id": "boston",
+      "name": "Boston · 10:33:52 am",
+      "date": "12 Oct 1713",
+      "t": 7,
+      "order": 1,
+      "segment": "dates",
+      "orderSegment": "quicksilver",
+      "track": "quicksilver",
+      "major": true,
+      "books": ["Quicksilver"],
+      "locator": "Book 1 · Boston Common, opening",
+      "refs": [0],
+      "note": "Enoch reaches the gathering at a time precise to the second. After the ferry, the boys’ apple fight puts him in mind of Grantham."
+    },
+    {
+      "id": "peace",
+      "name": "Ben dates the peace",
+      "date": "1648",
+      "t": 1,
+      "order": 2,
+      "segment": "dates",
+      "orderSegment": "quicksilver",
+      "track": "quicksilver",
+      "major": true,
+      "books": ["Quicksilver"],
+      "locator": "Book 1 · Charlestown, Clarke’s letters",
+      "refs": [1],
+      "note": "Enoch recalls when letters could reach him again in Leipzig. Ben dates the Peace of Westphalia."
+    },
+    {
+      "id": "king",
+      "name": "Godfrey dates the axe",
+      "date": "1649",
+      "t": 2,
+      "order": 3,
+      "segment": "dates",
+      "orderSegment": "quicksilver",
+      "track": "quicksilver",
+      "major": true,
+      "books": ["Quicksilver"],
+      "locator": "Book 1 · Charlestown, the king’s death",
+      "refs": [1],
+      "note": "Godfrey supplies the English date. Clarke had been writing for years, so Ben puts Enoch’s visit in the middle of the next decade."
+    },
+    {
+      "id": "coronation",
+      "name": "A French coronation",
+      "date": "1654",
+      "t": 3,
+      "order": 4,
+      "segment": "dates",
+      "orderSegment": "quicksilver",
+      "track": "quicksilver",
+      "major": true,
+      "books": ["Quicksilver"],
+      "locator": "Book 1 · Charlestown, the detour to Paris",
+      "refs": [1],
+      "note": "Enoch remembers going to see Louis XIV crowned. The year he gives the boys dates the coronation. They still want the year of the visit."
+    },
+    {
+      "id": "grantham",
+      "name": "Clarke’s yard",
+      "date": "1655",
+      "t": 4,
+      "order": 5,
+      "segment": "dates",
+      "orderSegment": "quicksilver",
+      "track": "quicksilver",
+      "major": true,
+      "books": ["Quicksilver"],
+      "locator": "Book 1 · end of Charlestown and heading 1655",
+      "refs": [1],
+      "note": "Enoch is about to date the start of a pendulum clock. The heading finishes his sentence. The scene shifts to England and a ride to Grantham in the dark."
+    },
+    {
+      "id": "jack",
+      "name": "Jack wakes",
+      "date": "Oct 1689",
+      "t": 6,
+      "order": 6,
+      "segment": "dates",
+      "orderSegment": "the-confusion",
+      "track": "the-confusion",
+      "major": true,
+      "books": ["The Confusion"],
+      "locator": "Book 4 · Bonanza, Barbary Coast",
+      "refs": [2],
+      "note": "Jack wakes on sand beneath a hull. He has lost his grip on the passage of time. The heading gives a month."
+    },
+    {
+      "id": "dundalk",
+      "name": "Bob dictates",
+      "date": "6 Sep 1689",
+      "t": 5,
+      "order": 7,
+      "segment": "dates",
+      "orderSegment": "the-confusion",
+      "track": "the-confusion",
+      "major": true,
+      "books": ["The Confusion"],
+      "locator": "Book 5 · The Juncto, Dundalk",
+      "refs": [3],
+      "note": "The second opening takes the reader back to September. Bob dictates in Dundalk. When Eliza says Belfast, she means the place from which the stolen papers were posted."
+    },
+    {
+      "id": "moor",
+      "name": "A coach in the wind",
+      "date": "15 Jan 1714",
+      "t": 8,
+      "order": 8,
+      "segment": "dates",
+      "orderSegment": "the-system-of-the-world",
+      "track": "the-system-of-the-world",
+      "major": true,
+      "books": ["The System of the World"],
+      "locator": "Book 6 · Dartmoor, opening",
+      "refs": [4],
+      "note": "Lostwithiel, Newcomen and a third traveller stand in a fierce wind. There is a coach in sight."
+    },
+    {
+      "id": "pickup",
+      "name": "Before cockcrow",
+      "date": "16 Jan 1714",
+      "t": 9,
+      "order": 9,
+      "segment": "dates",
+      "orderSegment": "the-system-of-the-world",
+      "track": "the-system-of-the-world",
+      "major": true,
+      "books": ["The System of the World"],
+      "locator": "Book 6 · Southern England, first paragraph",
+      "refs": [4],
+      "note": "Under a heading for late January, the narrator remembers the morning when Threader collected Daniel at the Saracen’s Head."
+    },
+    {
+      "id": "woodstock",
+      "name": "The turn to Woodstock",
+      "date": "27 Jan 1714",
+      "t": 10,
+      "order": 10,
+      "segment": "dates",
+      "orderSegment": "the-system-of-the-world",
+      "track": "the-system-of-the-world",
+      "major": true,
+      "books": ["The System of the World"],
+      "locator": "Book 6 · Southern England, the forest",
+      "refs": [4],
+      "note": "Daniel has seen Threader exchanging slips of paper. Now, near the walls of an unfinished palace, he imagines how wool could pay a London rent."
+    }
+  ],
+  "annotations": [
+    {
+      "at": [398, 163],
+      "width": 314,
+      "title": "Book 1 · Two clocks",
+      "text": "Boston gives the second. At Grantham the year takes a conversation. Enoch starts to date Huygens’s pendulum clock and the heading completes his sentence."
+    },
+    {
+      "at": [481, 361],
+      "width": 225,
+      "title": "The boys’ arithmetic",
+      "text": "Letters can get through again. Then Clarke writes for years. Ben’s answer is a range, the middle of the 1650s."
+    },
+    {
+      "at": [811, 732],
+      "width": 310,
+      "title": "Books 4 and 5 · The first switch",
+      "text": "Nine parts of Bonanza alternate with eight of The Juncto. Both cover 1689–1702. The first switch takes us back from Jack’s beach to Bob’s dictation."
+    },
+    {
+      "at": [1092, 546],
+      "width": 233,
+      "title": "Book 6 · Under one heading",
+      "text": "The narrator takes up the journey in late January and looks back to the pickup on the 16th. By the 27th the coach has reached Woodstock."
+    }
+  ],
+  "chronology": {
+    "basis": "Boston opens in 1713. Ben and Godfrey supply 1648 and 1649 before the heading gives 1655. In the next volume October comes first in print, followed by a letter dictated in September.",
+    "uncertainty": "Ranks give the order of selected dates. Jack’s heading leaves the day in October open. Ben’s guess reaches only the middle of the 1650s.",
+    "travel": "The curve follows the telling. The Barbary Coast and Dundalk open separate books.",
+    "refs": [0, 1, 2, 3, 4]
+  }
+}

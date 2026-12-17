@@ -1,0 +1,67 @@
+{
+  "title": "The Veiled Throne",
+  "sources": [
+    "https://www.simonandschuster.com/books/The-Veiled-Throne/Ken-Liu/The-Dandelion-Dynasty/9781481424349",
+    "https://kenliu.name/blog/book/the-veiled-throne/",
+    "https://dandelion-dynasty.com/books/the-veiled-throne"
+  ],
+  "limits": "Taten belongs to an earlier night than the expedition. Théra’s endpoints are regions. The meeting with a lone city-ship in chapter 7 precedes the Belt Current episodes.",
+  "routes": [
+    {
+      "name": "Théra",
+      "note": "After ceding the throne she leads an expedition across the Wall. The opening in the storms stands for an opportunity to pass.",
+      "visits": [
+        {
+          "id": "thera/departure",
+          "place": "Dara",
+          "label": "A throne yielded",
+          "locator": "Liu’s synopsis · Théra’s expedition",
+          "refs": [1],
+          "note": "Théra gives up the throne before she sets out across the ocean.",
+          "links": []
+        },
+        {
+          "id": "thera/east",
+          "place": "Ukyu-Gondé",
+          "label": "Beyond the storms",
+          "locator": "Liu’s synopsis · expedition, guide chs. 7 and 11–14",
+          "refs": [1, 2],
+          "note": "The guide places a lone city-ship beyond the Wall in month five. The Belt Current follows in month six. The arrow gives no landing port.",
+          "links": [
+            { "label": "See the earlier night in Taten", "hash": "#dandelion-dynasty-timeline?event=taten" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Dara", "Ukyu-Gondé"],
+      "refs": [1, 2]
+    },
+    {
+      "name": "Goztan",
+      "note": "One night at Taten takes Goztan close to a fleet that has given the city a new way to date its past.",
+      "visits": [
+        {
+          "id": "goztan/taten",
+          "place": "Taten",
+          "label": "Twelve years",
+          "locator": "Ch. 1 · A Night Run",
+          "refs": [0],
+          "note": "The dateline counts from the arrival of city-ships. The same night falls in the first year of Four Placid Seas in Pan.",
+          "links": []
+        },
+        {
+          "id": "goztan/cove",
+          "place": "Victory Cove",
+          "label": "A fleet at anchor",
+          "locator": "Ch. 1 · Goztan approaches the cove",
+          "refs": [0],
+          "note": "On her run Goztan sees the old hulls that still blot out the stars. The coast here is enlarged to separate the city and the anchorage.",
+          "links": []
+        }
+      ],
+      "major": true,
+      "stops": ["Taten", "Victory Cove"],
+      "refs": [0]
+    }
+  ]
+}

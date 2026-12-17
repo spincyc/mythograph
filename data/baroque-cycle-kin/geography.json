@@ -1,0 +1,285 @@
+{
+  "chart": "genealogy",
+  "note": "The two halves compare families. On the left a lesson crosses from one family to another. On the right a marriage gives Eliza a title. Follow the line down to the stolen child to see who the father is. The right half follows a plot summary. The rows show descent within each family and give no ages.",
+  "sources": [
+    "https://www.everand.com/book/234800812/The-Baroque-Cycle-Quicksilver-The-Confusion-and-The-System-of-the-World",
+    "https://en.wikipedia.org/wiki/The_Confusion",
+    "https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle"
+  ],
+  "cartouche": [700, 47],
+  "houses": [
+    { "id": "water", "name": "Waterhouse", "color": "#204e68" },
+    { "id": "comstock", "name": "Comstock", "color": "#276654" },
+    { "id": "arc", "name": "Arcachon", "color": "#8a3637" },
+    { "id": "ross", "name": "Rossignol", "color": "#69487b" }
+  ],
+  "bands": [
+    { "id": "row-0", "label": "Fathers", "left": 24, "right": 1376, "top": 223, "bottom": 365, "kind": "generation" },
+    {
+      "id": "row-1",
+      "label": "Lessons and vows",
+      "left": 24,
+      "right": 1376,
+      "top": 415,
+      "bottom": 557,
+      "kind": "generation"
+    },
+    {
+      "id": "row-2",
+      "label": "Children",
+      "left": 24,
+      "right": 1376,
+      "top": 607,
+      "bottom": 749,
+      "kind": "generation"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "drake",
+      "name": "Drake Waterhouse",
+      "epithet": "A single day on the road",
+      "house": "water",
+      "locator": "Book 6 · Southern England, the ride from York",
+      "refs": [2],
+      "note": "Daniel thinks of his father riding from York to London in a day with a sack of money. The tale makes Threader’s pace seem slower still.",
+      "solid": false,
+      "w": 214,
+      "h": 64,
+      "size": 17,
+      "major": true,
+      "at": [175, 294],
+      "generation": 0
+    },
+    {
+      "id": "daniel",
+      "name": "Daniel Waterhouse",
+      "epithet": "Godfrey’s father · Charles’s tutor",
+      "house": "water",
+      "locator": "Book 6 · Dartmoor, Daniel addresses the Stannary Court and Book 1 · Charlestown, the apple fight",
+      "refs": [0, 2],
+      "note": "In Charlestown Ben identifies Daniel’s son. On Dartmoor Daniel tells how he taught another boy to experiment with gases. That boy passed the lesson on to his own son.",
+      "solid": true,
+      "w": 214,
+      "h": 64,
+      "size": 17,
+      "major": true,
+      "at": [175, 486],
+      "generation": 1
+    },
+    {
+      "id": "charles",
+      "name": "Charles Comstock",
+      "epithet": "Pupil at Epsom",
+      "house": "comstock",
+      "locator": "Book 6 · Dartmoor, Daniel addresses the Stannary Court",
+      "refs": [2],
+      "note": "Charles learns from Daniel at Epsom during the plague. Daniel says he later saw Charles teach the same lesson to Will on a farm in Connecticut.",
+      "solid": false,
+      "w": 214,
+      "h": 64,
+      "size": 17,
+      "major": true,
+      "at": [515, 486],
+      "generation": 1
+    },
+    {
+      "id": "godfrey",
+      "name": "Godfrey Waterhouse",
+      "epithet": "One of the apple fighters",
+      "house": "water",
+      "locator": "Book 1 · Charlestown, the apple fight",
+      "refs": [0],
+      "note": "Ben has led Enoch to Daniel’s son. Godfrey supplies 1649 when Enoch mentions the beheading of the king.",
+      "solid": false,
+      "w": 214,
+      "h": 64,
+      "size": 17,
+      "major": true,
+      "at": [175, 678],
+      "generation": 2
+    },
+    {
+      "id": "will",
+      "name": "Will Comstock",
+      "epithet": "Earl of Lostwithiel",
+      "house": "comstock",
+      "locator": "Book 6 · Dartmoor, Daniel addresses the Stannary Court",
+      "refs": [2],
+      "note": "Will brings Newcomen before the men on the moor. Daniel describes the engine as the fruit of a lesson which Will’s father had learned from him.",
+      "solid": true,
+      "w": 214,
+      "h": 64,
+      "size": 17,
+      "major": true,
+      "at": [515, 678],
+      "generation": 2
+    },
+    {
+      "id": "elder",
+      "name": "The elder duke",
+      "epithet": "Duc d’Arcachon",
+      "house": "arc",
+      "locator": "Book 5 · The Juncto, plot synopsis",
+      "refs": [1],
+      "note": "The synopsis identifies the duke who enslaved Eliza as the father of her future husband. Jack confronts the elder duke in Cairo.",
+      "solid": false,
+      "w": 164,
+      "h": 64,
+      "size": 17,
+      "major": true,
+      "at": [819, 294],
+      "generation": 0
+    },
+    {
+      "id": "etienne",
+      "name": "Étienne",
+      "epithet": "The duke’s son",
+      "house": "arc",
+      "locator": "Book 5 · The Juncto, plot synopsis",
+      "refs": [1],
+      "note": "Étienne marries Eliza. The synopsis gives the abducted child a different father.",
+      "solid": false,
+      "w": 164,
+      "h": 64,
+      "size": 17,
+      "major": true,
+      "at": [819, 486],
+      "generation": 1
+    },
+    {
+      "id": "eliza",
+      "name": "Eliza",
+      "epithet": "Duchess d’Arcachon",
+      "house": "arc",
+      "locator": "Book 5 · The Juncto, plot synopsis",
+      "refs": [1],
+      "note": "Eliza marries the son of the man who enslaved her. Her child by Rossignol is later taken to put pressure on her.",
+      "solid": true,
+      "w": 164,
+      "h": 64,
+      "size": 17,
+      "major": true,
+      "at": [1047, 486],
+      "generation": 1
+    },
+    {
+      "id": "rossignol",
+      "name": "Rossignol",
+      "epithet": "Eliza’s earlier lover",
+      "house": "ross",
+      "locator": "Book 5 · The Juncto, plot synopsis",
+      "refs": [1],
+      "note": "The synopsis names Rossignol as the father of the child taken after Eliza’s marriage.",
+      "solid": false,
+      "w": 164,
+      "h": 64,
+      "size": 17,
+      "major": true,
+      "at": [1275, 486],
+      "generation": 1
+    },
+    {
+      "id": "child",
+      "name": "The stolen child",
+      "epithet": "Taken after the wedding",
+      "house": "ross",
+      "locator": "Book 5 · The Juncto, plot synopsis",
+      "refs": [1],
+      "note": "Hacklheber has the child taken. Eliza fights back through her financial dealings. The timing of the abduction can make the child seem to belong to the marriage.",
+      "solid": true,
+      "w": 164,
+      "h": 64,
+      "size": 17,
+      "major": true,
+      "at": [1161, 678],
+      "generation": 2
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["etienne", "eliza"],
+      "kind": "marriage",
+      "note": "Book 5 synopsis · Marriage makes Eliza duchess.",
+      "at": [933, 486]
+    },
+    {
+      "partners": ["eliza", "rossignol"],
+      "children": ["child"],
+      "kind": "liaison",
+      "note": "Book 5 synopsis · The abducted child belongs to the earlier liaison.",
+      "at": [1161, 486],
+      "busY": 582
+    }
+  ],
+  "edges": [
+    {
+      "from": "drake",
+      "to": "daniel",
+      "kind": "parent",
+      "note": "Book 6 · Southern England. Daniel remembers his father’s speed."
+    },
+    {
+      "from": "daniel",
+      "to": "godfrey",
+      "kind": "parent",
+      "note": "Book 1 · Charlestown. Ben identifies Godfrey as Daniel’s son."
+    },
+    {
+      "from": "daniel",
+      "to": "charles",
+      "kind": "bond",
+      "label": "Tutor",
+      "dotted": true,
+      "pinLabel": true,
+      "note": "Book 6 · Dartmoor. Daniel taught Charles during the plague."
+    },
+    {
+      "from": "charles",
+      "to": "will",
+      "kind": "parent",
+      "note": "Book 6 · Dartmoor. Charles passed the lesson on to his son Will."
+    },
+    {
+      "from": "elder",
+      "to": "etienne",
+      "kind": "parent",
+      "note": "Book 5 synopsis · Étienne is the son of the man Jack confronts."
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "The lesson",
+      "refs": [0, 2],
+      "locator": "Book 1 · Charlestown, the apple fight and Book 6 · Dartmoor, Daniel addresses the Stannary Court",
+      "note": "From Daniel to Charles by teaching, then from Charles to Will by both teaching and descent.",
+      "marks": [
+        { "at": [337, 146], "text": "Who taught the son?", "size": 31, "italic": false },
+        { "at": [337, 181], "text": "Charlestown and Dartmoor", "size": 19, "italic": true },
+        { "path": "M49 209 L641 209", "weight": 2, "stroke": "trim" },
+        { "at": [470, 283], "text": "Daniel taught Charles", "size": 21, "italic": false },
+        { "at": [470, 315], "text": "at Epsom during the plague.", "size": 18, "italic": true },
+        { "at": [181, 781], "text": "Godfrey supplies 1649.", "size": 19, "italic": false },
+        { "at": [494, 781], "text": "Will knows the experiment.", "size": 19, "italic": false },
+        { "at": [337, 841], "text": "The lesson leaves one family and enters another.", "size": 23, "italic": true }
+      ]
+    },
+    {
+      "name": "The title",
+      "refs": [1],
+      "locator": "Book 5 · The Juncto, plot synopsis",
+      "note": "The plot synopsis distinguishes the marriage from the parentage of the child.",
+      "marks": [
+        { "at": [1044, 146], "text": "Whose child was taken?", "size": 31, "italic": false },
+        { "at": [1044, 181], "text": "The Juncto · from the synopsis", "size": 19, "italic": true },
+        { "path": "M735 209 L1355 209", "weight": 2, "stroke": "trim" },
+        { "at": [1145, 284], "text": "Two men bear the title.", "size": 21, "italic": false },
+        { "at": [1145, 315], "text": "Eliza marries the younger.", "size": 18, "italic": true },
+        { "at": [831, 662], "text": "The marriage", "size": 21, "italic": false },
+        { "at": [831, 692], "text": "makes Eliza duchess.", "size": 18, "italic": true },
+        { "at": [1044, 780], "text": "The abduction follows the wedding.", "size": 21, "italic": false },
+        { "at": [1044, 841], "text": "The child comes from an earlier liaison.", "size": 23, "italic": true }
+      ]
+    }
+  ]
+}

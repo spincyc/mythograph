@@ -1,0 +1,104 @@
+{
+  "title": "Children of Time",
+  "limits": "Kern’s forecast concerns the monkeys alone. The preface to Children of Memory confirms the second infection. Whether the humans consented remains open.",
+  "sources": [
+    "https://bingebooks.com/book/children-of-time",
+    "https://bingebooks.com/book/children-of-memory",
+    "https://www.panmacmillan.com/blogs/science-fiction-and-fantasy/children-of-time-recap"
+  ],
+  "routes": [
+    {
+      "name": "The Barrel",
+      "major": true,
+      "stops": ["Brin 2", "Barrel burns"],
+      "visits": [
+        {
+          "id": "barrel/forecast",
+          "place": "Brin 2",
+          "label": "Kern’s forecast",
+          "locator": "Opening · Brin 2, Sentry Pod",
+          "note": "Kern counts on the biotechs’ estimate of thirty or forty monkey generations before contact. It depends on their safe arrival.",
+          "refs": [0],
+          "links": [
+            { "label": "When we learn it", "hash": "#children-of-time-timeline?event=forecast" }
+          ]
+        },
+        {
+          "id": "barrel/barrel",
+          "place": "Barrel burns",
+          "label": "The Barrel burns",
+          "locator": "Opening · Kern watches the Barrel",
+          "note": "The blast at Brin 2 has thrown the Barrel off course. Its passengers die in the atmosphere.",
+          "refs": [0],
+          "links": [
+            { "label": "When we learn it", "hash": "#children-of-time-timeline?event=barrel" },
+            { "label": "What gets through", "hash": "#children-of-time-thresholds?item=barrel" }
+          ]
+        }
+      ],
+      "note": "Kern watches from the Sentry Pod. The primates’ trail ends in the atmosphere.",
+      "refs": [0]
+    },
+    {
+      "name": "The Flask",
+      "major": true,
+      "stops": ["Brin 2", "Kern’s World"],
+      "visits": [
+        {
+          "id": "flask/forecast",
+          "place": "Brin 2",
+          "label": "A companion cargo",
+          "locator": "Opening · Brin 2, Sentry Pod",
+          "note": "Kern intended the Flask to accelerate the development of the passengers in the Barrel.",
+          "refs": [0],
+          "links": [
+            { "label": "When we learn it", "hash": "#children-of-time-timeline?event=forecast" }
+          ]
+        },
+        {
+          "id": "flask/flask",
+          "place": "Kern’s World",
+          "label": "The Flask survives",
+          "locator": "Opening · Kern locates the Flask",
+          "note": "The smaller canister takes a gentler path. Its virus reaches the surface where the monkeys should have landed.",
+          "refs": [0],
+          "links": [
+            { "label": "When we learn it", "hash": "#children-of-time-timeline?event=flask" },
+            { "label": "What gets through", "hash": "#children-of-time-thresholds?item=flask" }
+          ]
+        }
+      ],
+      "note": "The second container carries the virus that will change generations of spiders.",
+      "refs": [0]
+    },
+    {
+      "name": "Gilgamesh",
+      "major": true,
+      "stops": ["Earth", "Kern’s World"],
+      "visits": [
+        {
+          "id": "gilgamesh/waking",
+          "place": "Earth",
+          "label": "Old charts",
+          "locator": "Recap · opening and Time, the ark voyage",
+          "note": "The last humans inherit charts made by the terraformers. Mason and Lain wake intermittently during the voyage.",
+          "refs": [2]
+        },
+        {
+          "id": "gilgamesh/empathy",
+          "place": "Kern’s World",
+          "label": "Humans see equals",
+          "locator": "Memory · preface, infection aboard Gilgamesh",
+          "note": "The Portiids give the humans a version of the same virus. The newcomers can now recognise other minds in spider bodies. Their consent remains uncertain.",
+          "refs": [1],
+          "links": [
+            { "label": "When we learn it", "hash": "#children-of-time-timeline?event=empathy" },
+            { "label": "What gets through", "hash": "#children-of-time-thresholds?item=empathy" }
+          ]
+        }
+      ],
+      "note": "The ark follows old charts from Earth. Its passengers become the next recipients of the virus.",
+      "refs": [1, 2]
+    }
+  ]
+}

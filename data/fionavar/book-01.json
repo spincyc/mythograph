@@ -1,0 +1,62 @@
+{
+  "title": "The Summer Tree",
+  "limits": "The chapter 8 excerpt ends at dawn after Paul’s second night. The rain he promises has yet to fall. Neil Randall supplies the name Cavall for the grey dog.",
+  "routes": [
+    {
+      "name": "Galadan",
+      "time": "Chapter 8",
+      "note": "The silver between the wolf’s ears gives him away as he retreats.",
+      "major": true,
+      "refs": [0],
+      "stops": ["The glade", "Glade edge"],
+      "visits": [
+        {
+          "id": "wolf/duel",
+          "place": "The glade",
+          "label": "Man into wolf",
+          "locator": "Ch. 8 · Galadan’s challenge",
+          "note": "The wolf takes the named visitor’s place. The twins foresaw the match and could not name its winner.",
+          "refs": [0]
+        },
+        {
+          "id": "wolf/edge",
+          "place": "Glade edge",
+          "label": "A flash of silver",
+          "locator": "Ch. 8 · withdrawal",
+          "note": "Blood has darkened the dog’s coat. Silver tells Paul which animal is leaving.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Grey dog",
+      "time": "Chapter 8",
+      "note": "Only after the fight can the dog lift its head toward Paul. Neil Randall identifies the dog from the palace wall as Cavall.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["The glade", "Summer Tree"],
+      "visits": [
+        {
+          "id": "dog/duel",
+          "place": "The glade",
+          "label": "The dog hears",
+          "locator": "Ch. 8 · Paul’s cry",
+          "note": "Only the wolf looks up. The narrator lets us hear the vow with the dog and feel it gather strength.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the two accounts", "hash": "#fionavar-voices?item=heard" }
+          ]
+        },
+        {
+          "id": "dog/tree",
+          "place": "Summer Tree",
+          "label": "A second promise",
+          "locator": "Ch. 8 · farewell",
+          "note": "The injured dog comes to Paul. He promises again to hold on. The howl carries beyond the wood.",
+          "refs": [0]
+        }
+      ]
+    }
+  ],
+  "sources": ["https://brightweavings.com/hssummertree1/", "https://brightweavings.com/randallfionavar/"]
+}

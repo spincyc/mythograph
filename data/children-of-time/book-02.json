@@ -1,0 +1,69 @@
+{
+  "title": "Children of Ruin",
+  "limits": "The preface to Children of Memory confirms the spread to Damascus. Only Tchaikovsky’s recap puts the crossing after Senkovi’s death.",
+  "sources": [
+    "https://bingebooks.com/book/children-of-ruin",
+    "https://bingebooks.com/book/children-of-memory",
+    "https://www.panmacmillan.com/blogs/science-fiction-and-fantasy/children-of-time-recap"
+  ],
+  "routes": [
+    {
+      "name": "Baltiel’s scout",
+      "major": true,
+      "stops": ["Aegean", "Nod"],
+      "visits": [
+        {
+          "id": "scout/survey",
+          "place": "Aegean",
+          "label": "In orbit",
+          "locator": "Opening · Tess 834h",
+          "note": "Baltiel and Senkovi prepare the scout before waking their colleagues.",
+          "refs": [0]
+        },
+        {
+          "id": "scout/drone",
+          "place": "Nod",
+          "label": "The drone footage",
+          "locator": "Opening · Baltiel’s presentation",
+          "note": "On the screens a flying creature and floating nodules suggest a possible life cycle to Baltiel. He cannot prove a connection.",
+          "refs": [0]
+        }
+      ],
+      "note": "From orbit the crew see what their mission would destroy.",
+      "refs": [0]
+    },
+    {
+      "name": "The Nodan organism",
+      "major": true,
+      "stops": ["Nod", "Damascus"],
+      "visits": [
+        {
+          "id": "organism/hosts",
+          "place": "Nod",
+          "label": "A host remembered",
+          "locator": "Memory · preface, Lante’s party",
+          "note": "The Nodan organism can store experience in its cells. It takes on the people it consumes.",
+          "refs": [1],
+          "links": [
+            { "label": "When we learn it", "hash": "#children-of-time-timeline?event=hosts" },
+            { "label": "What gets through", "hash": "#children-of-time-thresholds?item=hosts" }
+          ]
+        },
+        {
+          "id": "organism/crossing",
+          "place": "Damascus",
+          "label": "Life crosses over",
+          "locator": "Memory · preface, Damascus · Recap, Ruin",
+          "note": "The Nodan organism reaches Damascus. The octopuses survive in orbit. Only Tchaikovsky’s recap places the crossing after Senkovi’s death.",
+          "refs": [1, 2],
+          "links": [
+            { "label": "When we learn it", "hash": "#children-of-time-timeline?event=crossing" },
+            { "label": "What gets through", "hash": "#children-of-time-thresholds?item=crossing" }
+          ]
+        }
+      ],
+      "note": "The crossing follows the end of radio contact. The trail belongs to the organism carrying its hosts’ memories.",
+      "refs": [1, 2]
+    }
+  ]
+}
