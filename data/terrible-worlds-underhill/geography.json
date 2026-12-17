@@ -1,6 +1,6 @@
 {
   "chart": "diagram",
-  "note": "How does a television crew turn Harry’s hopes of royal ancestry into a surprise on camera? Follow the straight family line down four generations. A curved arrow carries stories from mother to daughter. On camera the papers arrive in a different order. The doctor gives Harry the source of the royal claim before he gets the certificate.",
+  "note": "How does a television crew turn Harry’s hopes of royal ancestry into a surprise on camera? Follow the straight family line down four generations. The curved arrow carries stories from mother to daughter. The arrow in the prop chest shows the order the crew chooses. Harry reads Devaty’s claim in the doctor’s notes before he sees the certificate.",
   "sources": [
     "https://bingebooks.com/book/and-put-away-childish-things",
     "https://adriantchaikovsky.com/terrible-worlds-destinations.html"
@@ -10,7 +10,7 @@
   "spec": [
     {
       "mark": "shape",
-      "points": [[908,190], [872,74], [947,126], [1016,55], [1085,126], [1160,74], [1124,190], [908,190]],
+      "points": [[894,190], [858,74], [933,126], [1002,55], [1071,126], [1146,74], [1110,190], [894,190]],
       "fill": "gold",
       "tint": "gold",
       "weight": 4,
@@ -21,21 +21,96 @@
       "note": "Surrounded by Underhill memorabilia, Harry expects a royal discovery. The crew can produce a record of a claim to royalty.",
       "books": ["And Put Away Childish Things"]
     },
-    { "mark": "rule", "points": [[905,170], [1125,170]], "tint": "gold", "weight": 3, "line": "solid" },
-    { "mark": "dot", "at": [872, 74], "r": 10, "tint": "gold", "shape": "diamond" },
-    { "mark": "dot", "at": [1016, 55], "r": 10, "tint": "gold", "shape": "diamond" },
-    { "mark": "dot", "at": [1160, 74], "r": 10, "tint": "gold", "shape": "diamond" },
+    { "mark": "rule", "points": [[891,170], [1113,170]], "tint": "gold", "weight": 3, "line": "solid" },
+    { "mark": "rule", "points": [[938,130], [898,157], [871,99]], "tint": "gold", "weight": 2, "line": "solid" },
+    { "mark": "dot", "at": [953, 148], "r": 6, "tint": "gold", "shape": "circle" },
+    { "mark": "rule", "points": [[1066,130], [1106,157], [1133,99]], "tint": "gold", "weight": 2, "line": "solid" },
+    { "mark": "dot", "at": [1051, 148], "r": 6, "tint": "gold", "shape": "circle" },
+    {
+      "mark": "shape",
+      "points": [[1002,93], [1028,129], [1002,158], [976,129], [1002,93]],
+      "fill": "paper",
+      "tint": "gold",
+      "weight": 3
+    },
+    { "mark": "dot", "at": [1002, 128], "r": 12, "tint": "gold", "shape": "diamond" },
+    { "mark": "dot", "at": [858, 74], "r": 10, "tint": "gold", "shape": "diamond" },
+    { "mark": "dot", "at": [1002, 55], "r": 10, "tint": "gold", "shape": "diamond" },
+    { "mark": "dot", "at": [1146, 74], "r": 10, "tint": "gold", "shape": "diamond" },
     {
       "mark": "text",
-      "at": [1016, 245],
+      "at": [1002, 245],
       "text": "Whose claim to a crown?",
       "size": 34,
       "style": "label",
       "tint": "gold"
     },
+    { "mark": "text", "at": [291, 217], "text": "Four generations", "size": 18, "style": "heading", "tint": "teal" },
+    { "mark": "rule", "points": [[57,211], [166,211]], "tint": "teal", "weight": 1, "line": "solid" },
+    { "mark": "rule", "points": [[416,211], [525,211]], "tint": "teal", "weight": 1, "line": "solid" },
+    {
+      "mark": "shape",
+      "points": [
+        [96,283], [95.7,286.4], [95,289.8], [93.7,293], [92,296], [89.9,298.6], [87.3,301], [84.5,302.9],
+        [81.4,304.4], [78.1,305.4], [74.7,305.9], [71.3,305.9], [67.9,305.4], [64.6,304.4], [61.5,302.9],
+        [58.7,301], [56.1,298.6], [54,296], [52.3,293], [51,289.8], [50.3,286.4], [50,283], [50.3,279.6],
+        [51,276.2], [52.3,273], [54,270], [56.1,267.4], [58.7,265], [61.5,263.1], [64.6,261.6], [67.9,260.6],
+        [71.3,260.1], [74.7,260.1], [78.1,260.6], [81.4,261.6], [84.5,263.1], [87.3,265], [89.9,267.4], [92,270],
+        [93.7,273], [95,276.2], [95.7,279.6], [96,283]
+      ],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    { "mark": "text", "at": [73, 290], "text": "I", "size": 21, "style": "label", "tint": "teal" },
+    {
+      "mark": "shape",
+      "points": [
+        [96,455], [95.7,458.4], [95,461.8], [93.7,465], [92,468], [89.9,470.6], [87.3,473], [84.5,474.9],
+        [81.4,476.4], [78.1,477.4], [74.7,477.9], [71.3,477.9], [67.9,477.4], [64.6,476.4], [61.5,474.9],
+        [58.7,473], [56.1,470.6], [54,468], [52.3,465], [51,461.8], [50.3,458.4], [50,455], [50.3,451.6],
+        [51,448.2], [52.3,445], [54,442], [56.1,439.4], [58.7,437], [61.5,435.1], [64.6,433.6], [67.9,432.6],
+        [71.3,432.1], [74.7,432.1], [78.1,432.6], [81.4,433.6], [84.5,435.1], [87.3,437], [89.9,439.4], [92,442],
+        [93.7,445], [95,448.2], [95.7,451.6], [96,455]
+      ],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    { "mark": "text", "at": [73, 462], "text": "II", "size": 21, "style": "label", "tint": "teal" },
+    {
+      "mark": "shape",
+      "points": [
+        [96,627], [95.7,630.4], [95,633.8], [93.7,637], [92,640], [89.9,642.6], [87.3,645], [84.5,646.9],
+        [81.4,648.4], [78.1,649.4], [74.7,649.9], [71.3,649.9], [67.9,649.4], [64.6,648.4], [61.5,646.9],
+        [58.7,645], [56.1,642.6], [54,640], [52.3,637], [51,633.8], [50.3,630.4], [50,627], [50.3,623.6],
+        [51,620.2], [52.3,617], [54,614], [56.1,611.4], [58.7,609], [61.5,607.1], [64.6,605.6], [67.9,604.6],
+        [71.3,604.1], [74.7,604.1], [78.1,604.6], [81.4,605.6], [84.5,607.1], [87.3,609], [89.9,611.4], [92,614],
+        [93.7,617], [95,620.2], [95.7,623.6], [96,627]
+      ],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    { "mark": "text", "at": [73, 634], "text": "III", "size": 21, "style": "label", "tint": "teal" },
+    {
+      "mark": "shape",
+      "points": [
+        [96,799], [95.7,802.4], [95,805.8], [93.7,809], [92,812], [89.9,814.6], [87.3,817], [84.5,818.9],
+        [81.4,820.4], [78.1,821.4], [74.7,821.9], [71.3,821.9], [67.9,821.4], [64.6,820.4], [61.5,818.9],
+        [58.7,817], [56.1,814.6], [54,812], [52.3,809], [51,805.8], [50.3,802.4], [50,799], [50.3,795.6],
+        [51,792.2], [52.3,789], [54,786], [56.1,783.4], [58.7,781], [61.5,779.1], [64.6,777.6], [67.9,776.6],
+        [71.3,776.1], [74.7,776.1], [78.1,776.6], [81.4,777.6], [84.5,779.1], [87.3,781], [89.9,783.4], [92,786],
+        [93.7,789], [95,792.2], [95.7,795.6], [96,799]
+      ],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    { "mark": "text", "at": [73, 806], "text": "IV", "size": 21, "style": "label", "tint": "teal" },
     {
       "mark": "card",
-      "box": [119.69999999999999, 241, 342, 84],
+      "box": [119.7, 241, 342, 84],
       "title": "Devaty Svoboda",
       "text": "Great-grandmother",
       "size": 30,
@@ -50,7 +125,7 @@
     },
     {
       "mark": "card",
-      "box": [119.69999999999999, 413, 342, 84],
+      "box": [119.7, 413, 342, 84],
       "title": "Magda",
       "text": "Grandmother · writes as Mary",
       "size": 30,
@@ -65,7 +140,7 @@
     },
     {
       "mark": "card",
-      "box": [119.69999999999999, 585, 342, 84],
+      "box": [119.7, 585, 342, 84],
       "title": "Harry’s mother",
       "text": "Magda’s daughter",
       "size": 30,
@@ -80,7 +155,7 @@
     },
     {
       "mark": "card",
-      "box": [119.69999999999999, 757, 342, 84],
+      "box": [119.7, 757, 342, 84],
       "title": "Felix “Harry” Bodie",
       "text": "Presenter · grandson",
       "size": 30,
@@ -156,6 +231,75 @@
     },
     {
       "mark": "shape",
+      "points": [[568,501], [532,485], [491,481], [491,555], [538,557], [568,566], [568,501]],
+      "fill": "violet",
+      "tint": "violet",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[568,493], [548,481], [529,476], [500,474], [500,544], [533,547], [551,551], [568,559], [568,493]],
+      "fill": "paper",
+      "tint": "violet",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[558,502], [539,495], [512,492]], "tint": "violet", "weight": 1.6, "line": "solid" },
+    { "mark": "rule", "points": [[558,516], [539,509], [512,506]], "tint": "violet", "weight": 1.6, "line": "solid" },
+    { "mark": "rule", "points": [[558,530], [539,523], [512,520]], "tint": "violet", "weight": 1.6, "line": "solid" },
+    {
+      "mark": "shape",
+      "points": [[568,501], [604,485], [645,481], [645,555], [598,557], [568,566], [568,501]],
+      "fill": "violet",
+      "tint": "violet",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[568,493], [588,481], [607,476], [636,474], [636,544], [603,547], [585,551], [568,559], [568,493]],
+      "fill": "paper",
+      "tint": "violet",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[578,502], [597,495], [624,492]], "tint": "violet", "weight": 1.6, "line": "solid" },
+    { "mark": "rule", "points": [[578,516], [597,509], [624,506]], "tint": "violet", "weight": 1.6, "line": "solid" },
+    { "mark": "rule", "points": [[578,530], [597,523], [624,520]], "tint": "violet", "weight": 1.6, "line": "solid" },
+    { "mark": "text", "at": [568, 601], "text": "Underhill books", "size": 23, "style": "caption", "tint": "violet" },
+    {
+      "mark": "shape",
+      "points": [[611,750], [660,726], [660,817], [611,793], [611,750]],
+      "fill": "red",
+      "tint": "red",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[503,724], [610,724], [610,819], [503,819], [503,724]],
+      "fill": "paper",
+      "tint": "red",
+      "weight": 3
+    },
+    {
+      "mark": "shape",
+      "points": [[517,699], [559,699], [559,724], [517,724], [517,699]],
+      "fill": "red",
+      "tint": "red",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[540,724], [540,699]], "tint": "red", "weight": 1.5, "line": "solid" },
+    {
+      "mark": "shape",
+      "points": [[488,741], [503,741], [503,772], [488,772], [488,741]],
+      "fill": "red",
+      "tint": "red",
+      "weight": 2
+    },
+    { "mark": "dot", "at": [587, 746], "r": 8, "tint": "red", "shape": "circle" },
+    { "mark": "rule", "points": [[520,778], [558,778]], "tint": "red", "weight": 2.5, "line": "solid" },
+    { "mark": "rule", "points": [[520,789], [558,789]], "tint": "red", "weight": 2.5, "line": "solid" },
+    { "mark": "rule", "points": [[520,800], [558,800]], "tint": "red", "weight": 2.5, "line": "solid" },
+    { "mark": "text", "at": [572, 858], "text": "On camera", "size": 23, "style": "caption", "tint": "red" },
+    {
+      "mark": "shape",
       "points": [[707,309], [1298,309], [1298,784], [707,784], [707,309]],
       "fill": "ink",
       "tint": "ink",
@@ -168,6 +312,47 @@
       "tint": "gold",
       "weight": 2
     },
+    {
+      "mark": "shape",
+      "points": [[707,309], [779,309], [768,325], [741,325], [723,343], [723,370], [707,381], [707,309]],
+      "fill": "gold",
+      "tint": "gold",
+      "weight": 2.5
+    },
+    { "mark": "dot", "at": [720, 322], "r": 4, "tint": "gold", "shape": "circle" },
+    {
+      "mark": "shape",
+      "points": [[1298,309], [1226,309], [1237,325], [1264,325], [1282,343], [1282,370], [1298,381], [1298,309]],
+      "fill": "gold",
+      "tint": "gold",
+      "weight": 2.5
+    },
+    { "mark": "dot", "at": [1285, 322], "r": 4, "tint": "gold", "shape": "circle" },
+    {
+      "mark": "shape",
+      "points": [[707,784], [779,784], [768,768], [741,768], [723,750], [723,723], [707,712], [707,784]],
+      "fill": "gold",
+      "tint": "gold",
+      "weight": 2.5
+    },
+    { "mark": "dot", "at": [720, 771], "r": 4, "tint": "gold", "shape": "circle" },
+    {
+      "mark": "shape",
+      "points": [[1298,784], [1226,784], [1237,768], [1264,768], [1282,750], [1282,723], [1298,712], [1298,784]],
+      "fill": "gold",
+      "tint": "gold",
+      "weight": 2.5
+    },
+    { "mark": "dot", "at": [1285, 771], "r": 4, "tint": "gold", "shape": "circle" },
+    {
+      "mark": "shape",
+      "points": [[965,289], [1040,289], [1040,322], [1028,338], [977,338], [965,322], [965,289]],
+      "fill": "gold",
+      "tint": "gold",
+      "weight": 2
+    },
+    { "mark": "dot", "at": [1002, 309], "r": 8, "tint": "gold", "shape": "circle" },
+    { "mark": "rule", "points": [[1002,314], [1002,327]], "tint": "gold", "weight": 6, "line": "solid" },
     {
       "mark": "text",
       "at": [1002, 372],

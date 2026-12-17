@@ -236,20 +236,40 @@ function meeting() {
 
 function ogres() {
   const opening = "StoryBundle · Ogres";
+  // Roofs and a key distinguish the two offices. The broken dish and
+  // utensils locate the blow in the kitchen without diagramming a fight.
+  const cottage = (x, y, w) => [
+    cut(box(x - w, y, w * 2, 273 - y), "gold", "paper"),
+    cut([[x - w - 6, y], [x, y - w * 0.75], [x + w + 6, y]], "gold"),
+    cut(box(x - 5, 257, 10, 16), "gold"),
+    [-1, 1].map(s => line([[x + s * (w - 8), y + 6], [x + s * (w - 8), y + 14]], 4, "gold")),
+  ];
   return reading("ogres", "-ogres", "A broken succession", [223, 111],
-    "Two speakers assign Torquell a future. Only Sir Peter’s plan requires the sons to repeat their fathers’ bargain. The jagged cut through the lower line marks the blow in the kitchen. The two accounts below it look beyond the preview.", mark => [
+    "Two speakers assign Torquell a future. Only Sir Peter’s plan requires the sons to repeat their fathers’ bargain. The roofs and key symbolise the village and the landlord. A jagged cut through a plate marks the blow in the kitchen. The two accounts below it look beyond the preview.", mark => [
       heading(703, 71, "The narrator’s promise", "teal"),
       mark(card([490, 94, 432, 79], "Torquell will be a hero", "Before the introductions", 32), "hero", "The narrator’s hero", 1, opening + " · opening address",
         "Before we know what Torquell will do, the narrator gives him a hero’s part. The act that makes him a poor candidate for headman might suit that part very well."),
-      mark(link("hero", [1294, 262], "teal", 4, { bend: "arc", via: [[1112, 120]], line: "dashed", label: "Still possible", size: 25 }),
+      mark(link("hero", [1312, 176], "teal", 4, { bend: "arc", via: [[1112, 98]], line: "dashed", label: "Still possible", size: 25, side: "above" }),
         "promise", "A future still open", 1, opening + " · the first turning point", "Nothing in the kitchen rules out the narrator’s prediction. The preview ends before we can judge what sort of hero he will make."),
-      line([[77, 259], [907, 259]], 1, "gold"),
-      heading(705, 311, "Sir Peter’s plan", "gold"),
+      line([[56, 198], [1344, 198]], 1, "gold"),
+      cottage(165, 250, 26), cottage(236, 242, 35), cottage(307, 250, 26),
+      line([[112, 274], [360, 274]], 3, "gold"),
+      heading(236, 313, "The village", "gold"),
+      cut([[1109, 234], [1264, 234], [1264, 246], [1257, 246], [1257, 270], [1246, 270],
+        [1246, 258], [1234, 258], [1234, 270], [1222, 270], [1222, 246], [1109, 246]], "gold"),
+      circle(1088, 240, 28, "gold", "gold", 3), circle(1088, 240, 17, "gold", "paper"),
+      cut(box(1120, 228, 10, 24), "gold"), cut(box(1201, 228, 10, 24), "gold"),
+      heading(1164, 313, "The landlord", "gold"),
+      words(700, 257, "Sir Peter’s plan", 37, "gold"),
+      line([[442, 304], [513, 304]], 3, "gold"),
+      words(599, 311, "The fathers", 23, "gold", "caption"),
+      line([[723, 304], [794, 304]], 3, "gold", "dashed"),
+      words(898, 311, "The sons’ future?", 23, "gold", "caption"),
       mark(card([78, 337, 316, 80], "The headman", "Torquell’s father", 33, { shape: "box", tint: "gold" }),
         "headman", "The village headman", 1, opening + " · introductions", "Sir Peter expects the headman’s son to take his father’s place in the village."),
       mark(card([1006, 337, 316, 80], "Sir Peter", "Gerald’s father", 33, { shape: "box", tint: "gold" }),
         "peter", "Sir Peter", 1, opening + " · introductions", "The landlord imagines the two sons continuing the arrangement that serves him now."),
-      mark(link("headman", "peter", "gold", 3, { label: "serves", size: 29 }), "service", "The fathers’ arrangement", 1,
+      mark(link("headman", "peter", "gold", 3, { label: "serves", size: 29, side: "above" }), "service", "The fathers’ arrangement", 1,
         opening + " · introductions", "For Sir Peter, service to the landlord belongs to the office he expects Torquell to inherit."),
       mark(card([78, 545, 316, 92], "Torquell", "The next headman?", 40, { shape: "box", tint: "gold", line: "dashed" }),
         "torquell", "Torquell", 1, opening + " · the sons", "The landlord can assign a future to Torquell before asking him to do anything."),
@@ -258,15 +278,30 @@ function ogres() {
       [["headman", "torquell", "Torquell"], ["peter", "gerald", "Gerald"]].map(([father, son, name]) =>
         mark(link(father, son, "gold", 2, { label: "son", size: 23, arrow: "none" }), "son-" + son, name + " and his father", 1, opening + " · introductions",
           name + " is the son in this pair. Succeeding his father is the landlord’s expectation.")),
-      mark(link("torquell", [610, 591], "gold", 3, { line: "dashed" }), "claim", "A post for Torquell", 1, opening + " · Sir Peter’s prediction",
+      mark(link("torquell", [530, 591], "gold", 3, { line: "dashed" }), "claim", "A post for Torquell", 1, opening + " · Sir Peter’s prediction",
         "Sir Peter looks at the sons and sees his own arrangement continuing into another generation."),
-      mark(link([781, 591], "gerald", "gold", 3, { line: "dashed" }), "future", "Service to Gerald?", 1, opening + " · Sir Peter’s prediction",
+      mark(link([870, 591], "gerald", "gold", 3, { line: "dashed" }), "future", "Service to Gerald?", 1, opening + " · Sir Peter’s prediction",
         "In the landlord’s future Torquell will serve Gerald. The sons do not reach that future in the preview."),
-      mark(cut([[690, 441], [812, 441], [701, 555], [785, 539], [592, 710], [662, 591], [593, 605]], "red", "red", 5),
+      heading(700, 433, "In the kitchen", "red"),
+      [[131, 258], [-44, 80]].map(([start, end]) => [
+        line(arc(700, 573, 149, 120, start, end, 22), 4, "red"),
+        line(arc(700, 573, 140, 112, start, end, 22), 1.5, "red"),
+        line(arc(700, 573, 111, 87, start + 8, end - 9, 18), 2, "red"),
+      ]),
+      cut([[602, 451], [628, 440], [624, 454]], "red"),
+      cut([[799, 688], [820, 671], [828, 694]], "red"),
+      mark(cut([[692, 455], [810, 455], [701, 555], [785, 539], [592, 710], [662, 591], [608, 605]], "red", "red", 5),
         "strike", "Torquell strikes Gerald", 1, opening + " · the kitchen", "Torquell strikes the man he is supposed to serve. His next act is to run in search of his father."),
+      cut([[270, 735], [295, 723], [361, 723], [361, 726], [303, 730], [303, 734],
+        [361, 737], [361, 741], [303, 744], [303, 748], [361, 752], [361, 755], [295, 755], [270, 743],
+        ...arc(118, 739, 12, 9, 90, 270)], "red"),
+      cut([[1101, 735], ...arc(1282, 739, 12, 9, -90, 90), [1101, 743]], "red"),
+      oval(1075, 739, 43, 24, "red", "red", 2.5),
+      line(arc(1075, 739, 33, 16, 170, 310, 12), 1.5, "red"),
       words(700, 754, "Torquell strikes Gerald", 41, "red"),
       words(700, 798, "He runs to find his father.", 26, "red", "caption"),
-      line([[70, 828], [1330, 828]], 1),
+      line([[70, 829], [550, 829]], 1), line([[850, 829], [1330, 829]], 1),
+      heading(700, 835, "Beyond the preview", "ink"),
       mark(card([60, 844, 565, 67], "Flight from Sir Peter", "The author’s synopsis", 27), "flight", "Flight from the village", 2,
         "Revolutions · Torquell’s flight", "The author takes Torquell beyond the kitchen to his flight from an angry landlord."),
       mark(card([780, 844, 559, 67], "A revolutionary leader", "The reviewer looks back", 27), "revolution", "A critic looks back", 4,
@@ -288,23 +323,64 @@ function underhill() {
     if (i) family.link(lineages[i - 1][0], id, "parent");
   });
   const { nodes, edges } = family.layout();
+  // The two leaves share a spine beside the author’s name.
+  const book = [-1, 1].map(side => {
+    const leaf = list => list.map(([x, y]) => [568 + side * x, y]);
+    return [
+      cut(leaf([[0, 501], [36, 485], [77, 481], [77, 555], [30, 557], [0, 566]]), "violet"),
+      cut(leaf([[0, 493], [20, 481], [39, 476], [68, 474], [68, 544], [35, 547], [17, 551], [0, 559]]), "violet", "paper"),
+      [502, 516, 530].map(y => line(leaf([[10, y], [29, y - 7], [56, y - 10]]), 1.6, "violet")),
+    ];
+  });
   return reading("and-put-away-childish-things", "-underhill", "Royal blood on camera", [290, 114],
-    "Follow the straight family line down four generations. A curved arrow carries stories from mother to daughter. On camera the papers arrive in a different order. The doctor gives Harry the source of the royal claim before he gets the certificate.", mark => [
-      mark(cut([[908, 190], [872, 74], [947, 126], [1016, 55], [1085, 126], [1160, 74], [1124, 190]], "gold", "gold", 4),
+    "Follow the straight family line down four generations. The curved arrow carries stories from mother to daughter. The arrow in the prop chest shows the order the crew chooses. Harry reads Devaty’s claim in the doctor’s notes before he sees the certificate.", mark => [
+      mark(cut([[894, 190], [858, 74], [933, 126], [1002, 55], [1071, 126], [1146, 74], [1110, 190]], "gold", "gold", 4),
         "crown", "A hope of royal descent", 1, opening, "Surrounded by Underhill memorabilia, Harry expects a royal discovery. The crew can produce a record of a claim to royalty."),
-      line([[905, 170], [1125, 170]], 3, "gold"),
-      [872, 1016, 1160].map((x, i) => dot(x, i === 1 ? 55 : 74, 10, "gold", "diamond")),
-      words(1016, 245, "Whose claim to a crown?", 34, "gold"),
+      line([[891, 170], [1113, 170]], 3, "gold"),
+      [-1, 1].map(s => [
+        line([[1002 + s * 64, 130], [1002 + s * 104, 157], [1002 + s * 131, 99]], 2, "gold"),
+        dot(1002 + s * 49, 148, 6, "gold"),
+      ]),
+      cut([[1002, 93], [1028, 129], [1002, 158], [976, 129]], "gold", "paper", 3),
+      dot(1002, 128, 12, "gold", "diamond"),
+      [858, 1002, 1146].map((x, i) => dot(x, i === 1 ? 55 : 74, 10, "gold", "diamond")),
+      words(1002, 245, "Whose claim to a crown?", 34, "gold"),
+      heading(291, 217, "Four generations", "teal"),
+      line([[57, 211], [166, 211]], 1, "teal"), line([[416, 211], [525, 211]], 1, "teal"),
+      nodes.map(({ at: [, y], generation }) => [
+        circle(73, y, 23, "teal", "paper", 2),
+        words(73, y + 7, ["I", "II", "III", "IV"][generation], 21, "teal"),
+      ]),
       nodes.map(({ id, name, epithet, at: [x, y], generation }) =>
-        mark(card([x - 171, y - 42, 342, 84], name, epithet, 30, { shape: "round", tint: "teal" }), id,
+        mark(card([round(x - 171), y - 42, 342, 84], name, epithet, 30, { shape: "round", tint: "teal" }), id,
           id === "magda" ? "Magda · Mary" : name, 1, opening, lineages[generation][3])),
       edges.map(({ from, to }, i) => mark(link(from, to, "teal", 3, { arrow: "none" }), "line-" + to,
         "Mother of " + lineages[i + 1][1], 1, opening, lineages[i][1] + " is the mother of " + lineages[i + 1][1] + ".")),
       mark(link("devaty", "magda", "violet", 3, { bend: "arc", via: [[571, 369]], label: "Stories", size: 23, side: "right" }),
         "stories", "How the stories travel", 1, opening, "Devaty tells her daughter the stories that Magda will publish as Mary. Transmission and descent run between the same two people."),
-      // Separate leaves in the television crew’s chest.
+      book,
+      words(568, 601, "Underhill books", 23, "violet", "caption"),
+      // A recording light and a lens at Harry’s level point at the prop chest.
+      cut([[611, 750], [660, 726], [660, 817], [611, 793]], "red"),
+      cut(box(503, 724, 107, 95), "red", "paper", 3),
+      cut(box(517, 699, 42, 25), "red"),
+      line([[540, 724], [540, 699]], 1.5, "red"),
+      cut(box(488, 741, 15, 31), "red"),
+      dot(587, 746, 8, "red"),
+      [778, 789, 800].map(y => line([[520, y], [558, y]], 2.5, "red")),
+      words(572, 858, "On camera", 23, "red", "caption"),
+      // Reinforced corners and a clasp frame the two papers, with room for
+      // the arrow showing which comes out first.
       cut(box(707, 309, 591, 475), "ink", "ink", 3),
       cut(box(719, 321, 567, 451), "gold", "paper", 2),
+      [[707, 309, 1, 1], [1298, 309, -1, 1], [707, 784, 1, -1], [1298, 784, -1, -1]].map(([x, y, dx, dy]) => [
+        cut([[0, 0], [72, 0], [61, 16], [34, 16], [16, 34], [16, 61], [0, 72]]
+          .map(([a, b]) => [x + a * dx, y + b * dy]), "gold", "gold", 2.5),
+        dot(x + 13 * dx, y + 13 * dy, 4, "gold"),
+      ]),
+      cut([[965, 289], [1040, 289], [1040, 322], [1028, 338], [977, 338], [965, 322]], "gold"),
+      dot(1002, 309, 8, "gold"),
+      line([[1002, 314], [1002, 327]], 6, "gold"),
       heading(1002, 372, "The crew’s running order", "red"),
       mark(card([761, 412, 481, 120], "1 · Doctor’s notes", "The doctor records Devaty’s words", 39, { shape: "page", tint: "red", weight: 3 }),
         "notes", "The doctor’s notes", 1, opening + " · the first papers", "The surprise is who says it. Harry’s great-grandmother makes the royal claim herself. The doctor records what she says."),

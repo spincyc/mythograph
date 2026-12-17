@@ -311,36 +311,70 @@ function smile() {
   const essay = (id, name, passage, note) => claim(id, name, "The New Republic · " + passage, note);
   text(896, 88, "Who gets to decide what’s funny?", 54, "title");
   text(887, 137, "Stephenson reads the same sign two ways.", 26, "caption");
-  // The broad strokes turn printed punctuation on its side. The specimen
-  // labels below are from the opening list, never put in a WELL message.
+  // Rotate each printed example a quarter turn. The eyes and nose stay
+  // fixed so the reader can see exactly what the zero and brace change.
+  line([[60, 212], [586, 212]], 1.5, "teal");
+  text(700, 218, "Turn to read", 19, "heading", "teal");
+  line([[814, 212], [1340, 212]], 1.5, "teal");
   for (const [x, title, id, label, note] of [
-    [160, ":-)", "original", "The original", "A sideways glance turns the colon, dash and parenthesis into a face."],
-    [400, ":-0", "mouth", "A new mouth", "The opening list changes a parenthesis to a zero. Stephenson gives no history of this variant."],
-    [640, ":-{)", "brace", "A brace", "The inserted brace adds a feature. Stephenson says small changes can suggest facial hair or mood."],
+    [248, ":-)", "original", "The original", "A sideways glance turns the colon, dash and parenthesis into a face."],
+    [700, ":-0", "mouth", "A new mouth", "The opening list changes a parenthesis to a zero. Stephenson gives no history of this variant."],
+    [1152, ":-{)", "brace", "A brace", "The inserted brace adds a feature. Stephenson says small changes can suggest facial hair or mood."],
   ]) {
-    card([x - 89, 252, 178, 92], title, 60, essay(id, label, "opening examples", note), "ink", "page");
-    text(x, 385, label, 24, "caption");
+    card([x - 181, 264, 164, 103], title, 60, essay(id, label, "opening examples", note), "ink", "page");
+    line(K.arc(x + 8, 316, 66, 56, -90, 0, 15), 3, "teal");
+    line([[x + 61, 297], [x + 74, 316], [x + 87, 297]], 3, "teal");
+    const cx = x + 133;
+    for (const dx of [-28, 28]) dot([cx + dx, 264], 9, undefined, "teal");
+    line([[cx, 282], [cx, 307]], 6, "teal");
+    if (id === "mouth") shape(oval(cx, 346, 35, 20), undefined, "violet", 5);
+    else line(K.arc(cx, 337, 53, 31, 15, 165, 22), 5, "teal");
+    if (id === "brace") {
+      for (const s of [-1, 1]) {
+        line(K.smooth([[0, 314], [11, 322], [32, 323], [43, 331]].map(([dx, y]) => [cx + s * dx, y]), 4), 5, "violet");
+      }
+    }
+    text(x, 418, label, 27, "caption");
   }
-  for (const x of [955, 1086]) dot([x, 266], 17, undefined, "teal");
-  line([[1020, 296], [1020, 339]], 8, "teal");
-  line(K.arc(1020, 344, 119, 64, 15, 165, 40), 8, "teal");
-  text(1215, 326, "Turn\nto read", 22, "caption");
-  line([[72, 450], [1328, 450]], 1.2);
+  for (const x of [474, 926]) line([[x, 249], [x, 420]], 1.5, "teal", "dotted");
+  line([[60, 450], [1340, 450]], 1.5, "teal");
+  // Reactions belong to Stephenson, never to a reconstructed WELL message.
+  text(306, 500, "The writer", 19, "heading");
+  text(1071, 500, "Stephenson", 19, "heading");
   for (const [y, id, title, result, note, loc, tint] of [
-    [540, "directive", "A cue to laugh", "A straight face", "A writer tries to settle how a joke should land. Stephenson resists the instruction.", "defence of punctuation and objections", "ink"],
-    [699, "well", "Irony on the WELL", "He laughs aloud", "Stephenson remembers laughing when a writer could make the sign itself funny. He supplies no message to reproduce.", "WELL recollection", "red"],
+    [573, "directive", "A cue to laugh", "A straight face", "A writer tries to settle how a joke should land. Stephenson resists the instruction.", "defence of punctuation and objections", "ink"],
+    [712, "well", "Irony on the WELL", "He laughs aloud", "Stephenson remembers laughing when a writer could make the sign itself funny. He supplies no message to reproduce.", "WELL recollection", "red"],
   ]) {
-    card([82, y - 50, 448, 100], title, 37, essay(id, title, loc, note), tint, "plain");
-    card([826, y - 53, 478, 106], result, id === "well" ? 50 : 39, essay(id + "-response", result, loc, note), tint, id === "well" ? "box" : "plain");
+    card([82, y - 50, 448, 100], title, 37, essay(id, title, loc, note), tint, "round");
+    card([870, y - 53, 323, 106], result, id === "well" ? 44 : 39, essay(id + "-response", result, loc, note), tint);
     link(id, id + "-response", essay(id + "-reading", "Reading the mark · " + title, loc, note), tint,
-      { weight: id === "well" ? 5 : 2, label: id === "well" ? "part of the joke" : "tells him how to react", size: 23 });
+      { weight: id === "well" ? 5 : 2, label: id === "well" ? "part of the joke" : "tells him how to react", size: 23, side: "above" });
+    const cx = 1271;
+    shape(oval(cx, y, 53), "paper", tint, 2);
+    if (id === "directive") {
+      for (const dx of [-17, 17]) dot([cx + dx, y - 14], 5, undefined, tint);
+      line([[cx - 24, y + 18], [cx + 24, y + 18]], 4, tint);
+    } else {
+      for (const dx of [-17, 17]) line(K.arc(cx + dx, y - 10, 10, 9, 190, 350), 4, tint);
+      shape(K.arc(cx, y + 5, 28, 28, 0, 180, 20), tint, tint, 3);
+      line(K.arc(cx, y + 32, 18, 10, 194, 346), 2, tint);
+    }
   }
-  line([[72, 798], [1328, 798]], 1.3, "ink", "dotted");
+  line([[60, 798], [1340, 798]], 1.3, "ink", "dotted");
   card([88, 819, 435, 86], "Fahlman’s last mark?", 36, essay("fahlman", "The quotation from Fahlman",
     "Boston Globe anecdote", "Did Fahlman end his remark with a smiley? Stephenson says the Globe leaves this point open."), "ink", "plain");
-  text(932, 872, "The newspaper leaves the ending open.", 27, "caption");
+  // A torn clipping marks the gap in the account.
+  shape([[572, 823], [788, 823], [788, 905], [748, 898], [725, 906], [670, 900], [646, 909], [611, 901],
+    [572, 905]], "paper", "ink");
+  text(680, 854, "Boston Globe", 24);
+  line([[587, 863], [773, 863]], 2);
+  for (const x of [587, 684]) {
+    line([[x, 873], [x + 87, 873]], 1.5);
+    line([[x, 883], [x + 74, 883]], 1.5);
+  }
+  text(1079, 872, "The newspaper leaves the ending open.", 27, "caption");
   return { name: "A sideways joke", subtitle: "13 September 1993", spec,
-    note: "Turn the opening face upright, then compare two uses of the sign. The WELL brought Stephenson an unexpected laugh. The examples above come from the essay’s opening list, and the writer supplies no transcript of that exchange." };
+    note: "Turn each of the three signs from the essay’s opening list upright. The two faces below show Stephenson’s reactions. He recalls laughing at a joke on the WELL but supplies no transcript of the exchange." };
 }
 
 function mao() {
