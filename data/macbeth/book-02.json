@@ -1,0 +1,150 @@
+{
+  "title": "Act 2",
+  "unit": "part",
+  "limits": "The roads through the Grampians are guesses. Duncan’s grave on Iona and the princes’ refuges lie beyond the frame.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/2/2/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/2/4/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/3/1/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/2/3/",
+    "https://www.shakespeareswords.com/Public/GlossaryHeadword.aspx?headwordId=22037",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/4/3/"
+  ],
+  "routes": [
+    {
+      "name": "Macbeth",
+      "major": true,
+      "tint": "#493452",
+      "time": "2.2–2.4",
+      "note": "Macbeth kills the king at Inverness. By the time Macduff speaks to Ross the new king is on his way south.",
+      "stops": ["Inverness", "Scone"],
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "king/knocking",
+          "place": "Inverness",
+          "label": "At the south entry",
+          "locator": "2.2.17–20, 2.2.83–95",
+          "note": "Macbeth brings the daggers back with him. As Lady Macbeth returns from the chamber, someone knocks at the gate.",
+          "refs": [0]
+        },
+        {
+          "id": "king/crown",
+          "place": "Scone",
+          "label": "Gone to Scone",
+          "locator": "2.4.41–44, 3.1.1–3",
+          "note": "Macbeth sets out for his coronation. When Banquo next speaks, he calls Macbeth king.",
+          "refs": [1, 2]
+        }
+      ]
+    },
+    {
+      "name": "Duncan",
+      "major": true,
+      "tint": "#80611a",
+      "time": "2.2–2.4",
+      "note": "Macbeth’s guest leaves the castle dead. Macduff says the king’s body has gone to the graves of his ancestors.",
+      "stops": ["Inverness", "Colmekill"],
+      "refs": [0, 3, 1, 4],
+      "visits": [
+        {
+          "id": "burial/death",
+          "place": "Inverness",
+          "label": "The king’s chamber",
+          "locator": "2.2.17–20, 2.3.73–82",
+          "note": "Macduff comes to wake Duncan. He finds him murdered.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "burial/iona",
+          "place": "Colmekill",
+          "label": "Where the kings lie",
+          "locator": "2.4.45–48",
+          "note": "The king’s body goes to Colmekill. The arrow points west to Iona, beyond the map.",
+          "refs": [1, 4]
+        }
+      ]
+    },
+    {
+      "name": "Malcolm",
+      "major": true,
+      "tint": "#234766",
+      "time": "2.3.160–166",
+      "note": "Malcolm and Donalbain decide to separate. Malcolm heads south.",
+      "stops": ["Inverness", "England"],
+      "refs": [3, 2, 5],
+      "visits": [
+        {
+          "id": "flight/brothers",
+          "place": "Inverness",
+          "label": "The brothers part",
+          "locator": "2.3.160–166",
+          "note": "The brothers distrust the men around them. They agree they will be safer apart.",
+          "refs": [3]
+        },
+        {
+          "id": "flight/exile",
+          "place": "England",
+          "label": "The English court",
+          "locator": "2.3.162, 3.1.31–35, 4.3.218–221",
+          "note": "Malcolm takes refuge in England. Siward and ten thousand men will help him go home. The arrow points off the map.",
+          "refs": [3, 2, 5]
+        }
+      ]
+    },
+    {
+      "name": "Donalbain",
+      "major": true,
+      "tint": "#614f37",
+      "time": "2.3.163, 3.1.34",
+      "note": "Donalbain chooses a different refuge from his brother. Macbeth later confirms the brothers’ flight.",
+      "stops": ["Inverness", "Ireland"],
+      "refs": [3, 2],
+      "visits": [
+        {
+          "id": "donalbain/flight",
+          "place": "Inverness",
+          "label": "Daggers in men’s smiles",
+          "locator": "2.3.163–166",
+          "note": "Donalbain distrusts even his closest kin. He makes for Ireland.",
+          "refs": [3]
+        },
+        {
+          "id": "donalbain/ireland",
+          "place": "Ireland",
+          "label": "Across the water",
+          "locator": "2.3.163, 3.1.31–35",
+          "note": "Macbeth tells Banquo the princes have found refuge abroad. The arrow points toward Ireland.",
+          "refs": [3, 2]
+        }
+      ]
+    },
+    {
+      "name": "Macduff",
+      "major": true,
+      "tint": "#84502c",
+      "time": "2.3–2.4",
+      "note": "Macduff discovers Duncan’s body. He refuses to attend the coronation.",
+      "stops": ["Inverness", "Fife"],
+      "refs": [3, 1],
+      "visits": [
+        {
+          "id": "macduff/alarm",
+          "place": "Inverness",
+          "label": "The alarm",
+          "locator": "2.3.73–82, 2.3.98–103",
+          "note": "Macduff goes in to wake the king. He calls on the household to see what he has found.",
+          "refs": [3]
+        },
+        {
+          "id": "macduff/home",
+          "place": "Fife",
+          "label": "Away from Scone",
+          "locator": "2.4.49–50",
+          "note": "Ross asks if Macduff is going to Scone. He chooses his own country instead.",
+          "refs": [1]
+        }
+      ]
+    }
+  ]
+}

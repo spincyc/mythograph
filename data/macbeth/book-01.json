@@ -1,0 +1,242 @@
+{
+  "title": "Act 1",
+  "unit": "part",
+  "limits": "Ross reports Norway’s attack in Fife. The road north is a guess. Forres is an editor’s reading of “Soris” in the Folio. Glamis and Cawdor stand for titles. Nobody travels to those castles.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/1/2/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/1/1/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/1/3/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/1/4/",
+    "https://www.gutenberg.org/cache/epub/1533/pg1533.txt",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/textual-notes/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/1/5/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/1/6/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/2/2/",
+    "https://en.wikipedia.org/wiki/Glamis_Castle",
+    "https://en.wikipedia.org/wiki/Cawdor_Castle",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/2/4/",
+    "https://en.wikipedia.org/wiki/Scone_Palace",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/3/3/",
+    "https://en.wikipedia.org/wiki/Inchcolm"
+  ],
+  "routes": [
+    {
+      "name": "Macbeth",
+      "major": true,
+      "tint": "#493452",
+      "time": "1.2–1.7",
+      "note": "Macbeth comes home from battle with a promise of kingship. He rides ahead to tell his wife the king is coming.",
+      "stops": ["Fife", "The heath", "Forres", "Inverness"],
+      "refs": [0, 1, 2, 3, 4, 5, 6],
+      "visits": [
+        {
+          "id": "macbeth/battle",
+          "place": "Fife",
+          "label": "The two captains",
+          "locator": "1.2.34–42, 1.2.56–66",
+          "note": "The Captain tells how Macbeth and Banquo turn on the fresh troops. Ross brings news of victory from Fife. The exact battlefield is unknown.",
+          "refs": [0]
+        },
+        {
+          "id": "macbeth/meeting",
+          "place": "The heath",
+          "label": "Three greetings",
+          "locator": "1.1.7–8, 1.3.40–53, 1.3.106–110",
+          "note": "The Sisters greet Macbeth by two titles and a crown. Ross brings news of Cawdor. The meeting place on the way to Forres is a guess.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "macbeth/court",
+          "place": "Forres",
+          "label": "Duncan’s heir",
+          "locator": "1.3.40, 1.4.41–48",
+          "note": "Duncan makes Malcolm Prince of Cumberland in front of Macbeth. Editors read Forres where the Folio prints “Soris” and place the court there.",
+          "refs": [2, 3, 4, 5]
+        },
+        {
+          "id": "macbeth/letter",
+          "place": "Inverness",
+          "label": "A letter from the heath",
+          "locator": "1.4.48–54, 1.5.1–14",
+          "note": "Lady Macbeth reads her husband’s letter. The news of Duncan’s visit puts the crown within reach.",
+          "refs": [3, 6]
+        }
+      ]
+    },
+    {
+      "name": "Banquo and Fleance",
+      "major": true,
+      "tint": "#365458",
+      "time": "1.2–1.6",
+      "note": "Banquo rides with Macbeth. He asks the witches about his own future. Fleance first appears with his father at Inverness.",
+      "stops": ["Fife", "The heath", "Forres", "Inverness"],
+      "refs": [0, 2, 3, 4, 5, 7],
+      "visits": [
+        {
+          "id": "banquo/battle",
+          "place": "Fife",
+          "label": "The two captains",
+          "locator": "1.2.34–42, 1.2.56–66",
+          "note": "The Captain tells how Macbeth and Banquo turn on the fresh troops. Ross brings news of victory from Fife. The exact battlefield is unknown.",
+          "refs": [0]
+        },
+        {
+          "id": "banquo/heath",
+          "place": "The heath",
+          "label": "Father of kings",
+          "locator": "1.3.40–49, 1.3.68–71",
+          "note": "Banquo sees beards on the three women. They say kings will come from him. The exact spot on the heath is a guess.",
+          "refs": [2]
+        },
+        {
+          "id": "banquo/court",
+          "place": "Forres",
+          "label": "Duncan’s heir",
+          "locator": "1.3.40, 1.4.41–48",
+          "note": "Duncan makes Malcolm Prince of Cumberland in front of Macbeth. Editors read Forres where the Folio prints “Soris” and place the court there.",
+          "refs": [2, 3, 4, 5]
+        },
+        {
+          "id": "banquo/nests",
+          "place": "Inverness",
+          "label": "The summer guests",
+          "locator": "1.6.4–12",
+          "note": "Banquo notices the hanging nests under the stonework. He judges the air by where the martlets breed.",
+          "refs": [7]
+        }
+      ]
+    },
+    {
+      "name": "Duncan",
+      "major": true,
+      "tint": "#80611a",
+      "time": "1.4–1.6",
+      "note": "The king names his heir at court. At Inverness he puts himself in the care of his hosts.",
+      "stops": ["Forres", "Inverness"],
+      "refs": [2, 3, 4, 5, 7, 8],
+      "visits": [
+        {
+          "id": "duncan/court",
+          "place": "Forres",
+          "label": "Duncan’s heir",
+          "locator": "1.3.40, 1.4.41–48",
+          "note": "Duncan makes Malcolm Prince of Cumberland in front of Macbeth. Editors read Forres where the Folio prints “Soris” and place the court there.",
+          "refs": [2, 3, 4, 5]
+        },
+        {
+          "id": "duncan/guest",
+          "place": "Inverness",
+          "label": "Martlets on the walls",
+          "locator": "1.4.48, 1.6.1–12, 2.2.17–20, 2.2.84–85",
+          "note": "Duncan praises the air. Banquo points out the martlets’ nests. That night Macbeth kills Duncan in his sleep, and the knocking begins at the south entry.",
+          "refs": [3, 7, 8]
+        }
+      ]
+    },
+    {
+      "name": "Malcolm",
+      "major": true,
+      "tint": "#234766",
+      "time": "1.4–1.6",
+      "note": "Malcolm hears his father name him heir. He accompanies Duncan to Macbeth’s castle.",
+      "stops": ["Forres", "Inverness"],
+      "refs": [2, 3, 4, 5, 7],
+      "visits": [
+        {
+          "id": "malcolm/court",
+          "place": "Forres",
+          "label": "Duncan’s heir",
+          "locator": "1.3.40, 1.4.41–48",
+          "note": "Duncan makes Malcolm Prince of Cumberland in front of Macbeth. Editors read Forres where the Folio prints “Soris” and place the court there.",
+          "refs": [2, 3, 4, 5]
+        },
+        {
+          "id": "malcolm/arrival",
+          "place": "Inverness",
+          "label": "A family visit",
+          "locator": "1.6.1–12",
+          "note": "The king arrives with both sons. They find Lady Macbeth ready to welcome the party.",
+          "refs": [7]
+        }
+      ]
+    },
+    {
+      "name": "The Sisters’ greetings",
+      "major": true,
+      "tint": "#685334",
+      "time": "1.3.51–89",
+      "note": "Three greetings for Macbeth and one for Banquo. These places stand for the words of the Sisters. The two men hear all four on the heath.",
+      "stops": ["Glamis", "Cawdor", "Scone", "Banquo’s road"],
+      "refs": [2, 9, 0, 10, 11, 12, 13],
+      "visits": [
+        {
+          "id": "promises/glamis",
+          "place": "Glamis",
+          "label": "1 · Thane of Glamis",
+          "locator": "1.3.51, 1.3.74",
+          "note": "Macbeth inherits Glamis when Sinel dies. The first greeting tells him what he knows.",
+          "refs": [2, 9]
+        },
+        {
+          "id": "promises/cawdor",
+          "place": "Cawdor",
+          "label": "2 · Thane of Cawdor",
+          "locator": "1.2.73–78, 1.3.52, 1.3.110",
+          "note": "Duncan has already given him Cawdor. Ross brings word only after the second greeting.",
+          "refs": [0, 2, 10]
+        },
+        {
+          "id": "promises/king",
+          "place": "Scone",
+          "label": "3 · King hereafter",
+          "locator": "1.3.53, 2.4.43–44",
+          "note": "The third greeting leaves Macbeth speechless. He goes to Scone for the crown after Duncan’s murder.",
+          "refs": [2, 11, 12]
+        },
+        {
+          "id": "promises/sons",
+          "place": "Banquo’s road",
+          "label": "4 · Banquo’s sons shall be kings",
+          "locator": "1.3.70, 1.3.89, 3.3.24–30",
+          "note": "The promise belongs to Banquo’s descendants. Fleance escapes the ambush. The road stands near the guessed palace.",
+          "refs": [2, 13]
+        }
+      ]
+    },
+    {
+      "name": "The battle reports",
+      "major": true,
+      "tint": "#614f37",
+      "time": "1.2.14–72",
+      "note": "A wounded officer describes Macdonwald’s forces. Ross tells the king what the victory costs Norway. The two reports give no marching route.",
+      "stops": ["Western Isles", "Fife", "Saint Colme’s Inch"],
+      "refs": [0, 14],
+      "visits": [
+        {
+          "id": "reports/levies",
+          "place": "Western Isles",
+          "label": "Kerns and gallowglasses",
+          "locator": "1.2.12–16",
+          "note": "The Captain says the islands supply Macdonwald with fighting men. The arrow points to their home off the map.",
+          "refs": [0]
+        },
+        {
+          "id": "reports/norway",
+          "place": "Fife",
+          "label": "Norway’s banners",
+          "locator": "1.2.56–66",
+          "note": "Ross comes from Fife. He tells Duncan how Cawdor helped the Norwegian king.",
+          "refs": [0]
+        },
+        {
+          "id": "reports/burial",
+          "place": "Saint Colme’s Inch",
+          "label": "Ten thousand dollars",
+          "locator": "1.2.68–72",
+          "note": "Sweno pays ten thousand dollars before the Scots allow him to bury his men. This little island in the Forth is Inchcolm.",
+          "refs": [0, 14]
+        }
+      ]
+    }
+  ]
+}

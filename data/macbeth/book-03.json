@@ -1,0 +1,77 @@
+{
+  "title": "Act 3",
+  "unit": "part",
+  "limits": "An editor places Macbeth’s palace at Forres. The play gives the distance of the ride round to the gate but leaves the road unnamed. The marks stand apart so the two scenes can be seen.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/2/4/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/3/1/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/3/4/",
+    "https://www.gutenberg.org/cache/epub/1533/pg1533.txt",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/2/1/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/3/3/"
+  ],
+  "routes": [
+    {
+      "name": "Macbeth",
+      "major": true,
+      "tint": "#493452",
+      "time": "3.1–3.4",
+      "note": "Macbeth holds court as king. At his banquet he finds his own seat taken.",
+      "stops": ["Scone", "The palace"],
+      "refs": [0, 1, 2, 3],
+      "visits": [
+        {
+          "id": "banquet/crown",
+          "place": "Scone",
+          "label": "Gone to Scone",
+          "locator": "2.4.41–44, 3.1.1–3",
+          "note": "Macbeth sets out for his coronation. When Banquo next speaks, he calls Macbeth king.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "banquet/court",
+          "place": "The palace",
+          "label": "The royal supper",
+          "locator": "3.1.15–17, 3.1.47–50, 3.4.41–62",
+          "note": "Forres is a guess for Macbeth’s palace. Banquo’s ghost sits in the king’s place at supper. Lennox still offers Macbeth the seat.",
+          "refs": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "name": "Banquo and Fleance",
+      "major": true,
+      "tint": "#365458",
+      "time": "3.1–3.3",
+      "note": "Father and son ride out together. Macbeth sends murderers to meet them before they reach the palace again.",
+      "stops": ["Inverness", "The palace", "Banquo’s road"],
+      "refs": [4, 1, 3, 5],
+      "visits": [
+        {
+          "id": "ambush/sword",
+          "place": "Inverness",
+          "label": "A sword at midnight",
+          "locator": "2.1.1–12",
+          "note": "Fleance takes his father’s sword. When he hears someone coming, Banquo asks for it back.",
+          "refs": [4]
+        },
+        {
+          "id": "ambush/ride",
+          "place": "The palace",
+          "label": "An afternoon ride",
+          "locator": "3.1.15–17, 3.1.39–41",
+          "note": "Banquo promises to come back for supper. His son rides with him. The palace at Forres is a guess.",
+          "refs": [1, 3]
+        },
+        {
+          "id": "ambush/torch",
+          "place": "Banquo’s road",
+          "label": "Almost a mile",
+          "locator": "3.3.16–30",
+          "note": "The horses go round while Banquo and Fleance walk by torchlight. The murderers kill Banquo and Fleance escapes. The road is a guess and the marks are spread apart.",
+          "refs": [5]
+        }
+      ]
+    }
+  ]
+}

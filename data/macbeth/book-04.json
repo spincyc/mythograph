@@ -1,0 +1,97 @@
+{
+  "title": "Act 4",
+  "unit": "part",
+  "limits": "The witches’ cave has no known site. The tower in Fife marks a later tradition at East Wemyss.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/4/1/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/4/2/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/4/3/",
+    "https://www.gutenberg.org/cache/epub/1533/pg1533.txt",
+    "https://en.wikipedia.org/wiki/Macduff%27s_Castle",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/5/8/",
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/5/3/"
+  ],
+  "routes": [
+    {
+      "name": "Macduff",
+      "major": true,
+      "tint": "#84502c",
+      "time": "4.1.161, 4.3",
+      "note": "Macduff leaves Fife for England. He finds Malcolm there and learns what his flight has cost.",
+      "stops": ["Fife", "England"],
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "macduff/departure",
+          "place": "Fife",
+          "label": "A family left behind",
+          "locator": "4.1.161–174, 4.2.1–10",
+          "note": "Lennox tells Macbeth that Macduff has fled. Lady Macduff cannot understand why he leaves them.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "macduff/england",
+          "place": "England",
+          "label": "News from Ross",
+          "locator": "4.1.161, 4.3.240–249",
+          "note": "Macduff joins Malcolm in England. Ross tells him that his wife and children are dead. The arrow points off the map.",
+          "refs": [0, 2]
+        }
+      ]
+    },
+    {
+      "name": "Lady Macduff and her son",
+      "major": true,
+      "tint": "#614f37",
+      "time": "4.2.92–98, 4.3.240–249",
+      "note": "Macbeth sends murderers to Macduff’s castle. The boy tries to save his mother. Neither survives.",
+      "stops": ["Macduff’s castle"],
+      "refs": [0, 1, 2, 3, 4],
+      "visits": [
+        {
+          "id": "family/castle",
+          "place": "Macduff’s castle",
+          "label": "The son’s warning",
+          "locator": "4.1.171–174, 4.2.92–98, 4.3.240–249",
+          "note": "The boy urges Lady Macduff to run as he lies dying. Ross reports the deaths of mother and children. The tower at East Wemyss is a guess based on local tradition.",
+          "refs": [0, 1, 2, 3, 4]
+        }
+      ]
+    },
+    {
+      "name": "The apparitions",
+      "major": true,
+      "tint": "#685334",
+      "time": "4.1.81–107",
+      "note": "Three apparitions speak in turn. The places belong to their predictions. The play never locates the meeting.",
+      "stops": ["Fife", "Dunsinane", "Birnam"],
+      "refs": [0, 5, 6],
+      "visits": [
+        {
+          "id": "promises/fife",
+          "place": "Fife",
+          "label": "5 · Beware Macduff",
+          "locator": "4.1.81–82",
+          "note": "The armed head names Macduff. Macbeth already fears the Thane of Fife.",
+          "refs": [0]
+        },
+        {
+          "id": "promises/birth",
+          "place": "Dunsinane",
+          "label": "6 · None of woman born",
+          "locator": "4.1.90–95, 5.8.15–22",
+          "note": "A bloody child promises safety. At Dunsinane Macduff tells Macbeth that he was cut from his mother’s womb.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "promises/branches",
+          "place": "Birnam",
+          "label": "7 · Till Birnam Wood remove",
+          "locator": "4.1.103–109, 5.3.1–3",
+          "note": "A crowned child holds a tree. Macbeth counts on the wood staying rooted where it is.",
+          "refs": [0, 6]
+        }
+      ]
+    }
+  ]
+}

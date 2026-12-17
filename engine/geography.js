@@ -2448,7 +2448,7 @@ function geometry(spec, file, origin = file, options = {}) {
           expect(
             town
               ? [0, 1].includes(v[4])
-              : ["river", "sea", "range", "forest", "polity", "arm", "nebula", "region", "plain", "desert", "marsh", "tier", "chamber"].includes(v[4]),
+              : ["river", "sea", "range", "forest", "polity", "arm", "nebula", "region", "plain", "desert", "marsh", "tier", "chamber", "warning"].includes(v[4]),
             loc,
             "invalid marker or title type",
           );

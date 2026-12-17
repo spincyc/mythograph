@@ -47,12 +47,13 @@ const AtlasLabels = ((base) => {
 
   function titleStyle(c, kind, size, scale) {
     const isItalic =
-      kind === "river" || kind === "sea" || kind === "forest" || kind === "range" || kind === "nebula" || kind === "plain" || kind === "desert" || kind === "marsh" || kind === "chamber";
+      kind === "river" || kind === "sea" || kind === "forest" || kind === "range" || kind === "nebula" || kind === "plain" || kind === "desert" || kind === "marsh" || kind === "chamber" || kind === "warning";
     const upper = !kind || kind === "polity" || kind === "arm" || kind === "region" || kind === "tier";
     let fill = c.pen;
     if (kind === "river" || kind === "sea" || kind === "arm") fill = c.water;
     else if (kind === "forest" || kind === "marsh" || kind === "nebula") fill = c.green;
     else if (kind === "range" || kind === "plain" || kind === "desert" || kind === "region" || kind === "tier") fill = c.trim;
+    else if (kind === "warning") fill = c.ink ? c.pen : c.dark ? "#ffa6a8" : "#891d23";
     else if (kind === "polity" && (c.star || c.elevation)) fill = c.trim;
 
     const fontSize = size * scale * c.font.titleScale * (kind === "polity" ? 1.02 : kind === "region" || kind === "tier" ? 0.92 : 1);
