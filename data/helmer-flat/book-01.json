@@ -1,0 +1,234 @@
+{
+  "title": "Act I",
+  "unit": "part",
+  "limits": "Christmas Eve opens at the hall door. The stairs and street below are drawn as the way in. The porter stays outside the flat.",
+  "sources": ["https://www.gutenberg.org/cache/epub/2542/pg2542.txt"],
+  "routes": [
+    {
+      "name": "At the doors",
+      "major": true,
+      "tint": "#276b71",
+      "time": "Act I · Christmas Eve",
+      "note": "Nora leaves one door open, listens at another and finally shuts the children away. The doors let us hear who is waiting on the other side.",
+      "refs": [0],
+      "stops": ["The hall", "Helmer’s study", "The nursery"],
+      "visits": [
+        {
+          "place": "The hall",
+          "id": "doors/open",
+          "label": "The bell rings",
+          "locator": "Act I · The porter appears",
+          "note": "Nora leaves the outer door open for the porter. The children must not see the Christmas tree yet.",
+          "refs": [0]
+        },
+        {
+          "place": "Helmer’s study",
+          "id": "doors/listen",
+          "label": "A voice from inside",
+          "locator": "Act I · Nora listens at Helmer’s door",
+          "note": "Nora goes to listen at the study door. Helmer hears her and calls out.",
+          "refs": [0]
+        },
+        {
+          "place": "The nursery",
+          "id": "doors/shut",
+          "label": "The children stay out",
+          "locator": "Act I · Anne opens the left door",
+          "note": "At the end of the act the children ask to see their mother. Nora tells Anne to keep them with her.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Nora",
+      "major": true,
+      "tint": "#276b71",
+      "time": "Act I · The Christmas parcels",
+      "note": "Nora comes home with presents and pays the porter. She wants the children to see the tree only when she has dressed it.",
+      "refs": [0],
+      "stops": ["The street door", "The hall", "The room", "The Christmas tree"],
+      "visits": [
+        {
+          "place": "The street door",
+          "id": "nora/shopping",
+          "label": "Coming home",
+          "locator": "Act I · The bell rings",
+          "note": "Nora has been shopping. Her walk up from the street is imagined.",
+          "refs": [0]
+        },
+        {
+          "place": "The hall",
+          "id": "nora/porter",
+          "label": "A tree for Christmas",
+          "locator": "Act I · The outer door stands open",
+          "note": "Nora arrives with parcels. Behind her the porter hands Helen a tree and a basket.",
+          "refs": [0]
+        },
+        {
+          "place": "The room",
+          "id": "nora/parcels",
+          "label": "A secret treat",
+          "locator": "Act I · The packet of macaroons",
+          "note": "Nora leaves the parcels on the small table and eats a macaroon or two. She slips the bag back into her pocket.",
+          "refs": [0]
+        },
+        {
+          "place": "The Christmas tree",
+          "id": "nora/candles",
+          "label": "Dressing the tree",
+          "locator": "Act I · Helen brings the tree",
+          "note": "Nora adds candles and flowers. She tries to put Krogstad out of her thoughts.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Krogstad",
+      "major": true,
+      "tint": "#634784",
+      "time": "Act I · Hide and seek",
+      "note": "Krogstad interrupts the children’s game. To make Nora speak to Helmer for him, he shows her the date above her father’s name.",
+      "refs": [0],
+      "stops": ["The stairs", "The hall", "The room", "The stairs"],
+      "visits": [
+        {
+          "place": "The stairs",
+          "id": "krogstad/returns",
+          "label": "Back again",
+          "locator": "Act I · The knock during the game",
+          "note": "Krogstad has already called on Helmer. He comes back while Nora plays with the children.",
+          "refs": [0]
+        },
+        {
+          "place": "The hall",
+          "id": "krogstad/ajar",
+          "label": "An open door",
+          "locator": "Act I · A knock goes unheard",
+          "note": "He says he found the outer door open. Nobody notices him at first.",
+          "refs": [0]
+        },
+        {
+          "place": "The room",
+          "id": "krogstad/forgery",
+          "label": "The wrong date",
+          "locator": "Act I · Nora admits signing",
+          "note": "Nora’s father dies on 29 September. His signature on the bond carries the date 2 October. Nora admits writing his name.",
+          "refs": [0]
+        },
+        {
+          "place": "The stairs",
+          "id": "krogstad/threat",
+          "label": "A warning",
+          "locator": "Act I · Krogstad bows and goes",
+          "note": "Krogstad tells Nora that if he loses his position she will fall with him. He leaves through the hall.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Mrs Linde",
+      "major": true,
+      "tint": "#5c743b",
+      "time": "Act I · A stranger calls",
+      "note": "Christine has come to look for work. At first Nora does not recognise her old friend.",
+      "refs": [0],
+      "stops": ["The hall", "The room", "The stove"],
+      "visits": [
+        {
+          "place": "The hall",
+          "id": "linde/stranger",
+          "label": "A visitor",
+          "locator": "Act I · Helen announces a stranger",
+          "note": "Helen shows in a woman dressed for travel. Christine has taken the stairs slowly.",
+          "refs": [0]
+        },
+        {
+          "place": "The room",
+          "id": "linde/recognition",
+          "label": "Old friends",
+          "locator": "Act I · Nora helps with the wraps",
+          "note": "Nora recognises Christine. She asks her to sit and get warm.",
+          "refs": [0]
+        },
+        {
+          "place": "The stove",
+          "id": "linde/warmth",
+          "label": "A talk by the fire",
+          "locator": "Act I · Christine tells her story",
+          "note": "Christine tells Nora how her husband died. Nora offers to speak to Torvald about work for her.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Dr Rank",
+      "major": true,
+      "tint": "#34598e",
+      "time": "Act I · Rank joins the women",
+      "note": "Rank leaves his friend’s study to find Nora with Christine. He goes downstairs with Helmer and Christine as the children arrive.",
+      "refs": [0],
+      "stops": ["Helmer’s study", "The room", "The hall"],
+      "visits": [
+        {
+          "place": "Helmer’s study",
+          "id": "rank/call",
+          "label": "A morning call",
+          "locator": "Act I · Rank leaves the study",
+          "note": "Rank calls back to his friend as he comes out. He has met Christine on the stairs.",
+          "refs": [0]
+        },
+        {
+          "place": "The room",
+          "id": "rank/treat",
+          "label": "Forbidden sweets",
+          "locator": "Act I · Nora offers macaroons",
+          "note": "Nora blames Christine for bringing the sweets. She puts one in Rank’s mouth.",
+          "refs": [0]
+        },
+        {
+          "place": "The hall",
+          "id": "rank/departure",
+          "label": "Coats on",
+          "locator": "Act I · The children arrive",
+          "note": "Rank goes to fetch his coat. He leaves with the others as the children come in.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Anne",
+      "major": false,
+      "tint": "#997127",
+      "time": "Act I · The children come home",
+      "note": "Anne brings Ivar, Bob and Emmy home. They stay to play with Nora until Krogstad interrupts.",
+      "refs": [0],
+      "stops": ["The hall", "The room", "The nursery"],
+      "visits": [
+        {
+          "place": "The hall",
+          "id": "anne/snow",
+          "label": "Home from the snow",
+          "locator": "Act I · The children’s voices",
+          "note": "The children are at the door with Anne. Nora runs to meet them.",
+          "refs": [0]
+        },
+        {
+          "place": "The room",
+          "id": "anne/play",
+          "label": "Snowballs",
+          "locator": "Act I · Nora takes the baby",
+          "note": "Nora asks the little ones about their games in the snow. She offers to take off their wraps.",
+          "refs": [0]
+        },
+        {
+          "place": "The nursery",
+          "id": "anne/coffee",
+          "label": "Through the left door",
+          "locator": "Act I · Nora offers hot coffee",
+          "note": "Anne goes into the room on the left. Nora brings the children to her when Krogstad returns.",
+          "refs": [0]
+        }
+      ]
+    }
+  ]
+}
