@@ -2,12 +2,22 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const vm = require("node:vm");
 const { readFileSync } = require("node:fs");
-const { siteJSON } = require("../tools/build");
+const { siteJSON, siteThumb, renderThumbSVG } = require("../tools/build");
 const context = vm.createContext({
   Cartography: require("../atlas/render/base"), AtlasLabels: {}, Journeys: {}, AtlasCanvas: {},
   document: { getElementById: () => null }, atob, Blob, DecompressionStream, Response,
 });
 vm.runInContext(readFileSync(require.resolve("../atlas/reader/state"), "utf8"), context);
+
+test("hosted previews round-trip the full SVG and plain sites keep standalone images", async () => {
+  const { compile } = require("../engine/spec");
+  const [world] = compile({ spec: "data/earthsea-timeline/map.json", reliefTier: "none" }).worlds;
+  const svg = renderThumbSVG(world);
+  assert.equal(siteThumb(world, {}), svg);
+  const envelope = siteThumb(world, { pack: true });
+  assert.ok(Buffer.byteLength(envelope) < Buffer.byteLength(svg));
+  assert.deepEqual(await context._MR.unpack(JSON.parse(envelope)), { svg });
+});
 
 test("the site reader recovers nested fields without changing Unicode, numbers or addresses", async () => {
   const record = { id: "city", _url: "data/city.json", chapters: [{ n: 4.25, city: "Łódź" }], routes: ["旅", "Δ"] };

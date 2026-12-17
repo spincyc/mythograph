@@ -1562,6 +1562,14 @@ function siteJSON(record, options, fields) {
   return JSON.stringify(publicFields);
 }
 
+// Pages serves static files without per-resource encoding headers. Use the
+// same lossless envelope as the sheet data, independently for each preview.
+const thumbUrl = (id, options) => `thumbs/${id}.svg${options.pack ? ".json" : ""}`;
+function siteThumb(world, options) {
+  const svg = renderThumbSVG(world);
+  return options.pack ? siteJSON({ svg }, options, ["svg"]) : svg;
+}
+
 function writeCacheFile(file, bytes) {
   // Parallel sheet jobs can share a master. Publish only complete files.
   const tmp = file + "." + randomUUID() + ".tmp";
@@ -1604,7 +1612,7 @@ function writeSheet(w, dir, defaults, options = {}) {
   const customJourneys = w.journeys && JSON.stringify(w.journeys) !== defaults.journeys;
 
   // Draw the library plate for each sheet.
-  if (!options.skipThumb) fs.writeFileSync(path.join(dir, `thumbs/${w.id}.svg`), renderThumbSVG(w));
+  if (!options.skipThumb) fs.writeFileSync(path.join(dir, thumbUrl(w.id, options)), siteThumb(w, options));
 
   // Dual-tier WebP relief emission via strict content-addressed engine/relief.js.
   let reliefUrl = null;
@@ -1698,7 +1706,7 @@ function writeIndexes(data, dir, options = {}) {
       _bookCount: w.books.length,
       _series: [...new Set(w.books.map((b) => b.series))],
       _titles: w.books.map((b) => b.title),
-      _thumbUrl: `thumbs/${w.id}.svg`,
+      _thumbUrl: thumbUrl(w.id, options),
       _url: `data/${w.id}.json`,
       ...(reliefUrl ? { _reliefUrl: reliefUrl } : {}),
       ...(reliefHdUrl ? { _reliefHdUrl: reliefHdUrl } : {}),
@@ -1887,6 +1895,7 @@ module.exports = {
   companions,
   renderHTML,
   siteJSON,
+  siteThumb,
   buildSite,
   build,
   renderThumbSVG,

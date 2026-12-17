@@ -425,7 +425,7 @@ make -j2 dist/plates-piranesi.tar.zst
 
 The first command checks the register and individual sheets, runs the tests, and builds both sites in `_site/`. The second writes the vector reader and collection readers to `dist/`. Print packs also need zstd and enough memory for Chromium to render each plate. Use `plate-packs` to make them all.
 
-The published site losslessly compresses large JSON fields. The reader expands them with the browser’s native `DecompressionStream` API. For plain JSON use `node tools/build.js --site <folder>`. Standalone files open without fetching or unpacking these resources.
+The published site losslessly compresses large JSON fields and individual SVG previews. The reader expands them with the browser’s native `DecompressionStream` API, loading previews as they approach the viewport. For plain JSON and SVG use `node tools/build.js --site <folder>`. Standalone files open without fetching or unpacking these resources.
 
 Make tracks the parts and volumes named by each map. The cached worlds in `.build/worlds/` feed the checks, thumbnails, site and offline editions. Both sizes of terrain share the renderer’s existing cache. Use `make clean` to discard generated sites, bundles and compilation results. It keeps authoring patches and terrain.
 

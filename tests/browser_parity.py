@@ -275,6 +275,10 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         assert landing["images"] == landing["entries"], "Every --site entry must use a lazily loaded image"
         assert eval_js(cdp, sid, "_MR.libraryEntries().length") == expected_entries
         assert landing["plateCanvases"] == 0, "Zero <canvas> elements should exist on --site library plates"
+        packed_previews = manifest["worlds"][0]["_thumbUrl"].endswith(".svg.json")
+        if packed_previews:
+            wait_for("document.querySelector('#shelves img[data-plate]')?.naturalWidth > 100")
+            assert 0 < len({p for p in cdp.served_paths if p.endswith(".svg.json")}) < landing["entries"]
         m_landing = snap_metrics(cdp, sid, "site-landing@1440x900@2x")
 
         # Test #catalogFilter matches regions ("Shire" -> Lord of the Rings)
@@ -307,7 +311,8 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             };
             const tree = pick('tree'), timeline = pick('timeline');
             const earthsea = [...document.querySelectorAll('#shelves > li')].find(e => e.querySelector('strong').textContent === 'Earthsea');
-            const selected = [earthsea.querySelector('img').getAttribute('src'), earthsea.querySelector('a').hash,
+            const image = earthsea.querySelector('img');
+            const selected = [image.dataset.plate || image.getAttribute('src'), earthsea.querySelector('a').hash,
                 earthsea.querySelector('.holding-kind').textContent];
             pick('');
             const result = { tree, timeline, selected, section: type('cross-section'), city: type('city map') };
@@ -329,7 +334,8 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         assert {"Earthsea", "Salvation’s Child", "War and Peace"} <= set(kinds["timeline"]), kinds["timeline"]
         assert {"The Solar Cycle", "The Rifters Trilogy"} <= set(kinds["section"]), kinds["section"]
         assert {"Foundation", "Mrs Dalloway"} <= set(kinds["city"]), kinds["city"]
-        assert kinds["selected"] == ["thumbs/earthsea-timeline.svg", "#earthsea-timeline", "Timeline · 1 of 4 sheets"], kinds["selected"]
+        earthsea = "thumbs/earthsea-timeline.svg" + (".json" if packed_previews else "")
+        assert kinds["selected"] == [earthsea, "#earthsea-timeline", "Timeline · 1 of 4 sheets"], kinds["selected"]
 
         # Test global search (v4 compact search.json, async hydration + O(N) bucketing)
         eval_js(cdp, sid, "document.getElementById('searchAll').click()")

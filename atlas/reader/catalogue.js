@@ -97,7 +97,8 @@
 
   function mountedPlate(sheet, img, eager = false) {
     const src = sheet?.img || img || sheet?._thumbUrl;
-    if (src) return `<img src="${esc(src)}" width="700" height="480" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async">`;
+    const attr = src?.endsWith(".svg.json") ? "data-plate" : "src";
+    if (src) return `<img ${attr}="${esc(src)}" width="700" height="480" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async">`;
     return '<canvas width="0" height="0" aria-hidden="true"></canvas>';
   }
 
@@ -201,8 +202,7 @@
     moreObserver?.disconnect();
     moreObserver = null;
     for (const e of mounted.values()) {
-      const canvas = e.el.querySelector("canvas");
-      if (canvas) seen.unobserve(canvas);
+      detachPlate(e.el);
       delete e.el;
     }
     mounted.clear();
@@ -323,8 +323,7 @@
     function feature(e) {
       [...choice.children].forEach((button, i) => button.setAttribute("aria-pressed", String(features[i] === e)));
       const sheet = e.sheets?.[0];
-      const canvas = link.querySelector("canvas");
-      if (canvas) seen.unobserve(canvas);
+      detachPlate(link);
       link.href = "#work/" + (e.works?.[0][0] || sheet.id);
       link.innerHTML = `<span class="plate">${mountedPlate(sheet, e.img, true)}</span>
         <span class="feature-copy"><strong>${esc(e.title)}</strong>
@@ -358,11 +357,53 @@
     showEntries();
   }
 
+  // Hosted previews use the sheet decoder, but never load a sheet. Keep
+  // each blob URL alive only while its card is mounted, including when a
+  // filter changes before a slow request finishes.
+  let previews;
+  const requests = new WeakMap();
+  async function showPreview(image) {
+    previews?.unobserve(image);
+    if (!image.isConnected || image.src || requests.has(image)) return;
+    const controller = new AbortController();
+    requests.set(image, controller);
+    try {
+      const response = await fetch(image.dataset.plate, { signal: controller.signal });
+      if (!response.ok) throw Error("Preview unavailable");
+      const { svg } = await MR.unpack(await response.json());
+      if (image.isConnected && !controller.signal.aborted)
+        image.src = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    } catch {
+      // Leave the title and link usable offline. Retry on the next mount.
+    } finally {
+      requests.delete(image);
+    }
+  }
+
+  function detachPlate(el) {
+    const canvas = el.querySelector("canvas");
+    if (canvas) seen.unobserve(canvas);
+    const image = el.querySelector("img[data-plate]");
+    if (!image) return;
+    previews?.unobserve(image);
+    requests.get(image)?.abort();
+    if (image.src) URL.revokeObjectURL(image.src);
+  }
+
   // Only standalone builds draw thumbnails. A weak association lets discarded
   // plates, including those in earlier batches, release their canvas buffers.
   const canvasSheets = new WeakMap();
   let seen;
   function observePlate(el, sheet) {
+    const image = el.querySelector("img[data-plate]");
+    if (image) {
+      if (typeof IntersectionObserver === "undefined" || image.loading === "eager")
+        return queueMicrotask(() => showPreview(image));
+      previews ??= new IntersectionObserver(list => {
+        for (const { target, isIntersecting } of list) if (isIntersecting) showPreview(target);
+      }, { rootMargin: "600px" });
+      return previews.observe(image);
+    }
     const canvas = el.querySelector("canvas");
     if (!canvas) return;
     canvasSheets.set(canvas, sheet);

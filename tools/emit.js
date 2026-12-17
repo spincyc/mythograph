@@ -41,7 +41,11 @@ switch (op) {
     build.writeSheet(readWorld(id), out, defaults, { skipThumb: true, requireHD: true, pack: true });
     break;
   }
-  case "thumb": save(build.renderThumbSVG(readWorld(id))); break;
+  case "thumb":
+    save(build.siteThumb(readWorld(id), { pack: true }));
+    // Retire the previous Make output on an incremental upgrade.
+    fs.rmSync(path.join(path.dirname(out), id + ".svg"), { force: true });
+    break;
   case "check": {
     // A fresh CI checkout has new timestamps even for unchanged inputs.
     // Cache hits require identical sheet, checker and renderer content.

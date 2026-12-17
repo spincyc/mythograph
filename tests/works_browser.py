@@ -94,6 +94,8 @@ def check(browser, source, width):
             for image in get("#shelves img").all()[:4]:
                 # A phone's fourth plate can be outside the lazy-load margin.
                 image.scroll_into_view_if_needed()
+                if image.get_attribute("data-plate"):
+                    expect(image).to_have_attribute("src", re.compile(r"^blob:"))
                 assert image.evaluate("i => i.decode().then(() => i.naturalWidth > 100)")
         else:
             page.wait_for_function("""() => {

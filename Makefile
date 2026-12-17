@@ -32,7 +32,7 @@ $(DEPS): data/collection.json tools/make-deps.js $(ENGINE) $(wildcard data/*/map
 	@$(NODE) tools/make-deps.js > $@.tmp && mv $@.tmp $@
 
 WORLDS := $(SHEETS:%=$(BUILD)/worlds/%.json)
-THUMBS := $(SHEETS:%=$(SITE)/thumbs/%.svg)
+THUMBS := $(SHEETS:%=$(SITE)/thumbs/%.svg.json)
 JSONS := $(SHEETS:%=$(SITE)/data/%.json)
 TERRAIN := $(LAND_SHEETS:%=$(SITE)/relief/%.webp) $(LAND_SHEETS:%=$(SITE)/relief-hd/%.webp)
 STATE := $(BUILD)/$(SITE)/site.json
@@ -58,7 +58,7 @@ $(BUILD)/worlds/%.json: $(COMPILER) tools/emit.js
 	@$(EMIT) world $@ $*
 $(BUILD)/checks/%.ok: $(BUILD)/worlds/%.json $(RENDER) $(COMPILER) $(BUILDER) $(FONTS) tools/check.js tools/export.js tools/review.js tools/tasks.js tools/type.js
 	@$(EMIT) check $@ $* $^ >/dev/null
-$(SITE)/thumbs/%.svg: $(BUILD)/worlds/%.json $(RENDER) $(BUILDER)
+$(SITE)/thumbs/%.svg.json: $(BUILD)/worlds/%.json $(RENDER) $(BUILDER)
 	@$(EMIT) thumb $@ $*
 
 # The terrain engine computes both WebP tiers together and verifies their
