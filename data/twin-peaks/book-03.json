@@ -1,0 +1,168 @@
+{
+  "title": "Fire Walk with Me",
+  "limits": "Deer Meadow opens the film a year before Laura’s last week. The pilot supplies the discovery of the body and Ronette’s walk across the bridge. The course of the river is a guess.",
+  "sources": [
+    "https://twinpeaks.fandom.com/wiki/Deer_Meadow",
+    "https://twinpeaks.fandom.com/wiki/Fat_Trout_Trailer_Park",
+    "https://en.wikipedia.org/wiki/Twin_Peaks:_Fire_Walk_with_Me",
+    "https://twinpeaks.fandom.com/wiki/Twin_Peaks:_Fire_Walk_with_Me",
+    "https://twinpeaks.fandom.com/wiki/Highway_21",
+    "https://twinpeaks.fandom.com/wiki/Jacques_Renault%27s_cabin",
+    "https://twinpeaks.fandom.com/wiki/Train_car",
+    "https://twinpeaks.fandom.com/wiki/Blue_Pine_Lodge",
+    "https://twinpeaks.fandom.com/wiki/Pilot",
+    "https://twinpeaksblog.com/2019/08/16/setting-the-stage-ronettes-bridge/"
+  ],
+  "routes": [
+    {
+      "name": "Teresa Banks",
+      "major": true,
+      "tint": "#664188",
+      "time": "Deer Meadow prologue",
+      "note": "Teresa works at Hap’s Diner and lives at the Fat Trout Trailer Park. Both belong to Deer Meadow, a single point at this scale.",
+      "stops": ["Deer Meadow"],
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "banks/deer",
+          "place": "Deer Meadow",
+          "label": "A body in Wind River",
+          "locator": "Prologue · Deer Meadow",
+          "note": "Teresa’s body turns up in Wind River. The southwest location follows the pilot and the film. The Secret History of Twin Peaks puts Deer Meadow much closer to Twin Peaks.",
+          "refs": [0, 1, 2]
+        }
+      ]
+    },
+    {
+      "name": "Laura’s last night",
+      "major": true,
+      "tint": "#1257a1",
+      "time": "The last night and the pilot’s opening",
+      "note": "Laura leaves James at Sparkwood and 21. Leland takes her and Ronette from the cabin to the train car. After the killing the water carries her back to town.",
+      "stops": [
+        "Palmer house", "Sparkwood Road", "The Log Lady’s cabin", "Jacques Renault’s cabin", "The train car",
+        "The river", "Blue Pine Lodge"
+      ],
+      "refs": [3, 2, 4, 5, 6, 7, 8],
+      "visits": [
+        {
+          "id": "laura/palmer",
+          "place": "Palmer house",
+          "label": "Leaving home",
+          "locator": "Final evening · the Palmer house",
+          "note": "Laura slips away from home and meets James. They go into the woods together.",
+          "refs": [3, 2]
+        },
+        {
+          "id": "laura/spark",
+          "place": "Sparkwood Road",
+          "label": "Sparkwood and 21",
+          "locator": "The last ride · the traffic light",
+          "note": "James stops his motorcycle at the intersection. Laura jumps off, cries out that she loves him and runs into the trees.",
+          "refs": [4, 3]
+        },
+        {
+          "id": "laura/log",
+          "place": "The Log Lady’s cabin",
+          "label": "Past the Log Lady",
+          "locator": "The last night · the trail",
+          "note": "Laura meets Jacques, Leo and Ronette. On their way up the trail to Jacques’s cabin, the four pass the Log Lady’s place.",
+          "refs": [5]
+        },
+        {
+          "id": "laura/jacques",
+          "place": "Jacques Renault’s cabin",
+          "label": "Leland at the window",
+          "locator": "The last night · Jacques Renault’s cabin",
+          "note": "Leland watches from outside. He knocks Jacques down and takes Laura and Ronette away.",
+          "refs": [5, 2]
+        },
+        {
+          "id": "laura/car",
+          "place": "The train car",
+          "label": "The ring",
+          "locator": "The last night · the train car",
+          "note": "Leland brings Laura and Ronette here, bound. Ronette falls out and gets away. Laura puts on the ring MIKE throws in so BOB cannot take her, and Leland kills her. A note in blood reads “Fire walk with me”.",
+          "refs": [6, 2]
+        },
+        {
+          "id": "laura/water",
+          "place": "The river",
+          "label": "The river",
+          "locator": "After the murder · screenplay scenes 226–227",
+          "note": "Leland wraps Laura in plastic and carries her from the train car. He lowers her into the river.",
+          "refs": [2, 6]
+        },
+        {
+          "id": "laura/lodge",
+          "place": "Blue Pine Lodge",
+          "label": "At the water’s edge",
+          "locator": "Pilot · opening on Black Lake",
+          "note": "Pete Martell goes fishing. He finds Laura on the stones below Blue Pine Lodge and calls the sheriff.",
+          "refs": [7, 8]
+        }
+      ]
+    },
+    {
+      "name": "Ronette",
+      "major": true,
+      "tint": "#53622e",
+      "time": "The last night and the pilot",
+      "note": "Ronette escapes from the train car. By morning she has crossed a state line, but the direction of the crossing is a guess.",
+      "stops": ["The train car", "Rail bridge", "Over the state line"],
+      "refs": [2, 6, 9, 8],
+      "visits": [
+        {
+          "id": "ronette/car",
+          "place": "The train car",
+          "label": "A way out",
+          "locator": "The last night · the train car",
+          "note": "An angel appears to Ronette. Her bonds come loose, and she falls out of the car.",
+          "refs": [2, 6]
+        },
+        {
+          "id": "ronette/rail",
+          "place": "Rail bridge",
+          "label": "The railway",
+          "locator": "Pilot · the bridge",
+          "note": "Ronette walks along the tracks with rope still around her wrists. A railway bridge carries the line across the river.",
+          "refs": [9, 8]
+        },
+        {
+          "id": "ronette/found",
+          "place": "Over the state line",
+          "label": "Beyond the line",
+          "locator": "Pilot · discovery",
+          "note": "The case crosses a state line and the FBI sends Cooper. Ronette goes to Calhoun Memorial Hospital.",
+          "refs": [9, 8]
+        }
+      ]
+    },
+    {
+      "name": "The FBI and the missing agents",
+      "tint": "#395565",
+      "time": "Deer Meadow prologue",
+      "note": "Chester Desmond disappears in Deer Meadow. In Philadelphia, Phillip Jeffries walks back into the FBI office.",
+      "stops": ["Deer Meadow", "Philadelphia"],
+      "refs": [0, 2, 3],
+      "visits": [
+        {
+          "id": "desmond/deer",
+          "place": "Deer Meadow",
+          "label": "A missing ring",
+          "locator": "Prologue · Fat Trout Trailer Park",
+          "note": "Desmond searches for the ring missing from Teresa’s hand. He vanishes at the trailer park.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "desmond/pa",
+          "place": "Philadelphia",
+          "label": "An agent reappears",
+          "locator": "Prologue · Philadelphia",
+          "note": "Phillip Jeffries turns up in Gordon Cole’s office. He speaks of a meeting above a convenience store and disappears again.",
+          "refs": [3, 2]
+        }
+      ]
+    }
+  ]
+}

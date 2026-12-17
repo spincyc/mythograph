@@ -1,0 +1,141 @@
+{
+  "title": "Season 2",
+  "unit": "season",
+  "limits": "Episodes 8–29 follow the pilot and the seven numbered episodes of the first season. The two corridors suggest how the rooms repeat. Their turns and lengths are guesses.",
+  "sources": [
+    "https://twinpeaks.fandom.com/wiki/Episode_29",
+    "https://twinpeaks.fandom.com/wiki/Twin_Peaks_Sheriff%27s_Department",
+    "https://twinpeaks.fandom.com/wiki/Glastonbury_Grove",
+    "https://twinpeaksgazette.com/2017/07/22/iconography-of-the-red-room/",
+    "https://twinpeaks.fandom.com/wiki/Red_room",
+    "https://twinpeaks.fandom.com/wiki/Great_Northern_Hotel",
+    "https://en.wikipedia.org/wiki/Twin_Peaks_season_3",
+    "https://en.wikipedia.org/wiki/List_of_Twin_Peaks_episodes",
+    "https://twinpeaks.fandom.com/wiki/Pearl_Lakes",
+    "https://twinpeaks.fandom.com/wiki/Dead_Dog_Farm",
+    "https://twinpeaks.fandom.com/wiki/Listening_Post_Alpha",
+    "https://twinpeaks.fandom.com/wiki/Owl_Cave"
+  ],
+  "routes": [
+    {
+      "name": "Cooper into the Lodge",
+      "major": true,
+      "tint": "#1b6479",
+      "time": "Episode 29",
+      "note": "Cooper follows Annie Blackburn into the Red Room. His double catches him there, and the man who wakes in the hotel sees BOB in the mirror.",
+      "stops": ["Sheriff’s station", "Glastonbury Grove", "The Red Room", "Cooper’s double", "Great Northern Hotel"],
+      "refs": [0, 1, 2, 3, 4, 5, 6],
+      "visits": [
+        {
+          "id": "lodge/station",
+          "place": "Sheriff’s station",
+          "label": "The smell of oil",
+          "locator": "Episode 29 · sheriff’s station",
+          "note": "The Log Lady brings in a jar of oil. Ronette remembers its smell from the night of Laura’s murder.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "lodge/grove",
+          "place": "Glastonbury Grove",
+          "label": "Twelve sycamores",
+          "locator": "Episode 29 · Glastonbury Grove",
+          "note": "Twelve sycamores surround a pool that smells of scorched engine oil. On the right night a curtain hangs across the middle. Cooper walks through it, and Truman sees him vanish.",
+          "refs": [2, 0]
+        },
+        {
+          "id": "lodge/red",
+          "place": "The Red Room",
+          "label": "Through the curtain",
+          "locator": "Episode 29 · the waiting room",
+          "note": "Cooper walks by the Venus de Milo. The Man from Another Place calls this a waiting room, and Laura promises to see Cooper again in twenty-five years.",
+          "refs": [3, 0, 4]
+        },
+        {
+          "id": "lodge/double",
+          "place": "Cooper’s double",
+          "label": "The room repeats",
+          "locator": "Episode 29 · the chase",
+          "note": "Cooper finds another room just like the first. His double pursues him through the curtains.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "lodge/hotel",
+          "place": "Great Northern Hotel",
+          "label": "The man in the mirror",
+          "locator": "Episode 29 · the Great Northern",
+          "note": "The man in Cooper’s bed asks after Annie. In the bathroom he smashes the mirror, and BOB looks out at him.",
+          "refs": [0, 5, 6]
+        }
+      ]
+    },
+    {
+      "name": "Windom Earle and Annie",
+      "major": true,
+      "tint": "#895521",
+      "time": "Episodes 28–29",
+      "note": "Earle abducts Annie after she wins the Miss Twin Peaks contest. He takes her into the woods in Pete Martell’s truck.",
+      "stops": ["Twin Peaks", "Glastonbury Grove"],
+      "refs": [7, 0, 2],
+      "visits": [
+        {
+          "id": "earle/town",
+          "place": "Twin Peaks",
+          "label": "The lights go out",
+          "locator": "Episode 28 · Miss Twin Peaks",
+          "note": "Annie Blackburn wins the pageant. Windom Earle takes her away in the confusion.",
+          "refs": [7, 0]
+        },
+        {
+          "id": "earle/grove",
+          "place": "Glastonbury Grove",
+          "label": "Into the circle",
+          "locator": "Episode 29 · Glastonbury Grove",
+          "note": "Annie prays as Earle leads her through the trees. They vanish behind a curtain.",
+          "refs": [2, 0]
+        }
+      ]
+    },
+    {
+      "name": "Cooper and the clues in the woods",
+      "tint": "#4a6556",
+      "time": "Episodes 10, 19–20, 25–29",
+      "note": "Leland remembers a man by the lakes. Major Briggs describes a search in the forest, and Cooper comes to see a map in the carvings at Owl Cave.",
+      "stops": ["Pearl Lakes", "Dead Dog Farm", "Listening Post Alpha", "Owl Cave"],
+      "refs": [8, 9, 7, 10, 11, 2],
+      "visits": [
+        {
+          "id": "clues/lakes",
+          "place": "Pearl Lakes",
+          "label": "An old neighbour",
+          "locator": "Episode 10 · Leland’s memory",
+          "note": "Leland remembers a neighbour at his grandfather’s place near Pearl Lakes, close to Glastonbury Grove. He recognises the man in the drawing of BOB.",
+          "refs": [8]
+        },
+        {
+          "id": "clues/farm",
+          "place": "Dead Dog Farm",
+          "label": "Fresh tracks",
+          "locator": "Episodes 19–20 · Dead Dog Farm",
+          "note": "Cooper looks over a deserted bungalow. He sees fresh tire tracks, then discovers cocaine inside.",
+          "refs": [9, 7]
+        },
+        {
+          "id": "clues/post",
+          "place": "Listening Post Alpha",
+          "label": "Major Briggs explains",
+          "locator": "Episode 20 · Briggs’s account",
+          "note": "Briggs describes his work for the Air Force. The search for the White Lodge leads back to his station on Blue Pine Mountain.",
+          "refs": [10]
+        },
+        {
+          "id": "clues/owl",
+          "place": "Owl Cave",
+          "label": "A map in the rock",
+          "locator": "Episodes 25–29 · Owl Cave",
+          "note": "An owl flies at the investigators in the cave. The marks on the wall turn out to be a map that leads Cooper to the grove.",
+          "refs": [11, 2, 7]
+        }
+      ]
+    }
+  ]
+}

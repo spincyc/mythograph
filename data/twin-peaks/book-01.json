@@ -1,0 +1,260 @@
+{
+  "title": "Season 1",
+  "unit": "season",
+  "limits": "The pilot comes first, followed by Episodes 1–7. The town appears at four times the scale of the valley. The first trip into the Red Room is a dream. The morning scenes and the scattered clues in each season follow the cuts between places.",
+  "sources": [
+    "https://twinpeaks.fandom.com/wiki/Twin_Peaks,_Washington",
+    "https://www.twinpeaks.org/faqeps.htm",
+    "https://twinpeaks.fandom.com/wiki/Pilot",
+    "https://twinpeaks.fandom.com/wiki/Calhoun_Memorial_Hospital",
+    "https://twinpeaks.fandom.com/wiki/Great_Northern_Hotel",
+    "https://en.wikipedia.org/wiki/List_of_Twin_Peaks_episodes",
+    "https://twinpeaks.fandom.com/wiki/Horne%27s_Department_Store",
+    "https://twinpeaks.fandom.com/wiki/One_Eyed_Jacks",
+    "https://twinpeaks.fandom.com/wiki/Blue_Pine_Lodge",
+    "https://twinpeaks.fandom.com/wiki/Train_car",
+    "https://twinpeaks.fandom.com/wiki/Bookhouse",
+    "https://twinpeaks.fandom.com/wiki/Highway_21",
+    "https://twinpeaks.fandom.com/wiki/Jacques_Renault%27s_cabin",
+    "https://twinpeaks.fandom.com/wiki/Twin_Peaks_High_School",
+    "https://twinpeaks.fandom.com/wiki/Big_Ed%27s_Gas_Farm",
+    "https://twinpeaks.fandom.com/wiki/Roadhouse",
+    "https://twinpeaksblog.com/2018/11/25/twin-peaks-location-gazebo-at-easter-park/",
+    "https://twinpeaks.fandom.com/wiki/Double_R_Diner",
+    "https://twinpeaks.fandom.com/wiki/Packard_Sawmill",
+    "https://twinpeaksgazette.com/2017/07/22/iconography-of-the-red-room/",
+    "https://twinpeaks.fandom.com/wiki/Red_room"
+  ],
+  "routes": [
+    {
+      "name": "Cooper arrives",
+      "major": true,
+      "tint": "#215798",
+      "time": "Pilot and Episode 1",
+      "note": "Dale Cooper dictates the distances to Diane on his drive into town. He meets Harry Truman at the hospital and takes a room above White Tail Falls.",
+      "stops": ["Welcome sign", "Calhoun Memorial Hospital", "Great Northern Hotel"],
+      "refs": [0, 1, 2, 3, 4, 5],
+      "visits": [
+        {
+          "id": "arrival/sign",
+          "place": "Welcome sign",
+          "label": "Five miles from Canada",
+          "locator": "Pilot · the road into town",
+          "note": "Twin Peaks lies between White Tail Mountain and Blue Pine Mountain. The welcome sign gives the population as 51,201.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "arrival/hospital",
+          "place": "Calhoun Memorial Hospital",
+          "label": "The federal case",
+          "locator": "Pilot · Calhoun Memorial Hospital",
+          "note": "Ronette Pulaski crosses the state line, which brings the FBI into the case. Cooper asks Sheriff Harry Truman to work with him.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "arrival/hotel",
+          "place": "Great Northern Hotel",
+          "label": "Room 315",
+          "locator": "Pilot and Episode 1 · Great Northern Hotel",
+          "note": "Cooper stays at Ben Horne’s timber hotel. Audrey Horne introduces herself over breakfast.",
+          "refs": [4, 5]
+        }
+      ]
+    },
+    {
+      "name": "Audrey goes north",
+      "major": true,
+      "tint": "#74528f",
+      "time": "Episodes 5–6",
+      "note": "Audrey Horne follows a lead from the perfume counter. Her father owns the store and the casino across the Canadian border.",
+      "stops": ["Horne’s Department Store", "One Eyed Jacks"],
+      "refs": [6, 5, 7],
+      "visits": [
+        {
+          "id": "audrey/store",
+          "place": "Horne’s Department Store",
+          "label": "The perfume counter",
+          "locator": "Episodes 5–6 · Horne’s Department Store",
+          "note": "Audrey learns that Laura and Ronette both worked here. Audrey gets a job and overhears the manager recruiting for One Eyed Jacks.",
+          "refs": [6, 5]
+        },
+        {
+          "id": "audrey/jacks",
+          "place": "One Eyed Jacks",
+          "label": "A knot in a cherry stem",
+          "locator": "Episode 6 · One Eyed Jacks",
+          "note": "Audrey wins Blackie over with a trick. She gets a job at the brothel attached to the casino.",
+          "refs": [7, 5]
+        }
+      ]
+    },
+    {
+      "name": "Truman and the search party",
+      "tint": "#326243",
+      "time": "Pilot and Episodes 3, 5",
+      "note": "The search starts on the shore of Black Lake. A photograph leads Cooper and Truman to two cabins deep in the woods.",
+      "stops": ["Blue Pine Lodge", "The train car", "Bookhouse", "The Log Lady’s cabin", "Jacques Renault’s cabin"],
+      "refs": [8, 2, 9, 10, 11, 5, 12],
+      "visits": [
+        {
+          "id": "search/lodge",
+          "place": "Blue Pine Lodge",
+          "label": "Wrapped in plastic",
+          "locator": "Pilot · the shore at Blue Pine Lodge",
+          "note": "Pete Martell sets out to fish and finds a body by a log. Dr Hayward says Laura’s first name and Harry Truman gives her full name.",
+          "refs": [8, 2]
+        },
+        {
+          "id": "search/car",
+          "place": "The train car",
+          "label": "Half a heart",
+          "locator": "Pilot · the abandoned carriage",
+          "note": "The deputies find the scene of the killing. Half of Laura’s heart necklace lies among the clues.",
+          "refs": [9, 2]
+        },
+        {
+          "id": "search/book",
+          "place": "Bookhouse",
+          "label": "The Bookhouse Boys",
+          "locator": "Episode 3 · the Bookhouse",
+          "note": "Harry tells Cooper about the men who watch the woods. They meet in a coffee house on Main Street.",
+          "refs": [10, 11, 5]
+        },
+        {
+          "id": "search/log",
+          "place": "The Log Lady’s cabin",
+          "label": "What the log saw",
+          "locator": "Episode 5 · the trail",
+          "note": "The Log Lady stops the searchers for tea. She tells them what her log heard on the night Laura died.",
+          "refs": [5, 12]
+        },
+        {
+          "id": "search/jacques",
+          "place": "Jacques Renault’s cabin",
+          "label": "Waldo and a broken chip",
+          "locator": "Episode 5 · Jacques Renault’s cabin",
+          "note": "Music plays on a turntable. The searchers find Waldo the mynah bird in a cage and a poker chip with a piece missing.",
+          "refs": [12, 5]
+        }
+      ]
+    },
+    {
+      "name": "Donna Hayward",
+      "tint": "#087c79",
+      "time": "Pilot and Episode 6",
+      "note": "Donna gets a message from James and slips away to the Roadhouse. Later they enlist Maddy’s help to draw Dr Jacoby out.",
+      "stops": ["High school", "Big Ed’s Gas Farm", "Haywards’ house", "The Roadhouse", "Easter Park"],
+      "refs": [2, 13, 14, 15, 16, 5],
+      "visits": [
+        {
+          "id": "donna/school",
+          "place": "High school",
+          "label": "An empty desk",
+          "locator": "Pilot · morning roll call",
+          "note": "Laura never arrives for class. Donna and James understand what has happened before the principal makes the announcement.",
+          "refs": [2, 13]
+        },
+        {
+          "id": "donna/ed",
+          "place": "Big Ed’s Gas Farm",
+          "label": "James leaves a message",
+          "locator": "Pilot · Big Ed’s Gas Farm",
+          "note": "James leaves a note for Donna with his uncle. Ed hands it to her at the gas station.",
+          "refs": [2, 14]
+        },
+        {
+          "id": "donna/hayward",
+          "place": "Haywards’ house",
+          "label": "Overheard at home",
+          "locator": "Pilot · the Haywards’ house",
+          "note": "Donna overhears her father discussing Laura’s necklace. She asks her sister Harriet to cover for her.",
+          "refs": [2]
+        },
+        {
+          "id": "donna/bar",
+          "place": "The Roadhouse",
+          "label": "A fight breaks out",
+          "locator": "Pilot · the Roadhouse",
+          "note": "A singer performs on the little stage. Donna arrives to meet James and slips away in the confusion of a fight.",
+          "refs": [2, 15]
+        },
+        {
+          "id": "donna/park",
+          "place": "Easter Park",
+          "label": "A phone call from Laura",
+          "locator": "Episode 6 · the gazebo at Easter Park",
+          "note": "Maddy dresses up as Laura. While James and Donna wait nearby, Maddy calls Dr Jacoby and leads him to think Laura is alive.",
+          "refs": [16, 5]
+        }
+      ]
+    },
+    {
+      "name": "The news spreads",
+      "tint": "#83572f",
+      "time": "Pilot and Episode 7",
+      "note": "The news reaches the people who live and work along Main Street. By the end of the season the mill is on fire.",
+      "stops": ["Palmer house", "Double R Diner", "Hurleys’ house", "Packard Sawmill"],
+      "refs": [2, 17, 14, 18, 5],
+      "visits": [
+        {
+          "id": "morning/palmer",
+          "place": "Palmer house",
+          "label": "A mother calls upstairs",
+          "locator": "Pilot · Palmer house",
+          "note": "Sarah calls for Laura and searches her room. She begins phoning around town.",
+          "refs": [2]
+        },
+        {
+          "id": "morning/rr",
+          "place": "Double R Diner",
+          "label": "Out the diner door",
+          "locator": "Pilot · Double R Diner",
+          "note": "Bobby leaves the diner with Shelly. Norma watches them go from her place on the corner of Main Street and Falls Avenue.",
+          "refs": [2, 17]
+        },
+        {
+          "id": "morning/hurley",
+          "place": "Hurleys’ house",
+          "label": "Nadine’s drapes",
+          "locator": "Pilot · the Hurleys’ house",
+          "note": "Ed and Nadine live next to the gas station. Nadine wants Ed to collect her new drapes.",
+          "refs": [2, 14]
+        },
+        {
+          "id": "morning/mill",
+          "place": "Packard Sawmill",
+          "label": "The mill falls silent",
+          "locator": "Pilot and Episode 7 · Packard Sawmill",
+          "note": "Josie shuts the mill when she hears about Laura. By the end of the season Shelly is trapped inside as the building burns.",
+          "refs": [18, 5]
+        }
+      ]
+    },
+    {
+      "name": "Cooper’s dream",
+      "tint": "#465078",
+      "time": "Episode 2",
+      "note": "At the Great Northern, Cooper dreams of a room hung with curtains. He wakes knowing the killer’s name.",
+      "stops": ["Great Northern Hotel", "The Red Room"],
+      "refs": [4, 5, 19, 20],
+      "visits": [
+        {
+          "id": "dream/hotel",
+          "place": "Great Northern Hotel",
+          "label": "Asleep at the hotel",
+          "locator": "Episode 2 · Cooper’s bed",
+          "note": "Cooper goes to sleep in his room. In his dream he is much older.",
+          "refs": [4, 5]
+        },
+        {
+          "id": "dream/red",
+          "place": "The Red Room",
+          "label": "A whisper in his ear",
+          "locator": "Episode 2 · the dream",
+          "note": "The Man from Another Place dances. A woman who looks like Laura leans down and whispers to Cooper.",
+          "refs": [19, 20, 5]
+        }
+      ]
+    }
+  ]
+}
