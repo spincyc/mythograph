@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 186 | 573 | 205 | 213 | 155 | 249 | 180 |
+| Current inventory | 759 | 192 | 567 | 202 | 210 | 155 | 249 | 180 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 365 | 13 | 25 | 1 | 19 | 20 |
+| Current inventory | 359 | 11 | 25 | 1 | 19 | 20 |
 
 ## Family medians
 
@@ -29,15 +29,15 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 12 | 67 | 0 | 0 | 10 | 10 |
+| land | Current inventory | 172 | 12 | 69 | 0 | 0 | 10 | 10 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 7 | 82 | 39 | 0 | 0 | 13 |
+| timeline | Current inventory | 163 | 7 | 83 | 39 | 0 | 0 | 13 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
-| genealogy | Current inventory | 77 | 6 | 36 | 0 | 0 | 0 | 13 |
+| genealogy | Current inventory | 77 | 6 | 37 | 0 | 0 | 0 | 13 |
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-164 sheets in 37 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+170 sheets in 39 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -140,6 +140,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `paradise-lost-bridge` | 0 | 0 | 0 | 41 → 58 | 0 | 1 → 11 | 0 | 0 | 0 | Pass |
 | `paradise-lost-kin` | 0 → 6 | 0 → 37 | 0 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
 | `paradise-lost-timeline` | 1 → 6 | 28 → 105 | 28 → 50 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
+| `pilgrims-progress` | 7 → 11 | 50 → 90 | 0 | 0 | 4 → 9 | 2 → 6 | 22 → 38 | 182 → 237 | 0 | Pass |
+| `pilgrims-progress-crossings` | 0 | 0 | 0 | 99 → 103 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
+| `pilgrims-progress-kin` | 0 → 7 | 0 → 49 | 0 | 0 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
+| `pilgrims-progress-timeline` | 2 → 12 | 32 → 184 | 32 → 106 | 0 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `river-of-stars` | 0 | 0 | 0 | 69 → 89 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `river-of-stars-kin` | 2 → 14 | 5 → 80 | 0 | 0 | 0 | 2 → 8 | 0 | 0 | 0 | Pass |
 | `river-of-stars-road` | 1 → 16 | 5 → 89 | 0 | 0 | 1 → 11 | 1 → 6 | 4 → 66 | 288 → 385 | 0 | Pass |
@@ -161,6 +165,8 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `theban-plays` | 0 | 0 | 0 | 92 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
 | `theban-plays-kin` | 0 → 7 | 0 → 45 | 0 | 0 | 0 | 1 → 9 | 0 | 0 | 0 | Pass |
 | `theban-plays-land` | 5 → 20 | 13 → 72 | 0 | 0 | 0 | 1 → 15 | 8 → 44 | 217 → 320 | 0 | Pass |
+| `things-fall-apart-kin` | 0 → 6 | 0 → 46 | 0 | 0 | 0 | 3 → 25 | 0 | 0 | 0 | Pass |
+| `things-fall-apart-land` | 11 → 19 | 24 → 60 | 0 | 0 | 0 → 6 | 1 → 27 | 13 → 40 | 124 → 192 | 0 | Pass |
 | `three-kingdoms` | 0 | 0 | 0 | 205 → 206 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
 | `three-kingdoms-kin` | 0 → 9 | 0 → 50 | 0 | 0 | 0 | 1 → 11 | 0 | 0 | 0 | Pass |
 | `three-kingdoms-land` | 5 → 13 | 11 → 46 | 0 | 0 | 25 | 5 → 7 | 6 → 33 | 247 → 203 | 0 | Pass |

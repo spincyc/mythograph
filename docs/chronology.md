@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,047 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,121 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1385 connections, including 239 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1391 connections, including 239 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -121,7 +121,7 @@ The reader’s **Links** view lets you inspect 1385 connections, including 239 j
 | [Orlando Furioso](#orlando-furioso) | chronicle | 1 book | 91 | 7 |
 | [Os Sertões](#os-sertoes) | chronicle | 1 book | 103 | 8 |
 | [Paradise Lost](#paradise-lost) | warp · narrative | 1 book | 50 | 7 |
-| [The Pilgrim’s Progress](#pilgrims-progress) | chronicle | 2 parts | 32 | 6 |
+| [The Pilgrim’s Progress](#pilgrims-progress) | chronicle | 2 parts | 106 | 12 |
 | [Vālmīki’s Rāmāyaṇa](#ramayana) | warp · narrative | 1 book | 29 | 0 |
 | [Reamde and Fall](#reamde-and-fall) | chronicle | 2 books | 22 | 5 |
 | [River of Stars](#river-of-stars) | chronicle | 1 book | 107 | 16 |
@@ -1258,7 +1258,7 @@ The steps give order alone. The pause at the lake, creation and Adam’s earlies
 <a id="pilgrims-progress"></a>
 ## [The Pilgrim’s Progress](../data/pilgrims-progress-timeline/geography.json)
 
-Read the two dreams in the order of Offor’s text. Each step is a scene. The prayer begins about midnight on Saturday. The seven days belong to the later demolition.
+Read the two parts in the order of Offor’s text. Each step is a scene. The prayer begins about midnight on Saturday. The seven days belong to the later demolition.
 
 Follow Much-afraid from the return of the eight to her father’s summons. At the river she makes her own choice.
 

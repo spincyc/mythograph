@@ -187,6 +187,10 @@ The [publisher’s sample](https://www.penguinrandomhouse.com/books/392080/tigan
 
 Kay’s [prologue](https://brightweavings.com/prologue-to-ysabel/) and [chapter 5 selection](https://brightweavings.com/hsysabel-2/) provide the English opening and café scene. The other chapter readings through the final descent use an unofficial, unlinked transcription of [Ibragimova’s translation](https://fantlab.ru/edition30384). The precise printing and complete English text remain unchecked. Chapter 13 gives water in the golden cup where [Gobble’s guide](https://brightweavings.com/ysabelguide/) gives wine. Chapter 19 supports the child and the sisters’ deduction but leaves the father unnamed.
 
+### Things Fall Apart
+
+The [Anchor catalogue](https://www.penguinrandomhouse.com/books/565351/things-fall-apart-by-chinua-achebe/9780385474542/) identifies the edition. The [library excerpt](https://penguinrandomhouselibrary.com/book/?isbn=9780385474542) includes the opening of chapter 2. Readings through chapter 25 use unofficial, unlinked English transcriptions. The sources count individual chapters from the same edition. In chapter 5 Obiageli brings the first wife’s food from her mother’s hut. Chapter 19 calls her Ojiugo’s daughter. The chart shows her father and leaves the maternal link open.
+
 ### Low Town
 
 The [US opening](https://www.penguinrandomhouse.com/books/209621/low-town-by-daniel-polansky/9780307743343/) reaches Chapter 1, block 35. The [UK preview](https://cdn.waterstones.com/special/pdf/9781444721317.pdf) places the chapter break just after the grate. An unlinked, unofficial English transcription continues to the last drink at the Earl. Later chapter numbers are missing. The survey and timeline locate those scenes by place and action, from Yancey at the quay to the Aerie, Wren’s rescue and the funeral.

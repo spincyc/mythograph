@@ -10,14 +10,33 @@ const event = id => time.geography.events.find(e => e.id === id);
 
 test("Christian returns to the arbour, then leaves a warning at the stile", () => {
   const [alone, together] = road.books[0].routes;
-  assert.deepEqual(alone.stops.slice(5, 9), ["Arbour", "Hill Difficulty", "Arbour", "Hill Difficulty"]);
-  assert.deepEqual(together.stops.slice(2, 5), ["By-path Stile", "Doubting Castle", "By-path Stile"]);
+  assert.deepEqual(alone.stops.slice(0, 13), [
+    "City of Destruction", "Slough", "Turning", "Overhanging hill", "Turning", "Wicket gate",
+    "Interpreter’s house", "Cross", "Spring", "Arbour", "Hill Difficulty", "Arbour", "Hill Difficulty",
+  ]);
+  assert.deepEqual(together.stops.slice(0, 6), [
+    "Vanity Fair", "Below Hill Lucre", "Riverside", "By-path Stile", "Doubting Castle", "By-path Stile",
+  ]);
   const pause = road.passages.find(p => p.break);
   assert.equal(pause.from, "Delectable Mountains");
   assert.deepEqual(pause.names, [together.name]);
   assert.match(pause.break, /wakes/);
   assert.equal(event("prayer").date, "Saturday night");
   assert.equal(event("key").date, "Before dawn");
+});
+
+test("The two remembered roads keep the different gaps in their accounts", () => {
+  const faithful = road.books[0].routes.find(r => r.name === "Faithful");
+  assert.deepEqual(faithful.stops.slice(0, 2), ["City of Destruction", "Wicket gate"]);
+  assert.deepEqual(faithful.stops.slice(-2), ["Vanity Fair", "Celestial Gate"]);
+  const fearing = road.books[1].routes.find(r => r.name === "Fearing");
+  assert.deepEqual(fearing.stops.slice(-3), ["Vanity Fair", "Enchanted Ground", "Last river"]);
+  for (const route of [faithful, fearing]) {
+    const gap = road.passages.find(p => p.break && p.names.includes(route.name));
+    assert.equal(gap.from, "Vanity Fair");
+    assert.equal(gap.to, route.stops[route.stops.indexOf(gap.from) + 1]);
+    assert.ok(route.visits.every(v => v.locator && v.refs.length));
+  }
 });
 
 test("Hopeful stands first and only the pair with certificates enter", () => {
@@ -58,9 +77,25 @@ test("The two readings of the second son make four sons in either case", () => {
   assert.deepEqual(samuel.refs, [0, 1]);
   assert.ok(!nodes.some(n => n.name === "Simon"));
   assert.ok(unions.some(u => u.partners.join() === "samuel,grace"));
-  assert.deepEqual(edges.filter(e => e.kind === "parent").map(e => e.to), ["phoebe", "grace", "martha", "afraid"]);
+  assert.deepEqual(edges.filter(e => e.kind === "parent").map(e => e.to), [
+    "phoebe", "grace", "martha", "afraid", "father", "christian", "heir",
+  ]);
   assert.match(event("nursery").locator, /13339/);
   assert.match(event("nursery").note, /never describes the handover/);
+});
+
+test("The two sets of children have different roles in Stand-fast’s last request", () => {
+  const { nodes, unions } = kin.geography;
+  const other = unions.find(u => u.partners.includes("stand"));
+  assert.deepEqual(other.children, ["five"]);
+  assert.equal(nodes.find(n => n.id === "five").name, "Five children");
+  const branches = nodes.filter(n => n.id.startsWith("line-"));
+  assert.equal(branches.length, 4);
+  assert.ok(branches.every(n => n.kind === "lineage" && n.status === "inferred"));
+  assert.match(event("message").note, /five children/);
+  assert.ok(event("message").t < event("sons").t);
+  const stand = road.books[1].routes.find(r => r.name === "Stand-fast");
+  assert.deepEqual(stand.stops, ["Enchanted Ground", "Beulah", "Last river"]);
 });
 
 test("Every link from Bunyan’s road reaches a cited passage in its own part", () => {

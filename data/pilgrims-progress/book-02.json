@@ -4,7 +4,8 @@
   "limits": "Prudence calls the second son Samuel at Beautiful. The 1684 transcription calls him Simon at his marriage to Grace and at the stile. Offor has Samuel throughout these scenes. All four mothers agree to care at the King’s expense. The dreamer never describes the handover. The dreamer leaves before seeing the four sons, their wives or their children cross. He later hears they are still alive.",
   "sources": [
     "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
-    "https://publish.uwo.ca/~shroyer/authors/Bunyan/texts/Pilgrim_2_ch.html"
+    "https://publish.uwo.ca/~shroyer/authors/Bunyan/texts/Pilgrim_2_ch.html",
+    "https://johnbunyan.org/en/pilgrims-progress-part-2-christiana/"
   ],
   "routes": [
     {
@@ -16,15 +17,19 @@
         "City of Destruction",
         "Slough",
         "Wicket gate",
+        "Orchard wall",
         "Interpreter’s house",
         "Cross",
+        "Spring",
         "Arbour",
         "Hill Difficulty",
         "Beautiful",
         "Humiliation",
         "Shadow of Death",
+        "Cave mouth",
         "Gaius’s inn",
         "Vanity Fair",
+        "Below Hill Lucre",
         "Riverside",
         "By-path Stile",
         "Delectable Mountains",
@@ -57,6 +62,17 @@
           "note": "Sagacity departs. The dreamer now watches the group directly. Christiana takes the lead amid the noise of the dog."
         },
         {
+          "id": "family/orchard",
+          "place": "Orchard wall",
+          "label": "Fruit over the wall",
+          "locator": "II · Offor 9964–9986",
+          "refs": [0],
+          "note": "The boys eat fruit overhanging the path despite their mother’s warning.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=illness", "label": "What Samuel remembers" }
+          ]
+        },
+        {
           "id": "family/house",
           "place": "Interpreter’s house",
           "label": "An escort",
@@ -71,6 +87,17 @@
           "locator": "II · Offor 10532–10580",
           "refs": [0],
           "note": "A pause recalls Christian’s burden. Christiana asks about pardon and Great-heart explains it. The earlier fall into the sepulchre is remembered."
+        },
+        {
+          "id": "family/spring",
+          "place": "Spring",
+          "label": "Let the water settle",
+          "locator": "II · Offor 10740–10754",
+          "refs": [0],
+          "note": "Great-heart shows where Christian once drank. This party collects water in an earthen pot and waits for the dirt to settle.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=spring", "label": "A change at the spring" }
+          ]
         },
         {
           "id": "family/arbour",
@@ -113,12 +140,26 @@
           "note": "Fear turns Christiana’s attention to the experience of her husband. The group can ask a guide for reassurance."
         },
         {
+          "id": "family/cave",
+          "place": "Cave mouth",
+          "label": "Maul confronts the guide",
+          "locator": "II · Offor 11891–11935",
+          "refs": [0],
+          "note": "Near the end of the valley Maul emerges from the cave and accuses the guide of stealing people away. Great-heart defeats him.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=maul", "label": "His accusation" }
+          ]
+        },
+        {
           "id": "family/inn",
           "place": "Gaius’s inn",
           "label": "Two marriages",
-          "locator": "II · Offor 12896–12905",
-          "refs": [0],
-          "note": "Matthew marries Mercy and James marries Gaius’s daughter Phoebe. More than ten days of hospitality follow."
+          "locator": "II · Offor 12896–12905 · 1684, p. 161",
+          "refs": [0, 1],
+          "note": "Matthew marries Mercy and James marries Gaius’s daughter Phoebe. More than ten days of hospitality follow.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=weddings", "label": "At the inn" }
+          ]
         },
         {
           "id": "family/fair",
@@ -127,6 +168,14 @@
           "locator": "II · Offor 13205–13220 · 1684, pp. 78, 172, 178",
           "refs": [0, 1],
           "note": "Martha marries Joseph. Grace marries the second son. Prudence calls the second son Samuel at Beautiful. The 1684 transcription calls him Simon at his marriage to Grace and at the stile. Offor has Samuel throughout these scenes."
+        },
+        {
+          "id": "family/lucre",
+          "place": "Below Hill Lucre",
+          "label": "At the old monument",
+          "locator": "II · Offor 13281–13302",
+          "refs": [0],
+          "note": "After remembering Faithful’s death, the company comes up to Hill Lucre and the pillar of salt. The account leaves the fate of By-ends at the mine uncertain."
         },
         {
           "id": "family/meadow",
@@ -164,7 +213,10 @@
           "label": "Great-heart’s map",
           "locator": "II · Offor 13936–14006",
           "refs": [0],
-          "note": "A pocket map helps Great-heart judge a difficult turn in darkness. His consultation contrasts with ignored directions on the earlier pilgrimage."
+          "note": "A pocket map helps Great-heart judge a difficult turn in darkness. His consultation contrasts with ignored directions on the earlier pilgrimage.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=map", "label": "The right-hand way" }
+          ]
         },
         {
           "id": "family/light",
@@ -254,10 +306,43 @@
     {
       "name": "Despondency and Much-afraid",
       "major": true,
-      "note": "II · 14395–14419. Later the father receives a call. His daughter chooses to go too.",
+      "note": "II · 13392–13499 and 14395–14419. Later the father receives a call. His daughter chooses to go too.",
       "refs": [0],
-      "stops": ["Beulah", "Last river"],
+      "stops": ["Doubting Castle", "By-path Stile", "Delectable Mountains", "Beulah", "Last river"],
       "visits": [
+        {
+          "id": "daughter/castle",
+          "place": "Doubting Castle",
+          "label": "Found alive",
+          "locator": "II · Offor 13392–13404",
+          "refs": [0],
+          "note": "The prisoners are a father and daughter. Their rescuers find them while pulling down the castle.",
+          "links": [
+            { "hash": "#pilgrims-progress-crossings?item=ruin", "label": "The rescue" }
+          ]
+        },
+        {
+          "id": "daughter/stile",
+          "place": "By-path Stile",
+          "label": "Food and dancing",
+          "locator": "II · Offor 13404–13424",
+          "refs": [0],
+          "note": "On the road Much-afraid dances with Ready-to-halt while Christiana revives Despondency with drink and food.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=dance", "label": "Back among the company" }
+          ]
+        },
+        {
+          "id": "daughter/heights",
+          "place": "Delectable Mountains",
+          "label": "Named at the door",
+          "locator": "II · Offor 13474–13499",
+          "refs": [0],
+          "note": "Father and daughter hear their names among the first called in by the Shepherds.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=invited", "label": "The Shepherds’ invitation" }
+          ]
+        },
         {
           "id": "daughter/light",
           "place": "Beulah",
@@ -275,6 +360,151 @@
           "note": "When her father receives his summons, Much-afraid chooses to go with him. She sings as she crosses. Nobody can make out the words.",
           "links": [
             { "hash": "#pilgrims-progress-crossings?item=sing", "label": "The daughter’s choice" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fearing",
+      "major": true,
+      "note": "II · 12081–12232. Great-heart remembers a former charge in conversation with Honest. The early delays reached him by report. He personally accompanied Fearing from the Interpreter’s house.",
+      "refs": [0, 2],
+      "stops": [
+        "Slough", "Wicket gate", "Interpreter’s house", "Cross", "Hill Difficulty", "Beautiful", "Humiliation",
+        "Shadow of Death", "Vanity Fair", "Enchanted Ground", "Last river"
+      ],
+      "visits": [
+        {
+          "id": "fearing/mire",
+          "place": "Slough",
+          "label": "A month of hesitation",
+          "locator": "II · Offor 12109–12121",
+          "refs": [0],
+          "note": "Great-heart has heard that Fearing stayed at the slough about a month, rejecting help and refusing to go home. One sunny morning he ventured across.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=fearing", "label": "The guide looks back" }
+          ]
+        },
+        {
+          "id": "fearing/wicket",
+          "place": "Wicket gate",
+          "label": "Two faint knocks",
+          "locator": "II · Offor 12121–12139 · Part II, Great-heart’s account of Fearing at the gate",
+          "refs": [0, 2],
+          "note": "He stands aside for later arrivals and barely taps the gate with the hammer. The One who opens it comes outside to meet him."
+        },
+        {
+          "id": "fearing/house",
+          "place": "Interpreter’s house",
+          "label": "The unused note",
+          "locator": "II · Offor 12139–12170",
+          "refs": [0],
+          "note": "Although his note requests shelter and a conductor, Fearing waits outside in the cold. Great-heart sees him from a window. He finally presents his note indoors."
+        },
+        {
+          "id": "fearing/cross",
+          "place": "Cross",
+          "label": "A little cheer",
+          "locator": "II · Offor 12172–12176",
+          "refs": [0],
+          "note": "The sight of the cross and sepulchre relieves some of the anxiety the guide has noticed since setting out."
+        },
+        {
+          "id": "fearing/summit",
+          "place": "Hill Difficulty",
+          "label": "The easy hill",
+          "locator": "II · Offor 12176–12179",
+          "refs": [0],
+          "note": "Fearing has little trouble with the hill or the lions. What troubles him is whether he will be welcome at the end."
+        },
+        {
+          "id": "fearing/beautiful",
+          "place": "Beautiful",
+          "label": "Behind a screen",
+          "locator": "II · Offor 12181–12189",
+          "refs": [0],
+          "note": "Great-heart leads him inside. Too shy to join a gathering, he listens to the conversation from behind a screen."
+        },
+        {
+          "id": "fearing/valley",
+          "place": "Humiliation",
+          "label": "Best of the valleys",
+          "locator": "II · Offor 12191–12201",
+          "refs": [0],
+          "note": "Here he embraces the ground and kisses the flowers. Great-heart remembers him walking about in the valley at daybreak."
+        },
+        {
+          "id": "fearing/shadow",
+          "place": "Shadow of Death",
+          "label": "A cry in the quiet",
+          "locator": "II · Offor 12203–12215",
+          "refs": [0],
+          "note": "The traveller cries out about the spirits he fears. Great-heart remembers that the valley itself remained unusually quiet."
+        },
+        {
+          "id": "fearing/fair",
+          "place": "Vanity Fair",
+          "label": "An angry visitor",
+          "locator": "II · Offor 12217–12221",
+          "refs": [0],
+          "note": "At Vanity it is the guide who feels afraid. Fearing objects to the fair so fiercely that Great-heart expects a fight."
+        },
+        {
+          "id": "fearing/sleep",
+          "place": "Enchanted Ground",
+          "label": "Quite awake",
+          "locator": "II · Offor 12221–12225",
+          "refs": [0],
+          "note": "Great-heart skips many episodes but singles out Fearing’s wakefulness on Enchanted Ground."
+        },
+        {
+          "id": "fearing/water",
+          "place": "Last river",
+          "label": "Barely wet",
+          "locator": "II · Offor 12223–12232 · Part II, Great-heart’s farewell to Fearing",
+          "refs": [0, 2],
+          "note": "Fearing expects to drown. The guide has never seen such low water. He sees Fearing start up towards the gate, then takes his leave."
+        }
+      ]
+    },
+    {
+      "name": "Stand-fast",
+      "major": true,
+      "note": "II · 14069–14134 and 14454–14522. Prayer on Enchanted Ground precedes a request in Beulah. His last speech comes from the middle of the river.",
+      "refs": [0],
+      "stops": ["Enchanted Ground", "Beulah", "Last river"],
+      "visits": [
+        {
+          "id": "stand/sleep",
+          "place": "Enchanted Ground",
+          "label": "A kneeling stranger",
+          "locator": "II · Offor 14069–14099 and 14117–14134",
+          "refs": [0],
+          "note": "The company finds Stand-fast on his knees. He reports that Madam Bubble withdrew just as the others came up.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=kneeling", "label": "The story behind his prayer" }
+          ]
+        },
+        {
+          "id": "stand/light",
+          "place": "Beulah",
+          "label": "News for home",
+          "locator": "II · Offor 14454–14478",
+          "refs": [0],
+          "note": "The post brings an open summons. Stand-fast wants his wife and five children to hear from Great-heart about Christiana and her family.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=message", "label": "Another family left behind" }
+          ]
+        },
+        {
+          "id": "stand/water",
+          "place": "Last river",
+          "label": "A pause halfway",
+          "locator": "II · Offor 14480–14522",
+          "refs": [0],
+          "note": "With the river calm, Stand-fast stops in midstream to address those on the bank. He compares his footing to that of the priests bearing the ark. He disappears from their view.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=jordan", "label": "The reference to Joshua" }
           ]
         }
       ]

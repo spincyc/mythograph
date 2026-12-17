@@ -1,7 +1,69 @@
 {
   "title": "Part I · Christian",
   "unit": "part",
-  "limits": "The opening gives Christian a wife and children. Their names here come from Part II.",
-  "sources": ["https://www.gutenberg.org/cache/epub/6048/pg6048.txt"],
-  "routes": []
+  "limits": "Christian tells Charity he has four children. Their names and their mother’s come from Part II.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+    "https://www.gutenberg.org/cache/epub/131/pg131-images.html",
+    "https://publish.uwo.ca/~shroyer/authors/Bunyan/texts/Pilgrim_1_ch.html",
+    "https://johnbunyan.org/en/pilgrims-progress-part-1/"
+  ],
+  "routes": [
+    {
+      "name": "An appeal to the family",
+      "note": "Christian gives the first account of the separation. His wife will answer it in the next dream.",
+      "stops": ["Christian", "Christiana", "Christian", "Christiana", "Christian", "Christiana"],
+      "visits": [
+        {
+          "id": "warning/christian",
+          "place": "Christian",
+          "label": "At home with the book",
+          "locator": "I · Offor 66–86 · PG 131 §11",
+          "refs": [0, 1],
+          "note": "The reader who stood with his back to his house goes indoors. His warning about the city includes his wife and children in the danger."
+        },
+        {
+          "id": "warning/christiana",
+          "place": "Christiana",
+          "label": "An attempted cure",
+          "locator": "I · Offor 86–98",
+          "refs": [0],
+          "note": "The family takes his fear for illness and tries to settle him with sleep. The account here gives the household’s response collectively."
+        },
+        {
+          "id": "warning/christian-129",
+          "place": "Christian",
+          "label": "A call from behind",
+          "locator": "I · Offor 129–145 · 1678, pp. 3, 15",
+          "refs": [0, 2],
+          "note": "Christian runs with his fingers in his ears when his family calls him back. Good-will will soon ask how he came to be alone."
+        },
+        {
+          "id": "warning/christiana-398",
+          "place": "Christiana",
+          "label": "A proposed reunion",
+          "locator": "I · Offor 398–402 and 468–492",
+          "refs": [0],
+          "note": "Worldly-wiseman proposes moving the family to Morality once Christian has found relief. The offer of cheap lodgings never reaches the rest of the household."
+        },
+        {
+          "id": "warning/christian-1618",
+          "place": "Christian",
+          "label": "Charity’s question",
+          "locator": "I · Offor 1618–1649 · PG 131 §125",
+          "refs": [0, 1],
+          "note": "At Beautiful, Christian counts four children. His account of the prayers and tears with which he tried to persuade them takes the reader back inside the house."
+        },
+        {
+          "id": "warning/christiana-1651",
+          "place": "Christiana",
+          "label": "In her husband’s account",
+          "locator": "I · Offor 1651–1664 · Part I, Charity before supper at Beautiful",
+          "refs": [0, 3],
+          "note": "Christian attributes his wife’s refusal to fear of losing this world. Charity then asks whether his own conduct might have discouraged her."
+        }
+      ],
+      "refs": [0, 1, 2, 3]
+    }
+  ]
 }

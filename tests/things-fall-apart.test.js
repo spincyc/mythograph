@@ -57,7 +57,9 @@ test("Obierika tells two listeners about Abame and then becomes a listener himse
 test("The empty pots attest to exclusion, the men repeat opposing claims", () => {
   const { routes } = land.books[0];
   assert.deepEqual(routes.find(r => r.visits[0].id === "water/whips").stops, ["Mbanta stream", "Forest church"]);
-  assert.equal(routes.find(r => r.visits[0].id === "spirits/enoch").stops[1], "Umuofia church");
+  const procession = loadReader().findVisit(land, "spirits/enoch");
+  assert.equal(procession.index, 1);
+  assert.deepEqual(procession.route.stops, ["Marketplace", "Enoch’s compound", "Umuofia church"]);
   assert.match(mark("water").note, /empty pots/);
   assert.equal(mark("charge").title, "One man");
   assert.equal(mark("denial").title, "Another man");
@@ -75,4 +77,35 @@ test("One Nwoye, three marriages, distinct ties of care and descent", () => {
   assert.ok(edges.some(e => e.kind === "foster" && e.from === "mother" && e.to === "ikemefuna"));
   checkRoute(loadReader(), kin, "#things-fall-apart-kin?node=nwoye", "nwoye");
   for (const world of [board, kin, land]) assert.ok(Buffer.byteLength(renderThumbSVG(world)) < plateLimit(world));
+});
+
+test("The maternal branches preserve earlier marriages and the evidence for each child", () => {
+  const { nodes, unions, edges } = kin.geography;
+  assert.deepEqual(unions.find(u => u.partners.includes("ojiugo")).children, ["nkechi"]);
+  assert.equal(unions.filter(u => u.partners.includes("ekwefi")).length, 2);
+  assert.deepEqual(unions.find(u => u.children?.includes("ezinma")).partners, ["okonkwo", "ekwefi"]);
+  const daughter = nodes.find(n => n.id === "obiageli");
+  for (const chapter of [5, 19, 20])
+    assert.ok(daughter.refs.some(i => kin.geography.sources[i].includes("chapter " + chapter + " ·")));
+  for (const id of ["obiageli", "nneka", "nwofia"]) {
+    assert.ok(edges.some(e => e.kind === "parent" && e.from === "okonkwo" && e.to === id));
+    assert.ok(!unions.some(u => u.children?.includes(id)));
+  }
+  const reader = loadReader();
+  const people = new Set(nodes.map(n => n.name));
+  for (const route of kin.books[0].routes) for (const visit of route.visits) {
+    assert.ok(people.has(visit.place));
+    assert.ok(visit.refs.some(i => kin.books[0].sources[i].includes(visit.locator.split(" · ")[0].toLowerCase() + " ·")));
+    assert.ok(mark(reader.parseHashRoute(visit.links[0].hash).params.item));
+  }
+});
+
+test("Nwoye’s college is a reported destination, and the final walk goes back to court", () => {
+  const reader = loadReader();
+  const college = reader.findVisit(land, "isaac/college");
+  assert.equal(college.route.stops[college.index], "Umuru");
+  assert.ok(land.passages.some(p => p.from === "Umuofia" && p.to === "Umuru" && p.break && !p.via));
+  const last = reader.findVisit(land, "last/paragraph");
+  assert.deepEqual(last.route.stops, ["Okonkwo’s compound", "Behind the wall", "Courthouse"]);
+  checkRoute(reader, board, last.route.visits[last.index].links[0].hash, "paragraph");
 });

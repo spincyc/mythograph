@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 7,047 events and 1385 links each have a locator and at least one source. The 77 genealogies have 2342 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4811 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 7,121 events and 1391 links each have a locator and at least one source. The 77 genealogies have 2374 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4811 indexed stops.
 
 <!-- /guide -->
 
@@ -169,7 +169,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Orlando Furioso | [chronicle · 91](../data/orlando-furioso-timeline/geography.json) | [28 / 4 / 14](../data/orlando-furioso-kin/geography.json) | [board · The borrowed face](../data/orlando-furioso-ring/map.json) | — |
 | Os Sertões | [chronicle · 103](../data/os-sertoes-timeline/geography.json) | — | [itinerary · Who reaches the square?](../data/os-sertoes-itinerary/map.json) | — |
 | Paradise Lost | [warp · narrative · 50](../data/paradise-lost-timeline/geography.json) | [25 / 6 / 14](../data/paradise-lost-kin/geography.json) | [board · One road, twice told](../data/paradise-lost-bridge/map.json) | — |
-| The Pilgrim’s Progress | [chronicle · 32](../data/pilgrims-progress-timeline/geography.json) | [14 / 5 / 4](../data/pilgrims-progress-kin/geography.json) | [board · Who gets through?](../data/pilgrims-progress-crossings/map.json) | — |
+| The Pilgrim’s Progress | [chronicle · 106](../data/pilgrims-progress-timeline/geography.json) | [29 / 7 / 9](../data/pilgrims-progress-kin/geography.json) | [board · Who gets through?](../data/pilgrims-progress-crossings/map.json) | — |
 | Vālmīki’s Rāmāyaṇa | [warp · narrative · 29](../data/ramayana-timeline/geography.json) | [17 / 4 / 12](../data/ramayana-kin/geography.json) | [board · A pause in the telling](../data/ramayana-flight/map.json) | — |
 | Reamde and Fall | [chronicle · 22](../data/reamde-and-fall-timeline/geography.json) | — | [board · Late recognition](../data/reamde-and-fall/map.json) · [itinerary · Two nights with Richard](../data/reamde-and-fall-itinerary/map.json) | — |
 | River of Stars | [chronicle · 107](../data/river-of-stars-timeline/geography.json) | [57 / 9 / 34](../data/river-of-stars-kin/geography.json) | [board · The seventh death](../data/river-of-stars/map.json) | — |
@@ -230,7 +230,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Dream of the Red Chamber | — | [10 / 4 / 2](../data/red-chamber-kin/geography.json) | [board · Out of earshot](../data/red-chamber/map.json) | — |
 | Noli Me Tángere and El Filibusterismo | — | [39 / 8 / 21](../data/rizal-kin/geography.json) | [board · Who left the boat?](../data/rizal/map.json) | — |
 | The Theban Plays | — | [23 / 5 / 14](../data/theban-plays-kin/geography.json) | [board · Blind spots](../data/theban-plays/map.json) | — |
-| Things Fall Apart | — | [12 / 3 / 7](../data/things-fall-apart-kin/geography.json) | [board · Who gets to speak?](../data/things-fall-apart/map.json) | — |
+| Things Fall Apart | — | [29 / 6 / 16](../data/things-fall-apart-kin/geography.json) | [board · Who gets to speak?](../data/things-fall-apart/map.json) | — |
 | The Woman in White | — | — | [board · Two Women, One Name](../data/woman-in-white/map.json) | — |
 | Frankenstein | — | — | [board · Voices within Voices](../data/frankenstein/map.json) | — |
 | The Eddas | — | — | [board · Kin and Killers](../data/eddas-kin/map.json) | — |

@@ -1,20 +1,89 @@
 {
   "title": "Things Fall Apart",
-  "sources": ["https://www.penguinrandomhouse.com/books/565351/things-fall-apart-by-chinua-achebe/paperback/"],
-  "limits": "A schematic drawing in chapter order. Positions, bends and building shapes are illustrative. The separate curves distinguish occasions on the same journey. Chapter 2 supplies the red wall and the half moon of huts, chapter 13 puts Mbanta beyond Mbaino, and chapter 17 places a church in a clearing. Chapter 24 describes the path to the court and stream. Chapter 25 returns to the wall after the years of exile.",
+  "sources": [
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 1 · Unoka’s flute and debts, Okonkwo’s titles",
+    "https://penguinrandomhouselibrary.com/book/?isbn=9780385474542",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 3 · Unoka at the Oracle, Nwakibie’s offer and the failed harvest",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 2 · the assembly, Mbaino’s settlement and the layout of the household",
+    "https://www.penguinrandomhouse.com/books/565351/things-fall-apart-by-chinua-achebe/paperback/",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 4 · care in the first hut, the Week of Peace and the cutting of seed yams",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 7 · the stories, Ezeudu’s warning, the forest path and Nwoye’s memory",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 5 · the broken water pot and three daughters bringing dishes",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 6 · the boys’ third bout and Chielo’s talk with Ekwefi",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 11 · Chielo’s call, the turn at Umuachi and the ring of hills",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 8 · Maduka and Nwoye compared, Akueke’s suitor and the bride-price",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 12 · return from the shrine and Akueke’s uri",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 9 · Ekwefi’s lost children, the search for the iyi-uwa and Ezinma’s fever",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 10 · the hearing at the ilo and the terms of reconciliation",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 13 · Ezeudu’s funeral, the yams moved at night and the flight to Mbanta",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 14 · the cousins’ gift of seed, Amikwu’s marriage and Uchendu’s questions",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 15 · the welcome in Uchendu’s obi, the report from Abame and the two bags",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 16 · Obierika’s encounter with Nwoye, the mother’s account and the hymn",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 17 · the forest clearing, Amikwu’s report and Nwoye’s break with his father",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 20 · the sons’ summons, the daughters’ pact and the court messengers",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 21 · Brown’s school, Isaac’s teacher training and the suitors",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 18 · the Easter parties, the empty pots and the disputed charge against Okoli",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 19 · the two names given in exile, rebuilding, cassava harvest and farewell",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 22 · Enoch’s act, the gathering of the egwugwu and the church in Umuofia",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 23 · detention, Ezinma’s interrupted visit and the enlarged fine",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 24 · the path from court, food for Okonkwo and the five messengers",
+    "Chinua Achebe, Things Fall Apart (Anchor, 1994), chapter 25 · the wall, Obierika’s accusation and the Commissioner’s walk back"
+  ],
+  "limits": "A schematic drawing in chapter order. Positions, bends and building shapes are illustrative. The separate curves distinguish occasions on the same journey. Chapter 2 supplies the red wall and the half moon of huts, chapter 13 puts Mbanta beyond Mbaino, and chapter 17 places a church in a clearing. Chapter 24 describes the path to the court and stream. Chapter 25 returns to the wall after the years of exile. The hill at the shrine and the arms of its enclosing ring follow chapters 3 and 11. Neither the number of hills nor compass bearings are given. Umuru is on the Great River in chapters 20–21. Positions of the three watercourses relative to each other are unknown. Chapter references follow Anchor (1994), checked in an unofficial ebook transcription.",
   "routes": [
     {
+      "name": "Unoka and the Oracle",
+      "time": "Chapters 1 and 3",
+      "note": "These memories of the flute player reach from a visit about money to a visit about failed crops. They are separate episodes.",
+      "stops": ["Umuofia", "Cave mouth", "Umuofia forest"],
+      "visits": [
+        {
+          "place": "Umuofia",
+          "label": "A neighbour comes to collect",
+          "locator": "Chapter 1 · the chalk marks",
+          "note": "Unoka will play his flute after the harvest. Okoye also plays, but he needs cash for a title. Unoka points to larger debts and gives him nothing.",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Okoye’s request", "hash": "#things-fall-apart?item=ch-1" }
+          ],
+          "id": "unoka/credit"
+        },
+        {
+          "place": "Cave mouth",
+          "label": "A farmer’s question",
+          "locator": "Chapter 3 · the shrine of Agbala",
+          "note": "People crawl through an opening in the hillside to consult the Oracle. Unoka asks about his poor harvests. The priestess tells him that others travel farther and work harder for their crops.",
+          "refs": [2],
+          "links": [
+            { "label": "The son’s predicament", "hash": "#things-fall-apart?item=ch-3" }
+          ],
+          "id": "unoka/harvest"
+        },
+        {
+          "place": "Umuofia forest",
+          "label": "The flute goes with him",
+          "locator": "Chapter 3 · Unoka’s last illness",
+          "note": "His swelling means he must be carried to the Evil Forest. This forest belongs to the account of Unoka in Umuofia. The missionaries later receive land in a different forest in Mbanta.",
+          "refs": [2],
+          "id": "unoka/flute"
+        }
+      ],
+      "tint": "#775537",
+      "major": true,
+      "refs": [0, 1, 2]
+    },
+    {
       "name": "Ikemefuna",
-      "time": "Chapter 2",
-      "note": "The settlement with Mbaino brings a boy into the household.",
-      "stops": ["Mbaino", "Okonkwo’s compound"],
+      "time": "Chapters 2, 4 and 7",
+      "note": "Umuofia takes the boy from Mbaino. After three years of life in the household the men take him beyond the village. Only in imagination does he reach home again.",
+      "stops": ["Mbaino", "Okonkwo’s compound", "Outer path", "Deep forest"],
       "visits": [
         {
           "place": "Mbaino",
           "label": "From Mbaino",
           "locator": "Chapter 2 · the settlement",
-          "note": "After Ezeugo reports the killing of Udo’s wife, Mbaino gives up Ikemefuna.",
-          "refs": [0],
+          "note": "After Ezeugo reports the killing of Udo’s wife, Okonkwo goes to Mbaino. He returns two days later with Ikemefuna and a girl who will go to Udo. The boy cannot understand what his father has done.",
+          "refs": [3, 4],
           "links": [
             { "label": "The morning assembly", "hash": "#things-fall-apart?item=ch-2" }
           ],
@@ -23,28 +92,219 @@
         {
           "place": "Okonkwo’s compound",
           "label": "In the first wife’s hut",
-          "locator": "Chapter 2 · the compound",
-          "note": "Behind the only gate stands Okonkwo’s obi. The wives’ three huts form a half moon behind it. Nwoye’s mother takes the boy to hers.",
-          "refs": [0],
+          "locator": "Chapters 2 and 4 · the compound and seed baskets",
+          "note": "Behind the only gate stands Okonkwo’s obi. The three wives’ huts form a half moon behind it. Nwoye’s mother takes the boy to hers. In time he and Nwoye count seed yams together.",
+          "refs": [3, 5, 4],
+          "links": [
+            { "label": "The boys in the barn", "hash": "#things-fall-apart?item=ch-4" }
+          ],
           "id": "arrival/hut"
+        },
+        {
+          "place": "Outer path",
+          "label": "A pot carried between armed men",
+          "locator": "Chapter 7 · the outskirts of Umuofia",
+          "note": "The men have collected him from the compound with a pot of palm wine. The conversation that filled the start of the walk dies away. The sand grows hot beneath their feet.",
+          "refs": [6],
+          "id": "arrival/wine"
+        },
+        {
+          "place": "Deep forest",
+          "label": "The first blow",
+          "locator": "Chapter 7 · among the tall trees",
+          "note": "The narrow path leads among climbers and giant trees. When another man strikes him, Ikemefuna runs to Okonkwo. In spite of Ezeudu’s warning, Okonkwo cuts him down.",
+          "refs": [6],
+          "links": [
+            { "label": "What Nwoye senses", "hash": "#things-fall-apart?item=ch-7" }
+          ],
+          "id": "arrival/blow"
         }
       ],
       "tint": "#775537",
       "major": true,
-      "refs": [0]
+      "refs": [3, 4, 5, 6]
+    },
+    {
+      "name": "Ekwefi and Chielo",
+      "time": "Chapters 5–6 and 11",
+      "note": "The women who share a market stall recognise one another in the wrestling crowd. Later Ekwefi can scarcely recognise her friend in the priestess.",
+      "stops": ["Okonkwo’s compound", "Village ilo", "Marketplace", "Okonkwo’s compound"],
+      "visits": [
+        {
+          "place": "Okonkwo’s compound",
+          "label": "The drums begin",
+          "locator": "Chapter 5 · the second day of the New Yam Festival",
+          "note": "As mother and daughter prepare a fowl, Ekwefi looks forward to the wrestling. That is how Okonkwo first caught her attention, years before she came to live with him.",
+          "refs": [7],
+          "links": [
+            { "label": "The festival", "hash": "#things-fall-apart?item=ch-5" }
+          ],
+          "id": "ilo/fire"
+        },
+        {
+          "place": "Village ilo",
+          "label": "A pause between bouts",
+          "locator": "Chapter 6 · beside the wrestling circle",
+          "note": "The drummers sit by the silk-cotton tree facing the elders. After Maduka’s victory the pause gives Ekwefi time to notice Chielo beside her. Chielo asks how Ezinma is faring.",
+          "refs": [8],
+          "links": [
+            { "label": "Maduka’s victory", "hash": "#things-fall-apart?item=ch-6" }
+          ],
+          "id": "ilo/drums"
+        },
+        {
+          "place": "Marketplace",
+          "label": "Their shared shed",
+          "locator": "Chapter 6 · the account of their friendship",
+          "note": "The narrator remembers the two women sharing a shed. Chielo sometimes buys beancakes for Ezinma and sends them home with Ekwefi.",
+          "refs": [8],
+          "id": "ilo/shed"
+        },
+        {
+          "place": "Okonkwo’s compound",
+          "label": "A different voice",
+          "locator": "Chapter 11 · the call for Ezinma",
+          "note": "Chielo now speaks for Agbala. She refuses Ekwefi permission to accompany her. The woman who once sent food home for the child carries her away.",
+          "refs": [9],
+          "links": [
+            { "label": "The cave", "hash": "#things-fall-apart?item=ch-11" }
+          ],
+          "id": "ilo/claim"
+        }
+      ],
+      "tint": "#875439",
+      "major": true,
+      "refs": [7, 8, 9]
+    },
+    {
+      "name": "The fathers negotiate",
+      "time": "Chapters 8 and 12",
+      "note": "Follow Okonkwo to his friend’s house after the killing, then follow the young couple’s party after the uri. The two visits mark different stages of the alliance.",
+      "stops": ["Okonkwo’s compound", "Obierika’s obi", "Okonkwo’s compound"],
+      "visits": [
+        {
+          "place": "Okonkwo’s compound",
+          "label": "Too much time to think",
+          "locator": "Chapter 8 · the days after the killing",
+          "note": "Okonkwo has already covered the wall against the rains with the boys’ help. With little work to do before planting, he sets out to see a friend.",
+          "refs": [10],
+          "id": "bargain/rest"
+        },
+        {
+          "place": "Obierika’s obi",
+          "label": "An invitation to stay",
+          "locator": "Chapter 8 · the bride-price",
+          "note": "Obierika asks him to join the negotiations. Ukegbu and Obierika’s family bargain with broomsticks. By dusk they agree on twenty bags of cowries for Akueke.",
+          "refs": [10],
+          "links": [
+            { "label": "A visit to Obierika", "hash": "#things-fall-apart?item=ch-8" }
+          ],
+          "id": "bargain/sticks"
+        },
+        {
+          "place": "Okonkwo’s compound",
+          "label": "A courtesy call",
+          "locator": "Chapter 12 · departure after the uri",
+          "note": "Fifty pots of wine have arrived for the later celebration. On the way out of the village the guests make courtesy calls with the bride. Okonkwo presents them with two cocks.",
+          "refs": [11],
+          "links": [
+            { "label": "Palm wine", "hash": "#things-fall-apart?item=ch-12" }
+          ],
+          "id": "bargain/cocks"
+        }
+      ],
+      "tint": "#874a3e",
+      "major": true,
+      "refs": [10, 11]
+    },
+    {
+      "name": "Ezinma leads the search",
+      "time": "Chapter 9",
+      "note": "While Ezinma lies ill, the narrative recalls a walk when the medicine man let her lead the household away from the very spot she was to point out.",
+      "stops": ["Okonkwo’s compound", "Udala tree", "Okonkwo’s compound"],
+      "visits": [
+        {
+          "place": "Okonkwo’s compound",
+          "label": "Where did she bury it?",
+          "locator": "Chapter 9 · Okagbue’s remembered visit",
+          "note": "The family hopes that finding the child’s iyi-uwa will put an end to repeated loss. Okagbue asks her to lead the way. Her parents walk behind him.",
+          "refs": [12],
+          "id": "stone/start"
+        },
+        {
+          "place": "Udala tree",
+          "label": "A turn into the bush",
+          "locator": "Chapter 9 · off the road to the stream",
+          "note": "Ezinma takes a left towards the stream, then another left at the big udala. The crowd follows through the creepers until she turns round. No stone is dug up here.",
+          "refs": [12],
+          "id": "stone/turn"
+        },
+        {
+          "place": "Okonkwo’s compound",
+          "label": "The orange tree",
+          "locator": "Chapter 9 · back outside the obi",
+          "note": "After retracing her steps she points to the ground by the orange tree. The digging takes place here. In the present of the chapter Okonkwo has gone to collect plants for her fever.",
+          "refs": [12],
+          "links": [
+            { "label": "Ekwefi remembers", "hash": "#things-fall-apart?item=ch-9" }
+          ],
+          "id": "stone/orange"
+        }
+      ],
+      "tint": "#875439",
+      "major": true,
+      "refs": [12]
+    },
+    {
+      "name": "The nine judges",
+      "time": "Chapter 10",
+      "note": "The hearing moves between the open circle and the house whose entrance faces the forest. Mgbafo’s brothers and Uzowulu’s party wait outside while the judges confer.",
+      "stops": ["Village ilo", "Spirit house", "Village ilo"],
+      "visits": [
+        {
+          "place": "Village ilo",
+          "label": "Two sides of the dispute",
+          "locator": "Chapter 10 · before the stools",
+          "note": "Mgbafo stands with her three brothers opposite her husband and his relatives. Two neighbours confirm the beating when called to speak.",
+          "refs": [13],
+          "id": "hearing/sides"
+        },
+        {
+          "place": "Spirit house",
+          "label": "Consultation",
+          "locator": "Chapter 10 · behind the painted wall",
+          "note": "The crowd sees the decorated back of the house. The nine egwugwu withdraw there together. A long silence follows.",
+          "refs": [13],
+          "id": "hearing/consult"
+        },
+        {
+          "place": "Village ilo",
+          "label": "A conditional return",
+          "locator": "Chapter 10 · after the gong and flute",
+          "note": "Evil Forest tells Uzowulu to take wine to his in-laws and ask his wife to return. Her brother is to let her go if he comes with wine. The novel leaves the outcome open.",
+          "refs": [13],
+          "links": [
+            { "label": "The hearing", "hash": "#things-fall-apart?item=ch-10" }
+          ],
+          "id": "hearing/wine"
+        }
+      ],
+      "tint": "#875439",
+      "major": true,
+      "refs": [13]
     },
     {
       "name": "Chielo and Ezinma",
-      "time": "Chapter 11",
-      "note": "Ekwefi follows and hears the priestess salute Umuachi before they turn towards the caves.",
-      "stops": ["Okonkwo’s compound", "Umuachi", "Cave mouth"],
+      "time": "Chapters 11–12",
+      "note": "Ekwefi follows by ear. She hears the priestess salute Umuachi before they turn towards the caves. Both parents follow their daughter home.",
+      "stops": ["Okonkwo’s compound", "Umuachi", "Cave mouth", "Okonkwo’s compound"],
       "visits": [
         {
           "place": "Okonkwo’s compound",
           "label": "The interrupted story",
           "locator": "Chapter 11 · at home",
-          "note": "Chielo comes for Ezinma while Ekwefi is telling her a story.",
-          "refs": [0],
+          "note": "Chielo calls for Ezinma during the evening’s storytelling. Ekwefi goes out through Okonkwo’s hut and follows the sound of the priestess’s voice.",
+          "refs": [9],
           "links": [
             { "label": "Ekwefi follows", "hash": "#things-fall-apart?item=ch-11" }
           ],
@@ -54,22 +314,79 @@
           "place": "Umuachi",
           "label": "The priestess calls",
           "locator": "Chapter 11 · Umuachi",
-          "note": "Ekwefi’s guess that they are heading for the farthest village finds confirmation when she hears Chielo greet Umuachi.",
-          "refs": [0],
+          "note": "Ekwefi’s guess that they are heading for the farthest village finds confirmation when she hears Chielo greet Umuachi. The priestess doubles back before turning for the caves.",
+          "refs": [9],
           "id": "night/salute"
         },
         {
           "place": "Cave mouth",
           "label": "Ekwefi waits",
           "locator": "Chapter 11 · the cave",
-          "note": "Chielo carries Ezinma inside. Ekwefi stays at the mouth of the cave.",
-          "refs": [0],
+          "note": "Chielo’s voice echoes as the path enters a gap in the surrounding hills. She carries Ezinma inside. Ekwefi sits on a ledge at the cave mouth, where Okonkwo finds her.",
+          "refs": [9],
           "id": "night/wait"
+        },
+        {
+          "place": "Okonkwo’s compound",
+          "label": "The sleeping child",
+          "locator": "Chapter 12 · the return at daybreak",
+          "note": "Chielo comes out with Ezinma still asleep. She passes through the obi to lay her on Ekwefi’s bed. Only now do we learn it took four trips for Okonkwo to find Ekwefi.",
+          "refs": [11],
+          "links": [
+            { "label": "The morning after", "hash": "#things-fall-apart?item=ch-12" }
+          ],
+          "id": "night/bed"
         }
       ],
       "tint": "#775537",
       "major": true,
-      "refs": [0]
+      "refs": [9, 11]
+    },
+    {
+      "name": "Obierika and the yams",
+      "time": "Chapter 13",
+      "note": "One night’s rescue and the destruction at daybreak give Obierika two very different duties. The first passage stands for several trips.",
+      "stops": ["Okonkwo’s compound", "Obierika’s obi", "Okonkwo’s compound", "Obierika’s obi"],
+      "visits": [
+        {
+          "place": "Okonkwo’s compound",
+          "label": "A household packs",
+          "locator": "Chapter 13 · after Ezeudu’s funeral",
+          "note": "While Okonkwo packs his valuables, Obierika and other friends come to console him. The yams must be moved before the household leaves.",
+          "refs": [14],
+          "id": "barn/loads"
+        },
+        {
+          "place": "Obierika’s obi",
+          "label": "A friend’s barn",
+          "locator": "Chapter 13 · storage in Obierika’s compound",
+          "note": "Each friend makes nine or ten trips to Obierika’s barn. The pin marks his household, where the yams can be kept after their owner leaves.",
+          "refs": [14],
+          "id": "barn/store"
+        },
+        {
+          "place": "Okonkwo’s compound",
+          "label": "The barn destroyed",
+          "locator": "Chapter 13 · the next morning",
+          "note": "Men from Ezeudu’s quarter destroy Okonkwo’s barn, walls and houses. Obierika takes part in the cleansing of the land.",
+          "refs": [14],
+          "id": "barn/fire"
+        },
+        {
+          "place": "Obierika’s obi",
+          "label": "A question about guilt",
+          "locator": "Chapter 13 · alone in his obi",
+          "note": "Obierika thinks about the accidental death and the punishment it has brought. The problem recalls his own abandonment of twins.",
+          "refs": [14],
+          "links": [
+            { "label": "The funeral", "hash": "#things-fall-apart?item=ch-13" }
+          ],
+          "id": "barn/thought"
+        }
+      ],
+      "tint": "#874a3e",
+      "major": true,
+      "refs": [14]
     },
     {
       "name": "Okonkwo’s household",
@@ -82,7 +399,7 @@
           "label": "The accidental killing",
           "locator": "Chapter 13 · funeral",
           "note": "Okonkwo accidentally kills Ezeudu’s son. The family flees Umuofia for Mbanta, which the novel places beyond the borders of Mbaino.",
-          "refs": [0],
+          "refs": [14],
           "id": "exile/funeral"
         },
         {
@@ -90,7 +407,7 @@
           "label": "His mother’s kin",
           "locator": "Chapter 14 · the land grant",
           "note": "Uchendu receives his sister’s son. With his relatives’ help Okonkwo builds an obi and three huts for his wives.",
-          "refs": [0],
+          "refs": [15],
           "links": [
             { "label": "Uchendu’s welcome", "hash": "#things-fall-apart?item=ch-14" }
           ],
@@ -99,7 +416,7 @@
       ],
       "tint": "#a2462c",
       "major": true,
-      "refs": [0]
+      "refs": [14, 15]
     },
     {
       "name": "Obierika’s first visit",
@@ -112,7 +429,7 @@
           "label": "The yams",
           "locator": "Chapter 15 · the proceeds",
           "note": "Obierika has seen to the sale of his friend’s yams during the exile.",
-          "refs": [0],
+          "refs": [16],
           "id": "first/yams"
         },
         {
@@ -120,7 +437,7 @@
           "label": "Two heavy bags",
           "locator": "Chapter 15 · second year of exile",
           "note": "Obierika’s companions put down their loads at Okonkwo’s house. The bags hold the proceeds of the yams.",
-          "refs": [0],
+          "refs": [16],
           "id": "first/bags"
         },
         {
@@ -128,7 +445,7 @@
           "label": "News of Abame",
           "locator": "Chapter 15 · Uchendu welcomes the visitors",
           "note": "Uchendu questions the killing of a silent stranger. Okonkwo would have had the men go armed. They hear about Abame here in Mbanta.",
-          "refs": [0],
+          "refs": [16],
           "links": [
             { "label": "Hear the two responses", "hash": "#things-fall-apart?item=abame" }
           ],
@@ -137,7 +454,7 @@
       ],
       "tint": "#226466",
       "major": true,
-      "refs": [0]
+      "refs": [16]
     },
     {
       "name": "Obierika’s second visit",
@@ -150,7 +467,7 @@
           "label": "A meeting in Umuofia",
           "locator": "Chapter 16 · the sighting",
           "note": "Obierika finds Nwoye among the missionaries. The two speak before Obierika visits Mbanta.",
-          "refs": [0],
+          "refs": [17],
           "links": [
             { "label": "Obierika’s sighting", "hash": "#things-fall-apart?item=sighting" }
           ],
@@ -161,7 +478,7 @@
           "label": "Nwoye’s mother",
           "locator": "Chapter 16 · nearly two years later",
           "note": "Okonkwo will say nothing about his son. Nwoye’s mother explains the circumstances to Obierika.",
-          "refs": [0],
+          "refs": [17],
           "links": [
             { "label": "The mother answers", "hash": "#things-fall-apart?item=mother" }
           ],
@@ -170,7 +487,78 @@
       ],
       "tint": "#226466",
       "major": true,
-      "refs": [0]
+      "refs": [17]
+    },
+    {
+      "name": "Nwoye, later Isaac",
+      "time": "Chapters 16–17 and 21",
+      "note": "Nwoye’s mother gives Obierika fragments of the story. Follow the boy’s earlier movements in Mbanta, then his decision to leave and Brown’s news of where he has been sent.",
+      "stops": ["Mbanta market", "Forest church", "Mbanta", "Forest church", "Umuofia", "Umuru"],
+      "visits": [
+        {
+          "place": "Mbanta market",
+          "label": "A listener in the open",
+          "locator": "Chapters 16–17 · preaching in Mbanta",
+          "note": "The hymn recalls the twins and Ikemefuna. Nwoye then listens in the marketplace or playground where he need not risk being seen going inside a church.",
+          "refs": [17, 18],
+          "links": [
+            { "label": "The visitor’s question", "hash": "#things-fall-apart?item=ch-16" }
+          ],
+          "id": "isaac/sermons"
+        },
+        {
+          "place": "Forest church",
+          "label": "A cousin passes",
+          "locator": "Chapter 17 · the red-earth church",
+          "note": "At first he walks back and forth outside. Later Amikwu sees him among the Christians and brings the news to Okonkwo.",
+          "refs": [18],
+          "id": "isaac/seen"
+        },
+        {
+          "place": "Mbanta",
+          "label": "Uchendu intervenes",
+          "locator": "Chapter 17 · Okonkwo’s obi in Mbanta",
+          "note": "Nwoye returns late in the afternoon. His father seizes and beats him. Uchendu calls out from the outer compound and the boy is released.",
+          "refs": [18],
+          "id": "isaac/grip"
+        },
+        {
+          "place": "Forest church",
+          "label": "Back to Kiaga",
+          "locator": "Chapter 17 · at the church again",
+          "note": "He tells Kiaga that he plans to learn to read and write in Umuofia. The boy imagines returning to convert his mother and siblings.",
+          "refs": [18],
+          "links": [
+            { "label": "A break with his father", "hash": "#things-fall-apart?item=ch-17" }
+          ],
+          "id": "isaac/choice"
+        },
+        {
+          "place": "Umuofia",
+          "label": "A sighting in Umuofia",
+          "locator": "Chapter 16 · the encounter that prompts the visit",
+          "note": "The scene that opened the account places him among the missionaries here. Obierika gets permission to speak with him and asks about his father.",
+          "refs": [17],
+          "links": [
+            { "label": "Obierika sees Nwoye", "hash": "#things-fall-apart?item=sighting" }
+          ],
+          "id": "isaac/encounter"
+        },
+        {
+          "place": "Umuru",
+          "label": "Teacher training at Umuru",
+          "locator": "Chapters 20–21 · Brown’s visit",
+          "note": "Brown has sent him to the training college for teachers at Umuru. His new name is Isaac. Many of the court messengers also come from this river town. The journey itself is untold.",
+          "refs": [19, 20],
+          "links": [
+            { "label": "Brown brings news", "hash": "#things-fall-apart?item=ch-21" }
+          ],
+          "id": "isaac/college"
+        }
+      ],
+      "tint": "#414f80",
+      "major": true,
+      "refs": [17, 18, 19, 20]
     },
     {
       "name": "The women of Mbanta",
@@ -183,7 +571,7 @@
           "label": "Driven away",
           "locator": "Chapter 18 · preparations for Easter",
           "note": "Young men with whips prevent the women from fetching water.",
-          "refs": [0],
+          "refs": [21],
           "links": [
             { "label": "The women’s report", "hash": "#things-fall-apart?item=water" }
           ],
@@ -194,7 +582,7 @@
           "label": "Empty water pots",
           "locator": "Chapters 17–18 · the church in the clearing",
           "note": "The women return to the church in Mbanta’s Evil Forest. Two men repeat the accusation and denial about Okoli. Neither says he saw the python killed.",
-          "refs": [0],
+          "refs": [18, 21],
           "links": [
             { "label": "Who heard the denial?", "hash": "#things-fall-apart?item=denial" }
           ],
@@ -203,7 +591,45 @@
       ],
       "tint": "#775537",
       "major": true,
-      "refs": [0]
+      "refs": [21, 18]
+    },
+    {
+      "name": "Ekwefi and the two girls",
+      "time": "Chapter 19",
+      "note": "After the dispute over access to the stream, water matters again. Ekwefi, Ezinma and Obiageli prepare cassava for the last feast in Mbanta.",
+      "stops": ["Mbanta", "Cassava farm", "Mbanta stream"],
+      "visits": [
+        {
+          "place": "Mbanta",
+          "label": "The wives divide the work",
+          "locator": "Chapter 19 · the farewell preparations",
+          "note": "Only Ekwefi has cassava left over. The two other wives will supply such things as smoked fish and palm oil. Okonkwo provides yams and meat.",
+          "refs": [22],
+          "id": "cassava/shares"
+        },
+        {
+          "place": "Cassava farm",
+          "label": "A harvest after light rain",
+          "locator": "Chapter 19 · the early start",
+          "note": "The rain softens the soil but leaves the plants wet. Ezinma shakes off the drops before cutting. Obiageli teases her about what water might do to her.",
+          "refs": [22],
+          "id": "cassava/rain"
+        },
+        {
+          "place": "Mbanta stream",
+          "label": "Two trips to the wells",
+          "locator": "Chapter 19 · fermenting the tubers",
+          "note": "The women each have a shallow well in the stream. The three bring their load down in two trips. Ekwefi blames the small tubers on poor soil.",
+          "refs": [22],
+          "links": [
+            { "label": "The farewell feast", "hash": "#things-fall-apart?item=ch-19" }
+          ],
+          "id": "cassava/wells"
+        }
+      ],
+      "tint": "#476543",
+      "major": true,
+      "refs": [22]
     },
     {
       "name": "Home from exile",
@@ -216,7 +642,7 @@
           "label": "Thanks to the family",
           "locator": "Chapter 19 · farewell",
           "note": "As the seven years draw to a close Okonkwo thanks his maternal kin with a feast.",
-          "refs": [0],
+          "refs": [22],
           "id": "return/feast"
         },
         {
@@ -224,7 +650,7 @@
           "label": "A new court",
           "locator": "Chapter 20 · the homecoming",
           "note": "Obierika tells Okonkwo how church and court have changed Umuofia. The two men return to their argument about Abame.",
-          "refs": [0],
+          "refs": [19],
           "links": [
             { "label": "The changed village", "hash": "#things-fall-apart?item=ch-20" }
           ],
@@ -233,20 +659,28 @@
       ],
       "tint": "#a2462c",
       "major": true,
-      "refs": [0]
+      "refs": [22, 19]
     },
     {
       "name": "The egwugwu",
       "time": "Chapter 22",
-      "note": "After the unmasking, the spirits go to Enoch’s compound and then to the church in Umuofia.",
-      "stops": ["Enoch’s compound", "Umuofia church"],
+      "note": "The day after the unmasking the spirits gather in the marketplace. They go to Enoch’s compound and then to the church in Umuofia.",
+      "stops": ["Marketplace", "Enoch’s compound", "Umuofia church"],
       "visits": [
+        {
+          "place": "Marketplace",
+          "label": "From all quarters",
+          "locator": "Chapter 22 · the morning after the unmasking",
+          "note": "All the masked spirits assemble in the marketplace. Some have come from neighbouring villages. The night before, the Mother of the Spirits walked through Umuofia lamenting.",
+          "refs": [23],
+          "id": "spirits/assembly"
+        },
         {
           "place": "Enoch’s compound",
           "label": "Enoch’s house",
           "locator": "Chapter 22 · the reprisal",
           "note": "The egwugwu destroy the compound of the man who unmasked one of them.",
-          "refs": [0],
+          "refs": [23],
           "id": "spirits/enoch"
         },
         {
@@ -254,7 +688,7 @@
           "label": "The church falls",
           "locator": "Chapter 22 · the confrontation",
           "note": "The bamboo fence gives way. The church Brown built in Umuofia ends as a heap of earth.",
-          "refs": [0],
+          "refs": [23],
           "links": [
             { "label": "The unmasking", "hash": "#things-fall-apart?item=ch-22" }
           ],
@@ -263,20 +697,28 @@
       ],
       "tint": "#775537",
       "major": true,
-      "refs": [0]
+      "refs": [23]
     },
     {
       "name": "The six leaders",
       "time": "Chapters 23–24",
       "note": "The men leave the courthouse in silence. People follow them as they go home.",
-      "stops": ["Courthouse", "Umuofia"],
+      "stops": ["Umuofia", "Courthouse", "Umuofia"],
       "visits": [
+        {
+          "place": "Umuofia",
+          "label": "A request for a meeting",
+          "locator": "Chapter 23 · the Commissioner’s invitation",
+          "note": "Three days after Smith’s visit to the Commissioner a messenger summons the six leaders. They agree to take machetes but leave their guns behind.",
+          "refs": [24],
+          "id": "release/summons"
+        },
         {
           "place": "Courthouse",
           "label": "The inflated fine",
           "locator": "Chapters 23–24 · release",
-          "note": "The messengers have raised the sum from 200 to 250 bags of cowries. Once the fine is paid, the six leave by a path also used by people fetching water.",
-          "refs": [0],
+          "note": "Once inside, they put down their arms. While Ekwueme speaks, the men are handcuffed. The messengers raise the sum from 200 to 250 bags of cowries. Once the fine is paid, the six leave by a path also used by people fetching water.",
+          "refs": [24, 25],
           "links": [
             { "label": "The hidden 50 bags", "hash": "#things-fall-apart?item=ch-23" }
           ],
@@ -287,26 +729,34 @@
           "label": "A silent return",
           "locator": "Chapter 24 · the footpath",
           "note": "Women and children on the way to the stream stand aside. In the village each of the six turns off for his own compound.",
-          "refs": [0],
+          "refs": [25],
           "id": "release/silence"
         }
       ],
       "tint": "#775537",
       "major": true,
-      "refs": [0]
+      "refs": [24, 25]
     },
     {
       "name": "Okonkwo and Obierika",
       "time": "Chapter 24",
       "note": "Okonkwo calls on his friend on the way to the assembly.",
-      "stops": ["Obierika’s obi", "Marketplace"],
+      "stops": ["Okonkwo’s compound", "Obierika’s obi", "Marketplace"],
       "visits": [
+        {
+          "place": "Okonkwo’s compound",
+          "label": "The visit after release",
+          "locator": "Chapter 24 · food and a sleepless night",
+          "note": "Ezinma brings food. Obierika urges his friend to eat. Later, listening to the crier, Okonkwo plans what to do if the village will not go to war.",
+          "refs": [25],
+          "id": "meeting/stripes"
+        },
         {
           "place": "Obierika’s obi",
           "label": "A friend waits",
           "locator": "Chapter 24 · at sunrise",
           "note": "Obierika is waiting for Okonkwo as the marketplace fills.",
-          "refs": [0],
+          "refs": [25],
           "id": "meeting/friends"
         },
         {
@@ -314,7 +764,7 @@
           "label": "The crowd parts",
           "locator": "Chapter 24 · the bend in the road",
           "note": "The bend hides the approaching messengers. Okonkwo kills their leader, but the crowd lets the others escape.",
-          "refs": [0],
+          "refs": [25],
           "links": [
             { "label": "At the assembly", "hash": "#things-fall-apart?item=ch-24" }
           ],
@@ -323,37 +773,48 @@
       ],
       "tint": "#775537",
       "major": true,
-      "refs": [0]
+      "refs": [25]
     },
     {
       "name": "Obierika and the party",
       "time": "Chapter 25",
-      "note": "Obierika takes the Commissioner around the wall to the tree behind it.",
-      "stops": ["Okonkwo’s compound", "Behind the wall"],
+      "note": "Obierika takes the Commissioner around the wall to the tree behind it. The last leg follows the official leaving with his soldiers.",
+      "stops": ["Okonkwo’s compound", "Behind the wall", "Courthouse"],
       "visits": [
         {
           "place": "Okonkwo’s compound",
           "label": "A demand at the compound",
           "locator": "Chapter 25 · the compound",
           "note": "The Commissioner wants Okonkwo brought out. Obierika offers to show him where his friend is.",
-          "refs": [0],
+          "refs": [26],
           "id": "last/question"
         },
         {
           "place": "Behind the wall",
           "label": "At the tree",
           "locator": "Chapter 25 · the bush behind the compound",
-          "note": "Obierika blames the Commissioner for his friend’s suicide. The official contemplates his book on the way back to court.",
-          "refs": [0],
+          "note": "Obierika blames the Commissioner for his friend’s suicide. He asks for help with the body because the clansmen cannot bury it.",
+          "refs": [26],
           "links": [
             { "label": "Obierika speaks", "hash": "#things-fall-apart?item=rebuke" }
           ],
           "id": "last/tree"
+        },
+        {
+          "place": "Courthouse",
+          "label": "A chapter shrinks",
+          "locator": "Chapter 25 · on the way back to court",
+          "note": "The Commissioner leaves with several soldiers. Walking back he thinks of giving the story almost a chapter, then allows it a paragraph. The thought occurs on the road.",
+          "refs": [26],
+          "links": [
+            { "label": "The estimate changes", "hash": "#things-fall-apart?item=paragraph" }
+          ],
+          "id": "last/paragraph"
         }
       ],
       "tint": "#226466",
       "major": true,
-      "refs": [0]
+      "refs": [26]
     }
   ]
 }

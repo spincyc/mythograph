@@ -1,17 +1,38 @@
 {
   "title": "Part I · Christian",
   "unit": "part",
-  "limits": "The path selects scenes from Offor. The earlier detour to the hill and many conversations fall between stops. Ignorance reaches the gate and is taken away.",
-  "sources": ["https://www.gutenberg.org/cache/epub/6048/pg6048.txt"],
+  "limits": "The turn towards Morality stops under the hill. Faithful’s account fills in his earlier road. He never enters Beautiful. Ignorance reaches the Celestial Gate and is taken away.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+    "https://www.gutenberg.org/cache/epub/131/pg131-images.html",
+    "https://publish.uwo.ca/~shroyer/authors/Bunyan/texts/Pilgrim_1_ch.html",
+    "https://johnbunyan.org/en/pilgrims-progress-part-1/"
+  ],
   "routes": [
     {
       "name": "Christian",
       "major": true,
       "note": "I · 64–3346. From his family’s call to Faithful’s death at Vanity. The hill costs Christian a second climb.",
-      "refs": [0],
+      "refs": [0, 2],
       "stops": [
-        "City of Destruction", "Slough", "Wicket gate", "Interpreter’s house", "Cross", "Arbour", "Hill Difficulty",
-        "Arbour", "Hill Difficulty", "Beautiful", "Humiliation", "Shadow of Death", "Vanity Fair"
+        "City of Destruction",
+        "Slough",
+        "Turning",
+        "Overhanging hill",
+        "Turning",
+        "Wicket gate",
+        "Interpreter’s house",
+        "Cross",
+        "Spring",
+        "Arbour",
+        "Hill Difficulty",
+        "Arbour",
+        "Hill Difficulty",
+        "Beautiful",
+        "Humiliation",
+        "Shadow of Death",
+        "Cave mouth",
+        "Vanity Fair"
       ],
       "visits": [
         {
@@ -34,12 +55,42 @@
           "note": "Pliable takes the homeward side. Christian strains toward the gate. Help draws him out and explains the accumulation of mire to the dreamer."
         },
         {
+          "id": "christian/fork",
+          "place": "Turning",
+          "label": "The way to Morality",
+          "locator": "I · Offor 376–402 and 461–493",
+          "refs": [0],
+          "note": "Worldly-wiseman points Christian to a house beyond the hill, where he says Legality can help him.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=sinai", "label": "The detour" }
+          ]
+        },
+        {
+          "id": "christian/cliff",
+          "place": "Overhanging hill",
+          "label": "Under the overhang",
+          "locator": "I · Offor 496–510 and 625–647",
+          "refs": [0],
+          "note": "The hillside threatens to fall and flashes with fire. Evangelist identifies the hill with Sinai. Christian never reaches Legality’s house."
+        },
+        {
+          "id": "christian/back",
+          "place": "Turning",
+          "label": "Back to the way",
+          "locator": "I · Offor 658–676",
+          "refs": [0],
+          "note": "After Evangelist’s rebuke, Christian hurries back to the route he left. Safety begins only when he regains it."
+        },
+        {
           "id": "christian/wicket",
           "place": "Wicket gate",
           "label": "Still burdened",
-          "locator": "I · Offor 680–705",
-          "refs": [0],
-          "note": "Good-will admits the burdened traveller and pulls him through. Admission leaves the burden in place."
+          "locator": "I · Offor 680–705 · 1678, pp. 14–15",
+          "refs": [0, 2],
+          "note": "Good-will admits the burdened traveller and pulls him through. Admission leaves the burden in place.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=wicket", "label": "The first gate" }
+          ]
         },
         {
           "id": "christian/house",
@@ -59,6 +110,14 @@
           "links": [
             { "hash": "#pilgrims-progress-timeline?event=seal", "label": "A second paper" }
           ]
+        },
+        {
+          "id": "christian/spring",
+          "place": "Spring",
+          "label": "The three roads",
+          "locator": "I · Offor 1283–1291",
+          "refs": [0],
+          "note": "At the foot of Difficulty Christian drinks from the spring and takes the narrow road up the slope. Two other paths turn aside."
         },
         {
           "id": "christian/arbour",
@@ -120,6 +179,14 @@
           "note": "Warnings from men turning back precede a constricted path between ditch and quag."
         },
         {
+          "id": "christian/cave",
+          "place": "Cave mouth",
+          "label": "A voice at the cave",
+          "locator": "I · Offor 2156–2176",
+          "refs": [0],
+          "note": "The old man in the cave mouth can threaten Christian but cannot follow. The pilgrim passes unharmed."
+        },
+        {
           "id": "christian/fair",
           "place": "Vanity Fair",
           "label": "Faithful’s chariot",
@@ -136,10 +203,10 @@
       "name": "Christian and Hopeful",
       "major": true,
       "note": "I · 3355–5749. Hopeful joins Christian. A shortcut takes the two into captivity. At the last river one man holds the other up.",
-      "refs": [0],
+      "refs": [0, 1],
       "stops": [
-        "Vanity Fair", "Riverside", "By-path Stile", "Doubting Castle", "By-path Stile", "Delectable Mountains",
-        "Enchanted Ground", "Beulah", "Last river", "Celestial Gate"
+        "Vanity Fair", "Below Hill Lucre", "Riverside", "By-path Stile", "Doubting Castle", "By-path Stile",
+        "Delectable Mountains", "Enchanted Ground", "Beulah", "Last river", "Celestial Gate"
       ],
       "visits": [
         {
@@ -149,6 +216,17 @@
           "locator": "I · Offor 3326–3365",
           "refs": [0],
           "note": "What Hopeful sees of the two men at the fair prompts him to join Christian."
+        },
+        {
+          "id": "pair/lucre",
+          "place": "Below Hill Lucre",
+          "label": "The silver mine refused",
+          "locator": "I · Offor 3661–3696 and 3741–3755",
+          "refs": [0],
+          "note": "Hopeful wants to see the mine in Hill Lucre. Christian keeps to the road and deciphers an inscription on the pillar of salt for his companion.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=mine", "label": "Demas calls" }
+          ]
         },
         {
           "id": "pair/meadow",
@@ -170,9 +248,9 @@
           "id": "pair/castle",
           "place": "Doubting Castle",
           "label": "Giant Despair",
-          "locator": "I · Offor 3919–3951",
+          "locator": "I · Offor 3920–3943 and 4068–4077",
           "refs": [0],
-          "note": "Giant Despair confines them from Wednesday morning. On Saturday night they begin to pray.",
+          "note": "The prisoners lie in darkness from Wednesday morning until Saturday night. They start praying at about midnight.",
           "links": [
             { "hash": "#pilgrims-progress-timeline?event=prayer", "label": "Near midnight" }
           ]
@@ -192,9 +270,12 @@
           "id": "pair/heights",
           "place": "Delectable Mountains",
           "label": "The Shepherds",
-          "locator": "I · Offor 4110–4158",
+          "locator": "I · Offor 4154–4173, 4182–4205 and 4237–4259",
           "refs": [0],
-          "note": "The travellers now meet the Shepherds on the mountains previously seen from a distance."
+          "note": "The Shepherds show Error, Caution and Clear. At Caution, the pair recognize the risk they ran at the stile. On Clear their hands shake as they try the glass.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=glass", "label": "A view through the glass" }
+          ]
         },
         {
           "id": "pair/sleep",
@@ -216,8 +297,8 @@
           "id": "pair/water",
           "place": "Last river",
           "label": "Two depths",
-          "locator": "I · Offor 5554–5638",
-          "refs": [0],
+          "locator": "I · Offor 5554–5638 · PG 131 §§391–393",
+          "refs": [0, 1],
           "note": "Hopeful feels the bottom first. Christian sinks again and finds his footing only after recalling the promise of Isaiah 43.",
           "links": [
             { "hash": "#pilgrims-progress-crossings?item=support", "label": "Who holds whom?" }
@@ -263,6 +344,146 @@
           "note": "Vain-hope ferries Ignorance across with relative ease. Without a certificate he is removed to a door in the hillside. His route ends separately.",
           "links": [
             { "hash": "#pilgrims-progress-crossings?item=empty", "label": "What the gate requires" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pliable",
+      "major": true,
+      "note": "I · 147–374. One of two neighbours who set out to fetch Christian back becomes a companion for just as long as the footing lasts.",
+      "refs": [0, 1, 2],
+      "stops": ["City of Destruction", "Slough", "City of Destruction"],
+      "visits": [
+        {
+          "id": "pliable/home",
+          "place": "City of Destruction",
+          "label": "In pursuit",
+          "locator": "I · Offor 147–160 and 222–235",
+          "refs": [0],
+          "note": "Pliable and Obstinate overtake Christian. Pliable stays when Obstinate turns back, eager to hear Christian read from his book."
+        },
+        {
+          "id": "pliable/mire",
+          "place": "Slough",
+          "label": "Homeward bank",
+          "locator": "I · Offor 288–310 · PG 131 §§29–30",
+          "refs": [0, 1],
+          "note": "In the slough Pliable gives up his claim on the promised country. He struggles out on the side nearest home.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=pliable", "label": "The two sides of the mire" }
+          ]
+        },
+        {
+          "id": "pliable/return",
+          "place": "City of Destruction",
+          "label": "Back among the neighbours",
+          "locator": "I · Offor 365–374 · 1678, p. 13",
+          "refs": [0, 2],
+          "note": "Some praise the retreat, some mock it. Pliable eventually joins his visitors in ridiculing Christian."
+        }
+      ]
+    },
+    {
+      "name": "Faithful",
+      "major": true,
+      "note": "I · 2188–2515 and 3168–3342. Faithful tells Christian how he came as far as the valley. He passed Beautiful at noon. His final passage is by chariot.",
+      "refs": [0, 1, 3],
+      "stops": [
+        "City of Destruction", "Wicket gate", "Spring", "Arbour", "Hill Difficulty", "Beautiful", "Humiliation",
+        "Shadow of Death", "Vanity Fair", "Celestial Gate"
+      ],
+      "visits": [
+        {
+          "id": "faithful/home",
+          "place": "City of Destruction",
+          "label": "A city talking",
+          "locator": "I · Offor 2210–2234",
+          "refs": [0],
+          "note": "After Christian leaves, the rumour of fire spreads through town. Faithful believes the danger real and follows."
+        },
+        {
+          "id": "faithful/wicket",
+          "place": "Wicket gate",
+          "label": "Clear of the slough",
+          "locator": "I · Offor 2273–2280",
+          "refs": [0],
+          "note": "Faithful says he escaped the slough and reached the wicket. The curve around the mire gives no precise course for that escape."
+        },
+        {
+          "id": "faithful/spring",
+          "place": "Spring",
+          "label": "Adam’s offer",
+          "locator": "I · Offor 2308–2317 and 2330–2346",
+          "refs": [0],
+          "note": "At the foot of Difficulty an old man offers to make Faithful his heir. Suspecting that he will be sold as a slave instead, Faithful refuses."
+        },
+        {
+          "id": "faithful/arbour",
+          "place": "Arbour",
+          "label": "Beside the seat",
+          "locator": "I · Offor 2348–2374",
+          "refs": [0],
+          "note": "A swift pursuer overtakes Faithful where Christian had slept. Christian identifies the assailant as Moses when he hears the story.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=seat", "label": "What Christian remembers" }
+          ]
+        },
+        {
+          "id": "faithful/summit",
+          "place": "Hill Difficulty",
+          "label": "On past the attack",
+          "locator": "I · Offor 2365–2383",
+          "refs": [0],
+          "note": "Freed from the blows of his pursuer, Faithful continues up the hill. Christian asks whether he saw the house on top."
+        },
+        {
+          "id": "faithful/beautiful",
+          "place": "Beautiful",
+          "label": "Passing at noon",
+          "locator": "I · Offor 2380–2390",
+          "refs": [0],
+          "note": "Thinking the lions asleep and with much daylight ahead, Faithful goes past the porter without stopping at the house."
+        },
+        {
+          "id": "faithful/valley",
+          "place": "Humiliation",
+          "label": "Discontent and Shame",
+          "locator": "I · Offor 2391–2429",
+          "refs": [0],
+          "note": "In Humiliation, Discontent urges him to turn back for the sake of honour. Shame attacks his scruples about conduct."
+        },
+        {
+          "id": "faithful/shadow",
+          "place": "Shadow of Death",
+          "label": "A sunlit passage",
+          "locator": "I · Offor 2499–2515 · Part I, Faithful and Christian before Talkative",
+          "refs": [0, 3],
+          "note": "Faithful remembers sunshine through the second valley. Christian’s story of the dark surprises by comparison.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=sunshine", "label": "Compare the two accounts" }
+          ]
+        },
+        {
+          "id": "faithful/fair",
+          "place": "Vanity Fair",
+          "label": "The sentence",
+          "locator": "I · Offor 3168–3214 and 3326–3344",
+          "refs": [0],
+          "note": "A shared indictment leads to the trial and death of Faithful. Christian is taken back to prison.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=trial", "label": "The trial in Vanity" }
+          ]
+        },
+        {
+          "id": "faithful/city",
+          "place": "Celestial Gate",
+          "label": "Through the clouds",
+          "locator": "I · Offor 3338–3342 · PG 131 §242",
+          "refs": [0, 1],
+          "note": "Two horses and a chariot wait behind the crowd. They bear Faithful towards the Celestial Gate. The account gives him no further stages on foot.",
+          "links": [
+            { "hash": "#pilgrims-progress-timeline?event=chariot", "label": "A different ascent" }
           ]
         }
       ]
