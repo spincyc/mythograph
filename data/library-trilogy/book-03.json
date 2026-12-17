@@ -1,0 +1,71 @@
+{
+  "title": "The Book That Held Her Heart",
+  "sources": ["https://www.everand.com/book/841908207/The-Book-That-Held-Her-Heart"],
+  "limits": "The rear door, four windows and bends in the shelving belong to the shop. Their spacing, the counter position and the sightline angles are schematic. The first impact has no exact location.",
+  "routes": [
+    {
+      "name": "Anne",
+      "major": true,
+      "note": "Anne drops her book. Another noise brings her out from behind the counter before the bell sounds.",
+      "refs": [0],
+      "visits": [
+        {
+          "id": "anne/books",
+          "place": "Counter",
+          "label": "Two impacts",
+          "locator": "Chapter 1 · shortly after noon",
+          "note": "The sound among the shelves comes first. The second book falls from Anne’s hands. She has counted the customers in and out, yet the first disturbance defies her count.",
+          "refs": [0]
+        },
+        {
+          "id": "anne/turn",
+          "place": "Shop floor",
+          "label": "Facing the window",
+          "locator": "Chapter 1 · the divider and the reflection",
+          "note": "Anne lifts the divider and comes out. After Schmidt threatens her she sees a tall man emerge, then catches a reflection in the glass. Yute stands behind her.",
+          "refs": [0],
+          "links": [
+            { "label": "Whom Anne sees", "hash": "#library-trilogy-witnesses?item=glass" }
+          ]
+        }
+      ],
+      "stops": ["Counter", "Shop floor"]
+    },
+    {
+      "name": "Schmidt",
+      "major": true,
+      "note": "Kerrol takes the officer by the arm. Only Schmidt goes out into the rain at this point.",
+      "refs": [0],
+      "visits": [
+        {
+          "id": "schmidt/side",
+          "place": "Far side",
+          "label": "Held by the arm",
+          "locator": "Chapter 1 · the tall stranger",
+          "note": "The man later named as Kerrol draws the policeman away from Anne. She cannot make out what he says.",
+          "refs": [0]
+        },
+        {
+          "id": "schmidt/door",
+          "place": "Street door",
+          "label": "Back to the bell",
+          "locator": "Chapter 2 · opening lines",
+          "note": "Kerrol steers Schmidt back to the street door. This exit tells us nothing about either visitor’s arrival.",
+          "refs": [0]
+        },
+        {
+          "id": "schmidt/rain",
+          "place": "Street",
+          "label": "Into the rain",
+          "locator": "Chapter 2 · Anne closes the door",
+          "note": "Schmidt steps out. Anne shuts the door and tells the two strangers that she missed their arrival. Yute supplies their names.",
+          "refs": [0],
+          "links": [
+            { "label": "The introductions", "hash": "#library-trilogy-timeline?event=names" }
+          ]
+        }
+      ],
+      "stops": ["Far side", "Street door", "Street"]
+    }
+  ]
+}

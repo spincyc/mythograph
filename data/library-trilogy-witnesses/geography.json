@@ -1,0 +1,892 @@
+{
+  "chart": "diagram",
+  "note": "Open the drop, the key and the book between the siblings. Each marks the instant when a reader might assume too much. Below, the arrow connects the sounds. Neither sound identifies a visitor.",
+  "sources": [
+    "https://www.supersummary.com/the-book-that-wouldnt-burn/summary/",
+    "https://www.goodreads.com/topic/show/22416231-the-book-that-wouldn-t-burn-the-book-that-wouldn-t-burn-1-may-15-202?page=2",
+    "https://www.everand.com/book/768302744/The-Book-That-Broke-the-World",
+    "https://www.everand.com/book/841908207/The-Book-That-Held-Her-Heart"
+  ],
+  "archetype": "board",
+  "cartouche": [213, 104],
+  "subtitle": "Three readers and their limits",
+  "spec": [
+    {
+      "mark": "text",
+      "at": [882, 78],
+      "text": "I · How does Livira get back?",
+      "style": "title",
+      "size": 45,
+      "tint": "ink",
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "mark": "text",
+      "at": [883, 125],
+      "text": "Seeing the blood comes before learning its use.",
+      "style": "caption",
+      "size": 26,
+      "tint": "ink",
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "id": "raven",
+      "mark": "card",
+      "box": [61, 207, 244, 72],
+      "title": "With the Raven",
+      "tint": "teal",
+      "size": 33,
+      "shape": "plain",
+      "locator": "I · trainee assignment and first crossing in the guide",
+      "refs": [0],
+      "note": "The trainees have two days to find a book or lose one of their number. Livira fears for her place. The Raven helps her enter the Exchange.",
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "mark": "shape",
+      "id": "drop",
+      "name": "The first doorway",
+      "at": [414, 237],
+      "path": "M0 -56 C-9 -30 -34 -8 -34 11 C-34 57 34 57 34 11 C34 -8 9 -30 0 -56 Z",
+      "tint": "blue",
+      "weight": 4,
+      "locator": "I · readers comparing chapter 43 with the first portal",
+      "refs": [1],
+      "note": "Readers remember an assistant’s silver blood at this doorway. Their recollection cannot tell us how much Livira understood at the time.",
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "mark": "text",
+      "at": [414, 312],
+      "text": "Readers recall a drop.",
+      "style": "caption",
+      "size": 21,
+      "tint": "ink",
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "id": "raven-drop",
+      "mark": "link",
+      "from": "raven",
+      "to": "drop",
+      "name": "Guided passage",
+      "tint": "blue",
+      "weight": 4,
+      "arrow": "none",
+      "locator": "I · first crossing and discussion of chapter 43",
+      "refs": [0, 1],
+      "note": "The guide names Livira’s helper. Readers place an earlier sighting of the blood in the same episode.",
+      "line": "dashed",
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "id": "rooms",
+      "mark": "card",
+      "box": [544, 207, 318, 72],
+      "title": "Yamala’s quarters",
+      "tint": "ink",
+      "size": 34,
+      "shape": "plain",
+      "locator": "I · Yamala’s quarters and return in the guide",
+      "refs": [0],
+      "note": "In the guide Livira learns here how an assistant’s blood can open a portal. The guide leaves out the exact words.",
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "mark": "shape",
+      "id": "learn",
+      "name": "Knowing what to do",
+      "at": [967, 243],
+      "path": "M-16 -9 C-28 -49 -80 -28 -80 0 C-80 32 -27 46 -16 9 H27 V28 H43 V9 H55 V20 H72 V-9 Z",
+      "tint": "gold",
+      "weight": 4,
+      "locator": "I · Yamala’s quarters and return in the guide",
+      "refs": [0],
+      "note": "The key stands for what Livira learns by searching Yamala’s rooms. The next crossing shows what she can do with that knowledge.",
+      "fill": "gold",
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [933,243], [932.3147912281321,247.32623792124926], [930.3262379212492,251.22899353209462],
+        [927.2289935320946,254.32623792124926], [923.3262379212492,256.31479122813215], [919,257],
+        [914.6737620787508,256.31479122813215], [910.7710064679054,254.32623792124926],
+        [907.6737620787508,251.22899353209462], [905.6852087718679,247.32623792124926], [905,243],
+        [905.6852087718679,238.67376207875074], [907.6737620787508,234.77100646790538],
+        [910.7710064679054,231.67376207875074], [914.6737620787508,229.68520877186785], [919,229],
+        [923.3262379212492,229.68520877186785], [927.2289935320946,231.67376207875074],
+        [930.3262379212492,234.77100646790538], [932.3147912281321,238.67376207875074], [933,243]
+      ],
+      "fill": "paper",
+      "tint": "gold",
+      "weight": 3,
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "id": "rooms-learn",
+      "mark": "link",
+      "from": "rooms",
+      "to": "learn",
+      "name": "What she learns",
+      "tint": "gold",
+      "weight": 4,
+      "arrow": "none",
+      "locator": "I · Yamala’s quarters and return in the guide",
+      "refs": [0],
+      "note": "Livira learns the use of the blood in Yamala’s quarters.",
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "mark": "text",
+      "at": [967, 312],
+      "text": "She learns how.",
+      "style": "caption",
+      "size": 21,
+      "tint": "ink",
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "id": "return",
+      "mark": "card",
+      "box": [1094.5, 207, 233, 72],
+      "title": "Livira alone",
+      "tint": "teal",
+      "size": 34,
+      "shape": "round",
+      "locator": "I · Yamala’s quarters and return in the guide",
+      "refs": [0],
+      "note": "The guide describes Livira returning to the Exchange independently. Her earlier crossing had a guide.",
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "id": "learn-return",
+      "mark": "link",
+      "from": "learn",
+      "to": "return",
+      "name": "Another crossing",
+      "tint": "teal",
+      "weight": 4,
+      "arrow": "end",
+      "locator": "I · Yamala’s quarters and return in the guide",
+      "refs": [0],
+      "note": "After searching the quarters Livira can go back unaided.",
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "mark": "rule",
+      "points": [[54,343], [1346,343]],
+      "weight": 2,
+      "tint": "gold",
+      "line": "solid",
+      "books": ["The Book That Wouldn’t Burn"]
+    },
+    {
+      "mark": "text",
+      "at": [544, 410],
+      "text": "II · Whose hands hold the book?",
+      "style": "title",
+      "size": 44,
+      "tint": "ink",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "id": "finder",
+      "mark": "card",
+      "box": [73.5, 461, 239, 72],
+      "title": "Celcha",
+      "tint": "teal",
+      "size": 44,
+      "shape": "plain",
+      "locator": "II · chapter 1, first dig face and overseer",
+      "refs": [2],
+      "note": "Celcha tears into the dried mud, pulls out a book and prises the pages apart. She holds it to the flame.",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "text",
+      "at": [193, 569],
+      "text": "She finds it.",
+      "style": "caption",
+      "size": 27,
+      "tint": "ink",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "shape",
+      "id": "handoff",
+      "name": "One book changes hands",
+      "at": [543, 499],
+      "path": "M0 -26 Q-46 -61 -116 -49 V30 Q-58 20 0 58 Q58 20 116 30 V-49 Q46 -61 0 -26 Z",
+      "tint": "red",
+      "weight": 4,
+      "locator": "II · chapter 1, first dig face and overseer",
+      "refs": [2],
+      "note": "Hellet snatches it just before the overseer appears. He blames bad timing. Celcha remembers the fear on his face and thinks he knew. Admitting her part would expose both to punishment.",
+      "fill": "gold",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[525,483], [489,470], [448,467]],
+      "weight": 2.4,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[525,497], [489,484], [448,481]],
+      "weight": 2.4,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[525,511], [489,498], [448,495]],
+      "weight": 2.4,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[525,525], [489,512], [448,509]],
+      "weight": 2.4,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[561,483], [597,470], [638,467]],
+      "weight": 2.4,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[561,497], [597,484], [638,481]],
+      "weight": 2.4,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[561,511], [597,498], [638,495]],
+      "weight": 2.4,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[561,525], [597,512], [638,509]],
+      "weight": 2.4,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[543,475], [543,553]],
+      "weight": 3.5,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "id": "holder",
+      "mark": "card",
+      "box": [776.5, 461, 237, 72],
+      "title": "Hellet",
+      "tint": "red",
+      "size": 44,
+      "shape": "round",
+      "locator": "II · chapter 1, first dig face and overseer",
+      "refs": [2],
+      "note": "The overseer catches Hellet with the book. His punishment follows from having it at that moment. He and his sister disagree about whether he meant to protect her.",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "text",
+      "at": [895, 569],
+      "text": "He takes ten lashes.",
+      "style": "caption",
+      "size": 27,
+      "tint": "ink",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "id": "finder-handoff",
+      "mark": "link",
+      "from": "finder",
+      "to": "handoff",
+      "name": "A single volume",
+      "tint": "teal",
+      "weight": 4,
+      "arrow": "end",
+      "locator": "II · chapter 1, first dig face and overseer",
+      "refs": [2],
+      "note": "Celcha is the first to open it.",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "id": "handoff-holder",
+      "mark": "link",
+      "from": "handoff",
+      "to": "holder",
+      "name": "Just before discovery",
+      "tint": "red",
+      "weight": 7,
+      "arrow": "end",
+      "locator": "II · chapter 1, first dig face and overseer",
+      "refs": [2],
+      "note": "A corner hides the overseer until the book has changed hands.",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "text",
+      "at": [545, 619],
+      "text": "He blames timing. She remembers fear.",
+      "style": "caption",
+      "size": 27,
+      "tint": "ink",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1060,373], [1060,623]],
+      "weight": 2,
+      "tint": "gold",
+      "line": "dashed",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "text",
+      "at": [1216, 402],
+      "text": "Ten years later",
+      "style": "heading",
+      "size": 20,
+      "tint": "ink",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "shape",
+      "id": "collection",
+      "name": "A different discovery",
+      "at": [1216, 502],
+      "path": "M-98 60 V-60 H98 V60 Z M-98 -20 H98 M-98 20 H98",
+      "tint": "ink",
+      "weight": 4,
+      "locator": "II · chapter 1, the gap beyond chamber 79",
+      "refs": [2],
+      "note": "Hellet opens a gap in the wall. Celcha holds up her lamp and sees rows of shelving. This discovery comes ten years after the punishment.",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1130,479], [1130,455]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1143,479], [1148,452]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1156,479], [1156,449]],
+      "weight": 7,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1169,479], [1169,446]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1182,479], [1187,455]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1195,479], [1195,452]],
+      "weight": 7,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1208,479], [1208,449]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1221,479], [1226,446]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1234,479], [1234,455]],
+      "weight": 7,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1247,479], [1247,452]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1260,479], [1265,449]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1273,479], [1273,446]],
+      "weight": 7,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1286,479], [1286,455]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1299,479], [1304,452]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1130,519], [1130,495]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1143,519], [1148,492]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1156,519], [1156,489]],
+      "weight": 7,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1169,519], [1169,486]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1182,519], [1187,495]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1195,519], [1195,492]],
+      "weight": 7,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1208,519], [1208,489]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1221,519], [1226,486]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1234,519], [1234,495]],
+      "weight": 7,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1247,519], [1247,492]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1260,519], [1265,489]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1273,519], [1273,486]],
+      "weight": 7,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1286,519], [1286,495]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1299,519], [1304,492]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1130,559], [1130,535]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1143,559], [1148,532]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1156,559], [1156,529]],
+      "weight": 7,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1169,559], [1169,526]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1182,559], [1187,535]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1195,559], [1195,532]],
+      "weight": 7,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1208,559], [1208,529]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1221,559], [1226,526]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1234,559], [1234,535]],
+      "weight": 7,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1247,559], [1247,532]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1260,559], [1265,529]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1273,559], [1273,526]],
+      "weight": 7,
+      "tint": "red",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1286,559], [1286,535]],
+      "weight": 7,
+      "tint": "ink",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[1299,559], [1304,532]],
+      "weight": 7,
+      "tint": "teal",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "text",
+      "at": [1215, 611],
+      "text": "His pick opens a room.",
+      "style": "caption",
+      "size": 22,
+      "tint": "ink",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "rule",
+      "points": [[54,654], [1346,654]],
+      "weight": 2,
+      "tint": "gold",
+      "line": "solid",
+      "books": ["The Book That Broke the World"]
+    },
+    {
+      "mark": "text",
+      "at": [700, 713],
+      "text": "III · Who escaped Anne’s count?",
+      "style": "title",
+      "size": 42,
+      "tint": "ink",
+      "books": ["The Book That Held Her Heart"]
+    },
+    {
+      "id": "first",
+      "mark": "card",
+      "box": [47.5, 761, 229, 72],
+      "title": "1 · Aisles",
+      "tint": "ink",
+      "size": 33,
+      "shape": "plain",
+      "locator": "III · chapter 1, two impacts and the divider",
+      "refs": [3],
+      "note": "Anne hears a book hit the floor out of sight. The bends that protect readers’ privacy prevent her from checking who is there.",
+      "books": ["The Book That Held Her Heart"]
+    },
+    {
+      "id": "own",
+      "mark": "card",
+      "box": [362.5, 761, 245, 72],
+      "title": "2 · Counter",
+      "tint": "teal",
+      "size": 33,
+      "shape": "plain",
+      "locator": "III · chapter 1, two impacts and the divider",
+      "refs": [3],
+      "note": "Startled, Anne drops her own book. A further sound brings her out from behind the divider. The bell rings as Schmidt enters.",
+      "books": ["The Book That Held Her Heart"]
+    },
+    {
+      "id": "first-own",
+      "mark": "link",
+      "from": "first",
+      "to": "own",
+      "name": "A few seconds later",
+      "tint": "teal",
+      "weight": 4,
+      "arrow": "end",
+      "locator": "III · chapter 1, two impacts and the divider",
+      "refs": [3],
+      "note": "The sound from the back of the shop startles Anne into dropping the second book.",
+      "books": ["The Book That Held Her Heart"]
+    },
+    {
+      "mark": "text",
+      "at": [160, 877],
+      "text": "Whose book?",
+      "style": "caption",
+      "size": 24,
+      "tint": "ink",
+      "books": ["The Book That Held Her Heart"]
+    },
+    {
+      "mark": "text",
+      "at": [478, 877],
+      "text": "Anne’s own.",
+      "style": "caption",
+      "size": 24,
+      "tint": "ink",
+      "books": ["The Book That Held Her Heart"]
+    },
+    {
+      "mark": "rule",
+      "points": [[658,744], [658,900]],
+      "weight": 2,
+      "tint": "gold",
+      "line": "dashed",
+      "books": ["The Book That Held Her Heart"]
+    },
+    {
+      "id": "kerrol",
+      "mark": "card",
+      "box": [701.5, 761, 225, 72],
+      "title": "Kerrol",
+      "tint": "red",
+      "size": 35,
+      "shape": "plain",
+      "locator": "III · chapter 1, Schmidt steps back, and chapter 2, the street door",
+      "refs": [3],
+      "note": "Anne sees a tall man emerge from the aisles. He guides Schmidt to the door. Anne has missed his arrival.",
+      "books": ["The Book That Held Her Heart"]
+    },
+    {
+      "mark": "text",
+      "at": [814, 877],
+      "text": "Out of the aisles",
+      "style": "caption",
+      "size": 23,
+      "tint": "ink",
+      "books": ["The Book That Held Her Heart"]
+    },
+    {
+      "mark": "shape",
+      "id": "glass",
+      "name": "One reflection",
+      "at": [1009, 794],
+      "path": "M-34 45 V-45 H34 V45 Z M-19 15 L13 -23 M-8 26 L22 -9",
+      "tint": "blue",
+      "weight": 4,
+      "locator": "III · chapter 1, the tall man and the window",
+      "refs": [3],
+      "note": "Looking toward the street, Anne catches a reflection. She turns and finds the second stranger behind her.",
+      "fill": "blue",
+      "books": ["The Book That Held Her Heart"]
+    },
+    {
+      "id": "yute",
+      "mark": "card",
+      "box": [1117.5, 761, 209, 72],
+      "title": "Yute",
+      "tint": "blue",
+      "size": 35,
+      "shape": "plain",
+      "locator": "III · chapter 2, after Schmidt leaves",
+      "refs": [3],
+      "note": "Yute identifies himself and Kerrol. Their names explain whom Anne saw. How they came in and what made the first book fall remain open.",
+      "books": ["The Book That Held Her Heart"]
+    },
+    {
+      "mark": "text",
+      "at": [1221, 877],
+      "text": "Behind her",
+      "style": "caption",
+      "size": 23,
+      "tint": "ink",
+      "books": ["The Book That Held Her Heart"]
+    },
+    {
+      "id": "glass-yute",
+      "mark": "link",
+      "from": "glass",
+      "to": "yute",
+      "name": "She turns",
+      "tint": "blue",
+      "weight": 4,
+      "arrow": "end",
+      "locator": "III · chapter 1, the tall man and the window",
+      "refs": [3],
+      "note": "The window shows one person behind her. Anne turns and sees him directly.",
+      "line": "dotted",
+      "books": ["The Book That Held Her Heart"]
+    }
+  ]
+}

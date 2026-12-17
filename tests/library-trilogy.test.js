@@ -1,0 +1,98 @@
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const { plate } = require("../atlas/cartography");
+const { renderThumbSVG, plateLimit } = require("../tools/build");
+const [map, time, kin, board] = require("./companion")(
+  "library-trilogy", "library-trilogy", "library-trilogy-timeline", "library-trilogy-kin", "library-trilogy-witnesses",
+);
+const index = rows => Object.fromEntries(rows.filter(r => r.id).map(r => [r.id, r]));
+const events = index(time.geography.events);
+const marks = index(board.geography.spec);
+const [room, dig, shop] = map.books;
+
+test("Evar sees the Mechanism from the wall and Livira learns to go back after the guided crossing", () => {
+  const walk = room.routes[0];
+  assert.deepEqual(walk.stops, ["Wall", "North door", "Second opening"]);
+  assert.match(walk.visits[2].note, /hundred yards/);
+  assert.equal(walk.visits[2].links[0].hash, "#library-trilogy-witnesses?item=learn");
+  assert.match(board.geography.sources[marks.drop.refs[0]], /goodreads/);
+  assert.match(board.geography.sources[marks.learn.refs[0]], /supersummary/);
+  assert.ok(events.raven.t < events.quarters.t && events.quarters.t < events.alone.t);
+  assert.equal(marks["rooms-learn"].to, "learn");
+  assert.equal(marks["learn-return"].to, "return");
+});
+
+test("One book changes hands at Arthran ten years before the breach beyond chamber 79", () => {
+  const route = dig.routes[0];
+  assert.deepEqual(route.stops, ["Rise", "Tunnel mouth", "Chamber 79", "Breach"]);
+  assert.equal(route.visits[0].links[0].hash, "#library-trilogy-witnesses?item=handoff");
+  assert.equal(route.visits.at(-1).links[0].hash, "#library-trilogy-timeline?event=breach");
+  assert.match(events.breach.name, /Ten years/);
+  assert.ok(events.lashes.t < events.pages.t && events.pages.t < events.snatch.t && events.snatch.t < events.breach.t);
+  assert.equal(events.snatch.narrativeRole, "recap");
+  assert.ok(time.geography.links.some(l => l.from === "snatch" && l.to === "lashes" && l.kind === "causal"));
+  for (const style of Object.keys(board.styles)) {
+    const drawing = plate({ ...board, assets: { font: "" } }, style, { dynamicView: { focusId: "handoff" } });
+    const { handoff } = index(drawing.geom.hits);
+    assert.match(handoff.note, /bad timing.*fear/);
+    assert.ok(handoff.relatedIds.includes("finder") && handoff.relatedIds.includes("holder"));
+    assert.ok(!handoff.relatedIds.includes("collection"));
+  }
+});
+
+test("Anne leaves the counter before seeing the reflection and only Schmidt leaves on the first exit", () => {
+  const [anne, schmidt] = shop.routes;
+  assert.deepEqual(shop.routes.map(r => r.name), ["Anne", "Schmidt"]);
+  assert.deepEqual(anne.stops, ["Counter", "Shop floor"]);
+  assert.equal(anne.visits[1].id, "anne/turn");
+  assert.equal(anne.visits[1].links[0].hash, "#library-trilogy-witnesses?item=glass");
+  assert.deepEqual(schmidt.stops, ["Far side", "Street door", "Street"]);
+  assert.equal(marks["glass-yute"].to, "yute");
+  const steps = ["noise", "drops", "bell", "glass", "exit", "names", "fall"];
+  steps.slice(1).forEach((step, i) => assert.ok(events[steps[i]].t < events[step].t));
+  const crossing = time.geography.links.find(link => link.to === "fall");
+  assert.equal(crossing.from, "blood");
+  assert.deepEqual(crossing.books, [dig.title, shop.title]);
+});
+
+test("Possession and care are separate from descent and ownership", () => {
+  const { nodes, edges, unions } = kin.geography;
+  const byKind = kind => edges.filter(e => e.kind === kind).map(e => [e.from, e.to]);
+  assert.deepEqual(unions, []);
+  assert.deepEqual(byKind("possession"), [["livira", "assistant"], ["malar", "soldier"]]);
+  assert.deepEqual(byKind("foster"), [["assistant", "evar"], ["soldier", "evar"]]);
+  assert.deepEqual(byKind("parent"), [
+    ["ganar-father", "celcha"], ["ganar-father", "hellet"], ["ruth", "grandfather"], ["repairer", "anne"],
+  ]);
+  assert.deepEqual(byKind("ancestor"), [["grandfather", "anne"]]);
+  assert.match(index(nodes).kerrol.note, /sincerity/);
+  assert.match(index(nodes).ruth.epithet, /Owns/);
+});
+
+test("All three novels have sourced selections and every companion target resolves", () => {
+  for (const w of [map, time, kin, board]) {
+    assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w));
+    assert.deepEqual(w.books.map(b => b.title), [
+      "The Book That Wouldn’t Burn", "The Book That Broke the World", "The Book That Held Her Heart",
+    ]);
+    for (const b of w.books) {
+      assert.ok(b.limits && b.sources.length);
+      for (const r of b.routes) {
+        assert.ok(r.note && r.refs.length && r.refs.every(i => b.sources[i]));
+        for (const stop of r.visits || []) {
+          assert.ok(stop.note && stop.locator && stop.refs.length && stop.refs.every(i => b.sources[i]));
+          for (const { hash } of stop.links || []) {
+            const [id, key, value] = hash.slice(1).split(/[?=]/);
+            assert.equal(id, key === "event" ? time.id : board.id);
+            assert.ok((key === "event" ? events : marks)[value].note);
+          }
+        }
+      }
+    }
+    const { events: beats = [], links = [], nodes = [], vignettes = [], spec = [], sources } = w.geography;
+    for (const e of [...beats, ...links, ...nodes, ...vignettes, ...spec.filter(m => m.id)]) {
+      assert.ok(e.note && e.locator && e.refs.length && e.refs.every(i => sources[i]));
+    }
+    for (const e of beats) assert.deepEqual(e.books, [w.books[w.geography.eras.findIndex(r => r.id === e.era)].title]);
+  }
+});
