@@ -256,16 +256,60 @@ function family() {
 
 const { panel } = require("../kit/map");
 const rust = "#a54230", blue = "#2b6665", bronze = "#ac7840";
+// A pair of Greek keys encloses each title. The two ruled dividers belong
+// to the paper, and each scene has its own ground line and cast.
+function frieze(y, inset, tint) {
+  const end = K.group(
+    K.shape([[0,0],[9,-5],[18,0],[9,5]],"roof",tint),
+    K.line([[18,0],[50,0],[50,-8],[70,-8],[70,3],[60,3],[60,-2],
+      [55,-2],[55,8],[75,8],[75,-8],[95,-8],[95,3],[85,3],[85,-2],
+      [80,-2],[80,8],[100,8],[100,0],[122,0]],2),
+    K.shape(K.ring(123,0,3),"roof",tint));
+  return K.group(K.place(end,700+inset,y),K.place(end,700-inset,y,{flip:true}));
+}
 function portico(x, floor, w, h, temple) {
   const left = x-w/2, top = floor-h, pillars = temple ? 6 : 4;
+  const pillar = i => left+14+(w-28)*i/(pillars-1);
   return K.group(
     K.wall(left,top,w,h,{stuff:"plain",tint:"#bc9a74"}),
     K.door(x-w/8,floor-h*0.8,w/4,h*0.8,{style:"flat",open:true}),
-    K.times(pillars, i => K.column(left+14+(w-28)*i/(pillars-1),top+6,16,h-6)),
+    K.times(pillars, i => K.group(
+      K.column(pillar(i),top+6,16,h-6),
+      [-4,0,4].map(dx => K.line([[pillar(i)+dx,top+19],[pillar(i)+dx,floor-12]],0.65)))),
     K.shape(K.box(left-8,top-5,w+16,13),"masonry","#d3c099"),
+    K.times(pillars*2-1, i => K.shape(K.box(pillar(i/2)-5,top-3,10,9),"roof",temple ? blue : rust)),
     K.roof(left,top-5,w,34,{over:14,tint:temple ? bronze : rust, courses:false}),
     K.shape([[left+12,top-10],[x,top-31],[left+w-12,top-10]],"interior","#e9d7a7"),
     K.times(3, i => K.shape(K.box(left-8-i*6,floor+5*i,w+16+i*12,5),"masonry","#d7c69b")));
+}
+function cithaeron(x, floor) {
+  // Model the slopes in profile behind the exchange (Storr 2050–2121).
+  // A continuous terrain layer would put the mountain behind the other plays.
+  const {shape,group} = K;
+  const shepherd = (dx,flip,tint) => F.person(dx,0,{pose:"reach",dress:"robe",scale:3.3,flip,tint});
+  return K.place(group(
+    shape([[-148,3],[-110,-31],[-91,-35],[-65,-55],[-48,-43],[-29,-34],[5,3]],"foundation","#aba987"),
+    shape([[-65,-55],[-75,-30],[-68,-24],[-93,3],[5,3],[-29,-34],[-48,-43]],"interior","#82886d"),
+    shape([[-7,3],[39,-26],[57,-31],[88,-58],[113,-34],[123,-33],[164,3]],"foundation","#c0b48b"),
+    shape([[88,-58],[84,-35],[101,-23],[86,3],[164,3],[123,-33],[113,-34]],"interior","#89886c"),
+    K.ground(K.smooth([[-149,2],[-85,-17],[-27,-6],[32,-7],[114,-24],[164,2]],13),6,{tint:"#9c9f72"}),
+    F.tree(-111,-12,{h:28}), F.tree(114,-22,{h:29,seed:8}),
+    F.tree(81,-18,{kind:"bush",h:13}),
+    shepherd(-21,false,bronze),shepherd(21,true,blue),
+    shape(K.ring(0,-37,11,5,12),"interior","#f9ebcb"),
+    shape(K.ring(7,-41,3.7,3.7,10),"interior","#e5bd8b"),
+    K.line([[-6,-41],[2,-33]],1)),x,floor);
+}
+function brazenStairs(x, floor) {
+  const count = 7, run = 26, rise = 15;
+  return K.group(
+    K.stairs(x,floor,count*run,count*rise,count,{tint:bronze,flip:true}),
+    K.times(count, i => {
+      const u = x+i*run, v = floor-(count-i)*rise;
+      return K.group(
+        K.shape([[u,v],[u+11,v-7],[u+run+11,v-7],[u+run,v]],"metal","#e5b063"),
+        K.shape([[u+run,v],[u+run+11,v-7],[u+run+11,v+rise-7],[u+run,v+rise]],"metal","#704128"));
+    }));
 }
 function trail(name, note, stops, tint) {
   const visits = stops.map(([id, place, label, loc, text, item, link]) => ({
@@ -289,15 +333,13 @@ function roads() {
   const strip = (points, tint) => shape(arrow(points, {tail:6,neck:10,head:24,length:25}),"roof",tint);
   const atStage = (x, y, pose, tint, options) => F.person(x,y,{pose,scale:5.7,dress:"robe",tint,...options});
   const cross = [fork[0],164];
-  const slope = smooth([[45,243],[144,209],[220,224],[279,200],[359,242]],13);
   const mound = smooth([[plain[0]-128,plainFloor],[plain[0]-73,plainFloor-31],
     [plain[0]-33,plainFloor-69],[plain[0]+22,plainFloor-73],[plain[0]+87,plainFloor-22],[plain[0]+134,plainFloor]],13);
   const scene = join(
+    frieze(49,153,blue),frieze(355,178,rust),frieze(670,96,bronze),
     // The two accounts meet at Corinth. The infant arrives there before the
     // young man leaves it. Their order of disclosure runs the other way.
-    K.ground(slope,247,{tint:"#9c9f72"}),
-    F.tree(hill[0]-75,214,{h:24}), F.tree(hill[0]+22,227,{h:33,seed:8}),
-    F.tree(hill[0]+61,208,{kind:"bush",h:13}),
+    cithaeron(hill[0],241),
     portico(city[0],cityFloor,159,80,false),
     portico(oracle[0],cityFloor,205,94,true),
     [[1043,222],[1085,76],[1340,91]].map(p => shape(ribbon([p,cross],12,27),"masonry","#ae8b61")),
@@ -305,15 +347,17 @@ function roads() {
     strip(baby,blue), strip(question,rust), strip(encounter,rust),
     // At Colonus the blind man strides out ahead of the sisters. Stop at
     // the public part of the story. The slash marks end the line entirely.
+    F.tree(178,groveFloor,{h:151,tint:"#55694d",seed:3}),
     F.tree(108,groveFloor,{h:168,tint:"#748859"}),
     F.tree(249,groveFloor,{h:134,seed:13,tint:"#83984c"}),
+    F.tree(103,groveFloor,{kind:"bush",h:27,tint:"#687c49"}),
     F.tree(191,groveFloor,{kind:"bush",h:50,tint:"#758043"}),
     F.rock(grove[0]+56,groveFloor,{w:98,h:38}),
     line([[54,groveFloor],[328,groveFloor]],2),
     atStage(454,groveFloor,"walk",bronze,{dress:"gown"}),
     atStage(540,groveFloor,"walk",blue,{dress:"gown"}),
     atStage(729,groveFloor,"point",rust,{hair:"#e4ddca"}),
-    K.stairs(threshold[0]-93,groveFloor,187,110,7,{tint:bronze,flip:true}),
+    brazenStairs(threshold[0]-93,groveFloor),
     strip(guide,rust),
     [1072,1106].map(x => shape(ribbon([[x-32,566],[x+32,407]],12,12),"roof",rust)),
     // The last scene places the mound before the cave. The queen has
@@ -322,7 +366,11 @@ function roads() {
     atStage(372,plainFloor,"stand",blue,{dress:"gown"}),
     atStage(456,plainFloor,"reach",bronze,{flip:true}),
     K.ground(mound,plainFloor+4,{tint:"#aa8255"}), K.strata(mound.slice(4,-4),plainFloor,[13,25],{wobble:2}),
-    F.cave(cave[0],plainFloor,{w:310,h:151,tint:"#504437",rim:"#94866b"}),
+    F.cave(cave[0],plainFloor,{w:310,h:151,tint:"#79644d",rim:"#aa9268"}),
+    shape([[1043,844],[1060,780],[1088,741],[1132,758],[1158,774],[1191,746],
+      [1220,729],[1253,756],[1290,769],[1310,844]],"interior","#4d3e34"),
+    shape([[1079,844],[1094,799],[1121,787],[1166,805],[1198,769],
+      [1223,763],[1265,801],[1272,844]],"interior","#332c29"),
     F.rock(cave[0]-128,plainFloor,{w:62,h:38}),
     F.rock(cave[0]+96,plainFloor,{w:56,h:52,seed:3}),
     K.times(3,i => line(K.arc(1091,777,107+22*i,63+22*i,154,208,14),3,"wall")),
@@ -335,12 +383,12 @@ function roads() {
       "Palace gates":stop(palace), "Edge of the plain":stop(plain), "Rock chamber":stop(cave),
     },
     titles:{
-      [king]:[701,57,0,27,"region"], "The child arrives":[514,89,0,21,"warning"],
+      [king]:[700,57,0,27,"region"], "The child arrives":[514,89,0,21,"warning"],
       "The king remembers":[1153,54,0,21,"warning"],
-      [colonus]:[692,363,0,27,"region"], "Oedipus leads":[697,411,0,23,"warning"],
+      [colonus]:[700,363,0,27,"region"], "Oedipus leads":[697,411,0,23,"warning"],
       "His daughters follow":[464,607,0,22,"plain"],
       "Theseus alone":[1232,468,0,22,"warning"], "may stay":[1232,509,0,20,"plain"],
-      [antigone]:[704,678,0,27,"region"],
+      [antigone]:[700,678,0,27,"region"],
       "Eurydice listens":[414,715,0,21,"plain"], "First the mound":[704,727,0,23,"warning"],
       "Then a cry":[1166,668,0,23,"warning"],
     },
@@ -386,7 +434,7 @@ function roads() {
       {chart:"land", survey:true, climate:"none", allEstimated:true, panels:{y:[322,636]}, cartouche:[204,49]},
       [[recalled,saved],[led],[prisoner,party]]),
     places, anchors, scene,
-    land:{coast:Object.values(places.regions).map(b => K.box(...b))},
+    land:{coast:[]},
     passages:[
       via("Corinth","Delphi",question), via("Delphi","Three roads",encounter),
       via("Mount Cithaeron","Corinth",baby), via("Sacred grove","Brazen stairs",guide),

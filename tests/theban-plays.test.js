@@ -8,6 +8,26 @@ const byId = marks => Object.fromEntries(marks.filter(m => m.id).map(m => [m.id,
 const marks = byId(board.geography.spec);
 const [king, colonus, antigone] = land.books.map(book => book.routes);
 
+test("Three departures · the plays occupy separate stages on paper", () => {
+  const { panels, structures } = land.geography;
+  assert.deepEqual(land.land.coast, []);
+  assert.ok(structures.length >= 120);
+  assert.equal(panels.y.length, land.books.length - 1);
+  const bounds = [0, ...panels.y, 960];
+  for (const [i, book] of land.books.entries()) {
+    const top = bounds[i], bottom = bounds[i + 1];
+    assert.deepEqual(land.places.regions[book.title], [0, top, 1400, bottom - top]);
+    for (const place of book.routes.flatMap(r => r.stops)) {
+      const [, y, , , , , kind] = land.places.settlements[place];
+      assert.equal(kind, "illustrated");
+      assert.ok(y > top && y < bottom, place);
+    }
+  }
+  for (const edge of panels.y) for (const { points } of structures) {
+    assert.ok(points.every(([, y]) => y < edge) || points.every(([, y]) => y > edge));
+  }
+});
+
 test("Oedipus the King · the man summoned about Laius answers about the child", () => {
   const questions = board.geography.spec.filter(m => m.to === "herdsman");
   assert.deepEqual(questions.map(m => m.from), ["creon", "jocasta", "memory"]);
