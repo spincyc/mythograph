@@ -16,7 +16,7 @@ Checks [1](../../research/verification-v6/kay.md#a-brightness-long-ago-1), [2](.
 
 **What did Adria see on the stairs where Danio thought himself invisible?**
 
-On the fourth wine errand Danio recognizes Adria and believes she missed him. Her perspective reveals a servant she considers unimportant. The publisher’s synopsis supplies their names. The later rescue comes from Coe’s review.
+On the fourth wine errand Danio recognizes Adria and believes she missed him. Her account puts a servant on the opposite stair. The publisher’s synopsis supplies their names. The longer reading follows their descent in Chapter I and Coppo’s recollection of the exit in Chapter II of Ibragimova’s translation.
 
 **Records** · Link Chapter I units 39–43 and 49 to one arrival. Record observer, target, sight, recognition and perceived importance separately. Attribute guesses about another person’s sight to the speaker.
 

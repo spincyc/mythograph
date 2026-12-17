@@ -20,9 +20,18 @@ const sources = [
   page(15), page(16), page(17), page(12), page(13),
 ];
 const work = { companion, title, author: "Guy Gavriel Kay", category: "Fantasy", sources, preview: [0, 0, 1400, 960] };
-const book = (routes = [], refs = sources) => [{
+// The Russian text is a chapter witness. Keep the transcription unlinked.
+// The drawing kit validates the web references separately from this book citation.
+const names = "https://brightweavings.com/danica-and-leonora/";
+const editions = [...sources, "Guy Gavriel Kay, Блеск минувших дней (A Brightness Long Ago), trans. N. Kh. Ibragimova, AST, 2021, ISBN 978-5-17-135648-4, Chapters I–XVII", names];
+const chapter = (number, episode, note, extra = []) => ({
+  locator: "Chapter " + number + " · " + episode, note, refs: [7, ...extra],
+});
+const book = (routes = [], refs = editions) => [{
   title, sources: refs, routes,
-  limits: "Chapter I and the book’s front matter. Units count the heading and dividers in Penguin’s 52-unit excerpt. Named scenes follow the longer Penguin preview on Everand through Danio’s account of the school garden and the false name. The preview breaks off before we learn how Adria gets down.",
+  limits: refs === editions
+    ? "The numbered units include the heading and dividers in Penguin’s Chapter I excerpt. The longer English preview reaches the school garden. Later episodes follow a transcription of N. Kh. Ibragimova’s Russian translation, checked against the overlapping opening and English map and cast. Chapter references identify scenes in that translation. Kay’s account of Danica and Leonora gives the English form of the name translated as Элеонора."
+    : "Chapter I and the book’s front matter. Units count the heading and dividers in Penguin’s 52-unit excerpt. Named scenes follow the longer Penguin preview on Everand through Danio’s account of the school garden and the false name. The preview breaks off before we learn how Adria gets down.",
 }];
 const cite = (units, note) => ({
   locator: "Chapter I · " + (/^\d+$/.test(units) ? "unit " : "units ") + units,
@@ -31,8 +40,8 @@ const cite = (units, note) => ({
 const sceneRef = (episode, note, extra = []) => ({
   locator: "Chapter I · " + episode, note, refs: [1, ...extra],
 });
-const route = (name, note, visits) => ({
-  name, time: "Chapter I", note, stops: visits.map(v => v.place), visits,
+const route = (name, note, visits, time = "Chapter I") => ({
+  name, time, note, stops: visits.map(v => v.place), visits,
   refs: [...new Set(visits.flatMap(v => v.refs))],
 });
 
@@ -92,8 +101,8 @@ function landing(x, y) {
   ), x, y);
 }
 
-// Sealed letters between the cities are emblems of patronage. Neither
-// the drawing nor the itinerary supplies a road or a compass bearing.
+// Sealed letters between the cities are emblems of patronage. They
+// do not supply a road or a compass bearing.
 function letter(x, y) {
   return place(group(
     shape(box(-51, -31, 102, 62), "interior", "#f7e6b9"),
@@ -150,11 +159,62 @@ function chambers() {
   );
 }
 
+// The two views in the west have their own scales. The river in the
+// commanders’ field and the river on Adria’s ride need not be the same.
+function fieldAndRide() {
+  const tree = (x, y, size = 1) => place(group(
+    line([[0, 0], [-1, -7], [2, -14]], 1.6),
+    shape(ring(-2, -11, 6, 5, 8), "interior", "#73794d"),
+    shape(ring(2, -13, 5, 4, 8), "interior", "#9b995b"),
+  ), x, y, { scale: size });
+  const dome = group(
+    shape(box(41, 132, 23, 19), "masonry", "#e5c291"),
+    shape([...arc(52.5, 132, 11.5, 11.5, 180, 360, 8), [41, 132]], "roof", "#996950"),
+    arch(49, 140, 7, 11, { tint: "#77523f" }),
+  );
+  return group(
+    shape(box(24, 77, 112, 132), "interior", "#efdfbc"),
+    shape([[27, 173], [51, 165], [73, 169], [100, 162], [133, 165], [133, 171], [101, 169],
+      [71, 176], [51, 172], [27, 180]], "glass", "#84afb1"),
+    times(6, i => tree(78 + i * 9, 126 + i % 2 * 3, .76)), dome, tree(113, 192, 1.1),
+    line([[122, 195], [108, 195], [86, 192], [76, 187], [70, 178], [72, 166], [83, 157], [93, 155]], 1),
+    shape(box(24, 351, 132, 137), "interior", "#eee1c1"),
+    shape([[28, 395], [61, 385], [94, 389], [124, 385], [152, 393], [152, 399],
+      [123, 392], [92, 396], [63, 392], [28, 400]], "glass", "#84afb1"),
+    house(54, 441, { scale: .83, chimney: false }), line([[35, 442], [76, 442]], .9),
+    times(4, i => tree(77 + i * 9, 417 - i % 2 * 4, .83)),
+    shape(box(105, 432, 45, 21), "masonry", "#c9ac82"),
+    arch(122, 439, 11, 14, { tint: "#44342e" }), tree(115, 454, .7), tree(139, 454, .73),
+  );
+}
+
+// Trace the eastern leaf in its own frame. The printed road from
+// Megarium continues east to Sarantium. A branch runs to Dubrava.
+function easternShore() {
+  const ridge = (x, y) => group(
+    shape([[x - 8, y], [x, y - 12], [x + 10, y + 2], [x + 2, y - 1]], "masonry", "#b99363"),
+    line([[x, y - 11], [x - 1, y - 6], [x + 3, y - 1]], .7),
+  );
+  return group(
+    shape(box(176, 551, 346, 137), "glass", "#bad0bf"),
+    shape([[202, 551], [522, 551], [522, 578], [510, 575], [496, 580], [479, 586],
+      [466, 600], [463, 614], [454, 622], [453, 641], [438, 657], [411, 673],
+      [394, 674], [378, 680], [342, 678], [315, 685], [290, 682], [270, 674], [266, 658],
+      [252, 648], [249, 631], [241, 612], [231, 591], [213, 577]], "interior", "#e6cc9d"),
+    [[228, 574], [240, 583], [250, 594], [257, 605], [269, 615], [288, 663]].map(p => ridge(...p)),
+    line([[267, 627], [297, 621], [353, 616], [401, 606], [447, 593], [474, 581]], 1),
+    line([[267, 649], [322, 641], [362, 633], [386, 624], [401, 606]], .9),
+  );
+}
+
 function land() {
   const anchors = {
     seressa: [360, 155], avegna: [273, 373], mylasia: [370, 421], stairs: [961, 339],
-    macera: [164, 98], firenta: [176, 299], rhodias: [305, 633], remigio: [377, 491], acorsi: [326, 337],
-    bischio: [186, 358], varena: [247, 263], rosso: [332, 400],
+    macera: [164, 98], firenta: [176, 299], rhodias: [302, 529], remigio: [377, 491], acorsi: [326, 337],
+    bischio: [183, 372], varena: [247, 263], rosso: [331, 396], dondi: [180, 322],
+    inn: [184, 347], fork: [225, 324], low: [127, 449], olives: [94, 412], healer: [54, 442],
+    tree: [113, 190], river: [87, 192], ford: [71, 173], field: [93, 148], sanctuary: [53, 148],
+    megarium: [267, 627], dubrava: [267, 649], sarantium: [474, 581], village: [404, 654],
     canal: [94, 845], garden: [272, 845], square: [451, 845],
     farm: [95, 627], post: [1107, 339], door: [961, 287], back: [761, 339], main: [1161, 339],
     hall: [1308, 416], gate: [406, 833], carpet: [979, 577], window: [796, 561], hearth: [707, 583],
@@ -201,9 +261,19 @@ function land() {
     name: "Danio Cerra", time: "Chapter I", major: true, refs: [0], stops: visits.map(v => v.place), visits,
     note: "The tailor’s son follows a cleric’s letter to school and his teacher’s recommendation to court. On a fourth errand he sees a woman he knows approaching the count’s door.",
   }];
-  // Each change of place outside the cutaway is a cut in the telling.
-  // Draw a trail only where the scene describes movement in the same space.
+  // Paths belong to one frame. Never draw a trail between insets.
+  const sea = new Map([
+    ["Seressa/Mylasia", [[386, 169], [391, 230], [400, 274], [404, 317], [395, 394]]],
+    ["Mylasia/Remigio", [[397, 432], [409, 453], [411, 480]]],
+  ]);
   const paths = new Map([
+    ["Low gate/Olive grove", [[127, 415], [124, 402], [102, 402]]],
+    ["Lone tree/River road", [[108, 195], [99, 193]]],
+    ["River road/Ford", [[76, 187], [70, 178]]],
+    ["Ford/Field", [[72, 166], [83, 157], [93, 155]]],
+    ["Field/Sanctuary", [[78, 146], [66, 148]]],
+    ["South road/Dondi", [[213, 327], [198, 326]]],
+    ["Megarium/Sarantium", [[297, 621], [353, 616], [401, 606], [447, 593]]],
     ["Lower hall/Main stair", [[1260, 386], [1236, 366]]],
     ["Main stair/Lower hall", [[1222, 362], [1266, 389]]],
     ["Main stair/Morani’s post", [[1137, 339]]],
@@ -218,21 +288,27 @@ function land() {
     ["Table lamp/Lion panel", [[1230, 806], [1108, 804]]],
     ["Lion panel/Hidden stair", [[1095, 765], [1123, 787]]],
   ]);
-  const read = (id, name, note, rows) => {
+  const read = (id, name, note, rows, time) => {
     const stops = rows.map(([key, place, label, loc, why, transition, event, extra = []], i) => {
-      const ref = /^\d/.test(loc) ? cite(loc, why) : sceneRef(loc, why, extra);
+      const ref = Array.isArray(loc) ? chapter(...loc, why, extra) :
+        /^\d/.test(loc) ? cite(loc, why) : sceneRef(loc, why, extra);
       if (i) {
-        const from = rows[i - 1][1], via = paths.get(from + "/" + place);
-        const repeated = passages.some(p => p.from === from && p.to === place);
-        if (!repeated || transition) {
+        const from = rows[i - 1][1], leg = from + "/" + place;
+        // Folco considers Remigio in Chapter I. Danio sails there in XIV.
+        // A break takes priority over any physical path with the same endpoints.
+        const via = transition ? undefined : paths.get(leg) || sea.get(leg);
+        const prior = passages.find(p => p.from === from && p.to === place);
+        if (prior?.via && via) {
+          if (prior.names && !prior.names.includes(name)) prior.names.push(name);
+        } else if (!prior || transition || via) {
           if (!via && !transition) throw Error(from + " → " + place + " needs evidence for a cut");
-          passages.push({ from, to: place, directed: true, ...(repeated && { names: [name] }),
-            ...(via ? { via, mode: "land" } : { break: ref.locator + " · " + transition }) });
+          passages.push({ from, to: place, directed: true, ...((prior || Array.isArray(loc)) && { names: [name] }),
+            ...(via ? { via, mode: sea.has(leg) ? "sea" : "land" } : { break: ref.locator + " · " + transition }) });
         }
       }
       return { id: id + "/" + key, place, label, ...ref, ...(event && { links: [timeline(label, event)] }) };
     });
-    journeys.push(route(name, note, stops));
+    journeys.push(route(name, note, stops, time));
   };
   read("pupil", "What the school gave Danio",
     "The pupils discuss both distant events and the nearby court. The school closes before the telling. The last stop is a memorial.", [
@@ -319,16 +395,108 @@ function land() {
       ["close", "Lion panel", "The panel closes", "the last glimpse of the inner rooms", "She stoops to enter and pulls the panel shut. She cannot undo any traces left on the rugs."],
       ["steps", "Hidden stair", "A few steps", "the lamp on the narrow stone stairs", "Two levels of slippery stairs lie ahead. After only a few steps she believes she cannot make it.", null, "steps"],
     ]);
+  read("escape", "How Danio finds her",
+    "The rope diverts Morani. The blood gives Danio a way to follow. Switch to the small night scene at the low gate.", [
+      ["recital", "Morani’s post", "A poem and a cry", ["I", "the chest by the wall"], "The steward listens to Danio read while sounds of the struggle carry through the wall.", null, "poem"],
+      ["silence", "Count’s door", "Two calls unanswered", ["I", "Morani opens the door"], "When the count fails to answer the steward on his second attempt, the two men go in together.", null, "answer"],
+      ["decoy", "Shutters", "Guards in the square", ["I", "Morani at the open window"], "Morani believes the killer is below them and shouts to the guards. The unseen exit is in the other direction.", "The view moves inside the count’s room.", "alarm"],
+      ["floor", "Inner door", "Blood on the floor", ["I", "three drops near the door"], "Danio wipes away the drops while Morani is turned away. More traces through the next rooms mark where the wounded woman went.", "Danio goes back past the body to the inner door.", "trail"],
+      ["panel", "Lion panel", "A wall by the fire", ["I", "what Danio learned in Avegna"], "At the end of the trail he draws on his explorations of the palace where he went to school. A bare wall need not be a dead end.", "Follow the blood through the second room to the wall in the third."],
+      ["meeting", "Hidden stair", "Another lamp", ["I", "the landing one level down"], "His own lamp shows Adria sitting beside hers, now dark. She remembers seeing him. He gets her to put away the dagger and helps her to stand.", null, "reply"],
+      ["exit", "Low gate", "A stranger at her side", ["II", "Coppo remembers the exit"], "Coppo has been told to expect one person at the little gate screened by hawthorn. Then he sees why the other person is there.", "Coppo’s recollection completes the descent begun at the end of Chapter I.", "gate"],
+      ["pause", "Olive grove", "A dangerous halt", ["II", "Coppo checks her leg"], "After they turn north and then west along a river, Adria nearly falls out of the saddle. Even in the dark Coppo can tell how much blood she has lost.", null, "grove"],
+      ["help", "Jelena’s house", "Off the main roads", ["II", "the woman in the village"], "Leone knows of a healer on the way. The riders avoid easy roads in daylight, fearing discovery. Jelena suspects that the patient and her three companions are hiding their names.", "Only the direction of the first ride and the proximity to Mylasia are known.", "treatment"],
+    ], "Chapters I–II");
+  read("return", "A way back into the palace",
+    "Danio wants to help the steward. On a later night he uses his knowledge of the palace to avenge him.", [
+      ["hooves", "Low gate", "The horses fade", ["IV", "after the riders leave"], "Adria has offered him a place with the riders. Danio stays. He remembers leaving his lamp on the lowest step.", null, "back"],
+      ["turn", "Hidden stair", "One level up", ["IV", "the panel into the dining room"], "The way back is shorter. He leaves the hidden passage at the level of the servants’ quarters and crosses an empty common dining room.", "Return to the cutaway. The same stair serves an intermediate landing."],
+      ["room", "Back stair", "Two left turns", ["IV", "the shared sleeping room"], "Two left turns bring him to his own quarters. Soon he is on the stair where he fetched the wine, among frightened people going both ways.", "The common room and the sleeping room lie outside the cutaway."],
+      ["count", "Count’s door", "A crowd outside", ["IV", "Danio returns as if summoned"], "He makes his way through the people on the landing. Morani is inside the room with the chancellor and the merchant party.", "The crowd at the top of the flight separates Danio from the door."],
+      ["sword", "Carpet", "A sword drawn", ["IV", "the argument with Opicino Valeri"], "In the room where the count died, the merchant threatens Morani. Danio intervenes with his dagger.", "A cut from the threshold to the chamber. The exact position of the quarrel is unknown.", "merchant"],
+      ["crowd", "City square", "Looking down", ["IV", "the crowd two days later"], "Danio watches the steward die from an upper palace window. He gives no location for that window within the palace.", "The scene moves from the chamber to the square as seen from above.", "crowd"],
+      ["revenge", "Hidden stair", "A horse waiting", ["IV", "the escape after killing Novarro"], "Six months later he uses the hidden stair again, this time to leave the palace after avenging the steward.", "The chancellor dies in bed. His room is not identified with Uberto’s.", "novarro"],
+      ["horse", "Low gate", "A prepared departure", ["IV", "the door he used with Adria"], "Danio lets himself out at the foot of the stairs. This escape has been planned down to the horse outside.", "The familiar door joins the palace cutaway to the night scene."],
+    ], "Chapter IV");
+  read("spring", "The road to the race",
+    "A detour on the way home leads to a contest for a horse, an offer of employment and a second meeting with Adria.", [
+      ["away", "Mylasia", "A stolen stake", ["V", "the departure under both moons"], "Danio buys a horse with money taken when the palace was looted. Instead of making straight for home, he heads for the spring race.", null, "detour"],
+      ["race", "Lone tree", "The race uphill", ["V", "the wager with Collucio"], "Danio catches up with Teobaldo’s party. A soldier wants his horse. The contest takes them around a pine at the top of a hill and back to the road.", "The upper inset groups places identified together on the return in Chapter XV.", "challenge"],
+      ["cleric", "River road", "An obstacle in yellow", ["IV", "Nardo’s challenge"], "The cleric stands in the way. Danio points out that the road is wide enough for the riders to pass on either side. Teobaldo gives him one column.", "Chapter IV tells this episode before Chapter V explains how Danio joined the party.", "road"],
+      ["blessing", "Bischio", "A rider in the sanctuary", ["VI", "the horse brought for a blessing"], "The day before the race Danio goes to pray. He recognizes the rider and faces another decision about whether to speak.", "The party meets Folco and Antenami where roads join before reaching the city.", "blessing"],
+      ["inn", "Roadside inn", "Out by the north road", ["VIII", "Danio follows the rider"], "After finishing behind a riderless horse, Adria slips out by a balcony. Danio follows her out of the city and finds the inn where she has a room.", "The inn is north of Bischio. Its distance and the bends in the road are uncertain.", "knock"],
+      ["refusal", "Bischio", "A tutor’s answer", ["IX", "the late return to Teobaldo"], "Back at his lodgings, Danio declines to teach the two younger boys in Remigio. In the morning he leaves alone.", "Danio returns after Jelena comes to the wounded Antenami.", "teacher"],
+      ["teacher", "Avegna", "The visit homeward", ["X", "Guarino’s advice about the election"], "Danio tells Guarino about Morani and his family. He keeps Adria’s part in both Mylasia and Bischio to himself.", "The stop at school comes out in retrospect."],
+      ["shop", "Seressa", "Knocking through", ["X", "the booksellers expand"], "He buys a half share from Alviso. The cousins break through the wall to the neighbouring shop. Danio keeps some of its stock to sell with the books.", "The school visit precedes his arrival home.", "books"],
+    ], "Chapters IV–X");
+  read("remedy", "Where Jelena can practise",
+    "The towns mark stages or the nearest named centres. Jelena’s practice often lies beyond their walls. No city is assigned to her landing in Sauradia.", [
+      ["property", "Varena", "The family house", ["II", "the house on the Varena road"], "Money from her father lets Jelena leave the farm and orchard to her brothers. She remembers the old mosaics and the walks with her grandfather."],
+      ["first", "Avegna", "Beyond the walls", ["II", "an early home near Avegna"], "She first lives near Avegna, wary of the clergy in Firenta. The account locates her in the vicinity without naming a village.", "Jelena looks back over the places where she has lived."],
+      ["acorsi", "Acorsi", "Two years nearby", ["II", "the neighbourhood of Acorsi"], "Her next home lies near Folco’s city. The difference between his military reputation and the local treatment of religious belief matters to her.", "The account gives a length of stay without a road."],
+      ["south", "Remigio", "A patient other doctors fear", ["II", "the settlement near Remigio"], "She goes south for a woman she loves and cannot save. She later treats a cleric wounded by Teobaldo, despite the danger of offending him.", "Her patients live outside the city."],
+      ["village", "Jelena’s house", "A house left vacant", ["II", "leaving the pilgrims"], "She goes north with pilgrims, leaves them early and settles in a village near Mylasia. The arrival of a wounded rider brings both commanders to her door.", "The night scene shows the house schematically.", "intruder"],
+      ["arrows", "Roadside inn", "Two arrows", ["IX", "the inn near Bischio"], "Jelena is now practising near the city of the race. When Arimanno’s men shoot Antenami at Adria’s door, Folco sends for her.", "The search for a healer in Chapter VIII reveals her move.", "patient"],
+      ["letters", "Dondi", "Inside the walls", ["XI", "the letters sent with the moneylender"], "Jelena appeals to her two former patients. The orders governing the soldiers approaching her town interest Antenami for personal reasons.", "A year separates the shooting from the campaign.", "appeal"],
+      ["shelter", "Firenta", "Two months", ["XVI", "the house Antenami rents"], "A town she once avoided offers a temporary refuge. When she is ready to leave, Antenami provides an escort for the dangerous roads.", "The army has turned back. Unpaid mercenaries remain a risk."],
+      ["mosaic", "Varena", "The room with the birds", ["XVI", "the return to the family house"], "For two years she works from the room with the mosaic birds. Then she leaves for the coast and crosses the sea.", "The escort takes her back to her family."],
+      ["east", "Sauradian village", "Beyond a sanctuary", ["XVI", "the dog and the invitation"], "Jelena considers work in Dubrava but chooses the inland road. A woman offers soup in the village where she will stay for the rest of her life.", "The eastern inset marks the village by an emblem. The port and precise village are unnamed.", "crossing"],
+    ], "Chapters II–XVI");
+  read("embassy", "Along the coast for Seressa",
+    "The ship travels from harbour to harbour. At Remigio the money travelling south matters more than the dues Danio is to collect.", [
+      ["council", "Seressa", "A new officer", ["X", "Ricci’s interview and the departure"], "Danio sails with Brunetto, the guard who was with him when the archer on the roof missed. His commission covers the annual payment owed by Remigio.", null, "envoy"],
+      ["anchor", "Mylasia", "One night at anchor", ["XIV", "the harbour under the white moon"], "Their ship enters harbour at night for safety. From the bay Danio sees the palace lights. Another official will collect the payment from this city."],
+      ["harbour", "Remigio", "The dome above the sea", ["XIV", "the landfall with an east wind"], "They see the sanctuary dome before the audience. Gherardo examines the financial papers. Teobaldo insists that Danio accompany him west.", null, "finance"],
+      ["tree", "Lone tree", "A landmark from last spring", ["XV", "the hill on the road west"], "The tree he rode around for his horse helps Danio recognize the ground on which Teobaldo has chosen to meet Folco.", "Return to the upper inset. The text gives a direction west, without naming intervening towns."],
+      ["river", "River road", "The bank", ["XV", "the scout returns"], "The river runs on the right as they ride. Beyond the low fields the land rises towards the wood. A scout reports Folco ahead."],
+      ["ford", "Ford", "The guns stay behind", ["XV", "the crossing west of the religious house"], "After riding a little farther west they ford the narrow river. The artillery stays back. The drawing follows Danio’s crossing without assigning every unit to a bank.", null, "ford"],
+      ["meeting", "Field", "Two small parties", ["XV", "the meeting near the river"], "The armies wait. Teobaldo makes Danio’s role plain to Folco. Neither the money nor the identity of those supplying it surprises his adversary.", null, "meeting"],
+      ["bells", "Sanctuary", "After the bells", ["XV", "prayer and the two deaths"], "The commanders pray for the fallen city and for Trussio. Outside the sanctuary Aldo kills Teobaldo and Folco kills Aldo.", null, "dagger"],
+      ["widow", "Remigio", "Before the army", ["XVII", "the second audience"], "Danio leaves Brunetto outside and rides into the city alone. He reaches the widow and her brother-in-law with Folco’s written guarantee ahead of the returning army.", "Folco provides horses. Danio’s route back is not traced town by town.", "protection"],
+    ], "Chapters X, XIV–XVII");
+  read("siege", "Two armies meant for Bischio",
+    "Read the two commands separately. Folco has a debt to collect before he can turn west. The guns from Firenta approach from the north.", [
+      ["contract", "Avegna", "A quarter in arrears", ["XII", "the brothers’ contract"], "The rulers of Avegna want their protection money from Rosso. Their preferred commander must soon move west under another contract.", null, "arrears"],
+      ["bolt", "Rosso", "An archer’s life", ["XII", "the price of the shot from the wall"], "A bolt misses. Folco demands the archer as well as the payment. At his camp he learns of the fatal uprising in Macera.", "The city is southeast of Avegna. The contract gives no itinerary from the rulers’ court.", "wall"],
+      ["force", "Field", "Troops between wood and river", ["XV", "after the short Rosso campaign"], "Aldo remembers the years beside his commander as they move west. When the two armies come in sight, their leaders arrange to meet.", "The upper inset shows the river encounter on its own scale."],
+      ["guns", "Firenta", "Another command", ["XI", "Boriforte’s written orders"], "The artillery travels separately. The general’s instructions to avoid plundering the towns look reassuring to Antenami until he speaks to Boriforte.", "Return to the Sardi plans for their force coming south.", "orders"],
+      ["fork", "South road", "The western turning", ["XIII", "the road to Dondi"], "Boriforte’s column reaches the fork after a difficult day moving the guns. A smaller road runs west to the nearby town.", "The fork marks the approach. Earlier bends are unknown."],
+      ["gates", "Dondi", "The east gate", ["XIII", "Jelena is called to the gate"], "Antenami arrives ahead of the main force to negotiate. Dondi will provide gold and grain without letting the army in.", null, "terms"],
+      ["bells", "Bischio", "Bells from the south", ["XVI", "Boriforte opens Folco’s message"], "South of Dondi the officers hear the bells from Bischio. Folco is withdrawing for the year. No assault follows.", "Bischio is heard from outside. The guns do not enter the city.", "withdrawal"],
+    ], "Chapters XI–XVI");
+  read("cleric", "From the road to the breach",
+    "Nardo’s encounter with the father leads to a search for the son. The eastern inset follows the route on the book’s second map leaf.", [
+      ["challenge", "River road", "The man with a basket", ["IV", "Nardo in the way of the riders"], "Teobaldo tells the cleric that his son may already be on the walls of Sarantium. Once the riders pass, Nardo thinks about what he himself might do.", null, "road"],
+      ["leave", "Sanctuary", "Permission to go", ["IV", "the superior gives his blessing"], "The young cleric obtains his superior’s blessing to go east. Much later the news of his fate reaches this same house.", "The house is near the road. Chapter XV returns to the same neighbourhood."],
+      ["free", "Mylasia", "A free passage", ["IV", "Nardo boards ship"], "As a member of the clergy he can take ship without paying a fare. He crosses the narrow sea.", "The inland approach to the port is omitted."],
+      ["party", "Megarium", "An overland party", ["IV", "the crossing to the east"], "Nardo joins travellers going overland from Megarium. The book identifies the departure point on land without giving the precise place he disembarked.", "Change to the eastern inset. The line between scales would give a false sea crossing."],
+      ["walls", "Sarantium", "The last morning", ["XV", "the defenders at the breach"], "Nardo has found Trussio. The two face the assault side by side. The picture follows the connection printed on the map. No intermediate halt is named.", null, "breach"],
+    ], "Chapters IV and XV");
+  read("dispatch", "Letters, messengers and news",
+    "Follow what people learn at each destination. The house near Rhodias and the mission to Dubrava are plans at the moment they are reported.", [
+      ["name", "Avegna", "A question for Guarino", ["VIII", "the winter letter recalled at the inn"], "Adria writes to the school to find the name of the young man who helped her out of Mylasia. Guarino supplies it."],
+      ["reply", "Roadside inn", "The answer made known", ["VIII", "Adria greets Danio by name"], "He thought his name was still unknown to her. For the first time he hears it from the woman he recognized twice.", "Adria explains the correspondence at the inn after the race.", "knock"],
+      ["home", "Macera", "A new courier", ["X", "the fourth letter in spring"], "Three letters for the bookseller have gone unanswered. Adria entrusts the fourth to her own servant. Her father’s men follow.", "The account moves forward to the spring after the race.", "letter"],
+      ["bolt", "Seressa", "The duke’s men", ["X", "the doorway and the roof"], "The order for a book reaches Danio. A crossbow bolt hits his door frame as he is about to set out with the guard for his interview.", "The courier reaches Seressa ahead of the men sent after him.", "bolt"],
+      ["orders", "Macera", "Ricci answers", ["XI", "the return of two guards"], "The men return maimed and with a letter for Arimanno. Adria now has cause to confront her father about the shooting in Seressa.", "The return journey of the duke’s men is reported in Macera.", "garden-talk"],
+      ["plan", "Rhodias", "A house of the Daughters", ["XI", "the second order for a book"], "Adria names a religious house near Rhodias in a letter intended for Danio. She has chosen where to go.", "The letter identifies a future home. Adria never travels there."],
+      ["alarm", "Macera", "An open gate", ["XI", "the palace roof at night"], "That night Adria sees torches and an open gate. Her warning saves the palace. She and two brothers die in the fighting.", "Return from the destination in the letter to the palace where she wrote it.", "loss"],
+      ["report", "Rosso", "Two exhausted horses", ["XII", "the arrival in camp"], "Two men are waiting for Folco as he comes back from the walls. The loss of his niece reaches him in the midst of collecting Avegna’s money.", "This is where Folco hears the news. The messengers’ road is unknown."],
+      ["envoy", "Remigio", "At a table with two lamps", ["XIV", "the news after the agreement"], "Teobaldo asks Danio to sit. Only now does the envoy learn what has happened to Adria in Macera.", "The report reaches Danio separately. He was already at sea when word reached Seressa.", "grief"],
+      ["council", "Seressa", "A familiar choice", ["XVII", "the woman leaving by the side door"], "Twenty-five years later another woman refuses the life chosen for her. Danio, now a councillor, remembers Adria while waiting for the next visitor.", "The narration identifies the opening room as the council chamber.", "council"],
+      ["mission", "Dubrava", "A destination across the sea", ["XVII", "the assignment Danio recalls"], "Leonora Valeri has accepted a mission to Dubrava. Danio knows her father. Her grandfather was the merchant he killed in Mylasia.", "The mission lies ahead. No landing is shown.", "mission", [8]],
+    ], "Chapters VIII and X–XVII");
   const icon = (at, dy, major = false, minZoom = 1) => ({ at, offset: [0, dy], major, kind: "illustrated", minZoom });
   const cityStop = (at, dx, dy, major = true) => ({ at, offset: [dx, dy], major, kind: "city" });
   return {
     ...work, id: companion, name: "The fourth errand", anchors,
-    note: "Read the coast from Seressa to Mylasia. Compare the two stairs above right, then follow Adria through the count’s rooms. The rope is a decoy. The lower strip resumes beyond the inner door. The two map leaves give relative positions, with spacing adjusted for labels. Bischio, Varena and Rosso show the neighbouring cities. The three do not mark visits. No road between the cities is specified. The three city emblems, isolated farm, landing and cutaway have separate scales. Colours, seals and the arrangement of furnishings are illustrative.",
+    note: "Follow Adria through the palace to the night ride. Return to the field at the lone tree a year after Danio’s race there. The letter emblems and framed scenes have separate scales. The two printed maps give relative positions. The sea passage, fork to Dondi and river scenes are schematic. The eastern village marks no precise location. Colours and furnishings are illustrative.",
     geography: { chart: "land", survey: true, climate: "none", cartouche: [961, 54], compass: [450, 121], panels: { x: [540] } },
     scene: group(
       shape(box(540, 0, 860, 960), "interior", "#f7ead0"),
       shape(box(0, 700, 540, 260), "interior", "#f7ead0"),
       shape(box(24, 497, 142, 191), "interior", "#eee1c1"),
+      fieldAndRide(), easternShore(), house(...anchors.village, { scale: .52 }),
       place(landing(0, 0), ...stair, { scale: .55 }), chambers(),
       place(canal, ...anchors.canal, { scale: .43 }), place(school, ...anchors.garden, { scale: .43 }),
       place(court, ...anchors.square, { scale: .43 }),
@@ -342,6 +510,12 @@ function land() {
         [376, 388], [382, 412], [387, 434], [390, 469], [394, 489], [395, 526], [387, 566],
         [383, 619], [385, 678], [390, 700], [259, 700], [238, 660], [218, 620], [200, 564],
         [172, 517], [149, 477], [108, 444], [80, 399], [66, 365], [52, 357], [34, 333], [0, 308]]],
+      roads: [
+        { kind: "sealane", minZoom: 1, points: [seressa, ...sea.get("Seressa/Mylasia"), mylasia,
+          ...sea.get("Mylasia/Remigio"), anchors.remigio] },
+        { kind: "road", minZoom: 1, points: [[214, 300], [223, 312], anchors.fork, [231, 342]] },
+        { kind: "track", minZoom: 1, points: [anchors.fork, ...paths.get("South road/Dondi"), anchors.dondi] },
+      ],
       ridges: [[[64, 18], [121, 28], [172, 50], [230, 59], [283, 95], [308, 123]]],
       forests: [[[141, 76], [159, 69], [189, 81], [184, 106], [175, 112], [148, 109]]],
     },
@@ -349,7 +523,18 @@ function land() {
       settlements: {
         Seressa: cityStop(seressa, -16, 6), Avegna: cityStop(avegna, -15, 6), Mylasia: cityStop(mylasia, -15, 5),
         Macera: cityStop(anchors.macera, 0, 32), Acorsi: cityStop(anchors.acorsi, -15, 4),
-        Firenta: cityStop(anchors.firenta, -10, 4, false), Rhodias: cityStop(anchors.rhodias, 0, 29),
+        Firenta: cityStop(anchors.firenta, -10, 4, false), Rhodias: cityStop(anchors.rhodias, -12, 5),
+        Bischio: cityStop(anchors.bischio, -9, 5), Dondi: cityStop(anchors.dondi, -9, 5, false),
+        Varena: cityStop(anchors.varena, 11, 4, false), Rosso: cityStop(anchors.rosso, -9, 4, false),
+        "Roadside inn": icon(anchors.inn, 6, false, 2.4), "South road": icon(anchors.fork, 10, false, 2.8),
+        "Low gate": icon(anchors.low, -22, false, 2), "Olive grove": icon(anchors.olives, 16, false, 2.2),
+        "Jelena’s house": icon(anchors.healer, 14, false, 2),
+        "Lone tree": icon(anchors.tree, 14, false, 2), "River road": icon(anchors.river, 12, false, 3),
+        Ford: icon(anchors.ford, -3, false, 1.8), Field: icon(anchors.field, 0, false, 1.8),
+        Sanctuary: icon(anchors.sanctuary, 12, false, 2),
+        Dubrava: cityStop(anchors.dubrava, -9, 4, false),
+        Megarium: cityStop(anchors.megarium, -9, 4, false), Sarantium: cityStop(anchors.sarantium, -13, -7),
+        "Sauradian village": icon(anchors.village, 14, false, 2),
         Remigio: cityStop(anchors.remigio, -15, 6), "Palace stairs": icon(stair, 47, true),
         "Great canal": icon(anchors.canal, 45), "School garden": icon(anchors.garden, 45),
         "City square": icon(anchors.square, 45), "Small gates": icon(anchors.gate, 34, false, 2.8),
@@ -359,13 +544,10 @@ function land() {
         Shutters: icon(anchors.window, -69), "Inner door": icon(anchors.inner, 47), Bedposts: icon(anchors.bed, 77),
         "Lion panel": icon(anchors.lion, 87), "Table lamp": icon(anchors.lamp, 98), "Hidden stair": icon(anchors.secret, 57),
       },
-      details: {
-        Bischio: { at: anchors.bischio, offset: [-9, 4], minZoom: 1, kind: "town" },
-        Varena: { at: anchors.varena, minZoom: 1, kind: "town" },
-        Rosso: { at: anchors.rosso, offset: [-10, 3], minZoom: 1, kind: "town" },
-      },
       titles: {
-        "Batiara": [180, 238, 0, 32, "polity"], "Seressini Sea": [469, 397, -78, 21, "sea"],
+        "Batiara": [196, 238, 0, 32, "polity"], "Seressini Sea": [469, 397, -78, 21, "sea"],
+        "The ford": [80, 102, 0, 16, "plain"], "Night ride": [90, 378, 0, 16, "plain"],
+        "Jelena’s house": [90, 474, 0, 15, "plain"], "Sauradia": [338, 594, 0, 20, "polity"],
         "Outside the walls": [95, 529, 0, 15, "plain"], "Two letters": [271, 752, 0, 24, "warning"],
         "Seressa": [95, 921, 0, 16, "plain"], "Avegna": [272, 921, 0, 16, "plain"], "Mylasia": [452, 921, 0, 16, "plain"],
         "Danio in shadow": [692, 128, 0, 19, "plain"], "Adria in torchlight": [1245, 128, 0, 19, "plain"],
@@ -375,7 +557,8 @@ function land() {
         "She goes back for the lamp.": [1149, 914, 0, 19, "plain"],
       },
       regions: { "The arrival": panel(540, 0, 1400, 438), "Two letters": panel(0, 700, 540, 960),
-        Batiara: panel(0, 0, 540, 700), "The escape": panel(540, 438, 1400, 960) },
+        "The ford": panel(24, 77, 136, 209), "Night ride": panel(24, 351, 156, 488),
+        Sauradia: panel(176, 551, 522, 688), Batiara: panel(0, 0, 540, 700), "The escape": panel(540, 438, 1400, 960) },
     },
     books: book(journeys), passages,
   };
@@ -386,6 +569,8 @@ function land() {
 function timeline() {
   const events = [];
   const dates = {
+    descent: "Autumn night", crowd: "Two days later", novarro: "Six months later",
+    second: "Spring", suspicion: "A year passes", breach: "Weeks earlier", council: "Twenty-five years on",
     alias: "At Morani’s post", farm: "Before the summons", summons: "At the farm",
     rivals: "During the search", withdraw: "Before the knock", entry: "The count’s door",
     hunt: "Inside the room", wound: "On the carpet", wait: "After the wound", declaration: "On the carpet",
@@ -396,12 +581,12 @@ function timeline() {
   const event = (id, name, t, track, ref, narrativeRole = "main", major = false) => {
     const order = events.length + 1;
     events.push({
-      id, name, t, track, order, readingOrder: order, narrativeRole, date: dates[id] || ref.locator,
-      kind: ["death", "execution"].includes(id) ? "death" : major ? "revelation" : "milestone",
+      id, name, t, track, order, readingOrder: order, narrativeRole, date: dates[id],
+      kind: ["death", "execution", "coppo", "merchant", "crowd", "child", "novarro", "loss", "dagger", "cousin", "breach"].includes(id) ? "death" : major ? "revelation" : "milestone",
       major, books: [title], ...ref,
     });
   };
-  event("pause", "A pause at night", 26, "danio", cite("2–4",
+  event("pause", "A pause at night", 87, "danio", cite("2–4",
     "An unnamed man has a moment to think back. The chapter gives neither the city of this room nor a year."), "prologue");
   event("death", "Uberto dies", 19, "court", cite("8",
     "Almost at once we know the count dies that autumn night. Before describing the arrival, Danio credits Morani with saving his life."));
@@ -411,7 +596,7 @@ function timeline() {
     "The morning he leaves, Danio’s mother chases away a cat to save a bird. He can remember the embrace. Whether she cried after he left is beyond his sight."));
   event("school", "Seven years", 3, "danio", cite("13–17",
     "In Avegna the pupil becomes a helper. Stories from Sarantium reach the school. Danio learns both the uses of eloquence and the subjects his teachers avoid."));
-  event("bust", "Guarino’s bust", 26, "danio", cite("13",
+  event("bust", "Guarino’s bust", 87, "danio", cite("13",
     "Danio looks forward to a courtyard outside the closed school. The teacher and his own father are dead by the time of recollection."));
   event("guarino", "Guarino writes", 7, "danio", cite("18–20",
     "His teacher writes to Morani, and the steward offers Danio a post. Guarino says there will be time to sell books later."));
@@ -425,8 +610,8 @@ function timeline() {
     "Danio believes Adria missed him as the guards did. Yet he knows her at once and senses danger."), "main", true);
   event("silence", "No warning", 14, "danio", cite("44–47",
     "Danio says nothing. His later self treats that silence as a moral choice."));
-  event("execution", "Morani dies", 25, "court", cite("44–47",
-    "The account jumps ahead to the steward’s execution. Danio accepts blame. What a warning might have changed remains open."));
+  event("execution", "Morani dies", 37, "court", cite("44–47",
+    "The account jumps ahead to the public killing of the steward. Danio accepts blame. What a warning might have changed remains open."));
   event("outline", "She sees a servant", 11, "adria", cite("49",
     "After the break we are back at the arrival. Adria sees someone on the other stair. She gives him a role and moves on to the impression she must make on Morani."), "recap", true);
   event("proposal", "A choice", 8, "folco", cite("50–52",
@@ -471,62 +656,299 @@ function timeline() {
     "The pupil hears the visitor called by name. He and his companions discuss the duke’s youngest daughter, niece of Caterina and of Folco by marriage.", [2, 3]), "flashback", true);
   event("contrast", "The names differ", 12, "danio", sceneRef("the return to Morani’s question",
     "Danio compares the name from Avegna with the one he hears on the palace stair. The discrepancy is now explicit to the reader."), "recap");
-  event("account", "A debt remains", 26, "danio", sceneRef("the steward’s death charged to Danio",
+  event("account", "A debt remains", 87, "danio", sceneRef("the steward’s death charged to Danio",
     "The older speaker still counts the consequences of keeping silent against himself. The preview cuts off during his reflection."));
 
+  // A scene can return to an earlier night or anticipate an outcome.
+  // Preserve the order of the telling within each chapter.
+  const scenes = (number, rows) => {
+    for (const [id, name, t, track, episode, note, role, major, extra] of rows) {
+      event(id, name, t, track, chapter(number, episode, note, extra), role, major);
+    }
+  };
+  scenes("I", [
+    ["poem", "A poem aloud", 18, "danio", "the chest by the wall",
+      "Back with the wine, Danio recites to Morani. Sounds from the other side of the wall break into the reading. When Morani considers calling out, Danio argues for waiting."],
+    ["answer", "Two calls", 24, "court", "silence behind the door",
+      "The count usually answers the steward. Twice he fails to do so. Morani opens the door and Danio follows."],
+    ["alarm", "The wrong way", 25, "court", "the open shutters",
+      "The rope works. Morani directs the guards in the square to search for a woman among them. Danio has seen blood leading the other way."],
+    ["trail", "Three drops", 26, "danio", "the trail to the third room",
+      "Danio wipes away the blood and follows it through the inner rooms. Exploring the palace at school has taught him what to look for where the trail stops against a wall."],
+    ["reply", "She remembers", 27, "adria", "the unlit lamp on the landing",
+      "Danio finds her sitting with her lamp out. Adria tells him she saw him on the servants’ stair. He in turn can identify her and recall the visit to Avegna."],
+    ["descent", "Down together", 28, "danio", "the first shared step",
+      "She puts away the dagger. With his lamp in his left hand and his other arm around her waist, he steps down, taking her weight as she hops. Their joke about kissing recalls how dangerous that would be.", "main", true],
+  ]);
+  scenes("II", [
+    ["practice", "A healer moves", 8, "jelena", "the house near Mylasia",
+      "Jelena has given up her share of the family property near Varena. After treating a cleric whom others fear to help near Remigio, she moves north and settles outside Mylasia.", "flashback"],
+    ["grove", "An olive grove", 30, "folco", "Coppo changes the dressing",
+      "Adria almost slips off her mount. Coppo feels how much blood she is losing. Leone, who climbed the wall to fix the rope, knows of a healer on their route."],
+    ["gate", "The low gate", 29, "adria", "Coppo remembers the man in the dark",
+      "Coppo recalls Adria emerging from the bushes with an unexpected companion. She invites Danio to come too. He stays to try to help Morani.", "flashback"],
+    ["ride", "North, then west", 29.5, "folco", "the path along the river",
+      "Coppo lifts her onto a horse. Leone leads, Coppo keeps close and Gian brings up the rear. The turn west puts vineyards on their left."],
+    ["treatment", "False names", 32, "jelena", "the wounded patient and her escort",
+      "Jelena doubts the names the four arrivals give her. The ride has kept the wound bleeding. When Folco comes he identifies his niece."],
+    ["intruder", "Another visitor", 33, "remigio", "the voice outside the sickroom",
+      "Teobaldo announces that he may have killed the man who challenged him. Jelena is caught between two commanders under her own roof."],
+  ]);
+  scenes("III", [
+    ["coppo", "Coppo on guard", 32.5, "folco", "the encounter at the gate",
+      "The narrative returns outside. Coppo faces the lord of Remigio alone. By the time the soldiers carry him in, Jelena can do nothing for him.", "flashback"],
+    ["standstill", "A check on Folco", 34, "remigio", "the bargain in Jelena’s house",
+      "Teobaldo can expose Adria if Folco moves on Mylasia. Folco can make a spy in Caterina’s service sound like a threat to the Ripoli. Both see trouble ahead for Uberto’s son.", "main", true],
+    ["burial", "No torches", 35, "adria", "the burial west of the house",
+      "Supported by two men, Adria attends Coppo’s burial despite the risk to her leg. Folco leads the prayers and later leaves her in Jelena’s care with an escort for the return."],
+  ]);
+  scenes("IV", [
+    ["back", "The empty hall", 29.5, "danio", "the lowest level of the palace",
+      "The account goes back to the sound of departing horses. Danio returns by the secret way, comes out into the common dining room and goes to his sleeping quarters.", "recap"],
+    ["merchant", "Valeri falls", 30, "court", "the sword raised against Morani",
+      "Back in the count’s rooms, Danio stabs Opicino Valeri to protect the steward. The merchant’s son Erigio becomes head of the family."],
+    ["child", "The count’s son", 36, "court", "the second morning",
+      "Morani refuses to give up the boy. Novarro hands the nine-year-old heir to Erigio and his associates. The body is displayed so there can be no rallying round a surviving son."],
+    ["crowd", "From the window", 37, "danio", "two days after Uberto’s death",
+      "Danio watches the crowd kill Morani. What he called an execution was a killing in the square. Chapter IV also records the deaths of the steward’s wife and children.", "recap"],
+    ["novarro", "The same stair", 39, "danio", "the chancellor’s last night",
+      "Six months pass. Danio kills Novarro in bed and leaves by the same passage he used with Adria. A horse is waiting. This killing was planned."],
+    ["leave", "Fit to travel?", 38, "jelena", "a week under Jelena’s roof",
+      "Back near Mylasia, news of the violence prompts Jelena to let Adria leave. The healer also acknowledges how much the patient has come to occupy her thoughts.", "flashback"],
+    ["road", "A living barrier", 42, "remigio", "the cleric with a basket",
+      "Nardo blocks the road. Teobaldo tells him where his son is going. Danio suggests riding around the obstinate cleric and leads one of the two columns past him."],
+    ["east", "Nardo goes east", 54, "east", "the passage from Mylasia",
+      "The cleric sails from Mylasia, joins an overland party from Megarium and reaches Sarantium in autumn. The narrative already tells us he and Teobaldo’s son will die together."],
+  ]);
+  scenes("V", [
+    ["detour", "A spring detour", 40, "danio", "the decision to see the race",
+      "The telling rewinds past the meeting with Nardo. Before facing his teacher and going home, Danio wants to see the famous race in Bischio.", "flashback"],
+    ["challenge", "Around the tree", 41, "danio", "the race uphill",
+      "A quarrel on the road leads to a contest on horseback. Danio wins despite the other rider’s dagger. Teobaldo has seen what a tailor’s son can do in the saddle."],
+    ["junction", "At the crossroads", 43, "folco", "the two companies approaching Bischio",
+      "Antenami Sardi is travelling with Folco. The presence of Teobaldo’s party on the other road gives the banker’s younger son an unexpected part in a meeting of rivals."],
+  ]);
+  scenes("VI", [
+    ["blessing", "Horse and rider", 44, "danio", "the sanctuary before the race",
+      "Danio recognizes Adria again. This time he tells Teobaldo he has seen a woman riding for one of the districts. The school visit helps explain his certainty."],
+    ["odds", "Two wagers", 45, "remigio", "the betting slips",
+      "Teobaldo hopes to outdo Folco by backing the rider to win as well as to finish in the first three. Danio risks his own money on the less conspicuous result."],
+  ]);
+  scenes("VII", [
+    ["dream", "Mina’s dream", 43, "race", "two evenings before the race",
+      "A former rider urges her nephew Carderio to back the woman. Only after borrowing and betting does he realize that Mina said nothing about winning outright.", "flashback"],
+    ["barrier", "A warning", 46, "race", "the two women at the barrier",
+      "Men support Mina at the track. She calls out to the younger rider to avoid what happened to her when she competed."],
+    ["turn", "Against the wall", 47, "race", "Carlo Serrana’s last manoeuvre",
+      "The four-time winner means to pin his rival against the outside wall at a dangerous turn. He expects her to rein in."],
+    ["kick", "Both boots", 48, "adria", "the raised saddle bow",
+      "Adria throws away her club and turns sideways in the saddle. Holding on with both hands she kicks Serrana clear with both feet. His horse continues alone."],
+    ["second", "First rider home", 49, "adria", "the last straight in Bischio",
+      "Adria restrains her horse while appearing to urge it on. The riderless horse wins. Adria comes second and can avoid the scrutiny that would come with victory.", "main", true],
+    ["ticket", "A green ticket", 49, "race", "Carderio reaches into his pocket",
+      "He remembers a blue ticket for an outright win. He finds a green one paying on a place in the first three. Neither he nor the reader learns how."],
+    ["vow", "For Leora", 50, "race", "the family at prayer",
+      "Carderio promises his infant daughter to Jad if she lives. The unexpected winnings pay for care. The account looks ahead to her entry at ten and eventual leadership."],
+  ]);
+  scenes("VIII", [
+    ["balcony", "Over the balcony", 50, "adria", "leaving the celebrations",
+      "Adria slips down a wall. A cloak and sword help her leave in disguise. The room outside the city has been booked in Gian’s name."],
+    ["knock", "A kiss recalled", 51, "danio", "the inn north of Bischio",
+      "The knock is explained by a return to the street. Danio followed Adria out of the city. At her door he invokes their joke on the steps. She has learned his name from Guarino."],
+    ["arrows", "Two arrows", 52, "adria", "the duke orders the shooting",
+      "Antenami is outside Adria’s room when her father comes to take her home. Arimanno orders his men to shoot. His daughter tells him who the wounded man is."],
+    ["fetch", "A familiar name", 52.5, "folco", "the innkeeper names a healer",
+      "Folco sends the duke away. Hearing who has been treating people nearby, he sends Gian to bring Jelena to another casualty."],
+  ]);
+  scenes("IX", [
+    ["pledge", "Adria intervenes", 52.6, "adria", "the proposal to spy in Remigio",
+      "Danio will keep quiet about the archers but refuses to spy. Adria tells Folco that harm to Danio would make her tell the world who killed Uberto and for whom."],
+    ["patient", "Antenami wakes", 53, "jelena", "the recovery at the inn",
+      "Jelena treats the arrow wounds. Her patient asks her to marry him. They become lovers, but when he wakes to find only a note he resists following her."],
+    ["teacher", "No tutor", 53, "danio", "the late meeting in the corridor",
+      "Danio turns down a post teaching Teobaldo’s younger sons. By morning he is riding north alone with his winnings."],
+    ["boast", "An older injury", -4, "folco", "the commanders’ inheritance",
+      "A story about Folco’s grandfather and Teobaldo’s aunt lies behind the feud. The grandfather boasts. The woman’s husband kills her.", "flashback"],
+    ["oath", "Vaneta’s oath", -3, "folco", "the visit over the wall",
+      "Vaneta denies that Teobaldo assaulted her. Her father orders her to let the contrary story circulate. Folco hears her testimony too.", "flashback", true],
+  ]);
+  scenes("X", [
+    ["suspicion", "A report to Ricci", 55, "court", "the acting duke at his desk",
+      "A year has slipped by since the race. Ricci wants to know how a young citizen has returned with so much money and whether another power is paying him."],
+    ["books", "Half the shop", 54, "danio", "the visit to Guarino and the return home",
+      "Danio has indeed stopped at the school. In Seressa he buys half of Alviso’s business. They knock through to the neighbouring shop and keep selling spectacles as well as books.", "flashback"],
+    ["letter", "The fourth letter", 56, "adria", "a messenger of her own",
+      "After three letters go unanswered Adria changes couriers. Her request for a book gets through. So do the duke’s men who have followed the messenger."],
+    ["bolt", "A flash on a roof", 57, "danio", "outside Danio’s house",
+      "Palace guards are waiting to conduct him to Ricci. Danio sees a glint above, jumps aside and narrowly escapes the bolts. The guards catch the man on the roof."],
+    ["envoy", "Council business", 58, "court", "the interview with Ricci",
+      "The acting duke learns that both commanders have offered the bookseller a place. Danio leaves Seressa as an official charged with collecting the annual payment for Remigio’s port."],
+  ]);
+  scenes("XI", [
+    ["appeal", "From Dondi", 58, "jelena", "two letters with the moneylender",
+      "Threatened by Firenta’s army, Jelena sends word to Antenami and Adria. Antenami sees to the second letter’s onward journey to Macera."],
+    ["orders", "The orders", 59, "court", "Piero’s papers",
+      "Antenami reads Folco’s instructions against plundering the towns on the way. His father has reason to want their people left alive to pay taxes."],
+    ["garden-talk", "Father and daughter", 60, "adria", "the garden at Macera",
+      "Adria confronts Arimanno about his men in Seressa. If Danio is harmed she will reveal who shot the banker’s son. She also wants a letter carried to Folco on Jelena’s behalf."],
+    ["roof", "Torches below", 61, "adria", "the roof of the Ripoli palace",
+      "Moving lights converge on the palace. When the gates open at night Adria sounds the alarm. Some of the watch have been bought and the rest killed."],
+    ["loss", "Adria dies", 62, "adria", "a sword on the stairs",
+      "She takes up her sword and stops a rebel on the stairs. His blow mortally wounds her. Two brothers die in the fighting. A third survives to inherit Macera.", "main", true],
+  ]);
+  scenes("XII", [
+    ["arrears", "An unpaid quarter", 60, "folco", "the Ricciardiano brothers hire Folco",
+      "Rosso owes Avegna for protection. Folco has little time before he must turn west for the Sardi campaign. He tries to bring the city to terms from outside its walls."],
+    ["wall", "The shot at Rosso", 63, "folco", "the bolt that misses",
+      "A shot from the wall changes the price. Besides the money Folco demands the archer’s life. As he returns to camp two exhausted messengers bring news of Macera."],
+  ]);
+  scenes("XIII", [
+    ["apparition", "By the graves", 63, "jelena", "the bench outside Dondi",
+      "A woman at the abandoned sanctuary describes a young presence and supplies Adria’s name. Jelena accepts that her former patient is dead without yet knowing how."],
+    ["terms", "Grain and gold", 64, "jelena", "Antenami’s report to Boriforte",
+      "Antenami announces that Dondi will supply eight thousand in gold and twenty wagons of grain. The army can take the payment and move on with its guns intact."],
+  ]);
+  scenes("XIV", [
+    ["married", "A second marriage", 63, "remigio", "the audience in Remigio",
+      "Danio had sailed before news of the revolt reached Seressa. He now faces Ginevra beside Teobaldo as his wife. She recognizes the envoy from Bischio.", "recap"],
+    ["finance", "Who pays?", 63.2, "danio", "the papers Brunetto carries",
+      "Macera and Seressa are helping Bischio hire Teobaldo. He makes it a condition that Danio ride west with him so Folco can see who is financing his opponent."],
+    ["grief", "A private loss", 63.4, "danio", "the revolt reported to the envoy",
+      "Danio learns what happened in Macera. He writes down official business but reserves his grief for himself. Work will sustain him again when he loses his first wife."],
+    ["flood", "The sluice", -1, "remigio", "the commanders’ earlier battle",
+      "Folco remembers the morning his camp became a lake. Teobaldo opened an irrigation sluice and moved his men to higher ground in the night.", "flashback", true],
+    ["reserve", "Aldo in the trees", -0.5, "folco", "the answer from the wood",
+      "Acting on a fear he could not explain, Folco sent Aldo and a force out by night. Their arrows and infantry now check the attack on the flooded camp.", "flashback"],
+  ]);
+  scenes("XV", [
+    ["threat", "At the quay", 64, "remigio", "Ginevra’s warning recalled",
+      "On the westward march Danio recalls Ginevra’s threat. If Teobaldo dies on this campaign she will have Danio killed. To her, he represents Seressa.", "flashback"],
+    ["ford", "Across the river", 65, "danio", "the field by the religious house",
+      "The army leaves the artillery behind to ford the river. Danio recognizes the neighbourhood of the confrontation with Nardo the year before."],
+    ["meeting", "The challenge", 66, "remigio", "the two small parties meet",
+      "Folco is unsurprised by the identity of Bischio’s backers. Talk shifts from pay to Vaneta. The commanders are ready to fight one another."],
+    ["bells", "The bells", 67, "east", "three clerics in the field",
+      "Two clerics ring heavy bells as they walk. The third gives the news that Sarantium has fallen. The commanders kneel. Teobaldo asks Folco to pray with him for his son.", "main", true],
+    ["last-ship", "A letter at night", 59, "east", "the message from the last ship",
+      "The young cleric from this house wrote on the eve of the assault. The wall was breached. The emperor and the Eastern Patriarch had stayed with the defenders.", "flashback"],
+    ["condition", "One admission", 68, "remigio", "outside after the prayers",
+      "Teobaldo will go home if Folco will acknowledge before the elder cleric what their families have done to Vaneta’s name."],
+    ["dagger", "Aldo throws", 69, "remigio", "the dagger across the courtyard",
+      "Aldo cries out that Teobaldo ruined Vaneta. Danio reaches from the wrong side of Folco. The blade strikes Teobaldo in the eye and kills him."],
+    ["cousin", "Folco strikes", 70, "folco", "the second death at the sanctuary",
+      "Folco kills his own cousin for killing his rival. The dead commander of Remigio thinks of the little boys left undefended."],
+    ["breach", "At the breach", 59.5, "east", "the last morning of Sarantium",
+      "Weeks earlier, Nardo and Trussio faced the assault together. Their last exchange as lovers gives a private ending to the deaths reported on the road in Chapter IV.", "flashback", true],
+  ]);
+  scenes("XVI", [
+    ["copies", "Signed copies", 71, "folco", "Folco dictates to the clerics",
+      "Folco has the clerics make copies and asks for authentication. Danio receives two and requests two horses. He is going back to the woman who threatened him."],
+    ["patriarch", "A port exposed", 72, "court", "the calculations in Rhodias",
+      "Scarsone sees what he could gain by taking charge of the newly legitimate sons. A letter changes his plans. His efforts to unite the West after the fall come to little."],
+    ["withdrawal", "The guns turn back", 71, "jelena", "the bells of Bischio carry north",
+      "Antenami hears the bells with Boriforte and takes the news to Dondi. In the lull that follows, the two commanders’ armies return home."],
+    ["crossing", "Across the sea", 76, "jelena", "the village beyond the domed sanctuary",
+      "After Firenta and a return to Varena, Jelena crosses into Sauradia. A dog and an invitation to eat greet her in the village that becomes her home."],
+  ]);
+  scenes("XVII", [
+    ["alone", "Alone at the gate", 72, "danio", "the approach to Remigio",
+      "Danio leaves Brunetto outside. The city knows of Teobaldo’s death but the army with his body is still days away. A guard remembers Danio."],
+    ["protection", "Folco’s promise", 73, "remigio", "the letter read aloud",
+      "Gherardo reads by the window. Danio tells Ginevra that Folco admits the lie about Vaneta and promises to defend the widow, her children and Remigio as long as he lives.", "main", true],
+    ["visitors", "Two visitors", 74, "danio", "the knocks after dark",
+      "Ginevra wants his account of the deaths. Later Matteo Mercati asks him to sit for a portrait. That portrait never happens. Danio will see the artist’s image of Adria."],
+    ["sons", "The sons rule", 85, "remigio", "the succession in both cities",
+      "A son of Folco rules Acorsi and a son of Teobaldo rules Remigio. Their houses are at peace. The council has heard a marriage rumour but the match is still uncertain.", "epilogue"],
+    ["funeral", "At Folco’s funeral", 81, "court", "Ricci takes Danio to Acorsi",
+      "Before his second marriage Danio accompanies Ricci to Folco’s burial. He and Antenami talk about horses again. Ricci credits Antenami with the prosperity of Firenta.", "flashback"],
+    ["seat", "A seat among Twelve", 83, "danio", "the councillor’s second marriage",
+      "Ricci forgives a nobleman’s debt in return for a marriage alliance. Danio now has the standing the duke needs to arrange his election.", "flashback"],
+    ["mission", "A Valeri chooses", 86, "court", "the woman at the side door",
+      "Erigio’s daughter Leonora has chosen a mission to Dubrava over confinement. Ricci sent Danio to interview her, unaware that his councillor killed her grandfather.", "epilogue", false, [8]],
+    ["council", "The council waits", 87, "danio", "the lamps in Seressa",
+      "The pause at the start belongs to this room twenty-five years after the embassy. A young artist is late. Another woman who wants to choose her life has brought Adria back to mind.", "epilogue", true],
+  ]);
+
   const tick = (t, label) => ({ t, label, major: true });
-  const segment = (id, n) => [{ id, t0: 0, t1: n + 1, mode: "linear" }];
-  const eras = [
-    ["frame", "At night", "2–8", 0, 2.5], ["school", "Two letters", "9–20", 2.5, 7.5],
-    ["choice", "Court", "21–33", 7.5, 9.5], ["arrival", "Fourth errand", "34–47", 9.5, 13.5],
-    ["shift", "Adria", "49–52", 13.5, 15.5], ["interview", "The search", "False name", 15.5, 20.5],
-    ["door", "Through the door", "Uberto", 20.5, 25.5], ["suite", "Inner rooms", "Retreat", 25.5, 30.5],
-    ["flash", "Avegna again", "School garden", 30.5, 34.5], ["return", "The debt", "Stairs", 34.5, 37],
-  ].map(([id, label, dates, t0, t1]) => ({ id, label, dates, t0, t1 }));
+  const segment = (id, n, t0 = 0) => [{ id, t0, t1: n + 1, mode: "linear" }];
+  const at = id => events.find(e => e.id === id).order - 0.5;
+  const periods = [
+    ["frame", "Night", "I", 0], ["school", "School", "I", at("cleric")],
+    ["choice", "Job", "I", at("service")], ["arrival", "Stairs", "I", at("wine")],
+    ["shift", "She", "I", at("outline")], ["interview", "Search", "I", at("alias")],
+    ["door", "Uberto", "I", at("entry")], ["suite", "Exit", "I", at("rope")],
+    ["flash", "Visit", "I", at("garden")], ["return", "Cost", "I", at("contrast")],
+    ["escape", "Rescue", "I", at("poem")], ["house", "The rivals", "II–III", at("practice")],
+    ["commune", "Heirs", "IV", at("back")], ["race", "The race", "V–VII", at("detour")],
+    ["inn", "The inn", "VIII–IX", at("balcony")], ["letters", "Two cities", "X–XI", at("suspicion")],
+    ["towns", "Two towns", "XII–XIII", at("arrears")], ["embassy", "The march", "XIV", at("married")],
+    ["meeting", "The bells", "XV", at("threat")], ["after", "East", "XVI", at("copies")],
+    ["present", "Memory", "XVII", at("alone")],
+  ];
+  const eras = periods.map(([id, label, dates, t0], i) => ({
+    id, label, dates, t0, t1: periods[i + 1]?.[3] ?? events.length + 1,
+  }));
   const byId = Object.fromEntries(events.map(e => [e.id, e]));
-  const follow = (name, note, ids) => ({
-    name, note, time: "Chapter I", refs: [...new Set(ids.flatMap(id => byId[id].refs))],
+  const follow = (name, note, ids, time = "Chapter I") => ({
+    name, note, time, refs: [...new Set(ids.flatMap(id => byId[id].refs))],
     stops: ids.map(id => byId[id].name),
   });
   const link = (from, to, kind, label, ref) => ({ from, to, kind, label, books: [title], ...ref });
   return {
     ...work, id: companion + "-timeline", name: "Back to the stairs",
-    note: "Read Chapter I to the right. Height gives the sequence within the story. After the execution comes the return to the stair. The steeper drop from the hidden steps to the garden explains how Danio knows Adria. The available narrative ends on the cost of his silence.",
+    note: "Read to the right. Height gives the sequence within the story. The first chapter slows down over one stair and one decision. The deepest returns later explain the commanders’ inherited quarrel and the earlier battle. The last scene finally locates the room in which the book began.",
     books: book([
-      follow("Danio and Adria", "Read the two views of the arrival, continue through the attack, then find the earlier meeting that made recognition possible.", events.map(e => e.id)),
+      follow("Danio and Adria", "Read the two views of the arrival, continue through the attack, then find the earlier meeting that made recognition possible.", events.filter(e => e.order < at("practice")).map(e => e.id)),
       follow("An education put to use", "Follow the channel from home to service, including a visit that cuts short Danio’s chance to ride for Folco.",
         ["cleric", "farewell", "school", "garden", "song", "offer", "name", "guarino", "service", "bust"]),
       follow("The burden of silence", "Reassemble the events in the order Danio lived them. The older man still makes a charge against his younger self.",
         ["stories", "service", "wine", "recognition", "alias", "silence", "entry", "death", "execution", "account"]),
       follow("The borrowed name", "Three listeners hear different names. Danio hears both, Morani receives a false one, and the dying count hears Adria’s own.",
         ["name", "farm", "summons", "outline", "alias", "contrast", "entry", "declaration"]),
-      follow("A retreat interrupted", "A wound turns a prepared exit into a sequence of painful reversals. The narrative breaks off the descent.",
+      follow("A retreat interrupted", "A wound turns a prepared exit into a sequence of painful reversals. The narrative interrupts the descent for a return to the school.",
         ["hunt", "wound", "wait", "declaration", "death", "rope", "dressing", "lion", "lamp", "steps"]),
+      follow("The way out and back", "Retrace a crime scene in both directions. While the guards search below the rope Danio can follow a different trail through the inner rooms.",
+        ["steps", "poem", "answer", "alarm", "trail", "reply", "descent", "gate", "back", "merchant", "child", "crowd", "novarro"], "Chapters I–IV"),
+      follow("The price of second place", "Danio has seen two of Adria’s disguises. The professional rider, the shoemaker and the men collecting bets each have different reasons to care where she finishes.",
+        ["detour", "challenge", "road", "junction", "blessing", "odds", "dream", "barrier", "turn", "kick", "second", "ticket", "vow", "balcony", "knock"], "Chapters IV–VIII"),
+      follow("Jelena’s two patients", "One rider’s injury brings the two commanders to a healer’s door. Saving a second patient gives her someone to turn to when his family’s army approaches.",
+        ["practice", "gate", "ride", "grove", "treatment", "intruder", "coppo", "standstill", "burial", "leave", "arrows", "fetch", "patient", "appeal", "orders", "apparition", "terms", "withdrawal", "crossing"], "Chapters II–XVI"),
+      follow("The last letter from the east", "The man on the road and the man at the breach are the same cleric. Separate the last night of Sarantium from the morning its fate reaches the two armies.",
+        ["road", "east", "last-ship", "breach", "ford", "meeting", "bells", "condition", "dagger", "cousin", "copies"], "Chapters IV and XV–XVI"),
+      follow("The feud in family memory", "Reorder the attacks, an order of silence and the military rivalry. The letter to the widow finally gives Vaneta’s account public force.",
+        ["boast", "oath", "flood", "reserve", "rivals", "standstill", "junction", "wall", "meeting", "bells", "condition", "dagger", "cousin", "protection", "sons"], "Chapters I–XVII"),
+      follow("The bookseller and the Twelve", "The lesson in handling a dangerous secret precedes the change of profession. The same official who carries money to Teobaldo has to face his widow afterwards.",
+        ["pledge", "teacher", "books", "letter", "bolt", "envoy", "married", "finance", "grief", "threat", "ford", "copies", "alone", "protection", "visitors", "funeral", "seat", "mission", "council"], "Chapters IX–XVII"),
     ]),
     geography: {
-      chart: "timeline", archetype: "warp", calendar: "Sequence in Chapter I", cartouche: [287, 36],
+      chart: "timeline", archetype: "warp", calendar: "Sequence in the novel", cartouche: [287, 36],
       chronology: {
-        basis: "The opening tells us of Uberto’s death before the wine errand. The interview recalls her move to the farm four months earlier. The later garden scene is set a little over a year before the arrival.",
-        uncertainty: "Heights are ranks. An equal height can mark either a shared instant or a broad period. The farm and service belong to the preparations, with no exact order between them. Guarino’s memorial belongs to Danio’s present.",
-        travel: "At the deepest return to school, look for Adria’s name. The next return takes us to the false name at the door.",
-        refs: [0, 1],
+        basis: "The telling separates the day of an event from the day its news arrives. The autumn killing precedes the spring race by half a year. A further year separates the race from the preparations for war.",
+        uncertainty: "Heights rank scenes. A shared height can mark a broad interval. The revolt and military campaigns overlap only approximately. Sarantium falls weeks before the bells interrupt the challenge. The last audience and the council at night are twenty-five years apart.",
+        travel: "The man who finds Adria on a landing returns by ship to the same coast as Seressa’s envoy. Look for the difference between Danio’s departure and his hearing of Adria’s death.",
+        refs: [0, 1, 7],
       },
       warp: {
         mode: "narrative",
         readingScale: { unit: "passage", segments: segment("telling", events.length), xLeft: 160, xRight: 1368 },
-        storyScale: { unit: "sequence", segments: segment("action", 26), yTop: 118, yBottom: 862 },
+        storyScale: { unit: "sequence", segments: segment("action", 87, -5), yTop: 118, yBottom: 862 },
         storyLabel: "Order of events",
-        storyTicks: [tick(1, "Seressa"), tick(3, "School"), tick(6, "Garden"), tick(8, "Mylasia"),
-          tick(11, "The stairs"), tick(15, "The door"), tick(19, "Uberto’s death"), tick(22, "Inner rooms"),
-          tick(24, "Hidden stair"), tick(26, "Years later")],
+        storyTicks: [tick(-3, "The feud"), tick(3, "School"), tick(8, "Mylasia"), tick(11, "The stairs"),
+          tick(19, "Uberto dies"), tick(24, "Hidden stair"), tick(29, "Escape"), tick(34, "The rivals"),
+          tick(39, "Spring"), tick(46, "The race"), tick(52, "The inn"), tick(56, "Next spring"),
+          tick(62, "Macera"), tick(67, "The bells"), tick(73, "Remigio"), tick(81, "Acorsi"), tick(87, "Council")],
       },
-      axis: { label: "Chapter I in reading order", ticks: eras.map(e => tick((e.t0 + e.t1) / 2, e.dates)) },
+      axis: { label: "Chapters in reading order", ticks: [tick(at("practice") / 2, "I"), ...eras.filter(e => e.dates !== "I").map(e => tick((e.t0 + e.t1) / 2, e.dates))] },
       eras, events,
       tracks: [
         { id: "danio", label: "Danio", kind: "personal", tint: "#215d72" },
         { id: "adria", label: "Adria", kind: "personal", tint: "#a33f2a" },
-        { id: "court", label: "Uberto’s court", kind: "thread", tint: "#5c4d80" },
-        { id: "folco", label: "Folco’s company", kind: "faction", tint: "#567035" },
+        { id: "court", label: "Courts", kind: "thread", tint: "#5c4d80" },
+        { id: "folco", label: "Folco", kind: "faction", tint: "#567035" },
+        { id: "remigio", label: "Remigio", kind: "faction", tint: "#8a4a66" },
+        { id: "jelena", label: "Jelena", kind: "personal", tint: "#226e61" },
+        { id: "race", label: "Bischio", kind: "thread", tint: "#84531d" },
+        { id: "east", label: "Sarantium", kind: "thread", tint: "#414a73" },
       ],
       links: [
         link("recognition", "outline", "convergence", "One arrival", cite("39–43, 49",
@@ -541,12 +963,30 @@ function timeline() {
           "The narrative interrupts the descent to explain why Danio remembers Adria.")),
         link("name", "contrast", "causal", "The other name", sceneRef("the name given to Morani",
           "Hearing Folco call Adria gives Danio the means to detect the alias.")),
+        link("grove", "gate", "time-jump", "Before the ride", chapter("II", "Coppo looks back",
+          "An emergency on the ride prompts the return to the palace exit, where the unexpected assistance of a stranger first alarmed Coppo.")),
+        link("kick", "second", "causal", "Without a rider", chapter("VII", "the horse in front",
+          "Serrana’s fall gives Adria room to turn. His horse stays ahead and makes it possible for her to finish ahead of every other rider without winning.")),
+        link("arrows", "patient", "causal", "Another patient", chapter("IX", "Jelena at the inn",
+          "The duke’s order puts the banker’s son in Jelena’s care. The family will later learn how much they owe her.")),
+        link("appeal", "orders", "causal", "Dondi", chapter("XI", "the inquiry in Firenta",
+          "Jelena’s warning sends Antenami to his father’s desk to find out what is planned for the towns on the army’s route.")),
+        link("grief", "flood", "time-jump", "Earlier enemies", chapter("XIV", "Folco remembers his flooded camp",
+          "The current march brings back a much earlier encounter with Teobaldo on the same ground.")),
+        link("bells", "last-ship", "time-jump", "Before the fall", chapter("XV", "the cleric’s account of the last letter",
+          "The news in the field sends the narrative back to a message written before the final assault. Nardo could foresee the outcome but could not report the fall.")),
+        link("dagger", "cousin", "causal", "A second blade", chapter("XV", "Danio watches Folco turn",
+          "Aldo has killed his commander’s rival. The next blow comes from the man he has served since youth.")),
+        link("copies", "protection", "causal", "A letter delivered", chapter("XVII", "the audience before the widow",
+          "The sealed text gives Danio a basis for speaking. He can report Folco’s guarantee but cannot make financial commitments for Seressa.")),
       ],
       annotations: [
-        { at: [631, 209], width: 285, title: "Uberto’s death comes first",
-          text: "We know the count dies before we know how a tailor’s son comes to be outside his door." },
-        { at: [665, 785], width: 302, title: "A glance in return",
-          text: "The telling moves past the arrival to Morani’s death. After the break Adria looks across the stairs and sees a servant." },
+        { at: [244, 248], width: 243, title: "The interrupted descent",
+          text: "Adria stops on the stairs. The story travels back to school before Danio finds her. Only Coppo’s recollection shows us the two emerging together." },
+        { at: [627, 186], width: 242, title: "A race with two results",
+          text: "One horse beats Adria. No rider does. Watch where the shoemaker’s luck changes." },
+        { at: [1179, 641], width: 178, title: "The interval at sea",
+          text: "The bells report the fall of a city. Only afterwards do we stand beside Nardo and Trussio on its last morning." },
       ],
     },
   };
@@ -574,22 +1014,33 @@ function kin() {
     "A fitting puts the tailor in the company of men of rank. One such customer hears about his son before the cleric’s letter arrives."));
   node("mother", 424, 175, "Danio’s mother", "A farewell", "home", cite("11–12",
     "She chases a cat away from a yellow bird before hugging Danio goodbye. He tells us what she did and stops short of claiming to know whether she cried."));
-  node("alviso", 113, 325, "Alviso", "Bookseller", "home", cite("21–22",
-    "Alviso opens a shop beside a canal. Only in imagination does Danio go home to sell books."));
-  node("danio", 345, 325, "Danio Cerra", "On the back stair", "home", cite("39–47",
+  node("alviso", 83, 175, "Alviso", "Bookseller", "home", cite("21–22",
+    "Alviso opens a shop beside a canal. At the time of the fourth errand Danio can only imagine joining him."), { w: 96 });
+  node("danio", 285, 317, "Danio Cerra", "On the back stair", "home", cite("39–47",
     "The tailor’s son knows the woman on sight. His later self still asks what he owes the steward for staying silent."),
     { ...focus, aliases: ["Guidanio Cerra", "Danino"], refs: [0, 2] });
-  node("guarino", 154, 461, "Guarino", "Teacher in Avegna", null, cite("13–20",
+  const small = { w: 128, h: 49 };
+  node("first-wife", 100, 317, "First wife", "A happy match", null, chapter("XVII", "the councillor remembers his first household",
+    "His first marriage was arranged. The laughter and companionship he remembers belong to this wife, who died in her second pregnancy."), small);
+  node("daughter", 99, 411, "A daughter", "First marriage", "home", chapter("XVII", "the child who lived",
+    "His first wife bore a daughter. The affection he describes between father and daughter still goes both ways on the night of the council."), small);
+  node("child", 235, 411, "Second child", "First marriage", "home", chapter("XIV", "grief and the work of an envoy",
+    "Hearing of Adria in Remigio takes the speaker ahead to another bereavement. His first wife died pregnant with their second child. He lost them both."), small);
+  node("second-wife", 464, 317, "Second wife", "A noble family", null, chapter("XVII", "the debt Ricci forgives",
+    "Her father owes the duke money. The match clears his debt and raises Danio’s standing sufficiently for election to the Twelve. There are no children of this marriage."), small);
+  node("guarino", 154, 490, "Guarino", "Teacher in Avegna", null, cite("13–20",
     "Guarino wants his pupils to put their learning to use. A letter to an old friend opens the court to Danio."),
     { aliases: ["Guarino Peselli"], refs: [0, 3] });
-  node("morani", 392, 461, "Morani di Rosso", "Chief steward", "rosso", cite("18–20, 34–38",
+  node("morani", 392, 490, "Morani di Rosso", "Chief steward", "rosso", cite("18–20, 34–38",
     "Morani takes the post outside the count’s door himself. He makes sure the young man in his charge will be away when a guest arrives."));
-  node("children", 519, 575, "Morani’s children", "Still young", "rosso", cite("44–47",
-    "Danio thinks of the children as he recalls the execution. Their names and number remain open."));
-  node("uberto", 272, 575, "Count Uberto", "The Beast", null, listed("Mylasia",
+  node("children", 519, 575, "Morani’s children", "Sons and a daughter", "rosso", cite("44–47",
+    "Danio thinks of the children as he recalls the execution. Chapter IV identifies sons and one daughter without giving their names."));
+  node("uberto", 248, 575, "Count Uberto", "The Beast", null, listed("Mylasia",
     "His household includes the steward and a separate chancellor, Novarro. Danio singles out the steward as the one who takes responsibility at the door.", 0));
-  node("novarro", 106, 575, "Novarro", "Chancellor", null, listed("Mylasia",
-    "The list identifies Novarro as the count’s chancellor. The duty at the private chambers belongs to Morani."));
+  node("boy", 390, 575, "The heir", "Nine years old", null, chapter("IV", "the body put on display",
+    "Uberto’s son could give the chancellor a place as adviser to the next ruler. Instead the chancellor hands the boy over. The public display is meant to put an end to claims of a living heir."), { w: 98 });
+  node("novarro", 91, 575, "Novarro", "Chancellor", null, listed("Mylasia",
+    "The list identifies Novarro as the count’s chancellor. The duty at the private chambers belongs to Morani."), { w: 114 });
 
   node("corinna", 589, 175, "Corinna", "Adria’s mother", "plan", listed("Macera",
     "The duke’s wife is Adria’s mother. The story the couple at the farm are paid to tell about a dead mother belongs to a false identity.", 1));
@@ -600,14 +1051,16 @@ function kin() {
   node("folco", 1185, 175, "Folco", "Lord of Acorsi", "acorsi", cite("50–52",
     "Folco offers Adria a dangerous task. She sees two reasons to trust him with her life. She is his niece and she is of use to him."),
     { ...focus, aliases: ["Folco Cino d’Acorsi"], refs: [0, 3] });
-  node("adria", 644, 325, "Adria Ripoli", "In torchlight", "plan", cite("49–52",
+  node("ripoli-sons", 809, 317, "Ripoli brothers", "The third succeeds", "plan", chapter("XI", "the charge down the main stair",
+    "Adria’s two elder brothers die in the fight for the courtyard. The youngest son survives a wound to the arm and eventually succeeds Arimanno. The card groups the three sons in that night’s fighting."), small);
+  node("adria", 634, 317, "Adria Ripoli", "In torchlight", "plan", cite("49–52",
     "Folco’s niece sees a servant and gives him little thought. She needs to persuade Morani that her unease has an innocent cause."),
     { ...focus, refs: [0, 2] });
   node("predecessor", 1185, 70, "Folco’s father", "Died years earlier", "acorsi", sceneRef("the former pupil’s visit to Avegna",
     "Danio dates Folco’s rule in Acorsi from his father’s death some years before the visit. He gives no year for the succession."));
-  node("vaneta", 933, 325, "Vaneta", "Late sister", "acorsi", listed("Acorsi",
+  node("vaneta", 1004, 317, "Vaneta", "Late sister", "acorsi", listed("Acorsi",
     "The list names Vaneta as Folco’s deceased sister. His niece through Caterina belongs to a different branch."));
-  node("aldo", 1280, 325, "Aldo", "Second-in-command", "acorsi", listed("Acorsi",
+  node("aldo", 1280, 317, "Aldo", "Second-in-command", "acorsi", listed("Acorsi",
     "Aldo is both a cousin and Folco’s deputy. Gian, Coppo Peralta and Leone also serve Folco. Only Coppo is named as the other companion at the school.", 1));
 
   node("wife", 730, 466, "Late wife", "Trussio’s mother", "remigio", listed("Remigio",
@@ -615,9 +1068,11 @@ function kin() {
   node("teobaldo", 954, 466, "Teobaldo", "Lord of Remigio", "remigio", listed("Remigio",
     "Teobaldo Monticola is another mercenary commander. The position of his lands south of Mylasia explains why Adria can see a threat to him in her uncle’s plans.", 1, 6), { ...focus, aliases: ["Teobaldo Monticola di Remigio"] });
   node("ginevra", 1185, 466, "Ginevra della Valle", "Mother of two sons", null, listed("Remigio",
-    "The book describes her as Monticola’s mistress. Her two young sons have the same father as Trussio."));
-  node("trussio", 842, 575, "Trussio", "Oldest son", "remigio", listed("Remigio",
-    "The family list gives his birth order. It announces no appointment to succeed his father."));
+    "The cast identifies her as Monticola’s mistress. By Danio’s first embassy in Chapter XIV they are married. Her two young sons have the same father as Trussio.", 7));
+  node("trussio", 866, 575, "Trussio", "Eldest son and heir", "remigio", listed("Remigio",
+    "The cast gives his birth order. Chapter XV names him heir as the emperor greets him among the defenders of Sarantium.", 7), small);
+  node("nardo", 692, 575, "Brother Nardo", "At the breach", null, chapter("XV", "the lovers at the wall",
+    "Nardo finds Trussio after learning from Teobaldo that his son is in Sarantium. They spend the last night together and take their places for the defence at dawn."), { ...small, aliases: ["Nardo Sarzerola"] });
   node("sons", 1068, 575, "Two young sons", "Trussio’s half-brothers", "remigio", listed("Remigio",
     "Both boys are children of Ginevra and Teobaldo. Their names and individual ages are absent from this entry."));
   node("gherardo", 1280, 575, "Gherardo", "Chancellor", "remigio", listed("Remigio",
@@ -627,7 +1082,9 @@ function kin() {
     "Firenta’s ruler wishes to engage Folco’s army again. The discussion of Sardi power in Avegna extends to the city where his nephew holds office.", 1));
   node("versano", 114, 856, "Versano", "Older son", "sardi", listed("Firenta",
     "The cast puts Versano first of Piero’s two named sons. Their father is the banker identified as ruler."));
-  node("antenami", 318, 856, "Antenami", "Younger son", "sardi", listed("Firenta",
+  node("jelena", 453, 856, "Jelena", "Healer", null, chapter("IX", "Antenami wakes at the inn",
+    "She treats the younger Sardi after the shooting, stays through his recovery and becomes his lover. He lets her leave. Her next appeal to him concerns an entire town."), small);
+  node("antenami", 282, 856, "Antenami", "Younger son", "sardi", listed("Firenta",
     "Antenami is Piero’s younger son. Scarsone’s link to the ruling banker goes through a different generation of the family."));
   node("scarsone", 441, 730, "Scarsone Sardi", "High Patriarch", "sardi", listed("Rhodias",
     "Piero’s nephew holds the religious office in Rhodias. The cast gives the uncle directly and leaves the intervening parent unnamed.", 6));
@@ -635,10 +1092,12 @@ function kin() {
     "One of the two Ricciardiano brothers who rule together. It is on his behalf that Folco invites Guarino to dinner after the hunt.", 1));
   node("evardo", 632, 856, "Evardo", "Co-ruler", "avegna", listed("Avegna",
     "Folco names both brothers when explaining why he cannot stay for the pupils’ demonstrations. There is business to discuss before they hunt.", 1));
-  node("opicino", 837, 730, "Opicino Valeri", "Merchant", "valeri", listed("Mylasia",
+  node("opicino", 837, 712, "Opicino Valeri", "Merchant", "valeri", listed("Mylasia",
     "Opicino is a merchant. The Mylasia list places his eldest son beside him, just after the count’s officers."));
-  node("erigio", 837, 856, "Erigio", "Eldest son", "valeri", listed("Mylasia",
+  node("erigio", 837, 795, "Erigio", "Eldest son", "valeri", listed("Mylasia",
     "His father is Opicino. The list supplies a birth position without naming the rest of the children."));
+  node("leonora", 837, 877, "Leonora Valeri", "A mission abroad", "valeri", chapter("XVII", "the woman leaving the council chamber",
+    "Erigio puts his daughter in a religious house after a scandal. The woman who leaves through the little door has chosen to take on the dangers of intelligence work for Seressa.", [8]), { aliases: ["Eleonora Valeri"] });
   node("carderio", 1055, 730, "Carderio", "Shoemaker", "sacchetti", listed("Bischio",
     "Carderio Sacchetti links three generations in Bischio. The race rider Carlo Serrana appears separately with no kinship stated."));
   node("mina", 1273, 730, "Mina Sacchetti", "His aunt", "sacchetti", listed("Bischio",
@@ -649,14 +1108,22 @@ function kin() {
   const union = (id, a, b, children, x, y, note, kind = "marriage") => unions.push({
     id, partners: [a, b], kind, at: [x, y], note, ...(children.length && { children, busY: y + 53 }),
   });
-  union("macera", "corinna", "arimanno", ["adria"], 681, 175,
-    "Principal Characters · In Macera · Husband and wife are the parents of Adria, their youngest daughter.");
+  union("macera", "corinna", "arimanno", ["adria", "ripoli-sons"], 681, 175,
+    "Principal Characters · In Macera · Adria is their youngest daughter. Chapter XI follows the sons through the succession.");
   union("acorsi", "caterina", "folco", [], 1070, 175,
     "Principal Characters · In Acorsi · Caterina is Arimanno’s sister and Folco’s wife.");
   union("first", "wife", "teobaldo", ["trussio"], 834, 466,
     "Principal Characters · In Remigio · Trussio is the oldest son, born to the late wife.");
   union("second", "teobaldo", "ginevra", ["sons"], 1077, 466,
-    "Principal Characters · In Remigio · Ginevra is the mother of two younger sons.", "liaison");
+    "Principal Characters · In Remigio · A liaison at the opening. Chapter XIV confirms the marriage. Chapter XVI confirms the change of status for both boys.");
+  union("cerra-first", "first-wife", "danio", ["daughter", "child"], 179, 317,
+    "Chapters XIV and XVII · The first marriage brings a daughter and the loss of a second child with the mother.");
+  union("cerra-second", "danio", "second-wife", [], 388, 317,
+    "Chapter XVII · The second marriage brings access to the council. Danio later helps his wife’s father with money.");
+  union("defenders", "nardo", "trussio", [], 780, 575,
+    "Chapter XV · Nardo and Trussio exchange words of love as the defenders form up.", "liaison");
+  union("healer", "antenami", "jelena", [], 371, 856,
+    "Chapters IX and XVI · Jelena accepts Antenami as a lover but means to cross the sea. Their time together resumes briefly in Firenta.", "liaison");
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
   const tie = (from, to, kind, label, units, why, via) => {
     const locator = from === "predecessor" ? byId.predecessor.locator : units ? cite(units).locator : byId[to].locator;
@@ -664,14 +1131,15 @@ function kin() {
   };
   tie("tailor", "danio", "parent", "Father", "9–12", "His father speaks to a patron about Danio.");
   tie("mother", "danio", "parent", "Mother", "11–12", "His mother embraces him before he leaves.");
-  tie("alviso", "danio", "kin", "Cousin", "21–22", "His cousin’s shop suggests another career.");
-  tie("folco", "adria", "kin", "Uncle by marriage", "50–52", "His niece accepts the proposal of her own accord. In the garden flashback Danio supplies the link through Caterina.", [[1063, 253], [790, 253]]);
-  tie("danio", "adria", "bond", "Recognizes her", "39–43, 49", "Adria gives the man across from her no name.");
-  tie("guarino", "danio", "bond", "Teaches him", "13–17", "Seven years with Guarino end with Danio helping younger pupils.");
+  tie("alviso", "danio", "kin", "Cousin", "21–22", "His cousin’s shop suggests another career.", [[83, 242], [184, 242]]);
+  tie("folco", "adria", "kin", "Uncle by marriage", "50–52", "His niece accepts the proposal of her own accord. In the garden flashback Danio supplies the link through Caterina.", [[1063, 241], [895, 241], [895, 362], [723, 362]]);
+  tie("danio", "adria", "bond", "Recognizes her", "39–43, 49", "Adria gives the man across from her no name.", [[348, 271], [571, 271]]);
+  tie("guarino", "danio", "bond", "Teaches him", "13–17", "Seven years with Guarino end with Danio helping younger pupils.", [[269, 465], [318, 444], [318, 379]]);
   tie("guarino", "morani", "bond", "Old friends", "18–20", "Guarino writes to Morani on Danio’s behalf.");
   tie("morani", "danio", "bond", "Offers a post", "18–20", "The steward answers Guarino’s letter with a place at court.");
   tie("morani", "children", "parent", "Father", "44–47", "Danio remembers the children when he weighs his silence.");
   tie("uberto", "morani", "bond", "Steward", "8, 34–36", "Morani personally undertakes the watch outside the count’s rooms.");
+  tie("uberto", "boy", "parent", "Father", null, "The child is the count’s heir.");
   tie("uberto", "novarro", "bond", "Office", null, "Novarro is the count’s chancellor.");
   tie("arimanno", "caterina", "kin", "Siblings", null, "The duke of Macera is the brother named in Caterina’s entry.");
   tie("predecessor", "folco", "parent", "Succession", null, "Danio dates the lordship from the previous generation’s death.");
@@ -684,18 +1152,19 @@ function kin() {
   tie("piero", "scarsone", "kin", "Nephew", null, "The family reaches Rhodias through the High Patriarch.");
   tie("erizzio", "evardo", "kin", "Brothers", null, "The two rule Avegna jointly.");
   tie("opicino", "erigio", "parent", "Father", null, "Erigio is named as the merchant’s eldest son.");
+  tie("erigio", "leonora", "parent", "Father", null, "His daughter leaves the religious house for Seressini service.");
   tie("carderio", "mina", "kin", "Aunt", null, "The relationship is given from Carderio’s perspective.");
   tie("carderio", "leora", "parent", "Father", null, "Leora is named as his daughter.");
   const text = (x, y, words, size = 17) => ({ text: words, at: [x, y], size, italic: true });
   const vignette = (name, units, note, ...marks) => ({ name, ...cite(units, note), marks });
-  const outline = bird(88, 177, { scale: 3, tint: "#e0b636" }).structures[0].points;
+  const outline = bird(74, 73, { scale: 3, tint: "#e0b636" }).structures[0].points;
   const vignettes = [
     vignette("A bird before goodbye", "11–12", "The bird his mother saves is yellow. Danio gives no species.",
       { path: "M" + [...outline, outline[0]].map(p => p.map(Math.round).join(" ")).join(" L"), fill: "#d2a737", stroke: "pen", weight: 1 }),
     vignette("Across the landing", "39–43, 49", "Only Danio can put a name to the figure opposite.",
-      text(515, 272, "He knows her. She sees a servant.")),
+      text(527, 251, "He knows her. She sees a servant.", 15)),
     vignette("Her own reasons", "50–52", "Adria accepts freely. The count’s cruelty matters to her.",
-      text(695, 383, "Folco can ask. Adria chooses.")),
+      text(583, 382, "Folco can ask. Adria chooses.")),
     vignette("What the steward leaves", "13–20, 34–47", "The duty to use his education takes Danio to a post where he will say nothing.",
       text(322, 632, "The pupil keeps silent. The children lose a father.")),
   ];
@@ -715,15 +1184,123 @@ function kin() {
     follow("Sardi power across two cities", "Begin with Piero’s two sons and their father’s nephew, the High Patriarch. The banker’s renewed interest in hiring Folco comes up in Avegna before a ride with the ruling brothers.",
       ["versano", "piero", "antenami", "scarsone", "folco", "erizzio", "evardo"]),
   ];
+  const trace = (id, name, time, note, readings) => {
+    const visits = readings.map(([key, person, label, number, episode, detail, extra]) => ({
+      id: id + "/" + key, place: byId[person].name, label, ...chapter(number, episode, detail, extra),
+    }));
+    routes.push(route(name, note, visits, time));
+  };
+  trace("commune", "The succession that failed", "Chapters IV and XVII",
+    "A merchant dies in the palace. His family gains a leader, the city loses an heir and an old debt returns in Seressa.", [
+      ["sword", "opicino", "A sword in the chamber", "IV", "the argument over palace authority",
+        "Opicino brings armed men into the count’s room. He advances on Morani with a sword. Danio kills him from behind."],
+      ["head", "erigio", "Head of the house", "IV", "the instant Valeri falls",
+        "Erigio becomes head of the family before he even knows of the death. The new head will shortly receive a living child from the palace."],
+      ["bargain", "novarro", "An adviser changes sides", "IV", "the offer made to Morani",
+        "The chancellor’s first move is to blame the merchant’s party. He then offers the new commune the child whose minority might have kept him in power."],
+      ["refusal", "morani", "A refusal", "IV", "the promised escort",
+        "Novarro has already told Erigio the steward will deliver the boy. Morani refuses even though he knows someone else will do it."],
+      ["handed-over", "boy", "The second morning", "IV", "the display after the killing",
+        "The chancellor gives the boy to Erigio and his associates. His mother remains in a religious house, judged unlikely to rally a party."],
+      ["household", "children", "The cost to a family", "IV", "Danio recalls the children",
+        "The crowd kills the steward. His sons, daughter and wife also die. Danio cannot settle whether Morani made the right choice for them."],
+      ["retribution", "danio", "A name whispered", "IV", "the chancellor’s bedside",
+        "Six months later Danio speaks Morani’s name as he kills Novarro. This time he arranged his escape in advance."],
+      ["mission", "leonora", "A new choice", "XVII", "the interview at the religious house",
+        "Erigio’s daughter Leonora accepts a mission to Dubrava. Ricci sent Danio to interview her without knowing that Danio had killed her grandfather.", [8]],
+    ]);
+  trace("allegation", "The story Vaneta could not tell", "Chapters IX, XV and XVII",
+    "Damage to a woman’s name becomes a weapon in two generations. Compare her testimony with the letter read in Remigio.", [
+      ["inheritance", "folco", "The earlier scandal", "IX", "the tale of the two young men",
+        "Folco’s grandfather boasts of his liaison with Teobaldo’s aunt. Her husband kills her. The young commanders inherit the hostility."],
+      ["visit", "teobaldo", "Over the wall", "IX", "the night visit",
+        "Teobaldo climbs into the religious house and frightens Vaneta. She reports a long conversation and his apology when he leaves."],
+      ["oath", "vaneta", "Her account", "IX", "the oath to father and brother",
+        "Vaneta swears he never touched her. She keeps what they discussed to herself. The two men hearing her are in a position to stop the damaging story."],
+      ["silence", "predecessor", "An order", "IX", "her father’s instructions",
+        "The lord of Acorsi orders Vaneta never to contradict the assault story. Her silence will be read as shame or piety."],
+      ["prayer", "aldo", "A private allegiance", "XV", "on the march from Rosso",
+        "Aldo loved Vaneta. He prays aloud for her, hoping Folco will join him. A rumour that the cousins share a father goes unconfirmed."],
+      ["demand", "teobaldo", "After the bells", "XV", "the condition for going home",
+        "Teobaldo insists that Folco acknowledge the lie before the cleric. Aldo cries out in protest and throws the dagger that kills him."],
+      ["answer", "folco", "The cousin’s death", "XV", "the two bodies outside the sanctuary",
+        "Folco kills the kinsman who has just killed his rival. Danio has been standing on the wrong side of Folco to reach Aldo’s arm."],
+      ["truth", "gherardo", "The written admission", "XVII", "the window in the audience chamber",
+        "As Gherardo reads by the window, Danio gives the letter’s substance aloud. Folco affirms Vaneta’s account and admits what he and his father knew."],
+    ]);
+  trace("protection", "Who will protect Remigio?", "Chapters V, XIV–XVII",
+    "A campaign for recognition within the household becomes a struggle to keep the city independent.", [
+      ["carriage", "ginevra", "Riding in public", "V", "the carriage on the road to Bischio",
+        "Ginevra would prefer a horse. The carriage makes the standing she wants as Teobaldo’s wife visible to others."],
+      ["wedding", "teobaldo", "Together on the dais", "XIV", "Danio’s first official audience",
+        "The marriage has become public. Ginevra greets the envoy first and gives her husband time to recognize the young man from Bischio."],
+      ["heir", "trussio", "A son abroad", "XV", "the emperor greets the defenders",
+        "Teobaldo’s heir has stayed in Sarantium. His father will have to judge from the fate of the city whether he is alive."],
+      ["letter", "nardo", "A letter home", "XV", "the last ship before the assault",
+        "The young cleric writes to the house he left in Batiara. His account of the breach reaches the men who have come there ready to fight one another."],
+      ["minority", "sons", "Legitimate and very young", "XVI", "the succession discussed in Rhodias",
+        "The marriage has secured the boys’ status. Their father and older half-brother are dead. Neither boy can yet provide military leadership."],
+      ["port", "scarsone", "The value of the port", "XVI", "protection considered by the patriarch",
+        "Scarsone sees an opportunity in offering protection to the widow and children. A letter from an unexpected quarter upsets his calculation."],
+      ["promise", "folco", "A lifetime guarantee", "XVII", "the second undertaking in the letter",
+        "Folco pledges his army against anyone threatening Remigio or the widow and children for as long as he lives. Other powers receive copies."],
+      ["army", "gherardo", "Keeping the captains", "XVII", "Gherardo answers the widow",
+        "The chancellor thinks the pledge may buy time to retain Gaetan and other officers through appointments and pay."],
+      ["future", "sons", "One son rules", "XVII", "the council’s review of the two houses",
+        "The older narrator says a son of each captain now rules. He gives no name here for Teobaldo’s successor. A match with Folco’s granddaughter is still gossip."],
+    ]);
+  trace("wager", "The shoemaker’s household", "Chapter VII",
+    "The difference between winning the race and placing in it changes what Carderio can do for his sick child.", [
+      ["dream", "mina", "Advice at the door", "VII", "the dream two evenings before the race",
+        "Mina tells her nephew to back the woman riding for another district. Only afterwards does he realize she never promised an outright win."],
+      ["debt", "carderio", "The borrowed stake", "VII", "the night of the baby’s crying",
+        "Carderio borrows money at considerable risk. His daughter is ill and he commits the entire stake to a win."],
+      ["warning", "adria", "One rider warns another", "VII", "the woman supported at the barrier",
+        "Mina tells Adria she rode before her. She warns the younger woman against suffering the injuries that ended her own racing."],
+      ["green", "carderio", "A different colour", "VII", "the ticket in his pocket",
+        "The rider finishes second. Carderio finds a green ticket good for a place in the first three. He remembers receiving blue. The cause of the discrepancy remains open."],
+      ["vow", "leora", "A promise kept", "VII", "the shoemaker at prayer and his daughter’s career",
+        "The money pays for care. The baby survives and enters the Daughters of Jad at ten in fulfilment of her father’s vow. She eventually leads her community."],
+    ]);
+  trace("ripoli", "The children of Macera", "Chapters VIII–XI",
+    "The duke sets out to take one daughter home. The defence of that home changes the succession.", [
+      ["inn", "arimanno", "An order on the stairs", "VIII", "the archers outside the inn room",
+        "The duke’s men put two arrows into a man at Adria’s door. She identifies him as the son of Piero Sardi, to whose bank her father owes money."],
+      ["cover", "folco", "A divided obligation", "VIII", "the commander arrives upstairs",
+        "The wounded man was under Folco’s protection. The man responsible is his wife’s brother. Folco orders Arimanno away while he manages the consequences."],
+      ["witness", "danio", "What Danio knows", "IX", "the conversation over the wounded Sardi",
+        "Danio refuses to spy in Remigio. Adria tells her uncle that if he hurts Danio she will make her part in Uberto’s death public."],
+      ["warning", "adria", "A second threat", "XI", "the garden in Macera",
+        "Adria now uses what she knows about the shooting to protect the bookseller from her father. She reports her debt to Danio without telling the whole story."],
+      ["parents", "corinna", "Beside her daughter", "XI", "after the alarm from the roof",
+        "The alarm gives the guards time to rally. Corinna calls for medical help while Arimanno holds Adria’s hand. The sword wound proves fatal."],
+      ["brothers", "ripoli-sons", "Another heir", "XI", "the three brothers in the courtyard",
+        "The two elder sons fall in the first rush. The third, a year older than Adria, is carried upstairs alive. His eventual rule sustains the dynasty."],
+    ]);
+  trace("bank", "The younger Sardi", "Chapters IX, XI, XIII, XVI and XVII",
+    "What Jelena asks of her former patient draws a reluctant heir into his family’s affairs.", [
+      ["recovery", "jelena", "A note at parting", "IX", "Antenami wakes to her absence",
+        "The healer leaves instructions and goes. Antenami resists the urge to go after her. His brother will eventually concede he has changed."],
+      ["letters", "antenami", "Two letters from Dondi", "XI", "the moneylender’s delivery",
+        "One letter is for him. He takes charge of forwarding the other to Macera. His own family’s army threatens the town where Jelena is living."],
+      ["papers", "piero", "At his father’s desk", "XI", "the papers concerning the campaign",
+        "His father lets him read the instructions for Boriforte. Antenami takes an interest in accompanying the guns."],
+      ["grain", "antenami", "An unexpected negotiator", "XIII", "the bargain outside Dondi",
+        "Eight thousand in gold and twenty wagonloads of grain make it worth the army’s while to leave the town alone."],
+      ["argument", "versano", "The elder brother’s taunt", "XVI", "the family at work in Firenta",
+        "Versano suggests handing the healer to the clergy. Antenami makes clear how far he would go to protect her. Piero acknowledges the family’s debt."],
+      ["rule", "antenami", "Firenta in his hands", "XVII", "Ricci on the road from the funeral",
+        "The duke credits the younger brother with Firenta’s prosperity. The remark establishes who governs by then without describing the transfer of power."],
+    ]);
   const band = (id, label, left, top, right, bottom) => ({ id, label, left, top, right, bottom });
   return {
     ...work, id: companion + "-kin", name: "What each owes",
-    note: "Read down from the parents and uncle, then up from the teacher and steward. Folco is an uncle by marriage. For Teobaldo the two unions lead to different sons. The cast gives birth order without deciding an heir. Its city headings usually give origins. Office, service and rivalry also connect people who share no stated blood tie.",
+    note: "Follow the children of two commanders through the war for Bischio. Ginevra becomes Teobaldo’s wife. His heir dies in the east. The rumour that Aldo might be Folco’s half-brother remains a rumour. The Ripoli brothers share a card, as do Ginevra’s sons. The two Cerra marriages belong to the later recollections. City headings in the cast mostly give places of origin.",
     geography: {
       chart: "genealogy", cartouche: [699, 56], houses, nodes, edges, unions, vignettes,
       bands: [
         band("family", "Seressa · Macera · Acorsi", 31, 112, 1369, 216),
-        band("service", "School and service", 31, 404, 614, 650),
+        band("service", "School and service", 31, 437, 614, 650),
         band("remigio", "Remigio", 626, 404, 1369, 650),
         band("sardi", "Firenta and Rhodias", 31, 665, 533, 906),
         band("avegna", "Avegna", 541, 665, 723, 906),
@@ -861,6 +1438,10 @@ function stairsBoard() {
 }
 
 function write(dir, { anchors, ...sheet }) {
+  if (sheet.books[0].sources === editions) {
+    sheet.sources = [...sheet.sources, names];
+    sheet.geography.sources = editions;
+  }
   const { spec } = writeSheet(dir, sheet);
   if (anchors) {
     // The kit checks numeric positions. Write shared names once it has
@@ -868,7 +1449,7 @@ function write(dir, { anchors, ...sheet }) {
     const map = JSON.parse(fs.readFileSync(spec, "utf8"));
     writeJSON(spec, { ...map, anchors });
     const names = new Map(Object.entries(anchors).map(([key, point]) => [point, key]));
-    for (const layer of [sheet.places.settlements, sheet.places.details]) {
+    for (const layer of [sheet.places.settlements, sheet.places.details || {}]) {
       for (const stop of Object.values(layer)) stop.at = names.get(stop.at);
     }
     writeJSON(path.join(dir, "places.json"), sheet.places);

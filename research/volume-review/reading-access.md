@@ -145,7 +145,7 @@ The following sheets have their own primary evidence. These notes identify the e
 
 ### A Brightness Long Ago
 
-The [Penguin ebook preview](https://www.everand.com/book/769201134/A-Brightness-Long-Ago) ends in Chapter I after Danio recalls the encounter in the school garden. The [paperback map and cast](https://www.penguinrandomhouse.com/books/317337/a-brightness-long-ago-by-guy-gavriel-kay/) support the coast and the family relationships. The stairs board follows the palace sequence. For the regional journeys and chronology, check the later rescue, race and rivalry against the rest of the novel. The dossier reports criticism of those scenes.
+The [Penguin ebook preview](https://www.everand.com/book/769201134/A-Brightness-Long-Ago) ends in Chapter I after Danio recalls the encounter in the school garden. The [paperback map and cast](https://www.penguinrandomhouse.com/books/317337/a-brightness-long-ago-by-guy-gavriel-kay/) support the coast and family relationships. An unofficial, unlinked transcription of [Ibragimova’s Russian translation](https://ast.ru/book/blesk-minuvshikh-dney-849024/) extends the reading through XVII. Coppo recalls the low gate and night ride in II. The two races in V–VII and the delayed news of the siege in XIV–XV have separate entries. The opening was checked against the English excerpt. The full English edition and printed Russian text remain unchecked.
 
 ### All the Seas of the World
 
@@ -203,7 +203,6 @@ The depth audit reads this table. Keep each entry until a primary reading suppor
 
 | Sheets | Primary reading still needed |
 | --- | --- |
-| `a-brightness-long-ago`, `a-brightness-long-ago-timeline` | After the school garden through the rescue, race and later rivalry |
 | `low-town`, `low-town-timeline` | After Chapter 1, block 35 |
 | `low-town-locket`, `low-town-locket-kin`, `low-town-locket-timeline` | After Chapter 3, paragraph 35 of Tomorrow, the Killing |
 | `low-town-tin-rooms`, `low-town-tin-kin`, `low-town-tin-timeline` | After Chapter 4, paragraph 62 of She Who Waits |

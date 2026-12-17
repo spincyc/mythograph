@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,100 events and 1289 links each have a locator and at least one source. The 77 genealogies have 2135 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4665 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,184 events and 1297 links each have a locator and at least one source. The 77 genealogies have 2144 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4665 indexed stops.
 
 <!-- /guide -->
 
@@ -114,7 +114,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Mason & Dixon | [warp · dilation · 35](../data/mason-dixon-timeline/geography.json) | — | [itinerary · Visto Stations, Survey Stops & the Missing 11 Days](../data/mason-dixon-itinerary/map.json) | **1752 Calendar-Rift & Nested Storytelling Frame Diagram** · **Enlightenment Straight-Line Geometry vs. Geomantic Sha Axis** |
 | Vineland | [chronicle · 32](../data/vineland-timeline/geography.json) | [26 / 7 / 14](../data/vineland-genealogy/geography.json) | [testimony · 24fps Reels, Federal Files & Witness Access](../data/vineland-testimony/map.json) | **Generational Media-Capture & Political Eras Matrix (Print → Film → TV → Mainframe)** · **Karmic Debt & Thanatoid Balance Ledger** |
 | Inherent Vice | [clock · 36](../data/inherent-vice-timeline/geography.json) | — | [faction-board · Golden Fang Evidence Board](../data/inherent-vice-board/map.json) | **Conspiracy / Board-of-Strings Investigation Network** |
-| A Brightness Long Ago | [warp · narrative · 36](../data/a-brightness-long-ago-timeline/geography.json) | [34 / 4 / 24](../data/a-brightness-long-ago-kin/geography.json) | [board · A servant in shadow](../data/a-brightness-long-ago-stairs/map.json) | — |
+| A Brightness Long Ago | [warp · narrative · 120](../data/a-brightness-long-ago-timeline/geography.json) | [43 / 8 / 26](../data/a-brightness-long-ago-kin/geography.json) | [board · A servant in shadow](../data/a-brightness-long-ago-stairs/map.json) | — |
 | A Song for Arbonne | [warp · narrative · 85](../data/a-song-for-arbonne-timeline/geography.json) | [19 / 5 / 20](../data/a-song-for-arbonne-kin/geography.json) | [board · Whose voice carries?](../data/a-song-for-arbonne-score/map.json) | — |
 | All the Seas of the World | [warp · narrative · 91](../data/all-the-seas-of-the-world-timeline/geography.json) | [46 / 6 / 37](../data/all-the-seas-of-the-world-kin/geography.json) | [board · Four ashore](../data/all-the-seas-of-the-world-watch/map.json) | — |
 | Anabasis | [chronicle · 25](../data/anabasis-timeline/geography.json) | — | [itinerary · Two ways past Cerasus](../data/anabasis-itinerary/map.json) | — |

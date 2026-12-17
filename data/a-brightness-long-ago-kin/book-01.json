@@ -7,7 +7,9 @@
     "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=16",
     "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=17",
     "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=12",
-    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=13"
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=13",
+    "Guy Gavriel Kay, Блеск минувших дней (A Brightness Long Ago), trans. N. Kh. Ibragimova, AST, 2021, ISBN 978-5-17-135648-4, Chapters I–XVII",
+    "https://brightweavings.com/danica-and-leonora/"
   ],
   "routes": [
     {
@@ -35,7 +37,7 @@
       "name": "The sons of Remigio",
       "note": "Follow the older son back through his mother to the father he shares with Ginevra’s boys. Their uncle Gherardo holds office in the same city.",
       "time": "Principal Characters and Chapter I",
-      "refs": [3, 1, 6],
+      "refs": [3, 7, 1, 6],
       "stops": ["Trussio", "Late wife", "Teobaldo", "Ginevra della Valle", "Two young sons", "Gherardo"]
     },
     {
@@ -44,7 +46,403 @@
       "time": "Principal Characters and Chapter I",
       "refs": [4, 1, 6, 0, 3],
       "stops": ["Versano", "Piero Sardi", "Antenami", "Scarsone Sardi", "Folco", "Erizzio", "Evardo"]
+    },
+    {
+      "name": "The succession that failed",
+      "time": "Chapters IV and XVII",
+      "note": "A merchant dies in the palace. His family gains a leader, the city loses an heir and an old debt returns in Seressa.",
+      "stops": [
+        "Opicino Valeri", "Erigio", "Novarro", "Morani di Rosso", "The heir", "Morani’s children", "Danio Cerra",
+        "Leonora Valeri"
+      ],
+      "visits": [
+        {
+          "id": "commune/sword",
+          "place": "Opicino Valeri",
+          "label": "A sword in the chamber",
+          "locator": "Chapter IV · the argument over palace authority",
+          "note": "Opicino brings armed men into the count’s room. He advances on Morani with a sword. Danio kills him from behind.",
+          "refs": [7]
+        },
+        {
+          "id": "commune/head",
+          "place": "Erigio",
+          "label": "Head of the house",
+          "locator": "Chapter IV · the instant Valeri falls",
+          "note": "Erigio becomes head of the family before he even knows of the death. The new head will shortly receive a living child from the palace.",
+          "refs": [7]
+        },
+        {
+          "id": "commune/bargain",
+          "place": "Novarro",
+          "label": "An adviser changes sides",
+          "locator": "Chapter IV · the offer made to Morani",
+          "note": "The chancellor’s first move is to blame the merchant’s party. He then offers the new commune the child whose minority might have kept him in power.",
+          "refs": [7]
+        },
+        {
+          "id": "commune/refusal",
+          "place": "Morani di Rosso",
+          "label": "A refusal",
+          "locator": "Chapter IV · the promised escort",
+          "note": "Novarro has already told Erigio the steward will deliver the boy. Morani refuses even though he knows someone else will do it.",
+          "refs": [7]
+        },
+        {
+          "id": "commune/handed-over",
+          "place": "The heir",
+          "label": "The second morning",
+          "locator": "Chapter IV · the display after the killing",
+          "note": "The chancellor gives the boy to Erigio and his associates. His mother remains in a religious house, judged unlikely to rally a party.",
+          "refs": [7]
+        },
+        {
+          "id": "commune/household",
+          "place": "Morani’s children",
+          "label": "The cost to a family",
+          "locator": "Chapter IV · Danio recalls the children",
+          "note": "The crowd kills the steward. His sons, daughter and wife also die. Danio cannot settle whether Morani made the right choice for them.",
+          "refs": [7]
+        },
+        {
+          "id": "commune/retribution",
+          "place": "Danio Cerra",
+          "label": "A name whispered",
+          "locator": "Chapter IV · the chancellor’s bedside",
+          "note": "Six months later Danio speaks Morani’s name as he kills Novarro. This time he arranged his escape in advance.",
+          "refs": [7]
+        },
+        {
+          "id": "commune/mission",
+          "place": "Leonora Valeri",
+          "label": "A new choice",
+          "locator": "Chapter XVII · the interview at the religious house",
+          "note": "Erigio’s daughter Leonora accepts a mission to Dubrava. Ricci sent Danio to interview her without knowing that Danio had killed her grandfather.",
+          "refs": [7, 8]
+        }
+      ],
+      "refs": [7, 8]
+    },
+    {
+      "name": "The story Vaneta could not tell",
+      "time": "Chapters IX, XV and XVII",
+      "note": "Damage to a woman’s name becomes a weapon in two generations. Compare her testimony with the letter read in Remigio.",
+      "stops": ["Folco", "Teobaldo", "Vaneta", "Folco’s father", "Aldo", "Teobaldo", "Folco", "Gherardo"],
+      "visits": [
+        {
+          "id": "allegation/inheritance",
+          "place": "Folco",
+          "label": "The earlier scandal",
+          "locator": "Chapter IX · the tale of the two young men",
+          "note": "Folco’s grandfather boasts of his liaison with Teobaldo’s aunt. Her husband kills her. The young commanders inherit the hostility.",
+          "refs": [7]
+        },
+        {
+          "id": "allegation/visit",
+          "place": "Teobaldo",
+          "label": "Over the wall",
+          "locator": "Chapter IX · the night visit",
+          "note": "Teobaldo climbs into the religious house and frightens Vaneta. She reports a long conversation and his apology when he leaves.",
+          "refs": [7]
+        },
+        {
+          "id": "allegation/oath",
+          "place": "Vaneta",
+          "label": "Her account",
+          "locator": "Chapter IX · the oath to father and brother",
+          "note": "Vaneta swears he never touched her. She keeps what they discussed to herself. The two men hearing her are in a position to stop the damaging story.",
+          "refs": [7]
+        },
+        {
+          "id": "allegation/silence",
+          "place": "Folco’s father",
+          "label": "An order",
+          "locator": "Chapter IX · her father’s instructions",
+          "note": "The lord of Acorsi orders Vaneta never to contradict the assault story. Her silence will be read as shame or piety.",
+          "refs": [7]
+        },
+        {
+          "id": "allegation/prayer",
+          "place": "Aldo",
+          "label": "A private allegiance",
+          "locator": "Chapter XV · on the march from Rosso",
+          "note": "Aldo loved Vaneta. He prays aloud for her, hoping Folco will join him. A rumour that the cousins share a father goes unconfirmed.",
+          "refs": [7]
+        },
+        {
+          "id": "allegation/demand",
+          "place": "Teobaldo",
+          "label": "After the bells",
+          "locator": "Chapter XV · the condition for going home",
+          "note": "Teobaldo insists that Folco acknowledge the lie before the cleric. Aldo cries out in protest and throws the dagger that kills him.",
+          "refs": [7]
+        },
+        {
+          "id": "allegation/answer",
+          "place": "Folco",
+          "label": "The cousin’s death",
+          "locator": "Chapter XV · the two bodies outside the sanctuary",
+          "note": "Folco kills the kinsman who has just killed his rival. Danio has been standing on the wrong side of Folco to reach Aldo’s arm.",
+          "refs": [7]
+        },
+        {
+          "id": "allegation/truth",
+          "place": "Gherardo",
+          "label": "The written admission",
+          "locator": "Chapter XVII · the window in the audience chamber",
+          "note": "As Gherardo reads by the window, Danio gives the letter’s substance aloud. Folco affirms Vaneta’s account and admits what he and his father knew.",
+          "refs": [7]
+        }
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "Who will protect Remigio?",
+      "time": "Chapters V, XIV–XVII",
+      "note": "A campaign for recognition within the household becomes a struggle to keep the city independent.",
+      "stops": [
+        "Ginevra della Valle", "Teobaldo", "Trussio", "Brother Nardo", "Two young sons", "Scarsone Sardi", "Folco",
+        "Gherardo", "Two young sons"
+      ],
+      "visits": [
+        {
+          "id": "protection/carriage",
+          "place": "Ginevra della Valle",
+          "label": "Riding in public",
+          "locator": "Chapter V · the carriage on the road to Bischio",
+          "note": "Ginevra would prefer a horse. The carriage makes the standing she wants as Teobaldo’s wife visible to others.",
+          "refs": [7]
+        },
+        {
+          "id": "protection/wedding",
+          "place": "Teobaldo",
+          "label": "Together on the dais",
+          "locator": "Chapter XIV · Danio’s first official audience",
+          "note": "The marriage has become public. Ginevra greets the envoy first and gives her husband time to recognize the young man from Bischio.",
+          "refs": [7]
+        },
+        {
+          "id": "protection/heir",
+          "place": "Trussio",
+          "label": "A son abroad",
+          "locator": "Chapter XV · the emperor greets the defenders",
+          "note": "Teobaldo’s heir has stayed in Sarantium. His father will have to judge from the fate of the city whether he is alive.",
+          "refs": [7]
+        },
+        {
+          "id": "protection/letter",
+          "place": "Brother Nardo",
+          "label": "A letter home",
+          "locator": "Chapter XV · the last ship before the assault",
+          "note": "The young cleric writes to the house he left in Batiara. His account of the breach reaches the men who have come there ready to fight one another.",
+          "refs": [7]
+        },
+        {
+          "id": "protection/minority",
+          "place": "Two young sons",
+          "label": "Legitimate and very young",
+          "locator": "Chapter XVI · the succession discussed in Rhodias",
+          "note": "The marriage has secured the boys’ status. Their father and older half-brother are dead. Neither boy can yet provide military leadership.",
+          "refs": [7]
+        },
+        {
+          "id": "protection/port",
+          "place": "Scarsone Sardi",
+          "label": "The value of the port",
+          "locator": "Chapter XVI · protection considered by the patriarch",
+          "note": "Scarsone sees an opportunity in offering protection to the widow and children. A letter from an unexpected quarter upsets his calculation.",
+          "refs": [7]
+        },
+        {
+          "id": "protection/promise",
+          "place": "Folco",
+          "label": "A lifetime guarantee",
+          "locator": "Chapter XVII · the second undertaking in the letter",
+          "note": "Folco pledges his army against anyone threatening Remigio or the widow and children for as long as he lives. Other powers receive copies.",
+          "refs": [7]
+        },
+        {
+          "id": "protection/army",
+          "place": "Gherardo",
+          "label": "Keeping the captains",
+          "locator": "Chapter XVII · Gherardo answers the widow",
+          "note": "The chancellor thinks the pledge may buy time to retain Gaetan and other officers through appointments and pay.",
+          "refs": [7]
+        },
+        {
+          "id": "protection/future",
+          "place": "Two young sons",
+          "label": "One son rules",
+          "locator": "Chapter XVII · the council’s review of the two houses",
+          "note": "The older narrator says a son of each captain now rules. He gives no name here for Teobaldo’s successor. A match with Folco’s granddaughter is still gossip.",
+          "refs": [7]
+        }
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "The shoemaker’s household",
+      "time": "Chapter VII",
+      "note": "The difference between winning the race and placing in it changes what Carderio can do for his sick child.",
+      "stops": ["Mina Sacchetti", "Carderio", "Adria Ripoli", "Carderio", "Leora"],
+      "visits": [
+        {
+          "id": "wager/dream",
+          "place": "Mina Sacchetti",
+          "label": "Advice at the door",
+          "locator": "Chapter VII · the dream two evenings before the race",
+          "note": "Mina tells her nephew to back the woman riding for another district. Only afterwards does he realize she never promised an outright win.",
+          "refs": [7]
+        },
+        {
+          "id": "wager/debt",
+          "place": "Carderio",
+          "label": "The borrowed stake",
+          "locator": "Chapter VII · the night of the baby’s crying",
+          "note": "Carderio borrows money at considerable risk. His daughter is ill and he commits the entire stake to a win.",
+          "refs": [7]
+        },
+        {
+          "id": "wager/warning",
+          "place": "Adria Ripoli",
+          "label": "One rider warns another",
+          "locator": "Chapter VII · the woman supported at the barrier",
+          "note": "Mina tells Adria she rode before her. She warns the younger woman against suffering the injuries that ended her own racing.",
+          "refs": [7]
+        },
+        {
+          "id": "wager/green",
+          "place": "Carderio",
+          "label": "A different colour",
+          "locator": "Chapter VII · the ticket in his pocket",
+          "note": "The rider finishes second. Carderio finds a green ticket good for a place in the first three. He remembers receiving blue. The cause of the discrepancy remains open.",
+          "refs": [7]
+        },
+        {
+          "id": "wager/vow",
+          "place": "Leora",
+          "label": "A promise kept",
+          "locator": "Chapter VII · the shoemaker at prayer and his daughter’s career",
+          "note": "The money pays for care. The baby survives and enters the Daughters of Jad at ten in fulfilment of her father’s vow. She eventually leads her community.",
+          "refs": [7]
+        }
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "The children of Macera",
+      "time": "Chapters VIII–XI",
+      "note": "The duke sets out to take one daughter home. The defence of that home changes the succession.",
+      "stops": ["Arimanno Ripoli", "Folco", "Danio Cerra", "Adria Ripoli", "Corinna", "Ripoli brothers"],
+      "visits": [
+        {
+          "id": "ripoli/inn",
+          "place": "Arimanno Ripoli",
+          "label": "An order on the stairs",
+          "locator": "Chapter VIII · the archers outside the inn room",
+          "note": "The duke’s men put two arrows into a man at Adria’s door. She identifies him as the son of Piero Sardi, to whose bank her father owes money.",
+          "refs": [7]
+        },
+        {
+          "id": "ripoli/cover",
+          "place": "Folco",
+          "label": "A divided obligation",
+          "locator": "Chapter VIII · the commander arrives upstairs",
+          "note": "The wounded man was under Folco’s protection. The man responsible is his wife’s brother. Folco orders Arimanno away while he manages the consequences.",
+          "refs": [7]
+        },
+        {
+          "id": "ripoli/witness",
+          "place": "Danio Cerra",
+          "label": "What Danio knows",
+          "locator": "Chapter IX · the conversation over the wounded Sardi",
+          "note": "Danio refuses to spy in Remigio. Adria tells her uncle that if he hurts Danio she will make her part in Uberto’s death public.",
+          "refs": [7]
+        },
+        {
+          "id": "ripoli/warning",
+          "place": "Adria Ripoli",
+          "label": "A second threat",
+          "locator": "Chapter XI · the garden in Macera",
+          "note": "Adria now uses what she knows about the shooting to protect the bookseller from her father. She reports her debt to Danio without telling the whole story.",
+          "refs": [7]
+        },
+        {
+          "id": "ripoli/parents",
+          "place": "Corinna",
+          "label": "Beside her daughter",
+          "locator": "Chapter XI · after the alarm from the roof",
+          "note": "The alarm gives the guards time to rally. Corinna calls for medical help while Arimanno holds Adria’s hand. The sword wound proves fatal.",
+          "refs": [7]
+        },
+        {
+          "id": "ripoli/brothers",
+          "place": "Ripoli brothers",
+          "label": "Another heir",
+          "locator": "Chapter XI · the three brothers in the courtyard",
+          "note": "The two elder sons fall in the first rush. The third, a year older than Adria, is carried upstairs alive. His eventual rule sustains the dynasty.",
+          "refs": [7]
+        }
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "The younger Sardi",
+      "time": "Chapters IX, XI, XIII, XVI and XVII",
+      "note": "What Jelena asks of her former patient draws a reluctant heir into his family’s affairs.",
+      "stops": ["Jelena", "Antenami", "Piero Sardi", "Antenami", "Versano", "Antenami"],
+      "visits": [
+        {
+          "id": "bank/recovery",
+          "place": "Jelena",
+          "label": "A note at parting",
+          "locator": "Chapter IX · Antenami wakes to her absence",
+          "note": "The healer leaves instructions and goes. Antenami resists the urge to go after her. His brother will eventually concede he has changed.",
+          "refs": [7]
+        },
+        {
+          "id": "bank/letters",
+          "place": "Antenami",
+          "label": "Two letters from Dondi",
+          "locator": "Chapter XI · the moneylender’s delivery",
+          "note": "One letter is for him. He takes charge of forwarding the other to Macera. His own family’s army threatens the town where Jelena is living.",
+          "refs": [7]
+        },
+        {
+          "id": "bank/papers",
+          "place": "Piero Sardi",
+          "label": "At his father’s desk",
+          "locator": "Chapter XI · the papers concerning the campaign",
+          "note": "His father lets him read the instructions for Boriforte. Antenami takes an interest in accompanying the guns.",
+          "refs": [7]
+        },
+        {
+          "id": "bank/grain",
+          "place": "Antenami",
+          "label": "An unexpected negotiator",
+          "locator": "Chapter XIII · the bargain outside Dondi",
+          "note": "Eight thousand in gold and twenty wagonloads of grain make it worth the army’s while to leave the town alone.",
+          "refs": [7]
+        },
+        {
+          "id": "bank/argument",
+          "place": "Versano",
+          "label": "The elder brother’s taunt",
+          "locator": "Chapter XVI · the family at work in Firenta",
+          "note": "Versano suggests handing the healer to the clergy. Antenami makes clear how far he would go to protect her. Piero acknowledges the family’s debt.",
+          "refs": [7]
+        },
+        {
+          "id": "bank/rule",
+          "place": "Antenami",
+          "label": "Firenta in his hands",
+          "locator": "Chapter XVII · Ricci on the road from the funeral",
+          "note": "The duke credits the younger brother with Firenta’s prosperity. The remark establishes who governs by then without describing the transfer of power.",
+          "refs": [7]
+        }
+      ],
+      "refs": [7]
     }
   ],
-  "limits": "Chapter I and the book’s front matter. Units count the heading and dividers in Penguin’s 52-unit excerpt. Named scenes follow the longer Penguin preview on Everand through Danio’s account of the school garden and the false name. The preview breaks off before we learn how Adria gets down."
+  "limits": "The numbered units include the heading and dividers in Penguin’s Chapter I excerpt. The longer English preview reaches the school garden. Later episodes follow a transcription of N. Kh. Ibragimova’s Russian translation, checked against the overlapping opening and English map and cast. Chapter references identify scenes in that translation. Kay’s account of Danica and Leonora gives the English form of the name translated as Элеонора."
 }

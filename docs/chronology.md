@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 6,100 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 6,184 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1289 connections, including 227 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1297 connections, including 230 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -66,7 +66,7 @@ The reader’s **Links** view lets you inspect 1289 connections, including 227 j
 | [Mason & Dixon](#mason-dixon) | warp · dilation | 3 parts | 35 | 4 |
 | [Vineland](#vineland) | chronicle | 1 book | 32 | 6 |
 | [Inherent Vice](#inherent-vice) | clock | 1 book | 36 | 6 |
-| [A Brightness Long Ago](#a-brightness-long-ago) | warp · narrative | 1 book | 36 | 6 |
+| [A Brightness Long Ago](#a-brightness-long-ago) | warp · narrative | 1 book | 120 | 14 |
 | [A Song for Arbonne](#a-song-for-arbonne) | warp · narrative | 1 book | 85 | 9 |
 | [All the Seas of the World](#all-the-seas-of-the-world) | warp · narrative | 1 book | 91 | 12 |
 | [Anabasis](#anabasis) | chronicle | 1 book | 25 | 4 |
@@ -669,13 +669,13 @@ In chapter 11 a few days of repairs would have to cover nearly three weeks. Chap
 <a id="a-brightness-long-ago"></a>
 ## [A Brightness Long Ago](../data/a-brightness-long-ago-timeline/geography.json)
 
-The opening tells us of Uberto’s death before the wine errand. The interview recalls her move to the farm four months earlier. The later garden scene is set a little over a year before the arrival.
+The telling separates the day of an event from the day its news arrives. The autumn killing precedes the spring race by half a year. A further year separates the race from the preparations for war.
 
-At the deepest return to school, look for Adria’s name. The next return takes us to the false name at the door.
+The man who finds Adria on a landing returns by ship to the same coast as Seressa’s envoy. Look for the difference between Danio’s departure and his hearing of Adria’s death.
 
-Heights are ranks. An equal height can mark either a shared instant or a broad period. The farm and service belong to the preparations, with no exact order between them. Guarino’s memorial belongs to Danio’s present.
+Heights rank scenes. A shared height can mark a broad interval. The revolt and military campaigns overlap only approximately. Sarantium falls weeks before the bells interrupt the challenge. The last audience and the council at night are twenty-five years apart.
 
-[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780451472991>) · [Source 2](<https://www.everand.com/book/769201134/A-Brightness-Long-Ago>)
+[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780451472991>) · [Source 2](<https://www.everand.com/book/769201134/A-Brightness-Long-Ago>) · [Source 8](<Guy Gavriel Kay, Блеск минувших дней (A Brightness Long Ago), trans. N. Kh. Ibragimova, AST, 2021, ISBN 978-5-17-135648-4, Chapters I–XVII>)
 
 <a id="a-song-for-arbonne"></a>
 ## [A Song for Arbonne](../data/a-song-for-arbonne-timeline/geography.json)

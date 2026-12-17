@@ -7,7 +7,9 @@
     "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=16",
     "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=17",
     "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=12",
-    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=13"
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=13",
+    "Guy Gavriel Kay, Блеск минувших дней (A Brightness Long Ago), trans. N. Kh. Ibragimova, AST, 2021, ISBN 978-5-17-135648-4, Chapters I–XVII",
+    "https://brightweavings.com/danica-and-leonora/"
   ],
   "routes": [
     {
@@ -702,7 +704,759 @@
         }
       ],
       "refs": [1]
+    },
+    {
+      "name": "How Danio finds her",
+      "time": "Chapters I–II",
+      "note": "The rope diverts Morani. The blood gives Danio a way to follow. Switch to the small night scene at the low gate.",
+      "stops": [
+        "Morani’s post", "Count’s door", "Shutters", "Inner door", "Lion panel", "Hidden stair", "Low gate",
+        "Olive grove", "Jelena’s house"
+      ],
+      "visits": [
+        {
+          "id": "escape/recital",
+          "place": "Morani’s post",
+          "label": "A poem and a cry",
+          "locator": "Chapter I · the chest by the wall",
+          "note": "The steward listens to Danio read while sounds of the struggle carry through the wall.",
+          "refs": [7],
+          "links": [
+            { "label": "A poem and a cry", "hash": "#a-brightness-long-ago-timeline?event=poem" }
+          ]
+        },
+        {
+          "id": "escape/silence",
+          "place": "Count’s door",
+          "label": "Two calls unanswered",
+          "locator": "Chapter I · Morani opens the door",
+          "note": "When the count fails to answer the steward on his second attempt, the two men go in together.",
+          "refs": [7],
+          "links": [
+            { "label": "Two calls unanswered", "hash": "#a-brightness-long-ago-timeline?event=answer" }
+          ]
+        },
+        {
+          "id": "escape/decoy",
+          "place": "Shutters",
+          "label": "Guards in the square",
+          "locator": "Chapter I · Morani at the open window",
+          "note": "Morani believes the killer is below them and shouts to the guards. The unseen exit is in the other direction.",
+          "refs": [7],
+          "links": [
+            { "label": "Guards in the square", "hash": "#a-brightness-long-ago-timeline?event=alarm" }
+          ]
+        },
+        {
+          "id": "escape/floor",
+          "place": "Inner door",
+          "label": "Blood on the floor",
+          "locator": "Chapter I · three drops near the door",
+          "note": "Danio wipes away the drops while Morani is turned away. More traces through the next rooms mark where the wounded woman went.",
+          "refs": [7],
+          "links": [
+            { "label": "Blood on the floor", "hash": "#a-brightness-long-ago-timeline?event=trail" }
+          ]
+        },
+        {
+          "id": "escape/panel",
+          "place": "Lion panel",
+          "label": "A wall by the fire",
+          "locator": "Chapter I · what Danio learned in Avegna",
+          "note": "At the end of the trail he draws on his explorations of the palace where he went to school. A bare wall need not be a dead end.",
+          "refs": [7]
+        },
+        {
+          "id": "escape/meeting",
+          "place": "Hidden stair",
+          "label": "Another lamp",
+          "locator": "Chapter I · the landing one level down",
+          "note": "His own lamp shows Adria sitting beside hers, now dark. She remembers seeing him. He gets her to put away the dagger and helps her to stand.",
+          "refs": [7],
+          "links": [
+            { "label": "Another lamp", "hash": "#a-brightness-long-ago-timeline?event=reply" }
+          ]
+        },
+        {
+          "id": "escape/exit",
+          "place": "Low gate",
+          "label": "A stranger at her side",
+          "locator": "Chapter II · Coppo remembers the exit",
+          "note": "Coppo has been told to expect one person at the little gate screened by hawthorn. Then he sees why the other person is there.",
+          "refs": [7],
+          "links": [
+            { "label": "A stranger at her side", "hash": "#a-brightness-long-ago-timeline?event=gate" }
+          ]
+        },
+        {
+          "id": "escape/pause",
+          "place": "Olive grove",
+          "label": "A dangerous halt",
+          "locator": "Chapter II · Coppo checks her leg",
+          "note": "After they turn north and then west along a river, Adria nearly falls out of the saddle. Even in the dark Coppo can tell how much blood she has lost.",
+          "refs": [7],
+          "links": [
+            { "label": "A dangerous halt", "hash": "#a-brightness-long-ago-timeline?event=grove" }
+          ]
+        },
+        {
+          "id": "escape/help",
+          "place": "Jelena’s house",
+          "label": "Off the main roads",
+          "locator": "Chapter II · the woman in the village",
+          "note": "Leone knows of a healer on the way. The riders avoid easy roads in daylight, fearing discovery. Jelena suspects that the patient and her three companions are hiding their names.",
+          "refs": [7],
+          "links": [
+            { "label": "Off the main roads", "hash": "#a-brightness-long-ago-timeline?event=treatment" }
+          ]
+        }
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "A way back into the palace",
+      "time": "Chapter IV",
+      "note": "Danio wants to help the steward. On a later night he uses his knowledge of the palace to avenge him.",
+      "stops": [
+        "Low gate", "Hidden stair", "Back stair", "Count’s door", "Carpet", "City square", "Hidden stair",
+        "Low gate"
+      ],
+      "visits": [
+        {
+          "id": "return/hooves",
+          "place": "Low gate",
+          "label": "The horses fade",
+          "locator": "Chapter IV · after the riders leave",
+          "note": "Adria has offered him a place with the riders. Danio stays. He remembers leaving his lamp on the lowest step.",
+          "refs": [7],
+          "links": [
+            { "label": "The horses fade", "hash": "#a-brightness-long-ago-timeline?event=back" }
+          ]
+        },
+        {
+          "id": "return/turn",
+          "place": "Hidden stair",
+          "label": "One level up",
+          "locator": "Chapter IV · the panel into the dining room",
+          "note": "The way back is shorter. He leaves the hidden passage at the level of the servants’ quarters and crosses an empty common dining room.",
+          "refs": [7]
+        },
+        {
+          "id": "return/room",
+          "place": "Back stair",
+          "label": "Two left turns",
+          "locator": "Chapter IV · the shared sleeping room",
+          "note": "Two left turns bring him to his own quarters. Soon he is on the stair where he fetched the wine, among frightened people going both ways.",
+          "refs": [7]
+        },
+        {
+          "id": "return/count",
+          "place": "Count’s door",
+          "label": "A crowd outside",
+          "locator": "Chapter IV · Danio returns as if summoned",
+          "note": "He makes his way through the people on the landing. Morani is inside the room with the chancellor and the merchant party.",
+          "refs": [7]
+        },
+        {
+          "id": "return/sword",
+          "place": "Carpet",
+          "label": "A sword drawn",
+          "locator": "Chapter IV · the argument with Opicino Valeri",
+          "note": "In the room where the count died, the merchant threatens Morani. Danio intervenes with his dagger.",
+          "refs": [7],
+          "links": [
+            { "label": "A sword drawn", "hash": "#a-brightness-long-ago-timeline?event=merchant" }
+          ]
+        },
+        {
+          "id": "return/crowd",
+          "place": "City square",
+          "label": "Looking down",
+          "locator": "Chapter IV · the crowd two days later",
+          "note": "Danio watches the steward die from an upper palace window. He gives no location for that window within the palace.",
+          "refs": [7],
+          "links": [
+            { "label": "Looking down", "hash": "#a-brightness-long-ago-timeline?event=crowd" }
+          ]
+        },
+        {
+          "id": "return/revenge",
+          "place": "Hidden stair",
+          "label": "A horse waiting",
+          "locator": "Chapter IV · the escape after killing Novarro",
+          "note": "Six months later he uses the hidden stair again, this time to leave the palace after avenging the steward.",
+          "refs": [7],
+          "links": [
+            { "label": "A horse waiting", "hash": "#a-brightness-long-ago-timeline?event=novarro" }
+          ]
+        },
+        {
+          "id": "return/horse",
+          "place": "Low gate",
+          "label": "A prepared departure",
+          "locator": "Chapter IV · the door he used with Adria",
+          "note": "Danio lets himself out at the foot of the stairs. This escape has been planned down to the horse outside.",
+          "refs": [7]
+        }
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "The road to the race",
+      "time": "Chapters IV–X",
+      "note": "A detour on the way home leads to a contest for a horse, an offer of employment and a second meeting with Adria.",
+      "stops": ["Mylasia", "Lone tree", "River road", "Bischio", "Roadside inn", "Bischio", "Avegna", "Seressa"],
+      "visits": [
+        {
+          "id": "spring/away",
+          "place": "Mylasia",
+          "label": "A stolen stake",
+          "locator": "Chapter V · the departure under both moons",
+          "note": "Danio buys a horse with money taken when the palace was looted. Instead of making straight for home, he heads for the spring race.",
+          "refs": [7],
+          "links": [
+            { "label": "A stolen stake", "hash": "#a-brightness-long-ago-timeline?event=detour" }
+          ]
+        },
+        {
+          "id": "spring/race",
+          "place": "Lone tree",
+          "label": "The race uphill",
+          "locator": "Chapter V · the wager with Collucio",
+          "note": "Danio catches up with Teobaldo’s party. A soldier wants his horse. The contest takes them around a pine at the top of a hill and back to the road.",
+          "refs": [7],
+          "links": [
+            { "label": "The race uphill", "hash": "#a-brightness-long-ago-timeline?event=challenge" }
+          ]
+        },
+        {
+          "id": "spring/cleric",
+          "place": "River road",
+          "label": "An obstacle in yellow",
+          "locator": "Chapter IV · Nardo’s challenge",
+          "note": "The cleric stands in the way. Danio points out that the road is wide enough for the riders to pass on either side. Teobaldo gives him one column.",
+          "refs": [7],
+          "links": [
+            { "label": "An obstacle in yellow", "hash": "#a-brightness-long-ago-timeline?event=road" }
+          ]
+        },
+        {
+          "id": "spring/blessing",
+          "place": "Bischio",
+          "label": "A rider in the sanctuary",
+          "locator": "Chapter VI · the horse brought for a blessing",
+          "note": "The day before the race Danio goes to pray. He recognizes the rider and faces another decision about whether to speak.",
+          "refs": [7],
+          "links": [
+            { "label": "A rider in the sanctuary", "hash": "#a-brightness-long-ago-timeline?event=blessing" }
+          ]
+        },
+        {
+          "id": "spring/inn",
+          "place": "Roadside inn",
+          "label": "Out by the north road",
+          "locator": "Chapter VIII · Danio follows the rider",
+          "note": "After finishing behind a riderless horse, Adria slips out by a balcony. Danio follows her out of the city and finds the inn where she has a room.",
+          "refs": [7],
+          "links": [
+            { "label": "Out by the north road", "hash": "#a-brightness-long-ago-timeline?event=knock" }
+          ]
+        },
+        {
+          "id": "spring/refusal",
+          "place": "Bischio",
+          "label": "A tutor’s answer",
+          "locator": "Chapter IX · the late return to Teobaldo",
+          "note": "Back at his lodgings, Danio declines to teach the two younger boys in Remigio. In the morning he leaves alone.",
+          "refs": [7],
+          "links": [
+            { "label": "A tutor’s answer", "hash": "#a-brightness-long-ago-timeline?event=teacher" }
+          ]
+        },
+        {
+          "id": "spring/teacher",
+          "place": "Avegna",
+          "label": "The visit homeward",
+          "locator": "Chapter X · Guarino’s advice about the election",
+          "note": "Danio tells Guarino about Morani and his family. He keeps Adria’s part in both Mylasia and Bischio to himself.",
+          "refs": [7]
+        },
+        {
+          "id": "spring/shop",
+          "place": "Seressa",
+          "label": "Knocking through",
+          "locator": "Chapter X · the booksellers expand",
+          "note": "He buys a half share from Alviso. The cousins break through the wall to the neighbouring shop. Danio keeps some of its stock to sell with the books.",
+          "refs": [7],
+          "links": [
+            { "label": "Knocking through", "hash": "#a-brightness-long-ago-timeline?event=books" }
+          ]
+        }
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "Where Jelena can practise",
+      "time": "Chapters II–XVI",
+      "note": "The towns mark stages or the nearest named centres. Jelena’s practice often lies beyond their walls. No city is assigned to her landing in Sauradia.",
+      "stops": [
+        "Varena", "Avegna", "Acorsi", "Remigio", "Jelena’s house", "Roadside inn", "Dondi", "Firenta", "Varena",
+        "Sauradian village"
+      ],
+      "visits": [
+        {
+          "id": "remedy/property",
+          "place": "Varena",
+          "label": "The family house",
+          "locator": "Chapter II · the house on the Varena road",
+          "note": "Money from her father lets Jelena leave the farm and orchard to her brothers. She remembers the old mosaics and the walks with her grandfather.",
+          "refs": [7]
+        },
+        {
+          "id": "remedy/first",
+          "place": "Avegna",
+          "label": "Beyond the walls",
+          "locator": "Chapter II · an early home near Avegna",
+          "note": "She first lives near Avegna, wary of the clergy in Firenta. The account locates her in the vicinity without naming a village.",
+          "refs": [7]
+        },
+        {
+          "id": "remedy/acorsi",
+          "place": "Acorsi",
+          "label": "Two years nearby",
+          "locator": "Chapter II · the neighbourhood of Acorsi",
+          "note": "Her next home lies near Folco’s city. The difference between his military reputation and the local treatment of religious belief matters to her.",
+          "refs": [7]
+        },
+        {
+          "id": "remedy/south",
+          "place": "Remigio",
+          "label": "A patient other doctors fear",
+          "locator": "Chapter II · the settlement near Remigio",
+          "note": "She goes south for a woman she loves and cannot save. She later treats a cleric wounded by Teobaldo, despite the danger of offending him.",
+          "refs": [7]
+        },
+        {
+          "id": "remedy/village",
+          "place": "Jelena’s house",
+          "label": "A house left vacant",
+          "locator": "Chapter II · leaving the pilgrims",
+          "note": "She goes north with pilgrims, leaves them early and settles in a village near Mylasia. The arrival of a wounded rider brings both commanders to her door.",
+          "refs": [7],
+          "links": [
+            { "label": "A house left vacant", "hash": "#a-brightness-long-ago-timeline?event=intruder" }
+          ]
+        },
+        {
+          "id": "remedy/arrows",
+          "place": "Roadside inn",
+          "label": "Two arrows",
+          "locator": "Chapter IX · the inn near Bischio",
+          "note": "Jelena is now practising near the city of the race. When Arimanno’s men shoot Antenami at Adria’s door, Folco sends for her.",
+          "refs": [7],
+          "links": [
+            { "label": "Two arrows", "hash": "#a-brightness-long-ago-timeline?event=patient" }
+          ]
+        },
+        {
+          "id": "remedy/letters",
+          "place": "Dondi",
+          "label": "Inside the walls",
+          "locator": "Chapter XI · the letters sent with the moneylender",
+          "note": "Jelena appeals to her two former patients. The orders governing the soldiers approaching her town interest Antenami for personal reasons.",
+          "refs": [7],
+          "links": [
+            { "label": "Inside the walls", "hash": "#a-brightness-long-ago-timeline?event=appeal" }
+          ]
+        },
+        {
+          "id": "remedy/shelter",
+          "place": "Firenta",
+          "label": "Two months",
+          "locator": "Chapter XVI · the house Antenami rents",
+          "note": "A town she once avoided offers a temporary refuge. When she is ready to leave, Antenami provides an escort for the dangerous roads.",
+          "refs": [7]
+        },
+        {
+          "id": "remedy/mosaic",
+          "place": "Varena",
+          "label": "The room with the birds",
+          "locator": "Chapter XVI · the return to the family house",
+          "note": "For two years she works from the room with the mosaic birds. Then she leaves for the coast and crosses the sea.",
+          "refs": [7]
+        },
+        {
+          "id": "remedy/east",
+          "place": "Sauradian village",
+          "label": "Beyond a sanctuary",
+          "locator": "Chapter XVI · the dog and the invitation",
+          "note": "Jelena considers work in Dubrava but chooses the inland road. A woman offers soup in the village where she will stay for the rest of her life.",
+          "refs": [7],
+          "links": [
+            { "label": "Beyond a sanctuary", "hash": "#a-brightness-long-ago-timeline?event=crossing" }
+          ]
+        }
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "Along the coast for Seressa",
+      "time": "Chapters X, XIV–XVII",
+      "note": "The ship travels from harbour to harbour. At Remigio the money travelling south matters more than the dues Danio is to collect.",
+      "stops": ["Seressa", "Mylasia", "Remigio", "Lone tree", "River road", "Ford", "Field", "Sanctuary", "Remigio"],
+      "visits": [
+        {
+          "id": "embassy/council",
+          "place": "Seressa",
+          "label": "A new officer",
+          "locator": "Chapter X · Ricci’s interview and the departure",
+          "note": "Danio sails with Brunetto, the guard who was with him when the archer on the roof missed. His commission covers the annual payment owed by Remigio.",
+          "refs": [7],
+          "links": [
+            { "label": "A new officer", "hash": "#a-brightness-long-ago-timeline?event=envoy" }
+          ]
+        },
+        {
+          "id": "embassy/anchor",
+          "place": "Mylasia",
+          "label": "One night at anchor",
+          "locator": "Chapter XIV · the harbour under the white moon",
+          "note": "Their ship enters harbour at night for safety. From the bay Danio sees the palace lights. Another official will collect the payment from this city.",
+          "refs": [7]
+        },
+        {
+          "id": "embassy/harbour",
+          "place": "Remigio",
+          "label": "The dome above the sea",
+          "locator": "Chapter XIV · the landfall with an east wind",
+          "note": "They see the sanctuary dome before the audience. Gherardo examines the financial papers. Teobaldo insists that Danio accompany him west.",
+          "refs": [7],
+          "links": [
+            { "label": "The dome above the sea", "hash": "#a-brightness-long-ago-timeline?event=finance" }
+          ]
+        },
+        {
+          "id": "embassy/tree",
+          "place": "Lone tree",
+          "label": "A landmark from last spring",
+          "locator": "Chapter XV · the hill on the road west",
+          "note": "The tree he rode around for his horse helps Danio recognize the ground on which Teobaldo has chosen to meet Folco.",
+          "refs": [7]
+        },
+        {
+          "id": "embassy/river",
+          "place": "River road",
+          "label": "The bank",
+          "locator": "Chapter XV · the scout returns",
+          "note": "The river runs on the right as they ride. Beyond the low fields the land rises towards the wood. A scout reports Folco ahead.",
+          "refs": [7]
+        },
+        {
+          "id": "embassy/ford",
+          "place": "Ford",
+          "label": "The guns stay behind",
+          "locator": "Chapter XV · the crossing west of the religious house",
+          "note": "After riding a little farther west they ford the narrow river. The artillery stays back. The drawing follows Danio’s crossing without assigning every unit to a bank.",
+          "refs": [7],
+          "links": [
+            { "label": "The guns stay behind", "hash": "#a-brightness-long-ago-timeline?event=ford" }
+          ]
+        },
+        {
+          "id": "embassy/meeting",
+          "place": "Field",
+          "label": "Two small parties",
+          "locator": "Chapter XV · the meeting near the river",
+          "note": "The armies wait. Teobaldo makes Danio’s role plain to Folco. Neither the money nor the identity of those supplying it surprises his adversary.",
+          "refs": [7],
+          "links": [
+            { "label": "Two small parties", "hash": "#a-brightness-long-ago-timeline?event=meeting" }
+          ]
+        },
+        {
+          "id": "embassy/bells",
+          "place": "Sanctuary",
+          "label": "After the bells",
+          "locator": "Chapter XV · prayer and the two deaths",
+          "note": "The commanders pray for the fallen city and for Trussio. Outside the sanctuary Aldo kills Teobaldo and Folco kills Aldo.",
+          "refs": [7],
+          "links": [
+            { "label": "After the bells", "hash": "#a-brightness-long-ago-timeline?event=dagger" }
+          ]
+        },
+        {
+          "id": "embassy/widow",
+          "place": "Remigio",
+          "label": "Before the army",
+          "locator": "Chapter XVII · the second audience",
+          "note": "Danio leaves Brunetto outside and rides into the city alone. He reaches the widow and her brother-in-law with Folco’s written guarantee ahead of the returning army.",
+          "refs": [7],
+          "links": [
+            { "label": "Before the army", "hash": "#a-brightness-long-ago-timeline?event=protection" }
+          ]
+        }
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "Two armies meant for Bischio",
+      "time": "Chapters XI–XVI",
+      "note": "Read the two commands separately. Folco has a debt to collect before he can turn west. The guns from Firenta approach from the north.",
+      "stops": ["Avegna", "Rosso", "Field", "Firenta", "South road", "Dondi", "Bischio"],
+      "visits": [
+        {
+          "id": "siege/contract",
+          "place": "Avegna",
+          "label": "A quarter in arrears",
+          "locator": "Chapter XII · the brothers’ contract",
+          "note": "The rulers of Avegna want their protection money from Rosso. Their preferred commander must soon move west under another contract.",
+          "refs": [7],
+          "links": [
+            { "label": "A quarter in arrears", "hash": "#a-brightness-long-ago-timeline?event=arrears" }
+          ]
+        },
+        {
+          "id": "siege/bolt",
+          "place": "Rosso",
+          "label": "An archer’s life",
+          "locator": "Chapter XII · the price of the shot from the wall",
+          "note": "A bolt misses. Folco demands the archer as well as the payment. At his camp he learns of the fatal uprising in Macera.",
+          "refs": [7],
+          "links": [
+            { "label": "An archer’s life", "hash": "#a-brightness-long-ago-timeline?event=wall" }
+          ]
+        },
+        {
+          "id": "siege/force",
+          "place": "Field",
+          "label": "Troops between wood and river",
+          "locator": "Chapter XV · after the short Rosso campaign",
+          "note": "Aldo remembers the years beside his commander as they move west. When the two armies come in sight, their leaders arrange to meet.",
+          "refs": [7]
+        },
+        {
+          "id": "siege/guns",
+          "place": "Firenta",
+          "label": "Another command",
+          "locator": "Chapter XI · Boriforte’s written orders",
+          "note": "The artillery travels separately. The general’s instructions to avoid plundering the towns look reassuring to Antenami until he speaks to Boriforte.",
+          "refs": [7],
+          "links": [
+            { "label": "Another command", "hash": "#a-brightness-long-ago-timeline?event=orders" }
+          ]
+        },
+        {
+          "id": "siege/fork",
+          "place": "South road",
+          "label": "The western turning",
+          "locator": "Chapter XIII · the road to Dondi",
+          "note": "Boriforte’s column reaches the fork after a difficult day moving the guns. A smaller road runs west to the nearby town.",
+          "refs": [7]
+        },
+        {
+          "id": "siege/gates",
+          "place": "Dondi",
+          "label": "The east gate",
+          "locator": "Chapter XIII · Jelena is called to the gate",
+          "note": "Antenami arrives ahead of the main force to negotiate. Dondi will provide gold and grain without letting the army in.",
+          "refs": [7],
+          "links": [
+            { "label": "The east gate", "hash": "#a-brightness-long-ago-timeline?event=terms" }
+          ]
+        },
+        {
+          "id": "siege/bells",
+          "place": "Bischio",
+          "label": "Bells from the south",
+          "locator": "Chapter XVI · Boriforte opens Folco’s message",
+          "note": "South of Dondi the officers hear the bells from Bischio. Folco is withdrawing for the year. No assault follows.",
+          "refs": [7],
+          "links": [
+            { "label": "Bells from the south", "hash": "#a-brightness-long-ago-timeline?event=withdrawal" }
+          ]
+        }
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "From the road to the breach",
+      "time": "Chapters IV and XV",
+      "note": "Nardo’s encounter with the father leads to a search for the son. The eastern inset follows the route on the book’s second map leaf.",
+      "stops": ["River road", "Sanctuary", "Mylasia", "Megarium", "Sarantium"],
+      "visits": [
+        {
+          "id": "cleric/challenge",
+          "place": "River road",
+          "label": "The man with a basket",
+          "locator": "Chapter IV · Nardo in the way of the riders",
+          "note": "Teobaldo tells the cleric that his son may already be on the walls of Sarantium. Once the riders pass, Nardo thinks about what he himself might do.",
+          "refs": [7],
+          "links": [
+            { "label": "The man with a basket", "hash": "#a-brightness-long-ago-timeline?event=road" }
+          ]
+        },
+        {
+          "id": "cleric/leave",
+          "place": "Sanctuary",
+          "label": "Permission to go",
+          "locator": "Chapter IV · the superior gives his blessing",
+          "note": "The young cleric obtains his superior’s blessing to go east. Much later the news of his fate reaches this same house.",
+          "refs": [7]
+        },
+        {
+          "id": "cleric/free",
+          "place": "Mylasia",
+          "label": "A free passage",
+          "locator": "Chapter IV · Nardo boards ship",
+          "note": "As a member of the clergy he can take ship without paying a fare. He crosses the narrow sea.",
+          "refs": [7]
+        },
+        {
+          "id": "cleric/party",
+          "place": "Megarium",
+          "label": "An overland party",
+          "locator": "Chapter IV · the crossing to the east",
+          "note": "Nardo joins travellers going overland from Megarium. The book identifies the departure point on land without giving the precise place he disembarked.",
+          "refs": [7]
+        },
+        {
+          "id": "cleric/walls",
+          "place": "Sarantium",
+          "label": "The last morning",
+          "locator": "Chapter XV · the defenders at the breach",
+          "note": "Nardo has found Trussio. The two face the assault side by side. The picture follows the connection printed on the map. No intermediate halt is named.",
+          "refs": [7],
+          "links": [
+            { "label": "The last morning", "hash": "#a-brightness-long-ago-timeline?event=breach" }
+          ]
+        }
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "Letters, messengers and news",
+      "time": "Chapters VIII and X–XVII",
+      "note": "Follow what people learn at each destination. The house near Rhodias and the mission to Dubrava are plans at the moment they are reported.",
+      "stops": [
+        "Avegna", "Roadside inn", "Macera", "Seressa", "Macera", "Rhodias", "Macera", "Rosso", "Remigio", "Seressa",
+        "Dubrava"
+      ],
+      "visits": [
+        {
+          "id": "dispatch/name",
+          "place": "Avegna",
+          "label": "A question for Guarino",
+          "locator": "Chapter VIII · the winter letter recalled at the inn",
+          "note": "Adria writes to the school to find the name of the young man who helped her out of Mylasia. Guarino supplies it.",
+          "refs": [7]
+        },
+        {
+          "id": "dispatch/reply",
+          "place": "Roadside inn",
+          "label": "The answer made known",
+          "locator": "Chapter VIII · Adria greets Danio by name",
+          "note": "He thought his name was still unknown to her. For the first time he hears it from the woman he recognized twice.",
+          "refs": [7],
+          "links": [
+            { "label": "The answer made known", "hash": "#a-brightness-long-ago-timeline?event=knock" }
+          ]
+        },
+        {
+          "id": "dispatch/home",
+          "place": "Macera",
+          "label": "A new courier",
+          "locator": "Chapter X · the fourth letter in spring",
+          "note": "Three letters for the bookseller have gone unanswered. Adria entrusts the fourth to her own servant. Her father’s men follow.",
+          "refs": [7],
+          "links": [
+            { "label": "A new courier", "hash": "#a-brightness-long-ago-timeline?event=letter" }
+          ]
+        },
+        {
+          "id": "dispatch/bolt",
+          "place": "Seressa",
+          "label": "The duke’s men",
+          "locator": "Chapter X · the doorway and the roof",
+          "note": "The order for a book reaches Danio. A crossbow bolt hits his door frame as he is about to set out with the guard for his interview.",
+          "refs": [7],
+          "links": [
+            { "label": "The duke’s men", "hash": "#a-brightness-long-ago-timeline?event=bolt" }
+          ]
+        },
+        {
+          "id": "dispatch/orders",
+          "place": "Macera",
+          "label": "Ricci answers",
+          "locator": "Chapter XI · the return of two guards",
+          "note": "The men return maimed and with a letter for Arimanno. Adria now has cause to confront her father about the shooting in Seressa.",
+          "refs": [7],
+          "links": [
+            { "label": "Ricci answers", "hash": "#a-brightness-long-ago-timeline?event=garden-talk" }
+          ]
+        },
+        {
+          "id": "dispatch/plan",
+          "place": "Rhodias",
+          "label": "A house of the Daughters",
+          "locator": "Chapter XI · the second order for a book",
+          "note": "Adria names a religious house near Rhodias in a letter intended for Danio. She has chosen where to go.",
+          "refs": [7]
+        },
+        {
+          "id": "dispatch/alarm",
+          "place": "Macera",
+          "label": "An open gate",
+          "locator": "Chapter XI · the palace roof at night",
+          "note": "That night Adria sees torches and an open gate. Her warning saves the palace. She and two brothers die in the fighting.",
+          "refs": [7],
+          "links": [
+            { "label": "An open gate", "hash": "#a-brightness-long-ago-timeline?event=loss" }
+          ]
+        },
+        {
+          "id": "dispatch/report",
+          "place": "Rosso",
+          "label": "Two exhausted horses",
+          "locator": "Chapter XII · the arrival in camp",
+          "note": "Two men are waiting for Folco as he comes back from the walls. The loss of his niece reaches him in the midst of collecting Avegna’s money.",
+          "refs": [7]
+        },
+        {
+          "id": "dispatch/envoy",
+          "place": "Remigio",
+          "label": "At a table with two lamps",
+          "locator": "Chapter XIV · the news after the agreement",
+          "note": "Teobaldo asks Danio to sit. Only now does the envoy learn what has happened to Adria in Macera.",
+          "refs": [7],
+          "links": [
+            { "label": "At a table with two lamps", "hash": "#a-brightness-long-ago-timeline?event=grief" }
+          ]
+        },
+        {
+          "id": "dispatch/council",
+          "place": "Seressa",
+          "label": "A familiar choice",
+          "locator": "Chapter XVII · the woman leaving by the side door",
+          "note": "Twenty-five years later another woman refuses the life chosen for her. Danio, now a councillor, remembers Adria while waiting for the next visitor.",
+          "refs": [7],
+          "links": [
+            { "label": "A familiar choice", "hash": "#a-brightness-long-ago-timeline?event=council" }
+          ]
+        },
+        {
+          "id": "dispatch/mission",
+          "place": "Dubrava",
+          "label": "A destination across the sea",
+          "locator": "Chapter XVII · the assignment Danio recalls",
+          "note": "Leonora Valeri has accepted a mission to Dubrava. Danio knows her father. Her grandfather was the merchant he killed in Mylasia.",
+          "refs": [7, 8],
+          "links": [
+            { "label": "A destination across the sea", "hash": "#a-brightness-long-ago-timeline?event=mission" }
+          ]
+        }
+      ],
+      "refs": [7, 8]
     }
   ],
-  "limits": "Chapter I and the book’s front matter. Units count the heading and dividers in Penguin’s 52-unit excerpt. Named scenes follow the longer Penguin preview on Everand through Danio’s account of the school garden and the false name. The preview breaks off before we learn how Adria gets down."
+  "limits": "The numbered units include the heading and dividers in Penguin’s Chapter I excerpt. The longer English preview reaches the school garden. Later episodes follow a transcription of N. Kh. Ibragimova’s Russian translation, checked against the overlapping opening and English map and cast. Chapter references identify scenes in that translation. Kay’s account of Danica and Leonora gives the English form of the name translated as Элеонора."
 }
