@@ -8,16 +8,18 @@
   "calendar": "Near-future Cuba and the late 17th century",
   "sources": [
     "https://en.wikipedia.org/wiki/Pirate_Freedom",
-    "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=PirateFreedom.PirateFreedom",
+    "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=WolfeWiki.PirateFreedom",
     "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=PirateFreedom.GoodbyeOldBuddy",
-    "https://www.sf-encyclopedia.com/entry/wolfe_gene",
-    "https://fantasyliterature.com/reviews/pirate-freedom-unique-thought-provoking-elegant/",
+    "https://sf-encyclopedia.com/entry/wolfe_gene",
+    "https://fantasyliterature.com/reviews/pirate-freedom/",
     "https://ilcontastorie.net/2021/02/10/pirate-freedom-un-mix-di-salgari-e-joyce/",
     "https://us.macmillan.com/books/9781429925228/piratefreedom/",
     "https://books.google.com/books?id=ww2f-OkNGdwC",
     "https://urth.darkrealm.vip/thread/urth/5248",
     "https://www.sffworld.com/forum/threads/gene-wolfe.3126/page-8",
-    "https://podcastrex.com/shows/alzabo-soup/chapter-7-gene-wolfes-pirate-freedom"
+    "https://podcastrex.com/shows/alzabo-soup/chapter-7-gene-wolfes-pirate-freedom",
+    "https://books.google.com/books?id=H9XILwIl01EC&pg=PA310&vq=Ignacio",
+    "https://books.google.com/books?id=H9XILwIl01EC&pg=PA311&vq=Ignacio"
   ],
   "note": "Morgan’s sack of Panama in 1671 and the Port Royal earthquake in 1692 bracket most of the Caribbean story. The sequence follows Chris’s account. The precise years of arrival and departure remain uncertain.",
   "scale": {
@@ -76,7 +78,7 @@
     "loops": [
       {
         "id": "ignacio-mobius-loop",
-        "label": "Ignacio Möbius Bootstrap Loop",
+        "label": "The plan to become Ignacio",
         "kind": "bootstrap",
         "closed": true,
         "eventIds": [
@@ -234,7 +236,7 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Chris's Novitiate in Havana",
+      "label": "Chris’s novitiate in Havana",
       "track": "future-era",
       "t0": 14,
       "t1": 86,
@@ -352,6 +354,8 @@
       "locator": "Ch. 1 · The Monastery",
       "refs": [
         0,
+        4,
+        6,
         7
       ],
       "readingOrder": 1,
@@ -377,7 +381,7 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "The novice helps Brother Ignacio. The older man’s identity acquires a second meaning only when the narrator explains his plans.",
+      "note": "Chris herds pigs and weeds the garden with Brother Ignacio. When Chris leaves the monastery, Ignacio walks him to the gate in silence.",
       "tRange": [
         59,
         77
@@ -385,6 +389,7 @@
       "locator": "Ch. 1 · farm work",
       "refs": [
         0,
+        6,
         7
       ],
       "readingOrder": 2,
@@ -640,9 +645,11 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "The crime leads to competing theories about Lesage and Ignacio. The Urth discussion is a reader’s reconsideration of the evidence. Chris’s later plans do not identify the killer.",
+      "note": "Valentin and his dog lie dead in the cave. Readers have suspected both Lesage and Ignacio. In the Urth discussion, Dave Tallman reconsiders his suspicion of Ignacio. Chris’s plans leave the killer’s identity open.",
       "certainty": "disputed",
       "refs": [
+        1,
+        2,
         5,
         8
       ],
@@ -959,11 +966,13 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Chris entrusts Novia to the man he recognizes from the monastery. Only later does he identify that man with himself.",
+      "note": "Chris hires the man he remembers from the monastery to guard Novia. When he introduces them, she remarks on the likeness between Chris and Ignacio. Only later does Chris identify Ignacio with himself.",
       "certainty": "inferred",
       "refs": [
         0,
-        7
+        7,
+        11,
+        12
       ],
       "locator": "Ch. 34 · hiring Ignacio",
       "readingOrder": 22,
@@ -1101,7 +1110,7 @@
       ],
       "narrativeRole": "epilogue",
       "properLabel": "Intended return as Ignacio",
-      "worldLabel": "Closes bootstrap loop to Havana",
+      "worldLabel": "Proposed return to Havana",
       "loopGroups": [
         "ignacio-mobius-loop"
       ]
@@ -1241,9 +1250,11 @@
   "chronology": {
     "basis": "Read in Christopher’s personal order, beginning in the Cuba of his boyhood. The priest writing the confession interrupts this story throughout. Chapter numbers follow the Tor contents.",
     "uncertainty": "References to Panama and Port Royal suggest 1671–1692 for most of the Caribbean action. The changed streets tell Chris he has crossed, but the moment of passage and the identity of Valentin’s killer remain uncertain.",
-    "travel": "The fishermen’s radio marks a return to modern times before the Cuban political change of Chris’s boyhood. Read the links from Miami as his plan to become Ignacio. The account ends before a second voyage can be witnessed.",
+    "travel": "The fishermen’s radio signals that Chris is back in modern times, before the political change of his boyhood. On the Miami flight he explains how he hopes to become Ignacio. His account ends before the plane lands.",
     "refs": [
       0,
+      3,
+      4,
       5,
       7,
       8
@@ -1299,8 +1310,8 @@
     "presets": [
       {
         "id": "pf-ignacio-loop",
-        "label": "Ignacio Möbius Bootstrap Loop",
-        "note": "Isolates the closed self-mentoring circuit connecting novice Chris, Veracruz Ignacio, and the priest on the Miami flight.",
+        "label": "The plan to become Ignacio",
+        "note": "The priest plans to follow his younger self through the monastery gate and guard Novia in Veracruz. He stops writing before he reaches Cuba.",
         "projection": "causal-loop",
         "loopId": "ignacio-mobius-loop",
         "fitAxes": true
@@ -1322,8 +1333,8 @@
       },
       {
         "id": "pf-confession-reading",
-        "label": "Confession Frame & Reading Order",
-        "note": "Follows Father Chris’s manuscript through his priestly digressions and Ch. 34 retrospective plan.",
+        "label": "The order of the confession",
+        "note": "Follow Father Chris’s account as he interrupts the story of his voyages to describe his life as a priest.",
         "projection": "reading",
         "fitAxes": false
       },

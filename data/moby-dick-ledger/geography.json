@@ -3,9 +3,9 @@
   "archetype": "ledger",
   "preferDark": false,
   "kicker": "MYTHOGRAPH · TRANSFER & CONSEQUENCE LEDGER · PLATE I",
-  "subtitle": "Herman Melville (1851) · Nantucket Lays, the Ecuadorian Gold Doubloon & Conditional Multipliers (Chs. 16–135)",
+  "subtitle": "Who gets Ahab’s gold?",
   "edition": "Gutenberg 2701 · Melville Electronic Library",
-  "note": "Double-entry custody and commitment ledger tracing every financial contract, stated valuation, mainmast observation, self-claim, and tenfold multiplier across Moby-Dick—from Peleg and Bildad's Nantucket lays (Chs. 16–18) through Ahab's Quarter-Deck offer (Ch. 36), Ch. 99's reading of the mounted coin, Ch. 133's self-claim and renewed tenfold bounty, to Ch. 135's forfeiture to the Pacific. Enforces the strict accounting invariant that promises, valuations, and multipliers never inflate verified crew payouts.",
+  "note": "Peleg and Bildad promise Ishmael and Queequeg shares of the voyage’s profits, called lays (Chs. 16–18). Ahab nails a gold doubloon to the mainmast (Ch. 36), where the crew study it in Ch. 99. He claims it himself in Ch. 133 but leaves it there. If he sights Moby Dick first on the day of the kill, the men will share ten times its value. The Pequod sinks in Ch. 135 with the coin still aboard.",
   "sources": [
     "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0016",
     "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0018",
@@ -22,15 +22,15 @@
     { "name": "Pequod Crew (Mates & Boats)", "at": [108, 374], "note": "Offerees of the doubloon bounty and tenfold conditional multiplier; zero payout ever settles." },
     { "name": "Mainmast & Pacific Ocean", "at": [108, 414], "major": true, "note": "Physical mount holding the sixteen-dollar gold ounce until ship, oil, and coin sink in Ch. 135." },
     { "name": "Ch. 36 · Doubloon Nailed", "at": [431, 333], "major": true, "note": "Ahab nails one gold coin to the mainmast for whosoever first raises the white-headed whale." },
-    { "name": "Ch. 99 · Mainmast Audit", "at": [634, 252], "note": "Ahab, Starbuck, Stubb, Flask, Queequeg, and Pip read the coin still nailed in custody." },
+    { "name": "Ch. 99 · Reading the coin", "at": [634, 252], "note": "Ahab, Starbuck, Stubb, Flask, Queequeg, and Pip read the coin still nailed in custody." },
     { "name": "Ch. 133 · Self-Claim & 10x Offer", "at": [836, 333], "major": true, "note": "Ahab sights Moby Dick first, claims the coin himself, and proposes tenfold coin value on kill day." }
   ],
   "spec": {
-    "title": "Moby-Dick — The Gold Doubloon & Whale-Oil Lays Ledger",
+    "title": "Moby-Dick — The doubloon and the lays",
     "work": "Moby-Dick",
     "edition": "Gutenberg 2701 (Chs. 16, 18, 36, 99, 133, 135)",
     "opening": "unknown",
-    "colophon": "Opening balances unknown; zero verified crew payouts settle. Stated valuations ($16) and tenfold multipliers remain segregated from custody transfers.",
+    "colophon": "Opening balances are unknown. The crew receives neither the sixteen-dollar coin nor the tenfold reward.",
     "anchors": [
       "data/moby-dick-timeline/geography.json#md-quarter-deck",
       "data/moby-dick-timeline/geography.json#coin",
@@ -38,13 +38,13 @@
       "research/diagrams/grammar-itinerary-ledger.json#resource-ledger"
     ],
     "notes": [
-      "Bildad's proposed 777th lay is rejected. Ishmael agrees to a 300th and Queequeg to a 90th, both payable only on the voyage's return.",
-      "Ahab's Ch. 36 offer, Ch. 99 mainmast sighting, and Ch. 133 self-claim yield zero coin disbursement to the crew.",
-      "The Ch. 133 tenfold pledge states a conditional multiplier on value rather than ten physical coins on board.",
+      "Bildad’s proposed 777th lay is rejected. Ishmael agrees to a 300th and Queequeg to a 90th, both payable only on the voyage’s return.",
+      "The crew can see the coin on the mast in Ch. 99. It stays there even after Ahab claims it in Ch. 133.",
+      "Ahab promises to divide ten times the coin’s value if he sights the whale first on the day of the kill (Ch. 133).",
       "Only the Ch. 135 sinking alters physical custody—forfeiting hull, oil casks, and nailed doubloon to the Pacific."
     ],
     "accounts": [
-      { "id": "peleg-bildad", "name": "Peleg & Bildad", "role": "Nantucket Owners", "color": "#7c4d1a", "note": "Quaker managing owners fixing fractional oil lays on the Pequod's articles." },
+      { "id": "peleg-bildad", "name": "Peleg & Bildad", "role": "Nantucket Owners", "color": "#7c4d1a", "note": "Quaker managing owners fixing fractional oil lays on the Pequod’s articles." },
       { "id": "ishmael", "name": "Ishmael", "role": "Forecastle", "color": "#1f5a7a", "note": "Signs for a 300th lay and describes the mounted doubloon in Ch. 99." },
       { "id": "queequeg", "name": "Queequeg", "role": "Harpooneer", "color": "#6a3a7a", "note": "Signs for a 90th lay in Ch. 18." },
       { "id": "ahab", "name": "Captain Ahab", "role": "Master & Offeror", "color": "#9c2f24", "note": "Offers the Ecuadorian gold ounce, claims it himself on Day 1, and promises a tenfold multiplier." },
@@ -60,7 +60,7 @@
         "actor": "Peleg & Bildad",
         "object": "Ishmael",
         "qualitative": "300th lay agreed",
-        "condition": "Peleg rejects Bildad's proposed 777th lay and grants Ishmael a 300th share of the voyage's net oil.",
+        "condition": "Peleg rejects Bildad’s proposed 777th lay and grants Ishmael a 300th share of the voyage’s net oil.",
         "locator": "Ch. 16 · The Ship",
         "note": "Fractional profit-share agreement contingent on completing the voyage back to Nantucket.",
         "evidence": "primary",
@@ -74,9 +74,9 @@
         "actor": "Peleg & Bildad",
         "object": "Queequeg",
         "qualitative": "90th lay",
-        "condition": "Granted immediately after Queequeg's harpoon demonstration; contingent on voyage return.",
+        "condition": "Granted immediately after Queequeg’s harpoon demonstration; contingent on voyage return.",
         "locator": "Ch. 18 · His Mark",
-        "note": "Higher skill share recorded on the ship's papers beside Queequeg's copied tattoo mark.",
+        "note": "Higher skill share recorded on the ship’s papers beside Queequeg’s copied tattoo mark.",
         "predecessor": "ishmael-lay",
         "evidence": "primary",
         "refs": [1]
@@ -123,7 +123,7 @@
         "unit": "coin",
         "condition": "Coin remains untouched on the mainmast while officers and crew interpret its zodiac relief.",
         "locator": "Ch. 99 · Opening observation at the mast",
-        "note": "Audit confirms custody has not moved from the mainmast since Ch. 36.",
+        "note": "The coin hangs where Ahab nailed it in Ch. 36.",
         "predecessor": "doubloon-offer",
         "evidence": "primary",
         "refs": [3]
@@ -139,7 +139,7 @@
         "unit": "coin",
         "condition": "Ahab spots Moby Dick first from the mainmast head and declares the gold his own.",
         "locator": "Ch. 133 · The Chase—First Day",
-        "note": "Self-claim by the offeror with no recorded unnailing or payout transfer.",
+        "note": "Ahab leaves the coin on the mast after claiming it.",
         "predecessor": "doubloon-offer",
         "disputed": true,
         "evidence": "primary",
@@ -156,7 +156,7 @@
         "unit": "multiple of coin value",
         "condition": "First sighting on kill day, or 10x coin value shared collectively if Ahab again sights him.",
         "locator": "Ch. 133 · End of First Day",
-        "note": "Conditional value multiplier; must never be summed as ten observed gold coins.",
+        "note": "The men will share ten times the coin’s value if Ahab sights the whale first on the day of the kill.",
         "predecessor": "ahab-self-claim",
         "evidence": "primary",
         "refs": [4]
@@ -181,14 +181,14 @@
   "dynamic": {
     "defaultMode": "all",
     "modes": [
-      { "id": "all", "label": "Full Ledger" },
-      { "id": "verified-transfers", "label": "Observed Custody" },
-      { "id": "claims-only", "label": "Offers & Claims" },
-      { "id": "disputed", "label": "Claim & Forfeiture" }
+      { "id": "all", "label": "Full ledger" },
+      { "id": "verified-transfers", "label": "Who holds the coin?" },
+      { "id": "claims-only", "label": "Offers and claims" },
+      { "id": "disputed", "label": "Claim and loss" }
     ],
     "scrubber": {
       "kind": "stage",
-      "label": "Ledger Posting",
+      "label": "Voyage accounts",
       "min": 0,
       "max": 7,
       "step": 1,
@@ -196,11 +196,11 @@
       "nullable": true,
       "nullLabel": "All 8 Postings",
       "stops": [
-        { "value": 0, "id": "ishmael-lay", "label": "1 · Ishmael's 300th Lay", "detail": "Ch. 16 · Contingent oil share" },
-        { "value": 1, "id": "queequeg-lay", "label": "2 · Queequeg's 90th Lay", "detail": "Ch. 18 · Harpooneer share" },
+        { "value": 0, "id": "ishmael-lay", "label": "1 · Ishmael’s 300th Lay", "detail": "Ch. 16 · Contingent oil share" },
+        { "value": 1, "id": "queequeg-lay", "label": "2 · Queequeg’s 90th Lay", "detail": "Ch. 18 · Harpooneer share" },
         { "value": 2, "id": "doubloon-offer", "label": "3 · Doubloon Nailed", "detail": "Ch. 36 · Quarter-Deck offer" },
         { "value": 3, "id": "doubloon-valuation", "label": "4 · $16 Nominal Value", "detail": "Chs. 36 & 99 · Valuation only" },
-        { "value": 4, "id": "mast-observation", "label": "5 · Mainmast Audit", "detail": "Ch. 99 · Coin still mounted" },
+        { "value": 4, "id": "mast-observation", "label": "5 · Reading the coin", "detail": "Ch. 99 · Coin still mounted" },
         { "value": 5, "id": "ahab-self-claim", "label": "6 · Ahab Claims Coin", "detail": "Ch. 133 · First sighting" },
         { "value": 6, "id": "tenfold-offer", "label": "7 · Tenfold Bounty Offer", "detail": "Ch. 133 · Conditional multiplier" },
         { "value": 7, "id": "pequod-forfeit", "label": "8 · Pequod Forfeited", "detail": "Ch. 135 · Lost to Pacific" }
@@ -219,33 +219,33 @@
     "presets": [
       {
         "id": "observed-transfers-only",
-        "label": "Observed Custody vs Zero Payout",
-        "note": "Strips away offers, valuations, and claims to verify that zero crew payouts settle—only Ch. 135's total forfeiture to the sea.",
+        "label": "What the crew receives",
+        "note": "The gold goes down with the ship in Ch. 135. Nobody collects the reward.",
         "mode": "verified-transfers"
       },
       {
         "id": "offers-and-multipliers",
-        "label": "Lays, Bounty & Tenfold Promise",
-        "note": "Isolates contingent lays, the sixteen-dollar valuation, and Ahab's tenfold multiplier without summing them into transfers.",
+        "label": "Lays and rewards",
+        "note": "Compare the shares promised in Nantucket with the gold Ahab offers at sea.",
         "mode": "claims-only"
       },
       {
         "id": "doubloon-dependency-chain",
-        "label": "Trace Full Doubloon Chain",
-        "note": "Highlights the predecessor chain from Ch. 36's Quarter-Deck offer through Ch. 133's self-claim and tenfold renewal to Ch. 135's sinking.",
+        "label": "Follow the doubloon",
+        "note": "Ahab offers the doubloon in Ch. 36, claims it and renews the offer in Ch. 133, then loses the ship in Ch. 135.",
         "focusId": "tenfold-offer"
       },
       {
         "id": "ahab-day1-self-claim",
-        "label": "Ch. 133 · Ahab Claims His Own Coin",
-        "note": "Scrubs the ledger to Chase Day 1 where Ahab spots Moby Dick first and turns offeror into self-claimant.",
+        "label": "Ch. 133 · Ahab claims the gold",
+        "note": "On the first day of the chase, Ahab sees Moby Dick first and claims his own reward.",
         "step": 5,
         "focusId": "ahab-self-claim"
       },
       {
         "id": "forecastle-lays",
-        "label": "Nantucket Lays · Ishmael & Queequeg",
-        "note": "Compares Ishmael's 300th lay in Ch. 16 with Queequeg's 90th in Ch. 18, both contingent on the voyage's return.",
+        "label": "Ishmael and Queequeg sign on",
+        "note": "Compares Ishmael’s 300th lay in Ch. 16 with Queequeg’s 90th in Ch. 18, both contingent on the voyage’s return.",
         "step": 1,
         "focusId": "queequeg-lay"
       }

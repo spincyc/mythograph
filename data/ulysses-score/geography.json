@@ -3,9 +3,9 @@
   "archetype": "score",
   "preferDark": false,
   "kicker": "MYTHOGRAPH · PERFORMANCE, CUE & ACOUSTIC SCORE · PLATE II",
-  "subtitle": "James Joyce (1922) · Wandering Rocks, Ormond Bar Fuga, Blind Tuner's Tap & St George's Bells",
+  "subtitle": "From the tuner’s cane to St George’s",
   "edition": "Gutenberg 4300 · Episodes 10, 11, 13, 15, 17 & 18",
-  "note": "Four-stave musical and acoustic cue score spanning Joyce's Wandering Rocks (Ep. 10), Sirens (Ep. 11), Nausicaa (Ep. 13), Circe (Ep. 15), Ithaca (Ep. 17), and Penelope (Ep. 18). Ordered by textual measure sequence (never synthetic clock tempo), it separates Ormond instrumental cues, Dublin street and church bells, sung tenor/bass arias, and inner echoes including the blind stripling's tap chain, Bloom's stopped 4:30 watch, and Molly's count of two o'clock.",
+  "note": "Joyce brings back the blind tuner’s tapping cane in “Sirens”. Follow its echoes through the Ormond Hotel, then listen for St George’s bells as Stephen leaves Bloom and Molly counts the strokes in bed. The cues follow the order of the text.",
   "sources": [
     "https://www.gutenberg.org/ebooks/4300",
     "https://en.wikipedia.org/wiki/Ulysses_(novel)",
@@ -20,12 +20,12 @@
     "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap18"
   ],
   "stops": [
-    { "name": "Father Conmee's Watch (Ep. 10 §1)", "at": [264, 382], "note": "At the opening of Wandering Rocks, Conmee checks his watch at five to three." },
-    { "name": "Blind Stripling's Cane Tap (Ep. 10 §17)", "at": [444, 248], "major": true, "note": "Origin of the tap motif that bridges Wandering Rocks into Sirens' tuning fork and return." },
-    { "name": "Sirens Overture · Bronze by Gold (Ep. 11)", "at": [534, 248], "major": true, "note": "Compressed 63-line fuga per canonem overture at the Ormond Hotel." },
-    { "name": "Simon Dedalus · M'appari (Ep. 11)", "at": [784, 514], "major": true, "note": "Tenor aria from Flotow's Martha echoing inside Bloom's letter to Martha Clifford." },
-    { "name": "Bloom's Stopped Watch · 4:30 (Ep. 13)", "at": [1074, 648], "major": true, "note": "Sandymount interruption tying back to Boylan's jingling jaunting car at 4:30." },
-    { "name": "St George's Bells (Ep. 17 & Ep. 18)", "at": [1268, 382], "major": true, "note": "Heard differently by Bloom and Stephen at parting (Ep. 17) and counted at two by Molly (Ep. 18)." }
+    { "name": "Father Conmee’s watch (Ep. 10 §1)", "at": [264, 382], "note": "At the opening of Wandering Rocks, Conmee checks his watch at five to three." },
+    { "name": "Blind Stripling’s Cane Tap (Ep. 10 §17)", "at": [444, 248], "major": true, "note": "Origin of the tap motif that bridges Wandering Rocks into Sirens’ tuning fork and return." },
+    { "name": "Sirens Overture · Bronze by Gold (Ep. 11)", "at": [534, 248], "major": true, "note": "The opening fragments of “Sirens” anticipate the sounds of the Ormond Hotel." },
+    { "name": "Simon Dedalus · M’appari (Ep. 11)", "at": [784, 514], "major": true, "note": "Tenor aria from Flotow’s Martha echoing inside Bloom’s letter to Martha Clifford." },
+    { "name": "Bloom’s Stopped Watch · 4:30 (Ep. 13)", "at": [1074, 648], "major": true, "note": "On Sandymount Strand Bloom wonders whether his watch stopped when Boylan visited Molly." },
+    { "name": "St George’s bells (Ep. 17 & Ep. 18)", "at": [1268, 382], "major": true, "note": "Heard differently by Bloom and Stephen at parting (Ep. 17) and counted at two by Molly (Ep. 18)." }
   ],
   "spec": {
     "work": "Ulysses",
@@ -40,22 +40,22 @@
     ],
     "header": {
       "title": "Ulysses — Sirens, Wandering Rocks & Dublin Cue Score",
-      "subtitle": "Textual sequence measures (Ep. 10–18) · Instruments, Street Bells, Ormond Arias & Inner Echo Ties",
+      "subtitle": "Four staves in reading order · episodes 10–18",
       "kicker": "MYTHOGRAPH · ACOUSTIC & CUE SCORE",
-      "footerLeft": "Solid Attack = Instrument / Street Cue · Hollow Flag = Sung Aria · Bracket = Stopped Watch · Backward Tie = Echo Chain",
+      "footerLeft": "Solid marks = instruments or street sounds · Hollow flags = song · Brackets = stopped watch · Backward ties = echoes",
       "footerRight": "Ulysses · Textual Score Measure"
     },
     "sections": [
       { "label": "EP. 10 · WANDERING ROCKS", "startLine": 1, "endLine": 31 },
-      { "label": "EP. 11 · SIRENS (ORMOND BAR)", "startLine": 32, "endLine": 90 },
-      { "label": "EP. 13–15 · NAUSICAA & CIRCE", "startLine": 91, "endLine": 108 },
-      { "label": "EP. 17–18 · ITHACA & PENELOPE", "startLine": 109, "endLine": 122 }
+      { "label": "EP. 11 · SIRENS", "startLine": 32, "endLine": 90 },
+      { "label": "NAUSICAA & CIRCE", "startLine": 91, "endLine": 108 },
+      { "label": "ITHACA & PENELOPE", "startLine": 109, "endLine": 122 }
     ],
     "staves": [
       {
         "id": "music",
-        "label": "Ormond Piano & Fork",
-        "subtitle": "Blind tuner's tap, tuning fork & Ormond piano",
+        "label": "Ormond piano & fork",
+        "subtitle": "Blind tuner’s tap, tuning fork & Ormond piano",
         "category": "external",
         "staffLines": 5,
         "color": "#9c2f24",
@@ -63,8 +63,8 @@
       },
       {
         "id": "ambient",
-        "label": "Dublin Street & Bells",
-        "subtitle": "Telephone, Boylan's jingle, ashplant & church bells",
+        "label": "Dublin streets & bells",
+        "subtitle": "Telephone, Boylan’s jingle, ashplant & church bells",
         "category": "external",
         "staffLines": 3,
         "color": "#b0761e",
@@ -72,7 +72,7 @@
       },
       {
         "id": "imitation",
-        "label": "Sung Arias & Voices",
+        "label": "Arias & voices",
         "subtitle": "Simon Dedalus, Ben Dollard & Ormond barmaids",
         "category": "voice",
         "staffLines": 5,
@@ -81,8 +81,8 @@
       },
       {
         "id": "report",
-        "label": "Inner Echoes & Watch",
-        "subtitle": "Bloom's Martha cadence, 4:30 stop & Molly's count",
+        "label": "Inner echoes & watch",
+        "subtitle": "Bloom’s Martha cadence, 4:30 stop & Molly’s count",
         "category": "recollection",
         "staffLines": 2,
         "color": "#6a3a7a",
@@ -99,7 +99,7 @@
         "sound": "Watch checked silently (2:55 PM)",
         "locator": "Ep. 10 · Section 1",
         "evidence": "primary",
-        "note": "Conmee sees five to three on his watch as he sets out for Artane. This silent check dates the opening alone."
+        "note": "Conmee’s watch reads five to three. It dates the opening alone."
       },
       {
         "id": "dunne-phone",
@@ -111,7 +111,7 @@
         "dynamic": "mf",
         "locator": "Ep. 10 · Section 7",
         "evidence": "primary",
-        "note": "Boylan's call reaches his secretary directly after he arranges fruit and wine at Thornton's in Section 5."
+        "note": "Boylan rings his secretary after ordering fruit and wine at Thornton’s."
       },
       {
         "id": "stripling-tap",
@@ -123,7 +123,7 @@
         "dynamic": "mp",
         "locator": "Ep. 10 · Section 17",
         "evidence": "primary",
-        "note": "Blind piano tuner collides with Farrell; his tapping cane becomes Sirens' recurring rhythmic ostinato."
+        "note": "Farrell bumps into the tuner. The cane’s tap returns in “Sirens”."
       },
       {
         "id": "sirens-overture",
@@ -136,7 +136,7 @@
         "dynamic": "f",
         "locator": "Ep. 11 · Sirens opening",
         "evidence": "primary",
-        "note": "Sixty-three fragmented sound cues announce every theme—barmaids, jingle, tap, fork, and song—before the narrative enters."
+        "note": "The fragments anticipate barmaids, jingle, tap, fork and song."
       },
       {
         "id": "boylan-jingle",
@@ -148,7 +148,7 @@
         "dynamic": "mf",
         "locator": "Ep. 11 · Ormond Quay",
         "evidence": "primary",
-        "note": "Jaunting car harness bells draw Boylan past the Ormond and onward toward 7 Eccles Street."
+        "note": "The car jingles away from the Ormond towards 7 Eccles Street."
       },
       {
         "id": "tuning-fork",
@@ -161,7 +161,7 @@
         "echoOf": "stripling-tap",
         "locator": "Ep. 11 · Ormond Saloon",
         "evidence": "primary",
-        "note": "The tuner was in that day to tune the saloon piano and left the fork behind. The text says only that “he now struck” it. Simon Dedalus has just strayed off after hearing about the piano, and later lays his pipe beside the fork. The tuner is the blind stripling of Section 17."
+        "note": "The blind tuner of section 17 left his fork by the piano. Joyce says only that “he now struck” it. Simon Dedalus has just wandered off on hearing about the piano and later lays his pipe beside the fork."
       },
       {
         "id": "simon-mappari",
@@ -170,11 +170,11 @@
         "lane": "imitation",
         "kind": "sung",
         "agent": "Simon Dedalus",
-        "sound": "M'appari (Flotow's Martha)",
+        "sound": "M’appari (Flotow’s Martha)",
         "dynamic": "f",
         "locator": "Ep. 11 · Ormond Saloon",
         "evidence": "primary",
-        "note": "Simon Dedalus's soaring tenor aria coincides with Bloom writing covertly to Martha Clifford."
+        "note": "Simon sings from Martha as Bloom writes to Martha Clifford."
       },
       {
         "id": "bloom-martha-echo",
@@ -187,7 +187,7 @@
         "echoOf": "simon-mappari",
         "locator": "Ep. 11 · Sirens",
         "evidence": "primary",
-        "note": "Bloom's inner monologue absorbs the tenor cadence into his longing for Molly and reply to Martha."
+        "note": "Bloom’s inner monologue absorbs the tenor cadence into his longing for Molly and reply to Martha."
       },
       {
         "id": "dollard-croppy",
@@ -200,7 +200,7 @@
         "dynamic": "ff",
         "locator": "Ep. 11 · Ormond Saloon",
         "evidence": "primary",
-        "note": "Bass lament for the last of his line resonates with Bloom's grief for infant Rudy."
+        "note": "Dollard’s lament recalls Bloom’s grief for his infant son Rudy."
       },
       {
         "id": "tap-return",
@@ -238,19 +238,19 @@
         "dynamic": "ff",
         "locator": "Ep. 15 · Circe",
         "evidence": "primary",
-        "note": "Stephen shatters Bella Cohen's chandelier confronting his mother's apparition before Private Carr strikes him."
+        "note": "Facing his mother’s ghost, Stephen smashes the chandelier."
       },
       {
         "id": "ithaca-bells",
         "line": 112,
         "lane": "ambient",
         "kind": "direction",
-        "agent": "St George's Church",
+        "agent": "St George’s Church",
         "sound": "Heigho! Heigho! (parting bells)",
         "dynamic": "mf",
         "locator": "Ep. 17 · Ithaca",
         "evidence": "primary",
-        "note": "At parting in Eccles Street garden, Bloom and Stephen hear identical church bells as divergent verbal patterns."
+        "note": "Bloom and Stephen part, hearing different words in the same bells."
       },
       {
         "id": "molly-two-bells",
@@ -258,7 +258,7 @@
         "lane": "report",
         "kind": "reported",
         "agent": "Molly Bloom",
-        "sound": "Counts St George's two o'clock",
+        "sound": "Counts St George’s two o’clock",
         "dynamic": "p",
         "echoOf": "ithaca-bells",
         "locator": "Ep. 18 · Penelope",
@@ -270,74 +270,74 @@
   "dynamic": {
     "defaultMode": "all",
     "modes": [
-      { "id": "all", "label": "Full Score" },
-      { "id": "cues-only", "label": "Street & Piano Cues" },
-      { "id": "voices-only", "label": "Ormond Arias" },
-      { "id": "recollections", "label": "Echoes & Watch" }
+      { "id": "all", "label": "Full score" },
+      { "id": "cues-only", "label": "Street & piano cues" },
+      { "id": "voices-only", "label": "Ormond arias" },
+      { "id": "recollections", "label": "Echoes & watch" }
     ],
     "scrubber": {
       "kind": "stage",
-      "label": "Bloomsday Cue",
+      "label": "Bloomsday cue",
       "min": 0,
       "max": 13,
       "step": 1,
       "playable": true,
       "nullable": true,
-      "nullLabel": "All 14 Cues",
+      "nullLabel": "All 14 cues",
       "stops": [
-        { "value": 0, "id": "conmee-watch", "label": "Ep. 10 §1 · Conmee's Watch", "detail": "2:55 PM anchor" },
-        { "value": 1, "id": "dunne-phone", "label": "Ep. 10 §7 · Office Telephone", "detail": "Boylan calls Miss Dunne" },
-        { "value": 2, "id": "stripling-tap", "label": "Ep. 10 §17 · Blind Stripling Tap", "detail": "Piano tuner motif begins" },
-        { "value": 3, "id": "sirens-overture", "label": "Ep. 11 · Bronze by Gold Overture", "detail": "63-line fuga opening" },
-        { "value": 4, "id": "boylan-jingle", "label": "Ep. 11 · Boylan's Jingle", "detail": "Jaunting car bells" },
-        { "value": 5, "id": "tuning-fork", "label": "Ep. 11 · Forgotten Tuning Fork", "detail": "Echoes blind stripling" },
-        { "value": 6, "id": "simon-mappari", "label": "Ep. 11 · Simon Sings M'appari", "detail": "Flotow's Martha aria" },
-        { "value": 7, "id": "bloom-martha-echo", "label": "Ep. 11 · Bloom's Martha Echo", "detail": "Inner tenor resonance" },
+        { "value": 0, "id": "conmee-watch", "label": "Ep. 10 §1 · Conmee’s watch", "detail": "2:55 PM anchor" },
+        { "value": 1, "id": "dunne-phone", "label": "Ep. 10 §7 · Office telephone", "detail": "Boylan calls Miss Dunne" },
+        { "value": 2, "id": "stripling-tap", "label": "Ep. 10 §17 · Tuner’s tap", "detail": "Piano tuner motif begins" },
+        { "value": 3, "id": "sirens-overture", "label": "Ep. 11 · Bronze by gold", "detail": "Opening fragments" },
+        { "value": 4, "id": "boylan-jingle", "label": "Ep. 11 · Boylan’s jingle", "detail": "Jaunting car bells" },
+        { "value": 5, "id": "tuning-fork", "label": "Ep. 11 · Forgotten tuning fork", "detail": "Echoes blind stripling" },
+        { "value": 6, "id": "simon-mappari", "label": "Ep. 11 · Simon sings M’appari", "detail": "Flotow’s Martha aria" },
+        { "value": 7, "id": "bloom-martha-echo", "label": "Ep. 11 · Bloom’s Martha echo", "detail": "Inner tenor resonance" },
         { "value": 8, "id": "dollard-croppy", "label": "Ep. 11 · The Croppy Boy", "detail": "Ben Dollard bass ballad" },
-        { "value": 9, "id": "tap-return", "label": "Ep. 11 · Tuner Reclaims Fork", "detail": "Tap resumption at door" },
-        { "value": 10, "id": "fireworks-watch", "label": "Ep. 13 · Watch Stopped 4:30", "detail": "Echoes Boylan's jingle" },
-        { "value": 11, "id": "circe-chandelier", "label": "Ep. 15 · Ashplant Chandelier", "detail": "Nothung! crash in Circe" },
-        { "value": 12, "id": "ithaca-bells", "label": "Ep. 17 · St George's Bells", "detail": "Bloom & Stephen part" },
-        { "value": 13, "id": "molly-two-bells", "label": "Ep. 18 · Molly Counts Two", "detail": "Penelope echo tie" }
+        { "value": 9, "id": "tap-return", "label": "Ep. 11 · Tuner reclaims fork", "detail": "Tap resumption at door" },
+        { "value": 10, "id": "fireworks-watch", "label": "Ep. 13 · Watch stopped at 4:30", "detail": "Echoes Boylan’s jingle" },
+        { "value": 11, "id": "circe-chandelier", "label": "Ep. 15 · Ashplant strikes chandelier", "detail": "Nothung! crash in Circe" },
+        { "value": 12, "id": "ithaca-bells", "label": "Ep. 17 · St George’s bells", "detail": "Bloom & Stephen part" },
+        { "value": 13, "id": "molly-two-bells", "label": "Ep. 18 · Molly counts two", "detail": "Penelope echo tie" }
       ]
     },
     "lenses": [
-      { "id": "all", "label": "All 4 Staves", "group": "Staves" },
-      { "id": "music", "label": "Ormond Piano & Fork", "group": "Staves" },
-      { "id": "ambient", "label": "Dublin Street & Bells", "group": "Staves" },
-      { "id": "imitation", "label": "Sung Arias & Voices", "group": "Staves" },
-      { "id": "report", "label": "Inner Echoes & Watch", "group": "Staves" }
+      { "id": "all", "label": "All four staves", "group": "Staves" },
+      { "id": "music", "label": "Ormond piano & fork", "group": "Staves" },
+      { "id": "ambient", "label": "Dublin streets & bells", "group": "Staves" },
+      { "id": "imitation", "label": "Arias & voices", "group": "Staves" },
+      { "id": "report", "label": "Inner echoes & watch", "group": "Staves" }
     ],
     "clickAction": "scrub",
     "presets": [
       {
         "id": "street-and-piano-cues",
-        "label": "Street, Piano & Bell Cues",
+        "label": "Streets, piano & bells",
         "note": "Shows Conmee’s silent watch check alongside the Sirens overture, Circe’s chandelier and St George’s bells.",
         "mode": "cues-only"
       },
       {
         "id": "ormond-sung-arias",
-        "label": "Ormond Sung Arias (M'appari & Croppy Boy)",
-        "note": "Solos the sustained vocal stave carrying Simon Dedalus's tenor aria and Ben Dollard's bass ballad.",
+        "label": "Arias at the Ormond",
+        "note": "Hear Simon Dedalus’s tenor in “M’appari” and Ben Dollard’s bass in “The Croppy Boy”.",
         "mode": "voices-only"
       },
       {
         "id": "echoes-and-stopped-watch",
-        "label": "Inner Echoes, 4:30 Watch & Molly's Two",
-        "note": "Highlights Bloom's Martha cadence, his stopped 4:30 watch, the tuner's resumption, and Molly's count of two o'clock.",
+        "label": "Bloom’s watch and Molly’s count",
+        "note": "Highlights Bloom’s Martha cadence, his stopped 4:30 watch, the tuner’s resumption, and Molly’s count of two o’clock.",
         "mode": "recollections"
       },
       {
         "id": "blind-tuner-tap-chain",
-        "label": "Trace Blind Stripling Tap Chain",
-        "note": "Illuminates the three-cue motif linking Wandering Rocks §17's tap to the forgotten tuning fork and Ormond door return.",
+        "label": "Follow the tuner’s taps",
+        "note": "Illuminates the three-cue motif linking Wandering Rocks §17’s tap to the forgotten tuning fork and Ormond door return.",
         "focusId": "stripling-tap"
       },
       {
         "id": "sirens-mappari-climax",
-        "label": "Ep. 11 · Simon Sings M'appari & Bloom's Echo",
-        "note": "Positions the conductor bar at measure 72 where Simon Dedalus's sustained tenor aria overlaps Bloom's inner Martha cadence.",
+        "label": "Simon sings, Bloom echoes",
+        "note": "Positions the conductor bar at measure 72 where Simon Dedalus’s sustained tenor aria overlaps Bloom’s inner Martha cadence.",
         "step": 7,
         "focusId": "bloom-martha-echo"
       }

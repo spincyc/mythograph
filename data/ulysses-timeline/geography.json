@@ -36,10 +36,16 @@
   ],
   "note": "Times are estimates based on the episode sequence and clock references. The last scene takes place before dawn, with no fixed ending time.",
   "chronology": {
-    "basis": "Episode numbers follow the eighteen sections of Joyce’s text. The full arc keeps reading order after the memories, while the dial places Stephen and Bloom in the same Dublin day.",
+    "basis": "The eighteen episodes follow Joyce’s text in reading order after the memories. The clock brings Stephen and Bloom together on Bloomsday, 16 June 1904. Gilbert’s hours and Linati’s time ranges offer two guides to the same day.",
     "uncertainty": "Conmee checks his watch at 14:55. Within Wandering Rocks the other points share an approximate window and are spaced in section order. In Ithaca even the elapsed time since the soap purchase sits uneasily with Molly’s later count of the bells.",
     "travel": "After Proteus the narration returns to breakfast at Eccles Street. The visions in Circe happen on the Nighttown stage. The child Bloom sees there does not survive into 1904.",
     "refs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
       13,
       10,
       12,
@@ -57,7 +63,7 @@
     "stepMinor": 60,
     "format": "HH:MM",
     "prologue": {
-      "label": "Memory & Past",
+      "label": "Memories",
       "dates": "1886–1903",
       "width": 118,
       "t0": 0,
@@ -77,7 +83,7 @@
         "tone": "noon"
       },
       {
-        "label": "Afternoon & Dusk",
+        "label": "Afternoon & dusk",
         "t0": 960,
         "t1": 1200,
         "tone": "dusk"
@@ -188,7 +194,7 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Stephen's Bloomsday Arc",
+      "label": "Stephen’s Bloomsday",
       "track": "ul-stephen",
       "t0": 480,
       "t1": 1540,
@@ -199,7 +205,7 @@
         "Part II · Morning & Midday (08:00–15:00)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "Approximate route from morning to the following night. Sandycove Martello Tower → Dalkey → Sandymount → Freeman's Journal → National Library → Holles St → Nighttown → 7 Eccles Street.",
+      "note": "Approximate route from morning to the following night. Sandycove Martello Tower → Dalkey → Sandymount → Freeman’s Journal → National Library → Holles St → Nighttown → 7 Eccles Street.",
       "actors": [
         "stephen"
       ]
@@ -217,7 +223,7 @@
         "Part II · Afternoon & Nighttown (16:00–00:00)",
         "Part III · Nostos (00:00–03:00)"
       ],
-      "note": "Approximate route from morning to the following night. 7 Eccles St → Westland Row → Glasnevin → Abbey St → Davy Byrne's → Ormond → Kiernan's → Sandymount → Holles St → Nighttown → 7 Eccles St.",
+      "note": "Approximate route from morning to the following night. 7 Eccles St → Westland Row → Glasnevin → Abbey St → Davy Byrne’s → Ormond → Kiernan’s → Sandymount → Holles St → Nighttown → 7 Eccles St.",
       "actors": [
         "bloom"
       ]
@@ -237,7 +243,7 @@
     },
     {
       "id": "sp-4",
-      "label": "Stopped Watch & 16:00 Shadow",
+      "label": "Boylan and the stopped watch",
       "track": "ul-molly",
       "t0": 510,
       "t1": 1260,
@@ -257,7 +263,7 @@
   "events": [
     {
       "id": "ul-rudolph",
-      "name": "Rudolph Bloom's Suicide",
+      "name": "Rudolph Bloom’s Suicide",
       "t": 26.3,
       "date": "June 27, 1886",
       "era": "ul-past",
@@ -465,7 +471,7 @@
         "Bloomsday — 16 June 1904 (Full Day)",
         "Part I · Telemachia (08:00–12:00)"
       ],
-      "note": "Stephen teaches Pyrrhus, collects wages from headmaster Deasy ('History is a nightmare from which I am trying to awake'), and takes Deasy's foot-and-mouth letter to the press.",
+      "note": "Stephen teaches Pyrrhus, collects wages from headmaster Deasy (“History is a nightmare from which I am trying to awake”), and takes Deasy’s foot-and-mouth letter to the press.",
       "certainty": "inferred",
       "refs": [
         11
@@ -505,7 +511,7 @@
         "bloom"
       ],
       "clockValue": 600,
-      "altCalendarDate": "Gilbert 10:00 · Sweny's chemist"
+      "altCalendarDate": "Gilbert 10:00 · Sweny’s chemist"
     },
     {
       "id": "ul-soap",
@@ -546,7 +552,7 @@
         "Bloomsday — 16 June 1904 (Full Day)",
         "Part I · Telemachia (08:00–12:00)"
       ],
-      "note": "Walking south along the tide line, Stephen meditates on Aristotle, Paris memories, and writes a poem fragment on a torn strip of Deasy's letter.",
+      "note": "Walking south along the tide line, Stephen meditates on Aristotle, Paris memories, and writes a poem fragment on a torn strip of Deasy’s letter.",
       "certainty": "inferred",
       "refs": [
         13
@@ -574,7 +580,7 @@
         "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Morning & Midday (08:00–15:00)"
       ],
-      "note": "Riding with Simon Dedalus, Martin Cunningham, and Jack Power, Bloom glimpses Stephen from the carriage, spots Boylan, and ponders mortality beside Dignam's grave.",
+      "note": "Riding with Simon Dedalus, Martin Cunningham, and Jack Power, Bloom glimpses Stephen from the carriage, spots Boylan, and ponders mortality beside Dignam’s grave.",
       "certainty": "inferred",
       "refs": [
         6
@@ -731,7 +737,7 @@
         "cunningham"
       ],
       "clockValue": 895,
-      "altCalendarDate": "Ep. 10 §1 · Conmee's watch at 14:55"
+      "altCalendarDate": "Ep. 10 §1 · Conmee’s watch at 14:55"
     },
     {
       "id": "ul-rocks-2",
@@ -853,7 +859,7 @@
         "boylan"
       ],
       "clockValue": "Approx. 14:55–16:00",
-      "altCalendarDate": "Ep. 10 §5 · Thornton's fruit & phone"
+      "altCalendarDate": "Ep. 10 §5 · Thornton’s fruit & phone"
     },
     {
       "id": "ul-rocks-6",
@@ -978,7 +984,7 @@
         "bloom"
       ],
       "clockValue": "Approx. 14:55–16:00",
-      "altCalendarDate": "Ep. 10 §9 · past 15:00 (M'Coy bound)"
+      "altCalendarDate": "Ep. 10 §9 · past 15:00 (M’Coy bound)"
     },
     {
       "id": "ul-ep10-mid",
@@ -1199,7 +1205,7 @@
         "mulligan"
       ],
       "clockValue": "Approx. 14:55–16:00",
-      "altCalendarDate": "Ep. 10 §16 · leaflet passes Benson's ferry"
+      "altCalendarDate": "Ep. 10 §16 · leaflet passes Benson’s ferry"
     },
     {
       "id": "ul-rocks-17",
@@ -1346,7 +1352,7 @@
         "boylan"
       ],
       "clockValue": 990,
-      "altCalendarDate": "Bloom's watch later found stopped at 16:30"
+      "altCalendarDate": "Bloom’s watch later found stopped at 16:30"
     },
     {
       "id": "ul-ep12",
@@ -1361,7 +1367,7 @@
         "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "Rumored to have won big on 20-to-1 Ascot winner Throwaway, Bloom confronts the antisemitic Citizen with a defense of love and escapes a hurled biscuit tin via Martin Cunningham's jaunting car.",
+      "note": "Rumored to have won big on 20-to-1 Ascot winner Throwaway, Bloom confronts the antisemitic Citizen with a defense of love and escapes a hurled biscuit tin via Martin Cunningham’s jaunting car.",
       "certainty": "inferred",
       "refs": [
         19
@@ -1515,7 +1521,7 @@
         "bloom"
       ],
       "clockValue": 1460,
-      "altCalendarDate": "Ep. 15 · Bloom's vision over Stephen"
+      "altCalendarDate": "Ep. 15 · Bloom’s vision over Stephen"
     },
     {
       "id": "ul-ep16",
@@ -1543,7 +1549,7 @@
         "stephen"
       ],
       "clockValue": 1490,
-      "altCalendarDate": "Gilbert 01:00 Jun 17 · Cabman's Shelter"
+      "altCalendarDate": "Gilbert 01:00 Jun 17 · Cabman’s Shelter"
     },
     {
       "id": "ul-ep17",
@@ -1573,7 +1579,7 @@
         "molly"
       ],
       "clockValue": 1520,
-      "altCalendarDate": "13h since Ep. 5 soap vs. 16h schema gap"
+      "altCalendarDate": "Soap bought 13h ago · Gilbert gives 16h"
     },
     {
       "id": "ul-parting",
@@ -1601,7 +1607,7 @@
         "stephen"
       ],
       "clockValue": 1540,
-      "altCalendarDate": "Ep. 17 · St George's chimes heard"
+      "altCalendarDate": "Ep. 17 · St George’s chimes heard"
     },
     {
       "id": "ul-bed",
@@ -1657,7 +1663,7 @@
         "molly"
       ],
       "clockValue": 1560,
-      "altCalendarDate": "Ep. 18 ¶7 · St George's bells chime 2 (open)"
+      "altCalendarDate": "Ep. 18 ¶7 · St George’s bells chime 2 (open)"
     }
   ],
   "links": [
@@ -1692,7 +1698,7 @@
         "Part II · Morning & Midday (08:00–15:00)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "Bloom's unintended 10:00 remark to Bantam Lyons sparks the 17:00 Cyclops Gold Cup confrontation.",
+      "note": "Bloom’s unintended 10:00 remark to Bantam Lyons sparks the 17:00 Cyclops Gold Cup confrontation.",
       "locator": "Episode 5 → Episode 12",
       "refs": [
         12,
@@ -1704,8 +1710,8 @@
       "to": "ul-ep7",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Deasy's letter",
-      "shortLabel": "Deasy's letter",
+      "label": "Deasy’s letter",
+      "shortLabel": "Deasy’s letter",
       "books": [
         "Bloomsday — 16 June 1904 (Full Day)",
         "Part I · Telemachia (08:00–12:00)",
@@ -1797,14 +1803,14 @@
       "to": "ul-ep15",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Mother's ghost",
-      "shortLabel": "Mother's ghost",
+      "label": "Mother’s ghost",
+      "shortLabel": "Mother’s ghost",
       "books": [
         "Bloomsday — 16 June 1904 (Full Day)",
         "Part I · Telemachia (08:00–12:00)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "May Dedalus's apparition provokes Stephen's 'Nothung!' chandelier smash.",
+      "note": "May Dedalus’s apparition provokes Stephen’s “Nothung!” chandelier smash.",
       "locator": "Episodes 1 and 15 → Episode 15",
       "refs": [
         9,
@@ -2008,7 +2014,7 @@
       {
         "id": "ul-morning-parallel",
         "label": "Morning Parallel (08:00–12:00)",
-        "note": "Compares Stephen's Telemachia (Eps. 1–3) against Bloom's Calypso through Hades (Eps. 4–6) across the 08:00–12:00 hours.",
+        "note": "Compares Stephen’s Telemachia (Eps. 1–3) against Bloom’s Calypso through Hades (Eps. 4–6) across the 08:00–12:00 hours.",
         "projection": "clock-strip",
         "phaseId": "morning",
         "fitAxes": true
@@ -2030,7 +2036,7 @@
       {
         "id": "ul-nighttown-nostos",
         "label": "Nighttown & Nostos (20:00–02:45)",
-        "note": "Zooms into Nausicaa, Oxen of the Sun, Circe's midnight phantasmagoria, Eumaeus, Ithaca, and Molly's Penelope monologue.",
+        "note": "Zooms into Nausicaa, Oxen of the Sun, Circe’s midnight phantasmagoria, Eumaeus, Ithaca, and Molly’s Penelope monologue.",
         "projection": "clock-strip",
         "phaseId": "nighttown-nostos",
         "fitAxes": true
@@ -2044,8 +2050,8 @@
       },
       {
         "id": "ul-episode-reading-order",
-        "label": "18-Episode Reading Order (08:00 Reset)",
-        "note": "Unwinds Joyce's reading sequence Ep. 1→18 so Episode 3 (11:00) explicitly rewinds to Episode 4 (08:00).",
+        "label": "Reading order · back to 08:00",
+        "note": "Unwinds Joyce’s reading sequence Ep. 1→18 so Episode 3 (11:00) explicitly rewinds to Episode 4 (08:00).",
         "projection": "reading",
         "fitAxes": false
       }
