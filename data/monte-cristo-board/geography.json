@@ -2,7 +2,7 @@
   "chart": "diagram",
   "archetype": "faction-board",
   "kicker": "MYTHOGRAPH · CONSPIRACY & VENGEANCE PLATE · 1815 – 1838",
-  "subtitle": "Four Implicated Figures, Their Roles in 1815 & Monte Cristo’s Reckoning",
+  "subtitle": "How Dantès traces the betrayal of 1815",
   "edition": "ALEXANDRE DUMAS (1844–1846) · FIVE VOLUMES · CHAPTERS 1–117",
   "preferDark": false,
   "note": "The four implicated figures play different roles. Danglars drafts the denunciation, Fernand posts it and Caderousse objects without preventing it. Villefort later burns the separate Elba dispatch. The surviving accusation in Boville’s file helps Edmond reconstruct the betrayal.",
@@ -64,7 +64,7 @@
         215
       ],
       "major": true,
-      "note": "Prison deduction in Ch. 17 confirmed by documentary inspection of Danglars's original accusation in Boville's dossier (Ch. 28)."
+      "note": "Faria pieces together the plot in prison (Ch. 17). Edmond later reads Danglars’s accusation in Boville’s file (Ch. 28)."
     },
     {
       "name": "Fernand (Count of Morcerf)",
@@ -124,7 +124,7 @@
     "meta": {
       "eyebrow": "MYTHOGRAPH · CONSPIRACY & VENGEANCE PLATE · 1815 – 1838",
       "title": "THE COUNT OF MONTE CRISTO",
-      "subtitle": "The 1815 Conspiracy, Hidden Crimes & Monte Cristo's 1838 Reckoning Chains",
+      "subtitle": "How Dantès traces the betrayal of 1815",
       "provenance": "ALEXANDRE DUMAS (1844–1846) · FIVE VOLUMES · PROJECT GUTENBERG 1184"
     },
     "edgeTypes": [
@@ -151,7 +151,7 @@
       {
         "id": "judicial",
         "label": "Judicial / Testimony",
-        "desc": "Dossier, Peers, Assizes proof",
+        "desc": "Boville’s file, Peers, Assizes",
         "glyph": "eye",
         "stroke": "#24527a",
         "dash": [
@@ -290,7 +290,7 @@
             146,
             66
           ],
-          "note": "Distinct personas let Dantès verify Caderousse's confession as Abbé Busoni, inspect Boville's accusation dossier via Thomson & French, save Morrel as Sinbad, and parry Villefort's inquiry as Lord Wilmore."
+          "note": "As Abbé Busoni, Dantès hears Caderousse’s account. As a clerk of Thomson & French, he reads the accusation in Boville’s file. As Sinbad he saves Morrel, and as Lord Wilmore he deflects Villefort’s inquiry."
         },
         {
           "id": "facet_iii",
@@ -381,8 +381,8 @@
           },
           {
             "id": "faria_boville",
-            "name": "Faria & Boville's Dossier",
-            "role": "Prison Deduction & Saved File",
+            "name": "Faria & Boville’s file",
+            "role": "How Dantès finds the letter",
             "detail": "Deduction Ch. 17 · File Ch. 28",
             "badge": "EVIDENCE",
             "badgeTone": "cobalt",
@@ -393,7 +393,7 @@
               188,
               86
             ],
-            "note": "Separates Abbé Faria's prison deduction in Château d'If (Ch. 17) from Edmond's documentary inspection of Danglars's original left-handed accusation preserved by inspector Boville (Ch. 28)."
+            "note": "At the Château d’If, Faria works out who stood to gain from Edmond’s arrest (Ch. 17). Posing as a clerk of Thomson & French, Edmond opens Boville’s file and finds the accusation Danglars wrote with his left hand (Ch. 28)."
           },
           {
             "id": "la_reserve_letter",
@@ -410,7 +410,7 @@
               124,
               86
             ],
-            "note": "Anonymous Bonapartist accusation composed left-handed by Danglars at La Réserve and posted by Fernand; unlike the destroyed Elba letter, this accusation survives in Boville's dossier."
+            "note": "At La Réserve, Danglars writes an anonymous accusation of Bonapartism with his left hand. Fernand posts it. It survives in Boville’s file."
           },
           {
             "id": "elba_letter",
@@ -786,7 +786,7 @@
         "from": "faria_boville",
         "to": "fernand",
         "kind": "complicity",
-        "label": "1815 La Réserve Conspiracy · Danglars Drafts, Fernand Mails",
+        "label": "La Réserve · Danglars writes, Fernand posts",
         "points": [
           [
             452,
@@ -1442,7 +1442,7 @@
       {
         "id": "ledger_1",
         "numeral": "LEDGER I",
-        "title": "THE FIVE-STEP RECKONING SPINE (1815 TO 1838 PARDON)",
+        "title": "FROM DENUNCIATION TO PARDON · 1815–1838",
         "accent": "#b87618",
         "glyph": "coin",
         "flowKind": "chain",
@@ -1469,9 +1469,9 @@
           }
         ],
         "lines": [
-          "Faria's prison deduction (Ch. 17) is verified against Boville's saved 1815 accusation",
-          "(Ch. 28). The reckoning exposes earlier crimes including treason at Janina, the",
-          "buried Auteuil infant, and charity speculation—before Édouard's death halts vengeance."
+          "Faria pieces together the plot (Ch. 17). In Boville’s file, Edmond finds",
+          "the accusation (Ch. 28). He uncovers the betrayal at Janina, the buried child",
+          "at Auteuil and the missing charity funds. Édouard’s death checks his revenge."
         ],
         "footer": "CONFIRMED CHAIN · FIVE VOLUMES · 24 FEB 1815 – 5 OCT 1838",
         "relatedIds": [
@@ -1579,7 +1579,7 @@
         {
           "value": 1,
           "id": "step-2",
-          "label": "Step 2 · Boville Dossier",
+          "label": "Step 2 · Boville’s file",
           "detail": "Prison deduction confirmed against Danglars's original 1815 accusation"
         },
         {
