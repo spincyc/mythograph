@@ -1,0 +1,222 @@
+{
+  "title": "Dead Souls",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/1081/pg1081.txt",
+    "https://ru.wikisource.org/wiki/Мёртвые_души_(Гоголь)/Том_I/Глава_II",
+    "https://ru.wikisource.org/wiki/Мёртвые_души_(Гоголь)/Том_I/Глава_III",
+    "https://ru.wikisource.org/wiki/Мёртвые_души_(Гоголь)/Том_I/Глава_IV",
+    "https://ru.wikisource.org/wiki/Мёртвые_души_(Гоголь)/Том_I/Глава_V",
+    "https://ru.wikisource.org/wiki/Мёртвые_души_(Гоголь)/Том_I/Глава_VI",
+    "https://ru.wikisource.org/wiki/Мёртвые_души_(Гоголь)/Том_I/Глава_VII"
+  ],
+  "routes": [
+    {
+      "name": "Chichikov, out and back",
+      "time": "Part I, ch. 1–7",
+      "note": "Chichikov pays calls in a coat the colour of lingonberries. Four owners give or sell him names. At Nozdrev’s a game ends in a quarrel.",
+      "refs": [0, 1, 2, 3, 4, 5, 6],
+      "stops": [
+        "Inn", "Manilovka", "The storm", "Korobotchka’s", "The tavern", "Nozdrev’s fields", "Nozdrev’s house",
+        "The collision", "Sobakevitch’s", "Plushkin’s", "Inn", "Civil Court"
+      ],
+      "visits": [
+        {
+          "id": "road/inn",
+          "place": "Inn",
+          "label": "Two roubles a day",
+          "locator": "Part I, ch. 1–2",
+          "note": "Chichikov takes a room full of black beetles. His valet Petrushka stays behind with the luggage while Selifan harnesses the three horses.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "road/manilov",
+          "place": "Manilovka",
+          "label": "The free gift",
+          "locator": "Part I, ch. 2",
+          "note": "Manilov says fifteen versts. Chichikov jokes that means thirty. After dinner with Madame Manilov, Themistocleus and Alkid, he asks for the dead peasants and Manilov even offers to pay for the deed.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "road/storm",
+          "place": "The storm",
+          "label": "In the mud",
+          "locator": "Part I, ch. 3",
+          "note": "Drunk in a thunderstorm, Selifan turns the britchka on its side. Chichikov lands on his hands and knees. Barking dogs promise a roof nearby.",
+          "refs": [0]
+        },
+        {
+          "id": "road/widow",
+          "place": "Korobotchka’s",
+          "label": "The hissing clock",
+          "locator": "Part I, ch. 3",
+          "note": "Lost in a storm, Chichikov sleeps in a feather bed under a clock that hisses before it strikes. In the morning the widow sells him eighteen souls and worries that dead ones may fetch more in town.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "road/tavern",
+          "place": "The tavern",
+          "label": "Another invitation",
+          "locator": "Part I, ch. 4",
+          "note": "Chichikov orders sucking-pig with horseradish and sour cream. Nozdrev arrives with his brother-in-law Mizhuev and invites him home. It is only five versts, he says.",
+          "refs": [0]
+        },
+        {
+          "id": "road/fields",
+          "place": "Nozdrev’s fields",
+          "label": "Both sides of the ditch",
+          "locator": "Part I, ch. 4",
+          "note": "Nozdrev shows off a wolf cub on a chain, two dogs and a pond he says holds enormous fish. At the boundary post he claims the land on both sides. Mizhuev doubts it.",
+          "refs": [0]
+        },
+        {
+          "id": "road/nozdrev",
+          "place": "Nozdrev’s house",
+          "label": "The extra move",
+          "locator": "Part I, ch. 4 and 10",
+          "note": "Nozdrev nudges a second draught forward with his cuff. When Chichikov refuses to play on, the Superintendent of Rural Police arrives to arrest his host. Nozdrev later boasts of a sale he never makes.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "road/collision",
+          "place": "The collision",
+          "label": "Six horses against three",
+          "locator": "Part I, ch. 5",
+          "note": "The harness tangles with that of a carriage carrying an old lady and a golden-haired girl of about sixteen. Lean Mitai and stout Minai climb on the horses.",
+          "refs": [0]
+        },
+        {
+          "id": "road/sobakevitch",
+          "place": "Sobakevitch’s",
+          "label": "Two and a half apiece",
+          "locator": "Part I, ch. 5",
+          "note": "Over stuffed sheep’s stomach and shoulder of mutton, Sobakevitch mentions his neighbour Plushkin. He asks a hundred roubles a head for his own dead peasants and settles for two and a half.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "road/plushkin",
+          "place": "Plushkin’s",
+          "label": "Two kinds of names",
+          "locator": "Part I, ch. 6",
+          "note": "Chichikov mistakes Plushkin for the housekeeper. Among the rubbish, Plushkin gives away 120 dead souls for the cost of the deed and sells 78 runaways for 32 kopecks each.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "road/return",
+          "place": "Inn",
+          "label": "Nearly four hundred",
+          "locator": "Part I, ch. 6–7",
+          "note": "Petrushka meets the britchka after dark. Next day Chichikov imagines Plushkin’s Grigori with a covered cart, and two runaways still alive. Popov faces the police over his passport and Abakum Thirov hauls a barge on the Volga.",
+          "refs": [0, 5, 6]
+        },
+        {
+          "id": "road/court",
+          "place": "Civil Court",
+          "label": "A jug-shaped face",
+          "locator": "Part I, ch. 7",
+          "note": "Chichikov walks to court with Manilov. In the Serf Department, Ivan Antonovitch hides a banknote under a book. On paper the deeds put the price at nearly a hundred thousand roubles.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Chichikov, the town",
+      "time": "Part I, ch. 7–11",
+      "note": "An evening at the Governor’s undoes all the discretion of the Civil Court. On the way out of town Chichikov has to wait for a funeral.",
+      "refs": [0, 4],
+      "stops": ["Inn", "Civil Court", "Governor’s house", "The street out"],
+      "visits": [
+        {
+          "id": "town/lists",
+          "place": "Inn",
+          "label": "What the carpenter might have done",
+          "locator": "Part I, ch. 7",
+          "note": "Peter Saveliev Neuvazhai Korito fills a line on the widow’s list. Chichikov imagines Sobakevitch’s carpenter Probka Stepan falling from a cupola and Maksim Teliatnikov making boots from rotten leather. He also spots a woman, Elizabeta Vorobei.",
+          "refs": [0]
+        },
+        {
+          "id": "town/workmen",
+          "place": "Civil Court",
+          "label": "Sobakevitch praises his men",
+          "locator": "Part I, ch. 5 and 7",
+          "note": "Sobakevitch boasts that Michiev builds spring carts, Milushkin builds stoves and Eremi Sorokoplechin trades in Moscow. When the President remembers Michiev’s death, Sobakevitch says it was Michiev’s brother who died.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "town/ball",
+          "place": "Governor’s house",
+          "label": "The Governor’s daughter",
+          "locator": "Part I, ch. 8",
+          "note": "At the ball Chichikov recognises the golden-haired girl from the collision. She is the Governor’s daughter. Nozdrev shouts out the secret of the purchases.",
+          "refs": [0]
+        },
+        {
+          "id": "town/funeral",
+          "place": "The street out",
+          "label": "A funeral blocks the road",
+          "locator": "Part I, ch. 11",
+          "note": "The Public Prosecutor’s funeral goes past. Selifan and Petrushka take off their caps while Chichikov hides behind the carriage curtains.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Korobotchka, to find out the price",
+      "time": "Part I, ch. 8",
+      "note": "For three nights the widow lies awake, wondering whether she sold too cheaply. She drives into town to ask what the dead fetch.",
+      "refs": [0, 2],
+      "stops": ["Korobotchka’s", "Town of N."],
+      "visits": [
+        {
+          "id": "price/offer",
+          "place": "Korobotchka’s",
+          "label": "Fifteen roubles",
+          "locator": "Part I, ch. 3 and 8",
+          "note": "Fetinia makes the bed. The widow accepts fifteen roubles in paper for the whole lot, then offers pancakes and egg pie. Hogarth’s English makes it sound like fifteen each.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "price/gate",
+          "place": "Town of N.",
+          "label": "A melon on wheels",
+          "locator": "Part I, ch. 8",
+          "note": "A strange carriage rattles to the archpriest’s gate. The dogs bark as Korobotchka’s servant beats on it.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Chichikov, three surviving scenes",
+      "time": "Part II, ch. 3–4",
+      "note": "The manuscript has gaps. The surviving chapters take Chichikov from another hospitable table to an empty village and eventually to prison.",
+      "refs": [0],
+      "stops": ["Pietukh’s lake", "Khlobuev’s village", "Prison"],
+      "visits": [
+        {
+          "id": "fragments/net",
+          "place": "Pietukh’s lake",
+          "label": "The host in the net",
+          "locator": "Part II, ch. 3",
+          "note": "Chichikov expects to find a colonel. Instead he sees the round figure of Pietukh tangled in a net with some twenty men hauling it to shore.",
+          "refs": [0]
+        },
+        {
+          "id": "fragments/land",
+          "place": "Khlobuev’s village",
+          "label": "The ruined estate",
+          "locator": "Part II, ch. 4",
+          "note": "The fields turn to swamp and Khlobuev’s village looks deserted. The owner, barely out of bed, greets Chichikov in a stained coat.",
+          "refs": [0]
+        },
+        {
+          "id": "fragments/prison",
+          "place": "Prison",
+          "label": "The new coat",
+          "locator": "Part II, ch. 4",
+          "note": "In prison Chichikov tears off his satin tie and his new coat. This one is smoke grey shot with flame colour.",
+          "refs": [0]
+        }
+      ]
+    }
+  ],
+  "limits": "Names and chapter numbers follow D. J. Hogarth’s translation. Gogol’s Russian supplies the first coat’s colour, the widow’s price, the draughts game, Plushkin’s house and the Volga haulers. Hogarth counts 120 dead at Plushkin’s, where the Russian list has just over 120. In Russian Chichikov agrees to add two kopecks to thirty, then says thirty again. The total he pays for the runaways fits thirty-two each."
+}
