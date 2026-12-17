@@ -144,7 +144,7 @@ function companionTables(source, timelines, trees, diagrams) {
       const { id, geography: g, books } = timeline;
       const units = Object.groupBy(books, b => b.unit || "book");
       const selections = Object.entries(units).map(([unit, rows]) => plural(rows.length, unit)).join(", ");
-      events.push(row([`[${title}](#${id.replace(/-timeline$/, "")})`, axis(g), selections, g.events.length, g.links.length]));
+      events.push(row([`[${title}](#${id.replace(/-timeline$/, "")})`, axis(g), selections, g.events.length, g.links?.length ?? 0]));
       when = `[${axis(g)} · ${g.events.length}](../data/${id}/geography.json)`;
     }
     const tree = trees.find(w => w.title === title);
@@ -253,7 +253,7 @@ function generate(docs, model = compile(), bible = collection()) {
   }
   const { index, events } = companionTables(docs.representations, order.map(m => table[m[2]]), trees, diagrams);
   const eventCount = number(sum(timelines, w => w.geography.events.length));
-  const links = timelines.flatMap(w => w.geography.links);
+  const links = timelines.flatMap(w => w.geography.links || []);
   const jumps = links.filter(l => ["time-jump", "time-loop", "retrograde", "bootstrap", "world-hop"].includes(l.kind));
   const types = new Set(diagrams.map(w => w.geography.archetype)).size;
   const b = bibleCounts(bible);
