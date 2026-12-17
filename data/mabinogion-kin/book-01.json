@@ -1,6 +1,346 @@
 {
   "title": "The Four Branches of the Mabinogi",
-  "sources": ["https://www.gutenberg.org/cache/epub/5160/pg5160.txt"],
-  "routes": [],
-  "limits": "Lady Charlotte Guest, Gutenberg 5160. Line numbers count the header and blank lines. Selected ties in the first three branches. The lower row places Pendaran beside his ward to show the second fostering. The rows give no measure of age."
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/5160/pg5160.txt",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Pwyll · Arawn’s bargain and the two kingdoms · lines 5859–6025",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Pwyll · Rhiannon’s choice and the pledge exacted from Gwawl · lines 6029–6283",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Pwyll · The lost heir, the two foster fathers and Kicva’s descent · lines 6285–6496",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Branwen · The brothers at Harlech and the Irish marriage · lines 6501–6708",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Branwen · The starling, the grant of Ireland and the broken peace · lines 6710–6887",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Branwen · The survivors, the usurpation and the two feasts · lines 6889–6992",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Manawyddan · The inheritance, the wedding and the three trades · lines 6997–7154",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Manawyddan · The missing pair, the mouse and Llwyd’s account · lines 7156–7437",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Math · The southern cantrevs, the swine and the war · lines 7442–7633",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Math · Goewin’s testimony, the three sons and the children of Arianrod · lines 7635–7770",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Math · A name, arms, a bride and a grant of land · lines 7771–7892",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Math · Gronw’s seizure of Ardudwy and Llew’s recovery · lines 7894–8123"
+  ],
+  "routes": [
+    {
+      "name": "How the heir comes home",
+      "tint": "#993722",
+      "major": true,
+      "note": "A resemblance to Pwyll persuades Teirnyon. The court then settles both the name and the boy’s future care.",
+      "visits": [
+        {
+          "id": "heir/teirnyon",
+          "place": "Teirnyon",
+          "label": "A likeness",
+          "locator": "Guest · Pwyll · 5901–5918, 5984–6000, 6404–6425",
+          "note": "Arawn could borrow Pwyll’s face for a year. Now a likeness helps recover an heir. Teirnyon once followed Pwyll and recognises the features of his old lord in the boy.",
+          "refs": [0, 1, 3]
+        },
+        {
+          "id": "heir/rhiannon",
+          "place": "Rhiannon",
+          "label": "A refusal at the gate",
+          "locator": "Guest · Pwyll · 6427–6438",
+          "note": "Mother and son speak before either recognises the other. She offers to carry the travellers and the boy joins Teirnyon in refusing.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "heir/pendaran",
+          "place": "Pendaran Dyved",
+          "label": "A new name",
+          "locator": "Guest · Pwyll · 6448–6461",
+          "note": "Pendaran hears a name in Rhiannon’s first response to the good news. The foster name gives way to Pryderi.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "heir/pwyll",
+          "place": "Pwyll",
+          "label": "Two foster fathers",
+          "locator": "Guest · Pwyll · 6462–6475",
+          "note": "Pwyll promises to protect Teirnyon’s holdings. He entrusts the boy to Pendaran and asks both men to remain foster fathers.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "heir/pryderi",
+          "place": "Pryderi",
+          "label": "Seven and seven more",
+          "locator": "Guest · Pwyll · 6480–6491",
+          "note": "After Pwyll’s death the son rules Dyved’s seven cantrevs. He adds three of Ystrad Tywi and four of Cardigan.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "heir/kicva",
+          "place": "Kicva",
+          "label": "A wife for the ruler",
+          "locator": "Guest · Pwyll · 6491–6494 · Manawyddan · 7018–7019",
+          "note": "The first branch ends with the choice of Kicva. Pryderi names her again before explaining who inherits.",
+          "refs": [0, 3, 7]
+        }
+      ],
+      "stops": ["Teirnyon", "Rhiannon", "Pendaran Dyved", "Pwyll", "Pryderi", "Kicva"],
+      "refs": [0, 1, 3, 7]
+    },
+    {
+      "name": "A boy among his uncles",
+      "tint": "#42623f",
+      "major": true,
+      "note": "At the peace feast Gwern receives sovereignty. Trace the order in which his mother’s brothers receive him.",
+      "visits": [
+        {
+          "id": "king/branwen",
+          "place": "Branwen",
+          "label": "The purpose of peace",
+          "locator": "Guest · Branwen · 6797–6805, 6823–6826",
+          "note": "The envoys present Ireland for Branwen’s son as amends for her treatment. She advises peace when the offer is enlarged.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "king/matholwch",
+          "place": "Matholwch",
+          "label": "A larger offer",
+          "locator": "Guest · Branwen · 6811–6821",
+          "note": "Matholwch’s messengers propose a house for both hosts and terms that put the kingdom at Bendigeid Vran’s disposal.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "king/gwern",
+          "place": "Gwern",
+          "label": "The new king",
+          "locator": "Guest · Branwen · 6849–6853",
+          "note": "The hosts sit on opposite sides of the house. The narrator gives the sovereignty to the child.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "king/vran",
+          "place": "Bendigeid Vran",
+          "label": "First call",
+          "locator": "Guest · Branwen · 6852–6855",
+          "note": "The first person to summon Gwern once peace is concluded is the brother who questioned the initial offer.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "king/manawyddan",
+          "place": "Manawyddan",
+          "label": "A welcome",
+          "locator": "Guest · Branwen · 6853–6856",
+          "note": "The boy goes on to Manawyddan. Everyone seeing him loves him, the narrator says.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "king/nissyen",
+          "place": "Nissyen",
+          "label": "The peacemaker",
+          "locator": "Guest · Branwen · 6512–6516, 6855–6857",
+          "note": "Gwern goes willingly when Nissyen calls him. Earlier we were told of Nissyen’s skill in reuniting an angry family.",
+          "refs": [0, 4, 5]
+        },
+        {
+          "id": "king/evnissyen",
+          "place": "Evnissyen",
+          "label": "The succession ends",
+          "locator": "Guest · Branwen · 6856–6874",
+          "note": "Claiming the same privilege as the other uncles, Evnissyen takes Gwern and throws him into the fire. The boy’s death ends the peace.",
+          "refs": [0, 5]
+        }
+      ],
+      "stops": ["Branwen", "Matholwch", "Gwern", "Bendigeid Vran", "Manawyddan", "Nissyen", "Evnissyen"],
+      "refs": [0, 5, 4]
+    },
+    {
+      "name": "An island lost, a home offered",
+      "tint": "#225e69",
+      "major": true,
+      "note": "News of a new king reaches the survivors before Harlech. In London it becomes a question of where to sleep.",
+      "visits": [
+        {
+          "id": "crown/vran",
+          "place": "Bendigeid Vran",
+          "label": "King in London",
+          "locator": "Guest · Branwen · 6505–6509, 6738–6750",
+          "note": "The crowned king leaves for Ireland after a council names the princes who will guard the island.",
+          "refs": [0, 4, 5]
+        },
+        {
+          "id": "crown/caradawc",
+          "place": "Caradawc",
+          "label": "A charge in Edeyrnion",
+          "locator": "Guest · Branwen · 6741–6750, 6922–6931",
+          "note": "The son of Bran heads the seven princes. A report on the road says only the page escapes into the wood.",
+          "refs": [0, 5, 6]
+        },
+        {
+          "id": "crown/caswallawn",
+          "place": "Caswallawn",
+          "label": "A sword under a veil",
+          "locator": "Guest · Branwen · 6917–6931",
+          "note": "Travellers say Caswallawn now wears the crown. He kills six unseen. Grief kills Caradawc.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "crown/manawyddan",
+          "place": "Manawyddan",
+          "label": "No resting place",
+          "locator": "Guest · Manawyddan · 7001–7013",
+          "note": "His cousin’s accession grieves Manawyddan. He cannot live happily with the man who occupies his brother’s place.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "crown/pryderi",
+          "place": "Pryderi",
+          "label": "A right reserved",
+          "locator": "Guest · Manawyddan · 7014–7024",
+          "note": "Pryderi separates enjoyment of seven cantrevs from inheritance. He offers the former to his friend and keeps the latter.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "crown/rhiannon",
+          "place": "Rhiannon",
+          "label": "A marriage in Dyved",
+          "locator": "Guest · Manawyddan · 7029–7047",
+          "note": "After meeting Manawyddan, Rhiannon freely answers her son’s proposal. They marry during the feast.",
+          "refs": [0, 7]
+        }
+      ],
+      "stops": ["Bendigeid Vran", "Caradawc", "Caswallawn", "Manawyddan", "Pryderi", "Rhiannon"],
+      "refs": [0, 4, 5, 6, 7]
+    },
+    {
+      "name": "The reach of a promise",
+      "tint": "#ae752e",
+      "major": true,
+      "note": "The man inside the bag gives sureties. Someone else later claims the right to avenge him.",
+      "visits": [
+        {
+          "id": "revenge/gwawl",
+          "place": "Gwawl",
+          "label": "The public boon",
+          "locator": "Guest · Pwyll · 6143–6164",
+          "note": "Gwawl invokes the nobles who heard Pwyll’s open promise and demands his bride.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "revenge/rhiannon",
+          "place": "Rhiannon",
+          "label": "Terms of release",
+          "locator": "Guest · Pwyll · 6233–6243",
+          "note": "Rhiannon insists that Gwawl satisfy the claimants to gifts and pledge never to seek revenge.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "revenge/heveydd",
+          "place": "Heveydd Hên",
+          "label": "Sureties",
+          "locator": "Guest · Pwyll · 6244–6250",
+          "note": "Heveydd names the men who will answer for Gwawl once they are released.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "revenge/llwyd",
+          "place": "Llwyd",
+          "label": "A friend acts",
+          "locator": "Guest · Manawyddan · 7383–7391",
+          "note": "Llwyd says his friendship with Gwawl moved him to cast the spell. He identifies Pwyll’s son as the target.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "revenge/mouse",
+          "place": "Llwyd’s wife",
+          "label": "The third night",
+          "locator": "Guest · Manawyddan · 7392–7401",
+          "note": "Llwyd attributes the third raid to the women of the court. The captured mouse is his pregnant wife.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "revenge/manawyddan",
+          "place": "Manawyddan",
+          "label": "Another pledge",
+          "locator": "Guest · Manawyddan · 7402–7419",
+          "note": "Manawyddan asks that no vengeance fall on him or either prisoner and keeps the mouse until both return.",
+          "refs": [0, 8]
+        }
+      ],
+      "stops": ["Gwawl", "Rhiannon", "Heveydd Hên", "Llwyd", "Llwyd’s wife", "Manawyddan"],
+      "refs": [0, 2, 8]
+    },
+    {
+      "name": "From the war to Gwynedd",
+      "tint": "#225e69",
+      "major": true,
+      "note": "A war brings two households into conflict. The next grant of land comes only after Math has reckoned with his nephews.",
+      "visits": [
+        {
+          "id": "inheritance/pryderi",
+          "place": "Pryderi",
+          "label": "The southern lord",
+          "locator": "Guest · Math · 7446–7449, 7602–7621",
+          "note": "The fourth branch opens with twenty-one southern cantrevs under Pryderi. After the fighting he calls out Gwydion.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "inheritance/goewin",
+          "place": "Goewin",
+          "label": "The accusation",
+          "locator": "Guest · Math · 7635–7649",
+          "note": "After the war Goewin names both of Math’s nephews. Math promises her marriage and his dominions.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "inheritance/gilvaethwy",
+          "place": "Gilvaethwy",
+          "label": "Three annual returns",
+          "locator": "Guest · Math · 7661–7708",
+          "note": "Math transforms the brothers together. The verse credits the three sons born during this punishment to Gilvaethwy.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "inheritance/arianrod",
+          "place": "Arianrod",
+          "label": "A condition",
+          "locator": "Guest · Math · 7754–7769, 7862–7873",
+          "note": "Arianrod first reserves naming to herself. After Gwydion also gets arms for the boy, she rules out a wife of the present human race.",
+          "refs": [0, 10, 11]
+        },
+        {
+          "id": "inheritance/gwydion",
+          "place": "Gwydion",
+          "label": "A request after the wedding",
+          "locator": "Guest · Math · 7875–7887",
+          "note": "Gwydion helps make a bride from flowers. After the feast he reminds Math that the youth needs an estate.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "inheritance/math",
+          "place": "Math",
+          "label": "A cantrev granted",
+          "locator": "Guest · Math · 7885–7892",
+          "note": "Math gives Dinodig to Llew. The narrator associates that name with Eivionydd and Ardudwy.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "inheritance/blodeuwedd",
+          "place": "Blodeuwedd",
+          "label": "An invitation",
+          "locator": "Guest · Math · 7894–7919",
+          "note": "While Llew visits Math, Blodeuwedd invites a hunter to the palace. They fall in love.",
+          "refs": [0, 12]
+        },
+        {
+          "id": "inheritance/gronw",
+          "place": "Gronw Pebyr",
+          "label": "The seizure",
+          "locator": "Guest · Math · 7995–8004",
+          "note": "With Llew gone in eagle form, Gronw takes Ardudwy and rules it alongside his own land.",
+          "refs": [0, 12]
+        },
+        {
+          "id": "inheritance/llew",
+          "place": "Llew Llaw Gyffes",
+          "label": "The return",
+          "locator": "Guest · Math · 8106–8123",
+          "note": "Llew kills Gronw despite the intervening stone and takes possession a second time. The last lines extend his rule to Gwynedd.",
+          "refs": [0, 12]
+        }
+      ],
+      "stops": [
+        "Pryderi", "Goewin", "Gilvaethwy", "Arianrod", "Gwydion", "Math", "Blodeuwedd", "Gronw Pebyr",
+        "Llew Llaw Gyffes"
+      ],
+      "refs": [0, 9, 10, 11, 12]
+    }
+  ],
+  "limits": "Lady Charlotte Guest, Gutenberg 5160. Line numbers count the header and blank lines. Rows group households and episodes. Pendaran stands beside his ward. Upper and lower pedigrees have separate generations. Penardun’s children are shown where the narrator names the mother. Guest gives no father for Llew. The three animal births are assigned as in Math’s verse. The routes follow claims and responses across the families."
 }

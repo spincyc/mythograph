@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 69 | 690 | 298 | 236 | 156 | 253 | 189 |
+| Current inventory | 759 | 77 | 682 | 291 | 235 | 156 | 253 | 189 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 452 | 28 | 34 | 2 | 46 | 23 |
+| Current inventory | 444 | 26 | 33 | 2 | 46 | 23 |
 
 ## Family medians
 
@@ -29,15 +29,15 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 9 | 46 | 0 | 0 | 8 | 8 |
+| land | Current inventory | 172 | 9 | 48 | 0 | 0 | 8 | 9 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 4 | 38 | 34 | 0 | 0 | 9 |
+| timeline | Current inventory | 163 | 5 | 39 | 34 | 0 | 0 | 9 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
-| genealogy | Current inventory | 77 | 4 | 21 | 0 | 0 | 0 | 8 |
+| genealogy | Current inventory | 77 | 4 | 22 | 0 | 0 | 0 | 9 |
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-74 sheets in 14 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+82 sheets in 16 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -97,10 +97,18 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `low-town-return-face` | 0 | 0 | 0 | 86 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
 | `low-town-return-timeline` | 1 → 5 | 17 → 70 | 17 → 32 | 0 | 0 | 1 → 8 | 0 | 0 | 0 | P0 |
 | `low-town-timeline` | 1 → 5 | 14 → 58 | 14 → 29 | 0 | 0 | 2 → 8 | 0 | 0 | 0 | P0 |
+| `mabinogion` | 0 | 0 | 0 | 229 → 230 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
+| `mabinogion-journey` | 2 → 10 | 10 → 61 | 0 | 0 | 3 → 9 | 8 → 9 | 8 → 51 | 175 → 218 | 0 | Pass |
+| `mabinogion-kin` | 0 → 5 | 0 → 34 | 0 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
+| `mabinogion-timeline` | 1 → 7 | 28 → 157 | 28 → 72 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
 | `malory` | 0 | 0 | 0 | 62 → 66 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
 | `malory-kin` | 0 → 6 | 0 → 38 | 0 | 0 | 0 | 1 → 16 | 0 | 0 | 0 | Pass |
 | `malory-shores` | 4 → 9 | 17 → 50 | 0 | 0 | 6 → 8 | 1 → 6 | 13 → 38 | 190 → 348 | 0 | Pass |
 | `malory-timeline` | 5 → 7 | 49 → 94 | 25 → 58 | 0 | 0 | 1 → 23 | 0 | 0 | 0 | Pass |
+| `orlando-furioso` | 3 → 10 | 16 → 62 | 0 | 0 | 0 → 13 | 1 → 8 | 5 → 39 | 206 → 254 | 0 | Pass |
+| `orlando-furioso-kin` | 0 → 5 | 0 → 35 | 0 | 0 | 0 | 1 → 10 | 0 | 0 | 0 | Pass |
+| `orlando-furioso-ring` | 0 | 0 | 0 | 43 → 75 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
+| `orlando-furioso-timeline` | 1 → 7 | 42 → 188 | 42 → 91 | 0 | 0 | 1 → 14 | 0 | 0 | 0 | Pass |
 | `pan-tadeusz` | 0 | 0 | 0 | 71 → 78 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
 | `pan-tadeusz-kin` | 0 → 6 | 0 → 41 | 0 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
 | `pan-tadeusz-land` | 2 → 12 | 7 → 70 | 0 | 0 | 0 → 7 | 1 → 13 | 5 → 54 | 153 → 280 | 0 | Pass |

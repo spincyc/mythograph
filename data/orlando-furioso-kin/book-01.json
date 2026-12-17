@@ -1,6 +1,338 @@
 {
   "title": "Orlando Furioso",
-  "sources": ["https://www.gutenberg.org/cache/epub/615/pg615.txt"],
-  "routes": [],
-  "limits": "William Stewart Rose’s translation, Project Gutenberg 615. Selected kin and marriages. The phantom’s two names establish no family tie. Leo’s award in XLV is distinct from the wedding in XLVI. The three emblems are imagined."
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/615/pg615.txt",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), I.I–X, XXV–XXX. The dedication, Charles’s promise and Argalia’s ghost.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), VI.XXXII–XXXIII and VIII.XVII–XVIII, XXVII–XXVIII, XLIII, LXXXIV–LXXXVII. The English heir, the golden lance, Angelica’s lament and Charles’s absent nephew.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), III.XVI–XXV, XLVI–LVIII. Merlin’s charge and Melissa’s procession of heirs.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XII.XX, XXXI–XXXV. The shared image, the oath over the helmet and the decision against an escort.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XIX.XXXIII–XL, XXIII.XII–XVIII, CIV, CXIX–CXX and XXX.XVI. The marriage, Astolpho’s parting gifts, the bracelet and projected crown.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XXV.XXII–XXIV, XXXII.XLVIII, LXXV–LXXVI and XXXVI.XIII, XXIII–XXV, XLVI–XLVII, LVIII–LXXXIII. The lance, two sets of twins and the feud over Risa.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XLI.LIV, LX–LXVII. The hermit foresees a namesake and the naming of Este.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XLIV.X–XIII, XXXV–XXXVIII, LIII. Rinaldo’s pledge and Constantine’s embassy.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XLV.LXIII–LXXXII and XLVI.LVII–LXXIII, CI. Trial by combat, disclosure and feast."
+  ],
+  "routes": [
+    {
+      "name": "The bride Charles could not award",
+      "note": "The emperor’s attempt to turn desire into military service breaks down with the rout. The surviving token of Orlando’s courtship proves another man’s marriage.",
+      "visits": [
+        {
+          "id": "choice/orlando",
+          "place": "Orlando",
+          "label": "Rivals within the family",
+          "locator": "I.V–VIII",
+          "note": "Orlando brings Angelica west. When he reaches the camp he finds his claim contested by a kinsman.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "choice/rinaldo",
+          "place": "Rinaldo",
+          "label": "A second claimant",
+          "locator": "I.VIII",
+          "note": "The rival in the dispute is Orlando’s cousin. Charles fears that he will lose the help of both men.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "choice/charles",
+          "place": "Charles",
+          "label": "A prize for service",
+          "locator": "I.VIII–X",
+          "note": "Namus is to guard the woman until the battle shows who has served best. His own capture puts an end to that scheme.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "choice/galaphron",
+          "place": "Galaphron",
+          "label": "A distant court",
+          "locator": "XII.XXXV",
+          "note": "The king’s daughter considers taking one of her admirers to escort her to her father’s country. She decides to travel alone.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "choice/angelica",
+          "place": "Angelica",
+          "label": "She gives the bracelet away",
+          "locator": "XIX.XXXIII–XL",
+          "note": "She marries in the shepherds’ house. She can pay for its hospitality with the bracelet Orlando once gave her.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "choice/medoro",
+          "place": "Medoro",
+          "label": "The bridegroom named",
+          "locator": "XXIII.CIV, CXIX–CXX",
+          "note": "The shepherd’s account of the wounded youth and the gift he produces leave no room for Orlando’s reading of Medoro as a pet name for himself.",
+          "refs": [0, 5]
+        }
+      ],
+      "stops": ["Orlando", "Rinaldo", "Charles", "Galaphron", "Angelica", "Medoro"],
+      "refs": [0, 1, 4, 5]
+    },
+    {
+      "name": "The king’s gift and the hidden champion",
+      "note": "A father knows why his son’s lance never fails. Its later owners think the victories their own. At Bradamant’s marriage trial the narrator explains why her opponent avoids a joust.",
+      "visits": [
+        {
+          "id": "lance/galaphron",
+          "place": "Galaphron",
+          "label": "A father’s secret",
+          "locator": "XLV.LXV",
+          "note": "The king alone knows the magic of the spear he ordered and gave his son. The revelation interrupts the preparations for Bradamant’s trial by combat.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "lance/argalia",
+          "place": "Argalia",
+          "label": "The first bearer",
+          "locator": "VIII.XVII · XXIII.XV",
+          "note": "Argalia’s lance passed to Astolpho. The poem confirms the first bearer’s parentage as the second prepares to leave it behind.",
+          "refs": [0, 2, 5]
+        },
+        {
+          "id": "lance/astolpho",
+          "place": "Astolpho",
+          "label": "A gift between cousins",
+          "locator": "XXIII.XII–XVIII",
+          "note": "To lighten his load for the flight Astolpho keeps his sword and horn and gives up the lance. His cousin Bradamant has to find a way to send his armour and horse to Mount Alban.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "lance/bradamant",
+          "place": "Bradamant",
+          "label": "Three kings unhorsed",
+          "locator": "XXXII.XLVIII, LXXV–LXXVI",
+          "note": "Bradamant takes her cousin’s horse and lance without knowing the weapon’s power. At the drawbridge she unseats three kings in succession.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "lance/richardetto",
+          "place": "Richardetto",
+          "label": "Which twin?",
+          "locator": "XXXVI.XIII",
+          "note": "The challenger’s face suggests Richardetto. Ferrau infers from the force of the attack that he has met the stronger twin, Bradamant.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "lance/marphisa",
+          "place": "Marphisa",
+          "label": "The limit of strength",
+          "locator": "XXXVI.XXIII, XLVI–XLVII",
+          "note": "The poet credits the lance for Marphisa’s repeated falls. When Bradamant means to kill the woman she takes for a rival, she throws it aside and draws her sword.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "lance/rogero",
+          "place": "Rogero",
+          "label": "Why refuse the lance?",
+          "locator": "XLV.LXIII–LXVIII",
+          "note": "Rogero has no fear of the weapon’s secret power. He chooses to fight on foot because Bradamant would recognize his horse Frontino, which she herself rode at Montalban.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "lance/leo",
+          "place": "Leo",
+          "label": "The prince gets the credit",
+          "locator": "XLV.LXIX, LXXXI–LXXXII",
+          "note": "The shield and surcoat identify the defender as Leo to Charles and his court. The man who did the fighting withdraws still wearing his helmet.",
+          "refs": [0, 9]
+        }
+      ],
+      "stops": ["Galaphron", "Argalia", "Astolpho", "Bradamant", "Richardetto", "Marphisa", "Rogero", "Leo"],
+      "refs": [0, 9, 2, 5, 6]
+    },
+    {
+      "name": "Which father should they avenge?",
+      "note": "A war fought for Troyano looks different from the twins’ side of the family. Recognition at the tomb turns a private quarrel into a dispute about allegiance.",
+      "visits": [
+        {
+          "id": "feud/agolant",
+          "place": "Agolant",
+          "label": "A family at war",
+          "locator": "XXXVI.LXXII–LXXIV",
+          "note": "Agolant brings a formidable daughter to war. Her change of sides costs her the protection of her brothers.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "feud/galaciella",
+          "place": "Galaciella",
+          "label": "A marriage across the lines",
+          "locator": "XXXVI.LX, LXXIII–LXXIV",
+          "note": "She accepts baptism to wed Rogero. Her husband’s brother betrays Risa in the hope of winning her himself.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "feud/elder",
+          "place": "Rogero II",
+          "label": "The murdered father",
+          "locator": "XXXVI.LIX–LXII",
+          "note": "The widow is sent to sea carrying his children. Atlantes finds them on a desert strand and buries their mother.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "feud/troyano",
+          "place": "Troyano",
+          "label": "The rival debt",
+          "locator": "I.I · XXXVI.LXXVI–LXXVII",
+          "note": "For Agramant this death demands a campaign against Charles. For Marphisa the dead Troyano belongs among the men who wronged her family.",
+          "refs": [0, 1, 6]
+        },
+        {
+          "id": "feud/agramant",
+          "place": "Agramant",
+          "label": "The next generation",
+          "locator": "XXXVI.LXXVII–LXXX",
+          "note": "Agramant outlives his father. His knighting of Rogero has bound one of the injured children to his service.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "feud/marphisa",
+          "place": "Marphisa",
+          "label": "A vow of vengeance",
+          "locator": "XXXVI.LXXVII–LXXVIII",
+          "note": "She would hold the children answerable now that the fathers are dead. She vows to take her own father’s faith.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "feud/rogero",
+          "place": "Rogero",
+          "label": "A knight’s objection",
+          "locator": "XXXVI.LXXX–LXXXIII",
+          "note": "Killing the man who belted him a knight would make him a traitor. He returns to his lord while awaiting a chance to change sides.",
+          "refs": [0, 6]
+        }
+      ],
+      "stops": ["Agolant", "Galaciella", "Rogero II", "Troyano", "Agramant", "Marphisa", "Rogero"],
+      "refs": [0, 6, 1]
+    },
+    {
+      "name": "Two pledges and one champion",
+      "note": "The alliance that most impresses the parents depends on the man they dismiss as penniless.",
+      "visits": [
+        {
+          "id": "pledge/rinaldo",
+          "place": "Rinaldo",
+          "label": "At the hermitage",
+          "locator": "XLIV.X–XI",
+          "note": "Persuaded by the hermit’s prediction of descendants, the brother agrees to the match. Orlando and Olivier approve.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "pledge/constantine",
+          "place": "Constantine",
+          "label": "A rival embassy",
+          "locator": "XLIV.XII–XIII",
+          "note": "In the brother’s absence a Greek proposal has put the emperor’s heir in contention.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "pledge/aymon",
+          "place": "Aymon",
+          "label": "A father counts estates",
+          "locator": "XLIV.XXXV–XXXVI",
+          "note": "Rinaldo has already given his word. The duke complains that Rogero can offer his daughter no kingdom or property.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "pledge/beatrice",
+          "place": "Beatrice",
+          "label": "An empress in prospect",
+          "locator": "XLIV.XXXVII–XXXVIII",
+          "note": "The mother tries persuasion on her daughter after scolding her son. The imperial title seems worth undoing the pledge.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "pledge/bradamant",
+          "place": "Bradamant",
+          "label": "The combat",
+          "locator": "XLV.LXIX–LXXXII",
+          "note": "Her contest seems to have settled the question in favour of Leo. The victor returns to the prince’s tent still wearing his helmet.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "pledge/leo",
+          "place": "Leo",
+          "label": "The successful rival speaks",
+          "locator": "XLVI.LVIII–LXIV",
+          "note": "Leo unmasks his champion and describes the debt behind the substitution. He wins the duke over to the match he once opposed.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "pledge/rogero",
+          "place": "Rogero",
+          "label": "At Charles’s table",
+          "locator": "XLVI.LXIV, CI",
+          "note": "The man refused for his poverty sits as bridegroom beside Charles. The ceremony leaves one more challenger to face.",
+          "refs": [0, 9]
+        }
+      ],
+      "stops": ["Rinaldo", "Constantine", "Aymon", "Beatrice", "Bradamant", "Leo", "Rogero"],
+      "refs": [0, 8, 9]
+    },
+    {
+      "name": "From the tomb to the dedication",
+      "note": "Read the family forward through two prophecies and back to the patron addressed in the opening lines. The poem selects descendants and skips generations.",
+      "visits": [
+        {
+          "id": "este/bradamant",
+          "place": "Bradamant",
+          "label": "Merlin’s instruction",
+          "locator": "III.XVI–XX",
+          "note": "The voice tells her that a line of rulers depends on her persevering in her pursuit of Rogero. Melissa makes the unborn figures visible.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "este/rogero",
+          "place": "Rogero",
+          "label": "The hermit’s knowledge",
+          "locator": "XLI.LIV, LX–LXVII",
+          "note": "After the shipwreck, a second seer knows both the knight’s early death and the future of his family. He withholds part of what he knows.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "este/son",
+          "place": "Young Rogero",
+          "label": "The name of Este",
+          "locator": "XLI.LXIII–LXV",
+          "note": "The son will help Charles against the Lombards. The poet derives the name Este from a Latin command spoken when Charles gives him dominion.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "este/hubert",
+          "place": "Hubert",
+          "label": "The defender",
+          "locator": "III.XXV",
+          "note": "Melissa singles out the grandson for his future service to the Church. The account soon accelerates through a succession of captains.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "este/hercules",
+          "place": "Hercules",
+          "label": "Many generations later",
+          "locator": "III.XLVI–L",
+          "note": "His record at Budrio opens the portrait. It closes with the gift of two unusually loyal brothers to his people.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "este/alphonso",
+          "place": "Alphonso",
+          "label": "Mutual protection",
+          "locator": "III.L–LI",
+          "note": "The brothers’ attachment is worth more to the town than a double wall. Alphonso receives particular praise for justice.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "este/hippolitus",
+          "place": "Hippolitus",
+          "label": "The poem’s listener",
+          "locator": "III.LVI · I.III–IV",
+          "note": "The cardinal whom Melissa sees from the past is also the man invited at the outset to hear the deeds of his ancestor.",
+          "refs": [0, 1, 3]
+        }
+      ],
+      "stops": ["Bradamant", "Rogero", "Young Rogero", "Hubert", "Hercules", "Alphonso", "Hippolitus"],
+      "refs": [0, 3, 7, 1]
+    }
+  ],
+  "limits": "William Stewart Rose’s translation, Project Gutenberg 615. Selected kin and marriages in Rose. Leo’s award in XLV gives him no marriage line. The kinship routes follow claims, including failed ones. Este descent follows Ariosto’s prophecies. The three emblems are imagined."
 }

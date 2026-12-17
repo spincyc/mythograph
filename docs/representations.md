@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,491 events and 1203 links each have a locator and at least one source. The 77 genealogies have 1911 cards and 659 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4517 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,584 events and 1212 links each have a locator and at least one source. The 77 genealogies have 1953 cards and 659 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4530 indexed stops.
 
 <!-- /guide -->
 
@@ -159,14 +159,14 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Soft Touch | [chronicle · 32](../data/low-town-return-timeline/geography.json) | — | [board · Before the frown](../data/low-town-return-face/map.json) | — |
 | Low Town | [warp · narrative · 29](../data/low-town-timeline/geography.json) | — | [board · An alley and a name](../data/low-town-alleys/map.json) | — |
 | The Lusiads | [warp · narrative · 22](../data/lusiads-timeline/geography.json) | — | [itinerary · Who goes ashore?](../data/lusiads-itinerary/map.json) | — |
-| The Four Branches of the Mabinogi | [chronicle · 28](../data/mabinogion-timeline/geography.json) | [13 / 4 / 6](../data/mabinogion-kin/geography.json) | [board · One child, two names](../data/mabinogion/map.json) | — |
+| The Four Branches of the Mabinogi | [chronicle · 72](../data/mabinogion-timeline/geography.json) | [38 / 9 / 23](../data/mabinogion-kin/geography.json) | [board · One child, two names](../data/mabinogion/map.json) | — |
 | Le Morte d’Arthur | [braid · 58](../data/malory-timeline/geography.json) | [36 / 6 / 24](../data/malory-kin/geography.json) | [board · The books at Salisbury](../data/malory/map.json) | — |
 | The Travels of Sir John Mandeville | [chronicle · 16](../data/mandeville-timeline/geography.json) | — | [itinerary · In sight before arrival](../data/mandeville-itinerary/map.json) | — |
 | The Book of Ser Marco Polo | [chronicle · 17](../data/marco-polo-timeline/geography.json) | — | [itinerary · Who stayed a year?](../data/marco-polo-itinerary/map.json) | — |
 | Martín Fierro | [chronicle · 15](../data/martin-fierro-timeline/geography.json) | — | [itinerary · Companions at the crossing](../data/martin-fierro-itinerary/map.json) | — |
 | Metamorphoses | [chronicle · 39](../data/metamorphoses-timeline/geography.json) | — | [board · Who names the bird?](../data/metamorphoses/map.json) | — |
 | Moll Flanders | [chronicle · 31](../data/moll-flanders-timeline/geography.json) | — | [itinerary · Eight years on either side](../data/moll-flanders-itinerary/map.json) | — |
-| Orlando Furioso | [chronicle · 42](../data/orlando-furioso-timeline/geography.json) | [11 / 4 / 1](../data/orlando-furioso-kin/geography.json) | [board · The borrowed face](../data/orlando-furioso-ring/map.json) | — |
+| Orlando Furioso | [chronicle · 91](../data/orlando-furioso-timeline/geography.json) | [28 / 4 / 14](../data/orlando-furioso-kin/geography.json) | [board · The borrowed face](../data/orlando-furioso-ring/map.json) | — |
 | Os Sertões | [chronicle · 19](../data/os-sertoes-timeline/geography.json) | — | [itinerary · Who reaches the square?](../data/os-sertoes-itinerary/map.json) | — |
 | Paradise Lost | [warp · narrative · 50](../data/paradise-lost-timeline/geography.json) | [25 / 6 / 14](../data/paradise-lost-kin/geography.json) | [board · One road, twice told](../data/paradise-lost-bridge/map.json) | — |
 | The Pilgrim’s Progress | [chronicle · 32](../data/pilgrims-progress-timeline/geography.json) | [14 / 5 / 4](../data/pilgrims-progress-kin/geography.json) | [board · Who gets through?](../data/pilgrims-progress-crossings/map.json) | — |

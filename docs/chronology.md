@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,491 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,584 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1203 connections, including 215 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1212 connections, including 215 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -111,14 +111,14 @@ The reader’s **Links** view lets you inspect 1203 connections, including 215 j
 | [The Soft Touch](#low-town-return) | chronicle | 1 book | 32 | 9 |
 | [Low Town](#low-town) | warp · narrative | 1 book | 29 | 5 |
 | [The Lusiads](#lusiads) | warp · narrative | 1 book | 22 | 3 |
-| [The Four Branches of the Mabinogi](#mabinogion) | chronicle | 1 book | 28 | 2 |
+| [The Four Branches of the Mabinogi](#mabinogion) | chronicle | 1 book | 72 | 7 |
 | [Le Morte d’Arthur](#malory) | braid | 1 book | 58 | 9 |
 | [The Travels of Sir John Mandeville](#mandeville) | chronicle | 1 book | 16 | 4 |
 | [The Book of Ser Marco Polo](#marco-polo) | chronicle | 1 book | 17 | 5 |
 | [Martín Fierro](#martin-fierro) | chronicle | 2 books | 15 | 6 |
 | [Metamorphoses](#metamorphoses) | chronicle | 1 book | 39 | 11 |
 | [Moll Flanders](#moll-flanders) | chronicle | 1 book | 31 | 6 |
-| [Orlando Furioso](#orlando-furioso) | chronicle | 1 book | 42 | 3 |
+| [Orlando Furioso](#orlando-furioso) | chronicle | 1 book | 91 | 7 |
 | [Os Sertões](#os-sertoes) | chronicle | 1 book | 19 | 2 |
 | [Paradise Lost](#paradise-lost) | warp · narrative | 1 book | 50 | 7 |
 | [The Pilgrim’s Progress](#pilgrims-progress) | chronicle | 2 parts | 32 | 6 |
@@ -1229,9 +1229,9 @@ Follow selected stanzas of Rose’s verse. In XII.XX one heading holds both view
 
 The leap from heaven to earth in XXXV.XXX belongs to the narrator. Astolpho stays with John. Follow the flask to Orlando in XXXIX.LVII.
 
-Spacing counts selected passages only. Two glances can share a stanza even when the knights look separately. The Arguments can run ahead of the verse, as Catay does in XIX.
+Spacing within each section counts selected passages only. Two glances can share a stanza even when the knights look separately. The Arguments can run ahead of the verse, as Catay does in XIX.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/615/pg615.txt>)
+[Source 1](<https://www.gutenberg.org/cache/epub/615/pg615.txt>) · [Source 5](<Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XII.VI, XIV–XXXVII, LXV–LXVI and XIII.LXXVIII–LXXXI. The apparition and the two women’s separate arrivals.>) · [Source 7](<Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XIX.Argument, XVII, XXXIII–XLII, XX.LXXXVII–LXXXVIII and XXI.LXXII. The bracelet, beach, horn and a battle heard from a distance.>) · [Source 11](<Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XXXIV.LXVII–LXX and LXXXIII–LXXXVII, XXXV.XXX and XXXVI.LIX–LXVII. The two vessels, the poet’s leap and recognition at the tomb.>) · [Source 12](<Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XXXVII.CXVI–CXXII, XXXVIII.XXIII–XXIV and XXXIX.XV–XVI, LVII and LXV. The new law, baptism, descent, cure and postponed assault.>)
 
 <a id="os-sertoes"></a>
 ## [Os Sertões](../data/os-sertoes-timeline/geography.json)

@@ -60,3 +60,36 @@ test("All four readings fit the library and the journeys open their cited passag
   for (const w of worlds) assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w), w.id);
   assert.deepEqual(lintCanon({worlds, chapters:{}, comparisons:{atlases:[]}, tours:{tours:[]}}), []);
 });
+
+test("Gwern receives the crown before the four calls at the Irish feast", () => {
+  const { nodes, unions, edges } = kin.geography;
+  assert.deepEqual(nodes.find(n => n.id === "gwynn").aliases, ["Gwynn Gohoyw", "Gwynn Gloyw"]);
+  assert.deepEqual(unions.find(u => u.partners.includes("eurosswydd")).children, ["nissyen", "evnissyen"]);
+  const feast = kin.books[0].routes.find(r => r.visits[0].id === "king/branwen");
+  assert.deepEqual(feast.stops.slice(-5), ["Gwern", "Bendigeid Vran", "Manawyddan", "Nissyen", "Evnissyen"]);
+  assert.deepEqual(edges.filter(e => e.to === "llew").map(e => [e.from, e.kind]),
+    [["arianrod", "parent"], ["gwydion", "foster"]]);
+});
+
+test("The three Mochdrevs flank Mochnant and the herd stops before the men do", () => {
+  const drive = journey.books[0].routes.find(r => r.visits[0].id === "pigs/bards");
+  assert.deepEqual(drive.stops, ["Rhuddlan Teivi", "Mochdrev · I", "Mochdrev · II", "Mochnant",
+    "Mochdrev · III", "Creuwyryon", "Caer Dathyl"]);
+  assert.match(drive.visits.at(-2).note, /herd stays behind/);
+  for (const r of journey.books[0].routes) {
+    assert.deepEqual(r.visits.map(v => v.place), r.stops);
+    assert.ok(r.visits.every(v => /Guest · (Pwyll|Branwen|Manawyddan|Math) · \d{4}–\d{4}/.test(v.locator)));
+  }
+});
+
+test("The chronicle keeps both accounts of the covenant and continues to Llew’s rule of Gwynedd", () => {
+  const { events, links } = time.geography;
+  assert.match(events.find(e => e.id === "covenant").note, /doubles/);
+  assert.match(events.find(e => e.id === "illusion").note, /gifts and sales/);
+  assert.ok(links.some(l => l.from === "illusion" && l.to === "combat" && l.kind === "causal"));
+  assert.deepEqual(events.slice(-5).map(e => e.id), ["eagle", "songs", "bird", "slab", "gwynedd"]);
+  assert.deepEqual(time.books[0].routes[0].stops, events.map(e => e.name));
+  const resumed = life.geography.spec.find(m => m.id === "speech");
+  assert.match(resumed.locator, /7511–7522, 7602–7616/);
+  assert.ok(resumed.refs.some(i => life.geography.sources[i].includes("covenant")));
+});

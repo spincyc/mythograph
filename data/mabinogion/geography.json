@@ -1,7 +1,21 @@
 {
   "chart": "diagram",
   "note": "How far can one child’s name carry us through the Four Branches? Follow the broad line from Gwri to Pryderi’s grave. Six men join him after Ireland. At the bowl the thin line for speech breaks. In Math he speaks for his men. Open the third door below to see what returns while the company stays in place.",
-  "sources": ["https://www.gutenberg.org/cache/epub/5160/pg5160.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/5160/pg5160.txt",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Pwyll · The disappearance and Rhiannon’s penance · lines 6297–6344",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Pwyll · The colt, the satin mantle and the name Gwri · lines 6353–6386",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Pwyll · The child at the horseblock and Pendaran’s intervention · lines 6404–6475",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Branwen · The seven, their charge and the eighth companion · lines 6890–6915",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Branwen · The birds at Harlech and the third door at Gwales · lines 6933–6970",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Manawyddan · The chain and the two captives · lines 7181–7214",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Manawyddan · Manawyddan’s last demand and the release · lines 7402–7430",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Math · Pryderi explains his covenant to Gwydion · lines 7511–7522",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Math · The challenge and the burial above Melenryd · lines 7602–7626",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Math · A bride made from three kinds of blossom · lines 7875–7885",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Math · Gwydion’s sentence and the meaning of Blodeuwedd · lines 8073–8088",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Guest’s note 3 · Pryderi · line 9552"
+  ],
   "archetype": "board",
   "cartouche": [700, 91],
   "spec": [
@@ -293,7 +307,7 @@
       "name": "The satin mantle",
       "locator": "Guest · Pwyll · 6353–6386",
       "note": "Teirnyon runs outside after saving the colt. At his door he finds a child wrapped in satin. He and his wife call the boy Gwri Wallt Euryn for his golden hair.",
-      "refs": [0]
+      "refs": [0, 2]
     },
     {
       "mark": "shape",
@@ -458,7 +472,7 @@
       "name": "The door towards Cornwall",
       "locator": "Guest · Branwen · 6941–6954",
       "note": "Two doors stand open and the third is shut. In the hall the company forget their sorrows. The narrator counts eighty years. None of the seven can say how much time has passed.",
-      "refs": [0]
+      "refs": [0, 5]
     },
     { "mark": "rule", "points": [[574,310], [600,310]], "weight": 3, "tint": "red" },
     { "mark": "rule", "points": [[574,366], [600,366]], "weight": 3, "tint": "red" },
@@ -599,7 +613,7 @@
       "name": "The chains have no end",
       "locator": "Guest · Manawyddan · 7181–7211",
       "note": "Pryderi goes after his dogs. A golden bowl catches his hands and the marble beneath it holds his feet. He cannot speak. Rhiannon follows, asks him what he is doing and touches the bowl too. Both fall silent.",
-      "refs": [0]
+      "refs": [0, 6]
     },
     {
       "mark": "shape",
@@ -713,7 +727,7 @@
       "name": "Blodeuwedd",
       "locator": "Guest · Math · 7876–7885, 8073–8088",
       "note": "Math and Gwydion make Llew a wife from oak, broom and meadow-sweet. They name her Blodeuwedd. Much later Gwydion punishes her by turning her into an owl. He says she will keep her name.",
-      "refs": [0]
+      "refs": [0, 10, 11]
     },
     {
       "mark": "shape",
@@ -914,6 +928,19 @@
       "tint": "teal"
     },
     {
+      "mark": "key",
+      "at": [119, 473],
+      "columns": 4,
+      "width": 327,
+      "size": 19,
+      "items": [
+        { "shape": "diamond", "tint": "red", "text": "The new name" },
+        { "shape": "circle", "tint": "teal", "text": "Six companions" },
+        { "line": "solid", "tint": "teal", "text": "Pryderi’s speech" },
+        { "line": "solid", "tint": "red", "text": "Pryderi’s life" }
+      ]
+    },
+    {
       "mark": "rule",
       "points": [
         [397,510], [401.6,510.2], [406.2,510.9], [410.8,512.1], [415.4,513.6], [420,515.6], [424.6,518],
@@ -1022,7 +1049,17 @@
     { "mark": "dot", "at": [397, 594], "r": 4.5, "tint": "teal" },
     { "mark": "dot", "at": [673, 594], "r": 4.5, "tint": "teal" },
     { "mark": "rule", "points": [[78,552], [1133,552]], "weight": 8, "tint": "red" },
-    { "mark": "dot", "at": [78, 552], "r": 11, "tint": "red" },
+    {
+      "mark": "dot",
+      "at": [78, 552],
+      "r": 11,
+      "tint": "red",
+      "id": "birth",
+      "name": "A child at Narberth",
+      "locator": "Guest · Pwyll · 6297–6324, 6335–6344",
+      "note": "The newborn goes missing while his guards sleep. The six women agree on their accusation before they speak to Rhiannon. Her penance makes her tell visitors the story at the gate.",
+      "refs": [0, 1]
+    },
     {
       "mark": "dot",
       "at": [205, 552],
@@ -1033,16 +1070,38 @@
       "name": "Pendaran hears a name",
       "locator": "Guest · Pwyll · 6444–6466 and Guest’s note 3 · 9552",
       "note": "Teirnyon brings his foster son Gwri Wallt Euryn to court. Rhiannon says her trouble is over. Pendaran hears a name in her words and Pwyll agrees. Guest glosses Pryderi as anxiety.",
-      "refs": [0]
+      "refs": [0, 3, 12]
     },
     { "mark": "text", "at": [129, 526], "text": "Gwri", "size": 29, "tint": "red", "style": "label" },
     { "mark": "text", "at": [275, 526], "text": "Pryderi", "size": 29, "tint": "red", "style": "label" },
     { "mark": "rule", "points": [[732,525], [822,525]], "weight": 3, "tint": "teal" },
-    { "mark": "rule", "points": [[1052,525], [1103,525]], "weight": 3, "tint": "teal" },
+    {
+      "mark": "shape",
+      "points": [[1052,524], [1103,524], [1103,526], [1052,526], [1052,524]],
+      "tint": "teal",
+      "fill": "teal",
+      "weight": 2,
+      "id": "speech",
+      "name": "He speaks again",
+      "locator": "Guest · Math · 7511–7522, 7602–7616",
+      "note": "When Gwydion asks for the swine, Pryderi explains his pact with his land. Later he asks to fight alone. We hear his voice again without learning when the power of speech came back.",
+      "refs": [0, 8, 9]
+    },
     { "mark": "rule", "points": [[822,516], [822,534]], "weight": 3, "tint": "teal" },
     { "mark": "rule", "points": [[1052,516], [1052,534]], "weight": 3, "tint": "teal" },
     { "mark": "text", "at": [932, 520], "text": "No words", "size": 23, "tint": "teal", "style": "caption" },
-    { "mark": "rule", "points": [[1133,509], [1133,595]], "weight": 8, "tint": "red" },
+    {
+      "mark": "shape",
+      "points": [[1131,509], [1135,509], [1135,595], [1131,595], [1131,509]],
+      "tint": "red",
+      "fill": "red",
+      "weight": 4,
+      "id": "end",
+      "name": "The end of one life",
+      "locator": "Guest · Math · 7618–7626, 7875–7885, 8073–8088",
+      "note": "The men of the South leave without their lord. Gwydion’s part in the story continues. He helps make Blodeuwedd and later condemns her to become a bird.",
+      "refs": [0, 9, 10, 11]
+    },
     { "mark": "text", "at": [1245, 538], "text": "Maen Tyriawc", "size": 29, "tint": "red", "style": "label" },
     { "mark": "text", "at": [1245, 574], "text": "Above Melenryd", "size": 20, "tint": "ink", "style": "caption" },
     {
@@ -1054,9 +1113,9 @@
       "tint": "red",
       "weight": 2.5,
       "box": [55, 619, 300, 62],
-      "locator": "Guest · Pwyll · 6444–6466 and note 3 · 9552",
-      "note": "Teirnyon brings his foster son Gwri Wallt Euryn to court. Rhiannon says her trouble is over. Pendaran hears a name in her words and Pwyll agrees. Guest glosses Pryderi as anxiety.",
-      "refs": [0]
+      "locator": "Guest · Pwyll · 6404–6438, 6444–6466 and note 3 · 9552",
+      "note": "Teirnyon recognises Pwyll’s features in Gwri. When the household accepts him as Pwyll’s son, Rhiannon asks whether he should keep his old name. Pendaran insists on Pryderi. The boy takes his name from her relief at the end of her anxiety.",
+      "refs": [0, 3, 12]
     },
     {
       "mark": "text",
@@ -1077,7 +1136,7 @@
       "box": [382, 619, 306, 62],
       "locator": "Guest · Branwen · 6890–6915",
       "note": "The seven men who escape are Pryderi, Manawyddan, Gluneu Eil Taran, Taliesin, Ynawc, Grudyen and Heilyn. Branwen joins them as an eighth companion. They carry the head of Bendigeid Vran.",
-      "refs": [0]
+      "refs": [0, 4]
     },
     {
       "mark": "text",
@@ -1098,7 +1157,7 @@
       "box": [711, 619, 308, 62],
       "locator": "Guest · Manawyddan · 7181–7214, 7415–7430",
       "note": "The bowl silences Pryderi and Rhiannon. Manawyddan insists on seeing them free before he releases the mouse. The tale gives us back the pair before we hear Pryderi speak again.",
-      "refs": [0]
+      "refs": [0, 6, 7]
     },
     {
       "mark": "text",
@@ -1119,7 +1178,7 @@
       "box": [1041, 619, 308, 62],
       "locator": "Guest · Math · 7602–7626",
       "note": "Pryderi asks to spare his men by fighting Gwydion himself. Strength and magic give Gwydion the victory. Pryderi lies buried at Maen Tyriawc above Melenryd.",
-      "refs": [0]
+      "refs": [0, 9]
     },
     {
       "mark": "text",
@@ -1148,9 +1207,9 @@
       "tint": "teal",
       "weight": 2.5,
       "box": [69, 813, 342, 62],
-      "locator": "Guest · Branwen · 6941–6966",
-      "note": "Heilyn opens the third door. As they look towards Cornwall and Aber Henvelen the seven remember their lost friends, especially their lord. Grief returns to them in the hall at Gwales.",
-      "refs": [0]
+      "locator": "Guest · Branwen · 6896–6906, 6941–6966",
+      "note": "The wounded king warns the seven that they must leave once the third door opens. Manawyddan recognises the forbidden door. Heilyn decides to test the warning.",
+      "refs": [0, 4, 5]
     },
     {
       "mark": "text",
@@ -1169,9 +1228,9 @@
       "tint": "red",
       "weight": 2.5,
       "box": [985, 813, 350, 62],
-      "locator": "Guest · Branwen · 6958–6966",
-      "note": "Heilyn opens the third door. As they look towards Cornwall and Aber Henvelen the seven remember their lost friends, especially their lord. Grief returns to them in the hall at Gwales.",
-      "refs": [0]
+      "locator": "Guest · Branwen · 6933–6954, 6958–6966",
+      "note": "At Harlech they hear three birds. In the hall at Gwales they forget all sorrow. When they look out, the loss of their lord presses hardest. Only then do they leave for London.",
+      "refs": [0, 5]
     },
     {
       "mark": "text",
@@ -1210,7 +1269,7 @@
       "name": "Loss remembered",
       "locator": "Guest · Branwen · 6958–6966",
       "note": "Heilyn opens the third door. As they look towards Cornwall and Aber Henvelen the seven remember their lost friends, especially their lord. Grief returns to them in the hall at Gwales.",
-      "refs": [0]
+      "refs": [0, 5]
     }
   ]
 }

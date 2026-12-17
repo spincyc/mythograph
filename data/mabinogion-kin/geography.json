@@ -1,14 +1,32 @@
 {
   "chart": "genealogy",
-  "note": "Follow the two dotted lines to a single child. Pendaran supplies the new name, then takes over from Teirnyon. The solid line of descent begins at Rhiannon’s first marriage. Her second joins two of the men who come back from Ireland, her son and his new stepfather.",
-  "sources": ["https://www.gutenberg.org/cache/epub/5160/pg5160.txt"],
-  "cartouche": [700, 59],
+  "note": "Follow the two dotted lines to one child. Rhiannon’s second marriage makes her son’s companion his stepfather. Below the seven cantrevs, begin again with Math and his sister Don. Another boy receives a name from his mother’s words.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/5160/pg5160.txt",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Pwyll · Arawn’s bargain and the two kingdoms · lines 5859–6025",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Pwyll · Rhiannon’s choice and the pledge exacted from Gwawl · lines 6029–6283",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Pwyll · The lost heir, the two foster fathers and Kicva’s descent · lines 6285–6496",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Branwen · The brothers at Harlech and the Irish marriage · lines 6501–6708",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Branwen · The starling, the grant of Ireland and the broken peace · lines 6710–6887",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Branwen · The survivors, the usurpation and the two feasts · lines 6889–6992",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Manawyddan · The inheritance, the wedding and the three trades · lines 6997–7154",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Manawyddan · The missing pair, the mouse and Llwyd’s account · lines 7156–7437",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Math · The southern cantrevs, the swine and the war · lines 7442–7633",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Math · Goewin’s testimony, the three sons and the children of Arianrod · lines 7635–7770",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Math · A name, arms, a bride and a grant of land · lines 7771–7892",
+    "Lady Charlotte Guest, The Mabinogion (Gutenberg 5160) · Math · Gronw’s seizure of Ardudwy and Llew’s recovery · lines 7894–8123"
+  ],
+  "cartouche": [700, 54],
   "subtitle": "Gwri and Pryderi are one child",
   "houses": [
     { "id": "care", "name": "Foster care", "color": "#ae752e" },
     { "id": "dyved", "name": "Rhiannon and Pwyll", "color": "#993722" },
     { "id": "llyr", "name": "Llyr’s family", "color": "#225e69" },
-    { "id": "ireland", "name": "Matholwch and Gwern", "color": "#42623f" }
+    { "id": "ireland", "name": "Matholwch and Gwern", "color": "#42623f" },
+    { "id": "brothers", "name": "Sons of Eurosswydd", "color": "#684d74" },
+    { "id": "grudge", "name": "Gwawl and his allies", "color": "#804425" },
+    { "id": "gwynedd", "name": "Math’s court", "color": "#365391" },
+    { "id": "ardudwy", "name": "The lovers in Ardudwy", "color": "#884260" }
   ],
   "nodes": [
     {
@@ -16,132 +34,145 @@
       "name": "Heveydd Hên",
       "epithet": "Rhiannon’s father",
       "house": "dyved",
-      "size": 18,
+      "at": [369, 158],
+      "generation": 0,
+      "size": 17,
+      "w": 105,
       "locator": "Guest · Pwyll · 6113–6127",
       "note": "Rhiannon tells Pwyll who her father is and why she sought him out. She chooses Pwyll and arranges to meet him at her father’s palace.",
-      "refs": [0],
-      "at": [447.2, 162],
-      "generation": 0
+      "refs": [0, 2]
     },
     {
       "id": "llyr",
       "name": "Llyr",
       "epithet": "Father of Branwen",
       "house": "llyr",
-      "size": 18,
+      "at": [660, 158],
+      "generation": 0,
+      "size": 17,
+      "w": 105,
       "locator": "Guest · Branwen · 6505–6512, 6536–6544",
       "note": "Bendigeid Vran and Manawyddan are sons of Llyr. The envoys ask for his daughter Branwen.",
-      "refs": [0],
-      "at": [853.1, 162],
-      "generation": 0
+      "refs": [0, 4]
     },
     {
       "id": "teirnyon",
       "name": "Teirnyon",
       "epithet": "Finds the child",
       "house": "care",
-      "size": 18,
+      "at": [103, 285],
+      "generation": 1,
+      "size": 17,
+      "w": 105,
       "locator": "Guest · Pwyll · 6353–6386, 6444–6466",
       "note": "He saves a colt and finds an infant at his door. At court he credits his wife with nursing the child and tells how deeply she grieves at parting with him.",
-      "refs": [0],
-      "at": [95.1, 448],
-      "generation": 1
+      "refs": [0, 3]
     },
     {
       "id": "pwyll",
       "name": "Pwyll",
       "epithet": "First husband",
       "house": "dyved",
-      "size": 18,
-      "locator": "Guest · Pwyll · 6330–6344, 6444–6474",
-      "note": "Pwyll refuses to put Rhiannon away. Once he knows who the boy is, he rewards the care he has received by pledging support to Teirnyon.",
-      "refs": [0],
-      "at": [251.2, 448],
-      "generation": 1
+      "at": [226, 285],
+      "generation": 1,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Pwyll · 5901–5918, 6019–6025, 6330–6344, 6444–6474",
+      "note": "After his exchange with Arawn, Pwyll bears the title Chief of Annwvyn. He refuses to put Rhiannon away. Once he knows who the boy is, he rewards the care he has received by pledging support to Teirnyon.",
+      "refs": [0, 1, 3]
     },
     {
       "id": "rhiannon",
       "name": "Rhiannon",
       "epithet": "Pryderi’s mother",
       "house": "dyved",
+      "at": [369, 285],
+      "generation": 1,
       "size": 18,
+      "w": 105,
       "locator": "Guest · Pwyll · 6444–6460 · Manawyddan · 7030–7047, 7196–7211",
       "note": "Her son’s return ends her trouble. As an adult he brings home Manawyddan, whom she chooses to marry. When Pryderi goes missing again she follows him to the bowl.",
-      "refs": [0],
+      "refs": [0, 3, 7, 8],
       "major": true,
-      "solid": true,
-      "at": [447.2, 448],
-      "generation": 1
+      "solid": true
     },
     {
       "id": "manawyddan",
       "name": "Manawyddan",
       "epithet": "Second husband",
       "house": "llyr",
-      "size": 18,
+      "at": [534, 285],
+      "generation": 1,
+      "size": 17,
+      "w": 105,
       "locator": "Guest · Branwen · 6505–6512, 6890–6894 · Manawyddan · 7001–7047",
       "note": "After the burial of his brother’s head, Manawyddan fears he has nowhere to stay. His fellow survivor Pryderi offers him a home.",
-      "refs": [0],
-      "at": [660.7, 448],
-      "generation": 1
+      "refs": [0, 4, 6, 7]
     },
     {
       "id": "vran",
       "name": "Bendigeid Vran",
       "epithet": "The king",
       "house": "llyr",
-      "size": 18,
+      "at": [1015, 285],
+      "generation": 1,
+      "size": 17,
+      "w": 105,
       "locator": "Guest · Branwen · 6505–6512, 6726–6750, 6896–6906",
       "note": "Branwen’s starling brings her brother word of her treatment. Wounded in Ireland, he asks the survivors to carry his head to London.",
-      "refs": [0],
-      "at": [858.6, 448],
-      "generation": 1
+      "refs": [0, 4, 5, 6]
     },
     {
       "id": "branwen",
       "name": "Branwen",
       "epithet": "The eighth",
       "house": "llyr",
-      "size": 18,
+      "at": [710, 285],
+      "generation": 1,
+      "size": 17,
+      "w": 105,
       "locator": "Guest · Branwen · 6536–6557, 6697–6708, 6908–6915",
       "note": "Her marriage is agreed in council. She bears Gwern in Ireland and returns with her brother Manawyddan and the other six men. She dies at Aber Alaw.",
-      "refs": [0],
-      "at": [1040.1, 448],
-      "generation": 1
+      "refs": [0, 4, 6]
     },
     {
       "id": "matholwch",
       "name": "Matholwch",
       "epithet": "Gwern’s father",
       "house": "ireland",
-      "size": 18,
+      "at": [861, 285],
+      "generation": 1,
+      "size": 17,
+      "w": 105,
       "locator": "Guest · Branwen · 6536–6557, 6697–6708",
       "note": "He seeks an alliance through marriage. After the feast he takes Branwen to Ireland.",
-      "refs": [0],
-      "at": [1241.1, 448],
-      "generation": 1
+      "refs": [0, 4]
     },
     {
       "id": "pendaran",
       "name": "Pendaran Dyved",
       "epithet": "Names the boy",
       "house": "care",
-      "size": 18,
+      "at": [133, 410],
+      "generation": 2,
+      "size": 17,
+      "w": 105,
       "locator": "Guest · Pwyll · 6451–6475",
       "note": "Pendaran hears Rhiannon name her son. She asks if his old name would suit him better. Pendaran insists on Pryderi, and takes him into his care.",
-      "refs": [0],
-      "at": [128.7, 783],
-      "generation": 2
+      "refs": [0, 3]
     },
     {
       "id": "pryderi",
       "name": "Pryderi",
       "epithet": "Pwyll’s son",
       "house": "dyved",
+      "at": [298, 410],
+      "generation": 2,
       "size": 18,
+      "w": 105,
       "locator": "Guest · Pwyll · 6374–6386, 6444–6475 and note 3 · 9552",
       "note": "Teirnyon brings his foster son Gwri Wallt Euryn to court. Rhiannon says her trouble is over. Pendaran hears a name in her words and Pwyll agrees. Guest glosses Pryderi as anxiety.",
-      "refs": [0],
+      "refs": [0, 3],
       "major": true,
       "solid": true,
       "aliases": ["Gwri", "Gwri Wallt Euryn"],
@@ -150,76 +181,464 @@
           "name": "Gwri Wallt Euryn",
           "kind": "name",
           "context": "Pwyll · 6374–6386 · Teirnyon and his wife choose a name for the child’s golden hair.",
-          "refs": [0]
+          "refs": [0, 3]
         },
         {
           "name": "Pryderi",
           "kind": "name",
           "context": "Pwyll · 6448–6466 · Pendaran hears a name in Rhiannon’s relief.",
-          "refs": [0]
+          "refs": [0, 3]
         }
-      ],
-      "at": [313.9, 783],
-      "generation": 2
+      ]
     },
     {
       "id": "kicva",
       "name": "Kicva",
       "epithet": "Pryderi’s wife",
       "house": "dyved",
-      "size": 18,
+      "at": [454, 410],
+      "generation": 2,
+      "size": 17,
+      "w": 105,
       "locator": "Guest · Pwyll · 6491–6494 · Manawyddan · 7014–7024, 7029–7031, 7213–7215",
       "note": "She helps Rhiannon prepare the feast that welcomes Manawyddan. When the castle vanishes, she and Manawyddan are left alone.",
-      "refs": [0],
-      "at": [504.9, 783],
-      "generation": 2
+      "refs": [0, 3, 7, 8]
     },
     {
       "id": "gwern",
       "name": "Gwern",
       "epithet": "Fostered in Ireland",
       "house": "ireland",
-      "size": 18,
-      "locator": "Guest · Branwen · 6697–6708",
-      "note": "Branwen and Matholwch send their son to be fostered in Ireland. The narrator names neither foster parent here.",
-      "refs": [0],
-      "at": [1136.5, 783],
-      "generation": 2
+      "at": [785, 410],
+      "generation": 2,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Branwen · 6697–6708, 6849–6866",
+      "note": "Branwen and Matholwch send their son to be fostered in Ireland. The narrator names neither foster parent here. At the peace feast Gwern receives sovereignty before his uncle Evnissyen kills him.",
+      "refs": [0, 4, 5]
+    },
+    {
+      "id": "gwynn",
+      "name": "Gwynn",
+      "epithet": "Two readings",
+      "house": "dyved",
+      "at": [596, 410],
+      "generation": 2,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Pwyll · 6491–6494 · Manawyddan · 7018–7019",
+      "note": "Kicva’s father is Gwynn Gohoyw in the first branch, son of Gloyw Wallt Lydan and grandson of Prince Casnar. In the third, Pryderi calls her father Gwynn Gloyw. The single card groups the two readings by Kicva’s relationship to him.",
+      "refs": [0, 3, 7],
+      "aliases": ["Gwynn Gohoyw", "Gwynn Gloyw"]
+    },
+    {
+      "id": "gwawl",
+      "name": "Gwawl",
+      "epithet": "Rival suitor",
+      "house": "grudge",
+      "at": [125, 518],
+      "generation": 3,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Pwyll · 6152–6164, 6233–6255",
+      "note": "Clud’s son claims the bride after Pwyll promises him a boon. Released from the bag, he accepts a covenant against revenge. Heveydd names the sureties.",
+      "refs": [0, 2]
+    },
+    {
+      "id": "llwyd",
+      "name": "Llwyd",
+      "epithet": "Gwawl’s friend",
+      "house": "grudge",
+      "at": [310, 518],
+      "generation": 3,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Manawyddan · 7383–7401",
+      "note": "Kilcoed’s son says he avenged the mistreatment of Gwawl on Pwyll’s son. Llwyd claims the motive as his own. He gives no account of Gwawl asking him to act.",
+      "refs": [0, 8]
+    },
+    {
+      "id": "mouse",
+      "name": "Llwyd’s wife",
+      "epithet": "The slow mouse",
+      "house": "grudge",
+      "at": [495, 518],
+      "generation": 3,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Manawyddan · 7383–7401, 7415–7422",
+      "note": "Llwyd says his wife asked to join the raid on the third croft and that pregnancy slowed her down. Manawyddan releases her when both captives return. Her husband restores her human form.",
+      "refs": [0, 8],
+      "aliases": ["Mouse"]
+    },
+    {
+      "id": "penardun",
+      "name": "Penardun",
+      "epithet": "Beli’s daughter",
+      "house": "llyr",
+      "at": [892, 158],
+      "generation": 0,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Branwen · 6505–6516",
+      "note": "The narrator names the brothers through their mother. Penardun, daughter of Beli son of Manogan, joins Bendigeid Vran to two sons of Eurosswydd.",
+      "refs": [0, 4]
+    },
+    {
+      "id": "eurosswydd",
+      "name": "Eurosswydd",
+      "epithet": "Two sons",
+      "house": "brothers",
+      "at": [1054, 158],
+      "generation": 0,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Branwen · 6508–6516, 6854–6859",
+      "note": "His sons have opposing gifts. The narrator says Nissyen can make a quarrelling family agree and Evnissyen can break a peace. Both call for Gwern at the feast.",
+      "refs": [0, 4, 5]
+    },
+    {
+      "id": "nissyen",
+      "name": "Nissyen",
+      "epithet": "Peacemaker",
+      "house": "brothers",
+      "at": [1161, 285],
+      "generation": 1,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Branwen · 6508–6516, 6852–6857",
+      "note": "When sovereignty passes to young Gwern, Nissyen calls the boy over from Manawyddan. The next uncle to call him is Evnissyen.",
+      "refs": [0, 4, 5]
+    },
+    {
+      "id": "evnissyen",
+      "name": "Evnissyen",
+      "epithet": "Breaks the peace",
+      "house": "brothers",
+      "at": [1295, 285],
+      "generation": 1,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Branwen · 6563–6573, 6856–6869, 6876–6887",
+      "note": "He mutilates the Irish horses because nobody asked his consent to Branwen’s marriage. He later kills his sister’s son, then dies breaking the cauldron that restores the Irish fighters.",
+      "refs": [0, 4, 5]
+    },
+    {
+      "id": "caradawc",
+      "name": "Caradawc",
+      "epithet": "Chief of seven",
+      "house": "llyr",
+      "at": [1015, 410],
+      "generation": 2,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Branwen · 6741–6750, 6920–6931",
+      "note": "Bran’s son heads the seven left in charge. Travellers report that he dies of grief when an apparently ownerless sword kills his companions. Caswallawn intends to spare him.",
+      "refs": [0, 5, 6]
+    },
+    {
+      "id": "caswallawn",
+      "name": "Caswallawn",
+      "epithet": "Crowned in London",
+      "house": "llyr",
+      "at": [1272, 410],
+      "generation": 2,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Branwen · 6917–6931 · Manawyddan · 7001–7012, 7050–7056",
+      "note": "The returning men hear that Beli’s son has won the island. Manawyddan calls the new king his cousin and grieves to see him in his brother’s place. Pryderi pays homage at Oxford.",
+      "refs": [0, 6, 7]
+    },
+    {
+      "id": "goewin",
+      "name": "Goewin",
+      "epithet": "Pebin’s daughter",
+      "house": "gwynedd",
+      "at": [220, 624],
+      "generation": 4,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Math · 7451–7456, 7580–7583, 7635–7649",
+      "note": "Goewin tells Math that his nephews attacked her. The narrator has already described Gilvaethwy forcing her to remain. She names both brothers. Math offers marriage and control of his lands.",
+      "refs": [0, 9, 10]
+    },
+    {
+      "id": "math",
+      "name": "Math",
+      "epithet": "Lord of Gwynedd",
+      "house": "gwynedd",
+      "at": [423, 624],
+      "generation": 4,
+      "size": 17,
+      "w": 135,
+      "locator": "Guest · Math · 7446–7460, 7640–7659, 7885–7892",
+      "note": "Mathonwy’s son depends on his nephews to make the circuit of Gwynedd. He punishes Gwydion and Gilvaethwy after hearing Goewin. Later he grants Dinodig to Llew.",
+      "refs": [0, 9, 10, 11],
+      "solid": true,
+      "major": true
+    },
+    {
+      "id": "don",
+      "name": "Don",
+      "epithet": "Math’s sister",
+      "house": "gwynedd",
+      "at": [663, 624],
+      "generation": 4,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Math · 7457–7460, 7643–7645, 7712–7714",
+      "note": "Goewin calls both attackers sons of Math’s sister. Gwydion introduces Arianrod as the daughter of Don and Math’s niece. The opening circuit also names Eneyd.",
+      "refs": [0, 9, 10]
+    },
+    {
+      "id": "eneyd",
+      "name": "Eneyd",
+      "epithet": "Circuit of the land",
+      "house": "gwynedd",
+      "at": [108, 748],
+      "generation": 5,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Math · 7457–7460",
+      "note": "The opening names Eneyd son of Don alongside Gilvaethwy on the circuit of Gwynedd. Later Goewin identifies Gwydion and Gilvaethwy as her attackers. Eneyd retains his own place here.",
+      "refs": [0, 9]
+    },
+    {
+      "id": "gilvaethwy",
+      "name": "Gilvaethwy",
+      "epithet": "Three sons",
+      "house": "gwynedd",
+      "at": [319, 748],
+      "generation": 5,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Math · 7462–7482, 7580–7583, 7661–7708",
+      "note": "Gilvaethwy’s desire for Goewin sets his brother planning a war. In punishment Math gives the brothers three successive animal shapes. The verse names three sons of Gilvaethwy.",
+      "refs": [0, 9, 10]
+    },
+    {
+      "id": "gwydion",
+      "name": "Gwydion",
+      "epithet": "Llew’s uncle",
+      "house": "gwynedd",
+      "at": [588, 748],
+      "generation": 5,
+      "size": 17,
+      "w": 125,
+      "locator": "Guest · Math · 7610–7621, 7721–7725, 7738–7745, 7819–7822, 8006–8009",
+      "note": "Pryderi’s opponent takes the small form from Arianrod’s test and hides it in a chest. He provides a nurse and brings up the boy at Dinas Dinllev. He calls the missing Llew his nephew.",
+      "refs": [0, 9, 10, 11, 12],
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "arianrod",
+      "name": "Arianrod",
+      "epithet": "Don’s daughter",
+      "house": "gwynedd",
+      "at": [875, 748],
+      "generation": 5,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Math · 7712–7725, 7754–7769, 7804–7818, 7862–7873",
+      "note": "Two children appear when she steps over Math’s wand. Arianrod reserves to herself the giving of a name and arms to the second boy. She then bars him from a wife of the race now on earth.",
+      "refs": [0, 10, 11]
+    },
+    {
+      "id": "govannon",
+      "name": "Govannon",
+      "epithet": "Dylan’s uncle",
+      "house": "gwynedd",
+      "at": [1244, 748],
+      "generation": 5,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Math · 7731–7736",
+      "note": "The narrator identifies the uncle who strikes the fatal blow. The passage gives neither a motive nor the side of the family through which he is related.",
+      "refs": [0, 10]
+    },
+    {
+      "id": "hydwn",
+      "name": "Hydwn",
+      "epithet": "First return",
+      "house": "gwynedd",
+      "at": [110, 875],
+      "generation": 6,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Math · 7661–7678, 7700–7702",
+      "note": "After the first year Math finds two deer and a fawn beneath the chamber wall. He takes the young one for baptism.",
+      "refs": [0, 10]
+    },
+    {
+      "id": "hychdwn",
+      "name": "Hychdwn",
+      "epithet": "Second return",
+      "house": "gwynedd",
+      "at": [319, 875],
+      "generation": 6,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Math · 7680–7691, 7700–7702",
+      "note": "The young hog returns with two adults. Math turns him into an auburn-haired youth. The closing verse calls him Hychdwn the Tall.",
+      "refs": [0, 10]
+    },
+    {
+      "id": "bleiddwn",
+      "name": "Bleiddwn",
+      "epithet": "Third return",
+      "house": "gwynedd",
+      "at": [471, 875],
+      "generation": 6,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Math · 7693–7708, 7700–7702",
+      "note": "Two wolves bring a cub. Math already has a name ready for him. He finally allows the two brothers to return to human form.",
+      "refs": [0, 10]
+    },
+    {
+      "id": "dylan",
+      "name": "Dylan",
+      "epithet": "Son of the Wave",
+      "house": "gwynedd",
+      "at": [1255, 875],
+      "generation": 6,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Math · 7719–7736",
+      "note": "Math names the first boy from Arianrod’s test. At baptism Dylan plunges into the sea and takes its nature. The narrator anticipates his death at his uncle’s hand.",
+      "refs": [0, 10]
+    },
+    {
+      "id": "llew",
+      "name": "Llew Llaw Gyffes",
+      "epithet": "Lord of Dinodig",
+      "house": "gwynedd",
+      "at": [676, 875],
+      "generation": 6,
+      "size": 17,
+      "w": 164,
+      "locator": "Guest · Math · 7804–7808, 7885–7892, 7995–8004, 8058–8064, 8121–8123",
+      "note": "Arianrod’s praise supplies his name. He loses his land when struck by Gronw, survives as an eagle and returns to claim it. The closing sentence gives him Gwynedd without describing the transfer.",
+      "refs": [0, 11, 12],
+      "major": true,
+      "solid": true,
+      "aliases": ["Llew"]
+    },
+    {
+      "id": "blodeuwedd",
+      "name": "Blodeuwedd",
+      "epithet": "Made of flowers",
+      "house": "ardudwy",
+      "at": [900, 875],
+      "generation": 6,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Math · 7875–7885, 7911–7932, 8073–8088",
+      "note": "Math and Gwydion make Llew a wife from oak, broom and meadow-sweet. They name her Blodeuwedd. Much later Gwydion punishes her by turning her into an owl. He says she will keep her name. Her attachment to Gronw leads them to plot against Llew.",
+      "refs": [0, 11, 12]
+    },
+    {
+      "id": "gronw",
+      "name": "Gronw Pebyr",
+      "epithet": "Lord of Penllyn",
+      "house": "ardudwy",
+      "at": [1087, 875],
+      "generation": 6,
+      "size": 17,
+      "w": 105,
+      "locator": "Guest · Math · 7894–7914, 7968–7969, 7995–8004, 8106–8119",
+      "note": "Blodeuwedd invites the hunter in while Llew is away. Gronw spends a year making a spear. He takes Ardudwy after the strike, then faces Llew across the Cynvael.",
+      "refs": [0, 12]
     }
   ],
   "unions": [
     {
       "partners": ["pwyll", "rhiannon"],
-      "children": ["pryderi"],
       "kind": "marriage",
       "weight": 4,
       "color": "#993722",
       "note": "Guest · Pwyll · 6297–6304, 6330–6344, 6444–6466 · At Narberth Teirnyon restores the boy to this couple.",
-      "at": [346.7, 448],
-      "busY": 615.5
+      "at": [297.5, 285],
+      "children": ["pryderi"]
     },
     {
       "partners": ["rhiannon", "manawyddan"],
       "kind": "marriage",
       "note": "Guest · Manawyddan · 7030–7047 · Rhiannon consents and they marry before the feast ends.",
-      "at": [547.7, 448]
+      "at": [451.5, 285]
     },
     {
       "partners": ["branwen", "matholwch"],
-      "children": ["gwern"],
       "kind": "marriage",
       "note": "Guest · Branwen · 6550–6557, 6697–6708 · Married at Aberffraw, they have a son in Ireland.",
-      "at": [1136.5, 448],
-      "busY": 615.5
+      "at": [785.5, 285],
+      "children": ["gwern"]
     },
     {
       "partners": ["pryderi", "kicva"],
       "kind": "marriage",
       "note": "Guest · Pwyll · 6491–6494 and Manawyddan · 7014–7024 · Pryderi chooses Kicva and later names her as his wife.",
-      "at": [409.4, 783]
+      "at": [376, 410]
+    },
+    {
+      "partners": ["llwyd", "mouse"],
+      "kind": "marriage",
+      "note": "Guest · Manawyddan · 7383–7401 · The bishop identifies the mouse in Manawyddan’s hand as his own wife.",
+      "at": [402.5, 518]
+    },
+    {
+      "partners": ["penardun", "eurosswydd"],
+      "kind": "liaison",
+      "note": "Guest · Branwen · 6505–6516 · The narrator names both parents of these brothers. The joint line marks parentage and leaves marital status open.",
+      "at": [973, 158],
+      "children": ["nissyen", "evnissyen"]
+    },
+    {
+      "partners": ["goewin", "math"],
+      "kind": "marriage",
+      "certainty": "inferred",
+      "note": "Guest · Math · 7640–7649 · Math promises marriage and his dominions as compensation. No wedding is described here.",
+      "at": [321.5, 624]
+    },
+    {
+      "partners": ["llew", "blodeuwedd"],
+      "kind": "marriage",
+      "note": "Guest · Math · 7875–7889 · Math and Gwydion make the bride. The wedding feast prompts the request for a grant of land.",
+      "at": [788, 875]
+    },
+    {
+      "partners": ["blodeuwedd", "gronw"],
+      "kind": "liaison",
+      "note": "Guest · Math · 7911–7942, 8001–8004 · The pair become lovers and take possession of the palace after the ambush.",
+      "at": [993.5, 875]
     }
   ],
   "edges": [
+    {
+      "from": "gilvaethwy",
+      "to": "hydwn",
+      "kind": "parent",
+      "label": "Son",
+      "pinLabel": true,
+      "note": "Guest · Math · 7661–7708 · The verse calls Hydwn a son of Gilvaethwy. Guest leaves the individual roles of the transformed brothers unspecified."
+    },
+    {
+      "from": "gilvaethwy",
+      "to": "hychdwn",
+      "kind": "parent",
+      "label": "Son",
+      "pinLabel": true,
+      "note": "Guest · Math · 7661–7708 · The verse calls Hychdwn a son of Gilvaethwy. Guest leaves the individual roles of the transformed brothers unspecified."
+    },
+    {
+      "from": "gilvaethwy",
+      "to": "bleiddwn",
+      "kind": "parent",
+      "label": "Son",
+      "pinLabel": true,
+      "note": "Guest · Math · 7661–7708 · The verse calls Bleiddwn a son of Gilvaethwy. Guest leaves the individual roles of the transformed brothers unspecified."
+    },
     {
       "from": "heveydd",
       "to": "rhiannon",
@@ -259,7 +678,7 @@
       "label": "Fosters",
       "pinLabel": true,
       "note": "Guest · Pwyll · 6461–6475 · Pwyll entrusts the child to Pendaran and asks that both men be his foster fathers.",
-      "via": [[218,627]]
+      "via": [[185,341]]
     },
     {
       "from": "pendaran",
@@ -268,6 +687,119 @@
       "label": "Fosters",
       "pinLabel": true,
       "note": "Guest · Pwyll · 6461–6475 · Pwyll entrusts the child to Pendaran and asks that both men be his foster fathers."
+    },
+    {
+      "from": "gwynn",
+      "to": "kicva",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Guest · Pwyll · 6492–6494 and Manawyddan · 7018 · The two branches give different forms of Gwynn’s name."
+    },
+    {
+      "from": "gwawl",
+      "to": "llwyd",
+      "kind": "bond",
+      "label": "Friend",
+      "pinLabel": true,
+      "note": "Guest · Manawyddan · 7386–7391 · Llwyd identifies his friendship with Gwawl as the cause of the spell."
+    },
+    {
+      "from": "penardun",
+      "to": "vran",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Guest · Branwen · 6505–6512 · The two sons of Eurosswydd are his brothers on the mother’s side."
+    },
+    {
+      "from": "vran",
+      "to": "caradawc",
+      "kind": "parent",
+      "label": "Son",
+      "pinLabel": true,
+      "note": "Guest · Branwen · 6741–6750, 6986–6991 · Guest shortens the king’s name to Bran when naming Caradawc and in the close of the branch."
+    },
+    {
+      "from": "caradawc",
+      "to": "caswallawn",
+      "kind": "kin",
+      "label": "Cousin’s son",
+      "pinLabel": true,
+      "note": "Guest · Branwen · 6923–6929 · The report calls Caradawc both nephew and son of Caswallawn’s cousin."
+    },
+    {
+      "from": "math",
+      "to": "don",
+      "kind": "kin",
+      "label": "Siblings",
+      "pinLabel": true,
+      "note": "Guest · Math · 7643–7645, 7712–7714 · Goewin and Gwydion both identify Don as Math’s sister."
+    },
+    {
+      "from": "don",
+      "to": "eneyd",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Guest · Math · 7457–7460, 7643–7645, 7712–7714 · The opening circuit, Goewin’s testimony and Gwydion’s counsel identify Don’s children."
+    },
+    {
+      "from": "don",
+      "to": "gilvaethwy",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Guest · Math · 7457–7460, 7643–7645, 7712–7714 · The opening circuit, Goewin’s testimony and Gwydion’s counsel identify Don’s children."
+    },
+    {
+      "from": "don",
+      "to": "gwydion",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Guest · Math · 7457–7460, 7643–7645, 7712–7714 · The opening circuit, Goewin’s testimony and Gwydion’s counsel identify Don’s children."
+    },
+    {
+      "from": "don",
+      "to": "arianrod",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Guest · Math · 7457–7460, 7643–7645, 7712–7714 · The opening circuit, Goewin’s testimony and Gwydion’s counsel identify Don’s children."
+    },
+    {
+      "from": "arianrod",
+      "to": "dylan",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Guest · Math · 7716–7734 · Dylan appears first as Arianrod steps over the wand."
+    },
+    {
+      "from": "govannon",
+      "to": "dylan",
+      "kind": "kin",
+      "label": "Uncle",
+      "pinLabel": true,
+      "note": "Guest · Math · 7734–7736 · Govannon is named in the account of the blow."
+    },
+    {
+      "from": "arianrod",
+      "to": "llew",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Guest · Math · 7754–7760, 7804–7808 · Gwydion presents the second child to Arianrod as her son."
+    },
+    {
+      "from": "gwydion",
+      "to": "llew",
+      "kind": "foster",
+      "label": "Rears",
+      "pinLabel": true,
+      "note": "Guest · Math · 7738–7745, 7819–7822, 8006–8009 · Gwydion arranges nursing and brings up his nephew.",
+      "via": [[594,814]]
     }
   ],
   "vignettes": [
@@ -275,78 +807,85 @@
       "name": "The colt and the child",
       "locator": "Guest · Pwyll · 6353–6370",
       "note": "Teirnyon cuts through the arm that seizes a newborn colt. When he comes back from the chase there is a boy at the door.",
-      "refs": [0],
+      "refs": [0, 3],
       "marks": [
         {
-          "path": "M134.6 129.3 L124.2 135.4 L119 159.7 L122.4 180.5 L127.7 175.3 L127.7 156.2 L132 140.6 Z",
+          "path": "M101 78.3 L93.6 82.7 L89.8 100 L92.3 114.9 L96 111.2 L96 97.6 L99.1 86.4 Z",
           "stroke": "trim",
           "weight": 1.25,
           "fill": "trim"
         },
         {
-          "path": "M224.4 157.2 L227.9 182.1 L225.3 210.1 L227.5 210.1 L221 210.1 L221 209.9 L221.8 182.4 L216.7 158.6 Z",
+          "path": "M165.1 98.3 L167.6 116.1 L165.8 136.1 L167.3 136.1 L162.7 136.1 L162.7 135.9 L163.3 116.3 L159.6 99.3 Z",
           "stroke": "trim",
           "weight": 1.25,
           "fill": "trim"
         },
         {
-          "path": "M155.8 158.4 L152.4 180.5 L154.1 209.8 L156.3 210.1 L149.8 210.1 L149.8 210.2 L146.3 180.5 L148.1 157.5 Z",
+          "path": "M116.2 99.1 L113.7 114.9 L114.9 135.9 L116.5 136.1 L111.9 136.1 L111.9 136.1 L109.4 114.9 L110.6 98.5 Z",
           "stroke": "trim",
           "weight": 1.25,
           "fill": "trim"
         },
         {
-          "path": "M198.8 122.3 L212.7 106.7 L223.1 91.1 L231.8 82.4 L235.3 74.6 L239.6 83.3 L247.4 93.7 L257 107.6 L258.7 115.4 L254.4 120.6 L247.4 117.1 L240.5 111 L234.4 113.7 L230.1 124.9 L226.6 138.8 L224 151 L221 156.1 L221 182.3 L218.4 210.1 L220.5 210.1 L214 210.1 L214 209.9 L214.9 182.2 L213.2 156.3 L200.6 164.9 L181.5 168.3 L162.4 164 L152.5 157.2 L146.4 180.6 L147.2 209.8 L149.4 210.1 L142.8 210.1 L142.9 210.2 L138.4 180.4 L141 155.2 L134.6 152.7 L130.3 140.6 L135.5 127.5 L148.5 121.5 L165.8 124.9 L183.2 126.7 Z",
+          "path": "M146.9 73.4 L156.8 62.2 L164.2 51.1 L170.4 44.9 L172.9 39.3 L176 45.5 L181.6 52.9 L188.4 62.8 L189.7 68.4 L186.6 72.1 L181.6 69.7 L176.6 65.3 L172.3 67.2 L169.2 75.2 L166.7 85.2 L164.9 93.8 L162.7 97.5 L162.7 116.2 L160.8 136.1 L162.4 136.1 L157.7 136.1 L157.7 135.9 L158.4 116.1 L157.1 97.7 L148.1 103.8 L134.5 106.2 L120.8 103.1 L113.8 98.3 L109.4 115 L110 135.9 L111.5 136.1 L106.9 136.1 L106.9 136.1 L103.7 114.8 L105.6 96.8 L101 95.1 L97.9 86.4 L101.6 77.1 L110.9 72.8 L123.3 75.2 L135.7 76.5 Z",
           "stroke": "trim",
           "weight": 1.25,
           "fill": "trim"
         },
         {
-          "path": "M200.6 122.3 L212.7 105 L223.1 88.5 L232.7 78.9 L230.1 92 L223.1 107.6 L216.2 121.5 L207.5 128.4 Z",
+          "path": "M148.1 73.4 L156.8 61 L164.2 49.2 L171.1 42.4 L169.2 51.7 L164.2 62.8 L159.3 72.8 L153.1 77.7 Z",
           "stroke": "trim",
           "weight": 1.25,
           "fill": "trim"
         },
-        { "at": [188, 258], "text": "Teirnyon keeps watch", "size": 27, "italic": false },
-        { "at": [188, 294], "text": "A colt inside the house,", "size": 22, "italic": true },
-        { "at": [188, 324], "text": "a child outside.", "size": 22, "italic": true }
+        { "at": [137, 170], "text": "Teirnyon keeps watch", "size": 20, "italic": false },
+        { "at": [137, 196], "text": "A colt inside, a child outside", "size": 16, "italic": true }
       ]
     },
     {
       "name": "Branwen’s messenger",
       "locator": "Guest · Branwen · 6726–6738",
       "note": "Branwen ties a letter to the root of a starling’s wing. The bird finds her brother Bendigeid Vran and alights on his shoulder.",
-      "refs": [0],
+      "refs": [0, 5],
       "marks": [
         {
-          "path": "M1273 176.6 L1240.6 165.8 L1219 158.6 L1249.6 104.6 L1237 106.4 L1229.8 95.6 L1215.4 106.4 L1202.8 104.6 L1174 149.6 L1152.4 142.4 L1138 146.9 L1116.4 157.7 L1138.9 162.2 L1156 175.7 L1179.4 183.8 L1177.6 212.6 L1190.2 205.4 L1199.2 218 L1208.2 203.6 L1217.2 183.8 L1246 185.6 L1267.6 192.8 Z",
+          "path": "M1301 106.4 L1279.4 99.2 L1265 94.4 L1285.4 58.4 L1277 59.6 L1272.2 52.4 L1262.6 59.6 L1254.2 58.4 L1235 88.4 L1220.6 83.6 L1211 86.6 L1196.6 93.8 L1211.6 96.8 L1223 105.8 L1238.6 111.2 L1237.4 130.4 L1245.8 125.6 L1251.8 134 L1257.8 124.4 L1263.8 111.2 L1283 112.4 L1297.4 117.2 Z",
           "stroke": "trim",
           "weight": 1.25,
           "fill": "trim"
         },
-        { "path": "M1173 143 L1208 143 L1208 164 L1173 164 Z", "stroke": "trim", "weight": 1.25, "fill": "paper" },
-        { "at": [1190, 258], "text": "The starling flies", "size": 27, "italic": false },
-        { "at": [1190, 294], "text": "From Branwen in Ireland", "size": 22, "italic": true },
-        { "at": [1190, 324], "text": "to her brother at Caer Seiont.", "size": 22, "italic": true }
+        { "path": "M1234 84 L1258 84 L1258 98 L1234 98 Z", "stroke": "trim", "weight": 1.25, "fill": "paper" },
+        { "at": [1244, 165], "text": "Branwen’s starling", "size": 20, "italic": false },
+        { "at": [1244, 191], "text": "Ireland to Caer Seiont", "size": 16, "italic": true }
       ]
     },
     {
       "name": "An offer between survivors",
       "locator": "Guest · Manawyddan · 7001–7024, 7030–7047",
       "note": "Pryderi offers Manawyddan and his mother the use of seven cantrevs. The inheritance stays with Pryderi. The seven lozenges count the cantrevs without assigning boundaries.",
-      "refs": [0],
+      "refs": [0, 7],
       "marks": [
-        { "path": "M727 610.3 L739.7 623 L727 635.7 L714.3 623 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
-        { "path": "M763 610.3 L775.7 623 L763 635.7 L750.3 623 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
-        { "path": "M799 610.3 L811.7 623 L799 635.7 L786.3 623 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
-        { "path": "M835 610.3 L847.7 623 L835 635.7 L822.3 623 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
-        { "path": "M871 610.3 L883.7 623 L871 635.7 L858.3 623 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
-        { "path": "M907 610.3 L919.7 623 L907 635.7 L894.3 623 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
-        { "path": "M943 610.3 L955.7 623 L943 635.7 L930.3 623 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
-        { "at": [835, 684], "text": "Seven cantrevs", "size": 32, "italic": false },
-        { "at": [835, 721], "text": "Rhiannon and Manawyddan", "size": 22, "italic": true },
-        { "at": [835, 750], "text": "may enjoy the land.", "size": 22, "italic": true },
-        { "at": [835, 788], "text": "Pryderi keeps the inheritance.", "size": 22, "italic": false }
+        { "path": "M675 501.7 L686.3 513 L675 524.3 L663.7 513 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
+        { "path": "M706 501.7 L717.3 513 L706 524.3 L694.7 513 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
+        { "path": "M737 501.7 L748.3 513 L737 524.3 L725.7 513 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
+        { "path": "M768 501.7 L779.3 513 L768 524.3 L756.7 513 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
+        { "path": "M799 501.7 L810.3 513 L799 524.3 L787.7 513 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
+        { "path": "M830 501.7 L841.3 513 L830 524.3 L818.7 513 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
+        { "path": "M861 501.7 L872.3 513 L861 524.3 L849.7 513 Z", "stroke": "trim", "weight": 1.25, "fill": "card" },
+        { "at": [768, 554], "text": "Seven cantrevs", "size": 20, "italic": false },
+        { "at": [1110, 505], "text": "Rhiannon and Manawyddan enjoy the land.", "size": 20, "italic": true },
+        { "at": [1110, 536], "text": "Pryderi keeps the inheritance.", "size": 20, "italic": false }
+      ]
+    },
+    {
+      "name": "The grant and the recovery",
+      "locator": "Guest · Math · 7885–7892, 8001–8004, 8121–8123",
+      "note": "Math gives Llew the cantrev of Dinodig. Gronw seizes Ardudwy. The closing lines restore Llew to his lands and later name him lord of Gwynedd.",
+      "refs": [0, 11, 12],
+      "marks": [
+        { "at": [1068, 625], "text": "IV · Who holds Ardudwy?", "size": 24, "italic": false },
+        { "at": [1068, 657], "text": "Llew loses his land to Gronw and wins it back.", "size": 18, "italic": true }
       ]
     }
   ]

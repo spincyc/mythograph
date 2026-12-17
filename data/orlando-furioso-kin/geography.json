@@ -1,364 +1,711 @@
 {
   "chart": "genealogy",
-  "note": "Find the two women the knights imagine in the palace. The marriage beside Angelica overturns Orlando’s hope. The one beside Bradamant survives her jealousy and a public award to another man. Below, the bracelet, helmet and speaking tomb stand for the disclosures that settle the question in each case.",
-  "sources": ["https://www.gutenberg.org/cache/epub/615/pg615.txt"],
+  "note": "Find the women the knights think they see in the palace on the two dark cards. Read the court proposals and the feud through their families. The lowest band shows the future as the poem imagines it. The dotted kin tie to Hubert leaves his father unnamed. The broken line to Hercules spans generations.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/615/pg615.txt",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), I.I–X, XXV–XXX. The dedication, Charles’s promise and Argalia’s ghost.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), VI.XXXII–XXXIII and VIII.XVII–XVIII, XXVII–XXVIII, XLIII, LXXXIV–LXXXVII. The English heir, the golden lance, Angelica’s lament and Charles’s absent nephew.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), III.XVI–XXV, XLVI–LVIII. Merlin’s charge and Melissa’s procession of heirs.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XII.XX, XXXI–XXXV. The shared image, the oath over the helmet and the decision against an escort.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XIX.XXXIII–XL, XXIII.XII–XVIII, CIV, CXIX–CXX and XXX.XVI. The marriage, Astolpho’s parting gifts, the bracelet and projected crown.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XXV.XXII–XXIV, XXXII.XLVIII, LXXV–LXXVI and XXXVI.XIII, XXIII–XXV, XLVI–XLVII, LVIII–LXXXIII. The lance, two sets of twins and the feud over Risa.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XLI.LIV, LX–LXVII. The hermit foresees a namesake and the naming of Este.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XLIV.X–XIII, XXXV–XXXVIII, LIII. Rinaldo’s pledge and Constantine’s embassy.",
+    "Ludovico Ariosto, Orlando Furioso, trans. William Stewart Rose, Gutenberg 615 (1996), XLV.LXIII–LXXXII and XLVI.LVII–LXXIII, CI. Trial by combat, disclosure and feast."
+  ],
   "cartouche": [700, 56],
   "houses": [
     { "id": "catay", "name": "Galaphron", "color": "#9b3b32" },
     { "id": "aymon", "name": "Aymon", "color": "#365b87" },
-    { "id": "twins", "name": "Galaciella", "color": "#306664" }
+    { "id": "twins", "name": "Galaciella", "color": "#306664" },
+    { "id": "africa", "name": "Agolant", "color": "#854069" },
+    { "id": "greek", "name": "Constantine", "color": "#704f29" },
+    { "id": "este", "name": "Este", "color": "#536633" },
+    { "id": "england", "name": "Otho", "color": "#5f427b" }
   ],
   "nodes": [
     {
       "id": "galaphron",
       "name": "Galaphron",
       "epithet": "King of Catay",
-      "w": 159,
-      "h": 76,
-      "size": 18,
+      "w": 122,
+      "h": 66,
+      "size": 17,
       "house": "catay",
       "locator": "VIII.XLIII · XII.XXXV",
-      "note": "Angelica names her father in her lament. He rules in the east, where she plans to go.",
-      "refs": [0],
-      "at": [346.5, 237],
+      "note": "Angelica names her father in her lament over Agrican’s conquest. She plans to return to his realm in the east.",
+      "refs": [0, 2, 4],
+      "at": [258.5, 292],
       "generation": 0
     },
     {
       "id": "aymon",
       "name": "Aymon",
       "epithet": "Duke",
-      "w": 159,
-      "h": 76,
-      "size": 18,
+      "w": 122,
+      "h": 66,
+      "size": 17,
       "house": "aymon",
       "locator": "XLIV.XI–XIII, XXXV–XXXVI",
       "note": "He wants his daughter to marry Leo. Rinaldo has already promised her to Rogero.",
-      "refs": [0],
-      "at": [592, 237],
+      "refs": [0, 8],
+      "at": [547, 292],
       "generation": 0
     },
     {
       "id": "beatrice",
       "name": "Beatrice",
       "epithet": "The duke’s wife",
-      "w": 159,
-      "h": 76,
-      "size": 18,
+      "w": 122,
+      "h": 66,
+      "size": 17,
       "house": "aymon",
       "locator": "XLIV.XXXVII–XXXVIII",
       "note": "She reproaches her son and urges her daughter to refuse Rogero.",
-      "refs": [0],
-      "at": [797, 237],
-      "generation": 0
-    },
-    {
-      "id": "galaciella",
-      "name": "Galaciella",
-      "epithet": "Mother of twins",
-      "w": 159,
-      "h": 76,
-      "size": 18,
-      "house": "twins",
-      "locator": "XXXVI.LX–LXII, LXXIII",
-      "note": "The mother Atlantes names died after giving birth. The wizard says he buried her and saved the babies.",
-      "refs": [0],
-      "at": [1029, 237],
+      "refs": [0, 8],
+      "at": [705, 292],
       "generation": 0
     },
     {
       "id": "elder",
       "name": "Rogero II",
       "epithet": "The twins’ father",
-      "w": 159,
-      "h": 76,
-      "size": 18,
+      "w": 122,
+      "h": 66,
+      "size": 17,
       "house": "twins",
       "locator": "XXXVI.LX, LXXII–LXXIII",
       "note": "Atlantes and the younger Rogero both call the father the second of his name here.",
-      "refs": [0],
-      "at": [1234, 237],
+      "refs": [0, 6],
+      "at": [848, 292],
       "generation": 0
+    },
+    {
+      "id": "galaciella",
+      "name": "Galaciella",
+      "epithet": "Mother of twins",
+      "w": 122,
+      "h": 66,
+      "size": 17,
+      "house": "twins",
+      "locator": "XXXVI.LX–LXII, LXXIII",
+      "note": "The mother Atlantes names died after giving birth. The wizard says he buried her and saved the babies.",
+      "refs": [0, 6],
+      "at": [1006, 292],
+      "generation": 0
+    },
+    {
+      "id": "almontes",
+      "name": "Almontes",
+      "epithet": "The lost helm",
+      "w": 122,
+      "h": 66,
+      "size": 17,
+      "house": "africa",
+      "locator": "I.XXX · XII.XXXI · XXXVI.LXXIV–LXXVII",
+      "note": "Orlando took his helmet at Aspramont. Ferrau vows to wear it. Marphisa places Almontes among the dead men she would hold to account for her parents.",
+      "refs": [0, 1, 4, 6],
+      "at": [1149, 292],
+      "generation": 0
+    },
+    {
+      "id": "troyano",
+      "name": "Troyano",
+      "epithet": "Agramant’s father",
+      "w": 122,
+      "h": 66,
+      "size": 17,
+      "house": "africa",
+      "locator": "I.I · XXXVI.XXV, LXXVI–LXXX",
+      "note": "Agramant comes to France to avenge his father. The twins must decide what they owe the son of one of their own mother’s persecutors.",
+      "refs": [0, 1, 6],
+      "at": [1292, 292],
+      "generation": 0
+    },
+    {
+      "id": "argalia",
+      "name": "Argalia",
+      "epithet": "Angelica’s brother",
+      "w": 122,
+      "h": 66,
+      "size": 17,
+      "house": "catay",
+      "locator": "I.XXV–XXX · XXIII.XV · XLV.LXV",
+      "note": "The ghost rises from the river with his helmet and tells Ferrau he is Angelica’s brother. The history of the golden lance later identifies him as Galaphron’s son.",
+      "refs": [0, 1, 5, 9],
+      "at": [108, 420],
+      "generation": 1
     },
     {
       "id": "medoro",
       "name": "Medoro",
       "epithet": "The wounded youth",
-      "w": 159,
-      "h": 76,
-      "size": 18,
+      "w": 122,
+      "h": 66,
+      "size": 17,
       "locator": "XIX.XXXIII–XXXVI · XXIII.CXIX–CXX",
       "note": "The man she nursed is the man she married. Their names appear together on trees and rocks.",
-      "refs": [0],
-      "at": [141.5, 494],
+      "refs": [0, 5],
+      "at": [251, 420],
       "generation": 1
     },
     {
       "id": "angelica",
       "name": "Angelica",
       "epithet": "The king’s daughter",
-      "w": 159,
-      "h": 76,
-      "size": 18,
+      "w": 122,
+      "h": 66,
+      "size": 17,
       "house": "catay",
-      "locator": "XII.XX, XXVI · XIX.XXXIII–XXXIV",
-      "note": "The apparition takes her name in Orlando’s eyes. Her own choice of husband falls on Medoro.",
-      "refs": [0],
+      "locator": "XII.XX, XXVI · XIX.XXXIII–XXXIV, XXXVII · XXX.XVI",
+      "note": "The apparition takes her name in Orlando’s eyes. Her own choice of husband falls on Medoro. She plans to crown him in Catay, but the poet leaves their voyage to another singer.",
+      "refs": [0, 4, 5],
       "solid": true,
       "major": true,
-      "at": [346.5, 494],
+      "at": [409, 420],
       "generation": 1
     },
     {
       "id": "rinaldo",
       "name": "Rinaldo",
       "epithet": "A brother’s pledge",
-      "w": 159,
-      "h": 76,
-      "size": 18,
+      "w": 122,
+      "h": 66,
+      "size": 17,
       "house": "aymon",
       "locator": "XLIV.XI–XIII, XXXV–XXXVII",
       "note": "He defends his promise of Bradamant to Rogero against both parents.",
-      "refs": [0],
-      "at": [578.5, 494],
+      "refs": [0, 8],
+      "at": [552, 420],
+      "generation": 1
+    },
+    {
+      "id": "richardetto",
+      "name": "Richardetto",
+      "epithet": "Her twin",
+      "w": 122,
+      "h": 66,
+      "size": 17,
+      "house": "aymon",
+      "locator": "XXV.XXII–XXIV · XXXVI.XIII",
+      "note": "He explains to Rogero that a wound cost his twin sister her long hair. Now even their parents struggle to tell them apart. Ferrau identifies the sister by the strength of her lance.",
+      "refs": [0, 6],
+      "at": [695, 420],
       "generation": 1
     },
     {
       "id": "bradamant",
       "name": "Bradamant",
       "epithet": "A disputed match",
-      "w": 159,
-      "h": 76,
-      "size": 18,
+      "w": 122,
+      "h": 66,
+      "size": 17,
       "house": "aymon",
       "locator": "XII.XX · XLIV.XXXV–XXXVIII · XLVI.CI",
       "note": "The lady whom Rogero thought he saw in the palace finally sits with him at their wedding feast.",
-      "refs": [0],
+      "refs": [0, 4, 8, 9],
       "solid": true,
       "major": true,
-      "at": [810.5, 494],
+      "at": [838, 420],
       "generation": 1
     },
     {
       "id": "rogero",
       "name": "Rogero",
       "epithet": "The disguised knight",
-      "w": 159,
-      "h": 76,
-      "size": 18,
+      "w": 122,
+      "h": 66,
+      "size": 17,
       "house": "twins",
       "locator": "XXXVI.LIX–LXVII · XLV.LXIX · XLVI.LVII–LIX",
       "note": "Rogero learns he has a sister. At court Marphisa defends him even as she fails to recognize him under the helmet.",
-      "refs": [0],
-      "at": [1015.5, 494],
+      "refs": [0, 6, 9],
+      "at": [996, 420],
       "generation": 1
     },
     {
       "id": "marphisa",
       "name": "Marphisa",
       "epithet": "His twin",
-      "w": 159,
-      "h": 76,
-      "size": 18,
+      "w": 122,
+      "h": 66,
+      "size": 17,
       "house": "twins",
       "locator": "XXXVI.LIX–LXVIII · XLVI.LVII–LIX",
       "note": "Atlantes stops the fight by revealing that she and Rogero are twins. Their embrace no longer arouses Bradamant’s jealousy.",
-      "refs": [0],
-      "at": [1247.5, 494],
+      "refs": [0, 6, 9],
+      "at": [1139, 420],
       "generation": 1
+    },
+    {
+      "id": "agramant",
+      "name": "Agramant",
+      "epithet": "Rogero’s lord",
+      "w": 122,
+      "h": 66,
+      "size": 17,
+      "house": "africa",
+      "locator": "I.I · XXXVI.XXV, LXXVI–LXXX",
+      "note": "He knighted Rogero. His father’s part in the older feud divides the twins over whether obedience to their cousin would betray their dead parents.",
+      "refs": [0, 1, 6],
+      "at": [1292, 420],
+      "generation": 1
+    },
+    {
+      "id": "charles",
+      "at": [119, 167],
+      "name": "Charles",
+      "epithet": "Orlando’s uncle",
+      "w": 139,
+      "h": 63,
+      "size": 17,
+      "locator": "I.VIII–IX · VIII.LXXXIV–LXXXVII",
+      "note": "He means to settle the rivals’ dispute by rewarding service in battle. When Orlando steals away at night he has to face the loss of his nephew’s service.",
+      "refs": [0, 1, 2]
+    },
+    {
+      "id": "orlando",
+      "at": [311, 167],
+      "name": "Orlando",
+      "epithet": "Rinaldo’s cousin",
+      "w": 139,
+      "h": 63,
+      "size": 17,
+      "locator": "I.VIII · XXIII.CIV, CXIX–CXX",
+      "note": "He contests Angelica with another member of his own family. Even her writing can be made to fit his hopes until the shepherd brings out the jewel.",
+      "refs": [0, 1, 5]
+    },
+    {
+      "id": "astolpho",
+      "at": [500, 167],
+      "name": "Astolpho",
+      "epithet": "The English duke",
+      "house": "england",
+      "w": 139,
+      "h": 63,
+      "size": 17,
+      "locator": "VI.XXXII–XXXIII · XXIII.XII–XVI · XXXII.XLVIII",
+      "note": "The myrtle gives Rogero three clues to its identity. Astolpho is a peer of France, a cousin of Orlando and Rinaldo and heir to England. Another cousin, Bradamant, receives his horse and the golden lance when he takes to the air.",
+      "refs": [0, 2, 5, 6]
+    },
+    {
+      "id": "otho",
+      "at": [690, 167],
+      "name": "Otho",
+      "epithet": "King of England",
+      "house": "england",
+      "w": 139,
+      "h": 63,
+      "size": 17,
+      "locator": "VI.XXXIII · VIII.XXVII–XXVIII",
+      "note": "Astolpho names Otho as his father when he explains his right to the crown. While Otho endures the siege alongside Charles in Paris, the Prince of Wales receives Rinaldo and helps him muster troops in Britain.",
+      "refs": [0, 2]
+    },
+    {
+      "id": "constantine",
+      "at": [866, 167],
+      "name": "Constantine",
+      "epithet": "Greek emperor",
+      "house": "greek",
+      "w": 139,
+      "h": 63,
+      "size": 17,
+      "locator": "XLIV.XII–XIII, LIII",
+      "note": "The emperor sends to ask for Bradamant on behalf of his son. Aymon expects Rinaldo to welcome so great an alliance.",
+      "refs": [0, 8]
+    },
+    {
+      "id": "leo",
+      "at": [1046, 167],
+      "name": "Leo",
+      "epithet": "Heir to the empire",
+      "house": "greek",
+      "w": 139,
+      "h": 63,
+      "size": 17,
+      "locator": "XLIV.XII · XLV.LXIX, LXXXII · XLVI.LXI–LXIV",
+      "note": "He wants to marry a woman he knows only by reputation. His father’s proposed match survives the trial by combat until Leo himself tells the court who fought.",
+      "refs": [0, 8, 9]
+    },
+    {
+      "id": "agolant",
+      "at": [1240, 167],
+      "name": "Agolant",
+      "epithet": "Galaciella’s father",
+      "house": "africa",
+      "w": 139,
+      "h": 63,
+      "size": 17,
+      "locator": "XXXVI.LXXII–LXXVII",
+      "note": "Rogero tells how Agolant’s warrior daughter abandoned her father’s side to marry his enemy. LXXII names Agramant among those on the expedition. For the two sons in LXXIV the tree follows Marphisa’s account of Almontes and Troyane in LXXVI–LXXVII.",
+      "refs": [0, 6]
+    },
+    {
+      "id": "son",
+      "at": [917, 572],
+      "name": "Young Rogero",
+      "epithet": "Born near Ateste",
+      "house": "este",
+      "w": 148,
+      "h": 63,
+      "size": 17,
+      "locator": "III.XXIV–XXV · XLI.LXIII–LXVI",
+      "note": "Melissa shows Bradamant a firstborn who will avenge his father. The hermit’s vision supplies the son’s name, his election and the title that Charles will grant him.",
+      "refs": [0, 3, 7]
+    },
+    {
+      "id": "hubert",
+      "at": [917, 683],
+      "name": "Hubert",
+      "epithet": "The grandson",
+      "house": "este",
+      "w": 148,
+      "h": 63,
+      "size": 17,
+      "locator": "III.XXIV–XXV",
+      "note": "The next figure in the pageant will defend the Church. Melissa explicitly calls him Bradamant’s grandson without naming his father.",
+      "refs": [0, 3]
+    },
+    {
+      "id": "hercules",
+      "at": [343, 572],
+      "name": "Hercules",
+      "epithet": "At Budrio",
+      "house": "este",
+      "w": 148,
+      "h": 63,
+      "size": 17,
+      "locator": "III.XLVI–L",
+      "note": "Wounded in the foot, he saves his troops. Melissa says the brothers he fathers will win him more love from his subjects than his own defence of the state.",
+      "refs": [0, 3]
+    },
+    {
+      "id": "alphonso",
+      "at": [229, 683],
+      "name": "Alphonso",
+      "epithet": "Justice and rule",
+      "house": "este",
+      "w": 148,
+      "h": 63,
+      "size": 17,
+      "locator": "III.L–LI, LVIII",
+      "note": "Melissa compares the devotion of Hercules’ sons to that of Leda’s children. She turns from Alphonso’s rule to his five sons later in the procession.",
+      "refs": [0, 3]
+    },
+    {
+      "id": "hippolitus",
+      "at": [457, 683],
+      "name": "Hippolitus",
+      "epithet": "The cardinal",
+      "house": "este",
+      "w": 148,
+      "h": 63,
+      "size": 17,
+      "locator": "I.III–IV · III.L, LVI–LVIII",
+      "note": "In the dedication he hears the story of his own ancestor Rogero. In Bradamant’s vision he wears the cardinal’s hat. A younger namesake will follow his uncle’s example.",
+      "refs": [0, 1, 3]
     }
   ],
   "unions": [
     {
       "partners": ["aymon", "beatrice"],
-      "children": ["rinaldo", "bradamant"],
+      "children": ["rinaldo", "richardetto", "bradamant"],
       "kind": "marriage",
-      "note": "XLIV.XXXV–XXXVIII. The duke and his wife both oppose their son’s plans for his sister.",
-      "at": [694.5, 237],
-      "busY": 365.5
+      "note": "XXV.XXII–XXIV and XLIV.XXXV–XXXVIII. Richardetto names both siblings. The duke and his wife both oppose their son’s plans for his sister.",
+      "at": [626, 292],
+      "busY": 356
     },
     {
       "partners": ["galaciella", "elder"],
       "children": ["rogero", "marphisa"],
       "kind": "marriage",
       "note": "XXXVI.LIX–LX and LXXII–LXXIII. Atlantes identifies both parents. Rogero tells of their marriage.",
-      "at": [1131.5, 237],
-      "busY": 365.5
+      "at": [927, 292],
+      "busY": 356
     },
     {
       "partners": ["medoro", "angelica"],
       "kind": "marriage",
       "note": "XIX.XXXIII–XXXIV. The couple marry under their hosts’ roof.",
-      "at": [244, 494]
+      "at": [330, 420]
     },
     {
       "partners": ["bradamant", "rogero"],
       "kind": "marriage",
-      "note": "XLVI.LXIV, LXXIII and CI. Aymon accepts Rogero. Charles prepares the wedding and sits between the couple.",
-      "at": [913, 494]
+      "note": "III.XXIV and XLI.LXIII–LXIV foretell a son. XLVI.LXIV, LXXIII and CI. Aymon accepts Rogero. Charles prepares the wedding and sits between the couple.",
+      "at": [917, 420],
+      "children": ["son"]
     }
   ],
   "edges": [
-    { "from": "galaphron", "to": "angelica", "kind": "parent", "note": "VIII.XLIII and XII.XXXV name her father." }
+    {
+      "from": "troyano",
+      "to": "agramant",
+      "kind": "parent",
+      "note": "XXXVI.XXV and LXXX identify the ruler who knighted Rogero as Troyano’s son."
+    },
+    {
+      "from": "galaphron",
+      "to": "argalia",
+      "kind": "parent",
+      "note": "I.XXVII–XXIX identifies Angelica’s brother. XXIII.XV and XLV.LXV identify the original bearer of the lance as Galaphron’s son Argalia."
+    },
+    { "from": "galaphron", "to": "angelica", "kind": "parent", "note": "VIII.XLIII and XII.XXXV name her father." },
+    {
+      "from": "charles",
+      "to": "orlando",
+      "kind": "kin",
+      "note": "VIII.LXXXVII. Charles learns his nephew has deserted the camp."
+    },
+    {
+      "from": "otho",
+      "to": "astolpho",
+      "kind": "parent",
+      "note": "VI.XXXIII. The voice from the myrtle claims the English crown by descent from Otho."
+    },
+    {
+      "from": "orlando",
+      "to": "astolpho",
+      "kind": "kin",
+      "note": "VI.XXXIII. Astolpho names both Orlando and Rinaldo as his cousins."
+    },
+    {
+      "from": "constantine",
+      "to": "leo",
+      "kind": "parent",
+      "note": "XLIV.XII and LIII. The imperial heir is Constantine’s son."
+    },
+    {
+      "from": "agolant",
+      "to": "galaciella",
+      "kind": "parent",
+      "note": "XXXVI.LXXII–LXXVII. Rogero tells of the daughter and her two brothers. Marphisa calls the brothers Almontes and Troyane."
+    },
+    {
+      "from": "agolant",
+      "to": "almontes",
+      "kind": "parent",
+      "note": "XXXVI.LXXII–LXXVII. Rogero tells of the daughter and her two brothers. Marphisa calls the brothers Almontes and Troyane."
+    },
+    {
+      "from": "agolant",
+      "to": "troyano",
+      "kind": "parent",
+      "note": "XXXVI.LXXII–LXXVII. Rogero tells of the daughter and her two brothers. Marphisa calls the brothers Almontes and Troyane."
+    },
+    {
+      "from": "son",
+      "to": "hubert",
+      "kind": "kin",
+      "note": "III.XXIV–XXV. Firstborn and grandson follow one another in the vision. Their exact tie is left open."
+    },
+    {
+      "from": "son",
+      "to": "hercules",
+      "kind": "ancestor",
+      "note": "III.XXIV–XXV, XLVI–L and XLI.LXIII–LXVII. The founder at Este and a later descendant, with many generations omitted."
+    },
+    {
+      "from": "hercules",
+      "to": "alphonso",
+      "kind": "parent",
+      "note": "III.XLIX–L. Melissa names both brothers together as sons of Hercules."
+    },
+    {
+      "from": "hercules",
+      "to": "hippolitus",
+      "kind": "parent",
+      "note": "III.XLIX–L. Melissa names both brothers together as sons of Hercules."
+    }
   ],
   "vignettes": [
     {
       "name": "One apparition in XII",
       "locator": "XII.XX",
       "note": "Each man takes the phantom to be his own beloved. Find the two women on the dark cards below.",
-      "refs": [0],
+      "refs": [0, 4],
       "marks": [
         { "text": "Orlando thinks he sees Angelica.", "at": [286, 65], "size": 26, "italic": true },
         { "text": "Rogero thinks he sees Bradamant.", "at": [1114, 65], "size": 26, "italic": true },
-        { "text": "XII.XX  ·  One apparition", "at": [700, 108], "size": 18, "italic": false }
+        { "text": "XII.XX  ·  One apparition", "at": [700, 98], "size": 18, "italic": false }
+      ]
+    },
+    {
+      "name": "Two prophecies",
+      "locator": "III.XXIII–XXV · XLI.LXIII–LXVII",
+      "note": "Melissa shows Bradamant her son and grandson as figures in a procession. The hermit also knows their future, but the poet cautions that he tells Rogero only part of the story.",
+      "refs": [0, 3, 7],
+      "marks": [
+        { "text": "Who knows the future?", "at": [1178, 577], "size": 21, "italic": false },
+        { "text": "Melissa shows the heirs.", "at": [1178, 611], "size": 18, "italic": true },
+        { "text": "The hermit keeps some", "at": [1178, 638], "size": 18, "italic": true },
+        { "text": "of his vision to himself.", "at": [1178, 660], "size": 18, "italic": true },
+        { "text": "III.XXIII  ·  XLI.LXVII", "at": [1178, 697], "size": 15, "italic": false }
       ]
     },
     {
       "name": "A gift returned to view",
       "locator": "XIX.XXXVII–XL · XXIII.CIV, CXIX–CXX",
       "note": "Orlando would read Medoro as a name for himself. The bracelet confirms the host’s story.",
-      "refs": [0],
+      "refs": [0, 5],
       "marks": [
         {
-          "path": "M311 649 L309.8 657.2 L306.3 665.1 L300.6 672.4 L292.8 678.8 L283.4 684.1 L272.7 688 L261.1 690.3 L249 691.2 L236.9 690.3 L225.3 688 L214.6 684.1 L205.2 678.8 L197.4 672.4 L191.7 665.1 L188.2 657.2 L187 649 L188.2 640.8 L191.7 632.9 L197.4 625.6 L205.2 619.2 L214.6 613.9 L225.3 610 L236.9 607.7 L249 606.8 L261.1 607.7 L272.7 610 L283.4 613.9 L292.8 619.2 L300.6 625.6 L306.3 632.9 L309.8 640.8 L311 649",
           "stroke": "pen",
           "weight": 1.5,
-          "fill": "#e6b340"
+          "fill": "#e6b340",
+          "path": "M150.9 830 L150 836.1 L147.4 841.9 L143.1 847.3 L137.4 852.1 L130.5 855.9 L122.6 858.8 L114 860.6 L105 861.2 L96 860.6 L87.4 858.8 L79.5 855.9 L72.6 852.1 L66.9 847.3 L62.6 841.9 L60 836.1 L59.1 830 L60 823.9 L62.6 818.1 L66.9 812.7 L72.6 807.9 L79.5 804.1 L87.4 801.2 L96 799.4 L105 798.8 L114 799.4 L122.6 801.2 L130.5 804.1 L137.4 807.9 L143.1 812.7 L147.4 818.1 L150 823.9 L150.9 830"
         },
         {
-          "path": "M295 649 L294.1 655.1 L291.5 661 L287.2 666.4 L281.5 671.1 L274.6 675 L266.6 677.9 L258 679.7 L249 680.3 L240 679.7 L231.4 677.9 L223.4 675 L216.5 671.1 L210.8 666.4 L206.5 661 L203.9 655.1 L203 649 L203.9 642.9 L206.5 637 L210.8 631.6 L216.5 626.9 L223.4 623 L231.4 620.1 L240 618.3 L249 617.7 L258 618.3 L266.6 620.1 L274.6 623 L281.5 626.9 L287.2 631.6 L291.5 637 L294.1 642.9 L295 649",
           "stroke": "pen",
           "weight": 1.5,
-          "fill": "paper"
+          "fill": "paper",
+          "path": "M139 830 L138.4 834.5 L136.4 838.9 L133.3 842.9 L129.1 846.4 L123.9 849.2 L118 851.4 L111.6 852.7 L105 853.1 L98.4 852.7 L92 851.4 L86.1 849.2 L80.9 846.4 L76.7 842.9 L73.6 838.9 L71.6 834.5 L71 830 L71.6 825.5 L73.6 821.1 L76.7 817.1 L80.9 813.6 L86.1 810.8 L92 808.6 L98.4 807.3 L105 806.9 L111.6 807.3 L118 808.6 L123.9 810.8 L129.1 813.6 L133.3 817.1 L136.4 821.1 L138.4 825.5 L139 830"
         },
         {
-          "path": "M309 649 L307.2 653.2 L303 655 L298.8 653.2 L297 649 L298.8 644.8 L303 643 L307.2 644.8 L309 649",
           "stroke": "pen",
           "weight": 1.5,
-          "fill": "#9b3b32"
+          "fill": "#9b3b32",
+          "path": "M149.4 830 L148.1 833.1 L145 834.4 L141.8 833.1 L140.5 830 L141.8 826.9 L145 825.6 L148.1 826.9 L149.4 830"
         },
         {
-          "path": "M293.2 675.2 L291.4 679.4 L287.2 681.2 L282.9 679.4 L281.2 675.2 L282.9 670.9 L287.2 669.2 L291.4 670.9 L293.2 675.2",
           "stroke": "pen",
           "weight": 1.5,
-          "fill": "#306664"
+          "fill": "#306664",
+          "path": "M137.7 849.4 L136.4 852.5 L133.3 853.8 L130.1 852.5 L128.8 849.4 L130.1 846.2 L133.3 844.9 L136.4 846.2 L137.7 849.4"
         },
         {
-          "path": "M255 686 L253.2 690.2 L249 692 L244.8 690.2 L243 686 L244.8 681.8 L249 680 L253.2 681.8 L255 686",
           "stroke": "pen",
           "weight": 1.5,
-          "fill": "#9b3b32"
+          "fill": "#9b3b32",
+          "path": "M109.4 857.4 L108.1 860.5 L105 861.8 L101.9 860.5 L100.6 857.4 L101.9 854.2 L105 852.9 L108.1 854.2 L109.4 857.4"
         },
         {
-          "path": "M216.8 675.2 L215.1 679.4 L210.8 681.2 L206.6 679.4 L204.8 675.2 L206.6 670.9 L210.8 669.2 L215.1 670.9 L216.8 675.2",
           "stroke": "pen",
           "weight": 1.5,
-          "fill": "#306664"
+          "fill": "#306664",
+          "path": "M81.2 849.4 L79.9 852.5 L76.7 853.8 L73.6 852.5 L72.3 849.4 L73.6 846.2 L76.7 844.9 L79.9 846.2 L81.2 849.4"
         },
         {
-          "path": "M201 649 L199.2 653.2 L195 655 L190.8 653.2 L189 649 L190.8 644.8 L195 643 L199.2 644.8 L201 649",
           "stroke": "pen",
           "weight": 1.5,
-          "fill": "#9b3b32"
+          "fill": "#9b3b32",
+          "path": "M69.5 830 L68.2 833.1 L65 834.4 L61.9 833.1 L60.6 830 L61.9 826.9 L65 825.6 L68.2 826.9 L69.5 830"
         },
         {
-          "path": "M216.8 622.8 L215.1 627.1 L210.8 628.8 L206.6 627.1 L204.8 622.8 L206.6 618.6 L210.8 616.8 L215.1 618.6 L216.8 622.8",
           "stroke": "pen",
           "weight": 1.5,
-          "fill": "#306664"
+          "fill": "#306664",
+          "path": "M81.2 810.6 L79.9 813.8 L76.7 815.1 L73.6 813.8 L72.3 810.6 L73.6 807.5 L76.7 806.2 L79.9 807.5 L81.2 810.6"
         },
         {
-          "path": "M255 612 L253.2 616.2 L249 618 L244.8 616.2 L243 612 L244.8 607.8 L249 606 L253.2 607.8 L255 612",
           "stroke": "pen",
           "weight": 1.5,
-          "fill": "#9b3b32"
+          "fill": "#9b3b32",
+          "path": "M109.4 802.6 L108.1 805.8 L105 807.1 L101.9 805.8 L100.6 802.6 L101.9 799.5 L105 798.2 L108.1 799.5 L109.4 802.6"
         },
         {
-          "path": "M293.2 622.8 L291.4 627.1 L287.2 628.8 L282.9 627.1 L281.2 622.8 L282.9 618.6 L287.2 616.8 L291.4 618.6 L293.2 622.8",
           "stroke": "pen",
           "weight": 1.5,
-          "fill": "#306664"
+          "fill": "#306664",
+          "path": "M137.7 810.6 L136.4 813.8 L133.3 815.1 L130.1 813.8 L128.8 810.6 L130.1 807.5 L133.3 806.2 L136.4 807.5 L137.7 810.6"
         },
-        { "text": "The bracelet", "at": [249, 736], "size": 26, "italic": false },
-        { "text": "Orlando’s gift helps prove", "at": [249, 777], "size": 21, "italic": true },
-        { "text": "that she married another.", "at": [249, 806], "size": 21, "italic": true },
-        { "text": "XIX.XXXVII–XL · XXIII.CIV, CXIX–CXX", "at": [249, 859], "size": 16, "italic": false }
+        { "text": "The bracelet", "at": [292, 786], "size": 24, "italic": false },
+        { "text": "Orlando’s gift helps prove", "at": [292, 818], "size": 19, "italic": true },
+        { "text": "that she married another.", "at": [292, 844], "size": 19, "italic": true },
+        { "text": "XIX.XXXVII–XL · XXIII.CIV, CXIX–CXX", "at": [292, 882], "size": 15, "italic": false }
       ]
     },
     {
       "name": "Leo lifts the helmet",
       "locator": "XLV.LXIX, LXXXII · XLVI.LVII–LXIV",
       "note": "Rogero fights in Leo’s place. Charles awards the bride to Leo before the substitution comes to light.",
-      "refs": [0],
+      "refs": [0, 9],
       "marks": [
         {
-          "path": "M652.8 682.8 L652.8 646 L679 609.3 L705.3 598.8 L731.5 619.8 L742 656.5 L721 656.5 L721 682.8 L705.3 656.5 L679 661.8 L673.8 693.3 L652.8 682.8",
           "stroke": "pen",
           "weight": 1.5,
-          "fill": "#9faaa9"
+          "fill": "#9faaa9",
+          "path": "M521 855 L521 827.8 L540.5 800.6 L559.9 792.8 L579.3 808.4 L587.1 835.6 L571.5 835.6 L571.5 855 L559.9 835.6 L540.5 839.4 L536.6 862.7 L521 855"
         },
-        { "text": "The helmet", "at": [700, 736], "size": 26, "italic": false },
-        { "text": "Charles names Leo.", "at": [700, 777], "size": 21, "italic": true },
-        { "text": "Leo uncovers Rogero.", "at": [700, 806], "size": 21, "italic": true },
-        { "text": "XLV.LXIX, LXXXII · XLVI.LVII–LXIV", "at": [700, 859], "size": 16, "italic": false }
+        { "text": "The helmet", "at": [743, 786], "size": 24, "italic": false },
+        { "text": "Charles names Leo.", "at": [743, 818], "size": 19, "italic": true },
+        { "text": "Leo uncovers Rogero.", "at": [743, 844], "size": 19, "italic": true },
+        { "text": "XLV.LXIX, LXXXII · XLVI.LVII–LXIV", "at": [743, 882], "size": 15, "italic": false }
       ]
     },
     {
       "name": "The voice from the tomb",
       "locator": "XXXVI.LVIII–LX, LXVI–LXVIII",
       "note": "The wizard’s voice from the monument tells Bradamant why she has nothing to fear from Marphisa.",
-      "refs": [0],
+      "refs": [0, 6],
       "marks": [
         {
-          "path": "M1107 691 L1107 649 L1110.3 632.5 L1119.6 618.6 L1133.5 609.3 L1150 606 L1166.5 609.3 L1180.4 618.6 L1189.7 632.5 L1193 649 L1193 691 L1107 691",
           "stroke": "pen",
           "weight": 1.5,
-          "fill": "#d7c7b2"
+          "fill": "#d7c7b2",
+          "path": "M974.2 861.1 L974.2 830 L976.6 817.8 L983.5 807.5 L993.8 800.6 L1006 798.2 L1018.2 800.6 L1028.5 807.5 L1035.4 817.8 L1037.8 830 L1037.8 861.1 L974.2 861.1"
         },
         {
-          "path": "M1096 684 L1204 684 L1204 695 L1096 695 L1096 684",
           "stroke": "pen",
           "weight": 1.5,
-          "fill": "#f3e1b3"
+          "fill": "#f3e1b3",
+          "path": "M966 855.9 L1046 855.9 L1046 864 L966 864 L966 855.9"
         },
         {
-          "path": "M1093.8 674.8 L1091.7 669.1 L1090.2 663.2 L1089.3 657.1 L1089 651 L1089.3 644.9 L1090.2 638.8 L1091.7 632.9 L1093.8 627.2",
           "stroke": "pen",
-          "weight": 2
+          "weight": 2,
+          "path": "M964.4 849.1 L962.9 844.9 L961.8 840.5 L961.1 836 L960.9 831.5 L961.1 827 L961.8 822.5 L962.9 818.1 L964.4 813.8"
         },
         {
-          "path": "M1082.8 679.5 L1080.3 672.6 L1078.5 665.6 L1077.4 658.3 L1077 651 L1077.4 643.7 L1078.5 636.4 L1080.3 629.4 L1082.8 622.5",
           "stroke": "pen",
-          "weight": 2
+          "weight": 2,
+          "path": "M956.3 852.6 L954.4 847.5 L953.1 842.2 L952.3 836.9 L952 831.5 L952.3 826.1 L953.1 820.7 L954.4 815.5 L956.3 810.4"
         },
         {
-          "path": "M1071.8 684.2 L1068.8 676.2 L1066.7 667.9 L1065.4 659.5 L1065 651 L1065.4 642.5 L1066.7 634.1 L1068.8 625.8 L1071.8 617.8",
           "stroke": "pen",
-          "weight": 2
+          "weight": 2,
+          "path": "M948.1 856.1 L945.9 850.1 L944.4 844 L943.4 837.8 L943.1 831.5 L943.4 825.2 L944.4 818.9 L945.9 812.8 L948.1 806.9"
         },
         {
-          "path": "M1206.2 627.2 L1208.3 632.9 L1209.8 638.8 L1210.7 644.9 L1211 651 L1210.7 657.1 L1209.8 663.2 L1208.3 669.1 L1206.2 674.8",
           "stroke": "pen",
-          "weight": 2
+          "weight": 2,
+          "path": "M1047.6 813.8 L1049.1 818.1 L1050.2 822.5 L1050.9 827 L1051.1 831.5 L1050.9 836 L1050.2 840.5 L1049.1 844.9 L1047.6 849.1"
         },
         {
-          "path": "M1217.2 622.5 L1219.7 629.4 L1221.5 636.4 L1222.6 643.7 L1223 651 L1222.6 658.3 L1221.5 665.6 L1219.7 672.6 L1217.2 679.5",
           "stroke": "pen",
-          "weight": 2
+          "weight": 2,
+          "path": "M1055.7 810.4 L1057.6 815.5 L1058.9 820.7 L1059.7 826.1 L1060 831.5 L1059.7 836.9 L1058.9 842.2 L1057.6 847.5 L1055.7 852.6"
         },
         {
-          "path": "M1228.2 617.8 L1231.2 625.8 L1233.3 634.1 L1234.6 642.5 L1235 651 L1234.6 659.5 L1233.3 667.9 L1231.2 676.2 L1228.2 684.2",
           "stroke": "pen",
-          "weight": 2
+          "weight": 2,
+          "path": "M1063.9 806.9 L1066.1 812.8 L1067.6 818.9 L1068.6 825.2 L1068.9 831.5 L1068.6 837.8 L1067.6 844 L1066.1 850.1 L1063.9 856.1"
         },
-        { "text": "The tomb", "at": [1150, 736], "size": 26, "italic": false },
-        { "text": "The woman Bradamant feared", "at": [1150, 777], "size": 21, "italic": true },
-        { "text": "is Rogero’s sister.", "at": [1150, 806], "size": 21, "italic": true },
-        { "text": "XXXVI.LVIII–LX, LXVI–LXVIII", "at": [1150, 859], "size": 16, "italic": false }
+        { "text": "The tomb", "at": [1193, 786], "size": 24, "italic": false },
+        { "text": "The woman Bradamant feared", "at": [1193, 818], "size": 19, "italic": true },
+        { "text": "is Rogero’s sister.", "at": [1193, 844], "size": 19, "italic": true },
+        { "text": "XXXVI.LVIII–LX, LXVI–LXVIII", "at": [1193, 882], "size": 15, "italic": false }
       ]
     }
   ],
   "bands": [
-    { "id": "parents", "label": "Parents", "top": 127, "bottom": 311, "left": 35, "right": 1365 },
-    { "id": "matches", "label": "Siblings and spouses", "top": 386, "bottom": 568, "left": 35, "right": 1365 }
+    {
+      "id": "courts",
+      "label": "Three courts and the house of Agolant",
+      "top": 110,
+      "bottom": 213,
+      "left": 35,
+      "right": 1365
+    },
+    { "id": "parents", "label": "Parents", "top": 235, "bottom": 338, "left": 35, "right": 1365 },
+    { "id": "matches", "label": "Kin", "top": 363, "bottom": 466, "left": 35, "right": 1365 },
+    {
+      "id": "future",
+      "label": "Este in prophecy  ·  III and XLI",
+      "top": 510,
+      "bottom": 732,
+      "left": 35,
+      "right": 1365
+    }
   ]
 }
