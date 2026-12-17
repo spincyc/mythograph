@@ -1,0 +1,39 @@
+{
+  "title": "Made Things",
+  "sources": ["https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT50&vq=palace"],
+  "limits": "PT numbers refer to the Google Books preview. The purpose of the delegation and the peril beneath the city come from Publishers Weekly. The preview gives no continuous journey underground.",
+  "routes": [
+    {
+      "name": "Doublet and the crew",
+      "tint": "#963b31",
+      "major": true,
+      "note": "PT50 · The majordomo sees brown smocks and a face he knows. That is enough to get the crew into the cellars.",
+      "refs": [0],
+      "stops": ["Palace wall", "Cellars"],
+      "visits": [
+        {
+          "id": "crew/wall",
+          "place": "Palace wall",
+          "label": "A familiar face",
+          "locator": "PT50",
+          "refs": [0],
+          "note": "PT50 · The majordomo recognizes Doublet’s face among the brown smocks. A familiar face gives the crew a way in.",
+          "links": [
+            { "label": "Coppelia’s job", "hash": "#made-things?item=job" }
+          ]
+        },
+        {
+          "id": "crew/cellars",
+          "place": "Cellars",
+          "label": "Below the palace",
+          "locator": "PT50",
+          "refs": [0],
+          "note": "PT50 · The crew gains access to the cellars. The preview stops short of tracing any further descent.",
+          "links": [
+            { "label": "What the crew finds", "hash": "#made-things?item=golem" }
+          ]
+        }
+      ]
+    }
+  ]
+}
