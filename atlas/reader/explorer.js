@@ -147,6 +147,10 @@
       }
     }
 
+    if (MR.routes.some(r => r.tint)) {
+      MR.assignColors();
+      MR.renderActiveTray();
+    }
     $("key").classList.toggle("monochrome", !!c.ink);
     $("key").style.setProperty("--route", c.dark ? "#b57418" : trips.color(0, c));
     MR.plateKey = "";

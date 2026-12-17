@@ -144,12 +144,14 @@
       }
 
       const single = apps.length === 1;
+      const tint = apps.find(a => a.route.tint)?.route.tint;
       mergedRoutes.push({
         name,
         stops,
         time: single ? apps[0].route.time || "" : "",
         note: single ? apps[0].route.note || "" : "",
         refs: single ? apps[0].route.refs || [] : [],
+        ...(tint ? { tint } : {}),
         ...(apps.some(a => a.route.major) ? { major: true } : {}),
         ...(hasMembers ? { members: [...memberSet] } : {}),
         ...(single && apps[0].route.visits ? { visits: apps[0].route.visits } : {}),
@@ -287,7 +289,7 @@
     if (!MR.data || !MR.style) return;
     const c = MR.data.styles[MR.style];
     MR.routes.forEach((r, i) => {
-      r.color = trips.color(i, c);
+      r.color = trips.color(i, c, r);
     });
   }
 
@@ -359,7 +361,7 @@
     const c = MR.data.styles[MR.style];
     $("routeChips").innerHTML = MR.routes
       .map((r, i) => {
-        const col = r.color || trips.color(i, c);
+        const col = r.color || trips.color(i, c, r);
         const canExpand = Array.isArray(r.members) && r.members.length > 0;
         const isExp = MR.expandedGroup === r.name;
         return `<div class="route-chip${i === MR.activeRoute ? " active" : ""}${r.hidden ? " muted" : ""}" style="--route:${esc(col)}">
@@ -599,7 +601,7 @@
 
     $("legend").innerHTML = MR.routes
       .map((r, i) => {
-        const col = r.color || trips.color(i, c);
+        const col = r.color || trips.color(i, c, r);
         return `<button type="button" class="legend-item${i === MR.activeRoute ? " active" : ""}${r.hidden ? " muted" : ""}" data-legend="${i}" style="--route:${esc(col)}" aria-label="${esc(r.name)}${r.hidden ? " (hidden)" : ""}">${esc(r.name)}</button>`;
       })
       .join("");
@@ -615,7 +617,7 @@
 
     $("record").innerHTML = MR.routes
       .map((r, i) => {
-        const col = r.color || trips.color(i, c);
+        const col = r.color || trips.color(i, c, r);
         const isGroup = Array.isArray(r.members);
         const membersHtml = r.members?.length
           ? `<div class="members">${r.members.map((n) => (catalogRoutes.some((t) => t.name === n) ? `<button type="button" data-member="${esc(n)}" title="Overlay ${esc(n)}">${esc(n)}</button>` : esc(n))).join("")}</div>`
@@ -783,7 +785,7 @@
             seenRoute.add(r);
             visibleRoutes.push(r);
           }
-          const col = r.color || trips.color(i, c);
+          const col = r.color || trips.color(i, c, r);
           const extra = (stop !== name ? ` (${stop})` : "") + (trips.breakBefore(MR.data, r, j) ? " · ‖ Break" : "");
           const bkNote = MR.mergedCatalog?.isMulti && r._stopBooks?.[j] ? ` · ${r._stopBooks[j].title}` : "";
           return `<button type="button" data-route="${i}" data-index="${j}" style="--route:${esc(col)}"><span class="vdot"></span><span>${esc(r.name)} · Stop ${j + 1}${esc(extra)}${esc(bkNote)}</span></button>`;
@@ -1731,6 +1733,7 @@
   MR.buildMergedCatalog = buildMergedCatalog;
   MR.renderBooks = renderBooks;
   MR.renderRoster = renderRoster;
+  MR.assignColors = assignColors;
   MR.renderActiveTray = renderActiveTray;
   MR.expandGroup = expandGroup;
   MR.setBooks = setBooks;

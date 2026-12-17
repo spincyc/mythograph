@@ -1016,28 +1016,38 @@ function renderLand(world, [vx, vy, vw, vh]) {
   if (scene?.structures?.length || scene?.lines?.length) {
     const palette = elevation.landPalette(c);
     const visible = s => (s.minZoom ?? 1) <= 1.35 && ptsInBox(s.points, bx0, by0, bx1, by1);
+    // A town can contain a thousand shapes in just a few colours and
+    // pen widths. Share styles without combining overlapping filled paths.
+    const paints = new Map();
+    const paintClass = (color, width, fill) => {
+      const rule = `stroke:${esc(color)};stroke-width:${width}` + (fill ? `;fill:${esc(fill)}` : "");
+      if (!paints.has(rule)) paints.set(rule, "p" + paints.size);
+      return paints.get(rule);
+    };
     for (const s of scene.structures || []) {
       if (!visible(s)) continue;
       const style = elevation.structureStyle(palette, s.kind, s.tint);
       const d = pathFrom(s.points, true);
-      body += `<path d="${d}" fill="${esc(style.fill)}" stroke="${esc(style.stroke)}" stroke-width="${style.width}"/>`;
+      body += `<path d="${d}" class="${paintClass(style.stroke, style.width, style.fill)}"/>`;
     }
     // Many adjacent pen strokes share the same ink and width.
-    let last, paths = "";
+    let last, paths = "", lines = "";
     for (const l of scene.lines || []) {
       if (!visible(l)) continue;
       const d = pathFrom(l.points, false);
       const color = l.kind === "canal" ? palette.water : palette.pen;
       const dash = l.kind === "guide" || l.kind === "cable" ? ' stroke-dasharray="4 3"' : "";
-      const paint = `fill="none" stroke="${esc(color)}" stroke-width="${l.weight ?? 1.2}"${dash}`;
+      const paint = `class="${paintClass(color, l.weight ?? 1.2)}"${dash}`;
       if (last && last !== paint) {
-        body += `<path d="${paths}" ${last}/>`;
+        lines += `<path d="${paths}" ${last}/>`;
         paths = "";
       }
       paths += d;
       last = paint;
     }
-    if (paths) body += `<path d="${paths}" ${last}/>`;
+    if (paths) lines += `<path d="${paths}" ${last}/>`;
+    if (lines) body += `<g fill="none">${lines}</g>`;
+    if (paints.size) defs += `<style>${[...paints].map(([rule, id]) => `.${id}{${rule}}`).join("")}</style>`;
   }
 
   // Warm parchment vignette polish

@@ -2548,4 +2548,4 @@ function geometry(spec, file, origin = file, options = {}) {
   });
   return { geography, land, places, passages };
 }
-module.exports = { geometry, box, sources };
+module.exports = { geometry, box, sources, color };

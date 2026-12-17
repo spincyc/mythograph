@@ -45,7 +45,7 @@ test("a drawn bridge spans the bank, takes the map style and hides with terrain"
 test("land illustrations in the library show the span and omit the zoomed detail", () => {
   const { renderThumbSVG, plateLimit } = require("../tools/build");
   const svg = renderThumbSVG(map(bridge));
-  assert.match(svg, /fill="#dd3344"/);
+  assert.match(svg, /fill:#dd3344}/);
   assert.doesNotMatch(svg, /M13[ ,]44|url\(#hatchBrick\)|undefined|NaN/);
   assert.equal(plateLimit(map({})), 48 * 1024);
   assert.equal(plateLimit(map(bridge)), 128 * 1024);

@@ -28,7 +28,8 @@ const Journeys = ((map, labelsMod) => {
   const letter = (i) => (i >= 26 ? letter(Math.floor(i / 26) - 1) : "") + String.fromCharCode(65 + (i % 26));
   const estimated = (data, name) =>
     !!data.geography.allEstimated || Object.hasOwn(data.places.estimates, name);
-  const color = (i, c) => c.routes[i % c.routes.length];
+  const color = (i, c, route) =>
+    route?.tint && !c.ink && !c.dark ? route.tint : c.routes[i % c.routes.length];
 
   function position(data, name) {
     const p = Object.hasOwn(data.places.settlements, name)
@@ -553,7 +554,7 @@ const Journeys = ((map, labelsMod) => {
         boxes.push([x - 6, y - 6, x + 6, y + 6]);
       }
       routes.forEach((route, index) => {
-        const stroke = route.color || color(index, c);
+        const stroke = route.color || color(index, c, route);
         for (const branch of pedigreeBranches(geom, new Set(route.stops))) {
           if (branch.union ? !c.layers.unions : !c.layers.edges) continue;
           highlights.push({
@@ -706,7 +707,7 @@ const Journeys = ((map, labelsMod) => {
               area: cur,
               child: anchor,
               routeIdx: ri,
-              stroke: route.color || color(ri, c),
+              stroke: route.color || color(ri, c, route),
               stopIndices: [si],
               chosen: isActiveStep,
             });
@@ -780,7 +781,7 @@ const Journeys = ((map, labelsMod) => {
               ? data.journeys.width * 0.72
               : data.journeys.width) * unit;
       const dash = leg.isTrunk ? null : dashFor(data, leg.routeIdx, leg.mode, unit);
-      const stroke = leg.route.color || color(leg.routeIdx, c);
+      const stroke = leg.route.color || color(leg.routeIdx, c, leg.route);
       const chevrons = chevronsFor(offsetPts, unit, leg.chosen);
 
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -883,7 +884,7 @@ const Journeys = ((map, labelsMod) => {
     const stopList = [...visitMap.values()];
     const placedBadges = new Array(stopList.length);
     const activeStopName = routes[activeRoute]?.stops[active];
-    const activeColor = routes[activeRoute]?.color || color(activeRoute, c);
+    const activeColor = routes[activeRoute]?.color || color(activeRoute, c, routes[activeRoute]);
 
     // O(1) name -> global letter index lookup (eliminates O(N^2) allNames.indexOf).
     const nameIndex = new Map();
@@ -1046,7 +1047,7 @@ const Journeys = ((map, labelsMod) => {
 
       const placedPad = 1.5 * unit;
       placedGrid.addBox(bestU - halfW - placedPad, bestV - halfH - placedPad, bestU + halfW + placedPad, bestV + halfH + placedPad, 900, 12);
-      const routeColors = [...s.routeSet].map((ri) => routes[ri].color || color(ri, c));
+      const routeColors = [...s.routeSet].map((ri) => routes[ri].color || color(ri, c, routes[ri]));
       const fill = chosen
         ? activeColor
         : routes.length === 1
@@ -1293,7 +1294,7 @@ const Journeys = ((map, labelsMod) => {
       });
       if (route.stops.length > explanations.length + 1) hasMultiStop = true;
       if (explanations.length) interrupted = true;
-      const rColor = route.color || color(i, c);
+      const rColor = route.color || color(i, c, route);
       const dash = c.genealogy || c.timeline || c.diagram ? [] : dashFor(data, i, data.geography?.chart === "stars" ? "starship" : "land", 1);
       body +=
         path(

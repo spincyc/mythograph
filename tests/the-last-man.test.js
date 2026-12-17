@@ -60,5 +60,7 @@ test("the library plate keeps the narrowing brown band", () => {
   const svg = renderThumbSVG(worlds[0]);
   const ribbons = structures.filter(s => s.tint === "#522c18");
   assert.ok(ribbons.length > 0);
-  assert.equal(svg.match(/fill="#522c18"/g)?.length, ribbons.length);
+  const colors = [...svg.matchAll(/\.(p\d+)\{[^}]*fill:#522c18\}/g)].map(m => m[1]);
+  const paths = [...svg.matchAll(/<path [^>]*class="(p\d+)"/g)].filter(m => colors.includes(m[1]));
+  assert.equal(paths.length, ribbons.length);
 });
