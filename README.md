@@ -64,7 +64,7 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **62 literary and screen collections** contain **232 sheets** with 1,524 named regions and zones. Explore the 83 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
+The **62 literary and screen collections** contain **232 sheets** with 1,523 named regions and zones. Explore the 83 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
 
 The atlas sheets contain **318 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 709 local records, including 383 geographical selections, 300 timeline selections and 26 genealogy guides. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
@@ -86,7 +86,7 @@ The atlas sheets contain **318 distinct selections** across books, parts, season
 | [The Second Apocalypse](data/second-apocalypse/map.json) | Land | 7 | 18 | 188 | 31 | 11 | 621 |
 | [The Chronicles of Thomas Covenant](data/covenant/map.json) | Land | 10 | 19 | 211 | 29 | 15 | 693 |
 | [The Elric Saga · The Young Kingdoms](data/elric/map.json) | Land | 6 | 12 | 92 | 25 | 18 | 315 |
-| [Empire of Salt · Continental](data/empire-of-salt/map.json) | Land | 3 | 6 | 29 | 5 | 7 | 108 |
+| [Empire of Salt · Continental](data/empire-of-salt/map.json) | Land | 3 | 5 | 32 | 7 | 4 | 114 |
 | [Empire of Salt · City of Darien](data/empire-of-salt-darien/map.json) | Urban Survey | 3 | 6 | 36 | 8 | 1 | 129 |
 | [The Green Bone Saga · Janloon](data/green-bone-janloon/map.json) | Urban Survey | 3 | 9 | 48 | 7 | 9 | 174 |
 | [The Green Bone Saga · Kekon & The Global Theater](data/green-bone/map.json) | Land | 3 | 8 | 43 | 9 | 20 | 156 |
@@ -153,7 +153,7 @@ The atlas sheets contain **318 distinct selections** across books, parts, season
 | [Táin Bó Cúailnge · The Cattle-Raid of Cooley](data/tain/map.json) | Land | 1 | 4 | 12 | 7 | 0 | 51 |
 | [Treasure Island · Flint’s Island](data/treasure-island/map.json) | Land | 1 | 4 | 9 | 3 | 0 | 42 |
 | [Sherlock Holmes · Sherlock Holmes’s London](data/sherlock-holmes/map.json) | Urban Survey | 9 | 4 | 54 | 15 | 0 | 177 |
-| **Total** |  | **383** | **852** | **8,561** | **1,547** | **1,865** | **28,488** |
+| **Total** |  | **383** | **851** | **8,564** | **1,549** | **1,862** | **28,494** |
 
 <!-- /guide -->
 

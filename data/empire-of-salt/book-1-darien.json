@@ -1,14 +1,19 @@
 {
   "title": "Darien",
   "series": "Empire of Salt",
-  "limits": "Continental corridor view for Book 1 (Darien, 2017). Because Iggulden names only four settlements at continental scale, most intrigue unfolds inside Darien (detailed on the companion City of Darien Urban Survey); overland roads and camps are schematic textual reconstructions.",
+  "limits": "Most of the first novel happens inside the city and is followed on the City of Darien sheet. This sheet keeps the journeys outside the walls. The opening chapters were read in the publisher’s public sample. The later movements of Nancy, Daw and Elias come from a full review on Le culte d’Apophis. What happens inside the palace on Reapers’ Eve follows an online summary on SoBrief, which may contain mistakes. The opening of the third book confirms the legion’s attack and the general’s death. None of these gives the roads.",
   "sources": [
-    "https://openlibrary.org/isbn/9780718186463",
-    "https://www.isfdb.org/cgi-bin/ea.cgi?139678",
-    "https://en.wikipedia.org/wiki/Conn_Iggulden",
+    "https://samples.overdrive.com/?crid=fc682edb-911a-4b3a-a867-c81f43249c54",
     "https://lecultedapophis.com/2019/07/05/darien-c-f-iggulden/",
+    "https://web.archive.org/web/20220817083716/https://www.penguin.co.uk/articles/2017/05/darien-by-conn-iggulden",
+    "https://cdn.eksmo.ru/v2/ITD000000000934538/PDF/ITD000000000934538.pdf#page=10",
+    "https://eksmo.ru/book/darien-ITD934538/",
     "https://sobrief.com/books/darien",
-    "https://cdn.eksmo.ru/v2/ITD000000000934538/PDF/ITD000000000934538.pdf#page=10"
+    "https://openlibrary.org/isbn/9780718186463",
+    "https://samples.overdrive.com/?crid=bbd93949-4d7b-4c50-b2b8-6821bdd77906",
+    "https://pagesandteablog.wordpress.com/2017/08/22/book-review-darien-empire-of-salt-by-c-f-iggulden/",
+    "https://www.goodreads.com/book/show/33245839-darien",
+    "https://www.goodreads.com/author_blog_posts/19043866-review---the-sword-saint---c-f-iggulden"
   ],
   "routes": [
     {
@@ -17,67 +22,200 @@
       "stops": [
         "Darien"
       ],
-      "note": "Aging exiled swordsman from Shiang dwelling quietly in Darien's lower quarters with his street urchins until the Reapers' Eve assassination plot and General Justan's coup draw him into the heart of the Twelve Families' power struggle.",
+      "note": "An exile from Shiang, living over an apothecary’s shop with a band of street boys. He drills them in the Mazer steps, the secret craft of his old country, nine thousand miles away. Arthur, the silent newcomer, copies whatever he is shown.",
       "refs": [
         0,
-        1,
-        2
+        1
       ]
     },
     {
       "name": "Elias & Vic",
-      "time": "Book 1 · Journey to Darien",
-      "members": [
-        "Elias Post",
-        "Vic Deeds"
-      ],
+      "time": "Book 1 · Wyburn to Darien",
       "stops": [
         "Wyburn Tavern",
         "Justan's Legion Camp",
         "Darien"
       ],
-      "note": "Vic Deeds notices Elias’s foresight at the tavern. At the camp, Justan uses the threat to the hunter’s daughters to force his cooperation on the way into Darien.",
+      "note": "Deeds brings the hunter to his general. The general takes the hunter’s daughters and sends the pair into the city.",
       "refs": [
         0,
         1,
         3,
-        4
+        5
+      ],
+      "members": [
+        "Elias Post",
+        "Vic Deeds"
+      ],
+      "visits": [
+        {
+          "id": "elias-and-vic/card-table",
+          "place": "Wyburn Tavern",
+          "label": "The card table",
+          "locator": "Chapter 1",
+          "note": "Elias stakes his savings to pay for a cure. When the farmers turn on him he steps aside from every blow and every bullet. Deeds, who shot at him twice, has never seen anything like it.",
+          "refs": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "elias-and-vic/bargain",
+          "place": "Justan's Legion Camp",
+          "label": "The general’s terms",
+          "locator": "Chapter 2 and after",
+          "note": "Deeds offers a doctor for the family in return for a ride of a few miles to the camp of the Immortals. General Justan then takes the daughters to make sure of the father.",
+          "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "elias-and-vic/reapers-eve",
+          "place": "Darien",
+          "label": "Reapers’ Eve",
+          "locator": "The palace, late in the book",
+          "note": "The two men get into the palace during the festival. Reviews speak of a plot to kill the king. SoBrief’s summary has Deeds carry it out.",
+          "refs": [
+            5,
+            8
+          ]
+        }
       ]
     },
     {
       "name": "Elias Post",
-      "time": "Book 1 · Darien",
+      "time": "Book 1 · Wyburn to Darien",
       "stops": [
         "Wyburn",
         "Wyburn Temple",
         "Wyburn",
         "Wyburn Tavern",
         "Justan's Legion Camp",
-        "Darien",
-        "Wyburn"
+        "Darien"
       ],
-      "note": "Elias walks a mile to the temple and finds Jack dead on his return. A week later he hopes to win enough for his family’s treatment. His encounter with Deeds brings him under Justan’s control.",
+      "note": "A village hunter who has never seen the city. Plague takes his son, and his gift for seeing a moment ahead brings him to the notice of soldiers.",
       "refs": [
         0,
         1,
-        5,
         3,
-        4
+        5
+      ],
+      "visits": [
+        {
+          "id": "elias-darien/home",
+          "place": "Wyburn",
+          "label": "The house near the square",
+          "locator": "Chapter 1",
+          "note": "Plague has reached the village. Elias sits up through the last night with his son Jack.",
+          "refs": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "elias-darien/offering",
+          "place": "Wyburn Temple",
+          "label": "An offering to the Goddess",
+          "locator": "Chapter 1",
+          "note": "Towards the end he walks a mile to the temple, which stands alone on the road to the city, and leaves a wisp of hay from the harvest.",
+          "refs": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "elias-darien/too-late",
+          "place": "Wyburn",
+          "label": "Too late",
+          "locator": "Chapter 1",
+          "note": "Jack has died before he is back across the fields. His wife and daughters already show the marks of the sickness, and soon so does he.",
+          "refs": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "elias-darien/stake",
+          "place": "Wyburn Tavern",
+          "label": "The stake",
+          "locator": "Chapter 1",
+          "note": "He hides his own rash under a long coat and an old hat and goes to win the price of a doctor.",
+          "refs": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "elias-darien/camp",
+          "place": "Justan's Legion Camp",
+          "label": "The Immortals’ camp",
+          "locator": "Chapter 2 and after",
+          "note": "He agrees to meet the general if a doctor is sent to his family. The general keeps his daughters.",
+          "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "elias-darien/city",
+          "place": "Darien",
+          "label": "Into the city",
+          "locator": "After the bargain",
+          "note": "He does what the general asks and promises himself a reckoning. SoBrief’s summary has him fight his way to his daughters when the legion attacks.",
+          "refs": [
+            1,
+            5
+          ]
+        }
       ]
     },
     {
       "name": "Vic Deeds",
-      "time": "Book 1 · Darien",
+      "time": "Book 1 · Wyburn to Darien",
       "stops": [
         "Wyburn Tavern",
         "Justan's Legion Camp",
-        "Darien",
-        "Western Exiles Road"
+        "Darien"
       ],
-      "note": "Common-born hired gunman (not a noble house) who meets Elias Post at the Wyburn Tavern, crosses General Justan's Legion Camp into Darien's civil strife, and rides out southwest onto the Western Exiles Road once the coup breaks.",
+      "note": "A gunman in the legion’s pay. He finds the hunter at a card table and goes with him to the city. Where he goes after the fighting is not known from the sources read.",
       "refs": [
         0,
-        1
+        1,
+        5
+      ],
+      "visits": [
+        {
+          "id": "deeds-darien/evening",
+          "place": "Wyburn Tavern",
+          "label": "A spoiled evening",
+          "locator": "Chapters 1 and 2",
+          "note": "Deeds had hoped to fleece the wool farmers. He follows Elias out into the moonlight instead.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "deeds-darien/camp",
+          "place": "Justan's Legion Camp",
+          "label": "Back to camp",
+          "locator": "Chapter 2",
+          "note": "He serves General Justan Aldan Aeris, who pays him to hunt men who break the peace.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "deeds-darien/king",
+          "place": "Darien",
+          "label": "The king’s death",
+          "locator": "The palace, late in the book",
+          "note": "SoBrief’s summary has Deeds shoot the king on Reapers’ Eve. Reviews confirm the plot and not who fires.",
+          "refs": [
+            5,
+            8
+          ]
+        }
       ]
     },
     {
@@ -86,41 +224,159 @@
       "stops": [
         "Darien"
       ],
-      "note": "Tellius shelters the silent boy in Darien. Arthur’s imitation of Aurelius attracts royal attention. The reported detour to Wyburn remains unconfirmed.",
+      "note": "The boy who copies everything he sees. He is a golem, and ends the book as king.",
       "refs": [
         0,
         1,
-        3,
-        4
+        9,
+        5
+      ],
+      "visits": [
+        {
+          "id": "arthur-darien/foundling",
+          "place": "Darien",
+          "label": "The foundling",
+          "locator": "Chapter 3 and after",
+          "note": "Tellius takes him in and names him. His display before the king’s sword master brings him to the palace.",
+          "refs": [
+            0,
+            1
+          ]
+        }
       ]
     },
     {
       "name": "General Justan",
-      "time": "Book 1 · Reapers' Eve Coup",
+      "time": "Book 1 · The coup",
       "stops": [
         "Justan's Legion Camp",
         "Darien"
       ],
-      "note": "Leads his legions and Immortals from the fortified western encampment into Darien to seize the throne during Reapers' Eve, before his coup is shattered inside the Western Gate.",
+      "note": "General Justan Aldan Aeris commands the Immortal legion. He means to take power when the king is dead.",
       "refs": [
         0,
-        1
+        1,
+        7
+      ],
+      "visits": [
+        {
+          "id": "justan-darien/command",
+          "place": "Justan's Legion Camp",
+          "label": "The Immortals",
+          "locator": "Chapter 2",
+          "note": "The legion is camped a few miles from Wyburn when Deeds brings the hunter in.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "justan-darien/attack",
+          "place": "Darien",
+          "label": "The attack on the city",
+          "locator": "The fighting on Reapers’ Eve",
+          "note": "He brings the legion against the city during the festival and does not survive the night. The gate fight is drawn on the City of Darien sheet.",
+          "refs": [
+            7
+          ]
+        }
       ]
     },
     {
       "name": "Nancy",
-      "time": "Book 1 · Darien",
+      "time": "Book 1 · The tomb and back",
       "stops": [
         "Darien",
         "Black Desert Tomb",
         "Darien"
       ],
-      "note": "Daw first notices that nearby magic fails in Nancy’s presence. She bargains for half the proceeds of their expedition. At the tomb she absorbs power that she can release on their return journey.",
+      "note": "Magic fails wherever Nancy is. Daw takes her to a sealed tomb to make use of that, and she learns that she can keep what she takes.",
       "refs": [
-        0,
         1,
-        3,
-        4
+        4,
+        5
+      ],
+      "visits": [
+        {
+          "id": "nancy-darien/daw",
+          "place": "Darien",
+          "label": "A night with Daw",
+          "locator": "Before the expedition",
+          "note": "She means to rob him. He finds that none of his magical goods will work near her.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "nancy-darien/tomb",
+          "place": "Black Desert Tomb",
+          "label": "The white tomb",
+          "locator": "The black desert",
+          "note": "The wards have kept robbers out for centuries. They fail in front of her, and the power goes into her.",
+          "refs": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "nancy-darien/albus",
+          "place": "Darien",
+          "label": "Lord Albus",
+          "locator": "Reapers’ Eve",
+          "note": "She goes back to the city to settle with the judge she blames for her father’s death.",
+          "refs": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Daw Threefold",
+      "time": "Book 1 · The tomb and back",
+      "stops": [
+        "Darien",
+        "Black Desert Tomb",
+        "Darien"
+      ],
+      "note": "A collector of magical things, some of them stolen. The tomb in the black desert is his idea.",
+      "refs": [
+        1,
+        4,
+        10
+      ],
+      "visits": [
+        {
+          "id": "daw-darien/plan",
+          "place": "Darien",
+          "label": "The plan",
+          "locator": "Before the expedition",
+          "note": "He sees in Nancy a way past the tomb’s defences and offers her a share.",
+          "refs": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "daw-darien/tomb",
+          "place": "Black Desert Tomb",
+          "label": "The white tomb",
+          "locator": "The black desert",
+          "note": "The tomb lies about twenty miles from the city. No direction is given in anything read for this sheet.",
+          "refs": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "daw-darien/death",
+          "place": "Darien",
+          "label": "Reapers’ Eve",
+          "locator": "The palace",
+          "note": "SoBrief’s summary has him killed in the palace fighting. One reader also remembers that he dies in this book.",
+          "refs": [
+            5,
+            10
+          ]
+        }
       ]
     }
   ]

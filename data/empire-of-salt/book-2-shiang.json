@@ -1,194 +1,525 @@
 {
   "title": "Shiang",
   "series": "Empire of Salt",
-  "limits": "The four masters ride west from Shiang on the king’s orders. The intermediate stops are estimates. The pass names, checkpoints and relative positions on the Great Road are schematic.",
+  "limits": "The four masters ride west from Shiang on the king’s orders, and Gabriel’s company follows. The intermediate stops on the road are estimates. The publisher speaks of deserters and mercenaries on the great road, and two readers describe snow and mountains. Nothing read for this sheet names a town, a pass or a stage, or gives their order.",
   "sources": [
-    "https://en.wikipedia.org/wiki/Conn_Iggulden",
-    "https://www.penguin.co.uk/authors/112004/c-f-iggulden",
-    "https://www.goodreads.com/series/214488-empire-of-salt",
-    "https://www.fantasticfiction.com/i/c-f-iggulden/empire-of-salt.htm",
+    "https://samples.overdrive.com/?crid=49d4ba60-1313-46fd-ad62-d2dfe8b77d3d",
     "https://www.penguin.co.uk/books/304198/shiang-by-iggulden-cf/9781405935654",
+    "https://lecultedapophis.com/2019/11/27/shiang-conn-iggulden/",
+    "https://www.goodreads.com/book/show/38470191-shiang",
+    "http://www.reviewgraveyard.com/00_revs/r2018/book/18-09-06_shiang-salt.html",
     "https://pagesandteablog.wordpress.com/2019/09/13/book-review-shiang-empire-of-salt-2-by-c-f-iggulden/",
-    "https://app.thestorygraph.com/reviews/8c9b81d5-2ef4-43ed-b0f5-92adb6aff48f"
+    "https://samples.overdrive.com/?crid=fc682edb-911a-4b3a-a867-c81f43249c54"
   ],
   "routes": [
     {
       "name": "Tellius",
-      "time": "Book 2 · Shiang",
+      "time": "Book 2 · Darien",
       "stops": [
         "Darien"
       ],
-      "note": "Remains inside Darien as Council Speaker holding the Twelve Families together while his nephew, the young king of Shiang, dispatches elite masters across the continent to bring him back for punishment.",
+      "note": "The exile now speaks for the Sallets in the council of Darien. Warned that something dark is coming, he rebuilds the walls and arms the citizens.",
       "refs": [
-        0,
-        1,
         2,
-        3
+        4
+      ],
+      "visits": [
+        {
+          "id": "tellius-shiang/walls",
+          "place": "Darien",
+          "label": "The walls repaired",
+          "locator": "From the second quarter of the book",
+          "note": "Lady Forza has seen a black tide break over the city. Tellius prepares for it without knowing that two parties from Shiang are on the road.",
+          "refs": [
+            2,
+            4
+          ]
+        }
       ]
     },
     {
       "name": "The Shiang Masters",
-      "time": "Book 2 · Westward Hunt",
+      "time": "Book 2 · The road west",
+      "stops": [
+        "Shiang",
+        "The Great Road",
+        "Winter Mountains",
+        "Darien"
+      ],
+      "note": "The king wants his uncle brought home. Four masters of the sword leave first, a few days ahead of Gabriel.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
       "members": [
         "Hondo",
         "Bosin",
         "Hi",
         "Jé"
       ],
-      "stops": [
-        "Shiang",
-        "Eastern Passes",
-        "The Great Road",
-        "Western Foothills",
-        "Darien"
-      ],
-      "note": "Hondo, Bosin and the twins Hi and Jé ride west on the king’s orders to bring back his uncle Tellius. The passes and foothills illustrate the crossing.",
-      "refs": [
-        1,
-        2,
-        3,
-        4,
-        5
+      "visits": [
+        {
+          "id": "masters/commission",
+          "place": "Shiang",
+          "label": "The king’s commission",
+          "locator": "Chapter 2",
+          "note": "King Yuan-Choji will lend his own First Sword. His lords are to choose three more. They have one order, to enter Darien and bring back Tellius.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "masters/road",
+          "place": "The Great Road",
+          "label": "The great road",
+          "locator": "Publisher’s description",
+          "note": "The road between the two cities has deserters and mercenaries on it, waiting for their chance. Where they wait is not said, so this mark could stand anywhere along it.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "masters/mountains",
+          "place": "Winter Mountains",
+          "label": "Mountains in winter",
+          "locator": "Two readers’ accounts",
+          "note": "Readers describe rough mountains crossed in winter and thousands of miles of snow. Neither names a range or a pass. The mark is an estimate.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "masters/walls",
+          "place": "Darien",
+          "label": "At the walls of Darien",
+          "locator": "Publisher’s description; the second half of the book",
+          "note": "They have crossed a continent to fetch one old man. On the way they have learned that a treasure of their king is in other hands.",
+          "refs": [
+            1,
+            3
+          ]
+        }
       ]
     },
     {
       "name": "Gabriel's March",
-      "time": "Book 2 · The Returned",
+      "time": "Book 2 · The road west",
+      "stops": [
+        "Shiang",
+        "The Great Road",
+        "Winter Mountains",
+        "Darien"
+      ],
+      "note": "The dead men in living bodies feel the stones of Darien from the far side of the world and go to take them. Marias goes with them.",
+      "refs": [
+        2,
+        3,
+        4
+      ],
       "members": [
         "Gabriel",
         "Marias"
       ],
+      "visits": [
+        {
+          "id": "gabriel-march/carnage",
+          "place": "Shiang",
+          "label": "Shiang in their wake",
+          "locator": "After Lord Ran’s experiment",
+          "note": "Gabriel turns his new strength on the city before he leaves it.",
+          "refs": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "gabriel-march/behind",
+          "place": "The Great Road",
+          "label": "A few days behind",
+          "locator": "Between the two cities",
+          "note": "His company sets out a few days after the four masters and keeps close behind them.",
+          "refs": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "gabriel-march/mountains",
+          "place": "Winter Mountains",
+          "label": "Mountains in winter",
+          "locator": "Two readers’ accounts",
+          "note": "The same mountains lie in the way of both parties. The mark is an estimate.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "gabriel-march/battle",
+          "place": "Darien",
+          "label": "The battle for the stones",
+          "locator": "The last quarter of the book",
+          "note": "The families bring out their own treasures to stop him.",
+          "refs": [
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Two Monks",
+      "time": "Book 2 · News goes east",
       "stops": [
-        "Shiang",
-        "Lord Ran's Estate",
-        "The Great Road",
-        "Western Foothills",
-        "Darien"
+        "Darien",
+        "Shiang"
       ],
-      "note": "Gabriel travels in Taeshin’s body. Marias accompanies him for reasons of her own. Their shared route says little about loyalty.",
+      "note": "The story starts with a report. Two monks, home from a pilgrimage, have seen children in the west learning the steps that only Shiang should know.",
       "refs": [
-        1,
-        2,
-        3,
-        5,
-        6
+        0
+      ],
+      "members": [],
+      "visits": [
+        {
+          "id": "monks/pilgrimage",
+          "place": "Darien",
+          "label": "A pilgrimage into the west",
+          "locator": "Chapter 2",
+          "note": "They saw fighting in the streets, unrest and treason. The king does not name the city when he speaks of them, but his next order is to search Darien.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "monks/report",
+          "place": "Shiang",
+          "label": "The report",
+          "locator": "Chapter 2",
+          "note": "They reach home in the month of the king’s audience.",
+          "refs": [
+            0
+          ]
+        }
       ]
     },
     {
       "name": "Hondo",
-      "time": "Book 2 · Shiang",
+      "time": "Book 2 · The road west",
       "stops": [
         "Shiang",
-        "Eastern Passes",
-        "The Great Road",
-        "Western Foothills",
         "Darien"
       ],
-      "note": "Renowned Shiang sword master leading the royal mission westward across the Eastern Passes and Great Road to confront the exiled Tellius in Darien.",
+      "note": "The sword saint, and the strictest of the four.",
       "refs": [
-        1,
+        0,
         2,
-        3
+        3,
+        4
+      ],
+      "visits": [
+        {
+          "id": "hondo-shiang/departure",
+          "place": "Shiang",
+          "label": "The First Sword",
+          "locator": "Chapter 2 and after",
+          "note": "The king’s First Sword goes at the head of the party.",
+          "refs": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "hondo-shiang/arrival",
+          "place": "Darien",
+          "label": "The sword saint in Darien",
+          "locator": "The second half of the book",
+          "note": "He comes to take one man home and finds a city about to be attacked.",
+          "refs": [
+            2,
+            4
+          ]
+        }
       ]
     },
     {
       "name": "Bosin",
-      "time": "Book 2 · Shiang",
+      "time": "Book 2 · The road west",
       "stops": [
         "Shiang",
-        "Eastern Passes",
-        "The Great Road",
-        "Western Foothills",
         "Darien"
       ],
-      "note": "Companion Shiang sword master crossing the central passes and Great Road alongside Hondo, Hi, and Jé toward Darien.",
+      "note": "A huge, cheerful swordsman who unsettles Hondo’s discipline on the way.",
       "refs": [
-        1,
         2,
-        3
+        3,
+        4
+      ],
+      "visits": [
+        {
+          "id": "bosin-shiang/departure",
+          "place": "Shiang",
+          "label": "The big man",
+          "locator": "Chapter 2 and after",
+          "note": "Bosin is one of the three chosen by the lords.",
+          "refs": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "bosin-shiang/arrival",
+          "place": "Darien",
+          "label": "Bosin in Darien",
+          "locator": "The second half of the book",
+          "note": "The road ends in the same battle for him as for Hondo.",
+          "refs": [
+            2,
+            4
+          ]
+        }
       ]
     },
     {
       "name": "Hi",
-      "time": "Book 2 · Shiang",
+      "time": "Book 2 · The road west",
       "stops": [
         "Shiang",
-        "Eastern Passes",
-        "The Great Road",
-        "Western Foothills",
         "Darien"
       ],
-      "note": "Shiang master riding west with Hondo, Bosin, and Jé across the mountain passes and Great Road into Darien.",
+      "note": "One of the twins. They say very little, and readers wished for more of them.",
       "refs": [
-        1,
         2,
-        3
+        3,
+        4
+      ],
+      "visits": [
+        {
+          "id": "hi-shiang/departure",
+          "place": "Shiang",
+          "label": "The first twin",
+          "locator": "Chapter 2 and after",
+          "note": "Hi rides with his brother, Hondo and Bosin.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "hi-shiang/arrival",
+          "place": "Darien",
+          "label": "Hi in Darien",
+          "locator": "The second half of the book",
+          "note": "He arrives with the other three.",
+          "refs": [
+            2,
+            4
+          ]
+        }
       ]
     },
     {
       "name": "Jé",
-      "time": "Book 2 · Shiang",
+      "time": "Book 2 · The road west",
       "stops": [
         "Shiang",
-        "Eastern Passes",
-        "The Great Road",
-        "Western Foothills",
         "Darien"
       ],
-      "note": "Shiang master marching along The Great Road with Hondo, Bosin, and Hi from the eastern passes to the walls of Darien.",
+      "note": "The other twin, never far from Hi.",
       "refs": [
-        1,
         2,
-        3
+        3,
+        4
+      ],
+      "visits": [
+        {
+          "id": "je-shiang/departure",
+          "place": "Shiang",
+          "label": "The second twin",
+          "locator": "Chapter 2 and after",
+          "note": "Jé rides with his brother, Hondo and Bosin.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "je-shiang/arrival",
+          "place": "Darien",
+          "label": "Jé in Darien",
+          "locator": "The second half of the book",
+          "note": "He arrives with the other three.",
+          "refs": [
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Taeshin",
+      "time": "Book 2 · One day in Shiang",
+      "stops": [
+        "Taeshin's House",
+        "Royal Palace of Shiang",
+        "Lord Ran's Workrooms"
+      ],
+      "note": "A lord’s swordsman hides an illness and goes to court with it. His body will travel to Darien without him.",
+      "refs": [
+        0,
+        2,
+        4
+      ],
+      "visits": [
+        {
+          "id": "taeshin-shiang/bandages",
+          "place": "Taeshin's House",
+          "label": "Under the bandages",
+          "locator": "Chapter 1",
+          "note": "Black growths run from his armpit to his navel. He has borrowed heavily to buy the house and cannot afford to lose his place.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "taeshin-shiang/audience",
+          "place": "Royal Palace of Shiang",
+          "label": "The king’s audience",
+          "locator": "Chapter 2",
+          "note": "He stands among Lord Hong’s guards while the king speaks of his lost uncle. Then the room tilts and he falls.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "taeshin-shiang/table",
+          "place": "Lord Ran's Workrooms",
+          "label": "On Lord Ran’s table",
+          "locator": "Chapter 3",
+          "note": "He wakes strapped down among wires and chemical batteries, with three other men. Lord Ran is known for his workrooms by the river. Whether this laboratory is there or under the palace is not clear.",
+          "refs": [
+            0,
+            2
+          ]
+        }
       ]
     },
     {
       "name": "Gabriel",
-      "time": "Book 2 · Shiang",
+      "time": "Book 2 · Out of the grey land",
       "stops": [
+        "Lord Ran's Workrooms",
         "Shiang",
-        "Lord Ran's Estate",
-        "The Great Road",
-        "Western Foothills",
         "Darien"
       ],
-      "note": "Reawakened inside Taeshin's body during Lord Ran's forbidden stone rituals outside Shiang, compelled westward along The Great Road toward Darien.",
+      "note": "A dead man wakes in Taeshin’s body. He wants Shiang, and then the stones of Darien.",
       "refs": [
-        1,
+        0,
         2,
-        3
+        4
+      ],
+      "visits": [
+        {
+          "id": "gabriel-shiang/waking",
+          "place": "Lord Ran's Workrooms",
+          "label": "Waking in another man",
+          "locator": "After chapter 3",
+          "note": "The power that was meant to make a soldier brings back the dead. Gabriel takes charge of the others.",
+          "refs": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "gabriel-shiang/city",
+          "place": "Shiang",
+          "label": "The city",
+          "locator": "After the experiment",
+          "note": "There is slaughter before he leaves.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "gabriel-shiang/stones",
+          "place": "Darien",
+          "label": "The stones",
+          "locator": "The last quarter of the book",
+          "note": "He has followed the pull of the families’ treasures across the world.",
+          "refs": [
+            2,
+            4
+          ]
+        }
       ]
     },
     {
       "name": "Marias",
-      "time": "Book 2 · Shiang",
+      "time": "Book 2 · After Taeshin",
       "stops": [
+        "Slave Market",
+        "Taeshin's House",
+        "Harvest Market",
         "Shiang",
-        "Lord Ran's Estate",
-        "The Great Road",
-        "Western Foothills",
         "Darien"
       ],
-      "note": "Marias follows Gabriel, who occupies Taeshin’s body. Her hope of recovering Taeshin gives her a reason to stay close even as Gabriel pursues his own ambitions.",
+      "note": "Taeshin’s slave, who loves him. She follows the stranger who has his face.",
       "refs": [
-        1,
+        0,
         2,
-        3,
-        5,
-        6
-      ]
-    },
-    {
-      "name": "Arthur Quick",
-      "time": "Book 2 · Shiang",
-      "stops": [
-        "Darien"
+        4
       ],
-      "note": "Remains in Darien serving as Tellius's watchful eyes and ears as both the Shiang masters and Gabriel's party converge on the city.",
-      "refs": [
-        1,
-        2,
-        3
+      "visits": [
+        {
+          "id": "marias-shiang/bargain",
+          "place": "Slave Market",
+          "label": "A bargain",
+          "locator": "Before the story",
+          "note": "Taeshin bought her here because she was all he could afford.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "marias-shiang/mirror",
+          "place": "Taeshin's House",
+          "label": "Holding the mirror",
+          "locator": "Chapter 1",
+          "note": "She sees the black growths and speaks his name for the first time.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "marias-shiang/reading",
+          "place": "Harvest Market",
+          "label": "The reader of tea leaves",
+          "locator": "Chapter 2",
+          "note": "She passes through the market to the tiny streets beyond it and asks old Little Mung what is to come.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "marias-shiang/meeting",
+          "place": "Shiang",
+          "label": "A chance meeting",
+          "locator": "After the experiment",
+          "note": "She meets Gabriel in Taeshin’s body and goes with him.",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "id": "marias-shiang/end",
+          "place": "Darien",
+          "label": "The end of the road",
+          "locator": "The last quarter of the book",
+          "note": "She has crossed the world in the hope that Taeshin is still somewhere inside him.",
+          "refs": [
+            2,
+            5
+          ]
+        }
       ]
     }
   ]

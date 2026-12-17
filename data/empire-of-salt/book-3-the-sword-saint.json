@@ -1,32 +1,84 @@
 {
   "title": "The Sword Saint",
   "series": "Empire of Salt",
-  "limits": "Prince Louis visits Darien before King Jean brings his army south from Féal. Louis’s route to the city is uncertain. The city map shows the fighting at the river.",
+  "limits": "The prologue and first three chapters were read in the publisher’s public sample. Everything after them follows an online chapter summary on Bookey, which may contain mistakes. Reviews and readers confirm the main outline: the council vote, the attack on the prince, the night raid, the siege, and the deaths of Tellius and King Jean. A second online summary, on SoBrief, disagrees with Bookey about who kills the king. The journey with the ambassador is told by Bookey alone. Chapter numbers are the book’s own, which run one behind Bookey’s.",
   "sources": [
-    "https://openlibrary.org/isbn/9780718186814",
-    "https://www.isfdb.org/cgi-bin/ea.cgi?139678",
-    "https://en.wikipedia.org/wiki/Conn_Iggulden",
+    "https://samples.overdrive.com/?crid=bbd93949-4d7b-4c50-b2b8-6821bdd77906",
+    "https://www.bookey.app/book/the-sword-saint",
+    "https://lecultedapophis.com/2020/03/10/le-saint-des-lames-conn-iggulden/",
     "https://pagesandteablog.wordpress.com/2019/09/23/book-review-the-sword-saint-empire-of-salt-3-by-c-f-iggulden/",
+    "https://www.goodreads.com/book/show/44293428-the-sword-saint",
     "https://sobrief.com/books/the-sword-saint",
-    "https://www.bookey.app/book/the-sword-saint"
+    "https://openlibrary.org/isbn/9780718186814",
+    "https://aramblingreviewer.wordpress.com/2019/08/19/the-sword-saint-review/",
+    "https://www.goodreads.com/author_blog_posts/19043866-review---the-sword-saint---c-f-iggulden"
   ],
   "routes": [
     {
       "name": "Tellius",
-      "time": "Book 3 · Siege of Darien",
+      "time": "Book 3 · The council and the siege",
       "stops": [
+        "Darien",
+        "Wyburn",
         "Darien"
       ],
-      "note": "Council Speaker commanding Darien's defense against the invading Féal Empire, forging an alliance between Darien's fractured houses and the Shiang sword saints.",
+      "note": "Speaker of the council. He distrusts the prince from the north, and when war comes he gathers the people who can fight it.",
       "refs": [
         0,
-        1,
-        2
+        3,
+        4
+      ],
+      "visits": [
+        {
+          "id": "tellius-saint/council",
+          "place": "Darien",
+          "label": "The vote",
+          "locator": "Chapters 2 and 3",
+          "note": "Lord Canis is murdered on the day of the vote, and the treaty with Féal goes through by six votes to five.",
+          "refs": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "tellius-saint/hunter",
+          "place": "Wyburn",
+          "label": "Asking the hunter",
+          "locator": "Chapter 13",
+          "note": "Reviews confirm that Elias is called back to defend the city. Bookey’s summary has Tellius go to Wyburn to ask him.",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "tellius-saint/siege",
+          "place": "Darien",
+          "label": "The siege",
+          "locator": "Chapters 21 to 24",
+          "note": "He directs the defence of the city, and is dead by the end of it.",
+          "refs": [
+            1,
+            4
+          ]
+        }
       ]
     },
     {
       "name": "The Night Raid",
-      "time": "Book 3 · Midnight Strike",
+      "time": "Book 3 · Before the siege",
+      "stops": [
+        "Darien",
+        "Féal Siege Camp",
+        "Darien"
+      ],
+      "note": "Six people go out at night against an army.",
+      "refs": [
+        2,
+        3,
+        4,
+        7
+      ],
       "members": [
         "Elias Post",
         "Hondo",
@@ -35,176 +87,687 @@
         "Nancy",
         "Vic Deeds"
       ],
-      "stops": [
-        "Darien",
-        "Féal Siege Camp",
-        "Darien"
-      ],
-      "note": "The six companions enter the Féal camp but fail to kill Jean. Nancy and Deeds bring him down later. The precise return route and its timing against the breach at the river remain uncertain.",
-      "refs": [
-        0,
-        1,
-        4
+      "visits": [
+        {
+          "id": "night-raid/six",
+          "place": "Darien",
+          "label": "The six",
+          "locator": "Chapters 14 to 17",
+          "note": "Tellius brings together a hunter, a gunman, a woman who draws in magic and three swordsmen from Shiang.",
+          "refs": [
+            2,
+            3,
+            7
+          ]
+        },
+        {
+          "id": "night-raid/camp",
+          "place": "Féal Siege Camp",
+          "label": "Into the camp",
+          "locator": "Chapters 18 and 19",
+          "note": "They go to meet the army on the road, before it can reach the city. Fire lights up the dark. The king is still alive when they leave.",
+          "refs": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "night-raid/back",
+          "place": "Darien",
+          "label": "Back to the city",
+          "locator": "Chapters 19 to 21",
+          "note": "They get away, and the army comes on.",
+          "refs": [
+            1,
+            4
+          ]
+        }
       ]
     },
     {
       "name": "Féal Royal Host",
-      "time": "Book 3 · Northern Invasion",
-      "members": [
-        "King Jean Brieland"
-      ],
+      "time": "Book 3 · The march south",
       "stops": [
         "Féal",
         "Northern March",
         "Féal Siege Camp",
         "Darien"
       ],
-      "note": "Jean leads the army of Féal south to besiege Darien after the attack on his son Louis.",
+      "note": "The army of the new northern kingdom. An attack on the prince, ordered by his own father, gives it a reason to march.",
       "refs": [
         0,
         1,
-        3,
         4
+      ],
+      "members": [
+        "King Jean Brieland"
+      ],
+      "visits": [
+        {
+          "id": "feal-host/muster",
+          "place": "Féal",
+          "label": "A new kingdom",
+          "locator": "Chapter 2",
+          "note": "Jean has put together a dozen small states in a few years. His son says that he is also at war with an old empire farther north.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "feal-host/march",
+          "place": "Northern March",
+          "label": "The march south",
+          "locator": "Chapter 15",
+          "note": "The king leads his legions south towards Darien.",
+          "refs": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "feal-host/raided",
+          "place": "Féal Siege Camp",
+          "label": "Raided at night",
+          "locator": "Chapters 17 to 20",
+          "note": "Six people from Darien get into the camp. The king survives and the march goes on.",
+          "refs": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "feal-host/siege",
+          "place": "Darien",
+          "label": "The siege",
+          "locator": "Chapters 21 to 25",
+          "note": "Readers describe the battle around the walls. Both online summaries put heavy fighting at the river.",
+          "refs": [
+            1,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Envoy's Party",
+      "time": "Book 3 · Towards Shiang",
+      "stops": [
+        "Darien",
+        "Xi-Hue's Camp"
+      ],
+      "note": "An ambassador from Shiang sets out for home with the two swordsmen and Deeds. Only Bookey’s summary tells this part of the story.",
+      "refs": [
+        1
+      ],
+      "members": [
+        "Hondo",
+        "Bosin",
+        "Vic Deeds"
+      ],
+      "visits": [
+        {
+          "id": "envoys-party/farewell",
+          "place": "Darien",
+          "label": "Setting out for Shiang",
+          "locator": "Chapters 6 to 9",
+          "note": "Hondo and Bosin are to go home with the ambassador, Anson Xi-Hue. Hondo takes Deeds along as his servant.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "envoys-party/quarrel",
+          "place": "Xi-Hue's Camp",
+          "label": "The quarrel at the camp",
+          "locator": "Chapters 10 to 12",
+          "note": "The ambassador orders Hondo to kill Deeds. Hondo will not, and the three turn back. How far they had come is not said. One reviewer confirms the change of heart, with the people from Shiang finding that Darien is their home.",
+          "refs": [
+            1,
+            2
+          ]
+        }
       ]
     },
     {
       "name": "Elias Post",
-      "time": "Book 3 · The Sword Saint",
+      "time": "Book 3 · The hunter called back",
       "stops": [
         "Wyburn",
         "Darien",
         "Féal Siege Camp",
         "Darien"
       ],
-      "note": "Elias leaves Wyburn to help Darien and takes part in the night raid on the Féal camp.",
+      "note": "The hunter of the first book, called back to defend the city.",
       "refs": [
-        0,
-        1,
         3,
-        4
+        4,
+        8
+      ],
+      "visits": [
+        {
+          "id": "elias-saint/doorstep",
+          "place": "Wyburn",
+          "label": "Called back",
+          "locator": "Chapter 13",
+          "note": "Bookey’s summary finds him at home in Wyburn when Tellius comes for him. The reviews do not say where he has been.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "elias-saint/six",
+          "place": "Darien",
+          "label": "One of the six",
+          "locator": "Chapters 15 to 17",
+          "note": "He joins the others in the city.",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "elias-saint/raid",
+          "place": "Féal Siege Camp",
+          "label": "In the enemy camp",
+          "locator": "Chapters 18 and 19",
+          "note": "He goes in with the rest. His gift is to see a little way into the future.",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "elias-saint/last",
+          "place": "Darien",
+          "label": "The last fight",
+          "locator": "Chapter 25",
+          "note": "Bookey’s summary has him kill King Jean with a knife. SoBrief’s gives the deed to Nancy and Deeds.",
+          "refs": [
+            1,
+            5
+          ]
+        }
       ]
     },
     {
       "name": "Vic Deeds",
-      "time": "Book 3 · The Sword Saint",
+      "time": "Book 3 · Out and back",
       "stops": [
-        "Western Exiles Road",
+        "Darien",
+        "Xi-Hue's Camp",
         "Darien",
         "Féal Siege Camp",
         "Darien"
       ],
-      "note": "Deeds returns to defend Darien and joins the failed night raid on Jean’s camp. He and Nancy later face Jean at the breach.",
+      "note": "The gunman of the first book. One reader remarks on how vulnerable he is in this one.",
       "refs": [
-        0,
         1,
         3,
         4
+      ],
+      "visits": [
+        {
+          "id": "deeds-saint/servant",
+          "place": "Darien",
+          "label": "Hondo’s servant",
+          "locator": "Chapter 9",
+          "note": "Hondo takes him into his service and means to bring him to Shiang.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "deeds-saint/condemned",
+          "place": "Xi-Hue's Camp",
+          "label": "Condemned",
+          "locator": "Chapters 11 and 12",
+          "note": "He runs from the party and is caught. The ambassador wants him dead.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "deeds-saint/six",
+          "place": "Darien",
+          "label": "One of the six",
+          "locator": "Chapters 15 to 17",
+          "note": "He comes back with Hondo and Bosin and joins the raid.",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "deeds-saint/raid",
+          "place": "Féal Siege Camp",
+          "label": "In the enemy camp",
+          "locator": "Chapters 18 and 19",
+          "note": "He is the gunman of the party. A reviewer remembers the swordsmen going forward under cover of bullets and flames.",
+          "refs": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "deeds-saint/last",
+          "place": "Darien",
+          "label": "The last fight",
+          "locator": "Chapters 23 to 25",
+          "note": "SoBrief’s summary has him and Nancy bring down King Jean. Bookey’s names Elias.",
+          "refs": [
+            1,
+            5
+          ]
+        }
       ]
     },
     {
       "name": "Hondo",
-      "time": "Book 3 · The Sword Saint",
+      "time": "Book 3 · The sword saint turns back",
       "stops": [
+        "Darien",
+        "Xi-Hue's Camp",
         "Darien",
         "Féal Siege Camp",
         "Darien"
       ],
-      "note": "Hondo faces the champion of Féal at Louis’s invitation. The site is uncertain. Later he joins the unsuccessful attempt to reach Jean in camp and helps defend Darien.",
+      "note": "The sword saint of Shiang. He sets out for home and comes back to fight for Darien.",
       "refs": [
-        0,
         1,
-        4,
-        5
+        2,
+        3
+      ],
+      "visits": [
+        {
+          "id": "hondo-saint/duel",
+          "place": "Darien",
+          "label": "The prince’s champion",
+          "locator": "Chapter 5",
+          "note": "He fights the champion of Féal at a gathering given by Prince Louis. The prince’s house is on Vine Street, and Bookey’s summary puts the fight in its courtyard.",
+          "refs": [
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "id": "hondo-saint/refusal",
+          "place": "Xi-Hue's Camp",
+          "label": "An order refused",
+          "locator": "Chapter 12",
+          "note": "He has promised that Deeds will come to no harm, and keeps his word against his own ambassador.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "hondo-saint/six",
+          "place": "Darien",
+          "label": "One of the six",
+          "locator": "Chapters 15 to 17",
+          "note": "He is back in time to join the raid.",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "hondo-saint/king",
+          "place": "Féal Siege Camp",
+          "label": "The king’s protection",
+          "locator": "Chapter 19",
+          "note": "He gets as far as King Jean, whose magic keeps him from harm.",
+          "refs": [
+            1,
+            7
+          ]
+        },
+        {
+          "id": "hondo-saint/siege",
+          "place": "Darien",
+          "label": "The siege",
+          "locator": "Chapters 22 and 23",
+          "note": "He fights on through the siege, by Bookey’s account at the river.",
+          "refs": [
+            1,
+            4
+          ]
+        }
       ]
     },
     {
       "name": "Bosin",
-      "time": "Book 3 · The Sword Saint",
+      "time": "Book 3 · Beside Hondo",
       "stops": [
+        "Darien",
+        "Xi-Hue's Camp",
         "Darien",
         "Féal Siege Camp",
         "Darien"
       ],
-      "note": "Shiang sword master standing beside Hondo in Darien's defense, striking the Féal Siege Camp on the Night Raid and fighting at the River Gate.",
+      "note": "He has not been himself since the last war, and is struggling to find his way back.",
       "refs": [
-        0,
-        1
+        2,
+        7
+      ],
+      "visits": [
+        {
+          "id": "bosin-saint/leaving",
+          "place": "Darien",
+          "label": "Leaving Darien",
+          "locator": "Chapters 8 and 9",
+          "note": "He is to go home to Shiang with Hondo.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "bosin-saint/beside",
+          "place": "Xi-Hue's Camp",
+          "label": "Beside Hondo",
+          "locator": "Chapter 12",
+          "note": "He takes Hondo’s side against the ambassador and turns back with him.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "id": "bosin-saint/six",
+          "place": "Darien",
+          "label": "One of the six",
+          "locator": "Chapters 15 to 17",
+          "note": "He returns with Hondo and joins the raid.",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "bosin-saint/raid",
+          "place": "Féal Siege Camp",
+          "label": "In the enemy camp",
+          "locator": "Chapters 18 and 19",
+          "note": "He is one of the three swordsmen from Shiang who go in.",
+          "refs": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "bosin-saint/siege",
+          "place": "Darien",
+          "label": "The siege",
+          "locator": "Chapter 23",
+          "note": "He fights on beside Hondo, by Bookey’s account at the river.",
+          "refs": [
+            1,
+            4
+          ]
+        }
       ]
     },
     {
       "name": "Taeshin",
-      "time": "Book 3 · The Sword Saint",
+      "time": "Book 3 · A swordsman of Darien",
       "stops": [
         "Darien",
         "Féal Siege Camp",
         "Darien"
       ],
-      "note": "Joins the six-person Night Raid out of Darien against the Féal Siege Camp before defending the city's riverfront breach.",
+      "note": "The publisher’s description calls him a dead man. He is back in his own body and living in Darien.",
       "refs": [
-        0,
-        1
+        1,
+        3,
+        7
+      ],
+      "visits": [
+        {
+          "id": "taeshin-saint/asked",
+          "place": "Darien",
+          "label": "Asked to fight",
+          "locator": "Chapters 14 to 17",
+          "note": "Tellius asks him to be one of the six.",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "taeshin-saint/raid",
+          "place": "Féal Siege Camp",
+          "label": "In the enemy camp",
+          "locator": "Chapters 18 and 19",
+          "note": "He goes in with Hondo and Bosin. He is in awe of Hondo.",
+          "refs": [
+            1,
+            7
+          ]
+        },
+        {
+          "id": "taeshin-saint/siege",
+          "place": "Darien",
+          "label": "The siege",
+          "locator": "Chapter 23",
+          "note": "He fights on in the siege, by Bookey’s account at the river.",
+          "refs": [
+            1
+          ]
+        }
       ]
     },
     {
       "name": "Nancy",
-      "time": "Book 3 · The Sword Saint",
+      "time": "Book 3 · Fire",
       "stops": [
         "Darien",
         "Féal Siege Camp",
         "Darien"
       ],
-      "note": "Nancy joins the night raid on the Féal camp. The attempt to kill Jean there fails, but she and Deeds bring him down later at the breach.",
+      "note": "She draws in magic and gives it back as fire.",
       "refs": [
-        0,
-        1,
         3,
         4
+      ],
+      "visits": [
+        {
+          "id": "nancy-saint/asked",
+          "place": "Darien",
+          "label": "Called back",
+          "locator": "Chapters 14 to 17",
+          "note": "She is called back with the others to defend the city.",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "nancy-saint/fire",
+          "place": "Féal Siege Camp",
+          "label": "Light in the camp",
+          "locator": "Chapters 18 and 19",
+          "note": "Her fire lights up the dark camp.",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "nancy-saint/last",
+          "place": "Darien",
+          "label": "The last fight",
+          "locator": "Chapters 23 to 25",
+          "note": "SoBrief’s summary has her and Deeds break the king’s protection and bring him down. Bookey’s names Elias.",
+          "refs": [
+            1,
+            5
+          ]
+        }
       ]
     },
     {
       "name": "King Jean Brieland",
-      "time": "Book 3 · The Sword Saint",
+      "time": "Book 3 · From the temple to the wall",
       "stops": [
+        "Father Cormac's Temple",
         "Féal",
         "Northern March",
         "Féal Siege Camp",
         "Darien"
       ],
-      "note": "Jean uses the attack on his son Louis as grounds for war. He leads his army south and dies in the fighting at Darien.",
+      "note": "A boy steals something from a hill temple. Thirty years later he is a king with a shadow at his shoulder.",
       "refs": [
         0,
         1,
-        3,
-        4
+        2
+      ],
+      "visits": [
+        {
+          "id": "jean-saint/prologue",
+          "place": "Father Cormac's Temple",
+          "label": "The pit under the hill",
+          "locator": "Prologue",
+          "note": "At fourteen he follows the old priest into the hill, takes a dusty belt from a nail beside a deep pit, and lets the priest fall into it. The belt keeps him from harm from then on. The temple is never placed. It is drawn here because his kingdom is in the north.",
+          "refs": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "jean-saint/king",
+          "place": "Féal",
+          "label": "King of Féal",
+          "locator": "Chapter 2",
+          "note": "He has made one kingdom of a dozen small states. No one in the council of Darien has met him.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "jean-saint/march",
+          "place": "Northern March",
+          "label": "The march south",
+          "locator": "Chapters 15 and 17",
+          "note": "The attack on Prince Louis is his excuse for war. He ordered it himself.",
+          "refs": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "jean-saint/attacked",
+          "place": "Féal Siege Camp",
+          "label": "Attacked in the night",
+          "locator": "Chapters 17 to 20",
+          "note": "The six from Darien reach him. His magic keeps him from harm.",
+          "refs": [
+            1,
+            7
+          ]
+        },
+        {
+          "id": "jean-saint/death",
+          "place": "Darien",
+          "label": "The king’s death",
+          "locator": "Chapters 24 and 25",
+          "note": "He dies in the fighting for the city. Bookey’s summary says that Elias killed him with a knife. SoBrief’s says that Nancy and Deeds brought him down. None of the reviews read for this sheet settles it.",
+          "refs": [
+            1,
+            4,
+            5
+          ]
+        }
       ]
     },
     {
       "name": "Prince Louis",
-      "time": "Book 3 · The Sword Saint",
+      "time": "Book 3 · Between two cities",
       "stops": [
-        "Darien"
+        "Darien",
+        "Féal",
+        "Darien",
+        "Féal Siege Camp"
       ],
-      "note": "Louis comes to Darien to negotiate an alliance. He arranges a contest between Hondo and his champion before Jean’s siege. The site is uncertain. After Jean’s death Louis takes part in truce talks.",
+      "note": "The prince comes to Darien for a treaty, and is badly hurt for the sake of his father’s war.",
       "refs": [
         0,
-        1,
-        3,
         4,
-        5
+        8
+      ],
+      "visits": [
+        {
+          "id": "louis-saint/envoy",
+          "place": "Darien",
+          "label": "The prince on Vine Street",
+          "locator": "Chapters 2 to 5",
+          "note": "He asks for a treaty to secure his father’s southern border, and gets it on the day a member of the council is murdered.",
+          "refs": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "louis-saint/home",
+          "place": "Féal",
+          "label": "Taking the news home",
+          "locator": "Chapters 2 and 7",
+          "note": "He tells the council that he must leave next day to take the news home. Bookey’s summary follows him there.",
+          "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "louis-saint/attacked",
+          "place": "Darien",
+          "label": "The attack on the prince",
+          "locator": "Chapters 10 and 11",
+          "note": "Back in the city he is beaten and maimed. The attack is his father’s doing, and gives the king his war.",
+          "refs": [
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "id": "louis-saint/successor",
+          "place": "Féal Siege Camp",
+          "label": "The new king",
+          "locator": "Chapter 26",
+          "note": "Both online summaries end with a truce between the city and Louis, who is now king.",
+          "refs": [
+            1,
+            5
+          ]
+        }
       ]
     },
     {
       "name": "Arthur Quick",
-      "time": "Book 3 · The Sword Saint",
+      "time": "Book 3 · The boy king",
       "stops": [
         "Darien"
       ],
-      "note": "Arthur is already king when Louis arrives. His presence on the walls rallies Darien’s defenders during the siege.",
+      "note": "King of Darien, and no older than when Tellius found him.",
       "refs": [
-        0,
-        1,
         3,
         4
+      ],
+      "visits": [
+        {
+          "id": "arthur-saint/king",
+          "place": "Darien",
+          "label": "The boy king",
+          "locator": "Through the book",
+          "note": "He is still king of the city. Two readers wished that he had more to do.",
+          "refs": [
+            3,
+            4
+          ]
+        }
       ]
     }
   ]

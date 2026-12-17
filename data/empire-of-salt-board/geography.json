@@ -11,7 +11,9 @@
     "https://www.penguin.co.uk/books/304197/darien-by-iggulden-cf/9781405931854",
     "https://www.penguin.co.uk/books/304198/shiang-by-iggulden-cf/9781405935654",
     "https://www.penguin.co.uk/books/304199/the-sword-saint-by-iggulden-cf/9780718186838",
-    "https://en.wikipedia.org/wiki/Conn_Iggulden"
+    "https://en.wikipedia.org/wiki/Conn_Iggulden",
+    "https://sobrief.com/books/the-sword-saint",
+    "https://www.bookey.app/book/the-sword-saint"
   ],
   "stops": [
     { "name": "Darien Throne & Twelve Families", "at": [700, 456], "major": true, "note": "Hilltop river-city ruled by twelve rival families guarding inherited artefacts of the fallen Empire of Salt." },
@@ -23,7 +25,7 @@
     { "name": "Tellius the Sword Saint", "at": [145, 551], "major": true, "note": "Exiled Shiang master teaching Frith Street work rules (I.2), protecting Arthur, and opposing the Féal alliance." },
     { "name": "Four Masters of Shiang", "at": [356, 551], "major": true, "note": "Hondo, Bosin, and twins Hi and Je sent west to fetch the king's uncle Tellius from Darien." },
     { "name": "King & Envoy Prince of Féal", "at": [1045, 551], "major": true, "note": "Foreign power pressing an alliance vote after a vacant family seat, then assaulting Darien's River Gate." },
-    { "name": "Nancy & Daw", "at": [1255, 379], "note": "Magic-draining conspirator who avenges her ruined family on Reapers' Eve and breaks Féal's magical ward at the breach." }
+    { "name": "Nancy & Daw", "at": [1255, 379], "note": "Magic-draining conspirator who avenges her ruined family on Reapers' Eve and returns for the siege by Féal." }
   ],
   "spec": {
     "meta": {
@@ -187,7 +189,7 @@
           "accent": "#7c5c3e",
           "at": [792, 566],
           "size": [138, 66],
-          "note": "The Sword Saint: murder of a family head swings the Féal alliance vote against Tellius's warning; Nancy and Deeds break the invading king's ward before truce talks with Louis."
+          "note": "The Sword Saint: murder of a family head swings the Féal alliance vote against Tellius's warning; the invading king is killed before truce talks with Louis. SoBrief's summary names Nancy and Deeds as his killers, Bookey's names Elias."
         }
       ]
     },
@@ -265,18 +267,18 @@
             "badgeTone": "emerald",
             "status": "protagonist",
             "box": [948, 172, 194, 86],
-            "note": "Sees possible futures moments ahead (timed by Deeds in Darien I.1); coerced via his captive daughters into the palace plot before rescuing them and later joining the camp raid (es-elias, es-daughters, es-raid)."
+            "note": "Sees possible futures moments ahead (timed by Deeds in Darien I.1); coerced via his captive daughters into the palace plot before rescuing them and later joining the camp raid. Bookey's summary has him kill the king of Féal (es-elias, es-daughters, es-raid)."
           },
           {
             "id": "deeds",
             "name": "Deeds the Gambler",
             "role": "Tavern Observer · Killer",
-            "detail": "Slays old king & Féal king",
+            "detail": "Slays the old king",
             "badge": "REGICIDE",
             "badgeTone": "crimson",
             "status": "active",
             "box": [1158, 172, 194, 86],
-            "note": "Isolates Elias's tavern timing (Darien I.1), executes the palace regicide on Reapers' Eve, and later pairs with Nancy to bring down the king of Féal (es-palace, es-king)."
+            "note": "Isolates Elias's tavern timing (Darien I.1), executes the palace regicide on Reapers' Eve, and later joins the raid on Féal's camp. SoBrief's summary has him and Nancy bring down the king of Féal, Bookey's has Elias do it (es-palace, es-king)."
           },
           {
             "id": "justan",
@@ -294,12 +296,12 @@
             "id": "nancy_daw",
             "name": "Nancy & Daw",
             "role": "Magic-Drain & Revenge",
-            "detail": "Breaks Féal king's ward",
+            "detail": "Returns for the siege",
             "badge": "DRAIN KNACK",
             "badgeTone": "plum",
             "status": "active",
             "box": [1158, 336, 194, 86],
-            "note": "Nancy's gift for draining magic alters Daw's tomb expedition, fuels her Reapers' Eve revenge (where Daw falls), and breaks the Féal king's magical defence at the breach (es-nancy, es-daw, es-king)."
+            "note": "Nancy's gift for draining magic alters Daw's tomb expedition, fuels her Reapers' Eve revenge (where Daw falls), and brings her back for the siege. SoBrief's summary has her break the Féal king's magical defence (es-nancy, es-daw, es-king)."
           }
         ]
       },
@@ -382,12 +384,12 @@
             "id": "feal_king",
             "name": "King of Féal",
             "role": "Leads River Gate Assault",
-            "detail": "Falls to Nancy & Deeds",
+            "detail": "His killer is disputed",
             "badge": "INVADER",
             "badgeTone": "crimson",
             "status": "deceased",
             "box": [1158, 508, 194, 86],
-            "note": "Presses the assault at Darien's River Gate while Elias, Deeds, and Hondo raid the camp; dies when Nancy and Deeds shatter his protection (es-river, es-king)."
+            "note": "Presses the assault at Darien's River Gate while Elias, Deeds, and Hondo raid the camp; dies before the siege ends. SoBrief's summary names Nancy and Deeds as his killers, Bookey's names Elias (es-river, es-king)."
           },
           {
             "id": "salt_artefacts",
@@ -518,7 +520,7 @@
         "to": "feal_king",
         "kind": "conspiracy",
         "step": "5",
-        "label": "Breaks ward & slays king",
+        "label": "Slays king, or Elias does",
         "points": [[1255, 422], [1255, 508]],
         "labelAt": [1255, 464]
       },
@@ -631,7 +633,7 @@
         { "value": 1, "id": "step-2", "label": "Step 2 · Hostage Blackmail", "detail": "Justan holds Elias's daughters to force entry into the palace" },
         { "value": 2, "id": "step-3", "label": "Step 3 · Reapers' Eve Regicide", "detail": "Deeds slays the old king; Arthur closes the Western Gate" },
         { "value": 3, "id": "step-4", "label": "Step 4 · Four Shiang Masters", "detail": "Hondo, Bosin, Hi, and Je arrive alongside Gabriel's Grey Land threat" },
-        { "value": 4, "id": "step-5", "label": "Step 5 · River Gate & Truce", "detail": "Nancy and Deeds fell Féal's king; uneasy truce negotiated with Louis" }
+        { "value": 4, "id": "step-5", "label": "Step 5 · River Gate & Truce", "detail": "Féal's king falls; uneasy truce negotiated with Louis" }
       ]
     },
     "eras": [
@@ -678,7 +680,7 @@
       {
         "id": "conspiracy-master-chain",
         "label": "Master Spine (Steps 1–5)",
-        "note": "Traces the five-step causal spine from Deeds timing Elias in the tavern to Nancy and Deeds breaking Féal's king at the breach.",
+        "note": "Traces the five-step causal spine from Deeds timing Elias in the tavern to the death of Féal's king.",
         "mode": "chain-only"
       },
       {
