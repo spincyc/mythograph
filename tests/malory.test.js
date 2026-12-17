@@ -51,6 +51,20 @@ test("The second Carbonek group reaches Sarras and only Bors returns from there"
   assert.equal(visits["three/castle"].links[0].hash, "#malory-timeline?event=castle");
 });
 
+test("The mountain river reaches Mortoise by inference, apart from Camelot’s river", () => {
+  const { rivers, ridges, coast } = shores.land;
+  const { Mortoise, Camelot } = shores.places.settlements;
+  const atLanding = ([x, y]) => x === Mortoise[0] && y === Mortoise[1];
+  const river = rivers.find(points => atLanding(points.at(-1)));
+  assert.ok(river && coast.some(bank => bank.some(atLanding)));
+  assert.ok(rivers.some(other => other !== river && other.some(([x, y]) =>
+    Math.hypot(x - Camelot[0], y - Camelot[1]) < 150)));
+  const [x, y] = river[0];
+  assert.ok(ridges.some(ridge => ridge.some(([u, v]) => Math.hypot(u - x, v - y) < 60)));
+  assert.equal(shores.geography.allEstimated, true);
+  assert.match(shores.books[0].limits, /XV\.6.*Mortoise.*inference/);
+});
+
 test("Bors carries greetings from both families", () => {
   const { edges, unions } = kin.geography;
   assert.deepEqual(unions, []);

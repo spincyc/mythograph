@@ -325,6 +325,31 @@ function shores() {
     [[1414, 563], [1356, 551], [1313, 594], [1252, 606], [1263, 660], sarras, [1094, 730],
       [1056, 759], [1095, 772], [1024, 795], [983, 908], [929, 974], [1414, 974]],
   ];
+  // XIII.2 (8226–8236) puts the floating stone in the river below Camelot.
+  // Galahad draws the sword in XIII.5 (8345–8356).
+  // XV.6 (10070–10081) leaves Launcelot across an unnamed river by a mountain.
+  // XVII.13 (11680–11689) resumes at Mortoise. Joining the scenes is a reading.
+  const stone = [62, 448];
+  const rivers = [
+    [[-14, 208], [43, 252], [36, 274], [71, 316], [42, 354], [48, 391], stone,
+      [88, 464], [79, 492], [46, 503], [35, 543], [-14, 561]],
+    [[171, 544], [189, 568], [213, 562], [237, 580], [224, 608], [255, 628], [276, 618], water],
+  ];
+  // Bors describes his nights in the wild on meeting the other two knights
+  // (XVII.19, 12027–12039). His route through those mountains is unknown.
+  const ridges = [
+    [[207, 525], [236, 510], [260, 535], [301, 550]],
+    [[953, 127], [999, 90], [1034, 98], [1070, 64], [1109, 73], [1152, 112]],
+  ];
+  const forests = [
+    [[943, 148], [988, 122], [1032, 131], [1088, 102], [1118, 128], [1157, 119],
+      [1178, 154], [1143, 169], [1074, 159], [1010, 178], [968, 172]],
+  ];
+  // The valley beyond the shield abbey (XIII.9, 8601–8607).
+  const hills = [
+    [[317, 337], [343, 305], [396, 286], [427, 257]],
+    [[391, 365], [423, 337], [464, 319], [476, 293]],
+  ];
   const leg = (from, to, mode, via) => ({ from, to, mode, via, directed: true });
   const cut = (from, to, reason) => ({ from, to, directed: true, break: reason });
   const passages = [
@@ -368,14 +393,24 @@ function shores() {
   const emblem = group(
     shape([[-17, -43], [17, -43], [17, -18], [11, -7], [0, 0], [-11, -7], [-17, -18]], "interior", "#fff7d8"),
     shape(box(-3, -43, 6, 40), "roof", "#ad3323"), shape(box(-17, -33, 34, 6), "roof", "#ad3323"));
+  const sword = group(
+    shape([[-27, 4], [-17, -8], [12, -12], [26, -2], [22, 7], [0, 11], [-22, 8]], "masonry", "#af4937"),
+    shape([[-27, 4], [-17, -8], [12, -12], [26, -2], [-2, 3]], "masonry", "#d58265"),
+    shape(box(-4, -44, 8, 40), "metal", "#c6d5d5"), line([[0, -42], [0, -5]], 1),
+    shape(box(-3, -63, 6, 19), "roof", "#7d3625"),
+    shape([[-16, -39], [-14, -46], [14, -46], [16, -39], [12, -41], [-12, -41]], "metal", "#d89e39"),
+    shape(ring(0, -64, 5), "metal", "#d89e39"),
+    times(2, i => line(times(25, j => [-28 + j * 2.5, 10 + i * 5 + 1.8 * Math.sin(j / 2)]), 1.2, "canal")),
+  );
   const scene = group(
     shelf(...salisbury, { rows: 2, scale: 5.5, w: 24, h: 17 }),
     castle(...camelot, { scale: 1.14 }),
+    place(sword, ...stone),
     gatehouse(...vagon, { scale: 1.62, shut: false }),
     rider(311, 252, { gait: "walk", scale: 1.8, tint: "#8a372a" }),
     church(...white, { tint: "#ffefc4" }), church(...shield, { spire: false, scale: 0.93 }),
     place(emblem, shield[0] + 29, shield[1]), grave(white[0] + 51, white[1], { scale: 2.9 }),
-    castle(...carbonek, { scale: 1.23, tint: "#d0b083", flag: false }), moon(987, 117, 33, 0.37),
+    castle(...carbonek, { scale: 1.23, tint: "#d0b083", flag: false }), moon(946, 238, 29, 0.37),
     boat(...water, { crew: 0, oars: false, scale: 2.3 }),
     place(barge, 535, 585),
     grave(...cross, { kind: "cross", scale: 4.9, tint: "#8c5639" }),
@@ -440,7 +475,7 @@ function shores() {
     ...work, id: companion + "-shores", name: "The road back to Camelot", anchors,
     note: "Launcelot returns by two abbeys. Only Bors crosses back from Sarras. Compare the two stops at Carbonek and open The books for the last change of place. Shores, paths, compass bearings and architecture are imagined. The large letter on the barge stands for Percivale’s writing in XVII.11–13.",
     geography: { chart: "land", allEstimated: true, climate: "none", cartouche: [750, 58], compass: [1267, 117] },
-    land: { coast, roads }, scene, passages,
+    land: { coast, rivers, ridges, hills, forests, roads }, scene, passages,
     places: {
       settlements,
       titles: {
@@ -453,7 +488,7 @@ function shores() {
         "Three graves": [1137, 870, 0, 20, "plain"],
       },
     },
-    books: book("Books XIII and XVII. The coast is schematic throughout, including Salisbury. The monuments, scale and bends of the roads are choices of the illustrator. Each ship shows a moment in the story.", routes),
+    books: book("Books XIII, XV and XVII. The coast is schematic throughout, including Salisbury. The monuments, scale and bends of the roads and rivers are choices of the illustrator. Each ship shows a moment in the story. Galahad draws the sword from the floating stone below Camelot (XIII.2, 5). The hills suggest the valley beyond the shield abbey (XIII.9). The map joins Launcelot’s mountain river (XV.6) to Mortoise (XVII.13) by inference. The wooded peaks recall Bors’s nights in the wild (XVII.19).", routes),
   };
 }
 
