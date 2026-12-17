@@ -1,7 +1,7 @@
 // node tools/generators/the-last-light-of-the-sun.js [data/the-last-light-of-the-sun[-timeline|-kin|-claim]]
 const fs = require("node:fs");
 const path = require("node:path");
-const { group, place, shape, arc, ring, line, ribbon, smooth, times, box, hachures } = require("../kit/shapes");
+const { group, place, shape, arc, ring, line, ribbon, smooth, times, box } = require("../kit/shapes");
 const { tree, person, fire, rider } = require("../kit/figures");
 const { house, hut } = require("../kit/buildings");
 const { wood, panel } = require("../kit/map");
@@ -27,7 +27,7 @@ const emblem = (x, y) => group(
   shape(diamond(x, y, 17), "roof", "#9b3a23"),
   times(8, i => {
     const point = r => [x + r * Math.cos(i * Math.PI / 4) * .73, y + r * Math.sin(i * Math.PI / 4)];
-    return line([point(34), point(44)], 1.5);
+    return shape(ribbon([point(34), point(44)], 3, 1), "interior", "#f8de91");
   }),
 );
 const fence = (x, y, w) => group(
@@ -36,22 +36,20 @@ const fence = (x, y, w) => group(
 );
 const offset = ([x, y], dx, dy) => [x + dx, y + dy];
 
-function farm({ beech, yard, ridge }) {
+function farm({ beech, yard }) {
   const scale = 3;
-  const crest = smooth([[40, 791], [131, 787], [234, 814], ridge, [456, 811]], 22);
   return group(
     house(171, 345, { scale, w: 62, pitch: 21, stuff: "timber", chimney: false }),
     hut(370, 345, { scale, w: 32 }), fire(375, 300, { scale: 11, logs: false }),
     fire(350, 295, { scale: 6, logs: false }),
     line([[48, 346], [444, 346]], 2),
-    person(...offset(yard, -107, -12), { pose: "lie", scale, tint: "#88634b" }),
-    person(...offset(yard, 0, 0), { pose: "lie", scale, tint: "#2f6661" }),
-    person(...offset(yard, 44, 0), { pose: "kneel", flip: true, scale, dress: "robe", tint: "#e5cfa7" }),
+    person(...offset(yard, -115, -9), { pose: "lie", scale: 4, tint: "#a07150" }),
+    person(...yard, { pose: "lie", scale: 4, tint: "#287772" }),
+    person(...offset(yard, 52, 0), { pose: "kneel", flip: true, scale: 3.6, dress: "robe", tint: "#e5cfa7" }),
     emblem(...offset(yard, 0, -60)),
     fence(51, 528, 117), fence(232, 528, 203),
     tree(...beech, { h: 185, tint: "#738357" }),
     person(...offset(beech, 23, -19), { pose: "point", flip: true, scale, tint: "#e5cfa7", dress: "robe" }),
-    line(crest, 2), hachures(crest, { gap: 9, length: 20, weight: 1.3 }),
     [0, 1].map(i => tree(397 + i * 33, 789, { seed: 9 + i, h: 94 - i * 27 })),
   );
 }
@@ -69,14 +67,21 @@ function pool({ shallows, ride, south }) {
   return group(
     // The fan of light belongs to the passing company. No moon shines.
     times(19, i => {
+      // Keep the repeated diamond clear of the fan, even at small sizes.
+      if (i >= 11 && i <= 13) return;
       const point = d => offset(ride, 81 + d * Math.cos(i * Math.PI / 18), -64 - d * Math.sin(i * Math.PI / 18));
-      return shape([point(111), offset(point(183 - i % 2 * 19), -3, -2), offset(point(183 - i % 2 * 19), 3, 2)], "glass", "#fce5a1");
+      return shape(ribbon([point(108), point(i % 2 ? 163 : 186)], 1, 9), "glass", "#fce5a1");
     }),
     place(litter, ...offset(ride, 142, 0)),
     rider(...ride, { scale, gait: "walk", tint: "#287772", horseTint: "#b69a70", saddle: "#c87443" }),
     times(3, i => shape(ring(...offset(ride, 35 + i * 7, -105 - i * 11), 3), "glass", "#f2d075")),
     emblem(...offset(ride, 0, -194)),
     reflection(...offset(ride, 74, 3), 147),
+    // Let the light break up on the water beneath the rider and queen.
+    [0, 142].map(dx => times(5, i => {
+      const [x, y] = offset(ride, dx + (i % 2 ? 5 : -5), 15 + i * 9);
+      return shape(ribbon([[x - 23 + i * 3, y], [x + 19 - i * 3, y]], 4, 1), "glass", "#fce5a1");
+    })),
     rider(...shallows, { scale, gait: "stand", horseTint: "#514640", tint: "#963f30" }),
     reflection(...offset(shallows, 4, -2), 88),
     shape(box(...offset(shallows, 103, -95), 7, 115), "roof", "#d37740"),
@@ -92,8 +97,10 @@ function land() {
     turn: [350, 608], ride: [1066, 522], bend: [620, 699], south: [942, 864],
   };
   const { beech, fence: wait, yard, ridge, leap, fork, trees, shallows, turn, ride, bend, south } = anchors;
+  // One low crest above the yard. Only the pool in the other panel is water.
+  const crest = [[42, 809], [131, 801], [234, 820], ridge, [448, 818]];
   const shoreline = smooth([[674, 512], [747, 429], [868, 407], [956, 251], [1152, 227],
-    [1303, 312], [1351, 479], [1283, 661], [1105, 781], [899, 788], [776, 744], [682, 670]], 30, true);
+    [1303, 312], [1351, 479], [1283, 661], [1105, 760], [943, 758], [813, 764], [682, 670]], 30, true);
   const woodlands = [
     wood([[519, 83], [797, 86], [729, 168], [537, 288]]),
     wood([[787, 316], [901, 197], [1167, 163], [1299, 211], [1339, 289], [1150, 201], [969, 223], [850, 372], [712, 388]]),
@@ -101,15 +108,19 @@ function land() {
     wood([[1172, 836], [1364, 666], [1368, 910], [1198, 923]]),
   ];
   const path = [leap, [899, 135], [842, 197], fork, [651, 231], [536, 350]];
+  const descent = [[219, 677]], ascent = [[372, 491], [423, 570], [421, 665], [325, 744]];
+  const dots = (points, tint = "#e3c289") =>
+    points.map(([x, y]) => shape(ring(x, y, 3.4, 3.4, 8), "interior", tint));
   const scene = group(
+    // The first break interrupts the descent before she reaches the fence.
+    dots(smooth([beech, ...descent, anchors.slope], 16).slice(3), "#aadaad"),
+    dots(smooth([yard, ...ascent, ridge], 16).slice(3, -1), "#aadaad"),
     farm(anchors), pool(anchors),
     fence(871, 108, 100), fence(1052, 108, 101),
     shape(ribbon(smooth(path, 17), 17, 9), "interior", "#cead75"),
     // End the dotted path at the near horse. Leave a clear gap to the Ride.
-    smooth([fork, [671, 314], [650, 402], trees, [690, 536], [747, 573]], 18)
-      .slice(1, -1).map(([x, y]) => shape(ring(x, y, 3.4, 3.4, 8), "interior", "#e3c289")),
-    smooth([bend, [711, 784], [816, 836], [868, 847]], 18)
-      .map(([x, y]) => shape(ring(x, y, 3.4, 3.4, 8), "interior", "#e3c289")),
+    dots(smooth([fork, [671, 314], [650, 402], trees, [690, 536], [747, 573]], 18).slice(1, -1)),
+    dots(smooth([bend, [711, 784], [816, 836], [868, 847]], 18)),
     [[554, 190, 71], [609, 155, 98], [676, 161, 69], [807, 395, 71], [883, 333, 109],
       [974, 235, 79], [1138, 216, 86], [1201, 216, 68], [567, 869, 112], [641, 889, 84],
       [710, 917, 67], [1238, 903, 99], [1324, 858, 123]].map(([x, y, h], seed) => tree(x, y, { h, seed })),
@@ -132,10 +143,10 @@ function land() {
     regions: { "The farm": panel(0, 0, divide, 960), "The pool": panel(divide, 0, 1400, 960) },
   };
   const passages = [
-    { from: "Beech", to: "Slope", via: [[219, 677]] },
+    { from: "Beech", to: "Slope", via: descent },
     { from: "Slope", to: "Fence", directed: true, break: "First break · She passes a man on the slope. Kay resumes with the order of the blows, then shows her by the fence." },
     { from: "Fence", to: "Farmyard", via: [[219, 449]] },
-    { from: "Farmyard", to: "Ridge", via: [[372, 491], [423, 570], [421, 665], [325, 744]] },
+    { from: "Farmyard", to: "Ridge", via: ascent },
     { from: "Ridge", to: "The leap", directed: true, break: "Second break · Kay leaves the faerie looking back and takes up Alun’s pursuit. The interval is unknown." },
     { from: "The leap", to: "The fork", via: path.slice(1, 3) },
     { from: "The fork", to: "Wood", via: [[671, 314], [650, 402]] },
@@ -192,7 +203,7 @@ function land() {
       { chart: "land", climate: "none", night: true, cartouche: [242, 48], compass: [1290, 110], panels: { x: [divide] } },
       routes, "The farm and pool are separate sketches with north up. The paths, shore, scale, dress and staging are imagined. The diamonds identify one soul. The rays show the light of the Ride."),
     places, passages, anchors, scene,
-    land: { coast: [box(0, 0, divide, 960), box(divide, 0, 1400 - divide, 960)], lakes: [shoreline], forests: woodlands,
+    land: { hills: [crest], lakes: [shoreline], forests: woodlands,
       roads: [{ kind: "track", points: path, minZoom: 1 }] },
   };
 }

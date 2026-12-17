@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { plate } = require("../atlas/cartography");
+const { contains } = require("../atlas/render/base");
 const { plateLimit, renderThumbSVG } = require("../tools/build");
 const [map, time, kin, claim] = require("./companion")(
   "the-last-light-of-the-sun", "the-last-light-of-the-sun", "the-last-light-of-the-sun-timeline",
@@ -27,6 +28,21 @@ test("The sword strikes first, the axe kills first, and only the Cyngael joins t
     assert.ok(rider.relatedIds.includes("soul") && rider.relatedIds.includes("mare"));
     assert.match(rider.note, /His brother/);
   }
+});
+
+test("The ridge belongs to the farm and the pool separates Alun’s shortcut from the southern detour", () => {
+  const { coast, hills, lakes, rivers } = map.land;
+  const [divider] = map.geography.panels.x;
+  const [rx, ry] = map.places.settlements.Ridge;
+  assert.deepEqual(coast, []);
+  assert.deepEqual(rivers, []);
+  assert.ok(hills.flat().some(([x, y]) => x === rx && y === ry));
+  assert.ok(hills.flat().every(([x]) => x < divider));
+  assert.equal(lakes.length, 1);
+  assert.ok(lakes[0].every(([x]) => x > divider));
+  const inPool = name => contains(lakes[0], ...map.places.settlements[name].slice(0, 2));
+  assert.ok(inPool("Shallows") && inPool("The Ride"));
+  assert.ok(!inPool("Wood") && !detour.stops.some(inPool));
 });
 
 test("The horse stays in the shallows and the two changes of scene have no invented legs", () => {
