@@ -99,7 +99,8 @@ function curate({ entries: works, subjects }, worlds, { bible = false, studies =
     const id = records.length > 1 ? members[0].id : records[0].file.replace(/\.json$/, "");
     const name = shared(members.map(w => w.title)) || members[0].title;
     data.figures[id] = figurePayload(records, members);
-    entries.push({ kind: "figure", id, title: name, author: credit(members[0]), category: shelf(members[0]), question: members[0].question,
+    const question = members.length === 1 ? groupQuestions[members[0].group] || members[0].question : members[0].question;
+    entries.push({ kind: "figure", id, title: name, author: credit(members[0]), category: shelf(members[0]), question,
       label: records.map(r => reader.names[r.view]).join(" · "),
       views: records.map(({ view }) => ({ view, label: reader.names[view], ...(alike[view] ? { kind: alike[view] } : {}) })), works: members.map(w => [w.id, w.title.slice(name.length).replace(/^ · /, "") || w.title]) });
   }
@@ -121,7 +122,7 @@ function curate({ entries: works, subjects }, worlds, { bible = false, studies =
   }
   if (bible) entries.push({ kind: "bible", id: "bible", title: "Douay-Rheims Bible", author: "73 books · 1899 American edition",
     category: "Scripture", label: "Maps, timelines, genealogies",
-    question: "Where do the journeys of Abraham and his descendants cross?" });
+    question: groupQuestions.bible });
 
   // Only collection questions and counts travel with the opening page. Keep
   // the individual titles beside the existing #work addresses, including
