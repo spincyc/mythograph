@@ -1,0 +1,63 @@
+{
+  "title": "The Lusiads",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/32528/pg32528.txt",
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson",
+    "https://whc.unesco.org/en/list/144/maps",
+    "https://whc.unesco.org/document/224851#page=12",
+    "https://museums.or.ke/the-portuguese-chapel/",
+    "https://www.geonames.org/1037390/",
+    "https://www.geonames.org/186301/",
+    "https://www.geonames.org/187968/"
+  ],
+  "limits": "Mickle, Books I–II and V. Physical line numbers count from the Gutenberg 32528 header. Mombas and Mombassa refer to the same encounter. The ports stand for approaches and anchorages off the modern towns.",
+  "routes": [
+    {
+      "name": "Vasco’s fleet",
+      "major": true,
+      "stops": ["Mozambique", "Mombas", "Melinda"],
+      "visits": [
+        {
+          "id": "fleet/pilot",
+          "place": "Mozambique",
+          "label": "A pilot for India",
+          "locator": "I · 3339–3350, 3384–3389, 3712–3726",
+          "refs": [0, 5],
+          "links": [
+            { "hash": "#lusiads-timeline?event=harbour", "label": "The first offer" },
+            { "hash": "#lusiads-timeline?event=again-mozambique", "label": "The second name" }
+          ],
+          "note": "The newcomers name their home port and offer a pilot. As Vasco takes the pilot’s hand, the narrator reveals the orders he carries. He is to steer the ships to destruction."
+        },
+        {
+          "id": "fleet/bar",
+          "place": "Mombas",
+          "label": "Beyond Quiloa",
+          "locator": "I · 3743–3789, 3797–3804 · II · 3949–3988, 4023–4042",
+          "refs": [0, 2, 3, 6],
+          "links": [
+            { "hash": "#lusiads-timeline?event=miss", "label": "The missed island" },
+            { "hash": "#lusiads-timeline?event=mombas", "label": "Town and island" }
+          ],
+          "note": "Venus blows the fleet past Quiloa, the island of Kilwa Kisiwani. At Mombas the heralds go ashore and mistake Bacchus for a priest. The ship draws back from the bar."
+        },
+        {
+          "id": "fleet/listener",
+          "place": "Melinda",
+          "label": "The king listens",
+          "locator": "II · 4406–4434, 4571–4614, 4629–4631, 4674–4685 · V · 7629–7641",
+          "refs": [0, 4, 7],
+          "links": [
+            { "hash": "#lusiads-timeline?event=again-quiloa", "label": "Quiloa first" },
+            { "hash": "#lusiads-timeline?event=again-mozambique", "label": "Mozambique second" },
+            { "hash": "#lusiads-timeline?event=again-mombas", "label": "Mombassa last" },
+            { "hash": "#lusiads-itinerary?item=question", "label": "At anchor" }
+          ],
+          "note": "The king joins Vasco on his barge. The boatmen rest their oars. Vasco says the king has heard about all three dangers already. In two lines he reverses the first two names."
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7],
+      "note": "From Mozambique to Mombas in Book I, then on to Melinda in II. The finer lines trace the couplet in V. Only in VI, 7800–7818, do the ships leave Melinda for India."
+    }
+  ]
+}
