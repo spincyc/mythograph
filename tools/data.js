@@ -22,12 +22,12 @@ function filterCollection(worlds, collection) {
   return filtered;
 }
 
-function library(options = {}) {
+function library(options = {}, corpus) {
   const reviewed = !options.spec || path.resolve(options.spec) === defaultSpec;
   if (options.work !== undefined && (typeof options.work !== "string" || !options.work.trim() ||
       !reviewed || options.collection !== undefined || options.ids?.length))
     throw new Error("--work requires one ID from the default catalogue without another selection");
-  const { works, ...model } = compile(options);
+  const { works, ...model } = corpus ?? compile(options);
   if (works && !reviewed) throw new Error("Research works require the default catalogue");
   const full = !options.collection && !options.ids?.length && reviewed && !options.work;
   let worlds = filterCollection(model.worlds, options.collection);

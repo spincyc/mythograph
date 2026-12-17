@@ -39,8 +39,8 @@ test("a wave merges companion addresses in stable order and rejects cross-group 
   for (const id of ["a", "b"]) write("data/" + id + "/map.json", { id, companion: id });
   const a = { group: "a", maps: ["a"], works: { one: { sheet: "a", book: "One" } } };
   const b = { group: "b", maps: ["b"], works: { two: {
-    sheet: "b", book: "Two", basis: "direct", question: "Where?", opening: "Here.", field: ["Place", "Book Two"],
-  } }, plates: { two: { events: [["Part 1", "Arrival", "They land.", 1]] } } };
+    sheet: "b", book: "Two", basis: "direct", edition: "First edition", question: "Where?", opening: "Here.", field: ["Place", "Book Two"],
+  } }, plates: { two: { sources: [["First edition"]], events: [1, 2, 3, 4, 5].map(n => ["Part " + n, "Scene " + n, "Reading", 1]) } } };
   const changes = merge(root, [b, a]);
   assert.deepEqual(changes, merge(root, [a, b]));
   assert.deepEqual(JSON.parse(changes.get("data/collection.json").next).maps, ["a/map.json", "b/map.json"]);
@@ -48,6 +48,7 @@ test("a wave merges companion addresses in stable order and rejects cross-group 
   assert.throws(() => merge(root, [a, a]), /duplicate/);
   assert.throws(() => merge(root, [{ ...a, maps: ["b"] }]), /does not own/);
   assert.throws(() => merge(root, [{ ...b, plates: {} }]), /Missing research/);
+  assert.throws(() => merge(root, [{ ...b, plates: { two: { ...b.plates.two, sources: [] } } }]), /Missing research/);
   assert.throws(() => merge(root, [{ ...b, group: "a" }]), /does not own/);
   assert.throws(() => merge(root, [{ ...a, maps: ["../wrong"] }]), /Invalid sheet/);
   for (const [file, { next }] of changes) fs.writeFileSync(path.join(root, file), next);

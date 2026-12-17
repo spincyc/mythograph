@@ -164,4 +164,4 @@ function studyAddress(work) {
   return "study/" + id + (section ? "?at=" + work.id : "");
 }
 
-module.exports = { curate, destination, studyAddress };
+module.exports = { curate, destination, studyAddress, category };

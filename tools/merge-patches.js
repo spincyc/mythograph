@@ -49,8 +49,12 @@ function merge(root, patches) {
       const patch = works[id];
       if (Object.keys(patch).some(k => !["sheet", "book", "basis", "question", "opening", "edition", "field", "marks", "heading", "limit", "form"].includes(k)))
         throw Error("Invalid work patch " + id);
-      if (patch.basis === "direct" && row.basis && (!plates[id] || !patch.field || !patch.opening || !patch.question))
-        throw Error("Missing research for " + id);
+      if (patch.basis === "direct" && row.basis) {
+        const evidence = plates[id];
+        const events = evidence?.events?.filter(e => evidence.sources?.[e[3] - 1]) || [];
+        if (events.length < 5 || !patch.field || !patch.opening || !patch.question || !patch.edition)
+          throw Error("Missing research for " + id);
+      }
       Object.assign(row, patch);
       if (row.basis === "direct") delete row.basis;
       if (row.sheet && (row.basis || !slug.test(row.sheet) || load("data/" + row.sheet + "/map.json").companion !== group))

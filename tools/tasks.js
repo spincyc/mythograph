@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { compile } = require("./data");
 const { research } = require("./inventory");
-const { destination } = require("./library");
+const { destination, category } = require("./library");
 const { review } = require("./review");
 
 const severe = new Set(["Bare ground", "Small type", "Mostly estimates", "Crowded corner", "Nothing to read"]);
@@ -43,7 +43,7 @@ function packets({ worlds, works }, findings) {
     const researchPaths = [groups.get(group).target, ...index.filter(d => d.targets?.some(id => targets.has(id)))
       .flatMap(d => [d.path, d.brief])].filter(f => f?.startsWith("research/") && fs.existsSync(path.resolve(__dirname, "..", f)));
     return {
-      group, subject, works: details, existing_sheets: ids, review_findings: issues,
+      group, subject, category: category[subject], works: details, existing_sheets: ids, review_findings: issues,
       plate_data_path: plate, research_paths: [...new Set(researchPaths)].sort(),
       readings: "docs/readings/" + subject + ".md",
       waves: [...(repair ? [1] : []), ...(jobs.length ? [2] : []), ...(rows.some(w => w.basis) ? [3] : [])],
