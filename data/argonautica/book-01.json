@@ -1,0 +1,93 @@
+{
+  "title": "Argonautica",
+  "limits": "R. C. Seaton, Books I, II and IV. The marks identify the ancient site of Pagasae and whole islands. Individual landing points are uncertain. Calliste belongs to an origin story. No stop there or migration to Thrace can be established.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/830/pg830.txt",
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson",
+    "https://pleiades.stoa.org/places/540998",
+    "https://pleiades.stoa.org/places/550693",
+    "https://pleiades.stoa.org/places/511446",
+    "https://pleiades.stoa.org/places/599492",
+    "https://pleiades.stoa.org/places/599973",
+    "https://pleiades.stoa.org/places/579844"
+  ],
+  "routes": [
+    {
+      "name": "Argo in the Aegean",
+      "major": true,
+      "stops": ["Pagasae", "Lemnos", "Thynias", "Anaphe", "Aegina", "Pagasae"],
+      "visits": [
+        {
+          "id": "argo/launch",
+          "place": "Pagasae",
+          "label": "First call · the helm",
+          "locator": "I ¶54, 68–71",
+          "note": "Tiphys steers out of harbour. Orpheus sets the rowing beat. The wind dies before Lemnos and the crew must take up the oars again.",
+          "links": [
+            { "hash": "#argonautica-timeline?event=pilot", "label": "Who gets the helm?" }
+          ],
+          "refs": [0, 2]
+        },
+        {
+          "id": "argo/cover",
+          "place": "Lemnos",
+          "label": "The missing men",
+          "locator": "I ¶72, 94–96",
+          "note": "In the narrator’s account Hypsipyle sends her father out to sea in a chest. She tells Jason that the men took the boys away to Thrace. The invitation that follows offers him her father’s place.",
+          "links": [
+            { "hash": "#argonautica-timeline?event=history", "label": "The massacre" },
+            { "hash": "#argonautica-timeline?event=cover", "label": "Hypsipyle’s invitation" }
+          ],
+          "refs": [0, 3]
+        },
+        {
+          "id": "argo/apollo",
+          "place": "Thynias",
+          "label": "Beyond the rocks",
+          "locator": "II ¶24, 39–41, 47–49",
+          "note": "Phineus tells the crew to follow a dove if it survives. Athena pushes the ship through. The rocks clip first the tail and then the stern ornament. At Thynias the crew honours Apollo at dawn.",
+          "links": [
+            { "hash": "#argonautica-timeline?event=advice", "label": "At the seer’s shore" },
+            { "hash": "#argonautica-timeline?event=cross", "label": "At the rocks" }
+          ],
+          "refs": [0, 4]
+        },
+        {
+          "id": "argo/light",
+          "place": "Anaphe",
+          "label": "Light after darkness",
+          "locator": "IV ¶102–107",
+          "note": "Apollo’s bow lights up an island. After they leave it, Euphemus throws Triton’s clod into the sea. Calliste rises from it. The name Thera belongs to a later generation.",
+          "links": [
+            { "hash": "#argonautica-timeline?event=future", "label": "The island after the dream" }
+          ],
+          "refs": [0, 5, 6]
+        },
+        {
+          "id": "argo/water",
+          "place": "Aegina",
+          "label": "A race for water",
+          "locator": "IV ¶108",
+          "note": "Who can reach the ship first with water? The narrator sees the race repeated in a custom of his own day.",
+          "links": [
+            { "hash": "#argonautica-timeline?event=water", "label": "The later race" }
+          ],
+          "refs": [0, 7]
+        },
+        {
+          "id": "argo/end",
+          "place": "Pagasae",
+          "label": "Second call · home",
+          "locator": "IV ¶109",
+          "note": "The last passage follows the inner side of Euboea. The narrator draws the voyage to a close at the beach where it began.",
+          "links": [
+            { "hash": "#argonautica-timeline?event=end", "label": "The last landing" }
+          ],
+          "refs": [0, 2]
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7],
+      "note": "I ¶68–71, II ¶47–49, IV ¶102–109. A welcome on Lemnos hides a massacre. A warning before Thynias saves the ship. Pick up the return at Anaphe."
+    }
+  ]
+}
