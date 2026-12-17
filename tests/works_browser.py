@@ -197,7 +197,11 @@ def check(browser, source, width):
         get('#viewMode [data-mode="index"]').click()
         all_batches(len(library))
         listed = [re.sub(r"^(The|An?) ", "", t) for t in names.all_text_contents()]
-        assert listed[:2] == ["Ægypt Cycle", "Aeneid"] and len(listed) == len(library)
+        titles = [re.sub(r"^(The|An?) ", "", e["title"]) for e in library]
+        ordered = page.evaluate("""titles => titles.sort(
+            new Intl.Collator("en", {numeric: true, sensitivity: "base"}).compare)""", titles)
+        assert listed == ordered, (listed[:8], ordered[:8])
+        assert listed.index("Adventurous Simplicissimus") < listed.index("Ægypt Cycle") < listed.index("Aeneid")
         fits()
         visit("#library?view=index")
         expect(get('#viewMode [data-mode="index"]')).to_have_attribute("aria-pressed", "true")
