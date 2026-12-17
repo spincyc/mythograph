@@ -1,6 +1,6 @@
 {
   "title": "A Song for Arbonne",
-  "limits": "Paragraphs count the nonempty paragraphs after the chapter heading in the Bright Weavings extract, including fragments and verse. These sketches have separate scales. North is up in the garden. The shore, paths and relative positions on the plateau are schematic. The boat marks Vanne’s duty. Luth’s prayer has no fixed position at sea.",
+  "limits": "Paragraphs count the nonempty paragraphs after the chapter heading in the Bright Weavings extract, including fragments and verse. The Penguin preview supplies the ride, the high road and the approach by sea. The charts have independent scales. The coast, relief, routes and unnamed stops are schematic. Breaks separate the panels, memories and gaps in the excerpts.",
   "routes": [
     {
       "name": "Blaise and Luth",
@@ -146,7 +146,425 @@
       "stops": ["Forest", "Plateau", "Rope tree", "Rocks"],
       "major": true,
       "refs": [0]
+    },
+    {
+      "name": "Aelis and her escort",
+      "time": "Prologue · the morning ride",
+      "note": "Leave the announced road to Talair at Ariane’s request. Beyond the arch only two masked riders accompany Aelis.",
+      "visits": [
+        {
+          "id": "aelis/miraval",
+          "place": "Miraval",
+          "label": "Two departures",
+          "locator": "Prologue · the hunt and the visit",
+          "refs": [1],
+          "note": "Urté goes hunting to the west. His wife takes six armed corans and her cousin Ariane north and east along the lake."
+        },
+        {
+          "id": "aelis/vines",
+          "place": "Vineyards",
+          "label": "Looking back",
+          "locator": "Prologue · the two castles",
+          "refs": [1],
+          "note": "From the curving road Aelis can look back across Urté’s vines to Miraval. Talair stands across the water on the northern shore."
+        },
+        {
+          "id": "aelis/lake",
+          "place": "Lake road",
+          "label": "A smaller island",
+          "locator": "Prologue · the view of three fires",
+          "refs": [1],
+          "note": "She sees smoke from a temple on the lake. She studied on another island of Rian, much farther south, out at sea."
+        },
+        {
+          "id": "aelis/avenue",
+          "place": "Elm avenue",
+          "label": "A detour",
+          "locator": "Prologue · Ariane’s gasp",
+          "refs": [1, 2],
+          "note": "Ariane has never seen the ancient monument. Riquier allows a closer look, and the party turns into the trees."
+        },
+        {
+          "id": "aelis/arch",
+          "place": "The arch",
+          "label": "Under the stone",
+          "locator": "Prologue · the seizure",
+          "refs": [1, 2],
+          "note": "The escort is pulled from the saddle before it reaches the arch. Aelis shoots a masked man, then rides beneath the stone with him and his leader."
+        },
+        {
+          "id": "aelis/cottage",
+          "place": "The cottage",
+          "label": "Behind the mask",
+          "locator": "Prologue · the charcoal-burner’s hut",
+          "refs": [1, 3],
+          "note": "They ride almost due north, leaving the shore to curve away east. At the forest edge the leader follows her inside and unmasks as Bertran."
+        }
+      ],
+      "stops": ["Miraval", "Vineyards", "Lake road", "Elm avenue", "The arch", "The cottage"],
+      "major": true,
+      "refs": [1, 2, 3]
+    },
+    {
+      "name": "The road of the Ancients",
+      "time": "Prologue · Aelis sees the arch",
+      "note": "The narrator traces a second surviving work of the builders of the arch. Follow the high road inland in the order the places are named.",
+      "visits": [
+        {
+          "id": "road/sea",
+          "place": "Tavernel",
+          "label": "The southern end",
+          "locator": "Prologue · the old road beside the Arbonne",
+          "refs": [9, 1],
+          "note": "The high road starts beside the sea, the southern end of the narrator’s survey of the surviving road."
+        },
+        {
+          "id": "road/count",
+          "place": "Barbentain",
+          "label": "The count’s island",
+          "locator": "Prologue · the old road beside the Arbonne",
+          "refs": [9, 1],
+          "note": "The road runs north beside the Arbonne. The count’s seat is on an island in the river near the passes."
+        },
+        {
+          "id": "road/fair",
+          "place": "Lussan",
+          "label": "Up the river",
+          "locator": "Prologue · the old road beside the Arbonne",
+          "refs": [9, 1],
+          "note": "Lussan is the next name in the account. The same prologue compares Aelis’s marriage to the award of a tournament prize at its fair."
+        },
+        {
+          "id": "road/pass",
+          "place": "Mountain pass",
+          "label": "Through the heights",
+          "locator": "Prologue · the old road beside the Arbonne",
+          "refs": [9, 1],
+          "note": "The road continues through the mountains. The marker stones, some fallen into the grass, preserve writing no one can read."
+        },
+        {
+          "id": "road/north",
+          "place": "Gorhaut",
+          "label": "Across the divide",
+          "locator": "Prologue · the old road beside the Arbonne",
+          "refs": [9, 1],
+          "note": "The old road carries on beyond the mountains into the northern country. No northern terminus is specified."
+        }
+      ],
+      "stops": ["Tavernel", "Barbentain", "Lussan", "Mountain pass", "Gorhaut"],
+      "major": true,
+      "refs": [9, 1]
+    },
+    {
+      "name": "Evrard of Lussan",
+      "time": "Chapter 1 · the retreat and the seizure",
+      "note": "The poet withdraws from Baude under the goddess’s protection. His next journey begins on Hirnan’s shoulder.",
+      "visits": [
+        {
+          "id": "evrard/baude",
+          "place": "Castle Baude",
+          "label": "A cry in the castle",
+          "locator": "Chapter 1 · Soresina’s chamber",
+          "refs": [1, 4],
+          "note": "In the high country a kiss wakes the sleeping Soresina. Her furious response sends the poet out before sunrise."
+        },
+        {
+          "id": "evrard/shrine",
+          "place": "Sanctuary",
+          "label": "Consecration",
+          "locator": "Chapter 1 · Evrard’s departure",
+          "refs": [1, 4],
+          "note": "Evrard seeks the nearest sanctuary of Rian for a blessing and consecration. The narrator gives no name or direction."
+        },
+        {
+          "id": "evrard/coast",
+          "place": "The coast",
+          "label": "A boat for the island",
+          "locator": "Chapter 1 · the journey to the sea",
+          "refs": [1, 4],
+          "note": "He continues to the coast. The point of embarkation is unknown. The coast mark keeps that question separate from the reference to Tavernel on the high road."
+        },
+        {
+          "id": "evrard/island",
+          "place": "Island retreat",
+          "label": "An audience abroad",
+          "locator": "Chapter 1 · satire and the students",
+          "refs": [1, 4],
+          "note": "The mark stands for a retreat somewhere on the island. His satire travels back to the mainland, where students in Tavernel add verses."
+        },
+        {
+          "id": "evrard/bench",
+          "place": "Evrard’s bench",
+          "label": "His own singer",
+          "locator": "Chapter 1 · ¶2–11, 19",
+          "refs": [0],
+          "note": "With no joglar to try out a melody for him, Evrard sings beside the pool.",
+          "links": [
+            { "label": "Compare the voices", "hash": "#a-song-for-arbonne-score?item=evrard" }
+          ]
+        },
+        {
+          "id": "evrard/south",
+          "place": "South end",
+          "label": "A forced departure",
+          "locator": "Chapter 1 · ¶28–32",
+          "refs": [0],
+          "note": "Blaise’s blow ends the argument and Hirnan lifts the poet bodily."
+        },
+        {
+          "id": "evrard/wood",
+          "place": "Toward the wood",
+          "label": "Beyond the lights",
+          "locator": "Chapter 1 · ¶32",
+          "refs": [0],
+          "note": "The men turn away from the temple buildings. The garden passage ends before they reach their boat."
+        }
+      ],
+      "stops": [
+        "Castle Baude", "Sanctuary", "The coast", "Island retreat", "Evrard’s bench", "South end",
+        "Toward the wood"
+      ],
+      "major": true,
+      "refs": [1, 4, 0]
+    },
+    {
+      "name": "Maritte and Roche",
+      "time": "Chapter 1 · the interception",
+      "note": "The patrol passes the skiff and turns back. The lamp marks the end of the preview. Look up the shore for the later watch.",
+      "visits": [
+        {
+          "id": "patrol/watch",
+          "place": "Patrol",
+          "label": "Outside the skiff",
+          "locator": "Chapter 1 · the first sound of the sailboat",
+          "refs": [1, 5],
+          "note": "A single sail circles the island. Blaise expects the watchers to look out to sea while the skiff lies inside their course."
+        },
+        {
+          "id": "patrol/pass",
+          "place": "Dark sail",
+          "label": "Almost past",
+          "locator": "Chapter 1 · Luth’s thanks",
+          "refs": [1, 5],
+          "note": "The sailboat is already going by when Luth speaks and then cries out. The text leaves open which sound gives them away."
+        },
+        {
+          "id": "patrol/turn",
+          "place": "Turning",
+          "label": "A challenge",
+          "locator": "Chapter 1 · the order to identify themselves",
+          "refs": [1, 5, 6],
+          "note": "A man calls out. The sailboat swings back and Blaise improvises his answer about fishing."
+        },
+        {
+          "id": "patrol/lamp",
+          "place": "Lamp",
+          "label": "Too many fishermen",
+          "locator": "Chapter 1 · Roche’s count",
+          "refs": [1, 6],
+          "note": "Maritte guides the craft. By the light of the lamp Roche can make out the nets and begins counting the men."
+        },
+        {
+          "id": "patrol/boat",
+          "place": "Sailboat",
+          "label": "Two prisoners",
+          "locator": "Chapter 1 · ¶34, 37",
+          "refs": [0],
+          "note": "Luth remembers the men seizing two of Rian’s servants before they landed. Vanne now goes down to check on the two clerics."
+        }
+      ],
+      "stops": ["Patrol", "Dark sail", "Turning", "Lamp", "Sailboat"],
+      "major": true,
+      "refs": [1, 5, 6, 0]
+    },
+    {
+      "name": "Hirnan",
+      "time": "Chapter 1 · navigator and bearer",
+      "note": "At sea Blaise depends on Hirnan’s judgment. On land the man who first finds the path must leave someone else to lead.",
+      "visits": [
+        {
+          "id": "hirnan/oars",
+          "place": "Eight oars",
+          "label": "At the bow",
+          "locator": "Chapter 1 · Hirnan’s directions",
+          "refs": [1, 10],
+          "note": "Hirnan steers the rowers towards the pines. He has visited this island before."
+        },
+        {
+          "id": "hirnan/pines",
+          "place": "Towards the pines",
+          "label": "The harder landing",
+          "locator": "Chapter 1 · the western side",
+          "refs": [1, 10],
+          "note": "The northern beaches would be too exposed. The men of Baude can manage rock, though a sheer cliff would defeat them on the way back."
+        },
+        {
+          "id": "hirnan/skiff",
+          "place": "Skiff",
+          "label": "Too late for silence",
+          "locator": "Chapter 1 · the passing sail",
+          "refs": [1, 5],
+          "note": "Hirnan grabs his neighbour’s arm after the prayer. Luth’s second sound is louder."
+        },
+        {
+          "id": "hirnan/swim",
+          "place": "Swimmers",
+          "label": "Over opposite sides",
+          "locator": "Chapter 1 · Blaise’s whispered plan",
+          "refs": [1, 6],
+          "note": "Hirnan follows Blaise into the cold water. They swim towards the patrol and draw together to speak quietly."
+        },
+        {
+          "id": "hirnan/track",
+          "place": "Rough track",
+          "label": "A way through",
+          "locator": "Chapter 1 · ¶1–4",
+          "refs": [0],
+          "note": "Among the roots and low branches Hirnan finds a track running east and west."
+        },
+        {
+          "id": "hirnan/wait",
+          "place": "Two wait",
+          "label": "Six become four",
+          "locator": "Chapter 1 · ¶12–17",
+          "refs": [0],
+          "note": "A glance passes between Hirnan and Blaise. Thiers and Giresse stay at the wood when the other four advance."
+        },
+        {
+          "id": "hirnan/gap",
+          "place": "Hedge gap",
+          "label": "With Thulier",
+          "locator": "Chapter 1 · ¶18–21",
+          "refs": [0],
+          "note": "Hirnan and Thulier bind the unconscious priestess in the shadows beside the palm."
+        },
+        {
+          "id": "hirnan/bench",
+          "place": "Evrard’s bench",
+          "label": "A sour offer",
+          "locator": "Chapter 1 · ¶29–31",
+          "refs": [0],
+          "note": "Hirnan declines Maffour’s offer to recite his speech after all. He lifts Evrard."
+        },
+        {
+          "id": "hirnan/turn",
+          "place": "South end",
+          "label": "A new leader",
+          "locator": "Chapter 1 · ¶32",
+          "refs": [0],
+          "note": "Blaise takes the lead on the way out of the garden. Hirnan has his hands full."
+        }
+      ],
+      "stops": [
+        "Eight oars", "Towards the pines", "Skiff", "Swimmers", "Rough track", "Two wait", "Hedge gap",
+        "Evrard’s bench", "South end"
+      ],
+      "major": true,
+      "refs": [1, 10, 5, 6, 0]
+    },
+    {
+      "name": "Luth the archer",
+      "time": "Last summer to the battle at Lake Dierne",
+      "note": "Read the archer’s story in time order. His memory of a bowshot in the dark matters again when the armies meet.",
+      "visits": [
+        {
+          "id": "luth/crag",
+          "place": "High crag",
+          "label": "A storm above Baude",
+          "locator": "Chapter 1 · ¶35",
+          "refs": [0],
+          "note": "Luth remembers the crags where he feels at home. Last summer he pursued sheep thieves with Hirnan and Giresse."
+        },
+        {
+          "id": "luth/flock",
+          "place": "Sheep thieves",
+          "label": "A shot in darkness",
+          "locator": "Chapter 1 · ¶35",
+          "refs": [0],
+          "note": "He remembers killing one of the thieves with his bow. The exact spot on the slopes is unknown."
+        },
+        {
+          "id": "luth/down",
+          "place": "Lower slopes",
+          "label": "The guide",
+          "locator": "Chapter 1 · ¶35",
+          "refs": [0],
+          "note": "Luth led his companions and the flock back down safely. That memory comes to him alone on the plateau."
+        },
+        {
+          "id": "luth/row",
+          "place": "Eight oars",
+          "label": "The man at the front",
+          "locator": "Chapter 1 · the skiff draws near",
+          "refs": [1, 10],
+          "note": "Here Blaise would rather have left him behind. The northerner doubts the judgment of a man who fears sea monsters."
+        },
+        {
+          "id": "luth/prayer",
+          "place": "Skiff",
+          "label": "The prayer itself",
+          "locator": "Chapter 1 · Hirnan’s grip",
+          "refs": [1, 5],
+          "note": "As the sail passes Luth thanks Rian and then cries out when Hirnan grips his arm."
+        },
+        {
+          "id": "luth/plateau",
+          "place": "Plateau",
+          "label": "The prayer remembered",
+          "locator": "Chapter 1 · ¶37–40",
+          "refs": [0],
+          "note": "Luth is certain they have no right to be here. He remembers how sound carried over the water.",
+          "links": [
+            { "label": "Compare the voices", "hash": "#a-song-for-arbonne-score?item=prayer" }
+          ]
+        },
+        {
+          "id": "luth/tree",
+          "place": "Rope tree",
+          "label": "No warning",
+          "locator": "Chapter 1 · ¶42–45",
+          "refs": [0],
+          "note": "He checks the knot but cannot give the whistle to call Vanne back.",
+          "links": [
+            { "label": "Compare the voices", "hash": "#a-song-for-arbonne-score?item=silence" }
+          ]
+        },
+        {
+          "id": "luth/forest",
+          "place": "Forest",
+          "label": "Taken inland",
+          "locator": "Chapter 1 · ¶46–49",
+          "refs": [0],
+          "note": "A masked priestess speaks. Luth can only follow the company into the trees."
+        },
+        {
+          "id": "luth/battle",
+          "place": "Battle",
+          "label": "The king falls",
+          "locator": "Allard · Luth’s arrow · Borowska-Szerszun, p. 175",
+          "refs": [8, 7],
+          "note": "Allard credits Luth with the shot that kills the king of Gorhaut. Borowska-Szerszun places the battle at the lake. The mark stands for the battle as a whole."
+        }
+      ],
+      "stops": [
+        "High crag", "Sheep thieves", "Lower slopes", "Eight oars", "Skiff", "Plateau", "Rope tree", "Forest",
+        "Battle"
+      ],
+      "major": true,
+      "refs": [0, 1, 10, 5, 8, 7]
     }
   ],
-  "sources": ["https://brightweavings.com/arbonne-2/"]
+  "sources": [
+    "https://brightweavings.com/arbonne-2/",
+    "https://www.everand.com/book/769144660/A-Song-for-Arbonne",
+    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Prologue · Ariane at the Arch of the Ancients and the attack on Riquier’s escort",
+    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Prologue · the falcon mask comes off in the charcoal-burner’s cottage",
+    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Chapter 1 · Evrard’s retreat to the island and new verses in Tavernel",
+    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Chapter 1 · the sail passes, Luth gives thanks and Hirnan grips his arm",
+    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Chapter 1 · the offer of a tithe, two swimmers and Roche’s lamp",
+    "https://brightweavings.com/wp-content/uploads/2019/07/Faire_Ladies_Re-Imagined_Female_Characte.pdf",
+    "https://brightweavings.com/legislatorsarbonne/",
+    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Prologue · the road of the Ancients beside the Arbonne River",
+    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Chapter 1 · the western pines, the northern beaches and the rocky landing"
+  ]
 }

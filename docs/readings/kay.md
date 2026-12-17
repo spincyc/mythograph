@@ -321,7 +321,7 @@ Checks [1](../../research/verification-v6/kay.md#written-on-the-dark-1), [2](../
 
 **Why does a poet who courts laughter begin to hope only after the laugh ends?**
 
-In the Chapter I excerpt de Vaux admits his unease after laughing. Page 118 confirms his advice to leave Orane. A reader recalls Thierry refusing to leave when speaking to Medor. Publishers Weekly reports his later flight without dating it.
+At The Lamb de Vaux laughs alone. Thierry begins to hope when the provost admits his unease. On [page 114](https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA114&vq=leave) Thierry has begun to plan a reluctant departure from Orane. On [page 118](https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA118&vq=leave) de Vaux advises him to leave. Neither passage dates the journey.
 
 **Records** · Index each sound by listener and span within the sample’s 65 units. Distinguish speech, memory and private fears.
 

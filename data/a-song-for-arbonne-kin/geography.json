@@ -1,155 +1,335 @@
 {
   "chart": "genealogy",
-  "note": "Follow Bertran’s two lines. Aelis names him as a father. Rosala asks him to stand godfather. Janeen Webb reads the second declaration as a way of keeping a child safe.",
-  "sources": ["https://brightweavings.com/webbarbonne/"],
-  "cartouche": [700, 47],
+  "note": "Follow Bertran from his lost son to the child he stands godfather to. Below the boys, the pledge between Rinette and Blaise brings the two successions together.",
+  "sources": [
+    "https://brightweavings.com/webbarbonne/",
+    "https://www.everand.com/book/769144660/A-Song-for-Arbonne",
+    "https://brightweavings.com/wp-content/uploads/2019/07/Faire_Ladies_Re-Imagined_Female_Characte.pdf",
+    "https://dspace.library.uvic.ca/server/api/core/bitstreams/e940bac7-3960-43b1-b98f-7d89d379698d/content",
+    "https://brightweavings.com/legislatorsarbonne/",
+    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Prologue · Aelis remembers Signe’s court and Guibor’s remark on laughter",
+    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Prologue · Aelis’s return from Rian’s Island, marriage and comparison with Beatritz",
+    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Prologue · Ariane at the Arch of the Ancients and the attack on Riquier’s escort",
+    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Prologue · the falcon mask comes off in the charcoal-burner’s cottage",
+    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Chapter 1 · Soresina’s outcry and Ariane’s proposed session of the Court of Love",
+    "Guy Gavriel Kay, A Song for Arbonne, pp. 322–23 · Galbert’s intended successor and the boy’s refusal · quoted in Walsh, pp. 57–59",
+    "Guy Gavriel Kay, A Song for Arbonne, pp. 368–69 · Rosala and Blaise kneel before the fire · quoted in Walsh, p. 62",
+    "Guy Gavriel Kay, A Song for Arbonne, p. 447 · Blaise cites the Books of Othair to Galbert · quoted in Walsh, pp. 63–64"
+  ],
+  "cartouche": [700, 42],
   "houses": [
-    { "id": "miravel", "name": "Miravel", "color": "#32556b" },
-    { "id": "talair", "name": "Talair", "color": "#973b35" },
-    { "id": "garsenc", "name": "Garsenc", "color": "#40644c" },
-    { "id": "arbonne", "name": "Arbonne", "color": "#966427" }
+    {
+      "id": "miravel",
+      "name": "Miraval",
+      "color": "#32556b",
+      "note": "Urté’s household on Lake Dierne. Webb spells the name Miravel."
+    },
+    {
+      "id": "talair",
+      "name": "Talair",
+      "color": "#973b35",
+      "note": "Bernart is duke when his younger son rides out in a mask. By the time of the satire the poet himself holds the title."
+    },
+    {
+      "id": "garsenc",
+      "name": "Garsenc",
+      "color": "#40644c",
+      "note": "The inheritance Rosala wants to secure for Cadar. The crown Blaise claims is a separate prize."
+    },
+    {
+      "id": "arbonne",
+      "name": "Barbentain",
+      "color": "#966427",
+      "note": "Guibor and Signe rule together in Aelis’s memory. Signe rules as a widow by the time Gorhaut threatens Arbonne."
+    },
+    {
+      "id": "carenzu",
+      "name": "Carenzu",
+      "color": "#69537e",
+      "note": "Ariane inherits the direction of the Court of Love from her aunt."
+    },
+    {
+      "id": "gorhaut",
+      "name": "Gorhaut",
+      "color": "#4b5268",
+      "note": "Ademar holds the throne at the time of the treaty with Valensa."
+    }
   ],
   "nodes": [
     {
+      "id": "ariane",
+      "name": "Ariane",
+      "epithet": "Queen of Love",
+      "at": [104, 183],
+      "house": "carenzu",
+      "w": 142,
+      "h": 63,
+      "size": 17,
+      "locator": "Prologue · the arch · Chapter 1 · the hearing",
+      "refs": [7, 9, 1],
+      "note": "Aelis has charge of her young cousin’s court training at Miraval. The girl who questions an honorific on the road will one day judge the manners of a baron’s household."
+    },
+    {
+      "id": "guibor",
+      "name": "Guibor",
+      "epithet": "Count of Arbonne",
+      "at": [278, 183],
+      "house": "arbonne",
+      "w": 142,
+      "h": 63,
+      "size": 17,
+      "locator": "Prologue · the countess’s laughter",
+      "refs": [5, 1],
+      "note": "In public Signe presides over a circle of admirers. In private Guibor consults her on decisions of state. He once told Aelis how much that public laughter was worth to his rule."
+    },
+    {
+      "id": "signe",
+      "name": "Signe",
+      "epithet": "Countess",
+      "at": [473, 183],
+      "house": "arbonne",
+      "w": 160,
+      "h": 63,
+      "size": 18,
+      "locator": "Prologue · Barbentain · Webb · the godparents",
+      "refs": [5, 0, 2],
+      "note": "Aelis remembers her mother as the founder of the Courts of Love. Years later Rosala can call on the widowed ruler herself to stand godmother to her child.",
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "bernart",
+      "name": "Bernart",
+      "epithet": "Duke of Talair",
+      "at": [635, 183],
+      "house": "talair",
+      "w": 142,
+      "h": 63,
+      "size": 17,
+      "locator": "Prologue · the announced visit to Talair",
+      "refs": [1, 8],
+      "note": "A visit to the duchess would place Aelis in the household of Duke Bernart. The opening quietly singles out the duke’s younger son among all the people she could meet there."
+    },
+    {
+      "id": "galbert",
+      "name": "Galbert",
+      "epithet": "High Elder",
+      "at": [1177, 183],
+      "house": "garsenc",
+      "w": 160,
+      "h": 63,
+      "size": 18,
+      "locator": "Webb · the sons of Galbert and the flight to Arbonne",
+      "refs": [0, 10, 3],
+      "note": "The High Elder has two sons. He meant the younger to follow him into the priesthood. Blaise’s refusal upsets a plan to keep his father’s power in the family.",
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "beatritz",
+      "name": "Beatritz",
+      "epithet": "Elder daughter",
+      "at": [104, 368],
+      "house": "arbonne",
+      "w": 142,
+      "h": 63,
+      "size": 17,
+      "locator": "Prologue · the priestess in the eastern mountains · Webb · ritual blindness",
+      "refs": [6, 0],
+      "note": "At the time of the ride her sister imagines Beatritz rising in the priesthood because of her birth. Webb describes the later High Priestess’s choice to undergo the old blinding rite."
+    },
+    {
       "id": "urte",
       "name": "Urte",
-      "epithet": "Hears the claim",
+      "epithet": "Duke of Miraval",
+      "at": [275, 368],
       "house": "miravel",
-      "w": 144,
-      "h": 65,
+      "w": 142,
+      "h": 63,
       "size": 17,
       "locator": "Janeen Webb · Post-Romantic Romance · Bertran’s search",
       "refs": [0],
-      "note": "Urte keeps the boy’s fate to himself. Webb sees that silence as a guarantee of his own safety.",
-      "at": [114, 255],
-      "generation": 0
+      "note": "Urté keeps the boy’s fate to himself. Webb sees that silence as a guarantee of his own safety.",
+      "aliases": ["Urté de Miraval"]
     },
     {
       "id": "aelis",
       "name": "Aelis",
-      "epithet": "Names a father",
+      "epithet": "Guibor’s heir",
+      "at": [463, 368],
       "house": "miravel",
-      "w": 144,
-      "h": 65,
-      "size": 17,
-      "locator": "Janeen Webb · Post-Romantic Romance · Aelis’s deathbed",
-      "refs": [0],
-      "note": "Aelis tells Urte that Bertran fathered the son she has just borne.",
-      "at": [343, 255],
-      "generation": 0
+      "w": 160,
+      "h": 63,
+      "size": 18,
+      "locator": "Prologue · marriage to Urté and the last exchange in the cottage",
+      "refs": [6, 8, 0],
+      "note": "The count’s daughter knows what her lineage offers Urté. At the cottage she tells Bertran why her husband’s indifference matters so much to her. Webb follows the consequences to her deathbed.",
+      "major": true,
+      "solid": true
     },
     {
       "id": "bertran",
       "name": "Bertran",
-      "epithet": "Two roles",
+      "epithet": "Poet and duke",
+      "at": [671, 368],
       "house": "talair",
-      "w": 161,
-      "h": 65,
+      "w": 160,
+      "h": 63,
       "size": 18,
-      "locator": "Janeen Webb · Post-Romantic Romance · the two boys",
-      "refs": [0],
-      "note": "Aelis names him as the father of her son. Rosala names him as a godparent to hers.",
-      "solid": true,
+      "locator": "Prologue · the falcon mask · Webb · the two boys",
+      "refs": [8, 0, 4],
+      "note": "The younger son who takes off the mask becomes duke of Talair. Aelis names him as the father of her son. Rosala names him as a godparent to hers.",
       "major": true,
-      "at": [580.5, 255],
-      "generation": 0
+      "solid": true
+    },
+    {
+      "id": "valery",
+      "name": "Valery",
+      "epithet": "Wounded cousin",
+      "at": [807, 183],
+      "house": "talair",
+      "w": 142,
+      "h": 63,
+      "size": 17,
+      "locator": "Prologue · the arrow and the discarded mask",
+      "refs": [7, 8, 1],
+      "note": "Aelis’s shot wounds the man in the wolf mask. Bertran calls Valery his cousin and admits that the warning about wearing armour came without an explanation."
     },
     {
       "id": "rosala",
       "name": "Rosala",
       "epithet": "Chooses allies",
+      "at": [903, 368],
       "house": "garsenc",
-      "w": 144,
-      "h": 65,
+      "w": 142,
+      "h": 63,
       "size": 17,
       "locator": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne",
       "refs": [0],
-      "note": "Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert.",
-      "at": [818, 255],
-      "generation": 0
+      "note": "Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert."
     },
     {
       "id": "ranald",
       "name": "Ranald",
-      "epithet": "Her husband",
+      "epithet": "Elder son",
+      "at": [1082, 368],
       "house": "garsenc",
-      "w": 144,
-      "h": 65,
+      "w": 142,
+      "h": 63,
       "size": 17,
       "locator": "Janeen Webb · Post-Romantic Romance · the heir to Garsenc",
       "refs": [0],
-      "note": "Webb names Ranald as Rosala’s husband and his younger brother Blaise as the father of her child.",
-      "at": [1027, 255],
-      "generation": 0
+      "note": "Webb names Ranald as Rosala’s husband and his younger brother Blaise as the father of her child."
     },
     {
-      "id": "blaise",
-      "name": "Blaise",
-      "epithet": "His brother",
-      "house": "garsenc",
-      "w": 144,
-      "h": 65,
+      "id": "ademar",
+      "name": "Ademar",
+      "epithet": "King of Gorhaut",
+      "at": [1283, 368],
+      "house": "gorhaut",
+      "w": 142,
+      "h": 63,
       "size": 17,
-      "locator": "Janeen Webb · Post-Romantic Romance · the heir to Garsenc",
-      "refs": [0],
-      "note": "Webb names Ranald as Rosala’s husband and his younger brother Blaise as the father of her child.",
-      "at": [1256, 255],
-      "generation": 0
+      "locator": "Allard · Galbert’s court speech, p. 90 and discussion",
+      "refs": [4, 0],
+      "note": "The king relies on his adviser. Allard reads the treaty and the appeal to wounded pride as steps in Galbert’s plan to bring a son of his own to the throne."
     },
     {
       "id": "first",
       "name": "Aelis’s son",
       "epithet": "Bertran searches",
+      "at": [556, 528],
       "house": "miravel",
-      "w": 212,
-      "h": 85,
+      "w": 185,
+      "h": 63,
       "size": 18,
-      "locator": "Janeen Webb · Post-Romantic Romance · Aelis’s declaration and Bertran’s search",
-      "refs": [0],
-      "note": "In Webb’s account his mother names Bertran as his father. Urte withholds what became of the boy.",
+      "locator": "Janeen Webb · Bertran’s search · Borowska-Szerszun, p. 171",
+      "refs": [0, 2],
+      "note": "Webb describes the question Urté keeps open for Bertran. Borowska-Szerszun reports the boy’s death and leaves its cause uncertain. The secret of his sister is a separate matter.",
       "major": true,
-      "solid": true,
-      "at": [461.8, 552],
-      "generation": 1
+      "solid": true
     },
     {
       "id": "second",
       "name": "Rosala’s son",
-      "epithet": "Two godparents",
+      "epithet": "Cadar of Garsenc",
+      "at": [899, 554],
       "house": "garsenc",
-      "w": 212,
-      "h": 85,
+      "w": 187,
+      "h": 63,
       "size": 18,
-      "locator": "Janeen Webb · Post-Romantic Romance · Rosala’s son and the heir to Garsenc",
-      "refs": [0],
-      "note": "Webb attributes paternity to Blaise. Rosala calls on Signe and Bertran to protect her child by naming them godparents.",
+      "locator": "Janeen Webb · the heir to Garsenc · Kay, p. 369, quoted by Walsh",
+      "refs": [0, 11, 3],
+      "note": "Blaise names Cadar in his pledge to Rosala. Webb attributes paternity to Blaise. Rosala calls on Signe and Bertran to protect the child by naming them godparents.",
       "major": true,
       "solid": true,
-      "at": [884.8, 552],
-      "generation": 1
+      "aliases": ["Cadar"]
     },
     {
-      "id": "signe",
-      "name": "Signe",
-      "epithet": "Countess of Arbonne",
+      "id": "rinette",
+      "name": "Rinette",
+      "epithet": "Hidden daughter",
+      "at": [554, 732],
       "house": "arbonne",
-      "w": 197,
-      "h": 65,
-      "size": 17,
-      "locator": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne",
-      "refs": [0],
-      "note": "Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert.",
-      "at": [884.8, 774]
+      "w": 160,
+      "h": 63,
+      "size": 18,
+      "locator": "Borowska-Szerszun · Faire Ladies Re-Imagined, pp. 171, 175",
+      "refs": [2],
+      "note": "The boy whose fate Bertran seeks has a twin. The daughter survives in secret. Her later identification as Rinette brings the line of Arbonne back into the settlement after the battle.",
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "blaise",
+      "name": "Blaise",
+      "epithet": "Younger son",
+      "at": [1177, 732],
+      "house": "garsenc",
+      "w": 160,
+      "h": 63,
+      "size": 18,
+      "locator": "Kay, pp. 322–23, 368–69, 447 · quoted by Walsh, pp. 57–64",
+      "refs": [10, 11, 12, 3],
+      "note": "Blaise refuses the career Galbert had chosen. As a rival to Ademar he makes protection of Rosala and Cadar a test of his right to rule. He invokes the god’s teaching against his own father.",
+      "major": true,
+      "solid": true
     }
   ],
   "edges": [
     {
-      "from": "aelis",
-      "to": "urte",
-      "kind": "bond",
-      "label": "Tells",
+      "from": "ariane",
+      "to": "signe",
+      "kind": "kin",
+      "label": "Niece",
       "pinLabel": true,
-      "note": "Janeen Webb · Post-Romantic Romance · Aelis’s deathbed [1] · Aelis tells Urte that Bertran fathered the son she has just borne."
+      "note": "Chapter 1 · the hearing on Soresina’s response [10] [2] · Signe passes the title of queen of the Court of Love to her niece. Ariane’s proposed hearing on the outcry at Baude shows what the new queen can do with that office.",
+      "via": [[104,109], [473,109]]
+    },
+    {
+      "from": "ariane",
+      "to": "blaise",
+      "kind": "liaison",
+      "label": "Lovers in Tavernel",
+      "pinLabel": true,
+      "note": "Kay, pp. 200, 216 · Walsh, p. 60 · Borowska-Szerszun, pp. 173, 175–76 [4] [3] · The queen of the Court of Love and the northerner are lovers. His political future lies with Ariane’s cousin’s daughter.",
+      "via": [[23,183], [23,887], [1177,887]]
+    },
+    {
+      "from": "bernart",
+      "to": "bertran",
+      "kind": "parent",
+      "label": "Younger son",
+      "pinLabel": true,
+      "note": "Prologue · Talair across the water and the falcon mask [2] [9] · The younger son in Duke Bernart’s household is identified when the leader of the ambush unmasks."
+    },
+    {
+      "from": "valery",
+      "to": "bertran",
+      "kind": "kin",
+      "label": "Cousins",
+      "pinLabel": true,
+      "note": "Prologue · the wound [9] · Bertran can joke about his cousin’s dislike of armour. Aelis knows just how close she came to killing him."
     },
     {
       "from": "aelis",
@@ -157,8 +337,7 @@
       "kind": "parent",
       "label": "Mother",
       "pinLabel": true,
-      "note": "Janeen Webb · Post-Romantic Romance · Aelis’s deathbed [1] · Aelis tells Urte that Bertran fathered the son she has just borne.",
-      "curve": 25
+      "note": "Janeen Webb · Post-Romantic Romance · Aelis’s deathbed [1] · Aelis tells Urté that Bertran fathered the son she has just borne. The disclosure gives her husband a secret his rival cannot afford to lose."
     },
     {
       "from": "bertran",
@@ -166,9 +345,26 @@
       "kind": "secret-parent",
       "label": "Named father",
       "pinLabel": true,
-      "note": "Janeen Webb · Post-Romantic Romance · Aelis’s deathbed [1] · Aelis tells Urte that Bertran fathered the son she has just borne.",
-      "curve": -25,
+      "note": "Janeen Webb · Post-Romantic Romance · Aelis’s deathbed [1] · Aelis tells Urté that Bertran fathered the son she has just borne. The disclosure gives her husband a secret his rival cannot afford to lose.",
       "certainty": "disputed"
+    },
+    {
+      "from": "aelis",
+      "to": "rinette",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Borowska-Szerszun · Faire Ladies Re-Imagined, pp. 171, 175 [3] · The boy whose fate Bertran seeks has a twin. The daughter survives in secret. Her later identification as Rinette brings the line of Arbonne back into the settlement after the battle.",
+      "via": [[392,484], [392,674]]
+    },
+    {
+      "from": "bertran",
+      "to": "rinette",
+      "kind": "secret-parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Borowska-Szerszun · Faire Ladies Re-Imagined, pp. 171, 175 [3] · The boy whose fate Bertran seeks has a twin. The daughter survives in secret. Her later identification as Rinette brings the line of Arbonne back into the settlement after the battle.",
+      "via": [[703,484], [703,674]]
     },
     {
       "from": "bertran",
@@ -179,13 +375,45 @@
       "note": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne [1] · Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert."
     },
     {
+      "from": "signe",
+      "to": "second",
+      "kind": "bond",
+      "label": "Godmother",
+      "pinLabel": true,
+      "note": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne [1] · Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert.",
+      "via": [[473,81], [903,81], [903,246], [790,326], [790,418]]
+    },
+    {
       "from": "rosala",
       "to": "second",
       "kind": "parent",
       "label": "Mother",
       "pinLabel": true,
-      "note": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne [1] · Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert.",
-      "curve": 0
+      "note": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne [1] · Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert."
+    },
+    {
+      "from": "galbert",
+      "to": "ranald",
+      "kind": "parent",
+      "label": "Elder son",
+      "pinLabel": true,
+      "note": "Webb · the sons of Galbert and the flight to Arbonne [1] [11] [4] · The High Elder has two sons. He meant the younger to follow him into the priesthood. Blaise’s refusal upsets a plan to keep his father’s power in the family."
+    },
+    {
+      "from": "galbert",
+      "to": "ademar",
+      "kind": "bond",
+      "label": "Advises",
+      "pinLabel": true,
+      "note": "Allard · Galbert’s court speech, p. 90 and discussion [5] [1] · The king relies on his adviser. Allard reads the treaty and the appeal to wounded pride as steps in Galbert’s plan to bring a son of his own to the throne."
+    },
+    {
+      "from": "galbert",
+      "to": "blaise",
+      "kind": "parent",
+      "label": "Younger son",
+      "pinLabel": true,
+      "note": "Webb · the sons of Galbert and the flight to Arbonne [1] [11] [4] · The High Elder has two sons. He meant the younger to follow him into the priesthood. Blaise’s refusal upsets a plan to keep his father’s power in the family."
     },
     {
       "from": "ranald",
@@ -193,7 +421,8 @@
       "kind": "kin",
       "label": "Brothers",
       "pinLabel": true,
-      "note": "Janeen Webb · Post-Romantic Romance · the heir to Garsenc [1] · Webb names Ranald as Rosala’s husband and his younger brother Blaise as the father of her child."
+      "note": "Webb · the heir to Garsenc · Walsh, p. 65 [1] [4] · Blaise fathers the child his elder brother needs. Walsh records the brothers’ reconciliation as Ranald lies dying.",
+      "via": [[1090,562]]
     },
     {
       "from": "blaise",
@@ -201,64 +430,113 @@
       "kind": "secret-parent",
       "label": "Reported father",
       "pinLabel": true,
-      "note": "Janeen Webb · Post-Romantic Romance · the heir to Garsenc [1] · Webb names Ranald as Rosala’s husband and his younger brother Blaise as the father of her child.",
+      "note": "Janeen Webb · Post-Romantic Romance · the heir to Garsenc [1] [12] [4] · Webb names Ranald as Rosala’s husband and his younger brother Blaise as the father of her child. Blaise includes both mother and child in his pledge.",
       "certainty": "disputed"
     },
     {
-      "from": "signe",
-      "to": "second",
+      "from": "ademar",
+      "to": "blaise",
       "kind": "bond",
-      "label": "Godmother",
+      "label": "Rivals",
       "pinLabel": true,
-      "note": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne [1] · Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert."
+      "note": "Kay, p. 447 · quoted by Walsh, pp. 63–64 [13] [4] · In front of his father Blaise denies the king’s legitimacy and appeals to the duty of Gorhaut to defend the persecuted.",
+      "via": [[1281,565]]
     }
   ],
   "unions": [
     {
       "partners": ["rosala", "ranald"],
+      "at": [993, 368],
       "kind": "marriage",
       "label": "Marriage",
       "pinLabel": true,
-      "note": "Janeen Webb · Post-Romantic Romance · the heir to Garsenc [1] · Webb names Ranald as Rosala’s husband and his younger brother Blaise as the father of her child.",
-      "at": [922.5, 255]
+      "note": "Janeen Webb · Post-Romantic Romance · the heir to Garsenc [1] · Webb names Ranald as Rosala’s husband and his younger brother Blaise as the father of her child."
+    },
+    {
+      "partners": ["guibor", "signe"],
+      "at": [371, 183],
+      "kind": "marriage",
+      "label": "Rule",
+      "pinLabel": true,
+      "note": "Prologue · the countess’s laughter [6] [2] · In public Signe presides over a circle of admirers. In private Guibor consults her on decisions of state. He once told Aelis how much that public laughter was worth to his rule.",
+      "children": ["beatritz", "aelis"],
+      "busY": 278
+    },
+    {
+      "partners": ["urte", "aelis"],
+      "at": [365, 368],
+      "kind": "marriage",
+      "label": "Alliance",
+      "pinLabel": true,
+      "note": "Prologue · the ride along Lake Dierne [7] [2] · Guibor gives Aelis to the duke to secure his allegiance. Her older sister Beatritz has already gone to serve Rian. Aelis sees in her sister’s calling another route to power."
+    },
+    {
+      "partners": ["aelis", "bertran"],
+      "at": [567, 368],
+      "kind": "liaison",
+      "label": "Lovers",
+      "pinLabel": true,
+      "note": "Prologue · unmasking in the cottage [9] [2] · Aelis and Bertran planned the ambush. In private she declares her intention to have a child by him. Bertran begins to say what this could mean for the duchess and her father."
+    },
+    {
+      "partners": ["rinette", "blaise"],
+      "at": [861, 732],
+      "kind": "marriage",
+      "label": "Marriage pledged",
+      "pinLabel": true,
+      "note": "Webb · arranged marriage · Borowska-Szerszun, p. 175 · Walsh, p. 65 [1] [3] [4] · The settlement pairs the claimant to Gorhaut with the surviving heiress of Arbonne. Walsh describes the promise of marriage at the close. No ceremony or descendants are shown here."
     }
   ],
   "vignettes": [
     {
-      "name": "Two declarations",
-      "locator": "Janeen Webb · Post-Romantic Romance · the political fate of children",
+      "name": "The deathbed",
+      "locator": "Janeen Webb · Post-Romantic Romance · Aelis’s deathbed",
       "refs": [0],
-      "note": "Webb sets a private disclosure beside a public obligation. The same man appears in both.",
+      "note": "Aelis tells Urté that Bertran fathered the son she has just borne. The disclosure gives her husband a secret his rival cannot afford to lose.",
       "marks": [
-        { "text": "Bertran’s two roles", "at": [700, 133], "size": 34, "italic": false },
-        { "text": "Who hears the claim?", "at": [205, 155], "size": 27, "italic": true },
-        { "text": "Who protects the heir?", "at": [1194, 155], "size": 27, "italic": true },
-        { "text": "Janeen Webb on the power of naming", "at": [700, 173], "size": 23, "italic": true }
+        { "text": "Who heard?", "at": [194, 503], "size": 27, "italic": false },
+        { "text": "Aelis tells Urté who fathered", "at": [194, 541], "size": 20, "italic": true },
+        { "text": "her son. His silence keeps", "at": [194, 569], "size": 20, "italic": true },
+        { "text": "Bertran searching.", "at": [194, 597], "size": 20, "italic": true },
+        { "path": "M56 630 H332", "stroke": "trim", "weight": 1 }
       ]
     },
     {
-      "name": "The search",
-      "locator": "Janeen Webb · Post-Romantic Romance · Bertran’s search",
-      "refs": [0],
-      "note": "Urte keeps the boy’s fate to himself. Webb sees that silence as a guarantee of his own safety.",
+      "name": "The other twin",
+      "locator": "Borowska-Szerszun · Faire Ladies Re-Imagined, pp. 171, 175",
+      "refs": [2],
+      "note": "The boy whose fate Bertran seeks has a twin. The daughter survives in secret. Her later identification as Rinette brings the line of Arbonne back into the settlement after the battle.",
       "marks": [
-        { "path": "M75 650 H673 M75 658 H673", "stroke": "trim", "weight": 1 },
-        { "text": "A father named", "at": [374, 716], "size": 30, "italic": false },
-        { "text": "Aelis tells Urte who fathered her child.", "at": [374, 757], "size": 22, "italic": true },
-        { "text": "Urte can keep Bertran searching", "at": [374, 787], "size": 22, "italic": true },
-        { "text": "by saying nothing of the boy’s fate.", "at": [374, 817], "size": 22, "italic": true }
+        { "text": "Who survived?", "at": [194, 684], "size": 27, "italic": false },
+        { "text": "The child who can inherit", "at": [194, 722], "size": 20, "italic": true },
+        { "text": "Arbonne is the daughter", "at": [194, 750], "size": 20, "italic": true },
+        { "text": "hidden at birth.", "at": [194, 778], "size": 20, "italic": true }
       ]
     },
     {
-      "name": "The promise of protection",
+      "name": "The sponsors",
       "locator": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne",
       "refs": [0],
       "note": "Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert.",
       "marks": [
-        { "text": "A promise", "at": [1195, 705], "size": 27, "italic": false },
-        { "text": "Rosala’s choice binds", "at": [1195, 747], "size": 22, "italic": true },
-        { "text": "two powerful people", "at": [1195, 777], "size": 22, "italic": true },
-        { "text": "to her son’s defence.", "at": [1195, 807], "size": 22, "italic": true }
+        { "text": "Who protects Cadar?", "at": [1001, 116], "size": 21, "italic": false },
+        { "text": "Rosala binds two", "at": [1001, 148], "size": 18, "italic": true },
+        { "text": "godparents to his cause.", "at": [1001, 172], "size": 18, "italic": true }
+      ]
+    },
+    {
+      "name": "After the battle",
+      "locator": "Webb · arranged marriage · Borowska-Szerszun, p. 175 · Walsh, p. 65",
+      "refs": [0, 2, 3],
+      "note": "The settlement pairs the claimant to Gorhaut with the surviving heiress of Arbonne. Walsh describes the promise of marriage at the close. No ceremony or descendants are shown here.",
+      "marks": [
+        { "path": "M408 804 H1144", "stroke": "trim", "weight": 1 },
+        {
+          "text": "Blaise loves Ariane. Peace depends on his marriage to Rinette.",
+          "at": [864, 847],
+          "size": 23,
+          "italic": true
+        }
       ]
     }
   ]

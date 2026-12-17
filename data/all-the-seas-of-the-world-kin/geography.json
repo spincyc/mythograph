@@ -1,89 +1,612 @@
 {
   "chart": "genealogy",
-  "note": "Nadia can trace money to Sillina more easily than she can trace a family. Rafel’s memories supply his brother and his parents. The dashed ties show partnership and responsibility. The two children stay unnamed.",
-  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053"],
+  "note": "Four fathers stand above the people whose choices meet in Abeneven. Read across the dark cards from a merchant’s partnership to an audience that ends in theft. Below, the cast list supplies other kin and marriages. Matching surnames alone create no ties.",
+  "sources": [
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+    "https://sno-isle.overdrive.com/media/6510130",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter I · Nadia recalls Dhiyan, the ship’s backers and the offer in Almassar",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter I · The Kindath quarter and the father who buys passage for three",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter I · Ibn Zukar weighs Gurçu’s claims and sees the chain",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter I · The third morning in the market and the collection bowl",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The scholar’s son in Almassar and the lesson on empires",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · Keram’s accession, the audience and the dismissal of the vizier",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The autograph manuscript and the theft from Khatib",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The Diamond of the South and Ghazzali’s change of plan",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter III · The disused shop and Nadia’s judgment of Ghazzali"
+  ],
   "cartouche": [700, 44],
-  "subtitle": "What Nadia hears and what Rafel remembers",
+  "subtitle": "The families behind the crossing",
   "houses": [
     { "id": "home", "name": "Rafel’s family", "color": "#305875" },
     { "id": "ship", "name": "Silver Wake", "color": "#995339" },
-    { "id": "care", "name": "Rafel’s care", "color": "#397566" }
+    { "id": "care", "name": "Rafel’s care", "color": "#397566" },
+    { "id": "farm", "name": "Nadia’s story", "color": "#92402e" },
+    { "id": "scholar", "name": "Almassar", "color": "#3c735f" },
+    { "id": "pearl", "name": "Abeneven", "color": "#784b80" },
+    { "id": "east", "name": "Asharias", "color": "#984d4c" },
+    { "id": "book", "name": "The Prologue", "color": "#79612a" },
+    { "id": "tarouz", "name": "Tarouz", "color": "#2e6d80" },
+    { "id": "rebel", "name": "Skandir’s men", "color": "#9c6544" },
+    { "id": "vidal", "name": "Kindath", "color": "#395780" },
+    { "id": "batiara", "name": "City households", "color": "#824430" }
   ],
   "nodes": [
     {
-      "id": "parents",
-      "name": "Rafel’s parents",
-      "epithet": "In Sillina",
-      "w": 240,
-      "h": 76,
-      "size": 18,
-      "house": "home",
-      "locator": "Chapter I · units 38, 49–50",
-      "refs": [0],
-      "note": "Nadia knows where Rafel’s parents live. He remembers them taking him into exile as a child.",
-      "kind": "lineage",
-      "at": [700, 202],
-      "generation": 0
-    },
-    {
       "id": "brother",
+      "at": [130, 145],
       "name": "Younger brother",
       "epithet": "Born after the expulsion",
-      "w": 240,
-      "h": 76,
-      "size": 18,
       "house": "home",
+      "w": 169,
+      "h": 54,
+      "size": 15,
       "locator": "Chapter I · units 49–50",
       "refs": [0],
-      "note": "Rafel fixes the moment of the family’s loss by the absence of his younger brother, still to be born.",
-      "at": [246, 467],
-      "generation": 1
+      "note": "Rafel’s brother had yet to be born when their father paid for three passages across the sea."
+    },
+    {
+      "id": "parents",
+      "at": [358, 145],
+      "name": "Rafel’s parents",
+      "epithet": "Now in Sillina",
+      "house": "home",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 3],
+      "locator": "I · Sillina and passage to the Majriti",
+      "note": "His father bargains for berths and a guard. Years later Rafel can still hear his father explaining how hard life will be on the other shore.",
+      "kind": "lineage"
+    },
+    {
+      "id": "farm",
+      "at": [586, 145],
+      "name": "Nadia’s father",
+      "epithet": "Farm near Rhodias",
+      "house": "farm",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 5],
+      "locator": "I · Nadia remembers the raid during the tale of Enbilcar",
+      "note": "Corsairs kill him in front of her. She measures the power of the two Patriarchs against their failure to protect her family."
+    },
+    {
+      "id": "scholar",
+      "at": [814, 145],
+      "name": "Ghazzali’s parents",
+      "epithet": "Asharite exiles",
+      "house": "scholar",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 6, 8],
+      "locator": "II · Childhood in Almassar and the book on the divan",
+      "note": "His parents remember Esperaña. He knows only their prosperity in Almassar. His father taught him the thinkers he now lectures on, even the suspect ones.",
+      "kind": "lineage"
+    },
+    {
+      "id": "old",
+      "at": [1042, 145],
+      "name": "Keram’s father",
+      "epithet": "Death opens the reign",
+      "house": "pearl",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 7],
+      "locator": "II · Ghazzali kneels to Keram",
+      "note": "The audience brings back the story of the khalif’s accession upon his father’s death, nearly ten years earlier."
+    },
+    {
+      "id": "rivals",
+      "at": [1270, 145],
+      "name": "Keram’s brothers",
+      "epithet": "Younger rivals",
+      "house": "pearl",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 7],
+      "locator": "II · Keram’s accession",
+      "note": "Keram has his younger brothers strangled at the beginning of his reign. The scene supplies neither a count nor their names.",
+      "kind": "lineage"
+    },
+    {
+      "id": "elie",
+      "at": [130, 256],
+      "name": "Elie ben Hafai",
+      "epithet": "Helmsman",
+      "house": "ship",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · Aboard the Silver Wake and Chapter I · unit 46",
+      "refs": [0, 1],
+      "note": "Rafel’s childhood friend knows this shore better than the owner. He has the lights restored on the eastward run."
     },
     {
       "id": "rafel",
+      "at": [358, 256],
       "name": "Rafel ben Natan",
-      "epithet": "Child of the expulsion",
-      "w": 240,
-      "h": 76,
-      "size": 18,
+      "epithet": "Merchant from Esperaña",
       "house": "home",
-      "locator": "Chapter I · units 38, 49–50",
-      "refs": [0],
-      "note": "Nadia knows he sends money to Sillina. Rafel thinks of supporting his parents and two children. He leaves much of his life unexplained.",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 3, 2],
+      "locator": "I · Buying the Wake, Sillina and the memories on deck",
+      "note": "The boy carried into exile is now the ship’s principal owner. He wants to support his parents and two children before he sells. Neither Sillina nor Marsena is a settled choice.",
       "solid": true,
-      "major": true,
-      "at": [700, 467],
-      "generation": 1
+      "major": true
     },
     {
       "id": "nadia",
+      "at": [586, 256],
       "name": "Nadia",
-      "epithet": "A stake in the ship",
-      "w": 240,
-      "h": 76,
-      "size": 18,
+      "epithet": "Guard and part owner",
+      "house": "farm",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 2, 5, 10],
+      "locator": "Principal Characters · Aboard the Silver Wake, I · The square, III · The shop",
+      "note": "Her service as Dhiyan’s guard was compulsory. Rafel hid her aboard, then recognized her abilities in the division of profits. She judges Ghazzali by the obligations of a partner.",
+      "solid": true,
+      "major": true,
+      "aliases": ["Nadia bint Dhiyan", "Enbilcar"]
+    },
+    {
+      "id": "ghazzali",
+      "at": [814, 256],
+      "name": "Ghazzali al-Siyab",
+      "epithet": "Scholar’s son",
+      "house": "scholar",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 6, 10],
+      "locator": "II · The courtyard classes, III · Return from the palace",
+      "note": "He learned the tales in the market at home. His scholarship came from his father. His undoing is the belief that he can change an agreement alone.",
+      "solid": true,
+      "major": true
+    },
+    {
+      "id": "keram",
+      "at": [1042, 256],
+      "name": "Keram al-Faradi",
+      "epithet": "Khalif of Abeneven",
+      "house": "pearl",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 7, 8],
+      "locator": "II · The private audience",
+      "note": "The khalif who secured sole rule at his accession now sends every attendant out. He has had the original Prologue stolen for himself.",
+      "solid": true,
+      "major": true
+    },
+    {
+      "id": "nisim",
+      "at": [1270, 256],
+      "name": "Nisim ibn Zukar",
+      "epithet": "Vizier of Abeneven",
+      "house": "pearl",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 4, 7],
+      "locator": "I · Imagined dispatch, II · The three glasses",
+      "note": "Keram overrules his vizier’s attempt to stay. Ibn Zukar imagines rivals proposing a new ruler and a new vizier to the very sovereign he hopes to impress."
+    },
+    {
+      "id": "backers",
+      "at": [130, 367],
+      "name": "First backers",
+      "epithet": "Khalif and merchants",
       "house": "ship",
-      "locator": "Chapter I · units 24–25, 34–35, 38",
-      "refs": [0],
-      "note": "She trusts Rafel with her money. After three years she owns almost a quarter of the Silver Wake, yet she cannot say whether he is married.",
-      "at": [1154, 467],
-      "generation": 1
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 2],
+      "locator": "I · Nadia reckons her share",
+      "note": "Almassar’s khalif and older Kindath merchants financed the ship. Rafel bought them out. The khalif still licenses raids and takes a share of the proceeds.",
+      "kind": "lineage"
     },
     {
       "id": "children",
+      "at": [358, 367],
       "name": "Two children",
       "epithet": "In Rafel’s care",
-      "w": 240,
-      "h": 76,
-      "size": 18,
       "house": "care",
+      "w": 169,
+      "h": 54,
+      "size": 15,
       "locator": "Chapter I · units 49–50",
       "refs": [0],
-      "note": "Rafel counts two children among the people he wants to provide for. He gives neither their names nor their parentage.",
+      "note": "Rafel counts two children among those he supports. His recollection leaves both their names and their parentage open.",
       "kind": "lineage",
-      "major": true,
-      "at": [700, 782],
-      "generation": 2
+      "major": true
+    },
+    {
+      "id": "dhiyan",
+      "at": [586, 367],
+      "name": "Dhiyan ibn Anash",
+      "epithet": "Former enslaver",
+      "house": "farm",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 2, 10],
+      "locator": "I · Nadia’s escape, III · Guard training recalled",
+      "note": "He bought her, taught her letters and numbers and had her trained to protect him. The name bint Dhiyan can mislead anyone looking for her father."
+    },
+    {
+      "id": "employers",
+      "at": [814, 367],
+      "name": "Two patrons",
+      "epithet": "The commission",
+      "house": "scholar",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 2, 6],
+      "locator": "I · Evening in Almassar, II · Three trials",
+      "note": "Agents of the men who approach the partners have put Ghazzali through a succession of tasks. They leave payment in the partners’ hands.",
+      "kind": "lineage"
+    },
+    {
+      "id": "prologue",
+      "at": [1042, 367],
+      "name": "The Prologue",
+      "epithet": "Autograph manuscript",
+      "house": "book",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 8, 9],
+      "locator": "II · The inscription and the theft in the audience room",
+      "note": "Ghazzali recognizes the author’s handwriting. Along with the diamond he takes the book. One thought before calling the vizier is of his father holding it.",
+      "kind": "artifact"
+    },
+    {
+      "id": "gurcu",
+      "at": [1270, 367],
+      "name": "Gurçu",
+      "epithet": "Khalif in Asharias",
+      "house": "east",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 4],
+      "locator": "I · Ibn Zukar weighs the title of khalif",
+      "note": "Some western governors owe their offices to the conqueror of Sarantium. Keram rules independently. His vizier privately reserves the higher title for Gurçu."
+    },
+    {
+      "id": "udad",
+      "at": [814, 479],
+      "name": "Ibn Udad",
+      "epithet": "Exiled author",
+      "house": "book",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 8],
+      "locator": "II · The inscription",
+      "note": "Two centuries earlier, in exile in the east, this Majriti scholar completed his account of the rise and fall of states."
+    },
+    {
+      "id": "khatib",
+      "at": [1042, 479],
+      "name": "Khalif of Khatib",
+      "epithet": "First dedication",
+      "house": "book",
+      "w": 169,
+      "h": 54,
+      "size": 15,
+      "refs": [1, 8],
+      "locator": "II · Keram identifies the manuscript",
+      "note": "The author inscribed the book for this ruler. Keram says he ordered the theft from the palace library three years ago."
+    },
+    {
+      "id": "zariq",
+      "at": [123, 639],
+      "name": "Zariq ibn Tihon",
+      "epithet": "Khalif of Tarouz",
+      "house": "tarouz",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Tarouz",
+      "refs": [1],
+      "note": "Two brothers share both the rule of Tarouz and a reputation as corsairs."
+    },
+    {
+      "id": "ziyar",
+      "at": [293, 639],
+      "name": "Ziyar ibn Tihon",
+      "epithet": "Khalif of Tarouz",
+      "house": "tarouz",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Tarouz",
+      "refs": [1],
+      "note": "Two brothers share both the rule of Tarouz and a reputation as corsairs."
+    },
+    {
+      "id": "farai",
+      "at": [123, 735],
+      "name": "Farai Alfasi",
+      "epithet": "Sea commander",
+      "house": "tarouz",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Tarouz",
+      "refs": [1],
+      "note": "Ayaash is the son of the most powerful sea commander serving the two khalifs."
+    },
+    {
+      "id": "ayaash",
+      "at": [293, 735],
+      "name": "Ayaash",
+      "epithet": "Young son",
+      "house": "tarouz",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Tarouz",
+      "refs": [1],
+      "note": "Ayaash is the son of the most powerful sea commander serving the two khalifs."
+    },
+    {
+      "id": "itanios",
+      "at": [123, 831],
+      "name": "Itanios",
+      "epithet": "Fights for Skandir",
+      "house": "rebel",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · Others",
+      "refs": [1],
+      "note": "The brothers fight for Ban Rasca Tripon, the rebel called Skandir."
+    },
+    {
+      "id": "ilija",
+      "at": [293, 831],
+      "name": "Ilija",
+      "epithet": "Fights for Skandir",
+      "house": "rebel",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · Others",
+      "refs": [1],
+      "note": "The brothers fight for Ban Rasca Tripon, the rebel called Skandir."
+    },
+    {
+      "id": "raina",
+      "at": [451, 639],
+      "name": "Raina Vidal",
+      "epithet": "Widow",
+      "house": "vidal",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Sorenica",
+      "refs": [1],
+      "note": "Raina, known as the queen of the Kindath, survives her husband Ellias."
+    },
+    {
+      "id": "ellias",
+      "at": [621, 639],
+      "name": "Ellias Vidal",
+      "epithet": "Deceased",
+      "house": "vidal",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Sorenica",
+      "refs": [1],
+      "note": "Raina, known as the queen of the Kindath, survives her husband Ellias."
+    },
+    {
+      "id": "tamir",
+      "at": [451, 735],
+      "name": "Tamir",
+      "epithet": "Sister-in-law",
+      "house": "vidal",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Sorenica",
+      "refs": [1],
+      "note": "The list names Tamir as Raina’s sister-in-law without identifying the intermediate relative."
+    },
+    {
+      "id": "gaelle",
+      "at": [451, 831],
+      "name": "Gaelle",
+      "epithet": "Kindath of Marsena",
+      "house": "vidal",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Ferrieres",
+      "refs": [1],
+      "note": "Gaelle lives in the port Rafel considers for retirement. The list identifies Isacar as her brother."
+    },
+    {
+      "id": "isacar",
+      "at": [621, 831],
+      "name": "Isacar",
+      "epithet": "Brother",
+      "house": "vidal",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Ferrieres",
+      "refs": [1],
+      "note": "Gaelle lives in the port Rafel considers for retirement. The list identifies Isacar as her brother."
+    },
+    {
+      "id": "carlo",
+      "at": [779, 639],
+      "name": "Carlo Serrana",
+      "epithet": "Horse breeder",
+      "house": "batiara",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Bischio",
+      "refs": [1],
+      "note": "Anni is married to Carlo. The list describes Strani and Aura as his children."
+    },
+    {
+      "id": "anni",
+      "at": [949, 639],
+      "name": "Anni",
+      "epithet": "Wife",
+      "house": "batiara",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Bischio",
+      "refs": [1],
+      "note": "Anni is married to Carlo. The list describes Strani and Aura as his children."
+    },
+    {
+      "id": "strani",
+      "at": [779, 735],
+      "name": "Strani",
+      "epithet": "Carlo’s child",
+      "house": "batiara",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Bischio",
+      "refs": [1],
+      "note": "Both are children of Carlo Serrana. The entry supplies neither ages nor birth order."
+    },
+    {
+      "id": "aura",
+      "at": [949, 735],
+      "name": "Aura",
+      "epithet": "Carlo’s child",
+      "house": "batiara",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Bischio",
+      "refs": [1],
+      "note": "Both are children of Carlo Serrana. The entry supplies neither ages nor birth order."
+    },
+    {
+      "id": "branco",
+      "at": [779, 831],
+      "name": "Branco Ciotto",
+      "epithet": "Council of Twelve",
+      "house": "batiara",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Seressa",
+      "refs": [1],
+      "note": "The list leaves the degree of Tazio’s relationship to Ciotto unspecified."
+    },
+    {
+      "id": "tazio",
+      "at": [949, 831],
+      "name": "Tazio",
+      "epithet": "Relative",
+      "house": "batiara",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Seressa",
+      "refs": [1],
+      "note": "The list leaves the degree of Tazio’s relationship to Ciotto unspecified."
+    },
+    {
+      "id": "folco",
+      "at": [1107, 639],
+      "name": "Folco d’Acorsi",
+      "epithet": "Mercenary lord",
+      "house": "batiara",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Sorenica",
+      "refs": [1],
+      "note": "Folco Cino d’Acorsi appears in Sorenica while his wife Caterina is in Acorsi."
+    },
+    {
+      "id": "caterina",
+      "at": [1277, 639],
+      "name": "Caterina Ripoli",
+      "epithet": "In Acorsi",
+      "house": "batiara",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Sorenica",
+      "refs": [1],
+      "note": "Folco Cino d’Acorsi appears in Sorenica while his wife Caterina is in Acorsi."
+    },
+    {
+      "id": "arimanno",
+      "at": [1107, 735],
+      "name": "Arimanno Ripoli",
+      "epithet": "Duke of Macera",
+      "house": "batiara",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Macera",
+      "refs": [1],
+      "note": "The duke’s wife is Corinna. The list supplies no degree of kinship to Caterina."
+    },
+    {
+      "id": "corinna",
+      "at": [1277, 735],
+      "name": "Corinna",
+      "epithet": "Wife",
+      "house": "batiara",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Macera",
+      "refs": [1],
+      "note": "The duke’s wife is Corinna. The list supplies no degree of kinship to Caterina."
+    },
+    {
+      "id": "piero",
+      "at": [1107, 831],
+      "name": "Piero Sardi",
+      "epithet": "Banker in Firenta",
+      "house": "batiara",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Firenta",
+      "refs": [1],
+      "note": "The two sons belong to the banker who leads Firenta. The cast list gives no succession order."
+    },
+    {
+      "id": "sons",
+      "at": [1277, 831],
+      "name": "Versano & Antenami",
+      "epithet": "Piero’s sons",
+      "house": "batiara",
+      "w": 129,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Firenta",
+      "refs": [1],
+      "note": "The two sons belong to the banker who leads Firenta. The cast list gives no succession order.",
+      "kind": "lineage"
     }
   ],
   "edges": [
@@ -93,7 +616,16 @@
       "kind": "parent",
       "label": "Son",
       "pinLabel": true,
-      "note": "Chapter I · units 49–50 · Rafel was a child old enough to remember the loss of home."
+      "note": "I · On deck Rafel remembers the expulsion."
+    },
+    {
+      "from": "parents",
+      "to": "brother",
+      "kind": "parent",
+      "label": "Son",
+      "pinLabel": true,
+      "note": "I · The younger boy was born later.",
+      "curve": 0
     },
     {
       "from": "brother",
@@ -101,15 +633,23 @@
       "kind": "kin",
       "label": "Brothers",
       "pinLabel": true,
-      "note": "Chapter I · units 49–50 · Only Rafel had been born when the family fled."
+      "note": "I · Only the elder brother remembers the crossing."
     },
     {
-      "from": "rafel",
-      "to": "nadia",
+      "from": "elie",
+      "to": "rafel",
       "kind": "bond",
-      "label": "Partners",
+      "label": "Friends",
       "pinLabel": true,
-      "note": "Chapter I · units 24–25, 34–35 · She has a growing stake in the ship and its earnings."
+      "note": "Principal Characters · Aboard the Silver Wake."
+    },
+    {
+      "from": "backers",
+      "to": "rafel",
+      "kind": "bond",
+      "label": "Finance",
+      "pinLabel": true,
+      "note": "I · The owners who advanced the stake have been paid off."
     },
     {
       "from": "rafel",
@@ -117,100 +657,348 @@
       "kind": "bond",
       "label": "Cares for",
       "pinLabel": true,
-      "note": "Chapter I · units 49–50 · Rafel counts two children in his care."
+      "note": "I · The two dependants in his thoughts on deck."
+    },
+    {
+      "from": "rafel",
+      "to": "nadia",
+      "kind": "bond",
+      "label": "Partners",
+      "pinLabel": true,
+      "note": "I · Her stake has grown to just under a quarter in three years."
+    },
+    {
+      "from": "farm",
+      "to": "nadia",
+      "kind": "parent",
+      "label": "Daughter",
+      "pinLabel": true,
+      "note": "I · She sees him killed in the raid."
+    },
+    {
+      "from": "dhiyan",
+      "to": "nadia",
+      "kind": "bond",
+      "label": "Enslaves",
+      "pinLabel": true,
+      "note": "I and III · She kills her former owner before joining the ship."
+    },
+    {
+      "from": "nadia",
+      "to": "ghazzali",
+      "kind": "bond",
+      "label": "Kills",
+      "pinLabel": true,
+      "note": "III · Nadia kills him after he admits changing the plan."
+    },
+    {
+      "from": "scholar",
+      "to": "ghazzali",
+      "kind": "parent",
+      "label": "Son",
+      "pinLabel": true,
+      "note": "II · His father’s scholarship gives him access to court."
+    },
+    {
+      "from": "employers",
+      "to": "ghazzali",
+      "kind": "bond",
+      "label": "Hire",
+      "pinLabel": true,
+      "note": "II · The commission follows a series of tests."
+    },
+    {
+      "from": "old",
+      "to": "keram",
+      "kind": "parent",
+      "label": "Heir",
+      "pinLabel": true,
+      "note": "II · Keram succeeds his father."
+    },
+    {
+      "from": "keram",
+      "to": "rivals",
+      "kind": "kin",
+      "label": "Kills",
+      "pinLabel": true,
+      "note": "II · He orders the deaths of his younger brothers."
+    },
+    {
+      "from": "keram",
+      "to": "nisim",
+      "kind": "bond",
+      "label": "Vizier",
+      "pinLabel": true,
+      "note": "II · Keram dismisses him from the audience."
+    },
+    {
+      "from": "nisim",
+      "to": "gurcu",
+      "kind": "bond",
+      "label": "Aspires",
+      "pinLabel": true,
+      "note": "I · The vizier longs for the conqueror’s favour.",
+      "certainty": "inferred"
+    },
+    {
+      "from": "ghazzali",
+      "to": "keram",
+      "kind": "bond",
+      "label": "Robs",
+      "pinLabel": true,
+      "note": "II · The guest leaves his host breathing and takes two treasures."
+    },
+    {
+      "from": "keram",
+      "to": "prologue",
+      "kind": "bond",
+      "label": "Steals",
+      "pinLabel": true,
+      "note": "II · Keram ordered the earlier theft."
+    },
+    {
+      "from": "udad",
+      "to": "prologue",
+      "kind": "bond",
+      "label": "Writes",
+      "pinLabel": true,
+      "note": "II · The book bears its author’s hand."
+    },
+    {
+      "from": "prologue",
+      "to": "khatib",
+      "kind": "bond",
+      "label": "Inscribed",
+      "pinLabel": true,
+      "note": "II · The first copy bears a dedication to Khatib’s ruler."
+    },
+    {
+      "from": "zariq",
+      "to": "ziyar",
+      "kind": "kin",
+      "label": "Kin",
+      "pinLabel": false,
+      "note": "Principal Characters · In Tarouz · Two brothers share both the rule of Tarouz and a reputation as corsairs.",
+      "curve": 0
+    },
+    {
+      "from": "farai",
+      "to": "ayaash",
+      "kind": "parent",
+      "label": "Child",
+      "pinLabel": false,
+      "note": "Principal Characters · In Tarouz · Ayaash is the son of the most powerful sea commander serving the two khalifs.",
+      "curve": 0
+    },
+    {
+      "from": "zariq",
+      "to": "farai",
+      "kind": "bond",
+      "label": "Commands",
+      "pinLabel": false,
+      "note": "Principal Characters · In Tarouz, Farai serves the brothers."
+    },
+    {
+      "from": "ziyar",
+      "to": "farai",
+      "kind": "bond",
+      "label": "Commands",
+      "pinLabel": false,
+      "note": "Principal Characters · In Tarouz, Farai serves the brothers."
+    },
+    {
+      "from": "itanios",
+      "to": "ilija",
+      "kind": "kin",
+      "label": "Kin",
+      "pinLabel": false,
+      "note": "Principal Characters · Others · The brothers fight for Ban Rasca Tripon, the rebel called Skandir.",
+      "curve": 0
+    },
+    {
+      "from": "raina",
+      "to": "tamir",
+      "kind": "kin",
+      "label": "In-laws",
+      "pinLabel": true,
+      "note": "Principal Characters · In Sorenica, the two women are sisters-in-law."
+    },
+    {
+      "from": "gaelle",
+      "to": "isacar",
+      "kind": "kin",
+      "label": "Kin",
+      "pinLabel": false,
+      "note": "Principal Characters · In Ferrieres · Gaelle lives in the port Rafel considers for retirement. The list identifies Isacar as her brother.",
+      "curve": 0
+    },
+    {
+      "from": "strani",
+      "to": "aura",
+      "kind": "kin",
+      "label": "Kin",
+      "pinLabel": false,
+      "note": "Principal Characters · In Bischio · Both are children of Carlo Serrana. The entry supplies neither ages nor birth order.",
+      "curve": 0
+    },
+    {
+      "from": "carlo",
+      "to": "strani",
+      "kind": "parent",
+      "label": "Child",
+      "pinLabel": false,
+      "note": "Principal Characters · In Bischio, Carlo’s two children.",
+      "curve": 0
+    },
+    {
+      "from": "carlo",
+      "to": "aura",
+      "kind": "parent",
+      "label": "Child",
+      "pinLabel": false,
+      "note": "Principal Characters · In Bischio, Carlo’s two children.",
+      "curve": 0
+    },
+    {
+      "from": "branco",
+      "to": "tazio",
+      "kind": "kin",
+      "label": "Kin",
+      "pinLabel": false,
+      "note": "Principal Characters · In Seressa · The list leaves the degree of Tazio’s relationship to Ciotto unspecified.",
+      "curve": 0
+    },
+    {
+      "from": "piero",
+      "to": "sons",
+      "kind": "parent",
+      "label": "Child",
+      "pinLabel": false,
+      "note": "Principal Characters · In Firenta · The two sons belong to the banker who leads Firenta. The cast list gives no succession order.",
+      "curve": 0
     }
   ],
-  "unions": [],
+  "unions": [
+    {
+      "partners": ["raina", "ellias"],
+      "at": [536, 639],
+      "kind": "marriage",
+      "note": "Principal Characters · In Sorenica · Raina, known as the queen of the Kindath, survives her husband Ellias."
+    },
+    {
+      "partners": ["carlo", "anni"],
+      "at": [864, 639],
+      "kind": "marriage",
+      "note": "Principal Characters · In Bischio · Anni is married to Carlo. The list describes Strani and Aura as his children."
+    },
+    {
+      "partners": ["folco", "caterina"],
+      "at": [1192, 639],
+      "kind": "marriage",
+      "note": "Principal Characters · In Sorenica · Folco Cino d’Acorsi appears in Sorenica while his wife Caterina is in Acorsi."
+    },
+    {
+      "partners": ["arimanno", "corinna"],
+      "at": [1192, 735],
+      "kind": "marriage",
+      "note": "Principal Characters · In Macera · The duke’s wife is Corinna. The list supplies no degree of kinship to Caterina."
+    }
+  ],
   "bands": [
-    { "id": "known", "left": 40, "right": 1360, "top": 106, "bottom": 542, "label": "Family and trade" },
-    { "id": "support", "left": 40, "right": 867, "top": 619, "bottom": 882, "label": "Responsibility" },
-    { "id": "report", "left": 909, "right": 1360, "top": 619, "bottom": 882, "label": "Hearsay" }
+    { "id": "known", "left": 30, "right": 1370, "top": 88, "bottom": 415, "label": "Four households and a ship" },
+    { "id": "support", "left": 30, "right": 458, "top": 424, "bottom": 540, "label": "Responsibility" },
+    { "id": "report", "left": 467, "right": 703, "top": 424, "bottom": 540, "label": "Hearsay" },
+    {
+      "id": "cast",
+      "left": 30,
+      "right": 1370,
+      "top": 567,
+      "bottom": 886,
+      "label": "Other households and alliances · Principal Characters"
+    }
   ],
   "vignettes": [
     {
       "name": "Into exile",
       "locator": "Chapter I · units 49–50",
       "refs": [0],
-      "note": "The silhouettes stand for Rafel and his parents when they had to leave home.",
+      "note": "Only one of the brothers was alive at the time of the crossing.",
       "marks": [
         {
-          "path": "M179.1 178.4 L171.9 172.3 L174 162.1 L184.2 162.1 L186.2 172.3 L179.1 178.4 L177 188.6 L162.7 192.7 L156.6 205.9 L162.7 192.7 L169.9 190.6 L170.9 219.2 L168.9 234.5 L154.6 255.9 L168.9 234.5 L176 219.2 L188.2 232.5 L193.3 260 L188.2 232.5 L181.1 219.2 L184.2 190.6 L189.3 191.7 L199.5 201.9 L189.3 191.7 L177 188.6",
+          "path": "M96.4 463.2 L93.2 460.4 L94.1 455.8 L98.7 455.8 L99.6 460.4 L96.4 463.2 L95.5 467.8 L89 469.6 L86.3 475.6 L89 469.6 L92.2 468.7 L92.7 481.6 L91.8 488.5 L85.3 498.2 L91.8 488.5 L95 481.6 L100.5 487.6 L102.8 500 L100.5 487.6 L97.3 481.6 L98.7 468.7 L101 469.2 L105.6 473.8 L101 469.2 L95.5 467.8",
           "stroke": "pen",
-          "weight": 11.22
+          "weight": 5.06
         },
         {
-          "path": "M248.8 212 L244.6 208.4 L245.8 202.4 L251.8 202.4 L253 208.4 L248.8 212 L247.6 218 L239.2 220.4 L235.6 228.2 L239.2 220.4 L243.4 219.2 L244 236 L242.8 245 L234.4 257.6 L242.8 245 L247 236 L254.2 243.8 L257.2 260 L254.2 243.8 L250 236 L251.8 219.2 L254.8 219.8 L260.8 225.8 L254.8 219.8 L247.6 218",
+          "path": "M136 472.8 L133.6 470.8 L134.3 467.4 L137.7 467.4 L138.4 470.8 L136 472.8 L135.3 476.2 L130.6 477.6 L128.5 482 L130.6 477.6 L133 476.9 L133.3 486.4 L132.6 491.5 L127.9 498.6 L132.6 491.5 L135 486.4 L139.1 490.8 L140.8 500 L139.1 490.8 L136.7 486.4 L137.7 476.9 L139.4 477.2 L142.8 480.6 L139.4 477.2 L135.3 476.2",
           "stroke": "trim",
-          "weight": 6.6
+          "weight": 3.74
         },
         {
-          "path": "M319.1 178.4 L311.9 172.3 L314 162.1 L324.2 162.1 L326.2 172.3 L319.1 178.4 L317 188.6 L302.7 192.7 L296.6 205.9 L302.7 192.7 L309.9 190.6 L310.9 219.2 L308.9 234.5 L294.6 255.9 L308.9 234.5 L316 219.2 L328.2 232.5 L333.3 260 L328.2 232.5 L321.1 219.2 L324.2 190.6 L329.3 191.7 L339.5 201.9 L329.3 191.7 L317 188.6",
+          "path": "M173.4 463.2 L170.2 460.4 L171.1 455.8 L175.7 455.8 L176.6 460.4 L173.4 463.2 L172.5 467.8 L166 469.6 L163.3 475.6 L166 469.6 L169.2 468.7 L169.7 481.6 L168.8 488.5 L162.3 498.2 L168.8 488.5 L172 481.6 L177.5 487.6 L179.8 500 L177.5 487.6 L174.3 481.6 L175.7 468.7 L178 469.2 L182.6 473.8 L178 469.2 L172.5 467.8",
           "stroke": "pen",
-          "weight": 11.22
+          "weight": 5.06
         },
-        { "at": [246, 314], "text": "One child in exile", "size": 26, "italic": false },
-        { "at": [246, 348], "text": "His brother is still to come.", "size": 20, "italic": true }
-      ]
-    },
-    {
-      "name": "Payments",
-      "locator": "Chapter I · units 30–31, 38",
-      "refs": [0],
-      "note": "Nadia knows money goes to Sillina. She cannot account for all the people in Rafel’s private life.",
-      "marks": [
-        { "at": [1154, 173], "text": "Money goes to Sillina", "size": 26, "italic": false },
-        { "at": [1154, 219], "text": "Nadia knows where his parents live.", "size": 20, "italic": true },
-        { "at": [1154, 253], "text": "Is he married? She cannot say.", "size": 20, "italic": true }
+        { "at": [132, 523], "text": "Three in exile", "size": 16, "italic": false }
       ]
     },
     {
       "name": "Rafel’s count",
       "locator": "Chapter I · units 49–50",
       "refs": [0],
-      "note": "Responsibility is all he confirms about the two children.",
+      "note": "Responsibility alone is certain.",
       "marks": [
         {
-          "path": "M234 686 L233.6 690.4 L232.4 694.7 L230.4 698.6 L227.7 702.2 L224.5 705.2 L220.7 707.5 L216.6 709.1 L212.2 709.9 L207.8 709.9 L203.4 709.1 L199.3 707.5 L195.5 705.2 L192.3 702.2 L189.6 698.6 L187.6 694.7 L186.4 690.4 L186 686 L186.4 681.6 L187.6 677.3 L189.6 673.4 L192.3 669.8 L195.5 666.8 L199.3 664.5 L203.4 662.9 L207.8 662.1 L212.2 662.1 L216.6 662.9 L220.7 664.5 L224.5 666.8 L227.7 669.8 L230.4 673.4 L232.4 677.3 L233.6 681.6 Z",
+          "path": "M346 465 L345.6 468.1 L344.4 471 L342.5 473.5 L340 475.4 L337.1 476.6 L334 477 L330.9 476.6 L328 475.4 L325.5 473.5 L323.6 471 L322.4 468.1 L322 465 L322.4 461.9 L323.6 459 L325.5 456.5 L328 454.6 L330.9 453.4 L334 453 L337.1 453.4 L340 454.6 L342.5 456.5 L344.4 459 L345.6 461.9 Z",
           "stroke": "trim",
-          "weight": 2.5,
+          "weight": 2,
           "fill": "trim"
         },
         {
-          "path": "M306 686 L305.6 690.4 L304.4 694.7 L302.4 698.6 L299.7 702.2 L296.5 705.2 L292.7 707.5 L288.6 709.1 L284.2 709.9 L279.8 709.9 L275.4 709.1 L271.3 707.5 L267.5 705.2 L264.3 702.2 L261.6 698.6 L259.6 694.7 L258.4 690.4 L258 686 L258.4 681.6 L259.6 677.3 L261.6 673.4 L264.3 669.8 L267.5 666.8 L271.3 664.5 L275.4 662.9 L279.8 662.1 L284.2 662.1 L288.6 662.9 L292.7 664.5 L296.5 666.8 L299.7 669.8 L302.4 673.4 L304.4 677.3 L305.6 681.6 Z",
+          "path": "M387 465 L386.6 468.1 L385.4 471 L383.5 473.5 L381 475.4 L378.1 476.6 L375 477 L371.9 476.6 L369 475.4 L366.5 473.5 L364.6 471 L363.4 468.1 L363 465 L363.4 461.9 L364.6 459 L366.5 456.5 L369 454.6 L371.9 453.4 L375 453 L378.1 453.4 L381 454.6 L383.5 456.5 L385.4 459 L386.6 461.9 Z",
           "stroke": "trim",
-          "weight": 2.5,
+          "weight": 2,
           "fill": "trim"
         },
-        { "at": [246, 763], "text": "Two in his care", "size": 26, "italic": false },
-        { "at": [246, 804], "text": "He leaves their kinship open.", "size": 20, "italic": true }
+        { "at": [355, 510], "text": "Two in his care", "size": 16, "italic": false }
       ]
     },
     {
       "name": "What Nadia hears",
       "locator": "Chapter I · unit 38",
       "refs": [0],
-      "note": "All the claims about sons come by hearsay, including the count of two.",
+      "note": "Even the smaller count is hearsay.",
       "marks": [
         {
-          "path": "M1112 686 L1111.6 690.4 L1110.4 694.7 L1108.4 698.6 L1105.7 702.2 L1102.5 705.2 L1098.7 707.5 L1094.6 709.1 L1090.2 709.9 L1085.8 709.9 L1081.4 709.1 L1077.3 707.5 L1073.5 705.2 L1070.3 702.2 L1067.6 698.6 L1065.6 694.7 L1064.4 690.4 L1064 686 L1064.4 681.6 L1065.6 677.3 L1067.6 673.4 L1070.3 669.8 L1073.5 666.8 L1077.3 664.5 L1081.4 662.9 L1085.8 662.1 L1090.2 662.1 L1094.6 662.9 L1098.7 664.5 L1102.5 666.8 L1105.7 669.8 L1108.4 673.4 L1110.4 677.3 L1111.6 681.6 Z",
+          "path": "M557 465 L556.6 468.1 L555.4 471 L553.5 473.5 L551 475.4 L548.1 476.6 L545 477 L541.9 476.6 L539 475.4 L536.5 473.5 L534.6 471 L533.4 468.1 L533 465 L533.4 461.9 L534.6 459 L536.5 456.5 L539 454.6 L541.9 453.4 L545 453 L548.1 453.4 L551 454.6 L553.5 456.5 L555.4 459 L556.6 461.9 Z",
           "stroke": "trim",
-          "weight": 2.5,
-          "dash": [6, 6]
+          "weight": 2,
+          "dash": [4, 4]
         },
         {
-          "path": "M1184 686 L1183.6 690.4 L1182.4 694.7 L1180.4 698.6 L1177.7 702.2 L1174.5 705.2 L1170.7 707.5 L1166.6 709.1 L1162.2 709.9 L1157.8 709.9 L1153.4 709.1 L1149.3 707.5 L1145.5 705.2 L1142.3 702.2 L1139.6 698.6 L1137.6 694.7 L1136.4 690.4 L1136 686 L1136.4 681.6 L1137.6 677.3 L1139.6 673.4 L1142.3 669.8 L1145.5 666.8 L1149.3 664.5 L1153.4 662.9 L1157.8 662.1 L1162.2 662.1 L1166.6 662.9 L1170.7 664.5 L1174.5 666.8 L1177.7 669.8 L1180.4 673.4 L1182.4 677.3 L1183.6 681.6 Z",
+          "path": "M597 465 L596.6 468.1 L595.4 471 L593.5 473.5 L591 475.4 L588.1 476.6 L585 477 L581.9 476.6 L579 475.4 L576.5 473.5 L574.6 471 L573.4 468.1 L573 465 L573.4 461.9 L574.6 459 L576.5 456.5 L579 454.6 L581.9 453.4 L585 453 L588.1 453.4 L591 454.6 L593.5 456.5 L595.4 459 L596.6 461.9 Z",
           "stroke": "trim",
-          "weight": 2.5,
-          "dash": [6, 6]
+          "weight": 2,
+          "dash": [4, 4]
         },
         {
-          "path": "M1256 686 L1255.6 690.4 L1254.4 694.7 L1252.4 698.6 L1249.7 702.2 L1246.5 705.2 L1242.7 707.5 L1238.6 709.1 L1234.2 709.9 L1229.8 709.9 L1225.4 709.1 L1221.3 707.5 L1217.5 705.2 L1214.3 702.2 L1211.6 698.6 L1209.6 694.7 L1208.4 690.4 L1208 686 L1208.4 681.6 L1209.6 677.3 L1211.6 673.4 L1214.3 669.8 L1217.5 666.8 L1221.3 664.5 L1225.4 662.9 L1229.8 662.1 L1234.2 662.1 L1238.6 662.9 L1242.7 664.5 L1246.5 666.8 L1249.7 669.8 L1252.4 673.4 L1254.4 677.3 L1255.6 681.6 Z",
+          "path": "M637 465 L636.6 468.1 L635.4 471 L633.5 473.5 L631 475.4 L628.1 476.6 L625 477 L621.9 476.6 L619 475.4 L616.5 473.5 L614.6 471 L613.4 468.1 L613 465 L613.4 461.9 L614.6 459 L616.5 456.5 L619 454.6 L621.9 453.4 L625 453 L628.1 453.4 L631 454.6 L633.5 456.5 L635.4 459 L636.6 461.9 Z",
           "stroke": "trim",
-          "weight": 2.5,
-          "dash": [6, 6]
+          "weight": 2,
+          "dash": [4, 4]
         },
-        { "at": [1160, 763], "text": "Two sons? Three?", "size": 26, "italic": false },
-        { "at": [1160, 804], "text": "Nadia has heard both counts.", "size": 20, "italic": true }
+        { "at": [586, 510], "text": "Two sons? Three?", "size": 16, "italic": false }
+      ]
+    },
+    {
+      "name": "Payments",
+      "locator": "Chapter I · units 30–31, 38",
+      "refs": [0],
+      "note": "Nadia can trace payments to Sillina more easily than she can trace a family.",
+      "marks": [
+        { "at": [1269, 466], "text": "Money to Sillina", "size": 17, "italic": false },
+        { "at": [1269, 494], "text": "Is he married?", "size": 15, "italic": true },
+        { "at": [1269, 514], "text": "Nadia cannot say.", "size": 15, "italic": true }
       ]
     }
   ]

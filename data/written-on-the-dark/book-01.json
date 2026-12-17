@@ -1,12 +1,16 @@
 {
   "title": "Written on the Dark",
-  "limits": "The publisher’s Chapter I excerpt. The Mule belongs to the earlier evening. The sample leaves Silvy’s address uncertain and gives Thierry no encounter with wolves.",
+  "limits": "Chapters I–II. Lines trace selected movements within a scene. Breaks include sightlines, instructions and changes of scene. The wolf tracks illustrate a report. Thierry never meets the wolves here.",
   "routes": [
     {
       "name": "Thierry Villar",
       "major": true,
-      "stops": ["Silvy’s room", "Stairs", "The Lamb"],
-      "refs": [0],
+      "note": "The poet goes downstairs, faces the mounted men and rides into the inquiry. The double rule marks the cut from his room to the street.",
+      "stops": [
+        "Silvy’s room", "Stairs", "The Lamb", "Mounting place", "Towards the river", "Old Bridge",
+        "Street of the Linenmakers"
+      ],
+      "refs": [0, 1, 2, 3, 4, 5],
       "visits": [
         {
           "id": "villar/room",
@@ -35,34 +39,337 @@
             { "label": "Hear the laugh", "hash": "#written-on-the-dark-score?item=laugh" },
             { "label": "Follow the reply", "hash": "#written-on-the-dark-timeline?event=admission" }
           ]
+        },
+        {
+          "id": "villar/horse",
+          "place": "Mounting place",
+          "label": "A choice under threat",
+          "refs": [1, 2],
+          "locator": "Chapter I · the ultimatum and the view from above, p. 11",
+          "note": "De Vaux offers a horse or arrest. Silvy sees someone help Thierry mount. She has never seen him ride before."
+        },
+        {
+          "id": "villar/ride",
+          "place": "Towards the river",
+          "label": "On horseback",
+          "refs": [3, 2],
+          "locator": "Chapter I · Silvy at the window · Chapter II · p. 15",
+          "note": "The party passes out of Silvy’s view. From the saddle, Thierry finds that he can stay on his gentle horse at this pace."
+        },
+        {
+          "id": "villar/bridge",
+          "place": "Old Bridge",
+          "label": "A name at last",
+          "refs": [2, 4],
+          "locator": "Chapter II · pp. 17–18",
+          "note": "Thierry presses the provost to name the victim and clutches the reins when he hears the answer. The route to the scene goes past the dark shops on the bridge."
+        },
+        {
+          "id": "villar/scene",
+          "place": "Street of the Linenmakers",
+          "label": "The king’s brother",
+          "refs": [4, 5],
+          "locator": "Chapter II · pp. 18–19",
+          "note": "The street climbs from the river. Here, on the way towards the bridge, the king’s brother and two of his guards have been killed."
         }
-      ],
-      "note": "Chapter I · Units 6–8, 27–35 and 44–65. Follow the poet down the stairs. After the break, find him outside The Lamb."
+      ]
     },
     {
       "name": "The evening recalled",
-      "stops": ["The Mule", "The Lamb"],
-      "refs": [0],
-      "note": "Chapter I · Units 11–12 and 44–49. The first name belongs to a memory, the second to the meeting. No walk between inns is described.",
+      "major": false,
+      "note": "Compare the names of the taverns with what the cast and Silvy’s own view add. These are changes of evidence, with no journey between inns.",
+      "stops": ["The Mule", "The Lamb", "Anni and Eudes’s bed", "Silvy’s room"],
+      "refs": [0, 3],
       "visits": [
         {
           "id": "signs/mule",
           "place": "The Mule",
           "label": "Dice and wine",
-          "locator": "Chapter I · units 11–12",
           "refs": [0],
-          "note": "Thierry recalls The Mule and imagines Eudes vouching for him. The dice belong to that memory. It gives no certain address for Silvy’s bed."
+          "locator": "Chapter I · units 11–12",
+          "note": "Thierry recalls The Mule, two cups and low-stakes dice. He imagines Eudes vouching for him. The memory gives no certain address for Silvy’s bed."
         },
         {
           "id": "signs/lamb",
           "place": "The Lamb",
           "label": "A door at the side",
-          "locator": "Chapter I · units 32–35, 44–49",
           "refs": [0],
-          "note": "The large door remains shut. The provost listens for the smaller door recessed beside it. Here the account names The Lamb."
+          "locator": "Chapter I · units 32–35, 44–49",
+          "note": "After the break, the provost waits for the smaller door of The Lamb. Here Thierry stands in torchlight."
+        },
+        {
+          "id": "signs/upstairs",
+          "place": "Anni and Eudes’s bed",
+          "label": "The companions upstairs",
+          "refs": [3],
+          "locator": "Chapter I · Silvy’s vigil and Characters · The Lamb",
+          "note": "The character list associates Silvy, Anni and Eudes with The Lamb. After the horsemen leave, Silvy thinks of Eudes opening it soon."
+        },
+        {
+          "id": "signs/room",
+          "place": "Silvy’s room",
+          "label": "Two different beds",
+          "refs": [0, 3],
+          "locator": "Chapter I · unit 6 and the return to bed",
+          "note": "Thierry uses Silvy’s bed. The wide bed upstairs belongs to a different scene. Nothing here traces a walk from The Mule to this room."
+        }
+      ]
+    },
+    {
+      "name": "Silvy Gautier",
+      "major": true,
+      "note": "From the third floor she watches what Thierry cannot see from the street. Breaks mark shifts in her gaze. She stays by the shutters until he disappears.",
+      "stops": [
+        "Silvy’s room", "Anni and Eudes’s bed", "Hinged shutters", "Three torches", "Mounting place",
+        "Towards the river", "Hinged shutters", "Anni and Eudes’s bed"
+      ],
+      "refs": [0, 3, 2, 6],
+      "visits": [
+        {
+          "id": "silvy/candle",
+          "place": "Silvy’s room",
+          "label": "The candle",
+          "refs": [0],
+          "locator": "Chapter I · unit 6",
+          "note": "Silvy leaves her room to Thierry. She takes its only light with her."
+        },
+        {
+          "id": "silvy/jingle",
+          "place": "Anni and Eudes’s bed",
+          "label": "A jingle twice",
+          "refs": [3],
+          "locator": "Chapter I · Silvy’s waking",
+          "note": "An unfamiliar sound comes before the bells and again after the third. Anni and Eudes sleep on."
+        },
+        {
+          "id": "silvy/shutter",
+          "place": "Hinged shutters",
+          "label": "A third-floor view",
+          "refs": [3],
+          "locator": "Chapter I · the folding shutters",
+          "note": "Eudes has made shutters that fold back on either side. Silvy can watch without showing herself in a lighted window."
+        },
+        {
+          "id": "silvy/light",
+          "place": "Three torches",
+          "label": "The men below",
+          "refs": [3, 0],
+          "locator": "Chapter I · units 44–45 and Silvy’s vigil",
+          "note": "The flames reveal the waiting company. She takes Thierry’s posture for fear, but cannot tell what the men want."
+        },
+        {
+          "id": "silvy/horse",
+          "place": "Mounting place",
+          "label": "An unexpected rider",
+          "refs": [2],
+          "locator": "Chapter I · p. 11",
+          "note": "The exchange ends with someone helping her friend onto a horse. She recalls her own dreams of riding."
+        },
+        {
+          "id": "silvy/away",
+          "place": "Towards the river",
+          "label": "Vanishing light",
+          "refs": [3],
+          "locator": "Chapter I · the empty street",
+          "note": "She watches the torches go towards the river until the street goes dark again. She does not know where they will take him."
+        },
+        {
+          "id": "silvy/back",
+          "place": "Hinged shutters",
+          "label": "Nothing left to see",
+          "refs": [3],
+          "locator": "Chapter I · before she turns away",
+          "note": "With the street empty she could almost believe she imagined it. Fear and anger offer no protection from the cold."
+        },
+        {
+          "id": "silvy/bed",
+          "place": "Anni and Eudes’s bed",
+          "label": "Questions until dawn",
+          "refs": [6, 3],
+          "locator": "Chapter I · p. 12 and the approach of dawn",
+          "note": "The warmth of the bed and Anni’s company cannot still her questions. She thinks of her mother’s sight before she finally sleeps."
+        }
+      ]
+    },
+    {
+      "name": "Robbin de Vaux",
+      "major": false,
+      "note": "Compare the earlier summons with the return to the crime scene. At The Lamb, the provost chooses the side door and waits.",
+      "stops": [
+        "Street of the Linenmakers", "Riders on the ice", "Front door", "The Lamb", "Three torches",
+        "Mounting place", "Street of the Linenmakers"
+      ],
+      "refs": [0, 4, 1, 7, 5],
+      "visits": [
+        {
+          "id": "vaux/summons",
+          "place": "Street of the Linenmakers",
+          "label": "Across the water",
+          "refs": [0, 4],
+          "locator": "Chapter I · units 37–40 · Chapter II · p. 18",
+          "note": "The provost remembers a summons concerning a body across the river. Chapter II supplies the street name."
+        },
+        {
+          "id": "vaux/ice",
+          "place": "Riders on the ice",
+          "label": "The last bell",
+          "refs": [0],
+          "locator": "Chapter I · units 33–35",
+          "note": "His horses have already cracked the ice by the time he hears the bells fade."
+        },
+        {
+          "id": "vaux/front",
+          "place": "Front door",
+          "label": "The signboard",
+          "refs": [0],
+          "locator": "Chapter I · units 32–34",
+          "note": "The large entrance with the sign above it will be shut for hours. The provost is listening for another sound."
+        },
+        {
+          "id": "vaux/side",
+          "place": "The Lamb",
+          "label": "The small door",
+          "refs": [0],
+          "locator": "Chapter I · units 34, 44",
+          "note": "The recessed door leads to stairs and rooms for hire. The shadow emerges on cue."
+        },
+        {
+          "id": "vaux/torches",
+          "place": "Three torches",
+          "label": "An order for light",
+          "refs": [0],
+          "locator": "Chapter I · units 44–45",
+          "note": "At his word men behind him light three torches from a single flame."
+        },
+        {
+          "id": "vaux/mount",
+          "place": "Mounting place",
+          "label": "Ten men",
+          "refs": [1],
+          "locator": "Chapter I · the offer of a horse",
+          "note": "The provost counts ten men with him. He needs the poet’s knowledge of taverns before sunrise."
+        },
+        {
+          "id": "vaux/street",
+          "place": "Street of the Linenmakers",
+          "label": "Three bodies",
+          "refs": [7, 5],
+          "locator": "Chapter II · pp. 17–19",
+          "note": "On the ride he distinguishes one death from two others, then questions a surviving guard beside the open stable gate."
+        }
+      ]
+    },
+    {
+      "name": "Claquin Guiene",
+      "major": false,
+      "note": "The guard’s earlier arrival in Orane gives way to his testimony. The last direction is the one he indicates to the provost.",
+      "stops": ["Southern gates", "Guards’ quarters", "Street of the Linenmakers", "Stable gate", "Uphill"],
+      "refs": [8, 9, 10, 5],
+      "visits": [
+        {
+          "id": "guiene/entry",
+          "place": "Southern gates",
+          "label": "Entering Orane",
+          "refs": [8],
+          "locator": "Chapter II · p. 14",
+          "note": "Claquin comes through the southern gates and asks his way in a city whose size overwhelms him."
+        },
+        {
+          "id": "guiene/letter",
+          "place": "Guards’ quarters",
+          "label": "A letter and questions",
+          "refs": [9],
+          "locator": "Chapter II · p. 15",
+          "note": "A letter gets him an audience with the captain. He can fight with a stave but has no training with a sword."
+        },
+        {
+          "id": "guiene/street",
+          "place": "Street of the Linenmakers",
+          "label": "One of four",
+          "refs": [10],
+          "locator": "Chapter II · p. 19",
+          "note": "Claquin gives his name and tells the provost four of the guards survived the quick attack."
+        },
+        {
+          "id": "guiene/gate",
+          "place": "Stable gate",
+          "label": "The open gate",
+          "refs": [5],
+          "locator": "Chapter II · pp. 18–19",
+          "note": "De Vaux draws attention to a house and its open stable entrance. A surviving guard confirms the place."
+        },
+        {
+          "id": "guiene/gesture",
+          "place": "Uphill",
+          "label": "Away from the river",
+          "refs": [10],
+          "locator": "Chapter II · p. 19",
+          "note": "Asked which way the killers fled, Claquin points up the street. His gesture does not establish where they went next."
+        }
+      ]
+    },
+    {
+      "name": "The cordon",
+      "major": false,
+      "note": "De Vaux’s orders define the extent of the investigation. The stops give the limits of the cordon and the places under discussion.",
+      "stops": ["Street of the Linenmakers", "Foot of the street", "Queen’s house", "Stable gate", "Opposite shop"],
+      "refs": [11, 4, 5],
+      "visits": [
+        {
+          "id": "orders/scene",
+          "place": "Street of the Linenmakers",
+          "label": "Medor’s task",
+          "refs": [11],
+          "locator": "Chapter II · p. 20",
+          "note": "The provost directs Medor to close off this street in both directions."
+        },
+        {
+          "id": "orders/river",
+          "place": "Foot of the street",
+          "label": "The lower limit",
+          "refs": [11],
+          "locator": "Chapter II · p. 20",
+          "note": "The order extends down towards the river. The question about men on horseback remains open."
+        },
+        {
+          "id": "orders/high",
+          "place": "Queen’s house",
+          "label": "The upper limit",
+          "refs": [11, 4],
+          "locator": "Chapter II · pp. 18, 20",
+          "note": "The queen’s own house stands at the upper end. The order runs the length of the street."
+        },
+        {
+          "id": "orders/gate",
+          "place": "Stable gate",
+          "label": "Leave the house alone",
+          "refs": [5],
+          "locator": "Chapter II · pp. 19–20",
+          "note": "De Vaux reserves a closer search of this house for daylight. For now no one is to enter."
+        },
+        {
+          "id": "orders/shop",
+          "place": "Opposite shop",
+          "label": "A different door",
+          "refs": [5],
+          "locator": "Chapter II · p. 20",
+          "note": "Someone offers to have a shopfront on the other side opened. The provost agrees."
         }
       ]
     }
   ],
-  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034"]
+  "sources": [
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+    "https://reactormag.com/excerpts-written-on-the-dark-by-guy-gavriel-kay/",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA15&vq=the+horse",
+    "https://www.everand.com/book/861423409/Written-on-the-Dark",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA18&vq=Linenmakers",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA19&vq=house",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA12&vq=Silvy",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA17&vq=body",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA14&vq=walls",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA15&vq=guards",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA19&vq=Claquin",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA20&vq=river"
+  ]
 }

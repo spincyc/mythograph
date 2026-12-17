@@ -1,6 +1,299 @@
 {
   "title": "Written on the Dark",
-  "limits": "Chapter I, units 6–65. The household spans two generations. Placement of the speakers outside it follows the exchange and makes no claim about age. The mother and stepfather are unnamed here.",
-  "routes": [],
-  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034"]
+  "limits": "The cast, Chapter I and selected pages through the epilogue. Solid descent lines show parentage. Dotted ties include the adoption. Positions group households and offices without assigning ages to neighbours. Routes compare claims, choices and consequences across the families.",
+  "routes": [
+    {
+      "name": "The name Villar",
+      "major": true,
+      "note": "The poet inherits a name in Orane and decides what to call the man who gave it.",
+      "stops": ["Rochon Larraigne", "Adelie", "Ambroise Villar", "Thierry Villar", "Silvy Gautier"],
+      "refs": [0, 13, 12, 15],
+      "visits": [
+        {
+          "id": "name/rochon",
+          "place": "Rochon Larraigne",
+          "label": "A remembered loss",
+          "refs": [0],
+          "locator": "Chapter I · unit 14",
+          "note": "Thierry knows how Rochon died, but cannot recall what kind of man he was."
+        },
+        {
+          "id": "name/mother",
+          "place": "Adelie",
+          "label": "A child brought to Orane",
+          "refs": [0, 13],
+          "locator": "Chapter I · units 14–15 · p. 38",
+          "note": "Adelie brings the child in search of shelter. She sees the hand of Jad in the life that follows."
+        },
+        {
+          "id": "name/husband",
+          "place": "Ambroise Villar",
+          "label": "A shared surname",
+          "refs": [13, 0],
+          "locator": "p. 38 · Adelie’s thoughts and Chapter I · unit 47",
+          "note": "Ambroise extends his name to mother and son. De Vaux can name the household the poet has tried to leave behind."
+        },
+        {
+          "id": "name/villar",
+          "place": "Thierry Villar",
+          "label": "A word for Ambroise",
+          "refs": [12],
+          "locator": "p. 230 · at home",
+          "note": "Thierry will honour Rochon and asks Ambroise if he may call him father."
+        },
+        {
+          "id": "name/silvy",
+          "place": "Silvy Gautier",
+          "label": "A hope in the east",
+          "refs": [15],
+          "locator": "Epilogue · p. 298",
+          "note": "The wish for a child is one reason for the journey east. Silvy and Thierry consult physicians in vain."
+        }
+      ]
+    },
+    {
+      "name": "Regent and heir",
+      "major": true,
+      "note": "The king’s illness divides the present work of government from the future of the crown.",
+      "stops": ["Rollin", "Rollin’s son", "Bianca di Rizzetto", "Prince Girald", "King Roch"],
+      "refs": [1, 2, 6, 9, 5],
+      "visits": [
+        {
+          "id": "regency/rollin",
+          "place": "Rollin",
+          "label": "Deputy to his brother",
+          "refs": [1],
+          "locator": "p. 18 · the attack",
+          "note": "The man killed in the street has been governing while the king is ill."
+        },
+        {
+          "id": "regency/montereau",
+          "place": "Rollin’s son",
+          "label": "A threatened future",
+          "refs": [2],
+          "locator": "p. 232 · the guard’s recollection",
+          "note": "Rollin’s son has reasons of his own to hate the Barratins. His family stands to lose influence as well as a father."
+        },
+        {
+          "id": "regency/bianca",
+          "place": "Bianca di Rizzetto",
+          "label": "A message from Broché",
+          "refs": [6],
+          "locator": "p. 170 · Peire at court",
+          "note": "The queen calls in Gauvard to hear the message about a possible way back for the king."
+        },
+        {
+          "id": "regency/girald",
+          "place": "Prince Girald",
+          "label": "Kept in Orane",
+          "refs": [9],
+          "locator": "p. 170 · departure for Chervaux",
+          "note": "The court leaves its heir in the capital and sees that he is well guarded."
+        },
+        {
+          "id": "regency/roch",
+          "place": "King Roch",
+          "label": "The king answers",
+          "refs": [5],
+          "locator": "p. 175 · Jeanette’s greeting",
+          "note": "Roch speaks. Jeanette welcomes him back while the queen weeps."
+        }
+      ]
+    },
+    {
+      "name": "Barratin’s two sons",
+      "major": true,
+      "note": "Laurent divides the training of his sons while trying to enlarge the inheritance itself.",
+      "stops": ["Laurent the Bold", "Arnoul", "Guiart", "King Roch"],
+      "refs": [3, 7, 8, 4],
+      "visits": [
+        {
+          "id": "duchy/laurent",
+          "place": "Laurent the Bold",
+          "label": "Two realms in prospect",
+          "refs": [3],
+          "locator": "p. 248 · Laurent’s reckoning",
+          "note": "He imagines himself ruling both Barratin and Ferrieres."
+        },
+        {
+          "id": "duchy/arnoul",
+          "place": "Arnoul",
+          "label": "Practice at home",
+          "refs": [7],
+          "locator": "p. 262 · the march",
+          "note": "The older son must learn to govern by doing it, supported by advisers."
+        },
+        {
+          "id": "duchy/guiart",
+          "place": "Guiart",
+          "label": "Practice in the field",
+          "refs": [8],
+          "locator": "pp. 262, 280–282 · approach to the Aven",
+          "note": "Laurent can imagine Guiart succeeding if his brother dies. He takes the boy to the meeting as a sign of good faith."
+        },
+        {
+          "id": "duchy/roch",
+          "place": "King Roch",
+          "label": "The obstacle to Laurent",
+          "refs": [4],
+          "locator": "p. 284 · on the bridge",
+          "note": "The cousin whom Laurent hoped to displace stands before him in possession of his faculties."
+        }
+      ]
+    },
+    {
+      "name": "A second king in Angland",
+      "major": true,
+      "note": "The invasion ends with one brother a prisoner and another in possession of his throne.",
+      "stops": ["Jeanette", "Robbin de Vaux", "Hardan V", "Jarl"],
+      "refs": [17, 9, 10],
+      "visits": [
+        {
+          "id": "captivity/jeanette",
+          "place": "Jeanette",
+          "label": "The Maiden’s last service",
+          "refs": [17],
+          "locator": "p. 194 · the account of the battle",
+          "note": "The story told afterwards credits Jeanette’s death with showing the army where to find the enemy."
+        },
+        {
+          "id": "captivity/vaux",
+          "place": "Robbin de Vaux",
+          "label": "Command in the field",
+          "refs": [17],
+          "locator": "pp. 192, 194 · the archers",
+          "note": "The constable places bowmen by the trees, confounding Hardan’s expectations."
+        },
+        {
+          "id": "captivity/hardan",
+          "place": "Hardan V",
+          "label": "Held in Orane",
+          "refs": [9],
+          "locator": "p. 246 · the Châtelet",
+          "note": "The invading king is now imprisoned in the city. His prospects of ransom have dwindled."
+        },
+        {
+          "id": "captivity/jarl",
+          "place": "Jarl",
+          "label": "A brother in no hurry",
+          "refs": [10],
+          "locator": "p. 194 · negotiations",
+          "note": "Jarl has styled himself king. He stands to lose the throne if Hardan returns."
+        }
+      ]
+    },
+    {
+      "name": "From serjeant to provost",
+      "major": true,
+      "note": "A change of office brings the nephew who vouched for the poet back to his side at the bridge.",
+      "stops": ["Lambert Maar", "Robbin de Vaux", "Thierry Villar", "Gauvard Colle", "Medor Colle"],
+      "refs": [0, 16, 19, 20],
+      "visits": [
+        {
+          "id": "office/maar",
+          "place": "Lambert Maar",
+          "label": "The reported indiscretion",
+          "refs": [0],
+          "locator": "Chapter I · units 47–49",
+          "note": "What Maar said in a tavern has reached the provost. The account of his arrest comes from de Vaux."
+        },
+        {
+          "id": "office/vaux",
+          "place": "Robbin de Vaux",
+          "label": "The first provost",
+          "refs": [16],
+          "locator": "Chapter I · the choice of a horse or arrest",
+          "note": "He can compel the poet to accompany him. He needs someone who knows the taverns."
+        },
+        {
+          "id": "office/villar",
+          "place": "Thierry Villar",
+          "label": "The guest",
+          "refs": [19],
+          "locator": "p. 79 · at the door",
+          "note": "Thierry can go in because the senior serjeant vouches for him."
+        },
+        {
+          "id": "office/gauvard",
+          "place": "Gauvard Colle",
+          "label": "A choice ahead",
+          "refs": [19],
+          "locator": "pp. 80–82 · Gauvard’s warning",
+          "note": "Gauvard knows what his nephew wants to ask. He foresees a decision for de Vaux."
+        },
+        {
+          "id": "office/medor",
+          "place": "Medor Colle",
+          "label": "The new provost",
+          "refs": [20],
+          "locator": "p. 289 · the forbidden dagger",
+          "note": "With Laurent’s sword drawn, Medor intervenes beside Thierry. It is now Medor who holds the office in Orane."
+        }
+      ]
+    },
+    {
+      "name": "Who looks after The Lamb?",
+      "major": true,
+      "note": "An inheritance in the country alters the distribution of work and the prospects of marriage in town.",
+      "stops": ["Eudes’s father", "Eudes", "Silvy Gautier", "Anni"],
+      "refs": [11, 14, 18],
+      "visits": [
+        {
+          "id": "property/eldest",
+          "place": "Eudes’s father",
+          "label": "A burial",
+          "refs": [11],
+          "locator": "p. 224 · the family property",
+          "note": "The death of his father keeps Eudes away from The Lamb longer than expected."
+        },
+        {
+          "id": "property/eudes",
+          "place": "Eudes",
+          "label": "A farm and a mill",
+          "refs": [11],
+          "locator": "p. 224 · the arrangements",
+          "note": "He keeps the property, arranging to divide the farm and draw an annual fee for the mill."
+        },
+        {
+          "id": "property/silvy",
+          "place": "Silvy Gautier",
+          "label": "In charge for longer",
+          "refs": [14],
+          "locator": "p. 224 · the tavern",
+          "note": "Silvy’s temporary management stretches out while Eudes settles his affairs."
+        },
+        {
+          "id": "property/anni",
+          "place": "Anni",
+          "label": "A speculative match",
+          "refs": [18],
+          "locator": "p. 224 · a question for Silvy",
+          "note": "The news of land makes Anni consider proposing to Eudes. Silvy asks whether he has ever suggested marriage."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA18&vq=Montereau",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA232&vq=widow",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA248&vq=Ferrieres",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA284&vq=Roch",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA175&vq=Roch",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA170&vq=queen",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA262&vq=Arnoul",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA262&vq=Guiart",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA170&vq=Girald",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA194&vq=ransom",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA224&vq=Eudes",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA230&vq=father",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA38&vq=Adelie",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA12&vq=Silvy",
+    "https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA298&vq=had+a+child",
+    "https://reactormag.com/excerpts-written-on-the-dark-by-guy-gavriel-kay/",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA192&vq=Ferrieres",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA224&vq=Anni",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA80&vq=Gauvard",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA289&vq=Laurent"
+  ]
 }

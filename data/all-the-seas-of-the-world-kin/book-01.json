@@ -1,6 +1,234 @@
 {
   "title": "All the Seas of the World",
-  "limits": "Penguin Random House’s Chapter I excerpt only. Count nonblank lines, including the heading and dividers, as units. The sample ends before anyone reaches Abeneven.",
-  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053"],
-  "routes": []
+  "limits": "Retail units count nonblank lines including the heading and dividers. The Penguin Random House Retail excerpt stops before Abeneven. The longer Penguin ebook sample on OverDrive covers the cast list, Chapters I and II and the opening of III through the killing in the shop. Later events lie outside this reading.",
+  "sources": [
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+    "https://sno-isle.overdrive.com/media/6510130",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter I · Nadia recalls Dhiyan, the ship’s backers and the offer in Almassar",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter I · The Kindath quarter and the father who buys passage for three",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter I · Ibn Zukar weighs Gurçu’s claims and sees the chain",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter I · The third morning in the market and the collection bowl",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The scholar’s son in Almassar and the lesson on empires",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · Keram’s accession, the audience and the dismissal of the vizier",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The autograph manuscript and the theft from Khatib",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The Diamond of the South and Ghazzali’s change of plan",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter III · The disused shop and Nadia’s judgment of Ghazzali"
+  ],
+  "routes": [
+    {
+      "name": "Who remembers Esperaña?",
+      "time": "I–II · Two families in Almassar",
+      "note": "The same expulsion falls at different points in the lives of the two young men who sail to Abeneven.",
+      "refs": [0, 1, 3, 2, 6, 8, 10],
+      "visits": [
+        {
+          "id": "brother/brother",
+          "place": "Younger brother",
+          "refs": [0],
+          "locator": "Chapter I · units 49–50",
+          "label": "Too late to remember",
+          "note": "The younger brother belongs to the family’s life after exile."
+        },
+        {
+          "id": "brother/parents",
+          "place": "Rafel’s parents",
+          "refs": [1, 3],
+          "locator": "I · Sillina and passage to the Majriti",
+          "label": "A bargain on the coast",
+          "note": "Rafel’s father negotiates for three. He will pay the guard only when the family is safe."
+        },
+        {
+          "id": "brother/rafel",
+          "place": "Rafel ben Natan",
+          "refs": [1, 3, 2],
+          "locator": "I · Buying the Wake, Sillina and the memories on deck",
+          "label": "A child old enough",
+          "note": "From his own deck decades afterwards Rafel still sees his father’s expression and wonders what he felt."
+        },
+        {
+          "id": "brother/scholar",
+          "place": "Ghazzali’s parents",
+          "refs": [1, 6, 8],
+          "locator": "II · Childhood in Almassar and the book on the divan",
+          "label": "Loss in another household",
+          "note": "Ghazzali’s parents lose their home in the same expulsion, then prosper in Almassar."
+        },
+        {
+          "id": "brother/ghazzali",
+          "place": "Ghazzali al-Siyab",
+          "refs": [1, 6, 10],
+          "locator": "II · The courtyard classes, III · Return from the palace",
+          "label": "Born in the new city",
+          "note": "Their son inherits his father’s learning without inheriting his grief for Esperaña."
+        }
+      ],
+      "stops": ["Younger brother", "Rafel’s parents", "Rafel ben Natan", "Ghazzali’s parents", "Ghazzali al-Siyab"]
+    },
+    {
+      "name": "Who owns the Wake?",
+      "time": "I · The original stake and the proposed sale",
+      "note": "Follow the difference between an interest bought out, a share still growing and people Rafel means to provide for.",
+      "refs": [1, 2, 3, 5, 10, 0],
+      "visits": [
+        {
+          "id": "backers/backers",
+          "place": "First backers",
+          "refs": [1, 2],
+          "locator": "I · Nadia reckons her share",
+          "label": "First capital",
+          "note": "The khalif and older merchants advance Rafel the original stake."
+        },
+        {
+          "id": "backers/rafel",
+          "place": "Rafel ben Natan",
+          "refs": [1, 3, 2],
+          "locator": "I · Buying the Wake, Sillina and the memories on deck",
+          "label": "An owner at last",
+          "note": "He buys them out over a period of years. Selling the ship in turn is still only a possibility."
+        },
+        {
+          "id": "backers/nadia",
+          "place": "Nadia",
+          "refs": [1, 2, 5, 10],
+          "locator": "Principal Characters · Aboard the Silver Wake, I · The square, III · The shop",
+          "label": "An expanding interest",
+          "note": "Nadia has reinvested profits for three years. Rafel’s offer to buy her share does not settle the matter."
+        },
+        {
+          "id": "backers/parents",
+          "place": "Rafel’s parents",
+          "refs": [1, 3],
+          "locator": "I · Sillina and passage to the Majriti",
+          "label": "Money to Sillina",
+          "note": "Nadia can place his parents and the payments. His own account supplies the intention to support them."
+        },
+        {
+          "id": "backers/children",
+          "place": "Two children",
+          "refs": [0],
+          "locator": "Chapter I · units 49–50",
+          "label": "Responsibility",
+          "note": "He counts two dependants. Nadia’s competing reports about sons cannot identify either one."
+        }
+      ],
+      "stops": ["First backers", "Rafel ben Natan", "Nadia", "Rafel’s parents", "Two children"]
+    },
+    {
+      "name": "Who could replace Keram?",
+      "time": "I–II · One succession and the threat of another",
+      "note": "A ruler who removed the rivals in his own family risks the independence of his city by letting his guard leave.",
+      "refs": [1, 7, 8, 4],
+      "visits": [
+        {
+          "id": "old/old",
+          "place": "Keram’s father",
+          "refs": [1, 7],
+          "locator": "II · Ghazzali kneels to Keram",
+          "label": "Vacancy",
+          "note": "The old khalif’s death brings the young Keram to power."
+        },
+        {
+          "id": "old/keram",
+          "place": "Keram al-Faradi",
+          "refs": [1, 7, 8],
+          "locator": "II · The private audience",
+          "label": "Accession",
+          "note": "His rule begins as he enters adulthood."
+        },
+        {
+          "id": "old/rivals",
+          "place": "Keram’s brothers",
+          "refs": [1, 7],
+          "locator": "II · Keram’s accession",
+          "label": "A closed branch",
+          "note": "He orders his younger brothers killed. The reader learns this as the stranger kneels."
+        },
+        {
+          "id": "old/nisim",
+          "place": "Nisim ibn Zukar",
+          "refs": [1, 4, 7],
+          "locator": "I · Imagined dispatch, II · The three glasses",
+          "label": "A replacement imagined",
+          "note": "The vizier pictures a letter in which an unnamed rival offers successors to both himself and Keram."
+        },
+        {
+          "id": "old/gurcu",
+          "place": "Gurçu",
+          "refs": [1, 4],
+          "locator": "I · Ibn Zukar weighs the title of khalif",
+          "label": "An eastern claim",
+          "note": "Gurçu already commands the allegiance of other western governors. The letter remains in the vizier’s imagination."
+        }
+      ],
+      "stops": ["Keram’s father", "Keram al-Faradi", "Keram’s brothers", "Nisim ibn Zukar", "Gurçu"]
+    },
+    {
+      "name": "The inheritance of a scholar",
+      "time": "II–III · From Khatib to the shop",
+      "note": "Two thefts of the same book expose the distance between the son’s idea of a fortune and his father’s reverence for learning.",
+      "refs": [1, 8, 7, 9, 6, 10, 2, 5],
+      "visits": [
+        {
+          "id": "udad/udad",
+          "place": "Ibn Udad",
+          "refs": [1, 8],
+          "locator": "II · The inscription",
+          "label": "In exile",
+          "note": "The author finishes his study of power in the east."
+        },
+        {
+          "id": "udad/khatib",
+          "place": "Khalif of Khatib",
+          "refs": [1, 8],
+          "locator": "II · Keram identifies the manuscript",
+          "label": "The dedication",
+          "note": "The inscription ties the original to the khalif of Khatib."
+        },
+        {
+          "id": "udad/keram",
+          "place": "Keram al-Faradi",
+          "refs": [1, 7, 8],
+          "locator": "II · The private audience",
+          "label": "The first theft",
+          "note": "Keram discloses that he had the manuscript stolen from the palace library."
+        },
+        {
+          "id": "udad/prologue",
+          "place": "The Prologue",
+          "refs": [1, 8, 9],
+          "locator": "II · The inscription and the theft in the audience room",
+          "label": "Recognizing the hand",
+          "note": "Ghazzali sees that the script of the text matches the signature."
+        },
+        {
+          "id": "udad/scholar",
+          "place": "Ghazzali’s parents",
+          "refs": [1, 6, 8],
+          "locator": "II · Childhood in Almassar and the book on the divan",
+          "label": "A father’s outrage",
+          "note": "The reported theft had enraged his father in Almassar. Now Ghazzali imagines him in tears over the book."
+        },
+        {
+          "id": "udad/ghazzali",
+          "place": "Ghazzali al-Siyab",
+          "refs": [1, 6, 10],
+          "locator": "II · The courtyard classes, III · Return from the palace",
+          "label": "The second theft",
+          "note": "The son steals the volume himself and carries it to the meeting with Nadia."
+        },
+        {
+          "id": "udad/nadia",
+          "place": "Nadia",
+          "refs": [1, 2, 5, 10],
+          "locator": "Principal Characters · Aboard the Silver Wake, I · The square, III · The shop",
+          "label": "A different price",
+          "note": "The book and diamond cannot buy her consent to his change of plan. She kills him."
+        }
+      ],
+      "stops": [
+        "Ibn Udad", "Khalif of Khatib", "Keram al-Faradi", "The Prologue", "Ghazzali’s parents",
+        "Ghazzali al-Siyab", "Nadia"
+      ]
+    }
+  ]
 }

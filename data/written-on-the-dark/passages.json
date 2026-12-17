@@ -1,15 +1,159 @@
 [
-  { "from": "Silvy’s room", "to": "Stairs", "directed": true, "mode": "land", "via": ["landing"] },
+  { "from": "Silvy’s room", "to": "Stairs", "via": ["landing"], "mode": "land", "directed": true },
   {
     "from": "Stairs",
     "to": "The Lamb",
     "directed": true,
-    "break": "Chapter I · Units 30–35, 44–49. After the descent, the scene shifts outside to de Vaux. The account leaves Silvy’s room unassigned."
+    "break": "Chapter I · Units 30–35, 44–49. The scene changes at the divider. The sample leaves Silvy’s room unassigned."
   },
   {
     "from": "The Mule",
     "to": "The Lamb",
     "directed": true,
     "break": "Chapter I · Units 11–12, 32–35. The names belong to different passages. The text gives no route between them."
+  },
+  {
+    "from": "The Lamb",
+    "to": "Anni and Eudes’s bed",
+    "directed": true,
+    "break": "Chapter I · A change of witness from the street to the third floor."
+  },
+  {
+    "from": "Anni and Eudes’s bed",
+    "to": "Silvy’s room",
+    "directed": true,
+    "break": "Chapter I · Comparing the two sleeping arrangements."
+  },
+  {
+    "from": "Silvy’s room",
+    "to": "Anni and Eudes’s bed",
+    "directed": true,
+    "break": "Chapter I · Unit 6. Silvy takes the candle upstairs. The connecting flight is unseen."
+  },
+  {
+    "from": "Anni and Eudes’s bed",
+    "to": "Hinged shutters",
+    "via": [[722,257], [761,255], [787,241]],
+    "mode": "land",
+    "directed": true
+  },
+  {
+    "from": "Hinged shutters",
+    "to": "Anni and Eudes’s bed",
+    "via": [[787,241], [761,255], [722,257]],
+    "mode": "land",
+    "directed": true
+  },
+  { "from": "Hinged shutters", "to": "Three torches", "directed": true, "break": "Chapter I · A view from above." },
+  {
+    "from": "Towards the river",
+    "to": "Hinged shutters",
+    "directed": true,
+    "break": "Chapter I · The torches vanish and attention returns to the watcher."
+  },
+  { "from": "The Lamb", "to": "Mounting place", "via": [[754,646], [805,646]], "mode": "land", "directed": true },
+  {
+    "from": "Mounting place",
+    "to": "Towards the river",
+    "via": [[990,663], [1228,661]],
+    "mode": "land",
+    "directed": true
+  },
+  {
+    "from": "Towards the river",
+    "to": "Old Bridge",
+    "directed": true,
+    "break": "Chapters I–II · The account leaves the window and picks up the riders beyond its view."
+  },
+  {
+    "from": "Old Bridge",
+    "to": "Street of the Linenmakers",
+    "via": [[1081,875], [1121,863]],
+    "mode": "land",
+    "directed": true
+  },
+  {
+    "from": "Street of the Linenmakers",
+    "to": "Riders on the ice",
+    "directed": true,
+    "break": "Chapter I · Units 33–40. The route from the earlier summons to the tavern is unknown."
+  },
+  {
+    "from": "Riders on the ice",
+    "to": "Front door",
+    "directed": true,
+    "break": "Chapter I · Units 32–35. The provost considers the entrances while he waits."
+  },
+  {
+    "from": "Front door",
+    "to": "The Lamb",
+    "directed": true,
+    "break": "Chapter I · The provost expects the side entrance to open. He stays mounted."
+  },
+  {
+    "from": "The Lamb",
+    "to": "Three torches",
+    "directed": true,
+    "break": "Chapter I · Units 44–45. Attention shifts from the door to the flame."
+  },
+  {
+    "from": "Three torches",
+    "to": "Mounting place",
+    "directed": true,
+    "break": "Chapter I · The order for light precedes the order to mount."
+  },
+  {
+    "from": "Mounting place",
+    "to": "Street of the Linenmakers",
+    "directed": true,
+    "break": "Chapter II · Pages 15–19. The ride crosses into a separate picture of the opposite bank."
+  },
+  {
+    "from": "Southern gates",
+    "to": "Guards’ quarters",
+    "directed": true,
+    "break": "Chapter II · Pages 14–15. Claquin asks directions. The city route is unspecified."
+  },
+  {
+    "from": "Guards’ quarters",
+    "to": "Street of the Linenmakers",
+    "directed": true,
+    "break": "Chapter II · Pages 15–19. A later encounter with the guard."
+  },
+  {
+    "from": "Street of the Linenmakers",
+    "to": "Stable gate",
+    "directed": true,
+    "break": "Chapter II · Pages 18–19. De Vaux gestures towards the gate."
+  },
+  {
+    "from": "Stable gate",
+    "to": "Uphill",
+    "directed": true,
+    "break": "Chapter II · Page 19. Claquin points out the direction of flight."
+  },
+  {
+    "from": "Street of the Linenmakers",
+    "to": "Foot of the street",
+    "directed": true,
+    "break": "Chapter II · Page 20. An instruction to close the street below."
+  },
+  {
+    "from": "Foot of the street",
+    "to": "Queen’s house",
+    "directed": true,
+    "break": "Chapter II · Page 20. The order extends uphill as well."
+  },
+  {
+    "from": "Queen’s house",
+    "to": "Stable gate",
+    "directed": true,
+    "break": "Chapter II · Page 20. Attention returns to the house near the bodies."
+  },
+  {
+    "from": "Stable gate",
+    "to": "Opposite shop",
+    "directed": true,
+    "break": "Chapter II · Page 20. A proposed alternative to entering the house."
   }
 ]

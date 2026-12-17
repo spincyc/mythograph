@@ -1,11 +1,19 @@
 {
   "chart": "diagram",
-  "note": "Read across each glance, then follow the heavy arrow down from Danio’s guess. Adria sees an outline. She thinks of a servant who has no bearing on her plans. The drink is a guess. Only Danio identifies the other person. The publisher’s synopsis supplies the names.",
-  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780451472991"],
+  "note": "Read across each glance, then follow the heavy arrow down from Danio’s guess. Adria sees an outline. She thinks of a servant who has no bearing on her plans. The drink is a guess. Only Danio identifies the other person. The publisher’s synopsis supplies the names. The longer preview explains where he first heard hers and confirms her second glimpse before Morani knocks.",
+  "sources": [
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780451472991",
+    "https://www.everand.com/book/769201134/A-Brightness-Long-Ago",
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=15",
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=16",
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=17"
+  ],
   "archetype": "board",
   "cartouche": [221, 95],
   "subtitle": "Chapter I · The fourth errand",
   "spec": [
+    { "mark": "band", "box": [33, 250, 1334, 253], "tint": "teal", "weight": 1, "books": ["A Brightness Long Ago"] },
+    { "mark": "band", "box": [33, 583, 1334, 279], "tint": "red", "weight": 1, "books": ["A Brightness Long Ago"] },
     {
       "mark": "text",
       "text": "Did she miss him too?",
@@ -302,6 +310,35 @@
       "books": ["A Brightness Long Ago"]
     },
     {
+      "mark": "card",
+      "id": "garden",
+      "box": [653, 389, 300, 68],
+      "title": "In the garden",
+      "text": "He heard Folco call her.",
+      "shape": "box",
+      "size": 23,
+      "tint": "teal",
+      "weight": 1.5,
+      "locator": "Chapter I · the garden in Avegna and the two names",
+      "note": "At the school Folco calls Adria away with Coppo. Danio and his fellow pupils discuss the duke’s youngest daughter. Caterina Ripoli’s marriage makes Folco her uncle.",
+      "refs": [1, 2, 3],
+      "books": ["A Brightness Long Ago"]
+    },
+    {
+      "mark": "link",
+      "from": "adria-name",
+      "to": "garden",
+      "id": "adria-name-garden",
+      "name": "Where he learned her name",
+      "tint": "teal",
+      "arrow": "end",
+      "weight": 2,
+      "locator": "Chapter I · the garden in Avegna and the two names",
+      "note": "The girl’s name in the garden differs from the one Danio hears her give the steward.",
+      "refs": [1, 2, 3],
+      "books": ["A Brightness Long Ago"]
+    },
+    {
       "mark": "rule",
       "points": [[55,510], [335,510]],
       "weight": 1.5,
@@ -331,7 +368,7 @@
     {
       "mark": "text",
       "text": "After the break",
-      "at": [803, 482],
+      "at": [803, 524],
       "style": "heading",
       "size": 18,
       "tint": "ink",
@@ -340,7 +377,7 @@
     {
       "mark": "text",
       "text": "The same arrival",
-      "at": [803, 540],
+      "at": [803, 562],
       "style": "title",
       "size": 31,
       "tint": "ink",
@@ -601,6 +638,35 @@
       "locator": "Chapter I · units 49–52",
       "refs": [0],
       "note": "The gaze she must manage is Morani’s.",
+      "books": ["A Brightness Long Ago"]
+    },
+    {
+      "mark": "card",
+      "id": "again",
+      "box": [653, 773, 300, 68],
+      "title": "A second look",
+      "text": "He is still there.",
+      "shape": "box",
+      "size": 23,
+      "tint": "red",
+      "weight": 1.5,
+      "locator": "Chapter I · the departing guards and Morani’s knock",
+      "note": "After speaking to the count’s chief steward, Adria can still make out the servant. The two guards have gone back down the main flight.",
+      "refs": [1, 4],
+      "books": ["A Brightness Long Ago"]
+    },
+    {
+      "mark": "link",
+      "from": "servant",
+      "to": "again",
+      "id": "servant-again",
+      "name": "Visible again",
+      "tint": "red",
+      "arrow": "end",
+      "weight": 2,
+      "locator": "Chapter I · the departing guards and Morani’s knock",
+      "note": "The second glimpse confirms her first. There is still no indication that she recognizes him.",
+      "refs": [1, 4],
       "books": ["A Brightness Long Ago"]
     },
     {

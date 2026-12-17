@@ -1,7 +1,18 @@
 {
   "title": "All the Seas of the World",
-  "limits": "Penguin Random House’s Chapter I excerpt only. Count nonblank lines, including the heading and dividers, as units. The sample ends before anyone reaches Abeneven.",
-  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053"],
+  "limits": "Retail units count nonblank lines including the heading and dividers. The Penguin Random House Retail excerpt stops before Abeneven. The longer Penguin ebook sample on OverDrive covers the cast list, Chapters I and II and the opening of III through the killing in the shop. Later events lie outside this reading.",
+  "sources": [
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+    "https://sno-isle.overdrive.com/media/6510130",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter I · The third morning in the market and the collection bowl",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The scholar’s son in Almassar and the lesson on empires",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · From the great temple to the private door in the Palace of the Pearl",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · Keram’s accession, the audience and the dismissal of the vizier",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The autograph manuscript and the theft from Khatib",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The Diamond of the South and Ghazzali’s change of plan",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter III · The robe, the empty chain and the order to the guards",
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter III · The disused shop and Nadia’s judgment of Ghazzali"
+  ],
   "routes": [
     {
       "name": "Nadia and three men",
@@ -48,8 +59,8 @@
     },
     {
       "name": "Ghazzali al-Siyab",
-      "time": "Chapter I · units 16–19, 39",
-      "note": "Nadia sees him go. What follows is the plan.",
+      "time": "Chapter I · units 16–19, 39 and the market",
+      "note": "Nadia sees the departure and later finds the storyteller. The detour between them remains a plan.",
       "visits": [
         {
           "id": "ride/beach",
@@ -68,15 +79,26 @@
           "label": "A long way round",
           "locator": "Chapter I · units 16–19, 39",
           "refs": [0],
-          "note": "He plans two days south and two east, then a turn north for the landward gates of Abeneven. The last leg has no stated length.",
+          "note": "He plans two days south and two east, then a turn north for the landward gates of Abeneven. The last leg has no stated length. He means to avoid villages and switch to camels before turning north.",
           "links": [
             { "label": "Count the passengers", "hash": "#all-the-seas-of-the-world-watch?item=detour" }
+          ]
+        },
+        {
+          "id": "ride/carpet",
+          "place": "Storytellers’ carpet",
+          "label": "An arrival after the gap",
+          "refs": [1, 2],
+          "locator": "Chapter I · The third morning",
+          "note": "Nadia sees Ghazzali in the larger square. The southern clothes are part of his disguise. The route through specific gates is never shown.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=carpet" }
           ]
         }
       ],
       "major": true,
-      "refs": [0],
-      "stops": ["Majriti beach", "Al-Siyab rides off"]
+      "refs": [0, 1, 2],
+      "stops": ["Majriti beach", "Al-Siyab rides off", "Storytellers’ carpet"]
     },
     {
       "name": "The lone rower",
@@ -123,8 +145,8 @@
     },
     {
       "name": "Rafel and Elie",
-      "time": "Chapter I · units 45–48",
-      "note": "Now they want the Silver Wake to look like an ordinary merchant ship.",
+      "time": "Chapter I · units 45–48 and the first day in town",
+      "note": "Elie shows the lights of a merchant ship. Later Nadia sees Rafel doing business in the market.",
       "visits": [
         {
           "id": "wake/rail",
@@ -147,11 +169,462 @@
           "links": [
             { "label": "Count the passengers", "hash": "#all-the-seas-of-the-world-watch?item=east" }
           ]
+        },
+        {
+          "id": "wake/port",
+          "place": "Abeneven harbour",
+          "label": "The Wake in port",
+          "refs": [1, 2, 4],
+          "locator": "Chapter I · Nadia’s first day, II · View from the forecourt",
+          "note": "Nadia reckons the ship arrived first. Ghazzali later picks it out below the fortifications. The exact berth is unknown.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=temple" }
+          ]
+        },
+        {
+          "id": "wake/goods",
+          "place": "Main market",
+          "label": "Rafel buys goods",
+          "refs": [1, 2],
+          "locator": "Chapter I · Nadia recalls her first day",
+          "note": "She sees her partner arranging deliveries to the ship. She assumes he has already made the palace call. The call stays off this route.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=trade" }
+          ]
         }
       ],
       "major": true,
-      "refs": [0],
-      "stops": ["Silver Wake", "East under lights"]
+      "refs": [0, 1, 2, 4],
+      "stops": ["Silver Wake", "East under lights", "Abeneven harbour", "Main market"]
+    },
+    {
+      "name": "Nadia as Enbilcar",
+      "time": "I · The wait and the third morning",
+      "note": "Follow Nadia from the Kindath quarter to the job that makes the two conspirators look like new acquaintances.",
+      "visits": [
+        {
+          "id": "veil/beach",
+          "place": "Majriti beach",
+          "label": "A disguise for the road",
+          "locator": "Chapter I · units 39–42",
+          "refs": [0],
+          "note": "Nadia pulls on a red cap and a veil as she and her companion prepare for the road. Their ride is still in the future here.",
+          "links": [
+            { "label": "Count the passengers", "hash": "#all-the-seas-of-the-world-watch?item=veil" }
+          ]
+        },
+        {
+          "id": "veil/shelter",
+          "place": "Kindath lodging",
+          "label": "Out of sight in town",
+          "refs": [1, 2],
+          "locator": "Chapter I · The crooked lanes",
+          "note": "A man Rafel trusts gives her shelter. We meet her here after the ride, without seeing the intervening miles.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=shelter" }
+          ]
+        },
+        {
+          "id": "veil/crowd",
+          "place": "Main market",
+          "label": "A pipe and a torch",
+          "refs": [1, 2],
+          "locator": "Chapter I · Nadia’s third morning",
+          "note": "A dancing monkey and a juggler distract Nadia for a moment on her way through the crowd.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=carpet" }
+          ]
+        },
+        {
+          "id": "veil/stall",
+          "place": "Food stall",
+          "label": "Watching from a distance",
+          "refs": [1, 2],
+          "locator": "Chapter I · Hummus and lamb",
+          "note": "She stands by a food seller and looks over the tellers in the square. Ghazzali has arrived.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=carpet" }
+          ]
+        },
+        {
+          "id": "veil/bowl",
+          "place": "Storytellers’ carpet",
+          "label": "A new assistant",
+          "refs": [1, 2],
+          "locator": "Chapter I · The bowl of donations",
+          "note": "She comes forward to collect coins, then asks for work. The name Enbilcar supplies a pretext for a second tale.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=bowl" }
+          ]
+        },
+        {
+          "id": "veil/stalls",
+          "place": "Main market",
+          "label": "Calling the crowd",
+          "refs": [1, 2],
+          "locator": "Chapter I · The tale of Enbilcar",
+          "note": "The newly hired assistant roams the aisles, drawing listeners. Ghazzali breaks the tale into episodes to raise more money.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=bowl" }
+          ]
+        },
+        {
+          "id": "veil/bells",
+          "place": "Storytellers’ carpet",
+          "label": "Last collection",
+          "refs": [1, 2],
+          "locator": "Chapter I · Bells for prayer",
+          "note": "Before the listeners leave, she returns the bowl to the teller. His lingering look strikes her as a risk.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=prayers" }
+          ]
+        },
+        {
+          "id": "veil/temple",
+          "place": "Market temple",
+          "label": "Seen at prayer",
+          "refs": [1, 2],
+          "locator": "Chapter I · Midday",
+          "note": "The two join the worshippers near the market. This temple need not be the great temple on the palace hill.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=prayers" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [0, 1, 2],
+      "stops": [
+        "Majriti beach", "Kindath lodging", "Main market", "Food stall", "Storytellers’ carpet", "Main market",
+        "Storytellers’ carpet", "Market temple"
+      ]
+    },
+    {
+      "name": "The palace escort",
+      "time": "II · The morning summons",
+      "note": "The teacher and his assistant climb together until the guards decide who may go in.",
+      "visits": [
+        {
+          "id": "escort/lesson",
+          "place": "Teaching court",
+          "label": "An early caller",
+          "refs": [1, 3],
+          "locator": "Chapter II · The courtyard class",
+          "note": "At the lodgings where Nadia has joined him, Ghazzali has been teaching paying pupils. A palace invitation comes before the lesson.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=summons" }
+          ]
+        },
+        {
+          "id": "escort/hill",
+          "place": "Great temple",
+          "label": "A backward look",
+          "refs": [1, 4],
+          "locator": "Chapter II · The crowded forecourt",
+          "note": "On the climb away from the market and harbour, Ghazzali looks down to his left. The ships lie beneath the guns.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=temple" }
+          ]
+        },
+        {
+          "id": "escort/gate",
+          "place": "Palace gate",
+          "label": "The first search",
+          "refs": [1, 4],
+          "locator": "Chapter II · Sunrise beyond the hill",
+          "note": "The party walks farther east. Guards search them before letting them through the massive gate and into an open court.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=outside" }
+          ]
+        },
+        {
+          "id": "escort/orchard",
+          "place": "Citrus garden",
+          "label": "The first garden",
+          "refs": [1, 4],
+          "locator": "Chapter II · Through the open court",
+          "note": "Neat lines of orange and lemon trees contrast with the spring flowers. Ghazzali notices gazelles and peacocks.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=outside" }
+          ]
+        },
+        {
+          "id": "escort/fountain",
+          "place": "Lion fountain",
+          "label": "Beyond the arch",
+          "refs": [1, 4],
+          "locator": "Chapter II · The second garden",
+          "note": "A two-coloured arch leads to the stone lions and fountain. They evoke the lost gardens of Al-Rassan.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=outside" }
+          ]
+        },
+        {
+          "id": "escort/stairs",
+          "place": "Outer stairs",
+          "label": "A turn in the shade",
+          "refs": [1, 4],
+          "locator": "Chapter II · The arcade",
+          "note": "Another garden is visible ahead. The escort turns along the arcade and takes the outdoor stair to the private level.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=outside" }
+          ]
+        },
+        {
+          "id": "escort/door",
+          "place": "Private door",
+          "label": "One admitted",
+          "refs": [1, 4],
+          "locator": "Chapter II · A second search",
+          "note": "The guards insist on admitting the teacher alone. The assistant has no standing to protest.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=outside" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [1, 3, 4],
+      "stops": [
+        "Teaching court", "Great temple", "Palace gate", "Citrus garden", "Lion fountain", "Outer stairs",
+        "Private door"
+      ]
+    },
+    {
+      "name": "Ghazzali’s audience",
+      "time": "II · Inside the private room",
+      "note": "The guest entered to kill a ruler. He calls for the vizier with the ruler alive and two treasures hidden in his clothes.",
+      "visits": [
+        {
+          "id": "guest/door",
+          "place": "Private door",
+          "label": "Without Nadia",
+          "refs": [1, 4],
+          "locator": "Chapter II · After the guards search him",
+          "note": "Ghazzali sends Enbilcar away and steps into the reception room. His hosts have missed the vial.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=outside" }
+          ]
+        },
+        {
+          "id": "guest/divan",
+          "place": "Divan",
+          "label": "An unexpected opportunity",
+          "refs": [1, 5, 6],
+          "locator": "Chapter II · The khalif’s audience",
+          "note": "Keram stands beside a divan and sends his attendants away. A green stone catches the guest’s eye. Later the khalif shows him a stolen manuscript.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=gem" }
+          ]
+        },
+        {
+          "id": "guest/fire",
+          "place": "Fireplace",
+          "label": "The empty chain",
+          "refs": [1, 7],
+          "locator": "Chapter II · The khalif lies unconscious",
+          "note": "Ghazzali removes the stone, casts its chain behind the fire and hides the diamond in his turban.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=thefts" }
+          ]
+        },
+        {
+          "id": "guest/inner",
+          "place": "Inner door",
+          "label": "Calling the vizier",
+          "refs": [1, 6, 7],
+          "locator": "Chapter II · The guest calls for help",
+          "note": "With the book hidden too, Ghazzali approaches the door through which the household withdrew. He calls in a low voice.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=return" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [1, 4, 5, 6, 7],
+      "stops": ["Private door", "Divan", "Fireplace", "Inner door"]
+    },
+    {
+      "name": "The vizier’s mistake",
+      "time": "III · A room with two exits",
+      "note": "The vizier looks first at the state of the khalif and only later at what the robe hides.",
+      "visits": [
+        {
+          "id": "vizier/inner",
+          "place": "Inner door",
+          "label": "Called back",
+          "refs": [1, 8],
+          "locator": "Chapter III · The guard follows",
+          "note": "Ibn Zukar re-enters the room. Ghazzali covers Keram with the purple robe.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=return" }
+          ]
+        },
+        {
+          "id": "vizier/door",
+          "place": "Private door",
+          "label": "A courtesy",
+          "refs": [1, 8],
+          "locator": "Chapter III · The guards outside",
+          "note": "The vizier shields the room from view and orders the guards to escort the guest to the gates.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=release" }
+          ]
+        },
+        {
+          "id": "vizier/divan",
+          "place": "Divan",
+          "label": "The missing stone",
+          "refs": [1, 8],
+          "locator": "Chapter III · The servant brings the chain",
+          "note": "Ibn Zukar walks over and lowers the cloth. The necklace is gone. He orders an immediate search for his guest.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=chain" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [1, 8],
+      "stops": ["Inner door", "Private door", "Divan"]
+    },
+    {
+      "name": "Back to the market",
+      "time": "III · The rendezvous",
+      "note": "Ghazzali rehearses a defence of his decision as he makes his way to the disused shop.",
+      "visits": [
+        {
+          "id": "flight/door",
+          "place": "Private door",
+          "label": "A shallow bow",
+          "refs": [1, 8, 7],
+          "locator": "Chapter II · Concealment and III · The parting",
+          "note": "The vizier notices a change in the visitor’s bow. The concealed volume gives Ghazzali a reason to stay upright.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=release" }
+          ]
+        },
+        {
+          "id": "flight/gate",
+          "place": "Palace gate",
+          "label": "An escort out",
+          "refs": [1, 8, 9],
+          "locator": "Chapter III · The order and Ghazzali’s report",
+          "note": "Ghazzali later tells Nadia the vizier had him escorted to the gates. The walk back through the palace is omitted.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=walk" }
+          ]
+        },
+        {
+          "id": "flight/crowd",
+          "place": "Main market",
+          "label": "Recognized in the street",
+          "refs": [1, 9],
+          "locator": "Chapter III · The walk down",
+          "note": "The new storyteller answers a greeting without slowing. In the noise of the market he weighs how to explain the thefts.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=walk" }
+          ]
+        },
+        {
+          "id": "flight/side",
+          "place": "Smaller market",
+          "label": "The quiet turning",
+          "refs": [1, 9],
+          "locator": "Chapter III · Off the main market",
+          "note": "The meeting place is at the back of a little market. The quiet around it gives him a chance to go in unseen.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=shop" }
+          ]
+        },
+        {
+          "id": "flight/shop",
+          "place": "Boarded shop",
+          "label": "Two lamps",
+          "refs": [1, 9],
+          "locator": "Chapter III · The meeting",
+          "note": "Nadia has changed clothes. She sees the diamond and the manuscript, learns that the khalif lives and kills Ghazzali.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=death" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [1, 8, 7, 9],
+      "stops": ["Private door", "Palace gate", "Main market", "Smaller market", "Boarded shop"]
+    },
+    {
+      "name": "Nadia leaves the palace",
+      "time": "II–III · A different exit",
+      "note": "An escort takes her back the way she came. The next time she appears she has beaten Ghazzali to the shop.",
+      "visits": [
+        {
+          "id": "exit/door",
+          "place": "Private door",
+          "label": "Refused entry",
+          "refs": [1, 4],
+          "locator": "Chapter II · The alternative plan",
+          "note": "Sent back as an assistant, Nadia turns from the private door. A guard goes with her.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=outside" }
+          ]
+        },
+        {
+          "id": "exit/steps",
+          "place": "Outer stairs",
+          "label": "Down from the private floor",
+          "refs": [1, 4],
+          "locator": "Chapter II · After the second search",
+          "note": "Kay specifies the same way back. The steps and gardens retrace her ascent.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=outside" }
+          ]
+        },
+        {
+          "id": "exit/water",
+          "place": "Lion fountain",
+          "label": "Back by the arcade",
+          "refs": [1, 4],
+          "locator": "Chapter II · The return by the same way",
+          "note": "On the outward walk the arcade brought the party from the second garden to the stair.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=outside" }
+          ]
+        },
+        {
+          "id": "exit/grove",
+          "place": "Citrus garden",
+          "label": "The earlier garden",
+          "refs": [1, 4],
+          "locator": "Chapter II · The return by the same way",
+          "note": "The retraced route leads back through the horseshoe arch towards the open courtyard.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=outside" }
+          ]
+        },
+        {
+          "id": "exit/gate",
+          "place": "Palace gate",
+          "label": "Out of the palace",
+          "refs": [1, 4],
+          "locator": "Chapter II · The return by the same way",
+          "note": "This is the limit of the return we can reconstruct from the escort’s way in. Ghazzali’s orders do not establish her next destination.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=outside" }
+          ]
+        },
+        {
+          "id": "exit/shop",
+          "place": "Boarded shop",
+          "label": "Waiting ahead of him",
+          "refs": [1, 9],
+          "locator": "Chapter III · Ghazzali opens the low door",
+          "note": "The partners had arranged a separate meeting place. Ghazzali finds her there with a change of clothes set out for him.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=shop" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [1, 4, 9],
+      "stops": ["Private door", "Outer stairs", "Lion fountain", "Citrus garden", "Palace gate", "Boarded shop"]
     }
   ]
 }

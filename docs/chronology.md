@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 4,963 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,135 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1116 connections, including 194 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1142 connections, including 200 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -66,9 +66,9 @@ The reader’s **Links** view lets you inspect 1116 connections, including 194 j
 | [Mason & Dixon](#mason-dixon) | warp · dilation | 3 parts | 35 | 4 |
 | [Vineland](#vineland) | chronicle | 1 book | 32 | 6 |
 | [Inherent Vice](#inherent-vice) | clock | 1 book | 36 | 6 |
-| [A Brightness Long Ago](#a-brightness-long-ago) | warp · narrative | 1 book | 13 | 1 |
-| [A Song for Arbonne](#a-song-for-arbonne) | warp · narrative | 1 book | 15 | 2 |
-| [All the Seas of the World](#all-the-seas-of-the-world) | warp · narrative | 1 book | 11 | 2 |
+| [A Brightness Long Ago](#a-brightness-long-ago) | warp · narrative | 1 book | 36 | 6 |
+| [A Song for Arbonne](#a-song-for-arbonne) | warp · narrative | 1 book | 56 | 7 |
+| [All the Seas of the World](#all-the-seas-of-the-world) | warp · narrative | 1 book | 36 | 6 |
 | [Anabasis](#anabasis) | chronicle | 1 book | 25 | 4 |
 | [Anathem](#anathem) | warp · narrative | 1 book | 30 | 1 |
 | [Argonautica](#argonautica) | chronicle | 1 book | 55 | 10 |
@@ -142,7 +142,7 @@ The reader’s **Links** view lets you inspect 1116 connections, including 194 j
 | [Termination Shock](#termination-shock) | braid | 1 book | 16 | 1 |
 | [Terra Ignota](#terra-ignota) | chronicle | 4 books | 15 | 4 |
 | [The Last Light of the Sun](#the-last-light-of-the-sun) | chronicle | 1 book | 20 | 4 |
-| [The Lions of Al-Rassan](#the-lions-of-al-rassan) | warp · narrative | 1 book | 13 | 1 |
+| [The Lions of Al-Rassan](#the-lions-of-al-rassan) | warp · narrative | 1 book | 53 | 6 |
 | [Romance of the Three Kingdoms](#three-kingdoms) | chronicle | 1 book | 36 | 6 |
 | [History of the Peloponnesian War](#thucydides) | chronicle | 1 book | 48 | 7 |
 | [Tigana](#tigana) | chronicle | 1 book | 21 | 3 |
@@ -153,7 +153,7 @@ The reader’s **Links** view lets you inspect 1116 connections, including 194 j
 | [The War of the Worlds](#war-worlds) | braid | 1 book | 15 | 2 |
 | [Water Margin](#water-margin) | chronicle | 1 book | 29 | 6 |
 | [Winesburg, Ohio](#winesburg) | warp · narrative | 1 book | 15 | 3 |
-| [Written on the Dark](#written-on-the-dark) | braid | 1 book | 14 | 1 |
+| [Written on the Dark](#written-on-the-dark) | braid | 1 book | 57 | 8 |
 | [Ysabel](#ysabel) | chronicle | 1 book | 19 | 5 |
 | [The Decameron](#decameron) | clock | 1 book | 36 | 6 |
 | [The Diamond Age](#diamond-age) | chronicle | 1 book | 19 | 11 |
@@ -669,35 +669,35 @@ In chapter 11 a few days of repairs would have to cover nearly three weeks. Chap
 <a id="a-brightness-long-ago"></a>
 ## [A Brightness Long Ago](../data/a-brightness-long-ago-timeline/geography.json)
 
-Chapter I tells us about Uberto’s death in unit 8. Follow the letters to the wine errand. Danio’s recognition in units 39–43 and the servant Adria sees in unit 49 belong to one arrival.
+The opening tells us of Uberto’s death before the wine errand. The interview recalls her move to the farm four months earlier. The later garden scene is set a little over a year before the arrival.
 
-From Morani’s execution in units 44–47, follow the drop back to the arrival. Adria has seen the man who thinks he escaped her notice.
+At the deepest return to school, look for Adria’s name. The next return takes us to the false name at the door.
 
-The steps mark order only. The stories of Uberto reached Danio sometime in his seven years at school. The chapter leaves the night of recollection undated.
+Heights are ranks. An equal height can mark either a shared instant or a broad period. The farm and service belong to the preparations, with no exact order between them. Guarino’s memorial belongs to Danio’s present.
 
-[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780451472991>)
+[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780451472991>) · [Source 2](<https://www.everand.com/book/769201134/A-Brightness-Long-Ago>)
 
 <a id="a-song-for-arbonne"></a>
 ## [A Song for Arbonne](../data/a-song-for-arbonne-timeline/geography.json)
 
-Chapter 1, paragraphs 33–49, returns from the plateau to last summer, then to Luth’s upbringing and the earlier prayer at sea. Read right for the telling and up for the sequence of events.
+Across the page the prologue and chapter 1 follow the two previews. Later scenes follow the sequence of passages quoted by Allard and Walsh, with the histories of Aelis and Rosala placed beside the discussions of them.
 
-Follow Vanne down the rope. Luth stays above to check the knot, then enters the forest with the priestesses.
+The opening ride and final battle share Lake Dierne. Luth’s recollections take him from a plateau on Rian’s Island to the high ground above Baude, then out to sea.
 
-Spacing shows order only. Hirnan’s grip and the prayer share a recollection. The passage gives no interval between them and no way to match the watch to a particular exchange in the garden.
+Height gives relative order. The watch and the garden occupy the same broad interval. Childhood memories share a band without a common date. The flight and the birth are placed before their consequences, with no precise dates.
 
-[Source 1](<https://brightweavings.com/arbonne-2/>)
+[Source 1](<https://brightweavings.com/arbonne-2/>) · [Source 2](<https://www.everand.com/book/769144660/A-Song-for-Arbonne>) · [Source 3](<https://brightweavings.com/legislatorsarbonne/>) · [Source 4](<https://brightweavings.com/webbarbonne/>) · [Source 5](<https://brightweavings.com/wp-content/uploads/2019/07/Faire_Ladies_Re-Imagined_Female_Characte.pdf>) · [Source 6](<https://dspace.library.uvic.ca/server/api/core/bitstreams/e940bac7-3960-43b1-b98f-7d89d379698d/content>)
 
 <a id="all-the-seas-of-the-world"></a>
 ## [All the Seas of the World](../data/all-the-seas-of-the-world-timeline/geography.json)
 
-Chapter I, units 12–16 and 39–48. The narrator counts the passengers, Nadia sees the party split and only then does Kay return to Rafel’s last glimpse before the landing.
+The order of scenes in the Penguin ebook sample runs across the page. The vertical scale gives successive beats, including two tellings of the departure and of the discovery of the chain.
 
-The lone rower is already on his way back when Nadia accounts for the three men. The order to sail east waits until the boat is secure.
+Elie has the lamps lit when the boat is back. The wait for Ghazzali in Abeneven and the five days before the summons belong to different parts of the plan.
 
-The steps mark sequence. The crossing has no measured duration. Al-Siyab’s departure appears twice. His projected days of riding lie outside this night.
+The scale measures sequence. Nadia recalls seeing Rafel on her first day in town. We cannot tell when she first reached her lodgings that day. The timing of Ghazzali’s walk relative to the alarm is approximate.
 
-[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053>)
+[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053>) · [Source 2](<https://sno-isle.overdrive.com/media/6510130>)
 
 <a id="anabasis"></a>
 ## [Anabasis](../data/anabasis-timeline/geography.json)
@@ -1479,13 +1479,13 @@ Each step follows the telling. The change from present to past tense gives no me
 <a id="the-lions-of-al-rassan"></a>
 ## [The Lions of Al-Rassan](../data/the-lions-of-al-rassan-timeline/geography.json)
 
-In chapter 5 the split boot joins paragraphs 1 and 18. Between them Garcia remembers leaving Orvilla, getting mounts at Lobar and sending four men to Esteren.
+The prologue precedes the market by fifteen years. Chapters 2–4 revisit a single day. The two mentions of the boot in the chapter 5 extract share a height. Later episodes use the passages cited by Taylor, Rettino and Kleander.
 
-Follow the charge from the wood to the halt. At the wall Miranda asks why Garcia rode that way. Her permission to report in Esteren comes before the survivors set off west in paragraph 81.
+The walk from Orvilla leads to the ranch. Two days after the messengers leave Garcia thinks of the unfulfilled promise. The next ten days take him to the wet wood. The last war and the epilogue occupy a shorter stretch of the telling here.
 
-The steps show order. Paragraph 17 counts two days from the parting. The ten days in paragraph 18 follow that pause in the story. The whole journey has no stated length.
+Steps indicate sequence. Fernan’s riding lesson took place years before the attack, with no date relative to the two births. The late political conversations are placed by narrative context. Page numbers belong to each critic’s edition.
 
-[Source 1](<https://brightweavings.com/lions-2/>)
+[Source 1](<https://brightweavings.com/lions-2/>) · [Source 2](<https://litres.com/book/guy-gavriel-kay/the-lions-of-al-rassan-39798569/read/>) · [Source 3](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Prologue, Ammar in the four gardens of the Al-Fontina>) · [Source 4](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 1, the family flask, Cartada Gate and the tribute paid by Fezana>) · [Source 5](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 2, the two constables in the palace yard and Alvar’s first ride across the tagra>) · [Source 6](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 3, the flight from Husari’s chamber and the birth of Almalik’s fourth son>) · [Source 7](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 4, the burning of Orvilla, Ziri’s sword and the surrender of Garcia>) · [Source 8](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 5, Diego’s warning in the stable and Fernan’s deployment outside the ranch>) · [Source 9](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 6, Ramiro’s hearing in the hunting wood and Ines’s recollection of the partition>) · [Source 10](<https://brightweavings.com/denalions/>) · [Source 11](<https://brightweavings.com/fantasies-of-history-guy-gavriel-kays-synthesis-of-the-historical-fantasy-novel/>) · [Source 12](<https://brightweavings.com/presentreality/>)
 
 <a id="three-kingdoms"></a>
 ## [Romance of the Three Kingdoms](../data/three-kingdoms-timeline/geography.json)
@@ -1594,13 +1594,13 @@ The two accounts share one visit, marked by Hartman’s injury and message. The 
 <a id="written-on-the-dark"></a>
 ## [Written on the Dark](../data/written-on-the-dark-timeline/geography.json)
 
-Thierry counts the third bells in unit 7. At unit 33 de Vaux hears them fade. The two men meet at the side door in units 44–49. The space between marks counts turns of attention, including memories and fears.
+Positions follow shifts in attention across three parts. Chapter I aligns the room, street and third floor at one peal. The epilogue anticipates Medor’s death before returning to Thierry’s voyage.
 
-Switch to reading order to see the chapter return to the bells. The two accounts meet only when the small door opens.
+Reading order returns to the third bells and leaps ahead to the fall of Sarantium. The gaps between later scenes can span years. Silvy watches the departure from a distance.
 
-The bells give no clock hour. De Vaux urges Thierry to leave on page 118. Neither a reader’s account of his refusal to Medor nor the flight reported by Publishers Weekly dates his departure or puts the refusal at the trial.
+The bells give no clock hour. On page 114 Thierry has begun planning to leave. On page 118 de Vaux urges him to go. Neither passage dates his departure. Publishers Weekly reports the later flight. The account on page 131 places Silvy on the road.
 
-[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034>) · [Source 2](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA118&vq=leave>) · [Source 3](<https://www.reddit.com/r/guygavrielkay/comments/1kwcdea/written_on_the_dark_release_readalong_part_1_may/>) · [Source 4](<https://www2.publishersweekly.com/978-0-593-95398-3>)
+[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034>) · [Source 3](<https://www.everand.com/book/861423409/Written-on-the-Dark>) · [Source 16](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA114&vq=leave>) · [Source 17](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA118&vq=leave>) · [Source 47](<https://www2.publishersweekly.com/978-0-593-95398-3>) · [Source 18](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA131&vq=Marina>) · [Source 35](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA297&vq=Sarantium>) · [Source 43](<https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA299&vq=years+before>) · [Source 44](<https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA299&vq=Colle+remained>)
 
 <a id="ysabel"></a>
 ## [Ysabel](../data/ysabel-timeline/geography.json)

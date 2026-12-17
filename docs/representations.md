@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 4,963 events and 1116 links each have a locator and at least one source. The 77 genealogies have 1657 cards and 659 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4424 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,135 events and 1142 links each have a locator and at least one source. The 77 genealogies have 1779 cards and 659 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4465 indexed stops.
 
 <!-- /guide -->
 
@@ -114,9 +114,9 @@ The last column preserves additional visual questions for each work. Empty cells
 | Mason & Dixon | [warp · dilation · 35](../data/mason-dixon-timeline/geography.json) | — | [itinerary · Visto Stations, Survey Stops & the Missing 11 Days](../data/mason-dixon-itinerary/map.json) | **1752 Calendar-Rift & Nested Storytelling Frame Diagram** · **Enlightenment Straight-Line Geometry vs. Geomantic Sha Axis** |
 | Vineland | [chronicle · 32](../data/vineland-timeline/geography.json) | [26 / 7 / 14](../data/vineland-genealogy/geography.json) | [testimony · 24fps Reels, Federal Files & Witness Access](../data/vineland-testimony/map.json) | **Generational Media-Capture & Political Eras Matrix (Print → Film → TV → Mainframe)** · **Karmic Debt & Thanatoid Balance Ledger** |
 | Inherent Vice | [clock · 36](../data/inherent-vice-timeline/geography.json) | — | [faction-board · Golden Fang Evidence Board](../data/inherent-vice-board/map.json) | **Conspiracy / Board-of-Strings Investigation Network** |
-| A Brightness Long Ago | [warp · narrative · 13](../data/a-brightness-long-ago-timeline/geography.json) | [9 / 0 / 9](../data/a-brightness-long-ago-kin/geography.json) | [board · A servant in shadow](../data/a-brightness-long-ago-stairs/map.json) | — |
-| A Song for Arbonne | [warp · narrative · 15](../data/a-song-for-arbonne-timeline/geography.json) | [9 / 1 / 8](../data/a-song-for-arbonne-kin/geography.json) | [board · Whose voice carries?](../data/a-song-for-arbonne-score/map.json) | — |
-| All the Seas of the World | [warp · narrative · 11](../data/all-the-seas-of-the-world-timeline/geography.json) | [5 / 0 / 4](../data/all-the-seas-of-the-world-kin/geography.json) | [board · Four ashore](../data/all-the-seas-of-the-world-watch/map.json) | — |
+| A Brightness Long Ago | [warp · narrative · 36](../data/a-brightness-long-ago-timeline/geography.json) | [34 / 4 / 24](../data/a-brightness-long-ago-kin/geography.json) | [board · A servant in shadow](../data/a-brightness-long-ago-stairs/map.json) | — |
+| A Song for Arbonne | [warp · narrative · 56](../data/a-song-for-arbonne-timeline/geography.json) | [17 / 5 / 17](../data/a-song-for-arbonne-kin/geography.json) | [board · Whose voice carries?](../data/a-song-for-arbonne-score/map.json) | — |
+| All the Seas of the World | [warp · narrative · 36](../data/all-the-seas-of-the-world-timeline/geography.json) | [43 / 4 / 32](../data/all-the-seas-of-the-world-kin/geography.json) | [board · Four ashore](../data/all-the-seas-of-the-world-watch/map.json) | — |
 | Anabasis | [chronicle · 25](../data/anabasis-timeline/geography.json) | — | [itinerary · Two ways past Cerasus](../data/anabasis-itinerary/map.json) | — |
 | Anathem | [warp · narrative · 30](../data/anathem-timeline/geography.json) | — | [board · Was Jad aboard?](../data/anathem-witness/map.json) | — |
 | Argonautica | [chronicle · 55](../data/argonautica-timeline/geography.json) | — | [itinerary · Who keeps the Argo ashore?](../data/argonautica-itinerary/map.json) | — |
@@ -190,7 +190,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Termination Shock | [braid · 16](../data/termination-shock-timeline/geography.json) | — | [itinerary · Houston twice over](../data/termination-shock-itinerary/map.json) | — |
 | Terra Ignota | [chronicle · 15](../data/terra-ignota-timeline/geography.json) | [14 / 2 / 10](../data/terra-ignota-kin/geography.json) | [board · Within reach](../data/terra-ignota-witnesses/map.json) | — |
 | The Last Light of the Sun | [chronicle · 20](../data/the-last-light-of-the-sun-timeline/geography.json) | [6 / 0 / 5](../data/the-last-light-of-the-sun-kin/geography.json) | [board · First struck, first dead](../data/the-last-light-of-the-sun-claim/map.json) | — |
-| The Lions of Al-Rassan | [warp · narrative · 13](../data/the-lions-of-al-rassan-timeline/geography.json) | [7 / 1 / 3](../data/the-lions-of-al-rassan-kin/geography.json) | [board · Garcia’s defence](../data/the-lions-of-al-rassan-testimony/map.json) | — |
+| The Lions of Al-Rassan | [warp · narrative · 53](../data/the-lions-of-al-rassan-timeline/geography.json) | [32 / 7 / 16](../data/the-lions-of-al-rassan-kin/geography.json) | [board · Garcia’s defence](../data/the-lions-of-al-rassan-testimony/map.json) | — |
 | Romance of the Three Kingdoms | [chronicle · 36](../data/three-kingdoms-timeline/geography.json) | [18 / 0 / 16](../data/three-kingdoms-kin/geography.json) | [board · Two claims to Han](../data/three-kingdoms/map.json) | — |
 | History of the Peloponnesian War | [chronicle · 48](../data/thucydides-timeline/geography.json) | — | [itinerary · The road out of Syracuse](../data/thucydides-itinerary/map.json) | — |
 | Tigana | [chronicle · 21](../data/tigana-timeline/geography.json) | [8 / 0 / 5](../data/tigana-kin/geography.json) | [board · The name on their faces](../data/tigana-faces/map.json) | — |
@@ -201,7 +201,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The War of the Worlds | [braid · 15](../data/war-worlds-timeline/geography.json) | — | [itinerary · Two houses, two waits](../data/war-worlds-itinerary/map.json) | — |
 | Water Margin | [chronicle · 29](../data/water-margin-timeline/geography.json) | [8 / 0 / 5](../data/water-margin-kin/geography.json) | [board · Chair and stone](../data/water-margin/map.json) | — |
 | Winesburg, Ohio | [warp · narrative · 15](../data/winesburg-timeline/geography.json) | — | [board · The bleeding fist](../data/winesburg/map.json) | — |
-| Written on the Dark | [braid · 14](../data/written-on-the-dark-timeline/geography.json) | [7 / 1 / 6](../data/written-on-the-dark-kin/geography.json) | [board · After the laugh](../data/written-on-the-dark-score/map.json) | — |
+| Written on the Dark | [braid · 57](../data/written-on-the-dark-timeline/geography.json) | [33 / 4 / 26](../data/written-on-the-dark-kin/geography.json) | [board · After the laugh](../data/written-on-the-dark-score/map.json) | — |
 | Ysabel | [chronicle · 19](../data/ysabel-timeline/geography.json) | [6 / 0 / 6](../data/ysabel-kin/geography.json) | [board · What a year costs](../data/ysabel/map.json) | — |
 | The Decameron | [clock · 36](../data/decameron-timeline/geography.json) | — | [board · Dioneo’s bargain](../data/decameron/map.json) | — |
 | The Diamond Age | [chronicle · 19](../data/diamond-age-timeline/geography.json) | — | [board · Three Primers](../data/diamond-age/map.json) | — |

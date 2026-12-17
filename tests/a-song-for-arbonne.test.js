@@ -24,6 +24,14 @@ test("Blaise hears the revisions and the flattery. Vanne receives no warning.", 
     assert.match(hits.prayer.locator, /¶40/);
     assert.equal(score.geography.sources[hits.coda.refs[0]], allard);
     assert.match(allard, /legislatorsarbonne/);
+    assert.ok(hits.clutch.relatedIds.includes("prayer"));
+    assert.ok(hits.clutch.relatedIds.includes("outcry"));
+    assert.ok(hits.outcry.relatedIds.includes("hail"));
+    assert.ok(!hits.prayer.relatedIds.includes("hail"));
+    assert.ok(hits.coda.relatedIds.includes("arrow"));
+    const sequence = score.geography.spec.filter(m => m.mark === "link" && ["clutch", "outcry", "hail"].includes(m.to));
+    assert.equal(sequence.length, 3);
+    assert.ok(sequence.every(m => m.arrow === "none" && m.tint === "gold"));
   }
 });
 
@@ -47,24 +55,36 @@ test("The two paths break at the change of viewpoint, and the rope tree opens th
   }
 });
 
-test("Vanne descends the plateau rim to the rocks, with relief confined to the watch", () => {
+test("Vanne descends the plateau rim to the rocks. All other relief belongs to the mainland", () => {
   const { coast, hills, rivers, ridges } = island.land;
   const { settlements, regions } = island.places;
-  const [divide] = island.geography.panels.x;
+  const [mainland, divide] = island.geography.panels.x;
   assert.equal(divide, regions["Luth’s watch"][0]);
-  assert.equal(divide, regions["The garden"][2]);
-  const garden = island.geography.structures.filter(s => s.points.every(([x]) => x <= divide));
+  assert.equal(mainland, regions["The garden"][0]);
+  assert.equal(divide, mainland + regions["The garden"][2]);
+  const garden = island.geography.structures.filter(s => s.points.every(([x, y]) => x >= mainland && x <= divide && y < regions["The garden"][3]));
   assert.ok(garden.length >= 120);
-  assert.ok(coast[0].every(([x]) => x <= divide));
+  assert.ok(coast[0].every(([x]) => x >= mainland && x <= divide));
+  assert.ok(coast[2].every(([x]) => x <= mainland));
+  assert.ok(coast.every(p => new Set(p.map(pt => pt.join())).size > 4));
   assert.ok(coast[1].every(([x]) => x >= divide));
-  assert.ok(hills.flat().every(([x, y]) => x > divide && contains(coast[1], x, y)));
+  const rim = hills.filter(line => line.every(([x]) => x > divide));
+  const upland = hills.filter(line => line.every(([x]) => x < mainland));
+  assert.equal(rim.length, 3);
+  assert.equal(rim.length + upland.length, hills.length);
+  assert.ok(rim.flat().every(([x, y]) => contains(coast[1], x, y)));
+  assert.ok(upland.flat().every(([x, y]) => contains(coast[2], x, y)));
   const [x, y] = settlements.Rocks;
-  assert.ok(hills.some(line => line.every(([u]) => u < settlements["Rope tree"][0])));
-  assert.ok(hills.some(line => line.every(([u]) => u > x)));
+  assert.ok(rim.some(line => line.every(([u]) => u < settlements["Rope tree"][0])));
+  assert.ok(rim.some(line => line.every(([u]) => u > x)));
   assert.ok(coast[1].some(([u, v]) => u === x && v === y));
-  assert.ok(hills.flat().some(([u, v]) => u === x && v > settlements["Rope tree"][1] && v < y));
-  assert.deepEqual(rivers, []);
-  assert.deepEqual(ridges, []); // The high crags are a memory of Castle Baude.
+  assert.ok(rim.flat().some(([u, v]) => u === x && v > settlements["Rope tree"][1] && v < y));
+  // No river or mountain chain on Rian’s Island. The crags are a memory of Baude.
+  assert.ok(rivers.length && ridges.length);
+  for (const lines of [rivers, ridges]) assert.ok(lines.flat().every(([u]) => u < mainland));
+  const [lake] = island.land.lakes;
+  assert.ok(!contains(lake, ...settlements.Battle.slice(0, 2)));
+  assert.ok(lake.every(([u, v]) => u < divide && u > mainland && v > regions["The garden"][3]));
 });
 
 test("Luth remembers the murmur during his watch and tries to whistle before the blade stops his scream", () => {
@@ -72,25 +92,70 @@ test("Luth remembers the murmur during his watch and tries to whistle before the
   assert.equal(events.prayer.narrativeRole, "flashback");
   assert.ok(events.baude.t < events.prayer.t);
   assert.ok(events.descent.t < events.whistle.t && events.whistle.t < events.blade.t);
-  for (const row of [...timeline.geography.events, ...timeline.geography.links]) {
+  const g = timeline.geography;
+  const watch = new Set(timeline.books[0].routes[0].stops);
+  assert.equal(watch.size, 15);
+  assert.equal(events.prayer.t, events.thanks.t);
+  assert.ok(events.thanks.order < events.night.order);
+  assert.ok(events.ride.order < events.promise.order && events.ride.t > events.promise.t);
+  assert.ok(events.forest.t < events.price.t && events.price.t < events.owl.t);
+  assert.ok(events.cadar.t < events.kneel.t && events.kneel.t < events.battle.t);
+  assert.ok(events.battle.t < events.arrow.t && events.arrow.t < events.road.t);
+  assert.equal(events.road.id, g.events.at(-1).id);
+  assert.equal(g.tracks.length, 5);
+  assert.ok(g.links.some(link => link.from === "prayer" && link.to === "thanks"));
+  for (const row of [...g.events, ...g.links]) {
     assert.deepEqual(row.books, [timeline.books[0].title]);
-    assert.match(row.locator, /Chapter 1 · ¶/);
-    assert.equal(timeline.geography.sources[row.refs[0]], chapter);
+    assert.ok(row.refs.length && row.refs.every(i => g.sources[i]));
+    assert.ok(row.locator && row.note);
+    if (watch.has(row.name) || ["alone", "eight", "prayer"].includes(row.from)) {
+      assert.match(row.locator, /Chapter 1 · ¶/);
+      assert.equal(g.sources[row.refs[0]], chapter);
+    } else if (row.locator.startsWith("Prologue")) {
+      assert.ok(row.refs.some(i => g.sources[i].includes("everand.com")));
+    }
   }
 });
 
 test("Webb distinguishes named fathers from sponsors and Rosala’s husband", () => {
   const { edges, unions, nodes, sources } = kin.geography;
   const ties = kind => edges.filter(e => e.kind === kind).map(e => [e.from, e.to]);
-  assert.deepEqual(ties("secret-parent"), [["bertran", "first"], ["blaise", "second"]]);
-  assert.deepEqual(ties("parent"), [["aelis", "first"], ["rosala", "second"]]);
+  assert.deepEqual(ties("liaison"), [["ariane", "blaise"]]);
+  assert.deepEqual(ties("secret-parent"), [["bertran", "first"], ["bertran", "rinette"], ["blaise", "second"]]);
+  assert.deepEqual(ties("parent"), [
+    ["bernart", "bertran"], ["aelis", "first"], ["aelis", "rinette"], ["rosala", "second"],
+    ["galbert", "ranald"], ["galbert", "blaise"],
+  ]);
   assert.deepEqual(ties("bond").filter(([, to]) => to === "second"), [["bertran", "second"], ["signe", "second"]]);
   assert.deepEqual(unions[0].partners, ["rosala", "ranald"]);
   assert.ok(!unions[0].children?.length);
+  const marriage = id => unions.find(u => u.kind === "marriage" && u.partners.includes(id));
+  assert.deepEqual(marriage("guibor").children, ["beatritz", "aelis"]);
+  assert.deepEqual(marriage("aelis").partners, ["urte", "aelis"]);
+  assert.ok(!marriage("aelis").children?.length);
+  assert.deepEqual(marriage("rinette").partners, ["rinette", "blaise"]);
+  assert.match(marriage("rinette").label, /pledged/);
+  assert.deepEqual(byId(nodes).second.aliases, ["Cadar"]);
   for (const id of ["first", "second"]) {
     const son = byId(nodes)[id];
     assert.match(sources[son.refs[0]], /webbarbonne/);
     assert.match(son.locator, /Janeen Webb/);
+  }
+});
+
+test("The high road crosses the pass. The patrol and the landing keep their breaks between excerpts", () => {
+  const byName = new Map(island.books[0].routes.map(r => [r.name, r]));
+  assert.deepEqual(byName.get("The road of the Ancients").stops,
+    ["Tavernel", "Barbentain", "Lussan", "Mountain pass", "Gorhaut"]);
+  assert.equal(byName.get("Aelis and her escort").stops.at(-1), "The cottage");
+  assert.equal(byName.get("Luth the archer").stops.at(-1), "Battle");
+  for (const pair of [["Lamp", "Sailboat"], ["Swimmers", "Rough track"], ["Forest", "Battle"], ["The coast", "Island retreat"]]) {
+    const p = island.passages.find(p => p.from === pair[0] && p.to === pair[1]);
+    assert.ok(p.break && p.directed && !p.via);
+  }
+  for (const w of [island, kin]) for (const r of w.books[0].routes) {
+    assert.deepEqual(r.visits.map(v => v.place), r.stops);
+    for (const v of r.visits) assert.ok(v.locator && v.refs.length && v.refs.every(i => w.books[0].sources[i]));
   }
 });
 

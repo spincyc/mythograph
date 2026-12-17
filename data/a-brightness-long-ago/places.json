@@ -1,20 +1,60 @@
 {
   "settlements": {
-    "Seressa": { "at": "seressa", "offset": [0, 58], "major": true, "kind": "illustrated" },
-    "Avegna": { "at": "avegna", "offset": [0, 58], "major": true, "kind": "illustrated" },
-    "Mylasia": { "at": "mylasia", "offset": [0, 58], "major": true, "kind": "illustrated" },
-    "Palace stairs": { "at": "stairs", "offset": [0, 75], "major": true, "kind": "illustrated" }
+    "Seressa": { "at": "seressa", "offset": [-16, 6], "major": true, "kind": "city" },
+    "Avegna": { "at": "avegna", "offset": [-15, 6], "major": true, "kind": "city" },
+    "Mylasia": { "at": "mylasia", "offset": [-15, 5], "major": true, "kind": "city" },
+    "Macera": { "at": "macera", "offset": [0, 32], "major": true, "kind": "city" },
+    "Acorsi": { "at": "acorsi", "offset": [-15, 4], "major": true, "kind": "city" },
+    "Firenta": { "at": "firenta", "offset": [-10, 4], "major": false, "kind": "city" },
+    "Rhodias": { "at": "rhodias", "offset": [0, 29], "major": true, "kind": "city" },
+    "Remigio": { "at": "remigio", "offset": [-15, 6], "major": true, "kind": "city" },
+    "Palace stairs": { "at": "stairs", "offset": [0, 47], "major": true, "kind": "illustrated", "minZoom": 1 },
+    "Great canal": { "at": "canal", "offset": [0, 45], "major": false, "kind": "illustrated", "minZoom": 1 },
+    "School garden": { "at": "garden", "offset": [0, 45], "major": false, "kind": "illustrated", "minZoom": 1 },
+    "City square": { "at": "square", "offset": [0, 45], "major": false, "kind": "illustrated", "minZoom": 1 },
+    "Small gates": { "at": "gate", "offset": [0, 34], "major": false, "kind": "illustrated", "minZoom": 2.8 },
+    "Farmhouse": { "at": "farm", "offset": [0, 32], "major": false, "kind": "illustrated", "minZoom": 1 },
+    "Main stair": { "at": "main", "offset": [0, 45], "major": false, "kind": "illustrated", "minZoom": 1 },
+    "Back stair": { "at": "back", "offset": [0, 45], "major": false, "kind": "illustrated", "minZoom": 1 },
+    "Lower hall": { "at": "hall", "offset": [0, 24], "major": false, "kind": "illustrated", "minZoom": 1.7 },
+    "Morani’s post": { "at": "post", "offset": [0, 25], "major": false, "kind": "illustrated", "minZoom": 1.9 },
+    "Count’s door": { "at": "door", "offset": [0, -22], "major": false, "kind": "illustrated", "minZoom": 1.9 },
+    "Carpet": { "at": "carpet", "offset": [0, 50], "major": false, "kind": "illustrated", "minZoom": 1 },
+    "Fireside": { "at": "hearth", "offset": [0, 43], "major": false, "kind": "illustrated", "minZoom": 1 },
+    "Shutters": { "at": "window", "offset": [0, -69], "major": false, "kind": "illustrated", "minZoom": 1 },
+    "Inner door": { "at": "inner", "offset": [0, 47], "major": false, "kind": "illustrated", "minZoom": 1 },
+    "Bedposts": { "at": "bed", "offset": [0, 77], "major": false, "kind": "illustrated", "minZoom": 1 },
+    "Lion panel": { "at": "lion", "offset": [0, 87], "major": false, "kind": "illustrated", "minZoom": 1 },
+    "Table lamp": { "at": "lamp", "offset": [0, 98], "major": false, "kind": "illustrated", "minZoom": 1 },
+    "Hidden stair": { "at": "secret", "offset": [0, 57], "major": false, "kind": "illustrated", "minZoom": 1 }
+  },
+  "details": {
+    "Bischio": { "at": "bischio", "offset": [-9, 4], "minZoom": 1, "kind": "town" },
+    "Varena": { "at": "varena", "minZoom": 1, "kind": "town" },
+    "Rosso": { "at": "rosso", "offset": [-10, 3], "minZoom": 1, "kind": "town" }
   },
   "titles": {
-    "Danio in shadow": [337, 95, 0, 23, "plain"],
-    "Adria in torchlight": [1063, 95, 0, 23, "plain"],
-    "He knows her": [355, 551, 0, 26, "warning"],
-    "She sees a servant": [1045, 551, 0, 26, "warning"],
-    "The tailor’s son": [192, 909, 0, 19, "plain"],
-    "Seven years at school": [684, 909, 0, 19, "plain"],
-    "The steward’s offer": [1176, 909, 0, 19, "plain"],
-    "The cleric writes": [438, 815, 0, 17, "plain"],
-    "Guarino writes": [930, 815, 0, 17, "plain"]
+    "Batiara": [180, 238, 0, 32, "polity"],
+    "Seressini Sea": [469, 397, -78, 21, "sea"],
+    "Outside the walls": [95, 529, 0, 15, "plain"],
+    "Two letters": [271, 752, 0, 24, "warning"],
+    "Seressa": [95, 921, 0, 16, "plain"],
+    "Avegna": [272, 921, 0, 16, "plain"],
+    "Mylasia": [452, 921, 0, 16, "plain"],
+    "Danio in shadow": [692, 128, 0, 19, "plain"],
+    "Adria in torchlight": [1245, 128, 0, 19, "plain"],
+    "He knows her": [761, 411, 0, 22, "warning"],
+    "She sees a servant": [1161, 411, 0, 22, "warning"],
+    "The count’s chamber": [966, 466, 0, 23, "warning"],
+    "The rope is a decoy": [689, 649, 0, 16, "plain"],
+    "The second room": [746, 700, 0, 22, "warning"],
+    "The third room": [1149, 700, 0, 22, "warning"],
+    "She goes back for the lamp.": [1149, 914, 0, 19, "plain"]
   },
-  "regions": { "The arrival": [0, 0, 1400, 606], "Two letters": [0, 606, 1400, 354] }
+  "regions": {
+    "The arrival": [540, 0, 860, 438],
+    "Two letters": [0, 700, 540, 260],
+    "Batiara": [0, 0, 540, 700],
+    "The escape": [540, 438, 860, 522]
+  }
 }

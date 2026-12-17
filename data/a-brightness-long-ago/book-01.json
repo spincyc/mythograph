@@ -1,6 +1,14 @@
 {
   "title": "A Brightness Long Ago",
-  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780451472991"],
+  "sources": [
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780451472991",
+    "https://www.everand.com/book/769201134/A-Brightness-Long-Ago",
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=15",
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=16",
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=17",
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=12",
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=13"
+  ],
   "routes": [
     {
       "name": "Danio Cerra",
@@ -56,7 +64,645 @@
         }
       ],
       "note": "The tailor’s son follows a cleric’s letter to school and his teacher’s recommendation to court. On a fourth errand he sees a woman he knows approaching the count’s door."
+    },
+    {
+      "name": "What the school gave Danio",
+      "time": "Chapter I",
+      "note": "The pupils discuss both distant events and the nearby court. The school closes before the telling. The last stop is a memorial.",
+      "stops": ["Great canal", "Seressa", "Avegna", "Mylasia", "School garden", "Avegna"],
+      "visits": [
+        {
+          "id": "pupil/sanctuary",
+          "place": "Great canal",
+          "label": "A cleric notices",
+          "locator": "Chapter I · units 9–10",
+          "refs": [0],
+          "note": "The neighbourhood sanctuary stands by Seressa’s great canal. A cleric sees how easily Danio handles words and numbers."
+        },
+        {
+          "id": "pupil/patron",
+          "place": "Seressa",
+          "label": "Through the tailor",
+          "locator": "Chapter I · units 11–12",
+          "refs": [0],
+          "note": "An appeal to a customer gives the cleric someone to write to. His letter goes to a council member.",
+          "links": [
+            { "label": "Through the tailor", "hash": "#a-brightness-long-ago-timeline?event=cleric" }
+          ]
+        },
+        {
+          "id": "pupil/lessons",
+          "place": "Avegna",
+          "label": "Learning to speak",
+          "locator": "Chapter I · units 13–15",
+          "refs": [0],
+          "note": "The tailor’s son is taught how to address people on both sides of the social divide. Some subjects still require discretion."
+        },
+        {
+          "id": "pupil/stories",
+          "place": "Mylasia",
+          "label": "News from court",
+          "locator": "Chapter I · units 27–33",
+          "refs": [0],
+          "note": "Stories of what happens to young people in Uberto’s rooms have already reached the school. Some pupils joke about power.",
+          "links": [
+            { "label": "News from court", "hash": "#a-brightness-long-ago-timeline?event=stories" }
+          ]
+        },
+        {
+          "id": "pupil/guest",
+          "place": "School garden",
+          "label": "A lesson cut short",
+          "locator": "Chapter I · the twins’ song and Folco’s departure",
+          "note": "Danio expects to demonstrate his riding. Folco is pressed for time. What the pupil takes away from the garden is a face and a name.",
+          "refs": [1],
+          "links": [
+            { "label": "A lesson cut short", "hash": "#a-brightness-long-ago-timeline?event=garden" }
+          ]
+        },
+        {
+          "id": "pupil/memory",
+          "place": "Avegna",
+          "label": "A bust in the courtyard",
+          "locator": "Chapter I · unit 13",
+          "refs": [0],
+          "note": "The rooms that used to house the school now stand empty of its pupils. Guarino survives in a bust outside them.",
+          "links": [
+            { "label": "A bust in the courtyard", "hash": "#a-brightness-long-ago-timeline?event=bust" }
+          ]
+        }
+      ],
+      "refs": [0, 1]
+    },
+    {
+      "name": "Folco and the city between",
+      "time": "Chapter I",
+      "note": "Follow succession, negotiations and a bid for power. The cities discussed during Folco’s visit mark political interests. The visit gives no itinerary for an army.",
+      "stops": ["Avegna", "Acorsi", "School garden", "Rhodias", "Firenta", "Mylasia", "Remigio"],
+      "visits": [
+        {
+          "id": "folco/graduate",
+          "place": "Avegna",
+          "label": "The famous pupil",
+          "locator": "Chapter I · Folco’s second morning in Avegna",
+          "note": "Folco once studied with Guarino. He remembers singing the school greeting himself.",
+          "refs": [1, 3]
+        },
+        {
+          "id": "folco/succession",
+          "place": "Acorsi",
+          "label": "His father’s death",
+          "locator": "Chapter I · Folco’s second morning in Avegna",
+          "note": "His father has been dead for some years. Folco now rules Acorsi and commands a company available for hire.",
+          "refs": [1, 3, 5]
+        },
+        {
+          "id": "folco/guest",
+          "place": "School garden",
+          "label": "A visit before the hunt",
+          "locator": "Chapter I · the twins’ song",
+          "note": "Folco breaks off a visit to Avegna’s ruling brothers to greet his old teacher. He brings Coppo and Adria.",
+          "refs": [1],
+          "links": [
+            { "label": "A visit before the hunt", "hash": "#a-brightness-long-ago-timeline?event=song" }
+          ]
+        },
+        {
+          "id": "folco/patriarch",
+          "place": "Rhodias",
+          "label": "A subject for the ride",
+          "locator": "Chapter I · the invitation to dine after the hunt",
+          "note": "Rhodias is one of the two subjects Folco names to Guarino. The High Patriarch based there is a nephew of the banker who rules Firenta.",
+          "refs": [1, 4, 6]
+        },
+        {
+          "id": "folco/offer",
+          "place": "Firenta",
+          "label": "A banker wants an army",
+          "locator": "Chapter I · Guarino and Folco on the Sardis",
+          "note": "When Guarino mentions the family’s growing power, Folco says that Piero Sardi wants to hire his army again.",
+          "refs": [1, 4],
+          "links": [
+            { "label": "A banker wants an army", "hash": "#a-brightness-long-ago-timeline?event=offer" }
+          ]
+        },
+        {
+          "id": "folco/target",
+          "place": "Mylasia",
+          "label": "A city within reach",
+          "locator": "Chapter I · Adria weighs Folco’s ambitions during the search",
+          "note": "Uberto’s death could give Folco a chance to take the city. Adria judges immediate success unlikely.",
+          "refs": [1, 5],
+          "links": [
+            { "label": "A city within reach", "hash": "#a-brightness-long-ago-timeline?event=rivals" }
+          ]
+        },
+        {
+          "id": "folco/enemy",
+          "place": "Remigio",
+          "label": "Pressure to the south",
+          "locator": "Chapter I · Adria weighs Folco’s ambitions during the search",
+          "note": "Merely moving closer may provoke Teobaldo Monticola into a mistake. Remigio lies south of Mylasia on the same coast.",
+          "refs": [1, 3, 6]
+        }
+      ],
+      "refs": [1, 3, 5, 4, 6]
+    },
+    {
+      "name": "Adria Ripoli",
+      "time": "Chapter I",
+      "note": "The duke’s daughter, a visitor to the school, becomes a supposed farm girl. Compare the two names Danio hears.",
+      "stops": [
+        "Macera", "School garden", "Acorsi", "Farmhouse", "Mylasia", "Lower hall", "Main stair", "Morani’s post",
+        "Count’s door"
+      ],
+      "visits": [
+        {
+          "id": "adria/home",
+          "place": "Macera",
+          "label": "A hunter’s memory",
+          "locator": "Chapter I · the hunting scenes on the right wall",
+          "note": "The daughter of Arimanno and Corinna recalls hunting in the woods outside her family’s palace. The thought steadies her in Uberto’s rooms.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "adria/visit",
+          "place": "School garden",
+          "label": "A name spoken aloud",
+          "locator": "Chapter I · Folco calls his companions away",
+          "note": "In Avegna she walks in with Folco and leaves with him. Hearing her name lets Danio connect the tall visitor with the Ripoli family.",
+          "refs": [1],
+          "links": [
+            { "label": "A name spoken aloud", "hash": "#a-brightness-long-ago-timeline?event=name" }
+          ]
+        },
+        {
+          "id": "adria/briefing",
+          "place": "Acorsi",
+          "label": "An assurance",
+          "locator": "Chapter I · Adria remembers a promise at the instant she is wounded",
+          "note": "A man in Folco’s service had assured Adria in Acorsi that she could survive the attempt. His assurance matters when the count draws blood.",
+          "refs": [1]
+        },
+        {
+          "id": "adria/farm",
+          "place": "Farmhouse",
+          "label": "Four months on a farm",
+          "locator": "Chapter I · the false name she gives Morani",
+          "note": "A farmer and his partner are paid to pass her off as a relative who has lost her mother. She lets neighbours see her and avoids the market.",
+          "refs": [1],
+          "links": [
+            { "label": "Four months on a farm", "hash": "#a-brightness-long-ago-timeline?event=farm" }
+          ]
+        },
+        {
+          "id": "adria/summons",
+          "place": "Mylasia",
+          "label": "The count sends for her",
+          "locator": "Chapter I · the summons and the missing informant",
+          "note": "Someone has spoken to the palace guards. She can only guess who needed the money.",
+          "refs": [1, 4],
+          "links": [
+            { "label": "The count sends for her", "hash": "#a-brightness-long-ago-timeline?event=summons" }
+          ]
+        },
+        {
+          "id": "adria/hall",
+          "place": "Lower hall",
+          "label": "The first search",
+          "locator": "Chapter I · Morani repeats the guards’ search",
+          "note": "The guards search Adria downstairs. She contrasts their conduct with the steward’s.",
+          "refs": [1]
+        },
+        {
+          "id": "adria/ascent",
+          "place": "Main stair",
+          "label": "Between torches",
+          "locator": "Chapter I · units 39–43, 49",
+          "refs": [0],
+          "note": "The guards lead her up. She sees a figure in the shadow opposite and gives him no importance.",
+          "links": [
+            { "label": "Between torches", "hash": "#a-brightness-long-ago-timeline?event=outline" }
+          ]
+        },
+        {
+          "id": "adria/steward",
+          "place": "Morani’s post",
+          "label": "An assumed name",
+          "locator": "Chapter I · the question about her name",
+          "note": "She gives the steward the name invented at the farm. From the other stair Danio can hear that it differs from the one he knows.",
+          "refs": [1],
+          "links": [
+            { "label": "An assumed name", "hash": "#a-brightness-long-ago-timeline?event=alias" }
+          ]
+        },
+        {
+          "id": "adria/entry",
+          "place": "Count’s door",
+          "label": "A voice inside",
+          "locator": "Chapter I · Morani knocks and opens the heavy door",
+          "note": "The count’s prompt answer frightens her. The steward admits her and shuts the door.",
+          "refs": [1],
+          "links": [
+            { "label": "A voice inside", "hash": "#a-brightness-long-ago-timeline?event=entry" }
+          ]
+        }
+      ],
+      "refs": [1, 2, 4, 0]
+    },
+    {
+      "name": "What reached the school",
+      "time": "Chapter I",
+      "note": "Reports travel beyond Mylasia. The deaths, the payments and the precautions families take are parts of a repeated practice.",
+      "stops": ["Mylasia", "Count’s door", "Small gates", "Farmhouse", "Avegna", "Mylasia"],
+      "visits": [
+        {
+          "id": "household/walls",
+          "place": "Mylasia",
+          "label": "The bargain for safety",
+          "locator": "Chapter I · units 23–26",
+          "refs": [0],
+          "note": "Danio asks what people will tolerate from a ruler who keeps war and hunger outside their walls."
+        },
+        {
+          "id": "household/rooms",
+          "place": "Count’s door",
+          "label": "What servants know",
+          "locator": "Chapter I · units 26–28, 35–38",
+          "refs": [0],
+          "note": "The steward and his companion hear sounds beyond the door. The count’s abuse of his power is an open secret."
+        },
+        {
+          "id": "household/gate",
+          "place": "Small gates",
+          "label": "Reports of bodies",
+          "locator": "Chapter I · units 27–28",
+          "refs": [0],
+          "note": "Danio recalls accounts of dead victims carried out at night through lesser palace gates."
+        },
+        {
+          "id": "household/farms",
+          "place": "Farmhouse",
+          "label": "Daughters sent away",
+          "locator": "Chapter I · units 29–33",
+          "refs": [0],
+          "note": "Households in town and on neighbouring farms send girls away. A farm becomes a plausible place to find a newcomer."
+        },
+        {
+          "id": "household/rumour",
+          "place": "Avegna",
+          "label": "A subject for jokes",
+          "locator": "Chapter I · units 30–31",
+          "refs": [0],
+          "note": "Even before Danio takes the post, fellow pupils discuss the privileges of rulers while leaving the deaths out of their jokes."
+        },
+        {
+          "id": "household/reckoning",
+          "place": "Mylasia",
+          "label": "Some return",
+          "locator": "Chapter I · units 32–33",
+          "refs": [0],
+          "note": "Danio corrects the impression that every visitor died. Many went home with coins and with damage that payment could hardly undo."
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "The guards’ field of view",
+      "time": "Chapter I",
+      "note": "Two guards escort Adria upstairs and withdraw. Danio’s absence from their account is crucial to his survival.",
+      "stops": ["Farmhouse", "Lower hall", "Main stair", "Palace stairs", "Main stair", "Lower hall"],
+      "visits": [
+        {
+          "id": "guards/report",
+          "place": "Farmhouse",
+          "label": "An anonymous report",
+          "locator": "Chapter I · Adria considers the price of an informant",
+          "note": "Adria and Folco counted on word of her reaching the guards. Her speculation about the informer is all the evidence we have.",
+          "refs": [1]
+        },
+        {
+          "id": "guards/search",
+          "place": "Lower hall",
+          "label": "A search downstairs",
+          "locator": "Chapter I · the steward’s second search",
+          "note": "The first inspection fails to disclose a weapon. Morani will be answerable for the second.",
+          "refs": [1]
+        },
+        {
+          "id": "guards/light",
+          "place": "Main stair",
+          "label": "A guarded ascent",
+          "locator": "Chapter I · units 39–40",
+          "refs": [0],
+          "note": "Their charge is visible between the torches. On the opposite stair Danio can see the party."
+        },
+        {
+          "id": "guards/witness",
+          "place": "Palace stairs",
+          "label": "One attendant visible",
+          "locator": "Chapter I · units 39–43",
+          "refs": [0],
+          "note": "Danio believes the guards see Morani alone at the post. He thinks he would have shared the punishment had he stood beside him."
+        },
+        {
+          "id": "guards/leave",
+          "place": "Main stair",
+          "label": "The escort withdraws",
+          "locator": "Chapter I · Adria looks across again before the knock",
+          "note": "Adria notices the disappearance of both guards. The other figure is still visible.",
+          "refs": [1],
+          "links": [
+            { "label": "The escort withdraws", "hash": "#a-brightness-long-ago-timeline?event=withdraw" }
+          ]
+        },
+        {
+          "id": "guards/down",
+          "place": "Lower hall",
+          "label": "Below once more",
+          "locator": "Chapter I · Adria’s second glimpse of the servant",
+          "note": "The men have gone back down. The steward has spoken of calling guards again to escort her home.",
+          "refs": [1]
+        }
+      ],
+      "refs": [1, 0]
+    },
+    {
+      "name": "Morani di Rosso",
+      "time": "Chapter I",
+      "note": "Follow the steward’s responsibility from the old friendship through his formal post to a public execution.",
+      "stops": [
+        "Avegna", "Mylasia", "Morani’s post", "Back stair", "Main stair", "Morani’s post", "Count’s door",
+        "City square"
+      ],
+      "visits": [
+        {
+          "id": "morani/friend",
+          "place": "Avegna",
+          "label": "Guarino writes",
+          "locator": "Chapter I · units 18–20",
+          "refs": [0],
+          "note": "An old friend recommends a pupil. The letter begins a relationship Danio later judges himself for."
+        },
+        {
+          "id": "morani/hire",
+          "place": "Mylasia",
+          "label": "The appointment",
+          "locator": "Chapter I · units 8, 20–23",
+          "refs": [0],
+          "note": "The chief steward accepts Guarino’s recommendation. Danio later says that the man who hired him also saved his life."
+        },
+        {
+          "id": "morani/watch",
+          "place": "Morani’s post",
+          "label": "A burden he takes himself",
+          "locator": "Chapter I · units 34–36",
+          "refs": [0],
+          "note": "For years Morani has apparently stood outside the count’s rooms when visitors are expected. Danio joins him during the summer and autumn."
+        },
+        {
+          "id": "morani/errand",
+          "place": "Back stair",
+          "label": "A deliberate absence",
+          "locator": "Chapter I · units 34–38",
+          "refs": [0],
+          "note": "Sending the pupil away for wine removes him during each arrival. Danio can offer several reasons why the steward keeps him near at other times.",
+          "links": [
+            { "label": "A deliberate absence", "hash": "#a-brightness-long-ago-timeline?event=wine" }
+          ]
+        },
+        {
+          "id": "morani/greeting",
+          "place": "Main stair",
+          "label": "A formal responsibility",
+          "locator": "Chapter I · units 39–40",
+          "refs": [0],
+          "note": "Morani alone receives the visitor and examines her for weapons. The guards do not see the returning aide."
+        },
+        {
+          "id": "morani/smile",
+          "place": "Morani’s post",
+          "label": "An anxious smile",
+          "locator": "Chapter I · units 49–52",
+          "refs": [0],
+          "note": "The young woman needs the steward to read her fear as natural in a girl sent to the count."
+        },
+        {
+          "id": "morani/door",
+          "place": "Count’s door",
+          "label": "One knock",
+          "locator": "Chapter I · the knock and the count’s reply",
+          "note": "The steward opens the door on command. Adria knows how much danger her admission puts him in.",
+          "refs": [1]
+        },
+        {
+          "id": "morani/square",
+          "place": "City square",
+          "label": "The steward’s execution",
+          "locator": "Chapter I · units 44–47",
+          "refs": [0],
+          "note": "Danio anticipates the public killing of the father of small children. He blames his silence for a death he could not know how to avert.",
+          "links": [
+            { "label": "The steward’s execution", "hash": "#a-brightness-long-ago-timeline?event=execution" }
+          ]
+        }
+      ],
+      "refs": [0, 1]
+    },
+    {
+      "name": "The escape Folco wants believed",
+      "time": "Chapter I",
+      "note": "Compare a visible escape line with the route described by a former servant. Adria never climbs down the rope.",
+      "stops": ["Macera", "Mylasia", "Shutters", "City square", "Inner door", "Lion panel", "Hidden stair"],
+      "visits": [
+        {
+          "id": "decoy/home",
+          "place": "Macera",
+          "label": "A family precedent",
+          "locator": "Chapter I · the open window and the former servant",
+          "note": "Adria already knows about concealed stairs from her own family’s palace.",
+          "refs": [1]
+        },
+        {
+          "id": "decoy/count",
+          "place": "Mylasia",
+          "label": "Inside knowledge",
+          "locator": "Chapter I · the open window and the former servant",
+          "note": "Folco pays someone formerly employed at the palace to describe the inner rooms. An agent skilled at climbing is in the city.",
+          "refs": [1]
+        },
+        {
+          "id": "decoy/rope",
+          "place": "Shutters",
+          "label": "A prepared distraction",
+          "locator": "Chapter I · the rope on the spike",
+          "note": "Adria sees the hanging rope. She reconstructs how an agent could have prepared the fixing earlier and attached the rope tonight.",
+          "refs": [1],
+          "links": [
+            { "label": "A prepared distraction", "hash": "#a-brightness-long-ago-timeline?event=rope" }
+          ]
+        },
+        {
+          "id": "decoy/guards",
+          "place": "City square",
+          "label": "Where the guards should look",
+          "locator": "Chapter I · the imagined pursuit below the window",
+          "note": "The open shutters should draw the searchers to the square. Guards there would make such a descent perilous even if Adria were a climber.",
+          "refs": [1]
+        },
+        {
+          "id": "decoy/real",
+          "place": "Inner door",
+          "label": "The other exit",
+          "locator": "Chapter I · instructions for the inner rooms",
+          "note": "The map in Adria’s head begins at the partly open door to her left. The direction comes from inside knowledge.",
+          "refs": [1]
+        },
+        {
+          "id": "decoy/latch",
+          "place": "Lion panel",
+          "label": "An unusual latch",
+          "locator": "Chapter I · the third room beyond the fireplace",
+          "note": "Instructions single out a carving in the third room. A latch in the lion’s mouth opens the panel.",
+          "refs": [1]
+        },
+        {
+          "id": "decoy/hope",
+          "place": "Hidden stair",
+          "label": "What waits below",
+          "locator": "Chapter I · the horse and men she expects below",
+          "note": "Men and a horse are supposed to be waiting for her. At this point she still has to get down.",
+          "refs": [1]
+        }
+      ],
+      "refs": [1]
+    },
+    {
+      "name": "Adria after the door closes",
+      "time": "Chapter I",
+      "note": "The wounded woman doubles back twice. The first return is for a dressing, the second for a light. The drawing unfolds the rooms in reading order.",
+      "stops": [
+        "Count’s door", "Carpet", "Fireside", "Carpet", "Shutters", "Carpet", "Inner door", "Bedposts",
+        "Lion panel", "Table lamp", "Lion panel", "Hidden stair"
+      ],
+      "visits": [
+        {
+          "id": "wounded/entry",
+          "place": "Count’s door",
+          "label": "Alone with Uberto",
+          "locator": "Chapter I · first survey of the room",
+          "note": "Inside, Adria notices the two windows, the door on the left and the hunting scenes on the right.",
+          "refs": [1]
+        },
+        {
+          "id": "wounded/kneel",
+          "place": "Carpet",
+          "label": "Playing the country girl",
+          "locator": "Chapter I · the salute and the attack",
+          "note": "She kneels awkwardly to match her disguise. Uberto wounds her in the thigh as she carries out her own attack.",
+          "refs": [1],
+          "links": [
+            { "label": "Playing the country girl", "hash": "#a-brightness-long-ago-timeline?event=wound" }
+          ]
+        },
+        {
+          "id": "wounded/wait",
+          "place": "Fireside",
+          "label": "Waiting for the poison",
+          "locator": "Chapter I · her hand on the wall by the fire",
+          "note": "Adria leans on the wall and keeps him talking. Which fireplace she reaches is unclear.",
+          "refs": [1],
+          "links": [
+            { "label": "Waiting for the poison", "hash": "#a-brightness-long-ago-timeline?event=wait" }
+          ]
+        },
+        {
+          "id": "wounded/return",
+          "place": "Carpet",
+          "label": "Her own voice",
+          "locator": "Chapter I · Uberto falls on the carpet",
+          "note": "When he can no longer call for help, she takes his knife and declares her name and Folco’s. She stays to see him die.",
+          "refs": [1],
+          "links": [
+            { "label": "Her own voice", "hash": "#a-brightness-long-ago-timeline?event=declaration" }
+          ]
+        },
+        {
+          "id": "wounded/window",
+          "place": "Shutters",
+          "label": "A false way out",
+          "locator": "Chapter I · the shuttered window",
+          "note": "She crosses to the windows, opens the one without fixed glass and finds the rope. She leaves the shutters open.",
+          "refs": [1]
+        },
+        {
+          "id": "wounded/bandage",
+          "place": "Carpet",
+          "label": "Back to the body",
+          "locator": "Chapter I · the torn robe and belt",
+          "note": "She returns for cloth and a belt to bind the wound. A trail of blood could give away the real exit.",
+          "refs": [1],
+          "links": [
+            { "label": "Back to the body", "hash": "#a-brightness-long-ago-timeline?event=dressing" }
+          ]
+        },
+        {
+          "id": "wounded/through",
+          "place": "Inner door",
+          "label": "A half-open door",
+          "locator": "Chapter I · the half-open door",
+          "note": "She goes through the door she saw on entry. The pain makes each step uncertain.",
+          "refs": [1]
+        },
+        {
+          "id": "wounded/balance",
+          "place": "Bedposts",
+          "label": "Support in the second room",
+          "locator": "Chapter I · the crossing of the inner rooms",
+          "note": "Tables, walls and the posts of a bed help her keep moving.",
+          "refs": [1]
+        },
+        {
+          "id": "wounded/open",
+          "place": "Lion panel",
+          "label": "The third room",
+          "locator": "Chapter I · the lion’s mouth",
+          "note": "She finds the carving and opens the panel. The stair behind it is too dark.",
+          "refs": [1],
+          "links": [
+            { "label": "The third room", "hash": "#a-brightness-long-ago-timeline?event=lion" }
+          ]
+        },
+        {
+          "id": "wounded/light",
+          "place": "Table lamp",
+          "label": "Across the room again",
+          "locator": "Chapter I · the lamp and the buttons",
+          "note": "She fetches a lamp from a table. Even now she stops to fasten her gown.",
+          "refs": [1]
+        },
+        {
+          "id": "wounded/close",
+          "place": "Lion panel",
+          "label": "The panel closes",
+          "locator": "Chapter I · the last glimpse of the inner rooms",
+          "note": "She stoops to enter and pulls the panel shut. She cannot undo any traces left on the rugs.",
+          "refs": [1]
+        },
+        {
+          "id": "wounded/steps",
+          "place": "Hidden stair",
+          "label": "A few steps",
+          "locator": "Chapter I · the lamp on the narrow stone stairs",
+          "note": "Two levels of slippery stairs lie ahead. After only a few steps she believes she cannot make it.",
+          "refs": [1],
+          "links": [
+            { "label": "A few steps", "hash": "#a-brightness-long-ago-timeline?event=steps" }
+          ]
+        }
+      ],
+      "refs": [1]
     }
   ],
-  "limits": "The publisher’s Chapter I sample ends with Adria facing the steward. Its heading and dividers count in the 52 units. The publisher’s synopsis supplies the names Danio Cerra and Adria Ripoli."
+  "limits": "Chapter I and the book’s front matter. Units count the heading and dividers in Penguin’s 52-unit excerpt. Named scenes follow the longer Penguin preview on Everand through Danio’s account of the school garden and the false name. The preview breaks off before we learn how Adria gets down."
 }

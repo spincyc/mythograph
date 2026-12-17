@@ -138,3 +138,27 @@ Register · Neal Stephenson · [Reading guide](../../docs/readings/shorter.md#re
 The UK contents place Proudfoot between the two Wired reports. The introduction describes an unnamed, unfinished sentence and Publishers Weekly supplies the title. The Perlego previews omit the sentence itself, and a listener’s transcription remains unchecked against the book.
 
 [Some Remarks, Stephenson’s introduction and contents, UK edition](https://www.perlego.com/book/3522764/some-remarks-pdf) · [Publishers Weekly · Some Remarks · opening review paragraph](https://www.publishersweekly.com/978-0-06-202443-5) · [LibraryThing · mahsdad’s 2022 thread · listening notes on Some Remarks](https://www.librarything.com/topic/338077)
+
+## Limits of the illustrated readings
+
+The following sheets have their own primary evidence. These notes identify the extent of that evidence and the remaining gaps in narrative coverage.
+
+### A Brightness Long Ago
+
+The [Penguin ebook preview](https://www.everand.com/book/769201134/A-Brightness-Long-Ago) ends in Chapter I after Danio recalls the encounter in the school garden. The [paperback map and cast](https://www.penguinrandomhouse.com/books/317337/a-brightness-long-ago-by-guy-gavriel-kay/) support the coast and the family relationships. The stairs board follows the palace sequence. For the regional journeys and chronology, check the later rescue, race and rivalry against the rest of the novel. The dossier reports criticism of those scenes.
+
+### All the Seas of the World
+
+The [publisher excerpt](https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053) supports the lookout board through the boat’s return. The [Berkley ebook sample](https://sno-isle.overdrive.com/media/6510130) adds the cast, the first two chapters and part of Chapter III. Nadia is in Abeneven by the end of the sample. Her ride into the city falls between scenes. The regional map and chronology still need the rest of Chapter III and Chapters IV–XVI.
+
+### A Song for Arbonne
+
+The [Penguin preview](https://www.everand.com/book/769144660/A-Song-for-Arbonne) and the [authorized extract](https://brightweavings.com/arbonne-2/) establish the prologue, the interception, and the watch. Later locators identify passages quoted by the critics, including [Borowska-Szerszun](https://brightweavings.com/wp-content/uploads/2019/07/Faire_Ladies_Re-Imagined_Female_Characte.pdf) and [Walsh](https://dspace.library.uvic.ca/server/api/core/bitstreams/e940bac7-3960-43b1-b98f-7d89d379698d/content). The chronology and patrol routes retain the breaks between those passages.
+
+### The Lions of Al-Rassan
+
+The [HarperVoyager preview](https://litres.com/book/guy-gavriel-kay/the-lions-of-al-rassan-39798569/read/) includes the cast, prologue and Chapters 1–6. The [separate ranch extract](https://brightweavings.com/lions-2/) supplies the paragraph numbers on Garcia’s ride. Later locators distinguish passages quoted in the discussions by [Taylor](https://brightweavings.com/denalions/), [Rettino](https://brightweavings.com/fantasies-of-history-guy-gavriel-kays-synthesis-of-the-historical-fantasy-novel/) and [Kleander](https://brightweavings.com/presentreality/) from the earlier continuous reading. The map covers the opening campaigns and the ranch. Later campaigns need a continuous primary reading.
+
+### Written on the Dark
+
+The [Ace preview](https://www.everand.com/book/861423409/Written-on-the-Dark) includes Silvy’s third-floor view. Indexed passages support the extended chronology. [Page 114](https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA114&vq=leave) dates Thierry’s plans relative to the hearing. [Page 118](https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA118&vq=leave) gives de Vaux’s advice. The date of departure remains uncertain.

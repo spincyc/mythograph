@@ -1,139 +1,477 @@
 {
   "chart": "genealogy",
-  "note": "Read down from the parents and uncle, then up from the teacher and steward. Adria chooses to act on her uncle’s proposal. Danio says nothing and later remembers the children who lost their father. Only Danio recognizes the person across the landing. The line between the two marks that single glance.",
-  "sources": ["https://www.penguinrandomhouseretail.com/book/?isbn=9780451472991"],
-  "cartouche": [700, 51],
+  "note": "Read down from the parents and uncle, then up from the teacher and steward. Folco is an uncle by marriage. For Teobaldo the two unions lead to different sons. The cast gives birth order without deciding an heir. Its city headings usually give origins. Office, service and rivalry also connect people who share no stated blood tie.",
+  "sources": [
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780451472991",
+    "https://www.everand.com/book/769201134/A-Brightness-Long-Ago",
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=15",
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=16",
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=17",
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=12",
+    "https://insight.penguinrandomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780451472991&pPageID=13"
+  ],
+  "cartouche": [699, 56],
   "houses": [
-    { "id": "home", "name": "Danio’s family", "color": "#285966" },
-    { "id": "plan", "name": "Adria’s family", "color": "#873c2d" }
+    { "id": "home", "name": "Cerra", "color": "#285966" },
+    { "id": "plan", "name": "Ripoli", "color": "#873c2d" },
+    { "id": "acorsi", "name": "Acorsi", "color": "#865728" },
+    { "id": "remigio", "name": "Monticola", "color": "#4a5173" },
+    { "id": "avegna", "name": "Ricciardiano", "color": "#416439" },
+    { "id": "sardi", "name": "Sardi", "color": "#6e493e" },
+    { "id": "sacchetti", "name": "Sacchetti", "color": "#286356" },
+    { "id": "valeri", "name": "Valeri", "color": "#82556b" },
+    { "id": "rosso", "name": "Di Rosso", "color": "#655438" }
   ],
   "nodes": [
     {
       "id": "tailor",
       "name": "The tailor",
       "epithet": "Seressa",
+      "at": [220, 175],
+      "house": "home",
+      "w": 146,
+      "h": 54,
+      "size": 15,
       "locator": "Chapter I · units 9–12",
       "refs": [0],
-      "note": "A fitting puts the tailor in the company of men of rank. One such customer hears about his son before the cleric’s letter arrives.",
-      "w": 224,
-      "h": 74,
-      "size": 18,
-      "house": "home",
-      "at": [323.7, 218],
-      "generation": 0
+      "note": "A fitting puts the tailor in the company of men of rank. One such customer hears about his son before the cleric’s letter arrives."
     },
     {
       "id": "mother",
       "name": "Danio’s mother",
       "epithet": "A farewell",
+      "at": [424, 175],
+      "house": "home",
+      "w": 146,
+      "h": 54,
+      "size": 15,
       "locator": "Chapter I · units 11–12",
       "refs": [0],
-      "note": "She chases a cat away from a yellow bird before hugging Danio goodbye. He tells us what she did and stops short of claiming to know whether she cried.",
-      "w": 224,
-      "h": 74,
-      "size": 18,
-      "house": "home",
-      "at": [748.7, 218],
-      "generation": 0
-    },
-    {
-      "id": "folco",
-      "name": "Folco",
-      "epithet": "A proposal",
-      "locator": "Chapter I · units 50–52",
-      "refs": [0],
-      "note": "Folco offers Adria a dangerous task. She sees two reasons to trust him with her life. She is his niece and she is of use to him.",
-      "w": 224,
-      "h": 74,
-      "size": 18,
-      "house": "plan",
-      "at": [1173.7, 218],
-      "generation": 0
+      "note": "She chases a cat away from a yellow bird before hugging Danio goodbye. He tells us what she did and stops short of claiming to know whether she cried."
     },
     {
       "id": "alviso",
       "name": "Alviso",
       "epithet": "Bookseller",
+      "at": [113, 325],
+      "house": "home",
+      "w": 146,
+      "h": 54,
+      "size": 15,
       "locator": "Chapter I · units 21–22",
       "refs": [0],
-      "note": "Alviso opens a shop beside a canal. Only in imagination does Danio go home to sell books.",
-      "w": 224,
-      "h": 74,
-      "size": 18,
-      "house": "home",
-      "at": [182, 458],
-      "generation": 1
+      "note": "Alviso opens a shop beside a canal. Only in imagination does Danio go home to sell books."
     },
     {
       "id": "danio",
       "name": "Danio Cerra",
       "epithet": "On the back stair",
-      "locator": "Chapter I · units 39–47",
-      "refs": [0],
-      "note": "The tailor’s son knows the woman on sight. His later self still asks what he owes the steward for staying silent.",
-      "w": 224,
-      "h": 74,
-      "size": 18,
+      "at": [345, 325],
       "house": "home",
-      "major": true,
-      "solid": true,
-      "at": [607, 458],
-      "generation": 1
-    },
-    {
-      "id": "adria",
-      "name": "Adria Ripoli",
-      "epithet": "Coming up by torchlight",
-      "locator": "Chapter I · units 49–52",
-      "refs": [0],
-      "note": "Folco’s niece sees a servant and gives him little thought. She needs to persuade Morani that her unease has an innocent cause.",
-      "w": 224,
-      "h": 74,
+      "w": 181,
+      "h": 65,
       "size": 18,
-      "house": "plan",
+      "locator": "Chapter I · units 39–47",
+      "refs": [0, 2],
+      "note": "The tailor’s son knows the woman on sight. His later self still asks what he owes the steward for staying silent.",
       "major": true,
       "solid": true,
-      "at": [1032, 458],
-      "generation": 1
+      "aliases": ["Guidanio Cerra", "Danino"]
     },
     {
       "id": "guarino",
       "name": "Guarino",
       "epithet": "Teacher in Avegna",
+      "at": [154, 461],
+      "w": 146,
+      "h": 54,
+      "size": 15,
       "locator": "Chapter I · units 13–20",
-      "refs": [0],
+      "refs": [0, 3],
       "note": "Guarino wants his pupils to put their learning to use. A letter to an old friend opens the court to Danio.",
-      "w": 224,
-      "h": 74,
-      "size": 18,
-      "at": [368, 701],
-      "generation": 2
+      "aliases": ["Guarino Peselli"]
     },
     {
       "id": "morani",
       "name": "Morani di Rosso",
       "epithet": "Chief steward",
+      "at": [392, 461],
+      "house": "rosso",
+      "w": 146,
+      "h": 54,
+      "size": 15,
       "locator": "Chapter I · units 18–20, 34–38",
       "refs": [0],
-      "note": "Morani takes the post outside the count’s door himself. He makes sure the young man in his charge will be away when a guest arrives.",
-      "w": 224,
-      "h": 74,
-      "size": 18,
-      "at": [793, 701],
-      "generation": 2
+      "note": "Morani takes the post outside the count’s door himself. He makes sure the young man in his charge will be away when a guest arrives."
     },
     {
       "id": "children",
       "name": "Morani’s children",
       "epithet": "Still young",
+      "at": [519, 575],
+      "house": "rosso",
+      "w": 146,
+      "h": 54,
+      "size": 15,
       "locator": "Chapter I · units 44–47",
       "refs": [0],
-      "note": "Danio thinks of the children as he recalls the execution. Their names and number remain open.",
-      "w": 224,
-      "h": 74,
+      "note": "Danio thinks of the children as he recalls the execution. Their names and number remain open."
+    },
+    {
+      "id": "uberto",
+      "name": "Count Uberto",
+      "epithet": "The Beast",
+      "at": [272, 575],
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Mylasia",
+      "refs": [4, 0],
+      "note": "His household includes the steward and a separate chancellor, Novarro. Danio singles out the steward as the one who takes responsibility at the door."
+    },
+    {
+      "id": "novarro",
+      "name": "Novarro",
+      "epithet": "Chancellor",
+      "at": [106, 575],
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Mylasia",
+      "refs": [4],
+      "note": "The list identifies Novarro as the count’s chancellor. The duty at the private chambers belongs to Morani."
+    },
+    {
+      "id": "corinna",
+      "name": "Corinna",
+      "epithet": "Adria’s mother",
+      "at": [589, 175],
+      "house": "plan",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Macera",
+      "refs": [2, 1],
+      "note": "The duke’s wife is Adria’s mother. The story the couple at the farm are paid to tell about a dead mother belongs to a false identity."
+    },
+    {
+      "id": "arimanno",
+      "name": "Arimanno Ripoli",
+      "epithet": "Duke of Macera",
+      "at": [774, 175],
+      "house": "plan",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Macera",
+      "refs": [2, 1, 5],
+      "note": "Danio connects the young woman he saw in the school garden to the duke through the name he heard there. Her father’s sister makes the second connection to Acorsi."
+    },
+    {
+      "id": "caterina",
+      "name": "Caterina Ripoli",
+      "epithet": "Arimanno’s sister",
+      "at": [973, 175],
+      "house": "plan",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Acorsi",
+      "refs": [3, 1],
+      "note": "Caterina is Adria’s aunt. Her marriage to the lord of Acorsi explains why Danio can identify Folco as the girl’s uncle while naming a different house for her father."
+    },
+    {
+      "id": "folco",
+      "name": "Folco",
+      "epithet": "Lord of Acorsi",
+      "at": [1185, 175],
+      "house": "acorsi",
+      "w": 181,
+      "h": 65,
       "size": 18,
-      "at": [1218, 701],
-      "generation": 2
+      "locator": "Chapter I · units 50–52",
+      "refs": [0, 3],
+      "note": "Folco offers Adria a dangerous task. She sees two reasons to trust him with her life. She is his niece and she is of use to him.",
+      "major": true,
+      "solid": true,
+      "aliases": ["Folco Cino d’Acorsi"]
+    },
+    {
+      "id": "adria",
+      "name": "Adria Ripoli",
+      "epithet": "In torchlight",
+      "at": [644, 325],
+      "house": "plan",
+      "w": 181,
+      "h": 65,
+      "size": 18,
+      "locator": "Chapter I · units 49–52",
+      "refs": [0, 2],
+      "note": "Folco’s niece sees a servant and gives him little thought. She needs to persuade Morani that her unease has an innocent cause.",
+      "major": true,
+      "solid": true
+    },
+    {
+      "id": "predecessor",
+      "name": "Folco’s father",
+      "epithet": "Died years earlier",
+      "at": [1185, 70],
+      "house": "acorsi",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Chapter I · the former pupil’s visit to Avegna",
+      "note": "Danio dates Folco’s rule in Acorsi from his father’s death some years before the visit. He gives no year for the succession.",
+      "refs": [1]
+    },
+    {
+      "id": "vaneta",
+      "name": "Vaneta",
+      "epithet": "Late sister",
+      "at": [933, 325],
+      "house": "acorsi",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Acorsi",
+      "refs": [3],
+      "note": "The list names Vaneta as Folco’s deceased sister. His niece through Caterina belongs to a different branch."
+    },
+    {
+      "id": "aldo",
+      "name": "Aldo",
+      "epithet": "Second-in-command",
+      "at": [1280, 325],
+      "house": "acorsi",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Acorsi",
+      "refs": [3, 1],
+      "note": "Aldo is both a cousin and Folco’s deputy. Gian, Coppo Peralta and Leone also serve Folco. Only Coppo is named as the other companion at the school."
+    },
+    {
+      "id": "wife",
+      "name": "Late wife",
+      "epithet": "Trussio’s mother",
+      "at": [730, 466],
+      "house": "remigio",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Remigio",
+      "refs": [3],
+      "note": "The list gives no personal name for Teobaldo’s late wife. It names their oldest son and distinguishes his mother from the mother of the younger boys."
+    },
+    {
+      "id": "teobaldo",
+      "name": "Teobaldo",
+      "epithet": "Lord of Remigio",
+      "at": [954, 466],
+      "house": "remigio",
+      "w": 181,
+      "h": 65,
+      "size": 18,
+      "locator": "Principal Characters · In Remigio",
+      "refs": [3, 1, 6],
+      "note": "Teobaldo Monticola is another mercenary commander. The position of his lands south of Mylasia explains why Adria can see a threat to him in her uncle’s plans.",
+      "major": true,
+      "solid": true,
+      "aliases": ["Teobaldo Monticola di Remigio"]
+    },
+    {
+      "id": "ginevra",
+      "name": "Ginevra della Valle",
+      "epithet": "Mother of two sons",
+      "at": [1185, 466],
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Remigio",
+      "refs": [3],
+      "note": "The book describes her as Monticola’s mistress. Her two young sons have the same father as Trussio."
+    },
+    {
+      "id": "trussio",
+      "name": "Trussio",
+      "epithet": "Oldest son",
+      "at": [842, 575],
+      "house": "remigio",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Remigio",
+      "refs": [3],
+      "note": "The family list gives his birth order. It announces no appointment to succeed his father."
+    },
+    {
+      "id": "sons",
+      "name": "Two young sons",
+      "epithet": "Trussio’s half-brothers",
+      "at": [1068, 575],
+      "house": "remigio",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Remigio",
+      "refs": [3],
+      "note": "Both boys are children of Ginevra and Teobaldo. Their names and individual ages are absent from this entry."
+    },
+    {
+      "id": "gherardo",
+      "name": "Gherardo",
+      "epithet": "Chancellor",
+      "at": [1280, 575],
+      "house": "remigio",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Remigio",
+      "refs": [3],
+      "note": "Teobaldo’s brother serves Remigio as chancellor. The second-in-command in the company is Gaetan from Ferrieres. The offices are distinct."
+    },
+    {
+      "id": "piero",
+      "name": "Piero Sardi",
+      "epithet": "Banker in Firenta",
+      "at": [223, 730],
+      "house": "sardi",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Firenta",
+      "refs": [4, 1],
+      "note": "Firenta’s ruler wishes to engage Folco’s army again. The discussion of Sardi power in Avegna extends to the city where his nephew holds office."
+    },
+    {
+      "id": "versano",
+      "name": "Versano",
+      "epithet": "Older son",
+      "at": [114, 856],
+      "house": "sardi",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Firenta",
+      "refs": [4],
+      "note": "The cast puts Versano first of Piero’s two named sons. Their father is the banker identified as ruler."
+    },
+    {
+      "id": "antenami",
+      "name": "Antenami",
+      "epithet": "Younger son",
+      "at": [318, 856],
+      "house": "sardi",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Firenta",
+      "refs": [4],
+      "note": "Antenami is Piero’s younger son. Scarsone’s link to the ruling banker goes through a different generation of the family."
+    },
+    {
+      "id": "scarsone",
+      "name": "Scarsone Sardi",
+      "epithet": "High Patriarch",
+      "at": [441, 730],
+      "house": "sardi",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Rhodias",
+      "refs": [4, 6],
+      "note": "Piero’s nephew holds the religious office in Rhodias. The cast gives the uncle directly and leaves the intervening parent unnamed."
+    },
+    {
+      "id": "erizzio",
+      "name": "Erizzio",
+      "epithet": "Avegna",
+      "at": [632, 730],
+      "house": "avegna",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Avegna",
+      "refs": [3, 1],
+      "note": "One of the two Ricciardiano brothers who rule together. It is on his behalf that Folco invites Guarino to dinner after the hunt."
+    },
+    {
+      "id": "evardo",
+      "name": "Evardo",
+      "epithet": "Co-ruler",
+      "at": [632, 856],
+      "house": "avegna",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Avegna",
+      "refs": [3, 1],
+      "note": "Folco names both brothers when explaining why he cannot stay for the pupils’ demonstrations. There is business to discuss before they hunt."
+    },
+    {
+      "id": "opicino",
+      "name": "Opicino Valeri",
+      "epithet": "Merchant",
+      "at": [837, 730],
+      "house": "valeri",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Mylasia",
+      "refs": [4],
+      "note": "Opicino is a merchant. The Mylasia list places his eldest son beside him, just after the count’s officers."
+    },
+    {
+      "id": "erigio",
+      "name": "Erigio",
+      "epithet": "Eldest son",
+      "at": [837, 856],
+      "house": "valeri",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Mylasia",
+      "refs": [4],
+      "note": "His father is Opicino. The list supplies a birth position without naming the rest of the children."
+    },
+    {
+      "id": "carderio",
+      "name": "Carderio",
+      "epithet": "Shoemaker",
+      "at": [1055, 730],
+      "house": "sacchetti",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Bischio",
+      "refs": [4],
+      "note": "Carderio Sacchetti links three generations in Bischio. The race rider Carlo Serrana appears separately with no kinship stated."
+    },
+    {
+      "id": "mina",
+      "name": "Mina Sacchetti",
+      "epithet": "His aunt",
+      "at": [1273, 730],
+      "house": "sacchetti",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Bischio",
+      "refs": [4],
+      "note": "Mina is Carderio’s aunt. The list leaves open which side of the shoemaker’s family supplies that tie."
+    },
+    {
+      "id": "leora",
+      "name": "Leora",
+      "epithet": "His daughter",
+      "at": [1055, 856],
+      "house": "sacchetti",
+      "w": 146,
+      "h": 54,
+      "size": 15,
+      "locator": "Principal Characters · In Bischio",
+      "refs": [4],
+      "note": "Leora belongs one generation below the shoemaker. The listing makes Mina her great-aunt."
     }
   ],
   "edges": [
@@ -165,9 +503,10 @@
       "from": "folco",
       "to": "adria",
       "kind": "kin",
-      "label": "Uncle",
+      "label": "Uncle by marriage",
       "pinLabel": true,
-      "note": "Chapter I · units 50–52 · His niece accepts the proposal of her own accord."
+      "note": "Chapter I · units 50–52 · His niece accepts the proposal of her own accord. In the garden flashback Danio supplies the link through Caterina.",
+      "via": [[1063,253], [790,253]]
     },
     {
       "from": "danio",
@@ -208,9 +547,167 @@
       "label": "Father",
       "pinLabel": true,
       "note": "Chapter I · units 44–47 · Danio remembers the children when he weighs his silence."
+    },
+    {
+      "from": "uberto",
+      "to": "morani",
+      "kind": "bond",
+      "label": "Steward",
+      "pinLabel": true,
+      "note": "Chapter I · units 8, 34–36 · Morani personally undertakes the watch outside the count’s rooms."
+    },
+    {
+      "from": "uberto",
+      "to": "novarro",
+      "kind": "bond",
+      "label": "Office",
+      "pinLabel": true,
+      "note": "Principal Characters · In Mylasia · Novarro is the count’s chancellor."
+    },
+    {
+      "from": "arimanno",
+      "to": "caterina",
+      "kind": "kin",
+      "label": "Siblings",
+      "pinLabel": true,
+      "note": "Principal Characters · In Acorsi · The duke of Macera is the brother named in Caterina’s entry."
+    },
+    {
+      "from": "predecessor",
+      "to": "folco",
+      "kind": "parent",
+      "label": "Succession",
+      "pinLabel": true,
+      "note": "Chapter I · the former pupil’s visit to Avegna · Danio dates the lordship from the previous generation’s death."
+    },
+    {
+      "from": "folco",
+      "to": "aldo",
+      "kind": "kin",
+      "label": "Cousin",
+      "pinLabel": true,
+      "note": "Principal Characters · In Acorsi · The deputy is also a cousin."
+    },
+    {
+      "from": "folco",
+      "to": "vaneta",
+      "kind": "kin",
+      "label": "Sister",
+      "pinLabel": true,
+      "note": "Principal Characters · In Acorsi · Her brother’s company and his sister are listed separately.",
+      "via": [[1102,262]]
+    },
+    {
+      "from": "folco",
+      "to": "teobaldo",
+      "kind": "bond",
+      "label": "Rivals",
+      "pinLabel": true,
+      "note": "Principal Characters · In Remigio · Chapter I · The search before the door. Adria sees the bid for Mylasia in the light of their long hostility.",
+      "via": [[1127,316], [1127,387], [954,387]]
+    },
+    {
+      "from": "teobaldo",
+      "to": "gherardo",
+      "kind": "kin",
+      "label": "Brothers",
+      "pinLabel": true,
+      "note": "Principal Characters · In Remigio · His brother holds civil office in Remigio.",
+      "via": [[1040,416], [1303,416], [1303,518]]
+    },
+    {
+      "from": "piero",
+      "to": "versano",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Principal Characters · In Firenta · Versano is the older son."
+    },
+    {
+      "from": "piero",
+      "to": "antenami",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Principal Characters · In Firenta · Antenami is the younger son."
+    },
+    {
+      "from": "piero",
+      "to": "scarsone",
+      "kind": "kin",
+      "label": "Nephew",
+      "pinLabel": true,
+      "note": "Principal Characters · In Rhodias · The family reaches Rhodias through the High Patriarch."
+    },
+    {
+      "from": "erizzio",
+      "to": "evardo",
+      "kind": "kin",
+      "label": "Brothers",
+      "pinLabel": true,
+      "note": "Principal Characters · In Avegna · The two rule Avegna jointly."
+    },
+    {
+      "from": "opicino",
+      "to": "erigio",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Principal Characters · In Mylasia · Erigio is named as the merchant’s eldest son."
+    },
+    {
+      "from": "carderio",
+      "to": "mina",
+      "kind": "kin",
+      "label": "Aunt",
+      "pinLabel": true,
+      "note": "Principal Characters · In Bischio · The relationship is given from Carderio’s perspective."
+    },
+    {
+      "from": "carderio",
+      "to": "leora",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Principal Characters · In Bischio · Leora is named as his daughter."
     }
   ],
-  "unions": [],
+  "unions": [
+    {
+      "id": "macera",
+      "partners": ["corinna", "arimanno"],
+      "kind": "marriage",
+      "at": [681, 175],
+      "note": "Principal Characters · In Macera · Husband and wife are the parents of Adria, their youngest daughter.",
+      "children": ["adria"],
+      "busY": 228
+    },
+    {
+      "id": "acorsi",
+      "partners": ["caterina", "folco"],
+      "kind": "marriage",
+      "at": [1070, 175],
+      "note": "Principal Characters · In Acorsi · Caterina is Arimanno’s sister and Folco’s wife."
+    },
+    {
+      "id": "first",
+      "partners": ["wife", "teobaldo"],
+      "kind": "marriage",
+      "at": [834, 466],
+      "note": "Principal Characters · In Remigio · Trussio is the oldest son, born to the late wife.",
+      "children": ["trussio"],
+      "busY": 519
+    },
+    {
+      "id": "second",
+      "partners": ["teobaldo", "ginevra"],
+      "kind": "liaison",
+      "at": [1077, 466],
+      "note": "Principal Characters · In Remigio · Ginevra is the mother of two younger sons.",
+      "children": ["sons"],
+      "busY": 519
+    }
+  ],
   "vignettes": [
     {
       "name": "A bird before goodbye",
@@ -219,32 +716,20 @@
       "note": "The bird his mother saves is yellow. Danio gives no species.",
       "marks": [
         {
-          "path": "M91 300 L113 293 L127 288 L107 252 L115 254 L120 246 L129 254 L138 252 L157 282 L171 278 L181 281 L195 288 L180 291 L169 300 L153 305 L155 324 L146 320 L140 328 L134 318 L128 305 L109 306 L95 311 L91 300",
+          "path": "M61 181 L72 178 L79 175 L69 157 L73 158 L75 154 L80 158 L84 157 L94 172 L101 170 L106 171 L113 175 L106 176 L100 181 L92 184 L93 193 L89 191 L86 195 L83 190 L80 184 L70 184 L63 187 L61 181",
+          "fill": "#d2a737",
           "stroke": "pen",
-          "weight": 1.2,
-          "fill": "#d2a737"
-        },
-        { "text": "His mother saves a bird.", "at": [180, 361], "size": 20, "italic": true }
+          "weight": 1
+        }
       ]
     },
     {
       "name": "Across the landing",
       "locator": "Chapter I · units 39–43, 49",
       "refs": [0],
-      "note": "The stair shapes stand for the two accounts of the same arrival.",
+      "note": "Only Danio can put a name to the figure opposite.",
       "marks": [
-        { "text": "He knows her.", "at": [719, 395], "size": 23, "italic": true },
-        { "text": "She sees a servant.", "at": [950, 395], "size": 23, "italic": true },
-        {
-          "path": "M750 514 L750 525 L764 525 L764 536 L778 536 L778 547 L792 547 L792 558 L806 558 L806 569",
-          "stroke": "trim",
-          "weight": 2
-        },
-        {
-          "path": "M889 514 L889 525 L875 525 L875 536 L861 536 L861 547 L847 547 L847 558 L833 558 L833 569",
-          "stroke": "trim",
-          "weight": 2
-        }
+        { "text": "He knows her. She sees a servant.", "at": [515, 272], "size": 17, "italic": true }
       ]
     },
     {
@@ -253,8 +738,7 @@
       "refs": [0],
       "note": "Adria accepts freely. The count’s cruelty matters to her.",
       "marks": [
-        { "text": "Folco can ask.", "at": [1190, 550], "size": 22, "italic": false },
-        { "text": "Adria chooses.", "at": [1190, 581], "size": 22, "italic": true }
+        { "text": "Folco can ask. Adria chooses.", "at": [695, 383], "size": 17, "italic": true }
       ]
     },
     {
@@ -263,14 +747,22 @@
       "refs": [0],
       "note": "The duty to use his education takes Danio to a post where he will say nothing.",
       "marks": [
-        { "text": "A pupil learns to speak.", "at": [368, 792], "size": 21, "italic": true },
-        { "text": "The steward hears no warning.", "at": [793, 792], "size": 21, "italic": true },
-        { "text": "The children lose a father.", "at": [1218, 792], "size": 21, "italic": true }
+        {
+          "text": "The pupil keeps silent. The children lose a father.",
+          "at": [322, 632],
+          "size": 17,
+          "italic": true
+        }
       ]
     }
   ],
   "bands": [
-    { "id": "family", "label": "Parents and uncle", "left": 36, "right": 1364, "top": 107, "bottom": 295 },
-    { "id": "service", "label": "School and service", "left": 36, "right": 1364, "top": 620, "bottom": 858 }
+    { "id": "family", "label": "Seressa · Macera · Acorsi", "left": 31, "top": 112, "right": 1369, "bottom": 216 },
+    { "id": "service", "label": "School and service", "left": 31, "top": 404, "right": 614, "bottom": 650 },
+    { "id": "remigio", "label": "Remigio", "left": 626, "top": 404, "right": 1369, "bottom": 650 },
+    { "id": "sardi", "label": "Firenta and Rhodias", "left": 31, "top": 665, "right": 533, "bottom": 906 },
+    { "id": "avegna", "label": "Avegna", "left": 541, "top": 665, "right": 723, "bottom": 906 },
+    { "id": "valeri", "label": "Mylasia", "left": 734, "top": 665, "right": 935, "bottom": 906 },
+    { "id": "bischio", "label": "Bischio", "left": 945, "top": 665, "right": 1369, "bottom": 906 }
   ]
 }
