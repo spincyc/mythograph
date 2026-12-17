@@ -30,6 +30,22 @@ test("Ned measures the same loss in two lives and races a three-day deadline", (
   }
 });
 
+test("Aix frames the westward view above a separate café cutaway", () => {
+  const {panels, structures} = aix.geography;
+  assert.deepEqual(aix.land.coast, []);
+  assert.equal(panels.y.length, 1);
+  const [cut] = panels.y;
+  assert.ok(structures.length >= 120);
+  for (const {points} of structures) {
+    assert.ok(points.every(([, y]) => y < cut) || points.every(([, y]) => y > cut));
+  }
+  const {settlements, titles} = aix.places;
+  const [tower, town] = settlements["Aix cathedral"], [villa, lawn] = settlements["The villa"];
+  assert.ok(tower < villa && villa < titles.Cypresses[0] && titles.Cypresses[0] < titles["Oak woods"][0]);
+  assert.ok(lawn < town && town < cut && cut < settlements["Café table"][1]);
+  assert.ok(titles.Phelan[0] < titles["Le Monde"][0] && titles["Le Monde"][0] < titles.Ned[0]);
+});
+
 test("A view across Aix and a jump to chapter 5 leave no invented walk", () => {
   const [dawn, ned, man] = aix.books[0].routes;
   assert.deepEqual(dawn.stops, ["The villa", "Aix cathedral"]);

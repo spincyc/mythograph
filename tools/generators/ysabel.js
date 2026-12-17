@@ -3,7 +3,7 @@
 // what can be lost, while the chronicle follows the order of discovery.
 const path = require("node:path");
 const {writeSheet, writeJSON, weigh} = require("../kit/write");
-const {times, group, place, shape, line, box, arc, ring, moon, arrow, ground, skyline, smooth, arch} = require("../kit/shapes");
+const {times, group, place, shape, line, box, arc, ring, moon, arrow, ground, hachures, skyline, smooth, arch} = require("../kit/shapes");
 const {tree, person, dog, chair, table} = require("../kit/figures");
 const {tower, house} = require("../kit/buildings");
 const {panel} = require("../kit/map");
@@ -305,13 +305,23 @@ function aix() {
   const {villa, tower: bell, table: desk, door, square, street} = anchors;
   const shift = ([x, y], dx, dy) => [x + dx, y + dy];
 
+  // Two framed illustrations at independent scales. The valley is a
+  // profile under the villa, so map relief would also cover the café.
+  function frame(top, bottom) {
+    return line([[48, top], [1352, top], [1372, top + 20], [1372, bottom - 20],
+      [1352, bottom], [48, bottom], [28, bottom - 20], [28, top + 20], [48, top]], 1.2);
+  }
+
   // A section looking across the valley. The only arrows in it describe
   // sight and sound. The eastern tree screen hides the sun completely.
   function cypress(x, h, tint) {
     const top = lawn - h;
     const crown = smooth([[x, top], [x + 11, top + 55], [x + 15, lawn - 56],
       [x, lawn - 19], [x - 16, lawn - 58], [x - 9, top + 49]], 11, true);
+    // The upper branches emerge from the dark first.
+    const dawn = crown.filter(([u, y]) => u >= x && y < top + h * .53);
     return group(shape(box(x - 3, lawn - 28, 6, 28), "roof", "#755034"), shape(crown, "interior", tint),
+      shape([...dawn, [x + 5, top + h * .31], [x + 4, top + h * .36], [x - 1, top + 18]], "interior", "#849252"),
       line([[x, top + 55], [x + 2, lawn - 37]], .8, "wall", 1.6));
   }
   const woods = group(
@@ -321,18 +331,27 @@ function aix() {
     shape(box(1008, lawn - 50, 136, 49), "scaffold", "#93a47d", "cross"),
     cypress(870, 152, "#3c6454"), cypress(913, 179, "#375245"), cypress(950, 140, "#476b4f"),
   );
+  const slope = [[350, 406], [437, 397], [514, 373], [581, 345], [645, lawn]];
   const valley = group(
     moon(94, 237, 34, .65),
+    ground(smooth([[42, 290], [122, 304], [215, 323], [385, 341], [530, 335], [645, lawn]], 24), 415,
+      {kind: "interior", tint: "#b3b7a0", hatch: null}),
     skyline(42, 376, 410, {low: 18, high: 42, depth: 26, tint: "#c4b99f"}),
     tower(...bell, {h: 144, w: 41, top: "flat", lit: false, gate: false}),
     place(group(
+      shape(box(-23, -148, 46, 5), "masonry", "#d8bd91"),
+      shape(box(-23, -103, 46, 5), "masonry", "#d8bd91"),
       arch(-13, -138, 26, 34, {tint: "#64513e"}),
       shape(ring(0, -109, 2.6), "metal", "#e8b453"),
       shape([[-10, -111], [-6, -118], [-5, -127], [0, -131], [5, -127], [6, -118], [10, -111]], "metal", "#e8b453"),
     ), ...bell),
     skyline(42, 402, 443, {low: 10, high: 36, depth: 8, seed: 25, tint: "#bc8366"}),
-    ground([[42, 406], [387, 406], [460, 391], [563, 358], [645, lawn], villa, [1360, lawn]], 450,
-      {kind: "foundation", tint: "#d6bd8e", hatch: "diagonal"}),
+    [[90, 2], [131, 3], [170, 2], [271, 3], [311, 2]].map(([x, floors]) =>
+      house(x, 406, {scale: .85, w: 41, floor: 17, pitch: 9, roofs: "hip", floors, lit: false,
+        tint: floors === 3 ? "#e3cb9f" : "#d6a276", roofTint: "#ac5941"})),
+    ground([[42, 406], ...smooth(slope, 18), villa, [1360, lawn]], 450,
+      {kind: "foundation", tint: "#e4cda1", hatch: "diagonal"}),
+    hachures(slope, {gap: 8, length: 18, weight: .9}),
     house(...villa, {scale: 2.45, w: 62, floors: 2, floor: 19, pitch: 13, roofs: "hip", tint: "#e3cba1"}),
     woods,
     shape(arrow([shift(villa, -89, -81), [476, 198], shift(bell, 44, -140)], {tail: 2, neck: 3, head: 16, length: 16}), "roof", "#943e33"),
@@ -345,19 +364,37 @@ function aix() {
       person(x, floor, {pose: "sit", flip: side === 1, hat: side === 1 ? "hair" : "none", tint, scale}),
       shape(ring(x - side * 3, floor - 126, 1.65), "metal", "#2f251c"));
   };
+  // The cutaway stops at the threshold. The folded newspaper now
+  // lies between Phelan and Ned.
+  const paper = place(group(
+    shape(box(-57, -10, 114, 10), "interior", "#f3e7c9"),
+    shape([[-57, -10], [-39, -50], [74, -50], [57, -10]], "interior", "#fff8de"),
+    line([[-56, -5], [57, -5]], 1),
+    times(3, i => line([[-49 + 2 * i, -15 - 4 * i], [55 + 2 * i, -15 - 4 * i]], .8)),
+  ), ...shift(desk, 0, -9.2 * scale));
   const cafeScene = group(
+    shape(box(42, 569, 530, 247), "interior", "#f5e2bf"),
+    shape(box(42, 725, 530, 91), "masonry", "#c89772", "horizontal"),
+    shape(box(42, 719, 530, 7), "roof", "#905439"),
+    shape(box(42, 569, 668, 9), "roof", "#825139"),
+    shape(box(42, 578, 16, 238), "masonry", "#c4ae88", "brick"),
     shape(box(42, floor, 1318, 24), "masonry", "#c9b79b", "brick"),
     seat(-1, "#606568"), seat(1, "#984636"),
     table(...desk, {scale, w: 21, tint: "#ae8459"}),
+    paper,
     place(group(
-      shape(box(-3.8, -9.8, 7.6, .6), "interior", "#f9f2da"),
-      shape([[-3.8, -9.8], [-3.3, -10.7], [4.4, -10.7], [3.8, -9.8]], "interior", "#f9f2da"),
       shape([[-8, -9.2], [-8.4, -10.7], [-6, -10.7], [-6.5, -9.2]], "interior", "#fbf2d8"),
-      shape(box(6.5, -12.6, 1.9, 3.4), "glass", "#df9b33"),
+      shape(box(7.2, -12.6, 1.9, 3.4), "glass", "#df9b33"),
     ), ...desk, {scale}),
     shape(box(door[0] - 69, floor - 247, 138, 247), "masonry", "#b69b71", "brick"),
     shape(box(door[0] - 47, floor - 220, 94, 220), "interior", "#f9edc9"),
     shape(box(door[0] - 53, floor - 228, 106, 9), "roof", "#785439"),
+    place(group(
+      shape([[47, -220], [12, -199], [12, -9], [47, 0]], "roof", "#80523a"),
+      shape([[42, -206], [17, -192], [17, -84], [42, -87]], "glass", "#bcd2c7"),
+      shape([[42, -74], [17, -73], [17, -17], [42, -11]], "interior", "#ab7c58"),
+      shape(ring(17, -79, 3), "metal", "#e8b453"),
+    ), ...door),
     dog(...shift(street, 44, 4), {scale, flip: true, gait: "gallop", tint: "#654e43"}),
     dog(...shift(street, 223, 0), {scale, flip: true, gait: "walk", tint: "#9b784c"}),
     // The curving arrow repeats Ned’s account of his decision, outside
@@ -378,8 +415,8 @@ function aix() {
     ...common, id: "ysabel-aix", name: "Looking back", sources, anchors,
     note: "From the villa the eye travels west and the bells answer. In the café the boy Phelan thought had gone turns back to look for him. " + sourcesNote,
     geography: {chart: "land", climate: "none", survey: true, cartouche: [231, 61], panels: {y: [cut]}},
-    land: {coast: [box(0, 0, 1400, cut), box(0, cut, 1400, 960 - cut)]},
-    scene: group(valley, cafeScene),
+    land: {coast: []},
+    scene: group(frame(25, cut - 14), valley, frame(cut + 14, 935), cafeScene),
     places: {
       settlements: {
         "The villa": stop(villa, 49), "Aix cathedral": stop(bell, 49),
@@ -387,21 +424,24 @@ function aix() {
         "Café table": stop(desk, 56), "The street": stop(street, 56),
       },
       titles: {
-        "West · Aix": [564, 91, 0, 26, "polity"], "East · spring dawn": [1112, 91, 0, 22, "polity"],
+        "West · Aix": [537, 91, 0, 23, "polity"], "East · spring dawn": [1112, 91, 0, 23, "polity"],
+        "Prologue": [755, 91, 0, 20, "plain"],
         "A clear view": [480, 174, 0, 17, "warning"], "The bells carry back": [476, 277, 0, 16, "plain"],
         "Cypresses": [908, 131, 0, 16, "forest"], "Oak woods": [1237, 379, 0, 17, "forest"],
-        "Wire fence": [1056, 380, 0, 15, "plain"], "Boars forage outside, especially in winter": [1125, 426, 0, 13, "plain"],
+        "Wire fence": [1056, 380, 0, 16, "plain"], "Boars forage outside, especially in winter": [1125, 426, 0, 16, "plain"],
         "Chapter 5 · face to face": [300, 546, 0, 20, "polity"],
         "Phelan": [156, 641, 0, 18, "plain"], "Ned": [458, 641, 0, 18, "plain"],
-        "Ned turns back": [1028, 585, 0, 23, "warning"],
-        "The dogs lie in wait": [923, 697, 0, 15, "plain"],
+        "Le Monde": [314, 686, 0, 17, "plain"],
+        "Earlier · halfway across the square": [1028, 546, 0, 18, "polity"],
+        "Ned turns back": [1028, 592, 0, 23, "warning"],
+        "Later, the dogs attack Phelan": [923, 702, 0, 18, "plain"],
       },
       regions: {"Spring dawn": panel(0, 0, 1400, cut), "Late April": panel(0, cut, 1400, 960)},
     },
     passages: [
       {from: "The villa", to: "Aix cathedral", directed: true, break: "The prologue looks across the valley. The photographers plan to leave a little later."},
       {from: "Aix cathedral", to: "Market square", directed: true, break: "From the account of chapter 1 to Ned’s memory in chapter 5. No path through Aix is given."},
-      {from: "Market square", to: "Café door", directed: true, via: [shift(square, -234, -151), shift(door, 174, -141)]},
+      {from: "Market square", to: "Café door", directed: true, via: [shift(square, -155, -151), shift(door, 174, -141)]},
       {from: "Café door", to: "Café table", directed: true, via: [shift(door, -112, -37)]},
       {from: "Café table", to: "The street", directed: true, via: [shift(door, -94, -10), door, shift(street, -53, -8)]},
     ],
