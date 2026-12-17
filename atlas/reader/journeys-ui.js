@@ -150,6 +150,7 @@
         time: single ? apps[0].route.time || "" : "",
         note: single ? apps[0].route.note || "" : "",
         refs: single ? apps[0].route.refs || [] : [],
+        ...(apps.some(a => a.route.major) ? { major: true } : {}),
         ...(hasMembers ? { members: [...memberSet] } : {}),
         ...(single && apps[0].route.visits ? { visits: apps[0].route.visits } : {}),
         _books: apps.map((a) => a.book),
@@ -302,7 +303,9 @@
         if (q && !r._names.some((n) => fold(n).includes(q))) return false;
         return true;
       })
-      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+      // Keep the principal legs in the order of the story.
+      .sort((a, b) => a.major || b.major ? Number(!!b.major) - Number(!!a.major) :
+        a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 
     $("rosterCount").textContent = filtered.length + " of " + MR.mergedCatalog.routes.length;
     const ch = MR.data?.geography?.chart || "land";

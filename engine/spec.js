@@ -24,7 +24,7 @@ function book(source, at, title, places, chart, companion) {
   const optional = companion && ["diagram", "genealogy"].includes(chart);
   b.routes = list(source.routes, at + ".routes", optional ? 0 : 1).map((route, i) => {
     const loc = at + ".routes[" + i + "]";
-    record(route, loc, ["name", "stops", "refs", "note", "time", "members", "aliases", "visits"]);
+    record(route, loc, ["name", "stops", "refs", "note", "time", "members", "aliases", "visits", "major"]);
     const name = string(route.name, loc + ".name");
     const stops = list(route.stops, loc + ".stops", 1);
     for (const [j, k] of stops.entries()) {
@@ -48,6 +48,7 @@ function book(source, at, title, places, chart, companion) {
     const entry = {
       name,
       stops,
+      ...(route.major === undefined ? {} : { major: boolean(route.major, loc + ".major") }),
       note: route.note === undefined ? "" : string(route.note, loc + ".note"),
       refs,
     };

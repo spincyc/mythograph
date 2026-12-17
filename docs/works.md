@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 374 have something drawn for them in the library: 286 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 320 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 375 have something drawn for them in the library: 287 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 319 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -103,7 +103,7 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | The Woman in White | Wilkie Collins | [Atlas](https://spincyc.github.io/mythograph/#work/the-woman-in-white) | — | [Record](../data/works/britain.json#L270) · [Evidence](readings/britain.md#reading-360) · [Data](../data/plates/britain.json) |
 | Wuthering Heights | Emily Brontë | — | — | [Record](../data/works/britain.json#L288) · [Evidence](readings/britain.md#reading-361) · [Data](../data/plates/britain.json) |
 | Frankenstein | Mary Shelley | — | — | [Record](../data/works/britain.json#L306) · [Evidence](readings/britain.md#reading-362) · [Data](../data/plates/britain.json) |
-| The Last Man | Mary Shelley | — | — | [Record](../data/works/britain.json#L324) · [Evidence](readings/britain.md#reading-363) · [Data](../data/plates/britain.json) |
+| The Last Man | Mary Shelley | [Atlas](https://spincyc.github.io/mythograph/#work/the-last-man) | — | [Record](../data/works/britain.json#L324) · [Evidence](readings/britain.md#reading-363) · [Data](../data/plates/britain.json) |
 
 <a id="subject-stories"></a>
 ## Communities & short fiction

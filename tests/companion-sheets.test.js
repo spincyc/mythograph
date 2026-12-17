@@ -17,7 +17,7 @@ test("a companion sheet stays out of the taxonomy, and every volume on it opens 
     "narnia", "tain", "treasure-island", "sherlock-holmes",
     "jane-eyre", "the-moonstone", "woman-in-white", "pride-and-prejudice",
     "two-cities", "middlemarch", "baker-street", "great-expectations",
-    "satis-house",
+    "satis-house", "the-last-man",
   ]);
   const roots = new Set(require("../data/taxonomy.json").collections.map(c => c.title));
   for (const w of companions) {
@@ -186,4 +186,22 @@ test("a companion of only a family tree opens each volume without a map index", 
   }
   const map = { ...sheet, books: sheet.books.map(b => ({ ...b, routes: [] })) };
   assert.throws(() => packWorks(works, { worlds: worlds.map(w => w === sheet ? map : w) }), /empty map index/);
+});
+
+test("the main journeys appear first in narrative order, ahead of an alphabetical list", () => {
+  const dom = { roster: {}, rosterCount: {} };
+  const mr = { $: id => dom[id], routes: [], esc: String, fold: String, rosterQuery: "", data: {} };
+  const src = require("node:fs").readFileSync(require.resolve("../atlas/reader/journeys-ui"), "utf8");
+  require("node:vm").runInNewContext(src, { _MR: mr });
+  const routes = ["C", "Z", "A", "F"].map(name => ({ name, stops: [name], major: ["Z", "F"].includes(name) }));
+  mr.cycles = [{ title: "Travels", routes }];
+  mr.mergedCatalog = mr.buildMergedCatalog(mr.cycles);
+  mr.renderRoster();
+  assert.deepEqual([...dom.roster.innerHTML.matchAll(/data-pick="(.)"/g)].map(m => m[1]), ["Z", "F", "A", "C"]);
+});
+
+test("only the ten completed legs precede the planned voyage", () => {
+  const [book] = companions.find(w => w.id === "the-last-man").books;
+  assert.deepEqual(book.routes.filter(r => r.major).map(r => r.name),
+    book.routes.slice(0, 10).map(r => r.name));
 });
