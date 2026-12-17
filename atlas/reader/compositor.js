@@ -925,8 +925,11 @@
     const dockGap = window.innerWidth <= 720 && !mobileDrawerH ? 56 : 14;
     const dockHeight = dock.hidden ? 0 : (dock.offsetHeight || 82) + dockGap;
     const bottomInset = mobileDrawerH + (dockHeight || dynBarH || 24);
-    // With the phone Explorer open the zoom control sits over the top generation.
-    const topInset = mobileDrawerH && MR.hasFamilyTours() ? $("percent").parentElement.offsetHeight : 0;
+    // On phones the open drawer puts the zoom control at the top. With
+    // the drawer closed, keep route badges below the Explorer button.
+    const toggle = $("drawerToggle");
+    const topInset = mobileDrawerH && MR.hasFamilyTours() ? $("percent").parentElement.offsetHeight :
+      window.innerWidth <= 720 && dockHeight && toggle && !toggle.hidden ? toggle.offsetTop + toggle.offsetHeight : 0;
     const pad = MR.viewW < 620 ? 10 : 24;
     const availW = Math.max(120, MR.viewW - leftInset - 2 * pad);
     const availH = Math.max(120, MR.viewH - topInset - bottomInset - 2 * pad);

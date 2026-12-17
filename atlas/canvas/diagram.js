@@ -668,7 +668,7 @@
     }
   }
 
-  AC.drawScene = drawScene;
+  AC.drawDiagramScene = drawScene;
   AC.drawDiagramBase = drawDiagramBase;
   AC.drawDiagramHover = drawDiagramHover;
   AC.drawDiagramDynamicOverlay = drawDiagramDynamicOverlay;

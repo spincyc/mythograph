@@ -20,7 +20,7 @@ test("a companion sheet stays out of the taxonomy, and every volume on it opens 
     "satis-house", "the-last-man", "frankenstein", "frankenstein-pursuit",
     "wuthering-heights", "anna-karenina", "brothers-karamazov", "crime-and-punishment",
     "dead-souls", "betrothed", "war-and-peace-roads", "master-and-margarita",
-    "germinal", "les-miserables",
+    "germinal", "les-miserables", "madame-bovary",
   ]);
   const roots = new Set(require("../data/taxonomy.json").collections.map(c => c.title));
   for (const w of companions) {
@@ -222,4 +222,24 @@ test("the roads of 1812 keep the colours of War and home", () => {
     ["#2e9c86", "#2b5fae", "#d19a1e", "#c2451b", "#163f3b"]);
   assert.equal(tint("Pierre in captivity"), tint("Pierre, 1812"));
   assert.equal(book.routes.filter(r => r.major).length, 7);
+});
+
+test("the cab’s full route on a phone fits below the Explorer button and above the dock", () => {
+  const vm = require("node:vm");
+  const fs = require("node:fs");
+  const dom = {
+    dynamicBar: { hidden: true }, dock: { offsetHeight: 88 }, drawerToggle: { offsetTop: 8, offsetHeight: 34 },
+  };
+  const mr = {
+    viewW: 390, viewH: 765, world: [0, 0, 1400, 960], $: id => dom[id] || {},
+    dom: { drawer: { classList: { contains: () => true } }, main: {} },
+  };
+  vm.runInNewContext(fs.readFileSync(require.resolve("../atlas/reader/compositor"), "utf8"),
+    { _MR: mr, window: { innerWidth: 390, innerHeight: 844 }, requestAnimationFrame() {} });
+  const world = companions.find(w => w.id === "madame-bovary");
+  const cab = world.books.flatMap(b => b.routes).find(r => r.name === "The cab");
+  const [x, y, w, h] = require("../atlas/journeys").bounds(world, [cab]);
+  mr.fit([x, y, w, h]);
+  assert.ok(mr.y + y * mr.scale >= dom.drawerToggle.offsetTop + dom.drawerToggle.offsetHeight);
+  assert.ok(mr.y + (y + h) * mr.scale <= mr.viewH - dom.dock.offsetHeight - 56);
 });

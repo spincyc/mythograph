@@ -51,3 +51,22 @@ test("land illustrations in the library show the span and omit the zoomed detail
   assert.equal(plateLimit(map(bridge)), 128 * 1024);
   assert.ok(Buffer.byteLength(svg) < plateLimit(map(bridge)));
 });
+
+test("loading the diagram painter does not replace the land illustration painter", () => {
+  const vm = require("node:vm");
+  const fs = require("node:fs");
+  const elevationMod = require("../atlas/render/elevation");
+  const canvas = {
+    elevationMod, ensurePath2DCache() {}, tracePoly() {}, boxIntersectsView: () => true,
+  };
+  for (const script of ["elevation", "diagram"]) {
+    vm.runInNewContext(fs.readFileSync(require.resolve("../atlas/canvas/" + script), "utf8"),
+      { _AtlasCanvasInternals: canvas });
+  }
+  assert.equal(typeof canvas.drawDiagramScene, "function");
+  const colors = [];
+  const ctx = new Proxy({ fill() { colors.push(this.fillStyle); } }, { get: (obj, key) => obj[key] ?? (() => {}) });
+  canvas.drawElevationScene(ctx, elevationMod.landPalette(styles.parchment), bridge, [0, 0, 400, 300],
+    { showHatch: false, showNetworks: false, strokeScale: 1 });
+  assert.deepEqual(colors, ["#dd3344"]);
+});

@@ -867,7 +867,7 @@
     }
 
     const art = showAnns && genealogyMod.vignettes(c, data.geography, geom);
-    if (art) AC.drawScene(ctx, c, art, disp);
+    if (art) AC.drawDiagramScene(ctx, c, art, disp);
 
     // 2.5 Identity Capsules
     if (showOverlays && geom.capsules?.length) {

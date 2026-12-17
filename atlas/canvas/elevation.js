@@ -800,6 +800,6 @@
     }
   }
 
-  AC.drawScene = drawScene;
+  AC.drawElevationScene = drawScene;
   AC.drawElevationBase = drawElevationBase;
 })(_AtlasCanvasInternals);
