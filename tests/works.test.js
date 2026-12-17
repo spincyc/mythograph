@@ -106,7 +106,7 @@ test("the schema rejects ambiguous identities, mixed destinations and malformed 
   for (const [field, change] of [["id", { guide: 2 }], ["guide", { id: "other" }]]) {
     const subjects = [reading, { ...reading, ...change }].map((row, i) =>
       ({ id: "subject-" + i, label: "Example", file: [row] }));
-    assert.throws(() => compileWorks("inline", { version: 1, subjects }, []), new RegExp(field + ": duplicate"));
+    assert.throws(() => compileWorks("inline", { version: 1, subjects }, worlds), new RegExp(field + ": duplicate"));
   }
 });
 

@@ -16,10 +16,13 @@ const AtlasDiagram = require("../atlas/render/diagram");
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "data");
 
-const TIMELINE_IDS = fs.readdirSync(DATA_DIR).filter((d) => d.endsWith("-timeline")).sort();
-const GENEALOGY_IDS = fs.readdirSync(DATA_DIR).filter((d) => d.endsWith("-genealogy")).sort();
-const DIAGRAM_IDS = require("../data/collection.json")
-  .maps.map((m) => m.split("/")[0])
+// The original collections provide switchable projections and lenses.
+// Companion scenes can have only one evidentially supported arrangement.
+const sheets = require("../data/collection.json").maps.map(ref => require("../data/" + ref));
+const core = sheets.filter(m => !m.companion).map(m => m.id);
+const TIMELINE_IDS = sheets.map(m => m.id).filter(id => id.endsWith("-timeline")).sort();
+const GENEALOGY_IDS = core.filter(id => id.endsWith("-genealogy")).sort();
+const DIAGRAM_IDS = core
   .filter((id) => /-(matrix|flow|cosmology|epistemic|board|phase|mandala|hierarchy|itinerary|ledger|testimony|forks|score|concordance)$/.test(id))
   .sort();
 
@@ -113,9 +116,10 @@ function createMockCtx() {
   return mock;
 }
 
-test("all 58 timelines encode dynamic axes, projections, presets, and playhead sampling cleanly", () => {
-  assert.equal(TIMELINE_IDS.length, 58);
-  const { worlds } = compile({ ids: TIMELINE_IDS });
+test("all 58 collection timelines encode dynamic axes, projections, presets, and playhead sampling cleanly", () => {
+  const ids = TIMELINE_IDS.filter(id => core.includes(id));
+  assert.equal(ids.length, 58);
+  const { worlds } = compile({ ids });
   const { _AtlasCanvasInternals: AC } = createCanvasHarness();
 
   for (const w of worlds) {
@@ -166,7 +170,7 @@ test("all 58 timelines encode dynamic axes, projections, presets, and playhead s
   }
 });
 
-test("timeline hit-testing resolves all 2,338 event markers and labels without distant-box theft", () => {
+test("timeline hit-testing resolves every timeline’s event markers and labels without distant-box theft", () => {
   const lib = library({ ids: TIMELINE_IDS, reliefTier: "none" });
   const { AtlasCanvas } = createCanvasHarness();
   let total = 0;

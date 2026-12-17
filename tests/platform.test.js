@@ -1301,7 +1301,7 @@ test("genealogy and timeline charts support cycles, mixtures, eugenics, scale br
   assert.throws(() => compile({ spec: badMent }), /mentorship/);
 });
 
-test("Genealogy v2 and Timeline v2 production quality gates across all 18 genealogies and 53 timelines", () => {
+test("Genealogy and timeline geometry across collections and companions", () => {
   const AtlasGenealogy = require("../atlas/render/genealogy");
   const AtlasTimelineLayout = require("../atlas/render/timeline-layout");
   const dataDir = path.join(root, "data");
@@ -1343,9 +1343,15 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
     return hits;
   }
 
-  // 1. All 18 kept genealogies pass zero-overlap, zero-piercing, zero-ellipsis, zero-inversion gates
-  const genDirs = fs.readdirSync(dataDir).filter((d) => d.endsWith("-genealogy")).sort();
-  assert.equal(genDirs.length, 26, "26 high-value genealogies shipped across collections");
+  // Check the registered collection and companion views, including trees
+  // whose directory name describes a family instead of a type of chart.
+  const registered = require("../data/collection.json").maps.map(ref => require("../data/" + ref));
+  const dirs = (chart, original) => {
+    const sheets = registered.filter(m => require("../data/" + m.id + "/geography.json").chart === chart);
+    assert.equal(sheets.filter(m => !m.companion).length, original, chart);
+    return sheets.map(m => m.id).sort();
+  };
+  const genDirs = dirs("genealogy", 26);
   for (const d of genDirs) {
     const geo = JSON.parse(fs.readFileSync(path.join(dataDir, d, "geography.json"), "utf8"));
     const geom = AtlasGenealogy.prepare(geo);
@@ -1418,9 +1424,7 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
   assert.match(keyOf("odyssey-genealogy"), />incest</);
   assert.match(keyOf("monte-cristo-genealogy"), />false belief</);
 
-  // 2. All 53 timelines span all 5 archetypes, per-volume books, and pass zero-overlap/zero-inversion gates
-  const tlDirs = fs.readdirSync(dataDir).filter((d) => d.endsWith("-timeline")).sort();
-  assert.equal(tlDirs.length, 58, "all 58 collections ship dynamic timeline sheets");
+  const tlDirs = dirs("timeline", 58);
   const archCounts = {};
   let totalTlBooks = 0;
   for (const d of tlDirs) {

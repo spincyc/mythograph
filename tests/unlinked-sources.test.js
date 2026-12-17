@@ -27,7 +27,7 @@ test("a source may omit its link, but any link must be a web address", () => {
     assert.throws(() => check(["Printed book", url]), /sources\[0\]/);
   assert.throws(() => check([]), /sources\[0\]/);
 
-  const reading = require("../data/works/pilgrims.json")[0];
+  const { sheet, book, ...reading } = require("../data/works/pilgrims.json")[0];
   const field = (...row) => work({ ...reading, field: row }, "example", new Map());
   field("Topic", "Printed book, p. 4");
   assert.throws(() => field("Topic", "Printed book", "example.org/page"), /invalid field source/);
