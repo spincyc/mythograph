@@ -1,0 +1,115 @@
+{
+  "title": "Anabasis",
+  "limits": "Dakyns, IV.VIII–VI.IV. The upper map uses a modern Natural Earth coast and Pleiades reference points, projected here under CC BY 4.0. T. Sinclair and David Braund supply Trapezus, both Cerasus candidates, Cotyora and Heraclea. C. Foss supplies Harmene and Calpe. The lower scenes compare I.VII and V.III outside the map scale. The ship, clothing and shields are imagined.",
+  "routes": [
+    {
+      "name": "The coast westward",
+      "note": "IV.VIII–VI.IV. A gap leaves the site of Cerasus undecided. The final leg follows the Arcadians alone.",
+      "visits": [
+        {
+          "id": "coast/split",
+          "place": "Trapezus",
+          "label": "Who gets aboard?",
+          "locator": "IV.VIII · L4843–4851 · V.III · L5172–5179",
+          "note": "The ships cannot take everyone. The sick, men over forty, boys and women embark with the spare baggage. The others take the road.",
+          "refs": [0, 1],
+          "links": [
+            { "hash": "#anabasis-timeline?event=ship", "label": "The two parties" }
+          ]
+        },
+        {
+          "id": "coast/vote",
+          "place": "Cotyora",
+          "label": "Room for everyone",
+          "locator": "V.IV · L5284–5288 · V.V–VI · L5465–5486, 5662–5676",
+          "note": "Ship and road continue beyond Cerasus. At Cotyora the sick cannot get inside the walls. Xenophon sets a condition for the next voyage. The ships must take everyone.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "coast/harbour",
+          "place": "Harmene",
+          "label": "A harbour near Sinope",
+          "locator": "VI.I · L6274–6295",
+          "note": "Once they judge the vessels sufficient, the Greeks sail through a day and a night. Cheirisophus rejoins them at Harmene with a warship.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "coast/three",
+          "place": "Heraclea",
+          "label": "Three divisions",
+          "locator": "VI.II · L6415–6424, 6520–6539",
+          "note": "After a two-day voyage, the army splits three ways. Follow only the Arcadians on the next leg. Cheirisophus takes the road and Xenophon combines sea and land.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "coast/arcadians",
+          "place": "Calpe",
+          "label": "An early landing",
+          "locator": "VI.II · L6530–6539 · VI.IV · L6694–6707",
+          "note": "The Arcadians take ships from Heraclea and land at Calpe. Their arrival belongs to one division. The account describes the haven later.",
+          "refs": [0, 7]
+        }
+      ],
+      "stops": ["Trapezus", "Cotyora", "Harmene", "Heraclea", "Calpe"],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "major": true
+    },
+    {
+      "name": "Two counts and two parties",
+      "note": "I.VII and V.III. Read these scenes side by side. The two parties leave together.",
+      "visits": [
+        {
+          "id": "reading/muster",
+          "place": "Before battle",
+          "label": "Two kinds of infantry",
+          "locator": "I.VII · L1006–1022",
+          "note": "Add the 10,400 heavy infantry to the 2,500 peltasts to get 12,900 Greeks. The other troops with Cyrus and the king’s forces stand outside this sum.",
+          "refs": [0]
+        },
+        {
+          "id": "reading/ship",
+          "place": "By ship",
+          "label": "Who has a berth?",
+          "locator": "V.III · L5172–5179",
+          "note": "The sick, men over forty, boys and women go aboard under the two eldest generals. A man over forty might also be ill. The categories overlap and have no separate totals.",
+          "refs": [0]
+        },
+        {
+          "id": "reading/foot",
+          "place": "By road",
+          "label": "The rest walk",
+          "locator": "V.III · L5178–5182",
+          "note": "The road is ready. Those on foot arrive on the third day. The account gives neither their number nor an arrival time for the ships.",
+          "refs": [0]
+        },
+        {
+          "id": "reading/review",
+          "place": "At Cerasus",
+          "label": "8,600 under arms",
+          "locator": "V.III · L5180–5185",
+          "note": "Xenophon counts troops under arms during a ten-day halt. Some passengers may be among them. We cannot recover a passenger total or a death toll from the two reviews.",
+          "refs": [0],
+          "links": [
+            { "hash": "#anabasis-timeline?event=review", "label": "The count in sequence" },
+            { "hash": "#anabasis-itinerary?item=halt", "label": "The ten-day halt" }
+          ]
+        }
+      ],
+      "stops": ["Before battle", "By ship", "By road", "At Cerasus"],
+      "refs": [0],
+      "major": true
+    }
+  ],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/1170/pg1170.txt",
+    "https://pleiades.stoa.org/places/857359",
+    "https://pleiades.stoa.org/places/857183",
+    "https://pleiades.stoa.org/places/857185",
+    "https://pleiades.stoa.org/places/857200",
+    "https://pleiades.stoa.org/places/844865",
+    "https://pleiades.stoa.org/places/844944",
+    "https://pleiades.stoa.org/places/511285",
+    "https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ]
+}
