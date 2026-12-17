@@ -11,7 +11,7 @@ const { plateLimit } = require("../build");
 const companion = "the-lions-of-al-rassan", title = "The Lions of Al-Rassan";
 // The HarperVoyager sample includes the cast, prologue and first six chapters.
 // Keep chapter citations separate from the numbered Bright Weavings extract.
-// Later pages belong to the print editions quoted by the named critics.
+// Chapter numbers follow the novel. Page numbers follow the edition quoted by each critic.
 const print = part => "Guy Gavriel Kay, The Lions of Al-Rassan (1995), " + part;
 const sources = [
   "https://brightweavings.com/lions-2/",
@@ -27,6 +27,19 @@ const sources = [
   "https://brightweavings.com/denalions/",
   "https://brightweavings.com/fantasies-of-history-guy-gavriel-kays-synthesis-of-the-historical-fantasy-novel/",
   "https://brightweavings.com/presentreality/",
+  print("Chapter 7, the recital at Cartada, the order of banishment and Zabira’s two sons"),
+  print("Chapter 8, the question of a captain’s pay in Badir’s garden and the challenge"),
+  print("Chapter 9, Hazem’s appeal to Yazir and the cleric’s audience at Esteren"),
+  print("Chapter 10, the tribute of Fibaz and the ambush in the Emin ha’Nazar"),
+  print("Chapter 11, the abduction of the physician and the boys watching the shadows"),
+  print("Chapter 12, the queen’s physician and the courts at Carcasia and the clothes in Ragosa"),
+  print("Chapter 13, the summons at the ranch and Ibero’s letter"),
+  print("Chapter 14, the king’s visit, the attack at the barracks and the cost of Carnival"),
+  print("Chapter 15, the tannery, the western ride, the Kindath Quarter and the river crossing"),
+  print("Chapter 16, the boys with the army, the baggage train, the night raid and Ishak’s operation"),
+  print("Chapter 17, Ramiro’s account, the proposals by the river and the two riders at dawn"),
+  print("Chapter 18, the siege of Ragosa, the crossing, the three cities and the duel near Silvenes"),
+  print("Epilogue, the ship in Sorenica, Miranda’s letter and the evening in the courtyard"),
 ];
 const work = { companion, title, author: "Guy Gavriel Kay", category: "Fantasy", preview: [0, 0, 1400, 960] };
 const cite = (paragraphs, note) => ({ locator: "Chapter 5 · ¶" + paragraphs, refs: [0], note });
@@ -50,6 +63,9 @@ function references(sheet) {
   for (const item of lists) item.refs = item.refs.map(i => indices.indexOf(i));
   sheet.geography.sources = sheet.books[0].sources = indices.map(i => sources[i]);
   sheet.sources = sheet.geography.sources.filter(s => s.startsWith("https://"));
+  if (indices.some(i => i >= 13)) {
+    sheet.books[0].limits = "Paragraphs count all 81 nonempty paragraphs of the Bright Weavings extract. The HarperVoyager preview ends in chapter 6. Later scenes follow unofficial English and Russian transcriptions. Page numbers belong to the editions cited by the critics.";
+  }
 }
 
 const guide = (label, companionSuffix, target) => ({ label, hash: "#" + companion + "-" + companionSuffix + "?" + target });
@@ -169,7 +185,7 @@ function land() {
     palisade(...a.wall, scale), pasture(...a.pasture, scale),
   );
   // Keep the original ranch anchors on one scale. Separate panels admit
-  // movement at three other scales without inventing links between them.
+  // movement at four other scales without inventing links between them.
   const shrink = ([x, y]) => [Math.round(24 + .56 * x), Math.round(34 + .56 * y)];
   const anchors = Object.fromEntries(Object.entries(a).map(([id, p]) => [id, shrink(p)]));
   for (const [i, t] of trail.entries()) {
@@ -194,7 +210,7 @@ function land() {
   station("The Duric", [1018, 285], [48, -8], "landmark");
   station("Baeza", [1073, 374], [-20, 27], "fortress");
   station("Lobar", [1100, 458], [21, -23], "fortress");
-  station("Open plateau", [1141, 552], [25, -20], "landmark");
+  station("Open plateau", [1141, 552], [-16, 24], "landmark");
   station("Camp above Fezana", [1178, 682], [15, 30], "camp", 1, true);
   station("Isolated farm", [964, 504], [-2, -19]);
   station("The hamlet", [934, 586], [-6, 25]);
@@ -209,8 +225,27 @@ function land() {
   station("Husari’s chamber", [519, 753], [3, 25]);
   station("Crowded street", [532, 676], [10, -17]);
   station("Iron gates", [633, 701], [0, 28], "fortress");
-  station("The family house", [710, 813], [5, 27]);
-  station("Ishak’s study", [748, 773], [-6, -17]);
+  station("The family house", [710, 813], [0, 27]);
+  station("Ishak’s study", [748, 773], [-3, -14]);
+  station("Eastern rise", [1272, 859], [12, 12]);
+  station("Gate of the Moat", [462, 703], [47, 18], "fortress", 1.4);
+  station("Outer wall", [774, 681], [-24, 0], "fortress");
+  station("Below the wall", [1188, 806], [15, 36]);
+  station("Far bank", [1164, 771], [16, -3]);
+  station("Muster plain", [1015, 248], [60, -22], "camp", 1.5);
+  station("The vanguard", [1169, 380], [56, -20], "landmark", 1.5);
+  station("Beech and oak", [1217, 731], [54, 13], "landmark", 1.5);
+  station("Slow bend", [928, 846], [0, -21], "landmark", 1.5);
+  station("Above the wagons", [926, 723], [-4, 21], "landmark", 2);
+  station("Narrow bridge", [891, 635], [13, -21], "landmark", 1.5);
+  station("North of Fezana", [1259, 677], [33, 20], "landmark", 1.5);
+  station("Ragosa", [1243, 597], [0, 24], "city", 1, true);
+  station("Lake Serrana", [1280, 551], [0, 0], "illustrated");
+  station("The beach", [1320, 519], [-5, 26], "landmark", 2);
+  station("Fishing village", [1336, 503], [-39, -18]);
+  station("Jaloñan camp", [1321, 599], [0, 40], "camp");
+  station("Ronizza", [1306, 893], [-2, 19], "city");
+  station("North of Silvenes", [909, 899], [14, 17], "battlefield");
   station("Gate of the Bells", [86, 892], [13, -18], "fortress");
   station("Court of Lions", [97, 756], [10, 25]);
   station("Oranges", [152, 675], [0, -18]);
@@ -230,7 +265,9 @@ function land() {
         const from = steps[i - 1][1];
         if (typeof via === "string") passages.push({ from, to: place, directed: true, break: via });
         else {
-          passages.push({ from, to: place, directed: true, via });
+          // Chapter 15 repeats the approach to the family house in chapter 3.
+          if (via) passages.push({ from, to: place, directed: true, via });
+          else via = passages.find(p => p.from === from && p.to === place).via;
           path.push(...via);
         }
       }
@@ -307,6 +344,55 @@ function land() {
       ["bow", "Guard shelter", "A change of arms", 8, "Chapter 5 · six empty shelters", "She exchanges the spear for a bow and arrows from one of the shelters along the wall.", [[750, 201]]],
       ["wall", "Wall-walk", "Her own line of sight", 0, "Chapter 5 · ¶45–51, 65–68", "Miranda faces the dismounted raider. She knows where the pasture is and can ask why he charged the wall instead.", [[725, 203]]],
     ]);
+  journey("westward", "Five riders from Ragosa", "Chapters 15 and 16", "#1e5368",
+    "Rodrigo, Jehane, Ammar, Husari and Alvar ride west. Nine people reach the river. The three men guarding the iron gates learn too late that the crowd has found another way in.", [
+      ["funerals", "Ragosa", "The day after Carnival", 21, "Chapter 15 · Alvar remembers the ride", "They bury Velaz with Kindath rites and a soldier with Jaddite rites. The five are away as soon as the funerals are over."],
+      ["hill", "Eastern rise", "Ten days in six", [21, 22], "Chapters 15 and 16 · the view from the hill and Diego’s report", "They ride on after dark to gain time. As they come within sight of Fezana, the dust of Ramiro’s army is already visible to the north.", "Leave the lake inset for the hill east of Fezana. The intervening stages across the hills and meadows are unnamed."],
+      ["entry", "Fezana", "Descending to the moat", 21, "Chapter 15 · Alvar’s first view", "Alvar has never been inside the walls. He comes down towards the moat with two people coming home, the physician and the silk merchant.", [[1246, 858], [1223, 846]]],
+      ["moat", "Gate of the Moat", "The crowd at the moat", 21, "Chapter 15 · the last approach", "Ammar and Husari take the lead. Guards overwhelmed by the rush of people from the countryside let the five through.", "Change scale at the moat for the streets of Fezana. The gate positions are schematic."],
+      ["iron", "Iron gates", "A party divides", 21, "Chapter 15 · the lane outside the quarter", "The guards know Jehane. Rodrigo goes on with her. Ammar, Alvar and Husari turn to face the crowd with the gates locked behind them.", [[499, 687], [557, 686], [591, 698]]],
+      ["doorway", "The family house", "The whip at the window", 21, "Chapter 15 · the children in the street", "Alvar climbs the gate, jumps from the platform and runs towards the fires. Rodrigo’s whip reaches the men threatening the children before Alvar can get across. At the doorway the riders find each other again."],
+      ["key", "Outer wall", "Two keys", 21, "Chapter 15 · the dead end and the raspberry bushes", "Alvar leads with his sword, following Jehane’s signals. She pulls a key from behind a stone. He goes first into the wall and finds a second key to release the outer door.", [[734, 819], [762, 814], [766, 737], [760, 706]]],
+      ["stones", "Below the wall", "Between stone and water", 21, "Chapter 15 · outside the passage", "Alvar helps the others through the wall one by one. The five riders have Ishak, Eliane and both children with them.", "Return to the regional view at the Tavares. The precise position of the door in the wall is unknown."],
+      ["water", "Far bank", "In the reeds", 21, "Chapter 15 · the cold crossing", "Swimmers help the others across. In the dark Rodrigo challenges an unseen stranger. The reply comes from his king.", [[1176, 793], [1169, 785]]],
+      ["west", "Orvilla", "Where is Diego?", [21, 22], "Chapters 15 and 16 · Fernan’s answer and Rodrigo’s arrival", "Fernan can describe the place where the supply wagons are parked. The older men know the village and its dangers. Rodrigo races west but the fires are ahead of him again.", [[1116, 748], [1034, 714]]],
+    ]);
+  journey("brothers", "Diego with the vanguard", "Chapters 13 and 16", "#60416b",
+    "The same gift that saved the household now sends its sons into war. Fernan goes with Ramiro towards the city walls. Diego is sent away for safety.", [
+      ["banner", "By the wall", "A summons for one", 19, "Chapter 13 · a company arrives at the ranch", "The banner is the king’s. The request for Diego comes from a cleric. Both brothers ride west before their mother returns."],
+      ["tents", "Muster plain", "The tutor catches up", 22, "Chapter 16 · the tents south of Carcasia", "Ibero arrives seven days after setting out. Despite their initial reluctance, the twins are to be in his charge again.", "Leave the enlarged ranch for the encampment. Ibero joins men from the horse country on the way west."],
+      ["march", "The vanguard", "The boys near the king", 22, "Chapter 16 · south through the tagra", "The brothers go through the disputed country in the advance party. Gonzalez de Rada keeps close to both of them. The fort stops of the earlier tribute ride are not specified for this army.", [[1086, 300], [1139, 333]]],
+      ["sight", "Beech and oak", "Looking down on Fezana", 22, "Chapter 16 · the trees at sunset", "An outrider brings them to a wood within sight of the Tavares. Diego steadies himself against a tree as he tries to tell Ramiro where the fugitives will come out.", [[1172, 474], [1186, 587], [1217, 688]]],
+      ["wagons", "Orvilla", "Along the river", [9, 22], "Chapter 16 · the mill and the new houses · Chapter 6, the oath", "Gonzalez and Ibero take Diego west to the supply train. The boy knows Fernan put this village on one of their maps. For the moment he has forgotten its name.", [[1141, 727], [1070, 705]]],
+      ["green", "Village green", "The constable’s last charge", 22, "Chapter 16 · after the raiders leave", "Gonzalez has fallen over the child he swore to protect. Here Ishak operates by torchlight with Jehane and the queen’s physician assisting.", [[960, 683]]],
+    ]);
+  journey("aziz", "Aziz ibn Dabir’s sortie", "Chapter 16", "#973b27",
+    "The king who planned for a siege is dead. The men of Fezana still know where a besieging army is likely to leave its wagons. Follow the sortie as far as the bridge, then resume at the southern gate.", [
+      ["garrison", "Fezana", "A hundred horsemen", 22, "Chapter 16 · the view shifts to Aziz", "Aziz takes a hundred Muwardis west from the city. He has been serving in Fezana on orders from the king of Cartada."],
+      ["ford", "Slow bend", "Along the south bank", 22, "Chapter 16 · the ford and the prayers", "The men keep to the south bank of the Tavares until the river bends and slows. They ford it and wait for twilight. The bend is placed schematically.", [[1136, 831], [1062, 862], [986, 854]]],
+      ["scouts", "Above the wagons", "Three scouts", 22, "Chapter 16 · the last approach on foot", "Aziz and two outriders leave their horses out of sight. From the grass they can see the riders of a fresh escort dismounting.", [[912, 811], [926, 760]]],
+      ["fence", "Orvilla", "Fire in the train", 22, "Chapter 16 · the low fence", "They clear the fence on horseback. A Valledan nearly kills Aziz. The food and wagons are burning when a scout spots more riders coming from Fezana.", [[949, 703]]],
+      ["bridge", "Narrow bridge", "Withdrawal north", 22, "Chapter 16 · the order to withdraw", "The last men over the bridge cut it down. The text gives the direction out of the village without naming the water here. The bridge marks a stage of the retreat. Its position is approximate.", [[941, 654]]],
+      ["return", "Fezana", "The southern gate", 22, "Chapter 16 · the report to the governor", "The guards recognize the returning men. Before Aziz can rest, the governor sends them to help fight the fires inside Fezana.", "The way back from the bridge is unreported. The men reappear at the south gate."],
+    ]);
+  journey("boats", "The boats of Ragosa", "Chapters 17 and 18", "#286251",
+    "Jehane and Ammar turn east again. Follow Ammar’s last mission for Ragosa on the lake. His men intend to catch a raiding party but have no idea who is riding with it.", [
+      ["parting", "Orvilla", "Daybreak", 23, "Chapter 17 · beside the river", "After the long vigil over Diego, Jehane says goodbye. Orvilla is out of sight when she looks back. Last summer she took this path with Alvar and Velaz."],
+      ["smoke", "North of Fezana", "Past the city", 23, "Chapter 17 · the smoke at dawn", "The riders stay well north of the river, watching the smoke from the city. Ten days later they intercept the Ragosans marching towards Cartada.", [[1065, 649], [1165, 647]]],
+      ["service", "Ragosa", "A last expedition", 24, "Chapter 18 · Badir and Mazur recall the spring", "Before entering Cartada’s service, Ammar takes twelve men from Ragosa. They leave the city by night in two small boats.", "The next scene on this route is on Lake Serrana. No itinerary from the meeting with the army is given here."],
+      ["boats", "Lake Serrana", "A moonless night", 24, "Chapter 18 · the two boats", "They head east and north along the lake. The Jaloñans coming south around it have been burning villages and farms.", [[1264, 579], [1270, 562]]],
+      ["wait", "The beach", "Hidden by the boats", 24, "Chapter 18 · twilight at the fishing village", "The Ragosans find the raiders at twilight and have to wait out of sight while the villagers are attacked.", [[1300, 534], [1314, 534]]],
+      ["raid", "Fishing village", "Up from the shore", 24, "Chapter 18 · the raid in darkness", "Thirteen men come up from the beach. They kill the thirty in the raiding party, including the king of Jaloña. No one has recognized him in time.", [[1335, 511]]],
+      ["body", "Ragosa", "Bermudo brought back", 24, "Chapter 18 · the body on the walls", "Ammar orders the king’s body brought back. When Fruela and her son besiege the city, Badir shows it on the walls to stop the torture of captives outside.", [[1283, 521], [1256, 547], [1234, 580]]],
+    ]);
+  journey("jalona", "Jaloña’s army in the south", "Chapter 18", "#725221",
+    "The invaders have a new king. Their first siege fails to take Ragosa. By spring, the three northern armies can act under one commander.", [
+      ["camp", "Jaloñan camp", "Fruela and Benedo", 24, "Chapter 18 · the siege begins", "The queen and her eldest son take command after Bermudo’s disappearance. At Ragosa the new king prevails over his mother when Badir threatens to desecrate his father’s body."],
+      ["east", "Ronizza", "Another siege", 24, "Chapter 18 · the city on the Larrios", "Jaloñan forces have bypassed Ragosa. Ronizza offers to surrender as soon as it hears that Lonza has fallen but waits for Rodrigo’s herald to open its gates.", "Return to the wider view the following spring. Ragosa is still holding out. The road to Ronizza is unspecified."],
+      ["join", "North of Silvenes", "A joint advance", 24, "Chapter 18 · west after the surrenders", "The forces of Jaloña and Valledo combine and head back west towards the army of Ruenda. Ammar has already broken that force. Its survivors rejoin the others near Silvenes.", [[1254, 910], [1182, 909], [1060, 889], [982, 901]]],
+    ]);
+  const serrana = [[1220, 543], [1235, 511], [1248, 505], [1263, 521], [1283, 519], [1311, 503], [1321, 516],
+    [1322, 546], [1313, 567], [1296, 576], [1278, 580], [1262, 598], [1241, 596], [1236, 560]];
   const duric = [[1144, 228], [1125, 236], [1110, 258], [1070, 245], [1046, 265], [1018, 285],
     [975, 281], [937, 297], [911, 284], [863, 306], [842, 297]];
   const tavares = [[842, 850], [935, 846], [997, 824], [1041, 840], [1104, 805], [1169, 785],
@@ -320,6 +406,8 @@ function land() {
   }));
   const drawing = group(
     frame(26, 25, 782, 536), frame(26, 578, 383, 354), frame(426, 578, 382, 354), frame(825, 25, 548, 907),
+    // The lake has its own scale. The two boats move east and north.
+    frame(1205, 451, 157, 202),
     place(scene, 24, 34, { scale: .56 }),
     shape(ring(...duric[0], 4), "glass", "#54848b"),
     // Garcia goes north and the farmers go to market in Fezana.
@@ -330,6 +418,20 @@ function land() {
       { gait: "gallop", scale: 1.35, tint: ["#754322", "#bc8547", "#594033"][i] })),
     line([[944, 462], [949, 445], [954, 462]], 2.0),
     line([[949, 446], [949, 476]], 2.0),
+    // Two shallow boats on the approach to the fishing village.
+    ...[[1253, 565], [1270, 524]].map(([x, y]) => group(
+      shape([[x - 8, y], [x + 10, y - 2], [x + 5, y + 4], [x - 5, y + 4]], "interior", "#7d4c25"),
+      line([[x - 5, y - 6], [x + 4, y + 9]], 1.2),
+    )),
+    // An opening in the outer wall and the lane leading to it.
+    line([[783, 644], [783, 673], [773, 673], [773, 665]], 2.5),
+    line([[783, 691], [773, 691], [773, 698]], 2.5),
+    line([[783, 691], [783, 854]], 2.5),
+    line([[710, 813], [734, 819], [762, 814], [766, 737], [760, 706], [774, 681]], 1.5),
+    // From the hill to Fezana, then across the river north of the walls.
+    line([[1272, 859], [1246, 858], [1223, 846], [1188, 844]], 1.3, "wall"),
+    line([[1188, 806], [1176, 793], [1169, 785], [1164, 771]], 1.3, "wall"),
+    times(4, i => shape(ring(754 + i * 4, 668 + (i % 2) * 5, 3, 4), "interior", "#688052")),
     // Palace progression and the iron gates of the Kindath quarter.
     ...[[152, 675, 50], [278, 666, 40], [349, 744, 34], [276, 850, 26]].map(([x, y, r]) => frame(x - r, y - r, r * 2, r * 2)),
     line([[86, 892], [88, 819], [103, 815], [97, 756], [111, 703], [143, 702], [152, 675], [194, 672],
@@ -352,11 +454,11 @@ function land() {
   );
   return {
     ...work, id: companion, name: "The road Garcia chose", anchors,
-    note: "The charge stops on the wet grass. The walk under guard comes later. The horses graze due south of the wall. The other panels follow the parias collectors, the return from Orvilla, Jehane’s escape and Ammar’s earlier visit to Silvenes. Each has its own scale. The palace plan, local paths, river courses and the two unnamed stops north of Orvilla are schematic. No frontier marker stood on the plateau. At the ranch the hollows flank the wood’s exit. The figures show different moments.",
+    note: "The charge stops on the wet grass. The walk under guard comes later. The horses graze due south of the wall. The hollows flank the wood’s exit. Other panels follow the tribute collectors, the two attacks on Orvilla, the escapes from Fezana, the palace at Silvenes and the boats on Lake Serrana. Each inset has its own scale. The figures show different moments. Town spacing, waterways and local paths are schematic. No marker stood on the frontier.",
     geography: { chart: "land", compass: [237, 459], cartouche: [204, 74], climate: "none", symbolScale: 1.08 },
     scene: drawing,
     land: {
-      coast: [], forests: [country.map(shrink)], lakes: [ring(...pool, 85, 43, 18).map(shrink)],
+      coast: [], forests: [country.map(shrink)], lakes: [ring(...pool, 85, 43, 18).map(shrink), serrana],
       rivers: [duric, tavares, mill], hills, ridges, roads,
     },
     places: {
@@ -368,7 +470,7 @@ function land() {
         "He came for horses.": [406, 449, 0, 23, "warning"],
         "Miranda’s question": [406, 490, 0, 15, "plain"],
         "Why ride at the wall?": [406, 521, 0, 23, "warning"],
-        "The tribute road": [1105, 70, 0, 26, "plain"],
+        "The roads to Fezana": [1105, 70, 0, 26, "plain"],
         "Grasslands of Valledo": [1147, 123, 0, 17, "plain"],
         "Source of the Duric": [1121, 209, 0, 13, "river"],
         "Jaloña foothills": [1318, 370, 0, 12, "plain"],
@@ -379,7 +481,7 @@ function land() {
         "Tavares": [1032, 869, 0, 18, "river"],
         "Silvenes · Al-Fontina": [216, 613, 0, 19, "plain"],
         "Four gardens": [208, 758, 0, 15, "plain"],
-        "Fezana · the escape": [617, 613, 0, 19, "plain"],
+        "Fezana · two escapes": [617, 613, 0, 19, "plain"],
         "Kindath Quarter": [705, 878, 0, 15, "plain"],
       },
       regions: {
@@ -387,6 +489,7 @@ function land() {
         "Valledo": panel(825, 26, 1373, 398), "The tagra": panel(825, 330, 1373, 634),
         "Orvilla and Fezana": panel(825, 603, 1373, 931), "The Al-Fontina": panel(26, 578, 409, 932),
         "The Kindath Quarter": panel(426, 578, 808, 932),
+        "Ragosa and Lake Serrana": panel(1205, 451, 1362, 653),
       },
     }, passages, books: book(routes),
   };
@@ -396,11 +499,17 @@ function land() {
 // with room between the groups for undated intervals. They are not years.
 function timeline() {
   const events = [];
+  // At page scale leave the longer excursions clear of secondary leader lines.
+  const details = new Set([
+    "flask", "wagon", "farmers", "terms", "lesson", "four", "orvilla", "claim", "hunt",
+    "appeal", "defile", "hostage", "brawl", "summons", "shirts", "delay", "muster", "division",
+    "aziz", "besieged", "benedo", "lonza", "onehand", "grandson", "chapel",
+  ]);
   const chapter = (id, name, t, date, track, ref, episode, note, narrativeRole = "main") => {
     const order = events.length + 1;
-    const major = ["khalif", "moat", "sword", "boot", "rain", "question", "exile", "court", "duel", "glasses"].includes(id);
+    const major = ["khalif", "moat", "sword", "boot", "rain", "question", "exile", "court", "poison", "velaz", "torch", "straits", "duel", "glasses"].includes(id);
     events.push({
-      id, name, t, order, readingOrder: order, narrativeRole, track, date,
+      id, name, t, order, readingOrder: order, narrativeRole, track, date, ...(details.has(id) && { minZoom: 1.35 }),
       kind: major ? "revelation" : "milestone", major, books: [title], ...evidence(ref, episode, note),
     });
   };
@@ -484,40 +593,126 @@ function timeline() {
     "Ramiro accepts the Captain’s intervention at Orvilla. He condemns the wound given after surrender and the accusation about Raimundo. Rodrigo must leave Valledo.");
   chapter("oath", "A rival’s promise", 30, "VI", "home", 9, "Chapter 6 · the last oath in the clearing",
     "Gonzalez swears to guard the family his brother attacked. Rodrigo has persuaded him to put his word in place of the original guarantee of his life.");
-  chapter("court", "Badir’s court", 31, "Ragosa", "court", 11, "Ragosa · first meeting · Rettino, Penguin p. 220",
-    "Ammar and Rodrigo recognize a likeness in one another at Badir’s court. Their encounter follows Rodrigo’s exile.");
-  chapter("fight", "Back to back", 32, "Ragosa", "journey", 12, "Ragosa · first combat together · Kleander, Earthlight p. 226",
-    "Ammar remembers fighting five men beside a man he had never met. Rodrigo’s movements seemed to answer his own.");
-  chapter("clothes", "Borrowed clothes", 33, "Carnival", "home", 11, "Carnival · Alvar and Husari · Rettino, Penguin p. 382",
+  chapter("basket", "The oranges", 32, "VII", "court", 13, "Chapter 7 · the interrupted recital at Cartada",
+    "Almalik orders another reading of the poem that mocks him. As he collapses, the slave who has been bringing him oranges identifies himself by commenting on his own verses. Ammar is already inside the guards’ cordon.");
+  chapter("banished", "The first star", 33, "VII", "court", 13, "Chapter 7 · the new king addresses his former guardian",
+    "The heir has the room bowing to him. He gives the man who killed his father until the first star to leave Cartada and seven more nights to quit his lands. Ammar had expected to help govern them.");
+  chapter("foster", "Two fosterlings", 31, "VII", "home", 13, "Chapter 7 · Zabira speaks before sunrise",
+    "Zabira tells Ammar where her sons have gone. His poem gave her warning enough to place the two younger princes in Badir’s care in Ragosa at summer’s end, before the change of ruler.", "flashback");
+  chapter("court", "Badir’s court", 34, "VIII", "court", [11, 14], "Chapter 8 · the terms of service · Rettino, Penguin p. 220",
+    "A dispute about pay prompts a suggestion that the two exiles fight one another. Ammar, Rodrigo and Chancellor Mazur reject it in the same breath. Rodrigo proposes a different trial.");
+  chapter("fight", "Back to back", 35, "VIII", "journey", [12, 14], "Chapter 8 · the challenge recalled · Kleander, Earthlight p. 226",
+    "Ammar remembers fighting five men beside a man he had never met. Rodrigo’s movements seemed to answer his own. The captains who refused to fight for an audience have demonstrated what they can do together.");
+  chapter("guest", "Winter guest", 36, "IX", "court", 15, "Chapter 9 · the prince in Yazir’s camp",
+    "Hazem wants the Muwardis to seize Cartada. Yazir orders him to stay through the winter. When the prince catches at his sleeve, Ghalib cuts off the offending hand. The brothers still have a use for their guest.");
+  chapter("appeal", "A spring war", 36.5, "IX", "word", 15, "Chapter 9 · Ramiro and Gonzalez after the audience",
+    "Ramiro has plans of his own for advancing south. Gonzalez warns that if the army overseas sails for the east, the clergy in all three kingdoms will press for a campaign in Al-Rassan by spring.");
+  chapter("tribute", "Six mules", 37, "X", "journey", 16, "Chapter 10 · Nino’s column in the Emin ha’Nazar",
+    "Nino brings the tribute of Fibaz through the pass. Outlaws attack the Jaloñan company. The men watching from above have counted on that attack and let the two sides wear each other down.");
+  chapter("defile", "The exit closed", 38, "X", "journey", 16, "Chapter 10 · Alvar at the south entrance",
+    "Alvar’s party comes on foot to block the mouth of the valley. Fresh riders enter the fight. With both escorts and raiders overcome, the gold that would have armed Jaloña can be put to another use.");
+  chapter("amputation", "A bandit’s son", 39, "X", "medicine", 16, "Chapter 10 · the brothers in the temporary camp",
+    "Jehane prepares to amputate Abir ibn Tarif’s leg on open ground. Alvar takes Abir’s brother Idar aside with a flask of wine. Abir will return to Ragosa as her patient.");
+  chapter("hostage", "Under escort", 40, "XI", "medicine", 17, "Chapter 11 · the two knives and the change of dress",
+    "Two men take Jehane and Velaz under guard in full view of passers-by. Each person’s silence is bought with a threat against the other. Leaving Velaz behind, the men pass themselves off as colleagues on a visit to the princes.");
+  chapter("shadows", "The wolf", 41, "XI", "home", [13, 17], "Chapter 11 · upstairs with Zabira’s sons",
+    "An arrow stops an attacker. In the boys’ room Jehane finds the children absorbed in Ammar’s shadow play. Ziri has told the soldiers where to find Velaz. Husari is already on his way to free him.");
+  chapter("poison", "A borrowed cure", 42, "XII", "medicine", 18, "Chapter 12 · Ramiro questions the doctor at Ines’s bedside",
+    "The physician who saves the queen from poisoning has taught himself to read Kindath script. In the frontier forts he obtained the work of a doctor of Fezana. Only later will Ramiro learn how close the author is.");
+  chapter("brawl", "Empty places", 42.5, "XII", "court", 18, "Chapter 12 · the quarrel at supper in Carcasia",
+    "Seventeen men die when courtiers from Valledo and Ruenda draw swords. The party from Jaloña ate separately. By morning two kings have left Ramiro’s court and there are grounds for new accusations.");
+  chapter("clothes", "Borrowed clothes", 43, "XII", "home", [11, 18], "Chapter 12 · Alvar and Husari · Rettino, Penguin p. 382",
     "Alvar dresses in Asharite clothes. The silk merchant chooses the plain shirt and leather vest of a northern soldier.");
-  chapter("campaign", "Miranda objects", 34, "Ibero", "word", 10, "Miranda’s reply to Ibero · Taylor, p. 383",
-    "Miranda disputes Ibero’s religious account of the coming war. She describes a bid for Fezana and the frontier territory.");
-  chapter("siege", "A ruler’s lesson", 35, "Siege", "court", 10, "Almalik II on withstanding a siege · Taylor, p. 415",
-    "Almalik II explains why he courts the wadjis and encourages hostility towards the Kindath. He says his father did the same.");
-  chapter("velaz", "Velaz dies", 36, "Carnival", "medicine", 11, "The attack at Carnival · Rettino, Penguin p. 477",
+  chapter("summons", "Both boys go", 44, "XIII", "home", 19, "Chapter 13 · the royal banner at the ranch",
+    "On the morning Carnival begins in Ragosa, a company arrives for Diego. Fernan insists on coming too. Their mother is out on the estate when the brothers agree to join the army.");
+  chapter("letter", "Ibero writes", 39.6, "XIII", "word", [17, 19], "Chapters 11 and 13 · Ibero writes to the High Cleric and recalls the letter",
+    "In late autumn the family’s cleric wrote to Geraud de Chervalles in Esteren about Diego’s gift. The soldiers sent for Diego are the reply. Their banner has made the request look like Ramiro’s own.", "flashback");
+  chapter("campaign", "Miranda objects", 45, "XIII", "word", [10, 19], "Chapter 13 · Miranda’s reply to Ibero · Taylor, p. 383",
+    "Miranda disputes Ibero’s religious account of the coming war. She describes a bid for Fezana and the frontier territory. The gift he has advertised could mark her son for life as a sorcerer.");
+  chapter("siege", "A ruler’s lesson", 46, "XIV", "court", [10, 20], "Chapter 14 · Almalik II with Ammar · Taylor, p. 415",
+    "Almalik II explains why he courts the wadjis and encourages hostility towards the Kindath. He says his father did the same. Jehane is close enough to hear what this may mean for Fezana.");
+  chapter("fall", "Across the square", 47, "XIV", "journey", 20, "Chapter 14 · Alvar looks past the torches",
+    "Alvar sees Rodrigo falling down the wall of the barracks. The telling cuts away from Alvar and takes us back inside the room from which the Captain fell.");
+  chapter("rope", "A second rope", 46.7, "XIV", "home", 20, "Chapter 14 · the letter to Miranda and the window below",
+    "Rodrigo has been trying to write to Miranda when the attackers come. They have seen to his escape rope. The man who taught him the precaution has taken the room below and left his own rope ready.", "flashback");
+  chapter("velaz", "Velaz dies", 48, "XIV", "medicine", [11, 20], "Chapter 14 · the attack at Carnival · Rettino, Penguin p. 477",
     "After the attack on Rodrigo, Jehane counts her servant among the dead. She fears that the fighting in the street is only the beginning.");
-  chapter("shirts", "The same clothes", 37, "Afterwards", "home", 11, "After Carnival · Rettino, Penguin p. 497",
+  chapter("tannery", "The tannery", 51, "XV", "court", 21, "Chapter 15 · the tanners reach the market square",
+    "A leather buyer dies trying to help a sick child. Men carrying his body and those of two women they have killed meet a much larger crowd. The governor is receiving word of the northern army as the crowds join.");
+  chapter("sixdays", "Six days west", 50, "XV", "journey", 21, "Chapter 15 · back to the morning after Carnival",
+    "A day after Carnival five riders leave Ragosa, once Velaz and the soldier have been buried. What should take ten days takes six. From the rise east of Fezana they can see the dust of the Valledan army.", "flashback");
+  chapter("shirts", "The same clothes", 51.5, "XV", "home", [11, 21], "Chapter 15 · after Carnival · Rettino, Penguin p. 497",
     "Alvar notices that he and Husari are still wearing the clothes they exchanged across cultures. The festival is over.");
-  chapter("offer", "Ammar refuses", 38, "War", "court", [11, 12], "The parting · Kleander, Earthlight pp. 527–529 · Rettino, Penguin pp. 576–577",
+  chapter("delay", "In the lane", 52, "XV", "word", 21, "Chapter 15 · Husari and Ammar before the gates",
+    "Husari knows the butcher in the crowd by name. Ammar answers the charge about who escaped the Day of the Moat. While the men in the lane hesitate, others are getting through the houses.");
+  chapter("window", "The whip", 53, "XV", "home", 21, "Chapter 15 · the children in the doorway",
+    "A girl with a staff stands between a little boy and two men with knives. Alvar cannot reach her in time. Rodrigo can, from a window above. The two children will be among the company that leaves the city.");
+  chapter("river", "Through the wall", 54, "XV", "medicine", 21, "Chapter 15 · the key and the river",
+    "Jehane finds a hidden key and a way out to the water. Those who can swim help the others. Ramiro’s party is waiting on the far bank with Fernan, who tells them where his brother has been sent.");
+  chapter("muster", "The tutor returns", 50.5, "XVI", "home", 22, "Chapter 16 · Ibero recalls the march to Carcasia",
+    "Seven days after setting out from the ranch, Ibero catches up with the boys on the plain south of Carcasia. He has persuaded himself he can watch over them in the field. The army takes them south in the vanguard.", "flashback");
+  chapter("trees", "Above the river", 53.5, "XVI", "word", 22, "Chapter 16 · Ramiro questions Diego by the trees",
+    "Diego has seen his father on the hill and now senses him inside Fezana. Ramiro needs to know how to find him when he comes out. Diego’s answer helps the king lead fifty men to the river.", "flashback");
+  chapter("division", "The safer place", 53.8, "XVI", "home", 22, "Chapter 16 · the king’s party divides at twilight",
+    "Ramiro lets Fernan go to the walls but sends Diego west along the Tavares with Gonzalez and Ibero. In the village, Diego feels for the whereabouts of his family. All seem safe. Then he hears horses.", "flashback");
+  chapter("aziz", "The ford", 52.5, "XVI", "journey", 22, "Chapter 16 · Aziz ibn Dabir recalls the approach",
+    "A hundred men have gone west from Fezana on the south bank and crossed at a slow bend. The old king’s advisers foresaw where a besieging army would put its supplies. Aziz and two scouts crawl up to look.", "flashback");
+  chapter("shield", "The oath kept", 55, "XVI", "home", [9, 22], "Chapter 16 · Rodrigo on the green · Chapter 6, the pledge",
+    "The raiders have gone. Rodrigo finds Diego when he rolls the dead constable off him. Gonzalez had fought to defend the son of his rival. Miranda arrives from the north in time to see her son still alive.");
+  chapter("torch", "By torchlight", 56, "XVI", "medicine", 22, "Chapter 16 · the operation in Orvilla",
+    "Eliane relays Ishak’s words. The blind surgeon removes a piece of broken skull, then has his daughter check the wound. She finds two smaller fragments. The doctor who saved Ines assists them.");
+  chapter("answer", "Ramiro explains", 57, "XVII", "word", [18, 23], "Chapter 17 · Rodrigo asks Alvar to accompany him",
+    "Ramiro tells how he wrote to his brother after the physician identified the poison. The Ruendans found matching arrows at a Cartadan spy’s house. The two kings agreed to advance south at the same time.");
+  chapter("offer", "Ammar refuses", 58, "XVII", "court", [11, 12, 23], "Chapter 17 · Kleander, Earthlight pp. 527–529 · Rettino, Penguin pp. 576–577",
     "Rodrigo offers Ammar a place on the Valledan side. Ammar’s answer reaches back to his memory of Silvenes. He cannot help conquer Al-Rassan.");
-  chapter("choice", "Jehane chooses", 39, "War", "medicine", [11, 12], "The two departures · Rettino, Penguin p. 585 · Kleander on the offer",
-    "Jehane follows Ammar. She knows what Miranda means to Rodrigo, who returns to the Valledan side.");
-  chapter("duel", "The duel", 40, "Battle", "journey", [11, 12], "Single combat · Rettino, Penguin p. 620 · Kleander, Earthlight p. 577",
+  chapter("choice", "Jehane chooses", 59, "XVII", "medicine", [11, 12, 23], "Chapter 17 · the two departures · Rettino, Penguin p. 585 · Kleander on the offer",
+    "Jehane follows Ammar. They ride east past Fezana, well north of the river. After ten days they intercept the army of Ragosa on its way towards Cartada.");
+  chapter("besieged", "Three fronts", 60, "XVIII", "court", 24, "Chapter 18 · news reaches Badir in Ragosa",
+    "Valledo has taken Fezana. The king of Ruenda has broken into Salos at the river mouth. Ragosa still holds, but Mazur and Badir can see no safe way to surrender to the army outside.");
+  chapter("boats", "Two boats", 59.5, "XVIII", "journey", 24, "Chapter 18 · the last raid in Ragosa’s service",
+    "The account of the siege turns back to a fishing village on Lake Serrana. Ammar’s party kills the raiders before recognizing the king of Jaloña among them. Ammar has his men carry the body back to Ragosa.", "flashback");
+  chapter("benedo", "A new king", 59.8, "XVIII", "court", 24, "Chapter 18 · Badir’s herald and the two commanders",
+    "Fruela continues the invasion with her eldest son. Badir displays the king’s body and sends a warning. Benedo, now king himself, prevails on his mother to stop the public torture of prisoners.", "flashback");
+  chapter("bargain", "A private letter", 61, "XVIII", "word", 24, "Chapter 18 · Yazir reads Mazur’s terms",
+    "Across the straits Mazur’s letter reaches Yazir. The chancellor offers to remove the obstacle of a Kindath holding power over Asharites. Even the news of a landing in the south could lift the siege of his city.");
+  chapter("straits", "The crossing", 62, "XVIII", "journey", 24, "Chapter 18 · Yazir and Ghalib at white moonset",
+    "Yazir sends his answer ahead and orders the crossing to start next morning. He pictures a relay of horses and a bird carrying word to Ragosa. The autumn seas favour the voyage.");
+  chapter("height", "On the hill", 68, "XVIII", "home", 24, "Chapter 18 · cut to a windy summer afternoon",
+    "Two women stand above two armies near ruined Silvenes. Almost a year has passed since Yazir sailed. The account now turns back to the campaigns that put these armies below the hill.");
+  chapter("ghalib", "A brother lost", 64, "XVIII", "journey", 24, "Chapter 18 · the first spring battle in the west",
+    "In spring Rodrigo takes the field at the head of the western force. He kills Ghalib in his first open battle against the Muwardis since Diego was almost killed at Orvilla. The survivors withdraw towards Silvenes.", "flashback");
+  chapter("lonza", "Fifteen days", 65, "XVIII", "journey", 24, "Chapter 18 · the ride east to Lonza and Ronizza",
+    "Rodrigo leaves the king of Ruenda behind and rides east with his own men. Lonza falls fifteen days after his arrival. Ronizza offers to surrender but keeps its gates shut until Rodrigo’s herald comes.", "flashback");
+  chapter("counter", "Two directions", 65.5, "XVIII", "journey", 24, "Chapter 18 · the ruin of the Ruendan force",
+    "Yazir has put Ammar in command. Men from Cartada join the regrouped Muwardis and strike the Ruendans from the east and south. Rodrigo has to turn back west. The opposing forces gather near Silvenes.", "flashback");
+  chapter("onehand", "One-hand", 62.5, "XVIII", "court", [15, 24], "Chapter 18 · the pardons at Cartada · Chapter 9, the guest",
+    "The arrival of reinforcements from Arbastro brings news of an earlier change of ruler. In the autumn Yazir had Almalik II executed. Hazem, the prince who lost his hand in Yazir’s camp, now holds Cartada.", "flashback");
+  chapter("termsmet", "Mazur’s price", 62, "XVIII", "word", 24, "Chapter 18 · Jehane’s recollection on waking",
+    "Jehane remembers Mazur leaving the walls of Ragosa to die in Queen Fruela’s camp. Only in winter did she learn how his departure and the landing of the Muwardis in the same season were connected.", "flashback");
+  chapter("duel", "The duel", 69, "XVIII", "journey", [11, 12, 24], "Chapter 18 · single combat · Rettino, Penguin p. 620 · Kleander, Earthlight p. 577",
     "Jehane sees the stroke. One of the two men falls, and the other kneels beside him at sunset. The telling leaves the survivor unnamed.");
-  chapter("rebuilt", "Rebuilding", 43, "Epilogue", "home", 11, "Epilogue · Alvar and his children · Rettino, Penguin pp. 621–623",
-    "Alvar regards the rebuilding of a Kindath community as a chance to make a home for his children. The reader still has to discover who survived the duel.", "epilogue");
-  chapter("survivor", "Ammar spared", 41, "Epilogue", "court", 11, "Epilogue · Yazir’s decision · Rettino, Penguin p. 629",
+  chapter("rebuilt", "Rebuilding", 73, "Epilogue", "home", [11, 25], "Epilogue · Alvar and his children · Rettino, Penguin pp. 621–623",
+    "Alvar, now a physician like his wife Marisa, has made a home for his daughters in the rebuilt Kindath community. The reader still has to discover who survived the duel.", "epilogue");
+  chapter("ships", "Harbour news", 74, "Epilogue", "word", 25, "Epilogue · the first ship from Esperaña in a month",
+    "At the harbour Alvar hears the captain’s account. Cartada and Aljais have fallen, Tudesca has surrendered and Ramiro has ridden into the sea at the mouth of the Guadiara. Alvar hurries to get home ahead of the news.", "epilogue");
+  chapter("survivor", "Ammar spared", 70, "Epilogue", "court", [11, 25], "Epilogue · Yazir’s decision · Rettino, Penguin p. 629",
     "The epilogue looks back. Yazir allowed the man who killed Rodrigo to go into exile. The slayer of the last khalif lived to see Sorenica.", "flashback");
-  chapter("lament", "The lament", 44, "Epilogue", "word", 11, "Epilogue · the lament · Rettino, Penguin p. 634",
+  chapter("grandson", "A second Rodrigo", 74.5, "Epilogue", "home", 25, "Epilogue · Jehane reads Miranda’s letter aloud",
+    "Miranda names Fernan as the Belmonte of the captain’s story. Diego is chancellor of the reunited kingdom. There is a new Rodrigo in the family, the son of Diego and his wife.", "epilogue");
+  chapter("chapel", "The inscription", 71, "Epilogue", "word", 25, "Epilogue · Miranda recalls the spring ceremony",
+    "Before the summer campaign Rodrigo’s remains were moved from the ranch to Esteren. Miranda chose words Ammar had sent her for the base of the statue in the royal chapel. Ramiro translated them himself.", "flashback");
+  chapter("lament", "The lament", 75, "Epilogue", "word", [11, 25], "Epilogue · the lament · Rettino, Penguin p. 634",
     "The city of the opening murder returns among the cities Ammar mourns. The sound coming through an open window is children laughing.", "epilogue");
-  chapter("glasses", "Three glasses", 44, "Epilogue", "home", 10, "Epilogue · the garden in rebuilt Sorenica · Taylor, closing paragraph",
-    "On the day news of political union arrives, three glasses of wine remain together in a garden. The private company represents all three traditions.", "epilogue");
+  chapter("glasses", "Three glasses", 75, "Epilogue", "home", [10, 25], "Epilogue · the last paragraph in Sorenica · Taylor, closing paragraph",
+    "In the courtyard after dinner, the moon lights three full glasses left on a table, a bench and the rim of the fountain. Taylor reads the garden scene alongside the day’s news of political union.", "epilogue");
   const byId = Object.fromEntries(events.map(e => [e.id, e]));
   const eras = [
     ["silvenes", "Silvenes and Fezana", "Prologue · I", "khalif"], ["fezana", "The camp", "II–III", "south"],
     ["village", "Orvilla", "IV", "farmers"], ["home", "The ranch", "V", "warning"],
-    ["hunt", "The hunt", "VI", "hunt"], ["ragosa", "Ragosa and Fezana", "Carnival", "court"],
-    ["war", "War", "Parting", "offer"], ["after", "Sorenica", "Epilogue", "rebuilt"],
+    ["hunt", "The hunt", "VI", "hunt"], ["ragosa", "Two exiles", "VII–IX", "basket"],
+    ["tribute", "The pass", "X–XII", "tribute"], ["festival", "Carnival", "XIII–XIV", "summons"],
+    ["rescue", "Fezana", "XV–XVI", "tannery"], ["war", "Two armies", "XVII–XVIII", "answer"],
+    ["after", "Sorenica", "Epilogue", "rebuilt"],
   ].map(([id, label, dates, first]) => ({ id, label, dates, t0: byId[first].order - .5 }));
   eras[0].t0 = 0;
   eras.forEach((era, i) => era.t1 = eras[i + 1]?.t0 ?? events.length + 1);
@@ -536,7 +731,13 @@ function timeline() {
       "The killing Ziri carries out before his sisters returns as a grievance in Garcia’s memory.", -54),
     connect("question", "verdict", "causal", "A test repeated", [0, 9], "Chapter 5 · ¶65–68 · Chapter 6, Ramiro on the pastures",
       "The king draws his own inference from the line of attack. His reasoning echoes Miranda’s question.", 42),
-    connect("duel", "survivor", "convergence", "Who survived?", 11, "Duel and epilogue · Rettino, Penguin pp. 620, 629",
+    connect("fall", "rope", "retrograde", "The window", 20, "Chapter 14 · the two views of the barracks",
+      "The fall that Alvar sees from across the square takes us back to the unfinished letter and Laín’s rope.", 24),
+    connect("river", "trees", "retrograde", "A guide", [21, 22], "Chapters 15–16 · the reception across the Tavares",
+      "From Alvar’s surprise at finding the king on the far bank the telling moves back to the boy who helped him find the spot.", -37),
+    connect("bargain", "termsmet", "causal", "The agreement", 24, "Chapter 18 · Yazir reads and Jehane remembers",
+      "A letter written without Badir’s permission brings an army across the straits. Jehane knows by winter what the rescue cost.", 46),
+    connect("duel", "survivor", "convergence", "Who survived?", [11, 24, 25], "Duel and epilogue · Rettino, Penguin pp. 620, 629",
       "The consequences of the encounter in Yazir’s camp supply the name withheld at sunset.", -38),
   ];
   function route(name, time, note, ids) {
@@ -549,18 +750,20 @@ function timeline() {
     geography: {
       chart: "timeline", archetype: "warp", calendar: "Order in the novel", cartouche: [270, 37],
       chronology: {
-        basis: "The prologue precedes the market by fifteen years. Chapters 2–4 revisit a single day. The two mentions of the boot in the chapter 5 extract share a height. Later episodes use the passages cited by Taylor, Rettino and Kleander.",
-        uncertainty: "Steps indicate sequence. Fernan’s riding lesson took place years before the attack, with no date relative to the two births. The late political conversations are placed by narrative context. Page numbers belong to each critic’s edition.",
-        travel: "The walk from Orvilla leads to the ranch. Two days after the messengers leave Garcia thinks of the unfulfilled promise. The next ten days take him to the wet wood. The last war and the epilogue occupy a shorter stretch of the telling here.",
-        refs: [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        basis: "The prologue precedes the market by fifteen years. Chapters 2–4 revisit a single day. Both mentions of the boot share a height. Chapter 16 retraces an evening from the far side of the river.",
+        uncertainty: "Steps show sequence. The riding lesson is undated relative to the two births. Parallel scenes follow the telling where necessary. The crossing and Mazur’s departure share a season. Page numbers belong to each critic’s edition.",
+        travel: "The walk from Orvilla brings Garcia to the ranch. Five riders leave Ragosa and reach Fezana in six days. Two ride back east. Nearly twenty years separate Ramiro’s ambitions at Orvilla from their fulfilment.",
+        refs: [...new Set(events.flatMap(event => event.refs))],
       },
       warp: {
         mode: "narrative",
         readingScale: { unit: "passage", segments: steps("reading", events.length + 1), xLeft: 147, xRight: 1365 },
-        storyScale: { unit: "sequence", segments: steps("journey", 46), yTop: 118, yBottom: 862 },
+        storyScale: { unit: "sequence", segments: steps("journey", 84), yTop: 118, yBottom: 862 },
         storyLabel: "Order of events",
         storyTicks: [tick(1, "Silvenes"), tick(4, "Riders depart"), tick(7, "Market"), tick(12, "Orvilla"), tick(15, "Parazor"),
-          tick(20, "One wet wood"), tick(24, "The question"), tick(29, "Exile"), tick(33, "Carnival"), tick(40, "The duel"), tick(44, "Sorenica")],
+          tick(20, "One wet wood"), tick(24, "The question"), tick(29, "Exile"), tick(34, "Ragosa"),
+          tick(39, "The pass"), tick(44, "Carnival"), tick(51, "Fezana"), tick(56, "Operation"),
+          tick(62, "The straits"), tick(69, "The duel"), tick(75, "Sorenica")],
       },
       axis: { label: "Reading order", ticks: eras.map(e => tick((e.t0 + e.t1) / 2, e.dates)) },
       eras, events,
@@ -574,6 +777,10 @@ function timeline() {
       annotations: [
         { at: [362, 263], width: 310, title: "One ride through the wood",
           text: "When the split boot reappears we know why Garcia is here. Miranda has to work it out for herself." },
+        { at: [262, 398], width: 272, title: "The king at the river",
+          text: "Alvar crosses in darkness to find Ramiro waiting. In the next chapter we go back to the boy whose second sight brought the king there." },
+        { at: [1040, 533], width: 278, title: "On the hill at Silvenes",
+          text: "Two women stand above the armies. Before we learn their names, Kay turns back to the battles that brought their men together." },
         { at: [914, 695], width: 336, title: "Who reaches the king?",
           text: "The ranch extract ends with the survivors walking west. At the hunt Ramiro has Ibero’s deposition. His own argument turns again on the direction of the charge." },
       ],
@@ -589,6 +796,20 @@ function timeline() {
         "warning lesson gullies halt question report west verdict oath"),
       route("What survives Carnival", "Ragosa to Sorenica", "Alvar and Husari keep their borrowed clothes. The choice of sides will force others apart.",
         "court fight clothes campaign siege velaz shirts offer choice duel rebuilt"),
+      route("A crown for the guest", "Chapters 7–11 and 18", "Two sons are in fosterage. The eldest rules. Another prince is detained beyond the straits. The death of the Lion sends the other princes in search of protectors.",
+        "basket banished foster court guest hostage shadows straits onehand"),
+      route("Badir’s captains", "Chapters 8–11 and 18", "Track the company from a public challenge to the pass near Fibaz. The family they spare there will send men to the field near Silvenes.",
+        "fight tribute defile amputation hostage shadows counter onehand"),
+      route("The queen’s doctor", "Chapters 9, 12 and 16–17", "A reader of Ishak’s treatise changes the course of the northern dispute and gets to assist its author in Orvilla.",
+        "appeal poison brawl torch answer offer"),
+      route("Two windows", "Chapters 12–15", "Stay with Alvar through two rescues at windows. In Ragosa he sees the Captain fall. In Fezana, looking across a street again, he sees what Rodrigo can do from above.",
+        "clothes fall rope velaz sixdays shirts delay window river"),
+      route("Both banks of the Tavares", "Chapters 13–17", "The river is crossed before the reader knows why Ramiro has come there. Follow the boys back to the ranch and south with the vanguard until the two accounts meet.",
+        "summons letter campaign tannery sixdays delay river muster trees division aziz shield torch answer"),
+      route("The campaign in three kingdoms", "Chapters 17–18", "Three kings attack on separate fronts. A landing changes the siege of Ragosa. From a hill above Silvenes, look back to the two commanders’ last campaign.",
+        "answer offer choice besieged boats benedo bargain straits height ghalib lonza counter onehand termsmet duel"),
+      route("Two accounts of victory", "Epilogue", "One announcement travels in a ship captain’s voice, the other in a mother’s handwriting. Miranda tells her old friends what the campaign and the children have made of the Belmonte name.",
+        "rebuilt ships survivor grandson chapel lament glasses"),
       route("Ammar’s two gardens", "Prologue and epilogue", "The man who killed the last khalif remembers his city at the end. Look for the change in what can be heard in the garden.",
         "khalif court fight offer duel survivor lament glasses"),
     ]),
@@ -619,50 +840,59 @@ function kin() {
   card("rada", "constable", 578, 414, 0, "The constable", "Gonzalez de Rada",
     evidence([0, 1, 5, 9], "Chapter 5 · ¶7, 10–13, 16, 19 · Chapters 2 and 6, the two oaths",
       "Garcia’s brother has taken Rodrigo’s former office. Garcia dispatches four men to report to him and to complain to the king. At the hunt Gonzalez will swear to guard the very household he threatened at Esteren."), false, 164);
-  card("belmonte", "miranda", 359, 593, 0, "Miranda", "On the wall",
+  card("belmonte", "miranda", 359, 572, 0, "Miranda", "On the wall",
     cite("45–49, 65–77", "Miranda Belmonte d’Alveda asks why the raiders chose the wall. Then she asks whether she and her sons were to pay for Rodrigo’s actions."), true, 166);
-  card("belmonte", "rodrigo", 578, 593, 0, "Rodrigo Belmonte", "Absent from the ranch",
+  card("belmonte", "rodrigo", 578, 572, 0, "Rodrigo Belmonte", "Absent from the ranch",
     cite("18–19, 51–62, 78–79", "Garcia blames Rodrigo for Parazor’s death. Miranda says that protecting the territory near Fezana was her husband’s duty as an officer of the king."), false, 174);
-  card("belmonte", "fernan", 359, 755, 1, "Fernan", "Identifies Garcia",
+  card("belmonte", "fernan", 305, 687, 1, "Fernan", "Identifies Garcia",
     evidence([0, 8], "Chapter 5 · ¶35–38, 42–47, 78–80 · opening, the ambush",
-      "Older by fifteen minutes, Fernan positions the bowmen with a lesson of Rodrigo’s in mind. He tells his mother who stands below her. Later he ventures an opinion about what his father would have wanted."));
-  card("belmonte", "diego", 578, 755, 1, "Diego", "Gives the warning",
+      "Older by fifteen minutes, Fernan positions the bowmen with a lesson of Rodrigo’s in mind. He tells his mother who stands below her. Later he ventures an opinion about what his father would have wanted."), false, 124);
+  card("belmonte", "diego", 451, 687, 1, "Diego", "Gives the warning",
     evidence([0, 8], "Chapter 5 · ¶42–45, 77–81 · opening, the stable",
-      "His family have learned to trust Diego’s visions. He warns Miranda in the stable, then joins Fernan outside. Miranda names both when she orders them to take the mounts and weapons. Her sons answer together."));
+      "His family have learned to trust Diego’s visions. He warns Miranda in the stable, then joins Fernan outside. Miranda names both when she orders them to take the mounts and weapons. Her sons answer together."), false, 129);
   tie("parazor", "garcia", "kin", "Cousins", "Chapter 5 · ¶2–4, 61 · Garcia claims the right to avenge Parazor.");
   tie("garcia", "constable", "kin", "Brothers", "Chapter 5 · ¶10–13, 47 · Fernan identifies the stranger by his brother’s office.");
   tie("miranda", "garcia", "bond", "She questions him", "Chapter 5 · ¶49–76 · Miranda tests Garcia’s explanation and shoots him.");
   tie("constable", "rodrigo", "bond", "An oath of care", "Chapter 6 · End of the hunt · The king accepts the pledge Gonzalez gives his rival.");
   marry("miranda", "rodrigo", ["fernan", "diego"],
     "Chapter 5 · ¶18–19, 42–47, 77–80 · Garcia remembers the marriage. The boys answer Miranda as their mother and Fernan speaks of his father.",
-    { label: "Wed", pinLabel: true, weight: 3, busY: 681 });
+    { label: "Wed", pinLabel: true, weight: 3, busY: 629 });
+  card("belmonte", "wife", 605, 687, 1, "Diego’s wife", "Mother of Rodrigo",
+    evidence(25, "Epilogue · news from Miranda", "Miranda assures Alvar and Jehane that her daughter-in-law is well after the birth. The letter does not give the mother’s name."), false, 130);
+  card("belmonte", "grandson", 528, 839, 2, "Rodrigo", "Miranda’s grandson",
+    evidence(25, "Epilogue · Miranda’s first grandchild", "Diego’s son bears his grandfather’s name. In the same letter, Miranda tells of moving the elder Rodrigo’s bones from the ranch to the royal chapel in Esteren."), false, 175);
+  marry("diego", "wife", ["grandson"],
+    "Epilogue · Miranda’s letter from Esperaña names the child born to Diego and his wife.");
 
   const partition = note => evidence([2, 9], "Principal Characters · Esperaña · Chapter 6, Ines recalls Sancho’s will", note);
-  card("jalona", "fruela", 119, 144, -1, "Fruela", "Queen of Jaloña",
+  card("jalona", "fruela", 119, 129, -1, "Fruela", "Queen of Jaloña",
     evidence(2, "Principal Characters · Jaloña", "Fruela is married to Bermudo. The list names Count Nino di Carrera as a favourite of both spouses."));
-  card("jalona", "bermudo", 286, 144, -1, "Bermudo", "Sancho’s brother",
+  card("jalona", "bermudo", 286, 129, -1, "Bermudo", "Sancho’s brother",
     partition("Sancho’s brother takes Jaloña when Ramiro goes west. As king he is the uncle against whom the two brothers must reckon."));
+  card("jalona", "benedo", 202, 208, 0, "Benedo", "King after Bermudo",
+    evidence(24, "Chapter 18 · Fruela’s army at Ragosa",
+      "The eldest son takes command with his mother when the king fails to return. The queen and the new king differ over the threat to his father’s body."));
   card("sancho", "sancho", 505, 144, -1, "Sancho the Fat", "King of Esperaña",
     partition("One ruler leaves three kingdoms. Sancho’s will sets his sons apart, while the marriage he arranges for Ramiro draws a princess across the mountains."), true, 176);
   card("ferrieres", "ferrieres", 790, 144, -1, "King of Ferrieres", "Ines’s father",
     partition("His younger daughter comes west to marry Sancho’s son. Ines remembers the hopes the clerics placed in her influence over him."), false, 162);
-  card("sancho", "bearte", 119, 256, 0, "Bearte", "Queen of Ruenda",
+  card("sancho", "bearte", 119, 278, 0, "Bearte", "Queen of Ruenda",
     evidence(2, "Principal Characters · Ruenda", "The queen’s marriage identifies the third court in the partition. Sanchez is the youngest of Sancho’s sons."));
-  card("sancho", "sanchez", 286, 256, 0, "Sanchez", "Ruenda",
+  card("sancho", "sanchez", 286, 278, 0, "Sanchez", "Ruenda",
     evidence([2, 5], "Principal Characters · Ruenda · Chapter 2, the warning to Gonzalez",
       "Rodrigo includes Ramiro’s brother in Ruenda among the neighbours against whom the king guarantees Fezana protection."));
-  card("sancho", "raimundo", 452, 256, 0, "Raimundo", "Late king of Valledo",
+  card("sancho", "raimundo", 452, 278, 0, "Raimundo", "Late king of Valledo",
     evidence([2, 5, 7, 9], "Chapters 2, 4 and 6 · the coronation story, the accusation and the verdict",
       "Sancho’s eldest son had Rodrigo as his constable. The king’s sudden death remains unexplained. In Orvilla Rodrigo accuses Garcia of poisoning him. Ramiro calls the accusation slander."));
-  card("sancho", "ramiro", 620, 256, 0, "Ramiro", "Jaloña to Valledo",
+  card("sancho", "ramiro", 620, 278, 0, "Ramiro", "Jaloña to Valledo",
     partition("Sancho’s will gives him Jaloña. He takes Valledo on Raimundo’s death and loses Jaloña to his uncle."), true);
-  card("ferrieres", "ines", 790, 256, 0, "Ines", "Queen of Valledo",
+  card("ferrieres", "ines", 790, 278, 0, "Ines", "Queen of Valledo",
     partition("Ines measures the success of her marriage by Ramiro’s faith. He has brought back from exile a liking for Asharite customs that alarms her."));
   tie("bermudo", "sancho", "kin", "Brothers", "Principal Characters · Jaloña · Sancho’s brother rules a kingdom originally left to a nephew.");
   for (const child of ["raimundo", "ramiro", "sanchez"])
     tie("sancho", child, "parent", "", "Principal Characters · Esperaña and its three kingdoms · Chapter 6, Ines recalls Sancho’s three sons and the will.");
   tie("ferrieres", "ines", "parent", "", "Chapter 6 · Ines is the younger daughter of the king across the mountains.");
-  marry("bermudo", "fruela", [], "Principal Characters · The royal pair of Jaloña.");
+  marry("bermudo", "fruela", ["benedo"], "Principal Characters · The royal pair of Jaloña. Chapter 18 identifies their eldest son at Ragosa.");
   marry("sanchez", "bearte", [], "Principal Characters · The royal pair of Ruenda.");
   marry("ramiro", "ines", [], "Chapter 6 · Sancho arranged his son’s marriage to the princess of Ferrieres.");
 
@@ -684,38 +914,44 @@ function kin() {
     evidence([2, 3, 4, 6], "Prologue · Chapters 1 and 3, the king’s gifts",
       "Almalik disputes the last khalif’s consecration. Fezana falls to his growing kingdom. He rewards the doctor who delivers his sons, then orders that same man blinded and silenced."), true, 172);
   card("cartada", "zabira", 1260, 414, -1, "Zabira", "Musician at court",
-    evidence([2, 6], "Chapter 3 · the interrupted birth at Cartada",
-      "The king’s courtesan survives the operation, resumes her music and returns to his company. The diagram gives her only the child whose birth the scene identifies."), false, 166);
+    evidence([2, 6, 13], "Chapters 3 and 7 · the operation and the conversation before dawn",
+      "The king’s courtesan survives the birth of the fourth son and returns to her music. She sends both her boys to Badir before their father dies. The elder was a possible rival to the heir."), false, 166);
   card("cartada", "prince", 790, 545, 0, "Prince Almalik", "Eldest son and heir",
     evidence([2, 4, 10], "Principal Characters · Chapter 1, the new wing · Taylor, Almalik II, p. 415",
       "The king’s namesake comes to Fezana with troops for the dedication. As ruler himself he invokes his father’s example when explaining how he uses the wadjis against the Kindath."));
   card("cartada", "hazem", 946, 545, 0, "Hazem", "Second son",
-    evidence(2, "Principal Characters · Cartada", "Kay places Hazem after the namesake heir. The two difficult births Jehane recalls are of still younger brothers."));
+    evidence([2, 15, 24], "Principal Characters · Cartada · Chapters 9 and 18, the stay with Yazir and the pardons",
+      "The second son appeals to the Muwardis, who hold him through the winter. He succeeds his elder brother when Yazir intervenes."));
   card("cartada", "third", 1103, 545, 0, "Third son", "The glass flask",
-    evidence(4, "Chapter 1 · the gift from Lonza", "Ishak directs the midwives from behind a screen. Almalik commissions the flask that will pass from the doctor to his daughter."));
+    evidence([4, 13], "Chapters 1 and 7 · the gift from Lonza and the question of succession",
+      "Ishak directs the midwives from behind a screen. The reward for saving Zabira’s elder son will pass from the doctor to his daughter. The boy is still too young to succeed when his father dies."));
   card("cartada", "fourth", 1281, 545, 0, "Fourth son", "Saved with Zabira",
-    evidence(6, "Chapter 3 · the operation in Cartada", "Four years before Jehane’s visit to her father’s room, Ishak saves mother and son. The screen that protected him at the earlier delivery is no longer an option."));
-  marry("almalik", "zabira", ["fourth"], "Chapter 3 · Zabira bears the king’s fourth son. The court list describes her as his courtesan.",
+    evidence([6, 17], "Chapters 3 and 11 · the operation and the boy in Ragosa", "Ishak saves mother and child four years before Jehane’s visit to his room. No screen shields him now. In Ragosa it is his daughter who hears the small boy ask if the men have gone."));
+  marry("almalik", "zabira", ["third", "fourth"], "Chapter 3 · Zabira bears the fourth son. Chapter 7 identifies her as mother of both younger princes.",
     { kind: "liaison", label: "Courtesan", pinLabel: true, at: [1135, 414], busY: 485 });
-  for (const son of ["prince", "hazem", "third"])
-    tie("almalik", son, "parent", "", "Principal Characters · Cartada · Chapter 1, the family flask · The king’s first three sons appear by name or birth order.");
+  for (const son of ["prince", "hazem"])
+    tie("almalik", son, "parent", "", "Principal Characters · Cartada · Chapter 7 distinguishes the two elder princes from Zabira’s sons.");
 
-  card("fezana", "ishak", 1028, 693, -1, "Ishak", "Physician and teacher",
-    evidence([4, 6], "Chapter 1 · market lessons · Chapter 3, the upstairs room",
-      "His daughter inherits both the flask and his place by the fountain. Even after Almalik takes his sight and speech, Jehane finds herself arguing with the lessons he taught her."), false, 170);
-  card("fezana", "eliane", 1254, 693, -1, "Eliane bet Danel", "Mother of Jehane",
-    evidence([2, 6], "Chapter 3 · the patient in hiding", "Eliane married Ishak at twenty. She prepares his remedies, opens the family home to her daughter’s patient and finds no reason to prevent Jehane leaving that night."), false, 183);
-  card("fezana", "jehane", 1140, 813, 0, "Jehane bet Ishak", "Physician of Fezana",
+  card("fezana", "ishak", 1028, 671, -1, "Ishak", "Physician and teacher",
+    evidence([4, 6, 23], "Chapters 1, 3 and 17 · market lessons, the upstairs room and Ramiro’s promise",
+      "Jehane inherits the flask and her father’s place by the fountain. Even after his blinding she argues with his lessons. Ishak’s writings help save the queen of Valledo, earning the king’s protection for his family."), false, 170);
+  card("fezana", "eliane", 1254, 671, -1, "Eliane bet Danel", "Mother of Jehane",
+    evidence([2, 6, 22], "Chapters 3 and 16 · the patient in hiding and the wounded boy", "Eliane married Ishak at twenty. She prepares his remedies and opens the house to her daughter’s patient. In Orvilla she interprets her husband’s directions as the two physicians work on Diego."), false, 183);
+  card("fezana", "jehane", 1042, 762, 0, "Jehane bet Ishak", "Physician of Fezana",
     evidence([4, 6, 7], "Chapters 1, 3 and 4 · Cartada Gate, the family house and Orvilla",
       "Her father’s practice puts Jehane among both city merchants and village families. She helps Husari escape, then rides to the burning village where Abirab asks for her."), true, 185);
-  card("cartada", "ammar", 815, 693, 0, "Ammar", "Guardian of the heir",
+  card("cartada", "ammar", 815, 762, 0, "Ammar", "Guardian of the heir",
     evidence([2, 3, 11], "Principal Characters · Prologue · Rettino, pp. 585 and 634",
       "Ammar ibn Khairan serves the father and guards the heir. The man who saw Silvenes lose its last khalif survives to lament Al-Rassan in Sorenica."), true, 164);
-  card("fezana", "velaz", 815, 813, 0, "Velaz", "The physician’s aide",
-    evidence(6, "Chapter 3 · the argument on the way home", "Freed from slavery, Velaz chose to stay with the family. The man who travelled with Ishak now tries to dissuade Jehane from risking her life for Husari."), false, 164);
+  card("fezana", "velaz", 1277, 762, 0, "Velaz", "The physician’s aide",
+    evidence([6, 20], "Chapters 3 and 14 · the way home and the vigil after the attack",
+      "Freed from slavery, Velaz chose to stay with the family. He served father and daughter. He took Ishak’s name on adopting the Kindath faith."), false, 164);
   marry("ishak", "eliane", ["jehane"], "Chapter 3 · Eliane recalls her marriage. Jehane pauses outside her father’s door.");
+  card("fezana", "children", 929, 852, 1, "Their children", "Sorenica",
+    { ...evidence(25, "Epilogue · after dinner", "The children of Ammar and Jehane join the celebration at Alvar’s house. Late that evening their parents take them home nearby. The passage does not give their names."), kind: "lineage" }, false, 162);
+  marry("ammar", "jehane", ["children"], "Epilogue · Ammar joins his wife in the kitchen in Sorenica. They leave together with their children.");
   tie("ammar", "prince", "bond", "", "Principal Characters · Almalik appoints his adviser guardian of his heir.");
-  tie("velaz", "jehane", "bond", "Assists her", "Chapter 1 · the market · Chapter 3 · Velaz works beside two generations of physicians.");
+  tie("velaz", "jehane", "bond", "Aide", "Chapter 1 · the market · Chapter 3 · Velaz works beside two generations of physicians.");
   tie("fourth", "ishak", "bond", "Delivery", "Chapter 3 · The child and his mother survive Ishak’s operation.",
     { via: [[1281, 602], [1028, 602]] });
 
@@ -723,7 +959,7 @@ function kin() {
   const draw = (points, weight, stroke = "pen", fill) => ({
     path: "M" + points.map(p => p.map(Math.round).join(" ")).join(" L"), weight, stroke, fill,
   });
-  const bow = arc(155, 661, 93, 68, 180, 360, 26);
+  const bow = arc(155, 661, 78, 68, 180, 360, 26);
   const vignettes = [{
     name: "The price", ...cite("45, 61–65, 69–76", "Miranda holds a bow as she asks who was to pay for the death of Garcia’s cousin."),
     marks: [
@@ -736,7 +972,7 @@ function kin() {
     ],
   }, {
     name: "A father’s opinion", ...cite("77–81", "The sons answer in unison only after Fernan has spoken up about his father."),
-    marks: [text(359, 821, "He questions the shot.", 16, true), text(578, 821, "Both obey their mother.", 16, true)],
+    marks: [text(329, 759, "He questions the shot.", 16, true), text(329, 790, "Both obey their mother.", 16, true)],
   }];
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
   function thread(key, name, time, note, steps) {
@@ -773,7 +1009,7 @@ function kin() {
         ["miranda", "The price named", 0, "Chapter 5 · ¶69–77", "Miranda names herself and her sons as the intended victims before she shoots."],
         ["fernan", "A son objects", [0, 8], "Chapter 5 · ¶78–80 · opening ambush", "After defending the ranch as his father taught him, Fernan invokes his absent father in questioning whether Garcia had to die."],
       ]),
-    thread("flask", "The inheritance in the market", "Chapters 1 and 3",
+    thread("flask", "The inheritance in the market", "Chapters 1, 3 and 14",
       "One commission connects a royal succession to the passing of a medical practice from father to daughter.", [
         ["third", "A difficult birth", 4, "Chapter 1 · the screen", "Guiding the midwives without seeing the mother, Ishak saves the third son."],
         ["almalik", "The gift from Lonza", 4, "Chapter 1 · the glassblower", "The grateful king commissions a decorated flask. Six years later it identifies the family booth."],
@@ -781,6 +1017,42 @@ function kin() {
         ["fourth", "Two survivors", 6, "Chapter 3 · the fourth birth", "The child lives and his mother returns to her music."],
         ["ishak", "A price for success", 6, "Chapter 3 · the king’s orders", "After offering lifelong security to the family, the king has the physician mutilated."],
         ["jehane", "The practice continues", 4, "Chapter 1 · the leather worker", "Jehane pours the sample from a poor father’s chipped vessel into her own father’s splendid flask."],
+        ["velaz", "The family name", [6, 20], "Chapter 14 · Jehane beside Velaz", "Velaz also carried Ishak’s name. The soldiers pay their respects to the man who served both generations of doctors."],
+      ]),
+    thread("siege", "The death of Jaloña’s king", "Chapter 18",
+      "A chance encounter in a fishing village changes command of the invading army. A son can now overrule his mother.", [
+        ["ammar", "The shore at night", 24, "Chapter 18 · the boats", "Ammar leads twelve men up from the shore against a raiding party. They mean to stop the burning of villages."],
+        ["bermudo", "An unexpected prize", 24, "Chapter 18 · the body of the raider", "When Ammar recognizes the dead king he insists on bringing him back to Ragosa."],
+        ["fruela", "The command continues", 24, "Chapter 18 · the march on Ragosa", "Fruela has insisted on coming with the army. The disappearance of her husband fails to bring the campaign to an end."],
+        ["benedo", "Royal authority", 24, "Chapter 18 · the ultimatum from the walls", "Badir threatens to desecrate the late king’s remains if the besiegers continue mutilating captives. Benedo persuades his mother to stop."],
+      ]),
+    thread("princes", "The princes of Cartada", "Chapters 7–11 and 18",
+      "The new king gets rid of his father’s killer. His three brothers survive the change of power under two very different protectors.", [
+        ["prince", "Banishment", 13, "Chapter 7 · the new king speaks", "The son who succeeds Almalik orders the man who helped him take the throne to leave his lands."],
+        ["ammar", "A failed design", 13, "Chapter 7 · before dawn", "Ammar had thought to guide his pupil through the first days of his reign. He must find another court."],
+        ["zabira", "An earlier decision", 13, "Chapter 7 · the destination of the princes", "Zabira has already chosen Ragosa. Badir has taken her sons into fosterage."],
+        ["third", "The elder boy speaks", [13, 17], "Chapters 7 and 11 · the older claimant and the shadow play", "The boy who might have contested the throne if the king had lived longer asks for another performance when the danger has passed."],
+        ["fourth", "The child Ishak saved", 17, "Chapter 11 · the younger boy speaks", "Jehane recognizes the younger of the two boys by the part her father played in bringing him into the world."],
+        ["hazem", "One-hand", [15, 24], "Chapters 9 and 18 · Yazir’s guest and the pardons for Tarif’s family", "Ghalib takes a hand from the prince for laying it on his brother’s sleeve. Yazir has the reigning king executed. The pardons come from Hazem’s court."],
+      ]),
+    thread("protection", "The pledge at Orvilla", "Chapters 6 and 16–17",
+      "The king entrusts Diego to the man sworn to guard the twins. After the attack two families take over that duty on the village green.", [
+        ["constable", "A charge accepted", [9, 22], "Chapters 6 and 16 · the oath and the ride along the river", "The constable stays close to both boys on the southern march. He escorts Diego west when Ramiro takes Fernan to the river."],
+        ["rodrigo", "The body on the green", 22, "Chapter 16 · Rodrigo finds Diego", "Rodrigo has to lift Gonzalez off his son. The man he confronted in Esteren died protecting Diego."],
+        ["eliane", "An interpreter", 22, "Chapter 16 · Eliane stops Jehane", "Eliane understands her husband’s efforts to speak. He wants to examine Diego."],
+        ["ishak", "The surgeon returns", 22, "Chapter 16 · the torchlight", "For the first time since his blinding Ishak takes up the instruments himself. Rodrigo holds the child still."],
+        ["jehane", "Two fragments", 22, "Chapter 16 · the pincers", "At Ishak’s request Jehane checks for pieces of bone left behind. The queen’s physician assists them both."],
+        ["ramiro", "A new guarantee", 23, "Chapter 17 · Rodrigo’s request", "Ramiro promises to protect the household of the doctor who saved Diego and whose writings saved Ines."],
+      ]),
+    thread("namesake", "The brothers in Esperaña", "Chapter 18 and Epilogue",
+      "One son takes on Rodrigo’s work in war. The other holds a new office in the reunited kingdom and gives his child an old name.", [
+        ["rodrigo", "Three armies", 24, "Chapter 18 · the spring offensive", "After the death of Gonzalez, Rodrigo is constable again. The forces of all three kingdoms answer to him."],
+        ["fernan", "The next constable", 25, "Epilogue · the captain’s announcement and the letter", "The captain names Belmonte. Miranda’s letter makes clear which son took the last three cities with Ramiro. Fernan has inherited his father’s talent for war."],
+        ["diego", "The first chancellor", 25, "Epilogue · the new title", "Ramiro creates a new office for Fernan’s twin. Miranda reports her country’s hopes for Diego in peacetime."],
+        ["wife", "News of a birth", 25, "Epilogue · Miranda’s news of the mother", "The king’s new chancellor and his wife have made Miranda a grandmother."],
+        ["grandson", "A name renewed", 25, "Epilogue · the letter read aloud", "Miranda expects the recipients to have guessed the name of her first grandson before they read it."],
+        ["miranda", "A choice of words", 25, "Epilogue · the new tomb in Esteren", "Both sons want Rodrigo buried in the royal chapel. Miranda consents but insists on the words carved there."],
+        ["ammar", "The epitaph", 25, "Epilogue · Miranda describes the statue", "Ammar sent her the lines long ago. The king translates them for the monument to the man Ammar killed."],
       ]),
     thread("lion", "The Lion and his heir", "Prologue to the siege debate",
       "The physician’s daughter has reason both to hate the king and to fear what might follow his defeat.", [
@@ -793,16 +1065,16 @@ function kin() {
   const band = (id, label, left, right, top, bottom) => ({ id, kind: "house", label, left, right, top, bottom });
   return {
     ...work, id: companion + "-kin", name: "The cost to a family",
-    note: "Sancho leaves three crowns. The new king of Valledo changes constables. Follow the consequences down to the bow on the ranch wall. In Orvilla another family had already lost both parents. At right the survival of a king’s fourth child changes the future of a physician’s daughter. Curved bonds mark encounters and service. The union at Cartada shows only the maternity established by the birth scene.",
+    note: "Sancho leaves three crowns. The new king of Valledo changes constables. Follow the consequences down to the bow on the ranch wall. In Orvilla another family had already lost both parents. At right the survival of a king’s fourth child changes the future of a physician’s daughter. Curved bonds mark encounters and service. Zabira’s sons are fostered in Ragosa. The youngest Rodrigo takes his grandfather’s name.",
     geography: {
       chart: "genealogy", cartouche: [700, 43], houses, nodes, edges, unions, vignettes,
       bands: [
-        band("sancho", "The partition of Esperaña", 32, 890, 76, 310),
+        band("sancho", "The partition of Esperaña", 32, 890, 76, 321),
         band("orvilla", "Orvilla · the children left behind", 905, 1368, 76, 310),
         band("rada", "De Rada · the family Garcia invokes", 32, 685, 329, 464),
-        band("belmonte", "Belmonte · the household at risk", 32, 685, 516, 866),
+        band("belmonte", "Belmonte · the household at risk", 32, 685, 516, 900),
         band("cartada", "Cartada · four sons of the Lion", 702, 1368, 329, 587),
-        band("fezana", "Fezana", 702, 1368, 619, 866),
+        band("fezana", "Fezana", 702, 1368, 619, 900),
       ],
     }, books: book(routes),
   };

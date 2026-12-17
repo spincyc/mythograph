@@ -28,7 +28,25 @@ const satire = passage("Chapter 1 · Evrard’s retreat to the island and new ve
 const swim = passage("Chapter 1 · the offer of a tithe, two swimmers and Roche’s lamp");
 const ending = quoted("p. 513", "Luth’s song on the road south", "Allard, closing discussion");
 const evidence = (locator, refs, note) => ({ locator, refs, note });
-const viaText = " The prologue and the beginning of chapter 1 follow the Penguin preview. Later passages use the editions quoted in the named essays. Page numbers belong to those editions.";
+const scene = (number, detail) => "Guy Gavriel Kay, A Song for Arbonne (1992), chapter " + number + " · " + detail;
+const translated = (number, detail) => "Гай Гэвриел Кей, Песнь для Арбонны (2005), trans. N. Ibragimova, chapter " + number + " · " + detail;
+const boarding = translated(1, "Maritte spots the ropes and Roche loses his lamp");
+const landing = translated(1, "Hirnan takes both craft into the cove and Maffour climbs");
+const bargain = translated(1, "the missing sailboat and Beatritz’s terms for Luth");
+const victory = scene(18, "Urté’s charge, the king’s death and Thierry’s horns");
+const naming = translated(10, "the birth at Barbentain and Rosala’s choice of name");
+const muster = translated(15, "Fulk’s account of his orders and the death of his father at Iersen Bridge");
+const dart = scene(17, "Ranald’s challenge, the hidden crossbow and Rosala’s farewell");
+const standards = scene(18, "Rudel’s standard and the turn of the Savaric horsemen");
+const secret = translated(18, "Urté’s account of the kitchen and hall at Miraval");
+const plan = scene(18, "Galbert’s last conversation with Blaise");
+const offer = scene(19, "the ride under the arch and Bertran’s question in the doorway");
+const birthnight = scene(19, "Ariane’s account of the second birth and the signal by the lake");
+const talairGarden = scene(19, "Rinette’s two inheritances and Signe’s arrival in the garden");
+const lament = scene(19, "Lisseut waits by the road and rides back along Lake Dierne");
+const bow = scene(19, "the High Priestess’s instructions and the shot recalled on the road");
+const vidan = "Guy Gavriel Kay, A Song for Arbonne (1992), closing vidan of Lisseut of Vezét · the lament and the elegy";
+const viaText = " The Penguin preview covers the opening. Later chapter references use unofficial English and Russian transcriptions. The 2005 Russian edition credits N. Ibragimova for the prose. Page numbers belong to the editions quoted in the essays.";
 const excerpt = "Paragraphs count the nonempty paragraphs after the chapter heading in the Bright Weavings extract, including fragments and verse.";
 const cite = (range, note) => ({ locator: "Chapter 1 · ¶" + range, refs: [0], note });
 function view(suffix, name, note, limits, geography, routes = [], sources = [chapter]) {
@@ -96,11 +114,11 @@ function score() {
   text(1003, 505, "Blaise cuts the exchange short.", 22, "caption", "red");
   rule(547);
 
-  card("luth", 154, 710, 209, "Luth", 42, "ink", cite("38–45",
+  card("luth", 154, 672, 209, "Luth", 42, "ink", cite("38–45",
     "Luth has every reason to fear the goddess he thanked at sea. Now even his lips seem to have dried up."));
-  text(154, 761, "On watch", 21);
-  text(464, 592, "Earlier · at sea", 17, "heading", "teal");
-  card("prayer", 464, 638, 244, "A quiet prayer", 30, "teal",
+  text(154, 723, "On watch", 21);
+  text(464, 575, "Earlier · at sea", 17, "heading", "teal");
+  card("prayer", 464, 615, 244, "A quiet prayer", 30, "teal",
     cite("40", "Luth remembers his thanks to Rian carrying much farther than a man from the hills expected. He remembers Hirnan’s painful grip too."));
   link("luth", "prayer", "In memory", cite("40", "The earlier prayer returns to Luth on the plateau."),
     { line: "dashed", arrow: "none", weight: 2 });
@@ -108,42 +126,70 @@ function score() {
   // view from the patrol boat identifies which sound alerted the guards.
   const afloat = (loc, note) => evidence("Chapter 1 · the passing sail · " + loc, [2, 3], note);
   const sequence = { arrow: "none", weight: 2, tint: "gold" };
-  card("clutch", 733, 638, 178, "Hirnan’s grip", 23, "ink",
+  card("clutch", 733, 615, 178, "Hirnan’s grip", 23, "ink",
     afloat("the two benchmates", "As the patrol goes past, Hirnan tries to silence the neighbour who has just given thanks. He takes Luth by the arm."));
-  card("outcry", 956, 638, 176, "Luth cries out", 23, "ink",
+  card("outcry", 956, 615, 176, "Luth cries out", 23, "ink",
     afloat("pain in the skiff", "Luth reacts aloud to the grip. His cry of pain is louder than his prayer."));
-  card("hail", 1214, 638, 221, "A man calls out", 23, "teal",
+  card("hail", 1214, 615, 221, "A man calls out", 23, "teal",
     evidence("Chapter 1 · the hail from the other boat", [2, 3, 4], "After a pause a man on the sailboat demands to know who is there. Blaise claims the men are fishing."), "round");
   link("prayer", "clutch", "A hand on his arm", afloat("Hirnan’s reaction", "Blaise looks round in time to see the grip. It comes too late to silence the prayer."), sequence);
   link("clutch", "outcry", "A louder sound", afloat("the cry", "Hirnan’s attempt at keeping the skiff quiet hurts Luth. The resulting exclamation breaks the silence again."), sequence);
   link("outcry", "hail", "After a pause", afloat("the demand", "A challenge follows the two sounds. The order cannot tell us which of the two reached the patrol."), sequence);
-  text(987, 592, "Which sound reached the sailboat?", 27, "caption", "teal");
-  const waves = times(10, i => " Q" + (652 + i * 69) + " 659 " + (686 + i * 69) + " 682").join("");
-  for (let i = 0; i < 2; i++) draw("M617 682" + waves, "teal", 2.8 - i, { at: [0, i * 12] });
+  text(987, 575, "Which sound reached the sailboat?", 27, "caption", "teal");
+  const waves = times(10, i => " Q" + (652 + i * 69) + " 638 " + (686 + i * 69) + " 661").join("");
+  for (let i = 0; i < 2; i++) draw("M617 661" + waves, "teal", 2.8 - i, { at: [0, i * 9] });
 
-  text(487, 732, "Now · the plateau", 17, "heading", "red");
-  card("corfe", 489, 784, 310, "A corfe whistle", 33, "red",
+  text(487, 699, "Now · the plateau", 17, "heading", "red");
+  card("corfe", 489, 739, 310, "A corfe whistle", 33, "red",
     cite("42–45", "Vanne and Luth have agreed to imitate a bird if either needs help. Luth sees the masked figures and purses his lips."));
   link("luth", "corfe", "The attempt", cite("42–45", "Luth tries to call Vanne."), { arrow: "none", tint: "red" });
-  add({ mark: "dot", shape: "ring", at: [753, 784], r: 62, tint: "red", id: "silence", name: "No sound",
+  add({ mark: "dot", shape: "ring", at: [753, 739], r: 46, tint: "red", id: "silence", name: "No sound",
     ...cite("42–45", "Luth produces no sound. The dagger checks his next impulse, to scream. No warning reaches Vanne.") });
   link("corfe", "silence", "Dry lips", cite("45", "Fear stops the whistle before the blade stops the scream."),
     { arrow: "none", weight: 5, tint: "red" });
-  text(950, 796, "No sound", 37, "title", "red");
-  card("vanne", 1198, 784, 218, "Vanne", 33, "ink",
+  text(950, 751, "No sound", 37, "title", "red");
+  card("vanne", 1198, 739, 218, "Vanne", 33, "ink",
     cite("42–45", "Vanne has gone down the rope. He and Luth know the signal, but Luth never makes it."), "round");
-  text(1198, 843, "No warning reaches him.", 21);
-  rule(865);
-  text(224, 911, "Allard on the ending", 25, "caption");
-  card("arrow", 588, 905, 246, "Luth’s arrow", 26, "ink",
-    evidence("James Allard · discussion of the king’s death", [1], "The man the company leaves behind on the island turns out to be the archer who kills the king of Gorhaut."));
-  card("coda", 1080, 905, 500, "He sings on an empty road", 27, "teal",
-    evidence("James Allard · concluding discussion of Luth, quoted p. 513", [1, 5], "Allard returns to Luth on the road south. Luth doubts his own singing voice and sings anyway."), "round");
-  link("arrow", "coda", "From the battle to the road", evidence("Allard · closing discussion and quotation, p. 513", [1, 5],
-    "The book ends with the voice of the archer. No listener is named on that last stretch of road."), sequence);
+  text(1198, 787, "No warning reaches him.", 21);
+  rule(798);
+  text(139, 846, "Luth", 26, "heading", "teal");
+  const memory = (loc, note) => evidence("Chapter 19 · " + loc, [6], note);
+  card("oath", 358, 838, 222, "An oath", 25, "ink",
+    memory("the chamber and the owl", "The High Priestess tells the archer what to do if the king comes into range. Luth kneels and swears to keep his mission secret."));
+  card("soft", 609, 838, 210, "A soft prayer", 24, "teal",
+    memory("the bow in the tree", "His first quiet prayer carried over open water. Now Luth speaks softly again, high in the branches above a battlefield. This time he has chosen the moment."));
+  card("arrow", 860, 838, 216, "Luth’s arrow", 24, "ink",
+    evidence("Chapters 18–19 · the crimson shaft · James Allard on the king’s death", [1, 6, 7],
+      "Those below see an arrow drop from the sky. Only when Luth recalls the shot do we learn that he prayed before releasing it."));
+  card("coda", 1167, 838, 334, "He sings on an empty road", 24, "teal",
+    evidence("James Allard · concluding discussion of Luth, quoted p. 513 · Chapter 19", [1, 5, 6],
+      "Allard returns to Luth on the road south. Luth doubts his own singing voice and sings anyway."), "round");
+  link("oath", "soft", "A secret kept", memory("the covered quiver", "He conceals the red owl feathers and rides to the valley. He waits in silence until Urté’s charge brings Ademar into the open."), sequence);
+  link("soft", "arrow", "Prayer and release", memory("the helmet cast aside", "Ademar throws off the helmet dented in combat. Luth prays and launches the arrow in the high arc he has practised for months."), sequence);
+  link("arrow", "coda", "From the battle to the road", evidence("Chapter 19 · the two moons · Allard, p. 513", [1, 5, 6],
+    "Luth waits for darkness and climbs down without a sound. The lake is already behind him when the white moon rises. No listener is named on that stretch of road."), sequence);
+
+  text(139, 918, "Lisseut", 25, "heading", "teal");
+  const singer = (loc, note) => evidence("Chapter 19 · " + loc, [8], note);
+  card("call", 358, 910, 222, "No call", 24, "red",
+    singer("Blaise rides past the elms", "Lisseut has followed Blaise to the arch. She means to call to him, but his name sticks in her throat."));
+  card("lullaby", 609, 910, 210, "A lullaby", 24, "ink",
+    singer("the empty path", "Once he has gone she finds her voice again. The words she sings in the twilight belong to an old lullaby."));
+  card("music", 860, 910, 216, "Her own tune", 24, "ink",
+    singer("the road by Lake Dierne", "Riding back towards the castle she begins to think of a song whose words and tune belong to none of the poets whose work she knows."));
+  card("anthem", 1167, 910, 334, "A lament for all the dead", 24, "teal",
+    evidence("Closing vidan of Lisseut · the first composition", [9],
+      "The song for two dead friends passes into the keeping of people who have lost others in the war. The short life of Lisseut records what it came to mean to them."), "round");
+  link("call", "lullaby", "The voice returns", singer("the path bends east", "She can still picture her room at home as she watches Blaise disappear. Only after the image fades does she sing."), sequence);
+  link("lullaby", "music", "Hooves at the forest edge", singer("a rider heading south", "The sound of a horse heading south moves Lisseut to leave the shelter of the elms. The rider goes unnamed."), sequence);
+  link("music", "anthem", "The song the countess wanted", evidence("Chapter 17 · Alain’s tears · Chapter 19 · the lakeshore · closing vidan", [10, 8, 9],
+    "Signe wanted a song for Remy and Aurelian but told the grieving musicians it could wait. Only in the final account do we learn that Lisseut’s first song was for the two friends."), sequence);
   return view("-score", "Whose voice carries?", "Blaise can hear a poet composing and a messenger flattering him. Luth’s prayer travels farther than he means it to. Follow his next attempt to the empty circle. Vanne is already below.",
-    excerpt + " The Penguin preview gives the two sounds at sea and the challenge. The song on the road comes through James Allard’s essay. The three curves show revisions of a single lyric.",
-    { chart: "diagram", archetype: "board", cartouche: [221, 97], spec }, [], [chapter, allard, preview, thanks, swim, ending]);
+    excerpt + " The three curves show revisions of a single lyric. The last rows follow two singers separately. The archer’s song closes chapter 19. A short life of Lisseut follows it." + viaText,
+    { chart: "diagram", archetype: "board", cartouche: [221, 97], spec }, [], [
+      chapter, allard, preview, thanks, swim, ending, bow, victory, lament, vidan,
+      scene(17, "Lisseut and Alain learn the fate of Remy and Aurelian"),
+    ]);
 }
 
 // Story height is ordinal. A new point for the telling of an earlier
@@ -156,13 +202,24 @@ function timeline() {
     quoted("p. 90", "the first proclamation", "Allard, the High Elder’s speech"),
     quoted("p. 444", "the countess postpones a song for the dead", "Allard, on the limits of music"),
     quoted("p. 437", "Blaise faces his country’s banner", "Walsh, p. 63"),
-    quoted("p. 511", "the High Priestess on the conditions of intervention", "Allard, final paragraph")];
+    quoted("p. 511", "the High Priestess on the conditions of intervention", "Allard, final paragraph"),
+    boarding, landing, bargain, naming, muster, dart, standards, victory, secret, plan, offer, birthnight, talairGarden,
+    lament, bow, vidan,
+    translated(4, "Lisseut performs Alain’s song at Tavernel"),
+    translated(13, "the herald and the standard before the duel"),
+    translated(16, "the quarrel over command"),
+    translated(17, "Lisseut and Rinette on the isle"),
+    scene(17, "Lisseut thinks back to Alain and the countess before the parley"),
+    scene(18, "Urté explains the council to Bertran"),
+    "Гай Гэвриел Кей, Песнь для Арбонны (2005), trans. N. Ibragimova, opening life of Anselme of Cauvas · the count’s apprenticeship"];
   const events = [];
   const add = (track, id, t, name, date, source, narrativeRole = "main", kind = "milestone") =>
     events.push({ id, t, name, date, order: events.length + 1, readingOrder: events.length + 1,
       track, books: [title], ...source, narrativeRole, kind });
   const before = (id, t, name, loc, refs, note, role = "prologue") =>
     add("heirs", id, t, name, "Prologue", evidence("Prologue · " + loc, refs, note), role);
+  add("singers", "anselme", 0.5, "Anselme", "Opening life", evidence("Opening life · Anselme and Count Folquet", [46],
+    "The son of a scribe rises high enough to teach a count to make songs. The brief life of Anselme opens the book long before the ride from Miraval."), "prologue");
   before("ride", 5, "Aelis rides", "the two departures from Miraval", [1],
     "Urté rides west to hunt. His wife takes the lakeshore road with Ariane and six corans. The declared destination is a visit to the duchess of Talair.");
   before("promise", 3, "Midwinter", "Ariane’s mistaken lyric", [1],
@@ -177,7 +234,7 @@ function timeline() {
     "Bertran takes off his mask and the danger changes. The ambush was planned. His cousin Valery really has been wounded. Aelis tells Bertran that she means to have his child.");
 
   const sea = (id, t, name, loc, refs, note, role) =>
-    add("song", id, t, name, "Chapter 1", evidence("Chapter 1 · " + loc, [...refs, 1], note), role);
+    add("song", id, t, name, "Ch. 1", evidence("Chapter 1 · " + loc, [...refs, 1], note), role);
   sea("oars", 15, "Eight oars", "the skiff in moonlight", [],
     "Blaise would have preferred six men. The corans insisted on eight setting out so that the poet would bring the homeward party to Rian’s sacred nine.");
   sea("baude-song", 11, "A paid poet", "Mallin’s wool money", [],
@@ -194,6 +251,10 @@ function timeline() {
     "Luth murmurs his thanks to Rian. Hirnan grabs his arm and Luth cries out. Both sounds precede the challenge from the sailboat.");
   sea("fish", 18, "A fishing story", "the voice over the water and Roche’s lamp", [13],
     "Blaise claims they are fishermen. Maffour offers a tithe while Blaise and Hirnan swim towards the patrol. Roche raises his lamp and counts too many people in the skiff.");
+  add("song", "ropes", 18.3, "Ropes", "Ch. 1", evidence("Chapter 1 · Maritte breaks in", [24],
+    "Maritte recognizes a bundle of ropes where the fishermen should have nets. She begins to warn Roche just before he is pulled overboard. His lamp goes out in the water."));
+  add("song", "cove", 18.6, "The cove", "Ch. 1", evidence("Chapter 1 · the two boats and the pine", [25],
+    "Hirnan takes the captured boat west, with Maffour following in the skiff. Maffour climbs first and fixes a rope to a pine. Blaise leaves Luth and Vanne on guard above the boats."));
   for (const [id, t, name, loc, note] of [
     ["track", 19, "Hirnan’s track", "1–4", "Here the Bright Weavings extract begins. The party is already in the trees. Men moving towards the lights hear a singer nearer at hand."],
     ["drafts", 20, "Three drafts", "5–13", "Evrard sings several drafts of the same moonlight lines. Blaise’s men are still approaching under cover."],
@@ -225,55 +286,107 @@ function timeline() {
     add("watch", id, heights[t], name, "¶" + loc, cite(loc, note), t < 4 ? "flashback" : "main");
 
   const later = (track, id, t, name, loc, refs, note, role, kind) =>
-    add(track, id, t, name, loc.split(" · ")[0], evidence(loc, refs, note), role, kind);
-  later("watch", "price", 30, "Rian’s price", "Island · Allard on pp. 41, 44", [2],
-    "Allard describes an exchange. The party may take the poet away but must leave one of its own. The one left behind is Luth.");
+    add(track, id, t, name, loc.split(" · ")[0].replace(/^Chapter /, "Ch. "), evidence(loc, refs, note), role, kind);
+  later("song", "missing", 29.5, "One boat left", "Chapter 1 · Blaise returns to the rim", [26],
+    "The sailboat and the prisoners have gone. Vanne is unconscious in the skiff. While his men take the poet down, Blaise goes back alone to search the wood for Luth.");
+  later("watch", "price", 30, "Rian’s price", "Chapter 1 · the torch in the trees · Allard on pp. 41, 44", [26, 2],
+    "The priestess lets Blaise take the poet. Luth must remain to serve Rian in atonement for the trespass of the whole company.");
   later("blaise", "rebuke", 31, "A priestess’s advice", "Island · Kay, pp. 47–48, quoted in Walsh, pp. 60–64", [5],
     "The priestess tells the northerner he will need more curiosity if he is to lead men here. He almost kneels to a priestess of a goddess his country refuses to worship.");
   later("north", "treaty", 10.5, "The treaty song", "Before the speech · Allard on Bertran’s satire", [2],
     "Allard places Bertran’s satire before the island mission. The song reproaches Ademar and Daufridi over a settlement that gave Valensa land and Gorhaut money.", "flashback");
   later("north", "speech", 32, "A first proclamation", "Gorhaut · Kay, p. 90, quoted in Allard and Walsh, p. 54", [20, 2, 5],
     "Galbert denounces the southern worship of Rian. Allard notes how useful the insult to the king has become for a speaker who was already planning war.");
+  later("singers", "garden-song", 32.5, "Alain’s garden song", "Chapter 4 · the harp at Tavernel", [40],
+    "Lisseut names the poet and dedicates the performance to the goddess and to Ariane. She lets the harp quiet her audience and keeps the pause before the turn of the song short.");
   later("blaise", "owl", 33, "The white owl", "Midsummer · Kay, p. 185, quoted in Walsh, p. 61", [18, 5],
     "In a room in Tavernel, Beatritz’s owl settles on Blaise’s shoulder. Walsh reads that moment as a sign of approval that Blaise will remember.");
   later("blaise", "ariane", 34, "Ariane in Tavernel", "Tavernel · Kay, pp. 200, 216, quoted in Walsh, p. 60", [19, 5],
     "With Ariane, Blaise discovers that he can hear Aelis’s story without dismissing her. It strikes him how far this takes him from his father.");
   later("heirs", "feud", 8, "Aelis’s last words", "Earlier birth · Webb on Bertran’s search", [3, 4],
     "Webb says Aelis named Bertran as her son’s father before she died. Urté refused to tell his rival the boy’s fate. The earlier birth belongs to the history behind Ariane’s conversation.", "flashback");
-  later("north", "refusal", 35, "Why defend Arbonne?", "Before the claim · Kay, pp. 275–77, quoted in Walsh, pp. 61, 63", [5],
+  later("heirs", "flight", 35, "Rosala takes refuge", "Chapter 10 · Rosala’s journey recalled at the birth", [27, 3, 4],
+    "Rosala leaves word that she will be safer with her own family in Savaric. Her actual destination is Arbonne. Webb sees in her flight the occasion Galbert needs for war.", "flashback");
+  later("heirs", "cadar", 36, "Cadar’s godparents", "Chapter 10 · dawn at Barbentain · Webb on the two sponsors", [27, 3],
+    "Rosala names her child for her father, Cadar de Savaric. Word reaches Lussan fair that Signe and Bertran have been seen in the goddess’s temple and the god’s chapel.", "main", "birth");
+  later("north", "refusal", 36.5, "Why defend Arbonne?", "Before the claim · Kay, pp. 275–77, quoted in Walsh, pp. 61, 63", [5],
     "Blaise argues that burning Arbonne would betray Gorhaut’s own religious calling. He feels the absence of the owl that had settled on him at Midsummer.");
-  later("heirs", "flight", 36, "Rosala takes refuge", "The Garsenc heir · Webb on the flight and birth", [3, 4],
-    "Rosala flees south to save herself and her unborn child. Webb reads her flight as the occasion Galbert needs to justify war. This part of the family story is grouped with Blaise’s reassessment of her.");
   later("blaise", "judgment", 37, "A second look", "Rosala · Kay, p. 308, quoted in Walsh, p. 62", [5],
     "Blaise sees how much he missed by thinking of Rosala simply as the woman selected for his older brother.");
   later("blaise", "vocation", 9, "The post refused", "Youth · Kay, pp. 322–23, quoted in Walsh, pp. 57–59", [14, 5],
     "The younger son had refused the career in the priesthood his father planned for him. The reader now sees what the family lost when Galbert’s plan failed.", "flashback");
-  later("blaise", "invocation", 38, "Blaise prays to Rian", "Before battle · Kay, p. 328, quoted in Walsh, pp. 61–62", [5],
-    "After laying claim to the throne of Gorhaut he asks for the blessing of the goddess for the first time. He remains devoted to Corannos.");
-  later("heirs", "cadar", 39, "Cadar’s godparents", "Birth in Arbonne · Webb on the two sponsors", [3],
-    "Rosala obliges Signe and Bertran to protect her son by naming them godparents. Bertran’s connection with this child is public.", "main", "birth");
+  later("north", "standard", 38, "A claim in public", "Chapter 13 · the herald before the duel", [41],
+    "The herald announces Blaise’s claim before the assembled court. Daufridi rises. The man from Gorhaut turns to see the royal standard flying above his own tent.");
+  later("blaise", "invocation", 39, "Blaise prays to Rian", "Chapter 13 · before the duel · Kay, p. 328, quoted in Walsh, pp. 61–62", [41, 5],
+    "Blaise asks the blessing of Rian for the first time. Then he draws his sword. His new prayer leaves his devotion to Corannos intact.");
   later("heirs", "kneel", 40, "Before the fire", "Cadar · Kay, pp. 368–69, quoted in Walsh, p. 62", [15, 5],
     "Rosala and Blaise both end up on their knees. His claim to rule would be worthless, he tells her, if she and Cadar were handed over.");
-  later("blaise", "banner", 40.5, "Under which banner?", "Armies · Kay, p. 437, quoted in Walsh, p. 63", [22, 5],
+  later("north", "fulk", 41, "Savaric decides", "Chapter 15 · Fulk recounts the march", [28],
+    "Ordered to join the High Elder, Rosala’s brother stops in the snow to tell his men why he is going over to Blaise. Eighteen of the company ride away.", "flashback");
+  later("north", "council", 42, "An order", "Chapter 16 · Signe and the two dukes", [42],
+    "Signe refuses Bertran’s offer to stand aside. If he will not take command she will treat it as treason. Urté walks out of the council.");
+  later("singers", "isle", 43, "By the lake", "Chapter 17 · Lisseut challenges Rinette", [43],
+    "Lisseut cannot pity the invaders who have been burning women alive. She takes the priestess’s calm for indifference until Rinette lets her see how frightened she is.");
+  later("blaise", "banner", 45, "Under which banner?", "Armies · Kay, p. 437, quoted in Walsh, p. 63", [22, 5],
     "Having claimed Gorhaut’s crown, Blaise must go into battle against his own king. The army he faces bears the banner of the god he has sworn to serve.");
-  later("north", "defer", 41, "Music deferred", "Before the battle · Kay, p. 444, quoted in Allard", [21, 2],
-    "The countess wants the troubadours to remember the dead in song. She postpones the singing while the armies still face one another.");
-  later("north", "books", 42, "A son answers", "Before the battle · Kay, p. 447, quoted in Walsh, pp. 63–64", [16, 5],
+  later("north", "defer", 46, "Music deferred", "Chapter 17 · before the parley · Kay, p. 444, quoted in Allard", [21, 2, 44],
+    "At the parley Lisseut recalls seeing Alain weep at the news that Remy and Aurelian have been killed scouting the enemy. Signe says someone should make a song for them, but it can wait.", "flashback");
+  later("north", "books", 47, "A son answers", "Before the battle · Kay, p. 447, quoted in Walsh, pp. 63–64", [16, 5],
     "Blaise invokes the Books of Othair. He accuses his father of betraying the god whose teaching demands protection of the helpless.");
-  later("north", "battle", 43, "Lake Dierne", "Battle · Borowska-Szerszun, p. 175", [4],
-    "The war comes back to the lake where Aelis rode with Ariane. Borowska-Szerszun credits Signe and Beatritz with the stratagems that decide the battle.", "main", "battle");
-  later("watch", "arrow", 44, "Luth’s arrow", "The king’s death · Allard on the closing pages", [2],
-    "The man left behind on Rian’s Island kills the king of Gorhaut with a bowshot. Recall the soldier who could shoot in darkness above Baude.", "main", "death");
-  later("heirs", "twin", 45, "Rinette’s claim", "Settlement · Borowska-Szerszun, pp. 171, 175 · Walsh, p. 65", [4, 5, 3],
-    "A daughter survived the birth at Miraval. The prospect of marrying Rinette to Blaise links the claims on both sides of the border. This is the recognition of a surviving heir.", "main", "revelation");
-  later("blaise", "help", 45.5, "The goddess’s terms", "Close · Kay, p. 511, quoted in Allard and Walsh, p. 64", [23, 2, 5],
-    "The High Priestess says that the goddess sometimes intervenes. She expects those in need to make an effort on their own behalf first.");
-  later("watch", "road", 46, "Luth sings", "Close · Kay, p. 513, quoted in Allard", [17, 2],
+  later("north", "dart", 48, "The hidden bow", "Chapter 17 · the formal challenge", [29],
+    "Ranald challenges Ademar. Galbert saves the king by firing a poisoned dart from a concealed crossbow into his elder son’s neck.");
+  later("heirs", "renamed", 49, "Cadar Ranald", "Chapter 17 · in the grass beside the dying man", [29],
+    "Ranald asks Rosala to protect Cadar. She gives the child his name. Blaise feels what might be a last answering pressure from his brother’s hands.", "main", "death");
+  later("north", "battle", 49, "Lake Dierne", "Chapters 17–18 · the fighting to the north · Borowska-Szerszun, p. 175", [29, 30, 4],
+    "The fighting begins while Ranald is dying. The would-be king of Gorhaut must return to the Arbonne lines and face the men he once fought beside.", "main", "battle");
+  later("north", "rally", 50, "Two standards", "Chapter 18 · Rudel’s signal", [30],
+    "On Blaise’s order the flag of Gorhaut goes up beside the one for Arbonne. Men of Garsenc turn towards it. As the battle breaks up, Fulk takes his riders south towards the lake.");
+  later("north", "charge", 51, "Miraval rides", "Chapter 18 · the riders of Miraval", [30, 31],
+    "Urté’s corans ride straight past the exposed men of Savaric and into the ranks of Gorhaut. Ademar must face the man he thought had come to help him.");
+  later("watch", "arrow", 52, "Luth’s arrow", "Chapter 18 · Ademar’s death · Allard on the closing pages", [31, 2],
+    "An arrow falls from the sky and strikes Ademar in the eye. The crimson shaft and owl fletching are clues. The archer’s own account comes only on the road south.", "main", "death");
+  later("blaise", "horns", 53, "The horns", "Chapter 18 · Blaise calls for an end to the killing", [31],
+    "Blaise can stop his own men. It takes Thierry’s horns to check the pursuit by the men of Arbonne. The soldiers of Gorhaut begin throwing down their weapons.");
+  later("north", "trap", 41.9, "A staged quarrel", "Chapter 18 · Urté explains the council", [45],
+    "The night before the council, Urté advised Signe to give Bertran command. The public quarrel would give him a reason to approach Ademar.", "flashback");
+  later("heirs", "son", 8.4, "The boy by the fire", "Chapter 18 · Urté tells Bertran about his son", [32],
+    "Urté says the premature child died in his arms at Miraval. Keeping the end from Bertran meant that his rival would never dare kill the only man who knew.", "flashback");
+  later("heirs", "release", 54, "Urté dies", "Chapter 18 · the last words to Bertran", [32, 35],
+    "Urté contradicts Bertran one last time about which of the two could love Aelis. His death ends the condition that bound Ariane to silence.", "main", "death");
+  later("blaise", "design", 55, "Galbert’s defence", "Chapter 18 · father and son within the ring of archers", [33],
+    "Galbert says he meant one son to rule and intended the treaty to finance a war while weakening Ademar. Blaise struggles to believe him. Thierry’s archers execute the High Elder.");
+  later("heirs", "offer", 56, "In the doorway", "Chapter 19 · Blaise follows a horse’s tracks", [34],
+    "Back at the cottage Bertran asks Blaise whether he would object if he proposed to Rosala. If she accepted, Bertran would bring up Cadar as his heir.");
+  later("heirs", "second-birth", 8.2, "A second cry", "Chapter 19 · Ariane recalls the back stair", [35],
+    "After the duke takes the boy downstairs, Ariane delivers a girl. Only thirteen herself, she swears to keep the secret while Urté lives. She carries the baby down the back stair.", "flashback", "birth");
+  later("heirs", "crossing", 8.6, "The blue crescent", "Chapter 19 · the hut with dry kindling", [35],
+    "Ariane lights a signal for the island priestesses, changes the child’s rich wrappings for a rag and begs them to take her. She asks that the girl be named after the blue moon.", "flashback");
+  later("heirs", "twin", 57, "Rinette’s claim", "Chapter 19 · Ariane at the cottage · Borowska-Szerszun, pp. 171, 175 · Walsh, p. 65", [35, 36, 4, 5, 3],
+    "Ariane has already told Rinette. Now she tells Bertran and Blaise that the girl has chosen to leave the sanctuary. The possible marriage would bring the two lines of succession together.", "main", "revelation");
+  later("singers", "silent", 58, "Blaise rides past", "Chapter 19 · Lisseut under the elms", [37],
+    "Lisseut means to call out but cannot say his name. She watches Blaise disappear where the avenue bends towards the lake. An old lullaby comes to her on the empty path.");
+  later("singers", "own", 60, "Her own song", "Chapter 19 · the ride along the shore", [37],
+    "After another rider goes by, Lisseut turns back towards the castle lights. This time she cannot put a poet’s name to either the words or the tune. Both belong to her.");
+  later("heirs", "torches", 58, "In the garden", "Chapter 19 · the light of the torches at Talair", [36],
+    "Rinette thinks of the castle and country she stands to inherit. The first to come looking for her is her grandmother Signe. The countess is crying.");
+  later("watch", "practice", 32, "The eastern shore", "Chapter 19 · Luth remembers his training", [38],
+    "The High Priestess sends Luth to practise alone at the eastern end of the island. It takes weeks and months to master the steep flight of the arrow.", "flashback");
+  later("watch", "help", 42.5, "The goddess’s terms", "Chapter 19 · the white owl in the chamber · Kay, p. 511, quoted in Allard and Walsh, p. 64", [38, 23, 2, 5],
+    "The High Priestess tells Luth that those who seek the goddess’s help must act for themselves. His secret orders are to wait in a particular tree for a chance to kill Ademar.", "flashback");
+  later("watch", "hide", 44, "First to arrive", "Chapter 19 · the covered quiver", [38],
+    "Luth sails to the mainland, buys a horse and rides day and night. He climbs the tree at dusk before either army has reached the valley.", "flashback");
+  later("watch", "shot", 52, "The prayer", "Chapter 19 · Ademar throws off his helmet", [38],
+    "Replaying the shot, Luth remembers the king discarding his damaged helmet. He prays softly and sends the crimson arrow almost straight up.", "flashback");
+  later("watch", "road", 61, "Luth sings", "Chapter 19 · Kay, p. 513, quoted in Allard", [17, 2, 38],
     "On the road south, with no audience to please, the man who failed to whistle rides singing. He knows what sort of singer he is.", "epilogue");
+  later("singers", "lament", 62, "The lament", "Closing vidan · Lisseut’s first composition", [39],
+    "The brief life of Lisseut identifies her first song as a lament for the two lost companions. In time people sing it for everyone who died in the war.", "appendix");
+  later("singers", "elegy", 63, "For King Blaise", "Closing vidan · the two wives and the elegy", [39],
+    "The account looks forward to the king’s death and Lisseut’s elegy. It records her friendship with both his wives and declines to repeat stories about the father of her son Aurelian.", "appendix");
 
   const byId = new Map(events.map(e => [e.id, e]));
   for (const id of ["ride", "falcon", "cry", "thanks", "baude", "home", "prayer", "whistle", "forest", "owl",
-    "feud", "vocation", "kneel", "battle", "road"]) byId.get(id).major = true;
+    "feud", "vocation", "kneel", "battle", "twin", "road"]) byId.get(id).major = true;
   const follow = (name, time, note, ids) => {
     const line = ids.map(id => byId.get(id));
     return { name, time, note, stops: line.map(e => e.name), refs: [...new Set(line.flatMap(e => e.refs))] };
@@ -281,17 +394,21 @@ function timeline() {
   const routes = [
     follow("Luth’s watch", "Chapter 1 · ¶33–49", "Follow the watch in reading order. His thoughts take us to the hills, to the woman who raised Luth and to the prayer at sea.", rows.map(r => r[0])),
     follow("The line of Arbonne", "Prologue to the settlement", "Aelis rides to meet a poet. Follow the daughter’s inheritance from that ride to the disclosure after the battle.",
-      ["ride", "promise", "laughter", "alliance", "arch", "falcon", "ariane", "feud", "battle", "twin"]),
+      ["ride", "promise", "laughter", "alliance", "arch", "falcon", "ariane", "feud", "battle", "son", "release", "second-birth", "crossing", "twin", "torches"]),
     follow("The price of a song", "Chapter 1 · Baude to the island", "Trace the consequences of the baron’s patronage in story order, from a profitable song to the loss of a coran.",
-      ["baude-song", "cry", "verses", "letters", "oars", "sail", "thanks", "fish", "track", "drafts", "messenger", "blow", "burden", "price"]),
-    follow("Blaise and Rian", "From the island to the final counsel", "Blaise was raised to reject the goddess. After meeting Beatritz he begins to question his father’s teachings.",
-      ["rebuke", "owl", "ariane", "refusal", "vocation", "invocation", "banner", "books", "battle", "help"]),
+      ["baude-song", "cry", "verses", "letters", "oars", "sail", "thanks", "fish", "ropes", "cove", "track", "drafts", "messenger", "blow", "burden", "missing", "price"]),
+    follow("Blaise and Rian", "From the island to the battle", "Blaise was raised to reject the goddess. After meeting Beatritz he begins to question his father’s teachings.",
+      ["rebuke", "owl", "ariane", "refusal", "vocation", "invocation", "banner", "books", "battle", "horns", "design"]),
     follow("The child in exile", "Rosala’s flight and its consequences", "The High Elder needs grounds for war. The fugitive answers by securing allies both south and north of the frontier.",
-      ["speech", "flight", "judgment", "cadar", "kneel", "books"]),
+      ["speech", "flight", "cadar", "judgment", "kneel", "fulk", "books", "dart", "renamed", "offer"]),
     follow("Gorhaut and its king", "Treaty to peace", "From Bertran’s ridicule of a treaty to a possible marriage, the struggle for the crown turns on what Gorhaut owes its neighbours.",
       ["treaty", "speech", "refusal", "banner", "defer", "books", "battle", "arrow", "twin"]),
     follow("The archer’s voice", "Last summer to the final road", "The coran who fears the forest had already hit a target in the dark. He needs no listener at the close.",
-      ["baude", "thanks", "whistle", "price", "arrow", "road"]),
+      ["baude", "thanks", "whistle", "price", "practice", "help", "hide", "arrow", "shot", "road"]),
+    follow("Whose song?", "From the opening life to the closing one", "At Tavernel Lisseut names the man whose words she sings. By Lake Dierne a new tune comes to her. The closing account follows it beyond the war.",
+      ["anselme", "garden-song", "isle", "defer", "silent", "own", "lament", "elegy"]),
+    follow("Who serves the king?", "The claim and the battle", "Blaise takes the field under a rival royal standard. Follow the choices made in its shadow by the men of Garsenc, Savaric and Miraval.",
+      ["standard", "fulk", "council", "banner", "dart", "battle", "rally", "charge", "arrow", "horns", "trap", "design"]),
   ];
   const link = (from, to, kind, label, loc, refs, note, curve) =>
     ({ from, to, kind, label, books: [title], ...evidence(loc, refs, note), curve });
@@ -299,31 +416,32 @@ function timeline() {
   const tick = (t, label) => ({ t, label, major: true });
   const read = (id, label) => tick(byId.get(id).order, label);
   return view("-timeline", "Luth remembers", "Read to the right through the novel. A downward turn returns to an earlier scene. Luth’s prayer at sea comes twice, first in Blaise’s hearing and then in the memory of the man who said it.",
-    excerpt + viaText + " This is a selective reading. Around the quotations the family histories are grouped by subject. The exact timing of the garden and watch remains open.", {
+    excerpt + viaText + " The two short lives frame the selected scenes. The garden and watch share an interval. Their exact timing remains open.", {
       chart: "timeline", archetype: "warp", cartouche: [290, 36], calendar: "From the lakeshore to the road south",
       chronology: {
-        basis: "Across the page the prologue and chapter 1 follow the two previews. Later scenes follow the sequence of passages quoted by Allard and Walsh, with the histories of Aelis and Rosala placed beside the discussions of them.",
-        uncertainty: "Height gives relative order. The watch and the garden occupy the same broad interval. Childhood memories share a band without a common date. The flight and the birth are placed before their consequences, with no precise dates.",
+        basis: "Follow the order of telling from the life of Anselme to that of Lisseut. The death at Miraval and the shot that kills Ademar each come into focus through two separate accounts.",
+        uncertainty: "Height gives relative order. Childhood memories and the birth accounts share bands without exact times. The training and journey fit between the island bargain and the battle. Their placement against the council is conjectural. The last two heights span years.",
         travel: "The opening ride and final battle share Lake Dierne. Luth’s recollections take him from a plateau on Rian’s Island to the high ground above Baude, then out to sea.",
-        refs: [0, 1, 2, 3, 4, 5],
+        refs: [0, 1, 2, 3, 4, 5, 31, 32, 35, 38, 39, 46],
       },
       tracks: [
         { id: "heirs", label: "Aelis and Rosala", kind: "thread", tint: "#9c6432" },
         { id: "song", label: "The poet of Baude", kind: "thread", tint: "#425e89" },
         { id: "watch", label: "Luth’s watch", kind: "personal", tint: "#376c67" },
         { id: "north", label: "The war with Gorhaut", kind: "realm", tint: "#9a4537" },
+        { id: "singers", label: "Lisseut and song", kind: "thread", tint: "#9a3b60" },
         { id: "blaise", label: "Blaise and Rian", kind: "personal", tint: "#745688" },
       ],
       axis: { label: "Reading order", ticks: [read("ride", "Prologue"), read("oars", "Chapter 1"), read("track", "The wood"),
         read("night", "¶33"), read("prayer", "¶40"), read("forest", "¶49"), read("speech", "Gorhaut"),
-        read("ariane", "Tavernel"), read("vocation", "Garsenc"), read("books", "Dierne"), read("road", "Close")] },
+        read("ariane", "Tavernel"), read("vocation", "Garsenc"), read("books", "Dierne"), read("offer", "The hut"), read("road", "Close")] },
       warp: {
         mode: "narrative",
         readingScale: { ...scale("passage", events.length), xLeft: 160, xRight: 1368 },
-        storyScale: { ...scale("moment", 46), yTop: 118, yBottom: 862 },
+        storyScale: { ...scale("moment", 63), yTop: 118, yBottom: 862 },
         storyLabel: "Story order",
         storyTicks: [tick(2, "Marriage"), tick(5, "The ride"), tick(9, "Childhood"), tick(12, "Baude"), tick(17, "At sea"),
-          tick(21, "On the island"), tick(26, "The attempt"), tick(29, "The forest"), tick(33, "Midsummer"), tick(39, "Cadar"), tick(43, "Battle"), tick(46, "The road")],
+          tick(21, "On the island"), tick(26, "The attempt"), tick(29, "The forest"), tick(33, "Midsummer"), tick(36, "Cadar"), tick(42, "Council"), tick(49, "Battle"), tick(56, "The hut"), tick(61, "The road")],
       },
       events,
       links: [
@@ -332,14 +450,16 @@ function timeline() {
         link("verses", "letters", "causal", "Ridicule", "Chapter 1 · Mallin’s response", [11, 1], "With his household laughed at and his letters ignored, Mallin orders the expedition.", -20),
         link("alone", "baude", "retrograde", "Last summer", "Chapter 1 · ¶33–35", [0], "The noises seem to accuse him of cowardice. He remembers the rescue above Castle Baude.", -21),
         link("eight", "home", "retrograde", "His upbringing", "Chapter 1 · ¶37–39", [0], "His thoughts turn from the trespass to the beliefs he grew up with.", -20),
-        { ...link("prayer", "thanks", "retrograde", "One prayer", "Chapter 1 · ¶40 and the earlier patrol", [0, 12, 1], "What Luth recalls on the plateau was first heard from Blaise’s place in the boat. The grip and the cry followed."), via: [[721, 791], [609, 813], [488, 749]] },
+        { ...link("prayer", "thanks", "retrograde", "One prayer", "Chapter 1 · ¶40 and the earlier patrol", [0, 12, 1], "What Luth recalls on the plateau was first heard from Blaise’s place in the boat. The grip and the cry followed."), via: [[562, 820], [468, 860], [434, 793]] },
+        link("release", "twin", "causal", "An oath ends", "Chapters 18–19 · the death and the disclosure", [32, 35], "The death of the duke frees Ariane to tell Bertran of a second child.", 26),
+        link("hide", "shot", "causal", "The view from the tree", "Chapter 19 · the crimson shaft", [38, 31], "Luth has taken his place before either army arrives. He is still hidden there when Ademar throws off his helmet.", -14),
         link("cadar", "kneel", "causal", "Protection", "Kay, p. 369 · Walsh, p. 62 · Webb on Rosala", [15, 5, 3], "The heir whose safety Rosala sought is the child Blaise now includes in his pledge.", 20),
       ],
       annotations: [
         { at: [215, 180], width: 310, title: "Who led whom?", text: "Above Baude, Luth brought Hirnan and Giresse home through a storm. On the plateau he can’t even call Vanne back." },
         { at: [586, 180], width: 310, title: "Two attempts at a warning", text: "The whistle fails before the blade touches Luth. The blade stops his next impulse, a scream." },
         { at: [246, 371], width: 280, title: "One prayer, heard twice", text: "First Blaise hears Luth give thanks. Only on the plateau do we learn how far Luth thinks his voice carried." },
-        { at: [940, 811], width: 292, title: "The last voice", text: "The archer’s arrow kills a king. The novel leaves him singing to himself as he rides south." },
+        { at: [992, 811], width: 310, title: "Two songs after battle", text: "Luth sings for himself. Lisseut’s song for two friends becomes a lament for all the dead." },
       ],
     }, routes, sources);
 }
@@ -347,13 +467,15 @@ function timeline() {
 // The twins share parents but have different histories of disclosure.
 // Keep disputed paternity distinct from a marriage or a sponsor's oath.
 function kin() {
-  const sources = [webb, preview, ladies, walsh, allard, court, alliance, archway, cottage, hearing, succession, pledge, challenge];
+  const sources = [webb, preview, ladies, walsh, allard, court, alliance, archway, cottage, hearing, succession, pledge, challenge,
+    naming, muster, dart, standards, secret, plan, offer, birthnight, talairGarden, translated(19, "Cadar’s surname as Blaise passes under the arch")];
   const houses = [
     { id: "miravel", name: "Miraval", color: "#32556b", note: "Urté’s household on Lake Dierne. Webb spells the name Miravel." },
     { id: "talair", name: "Talair", color: "#973b35", note: "Bernart is duke when his younger son rides out in a mask. By the time of the satire the poet himself holds the title." },
     { id: "garsenc", name: "Garsenc", color: "#40644c", note: "The inheritance Rosala wants to secure for Cadar. The crown Blaise claims is a separate prize." },
     { id: "arbonne", name: "Barbentain", color: "#966427", note: "Guibor and Signe rule together in Aelis’s memory. Signe rules as a widow by the time Gorhaut threatens Arbonne." },
     { id: "carenzu", name: "Carenzu", color: "#69537e", note: "Ariane inherits the direction of the Court of Love from her aunt." },
+    { id: "savaric", name: "Savaric", color: "#80502f", note: "The northern house lost a duke at Iersen Bridge. His daughter gives his name to her child in exile. His son has to decide which side a displaced northerner should fight for." },
     { id: "gorhaut", name: "Gorhaut", color: "#4b5268", note: "Ademar holds the throne at the time of the treaty with Valensa." },
   ];
   const nodes = [], edges = [], unions = [];
@@ -375,8 +497,12 @@ function kin() {
     "Guibor gives Aelis to the duke to secure his allegiance. Her older sister Beatritz has already gone to serve Rian. Aelis sees in her sister’s calling another route to power.");
   const courtship = evidence("Prologue · unmasking in the cottage", [8, 1],
     "Aelis and Bertran planned the ambush. In private she declares her intention to have a child by him. Bertran begins to say what this could mean for the duchess and her father.");
-  const twins = evidence("Borowska-Szerszun · Faire Ladies Re-Imagined, pp. 171, 175", [2],
-    "The boy whose fate Bertran seeks has a twin. The daughter survives in secret. Her later identification as Rinette brings the line of Arbonne back into the settlement after the battle.");
+  const twins = evidence("Chapter 19 · Ariane’s account · Borowska-Szerszun, pp. 171, 175", [20, 21, 2],
+    "The second child is born after Urté has taken the boy away. Ariane alone hears the new baby cry. Rinette grows up on the isle within sight of her father’s castle.");
+  const household = evidence("Chapter 10 · Barbentain · Chapter 15 · Fulk on Iersen Bridge", [13, 14],
+    "Duke Cadar died defending the lands he shared with the men of the north. His son Fulk commands those men. His daughter Rosala gives her father’s name to the next generation.");
+  const parley = evidence("Chapter 17 · the dart and the final naming", [15],
+    "Galbert shoots his firstborn during Ranald’s challenge to the king. With his last breath Ranald accepts Rosala’s gift of his own name to the child he has never seen.");
   const successionAtCourt = evidence("Chapter 1 · the hearing on Soresina’s response", [9, 1],
     "Signe passes the title of queen of the Court of Love to her niece. Ariane’s proposed hearing on the outcry at Baude shows what the new queen can do with that office.");
   const father = evidence("Webb · the sons of Galbert and the flight to Arbonne", [0, 10, 3],
@@ -385,8 +511,8 @@ function kin() {
     "The king relies on his adviser. Allard reads the treaty and the appeal to wounded pride as steps in Galbert’s plan to bring a son of his own to the throne.");
   const refusal = evidence("Kay, pp. 368–69 · quoted by Walsh, p. 62", [11, 3],
     "Each tries to kneel to the other. Blaise tells Rosala that his claim to the crown would mean nothing if he yielded her and Cadar.");
-  const settlement = evidence("Webb · arranged marriage · Borowska-Szerszun, p. 175 · Walsh, p. 65", [0, 2, 3],
-    "The settlement pairs the claimant to Gorhaut with the surviving heiress of Arbonne. Walsh describes the promise of marriage at the close. No ceremony or descendants are shown here.");
+  const settlement = evidence("Chapter 19 · Ariane and Blaise outside the hut · Walsh, p. 65 · Borowska-Szerszun, p. 175", [20, 21, 0, 2, 3],
+    "Walsh calls it a pledge. Ariane speaks of a possible marriage. Rinette has yet to answer.");
   const focus = { major: true, solid: true, w: 160, size: 18 };
   add("ariane", "Ariane", "Queen of Love", [104, 183], "carenzu", evidence("Prologue · the arch · Chapter 1 · the hearing", [7, 9, 1],
     "Aelis has charge of her young cousin’s court training at Miraval. The girl who questions an honorific on the road will one day judge the manners of a baron’s household."));
@@ -395,10 +521,14 @@ function kin() {
     "Aelis remembers her mother as the founder of the Courts of Love. Years later Rosala can call on the widowed ruler herself to stand godmother to her child."), focus);
   add("bernart", "Bernart", "Duke of Talair", [635, 183], "talair", evidence("Prologue · the announced visit to Talair", [1, 8],
     "A visit to the duchess would place Aelis in the household of Duke Bernart. The opening quietly singles out the duke’s younger son among all the people she could meet there."));
+  add("duke-cadar", "Cadar de Savaric", "Fell at Iersen", [991, 124], "savaric", household, { w: 158 });
+  add("fulk", "Fulk", "Duke of Savaric", [1022, 243], "savaric", evidence("Chapter 15 · Fulk recounts the winter march · Chapter 18 · the standards", [14, 16],
+    "Galbert’s messenger turns his company west. Fulk halts to explain his break with the king and to let his men choose. All but eighteen stay with him. At Dierne they fight for Blaise."), { w: 149 });
   add("galbert", "Galbert", "High Elder", [1177, 183], "garsenc", father, focus);
   add("beatritz", "Beatritz", "Elder daughter", [104, 368], "arbonne", evidence("Prologue · the priestess in the eastern mountains · Webb · ritual blindness", [6, 0],
     "At the time of the ride her sister imagines Beatritz rising in the priesthood because of her birth. Webb describes the later High Priestess’s choice to undergo the old blinding rite."));
-  add("urte", "Urte", "Duke of Miraval", [275, 368], "miravel", silence, { aliases: ["Urté de Miraval"] });
+  add("urte", "Urte", "Duke of Miraval", [275, 368], "miravel", evidence("Chapter 18 · beside the wounded duke · Webb on the search", [17, 0],
+    "To Bertran’s belief that only pride could have moved him, the dying Urté replies that it was Aelis who did not love him. Unlike his rival, he could write no songs."), { aliases: ["Urté de Miraval"] });
   add("aelis", "Aelis", "Guibor’s heir", [463, 368], "miravel", evidence("Prologue · marriage to Urté and the last exchange in the cottage", [6, 8, 0],
     "The count’s daughter knows what her lineage offers Urté. At the cottage she tells Bertran why her husband’s indifference matters so much to her. Webb follows the consequences to her deathbed."), focus);
   add("bertran", "Bertran", "Poet and duke", [671, 368], "talair", evidence("Prologue · the falcon mask · Webb · the two boys", [8, 0, 4],
@@ -408,25 +538,28 @@ function kin() {
   add("rosala", "Rosala", "Chooses allies", [903, 368], "garsenc", sponsors);
   add("ranald", "Ranald", "Elder son", [1082, 368], "garsenc", claim);
   add("ademar", "Ademar", "King of Gorhaut", [1283, 368], "gorhaut", crown);
-  add("first", "Aelis’s son", "Bertran searches", [556, 528], "miravel", evidence("Janeen Webb · Bertran’s search · Borowska-Szerszun, p. 171", [0, 2],
-    "Webb describes the question Urté keeps open for Bertran. Borowska-Szerszun reports the boy’s death and leaves its cause uncertain. The secret of his sister is a separate matter."), { ...focus, w: 185 });
-  add("second", "Rosala’s son", "Cadar of Garsenc", [899, 554], "garsenc", evidence("Janeen Webb · the heir to Garsenc · Kay, p. 369, quoted by Walsh", [0, 11, 3],
-    "Blaise names Cadar in his pledge to Rosala. Webb attributes paternity to Blaise. Rosala calls on Signe and Bertran to protect the child by naming them godparents."), { ...focus, w: 187, aliases: ["Cadar"] });
+  add("first", "Aelis’s son", "Bertran searches", [556, 528], "miravel", evidence("Janeen Webb · Bertran’s search · Chapter 18 · Urté’s account", [0, 17, 2],
+    "Urté says the boy came two months early and died in his arms beside the fire. Bertran had suspected murder. As Borowska-Szerszun observes, there is no independent account of the death."), { ...focus, w: 185 });
+  add("second", "Rosala’s son", "Cadar of Garsenc", [899, 554], "garsenc", evidence("Janeen Webb · the heir to Garsenc · Chapters 10, 17 and 19 · Kay, p. 369, quoted by Walsh", [0, 13, 15, 19, 11, 3],
+    "Born Cadar de Savaric, he becomes Cadar Ranald de Garsenc at his mother’s word. Blaise thinks himself the likely father. After Ranald’s death Bertran would raise the boy as heir to Talair if Rosala agreed."), { ...focus, w: 187, aliases: ["Cadar"] });
   add("rinette", "Rinette", "Hidden daughter", [554, 732], "arbonne", twins, focus);
-  add("blaise", "Blaise", "Younger son", [1177, 732], "garsenc", evidence("Kay, pp. 322–23, 368–69, 447 · quoted by Walsh, pp. 57–64", [10, 11, 12, 3],
-    "Blaise refuses the career Galbert had chosen. As a rival to Ademar he makes protection of Rosala and Cadar a test of his right to rule. He invokes the god’s teaching against his own father."), focus);
+  add("blaise", "Blaise", "Younger son", [1177, 732], "garsenc", evidence("Chapters 18–19 · Galbert’s defence and the ride to the arch · Walsh, pp. 57–64", [10, 11, 12, 3, 18, 19, 22],
+    "Blaise refuses a priesthood. He stakes his claim to rule on protecting Rosala and Cadar. Galbert later says he always wanted a son on the throne. Riding alone, Blaise thinks of his own probable son."), focus);
 
   marry(["rosala", "ranald"], [993, 368], "Marriage", claim);
   marry(["guibor", "signe"], [371, 183], "Rule", parents, { children: ["beatritz", "aelis"], busY: 278 });
   marry(["urte", "aelis"], [365, 368], "Alliance", daughters);
   marry(["aelis", "bertran"], [567, 368], "Lovers", courtship, { kind: "liaison" });
-  marry(["rinette", "blaise"], [861, 732], "Marriage pledged", settlement);
+  marry(["rinette", "blaise"], [861, 732], "Marriage pledged?", settlement);
   link("ariane", "signe", "kin", "Niece", successionAtCourt, { via: [[104, 109], [473, 109]] });
   link("ariane", "blaise", "liaison", "Lovers in Tavernel", evidence("Kay, pp. 200, 216 · Walsh, p. 60 · Borowska-Szerszun, pp. 173, 175–76", [3, 2],
     "The queen of the Court of Love and the northerner are lovers. His political future lies with Ariane’s cousin’s daughter."), { via: [[23, 183], [23, 887], [1177, 887]] });
   link("bernart", "bertran", "parent", "Younger son", evidence("Prologue · Talair across the water and the falcon mask", [1, 8],
     "The younger son in Duke Bernart’s household is identified when the leader of the ambush unmasks."));
   link("valery", "bertran", "kin", "Cousins", evidence("Prologue · the wound", [8], "Bertran can joke about his cousin’s dislike of armour. Aelis knows just how close she came to killing him."));
+  link("duke-cadar", "rosala", "parent", "Daughter", household, { via: [[921, 202], [921, 273]] });
+  link("duke-cadar", "fulk", "parent", "Son", household);
+  link("first", "rinette", "kin", "Twins", twins);
   link("aelis", "first", "parent", "Mother", birth);
   link("bertran", "first", "secret-parent", "Named father", birth, { certainty: "disputed" });
   link("aelis", "rinette", "parent", "Mother", twins, { via: [[392, 484], [392, 674]] });
@@ -434,12 +567,13 @@ function kin() {
   link("bertran", "second", "bond", "Godfather", sponsors);
   link("signe", "second", "bond", "Godmother", sponsors, { via: [[473, 81], [903, 81], [903, 246], [790, 326], [790, 418]] });
   link("rosala", "second", "parent", "Mother", sponsors);
-  link("galbert", "ranald", "parent", "Elder son", father);
+  link("galbert", "ranald", "parent", "Elder son", parley);
   link("galbert", "ademar", "bond", "Advises", crown);
   link("galbert", "blaise", "parent", "Younger son", father);
   link("ranald", "blaise", "kin", "Brothers", evidence("Webb · the heir to Garsenc · Walsh, p. 65", [0, 3],
     "Blaise fathers the child his elder brother needs. Walsh records the brothers’ reconciliation as Ranald lies dying."), { via: [[1090, 562]] });
-  link("blaise", "second", "secret-parent", "Reported father", { ...claim, note: claim.note + " Blaise includes both mother and child in his pledge.", refs: [0, 11, 3] }, { certainty: "disputed" });
+  link("blaise", "second", "secret-parent", "Likely father", evidence("Chapter 19 · under the arch · Webb on Cadar", [19, 0, 11, 3],
+    "Where Webb identifies Blaise as Cadar’s father, Blaise himself thinks in probabilities. He expects Rosala to keep the matter to herself."), { certainty: "disputed" });
   link("ademar", "blaise", "bond", "Rivals", evidence("Kay, p. 447 · quoted by Walsh, pp. 63–64", [12, 3],
     "In front of his father Blaise denies the king’s legitimacy and appeals to the duty of Gorhaut to defend the persecuted."), { via: [[1281, 565]] });
 
@@ -458,14 +592,9 @@ function kin() {
       label(194, 750, "Arbonne is the daughter"),
       label(194, 778, "hidden at birth."),
     ] },
-    { name: "The sponsors", ...sponsors, marks: [
-      label(1001, 116, "Who protects Cadar?", 21, false),
-      label(1001, 148, "Rosala binds two", 18),
-      label(1001, 172, "godparents to his cause.", 18),
-    ] },
     { name: "After the battle", ...settlement, marks: [
       { path: "M408 804 H1144", stroke: "trim", weight: 1 },
-      label(864, 847, "Blaise loves Ariane. Peace depends on his marriage to Rinette.", 23),
+      label(864, 847, "Blaise loves Ariane. Will Rinette offer him her hand for peace?", 23),
     ] },
   ];
   const byId = new Map(nodes.map(n => [n.id, n]));
@@ -508,15 +637,36 @@ function kin() {
       ["second", "The test case", "The safety of Rosala and Cadar is already at stake when Blaise explains what a claim to the throne is worth."],
       ["rinette", "The other inheritance", "Peace depends on recognition of a daughter of Aelis and Bertran. A union with Blaise would link the houses across the frontier."],
     ]),
+    trail("Ariane’s oath", "Chapters 18–19 · two accounts of the same night", "Urté speaks as he lies dying. His death releases Ariane from her oath. Each knows the fate of one child.", [
+      ["urte", "A room by the fire", "The duke says he carried the first child down to the women in the kitchen while he tried to decide what to do.", "Chapter 18 · Urté describes the storm", [17]],
+      ["first", "The lost heir", "Had the child been his, the duke says, he would have inherited Miraval and Barbentain. When Urté took him to the hall, the baby was already weak.", "Chapter 18 · the boy in the great hall", [17]],
+      ["aelis", "The second labour", "After her husband and the priestess leave the room, Aelis calls on her thirteen-year-old cousin for help. She has another child to deliver.", "Chapter 19 · Ariane recalls the bedchamber", [20]],
+      ["ariane", "A limit to silence", "She promises to tell no one of the second birth while Urté lives. Fleeing down the back stair, she takes even the knowledge of the child’s sex away from Miraval.", "Chapter 19 · the oath and the flight", [20]],
+      ["rinette", "A name from the sky", "Ariane passes the baby off as her own. She asks the priestesses to name the child for the blue crescent hanging over the lake.", "Chapter 19 · the priestesses’ boat", [20]],
+      ["bertran", "Told second", "The duke has often seen the girl without noticing a resemblance. Ariane told Rinette first and promised to defend whatever choice she made.", "Chapter 19 · the news reaches the cottage and Rinette remembers the offer", [20, 21]],
+      ["beatritz", "An aunt after all", "In the castle garden Rinette begins sorting out her new relations. The High Priestess whose path she might have followed was her mother’s elder sister.", "Chapter 19 · the garden at Talair", [21]],
+      ["signe", "The first visitor", "Rinette wonders whether the king or her father will come. When she turns at a footstep it is the countess who stands before her, weeping.", "Chapter 19 · the garden torches", [21]],
+    ]),
+    trail("Cadar’s three houses", "Chapters 10–19 · from Savaric to Talair", "A name bestowed at birth, a second given at a death and an offer of a third inheritance trace the cost of choosing a side.", [
+      ["duke-cadar", "The northern duke", "His death at Iersen Bridge is still a living memory among the men who rode with him. The child born in Barbentain bears his full name.", "Chapters 10 and 15 · the naming and the muster", [13, 14]],
+      ["fulk", "The uncle’s decision", "The duke’s son asks the men of Savaric to back a claimant who opposed the treaty that cost them their lands. At the lake he takes them round the fighting towards the enemy rear.", "Chapters 15 and 18 · Fulk’s choice and the turn south", [14, 16]],
+      ["galbert", "A crown for a son", "The High Elder later tells Blaise he had originally intended to put Ranald on the throne. At the parley he saves the reigning king at Ranald’s expense.", "Chapters 17–18 · the crossbow and Galbert’s defence", [15, 18]],
+      ["ranald", "One request", "He asks his wife to guard Cadar. His praise of the boy’s name moves Rosala to kneel beside him in the grass.", "Chapter 17 · the poisoned dart", [15]],
+      ["rosala", "A name restored", "She adds Ranald to the child’s given name and replaces her own family name with his. He lives long enough to thank her.", "Chapter 17 · Rosala’s farewell", [15]],
+      ["blaise", "A private reckoning", "Riding towards the arch, the surviving brother thinks about his own probable paternity. Here the English transcription uses Savaric again. The Russian one retains Garsenc.", "Chapter 19 · the elms and the arch", [19, 22]],
+      ["bertran", "Permission to ask", "In the cottage doorway the duke asks Blaise whether he would object to a proposal to the widow. Rosala has yet to be asked.", "Chapter 19 · Bertran’s question", [19]],
+      ["second", "A conditional heir", "Bertran would bring up his godson as his own successor. The offer comes just before Ariane tells him that he has a living daughter.", "Chapter 19 · the flask passes back and forth", [19, 20]],
+      ["rinette", "A castle of her own", "At Talair the daughter reckons herself heir to her father’s castle as well as to Arbonne. No further settlement of the boy’s possible claim is given.", "Chapter 19 · Rinette in the garden", [21]],
+    ]),
     trail("The Court of Love", "From Signe’s court to a marriage for peace", "The countess can give her niece the rule of the Court of Love. The inheritance of Arbonne follows a different branch.", [
       ["signe", "The founder", "Her daughter remembers Signe holding a hall full of powerful men in delighted attention.", "Prologue · the laughter at Barbentain", [5, 1]],
-      ["ariane", "The office passes", "The countess hands on her office to her niece. Ariane can decide that Soresina’s conduct deserves a hearing."],
+      ["ariane", "The office passes", "The countess gives her office to her niece. Ariane can decide that Soresina’s conduct deserves a hearing."],
       ["blaise", "A lover", "At Tavernel the intimacy between Ariane and Blaise changes how he thinks of Aelis.", "Kay, pp. 200, 216 · Walsh, p. 60", [3]],
       ["rinette", "A different choice", "Aelis’s surviving daughter can make peace through a marriage with the man Ariane loves.", "Borowska-Szerszun, pp. 173, 175–76", [2]],
     ]),
   ];
   return view("-kin", "Two declarations", "Follow Bertran from his lost son to the child he stands godfather to. Below the boys, the pledge between Rinette and Blaise brings the two successions together.",
-    "Urté is Urte in Webb. The two reported fathers and the godparents follow her reading. Borowska-Szerszun supplies the twin’s identity and Walsh the promise of marriage." + viaText,
+    "Urté is Urte in Webb. The boy’s death rests on Urté’s testimony. Walsh calls the match a pledge. Chapter 19 leaves both marriages under discussion." + viaText,
     { chart: "genealogy", cartouche: [700, 42], houses, nodes, edges, unions, vignettes }, routes, sources);
 }
 
@@ -736,6 +886,7 @@ function island() {
   const shrine = [148, 702], coast = [111, 780], refuge = [809, 284];
   const miraval = [446, 909], vines = [547, 866], bendOfRoad = [633, 836], elms = [613, 809];
   const archOfStone = [586, 775], hut = [584, 722], lakeBattle = [867, 775];
+  const signal = [637, 883], isle = [759, 827], talair = [808, 743];
   const firstOars = [994, 891], pines = [1145, 855], skiff = [1242, 766], swimmers = [1183, 787];
   const patrol = [985, 801], sailPast = [1129, 806], about = [1344, 849], lamp = [1306, 774];
   const station = (at, x, y, kind, major = true) => ({ at, offset: [x, y], major, kind });
@@ -758,6 +909,9 @@ function island() {
     "Elm avenue": station(elms, -16, 10, "landmark", false),
     "The arch": station(archOfStone, -24, -12, "ruin"),
     "The cottage": station(hut, -19, 0, "landmark"),
+    "Signal hut": station(signal, -18, 15, "landmark", false),
+    "Rian’s isle": station(isle, 19, 31, "illustrated"),
+    "Talair": station(talair, 0, -17, "fortress"),
     "Battle": station(lakeBattle, 2, -15, "battlefield"),
     "Eight oars": station(firstOars, 0, 26, "illustrated"),
     "Towards the pines": station(pines, 0, 25, "illustrated", false),
@@ -779,8 +933,6 @@ function island() {
     "Southwest hills": [108, 383, 0, 14, "plain"],
     "Arbonne": [203, 876, 0, 27, "region"],
     "Lake Dierne": [788, 909, 0, 21, "sea"],
-    "Talair": [817, 729, 0, 17, "plain"],
-    "Rian’s isle": [792, 859, 0, 14, "plain"],
     "The patrol turns": [1166, 710, 0, 21, "region"],
   });
   places.regions = {
@@ -790,7 +942,8 @@ function island() {
   };
   const sources = [chapter, preview, archway, cottage, satire, thanks, swim, ladies, allard,
     passage("Prologue · the road of the Ancients beside the Arbonne River"),
-    passage("Chapter 1 · the western pines, the northern beaches and the rocky landing")];
+    passage("Chapter 1 · the western pines, the northern beaches and the rocky landing"),
+    boarding, landing, bargain, bow, birthnight, talairGarden, offer, lament, victory];
   const walk = (from, to, ...via) => passages.push({ from, to, via });
   const gap = (from, to, reason) => passages.push({ from, to, directed: true, break: reason });
   walk("Tavernel", "Barbentain", [226, 649], [215, 504]);
@@ -802,6 +955,11 @@ function island() {
   walk("Lake road", "Elm avenue", [626, 823]);
   walk("Elm avenue", "The arch", [602, 792]);
   walk("The arch", "The cottage", [581, 766], [577, 738]);
+  walk("Vineyards", "Signal hut", [584, 871], [608, 879]);
+  walk("Signal hut", "Rian’s isle", [663, 875], [715, 845]);
+  gap("Rian’s isle", "Talair", "Chapter 19 · the story passes from the infant on the lake to the woman at Talair twenty-three years later.");
+  walk("Battle", "Elm avenue", [834, 742], [779, 728], [701, 747], [642, 785]);
+  walk("Lake road", "Talair", [650, 819], [698, 778], [749, 752]);
   walk("High crag", "Sheep thieves", [101, 457], [118, 468]);
   walk("Sheep thieves", "Lower slopes", [106, 512], [80, 527]);
   walk("Castle Baude", "Sanctuary", [117, 656], [140, 676]);
@@ -814,12 +972,14 @@ function island() {
   walk("Patrol", "Dark sail", [1057, 794]);
   walk("Dark sail", "Turning", [1229, 842], [1312, 860]);
   walk("Turning", "Lamp", [1340, 820], [1328, 800]);
-  gap("Lamp", "Sailboat", "Chapter 1 · Roche is still approaching in the preview. The watch passage finds both clerics already detained.");
-  gap("Swimmers", "Rough track", "Chapter 1 · the preview stops at Roche’s count. The woodland extract resumes after the landing.");
+  gap("Lamp", "Sailboat", "Chapter 1 · the view moves from the interception at sea to the captured boat in the cove. The two drawings have different scales.");
+  gap("Swimmers", "Rough track", "Chapter 1 · Hirnan takes the captured boat west and climbs the rope. The inland track begins in another view. The landing route follows the climb in detail.");
   gap("Lower slopes", "Eight oars", "Chapter 1 · ¶35 · last summer’s pursuit is a memory from before this spring’s expedition.");
-  gap("Skiff", "Plateau", "Chapter 1 · ¶37 looks back to the seizure before the landing. The climb itself falls between the two extracts.");
-  gap("Forest", "Battle", "Chapter 1 · ¶49 to the battle at Lake Dierne · the crossing to the mainland and intervening journeys are omitted.");
+  gap("Skiff", "Plateau", "Chapter 1 · ¶37 looks back to the seizure before the landing. The patrol and the plateau use different scales.");
+  gap("Forest", "Battle", "Chapters 1 and 19 · months of practice at the east end of the island precede the crossing. Luth buys a horse on the mainland. His road inland is unnamed.");
 
+  walk("Sailboat", "Rocks", [1185, 557], [1211, 539]);
+  gap("Plateau", "Rough track", "Chapter 1 · Hirnan takes the lead in single file. The forest continues beyond the edge of each enlargement.");
   const sceneVisit = (id, place, label, locator, refs, note) => ({ id, place, label, ...evidence(locator, refs, note) });
   const prologue = (id, place, label, loc, note, refs = [1, 2]) =>
     sceneVisit("aelis/" + id, place, label, "Prologue · " + loc, refs, note);
@@ -851,11 +1011,12 @@ function island() {
     visit("evrard/south", "South end", "A forced departure", "28–32", "Blaise’s blow ends the argument and Hirnan lifts the poet bodily."),
     visit("evrard/wood", "Toward the wood", "Beyond the lights", "32", "The men turn away from the temple buildings. The garden passage ends before they reach their boat."),
   ]);
-  addRoute("Maritte and Roche", "Chapter 1 · the interception", "The patrol passes the skiff and turns back. The lamp marks the end of the preview. Look up the shore for the later watch.", [
+  addRoute("Maritte and Roche", "Chapter 1 · the interception", "The patrol turns back after hearing a sound. Follow the lamp into the water, then change scale to find the anchored sailboat below the watch.", [
     sea("patrol/watch", "Patrol", "Outside the skiff", "the first sound of the sailboat", [5], "A single sail circles the island. Blaise expects the watchers to look out to sea while the skiff lies inside their course."),
     sea("patrol/pass", "Dark sail", "Almost past", "Luth’s thanks", [5], "The sailboat is already going by when Luth speaks and then cries out. The text leaves open which sound gives them away."),
     sea("patrol/turn", "Turning", "A challenge", "the order to identify themselves", [5, 6], "A man calls out. The sailboat swings back and Blaise improvises his answer about fishing."),
-    sea("patrol/lamp", "Lamp", "Too many fishermen", "Roche’s count", [6], "Maritte guides the craft. By the light of the lamp Roche can make out the nets and begins counting the men."),
+    sceneVisit("patrol/lamp", "Lamp", "Too many fishermen", "Chapter 1 · Roche counts and Maritte interrupts", [6, 1, 11],
+      "Roche thinks he sees fishing gear. Maritte recognizes ropes in place of nets. The lamp goes out in the sea as the swimmers pull the priest overboard."),
     visit("patrol/boat", "Sailboat", "Two prisoners", "34, 37", "Luth remembers the men seizing two of Rian’s servants before they landed. Vanne now goes down to check on the two clerics."),
   ]);
   addRoute("Hirnan", "Chapter 1 · navigator and bearer", "At sea Blaise depends on Hirnan’s judgment. On land the man who first finds the path must leave someone else to lead.", [
@@ -878,8 +1039,68 @@ function island() {
     visit("luth/plateau", "Plateau", "The prayer remembered", "37–40", "Luth is certain they have no right to be here. He remembers how sound carried over the water.", "prayer"),
     visit("luth/tree", "Rope tree", "No warning", "42–45", "He checks the knot but cannot give the whistle to call Vanne back.", "silence"),
     visit("luth/forest", "Forest", "Taken inland", "46–49", "A masked priestess speaks. Luth can only follow the company into the trees."),
-    sceneVisit("luth/battle", "Battle", "The king falls", "Allard · Luth’s arrow · Borowska-Szerszun, p. 175", [8, 7],
-      "Allard credits Luth with the shot that kills the king of Gorhaut. Borowska-Szerszun places the battle at the lake. The mark stands for the battle as a whole."),
+    sceneVisit("luth/battle", "Battle", "Above the valley", "Chapters 18–19 · Luth’s tree · Allard on the arrow · Borowska-Szerszun, p. 175", [14, 19, 8, 7],
+      "Luth climbs the tree before the armies arrive. He fires after Urté comes down from the west and Ademar throws off his helmet. The mark locates the battle. The exact tree is unknown."),
+  ]);
+
+  const atSea = (id, place, label, loc, ref, note) =>
+    sceneVisit(id, place, label, "Chapter 1 · " + loc, [ref], note);
+  addRoute("The landing", "Chapter 1 · from the patrol to the path", "Hirnan steers the captured patrol boat with Maffour following in the skiff. They need a place where the men can get back down the rocks with a prisoner.", [
+    atSea("landing/lamp", "Lamp", "A warning interrupted", "Roche leans forward", 11,
+      "The priest leans forward to look more closely at the skiff. A swimmer pulls him overboard. He manages a breath before a blow knocks him out."),
+    atSea("landing/sail", "Sailboat", "Two craft under orders", "the ropes on the patrol boat", 11,
+      "The swimmers bind Roche and Maritte. Blaise puts Maffour in command of the skiff and tells him to follow the captured vessel."),
+    atSea("landing/rocks", "Rocks", "Room to climb", "the narrow opening in the rocks", 12,
+      "Hirnan takes both boats into a small cove. He lowers the sail and sets the anchor. The rock face here is low enough for Maffour to climb unaided."),
+    atSea("landing/knot", "Rope tree", "The first man up", "Maffour at the pine", 12,
+      "Maffour takes a loop of rope over one shoulder. From the top he ties the rope to a pine and drops the free end to the others."),
+    atSea("landing/plateau", "Plateau", "Two guards", "the return of the boots and swords", 12,
+      "Hirnan and Blaise come up last. Luth looks relieved when Blaise tells him to stay here with Vanne. His partner tries to hide his disappointment."),
+    visit("landing/track", "Rough track", "A line of six", "1–4", "The men enter the wood under Hirnan’s guidance. He finds an eastward way through the undergrowth."),
+  ]);
+  addRoute("Blaise looks for Luth", "Chapter 1 · the return from the garden", "The party comes back with the poet. A look over the edge of the plateau sends Blaise back into the wood.", [
+    atSea("search/rim", "Plateau", "The missing sail", "a look over the edge", 13,
+      "The rope is still there but the patrol boat has gone. Vanne is lying in the skiff. Maffour goes down and calls back that he is breathing."),
+    atSea("search/trees", "Forest", "One man for another", "the torch and the owl", 13,
+      "Blaise sends the others down with Evrard and searches alone. The High Priestess tells him Luth will remain to serve the goddess."),
+    atSea("search/rope", "Rope tree", "Taking the rope", "the retreat from the priestess", 13,
+      "Back in the moonlight, Blaise crosses the plateau and unties Maffour’s rope. He winds it around himself."),
+    atSea("search/rocks", "Rocks", "The last descent", "the skiff stands off", 13,
+      "Blaise climbs down the face of the rock. Before he has to swim the crew row in for him. He tells them the terms of the exchange and takes his oar beside Maffour."),
+  ]);
+  const winter = (id, place, label, loc, ref, note) =>
+    sceneVisit(id, place, label, "Chapter 19 · " + loc, [ref], note);
+  addRoute("Rinette’s two homes", "Chapter 19 · Ariane’s account and the garden", "Follow Aelis’s daughter from Miraval to the sanctuary in the lake. Years pass before her future changes again, within sight of the isle.", [
+    winter("child/castle", "Miraval", "The postern", "the back stair", 15,
+      "Keeping the newborn under her cloak, Ariane passes down the stair and through the small gate without meeting anyone."),
+    winter("child/vines", "Vineyards", "A ride east", "Ariane’s recurring dream", 15,
+      "Ariane remembers the vines taking shape around her in flashes of lightning. The memory returns for years whenever thunder breaks."),
+    winter("child/fire", "Signal hut", "Dry kindling", "the mound above the strand", 15,
+      "She waits with the child until the storm passes. A flare on the mound brings a small boat from the isle. The exact position of the hut along this shore is uncertain."),
+    winter("child/isle", "Rian’s isle", "A white sail", "the crossing under the blue moon", 15,
+      "Two priestesses receive the child as a peasant girl’s unwanted baby. Ariane watches from the shore as the priestesses carry her back to their sanctuary."),
+    winter("child/talair", "Talair", "Outside the warm rooms", "Rinette’s first evening at the castle", 16,
+      "After the battle Ariane tells Rinette who she is. Rinette leaves her owl on the isle. Still in her robes, she asks to walk alone in her father’s walled garden."),
+  ]);
+  addRoute("Following Bertran", "Chapter 19 · the road from the battlefield", "Blaise follows a single horse towards the forest. The ride takes him back into the landscape of the prologue.", [
+    winter("tracks/field", "Battle", "The fires behind him", "leaving the field", 17,
+      "As the men light fires among the wounded, Blaise rides west towards the setting sun. The course past Talair is schematic."),
+    winter("tracks/elms", "Elm avenue", "One horse", "the tracks among the elms", 17,
+      "He stops to look back. A fresh trail shows him that he has been taking the same road as Bertran."),
+    winter("tracks/arch", "The arch", "A moment in shadow", "the chill under the stone", 17,
+      "Under the arch he thinks of his dead brother and father. His thoughts turn from the son he probably has to the history of Aelis and the two dukes."),
+    winter("tracks/hut", "The cottage", "A shared flask", "the horse outside the hut", 17,
+      "Past bare vines the forest comes into view. A familiar horse is tethered by the cottage. Bertran is sitting in the doorway of the place where his children were conceived."),
+  ]);
+  addRoute("Lisseut at dusk", "Chapter 19 · after the meeting in the cottage", "Follow the waiting singer back towards the lights of Talair. The lake road stands for the stretch of shore where she begins to compose.", [
+    winter("music/arch", "The arch", "Out of sight", "the figures cut in the stone", 18,
+      "In the dark Lisseut can no longer see the prisoners carved on the arch. For a while even this place seems peaceful."),
+    winter("music/elms", "Elm avenue", "Shelter from the wind", "the empty path", 18,
+      "She has let Blaise ride away. Only the sound of another horse passing to the south persuades her to leave the trees."),
+    winter("music/lake", "Lake road", "A new melody", "the starlit shore", 18,
+      "As she rides beside the water she begins thinking of a tune. She knows the work of the leading troubadours. This song belongs to none of them."),
+    winter("music/lights", "Talair", "The lights ahead", "the return towards the castle", 18,
+      "Shelter and friends lie ahead of her. The scene ends with the words and music taking shape as she rides. It leaves her arrival offstage."),
   ]);
 
   const beach = [[391, 71], [425, 60], [462, 62], [501, 50], [568, 39], [611, 47], [652, 33], [708, 29], [777, 19], [815, 26], [886, 18], [split, 24]];
@@ -912,10 +1133,10 @@ function island() {
   );
   return {
     ...view("", "Rian’s Island", "Read the high road north from Tavernel. The island enlargements show the garden and the drop to the rocks. Below them, follow Aelis along Lake Dierne and see how the patrol turned back towards the skiff.",
-      excerpt + " The Penguin preview supplies the ride, the high road and the approach by sea. The charts have independent scales. The coast, relief, routes and unnamed stops are schematic. Breaks separate the panels, memories and gaps in the excerpts.",
+      excerpt + " The insets have independent scales. The coast, relief, routes and unnamed stops are schematic. Breaks mark a change of scale, a gap in time or an unknown course." + viaText,
       { chart: "land", climate: "none", night: true, cartouche: [196, 89], compass: [497, 596], panels: { x: [391, split] } }, routes, sources),
     anchors: { ...islandAnchors, north, pass, lussan, court, tavernel, crag, flock, descent, baude, shrine, coast, refuge,
-      miraval, vines, bendOfRoad, elms, archOfStone, hut, lakeBattle, firstOars, pines, skiff, swimmers, patrol, sailPast, about, lamp },
+      miraval, vines, bendOfRoad, elms, archOfStone, hut, lakeBattle, signal, isle, talair, firstOars, pines, skiff, swimmers, patrol, sailPast, about, lamp },
     places, scene: group(place(scene, 391, 20, { scale: .72 }), framing), passages,
     land: {
       coast: [[...beach, [split, 960], [391, 960]], [[split, 0], [1400, 0], ...foot.slice().reverse().map(onIsland)], mainland],

@@ -1,6 +1,6 @@
 {
   "title": "A Song for Arbonne",
-  "limits": "Paragraphs count the nonempty paragraphs after the chapter heading in the Bright Weavings extract, including fragments and verse. The Penguin preview supplies the ride, the high road and the approach by sea. The charts have independent scales. The coast, relief, routes and unnamed stops are schematic. Breaks separate the panels, memories and gaps in the excerpts.",
+  "limits": "Paragraphs count the nonempty paragraphs after the chapter heading in the Bright Weavings extract, including fragments and verse. The insets have independent scales. The coast, relief, routes and unnamed stops are schematic. Breaks mark a change of scale, a gap in time or an unknown course. The Penguin preview covers the opening. Later chapter references use unofficial English and Russian transcriptions. The 2005 Russian edition credits N. Ibragimova for the prose. Page numbers belong to the editions quoted in the essays.",
   "routes": [
     {
       "name": "Blaise and Luth",
@@ -330,7 +330,7 @@
     {
       "name": "Maritte and Roche",
       "time": "Chapter 1 · the interception",
-      "note": "The patrol passes the skiff and turns back. The lamp marks the end of the preview. Look up the shore for the later watch.",
+      "note": "The patrol turns back after hearing a sound. Follow the lamp into the water, then change scale to find the anchored sailboat below the watch.",
       "visits": [
         {
           "id": "patrol/watch",
@@ -360,9 +360,9 @@
           "id": "patrol/lamp",
           "place": "Lamp",
           "label": "Too many fishermen",
-          "locator": "Chapter 1 · Roche’s count",
-          "refs": [1, 6],
-          "note": "Maritte guides the craft. By the light of the lamp Roche can make out the nets and begins counting the men."
+          "locator": "Chapter 1 · Roche counts and Maritte interrupts",
+          "refs": [6, 1, 11],
+          "note": "Roche thinks he sees fishing gear. Maritte recognizes ropes in place of nets. The lamp goes out in the sea as the swimmers pull the priest overboard."
         },
         {
           "id": "patrol/boat",
@@ -375,7 +375,7 @@
       ],
       "stops": ["Patrol", "Dark sail", "Turning", "Lamp", "Sailboat"],
       "major": true,
-      "refs": [1, 5, 6, 0]
+      "refs": [1, 5, 6, 11, 0]
     },
     {
       "name": "Hirnan",
@@ -540,10 +540,10 @@
         {
           "id": "luth/battle",
           "place": "Battle",
-          "label": "The king falls",
-          "locator": "Allard · Luth’s arrow · Borowska-Szerszun, p. 175",
-          "refs": [8, 7],
-          "note": "Allard credits Luth with the shot that kills the king of Gorhaut. Borowska-Szerszun places the battle at the lake. The mark stands for the battle as a whole."
+          "label": "Above the valley",
+          "locator": "Chapters 18–19 · Luth’s tree · Allard on the arrow · Borowska-Szerszun, p. 175",
+          "refs": [14, 19, 8, 7],
+          "note": "Luth climbs the tree before the armies arrive. He fires after Urté comes down from the west and Ademar throws off his helmet. The mark locates the battle. The exact tree is unknown."
         }
       ],
       "stops": [
@@ -551,7 +551,241 @@
         "Battle"
       ],
       "major": true,
-      "refs": [0, 1, 10, 5, 8, 7]
+      "refs": [0, 1, 10, 5, 14, 19, 8, 7]
+    },
+    {
+      "name": "The landing",
+      "time": "Chapter 1 · from the patrol to the path",
+      "note": "Hirnan steers the captured patrol boat with Maffour following in the skiff. They need a place where the men can get back down the rocks with a prisoner.",
+      "visits": [
+        {
+          "id": "landing/lamp",
+          "place": "Lamp",
+          "label": "A warning interrupted",
+          "locator": "Chapter 1 · Roche leans forward",
+          "refs": [11],
+          "note": "The priest leans forward to look more closely at the skiff. A swimmer pulls him overboard. He manages a breath before a blow knocks him out."
+        },
+        {
+          "id": "landing/sail",
+          "place": "Sailboat",
+          "label": "Two craft under orders",
+          "locator": "Chapter 1 · the ropes on the patrol boat",
+          "refs": [11],
+          "note": "The swimmers bind Roche and Maritte. Blaise puts Maffour in command of the skiff and tells him to follow the captured vessel."
+        },
+        {
+          "id": "landing/rocks",
+          "place": "Rocks",
+          "label": "Room to climb",
+          "locator": "Chapter 1 · the narrow opening in the rocks",
+          "refs": [12],
+          "note": "Hirnan takes both boats into a small cove. He lowers the sail and sets the anchor. The rock face here is low enough for Maffour to climb unaided."
+        },
+        {
+          "id": "landing/knot",
+          "place": "Rope tree",
+          "label": "The first man up",
+          "locator": "Chapter 1 · Maffour at the pine",
+          "refs": [12],
+          "note": "Maffour takes a loop of rope over one shoulder. From the top he ties the rope to a pine and drops the free end to the others."
+        },
+        {
+          "id": "landing/plateau",
+          "place": "Plateau",
+          "label": "Two guards",
+          "locator": "Chapter 1 · the return of the boots and swords",
+          "refs": [12],
+          "note": "Hirnan and Blaise come up last. Luth looks relieved when Blaise tells him to stay here with Vanne. His partner tries to hide his disappointment."
+        },
+        {
+          "id": "landing/track",
+          "place": "Rough track",
+          "label": "A line of six",
+          "locator": "Chapter 1 · ¶1–4",
+          "refs": [0],
+          "note": "The men enter the wood under Hirnan’s guidance. He finds an eastward way through the undergrowth."
+        }
+      ],
+      "stops": ["Lamp", "Sailboat", "Rocks", "Rope tree", "Plateau", "Rough track"],
+      "major": true,
+      "refs": [11, 12, 0]
+    },
+    {
+      "name": "Blaise looks for Luth",
+      "time": "Chapter 1 · the return from the garden",
+      "note": "The party comes back with the poet. A look over the edge of the plateau sends Blaise back into the wood.",
+      "visits": [
+        {
+          "id": "search/rim",
+          "place": "Plateau",
+          "label": "The missing sail",
+          "locator": "Chapter 1 · a look over the edge",
+          "refs": [13],
+          "note": "The rope is still there but the patrol boat has gone. Vanne is lying in the skiff. Maffour goes down and calls back that he is breathing."
+        },
+        {
+          "id": "search/trees",
+          "place": "Forest",
+          "label": "One man for another",
+          "locator": "Chapter 1 · the torch and the owl",
+          "refs": [13],
+          "note": "Blaise sends the others down with Evrard and searches alone. The High Priestess tells him Luth will remain to serve the goddess."
+        },
+        {
+          "id": "search/rope",
+          "place": "Rope tree",
+          "label": "Taking the rope",
+          "locator": "Chapter 1 · the retreat from the priestess",
+          "refs": [13],
+          "note": "Back in the moonlight, Blaise crosses the plateau and unties Maffour’s rope. He winds it around himself."
+        },
+        {
+          "id": "search/rocks",
+          "place": "Rocks",
+          "label": "The last descent",
+          "locator": "Chapter 1 · the skiff stands off",
+          "refs": [13],
+          "note": "Blaise climbs down the face of the rock. Before he has to swim the crew row in for him. He tells them the terms of the exchange and takes his oar beside Maffour."
+        }
+      ],
+      "stops": ["Plateau", "Forest", "Rope tree", "Rocks"],
+      "major": true,
+      "refs": [13]
+    },
+    {
+      "name": "Rinette’s two homes",
+      "time": "Chapter 19 · Ariane’s account and the garden",
+      "note": "Follow Aelis’s daughter from Miraval to the sanctuary in the lake. Years pass before her future changes again, within sight of the isle.",
+      "visits": [
+        {
+          "id": "child/castle",
+          "place": "Miraval",
+          "label": "The postern",
+          "locator": "Chapter 19 · the back stair",
+          "refs": [15],
+          "note": "Keeping the newborn under her cloak, Ariane passes down the stair and through the small gate without meeting anyone."
+        },
+        {
+          "id": "child/vines",
+          "place": "Vineyards",
+          "label": "A ride east",
+          "locator": "Chapter 19 · Ariane’s recurring dream",
+          "refs": [15],
+          "note": "Ariane remembers the vines taking shape around her in flashes of lightning. The memory returns for years whenever thunder breaks."
+        },
+        {
+          "id": "child/fire",
+          "place": "Signal hut",
+          "label": "Dry kindling",
+          "locator": "Chapter 19 · the mound above the strand",
+          "refs": [15],
+          "note": "She waits with the child until the storm passes. A flare on the mound brings a small boat from the isle. The exact position of the hut along this shore is uncertain."
+        },
+        {
+          "id": "child/isle",
+          "place": "Rian’s isle",
+          "label": "A white sail",
+          "locator": "Chapter 19 · the crossing under the blue moon",
+          "refs": [15],
+          "note": "Two priestesses receive the child as a peasant girl’s unwanted baby. Ariane watches from the shore as the priestesses carry her back to their sanctuary."
+        },
+        {
+          "id": "child/talair",
+          "place": "Talair",
+          "label": "Outside the warm rooms",
+          "locator": "Chapter 19 · Rinette’s first evening at the castle",
+          "refs": [16],
+          "note": "After the battle Ariane tells Rinette who she is. Rinette leaves her owl on the isle. Still in her robes, she asks to walk alone in her father’s walled garden."
+        }
+      ],
+      "stops": ["Miraval", "Vineyards", "Signal hut", "Rian’s isle", "Talair"],
+      "major": true,
+      "refs": [15, 16]
+    },
+    {
+      "name": "Following Bertran",
+      "time": "Chapter 19 · the road from the battlefield",
+      "note": "Blaise follows a single horse towards the forest. The ride takes him back into the landscape of the prologue.",
+      "visits": [
+        {
+          "id": "tracks/field",
+          "place": "Battle",
+          "label": "The fires behind him",
+          "locator": "Chapter 19 · leaving the field",
+          "refs": [17],
+          "note": "As the men light fires among the wounded, Blaise rides west towards the setting sun. The course past Talair is schematic."
+        },
+        {
+          "id": "tracks/elms",
+          "place": "Elm avenue",
+          "label": "One horse",
+          "locator": "Chapter 19 · the tracks among the elms",
+          "refs": [17],
+          "note": "He stops to look back. A fresh trail shows him that he has been taking the same road as Bertran."
+        },
+        {
+          "id": "tracks/arch",
+          "place": "The arch",
+          "label": "A moment in shadow",
+          "locator": "Chapter 19 · the chill under the stone",
+          "refs": [17],
+          "note": "Under the arch he thinks of his dead brother and father. His thoughts turn from the son he probably has to the history of Aelis and the two dukes."
+        },
+        {
+          "id": "tracks/hut",
+          "place": "The cottage",
+          "label": "A shared flask",
+          "locator": "Chapter 19 · the horse outside the hut",
+          "refs": [17],
+          "note": "Past bare vines the forest comes into view. A familiar horse is tethered by the cottage. Bertran is sitting in the doorway of the place where his children were conceived."
+        }
+      ],
+      "stops": ["Battle", "Elm avenue", "The arch", "The cottage"],
+      "major": true,
+      "refs": [17]
+    },
+    {
+      "name": "Lisseut at dusk",
+      "time": "Chapter 19 · after the meeting in the cottage",
+      "note": "Follow the waiting singer back towards the lights of Talair. The lake road stands for the stretch of shore where she begins to compose.",
+      "visits": [
+        {
+          "id": "music/arch",
+          "place": "The arch",
+          "label": "Out of sight",
+          "locator": "Chapter 19 · the figures cut in the stone",
+          "refs": [18],
+          "note": "In the dark Lisseut can no longer see the prisoners carved on the arch. For a while even this place seems peaceful."
+        },
+        {
+          "id": "music/elms",
+          "place": "Elm avenue",
+          "label": "Shelter from the wind",
+          "locator": "Chapter 19 · the empty path",
+          "refs": [18],
+          "note": "She has let Blaise ride away. Only the sound of another horse passing to the south persuades her to leave the trees."
+        },
+        {
+          "id": "music/lake",
+          "place": "Lake road",
+          "label": "A new melody",
+          "locator": "Chapter 19 · the starlit shore",
+          "refs": [18],
+          "note": "As she rides beside the water she begins thinking of a tune. She knows the work of the leading troubadours. This song belongs to none of them."
+        },
+        {
+          "id": "music/lights",
+          "place": "Talair",
+          "label": "The lights ahead",
+          "locator": "Chapter 19 · the return towards the castle",
+          "refs": [18],
+          "note": "Shelter and friends lie ahead of her. The scene ends with the words and music taking shape as she rides. It leaves her arrival offstage."
+        }
+      ],
+      "stops": ["The arch", "Elm avenue", "Lake road", "Talair"],
+      "major": true,
+      "refs": [18]
     }
   ],
   "sources": [
@@ -565,6 +799,15 @@
     "https://brightweavings.com/wp-content/uploads/2019/07/Faire_Ladies_Re-Imagined_Female_Characte.pdf",
     "https://brightweavings.com/legislatorsarbonne/",
     "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Prologue · the road of the Ancients beside the Arbonne River",
-    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Chapter 1 · the western pines, the northern beaches and the rocky landing"
+    "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Chapter 1 · the western pines, the northern beaches and the rocky landing",
+    "Гай Гэвриел Кей, Песнь для Арбонны (2005), trans. N. Ibragimova, chapter 1 · Maritte spots the ropes and Roche loses his lamp",
+    "Гай Гэвриел Кей, Песнь для Арбонны (2005), trans. N. Ibragimova, chapter 1 · Hirnan takes both craft into the cove and Maffour climbs",
+    "Гай Гэвриел Кей, Песнь для Арбонны (2005), trans. N. Ibragimova, chapter 1 · the missing sailboat and Beatritz’s terms for Luth",
+    "Guy Gavriel Kay, A Song for Arbonne (1992), chapter 19 · the High Priestess’s instructions and the shot recalled on the road",
+    "Guy Gavriel Kay, A Song for Arbonne (1992), chapter 19 · Ariane’s account of the second birth and the signal by the lake",
+    "Guy Gavriel Kay, A Song for Arbonne (1992), chapter 19 · Rinette’s two inheritances and Signe’s arrival in the garden",
+    "Guy Gavriel Kay, A Song for Arbonne (1992), chapter 19 · the ride under the arch and Bertran’s question in the doorway",
+    "Guy Gavriel Kay, A Song for Arbonne (1992), chapter 19 · Lisseut waits by the road and rides back along Lake Dierne",
+    "Guy Gavriel Kay, A Song for Arbonne (1992), chapter 18 · Urté’s charge, the king’s death and Thierry’s horns"
   ]
 }

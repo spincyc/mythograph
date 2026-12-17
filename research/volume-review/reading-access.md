@@ -153,11 +153,15 @@ The [publisher excerpt](https://www.penguinrandomhouseretail.com/book/?isbn=9780
 
 ### A Song for Arbonne
 
-The [Penguin preview](https://www.everand.com/book/769144660/A-Song-for-Arbonne) and the [authorized extract](https://brightweavings.com/arbonne-2/) establish the prologue, the interception, and the watch. Later locators identify passages quoted by the critics, including [Borowska-Szerszun](https://brightweavings.com/wp-content/uploads/2019/07/Faire_Ladies_Re-Imagined_Female_Characte.pdf) and [Walsh](https://dspace.library.uvic.ca/server/api/core/bitstreams/e940bac7-3960-43b1-b98f-7d89d379698d/content). The chronology and patrol routes retain the breaks between those passages.
+The [Penguin preview](https://www.everand.com/book/769144660/A-Song-for-Arbonne) and the [authorized extract](https://brightweavings.com/arbonne-2/) establish the prologue, the interception and the watch. An unofficial transcription of the [Russian translation](https://booknews.rusf.net/booknews/02_04_05.htm) covers the framing lives and chapters 1–19. Chapter 1 connects the patrol to the woodland scene. Maritte sees the ropes, Roche loses the lamp and Maffour secures the rope to a pine.
+
+English transcription passages cover chapters 17–19 and the closing biography. The accounts of the battle, the twins and Luth’s song can be compared across both languages. Cadar’s surname at the arch in chapter 19 differs between the texts. Without independently collated copies, the variant cannot be assigned to a printing. Neither proposed marriage is confirmed.
 
 ### The Lions of Al-Rassan
 
-The [HarperVoyager preview](https://litres.com/book/guy-gavriel-kay/the-lions-of-al-rassan-39798569/read/) includes the cast, prologue and Chapters 1–6. The [separate ranch extract](https://brightweavings.com/lions-2/) supplies the paragraph numbers on Garcia’s ride. Later locators distinguish passages quoted in the discussions by [Taylor](https://brightweavings.com/denalions/), [Rettino](https://brightweavings.com/fantasies-of-history-guy-gavriel-kays-synthesis-of-the-historical-fantasy-novel/) and [Kleander](https://brightweavings.com/presentreality/) from the earlier continuous reading. The map covers the opening campaigns and the ranch. Later campaigns need a continuous primary reading.
+The [HarperVoyager preview](https://litres.com/book/guy-gavriel-kay/the-lions-of-al-rassan-39798569/read/) includes the cast, prologue and chapters 1–6. The [separate ranch extract](https://brightweavings.com/lions-2/) supplies the paragraph numbers on Garcia’s ride. A continuous unofficial Russian transcription covers chapters 7–18 and the epilogue. Selected English passages corroborate the later campaigns and the ending. The Russian text lacks a translator credit and the English listing gives an invalid ISBN. The readings use chapter and episode locators because neither transcription can be tied securely to a particular printing.
+
+The later routes include the escape from Fezana in chapter 15, the second attack on Orvilla in 16 and the siege of Ragosa in 18. The epilogue distributes three glasses around a courtyard. The volume plate retains [Taylor’s description](https://brightweavings.com/denalions/) of a garden as her reading. Separate locators identify the editions discussed by [Rettino](https://brightweavings.com/fantasies-of-history-guy-gavriel-kays-synthesis-of-the-historical-fantasy-novel/) and [Kleander](https://brightweavings.com/presentreality/).
 
 ### Written on the Dark
 
@@ -201,7 +205,6 @@ The depth audit reads this table. Keep each entry until a primary reading suppor
 | --- | --- |
 | `a-brightness-long-ago`, `a-brightness-long-ago-timeline` | After the school garden through the rescue, race and later rivalry |
 | `all-the-seas-of-the-world`, `all-the-seas-of-the-world-timeline` | The rest of Chapter III through Chapter XVI |
-| `the-lions-of-al-rassan` | Campaigns after the ruling in Chapter 6 |
 | `low-town`, `low-town-timeline` | After Chapter 1, block 35 |
 | `low-town-locket`, `low-town-locket-kin`, `low-town-locket-timeline` | After Chapter 3, paragraph 35 of Tomorrow, the Killing |
 | `low-town-tin-rooms`, `low-town-tin-kin`, `low-town-tin-timeline` | After Chapter 4, paragraph 62 of She Who Waits |

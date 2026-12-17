@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 101 | 658 | 271 | 231 | 156 | 253 | 189 |
+| Current inventory | 759 | 107 | 652 | 268 | 228 | 156 | 253 | 189 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 420 | 21 | 31 | 1 | 46 | 23 |
+| Current inventory | 420 | 21 | 31 | 1 | 41 | 22 |
 
 ## Family medians
 
@@ -29,7 +29,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 10 | 54 | 0 | 0 | 9 | 9 |
+| land | Current inventory | 172 | 10 | 59 | 0 | 0 | 9 | 9 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
@@ -61,10 +61,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `a-brightness-long-ago-kin` | 0 → 5 | 0 → 32 | 0 | 0 | 0 | 1 → 7 | 0 | 0 | 0 | P0 |
 | `a-brightness-long-ago-stairs` | 0 | 0 | 0 | 48 → 54 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
 | `a-brightness-long-ago-timeline` | 1 → 5 | 13 → 74 | 13 → 36 | 0 | 0 | 1 → 7 | 0 | 0 | 0 | P0 |
-| `a-song-for-arbonne` | 2 → 8 | 13 → 54 | 0 | 0 | 3 → 10 | 1 → 11 | 10 → 36 | 373 → 390 | 0 | Pass |
-| `a-song-for-arbonne-kin` | 0 → 5 | 0 → 27 | 0 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | P0 |
-| `a-song-for-arbonne-score` | 0 | 0 | 0 | 47 → 54 | 0 | 2 → 6 | 0 | 0 | 0 | P1 |
-| `a-song-for-arbonne-timeline` | 1 → 7 | 15 → 70 | 15 → 56 | 0 | 0 | 1 → 24 | 0 | 0 | 0 | P0 |
+| `a-song-for-arbonne` | 2 → 13 | 13 → 77 | 0 | 0 | 3 → 10 | 1 → 20 | 10 → 43 | 373 → 390 | 0 | Pass |
+| `a-song-for-arbonne-kin` | 0 → 7 | 0 → 44 | 0 | 0 | 0 | 1 → 23 | 0 | 0 | 0 | Pass |
+| `a-song-for-arbonne-score` | 0 | 0 | 0 | 47 → 66 | 0 | 2 → 11 | 0 | 0 | 0 | Pass |
+| `a-song-for-arbonne-timeline` | 1 → 9 | 15 → 107 | 15 → 85 | 0 | 0 | 1 → 47 | 0 | 0 | 0 | Pass |
 | `all-the-seas-of-the-world` | 4 → 10 | 10 → 46 | 0 | 0 | 8 | 1 → 10 | 6 → 30 | 260 → 373 | 0 | P1 |
 | `all-the-seas-of-the-world-kin` | 0 → 4 | 0 → 22 | 0 | 0 | 0 | 1 → 11 | 0 | 0 | 0 | Pass |
 | `all-the-seas-of-the-world-timeline` | 1 → 5 | 11 → 46 | 11 → 36 | 0 | 0 | 1 → 11 | 0 | 0 | 0 | P0 |
@@ -124,10 +124,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `river-of-stars-kin` | 2 → 14 | 5 → 80 | 0 | 0 | 0 | 2 → 8 | 0 | 0 | 0 | Pass |
 | `river-of-stars-road` | 1 → 16 | 5 → 89 | 0 | 0 | 1 → 11 | 1 → 6 | 4 → 66 | 288 → 385 | 0 | Pass |
 | `river-of-stars-timeline` | 4 → 7 | 15 → 107 | 15 → 107 | 0 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
-| `the-lions-of-al-rassan` | 1 → 9 | 5 → 48 | 0 | 0 | 3 → 6 | 1 → 8 | 4 → 39 | 122 → 130 | 0 | P1 |
-| `the-lions-of-al-rassan-kin` | 0 → 5 | 0 → 28 | 0 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | P1 |
+| `the-lions-of-al-rassan` | 1 → 14 | 5 → 80 | 0 | 0 | 3 → 6 | 1 → 14 | 4 → 65 | 122 → 136 | 0 | Pass |
+| `the-lions-of-al-rassan-kin` | 0 → 9 | 0 → 52 | 0 | 0 | 0 | 1 → 20 | 0 | 0 | 0 | Pass |
 | `the-lions-of-al-rassan-testimony` | 0 | 0 | 0 | 29 → 55 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
-| `the-lions-of-al-rassan-timeline` | 1 → 6 | 13 → 65 | 13 → 53 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | P0 |
+| `the-lions-of-al-rassan-timeline` | 1 → 13 | 13 → 133 | 13 → 95 | 0 | 0 | 1 → 25 | 0 | 0 | 0 | Pass |
 | `theban-plays` | 0 | 0 | 0 | 92 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
 | `theban-plays-kin` | 0 → 7 | 0 → 45 | 0 | 0 | 0 | 1 → 9 | 0 | 0 | 0 | Pass |
 | `theban-plays-land` | 5 → 20 | 13 → 72 | 0 | 0 | 0 | 1 → 15 | 8 → 44 | 217 → 320 | 0 | Pass |

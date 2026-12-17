@@ -1,6 +1,6 @@
 {
   "chart": "genealogy",
-  "note": "Sancho leaves three crowns. The new king of Valledo changes constables. Follow the consequences down to the bow on the ranch wall. In Orvilla another family had already lost both parents. At right the survival of a king’s fourth child changes the future of a physician’s daughter. Curved bonds mark encounters and service. The union at Cartada shows only the maternity established by the birth scene.",
+  "note": "Sancho leaves three crowns. The new king of Valledo changes constables. Follow the consequences down to the bow on the ranch wall. In Orvilla another family had already lost both parents. At right the survival of a king’s fourth child changes the future of a physician’s daughter. Curved bonds mark encounters and service. Zabira’s sons are fostered in Ragosa. The youngest Rodrigo takes his grandfather’s name.",
   "sources": [
     "https://brightweavings.com/lions-2/",
     "https://litres.com/book/guy-gavriel-kay/the-lions-of-al-rassan-39798569/read/",
@@ -13,7 +13,15 @@
     "Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 5, Diego’s warning in the stable and Fernan’s deployment outside the ranch",
     "Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 6, Ramiro’s hearing in the hunting wood and Ines’s recollection of the partition",
     "https://brightweavings.com/denalions/",
-    "https://brightweavings.com/fantasies-of-history-guy-gavriel-kays-synthesis-of-the-historical-fantasy-novel/"
+    "https://brightweavings.com/fantasies-of-history-guy-gavriel-kays-synthesis-of-the-historical-fantasy-novel/",
+    "Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 7, the recital at Cartada, the order of banishment and Zabira’s two sons",
+    "Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 9, Hazem’s appeal to Yazir and the cleric’s audience at Esteren",
+    "Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 11, the abduction of the physician and the boys watching the shadows",
+    "Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 14, the king’s visit, the attack at the barracks and the cost of Carnival",
+    "Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 16, the boys with the army, the baggage train, the night raid and Ishak’s operation",
+    "Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 17, Ramiro’s account, the proposals by the river and the two riders at dawn",
+    "Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 18, the siege of Ragosa, the crossing, the three cities and the duel near Silvenes",
+    "Guy Gavriel Kay, The Lions of Al-Rassan (1995), Epilogue, the ship in Sorenica, Miranda’s letter and the evening in the courtyard"
   ],
   "cartouche": [700, 43],
   "houses": [
@@ -79,7 +87,7 @@
       "id": "miranda",
       "name": "Miranda",
       "epithet": "On the wall",
-      "at": [359, 593],
+      "at": [359, 572],
       "generation": 0,
       "house": "belmonte",
       "size": 16,
@@ -95,7 +103,7 @@
       "id": "rodrigo",
       "name": "Rodrigo Belmonte",
       "epithet": "Absent from the ranch",
-      "at": [578, 593],
+      "at": [578, 572],
       "generation": 0,
       "house": "belmonte",
       "size": 15,
@@ -111,11 +119,11 @@
       "id": "fernan",
       "name": "Fernan",
       "epithet": "Identifies Garcia",
-      "at": [359, 755],
+      "at": [305, 687],
       "generation": 1,
       "house": "belmonte",
       "size": 15,
-      "w": 140,
+      "w": 124,
       "h": 60,
       "major": false,
       "solid": false,
@@ -127,11 +135,11 @@
       "id": "diego",
       "name": "Diego",
       "epithet": "Gives the warning",
-      "at": [578, 755],
+      "at": [451, 687],
       "generation": 1,
       "house": "belmonte",
       "size": 15,
-      "w": 140,
+      "w": 129,
       "h": 60,
       "major": false,
       "solid": false,
@@ -140,10 +148,42 @@
       "refs": [0, 8]
     },
     {
+      "id": "wife",
+      "name": "Diego’s wife",
+      "epithet": "Mother of Rodrigo",
+      "at": [605, 687],
+      "generation": 1,
+      "house": "belmonte",
+      "size": 15,
+      "w": 130,
+      "h": 60,
+      "major": false,
+      "solid": false,
+      "locator": "Epilogue · news from Miranda",
+      "note": "Miranda assures Alvar and Jehane that her daughter-in-law is well after the birth. The letter does not give the mother’s name.",
+      "refs": [19]
+    },
+    {
+      "id": "grandson",
+      "name": "Rodrigo",
+      "epithet": "Miranda’s grandson",
+      "at": [528, 839],
+      "generation": 2,
+      "house": "belmonte",
+      "size": 15,
+      "w": 175,
+      "h": 60,
+      "major": false,
+      "solid": false,
+      "locator": "Epilogue · Miranda’s first grandchild",
+      "note": "Diego’s son bears his grandfather’s name. In the same letter, Miranda tells of moving the elder Rodrigo’s bones from the ranch to the royal chapel in Esteren.",
+      "refs": [19]
+    },
+    {
       "id": "fruela",
       "name": "Fruela",
       "epithet": "Queen of Jaloña",
-      "at": [119, 144],
+      "at": [119, 129],
       "generation": -1,
       "house": "jalona",
       "size": 15,
@@ -159,7 +199,7 @@
       "id": "bermudo",
       "name": "Bermudo",
       "epithet": "Sancho’s brother",
-      "at": [286, 144],
+      "at": [286, 129],
       "generation": -1,
       "house": "jalona",
       "size": 15,
@@ -170,6 +210,22 @@
       "locator": "Principal Characters · Esperaña · Chapter 6, Ines recalls Sancho’s will",
       "note": "Sancho’s brother takes Jaloña when Ramiro goes west. As king he is the uncle against whom the two brothers must reckon.",
       "refs": [2, 9]
+    },
+    {
+      "id": "benedo",
+      "name": "Benedo",
+      "epithet": "King after Bermudo",
+      "at": [202, 208],
+      "generation": 0,
+      "house": "jalona",
+      "size": 15,
+      "w": 140,
+      "h": 60,
+      "major": false,
+      "solid": false,
+      "locator": "Chapter 18 · Fruela’s army at Ragosa",
+      "note": "The eldest son takes command with his mother when the king fails to return. The queen and the new king differ over the threat to his father’s body.",
+      "refs": [18]
     },
     {
       "id": "sancho",
@@ -207,7 +263,7 @@
       "id": "bearte",
       "name": "Bearte",
       "epithet": "Queen of Ruenda",
-      "at": [119, 256],
+      "at": [119, 278],
       "generation": 0,
       "house": "sancho",
       "size": 15,
@@ -223,7 +279,7 @@
       "id": "sanchez",
       "name": "Sanchez",
       "epithet": "Ruenda",
-      "at": [286, 256],
+      "at": [286, 278],
       "generation": 0,
       "house": "sancho",
       "size": 15,
@@ -239,7 +295,7 @@
       "id": "raimundo",
       "name": "Raimundo",
       "epithet": "Late king of Valledo",
-      "at": [452, 256],
+      "at": [452, 278],
       "generation": 0,
       "house": "sancho",
       "size": 15,
@@ -255,7 +311,7 @@
       "id": "ramiro",
       "name": "Ramiro",
       "epithet": "Jaloña to Valledo",
-      "at": [620, 256],
+      "at": [620, 278],
       "generation": 0,
       "house": "sancho",
       "size": 16,
@@ -271,7 +327,7 @@
       "id": "ines",
       "name": "Ines",
       "epithet": "Queen of Valledo",
-      "at": [790, 256],
+      "at": [790, 278],
       "generation": 0,
       "house": "ferrieres",
       "size": 15,
@@ -392,9 +448,9 @@
       "h": 60,
       "major": false,
       "solid": false,
-      "locator": "Chapter 3 · the interrupted birth at Cartada",
-      "note": "The king’s courtesan survives the operation, resumes her music and returns to his company. The diagram gives her only the child whose birth the scene identifies.",
-      "refs": [2, 6]
+      "locator": "Chapters 3 and 7 · the operation and the conversation before dawn",
+      "note": "The king’s courtesan survives the birth of the fourth son and returns to her music. She sends both her boys to Badir before their father dies. The elder was a possible rival to the heir.",
+      "refs": [2, 6, 12]
     },
     {
       "id": "prince",
@@ -424,9 +480,9 @@
       "h": 60,
       "major": false,
       "solid": false,
-      "locator": "Principal Characters · Cartada",
-      "note": "Kay places Hazem after the namesake heir. The two difficult births Jehane recalls are of still younger brothers.",
-      "refs": [2]
+      "locator": "Principal Characters · Cartada · Chapters 9 and 18, the stay with Yazir and the pardons",
+      "note": "The second son appeals to the Muwardis, who hold him through the winter. He succeeds his elder brother when Yazir intervenes.",
+      "refs": [2, 13, 18]
     },
     {
       "id": "third",
@@ -440,9 +496,9 @@
       "h": 60,
       "major": false,
       "solid": false,
-      "locator": "Chapter 1 · the gift from Lonza",
-      "note": "Ishak directs the midwives from behind a screen. Almalik commissions the flask that will pass from the doctor to his daughter.",
-      "refs": [4]
+      "locator": "Chapters 1 and 7 · the gift from Lonza and the question of succession",
+      "note": "Ishak directs the midwives from behind a screen. The reward for saving Zabira’s elder son will pass from the doctor to his daughter. The boy is still too young to succeed when his father dies.",
+      "refs": [4, 12]
     },
     {
       "id": "fourth",
@@ -456,15 +512,15 @@
       "h": 60,
       "major": false,
       "solid": false,
-      "locator": "Chapter 3 · the operation in Cartada",
-      "note": "Four years before Jehane’s visit to her father’s room, Ishak saves mother and son. The screen that protected him at the earlier delivery is no longer an option.",
-      "refs": [6]
+      "locator": "Chapters 3 and 11 · the operation and the boy in Ragosa",
+      "note": "Ishak saves mother and child four years before Jehane’s visit to his room. No screen shields him now. In Ragosa it is his daughter who hears the small boy ask if the men have gone.",
+      "refs": [6, 14]
     },
     {
       "id": "ishak",
       "name": "Ishak",
       "epithet": "Physician and teacher",
-      "at": [1028, 693],
+      "at": [1028, 671],
       "generation": -1,
       "house": "fezana",
       "size": 15,
@@ -472,15 +528,15 @@
       "h": 60,
       "major": false,
       "solid": false,
-      "locator": "Chapter 1 · market lessons · Chapter 3, the upstairs room",
-      "note": "His daughter inherits both the flask and his place by the fountain. Even after Almalik takes his sight and speech, Jehane finds herself arguing with the lessons he taught her.",
-      "refs": [4, 6]
+      "locator": "Chapters 1, 3 and 17 · market lessons, the upstairs room and Ramiro’s promise",
+      "note": "Jehane inherits the flask and her father’s place by the fountain. Even after his blinding she argues with his lessons. Ishak’s writings help save the queen of Valledo, earning the king’s protection for his family.",
+      "refs": [4, 6, 17]
     },
     {
       "id": "eliane",
       "name": "Eliane bet Danel",
       "epithet": "Mother of Jehane",
-      "at": [1254, 693],
+      "at": [1254, 671],
       "generation": -1,
       "house": "fezana",
       "size": 15,
@@ -488,15 +544,15 @@
       "h": 60,
       "major": false,
       "solid": false,
-      "locator": "Chapter 3 · the patient in hiding",
-      "note": "Eliane married Ishak at twenty. She prepares his remedies, opens the family home to her daughter’s patient and finds no reason to prevent Jehane leaving that night.",
-      "refs": [2, 6]
+      "locator": "Chapters 3 and 16 · the patient in hiding and the wounded boy",
+      "note": "Eliane married Ishak at twenty. She prepares his remedies and opens the house to her daughter’s patient. In Orvilla she interprets her husband’s directions as the two physicians work on Diego.",
+      "refs": [2, 6, 16]
     },
     {
       "id": "jehane",
       "name": "Jehane bet Ishak",
       "epithet": "Physician of Fezana",
-      "at": [1140, 813],
+      "at": [1042, 762],
       "generation": 0,
       "house": "fezana",
       "size": 16,
@@ -512,7 +568,7 @@
       "id": "ammar",
       "name": "Ammar",
       "epithet": "Guardian of the heir",
-      "at": [815, 693],
+      "at": [815, 762],
       "generation": 0,
       "house": "cartada",
       "size": 16,
@@ -528,7 +584,7 @@
       "id": "velaz",
       "name": "Velaz",
       "epithet": "The physician’s aide",
-      "at": [815, 813],
+      "at": [1277, 762],
       "generation": 0,
       "house": "fezana",
       "size": 15,
@@ -536,9 +592,26 @@
       "h": 60,
       "major": false,
       "solid": false,
-      "locator": "Chapter 3 · the argument on the way home",
-      "note": "Freed from slavery, Velaz chose to stay with the family. The man who travelled with Ishak now tries to dissuade Jehane from risking her life for Husari.",
-      "refs": [6]
+      "locator": "Chapters 3 and 14 · the way home and the vigil after the attack",
+      "note": "Freed from slavery, Velaz chose to stay with the family. He served father and daughter. He took Ishak’s name on adopting the Kindath faith.",
+      "refs": [6, 15]
+    },
+    {
+      "id": "children",
+      "name": "Their children",
+      "epithet": "Sorenica",
+      "at": [929, 852],
+      "generation": 1,
+      "house": "fezana",
+      "size": 15,
+      "w": 162,
+      "h": 60,
+      "major": false,
+      "solid": false,
+      "locator": "Epilogue · after dinner",
+      "note": "The children of Ammar and Jehane join the celebration at Alvar’s house. Late that evening their parents take them home nearby. The passage does not give their names.",
+      "refs": [19],
+      "kind": "lineage"
     }
   ],
   "edges": [
@@ -616,19 +689,13 @@
       "from": "almalik",
       "to": "prince",
       "kind": "parent",
-      "note": "Principal Characters · Cartada · Chapter 1, the family flask · The king’s first three sons appear by name or birth order."
+      "note": "Principal Characters · Cartada · Chapter 7 distinguishes the two elder princes from Zabira’s sons."
     },
     {
       "from": "almalik",
       "to": "hazem",
       "kind": "parent",
-      "note": "Principal Characters · Cartada · Chapter 1, the family flask · The king’s first three sons appear by name or birth order."
-    },
-    {
-      "from": "almalik",
-      "to": "third",
-      "kind": "parent",
-      "note": "Principal Characters · Cartada · Chapter 1, the family flask · The king’s first three sons appear by name or birth order."
+      "note": "Principal Characters · Cartada · Chapter 7 distinguishes the two elder princes from Zabira’s sons."
     },
     {
       "from": "ammar",
@@ -640,7 +707,7 @@
       "from": "velaz",
       "to": "jehane",
       "kind": "bond",
-      "label": "Assists her",
+      "label": "Aide",
       "pinLabel": true,
       "note": "Chapter 1 · the market · Chapter 3 · Velaz works beside two generations of physicians."
     },
@@ -663,13 +730,19 @@
       "label": "Wed",
       "pinLabel": true,
       "weight": 3,
-      "busY": 681
+      "busY": 629
+    },
+    {
+      "partners": ["diego", "wife"],
+      "children": ["grandson"],
+      "kind": "marriage",
+      "note": "Epilogue · Miranda’s letter from Esperaña names the child born to Diego and his wife."
     },
     {
       "partners": ["bermudo", "fruela"],
-      "children": [],
+      "children": ["benedo"],
       "kind": "marriage",
-      "note": "Principal Characters · The royal pair of Jaloña."
+      "note": "Principal Characters · The royal pair of Jaloña. Chapter 18 identifies their eldest son at Ragosa."
     },
     {
       "partners": ["sanchez", "bearte"],
@@ -691,9 +764,9 @@
     },
     {
       "partners": ["almalik", "zabira"],
-      "children": ["fourth"],
+      "children": ["third", "fourth"],
       "kind": "liaison",
-      "note": "Chapter 3 · Zabira bears the king’s fourth son. The court list describes her as his courtesan.",
+      "note": "Chapter 3 · Zabira bears the fourth son. Chapter 7 identifies her as mother of both younger princes.",
       "label": "Courtesan",
       "pinLabel": true,
       "at": [1135, 414],
@@ -704,6 +777,12 @@
       "children": ["jehane"],
       "kind": "marriage",
       "note": "Chapter 3 · Eliane recalls her marriage. Jehane pauses outside her father’s door."
+    },
+    {
+      "partners": ["ammar", "jehane"],
+      "children": ["children"],
+      "kind": "marriage",
+      "note": "Epilogue · Ammar joins his wife in the kitchen in Sorenica. They leave together with their children."
     }
   ],
   "vignettes": [
@@ -715,11 +794,11 @@
       "marks": [
         { "at": [155, 554], "text": "Who was to pay?", "size": 22, "italic": false },
         {
-          "path": "M62 661 L63 653 L65 645 L68 637 L73 629 L78 622 L85 616 L93 610 L102 605 L112 601 L122 597 L133 595 L144 593 L155 593 L166 593 L177 595 L188 597 L198 601 L208 605 L217 610 L225 616 L232 622 L237 629 L242 637 L245 645 L247 653 L248 661",
+          "path": "M77 661 L78 653 L79 645 L82 637 L86 629 L91 622 L97 616 L103 610 L111 605 L119 601 L127 597 L136 595 L146 593 L155 593 L164 593 L174 595 L183 597 L191 601 L199 605 L207 610 L213 616 L219 622 L224 629 L228 637 L231 645 L232 653 L233 661",
           "weight": 5,
           "stroke": "trim"
         },
-        { "path": "M62 661 L155 696 L248 661", "weight": 2, "stroke": "pen" },
+        { "path": "M77 661 L155 696 L233 661", "weight": 2, "stroke": "pen" },
         { "path": "M155 716 L155 580", "weight": 2, "stroke": "pen" },
         { "path": "M155 574 L148 591 L155 588 L162 591 L155 574", "weight": 2, "stroke": "pen", "fill": "pen" },
         { "path": "M155 679 L147 690 L147 710 L155 701", "weight": 1, "stroke": "pen", "fill": "trim" },
@@ -734,8 +813,8 @@
       "refs": [0],
       "note": "The sons answer in unison only after Fernan has spoken up about his father.",
       "marks": [
-        { "at": [359, 821], "text": "He questions the shot.", "size": 16, "italic": true },
-        { "at": [578, 821], "text": "Both obey their mother.", "size": 16, "italic": true }
+        { "at": [329, 759], "text": "He questions the shot.", "size": 16, "italic": true },
+        { "at": [329, 790], "text": "Both obey their mother.", "size": 16, "italic": true }
       ]
     }
   ],
@@ -747,7 +826,7 @@
       "left": 32,
       "right": 890,
       "top": 76,
-      "bottom": 310
+      "bottom": 321
     },
     {
       "id": "orvilla",
@@ -774,7 +853,7 @@
       "left": 32,
       "right": 685,
       "top": 516,
-      "bottom": 866
+      "bottom": 900
     },
     {
       "id": "cartada",
@@ -785,6 +864,6 @@
       "top": 329,
       "bottom": 587
     },
-    { "id": "fezana", "kind": "house", "label": "Fezana", "left": 702, "right": 1368, "top": 619, "bottom": 866 }
+    { "id": "fezana", "kind": "house", "label": "Fezana", "left": 702, "right": 1368, "top": 619, "bottom": 900 }
   ]
 }

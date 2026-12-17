@@ -29,6 +29,13 @@ test("Blaise hears the revisions and the flattery. Vanne receives no warning.", 
     assert.ok(hits.outcry.relatedIds.includes("hail"));
     assert.ok(!hits.prayer.relatedIds.includes("hail"));
     assert.ok(hits.coda.relatedIds.includes("arrow"));
+    assert.ok(hits.soft.relatedIds.includes("oath"));
+    assert.ok(hits.arrow.relatedIds.includes("soft"));
+    assert.ok(hits.lullaby.relatedIds.includes("call"));
+    assert.ok(hits.music.relatedIds.includes("lullaby"));
+    assert.ok(hits.anthem.relatedIds.includes("music"));
+    assert.match(score.geography.sources[hits.anthem.refs[0]], /closing vidan/);
+    assert.ok(!hits.music.relatedIds.includes("coda"));
     const sequence = score.geography.spec.filter(m => m.mark === "link" && ["clutch", "outcry", "hail"].includes(m.to));
     assert.equal(sequence.length, 3);
     assert.ok(sequence.every(m => m.arrow === "none" && m.tint === "gold"));
@@ -101,8 +108,9 @@ test("Luth remembers the murmur during his watch and tries to whistle before the
   assert.ok(events.forest.t < events.price.t && events.price.t < events.owl.t);
   assert.ok(events.cadar.t < events.kneel.t && events.kneel.t < events.battle.t);
   assert.ok(events.battle.t < events.arrow.t && events.arrow.t < events.road.t);
-  assert.equal(events.road.id, g.events.at(-1).id);
-  assert.equal(g.tracks.length, 5);
+  assert.equal(events.road.id, g.events.filter(row => row.narrativeRole !== "appendix").at(-1).id);
+  assert.deepEqual(g.events.slice(-3).map(row => row.id), ["road", "lament", "elegy"]);
+  assert.deepEqual(g.tracks.map(track => track.id), ["heirs", "song", "watch", "north", "singers", "blaise"]);
   assert.ok(g.links.some(link => link.from === "prayer" && link.to === "thanks"));
   for (const row of [...g.events, ...g.links]) {
     assert.deepEqual(row.books, [timeline.books[0].title]);
@@ -117,13 +125,33 @@ test("Luth remembers the murmur during his watch and tries to whistle before the
   }
 });
 
+test("The last chapters replay the birth and the kill before the closing life of Lisseut", () => {
+  const { events: ordered, sources } = timeline.geography;
+  assert.equal(ordered[0].id, "anselme");
+  assert.equal(events.shot.t, events.arrow.t);
+  assert.ok(events.arrow.order < events.shot.order && events.shot.order < events.road.order);
+  assert.ok(events.practice.t < events.help.t && events.help.t < events.hide.t && events.hide.t < events.battle.t);
+  for (const id of ["practice", "help", "hide", "shot", "trap", "son", "second-birth", "crossing"])
+    assert.equal(events[id].narrativeRole, "flashback");
+  assert.ok(events["second-birth"].t < events.release.t && events["second-birth"].order > events.release.order);
+  assert.ok(events.cadar.order < events.standard.order && events.renamed.order > events.dart.order);
+  assert.equal(events.renamed.t, events.battle.t);
+  assert.ok(events.council.order < events.trap.order && events.council.t > events.trap.t);
+  assert.ok(events.defer.order < events.own.order && events.own.order < events.lament.order);
+  for (const id of ["lament", "elegy"]) {
+    assert.equal(events[id].narrativeRole, "appendix");
+    assert.match(sources[events[id].refs[0]], /vidan/);
+  }
+});
+
 test("Webb distinguishes named fathers from sponsors and Rosala’s husband", () => {
   const { edges, unions, nodes, sources } = kin.geography;
   const ties = kind => edges.filter(e => e.kind === kind).map(e => [e.from, e.to]);
   assert.deepEqual(ties("liaison"), [["ariane", "blaise"]]);
   assert.deepEqual(ties("secret-parent"), [["bertran", "first"], ["bertran", "rinette"], ["blaise", "second"]]);
   assert.deepEqual(ties("parent"), [
-    ["bernart", "bertran"], ["aelis", "first"], ["aelis", "rinette"], ["rosala", "second"],
+    ["bernart", "bertran"], ["duke-cadar", "rosala"], ["duke-cadar", "fulk"],
+    ["aelis", "first"], ["aelis", "rinette"], ["rosala", "second"],
     ["galbert", "ranald"], ["galbert", "blaise"],
   ]);
   assert.deepEqual(ties("bond").filter(([, to]) => to === "second"), [["bertran", "second"], ["signe", "second"]]);
@@ -136,6 +164,16 @@ test("Webb distinguishes named fathers from sponsors and Rosala’s husband", ()
   assert.deepEqual(marriage("rinette").partners, ["rinette", "blaise"]);
   assert.match(marriage("rinette").label, /pledged/);
   assert.deepEqual(byId(nodes).second.aliases, ["Cadar"]);
+  assert.equal(byId(nodes)["duke-cadar"].house, "savaric");
+  assert.equal(byId(nodes).fulk.house, "savaric");
+  assert.ok(edges.some(e => e.kind === "kin" && e.from === "first" && e.to === "rinette"));
+  assert.ok(!unions.some(u => u.partners.includes("rosala") && u.partners.includes("bertran")));
+  assert.match(byId(nodes).first.note, /Urté says/);
+  assert.match(byId(nodes).second.note, /if Rosala agreed/);
+  const inheritance = kin.books[0].routes.find(r => r.name === "Cadar’s three houses");
+  assert.equal(inheritance.stops[0], "Cadar de Savaric");
+  assert.deepEqual(inheritance.stops.slice(-3), ["Bertran", "Rosala’s son", "Rinette"]);
+  assert.match(inheritance.visits.find(v => v.place === "Blaise").note, /Savaric.*Garsenc/);
   for (const id of ["first", "second"]) {
     const son = byId(nodes)[id];
     assert.match(sources[son.refs[0]], /webbarbonne/);
@@ -143,13 +181,25 @@ test("Webb distinguishes named fathers from sponsors and Rosala’s husband", ()
   }
 });
 
-test("The high road crosses the pass. The patrol and the landing keep their breaks between excerpts", () => {
+test("The high road crosses the pass. Panel and time changes keep the patrol and landing routes distinct", () => {
   const byName = new Map(island.books[0].routes.map(r => [r.name, r]));
   assert.deepEqual(byName.get("The road of the Ancients").stops,
     ["Tavernel", "Barbentain", "Lussan", "Mountain pass", "Gorhaut"]);
   assert.equal(byName.get("Aelis and her escort").stops.at(-1), "The cottage");
   assert.equal(byName.get("Luth the archer").stops.at(-1), "Battle");
-  for (const pair of [["Lamp", "Sailboat"], ["Swimmers", "Rough track"], ["Forest", "Battle"], ["The coast", "Island retreat"]]) {
+  assert.deepEqual(byName.get("The landing").stops,
+    ["Lamp", "Sailboat", "Rocks", "Rope tree", "Plateau", "Rough track"]);
+  assert.deepEqual(byName.get("Blaise looks for Luth").stops,
+    ["Plateau", "Forest", "Rope tree", "Rocks"]);
+  assert.deepEqual(byName.get("Rinette’s two homes").stops,
+    ["Miraval", "Vineyards", "Signal hut", "Rian’s isle", "Talair"]);
+  assert.deepEqual(byName.get("Following Bertran").stops,
+    ["Battle", "Elm avenue", "The arch", "The cottage"]);
+  const [lake] = island.land.lakes;
+  for (const place of ["Signal hut", "Talair"])
+    assert.ok(!contains(lake, ...island.places.settlements[place].slice(0, 2)));
+  assert.ok(contains(lake, ...island.places.settlements["Rian’s isle"].slice(0, 2)));
+  for (const pair of [["Lamp", "Sailboat"], ["Swimmers", "Rough track"], ["Forest", "Battle"], ["The coast", "Island retreat"], ["Rian’s isle", "Talair"]]) {
     const p = island.passages.find(p => p.from === pair[0] && p.to === pair[1]);
     assert.ok(p.break && p.directed && !p.via);
   }

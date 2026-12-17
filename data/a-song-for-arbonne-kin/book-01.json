@@ -1,6 +1,6 @@
 {
   "title": "A Song for Arbonne",
-  "limits": "Urté is Urte in Webb. The two reported fathers and the godparents follow her reading. Borowska-Szerszun supplies the twin’s identity and Walsh the promise of marriage. The prologue and the beginning of chapter 1 follow the Penguin preview. Later passages use the editions quoted in the named essays. Page numbers belong to those editions.",
+  "limits": "Urté is Urte in Webb. The boy’s death rests on Urté’s testimony. Walsh calls the match a pledge. Chapter 19 leaves both marriages under discussion. The Penguin preview covers the opening. Later chapter references use unofficial English and Russian transcriptions. The 2005 Russian edition credits N. Ibragimova for the prose. Page numbers belong to the editions quoted in the essays.",
   "routes": [
     {
       "name": "Guibor’s alliance",
@@ -101,20 +101,20 @@
           "id": "bernart/first",
           "place": "Aelis’s son",
           "label": "A disclosure",
-          "locator": "Janeen Webb · Bertran’s search · Borowska-Szerszun, p. 171",
-          "refs": [0, 2],
+          "locator": "Janeen Webb · Bertran’s search · Chapter 18 · Urté’s account",
+          "refs": [0, 17, 2],
           "note": "Aelis’s last words to her husband identify the boy’s father, according to Webb."
         },
         {
           "id": "bernart/urte",
           "place": "Urte",
           "label": "Leverage",
-          "locator": "Janeen Webb · Post-Romantic Romance · Bertran’s search",
-          "refs": [0],
+          "locator": "Chapter 18 · beside the wounded duke · Webb on the search",
+          "refs": [17, 0],
           "note": "Bertran has a reason to leave his rival alive as long as only Urté can answer his question about the boy."
         }
       ],
-      "refs": [1, 8, 7, 0, 4, 6, 2]
+      "refs": [1, 8, 7, 0, 4, 6, 17, 2]
     },
     {
       "name": "A son for Garsenc",
@@ -166,12 +166,12 @@
           "id": "galbert/second",
           "place": "Rosala’s son",
           "label": "The pledge",
-          "locator": "Janeen Webb · the heir to Garsenc · Kay, p. 369, quoted by Walsh",
-          "refs": [0, 11, 3],
+          "locator": "Janeen Webb · the heir to Garsenc · Chapters 10, 17 and 19 · Kay, p. 369, quoted by Walsh",
+          "refs": [0, 13, 15, 19, 11, 3],
           "note": "Cadar’s name enters Blaise’s own account of the obligations that go with a claim to the crown."
         }
       ],
-      "refs": [0, 10, 3, 5, 2, 8, 4, 11]
+      "refs": [0, 10, 3, 5, 2, 8, 4, 13, 15, 19, 11]
     },
     {
       "name": "The contested crown",
@@ -199,28 +199,182 @@
           "id": "ademar/blaise",
           "place": "Blaise",
           "label": "A counterclaim",
-          "locator": "Kay, pp. 322–23, 368–69, 447 · quoted by Walsh, pp. 57–64",
-          "refs": [10, 11, 12, 3],
+          "locator": "Chapters 18–19 · Galbert’s defence and the ride to the arch · Walsh, pp. 57–64",
+          "refs": [10, 11, 12, 3, 18, 19, 22],
           "note": "He challenges the king and his father by invoking an obligation to protect those under threat."
         },
         {
           "id": "ademar/second",
           "place": "Rosala’s son",
           "label": "The test case",
-          "locator": "Janeen Webb · the heir to Garsenc · Kay, p. 369, quoted by Walsh",
-          "refs": [0, 11, 3],
+          "locator": "Janeen Webb · the heir to Garsenc · Chapters 10, 17 and 19 · Kay, p. 369, quoted by Walsh",
+          "refs": [0, 13, 15, 19, 11, 3],
           "note": "The safety of Rosala and Cadar is already at stake when Blaise explains what a claim to the throne is worth."
         },
         {
           "id": "ademar/rinette",
           "place": "Rinette",
           "label": "The other inheritance",
-          "locator": "Borowska-Szerszun · Faire Ladies Re-Imagined, pp. 171, 175",
-          "refs": [2],
+          "locator": "Chapter 19 · Ariane’s account · Borowska-Szerszun, pp. 171, 175",
+          "refs": [20, 21, 2],
           "note": "Peace depends on recognition of a daughter of Aelis and Bertran. A union with Blaise would link the houses across the frontier."
         }
       ],
-      "refs": [4, 0, 10, 3, 11, 12, 2]
+      "refs": [4, 0, 10, 3, 11, 12, 18, 19, 22, 13, 15, 20, 21, 2]
+    },
+    {
+      "name": "Ariane’s oath",
+      "time": "Chapters 18–19 · two accounts of the same night",
+      "note": "Urté speaks as he lies dying. His death releases Ariane from her oath. Each knows the fate of one child.",
+      "stops": ["Urte", "Aelis’s son", "Aelis", "Ariane", "Rinette", "Bertran", "Beatritz", "Signe"],
+      "visits": [
+        {
+          "id": "urte/urte",
+          "place": "Urte",
+          "label": "A room by the fire",
+          "locator": "Chapter 18 · Urté describes the storm",
+          "refs": [17],
+          "note": "The duke says he carried the first child down to the women in the kitchen while he tried to decide what to do."
+        },
+        {
+          "id": "urte/first",
+          "place": "Aelis’s son",
+          "label": "The lost heir",
+          "locator": "Chapter 18 · the boy in the great hall",
+          "refs": [17],
+          "note": "Had the child been his, the duke says, he would have inherited Miraval and Barbentain. When Urté took him to the hall, the baby was already weak."
+        },
+        {
+          "id": "urte/aelis",
+          "place": "Aelis",
+          "label": "The second labour",
+          "locator": "Chapter 19 · Ariane recalls the bedchamber",
+          "refs": [20],
+          "note": "After her husband and the priestess leave the room, Aelis calls on her thirteen-year-old cousin for help. She has another child to deliver."
+        },
+        {
+          "id": "urte/ariane",
+          "place": "Ariane",
+          "label": "A limit to silence",
+          "locator": "Chapter 19 · the oath and the flight",
+          "refs": [20],
+          "note": "She promises to tell no one of the second birth while Urté lives. Fleeing down the back stair, she takes even the knowledge of the child’s sex away from Miraval."
+        },
+        {
+          "id": "urte/rinette",
+          "place": "Rinette",
+          "label": "A name from the sky",
+          "locator": "Chapter 19 · the priestesses’ boat",
+          "refs": [20],
+          "note": "Ariane passes the baby off as her own. She asks the priestesses to name the child for the blue crescent hanging over the lake."
+        },
+        {
+          "id": "urte/bertran",
+          "place": "Bertran",
+          "label": "Told second",
+          "locator": "Chapter 19 · the news reaches the cottage and Rinette remembers the offer",
+          "refs": [20, 21],
+          "note": "The duke has often seen the girl without noticing a resemblance. Ariane told Rinette first and promised to defend whatever choice she made."
+        },
+        {
+          "id": "urte/beatritz",
+          "place": "Beatritz",
+          "label": "An aunt after all",
+          "locator": "Chapter 19 · the garden at Talair",
+          "refs": [21],
+          "note": "In the castle garden Rinette begins sorting out her new relations. The High Priestess whose path she might have followed was her mother’s elder sister."
+        },
+        {
+          "id": "urte/signe",
+          "place": "Signe",
+          "label": "The first visitor",
+          "locator": "Chapter 19 · the garden torches",
+          "refs": [21],
+          "note": "Rinette wonders whether the king or her father will come. When she turns at a footstep it is the countess who stands before her, weeping."
+        }
+      ],
+      "refs": [17, 20, 21]
+    },
+    {
+      "name": "Cadar’s three houses",
+      "time": "Chapters 10–19 · from Savaric to Talair",
+      "note": "A name bestowed at birth, a second given at a death and an offer of a third inheritance trace the cost of choosing a side.",
+      "stops": ["Cadar de Savaric", "Fulk", "Galbert", "Ranald", "Rosala", "Blaise", "Bertran", "Rosala’s son", "Rinette"],
+      "visits": [
+        {
+          "id": "duke-cadar/duke-cadar",
+          "place": "Cadar de Savaric",
+          "label": "The northern duke",
+          "locator": "Chapters 10 and 15 · the naming and the muster",
+          "refs": [13, 14],
+          "note": "His death at Iersen Bridge is still a living memory among the men who rode with him. The child born in Barbentain bears his full name."
+        },
+        {
+          "id": "duke-cadar/fulk",
+          "place": "Fulk",
+          "label": "The uncle’s decision",
+          "locator": "Chapters 15 and 18 · Fulk’s choice and the turn south",
+          "refs": [14, 16],
+          "note": "The duke’s son asks the men of Savaric to back a claimant who opposed the treaty that cost them their lands. At the lake he takes them round the fighting towards the enemy rear."
+        },
+        {
+          "id": "duke-cadar/galbert",
+          "place": "Galbert",
+          "label": "A crown for a son",
+          "locator": "Chapters 17–18 · the crossbow and Galbert’s defence",
+          "refs": [15, 18],
+          "note": "The High Elder later tells Blaise he had originally intended to put Ranald on the throne. At the parley he saves the reigning king at Ranald’s expense."
+        },
+        {
+          "id": "duke-cadar/ranald",
+          "place": "Ranald",
+          "label": "One request",
+          "locator": "Chapter 17 · the poisoned dart",
+          "refs": [15],
+          "note": "He asks his wife to guard Cadar. His praise of the boy’s name moves Rosala to kneel beside him in the grass."
+        },
+        {
+          "id": "duke-cadar/rosala",
+          "place": "Rosala",
+          "label": "A name restored",
+          "locator": "Chapter 17 · Rosala’s farewell",
+          "refs": [15],
+          "note": "She adds Ranald to the child’s given name and replaces her own family name with his. He lives long enough to thank her."
+        },
+        {
+          "id": "duke-cadar/blaise",
+          "place": "Blaise",
+          "label": "A private reckoning",
+          "locator": "Chapter 19 · the elms and the arch",
+          "refs": [19, 22],
+          "note": "Riding towards the arch, the surviving brother thinks about his own probable paternity. Here the English transcription uses Savaric again. The Russian one retains Garsenc."
+        },
+        {
+          "id": "duke-cadar/bertran",
+          "place": "Bertran",
+          "label": "Permission to ask",
+          "locator": "Chapter 19 · Bertran’s question",
+          "refs": [19],
+          "note": "In the cottage doorway the duke asks Blaise whether he would object to a proposal to the widow. Rosala has yet to be asked."
+        },
+        {
+          "id": "duke-cadar/second",
+          "place": "Rosala’s son",
+          "label": "A conditional heir",
+          "locator": "Chapter 19 · the flask passes back and forth",
+          "refs": [19, 20],
+          "note": "Bertran would bring up his godson as his own successor. The offer comes just before Ariane tells him that he has a living daughter."
+        },
+        {
+          "id": "duke-cadar/rinette",
+          "place": "Rinette",
+          "label": "A castle of her own",
+          "locator": "Chapter 19 · Rinette in the garden",
+          "refs": [21],
+          "note": "At Talair the daughter reckons herself heir to her father’s castle as well as to Arbonne. No further settlement of the boy’s possible claim is given."
+        }
+      ],
+      "refs": [13, 14, 16, 15, 18, 19, 22, 20, 21]
     },
     {
       "name": "The Court of Love",
@@ -242,7 +396,7 @@
           "label": "The office passes",
           "locator": "Prologue · the arch · Chapter 1 · the hearing",
           "refs": [7, 9, 1],
-          "note": "The countess hands on her office to her niece. Ariane can decide that Soresina’s conduct deserves a hearing."
+          "note": "The countess gives her office to her niece. Ariane can decide that Soresina’s conduct deserves a hearing."
         },
         {
           "id": "signe/blaise",
@@ -277,6 +431,16 @@
     "Guy Gavriel Kay, A Song for Arbonne, Penguin ebook (2002) · Chapter 1 · Soresina’s outcry and Ariane’s proposed session of the Court of Love",
     "Guy Gavriel Kay, A Song for Arbonne, pp. 322–23 · Galbert’s intended successor and the boy’s refusal · quoted in Walsh, pp. 57–59",
     "Guy Gavriel Kay, A Song for Arbonne, pp. 368–69 · Rosala and Blaise kneel before the fire · quoted in Walsh, p. 62",
-    "Guy Gavriel Kay, A Song for Arbonne, p. 447 · Blaise cites the Books of Othair to Galbert · quoted in Walsh, pp. 63–64"
+    "Guy Gavriel Kay, A Song for Arbonne, p. 447 · Blaise cites the Books of Othair to Galbert · quoted in Walsh, pp. 63–64",
+    "Гай Гэвриел Кей, Песнь для Арбонны (2005), trans. N. Ibragimova, chapter 10 · the birth at Barbentain and Rosala’s choice of name",
+    "Гай Гэвриел Кей, Песнь для Арбонны (2005), trans. N. Ibragimova, chapter 15 · Fulk’s account of his orders and the death of his father at Iersen Bridge",
+    "Guy Gavriel Kay, A Song for Arbonne (1992), chapter 17 · Ranald’s challenge, the hidden crossbow and Rosala’s farewell",
+    "Guy Gavriel Kay, A Song for Arbonne (1992), chapter 18 · Rudel’s standard and the turn of the Savaric horsemen",
+    "Гай Гэвриел Кей, Песнь для Арбонны (2005), trans. N. Ibragimova, chapter 18 · Urté’s account of the kitchen and hall at Miraval",
+    "Guy Gavriel Kay, A Song for Arbonne (1992), chapter 18 · Galbert’s last conversation with Blaise",
+    "Guy Gavriel Kay, A Song for Arbonne (1992), chapter 19 · the ride under the arch and Bertran’s question in the doorway",
+    "Guy Gavriel Kay, A Song for Arbonne (1992), chapter 19 · Ariane’s account of the second birth and the signal by the lake",
+    "Guy Gavriel Kay, A Song for Arbonne (1992), chapter 19 · Rinette’s two inheritances and Signe’s arrival in the garden",
+    "Гай Гэвриел Кей, Песнь для Арбонны (2005), trans. N. Ibragimova, chapter 19 · Cadar’s surname as Blaise passes under the arch"
   ]
 }

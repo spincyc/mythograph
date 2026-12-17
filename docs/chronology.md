@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,906 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,977 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1262 connections, including 224 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1267 connections, including 226 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -67,7 +67,7 @@ The reader’s **Links** view lets you inspect 1262 connections, including 224 j
 | [Vineland](#vineland) | chronicle | 1 book | 32 | 6 |
 | [Inherent Vice](#inherent-vice) | clock | 1 book | 36 | 6 |
 | [A Brightness Long Ago](#a-brightness-long-ago) | warp · narrative | 1 book | 36 | 6 |
-| [A Song for Arbonne](#a-song-for-arbonne) | warp · narrative | 1 book | 56 | 7 |
+| [A Song for Arbonne](#a-song-for-arbonne) | warp · narrative | 1 book | 85 | 9 |
 | [All the Seas of the World](#all-the-seas-of-the-world) | warp · narrative | 1 book | 36 | 6 |
 | [Anabasis](#anabasis) | chronicle | 1 book | 25 | 4 |
 | [Anathem](#anathem) | warp · narrative | 1 book | 30 | 1 |
@@ -142,7 +142,7 @@ The reader’s **Links** view lets you inspect 1262 connections, including 224 j
 | [Termination Shock](#termination-shock) | braid | 1 book | 16 | 1 |
 | [Terra Ignota](#terra-ignota) | chronicle | 4 books | 15 | 4 |
 | [The Last Light of the Sun](#the-last-light-of-the-sun) | chronicle | 1 book | 20 | 4 |
-| [The Lions of Al-Rassan](#the-lions-of-al-rassan) | warp · narrative | 1 book | 53 | 6 |
+| [The Lions of Al-Rassan](#the-lions-of-al-rassan) | warp · narrative | 1 book | 95 | 9 |
 | [Romance of the Three Kingdoms](#three-kingdoms) | chronicle | 1 book | 73 | 10 |
 | [History of the Peloponnesian War](#thucydides) | chronicle | 1 book | 48 | 7 |
 | [Tigana](#tigana) | chronicle | 1 book | 66 | 7 |
@@ -680,13 +680,13 @@ Heights are ranks. An equal height can mark either a shared instant or a broad p
 <a id="a-song-for-arbonne"></a>
 ## [A Song for Arbonne](../data/a-song-for-arbonne-timeline/geography.json)
 
-Across the page the prologue and chapter 1 follow the two previews. Later scenes follow the sequence of passages quoted by Allard and Walsh, with the histories of Aelis and Rosala placed beside the discussions of them.
+Follow the order of telling from the life of Anselme to that of Lisseut. The death at Miraval and the shot that kills Ademar each come into focus through two separate accounts.
 
 The opening ride and final battle share Lake Dierne. Luth’s recollections take him from a plateau on Rian’s Island to the high ground above Baude, then out to sea.
 
-Height gives relative order. The watch and the garden occupy the same broad interval. Childhood memories share a band without a common date. The flight and the birth are placed before their consequences, with no precise dates.
+Height gives relative order. Childhood memories and the birth accounts share bands without exact times. The training and journey fit between the island bargain and the battle. Their placement against the council is conjectural. The last two heights span years.
 
-[Source 1](<https://brightweavings.com/arbonne-2/>) · [Source 2](<https://www.everand.com/book/769144660/A-Song-for-Arbonne>) · [Source 3](<https://brightweavings.com/legislatorsarbonne/>) · [Source 4](<https://brightweavings.com/webbarbonne/>) · [Source 5](<https://brightweavings.com/wp-content/uploads/2019/07/Faire_Ladies_Re-Imagined_Female_Characte.pdf>) · [Source 6](<https://dspace.library.uvic.ca/server/api/core/bitstreams/e940bac7-3960-43b1-b98f-7d89d379698d/content>)
+[Source 1](<https://brightweavings.com/arbonne-2/>) · [Source 2](<https://www.everand.com/book/769144660/A-Song-for-Arbonne>) · [Source 3](<https://brightweavings.com/legislatorsarbonne/>) · [Source 4](<https://brightweavings.com/webbarbonne/>) · [Source 5](<https://brightweavings.com/wp-content/uploads/2019/07/Faire_Ladies_Re-Imagined_Female_Characte.pdf>) · [Source 6](<https://dspace.library.uvic.ca/server/api/core/bitstreams/e940bac7-3960-43b1-b98f-7d89d379698d/content>) · [Source 32](<Guy Gavriel Kay, A Song for Arbonne (1992), chapter 18 · Urté’s charge, the king’s death and Thierry’s horns>) · [Source 33](<Гай Гэвриел Кей, Песнь для Арбонны (2005), trans. N. Ibragimova, chapter 18 · Urté’s account of the kitchen and hall at Miraval>) · [Source 36](<Guy Gavriel Kay, A Song for Arbonne (1992), chapter 19 · Ariane’s account of the second birth and the signal by the lake>) · [Source 39](<Guy Gavriel Kay, A Song for Arbonne (1992), chapter 19 · the High Priestess’s instructions and the shot recalled on the road>) · [Source 40](<Guy Gavriel Kay, A Song for Arbonne (1992), closing vidan of Lisseut of Vezét · the lament and the elegy>) · [Source 47](<Гай Гэвриел Кей, Песнь для Арбонны (2005), trans. N. Ibragimova, opening life of Anselme of Cauvas · the count’s apprenticeship>)
 
 <a id="all-the-seas-of-the-world"></a>
 ## [All the Seas of the World](../data/all-the-seas-of-the-world-timeline/geography.json)
@@ -1479,13 +1479,13 @@ Each step follows the telling. The change from present to past tense gives no me
 <a id="the-lions-of-al-rassan"></a>
 ## [The Lions of Al-Rassan](../data/the-lions-of-al-rassan-timeline/geography.json)
 
-The prologue precedes the market by fifteen years. Chapters 2–4 revisit a single day. The two mentions of the boot in the chapter 5 extract share a height. Later episodes use the passages cited by Taylor, Rettino and Kleander.
+The prologue precedes the market by fifteen years. Chapters 2–4 revisit a single day. Both mentions of the boot share a height. Chapter 16 retraces an evening from the far side of the river.
 
-The walk from Orvilla leads to the ranch. Two days after the messengers leave Garcia thinks of the unfulfilled promise. The next ten days take him to the wet wood. The last war and the epilogue occupy a shorter stretch of the telling here.
+The walk from Orvilla brings Garcia to the ranch. Five riders leave Ragosa and reach Fezana in six days. Two ride back east. Nearly twenty years separate Ramiro’s ambitions at Orvilla from their fulfilment.
 
-Steps indicate sequence. Fernan’s riding lesson took place years before the attack, with no date relative to the two births. The late political conversations are placed by narrative context. Page numbers belong to each critic’s edition.
+Steps show sequence. The riding lesson is undated relative to the two births. Parallel scenes follow the telling where necessary. The crossing and Mazur’s departure share a season. Page numbers belong to each critic’s edition.
 
-[Source 1](<https://brightweavings.com/lions-2/>) · [Source 2](<https://litres.com/book/guy-gavriel-kay/the-lions-of-al-rassan-39798569/read/>) · [Source 3](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Prologue, Ammar in the four gardens of the Al-Fontina>) · [Source 4](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 1, the family flask, Cartada Gate and the tribute paid by Fezana>) · [Source 5](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 2, the two constables in the palace yard and Alvar’s first ride across the tagra>) · [Source 6](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 3, the flight from Husari’s chamber and the birth of Almalik’s fourth son>) · [Source 7](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 4, the burning of Orvilla, Ziri’s sword and the surrender of Garcia>) · [Source 8](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 5, Diego’s warning in the stable and Fernan’s deployment outside the ranch>) · [Source 9](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 6, Ramiro’s hearing in the hunting wood and Ines’s recollection of the partition>) · [Source 10](<https://brightweavings.com/denalions/>) · [Source 11](<https://brightweavings.com/fantasies-of-history-guy-gavriel-kays-synthesis-of-the-historical-fantasy-novel/>) · [Source 12](<https://brightweavings.com/presentreality/>)
+[Source 2](<https://litres.com/book/guy-gavriel-kay/the-lions-of-al-rassan-39798569/read/>) · [Source 3](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Prologue, Ammar in the four gardens of the Al-Fontina>) · [Source 4](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 1, the family flask, Cartada Gate and the tribute paid by Fezana>) · [Source 5](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 2, the two constables in the palace yard and Alvar’s first ride across the tagra>) · [Source 6](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 3, the flight from Husari’s chamber and the birth of Almalik’s fourth son>) · [Source 7](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 4, the burning of Orvilla, Ziri’s sword and the surrender of Garcia>) · [Source 8](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 5, Diego’s warning in the stable and Fernan’s deployment outside the ranch>) · [Source 1](<https://brightweavings.com/lions-2/>) · [Source 9](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 6, Ramiro’s hearing in the hunting wood and Ines’s recollection of the partition>) · [Source 13](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 7, the recital at Cartada, the order of banishment and Zabira’s two sons>) · [Source 11](<https://brightweavings.com/fantasies-of-history-guy-gavriel-kays-synthesis-of-the-historical-fantasy-novel/>) · [Source 14](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 8, the question of a captain’s pay in Badir’s garden and the challenge>) · [Source 12](<https://brightweavings.com/presentreality/>) · [Source 15](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 9, Hazem’s appeal to Yazir and the cleric’s audience at Esteren>) · [Source 16](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 10, the tribute of Fibaz and the ambush in the Emin ha’Nazar>) · [Source 17](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 11, the abduction of the physician and the boys watching the shadows>) · [Source 18](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 12, the queen’s physician and the courts at Carcasia and the clothes in Ragosa>) · [Source 19](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 13, the summons at the ranch and Ibero’s letter>) · [Source 10](<https://brightweavings.com/denalions/>) · [Source 20](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 14, the king’s visit, the attack at the barracks and the cost of Carnival>) · [Source 21](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 15, the tannery, the western ride, the Kindath Quarter and the river crossing>) · [Source 22](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 16, the boys with the army, the baggage train, the night raid and Ishak’s operation>) · [Source 23](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 17, Ramiro’s account, the proposals by the river and the two riders at dawn>) · [Source 24](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Chapter 18, the siege of Ragosa, the crossing, the three cities and the duel near Silvenes>) · [Source 25](<Guy Gavriel Kay, The Lions of Al-Rassan (1995), Epilogue, the ship in Sorenica, Miranda’s letter and the evening in the courtyard>)
 
 <a id="three-kingdoms"></a>
 ## [Romance of the Three Kingdoms](../data/three-kingdoms-timeline/geography.json)

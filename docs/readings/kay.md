@@ -36,7 +36,7 @@ Checks [1](../../research/verification-v6/kay.md#a-song-for-arbonne-1), [2](../.
 
 **Why does Luth’s quiet prayer carry so far when his warning goes unheard?**
 
-In the chapter 1 extract Luth remembers his prayer carrying over water. On the plateau he cannot produce the agreed corfe whistle. His eventual singing comes through Allard’s criticism.
+Luth remembers how far his prayer carried over water. On the plateau he cannot sound the agreed corfe whistle. Chapter 19 returns to his voice as he rides south, singing to himself.
 
 **Records** · Index each attempt by paragraph, place, speaker, intended listener and evidence of hearing. Link variants to one song and separate recollection from present action.
 
