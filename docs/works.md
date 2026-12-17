@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 383 have something drawn for them in the library: 295 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 311 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 384 have something drawn for them in the library: 296 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 310 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -249,7 +249,7 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | The Master and Margarita | Mikhail Bulgakov | [Atlas](https://spincyc.github.io/mythograph/#work/the-master-and-margarita) | — | [Record](../data/works/europe.json#L76) · [Evidence](readings/europe.md#reading-368) · [Data](../data/plates/europe.json) |
 | War and Peace | Leo Tolstoy | [Figure](https://spincyc.github.io/mythograph/#work/war-and-peace) | — | [Record](../data/works/europe.json#L95) · [Evidence](readings/europe.md#reading-369) · [Data](../data/plates/europe.json) · [Figure](../data/figures/war-and-peace.json) |
 | The Betrothed | Alessandro Manzoni | [Atlas](https://spincyc.github.io/mythograph/#work/the-betrothed) | — | [Record](../data/works/europe.json#L113) · [Evidence](readings/europe.md#reading-370) · [Data](../data/plates/europe.json) |
-| Germinal | Émile Zola | — | — | [Record](../data/works/europe.json#L132) · [Evidence](readings/europe.md#reading-371) · [Data](../data/plates/europe.json) |
+| Germinal | Émile Zola | [Atlas](https://spincyc.github.io/mythograph/#work/germinal) | — | [Record](../data/works/europe.json#L132) · [Evidence](readings/europe.md#reading-371) · [Data](../data/plates/europe.json) |
 | Les Misérables | Victor Hugo | — | — | [Record](../data/works/europe.json#L149) · [Evidence](readings/europe.md#reading-372) · [Data](../data/plates/europe.json) |
 | Madame Bovary | Gustave Flaubert | — | — | [Record](../data/works/europe.json#L167) · [Evidence](readings/europe.md#reading-373) · [Data](../data/plates/europe.json) |
 | The Red and the Black | Stendhal | — | — | [Record](../data/works/europe.json#L185) · [Evidence](readings/europe.md#reading-374) · [Data](../data/plates/europe.json) |
