@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { loadReader, checkRoute } = require("./reader-route");
 const { renderThumbSVG, plateLimit } = require("../tools/build");
+const { contains } = require("../atlas/render/base");
 const [land, time, retreat] = require("./companion")("thucydides","thucydides","thucydides-timeline","thucydides-itinerary");
 const { events, links } = time.geography;
 const byId = id => events.find(e=>e.id===id);
@@ -42,6 +43,37 @@ test("No ship goes from Melos to Athens at the turn of the page", () => {
     for (const visit of route.visits) {
       assert.ok(visit.refs.some(i=>land.books[0].sources[i].startsWith("https://pleiades.stoa.org/places/")));
     }
+});
+
+test("Etna and the Simeto flank Catana on the Sicilian side of the strait", () => {
+  const { coast, ridges, rivers, hills } = land.land;
+  const { Catana, Syracuse, Rhegium } = land.places.settlements;
+  const on = ring => ([x,y]) => contains(ring,x,y);
+  const sicily = coast.find(ring=>on(ring)(Catana));
+  assert.ok(sicily && on(sicily)(Syracuse) && !on(sicily)(Rhegium));
+  for (const [name,at] of Object.entries(land.places.settlements))
+    assert.ok(coast.some(ring=>on(ring)(at)),name);
+  assert.ok(ridges.some(line=>line.every(on(sicily)) && line.some(([x,y])=>
+    Math.abs(x-Catana[0]) < 20 && y < Catana[1] && y > Catana[1]-45)), "Etna rises north of Catana");
+  const simeto = rivers.find(line=>on(sicily)(line[0]));
+  assert.ok(simeto && Catana[1] < simeto.at(-1)[1] && simeto.at(-1)[1] < Syracuse[1]);
+  assert.ok([...coast,...ridges,...rivers,...hills].flat().every(([,y])=>y>=land.geography.panels.y[0]),
+    "the winter illustrations stay clear of the terrain");
+});
+
+test("The offshore bends skirt the Peloponnese, the islands and the Italian headlands", () => {
+  const { coast } = land.land;
+  for (const { from, to, via, mode } of land.passages) {
+    if (mode!=="sea") continue;
+    // The end markers can be inland, particularly Egesta. Only the stretch
+    // between the first and last offshore waypoints represents open water.
+    for (let i=1; i<via.length; i++) {
+      const [x,y] = via[i-1], [u,v] = via[i];
+      const n = Math.ceil(Math.hypot(u-x,v-y));
+      for (let j=0; j<=n; j++)
+        assert.ok(!coast.some(ring=>contains(ring,x+(u-x)*j/n,y+(v-y)*j/n)),from+" to "+to);
+    }
+  }
 });
 
 test("The eclipse brings a prescription, packing a day, surrender a later report", () => {

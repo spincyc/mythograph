@@ -67,9 +67,61 @@ function winter(titles) {
     crowd(1314,225,{scale:3.7,n:5,w:22,rows:2,tint:blue}),base(1075));
 }
 
+// Natural Earth v5.1.2, ne_10m_rivers_lake_centerlines (Haliacmon) and
+// ne_10m_rivers_europe. M.trace on the same extent as the coast, reach .014°.
+// Join the Achelous through its two lake centre lines. The Haliacmon leaves
+// the frame in the north, so omit the tiny separate fragment at its mouth.
+function terrain(projection) {
+  const rivers = M.streams(projection,[
+    [[20.82,40.37],[20.9,40.46],[21.05,40.4],[21.16,40.49],[21.23,40.5],[21.26,40.47],[21.25,40.45],
+      [21.37,40.4],[21.37,40.37],[21.39,40.37],[21.49,40.26],[21.48,40.23],[21.54,40.2],[21.56,40.16],
+      [21.5,40.13],[21.58,40],[21.63,39.96],[21.8,40],[21.82,40.02],[21.8,40.1],[21.84,40.11],[21.93,40.22],
+      [22.1,40.3],[22.2,40.4],[22.24,40.48],[22.35,40.55]],
+    // Simeto, south of Etna
+    [[14.29,37.84],[14.29,37.81],[14.38,37.75],[14.51,37.69],[14.68,37.68],[14.82,37.64],[14.89,37.47],[15.09,37.41]],
+    // Aoos
+    [[21.13,39.9],[21.07,39.92],[21.03,39.99],[20.97,40.03],[20.64,40.03],[20.63,40.06],[20.32,40.27],
+      [20.2,40.31],[20.05,40.3],[19.98,40.36],[19.75,40.43],[19.74,40.49],[19.71,40.53]],
+    // Enipefs and lower Pineios
+    [[22.18,39.08],[22.21,39.09],[22.33,39.06],[22.53,39.19],[22.55,39.23],[22.51,39.33],[22.36,39.35],
+      [22.28,39.39],[22.12,39.51],[22.1,39.58],[22.21,39.61],[22.23,39.67],[22.37,39.65],[22.42,39.67],
+      [22.43,39.69],[22.4,39.8],[22.41,39.83],[22.71,39.96]],
+    // Achelous
+    [[21.32,39.68],[21.34,39.65],[21.28,39.59],[21.32,39.49],[21.27,39.41],[21.3,39.37],[21.38,39.36],
+      [21.42,39.31],[21.37,39.22],[21.42,39.11],[21.38,39.03],[21.4,39.03],[21.48,38.98],[21.51,38.89],
+      [21.43,38.87],[21.42,38.8],[21.38,38.8],[21.37,38.75],[21.32,38.67],[21.26,38.64],[21.25,38.41],
+      [21.16,38.37],[21.13,38.38]],
+  ]);
+  // Illustrative spines inside Natural Earth's ne_10m_geography_regions_polys
+  // (APPENNINI, Calabria, Pindus Mts.). Short marks centre the two isolated
+  // massifs on ne_10m_geography_regions_elevation_points, Etna and Olympus.
+  // The last two ridges and the lower uplands are sketched from SR_50M.tif
+  // in the Peloponnese and Sicily. They show belts of relief, not elevations.
+  const spine = points=>M.path(projection,points,{straight:true});
+  const ridges = [
+    [[15.73,40.28],[15.96,40.12],[16.18,39.96],[16.3,39.87]],
+    [[16.45,39.59],[16.68,39.35],[16.65,39.13],[16.51,39.01]],
+    [[16.33,38.68],[16.27,38.47],[16.06,38.31],[15.94,38.16]],
+    [[20.71,40.23],[20.94,40.11],[21.15,40.01],[21.25,39.84],[21.43,39.69]],
+    [[21.52,39.6],[21.71,39.42],[21.66,39.12],[21.78,38.92],[21.81,38.69]],
+    [[20.83,39.86],[21.01,39.72],[21.12,39.54],[21.07,39.39],[21.16,39.21]],
+    [[14.95,37.75],[15.04,37.76]],
+    [[22.28,40.1],[22.42,40.07]],
+    [[21.82,37.98],[22.11,37.93],[22.38,37.96]],
+    [[22.24,37.21],[22.3,37.02],[22.37,36.83]],
+  ].map(spine);
+  const hills = [
+    [[13.14,37.67],[13.5,37.82],[13.89,37.87],[14.11,37.91]],
+    [[14.31,37.94],[14.57,37.98],[14.84,38.01],[15.08,38.04]],
+    [[14.56,36.96],[14.73,37.1],[14.87,37.16]],
+    [[22.61,37.32],[22.68,37.16],[22.78,37]],
+  ].map(spine);
+  return {rivers,ridges,hills};
+}
+
 function expedition() {
-  // shores.json is M.trace on Natural Earth v5.1.2 ne_50m_land.geojson,
-  // [11.75,35.1,25.6,40.8], reach .016 degrees. Keep the island outlines.
+  // shores.json is M.trace on Natural Earth v5.1.2 ne_10m_land.geojson,
+  // [11.75,35.1,25.6,40.8], reach .009°, islands .001 square degrees.
   const area = [0,292,1400,668], projection = M.flat(area,[12,35.45,25.35,40.5]);
   const coast = M.shores(projection,require("../../data/thucydides/shores.json"));
   const sources = [text.source.url,"https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
@@ -92,11 +144,15 @@ function expedition() {
     anchors[name] = at;
     settlements[name] = {at,kind,offset,major: !["Catana","Egesta","Piraeus"].includes(name)};
   }
-  const fit = fitProjection({kind:"equirectangular",controls,barAtLatitude:38,scale:{distance:100,units:"km"}});
-  assert.ok(fit.maxResidual < 4 && !fit.inversions.length);
+  const physical = sources.push("https://www.naturalearthdata.com/downloads/10m-physical-vectors/")-1;
+  const relief = sources.push("https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/")-1;
+  const fit = fitProjection({kind:"equirectangular",controls,tolerance:.1,barAtLatitude:38,scale:{distance:100,units:"km"}});
+  assert.ok(fit.maxResidual < fit.tolerance && !fit.inversions.length);
   const titles = {
     "Sicily":[194,710,6,24,"plain"], "Italy":[320,392,37,29,"plain"],
     "Ionian Sea":[645,605,-15,27,"sea"], "Peloponnese":[1075,716,7,19,"plain"],
+    "Etna":[288,650,0,18,"plain"], "Pindus":[920,445,54,19,"plain"],
+    "Achelous":[1003,535,-63,17,"sea"],
     "Winter 16":[1278,851,0,21,"warning"], "Summer 17":[654,462,0,22,"warning"],
     "134 galleys":[654,493,0,19,"chamber"],
   };
@@ -106,7 +162,7 @@ function expedition() {
     return {id,place,label,locator,note,refs:credit[place],links};
   }
   const route = (name,time,tint,note,visits) => ({name,time,tint,note,visits,major:true,
-    stops:visits.map(v=>v.place),refs:[...new Set([...visits.flatMap(v=>v.refs),1])]});
+    stops:visits.map(v=>v.place),refs:[...new Set([...visits.flatMap(v=>v.refs),1,physical,relief])]});
   const routes = [
     route("The same winter","V.116 to VI.7",red,"The scene changes from the end of a siege to a decision about Sicily. Chapter XVIII anticipates year seventeen. Winter sixteen lasts through VI.7.",[
       visit("winter/melos","Melos","The surrender","V.116 · L12351–12363",melos,[link("Winter sixteen","war-16-w")]),
@@ -134,15 +190,15 @@ function expedition() {
     passages.push({from,to,via,mode:"sea",directed});
     for (const d of [-1,0,1]) roads.push({kind:"sealane",points:offset(points,d).map(q=>q.map(round))});
   }
-  passage("Piraeus","Corcyra",[[1212,653],[1180,698],[1174,762],[1176,843],[1127,873],[1011,875],[947,796],[900,683],[853,541],[824,446]]);
-  passage("Corcyra","Rhegium",[[738,399],[685,412],[614,367],[565,353],[531,400],[549,481],[502,537],[492,584],[440,648],[396,658],[376,635]]);
-  passage("Rhegium","Catana",[[379,639],[361,671]]);
+  passage("Piraeus","Corcyra",[[1216,653],[1223,690],[1216,718],[1179,762],[1184,852],[1161,877],[1113,884],[1011,875],[947,796],[900,683],[853,541],[811,444],[811,423]]);
+  passage("Corcyra","Rhegium",[[738,399],[685,412],[614,367],[565,353],[531,400],[562,476],[547,513],[502,537],[492,584],[440,648],[396,658],[372,635],[377,612]]);
+  passage("Rhegium","Catana",[[379,613],[376,639],[361,671]]);
   passage("Catana","Syracuse",[[350,694],[358,726]],false);
-  passage("Egesta","Rhegium",[[97,571],[213,567],[307,578],[365,575],[381,587]]);
-  return { name:"The fleet sails in summer",sources,anchors,scene,land:{coast,roads},passages,routes,
+  passage("Egesta","Rhegium",[[97,571],[213,567],[307,578],[365,573],[391,582],[386,588],[380,594],[380,606]]);
+  return { name:"The fleet sails in summer",sources,anchors,scene,land:{coast,...terrain(projection),roads},passages,routes,
     places:{settlements,titles,regions:{"Winter sixteen":[0,0,1400,292],"The expedition":area}},
     geography:{chart:"land",climate:"none",panels:{y:[292]},compass:[90,407],cartouche:[627,806],scale:{...fit.scale,label:"100 km at 38° N"}},
-    note:"The book changes first. The upper pictures imagine the siege and the decision at Athens. Below, the ships leave in summer seventeen. The sea lanes show direction only. The modern shores follow Natural Earth and the locality marks follow Pleiades under CC BY 3.0.",
+    note:"The book changes first. The upper pictures imagine the siege and the decision at Athens. Below, the ships leave in summer seventeen. The sea lanes show direction only. Modern shores, rivers and approximate mountain belts follow Natural Earth. Locality marks follow Pleiades under CC BY 3.0.",
     limits:"The pictures imagine clothing, gestures and buildings. The marks locate settlements and the island of Corcyra. The bays, camps and courses of the ships remain uncertain. Egesta marks the source of the scouts’ report inland. No landing place there is specified. The Pleiades contributors for these places (CC BY 3.0) are "+[...contributors].join(", ")+"." };
 }
 write("",expedition);
