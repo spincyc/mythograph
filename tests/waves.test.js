@@ -126,3 +126,16 @@ test("a wave merges companion addresses in stable order and rejects cross-group 
   assert.deepEqual(fs.readdirSync(path.join(root, "incoming")), []);
   assert.equal(merge(root, [a, b]).size, 0);
 });
+
+test("a revised locator and compact source row preserve neighbouring guide anchors", () => {
+  const file = "data/works/kay.json";
+  const original = fs.readFileSync(path.resolve(__dirname, "..", file), "utf8");
+  const record = JSON.parse(original).find(w => w.id === "under-heaven");
+  const { field, marks } = structuredClone(record);
+  marks[0][0] = "I · the first call";
+  field[1] = "Author’s preview";
+  const changes = merge(path.resolve(__dirname, ".."), [{ group: record.group, works: { [record.id]: { marks, field } } }]);
+  const { next } = changes.get(file);
+  assert.equal(next.split("\n").length, original.split("\n").length);
+  assert.deepEqual(JSON.parse(next).find(w => w.id === record.id), { ...record, field, marks });
+});

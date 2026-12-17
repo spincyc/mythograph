@@ -165,10 +165,23 @@ function merge(root, patches) {
           // A revised edition or reading limit should not move the guide's
           // line anchors or reflow unrelated marks in the same record.
           let text = next.slice(start, end + 1);
+          // Source fields and individual marks are compact arrays in the
+          // register. Replace a changed row in place when its shape permits.
+          const compact = fields => "[" + fields.map(v => JSON.stringify(v)).join(", ") + "]";
           for (const [key, value] of Object.entries(row)) {
-            if (value === old[i][key] || typeof value !== "string" || typeof old[i][key] !== "string") continue;
+            const before = old[i][key];
+            if (same(value, before)) continue;
+            if (Array.isArray(value) && Array.isArray(before)) {
+              if (key === "marks" && value.length === before.length) {
+                value.forEach((mark, n) => {
+                  if (!same(mark, before[n])) text = text.replace(compact(before[n]), () => compact(mark));
+                });
+              } else text = text.replace(compact(before), () => compact(value));
+              continue;
+            }
+            if (typeof value !== "string" || typeof before !== "string") continue;
             const prefix = JSON.stringify(key) + ": ";
-            text = text.replace(prefix + JSON.stringify(old[i][key]), () => prefix + JSON.stringify(value));
+            text = text.replace(prefix + JSON.stringify(before), () => prefix + JSON.stringify(value));
           }
           if (!same(JSON.parse(text), row)) text = JSON.stringify(row, null, 2).replaceAll("\n", "\n  ");
           next = next.slice(0, start) + text + next.slice(end + 1);
