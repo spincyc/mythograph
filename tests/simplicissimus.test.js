@@ -63,13 +63,68 @@ test("Of the two fortnights only Einsiedeln is a stay", () => {
 });
 
 test("The illustrated island, chronicle and itinerary cite Goodrick and fit the library", () => {
-  for (const row of [...pair.visits, ...visitors.visits, ...events, ...links, ...samples, ...legs]) {
+  for (const row of [...pair.visits, ...visitors.visits, ...links, ...legs]) {
     assert.match(row.locator, /lines \d+–\d+/);
     assert.deepEqual(row.refs, [0, 1]);
+  }
+  const readings = {
+    2: "raid name burial guard calf troopers camp loan forecast rescue",
+    3: "double fold cellar terms marriage credit",
+    4: "post orpheus flight bill draft rhine oliver inn",
+    5: "vow will adoption lossfriend second birth door",
+    6: "plan spring orders mill king oars home oracle",
+    9: "chest grace penance", 10: "salt wine garden", 14: "list", 15: "coach", 16: "lake common",
+  };
+  const parallels = { conversion: 2, arrive: 3, return: 4 };
+  const german = {
+    dream: [13], baldanders: [13], pass: [7], page: [7], coat: [7, 8], egypt: [8], captivity: [8],
+    bargain: [8], signs: [11], pact: [11, 12], alms: [12], holland: [12],
+  };
+  for (const event of events) {
+    if (german[event.id]) {
+      assert.match(event.locator, /^German Continuatio VI\.\d+(?:–\d+)? · .+/);
+      assert.deepEqual(event.refs, german[event.id]);
+      for (const ref of event.refs) assert.match(account.geography.sources[ref], /Continuatio .*German/);
+    } else {
+      assert.match(event.locator, /lines \d+–\d+/);
+      const ref = Object.keys(readings).find(n => readings[n].split(" ").includes(event.id));
+      assert.deepEqual(event.refs, ref ? [0, 1, Number(ref)] : [0, 1]);
+    }
+  }
+  for (const sample of samples) {
+    assert.match(sample.locator, /lines \d+–\d+/);
+    assert.deepEqual(sample.refs, parallels[sample.id] ? [0, 1, parallels[sample.id]] : [0, 1]);
   }
   for (const v of [...events, ...links, ...samples]) assert.deepEqual(v.books, ["The Adventurous Simplicissimus"]);
   for (const w of [island, account, trip]) {
     assert.match(w.geography.sources[1], /pg33858\.txt$/);
     assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w));
+  }
+});
+
+test("The German voyage supplies a prelude and a distinct account of the two deposits", () => {
+  const all = account.books[0].routes.flatMap(r => r.visits);
+  for (const event of events) assert.ok(all.some(v => v.place === event.name), event.id);
+  const indexed = id => events.findIndex(e => e.id === id);
+  assert.ok(indexed("spessart") < indexed("list") && indexed("list") < indexed("wreck"));
+  assert.ok(indexed("sail") < indexed("alms") && indexed("alms") < indexed("holland"));
+  assert.match(events[indexed("recovery")].note, /no corresponding recovery of the coins/);
+  assert.match(events[indexed("alms")].note, /coins to Holland for the poor/);
+  assert.match(events[indexed("pact")].note, /map/);
+  assert.deepEqual(samples.slice(0, 4).map(s => s.place), ["Villingen", "Swiss village", "Schaffhausen", "Zurich"]);
+  const reader = loadReader();
+  for (const sheet of [island, account]) {
+    const ids = new Set();
+    for (const route of sheet.books[0].routes) {
+      assert.deepEqual(route.visits.map(v => v.place), route.stops);
+      assert.ok(route.stops.length >= 3);
+      for (const v of route.visits) {
+        assert.ok(!ids.has(v.id));
+        ids.add(v.id);
+        assert.match(v.locator, /lines \d+–\d+|^German Continuatio VI\.\d+/);
+        for (const ref of v.refs) assert.ok(route.refs.includes(ref));
+        for (const link of v.links) checkRoute(reader, sheet === island ? account : trip, link.hash);
+      }
+    }
   }
 });

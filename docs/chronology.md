@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,266 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,327 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1498 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1502 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -130,7 +130,7 @@ The reader’s **Links** view lets you inspect 1498 connections, including 249 j
 | [The Sarantine Mosaic](#sarantine-mosaic) | chronicle | 2 books | 131 | 12 |
 | [Seveneves](#seveneves) | chronicle | 1 book | 78 | 11 |
 | [Shadows of the Apt](#shadows-of-the-apt) | chronicle | 10 books | 30 | 10 |
-| [The Adventurous Simplicissimus](#simplicissimus) | chronicle | 1 book | 23 | 6 |
+| [The Adventurous Simplicissimus](#simplicissimus) | chronicle | 1 book | 84 | 10 |
 | [Snow Crash](#snow-crash) | clock | 1 book | 9 | 1 |
 | [The Space Trilogy](#space-trilogy) | warp · narrative | 3 books | 24 | 4 |
 | [The Sprawl trilogy](#sprawl) | chronicle | 3 books | 83 | 9 |
@@ -1355,13 +1355,13 @@ Spacing counts selected moments in the telling. Alvdan’s eight years belong to
 <a id="simplicissimus"></a>
 ## [The Adventurous Simplicissimus](../data/simplicissimus-timeline/geography.json)
 
-Each step follows a selected passage in the 1912 English abridgment. Line numbers count from the header of Gutenberg 33858. The first break follows Book V. The second marks the change from the hermit’s words to a synopsis of the captain’s account.
+Each step selects one passage. VI follows the German Continuatio. Appendix C belongs to the pilgrim’s stay in Schaffhausen. Line numbers count from the header of Gutenberg 33858. The breaks mark the end of Book V and the shift from hermit to captain.
 
-Book V closes in the Spessart. Goodrick resumes midway through chapter xix of the continuation. The journey between the two retreats is missing. The editor questions where the island tale belongs (Appendix B, lines 14587–14592).
+Goodrick places the first ending in the Spessart and resumes the voyage midway through chapter xix of the continuation. VI marks passages from the German continuation. The editor questions where the island tale belongs (Appendix B, lines 14587–14592).
 
-The captain learns about the plunder later. The theft and its disclosure at the hut are two mentions of the same loss (Appendix B, lines 14559–14581).
+The captain learns about the plunder later. The theft and its disclosure refer to one loss (Appendix B, lines 14559–14581).
 
-[Source 1](<https://www.gutenberg.org/cache/epub/33858/pg33858-images.html>) · [Source 2](<https://www.gutenberg.org/cache/epub/33858/pg33858.txt>)
+[Source 1](<https://www.gutenberg.org/cache/epub/33858/pg33858-images.html>) · [Source 2](<https://www.gutenberg.org/cache/epub/33858/pg33858.txt>) · [Source 8](<Grimmelshausen, Continuatio (1669), German, Kap. 10–16, following Simplicissimus Teutsch V.24 · the certificate from Schapbach, a speaking page, the list of arts and the castle stay>) · [Source 9](<Grimmelshausen, Continuatio (1669), German, Kap. 17–19 · the coat lining, voyage to Egypt, the captive on display and the bargain for Portugal>) · [Source 12](<Grimmelshausen, Continuatio (1669), German, Kap. 24–25 · Cornelissen’s first landing party, the inscribed trees and the failed search>) · [Source 13](<Grimmelshausen, Continuatio (1669), German, Kap. 26–27 and Beschluss · the five promises, the sermon, the voyage home and the final attribution>) · [Source 15](<Grimmelshausen, The Adventurous Simplicissimus, trans. Goodrick (1912), Appendix C, Continuatio xiii · the host and the lost catalogue, lines 14601–14697>)
 
 <a id="snow-crash"></a>
 ## [Snow Crash](../data/snow-crash-timeline/geography.json)

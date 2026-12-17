@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 277 | 482 | 136 | 194 | 152 | 229 | 162 |
+| Current inventory | 759 | 280 | 479 | 134 | 193 | 152 | 229 | 162 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 283 | 2 | 14 | 0 | 14 | 21 |
+| Current inventory | 280 | 2 | 13 | 0 | 14 | 21 |
 
 ## Family medians
 
@@ -29,7 +29,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 14 | 76 | 0 | 0 | 10 | 11 |
+| land | Current inventory | 172 | 14 | 77 | 0 | 0 | 10 | 11 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-256 sheets in 60 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+259 sheets in 61 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -196,6 +196,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `seveneves` | 1 → 13 | 2 → 70 | 0 | 0 | 0 | 4 → 14 | 1 → 57 | 0 | 2 → 0 | Pass |
 | `seveneves-council` | 0 | 0 | 0 | 68 → 69 | 0 | 7 → 13 | 0 | 0 | 2 → 0 | Pass |
 | `seveneves-timeline` | 1 → 9 | 20 → 166 | 20 → 78 | 0 | 0 | 7 → 16 | 0 | 0 | 2 → 0 | Pass |
+| `simplicissimus` | 2 → 11 | 11 → 81 | 0 | 0 | 1 → 6 | 2 → 13 | 8 → 63 | 158 → 246 | 0 | Pass |
+| `simplicissimus-itinerary` | 0 | 0 | 0 | 10 | 0 | 2 → 5 | 0 | 0 | 0 | Pass |
+| `simplicissimus-timeline` | 1 → 6 | 23 → 87 | 23 → 84 | 0 | 0 | 2 → 17 | 0 | 0 | 0 | Pass |
 | `sprawl` | 0 | 0 | 0 | 76 | 0 | 10 → 15 | 0 | 0 | 6 → 0 | Pass |
 | `sprawl-crossings` | 4 → 9 | 10 → 74 | 0 | 0 | 32 | 13 → 45 | 6 → 61 | 43 → 134 | 2 → 0 | Pass |
 | `sprawl-escape` | 2 → 8 | 6 → 42 | 0 | 0 | 28 | 7 → 17 | 4 → 30 | 69 → 217 | 0 | Pass |

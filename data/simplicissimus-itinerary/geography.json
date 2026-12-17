@@ -1,19 +1,23 @@
 {
   "chart": "diagram",
-  "note": "One fortnight belongs to the abbey and the other to the journey back from his son. Between them the father takes a messenger’s pass into his own hands. The three day counts begin separately. The steps give order alone. The two rides to Strassburg leave an unnamed interval between them. Neither the proposed cure nor the weeks of marriage measure a stop here.",
+  "note": "One fortnight belongs to the abbey and the other to the journey back from his son. Between them the father takes a messenger’s pass into his own hands. Each count begins separately. Steps give order alone. The time between rides to Strassburg is unknown. The proposed cure and the reported length of the marriage do not measure travel. German V.2, V.3 and V.5 give the same three counts. After the final arrival Herzbruder confirms his will and dies at the spa (V.vii, lines 12605–12612).",
   "sources": [
     "https://www.gutenberg.org/cache/epub/33858/pg33858-images.html",
-    "https://www.gutenberg.org/cache/epub/33858/pg33858.txt"
+    "https://www.gutenberg.org/cache/epub/33858/pg33858.txt",
+    "Grimmelshausen, Simplicissimus Teutsch, German Book V, Kap. 1–2 · Schaffhausen, Zurich and the fourteen days at Einsiedeln",
+    "Grimmelshausen, Simplicissimus Teutsch, German Book V, Kap. 3–4 · the eight days from Ulm and the wounded men’s return to Vienna",
+    "Grimmelshausen, Simplicissimus Teutsch, German Book V, Kap. 5–7 · the messenger’s disguise, fourteen days back to the baths and Herzbruder’s death"
   ],
   "archetype": "itinerary",
   "kicker": "Grimmelshausen · Book V",
   "subtitle": "One at rest, one on the road",
-  "edition": "Goodrick · V.ii–vi",
+  "edition": "Goodrick · V.i–vi",
   "spec": {
     "title": "Two fortnights",
     "work": "The Adventurous Simplicissimus",
     "ordinate": "stop-sequence",
     "panels": [
+      { "id": "pilgrims", "label": "On foot", "unit": "step" },
       { "id": "abbey", "label": "The abbey", "unit": "day" },
       { "id": "winter", "label": "After winter", "unit": "step" },
       { "id": "danube", "label": "Downstream", "unit": "day" },
@@ -22,84 +26,188 @@
     ],
     "stations": [
       {
+        "id": "gate",
+        "name": "Villingen",
+        "sublabel": "A military pass",
+        "row": 1,
+        "note": "IV.xxiii–xxiv and V.i · lines 11793–11802, 11889–11900, 12027–12038 · The pass mentions the regiment. Herzbruder hesitates to use it for a pilgrimage. They leave the town as the gates close, following a guide who initially takes the road towards Rotweil."
+      },
+      {
+        "id": "border",
+        "name": "Swiss village",
+        "sublabel": "Pilgrims’ dress",
+        "row": 2,
+        "note": "V.i · lines 12036–12048 · A byway brings the pair across the Swiss boundary overnight. They send the guide away next morning, having acquired the cloaks, staves and rosaries of pilgrims in a village whose name the narrator omits."
+      },
+      {
+        "id": "peas",
+        "name": "Schaffhausen",
+        "sublabel": "A night’s rest",
+        "row": 3,
+        "note": "V.i · lines 11993–12000, 12058–12065 · After walking on hard peas he has them boiled at the overnight stop. This is a night in the story, with no departure hour or measured stay from which to start a day count."
+      },
+      {
+        "id": "zurich",
+        "name": "Zurich",
+        "sublabel": "The reprimand",
+        "row": 4,
+        "note": "V.i · lines 12058–12079 · Herzbruder is still suffering. Asked how he manages to walk so comfortably, the narrator admits what he has done. His friend fears that the show of penance will jeopardize them both."
+      },
+      {
         "id": "abbey",
         "name": "Einsiedeln",
         "sublabel": "With Herzbruder",
-        "row": 1,
+        "row": 5,
         "note": "V.ii · lines 12099–12105, 12139–12165 · The friends reach the abbey together. Simplicissimus confesses and goes to mass. He dates his change of heart to fear and grants it little staying power."
       },
       {
         "id": "baden",
         "name": "Baden",
         "sublabel": "Winter quarters",
-        "row": 2,
+        "row": 6,
         "note": "V.ii–iii · lines 12163–12178, 12250–12256 · They winter at Baden. Repeated letters to Lippstadt bring no answer, so Simplicissimus decides to go with Herzbruder to Vienna."
       },
       {
         "id": "lake",
         "name": "Constance",
         "sublabel": "On horseback",
-        "row": 3,
+        "row": 7,
         "note": "V.iii · lines 12250–12258 · Simplicissimus pays for their horses, arms and servants. Constance comes before their embarkation at Ulm."
       },
       {
         "id": "ulm",
         "name": "Ulm",
         "sublabel": "Downstream and back",
-        "row": 4,
+        "row": 8,
         "note": "V.iii · lines 12255–12259 · They embark at Ulm. The count of eight days starts here."
       },
       {
         "id": "vienna",
         "name": "Vienna",
         "sublabel": "A command",
-        "row": 5,
+        "row": 9,
         "note": "V.iii–iv · lines 12257–12259, 12276–12280, 12319–12327 · The journey to Vienna takes eight days. About eight days there pass before his opportunity for advancement. He takes command of a company."
       },
       {
         "id": "field",
         "name": "The battle",
         "sublabel": "Both wounded",
-        "row": 6,
+        "row": 10,
         "note": "V.iv · lines 12326–12336 · They suffer defeat. He takes a leg wound. Herzbruder is badly hurt. The battle has no name in this passage."
       },
       {
         "id": "spa",
         "name": "The spa",
         "sublabel": "Griesbach",
-        "row": 7,
+        "row": 11,
         "note": "V.iv–v · lines 12340–12342, 12361–12366 · They rent rooms at the recommended spa in the Black Forest. He leaves Herzbruder to seek help."
       },
       {
         "id": "strassburg",
         "name": "Strassburg",
         "sublabel": "A pass and letters",
-        "row": 8,
+        "row": 12,
         "note": "V.v · lines 12365–12380 · He seeks money and doctors in Strassburg. They propose a course of about eight weeks. The estimate gives no length for Simplicissimus’s stay."
       },
       {
         "id": "cologne",
         "name": "Cologne",
-        "sublabel": "The narrator’s name",
-        "row": 9,
+        "sublabel": "A city under an alias",
+        "row": 13,
         "note": "V.v · lines 12396–12405, 12444–12448 · He arrives by ship, but Jupiter can tell him little of his property. The earlier chapter heading (III.xxiii, lines 9454–9455) makes Cologne a convenient name for a town."
       },
       {
         "id": "family",
         "name": "Lippstadt",
         "sublabel": "His son",
-        "row": 10,
+        "row": 14,
         "note": "V.v · lines 12444–12461, 12489–12504 · He takes the byways to Lippstadt. The family accepts him as a messenger. He delivers the writings, leaves the gifts and kisses his own son in the father’s name before hurrying away."
       }
     ],
     "samples": [
       {
+        "panelId": "pilgrims",
+        "clock": "On foot",
+        "unit": "step",
+        "place": "Villingen",
+        "row": 1,
+        "order": 1,
+        "position": 1,
+        "travelerId": "simplicissimus",
+        "books": ["The Adventurous Simplicissimus"],
+        "evidence": "primary",
+        "stationId": "gate",
+        "id": "pass",
+        "label": "At dusk",
+        "kind": "departure",
+        "locator": "IV.xxiii–xxiv and V.i · lines 11793–11802, 11889–11900, 12027–12038",
+        "refs": [0, 1],
+        "note": "The pass mentions the regiment. Herzbruder hesitates to use it for a pilgrimage. They leave the town as the gates close, following a guide who initially takes the road towards Rotweil."
+      },
+      {
+        "panelId": "pilgrims",
+        "clock": "On foot",
+        "unit": "step",
+        "place": "Swiss village",
+        "row": 2,
+        "order": 2,
+        "position": 2,
+        "travelerId": "simplicissimus",
+        "books": ["The Adventurous Simplicissimus"],
+        "evidence": "primary",
+        "stationId": "border",
+        "id": "change",
+        "label": "Black cloaks",
+        "kind": "stop",
+        "locator": "V.i · lines 12036–12048",
+        "refs": [0, 1],
+        "note": "A byway brings the pair across the Swiss boundary overnight. They send the guide away next morning, having acquired the cloaks, staves and rosaries of pilgrims in a village whose name the narrator omits."
+      },
+      {
+        "panelId": "pilgrims",
+        "clock": "On foot",
+        "unit": "step",
+        "place": "Schaffhausen",
+        "row": 3,
+        "order": 3,
+        "position": 3,
+        "travelerId": "simplicissimus",
+        "books": ["The Adventurous Simplicissimus"],
+        "evidence": "primary",
+        "stationId": "peas",
+        "id": "boil",
+        "label": "Sore feet",
+        "kind": "stop",
+        "locator": "V.i · lines 11993–12000, 12058–12065",
+        "refs": [0, 1],
+        "note": "After walking on hard peas he has them boiled at the overnight stop. This is a night in the story, with no departure hour or measured stay from which to start a day count."
+      },
+      {
+        "panelId": "pilgrims",
+        "clock": "On foot",
+        "unit": "step",
+        "place": "Zurich",
+        "row": 4,
+        "order": 4,
+        "position": 4,
+        "travelerId": "simplicissimus",
+        "books": ["The Adventurous Simplicissimus"],
+        "evidence": "primary",
+        "stationId": "zurich",
+        "id": "rebuke",
+        "label": "Found out",
+        "kind": "arrival",
+        "locator": "V.i · lines 12058–12079",
+        "refs": [0, 1],
+        "note": "Herzbruder is still suffering. Asked how he manages to walk so comfortably, the narrator admits what he has done. His friend fears that the show of penance will jeopardize them both."
+      },
+      {
         "panelId": "abbey",
         "clock": "The abbey",
         "unit": "day",
         "place": "Einsiedeln",
-        "row": 1,
-        "order": 1,
+        "row": 5,
+        "order": 5,
         "position": 0,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -109,7 +217,7 @@
         "label": "Fourteen days",
         "kind": "dwell",
         "locator": "V.ii · lines 12099–12105, 12139–12165",
-        "refs": [0, 1],
+        "refs": [0, 1, 2],
         "note": "The friends reach the abbey together. Simplicissimus confesses and goes to mass. He dates his change of heart to fear and grants it little staying power.",
         "end": 14
       },
@@ -118,8 +226,8 @@
         "clock": "After winter",
         "unit": "step",
         "place": "Baden",
-        "row": 2,
-        "order": 2,
+        "row": 6,
+        "order": 6,
         "position": 1,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -137,8 +245,8 @@
         "clock": "After winter",
         "unit": "step",
         "place": "Constance",
-        "row": 3,
-        "order": 3,
+        "row": 7,
+        "order": 7,
         "position": 2,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -156,8 +264,8 @@
         "clock": "Downstream",
         "unit": "day",
         "place": "Ulm",
-        "row": 4,
-        "order": 4,
+        "row": 8,
+        "order": 8,
         "position": 0,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -176,8 +284,8 @@
         "clock": "Downstream",
         "unit": "day",
         "place": "Vienna",
-        "row": 5,
-        "order": 5,
+        "row": 9,
+        "order": 9,
         "position": 8,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -187,7 +295,7 @@
         "label": "Eight days by river",
         "kind": "arrival",
         "locator": "V.iii–iv · lines 12257–12259, 12276–12280, 12319–12327",
-        "refs": [0, 1],
+        "refs": [0, 1, 3],
         "note": "The journey to Vienna takes eight days. About eight days there pass before his opportunity for advancement. He takes command of a company.",
         "visit": 1
       },
@@ -196,8 +304,8 @@
         "clock": "The messenger",
         "unit": "step",
         "place": "The battle",
-        "row": 6,
-        "order": 6,
+        "row": 10,
+        "order": 10,
         "position": 1,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -215,8 +323,8 @@
         "clock": "The messenger",
         "unit": "step",
         "place": "Vienna",
-        "row": 5,
-        "order": 7,
+        "row": 9,
+        "order": 11,
         "position": 2,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -235,8 +343,8 @@
         "clock": "The messenger",
         "unit": "step",
         "place": "Ulm",
-        "row": 4,
-        "order": 8,
+        "row": 8,
+        "order": 12,
         "position": 3,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -255,8 +363,8 @@
         "clock": "The messenger",
         "unit": "step",
         "place": "The spa",
-        "row": 7,
-        "order": 9,
+        "row": 11,
+        "order": 13,
         "position": 4,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -275,8 +383,8 @@
         "clock": "The messenger",
         "unit": "step",
         "place": "Strassburg",
-        "row": 8,
-        "order": 10,
+        "row": 12,
+        "order": 14,
         "position": 5,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -295,8 +403,8 @@
         "clock": "The messenger",
         "unit": "step",
         "place": "Strassburg",
-        "row": 8,
-        "order": 11,
+        "row": 12,
+        "order": 15,
         "position": 6,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -315,8 +423,8 @@
         "clock": "The messenger",
         "unit": "step",
         "place": "Cologne",
-        "row": 9,
-        "order": 12,
+        "row": 13,
+        "order": 16,
         "position": 7,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -334,8 +442,8 @@
         "clock": "Back to the spa",
         "unit": "day",
         "place": "Lippstadt",
-        "row": 10,
-        "order": 13,
+        "row": 14,
+        "order": 17,
         "position": 0,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -353,8 +461,8 @@
         "clock": "Back to the spa",
         "unit": "day",
         "place": "The spa",
-        "row": 7,
-        "order": 14,
+        "row": 11,
+        "order": 18,
         "position": 14,
         "travelerId": "simplicissimus",
         "books": ["The Adventurous Simplicissimus"],
@@ -364,81 +472,109 @@
         "label": "In rags",
         "kind": "arrival",
         "locator": "V.v–vi · lines 12503–12506, 12514–12521",
-        "refs": [0, 1],
+        "refs": [0, 1, 4],
         "note": "Robbed and stripped on the way, he returns to the spa after fourteen days. The time measures the return journey. Herzbruder is worse.",
         "visit": 2
       }
     ],
     "legs": [
       {
+        "from": "pass",
+        "to": "change",
+        "refs": [0, 1],
+        "locator": "IV.xxiii–xxiv and V.i · lines 11793–11802, 11889–11900, 12027–12038 · V.i · lines 12036–12048",
+        "note": "Their guide sets out as if for Rotweil, then turns aside. Rotweil is the apparent destination on the road, never an arrival. The night crossing precedes the purchase of pilgrims’ clothes."
+      },
+      {
+        "from": "change",
+        "to": "boil",
+        "refs": [0, 1],
+        "locator": "V.i · lines 12036–12048 · V.i · lines 11993–12000, 12058–12065",
+        "note": "The village is unnamed. The narrator recalls the safe Swiss roads and the crowded inns before looking back from Zurich to a specific night at Schaffhausen."
+      },
+      {
+        "from": "boil",
+        "to": "rebuke",
+        "refs": [0, 1],
+        "locator": "V.i · lines 11993–12000, 12058–12065 · V.i · lines 12058–12079",
+        "note": "The peas explain why the walkers arrive in such different condition. The switch to a softer penance took place the previous night. At Zurich the narrator first tells his companion about it."
+      },
+      {
+        "from": "rebuke",
+        "to": "conversion",
+        "refs": [0, 1],
+        "locator": "V.i · lines 12058–12079 · V.ii · lines 12099–12105, 12139–12165",
+        "note": "On the way to Einsiedeln the friends fall almost silent. The episode in the church changes the narrator’s mind about confession. The first measured interval starts at the abbey."
+      },
+      {
         "from": "conversion",
         "to": "winter",
         "refs": [0, 1],
         "locator": "V.ii · lines 12099–12105, 12139–12165 · V.ii–iii · lines 12163–12178, 12250–12256",
-        "note": "They winter at Baden. Repeated letters to Lippstadt bring no answer, so Simplicissimus decides to go with Herzbruder to Vienna."
+        "note": "The pair leave after looking at relics and vestments. Winter at Baden is a season, with no dates connecting it to day fourteen of the abbey stay."
       },
       {
         "from": "winter",
         "to": "constance",
         "refs": [0, 1],
         "locator": "V.ii–iii · lines 12163–12178, 12250–12256 · V.iii · lines 12250–12258",
-        "note": "Simplicissimus pays for their horses, arms and servants. Constance comes before their embarkation at Ulm."
+        "note": "They had planned to part in spring. Count Götz replies to Herzbruder from Vienna while the duplicate letters to Lippstadt go unanswered. The two men therefore set out together."
       },
       {
         "from": "constance",
         "to": "embark",
         "refs": [0, 1],
         "locator": "V.iii · lines 12250–12258 · V.iii · lines 12255–12259",
-        "note": "They embark at Ulm. The count of eight days starts here."
+        "note": "Constance belongs to the overland journey. The river passage begins only when they go aboard at Ulm. The narrative supplies no count of travelling days from Baden to the boat."
       },
       {
         "from": "embark",
         "to": "arrive",
         "refs": [0, 1],
         "locator": "V.iii · lines 12255–12259 · V.iii–iv · lines 12257–12259, 12276–12280, 12319–12327",
-        "note": "The journey to Vienna takes eight days. About eight days there pass before his opportunity for advancement. He takes command of a company."
+        "note": "The German passage in V.3 starts its count at Ulm too. The second interval of about eight days begins after landing, before Simplicissimus has any prospect of a command."
       },
       {
         "from": "arrive",
         "to": "battle",
         "refs": [0, 1],
         "locator": "V.iii–iv · lines 12257–12259, 12276–12280, 12319–12327 · V.iv · lines 12326–12336",
-        "note": "They suffer defeat. He takes a leg wound. Herzbruder is badly hurt. The battle has no name in this passage."
+        "note": "Only seven privates in his new company can stand guard. Defeat follows soon, but the narrator gives neither the battlefield’s name nor a count of days since he took command."
       },
       {
         "from": "battle",
         "to": "wounds",
         "refs": [0, 1],
         "locator": "V.iv · lines 12326–12336 · V.iv · lines 12333–12352",
-        "note": "They come back to Vienna where they left their property. Simplicissimus gives up his command to go with Herzbruder to the baths."
+        "note": "Returning to the same city lets them reclaim what they left there. The battle wounds heal before anyone understands the additional symptoms that keep Herzbruder from moving freely."
       },
       {
         "from": "wounds",
         "to": "upstream",
         "refs": [0, 1],
         "locator": "V.iv · lines 12333–12352 · V.v · lines 12361–12365",
-        "note": "They travel up the Danube as far as Ulm. The money travels by draft to Basel."
+        "note": "The friends wait until Herzbruder can ride. They obtain horses and servants in May. Their banker’s draft goes to Basel while the two travellers follow the Danube upstream."
       },
       {
         "from": "upstream",
         "to": "lodge",
         "refs": [0, 1],
         "locator": "V.v · lines 12361–12365 · V.iv–v · lines 12340–12342, 12361–12366",
-        "note": "They rent rooms at the recommended spa in the Black Forest. He leaves Herzbruder to seek help."
+        "note": "They leave the Danube at Ulm and rent lodgings at the recommended baths. Griesbach is identified from the earlier advice in V.iv. The account supplies no intervening stages."
       },
       {
         "from": "lodge",
         "to": "doctors",
         "refs": [0, 1],
         "locator": "V.iv–v · lines 12340–12342, 12361–12366 · V.v · lines 12365–12380",
-        "note": "He seeks money and doctors in Strassburg. They propose a course of about eight weeks. The estimate gives no length for Simplicissimus’s stay."
+        "note": "Simplicissimus leaves his friend at the baths. His money has reached Strassburg by way of Basel. The financial transaction gives no reason to put either traveller in Basel."
       },
       {
         "from": "doctors",
         "to": "livery",
         "refs": [0, 1],
         "locator": "V.v · lines 12365–12380 · V.v · lines 12382–12398",
-        "note": "After planning a visit to his wife, he rides to Strassburg again. He takes back a messenger’s pass and wears a courier’s colours.",
+        "note": "The doctors advise treatment, Herzbruder decides to remain at the spa and the friends discuss the projected visit. A second ride to Strassburg follows, with no dated return from the first.",
         "uncertain": true
       },
       {
@@ -446,21 +582,21 @@
         "to": "jupiter",
         "refs": [0, 1],
         "locator": "V.v · lines 12382–12398 · V.v · lines 12396–12405, 12444–12448",
-        "note": "He arrives by ship, but Jupiter can tell him little of his property. The earlier chapter heading (III.xxiii, lines 9454–9455) makes Cologne a convenient name for a town."
+        "note": "Parties from rival garrisons make the roads unsafe for a lone rider. He sends back his horse and servant, takes the pass from the messenger and embarks in red and white."
       },
       {
         "from": "jupiter",
         "to": "kiss",
         "refs": [0, 1],
         "locator": "V.v · lines 12396–12405, 12444–12448 · V.v · lines 12444–12461, 12489–12504",
-        "note": "He takes the byways to Lippstadt. The family accepts him as a messenger. He delivers the writings, leaves the gifts and kisses his own son in the father’s name before hurrying away."
+        "note": "After an unproductive inquiry in the nominally neutral town he goes by the side roads. His wife’s sister says the commandant helped recover the Cologne money for the adopted boy."
       },
       {
         "from": "kiss",
         "to": "return",
         "refs": [0, 1],
         "locator": "V.v · lines 12444–12461, 12489–12504 · V.v–vi · lines 12503–12506, 12514–12521",
-        "note": "Robbed and stripped on the way, he returns to the spa after fourteen days. The time measures the return journey. Herzbruder is worse."
+        "note": "The father leaves at once when both noses bleed. German V.5 and Goodrick both put the fourteen days between this departure and the return in rags. There is no count for the outward visit."
       }
     ],
     "travelers": [
@@ -472,6 +608,6 @@
       }
     ],
     "colophon": "Only the abbey bar measures a stay. Each new count of days starts from zero.",
-    "notes": ["V.iii · Eight days down the Danube to Vienna.", "V.v · Fourteen days back from his son."]
+    "notes": ["V.ii–iii · Fourteen days at the abbey and eight down the Danube.", "V.v · Fourteen days back from his son."]
   }
 }

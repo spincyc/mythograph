@@ -41,9 +41,9 @@
   },
   "counts": {
     "sheets": 759,
-    "pass": 277,
-    "P0": 136,
-    "P1": 194,
+    "pass": 280,
+    "P0": 134,
+    "P1": 193,
     "P2": 152
   },
   "medians": {
@@ -107,7 +107,7 @@
       "land": {
         "sheets": 172,
         "routes": 14,
-        "stops": 76,
+        "stops": 77,
         "events": 0,
         "spec": 0,
         "relief": 10,
@@ -709,9 +709,9 @@
     {"sheet":"shorter-works-smile","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":1,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":61,"dirBytes":15696,"claims":10},"weak":[],"group":"shorter-works","origin":"new","status":"stub","priority":"P0","required":{"spec":50,"sources":4},"depthScore":0.625,"band":"belowP10","deficits":["sources: 1 < 4","dirBytes: 15696 < historical p25 23148"]},
     {"sheet":"shorter-works-tower","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":2,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":87,"dirBytes":18561,"claims":6},"weak":[],"group":"shorter-works","origin":"new","status":"thin","priority":"P1","required":{"spec":50,"sources":4},"depthScore":0.75,"band":"belowP25","deficits":["sources: 2 < 4","dirBytes: 18561 < historical p25 23148"]},
     {"sheet":"shorter-works-watch","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":2,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":64,"dirBytes":13604,"claims":7},"weak":["https://en.wikipedia.org/wiki/Neal_Stephenson"],"group":"shorter-works","origin":"new","status":"stub","priority":"P0","required":{"spec":50,"sources":4},"depthScore":0.75,"band":"belowP10","deficits":["sources: 2 < 4","dirBytes: 13604 < historical p25 23148","weak_citation: en.wikipedia.org"]},
-    {"sheet":"simplicissimus","chart":"land","archetype":"land","metrics":{"routes":2,"stops":11,"passages":8,"sources":2,"relief":1,"survey":false,"events":0,"tracks":0,"links":0,"structures":158,"spec":0,"dirBytes":55212,"coastVertices":[94]},"weak":[],"group":"simplicissimus","origin":"new","status":"stub","priority":"P0","required":{"routes":8,"stops":40,"passages":18,"sources":5,"relief":6,"coastVertices":5},"depthScore":0.4226851851851852,"band":"belowP25","deficits":["routes: 2 < 8","stops: 11 < 40","passages: 8 < 18","sources: 2 < 5","relief: 1 < 6","dirBytes: 55212 < historical p25 74602"]},
-    {"sheet":"simplicissimus-itinerary","chart":"diagram","archetype":"diagram:itinerary","metrics":{"routes":0,"stops":0,"passages":0,"sources":2,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":10,"dirBytes":19408,"layers":{"stations":10,"travelers":1,"panels":5,"samples":14}},"weak":[],"group":"simplicissimus","origin":"new","status":"thin","priority":"P1","required":{"dirBytes":20480,"sources":4,"layers":{"stations":4,"travelers":1,"panels":1,"samples":1}},"depthScore":0.9079427083333332,"band":"belowP25","deficits":["dirBytes: 19408 < 20480","sources: 2 < 4","dirBytes: 19408 < historical p25 23148"]},
-    {"sheet":"simplicissimus-timeline","chart":"timeline","archetype":"timeline:chronicle","metrics":{"routes":1,"stops":23,"passages":0,"sources":2,"relief":0,"survey":false,"events":23,"tracks":3,"links":6,"structures":0,"spec":0,"dirBytes":20605},"weak":[],"group":"simplicissimus","origin":"new","status":"stub","priority":"P0","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40],"sources":6},"depthScore":0.7459523809523809,"band":"belowP10","deficits":["events: 23 < 28","routes: 1 < 5 and stops: 23 < 40","sources: 2 < 6","dirBytes: 20605 < historical p25 53907"]},
+    {"sheet":"simplicissimus","chart":"land","archetype":"land","metrics":{"routes":11,"stops":81,"passages":63,"sources":13,"relief":6,"survey":false,"events":0,"tracks":0,"links":0,"structures":246,"spec":0,"dirBytes":134325,"coastVertices":[94]},"weak":[],"group":"simplicissimus","origin":"new","status":"pass","priority":"P2","required":{"routes":8,"stops":40,"passages":18,"sources":5,"relief":6,"coastVertices":5},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
+    {"sheet":"simplicissimus-itinerary","chart":"diagram","archetype":"diagram:itinerary","metrics":{"routes":0,"stops":0,"passages":0,"sources":5,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":10,"dirBytes":27261,"layers":{"stations":14,"travelers":1,"panels":6,"samples":18}},"weak":[],"group":"simplicissimus","origin":"new","status":"pass","priority":"P2","required":{"dirBytes":20480,"sources":4,"layers":{"stations":4,"travelers":1,"panels":1,"samples":1}},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
+    {"sheet":"simplicissimus-timeline","chart":"timeline","archetype":"timeline:chronicle","metrics":{"routes":6,"stops":87,"passages":0,"sources":17,"relief":0,"survey":false,"events":84,"tracks":5,"links":10,"structures":0,"spec":0,"dirBytes":102591},"weak":[],"group":"simplicissimus","origin":"new","status":"pass","priority":"P2","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40],"sources":6},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
     {"sheet":"snow-crash","chart":"land","archetype":"land","metrics":{"routes":2,"stops":12,"passages":10,"sources":11,"relief":0,"survey":true,"events":0,"tracks":0,"links":0,"structures":122,"spec":0,"dirBytes":47634,"coastVertices":[]},"weak":[],"group":"snow-crash","origin":"new","status":"stub","priority":"P0","required":{"routes":8,"stops":60,"passages":30,"sources":5},"depthScore":0.4458333333333333,"band":"belowP25","deficits":["routes: 2 < 8","stops: 12 < 60","passages: 10 < 30","dirBytes: 47634 < historical p25 74602"]},
     {"sheet":"snow-crash-cards","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":4,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":71,"dirBytes":18476,"claims":18},"weak":[],"group":"snow-crash","origin":"new","status":"thin","priority":"P1","required":{"spec":50,"sources":4},"depthScore":1,"band":"belowP25","deficits":["dirBytes: 18476 < historical p25 23148"]},
     {"sheet":"snow-crash-timeline","chart":"timeline","archetype":"timeline:clock","metrics":{"routes":1,"stops":6,"passages":0,"sources":7,"relief":0,"survey":false,"events":9,"tracks":3,"links":1,"structures":0,"spec":0,"dirBytes":12427},"weak":[],"group":"snow-crash","origin":"new","status":"stub","priority":"P0","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40],"sources":6},"depthScore":0.5542857142857143,"band":"belowP10","deficits":["events: 9 < 28","links: 1 < 4","routes: 1 < 5 and stops: 6 < 40","dirBytes: 12427 < historical p25 53907"]},
