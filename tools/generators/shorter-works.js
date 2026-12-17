@@ -649,6 +649,181 @@ function writing() {
     note: "Each rectangle counts an hour. A dot begins a stretch of concentration. The central break divides the second strip without assigning the interruption a duration. The writer describes his own practice and gives no productivity rate." };
 }
 
+// Natural Earth v5.1.2, in [longitude, latitude]. The kit's 110m land
+// omits islands that carry a landing. Replace only short approaches with
+// 50m land arcs (simplified to 0.035–0.1°) and retain those islands at 10m.
+// Arc endpoints name their neighbours in the original coastline.
+function cableTerrain(M, map, base) {
+  const approaches = [
+    [[-3.62, 50.23], [-3.79, 50.23], [-4.19, 50.39], [-4.73, 50.29], [-5.01, 50.16], [-5.12, 50.04],
+     [-5.23, 50.02], [-5.43, 50.1], [-5.66, 50.08], [-5.57, 50.2], [-5.34, 50.25], [-4.58, 50.78],
+     [-4.52, 50.98], [-4.3, 51.03], [-4.31, 51.21]], // Cornwall
+    [[129.47, 35.63], [129.21, 35.18], [128.51, 35.1], [128.44, 34.87], [128.04, 35.02], [127.71, 34.95],
+     [127.72, 34.72], [127.4, 34.82], [127.48, 34.63], [127.32, 34.46], [127.17, 34.55], [127.25, 34.76],
+     [126.9, 34.44], [126.75, 34.51], [126.53, 34.31], [126.26, 34.67], [126.52, 34.7], [126.59, 34.82],
+     [126.42, 34.82], [126.29, 35.15], [126.61, 35.57], [126.49, 35.61], [126.56, 35.68]], // Geoje
+    [[115.89, 22.78], [115.64, 22.85], [115.38, 22.72], [115.2, 22.82], [114.85, 22.62], [114.65, 22.76],
+     [114.55, 22.53], [114.27, 22.54], [114.34, 22.4], [114.27, 22.3], [113.9, 22.4], [114.02, 22.51],
+     [113.62, 22.86], [113.62, 23.13], [113.52, 23.1], [113.33, 22.91], [113.55, 22.59], [113.55, 22.22],
+     [113.15, 22.07], [113.09, 22.21], [112.95, 21.91], [112.81, 21.94], [112.59, 21.78], [112.36, 21.98],
+     [112.39, 21.8], [112.3, 21.74], [111.94, 21.85], [111.6, 21.56], [111.02, 21.51], [111, 21.43],
+     [110.79, 21.4]], // Pearl River
+    [[99.87, 9.21], [99.99, 8.59], [100.28, 8.27], [100.55, 7.23], [100.28, 7.55], [100.26, 7.77],
+     [100.16, 7.6], [100.42, 7.19], [101.02, 6.86], [101.5, 6.87], [103.2, 5.26], [103.45, 4.67],
+     [103.36, 3.77], [103.44, 2.93], [103.81, 2.58], [104.22, 1.72], [104.25, 1.39], [103.98, 1.62],
+     [103.99, 1.45], [103.48, 1.33], [103.36, 1.55], [102.73, 1.86], [101.3, 2.89], [101.3, 3.25],
+     [100.72, 3.97], [100.8, 4.02], [100.61, 4.37], [100.26, 6.18], [99.7, 6.88], [99.6, 7.36], [99.36, 7.37],
+     [99.05, 7.89], [98.5, 8.38]], // Malay Peninsula
+    [[33.92, 27.65], [33.76, 28.05], [33.25, 28.57], [32.57, 29.97], [32.36, 29.63], [32.9, 28.57],
+     [33.55, 27.9], [33.55, 27.61], [33.85, 27.18], [34.1, 26.14]], // Gulf of Suez
+    [[39.27, 15.92], [39.79, 15.12], [39.86, 15.47], [40.2, 15.01], [41.18, 14.62], [41.66, 13.98],
+     [42.25, 13.59], [42.4, 13.21], [42.8, 12.86], [43.08, 12.82], [43.38, 12.09], [42.72, 11.74]], // Bab el Mandeb
+    [[54.01, 24.12], [54.4, 24.28], [54.75, 24.81], [55.94, 25.79], [56.38, 26.36], [56.37, 25.02],
+     [56.85, 24.24]], // Strait of Hormuz
+    [[-4.37, 36.68], [-4.43, 36.7], [-4.67, 36.51], [-5.17, 36.42], [-5.36, 36.13], [-5.44, 36.15],
+     [-5.46, 36.07], [-5.63, 36.03], [-6.04, 36.19], [-6.23, 36.43], [-6.27, 36.6], [-6.38, 36.64],
+     [-6.41, 36.73], [-6.22, 36.91], [-6.4, 36.83], [-6.52, 36.94]], // Gibraltar
+  ];
+  const shores = base.map(ring => ring.slice());
+  const matches = point => ([x, y]) => x === point[0] && y === point[1];
+  for (const arc of approaches) {
+    const ring = shores.find(r => r.some(matches(arc[0])));
+    if (!ring) throw Error("Check FLAG shoreline source");
+    const first = ring.findIndex(matches(arc[0])), last = ring.findIndex(matches(arc.at(-1)));
+    if (last <= first) throw Error("Check FLAG shoreline joins");
+    ring.splice(first, last - first + 1, ...arc);
+  }
+  const islands = [
+    [[100.31, 5.45], [100.34, 5.42], [100.29, 5.26], [100.18, 5.27], [100.19, 5.4], [100.18, 5.46],
+     [100.21, 5.44], [100.27, 5.47]], // Penang
+    [[113.85, 22.2], [113.84, 22.23], [113.89, 22.29], [113.98, 22.3], [114.04, 22.35], [114.05, 22.32],
+     [114.01, 22.31], [114, 22.22], [113.95, 22.24], [113.92, 22.21], [113.89, 22.22]], // Lan Tao
+    [[128.75, 34.87], [128.72, 34.84], [128.74, 34.79], [128.69, 34.81], [128.66, 34.77], [128.69, 34.74],
+     [128.68, 34.72], [128.58, 34.71], [128.62, 34.73], [128.6, 34.77], [128.57, 34.75], [128.56, 34.78],
+     [128.59, 34.79], [128.6, 34.84], [128.53, 34.81], [128.49, 34.85], [128.49, 34.88], [128.57, 34.91],
+     [128.65, 34.89], [128.61, 34.95], [128.69, 34.99], [128.68, 35], [128.7, 35.03], [128.72, 35.02],
+     [128.73, 34.94], [128.71, 34.88], [128.74, 34.89]], // Koje-do
+  ];
+  // Caspian hole from 110m land. Lake shores from 50m lakes.
+  const lakes = [
+    [[49.11, 41.28], [50.39, 40.26], [49.57, 40.18], [48.86, 38.82], [49.2, 37.58], [52.26, 36.7],
+     [53.92, 37.2], [53.88, 38.95], [53.1, 39.29], [53.36, 39.98], [52.69, 40.03], [52.92, 40.88],
+     [54.74, 40.95], [53.72, 42.12], [52.92, 41.87], [52.81, 41.14], [52.5, 42.79], [51.34, 43.13],
+     [50.31, 44.61], [51.28, 44.51], [51.32, 45.25], [53.04, 45.26], [53.22, 46.23], [53.04, 46.85],
+     [51.19, 47.05], [47.68, 45.64], [46.68, 44.61]], // Caspian Sea
+    [[34.72, -0.09], [34.08, -0.58], [33.92, -1.51], [33.3, -1.92], [33.77, -2.24], [32.94, -2.42],
+     [32.76, -2.98], [32.81, -2.52], [32.24, -2.28], [31.97, -2.61], [31.66, -2.02], [31.95, -0.13],
+     [33.36, 0.47], [34.28, -0.35]], // Lake Victoria
+    [[30.81, -8.58], [30.46, -8.5], [30.15, -7.3], [29.19, -6.04], [29.18, -3.35], [29.81, -5.11],
+     [29.72, -6.24], [30.53, -6.92], [31.14, -8.45], [31.18, -8.74]], // Lake Tanganyika
+    [[35.26, -14.28], [34.88, -14.01], [34.71, -14.26], [34.32, -13.38], [34.19, -10.59], [33.96, -9.53],
+     [34.52, -10.03], [34.96, -11.58], [34.87, -13.7]], // Lake Malawi
+    [[109.86, 55.54], [109.54, 54.12], [108.53, 53.51], [108.98, 53.39], [106.31, 52.32], [105.97, 51.77],
+     [104.66, 51.48], [103.72, 51.71], [105.17, 51.91], [106.54, 52.71], [108.22, 53.98], [109.24, 55.57]], // Lake Baikal
+    [[29.84, 61.23], [30.85, 61.78], [32.9, 60.69], [32.58, 60.21], [31.11, 59.93]], // Lake Ladoga
+    [[36.42, 61.39], [35.86, 60.87], [34.85, 61.03], [35.61, 61.2], [34.34, 61.83], [34.59, 61.94], [34, 62.52],
+     [35.11, 62.05], [35.54, 62.35], [34.49, 62.9], [35.74, 62.52], [35.69, 62.04]], // Lake Onega
+    [[78.99, 46.75], [79.24, 46.68], [79.02, 46.45], [78.45, 46.3], [75.46, 46.67], [74.28, 46], [74.09, 45.51],
+     [74.06, 44.99], [73.44, 45.81], [74.63, 46.75], [78.3, 46.47]], // Lake Balkhash
+  ];
+  // Named reaches from 50m rivers_lake_centerlines joined downstream
+  // across lake centre lines and simplified to 0.22° before projection.
+  const rivers = [
+    [[33.19, 0.43], [32.84, 1.4], [32.1, 1.66], [32.3, 2.2], [31.37, 2.19], [31.4, 2.95], [32.02, 3.61],
+     [31.52, 4.33], [31.77, 5.7], [30.55, 7.52], [30.2, 8.93], [30.46, 9.49], [31.52, 9.38], [32.27, 10.15],
+     [32.11, 10.51], [32.65, 11.1], [32.8, 13], [32.2, 14.64], [32.49, 15.63], [32.63, 16.26], [33.63, 16.82], [33.94, 18.11],
+     [33.14, 19.5], [31.3, 18.02], [30.81, 18.15], [30.51, 18.79], [30.37, 20.77], [31.54, 22.25],
+     [32.86, 23.21], [32.92, 24.77], [32.5, 25.48], [32.73, 26.13], [32.02, 26.2], [30.87, 27.5],
+     [30.74, 28.23], [31.24, 30.12], [30.4, 31.46]], // Nile to Rosetta
+    [[31.24, 30.12], [31.24, 30.93], [31.84, 31.53]], // Damietta
+    [[37.18, 11.04], [37.2, 11.91], [38.46, 11.04], [38.38, 10.14], [37.66, 9.88], [36.48, 10.47], [35.72, 10],
+     [35.35, 10.16], [35.16, 11.14], [34.41, 11.64], [33.57, 14.34], [32.49, 15.63]], // Blue Nile
+    [[-10.73, 9.09], [-10.8, 10.29], [-9.66, 10.68], [-6.95, 13.32], [-4.41, 14.31], [-3.03, 16.65],
+     [-0.46, 16.96], [0.74, 15.41], [0.68, 14.99], [2.31, 13.3], [2.52, 12.55], [4.69, 10.96], [4.65, 9.31],
+     [6.29, 8.71], [6.72, 8.14], [6.71, 5.98], [6.08, 4.29]], // Niger
+    [[8.22, 48.05], [9.3, 48.08], [12.03, 49.03], [14.58, 48.22], [16.21, 48.38], [17.76, 47.77],
+     [19.07, 47.81], [18.73, 46.01], [19, 45.4], [20.25, 45.15], [20.73, 44.69], [22.64, 44.65], [22.92, 43.83],
+     [25.5, 43.67], [28.02, 44.34], [28.08, 45.41], [29.68, 45.15]], // Danube
+    [[8.75, 46.68], [9.52, 46.91], [9.63, 47.47], [7.53, 47.67], [8.49, 49.33], [8.3, 49.98], [7.61, 50.22],
+     [6.36, 51.78], [3.98, 51.85]], // Rhine
+    [[41.46, 40.18], [40.17, 39.89], [40.12, 39.57], [38.49, 39.45], [38.81, 38.87], [38.37, 38.55],
+     [39.25, 38.15], [37.85, 37.29], [38.27, 36.56], [38.08, 36.07], [39.83, 35.68], [40.99, 34.43],
+     [42.37, 34.33], [42.88, 33.58], [44.12, 33.05], [44.77, 31.48], [46.48, 30.9], [47.44, 31], [48.55, 29.96]], // Euphrates to the Gulf
+    [[39.64, 38.42], [40.43, 37.83], [41.8, 37.71], [42.9, 36.69], [43.85, 34.19], [44.4, 33.97], [44.4, 33.29],
+     [45.38, 32.6], [46.69, 32.44], [47.44, 31]], // Tigris
+    [[81.64, 31.45], [81.19, 31.67], [81.19, 32.32], [79.73, 32.44], [75.79, 35.33], [74.7, 35.84],
+     [74.34, 35.41], [73.42, 35.54], [72.89, 35], [72.84, 34.2], [72.04, 33.76], [70.86, 31.57], [70.61, 29.02],
+     [68.34, 27.6], [67.91, 26.91], [68.35, 25.14], [67.45, 24.04]], // Indus
+    [[79.84, 30.89], [79.74, 30.54], [78.2, 30], [78.02, 29.49], [78.43, 28.15], [79.52, 27.57], [80.65, 26.14],
+     [82.23, 25.24], [82.88, 25.14], [83.17, 25.51], [84.43, 25.75], [87.52, 25.37], [88.86, 23.86],
+     [89.35, 21.72]], // Ganges
+    [[82.4, 30.41], [84.85, 29.21], [90.08, 29.36], [93.25, 29.01], [95.29, 29.85], [95.39, 29.41],
+     [94.81, 28.85], [95.44, 27.88], [94.44, 27.01], [89.89, 25.9], [89.71, 23.96], [90.27, 23.46],
+     [90.44, 22.75]], // Brahmaputra
+    [[73.65, 20.01], [76.71, 18.99], [78.95, 19.06], [80.32, 18.69], [80.99, 17.62], [82.34, 16.71]], // Godavari
+    [[97.98, 28.42], [98.34, 28.01], [98.04, 27.71], [98.37, 26.85], [98.1, 25.87], [97.29, 25.31],
+     [97.18, 24.21], [96.33, 24.15], [96.01, 21.91], [95.48, 21.87], [94.74, 20.85], [95.17, 19.71],
+     [95.07, 18.59], [95.65, 17.39], [94.89, 16.18]], // Irrawaddy
+    [[96.94, 31.97], [97.38, 30.78], [98.62, 29.13], [99.34, 25.32], [100.51, 24.54], [100.07, 23.28],
+     [101.15, 21.58], [100.11, 20.26], [100.32, 20.39], [100.65, 19.83], [102.2, 20.06], [101.46, 17.9],
+     [102.1, 18.21], [102.66, 17.82], [103.29, 18.41], [103.95, 18.32], [104.82, 17.3], [104.82, 16.47],
+     [105.64, 15.66], [106.02, 12.43], [104.95, 11.59], [105.38, 10.64], [106.14, 10.22]], // Mekong
+    [[103.92, 25.88], [103.81, 25.13], [103.06, 24.68], [103.23, 23.8], [104.54, 24.74], [105.21, 24.99],
+     [105.99, 24.66], [106.96, 25.22], [107.9, 23.72], [108.45, 24.03], [109.9, 23.43], [111.3, 23.48],
+     [111.71, 23.16], [112.8, 23.15], [113.55, 22.59]], // Pearl River system
+    [[90.79, 34.3], [92.99, 34.1], [94.66, 34.74], [97.01, 33.31], [98.86, 31.32], [98.61, 31.21],
+     [99.6, 27.43], [100, 26.9], [100.39, 27.84], [100.46, 26.24], [101.73, 26.6], [101.91, 25.98],
+     [102.99, 26.4], [102.9, 27.31], [103.85, 28.67], [105.86, 28.84], [106.57, 29.59], [107.63, 29.87],
+     [108.5, 30.89], [111.16, 30.83], [111.54, 30.29], [112.25, 30.28], [112.41, 29.74], [113.1, 29.46],
+     [114.4, 30.66], [115.5, 29.88], [116.33, 29.82], [118.31, 31.34], [118.69, 32.07], [119.64, 32.24],
+     [120.07, 31.96]], // Yangtze
+    [[96.16, 35.13], [97.29, 34.84], [97.93, 35.08], [98.47, 34.44], [99, 34.43], [99.32, 33.75],
+     [100.19, 33.6], [100.74, 33.93], [102.39, 33.43], [102.21, 33.9], [100.38, 34.83], [100.25, 35.7],
+     [100.9, 36.14], [102.95, 35.81], [104, 36.08], [104.71, 36.63], [104.35, 37.17], [105.91, 37.66],
+     [106.87, 39.08], [106.72, 40.02], [107.86, 40.86], [111.41, 40.01], [110.5, 38.11], [110.78, 37.61],
+     [110.38, 37.01], [110.58, 35.53], [110.27, 34.64], [111.84, 35.07], [114.68, 34.93], [117.35, 37.08],
+     [119.04, 37.81]], // Yellow River
+  ];
+  // Indicative axes within the 10m geography_regions_polys ranges, except Banthat.
+  // They give continental context, with no surveyed peaks or cable fixes.
+  const ridges = [
+    [[6.3, 44.3], [7.1, 46], [10.6, 46.8], [14.7, 47]], // Alps
+    [[39, 44.3], [44.2, 43], [47.9, 41.5]], // Caucasus
+    [[47, 34.6], [49.4, 32.5], [52.9, 28.9], [54.9, 27.7]], // Zagros
+    [[67.6, 35.9], [71, 36.4], [74.2, 36]], // Hindu Kush
+    [[75.8, 36.9], [77.4, 35.2], [79, 34.4]], // Karakoram
+    [[76.8, 33], [79.9, 31], [83.9, 28.9], [89, 28], [94.3, 28.3]], // Himalayas
+  ];
+  const hills = [
+    [[-8.5, 30.1], [-5.3, 32.6], [0.5, 34.6], [7.2, 35.5]], // Atlas
+    [[36.3, 28.1], [37.6, 26.5], [39.4, 23.8]], // Hejaz
+    [[41.5, 20.7], [43.4, 17.4]], // Asir
+    [[38.3, 16.5], [38.9, 12], [38.4, 8.4], [39, 5.9]], // Ethiopian Highlands
+    [[73.5, 19.5], [74.1, 16.5], [75.4, 13.3], [76.5, 11.3]], // Western Ghats
+    // Banthat uplands, from Fig. 1 in Khunweechuay et al. (2023).
+    // The mark indicates the range, leaving the two highway cuts unplaced.
+    [[99.83, 7.55], [100.02, 7.13]],
+    [[104.6, 20.4], [104.3, 18.9], [106.8, 16.2], [108.3, 12.1]], // Annamites
+  ];
+  // Natural Earth 10m geography_regions_polys desert outlines, simplified to 0.5°.
+  const deserts = [
+    [[17.9, 29.56], [32.3, 30.63], [35.7, 22.95], [36.87, 22.02], [38.46, 15.16], [37.73, 13.48],
+     [36.62, 15.25], [36.07, 15], [35.13, 12.82], [33.75, 12.11], [33.55, 9.96], [29.44, 9.34], [21.3, 10.64],
+     [19.99, 9.95], [19.87, 11.11], [17.14, 11.54], [17.61, 10.2], [16.2, 11.55], [15.78, 10.06], [14.77, 9.95],
+     [13.33, 12.42], [8.42, 14.09], [-0.43, 13.87], [-3.8, 14.92], [-2.07, 16.18], [-2.9, 16.49],
+     [-0.24, 16.71], [-1.23, 17.16], [-4.91, 15.66], [-4.86, 14.75], [-13.98, 14.92], [-16.48, 15.77],
+     [-16.12, 20.24], [-17.05, 21.14], [-14.46, 26.18], [-12.62, 28], [-8.24, 28.84], [5.63, 34.61],
+     [8.7, 34.21], [12.08, 31.8]], // SAHARA
+    [[52.12, 22.62], [55.54, 23.64], [56.19, 21.56], [54.85, 19.35], [53.1, 18.18], [47.22, 16.61],
+     [44.86, 17.3], [45.05, 19.2], [49.74, 24.25]], // RUB’ AL KHALI
+  ];
+  return {
+    coast: [...M.shores(map, shores, { smallest: 21 }), ...M.shores(map, islands, { smallest: 0.1 })],
+    lakes: M.shores(map, lakes), rivers: M.streams(map, rivers),
+    ridges: M.streams(map, ridges), hills: M.streams(map, hills), deserts: M.shores(map, deserts),
+  };
+}
+
 // The cable has its own scale. Reproject public-domain Natural Earth outlines
 // from the kit's local world file. Only markers are surveyed localities.
 // Intermediate bends are drawing points in the sea, never geographic fixes.
@@ -664,9 +839,9 @@ function cable() {
     Penang: [100.24963, 5.37292, "GeoNames · island", "https://www.geonames.org/1735107/"],
   };
   const offsets = {
-    Porthcurno: [12, -14], Estepona: [12, -12], Palermo: [10, -14], Alexandria: [-14, 10],
+    Porthcurno: [-11, -7], Estepona: [12, -12], Palermo: [10, -14], Alexandria: [-14, 10],
     "Port Said": [12, -8], Suez: [15, 14], Dubai: [8, -12], Bombay: [14, -9],
-    "Ban Pak Bara": [-12, -12, 2], Songkhla: [15, -10], Penang: [-11, 16],
+    "Ban Pak Bara": [0, -38, 2], Songkhla: [0, -16], Penang: [-13, 25],
     "Lan Tao Island": [-14, -7], Shanghai: [-12, -7], "Koje-do Island": [-10, -14],
     Ninomiya: [11, -11], Miura: [11, 14, 4],
   };
@@ -680,27 +855,41 @@ function cable() {
     controls.push({ id: name, lon, lat, at });
     settlements[name] = { at, offset: [dx, dy], minZoom, major: ["Penang", "Porthcurno", "Ninomiya", "Dubai"].includes(name) };
   }
-  const fit = fitProjection({ controls, kind: "equirectangular", barAtLatitude: 29, scale: { distance: 2000, units: "km" } });
-  if (fit.maxResidual > 4 || fit.inversions.length) throw Error("Check FLAG projection");
+  const mapSources = [
+    ...sources,
+    "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
+    "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+    "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-rivers-lake-centerlines/",
+    "https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
+    "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+    "https://jssm.umt.edu.my/wp-content/uploads/sites/51/2023/03/JSSM-V18N1-ARTIKEL-3-REVISED-RESIZED.pdf",
+  ];
+  const fit = fitProjection({ controls, kind: "equirectangular", tolerance: 0.1, barAtLatitude: 29, scale: { distance: 2000, units: "km" } });
+  if (fit.maxResidual >= fit.tolerance || fit.inversions.length) throw Error("Check FLAG projection");
   const lines = [], passages = [];
   function span(from, to, via, mode = "sea") {
     passages.push({ from, to, via, mode });
     lines.push({ points: [anchors[from], ...via, anchors[to]], weight: mode === "sea" ? 3 : 5, kind: "cable" });
   }
-  span("Porthcurno", "Estepona", [[85, 316], [72, 371], [78, 409], [100, 419]]);
+  span("Porthcurno", "Estepona", [[85, 316], [72, 371], [78, 409], [100, 419], [111, 419], [114, 417]]);
   span("Estepona", "Palermo", [[127, 416], [189, 399], [240, 396], [257, 394]]);
-  span("Palermo", "Alexandria", [[277, 393], [294, 426], [356, 449]]);
-  span("Palermo", "Port Said", [[277, 393], [294, 426], [381, 444]]);
+  const messina = [[263, 394], [274, 396], [275.5, 399], [275.4, 402], [294, 426]];
+  span("Palermo", "Alexandria", [...messina, [356, 449]]);
+  span("Palermo", "Port Said", [...messina, [381, 444]]);
   span("Alexandria", "Suez", [[400, 470]], "land");
   span("Port Said", "Suez", [[405, 465]], "land");
-  span("Suez", "Dubai", [[420, 495], [460, 573], [482, 628], [536, 619], [621, 561], [609, 508], [589, 505]]);
-  span("Dubai", "Bombay", [[589, 505], [609, 508], [637, 550]]);
+  // Both schematic legs pass through Hormuz. Follow the gulf between
+  // the projected shores even where the straits narrow to a few pixels.
+  const hormuz = [[585, 507], [591, 501], [597, 512], [609, 518]];
+  span("Suez", "Dubai", [[407, 475], [410, 483], [416, 492], [460, 573], [486, 615],
+    [490, 625], [494, 628], [536, 619], [627, 558], ...hormuz.slice().reverse()]);
+  span("Dubai", "Bombay", [...hormuz, [637, 550]]);
   const india = [[713, 627], [753, 698], [815, 694], [860, 648], [892, 655]];
   span("Bombay", "Ban Pak Bara", [...india, [913, 673]]);
   span("Bombay", "Penang", [...india, [918, 696]]);
   span("Ban Pak Bara", "Songkhla", [[929, 674]], "land");
   span("Songkhla", "Lan Tao Island", [[977, 661], [1032, 635], [1052, 582]]);
-  const china = [[1075, 532], [1085, 511], [1118, 476]];
+  const china = [[1044, 542], [1075, 532], [1085, 511], [1118, 476]];
   span("Lan Tao Island", "Shanghai", [...china, [1107, 467]]);
   span("Lan Tao Island", "Koje-do Island", [...china, [1134, 442]]);
   passages.push({ from: "Ninomiya", to: "Miura", directed: true,
@@ -714,7 +903,7 @@ function cable() {
     Suez: "Both land crossings reach Suez. The account follows the line down the Red Sea, with a possible branch to Jedda.",
     Dubai: "The projected route rounds the Arabian Peninsula. Dubai is to house the operations centre.",
     Bombay: "The report calls the landing Bombay. From here the plan rounds India and crosses the Bay of Bengal.",
-    "Ban Pak Bara": "The Andaman Sea approach gives way to an overland crossing of Thailand.",
+    "Ban Pak Bara": "The Andaman Sea approach gives way to an overland crossing of Thailand. Stephenson describes two highway routes, with crews breaking through rock in the mountains. One line here stands for both crossings.",
     Songkhla: "The connection returns to the sea on the eastern side of Thailand.",
     Penang: "The island receives a branch. This pin locates the island. The report leaves the junction offshore and the gardens are a reporting stop.",
     "Lan Tao Island": "Stephenson uses this spelling for the Hong Kong island. Farther north the plan forks in the East China Sea.",
@@ -726,7 +915,9 @@ function cable() {
   function route(id, name, stops, note) {
     const visits = stops.map(place => ({
       id: id + "/" + place.toLowerCase().replaceAll(" ", "-"), place, label: place,
-      locator: id === "japan" ? "Wired · Japanese landing stations, KDD and IDC" : "Wired · FLAG system, Porthcurno to Japan",
+      locator: id === "japan" ? "Wired · Japanese landing stations, KDD and IDC"
+        : place === "Ban Pak Bara" ? "Wired · FLAG system and the two highway routes across Thailand"
+          : "Wired · FLAG system, Porthcurno to Japan",
       refs: [0, siteRefs[place]], note: notes[place],
       links: place === "Penang" ? [{ label: "The gardens and the wire", hash: "#shorter-works-gardens?item=gardens" }] : [],
     }));
@@ -748,10 +939,10 @@ function cable() {
     "FLAG · 1996": [684, 218, 0, 32, "polity"],
     "28,000 km from England to Japan": [684, 259, 0, 23, "chamber"],
     "September 1997 · projected finish": [684, 291, 0, 17, "chamber"],
-    "EUROPE": [275, 262, 0, 17, "region"], "AFRICA": [273, 618, 0, 23, "region"],
+    "EUROPE": [316, 272, 0, 17, "region"], "AFRICA": [273, 618, 0, 23, "region"],
     "ASIA": [807, 367, 0, 25, "region"], "INDIA": [785, 531, 0, 14, "polity"],
-    "CHINA": [954, 462, 0, 17, "polity"], "JAPAN": [1230, 360, 0, 15, "polity"],
-    "EGYPT": [367, 501, 0, 12, "polity"], "THAILAND": [922, 594, 0, 12, "polity"],
+    "CHINA": [954, 462, 0, 17, "polity"], "JAPAN": [1290, 380, 0, 15, "polity"],
+    "EGYPT": [367, 501, 0, 12, "polity"], "THAILAND": [927, 612, 0, 12, "polity"],
     "Indian Ocean": [699, 785, 0, 24, "sea"], "Pacific Ocean": [1219, 616, 0, 21, "sea"],
     "Arabian Sea": [640, 612, 0, 14, "sea"], "Bay of Bengal": [845, 605, 0, 13, "sea"],
     "Two carriers, two landings": [1104, 247, 0, 17, "chamber"],
@@ -760,11 +951,11 @@ function cable() {
     "The gardens tell a different story.": [946, 856, 0, 16, "chamber"],
   };
   return {
-    name: "The FLAG proposal", anchors, sources,
+    name: "The FLAG proposal", anchors, sources: mapSources,
     geography: { chart: "land", lines, symbolScale: 0.7, climate: "none", cartouche: [213, 811],
       compass: [1285, 821], scale: { ...fit.scale, width: K.round(fit.scale.width), label: "2,000 km at 29° N" } },
-    note: "The planned 1996 cable links the named localities. Lines and offshore forks are schematic. Japan’s two terminals stand apart where the exact final course is unknown. The reporting team missed over half the countries. Natural Earth supplies coasts and city points, with other locations from GeoNames (CC BY 4.0). North is up. Zoom to separate close neighbours.",
-    land: { coast: M.shores(map, base, { smallest: 21 }) },
+    note: "The planned 1996 cable links the named localities. Lines and offshore forks are schematic. Japan’s two terminals stand apart where the exact final course is unknown. The reporting team missed over half the countries. Natural Earth supplies coasts, inland waters, terrain regions and city points. Khunweechuay and colleagues map the Banthat uplands. All ranges are approximate. Other locations come from GeoNames (CC BY 4.0). North is up. Zoom to separate close neighbours.",
+    land: cableTerrain(M, map, base),
     places: { settlements, titles, regions: { "Across Egypt": [302, 386, 214, 147], "Andaman Sea": [806, 594, 248, 170], "Japanese landings": [1190, 396, 88, 60] } },
     books: [{ title: readings.find(w => w.id === key).title, sources, routes,
       limits: "Wired gives a planned length and a forecast. The map locates towns and islands, leaving individual cable stations and the eventual completion date open." }],

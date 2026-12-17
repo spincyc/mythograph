@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const { describe, test } = require("node:test");
 const companion = require("./companion");
 const diagram = require("../atlas/render/diagram");
+const { contains, polyBox } = require("../atlas/render/base");
 const { plateLimit, renderThumbSVG } = require("../tools/build");
 const { views } = require("../tools/generators/shorter-works");
 const readings = require("../data/works/shorter.json");
@@ -95,6 +96,28 @@ test("the window log has exactly two timed arrivals over 180 minutes", () => {
   assert.equal(elapsed(m.papers), 25);
   assert.ok(!m.dog.at && !m.theft.at);
   assert.match(m.broadcast.locator, /satire/);
+});
+
+test("FLAG reaches three small islands and crosses the Nile Delta on land", () => {
+  const { land, places, passages } = compiled[group + "-cable"];
+  const towns = places.settlements;
+  for (const name of ["Penang", "Lan Tao Island", "Koje-do Island"]) {
+    const [x, y] = towns[name];
+    const rings = land.coast.filter(ring => contains(ring, x, y));
+    assert.equal(rings.length, 1, name);
+    const [west, north, east, south] = polyBox(rings[0]);
+    assert.ok(east - west < 6 && south - north < 6, name + " merged into the mainland");
+  }
+  const delta = land.rivers.filter(river => {
+    const [x, y] = river.at(-1);
+    return x > towns.Alexandria[0] && x < towns["Port Said"][0] && y < towns.Suez[1];
+  });
+  assert.equal(delta.length, 2, "Rosetta and Damietta branches");
+  const [rosetta, damietta] = delta.sort((a, b) => a.at(-1)[0] - b.at(-1)[0]);
+  assert.deepEqual(rosetta.at(-2), damietta[0], "both arms meet on the Nile");
+  for (const from of ["Alexandria", "Port Said"]) {
+    assert.equal(passages.find(p => p.from === from && p.to === "Suez").mode, "land");
+  }
 });
 
 test("the cable branch links to the gardens as a reporting stop", () => {
