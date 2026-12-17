@@ -1,0 +1,311 @@
+{
+  "chart": "timeline",
+  "note": "The numbers mark pages of the title novella quoted by Roberts, Norman and Raymer. Follow Linter’s reasons for staying, Sma’s objections and the Mind’s defence of his freedom.",
+  "sources": [
+    "https://www.academia.edu/4271206/Culture_al_Subjectivities_the_constitution_of_the_self_in_Iain_M_Bankss_Culture_texts",
+    "https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=141",
+    "https://www.words-and-dirt.com/words/review-iain-m-banks-the-state-of-the-art/",
+    "https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=165",
+    "https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=254",
+    "https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=142"
+  ],
+  "archetype": "chronicle",
+  "cartouche": [700, 40],
+  "calendar": "Passages in reading order",
+  "chronology": {
+    "basis": "The numbers mark pages of the title novella quoted by Roberts, Norman and Raymer. Follow Linter’s reasons for staying, Sma’s objections and the Mind’s defence of his freedom.",
+    "uncertainty": "Each step counts one quoted passage. Gaps between quotations have no measured duration. The hand belongs to Sma’s account. Its possible meaning as a refusal belongs to Norman.",
+    "refs": [0, 1, 2, 3, 4, 5]
+  },
+  "scale": {
+    "unit": "passage",
+    "xLeft": 168,
+    "xRight": 1340,
+    "breakGap": 28,
+    "segments": [
+      { "id": "part1", "mode": "linear", "t0": 0.5, "t1": 11.5, "weight": 11, "breakAfter": false }
+    ]
+  },
+  "tracks": [
+    { "id": "linter", "label": "Linter", "sublabel": "What he wants", "kind": "thread", "tint": "#23596d" },
+    { "id": "sma", "label": "Diziet Sma", "sublabel": "What she recalls", "kind": "thread", "tint": "#8b3326" },
+    { "id": "ship", "label": "The Mind", "sublabel": "How it answers", "kind": "thread", "tint": "#4e6736" }
+  ],
+  "events": [
+    {
+      "id": "memorial",
+      "track": "sma",
+      "name": "The memorial",
+      "date": "p. 124",
+      "locator": "Title novella · p. 124 · Roberts, p. 205, n. 308",
+      "refs": [0],
+      "note": "Sma remembers her anger at a memorial that Roberts places in Paris. What catches her off guard is that humans could make so eloquent a memorial to their own cruelty.",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "t": 1,
+      "readingOrder": 1,
+      "major": false,
+      "segment": "part1",
+      "era": "part1"
+    },
+    {
+      "id": "stay",
+      "track": "linter",
+      "name": "Staying on Earth",
+      "date": "p. 129",
+      "locator": "Title novella · p. 129 · Norman, p. 141",
+      "refs": [1],
+      "note": "Linter tells Sma he intends to stay. When she asks why, he says that even dying tomorrow would leave him glad of these months. The risk draws him.",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "t": 2,
+      "readingOrder": 2,
+      "major": false,
+      "segment": "part1",
+      "era": "part1"
+    },
+    {
+      "id": "warning",
+      "track": "sma",
+      "name": "A warning",
+      "date": "p. 133",
+      "locator": "Title novella · p. 133 · Raymer, Sma’s warning",
+      "refs": [2],
+      "note": "Sma asks Linter to imagine how different Earth could be in 2077. She doubts that a visitor used to stability could keep up with the pace of change.",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "t": 3,
+      "readingOrder": 3,
+      "major": false,
+      "segment": "part1",
+      "era": "part1"
+    },
+    {
+      "id": "intervene",
+      "track": "sma",
+      "name": "A wish to intervene",
+      "date": "pp. 136–137",
+      "locator": "Title novella · pp. 136–137 · Raymer, Sma’s reflection",
+      "refs": [2],
+      "note": "Sma wants the Culture to intervene as fully as possible on Earth. She doubts that either she or Linter will get their wish.",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "t": 4,
+      "readingOrder": 4,
+      "major": false,
+      "segment": "part1",
+      "era": "part1"
+    },
+    {
+      "id": "change",
+      "track": "linter",
+      "name": "A change admitted",
+      "date": "p. 153",
+      "locator": "Title novella · p. 153 · Norman, p. 165",
+      "refs": [3],
+      "note": "Linter smiles uncertainly as he acknowledges that he has changed. Norman gives several possible meanings to his remark about the man he used to be.",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "t": 5,
+      "readingOrder": 5,
+      "major": false,
+      "segment": "part1",
+      "era": "part1"
+    },
+    {
+      "id": "necessity",
+      "track": "linter",
+      "name": "Life by necessity",
+      "date": "p. 156",
+      "locator": "Title novella · p. 156 · Raymer, Linter’s defence",
+      "refs": [2],
+      "note": "Linter values a life shaped by necessity. He tells Sma that the Culture’s power to live as it pleases makes its people seem less real to him.",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "t": 6,
+      "readingOrder": 6,
+      "major": false,
+      "segment": "part1",
+      "era": "part1"
+    },
+    {
+      "id": "freedom",
+      "track": "ship",
+      "name": "Freedom to choose",
+      "date": "pp. 161–162",
+      "locator": "Title novella · pp. 161–162 · Norman, p. 254 and Raymer, the Mind’s reply",
+      "refs": [4, 2],
+      "note": "The Mind puts freedom first. It admits helping Linter change and suggests that asking the ship to do it may show how much of the Culture he carries with him.",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "t": 7,
+      "readingOrder": 7,
+      "major": false,
+      "segment": "part1",
+      "era": "part1"
+    },
+    {
+      "id": "hope",
+      "track": "linter",
+      "name": "Room for failure",
+      "date": "pp. 195–196",
+      "locator": "Title novella · pp. 195–196 · Roberts, pp. 203–204, n. 305",
+      "refs": [0],
+      "note": "Linter says that hope depends on the possibility of failure. He contrasts hope on Earth with the Culture’s confidence in statistics.",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "t": 8,
+      "readingOrder": 8,
+      "major": false,
+      "segment": "part1",
+      "era": "part1"
+    },
+    {
+      "id": "hand",
+      "track": "sma",
+      "name": "A hand goes up",
+      "date": "p. 196",
+      "locator": "Title novella · p. 196 · Norman, p. 142, Sma’s account",
+      "refs": [5],
+      "note": "Sma sees Linter raise one hand. He speaks without shouting. She cannot make out his words.",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "t": 9,
+      "readingOrder": 9,
+      "major": true,
+      "segment": "part1",
+      "era": "part1"
+    },
+    {
+      "id": "grip",
+      "track": "sma",
+      "name": "The grip loosens",
+      "date": "p. 198",
+      "locator": "Title novella · p. 198 · Roberts, pp. 205–206, n. 310",
+      "refs": [0],
+      "note": "Sma describes Linter closing his eyes and his grip slackening. She notices people at the restaurant door and records a voice without naming its owner.",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "t": 10,
+      "readingOrder": 10,
+      "major": false,
+      "segment": "part1",
+      "era": "part1"
+    },
+    {
+      "id": "suffering",
+      "track": "sma",
+      "name": "The value of pain",
+      "date": "p. 201",
+      "locator": "Title novella · p. 201 · Norman, p. 142 and Raymer, Sma’s reflection",
+      "refs": [5, 2],
+      "note": "Sma thinks her people invent reasons to worry when they fret over having too little suffering. She would rather be grateful for their life.",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "t": 11,
+      "readingOrder": 11,
+      "major": false,
+      "segment": "part1",
+      "era": "part1"
+    }
+  ],
+  "eras": [
+    { "id": "part1", "segment": "part1", "t0": 0.5, "t1": 11.5, "label": "Title novella" }
+  ],
+  "axis": {
+    "ticks": [
+      { "segment": "part1", "t": 1, "label": "124", "major": true },
+      { "segment": "part1", "t": 2, "label": "129", "major": true },
+      { "segment": "part1", "t": 3, "label": "133", "major": true },
+      { "segment": "part1", "t": 4, "label": "136–137", "major": true },
+      { "segment": "part1", "t": 5, "label": "153", "major": true },
+      { "segment": "part1", "t": 6, "label": "156", "major": true },
+      { "segment": "part1", "t": 7, "label": "161–162", "major": true },
+      { "segment": "part1", "t": 8, "label": "195–196", "major": true },
+      { "segment": "part1", "t": 9, "label": "196", "major": true },
+      { "segment": "part1", "t": 10, "label": "198", "major": true },
+      { "segment": "part1", "t": 11, "label": "201", "major": true }
+    ]
+  },
+  "links": [
+    {
+      "from": "stay",
+      "to": "warning",
+      "kind": "divergence",
+      "label": "A changing Earth",
+      "shortLabel": "A changing Earth",
+      "note": "Sma questions how long Linter could live on the Earth he loves today.",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "refs": [1, 2],
+      "locator": "Title novella · p. 129 · Norman, p. 141 · Title novella · p. 133 · Raymer, Sma’s warning"
+    },
+    {
+      "from": "necessity",
+      "to": "freedom",
+      "kind": "divergence",
+      "label": "Two freedoms",
+      "shortLabel": "Two freedoms",
+      "note": "Linter wants to live under constraints. The Mind defends his freedom to choose those very constraints.",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "refs": [2, 4],
+      "locator": "Title novella · p. 156 · Raymer, Linter’s defence · Title novella · pp. 161–162 · Norman, p. 254 and Raymer, the Mind’s reply"
+    },
+    {
+      "from": "hope",
+      "to": "hand",
+      "kind": "divergence",
+      "label": "What he says",
+      "shortLabel": "What he says",
+      "note": "Linter explains the value of risk. When he raises a hand, Sma can no longer give his words.",
+      "certainty": "canonical",
+      "books": ["The State of the Art"],
+      "refs": [0, 5],
+      "locator": "Title novella · pp. 195–196 · Roberts, pp. 203–204, n. 305 · Title novella · p. 196 · Norman, p. 142, Sma’s account"
+    }
+  ],
+  "annotations": [
+    {
+      "at": [420, 312],
+      "width": 259,
+      "title": "A century from now",
+      "text": "Linter welcomes the danger. Sma asks if he can bear the speed at which Earth changes."
+    },
+    {
+      "at": [1037, 309],
+      "width": 272,
+      "title": "The chance to fail",
+      "text": "What looks like a danger to Sma makes hope possible for Linter."
+    },
+    {
+      "at": [570, 624],
+      "width": 213,
+      "title": "Two wishes",
+      "text": "Sma wants action on behalf of a planet. Linter asks to change his own life."
+    },
+    {
+      "at": [353, 783],
+      "width": 330,
+      "title": "What the ship grants",
+      "text": "For the Mind, even the decision to give up the Culture’s advantages is an exercise of the freedom the Culture prizes."
+    },
+    {
+      "at": [987, 782],
+      "width": 331,
+      "title": "A voice Sma hears",
+      "text": "Sma can tell that Linter speaks. The words themselves escape her. His grip slackens two pages later."
+    }
+  ]
+}

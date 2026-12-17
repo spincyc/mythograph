@@ -1,0 +1,877 @@
+{
+  "chart": "diagram",
+  "note": "Read Linter’s reasons down the left and Sma’s account down the right. The hand is an emblem. Its pose is imagined. Only the dotted line leads to Norman’s interpretation. Below, compare the ship’s help for one visitor with the Culture’s policy for Earth.",
+  "sources": [
+    "https://www.academia.edu/4271206/Culture_al_Subjectivities_the_constitution_of_the_self_in_Iain_M_Bankss_Culture_texts",
+    "https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=141",
+    "https://www.words-and-dirt.com/words/review-iain-m-banks-the-state-of-the-art/",
+    "https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=165",
+    "https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=254",
+    "https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=142",
+    "https://iainbanks.co.uk/the-works/the-state-of-the-art/"
+  ],
+  "archetype": "board",
+  "cartouche": [700, 112],
+  "subtitle": "The State of the Art · Title novella",
+  "spec": [
+    {
+      "mark": "text",
+      "at": [235, 94],
+      "text": "Dervley Linter",
+      "size": 17,
+      "style": "heading",
+      "tint": "ink",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "text",
+      "at": [235, 145],
+      "text": "What he chooses",
+      "size": 33,
+      "style": "title",
+      "tint": "blue",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "text",
+      "at": [1165, 94],
+      "text": "Diziet Sma",
+      "size": 17,
+      "style": "heading",
+      "tint": "ink",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "text",
+      "at": [1165, 145],
+      "text": "What she sees",
+      "size": 33,
+      "style": "title",
+      "tint": "teal",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "card",
+      "id": "stay",
+      "name": "Staying on Earth",
+      "books": ["The State of the Art"],
+      "locator": "Title novella · p. 129 · Norman, p. 141",
+      "refs": [1],
+      "note": "Linter tells Sma he intends to stay. When she asks why, he says that even dying tomorrow would leave him glad of these months. The risk draws him.",
+      "box": [88.5, 196.5, 293, 83],
+      "title": "To stay on Earth",
+      "text": "He welcomes the risk · p. 129",
+      "size": 29,
+      "tint": "blue",
+      "shape": "round"
+    },
+    {
+      "mark": "card",
+      "id": "change",
+      "name": "A change admitted",
+      "books": ["The State of the Art"],
+      "locator": "Title novella · p. 153 · Norman, p. 165",
+      "refs": [3],
+      "note": "Linter smiles uncertainly as he acknowledges that he has changed. Norman gives several possible meanings to his remark about the man he used to be.",
+      "box": [102, 336.5, 266, 69],
+      "title": "A changed man",
+      "text": "He smiles uncertainly · p. 153",
+      "size": 26,
+      "tint": "blue",
+      "shape": "plain"
+    },
+    {
+      "mark": "card",
+      "id": "necessity",
+      "name": "Life by necessity",
+      "books": ["The State of the Art"],
+      "locator": "Title novella · p. 156 · Raymer, Linter’s defence",
+      "refs": [2],
+      "note": "Linter values a life shaped by necessity. He tells Sma that the Culture’s power to live as it pleases makes its people seem less real to him.",
+      "box": [98.5, 456.5, 273, 69],
+      "title": "Necessity",
+      "text": "He wants limits · p. 156",
+      "size": 28,
+      "tint": "blue",
+      "shape": "plain"
+    },
+    {
+      "mark": "card",
+      "id": "hope",
+      "name": "Room for failure",
+      "books": ["The State of the Art"],
+      "locator": "Title novella · pp. 195–196 · Roberts, pp. 203–204, n. 305",
+      "refs": [0],
+      "note": "Linter says that hope depends on the possibility of failure. He contrasts hope on Earth with the Culture’s confidence in statistics.",
+      "box": [88.5, 577.5, 293, 83],
+      "title": "A chance to fail",
+      "text": "His reason for hope · pp. 195–196",
+      "size": 29,
+      "tint": "blue",
+      "shape": "round"
+    },
+    {
+      "mark": "link",
+      "id": "stay-change",
+      "from": "stay",
+      "to": "change",
+      "name": "His own account",
+      "note": "Linter declares he will stay. He later speaks of how he has changed.",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 2,
+      "arrow": "end",
+      "locator": "Title novella · p. 129 · Norman, p. 141 · Title novella · p. 153 · Norman, p. 165",
+      "refs": [1, 3],
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "link",
+      "id": "change-necessity",
+      "from": "change",
+      "to": "necessity",
+      "name": "What he values",
+      "note": "His words about change lead into a defence of living within limits.",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 2,
+      "arrow": "end",
+      "locator": "Title novella · p. 153 · Norman, p. 165 · Title novella · p. 156 · Raymer, Linter’s defence",
+      "refs": [3, 2],
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "link",
+      "id": "necessity-hope",
+      "from": "necessity",
+      "to": "hope",
+      "name": "The risk he wants",
+      "note": "When things can go wrong, Linter thinks, hope becomes possible.",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 2,
+      "arrow": "end",
+      "locator": "Title novella · p. 156 · Raymer, Linter’s defence · Title novella · pp. 195–196 · Roberts, pp. 203–204, n. 305",
+      "refs": [2, 0],
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [627.6,616.7], [618,611.9], [608.6,606.6], [599.6,600.8], [590.9,594.4], [582.6,587.6], [574.7,580.4],
+        [567.1,572.7], [560,564.7], [553.4,556.2], [547.2,547.4], [541.6,538.3], [536.4,528.8], [531.8,519.1],
+        [527.7,509.2], [524.2,499.1], [521.2,488.7], [518.8,478.3], [517,467.7], [515.7,457], [515.1,446.3],
+        [515.1,435.5], [515.6,424.8], [516.7,414.1], [518.4,403.5], [520.7,393], [523.6,382.6], [527.1,372.5],
+        [531.1,362.5], [535.6,352.8], [540.7,343.3], [546.3,334.1], [552.3,325.2], [558.9,316.7], [565.9,308.6],
+        [573.4,300.9], [581.3,293.5], [589.5,286.7], [598.2,280.3], [607.1,274.3], [616.4,268.9], [626,264],
+        [635.8,259.7], [645.8,255.9], [656.1,252.6], [666.5,249.9], [677,247.8], [687.7,246.3], [698.4,245.3],
+        [709.1,245], [719.8,245.2], [730.6,246.1], [741.2,247.5], [751.8,249.5], [762.2,252.1], [772.5,255.3],
+        [782.5,259], [792.4,263.3]
+      ],
+      "tint": "gold",
+      "weight": 2.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [897.4,386.3], [899.5,393.9], [901.2,401.6], [902.6,409.3], [903.7,417.1], [904.4,424.9], [904.9,432.8],
+        [905,440.7], [904.8,448.6], [904.3,456.4], [903.5,464.2], [902.3,472], [900.9,479.8], [899.1,487.5],
+        [897.1,495.1], [894.7,502.6], [892,510], [889,517.3], [885.8,524.4], [882.2,531.5], [878.4,538.3],
+        [874.3,545.1], [869.9,551.6], [865.3,558], [860.4,564.1], [855.2,570.1], [849.9,575.9], [844.3,581.4],
+        [838.4,586.7], [832.4,591.8], [826.2,596.6], [819.8,601.2], [813.2,605.5], [806.4,609.5], [799.5,613.3],
+        [792.4,616.7]
+      ],
+      "tint": "gold",
+      "weight": 2.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [621.7,629.4], [611.4,624.3], [601.4,618.6], [591.7,612.3], [582.4,605.5], [573.5,598.2], [565,590.5],
+        [556.9,582.3], [549.3,573.6], [542.2,564.5], [535.6,555.1], [529.5,545.3], [524,535.2], [519,524.8],
+        [514.6,514.2], [510.8,503.3], [507.6,492.2], [505.1,481], [503.1,469.7], [501.8,458.2], [501.1,446.7],
+        [501.1,435.2], [501.6,423.7], [502.9,412.2], [504.7,400.9], [507.2,389.6], [510.2,378.5], [513.9,367.6],
+        [518.2,356.9], [523.1,346.5], [528.5,336.3], [534.5,326.5], [541,317], [548.1,307.9], [555.6,299.2],
+        [563.6,290.9], [572,283], [580.9,275.7], [590.1,268.8], [599.7,262.5], [609.7,256.6], [619.9,251.4],
+        [630.5,246.7], [641.2,242.6], [652.2,239.1], [663.4,236.3], [674.7,234], [686.1,232.4], [697.5,231.4],
+        [709,231], [720.6,231.3], [732,232.2], [743.5,233.7], [754.8,235.9], [765.9,238.6], [777,242], [787.8,246],
+        [798.3,250.6]
+      ],
+      "tint": "gold",
+      "weight": 1.1,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [910.9,382.4], [913.1,390.6], [914.9,398.8], [916.4,407.1], [917.6,415.5], [918.4,423.9], [918.9,432.3],
+        [919,440.7], [918.8,449.2], [918.3,457.6], [917.4,466], [916.2,474.3], [914.6,482.6], [912.7,490.9],
+        [910.5,499], [908,507.1], [905.1,515], [901.9,522.8], [898.4,530.5], [894.6,538], [890.5,545.4],
+        [886.1,552.6], [881.4,559.6], [876.4,566.4], [871.2,573.1], [865.7,579.5], [859.9,585.6], [853.9,591.6],
+        [847.7,597.3], [841.2,602.7], [834.5,607.9], [827.6,612.7], [820.6,617.4], [813.3,621.7], [805.9,625.7],
+        [798.3,629.4]
+      ],
+      "tint": "gold",
+      "weight": 1.1,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "shape",
+      "id": "hand",
+      "name": "A hand goes up",
+      "books": ["The State of the Art"],
+      "locator": "Title novella · p. 196 · Norman, p. 142, Sma’s account",
+      "refs": [5],
+      "note": "Sma sees Linter raise one hand. He speaks without shouting. She cannot make out his words.",
+      "points": [
+        [656,599], [654.8,595.5], [653.5,590.9], [651.8,585.3], [649.8,579.1], [647.4,572.8], [644.5,566.7],
+        [641,561], [637.8,557], [634,553.2], [629.8,549.5], [625.4,545.9], [620.7,542.1], [616.1,538.3],
+        [611.5,534.2], [607.1,529.8], [603,525], [599.8,520.6], [596.6,515.8], [593.4,510.6], [590.2,505.1],
+        [587.1,499.6], [584.1,494.1], [581.1,488.7], [578.3,483.5], [575.7,478.8], [573.2,474.6], [571,471],
+        [566.2,464.2], [562.8,460.3], [559.7,457.5], [556,454], [552,450.3], [547.4,446.5], [542.9,442.7],
+        [538.9,439.1], [536,436], [533.6,430.3], [535,426], [538.8,422.2], [545,420], [548.9,419.9], [553.4,420.4],
+        [558.2,421.5], [563,423], [567.8,424.9], [572.6,427.1], [577.7,430.1], [583,434], [586.8,437.6],
+        [591,442.1], [595.2,446.9], [599.4,451.7], [603.4,455.9], [607,459], [613.7,462.7], [619.6,464.1],
+        [624,463], [626,460.5], [627.1,456.5], [627.4,451.3], [627,445], [626.6,441.2], [625.9,437.3],
+        [625.1,433.2], [624,428.5], [622.6,423.1], [621,416.7], [619,409], [617.8,404.4], [616.4,399.2],
+        [614.8,393.4], [613,387.2], [611.2,380.7], [609.2,374], [607.3,367.2], [605.4,360.5], [603.6,353.9],
+        [601.9,347.6], [600.3,341.8], [599,336.5], [597.8,331.9], [597,328], [595.7,317.7], [597.3,314.8],
+        [600,313], [604,310], [609.1,308.1], [614,308], [617.7,309.3], [621,312.4], [625,319], [626.8,322.7],
+        [628.8,327.2], [630.9,332.2], [633.1,337.7], [635.3,343.4], [637.5,349.4], [639.8,355.3], [642,361],
+        [644,366.4], [646.2,372.4], [648.4,378.7], [650.6,385.1], [652.8,391.3], [654.9,397.1], [656.8,402.1],
+        [658.5,406.2], [660,409], [664.6,410.6], [666,399], [665.7,395.1], [665.2,390.4], [664.5,385.1],
+        [663.6,379.2], [662.6,372.9], [661.6,366.4], [660.5,359.8], [659.6,353.2], [658.7,346.9], [658,341],
+        [657.4,335.1], [656.8,329], [656.2,322.7], [655.7,316.4], [655.2,310.3], [654.8,304.3], [654.4,298.7],
+        [654.2,293.5], [654,288.9], [654,285], [654.6,276.8], [656.3,273.3], [659,271], [663.4,268.7],
+        [668.9,267.6], [674,268], [677.9,268.5], [681.4,270.5], [685,278], [686.1,281.6], [687.1,285.8],
+        [688.3,290.7], [689.4,296.1], [690.5,301.8], [691.6,307.8], [692.7,313.9], [693.8,320.1], [694.9,326.3],
+        [696,332.3], [697,338], [698,343.8], [699,350.1], [700,356.6], [701,363.3], [702,369.9], [702.9,376.4],
+        [703.8,382.5], [704.7,388], [705.5,392.9], [706.3,396.9], [707,400], [709.7,405.8], [712,393],
+        [712.4,389.4], [712.8,384.9], [713.3,379.6], [713.7,373.7], [714.2,367.3], [714.7,360.6], [715.1,353.6],
+        [715.6,346.5], [716.1,339.5], [716.6,332.7], [717.1,326.2], [717.6,320.1], [718.1,314.7], [718.5,309.9],
+        [719,306], [721.1,294.9], [723.1,291.7], [726,290], [730.3,287.4], [735.3,286.2], [740,287], [743.2,288.6],
+        [746.4,290.9], [749.2,295.1], [751,302], [751.4,305.8], [751.6,310.4], [751.6,315.4], [751.6,320.9],
+        [751.4,326.8], [751.1,332.7], [750.8,338.8], [750.5,344.8], [750.2,350.5], [750,356], [749.7,362],
+        [749.3,368.3], [748.9,374.7], [748.4,381.1], [748,387.3], [747.6,393.1], [747.2,398.5], [747,403.1],
+        [747,407], [748.1,416.4], [751,417], [753.1,415], [755.5,411.1], [758.7,405.2], [763,397], [765,393.1],
+        [767.3,388.4], [769.9,383], [772.6,377.3], [775.5,371.3], [778.4,365.2], [781.2,359.3], [784,353.8],
+        [786.6,348.7], [789,344.4], [791,341], [796.4,334.2], [800.2,332.7], [804,333], [808.9,334], [813.9,336.9],
+        [817,341], [818.1,343.4], [818.3,345.7], [817.2,350.6], [814,361], [812.8,364.6], [811.4,368.7],
+        [809.8,373.4], [807.9,378.4], [805.9,383.7], [803.8,389.4], [801.6,395.3], [799.3,401.4], [797,407.5],
+        [794.8,413.8], [792.5,420], [790.4,426.2], [788.4,432.2], [786.5,438.1], [784.8,443.7], [783.3,449],
+        [782,454], [780.6,460.7], [779.6,467.1], [778.9,473.4], [778.4,479.5], [778.2,485.4], [778,491.2],
+        [777.9,496.8], [777.8,502.3], [777.6,507.6], [777.3,512.9], [776.8,518], [776,523], [774.6,529.5],
+        [772.8,535.8], [770.9,542], [768.8,547.8], [766.7,553.5], [764.7,558.8], [762.8,563.9], [761.2,568.6],
+        [760,573], [758.7,580.2], [758.1,586.4], [758,591.6], [758,595.8], [758,599], [656,599]
+      ],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 3.3,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "points": [[550,429], [547.3,433.4]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[555,434], [549.9,442.4]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[560,439], [553.1,450.3]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[565,444], [557.1,456.8]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[570,449], [562.1,461.8]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[575,454], [568.1,465.3]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[580,459], [574.9,467.4]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[585,464], [582.3,468.4]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[610,489], [607.9,492.4]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[613,492], [609,498.5]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[616,495], [610.3,504.2]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[619,498], [612.1,509.3]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[622,501], [614.3,513.6]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[625,504], [617,517]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[628,507], [620.3,519.6]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[631,510], [624.1,521.3]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[634,513], [628.3,522.2]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[637,516], [633,522.5]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[640,519], [637.9,522.4]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[669,575], [667.5,577.4]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[674,575], [671.1,579.7]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[679,575], [674.8,581.8]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[684,575], [678.6,583.8]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[689,575], [682.6,585.4]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[694,575], [686.8,586.6]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[699,575], [691.3,587.5]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[704,575], [696,587.9]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[709,575], [701,587.9]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[714,575], [706.3,587.5]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[719,575], [711.8,586.6]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[724,575], [717.6,585.4]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[729,575], [723.6,583.8]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[734,575], [729.8,581.8]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[739,575], [736.1,579.7]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[744,575], [742.5,577.4]],
+      "tint": "gold",
+      "weight": 1.3,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [623,471], [626.4,472.5], [631.2,474.4], [636.8,476.8], [642.7,479.6], [648.3,482.6], [653,486],
+        [657,489.8], [660.8,494], [664.3,498.6], [667.3,503.4], [669.9,508.2], [672,513], [673.5,519.1],
+        [674.1,525.8], [674.2,532.4], [674,538], [674,542]
+      ],
+      "tint": "ink",
+      "weight": 1.7,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [640,447], [642.8,448.6], [646.5,451], [651.2,453.6], [657,456.1], [664,458], [668.7,458.6], [674.1,459],
+        [680,459.1], [686.2,459.2], [692.7,459.2], [699.1,459.3], [705.5,459.6], [711.5,460.1], [717,461],
+        [723,462.5], [729.1,464.5], [735.1,466.8], [740.8,469.2], [746.2,471.6], [750.9,473.8], [754.9,475.7],
+        [758,477]
+      ],
+      "tint": "ink",
+      "weight": 1.7,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [690,443], [693.5,441.5], [698.4,439.4], [704.3,436.9], [710.4,434.5], [716.5,432.4], [722,431],
+        [727.9,430.1], [733.6,429.8], [739.2,430], [744.7,430.7], [750,432], [755.6,434.3], [761.4,437.7],
+        [766.9,441.4], [771.6,444.7], [775,447]
+      ],
+      "tint": "ink",
+      "weight": 1.7,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [660,564], [663.5,564.6], [668.3,565.5], [673.9,566.6], [680.1,567.6], [686.2,568.5], [692,569],
+        [697.5,569.2], [703.1,569.3], [708.8,569.1], [714.4,568.9], [719.8,568.5], [725,568], [731.2,567.2],
+        [737.5,566], [743.4,564.8], [748.4,563.7], [752,563]
+      ],
+      "tint": "ink",
+      "weight": 1.7,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[627,382], [630.9,381.8], [636,381], [641.1,378.4], [645,376]],
+      "tint": "ink",
+      "weight": 1.7,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[620,356], [623.9,356], [629,355.5], [634.1,353.2], [638,351]],
+      "tint": "ink",
+      "weight": 1.7,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[673,360], [676.9,360.7], [682,361], [687.1,359.6], [691,358]],
+      "tint": "ink",
+      "weight": 1.7,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[670,323], [673.9,323.5], [679,323.5], [684.1,321.8], [688,320]],
+      "tint": "ink",
+      "weight": 1.7,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[720,358], [723.9,359.6], [729,361], [734.1,360.7], [738,360]],
+      "tint": "ink",
+      "weight": 1.7,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[723,330], [726.9,331.3], [732,332.5], [737.1,331.9], [741,331]],
+      "tint": "ink",
+      "weight": 1.7,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[770,407], [773.9,409.7], [779,412.5], [784.1,413.6], [788,414]],
+      "tint": "ink",
+      "weight": 1.7,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[783,381], [786.9,383.7], [792,386.5], [797.1,387.6], [801,388]],
+      "tint": "ink",
+      "weight": 1.7,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [864.4,308.9], [866.6,311], [868.6,313.4], [870.4,316.1], [872,319.2], [873.3,322.4], [874.4,325.8],
+        [875.2,329.4], [875.7,333.1], [876,336.8], [875.9,340.6], [875.6,344.3], [875,347.9], [874,351.5],
+        [872.9,354.8], [871.4,358], [869.7,360.9], [867.9,363.5], [865.8,365.9]
+      ],
+      "tint": "red",
+      "weight": 2.6,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [878.4,300.9], [880.6,303], [882.6,305.4], [884.4,308.1], [886,311.2], [887.3,314.4], [888.4,317.8],
+        [889.2,321.4], [889.7,325.1], [890,328.8], [889.9,332.6], [889.6,336.3], [889,339.9], [888,343.5],
+        [886.9,346.8], [885.4,350], [883.7,352.9], [881.9,355.5], [879.8,357.9]
+      ],
+      "tint": "red",
+      "weight": 2.6,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [892.4,292.9], [894.6,295], [896.6,297.4], [898.4,300.1], [900,303.2], [901.3,306.4], [902.4,309.8],
+        [903.2,313.4], [903.7,317.1], [904,320.8], [903.9,324.6], [903.6,328.3], [903,331.9], [902,335.5],
+        [900.9,338.8], [899.4,342], [897.7,344.9], [895.9,347.5], [893.8,349.9]
+      ],
+      "tint": "red",
+      "weight": 2.6,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "card",
+      "id": "unheard",
+      "name": "Words Sma misses",
+      "books": ["The State of the Art"],
+      "locator": "Title novella · p. 196 · Norman, p. 142, Sma’s account",
+      "refs": [5],
+      "note": "Sma can distinguish speech from a shout. She gives no words for Linter’s gesture. His earlier resolve to stay on Earth cannot supply the missing sentence.",
+      "box": [526.5, 604.5, 367, 91],
+      "title": "A hand goes up",
+      "text": "Sma misses his words · p. 196",
+      "size": 41,
+      "tint": "red",
+      "shape": "box"
+    },
+    {
+      "mark": "card",
+      "id": "turn",
+      "name": "Sma turns",
+      "books": ["The State of the Art"],
+      "locator": "Title novella · p. 196 · Norman, p. 142, Sma’s account",
+      "refs": [5],
+      "note": "Sma describes Linter turning and releasing her elbow. She turns quickly in response.",
+      "box": [1013.5, 199.5, 303, 85],
+      "title": "Sma turns",
+      "text": "Linter releases her elbow · p. 196",
+      "size": 29,
+      "tint": "teal",
+      "shape": "box"
+    },
+    {
+      "mark": "card",
+      "id": "grip",
+      "name": "The grip loosens",
+      "books": ["The State of the Art"],
+      "locator": "Title novella · p. 198 · Roberts, pp. 205–206, n. 310",
+      "refs": [0],
+      "note": "Sma describes Linter closing his eyes and his grip slackening. She notices people at the restaurant door and records a voice without naming its owner.",
+      "box": [1021.5, 342.5, 287, 69],
+      "title": "A loosened grip",
+      "text": "His eyes close · p. 198",
+      "size": 27,
+      "tint": "teal",
+      "shape": "plain"
+    },
+    {
+      "mark": "link",
+      "id": "turn-grip",
+      "from": "turn",
+      "to": "grip",
+      "name": "Two movements",
+      "note": "Linter lets go of Sma’s elbow as he turns. She later describes his grip loosening. These are distinct moments.",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 2.5,
+      "arrow": "end",
+      "locator": "Title novella · p. 196 · Norman, p. 142, Sma’s account · Title novella · p. 198 · Roberts, pp. 205–206, n. 310",
+      "refs": [5, 0],
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[992,457], [1338,457]],
+      "tint": "ink",
+      "weight": 1.1,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "text",
+      "at": [1165, 512],
+      "text": "Joseph Norman",
+      "size": 17,
+      "style": "heading",
+      "tint": "ink",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "text",
+      "at": [1165, 554],
+      "text": "One possible reading",
+      "size": 25,
+      "style": "caption",
+      "tint": "red",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "card",
+      "id": "reading",
+      "name": "A refusal of aid?",
+      "books": ["The State of the Art"],
+      "locator": "Norman, p. 142 · Reading of the gesture on p. 196",
+      "refs": [5],
+      "note": "Joseph Norman suggests that Linter raises his hand to stop Sma or the drones from helping him. The gesture alone leaves its audience and meaning open.",
+      "box": [1022, 607, 286, 86],
+      "title": "Refusing help?",
+      "text": "The critic reads a signal to stop",
+      "size": 31,
+      "tint": "red",
+      "shape": "round"
+    },
+    {
+      "mark": "link",
+      "id": "unheard-reading",
+      "from": "unheard",
+      "to": "reading",
+      "name": "A possible refusal",
+      "note": "Norman supplies a possible meaning for the gesture where Sma leaves the words open.",
+      "tint": "red",
+      "line": "dotted",
+      "weight": 3.6,
+      "arrow": "none",
+      "locator": "Title novella · p. 196 · Norman, p. 142, Sma’s account · Norman, p. 142 · Reading of the gesture on p. 196",
+      "refs": [5],
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "rule",
+      "points": [[53,743], [1347,743]],
+      "tint": "ink",
+      "weight": 1.4,
+      "line": "solid",
+      "books": ["The State of the Art"]
+    },
+    {
+      "mark": "card",
+      "id": "intervene",
+      "name": "A wish to intervene",
+      "books": ["The State of the Art"],
+      "locator": "Title novella · pp. 136–137 · Raymer, Sma’s reflection",
+      "refs": [2],
+      "note": "Sma wants the Culture to intervene as fully as possible on Earth. She doubts that either she or Linter will get their wish.",
+      "box": [77.5, 799, 327, 82],
+      "title": "Sma’s appeal",
+      "text": "She wants intervention · pp. 136–137",
+      "size": 29,
+      "tint": "teal",
+      "shape": "page"
+    },
+    {
+      "mark": "card",
+      "id": "freedom",
+      "name": "Freedom to choose",
+      "books": ["The State of the Art"],
+      "locator": "Title novella · pp. 161–162 · Norman, p. 254 and Raymer, the Mind’s reply",
+      "refs": [4, 2],
+      "note": "The Mind puts freedom first. It admits helping Linter change and suggests that asking the ship to do it may show how much of the Culture he carries with him.",
+      "box": [536, 799, 336, 82],
+      "title": "The ship helps Linter",
+      "text": "He asks to change · pp. 161–162",
+      "size": 29,
+      "tint": "blue",
+      "shape": "page"
+    },
+    {
+      "mark": "card",
+      "id": "earth",
+      "name": "Earth as a control",
+      "books": ["The State of the Art"],
+      "locator": "Banks on the title novella · Discovery and the ending",
+      "refs": [6],
+      "note": "Banks dates the discovery of Earth to 1977. In his account the Culture keeps Earth under observation as a control planet. Linter’s personal choice leaves that policy intact.",
+      "box": [993, 799, 338, 82],
+      "title": "Earth stays a control",
+      "text": "Banks on the visit in 1977",
+      "size": 29,
+      "tint": "gold",
+      "shape": "page"
+    }
+  ]
+}

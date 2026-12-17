@@ -1,5 +1,5 @@
 // node tools/generators/culture.js [data/culture-VIEW]
-// Four comparisons. Each novel begins a new reading sequence. A single
+// Each comparison begins a new reading sequence. A single
 // passage can be read as a point in that sequence or as part of a drawing.
 const path = require("node:path");
 const fs = require("node:fs");
@@ -464,8 +464,8 @@ function drawing(set, name, subtitle, note, at=[700,111], suffix="") {
   }
   function title(x,y,text) {label(x,y,text,17,"heading");}
   function rule(points,tint="ink",weight=1.5,line="solid") {put({mark:"rule",points:tidy(points),tint,weight,line});}
-  function shape(points,fill,tint="ink",weight=1.5,line="solid") {
-    put({mark:"shape",points:tidy([...points,points[0]]),...(fill && {fill}),tint,weight,line});
+  function shape(points,fill,tint="ink",weight=1.5,line="solid",id) {
+    put({mark:"shape",...(id && claim(id)),points:tidy([...points,points[0]]),...(fill && {fill}),tint,weight,line});
   }
   function card(id,x,y,w,title,text,tint="ink",size=24,shape="plain",h=69) {
     put({mark:"card",...claim(id),box:[x-w/2,y-h/2,w,h],title,...(text && {text}),size,tint,shape});
@@ -772,3 +772,142 @@ function watching() {
   finish();
 }
 watching();
+
+// The title novella. Page numbers belong to quotations printed by Norman,
+// Roberts and Raymer. The last two claims belong to the picture alone.
+// Neither a later critic nor Banks reminiscing is a fourth speaker on Earth.
+function earthVisit() {
+  const work = "the-state-of-the-art";
+  const thesis = "https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=";
+  const v = {
+    title:catalogue.find(w=>w.id===work).title, route:"Three voices on Earth", scenes:[],
+    limits:"Selected quotations from the title novella in Joseph Norman, Jude Roberts and Miles Raymer. The pages follow their citations. Sma misses Linter’s words as he raises a hand.",
+    sources:[
+      "https://www.academia.edu/4271206/Culture_al_Subjectivities_the_constitution_of_the_self_in_Iain_M_Bankss_Culture_texts",
+      thesis+141, plates[work].sources[2][1], thesis+165, thesis+254, thesis+142
+    ]
+  };
+  const visit = () => set("culture-earth", "Linter’s choice", [v]);
+  function passage(id,voice,name,page,host,refs,note,kind) {
+    event(v,id,voice,name,page,"Title novella · "+page+" · "+host,refs,note,kind);
+  }
+  passage("memorial","sma","The memorial","p. 124","Roberts, p. 205, n. 308",[0],
+    "Sma remembers her anger at a memorial that Roberts places in Paris. What catches her off guard is that humans could make so eloquent a memorial to their own cruelty.");
+  passage("stay","linter","Staying on Earth","p. 129","Norman, p. 141",[1],
+    "Linter tells Sma he intends to stay. When she asks why, he says that even dying tomorrow would leave him glad of these months. The risk draws him.");
+  passage("warning","sma","A warning","p. 133","Raymer, Sma’s warning",[2],
+    "Sma asks Linter to imagine how different Earth could be in 2077. She doubts that a visitor used to stability could keep up with the pace of change.");
+  passage("intervene","sma","A wish to intervene","pp. 136–137","Raymer, Sma’s reflection",[2],
+    "Sma wants the Culture to intervene as fully as possible on Earth. She doubts that either she or Linter will get their wish.");
+  passage("change","linter","A change admitted","p. 153","Norman, p. 165",[3],
+    "Linter smiles uncertainly as he acknowledges that he has changed. Norman gives several possible meanings to his remark about the man he used to be.");
+  passage("necessity","linter","Life by necessity","p. 156","Raymer, Linter’s defence",[2],
+    "Linter values a life shaped by necessity. He tells Sma that the Culture’s power to live as it pleases makes its people seem less real to him.");
+  passage("freedom","ship","Freedom to choose","pp. 161–162","Norman, p. 254 and Raymer, the Mind’s reply",[4,2],
+    "The Mind puts freedom first. It admits helping Linter change and suggests that asking the ship to do it may show how much of the Culture he carries with him.");
+  passage("hope","linter","Room for failure","pp. 195–196","Roberts, pp. 203–204, n. 305",[0],
+    "Linter says that hope depends on the possibility of failure. He contrasts hope on Earth with the Culture’s confidence in statistics.");
+  passage("hand","sma","A hand goes up","p. 196","Norman, p. 142, Sma’s account",[5],
+    "Sma sees Linter raise one hand. He speaks without shouting. She cannot make out his words.","revelation");
+  passage("grip","sma","The grip loosens","p. 198","Roberts, pp. 205–206, n. 310",[0],
+    "Sma describes Linter closing his eyes and his grip slackening. She notices people at the restaurant door and records a voice without naming its owner.");
+  passage("suffering","sma","The value of pain","p. 201","Norman, p. 142 and Raymer, Sma’s reflection",[5,2],
+    "Sma thinks her people invent reasons to worry when they fret over having too little suffering. She would rather be grateful for their life.");
+
+  notes["culture-earth"] = [
+    [420,312,259,"A century from now","Linter welcomes the danger. Sma asks if he can bear the speed at which Earth changes."],
+    [1037,309,272,"The chance to fail","What looks like a danger to Sma makes hope possible for Linter."],
+    [570,624,213,"Two wishes","Sma wants action on behalf of a planet. Linter asks to change his own life."],
+    [353,783,330,"What the ship grants","For the Mind, even the decision to give up the Culture’s advantages is an exercise of the freedom the Culture prizes."],
+    [987,782,331,"A voice Sma hears","Sma can tell that Linter speaks. The words themselves escape her. His grip slackens two pages later."]
+  ];
+  const sequence = timeline(visit(),"Who speaks for Linter?",[
+    ["linter","Linter","What he wants"],["sma","Diziet Sma","What she recalls"],["ship","The Mind","How it answers"]
+  ],{memorial:"124",stay:"129",warning:"133",intervene:"136–137",change:"153",necessity:"156",freedom:"161–162",hope:"195–196",hand:"196",grip:"198",suffering:"201"},[
+    ["stay","warning","divergence","A changing Earth","Sma questions how long Linter could live on the Earth he loves today."],
+    ["necessity","freedom","divergence","Two freedoms","Linter wants to live under constraints. The Mind defends his freedom to choose those very constraints."],
+    ["hope","hand","divergence","What he says","Linter explains the value of risk. When he raises a hand, Sma can no longer give his words."]
+  ],"The numbers mark pages of the title novella quoted by Roberts, Norman and Raymer. Follow Linter’s reasons for staying, Sma’s objections and the Mind’s defence of his freedom.",
+    "Each step counts one quoted passage. Gaps between quotations have no measured duration. The hand belongs to Sma’s account. Its possible meaning as a refusal belongs to Norman.");
+  sequence.geography.eras[0].label = "Title novella";
+  draw(sequence);
+
+  // The existing plate keeps its archive, journal and review first. The
+  // remaining sources are explicit so a fresh checkout can build either view.
+  const author = v.sources.push(plates[work].sources[0][1])-1;
+  event(v,"earth","context","Earth as a control","1977","Banks on the title novella · Discovery and the ending",[author],
+    "Banks dates the discovery of Earth to 1977. In his account the Culture keeps Earth under observation as a control planet. Linter’s personal choice leaves that policy intact.");
+  event(v,"turn","sma","Sma turns","p. 196","Title novella · p. 196 · Norman, p. 142, Sma’s account",[5],
+    "Sma describes Linter turning and releasing her elbow. She turns quickly in response.");
+  event(v,"unheard","sma","Words Sma misses","p. 196","Title novella · p. 196 · Norman, p. 142, Sma’s account",[5],
+    "Sma can distinguish speech from a shout. She gives no words for Linter’s gesture. His earlier resolve to stay on Earth cannot supply the missing sentence.");
+  event(v,"reading","context","A refusal of aid?","p. 196","Norman, p. 142 · Reading of the gesture on p. 196",[5],
+    "Joseph Norman suggests that Linter raises his hand to stop Sma or the drones from helping him. The gesture alone leaves its audience and meaning open.","milestone","inferred");
+
+  const {label,title,book,rule,shape,card,link,finish} = drawing(visit(),
+    "The words Sma misses","The State of the Art · Title novella",
+    "Read Linter’s reasons down the left and Sma’s account down the right. The hand is an emblem. Its pose is imagined. Only the dotted line leads to Norman’s interpretation. Below, compare the ship’s help for one visitor with the Culture’s policy for Earth.",
+    [700,112]);
+  book(v);
+  title(235,94,"Dervley Linter");
+  label(235,145,"What he chooses",33,"title","blue");
+  title(1165,94,"Diziet Sma");
+  label(1165,145,"What she sees",33,"title","teal");
+  card("stay",235,238,293,"To stay on Earth","He welcomes the risk · p. 129","blue",29,"round",83);
+  card("change",235,371,266,"A changed man","He smiles uncertainly · p. 153","blue",26);
+  card("necessity",235,491,273,"Necessity","He wants limits · p. 156","blue",28);
+  card("hope",235,619,293,"A chance to fail","His reason for hope · pp. 195–196","blue",29,"round",83);
+  link("stay","change","His own account","Linter declares he will stay. He later speaks of how he has changed.","blue","solid",2);
+  link("change","necessity","What he values","His words about change lead into a defence of living within limits.","blue","solid",2);
+  link("necessity","hope","The risk he wants","When things can go wrong, Linter thinks, hope becomes possible.","blue","solid",2);
+
+  // A raised hand, deliberately outside a reconstructed scene. Broken
+  // arcs suggest the voice that reaches Sma without the words.
+  for(const r of [195,209]) {
+    rule(K.arc(710,440,r,r,115,295,57),"gold",r===195?2.3:1.1);
+    rule(K.arc(710,440,r,r,-16,65,35),"gold",r===195?2.3:1.1);
+  }
+  const palm = [
+    [656,599],[641,561],[603,525],[571,471],[556,454],[536,436],[535,426],[545,420],
+    [563,423],[583,434],[607,459],[624,463],[627,445],[619,409],[597,328],[600,313],
+    [614,308],[625,319],[642,361],[660,409],[666,399],[658,341],[654,285],[659,271],
+    [674,268],[685,278],[697,338],[707,400],[712,393],[719,306],[726,290],[740,287],
+    [751,302],[750,356],[747,407],[751,417],[763,397],[791,341],[804,333],[817,341],
+    [814,361],[782,454],[776,523],[760,573],[758,599]
+  ];
+  shape(K.smooth(palm,6),"gold","ink",3.3,"solid","hand");
+  // Fine hatching along the palm and finger joints.
+  for(const [x,y,n,step] of [[550,429,8,5],[610,489,11,3],[669,575,16,5]]) {
+    for(let i=0;i<n;i++) {
+      const h=Math.sin(Math.PI*(i+1)/(n+1));
+      const a=x+step*i,b=y+(y===575 ? 0 : step*i);
+      rule([[a,b],[a-8*h,b+13*h]],"gold",1.3);
+    }
+  }
+  const crease = pts=>rule(K.smooth(pts,6),"ink",1.7);
+  crease([[623,471],[653,486],[672,513],[674,542]]);
+  crease([[640,447],[664,458],[717,461],[758,477]]);
+  crease([[690,443],[722,431],[750,432],[775,447]]);
+  crease([[660,564],[692,569],[725,568],[752,563]]);
+  for(const [x,y,d] of [[627,382,-6],[620,356,-5],[673,360,-2],[670,323,-3],[720,358,2],[723,330,1],[770,407,7],[783,381,7]])
+    crease([[x,y],[x+9,y+d*.5+2],[x+18,y+d]]);
+  for(const [x,y] of [[852,338],[866,330],[880,322]])
+    rule(K.arc(x,y,24,34,-59,55,18),"red",2.6);
+  card("unheard",710,650,367,"A hand goes up","Sma misses his words · p. 196","red",41,"box",91);
+
+  card("turn",1165,242,303,"Sma turns","Linter releases her elbow · p. 196","teal",29,"box",85);
+  card("grip",1165,377,287,"A loosened grip","His eyes close · p. 198","teal",27);
+  link("turn","grip","Two movements","Linter lets go of Sma’s elbow as he turns. She later describes his grip loosening. These are distinct moments.","teal","solid",2.5);
+  rule([[992,457],[1338,457]],"ink",1.1);
+  title(1165,512,"Joseph Norman");
+  label(1165,554,"One possible reading",25,"caption","red");
+  card("reading",1165,650,286,"Refusing help?","The critic reads a signal to stop","red",31,"round",86);
+  link("unheard","reading","A possible refusal","Norman supplies a possible meaning for the gesture where Sma leaves the words open.","red","dotted",3.6,undefined,"none");
+
+  rule([[53,743],[1347,743]],"ink",1.4);
+  card("intervene",241,840,327,"Sma’s appeal","She wants intervention · pp. 136–137","teal",29,"page",82);
+  card("freedom",704,840,336,"The ship helps Linter","He asks to change · pp. 161–162","blue",29,"page",82);
+  card("earth",1162,840,338,"Earth stays a control","Banks on the visit in 1977","gold",29,"page",82);
+  finish();
+}
+earthVisit();

@@ -123,3 +123,36 @@ describe("The Culture · Watching and listening",()=>{
     assert.match(m.lace.note,/first body stays behind/);
   });
 });
+
+describe("The Culture · Linter’s choice",()=>{
+  const views=companion("culture","culture-earth","culture-earth-timeline");
+  const [earth,time]=views, m=byId(earth.geography.spec), e=byId(time.geography.events);
+  check(views,["The State of the Art"]);
+  test("Only the title novella’s quoted passages supply the order",()=>{
+    assert.deepEqual(time.geography.events.map(ev=>ev.id),[
+      "memorial","stay","warning","intervene","change","necessity","freedom","hope","hand","grip","suffering"
+    ]);
+    assert.ok(time.geography.events.every(ev=>ev.locator.startsWith("Title novella · p")));
+    assert.match(time.geography.chronology.uncertainty,/no measured duration/);
+    assert.match(e.intervene.note,/wants the Culture to intervene/);
+    assert.match(e.freedom.note,/helping Linter change/);
+    assert.match(m.earth.note,/control planet/);
+    assert.ok(!e.earth && !e.reading);
+  });
+  test("Sma reports a hand and a voice, Norman proposes a refusal",()=>{
+    assert.equal(m.hand.mark,"shape");
+    assert.equal(m.hand.note,e.hand.note);
+    assert.match(m.hand.note,/cannot make out his words/);
+    assert.match(m.hand.locator,/p\. 196 · Norman, p\. 142/);
+    assert.match(earth.geography.sources[m.hand.refs[0]],/#page=142$/);
+    assert.deepEqual(arrows(earth,"reading"),["unheard"]);
+    assert.equal(m["unheard-reading"].line,"dotted");
+    assert.equal(m["unheard-reading"].arrow,"none");
+    assert.match(m.reading.note,/Norman suggests/);
+    const {loadReader,checkRoute}=require("./reader-route");
+    const reader=loadReader();
+    checkRoute(reader,earth,"#culture-earth?item=hand","hand");
+    checkRoute(reader,earth,"#culture-earth?item=unheard-reading","unheard-reading");
+    checkRoute(reader,time,"#culture-earth-timeline?event=hand","hand");
+  });
+});
