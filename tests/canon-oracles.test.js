@@ -55,7 +55,9 @@ function expectedProjection(sheet, original) {
     "dracula-testimony": 68, "name-of-the-rose-testimony": 77,
     "dying-earth-ledger": 26, "iliad-ledger": 23, "moby-dick-ledger": 22,
   };
-  if (sheet === "aeneid-itinerary") p.hotspots += 3;
+  // Ordinal steps no longer occupy the measured-stay summary. The ninth
+  // arrival card now fits in each of the five projections.
+  if (sheet === "aeneid-itinerary") p.hotspots = 54;
   if (p.id === "claim-validity-floor") p.key = "m=evidence";
   // Compare only the two local branches in the strip. Every state stays on the tree.
   if (p.id === "flip-time-golem-gate") p.hotspots = 33;

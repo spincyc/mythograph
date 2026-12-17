@@ -783,7 +783,7 @@
     const innerH = treeH - stageHdrH - 12;
     const colW = mainW / numCols;
 
-    // Organize nodes per layer with counterfactual branches smoothly separated from canonical spine
+    // Keep each parent's alternatives together, ordering by mode within a fork.
     const layers = Array.from({ length: numCols }, () => []);
     for (const st of states) layers[st.layer].push(st);
 
@@ -795,19 +795,12 @@
     const prevYRank = new Map();
     for (let li = 0; li < numCols; li++) {
       const col = layers[li];
-      col.sort((a, b) => {
-        const sa = nodeOrderScore(a);
-        const sb = nodeOrderScore(b);
-        if (sa !== sb) return sa - sb;
-        // Barycenter of incoming parents
-        const bc = (st) => {
-          const ins = fwdIn.get(st.id) || [];
-          if (!ins.length) return st.idx;
-          return ins.reduce((acc, e) => acc + (prevYRank.get(e.from) ?? 0), 0) / ins.length;
-        };
-        const d = bc(a) - bc(b);
-        return Math.abs(d) > 0.01 ? d : a.idx - b.idx;
-      });
+      const bc = (st) => {
+        const ins = fwdIn.get(st.id).filter((e) => !e.isLoopback);
+        if (!ins.length) return st.idx;
+        return ins.reduce((acc, e) => acc + (prevYRank.get(e.from) ?? 0), 0) / ins.length;
+      };
+      col.sort((a, b) => bc(a) - bc(b) || nodeOrderScore(a) - nodeOrderScore(b) || a.idx - b.idx);
       col.forEach((st, idx) => prevYRank.set(st.id, idx));
     }
 
@@ -880,36 +873,50 @@
       });
     }
 
-    // Compute State Card boxes
-    const cardW = clamp(colW * (numCols <= 3 ? 0.62 : 0.68), 128, 224);
-    const hasLoopbacks = transitions.some((t) => t.isLoopback);
-    const usableH = innerH - (hasLoopbacks ? 46 : 16);
+    // Stack each condition above its destination. A free-floating label between
+    // columns would be wider than the space left for the gate and branch.
+    const cardW = r2(Math.min(colW * 0.72, colW - Math.min(52, colW / 3), 224));
+    const guardGap = 7; // clearance for the focus and convergence outlines
+    const loopCount = transitions.filter((t) => t.isLoopback).length;
+    const usableH = innerH - 12 - loopCount * 24;
     const boxById = new Map();
+    const guardById = new Map();
 
     for (let li = 0; li < numCols; li++) {
       const col = layers[li];
       const n = col.length;
-      const cx0 = mainX + li * colW;
-      // Bias cards slightly left in non-final columns so condition gates & guard labels sit comfortably to the right
-      const cardX = li < numCols - 1
-        ? r2(cx0 + Math.max(12, (colW - cardW) * 0.24))
-        : r2(cx0 + (colW - cardW) * 0.5);
-      const maxCardH = n <= 1 ? 104 : n === 2 ? 100 : clamp((usableH - (n - 1) * 26) / n, 64, 92);
-      const gapY = n <= 1 ? 0 : Math.min(82, Math.max(22, (usableH - n * maxCardH) / (n + 1)));
-      const totalH = n * maxCardH + Math.max(0, n - 1) * gapY;
-      const startY = innerY + Math.max(18, (usableH - totalH) * 0.5);
-
+      if (!n) continue;
+      const cardX = r2(stageMetaList[li].x - cardW * 0.5);
+      const stacks = col.map((st) => {
+        const incoming = fwdIn.get(st.id).filter((tr) => !tr.isLoopback)
+          .sort((a, b) => prevYRank.get(a.from) - prevYRank.get(b.from));
+        return incoming.map((tr) => {
+          const lines = wrapCal(tr.guard || tr.event, cardW - 14, 9.6, { italic: true });
+          const guard = { x: cardX, w: cardW, lines, h: r2(18 + lines.length * 11.4) };
+          guardById.set(tr.id, guard);
+          return guard;
+        });
+      });
+      const guardH = stacks.flat().reduce((sum, g) => sum + g.h + guardGap, 0);
+      const cardH = r2(clamp((usableH - guardH) / n - 14, 56, n <= 2 ? 100 : 92));
+      const gapY = Math.max(4, (usableH - n * cardH - guardH) / n);
+      let nextY = innerY + 6 + gapY * 0.5;
       col.forEach((st, idx) => {
-        const y = r2(startY + idx * (maxCardH + gapY));
+        for (const guard of stacks[idx]) {
+          guard.y = r2(nextY);
+          nextY += guard.h + guardGap;
+        }
+        const y = r2(nextY);
         boxById.set(st.id, {
           x: cardX,
           y,
-          w: r2(cardW),
-          h: r2(maxCardH),
+          w: cardW,
+          h: cardH,
           cx: r2(cardX + cardW * 0.5),
-          cy: r2(y + maxCardH * 0.5),
+          cy: r2(y + cardH * 0.5),
           rightX: r2(cardX + cardW),
         });
+        nextY += cardH + gapY;
       });
     }
 
@@ -924,7 +931,7 @@
       const nextXs = outs.map((e) => boxById.get(e.to)?.x ?? b.rightX + 90);
       const minNextX = Math.min(...nextXs);
       const spanX = Math.max(36, minNextX - b.rightX);
-      const gx = r2(b.rightX + Math.min(34, spanX * 0.24));
+      const gx = r2(b.rightX + clamp(spanX * 0.24, 17, 34));
       const gy = b.cy;
       const customGate = gateByStateId.get(st.id);
       gateById.set(st.id, {
@@ -942,39 +949,27 @@
     }
 
     // 3. Render Forward Branch Corridors & Guard Callout Pills
-    const placedGuardBoxes = [];
-    const overlapsBox = (x, y, w, h) =>
-      placedGuardBoxes.some((b) => x < b.x + b.w + 4 && x + w + 4 > b.x && y < b.y + b.h + 3 && y + h + 3 > b.y);
-
     for (const tr of transitions) {
       if (tr.isLoopback) continue;
       const bFrom = boxById.get(tr.from);
-      const bTo = boxById.get(tr.to);
-      if (!bFrom || !bTo) continue;
+      const { x: px, y: py, w: pillW, h: pillH, lines: pillLines } = guardById.get(tr.id);
 
       const gate = gateById.get(tr.from);
       const pal = branchPalette(tr.effectiveCls, T, tr.color);
       const alpha = transAlpha(tr);
 
-      // Determine start port (from diamond gate if present, else right edge of source card)
-      const sx = gate ? r2(gate.x + gate.r + 1) : bFrom.rightX;
-      const sy = gate ? gate.y : bFrom.cy;
-      const tx = r2(bTo.x - 2);
-      const ty = bTo.cy;
-
-      // Offset entry Y slightly if target is convergent (in-degree >= 2)
-      const targetIns = fwdIn.get(tr.to) || [];
-      let adjTy = ty;
-      if (targetIns.length >= 2) {
-        const idxIn = targetIns.indexOf(tr);
-        const spread = Math.min(26, bTo.h * 0.42);
-        adjTy = r2(ty - spread * 0.5 + (idxIn / Math.max(1, targetIns.length - 1)) * spread);
-      }
-
-      const dx = Math.max(24, tx - sx);
-      const cp1x = r2(sx + dx * 0.46);
-      const cp2x = r2(tx - dx * 0.44);
-      const dPath = `M${sx} ${sy} C${cp1x} ${sy}, ${cp2x} ${adjTy}, ${tx} ${adjTy}`;
+      const tx = r2(px - 2);
+      const ty = r2(py + pillH * 0.5);
+      // Steep branches leave from the upper or lower corner of the gate.
+      // Keep the last segment horizontal so the arrow follows the line.
+      const steep = gate && Math.abs(ty - gate.y) > bFrom.h;
+      const sx = gate ? r2(gate.x + (steep ? 0 : gate.r + 1)) : bFrom.rightX;
+      const sy = steep ? r2(gate.y + Math.sign(ty - gate.y) * (gate.r + 1)) : bFrom.cy;
+      const ex = tx - 8;
+      const cp1x = steep ? sx : r2((sx + ex) * 0.5);
+      const cp1y = steep ? r2(sy + (ty - sy) * 0.36) : sy;
+      const cp2x = r2((sx + ex) * 0.5);
+      const dPath = `M${sx} ${sy} C${cp1x} ${cp1y}, ${cp2x} ${ty}, ${ex} ${ty} H${tx}`;
 
       scene.withAlpha(alpha, () => {
         // Paper halo under corridor
@@ -1008,13 +1003,13 @@
 
         // Endpoint directional marker (solid arrow for canonical, open chevron for counterfactual, diamond for disputed)
         if (tr.effectiveCls === "canonical") {
-          scene.arrow(tx, adjTy, 0, { fill: pal.stroke, len: 8.5, halfW: 3.8, layer: "links" });
+          scene.arrow(tx, ty, 0, { fill: pal.stroke, len: 8.5, halfW: 3.8, layer: "links" });
         } else if (tr.effectiveCls === "counterfactual" || tr.effectiveCls === "flipped-active") {
-          drawOpenArrow(scene, tx, adjTy, 0, 8.2, 4.0, pal.stroke, 1.85, "links");
+          drawOpenArrow(scene, tx, ty, 0, 8.2, 4.0, pal.stroke, 1.85, "links");
         } else {
-          drawOpenArrow(scene, tx, adjTy, 0, 7.2, 3.6, pal.stroke, 1.7, "links");
-          const mx = r2((sx + tx) * 0.5);
-          const my = r2((sy + adjTy) * 0.5);
+          drawOpenArrow(scene, tx, ty, 0, 7.2, 3.6, pal.stroke, 1.7, "links");
+          const mx = r2((sx + ex + 3 * (cp1x + cp2x)) / 8);
+          const my = r2((sy + ty + 3 * (cp1y + ty)) / 8);
           scene.path(diamondPath(mx, my, 4.2, 4.2), {
             fill: T.panel,
             stroke: pal.stroke,
@@ -1024,62 +1019,6 @@
         }
 
         // Guard / Condition pill beside the split
-        const guardText = tr.guard || tr.event;
-        const maxPillW = clamp(dx - 14, 96, 178);
-        const pillLines = wrapCal(guardText, maxPillW - 14, 8.2, { maxLines: 2, italic: true });
-        const badgeLbl = tr.effectiveLabel;
-        const pillW = r2(
-          clamp(
-            Math.max(
-              measureW(badgeLbl, 7.2, { ls: 0.7 }) + 22,
-              ...pillLines.map((ln) => measureW(ln, 8.2, { italic: true }) + 16),
-            ),
-            84,
-            maxPillW,
-          ),
-        );
-        const pillH = r2(16 + pillLines.length * 10.6);
-
-        // Anchor pill along corridor midpoint (t=0.52 along cubic Bezier)
-        const t = 0.52;
-        const mt = 1 - t;
-        const bxMid = mt * mt * mt * sx + 3 * mt * mt * t * cp1x + 3 * mt * t * t * cp2x + t * t * t * tx;
-        const byMid = mt * mt * mt * sy + 3 * mt * mt * t * sy + 3 * mt * t * t * adjTy + t * t * t * adjTy;
-
-        let px = r2(clamp(bxMid - pillW * 0.5, mainX + 8, mainX + mainW - pillW - 8));
-        // Push upper branches' labels slightly above and lower branches' labels slightly below
-        const preferAbove = adjTy <= sy;
-        let py = r2(preferAbove ? byMid - pillH - 6 : byMid + 7);
-        py = r2(clamp(py, innerY + 6, treeY + treeH - pillH - 8));
-
-        // Simple vertical de-overlapper against previously placed guard pills & cards
-        const hitsCard = (x, y, w, h) => {
-          for (const cb of boxById.values()) {
-            if (x < cb.x + cb.w + 3 && x + w + 3 > cb.x && y < cb.y + cb.h + 3 && y + h + 3 > cb.y) return true;
-          }
-          return false;
-        };
-        let tries = 0;
-        while ((overlapsBox(px, py, pillW, pillH) || hitsCard(px, py, pillW, pillH)) && tries < 10) {
-          tries++;
-          const stepY = (tries % 2 === 1 ? -1 : 1) * Math.ceil(tries / 2) * 14;
-          const candY = r2(clamp(py + stepY, innerY + 6, treeY + treeH - pillH - 8));
-          if (!overlapsBox(px, candY, pillW, pillH) && !hitsCard(px, candY, pillW, pillH)) {
-            py = candY;
-            break;
-          }
-        }
-        placedGuardBoxes.push({ x: px, y: py, w: pillW, h: pillH });
-
-        // Fine leader tick from corridor midpoint to pill
-        const anchorY = py + pillH < byMid ? py + pillH : py > byMid ? py : byMid;
-        scene.line(r2(bxMid), r2(byMid), r2(clamp(bxMid, px + 6, px + pillW - 6)), r2(anchorY), {
-          stroke: pal.stroke,
-          sw: 0.75,
-          opacity: 0.65,
-          layer: "annotations",
-        });
-
         scene.rect(px, py, pillW, pillH, {
           rx: 3.5,
           fill: T.panel,
@@ -1096,8 +1035,8 @@
           stroke: "none",
           layer: "annotations",
         });
-        scene.text(badgeLbl, px + 6, py + 9.4, {
-          size: 7.0,
+        scene.text(tr.effectiveLabel, px + 6, py + 9.4, {
+          size: 7.6,
           weight: 700,
           ls: 0.65,
           fill: pal.text,
@@ -1107,8 +1046,8 @@
         drawEvidencePip(scene, tr.evidence, px + pillW - 7.5, py + 6.6, 2.6, pal.stroke, T, "annotations");
 
         pillLines.forEach((ln, li) => {
-          scene.text(ln, px + 6, py + 22.8 + li * 10.4, {
-            size: 8.1,
+          scene.text(ln, px + 6, py + 24 + li * 11.4, {
+            size: 9.4,
             italic: true,
             weight: 600,
             fill: T.pen,
@@ -1144,13 +1083,17 @@
       if (!bFrom || !bTo) continue;
       const pal = branchPalette(tr.effectiveCls, T, tr.color);
       const alpha = transAlpha(tr);
-      const arcY = r2(treeY + treeH - 18 - loopIdx * 16);
+      const arcY = r2(treeY + treeH - 18 - loopIdx * 24);
       loopIdx++;
-      const sx = bFrom.cx;
-      const sy = r2(bFrom.y + bFrom.h);
-      const tx = bTo.cx;
-      const ty = r2(bTo.y + bTo.h);
-      const dLoop = `M${sx} ${sy} C${sx} ${arcY}, ${tx} ${arcY}, ${tx} ${ty + 3}`;
+      // Take the return round the outside of the column, clear of later rows.
+      const sx = r2(bFrom.rightX + 18);
+      const sy = r2(bFrom.y + bFrom.h - 16);
+      const sideEntry = layers[stateById.get(tr.to).layer].at(-1).id !== tr.to;
+      const tx = sideEntry ? r2(bTo.x - 18) : bTo.cx;
+      const ty = sideEntry ? bTo.cy : r2(bTo.y + bTo.h + 2);
+      const dLoop = `M${bFrom.rightX} ${sy} Q${sx} ${sy} ${sx} ${sy + 18} V${arcY - 18} ` +
+        `Q${sx} ${arcY} ${sx - 18} ${arcY} H${tx + 18} Q${tx} ${arcY} ${tx} ${arcY - 18} ` +
+        (sideEntry ? `V${ty + 18} Q${tx} ${ty} ${bTo.x - 2} ${ty}` : `V${ty}`);
 
       scene.withAlpha(alpha, () => {
         scene.path(dLoop, { fill: "none", stroke: T.paper, sw: 4.0, opacity: 0.75, layer: "links" });
@@ -1161,14 +1104,15 @@
           dash: [5, 3],
           layer: "links",
         });
-        scene.arrow(tx, ty + 2, -Math.PI * 0.5, { fill: pal.stroke, len: 7.5, halfW: 3.5, layer: "links" });
+        scene.arrow(sideEntry ? bTo.x - 2 : tx, ty, sideEntry ? 0 : -Math.PI * 0.5, { fill: pal.stroke, len: 7.5, halfW: 3.5, layer: "links" });
         const lx = r2((sx + tx) * 0.5);
-        const ly = r2(arcY - 5);
         const lbl = `LOOPBACK · ${tr.guard || tr.event}`;
-        const fL = fitCal(lbl, 190, 7.6, 6.8, { italic: true });
-        const b = scene.badge(fL.text, lx, ly, {
+        const fL = fitCal(lbl, 250, 8.2, 7, { italic: true });
+        const b = scene.badge(fL.text, lx, arcY, {
           size: fL.size,
           italic: true,
+          ls: 0.4,
+          padX: 13,
           bg: T.panel,
           border: pal.stroke,
           color: pal.text,
@@ -1322,11 +1266,11 @@
 
         // Body title (wrapped cleanly, up to 3 lines)
         const textMaxW = b.w - (st.isTerminal ? 28 : 18);
-        const bodyLines = wrapCal(st.label, textMaxW, 10.6, { maxLines: b.h >= 86 ? 3 : 2 });
-        const bodyStartY = b.y + hdrH + 14.5;
+        const bodyLines = wrapCal(st.label, textMaxW, 12.2, { maxLines: b.h >= 86 ? 3 : 2 });
+        const bodyStartY = b.y + hdrH + 16;
         bodyLines.forEach((ln, li) => {
-          scene.text(ln, b.x + 10, bodyStartY + li * 13.0, {
-            size: 10.4,
+          scene.text(ln, b.x + 10, bodyStartY + li * 14, {
+            size: 12,
             weight: 700,
             fill: T.pen,
             anchor: "start",
@@ -1334,19 +1278,19 @@
           });
         });
 
-        // Locator footer inside card
+        // Allow long locators to use the space below the title.
         const footerTxt = st.locator || st.subtitle || st.scope;
-        if (footerTxt) {
-          const fLoc = fitCal(footerTxt, b.w - 26, 8.0, 6.8, { italic: true });
-          scene.text(fLoc.text, b.x + 10, b.y + b.h - 7.5, {
-            size: fLoc.size,
+        const footerLines = wrapCal(footerTxt, b.w - 20, 9.5, { italic: true });
+        footerLines.forEach((ln, i) => {
+          scene.text(ln, b.x + 10, b.y + b.h - 8 - 11 * (footerLines.length - 1 - i), {
+            size: 9.3,
             italic: true,
             weight: 600,
             fill: T.muted,
             anchor: "start",
             layer: "labels",
           });
-        }
+        });
 
         // Terminal or Root medallion seal on card edge
         if (st.isTerminal) {
@@ -1596,7 +1540,7 @@
       return a.idx - b.idx;
     });
 
-    const footerReserve = 42;
+    const footerReserve = 58;
     const availListH = topStripY + dossierH - footerReserve - curY;
     const maxVisibleCards = Math.min(orderedTrs.length, Math.max(3, Math.floor(availListH / 88)));
     const cardGapD = 7;
@@ -1679,14 +1623,14 @@
 
         // Witness + locator footer
         const witLine = `Witness: ${tr.witness}${tr.locator ? " · " + tr.locator : ""}`;
-        const fW = fitCal(witLine, innerDW - 18, 7.8, 6.6);
-        scene.text(fW.text, innerDX + 10, curY + dCardH - 8, {
-          size: fW.size,
+        const witnessLines = wrapCal(witLine, innerDW - 18, 8);
+        witnessLines.forEach((ln, i) => scene.text(ln, innerDX + 10, curY + dCardH - 8 - (witnessLines.length - 1 - i) * 10, {
+          size: 7.8,
           weight: 600,
           fill: T.muted,
           anchor: "start",
           layer: "labels",
-        });
+        }));
 
         scene.hit({
           id: `dossier:${tr.id}`,

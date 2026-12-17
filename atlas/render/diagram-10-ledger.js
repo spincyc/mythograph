@@ -7,7 +7,7 @@
   if (!sceneMod || !registry) return;
 
   const S = sceneMod;
-  const { W, H, num, r1, r2, luminance, estWidth, wrapText, fitText, truncate, drawPlateChrome } = S;
+  const { num, r2, luminance, estWidth, wrapText, fitText, drawPlateChrome } = S;
 
   const ACCOUNT_PALETTE = [
     "#1f5a7a", // archival sapphire
@@ -63,6 +63,10 @@
     return e.kind === "transfer" || e.kind === "seized" || e.kind === "forfeited";
   }
 
+  function parties(e) {
+    return e.object && e.object !== e.actor ? `${e.actor} → ${e.object}` : e.actor;
+  }
+
   function isClaimOrOffer(e) {
     return e.kind === "offer" || e.kind === "valuation" || e.kind === "claim" || e.disputed;
   }
@@ -99,6 +103,19 @@
     const plural =
       Math.abs(amount - 1) > 0.001 && !u.endsWith("s") && !/\s/.test(u) ? `${u}s` : u;
     return `${nStr} ${plural}`;
+  }
+
+  // Keep a margin for the difference between the scene estimator and the typeface.
+  // Do not cap wrapText itself, which would silently drop the end of a condition.
+  function fitLines(text, width, maxLines, size) {
+    const measure = width * 0.86;
+    for (let sz = size; sz >= 7; sz -= 0.5) {
+      const lines = wrapText(text, measure, sz);
+      if (lines.length <= maxLines && lines.every(line => estWidth(line, sz) <= measure)) {
+        return { lines, size: sz };
+      }
+    }
+    return null;
   }
 
   // Pure inline vector glyphs for ledger states
@@ -365,7 +382,7 @@
           };
           cur.totalMoved += e.amount;
           cur.count += 1;
-          cur.flows.push(`${e.actor} → ${e.object} (${formatAmount(e.amount, e.unit)})`);
+          cur.flows.push(`${parties(e)} (${formatAmount(e.amount, e.unit)})`);
           cur.netByActor.set(e.actor, (cur.netByActor.get(e.actor) || 0) - e.amount);
           if (e.object && e.object !== e.actor) {
             cur.netByActor.set(e.object, (cur.netByActor.get(e.object) || 0) + e.amount);
@@ -542,10 +559,8 @@
     scene.text(keyTag, kx, kMid + 3, { size: 8.2, ls: 1.0, fill: T.trim, anchor: "start", layer: "legend" });
     kx += upperWidth(keyTag, 8.2, 1.0) + 12;
 
-    const keyKinds = ["transfer", "offer", "valuation", "claim", "observation", "consequence"];
-    if (M.entries.some((e) => e.kind === "seized" || e.kind === "forfeited")) {
-      keyKinds.push("seized");
-    }
+    const keyKinds = ["transfer", "seized", "forfeited", "offer", "valuation", "claim", "observation", "consequence"]
+      .filter(kind => M.entries.some(e => e.kind === kind));
     for (const kk of keyKinds) {
       const ks = kindSpec(kk, T);
       const pw = Math.ceil(upperWidth(ks.label, 7.2, 0.35) + 22);
@@ -613,7 +628,7 @@
       });
     }
 
-    scene.text("ACCOUNT SWIMLANES & CUSTODY-TRANSFER RISERS", swimPanel.x + 12, swimPanel.y + 17, {
+    scene.text("Who held what", swimPanel.x + 12, swimPanel.y + 17, {
       size: 9.2,
       ls: 1.25,
       fill: T.trim,
@@ -627,7 +642,7 @@
       { size: 8.6, italic: true, fill: T.muted, anchor: "end", layer: "titles" },
     );
 
-    scene.text("DOUBLE-ENTRY ANALYTICAL REGISTER", tablePanel.x + 12, tablePanel.y + 17, {
+    scene.text("Transfers and promises", tablePanel.x + 12, tablePanel.y + 17, {
       size: 9.2,
       ls: 1.25,
       fill: T.trim,
@@ -642,7 +657,7 @@
       layer: "titles",
     });
 
-    scene.text("CUSTODY AUDIT & EVIDENCE RAIL", railPanel.x + 12, railPanel.y + 17, {
+    scene.text("Custody and commitments", railPanel.x + 12, railPanel.y + 17, {
       size: 9.2,
       ls: 1.25,
       fill: T.trim,
@@ -654,11 +669,27 @@
     // 4. UPPER BAND: ACCOUNT SWIMLANES & CHRONOLOGICAL CUSTODY RISERS
     // -------------------------------------------------------------------------
     const acctRailW = 148;
-    const stepHdrH = 30;
     const laneX0 = r2(swimPanel.x + acctRailW + 6);
     const laneX1 = r2(swimPanel.x + swimPanel.w - 14);
     const laneW = Math.max(120, laneX1 - laneX0);
-    const laneY0 = r2(swimPanel.y + panelHdrH + stepHdrH + 6);
+    // One header per step. Give the full asset and amount their own space
+    // above the diagram, where they cannot mask a short transfer or an arrow.
+    const stepW = laneW / Math.max(1, M.entries.length);
+    const colW = Math.max(4, Math.min(136, stepW - 5));
+    const stepHdrY = swimPanel.y + panelHdrH + 4;
+    const stepHeaders = M.entries.map(e => {
+      const title = `#${e.order} · ${e.kind[0].toUpperCase()}${e.kind.slice(1)}`;
+      const heading = fitText(title, (colW - 6) * 0.86, 9, 7, { ls: 0.15 });
+      const amount = e.amount === null ? "" : formatAmount(e.amount, e.unit);
+      const asset = fitLines(e.asset, colW - 8, 3, 9);
+      const value = fitLines(amount, colW - 8, 2, 8);
+      // Very long names still appear in the register and on selection.
+      const lines = asset?.lines.map(text => ({ text, size: asset.size })) || [];
+      if (value) lines.push(...value.lines.map(text => ({ text, size: value.size, italic: true })));
+      return { heading, lines };
+    });
+    const stepHdrH = 18 + 10 * Math.max(1, ...stepHeaders.map(h => h.lines.length));
+    const laneY0 = r2(stepHdrY + stepHdrH + 11);
     const laneY1 = r2(swimPanel.y + swimPanel.h - 14);
     const laneH = Math.max(80, laneY1 - laneY0);
 
@@ -678,17 +709,10 @@
         ? Math.min(26, (acctLayouts[1].y - acctLayouts[0].y) * 0.44)
         : Math.min(34, laneH * 0.36);
 
-    // Step horizontal positions
-    const nSteps = Math.max(1, M.entries.length);
-    const stepPadX = Math.min(62, Math.max(30, laneW / (nSteps * 2 + 1)));
-    const stepSpanW = Math.max(40, laneW - stepPadX * 2);
-    const entryX = new Map();
     const entryLayouts = M.entries.map((e, idx) => {
-      const frac = M.entries.length <= 1 ? 0.5 : idx / (M.entries.length - 1);
-      const x = r2(laneX0 + stepPadX + frac * stepSpanW);
+      const x = r2(laneX0 + (idx + 0.5) * stepW);
       const yFrom = acctY.get(e.fromAcctId) ?? r2((laneY0 + laneY1) * 0.5);
       const yTo = acctY.get(e.toAcctId) ?? yFrom;
-      entryX.set(e.id, x);
       return { ...e, x, yFrom, yTo };
     });
     const entryLayoutById = new Map(entryLayouts.map((el) => [el.id, el]));
@@ -786,42 +810,44 @@
     });
 
     // Step header bar along top of swimlane field
-    const stepHdrY = swimPanel.y + panelHdrH + 4;
     entryLayouts.forEach((el, idx) => {
       const isStepCur = activeStepIdx === idx || focusEntryId === el.id;
       const ks = kindSpec(el.kind, T);
-      const colW = Math.min(120, Math.max(54, laneW / nSteps - 8));
+      const { heading, lines } = stepHeaders[idx];
       scene.withAlpha(entryAlpha(el), () => {
-        // Subtle vertical step guide hairline
-        scene.line(el.x, laneY0 - 2, el.x, laneY1 + 2, {
-          stroke: isStepCur ? (T.ink ? T.pen : T.highlight) : T.grid,
-          sw: isStepCur ? 1.2 : 0.65,
-          opacity: isStepCur ? 0.82 : 0.38,
-          layer: "grid",
-        });
+        // Paint the live guide behind the markers, so an offer still ends
+        // in an open bracket and the signs on both ends of a transfer survive.
+        if (activeStepIdx === idx) {
+          scene.drawPlayheadLine(el.x, laneY0 - 4, laneY1 + 4, T.highlight, "", { sw: 1.1, dash: [2, 4] });
+        } else {
+          scene.line(el.x, laneY0 - 2, el.x, laneY1 + 2, {
+            stroke: isStepCur ? (T.ink ? T.pen : T.highlight) : T.grid,
+            sw: isStepCur ? 1.2 : 0.65,
+            opacity: isStepCur ? 0.82 : 0.38,
+            layer: "grid",
+          });
+        }
         // Step header plaque
-        scene.rect(r2(el.x - colW * 0.5), stepHdrY, colW, stepHdrH - 4, {
+        scene.rect(r2(el.x - colW * 0.5), stepHdrY, colW, stepHdrH, {
           rx: 3,
           fill: isStepCur ? (T.ink ? "#e8e8e8" : T.fill(T.highlight)) : T.panelAlt,
           stroke: isStepCur ? (T.ink ? T.pen : T.highlight) : T.border,
           sw: isStepCur ? 1.25 : 0.75,
           layer: "bands",
         });
-        const topLbl = fitText(`#${el.order} · ${ks.label}`, colW - 8, 7.6, 6.6, { ls: 0.35 });
-        scene.text(topLbl.text, el.x, stepHdrY + 11.2, {
-          size: topLbl.size,
-          ls: 0.35,
+        scene.text(heading.text, el.x, stepHdrY + 12, {
+          size: heading.size,
+          weight: 700,
+          ls: 0.15,
           fill: ks.text,
           anchor: "middle",
           layer: "titles",
         });
-        const subLbl = fitText(el.locator || el.asset, colW - 8, 7.4, 6.4, { italic: true });
-        scene.text(subLbl.text, el.x, stepHdrY + 21.8, {
-          size: subLbl.size,
-          italic: true,
-          fill: T.muted,
-          anchor: "middle",
-          layer: "labels",
+        const baseline = stepHdrY + 15 + (stepHdrH - 15 - lines.length * 10) / 2 + 7;
+        lines.forEach(({ text, size, italic }, li) => {
+          scene.text(text, el.x, baseline + li * 10, {
+            size, italic, fill: italic ? ks.text : T.pen, anchor: "middle", layer: "labels",
+          });
         });
       });
     });
@@ -900,27 +926,10 @@
             const plusFg = T.ink ? "#ffffff" : luminance(ks.stroke) < 0.5 ? "#fbf6ea" : "#1f150c";
             scene.line(x - 3.6, y1, x + 3.6, y1, { stroke: plusFg, sw: 1.5, cap: "round", layer: "nodes" });
             scene.line(x, y1 - 3.6, x, y1 + 3.6, { stroke: plusFg, sw: 1.5, cap: "round", layer: "nodes" });
-
-            // Centered asset & amount pill on the riser
-            const valLabel = el.amount !== null ? formatAmount(el.amount, el.unit) : truncate(el.asset, 16, 8.0);
-            const pillTxt = fitText(valLabel, 114, 8.2, 7.0);
-            const pw = Math.max(46, Math.ceil(estWidth(pillTxt.text, pillTxt.size) + 14));
-            const my = r2((y0 + y1) * 0.5);
-            scene.rect(r2(x - pw * 0.5), r2(my - 8.5), pw, 17, {
-              rx: 8.5,
-              fill: T.panel,
-              fillOp: 0.96,
-              stroke: isFocus ? (T.ink ? T.pen : T.highlight) : ks.stroke,
-              sw: isFocus ? 1.5 : 1.0,
-              layer: "annotations",
-            });
-            scene.text(pillTxt.text, x, my + 2.9, {
-              size: pillTxt.size,
-              weight: 700,
-              fill: ks.text,
-              anchor: "middle",
-              layer: "annotations",
-            });
+          } else if (el.kind === "forfeited") {
+            // A loss with no second account has no receiving medallion.
+            scene.circle(x, y0, 8, { fill: T.panel, stroke: ks.stroke, sw: 1.45, layer: "nodes" });
+            drawLedgerGlyph(scene, ks.glyph, x, y0, 4, ks.stroke, T.panel);
           } else if (el.kind === "offer" || el.kind === "valuation") {
             // OPEN-BRACKET OFFER / VALUATION (stops short of target — no custody change!)
             if (el.hasDistinctTargetLane) {
@@ -942,30 +951,6 @@
             // Origin open-bracket badge on promisor/valuer lane
             scene.circle(x, y0, 8.2, { fill: ks.fill, stroke: ks.stroke, sw: 1.35, dash: [3, 2], layer: "nodes" });
             drawLedgerGlyph(scene, "bracket", x, y0, 3.6, ks.stroke, ks.fill, "nodes");
-
-            const tagStr =
-              el.amount !== null
-                ? `${el.kind === "valuation" ? "Val" : "Offer"}: ${formatAmount(el.amount, el.unit)}`
-                : `${ks.label}: ${truncate(el.asset, 14, 7.8)}`;
-            const pFit = fitText(tagStr, 126, 7.9, 6.8, { italic: true });
-            const pw = Math.max(50, Math.ceil(estWidth(pFit.text, pFit.size, { italic: true }) + 12));
-            const labelY = el.hasDistinctTargetLane ? r2((y0 + y1) * 0.5) : r2(y0 + (y0 > (laneY0 + laneY1) * 0.5 ? -21 : 21));
-            scene.rect(r2(x - pw * 0.5), r2(labelY - 8), pw, 16, {
-              rx: 3,
-              fill: T.panel,
-              fillOp: 0.95,
-              stroke: ks.stroke,
-              sw: 0.9,
-              dash: [3.5, 2],
-              layer: "annotations",
-            });
-            scene.text(pFit.text, x, labelY + 2.8, {
-              size: pFit.size,
-              italic: true,
-              fill: ks.text,
-              anchor: "middle",
-              layer: "annotations",
-            });
           } else if (el.kind === "claim") {
             // CLAIM / ENTITLEMENT (self-loop if actor === object, else double-dashed vector)
             if (el.hasDistinctTargetLane) {
@@ -988,23 +973,6 @@
             }
             scene.circle(x, y0, 8.6, { fill: ks.fill, stroke: ks.stroke, sw: 1.4, layer: "nodes" });
             drawLedgerGlyph(scene, "claim", x, y0, 4.1, ks.stroke, ks.fill, "nodes");
-
-            const cTag = fitText(`Claim · ${truncate(el.asset, 14, 7.8)}`, 114, 7.9, 6.8);
-            const cw = Math.max(48, Math.ceil(estWidth(cTag.text, cTag.size) + 12));
-            const cy = el.hasDistinctTargetLane ? r2((y0 + y1) * 0.5) : r2(y0 + 19);
-            scene.rect(r2(x - cw * 0.5), r2(cy - 8), cw, 16, {
-              rx: 8,
-              fill: ks.fill,
-              stroke: ks.stroke,
-              sw: 0.9,
-              layer: "annotations",
-            });
-            scene.text(cTag.text, x, cy + 2.8, {
-              size: cTag.size,
-              fill: ks.text,
-              anchor: "middle",
-              layer: "annotations",
-            });
           } else if (el.kind === "observation") {
             // VECTOR EYE OBSERVATION (reads location without custody movement)
             if (el.hasDistinctTargetLane) {
@@ -1018,18 +986,6 @@
             }
             scene.circle(x, y0, 8.8, { fill: T.panel, stroke: ks.stroke, sw: 1.35, layer: "nodes" });
             drawLedgerGlyph(scene, "eye", x, y0, 4.2, ks.stroke, T.panel, "nodes");
-            const oTag = fitText(`Observed · ${truncate(el.asset, 14, 7.8)}`, 118, 7.9, 6.8, { italic: true });
-            const ow = Math.max(50, Math.ceil(estWidth(oTag.text, oTag.size, { italic: true }) + 12));
-            const oy = el.hasDistinctTargetLane ? r2((y0 + y1) * 0.5) : r2(y0 + 19);
-            scene.rect(r2(x - ow * 0.5), r2(oy - 8), ow, 16, {
-              rx: 3,
-              fill: T.panel,
-              fillOp: 0.94,
-              stroke: ks.stroke,
-              sw: 0.8,
-              layer: "annotations",
-            });
-            scene.text(oTag.text, x, oy + 2.8, { size: oTag.size, italic: true, fill: ks.text, anchor: "middle", layer: "annotations" });
           } else {
             // CONSEQUENCE (stepped branch from predecessor into outcome medallion)
             const pred = el.predecessor ? entryLayoutById.get(el.predecessor) : null;
@@ -1037,7 +993,9 @@
               const px = pred.x;
               const py = pred.yTo;
               const midY = r2(Math.min(laneY1 - 6, Math.max(py, y0) + 18));
-              scene.path(`M${px} ${r2(py + 7)} V${midY} H${x} V${r2(y0 + 9)}`, {
+              // Leave the predecessor sideways to avoid crossing its other endpoint.
+              const bendX = r2(px + Math.min(stepW / 3, 20));
+              scene.path(`M${r2(px + 9)} ${py} H${bendX} V${midY} H${x} V${r2(y0 + 9)}`, {
                 fill: "none",
                 stroke: ks.stroke,
                 sw: 1.45,
@@ -1052,18 +1010,6 @@
               layer: "nodes",
             });
             drawLedgerGlyph(scene, "step", x, y0, 4.2, ks.stroke, ks.fill, "nodes");
-            const qTag = fitText(el.object || el.asset, 118, 7.9, 6.8);
-            const qw = Math.max(52, Math.ceil(estWidth(qTag.text, qTag.size) + 12));
-            const qy = r2(y0 - 20);
-            scene.rect(r2(x - qw * 0.5), r2(qy - 8), qw, 16, {
-              rx: 3,
-              fill: T.panel,
-              fillOp: 0.95,
-              stroke: ks.stroke,
-              sw: 0.85,
-              layer: "annotations",
-            });
-            scene.text(qTag.text, x, qy + 2.8, { size: qTag.size, fill: ks.text, anchor: "middle", layer: "annotations" });
           }
         });
       });
@@ -1071,7 +1017,7 @@
 
     // Apply balanced withClip active-vs-ghost progression ONLY when scrubbing step!
     if (activeStepIdx !== null && entryLayouts[activeStepIdx]) {
-      const splitX = r2(entryLayouts[activeStepIdx].x + 28);
+      const splitX = r2(entryLayouts[activeStepIdx].x + stepW / 2);
       if (splitX < laneX1 + 6) {
         scene.withClip(
           { kind: "rect", x: splitX, y: swimPanel.y + panelHdrH + 1, w: r2(Math.max(1, laneX1 + 12 - splitX)), h: r2(swimPanel.h - panelHdrH - 2) },
@@ -1089,20 +1035,21 @@
     // Register hit targets for every riser / step on the swimlane field
     entryLayouts.forEach((el, idx) => {
       const ks = kindSpec(el.kind, T);
-      const yMin = Math.min(el.yFrom, el.yTo) - 14;
       const yMax = Math.max(el.yFrom, el.yTo) + 14;
       scene.hit({
         id: el.id,
         shape: "rect",
-        x: el.x - 24,
-        y: yMin,
-        w: 48,
-        h: Math.max(28, yMax - yMin),
+        x: el.x - colW / 2,
+        y: stepHdrY,
+        w: colW,
+        h: yMax - stepHdrY,
+        locator: el.locator,
+        refs: el.refs,
         title: `#${el.order} · ${ks.label} — ${el.asset}`,
-        subtitle: `${el.actor} → ${el.object} · ${formatAmount(el.amount, el.unit, el.qualitative)}`,
+        subtitle: `${parties(el)} · ${formatAmount(el.amount, el.unit, el.qualitative)}`,
         badges: [
           ks.label,
-          isCustodyTransfer(el) ? "Double-Entry Custody" : "Non-Transfer Record",
+          el.kind === "forfeited" ? "Loss" : isCustodyTransfer(el) ? "Change of custody" : "No transfer",
           `Evidence: ${el.evidence}`,
         ],
         note: [el.condition ? `Condition: ${el.condition}` : "", el.locator, el.note].filter(Boolean).join(" · "),
@@ -1126,8 +1073,8 @@
       state: { x: tX + 38, w: 112, label: "STATE / POST" },
       asset: { x: tX + 150, w: 148, label: "ASSET" },
       qty: { x: tX + 298, w: 132, label: "QTY / UNIT" },
-      parties: { x: tX + 430, w: 196, label: "ACTOR → OBJECT" },
-      cond: { x: tX + 626, w: tW - 626, label: "CONDITION / LOCATOR" },
+      parties: { x: tX + 430, w: 196, label: "PARTIES / PASSAGE" },
+      cond: { x: tX + 626, w: tW - 626, label: "TERMS AND OUTCOME" },
     };
 
     scene.rect(tX, tHdrY, tW, tHdrH, {
@@ -1150,13 +1097,15 @@
     const rowsTop = tHdrY + tHdrH + 5;
     const rowsAvailH = tablePanel.y + tablePanel.h - rowsTop - 8;
     const rowGap = 5;
-    const nRows = Math.max(1, entryLayouts.length);
     const maxVisRows = Math.min(entryLayouts.length, Math.max(1, Math.floor(rowsAvailH / 34)));
-    const rowH = Math.min(54, Math.max(30, Math.floor((rowsAvailH - (maxVisRows - 1) * rowGap) / maxVisRows)));
+    const rowH = Math.min(54, Math.floor((rowsAvailH + rowGap) / Math.max(1, maxVisRows)) - rowGap);
 
-    let startRowIdx = 0;
-    if (activeStepIdx !== null && activeStepIdx >= maxVisRows) {
-      startRowIdx = Math.min(entryLayouts.length - maxVisRows, activeStepIdx - maxVisRows + 1);
+    const selected = activeStepIdx ?? M.entryById.get(focusEntryId)?.idx ?? 0;
+    const startRowIdx = Math.max(0, selected - maxVisRows + 1);
+    if (maxVisRows < entryLayouts.length) {
+      scene.text(`Steps ${startRowIdx + 1}–${startRowIdx + maxVisRows} of ${entryLayouts.length}`, tX + tW / 2, tablePanel.y + 17, {
+        size: 9, anchor: "middle", fill: T.trim, layer: "titles",
+      });
     }
 
     for (let ri = 0; ri < maxVisRows; ri++) {
@@ -1250,35 +1199,27 @@
           layer: "labels",
         });
 
-        // Column 5: Parties (Actor → Object)
-        const partyStr = el.object && el.object !== el.actor ? `${el.actor} → ${el.object}` : `${el.actor} (self)`;
-        const ptFit = fitText(partyStr, cols.parties.w - 12, 9.0, 7.4);
-        scene.text(ptFit.text, cols.parties.x + 6, rMid + 3.2, {
-          size: ptFit.size,
-          fill: T.pen,
-          anchor: "start",
-          layer: "labels",
+        // Put the passage under the parties, away from the longer conditions.
+        const ptFit = fitText(parties(el), (cols.parties.w - 12) * 0.9, 9, 7.4);
+        scene.text(ptFit.text, cols.parties.x + 6, rMid + (el.locator ? -2.5 : 3), {
+          size: ptFit.size, fill: T.pen, anchor: "start", layer: "labels",
         });
-
-        // Column 6: Condition & Locator + Evidence pip
-        const condMain = el.condition || el.locator || el.note || "";
-        const condSub = el.condition && el.locator ? el.locator : el.note && el.note !== condMain ? el.note : "";
-        const cW = cols.cond.w - 24;
-        if (condSub && rowH >= 38) {
-          const c1 = fitText(condMain, cW, 8.6, 7.2);
-          const c2 = fitText(condSub, cW, 7.9, 6.9, { italic: true });
-          scene.text(c1.text, cols.cond.x + 6, rMid - 2.5, { size: c1.size, fill: T.pen, anchor: "start", layer: "labels" });
-          scene.text(c2.text, cols.cond.x + 6, rMid + 10, { size: c2.size, italic: true, fill: T.muted, anchor: "start", layer: "annotations" });
-        } else {
-          const c1 = fitText(condMain, cW, 8.5, 7.2, { italic: !el.condition });
-          scene.text(c1.text, cols.cond.x + 6, rMid + 3, {
-            size: c1.size,
-            italic: !el.condition,
-            fill: el.condition ? T.pen : T.muted,
-            anchor: "start",
-            layer: "labels",
+        if (el.locator) {
+          const ref = fitText(el.locator, (cols.parties.w - 12) * 0.9, 8.2, 7, { italic: true });
+          scene.text(ref.text, cols.parties.x + 6, rMid + 9, {
+            size: ref.size, italic: true, fill: T.muted, anchor: "start", layer: "annotations",
           });
         }
+
+        // Reserve the right margin for the evidence pip. Keep the complete
+        // passage on the hit even when a note needs the larger selection panel.
+        const condition = fitLines(el.condition || el.note, cols.cond.w - 26, Math.floor((rowH - 4) / 10), 9);
+        const lines = condition?.lines || ["See passage details"];
+        lines.forEach((line, li) => {
+          scene.text(line, cols.cond.x + 6, rMid + 3 + (li - (lines.length - 1) / 2) * 10, {
+            size: condition?.size || 8, italic: !condition || !el.condition, fill: T.pen, anchor: "start", layer: "labels",
+          });
+        });
         drawEvidencePip(scene, el.evidence, tX + tW - 10, rMid, 3.3, T, "nodes");
       });
 
@@ -1289,8 +1230,10 @@
         y: ry,
         w: tW,
         h: rowH,
+        locator: el.locator,
+        refs: el.refs,
         title: `#${el.order} · ${ks.label} — ${el.asset}`,
-        subtitle: `${el.actor} → ${el.object} · ${formatAmount(el.amount, el.unit, el.qualitative)}`,
+        subtitle: `${parties(el)} · ${formatAmount(el.amount, el.unit, el.qualitative)}`,
         badges: [ks.label, ks.code, `Evidence: ${el.evidence}`],
         note: [el.condition, el.locator, el.note].filter(Boolean).join(" · "),
         color: ks.stroke,
@@ -1307,8 +1250,10 @@
     let rY = railPanel.y + panelHdrH + 10;
 
     // Card 1: Verified Custody Transfers (strictly NEVER includes valuations/offers/claims!)
-    const trItemsCount = Math.max(1, audit.numericTransfers.length + audit.qualitativeTransfers.length);
-    const card1H = Math.min(230, 74 + Math.min(5, trItemsCount) * 30);
+    // Seven rows on each card still leave room for the passage below.
+    const maxRows = 7;
+    const trItemsCount = Math.min(maxRows, audit.numericTransfers.length + audit.qualitativeTransfers.length);
+    const card1H = Math.max(90, 53 + trItemsCount * 29);
     scene.rect(rX, rY, rW, card1H, {
       rx: 3.5,
       fill: T.panelAlt,
@@ -1363,7 +1308,7 @@
         anchor: "middle",
         layer: "titles",
       });
-      scene.text("Offers & claims remain unsettled commitments below.", r2(rX + rW * 0.5), ty + 18, {
+      scene.text("Offers and claims appear separately below.", r2(rX + rW * 0.5), ty + 18, {
         size: 8.0,
         italic: true,
         fill: T.muted,
@@ -1373,7 +1318,7 @@
     } else {
       let printed = 0;
       for (const nt of audit.numericTransfers) {
-        if (printed >= 3) break;
+        if (printed >= trItemsCount) break;
         const head = fitText(`${nt.asset} (${nt.count} posting${nt.count === 1 ? "" : "s"})`, rW - 110, 9.2, 7.6);
         scene.text(head.text, rX + 12, ty, { size: head.size, weight: 700, fill: T.pen, anchor: "start", layer: "labels" });
         scene.text(formatAmount(nt.totalMoved, nt.unit), rX + rW - 10, ty, {
@@ -1389,7 +1334,7 @@
         printed++;
       }
       for (const qt of audit.qualitativeTransfers) {
-        if (printed >= 5) break;
+        if (printed >= trItemsCount) break;
         const head = fitText(`${qt.asset}`, rW - 105, 9.0, 7.5);
         scene.text(head.text, rX + 12, ty, { size: head.size, weight: 700, fill: T.pen, anchor: "start", layer: "labels" });
         scene.text("QUALITATIVE", rX + rW - 10, ty, {
@@ -1399,7 +1344,7 @@
           anchor: "end",
           layer: "labels",
         });
-        const sub = fitText(`${qt.actor} → ${qt.object} (${qt.locator || "attested custody"})`, rW - 24, 7.9, 6.8, { italic: true });
+        const sub = fitText(`${parties(qt)} (${qt.locator || "attested custody"})`, rW - 24, 7.9, 6.8, { italic: true });
         scene.text(sub.text, rX + 12, ty + 12.5, { size: sub.size, italic: true, fill: T.muted, anchor: "start", layer: "annotations" });
         ty += 29;
         printed++;
@@ -1408,8 +1353,9 @@
 
     rY += card1H + 10;
 
-    // Card 2: Outstanding Offers, Valuations & Claims (Non-Transfer Commitments)
-    const card2H = Math.min(220, 48 + Math.max(1, Math.min(5, audit.commitments.length)) * 32);
+    // Card 2: Offers, valuations and claims include refused proposals.
+    const proposals = audit.commitments.slice(0, maxRows);
+    const card2H = 34 + Math.max(1, proposals.length) * 31;
     scene.rect(rX, rY, rW, card2H, {
       rx: 3.5,
       fill: T.panel,
@@ -1441,7 +1387,7 @@
 
     let cy2 = rY + 38;
     if (!audit.commitments.length) {
-      scene.text("No unfulfilled offers or disputed claims in current scope.", rX + 12, cy2, {
+      scene.text("No offers, valuations or claims here.", rX + 12, cy2, {
         size: 8.4,
         italic: true,
         fill: T.muted,
@@ -1449,14 +1395,14 @@
         layer: "annotations",
       });
     } else {
-      audit.commitments.slice(0, 5).forEach((cm) => {
+      proposals.forEach((cm) => {
         const ks = kindSpec(cm.kind, T);
         const amtStr = cm.amount !== null ? formatAmount(cm.amount, cm.unit) : "Unquantified";
         const cTitle = fitText(`#${cm.order} ${ks.label}: ${cm.asset}`, rW - 104, 8.7, 7.4);
         scene.text(cTitle.text, rX + 12, cy2, { size: cTitle.size, weight: 700, fill: ks.text, anchor: "start", layer: "labels" });
         const aFit = fitText(amtStr, 86, 8.3, 7.0, { italic: cm.amount === null });
         scene.text(aFit.text, rX + rW - 10, cy2, { size: aFit.size, italic: cm.amount === null, fill: T.pen, anchor: "end", layer: "labels" });
-        const condTxt = cm.condition || `${cm.actor} → ${cm.object} (${cm.locator})`;
+        const condTxt = cm.condition || `${parties(cm)} (${cm.locator})`;
         const cSub = fitText(condTxt, rW - 24, 7.9, 6.8, { italic: true });
         scene.text(cSub.text, rX + 12, cy2 + 12, { size: cSub.size, italic: true, fill: T.muted, anchor: "start", layer: "annotations" });
         cy2 += 31;
@@ -1495,7 +1441,7 @@
       const hFit = fitText(`${ks.label} · ${focusEnt.asset} (${formatAmount(focusEnt.amount, focusEnt.unit, focusEnt.qualitative)})`, rW - 24, 9.1, 7.6);
       scene.text(hFit.text, rX + 12, ey3, { size: hFit.size, weight: 700, fill: T.pen, anchor: "start", layer: "labels" });
       ey3 += 15;
-      const pFit = fitText(`Parties: ${focusEnt.actor} → ${focusEnt.object}  |  Locator: ${focusEnt.locator || "—"}`, rW - 24, 8.2, 7.0);
+      const pFit = fitText([parties(focusEnt), focusEnt.locator].filter(Boolean).join(" · "), (rW - 24) * 0.9, 8.2, 7.0);
       scene.text(pFit.text, rX + 12, ey3, { size: pFit.size, fill: T.trim, anchor: "start", layer: "labels" });
       ey3 += 14;
       const detailTxt = [
@@ -1505,7 +1451,7 @@
       ]
         .filter(Boolean)
         .join(" · ");
-      const dLines = wrapText(detailTxt || "Primary passage record in the ledger.", rW - 24, 8.3, {
+      const dLines = wrapText(detailTxt || "Primary passage record in the ledger.", (rW - 24) * 0.9, 8.3, {
         italic: true,
         maxLines: Math.max(2, Math.floor((rY + card3H - ey3 - 6) / 12)),
       });
@@ -1516,7 +1462,7 @@
       const summaryBody =
         M.notes.join(" ") ||
         `${M.entries.length} ledger postings across ${M.accounts.length} accounts (${audit.verifiedTransferCount} verified transfer${audit.verifiedTransferCount === 1 ? "" : "s"}, ${audit.commitments.length} offer/valuation/claim, ${audit.observations.length} observation${audit.observations.length === 1 ? "" : "s"}, ${audit.consequences.length} consequence${audit.consequences.length === 1 ? "" : "s"}).`;
-      const sLines = wrapText(summaryBody, rW - 24, 8.4, {
+      const sLines = wrapText(summaryBody, (rW - 24) * 0.9, 8.4, {
         italic: true,
         maxLines: Math.max(2, Math.floor((card3H - 36) / 12.8)),
       });
@@ -1551,7 +1497,7 @@
       anchor: "start",
       layer: "titles",
     });
-    const maxAcChips = Math.min(acctLayouts.length, 5);
+    const maxAcChips = Math.min(acctLayouts.length, 7);
     const acGap = 8;
     const acW = r2((fSplit - chrome.leftX - 24 - (maxAcChips - 1) * acGap) / Math.max(1, maxAcChips));
     for (let ai = 0; ai < maxAcChips; ai++) {
@@ -1602,22 +1548,16 @@
     // -------------------------------------------------------------------------
     let readout = null;
     if (isDynamic) {
+      // The panel heading has room for a single live line without masking the
+      // first account or its glyphs. The full subtitle remains in the readout.
+      const chipY = swimPanel.y + panelHdrH / 2;
+      const chipBounds = { minX: laneX0, maxX: laneX1 - 180, maxW: 360, layer: "hud" };
       if (activeStepIdx !== null && entryLayouts[activeStepIdx]) {
         const el = entryLayouts[activeStepIdx];
         const ks = kindSpec(el.kind, T);
-        const pips = [{ y: el.yFrom, color: ks.stroke, r: 4.0 }];
-        if (el.hasDistinctTargetLane) pips.push({ y: el.yTo, color: ks.stroke, r: 4.0 });
-
         const headTitle = `#${el.order} · ${ks.label} — ${el.asset}`;
-        const subLbl = `${el.actor} → ${el.object} · ${formatAmount(el.amount, el.unit, el.qualitative)}`;
-        scene.drawPlayheadLine(el.x, laneY0 - 4, laneY1 + 4, T.highlight, headTitle, {
-          sublabel: subLbl,
-          pips,
-          minX: laneX0,
-          maxX: laneX1,
-          labelY: laneY0 + 16,
-          layer: "hud",
-        });
+        const subLbl = `${parties(el)} · ${formatAmount(el.amount, el.unit, el.qualitative)}`;
+        scene.drawReadoutChip(el.x, chipY, headTitle, "", c, chipBounds);
 
         readout = {
           title: headTitle,
@@ -1626,7 +1566,7 @@
           metrics: [
             { label: "Step", value: `${activeStepIdx + 1}/${entryLayouts.length}` },
             { label: "Verified Transfers", value: String(audit.verifiedTransferCount) },
-            { label: "Open Commitments", value: String(audit.commitments.length) },
+            { label: "Offers, valuations and claims", value: String(audit.commitments.length) },
           ],
           note: el.condition || el.locator || "",
         };
@@ -1646,12 +1586,9 @@
                       ? `CHAIN · #${M.entryById.get(focusEntryId).order} ${M.entryById.get(focusEntryId).asset}`
                       : "LEDGER FILTER";
         const subLbl = `${audit.verifiedTransferCount} observed transfer${audit.verifiedTransferCount === 1 ? "" : "s"} · ${audit.commitments.length} offer/claim`;
-        scene.drawReadoutChip(r2((laneX0 + laneX1) * 0.5), laneY0 + 16, modeTitle, subLbl, c, {
+        scene.drawReadoutChip(r2((chipBounds.minX + chipBounds.maxX) / 2), chipY, modeTitle, "", c, {
+          ...chipBounds,
           color: dynMode === "verified-transfers" ? T.accent3 : dynMode === "disputed" ? T.accent : T.highlight,
-          minX: laneX0 + 6,
-          maxX: laneX1 - 6,
-          maxW: Math.min(360, laneW - 20),
-          layer: "hud",
         });
         readout = {
           title: modeTitle,

@@ -1073,9 +1073,11 @@
     // 5B. Carriers (Stratum II horizontal tracks) + Action X positions
     const carrierPlaqueW = Math.ceil(Math.max(174, ...M.carriers.map(cr =>
       30 + Math.max(upperWidth(cr.label, 10), upperWidth(cr.medium, 8.6)))));
-    const trackX0 = r2(fieldX0 + carrierPlaqueW + 28);
+    const plaqueRight = fieldX0 + 14 + carrierPlaqueW;
+    const trackX0 = r2(plaqueRight + 28);
     const trackX1 = r2(fieldX1 - 18);
-    const pitch = (stCarriers.h - 6) / M.carriers.length;
+    // Leave a turn below the last plaque for links to the leftmost witnesses.
+    const pitch = (stCarriers.h - 24) / M.carriers.length;
     const plaqueH = r2(Math.min(36, pitch - 5));
     const carrierLayouts = M.carriers.map((cr, idx) => {
       const y = r2(stCarriers.y + 3 + (idx + 0.5) * pitch);
@@ -1118,7 +1120,19 @@
         : w.inferredOnly ? "Inferred receipt" : w.addressedOnly ? "Addressed only" : "Access unknown";
       return { ...w, x, y, w: r2(wCardW), h, cx: r2(x + wCardW / 2), cy: y + h / 2, names, roles, verdict };
     });
-    const witnessLayoutById = new Map(witnessLayouts.map((wl) => [wl.id, wl]));
+    // Give links distinct ports, in the same order as the actions above.
+    let turn = 0;
+    for (const w of witnessLayouts) {
+      const contacts = [];
+      for (const a of actionLayouts) {
+        if (a.actorId === w.id) contacts.push([a, "actorPort"]);
+        if (a.recipientId === w.id) contacts.push([a, "recipientPort"]);
+      }
+      contacts.forEach(([a, key], i) => {
+        const x = r2(w.cx + (i - (contacts.length - 1) / 2) * Math.min(24, (w.w - 12) / contacts.length));
+        a[key] = { x, y: w.y - 2, turn: x < trackX0 ? turn++ : null };
+      });
+    }
 
     // 5D. The margin holds the attributions, instead of repeating just
     // the first five witnesses. The inspector and step label follow them.
@@ -1149,9 +1163,15 @@
       const y0 = r2(pc.y + pc.h);
       const x1 = cr.plaque.x + cr.plaque.w;
       const y1 = cr.y;
-      const midY = r2((y0 + y1) * 0.5);
+      // One lane per proposition. Shared origins fork at their carriers.
+      const i = propCards.indexOf(pc);
+      const lane = r2(x1 + 6 + i * Math.min(5, 21 / propCards.length));
+      const bend = r2(y0 + 5 + i * Math.min(3, 14 / propCards.length));
+      const radius = clamp((lane - x0) / 2, -5, 5);
+      const d = `M${x0} ${y0} Q${x0} ${bend} ${r2(x0 + radius)} ${bend} H${r2(lane - radius)}` +
+        ` Q${lane} ${bend} ${lane} ${r2(bend + 4)} V${r2(y1 - 5)} Q${lane} ${y1} ${x1} ${y1}`;
       scene.withAlpha(al, () => {
-        scene.path(`M${x0} ${y0} C${x0} ${midY} ${x1 + 34} ${midY} ${x1} ${y1}`, {
+        scene.path(d, {
           fill: "none",
           stroke: T.ink ? "#242424" : T.trim,
           sw: 1.25,
@@ -1187,52 +1207,101 @@
       });
     });
 
-    // A curve midpoint can land under a card or on a different edge.
-    // Search outward along the cubic so its badge and hit stay together.
+    // Between rows the cubic advances linearly in y. Its horizontal
+    // extent across a row follows from its x at the two row boundaries.
+    const atX = (a, b, t) => a.x + (b.x - a.x) * t * t * (3 - 2 * t);
+    const rows = carrierLayouts.map(({ y }) => {
+      const blocked = [];
+      for (const a of actionLayouts.filter(a => a.y === y)) {
+        const left = a.box.x - 5, right = a.box.x + a.box.w + 5;
+        if (blocked.length && blocked.at(-1).right >= left) blocked.at(-1).right = right;
+        else blocked.push({ left, right });
+      }
+      return { top: y - 14, bottom: y + 14, blocked };
+    });
+    function route(start, port) {
+      const points = [start];
+      function connect(a, b) {
+        for (const row of rows) {
+          if (row.top <= a.y || row.bottom >= b.y) continue;
+          const x0 = atX(a, b, (row.top - a.y) / (b.y - a.y));
+          const x1 = atX(a, b, (row.bottom - a.y) / (b.y - a.y));
+          const block = row.blocked.find(r => Math.min(x0, x1) < r.right && Math.max(x0, x1) > r.left);
+          if (!block) continue;
+          const x = x0 + x1 < block.left + block.right ? block.left : block.right;
+          connect(a, { x, y: row.top });
+          const exit = { x, y: row.bottom };
+          points.push(exit);
+          connect(exit, b);
+          return;
+        }
+        points.push(b);
+      }
+      if (port.turn === null) connect(start, port);
+      else {
+        const last = carrierLayouts.at(-1).plaque;
+        const top = last.y + last.h + 4;
+        const dy = Math.min(2, (port.y - top - 10) / turn);
+        connect(start, { x: trackX0 + port.turn * 12, y: top + port.turn * dy });
+        points.push(port);
+      }
+      return points;
+    }
+    function curvePath(points, offset = 0) {
+      let d = `M${r2(points[0].x + offset)} ${r2(points[0].y)}`;
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1], b = points[i], dy = (b.y - a.y) / 3;
+        const x = r2(b.x + offset);
+        d += a.x === b.x ? ` V${r2(b.y)}`
+          : ` C${r2(a.x + offset)} ${r2(a.y + dy)} ${x} ${r2(b.y - dy)} ${x} ${r2(b.y)}`;
+      }
+      return d;
+    }
+
+    // Search the routed line from its midpoint outwards. A badge and its
+    // hit must agree even when the line detours around another action.
     const occupied = [...actionLayouts.map(a => a.box), ...carrierLayouts.map(c => c.plaque), ...witnessLayouts];
-    function edgeTarget(x0, y0, x1, y1) {
+    function edgeTarget(points) {
       const r = 8;
-      for (let i = 0; i < 19; i++) {
-        const t = 0.5 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) / 20;
-        const x = r2(x0 + (x1 - x0) * t * t * (3 - 2 * t));
-        const y = r2(y0 + (y1 - y0) * (t ** 3 + 1.5 * t * (1 - t)));
+      let fallback;
+      for (let i = 0; i < 39; i++) {
+        const t = 0.5 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) / 40;
+        const y = r2(points[0].y + (points.at(-1).y - points[0].y) * t);
+        const j = points.findIndex(pt => pt.y >= y);
+        const a = points[j - 1], b = points[j];
+        const x = r2(atX(a, b, (y - a.y) / (b.y - a.y)));
+        if (!i) fallback = { cx: x, cy: y, r };
         if (occupied.some(b => x + r > b.x && x - r < b.x + b.w && y + r > b.y && y - r < b.y + b.h)) continue;
         occupied.push({ x: x - r, y: y - r, w: 2 * r, h: 2 * r });
         return { cx: x, cy: y, r };
       }
-      return { cx: r2((x0 + x1) / 2), cy: r2((y0 + y1) / 2), r };
+      return fallback;
     }
 
     // 6C. Typed Witness-Access Ribbons connecting Actions (Stratum II) ↔ Witnesses (Stratum III)
+    const badges = [];
     actionLayouts.forEach((a, idx) => {
       const ts = txStyle(a.txType, T);
-      const wActor = witnessLayoutById.get(a.actorId);
-      const wRec = a.recipientId ? witnessLayoutById.get(a.recipientId) : null;
       const al = actionAlpha(a);
 
-      // Determine ribbon endpoints & direction (actor -> action for compose/dispatch; action -> actor for hear/read/carry/receive/report)
-      const drawTypedRibbon = (xStart, yStart, xEnd, yEnd, styleObj, ribbonLabel, hitId, related) => {
-        const midY = r2((yStart + yEnd) * 0.5);
-        const target = edgeTarget(xStart, yStart, xEnd, yEnd);
-        const { cx: mx, cy: my } = target;
-        const curveD = `M${r2(xStart)} ${r2(yStart)} C${r2(xStart)} ${midY} ${r2(xEnd)} ${midY} ${r2(xEnd)} ${r2(yEnd)}`;
+      const drawTypedRibbon = (hitId, port, ax, upDir, styleObj, ribbonLabel, related) => {
+        if (!port) return;
+        const points = route({ x: ax, y: r2(a.y + 12) }, port);
+        const target = edgeTarget(points);
+        if (styleObj.gap || styleObj.barb) badges.push({ ...target, styleObj, al });
+        if (upDir) points.reverse();
+        const { x: xEnd, y: yEnd } = points.at(-1);
+        const curveD = curvePath(points);
 
         scene.withAlpha(al, () => {
           // Paper halo for crisp crossing legibility
           scene.path(curveD, { fill: "none", stroke: T.paper, sw: 4.0, opacity: 0.72, layer: "links" });
           if (styleObj.dbl) {
-            scene.path(`M${r2(xStart - 1.5)} ${r2(yStart)} C${r2(xStart - 1.5)} ${midY} ${r2(xEnd - 1.5)} ${midY} ${r2(xEnd - 1.5)} ${r2(yEnd)}`, {
-              fill: "none",
-              stroke: styleObj.stroke,
-              sw: 1.15,
-              layer: "links",
-            });
-            scene.path(`M${r2(xStart + 1.5)} ${r2(yStart)} C${r2(xStart + 1.5)} ${midY} ${r2(xEnd + 1.5)} ${midY} ${r2(xEnd + 1.5)} ${r2(yEnd)}`, {
-              fill: "none",
-              stroke: styleObj.stroke,
-              sw: 1.15,
-              layer: "links",
-            });
+            for (const offset of [-1.5, 1.5]) {
+              scene.path(curvePath(points, offset), {
+                fill: "none", stroke: styleObj.stroke, sw: 1.15, layer: "links",
+              });
+            }
           } else {
             scene.path(curveD, {
               fill: "none",
@@ -1244,25 +1313,11 @@
             });
           }
 
-          // Explicit epistemic gap badge on inferred / hearsay ribbons
-          if (styleObj.gap) {
-            scene.circle(mx, my, 6.2, { fill: T.panel, stroke: styleObj.stroke, sw: 1.1, dash: [2, 1.5], layer: "annotations" });
-            scene.text("?", mx, my + 2.8, { size: 8.2, weight: 700, fill: styleObj.text, anchor: "middle", layer: "annotations" });
-          } else if (styleObj.barb) {
-            scene.circle(mx, my, 5.8, { fill: T.panel, stroke: styleObj.stroke, sw: 1.15, layer: "annotations" });
-            scene.path(`M${r2(mx - 2.8)} ${r2(my - 2.8)} L${r2(mx + 2.8)} ${r2(my + 2.8)} M${r2(mx + 2.8)} ${r2(my - 2.8)} L${r2(mx - 2.8)} ${r2(my + 2.8)}`, {
-              fill: "none",
-              stroke: styleObj.stroke,
-              sw: 1.2,
-              layer: "annotations",
-            });
-          }
-
           // Endpoint glyph: open hollow arrow for dispatch/carry/inferred, marked filled bullseye for attested receipt/access!
           if (styleObj.open) {
-            drawOpenArrow(scene, xEnd, yEnd, yEnd >= yStart ? Math.PI * 0.5 : -Math.PI * 0.5, styleObj.stroke, T.panel, 7.2, 3.6, "links");
+            drawOpenArrow(scene, xEnd, yEnd, upDir ? -Math.PI * 0.5 : Math.PI * 0.5, styleObj.stroke, T.panel, 7.2, 3.6, "links");
           } else {
-            scene.arrow(xEnd, yEnd, yEnd >= yStart ? Math.PI * 0.5 : -Math.PI * 0.5, {
+            scene.arrow(xEnd, yEnd, upDir ? -Math.PI * 0.5 : Math.PI * 0.5, {
               len: 6.8,
               halfW: 3.1,
               fill: styleObj.stroke,
@@ -1287,30 +1342,15 @@
         });
       };
 
-      if (wActor) {
-        const upDir = a.kind === "compose" || a.kind === "dispatch";
-        const ax = a.x;
-        const ay = r2(a.y + 12);
-        const wx = r2(wActor.cx + (idx % 2 === 0 ? -8 : 8));
-        const wy = r2(wActor.y - 2);
-        if (upDir) {
-          drawTypedRibbon(wx, wy, ax, ay, ts, `${a.actor} → ${a.carrier} (${a.kind})`, `edge_${a.id}_a`, [a.id, a.actorId, a.carrier]);
-        } else {
-          drawTypedRibbon(ax, ay, wx, wy, ts, `${a.carrier} → ${a.actor} (${a.kind})`, `edge_${a.id}_a`, [a.id, a.actorId, a.carrier]);
-        }
-      }
-      if (wRec) {
-        const dispStyle = txStyle("dispatch", T);
-        drawTypedRibbon(
-          r2(a.x + 8),
-          r2(a.y + 12),
-          r2(wRec.cx),
-          r2(wRec.y - 2),
-          dispStyle,
+      const up = a.kind === "compose" || a.kind === "dispatch";
+      const offset = a.recipientPort?.x < a.actorPort?.x ? -8 : 8;
+      drawTypedRibbon(`edge_${a.id}_a`, a.actorPort, a.output ? a.x - offset : a.x, up, ts,
+        up ? `${a.actor} → ${a.carrier} (${a.kind})` : `${a.carrier} → ${a.actor} (${a.kind})`,
+        [a.id, a.actorId, a.carrier]);
+      if (a.recipientPort) {
+        drawTypedRibbon(`edge_${a.id}_r`, a.recipientPort, a.x + offset, false, txStyle("dispatch", T),
           `${a.actor} dispatches ${a.carrier} → ${a.recipient} (intended addressee — no read edge)`,
-          `edge_${a.id}_r`,
-          [a.id, a.recipientId, a.carrier],
-        );
+          [a.id, a.recipientId, a.carrier]);
       }
     });
 
@@ -1455,6 +1495,24 @@
         meta: { kind: "carrier", action: "trace", entityId: cr.id, clickPatch: { focusId: cr.id } },
       });
     });
+
+    // Keep the gap and dispute symbols above every ribbon and carrier rail.
+    for (const { cx: mx, cy: my, styleObj, al } of badges) {
+      scene.withAlpha(al, () => {
+        if (styleObj.gap) {
+          scene.circle(mx, my, 6.2, { fill: T.panel, stroke: styleObj.stroke, sw: 1.1, dash: [2, 1.5], layer: "annotations" });
+          scene.text("?", mx, my + 2.8, { size: 8.2, weight: 700, fill: styleObj.text, anchor: "middle", layer: "annotations" });
+        } else {
+          scene.circle(mx, my, 5.8, { fill: T.panel, stroke: styleObj.stroke, sw: 1.15, layer: "annotations" });
+          scene.path(`M${r2(mx - 2.8)} ${r2(my - 2.8)} L${r2(mx + 2.8)} ${r2(my + 2.8)} M${r2(mx + 2.8)} ${r2(my - 2.8)} L${r2(mx - 2.8)} ${r2(my + 2.8)}`, {
+            fill: "none",
+            stroke: styleObj.stroke,
+            sw: 1.2,
+            layer: "annotations",
+          });
+        }
+      });
+    }
 
     // Action medallions on their carrier tracks
     actionLayouts.forEach((a, idx) => {

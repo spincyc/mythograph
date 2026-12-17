@@ -721,10 +721,127 @@
     return [rect.x, clamp(ny, rect.y + 8, rect.y + rect.h - 8)];
   }
 
+  // A playhead update changes emphasis, but never the space reserved for
+  // a datum. Reuse the label positions across themes and scrub steps.
+  const layoutCache = new WeakMap();
+
+  // Labels share one field with fixed observations and transitions. Search
+  // outwards from the authored offsets, keeping card leaders short and clear.
+  function plotLayout(spec, x0, y0, x1, y1, entities, curves) {
+    const key = JSON.stringify([x0, y0, x1, y1, spec.entities, spec.vectors, spec.quadrants,
+      spec.zones, spec.contours, spec.frontiers, spec.sidebar?.sections?.map(s => [s.threshold, s.thresholdLabel])]);
+    const previous = layoutCache.get(spec);
+    if (previous?.key === key) return previous.layout;
+
+    const boxes = entities.map(marker => {
+      const { nx, ny, rad } = marker;
+      const r = Math.max(13, rad + 5);
+      return { marker, x: nx - r, y: ny - r, w: 2 * r, h: 2 * r };
+    });
+    const lines = [];
+    const vectors = [];
+    for (const { sx, sy, cx, cy, ex, ey } of curves) {
+      let x = sx, y = sy;
+      for (let i = 1; i <= 16; i++) {
+        const t = i / 16, s = 1 - t;
+        const u = s * s * sx + 2 * s * t * cx + t * t * ex;
+        const v = s * s * sy + 2 * s * t * cy + t * t * ey;
+        vectors.push([x, y, u, v, 3]);
+        x = u;
+        y = v;
+      }
+    }
+
+    // Separating axes of a segment and a rectangle, with stroke clearance.
+    function cuts(line, b) {
+      const x = line[0], y = line[1], u = line[2], v = line[3], pad = line[4];
+      if (Math.max(x, u) < b.x - pad || Math.min(x, u) > b.x + b.w + pad ||
+          Math.max(y, v) < b.y - pad || Math.min(y, v) > b.y + b.h + pad) return false;
+      const dx = u - x, dy = v - y;
+      return Math.abs((b.x + b.w / 2 - x) * dy - (b.y + b.h / 2 - y) * dx)
+        <= (b.w / 2 + pad) * Math.abs(dy) + (b.h / 2 + pad) * Math.abs(dx);
+    }
+
+    // A short haloed caption can mask a few units of a vector. For solid
+    // plaques prefer moving even to the opposite edge over severing a route.
+    const crossingCost = (y1 - y0) ** 2;
+    function place(bx, by, w, h, entity = null, solid = true) {
+      bx = clamp(bx, x0 + 4, x1 - w - 4);
+      by = clamp(by, y0 + 4, y1 - h - 4);
+      let best, bestLine, score = Infinity;
+      function tryAt(dx, dy) {
+        const x = bx + dx, y = by + dy;
+        let cost = dx * dx + dy * dy;
+        if (cost >= score || x < x0 + 4 || y < y0 + 4 || x + w > x1 - 4 || y + h > y1 - 4) return;
+        for (const b of boxes) {
+          if (x + w + 3 > b.x && b.x + b.w + 3 > x && y + h + 3 > b.y && b.y + b.h + 3 > y) return;
+        }
+        const box = { x, y, w, h };
+        if (lines.some(l => cuts(l, box))) return;
+        let leader;
+        if (entity) {
+          const { nx, ny } = entity;
+          const [ax, ay] = cardAnchor(nx, ny, box);
+          leader = [nx, ny, ax, ay, 1];
+          cost += 2 * ((ax - nx) ** 2 + (ay - ny) ** 2);
+          if (cost >= score) return;
+          if (boxes.some(b => b.marker !== entity && cuts(leader, b))) cost += crossingCost;
+        }
+        if (vectors.some(l => cuts(l, box))) cost += solid ? crossingCost : 400;
+        if (cost < score) {
+          best = box;
+          bestLine = leader;
+          score = cost;
+        }
+      }
+      tryAt(0, 0);
+      for (let d = 5; d * d < score && d < Math.max(x1 - x0, y1 - y0); d += 5) {
+        for (let t = -d; t < d; t += 5) {
+          tryAt(t, -d);
+          tryAt(d, t);
+          tryAt(-t, d);
+          tryAt(-d, -t);
+        }
+      }
+      const box = best || { x: bx, y: by, w, h };
+      boxes.push(box);
+      if (bestLine) lines.push(bestLine);
+      return box;
+    }
+
+    function label(x, y, w, rows, anchor) {
+      const shift = anchor === "start" ? 0 : anchor === "end" ? w : w / 2;
+      const box = place(x - shift, y - 8, w, rows * 11, null, rows > 1);
+      return [box.x + shift, box.y + 8];
+    }
+
+    function frontier(x, y, angle, w) {
+      const dx = Math.cos(angle) * w / 2, dy = Math.sin(angle) * w / 2;
+      for (let i = 0; i <= 24; i++) {
+        const step = Math.ceil(i / 2) * (i % 2 ? -5 : 5);
+        const tx = clamp(x - Math.sin(angle) * step, x0 + Math.abs(dx) + 8, x1 - Math.abs(dx) - 8);
+        const ty = clamp(y + Math.cos(angle) * step, y0 + Math.abs(dy) + 8, y1 - Math.abs(dy) - 8);
+        const line = [tx - dx, ty - dy, tx + dx, ty + dy, 7];
+        if (i < 24 && boxes.some(b => cuts(line, b))) continue;
+        lines.push(line);
+        return [tx, ty];
+      }
+    }
+
+    const positions = new Map();
+    const remember = solve => (datum, ...args) => {
+      if (!positions.has(datum)) positions.set(datum, solve(...args));
+      return positions.get(datum);
+    };
+    const layout = { place: remember(place), label: remember(label), frontier: remember(frontier) };
+    layoutCache.set(spec, { key, layout });
+    return layout;
+  }
+
   // ========================== PANEL I: 2D SCIENTIFIC PHASE SPACE ==========================
   function buildPlotPanel(scene, spec, T, panel, dyn) {
     const plotTitle = spec.plotTitle || "I · PHASE SPACE";
-    const plotTag = spec.plotTag || "";
+    const plotTag = dyn?.readout?.title ? "" : spec.plotTag || "";
     const { panelBg } = drawPanel(scene, T, panel.x, panel.y, panel.w, panel.h, plotTitle, plotTag, 28);
 
     const legendItems = Array.isArray(spec.legend) ? spec.legend : [];
@@ -760,6 +877,72 @@
 
     // Clip interior plot artwork strictly inside [px0..px1, py0..py1]
     withClip(scene, { kind: "rect", x: px0, y: py0, w: plotW, h: plotH }, () => {
+      // Build entity map first so vectors can reference entities by ID
+      const entities = Array.isArray(spec.entities) ? spec.entities : [];
+      const entById = new Map();
+      const entMeta = entities.map((e, idx) => {
+        const id = String(e.id || "ent_" + idx);
+        const nx = X(num(e.x, 50));
+        const ny = Y(num(e.y, 50));
+        const rad = clamp(num(e.radius ?? e.size, 7.2), 4.8, 14);
+        const col = resolveColor(T, e.color || e.tone || "cyan", "accent");
+        const meta = { e, idx, id, nx, ny, rad, col };
+        entById.set(id, meta);
+        return meta;
+      });
+
+      const vectors = Array.isArray(spec.vectors) ? spec.vectors : [];
+      const curves = [];
+      for (const v of vectors) {
+        let p0, p1, r0 = 3, r1 = 3;
+        if (typeof v.from === "string" && entById.has(v.from)) {
+          const m = entById.get(v.from);
+          p0 = [m.nx, m.ny];
+          r0 = m.rad + 5;
+        } else if (Array.isArray(v.from) && v.from.length >= 2) {
+          p0 = [X(v.from[0]), Y(v.from[1])];
+        }
+        if (typeof v.to === "string" && entById.has(v.to)) {
+          const m = entById.get(v.to);
+          p1 = [m.nx, m.ny];
+          r1 = m.rad + 6;
+        } else if (Array.isArray(v.to) && v.to.length >= 2) {
+          p1 = [X(v.to[0]), Y(v.to[1])];
+        }
+        if (!p0 || !p1) continue;
+
+        const dx = p1[0] - p0[0];
+        const dy = p1[1] - p0[1];
+        const dist = Math.hypot(dx, dy);
+        if (dist < 6) continue;
+
+        // Quadratic Bezier control point
+        let cx, cy;
+        if (Array.isArray(v.control) && v.control.length >= 2) {
+          cx = X(v.control[0]);
+          cy = Y(v.control[1]);
+        } else {
+          const bend = num(v.curve, 0);
+          const mx = (p0[0] + p1[0]) * 0.5;
+          const my = (p0[1] + p1[1]) * 0.5;
+          const nxNorm = -dy / dist;
+          const nyNorm = dx / dist;
+          cx = mx + nxNorm * bend;
+          cy = my + nyNorm * bend;
+        }
+
+        // Trim start & end along initial/final tangent so arrowheads kiss outer reticles cleanly
+        const aStart = Math.atan2(cy - p0[1], cx - p0[0]);
+        const aEnd = Math.atan2(p1[1] - cy, p1[0] - cx);
+        const sx = p0[0] + Math.cos(aStart) * Math.min(r0, dist * 0.35);
+        const sy = p0[1] + Math.sin(aStart) * Math.min(r0, dist * 0.35);
+        const ex = p1[0] - Math.cos(aEnd) * Math.min(r1, dist * 0.35);
+        const ey = p1[1] - Math.sin(aEnd) * Math.min(r1, dist * 0.35);
+
+        curves.push({ v, sx, sy, cx, cy, ex, ey, aEnd });
+      }
+      const layout = plotLayout(spec, px0, py0, px1, py1, entMeta, curves);
+
       // 1. Four Shaded Quadrant Zones (spec.quadrants)
       const quadrants = Array.isArray(spec.quadrants) ? spec.quadrants : [];
       const quadRects = {
@@ -821,8 +1004,9 @@
             const defP = defaultQuadPos[posKey] || [5, 95, "start"];
             const lp = Array.isArray(q.labelPos) ? q.labelPos : [defP[0], defP[1]];
             const align = q.align || defP[2];
-            const lx = X(lp[0]);
-            const ly = Y(lp[1]);
+            const width = Math.max(estWidth(String(q.title).toUpperCase(), 9.2, { ls: 1.15 }) * 1.22,
+              estWidth(q.subtitle, 8.6, { italic: true }) * 1.12);
+            const [lx, ly] = layout.label(q, X(lp[0]), Y(lp[1]), width, q.subtitle ? 2 : 1, align);
             const lCol = T.ink ? T.muted : resolveColor(T, q.tint || q.color || "slate", "text");
             scene.text(String(q.title).toUpperCase(), lx, ly, {
               size: 9.2,
@@ -888,9 +1072,10 @@
             });
           }
           if (z.title && Array.isArray(z.labelPos)) {
-            const lx = X(z.labelPos[0]);
-            const ly = Y(z.labelPos[1]);
             const align = z.align || "middle";
+            const width = Math.max(...[z.title, z.title2].map(t => estWidth(String(t || "").toUpperCase(), 9, { ls: 1.1 }) * 1.25),
+              estWidth(z.subtitle, 8.6, { italic: true }) * 1.12);
+            const [lx, ly] = layout.label(z, X(z.labelPos[0]), Y(z.labelPos[1]), width, 1 + !!z.title2 + !!z.subtitle, align);
             const lCol = T.ink ? T.muted : resolveColor(T, z.color || z.tint || "cyan", "text");
             scene.text(String(z.title).toUpperCase(), lx, ly, {
               size: 9.0,
@@ -1060,16 +1245,18 @@
       }
 
       // 4. Optional Efficiency / Probability Iso-Contours (spec.contours)
+      const contourLabels = [];
       const showFrontiers = !isDyn || dyn.showFrontiers;
       const frontierAlpha = !isDyn ? 1 : dyn.mode === "frontiers" ? 1 : dyn.regimeKey ? 0.45 : 1;
-      if (showFrontiers) {
+      // Keep the same reservations when a lens hides the frontiers.
+      {
         const contours = Array.isArray(spec.contours) ? spec.contours : [];
         withAlpha(scene, frontierAlpha, () => {
           for (const ct of contours) {
             if (!Array.isArray(ct.points) || ct.points.length < 2) continue;
             const pts = ct.points.map((p) => [X(p[0]), Y(p[1])]);
             const col = resolveColor(T, ct.color || "cyan", "stroke");
-            scene.path(smoothPath(pts, 0.44), {
+            if (showFrontiers) scene.path(smoothPath(pts, 0.44), {
               fill: "none",
               stroke: col,
               sw: isDyn && dyn.mode === "frontiers" ? 1.45 : 0.9,
@@ -1078,24 +1265,8 @@
               layer: "grid",
             });
             if (ct.label) {
-              const bp = Array.isArray(ct.badgePos) ? [X(ct.badgePos[0]), Y(ct.badgePos[1])] : pts[Math.floor(pts.length / 2)];
-              const bw = Math.max(36, estWidth(ct.label, 8.6) + 12);
-              scene.rect(bp[0] - bw * 0.5, bp[1] - 7.5, bw, 14.5, {
-                rx: 2,
-                fill: plotBg,
-                fillOp: 0.92,
-                stroke: col,
-                sw: 0.6,
-                strokeOp: 0.55,
-                layer: "grid",
-              });
-              scene.text(ct.label, bp[0], bp[1] + 2.8, {
-                size: 8.6,
-                weight: 700,
-                fill: col,
-                anchor: "middle",
-                layer: "grid",
-              });
+              const [x, y] = Array.isArray(ct.badgePos) ? [X(ct.badgePos[0]), Y(ct.badgePos[1])] : pts[Math.floor(pts.length / 2)];
+              contourLabels.push({ ct, x, y, col });
             }
           }
         });
@@ -1105,7 +1276,7 @@
         withAlpha(scene, frontierAlpha, () => {
           frontiers.forEach((fr, idx) => {
             const col = resolveColor(T, fr.color || "coral", "stroke");
-            if (Array.isArray(fr.exclusionPolygon) && fr.exclusionPolygon.length >= 3) {
+            if (showFrontiers && Array.isArray(fr.exclusionPolygon) && fr.exclusionPolygon.length >= 3) {
               const polyPts = fr.exclusionPolygon.map((p) => [X(p[0]), Y(p[1])]);
               scene.poly(polyPts, {
                 fill: col,
@@ -1127,10 +1298,10 @@
             if (Array.isArray(fr.points) && fr.points.length >= 2) {
               const pts = fr.points.map((p) => [X(p[0]), Y(p[1])]);
               const d = smoothPath(pts, 0.48);
-              if (!T.ink) {
+              if (showFrontiers && !T.ink) {
                 scene.path(d, { fill: "none", stroke: col, sw: isDyn && dyn.mode === "frontiers" ? 7.0 : 5.5, opacity: isDyn && dyn.mode === "frontiers" ? 0.26 : 0.16, layer: "bands" });
               }
-              scene.path(d, {
+              if (showFrontiers) scene.path(d, {
                 fill: "none",
                 stroke: col,
                 sw: isDyn && dyn.mode === "frontiers" ? 2.65 : 2.05,
@@ -1167,9 +1338,9 @@
                 if (Number.isFinite(fr.labelAngle)) deg = fr.labelAngle;
                 const radAng = (deg * Math.PI) / 180;
                 const nOff = num(fr.labelOffsetN, -10);
-                const tx = lx - Math.sin(radAng) * nOff;
-                const ty = ly + Math.cos(radAng) * nOff;
-                scene.text(String(fr.label).toUpperCase(), tx, ty, {
+                const [tx, ty] = layout.frontier(fr, lx - Math.sin(radAng) * nOff, ly + Math.cos(radAng) * nOff, radAng,
+                  estWidth(String(fr.label).toUpperCase(), 9.2, { ls: 1.35 }) * 1.22);
+                if (showFrontiers) scene.text(String(fr.label).toUpperCase(), tx, ty, {
                   size: 9.2,
                   weight: 700,
                   ls: 1.35,
@@ -1189,8 +1360,8 @@
               const fc = fr.callout;
               const cw = clamp(num(fc.w, 212), 130, 320);
               const ch = clamp(num(fc.h, 96), 62, 160);
-              const cx = clamp(X(num(fc.x, 66)), px0 + 6, px1 - cw - 6);
-              const cy = clamp(Y(num(fc.y, 96)), py0 + 6, py1 - ch - 6);
+              const { x: cx, y: cy } = layout.place(fc, X(num(fc.x, 66)), Y(num(fc.y, 96)), cw, ch);
+              if (!showFrontiers) return;
               const cardBg = T.ink ? "#ffffff" : T.dark ? T.mix("#16151e", col, 0.14) : T.mix("#fffbf2", col, 0.08);
               scene.rect(cx, cy, cw, ch, {
                 rx: 2.5,
@@ -1216,7 +1387,7 @@
                 ty += 15;
               }
               if (fc.title) {
-                const ft = fitText(String(fc.title).toUpperCase(), cw - 20, 12.2, 9.2, { ls: 0.6 });
+                const ft = fitText(String(fc.title).toUpperCase(), (cw - 20) / 1.22, 12.2, 9.2, { ls: 0.6 });
                 scene.text(ft.text, cx + 10, ty, {
                   size: ft.size,
                   weight: 700,
@@ -1263,103 +1434,69 @@
         });
       }
 
-      // Build entity map first so vectors can reference entities by ID
-      const entities = Array.isArray(spec.entities) ? spec.entities : [];
-      const entById = new Map();
-      const entMeta = entities.map((e, idx) => {
-        const id = String(e.id || "ent_" + idx);
-        const nx = X(num(e.x, 50));
-        const ny = Y(num(e.y, 50));
-        const rad = clamp(num(e.radius ?? e.size, 7.2), 4.8, 14);
-        const col = resolveColor(T, e.color || e.tone || "cyan", "accent");
-        const meta = { e, idx, id, nx, ny, rad, col };
-        entById.set(id, meta);
-        return meta;
+      // Edge markers have fewer nearby options. Lay those cards out first,
+      // then restore narrative order for hit testing and keyboard navigation.
+      const edgeDistance = ({ nx, ny }) => Math.min((nx - px0) / 2, (px1 - nx) / 2, ny - py0, py1 - ny);
+      const plates = entMeta.slice().sort((a, b) => edgeDistance(a) - edgeDistance(b)).map((m) => {
+        const e = m.e;
+        const fate = e.fate || e.status || e.badge || "";
+        const role = e.shortRole || e.subtitle || "";
+        // Capitalized badges and italic roles need different font allowances.
+        const fateW = fate ? estWidth(String(fate).toUpperCase(), 7.2, { ls: 0.45 }) * 1.25 + 10 : 0;
+        const nameW = estWidth(e.name, 10.2) * 1.13;
+        const roleW = role ? estWidth(role, 8.4, { italic: true }) * 1.1 : 0;
+        const boxW = clamp(num(e.cardW, Math.max(nameW, roleW, fateW) + 15), 96, 212);
+        const boxH = (role ? 31 : 20) + (fateW ? 13 : 0);
+
+        let bx, by;
+        const anchor = e.anchor || "start";
+        if (Array.isArray(e.labelAt) && e.labelAt.length >= 2) {
+          const ax = X(e.labelAt[0]);
+          const ay = Y(e.labelAt[1]);
+          bx = anchor === "end" ? ax - boxW : anchor === "middle" ? ax - boxW * 0.5 : ax;
+          by = ay - boxH * 0.5;
+        } else {
+          const off = Array.isArray(e.labelOffset) ? e.labelOffset : [14, -16];
+          const dx = num(off[0], 14);
+          const dy = num(off[1], -16);
+          bx = anchor === "end" ? m.nx + dx - boxW : anchor === "middle" ? m.nx + dx - boxW * 0.5 : m.nx + dx;
+          by = m.ny + dy - boxH * 0.5;
+        }
+        const box = layout.place(e, bx, by, boxW, boxH, m);
+
+        const eSt = isDyn ? dyn.entityState(m) : { active: true, focal: false, alpha: 1 };
+        return { ...m, fate, fateW, role, boxW, boxH, bx: box.x, by: box.y, eSt };
       });
 
-      // Show a threshold only when supplied for this view.
-      if (isDyn && dyn.meterThreshold !== null && dyn.selectedSection.thresholdLabel) {
-        const sy = Y(dyn.meterThreshold);
-        const thCol = resolveColor(T, "coral", "stroke");
-        scene.line(px0, sy, px1, sy, { stroke: thCol, sw: 2.1, dash: [7, 3.5], opacity: 0.94, layer: "hud" });
-        const thLbl = dyn.selectedSection.thresholdLabel.toUpperCase();
-        const tw = Math.max(130, Math.round(estWidth(thLbl, 8.2, { ls: 0.6 }) * 1.1 + 16));
-        scene.rect(px1 - tw - 8, sy - 17, tw, 14, {
-          rx: 2,
-          fill: plotBg,
-          fillOp: 0.95,
-          stroke: thCol,
-          sw: 0.9,
-          layer: "hud",
-        });
-        scene.text(thLbl, px1 - tw * 0.5 - 8, sy - 7.3, {
-          size: 8.2,
-          weight: 700,
-          ls: 0.6,
-          fill: thCol,
-          anchor: "middle",
-          layer: "hud",
-        });
-        // Vertical margin drops from each selected entity to the threshold line
-        for (const m of entMeta) {
-          if (!dyn.sectionIds.has(m.id)) continue;
-          const above = num(m.e.y, 50) >= dyn.meterThreshold;
-          const dCol = resolveColor(T, above ? "emerald" : "coral", "stroke");
-          scene.line(m.nx, m.ny, m.nx, sy, { stroke: dCol, sw: 1.5, dash: [3, 2.5], opacity: 0.85, layer: "hud" });
-          scene.circle(m.nx, sy, 3.0, { fill: dCol, stroke: plotBg, sw: 0.8, layer: "hud" });
+      plates.sort((a, b) => a.idx - b.idx);
+
+      withAlpha(scene, frontierAlpha, () => {
+        for (const { ct, x, y, col } of contourLabels) {
+          const bw = Math.max(36, estWidth(ct.label, 8.6) * 1.18 + 12);
+          const box = layout.place(ct, x - bw / 2, y - 7.5, bw, 14.5);
+          if (!showFrontiers) continue;
+          scene.rect(box.x, box.y, bw, 14.5, {
+            rx: 2,
+            fill: plotBg,
+            fillOp: 0.92,
+            stroke: col,
+            sw: 0.6,
+            strokeOp: 0.55,
+            layer: "grid",
+          });
+          scene.text(ct.label, box.x + bw / 2, box.y + 10.3, {
+            size: 8.6,
+            weight: 700,
+            fill: col,
+            anchor: "middle",
+            layer: "grid",
+          });
         }
-      }
+      });
 
       // 6. Directed State-Transition & Puppetry Vectors (spec.vectors)
-      const vectors = Array.isArray(spec.vectors) ? spec.vectors : [];
-      for (const v of vectors) {
-        let p0, p1, r0 = 3, r1 = 3;
-        if (typeof v.from === "string" && entById.has(v.from)) {
-          const m = entById.get(v.from);
-          p0 = [m.nx, m.ny];
-          r0 = m.rad + 5;
-        } else if (Array.isArray(v.from) && v.from.length >= 2) {
-          p0 = [X(v.from[0]), Y(v.from[1])];
-        }
-        if (typeof v.to === "string" && entById.has(v.to)) {
-          const m = entById.get(v.to);
-          p1 = [m.nx, m.ny];
-          r1 = m.rad + 6;
-        } else if (Array.isArray(v.to) && v.to.length >= 2) {
-          p1 = [X(v.to[0]), Y(v.to[1])];
-        }
-        if (!p0 || !p1) continue;
-
-        const dx = p1[0] - p0[0];
-        const dy = p1[1] - p0[1];
-        const dist = Math.hypot(dx, dy);
-        if (dist < 6) continue;
-
+      for (const { v, sx, sy, cx, cy, ex, ey, aEnd } of curves) {
         const vSt = isDyn ? dyn.vectorState(v) : { alpha: 1, swBoost: 0, showLabel: true };
-
-        // Quadratic Bezier control point
-        let cx, cy;
-        if (Array.isArray(v.control) && v.control.length >= 2) {
-          cx = X(v.control[0]);
-          cy = Y(v.control[1]);
-        } else {
-          const bend = num(v.curve, 0);
-          const mx = (p0[0] + p1[0]) * 0.5;
-          const my = (p0[1] + p1[1]) * 0.5;
-          const nxNorm = -dy / dist;
-          const nyNorm = dx / dist;
-          cx = mx + nxNorm * bend;
-          cy = my + nyNorm * bend;
-        }
-
-        // Trim start & end along initial/final tangent so arrowheads kiss outer reticles cleanly
-        const aStart = Math.atan2(cy - p0[1], cx - p0[0]);
-        const aEnd = Math.atan2(p1[1] - cy, p1[0] - cx);
-        const sx = p0[0] + Math.cos(aStart) * Math.min(r0, dist * 0.35);
-        const sy = p0[1] + Math.sin(aStart) * Math.min(r0, dist * 0.35);
-        const ex = p1[0] - Math.cos(aEnd) * Math.min(r1, dist * 0.35);
-        const ey = p1[1] - Math.sin(aEnd) * Math.min(r1, dist * 0.35);
-
         const col = resolveColor(T, v.color || v.tone || "cyan", "stroke");
         const dash = parseDash(v.dash ?? (v.style === "dashed" ? "dashed" : v.style === "dotted" ? "dotted" : null));
         const sw = clamp(num(v.sw, dash ? 1.45 : 1.9) + vSt.swBoost, 0.8, 4.6);
@@ -1389,7 +1526,7 @@
             });
           }
 
-          if (v.label && vSt.showLabel) {
+          if (v.label) {
             let lx, ly;
             if (Array.isArray(v.labelPos) && v.labelPos.length >= 2) {
               lx = X(v.labelPos[0]);
@@ -1399,6 +1536,9 @@
               ly = 0.25 * sy + 0.5 * cy + 0.25 * ey - 6;
             }
             const anchor = v.labelAnchor || "middle";
+            const width = Math.max(estWidth(v.label, 8.8, { italic: true }), estWidth(v.sublabel, 8.2, { italic: true })) * 1.15;
+            [lx, ly] = layout.label(v, lx, ly, width, v.sublabel ? 2 : 1, anchor);
+            if (!vSt.showLabel) return;
             const lblCol = T.ink ? T.pen : resolveColor(T, v.color || v.tone || "cyan", "text");
             scene.text(String(v.label), lx, ly, {
               size: 8.8,
@@ -1426,6 +1566,40 @@
         });
       }
 
+      // Show a threshold only when supplied for this view.
+      if (isDyn && dyn.meterThreshold !== null && dyn.selectedSection.thresholdLabel) {
+        const sy = Y(dyn.meterThreshold);
+        const thCol = resolveColor(T, "coral", "stroke");
+        scene.line(px0, sy, px1, sy, { stroke: thCol, sw: 2.1, dash: [7, 3.5], opacity: 0.94, layer: "hud" });
+        const thLbl = dyn.selectedSection.thresholdLabel.toUpperCase();
+        const tw = Math.max(130, Math.round(estWidth(thLbl, 8.2, { ls: 0.6 }) * 1.22 + 16));
+        const badge = layout.place(dyn.selectedSection, px1 - tw - 8, sy - 17, tw, 14, null, false);
+        scene.rect(badge.x, badge.y, tw, 14, {
+          rx: 2,
+          fill: plotBg,
+          fillOp: 0.95,
+          stroke: thCol,
+          sw: 0.9,
+          layer: "hud",
+        });
+        scene.text(thLbl, badge.x + tw / 2, badge.y + 9.7, {
+          size: 8.2,
+          weight: 700,
+          ls: 0.6,
+          fill: thCol,
+          anchor: "middle",
+          layer: "hud",
+        });
+        // Vertical margin drops from each selected entity to the threshold line
+        for (const m of entMeta) {
+          if (!dyn.sectionIds.has(m.id)) continue;
+          const above = num(m.e.y, 50) >= dyn.meterThreshold;
+          const dCol = resolveColor(T, above ? "emerald" : "coral", "stroke");
+          scene.line(m.nx, m.ny, m.nx, sy, { stroke: dCol, sw: 1.5, dash: [3, 2.5], opacity: 0.85, layer: "hud" });
+          scene.circle(m.nx, sy, 3.0, { fill: dCol, stroke: plotBg, sw: 0.8, layer: "hud" });
+        }
+      }
+
       // Dynamic Trajectory Progress Trail (drawn when scrubbing step/playhead)
       if (isDyn && dyn.hasScrub && dyn.trailPts.length >= 2) {
         const screenPts = dyn.trailPts.map((pt) => [X(pt[0]), Y(pt[1])]);
@@ -1436,40 +1610,6 @@
         }
         scene.path(dTrail, { fill: "none", stroke: trCol, sw: 1.9, dash: [5, 3], opacity: 0.9, cap: "round", layer: "hud" });
       }
-
-      // 7. Compute Label Plate Geometries for Plotted Entities
-      const plates = entMeta.map((m) => {
-        const e = m.e;
-        const fate = e.fate || e.status || e.badge || "";
-        const role = e.shortRole || e.subtitle || "";
-        const nameSz = 10.2;
-        const roleSz = 8.4;
-        const fateW = fate ? estWidth(fate.toUpperCase(), 7.1, { ls: 0.4 }) * 1.12 + 10 : 0;
-        const nameW = estWidth(e.name, nameSz) * 1.05 + (fateW ? fateW + 10 : 0);
-        const roleW = role ? estWidth(role, roleSz, { italic: true }) * 1.05 : 0;
-        const boxW = clamp(num(e.cardW, Math.max(98, Math.max(nameW, roleW) + 20)), 96, 212);
-        const boxH = role ? 32 : 20;
-
-        let bx, by;
-        const anchor = e.anchor || "start";
-        if (Array.isArray(e.labelAt) && e.labelAt.length >= 2) {
-          const ax = X(e.labelAt[0]);
-          const ay = Y(e.labelAt[1]);
-          bx = anchor === "end" ? ax - boxW : anchor === "middle" ? ax - boxW * 0.5 : ax;
-          by = ay - boxH * 0.5;
-        } else {
-          const off = Array.isArray(e.labelOffset) ? e.labelOffset : [14, -16];
-          const dx = num(off[0], 14);
-          const dy = num(off[1], -16);
-          bx = anchor === "end" ? m.nx + dx - boxW : anchor === "middle" ? m.nx + dx - boxW * 0.5 : m.nx + dx;
-          by = m.ny + dy - boxH * 0.5;
-        }
-        bx = clamp(bx, px0 + 4, px1 - boxW - 4);
-        by = clamp(by, py0 + 4, py1 - boxH - 4);
-
-        const eSt = isDyn ? dyn.entityState(m) : { active: true, focal: false, alpha: 1 };
-        return { ...m, fate, role, boxW, boxH, bx, by, eSt };
-      });
 
       // Pass 7a: Leader lines from label plates to entity centers
       for (const p of plates) {
@@ -1519,9 +1659,7 @@
           });
 
           const fateStr = p.fate ? String(p.fate).toUpperCase() : "";
-          const fateW = fateStr ? estWidth(fateStr, 7.1, { ls: 0.4 }) * 1.12 + 10 : 0;
-          const maxNameW = p.boxW - 14 - (fateW ? fateW + 5 : 0);
-          const fn = fitText(p.e.name, Math.max(44, maxNameW), 10.2, 8.0);
+          const fn = fitText(p.e.name, (p.boxW - 14) / 1.13, 10.2, 8.0);
           scene.text(fn.text, p.bx + 8, p.by + (p.role ? 13 : 13.5), {
             size: fn.size,
             weight: 700,
@@ -1534,8 +1672,9 @@
             const fateTone = p.e.fateColor || (fateStr.includes("KIA") || fateStr.includes("2D") || fateStr.includes("CLEAN") || fateStr.includes("FAIL") ? "coral" : fateStr.includes("SURV") || fateStr.includes("100") || fateStr.includes("SANC") ? "emerald" : p.e.color || p.e.tone || "gold");
             const fCol = resolveColor(T, fateTone, "accent");
             const fBg = T.ink ? "#efefef" : T.mix(cardFill, fCol, T.dark ? 0.24 : 0.16);
-            const fx = p.bx + p.boxW - fateW - 4;
-            const fy = p.by + 3.5;
+            const { fateW } = p;
+            const fx = p.bx + 8;
+            const fy = p.by + p.boxH - 15;
             scene.rect(fx, fy, fateW, 12.2, {
               rx: 2,
               fill: fBg,
@@ -1555,8 +1694,8 @@
           }
 
           if (p.role) {
-            const fr = fitText(p.role, p.boxW - 14, 8.4, 7.2, { italic: true });
-            scene.text(fr.text, p.bx + 8, p.by + 25.5, {
+            const fr = fitText(p.role, (p.boxW - 14) / 1.1, 8.4, 7.2, { italic: true });
+            scene.text(fr.text, p.bx + 8, p.by + 24.5, {
               size: fr.size,
               weight: 600,
               italic: true,
@@ -2116,7 +2255,7 @@
           const cCol = resolveColor(T, sec.callout.tone || "coral", "accent");
           const prefix = sec.callout.prefix ? String(sec.callout.prefix) + " " : "";
           const fullText = prefix + String(sec.callout.text || "");
-          const lines = wrapText(fullText, sw - 18, 8.9, { italic: true, maxLines: 3 });
+          const lines = wrapText(fullText, (sw - 18) / 1.12, 8.9, { italic: true, maxLines: 3 });
           const ch = Math.max(30, lines.length * 12 + 12);
           const cBg = T.ink ? "#f5f5f5" : T.mix(panelBg, cCol, T.dark ? 0.14 : 0.08);
           withAlpha(scene, isDyn && dyn.mode === "apparent" ? 0.14 : 1, () => {
@@ -2294,12 +2433,12 @@
       } else if (kind === "axioms") {
         // Numbered/tagged scholarly axiom & principle cards
         const items = Array.isArray(sec.items) ? sec.items : [];
-        const cardGap = 7;
+        const cardGap = 6;
         withAlpha(scene, secAlpha, () => {
           items.forEach((it, i) => {
             if (curY >= maxY - 26) return;
             const col = resolveColor(T, it.tone || it.color || "cyan", "accent");
-            const textLines = wrapText(String(it.text || ""), sw - 46, 8.8, { italic: true, maxLines: 2 });
+            const textLines = wrapText(String(it.text || ""), (sw - 46) / 1.12, 8.8, { italic: true, maxLines: 2 });
             const ch = Math.max(44, 24 + textLines.length * 11.4);
             const cardFill = T.ink ? "#ffffff" : T.mix(panelBg, col, T.dark ? 0.13 : 0.08);
             scene.rect(sx, curY, sw, ch, {
@@ -2372,7 +2511,7 @@
         const items = Array.isArray(sec.items) ? sec.items : [];
         const maxVal = Math.max(1, num(sec.max, 100));
         const threshold = measured && Number.isFinite(sec.threshold) ? clamp(sec.threshold, 0, maxVal) : null;
-        const rowH = measured ? 44 : 25;
+        const rowH = measured ? 38 : 25;
         const rowGap = 6;
         const barX = sx + 10;
         const barW = sw - 20;
@@ -2396,7 +2535,7 @@
             });
             scene.rect(sx, curY, 3, rowH, { rx: 1, fill: col, opacity: 0.92, layer: "nodes" });
 
-            const valW = estWidth(valStr, 10.6) + 8;
+            const valW = estWidth(valStr, 10.6) * 1.28 + 10;
             const statusStr = it.status ? String(it.status) : "";
             const statusW = statusStr ? estWidth(statusStr, 8.0, { italic: true }) + 12 : 0;
             const fn = fitText(String(it.name || it.title || ""), sw - valW - statusW - 22, 10.4, 8.2);
@@ -2428,7 +2567,7 @@
 
             if (!measured) return;
             // Horizontal bar track & filled meter
-            const trackY = curY + 25;
+            const trackY = curY + 22;
             const trackH = 10;
             scene.rect(barX, trackY, barW, trackH, {
               rx: 2,
@@ -2501,7 +2640,7 @@
             if (curY >= maxY - 20) return;
             const col = resolveColor(T, rw.tone || rw.color || "emerald", "accent");
             const lbl = rw.label ? String(rw.label).toUpperCase() : "";
-            const lines = wrapText(String(rw.text || ""), sw - 18, 8.7, { italic: !!rw.italic, maxLines: 3 });
+            const lines = wrapText(String(rw.text || ""), (sw - 18) / 1.12, 8.7, { italic: !!rw.italic, maxLines: 3 });
             const rh = Math.max(34, 15 + lines.length * 11.4 + 4);
             const rBg = T.ink ? "#f6f6f6" : T.dark ? "#0b1620" : T.panelAlt;
             scene.rect(sx, curY, sw, rh, {
@@ -3546,8 +3685,10 @@
     }
 
     if (dyn.isDynamic && dyn.readout) {
-      emitReadoutChip(scene, plotPanel.x + plotPanel.w - 14, plotPanel.y + 14, dyn.readout.title.toUpperCase(), "", T, {
+      const title = dyn.readout.title.toUpperCase();
+      emitReadoutChip(scene, plotPanel.x + plotPanel.w - 14, plotPanel.y + 14, title, "", T, {
         anchor: "end",
+        minW: estWidth(title, 9.6, { ls: 0.35 }) * 1.25 + 24,
         maxW: 340,
       });
     }

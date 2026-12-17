@@ -13,6 +13,29 @@
     return estWidth(str, size, { ls }) * 1.14;
   }
 
+  // The nearest clear position lies at the requested position or a gap boundary.
+  function nearestGap(wanted, min, max, blocked) {
+    const candidates = [wanted, min, max, ...blocked.flat()];
+    return candidates.filter(p => p >= min && p <= max && !blocked.some(([lo, hi]) => p > lo && p < hi))
+      .sort((a, b) => Math.abs(a - wanted) - Math.abs(b - wanted))[0] ?? wanted;
+  }
+
+  // Preserve authored line breaks. Rewrap at a smaller size before falling
+  // back to a visible ellipsis, so the line limit never silently drops words.
+  function fitLines(value, width, maxLines, size, min, opts = {}) {
+    const rows = Array.isArray(value) ? value : [value];
+    let lines;
+    for (;;) {
+      lines = rows.flatMap(row => wrapText(row, width, size, opts));
+      if (lines.length <= maxLines || size <= min) break;
+      size = Math.max(min, r1(size - 0.4));
+    }
+    if (lines.length > maxLines) {
+      lines.splice(maxLines - 1, lines.length, lines.slice(maxLines - 1).join(" "));
+    }
+    return lines.map(ln => fitText(ln, width, size, min, opts));
+  }
+
   // Pure inline vector iconography (zero fragile Unicode symbols)
   function drawIcon(scene, kind, cx, cy, rad, col, bg, layer = "nodes") {
     const r = Math.max(2.2, num(rad, 4));
@@ -750,7 +773,10 @@
       scene.text(ln, railCx, band1Y + band1H - 39 + idx * 10.5, { size: 8.5, italic: true, fill: T.muted, layer: "labels" });
     });
     if (s.spanTag) {
-      scene.text(s.spanTag, railCx, band1Y + band1H - 11, { size: 8.6, fill: T.trim, layer: "labels" });
+      const lines = fitLines(s.spanTag, (railW - 12) / 1.1, 2, 8.6, 7.0);
+      lines.forEach(({ text, size }, i) => {
+        scene.text(text, railCx, band1Y + band1H - 9 - (lines.length - 1 - i) * 10, { size, fill: T.trim, layer: "labels" });
+      });
     }
 
     // Band II Left Rail (Metric + Ledger + Route Spine)
@@ -835,9 +861,9 @@
 
     scene.line(railLeft + 8, mirrorMidY, railLeft + railW - 8, mirrorMidY, { stroke: T.trim, sw: 0.9, layer: "grid" });
     scene.text("BAND III", railCx, band3Y + 17, { size: 8.6, ls: 1.4, fill: T.trim, layer: "titles" });
-    const upLines = wrapText(upTrack.label, railW - 14, 9.8, { maxLines: 2 });
-    upLines.forEach((ln, idx) => {
-      scene.text(ln.toUpperCase(), railCx, band3Y + 33 + idx * 12.5, { size: 9.8, fill: upCol, layer: "titles" });
+    const upLines = fitLines(upTrack.label?.toUpperCase(), (railW - 14) / 1.2, 2, 9.8, 7.6);
+    upLines.forEach(({ text, size }, idx) => {
+      scene.text(text, railCx, band3Y + 33 + idx * 12.5, { size, fill: upCol, layer: "titles" });
     });
     const upSub = wrapText(upTrack.sublabel || "", railW - 14, 8.5, { italic: true, maxLines: 2 });
     upSub.forEach((ln, idx) => {
@@ -855,9 +881,9 @@
       layer: "titles",
     });
 
-    const loLines = wrapText(loTrack.label, railW - 14, 9.6, { maxLines: 2 });
-    loLines.forEach((ln, idx) => {
-      scene.text(ln.toUpperCase(), railCx, mirrorMidY + 24 + idx * 12.5, { size: 9.6, fill: loCol, layer: "titles" });
+    const loLines = fitLines(loTrack.label?.toUpperCase(), (railW - 14) / 1.2, 2, 9.6, 7.6);
+    loLines.forEach(({ text, size }, idx) => {
+      scene.text(text, railCx, mirrorMidY + 24 + idx * 12.5, { size, fill: loCol, layer: "titles" });
     });
     const loSub = wrapText(loTrack.sublabel || "", railW - 14, 8.5, { italic: true, maxLines: 3 });
     loSub.forEach((ln, idx) => {
@@ -978,29 +1004,39 @@
     }
 
     // 5A. Artifact / Trophy Custody Rails (upper Band I gallery)
+    const badges = [];
     artifacts.forEach((art, aIdx) => {
       const artA = streamAlpha("artifact", art.id);
       const artBoost = isStreamBoosted("artifact", art.id);
       const ay = num(art.y, band1Y + 18 + aIdx * 25);
       const artCol = T.stroke(art.color || T.accent2);
       const artTextCol = T.text(art.color || T.accent2);
-      const stops = (art.stops || []).map((st) => ({
-        ...st,
-        x: st.stage ? xOf(st.stage, st.dx || 0) : r2(num(st.x, spineLeft + 40)),
-      }));
+      const stops = (art.stops || []).map(st => {
+        const x = st.stage ? xOf(st.stage, st.dx || 0) : r2(num(st.x, spineLeft + 40));
+        const align = st.align || (x > spineRight - 140 ? "end" : "start");
+        const tx = r2(x + (st.labelDx ?? (align === "end" ? -9 : align === "middle" ? 0 : 9)));
+        const width = estWidth(st.text, 8.6, { italic: true }) * 1.12;
+        const left = tx - (align === "end" ? width : align === "middle" ? width / 2 : 0);
+        return { ...st, x, align, tx, left };
+      });
       if (!stops.length) return;
-      const firstStopX = Math.min(...stops.map((st) => st.x));
+      const firstStopX = Math.min(...stops.map(st => Math.min(st.x, st.left)));
       const lastStopX = Math.max(...stops.map((st) => st.x));
 
       const lbl = (art.label || "CUSTODY ARC").toUpperCase();
-      const badgeW = Math.max(128, Math.ceil(upperWidth(lbl, 8.2, 0.38) + 28));
+      // Tracked capitals need more space than mixed-case body type. A second
+      // line keeps the full title clear of the first stop on short rails.
+      const badgeW = Math.max(128, Math.ceil(estWidth(lbl, 8.2, { ls: 0.35 }) * 1.24 + 24));
       let badgeX = art.badgeStage ? xOf(art.badgeStage, art.badgeDx || 0) : spineLeft + 10 + aIdx * 12;
       // Invariant: pill badge NEVER collides with first stop diamond!
       if (badgeX + badgeW + 12 > firstStopX) {
         badgeX = Math.max(spineLeft + 6, firstStopX - badgeW - 14);
       }
       const finalW = Math.min(badgeW, Math.max(92, firstStopX - spineLeft - 18));
-      const fitLbl = fitText(lbl, (finalW - 24) / 1.12, 8.2, 7.0, { ls: 0.35 });
+      const labelW = (finalW - 24) / 1.24;
+      const badgeLines = fitLines(lbl, labelW, 2, 8.2, 7.0, { ls: 0.35 });
+      const badgeH = badgeLines.length > 1 ? 22 : 18;
+      badges.push({ left: badgeX, right: badgeX + finalW, top: ay - badgeH / 2, bottom: ay + badgeH / 2 });
 
       const firstStageIdx = stops.reduce((m, st) => {
         const si = st.stage && stageIdxById.has(st.stage) ? stageIdxById.get(st.stage) : 0;
@@ -1016,7 +1052,7 @@
           dash: [4, 2.5],
           layer: "links",
         });
-        scene.rect(badgeX, ay - 9, finalW, 18, {
+        scene.rect(badgeX, ay - badgeH / 2, finalW, badgeH, {
           rx: 2.5,
           fill: T.panel,
           stroke: artCol,
@@ -1024,12 +1060,14 @@
           layer: "nodes",
         });
         drawIcon(scene, "diamond", badgeX + 10, ay, 3.8, artCol, T.panel, "nodes");
-        scene.text(fitLbl.text, badgeX + 18, ay + 3, {
-          size: fitLbl.size,
-          ls: 0.35,
-          fill: artTextCol,
-          anchor: "start",
-          layer: "labels",
+        badgeLines.forEach((fit, i) => {
+          scene.text(fit.text, badgeX + 18, ay + 3 + (i - (badgeLines.length - 1) / 2) * 9.6, {
+            size: fit.size,
+            ls: 0.35,
+            fill: artTextCol,
+            anchor: "start",
+            layer: "labels",
+          });
         });
       });
 
@@ -1048,8 +1086,7 @@
             });
           }
           drawIcon(scene, "diamond", st.x, ay, 4.4, artCol, T.panel, "nodes");
-          const align = st.align || (st.x > spineRight - 140 ? "end" : "start");
-          const tx = r2(st.x + (st.labelDx !== undefined ? st.labelDx : align === "end" ? -9 : align === "middle" ? 0 : 9));
+          const { align, tx } = st;
           const ty = r2(ay + (st.labelDy !== undefined ? st.labelDy : -6.5));
           const txt = st.text || "";
           if (txt) {
@@ -1151,7 +1188,21 @@
 
     // 5B..5F rendered cleanly inside synchronized active-vs-ghost progress clip!
     const strandGeom = new Map();
+    // Keep labels tied to their x (stage) when another stream occupies the
+    // same space. Move all lines of a callout together, including its hit box.
+    const occupied = [...badges];
+    function placeLabel(x, y, width, align = "middle", lastOffset = 0, maxY = band1Y + band1H - 6) {
+      const left = x - (align === "end" ? width : align === "start" ? 0 : width / 2);
+      const right = left + width;
+      const blocked = occupied.filter(b => b.right + 4 > left && b.left - 4 < right)
+        .map(b => [b.top - lastOffset - 3, b.bottom + 9]);
+      const baseline = r2(nearestGap(y, band1Y + 9, maxY - lastOffset, blocked));
+      occupied.push({ left, right, top: baseline - 8, bottom: baseline + lastOffset + 2 });
+      return baseline;
+    }
     drawWithProgressClip(band1Y, band1H, (isGhostPass) => {
+      // Recreate the same layout on both sides of the moving progress clip.
+      occupied.length = badges.length;
       // 5B. Optional Secondary Companion Ribbon (e.g., Malazan Refugee Column)
       if (hasSecRibbon) {
         scene.withAlpha(streamAlpha("secondary"), () => {
@@ -1189,14 +1240,18 @@
 
           // Secondary ribbon count labels
           const secContrast = contrastOnFill(sFill, T);
+          const countSpans = [];
           for (const sp of secPts) {
             if (!Number.isFinite(sp.value) || !sp.label) continue;
             const lx = sp.labelStage ? xOf(sp.labelStage, sp.labelDx || 0) : r2(sp.x + num(sp.labelDx, 0));
             const h = secHeight(sp.value);
             const bot = ribbonMidY - ribbonHalfAtX(lx) - secGap;
             const ly = r2(bot - h * 0.5 + 3.2);
+            const size = h >= 24 ? 10.2 : 9.0;
+            const radius = estWidth(sp.label, size) * 0.55 + 6;
+            countSpans.push([lx - radius, lx + radius]);
             scene.text(sp.label, lx, ly, {
-              size: h >= 24 ? 10.2 : 9.0,
+              size,
               fill: T.ink ? "#121212" : secContrast.fg,
               halo: T.ink ? "#ffffff" : secContrast.halo,
               haloW: T.ink ? 3.2 : 2.2,
@@ -1205,7 +1260,11 @@
           }
           if (secRibbonSpec.banner) {
             const bn = secRibbonSpec.banner;
-            const bx = bn.stage ? xOf(bn.stage, bn.dx || 0) : r2((secPts[0].x + secPts[secPts.length - 1].x) * 0.5);
+            const first = secPts[0].x, last = secPts[secPts.length - 1].x;
+            const desired = bn.stage ? xOf(bn.stage, bn.dx || 0) : (first + last) / 2;
+            const radius = estWidth(bn.text, 9.2, { italic: true }) * 0.56;
+            const bx = nearestGap(desired, first + radius, last - radius,
+              countSpans.map(([left, right]) => [left - radius, right + radius]));
             const bot = ribbonMidY - ribbonHalfAtX(bx) - secGap;
             const h = secHeight(bn.value || secMaxVal * 0.85);
             scene.text(bn.text, bx, r2(bot - h * 0.5 + num(bn.dy, 3.2)), {
@@ -1368,7 +1427,8 @@
           // Strand inline labels
           for (const lbl of st.labels || []) {
             const lx = lbl.stage ? xOf(lbl.stage, lbl.dx || 0) : r2(num(lbl.x, wps[0].x));
-            const ly = r2(ribbonMidY + num(lbl.yOffset, 0));
+            const width = estWidth(lbl.text, num(lbl.size, 8.8), lbl) * 1.12;
+            const ly = placeLabel(lx, ribbonMidY + num(lbl.yOffset, 0), width, lbl.align);
             const col = scaled && lbl.onRibbon ? contrastOnFill(stCol, T).fg : T.text(st.color || T.pen);
             const halo = scaled && lbl.onRibbon ? contrastOnFill(stCol, T).halo : T.paper;
             scene.text(lbl.text, lx, ly, {
@@ -1527,7 +1587,8 @@
           // Mid-thread annotations
           for (const note of ct.notes || []) {
             const nx = note.stage ? xOf(note.stage, note.dx || 0) : r2(num(note.x, spineLeft + 200));
-            const ny = r2(ribbonMidY + num(note.yOffset, -54));
+            const width = estWidth(note.text, 8.6, { italic: true }) * 1.12;
+            const ny = placeLabel(nx, ribbonMidY + num(note.yOffset, -54), width, note.align);
             scene.text(note.text, nx, ny, {
               size: 8.6,
               italic: true,
@@ -1551,8 +1612,9 @@
               drawIcon(scene, fn.innerGlyph, fx, fy, 3.6, T.ink ? "#121212" : outerCol, T.panel, "nodes");
             }
             const tx = Math.min(spineRight - 6, r2(fx + num(fn.textDx, 18)));
-            const ty = r2(fy + num(fn.textDy, -26));
             const tAlign = fn.align || (fx > spineRight - 90 ? "end" : "middle");
+            const width = Math.max(upperWidth(fn.title?.toUpperCase(), 8.9), estWidth(fn.quote, 8.5, { italic: true }) * 1.12);
+            const ty = placeLabel(tx, fy + num(fn.textDy, -26), width, tAlign, fn.quote ? 11 : 0);
             if (fn.title) {
               scene.text(fn.title.toUpperCase(), tx, ty, {
                 size: 8.9,
@@ -1590,6 +1652,11 @@
               });
             }
           }
+          // Callouts may cross above or below this thread, but stay off its stroke.
+          for (let i = 1; i < nodes.length; i++) {
+            const a = nodes[i - 1], b = nodes[i];
+            occupied.push({ left: a.x, right: b.x, top: Math.min(a.y, b.y) - 1, bottom: Math.max(a.y, b.y) + 1 });
+          }
         });
       }
     });
@@ -1615,10 +1682,8 @@
         uc.targetYOffset !== undefined
           ? r2(ribbonMidY + uc.targetYOffset)
           : r2(secTopAtX(ux) - 2);
-      const uy = r2(ribbonMidY + num(uc.yOffset, -86));
       const lines = Array.isArray(uc.lines) ? uc.lines : uc.detail ? wrapText(uc.detail, num(uc.maxW, 138), 8.6, { italic: true, maxLines: 2 }) : [];
       const align = uc.align || (ux < spineLeft + 70 ? "start" : ux > spineRight - 70 ? "end" : "middle");
-      const stemStartY = r2(uy + 10 + lines.length * 10.5);
       const uCol = T.stroke(uc.color || T.trim);
       const titleText = uc.title || "";
       const titleW = estWidth(titleText, 9.2) * 1.08;
@@ -1626,6 +1691,9 @@
       if (align === "middle") {
         tx = Math.max(spineLeft + titleW * 0.5 + 14, Math.min(spineRight - titleW * 0.5 - 14, ux));
       }
+      const width = Math.max(titleW + 13, ...lines.map(ln => estWidth(ln, 8.5, { italic: true }) * 1.12));
+      const uy = placeLabel(tx, ribbonMidY + num(uc.yOffset, -86), width, align, lines.length * 10.5, targetY - 14);
+      const stemStartY = r2(uy + 10 + lines.length * 10.5);
 
       scene.withAlpha(ucTimeA, () => {
         if (targetY > stemStartY + 3) {
@@ -2086,7 +2154,15 @@
       const sx = stageX.get(st.id);
       const prevX = idx > 0 ? stageX.get(stages[idx - 1].id) : spineLeft;
       const nextX = idx < stages.length - 1 ? stageX.get(stages[idx + 1].id) : spineRight;
-      const colMaxW = Math.max(52, Math.min(110, Math.min(sx - prevX, nextX - sx) * 0.95));
+      // End stages can use the inward half of their column. Keep the tick on
+      // the stage and move only the lines that would cross a column boundary.
+      const left = (idx ? (prevX + sx) / 2 : spineLeft) + 4;
+      const right = (idx + 1 < stages.length ? (sx + nextX) / 2 : spineRight) - 4;
+      const colMaxW = Math.max(1, Math.min(110, (right - left) / 1.1));
+      const labelX = (fit, italic = false) => {
+        const radius = estWidth(fit.text, fit.size, { italic }) * 0.55;
+        return Math.max(left + radius, Math.min(right - radius, sx));
+      };
       const stAlpha = stageIdx === null || idx <= stageIdx ? 1 : showFutureGhost ? 0.28 : 0.14;
       const isCurrentStage = stageIdx !== null && idx === stageIdx;
 
@@ -2103,12 +2179,9 @@
           scene.circle(sx, axisY, 2.2, { fill: T.trim, stroke: "none", layer: "nodes" });
         }
 
-        const pLines = Array.isArray(st.placeLines)
-          ? st.placeLines
-          : wrapText(st.place || st.id, colMaxW, st.major ? 9.0 : 8.5, { maxLines: 2 });
-        pLines.forEach((ln, li) => {
-          const fitted = fitText(ln, colMaxW, st.major ? 9.0 : 8.5, 7.2);
-          scene.text(fitted.text, sx, r2(axisY + 16 + li * 10.2), {
+        const pLines = fitLines(st.placeLines ?? st.place ?? st.id, colMaxW, 2, st.major ? 9.0 : 8.5, 7.2);
+        pLines.forEach((fitted, li) => {
+          scene.text(fitted.text, labelX(fitted), r2(axisY + 16 + li * 10.2), {
             size: fitted.size,
             fill: T.pen,
             layer: "labels",
@@ -2117,11 +2190,11 @@
         const dateY = r2(axisY + 16 + Math.max(1, pLines.length) * 10.2 + 2.5);
         if (st.date) {
           const fd = fitText(st.date, colMaxW, 8.2, 6.9, { italic: true });
-          scene.text(fd.text, sx, dateY, { size: fd.size, italic: true, fill: T.muted, layer: "labels" });
+          scene.text(fd.text, labelX(fd, true), dateY, { size: fd.size, italic: true, fill: T.muted, layer: "labels" });
         }
         if (st.chapter) {
           const fc = fitText(st.chapter, colMaxW, 8.1, 6.8);
-          scene.text(fc.text, sx, r2(dateY + 10.2), { size: fc.size, fill: T.trim, layer: "labels" });
+          scene.text(fc.text, labelX(fc), r2(dateY + 10.2), { size: fc.size, fill: T.trim, layer: "labels" });
         }
       });
 
@@ -2133,9 +2206,9 @@
       scene.hit({
         id: `stage_${st.id}`,
         shape: "rect",
-        x: Math.max(spineLeft, sx - colMaxW * 0.45),
+        x: left,
         y: axisY - 12,
-        w: Math.min(colMaxW * 0.9, spineRight - Math.max(spineLeft, sx - colMaxW * 0.45)),
+        w: right - left,
         h: 72,
         title: st.place || st.id,
         subtitle: [st.date, st.chapter, stageDetail(st)].filter(Boolean).join(" · "),
@@ -2156,6 +2229,8 @@
       const slotW = spineW / count;
       const cardGap = 8;
       const cardW = slotW - cardGap;
+      // Allow for wide glyphs in the bold face on both tracks.
+      const bodyW = (cardW - 14) / 1.1;
       const upY = band3Y + 12;
       const upH = mirrorMidY - upY - 12; // ~83
       const loY = mirrorMidY + 13;
@@ -2237,11 +2312,8 @@
             opacity: 0.45,
             layer: "grid",
           });
-          const upBodyLines = Array.isArray(pm.upperLines)
-            ? pm.upperLines
-            : wrapText(pm.upperText || "", cardW - 14, 8.8, { maxLines: 3 });
-          upBodyLines.slice(0, 3).forEach((ln, li) => {
-            const fl = fitText(ln, cardW - 14, 8.8, 7.4);
+          const upBodyLines = fitLines(pm.upperLines ?? pm.upperText, bodyW, 4, 8.8, 7.4);
+          upBodyLines.forEach((fl, li) => {
             scene.text(fl.text, x0 + 7, r2(upY + 43 + li * 11.8), {
               size: fl.size,
               fill: T.pen,
@@ -2297,11 +2369,8 @@
             opacity: 0.4,
             layer: "grid",
           });
-          const loBodyLines = Array.isArray(pm.lowerLines)
-            ? pm.lowerLines
-            : wrapText(pm.lowerText || "", cardW - 14, 8.8, { maxLines: 3 });
-          loBodyLines.slice(0, 3).forEach((ln, li) => {
-            const fl = fitText(ln, cardW - 14, 8.8, 7.4);
+          const loBodyLines = fitLines(pm.lowerLines ?? pm.lowerText, bodyW, 4, 8.8, 7.4);
+          loBodyLines.forEach((fl, li) => {
             scene.text(fl.text, x0 + 7, r2(loY + 32 + li * 12.2), {
               size: fl.size,
               fill: T.pen,

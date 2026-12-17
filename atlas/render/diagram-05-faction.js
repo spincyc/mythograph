@@ -139,6 +139,14 @@
     return fitText(s, maxW * 0.9, sz, min, opts);
   }
 
+  // Wide capitals need more room than the mixed-case estimate. Spend the
+  // tracking first, then reduce the size within the available measure.
+  function displayFit(text, width, size, min, tracking) {
+    const w = estWidth(text, min) * 1.25;
+    const ls = Math.max(0, Math.min(tracking, (width - w) / Math.max(1, text.length - 1)));
+    return { ...fitText(text, (width - ls * (text.length - 1)) / 1.25, size, min), ls };
+  }
+
   function toHex(rgb) {
     const ch = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0");
     return "#" + ch(rgb[0]) + ch(rgb[1]) + ch(rgb[2]);
@@ -613,10 +621,10 @@
       layer: "titles",
     });
 
-    const tiFit = fitText(title.toUpperCase(), tw - 44, 28, 17, { ls: 2.2 });
+    const tiFit = displayFit(title.toUpperCase(), tw - 44, 28, 17, 2.2);
     scene.text(tiFit.text, tcx, ty + 44, {
       size: tiFit.size,
-      ls: 2.2,
+      ls: tiFit.ls,
       fill: T.pen,
       anchor: "middle",
       layer: "titles",
@@ -1299,56 +1307,55 @@
 
       drawHubEmblem(scene, hub.emblem || "prism", cx, cy - 33.5, P.medallionGold, "ornaments");
 
+      // Stack long captions inside the narrowing lower half of the seal.
+      const captions = [
+        ...wrapText(hub.sublabel, mr * 1.16, 7.8, { ls: 0.25 }).map(text => ({ text, italic: false })),
+        ...wrapText(hub.kindLabel, mr * 1.02, 7.4, { italic: true }).map(text => ({ text, italic: true })),
+      ];
+      const shift = Math.max(0, captions.length - 2) * 5;
       if (lines.length >= 2) {
-        const t0 = fitText(lines[0], mr * 1.55, 10, 7.8, { ls: 1.5 });
-        scene.text(t0.text, cx, cy - 10.5, {
+        const t0 = displayFit(lines[0], mr * 1.55, 10, 7.8, 1.5);
+        scene.text(t0.text, cx, cy - 10.5 - shift * 0.5, {
           size: t0.size,
-          ls: 1.5,
+          ls: t0.ls,
           fill: P.medallionFg,
           anchor: "middle",
           layer: "titles",
         });
-        const t1 = fitText(lines[1], mr * 1.65, 17.5, 11.5, { ls: 2.0 });
-        scene.text(t1.text, cx, cy + 7.2, {
+        const t1 = displayFit(lines[1], mr * 1.65, 17.5 - shift * 0.4, 11.5, 2);
+        scene.text(t1.text, cx, cy + 7.2 - shift, {
           size: t1.size,
-          ls: 2.0,
+          ls: t1.ls,
           fill: P.medallionGold,
           anchor: "middle",
           layer: "titles",
         });
       } else {
-        const t0 = fitText(lines[0], mr * 1.65, 15.5, 10.5, { ls: 1.5 });
-        scene.text(t0.text, cx, cy + 3, {
+        const t0 = displayFit(lines[0], mr * 1.65, 15.5, 10.5, 1.5);
+        scene.text(t0.text, cx, cy + 3 - shift, {
           size: t0.size,
-          ls: 1.5,
+          ls: t0.ls,
           fill: P.medallionGold,
           anchor: "middle",
           layer: "titles",
         });
       }
 
-      scene.line(cx - 32, cy + 14, cx + 32, cy + 14, {
+      scene.line(cx - 32, cy + 14 - shift, cx + 32, cy + 14 - shift, {
         stroke: P.medallionGold,
         sw: 0.7,
         opacity: 0.8,
         layer: "ornaments",
       });
-      if (hub.sublabel) {
-        const sl = fitText(hub.sublabel, mr * 1.48, 8.9, 7.2, { ls: 1.0 });
-        scene.text(sl.text, cx, cy + 25.5, {
-          size: sl.size,
-          ls: 1.0,
-          fill: P.medallionFg,
-          anchor: "middle",
-          layer: "labels",
-        });
-      }
-      if (hub.kindLabel) {
-        const kl = fitText(hub.kindLabel, mr * 1.25, 8.6, 7.0, { italic: true });
-        scene.text(kl.text, cx, cy + 36.2, {
-          size: kl.size,
-          italic: true,
-          fill: P.medallionGold,
+      for (const [i, {text, italic}] of captions.entries()) {
+        const dy = 24 - shift + i * 8.5;
+        const chord = 2 * Math.sqrt(Math.max(0, (mr - 7) ** 2 - (dy + 2) ** 2));
+        const fit = italic ? fitText(text, chord / 1.18, 7.8, 7, { italic }) : displayFit(text, chord, 8.2, 7, 0.5);
+        scene.text(fit.text, cx, cy + dy, {
+          size: fit.size,
+          ls: fit.ls,
+          italic,
+          fill: italic ? P.medallionGold : P.medallionFg,
           anchor: "middle",
           layer: "labels",
         });
@@ -1437,24 +1444,27 @@
 
         const pLabel = node.badge || "DETAINEE / TARGET";
         const sLabel = node.canonStamp || "";
-        const pW = Math.min(w - (sLabel ? 86 : 12), Math.max(66, Math.round(estWidth(pLabel, 8.6, { ls: 0.4 }) + 12)));
+        const primary = Math.max(66, estWidth(pLabel, 8.6, { ls: 0.4 }) * 1.2 + 10);
+        const secondary = sLabel ? Math.max(58, estWidth(sLabel, 8.4, { ls: 0.3 }) * 1.2 + 10) : 0;
+        const scale = Math.min(1, (w - 14) / (primary + secondary));
+        const pW = primary * scale;
         scene.rect(x + 5, y + 2, pW, 13, { rx: 1.5, fill: P.headerBg("#9e2a2b"), layer: "nodes" });
-        const pf = fitText(pLabel, pW - 6, 8.5, 7.0, { ls: 0.4 });
+        const pf = displayFit(pLabel, pW - 5, 8.5, 7, 0.4);
         scene.text(pf.text, x + 5 + pW * 0.5, y + 11.2, {
           size: pf.size,
-          ls: 0.4,
+          ls: pf.ls,
           fill: P.headerFg(),
           anchor: "middle",
           layer: "labels",
         });
         if (sLabel) {
-          const sW = Math.min(w - pW - 14, Math.max(58, Math.round(estWidth(sLabel, 8.4, { ls: 0.3 }) + 10)));
+          const sW = secondary * scale;
           const sx = x + w - sW - 5;
           scene.rect(sx, y + 2, sW, 13, { rx: 1.5, fill: P.cardElevated, stroke: targetCol, sw: 0.9, layer: "nodes" });
-          const sf = fitText(sLabel, sW - 6, 8.3, 7.0, { ls: 0.3 });
+          const sf = displayFit(sLabel, sW - 5, 8.3, 7, 0.3);
           scene.text(sf.text, sx + sW * 0.5, y + 11.2, {
             size: sf.size,
-            ls: 0.3,
+            ls: sf.ls,
             fill: targetCol,
             anchor: "middle",
             layer: "labels",
@@ -1645,16 +1655,196 @@
     return [a, [mx, a[1]], [mx, b[1]], b];
   }
 
+  // Bounds are [left, top, right, bottom]. Include the chamfered facets and
+  // seal via their hit regions, and the headings, which have no hit regions.
+  function boardObstacles(scene) {
+    const boxes = scene.hits.map(h => h.shape === "circle"
+      ? [h.cx - h.r, h.cy - h.r, h.cx + h.r, h.cy + h.r]
+      : [h.x, h.y, h.x + h.w, h.y + h.h]);
+    for (const c of scene.cmds) {
+      if (c.y < 120) continue;
+      if (c.op === "text" && (c.layer === "titles" || c.layer === "annotations")) {
+        const w = estWidth(c.text, c.size, c) * (c.italic ? 1.12 : 1.25);
+        const x = c.x - (c.anchor === "start" ? 0 : c.anchor === "end" ? w : w / 2);
+        boxes.push([x, c.y - c.size, x + w, c.y + 5]);
+      } else if (c.op === "rect" && (c.layer === "labels" || (c.layer === "hud" && c.fill !== "none"))) {
+        boxes.push([c.x, c.y, c.x + c.w, c.y + c.h]);
+      }
+    }
+    return boxes;
+  }
+
+  function blocked(a, b, boxes) {
+    return boxes.some(([l, t, r, d]) => {
+      if (Math.max(a[0], b[0]) <= l || Math.min(a[0], b[0]) >= r ||
+          Math.max(a[1], b[1]) <= t || Math.min(a[1], b[1]) >= d) return false;
+      if (a[0] === b[0] || a[1] === b[1]) return true;
+      const slope = (b[1] - a[1]) / (b[0] - a[0]);
+      const y1 = a[1] + (l - a[0]) * slope, y2 = a[1] + (r - a[0]) * slope;
+      return Math.max(y1, y2) > t && Math.min(y1, y2) < d;
+    });
+  }
+
+  // Search only when an authored leg is obstructed. The orthogonal tracks
+  // just outside each card suffice for bends, including narrow aisles.
+  function detour(start, end, boxes, used) {
+    if (!blocked(start, end, boxes)) return [end];
+    const tracks = [0, 1].map(i => new Set([end[i], ...boxes.flatMap(b => [b[i] - 6, b[i + 2] + 6])]));
+    const pending = [{ point: start, cost: 0, rank: 0, path: [] }];
+    const costs = new Map();
+    while (pending.length) {
+      let best = 0;
+      for (let j = 1; j < pending.length; j++) if (pending[j].rank < pending[best].rank) best = j;
+      const cur = pending.splice(best, 1)[0];
+      const p = cur.point;
+      if (p[0] === end[0] && p[1] === end[1]) return cur.path;
+      if (cur.cost > costs.get(cur.axis + ":" + p)) continue;
+      for (const axis of [0, 1]) {
+        if (axis === cur.axis) continue;
+        const other = 1 - axis;
+        let low = axis ? 123 : 22, high = axis ? 776 : W - 22;
+        for (const b of boxes) {
+          if (p[other] <= b[other] || p[other] >= b[other + 2]) continue;
+          if (b[axis] >= p[axis]) high = Math.min(high, b[axis]);
+          if (b[axis + 2] <= p[axis]) low = Math.max(low, b[axis + 2]);
+        }
+        for (const v of tracks[axis]) {
+          if (v === p[axis] || v < low || v > high) continue;
+          const q = axis ? [p[0], v] : [v, p[1]];
+          const key = axis + ":" + q;
+          // Rejoin the authored line promptly. Keep parallel detours on
+          // separate tracks so one stroke's casing cannot erase the other.
+          const off = p[other] !== start[other] && p[other] !== end[other];
+          const taken = used[axis].has(Math.round(p[other]));
+          const cost = cur.cost + Math.abs(v - p[axis]) * (off ? 1.1 : 1) + (taken ? 45 : 15);
+          if (cost >= (costs.get(key) ?? Infinity)) continue;
+          costs.set(key, cost);
+          const rank = cost + Math.abs(q[0] - end[0]) + Math.abs(q[1] - end[1]);
+          pending.push({ point: q, cost, rank, axis, path: [...cur.path, q] });
+        }
+      }
+    }
+    return [end];
+  }
+
+  function routeEdge(points, edge, cards, boxes, used) {
+    const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+    // Leave and enter normal to the frame so even short arrows point to
+    // their original actor. A fallback route may start at the card centre.
+    function port(point, next, id) {
+      const box = cards.get(id);
+      if (!box) return [point];
+      const p = point.slice();
+      let side;
+      if (p[0] <= box[0]) side = 0;
+      else if (p[0] >= box[2]) side = 2;
+      else if (p[1] <= box[1]) side = 1;
+      else if (p[1] >= box[3]) side = 3;
+      else {
+        const dx = next[0] - p[0], dy = next[1] - p[1];
+        side = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0 : 2) : (dy < 0 ? 1 : 3);
+      }
+      const axis = side % 2;
+      p[axis] = box[side];
+      const other = 1 - axis;
+      p[other] = Math.max(box[other] + 7, Math.min(box[other + 2] - 7, p[other]));
+      const stub = p.slice();
+      stub[axis] += side < 2 ? -7 : 7;
+      if (used[other].has(Math.round(stub[axis]))) {
+        const longer = stub.slice();
+        longer[axis] += side < 2 ? -6 : 6;
+        if (!blocked(p, longer, boxes)) stub[axis] = longer[axis];
+      }
+      // A focus badge can cover the middle of the top edge. Move the
+      // connection sideways on that same card, clear of the badge.
+      const cover = boxes.find(b => blocked(stub, stub, [b]));
+      if (cover) {
+        const choices = [cover[other] - 6, cover[other + 2] + 6]
+          .filter(v => v > box[other] && v < box[other + 2])
+          .sort((a, b) => Math.abs(a - next[other]) - Math.abs(b - next[other]));
+        if (choices.length) p[other] = stub[other] = choices[0];
+      }
+      return [p, stub];
+    }
+    const from = port(points[0], points[1], edge.from);
+    // An arrowless branch can deliberately end at a junction on another line.
+    const to = edge.noArrow && edge.points ? [points.at(-1)] : port(points.at(-1), points.at(-2), edge.to);
+    if (same(from[0], points[0]) && same(to[0], points.at(-1)) &&
+        !points.some((p, i) => i && blocked(points[i - 1], p, boxes))) return points;
+    const via = points.slice(1, -1).filter(p => !blocked(p, p, boxes));
+    const path = [...from];
+    for (const p of [...via, to.at(-1)]) path.push(...detour(path.at(-1), p, boxes, used));
+    if (to.length > 1) path.push(to[0]);
+    // Drop collinear bends introduced at ports and where detours rejoin.
+    const out = [];
+    for (const p of path) {
+      const a = out.at(-2), b = out.at(-1);
+      if (b && same(b, p)) continue;
+      if (a && (a[0] === b[0] && b[0] === p[0] || a[1] === b[1] && b[1] === p[1])) out.pop();
+      out.push(p);
+    }
+    return out;
+  }
+
+  // Put the label as close as possible to both its authored position and the
+  // actual link. Candidate centres come from the edges of occupied rectangles.
+  function placeLabel(x, y, w, h, pts, boxes) {
+    const dx = w / 2 + 2.5, dy = h / 2 + 2.5;
+    const xs = new Set([x, 20 + dx, W - 20 - dx]), ys = new Set([y, 124 + dy, 780 - dy]);
+    const anchors = [];
+    for (let i = 1; i < pts.length; i++) {
+      const [ax, ay] = pts[i - 1], vx = pts[i][0] - ax, vy = pts[i][1] - ay;
+      const t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy || 1)));
+      const at = [ax + vx * t, ay + vy * t];
+      anchors.push(at);
+      xs.add(at[0]);
+      ys.add(at[1]);
+    }
+    for (const b of boxes) {
+      xs.add(b[0] - dx).add(b[2] + dx);
+      ys.add(b[1] - dy).add(b[3] + dy);
+    }
+    let best = Infinity, result;
+    for (const cy of ys) {
+      if (cy < 124 + dy || cy > 780 - dy || Math.abs(y - cy) >= best) continue;
+      const row = boxes.filter(b => cy > b[1] - dy && cy < b[3] + dy);
+      for (const cx of xs) {
+        const move = Math.hypot(x - cx, y - cy);
+        if (cx < 20 + dx || cx > W - 20 - dx || move >= best || row.some(b => cx > b[0] - dx && cx < b[2] + dx)) continue;
+        for (const at of anchors) {
+          const score = move + 1.25 * Math.hypot(cx - at[0], cy - at[1]);
+          if (score >= best || blocked([cx, cy], at, boxes)) continue;
+          result = [cx, cy, at];
+          best = score;
+        }
+      }
+    }
+    const [cx, cy, at] = result || [x, y, anchors[0]];
+    boxes.push([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]);
+    return [cx, cy, at];
+  }
+
   function drawEdges(scene, P, edges, edgeMeta, nodeCenterMap, dyn) {
     const { T } = P;
     const isDyn = Boolean(dyn && dyn.isDynamic);
     const labelCmds = [];
+    const boxes = boardObstacles(scene);
+    const cards = new Map(scene.hits.map((h, i) => [h.id, boxes[i]]));
+    const used = [new Set(), new Set()];
 
     for (const edge of edges) {
       const et = edgeMeta[edge.kind] || { id: edge.kind, stroke: "#5f4e3a", glyph: "square", arrow: "chevron", dash: null };
       const col = P.stroke(edge.color || et.stroke);
-      const pts = Array.isArray(edge.points) && edge.points.length >= 2 ? edge.points : buildEdgeFallbackPoints(edge, nodeCenterMap);
-      if (!pts) continue;
+      const points = Array.isArray(edge.points) && edge.points.length >= 2 ? edge.points : buildEdgeFallbackPoints(edge, nodeCenterMap);
+      if (!points) continue;
+      const pts = routeEdge(points, edge, cards, boxes, used);
+      for (let i = 1; i < pts.length; i++) {
+        for (const axis of [0, 1]) {
+          if (Math.abs(pts[i][axis] - pts[i - 1][axis]) < 80) continue;
+          const track = Math.round(pts[i][1 - axis]);
+          for (let d = -4; d <= 4; d++) used[axis].add(track + d);
+        }
+      }
 
       const eSt = isDyn ? dyn.edgeState(edge) : { active: true, focal: false, alpha: 1, swBoost: 0, showLabel: true };
       const baseWidth = edge.emphasis ? 2.75 : edge.sw || (et.sw ?? 2.0);
@@ -1691,10 +1881,10 @@
 
       if (eSt.showLabel) {
         if (edge.glyphPin) {
-          labelCmds.push({ kind: "glyphPin", edge, et, col, eSt });
+          labelCmds.push({ kind: "glyphPin", edge, et, col, eSt, pts });
         }
         if (!edge.suppressLabel && edge.label) {
-          labelCmds.push({ kind: "pill", edge, et, col, fallbackMid: poly.mid, eSt });
+          labelCmds.push({ kind: "pill", edge, et, col, fallbackMid: poly.mid, eSt, pts });
         }
       }
     }
@@ -1704,14 +1894,13 @@
       const { edge, et, col, eSt } = item;
       withAlpha(scene, eSt.alpha, () => {
         if (item.kind === "glyphPin") {
-          const [gx, gy] = edge.glyphPin;
+          const [gx, gy] = placeLabel(edge.glyphPin[0], edge.glyphPin[1], 12.8, 12.8, item.pts, boxes);
           scene.circle(gx, gy, 6.4, { fill: P.cardElevated, stroke: col, sw: 1.1, layer: "labels" });
           drawVectorGlyph(scene, et.glyph || et.id, gx, gy, 3.3, col, P.cardElevated, "labels");
           return;
         }
 
-        const anchorPt = edge.labelAt || item.fallbackMid || [700, 456];
-        const basePt = edge.labelPos || edge.labelPillAt || anchorPt;
+        const basePt = edge.labelPos || edge.labelPillAt || edge.labelAt || item.fallbackMid || [700, 456];
         let lx = num(basePt[0], 700);
         let ly = num(basePt[1], 456);
         if (Array.isArray(edge.labelOffset)) {
@@ -1726,12 +1915,13 @@
         const iconPad = hasStep ? 19 : 16;
         const pillW = Math.round(textW + iconPad + 14);
         const pillH = edge.emphasis ? 19.5 : 16.8;
+        let anchorPt;
+        [lx, ly, anchorPt] = placeLabel(lx, ly, pillW, pillH, item.pts, boxes);
         const px = lx - pillW * 0.5;
         const py = ly - pillH * 0.5;
 
         // Delicate dotted leader when pill is offset from anchor point
-        const dist = Math.hypot(lx - anchorPt[0], ly - anchorPt[1]);
-        if (dist > 4) {
+        if (Math.abs(lx - anchorPt[0]) > pillW / 2 || Math.abs(ly - anchorPt[1]) > pillH / 2) {
           scene.line(anchorPt[0], anchorPt[1], lx, ly, {
             stroke: col,
             sw: 0.8,
@@ -1753,7 +1943,7 @@
 
         const iconX = px + (hasStep ? 10.5 : 9);
         if (hasStep) {
-          drawStepDisc(scene, edge.step, iconX, ly, 5.8, col, P.headerFg(), "labels");
+          drawStepDisc(scene, edge.step, iconX, ly, 5.8, col, T.dark ? T.paper : P.headerFg(), "labels");
         } else {
           drawVectorGlyph(scene, et.glyph || et.id, iconX, ly, 3.0, col, P.cardElevated, "labels");
         }
@@ -1763,7 +1953,7 @@
           size: fontSize,
           italic: isHyp,
           ls: 0.1,
-          fill: col,
+          fill: T.dark ? colorMix(col, T.pen, 0.45) : colorMix(col, T.pen, 0.2),
           anchor: "middle",
           layer: "labels",
         });

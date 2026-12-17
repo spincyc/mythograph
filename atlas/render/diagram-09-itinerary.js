@@ -24,8 +24,9 @@
     return Math.max(lo, Math.min(hi, num(v, lo)));
   }
 
+  const TYPE_ALLOWANCE = 1.13;
   function upperWidth(str, size, ls = 0) {
-    return estWidth(str, size, { ls }) * 1.13;
+    return estWidth(str, size, { ls }) * TYPE_ALLOWANCE;
   }
 
   function cleanStr(v, fb = "") {
@@ -115,10 +116,12 @@
     return `${vStr} ${plural}`;
   }
 
+  const isOrdinalUnit = unit => /^steps?$/i.test(unit);
+
   function formatSampleRange(sm) {
     const pos = num(sm.position, 0);
     const end = sm.end !== null && sm.end !== undefined ? num(sm.end, pos) : null;
-    if (end !== null && end > pos) {
+    if (end !== null && end > pos && !isOrdinalUnit(sm.unit)) {
       const dur = end - pos;
       return `${formatUnitValue(pos, "", true)}–${formatUnitValue(end, sm.unit, false)} (${formatUnitValue(dur, sm.unit, false)})`;
     }
@@ -432,6 +435,11 @@
         // Enforce Marey Invariant #2: end must be >= start
         const end = rawEnd !== null ? Math.max(pos, rawEnd) : null;
         const kind = normKind(it.kind);
+        const unit = cleanStr(it.unit, "day");
+        // Ordinal intervals locate stops in the telling. Neither those steps
+        // nor the span covered by a report is a measured stay.
+        const stay = kind === "dwell" || kind === "requested-dwell";
+        const dwellLen = stay && !isOrdinalUnit(unit) && end !== null ? end - pos : 0;
         const evidence = normEvidence(it.evidence);
         const id = cleanStr(it.id, `s_${idx + 1}`);
         const status = cleanStr(it.status, "").toLowerCase();
@@ -450,10 +458,10 @@
           travelerName: trObj.name,
           clock: cleanStr(it.clock || it.panel || it.clockOrigin, "local clock"),
           clockGroup: cleanStr(it.panelId || it.clockGroup, ""),
-          unit: cleanStr(it.unit, "day"),
+          unit,
           position: pos,
           end,
-          dwellLen: end !== null && end > pos ? end - pos : 0,
+          dwellLen,
           kind,
           status,
           uncertain,
@@ -852,7 +860,7 @@
     // -------------------------------------------------------------------------
     // 4. STATION Y-COORDINATES & ALIGNED CLOCK-PANEL X-GEOMETRY
     // -------------------------------------------------------------------------
-    const stationRailW = 158;
+    const stationRailW = clamp(Math.ceil(Math.max(...M.stations.map(st => upperWidth(st.name, 9.8))) + 56), 158, 220);
     const clockHdrH = 38;
     const axisFootH = 42;
     const plotX0 = r2(chartPanel.x + stationRailW + 6);
@@ -894,6 +902,13 @@
     const totalBreakW = Math.max(0, nPanels - 1) * breakGapW;
     const availPanelW = Math.max(80, plotW - totalBreakW);
 
+    // Even a clock with just one event needs room for its title and that event.
+    // Share the remaining space by traffic, leaving the scale breaks intact.
+    const panelMin = M.panels.map(p => Math.max(
+      upperWidth(p.clock.toUpperCase(), 8.2, 0.5) + 12,
+      ...p.samples.map(sm => upperWidth(sm.label, 8) + 12),
+    ));
+    const minTotal = panelMin.reduce((a, b) => a + b, 0);
     const panelWeights = M.panels.map((p) => {
       const hasDwell = p.samples.some((sm) => sm.dwellLen > 0);
       return Math.max(1.0, p.samples.length * 0.9 + (hasDwell ? 0.85 : 0.35));
@@ -903,7 +918,9 @@
     const panelLayouts = [];
     let curPx = plotX0;
     M.panels.forEach((p, idx) => {
-      const pw = r2((panelWeights[idx] / weightSum) * availPanelW);
+      const pw = r2(minTotal > availPanelW
+        ? availPanelW * panelMin[idx] / minTotal
+        : panelMin[idx] + (availPanelW - minTotal) * panelWeights[idx] / weightSum);
       const innerPadL = Math.min(22, Math.max(12, pw * 0.1));
       const innerPadR = Math.min(22, Math.max(12, pw * 0.1));
       const x0 = r2(curPx);
@@ -918,17 +935,24 @@
       curPx = x1 + breakGapW;
     });
 
-    // Compute pixel coordinates for every sample
+    // Use the same shifted points for travelers, labels, hit targets and legs.
+    const travelerSpan = Math.min(18, (M.travelers.length - 1) * 7);
     const sampleCoords = M.samples.map((sm, idx) => {
       const pan = panelLayouts[sm.panelIdx] || panelLayouts[0];
-      const y = stationY.get(sm.stationId) ?? r2((plotY0 + plotY1) * 0.5);
+      const rowY = stationY.get(sm.stationId) ?? r2((plotY0 + plotY1) * 0.5);
+      const traveler = M.travelerById.get(sm.travelerId);
+      const dy = sm.kind === "sighting"
+        ? (idx > 0 && stationY.get(M.samples[idx - 1].stationId) <= rowY ? -14 : 14)
+        : (traveler.idx / Math.max(1, M.travelers.length - 1) - 0.5) * travelerSpan;
       const startX = pan.toX(sm.position);
-      const endX = sm.end !== null && sm.end > sm.position ? pan.toX(sm.end) : startX;
+      const endX = sm.dwellLen > 0 ? pan.toX(sm.end) : startX;
       const midX = r2((startX + endX) * 0.5);
       return {
         ...sm,
         idx,
-        y,
+        rowY,
+        y: r2(rowY + dy),
+        bar: endX > startX + 2,
         startX,
         endX,
         midX,
@@ -937,6 +961,32 @@
       };
     });
     const sampleById = new Map(sampleCoords.map((sc) => [sc.id, sc]));
+
+    // A report, arrival or invitation can coincide with the end of a stay.
+    // Keep its clock position and move just the mark within the station row.
+    // Reserve all marks before placing any labels, including later visits.
+    const occupied = [];
+    const overlapsAny = (box) =>
+      occupied.some(
+        (b) => !(box.x + box.w + 3 < b.x || box.x > b.x + b.w + 3 || box.y + box.h + 2 < b.y || box.y > b.y + b.h + 2),
+      );
+    for (const sc of [...sampleCoords].sort((a, b) => b.bar - a.bar)) {
+      const box = {
+        x: sc.bar ? sc.startX : sc.startX - 9,
+        y: sc.y - 9,
+        w: sc.bar ? sc.endX - sc.startX : 18,
+        h: 18,
+      };
+      if (M.ordinate === "stop-sequence" && overlapsAny(box)) {
+        for (const y of [sc.rowY - 21, sc.rowY + 21]) {
+          if (overlapsAny({ ...box, y: y - 9 })) continue;
+          sc.y = y;
+          box.y = y - 9;
+          break;
+        }
+      }
+      occupied.push(box);
+    }
 
     // -------------------------------------------------------------------------
     // 5. STATION AXIS RAIL & HORIZONTAL GUIDE RAILS
@@ -1031,7 +1081,7 @@
           layer: "labels",
         });
 
-        const nameFit = fitText(st.name, stationRailW - 56, 11.2, 8.6);
+        const nameFit = fitText(st.name, (stationRailW - 56) / TYPE_ALLOWANCE, 11.2, 8.6);
         const hasSub = Boolean(st.sublabel || (M.ordinate === "distance" && st.distance !== null));
         scene.text(nameFit.text, bx + 34, st.y + (hasSub ? -0.5 : 3.6), {
           size: nameFit.size,
@@ -1114,7 +1164,7 @@
           sw: 0.8,
           layer: "bands",
         });
-        const cTitleFit = fitText(pan.clock.toUpperCase(), pan.w - 12, 8.2, 6.8, { ls: 0.5 });
+        const cTitleFit = fitText(pan.clock.toUpperCase(), (pan.w - 12) / TYPE_ALLOWANCE, 8.2, 7, { ls: 0.5 });
         scene.text(cTitleFit.text, r2(pan.x0 + pan.w * 0.5), hdrTop + 13.5, {
           size: cTitleFit.size,
           ls: 0.5,
@@ -1123,7 +1173,7 @@
           layer: "titles",
         });
         const unitRangeTxt = `unit: ${pan.unit} · ${r1(pan.domMin)}–${r1(pan.domMax)}`;
-        const uFit = fitText(unitRangeTxt, pan.w - 10, 7.9, 6.7, { italic: true });
+        const uFit = fitText(unitRangeTxt, pan.w - 10, 7.9, 7, { italic: true });
         scene.text(uFit.text, r2(pan.x0 + pan.w * 0.5), hdrTop + 26.5, {
           size: uFit.size,
           italic: true,
@@ -1205,7 +1255,7 @@
         scene.line(bMid + 0.5, axisTop + 4, bMid + 4, axisTop - 4, { stroke: T.ink ? T.pen : T.accent, sw: 1.35, layer: "ornaments" });
 
         // Rotated vertical scale-break tag in middle of gutter
-        const brFit = fitText(br.label.toUpperCase(), Math.min(130, plotH * 0.45), 7.2, 6.4, { ls: 0.8 });
+        const brFit = fitText(br.label.toUpperCase(), plotH * 0.45, 7.2, 7, { ls: 0.8 });
         scene.text(brFit.text, bMid, r2((plotY0 + plotY1) * 0.5), {
           size: brFit.size,
           ls: 0.8,
@@ -1287,13 +1337,7 @@
         const x0 = prev.endX;
         const y0 = prev.y;
         const x1 = curr.startX;
-        let y1 = curr.y;
-
-        // Marey Invariant #3: A sighting is an open sightline ending SHORT of the station row!
-        if (isSighting) {
-          const dirY = y1 >= y0 ? -1 : 1;
-          y1 = r2(curr.y + dirY * 14);
-        }
+        const y1 = curr.y;
 
         const segCol = isSighting
           ? T.ink
@@ -1315,7 +1359,7 @@
               cap: "round",
               layer: "links",
             });
-            scene.line(x1, y1, curr.startX, curr.y, {
+            scene.line(x1, y1, curr.startX, curr.rowY, {
               stroke: segCol,
               sw: 0.9,
               dash: [1.8, 2.4],
@@ -1434,38 +1478,34 @@
     });
 
     // 7B. Horizontal Dwell Bars, Sighting Markers, Stop Medallions & Smart Collision-Free Labels
-    const placedLabels = [];
-    const overlapsAny = (box) =>
-      placedLabels.some(
-        (b) => !(box.x + box.w + 3 < b.x || box.x > b.x + b.w + 3 || box.y + box.h + 2 < b.y || box.y > b.y + b.h + 2),
-      );
-
     // Subtle ink hatch pattern for confirmed dwells in monochrome Ink mode
     const dwellInkHatch = T.ink
       ? scene.pattern("itin_dwell_hatch", { kind: "hatch", angle: 45, spacing: 5, width: 0.85, color: "#141414", op: 0.35 })
       : null;
 
-    // Offset parallel travelers slightly on the same station rail so dwell bars never crush each other
-    const trOffsetY = (trId) => {
-      if (M.travelers.length <= 1) return 0;
-      const tr = M.travelerById.get(trId);
-      const idx = tr ? tr.idx : 0;
-      const span = Math.min(18, (M.travelers.length - 1) * 7);
-      return r2((idx / Math.max(1, M.travelers.length - 1) - 0.5) * span);
-    };
+    // Prefer a position clear of the route. Clip each leg to the label's
+    // vertical span before testing its horizontal extent.
+    const coversLeg = (box) => interpolatedSegments.some(({ x0, y0, x1, y1 }) => {
+      const top = Math.max(box.y - 2, Math.min(y0, y1));
+      const bottom = Math.min(box.y + box.h + 2, Math.max(y0, y1));
+      if (top > bottom) return false;
+      const xAt = (y) => x0 + (x1 - x0) * (y - y0) / (y1 - y0);
+      const a = y0 === y1 ? x0 : xAt(top);
+      const b = y0 === y1 ? x1 : xAt(bottom);
+      return Math.min(a, b) <= box.x + box.w + 2 && Math.max(a, b) >= box.x - 2;
+    });
 
     sampleCoords.forEach((sc, idx) => {
       const tr = M.travelerById.get(sc.travelerId) || M.travelers[0];
       const km = kindMeta(sc.kind, T);
       const smAlpha = sampleAlpha(sc);
       const isStepHit = activeStepIdx === idx || focusSampleId === sc.id;
-      const dy = trOffsetY(sc.travelerId);
-      const y = sc.kind === "sighting" ? r2(sc.y + (idx > 0 && sampleCoords[idx - 1].y <= sc.y ? -14 : 14)) : r2(sc.y + dy);
+      const y = sc.y;
       const col = sc.kind === "dwell" || sc.kind === "departure" || sc.kind === "arrival" ? (T.ink ? "#181818" : T.stroke(tr.color)) : km.stroke;
 
       scene.withAlpha(smAlpha, () => {
-        if ((sc.kind === "dwell" || sc.kind === "requested-dwell") && sc.endX > sc.startX + 2) {
-          const bw = Math.max(10, r2(sc.endX - sc.startX));
+        if (sc.bar) {
+          const bw = r2(sc.endX - sc.startX);
           const bh = sc.kind === "dwell" ? 11.5 : 10.5;
           const by = r2(y - bh * 0.5);
 
@@ -1568,9 +1608,9 @@
         // Smart collision-avoided compact callout label near each marker / dwell bar
         const shortTag =
           sc.label ||
-          (sc.kind === "dwell"
+          (sc.kind === "dwell" && sc.dwellLen
             ? `${formatUnitValue(sc.dwellLen, sc.unit, true)} stay`
-            : sc.kind === "requested-dwell"
+            : sc.kind === "requested-dwell" && sc.dwellLen
               ? `Req. ${formatUnitValue(sc.dwellLen, sc.unit, true)}`
               : sc.kind === "sighting"
                 ? `Sighting · ${formatUnitValue(sc.position, sc.unit, true)}`
@@ -1578,30 +1618,37 @@
                   ? `Recalled · ${formatUnitValue(sc.position, sc.unit, true)}`
                   : `${km.short} · ${formatUnitValue(sc.position, sc.unit, true)}`);
 
-        const lblSz = 8.0;
-        const lblFit = fitText(shortTag, Math.min(118, sc.panel.w - 6), lblSz, 6.9);
-        const lw = estWidth(lblFit.text, lblFit.size) + 8;
+        const lblFit = fitText(shortTag, (sc.panel.w - 12) / TYPE_ALLOWANCE, 8, 7);
+        const lw = upperWidth(lblFit.text, lblFit.size) + 8;
         const lh = 13;
         const candidates = [
-          { x: sc.midX - lw * 0.5, y: y - 19, anchor: "middle" },
-          { x: sc.midX - lw * 0.5, y: y + 10, anchor: "middle" },
-          { x: sc.endX + 6, y: y - 6.5, anchor: "start" },
-          { x: sc.startX - lw - 6, y: y - 6.5, anchor: "end" },
-          { x: sc.midX - lw * 0.5, y: y - 33, anchor: "middle" },
-          { x: sc.midX - lw * 0.5, y: y + 23, anchor: "middle" },
+          { x: sc.endX + 13, y: y - lh / 2 },
+          { x: sc.startX - lw - 13, y: y - lh / 2 },
         ];
+        for (const offset of [12, 28, 44]) {
+          for (const top of [y - offset - lh, y + offset]) {
+            for (const x of [sc.midX - lw / 2, sc.midX - lw, sc.midX]) {
+              candidates.push({ x, y: top });
+            }
+          }
+        }
         let chosen = null;
+        let bestScore = Infinity;
         for (const cand of candidates) {
           const bx = clamp(cand.x, sc.panel.x0 + 2, sc.panel.x1 - lw - 2);
           const by = clamp(cand.y, plotY0 + 2, plotY1 - lh - 2);
           const box = { x: bx, y: by, w: lw, h: lh };
-          if (!overlapsAny(box)) {
+          if (overlapsAny(box)) continue;
+          // A far label can read as belonging to a neighboring station.
+          const dx = Math.max(sc.startX - bx - lw, bx - sc.endX, 0);
+          const score = Math.hypot(dx, by + lh / 2 - y) + (coversLeg(box) ? 14 : 0);
+          if (score < bestScore) {
             chosen = box;
-            break;
+            bestScore = score;
           }
         }
         if (chosen) {
-          placedLabels.push(chosen);
+          occupied.push(chosen);
           scene.rect(chosen.x, chosen.y, chosen.w, chosen.h, {
             rx: 2.5,
             fill: T.panel,
@@ -1622,15 +1669,15 @@
       });
 
       // Interactive hit region for this sample/dwell
-      const hitIsRect = sc.endX > sc.startX + 4;
+      const hitW = Math.max(16, sc.endX - sc.startX + 6);
       scene.hit(
-        hitIsRect
+        sc.bar
           ? {
               id: sc.id,
               shape: "rect",
-              x: sc.startX - 3,
+              x: sc.midX - hitW / 2,
               y: y - 9,
-              w: Math.max(16, sc.endX - sc.startX + 6),
+              w: hitW,
               h: 18,
               title: `${sc.place} · ${km.short}`,
               subtitle: `${tr.name} · ${sc.clockReadout}`,
@@ -1675,6 +1722,7 @@
     // Aggregate confirmed dwells ONLY within identical (clock, unit) or per-station/unit
     const dwellBuckets = new Map();
     for (const dw of confirmedDwells) {
+      if (!dw.dwellLen) continue;
       const key = `${dw.unit}||${dw.place}`;
       const cur = dwellBuckets.get(key) || { place: dw.place, unit: dw.unit, total: 0, clock: dw.clock };
       cur.total += dw.dwellLen;
@@ -1910,13 +1958,20 @@
       anchor: "start",
       layer: "titles",
     });
-    const maxPChips = Math.min(panelLayouts.length, 5);
     const chipGap = 8;
-    const chipAreaW = fSplitX - chrome.leftX - 24;
-    const chipW = r2((chipAreaW - (maxPChips - 1) * chipGap) / Math.max(1, maxPChips));
-    for (let pi = 0; pi < maxPChips; pi++) {
-      const pan = panelLayouts[pi];
-      const cx = r2(chrome.leftX + 12 + pi * (chipW + chipGap));
+    // Reserve space in proportion to the title or two lines of stops, whichever
+    // needs more. Keep a place together when the route turns onto the next line.
+    const chips = panelLayouts.slice(0, 5).map((pan, i) => {
+      const title = `P${i + 1} · ${pan.clock}`;
+      const places = Array.from(new Set(pan.samples.map(x => x.place)));
+      const weight = 12 + Math.max(upperWidth(title, 8.4), upperWidth(places.join(" → "), 7.9) / 2);
+      return { pan, title, places, weight };
+    });
+    const chipAreaW = fSplitX - chrome.leftX - 24 - (chips.length - 1) * chipGap;
+    const chipWeight = chips.reduce((sum, chip) => sum + chip.weight, 0);
+    let cx = chrome.leftX + 12;
+    for (const { pan, title, places, weight } of chips) {
+      const chipW = r2(chipAreaW * weight / chipWeight);
       const cy = footerY + 24;
       const ch = footerH - 32;
       scene.rect(cx, cy, chipW, ch, {
@@ -1927,13 +1982,25 @@
         sw: 0.75,
         layer: "bands",
       });
-      const pHdr = fitText(`P${pi + 1} · ${pan.clock}`, chipW - 12, 8.4, 7.0);
-      scene.text(pHdr.text, cx + 6, cy + 14, { size: pHdr.size, weight: 700, fill: T.pen, anchor: "start", layer: "labels" });
-      const pRng = fitText(`Unit: ${pan.unit} (${r1(pan.domMin)}–${r1(pan.domMax)})`, chipW - 12, 7.9, 6.8, { italic: true });
-      scene.text(pRng.text, cx + 6, cy + 27, { size: pRng.size, italic: true, fill: T.muted, anchor: "start", layer: "labels" });
-      const pPlaces = Array.from(new Set(pan.samples.map((x) => x.place))).join(" → ");
-      const pPlFit = fitText(pPlaces, chipW - 12, 7.9, 6.8);
-      scene.text(pPlFit.text, cx + 6, cy + 40, { size: pPlFit.size, fill: T.trim, anchor: "start", layer: "labels" });
+      const available = (chipW - 12) / TYPE_ALLOWANCE;
+      const pHdr = fitText(title, available, 8.4, 7);
+      scene.text(pHdr.text, cx + 6, cy + 12, { size: pHdr.size, weight: 700, fill: T.pen, anchor: "start", layer: "labels" });
+      const pRng = fitText(`Unit: ${pan.unit} (${r1(pan.domMin)}–${r1(pan.domMax)})`, available, 7.9, 7, { italic: true });
+      scene.text(pRng.text, cx + 6, cy + 23, { size: pRng.size, italic: true, fill: T.muted, anchor: "start", layer: "labels" });
+      const route = [];
+      for (const place of places) {
+        const next = route.length ? route[route.length - 1] + " → " + place : place;
+        if (!route.length || (route.length < 3 && estWidth(next, 7.9) > available)) {
+          route.push(route.length ? "→ " + place : place);
+        } else {
+          route[route.length - 1] = next;
+        }
+      }
+      route.forEach((line, i) => {
+        const fit = fitText(line, available, 7.9, 7);
+        scene.text(fit.text, cx + 6, cy + 33 + i * 9, { size: fit.size, fill: T.trim, anchor: "start", layer: "labels" });
+      });
+      cx += chipW + chipGap;
     }
 
     // Right footer: Source Anchors & Epistemic Notes

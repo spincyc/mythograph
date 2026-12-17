@@ -777,7 +777,7 @@
     const rightEdge = chrome.rightX - 6;
     const fullW = rightEdge - marginL;
     const legendY = chrome.topY + 2;
-    const legendH = 28;
+    const legendH = 36; // Reserve room for a two-line chapter readout while scrubbing.
     const topHistY = legendY + legendH + 8;
     const topHistH = 104;
     const excerptH = 144;
@@ -852,9 +852,11 @@
           ? `DENSITY SORT · ${fmtRate(totalCorpusTokens ? (grandActive * 1000) / totalCorpusTokens : 0)} / 1k tok`
           : `ALL RULES · ${fmtInt(grandActive)} hits / ${fmtInt(totalCorpusTokens)} tok`;
     const pillCol = isExactOnly ? exPal.stroke : isThematicMode ? infPal.stroke : isDensity ? thmPal.stroke : T.border;
-    scene.badge(modeLabel, rightEdge - 8, ly, {
+    const modeBadge = scene.badge(modeLabel, rightEdge - 8, ly, {
       anchor: "end",
       size: 8.0,
+      ls: 0.4,
+      minW: measureW(modeLabel, 8, { ls: 0.4 }) + 14,
       bg: isDynamic ? T.mix(T.panel, pillCol, T.ink ? 0.08 : 0.16) : T.panelAlt,
       border: pillCol,
       color: isDynamic && !T.ink ? pillCol : T.pen,
@@ -1216,9 +1218,23 @@
 
       // Left Motif Row Header
       scene.withAlpha(rowAlpha, () => {
+        const textW = leftColW - 40;
+        const fM = fitCal(m.label, textW, rowH >= 52 ? 11.2 : 9.8, 8.0);
+        const children = childrenOfMotif.get(m.id);
+        const subTxt = m.inflectedOf
+          ? `${isMergedChild ? "merged into" : "inflected of"} “${motifById.get(m.inflectedOf)?.term || m.inflectedOf}”`
+          : isThematicMode && children.length
+            ? `merged +${children.map((k) => k.term).join("/")}`
+            : m.note || `${m.rule} token rule`;
+        // Centre the complete note with its term. In dense rows keep the full note on the hit.
+        const lines = wrapCal(subTxt, textW, 9.2, { italic: true });
+        const lineH = 12;
+        const fits = fM.size + lines.length * lineH + 14 <= rowH &&
+          lines.every(line => measureW(line, 9.2, { italic: true }) <= textW);
+        const titleY = r2(ryMid + fM.size * 0.35 - (fits ? lines.length * lineH / 2 : 0));
         const badgeChar = m.rule === "exact" ? "E" : m.rule === "inflected" ? "I" : "T";
         const bx = marginL + 10;
-        const by = r2(ryMid - 7);
+        const by = titleY - 10;
         if (m.rule === "exact") {
           scene.rect(bx, by, 14, 14, { rx: 2.5, fill: mPal.stroke, stroke: "none", layer: "nodes" });
         } else if (m.rule === "inflected") {
@@ -1235,32 +1251,22 @@
           layer: "labels",
         });
 
-        const titleLbl = m.label;
-        const fM = fitCal(titleLbl, leftColW - 34, rowH >= 52 ? 11.2 : 9.8, 8.0);
-        scene.text(fM.text, marginL + 30, ryMid + (rowH >= 48 ? -2 : 3.5), {
+        scene.text(fM.text, marginL + 30, titleY, {
           size: fM.size,
           weight: 700,
           fill: T.pen,
           anchor: "start",
           layer: "titles",
         });
-        if (rowH >= 48) {
-          const subTxt = isMergedChild
-            ? `merged into "${motifById.get(m.inflectedOf)?.term || m.inflectedOf}"`
-            : m.inflectedOf
-              ? `inflected of "${motifById.get(m.inflectedOf)?.term || m.inflectedOf}"`
-              : isThematicMode && (childrenOfMotif.get(m.id) || []).length
-                ? `merged +${childrenOfMotif.get(m.id).map((k) => k.term).join("/")}`
-                : m.note || `${m.rule} token rule`;
-          const fSub = fitCal(subTxt, leftColW - 34, 7.6, 6.4, { italic: true });
-          scene.text(fSub.text, marginL + 30, ryMid + 11.5, {
-            size: fSub.size,
+        if (fits) lines.forEach((line, i) => {
+          scene.text(line, marginL + 30, titleY + 14 + i * lineH, {
+            size: 9.2,
             italic: true,
-            fill: isThematicMode && (childrenOfMotif.get(m.id) || []).length ? infPal.text : T.muted,
+            fill: isThematicMode && children.length ? infPal.text : T.muted,
             anchor: "start",
             layer: "labels",
           });
-        }
+        });
 
         scene.hit({
           id: m.id,
@@ -1394,22 +1400,20 @@
           if (ec.unavailable) {
             scene.rect(ix, iy, iw, ih, { rx: 2.5, fill: patUnavail, stroke: T.border, sw: 0.6, layer: "nodes" });
           } else if (ec.activeCount === 0) {
-            // Explicit Measured Zero (never blank ambiguity!)
-            scene.circle(r2(cx0 + colW * 0.5), ryMid, colW >= 70 ? 2.1 : 1.5, {
+            // In short rows the numeral alone distinguishes absence from unavailable text.
+            const zeroX = r2(cx0 + colW * 0.5);
+            if (rowH >= 36) scene.circle(zeroX, ryMid, colW >= 70 ? 2.1 : 1.5, {
               fill: T.muted,
               opacity: 0.48,
               stroke: "none",
               layer: "nodes",
             });
-            if (colW >= 95 && rowH >= 48) {
-              scene.text("0", r2(cx0 + colW * 0.5), ryMid + 13, {
-                size: 7.4,
-                fill: T.muted,
-                opacity: 0.58,
-                anchor: "middle",
-                layer: "labels",
-              });
-            }
+            scene.text("0", zeroX, ryMid + (rowH >= 36 ? 13 : 3), {
+              size: 8.2,
+              fill: T.muted,
+              anchor: "middle",
+              layer: "labels",
+            });
           } else {
             // Non-zero cell: soft calibrated intensity wash + proportional bar + positional token-offset tick strip!
             const cellMetric = isDensity ? ec.per1k : ec.activeCount;
@@ -1428,11 +1432,11 @@
             });
 
             // Count / Rate label in upper half
-            const topY = iy + (ih >= 42 ? 12.5 : ih * 0.42);
+            const topY = iy + Math.min(12.5, ih * 0.45);
             const countTxt = isDensity ? fmtRate(ec.per1k) : String(ec.activeCount);
             const showWideInfo = iw >= 88 && ih >= 42;
             scene.text(countTxt, showWideInfo ? ix + 7 : cx0 + colW * 0.5, topY, {
-              size: iw < 44 ? 9.0 : 10.6,
+              size: iw < 44 || ih < 22 ? 9.0 : 10.6,
               weight: 700,
               fill: T.pen,
               anchor: showWideInfo ? "start" : "middle",
@@ -1457,8 +1461,8 @@
             }
 
             // Proportional engraved occurrence bar (stacked by exact / inflected / thematic!)
-            const barY = iy + (ih >= 42 ? 18 : ih - 12);
-            const barH = ih >= 42 ? 7.5 : 5.5;
+            const barH = ih >= 44 ? 7.5 : Math.min(5.5, ih * 0.25);
+            const barY = iy + Math.min(18, ih - barH - 2);
             const maxBW = Math.max(6, iw - 12);
             const barX = ix + 6;
             const fillBW = Math.max(3, maxBW * normInt);
@@ -1491,10 +1495,10 @@
             }
 
             // Positional Token-Offset Tick Strip at (offset + 0.5) / tokenCount when space permits!
-            if (u.tokens > 0 && ec.activeOffsets.length > 0 && ih >= 38 && iw >= 34) {
+            const stripY = r2(iy + ih - (ih >= 44 ? 9.5 : 7));
+            if (u.tokens > 0 && ec.activeOffsets.length > 0 && stripY - 7 > barY + barH && iw >= 34) {
               const stripX = ix + 6;
               const stripW = Math.max(10, iw - 12);
-              const stripY = r2(iy + ih - 9.5);
               scene.line(stripX, stripY, stripX + stripW, stripY, {
                 stroke: T.border,
                 sw: 0.75,
@@ -1590,10 +1594,10 @@
       const chipSub = u.unavailable
         ? "Unavailable (excluded)"
         : `${cs.totActive} hits (${uDelta !== 0 ? (uDelta > 0 ? `+${uDelta}` : `${uDelta}`) + " Δ · " : ""}${fmtRate(cs.per1k)}/1k · ${fmtInt(u.tokens)} tok)`;
-      scene.drawReadoutChip(cb.cx, Math.max(34, topHistY - 11), u.label, chipSub, c, {
+      scene.drawReadoutChip(cb.cx, ly, u.label, chipSub, c, {
         color: hlCol,
-        minX: gridX,
-        maxX: gridX + gridW,
+        minX: lx,
+        maxX: modeBadge.x - 8,
         layer: "hud",
       });
     }
