@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const companion = require("./companion");
 const { loadReader, checkRoute } = require("./reader-route");
 const { renderThumbSVG, plateLimit } = require("../tools/build");
+const { contains, distToSegSqVal, polyBox } = require("../atlas/render/base");
 
 const group = "early-novels";
 function views(id, diagram, title) {
@@ -68,6 +69,25 @@ describe("The Big U", () => {
 
 describe("Zodiac", () => {
   const [map, timeline, press] = views(group + "-zodiac", "press", "Zodiac");
+  test("the Charles passes under Harvard Bridge and stays in the Boston panel", () => {
+    const { coast, rivers, lakes } = map.land;
+    const [split] = map.geography.panels.y;
+    const pins = map.geography.structures.filter(s => s.kind === "metal" && s.points[0][1] < split);
+    const [brighton, bridge, mit, southie, harbor] = pins.map(({ points }) => {
+      const [left, top, right, bottom] = polyBox(points);
+      return [(left + right) / 2, (top + bottom) / 2];
+    });
+    const onLand = at => coast.some(p => contains(p, ...at)) && !lakes.some(p => contains(p, ...at));
+    assert.ok([brighton, mit, southie].every(onLand));
+    assert.ok(lakes.some(p => contains(p, ...bridge)) && mit[1] < bridge[1]);
+    const [charles] = rivers;
+    assert.ok(charles[0][0] < brighton[0] && charles.at(-1)[0] > bridge[0]);
+    assert.ok(charles.slice(1).some((p, i) => distToSegSqVal(...bridge, ...charles[i], ...p) < 8 ** 2),
+      "the river centreline crosses the bridge marker");
+    assert.ok([harbor, charles.at(-1)].every(at => !coast.some(p => contains(p, ...at))));
+    assert.ok([...coast, ...lakes, ...rivers].flat().every(([, y]) => y <= split));
+  });
+
   test("the fire arrives in the Globe and the cyclist stops over the Charles", () => {
     const [route] = map.books[0].routes;
     assert.deepEqual(route.stops, ["Brighton", "Charlesgate West", "Mass Ave Bridge", "MIT", "GEE office"]);

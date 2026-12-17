@@ -8,6 +8,7 @@ const { renderThumbSVG, plateLimit } = require("../build");
 const { writeSheet, writeJSON } = require("../kit/write");
 const K = require("../kit/shapes");
 const F = require("../kit/figures");
+const { shores, streams } = require("../kit/map");
 const { fitProjection, project } = require("../fit-projection");
 const plates = require("../../data/plates/stephenson.json");
 const locations = require("../../data/volume-locations.json").zodiac;
@@ -19,7 +20,7 @@ const [grove] = plates.zodiac.sources[0].slice(1);
 const red = "#b04b2d", blue = "#416470", gold = "#b68238", paper = "#efdfba";
 const { line, box, shape, times, ring } = K;
 
-function write({ id, title, name, sources, note, limits, geography, routes = [], anchors, ...rest }) {
+function write({ id, title, name, sources, mapSources = [], note, limits, geography, routes = [], anchors, ...rest }) {
   const dir = process.argv[2] || path.join(__dirname, "../../data", id);
   if (path.basename(dir) !== id) return;
   // The kit checks web links. Also retain the printed citation, in order,
@@ -27,7 +28,7 @@ function write({ id, title, name, sources, note, limits, geography, routes = [],
   const { spec } = writeSheet(dir, {
     id, name, title, category: "Science fiction", author: "Neal Stephenson",
     companion: group, preview: [0, 0, 1400, 960], note,
-    sources: sources.filter(s => s.startsWith("https://")), geography: { ...geography, sources },
+    sources: sources.filter(s => s.startsWith("https://")), geography: { ...geography, sources: [...sources, ...mapSources] },
     books: [{ title, sources, limits, routes }], ...rest,
   });
   if (anchors) {
@@ -286,34 +287,147 @@ function bicycle(x, ground) {
   ), x, ground);
 }
 
-// An independent north-up locator above the unfolded street scene. The two
-// outermost place references set a Mercator window. Only the locator has a scale.
+// WGS84 traces clipped to [-71.256, 42.315, -70.915, 42.381]. Natural Earth
+// v5.1.2 10m land supplies the mainland and the southern edge of Dorchester
+// Bay. At this scale its river layer omits the Charles, and the shore closes
+// off its mouth. Fill in Boston Harbor and islands from MassGIS OUTLINE25K_POLY
+// (simplified to 0.0018°, smaller polygons to 0.00075°), then trace the river
+// downstream from HYDRONET_RTE_SARISRT 7239050 (0.00045°). Both state layers
+// were reprojected from EPSG:26986. Keep five decimals for the bridge crossing.
+const harborShore = [
+  [
+    [-71.04278,42.315], [-71.256,42.315], [-71.256,42.381], [-71.04823,42.37933], [-71.05081,42.3712],
+    [-71.05446,42.37432], [-71.05247,42.37203], [-71.05577,42.37361], [-71.05414,42.37179],
+    [-71.05694,42.37264], [-71.06091,42.3688], [-71.06509,42.36941], [-71.06893,42.36814], [-71.0721,42.36877],
+    [-71.06995,42.36609], [-71.06501,42.3689], [-71.0605,42.3671], [-71.05013,42.36877], [-71.04894,42.36486],
+    [-71.05087,42.36481], [-71.04835,42.36272], [-71.05085,42.36258], [-71.04805,42.36172],
+    [-71.05072,42.36082], [-71.04773,42.36016], [-71.05065,42.35968], [-71.04841,42.35929],
+    [-71.05047,42.35474], [-71.05562,42.34692], [-71.0601,42.34529], [-71.06115,42.3428], [-71.05477,42.34574],
+    [-71.04545,42.35508], [-71.04099,42.35374], [-71.04214,42.35046], [-71.03875,42.35279],
+    [-71.0399,42.34946], [-71.03775,42.35245], [-71.0376,42.34863], [-71.03422,42.35118], [-71.03494,42.34849],
+    [-71.02942,42.34927], [-71.03069,42.34683], [-71.02322,42.34691], [-71.03095,42.34527],
+    [-71.0219,42.34455], [-71.0388,42.34369], [-71.04147,42.33913], [-71.03912,42.34156], [-71.01418,42.34201],
+    [-71.00927,42.33727], [-71.01273,42.33404], [-71.0133,42.33828], [-71.02275,42.33665], [-71.0219,42.33316],
+    [-71.01467,42.33133], [-71.01545,42.33045], [-71.02438,42.33282], [-71.03599,42.32855],
+    [-71.04604,42.32887], [-71.04774,42.32416],
+  ],
+  [
+    [-71.01224,42.3807], [-71.01966,42.37731], [-71.01132,42.37145], [-71.00675,42.37872],
+    [-70.99883,42.37757], [-71.00188,42.36922], [-70.99957,42.367], [-71.00384,42.3655], [-70.99715,42.36054],
+    [-70.98823,42.3619], [-70.98631,42.35769], [-70.99173,42.35394], [-70.99901,42.35697],
+    [-71.00594,42.35583], [-71.00359,42.35486], [-71.00498,42.34731], [-71.00779,42.34682],
+    [-71.02806,42.35805], [-71.02669,42.36445], [-71.03386,42.36066], [-71.03446,42.36407],
+    [-71.04185,42.3644], [-71.04564,42.3715], [-71.04121,42.37425], [-71.04328,42.37582], [-71.04134,42.37596],
+    [-71.04343,42.37698], [-71.04221,42.381],
+  ],
+  [
+    [-70.97229,42.37888], [-70.96887,42.3743], [-70.96681,42.36802], [-70.9696,42.36328], [-70.96885,42.35867],
+    [-70.96673,42.35653], [-70.96254,42.35506], [-70.95939,42.35586], [-70.9559,42.35366],
+    [-70.95334,42.34971], [-70.95332,42.34394], [-70.95597,42.34433], [-70.95946,42.34846],
+    [-70.96867,42.35469], [-70.96791,42.35554], [-70.97495,42.35946], [-70.97475,42.36372],
+    [-70.97239,42.36379], [-70.97308,42.36176], [-70.97161,42.36151], [-70.96953,42.36604],
+    [-70.97044,42.36714], [-70.97234,42.3668], [-70.9709,42.37168], [-70.97302,42.3708], [-70.97211,42.37227],
+    [-70.98062,42.37158], [-70.987,42.36825], [-70.99647,42.3721], [-70.99608,42.37538], [-70.99245,42.37707],
+    [-70.9922,42.381], [-70.97256,42.381],
+  ],
+  [
+    [-70.95391,42.33027], [-70.9592,42.32658], [-70.96602,42.315], [-70.97135,42.315], [-70.96867,42.32129],
+    [-70.9648,42.32487], [-70.96541,42.3256], [-70.96061,42.32743], [-70.9578,42.3309],
+  ],
+  [
+    [-70.98792,42.32338], [-70.99111,42.32613], [-70.99068,42.32739], [-70.98755,42.32847],
+    [-70.98351,42.32786], [-70.98508,42.32575], [-70.98431,42.32126], [-70.98614,42.31905],
+    [-70.98771,42.31962],
+  ],
+  [
+    [-70.99917,42.31917], [-71.00394,42.31908], [-71.0069,42.315], [-71.01408,42.315], [-71.00655,42.3209],
+    [-71.00009,42.32116],
+  ],
+  [
+    [-70.92638,42.32689], [-70.93153,42.32878], [-70.93074,42.33142], [-70.93213,42.33285],
+    [-70.92974,42.33365], [-70.92324,42.32595], [-70.9257,42.32555],
+  ],
+  [
+    [-70.9305,42.32174], [-70.92607,42.32134], [-70.92621,42.31799], [-70.9291,42.31791],
+  ],
+  [
+    [-70.94004,42.32454], [-70.94176,42.32663], [-70.9409,42.32773], [-70.93386,42.32641],
+  ],
+];
+// MassGIS HYDRO100K_POLY, Charles River (USGS 100k, feature 1899,
+// simplified to 0.00035°). The atlas paints inland water above the line.
+const lowerBasin = [
+  [-71.07004,42.36605], [-71.07045,42.36513], [-71.07304,42.36388], [-71.07295,42.35901],
+  [-71.07325,42.35802], [-71.07544,42.35607], [-71.08383,42.35348], [-71.09447,42.35125],
+  [-71.11217,42.35222], [-71.116,42.35406], [-71.11779,42.35615], [-71.11696,42.35942], [-71.11742,42.36607],
+  [-71.11804,42.36758], [-71.11897,42.3682], [-71.12236,42.36827], [-71.12521,42.36924],
+  [-71.12611,42.36991], [-71.12644,42.37144], [-71.12762,42.37295], [-71.1299,42.37359],
+  [-71.13224,42.37272], [-71.13123,42.36966], [-71.13172,42.36902], [-71.13823,42.3647],
+  [-71.13996,42.36418], [-71.14391,42.36447], [-71.14755,42.36116], [-71.15449,42.35949],
+  [-71.15896,42.35974], [-71.16313,42.3583], [-71.16455,42.3583], [-71.16757,42.35951], [-71.17482,42.35872],
+  [-71.17944,42.35954], [-71.18277,42.36105], [-71.17833,42.35986], [-71.1734,42.3597], [-71.16735,42.36162],
+  [-71.16575,42.36089], [-71.16387,42.35899], [-71.16257,42.35883], [-71.15964,42.35995],
+  [-71.15499,42.36001], [-71.14857,42.36125], [-71.14669,42.36244], [-71.14635,42.36374],
+  [-71.14474,42.36502], [-71.13959,42.36479], [-71.1374,42.36671], [-71.13283,42.36927], [-71.13249,42.3706],
+  [-71.1332,42.37286], [-71.13153,42.37391], [-71.1299,42.37407], [-71.12672,42.37307], [-71.1232,42.36927],
+  [-71.11977,42.36921], [-71.11746,42.36847], [-71.11647,42.3672], [-71.11628,42.35665], [-71.1155,42.35521],
+  [-71.11365,42.35395], [-71.10955,42.35272], [-71.10388,42.35316], [-71.08146,42.36046],
+  [-71.07896,42.36069], [-71.07323,42.36744], [-71.07378,42.36817], [-71.07572,42.36883],
+  [-71.07588,42.3695], [-71.07079,42.36705],
+];
+const charles = [
+  [-71.256,42.35385], [-71.25319,42.3552], [-71.25238,42.35917], [-71.24919,42.36194], [-71.24576,42.36235],
+  [-71.24524,42.36686], [-71.24426,42.3685], [-71.24023,42.37209], [-71.23689,42.37321],
+  [-71.23513,42.37247], [-71.23004,42.37326], [-71.22548,42.37113], [-71.22347,42.36918],
+  [-71.22036,42.36851], [-71.21631,42.36587], [-71.21106,42.36421], [-71.20714,42.3642],
+  [-71.20512,42.36569], [-71.20113,42.36611], [-71.19839,42.36747], [-71.19669,42.36714],
+  [-71.19552,42.36791], [-71.19159,42.3652], [-71.18471,42.36464], [-71.18285,42.36112],
+  [-71.17889,42.35979], [-71.17368,42.35931], [-71.16638,42.36019], [-71.16326,42.35864],
+  [-71.15965,42.35995], [-71.14832,42.36124], [-71.14438,42.36507], [-71.13964,42.36467],
+  [-71.13214,42.3692], [-71.13171,42.37016], [-71.13325,42.37267], [-71.13234,42.37365], [-71.1296,42.37402],
+  [-71.1265,42.37258], [-71.124,42.36934], [-71.1223,42.36873], [-71.11926,42.36894], [-71.11757,42.36794],
+  [-71.11691,42.36652], [-71.11705,42.35631], [-71.11639,42.35488], [-71.11285,42.353], [-71.10671,42.35249],
+  [-71.09642,42.35327], [-71.08691,42.35603], [-71.07692,42.35967], [-71.07355,42.36543],
+  [-71.07082,42.36579], [-71.06753,42.36843], [-71.06442,42.36907], [-71.05972,42.36886],
+  [-71.05253,42.37078],
+];
+
+// The five points are on the locator only. The ride below unfolds in profile.
 function boston() {
-  const names = ["Brighton", "Mass Ave Bridge", "MIT", "Southie", "Boston Harbor"];
-  const coord = id => ({ id, lon: locations[id][0], lat: locations[id][1] });
+  const split = 354;
+  const controls = [
+    ["Brighton", 403, 162], ["Mass Ave Bridge", 676.3, 138.5], ["MIT", 672.9, 108.7],
+    ["Southie", 849, 256], ["Boston Harbor", 1196.5, 209.1],
+  ].map(([id, x, y]) => ({ id, lon: locations[id][0], lat: locations[id][1], at: [x, y] }));
   const projection = fitProjection({
-    kind: "mercator", controls: [{ ...coord("Brighton"), at: [424, 162] }, { ...coord("Boston Harbor"), at: [1260, 212] }],
-    barAtLatitude: coord("Brighton").lat, scale: { distance: 2, units: "km" },
+    kind: "mercator", controls, tolerance: 0.1,
+    barAtLatitude: controls[0].lat, scale: { distance: 2, units: "km" },
   });
-  assert.ok(projection.maxResidual < 4);
-  const [home, bridge, campus, news, harbor] = names.map(id => project(projection, coord(id)).map(K.round));
+  assert.ok(projection.maxResidual < 0.1);
+  assert.deepEqual(projection.inversions, []);
+  const frame = { box: [0, 0, 1400, split], at: (lon, lat) => project(projection, { lon, lat }) };
+  const [home, bridge, campus, news, harbor] = controls.map(point => project(projection, point).map(K.round));
   const [hx, hy] = home, [nx, ny] = news;
-  const arc = K.smooth([news, [nx - 110, ny + 34], [hx + 72, hy + 115], [hx + 9, hy + 20]], 10);
+  const arc = K.smooth([[nx - 7, ny + 4], [nx - 110, ny + 34], [hx + 72, hy + 115], [hx + 13, hy + 33]], 10);
   const locator = [
     line(arc, 3.3, "guide"),
+    line([[nx - 6, ny - 5], [nx - 111, ny - 32]], 1.2),
+    line([[bridge[0], bridge[1] + 8], [bridge[0] + 20, bridge[1] + 24]], 1.2),
     shape([[hx + 5, hy + 9], [hx + 27, hy + 26], [hx + 5, hy + 37]], "roof", red),
     [home, bridge, campus, news, harbor].map(([x, y], i) => [
       shape(ring(x, y, 8), "metal", i === 3 ? red : blue),
       shape(ring(x, y, 3), "interior", paper),
     ]),
   ];
-  const split = 354, street = 679, stair = 949, run = 76, rise = 60, landing = stair + run * 4;
+  const street = 679, stair = 949, run = 76, rise = 60, landing = stair + run * 4;
   const a = {
     garden: [103, street], traffic: [326, street], river: [585, street], college: [841, street],
     foot: [stair, street], top: [landing, street - 4 * rise], radiator: [1312, street - 4 * rise],
   };
   const bike = bicycle(a.river[0], street - 12);
   const sky = [
+    // Paper for the profile covers the sea beneath this panel in every style.
+    shape(box(0, split, 1400, 960 - split), "cutaway"),
     // A broadside printed twice folded beside the garden.
     K.place(K.group(shape(box(-45,-66,90,115), "cutaway", paper),
       shape(box(-35,-51,70,13), "roof", blue),
@@ -370,11 +484,19 @@ function boston() {
       [["What he sends to Blue Kills", "#" + paperId + "?item=packet"]], [0, 5]),
   ];
   write({
-    id: ride, title: Z, name: "News travels farther", sources: [grove, ...names.map(n => locations[n][3])],
-    note: "In chapter one the Globe brings news of a Southie fire to Brighton. Dashes show the report. The upper panel uses GeoNames localities (CC BY 4.0) at a Mercator scale near Brighton. Below, follow the solid line along the ride and up four flights. Its spacing and the bridge and staircase are schematic.",
-    limits: "Grove Atlantic, chapter 1. The upper scale applies only to the five reference points. Neither the house nor the fire has a precise address here. Taylor links Fotex to Boston Harbor. The source of the smell over the Charles stays open.",
-    geography: { ...survey, cartouche: [204, 133], compass: [1071, 111], panels: { y: [split] },
+    id: ride, title: Z, name: "News travels farther",
+    sources: [grove, ...controls.map(({ id }) => locations[id][3])],
+    mapSources: [
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+      "https://www.mass.gov/info-details/massgis-data-state-outlines",
+      "https://www.mass.gov/info-details/massgis-data-networked-hydro-centerlines",
+      "https://www.mass.gov/info-details/massgis-data-hydrography-1100000",
+    ],
+    note: "In chapter one the Globe brings news of a Southie fire to Brighton. The dashed arrow follows the report west. Above, GeoNames localities (CC BY 4.0) sit on a Mercator map of the Charles and Boston Harbor drawn from Natural Earth and MassGIS. Below, follow the solid line along the ride and up four flights. The spacing, bridge and stairs are schematic.",
+    limits: "Grove Atlantic, chapter 1. The scale applies only to the upper map near Brighton. The shoreline and riverbanks are simplified. Neither the house nor the fire has a precise address here. Taylor links Fotex to Boston Harbor. The source of the smell over the Charles stays open.",
+    geography: { ...survey, cartouche: [204, 184], compass: [1294, 108], panels: { y: [split] },
       scale: { ...projection.scale, label: "Boston above · 2 km" } },
+    land: { coast: shores(frame, harborShore), rivers: streams(frame, [charles]), lakes: shores(frame, [lowerBasin]) },
     anchors: a, scene: K.group(locator, sky),
     places: {
       regions: { "Boston references": [0,0,1400,split], "Ride in profile": [0,split,1400,960 - split] },
@@ -382,11 +504,12 @@ function boston() {
         "Mass Ave Bridge": spot(a.river, 18, 37), MIT: spot(a.college, -16, 37), "GEE office": spot(a.radiator, -18, 63) },
       titles: {
         "Brighton · reader": caption(hx + 48, hy - 26, 19),
-        "Harvard Bridge": caption(bridge[0] + 108, bridge[1] + 6, 19),
-        "MIT campus": caption(campus[0] - 78, campus[1], 19),
-        "Southie · oil fire": caption(nx + 103, ny + 7, 20, "warning"),
-        "Boston Harbor": caption(harbor[0] - 11, harbor[1] - 27, 21, "river"),
-        "The Globe": caption(654, 253, 32), "A report travels west": caption(654, 328, 18, "tier"),
+        "Charles River": caption(360, 61, 21, "river"),
+        "Harvard Bridge": caption(bridge[0] + 57, bridge[1] + 44, 19),
+        "MIT campus": caption(campus[0] - 43, campus[1] - 25, 19),
+        "Southie · oil fire": caption(nx - 140, ny - 42, 20, "warning"),
+        "Boston Harbor": caption(harbor[0] - 31, harbor[1] + 38, 21, "river"),
+        "The Globe": caption(610, 253, 32), "A report travels west": caption(610, 328, 18, "tier"),
         "At the bridge": caption(590, 448, 23, "tier"), "Dumping upstream?": caption(590, 508, 33, "warning"),
         "Students": caption(853, 550, 20), "The Charles": caption(587, 841, 30, "river"),
         "Morning paper": caption(134, 423, 19), "Signal out": caption(311, 464, 18, "warning"),
