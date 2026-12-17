@@ -224,7 +224,7 @@ Checks [1 retain · passage](../../research/verification-v7/stephenson.md#sevene
 
 **Who disappears when the Council of the Seven Eves becomes a census of humanity?**
 
-The quoted council scene counts eight women, including Luisa, and seven prospective mothers. Later extracts distinguish Diggers from Pingers. The chapter guide supplies the maritime history and Ty’s proposal for thirteen representatives.
+Eight women meet at Cleft. Luisa takes part alongside the seven prospective mothers. Five millennia later the expedition meets Diggers and Pingers. Aboard Ark Darwin, Ty, Sonar and Einstein imagine enlarging a party of nine to thirteen.
 
 **Records** · Record attendance, descent and allegiance separately. Keep Kath Two and Kath Three within one Moiran life. Distinguish survival dates from the order of discovery.
 

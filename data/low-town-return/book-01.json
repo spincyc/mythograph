@@ -7,7 +7,11 @@
     "Daniel Polansky, The Soft Touch, Grimdark Magazine, June 2026, Day 1 · ¶¶41–58 · the fishmonger, the watchers and the spire",
     "Daniel Polansky, The Soft Touch, Grimdark Magazine, June 2026, Day 1 · ¶¶59–82 · a name, a proposed deal and the Unredeemed",
     "Daniel Polansky, The Soft Touch, Grimdark Magazine, June 2026, Day 1 · ¶¶83–90 · the flanking move and Wren’s duel",
-    "Daniel Polansky, The Soft Touch, Grimdark Magazine, June 2026, Day 1 · ¶¶91–109 · the dispersal and the dead man"
+    "Daniel Polansky, The Soft Touch, Grimdark Magazine, June 2026, Day 1 · ¶¶91–109 · the dispersal and the dead man",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Last walk · the turn off Light Street and the view down towards the skiffs",
+    "Daniel Polansky, Tomorrow, the Killing, Hodder & Stoughton, 2012, Closing walk · Wren reports his progress with Mazzie before Offbend",
+    "Daniel Polansky, Low Town, Anchor, 2012, The Crane’s funeral · Wren at the rail above the mourners",
+    "Daniel Polansky, The Soft Touch, Grimdark Magazine, June 2026, Day 1 · ¶¶105–109 · the word for the guard"
   ],
   "routes": [
     {
@@ -91,8 +95,8 @@
           "place": "Quay",
           "label": "Across the quay",
           "locator": "Day 1 · ¶¶2–8 · a question of baggage",
-          "note": "Her customer travels light. She has to get up from the crate to keep pace as he crosses the quay.",
-          "refs": [0]
+          "note": "Her customer travels light. She has to get up from the crate to keep pace as he crosses the quay. The boy in the second novel looked down on a storm-damaged jetty. Nothing here identifies that inlet as his landing place.",
+          "refs": [0, 7]
         },
         {
           "id": "visitor/crowd",
@@ -163,8 +167,8 @@
           "place": "Beggar",
           "label": "A neat throw",
           "locator": "Day 1 · ¶41 · the bound arm",
-          "note": "He throws a coin to a beggar. Geraldine doubts the injury and suspects there is more to the throw.",
-          "refs": [0]
+          "note": "He throws a coin to a beggar. Geraldine doubts the injury and suspects there is more to the throw. As a boy Wren spoke of moving things without touching them. Geraldine only sees a skilful toss.",
+          "refs": [0, 8]
         },
         {
           "id": "visitor/mouth",
@@ -187,8 +191,8 @@
           "place": "Blue spire",
           "label": "His hand on the surface",
           "locator": "Day 1 · ¶¶52–55 · the correction",
-          "note": "Geraldine reaches for a forgotten name. The stranger touches the tower and supplies it. He takes his hand away and sets down his case.",
-          "refs": [0, 3],
+          "note": "Geraldine reaches for a forgotten name. The stranger touches the tower and supplies it. He takes his hand away and sets down his case. The boy watched the Crane’s funeral from a rooftop.",
+          "refs": [0, 3, 9],
           "links": [
             { "label": "The change in his face", "hash": "#low-town-return-face?item=crane" }
           ]
@@ -199,7 +203,7 @@
         "Man in the road", "Fishmonger", "Beggar", "Alley mouth", "Tower courtyard", "Blue spire"
       ],
       "note": "Follow the visitor’s own movements. His name is a later disclosure, after the walk from the boat to the spire.",
-      "refs": [0, 1, 3]
+      "refs": [0, 1, 3, 7, 8, 9]
     },
     {
       "name": "Work along the water",
@@ -604,8 +608,11 @@
           "place": "Open court",
           "label": "Leaving him standing",
           "locator": "Day 1 · ¶¶107–109 · the guard",
-          "note": "Wren stands and seems willing to wait for the guard. Geraldine leaves without learning what happens to him. Her exit route is unspecified.",
-          "refs": [0]
+          "note": "Wren stands and seems willing to wait for the guard. Geraldine leaves without learning what happens to him. Her exit route is unspecified. He already knows the street word Geraldine translates for him.",
+          "refs": [0, 10],
+          "links": [
+            { "label": "Who stays?", "hash": "#low-town-return-timeline?event=guard" }
+          ]
         }
       ],
       "stops": [
@@ -613,8 +620,8 @@
         "Open court"
       ],
       "note": "Follow Geraldine’s view from the wall to the body. Both parties have gone by the time she urges Wren to leave.",
-      "refs": [0, 6]
+      "refs": [0, 6, 10]
     }
   ],
-  "limits": "Day 1 in Grimdark Magazine. The traveller estimates his absence. Only Adrian Collins’s introduction measures fifteen years from She Who Waits. Count prose paragraphs from the man stepping off the boat. A schematic street elevation. Only the walk from the north–south high line to the canal is fixed eastward. The spire is blue in the story. Its shape, the cabin design, all widths and heights and the arrangement of stalls and houses are imagined. The inset separates actions for clarity. The story gives no precise positions or directions for fighters. Tours of attention and trade follow the walkers’ observations."
+  "limits": "Day 1 in Grimdark Magazine. The traveller estimates his absence. Only Adrian Collins’s introduction measures fifteen years from She Who Waits. Count prose paragraphs from the man stepping off the boat. A schematic street elevation. Only the walk from the north–south high line to the canal is fixed eastward. The spire is blue in the story. Its shape, the cabin design, all widths and heights and the arrangement of stalls and houses are imagined. The inset separates actions for clarity. The story gives no precise positions or directions for fighters. Tours of attention and trade follow the walkers’ observations. The earlier scenes come from unlinked English transcriptions. The view stops at Geraldine’s departure. It gives no position for Uriel or McCourt."
 }

@@ -5,11 +5,17 @@ const { lintCanon } = require("../tools/lint-canon");
 const companion = require("./companion");
 
 const indexed = rows => Object.fromEntries(rows.filter(r => r.id).map(r => [r.id,r]));
-function checkSources(sources, refs) {
+function checkSources(sources, refs, printOnly=false) {
   // Every claim retains all the edition links it shipped with. Extra
   // references identify individual episodes in those editions.
   const urls=sources.map((s,i)=>/^https:\/\//.test(s) ? i : -1).filter(i=>i>=0);
   assert.ok(urls.length);
+  if (printOnly) {
+    assert.ok(refs.length);
+    for (const i of refs)
+      assert.match(sources[i], /^Daniel Polansky, (Low Town, Anchor, 2012|Tomorrow, the Killing, Hodder & Stoughton, 2012), .+ · .+/);
+    return;
+  }
   assert.deepEqual(refs.slice(0,urls.length),urls);
   for (const i of refs.slice(urls.length)) assert.match(sources[i], /^Daniel Polansky, .+ · .+/);
 }
@@ -20,12 +26,22 @@ function checkTours(world) {
   const visits=new Set();
   for (const route of routes) {
     assert.ok(route.stops.length>=3 && route.note,route.name);
-    checkSources(book.sources,route.refs);
-    if (world.geography.chart==="timeline") continue;
+    const continuation=({
+      "low-town":["After the grate","Yancey and the two squares","A scent on the wind",
+        "The other two children","The two ducal households","Two studies and a funeral"],
+      "low-town-timeline":["Celia’s remedy","The errand boy","Two investigations","Beyond the shortcut"],
+      "low-town-locket-kin":["The cost of command","The man who opens the door","The people at the front"],
+      "low-town-locket-timeline":["After Beneharnum"],
+    })[world.id]?.includes(route.name);
+    checkSources(book.sources,route.refs,continuation);
+    if (world.geography.chart==="timeline" && !route.visits) continue;
     assert.deepEqual(route.stops,route.visits.map(v=>v.place));
     for (const visit of route.visits) {
       assert.ok(visit.label && visit.locator && visit.note,visit.id);
-      checkSources(book.sources,visit.refs);
+      const later=continuation || (visit.id.startsWith("mandate/") && visit.id!=="mandate/edwin")
+        || (visit.id.startsWith("house/") && visit.id!=="house/mazzie")
+        || (visit.id.startsWith("choice/") && !["choice/mazzie","choice/yancey"].includes(visit.id));
+      checkSources(book.sources,visit.refs,later);
       assert.ok(!visits.has(visit.id),visit.id);
       visits.add(visit.id);
     }
@@ -45,7 +61,11 @@ function checkReading(title, walk, time, board) {
     for (const item of [...g.events || [], ...g.links || [], ...(g.spec || []).filter(s => s.id)]) {
       assert.ok(item.locator && item.note && item.refs.length);
       assert.deepEqual(item.books,[title]);
-      checkSources(g.sources,item.refs);
+      const afterOpening=(w.id==="low-town-timeline" && item.order>29)
+        || (w.id==="low-town-locket-timeline" && item.order>32)
+        || (w.id==="low-town-alleys" && ["rats","awning","satchel","agents","call","stock","perimeter"].includes(item.id))
+        || (w.id==="low-town-locket" && ["angles","hair","stay"].includes(item.id));
+      checkSources(g.sources,item.refs,afterOpening);
     }
   }
   assert.ok(time.geography.chronology.refs.length);
@@ -59,9 +79,8 @@ function elevationWater(walk) {
   const { structures, panels } = walk.geography;
   assert.ok(structures.length >= 120);
   assert.deepEqual(walk.land.coast, []);
-  assert.equal(panels.y.length, 1);
-  const [split] = panels.y;
-  for (const {points} of structures) {
+  assert.equal(panels.y.length,walk.id==="low-town" ? 2 : 1);
+  for(const split of panels.y) for (const {points} of structures) {
     assert.ok(points.every(([,y])=>y < split) || points.every(([,y])=>y > split), "keep the gutter clear");
   }
   return structures.filter(s=>s.kind === "water").map(s=>s.points);
@@ -71,10 +90,12 @@ describe("Low Town · Warden’s errands", () => {
   const [walk,time,alleys] = companion("low-town","low-town","low-town-timeline","low-town-alleys");
   const route = walk.books[0].routes[0], visits = indexed(route.visits);
   const events = indexed(time.geography.events), marks = indexed(alleys.geography.spec);
+  const routes = walk.books[0].routes;
+  const opening = new Set(routes.slice(0,10).flatMap(r=>r.stops));
 
   test("The reported canal stays in its own inset beyond both walks", () => {
     const water = elevationWater(walk);
-    const east = Math.max(...Object.values(walk.places.settlements).map(([x])=>x));
+    const east = Math.max(...[...opening].map(name=>walk.places.settlements[name][0]));
     assert.equal(water.length, 1);
     assert.ok(water[0].every(([x,y]) => x > east && y < walk.geography.panels.y[0]));
   });
@@ -83,7 +104,7 @@ describe("Low Town · Warden’s errands", () => {
     checkReading("Low Town",walk,time,alleys);
     assert.deepEqual(route.stops,["Warden’s room","Staggering Earl","Mac’s wall","Food stand","Shortcut"]);
     assert.match(visits["warden/wall"].note, /women’s sightings.*east of the canal/);
-    const cuts = walk.passages.filter(p=>p.break);
+    const cuts = walk.passages.filter(p=>p.break && opening.has(p.from) && opening.has(p.to));
     assert.deepEqual(cuts.map(p=>[p.from,p.to,p.directed]), [["Mac’s wall","Food stand",true]]);
     assert.match(cuts[0].break, /31–32/);
     assert.ok(!cuts[0].via && !cuts[0].mode);
@@ -91,6 +112,43 @@ describe("Low Town · Warden’s errands", () => {
     assert.match(marks.child.note,/identification open/);
     assert.equal(marks.possible.line,"dashed");
     assert.match(marks.grate.note,/Nothing traces an outlet/);
+  });
+
+  test("The next chapter sends two boys out before the agents inspect the door", () => {
+    const last=routes[9];
+    assert.equal(last.visits[0].id,"alarm/examine");
+    assert.equal(last.stops.at(-1),"Abandoned building");
+    assert.equal(last.visits.filter(v=>v.place==="Shortcut").length,2);
+    assert.match(marks.agents.locator,/Chapter 2 · Crispin/);
+    assert.ok(events.grate.order<events.odour.order && events.agents.order<events.music.order);
+    assert.ok(events.epidemic.t<events.war.t && events.epidemic.order>events.eye.order);
+    assert.ok(events.duke.t<events.list.t && events.list.t<events.master.t && events.charm.t<events.roof.t);
+    assert.equal(time.geography.events.at(-1).id,"home");
+  });
+
+  test("Later walks distinguish the two squares, dead ends, estates and studies", () => {
+    const [squares,scent,traces,dukes,wards]=routes.slice(10);
+    assert.deepEqual(squares.stops.slice(1,5),["West quay","Square of Benevolence","Packing crates","Square of Exultation"]);
+    assert.match(events.music.note,/Yancey sets off first/);
+    assert.deepEqual(scent.stops.slice(-3),["Kiren dead end","Black House","Holding room"]);
+    assert.equal(traces.stops.filter(s=>s==="The Box").length,2);
+    assert.ok(traces.stops.indexOf("Herm’s Bridge")>traces.stops.indexOf("Meskie’s kitchen"));
+    assert.deepEqual(dukes.stops.slice(2,4),["Illador’s drawing room","Midwinter hall"]);
+    assert.deepEqual(wards.stops.slice(1,4),["The Crane’s study","Open study door","Wren’s chair"]);
+    assert.equal(wards.stops.at(-1),"Back table");
+    assert.equal(wards.visits.at(-1).links[0].hash,"#low-town-timeline?event=home");
+    for(const {stops,visits} of routes.slice(10)) {
+      for(let i=1;i<stops.length;i++){
+        const p=walk.passages.find(p=>p.from===stops[i-1] && p.to===stops[i]);
+        assert.ok(p,visits[i].id);
+        if (p.break) assert.ok(p.directed && !p.via && !p.mode,visits[i].id);
+        else assert.ok(p.via.length,visits[i].id);
+      }
+    }
+    for(const [from,to] of [["Illador’s drawing room","Midwinter hall"],["Aerie stairwell","Mac’s rooftop"],
+      ["Foot of Mac’s stairs","Bar before dinner"]]) {
+      assert.ok(walk.passages.find(p=>p.from===from && p.to===to).break);
+    }
   });
 
   test("The search and district descriptions stop at their insets", () => {
@@ -141,6 +199,13 @@ describe("The Soft Touch · A visitor’s return", () => {
     assert.match(marks.name.note,/answer to one of McCourt’s men/);
   });
 
+  test("The older books provide context without extending the Day 1 clock", () => {
+    for (const r of time.books[0].routes) for (const v of r.visits)
+      assert.match(v.locator,/^Day 1 ¶/);
+    assert.equal(time.geography.events.at(-1).id,"guard");
+    assert.ok(time.books[0].sources.some(s=>s.includes("Wren on the roof")));
+  });
+
   test("The inset separates the rival parties from the walk to the tower", () => {
     const routes=walk.books[0].routes;
     const eyal=routes.find(r=>r.visits[0].id==="eyal/entry");
@@ -170,14 +235,25 @@ function checkSample(title, rooms, time, board, kin) {
   elevationWater(rooms);
   const g = kin.geography;
   assert.equal(kin.title, title);
-  assert.deepEqual(g.sources, board.geography.sources);
+  const common=title==="Tomorrow, the Killing" ? 7 : 8;
+  assert.deepEqual(g.sources.slice(0,common),board.geography.sources.slice(0,common));
+  assert.deepEqual(lintCanon({worlds:[rooms,time,board,kin],chapters:{},comparisons:{atlases:[]},tours:{tours:[]}}), []);
   for (const row of [...g.nodes,...g.vignettes]) {
-    assert.equal(row.refs[0],0);
-    checkSources(g.sources,row.refs);
-    assert.match(row.locator,/^Chapter [123] ¶/);
+    const march=title==="Tomorrow, the Killing" && ["pretories","wren"].includes(row.id);
+    checkSources(g.sources,row.refs,march);
+    if(march) assert.match(row.locator,/^Chapter 45 ·/);
+    else if(title==="She Who Waits" && row.id==="adolphus") assert.match(row.locator,/^Chapter 4 ¶/);
+    else assert.match(row.locator,/^Chapter [123] ¶/);
     assert.ok(row.note);
   }
-  for (const tie of g.edges) assert.match(tie.note,/^Chapter [123] ¶/);
+  for (const tie of g.edges) {
+    if (tie.from==="pretories") assert.match(tie.note,/^The square before the speeches ·/);
+    else if (["pretories","wren"].includes(tie.to) && title==="Tomorrow, the Killing")
+      assert.match(tie.note,/^Chapter 45 ·/);
+    else if(tie.from==="wren" && tie.to==="adolphus") assert.match(tie.note,/^Tomorrow, the Killing, chapter 45 ·/);
+    else if(title==="She Who Waits" && tie.from==="adolphus") assert.match(tie.note,/^Chapter 4 ¶/);
+    else assert.match(tie.note,/^Chapter [123] ¶/);
+  }
   const gaps = rooms.passages.filter(p=>p.break);
   assert.equal(gaps.length,1);
   assert.ok(gaps[0].directed && !gaps[0].via && !gaps[0].mode);
@@ -206,6 +282,15 @@ describe("Tomorrow, the Killing · Edwin’s request", () => {
     assert.ok(events.hex.t<events.alone.t && events.alone.t<events.retreat.t);
     assert.deepEqual(kin.geography.unions.map(u=>u.partners),[["adolphus","adeline"]]);
     assert.ok(kin.geography.edges.some(e=>e.from==="hroudland" && e.to==="roussel" && e.label==="Restrains"));
+  });
+
+  test("Later accounts qualify the general’s first account and the veterans’ succession", () => {
+    assert.match(marks.stay.locator,/^Chapter 6 ·/);
+    assert.ok(events.justice.order>events.offer.order && events.cafe.t<events.heat.t);
+    assert.equal(kin.geography.edges.find(e=>e.to==="pretories").from,"roland");
+    assert.equal(kin.geography.edges.find(e=>e.to==="wren").kind,"bond");
+    assert.ok(events.confess.order<events.standard.order && events.steel.order>events.standard.order);
+    assert.equal(time.geography.events.at(-1).id,"harbour");
   });
 
   test("Two Rhaines share a name and only Edwin is shown as Roland’s parent", () => {
@@ -243,6 +328,15 @@ describe("She Who Waits · Two red disks", () => {
     assert.ok(events.purse.t<events.return.t && events.return.t<events.trenches.t);
     assert.match(events.trenches.locator,/^Chapter 4 ¶/);
     assert.ok(kin.geography.edges.some(e=>e.from==="professor" && e.to==="warden" && e.kind==="bond"));
+  });
+
+  test("The two argents, the earlier guardianship and the limits of the sample", () => {
+    assert.match(marks["first-coin"].note,/alone would pay for a dose/);
+    assert.match(marks["second-coin"].note,/doubles/);
+    assert.match(marks.trick.locator,/^Chapter 3 ¶/);
+    assert.ok(kin.geography.edges.some(e=>e.from==="wren" && e.to==="adolphus" && e.kind==="bond"));
+    assert.equal(time.geography.events.at(-1).id,"trenches");
+    for (const r of time.books[0].routes) assert.equal(r.stops.length,r.visits.length);
   });
 
   test("Family, guardianship and teaching remain distinct", () => {

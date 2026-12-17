@@ -1,10 +1,12 @@
 {
   "title": "Shards of Earth",
-  "limits": "The Heyne prologue names Solace as Trost. Its last page counts from the battle, then from the end of the war. The English excerpt counts the Gamin’s years from the loss of Earth. The two clocks measure different histories.",
+  "limits": "The Heyne prologue names Solace as Trost. Its last page counts from the battle, then from the end of the war. The English excerpt counts the Gamin’s years from the loss of Earth. PT numbers locate indexed passages in Orbit’s ebook. The index leaves gaps, including the precise terms of Aklu’s offer and the method of forgery. Later recollections fill in the dig and the contract.",
   "sources": [
     "https://www.penguin.de/content/edition/excerpts/1206945.pdf",
     "https://bingebooks.com/book/shards-of-earth",
     "https://adriantchaikovsky.com/the-final-architects-shards-of-earth-eyes-of-the-voice-by-adrian-tchaikovsky.html",
+    "https://books.google.com/books?id=k7T7DwAAQBAJ",
+    "Adrian Tchaikovsky, Eyes of the Void, translated by Julián Díez as La mirada del vacío (Alamut, 2023); checked against an unofficial Spanish transcription.",
     "https://www.panmacmillan.com/authors/adrian-tchaikovsky/shards-of-earth/9781529051902",
     "https://www.panmacmillan.com/blogs/science-fiction-and-fantasy/adrian-tchaikovsky-shards-of-earth-universe"
   ],
@@ -170,14 +172,14 @@
           "place": "The Gamin",
           "label": "Over 122 years",
           "locator": "Chapter 2 · The Gamin’s history and Idris’s approach, compared with the author’s essay and publisher",
-          "refs": [1, 3, 4],
+          "refs": [1, 5, 6],
           "note": "Add 51 years, over 70, then one to salvage. Tchaikovsky’s essay allows over a century since Earth fell. The book description gives just eighty years.",
           "links": [
             { "label": "Over 122 years", "hash": "#final-architecture-signals?item=salvage" }
           ]
         }
       ],
-      "refs": [1, 3, 4]
+      "refs": [1, 5, 6]
     },
     {
       "name": "The survivor of the Pythia",
@@ -295,6 +297,154 @@
         }
       ],
       "refs": [1]
+    },
+    {
+      "name": "The Oumaru in tow",
+      "note": "A commission at Huei-Cavor takes the salvager away from the crowded orbitals. To bring the wreck in quietly, Idris has to put one tow inside another.",
+      "stops": ["Huei-Cavor", "Oumaru", "Coffin", "Lung-Crow"],
+      "major": true,
+      "visits": [
+        {
+          "id": "signal/huei",
+          "place": "Huei-Cavor",
+          "label": "A job at Huei-Cavor",
+          "locator": "Orbit · PT75–76, the equatorial belt and the call to Lung-Crow",
+          "refs": [3],
+          "note": "Stations, yards and elevator hubs ring the equator. A call to Lung-Crow asks about work in deep space. The orbital is easy to see among the traffic. A distant lost freighter will be much harder to locate.",
+          "links": [
+            { "label": "A job at Huei-Cavor", "hash": "#final-architecture-timeline?event=huei" }
+          ]
+        },
+        {
+          "id": "signal/find",
+          "place": "Oumaru",
+          "label": "A ship in unspace",
+          "locator": "Orbit · PT81 and PT84, Idris searches and Rollo calls for volunteers",
+          "refs": [3],
+          "note": "With the name Oumaru in mind, Idris feels for a ship in unspace. The hull the crew finds has been opened up. Rollo wants people to suit up and investigate. Barney’s first reaction is to refuse.",
+          "links": [
+            { "label": "A ship in unspace", "hash": "#final-architecture-timeline?event=find" }
+          ]
+        },
+        {
+          "id": "signal/coffin",
+          "place": "Coffin",
+          "label": "A concealed tow",
+          "locator": "Orbit · PT88, entry into the Coffin and the tow inwards",
+          "refs": [3],
+          "note": "To bring an apparent victim of the Architects to Lung-Crow without causing panic, Idris guides the salvager and its tow inside the Coffin. Gravitics hold them in place on the way in.",
+          "links": [
+            { "label": "A concealed tow", "hash": "#final-architecture-timeline?event=coffin" }
+          ]
+        },
+        {
+          "id": "signal/orbital",
+          "place": "Lung-Crow",
+          "label": "A secret at the docks",
+          "locator": "Orbit · PT89–90, the ceremony and Factor Leng’s reception at Lung-Crow",
+          "refs": [3],
+          "note": "While Huei-Cavor watches the Hegemonic ceremony, Leng meets the salvagers at the gangplank with security. Kris challenges the idea that the find can stay secret. Leng wants to keep it quiet through the celebrations.",
+          "links": [
+            { "label": "A secret at the docks", "hash": "#final-architecture-timeline?event=orbital" }
+          ]
+        }
+      ],
+      "refs": [3]
+    },
+    {
+      "name": "After the stolen ship",
+      "note": "A packet carried by the Sark points to Tarekuma. The Dark Joan leaves Lung-Crow to get ahead of the Vulture God. The pursuit brings Idris into range of an interceptor.",
+      "stops": ["Lung-Crow", "Dark Joan", "Tarekuma", "Intercept course"],
+      "major": true,
+      "visits": [
+        {
+          "id": "signal/theft",
+          "place": "Lung-Crow",
+          "label": "A packet for Tarekuma",
+          "locator": "Orbit · PT112–118, images of the flight and the trail of the Sark",
+          "refs": [3],
+          "note": "The Vulture God leaves by force with the twisted wreck in tow. Kris and Olli question people at the docks. A quieter departure offers a clue. The Sark took on a packet for Tarekuma.",
+          "links": [
+            { "label": "A packet for Tarekuma", "hash": "#final-architecture-timeline?event=theft" }
+          ]
+        },
+        {
+          "id": "signal/joan",
+          "place": "Dark Joan",
+          "label": "A borrowed ship",
+          "locator": "Orbit · PT130–131 and PT137–138, Solace’s proposal and the Dark Joan’s departure",
+          "refs": [3],
+          "note": "Solace offers a way to reach Tarekuma ahead of the Vulture God. The Dark Joan slips out of Lung-Crow. For Idris, the tight pilot’s seat brings back his own escape in a crippled ship during the war.",
+          "links": [
+            { "label": "A borrowed ship", "hash": "#final-architecture-timeline?event=joan" }
+          ]
+        },
+        {
+          "id": "signal/tarekuma",
+          "place": "Tarekuma",
+          "label": "An offer of service",
+          "locator": "Orbit · PT139–142 and PT149–155, safehouse and Aklu’s audience. Eyes · ch. 22, Havaer’s recollection",
+          "refs": [3, 4],
+          "note": "On Tarekuma, Kris chooses Rollo and Kit to accompany her. Aklu claims the cargo. Faced with his armed attendants, Kris promises to put the offer of service to the crew. Back aboard the Dark Joan, Rollo broods.",
+          "links": [
+            { "label": "An offer of service", "hash": "#final-architecture-timeline?event=tarekuma" }
+          ]
+        },
+        {
+          "id": "signal/intercept",
+          "place": "Intercept course",
+          "label": "Closing on the Vulture",
+          "locator": "Orbit · PT166 and PT174–177, the Dark Joan approaches the stolen ship",
+          "refs": [3],
+          "note": "Idris sets the Dark Joan on a course perilously close to the Vulture God. A hundred kilometres is close in this fight. As the interceptor’s gravitic fields catch his ship, he tries matching the other vessel’s shielding.",
+          "links": [
+            { "label": "Closing on the Vulture", "hash": "#final-architecture-timeline?event=intercept" }
+          ]
+        }
+      ],
+      "refs": [3, 4]
+    },
+    {
+      "name": "Jericho from above",
+      "note": "A frigate hails the arrivals. At the elevator the crew descends into the political struggle over the planet. The sequel recalls what Idris finds at the dig.",
+      "stops": ["Jericho", "Anchortown", "Trine’s dig"],
+      "major": true,
+      "visits": [
+        {
+          "id": "signal/hail",
+          "place": "Jericho",
+          "label": "One Throughway",
+          "locator": "Orbit · PT212–213, the choice of Jericho and the frigate’s challenge",
+          "refs": [3],
+          "note": "Idris points out that Jericho has only one Throughway and that even a direct jump would be long. He triggers an emergency wake-up for Kris when a Hugh frigate hails them on arrival.",
+          "links": [
+            { "label": "One Throughway", "hash": "#final-architecture-timeline?event=hail" }
+          ]
+        },
+        {
+          "id": "signal/terminus",
+          "place": "Anchortown",
+          "label": "A crowded descent",
+          "locator": "Orbit · PT217–220, elevator terminus and the opening of chapter 17, Solace",
+          "refs": [3],
+          "note": "Beyond the docks the travellers squeeze through a warren of doors and compartments. Scientists share the car with rivals in the struggle over Jericho’s future. At the bottom, cargo crews begin unloading as soon as the car unfolds.",
+          "links": [
+            { "label": "A crowded descent", "hash": "#final-architecture-timeline?event=terminus" }
+          ]
+        },
+        {
+          "id": "signal/jericho",
+          "place": "Trine’s dig",
+          "label": "Walls within walls",
+          "locator": "Orbit · PT219–222, Anchortown and the call to the Delegate. Eyes · chs. 7–8, the dig",
+          "refs": [3, 4],
+          "note": "Trine makes contact near the elevator. At the dig on Jericho, vegetation stops at concentric walls. Here Idris first feels the interaction of Originator ruins with unspace. The crew leaves with Trine, who has spent years leading the excavations.",
+          "links": [
+            { "label": "Walls within walls", "hash": "#final-architecture-timeline?event=jericho" }
+          ]
+        }
+      ],
+      "refs": [3, 4]
     }
   ]
 }

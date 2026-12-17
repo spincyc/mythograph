@@ -42,9 +42,12 @@ test("Every trilogy visit returns to the same scene and its evidence", () => {
   assert.equal(events.recall.date, "39 years later");
   assert.ok(events.loop.t < events.pair.t && events.withdrawal.t < events.choices.t);
   assert.ok(events.arrival.t < events.arks.t && events.arks.t < events.host.t);
-  for (const key of ["temple", "nursery", "orbit", "seat", "estoc", "presence"])
-    assert.equal(events[key].certainty, "disputed");
-  for (const route of [sky.books[1].routes[0], sky.books[1].routes[3], sky.books[2].routes[1]]) {
+  for (const key of ["temple", "nursery", "orbit", "seat", "estoc", "presence"]) {
+    assert.equal(events[key].certainty, "canonical");
+    assert.ok(events[key].refs.some(i => /checked against an unofficial/.test(time.geography.sources[i])));
+    assert.match(events[key].locator,/Chapter/);
+  }
+  for (const route of [sky.books[1].routes[2], sky.books[1].routes[3]]) {
     route.stops.slice(1).forEach((to, i) => {
       assert.ok(gaps.some(p => p.from === route.stops[i] && p.to === to));
     });
@@ -64,13 +67,37 @@ test("The Gamin never reaches Roshu and 122 years is a strict lower bound", () =
   assert.equal(visits["signal/salvage"].links[0].hash, "#final-architecture-signals?item=salvage");
 });
 
-test("The laboratory is a destination while the reported sight and subsequent ascent remain disputed", () => {
+test("Orbit passages locate the recovery mission and distinguish the two freighters", () => {
+  const orbit = "https://books.google.com/books?id=k7T7DwAAQBAJ";
+  for (const [id,part] of [["seizure","PT51"],["coffin","PT88"],["theft","PT112"],["joan","PT130"],
+    ["tarekuma","PT139"],["intercept","PT166"],["hail","PT212"],["wreck","PT319"],["offer","PT423"]]) {
+    assert.ok(events[id].locator.includes(part));
+    assert.ok(events[id].refs.some(i=>time.geography.sources[i]===orbit));
+  }
+  assert.deepEqual(sky.books[0].routes.slice(5).map(r=>r.stops),[
+    ["Huei-Cavor","Oumaru","Coffin","Lung-Crow"],
+    ["Lung-Crow","Dark Joan","Tarekuma","Intercept course"],
+    ["Jericho","Anchortown","Trine’s dig"]
+  ]);
+  assert.equal(visits["signal/theft"].place,visits["signal/orbital"].place);
+  assert.ok(events.theft.t < events.joan.t && events.joan.t < events.tarekuma.t);
+  assert.ok(events.jericho.t < events.wreck.t && events.wreck.t < events.second.t);
+  assert.match(events.wreck.note,/Originator relics/);
+  assert.match(events.offer.note,/contract/);
+});
+
+test("A Temple enters unspace and a different fragment leaves the laboratory for orbit", () => {
   assert.deepEqual(sky.books[1].routes[0].stops, ["Arc Pallator", "The Temple", "Criccieth’s Hell", "In orbit"]);
   const gap = gaps.find(p => p.to === "Criccieth’s Hell");
   assert.deepEqual([gap.from, gap.mode, gap.via], ["The Temple", undefined, undefined]);
   assert.equal(visits["signal/lab"].links[0].hash, "#final-architecture-signals?item=machine");
   assert.match(marks.machine.note, /remains on Criccieth’s Hell/);
   assert.ok(events.machine.t < events.nursery.t && events.nursery.t < events.orbit.t);
+  assert.ok(sky.passages.some(p => p.from === "Arc Pallator" && p.to === "The Temple" && !p.break));
+  assert.ok(sky.passages.some(p => p.from === "Criccieth’s Hell" && p.to === "In orbit" && !p.break));
+  assert.match(events.orbit.note,/second and a half/);
+  assert.ok(events.temple.t < events.image.t && events.image.t < events.lab.t);
+  assert.match(events.call.note,/their masters/);
   assert.match(events.return.note, /half a century.*forty years.*eighty years/);
 });
 
@@ -82,7 +109,16 @@ test("The Assur appeal joins two voices and leaves two possible listeners after 
   assert.deepEqual(replies.map(m => m.to), ["listeners", "masters"]);
   assert.ok(replies.every(m => m.line === "dotted" && m.arrow === "none"));
   assert.ok(lines.every(m => m.from !== "presence" && m.to !== "presence"));
-  assert.equal(events.presence.certainty, "disputed");
+  assert.equal(events.presence.certainty, "canonical");
+  assert.match(events.presence.note, /two distinct forces/);
+  assert.ok(events.presence.t < events.bed.t && events.bed.t < events.salute.t);
+  assert.match(events.bed.note, /yet to wake/);
+  assert.match(events.salute.note, /unsure whether/);
+  assert.match(events.estoc.note, /Aklu has made/);
+  assert.match(events.tow.note, /salvage arm/);
+  assert.deepEqual(sky.books[2].routes[1].stops, ["Seat of Record","Razor’s Edge","Estoc"]);
+  assert.ok(gaps.some(p => p.from === "Seat of Record" && p.to === "Razor’s Edge"));
+  assert.ok(sky.passages.some(p => p.from === "Razor’s Edge" && p.to === "Estoc" && !p.break));
   assert.ok(events.plea.t < events.withdrawal.t && events.withdrawal.t < events.presence.t);
 });
 
@@ -98,7 +134,7 @@ require("node:test").describe("Salvation’s Child", () => {
     const reader = loadReader();
     assert.deepEqual(sequence.geography.events.filter(e => e.segment === "warning").map(e => e.id),
       ["window","warning","report","reveal","order","brace","question","sound","again"]);
-    for (const key of ["warning","report","reveal","order","question","again"]) {
+    for (const key of ["window","warning","report","reveal","order","brace","question","sound","again"]) {
       assert.equal(claims[key].locator, moments[key].locator);
       assert.equal(claims[key].note, moments[key].note);
       checkRoute(reader, board, "#final-architecture-child?item="+key, key);
@@ -113,13 +149,33 @@ require("node:test").describe("Salvation’s Child", () => {
     checkRoute(reader, sequence, "#final-architecture-child-timeline?event=warning", "warning");
   });
 
+  test("the novels keep their own clock, competing ship names and a separate exit for the Architect", () => {
+    assert.equal(moments.titan.certainty,"disputed");
+    assert.match(moments.titan.note,/year 7.*fifteen/);
+    assert.equal(moments.transport.certainty,"disputed");
+    assert.match(moments.transport.note,/Samark.*Monumento/);
+    assert.equal(moments.transport.refs.filter(i => /checked against an unofficial/.test(sequence.geography.sources[i])).length,2);
+    assert.match(moments.turn.note,/belongs to the Architect/);
+    assert.ok(flight.passages.some(p => p.from === "Bridge" && p.to === "System exit" && p.break));
+    assert.ok(!flight.passages.some(p => p.from === "Ascent" || p.from === "Away from the glass"));
+    assert.ok(moments.heard.t < moments.turn.t && moments.turn.t < moments.last.t && moments.last.t < moments.hand.t);
+    for (const key of ["closeup","impact","scale","reach","distance"]) {
+      assert.ok(claims[key].refs.some(i => board.geography.sources[i].includes("interview-with-adrian-tchaikovsky")));
+      checkRoute(loadReader(),board,"#final-architecture-child?item="+key,key);
+    }
+  });
+
   test("the opening counts back from the alarm and never sends a ship from Mars to Titan", () => {
     assert.deepEqual(lintCanon({worlds:volumes, chapters:{}, comparisons:{atlases:[]}, tours:{tours:[]}}), []);
     assert.deepEqual(flight.books[0].routes.map(r => r.stops),
       [["Earth","Solar colonies"],["Solar colonies","Nearer stars"],
        ["Quarters","Corridor","Street","Launch pad","Ladder","Ayou hold","Port control"],
        ["Bar","Interview","Classroom","Rail"],["Concourse","Hermes","Boarding","Cabin","Ascent"],
-       ["Window","Deck","In Marta’s arms","Away from the glass"]]);
+       ["Window","Deck","In Marta’s arms","Away from the glass"],
+       ["Probes","Castigar","Second Dawn","Berlenhof","Outposts"],
+       ["Clerk’s World","Convoys","Evacuees"],["Amraji","Ark","Liftoff","Gamin"],
+       ["Samark","Forthbridge","Pods","Bridge","System exit"],["Museum","Square","Idris","Xavi","Dinner"],
+       ["Survey ship","Mass shadow","Unspace"]]);
     assert.ok(flight.passages.some(p => p.from === "Ayou hold" && p.to === "Port control" && p.break));
     assert.match(moments.control.locator, /Page 11/);
     assert.match(moments.control.note, /before launch/);
@@ -135,7 +191,7 @@ require("node:test").describe("Salvation’s Child", () => {
     assert.equal(moments.worlds.date, "35 years earlier");
     assert.equal(moments.worlds.name, "Mars and Titan");
     assert.ok(moments.siren.t < moments.waking.t && moments.waking.t < moments.loss.t);
-    assert.deepEqual(sequence.geography.scale.segments.map(s=>!!s.breakAfter), [true,true,false]);
+    assert.deepEqual(sequence.geography.scale.segments.map(s=>!!s.breakAfter), [true,true,true,true,false]);
     assert.match(sequence.geography.chronology.uncertainty, /no date for Xavi/);
     for (const c of [...sequence.geography.events, ...sequence.geography.links]) {
       assert.ok(c.locator && c.refs.length && c.note);

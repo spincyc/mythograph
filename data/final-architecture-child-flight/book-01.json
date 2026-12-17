@@ -1,6 +1,6 @@
 {
   "title": "Salvation’s Child",
-  "limits": "The two curves at the top trace whole populations during the first war. The oval holds Mars and Titan together. Below, read three excerpts at separate scales. Follow the woman to the Ayou, the family to work with the Castigar, then the rescue at the window. The gaps between excerpts hide entire journeys. No star, landing after takeoff or destination after the blast is supplied.",
+  "limits": "The two curves at the top trace whole populations during the first war. The oval holds Mars and Titan together. Below, read three excerpts at separate scales. Follow the woman to the Ayou, the family to work with the Castigar, then the rescue at the window. The excerpts omit the Ayou’s launch, the landing after page 40 and the aftermath of the blast. The two lower rows compare named voyages in the novels, which Tchaikovsky identifies as the starting point for Xavi’s story. They use a separate clock and leave those gaps open.",
   "sources": [
     "https://downthetubes.net/in-review-salvations-child-by-adrian-tchaikovsky/",
     "https://www.polygon.com/salvations-child-preview-final-architecture-prequel/",
@@ -8,7 +8,12 @@
     "https://dragoncache.blogspot.com/2026/05/salvations-child-preview.html",
     "https://geekvibesnation.com/salvations-child-character-designs-mike-collins-adrian-tchaikovsky/",
     "https://www.cosmiclighthouse.co.uk/our-books/",
-    "https://adriantchaikovsky.com/the-final-architects-shards-of-earth-eyes-of-the-voice-by-adrian-tchaikovsky.html"
+    "https://adriantchaikovsky.com/the-final-architects-shards-of-earth-eyes-of-the-voice-by-adrian-tchaikovsky.html",
+    "https://downthetubes.net/creating-comics-an-interview-with-adrian-tchaikovsky/",
+    "Adrian Tchaikovsky, Eyes of the Void, translated by Julián Díez as La mirada del vacío (Alamut, 2023); checked against an unofficial Spanish transcription.",
+    "Adrian Tchaikovsky, Lords of Uncreation, translated by Habony Gábor as A nemtér urai (Fumax, 2024); checked against an unofficial Hungarian transcription.",
+    "https://bingebooks.com/book/shards-of-earth",
+    "https://books.google.com/books?id=k7T7DwAAQBAJ"
   ],
   "routes": [
     {
@@ -287,8 +292,8 @@
           "place": "Window",
           "label": "At the window",
           "locator": "Page 59 · panel 1",
-          "note": "The girl calls to her mother with her hand against the window. Beyond the glass the reader can see stars.",
-          "refs": [3],
+          "note": "The girl calls to her mother with her hand against the window. Beyond the glass the reader can see stars. In Collins’s unlettered drawing a second hand reaches for her from behind. Only the balloon tells us whom she calls.",
+          "refs": [3, 7],
           "links": [
             { "label": "At the window", "hash": "#final-architecture-child-timeline?event=window" }
           ]
@@ -327,7 +332,336 @@
           ]
         }
       ],
-      "refs": [3]
+      "refs": [3, 7]
+    },
+    {
+      "name": "Castigar crossings",
+      "note": "Page 40 looks back to the first journeys between stars. The novels tell how a survey from Earth leads to a passenger trade. Breaks mark successive settlements, each with its own voyage.",
+      "stops": ["Probes", "Castigar", "Second Dawn", "Berlenhof", "Outposts"],
+      "major": true,
+      "visits": [
+        {
+          "id": "flight/probe",
+          "place": "Probes",
+          "label": "A probe",
+          "locator": "Eyes and Lords · chronologies, 107 Before, probes",
+          "note": "A survey from Earth draws an alien ship’s attention to humanity. The machines have already reached neighbouring systems. The people who sent them will need help to make the crossing that the caption on page 40 remembers.",
+          "refs": [8, 9, 2],
+          "links": [
+            { "label": "A probe", "hash": "#final-architecture-child-timeline?event=probe" }
+          ]
+        },
+        {
+          "id": "flight/compact",
+          "place": "Castigar",
+          "label": "Passage for settlers",
+          "locator": "Eyes and Lords · chronologies, 107 Before, first contact",
+          "note": "The Castigar have planted little trading posts on world after world. They can offer passage to habitable planets they know. Humans have to learn what unspace is and how the Throughways cross it. Long before the Samark takes refugees, Castigar ships carry settlers.",
+          "refs": [8, 9],
+          "links": [
+            { "label": "Passage for settlers", "hash": "#final-architecture-child-timeline?event=compact" }
+          ]
+        },
+        {
+          "id": "flight/dawn",
+          "place": "Second Dawn",
+          "label": "First colony",
+          "locator": "Eyes and Lords · chronologies, 91 Before, Second Dawn",
+          "note": "Second Dawn proves a hard place for human settlers. Where the Castigar see a pleasant environment, the new arrivals face a dense web of fungus-like life. Sixteen years separate this first interstellar colony from the encounter with the probes.",
+          "refs": [8, 9],
+          "links": [
+            { "label": "First colony", "hash": "#final-architecture-child-timeline?event=dawn" }
+          ]
+        },
+        {
+          "id": "flight/ocean",
+          "place": "Berlenhof",
+          "label": "Ocean world",
+          "locator": "Eyes and Lords · chronologies, 90 Before, Berlenhof",
+          "note": "Humans establish another offworld settlement on warm Berlenhof. Ocean covers nine tenths of it. Here the new arrivals prosper, with wealth gathering in the hands of a few families and firms. Years later this world will have two reasons to remember Xavi.",
+          "refs": [8, 9],
+          "links": [
+            { "label": "Ocean world", "hash": "#final-architecture-child-timeline?event=ocean" }
+          ]
+        },
+        {
+          "id": "flight/drive",
+          "place": "Outposts",
+          "label": "A human drive",
+          "locator": "Eyes and Lords · chronologies, 75 and 72 Before, industrial colonies and the first ship",
+          "note": "The Castigar ferry people to smaller colonies, many of them industrial. Demand for transport outstrips what that arrangement can sustain. Scientists from both species help to put a gravitational drive on a human ship. The first sails in 72 Before.",
+          "refs": [8, 9],
+          "links": [
+            { "label": "A human drive", "hash": "#final-architecture-child-timeline?event=drive" }
+          ]
+        }
+      ],
+      "refs": [8, 9, 2]
+    },
+    {
+      "name": "Why Marta expects Hanni",
+      "note": "A near disaster at first contact precedes a trade in supplies and passage off threatened colonies. These are services of the same people, with no itinerary for a particular ship.",
+      "stops": ["Clerk’s World", "Convoys", "Evacuees"],
+      "major": true,
+      "visits": [
+        {
+          "id": "flight/scouts",
+          "place": "Clerk’s World",
+          "label": "A hostile reception",
+          "locator": "Eyes and Lords · chronologies, 43 After, approach to Clerk’s World",
+          "note": "The Hanni almost lose their first visitors to a hostile response near a human colony. The ship that survives that encounter gives Marta’s expectation on page 38 a history. She knows the Hanni as people who might come to the aid of a colony.",
+          "refs": [8, 9, 2],
+          "links": [
+            { "label": "A hostile reception", "hash": "#final-architecture-child-timeline?event=scouts" }
+          ]
+        },
+        {
+          "id": "flight/supply",
+          "place": "Convoys",
+          "label": "Paid convoys",
+          "locator": "Eyes and Lords · chronologies, 43 After, subsequent supply traffic",
+          "note": "After contact at Clerk’s World, Hanni ships begin to bring stores to human colonies. The service is intermittent and the carriers expect payment. Years into a war of sudden flight the colonies need supply ships even between alarms.",
+          "refs": [8, 9],
+          "links": [
+            { "label": "Paid convoys", "hash": "#final-architecture-child-timeline?event=supply" }
+          ]
+        },
+        {
+          "id": "flight/ferries",
+          "place": "Evacuees",
+          "label": "Passengers on the way out",
+          "locator": "Eyes and Lords · chronologies, 43 After, evacuation traffic",
+          "note": "The Hanni also take people off threatened worlds. The record leaves the passengers’ destinations open. The arrangement helps explain why Marta thinks she knows who her new employers are before she gets to see a Castigar captain.",
+          "refs": [8, 9, 2],
+          "links": [
+            { "label": "Passengers on the way out", "hash": "#final-architecture-child-timeline?event=ferries" }
+          ]
+        }
+      ],
+      "refs": [8, 9, 2]
+    },
+    {
+      "name": "The evacuation of Amraji",
+      "note": "A joint human and Castigar colony becomes the scene of a costly rescue. The fleet engages an Architect while passenger ships scatter. One freighter can be followed only as far as its departure.",
+      "stops": ["Amraji", "Ark", "Liftoff", "Gamin"],
+      "major": true,
+      "visits": [
+        {
+          "id": "flight/ark",
+          "place": "Amraji",
+          "label": "An ark arrives",
+          "locator": "Eyes and Lords · chronologies, 51 After, the forces already present",
+          "note": "The human and Castigar colony is full of displaced people. A Naeromathi ark has drawn a great force of human ships to Amraji. The two sides have been fighting for years over the stripping of worlds for materials. Another enemy is about to arrive.",
+          "refs": [8, 9],
+          "links": [
+            { "label": "An ark arrives", "hash": "#final-architecture-child-timeline?event=ark" }
+          ]
+        },
+        {
+          "id": "flight/defence",
+          "place": "Ark",
+          "label": "Time bought in battle",
+          "locator": "Eyes and Lords · chronologies, 51 After, attack and joint defence",
+          "note": "An Architect appears. Partheni, Hivers and colonial ships attack together to give the refugees time to launch. The Naeromathi join the defenders. This battle offers an example of the work remembered on page 36. The panel itself leaves its battlefield unnamed.",
+          "refs": [8, 9, 2],
+          "links": [
+            { "label": "Time bought in battle", "hash": "#final-architecture-child-timeline?event=defence" }
+          ]
+        },
+        {
+          "id": "flight/half",
+          "place": "Liftoff",
+          "label": "Half get away",
+          "locator": "Eyes and Lords · chronologies, 51 After, losses and the peace of Amraji",
+          "note": "The effort gets half the population off the planet. The ark is among the many ships lost in the defence. Nobody signs a treaty, yet encounters between Naeromathi and humans turn violent far less often after this battle.",
+          "refs": [8, 9],
+          "links": [
+            { "label": "Half get away", "hash": "#final-architecture-child-timeline?event=half" }
+          ]
+        },
+        {
+          "id": "flight/gamin",
+          "place": "Gamin",
+          "label": "The ship missing at Roshu",
+          "locator": "Shards of Earth · chapter 2, Idris on the Gamin’s passengers",
+          "note": "One flight out of Amraji carries over seven hundred people. They never reach Roshu. Idris knows the Gamin as a wreck the Cartography Corps will take more than seventy years to find. Counting departures alone would make the evacuation look too successful.",
+          "refs": [10],
+          "links": [
+            { "label": "The ship missing at Roshu", "hash": "#final-architecture-child-timeline?event=gamin" }
+          ]
+        }
+      ],
+      "refs": [8, 9, 2, 10]
+    },
+    {
+      "name": "Xavienne at Forthbridge",
+      "note": "The ship arrives and a child hears a thought. The view moves aboard to follow her, then outside to follow the Architect away. This is the encounter dated in the novels. The comic’s page 59 gives no port.",
+      "stops": ["Samark", "Forthbridge", "Pods", "Bridge", "System exit"],
+      "major": true,
+      "visits": [
+        {
+          "id": "flight/transport",
+          "place": "Samark",
+          "label": "Which refugee ship?",
+          "locator": "Shards · PT53 and PT434, Eyes and Lords · chronologies, 68 After, comic p. 39",
+          "note": "The English Shards and Hungarian Lords call the transport Samark, as Hermes does on page 39. The Spanish Eyes reads Monumento. No version names the landing site of the little craft that rises on page 40.",
+          "refs": [11, 8, 9, 2],
+          "links": [
+            { "label": "Which refugee ship?", "hash": "#final-architecture-child-timeline?event=transport" }
+          ]
+        },
+        {
+          "id": "flight/port",
+          "place": "Forthbridge",
+          "label": "A double arrival",
+          "locator": "Shards · PT53 and PT434, Eyes and Lords · chronologies, 68 After",
+          "note": "The Samark emerges from unspace on its way to Forthbridge Port. An Architect bears down on the ship, packed with displaced people. The later chronologies put both arrivals at the same moment.",
+          "refs": [11, 8, 9],
+          "links": [
+            { "label": "A double arrival", "hash": "#final-architecture-child-timeline?event=port" }
+          ]
+        },
+        {
+          "id": "flight/boats",
+          "place": "Pods",
+          "label": "Too few escape pods",
+          "locator": "Shards · PT53, the Samark’s shuttles and the damage to the hull",
+          "note": "The crew start loading refugees into shuttles and escape pods. There are far too few places. The Architect has already begun to warp the hull when the process stops. Something aboard has interrupted the attack.",
+          "refs": [11],
+          "links": [
+            { "label": "Too few escape pods", "hash": "#final-architecture-child-timeline?event=boats" }
+          ]
+        },
+        {
+          "id": "flight/heard",
+          "place": "Bridge",
+          "label": "What Xavi hears",
+          "locator": "Shards · PT53, the bridge, and PT434, Xavienne’s testimony. Eyes and Lords · 68 After",
+          "note": "On the bridge a girl holds her head, bleeding from the nose. Fifteen-year-old Xavienne says she can hear the Architect’s thoughts. On page 61 of the comic the crew have a question about her warning, and no explanation.",
+          "refs": [11, 8, 9, 3],
+          "links": [
+            { "label": "What Xavi hears", "hash": "#final-architecture-child-timeline?event=heard" }
+          ]
+        },
+        {
+          "id": "flight/turn",
+          "place": "System exit",
+          "label": "An answer in motion",
+          "locator": "Shards · PT53 and PT434, Eyes and Lords · chronologies, 68 After, the withdrawal",
+          "note": "Xavienne asks the Architect to go. It leaves the system, and an endangered port survives. The departure is the only answer recorded. The track out of the system belongs to the Architect. The refugee ship’s next port remains unknown.",
+          "refs": [11, 8, 9],
+          "links": [
+            { "label": "An answer in motion", "hash": "#final-architecture-child-timeline?event=turn" }
+          ]
+        }
+      ],
+      "refs": [11, 8, 9, 2, 3]
+    },
+    {
+      "name": "Kris remembers two Intermediaries",
+      "note": "The last chapter of Lords brings the crew back together. Kris visits her old ship in orbit before she crosses the square with her friends to see what Berlenhof has made of Idris and Xavienne.",
+      "stops": ["Museum", "Square", "Idris", "Xavi", "Dinner"],
+      "major": true,
+      "visits": [
+        {
+          "id": "flight/spindle",
+          "place": "Museum",
+          "label": "The museum in orbit",
+          "locator": "Lords · ch. 34, Kris recalls the visit before the reunion",
+          "note": "Before meeting the others on Berlenhof, Kris visits the space museum on the Brandt Spindle. Olli has given the Vulture God to the Hugh. Among far grander exhibits the old salvager has a place where visitors can learn what its crew did.",
+          "refs": [9],
+          "links": [
+            { "label": "The museum in orbit", "hash": "#final-architecture-child-timeline?event=spindle" }
+          ]
+        },
+        {
+          "id": "flight/plaza",
+          "place": "Square",
+          "label": "A late reunion",
+          "locator": "Lords · ch. 34, Kris in Metro Gotumandi and the drinks before the walk",
+          "note": "Only Kris and Kittering made it to the dedication. A year later more friends can join them on the square in Metro Gotumandi. They have drinks within walking distance of the doorway where the Hugh now commemorates two Intermediaries.",
+          "refs": [9],
+          "links": [
+            { "label": "A late reunion", "hash": "#final-architecture-child-timeline?event=plaza" }
+          ]
+        },
+        {
+          "id": "flight/bronze",
+          "place": "Idris",
+          "label": "The newer statue",
+          "locator": "Lords · ch. 34, Kris and Andecka cross to the council building",
+          "note": "Kris recognises the ears and scarcely anything else in the hero’s pose given to Idris. Toys and portraits lie among the flowers at his feet. Andecka goes forward, kneels and touches the metal. The older figure across the doorway is next.",
+          "refs": [9],
+          "links": [
+            { "label": "The newer statue", "hash": "#final-architecture-child-timeline?event=bronze" }
+          ]
+        },
+        {
+          "id": "flight/hand",
+          "place": "Xavi",
+          "label": "Xavienne’s outstretched hand",
+          "locator": "Lords · ch. 34, the move from the centre and Andecka’s second gesture",
+          "note": "Xavi reaches out to save Forthbridge Port, forever a girl. Her statue has moved from the central plinth to one side of the door. Andecka kneels here too. She says it brings luck. Kris suspects there is more to it.",
+          "refs": [9],
+          "links": [
+            { "label": "Xavienne’s outstretched hand", "hash": "#final-architecture-child-timeline?event=hand" }
+          ]
+        },
+        {
+          "id": "flight/table",
+          "place": "Dinner",
+          "label": "Dinner after the statues",
+          "locator": "Lords · ch. 34, Kris listens to the stories at dinner",
+          "note": "At a restaurant Kris has wanted to try, the conversation turns to old stories. She thought the crew would stay together. Idris is missing and Olli has new work. The people who have just visited the statues will scatter again.",
+          "refs": [9],
+          "links": [
+            { "label": "Dinner after the statues", "hash": "#final-architecture-child-timeline?event=table" }
+          ]
+        }
+      ],
+      "refs": [9]
+    },
+    {
+      "name": "After the two statues",
+      "note": "Andecka leaves dinner, boards a survey ship and finds that contact in the deep has changed again. The reunion links the history of Xavi to what another Intermediary can hear on a journey between stars.",
+      "stops": ["Survey ship", "Mass shadow", "Unspace"],
+      "major": true,
+      "visits": [
+        {
+          "id": "flight/survey",
+          "place": "Survey ship",
+          "label": "Aboard again",
+          "locator": "Lords · ch. 34, Andecka returns to her Cartography Corps ship",
+          "note": "Andecka goes straight back aboard after the reunion. The small crew includes a geologist and a xenobiologist. Until she has taken them out to their field of work, even the captain is cargo from the Intermediary’s point of view.",
+          "refs": [9],
+          "links": [
+            { "label": "Aboard again", "hash": "#final-architecture-child-timeline?event=survey" }
+          ]
+        },
+        {
+          "id": "flight/shadow",
+          "place": "Mass shadow",
+          "label": "Beyond the mass shadow",
+          "locator": "Lords · ch. 34, departure from Berlenhof, after the checks",
+          "note": "Andecka could take to a suspension bed for the easy stretches along the Throughways. Instead she stays awake. Once outside Berlenhof’s mass shadow, with the others asleep, she takes the ship down without the slightest ripple of gravity.",
+          "refs": [9],
+          "links": [
+            { "label": "Beyond the mass shadow", "hash": "#final-architecture-child-timeline?event=shadow" }
+          ]
+        },
+        {
+          "id": "flight/answering",
+          "place": "Unspace",
+          "label": "Voices in the deep",
+          "locator": "Lords · ch. 34, Andecka’s final passage and salute",
+          "note": "The warning she feels in unspace now comes with an assurance of kinship. Through the Presence she can hear other Intermediaries and make herself heard in turn. After kneeling before two statues she salutes Idris here, in the medium Xavi first learnt to cross.",
+          "refs": [9],
+          "links": [
+            { "label": "Voices in the deep", "hash": "#final-architecture-child-timeline?event=answering" }
+          ]
+        }
+      ],
+      "refs": [9]
     }
   ]
 }

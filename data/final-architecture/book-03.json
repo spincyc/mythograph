@@ -1,9 +1,9 @@
 {
   "title": "Lords of Uncreation",
-  "limits": "The excerpts cover Assur and Kris’s approach to Estoc. The Razor’s Edge and the closing encounter still need checking in the novel. The publisher identifies a deeper power without resolving the role of the Presence.",
+  "limits": "Compare the English openings at Assur and Estoc with the Hungarian account. Andecka cannot tell who should hear the first plea. In the last chapter she can hear her peers but still cannot explain exactly what Idris has become.",
   "sources": [
     "https://www.scifinow.co.uk/wp-content/uploads/2022/12/Lords-Of-Uncreation-Chapter-One-SciFiNow.pdf",
-    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/lords-of-uncreation/9781529052008",
+    "Adrian Tchaikovsky, Lords of Uncreation, translated by Habony Gábor as A nemtér urai (Fumax, 2024); checked against an unofficial Hungarian transcription.",
     "https://bingebooks.com/book/lords-of-uncreation"
   ],
   "routes": [
@@ -73,30 +73,41 @@
     },
     {
       "name": "Olli’s return",
-      "note": "Does Olli bring the Razor’s Edge back to Estoc? The gap keeps the question separate from Kris’s approach.",
-      "stops": ["Seat of Record", "Estoc"],
+      "note": "The salvager carries an Essiel weapon back through unspace. Aklu’s bait brings the Architects to Estoc while Olli races to rejoin the Eye.",
+      "stops": ["Seat of Record", "Razor’s Edge", "Estoc"],
       "major": true,
       "visits": [
         {
           "id": "signal/seat",
           "place": "Seat of Record",
-          "label": "Aklu’s petition?",
-          "locator": "Lords of Uncreation · Check Olli and Aklu at the Seat of Record",
+          "label": "An Essiel petition",
+          "locator": "Chapters 10, 12 and 14 · the Seat of Record and the audience above the shaft",
           "refs": [1],
-          "note": "The publisher describes a struggle to turn a discovery into a weapon. Does Aklu ask for such a weapon at the Seat of Record? Is the answer a vessel called the Razor’s Edge?",
+          "note": "Olli sees Aklu crawl to the shaft and address the Essiel overhead. His attendant will translate only the gist. Aklu seeks the power to punish an affront.",
           "links": [
-            { "label": "Aklu’s petition?", "hash": "#final-architecture-timeline?event=seat" }
+            { "label": "An Essiel petition", "hash": "#final-architecture-timeline?event=seat" }
+          ]
+        },
+        {
+          "id": "signal/tow",
+          "place": "Razor’s Edge",
+          "label": "A ship in the claw",
+          "locator": "Chapter 14 · Olli names the disc and brings it out of unspace",
+          "refs": [1],
+          "note": "Olli calls the small nameless disc the Razor’s Edge. Aklu and his attendant fit inside. The Vulture God grips the disc with its salvage arm and carries it through unspace to Estoc.",
+          "links": [
+            { "label": "A ship in the claw", "hash": "#final-architecture-timeline?event=tow" }
           ]
         },
         {
           "id": "signal/estoc",
           "place": "Estoc",
-          "label": "A false population?",
-          "locator": "Lords of Uncreation · Check Olli’s diversion at Estoc",
-          "refs": [2, 1],
-          "note": "Kris’s approach fixes the location of the yards. Does Olli later simulate a population in unspace to draw the Architects there?",
+          "label": "Aklu’s bait",
+          "locator": "Chapter 17 · the Vulture God approaches the Eye and Idris explains the lure to Kris",
+          "refs": [1, 2],
+          "note": "Idris recognises what Aklu has made in unspace, the impression of a vast concentration of minds. The Architects respond to it. Olli is racing the Vulture God back to the Eye as Idris prepares to flee.",
           "links": [
-            { "label": "A false population?", "hash": "#final-architecture-timeline?event=estoc" }
+            { "label": "Aklu’s bait", "hash": "#final-architecture-timeline?event=estoc" }
           ]
         }
       ],

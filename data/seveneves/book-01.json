@@ -2,44 +2,766 @@
   "title": "Seveneves",
   "sources": [
     "https://nealstephenson.com/news/2015/04/13/seveneves-excerpt/",
-    "https://en.wikipedia.org/wiki/Seveneves",
+    "Neal Stephenson, Seveneves (2015) · Part Two, Endurance and Cleft · perigee burns, the Swarm’s return, council and Dinah’s ultimatum",
     "https://necromancyneverpays.wordpress.com/2016/02/29/seveneves/",
-    "https://www.supersummary.com/seveneves/part-3-epilogue-summary/"
+    "https://makingsciencepublic.com/2019/12/04/the-power-of-plasticity-epigenetics-in-science-fiction/",
+    "https://nicdevera.wordpress.com/2021/01/04/notes-on-seveneves-by-neal-stephenson/",
+    "Neal Stephenson, Seveneves (2015) · Part Three · the coastal pass, Einstein’s correction to Sonar Taxlaw’s list, her Three Deluges, the signal rock, battle above the cove and Cal’s portrait",
+    "Neal Stephenson, Seveneves (2015) · Part One, Scouts and Pioneers and Prospectors · Izzy’s expansion, the Crater Lake announcement and Probst’s departure",
+    "Neal Stephenson, Seveneves (2015) · Part Two, Day 700, White Sky and Hard Rain · Space Troll, Eight Ball, last messages and the X-37",
+    "Neal Stephenson, Seveneves (2015) · Part Two, Ymir · the L1 gate, New Caird expedition, White Arklet, Shipyard and Julia’s communiqué",
+    "Neal Stephenson, Seveneves (2015) · Part Three, Five Thousand Years Later · the glider, bolo and whip, arrival at the Q, Ariane’s questions",
+    "Neal Stephenson, Seveneves (2015) · Part Three · Doc on the Great Chain, tether elevator, Cradle bridge, the Great Game and the Seven’s meeting",
+    "Neal Stephenson, Seveneves (2015) · Part Three · Cayambe launch, Magdalena, the voyage of Ark Madiba, Antimer and Qayaq airfield",
+    "Neal Stephenson, Seveneves (2015) · Part Three · Einstein’s truck, Digger camp, Thor extraction, Donno’s parley and the arrival of Red",
+    "Neal Stephenson, Seveneves (2015) · Epilogue · Ark Darwin, the seventeen photographs and the conversation about a Nine"
   ],
-  "limits": "The opening supplies the broken Moon and the call. The plot summary gives the three-year transfer, the quoted council passage the count, and the chapter guide the contacts on Earth. Positions, sizes and curves are schematic. The mining and maritime communities appear here by their later names.",
+  "limits": "The two Earths show different eras. The orbits, enlarged interiors and routes across New Earth are diagrams. The same mark may be visited on separate circuits. The Thor’s destination and Red Hope’s fate remain uncertain. The seven initial fragments precede the collisions that produce Cleft. Beyond the author’s excerpt, scenes were checked against an unofficial English transcription of uncertain edition. Page numbers follow the quoted extracts.",
   "routes": [
     {
       "name": "Endurance",
       "time": "Part Two · three years",
-      "major": true,
       "tint": "#ad4534",
-      "stops": ["Izzy", "Cleft"],
+      "major": true,
+      "stops": ["Izzy", "First burn", "High ellipse", "Last perigee", "Reunion", "Cloud edge", "Cleft"],
       "visits": [
         {
           "id": "endurance/departure",
           "place": "Izzy",
           "label": "Earth orbit",
-          "locator": "Part One · The Seven Sisters · receiver and Banana meeting, Part Two · departure",
-          "note": "Dinah recognises her father’s call. Izzy is 260 miles up and 2,000 miles south of Rufus. Later the station leaves as Endurance with the remaining Ark contingent. The Diggers descend from Rufus’s mining community.",
-          "refs": [0, 1, 3],
+          "locator": "Part One · The Seven Sisters · receiver, then Part Two · Endurance · the new mountain",
+          "note": "Dinah recognises her father’s call. Izzy is 260 miles up and 2,000 miles south of Rufus. By the time the crew renames the ship, they have joined what remains of Izzy to the hollow ice brought in by Ymir.",
+          "refs": [0, 1, 8],
           "links": [
             { "label": "Rufus calls", "hash": "#seveneves-timeline?event=signal" }
           ]
         },
         {
+          "id": "endurance/push",
+          "place": "First burn",
+          "label": "Four metres per second",
+          "locator": "Part Two · Endurance · half an hour after the naming",
+          "note": "Arklet engines acting together give the ship a small first push at perigee. Further firings here extend the opposite end of the orbit. Each also consumes ice that need no longer be accelerated.",
+          "refs": [1]
+        },
+        {
+          "id": "endurance/reach",
+          "place": "High ellipse",
+          "label": "A long way back",
+          "locator": "Part Two · Endurance · Doob watches the changing figures at apogee",
+          "note": "The ship turns far from home, with roughly ten days until the next apogee. At this distance a small correction can make a great difference to where the station will pass Earth. Bo has news from the Swarm.",
+          "refs": [1]
+        },
+        {
+          "id": "endurance/last-look",
+          "place": "Last perigee",
+          "label": "One more view",
+          "locator": "Part Two · Endurance · Dinah and Ivy in the Kupol",
+          "note": "The friends take time out to watch through the water shielding as the planet begins to recede for good. Dinah can still recall the last words Rufus sent before the mine was sealed.",
+          "refs": [1],
+          "links": [
+            { "label": "Signing off", "hash": "#seveneves-timeline?event=farewell" }
+          ]
+        },
+        {
+          "id": "endurance/impact",
+          "place": "Reunion",
+          "label": "A hard docking",
+          "locator": "Part Two · Endurance · the heptad arrives early",
+          "note": "Aïda has spent the water she could spare to arrive earlier. The last braking manoeuvre brings the Swarm’s surviving craft against Endurance with a jolt. When the networks join, years of undelivered messages arrive.",
+          "refs": [1]
+        },
+        {
+          "id": "endurance/burn",
+          "place": "Cloud edge",
+          "label": "The cost of matching speeds",
+          "locator": "Part Two · Endurance · entry into the main cloud and the big burn",
+          "note": "The station must accelerate along the stream of lunar wreckage or meet the rocks at catastrophic relative speed. The burn lasts most of an hour. Even after it ends Ivy still has to fly the ship between obstacles.",
+          "refs": [1]
+        },
+        {
           "id": "endurance/refuge",
           "place": "Cleft",
           "label": "Eight at council",
-          "locator": "Part Two · Endurance reaches the Cleft · pp. 548–549",
-          "note": "The station reaches a fissure in the Moon’s exposed core. Luisa takes part in the meeting. The council gets its name from the seven women who might bear children. All eight have survived.",
+          "locator": "Part Two · Endurance · Ivy enters the cleft · Part Two · Cleft · Council of the Seven Eves, pp. 548–549",
+          "note": "Ivy sets the ship down on the floor of the canyon in a fragment of the lunar core. Luisa takes part in the meeting. The council gets its name from the seven women who might bear children. All eight have survived.",
           "refs": [1, 2],
           "links": [
             { "label": "Luisa’s seat", "hash": "#seveneves-council?item=luisa" }
           ]
         }
       ],
-      "refs": [0, 1, 2, 3],
-      "note": "Part Two · The surviving Ark contingent leaves Earth orbit with the renamed station. The plot summary gives the crossing three years. Rufus remains on Earth."
+      "refs": [0, 1, 8, 2],
+      "note": "The station keeps passing Earth while the far end of its orbit inches out to lunar distance. Its last circuit takes the crew back within sight of Earth before Ivy can commit them to the debris cloud."
+    },
+    {
+      "name": "Dinah and Ivy",
+      "time": "Part One · four hours after Zero",
+      "tint": "#357666",
+      "major": true,
+      "stops": ["Amalthea", "Banana", "Ivy’s office"],
+      "visits": [
+        {
+          "id": "dinah/shop",
+          "place": "Amalthea",
+          "label": "A sound from home",
+          "locator": "Part One · The Seven Sisters · speakers and the asteroid robots",
+          "note": "Dinah works in the forward module looking out at Amalthea. The speakers tied to a conduit let her hear her father while she watches the machines. They are working on a rock already hauled in from an orbit around the Sun.",
+          "refs": [0]
+        },
+        {
+          "id": "dinah/crew",
+          "place": "Banana",
+          "label": "Entering the spin",
+          "locator": "Part One · The Seven Sisters · Konrad’s explanation in the Banana",
+          "note": "The longest uninterrupted stretch of the rotating torus can hold all twelve of the crew at once. Dinah glides in to hear Konrad proposing an explanation for the breakup. Gravity here is only a tenth of what she would feel at home.",
+          "refs": [0]
+        },
+        {
+          "id": "dinah/shorthand",
+          "place": "Ivy’s office",
+          "label": "The private code",
+          "locator": "Part One · The Seven Sisters · tequila in Ivy’s office",
+          "note": "In the little office the commander’s reserve gives way. The two women speak in a version of Rufus’s radio code abbreviated even further for private use. Here in the torus they can drink from ordinary cups.",
+          "refs": [0],
+          "links": [
+            { "label": "Ivy’s seat", "hash": "#seveneves-council?item=ivy" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "note": "Enlarged detail of Izzy. Walk the length of the station from the engineering end to the command end. Only the dashed signal from Alaska crosses the space between the ground and the ship."
+    },
+    {
+      "name": "Probst and the comet",
+      "time": "Parts One and Two · out through L1 and back",
+      "tint": "#376d93",
+      "major": true,
+      "stops": ["Izzy", "Equatorial orbit", "L1", "Grigg–Skjellerup", "L1", "Ymir"],
+      "visits": [
+        {
+          "id": "ymir/drop-top",
+          "place": "Izzy",
+          "label": "Leaving the station",
+          "locator": "Part One · Pioneers and Prospectors · Sean and Larz leave on A+0.82",
+          "note": "Sean Probst has recruited help from Dinah to prepare the ice robots. When he and Larz take the Drop Top away from Izzy, the problem is to change orbital plane and join the hardware already circling over the equator.",
+          "refs": [6]
+        },
+        {
+          "id": "ymir/photo",
+          "place": "Equatorial orbit",
+          "label": "A concealed payload",
+          "locator": "Part One · Pioneers and Prospectors · Canaveral, Kourou and Konrad’s photograph",
+          "note": "The two heavy lifts have met above the equator. Konrad gets a picture of the outbound Ymir after its fairing is gone. The conspicuous separation between crew and machinery tells him something about the source of power.",
+          "refs": [6]
+        },
+        {
+          "id": "ymir/gate",
+          "place": "L1",
+          "label": "Out of Earth orbit",
+          "locator": "Part One · Pioneers and Prospectors · loss of contact, then Part Two · Ymir · inventory of velocity changes",
+          "note": "Communication fails after the ship crosses lunar distance. Near the Sun in Earth’s sky it also disappears from observation. The later account places the crucial change of plane here, where the ship leaves for a solar orbit.",
+          "refs": [6, 8]
+        },
+        {
+          "id": "ymir/shard",
+          "place": "Grigg–Skjellerup",
+          "label": "Rebuilding at the nucleus",
+          "locator": "Part Two · Ymir · spent tanks and the crew’s account of Greg’s Skeleton",
+          "note": "Matching the comet uses the last conventional propellant. The crew breaks a shard from Grigg–Skjellerup and transfers equipment into the ice itself. This accounts for the strange shape that will puzzle the retrieval team.",
+          "refs": [8]
+        },
+        {
+          "id": "ymir/homeward",
+          "place": "L1",
+          "label": "A signal in Morse",
+          "locator": "Part Two · Day 700 · robot addresses, then Part Two · Ymir · Markus’s timetable",
+          "note": "The team plans around the time the returning mass needs to fall from the L1 gate. An unlikely radio exchange has given Dinah advance notice. She recognises the identities of robots she helped to prepare for Sean.",
+          "refs": [7, 8],
+          "links": [
+            { "label": "The Space Troll", "hash": "#seveneves-timeline?event=troll" }
+          ]
+        },
+        {
+          "id": "ymir/interception",
+          "place": "Ymir",
+          "label": "The relief ship arrives",
+          "locator": "Part Two · Ymir · crossing behind the ice",
+          "note": "A smaller craft matches the incoming shard’s speed. Izzy needs the water still in it. The people arriving aboard New Caird discover that the commander who went out to get it has died.",
+          "refs": [8]
+        }
+      ],
+      "refs": [6, 8, 7],
+      "note": "Follow the expedition from Sean’s small transfer craft into the ship assembled above the equator. At the comet even the meaning of the name Ymir changes. The thing coming home is largely ice."
+    },
+    {
+      "name": "Dinah aboard New Caird and Ymir",
+      "time": "Part Two · a rendezvous in free fall",
+      "tint": "#a2742f",
+      "major": true,
+      "stops": ["Shipyard", "Outer turn", "Ymir", "Air graze", "Apogee burn", "Capture", "Izzy"],
+      "visits": [
+        {
+          "id": "caird/kit",
+          "place": "Shipyard",
+          "label": "A ship in ten days",
+          "locator": "Part Two · Ymir · the T-shaped Shipyard",
+          "note": "Markus names the first vehicle assembled here after Shackleton’s boat. The kit provides an arklet hull, propellant tanks and an engine. The amount of water committed to sending this small crew after much more water provokes argument.",
+          "refs": [8]
+        },
+        {
+          "id": "caird/loop",
+          "place": "Outer turn",
+          "label": "Beyond lunar distance",
+          "locator": "Part Two · Ymir · Dinah recalls the first burn",
+          "note": "The smaller burn puts the crew on a long ellipse. After days of coasting they begin to fall back towards the planet. The first aim is to be moving in the right direction when Ymir overtakes them.",
+          "refs": [8]
+        },
+        {
+          "id": "caird/side",
+          "place": "Ymir",
+          "label": "From the stern to the bow",
+          "locator": "Part Two · Ymir · the second burn and the exposed docking port",
+          "note": "Closing speed matters as much as direction. After the second burn Markus brings New Caird across the back of the ice, then forward along it. A docking port lets the rescuers enter a command module still occupied by the dead.",
+          "refs": [8]
+        },
+        {
+          "id": "caird/bounce",
+          "place": "Air graze",
+          "label": "Dangerously low",
+          "locator": "Part Two · Ymir · the first braking burn",
+          "note": "The combined craft brushes Earth’s swollen atmosphere broadside on. A skip helps the ship clear it, but the ice starts tumbling. Unless the crew can point the engine in time, the next pass may be fatal.",
+          "refs": [8]
+        },
+        {
+          "id": "caird/loss",
+          "place": "Apogee burn",
+          "label": "A push from outside",
+          "locator": "Part Two · Ymir · Markus drives into the thruster frame",
+          "note": "Markus undocks New Caird and pushes against the stern of Ymir to correct its spin. The frame crumples. The manoeuvre costs Markus his life but the burn at the top of the orbit lifts the next low point clear of the air.",
+          "refs": [8]
+        },
+        {
+          "id": "caird/nozzle",
+          "place": "Capture",
+          "label": "An ice nozzle changes shape",
+          "locator": "Part Two · Ymir · Jiro’s plan and the last perigee burns",
+          "note": "Jiro has Dinah use the robots to change the direction of the exhaust. They can now brake again. For the last burn Jiro stays in the boiler room, leaving Dinah up front to see what has happened to Izzy.",
+          "refs": [8]
+        },
+        {
+          "id": "caird/return",
+          "place": "Izzy",
+          "label": "Tugs at the shard",
+          "locator": "Part Two · Ymir · the JETTISON routine and Dinah’s return",
+          "note": "Flivvers take over the final approach. Dinah runs the old crew’s program to detach the radioactive machinery before the ice can be incorporated into the station. She returns to find holes in the tori and a drastically smaller population.",
+          "refs": [8]
+        }
+      ],
+      "refs": [8],
+      "note": "An outward loop allows the rescue crew to turn and come down almost parallel with the ice. The return line follows Dinah when the two vehicles part company. Only one can still reach Izzy."
+    },
+    {
+      "name": "Ivy and Dinah fetch Julia",
+      "time": "Part Two · during the Hard Rain",
+      "tint": "#865e90",
+      "major": true,
+      "stops": ["Izzy", "X-37", "Lamprey release", "Izzy"],
+      "visits": [
+        {
+          "id": "flivver/departure",
+          "place": "Izzy",
+          "label": "An object without clearance",
+          "locator": "Part Two · Hard Rain · Parambulator and the optical identification",
+          "note": "A launch from the burning planet has left an object with nearly the right orbit and no place in the formation. Tekla sees the Lamprey into the airlock. Ivy and Dinah take out a Flivver.",
+          "refs": [7]
+        },
+        {
+          "id": "flivver/hatch",
+          "place": "X-37",
+          "label": "The capsule in the bay",
+          "locator": "Part Two · Hard Rain · the opened payload doors",
+          "note": "Ivy matches orbits and docks with the capsule riding inside the X-37. Julia asks to come aboard. A small bolide punches through the capsule and kills Pete Starling. Dinah has to get back through the hatch.",
+          "refs": [7]
+        },
+        {
+          "id": "flivver/device",
+          "place": "Lamprey release",
+          "label": "Clearing the crossing",
+          "locator": "Part Two · Hard Rain · the robot arm and the unfolding tether",
+          "note": "Dinah uses a chain of flying links to attach the Lamprey as Ivy eases the Flivver away. The crew can now set the device to work slowing the abandoned craft. The mark shows the release while the craft is still in orbit.",
+          "refs": [7]
+        },
+        {
+          "id": "flivver/debrief",
+          "place": "Izzy",
+          "label": "An unexpected participant",
+          "locator": "Part Two · Ymir · Julia tells her story at the meeting",
+          "note": "The Flivver comes home to news of another emergency in the Ark. At the debriefing Julia wants to hear from Moira. Markus has to make quite plain that Julia’s own part in the meeting is finished.",
+          "refs": [8]
+        }
+      ],
+      "refs": [7, 8],
+      "note": "A small vehicle on a crossing orbit threatens the Cloud Ark. The crew must recover whoever is aboard it and arrange to take the empty craft out of orbit. The rescue gives Julia a way into the Ark."
+    },
+    {
+      "name": "Julia and the breakaway",
+      "time": "Part Two · from Izzy to the Swarm",
+      "tint": "#865e90",
+      "major": true,
+      "stops": ["Izzy", "White Arklet", "Shipyard", "Arklet 37", "Swarm", "Reunion"],
+      "visits": [
+        {
+          "id": "julia/guest",
+          "place": "Izzy",
+          "label": "An audience of Arkies",
+          "locator": "Part Two · Ymir · after the debrief and Doob’s Scape call",
+          "note": "The mission command has no job for the former president. Away from the station’s officers she finds an audience among the people put in orbit to occupy the independent arklets.",
+          "refs": [8]
+        },
+        {
+          "id": "julia/debate",
+          "place": "White Arklet",
+          "label": "Who controls an arklet?",
+          "locator": "Part Two · Ymir · the White Arklet, Tekla’s visit and the meeting with the Martians",
+          "note": "Julia turns an argument about property into a question of whether crews can take manual control. At her headquarters she and Spencer have access to talks inside the Banana. Tekla’s attempt at deception is less private than she thinks.",
+          "refs": [8]
+        },
+        {
+          "id": "julia/split",
+          "place": "Shipyard",
+          "label": "A farewell through the hatch",
+          "locator": "Part Two · Ymir · the arrival of the heptad and triad",
+          "note": "Julia’s heptad docks. A triad completes the passenger accommodation for Red Hope. Julia bids the expedition farewell and stays behind as the hatch closes. No arrival at Mars is established here.",
+          "refs": [8]
+        },
+        {
+          "id": "julia/message",
+          "place": "Arklet 37",
+          "label": "Julia’s version",
+          "locator": "Part Two · Ymir · Dinah opens the communiqué",
+          "note": "Julia says she has reached number 37, part of a triad, and promises to post its new orbit. She invites other crews to follow her away from the damaged station. Camila stays to help the prisoners at the Shipyard.",
+          "refs": [8]
+        },
+        {
+          "id": "julia/fracture",
+          "place": "Swarm",
+          "label": "A separate formation",
+          "locator": "Part Two · Ymir · Dinah checks the display, then Part Two · Cleft · recovered messages",
+          "note": "Many arklets do go higher. The recorded traffic later reveals how divisions within that new Swarm produced two groups, each less able to sustain itself. Julia ultimately surrendered to her opponents.",
+          "refs": [8, 1]
+        },
+        {
+          "id": "julia/silence",
+          "place": "Reunion",
+          "label": "A passenger without a voice",
+          "locator": "Part Two · Endurance · Tekla at the hatch of the Hammerhead",
+          "note": "Only eleven people claim a place on Endurance in Aïda’s appeal. When Tekla brings Julia inside, it takes Dinah a moment to understand why the former president cannot speak. Her captors have bolted her tongue.",
+          "refs": [1],
+          "links": [
+            { "label": "Julia at council", "hash": "#seveneves-council?item=julia" }
+          ]
+        }
+      ],
+      "refs": [8, 1],
+      "note": "Separate Julia’s orbit from that of the Martians she helps equip. Their paths part at the Shipyard. The next news of Julia’s own followers comes to the returning Dinah from an already stale message."
+    },
+    {
+      "name": "Kath Two returns to orbit",
+      "time": "Part Three · A+5000",
+      "tint": "#357666",
+      "major": true,
+      "stops": ["Forest", "Hanger", "Bolo release", "Whip station", "Quarantine"],
+      "visits": [
+        {
+          "id": "ascent/glimpse",
+          "place": "Forest",
+          "label": "Watching from the trees",
+          "locator": "Part Three · Five Thousand Years Later · the canid and the edge of the forest",
+          "note": "Kath Two is low enough in her Survey glider to see someone watching her. As the person steps back among the trees she must pull up to avoid them. Her obligation to report the sighting will follow her off the planet.",
+          "refs": [9, 3]
+        },
+        {
+          "id": "ascent/landing",
+          "place": "Hanger",
+          "label": "The opening in the sky",
+          "locator": "Part Three · Five Thousand Years Later · the hanger’s aft doors",
+          "note": "Kath lets the approaching hanger direct the final manoeuvre. Its deck gathers aircraft while moving through the air on the end of a great spinning tether. A machine drags her glider aside to clear the deck.",
+          "refs": [9]
+        },
+        {
+          "id": "ascent/flivver",
+          "place": "Bolo release",
+          "label": "Changing vehicles under load",
+          "locator": "Part Three · Five Thousand Years Later · three gees, then release from the sled",
+          "note": "Kath crawls where the Teklan can still walk. Three pilots strap themselves into the flivver. By the time the brakes release, a quarter turn of the bolo has changed their direction from level flight to a climb towards the ring.",
+          "refs": [9]
+        },
+        {
+          "id": "ascent/coupling",
+          "place": "Whip station",
+          "label": "Borrowed speed",
+          "locator": "Part Three · between Saint-Exupéry and Knutholmen · the two cracks",
+          "note": "Rhys arranges the slot. The tip of a chain of flying links matches their speed just long enough to couple. A second flick in the opposite direction accelerates the flivver. The passengers must be released before the tip reaches its greatest speed.",
+          "refs": [9]
+        },
+        {
+          "id": "ascent/berth",
+          "place": "Quarantine",
+          "label": "Beside Akureyri",
+          "locator": "Part Three · the yellow Q and the docking ports",
+          "note": "The Eye is surrounding a habitat of paired cylinders. As its spinning city slips to one side of their view, the travellers see the real destination in the frame. A yellow letter encloses a bank of eighty Quarantine ports.",
+          "refs": [9],
+          "links": [
+            { "label": "Ariane’s questions", "hash": "#seveneves-timeline?event=coffee" }
+          ]
+        }
+      ],
+      "refs": [9, 3],
+      "note": "The same trip requires three catches. A rotating pod takes in the glider, a fast-moving chain catches a small spacecraft, then the port receives it. Only the passengers make the whole journey."
+    },
+    {
+      "name": "Kath follows Doc",
+      "time": "Part Three · the Eye to Cradle",
+      "tint": "#376d93",
+      "major": true,
+      "stops": ["Quarantine", "On Ramp", "Doc’s grove", "Eye terminal", "Elevator", "Cradle"],
+      "visits": [
+        {
+          "id": "elevator/green",
+          "place": "Quarantine",
+          "label": "Released from the Q",
+          "locator": "Part Three · Ariane’s correction and Doc’s invitation",
+          "note": "Ariane knows that Dr Hu has left the university habitat Kath intended to visit. Doc is already on his way to Cradle. Once the light on her wrist goes green Kath can set out to meet him on the way.",
+          "refs": [9, 10]
+        },
+        {
+          "id": "elevator/capsule",
+          "place": "On Ramp",
+          "label": "How to board a city",
+          "locator": "Part Three · the capsule and the crow above the tube station",
+          "note": "A half-hour float through the Eye brings Kath to the capsule that accelerates her into the rotating Great Chain. She has a rendezvous to keep. A crow repeats the place to her as she approaches the stairs down to public transit.",
+          "refs": [10]
+        },
+        {
+          "id": "elevator/invitation",
+          "place": "Doc’s grove",
+          "label": "A route through three climates",
+          "locator": "Part Three · jungle, Fynbos and the British Columbia block",
+          "note": "Kath walks from a humid tropical block through the flowers of the Cape and into damp light among Douglas firs. Here Doc receives her apart from his colleagues and tells her that a team is being formed.",
+          "refs": [10]
+        },
+        {
+          "id": "elevator/dome",
+          "place": "Eye terminal",
+          "label": "Off the Chain",
+          "locator": "Part Three · deceleration tube and the tip of the Eye",
+          "note": "A second capsule carries her back into the frame. Cradle’s emblem guides her along tubes to the terminal. At the dome she can look between the tether cables towards the Atlantic, though the little city itself is far too small to see.",
+          "refs": [10]
+        },
+        {
+          "id": "elevator/four-days",
+          "place": "Elevator",
+          "label": "Two ends of the car",
+          "locator": "Part Three · glass floors and the lift to Cradle",
+          "note": "The car has a dome at either end and ten storeys between them. The journey takes four days. Doc will wait to explain the mission until all seven are together. Kath has time to observe her fellow passengers.",
+          "refs": [10]
+        },
+        {
+          "id": "elevator/legacy",
+          "place": "Cradle",
+          "label": "What remains of Cleft",
+          "locator": "Part Three · the Vale of the Eves and the city above the Atlantic",
+          "note": "Most of the old refuge went into the Eye. The builders saved the ground where Endurance came to rest, and this part now travels at the lower end of the tether. When Kath arrives it hangs two kilometres above the water.",
+          "refs": [10],
+          "links": [
+            { "label": "The old valley", "hash": "#seveneves-timeline?event=valley" }
+          ]
+        }
+      ],
+      "refs": [9, 10],
+      "note": "A message changes Kath’s destination from Stromness to the Great Chain. She must first join the moving city and then leave it for the nonrotating frame, where the long descent begins."
+    },
+    {
+      "name": "The Seven cross the Pacific",
+      "time": "Part Three · surface transport",
+      "tint": "#a2742f",
+      "major": true,
+      "stops": ["Cradle", "Cayambe", "Magdalena", "Mokupuku", "Antimer", "Qayaq"],
+      "visits": [
+        {
+          "id": "seven/meeting",
+          "place": "Cradle",
+          "label": "An assembled Seven",
+          "locator": "Part Three · the private meeting in the Bolt Hole below the Crow’s Nest",
+          "note": "Ty leaves his bar to join a gathering that brings together one person from each founding line. Ariane proposes to work from Cradle using surface transport. Kath can think of a way north in a glider.",
+          "refs": [10],
+          "links": [
+            { "label": "The maternal lines", "hash": "#seveneves-council?item=dinans" }
+          ]
+        },
+        {
+          "id": "seven/launch",
+          "place": "Cayambe",
+          "label": "A city fits its socket",
+          "locator": "Part Three · the klaxons, the cabs and the flynk base",
+          "note": "As the city settles into a prepared site in the Andes, traffic begins to flow through the gates. Cabs carry the party out to a large glider. A chain tows it up before Kath starts searching for lift.",
+          "refs": [10, 11]
+        },
+        {
+          "id": "seven/welcome",
+          "place": "Magdalena",
+          "label": "Too famous to slip past",
+          "locator": "Part Three · the glider descent to the TerReForm base",
+          "note": "The island base occupies roughly the position of the old Islas Marías. A crowd comes to greet Doc on landing. The attention gives Ty reason to wonder why Ariane chose to come through the one place certain to recognise their companion.",
+          "refs": [11]
+        },
+        {
+          "id": "seven/cargo",
+          "place": "Mokupuku",
+          "label": "Overnight in Hawaii",
+          "locator": "Part Three · Ark Madiba unloads at Mokupuku",
+          "note": "The ark skims just above the Pacific. From the beach the passengers watch much of the plant and animal cargo go ashore. The outpost here is at an earlier stage of restoration than the next stop to the north.",
+          "refs": [11]
+        },
+        {
+          "id": "seven/transfer",
+          "place": "Antimer",
+          "label": "From ark to launch",
+          "locator": "Part Three · the crater harbour on Blue Antimer",
+          "note": "The remaining cargo includes large predators for a more developed ecosystem. A launch takes the Seven off without a reception. Transferring to a military plane, they get a view of the long curve of an impact rim that includes Bard’s homeland.",
+          "refs": [11]
+        },
+        {
+          "id": "seven/ice",
+          "place": "Qayaq",
+          "label": "A runway on ice",
+          "locator": "Part Three · military flight to the edge of the Ashwall",
+          "note": "The base occupies a refrigerated slab of reinforced ice floating offshore. Volcanoes have made a diversion field so necessary here that it has grown into a hub. For this flight it is the terminus. Crossing farther inland will require a different aircraft.",
+          "refs": [11]
+        }
+      ],
+      "refs": [10, 11],
+      "note": "A journey arranged to attract little attention moves between civil and military networks. The Seven share a cargo hold with a shipment of living things. Those destinations reveal how far restoration has progressed."
+    },
+    {
+      "name": "Einstein guides the search",
+      "time": "Part Three · inland from Qayaq",
+      "tint": "#ad4534",
+      "major": true,
+      "stops": ["Qayaq", "Ashwall", "Glider camp", "Truck site", "Glider camp"],
+      "visits": [
+        {
+          "id": "artifact/local",
+          "place": "Qayaq",
+          "label": "Knowledge bought locally",
+          "locator": "Part Three · Ty and the young Ivyn in Qayaq",
+          "note": "The young man nicknamed Einstein has local knowledge the visitors lack. He knows of an old truck far beyond the mountains. Seeing the terrain the next day gives the Seven a better measure of his achievement in reaching it on foot.",
+          "refs": [11, 12]
+        },
+        {
+          "id": "artifact/glide",
+          "place": "Ashwall",
+          "label": "Without turbines",
+          "locator": "Part Three · Kath crosses the volcanic barrier",
+          "note": "An engine that drew volcanic ash through it would be a liability. Kath flies a glider of the kind she used out of Cayambe. It brings the visitors across the mountains the way the military plane could not safely go.",
+          "refs": [12]
+        },
+        {
+          "id": "artifact/landing",
+          "place": "Glider camp",
+          "label": "A strip of ash",
+          "locator": "Part Three · Kath’s landing and the siwis at work",
+          "note": "Kath looks for ground suitable for a departure as well as a landing. The party secures the aircraft against gusts before walking to the site. The machines intended for earth science can also dig anchors.",
+          "refs": [12]
+        },
+        {
+          "id": "artifact/wheel",
+          "place": "Truck site",
+          "label": "A grave marker",
+          "locator": "Part Three · the radiator hose and steering wheel",
+          "note": "What looked at first like a poor showing for Einstein’s truck proves a more substantial discovery. Someone has dug it out. The steering wheel on a pole and the disturbed earth put a human burial next to the missing machine.",
+          "refs": [12]
+        },
+        {
+          "id": "artifact/return",
+          "place": "Glider camp",
+          "label": "A second circle on a pole",
+          "locator": "Part Three · the steering wheel and the glider camp",
+          "note": "Returning to the glider, the travellers see another marker and armed people gathered around their aircraft. Their guide can identify what has changed even before anyone on the team knows what to say to the Diggers.",
+          "refs": [12],
+          "links": [
+            { "label": "First contact", "hash": "#seveneves-timeline?event=miners" }
+          ]
+        }
+      ],
+      "refs": [11, 12],
+      "note": "The Seven gain an eighth companion on Earth. They expect to inspect a vehicle preserved since the Hard Rain. What they find instead is evidence of the people who have already taken it apart."
+    },
+    {
+      "name": "Ariane’s extraction",
+      "time": "Part Three · the camp and the Thor",
+      "tint": "#865e90",
+      "major": true,
+      "stops": ["Glider camp", "Thor pickup", "High orbit"],
+      "visits": [
+        {
+          "id": "thor/summons",
+          "place": "Glider camp",
+          "label": "A direction given aloud",
+          "locator": "Part Three · Ariane calls out a distance below the glider",
+          "note": "Amid the violence Ariane is talking to someone her companions cannot see. She gives a position downslope. What looked like a fight over the landing site now has consequences far beyond the valley.",
+          "refs": [12]
+        },
+        {
+          "id": "thor/target",
+          "place": "Thor pickup",
+          "label": "Footprints end in a circle",
+          "locator": "Part Three · three laser spots and a circle",
+          "note": "About three hundred metres below the glider, a target shines on the ground. Ariane forces her hostage into the middle. A long glowing arm encloses them, leaving a depression and scorched vegetation where Ty last saw them.",
+          "refs": [12]
+        },
+        {
+          "id": "thor/lift",
+          "place": "High orbit",
+          "label": "A single use",
+          "locator": "Part Three · the head and handle of a Thor",
+          "note": "The turning head of the Thor dips into the air and slows as the tip swings up, giving the passengers the speed to reach a higher orbit. The expendable head falls downrange. The ground party can only infer the travellers’ subsequent route.",
+          "refs": [12]
+        }
+      ],
+      "refs": [12],
+      "note": "Another rotating collector reaches all the way to the ground. Its ascent is visible to the people left behind. The destination in Red territory is their reconstruction and lies beyond the plotted path."
+    },
+    {
+      "name": "Sonar and the survivors",
+      "time": "Part Three and epilogue · from captivity to talks",
+      "tint": "#357666",
+      "major": true,
+      "stops": ["Glider camp", "Coastal pass", "Relief flight", "Headland", "Crater cove", "Signal rock", "Ark Darwin"],
+      "visits": [
+        {
+          "id": "coast/departure",
+          "place": "Glider camp",
+          "label": "The choice to leave",
+          "locator": "Part Three · Donno and Sonar Taxlaw, pp. 757–767 · the escape during Red’s arrival",
+          "note": "Donno has called Sonar away from the captives. When the Red delegation distracts the camp, the survivors escape. Ty gives Sonar the choice of staying with her people or coming with them.",
+          "refs": [12, 4],
+          "links": [
+            { "label": "Sonar Taxlaw", "hash": "#seveneves-council?item=sonar" }
+          ]
+        },
+        {
+          "id": "coast/library",
+          "place": "Coastal pass",
+          "label": "A walking library",
+          "locator": "Part Three · crossing the coastal range and counting the volumes",
+          "note": "At the pass Ty questions Sonar about the knowledge her community carries. The organisation of people and duties below ground still bears the imprint of an encyclopaedia that his own people no longer possess.",
+          "refs": [5]
+        },
+        {
+          "id": "coast/aid",
+          "place": "Relief flight",
+          "label": "Help from the air",
+          "locator": "Part Three · three inflatables near the meadow",
+          "note": "After sheltering under a slab of rock the party sees gliders arriving from the direction of Qayaq. Hope goes to Kath with his medical pack. The Ivyn Esa Arjun seeks out Ty.",
+          "refs": [5]
+        },
+        {
+          "id": "coast/detour",
+          "place": "Headland",
+          "label": "Where the beach runs out",
+          "locator": "Part Three · the Pacific crater cove · the approach on foot",
+          "note": "Beled and Kathree cannot round the headland on foot at sea level. The climb inland reveals the curve of a crater, with waves breaking over the submerged rim and an island where the central peak rises.",
+          "refs": [5]
+        },
+        {
+          "id": "coast/slates",
+          "place": "Crater cove",
+          "label": "Something left in the sand",
+          "locator": "Part Three · the Pacific crater cove · glassy stones, chalk and the Three Deluges",
+          "note": "Sonar recounts a history learned from others. Kathree finds a piece of supporting evidence for exchanges here. The shaped writing surfaces buried on the beach still carry chalk marks, including numbers and part of a drawing.",
+          "refs": [5]
+        },
+        {
+          "id": "coast/message",
+          "place": "Signal rock",
+          "label": "A hammer in place of a key",
+          "locator": "Part Three · the Pacific crater cove · Ty’s blows and Einstein’s display",
+          "note": "On the central peak Ty hammers out a message in Morse. Sonar wades over to stop him. Later she and Einstein face the Pingers there with a picture that has survived from the first day of the Hard Rain.",
+          "refs": [5],
+          "links": [
+            { "label": "Cal’s photograph", "hash": "#seveneves-timeline?event=surf" }
+          ]
+        },
+        {
+          "id": "coast/talks",
+          "place": "Ark Darwin",
+          "label": "A flooded conference room",
+          "locator": "Epilogue · Ty, Sonar and Einstein aboard Ark Darwin",
+          "note": "The Blues withdraw to the ark offshore. Red troops occupy the shore, but their agreement with the Diggers concerns land. A flooded hull gives Blue and the Pingers a meeting place on the other side of that boundary.",
+          "refs": [13],
+          "links": [
+            { "label": "A larger party", "hash": "#seveneves-council?item=proposal" }
+          ]
+        }
+      ],
+      "refs": [12, 4, 5, 13],
+      "note": "The Diggers have contact with another community. Sonar carries news across the coastal mountains, where the travellers find traces of written exchanges and a way of signalling out to sea."
+    },
+    {
+      "name": "Kathree circles the battle",
+      "time": "Part Three · before dawn at the cove",
+      "tint": "#376d93",
+      "major": true,
+      "stops": ["Crater cove", "Bog", "Overlook", "Crater wall", "Crater cove"],
+      "visits": [
+        {
+          "id": "kathree/watch",
+          "place": "Crater cove",
+          "label": "Two camps",
+          "locator": "Part Three · the Pacific crater cove · Cantabrigia Five’s request",
+          "note": "The signal has gone out and nobody knows when the Pingers might arrive. At the lower camp the news cameras concentrate on the shore. The defenders on higher ground must give the people below time.",
+          "refs": [5]
+        },
+        {
+          "id": "kathree/edge",
+          "place": "Bog",
+          "label": "Around the flank",
+          "locator": "Part Three · the Pacific crater cove · the boulder and the ashy slope",
+          "note": "Kathree moves up one side of the bog and climbs past a boulder on a ramp of loose material. Red fighters are audible below her. A belt of trees gives her a way across the upper slope.",
+          "refs": [5]
+        },
+        {
+          "id": "kathree/observer",
+          "place": "Overlook",
+          "label": "A clear view of the action",
+          "locator": "Part Three · the Pacific crater cove · the Aretaic’s vantage point",
+          "note": "The good view through gaps in the trees explains why someone has got here before her. Kathree runs almost into a man poised for a performance. On her way round the far side she must also persuade a Digger holding a drawn bow.",
+          "refs": [5]
+        },
+        {
+          "id": "kathree/witness",
+          "place": "Crater wall",
+          "label": "Behind the cameras",
+          "locator": "Part Three · the Pacific crater cove · the buckies descend",
+          "note": "At the inner wall she can see the boats holding back and Ty carrying the box out to the rock. A line of vegetation cuts off her view towards the bog. The injuries become visible as the fighters come through the screen.",
+          "refs": [5]
+        },
+        {
+          "id": "kathree/return",
+          "place": "Crater cove",
+          "label": "Back on the beach",
+          "locator": "Part Three · the Pacific crater cove · Cantabrigia before the camera and Ty’s dry suit",
+          "note": "Kathree comes down clear of the broadcast. Here she can see a Pinger examining Ty’s sleeve and Ty making the same gesture back. The tentative exchange ends in laughter.",
+          "refs": [5],
+          "links": [
+            { "label": "The beach encounter", "hash": "#seveneves-timeline?event=surf" }
+          ]
+        }
+      ],
+      "refs": [5],
+      "note": "A short loop above the beach separates what the cameras can show from the fighting that determines who will reach the shore. Kathree sees only parts of the struggle in the bog."
     }
   ]
 }

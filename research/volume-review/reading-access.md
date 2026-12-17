@@ -181,11 +181,19 @@ The [publisher’s sample](https://www.penguinrandomhouse.com/books/392080/tigan
 
 ### Low Town
 
-The [first novel](https://www.penguinrandomhouse.com/books/209621/low-town-by-daniel-polansky/9780307743343/) reaches Chapter 1, block 35. Warden’s walk breaks off for errands. The survey labels reported searches, objects and exchanges separately. [Tomorrow, the Killing](https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub) ends in Chapter 3, paragraph 35, after the retreat at Beneharnum. [She Who Waits](https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub) reaches the Earl’s conversation in Chapter 4, paragraph 62. [The Soft Touch](https://www.grimdarkmagazine.com/exclusive-excerpt-the-soft-touch-low-town-3-5-by-daniel-polansky/) ends on Day 1, paragraph 109. The fourteen sheets identify these readings by chapter or day.
+The [US opening](https://www.penguinrandomhouse.com/books/209621/low-town-by-daniel-polansky/9780307743343/) reaches Chapter 1, block 35. The [UK preview](https://cdn.waterstones.com/special/pdf/9781444721317.pdf) places the chapter break just after the grate. An unlinked, unofficial English transcription continues to the last drink at the Earl. Later chapter numbers are missing. The survey and timeline locate those scenes by place and action, from Yancey at the quay to the Aerie, Wren’s rescue and the funeral.
+
+The [sample of Tomorrow, the Killing](https://cdn.vivlio.com/product/v1/be13997d-c83f-455a-bb22-299de027b245/sample?format=.epub) ends in Chapter 3, paragraph 35, after the retreat at Beneharnum. An unofficial English transcription provides parts of Chapters 6–7, 15–16, 23–26, 30–31 and 44–45. The last walk through Offbend reaches the harbour. That scene, the piano, the duel and the raid at the Hen and Harpy lack secure chapter numbers.
+
+The [She Who Waits preview](https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f-a344-eabd78c59c0b/sample?format=.epub) reaches the Earl’s conversation in Chapter 4, paragraph 62. The [excerpt from The Soft Touch](https://www.grimdarkmagazine.com/exclusive-excerpt-the-soft-touch-low-town-3-5-by-daniel-polansky/) ends on Day 1, paragraph 109. The comparisons with Wren’s earlier life leave the rest of Geraldine’s investigation open.
 
 ### The Big U and Zodiac
 
 The [September opening](https://spl.overdrive.com/media/152631) and [Grove Atlantic excerpt](https://groveatlantic.com/book/zodiac/) provide edition checks for the initial scenes. The later chapters were checked against unlinked English transcriptions whose editions could not be verified. Confirm the November offices beneath C Tower, the April partition and the Chapter 20 Biotronics meeting against print before citing page numbers.
+
+### Seveneves
+
+[Stephenson’s opening excerpt](https://nealstephenson.com/news/2015/04/13/seveneves-excerpt/) anchors Part One. The later journeys, the council at Cleft and the conversation aboard Ark Darwin in the epilogue were checked against an unofficial, unlinked English transcription. Its edition remains unverified. The scene locators distinguish the seven maternal lines from the proposed expedition party.
 
 ### The Broken Empire and The Red Queen’s War
 
@@ -193,9 +201,13 @@ The [omnibus preview](https://litres.com/book/mark-lawrence/the-complete-broken-
 
 ### The Final Architecture and Salvation’s Child
 
-The [Shards of Earth sample](https://bingebooks.com/book/shards-of-earth) breaks before the boarding of the Gamin. Havaer recalls events on Berlenhof in the [opening of Eyes of the Void](https://bingebooks.com/book/eyes-of-the-void), but his report cannot establish the route of the Oumaru. In [Lords of Uncreation](https://bingebooks.com/book/lords-of-uncreation), Kris describes the approach to Estoc after the withdrawal from Assur. The three volume plates distinguish scenes read in the samples from questions that need the complete editions.
+The [Shards of Earth sample](https://bingebooks.com/book/shards-of-earth) breaks before the boarding of the Gamin. The Orbit ebook supplies indexed passages for the [Oumaru](https://books.google.com/books?id=k7T7DwAAQBAJ&pg=PT1&vq=Oumaru) (PT81–88), the [theft](https://books.google.com/books?id=k7T7DwAAQBAJ&pg=PT1&vq=Lung-Crow) (PT112–118), the Dark Joan (PT137–166), Jericho (PT212–222), [Trine’s argument](https://books.google.com/books?id=k7T7DwAAQBAJ&pg=PT1&vq=forgery) (PT319–322) and [Solace’s report of the contract](https://books.google.com/books?id=k7T7DwAAQBAJ&pg=PT1&vq=They+want+to+work) (PT423–424). These are ebook locations. The index reveals only parts of each scene. It leaves open the precise terms of Aklu’s offer, whether Rollo explicitly refuses it, the method used to forge the damage and the exact wording of the contract.
+
+The [opening of Eyes of the Void](https://bingebooks.com/book/eyes-of-the-void) gives Havaer’s account at Berlenhof. The reading of Arc Pallator and Criccieth’s Hell follows Julián Díez’s Spanish translation, *La mirada del vacío* (Alamut, 2023). In [Lords of Uncreation](https://bingebooks.com/book/lords-of-uncreation), Kris describes the approach to Estoc after the withdrawal from Assur. The later confrontation and Andecka’s departure follow Gábor Habony’s Hungarian translation, *A nemtér urai* (Fumax, 2024), chapters 32–34. Both translations were checked in unofficial, unlinked transcriptions.
 
 In *Salvation’s Child*, the [first sequence](https://www.polygon.com/salvations-child-preview-final-architecture-prequel/) ends at the order to clear the pad on page 11. The [second](https://screenrant.com/salvations-child-adrian-tchaikovsky-graphic-novel-preview/) shows a craft taking off on page 40 without specifying its destination. The [third](https://dragoncache.blogspot.com/2026/05/salvations-child-preview.html) covers pages 59–61. The two breaks on the timeline preserve those gaps. No direct flight between the scenes can be inferred.
+
+The [creator interview](https://downthetubes.net/creating-comics-an-interview-with-adrian-tchaikovsky/) helps distinguish the contributions of pencils, colour and lettering. The timelines compare the three excerpts with Xavienne’s later rescue at Forthbridge. The Spanish appendix names the *Monumento*. The Orbit text and the Hungarian appendix give the *Samark*. The comparison leaves the date of the warning at the window open.
 
 ## Open narrative coverage
 
@@ -203,11 +215,9 @@ The depth audit reads this table. Keep each entry until a primary reading suppor
 
 | Sheets | Primary reading still needed |
 | --- | --- |
-| `low-town`, `low-town-timeline` | After Chapter 1, block 35 |
-| `low-town-locket`, `low-town-locket-kin`, `low-town-locket-timeline` | After Chapter 3, paragraph 35 of Tomorrow, the Killing |
+| `low-town-locket`, `low-town-locket-kin`, `low-town-locket-timeline` | Tomorrow, the Killing, rest of Chapter 3, Chapters 4–5, 8–14, 17–22, 27–29 and 32–43, and gaps around and after Chapter 45 |
 | `low-town-tin-rooms`, `low-town-tin-kin`, `low-town-tin-timeline` | After Chapter 4, paragraph 62 of She Who Waits |
 | `low-town-return`, `low-town-return-timeline` | After Day 1, paragraph 109 of The Soft Touch |
 | `broken-empire`, `broken-empire-timeline` | The Vyene ballot and epilogue of Emperor of Thorns |
 | `broken-empire-caravan`, `broken-empire-garden-timeline` | The journey after Hamada in The Wheel of Osheim |
-| `final-architecture`, `final-architecture-timeline` | From the Gamin boarding to the closing bargain in Shards, after the Skaggerak in Eyes and from Estoc to the epilogue in Lords |
 | `final-architecture-child-flight`, `final-architecture-child-timeline` | Salvation’s Child pp. 12–34, 41–58 and 62 to the end, including the launch, refuges, rescue and aftermath |

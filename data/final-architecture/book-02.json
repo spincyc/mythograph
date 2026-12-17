@@ -1,16 +1,17 @@
 {
   "title": "Eyes of the Void",
-  "limits": "Chapter 1 follows Havaer. Publishers Weekly locates the laboratory. Check the Temple, the nursery and the fragment in orbit against the full novel. The publisher’s description gives context for the return but cannot confirm those later episodes.",
+  "limits": "Havaer’s chapter matches the Spanish account of Drill 17. The later scenes follow the Spanish translation. The Temple escapes into unspace. A picture proves its passengers land, but leaves the onward journey to the laboratory open.",
   "sources": [
+    "Adrian Tchaikovsky, Eyes of the Void, translated by Julián Díez as La mirada del vacío (Alamut, 2023); checked against an unofficial Spanish transcription.",
     "https://www.publishersweekly.com/9780316705875",
-    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/eyes-of-the-void/9781529051957",
     "https://bingebooks.com/book/eyes-of-the-void",
+    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/eyes-of-the-void/9781529051957",
     "https://adriantchaikovsky.com/the-final-architects-shards-of-earth-eyes-of-the-voice-by-adrian-tchaikovsky.html"
   ],
   "routes": [
     {
       "name": "Idris under guard",
-      "note": "Publishers Weekly identifies the planned investigation and the laboratory. The reported Temple and orbital fragment need confirmation.",
+      "note": "The Temple becomes a ship. The picture Kris sees shows an unfamiliar landing site. Only later can Idris name the world where he wakes. His own escape takes part of the building with him.",
       "stops": ["Arc Pallator", "The Temple", "Criccieth’s Hell", "In orbit"],
       "major": true,
       "visits": [
@@ -18,9 +19,9 @@
           "id": "signal/ruins",
           "place": "Arc Pallator",
           "label": "Arc Pallator",
-          "locator": "Publishers Weekly · The investigation of Originator ruins",
-          "refs": [0],
-          "note": "The review gives Arc Pallator as the intended site of Idris’s investigation. It supplies no direct course from there to the laboratory.",
+          "locator": "Chapters 8–10 · the city, Idris’s report to Trine and Olli’s view of the Athamir",
+          "refs": [0, 1],
+          "note": "Close to the planet, where navigators avoid entering unspace, Idris feels the ruins exert pressure on it. Olli’s cameras give her a different problem. What can she learn about the Athamir from the things they make, if they make almost nothing?",
           "links": [
             { "label": "Arc Pallator", "hash": "#final-architecture-signals?item=ruins" }
           ]
@@ -28,21 +29,21 @@
         {
           "id": "signal/temple",
           "place": "The Temple",
-          "label": "Taken captive?",
-          "locator": "Eyes of the Void · Check the evacuation of Arc Pallator, Emmaneth and the Temple",
-          "refs": [1, 0],
-          "note": "The review confirms the abduction. Does Emmaneth carry Idris into the Temple? Do the Essiel launch it, and if so, where does it go?",
+          "label": "Carried into the Temple",
+          "locator": "Chapters 14–15 · the wounded Solace, the tothiat and the columns",
+          "refs": [0],
+          "note": "As Solace falls with a shattered shoulder, Emmaneth seizes Idris from the Magdans and carries him to the Temple. The Essiel turn its columns into a gravitational drive. The crowded enclosure drops into unspace as Arc Pallator breaks apart.",
           "links": [
-            { "label": "Taken captive?", "hash": "#final-architecture-timeline?event=temple" }
+            { "label": "Carried into the Temple", "hash": "#final-architecture-timeline?event=temple" }
           ]
         },
         {
           "id": "signal/lab",
           "place": "Criccieth’s Hell",
           "label": "Criccieth’s Hell",
-          "locator": "Publishers Weekly · The abduction and the laboratory",
-          "refs": [0],
-          "note": "His captors bring Idris to a working Originator laboratory on Criccieth’s Hell. The review leaves the course of the journey open.",
+          "locator": "Chapter 19 · Idris wakes behind shuttered windows and learns where he is",
+          "refs": [0, 1],
+          "note": "Light leaks past the metal shutters. The walls here are already sounding in unspace, unlike the ruins Idris had to probe on Jericho. His captors have brought him to a working Originator installation on Criccieth’s Hell.",
           "links": [
             { "label": "The Machine", "hash": "#final-architecture-signals?item=machine" }
           ]
@@ -50,12 +51,12 @@
         {
           "id": "signal/orbit",
           "place": "In orbit",
-          "label": "A fragment rises?",
-          "locator": "Eyes of the Void · Check the escape from the failing installation",
-          "refs": [1],
-          "note": "Does Idris lift a fragment of the laboratory into orbit to escape radiation? If so, how long after the dive? The publisher’s description leaves both questions open.",
+          "label": "A room in orbit",
+          "locator": "Chapter 32 · the second and a half in unspace and the rush of escaping air",
+          "refs": [0],
+          "note": "Idris takes the Machine and a piece of the installation through unspace to escape the deadly light. The passage lasts a second and a half. They emerge in orbit, losing air, and Jaine cuts power.",
           "links": [
-            { "label": "A fragment rises?", "hash": "#final-architecture-timeline?event=orbit" }
+            { "label": "A room in orbit", "hash": "#final-architecture-timeline?event=orbit" }
           ]
         }
       ],
@@ -168,15 +169,15 @@
           "id": "signal/sale",
           "place": "Broker",
           "label": "A forced sale",
-          "locator": "Chapter 1 · Laery’s retrieval order and the broker at the Skaggerak",
-          "refs": [2],
-          "note": "After Nillitik’s loss, the records surface on the market. Laery wants them back sealed. Kenyon negotiates with a broker on Hismin’s Moon. The intervening chain of custody is missing.",
+          "locator": "Chapters 1 and 3 · Laery’s order and the history of the cylinder",
+          "refs": [2, 0],
+          "note": "Kenyon negotiates with a broker. We learn that the creditors kept the seal intact to protect the price. The cylinder changed hands several times before reaching Drayfus. The individual transfers remain obscure.",
           "links": [
             { "label": "A forced sale", "hash": "#final-architecture-timeline?event=sale" }
           ]
         }
       ],
-      "refs": [2]
+      "refs": [2, 0]
     },
     {
       "name": "The renewed attacks",
@@ -189,7 +190,7 @@
           "place": "Far Lux",
           "label": "Far Lux again",
           "locator": "Chapter 1 · Havaer on the first renewed attack",
-          "refs": [2, 1, 3],
+          "refs": [2, 3, 4],
           "note": "Havaer puts about half a century between the encounters at Far Lux. Pan Macmillan gives forty years of absence. The author’s description gives eighty years of peace. None fixes a date.",
           "links": [
             { "label": "Far Lux again", "hash": "#final-architecture-timeline?event=return" }
@@ -251,7 +252,7 @@
           ]
         }
       ],
-      "refs": [2, 1, 3]
+      "refs": [2, 3, 4]
     }
   ]
 }

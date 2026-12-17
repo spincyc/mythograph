@@ -496,7 +496,7 @@ Checks [3 qualify · partial](../../research/verification-v7/tchaikovsky.md#fina
 
 **Where do Idris’s captors take him, and how much farther can he see?**
 
-The sequence from the planned Arc Pallator investigation to abduction and arrival on Criccieth’s Hell rests on a Publishers Weekly review. Havaer recalls roughly fifty years between encounters at Far Lux. The publisher gives forty years of absence and the author’s site eighty years of peace.
+The ruins press on unspace. Idris feels it at Arc Pallator. Taken to Criccieth’s Hell, he finds a working Machine and, with Ahab, sees where the Architects form. When the light threatens the laboratory, he takes a piece of the building into orbit. The later scenes follow Julián Díez’s Spanish translation. Havaer recalls roughly fifty years between encounters at Far Lux. The publisher gives forty years of absence and the author’s site eighty years of peace.
 
 **Records** · Record intended destination, forced arrival and observation separately. Attach each duration in years to its own endpoints and witness.
 
@@ -515,11 +515,11 @@ Checks [4 correct · partial](../../research/verification-v7/tchaikovsky.md#fina
 
 **Andecka hears the Architect’s plea at Assur. Is it meant for her and Grave?**
 
-Andecka hears the plea in chapter one. Its intended listener and the masters’ motives remain unknown. A review conflates the Presence with the masters. A guide and reader account describe Idris turning the Presence against them. The ending still needs textual confirmation.
+Andecka hears the plea in chapter one without knowing whom it addresses. Chapter 32 distinguishes the Presence from the masters. Idris draws the Presence towards them. When Andecka next encounters it, she hears other Intermediaries through it. The ending follows Gábor Habony’s Hungarian translation.
 
 **Records** · Record each exchange in scene order with speaker, witness, possible addressees and page. Give the masters and the Presence separate identities.
 
-**Design** · Draw Andecka and Grave’s appeal as two lines meeting at the Architect. Split its reply into dotted alternatives labelled Intermediaries or masters. End the panel with the Architect’s withdrawal. Reveal the guide’s account of the confrontation and epilogue in a separate panel. Keep the opening exchange fixed.
+**Design** · Draw Andecka and Grave’s appeal as two lines meeting at the Architect. Split its reply into dotted alternatives labelled Intermediaries or masters. End the panel with the Architect’s withdrawal. Reveal the confrontation and Andecka’s last encounter in a separate panel. Keep the opening exchange fixed.
 
 **Try it** · Revealing the ending must neither resolve the fork nor draw a command from the Presence to the Architect.
 

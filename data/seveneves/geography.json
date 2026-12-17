@@ -1,50 +1,636 @@
 {
-  "note": "Read the lunar orbit twice. Above, seven large fragments turn in a cloud of smaller debris at Zero. Below, Endurance reaches the Cleft years later. The short dashes carry Rufus’s radio call from the Brooks Range to his daughter. The long curve carries the station. In Part Three his people are still on Earth. So are the Pingers.",
-  "sources": [
-    "https://nealstephenson.com/news/2015/04/13/seveneves-excerpt/",
-    "https://en.wikipedia.org/wiki/Seveneves",
-    "https://necromancyneverpays.wordpress.com/2016/02/29/seveneves/",
-    "https://www.supersummary.com/seveneves/part-3-epilogue-summary/"
-  ],
+  "note": "Above, Rufus’s dashed signal from the Brooks Range reaches Izzy. Follow the ice from the comet to Earth and the ship built around it out to Cleft. Below, five millennia later, cross the Habitat Ring and descend from the Eye to Cradle. The Seven’s search ends at a crater open to the Pacific. Zoom in for the station interior and the two sides of the battle.",
   "chart": "stars",
   "allEstimated": true,
   "core": "earth",
   "arms": [],
-  "scale": { "label": "Three moments · distances schematic" },
+  "lanes": [
+    { "points": ["brooks", "izzy"], "name": "Rufus’s radio signal", "kind": "corridor", "minZoom": 1 },
+    {
+      "points": [
+        "izzy",
+        [648, 149],
+        "path"
+      ],
+      "name": "Izzy to First burn",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "path",
+        [802, 134],
+        "far"
+      ],
+      "name": "First burn to High ellipse",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "far",
+        [854, 221],
+        [803, 244],
+        "kupol"
+      ],
+      "name": "High ellipse to Last perigee",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "kupol",
+        [824, 273],
+        "join"
+      ],
+      "name": "Last perigee to Reunion",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "join",
+        [985, 303],
+        "dust"
+      ],
+      "name": "Reunion to Cloud edge",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "dust",
+        [1142, 395],
+        "cleft"
+      ],
+      "name": "Cloud edge to Cleft",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "work",
+        [606, 222],
+        "banana"
+      ],
+      "name": "Amalthea to Banana",
+      "kind": "hyperlane",
+      "minZoom": 2
+    },
+    {
+      "points": [
+        "banana",
+        [642, 220],
+        "office"
+      ],
+      "name": "Banana to Ivy’s office",
+      "kind": "hyperlane",
+      "minZoom": 2
+    },
+    {
+      "points": [
+        "izzy",
+        [543, 117],
+        [415, 110],
+        [339, 157],
+        "assembly"
+      ],
+      "name": "Izzy to Equatorial orbit",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "assembly",
+        [266, 175],
+        "l1"
+      ],
+      "name": "Equatorial orbit to L1",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "l1",
+        [126, 147],
+        "comet"
+      ],
+      "name": "L1 to Grigg–Skjellerup",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "comet",
+        [174, 213],
+        "l1"
+      ],
+      "name": "Grigg–Skjellerup to L1",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "l1",
+        [225, 277],
+        [210, 369],
+        "catch"
+      ],
+      "name": "L1 to Ymir",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "shipyard",
+        [546, 499],
+        [336, 525],
+        [133, 460],
+        "intercept"
+      ],
+      "name": "Shipyard to Outer turn",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "intercept",
+        [128, 395],
+        "catch"
+      ],
+      "name": "Outer turn to Ymir",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "catch",
+        [253, 346],
+        "skip"
+      ],
+      "name": "Ymir to Air graze",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "skip",
+        [355, 444],
+        "right"
+      ],
+      "name": "Air graze to Apogee burn",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "right",
+        [377, 495],
+        "sync"
+      ],
+      "name": "Apogee burn to Capture",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "sync",
+        [654, 412],
+        [680, 259],
+        "izzy"
+      ],
+      "name": "Capture to Izzy",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "izzy",
+        [570, 224],
+        "x37"
+      ],
+      "name": "Izzy to X-37",
+      "kind": "hyperlane",
+      "minZoom": 1.5
+    },
+    {
+      "points": [
+        "x37",
+        [583, 293],
+        "lamp"
+      ],
+      "name": "X-37 to Lamprey release",
+      "kind": "hyperlane",
+      "minZoom": 1.5
+    },
+    {
+      "points": [
+        "lamp",
+        [651, 259],
+        "izzy"
+      ],
+      "name": "Lamprey release to Izzy",
+      "kind": "hyperlane",
+      "minZoom": 1.5
+    },
+    {
+      "points": [
+        "izzy",
+        [691, 250],
+        "white"
+      ],
+      "name": "Izzy to White Arklet",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "white",
+        [664, 362],
+        "shipyard"
+      ],
+      "name": "White Arklet to Shipyard",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "shipyard",
+        [653, 421],
+        "triad"
+      ],
+      "name": "Shipyard to Arklet 37",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "triad",
+        [807, 454],
+        "swarm"
+      ],
+      "name": "Arklet 37 to Swarm",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "swarm",
+        [916, 371],
+        "join"
+      ],
+      "name": "Swarm to Reunion",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "wood",
+        [113, 690],
+        "bolo"
+      ],
+      "name": "Forest to Hanger",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "bolo",
+        [106, 593],
+        "release"
+      ],
+      "name": "Hanger to Bolo release",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "release",
+        [234, 555],
+        "whip"
+      ],
+      "name": "Bolo release to Whip station",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "whip",
+        [370, 566],
+        "q"
+      ],
+      "name": "Whip station to Quarantine",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "q",
+        [432, 596],
+        "ramp"
+      ],
+      "name": "Quarantine to On Ramp",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "ramp",
+        [520, 598],
+        "grove"
+      ],
+      "name": "On Ramp to Doc’s grove",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "grove",
+        [577, 687],
+        "terminal"
+      ],
+      "name": "Doc’s grove to Eye terminal",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "terminal",
+        [548, 765],
+        "down"
+      ],
+      "name": "Eye terminal to Elevator",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "down",
+        [453, 840],
+        "cradle"
+      ],
+      "name": "Elevator to Cradle",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "cradle",
+        [420, 878],
+        "cayambe"
+      ],
+      "name": "Cradle to Cayambe",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "cayambe",
+        [595, 888],
+        "mag"
+      ],
+      "name": "Cayambe to Magdalena",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "mag",
+        [690, 818],
+        "hawaii"
+      ],
+      "name": "Magdalena to Mokupuku",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "hawaii",
+        [693, 664],
+        "antimer"
+      ],
+      "name": "Mokupuku to Antimer",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "antimer",
+        [851, 626],
+        "qayaq"
+      ],
+      "name": "Antimer to Qayaq",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "qayaq",
+        [969, 566],
+        "ash"
+      ],
+      "name": "Qayaq to Ashwall",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "ash",
+        [1120, 581],
+        "camp"
+      ],
+      "name": "Ashwall to Glider camp",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "camp",
+        [1235, 586],
+        "truck"
+      ],
+      "name": "Glider camp to Truck site",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "truck",
+        [1269, 620],
+        "camp"
+      ],
+      "name": "Truck site to Glider camp",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "camp",
+        [1255, 671],
+        "thor"
+      ],
+      "name": "Glider camp to Thor pickup",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "thor",
+        [1336, 719],
+        "orbit"
+      ],
+      "name": "Thor pickup to High orbit",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "camp",
+        [1103, 648],
+        "pass"
+      ],
+      "name": "Glider camp to Coastal pass",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "pass",
+        [976, 660],
+        "meadow"
+      ],
+      "name": "Coastal pass to Relief flight",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "meadow",
+        [875, 709],
+        "head"
+      ],
+      "name": "Relief flight to Headland",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "head",
+        [904, 831],
+        "cove"
+      ],
+      "name": "Headland to Crater cove",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "cove",
+        [1054, 863],
+        "islet"
+      ],
+      "name": "Crater cove to Signal rock",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "islet",
+        [1196, 880],
+        "darwin"
+      ],
+      "name": "Signal rock to Ark Darwin",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "cove",
+        [1028, 779],
+        "bog"
+      ],
+      "name": "Crater cove to Bog",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "bog",
+        [1128, 727],
+        "overlook"
+      ],
+      "name": "Bog to Overlook",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "overlook",
+        [1199, 780],
+        "wall"
+      ],
+      "name": "Overlook to Crater wall",
+      "kind": "hyperlane",
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "wall",
+        [1067, 814],
+        "cove"
+      ],
+      "name": "Crater wall to Crater cove",
+      "kind": "hyperlane",
+      "minZoom": 1
+    }
+  ],
+  "scale": { "label": "Two eras · distances schematic" },
   "orbits": [
-    { "name": "Station orbit", "r": 270, "kind": "planet" },
-    { "name": "Moon’s path", "rx": 724, "ry": 459, "kind": "planet" },
-    { "name": "Broken Moon", "center": "lunar", "rx": 221, "ry": 175, "kind": "zone", "angle": -13 }
+    { "name": "Station orbit", "r": 164, "kind": "planet" },
+    { "name": "Broken Moon", "center": "lunar", "rx": 137, "ry": 89, "kind": "zone", "angle": -13 },
+    { "name": "Habitat Ring", "center": "newEarth", "rx": 231, "ry": 168, "kind": "planet" },
+    { "name": "Great Chain", "center": "iris", "r": 88, "kind": "zone" }
   ],
   "belts": [
     {
       "name": "Smaller fragments",
       "center": "lunar",
-      "inner": 70,
-      "outer": 245,
-      "aspect": 0.78,
+      "inner": 57,
+      "outer": 143,
+      "aspect": 0.69,
       "angle": -13,
-      "density": 3
-    }
+      "density": 2
+    },
+    { "name": "Habitats", "center": "newEarth", "inner": 225, "outer": 237, "aspect": 0.73, "density": 2 }
   ],
   "bodies": [
-    { "name": "Earth", "at": "earth", "r": 155, "kind": "terrestrial", "tint": "#4786ad" },
-    { "at": [998, 202], "r": 38, "kind": "moon", "tint": "#c8c0ae" },
-    { "at": [1118, 179], "r": 21, "kind": "moon", "tint": "#c8c0ae" },
-    { "at": [1190, 278], "r": 52, "kind": "moon", "tint": "#c8c0ae" },
-    { "at": [1043, 303], "r": 56, "kind": "moon", "tint": "#c8c0ae" },
-    { "at": [918, 308], "r": 36, "kind": "moon", "tint": "#c8c0ae" },
-    { "at": [982, 410], "r": 24, "kind": "moon", "tint": "#c8c0ae" },
-    { "at": [1125, 391], "r": 40, "kind": "moon", "tint": "#c8c0ae" },
-    { "name": "Cleft", "at": "cleft", "r": 76, "kind": "moon", "tint": "#be845b" }
+    { "name": "Earth", "at": "earth", "r": 83, "kind": "terrestrial", "tint": "#4786ad" },
+    { "name": "Grigg–Skjellerup", "at": "comet", "r": 33, "kind": "ice", "tint": "#87b6cc" },
+    { "name": "Ymir", "at": "catch", "r": 15, "kind": "ice", "tint": "#87b6cc" },
+    { "at": [1093, 127], "r": 18, "kind": "moon", "tint": "#c8c0ae" },
+    { "at": [1172, 108], "r": 12, "kind": "moon", "tint": "#c8c0ae" },
+    { "at": [1224, 145], "r": 25, "kind": "moon", "tint": "#c8c0ae" },
+    { "at": [1151, 166], "r": 31, "kind": "moon", "tint": "#c8c0ae" },
+    { "at": [1075, 190], "r": 23, "kind": "moon", "tint": "#c8c0ae" },
+    { "at": [1128, 225], "r": 14, "kind": "moon", "tint": "#c8c0ae" },
+    { "at": [1201, 218], "r": 22, "kind": "moon", "tint": "#c8c0ae" },
+    { "name": "Cleft", "at": "cleft", "r": 40, "kind": "moon", "tint": "#be845b" },
+    { "name": "New Earth", "at": "newEarth", "r": 83, "kind": "terrestrial", "tint": "#498f81" }
   ],
-  "lanes": [
-    { "points": ["brooks", "izzy"], "name": "Rufus’s radio signal", "kind": "corridor", "minZoom": 1 },
-    {
-      "points": ["izzy", "outward", "crossing", "approach", "cleft"],
-      "name": "Endurance",
-      "kind": "hyperlane",
-      "minZoom": 1
-    }
+  "sources": [
+    "https://nealstephenson.com/news/2015/04/13/seveneves-excerpt/",
+    "Neal Stephenson, Seveneves (2015) · Part Two, Endurance and Cleft · perigee burns, the Swarm’s return, council and Dinah’s ultimatum",
+    "https://necromancyneverpays.wordpress.com/2016/02/29/seveneves/",
+    "https://makingsciencepublic.com/2019/12/04/the-power-of-plasticity-epigenetics-in-science-fiction/",
+    "https://nicdevera.wordpress.com/2021/01/04/notes-on-seveneves-by-neal-stephenson/",
+    "Neal Stephenson, Seveneves (2015) · Part Three · the coastal pass, Einstein’s correction to Sonar Taxlaw’s list, her Three Deluges, the signal rock, battle above the cove and Cal’s portrait",
+    "Neal Stephenson, Seveneves (2015) · Part One, Scouts and Pioneers and Prospectors · Izzy’s expansion, the Crater Lake announcement and Probst’s departure",
+    "Neal Stephenson, Seveneves (2015) · Part Two, Day 700, White Sky and Hard Rain · Space Troll, Eight Ball, last messages and the X-37",
+    "Neal Stephenson, Seveneves (2015) · Part Two, Ymir · the L1 gate, New Caird expedition, White Arklet, Shipyard and Julia’s communiqué",
+    "Neal Stephenson, Seveneves (2015) · Part Three, Five Thousand Years Later · the glider, bolo and whip, arrival at the Q, Ariane’s questions",
+    "Neal Stephenson, Seveneves (2015) · Part Three · Doc on the Great Chain, tether elevator, Cradle bridge, the Great Game and the Seven’s meeting",
+    "Neal Stephenson, Seveneves (2015) · Part Three · Cayambe launch, Magdalena, the voyage of Ark Madiba, Antimer and Qayaq airfield",
+    "Neal Stephenson, Seveneves (2015) · Part Three · Einstein’s truck, Digger camp, Thor extraction, Donno’s parley and the arrival of Red",
+    "Neal Stephenson, Seveneves (2015) · Epilogue · Ark Darwin, the seventeen photographs and the conversation about a Nine"
   ]
 }

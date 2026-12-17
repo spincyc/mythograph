@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 125 | 634 | 258 | 220 | 156 | 253 | 189 |
+| Current inventory | 759 | 135 | 624 | 249 | 220 | 155 | 250 | 188 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 418 | 21 | 30 | 1 | 29 | 18 |
+| Current inventory | 415 | 21 | 30 | 1 | 26 | 14 |
 
 ## Family medians
 
@@ -29,15 +29,15 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 10 | 61 | 0 | 0 | 9 | 9 |
+| land | Current inventory | 172 | 10 | 62 | 0 | 0 | 9 | 9 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 5 | 60 | 35 | 0 | 0 | 10 |
+| timeline | Current inventory | 163 | 6 | 67 | 36 | 0 | 0 | 12 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
-| genealogy | Current inventory | 77 | 5 | 28 | 0 | 0 | 0 | 12 |
+| genealogy | Current inventory | 77 | 5 | 32 | 0 | 0 | 0 | 12 |
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-108 sheets in 23 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+111 sheets in 24 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -88,19 +88,19 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `early-novels-zodiac` | 1 → 10 | 5 → 76 | 0 | 0 | 1 | 10 → 21 | 4 → 66 | 61 → 79 | 0 | Pass |
 | `early-novels-zodiac-press` | 0 | 0 | 0 | 32 → 59 | 0 | 1 → 9 | 0 | 0 | 0 | Pass |
 | `early-novels-zodiac-timeline` | 1 → 15 | 17 → 120 | 17 → 79 | 0 | 0 | 1 → 23 | 0 | 0 | 0 | Pass |
-| `final-architecture` | 6 → 12 | 14 → 52 | 0 | 0 | 0 | 7 → 11 | 8 → 40 | 0 | 2 → 0 | P1 |
-| `final-architecture-signals` | 0 | 0 | 0 | 58 | 0 | 7 → 8 | 0 | 0 | 2 → 0 | Pass |
-| `final-architecture-timeline` | 3 → 9 | 27 → 69 | 27 → 69 | 0 | 0 | 10 → 12 | 0 | 0 | 2 → 0 | P1 |
+| `final-architecture` | 6 → 15 | 14 → 64 | 0 | 0 | 0 | 7 → 13 | 8 → 49 | 0 | 2 → 0 | Pass |
+| `final-architecture-signals` | 0 | 0 | 0 | 58 | 0 | 7 → 9 | 0 | 0 | 2 → 0 | Pass |
+| `final-architecture-timeline` | 3 → 13 | 27 → 104 | 27 → 101 | 0 | 0 | 10 → 15 | 0 | 0 | 2 → 0 | Pass |
 | `kalevala` | 5 → 14 | 12 → 64 | 0 | 0 | 7 → 11 | 1 → 14 | 7 → 43 | 120 → 238 | 0 | Pass |
 | `kalevala-kin` | 0 → 6 | 0 → 43 | 0 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
 | `kalevala-lid` | 0 | 0 | 0 | 46 → 56 | 0 | 1 → 7 | 0 | 0 | 0 | P1 |
 | `kalevala-timeline` | 1 → 8 | 20 → 94 | 20 → 72 | 0 | 0 | 1 → 18 | 0 | 0 | 0 | Pass |
-| `low-town` | 1 → 9 | 5 → 61 | 0 | 0 | 0 | 2 → 7 | 4 → 47 | 172 → 273 | 0 | P1 |
-| `low-town-alleys` | 0 | 0 | 0 | 81 | 0 | 2 → 5 | 0 | 0 | 0 | P1 |
-| `low-town-return` | 1 → 8 | 6 → 62 | 0 | 0 | 0 | 1 → 7 | 5 → 41 | 238 → 355 | 0 | P1 |
+| `low-town` | 1 → 15 | 5 → 116 | 0 | 0 | 0 | 2 → 64 | 4 → 95 | 172 → 835 | 0 | Pass |
+| `low-town-alleys` | 0 | 0 | 0 | 81 → 88 | 0 | 2 → 12 | 0 | 0 | 0 | Pass |
+| `low-town-return` | 1 → 8 | 6 → 62 | 0 | 0 | 0 | 1 → 11 | 5 → 41 | 238 → 355 | 0 | P1 |
 | `low-town-return-face` | 0 | 0 | 0 | 86 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
-| `low-town-return-timeline` | 1 → 5 | 17 → 70 | 17 → 32 | 0 | 0 | 1 → 8 | 0 | 0 | 0 | P0 |
-| `low-town-timeline` | 1 → 5 | 14 → 58 | 14 → 29 | 0 | 0 | 2 → 8 | 0 | 0 | 0 | P0 |
+| `low-town-return-timeline` | 1 → 5 | 17 → 70 | 17 → 32 | 0 | 0 | 1 → 15 | 0 | 0 | 0 | P1 |
+| `low-town-timeline` | 1 → 9 | 14 → 145 | 14 → 57 | 0 | 0 | 2 → 36 | 0 | 0 | 0 | Pass |
 | `mabinogion` | 0 | 0 | 0 | 229 → 230 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
 | `mabinogion-journey` | 2 → 10 | 10 → 61 | 0 | 0 | 3 → 9 | 8 → 9 | 8 → 51 | 175 → 218 | 0 | Pass |
 | `mabinogion-kin` | 0 → 5 | 0 → 34 | 0 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
@@ -124,6 +124,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `river-of-stars-kin` | 2 → 14 | 5 → 80 | 0 | 0 | 0 | 2 → 8 | 0 | 0 | 0 | Pass |
 | `river-of-stars-road` | 1 → 16 | 5 → 89 | 0 | 0 | 1 → 11 | 1 → 6 | 4 → 66 | 288 → 385 | 0 | Pass |
 | `river-of-stars-timeline` | 4 → 7 | 15 → 107 | 15 → 107 | 0 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
+| `seveneves` | 1 → 13 | 2 → 70 | 0 | 0 | 0 | 4 → 14 | 1 → 57 | 0 | 2 → 0 | Pass |
+| `seveneves-council` | 0 | 0 | 0 | 68 → 69 | 0 | 7 → 13 | 0 | 0 | 2 → 0 | Pass |
+| `seveneves-timeline` | 1 → 9 | 20 → 166 | 20 → 78 | 0 | 0 | 7 → 16 | 0 | 0 | 2 → 0 | Pass |
 | `the-lions-of-al-rassan` | 1 → 14 | 5 → 80 | 0 | 0 | 3 → 6 | 1 → 14 | 4 → 65 | 122 → 136 | 0 | Pass |
 | `the-lions-of-al-rassan-kin` | 0 → 9 | 0 → 52 | 0 | 0 | 0 | 1 → 20 | 0 | 0 | 0 | Pass |
 | `the-lions-of-al-rassan-testimony` | 0 | 0 | 0 | 29 → 55 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
@@ -154,17 +157,17 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `chickamauga` | 0 | 0 | 0 | 235 → 240 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `chickamauga-land` | 1 → 8 | 12 → 66 | 0 | 0 | 1 | 1 → 7 | 11 → 53 | 361 → 414 | 0 | Pass |
 | `broken-empire-solomon` | 0 | 0 | 0 | 102 → 100 | 0 | 1 → 4 | 0 | 0 | 0 | P1 |
-| `final-architecture-child` | 0 | 0 | 0 | 74 | 0 | 2 → 4 | 0 | 0 | 0 | P1 |
-| `final-architecture-child-flight` | 2 → 6 | 4 → 24 | 0 | 0 | 0 | 1 → 7 | 2 → 18 | 0 | 0 | P1 |
-| `final-architecture-child-timeline` | 1 → 5 | 19 → 51 | 19 → 39 | 0 | 0 | 3 → 7 | 0 | 0 | 0 | P0 |
-| `low-town-locket` | 0 | 0 | 0 | 38 → 52 | 0 | 1 → 7 | 0 | 0 | 0 | P1 |
-| `low-town-locket-kin` | 0 → 5 | 0 → 25 | 0 | 0 | 0 | 1 → 7 | 0 | 0 | 0 | P0 |
+| `final-architecture-child` | 0 | 0 | 0 | 74 → 78 | 0 | 2 → 5 | 0 | 0 | 0 | Pass |
+| `final-architecture-child-flight` | 2 → 12 | 4 → 49 | 0 | 0 | 0 | 1 → 12 | 2 → 37 | 0 | 0 | P1 |
+| `final-architecture-child-timeline` | 1 → 9 | 19 → 96 | 19 → 74 | 0 | 0 | 3 → 14 | 0 | 0 | 0 | P1 |
+| `low-town-locket` | 0 | 0 | 0 | 38 → 54 | 0 | 1 → 10 | 0 | 0 | 0 | P1 |
+| `low-town-locket-kin` | 0 → 9 | 0 → 48 | 0 | 0 | 0 | 1 → 30 | 0 | 0 | 0 | P1 |
 | `low-town-locket-study` | 1 → 8 | 8 → 63 | 0 | 0 | 0 | 1 → 7 | 7 → 46 | 211 → 361 | 0 | Pass |
-| `low-town-locket-timeline` | 1 → 5 | 14 → 70 | 14 → 32 | 0 | 0 | 1 → 7 | 0 | 0 | 0 | P0 |
-| `low-town-tin` | 0 | 0 | 0 | 32 → 51 | 0 | 1 → 7 | 0 | 0 | 0 | P1 |
-| `low-town-tin-kin` | 0 → 5 | 0 → 24 | 0 | 0 | 0 | 1 → 7 | 0 | 0 | 0 | P0 |
-| `low-town-tin-rooms` | 1 → 8 | 7 → 67 | 0 | 0 | 0 | 1 → 7 | 6 → 52 | 225 → 358 | 0 | P1 |
-| `low-town-tin-timeline` | 1 → 6 | 16 → 74 | 16 → 35 | 0 | 0 | 1 → 8 | 0 | 0 | 0 | P0 |
+| `low-town-locket-timeline` | 1 → 9 | 14 → 165 | 14 → 62 | 0 | 0 | 1 → 37 | 0 | 0 | 0 | P1 |
+| `low-town-tin` | 0 | 0 | 0 | 32 → 53 | 0 | 1 → 8 | 0 | 0 | 0 | Pass |
+| `low-town-tin-kin` | 0 → 9 | 0 → 44 | 0 | 0 | 0 | 1 → 28 | 0 | 0 | 0 | P1 |
+| `low-town-tin-rooms` | 1 → 8 | 7 → 67 | 0 | 0 | 0 | 1 → 12 | 6 → 52 | 225 → 358 | 0 | P1 |
+| `low-town-tin-timeline` | 1 → 6 | 16 → 74 | 16 → 35 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | P1 |
 
 ## Reproduction
 

@@ -1,11 +1,12 @@
 {
   "chart": "diagram",
-  "note": "Read down page 59, across the single picture on page 60, then down page 61. The balloons paraphrase the speakers. The lower strip follows what we see. Open the last picture for the family names. Two notes compare the earlier scenes of flight on pages 8–9 and 36.",
+  "note": "Read down page 59, across the single picture on page 60, then down page 61. The balloons paraphrase the speakers. The lower strip follows what we see. Open the last picture for the family names. Compare the flights on pages 8–9 and 36. Open each page number to see what changes between Mike Collins’s drawing, Pippa Bowland’s colours and Simon Bowland’s lettering in the author interview. Its three steps match the preview panels by their art.",
   "sources": [
     "https://dragoncache.blogspot.com/2026/05/salvations-child-preview.html",
     "https://geekvibesnation.com/salvations-child-character-designs-mike-collins-adrian-tchaikovsky/",
     "https://downthetubes.net/in-review-salvations-child-by-adrian-tchaikovsky/",
-    "https://screenrant.com/salvations-child-adrian-tchaikovsky-graphic-novel-preview/"
+    "https://screenrant.com/salvations-child-adrian-tchaikovsky-graphic-novel-preview/",
+    "https://downthetubes.net/creating-comics-an-interview-with-adrian-tchaikovsky/"
   ],
   "archetype": "board",
   "preferDark": true,
@@ -14,12 +15,17 @@
   "spec": [
     {
       "books": ["Salvation’s Child"],
-      "mark": "text",
-      "at": [222, 85],
-      "text": "Page 59",
-      "size": 22,
-      "tint": "blue",
-      "style": "heading"
+      "mark": "card",
+      "id": "closeup",
+      "name": "A change of focus",
+      "note": "A second face peers over Xavi’s shoulder. Colour floods both faces with blue. The small balloon sits to one side, leaving Xavi’s eyes to carry the warning. The lettering names no enemy.",
+      "refs": [0, 4],
+      "locator": "Preview p. 59 · A change of focus · interview, pencils to final page, sequence 1",
+      "shape": "plain",
+      "title": "Page 59",
+      "box": [113, 65, 218, 36],
+      "size": 24,
+      "tint": "blue"
     },
     {
       "books": ["Salvation’s Child"],
@@ -32,12 +38,17 @@
     },
     {
       "books": ["Salvation’s Child"],
-      "mark": "text",
-      "at": [1178, 85],
-      "text": "Page 61",
-      "size": 22,
-      "tint": "violet",
-      "style": "heading"
+      "mark": "card",
+      "id": "impact",
+      "name": "The panel without a room",
+      "note": "The room disappears. Three faces hang in a dark cloud in the pencils, then stand out blue against orange. In the lettered version a long sound sweeps above them. One of the three is kneeling when the deck reappears.",
+      "refs": [0, 4],
+      "locator": "Preview p. 61 · The panel without a room · interview, pencils to final page, sequence 3",
+      "shape": "plain",
+      "title": "Page 61",
+      "box": [1069, 65, 218, 36],
+      "size": 24,
+      "tint": "violet"
     },
     {
       "books": ["Salvation’s Child"],
@@ -68,8 +79,8 @@
       "id": "window",
       "name": "At the window",
       "locator": "Page 59 · panel 1",
-      "note": "The girl calls to her mother with her hand against the window. Beyond the glass the reader can see stars.",
-      "refs": [0],
+      "note": "The girl calls to her mother with her hand against the window. Beyond the glass the reader can see stars. In Collins’s unlettered drawing a second hand reaches for her from behind. Only the balloon tells us whom she calls.",
+      "refs": [0, 4],
       "shape": "plain",
       "title": "She calls out",
       "box": [77, 179, 276, 108],
@@ -153,12 +164,17 @@
     },
     {
       "books": ["Salvation’s Child"],
-      "mark": "text",
-      "at": [700, 211],
-      "text": "Page 60",
-      "size": 22,
-      "tint": "red",
-      "style": "heading"
+      "mark": "card",
+      "id": "scale",
+      "name": "Where to look on a full page",
+      "note": "Dark hulls nearly vanish in the lines radiating up from the spines. In colour the same ships catch white light against deep blue. The final balloon points at the cluster, locating a human voice in a vast picture.",
+      "refs": [0, 4],
+      "locator": "Preview p. 60 · Where to look on a full page · interview, pencils to final page, sequence 2",
+      "shape": "plain",
+      "title": "Page 60",
+      "box": [591, 189, 218, 36],
+      "size": 24,
+      "tint": "red"
     },
     {
       "books": ["Salvation’s Child"],
@@ -575,6 +591,62 @@
       "size": 20,
       "tint": "teal",
       "style": "caption"
+    },
+    {
+      "books": ["Salvation’s Child"],
+      "mark": "card",
+      "id": "reach",
+      "name": "A hand reaches back",
+      "refs": [0, 4],
+      "locator": "Page 59 · panel 1, pencils and colour",
+      "note": "Xavi faces the glass while a seated figure reaches out behind her. The colours pick out a white wristband at the window and a matching band on the other outstretched arm. The girl keeps her eyes on the stars.",
+      "shape": "plain",
+      "title": "Two reaching hands",
+      "box": [116, 311, 232, 36],
+      "size": 18,
+      "tint": "blue"
+    },
+    {
+      "books": ["Salvation’s Child"],
+      "mark": "card",
+      "id": "distance",
+      "name": "A change of distance",
+      "refs": [0, 4],
+      "locator": "Page 59 · panels 2–3, final lettering",
+      "note": "From a close view of the girl we move to the console. The report gains a prominent balloon beside the headset. A smaller one high in the frame marks the alarm of the woman now holding Xavi.",
+      "shape": "plain",
+      "title": "Back to the console",
+      "box": [116, 496, 232, 36],
+      "size": 18,
+      "tint": "teal"
+    },
+    {
+      "books": ["Salvation’s Child"],
+      "mark": "card",
+      "id": "brace",
+      "name": "Brace for the loom",
+      "locator": "Page 61 · panel 2",
+      "note": "The woman holds the child as a crew member warns them to brace for the mass loom. The firing is still to come in this panel.",
+      "refs": [0],
+      "shape": "plain",
+      "title": "Brace for the loom",
+      "box": [1025, 311, 292, 36],
+      "size": 18,
+      "tint": "violet"
+    },
+    {
+      "books": ["Salvation’s Child"],
+      "mark": "card",
+      "id": "sound",
+      "name": "A burst of sound",
+      "locator": "Page 61 · panel 4",
+      "note": "A sound stretches across the orange panel. Three faces contort beneath the lettering. For a moment no one speaks.",
+      "refs": [0],
+      "shape": "plain",
+      "title": "Three faces in orange",
+      "box": [1025, 496, 292, 36],
+      "size": 18,
+      "tint": "red"
     },
     { "books": ["Salvation’s Child"], "mark": "rule", "points": [[52,752], [1348,752]], "tint": "ink", "weight": 2 },
     {

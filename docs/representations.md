@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,184 events and 1297 links each have a locator and at least one source. The 77 genealogies have 2144 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4665 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,367 events and 1312 links each have a locator and at least one source. The 77 genealogies have 2147 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4686 indexed stops.
 
 <!-- /guide -->
 
@@ -141,7 +141,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Elder Race | [chronicle · 23](../data/elder-race-timeline/geography.json) | — | [board · Who hears?](../data/elder-race-voices/map.json) | — |
 | The Empty Throne | [chronicle · 36](../data/empty-throne-timeline/geography.json) | [13 / 0 / 11](../data/empty-throne-kin/geography.json) | [board · Who gets the last word?](../data/empty-throne-claims/map.json) | — |
 | The Faerie Queene | [warp · narrative · 22](../data/faerie-queene-timeline/geography.json) | [11 / 2 / 7](../data/faerie-queene-kin/geography.json) | [board · At the porch](../data/faerie-queene-endings/map.json) | — |
-| The Final Architecture | [chronicle · 69](../data/final-architecture-timeline/geography.json) | — | [board · At the limit of sight](../data/final-architecture-signals/map.json) | — |
+| The Final Architecture | [chronicle · 101](../data/final-architecture-timeline/geography.json) | — | [board · At the limit of sight](../data/final-architecture-signals/map.json) | — |
 | The Fionavar Tapestry | [warp · narrative · 28](../data/fionavar-timeline/geography.json) | [12 / 0 / 8](../data/fionavar-kin/geography.json) | [board · Out of sight](../data/fionavar-voices/map.json) | — |
 | The Gallic War | [chronicle · 22](../data/gallic-war-timeline/geography.json) | — | [itinerary · The two Gergovias](../data/gallic-war-itinerary/map.json) | — |
 | Tristram Shandy | [chronicle · 29](../data/gatsby-shandy-sterne-timeline/geography.json) | — | [board · A blush in advance](../data/gatsby-shandy-sterne/map.json) | — |
@@ -157,7 +157,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Library Trilogy | [chronicle · 19](../data/library-trilogy-timeline/geography.json) | [16 / 0 / 14](../data/library-trilogy-kin/geography.json) | [board · What can they tell?](../data/library-trilogy-witnesses/map.json) | — |
 | The Locked Tomb | [chronicle · 25](../data/locked-tomb-timeline/geography.json) | — | [board · Whose hands?](../data/locked-tomb-voices/map.json) | — |
 | The Soft Touch | [chronicle · 32](../data/low-town-return-timeline/geography.json) | — | [board · Before the frown](../data/low-town-return-face/map.json) | — |
-| Low Town | [warp · narrative · 29](../data/low-town-timeline/geography.json) | — | [board · An alley and a name](../data/low-town-alleys/map.json) | — |
+| Low Town | [warp · narrative · 57](../data/low-town-timeline/geography.json) | — | [board · An alley and a name](../data/low-town-alleys/map.json) | — |
 | The Lusiads | [warp · narrative · 22](../data/lusiads-timeline/geography.json) | — | [itinerary · Who goes ashore?](../data/lusiads-itinerary/map.json) | — |
 | The Four Branches of the Mabinogi | [chronicle · 72](../data/mabinogion-timeline/geography.json) | [38 / 9 / 23](../data/mabinogion-kin/geography.json) | [board · One child, two names](../data/mabinogion/map.json) | — |
 | Le Morte d’Arthur | [braid · 58](../data/malory-timeline/geography.json) | [36 / 6 / 24](../data/malory-kin/geography.json) | [board · The books at Salisbury](../data/malory/map.json) | — |
@@ -176,7 +176,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Robinson Crusoe | [chronicle · 31](../data/robinson-crusoe-timeline/geography.json) | — | [itinerary · Two visits to the island](../data/robinson-crusoe-itinerary/map.json) | — |
 | The Song of Roland | [chronicle · 38](../data/roland-timeline/geography.json) | — | [itinerary · Twice at Rencesvals](../data/roland-itinerary/map.json) | — |
 | The Sarantine Mosaic | [chronicle · 24](../data/sarantine-mosaic-timeline/geography.json) | [13 / 4 / 4](../data/sarantine-mosaic-kin/geography.json) | [board · The seal and the gate](../data/sarantine-mosaic-gifts/map.json) | — |
-| Seveneves | [chronicle · 20](../data/seveneves-timeline/geography.json) | — | [board · Luisa’s seat](../data/seveneves-council/map.json) | — |
+| Seveneves | [chronicle · 78](../data/seveneves-timeline/geography.json) | — | [board · Luisa’s seat](../data/seveneves-council/map.json) | — |
 | Shadows of the Apt | [chronicle · 30](../data/shadows-of-the-apt-timeline/geography.json) | [10 / 1 / 6](../data/shadows-of-the-apt-kin/geography.json) | [board · A question of proof](../data/shadows-of-the-apt-witnesses/map.json) | — |
 | The Adventurous Simplicissimus | [chronicle · 23](../data/simplicissimus-timeline/geography.json) | — | [itinerary · Two fortnights](../data/simplicissimus-itinerary/map.json) | — |
 | Snow Crash | [clock · 9](../data/snow-crash-timeline/geography.json) | — | [board · What changes hands?](../data/snow-crash-cards/map.json) | — |
@@ -214,9 +214,9 @@ The last column preserves additional visual questions for each work. Empty cells
 | Dogs of War | [chronicle · 16](../data/dogs-of-war-timeline/geography.json) | — | [board · Who is the enemy?](../data/dogs-of-war/map.json) | — |
 | The Hyena and the Hawk | [chronicle · 21](../data/echoes-of-the-fall-basin-timeline/geography.json) | [4 / 0 / 3](../data/echoes-of-the-fall-basin-kin/geography.json) | [board · Two farewells](../data/echoes-of-the-fall-basin-farewells/map.json) | — |
 | The Expert System | [chronicle · 27](../data/expert-system-timeline/geography.json) | — | [board · Who belongs?](../data/expert-system/map.json) | — |
-| Salvation’s Child | [chronicle · 39](../data/final-architecture-child-timeline/geography.json) | — | [board · One page turn](../data/final-architecture-child/map.json) | — |
-| Tomorrow, the Killing | [warp · narrative · 32](../data/low-town-locket-timeline/geography.json) | [13 / 1 / 15](../data/low-town-locket-kin/geography.json) | [board · A promise withheld](../data/low-town-locket/map.json) | — |
-| She Who Waits | [chronicle · 35](../data/low-town-tin-timeline/geography.json) | [14 / 1 / 14](../data/low-town-tin-kin/geography.json) | [board · A name for the disks](../data/low-town-tin/map.json) | — |
+| Salvation’s Child | [chronicle · 74](../data/final-architecture-child-timeline/geography.json) | — | [board · One page turn](../data/final-architecture-child/map.json) | — |
+| Tomorrow, the Killing | [warp · narrative · 62](../data/low-town-locket-timeline/geography.json) | [15 / 1 / 18](../data/low-town-locket-kin/geography.json) | [board · A promise withheld](../data/low-town-locket/map.json) | — |
+| She Who Waits | [chronicle · 35](../data/low-town-tin-timeline/geography.json) | [15 / 1 / 16](../data/low-town-tin-kin/geography.json) | [board · A name for the disks](../data/low-town-tin/map.json) | — |
 | Days of Shattered Faith | [chronicle · 16](../data/tyrant-philosophers-gate-timeline/geography.json) | — | [board · The cost of help](../data/tyrant-philosophers-gate-pay/map.json) | — |
 | Lives of Bitter Rain | [chronicle · 16](../data/tyrant-philosophers-window-timeline/geography.json) | — | — | — |
 | Middlemarch | — | [45 / 14 / 16](../data/middlemarch/geography.json) | — | — |

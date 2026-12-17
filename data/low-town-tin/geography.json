@@ -8,7 +8,8 @@
     "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶50–58 · a drug named for the epidemic",
     "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶59–62 · the cost of one dose",
     "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶63–75 · Truss, Gerald and the mystery of supply",
-    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶76–86 · payment, warning and the return of two objects"
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶76–86 · payment, warning and the return of two objects",
+    "Daniel Polansky, She Who Waits, Hodder & Stoughton, 2013, Chapter 3 ¶¶42–49 · gifts from former pupils and the trick with a returned wallet"
   ],
   "archetype": "board",
   "cartouche": [700, 97],
@@ -374,7 +375,13 @@
       ],
       "tint": "ink",
       "weight": 3,
-      "fill": "gold"
+      "fill": "gold",
+      "id": "trick",
+      "name": "The old method",
+      "books": ["She Who Waits"],
+      "locator": "Chapter 3 ¶¶46–48, 83–86 · a wallet and a bracelet in memory",
+      "note": "At his best the Professor could return something a stranger seemed to have dropped and take something dearer in exchange. Warden recalls a wallet and bracelet. The purse coming back now is his own.",
+      "refs": [0, 7]
     },
     {
       "mark": "shape",
@@ -451,19 +458,6 @@
     {
       "mark": "shape",
       "points": [
-        [681,850], [680.3,856.4], [678.3,862.6], [675.1,868.2], [670.7,873], [665.5,876.8], [659.6,879.5],
-        [653.2,880.8], [646.8,880.8], [640.4,879.5], [634.5,876.8], [629.3,873], [624.9,868.2], [621.7,862.6],
-        [619.7,856.4], [619,850], [619.7,843.6], [621.7,837.4], [624.9,831.8], [629.3,827], [634.5,823.2],
-        [640.4,820.5], [646.8,819.2], [653.2,819.2], [659.6,820.5], [665.5,823.2], [670.7,827], [675.1,831.8],
-        [678.3,837.4], [680.3,843.6], [681,850]
-      ],
-      "tint": "gold",
-      "weight": 2,
-      "fill": "paper"
-    },
-    {
-      "mark": "shape",
-      "points": [
         [791,850], [790.1,858.5], [787.5,866.7], [783.2,874.1], [777.4,880.5], [770.5,885.5], [762.7,889],
         [754.3,890.8], [745.7,890.8], [737.3,889], [729.5,885.5], [722.6,880.5], [716.8,874.1], [712.5,866.7],
         [709.9,858.5], [709,850], [709.9,841.5], [712.5,833.3], [716.8,825.9], [722.6,819.5], [729.5,814.5],
@@ -477,6 +471,25 @@
     {
       "mark": "shape",
       "points": [
+        [681,850], [680.3,856.4], [678.3,862.6], [675.1,868.2], [670.7,873], [665.5,876.8], [659.6,879.5],
+        [653.2,880.8], [646.8,880.8], [640.4,879.5], [634.5,876.8], [629.3,873], [624.9,868.2], [621.7,862.6],
+        [619.7,856.4], [619,850], [619.7,843.6], [621.7,837.4], [624.9,831.8], [629.3,827], [634.5,823.2],
+        [640.4,820.5], [646.8,819.2], [653.2,819.2], [659.6,820.5], [665.5,823.2], [670.7,827], [675.1,831.8],
+        [678.3,837.4], [680.3,843.6], [681,850]
+      ],
+      "tint": "gold",
+      "weight": 2,
+      "fill": "paper",
+      "id": "first-coin",
+      "name": "The first argent",
+      "books": ["She Who Waits"],
+      "locator": "Chapter 3 ¶¶61–62, 76 · one dose at the quoted price",
+      "note": "The first coin alone would pay for a dose at the going rate. It is the Professor who has told Warden that price and said he cannot afford to try the drug himself.",
+      "refs": [0, 4, 6]
+    },
+    {
+      "mark": "shape",
+      "points": [
         [781,850], [780.3,856.4], [778.3,862.6], [775.1,868.2], [770.7,873], [765.5,876.8], [759.6,879.5],
         [753.2,880.8], [746.8,880.8], [740.4,879.5], [734.5,876.8], [729.3,873], [724.9,868.2], [721.7,862.6],
         [719.7,856.4], [719,850], [719.7,843.6], [721.7,837.4], [724.9,831.8], [729.3,827], [734.5,823.2],
@@ -485,8 +498,16 @@
       ],
       "tint": "gold",
       "weight": 2,
-      "fill": "paper"
+      "fill": "paper",
+      "id": "second-coin",
+      "name": "A look across the table",
+      "books": ["She Who Waits"],
+      "locator": "Chapter 3 ¶¶42, 76 · the second payment",
+      "note": "The Professor gives Warden a look. Warden sighs and doubles the payment. His former teacher depends on gifts from old pupils. The story never specifies an agreed fee.",
+      "refs": [0, 6, 7]
     },
+    { "mark": "text", "at": [650, 858], "text": "I", "size": 24, "tint": "gold", "style": "label" },
+    { "mark": "text", "at": [750, 858], "text": "II", "size": 24, "tint": "gold", "style": "label" },
     {
       "mark": "card",
       "box": [960, 793, 398, 113],
@@ -499,7 +520,7 @@
       "name": "What the Professor returns",
       "books": ["She Who Waits"],
       "locator": "Chapter 3 ¶¶83–86 · the parting joke",
-      "note": "The Professor tosses back Warden’s purse after he has already returned the tin. The text leaves the instant of the theft unobserved.",
+      "note": "The Professor tosses back Warden’s purse after he has already returned the tin. Warden asks whether he needs to check it. The text leaves the instant of the theft unobserved.",
       "refs": [0, 6]
     }
   ]

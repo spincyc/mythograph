@@ -1,17 +1,91 @@
 [
-  { "from": "Earth", "to": "Solar colonies", "directed": true, "via": [[359,148], [507,159]], "mode": "starship" },
+  { "from": "Probes", "to": "Castigar", "directed": true, "via": [[122.5,687]], "mode": "starship" },
+  {
+    "from": "Castigar",
+    "to": "Second Dawn",
+    "directed": true,
+    "break": "The probe encounter opens the way to paid transport. The account skips sixteen years to the founding of the first colony."
+  },
+  {
+    "from": "Second Dawn",
+    "to": "Berlenhof",
+    "directed": true,
+    "break": "These are successive settlements. No ship is said to leave Second Dawn for Berlenhof."
+  },
+  {
+    "from": "Berlenhof",
+    "to": "Outposts",
+    "directed": true,
+    "break": "Further industrial colonies appear over the following years, with no common point of departure."
+  },
+  {
+    "from": "Clerk’s World",
+    "to": "Convoys",
+    "directed": true,
+    "break": "The Hanni narrowly escape. The chronology leaves an interval before the first supply voyages."
+  },
+  {
+    "from": "Convoys",
+    "to": "Evacuees",
+    "directed": true,
+    "break": "The same traders carry stores in and people out. The two services need not use the same port."
+  },
+  { "from": "Amraji", "to": "Ark", "directed": true, "via": [[1098.5,687]], "mode": "starship" },
+  {
+    "from": "Ark",
+    "to": "Liftoff",
+    "directed": true,
+    "break": "The view passes from the defenders in action to the ships getting clear of Amraji."
+  },
+  {
+    "from": "Liftoff",
+    "to": "Gamin",
+    "directed": true,
+    "break": "The Gamin is one of the departing vessels. Its own crossing fails."
+  },
+  { "from": "Samark", "to": "Forthbridge", "directed": true, "via": [[121.5,825]], "mode": "starship" },
+  {
+    "from": "Forthbridge",
+    "to": "Pods",
+    "directed": true,
+    "break": "The account moves from the arrival at Forthbridge to the loading of escape craft aboard the Samark. No landing appears."
+  },
+  {
+    "from": "Pods",
+    "to": "Bridge",
+    "directed": true,
+    "break": "The crew try to empty the ship. The view changes to the bridge. No movement of Xavi from a pod is implied."
+  },
+  {
+    "from": "Bridge",
+    "to": "System exit",
+    "directed": true,
+    "break": "After Xavi speaks, the Architect moves away. No other ship is reported to follow."
+  },
+  {
+    "from": "Museum",
+    "to": "Square",
+    "directed": true,
+    "break": "Kris recalls a visit to the museum in orbit before the meeting on the surface. She skips the descent."
+  },
+  { "from": "Square", "to": "Idris", "directed": true, "via": [[741.5,836.5]], "mode": "land" },
+  { "from": "Idris", "to": "Xavi", "directed": true, "via": [[826.5,823.5]], "mode": "land" },
+  { "from": "Xavi", "to": "Dinner", "directed": true, "via": [[912.5,835.5]], "mode": "land" },
+  { "from": "Survey ship", "to": "Mass shadow", "directed": true, "via": [[1142,840]], "mode": "starship" },
+  { "from": "Mass shadow", "to": "Unspace", "directed": true, "via": [[1265,824]], "mode": "starship" },
+  { "from": "Earth", "to": "Solar colonies", "directed": true, "via": [[330,126], [495,114]], "mode": "starship" },
   {
     "from": "Solar colonies",
     "to": "Nearer stars",
     "directed": true,
-    "via": [[863,252], [1020,246]],
+    "via": [[843,165], [1020,154]],
     "mode": "starship"
   },
-  { "from": "Quarters", "to": "Corridor", "directed": true, "via": [[190,424.5]], "mode": "land" },
-  { "from": "Corridor", "to": "Street", "directed": true, "via": [[377,414]], "mode": "land" },
-  { "from": "Street", "to": "Launch pad", "directed": true, "via": [[565.5,463.5]], "mode": "land" },
-  { "from": "Launch pad", "to": "Ladder", "directed": true, "via": [[757.5,463.5]], "mode": "land" },
-  { "from": "Ladder", "to": "Ayou hold", "directed": true, "via": [[961.5,418]], "mode": "land" },
+  { "from": "Quarters", "to": "Corridor", "directed": true, "via": [[190,292.5]], "mode": "land" },
+  { "from": "Corridor", "to": "Street", "directed": true, "via": [[377,286]], "mode": "land" },
+  { "from": "Street", "to": "Launch pad", "directed": true, "via": [[565.5,322]], "mode": "land" },
+  { "from": "Launch pad", "to": "Ladder", "directed": true, "via": [[757.5,316.5]], "mode": "land" },
+  { "from": "Ladder", "to": "Ayou hold", "directed": true, "via": [[961.5,283.5]], "mode": "land" },
   {
     "from": "Ayou hold",
     "to": "Port control",
@@ -30,12 +104,12 @@
     "directed": true,
     "break": "The page turns from Charity to the classroom, without showing how Marta gets there."
   },
-  { "from": "Classroom", "to": "Rail", "directed": true, "via": [[488,657]], "mode": "land" },
-  { "from": "Concourse", "to": "Hermes", "directed": true, "via": [[810.5,635]], "mode": "land" },
-  { "from": "Hermes", "to": "Boarding", "directed": true, "via": [[955.5,634.5]], "mode": "land" },
-  { "from": "Boarding", "to": "Cabin", "directed": true, "via": [[1096,680.5]], "mode": "land" },
-  { "from": "Cabin", "to": "Ascent", "directed": true, "via": [[1231.5,670.5]], "mode": "air" },
-  { "from": "Window", "to": "Deck", "directed": true, "via": [[321,867.5]], "mode": "land" },
-  { "from": "Deck", "to": "In Marta’s arms", "directed": true, "via": [[592.5,855.5]], "mode": "land" },
-  { "from": "In Marta’s arms", "to": "Away from the glass", "directed": true, "via": [[890.5,852]], "mode": "land" }
+  { "from": "Classroom", "to": "Rail", "directed": true, "via": [[488,446.5]], "mode": "land" },
+  { "from": "Concourse", "to": "Hermes", "directed": true, "via": [[810.5,420.5]], "mode": "land" },
+  { "from": "Hermes", "to": "Boarding", "directed": true, "via": [[955.5,417]], "mode": "land" },
+  { "from": "Boarding", "to": "Cabin", "directed": true, "via": [[1096,447.5]], "mode": "land" },
+  { "from": "Cabin", "to": "Ascent", "directed": true, "via": [[1231.5,450]], "mode": "air" },
+  { "from": "Window", "to": "Deck", "directed": true, "via": [[566.5,561]], "mode": "land" },
+  { "from": "Deck", "to": "In Marta’s arms", "directed": true, "via": [[784,541.5]], "mode": "land" },
+  { "from": "In Marta’s arms", "to": "Away from the glass", "directed": true, "via": [[1021,537.5]], "mode": "land" }
 ]
