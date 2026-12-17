@@ -1,0 +1,434 @@
+{
+  "title": "Crime and Punishment",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/2554/pg2554.txt",
+    "https://dostmirkult.ru/images/2023-1/09_Mochalova_243-260.pdf",
+    "https://peterburg2.ru/articles/marshrut-po-peterburgu-adresa-geroev-romana-prestuplenie-i-nakazanie-231759.html",
+    "https://ru.wikipedia.org/wiki/Дом_Раскольникова",
+    "https://www.openstreetmap.org/copyright",
+    "https://openfreemap.org/",
+    "https://www.saintcapybaras.com/Home/GetStateExamination/177?page=4#page=36",
+    "https://ru.wikipedia.org/wiki/Церковь_Спаса_на_Сенной",
+    "https://mostotrest-spb.ru/bridges/podyacheskij",
+    "https://www.literatura5.narod.ru/voznesenskiy1.html",
+    "https://saintcapybaras.com/Home/GetStateExamination/15802?page=128#page=28",
+    "https://mostotrest-spb.krti.gov.spb.ru/bridges/blagoveshhenskij"
+  ],
+  "limits": "Petersburg in six parts. The routes suggest streets between the places Garnett names. The Siberian epilogue lies beyond the map.",
+  "routes": [
+    {
+      "name": "Raskolnikov, the rehearsal",
+      "time": "I.1",
+      "refs": [0, 1, 2, 3, 4, 8],
+      "note": "Raskolnikov knows the distance from his gate to Alyona’s door by heart. He takes his father’s watch to her and tries to learn when she will be alone.",
+      "stops": ["S. Place?", "Kokushkin Bridge", "Pawnbroker’s house?"],
+      "visits": [
+        {
+          "id": "rehearsal/lodging",
+          "place": "S. Place?",
+          "label": "Seven hundred and thirty steps",
+          "locator": "I.1",
+          "note": "On a hot July evening he slips past his landlady. Readers place S. Place at Stolyarny Lane and Srednyaya Meshchanskaya, now 19 Grazhdanskaya.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "rehearsal/bridge",
+          "place": "Kokushkin Bridge",
+          "label": "Towards K. bridge",
+          "locator": "I.1",
+          "note": "He heads towards K. bridge. A crossing at Kokushkin is a guess. There is no Podyachesky Bridge farther down the canal until 1906.",
+          "refs": [0, 1, 4, 8]
+        },
+        {
+          "id": "rehearsal/watch",
+          "place": "Pawnbroker’s house?",
+          "label": "The watch",
+          "locator": "I.1",
+          "note": "A huge house has two gates, two yards and a back stair. Guides place it between the canal and Srednyaya Podyacheskaya. A German clerk is moving out across the landing.",
+          "refs": [0, 1, 2, 4]
+        }
+      ]
+    },
+    {
+      "name": "Raskolnikov, the dream of the mare",
+      "time": "I.5",
+      "refs": [0, 4, 5, 6, 7, 1],
+      "note": "He falls asleep in the bushes and dreams he is a little boy again. On his way home he hears when Lizaveta will be out.",
+      "stops": ["Petrovsky Island", "Haymarket", "S. Place?"],
+      "visits": [
+        {
+          "id": "dream/bushes",
+          "place": "Petrovsky Island",
+          "label": "The mare",
+          "locator": "I.5",
+          "note": "He crosses Vassilyevsky Ostrov and falls asleep on Petrovsky Island. The crowd beating the mare to death belongs to a dream of his childhood.",
+          "refs": [0, 4, 5]
+        },
+        {
+          "id": "dream/invitation",
+          "place": "Haymarket",
+          "label": "An invitation to Lizaveta",
+          "locator": "I.5",
+          "note": "Traders are packing up near the Church of the Assumption. He hears a couple ask Lizaveta to come at seven the next evening. Alyona will be alone.",
+          "refs": [0, 4, 6, 7]
+        },
+        {
+          "id": "dream/home",
+          "place": "S. Place?",
+          "label": "Close to his door",
+          "locator": "I.5",
+          "note": "It is only a few steps home. He feels he has lost the power to choose.",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "Raskolnikov, with the axe",
+      "time": "I.6–7",
+      "refs": [0, 1, 3, 4, 2],
+      "note": "He takes an axe from the porter’s room and walks past the garden to Alyona’s gate. The back stair brings him up past the painters and gives him a place to hide on the way down.",
+      "stops": [
+        "S. Place?", "Past the garden", "Pawnbroker’s house?", "The gate", "Wet paint", "The torn card",
+        "Alyona’s flat", "Top landing", "Wet paint", "The gate", "S. Place?"
+      ],
+      "visits": [
+        {
+          "id": "axe/loop",
+          "place": "S. Place?",
+          "label": "A loop inside his coat",
+          "locator": "I.6",
+          "note": "He misses his chance to take an axe from the kitchen. He slips one from the porter’s room into a loop under his coat.",
+          "refs": [0, 1, 3]
+        },
+        {
+          "id": "axe/fountains",
+          "place": "Past the garden",
+          "label": "Fountains in the heat",
+          "locator": "I.6",
+          "note": "As he passes the Yusupov garden, he thinks how fountains might cool the squares. The route along Sadovaya is a guess.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "axe/house",
+          "place": "Pawnbroker’s house?",
+          "label": "A clock strikes once",
+          "locator": "I.6",
+          "note": "By the gate he hears a clock and wonders whether it is already half past seven. He fears he is late.",
+          "refs": [0, 2, 4]
+        },
+        {
+          "id": "axe/gate",
+          "place": "The gate",
+          "label": "A load of hay",
+          "locator": "I.6",
+          "note": "A huge waggon of hay fills the gateway and hides him from view. He slips right and finds the stairs.",
+          "refs": [0]
+        },
+        {
+          "id": "axe/painters",
+          "place": "Wet paint",
+          "label": "The open door",
+          "locator": "I.6",
+          "note": "Nikolay and Dmitri are at work one floor above the ground. Neither looks up.",
+          "refs": [0]
+        },
+        {
+          "id": "axe/card",
+          "place": "The torn card",
+          "label": "The empty flat below",
+          "locator": "I.6",
+          "note": "Other doors are shut. A torn visiting card suggests the people under Alyona’s flat have left.",
+          "refs": [0]
+        },
+        {
+          "id": "axe/sisters",
+          "place": "Alyona’s flat",
+          "label": "The two sisters",
+          "locator": "I.7",
+          "note": "He kills Alyona by the door and pulls a box from under the bed. He runs out of the bedroom to find Lizaveta in the front room. He kills her too and grips the axe while the door shakes.",
+          "refs": [0]
+        },
+        {
+          "id": "axe/hook",
+          "place": "Top landing",
+          "label": "The hook rattles",
+          "locator": "I.7, II.4",
+          "note": "Koch rings and rings. Pestryakov, a law student, hears the hook rattle inside and knows somebody is at home. He goes for the porter and Koch loses patience and follows him down.",
+          "refs": [0]
+        },
+        {
+          "id": "axe/hide",
+          "place": "Wet paint",
+          "label": "Against the wall",
+          "locator": "I.7, II.4",
+          "note": "Nikolay and Dmitri chase each other out of the gate. Raskolnikov slips into their empty flat and waits beside the wet paint as the men pass him on the way up.",
+          "refs": [0]
+        },
+        {
+          "id": "axe/escape",
+          "place": "The gate",
+          "label": "Through the gateway",
+          "locator": "I.7",
+          "note": "He runs down the last flight. The gateway is empty when he turns left into the street.",
+          "refs": [0]
+        },
+        {
+          "id": "axe/return",
+          "place": "S. Place?",
+          "label": "The axe goes back",
+          "locator": "I.7",
+          "note": "He goes a long way round by the canal. At home he gets the axe back into the porter’s room without being seen.",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "Raskolnikov, hiding the things",
+      "time": "II.1–2",
+      "refs": [0, 2, 4, 1, 9, 5, 11],
+      "note": "He takes the purse and pledges out of his room. There are too many people along the canal, so he turns towards the Neva and sees a yard.",
+      "stops": ["Police office", "S. Place?", "Yard with the stone", "Razumihin’s", "Nikolaevsky Bridge"],
+      "visits": [
+        {
+          "id": "stone/debt",
+          "place": "Police office",
+          "label": "Only a debt",
+          "locator": "II.1",
+          "note": "A summons turns out to concern a debt. The new office is about a quarter of a mile away. Guides disagree about the address.",
+          "refs": [0, 2, 4]
+        },
+        {
+          "id": "stone/paper",
+          "place": "S. Place?",
+          "label": "Behind the paper",
+          "locator": "II.2",
+          "note": "He hurries back to the garret. He takes the purse and the little boxes from the hole behind the wallpaper.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "stone/yard",
+          "place": "Yard with the stone",
+          "label": "Nothing spent",
+          "locator": "II.2, V.4",
+          "note": "A blank wall and a hoarding screen him as he hides the purse and trinkets under a rough stone. The yard at 3–5 Voznesensky Prospect is a guess. He spends none of it.",
+          "refs": [0, 4, 9]
+        },
+        {
+          "id": "stone/friend",
+          "place": "Razumihin’s",
+          "label": "His friend’s garret",
+          "locator": "II.2",
+          "note": "At the Little Neva he recognises the house near the bridge to Vassilyevsky Ostrov. He climbs to the fifth floor and finds Razumihin writing.",
+          "refs": [0, 4, 5]
+        },
+        {
+          "id": "stone/coin",
+          "place": "Nikolaevsky Bridge",
+          "label": "Twenty copecks",
+          "locator": "II.2",
+          "note": "A coachman whips him on the bridge. A woman gives him a coin and he throws it into the Neva.",
+          "refs": [0, 4, 5, 11]
+        }
+      ]
+    },
+    {
+      "name": "Raskolnikov, back to the bell",
+      "time": "II.6–7",
+      "refs": [0, 2, 4, 1],
+      "note": "He teases Zametov with a story about hiding stolen goods. He nearly goes to the police, then finds himself at the very door he once heard shaking.",
+      "stops": ["Palais de Cristal", "Voznesensky Bridge", "Pawnbroker’s house?", "Marmeladovs’"],
+      "visits": [
+        {
+          "id": "return/tea",
+          "place": "Palais de Cristal",
+          "label": "Tea with Zametov",
+          "locator": "II.6",
+          "note": "At the Palais de Cristal he tells Zametov how he would hide jewels under a stone. A site near Sadovaya is only a guess.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "return/rail",
+          "place": "Voznesensky Bridge",
+          "label": "X. Bridge",
+          "locator": "II.6",
+          "note": "A tall woman in a kerchief with a long yellow face throws herself into the canal beside him. A policeman pulls her out. Readers place X. Bridge at Voznesensky.",
+          "refs": [0, 2, 4]
+        },
+        {
+          "id": "return/bell",
+          "place": "Pawnbroker’s house?",
+          "label": "The sound of the bell",
+          "locator": "II.6",
+          "note": "He turns aside from the police office and goes back up to the flat. Workmen are covering the yellow walls in white paper with lilac flowers.",
+          "refs": [0, 1, 2]
+        },
+        {
+          "id": "return/carriage",
+          "place": "Marmeladovs’",
+          "label": "Kozel’s house",
+          "locator": "I.2, II.7",
+          "note": "A carriage runs over Marmeladov thirty yards from Kozel’s house. They carry him home to Katerina Ivanovna. Sonia comes from her own lodgings in time to see him die.",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "Raskolnikov, the reading of Lazarus",
+      "time": "IV.4",
+      "refs": [0, 1, 2],
+      "note": "He looks for Sonia and asks her to read to him. The man on the other side of the locked door listens to them both.",
+      "stops": ["Sonia’s house", "Sonia’s room"],
+      "visits": [
+        {
+          "id": "lazarus/house",
+          "place": "Sonia’s house",
+          "label": "The Kapernaumovs",
+          "locator": "IV.4",
+          "note": "Sonia rents one room in an old green house of three storeys on the canal. One proposed address is 73 Griboyedov Canal.",
+          "refs": [0, 1, 2]
+        },
+        {
+          "id": "lazarus/candle",
+          "place": "Sonia’s room",
+          "label": "One candle",
+          "locator": "IV.4",
+          "note": "Three windows run aslant above the canal. By a single candle Sonia reads the raising of Lazarus while Raskolnikov sits at her table.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Svidrigaïlov, the last night",
+      "time": "VI.3–6",
+      "refs": [0, 4, 10, 2, 5],
+      "note": "Svidrigaïlov shows Dounia where he heard her brother’s confession. After his last calls he crosses the Little Neva and finds a hotel. At dawn he walks out into the mist.",
+      "stops": ["X. Prospect tavern", "Sonia’s house", "The empty room", "Sonia’s house", "Little Neva", "The tower"],
+      "visits": [
+        {
+          "id": "night/window",
+          "place": "X. Prospect tavern",
+          "label": "The open window",
+          "locator": "VI.3",
+          "note": "Svidrigaïlov sits at a tavern window thirty or forty paces from the Haymarket. X. Prospect may be Obukhovsky Prospect, now Moskovsky.",
+          "refs": [0, 4, 10]
+        },
+        {
+          "id": "night/lodgings",
+          "place": "Sonia’s house",
+          "label": "The adjoining flat",
+          "locator": "VI.5",
+          "note": "He takes Dounia to his rooms in the same building as Sonia. He offers to show her how he knows her brother’s secret.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "night/ear",
+          "place": "The empty room",
+          "label": "A listener at the door",
+          "locator": "IV.4, VI.5",
+          "note": "Svidrigaïlov stands at the locked door to hear Sonia and Raskolnikov. Afterwards he brings a chair so he can sit the next time. He shows Dounia the spot.",
+          "refs": [0]
+        },
+        {
+          "id": "night/farewell",
+          "place": "Sonia’s house",
+          "label": "A last call",
+          "locator": "VI.6",
+          "note": "He comes back soaked to the skin. He goes to Sonia and leaves her money.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "night/river",
+          "place": "Little Neva",
+          "label": "At midnight",
+          "locator": "VI.6",
+          "note": "The wind rises as he stops to look at the black water. The particular bridge over the Little Neva is a guess.",
+          "refs": [0, 4, 5]
+        },
+        {
+          "id": "night/gates",
+          "place": "The tower",
+          "label": "The copper helmet",
+          "locator": "VI.6",
+          "note": "He leaves the hotel in a mist and turns towards a high tower. He shoots himself in front of a little man in a soldier’s coat and a copper helmet. The site is a guess.",
+          "refs": [0, 5]
+        }
+      ]
+    },
+    {
+      "name": "Raskolnikov, the last walk",
+      "time": "VI.7–8",
+      "refs": [0, 1, 3, 2, 4, 6, 7],
+      "note": "He goes to Sonia for a cross. The crowd laughs at his bow in the square. Only on his second climb up the police stairs does he confess.",
+      "stops": [
+        "The garret", "S. Place?", "Sonia’s house", "Haymarket", "Police office", "Police stairs", "Sonia waits",
+        "Police stairs"
+      ],
+      "visits": [
+        {
+          "id": "last/garret",
+          "place": "The garret",
+          "label": "The cupboard under the roof",
+          "locator": "I.3, I.6, II.1, VI.7",
+          "note": "Nastasya brings tea to the garret thirteen steps up. A sofa fills one wall of a room six paces long. Here he says goodbye to Dounia.",
+          "refs": [0]
+        },
+        {
+          "id": "last/door",
+          "place": "S. Place?",
+          "label": "Out into the street",
+          "locator": "VI.7–8",
+          "note": "He goes out with Dounia. Fifty paces on she looks back, and he turns and sees her.",
+          "refs": [0, 1, 3]
+        },
+        {
+          "id": "last/cross",
+          "place": "Sonia’s house",
+          "label": "The cypress cross",
+          "locator": "VI.8",
+          "note": "He comes to Sonia for his cross. She crosses him and puts it round his neck.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "last/bow",
+          "place": "Haymarket",
+          "label": "He kisses the earth",
+          "locator": "VI.8",
+          "note": "Sonia has told him to kneel at a crossroads and tell everyone. He kneels and kisses the earth, and people laugh. He does not say the words.",
+          "refs": [0, 4, 6, 7]
+        },
+        {
+          "id": "last/office",
+          "place": "Police office",
+          "label": "From the square",
+          "locator": "II.1, VI.8",
+          "note": "He heads for the office in the new house. Garnett calls it the fourth floor on his first visit and the third storey on his last.",
+          "refs": [0, 2, 4]
+        },
+        {
+          "id": "last/silence",
+          "place": "Police stairs",
+          "label": "Once up",
+          "locator": "VI.8",
+          "note": "Ilya Petrovitch tells him of Svidrigaïlov’s death. Raskolnikov leaves without admitting what he has done.",
+          "refs": [0]
+        },
+        {
+          "id": "last/yard",
+          "place": "Sonia waits",
+          "label": "Back down",
+          "locator": "VI.8",
+          "note": "He steadies himself against the wall on the way down. Sonia stands pale in the yard and clasps her hands.",
+          "refs": [0]
+        },
+        {
+          "id": "last/confession",
+          "place": "Police stairs",
+          "label": "Up again",
+          "locator": "VI.8",
+          "note": "He turns and climbs the stairs again. This time he tells Ilya Petrovitch that he killed Alyona and Lizaveta.",
+          "refs": [0]
+        }
+      ]
+    }
+  ]
+}

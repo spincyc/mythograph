@@ -18,7 +18,7 @@ test("a companion sheet stays out of the taxonomy, and every volume on it opens 
     "jane-eyre", "the-moonstone", "woman-in-white", "pride-and-prejudice",
     "two-cities", "middlemarch", "baker-street", "great-expectations",
     "satis-house", "the-last-man", "frankenstein", "frankenstein-pursuit",
-    "wuthering-heights", "anna-karenina", "brothers-karamazov",
+    "wuthering-heights", "anna-karenina", "brothers-karamazov", "crime-and-punishment",
   ]);
   const roots = new Set(require("../data/taxonomy.json").collections.map(c => c.title));
   for (const w of companions) {
