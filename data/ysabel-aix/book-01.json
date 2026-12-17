@@ -1,0 +1,131 @@
+{
+  "title": "Ysabel",
+  "sources": [
+    "https://brightweavings.com/prologue-to-ysabel/",
+    "https://brightweavings.com/books/books/ysabel/",
+    "https://brightweavings.com/hsysabel-2/",
+    "https://brightweavings.com/index-5/",
+    "https://www.penguinrandomhouse.com/books/289593/ysabel-by-guy-gavriel-kay/readers-guide/"
+  ],
+  "limits": "The prologue gives east and west. The two drawings have independent scales. The buildings, terrain, poses and bends are schematic. Chapter 5 gives no street plan. The café view puts the conversation beside Ned’s earlier turn and the later attack. Boars forage outside the fence especially in winter. None appears at this spring dawn. The visit to Entremont falls beyond the café selection.",
+  "routes": [
+    {
+      "name": "Across the valley",
+      "time": "Prologue",
+      "note": "The arrows show sight and sound. The photographers have yet to leave.",
+      "visits": [
+        {
+          "id": "dawn/woods",
+          "place": "The villa",
+          "label": "The eastern trees",
+          "locator": "Prologue · opening paragraphs",
+          "note": "The oaks reach the wire fence. Boars forage outside, especially in winter. This morning is spring. Light picks out the tops of the cypresses first.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=east" }
+          ]
+        },
+        {
+          "id": "dawn/west",
+          "place": "Aix cathedral",
+          "label": "The bell tower",
+          "locator": "Prologue · valley view and waxing moon",
+          "note": "Nothing hides Aix to the west. The cathedral tower stands out, and its bells carry back to the villa.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=bells" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["The villa", "Aix cathedral"],
+      "refs": [0]
+    },
+    {
+      "name": "Ned",
+      "time": "Chapters 1 and 5",
+      "note": "The chapter 1 overview places Ned inside the cathedral. Chapter 5 lets him tell us where he turned back.",
+      "visits": [
+        {
+          "id": "ned/grate",
+          "place": "Aix cathedral",
+          "label": "At the grate",
+          "locator": "BrightWeavings overview · chapter 1",
+          "note": "Edward photographs the outside. Ned and Kate find a man at the grate by the baptistery. The drawing leaves the exact spot inside the cathedral open.",
+          "refs": [1],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=grate" }
+          ]
+        },
+        {
+          "id": "ned/square",
+          "place": "Market square",
+          "label": "Halfway across",
+          "locator": "Chapter 5 · Ned answers Phelan",
+          "note": "Ned says later that he was halfway across when he checked the café again. He cannot account for the impulse.",
+          "refs": [2],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=square" }
+          ]
+        },
+        {
+          "id": "ned/return",
+          "place": "Café door",
+          "label": "A surprise",
+          "locator": "Chapter 5 · the blocked exit",
+          "note": "He stands between the table and the door. The man who thought him gone is startled.",
+          "refs": [2],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=door" }
+          ]
+        },
+        {
+          "id": "ned/seat",
+          "place": "Café table",
+          "label": "Across the paper",
+          "locator": "Chapter 5 · the folded newspaper and the warning",
+          "note": "The paper lies between them. When Phelan warns him away from Entremont on the eve of Beltaine, Ned connects the place with something Kate said.",
+          "refs": [2],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=warning" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Aix cathedral", "Market square", "Café door", "Café table"],
+      "refs": [1, 2]
+    },
+    {
+      "name": "Phelan",
+      "time": "Chapter 5",
+      "note": "He followed the pair yesterday. Today he waits behind Le Monde. The street is his last position in this passage.",
+      "visits": [
+        {
+          "id": "man/table",
+          "place": "Café table",
+          "label": "A lapse",
+          "locator": "Chapter 5 · the newspaper and the admission · Kay’s introduction · Penguin’s café question",
+          "note": "Kay names Phelan as the observer. Penguin describes him as bald. He has stopped hiding himself from Ned too soon.",
+          "refs": [2, 3, 4],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=screen" }
+          ]
+        },
+        {
+          "id": "man/street",
+          "place": "The street",
+          "label": "Outside at last",
+          "locator": "Chapter 5 · final paragraphs",
+          "note": "Phelan walks through the door. Dogs waiting near the market attack him as he reaches the street.",
+          "refs": [2],
+          "links": [
+            { "label": "Read the scene", "hash": "#ysabel-timeline?event=dogs" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Café table", "The street"],
+      "refs": [2, 3, 4]
+    }
+  ]
+}

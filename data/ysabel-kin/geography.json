@@ -1,0 +1,278 @@
+{
+  "chart": "genealogy",
+  "note": "Ned shares his father’s name. His mother and aunt share a silence. Gobble traces Ned’s ancestry farther back to Ysabel. The dotted line skips unnamed generations. She reasons that one rival must also be his ancestor without saying which one.",
+  "sources": [
+    "https://brightweavings.com/ysabelguide/",
+    "https://www.penguinrandomhouse.com/books/289593/ysabel-by-guy-gavriel-kay/readers-guide/",
+    "https://brightweavings.com/books/books/ysabel/"
+  ],
+  "cartouche": [700, 54],
+  "subtitle": "Ned’s family and the old story",
+  "houses": [
+    { "id": "family", "name": "Ned’s family", "color": "#743933" },
+    { "id": "old", "name": "The old story", "color": "#265d62" }
+  ],
+  "nodes": [
+    {
+      "id": "dave",
+      "name": "Dave",
+      "epithet": "Ned’s uncle",
+      "house": "family",
+      "w": 180,
+      "h": 76,
+      "size": 17,
+      "locator": "Penguin · family history and Fionavar questions",
+      "note": "The publisher names Dave as Ned’s uncle and points to his earlier travels with Kim. The journey belongs to Kay’s Fionavar trilogy.",
+      "refs": [1],
+      "at": [156, 268],
+      "generation": 0
+    },
+    {
+      "id": "kim",
+      "name": "Kim",
+      "epithet": "Ned’s aunt",
+      "house": "family",
+      "w": 180,
+      "h": 76,
+      "size": 17,
+      "locator": "Gobble · Question on the two stories · Penguin · family history and Fionavar questions",
+      "note": "Danger to Ned brings Kim and Meghan together after twenty-five years of silence. Penguin connects the breach to Kim and Dave’s history in Kay’s Fionavar trilogy.",
+      "refs": [0, 1],
+      "major": true,
+      "solid": true,
+      "at": [428, 268],
+      "generation": 0
+    },
+    {
+      "id": "meghan",
+      "name": "Meghan",
+      "epithet": "Ned’s mother",
+      "house": "family",
+      "w": 180,
+      "h": 76,
+      "size": 17,
+      "locator": "BrightWeavings overview · the Marriners · Penguin · family history and Fionavar questions",
+      "note": "Meghan is working in Sudan when Ned goes to Provence with his father. Danger to Ned brings her back into contact with her sister Kim.",
+      "refs": [2, 1],
+      "major": true,
+      "solid": true,
+      "at": [700, 268],
+      "generation": 0
+    },
+    {
+      "id": "father",
+      "name": "Edward Marriner",
+      "epithet": "Ned’s father",
+      "house": "family",
+      "w": 180,
+      "h": 76,
+      "size": 17,
+      "locator": "BrightWeavings overview · the Marriners · Penguin · question on names",
+      "note": "The photographer takes his son to Provence. Penguin points out that father and son are both called Edward.",
+      "refs": [2, 1],
+      "at": [972, 268],
+      "generation": 0
+    },
+    {
+      "id": "ysabel",
+      "name": "Ysabel",
+      "epithet": "Reported ancestor",
+      "house": "old",
+      "w": 180,
+      "h": 76,
+      "size": 17,
+      "locator": "Gobble · Question on whose story it is · ending",
+      "note": "Gobble says the ending reveals Ned’s descent from Ysabel. She supplies neither intervening names nor a line through a particular parent. The old story stands apart from Ned’s parents’ generation.",
+      "refs": [0],
+      "major": true,
+      "at": [1244, 268],
+      "generation": 0
+    },
+    {
+      "id": "ned",
+      "name": "Ned Marriner",
+      "epithet": "Edward, the son",
+      "house": "family",
+      "w": 220,
+      "h": 90,
+      "size": 18,
+      "locator": "Gobble · Question on time · p. 287 · Penguin · question on names",
+      "note": "Ned can count the years his mother and aunt spent apart. Neither sister can live those years again. He shares his father’s first name, Edward. Ned is the son’s familiar name.",
+      "refs": [0, 1],
+      "major": true,
+      "aliases": ["Edward"],
+      "at": [700, 572],
+      "generation": 1
+    }
+  ],
+  "unions": [],
+  "edges": [
+    {
+      "from": "kim",
+      "to": "meghan",
+      "kind": "kin",
+      "label": "Sisters",
+      "pinLabel": true,
+      "note": "[1] [2] Gobble · Question on the two stories · Penguin · family history and Fionavar questions · Danger to Ned brings Kim and Meghan together after twenty-five years of silence. Penguin connects the breach to Kim and Dave’s history in Kay’s Fionavar trilogy."
+    },
+    {
+      "from": "dave",
+      "to": "ned",
+      "kind": "kin",
+      "label": "Uncle",
+      "pinLabel": true,
+      "note": "[2] Penguin · family history and Fionavar questions · Penguin names Dave as Ned’s uncle."
+    },
+    {
+      "from": "kim",
+      "to": "ned",
+      "kind": "kin",
+      "label": "Aunt",
+      "pinLabel": true,
+      "note": "[2] Penguin · family history and Fionavar questions · Kim is his mother’s sister."
+    },
+    {
+      "from": "meghan",
+      "to": "ned",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "[3] BrightWeavings overview · the Marriners · Meghan is Ned’s mother."
+    },
+    {
+      "from": "father",
+      "to": "ned",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "[3] BrightWeavings overview · the Marriners · Edward is Ned’s father."
+    },
+    {
+      "from": "ysabel",
+      "to": "ned",
+      "kind": "ancestor",
+      "label": "Gobble’s account",
+      "pinLabel": true,
+      "note": "[1] Gobble · Question on whose story it is · ending · Gobble says the ending reveals Ned’s descent from Ysabel. She supplies neither intervening names nor a line through a particular parent. The old story stands apart from Ned’s parents’ generation.",
+      "dotted": true
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "The breach",
+      "locator": "Gobble · Question on the two stories · Penguin · family history and Fionavar questions",
+      "note": "Danger to Ned brings Kim and Meghan together after twenty-five years of silence. Penguin connects the breach to Kim and Dave’s history in Kay’s Fionavar trilogy.",
+      "refs": [0, 1],
+      "marks": [
+        { "text": "Twenty-five years apart", "at": [564, 152], "size": 23, "italic": false },
+        { "path": "M428 169L428 209", "weight": 4, "stroke": "pen" },
+        { "path": "M439.3 169L439.3 209", "weight": 4, "stroke": "pen" },
+        { "path": "M450.7 169L450.7 209", "weight": 4, "stroke": "pen" },
+        { "path": "M462 169L462 209", "weight": 4, "stroke": "pen" },
+        { "path": "M473.3 169L473.3 209", "weight": 4, "stroke": "pen" },
+        { "path": "M484.7 169L484.7 209", "weight": 4, "stroke": "pen" },
+        { "path": "M496 169L496 209", "weight": 4, "stroke": "pen" },
+        { "path": "M507.3 169L507.3 209", "weight": 4, "stroke": "pen" },
+        { "path": "M518.7 169L518.7 209", "weight": 4, "stroke": "pen" },
+        { "path": "M530 169L530 209", "weight": 4, "stroke": "pen" },
+        { "path": "M541.3 169L541.3 209", "weight": 4, "stroke": "pen" },
+        { "path": "M552.7 169L552.7 209", "weight": 4, "stroke": "pen" },
+        { "path": "M564 169L564 209", "weight": 4, "stroke": "pen" },
+        { "path": "M575.3 169L575.3 209", "weight": 4, "stroke": "pen" },
+        { "path": "M586.7 169L586.7 209", "weight": 4, "stroke": "pen" },
+        { "path": "M598 169L598 209", "weight": 4, "stroke": "pen" },
+        { "path": "M609.3 169L609.3 209", "weight": 4, "stroke": "pen" },
+        { "path": "M620.7 169L620.7 209", "weight": 4, "stroke": "pen" },
+        { "path": "M632 169L632 209", "weight": 4, "stroke": "pen" },
+        { "path": "M643.3 169L643.3 209", "weight": 4, "stroke": "pen" },
+        { "path": "M654.7 169L654.7 209", "weight": 4, "stroke": "pen" },
+        { "path": "M666 169L666 209", "weight": 4, "stroke": "pen" },
+        { "path": "M677.3 169L677.3 209", "weight": 4, "stroke": "pen" },
+        { "path": "M688.7 169L688.7 209", "weight": 4, "stroke": "pen" },
+        { "path": "M700 169L700 209", "weight": 4, "stroke": "pen" },
+        { "text": "The sisters meet again", "at": [700, 723], "size": 30, "italic": false },
+        { "text": "Danger to Ned brings them together.", "at": [700, 765], "size": 21, "italic": true },
+        { "text": "Who can give them those years back?", "at": [700, 798], "size": 21, "italic": true }
+      ]
+    },
+    {
+      "name": "The two Edwards",
+      "locator": "Gobble · Coming of age · Arles · pp. 130–131",
+      "note": "The frame recalls Edward gauging a view with his hands. In Gobble’s account Ned looks at his father and sees the grey in his hair.",
+      "refs": [0],
+      "marks": [
+        { "path": "M177 539L133 539L133 575", "weight": 4, "stroke": "trim" },
+        { "path": "M177 667L133 667L133 631", "weight": 4, "stroke": "trim" },
+        { "path": "M299 539L343 539L343 575", "weight": 4, "stroke": "trim" },
+        { "path": "M299 667L343 667L343 631", "weight": 4, "stroke": "trim" },
+        {
+          "path": "M283 603L282.4 610L280.8 616.9L278.1 623.4L274.4 629.5L269.8 634.8L264.5 639.4L258.4 643.1L251.9 645.8L245 647.4L238 648L231 647.4L224.1 645.8L217.6 643.1L211.5 639.4L206.2 634.8L201.6 629.5L197.9 623.4L195.2 616.9L193.6 610L193 603L193.6 596L195.2 589.1L197.9 582.6L201.6 576.5L206.2 571.2L211.5 566.6L217.6 562.9L224.1 560.2L231 558.6L238 558L245 558.6L251.9 560.2L258.4 562.9L264.5 566.6L269.8 571.2L274.4 576.5L278.1 582.6L280.8 589.1L282.4 596L283 603",
+          "weight": 1.7,
+          "stroke": "pen"
+        },
+        {
+          "path": "M274 603L273.6 608.6L272.2 614.1L270.1 619.3L267.1 624.2L263.5 628.5L259.2 632.1L254.3 635.1L249.1 637.2L243.6 638.6L238 639L232.4 638.6L226.9 637.2L221.7 635.1L216.8 632.1L212.5 628.5L208.9 624.2L205.9 619.3L203.8 614.1L202.4 608.6L202 603L202.4 597.4L203.8 591.9L205.9 586.7L208.9 581.8L212.5 577.5L216.8 573.9L221.7 570.9L226.9 568.8L232.4 567.4L238 567L243.6 567.4L249.1 568.8L254.3 570.9L259.2 573.9L263.5 577.5L267.1 581.8L270.1 586.7L272.2 591.9L273.6 597.4L274 603",
+          "weight": 1.7,
+          "stroke": "pen"
+        },
+        {
+          "path": "M257 603L256.8 606L256.1 608.9L254.9 611.6L253.4 614.2L251.4 616.4L249.2 618.4L246.6 619.9L243.9 621.1L241 621.8L238 622L235 621.8L232.1 621.1L229.4 619.9L226.8 618.4L224.6 616.4L222.6 614.2L221.1 611.6L219.9 608.9L219.2 606L219 603L219.2 600L219.9 597.1L221.1 594.4L222.6 591.8L224.6 589.6L226.8 587.6L229.4 586.1L232.1 584.9L235 584.2L238 584L241 584.2L243.9 584.9L246.6 586.1L249.2 587.6L251.4 589.6L253.4 591.8L254.9 594.4L256.1 597.1L256.8 600L257 603",
+          "weight": 1.7,
+          "stroke": "pen"
+        },
+        { "path": "M257 603L257.1 572.5", "weight": 2, "stroke": "trim" },
+        { "path": "M247.5 619.5L274 604.3", "weight": 2, "stroke": "trim" },
+        { "path": "M228.5 619.5L254.9 634.8", "weight": 2, "stroke": "trim" },
+        { "path": "M219 603L218.9 633.5", "weight": 2, "stroke": "trim" },
+        { "path": "M228.5 586.5L202 601.7", "weight": 2, "stroke": "trim" },
+        { "path": "M247.5 586.5L221.1 571.2", "weight": 2, "stroke": "trim" },
+        { "text": "Arles", "at": [238, 723], "size": 27, "italic": false },
+        { "text": "Edward frames a picture.", "at": [238, 765], "size": 20, "italic": true },
+        { "text": "Ned sees his father going grey.", "at": [238, 798], "size": 20, "italic": true }
+      ]
+    },
+    {
+      "name": "The wine cup",
+      "locator": "Gobble · Summary · the cup · Question on whose story it is · ending",
+      "note": "Ysabel’s choice of the visitor starts the contest in Gobble’s account. Gobble reasons that one of the rivals must be Ned’s ancestor. The cup cannot tell us which one. The cup is symbolic.",
+      "refs": [0],
+      "marks": [
+        {
+          "path": "M1247 565L1246 567L1242.8 569L1237.7 570.9L1230.8 572.6L1222.1 574.2L1212 575.5L1200.6 576.6L1188.3 577.4L1175.3 577.8L1162 578L1148.7 577.8L1135.7 577.4L1123.4 576.6L1112 575.5L1101.9 574.2L1093.2 572.6L1086.3 570.9L1081.2 569L1078 567L1077 565L1078 563L1081.2 561L1086.3 559.1L1093.2 557.4L1101.9 555.8L1112 554.5L1123.4 553.4L1135.7 552.6L1148.7 552.2L1162 552L1175.3 552.2L1188.3 552.6L1200.6 553.4L1212 554.5L1222.1 555.8L1230.8 557.4L1237.7 559.1L1242.8 561L1246 563L1247 565",
+          "weight": 2.5,
+          "stroke": "pen"
+        },
+        {
+          "path": "M1247 565L1246.5 571.3L1245.1 577.5L1242.8 583.5L1239.7 589.4L1235.6 595L1230.8 600.3L1225.2 605.1L1218.9 609.6L1212 613.5L1204.5 617L1196.6 619.8L1188.3 622.1L1179.7 623.7L1170.9 624.7L1162 625L1153.1 624.7L1144.3 623.7L1135.7 622.1L1127.4 619.8L1119.5 617L1112 613.5L1105.1 609.6L1098.8 605.1L1093.2 600.3L1088.4 595L1084.3 589.4L1081.2 583.5L1078.9 577.5L1077.5 571.3L1077 565",
+          "weight": 3,
+          "stroke": "pen"
+        },
+        {
+          "path": "M1235.9 577.8L1234.3 581.9L1232.2 585.9L1229.4 589.7L1226.1 593.4L1222.2 596.9L1217.7 600.1L1212.8 603.1L1207.5 605.8L1201.7 608.2L1195.7 610.2L1189.3 611.9L1182.7 613.3L1175.9 614.2L1169 614.8L1162 615L1155 614.8L1148.1 614.2L1141.3 613.3L1134.7 611.9L1128.3 610.2L1122.3 608.2L1116.5 605.8L1111.2 603.1L1106.3 600.1L1101.8 596.9L1097.9 593.4L1094.6 589.7L1091.8 585.9L1089.7 581.9L1088.1 577.8",
+          "weight": 2,
+          "stroke": "trim"
+        },
+        { "path": "M1162 625L1162 659", "weight": 6, "stroke": "pen" },
+        {
+          "path": "M1209 665L1208.1 666.4L1205.4 667.7L1201.1 668.9L1195.2 669.9L1188.1 670.8L1180 671.5L1171.2 671.9L1162 672L1152.8 671.9L1144 671.5L1135.9 670.8L1128.8 669.9L1122.9 668.9L1118.6 667.7L1115.9 666.4L1115 665L1115.9 663.6L1118.6 662.3L1122.9 661.1L1128.8 660.1L1135.9 659.2L1144 658.5L1152.8 658.1L1162 658L1171.2 658.1L1180 658.5L1188.1 659.2L1195.2 660.1L1201.1 661.1L1205.4 662.3L1208.1 663.6L1209 665",
+          "weight": 2.5,
+          "stroke": "pen"
+        },
+        { "text": "The wine cup", "at": [1162, 723], "size": 27, "italic": false },
+        { "text": "Ysabel chooses Phelan.", "at": [1162, 765], "size": 20, "italic": true },
+        { "text": "Gobble thinks one rival is kin.", "at": [1162, 798], "size": 20, "italic": true }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "id": "home",
+      "label": "Aunt and uncle · mother and father",
+      "left": 34,
+      "top": 100,
+      "right": 1091,
+      "bottom": 339
+    },
+    { "id": "past", "label": "Distant ancestry", "left": 1115, "top": 100, "right": 1366, "bottom": 339 }
+  ]
+}
