@@ -100,7 +100,7 @@ Doomscribe makes Che sound eager from the outset. The chapter one check leaves h
 
 **Records** · Link each decision to its speaker, subject, scene order and source. Index Che and Cheerwell Maker together. Give each delegation its own identity.
 
-**Design** · Give Collegium and Che parallel rows in chapter order. A solid dot marks the vote approving Drillen’s proposal. An open circle marks Che’s unresolved reply to Stenwold. List the two later delegations under Khanaphes in the margin. Reveal the review in the margin without changing either chapter one row.
+**Design** · Give Collegium and Che parallel rows in chapter order. Drillen asks Stenwold to put the expedition before the Assembly and offers to pay for it. A solid dot marks the Assembly’s approval. An open circle marks Che’s unresolved reply to Stenwold. List the two later delegations under Khanaphes in the margin. Reveal the review in the margin without changing either chapter one row.
 
 **Try it** · Hiding the review must leave one approved expedition, an open reply and no departure.
 
@@ -153,7 +153,7 @@ Checks [8](../../research/verification-v6/tchaikovsky.md#shadows-of-the-apt-8)
 
 **Why does a record flight feel like second prize to Taki?**
 
-Chapter one gives the Esca Magni a record leg from Collegium to Helleron. Taki had hoped to reach Capitas nonstop. She remembers losing the Volenti at Solarno, where the synopsis also places spies.
+Chapter one credits Taki with the first recorded nonstop flight from Collegium to Helleron in a heavier-than-air craft, the Esca Magni. Taki had hoped to reach Capitas nonstop. She remembers losing the Volenti at Solarno, where the synopsis also places spies.
 
 **Records** · Link each leg to pilot, craft and passage. Store intended stops separately from actual landings and index recollections and synopsis events by place.
 
@@ -596,7 +596,7 @@ Checks [1](../../research/verification-v6/tchaikovsky.md#tyrant-philosophers-1)
 
 **Whose blanket does Yasnic sacrifice, and whose blessing can he give in return?**
 
-In chapter one Yasnic fears an extra blanket would cost another lodger theirs. God refuses to bless the student. She accepts Yasnic’s personal blessing and gives him her embroidered blanket anyway.
+In [chapter one, pp. 3–5](https://www.bloomsbury.com/media/csjbcjgq/city-of-last-chances-1st-chapter.pdf#page=3), Yasnic fears that another lodger would have to give up a blanket for him. He asks Mother Ellaime anyway. He cannot afford her price. God refuses to bless the student. She accepts Yasnic’s personal blessing and gives him her embroidered blanket anyway.
 
 **Records** · Record requests, refusals, gifts and sacrifices in page order with speaker, recipient and object. Keep the two blankets distinct. Mark the imagined loss to another lodger as conjecture.
 
@@ -615,7 +615,7 @@ Checks [2](../../research/verification-v6/tchaikovsky.md#tyrant-philosophers-2)
 
 **Where does the silent man go while the tent rings with screams?**
 
-In the opening chapter, bearers set down stretchers and withdraw. A woman stays to brief the Butcher. A silent casualty gets early attention. The chapter gives no measure of sound or elapsed time.
+The Butcher counts three silent patients in [the opening survey, pp. 2–3](https://www.bloomsbury.com/media/csklqwul/house-of-open-wounds-1st-chapter.pdf#page=2). At his signal the man with broken ribs goes deeper into the tent. The patient taken to the far corner has a stomach wound. On page 10 more stretchers are on their way from the front. Their arrival lies beyond the scene.
 
 **Records** · Link each report to speaker and listener, each movement to carrier and patient. Record sound, explicit silence and unreported sound separately in page order.
 
