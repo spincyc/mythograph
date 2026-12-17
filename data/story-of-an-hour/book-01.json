@@ -3,15 +3,17 @@
   "sources": [
     "https://www.katechopin.org/story-hour/",
     "https://www.katechopin.org/wp-content/uploads/2014/10/VogueDream.jpg",
-    "https://www.katechopin.org/wp-content/uploads/2014/10/LifeDream.jpg"
+    "https://www.katechopin.org/wp-content/uploads/2014/10/LifeDream.jpg",
+    "https://loa-shared.s3.amazonaws.com/static/pdf/Chopin_Story_Hour.pdf",
+    "https://manifold.artsci.tamu.edu/read/surface-and-subtext-literature-research-writing/section/a1c16a80-1b53-4fb9-aad6-fe001ab9ae6e"
   ],
-  "limits": "¶¶3–23 · The upper floor follows from the descent. The view through the window belongs to Louise’s chair. No town or clock time is supplied.",
+  "limits": "¶¶1–23 in the Society text. We place Louise’s room upstairs because the sisters go down to meet Richards. Only the sisters’ descent and Brently’s entry trace paths through the house. The other traces follow the telling, the senses and private thought. The insets supply no new rooms. No town, rail itinerary or clock time is given.",
   "routes": [
     {
       "name": "Louise Mallard",
       "note": "¶¶3–20 · Follow Louise from her chair to the door. She takes her sister by the waist and they go down together.",
       "major": true,
-      "refs": [0],
+      "refs": [0, 1, 2, 3],
       "tint": "#247064",
       "stops": ["The armchair", "The bedroom door", "The landing", "The stairs", "Foot of the stairs"],
       "visits": [
@@ -42,9 +44,9 @@
           "id": "sisters/together",
           "place": "The landing",
           "label": "The sisters meet",
-          "locator": "¶20",
+          "locator": "¶20 · Library of America p. 758",
           "note": "Louise clasps Josephine around the waist. The landing stands for the head of the stairs. Chopin gives no distance from the bedroom.",
-          "refs": [0],
+          "refs": [0, 3],
           "links": [
             { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=descent" }
           ]
@@ -53,8 +55,8 @@
           "id": "sisters/down",
           "place": "The stairs",
           "label": "The descent",
-          "locator": "¶20",
-          "note": "The sisters descend together. Only a paragraph ago Louise was imagining years in which she could decide for herself.",
+          "locator": "¶20 · Victory",
+          "note": "The narrator compares Louise to a figure of Victory and adds that she is unaware of the likeness. The sisters descend together. A paragraph ago Louise imagined years she could direct herself.",
           "refs": [0],
           "links": [
             { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=descent" }
@@ -76,18 +78,21 @@
     },
     {
       "name": "Brently Mallard",
-      "note": "¶21 · Brently turns his key and steps inside. He had been far from the accident. The short path marks only this crossing.",
+      "note": "¶¶21–23 · Follow Brently over the threshold. The inset shows his arrival in close view. After his look of surprise the account passes to the doctors.",
       "major": true,
-      "refs": [0],
+      "refs": [0, 1, 2, 3],
       "tint": "#a63d36",
-      "stops": ["The front door", "Inside"],
+      "stops": [
+        "The front door", "Inside", "Bag and umbrella", "Brently’s surprise", "Foot of the stairs",
+        "The doctors’ words"
+      ],
       "visits": [
         {
           "id": "brently/key",
           "place": "The front door",
           "label": "His own key",
-          "locator": "¶21",
-          "note": "Brently opens the door with a latchkey. He knew nothing of the accident. His appearance overturns the news that Richards had checked so carefully.",
+          "locator": "¶21 · First sentence",
+          "note": "Someone opens the front door with a latchkey. For one sentence we know how the door opens before we know who opened it.",
           "refs": [0],
           "links": [
             { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=entrance" }
@@ -96,12 +101,403 @@
         {
           "id": "brently/inside",
           "place": "Inside",
-          "label": "Josephine cries out",
-          "locator": "¶¶21–23",
-          "note": "Brently stands amazed at Josephine’s cry and Richards’s gesture. The doctors later attribute Louise’s death to joy. Chopin gives no last thought from Louise.",
+          "label": "The traveller identified",
+          "locator": "¶21 · Second sentence",
+          "note": "Brently steps inside alive. The name that led the office list now belongs to the man crossing the threshold. His appearance overturns the report Richards took such care to check.",
           "refs": [0],
           "links": [
-            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=verdict" }
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=verdict" },
+            { "label": "The traveller appears", "hash": "#story-of-an-hour-testimony?item=entrance" },
+            { "label": "Return to the telegram", "hash": "#story-of-an-hour-testimony?item=mistake" }
+          ]
+        },
+        {
+          "id": "brently/bag",
+          "place": "Bag and umbrella",
+          "label": "An ordinary arrival",
+          "locator": "¶21 · Library of America p. 758",
+          "note": "The traveller bears traces of the journey. He carries a grip-sack and umbrella with complete composure. The narrator places him far from the accident and says he knew nothing of it.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=arrival" }
+          ]
+        },
+        {
+          "id": "brently/cry",
+          "place": "Brently’s surprise",
+          "label": "A sound and a movement",
+          "locator": "¶21 · Final sentence",
+          "note": "Josephine cries out. Richards moves to screen Brently from Louise. The amazement belongs to Brently, who can hear the cry and see the movement. The story gives Louise no corresponding account of the entrance.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=cry" }
+          ]
+        },
+        {
+          "id": "brently/late",
+          "place": "Foot of the stairs",
+          "label": "A failed intervention",
+          "locator": "¶22 · Both right columns",
+          "note": "A sentence apart tells us Richards was too late. What he had tried to interrupt was a line of sight. Both printings leave Louise’s response undescribed.",
+          "refs": [0, 1, 2],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=late" }
+          ]
+        },
+        {
+          "id": "brently/doctors",
+          "place": "The doctors’ words",
+          "label": "The last explanation",
+          "locator": "¶23 · Library of America p. 758",
+          "note": "The doctors arrive after Louise has died. They connect heart disease with a fatal joy. Nothing here tells us what account they heard or which moment Louise herself would have called joyful.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=verdict" },
+            { "label": "Compare the earlier joy", "hash": "#story-of-an-hour-testimony?item=last" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The news reaches Louise",
+      "note": "¶¶1–4 · Read the first inset from the newspaper office to the embrace. The office check comes earlier than the conversation that opens the story. The gaps leave the street route and the room of the telling unspecified.",
+      "major": true,
+      "refs": [0, 3],
+      "tint": "#855321",
+      "stops": [
+        "The casualty list", "Second telegram", "Richards hurries", "Broken sentences", "Josephine’s arms",
+        "The armchair"
+      ],
+      "visits": [
+        {
+          "id": "news/list",
+          "place": "The casualty list",
+          "label": "A name at the head",
+          "locator": "¶2 · Office flashback, Library of America p. 756",
+          "note": "Richards is at the newspaper office when the first report of the rail disaster comes in. Brently heads the list of people reported dead. Chopin supplies no account from the scene.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=report" }
+          ]
+        },
+        {
+          "id": "news/wire",
+          "place": "Second telegram",
+          "label": "Who is satisfied?",
+          "locator": "¶2 · Second telegram",
+          "note": "A second telegram satisfies Richards. Its sender and text remain unknown. The telegraph key marks his check without assuming an independent informant.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=check" }
+          ]
+        },
+        {
+          "id": "news/friend",
+          "place": "Richards hurries",
+          "label": "A race against another messenger",
+          "locator": "¶2 · Closing clause",
+          "note": "Richards hurries to get there before a friend who might break the news more harshly. His imagined alternative messenger never appears. Josephine does the telling.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=hurry" }
+          ]
+        },
+        {
+          "id": "news/hints",
+          "place": "Broken sentences",
+          "label": "A precaution in the telling",
+          "locator": "¶¶1–2 · Opening sentences",
+          "note": "Louise’s heart trouble governs the precautions. Josephine speaks in fragments, allowing Louise to piece the news together. Richards stands close by, but the reader hears no words of his own.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=break-news" }
+          ]
+        },
+        {
+          "id": "news/arms",
+          "place": "Josephine’s arms",
+          "label": "Who supports whom?",
+          "locator": "¶3 · First grief",
+          "note": "Louise weeps immediately in Josephine’s arms. Her reaction departs from the state of disbelief the narrator describes in other women. At the stairs the direction of the embrace will reverse.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=grief" },
+            { "label": "At the stairs", "hash": "#story-of-an-hour-testimony?item=descent" }
+          ]
+        },
+        {
+          "id": "news/alone",
+          "place": "The armchair",
+          "label": "Beyond company",
+          "locator": "¶¶3–4 · Withdrawal, Library of America p. 756",
+          "note": "Once the first grief subsides Louise goes to her room and refuses company. She sinks into the chair, exhausted. The text leaves her route from the first embrace to this room undescribed.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=solitude" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "What reaches the chair",
+      "note": "¶¶4–11 · Follow the sights and sounds in the order Chopin gives them. Louise stays seated. The musical notes indicate a faint song with no known source on the square.",
+      "major": true,
+      "refs": [0, 3, 4],
+      "tint": "#345c8e",
+      "stops": [
+        "The armchair", "The square", "The street below", "A distant song", "The eaves", "Blue in the west",
+        "The cushion", "Louise’s eyes"
+      ],
+      "visits": [
+        {
+          "id": "window/chair",
+          "place": "The armchair",
+          "label": "Which way the chair faces",
+          "locator": "¶4 · The open window",
+          "note": "The chair already faces the opening. Louise sinks into it. The first change of scene after her retreat takes place without another step.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=solitude" }
+          ]
+        },
+        {
+          "id": "window/square",
+          "place": "The square",
+          "label": "New growth and rain",
+          "locator": "¶5 · Opening pair of sentences",
+          "note": "Treetops move in the open square in front of the house. The air carries the scent of rain. These first signs of spring belong to the present view.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=outlook" }
+          ]
+        },
+        {
+          "id": "window/street",
+          "place": "The street below",
+          "label": "A selling voice",
+          "locator": "¶5 · Street below, Surface and Subtext §3.6.4.2",
+          "note": "A peddler calls out goods in the street below. We hear what sort of call it is. The wares and the words of the cry remain unknown.",
+          "refs": [0, 4],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=street" }
+          ]
+        },
+        {
+          "id": "window/song",
+          "place": "A distant song",
+          "label": "A sound at a distance",
+          "locator": "¶5 · Song",
+          "note": "The notes reach Louise faintly. The singer has no name or address. The sense of distance here depends on what can still be heard.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=street" }
+          ]
+        },
+        {
+          "id": "window/eaves",
+          "place": "The eaves",
+          "label": "Voices close by",
+          "locator": "¶5 · Final clause",
+          "note": "The song gives way to the sound of many sparrows in the eaves. Only a few birds stand in for that uncounted gathering.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=street" }
+          ]
+        },
+        {
+          "id": "window/west",
+          "place": "Blue in the west",
+          "label": "An opening in the clouds",
+          "locator": "¶6 · Western sky",
+          "note": "Clouds have built up in the west across from her window. Louise will fix on just one of the patches of blue. The sky gives a direction to her gaze without locating the town.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=outlook" }
+          ]
+        },
+        {
+          "id": "window/cushion",
+          "place": "The cushion",
+          "label": "What breaks the stillness",
+          "locator": "¶¶7–8 · Library of America pp. 756–757",
+          "note": "Her head rests back on the cushion. A sob still shakes her. Chopin likens this to a sleeping child who goes on sobbing after crying itself to sleep. Louise herself is awake.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=sob" }
+          ]
+        },
+        {
+          "id": "window/eyes",
+          "place": "Louise’s eyes",
+          "label": "A feeling without a name",
+          "locator": "¶¶8–11 · The gaze changes",
+          "note": "The narrator reads a pause in thought in the fixed stare. Sound, scent and colour seem to bring something closer. Louise fights it, then whispers. The dullness and fear leave her eyes.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=resist" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Through the keyhole",
+      "note": "¶¶11–18 · The red arrow carries Josephine’s plea. Louise’s answer travels back in green. The line breaks before the plea. We cannot tell whether Josephine heard the whispers.",
+      "major": true,
+      "refs": [0, 1, 2, 3],
+      "tint": "#843967",
+      "stops": ["Louise’s eyes", "The whisper", "Josephine’s plea", "The keyhole", "Louise’s reply", "The open window"],
+      "visits": [
+        {
+          "id": "voices/private",
+          "place": "Louise’s eyes",
+          "label": "A word under her breath",
+          "locator": "¶¶10–12 · Library of America p. 757",
+          "note": "Her effort to resist gives way to the repeated word of freedom. A quick pulse accompanies warmth and ease. She dismisses a momentary scruple about the quality of this joy.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=whisper" }
+          ]
+        },
+        {
+          "id": "voices/freedom",
+          "place": "The whisper",
+          "label": "Body and soul",
+          "locator": "¶¶14–16 · Second whisper",
+          "note": "Louise weighs love against self-assertion and continues to whisper. The claim now embraces both body and soul. We have no evidence that the sound reached a listener.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=again" }
+          ]
+        },
+        {
+          "id": "voices/plea",
+          "place": "Josephine’s plea",
+          "label": "Her sister names her",
+          "locator": "¶17 · First appeal",
+          "note": "Josephine calls her sister Louise. So far the narration has given us Mrs. Mallard. Her sister’s voice introduces a name that the office report cannot supply.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=plea" }
+          ]
+        },
+        {
+          "id": "voices/keyhole",
+          "place": "The keyhole",
+          "label": "Urgency on the landing",
+          "locator": "¶17 · Right columns of Vogue and St. Louis Life",
+          "note": "Josephine kneels with her lips at the keyhole. Both printings give three requests to open the door, with a question about what Louise is doing just before the last one. The door is closed. The story never says it is locked.",
+          "refs": [0, 1, 2],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=appeal" }
+          ]
+        },
+        {
+          "id": "voices/answer",
+          "place": "Louise’s reply",
+          "label": "The words that cross back",
+          "locator": "¶18 · Direct speech",
+          "note": "Louise asks Josephine to go away and denies making herself ill. Her answer says nothing about the self-assertion we have just heard her consider.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=answer" }
+          ]
+        },
+        {
+          "id": "voices/window",
+          "place": "The open window",
+          "label": "Where the quotation ends",
+          "locator": "¶18 · After the closing quotation mark",
+          "note": "The image of drinking in life through the window follows the reply in the narrator’s voice. Josephine has no such view through the door.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=elixir" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The years she pictures",
+      "note": "¶¶13–19 · The lower inset compares an anticipated loss, two seasons, a prayer and a memory. Dashes point ahead and the loop leads back. All these thoughts occur in the chair.",
+      "major": true,
+      "refs": [0, 1, 2, 3, 4],
+      "tint": "#855027",
+      "stops": ["Folded hands", "The armchair", "The whisper", "Spring", "Summer", "Now", "Yesterday"],
+      "visits": [
+        {
+          "id": "years/hands",
+          "place": "Folded hands",
+          "label": "Grief still to come",
+          "locator": "¶13 · First sentence",
+          "note": "Louise expects to grieve again at the sight of Brently’s folded hands and still face. She remembers the tenderness of his look. The image rests on the false report of his death.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=mourning" }
+          ]
+        },
+        {
+          "id": "years/welcome",
+          "place": "The armchair",
+          "label": "Arms spread in welcome",
+          "locator": "¶¶13–14 · Two printings and Surface and Subtext §3.6.4.2",
+          "note": "She opens her arms to the years beyond that imagined sight. Without the pronoun in Vogue, she may have nobody to live for. With it in St. Louis Life, nobody would live on her behalf. The Texas A&M transcription brackets the word.",
+          "refs": [0, 1, 2, 4],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=word" }
+          ]
+        },
+        {
+          "id": "years/love",
+          "place": "The whisper",
+          "label": "The unequal claims",
+          "locator": "¶¶14–16 · Library of America p. 757",
+          "note": "Even a kind motive cannot excuse imposing a private will in Louise’s reckoning. She remembers sometimes loving him and often feeling otherwise. The urgency of deciding for herself outweighs the question of love.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=will" }
+          ]
+        },
+        {
+          "id": "years/spring",
+          "place": "Spring",
+          "label": "Spring becomes a prospect",
+          "locator": "¶19 · First two sentences",
+          "note": "Spring was already moving in the trees. Louise imagines days of spring ahead that will belong to her. Both periodicals begin the paragraph with “How”. The Society text and Library of America read “Her”.",
+          "refs": [0, 1, 2, 3],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=fancy" }
+          ]
+        },
+        {
+          "id": "years/summer",
+          "place": "Summer",
+          "label": "Summer and beyond",
+          "locator": "¶19 · Naming the days",
+          "note": "The thought moves on to summer and then opens to days of every kind. These are possibilities within a single thought. No season elapses in the house.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=seasons" }
+          ]
+        },
+        {
+          "id": "years/prayer",
+          "place": "Now",
+          "label": "A quick prayer",
+          "locator": "¶19 · Third sentence, Library of America p. 758",
+          "note": "Louise prays for length of life. The speed of the prayer makes room for the long future it asks for before she even gets up from the chair.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=seasons" }
+          ]
+        },
+        {
+          "id": "years/yesterday",
+          "place": "Yesterday",
+          "label": "The same length of life",
+          "locator": "¶19 · Final sentence",
+          "note": "Only yesterday the prospect of living long made her shudder. The narrative pauses here for a memory before Louise rises to open the door.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=yesterday" }
           ]
         }
       ]

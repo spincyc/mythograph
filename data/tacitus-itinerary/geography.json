@@ -1,32 +1,37 @@
 {
   "chart": "diagram",
-  "note": "At I.60 all three parties meet at once. The dashed branches at I.63 show orders and advice. The last mark in Book I reports what Agrippina did at the bridge. In Book II follow Germanicus across changes of scene to the storm and the rescue.",
+  "note": "At I.60 all three parties meet at once. The dashed branches at I.63 show orders and advice. Agrippina keeps the bridge open. Vitellius brings two legions back to the ships after a separate flood. Book II follows Germanicus from the storm to the triumph.",
   "sources": [
     "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#8",
     "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#60",
     "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#63",
     "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#23",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#9",
     "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#69",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#24"
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#9",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#24",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#26",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#41"
   ],
   "archetype": "itinerary",
   "kicker": "Tacitus · Annals",
-  "edition": "I.60–69 · II.8–24",
+  "edition": "I.60–70 · II.8–41",
   "subtitle": "Which party comes back?",
   "spec": {
     "title": "Two returns from the Amisia",
     "work": "Annals",
     "ordinate": "stop-sequence",
     "panels": [
-      { "id": "meeting", "label": "I · Three forces meet", "unit": "step", "min": 1, "max": 11 },
-      { "id": "storm", "label": "II · The fleet scatters", "unit": "step", "min": 1, "max": 8 }
+      { "id": "meeting", "label": "I · Three forces meet", "unit": "step", "min": 1, "max": 14 },
+      { "id": "storm", "label": "II · The fleet scatters", "unit": "step", "min": 1, "max": 11 }
     ],
     "travelers": [
       { "id": "cohorts", "name": "Caecina", "color": "#963730" },
-      { "id": "fleet", "name": "Four legions", "color": "#176364" },
       { "id": "later", "name": "Germanicus", "color": "#314d72" },
-      { "id": "horse", "name": "Cavalry", "color": "#885b14" }
+      { "id": "horse", "name": "Cavalry", "color": "#885b14" },
+      { "id": "fleet", "name": "Four legions", "color": "#176364" },
+      { "id": "shore", "name": "Vitellius", "color": "#754676" }
     ],
     "samples": [
       {
@@ -81,12 +86,29 @@
         "note": "Germanicus puts four legions on board for the passage through the lakes."
       },
       {
+        "id": "mounts",
+        "travelerId": "horse",
+        "stationId": "amisia",
+        "panelId": "meeting",
+        "position": 4,
+        "order": 4,
+        "unit": "step",
+        "clock": "I · Three forces meet",
+        "kind": "arrival",
+        "label": "Cavalry",
+        "evidence": "primary",
+        "books": ["Tacitus, Annals"],
+        "locator": "I.60",
+        "refs": [1],
+        "note": "The horsemen join the infantry and the ships in the same passage."
+      },
+      {
         "id": "foot",
         "travelerId": "cohorts",
         "stationId": "amisia",
         "panelId": "meeting",
         "position": 4,
-        "order": 4,
+        "order": 5,
         "unit": "step",
         "clock": "I · Three forces meet",
         "kind": "arrival",
@@ -103,7 +125,7 @@
         "stationId": "amisia",
         "panelId": "meeting",
         "position": 4,
-        "order": 5,
+        "order": 6,
         "unit": "step",
         "clock": "I · Three forces meet",
         "kind": "arrival",
@@ -113,23 +135,6 @@
         "locator": "I.60",
         "refs": [1],
         "note": "All three parties meet here. The place along the river remains open."
-      },
-      {
-        "id": "mounts",
-        "travelerId": "horse",
-        "stationId": "amisia",
-        "panelId": "meeting",
-        "position": 4,
-        "order": 6,
-        "unit": "step",
-        "clock": "I · Three forces meet",
-        "kind": "arrival",
-        "label": "Cavalry",
-        "evidence": "primary",
-        "books": ["Tacitus, Annals"],
-        "locator": "I.60",
-        "refs": [1],
-        "note": "The horsemen join the infantry and the ships in the same passage."
       },
       {
         "id": "advance",
@@ -175,7 +180,7 @@
         "unit": "step",
         "clock": "I · Three forces meet",
         "kind": "departure",
-        "label": "Some only",
+        "label": "A part",
         "evidence": "primary",
         "books": ["Tacitus, Annals"],
         "locator": "I.63",
@@ -247,8 +252,59 @@
         "evidence": "primary",
         "books": ["Tacitus, Annals"],
         "locator": "I.69",
-        "refs": [5],
+        "refs": [4],
         "note": "A rumour of disaster nearly costs the army the bridge. Agrippina keeps it open. Tacitus credits Pliny for the scene of her greeting returning legions."
+      },
+      {
+        "id": "vitellius",
+        "travelerId": "shore",
+        "stationId": "beach",
+        "panelId": "meeting",
+        "position": 12,
+        "order": 14,
+        "unit": "step",
+        "clock": "I · Three forces meet",
+        "kind": "departure",
+        "label": "Vitellius",
+        "evidence": "primary",
+        "books": ["Tacitus, Annals"],
+        "locator": "I.70",
+        "refs": [5],
+        "note": "The second and fourteenth legions leave the ships under Publius Vitellius. Germanicus hopes to ease navigation over shoals as the tide ebbs."
+      },
+      {
+        "id": "night",
+        "travelerId": "shore",
+        "stationId": "refuge",
+        "panelId": "meeting",
+        "position": 13,
+        "order": 15,
+        "unit": "step",
+        "clock": "I · Three forces meet",
+        "kind": "stop",
+        "label": "Overnight",
+        "evidence": "primary",
+        "books": ["Tacitus, Annals"],
+        "locator": "I.70",
+        "refs": [5],
+        "note": "A north wind and a high tide erase the boundary between field and sea. On higher ground the men spend a night without fire or adequate food."
+      },
+      {
+        "id": "daybreak",
+        "travelerId": "shore",
+        "stationId": "visurgis",
+        "panelId": "meeting",
+        "position": 14,
+        "order": 16,
+        "unit": "step",
+        "clock": "I · Three forces meet",
+        "kind": "arrival",
+        "label": "Rejoin fleet",
+        "evidence": "primary",
+        "books": ["Tacitus, Annals"],
+        "locator": "I.70",
+        "refs": [5],
+        "note": "Daylight lets the troops see land again. The English transcription names the Visurgis where they embark. Their return disproves a rumour that they drowned."
       },
       {
         "id": "channel",
@@ -256,7 +312,7 @@
         "stationId": "fosse",
         "panelId": "storm",
         "position": 1,
-        "order": 14,
+        "order": 17,
         "unit": "step",
         "clock": "II · The fleet scatters",
         "kind": "departure",
@@ -273,7 +329,7 @@
         "stationId": "lakes",
         "panelId": "storm",
         "position": 2,
-        "order": 15,
+        "order": 18,
         "unit": "step",
         "clock": "II · The fleet scatters",
         "kind": "stop",
@@ -290,7 +346,7 @@
         "stationId": "ocean",
         "panelId": "storm",
         "position": 3,
-        "order": 16,
+        "order": 19,
         "unit": "step",
         "clock": "II · The fleet scatters",
         "kind": "stop",
@@ -307,7 +363,7 @@
         "stationId": "amisia",
         "panelId": "storm",
         "position": 4,
-        "order": 17,
+        "order": 20,
         "unit": "step",
         "clock": "II · The fleet scatters",
         "kind": "stop",
@@ -324,16 +380,16 @@
         "stationId": "visurgis",
         "panelId": "storm",
         "position": 5,
-        "order": 18,
+        "order": 21,
         "unit": "step",
         "clock": "II · The fleet scatters",
         "kind": "stop",
-        "label": "Two brothers",
+        "label": "Flavus",
         "evidence": "primary",
         "books": ["Tacitus, Annals"],
-        "locator": "II.9",
-        "refs": [4],
-        "note": "The narrative reaches the Visurgis. Arminius and Flavus call across it. The ships have been left on the Amisia."
+        "locator": "II.9, II.10",
+        "refs": [6, 7],
+        "note": "Arminius and Flavus call across the Visurgis. Stertinius restrains Flavus when the argument threatens to become a fight. The ships stayed on the Amisia."
       },
       {
         "id": "return",
@@ -341,7 +397,7 @@
         "stationId": "amisia",
         "panelId": "storm",
         "position": 6,
-        "order": 19,
+        "order": 22,
         "unit": "step",
         "clock": "II · The fleet scatters",
         "kind": "departure",
@@ -358,7 +414,7 @@
         "stationId": "ocean",
         "panelId": "storm",
         "position": 7,
-        "order": 20,
+        "order": 23,
         "unit": "step",
         "clock": "II · The fleet scatters",
         "kind": "stop",
@@ -375,7 +431,7 @@
         "stationId": "chauci",
         "panelId": "storm",
         "position": 8,
-        "order": 21,
+        "order": 24,
         "unit": "step",
         "clock": "II · The fleet scatters",
         "kind": "arrival",
@@ -383,8 +439,59 @@
         "evidence": "primary",
         "books": ["Tacitus, Annals"],
         "locator": "II.24",
-        "refs": [6],
+        "refs": [8],
         "note": "Germanicus’s trireme alone gets through here. When battered ships return he has them repaired and sends them out to find survivors."
+      },
+      {
+        "id": "eagle",
+        "travelerId": "later",
+        "stationId": "marsi",
+        "panelId": "storm",
+        "position": 9,
+        "order": 25,
+        "unit": "step",
+        "clock": "II · The fleet scatters",
+        "kind": "stop",
+        "label": "Eagle",
+        "evidence": "primary",
+        "books": ["Tacitus, Annals"],
+        "locator": "II.25",
+        "refs": [7],
+        "note": "Rumours of the fleet’s loss raise hopes of war. Germanicus marches against the Marsi. Troops recover an eagle after Mallovendus identifies the wood. The march is a new operation."
+      },
+      {
+        "id": "letters",
+        "travelerId": "later",
+        "stationId": "quarters",
+        "panelId": "storm",
+        "position": 10,
+        "order": 26,
+        "unit": "step",
+        "clock": "II · The fleet scatters",
+        "kind": "stop",
+        "label": "Recall",
+        "evidence": "primary",
+        "books": ["Tacitus, Annals"],
+        "locator": "II.26",
+        "refs": [9],
+        "note": "The soldiers return to winter quarters. Germanicus asks for another year. Tiberius presses him to come back for a triumph and offers a second consulship to be held in person."
+      },
+      {
+        "id": "procession",
+        "travelerId": "later",
+        "stationId": "triumph",
+        "panelId": "storm",
+        "position": 11,
+        "order": 27,
+        "unit": "step",
+        "clock": "II · The fleet scatters",
+        "kind": "arrival",
+        "label": "26 May",
+        "evidence": "primary",
+        "books": ["Tacitus, Annals"],
+        "locator": "II.41",
+        "refs": [10],
+        "note": "Germanicus celebrates his triumph with five children in the chariot. Spectators see mountains, rivers and battles in representation. Tacitus stresses that the war was treated as finished after the recall."
       }
     ],
     "stations": [
@@ -443,18 +550,9 @@
         "sublabel": "I.60"
       },
       {
-        "id": "visurgis",
-        "name": "Visurgis",
-        "row": 7,
-        "locator": "II.9",
-        "refs": [4],
-        "note": "II.9 · The river separates two brothers. Arminius and Flavus speak from opposite sides.",
-        "sublabel": "II.9"
-      },
-      {
         "id": "bridges",
         "name": "Long Bridges",
-        "row": 8,
+        "row": 7,
         "locator": "I.63",
         "refs": [2],
         "note": "I.63 · Caecina is advised to hurry through this stretch.",
@@ -463,16 +561,43 @@
       {
         "id": "rhine",
         "name": "Rhine",
-        "row": 9,
+        "row": 8,
         "locator": "I.63, I.69",
-        "refs": [2, 5],
+        "refs": [2, 4],
         "note": "I.63, I.69 · Some cavalry receive orders to make for the Rhine by the coast. Agrippina saves a bridge from destruction.",
         "sublabel": "I.63, I.69"
       },
       {
+        "id": "beach",
+        "name": "Tidal shore",
+        "row": 9,
+        "locator": "I.70",
+        "refs": [5],
+        "note": "I.70 · Vitellius takes two legions along the coast to lighten the ships. The shore floods.",
+        "sublabel": "I.70"
+      },
+      {
+        "id": "refuge",
+        "name": "High ground",
+        "row": 10,
+        "locator": "I.70",
+        "refs": [5],
+        "note": "I.70 · Vitellius finds a way up and brings his men to a refuge for the night.",
+        "sublabel": "I.70"
+      },
+      {
+        "id": "visurgis",
+        "name": "Visurgis",
+        "row": 11,
+        "locator": "I.70, II.9, II.10",
+        "refs": [5, 6, 7],
+        "note": "I.70, II.9, II.10 · This English text names the river at the reunion in I.70. In the next campaign it separates Arminius and Flavus.",
+        "sublabel": "I.70, II.9, II.10"
+      },
+      {
         "id": "ocean",
         "name": "Open sea",
-        "row": 10,
+        "row": 12,
         "locator": "II.8, II.23",
         "refs": [0, 3],
         "note": "II.8, II.23 · Germanicus first sails through to the Amisia. On the return a storm breaks up the fleet.",
@@ -481,14 +606,48 @@
       {
         "id": "chauci",
         "name": "Land of the Chauci",
-        "row": 11,
+        "row": 13,
         "locator": "II.24",
-        "refs": [6],
-        "note": "II.24 · Germanicus’s own ship gets through.",
+        "refs": [8],
+        "note": "II.24 · Germanicus’s own ship gets through. Crews returning on the ebb tide supply the vessels for a search.",
         "sublabel": "II.24"
+      },
+      {
+        "id": "marsi",
+        "name": "The Marsi",
+        "row": 14,
+        "locator": "II.25",
+        "refs": [7],
+        "note": "II.25 · A report that an eagle has been buried in a wood prompts Germanicus to send a force to recover it.",
+        "sublabel": "II.25"
+      },
+      {
+        "id": "quarters",
+        "name": "Winter quarters",
+        "row": 15,
+        "locator": "II.26",
+        "refs": [9],
+        "note": "II.26 · After an expedition that restores morale the troops return to their winter stations. The letters from Tiberius follow in the narrative.",
+        "sublabel": "II.26"
+      },
+      {
+        "id": "triumph",
+        "name": "Rome",
+        "row": 16,
+        "locator": "II.41",
+        "refs": [10],
+        "note": "II.41 · The triumph brings images of rivers and mountains before spectators. Tacitus leaves the individual rivers unnamed in the procession.",
+        "sublabel": "II.41"
       }
     ],
     "legs": [
+      {
+        "from": "pedo",
+        "to": "mounts",
+        "refs": [1],
+        "locator": "I.60",
+        "note": "The horsemen join the infantry and the ships in the same passage."
+      },
       {
         "from": "caecina",
         "to": "foot",
@@ -502,13 +661,6 @@
         "refs": [1],
         "locator": "I.60",
         "note": "All three parties meet here. The place along the river remains open."
-      },
-      {
-        "from": "pedo",
-        "to": "mounts",
-        "refs": [1],
-        "locator": "I.60",
-        "note": "The horsemen join the infantry and the ships in the same passage."
       },
       {
         "from": "meeting",
@@ -557,10 +709,24 @@
       {
         "from": "hurry",
         "to": "rumour",
-        "refs": [2, 5],
+        "refs": [2, 4],
         "locator": "I.63 and I.69",
         "note": "A rumour of disaster nearly costs the army the bridge. Agrippina keeps it open. Tacitus credits Pliny for the scene of her greeting returning legions.",
         "dashed": true
+      },
+      {
+        "from": "vitellius",
+        "to": "night",
+        "refs": [5],
+        "locator": "I.70",
+        "note": "A north wind and a high tide erase the boundary between field and sea. On higher ground the men spend a night without fire or adequate food."
+      },
+      {
+        "from": "night",
+        "to": "daybreak",
+        "refs": [5],
+        "locator": "I.70",
+        "note": "Daylight lets the troops see land again. The English transcription names the Visurgis where they embark. Their return disproves a rumour that they drowned."
       },
       {
         "from": "channel",
@@ -586,16 +752,16 @@
       {
         "from": "delay",
         "to": "voices",
-        "refs": [0, 4],
-        "locator": "II.8 and II.9",
-        "note": "The narrative reaches the Visurgis. Arminius and Flavus call across it. The ships have been left on the Amisia.",
+        "refs": [0, 6, 7],
+        "locator": "II.8 and II.9, II.10",
+        "note": "Arminius and Flavus call across the Visurgis. Stertinius restrains Flavus when the argument threatens to become a fight. The ships stayed on the Amisia.",
         "dashed": true
       },
       {
         "from": "voices",
         "to": "return",
-        "refs": [4, 3],
-        "locator": "II.9 and II.23",
+        "refs": [6, 7, 3],
+        "locator": "II.9, II.10 and II.23",
         "note": "In high summer some legions set out by land. Germanicus embarks most of them and takes the fleet down the Amisia.",
         "dashed": true
       },
@@ -609,9 +775,32 @@
       {
         "from": "dispersal",
         "to": "trireme",
-        "refs": [3, 6],
+        "refs": [3, 8],
         "locator": "II.23 and II.24",
         "note": "Germanicus’s trireme alone gets through here. When battered ships return he has them repaired and sends them out to find survivors."
+      },
+      {
+        "from": "trireme",
+        "to": "eagle",
+        "refs": [8, 7],
+        "locator": "II.24 and II.25",
+        "note": "Rumours of the fleet’s loss raise hopes of war. Germanicus marches against the Marsi. Troops recover an eagle after Mallovendus identifies the wood. The march is a new operation.",
+        "dashed": true
+      },
+      {
+        "from": "eagle",
+        "to": "letters",
+        "refs": [7, 9],
+        "locator": "II.25 and II.26",
+        "note": "The soldiers return to winter quarters. Germanicus asks for another year. Tiberius presses him to come back for a triumph and offers a second consulship to be held in person."
+      },
+      {
+        "from": "letters",
+        "to": "procession",
+        "refs": [9, 10],
+        "locator": "II.26 and II.41",
+        "note": "Germanicus celebrates his triumph with five children in the chariot. Spectators see mountains, rivers and battles in representation. Tacitus stresses that the war was treated as finished after the recall.",
+        "dashed": true
       }
     ],
     "notes": [

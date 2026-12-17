@@ -10,16 +10,113 @@
   {
     "from": "The landing",
     "to": "The stairs",
-    "via": [[1254.8,480.08000000000004], [1175,550]],
+    "via": [[1254.8,480.1], [1175,550]],
     "mode": "land",
     "directed": true
   },
   {
     "from": "The stairs",
     "to": "Foot of the stairs",
-    "via": [[965,734], [876.8,811.28]],
+    "via": [[965,734], [876.8,811.3]],
     "mode": "land",
     "directed": true
   },
-  { "from": "The front door", "to": "Inside", "via": [[685,834]], "mode": "land", "directed": true }
+  { "from": "The front door", "to": "Inside", "via": [[685,834]], "mode": "land", "directed": true },
+  {
+    "from": "Inside",
+    "to": "Bag and umbrella",
+    "directed": true,
+    "break": "A detail of the same entrance appears beneath the stairs."
+  },
+  {
+    "from": "Bag and umbrella",
+    "to": "Brently’s surprise",
+    "via": [[1306,747], [1299,724]],
+    "mode": "air",
+    "directed": true
+  },
+  {
+    "from": "Brently’s surprise",
+    "to": "Foot of the stairs",
+    "directed": true,
+    "break": "The narrative turns from Brently to Richards at the foot of the stairs."
+  },
+  {
+    "from": "Foot of the stairs",
+    "to": "The doctors’ words",
+    "directed": true,
+    "break": "The doctors arrive later. Their explanation stands outside the section."
+  },
+  {
+    "from": "The casualty list",
+    "to": "Second telegram",
+    "via": [[162,586], [190,600]],
+    "mode": "air",
+    "directed": true
+  },
+  {
+    "from": "Second telegram",
+    "to": "Richards hurries",
+    "directed": true,
+    "break": "The way from the newspaper office goes undescribed."
+  },
+  {
+    "from": "Richards hurries",
+    "to": "Broken sentences",
+    "via": [[381,608], [405,596]],
+    "mode": "land",
+    "directed": true
+  },
+  { "from": "Broken sentences", "to": "Josephine’s arms", "via": [[440,591]], "mode": "air", "directed": true },
+  {
+    "from": "Josephine’s arms",
+    "to": "The armchair",
+    "directed": true,
+    "break": "The story gives no floor or meeting room for Josephine’s first conversation."
+  },
+  { "from": "The armchair", "to": "The square", "via": [[381,398], [308,350]], "mode": "air", "directed": true },
+  { "from": "The square", "to": "The street below", "via": [[191,346]], "mode": "air", "directed": true },
+  { "from": "The street below", "to": "A distant song", "via": [[118,323]], "mode": "air", "directed": true },
+  { "from": "A distant song", "to": "The eaves", "via": [[156,235]], "mode": "air", "directed": true },
+  { "from": "The eaves", "to": "Blue in the west", "via": [[209,232]], "mode": "air", "directed": true },
+  {
+    "from": "Blue in the west",
+    "to": "The cushion",
+    "via": [[285,264], [368,291], [437,321]],
+    "mode": "air",
+    "directed": true
+  },
+  { "from": "The cushion", "to": "Louise’s eyes", "via": [[489,316]], "mode": "air", "directed": true },
+  { "from": "Louise’s eyes", "to": "The whisper", "via": [[503,305], [545,318]], "mode": "air", "directed": true },
+  {
+    "from": "The whisper",
+    "to": "Josephine’s plea",
+    "directed": true,
+    "break": "No listener is named for Louise’s whispers."
+  },
+  { "from": "Josephine’s plea", "to": "The keyhole", "via": [[815,222], [766,272]], "mode": "air", "directed": true },
+  { "from": "The keyhole", "to": "Louise’s reply", "via": [[683,280], [612,260]], "mode": "air", "directed": true },
+  {
+    "from": "Louise’s reply",
+    "to": "The open window",
+    "via": [[414,241], [364,256]],
+    "mode": "air",
+    "directed": true
+  },
+  {
+    "from": "Folded hands",
+    "to": "The armchair",
+    "directed": true,
+    "break": "Louise foresees grief. Only the gesture of welcome happens in the room."
+  },
+  { "from": "The armchair", "to": "The whisper", "via": [[523,448], [535,399]], "mode": "air", "directed": true },
+  {
+    "from": "The whisper",
+    "to": "Spring",
+    "directed": true,
+    "break": "The scene stays in the chair as Louise imagines future seasons."
+  },
+  { "from": "Spring", "to": "Summer", "via": [[474,767], [474,787]], "mode": "air", "directed": true },
+  { "from": "Summer", "to": "Now", "via": [[414,801], [387,778]], "mode": "air", "directed": true },
+  { "from": "Now", "to": "Yesterday", "via": [[307,797], [248,796], [232,780]], "mode": "air", "directed": true }
 ]

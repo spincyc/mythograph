@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,155 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,193 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1490 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1495 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -138,7 +138,7 @@ The reader’s **Links** view lets you inspect 1490 connections, including 249 j
 | [Edgedancer](#stormlight-edgedancer) | chronicle | 1 book | 85 | 13 |
 | [The Stormlight Archive](#stormlight) | chronicle | 5 books | 130 | 18 |
 | [The Epic of Sundiata](#sundiata) | chronicle | 1 book | 20 | 3 |
-| [Tacitus, Annals](#tacitus) | chronicle | 1 book | 29 | 5 |
+| [Tacitus, Annals](#tacitus) | chronicle | 1 book | 67 | 10 |
 | [Termination Shock](#termination-shock) | braid | 1 book | 16 | 1 |
 | [Terra Ignota](#terra-ignota) | chronicle | 4 books | 15 | 4 |
 | [The Last Light of the Sun](#the-last-light-of-the-sun) | chronicle | 1 book | 102 | 15 |
@@ -1437,11 +1437,11 @@ Victory aligns the two tellings for comparison. The spaces order episodes within
 <a id="tacitus"></a>
 ## [Tacitus, Annals](../data/tacitus-timeline/geography.json)
 
-The sequence follows selected sections in the Wikisource translation. Read II.30–32 across the three lines. Libo contests the handwriting, the Senate pursues the case after his death and the accusers receive his estate.
+The sequence follows selected sections in the Wikisource translation. Read II.30–32 across the four lines. Libo contests the handwriting, the Senate pursues the case after his death and the accusers receive his estate.
 
 Steps count passages. The breaks mark a loss after V.5 and the missing Books VII–X. V.6 opens mid-speech. At XVI.35 the text ends as Thrasea turns to Demetrius.
 
-[Source 30](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)>) · [Source 5](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#30>) · [Source 6](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#31>) · [Source 7](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#32>) · [Source 15](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_5#5>) · [Source 16](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_5#6>) · [Source 19](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_6#51>) · [Source 20](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11#2>) · [Source 29](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_16#35>)
+[Source 49](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)>) · [Source 9](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#30>) · [Source 10](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#31>) · [Source 11](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#32>) · [Source 23](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_5#5>) · [Source 24](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_5#6>) · [Source 28](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_6#51>) · [Source 50](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11#1>) · [Source 29](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11#2>) · [Source 48](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_16#35>)
 
 <a id="termination-shock"></a>
 ## [Termination Shock](../data/termination-shock-timeline/geography.json)

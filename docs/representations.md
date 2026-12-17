@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,155 events and 1490 links each have a locator and at least one source. The 77 genealogies have 2523 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4875 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,193 events and 1495 links each have a locator and at least one source. The 77 genealogies have 2545 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4880 indexed stops.
 
 <!-- /guide -->
 
@@ -186,7 +186,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Edgedancer | [chronicle · 85](../data/stormlight-edgedancer-timeline/geography.json) | — | — | — |
 | The Stormlight Archive | [chronicle · 130](../data/stormlight-timeline/geography.json) | [30 / 10 / 4](../data/stormlight-kin/geography.json) | [board · Two kinds of absence](../data/stormlight-accounts/map.json) | — |
 | The Epic of Sundiata | [chronicle · 20](../data/sundiata-timeline/geography.json) | — | [board · Who speaks first?](../data/sundiata/map.json) · [itinerary · Who offers shelter?](../data/sundiata-itinerary/map.json) | — |
-| Tacitus, Annals | [chronicle · 29](../data/tacitus-timeline/geography.json) | [11 / 1 / 10](../data/tacitus-kin/geography.json) | [board · Libo’s accusers](../data/tacitus/map.json) · [itinerary · Two returns from the Amisia](../data/tacitus-itinerary/map.json) | — |
+| Tacitus, Annals | [chronicle · 67](../data/tacitus-timeline/geography.json) | [33 / 12 / 7](../data/tacitus-kin/geography.json) | [board · Libo’s accusers](../data/tacitus/map.json) · [itinerary · Two returns from the Amisia](../data/tacitus-itinerary/map.json) | — |
 | Termination Shock | [braid · 16](../data/termination-shock-timeline/geography.json) | — | [itinerary · Houston twice over](../data/termination-shock-itinerary/map.json) | — |
 | Terra Ignota | [chronicle · 15](../data/terra-ignota-timeline/geography.json) | [14 / 2 / 10](../data/terra-ignota-kin/geography.json) | [board · Within reach](../data/terra-ignota-witnesses/map.json) | — |
 | The Last Light of the Sun | [chronicle · 102](../data/the-last-light-of-the-sun-timeline/geography.json) | [31 / 6 / 14](../data/the-last-light-of-the-sun-kin/geography.json) | [board · First struck, first dead](../data/the-last-light-of-the-sun-claim/map.json) | — |

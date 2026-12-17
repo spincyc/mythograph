@@ -59,3 +59,46 @@ test("Every testimony mark is addressable and the pronoun comparison cites both 
   assert.match(g.sources[2], /LifeDream\.jpg$/);
   assert.match(word.note, /Vogue omits “her”/);
 });
+
+test("The outlook and the imagined seasons stay separate from the sisters’ descent", () => {
+  const reader = loadReader();
+  const path = id => reader.findVisit(house, id).route;
+  const walk = path("sisters/down");
+  const view = path("window/square");
+  const thought = path("years/summer");
+  assert.deepEqual(view.stops.filter(s => walk.stops.includes(s)), ["The armchair"]);
+  assert.deepEqual(thought.stops.filter(s => walk.stops.includes(s)), ["The armchair"]);
+  const gap = (a, b) => house.passages.find(p => p.from === a && p.to === b).break;
+  assert.ok(gap("The whisper", "Josephine’s plea"));
+  assert.ok(gap("Folded hands", "The armchair"));
+  assert.ok(gap("The whisper", "Spring"));
+  assert.ok(gap("Foot of the stairs", "The doctors’ words"));
+  const drawing = diagram.prepare(testimony.geography, {});
+  diagram.buildScene({}, testimony.geography, drawing, testimony, { dynamicView: {} });
+  for (const route of house.books[0].routes) {
+    for (const visit of route.visits) {
+      assert.ok(visit.locator && visit.refs.length && visit.links.length, visit.id);
+      for (const link of visit.links) {
+        const { worldId, params } = reader.parseHashRoute(link.hash);
+        assert.equal(worldId, testimony.id);
+        assert.ok(drawing.hitById.has(params.item), link.hash);
+      }
+    }
+  }
+});
+
+test("The keyhole and homecoming presets stop on the answer and entrance after the private acts", () => {
+  const step = id => spec.actions[testimony.geography.dynamic.presets.find(p => p.id === id).step];
+  assert.equal(step("through-door").id, "answer");
+  assert.equal(step("at-home").id, "entrance");
+  assert.equal(step("surprise").actor, "Brently");
+  for (const id of ["whisper", "mourning", "will", "again", "seasons", "yesterday"]) {
+    const act = spec.actions.find(a => a.id === id);
+    assert.equal(act.actor, "Louise");
+    assert.ok(!act.recipient);
+  }
+  const firstWord = spec.attributions.find(a => a.id === "fancy");
+  assert.deepEqual(firstWord.refs, [1, 2, 4]);
+  assert.match(firstWord.note, /Both periodicals print “How”/);
+  assert.match(testimony.geography.sources[4], /manifold\.artsci\.tamu\.edu/);
+});

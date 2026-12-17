@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 251 | 508 | 158 | 198 | 152 | 230 | 166 |
+| Current inventory | 759 | 258 | 501 | 153 | 196 | 152 | 230 | 166 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 306 | 4 | 15 | 1 | 17 | 21 |
+| Current inventory | 301 | 3 | 14 | 1 | 15 | 21 |
 
 ## Family medians
 
@@ -33,7 +33,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 8 | 97 | 44 | 0 | 0 | 14 |
+| timeline | Current inventory | 163 | 8 | 97 | 45 | 0 | 0 | 14 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-230 sheets in 55 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+237 sheets in 57 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -208,6 +208,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `stormlight-edgedancer-timeline` | 1 → 6 | 12 → 86 | 12 → 85 | 0 | 0 | 4 → 9 | 0 | 0 | 0 | Pass |
 | `stormlight-kin` | 0 → 11 | 0 → 61 | 0 | 0 | 0 | 6 → 20 | 0 | 0 | 0 | Pass |
 | `stormlight-timeline` | 5 | 30 → 130 | 30 → 130 | 0 | 0 | 9 → 39 | 0 | 0 | 1 → 0 | Pass |
+| `tacitus` | 0 | 0 | 0 | 78 → 87 | 0 | 8 → 9 | 0 | 0 | 0 | Pass |
+| `tacitus-itinerary` | 0 | 0 | 0 | 10 | 0 | 7 → 11 | 0 | 0 | 0 | Pass |
+| `tacitus-kin` | 0 → 6 | 0 → 38 | 0 | 0 | 0 | 17 → 37 | 0 | 0 | 0 | Pass |
+| `tacitus-land` | 2 → 12 | 7 → 63 | 0 | 0 | 1 → 7 | 17 → 44 | 5 → 39 | 89 | 0 | Pass |
+| `tacitus-timeline` | 1 → 7 | 29 → 105 | 29 → 67 | 0 | 0 | 30 → 50 | 0 | 0 | 0 | Pass |
 | `the-last-light-of-the-sun` | 3 → 15 | 14 → 83 | 0 | 0 | 4 → 17 | 1 → 17 | 11 → 59 | 358 → 368 | 0 | Pass |
 | `the-last-light-of-the-sun-claim` | 0 | 0 | 0 | 46 → 58 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
 | `the-last-light-of-the-sun-kin` | 0 → 6 | 0 → 35 | 0 | 0 | 0 | 3 → 21 | 0 | 0 | 0 | Pass |
@@ -265,6 +270,8 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `made-things-land` | 3 → 18 | 6 → 116 | 0 | 0 | 0 | 2 → 51 | 3 → 95 | 337 → 1109 | 0 | Pass |
 | `pillow-book` | 3 → 15 | 9 → 59 | 0 | 0 | 0 → 6 | 3 → 14 | 6 → 44 | 266 → 460 | 0 | Pass |
 | `pillow-book-cuckoos` | 0 | 0 | 0 | 143 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
+| `story-of-an-hour` | 2 → 6 | 7 → 38 | 0 | 0 | 0 | 3 → 5 | 5 → 32 | 157 → 512 | 0 | Pass |
+| `story-of-an-hour-testimony` | 0 | 0 | 0 | 8 | 0 | 3 → 5 | 0 | 0 | 0 | Pass |
 | `broken-empire-solomon` | 0 | 0 | 0 | 102 → 107 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
 | `echoes-of-the-fall-basin` | 1 → 9 | 5 → 49 | 0 | 0 | 3 → 7 | 1 → 18 | 4 → 32 | 228 → 244 | 0 | Pass |
 | `echoes-of-the-fall-basin-farewells` | 0 | 0 | 0 | 34 → 56 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |

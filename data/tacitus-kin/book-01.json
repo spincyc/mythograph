@@ -3,22 +3,400 @@
   "sources": [
     "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#3",
     "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#5",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_6#51",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#25",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#33",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#40",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#41",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#1",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11#1",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#3",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#26",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#69",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_3",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_4",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_6#46",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_5",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_5#5",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_6",
     "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_6#50",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11#29",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11#38",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#1",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#3",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#25",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#26",
     "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#68",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#69",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_13",
     "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_13#17",
-    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)"
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_14",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_15",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_16"
   ],
-  "limits": "Selected relationships in the Wikisource translation. Rows group generations, including a skipped generation between Augustus and his granddaughter. The surviving account never shows the transfer of power from Caius to Claudius.",
-  "routes": []
+  "limits": "Selected marriages and lines of descent in the Annals. Suetonius, Augustus 63–65, Claudius 1.6 and Caligula 7, checks the sibling groups. His Tiberius 76 names the young grandson in the will. No lost narrative of succession is supplied from these parallel lives. Books VII–X are lost. Tacitus resumes with Claudius in power.",
+  "routes": [
+    {
+      "name": "The will and the watch",
+      "time": "I.3–8",
+      "tint": "#963730",
+      "note": "Separate the sequence of deaths from the names in the will. The document appears after the new emperor has already issued orders.",
+      "major": true,
+      "stops": ["Marcus Agrippa", "Lucius Caesar", "Caius Caesar", "Postumus", "Livia", "Tiberius", "Augustus"],
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "heirs/kin",
+          "place": "Marcus Agrippa",
+          "label": "A second son-in-law",
+          "locator": "I.3",
+          "refs": [0],
+          "note": "Augustus accepts Agrippa into the family after Marcellus dies. He is building on a military partnership already marked by consecutive consulships."
+        },
+        {
+          "id": "heirs/spain",
+          "place": "Lucius Caesar",
+          "label": "A journey cut short",
+          "locator": "I.3",
+          "refs": [0],
+          "note": "Before the two boys have left childhood Augustus seeks consulships for them. Lucius never reaches the Spanish armies."
+        },
+        {
+          "id": "heirs/wound",
+          "place": "Caius Caesar",
+          "label": "The second loss",
+          "locator": "I.3",
+          "refs": [0],
+          "note": "Caius dies on the return from Armenia. Tacitus sets Livia’s possible treachery beside the possibility of fate, without deciding between them."
+        },
+        {
+          "id": "heirs/recall",
+          "place": "Postumus",
+          "label": "A rumoured reconciliation",
+          "locator": "I.5",
+          "refs": [1],
+          "note": "A story circulates about a secret visit by Augustus to his grandson’s island. It raises hopes of a recall. Tacitus declines to settle what passed there."
+        },
+        {
+          "id": "heirs/letter",
+          "place": "Livia",
+          "label": "A guarded house",
+          "locator": "I.5",
+          "refs": [1],
+          "note": "Livia summons her son by letter and guards the approaches to the house at Nola. Reassuring bulletins precede the single announcement of death and succession."
+        },
+        {
+          "id": "heirs/watch",
+          "place": "Tiberius",
+          "label": "Who gave the order?",
+          "locator": "I.6, I.7",
+          "refs": [2],
+          "note": "Tiberius disclaims the order to kill Postumus. In Rome his modest proclamation as tribune contrasts with his readiness to give the guard its watchword."
+        },
+        {
+          "id": "heirs/will",
+          "place": "Augustus",
+          "label": "Two named heirs",
+          "locator": "I.8",
+          "refs": [2],
+          "note": "The Vestals bring the will to the Senate. Grandchildren and great-grandchildren stand behind Tiberius and Livia in the order of inheritance."
+        }
+      ]
+    },
+    {
+      "name": "The claim by birth",
+      "time": "I.24–VI.46",
+      "tint": "#314d72",
+      "note": "Follow the expectations attached to the emperor’s son and then to his two boys. The news of their birth reaches an audience still mourning Germanicus.",
+      "major": true,
+      "stops": ["Drusus the younger", "Tiberius", "Livia the younger", "Drusus the younger", "One twin", "Young Tiberius"],
+      "refs": [2, 3, 4, 5, 6],
+      "visits": [
+        {
+          "id": "twins/mission",
+          "place": "Drusus the younger",
+          "label": "The father’s voice",
+          "locator": "I.24, I.25",
+          "refs": [2],
+          "note": "Drusus takes leading men and a guard to the mutineers. In a lull in the shouting he reads the letter in which his father recalls service with these legions."
+        },
+        {
+          "id": "twins/affinity",
+          "place": "Tiberius",
+          "label": "A preference described",
+          "locator": "II.43, II.44",
+          "refs": [3],
+          "note": "Tacitus ascribes the emperor’s preference to the bond of blood. He goes on to distinguish the rivalry of the households from the relations between the two princes."
+        },
+        {
+          "id": "twins/birth",
+          "place": "Livia the younger",
+          "label": "Two children at once",
+          "locator": "II.84",
+          "refs": [3],
+          "note": "The emperor celebrates an unusual birth. The people read the twins’ arrival as a further setback for Germanicus’s grieving family."
+        },
+        {
+          "id": "twins/consul",
+          "place": "Drusus the younger",
+          "label": "Colleagues in office",
+          "locator": "III.31",
+          "refs": [4],
+          "note": "Drusus serves his second consulship alongside his father in his fourth. Tacitus contrasts their relationship with the earlier shared office of Tiberius and Germanicus."
+        },
+        {
+          "id": "twins/loss",
+          "place": "One twin",
+          "label": "One boy dies",
+          "locator": "IV.15",
+          "refs": [5],
+          "note": "The death of a twin is recorded as a further blow after Drusus’s death. Tacitus places it beside the loss of a close friend of the emperor."
+        },
+        {
+          "id": "twins/child",
+          "place": "Young Tiberius",
+          "label": "Near in blood",
+          "locator": "VI.46",
+          "refs": [6],
+          "note": "The surviving son is still a child when Tiberius weighs the succession. The advantage in years and popularity lies with the son of Germanicus."
+        }
+      ]
+    },
+    {
+      "name": "The sons of Germanicus",
+      "time": "II.71–VI.50",
+      "tint": "#176364",
+      "note": "The Senate is asked to stand in place of a father. Sejanus later offers one brother advancement at the other’s expense.",
+      "major": true,
+      "stops": ["Germanicus", "Nero Caesar", "Tiberius", "Julia Drusi", "Drusus", "Agrippina the elder", "Drusus", "Caius"],
+      "refs": [3, 4, 5, 7, 8, 9, 10],
+      "visits": [
+        {
+          "id": "brothers/plea",
+          "place": "Germanicus",
+          "label": "The dying request",
+          "locator": "II.71",
+          "refs": [3],
+          "note": "Germanicus asks his friends to set his six children before the people. He appeals to their mother’s descent from Augustus as well as her marriage to him."
+        },
+        {
+          "id": "brothers/early",
+          "place": "Nero Caesar",
+          "label": "Five years early",
+          "locator": "III.29",
+          "refs": [4],
+          "note": "Tiberius seeks leave for Nero to stand for the quaestorship five years ahead of time. The announcement of his marriage to the daughter of Drusus increases the rejoicing."
+        },
+        {
+          "id": "brothers/fathers",
+          "place": "Tiberius",
+          "label": "A public guardianship",
+          "locator": "IV.8",
+          "refs": [5],
+          "note": "The dead Drusus had been asked to raise the boys as his own. Tiberius now takes them by the hand and asks senators to act as fathers to them."
+        },
+        {
+          "id": "brothers/whispers",
+          "place": "Julia Drusi",
+          "label": "An intimate route to Sejanus",
+          "locator": "IV.60",
+          "refs": [5],
+          "note": "When her husband cannot sleep, Julia passes on even his sighs. Her mother Livia relays the reports to Sejanus. A marriage once greeted with delight has given his opponents access to Nero’s private life."
+        },
+        {
+          "id": "brothers/rival",
+          "place": "Drusus",
+          "label": "An offer from Sejanus",
+          "locator": "IV.60",
+          "refs": [5],
+          "note": "Drusus is encouraged to imagine his elder brother removed. Tacitus says that Sejanus is already considering the eventual ruin of the younger as well."
+        },
+        {
+          "id": "brothers/letter",
+          "place": "Agrippina the elder",
+          "label": "An accusation read",
+          "locator": "V.3, V.5",
+          "refs": [7, 8],
+          "note": "A letter attacks mother and son after Augusta’s death. The surviving debate stops short of a final sentence. Part of the account is lost here."
+        },
+        {
+          "id": "brothers/record",
+          "place": "Drusus",
+          "label": "The prisoner’s words",
+          "locator": "VI.23, VI.24",
+          "refs": [9],
+          "note": "After Drusus starves to death, the disclosure of years of observation appals listeners. Even private murmurs had entered the record."
+        },
+        {
+          "id": "brothers/rally",
+          "place": "Caius",
+          "label": "A premature greeting",
+          "locator": "VI.20, VI.50",
+          "refs": [9, 10],
+          "note": "The brother who kept silent about the family’s ruin receives congratulations at Misenum. Word that Tiberius has revived abruptly changes the scene."
+        }
+      ]
+    },
+    {
+      "name": "Marrying into power",
+      "time": "IV.75–XII.58",
+      "tint": "#885b14",
+      "note": "Compare how Tiberius arranges three marriages and how one of the brides comes to arrange another match for the next generation.",
+      "major": true,
+      "stops": ["Julia Agrippina", "Drusilla", "Julia", "Messalina", "Claudius", "Octavia"],
+      "refs": [5, 9, 11, 12, 13, 14],
+      "visits": [
+        {
+          "id": "marriages/rome",
+          "place": "Julia Agrippina",
+          "label": "Chosen for Domitius",
+          "locator": "IV.75",
+          "refs": [5],
+          "note": "Tiberius gives Germanicus’s daughter to a man who can count Augustus as a great-uncle. He orders the marriage to be celebrated in Rome."
+        },
+        {
+          "id": "marriages/cassius",
+          "place": "Drusilla",
+          "label": "The house of Cassius",
+          "locator": "VI.15",
+          "refs": [9],
+          "note": "Tiberius also arranges this marriage. The groom’s family is ancient but plebeian and his father has reared him strictly."
+        },
+        {
+          "id": "marriages/vinicius",
+          "place": "Julia",
+          "label": "A husband from Cales",
+          "locator": "VI.15",
+          "refs": [9],
+          "note": "For Julia the emperor chooses the son and grandson of consuls. He gives both husbands a restrained commendation in his letter to the Senate."
+        },
+        {
+          "id": "marriages/vacancy",
+          "place": "Messalina",
+          "label": "A vacant marriage",
+          "locator": "XI.38, XII.1",
+          "refs": [11, 12],
+          "note": "The emperor learns at dinner of Messalina’s death. The next book opens with freedmen divided over the choice of her replacement."
+        },
+        {
+          "id": "marriages/uncle",
+          "place": "Claudius",
+          "label": "A decree for an uncle",
+          "locator": "XII.3, XII.7",
+          "refs": [13, 14],
+          "note": "Visits by a niece give her influence before marriage. Claudius then asks for a general decree allowing men to marry their brothers’ daughters."
+        },
+        {
+          "id": "marriages/bride",
+          "place": "Octavia",
+          "label": "A betrothal fulfilled",
+          "locator": "XII.9, XII.58",
+          "refs": [14],
+          "note": "Betrothal makes Domitius the emperor’s prospective son-in-law and the equal of Britannicus. He is sixteen when he marries Octavia as Nero."
+        }
+      ]
+    },
+    {
+      "name": "The two sons of Claudius",
+      "time": "XII.25–XIII.17",
+      "tint": "#963730",
+      "note": "Pallas recommends the adoption as protection for Britannicus. At the gates of the palace and later at dinner the two boys’ positions diverge.",
+      "major": true,
+      "stops": ["Germanicus", "Claudius", "Nero", "Julia Agrippina", "Nero", "Britannicus"],
+      "refs": [15, 16, 14, 17, 18, 19, 20],
+      "visits": [
+        {
+          "id": "gates/model",
+          "place": "Germanicus",
+          "label": "An earlier adoption",
+          "locator": "XII.25",
+          "refs": [15],
+          "note": "In Pallas’s argument the existence of a son by birth is precisely what makes Tiberius’s adoption of Germanicus useful as a precedent."
+        },
+        {
+          "id": "gates/decree",
+          "place": "Claudius",
+          "label": "A new name in law",
+          "locator": "XII.25, XII.26",
+          "refs": [15, 16],
+          "note": "Claudius repeats the argument before the Senate. The law brings Domitius into the Claudian family under the name Nero."
+        },
+        {
+          "id": "gates/dress",
+          "place": "Nero",
+          "label": "A public contrast",
+          "locator": "XII.41",
+          "refs": [14],
+          "note": "Nero is given the dress of manhood early. At the circus his triumphal attire contrasts with the childhood dress of Britannicus."
+        },
+        {
+          "id": "gates/inside",
+          "place": "Julia Agrippina",
+          "label": "Held at the bedside",
+          "locator": "XII.68",
+          "refs": [17],
+          "note": "While encouraging reports circulate Agrippina embraces Britannicus and keeps him from leaving. She detains the sisters as well."
+        },
+        {
+          "id": "gates/gate",
+          "place": "Nero",
+          "label": "The soldiers’ answer",
+          "locator": "XII.69",
+          "refs": [18],
+          "note": "At noon on 13 October the doors open. Some soldiers reportedly look for Britannicus. Nero’s reception at the camp precedes the Senate’s decrees."
+        },
+        {
+          "id": "gates/drink",
+          "place": "Britannicus",
+          "label": "The forgotten heir",
+          "locator": "XIII.14, XIII.16, XIII.17",
+          "refs": [19, 20],
+          "note": "Agrippina invokes the claim of Claudius’s son against Nero. At dinner poison enters an already tasted drink with the cooling water. Burial comes that same night."
+        }
+      ]
+    },
+    {
+      "name": "Two titles at Antium",
+      "time": "XIV.60–XVI.6",
+      "tint": "#314d72",
+      "note": "Nero’s second marriage produces a mother and daughter with the same title. Follow the funeral honours that survive them both.",
+      "major": true,
+      "stops": ["Octavia", "Poppaea", "Nero", "Augusta", "Poppaea"],
+      "refs": [21, 22, 23],
+      "visits": [
+        {
+          "id": "augustae/divorce",
+          "place": "Octavia",
+          "label": "Two incompatible claims",
+          "locator": "XIV.60, XIV.63",
+          "refs": [21],
+          "note": "Barrenness is the reason given for divorce. The later edict alleges an abortion. Tacitus points out the inconsistency as Octavia is sent to Pandataria."
+        },
+        {
+          "id": "augustae/head",
+          "place": "Poppaea",
+          "label": "A proof of death",
+          "locator": "XIV.64",
+          "refs": [21],
+          "note": "After the condemned Octavia appeals to her family connections and dies, her severed head is taken to Rome for Poppaea to see."
+        },
+        {
+          "id": "augustae/vows",
+          "place": "Nero",
+          "label": "Vows fulfilled",
+          "locator": "XV.23",
+          "refs": [22],
+          "note": "Nero celebrates a birth at his own birthplace. Senators have already offered vows for Poppaea’s safety and now vote thanksgiving and games."
+        },
+        {
+          "id": "augustae/temple",
+          "place": "Augusta",
+          "label": "Less than four months",
+          "locator": "XV.23",
+          "refs": [22],
+          "note": "Before four months pass, the daughter given the title Augusta has died. The Senate turns from a temple for fertility to honours for the child."
+        },
+        {
+          "id": "augustae/tomb",
+          "place": "Poppaea",
+          "label": "The Julian tomb",
+          "locator": "XVI.6",
+          "refs": [23],
+          "note": "Tacitus rejects the poison story. The pregnant empress’s body is embalmed and taken to the Julian tomb. Nero speaks at her public funeral."
+        }
+      ]
+    }
+  ]
 }

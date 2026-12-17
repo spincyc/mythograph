@@ -2,9 +2,23 @@
   "settlements": {
     "Rome": { "at": "Rome", "offset": [19, -9], "kind": "city", "major": true },
     "Bovillae": { "at": "Bovillae", "offset": [-14, 14], "kind": "city", "major": false },
-    "Misenum": { "at": "Misenum", "offset": [21, 26], "kind": "city", "major": false },
-    "Baiae": { "at": "Baiae", "offset": [17, -8], "kind": "city", "major": true },
+    "Misenum": { "at": "Misenum", "offset": [22, 29], "kind": "city", "major": false },
+    "Baiae": { "at": "Baiae", "offset": [-18, 8], "kind": "city", "major": true },
     "Nola": { "at": "Nola", "offset": [-15, 8], "kind": "city", "major": false },
+    "Ostia": { "at": "Ostia", "offset": [-10, 21], "kind": "city" },
+    "Antium": { "at": "Antium", "offset": [-12, 16], "kind": "city" },
+    "Tusculum": { "at": "Tusculum", "offset": [12, -13], "kind": "city" },
+    "Tarracina": { "at": "Tarracina", "offset": [-8, 24], "kind": "city" },
+    "Formiae": { "at": "Formiae", "offset": [-6, 24], "kind": "city" },
+    "Sinuessa": { "at": "Sinuessa", "offset": [-18, 18], "kind": "city" },
+    "Capua": { "at": "Capua", "offset": [17, 6], "kind": "city" },
+    "Capreae": { "at": "Capreae", "offset": [18, 13], "kind": "city" },
+    "Cumae": { "at": "Cumae", "offset": [-13, -9], "kind": "city" },
+    "Puteoli": { "at": "Puteoli", "offset": [9, -19], "kind": "city" },
+    "Neapolis": { "at": "Neapolis", "offset": [19, 9], "kind": "city" },
+    "Pompeii": { "at": "Pompeii", "offset": [18, 17], "kind": "city" },
+    "Pandataria": { "at": "Pandataria", "offset": [-17, 15], "kind": "city" },
+    "Lake Fucinus": { "at": "Lake Fucinus", "offset": [29, 1], "kind": "city" },
     "Senate House": { "at": "Senate House", "kind": "illustrated", "major": true, "offset": [20, 6] },
     "Imperial chamber": { "at": "Imperial chamber", "kind": "illustrated", "major": true, "offset": [20, 6] }
   },
@@ -12,10 +26,18 @@
     "Tiber": [222, 126, -66, 18, "river"],
     "Tyrrhenian Sea": [279, 583, 30, 27, "sea"],
     "Adriatic Sea": [825, 51, 33, 16, "sea"],
-    "Campania": [668, 553, -8, 26, "plain"],
+    "Campania": [717, 507, -8, 26, "plain"],
     "XI.1 · Under guard": [418, 371, 39, 20, "warning"],
     "I.5 · Augustus": [786, 612, 0, 17, "chamber"],
     "VI.50 · Tiberius": [675, 774, 0, 17, "chamber"],
+    "Simbruini": [460, 294, 20, 16, "range"],
+    "Tifernus": [755, 400, 0, 16, "range"],
+    "Via Appia": [308, 415, 41, 16, "warning"],
+    "Latium": [321, 168, -5, 21, "plain"],
+    "XV.39 · The fire": [96, 177, 0, 15, "chamber"],
+    "XVI.10 · Pollutia": [557, 461, 0, 16, "chamber"],
+    "XIV.63 · Octavia": [436, 759, 0, 16, "chamber"],
+    "IV.67 · Retreat": [703, 867, 0, 16, "chamber"],
     "II.41 · Statues": [194, 337, 0, 17, "chamber"],
     "Who hears the defence?": [1140, 75, 0, 30, "chamber"],
     "II.29–32 · Libo": [1140, 121, 0, 23, "warning"],
@@ -24,8 +46,13 @@
     "XI.1–2 · Asiaticus": [1140, 550, 0, 23, "warning"],
     "Claudius hears him in private.": [1140, 862, 0, 20, "chamber"],
     "Messalina is present.": [1140, 895, 0, 22, "warning"],
-    "Asiaticus in chains": [485, 202, 0, 25, "chamber"],
-    "Baiae to Rome": [485, 232, 0, 19, "chamber"]
+    "Asiaticus in chains": [574, 135, 0, 25, "chamber"],
+    "Baiae to Rome": [574, 162, 0, 19, "chamber"]
   },
-  "regions": { "Italy": [0, 0, 880, 960], "Hearings": [880, 0, 520, 960] }
+  "regions": {
+    "Latium": [26, 165, 414, 373],
+    "Campanian shore": [479, 414, 400, 487],
+    "Italy": [0, 0, 880, 960],
+    "Hearings": [880, 0, 520, 960]
+  }
 }
