@@ -61,13 +61,33 @@ describe("The Broken Empire", () => {
     assert.ok(events.pages.readingOrder < events.vigil.readingOrder);
     assert.equal(events.coast.certainty, "inferred");
     const { nodes, unions, edges } = family.geography;
-    assert.ok(!nodes.some(n => n.id === "degran"));
+    assert.match(index(nodes).degran.locator, /28–31 March/);
+    assert.match(index(nodes).degran.note, /stepbrother/);
+    assert.deepEqual(unions[1].children, ["degran"]);
+    assert.deepEqual(edges.filter(e => e.to === "merrith").map(e => e.from), ["sareth"]);
     assert.deepEqual(unions.map(u => u.partners),
-      [["mother", "olidan"], ["olidan", "sareth"], ["jorg", "miana"], ["makin", "nessa"]]);
+      [["mother", "olidan"], ["olidan", "sareth"], ["jorg", "miana"], ["makin", "nessa"], ["katherine", "orrin"], ["coast", "grandmother"]]);
+    assert.deepEqual(unions[5].children, ["mother", "robert"]);
+    assert.deepEqual(edges.filter(e => e.from === "kalam").map(e => e.to), ["miana", "lolly"]);
     assert.ok(edges.some(e => e.kind === "kin" && e.from === "sareth" && e.to === "katherine"));
     assert.deepEqual(unions[0].children, ["will", "jorg"]);
     assert.deepEqual(unions[2].children, ["child"]);
     assert.deepEqual(unions[3].children, ["cerys"]);
+  });
+
+  test("The campaigns reach Honas, Halradra and Rigden Rock in the primary chapters", () => {
+    const [prince, king] = map.books.map(b => b.routes);
+    const at = (routes, place) => routes.flatMap(r => r.visits).find(v => v.place === place);
+    assert.match(at(prince, "Honas slope").locator, /Prince 35/);
+    assert.match(at(prince, "Portcullis").note, /Gorgoth/);
+    assert.match(at(king, "Halradra").locator, /King 21/);
+    assert.match(at(king, "Cantanlona").locator, /King 30/);
+    assert.match(at(king, "High caves").note, /six pots/);
+    assert.match(at(king, "Rigden Rock").note, /Egan/);
+    assert.ok(events.honas.t < events.knife.t && events.knife.t < events.gog.t);
+    assert.ok(events.snow.t < events.shot.t && events.shot.t < events.pages.t);
+    assert.match(events.open.locator, /King of Thorns.*45/);
+    assert.match(events.bride.note, /Orrin/);
   });
 
   test("Emperor of Thorns · the seven troops leave Makin free to bargain", () => {
@@ -79,6 +99,23 @@ describe("The Broken Empire", () => {
     assert.match(marks.makin.note, /Osser Gant/);
     assert.equal(marks["seven-makin"].line, "dashed");
     assert.deepEqual([events["old-vyene"].t, events.vyene.t], [15, 20]);
+  });
+  test("the public vote settles the crown, leaving Taproot’s count in doubt", () => {
+    assert.match(marks.charcoal.note, /twenty-six if Makin/);
+    assert.equal(marks["kenn-subtotal"].line, "dashed");
+    assert.match(marks.subtotal.note, /cannot reconstruct/);
+    assert.match(marks.assent.note, /Attar, Conquence and Scorron/);
+    assert.match(events.assent.locator, /52/);
+    assert.match(map.books[2].routes.at(-2).visits.at(-1).note, /Chella/);
+  });
+
+  test("the William at the gates is the younger emperor’s uncle", () => {
+    const nodes = index(family.geography.nodes);
+    assert.equal(nodes.child.name, "Little Will");
+    assert.equal(events.recognition.name, nodes.will.name);
+    assert.match(events.young.note, /six/);
+    assert.match(events.model.locator, /54/);
+    assert.match(map.books[2].routes.at(-1).visits.at(-1).note, /Fexler built a model/);
   });
 });
 
@@ -107,11 +144,19 @@ describe("Prince of Fools", () => {
     assert.deepEqual(time.geography.links.map(l => [l.from, l.to]),
       [["cry", "riders"], ["hero", "barrel"], ["rank", "naming"], ["saturnalia", "rebuke"], ["break", "split"]]);
     assert.match(events.trond.note, /Tuttugu/);
-    assert.deepEqual(kin.geography.unions.map(u => u.children), [["emy", "children"]]);
+    assert.deepEqual(kin.geography.unions.map(u => u.children), [["emy", "children", "karl", "son"]]);
     assert.equal(events.hero.narrativeRole, "flashback");
     assert.ok(events.hero.t < events.cry.t && events.hero.readingOrder > events.cry.readingOrder);
     assert.deepEqual(kin.geography.edges.filter(e => e.from === "father").map(e => e.to), ["martus", "darin", "jal"]);
     assert.ok(kin.geography.edges.some(e => e.from === "queen" && e.to === "father"));
+  });
+  test("the strongroom precedes the reversal and Serah’s designation comes in the last volume", () => {
+    const events = index(time.geography.events);
+    assert.ok(events.son.t < events.pinch.t && events.pinch.t < events.spirits.t);
+    const line = kin.books[0].routes.find(r => r.visits?.[0].id === "succession/roland");
+    const choice = line.visits.find(v => v.place === "Serah");
+    assert.match(choice.locator, /33/);
+    assert.match(choice.note, /heir/);
   });
 });
 
@@ -126,6 +171,13 @@ describe("The Liar’s Key", () => {
     assert.ok(p.Shaft[1] < p["Ceiling hatch"][1] && p["Ceiling hatch"][1] < p["Living soil"][1]);
     assert.equal(vault.geography.structures.filter(s => s.tint === "#addad7").length, 12);
     assert.equal(vault.geography.structures.filter(s => s.tint === "#22252b").length, 1);
+  });
+  test("the key changes hands before Snorri enters Hel and again before Jalan follows", () => {
+    const [echo, witch, mine] = vault.books[0].routes.slice(-3);
+    assert.match(echo.visits[3].note, /cannot hold/);
+    assert.match(witch.visits.at(-1).note, /Florence/);
+    assert.deepEqual(mine.stops.slice(2), ["Kara’s keeping", "Snorri’s crossing", "The theft", "Threshold", "Hel"]);
+    assert.deepEqual(mine.visits.map(v => v.id.split("-").at(-1)), ["1", "7", "3", "2", "4", "5", "6"]);
   });
 });
 
@@ -152,6 +204,13 @@ describe("The Wheel of Osheim", () => {
     assert.ok(map.places.titles["Three miles west"] && map.places.titles["Two days south"]);
     assert.deepEqual(map.land.rivers, []);
   });
+  test("a new caravan takes Jalan to the coast before the defence of Vermillion", () => {
+    const [home, siege, wheel] = map.books[0].routes.slice(-3);
+    assert.deepEqual(home.stops.slice(1, 4), ["Salt train", "Al-Aran", "Port French"]);
+    assert.match(siege.visits.at(-2).note, /Appan Gate/);
+    assert.match(wheel.visits.at(-1).note, /Serah/);
+    assert.match(wheel.visits.at(-1).locator, /33/);
+  });
 });
 
 describe("Solomon · first page", () => {
@@ -167,6 +226,8 @@ describe("Solomon · first page", () => {
     assert.deepEqual([marks.warning.from, marks.warning.to, marks.warning.line], ["yours", "threat", "dashed"]);
     assert.equal(marks.yours.locator, marks.threat.locator);
     assert.deepEqual(view.books[0].routes, []);
+    assert.match(marks.ancient.locator, /commentary on paragraph 3/);
+    assert.match(marks.speech.note, /dialogue/);
   });
 
   test("Makin’s exact turn of phrase opens under the arch", () => {

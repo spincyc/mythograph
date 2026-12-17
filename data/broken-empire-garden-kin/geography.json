@@ -1,6 +1,6 @@
 {
   "chart": "genealogy",
-  "note": "Jalan counts two older branches before his father’s. Follow the three cousins as a group. Their individual fathers, the order of the elder brothers and the choice of an heir stay open. The gate is imagined. The separate household comes before the queen in Snorri’s testimony. The family tours include spoilers from Lawrence’s sequels.",
+  "note": "Jalan counts two older branches before his father’s. Follow the three cousins as a group. Their individual fathers stay open. The initial ranking is Jalan’s. Alica names her heir at the end of The Wheel of Osheim. The gate is imagined. The separate household comes before the queen in Snorri’s testimony. The family tours include spoilers from Lawrence’s sequels. Links open edition samples. Later chapters were checked in unlinked English transcriptions.",
   "sources": [
     "https://litres.com/book/mark-lawrence/prince-of-fools-63005360/read/",
     "https://litres.com/book/mark-lawrence/the-wheel-of-osheim-63005435/read/",
@@ -218,7 +218,7 @@
     },
     {
       "id": "snorri",
-      "at": [166, 736],
+      "at": [234, 736],
       "name": "Snorri",
       "epithet": "Of the Undoreth",
       "house": "north",
@@ -233,7 +233,7 @@
     },
     {
       "id": "wife",
-      "at": [426, 736],
+      "at": [606, 736],
       "name": "Freja",
       "epithet": "Snorri’s wife",
       "house": "north",
@@ -247,7 +247,7 @@
     },
     {
       "id": "emy",
-      "at": [166, 863],
+      "at": [126, 863],
       "name": "Einmyria",
       "epithet": "Emy to her father",
       "house": "north",
@@ -262,18 +262,46 @@
     },
     {
       "id": "children",
-      "at": [426, 863],
-      "name": "Other children",
-      "epithet": "A promise at sea",
+      "at": [322, 863],
+      "name": "Egil",
+      "epithet": "The rescue hoped for",
       "house": "north",
       "generation": 2,
       "w": 178,
       "h": 76,
       "size": 17,
-      "locator": "Prince · chapter 3, the Uulisk. Key · note 4 and chapters 2 and 9",
-      "refs": [0, 6],
-      "note": "Snorri loses sight of the children. He hopes to rescue one surviving child at the fort. At sea he includes an unborn son in his vow. Egil and Karl occur beside Emy and Freja in his memory at the cave.",
-      "kind": "lineage"
+      "locator": "Prince of Fools, Ace 2014 · 29–30, hall and storeroom",
+      "refs": [4],
+      "note": "Jalan hopes Freja and little Egil are somewhere safe. The answer Snorri got from Broke-Oar is worse. The raiders handed Egil and the other children over to the necromancers.",
+      "aliases": ["Other children"]
+    },
+    {
+      "id": "karl",
+      "at": [518, 863],
+      "name": "Karl",
+      "epithet": "A last embrace",
+      "house": "north",
+      "generation": 2,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "The Wheel of Osheim, HarperVoyager 2016 · end of 28, before the heath",
+      "refs": [1],
+      "note": "Karl can finally add what he left unsaid when he warned Snorri about the key. His father wants to bring a boy home. The figure who promises to sit with him one day is a warrior already."
+    },
+    {
+      "id": "son",
+      "at": [714, 863],
+      "name": "Unborn son",
+      "epithet": "In the strongroom",
+      "house": "north",
+      "generation": 2,
+      "w": 178,
+      "h": 76,
+      "size": 17,
+      "locator": "Prince of Fools, Ace 2014 · 30, Freja’s pregnancy. Wheel 32, recognition",
+      "refs": [4, 1],
+      "note": "Snorri identifies the creature he has just killed as his own son. Jalan cannot see how he knows. At Osheim, facing another unborn, he finally understands what Snorri saw."
     }
   ],
   "edges": [
@@ -360,9 +388,9 @@
   "unions": [
     {
       "partners": ["snorri", "wife"],
-      "children": ["emy", "children"],
+      "children": ["emy", "children", "karl", "son"],
       "kind": "marriage",
-      "note": "Prince 3 and Key 2, 7 and 9 · Snorri reports the raid, promises to recover his family and names his daughter. The remaining names stay together because Snorri gives no birth order."
+      "note": "Prince 3 and 30, Key 2, 7 and 9, Wheel 28 · Snorri reports the raid, remembers the children by name and promises to recover them. Positions do not indicate birth order."
     }
   ],
   "houses": [
@@ -395,7 +423,7 @@
       "kind": "house",
       "label": "Snorri’s testimony",
       "left": 27,
-      "right": 554,
+      "right": 815,
       "top": 632,
       "bottom": 927
     }
@@ -407,41 +435,41 @@
       "refs": [0, 3],
       "note": "Jalan tips the gatekeeper and counts on his reputation. His grandmother’s guards give him a cold reception. Once inside, he can still number his place behind Rotus. In the sequel’s opening dream he approaches the palace in triumph.",
       "marks": [
-        { "path": "M656 699 L770 699 L770 855 L656 855 Z", "fill": "card", "stroke": "pen", "weight": 1.4 },
+        { "path": "M862 729 L954 729 L954 855 L862 855 Z", "fill": "card", "stroke": "pen", "weight": 1.4 },
         {
-          "path": "M652 707 L652 686 L652 686 L665 686 L665 699 L679 699 L679 686 L693 686 L693 699 L706 699 L706 686 L720 686 L720 699 L733 699 L733 686 L747 686 L747 699 L761 699 L761 686 L774 686 L774 699 L774 707 Z",
+          "path": "M859 735 L859 719 L859 719 L870 719 L870 729 L881 729 L881 719 L892 719 L892 729 L903 729 L903 719 L913 719 L913 729 L924 729 L924 719 L935 719 L935 729 L946 729 L946 719 L957 719 L957 729 L957 735 Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M685 855 L685 791 L687 780 L693 771 L702 765 L713 762 L724 765 L733 771 L739 780 L741 791 L741 855 Z",
+          "path": "M885 855 L885 803 L887 794 L892 787 L899 782 L908 780 L917 782 L924 787 L929 794 L931 803 L931 855 Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M690 855 L690 791 L692 782 L697 774 L704 769 L713 768 L722 769 L729 774 L734 782 L736 791 L736 855 Z",
+          "path": "M890 855 L890 803 L891 796 L895 790 L901 786 L908 784 L915 786 L921 790 L925 796 L926 803 L926 855 Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M668 756 L668 738 L668 735 L670 732 L672 730 L674 732 L675 735 L676 738 L676 756 Z",
+          "path": "M871 775 L871 761 L872 758 L873 756 L875 754 L876 756 L878 758 L878 761 L878 775 Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M750 756 L750 738 L751 735 L752 732 L754 730 L756 732 L758 735 L758 738 L758 756 Z",
+          "path": "M938 775 L938 761 L938 758 L940 756 L941 754 L943 756 L944 758 L945 761 L945 775 Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.4
         },
-        { "at": [1080, 702], "text": "A hero at the gate", "size": 32, "italic": false },
-        { "at": [1080, 749], "text": "Melchar opens the gate for Jalan.", "size": 23, "italic": true },
-        { "at": [1080, 789], "text": "The queen’s guards give him a glare.", "size": 23, "italic": true },
-        { "at": [1080, 854], "text": "Rotus ranks third, Jalan tenth.", "size": 24, "italic": false }
+        { "at": [1176, 702], "text": "A hero at the gate", "size": 30, "italic": false },
+        { "at": [1176, 749], "text": "Melchar opens the gate for Jalan.", "size": 21, "italic": true },
+        { "at": [1176, 789], "text": "The queen’s guards give him a glare.", "size": 21, "italic": true },
+        { "at": [1176, 854], "text": "Rotus ranks third, Jalan tenth.", "size": 21, "italic": false }
       ]
     }
   ]

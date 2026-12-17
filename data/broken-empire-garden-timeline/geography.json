@@ -1,6 +1,6 @@
 {
   "chart": "timeline",
-  "note": "Read from left to right. Two plunges carry Jalan back to the battle and the naming. The chase through the streets binds him to Snorri. The last three marks draw on Lawrence’s notes for The Liar’s Key.",
+  "note": "Read from left to right. Two plunges carry Jalan back to the battle and the naming. The chase through the streets binds him to Snorri. The last three routes return to these scenes with evidence from both sequels. Links open edition samples. Later chapters were checked in unlinked English transcriptions.",
   "sources": [
     "https://litres.com/book/mark-lawrence/prince-of-fools-63005360/read/",
     "https://litres.com/book/mark-lawrence/prince-of-fools-42423506/read/",
@@ -14,7 +14,7 @@
   "cartouche": [295, 38],
   "chronology": {
     "basis": "Two interruptions disturb the order of the telling. The hound takes Jalan back two years. Hiding between his brothers takes him back to five and then thirteen.",
-    "uncertainty": "Vertical steps give sequence without elapsed time. The seer’s spell and the northern outcome are confirmed in The Liar’s Key. The last two points describe the same period at the end of the quest.",
+    "uncertainty": "Vertical steps give sequence without elapsed time. The break in the hall keeps Sven’s answer from Jalan until later. The healing precedes winter in Trond.",
     "travel": "The rain barrel and roof belong in Vermillion. The horsemen belong at the border. The Seleen starts the long journey north.",
     "refs": [0, 1, 2, 3, 4, 5]
   },
@@ -23,7 +23,7 @@
     "readingScale": {
       "unit": "passage",
       "segments": [
-        { "id": "step", "mode": "linear", "t0": 0, "t1": 35 }
+        { "id": "step", "mode": "linear", "t0": 0, "t1": 44 }
       ],
       "xLeft": 166,
       "xRight": 1362
@@ -31,7 +31,7 @@
     "storyScale": {
       "unit": "sequence",
       "segments": [
-        { "id": "step", "mode": "linear", "t0": 0, "t1": 35 }
+        { "id": "step", "mode": "linear", "t0": 0, "t1": 44 }
       ],
       "yTop": 118,
       "yBottom": 865
@@ -45,7 +45,8 @@
       { "t": 19, "label": "Audience", "major": true },
       { "t": 24, "label": "Opera", "major": true },
       { "t": 30, "label": "Seleen", "major": true },
-      { "t": 34, "label": "Winter", "major": true }
+      { "t": 36, "label": "Fort", "major": true },
+      { "t": 43, "label": "Winter", "major": true }
     ]
   },
   "axis": {
@@ -57,7 +58,9 @@
       { "t": 15, "label": "Red March", "major": true },
       { "t": 20, "label": "Alica’s orders", "major": true },
       { "t": 25, "label": "The opera", "major": true },
-      { "t": 31.25, "label": "The north", "major": true }
+      { "t": 29.5, "label": "The river", "major": true },
+      { "t": 33, "label": "Ancrath", "major": true },
+      { "t": 39, "label": "The north", "major": true }
     ]
   },
   "eras": [
@@ -67,7 +70,9 @@
     { "id": "court", "label": "Red March", "t0": 12.5, "t1": 17.5 },
     { "id": "order", "label": "Alica’s orders", "t0": 17.5, "t1": 22.5 },
     { "id": "crack", "label": "The opera", "t0": 22.5, "t1": 27.5 },
-    { "id": "quest", "label": "The north", "t0": 27.5, "t1": 35 }
+    { "id": "river", "label": "The river", "t0": 27.5, "t1": 31.5 },
+    { "id": "court-road", "label": "Ancrath", "t0": 31.5, "t1": 34.5 },
+    { "id": "quest", "label": "The north", "t0": 34.5, "t1": 43.5 }
   ],
   "tracks": [
     { "id": "fear", "label": "Pursuit on horseback", "kind": "thread", "tint": "#176458" },
@@ -574,52 +579,196 @@
       "note": "Two days on the Seleen bring the pair to sea. This duration applies only to the river journey."
     },
     {
-      "id": "fort",
-      "name": "The Black Fort",
+      "id": "oppen",
+      "name": "Into Ancrath",
       "t": 32,
       "track": "north",
-      "major": true,
+      "major": false,
       "order": 32,
       "readingOrder": 32,
-      "date": "Bitter Ice",
-      "kind": "revelation",
-      "narrativeRole": "recap",
+      "date": "Oppen",
+      "kind": "milestone",
+      "narrativeRole": "main",
       "books": ["Prince of Fools"],
-      "locator": "Key · notes 1, 4 · Bitter Ice",
-      "refs": [4, 3],
-      "note": "The northern expedition fails to save Snorri’s wife and surviving child. The quest to recover them will continue beyond death."
+      "locator": "Prince 16 · Oppen",
+      "refs": [2],
+      "note": "Jalan buys clothes that should mark him as a gentleman on the border. Snorri goes off alone. Privilege is scant comfort to a man who fears the necromancers are still after him."
     },
     {
-      "id": "spirits",
-      "name": "The bonds",
+      "id": "sage",
+      "name": "Sageous",
       "t": 33,
-      "track": "sister",
+      "track": "court",
       "major": false,
       "order": 33,
       "readingOrder": 33,
-      "date": "Sunset and sunrise",
+      "date": "Offer",
       "kind": "milestone",
-      "narrativeRole": "recap",
+      "narrativeRole": "main",
       "books": ["Prince of Fools"],
-      "locator": "Key · notes 2–3 · Sunset and sunrise",
-      "refs": [4],
-      "note": "Aslaug visits Jalan at sunset and Baraqel comes to Snorri at sunrise. These are their allegiances as the sequel opens."
+      "locator": "Prince 17 · Offer",
+      "refs": [2],
+      "note": "The page identifies Prince Jorg. A visitor with writing on his skin offers Jalan a chance to escape the bond with Snorri."
+    },
+    {
+      "id": "skilfar",
+      "name": "Skilfar",
+      "t": 34,
+      "track": "sister",
+      "major": true,
+      "order": 34,
+      "readingOrder": 34,
+      "date": "Twin",
+      "kind": "revelation",
+      "narrativeRole": "main",
+      "books": ["Prince of Fools"],
+      "locator": "Prince 18 · Twin",
+      "refs": [2],
+      "note": "In bed Jalan recalls Sageous naming Skilfar. The dream-witch has a proposal involving her blood. This is a remembered offer, before any meeting with the woman."
+    },
+    {
+      "id": "ice",
+      "name": "The climb",
+      "t": 35,
+      "track": "north",
+      "major": false,
+      "order": 35,
+      "readingOrder": 35,
+      "date": "Bitter Ice",
+      "kind": "milestone",
+      "narrativeRole": "main",
+      "books": ["Prince of Fools"],
+      "locator": "Prince 26 · Bitter Ice",
+      "refs": [2],
+      "note": "Tuttugu labours up the slope beside the prince. Jalan tries to find out how much his companion actually wants to avenge the Undoreth."
+    },
+    {
+      "id": "fort",
+      "name": "Black Fort",
+      "t": 36,
+      "track": "north",
+      "major": true,
+      "order": 36,
+      "readingOrder": 36,
+      "date": "The walls",
+      "kind": "revelation",
+      "narrativeRole": "main",
+      "books": ["Prince of Fools"],
+      "locator": "Prince 27 · The walls",
+      "refs": [2, 3],
+      "note": "The attackers cross the exposed space, climb the wall and haul their packs after them. Tuttugu is the last man they pull up."
+    },
+    {
+      "id": "sven",
+      "name": "A question",
+      "t": 37,
+      "track": "north",
+      "major": false,
+      "order": 37,
+      "readingOrder": 37,
+      "date": "The hall",
+      "kind": "milestone",
+      "narrativeRole": "main",
+      "books": ["Prince of Fools"],
+      "locator": "Prince 27 · The hall",
+      "refs": [2],
+      "note": "Jalan faints as Snorri demands news of Freja and his son from Broke-Oar. He comes round in time to see the end of the fight, without hearing the whole answer."
+    },
+    {
+      "id": "bolt",
+      "name": "Bolts",
+      "t": 38,
+      "track": "run",
+      "major": false,
+      "order": 38,
+      "readingOrder": 38,
+      "date": "Keep",
+      "kind": "milestone",
+      "narrativeRole": "main",
+      "books": ["Prince of Fools"],
+      "locator": "Prince 28–29 · Keep",
+      "refs": [2],
+      "note": "The gatehouse offers no way for the survivors to cover the walls. The retreat ends behind four doors with provisions and no window."
+    },
+    {
+      "id": "son",
+      "name": "His son",
+      "t": 39,
+      "track": "north",
+      "major": false,
+      "order": 39,
+      "readingOrder": 39,
+      "date": "The axe",
+      "kind": "milestone",
+      "narrativeRole": "main",
+      "books": ["Prince of Fools"],
+      "locator": "Prince 29–30 · The axe",
+      "refs": [2, 4],
+      "note": "Snorri brings down an unborn. The collapse of the body it had made for itself reveals a baby. He tells Jalan about Freja’s pregnancy and identifies the child."
+    },
+    {
+      "id": "bond",
+      "name": "Two hands",
+      "t": 40,
+      "track": "sister",
+      "major": false,
+      "order": 40,
+      "readingOrder": 40,
+      "date": "Blood",
+      "kind": "milestone",
+      "narrativeRole": "main",
+      "books": ["Prince of Fools"],
+      "locator": "Prince 30 · Blood",
+      "refs": [2],
+      "note": "The men close their hands together when the Unborn Captain attacks. The seer’s spell escapes. Its two cracks pass through the captain before travelling beyond the keep."
+    },
+    {
+      "id": "pinch",
+      "name": "One line",
+      "t": 41,
+      "track": "run",
+      "major": false,
+      "order": 41,
+      "readingOrder": 41,
+      "date": "The line",
+      "kind": "milestone",
+      "narrativeRole": "main",
+      "books": ["Prince of Fools"],
+      "locator": "Prince 30 · The line",
+      "refs": [2],
+      "note": "Baraqel’s advice about the prince’s line makes sense at last. Jalan kneels beside the returning crack and takes hold of it with two fingers, claiming kinship with the caster."
+    },
+    {
+      "id": "spirits",
+      "name": "A reversal",
+      "t": 42,
+      "track": "sister",
+      "major": false,
+      "order": 42,
+      "readingOrder": 42,
+      "date": "Near dusk",
+      "kind": "milestone",
+      "narrativeRole": "main",
+      "books": ["Prince of Fools"],
+      "locator": "Prince 31 · Near dusk",
+      "refs": [2, 4],
+      "note": "Tuttugu names Baraqel as Snorri’s helper. Jalan realizes that his friend now carries the light. He will have to put up with Aslaug."
     },
     {
       "id": "trond",
       "name": "Three return",
-      "t": 34,
+      "t": 43,
       "track": "north",
       "major": true,
-      "order": 34,
-      "readingOrder": 34,
-      "date": "Winter at Trond",
+      "order": 43,
+      "readingOrder": 43,
+      "date": "Trond",
       "kind": "revelation",
-      "narrativeRole": "recap",
+      "narrativeRole": "main",
       "books": ["Prince of Fools"],
-      "locator": "Key · notes 5–6 · Winter at Trond",
-      "refs": [4, 5],
-      "note": "Jalan, Snorri and Tuttugu survive and winter at the port. Snorri now has Loki’s key. Wheel’s recap later distinguishes its theft and use at the door."
+      "locator": "Prince 31 · Trond",
+      "refs": [2, 4, 5],
+      "note": "Winter closes the port. Snorri, Jalan and Tuttugu have survived. The key Snorri carries suggests that the search for the dead is far from over."
     }
   ],
   "links": [

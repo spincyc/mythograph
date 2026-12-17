@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,544 events and 1328 links each have a locator and at least one source. The 77 genealogies have 2163 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4714 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,597 events and 1328 links each have a locator and at least one source. The 77 genealogies have 2172 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4734 indexed stops.
 
 <!-- /guide -->
 
@@ -122,8 +122,8 @@ The last column preserves additional visual questions for each work. Empty cells
 | Argonautica | [chronicle · 55](../data/argonautica-timeline/geography.json) | — | [itinerary · Who keeps the Argo ashore?](../data/argonautica-itinerary/map.json) | — |
 | The Baroque Cycle | [warp · narrative · 10](../data/baroque-cycle-timeline/geography.json) | [10 / 2 / 5](../data/baroque-cycle-kin/geography.json) | [board · Three reckonings](../data/baroque-cycle-reckoning/map.json) | — |
 | Bomb Light | [warp · narrative · 19](../data/bomb-light-timeline/geography.json) | — | [board · Under another name](../data/bomb-light-names/map.json) | — |
-| Prince of Fools | [warp · narrative · 34](../data/broken-empire-garden-timeline/geography.json) | [18 / 1 / 13](../data/broken-empire-garden-kin/geography.json) | — | — |
-| The Broken Empire | [chronicle · 36](../data/broken-empire-timeline/geography.json) | [19 / 4 / 6](../data/broken-empire-kin/geography.json) | [board · Names, pages and votes](../data/broken-empire-voices/map.json) | — |
+| Prince of Fools | [warp · narrative · 43](../data/broken-empire-garden-timeline/geography.json) | [20 / 1 / 13](../data/broken-empire-garden-kin/geography.json) | — | — |
+| The Broken Empire | [chronicle · 80](../data/broken-empire-timeline/geography.json) | [26 / 6 / 9](../data/broken-empire-kin/geography.json) | [board · Names, pages and votes](../data/broken-empire-voices/map.json) | — |
 | The Canterbury Tales | [chronicle · 49](../data/canterbury-tales-timeline/geography.json) | — | [board · Whose turn?](../data/canterbury-tales/map.json) | — |
 | Children of Earth and Sky | [warp · narrative · 66](../data/children-of-earth-and-sky-timeline/geography.json) | [31 / 4 / 22](../data/children-of-earth-and-sky-kin/geography.json) | [board · Who notices the wind first?](../data/children-of-earth-and-sky-wind/map.json) | — |
 | Children of Time | [warp · narrative · 35](../data/children-of-time-timeline/geography.json) | — | [board · What gets through?](../data/children-of-time-thresholds/map.json) | — |

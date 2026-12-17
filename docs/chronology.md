@@ -2,7 +2,7 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 6,544 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 6,597 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
 The reader’s **Links** view lets you inspect 1328 connections, including 232 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
@@ -74,8 +74,8 @@ The reader’s **Links** view lets you inspect 1328 connections, including 232 j
 | [Argonautica](#argonautica) | chronicle | 1 book | 55 | 10 |
 | [The Baroque Cycle](#baroque-cycle) | warp · narrative | 3 books | 10 | 0 |
 | [Bomb Light](#bomb-light) | warp · narrative | 2 books | 19 | 5 |
-| [Prince of Fools](#broken-empire-garden) | warp · narrative | 1 book | 34 | 5 |
-| [The Broken Empire](#broken-empire) | chronicle | 3 books | 36 | 6 |
+| [Prince of Fools](#broken-empire-garden) | warp · narrative | 1 book | 43 | 5 |
+| [The Broken Empire](#broken-empire) | chronicle | 3 books | 80 | 6 |
 | [The Canterbury Tales](#canterbury-tales) | chronicle | 1 book | 49 | 12 |
 | [Children of Earth and Sky](#children-of-earth-and-sky) | warp · narrative | 1 book | 66 | 11 |
 | [Children of Time](#children-of-time) | warp · narrative | 5 books | 35 | 6 |
@@ -761,7 +761,7 @@ Two interruptions disturb the order of the telling. The hound takes Jalan back t
 
 The rain barrel and roof belong in Vermillion. The horsemen belong at the border. The Seleen starts the long journey north.
 
-Vertical steps give sequence without elapsed time. The seer’s spell and the northern outcome are confirmed in The Liar’s Key. The last two points describe the same period at the end of the quest.
+Vertical steps give sequence without elapsed time. The break in the hall keeps Sven’s answer from Jalan until later. The healing precedes winter in Trond.
 
 [Source 1](<https://litres.com/book/mark-lawrence/prince-of-fools-63005360/read/>) · [Source 2](<https://litres.com/book/mark-lawrence/prince-of-fools-42423506/read/>) · [Source 3](<https://penguinrandomhousehighereducation.com/book/?isbn=9781101630938>) · [Source 4](<https://www.penguinrandomhouse.com/series/BPM/the-red-queens-war/>) · [Source 5](<https://litres.com/book/mark-lawrence/the-liar-s-key-63005390/read/>) · [Source 6](<https://litres.com/book/mark-lawrence/the-wheel-of-osheim-63005435/read/>)
 
@@ -770,9 +770,9 @@ Vertical steps give sequence without elapsed time. The seer’s spell and the no
 
 Emperor of Thorns, chapter 1, ties the Guard’s arrivals to Jorg’s birthdays at eight, twelve, sixteen and twenty. Lawrence’s recap dates the ambush and Olidan’s attack. The publisher gives eighteen for the wedding day.
 
-The Great West Road at twelve and the Gilden Guard’s arrival at the Haunt at twenty are different encounters. Lawrence draws two arrivals at Vyene. The endpoint comes from his chart. The forecast at departure supplies no arrival date or result of the vote.
+Lawrence draws two arrivals at Vyene. The earlier arrival is a flashback. The later journey leads to an early open vote and a public assent. The last four columns show chapters, without implying equal intervals.
 
-Lawrence draws the opening near fourteen. The birthday toast follows the gibbet. The earlier King journey falls four years before the siege. Marks at the same age need not share a day. Katherine’s 3 October, Year 98, stays on her calendar.
+The toast follows the gibbet. Fourteen and eighteen expand into episodes within each age. The earlier King journey and Katherine’s journal are approximate contemporaries. The March and June dates come from her diary.
 
 [Source 3](<https://penguinrandomhousehighereducation.com/book/?isbn=9781101581261>) · [Source 4](<https://www.penguinrandomhouse.com/series/ANV/the-broken-empire/>) · [Source 5](<https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/>) · [Source 6](<https://www.marklawrence.buzz/2024/08/prince-of-thorns-becomes-teenager-today.html>) · [Source 10](<https://www.marklawrence.buzz/2013/06/the-broken-empire-time-lines.html?m=1>)
 

@@ -5,12 +5,12 @@
     "https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/",
     "https://www.penguinrandomhouse.com/series/ANV/the-broken-empire/"
   ],
-  "limits": "Prologue, journal and chapter 1, with spoilers from Lawrence’s recap in Emperor of Thorns. The recital of a burial plan stops before the burial. Katherine’s fate remains open.",
+  "limits": "The October diary records a plan. In King 23 Katherine points to Hanna’s grave. Jorg recovers pages below Rigden Rock in King 49. Katherine herself reappears in Emperor 48 and 52.",
   "routes": [
     {
-      "name": "A possible match with Arrow",
+      "name": "A marriage in Arrow",
       "time": "King · entry for 3 October and the later siege",
-      "note": "Katherine speculates about a marriage. The diary, the fate of the princes and a palace built for her offer different kinds of evidence.",
+      "note": "A marriage Katherine once suspected the court of arranging becomes the means of escaping the castle where her nephew was killed.",
       "visits": [
         {
           "id": "match/sareth",
@@ -45,6 +45,30 @@
           "note": "Egan arrives in the account as the brother accompanying the Prince of Arrow. His presence supplies a family connection to the visitor."
         },
         {
+          "id": "match/proposal",
+          "place": "Katherine",
+          "label": "A condition for saying yes",
+          "locator": "King · journal, 8 April, Year 99",
+          "refs": [0],
+          "note": "Orrin comes to see Olidan. Katherine agrees to marry the visitor on condition he take her away. She expects Jorg to stand in the way of Orrin’s ambitions and hopes her husband will make him pay for Degran."
+        },
+        {
+          "id": "match/marriage",
+          "place": "Orrin",
+          "label": "The bridegroom",
+          "locator": "King · journal, 1 June and 23 July, Year 99",
+          "refs": [0],
+          "note": "The brief entry at Castle Yotrin records the marriage. On the ride to the New Forest Katherine sees the limits of her husband’s willingness to criticize his brother, even when Egan’s pursuit of a stag costs him a horse."
+        },
+        {
+          "id": "match/letter",
+          "place": "Egan",
+          "label": "A letter in the ballroom",
+          "locator": "King · journal, 12 July, Year 102",
+          "refs": [0],
+          "note": "Katherine has never seen her brother-in-law’s handwriting. The writer claims that Orrin has sent him to Conaught after the campaign against Orlanth. She wishes the brothers would stay apart."
+        },
+        {
           "id": "match/orrin",
           "place": "Orrin",
           "label": "A palace for Katherine",
@@ -61,8 +85,146 @@
           "note": "After the death of the princes, Jorg spends several weeks at the palace. He rides out to fight in Normardy rather than stay."
         }
       ],
-      "stops": ["Sareth", "Olidan", "Katherine", "Egan", "Orrin", "Jorg Ancrath"],
+      "stops": ["Sareth", "Olidan", "Katherine", "Egan", "Katherine", "Orrin", "Egan", "Orrin", "Jorg Ancrath"],
       "refs": [0, 1]
+    },
+    {
+      "name": "The price of the cavalry",
+      "time": "King · from Morrow to the Haunt",
+      "note": "The marriage negotiated after the poisoning becomes a military alliance. Follow it from the earl’s household to the gates of the besieged king.",
+      "visits": [
+        {
+          "id": "wennith/grandmother",
+          "place": "Grandmother",
+          "label": "A remembered song",
+          "locator": "King 44 · a visit to the old lady",
+          "refs": [0],
+          "note": "Jorg recalls his mother’s playing in pictures. With his grandmother he can hear the songs again. On the way out he has to answer her question about his brother."
+        },
+        {
+          "id": "wennith/mother",
+          "place": "Jorg’s mother",
+          "label": "The reason to come",
+          "locator": "King 44 · the opening of the talks",
+          "refs": [0],
+          "note": "Blood brought Jorg across the empire to Morrow. It earns him the audience. His mother’s connection alone will not secure him the troops he wants."
+        },
+        {
+          "id": "wennith/coast",
+          "place": "Grandfather",
+          "label": "An enemy in common",
+          "locator": "King 44 · the request for help",
+          "refs": [0],
+          "note": "The earl asks why his grandson has come so far when the king of Ancrath has armies near his door. The answer that Olidan is an enemy pleases Hansa."
+        },
+        {
+          "id": "wennith/agath",
+          "place": "Lady Agath",
+          "label": "The stronger bond",
+          "locator": "King 44 · after Robert whispers",
+          "refs": [0],
+          "note": "The proposed bride comes from the family of a woman Hansa and his wife hold dear. The earl introduces her through her son and his two young daughters."
+        },
+        {
+          "id": "wennith/kalam",
+          "place": "Kalam Dean",
+          "label": "An overheated jewel",
+          "locator": "King 44 · before the negotiation",
+          "refs": [0],
+          "note": "The ruler of Wennith has made the trip himself. The ruby around his neck leaves a burnt patch on the white cloth of his robe. By the next day it is part of the marriage settlement."
+        },
+        {
+          "id": "wennith/lolly",
+          "place": "Lolly",
+          "label": "A doll attributed to a sister",
+          "locator": "King 44 · the introduction",
+          "refs": [0],
+          "note": "Miana insists that she is too old for dolls and that this one belongs to Lolly. Jorg thinks the claim about the doll is a lie. Hansa has independently confirmed a second daughter."
+        },
+        {
+          "id": "wennith/miana",
+          "place": "Miana",
+          "label": "What she spends",
+          "locator": "King 46 · the breach",
+          "refs": [0],
+          "note": "The gate has fallen. Miana asks Jorg for the ruby and binds it between stones. When she casts it down she knows the knights of her own party are still fighting below."
+        },
+        {
+          "id": "wennith/robert",
+          "place": "Lord Robert",
+          "label": "Keeping the bargain",
+          "locator": "King 47–48 · the charge and the field",
+          "refs": [0],
+          "note": "From the battlements the defenders see five hundred of the earl’s riders cutting into the attackers. Robert stays beside his nephew for the encounter with the Prince of Arrow."
+        }
+      ],
+      "stops": ["Grandmother", "Jorg’s mother", "Grandfather", "Lady Agath", "Kalam Dean", "Lolly", "Miana", "Lord Robert"],
+      "refs": [0]
+    },
+    {
+      "name": "Who inherits Ancrath?",
+      "time": "King · the cot and the chapel",
+      "note": "First the news from Arrow. Then a memory of the nursery, followed by a grieving aunt’s account of what happened to the children of the second marriage.",
+      "visits": [
+        {
+          "id": "nursery/orrin",
+          "place": "Orrin",
+          "label": "A warning on the road",
+          "locator": "King 6 · fifty knights",
+          "refs": [0],
+          "note": "An encounter with the travelling prince interrupts Jorg’s departure from the Haunt. Orrin sees through the disguise and questions the young king’s right to the title."
+        },
+        {
+          "id": "nursery/olidan",
+          "place": "Olidan",
+          "label": "A new heir",
+          "locator": "King 6 · the title",
+          "refs": [0],
+          "note": "Orrin has heard that Olidan settled the succession on Degran. Jorg’s private reaction identifies the child as his father’s son. The speaker has found a point of leverage against a rival."
+        },
+        {
+          "id": "nursery/jorg",
+          "place": "Jorg Ancrath",
+          "label": "More than one way out",
+          "locator": "King 45 · the memory behind the copper lid",
+          "refs": [0],
+          "note": "At Tall Castle the intruder takes a guard’s key, lets the nurse sleep and marks a second exit. The ease of escape costs him dearly. He has to live with what happens next."
+        },
+        {
+          "id": "nursery/degran",
+          "place": "Degran",
+          "label": "Finger marks",
+          "locator": "King 45 · the cot",
+          "refs": [0],
+          "note": "Jorg means to spare the baby. The child goes limp as he sets him down. The white marks where he held him reveal the cost of a power that can act against his conscious decision."
+        },
+        {
+          "id": "nursery/katherine",
+          "place": "Katherine",
+          "label": "A white casket",
+          "locator": "King · journal, 31 March, Year 99",
+          "refs": [0],
+          "note": "Katherine hears Maery Coddin sing at the burial. Her entry names the child as her nephew. She blames Jorg and later agrees to leave with Orrin."
+        },
+        {
+          "id": "nursery/sareth",
+          "place": "Sareth",
+          "label": "At the tomb",
+          "locator": "King · journal, 31 March, Year 99",
+          "refs": [0],
+          "note": "The other mourners walk away at the end. Sir Reilly has to carry Sareth from the tomb. Katherine imagines how hard it would be to leave a child one had held."
+        },
+        {
+          "id": "nursery/merrith",
+          "place": "Merrith",
+          "label": "A second loss",
+          "locator": "King · journal, 27 August, Year 101",
+          "refs": [0],
+          "note": "Sareth offers her sister advice by letter. While considering it Katherine counts the children born to Sareth since Degran. There has been only Merrith, who died quickly."
+        }
+      ],
+      "stops": ["Orrin", "Olidan", "Jorg Ancrath", "Degran", "Katherine", "Sareth", "Merrith"],
+      "refs": [0]
     },
     {
       "name": "Holding the uncle’s throne",

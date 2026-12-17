@@ -3,27 +3,289 @@
   "sources": [
     "https://penguinrandomhousehighereducation.com/book/?isbn=9781101581261",
     "https://www.penguinrandomhouse.com/series/ANV/the-broken-empire/",
-    "https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/",
-    "https://www.marklawrence.buzz/2013/06/the-broken-empire-time-lines.html?m=1"
+    "https://www.marklawrence.buzz/2013/06/the-broken-empire-time-lines.html?m=1",
+    "https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/"
   ],
-  "limits": "Prologue, journal and chapter 1, with spoilers from Lawrence’s recap in Emperor of Thorns. The recital of a burial plan stops before the burial. Katherine’s fate remains open.",
+  "limits": "The October diary records a plan. In King 23 Katherine points to Hanna’s grave. Jorg recovers pages below Rigden Rock in King 49. Katherine herself reappears in Emperor 48 and 52.",
   "routes": [
     {
       "name": "After and before",
       "time": "King of Thorns",
       "stops": [
-        "Burnt pages", "Justice", "The closed box", "The view-ring", "Luntar’s box", "Miana", "Arrow breaks",
-        "Fexler’s gun", "Fire burns out", "For Coddin"
+        "Burnt pages",
+        "The closed box",
+        "A new heir",
+        "Justice",
+        "Miana",
+        "Three hundred",
+        "A bad dream",
+        "Remagen",
+        "The trolls",
+        "Meltwater",
+        "A whistle",
+        "Hanna",
+        "An arrow",
+        "Ferry",
+        "Ruth’s house",
+        "The ghosts",
+        "Avalanche",
+        "Blue Moon",
+        "Sea-goat",
+        "A dowry",
+        "The view-ring",
+        "Sir Kent",
+        "The lid",
+        "Degran",
+        "Luntar’s box",
+        "The casket",
+        "Katherine",
+        "The ruby",
+        "Morrow rides",
+        "For Coddin",
+        "Fexler’s gun",
+        "Arrow breaks",
+        "Fire burns out",
+        "For Arrow"
       ],
-      "refs": [0, 1, 2, 3],
+      "refs": [0, 1, 2],
       "note": "Jorg reads after the battle before we see his vigil. The earlier journey takes him back four years."
+    },
+    {
+      "name": "North for Gog",
+      "note": "Fire drives the riders across the Rhyme. Only a lake can check it, and Gorgoth stays in the Heimrift after Gog is lost.",
+      "time": "King of Thorns",
+      "stops": ["A new heir", "A bad dream", "Remagen", "The trolls", "Meltwater", "Ferry", "Ruth’s house", "The ghosts"],
+      "refs": [0]
+    },
+    {
+      "name": "The marriage treaty",
+      "note": "What the party negotiates at Castle Morrow will decide who fights at the gate and how an army gets across a mountain.",
+      "time": "King of Thorns",
+      "stops": ["Sea-goat", "A dowry", "The view-ring", "Miana", "Blue Moon", "The ruby", "Morrow rides"],
+      "refs": [0]
     },
     {
       "name": "A king after battle",
       "note": "Read the siege forward to the ruins where the prologue begins.",
       "time": "King of Thorns",
-      "stops": ["The closed box", "Miana", "Fexler’s gun", "Fire burns out", "Arrow breaks", "For Coddin", "Burnt pages"],
-      "refs": [0, 1, 2]
+      "stops": [
+        "The closed box",
+        "Miana",
+        "Three hundred",
+        "A whistle",
+        "An arrow",
+        "Avalanche",
+        "Blue Moon",
+        "Sir Kent",
+        "The lid",
+        "The ruby",
+        "Morrow rides",
+        "For Coddin",
+        "Fexler’s gun",
+        "Arrow breaks",
+        "Fire burns out",
+        "Burnt pages",
+        "For Arrow"
+      ],
+      "refs": [0, 1]
+    },
+    {
+      "name": "Which brother inherits?",
+      "time": "King · the journal and the final encounter",
+      "note": "Katherine understands the proposed marriage through the talk at court. The explanation she cannot supply comes from the man Jorg questions after shooting Egan.",
+      "stops": [
+        "Burnt pages", "The closed box", "Luntar’s box", "Miana", "Fexler’s gun", "Arrow breaks", "Fire burns out",
+        "For Arrow"
+      ],
+      "visits": [
+        {
+          "id": "brothers/pages",
+          "place": "Burnt pages",
+          "label": "A missing day",
+          "locator": "King · journal, 3 October",
+          "refs": [0],
+          "note": "Katherine has to consult her writing to learn what happened to Hanna. Her encounter with the vase has left more than a wound. What she remembers of the court and what she reads about herself have different authority."
+        },
+        {
+          "id": "brothers/vigil",
+          "place": "The closed box",
+          "label": "The scale of the threat",
+          "locator": "King 1 · the campfires",
+          "refs": [0],
+          "note": "In the sleet the lights make the shape of the country visible. Three valleys are needed to hold Arrow’s host. Jorg can measure that danger much more readily than the danger he has shut away in copper."
+        },
+        {
+          "id": "brothers/stored",
+          "place": "Luntar’s box",
+          "label": "The charge that lands",
+          "locator": "King 48 · after the last shot",
+          "refs": [0],
+          "note": "Egan’s accusation of fratricide hurts because Jorg now remembers Degran. The confession to the man he has just wounded tells us more about the memory than looking at the closed box ever could."
+        },
+        {
+          "id": "brothers/wedding",
+          "place": "Miana",
+          "label": "An inquiry after the battle",
+          "locator": "King 49 · the ruined Haunt",
+          "refs": [0, 3],
+          "note": "The last chapter still carries the heading of the wedding day. The records the victor has recovered bear Katherine’s hand. Katherine’s own wedding belongs to an earlier entry at Castle Yotrin."
+        },
+        {
+          "id": "brothers/shot",
+          "place": "Fexler’s gun",
+          "label": "Counting the rounds",
+          "locator": "King 48 · under the armour",
+          "refs": [0],
+          "note": "Jorg knows what to expect from testing the weapon on a watermelon. After the first shot he has enough rounds left to fire on the five knights charging him. He discards the gun once it is empty."
+        },
+        {
+          "id": "brothers/arrow",
+          "place": "Arrow breaks",
+          "label": "An adoption under duress",
+          "locator": "King 48 · the dying prince",
+          "refs": [0],
+          "note": "Jorg demands to be called brother. Under the pressure of his touch Egan complies. The performance matters because the survivor wants to claim the inheritance of the very prince he has just defeated."
+        },
+        {
+          "id": "brothers/spent",
+          "place": "Fire burns out",
+          "label": "The convenient rival",
+          "locator": "King 48 · Sageous and the fire",
+          "refs": [0],
+          "note": "Jorg asks Sageous about setting Egan against Orrin. The answer gives Katherine a part in the motive and Egan the readiness to act. The conversation ends with another kind of brotherhood when Jorg calls on Gog."
+        },
+        {
+          "id": "brothers/claim",
+          "place": "For Arrow",
+          "label": "A palace owed",
+          "locator": "King 49 · the ride ahead",
+          "refs": [0, 3],
+          "note": "The claimant ends by planning a march against Arrow. Read the six nations in the next book’s recap as an opportunity at that moment. Their transfer is not accomplished simply by the death of the princes."
+        }
+      ],
+      "refs": [0, 3]
+    },
+    {
+      "name": "The choice of a husband",
+      "time": "King · from Ancrath to Arrow",
+      "note": "Set a warning delivered on the mountain road against what Katherine writes after she returns to the castle. The reader learns why she married Orrin long after seeing the army of Arrow.",
+      "stops": ["A new heir", "Hanna", "Degran", "The casket", "Katherine", "Miana", "Arrow breaks"],
+      "visits": [
+        {
+          "id": "letters/heir-news",
+          "place": "A new heir",
+          "label": "The rival’s news",
+          "locator": "King 6 · the fifty knights",
+          "refs": [0],
+          "note": "Orrin’s question about stewardship turns into a challenge to a particular title. Olidan has made the son of his new marriage heir to Ancrath."
+        },
+        {
+          "id": "letters/hanna",
+          "place": "Hanna",
+          "label": "The burial confirmed",
+          "locator": "King 23 · the bluebell and journal, 26 March, Year 99",
+          "refs": [0],
+          "note": "The October plan to take Hanna to the graveyard is no longer the only evidence. Katherine can point out where the woman lies. The flower Jorg picks for her darkens in his hand."
+        },
+        {
+          "id": "letters/cot",
+          "place": "Degran",
+          "label": "A name for the child",
+          "locator": "King 45 · the woolly sheep",
+          "refs": [0],
+          "note": "The little toy is in the cot when Jorg puts the infant back under the covers. He addresses the child as brother. The cold comes when the boy rolls limp from his hands."
+        },
+        {
+          "id": "letters/tomb",
+          "place": "The casket",
+          "label": "Two accounts of a death",
+          "locator": "King · journal, 28–31 March, Year 99",
+          "refs": [0],
+          "note": "Katherine knows about the deaths on the way to the nursery and back. Her account supplies the funeral and the names of the mourners left outside Jorg’s memory."
+        },
+        {
+          "id": "letters/bride",
+          "place": "Katherine",
+          "label": "The request",
+          "locator": "King · journal, 8 April and 1 June, Year 99",
+          "refs": [0],
+          "note": "Orrin comes to see Olidan. Katherine’s answer depends on escaping Tall Castle. The place at the head of her next entry is Castle Yotrin in Arrow."
+        },
+        {
+          "id": "letters/wedding",
+          "place": "Miana",
+          "label": "The other marriage",
+          "locator": "King 45 · the conversation at the window",
+          "refs": [0],
+          "note": "Miana has met both princes. She considers Orrin the best man she has encountered. When she speaks of Katherine’s beauty she is watching her new husband."
+        },
+        {
+          "id": "letters/arrow",
+          "place": "Arrow breaks",
+          "label": "What Sageous claims",
+          "locator": "King 48 · beside the trebuchet",
+          "refs": [0],
+          "note": "Jorg is hearing a participant’s explanation of Egan’s motives. A letter in the July journal already gave Katherine reason to wish the brothers would stay apart."
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "What fire leaves behind",
+      "time": "King · memory and consequence",
+      "note": "Follow the memories the blaze cannot erase, from an early lesson in obedience to the documents and injuries that remain after the fighting.",
+      "stops": ["Justice", "The view-ring", "Fexler’s gun", "Fire burns out", "For Coddin", "Burnt pages"],
+      "visits": [
+        {
+          "id": "fires/justice",
+          "place": "Justice",
+          "label": "The lesson refused",
+          "locator": "King · before chapter 11. Emperor 53 · Justice",
+          "refs": [0, 3],
+          "note": "Olidan kills the dog. Much later Jorg’s return to the flames ends with the choice he could not make as a child. Holding Justice precedes the sight of his brother beyond the reach of the thorns."
+        },
+        {
+          "id": "fires/coast",
+          "place": "The view-ring",
+          "label": "A new pair of eyes",
+          "locator": "King 44 and Emperor 54 · two uses for the ring",
+          "refs": [0, 3],
+          "note": "Fexler’s gift allows Jorg to look elsewhere. The last chapter of the trilogy reveals the return journey of that information. The ring also lets the Builder observe its wearer closely enough to model him."
+        },
+        {
+          "id": "fires/shot",
+          "place": "Fexler’s gun",
+          "label": "Two ends of the same weapon",
+          "locator": "Emperor · recap 14. King 48 · Egan’s knights",
+          "refs": [0, 3],
+          "note": "The recap identifies the weapon at the siege by the death from which Jorg acquired it. Its use on Egan is followed by a rush of armed men, which forces the king to use up his advantage almost at once."
+        },
+        {
+          "id": "fires/spent",
+          "place": "Fire burns out",
+          "label": "What Makin finds",
+          "locator": "King 48–49 · fire and cloak",
+          "refs": [0],
+          "note": "Gog’s fire joins the power over death. When Makin covers the survivor with a cloak, the scar on his chest looks different. The wound and the sword preserve physical traces after the powers themselves are spent."
+        },
+        {
+          "id": "fires/rescuers",
+          "place": "For Coddin",
+          "label": "The price of survival",
+          "locator": "Emperor · recap 9–11 and chapter 1",
+          "refs": [3],
+          "note": "The soldiers go back for Coddin. Their success does not put him back in the saddle. Red Kent survives with burns, another injury that will be visible among the travellers when the next escort leaves."
+        },
+        {
+          "id": "fires/pages",
+          "place": "Burnt pages",
+          "label": "A document without its owner",
+          "locator": "Emperor · recap 10. King · prologue",
+          "refs": [3, 0],
+          "note": "The baggage train does not survive. Pages can be lifted from the wreckage without telling Jorg whether their author escaped. The next dated voice on the page belongs to Katherine before the fire."
+        }
+      ],
+      "refs": [0, 3]
     }
   ]
 }

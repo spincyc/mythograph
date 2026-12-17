@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 146 | 613 | 239 | 219 | 155 | 250 | 187 |
+| Current inventory | 759 | 157 | 602 | 234 | 213 | 155 | 250 | 187 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 404 | 19 | 28 | 1 | 26 | 14 |
+| Current inventory | 402 | 19 | 28 | 1 | 21 | 10 |
 
 ## Family medians
 
@@ -33,7 +33,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 6 | 69 | 36 | 0 | 0 | 13 |
+| timeline | Current inventory | 163 | 7 | 71 | 36 | 0 | 0 | 13 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-122 sheets in 26 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+124 sheets in 27 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -69,15 +69,15 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `all-the-seas-of-the-world-kin` | 0 → 8 | 0 → 47 | 0 | 0 | 0 | 1 → 21 | 0 | 0 | 0 | Pass |
 | `all-the-seas-of-the-world-timeline` | 1 → 14 | 11 → 132 | 11 → 91 | 0 | 0 | 1 → 25 | 0 | 0 | 0 | Pass |
 | `all-the-seas-of-the-world-watch` | 0 | 0 | 0 | 42 → 51 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
-| `broken-empire` | 3 → 9 | 9 → 48 | 0 | 0 | 0 → 7 | 6 → 10 | 6 → 39 | 214 → 320 | 0 | P1 |
-| `broken-empire-caravan` | 1 → 8 | 3 → 44 | 0 | 0 | 8 | 1 → 5 | 2 → 36 | 140 → 364 | 0 | P1 |
+| `broken-empire` | 3 → 16 | 9 → 106 | 0 | 0 | 0 → 8 | 6 → 10 | 6 → 90 | 214 → 617 | 0 | Pass |
+| `broken-empire-caravan` | 1 → 11 | 3 → 69 | 0 | 0 | 8 | 1 → 5 | 2 → 58 | 140 → 541 | 0 | Pass |
 | `broken-empire-garden` | 1 → 8 | 7 → 65 | 0 | 0 | 0 | 1 → 5 | 6 → 57 | 214 → 321 | 0 | Pass |
-| `broken-empire-garden-kin` | 0 → 6 | 0 → 35 | 0 | 0 | 0 | 1 → 7 | 0 | 0 | 0 | P0 |
-| `broken-empire-garden-timeline` | 1 → 5 | 12 → 67 | 12 → 34 | 0 | 0 | 1 → 6 | 0 | 0 | 0 | P0 |
-| `broken-empire-kin` | 0 → 6 | 0 → 36 | 0 | 0 | 0 | 5 → 9 | 0 | 0 | 0 | P0 |
-| `broken-empire-timeline` | 3 → 6 | 12 → 60 | 12 → 36 | 0 | 0 | 6 → 10 | 0 | 0 | 0 | P0 |
-| `broken-empire-vault` | 1 → 6 | 3 → 34 | 0 | 0 | 0 | 1 → 5 | 2 → 28 | 142 → 461 | 0 | P1 |
-| `broken-empire-voices` | 0 | 0 | 0 | 31 → 56 | 0 | 3 → 5 | 0 | 0 | 0 | P1 |
+| `broken-empire-garden-kin` | 0 → 9 | 0 → 55 | 0 | 0 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
+| `broken-empire-garden-timeline` | 1 → 13 | 12 → 143 | 12 → 43 | 0 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
+| `broken-empire-kin` | 0 → 11 | 0 → 71 | 0 | 0 | 0 | 5 → 9 | 0 | 0 | 0 | Pass |
+| `broken-empire-timeline` | 3 → 16 | 12 → 196 | 12 → 80 | 0 | 0 | 6 → 10 | 0 | 0 | 0 | Pass |
+| `broken-empire-vault` | 1 → 8 | 3 → 47 | 0 | 0 | 0 | 1 → 5 | 2 → 39 | 142 → 1045 | 0 | Pass |
+| `broken-empire-voices` | 0 | 0 | 0 | 31 → 66 | 0 | 3 → 5 | 0 | 0 | 0 | Pass |
 | `children-of-earth-and-sky` | 1 → 11 | 3 → 73 | 0 | 0 | 6 | 1 → 14 | 2 → 45 | 185 → 362 | 0 | Pass |
 | `children-of-earth-and-sky-kin` | 0 → 7 | 0 → 38 | 0 | 0 | 0 | 2 → 15 | 0 | 0 | 0 | Pass |
 | `children-of-earth-and-sky-timeline` | 1 → 8 | 15 → 129 | 15 → 66 | 0 | 0 | 2 → 14 | 0 | 0 | 0 | Pass |
@@ -163,7 +163,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `written-on-the-dark-timeline` | 2 → 8 | 21 → 107 | 14 → 69 | 0 | 0 | 4 → 70 | 0 | 0 | 1 → 0 | Pass |
 | `chickamauga` | 0 | 0 | 0 | 235 → 240 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `chickamauga-land` | 1 → 8 | 12 → 66 | 0 | 0 | 1 | 1 → 7 | 11 → 53 | 361 → 414 | 0 | Pass |
-| `broken-empire-solomon` | 0 | 0 | 0 | 102 → 100 | 0 | 1 → 4 | 0 | 0 | 0 | P1 |
+| `jataka-tales` | 0 | 0 | 0 | 79 → 88 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
+| `jataka-tales-pond` | 1 → 8 | 3 → 45 | 0 | 0 | 0 | 1 → 5 | 1 → 25 | 214 → 516 | 0 | Pass |
+| `broken-empire-solomon` | 0 | 0 | 0 | 102 → 107 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
 | `echoes-of-the-fall-basin` | 1 → 9 | 5 → 49 | 0 | 0 | 3 → 7 | 1 → 18 | 4 → 32 | 228 → 244 | 0 | Pass |
 | `echoes-of-the-fall-basin-farewells` | 0 | 0 | 0 | 34 → 56 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
 | `echoes-of-the-fall-basin-kin` | 0 → 6 | 0 → 38 | 0 | 0 | 0 | 2 → 17 | 0 | 0 | 0 | Pass |

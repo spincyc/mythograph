@@ -197,7 +197,9 @@ The [September opening](https://spl.overdrive.com/media/152631) and [Grove Atlan
 
 ### The Broken Empire and The Red Queen’s War
 
-The [omnibus preview](https://litres.com/book/mark-lawrence/the-complete-broken-empire-trilogy-prince-of-thorns-king-of-39794705/read/) and [Emperor of Thorns opening and recap](https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/) establish two periods in Jorg’s travels. [Lawrence’s timeline](https://www.marklawrence.buzz/2013/06/the-broken-empire-time-lines.html?m=1) places him at Vyene twice. The vote and epilogue need the final chapters. The [recap in The Liar’s Key](https://litres.com/book/mark-lawrence/the-liar-s-key-63005390/read/) gives the outcome at the Black Fort. The [opening of The Wheel of Osheim](https://litres.com/book/mark-lawrence/the-wheel-of-osheim-63005435/read/) reaches Hamada. Reading the subsequent journeys requires the rest of the novel.
+The [omnibus preview](https://litres.com/book/mark-lawrence/the-complete-broken-empire-trilogy-prince-of-thorns-king-of-39794705/read/) and [Emperor of Thorns opening and recap](https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/) establish two periods in Jorg’s travels. [Lawrence’s timeline](https://www.marklawrence.buzz/2013/06/the-broken-empire-time-lines.html?m=1) places him at Vyene twice. The later chapters of *Prince* and *King* supply the campaigns. In *Emperor*, the public vote in chapter 52 and the journal in chapter 54 place the end of the second visit.
+
+The [recap in The Liar’s Key](https://litres.com/book/mark-lawrence/the-liar-s-key-63005390/read/) gives the outcome at the Black Fort. The [opening of The Wheel of Osheim](https://litres.com/book/mark-lawrence/the-wheel-of-osheim-63005435/read/) reaches Hamada. Chapters 4–5 separate the arrival from the departure with the salt merchants. The journey continues through Osheim in the closing chapters. Later scenes across all six novels were checked against unofficial, unlinked English transcriptions. The locators identify chapters and dated entries in Katherine’s journal. Print pagination remains unverified.
 
 ### The Final Architecture and Salvation’s Child
 
@@ -218,6 +220,4 @@ The depth audit reads this table. Keep each entry until a primary reading suppor
 | `low-town-locket`, `low-town-locket-kin`, `low-town-locket-timeline` | Tomorrow, the Killing, rest of Chapter 3, Chapters 4–5, 8–14, 17–22, 27–29 and 32–43, and gaps around and after Chapter 45 |
 | `low-town-tin-rooms`, `low-town-tin-kin`, `low-town-tin-timeline` | After Chapter 4, paragraph 62 of She Who Waits |
 | `low-town-return`, `low-town-return-timeline` | After Day 1, paragraph 109 of The Soft Touch |
-| `broken-empire`, `broken-empire-timeline` | The Vyene ballot and epilogue of Emperor of Thorns |
-| `broken-empire-caravan`, `broken-empire-garden-timeline` | The journey after Hamada in The Wheel of Osheim |
 | `final-architecture-child-flight`, `final-architecture-child-timeline` | Salvation’s Child pp. 12–34, 41–58 and 62 to the end, including the launch, refuges, rescue and aftermath |

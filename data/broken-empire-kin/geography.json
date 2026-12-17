@@ -1,6 +1,6 @@
 {
   "chart": "genealogy",
-  "note": "Follow the marriage that brought the Horse Coast into alliance with Ancrath. Lundist’s explanation suggests the maternal line. The uncle and nephew hold the same throne in turn. Makin’s road title makes no family tie. The recap calls Degran a stepbrother without naming his parents. Katherine’s report of Sareth’s pregnancy cannot fill the gap.",
+  "note": "Follow the marriage that brought the Horse Coast into alliance with Ancrath. Jorg names his mother’s father at Morrow, where Hansa proposes a match with a daughter of Wennith. The uncle and nephew hold the same throne in turn. Makin’s road title makes no family tie. The recap calls Degran a stepbrother. His line follows Jorg’s identification of his parents in King 6 and Katherine’s March journal. Only the mother is specified for Merrith. William and Little Will are uncle and nephew. Links open edition samples. Later chapters were checked in unlinked English transcriptions.",
   "sources": [
     "https://litres.com/book/mark-lawrence/prince-of-thorns-42423722/read/",
     "https://www.blackgate.com/2011/10/22/an-excerpt-from-prince-of-thorns/",
@@ -12,12 +12,13 @@
     "https://litres.com/book/mark-lawrence/road-brothers-39806897/read/",
     "https://penguinrandomhousehighereducation.com/book/?isbn=9781101624937"
   ],
-  "cartouche": [700, 61],
+  "cartouche": [836, 61],
   "houses": [
     { "id": "family", "name": "Ancrath", "color": "#a13526" },
     { "id": "sisters", "name": "The sisters", "color": "#176458" },
     { "id": "haunt", "name": "Renar", "color": "#b5772c" },
     { "id": "coast", "name": "Horse Coast", "color": "#476e80" },
+    { "id": "wennith", "name": "Wennith", "color": "#b78137" },
     { "id": "arrow", "name": "Arrow", "color": "#614979" },
     { "id": "bortha", "name": "Bortha", "color": "#925433" },
     { "id": "road", "name": "Road brothers", "color": "#55542f" }
@@ -25,18 +26,94 @@
   "nodes": [
     {
       "id": "coast",
-      "at": [342, 103],
+      "at": [114, 57],
       "name": "Grandfather",
-      "epithet": "Horse Coast",
+      "epithet": "Earl Hansa",
       "w": 174,
       "h": 73,
       "size": 17,
       "house": "coast",
       "major": false,
       "solid": false,
-      "locator": "Prince · chapter 9, Lundist on the truce. Emperor · recap 19",
-      "refs": [6, 4],
-      "note": "Lundist says the grandfather on the Horse Coast will never accept Olidan’s refusal to punish Renar. Jorg later reaches his grandfather’s castle and receives Fexler’s ring there."
+      "locator": "Prince 9 · Lundist on the truce. King 44 · Morrow throne room",
+      "refs": [6, 2],
+      "note": "Jorg identifies Earl Hansa as his mother’s father. Lundist once explained why the Horse Coast would withdraw its support from Olidan. The young king now wants his own alliance with the earl.",
+      "aliases": ["Earl Hansa"]
+    },
+    {
+      "id": "grandmother",
+      "at": [590, 57],
+      "name": "Grandmother",
+      "epithet": "Castle Morrow",
+      "w": 174,
+      "h": 73,
+      "size": 17,
+      "house": "coast",
+      "major": false,
+      "solid": false,
+      "locator": "King 44 · the song and the question",
+      "refs": [2],
+      "note": "Lord Robert asks Jorg to be gentle with his mother. In the old woman’s chamber Jorg hears her sing the songs his own mother used to play. His grandmother asks him to tell her about William."
+    },
+    {
+      "id": "robert",
+      "at": [432, 133],
+      "name": "Lord Robert",
+      "epithet": "Jorg’s uncle",
+      "w": 174,
+      "h": 73,
+      "size": 17,
+      "house": "coast",
+      "major": false,
+      "solid": false,
+      "locator": "King 44 · the earl’s right hand. King 47–48 · the cavalry and the witnesses",
+      "refs": [2],
+      "note": "Robert speaks into his father’s ear before Hansa proposes the marriage. Four years later he brings heavy horses through the mountains. Jorg asks him to accompany him to Rigden Rock."
+    },
+    {
+      "id": "agath",
+      "at": [1034, 557],
+      "name": "Lady Agath",
+      "epithet": "Wennith",
+      "w": 174,
+      "h": 73,
+      "size": 17,
+      "house": "wennith",
+      "major": false,
+      "solid": false,
+      "locator": "King 44 · Hansa’s terms",
+      "refs": [2],
+      "note": "Hansa describes Agath as dear to both his wife and himself. In explaining what bond he wants with Jorg, he identifies the lord of Wennith as her son."
+    },
+    {
+      "id": "kalam",
+      "at": [813, 557],
+      "name": "Kalam Dean",
+      "epithet": "Lord of Wennith",
+      "w": 174,
+      "h": 73,
+      "size": 17,
+      "house": "wennith",
+      "major": false,
+      "solid": false,
+      "locator": "King 44 · the herald and the ruby",
+      "refs": [2],
+      "note": "The third lord of his name brings Miana to court. His own ruby burns through his robe. The next day he finishes negotiating the marriage and promises the gem as her dowry."
+    },
+    {
+      "id": "lolly",
+      "at": [980, 658],
+      "name": "Lolly",
+      "epithet": "Miana’s sister",
+      "w": 174,
+      "h": 73,
+      "size": 17,
+      "house": "wennith",
+      "major": false,
+      "solid": false,
+      "locator": "King 44 · the doll",
+      "refs": [2],
+      "note": "Hansa has counted two daughters in the family. Miana says the doll belongs to Lolly. Jorg doubts what she says about its ownership, but this is where he hears her sister’s name."
     },
     {
       "id": "count",
@@ -55,7 +132,7 @@
     },
     {
       "id": "mother",
-      "at": [342, 250],
+      "at": [320, 250],
       "name": "Jorg’s mother",
       "epithet": "Horse Coast alliance",
       "w": 174,
@@ -70,7 +147,7 @@
     },
     {
       "id": "olidan",
-      "at": [599, 250],
+      "at": [538, 250],
       "name": "Olidan",
       "epithet": "King of Ancrath",
       "w": 174,
@@ -85,7 +162,7 @@
     },
     {
       "id": "sareth",
-      "at": [872, 250],
+      "at": [785, 250],
       "name": "Sareth",
       "epithet": "Olidan’s new queen",
       "w": 174,
@@ -94,13 +171,13 @@
       "house": "sisters",
       "major": false,
       "solid": false,
-      "locator": "King · 3 October and Emperor · recap 3",
-      "refs": [2, 4],
-      "note": "Katherine describes her sister’s pregnancy. The passage gives no name to the child. The same entry makes Sareth the source for news about the destruction of Gelleth."
+      "locator": "King · 3 October, chapter 6 and 28 March, Year 99",
+      "refs": [2],
+      "note": "Katherine’s first entry records a pregnancy. When the prince of Arrow mentions Degran, Jorg identifies the boy as the son his father had with the woman from Scorron. The March journal identifies him as Katherine’s nephew."
     },
     {
       "id": "katherine",
-      "at": [1150, 250],
+      "at": [1038, 250],
       "name": "Katherine",
       "epithet": "Jorg’s step-aunt",
       "w": 174,
@@ -109,10 +186,40 @@
       "house": "sisters",
       "major": false,
       "solid": false,
-      "locator": "King · journal of 3 October and Emperor · recap 3, 10",
-      "refs": [2, 4],
-      "note": "Katherine hears about Gelleth from Sareth and learns of Hanna’s death from her own earlier writing. She suspects someone at court wants to arrange an Arrow marriage for her.",
+      "locator": "King · journal of 3 October, then 8 April and 1 June, Year 99",
+      "refs": [2],
+      "note": "Katherine first hears of the visit of the two princes at Tall Castle. After Degran dies she accepts Orrin’s proposal and asks him to take her away. She records the marriage at Castle Yotrin.",
       "aliases": ["Katherine Ap Scorron"]
+    },
+    {
+      "id": "degran",
+      "at": [887, 433],
+      "name": "Degran",
+      "epithet": "Olidan’s heir",
+      "w": 174,
+      "h": 73,
+      "size": 17,
+      "house": "family",
+      "major": false,
+      "solid": false,
+      "locator": "King of Thorns, Ace 2012 · 6, Orrin’s news. Journal, 28–31 March, Year 99. Emperor · recap 4",
+      "refs": [2, 4],
+      "note": "Orrin reports that the king has named a new heir. Jorg identifies both parents. Katherine calls the child her sister’s boy and describes the burial in Olidan’s family tomb. The sequel recap calls him Jorg’s stepbrother."
+    },
+    {
+      "id": "merrith",
+      "at": [1077, 433],
+      "name": "Merrith",
+      "epithet": "Sareth’s later child",
+      "w": 174,
+      "h": 73,
+      "size": 17,
+      "house": "sisters",
+      "major": false,
+      "solid": false,
+      "locator": "King · journal, 27 August, Year 101, Greenite Palace",
+      "refs": [2],
+      "note": "Katherine recalls Sareth’s letters as she thinks about having a child herself. Merrith was born after Degran and died soon after falling ill. The entry identifies Sareth as mother and leaves the father unnamed."
     },
     {
       "id": "marclos",
@@ -131,9 +238,9 @@
     },
     {
       "id": "will",
-      "at": [342, 433],
+      "at": [310, 433],
       "name": "William",
-      "epithet": "Will to Jorg",
+      "epithet": "Jorg’s brother",
       "w": 174,
       "h": 73,
       "size": 17,
@@ -146,7 +253,7 @@
     },
     {
       "id": "jorg",
-      "at": [599, 433],
+      "at": [498, 433],
       "name": "Jorg Ancrath",
       "epithet": "Prince and king",
       "w": 174,
@@ -162,37 +269,38 @@
     },
     {
       "id": "miana",
-      "at": [849, 433],
+      "at": [697, 433],
       "name": "Miana",
       "epithet": "Queen at the Haunt",
       "w": 174,
       "h": 73,
       "size": 17,
-      "house": "haunt",
+      "house": "wennith",
       "major": false,
       "solid": false,
-      "locator": "Emperor · recap 8 and chapter 1, balcony",
-      "refs": [4, 8],
-      "note": "The recap leaves the pair a day into their marriage. At the next departure Miana is expecting a child. She distinguishes Makin’s troop from the others."
+      "locator": "King 44–46 · the dowry. Emperor 1 · the balcony",
+      "refs": [2, 4, 8],
+      "note": "Hansa secures a match with the daughter of the lord of Wennith. At the siege Miana binds her ruby between two stone bases and throws it into the courtyard. By Jorg’s twentieth birthday she is expecting a child."
     },
     {
       "id": "child",
-      "at": [724, 559],
-      "name": "Expected child",
-      "epithet": "At the departure",
+      "at": [598, 559],
+      "name": "Little Will",
+      "epithet": "The young emperor",
       "w": 174,
       "h": 73,
       "size": 17,
       "house": "family",
       "major": false,
       "solid": false,
-      "locator": "Emperor · chapter 1, a kick on the balcony",
-      "refs": [8],
-      "note": "Jorg calls the child a son. He feels a kick, and Miana replies about the escort for Lord Kennick. The conversation takes place before the birth. No name or future title follows from this scene."
+      "locator": "Emperor of Thorns, HarperVoyager 2013 · 1, 37 and 54",
+      "refs": [8, 4],
+      "note": "The baby kicks before Jorg leaves home. He later tells Chella he has another William. At six the boy can summon an image of his father by name. The image addresses him as emperor.",
+      "aliases": ["Expected child", "William of Ancrath"]
     },
     {
       "id": "orrin",
-      "at": [1038, 433],
+      "at": [1270, 250],
       "name": "Orrin",
       "epithet": "Prince of Arrow",
       "w": 174,
@@ -283,7 +391,7 @@
     },
     {
       "id": "gemt",
-      "at": [1045, 703],
+      "at": [1045, 774],
       "name": "Gemt",
       "epithet": "The axe",
       "w": 174,
@@ -298,7 +406,7 @@
     },
     {
       "id": "maical",
-      "at": [1271, 703],
+      "at": [1271, 774],
       "name": "Maical",
       "epithet": "The cart",
       "w": 174,
@@ -318,19 +426,38 @@
       "children": ["will", "jorg"],
       "note": "Prince 9 · Lundist explains the marriage that united Ancrath with the Horse Coast and the attempt to kill the wife and heirs."
     },
-    { "partners": ["olidan", "sareth"], "note": "Emperor · recap 3 · Lawrence identifies Sareth as Olidan’s wife." },
+    {
+      "partners": ["olidan", "sareth"],
+      "children": ["degran"],
+      "note": "King · chapter 6, Orrin’s news and Jorg’s response. The boy Olidan named as his heir is the son of the king and his queen from Scorron."
+    },
     {
       "partners": ["jorg", "miana"],
       "children": ["child"],
-      "note": "Emperor · recap 8 and balcony · The wedding has taken place by the close of King. The child is still expected at departure."
+      "note": "Emperor · recap 8 and balcony · The wedding has taken place by the close of King. The son still expected at departure is named in chapter 37 and appears as emperor in chapter 54."
     },
     {
       "partners": ["makin", "nessa"],
       "children": ["cerys"],
       "note": "A Rescue · Lundist identifies a widower. Makin recalls the wife and child whose deaths he wanted avenged."
+    },
+    {
+      "partners": ["katherine", "orrin"],
+      "note": "King · journal, 8 April and 1 June, Year 99 · Katherine accepts Orrin’s proposal and writes from Castle Yotrin that they are married."
+    },
+    {
+      "partners": ["coast", "grandmother"],
+      "children": ["mother", "robert"],
+      "note": "King 44 · Robert identifies his mother and whispers to his father. Jorg identifies Hansa as his mother’s father and remembers her music with his grandmother."
     }
   ],
   "edges": [
+    {
+      "from": "sareth",
+      "to": "merrith",
+      "kind": "parent",
+      "note": "King · journal, 27 August, Year 101 · Katherine identifies the child born to her sister after Degran."
+    },
     {
       "from": "count",
       "to": "marclos",
@@ -338,11 +465,22 @@
       "note": "Prince 10 · Renton identifies his master as Renar’s son."
     },
     {
-      "from": "coast",
-      "to": "mother",
+      "from": "agath",
+      "to": "kalam",
       "kind": "parent",
-      "certainty": "inferred",
-      "note": "Prince 9 · Lundist connects the Horse Coast marriage and the grandfather who rejects the truce. The maternal branch is inferred from his explanation."
+      "note": "King 44 · Hansa names the ruler of Wennith as Agath’s son."
+    },
+    {
+      "from": "kalam",
+      "to": "miana",
+      "kind": "parent",
+      "note": "King 44 · The lord of Wennith brings his daughter to Castle Morrow."
+    },
+    {
+      "from": "kalam",
+      "to": "lolly",
+      "kind": "parent",
+      "note": "King 44 · Hansa counts two daughters. Miana names her sister when Jorg asks about the doll."
     },
     {
       "from": "sareth",
@@ -382,25 +520,25 @@
       "refs": [0],
       "note": "Makin’s old rank explains his salute. Calling him Brother tells us about the company Jorg keeps.",
       "marks": [
-        { "at": [1154, 818], "text": "Brother or brother?", "size": 28, "italic": false },
-        { "at": [1154, 866], "text": "Gemt and Maical are both.", "size": 23, "italic": true }
+        { "at": [1154, 851], "text": "Brother or brother?", "size": 25, "italic": false },
+        { "at": [1154, 887], "text": "Gemt and Maical are both.", "size": 21, "italic": true }
       ]
     },
     {
       "name": "Katherine’s pages",
-      "locator": "King · opening journal and publisher’s description, Emperor · recap 10",
+      "locator": "King · opening journal and 1 June, Year 99. Emperor · recap 10 and chapters 47–48",
       "refs": [2, 3, 4],
-      "note": "At eighteen Jorg can read the surviving pages. The loss of the baggage train leaves the fate of the writer in doubt.",
+      "note": "At eighteen Jorg can read the surviving pages. The loss of the baggage train leaves her fate in doubt until her reappearance at the Gilden Gate in Emperor 47–48.",
       "marks": [
-        { "at": [1156, 540], "text": "A match with Arrow?", "size": 25, "italic": false },
-        { "at": [1156, 579], "text": "Katherine can only guess.", "size": 21, "italic": true }
+        { "at": [1239, 614], "text": "A match with Arrow", "size": 23, "italic": false },
+        { "at": [1239, 655], "text": "1 June · Castle Yotrin", "size": 19, "italic": true }
       ]
     },
     {
-      "name": "Degran",
-      "locator": "King · journal, 3 October and Emperor · recap 3–5",
+      "name": "The box opens",
+      "locator": "King · chapters 6 and 45. Emperor · recap 4–5",
       "refs": [2, 4],
-      "note": "Lawrence calls Degran Jorg’s stepbrother. Katherine’s mention of Sareth’s pregnancy cannot identify the baby or establish either parent.",
+      "note": "The sequel calls him a stepbrother. Jorg identifies Degran as Olidan’s son by his second wife in the exchange with Orrin. The copper box will reveal how the baby died.",
       "marks": [
         { "path": "M649 699 L787 699 L787 763 L649 763 Z", "fill": "card", "stroke": "pen", "weight": 1.4 },
         { "path": "M787 699 L811 682 L811 747 L787 763 Z", "fill": "card", "stroke": "pen", "weight": 1.4 },
@@ -417,7 +555,7 @@
         { "path": "M754 723 L764 723 L773 729 Z", "fill": "card", "stroke": "pen", "weight": 1.4 },
         { "at": [718, 816], "text": "Degran", "size": 31, "italic": false },
         { "at": [718, 858], "text": "The recap calls him a stepbrother.", "size": 21, "italic": true },
-        { "at": [718, 891], "text": "His parents go unnamed.", "size": 21, "italic": true }
+        { "at": [718, 891], "text": "Jorg calls him his father’s son.", "size": 21, "italic": true }
       ]
     },
     {
@@ -460,6 +598,6 @@
       "top": 558,
       "bottom": 917
     },
-    { "id": "band", "kind": "house", "label": "At Mabberton", "left": 935, "right": 1371, "top": 625, "bottom": 912 }
+    { "id": "band", "kind": "house", "label": "At Mabberton", "left": 935, "right": 1371, "top": 708, "bottom": 912 }
   ]
 }

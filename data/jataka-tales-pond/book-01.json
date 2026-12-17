@@ -1,12 +1,18 @@
 {
   "title": "Jātaka Tales",
-  "sources": ["https://www.gutenberg.org/cache/epub/51880/pg51880.txt"],
-  "limits": "T. W. Rhys Davids, volume I (1880), translated from V. Fausböll’s Pāli edition. Lines count from the Gutenberg header. No. 20 explains the hollow stems at this pond as a miracle. The direction of the footprints is given. The tale leaves the makers of the prints, the depth and the shape of the bank unspecified.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/51880/pg51880.txt",
+    "https://ancient-buddhist-texts.net/English-Texts/Jataka/001.htm",
+    "https://ancient-buddhist-texts.net/English-Texts/Jataka/002.htm",
+    "https://ancient-buddhist-texts.net/English-Texts/Jataka/003.htm",
+    "https://ancient-buddhist-texts.net/English-Texts/Jataka/020.htm"
+  ],
+  "limits": "The section follows Rhys Davids (1880), with line numbers from the Gutenberg header. No. 20 explains the hollow stems at this pond as a miracle. The direction of the footprints is given. The tale leaves the makers of the prints, the depth and the shape of the bank unspecified. Each inset stands apart. The Tēla-vāha crossing and the later pursuit share a stretch of bank here. The text gives no landing point. In No. 2 the page and the later flag share a cutaway. In No. 3 the bargain and the departing boat share a riverbank.",
   "routes": [
     {
       "name": "The monkey troop",
       "major": true,
-      "refs": [0],
+      "refs": [0, 4],
       "stops": ["Forest", "Dry bank", "Forest"],
       "visits": [
         {
@@ -15,7 +21,7 @@
           "label": "An unfamiliar pool",
           "note": "The monkey king has taught the troop to consult him before trying unfamiliar water. The thirsty monkeys come upon a new pond.",
           "locator": "No. 20 · L10437–10452",
-          "refs": [0],
+          "refs": [0, 4],
           "links": [
             { "label": "Who was whom?", "hash": "#jataka-tales?item=king" }
           ]
@@ -26,7 +32,7 @@
           "label": "A drink from the bank",
           "note": "Footprints point only into the pond. The king makes the canes hollow and the seated troop drinks with him. Only the canes reach into the water.",
           "locator": "No. 20 · L10459–10479, 10510–10521, 10536–10540",
-          "refs": [0],
+          "refs": [0, 4],
           "links": [
             { "label": "Who was whom?", "hash": "#jataka-tales?item=troop" }
           ]
@@ -37,13 +43,538 @@
           "label": "All return",
           "note": "The demon misses every monkey. The king and his followers return to the forest. The Teacher identifies the troop as the Buddha’s retinue.",
           "locator": "No. 20 · L10542–10553",
-          "refs": [0],
+          "refs": [0, 4],
           "links": [
             { "label": "Who was whom?", "hash": "#jataka-tales?item=troop-return" }
           ]
         }
       ],
       "note": "No. 20 · L10437–10463 and 10536–10544. The monkeys stop at the edge and drink through canes. The path to the forest is schematic."
+    },
+    {
+      "name": "The king reads the bank",
+      "major": true,
+      "refs": [0, 4],
+      "stops": ["Forest", "Dry bank", "Footprints", "Cane fringe", "Dry bank", "Forest"],
+      "visits": [
+        {
+          "id": "king/counsel",
+          "place": "Forest",
+          "label": "A rule for the forest",
+          "note": "A forest can hide poisonous fruit as well as a dangerous pool. The king requires his troop to ask before trying either for the first time.",
+          "locator": "No. 20 · L10437–10446",
+          "refs": [0, 4],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=king" }
+          ]
+        },
+        {
+          "id": "king/arrival",
+          "place": "Dry bank",
+          "label": "Why are they waiting?",
+          "note": "The monkeys reach the pond ahead of their king. He arrives to find them sitting there and learns that they waited for his advice after wandering for most of the day.",
+          "locator": "No. 20 · L10448–10459",
+          "refs": [0, 4],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=troop" }
+          ]
+        },
+        {
+          "id": "king/read",
+          "place": "Footprints",
+          "label": "Who is in danger?",
+          "note": "Every trail descends. None climbs back. A figure with a blue belly, pale face and red hands and feet splashes forward. He claims even birds that come down into the water. The king proposes to drink without descending.",
+          "locator": "No. 20 · L10459–10494",
+          "refs": [0, 4],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=tracks" }
+          ]
+        },
+        {
+          "id": "king/command",
+          "place": "Cane fringe",
+          "label": "One cane, then the whole pond",
+          "note": "The king invokes the Ten Perfections and blows through a cane. Rhys Davids questions the repetition in note 299. The king walks round the pond and commands all its canes to open. This wonder lasts for the rest of the Kalpa.",
+          "locator": "No. 20 · L10510–10532, 17245–17255",
+          "refs": [0, 4],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=command" }
+          ]
+        },
+        {
+          "id": "king/signal",
+          "place": "Dry bank",
+          "label": "At the same instant",
+          "note": "The king seats himself with a cane. The monkeys take their own places around the pond. When he draws up water, all eighty thousand drink together on the bank.",
+          "locator": "No. 20 · L10536–10540",
+          "refs": [0, 4],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=troop" }
+          ]
+        },
+        {
+          "id": "king/return",
+          "place": "Forest",
+          "label": "Two different departures",
+          "note": "The troop follows its king back into the forest. In Rhys Davids the demon withdraws in sorrow. Ānandajoti’s edition describes his rage. Both endings give the king’s part to the Teacher.",
+          "locator": "No. 20 · L10542–10553",
+          "refs": [0, 4],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=king-return" }
+          ]
+        }
+      ],
+      "note": "No. 20 · L10443–10544, notes 298–299. The tracks settle the question of danger. The king then learns exactly where the demon has power. The section folds his walk around the pond onto the dry margin."
+    },
+    {
+      "name": "The first five hundred carts",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Benares", "Desert mouth", "Mid-desert", "Broken pots", "Abandoned carts"],
+      "visits": [
+        {
+          "id": "first/choice",
+          "place": "Benares",
+          "label": "First choice of a road",
+          "note": "There are a thousand carts between the merchants. The first chooses to lead so that his oxen will have fresh grass and he can set his own prices.",
+          "locator": "No. 1 · L7649–7675",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=friends" }
+          ]
+        },
+        {
+          "id": "first/load",
+          "place": "Desert mouth",
+          "label": "A load for sixty leagues",
+          "note": "Beyond the inhabited country the caravan faces a wilderness with two dangers. Demons live there and no water can be found. The men fill great pots on the carts.",
+          "locator": "No. 1 · L7689–7698",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=first" }
+          ]
+        },
+        {
+          "id": "first/lure",
+          "place": "Mid-desert",
+          "label": "The muddy wheels",
+          "note": "A stranger rides up dripping wet. His party carries lotuses. He claims that the pools ahead are full and asks about the last heavy cart. Why keep its load of water?",
+          "locator": "No. 1 · L7700–7713, 7721–7754",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=foolish" }
+          ]
+        },
+        {
+          "id": "first/discard",
+          "place": "Broken pots",
+          "label": "Nothing held back",
+          "note": "Taking the stranger at his word, the merchant has the pots broken and every drop poured out. After the carts move on the men find no replacement.",
+          "locator": "No. 1 · L7756–7761",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=pots" }
+          ]
+        },
+        {
+          "id": "first/loss",
+          "place": "Abandoned carts",
+          "label": "A circle at sunset",
+          "note": "The oxen are tied to the wheels. The men cannot cook their rice and fall asleep. The demons kill men and beasts, leaving bones around five hundred loaded wagons.",
+          "locator": "No. 1 · L7760–7770",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=first-return" }
+          ]
+        }
+      ],
+      "note": "No. 1 · L7649–7770. The first merchant wants the road before another party can wear it down. The only water his company can count on is the supply it carries."
+    },
+    {
+      "name": "The guarded caravan",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Benares", "Desert mouth", "Mid-desert", "Abandoned carts", "Mart", "Benares"],
+      "visits": [
+        {
+          "id": "second/delay",
+          "place": "Benares",
+          "label": "The advantage of going second",
+          "note": "The second merchant expects the first to smooth the road, open wells and establish prices. He waits a month and a half before following.",
+          "locator": "No. 1 · L7677–7687, 7772–7774",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=wise" }
+          ]
+        },
+        {
+          "id": "second/order",
+          "place": "Desert mouth",
+          "label": "The drum calls a meeting",
+          "note": "Having filled his vessels, the leader insists on being consulted before anyone uses the water or eats an unfamiliar leaf, flower or fruit.",
+          "locator": "No. 1 · L7774–7781",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=wise" }
+          ]
+        },
+        {
+          "id": "second/test",
+          "place": "Mid-desert",
+          "label": "No shadow, no thunder",
+          "note": "Red eyes and the absence of a shadow alert the leader. To persuade his own men he asks what signs of rain they detect. No wind, cloud, lightning or thunder supports the stranger’s story.",
+          "locator": "No. 1 · L7783–7796, 7799–7853",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=reserve" }
+          ]
+        },
+        {
+          "id": "second/watch",
+          "place": "Abandoned carts",
+          "label": "Three watches under arms",
+          "note": "The party finds the other carts intact. This time the fed oxen lie among the men and the leader stands guard with drawn sword. At dawn they select sound carts and valuable cargo.",
+          "locator": "No. 1 · L7855–7865",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=second" }
+          ]
+        },
+        {
+          "id": "second/sale",
+          "place": "Mart",
+          "label": "The unnamed destination",
+          "note": "The company sells at two or three times cost in Rhys Davids. The text gives no name for this mart and never locates it in relation to the next tale’s market.",
+          "locator": "No. 1 · L7863–7867",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=second" }
+          ]
+        },
+        {
+          "id": "second/home",
+          "place": "Benares",
+          "label": "Back with the whole company",
+          "note": "The merchant returns to his own city with his men. The ending names the whole company as the Buddha’s attendants, separately from their leader.",
+          "locator": "No. 1 · L7865–7875, 7894–7897",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=second-return" }
+          ]
+        }
+      ],
+      "note": "No. 1 · L7677–7687, 7772–7867. The second company tests the same promise and keeps its water. It passes through the first camp on the way to market."
+    },
+    {
+      "name": "The pilot’s night road",
+      "major": true,
+      "refs": [0, 2],
+      "stops": ["Yesterday’s camp", "Night road", "Yesterday’s camp", "Kusa grass", "Flag", "Market"],
+      "visits": [
+        {
+          "id": "pilot/camp",
+          "place": "Yesterday’s camp",
+          "label": "One night to go",
+          "note": "The sand grows too hot for daylight travel. Expecting to finish the crossing in one more night, the leader discards both wood and water.",
+          "locator": "No. 2 · L7986–8003",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=camp" }
+          ]
+        },
+        {
+          "id": "pilot/turn",
+          "place": "Night road",
+          "label": "Oxen on the return road",
+          "note": "Lying on cushions on the leading cart, the pilot guides the train by the stars. Exhaustion overtakes him. The oxen turn around while he sleeps.",
+          "locator": "No. 2 · L8003–8011",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=road" }
+          ]
+        },
+        {
+          "id": "pilot/again",
+          "place": "Yesterday’s camp",
+          "label": "The same awning goes up again",
+          "note": "At dawn the pilot sees his mistake. As the carts line up, the travellers recognise their old camp. They unhitch the oxen, pitch the canopy and retreat beneath their wagons.",
+          "locator": "No. 2 · L8009–8015",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=back" }
+          ]
+        },
+        {
+          "id": "pilot/water",
+          "place": "Kusa grass",
+          "label": "A well where the grass grew",
+          "note": "The leader finds grass and orders the men to dig. When the page frees the stream everyone drinks and bathes. Extra axles and yokes replace the discarded firewood. There is rice for the oxen too.",
+          "locator": "No. 2 · L8017–8024, 8034–8040",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=men" }
+          ]
+        },
+        {
+          "id": "pilot/depart",
+          "place": "Flag",
+          "label": "A sign at sunset",
+          "note": "They plant a flag by the well before resuming their journey. Their starting point now has a visible marker as well as water.",
+          "locator": "No. 2 · L8040–8042",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=page" }
+          ]
+        },
+        {
+          "id": "pilot/sale",
+          "place": "Market",
+          "label": "The road finally opens",
+          "note": "At their destination the travellers sell their merchandise and later return home. Neither the market nor the road home receives a name.",
+          "locator": "No. 2 · L8041–8045",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=men-return" }
+          ]
+        }
+      ],
+      "note": "No. 2 · L7982–8015, 8037–8043. Rhys Davids gives a width of twenty leagues and a journey of fifty-nine before the last night. Ānandajoti’s text gives a width of sixty. The loop records a reversal without assigning a scale."
+    },
+    {
+      "name": "The leader and the page",
+      "major": true,
+      "refs": [0, 2],
+      "stops": ["Yesterday’s camp", "Kusa grass", "Rock", "Kusa grass", "Rock"],
+      "visits": [
+        {
+          "id": "well/search",
+          "place": "Yesterday’s camp",
+          "label": "The leader leaves the wagons",
+          "note": "While the others shelter in despair the leader walks about, reasoning that everyone will die if he too gives up.",
+          "locator": "No. 2 · L8012–8019",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=leader" }
+          ]
+        },
+        {
+          "id": "well/grass",
+          "place": "Kusa grass",
+          "label": "A clue at the surface",
+          "note": "A single tuft suggests water below. The leader orders the men to dig there. Sixty cubits down they hit rock and stop.",
+          "locator": "No. 2 · L8018–8026",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=leader" }
+          ]
+        },
+        {
+          "id": "well/listen",
+          "place": "Rock",
+          "label": "An ear to the stone",
+          "note": "Standing on the obstruction, the leader stoops and listens. The sound of running water confirms the inference he drew from the grass.",
+          "locator": "No. 2 · L8026–8029",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=leader-return" }
+          ]
+        },
+        {
+          "id": "well/charge",
+          "place": "Kusa grass",
+          "label": "Instructions for the page",
+          "note": "The leader climbs out and calls his page. The boy must go down and strike where the men stopped digging.",
+          "locator": "No. 2 · L8029–8034",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=page" }
+          ]
+        },
+        {
+          "id": "well/blow",
+          "place": "Rock",
+          "label": "One determined blow",
+          "note": "The page splits the stone. The fragments fall and the stream rises in the well. The Teacher identifies the boy with the monk who has stopped trying in this life.",
+          "locator": "No. 2 · L8034–8038, 8058–8062",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=page-return" }
+          ]
+        }
+      ],
+      "note": "No. 2 · L8017–8042. Follow the two descents into the same excavation. The leader listens and returns to call the page. The page takes the hammer down."
+    },
+    {
+      "name": "The dealer who pays the fare",
+      "major": true,
+      "refs": [0, 3],
+      "stops": ["Tēla-vāha", "Andhapura", "Dealers’ street", "Doorway", "Family house", "Riverbank", "Departing boat"],
+      "visits": [
+        {
+          "id": "fair/river",
+          "place": "Tēla-vāha",
+          "label": "A crossing in company",
+          "note": "Two dealers in tin and brass cross the Tēla-vāha together. Rhys Davids gives their trade and the name of the river but no means of crossing on the way in.",
+          "locator": "No. 3 · L8093–8097",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=streets" }
+          ]
+        },
+        {
+          "id": "fair/division",
+          "place": "Andhapura",
+          "label": "A street for each",
+          "note": "The dealers split up to sell their wares. The first arrangement gives each his own ground.",
+          "locator": "No. 3 · L8097–8100",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=streets" }
+          ]
+        },
+        {
+          "id": "fair/follow",
+          "place": "Dealers’ street",
+          "label": "A rule for a second call",
+          "note": "The second hawker may take a street once the other has left it. He calls out his water pots and the girl hears a difference in his voice.",
+          "locator": "No. 3 · L8130–8138",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=streets" }
+          ]
+        },
+        {
+          "id": "fair/invite",
+          "place": "Doorway",
+          "label": "The girl tries again",
+          "note": "Her grandmother remembers how the first dealer treated the dish. The girl still hopes this gentler visitor will take it in exchange for an ornament.",
+          "locator": "No. 3 · L8132–8142",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=dish" }
+          ]
+        },
+        {
+          "id": "fair/price",
+          "place": "Family house",
+          "label": "An honest appraisal",
+          "note": "The dealer values the dish at a hundred thousand, beyond his means. He gives his money and stock, asking to keep eight pennies, his bag and carrying yoke.",
+          "locator": "No. 3 · L8142–8155",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=fair" }
+          ]
+        },
+        {
+          "id": "fair/fare",
+          "place": "Riverbank",
+          "label": "Eight pennies left",
+          "note": "The small sum kept back in the house pays the boatman at the river. The buyer boards at once.",
+          "locator": "No. 3 · L8152–8158",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=fare" }
+          ]
+        },
+        {
+          "id": "fair/refuse",
+          "place": "Departing boat",
+          "label": "A call from the bank",
+          "note": "The other dealer calls for the boat to stop. The buyer tells the boatman to go on. At the close the Teacher identifies himself with this dealer.",
+          "locator": "No. 3 · L8176–8179, 8204–8206",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=fair-return" }
+          ]
+        }
+      ],
+      "note": "No. 3 · L8093–8100, 8130–8158, 8176–8179. The Tēla-vāha brings both men to Andhapura. Only the fair dealer is aboard when his rival reaches the bank."
+    },
+    {
+      "name": "The dealer left on the bank",
+      "major": true,
+      "refs": [0, 3],
+      "stops": ["Tēla-vāha", "Andhapura", "Doorway", "Family house", "Dealers’ street", "Doorway", "Riverbank"],
+      "visits": [
+        {
+          "id": "rival/river",
+          "place": "Tēla-vāha",
+          "label": "Two dealers, one trade",
+          "note": "The man later left behind is the other trader on this first crossing. His rival has yet to see the dish.",
+          "locator": "No. 3 · L8093–8097",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=streets" }
+          ]
+        },
+        {
+          "id": "rival/division",
+          "place": "Andhapura",
+          "label": "Separate rounds",
+          "note": "This dealer is the first to pass the home of the girl and her grandmother. His cry advertises water pots.",
+          "locator": "No. 3 · L8097–8100, 8111–8114",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=streets" }
+          ]
+        },
+        {
+          "id": "rival/door",
+          "place": "Doorway",
+          "label": "An offer at the door",
+          "note": "The family now works for hire. The girl wants an ornament and offers an old, dirty dish that once belonged to the head of the household.",
+          "locator": "No. 3 · L8102–8122",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=dish" }
+          ]
+        },
+        {
+          "id": "rival/test",
+          "place": "Family house",
+          "label": "A mark on the back",
+          "note": "The dealer tests the metal with a needle. Having confirmed its value, he declares it worth less than half a penny and throws it down.",
+          "locator": "No. 3 · L8124–8128",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=loser" }
+          ]
+        },
+        {
+          "id": "rival/leave",
+          "place": "Dealers’ street",
+          "label": "A chance for his rival",
+          "note": "His contemptuous exit frees the street for the other dealer. Leaving the house gives the family a second chance to have the vessel valued.",
+          "locator": "No. 3 · L8127–8132",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=warning" }
+          ]
+        },
+        {
+          "id": "rival/return",
+          "place": "Doorway",
+          "label": "The dish is gone",
+          "note": "The grandmother tells him what the other dealer paid. He flings down his goods and runs after his rival with a carrying yoke as a club. The revised translation gives him the beam of his scales.",
+          "locator": "No. 3 · L8160–8174",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=loser" }
+          ]
+        },
+        {
+          "id": "rival/too-late",
+          "place": "Riverbank",
+          "label": "The first grudge",
+          "note": "The boat goes on. The trader dies on the bank, consumed by hatred. The Teacher calls this the beginning of Devadatta’s hatred and assigns him the losing dealer’s role.",
+          "locator": "No. 3 · L8176–8186, 8204–8206",
+          "refs": [0, 3],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=loser-return" }
+          ]
+        }
+      ],
+      "note": "No. 3 · L8093–8128, 8160–8186. The pursuer comes back to the same door ready to bargain. The warning to a monk and the naming of Devadatta have different force."
     }
   ]
 }

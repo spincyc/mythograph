@@ -7,31 +7,199 @@
     "https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/",
     "https://litres.com/book/mark-lawrence/road-brothers-39806897/read/",
     "https://litres.com/book/mark-lawrence/the-complete-broken-empire-trilogy-prince-of-thorns-king-of-39794705/read/",
-    "https://penguinrandomhousehighereducation.com/book/?isbn=9781101581261",
-    "https://www.penguinrandomhouse.com/series/ANV/the-broken-empire/",
-    "https://www.marklawrence.buzz/2013/06/the-broken-empire-time-lines.html?m=1"
+    "https://penguinrandomhousehighereducation.com/book/?isbn=9781101581261"
   ],
-  "limits": "Opening chapters, A Rescue and Lawrence’s recap in Emperor of Thorns. Jorg tells us who recognized Gomst. No one takes a poll of the brothers.",
+  "limits": "The opening and A Rescue give different views of the household. Later evidence includes the Haunt and Lawrence’s recap in Emperor of Thorns. Jorg tells us who recognized Gomst. No one takes a poll of the brothers.",
   "routes": [
     {
       "name": "Road and recollection",
       "time": "Prince of Thorns",
       "stops": [
-        "A deadline", "Mabberton", "Gemt falls", "The royal name", "The ambush", "The fire", "Fourteen",
-        "The truce", "A prisoner", "Out of the cells", "Bains Town", "Olidan’s knife", "The Haunt"
+        "A deadline",
+        "Mabberton",
+        "Gemt falls",
+        "The royal name",
+        "The ambush",
+        "The fire",
+        "Fourteen",
+        "The truce",
+        "A prisoner",
+        "Out of the cells",
+        "Bains Town",
+        "New Watch",
+        "The Nuban",
+        "A heart",
+        "One sphere",
+        "Honas falls",
+        "A knife",
+        "Corion falls",
+        "Gorgoth",
+        "The Haunt",
+        "Tower journal"
       ],
-      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8],
-      "note": "The storm calls up the ambush. A Rescue supplies the Healing Hall fire. The sequel recap dates Olidan’s later attack."
+      "refs": [0, 1, 2, 3, 4, 5],
+      "note": "The storm calls up the ambush. A Rescue supplies the Healing Hall fire. Olidan strikes in the throne room after Gelleth falls."
     },
     {
       "name": "The price of a truce",
       "note": "Return to the child in the briars and trace the political settlement through to its violent breach.",
       "time": "Prince of Thorns",
       "stops": [
-        "The ambush", "The fire", "The truce", "Out of the cells", "A prisoner", "Bains Town", "Olidan’s knife",
+        "The ambush", "The fire", "The truce", "Out of the cells", "A prisoner", "Bains Town", "A knife",
         "The Haunt"
       ],
-      "refs": [2, 3, 4, 5, 6, 7, 8]
+      "refs": [2, 3, 4, 5]
+    },
+    {
+      "name": "The order to take Gelleth",
+      "note": "Follow the decoy, the assault underground and the answer from the king who ordered it.",
+      "time": "Prince of Thorns",
+      "stops": [
+        "Bains Town", "New Watch", "The Nuban", "A heart", "One sphere", "Honas falls", "A knife", "Corion falls",
+        "Gorgoth", "The Haunt", "Tower journal"
+      ],
+      "refs": [5]
+    },
+    {
+      "name": "When a title has force",
+      "time": "Prince · from the church to the Haunt",
+      "note": "Listen to the way the names change. At first the boy can make his men obey without telling them who he is. In Renar he has to claim a title he knows is doubtful.",
+      "stops": ["A deadline", "Mabberton", "Gemt falls", "The royal name", "Fourteen", "Bains Town", "The Haunt"],
+      "visits": [
+        {
+          "id": "name/band",
+          "place": "A deadline",
+          "label": "A claim on the future",
+          "locator": "Prince 1 · opening boast",
+          "refs": [0, 1],
+          "note": "The king in the first lines belongs to the future tense. The boy telling the story already has men following him. Distinguish the power to order an attack from the right to occupy a throne."
+        },
+        {
+          "id": "name/cart",
+          "place": "Mabberton",
+          "label": "A debt collected in kind",
+          "locator": "Prince 1 · Bovid Tor and the church",
+          "refs": [1],
+          "note": "Jorg presents the dead as the result of a choice the villagers made. Rike sees the result as a failure of leadership because the men expected to be paid. The two accounts disagree over what the raid was for."
+        },
+        {
+          "id": "name/gemt",
+          "place": "Gemt falls",
+          "label": "Two answers from the ranks",
+          "locator": "Prince 2 · Gerrod and the road",
+          "refs": [1],
+          "note": "Gemt can tell him the intended destination. Rike supplies the road. Jorg uses the questions to establish what even a troublesome follower knows before he deals with the challenge to his authority."
+        },
+        {
+          "id": "name/name",
+          "place": "The royal name",
+          "label": "A word before the salute",
+          "locator": "Prince 3 · Gomst and Lycurgus",
+          "refs": [1],
+          "note": "Jorg knows the passage and the priest who quotes it. Gomst is slower to place the reader. The title Gomst starts and the name Makin answers to emerge only after Jorg brushes back his hair."
+        },
+        {
+          "id": "name/heir",
+          "place": "Fourteen",
+          "label": "How the brothers answer",
+          "locator": "Prince 7–8 · the beer on the stones",
+          "refs": [5],
+          "note": "The toast explains what the old military title meant. Some of the drinking men still hail a brother and others hail a prince. Jorg watches Rike assess this new information in practical terms."
+        },
+        {
+          "id": "name/home",
+          "place": "Bains Town",
+          "label": "An official introduction",
+          "locator": "Prince 14 · Coddin’s challenge",
+          "refs": [5],
+          "note": "The priest who faltered on the Lich Road is now the person Jorg chooses to announce him to the garrison. Coddin turns the identification into an escort, leaving command behind with his second."
+        },
+        {
+          "id": "name/renar",
+          "place": "The Haunt",
+          "label": "A deliberate overstatement",
+          "locator": "Prince 48 · the courtyard",
+          "refs": [5],
+          "note": "Before Renar’s men Jorg removes his helmet and claims to be heir. He concedes to the reader that the claim is premature. His offer to the soldiers depends on the outcome of the confrontation still ahead of him."
+        }
+      ],
+      "refs": [0, 1, 5]
+    },
+    {
+      "name": "Who moves the prince?",
+      "time": "Prince · the old expedition and the tournament",
+      "note": "The men who tell Jorg what to do keep changing. Compare the teacher who explains why the army must stay home with the magus who can stop an attacker in mid-stride.",
+      "stops": [
+        "The ambush", "The truce", "Out of the cells", "A prisoner", "Bains Town", "A knife", "The Haunt",
+        "Tower journal"
+      ],
+      "visits": [
+        {
+          "id": "tower/thorn",
+          "place": "The ambush",
+          "label": "Unable to intervene",
+          "locator": "Prince 4–5 · the carriage in the storm",
+          "refs": [2],
+          "note": "Big Jan’s intervention puts the child out of immediate reach. It also fixes him where he cannot choose whom to help. The storm at the cages gives the older boy a way back into the sight of the carriage."
+        },
+        {
+          "id": "tower/truce",
+          "place": "The truce",
+          "label": "The edge of a map",
+          "locator": "Prince 9 · Lundist’s baton",
+          "refs": [5],
+          "note": "Gelleth, Renar and the Ken Marshes surround the territory the army must guard. The danger to Ancrath is military. The proposed settlement looks intolerable from the place of a boy whose family was in the carriage."
+        },
+        {
+          "id": "tower/cell",
+          "place": "Out of the cells",
+          "label": "Two uses for the city",
+          "locator": "Prince 13 and 15 · the purse and the fields",
+          "refs": [5],
+          "note": "The fugitives can blend into Crath City in small groups. Price takes the purse to fund their day there. The Nuban would be too conspicuous in a tavern and Jorg sets off into the fields with him."
+        },
+        {
+          "id": "tower/renton",
+          "place": "A prisoner",
+          "label": "A captive’s charge",
+          "locator": "Prince 10 · the flag of truce",
+          "refs": [5],
+          "note": "The charge is specific. The prince has wounded a son of the count under a truce. Jorg changes the question by asking what the count’s men were doing on land held by Ancrath."
+        },
+        {
+          "id": "tower/home",
+          "place": "Bains Town",
+          "label": "The king’s favourite",
+          "locator": "Prince 17 · the library",
+          "refs": [5],
+          "note": "Robart invokes royal favour when the prince demands to know why he must meet Sageous. Exhaustion overtakes Jorg even as he closes his hand on the man’s throat. The servant has never seen anyone do that."
+        },
+        {
+          "id": "tower/knife",
+          "place": "A knife",
+          "label": "A sister remembers",
+          "locator": "King · Katherine’s journal, 3 October",
+          "refs": [6, 3],
+          "note": "Katherine wishes she had left the wounded man on the throne-room floor. Her regret places her there after the attack. Lawrence supplies the assailant and the age separately in his recap."
+        },
+        {
+          "id": "tower/renar",
+          "place": "The Haunt",
+          "label": "An accident on the stand",
+          "locator": "Prince 47–48 · the struggling horse",
+          "refs": [5],
+          "note": "Corion holds the prince motionless with a knife at his neck. A kick from the injured horse drives the two together. Jorg twists his own dagger, then finds that the absence of the magus does not stop him running for Renar."
+        },
+        {
+          "id": "tower/record",
+          "place": "Tower journal",
+          "label": "The tower above the yard",
+          "locator": "Prince 49 · Jorg’s pages",
+          "refs": [5],
+          "note": "From Corion’s old room the writer sees Rike drilling the men. He can account for pressure on his choices and still claim the course he took. The uncertainty he raises now concerns his own power to remember accurately."
+        }
+      ],
+      "refs": [2, 5, 6, 3]
     }
   ]
 }

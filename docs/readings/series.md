@@ -184,7 +184,7 @@ Checks [3](../../research/verification-v6/series.md#broken-empire-3)
 
 **How can Katherine read what she has forgotten while Jorg holds a memory he cannot reach?**
 
-In the excerpt Katherine learns of Hanna’s death from yesterday’s entry. Jorg reads fire-damaged pages after the siege. Lawrence’s sequel recap identifies the memory Luntar stored and leaves Katherine’s fate open.
+In the excerpt Katherine learns of Hanna’s death from yesterday’s entry. Jorg reads fire-damaged pages after the siege. Lawrence’s sequel recap identifies the memory Luntar stored and leaves Katherine’s fate open. Chapter 23 of *King of Thorns* places Hanna’s grave. Katherine herself appears again at the Gilden Gate in chapters 47–48 of *Emperor of Thorns*.
 
 **Records** · Link each claim to its carrier, writer, reader and first disclosure. Keep October 3, Year 98 separate from the wedding and the journey four years earlier.
 
@@ -203,7 +203,7 @@ Checks [4](../../research/verification-v6/series.md#broken-empire-4)
 
 **Can seven troops tell us how many votes Jorg commands?**
 
-Miana assigns one troop to Lord Kennick. Jorg still speaks to Coddin of seven votes as his own. In the courtyard Makin, Lord Kennick, names Osser Gant to advise him on what his vote might be worth. His eventual choice remains open here. [Chapter one, balcony and courtyard](https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/)
+Miana assigns one troop to Lord Kennick. Jorg still speaks to Coddin of seven votes as his own. In the courtyard Makin, Lord Kennick, names Osser Gant to advise him on what his vote might be worth. Compare the [balcony and courtyard in chapter one](https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/) with chapter 52, where Kennick votes for Jorg and Jorg questions Taproot’s count.
 
 **Records** · Index Guard appearances by Jorg’s age. Link Makin’s title, lodgings at the Haunt, escort duty and voting right to one person.
 
