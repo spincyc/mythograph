@@ -34,6 +34,7 @@ A [companion sheet](maps.md#one-map) belongs to a group of works, outside the re
 * [221B and Camden House](../data/baker-street/map.json) looks across Baker Street from Colonel Moran’s air-gun to the wax head in Holmes’s window. The rooms bring together clues from all nine books.
 * In *Great Expectations*, follow Pip and Magwitch down [the Thames](../data/great-expectations/map.json), then trace Pip’s visits through [Satis House](../data/satis-house/map.json) and across its empty ground.
 * [Voices within Voices](../data/frankenstein/map.json) follows the storytellers in the 1831 *Frankenstein* by word count and gives the corresponding 1818 chapters for the Creature’s tale. [The Pursuit to the Ice](../data/frankenstein-pursuit/map.json) traces Victor’s chase and Walton’s voyage. The map uses [Natural Earth](https://www.naturalearthdata.com/downloads/50m-physical-vectors/) coasts and rivers in the public domain and town positions rounded and projected from [GeoNames](https://download.geonames.org/export/dump/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+* [Wuthering Heights](../data/wuthering-heights/map.json) pairs the two Catherines with the names on the window ledge and follows Heathcliff’s claims to both houses.
 
 ## Research data
 

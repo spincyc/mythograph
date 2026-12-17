@@ -1,4 +1,4 @@
-const AtlasGenealogy = ((base) => {
+const AtlasGenealogy = ((base, scene) => {
   const { circle, esc, group, path, rect, round, text, world } = base;
 
   const EDGE_META = {
@@ -275,9 +275,36 @@ const AtlasGenealogy = ((base) => {
     return null;
   }
 
+  const monochrome = ink => scene.colorMix("#000", "#fff", scene.luminance(ink));
+
+  // Keep fixed illustrations on the atlas only. Enlarged branches rearrange the cards.
+  function vignettes(c, geo, geom) {
+    if (!geo.vignettes?.length || (geom._dynamic && geom._dynamic.mode !== "atlas")) return null;
+    const art = scene.create(c);
+    const ink = value => {
+      if (!value || value === "none") return value;
+      if (["pen", "paper", "trim", "card"].includes(value)) return c[value];
+      return c.ink ? monochrome(value) : value;
+    };
+    for (const v of geo.vignettes) for (const m of v.marks) {
+      if (m.text) art.text(m.text, ...m.at, {
+        fill: ink(m.fill) || c.pen, size: m.size, italic: m.italic, ls: m.spacing, layer: "hud",
+      });
+      else art.path(m.path, { fill: ink(m.fill), stroke: ink(m.stroke), sw: m.weight, dash: m.dash, join: "round" });
+    }
+    return art;
+  }
+
+  function cardPaint(c, n, accent) {
+    if (!n.solid) return { face: c.card, text: c.pen, sub: !c.dark && !c.ink ? "#633f18" : c.trim };
+    const face = c.ink ? monochrome(n._houseObj?.color || c.pen) : accent;
+    const text = scene.luminance(face) < 0.5 ? (c.ink ? c.paper : "#fff8e9") : (c.ink ? c.pen : "#281e18");
+    return { face, text, sub: text };
+  }
+
   function cardRect(node) {
     const rawSub = [node.dates, node.epithet].filter(Boolean).join(" · ");
-    const nameSize = node.major ? 10.4 : 9.5;
+    const nameSize = node.size || (node.major ? 10.4 : 9.5);
     const origNameW = estWidth(node.name, node.major ? 10.2 : 9.2, node.major ? 1.05 : 1.02);
     const origSubW = rawSub ? estWidth(rawSub, 7.4, 0.98) : 0;
     const hasBadge =
@@ -296,7 +323,7 @@ const AtlasGenealogy = ((base) => {
     const subW86 = rawSub ? estWidth(rawSub, 8.6, 0.94) : 0;
     const neededW = Math.max(nameW + (hasBadge ? 22 : 15), subW86 + 11);
     const autoW = Math.max(origW, Math.min(226, neededW));
-    const minH = rawSub ? (node.major ? 36 : 34) : node.major ? 26 : 24;
+    const minH = node.size ? node.size + (rawSub ? 26 : 14) : rawSub ? (node.major ? 36 : 34) : node.major ? 26 : 24;
     const w = Math.max(node.w ?? 0, round(autoW));
     const h = Math.max(node.h ?? 0, minH);
     const x = round(node.at[0] - w / 2);
@@ -312,7 +339,8 @@ const AtlasGenealogy = ((base) => {
       displayName: node.name,
       sub: rawSub,
       nameSize,
-      subSize,
+      ...(node.size && rawSub ? { nameY: round(y + (h - 14) / 2 + nameSize * 0.29), subY: round(y + (h + 14) / 2 + 3) } : {}),
+      subSize: node.size ? 11 : subSize,
       hasBadge,
       origW: Math.max(node.w ?? 0, round(origW)),
     };
@@ -1984,6 +2012,13 @@ const AtlasGenealogy = ((base) => {
       const uAt = resolveUnionAt(u, partnerNodes);
       const [ux, uy] = uAt;
       const partnerSegs = partnerNodes.map((pn) => {
+        if (u.bridge) {
+          // Approach the inner half of each card, clear of the centred descent arrow.
+          const r = pn._rect;
+          const x = round(r.cx + Math.sign(ux - r.cx) * r.w / 4);
+          const y = round(uy < r.cy ? r.y - 1.5 : r.y + r.h + 1.5);
+          return { node: pn, pts: [[x, y], [x, uy], [ux, uy]], d: `M${x} ${y}V${uy}H${ux}` };
+        }
         const p0 = anchorOnRect(pn._rect, ux, uy);
         return { node: pn, pts: [p0, [ux, uy]], d: `M${p0[0]} ${p0[1]}L${round(ux)} ${round(uy)}` };
       });
@@ -4437,6 +4472,9 @@ const AtlasGenealogy = ((base) => {
       out += group("", bandSvg);
     }
 
+    const art = showAnns && vignettes(c, geo, geom);
+    if (art) out += scene.toSVG(art, c, null, opts);
+
     // Identity capsules behind edges & cards
     if (showOverlays && geom.capsules?.length) {
       let capSvg = "";
@@ -4458,6 +4496,7 @@ const AtlasGenealogy = ((base) => {
         const pDash = u.kind === "liaison" || u.kind === "secret" || u.certainty !== "canonical" ? ' stroke-dasharray="4.5 2.5"' : "";
         let itemSvg = "";
         for (const seg of u.partnerSegs) {
+          if (u.bridge) itemSvg += path(seg.d, `fill="none" stroke="${c.paper}" stroke-width="${(u.weight ?? 2.6) + 3}"`);
           if (u.kind === "marriage" && u.certainty === "canonical") {
             itemSvg += path(seg.d, `fill="none" stroke="${col}" stroke-width="${u.weight ?? 2.6}" opacity="${op}"`);
             itemSvg += path(seg.d, `fill="none" stroke="${c.paper}" stroke-width=".9" opacity="${uScale < 0.99 ? op : ".95"}"`);
@@ -4504,7 +4543,7 @@ const AtlasGenealogy = ((base) => {
         const col = edgeColor(c, e.kind);
         const eScale = e._opacity !== undefined ? e._opacity : 1;
         const op = e.certainty === "false-belief" ? ".48" : e.certainty === "disputed" ? ".66" : e.certainty === "inferred" ? ".78" : ".92";
-        const dashArr = e.certainty === "disputed" ? [3, 3] : meta.dash;
+        const dashArr = e.certainty === "disputed" ? [3, 3] : e.dotted ? [1.5, 3] : meta.dash;
         const dashAttr = dashArr ? ` stroke-dasharray="${dashArr.join(" ")}"` : "";
         const widthBump = e._paradoxLoop ? 0.35 : 0;
         let itemSvg = "";
@@ -4580,7 +4619,8 @@ const AtlasGenealogy = ((base) => {
         } else if (n._eraState === "active") {
           card += rect(r.x - 2.2, r.y - 2.2, r.w + 4.4, r.h + 4.4, `rx="${rx + 1.8}" fill="none" stroke="${accent}" stroke-width="1.35" opacity=".76"`);
         }
-        card += rect(r.x, r.y, r.w, r.h, `rx="${rx}" fill="${c.card}" stroke="${strokeCol}" stroke-width="${sw}"${borderDash}`);
+        const paint = cardPaint(c, n, accent);
+        card += rect(r.x, r.y, r.w, r.h, `rx="${rx}" fill="${paint.face}" stroke="${strokeCol}" stroke-width="${sw}"${borderDash}`);
         if (n.kind === "god" || n.kind === "paradox" || n.kind === "clone") {
           card += rect(
             r.x - 2.2,
@@ -4618,8 +4658,8 @@ const AtlasGenealogy = ((base) => {
         const subY = r.subY ?? (r.y + r.h - 5.6);
         const nameSize = r.nameSize || (n.major ? 10.4 : 9.5);
         const subSize = r.subSize || 8.8;
-        const subCol = !c.dark && !c.ink ? "#633f18" : c.trim;
-        card += text(r.displayName || n.name, r.cx + 1.5, nameY, nameSize, `fill="${c.pen}" font-weight="${n.major ? 700 : 600}"`);
+        const subCol = paint.sub;
+        card += text(r.displayName || n.name, r.cx + 1.5, nameY, nameSize, `fill="${paint.text}" font-weight="${n.major ? 700 : 600}"`);
         if (r.sub) {
           card += text(r.sub, r.cx + 1.5, subY, subSize, `fill="${subCol}" font-style="italic" opacity=".96"`);
         }
@@ -4806,8 +4846,13 @@ const AtlasGenealogy = ((base) => {
     edgeColor,
     unionColor,
     cardRect,
+    vignettes,
+    cardPaint,
     otherNames,
     estWidth,
   });
-})(typeof module !== "undefined" ? require("./base") : AtlasBase);
+})(
+  typeof module !== "undefined" ? require("./base") : AtlasBase,
+  typeof module !== "undefined" ? require("./diagram-00-scene").AtlasScene : AtlasScene,
+);
 if (typeof module !== "undefined") module.exports = AtlasGenealogy;

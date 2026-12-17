@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 58 timelines. Their 2,524 events and 641 links each have a locator and at least one source. The 27 genealogies have 1136 cards and 630 named forms with context. Each card identifies a scene or passage and cites its evidence. The 67 analytical diagrams use 15 forms with 292 zoomable zones and 728 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 58 timelines. Their 2,524 events and 641 links each have a locator and at least one source. The 28 genealogies have 1152 cards and 635 named forms with context. Each card identifies a scene or passage and cites its evidence. The 67 analytical diagrams use 15 forms with 292 zoomable zones and 728 indexed stops.
 
 <!-- /guide -->
 
@@ -115,6 +115,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Vineland | [chronicle · 32](../data/vineland-timeline/geography.json) | [26 / 7 / 14](../data/vineland-genealogy/geography.json) | [testimony · 24fps Reels, Federal Files & Witness Access](../data/vineland-testimony/map.json) | **Generational Media-Capture & Political Eras Matrix (Print → Film → TV → Mainframe)** · **Karmic Debt & Thanatoid Balance Ledger** |
 | Inherent Vice | [clock · 36](../data/inherent-vice-timeline/geography.json) | — | [faction-board · Golden Fang Evidence Board](../data/inherent-vice-board/map.json) | **Conspiracy / Board-of-Strings Investigation Network** |
 | Middlemarch | — | [45 / 14 / 16](../data/middlemarch/geography.json) | — | — |
+| Wuthering Heights | — | [16 / 6 / 3](../data/wuthering-heights/geography.json) | — | — |
 | The Woman in White | — | — | [board · Two Women, One Name](../data/woman-in-white/map.json) | — |
 | Frankenstein | — | — | [board · Voices within Voices](../data/frankenstein/map.json) | — |
 

@@ -460,8 +460,9 @@
       ctx.restore();
     }
 
+    const paint = genealogyMod.cardPaint(c, n, accent);
     roundRectPath(ctx, r.x, r.y, r.w, r.h, rx);
-    ctx.fillStyle = c.card;
+    ctx.fillStyle = paint.face;
     ctx.fill();
     ctx.strokeStyle = strokeCol;
     ctx.lineWidth = sw;
@@ -522,11 +523,11 @@
     const subY = r.subY ?? (r.y + r.h - 5.6);
     const nameSize = r.nameSize || (n.major ? 10.4 : 9.5);
     const subSize = r.subSize || 8.8;
-    const subCol = !c.dark && !c.ink ? "#633f18" : c.trim;
+    const subCol = paint.sub;
     ctx.font = `${n.major ? 700 : 600} ${nameSize}px ${c.font.face}`;
     ctx.textAlign = "center";
     if (hasLS) ctx.letterSpacing = "0px";
-    ctx.fillStyle = c.pen;
+    ctx.fillStyle = paint.text;
     ctx.fillText(r.displayName || n.name, r.cx + 1.5, nameY);
     if (r.sub) {
       ctx.save();
@@ -559,9 +560,9 @@
     const dashed = u.kind === "liaison" || u.kind === "secret" || u.certainty !== "canonical";
     ctx.save();
     for (const seg of u.partnerSegs) {
-      if (boost) {
+      if (boost || u.bridge) {
         ctx.strokeStyle = c.paper;
-        ctx.lineWidth = 5.2;
+        ctx.lineWidth = u.bridge ? (u.weight ?? 2.6) + 3 : 5.2;
         ctx.globalAlpha = 0.85;
         ctx.setLineDash([]);
         strokePathOrPts(ctx, seg.d, seg.pts);
@@ -661,7 +662,7 @@
             : 0.92;
     const eScale = !boost && e._opacity !== undefined ? e._opacity : 1;
     const op = baseOp * eScale;
-    const dashArr = e.certainty === "disputed" ? [3, 3] : meta.dash;
+    const dashArr = e.certainty === "disputed" ? [3, 3] : e.dotted ? [1.5, 3] : meta.dash;
     const widthBump = e._paradoxLoop ? 0.35 : 0;
     ctx.save();
     if (boost || e._overlay || e._paradoxLoop || (e.via && e.via.length >= 2)) {
@@ -864,6 +865,9 @@
         ctx.restore();
       }
     }
+
+    const art = showAnns && genealogyMod.vignettes(c, data.geography, geom);
+    if (art) AC.drawScene(ctx, c, art, disp);
 
     // 2.5 Identity Capsules
     if (showOverlays && geom.capsules?.length) {

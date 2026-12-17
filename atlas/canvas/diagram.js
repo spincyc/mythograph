@@ -113,6 +113,13 @@
     if (!diagramMod) return;
     const disp = opts.displayOpts || opts.display || null;
     const scene = diagramMod.buildScene(c, data.geography, geom, data, opts);
+    drawScene(ctx, c, scene, disp);
+    if (c.layers?.texture && !c.ink && !c.dark && (!disp || disp.terrain !== false)) {
+      blitTextureLayer(ctx, view || [0, 0, world[2], world[3]], c.fade || "#6a4726", 0.30, 0.08);
+    }
+  }
+
+  function drawScene(ctx, c, scene, disp) {
     const paints = buildPaintMap(ctx, scene);
     const layerVis = sceneMod?.layerVisible || (() => true);
     const hasRoundRect = typeof ctx.roundRect === "function";
@@ -240,10 +247,6 @@
     while (clipDepth > 0) {
       ctx.restore();
       clipDepth--;
-    }
-
-    if (c.layers?.texture && !c.ink && !c.dark && (!disp || disp.terrain !== false)) {
-      blitTextureLayer(ctx, view || [0, 0, world[2], world[3]], c.fade || "#6a4726", 0.30, 0.08);
     }
   }
 
@@ -665,6 +668,7 @@
     }
   }
 
+  AC.drawScene = drawScene;
   AC.drawDiagramBase = drawDiagramBase;
   AC.drawDiagramHover = drawDiagramHover;
   AC.drawDiagramDynamicOverlay = drawDiagramDynamicOverlay;

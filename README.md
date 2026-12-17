@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 376 have something drawn for them in the library: 288 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 318 are research notes in this repository and have no page in the reader.
+The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 377 have something drawn for them in the library: 289 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 317 are research notes in this repository and have no page in the reader.
 
 <!-- /guide -->
 
@@ -64,9 +64,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **71 literary and screen collections** contain **244 sheets** with 1,594 named regions and zones. Explore the 92 geographical sheets below, the [58 timelines](docs/chronology.md), or the [27 genealogies and 67 analytical diagrams](docs/representations.md).
+The **72 literary and screen collections** contain **245 sheets** with 1,599 named regions and zones. Explore the 92 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 67 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **329 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 731 local records, including 402 geographical selections, 300 timeline selections, 27 genealogy guides and 2 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **330 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 732 local records, including 402 geographical selections, 300 timeline selections, 28 genealogy guides and 2 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -173,7 +173,7 @@ The geographic table counts each book, season, part or overview once per map. A 
 <!-- guide companions -->
 
 - **Analytical diagrams** use 15 [visual forms](docs/representations.md#analytical-diagrams) in Folio, Obsidian and Ink. Compare the sound of clocks in *Mrs Dalloway*, the order of witnesses in *Dracula* or the terms of an offer in *The Iliad*.
-- **Genealogies** contain 1136 cards and 630 named forms. Use **People & entities** to trace kinship, adoption, hosts, composites and alternate worlds. A shared name alone cannot establish an identity.
+- **Genealogies** contain 1152 cards and 635 named forms. Use **People & entities** to trace kinship, adoption, hosts, composites and alternate worlds. A shared name alone cannot establish an identity.
 - **Timelines** contain 2,524 events and 641 links. Open **Event index** to find a scene. On narrative plots, switch between **Reading order** and **Story order**. Select **Links** to trace journeys through time, causation and alternate outcomes.
 
 <!-- /guide -->
