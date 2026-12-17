@@ -1,0 +1,272 @@
+{
+  "chart": "genealogy",
+  "note": "The two sons in the middle face each other across the gap between households. Each son went into the forest. Only Daiyan stands at the gate with Ziji when Shao Pan opens it. The gate is imagined.",
+  "sources": [
+    "https://www.fantasybookcafe.com/wp-content/uploads/2013/02/river-of-stars-chapter1-excerpt.pdf",
+    "https://brightweavings.com/hsriver/"
+  ],
+  "cartouche": [700, 54],
+  "subtitle": "The inn and the gate in Chunyu",
+  "houses": [
+    { "id": "ren", "name": "Ren", "color": "#326764" },
+    { "id": "shao", "name": "Shao", "color": "#914734" }
+  ],
+  "bands": [
+    {
+      "id": "ren",
+      "label": "The Ren family · Shengdu",
+      "kind": "house",
+      "left": 32,
+      "right": 685,
+      "top": 94,
+      "bottom": 635,
+      "tint": "#326764"
+    },
+    {
+      "id": "shao",
+      "label": "The Shao family · Chunyu",
+      "kind": "house",
+      "left": 715,
+      "right": 1368,
+      "top": 94,
+      "bottom": 635,
+      "tint": "#914734"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "yuan",
+      "name": "Ren Yuan",
+      "epithet": "Clerk in Shengdu",
+      "house": "ren",
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "w": 216,
+      "h": 70,
+      "locator": "I · Roc PDF 17–20 and VIII · the letter at the inn",
+      "refs": [0, 1],
+      "note": "Wang asks Ren Yuan for his younger son as a guard. Later, still grateful to Daiyan, Wang suggests an inn where his father might reach him.",
+      "at": [358.5, 278],
+      "generation": 0
+    },
+    {
+      "id": "tzu",
+      "name": "Ren Tzu",
+      "epithet": "Elder son",
+      "house": "ren",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "w": 216,
+      "h": 70,
+      "locator": "I · Roc PDF 6–8 and VIII · news from home",
+      "refs": [0, 1],
+      "note": "Daiyan hides his bow from his elder brother. Their father’s letter says Wang helped that brother obtain a guard’s post.",
+      "at": [204.5, 533],
+      "generation": 1
+    },
+    {
+      "id": "daiyan",
+      "name": "Ren Daiyan",
+      "epithet": "Younger son",
+      "house": "ren",
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "w": 216,
+      "h": 70,
+      "locator": "I · Roc PDF 29 and VIII · after the signature",
+      "refs": [0, 1],
+      "note": "Daiyan looks back towards his parents before entering the forest. He has hoped his father thinks him dead. At the inn it hurts to read how carefully Ren Yuan withholds judgment.",
+      "at": [512.5, 533],
+      "generation": 1
+    },
+    {
+      "id": "watchman",
+      "name": "Bian’s father",
+      "epithet": "Teacher, then watchman",
+      "house": "shao",
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "w": 184,
+      "h": 70,
+      "locator": "VIII · Bian on the mine",
+      "refs": [1],
+      "note": "Bian says soldiers branded her father and he lost his teaching post when her brother fled. He now keeps watch at a mine.",
+      "at": [1041.5, 278],
+      "generation": 0
+    },
+    {
+      "id": "missing",
+      "name": "Absent brother",
+      "epithet": "Fled forced labour",
+      "house": "shao",
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "w": 184,
+      "h": 70,
+      "locator": "VIII · the demand for labour",
+      "refs": [1],
+      "note": "Bian describes how her brother resisted the men who came to claim him and fled to the forest. Daiyan doubts that he knows this man.",
+      "at": [833.5, 533],
+      "generation": 1
+    },
+    {
+      "id": "bian",
+      "name": "Shao Bian",
+      "epithet": "Pan’s elder sister",
+      "house": "shao",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "w": 184,
+      "h": 70,
+      "locator": "VIII · the room and the street",
+      "refs": [1],
+      "note": "Bian leads the fugitives inside and deals with the soldiers. Her account of her late mother’s family leaves their supposed origins in Sardia uncertain.",
+      "at": [1041.5, 533],
+      "generation": 1
+    },
+    {
+      "id": "pan",
+      "name": "Shao Pan",
+      "epithet": "Opens the gate",
+      "house": "shao",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "w": 184,
+      "h": 70,
+      "locator": "VIII · after the soldiers leave",
+      "refs": [1],
+      "note": "Pan hears a threat when Bian tells the soldiers how to treat him if they find him. Ziji thinks she has given them an excuse for Pan being out. Her intention remains open.",
+      "at": [1249.5, 533],
+      "generation": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "yuan",
+      "to": "tzu",
+      "kind": "parent",
+      "note": "I · Roc PDF 6–8, 17–21. VIII · Ren Yuan’s letter updates the younger son on his brother’s life at home."
+    },
+    {
+      "from": "yuan",
+      "to": "daiyan",
+      "kind": "parent",
+      "note": "I · Roc PDF 6–8, 17–21. VIII · Ren Yuan’s letter updates the younger son on his brother’s life at home."
+    },
+    {
+      "from": "watchman",
+      "to": "missing",
+      "kind": "parent",
+      "note": "VIII · Pan and Bian at home. The siblings explain their father’s absence and their brother’s flight."
+    },
+    {
+      "from": "watchman",
+      "to": "bian",
+      "kind": "parent",
+      "note": "VIII · Pan and Bian at home. The siblings explain their father’s absence and their brother’s flight."
+    },
+    {
+      "from": "watchman",
+      "to": "pan",
+      "kind": "parent",
+      "note": "VIII · Pan and Bian at home. The siblings explain their father’s absence and their brother’s flight."
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "At the inn",
+      "locator": "VIII · the letter at the inn",
+      "refs": [1],
+      "note": "Daiyan knows his father’s hand. The letter withholds judgment.",
+      "marks": [
+        { "text": "A father writes to his son", "at": [358.5, 166], "size": 38, "italic": false },
+        { "text": "The innkeeper delivers the letter", "at": [358.5, 208], "size": 18, "italic": true },
+        { "text": "One son stays with Ren Yuan.", "at": [358.5, 602], "size": 19, "italic": true },
+        { "text": "Daiyan knows his father’s hand.", "at": [260, 742], "size": 20, "italic": false },
+        { "text": "The letter withholds judgment.", "at": [260, 775], "size": 20, "italic": false }
+      ]
+    },
+    {
+      "name": "At the house",
+      "locator": "VIII · Bian and the mine",
+      "refs": [1],
+      "note": "Bian’s brother fled into the woods. His father lost his teaching post.",
+      "marks": [
+        { "text": "A father bears the penalty", "at": [1041.5, 166], "size": 38, "italic": false },
+        { "text": "Bian tells the story", "at": [1041.5, 208], "size": 18, "italic": true },
+        { "text": "Pan and Bian hide two men.", "at": [1041.5, 602], "size": 19, "italic": true },
+        { "text": "Bian’s brother fled into the woods.", "at": [1140, 742], "size": 20, "italic": false },
+        { "text": "His father lost his teaching post.", "at": [1140, 775], "size": 20, "italic": false }
+      ]
+    },
+    {
+      "name": "Pan at the gate",
+      "locator": "VIII · Pan offers shelter",
+      "refs": [1],
+      "note": "Pan takes Daiyan and Ziji into the yard. The fence, gate and figures are a sketch of that meeting.",
+      "marks": [
+        { "path": "M666 751L650 751L650 808L666 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M647 755L631 755L631 808L647 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M628 759L612 759L612 808L628 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M609 751L593 751L593 808L609 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M590 755L574 755L574 808L590 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M571 759L555 759L555 808L571 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M552 751L536 751L536 808L552 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M533 755L517 755L517 808L533 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M668 769L510 769L510 779L668 779Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M674 688L662 688L662 808L674 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M674 688L662 688L668 674Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M734 751L750 751L750 808L734 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M753 755L769 755L769 808L753 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M772 759L788 759L788 808L772 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M791 751L807 751L807 808L791 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M810 755L826 755L826 808L810 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M829 759L845 759L845 808L829 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M848 751L864 751L864 808L848 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M867 755L883 755L883 808L867 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M732 769L890 769L890 779L732 779Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M726 688L738 688L738 808L726 808Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        { "path": "M726 688L738 688L732 674Z", "fill": "card", "stroke": "pen", "weight": 1.3 },
+        {
+          "path": "M631.9 756.8L627.4 753L628.7 746.6L635.1 746.6L636.4 753L631.9 756.8L630.6 763.2L621.7 765.8L617.8 774.1L621.7 765.8L626.2 764.5L626.8 782.4L625.5 792L616.6 805.4L625.5 792L630 782.4L637.7 790.7L640.9 808L637.7 790.7L633.2 782.4L635.1 764.5L638.3 765.1L644.7 771.5L638.3 765.1L630.6 763.2",
+          "stroke": "pen",
+          "weight": 7.04
+        },
+        {
+          "path": "M580.9 756.8L576.4 753L577.7 746.6L584.1 746.6L585.4 753L580.9 756.8L579.6 763.2L570.7 765.8L566.8 774.1L570.7 765.8L575.2 764.5L575.8 782.4L574.5 792L565.6 805.4L574.5 792L579 782.4L586.7 790.7L589.9 808L586.7 790.7L582.2 782.4L584.1 764.5L587.3 765.1L593.7 771.5L587.3 765.1L579.6 763.2",
+          "stroke": "pen",
+          "weight": 7.04
+        },
+        {
+          "path": "M711.8 773.4L714.8 770.8L713.9 766.5L709.6 766.5L708.8 770.8L711.8 773.4L712 777.8L717.2 780.4L715.9 786.4L717.2 780.4L715 778.6L714.2 790.7L713.7 797.2L714.6 808L713.7 797.2L712 790.7L709.8 797.2L708.5 808L709.8 797.2L709.8 790.7L709 778.6L703.8 774.7L697.3 772.6L703.8 774.7L712 777.8",
+          "stroke": "pen",
+          "weight": 4.752000000000001
+        },
+        { "path": "M485 808L915 808", "stroke": "pen", "weight": 2 },
+        { "text": "At the gate, one absent son asks about the other.", "at": [700, 870], "size": 26, "italic": true },
+        { "text": "Chapter VIII   ·   Chunyu", "at": [700, 902], "size": 16, "italic": false }
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "at": [54, 254],
+      "width": 174,
+      "title": "A possible address",
+      "text": "Wang owes Daiyan his life. He suggests an inn where the young man might be found. VIII · the letter."
+    },
+    {
+      "at": [1160, 254],
+      "width": 182,
+      "title": "A public punishment",
+      "text": "Soldiers brand the father’s forehead in the town square. VIII · Bian at the window."
+    }
+  ]
+}

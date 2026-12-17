@@ -1,0 +1,66 @@
+{
+  "title": "River of Stars",
+  "limits": "The illustration stops where Daiyan leaves the road. The eastern village is the party’s destination. The text never brings him there.",
+  "sources": ["https://www.fantasybookcafe.com/wp-content/uploads/2013/02/river-of-stars-chapter1-excerpt.pdf"],
+  "routes": [
+    {
+      "name": "Ren Daiyan",
+      "major": true,
+      "refs": [0],
+      "stops": ["Shengdu", "A bend", "Five riders", "Two swords", "Into the forest"],
+      "visits": [
+        {
+          "id": "east/village",
+          "place": "Shengdu",
+          "label": "Wang’s request",
+          "locator": "I · Roc PDF 17–21",
+          "refs": [0],
+          "note": "Wang asks Ren Yuan for his younger son. After midday Daiyan sets out with the party sent to investigate a death at Guan Family Village."
+        },
+        {
+          "id": "east/bend",
+          "place": "A bend",
+          "label": "The road closes",
+          "locator": "I · Roc PDF 21–23",
+          "refs": [0],
+          "note": "Cliff to the north, forest to the south. The river lies out of sight. Ahead are the Twelve Peaks, eleven by Daiyan’s count. As the path turns, four outlaws step out of the trees.",
+          "links": [
+            { "label": "The birds fall silent", "hash": "#river-of-stars-timeline?event=quiet" }
+          ]
+        },
+        {
+          "id": "east/riders",
+          "place": "Five riders",
+          "label": "Between two groups",
+          "locator": "I · Roc PDF 23–25, 27",
+          "refs": [0],
+          "note": "Wang and his four guards halt. Daiyan looks back and sees three men behind. He shoots the four ahead before he turns. His arrows kill two more men and wound a third.",
+          "links": [
+            { "label": "The seventh death", "hash": "#river-of-stars?item=seventh" },
+            { "label": "The sixth shot", "hash": "#river-of-stars-timeline?event=sixth" }
+          ]
+        },
+        {
+          "id": "east/front",
+          "place": "Two swords",
+          "label": "Back for the arrows",
+          "locator": "I · Roc PDF 28",
+          "refs": [0],
+          "note": "Daiyan recovers his arrows from the men behind the party, then from the four who blocked the way. He takes two swords from one of them."
+        },
+        {
+          "id": "east/wood",
+          "place": "Into the forest",
+          "label": "One look west",
+          "locator": "I · Roc PDF 29",
+          "refs": [0],
+          "note": "Daiyan looks back towards home. He walks into the woods where the first four appeared. The inquiry in Guan Family Village goes on without him.",
+          "links": [
+            { "label": "Birdsong returns", "hash": "#river-of-stars-timeline?event=return" }
+          ]
+        }
+      ],
+      "note": "I · Roc PDF 17–29. Ride east with Wang. At the bend seven men surround the five riders. Daiyan leaves the path on foot."
+    }
+  ]
+}

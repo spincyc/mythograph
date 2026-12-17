@@ -1,0 +1,230 @@
+{
+  "title": "Le Morte d’Arthur",
+  "sources": ["https://www.gutenberg.org/cache/epub/1252/pg1252.txt"],
+  "limits": "Books XIII and XVII. The coast is schematic throughout, including Salisbury. The monuments, scale and bends of the roads are choices of the illustrator. Each ship shows a moment in the story.",
+  "routes": [
+    {
+      "name": "Launcelot",
+      "time": "XIII.8 – XVII.17",
+      "tint": "#006468",
+      "note": "From Vagon the tale eventually brings Launcelot to the drifting ship. After his own visit to Carbonek he rides back by two abbeys.",
+      "major": true,
+      "refs": [0],
+      "stops": [
+        "Camelot", "Vagon", "Mortoise", "The forest cross", "Carbonek", "White abbey", "Abbey of the shield",
+        "Camelot"
+      ],
+      "visits": [
+        {
+          "id": "father/riding",
+          "place": "Camelot",
+          "label": "A company of 150",
+          "locator": "Volume II · XIII.8 · L8541–8560",
+          "refs": [0],
+          "note": "Arthur has the questers counted. The fellowship waits for Launcelot and all ride through the streets."
+        },
+        {
+          "id": "father/parting",
+          "place": "Vagon",
+          "label": "The roads divide",
+          "locator": "Volume II · XIII.8 · L8556–8566",
+          "refs": [0],
+          "note": "Castle and host both bear the name Vagon. The next morning each knight chooses his own way.",
+          "links": [
+            { "label": "Five roads", "hash": "#malory-timeline?event=vagon" }
+          ]
+        },
+        {
+          "id": "father/writ",
+          "place": "Mortoise",
+          "label": "The written account",
+          "locator": "Volume II · XVII.13 · L11680–11702",
+          "refs": [0],
+          "note": "After a vision by the water of Mortoise, Launcelot boards a ship with neither sail nor oar. He reads the letter in the dead woman’s hand.",
+          "links": [
+            { "label": "What Percivale wrote", "hash": "#malory?item=letter" }
+          ]
+        },
+        {
+          "id": "father/cross",
+          "place": "The forest cross",
+          "label": "A horse for Galahad",
+          "locator": "Volume II · XVII.13–14 · L11709–11738, 11747–11764",
+          "refs": [0],
+          "note": "For half a year father and son share the ship. By a cross a knight brings a white horse. Galahad rides away into the forest.",
+          "links": [
+            { "label": "Their parting", "hash": "#malory-timeline?event=cross" }
+          ]
+        },
+        {
+          "id": "father/castle",
+          "place": "Carbonek",
+          "label": "The sea gate",
+          "locator": "Volume II · XVII.14–16 · L11764–11772, 11796–11804, 11855–11874",
+          "refs": [0],
+          "note": "At midnight the ship reaches a postern guarded by two lions. On waking on the twenty-fifth day Launcelot asks the castle’s name.",
+          "links": [
+            { "label": "Launcelot wakes", "hash": "#malory-timeline?event=sleep" }
+          ]
+        },
+        {
+          "id": "father/tomb",
+          "place": "White abbey",
+          "label": "Gold letters",
+          "locator": "Volume II · XVII.17 · L11933–11946",
+          "refs": [0],
+          "note": "He rides through many realms. The letters on a new tomb name Gawaine as the man who slew Bagdemagus."
+        },
+        {
+          "id": "father/shield",
+          "place": "Abbey of the shield",
+          "label": "His son’s adventure",
+          "locator": "Volume II · XVII.17 · L11946–11949",
+          "refs": [0],
+          "note": "For the next night he stays at the abbey where Galahad won the white shield with the red cross."
+        },
+        {
+          "id": "father/home",
+          "place": "Camelot",
+          "label": "Arthur asks for news",
+          "locator": "Volume II · XVII.17 · L11951–11959",
+          "refs": [0],
+          "note": "Launcelot tells of his own adventures. The letter and Galahad supply news of the other knights.",
+          "links": [
+            { "label": "His two sources", "hash": "#malory?item=first" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galahad, Percivale and Bors",
+      "time": "XIII.8 – XVII.21",
+      "tint": "#704084",
+      "note": "After travelling apart they meet again, ride to Carbonek and put to sea with the silver table.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Vagon", "Carbonek", "The strand", "Sarras"],
+      "visits": [
+        {
+          "id": "three/vagon",
+          "place": "Vagon",
+          "label": "Before they separate",
+          "locator": "Volume II · XIII.8 · L8541–8544, 8556–8566",
+          "refs": [0],
+          "note": "Vagon receives the questers before they part. The telling spends several books on their separate fortunes.",
+          "links": [
+            { "label": "The dispersal", "hash": "#malory-timeline?event=vagon" }
+          ]
+        },
+        {
+          "id": "three/castle",
+          "place": "Carbonek",
+          "label": "Three at the castle",
+          "locator": "Volume II · XVII.19 · L12027–12042",
+          "refs": [0],
+          "note": "Galahad and Percivale meet Bors riding alone. Reunited, the three ride to the castle. Pelles knows them.",
+          "links": [
+            { "label": "A different visit", "hash": "#malory-timeline?event=castle" }
+          ]
+        },
+        {
+          "id": "three/table",
+          "place": "The strand",
+          "label": "Three days’ ride",
+          "locator": "Volume II · XVII.21 · L12174–12182",
+          "refs": [0],
+          "note": "They come to the shore and board a ship. There they find the table they left with the Maimed King.",
+          "links": [
+            { "label": "The silver table", "hash": "#malory-timeline?event=table" }
+          ]
+        },
+        {
+          "id": "three/city",
+          "place": "Sarras",
+          "label": "A promise kept",
+          "locator": "Volume II · XVII.21 · L12198–12217",
+          "refs": [0],
+          "note": "They recognize the ship bearing Percivale’s sister and bury her in the palace.",
+          "links": [
+            { "label": "The landing", "hash": "#malory-timeline?event=sarras" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bors",
+      "time": "XVII.23",
+      "tint": "#a33327",
+      "note": "He leaves two companions buried at Sarras and comes back by ship and on horseback.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Sarras", "Logris", "Camelot"],
+      "visits": [
+        {
+          "id": "bors/sarras",
+          "place": "Sarras",
+          "label": "Two companions buried",
+          "locator": "Volume II · XVII.23 · L12290–12304",
+          "refs": [0],
+          "note": "Bors has Percivale buried beside his sister and Galahad before he goes to sea.",
+          "links": [
+            { "label": "At the hermitage", "hash": "#malory-timeline?event=burial" }
+          ]
+        },
+        {
+          "id": "bors/logris",
+          "place": "Logris",
+          "label": "Back in the realm",
+          "locator": "Volume II · XVII.23 · L12301–12305",
+          "refs": [0],
+          "note": "The ship brings him to Logris. No particular port is named. He rides on to Camelot."
+        },
+        {
+          "id": "bors/home",
+          "place": "Camelot",
+          "label": "The clerks arrive",
+          "locator": "Volume II · XVII.23 · L12305–12313",
+          "refs": [0],
+          "note": "The court had thought Bors dead. Arthur calls the clerks after they eat.",
+          "links": [
+            { "label": "Both accounts", "hash": "#malory?item=clerks" },
+            { "label": "The greeting follows", "hash": "#malory-timeline?event=greeting" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The books",
+      "time": "XVII.23",
+      "tint": "#89591f",
+      "note": "The books have a destination. No one is named as their bearer.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Camelot", "Salisbury"],
+      "visits": [
+        {
+          "id": "books/court",
+          "place": "Camelot",
+          "label": "Two voices",
+          "locator": "Volume II · XVII.23 · L12304–12313",
+          "refs": [0],
+          "note": "Bors and Launcelot speak in turn. Their accounts go into great books.",
+          "links": [
+            { "label": "At the second return", "hash": "#malory?item=clerks" }
+          ]
+        },
+        {
+          "id": "books/almeries",
+          "place": "Salisbury",
+          "label": "The cupboards",
+          "locator": "Volume II · XVII.23 · L12312–12313",
+          "refs": [0],
+          "note": "The books rest in cupboards at Salisbury. The text gives no journey for either knight to this place.",
+          "links": [
+            { "label": "Where the books rest", "hash": "#malory?item=salisbury" }
+          ]
+        }
+      ]
+    }
+  ]
+}

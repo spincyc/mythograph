@@ -1,0 +1,294 @@
+{
+  "chart": "genealogy",
+  "note": "Read down from Pelles to Galahad, then follow the charge to Bors. Across from them, Percivale’s letter travels in his dead sister’s hand. Solid cards mark the two speakers before the clerks and the writer of the letter. Follow each line marked “Sends word” to Bors.",
+  "sources": ["https://www.gutenberg.org/cache/epub/1252/pg1252.txt"],
+  "cartouche": [700, 52],
+  "nodes": [
+    {
+      "id": "pelles",
+      "name": "King Pelles",
+      "epithet": "At Carbonek",
+      "house": "pelles",
+      "w": 220,
+      "h": 80,
+      "size": 18,
+      "solid": false,
+      "major": false,
+      "locator": "Volume II · XIII.4, XVII.19 · L8302–8311, 12038–12042",
+      "refs": [0],
+      "note": "On taking his seat beside Launcelot, Galahad sends word to his grandfather. Pelles knows the three when they enter Carbonek.",
+      "at": [190, 202],
+      "generation": 0
+    },
+    {
+      "id": "pellinore",
+      "name": "King Pellinore",
+      "epithet": "Named aboard ship",
+      "house": "pellinore",
+      "w": 220,
+      "h": 80,
+      "size": 18,
+      "solid": false,
+      "major": false,
+      "locator": "Volume II · XVII.2, XIX.11 · L11087–11095, 14784–14790",
+      "refs": [0],
+      "note": "The damsel names her father when she declares herself to Percivale. The later roll of knights includes Percivale among Pellinore’s sons.",
+      "at": [1040, 202],
+      "generation": 0
+    },
+    {
+      "id": "elaine",
+      "name": "Elaine",
+      "epithet": "At Corbin",
+      "house": "pelles",
+      "w": 220,
+      "h": 80,
+      "size": 18,
+      "solid": false,
+      "major": false,
+      "locator": "Volume II · XI.3, XII.3 · L6750–6755, 7572–7576",
+      "refs": [0],
+      "note": "She tells Launcelot her father’s name. The account of Launcelot’s wandering later identifies her as Galahad’s mother.",
+      "at": [190, 424],
+      "generation": 1
+    },
+    {
+      "id": "launcelot",
+      "name": "Launcelot",
+      "epithet": "The father at court",
+      "house": "pelles",
+      "w": 220,
+      "h": 80,
+      "size": 18,
+      "solid": true,
+      "major": true,
+      "locator": "Volume II · XVII.13, 23 · L11709–11721, 12312–12325",
+      "refs": [0],
+      "note": "He receives his son’s stories in person on the ship. His last greeting comes through Bors, whom he embraces as his cousin.",
+      "at": [530, 424],
+      "generation": 1
+    },
+    {
+      "id": "percivale",
+      "name": "Percivale",
+      "epithet": "Writes the letter",
+      "house": "pellinore",
+      "w": 220,
+      "h": 80,
+      "size": 18,
+      "solid": true,
+      "major": true,
+      "locator": "Volume II · XVII.11, 23 · L11614–11632, 12314–12316",
+      "refs": [0],
+      "note": "He grants his sister’s request and writes of her deeds. Bors brings Launcelot greetings from Percivale as well as from Galahad.",
+      "at": [870, 424],
+      "generation": 1
+    },
+    {
+      "id": "sister",
+      "name": "Percivale’s sister",
+      "epithet": "Carries the letter",
+      "house": "pellinore",
+      "w": 220,
+      "h": 80,
+      "size": 18,
+      "solid": false,
+      "major": false,
+      "locator": "Volume II · XVII.2, 11 · L11087–11095, 11614–11632",
+      "refs": [0],
+      "note": "She names her father and her brother. She asks Percivale to commit her body to the sea, and he puts a letter in her right hand.",
+      "at": [1210, 424],
+      "generation": 1
+    },
+    {
+      "id": "galahad",
+      "name": "Galahad",
+      "epithet": "A dying request",
+      "house": "pelles",
+      "w": 220,
+      "h": 80,
+      "size": 18,
+      "solid": false,
+      "major": false,
+      "locator": "Volume II · XII.3, XVII.22 · L7572–7576, 12270–12277",
+      "refs": [0],
+      "note": "The son of Elaine and Launcelot asks Bors to greet his father and remind him how unstable the world is.",
+      "at": [360, 686],
+      "generation": 2
+    },
+    {
+      "id": "bors",
+      "name": "Bors",
+      "epithet": "Two greetings",
+      "house": "messenger",
+      "w": 220,
+      "h": 80,
+      "size": 18,
+      "solid": true,
+      "major": true,
+      "locator": "Volume II · XVII.23 · L12313–12325",
+      "refs": [0],
+      "note": "Bors names both men in his greeting to Launcelot. He has buried them in Sarras with his own hands.",
+      "at": [700, 686],
+      "generation": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": "pelles",
+      "to": "elaine",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Volume II · XI.3 · L6750–6751 · Elaine names Pelles as her father."
+    },
+    {
+      "from": "elaine",
+      "to": "galahad",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Volume II · XII.3 · L7572–7576 · The narrator identifies Elaine at Corbin."
+    },
+    {
+      "from": "launcelot",
+      "to": "galahad",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Volume II · XII.3, XVII.13 · L7572–7576, 11709–11715 · Galahad recognizes his father and asks for a blessing."
+    },
+    {
+      "from": "pellinore",
+      "to": "percivale",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Volume II · XIX.11 · L14784–14790 · The list includes Percivale."
+    },
+    {
+      "from": "pellinore",
+      "to": "sister",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Volume II · XVII.2 · L11087–11095 · The damsel gives her lineage."
+    },
+    {
+      "from": "percivale",
+      "to": "sister",
+      "kind": "kin",
+      "label": "Brother",
+      "pinLabel": true,
+      "note": "Volume II · XVII.11 · L11614–11620 · She addresses her brother as she lies dying."
+    },
+    {
+      "from": "launcelot",
+      "to": "bors",
+      "kind": "kin",
+      "label": "Cousin",
+      "pinLabel": true,
+      "note": "Volume II · XVII.23 · L12322–12325 · Launcelot greets Bors as cousin."
+    },
+    {
+      "from": "galahad",
+      "to": "bors",
+      "kind": "bond",
+      "label": "Sends word",
+      "pinLabel": true,
+      "note": "Volume II · XVII.22 · L12270–12277 · Galahad asks Bors to salute Launcelot.",
+      "dotted": true
+    },
+    {
+      "from": "percivale",
+      "to": "bors",
+      "kind": "bond",
+      "label": "Sends word",
+      "pinLabel": true,
+      "note": "Volume II · XVII.23 · L12314–12316 · Bors reports Percivale’s greeting. The request itself is never staged here.",
+      "dotted": true
+    }
+  ],
+  "unions": [],
+  "vignettes": [
+    {
+      "name": "The absent knights",
+      "locator": "Volume II · XVII.22–23 · L12270–12277, 12314–12318",
+      "refs": [0],
+      "note": "The dying Galahad speaks for himself. Percivale’s greeting reaches us in Bors’s report.",
+      "marks": [
+        { "at": [608, 179], "text": "Two greetings from Sarras", "size": 32, "italic": false },
+        { "at": [608, 222], "text": "Galahad speaks. Bors remembers both men.", "size": 21, "italic": true },
+        {
+          "path": "M423 166 L419 167 L413 167 L407 168 L399 169 L391 170 L383 171 L376 171 L369 171 L362 171 L355 170 L347 170 L340 169 L333 168 L327 167 L322 166 L315 162 L310 158 L307 153 L307 148 L310 143 L315 138 L321 134 L327 132 L334 134 L340 139 L344 144 L342 150 L337 154 L332 152 L327 149",
+          "stroke": "trim",
+          "weight": 1.8
+        },
+        {
+          "path": "M793 166 L797 167 L803 167 L809 168 L817 169 L825 170 L833 171 L840 171 L847 171 L854 171 L861 170 L869 170 L876 169 L883 168 L889 167 L894 166 L901 162 L906 158 L909 153 L909 148 L906 143 L901 138 L895 134 L889 132 L882 134 L876 139 L872 144 L874 150 L879 154 L884 152 L889 149",
+          "stroke": "trim",
+          "weight": 1.8
+        }
+      ]
+    },
+    {
+      "name": "The sister’s barge",
+      "locator": "Volume II · XVII.11, 13 · L11628–11632, 11688–11699",
+      "refs": [0],
+      "note": "The letter reaches Launcelot before Bors does. The folded leaf above the barge stands for the writing in her hand.",
+      "marks": [
+        {
+          "path": "M978 678 L998 685 L1198 685 L1223 670 L1203 710 L1178 722 L1008 722 L988 705 L978 678",
+          "stroke": "pen",
+          "weight": 1.8,
+          "fill": "pen"
+        },
+        { "path": "M1032 683 L1056 647 L1122 639 L1166 683", "stroke": "pen", "weight": 1.8, "fill": "pen" },
+        {
+          "path": "M1064 671 L1064 601 L1116 601 L1136 621 L1136 671 L1064 671",
+          "stroke": "trim",
+          "weight": 1.8,
+          "fill": "paper"
+        },
+        { "path": "M1116 601 L1116 621 L1136 621", "stroke": "trim", "weight": 1.8 },
+        { "path": "M1076 627 L1122 627", "stroke": "trim", "weight": 1.8 },
+        { "path": "M1076 636 L1117 636", "stroke": "trim", "weight": 1.8 },
+        { "path": "M1076 645 L1122 645", "stroke": "trim", "weight": 1.8 },
+        { "path": "M1076 654 L1117 654", "stroke": "trim", "weight": 1.8 },
+        {
+          "path": "M952 731 L956 732 L960 733 L964 734 L968 734 L972 734 L976 733 L980 732 L984 730 L988 729 L992 728 L996 728 L1000 728 L1004 729 L1008 730 L1012 731 L1016 732 L1020 733 L1024 734 L1028 734 L1032 734 L1036 733 L1040 732 L1044 731 L1048 729 L1052 728 L1056 728 L1060 728 L1064 729 L1068 730 L1072 731 L1076 732 L1080 733 L1084 734 L1088 734 L1092 734 L1096 733 L1100 732 L1104 731 L1108 729 L1112 729 L1116 728 L1120 728 L1124 729 L1128 730 L1132 731 L1136 732 L1140 733 L1144 734 L1148 734 L1152 734 L1156 733 L1160 732 L1164 731 L1168 730 L1172 729 L1176 728 L1180 728 L1184 729 L1188 729 L1192 731 L1196 732 L1200 733 L1204 734 L1208 734 L1212 734 L1216 733 L1220 732 L1224 731 L1228 730 L1232 729 L1236 728 L1240 728 L1244 728 L1248 729",
+          "stroke": "trim",
+          "weight": 1.8
+        },
+        {
+          "path": "M952 741 L956 742 L960 743 L964 744 L968 744 L972 744 L976 743 L980 742 L984 740 L988 739 L992 738 L996 738 L1000 738 L1004 739 L1008 740 L1012 741 L1016 742 L1020 743 L1024 744 L1028 744 L1032 744 L1036 743 L1040 742 L1044 741 L1048 739 L1052 738 L1056 738 L1060 738 L1064 739 L1068 740 L1072 741 L1076 742 L1080 743 L1084 744 L1088 744 L1092 744 L1096 743 L1100 742 L1104 741 L1108 739 L1112 739 L1116 738 L1120 738 L1124 739 L1128 740 L1132 741 L1136 742 L1140 743 L1144 744 L1148 744 L1152 744 L1156 743 L1160 742 L1164 741 L1168 740 L1172 739 L1176 738 L1180 738 L1184 739 L1188 739 L1192 741 L1196 742 L1200 743 L1204 744 L1208 744 L1212 744 L1216 743 L1220 742 L1224 741 L1228 740 L1232 739 L1236 738 L1240 738 L1244 738 L1248 739",
+          "stroke": "trim",
+          "weight": 1.8
+        },
+        {
+          "path": "M952 751 L956 752 L960 753 L964 754 L968 754 L972 754 L976 753 L980 752 L984 750 L988 749 L992 748 L996 748 L1000 748 L1004 749 L1008 750 L1012 751 L1016 752 L1020 753 L1024 754 L1028 754 L1032 754 L1036 753 L1040 752 L1044 751 L1048 749 L1052 748 L1056 748 L1060 748 L1064 749 L1068 750 L1072 751 L1076 752 L1080 753 L1084 754 L1088 754 L1092 754 L1096 753 L1100 752 L1104 751 L1108 749 L1112 749 L1116 748 L1120 748 L1124 749 L1128 750 L1132 751 L1136 752 L1140 753 L1144 754 L1148 754 L1152 754 L1156 753 L1160 752 L1164 751 L1168 750 L1172 749 L1176 748 L1180 748 L1184 749 L1188 749 L1192 751 L1196 752 L1200 753 L1204 754 L1208 754 L1212 754 L1216 753 L1220 752 L1224 751 L1228 750 L1232 749 L1236 748 L1240 748 L1244 748 L1248 749",
+          "stroke": "trim",
+          "weight": 1.8
+        },
+        { "at": [1100, 787], "text": "The letter goes first.", "size": 25, "italic": true }
+      ]
+    },
+    {
+      "name": "Bors at Camelot",
+      "locator": "Volume II · XVII.23 · L12301–12325",
+      "refs": [0],
+      "note": "After giving his account for the books, Bors salutes his cousin on behalf of two dead men.",
+      "marks": [
+        { "at": [700, 821], "text": "Bors brings both greetings to Launcelot.", "size": 25, "italic": true }
+      ]
+    }
+  ],
+  "houses": [
+    { "id": "pelles", "name": "Galahad’s family", "color": "#106266" },
+    { "id": "pellinore", "name": "Percivale’s family", "color": "#494b88" },
+    { "id": "messenger", "name": "The messenger", "color": "#99382a" }
+  ],
+  "bands": [
+    { "id": "greetings", "label": "The messages", "left": 36, "right": 1364, "top": 582, "bottom": 856 }
+  ]
+}

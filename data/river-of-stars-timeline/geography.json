@@ -1,0 +1,302 @@
+{
+  "chart": "timeline",
+  "note": "Read down at page 23, then at page 29. Only one sound begins again. On pages 26 and 27 the narrator leaves the road to explain the count of seven.",
+  "sources": ["https://www.fantasybookcafe.com/wp-content/uploads/2013/02/river-of-stars-chapter1-excerpt.pdf"],
+  "archetype": "chronicle",
+  "cartouche": [700, 42],
+  "calendar": "Chapter I · Roc PDF pages",
+  "chronology": {
+    "basis": "The page numbers include the title page of the Roc sample. The birds go quiet when four men block the way. They sing again just before Daiyan takes to the woods.",
+    "uncertainty": "Daiyan wonders why the gibbons cry out. No tiger appears. Pages 26 and 27 bring in Wang’s later writing while the fighters are still on the road in the story.",
+    "travel": "Follow the sixth shot down to Wang’s memoir. The man who falls is still alive when Daiyan turns to the last runner.",
+    "refs": [0]
+  },
+  "scale": {
+    "unit": "page",
+    "xLeft": 158,
+    "xRight": 1360,
+    "segments": [
+      { "t0": 20.5, "t1": 29.5, "mode": "linear" }
+    ]
+  },
+  "axis": {
+    "ticks": [
+      { "t": 21, "label": "p. 21", "major": true },
+      { "t": 22, "label": "p. 22", "major": true },
+      { "t": 23, "label": "p. 23", "major": true },
+      { "t": 24, "label": "p. 24", "major": true },
+      { "t": 25, "label": "p. 25", "major": true },
+      { "t": 26, "label": "p. 26", "major": true },
+      { "t": 27, "label": "p. 27", "major": true },
+      { "t": 28, "label": "p. 28", "major": true },
+      { "t": 29, "label": "p. 29", "major": true }
+    ]
+  },
+  "tracks": [
+    { "id": "birds", "label": "Birdsong", "sublabel": "By the river", "tint": "#317368", "kind": "thread" },
+    { "id": "gibbons", "label": "Gibbons", "sublabel": "North slopes", "tint": "#8f5825", "kind": "thread" },
+    { "id": "road", "label": "On the road", "sublabel": "Daiyan", "tint": "#8e3836", "kind": "thread" },
+    { "id": "papers", "label": "On paper", "sublabel": "Wang Fuyin", "tint": "#405d83", "kind": "thread" }
+  ],
+  "events": [
+    {
+      "track": "birds",
+      "t": 21,
+      "id": "change",
+      "name": "Different birds",
+      "date": "Unseen water",
+      "kind": "milestone",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 21",
+      "refs": [0],
+      "note": "A change in birdsong gives the riders a clue to the river beyond the forest."
+    },
+    {
+      "track": "birds",
+      "t": 23,
+      "id": "quiet",
+      "name": "Birds fall silent",
+      "date": "Four men ahead",
+      "kind": "milestone",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 23",
+      "refs": [0],
+      "note": "As the four step out, Daiyan can still hear the gibbons."
+    },
+    {
+      "track": "birds",
+      "t": 29,
+      "id": "return",
+      "name": "Birdsong returns",
+      "date": "A last look",
+      "kind": "milestone",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 29",
+      "refs": [0],
+      "note": "Daiyan hears the birds again as he prepares to enter the forest."
+    },
+    {
+      "track": "gibbons",
+      "t": 21,
+      "id": "slopes",
+      "name": "Cries above",
+      "date": "North of the path",
+      "kind": "milestone",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 21",
+      "refs": [0],
+      "note": "The party hears gibbons on the steep ground to the north."
+    },
+    {
+      "track": "gibbons",
+      "t": 23,
+      "id": "louder",
+      "name": "Louder?",
+      "date": "Daiyan listens",
+      "kind": "discovery",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 22–23",
+      "refs": [0],
+      "note": "A tiger can set off the gibbons. Daiyan thinks their cries grow louder, but the passage leaves the cause open."
+    },
+    {
+      "track": "gibbons",
+      "t": 25,
+      "id": "during",
+      "name": "Through the shots",
+      "date": "Only moments",
+      "kind": "milestone",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 25",
+      "refs": [0],
+      "note": "The cries continue as Daiyan turns from one group of attackers to the other."
+    },
+    {
+      "track": "gibbons",
+      "t": 29,
+      "id": "still",
+      "name": "Still calling",
+      "date": "No pause",
+      "kind": "milestone",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 29",
+      "refs": [0],
+      "note": "At the point where the birds begin again, the narrator makes clear that the gibbons have never stopped."
+    },
+    {
+      "track": "road",
+      "t": 21,
+      "id": "east",
+      "name": "East of Shengdu",
+      "date": "The party rides",
+      "kind": "milestone",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 21",
+      "refs": [0],
+      "note": "Wang and his guards take the eastern road."
+    },
+    {
+      "track": "road",
+      "t": 23,
+      "id": "four",
+      "name": "Four ahead",
+      "date": "From the woods",
+      "kind": "battle",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 23",
+      "refs": [0],
+      "note": "Four men stand across the path."
+    },
+    {
+      "track": "road",
+      "t": 24,
+      "id": "three",
+      "name": "Three behind",
+      "date": "A glance back",
+      "kind": "battle",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 24",
+      "refs": [0],
+      "note": "Three more men cut off retreat. Daiyan fires first at the four ahead."
+    },
+    {
+      "track": "road",
+      "t": 25,
+      "id": "sixth",
+      "name": "The sixth shot",
+      "date": "A thigh wound",
+      "kind": "battle",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 25, 27",
+      "refs": [0],
+      "note": "Daiyan wounds a man in the thigh with his sixth shot. The last man he shoots dies by the trees. Wang counts the wounded man as the seventh death. Another guard kills him where he lies."
+    },
+    {
+      "track": "road",
+      "t": 28,
+      "id": "arrows",
+      "name": "Arrows recovered",
+      "date": "Two swords",
+      "kind": "milestone",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 28",
+      "refs": [0],
+      "note": "After the digression the narration returns to Daiyan collecting his arrows. He takes a pair of swords."
+    },
+    {
+      "track": "road",
+      "t": 29,
+      "id": "woods",
+      "name": "Into the trees",
+      "date": "Back on foot",
+      "kind": "milestone",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 29",
+      "refs": [0],
+      "note": "Daiyan leaves by the point where the first four men came out."
+    },
+    {
+      "track": "papers",
+      "t": 26,
+      "id": "dispatch",
+      "name": "Official dispatch",
+      "date": "The village case",
+      "kind": "milestone",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 26",
+      "refs": [0],
+      "note": "The account of the ambush accompanies Wang’s report on the village murder."
+    },
+    {
+      "track": "papers",
+      "t": 27,
+      "id": "guard",
+      "name": "Another bowman",
+      "date": "In old age",
+      "kind": "revelation",
+      "books": ["River of Stars"],
+      "major": true,
+      "locator": "I · Roc PDF 26–27",
+      "refs": [0],
+      "note": "Wang Fuyin keeps copies of his early writing. The dispatch and the memoir he writes in old age both come from the same observer. Wang’s praise for the guard’s courage is ironic."
+    }
+  ],
+  "spans": [
+    {
+      "track": "birds",
+      "t0": 21,
+      "t1": 23,
+      "label": "Birdsong changes",
+      "note": "I · Roc PDF 21–23. The riders hear the river’s nearness in the birds.",
+      "books": ["River of Stars"],
+      "h": 24,
+      "tint": "#317368"
+    },
+    {
+      "track": "gibbons",
+      "t0": 21,
+      "t1": 29,
+      "label": "The gibbons call throughout",
+      "note": "I · Roc PDF 21–25, 29. The last paragraph confirms the cries continued.",
+      "books": ["River of Stars"],
+      "h": 24,
+      "tint": "#8f5825"
+    },
+    {
+      "track": "papers",
+      "t0": 26,
+      "t1": 27,
+      "label": "Wang’s record",
+      "note": "I · Roc PDF 26–27. The narrator turns to Wang’s later writing.",
+      "books": ["River of Stars"],
+      "h": 24,
+      "tint": "#405d83"
+    }
+  ],
+  "links": [
+    {
+      "from": "sixth",
+      "to": "guard",
+      "kind": "convergence",
+      "label": "The wounded man",
+      "books": ["River of Stars"],
+      "locator": "I · Roc PDF 25, 27",
+      "refs": [0],
+      "note": "Wang’s memoir resolves the fate of the man who falls with an arrow in his thigh. The guard acts on the road. The account comes later."
+    }
+  ],
+  "annotations": [
+    {
+      "at": [688, 210],
+      "width": 389,
+      "title": "One sound drops out",
+      "text": "Four men come out of the forest. The birds fall silent before the first arrow flies. On the last page the birds sing again. I · pp. 23, 25, 29."
+    },
+    {
+      "at": [940, 412],
+      "width": 224,
+      "title": "A warning?",
+      "text": "Gibbons sometimes announce a tiger. Daiyan hears a change in their cries but never learns its cause. I · pp. 22–23."
+    },
+    {
+      "at": [262, 792],
+      "width": 364,
+      "title": "A lifetime in two pages",
+      "text": "The narrator leaves Daiyan on the road and follows Wang into old age. A second bowman appears in the memoir to account for the seventh death. I · pp. 26–27."
+    }
+  ]
+}
