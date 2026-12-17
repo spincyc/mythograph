@@ -260,7 +260,7 @@ const AtlasBoard = ((S, registry, late) => {
     const rule = at += 18;
     at += 5;
     if (title && title !== name) widths.push(add(title, { size: 11.5, ls: 2, upper: true, width: 340 }, 19));
-    if (author) widths.push(add(author, { size: 15.5, italic: true }, 20));
+    if (author) widths.push(add(author, { size: 15.5, italic: true, width: 240 }, 20));
     if (line) widths.push(add(line, { size: 13, italic: true, ink: "muted", width: 340 }, 20));
     const w = Math.max(230, ...widths) + 48, h = at + 17, top = y - h / 2;
     return {

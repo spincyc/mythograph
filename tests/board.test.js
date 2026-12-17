@@ -164,3 +164,15 @@ test("every ink of a board reads as text on its paper, cards and washes in Folio
   const ink = Board.palette(w.styles.ink);
   assert.ok(Object.keys(Board.hues).every(n => ink.hue(n).line === "#161616" && (n === "ink" || ink.hue(n).ruling)));
 });
+
+test("the title plate wraps a full writing team without splitting the catalogue credit", () => {
+  const author = "Neal Stephenson, Greg Bear, Erik Bear, Joseph Brassey, E.D. deBirmingham, Cooper Moo and Mark Teppo";
+  const { title } = Board.layout([], { ...about, author });
+  const credit = title.texts.find(t => t.str === author);
+  assert.equal(credit.lines.length, 3);
+  assert.equal(credit.lines.join(" "), author);
+  for (const line of credit.lines) {
+    assert.ok(Board.measure(line, credit.size, credit) <= title.box[2] - 48);
+  }
+  assert.ok(credit.y + (credit.lines.length - 1) * credit.lead < title.texts.at(-1).y);
+});
