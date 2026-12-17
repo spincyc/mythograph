@@ -2,7 +2,7 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,062 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,120 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
 The reader’s **Links** view lets you inspect 1577 connections, including 257 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
@@ -125,7 +125,7 @@ The reader’s **Links** view lets you inspect 1577 connections, including 257 j
 | [Vālmīki’s Rāmāyaṇa](#ramayana) | warp · narrative | 1 book | 69 | 8 |
 | [Reamde and Fall](#reamde-and-fall) | chronicle | 2 books | 60 | 10 |
 | [River of Stars](#river-of-stars) | chronicle | 1 book | 107 | 16 |
-| [Robinson Crusoe](#robinson-crusoe) | chronicle | 1 book | 31 | 7 |
+| [Robinson Crusoe](#robinson-crusoe) | chronicle | 1 book | 89 | 7 |
 | [The Song of Roland](#roland) | chronicle | 1 book | 79 | 8 |
 | [The Sarantine Mosaic](#sarantine-mosaic) | chronicle | 2 books | 131 | 12 |
 | [Seveneves](#seveneves) | chronicle | 1 book | 78 | 11 |
@@ -1300,13 +1300,13 @@ The gibbons could warn of a tiger. None appears. The emperor hears what sounds l
 <a id="robinson-crusoe"></a>
 ## [Robinson Crusoe](../data/robinson-crusoe-timeline/geography.json)
 
-Each step follows a passage in Crusoe’s telling. The journal opens by repeating the landing in Chapter III. The two anniversary totals compare his count with arithmetic on the same dates.
+The spacing follows the telling, enlarging the uncertain sleep and Friday’s rescue work. The journal opens by repeating the landing in Chapter III. The two anniversary totals compare his count with arithmetic on the same dates.
 
-The September sailings are eight years apart (225–237, 1350–1355). The voyage begun in 1694 takes Crusoe back to the island for a separate visit (10143–10173).
+The September departures are eight years apart (225–237, 1350–1355). The bower connects two journeys (3795–3805, 4840–4856). After Friday’s rescue work, the ship’s recovery and the road via Pamplona, a voyage begun in 1694 brings Crusoe back (10143–10173).
 
 Crusoe neglects Sunday marks and offers two lengths of sleep. He dates Friday’s rescue by weekday alone. Neither his later trust in his years nor the date he attributes to the ship can restore that weekday.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/521/pg521.txt>)
+[Source 1](<https://www.gutenberg.org/cache/epub/521/pg521.txt>) · [Source 2](<Daniel Defoe, Robinson Crusoe (1719), Gutenberg 521 · I–II, lines 96–121, 225–237, 430–443, 541–615, 733–763 and 835–865 · Hull, Guinea and the escape from Sallee.>) · [Source 3](<Daniel Defoe, Robinson Crusoe (1719), Gutenberg 521 · III–IV, lines 1057–1128, 1160–1163, 1198–1255, 1350–1355, 1554–1559 and 2150–2167 · Xury, the plantation, the wreck and the post.>) · [Source 4](<Daniel Defoe, Robinson Crusoe (1719), Gutenberg 521 · V–VI, lines 2387–2456, 2485–2492, 2741–2767 and 3253–3348 · Dated entries, missed Sundays and the uncertain sleep.>) · [Source 5](<Daniel Defoe, Robinson Crusoe (1719), Gutenberg 521 · VII–IX, lines 3375–3512, 3547–3598, 3755–3828, 4260–4263, 4350–4378 and 4539–4547 · Harvest, survey, anniversaries and birthday.>) · [Source 6](<Daniel Defoe, Robinson Crusoe (1719), Gutenberg 521 · X–XIII, lines 4691–4800, 5240–5266, 5387–5416, 5964–6071 and 6250–6509 · The coastal voyage, footprint, vault and second wreck.>) · [Source 7](<Daniel Defoe, Robinson Crusoe (1719), Gutenberg 521 · XIV–XVI, lines 6695–6725, 6750–6858, 6927–6945, 7240–7257, 7365–7414, 7623–7657 and 7971–8107 · Friday’s name, questions and care.>) · [Source 8](<Daniel Defoe, Robinson Crusoe (1719), Gutenberg 521 · XVII–XVIII, lines 8241–8278, 8332–8378, 8550–8567, 8839–8890 and 9057–9246 · Delayed voyage, decoy, ship and prisoners.>) · [Source 9](<Daniel Defoe, Robinson Crusoe (1719), Gutenberg 521 · XIX, lines 9254–9303, 9435–9466 and 9657–9768 · The disputed total, Lisbon papers and Navarre.>) · [Source 10](<Daniel Defoe, Robinson Crusoe (1719), Gutenberg 521 · XX, lines 9818–9894, 9993–10093 and 10106–10197 · Forest crossing, sale, family and later island reports.>)
 
 <a id="roland"></a>
 ## [The Song of Roland](../data/roland-timeline/geography.json)

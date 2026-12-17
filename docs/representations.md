@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,062 events and 1577 links each have a locator and at least one source. The 77 genealogies have 2645 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5339 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,120 events and 1577 links each have a locator and at least one source. The 77 genealogies have 2645 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5339 indexed stops.
 
 <!-- /guide -->
 
@@ -173,7 +173,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Vālmīki’s Rāmāyaṇa | [warp · narrative · 69](../data/ramayana-timeline/geography.json) | [53 / 13 / 34](../data/ramayana-kin/geography.json) | [board · A pause in the telling](../data/ramayana-flight/map.json) | — |
 | Reamde and Fall | [chronicle · 60](../data/reamde-and-fall-timeline/geography.json) | — | [board · Late recognition](../data/reamde-and-fall/map.json) · [itinerary · Two nights with Richard](../data/reamde-and-fall-itinerary/map.json) | — |
 | River of Stars | [chronicle · 107](../data/river-of-stars-timeline/geography.json) | [57 / 9 / 34](../data/river-of-stars-kin/geography.json) | [board · The seventh death](../data/river-of-stars/map.json) | — |
-| Robinson Crusoe | [chronicle · 31](../data/robinson-crusoe-timeline/geography.json) | — | [itinerary · Two visits to the island](../data/robinson-crusoe-itinerary/map.json) | — |
+| Robinson Crusoe | [chronicle · 89](../data/robinson-crusoe-timeline/geography.json) | — | [itinerary · Two visits to the island](../data/robinson-crusoe-itinerary/map.json) | — |
 | The Song of Roland | [chronicle · 79](../data/roland-timeline/geography.json) | — | [itinerary · Twice at Rencesvals](../data/roland-itinerary/map.json) | — |
 | The Sarantine Mosaic | [chronicle · 131](../data/sarantine-mosaic-timeline/geography.json) | [40 / 9 / 17](../data/sarantine-mosaic-kin/geography.json) | [board · The seal and the gate](../data/sarantine-mosaic-gifts/map.json) | — |
 | Seveneves | [chronicle · 78](../data/seveneves-timeline/geography.json) | — | [board · Luisa’s seat](../data/seveneves-council/map.json) | — |

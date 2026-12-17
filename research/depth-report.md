@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 358 | 401 | 84 | 166 | 151 | 220 | 149 |
+| Current inventory | 759 | 361 | 398 | 82 | 165 | 151 | 220 | 149 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 209 | 0 | 5 | 0 | 10 | 20 |
+| Current inventory | 206 | 0 | 4 | 0 | 10 | 20 |
 
 ## Family medians
 
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-338 sheets in 79 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+341 sheets in 80 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -222,6 +222,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `rizal` | 0 | 0 | 0 | 100 → 105 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `rizal-kin` | 0 → 8 | 0 → 50 | 0 | 0 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `rizal-land` | 2 → 11 | 14 → 57 | 0 | 0 | 1 → 6 | 2 → 9 | 12 → 46 | 184 → 261 | 0 | Pass |
+| `robinson-crusoe` | 2 → 11 | 19 → 76 | 0 | 0 | 4 → 8 | 1 → 9 | 12 → 41 | 60 → 114 | 0 | Pass |
+| `robinson-crusoe-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 9 | 0 | 0 | 0 | Pass |
+| `robinson-crusoe-timeline` | 1 → 6 | 31 → 103 | 31 → 89 | 0 | 0 | 1 → 10 | 0 | 0 | 0 | Pass |
 | `roland` | 1 → 16 | 6 → 94 | 0 | 0 | 11 → 12 | 9 | 5 → 65 | 67 → 227 | 0 | Pass |
 | `roland-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
 | `roland-timeline` | 1 → 6 | 38 → 79 | 38 → 79 | 0 | 0 | 1 → 9 | 0 | 0 | 0 | Pass |

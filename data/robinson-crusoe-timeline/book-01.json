@@ -5,41 +5,1137 @@
   "routes": [
     {
       "name": "Crusoe’s account",
-      "note": "Follow Crusoe from his birth year (77–90) through the journal’s return to the wreck and his later visit (10151–10173).",
+      "tint": "#245979",
+      "note": "Read his dates through three changes of register. The narrator remembers the wreck, the journal begins it again and the ship supplies a departure date.",
+      "visits": [
+        {
+          "id": "account/birth",
+          "place": "York · 1632",
+          "label": "Line 77",
+          "locator": "Lines 77–90 · Chapter I",
+          "note": "The year comes first. The exact birthday will have to wait until the canoe project has failed.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=birth" }
+          ]
+        },
+        {
+          "id": "account/hull",
+          "place": "Hull · 1651",
+          "label": "Line 225",
+          "locator": "Lines 225–237 · Chapter I",
+          "note": "A precise first of September begins a voyage made without notice to his family.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=hull" }
+          ]
+        },
+        {
+          "id": "account/brazil",
+          "place": "Brazil · 1659",
+          "label": "Line 1303",
+          "locator": "Lines 1303–1314, 1350–1355 · Chapter III",
+          "note": "The repeated day and month make the earlier breach with his family present again on the slaving voyage.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=venture" }
+          ]
+        },
+        {
+          "id": "account/sand",
+          "place": "On a sandbank",
+          "label": "Line 1386",
+          "locator": "Lines 1386–1422 · Chapter III",
+          "note": "The master reckons a position about eleven degrees north and twenty-two degrees west of Cape St Augustino. That observation belongs to the lull between storms. It cannot locate the later wreck.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/landing",
+          "place": "30 September 1659",
+          "label": "Line 1554",
+          "locator": "Lines 1554–1559, 2150–2167, 2387–2399 · Chapters III, IV, V",
+          "note": "Compare the walk after the wreck with the date cut in the post and then written above the first entry.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=landing" }
+          ]
+        },
+        {
+          "id": "account/post",
+          "place": "Three lengths",
+          "label": "Line 2150",
+          "locator": "Lines 2150–2167 · Chapter IV",
+          "note": "A rule for the lengths of cuts cannot by itself tell us which cut he made first.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/journal",
+          "place": "Back to the landing",
+          "label": "Line 2387",
+          "locator": "Lines 2387–2399 · Chapter V",
+          "note": "The first explicit year in the journal belongs to the arrival we have just read about.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/raft",
+          "place": "1–24 October",
+          "label": "Line 2416",
+          "locator": "Lines 2416–2424 · Chapter V",
+          "note": "The entry under 20 October singles out a mishap already covered by the range that precedes it.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/camp",
+          "place": "A night under rock",
+          "label": "Line 2433",
+          "locator": "Lines 2433–2456 · Chapter V",
+          "note": "Notice what the calendar separates. Choosing a site, moving the goods and sleeping there take different dates.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/sunday",
+          "place": "Which Sunday?",
+          "label": "Line 2485",
+          "locator": "Lines 2485–2492 · Chapter V",
+          "note": "The date over the paragraph reads 7 November. The day called Sunday inside that paragraph is the 11th.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/sleep",
+          "place": "Day lost?",
+          "label": "Line 3253",
+          "locator": "Lines 3253–3266 · Chapter VI",
+          "note": "His conjecture about an extra night leaves the date of his next waking open.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/prayer",
+          "place": "4 July",
+          "label": "Line 3299",
+          "locator": "Lines 3299–3317, 3330–3348 · Chapter VI",
+          "note": "A twice-daily practice can be observed even when the weekly count has failed.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/brook",
+          "place": "15 July",
+          "label": "Line 3375",
+          "locator": "Lines 3375–3404 · Chapter VII",
+          "note": "His new inland survey supplies dates in the running prose. The creek links this expedition to the cargo landings.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/fast",
+          "place": "365 days",
+          "label": "Line 3547",
+          "locator": "Lines 3547–3566 · Chapter VII",
+          "note": "He counts a year and resumes setting aside every seventh day. The resumed rule cannot repair a missing earlier mark.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/leap",
+          "place": "366 days",
+          "label": "Line 3547",
+          "locator": "Lines 2387–2399, 3547–3566 · Chapters V, VII",
+          "note": "Use the actual printed interval to check his sum. A leap day explains the arithmetic difference without settling which day he lost.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/birthday",
+          "place": "26 or 27 years?",
+          "label": "Line 4539",
+          "locator": "Lines 77–90, 2150–2167, 4539–4547 · Chapters I, IV, IX",
+          "note": "He celebrates a coincidence of day and month while misstating the difference between the two years.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/may",
+          "place": "Perhaps 16 May",
+          "label": "Line 6250",
+          "locator": "Lines 6250–6255 · Chapter XIII",
+          "note": "A continued practice of marking the post coexists with doubt about this particular storm date.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/march",
+          "place": "Year 24",
+          "label": "Line 6598",
+          "locator": "Lines 6598–6604 · Chapter XIV",
+          "note": "Counting the numbered year of his stay still gives no date for the rescue.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/name",
+          "place": "Friday and Master",
+          "label": "Line 6927",
+          "locator": "Lines 6927–6945 · Chapter XIV",
+          "note": "A claim about the calendar becomes the way one person addresses another.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/company",
+          "place": "Year 27",
+          "label": "Line 7713",
+          "locator": "Lines 7713–7723 · Chapter XVI",
+          "note": "Friday’s company even changes which years Crusoe wants to include when he speaks of captivity.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/moon",
+          "place": "Days lost for good",
+          "label": "Line 8332",
+          "locator": "Lines 8332–8335, 8340–8352 · Chapter XVII",
+          "note": "A full moon and an approximate month take the place of a recovered daily calendar.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/release",
+          "place": "19 December 1686",
+          "label": "Line 9279",
+          "locator": "Lines 2150–2167, 9279–9285 · Chapters IV, XIX",
+          "note": "The fraction of a year in his total agrees with the dates. The count of whole years does not.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=years" }
+          ]
+        },
+        {
+          "id": "account/england",
+          "place": "11 June 1687",
+          "label": "Line 9284",
+          "locator": "Lines 9284–9303 · Chapter XIX",
+          "note": "He dates the arrival precisely. His summary of the absence gives only whole years.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=return" }
+          ]
+        },
+        {
+          "id": "account/nephew",
+          "place": "1694",
+          "label": "Line 10134",
+          "locator": "Lines 10134–10149 · Chapter XX",
+          "note": "The narrative has passed through family life, marriage and bereavement before it gives another year.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "account/revisit",
+          "place": "Title to the land",
+          "label": "Line 10165",
+          "locator": "Lines 10143–10149, 10151–10173 · Chapter XX",
+          "note": "The twenty days are approximate. The narrator supplies no new exact day of landing.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=revisit" }
+          ]
+        },
+        {
+          "id": "account/later",
+          "place": "Another return?",
+          "label": "Line 10183",
+          "locator": "Lines 10183–10197 · Chapter XX",
+          "note": "The phrase about seeing more animals hints at another journey without giving us enough to plot a sailing.",
+          "refs": [0],
+          "links": []
+        }
+      ],
+      "refs": [0],
       "stops": [
         "York · 1632",
         "Hull · 1651",
-        "A conditional promise",
         "Brazil · 1659",
+        "On a sandbank",
         "30 September 1659",
-        "His first load",
         "Three lengths",
         "Back to the landing",
         "1–24 October",
+        "A night under rock",
         "Which Sunday?",
-        "Another night?",
+        "Day lost?",
+        "4 July",
+        "15 July",
         "365 days",
         "366 days",
-        "Two sowings",
         "26 or 27 years?",
         "Perhaps 16 May",
         "Year 24",
+        "Friday and Master",
+        "Year 27",
+        "Days lost for good",
+        "19 December 1686",
+        "11 June 1687",
+        "1694",
+        "Title to the land",
+        "Another return?"
+      ]
+    },
+    {
+      "name": "The price of passage",
+      "tint": "#9c3925",
+      "note": "Track changes in who can command a boat, get passage free, or trade another person’s freedom.",
+      "visits": [
+        {
+          "id": "liberty/advice",
+          "place": "His father’s plan",
+          "label": "Line 96",
+          "locator": "Lines 96–121 · Chapter I",
+          "note": "His father makes the possibility of a decent living at home an argument against the hazards of the sea.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "liberty/yarmouth",
+          "place": "To Yarmouth",
+          "label": "Line 430",
+          "locator": "Lines 430–443, 487–491 · Chapter I",
+          "note": "The survivors receive enough assistance to choose between going back and going on.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=walk" }
+          ]
+        },
+        {
+          "id": "liberty/guinea",
+          "place": "Gold dust",
+          "label": "Line 541",
+          "locator": "Lines 541–577 · Chapter II",
+          "note": "Commercial success makes another Guinea voyage look possible.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=trade" }
+          ]
+        },
+        {
+          "id": "liberty/sallee",
+          "place": "A captive",
+          "label": "Line 586",
+          "locator": "Lines 586–615, 631–640 · Chapter II",
+          "note": "Defeat turns a merchant into the private property of the opposing captain.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=captivity" }
+          ]
+        },
+        {
+          "id": "liberty/fishing",
+          "place": "A fishing trick",
+          "label": "Line 733",
+          "locator": "Lines 733–763, 775–781 · Chapter II",
+          "note": "The man seeking freedom for himself uses threats to secure the boy’s obedience.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "liberty/jars",
+          "place": "Xury finds water",
+          "label": "Line 835",
+          "locator": "Lines 835–865 · Chapter II",
+          "note": "The boy volunteers to go ashore for water even if that leaves only his companion able to escape.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "liberty/sail",
+          "place": "A sail",
+          "label": "Line 1057",
+          "locator": "Lines 1057–1067, 1081–1086 · Chapter III",
+          "note": "The first person to see a means of rescue fears it will mean recapture.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "liberty/xury",
+          "place": "Xury sold",
+          "label": "Line 1115",
+          "locator": "Lines 1115–1123, 1160–1163, 4260–4263 · Chapters III, IX",
+          "note": "The agreement about Xury’s freedom is conditional. His subsequent fate is never confirmed.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=xury" }
+          ]
+        },
+        {
+          "id": "liberty/labour",
+          "place": "A purchase",
+          "label": "Line 1242",
+          "locator": "Lines 1242–1255 · Chapter III",
+          "note": "The plantation grows through the labour of others bought with the returns on English goods.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "liberty/brazil",
+          "place": "Brazil · 1659",
+          "label": "Line 1303",
+          "locator": "Lines 1303–1314, 1350–1355 · Chapter III",
+          "note": "Crusoe takes part in a scheme to transport enslaved people across the Atlantic.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=venture" }
+          ]
+        },
+        {
+          "id": "liberty/dream",
+          "place": "A dream",
+          "label": "Line 6695",
+          "locator": "Lines 6695–6725 · Chapter XIV",
+          "note": "Crusoe imagines a new companion primarily as someone who can direct his escape to the mainland.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "liberty/watch",
+          "place": "The long watch",
+          "label": "Line 6750",
+          "locator": "Lines 6750–6764 · Chapter XIV",
+          "note": "Long before the runner appears, Crusoe has imagined seizing a person from a visiting party.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "liberty/escape",
+          "place": "Across the creek",
+          "label": "Line 6789",
+          "locator": "Lines 6789–6818, 6824–6858 · Chapter XIV",
+          "note": "The captive has already outrun some pursuers before Crusoe intervenes.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "liberty/name",
+          "place": "Friday and Master",
+          "label": "Line 6927",
+          "locator": "Lines 6927–6945 · Chapter XIV",
+          "note": "The two words taught together assign the survivor a name and the rescuer a rank.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "liberty/bargain",
+          "place": "Passage for two",
+          "label": "Line 8532",
+          "locator": "Lines 8532–8548, 8550–8567 · Chapter XVII",
+          "note": "Crusoe makes a free return for two a condition of his aid to the captain.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "liberty/choice",
+          "place": "Three stay",
+          "label": "Line 9164",
+          "locator": "Lines 9164–9171, 9185–9198, 9228–9246, 9254–9264 · Chapters XVIII, XIX",
+          "note": "The prisoners weigh a trial at home against remaining here. Two revise that choice overnight.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "liberty/raid",
+          "place": "Captives taken",
+          "label": "Line 10151",
+          "locator": "Lines 10151–10163 · Chapter XX",
+          "note": "Crusoe learns of a voyage that brought sixteen people to the island as prisoners while he was away. He gives them no names.",
+          "refs": [0],
+          "links": []
+        }
+      ],
+      "refs": [0],
+      "stops": [
+        "His father’s plan",
+        "To Yarmouth",
+        "Gold dust",
+        "A captive",
+        "A fishing trick",
+        "Xury finds water",
+        "A sail",
+        "Xury sold",
+        "A purchase",
+        "Brazil · 1659",
+        "A dream",
         "The long watch",
         "Across the creek",
         "Friday and Master",
-        "Year 27",
-        "His father",
-        "A jug from home",
-        "Under the tree",
-        "Back to the canoe",
-        "He carries the man",
-        "Both men safe",
-        "Three subjects",
-        "Days lost for good",
-        "19 December 1686",
-        "Title to the land"
+        "Passage for two",
+        "Three stay",
+        "Captives taken"
+      ]
+    },
+    {
+      "name": "From wreck to two houses",
+      "tint": "#665582",
+      "note": "Follow materials carried from one shelter to the next. The two caves have separate histories.",
+      "visits": [
+        {
+          "id": "house/salvage",
+          "place": "His first load",
+          "label": "Line 1603",
+          "locator": "Lines 1603–1611, 1719–1757 · Chapter IV",
+          "note": "The current carries cargo into the inlet but the slope prevents simply pushing the raft ashore.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/survey",
+          "place": "Two islets",
+          "label": "Line 1759",
+          "locator": "Lines 1759–1772, 1788–1799 · Chapter IV",
+          "note": "Sheltering on the beach behind salvaged boards is a first response to fear of animals.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/cellar",
+          "place": "A hollow enlarged",
+          "label": "Line 1970",
+          "locator": "Lines 1970–1983, 2011–2032 · Chapter IV",
+          "note": "The excavated stone provides a raised floor inside the semicircle in front of the cliff.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/quake",
+          "place": "Three shocks",
+          "label": "Line 2741",
+          "locator": "Lines 2741–2767 · Chapter V",
+          "note": "The shelter itself threatens to bury him. In this scene the ladder is his way out.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/fruit",
+          "place": "The bower",
+          "label": "Line 3416",
+          "locator": "Lines 3416–3437, 3452–3464, 3485–3512 · Chapter VII",
+          "note": "A sail and hedge provide a place to sleep inland. The bower cannot offer the protection of the seaside cliff in a storm.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/seeds",
+          "place": "Two sowings",
+          "label": "Line 3573",
+          "locator": "Lines 3573–3598, 3623–3639 · Chapter VII",
+          "note": "A second site gives the reserved handful of grain another chance, at a different time of year.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/traverse",
+          "place": "The pole",
+          "label": "Line 3693",
+          "locator": "Lines 3693–3704, 3755–3793 · Chapter VIII",
+          "note": "When the hills take away his bearings he needs his marker on the other shore.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/kid",
+          "place": "Goat pen",
+          "label": "Line 3795",
+          "locator": "Lines 3795–3828 · Chapter VIII",
+          "note": "The closed hedge protects a domestic animal but also keeps it from reaching food.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/cedar",
+          "place": "Fourth anniversary",
+          "label": "Line 4350",
+          "locator": "Lines 4350–4378 · Chapter IX",
+          "note": "He only calculates the labour of digging a canal after making a canoe he cannot move.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/canal",
+          "place": "The smaller canoe",
+          "label": "Line 4635",
+          "locator": "Lines 4635–4654 · Chapter X",
+          "note": "A longer distance proves manageable when the terrain lets him dig a shallower channel.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/eddy",
+          "place": "6 November",
+          "label": "Line 4691",
+          "locator": "Lines 4691–4698, 4730–4742, 4777–4800 · Chapter X",
+          "note": "A boat that can reach the water is still at the mercy of currents he has yet to understand.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/poll",
+          "place": "A voice at home",
+          "label": "Line 4833",
+          "locator": "Lines 4833–4856, 4868–4881 · Chapter X",
+          "note": "Walking back by the familiar bower lets him recover the route without risking the canoe again.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/print",
+          "place": "A bare foot",
+          "label": "Line 5240",
+          "locator": "Lines 5240–5266 · Chapter XI",
+          "note": "The approach to one of his most valued possessions becomes a place of terror.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/measure",
+          "place": "Three days inside",
+          "label": "Line 5387",
+          "locator": "Lines 5387–5416 · Chapter XI",
+          "note": "He has to leave the walls to care for the animals that feed him.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/grotto",
+          "place": "Eyes in the dark",
+          "label": "Line 5964",
+          "locator": "Lines 5964–5999, 6005–6023 · Chapter XII",
+          "note": "Hiding ordinary cooking smoke leads to a new hiding place for himself.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/candles",
+          "place": "Two lights",
+          "label": "Line 6025",
+          "locator": "Lines 6025–6055, 6062–6071 · Chapter XII",
+          "note": "The low entrance that bars further exploration the first day becomes the best argument for storing ammunition here.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/signal",
+          "place": "An answering fire",
+          "label": "Line 6264",
+          "locator": "Lines 6264–6279, 6288–6295 · Chapter XIII",
+          "note": "He reverses his practice of concealment to answer a ship in distress.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "house/dog",
+          "place": "A dog comes off",
+          "label": "Line 6428",
+          "locator": "Lines 6428–6450, 6494–6509 · Chapter XIII",
+          "note": "This time he shares what he has with a living passenger rescued from a wreck.",
+          "refs": [0],
+          "links": []
+        }
       ],
-      "refs": [0]
+      "refs": [0],
+      "stops": [
+        "His first load",
+        "Two islets",
+        "A hollow enlarged",
+        "Three shocks",
+        "The bower",
+        "Two sowings",
+        "The pole",
+        "Goat pen",
+        "Fourth anniversary",
+        "The smaller canoe",
+        "6 November",
+        "A voice at home",
+        "A bare foot",
+        "Three days inside",
+        "Eyes in the dark",
+        "Two lights",
+        "An answering fire",
+        "A dog comes off"
+      ]
+    },
+    {
+      "name": "Friday’s decisions",
+      "tint": "#336142",
+      "note": "Listen to Friday’s questions, then follow the order in which he helps two men and, later, a wounded guide.",
+      "visits": [
+        {
+          "id": "care/stones",
+          "place": "Stone tally",
+          "label": "Line 7240",
+          "locator": "Lines 7240–7257 · Chapter XV",
+          "note": "The stones let him convey a number for which he lacks the English word.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/question",
+          "place": "Who teaches?",
+          "label": "Line 7365",
+          "locator": "Lines 7365–7374, 7387–7390, 7404–7414 · Chapter XV",
+          "note": "Friday extends the argument about forgiveness to a case his teacher has trouble answering.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/country",
+          "place": "His own country",
+          "label": "Line 7524",
+          "locator": "Lines 7524–7536, 7623–7637 · Chapters XV, XVI",
+          "note": "His delight at seeing home need not imply willingness to leave alone.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/timber",
+          "place": "Friday picks a tree",
+          "label": "Line 7640",
+          "locator": "Lines 7640–7657 · Chapter XVI",
+          "note": "Crusoe can demonstrate the tools but defers to Friday on the choice of timber.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/father",
+          "place": "His father",
+          "label": "Line 7971",
+          "locator": "Lines 7971–8006 · Chapter XVI",
+          "note": "The voice and face of the man in the boat change the rescue into a family reunion.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/water",
+          "place": "A jug",
+          "label": "Line 8016",
+          "locator": "Lines 8016–8038 · Chapter XVI",
+          "note": "He runs for provisions and has to slow down to bring the water back.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/shade",
+          "place": "In shade",
+          "label": "Line 8040",
+          "locator": "Lines 8040–8055 · Chapter XVI",
+          "note": "The same jar serves the second survivor. A drink and food cannot yet put this man on his feet.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/check",
+          "place": "Back again",
+          "label": "Line 8057",
+          "locator": "Lines 8057–8064 · Chapter XVI",
+          "note": "A break in the line of sight sends Friday running back to the canoe.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/lift",
+          "place": "The lift",
+          "label": "Line 8064",
+          "locator": "Lines 8064–8070 · Chapter XVI",
+          "note": "The request is for help walking. Friday chooses to carry the Spaniard instead.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/paddle",
+          "place": "Safe",
+          "label": "Line 8070",
+          "locator": "Lines 8070–8095 · Chapter XVI",
+          "note": "One man pilots both survivors to safety before returning to ferry Crusoe.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/rule",
+          "place": "Three subjects",
+          "label": "Line 8097",
+          "locator": "Lines 8097–8107 · Chapter XVI",
+          "note": "Crusoe counts three religions as well as three subjects. He presents liberty of conscience as a privilege he can grant them.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/decoy",
+          "place": "Voices in the woods",
+          "label": "Line 8839",
+          "locator": "Lines 8839–8859, 8871–8889 · Chapter XVIII",
+          "note": "A swimmer once pursued across this water now helps decide who crosses and when.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/wolf",
+          "place": "The guide saved",
+          "label": "Line 9730",
+          "locator": "Lines 9730–9748, 9756–9768 · Chapter XIX",
+          "note": "On the mountain road Friday closes the distance to keep the guide out of his line of fire.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/bear",
+          "place": "A bear in a tree",
+          "label": "Line 9818",
+          "locator": "Lines 9818–9836, 9853–9868, 9883–9894 · Chapter XX",
+          "note": "A second close shot is staged deliberately for spectators. The bear had not attacked.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "care/wolves",
+          "place": "Behind the timber",
+          "label": "Line 9993",
+          "locator": "Lines 9993–10005, 10024–10042 · Chapter XX",
+          "note": "In the later stand against a pack, reloading keeps Friday busy while another servant handles the powder.",
+          "refs": [0],
+          "links": []
+        }
+      ],
+      "refs": [0],
+      "stops": [
+        "Stone tally",
+        "Who teaches?",
+        "His own country",
+        "Friday picks a tree",
+        "His father",
+        "A jug",
+        "In shade",
+        "Back again",
+        "The lift",
+        "Safe",
+        "Three subjects",
+        "Voices in the woods",
+        "The guide saved",
+        "A bear in a tree",
+        "Behind the timber"
+      ]
+    },
+    {
+      "name": "Who holds the island?",
+      "tint": "#795229",
+      "note": "The Spaniard first changes the timetable. The English captain later lends force to a supposed governor’s orders.",
+      "visits": [
+        {
+          "id": "command/fruit",
+          "place": "The bower",
+          "label": "Line 3416",
+          "locator": "Lines 3416–3437, 3452–3464, 3485–3512 · Chapter VII",
+          "note": "A view from a hill is enough for Crusoe to imagine inheritable land.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "command/rule",
+          "place": "Three subjects",
+          "label": "Line 8097",
+          "locator": "Lines 8097–8107 · Chapter XVI",
+          "note": "Three companions become three subjects in his account of his own authority.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "command/harvest",
+          "place": "A six-month delay",
+          "label": "Line 8241",
+          "locator": "Lines 8241–8262, 8268–8278 · Chapter XVII",
+          "note": "His proposed mission must wait because one of those subjects points out how little grain there is.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "command/moon",
+          "place": "Days lost for good",
+          "label": "Line 8332",
+          "locator": "Lines 8332–8335, 8340–8352 · Chapter XVII",
+          "note": "The Spaniard and Friday’s father leave with provisions, muskets and a signal agreed for their return.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "command/beach",
+          "place": "The wrong boat",
+          "label": "Line 8354",
+          "locator": "Lines 8354–8378, 8407–8423, 8467–8478 · Chapter XVII",
+          "note": "The appearance of a different vessel displaces the expected return from the mainland.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "command/bargain",
+          "place": "Passage for two",
+          "label": "Line 8532",
+          "locator": "Lines 8532–8548, 8550–8567 · Chapter XVII",
+          "note": "On land the captain promises to be governed. At sea he is to provide passage.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "command/second",
+          "place": "A hole in the hull",
+          "label": "Line 8676",
+          "locator": "Lines 8676–8683, 8758–8773 · Chapters XVII, XVIII",
+          "note": "The damage to the first boat keeps its owners from simply rowing back to the ship.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "command/decoy",
+          "place": "Voices in the woods",
+          "label": "Line 8839",
+          "locator": "Lines 8839–8859, 8871–8889 · Chapter XVIII",
+          "note": "While the searchers are drawn away, the two men left to secure the boat are exposed.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "command/surrender",
+          "place": "Fifty men?",
+          "label": "Line 8920",
+          "locator": "Lines 8920–8938, 8962–8976 · Chapter XVIII",
+          "note": "The stories of a large force and a governor depend on the sailors being unable to see the whole party.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "command/guns",
+          "place": "Seven guns",
+          "label": "Line 9057",
+          "locator": "Lines 9057–9091 · Chapter XVIII",
+          "note": "Crusoe can hear the agreed signal but learns the details of the boarding from others.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "command/pinnace",
+          "place": "The raft cove again",
+          "label": "Line 9092",
+          "locator": "Lines 9092–9104, 9130–9154, 9243–9246 · Chapter XVIII",
+          "note": "Once the ship is secure the captain still uses the title of Governor.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "command/choice",
+          "place": "Three stay",
+          "label": "Line 9164",
+          "locator": "Lines 9164–9171, 9185–9198, 9228–9246, 9254–9264 · Chapters XVIII, XIX",
+          "note": "The men once threatened with execution receive food, seed and advice for life ashore.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "command/revisit",
+          "place": "Title to the land",
+          "label": "Line 10165",
+          "locator": "Lines 10143–10149, 10151–10173 · Chapter XX",
+          "note": "The Spaniards report a struggle for control during his absence. Crusoe still reserves ownership of the whole.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "command/supply",
+          "place": "A bark from Brazil",
+          "label": "Line 10175",
+          "locator": "Lines 10175–10185 · Chapter XX",
+          "note": "The movement of people from Brazil extends his claim to manage the island at a distance.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=supply" }
+          ]
+        },
+        {
+          "id": "command/later",
+          "place": "Another return?",
+          "label": "Line 10183",
+          "locator": "Lines 10183–10197 · Chapter XX",
+          "note": "The last report of a devastated and recovered plantation belongs to the précis just before the promised continuation.",
+          "refs": [0],
+          "links": []
+        }
+      ],
+      "refs": [0],
+      "stops": [
+        "The bower",
+        "Three subjects",
+        "A six-month delay",
+        "Days lost for good",
+        "The wrong boat",
+        "Passage for two",
+        "A hole in the hull",
+        "Voices in the woods",
+        "Fifty men?",
+        "Seven guns",
+        "The raft cove again",
+        "Three stay",
+        "Title to the land",
+        "A bark from Brazil",
+        "Another return?"
+      ]
+    },
+    {
+      "name": "The plantation at a distance",
+      "tint": "#29616e",
+      "note": "Trace the two-way traffic in papers, money and goods, then follow the restored planter home and out to sea again.",
+      "visits": [
+        {
+          "id": "trust/deposit",
+          "place": "The widow’s trust",
+          "label": "Line 567",
+          "locator": "Lines 567–587 · Chapter II",
+          "note": "Leaving money with the widow separates the fate of the trading profits from that of the traveller.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=widow" }
+          ]
+        },
+        {
+          "id": "trust/sugar",
+          "place": "Sugar and land",
+          "label": "Line 1125",
+          "locator": "Lines 1125–1152 · Chapter III",
+          "note": "His first Brazilian property depends in part on funds still in England.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=bay" }
+          ]
+        },
+        {
+          "id": "trust/remit",
+          "place": "Goods via Lisbon",
+          "label": "Line 1198",
+          "locator": "Lines 1198–1207, 1214–1230 · Chapter III",
+          "note": "Goods bought in London make the journey to Lisbon long before Crusoe goes there with Friday.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=consignment" }
+          ]
+        },
+        {
+          "id": "trust/england",
+          "place": "11 June 1687",
+          "label": "Line 9284",
+          "locator": "Lines 9284–9303 · Chapter XIX",
+          "note": "The widow who once looked after his funds now needs money herself.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=return" }
+          ]
+        },
+        {
+          "id": "trust/register",
+          "place": "A public register",
+          "label": "Line 9318",
+          "locator": "Lines 9318–9328, 9435–9447 · Chapter XIX",
+          "note": "The captain who once brought him to Brazil can swear that this man is the original planter.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=friday" }
+          ]
+        },
+        {
+          "id": "trust/packet",
+          "place": "Under seven months",
+          "label": "Line 9449",
+          "locator": "Lines 9449–9466, 9552–9560 · Chapter XIX",
+          "note": "The £100 now sent back to the widow matches the amount risked on the earlier shipment.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "trust/snow",
+          "place": "Pamplona",
+          "label": "Line 9657",
+          "locator": "Lines 9657–9664, 9675–9689, 9709–9722 · Chapter XIX",
+          "note": "A guide returns partway along the Madrid road to find a different approach to the heights.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=guide" }
+          ]
+        },
+        {
+          "id": "trust/france",
+          "place": "A new guide",
+          "label": "Line 10049",
+          "locator": "Lines 10049–10064, 10089–10093 · Chapter XX",
+          "note": "A change of guide gets the party to Toulouse. The crossing from Calais remains unavoidable on the chosen route.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=change" }
+          ]
+        },
+        {
+          "id": "trust/sale",
+          "place": "The estate sold",
+          "label": "Line 10106",
+          "locator": "Lines 10106–10118 · Chapter XX",
+          "note": "The deed travels through Lisbon. The arrangement preserves payments to two generations of the captain’s family.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "trust/nephew",
+          "place": "1694",
+          "label": "Line 10134",
+          "locator": "Lines 10134–10149 · Chapter XX",
+          "note": "The nephew whom Crusoe placed with a captain now provides his uncle with a new shipboard opportunity.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "trust/revisit",
+          "place": "Title to the land",
+          "label": "Line 10165",
+          "locator": "Lines 10143–10149, 10151–10173 · Chapter XX",
+          "note": "There is a carpenter and a smith among the resources that come from England.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=revisit" }
+          ]
+        },
+        {
+          "id": "trust/supply",
+          "place": "A bark from Brazil",
+          "label": "Line 10175",
+          "locator": "Lines 10175–10185 · Chapter XX",
+          "note": "His own next stated port is in Brazil. The bark he buys goes back to the island.",
+          "refs": [0],
+          "links": [
+            { "label": "Locate the journey", "hash": "#robinson-crusoe-itinerary?item=supply" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "stops": [
+        "The widow’s trust",
+        "Sugar and land",
+        "Goods via Lisbon",
+        "11 June 1687",
+        "A public register",
+        "Under seven months",
+        "Pamplona",
+        "A new guide",
+        "The estate sold",
+        "1694",
+        "Title to the land",
+        "A bark from Brazil"
+      ]
     }
   ]
 }

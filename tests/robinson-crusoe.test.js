@@ -94,3 +94,53 @@ test("Each step is sourced to the Gutenberg text and all three views fit the lib
     assert.ok(Buffer.byteLength(renderThumbSVG(view)) < plateLimit(view));
   }
 });
+
+test("The shore walks, the boarding party and the cave prisoners use distinct recorded paths", () => {
+  const routes = island.books[0].routes;
+  const path = prefix => routes.find(r => r.visits[0].id.startsWith(prefix + "/"));
+  assert.deepEqual(path("crossing").stops.slice(2,5), ["The pole", "Lost valley", "The pole"]);
+  assert.deepEqual(path("search").stops.slice(-3), ["The creek", "The decoy", "The creek"]);
+  assert.deepEqual(path("prisoners").stops, ["The creek", "The far cave", "The bower", "Crusoe’s wall"]);
+  assert.deepEqual(path("recover").stops.slice(0,3), ["Longboat", "English ship", "Raft cove"]);
+  for (const route of routes) {
+    assert.deepEqual(route.visits.map(v => v.place), route.stops);
+    for (const [i,to] of route.stops.slice(1).entries()) {
+      const from = route.stops[i];
+      assert.ok(island.passages.some(p => p.from === from && p.to === to ||
+        !p.directed && p.from === to && p.to === from), from + " to " + to);
+    }
+  }
+});
+
+test("Every chapter and every event can be reached by a cited reading", () => {
+  const walked = new Set(timeline.books[0].routes.flatMap(r => r.stops));
+  assert.deepEqual(walked, new Set(events.map(e => e.name)));
+  const { index } = require("../research/expansion-v4/robinson-crusoe.json");
+  const positions = events.map(e => Number(e.date.split(" ")[1]));
+  assert.deepEqual(positions, positions.toSorted((a,b) => a-b));
+  for (const chapter of index)
+    assert.ok(positions.some(p => chapter.start <= p && p <= chapter.end), chapter.heading);
+  const reader = loadReader(), verified = new Set();
+  for (const w of [island,timeline]) for (const route of w.books[0].routes) {
+    for (const visit of route.visits) {
+      assert.match(visit.locator, /^Lines \d+–\d+.* · Chapters? [IVX]+/);
+      assert.deepEqual(visit.refs, [0]);
+      for (const { hash } of visit.links) {
+        if (verified.has(hash)) continue;
+        const target = hash.includes("?event=") ? timeline : itinerary;
+        checkRoute(reader, target, hash, hash.split("=")[1]);
+        verified.add(hash);
+      }
+    }
+  }
+});
+
+test("The headland is sighted at sea and the last mention of a return has no sailing date", () => {
+  assert.equal(sample("cape").kind, "sighting");
+  assert.equal(sample("increased").kind, "report");
+  assert.equal(sample("increased").stationId, sample("revisit").stationId);
+  assert.ok(sample("increased").breakBefore && sample("increased").end == null);
+  assert.ok(event("nephew").t < event("raid").t && event("raid").t < event("revisit").t);
+  assert.ok(event("revisit").t < event("supply").t && event("supply").t < event("later").t);
+  assert.match(event("later").locator, /10183–10197 · Chapter XX/);
+});
