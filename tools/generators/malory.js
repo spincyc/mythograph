@@ -215,6 +215,7 @@ function timeline() {
       axis: { label: "Book and chapter", ticks: [tick(1, "XIII.4"), tick(4, "XIV.1"), tick(7, "XVI.17"), tick(10, "XVII.11"),
         tick(13, "XVII.13"), tick(16, "XVII.16"), tick(20, "XVII.21"), tick(24, "XVII.23")] },
       regions, events, sessions, ribbons, links,
+      dynamic: { actors: ribbons.map(({ id, label, color }) => ({ id, label, color, kind: "character" })) },
     },
     books: book("Stories in the order they are told. Distances along a line count selected passages, even where one account goes back in time.", routes),
   };

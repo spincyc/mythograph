@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const path = require("node:path");
 const { compile } = require("../tools/data");
+const { lintCanon } = require("../tools/lint-canon");
 const { review } = require("../tools/review");
 const { blocking } = require("../tools/tasks");
 
@@ -17,6 +18,10 @@ module.exports = function companion(group, ...ids) {
   });
   test(group + " passes visual review in all its views", () => {
     assert.ok(views.length);
+    // Check references before registration. A visit may also point to
+    // a different work, so the full corpus checks those links at merge.
+    const worlds = views.map(({ id, geography }) => ({ id, geography }));
+    assert.deepEqual(lintCanon({ worlds, chapters: {}, comparisons: { atlases: [] }, tours: { tours: [] } }), []);
     for (const w of views) {
       assert.deepEqual(review(w).filter(blocking), [], w.id);
       assert.equal(w.title, views[0].title, w.id);
