@@ -1,0 +1,35 @@
+{
+  "title": "War Master’s Gate",
+  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780230771406"],
+  "limits": "The two holds have names and directions. The forest has no recorded name here. Khanaphes comes to Amnon in memory.",
+  "routes": [
+    {
+      "name": "Amnon",
+      "note": "Chapter one places a guard at the margin of the forest. The two Mantis holds orient him. He visits neither here.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Collegium", "Forest camp"],
+      "visits": [
+        {
+          "id": "guard/city",
+          "place": "Collegium",
+          "label": "Diplomatic service",
+          "locator": "Chapter 1 · the journey up",
+          "note": "Amnon travels with a Beetle diplomat from Collegium.",
+          "refs": [0]
+        },
+        {
+          "id": "guard/camp",
+          "place": "Forest camp",
+          "label": "Facing the forest",
+          "locator": "Chapter 1 · Sarnesh camp",
+          "note": "The forest casts shadows that remind him of sunlit Khanaphes. He stays by the camp.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=sun" }
+          ]
+        }
+      ]
+    }
+  ]
+}

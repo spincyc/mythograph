@@ -1,0 +1,51 @@
+{
+  "title": "Empire in Black and Gold",
+  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780230736450"],
+  "limits": "At the lookout nobody can say why the powder failed. The later account of Atryssa’s pregnancy comes from the community history of Tisamon.",
+  "routes": [
+    {
+      "name": "Stenwold Maker",
+      "note": "Opening. The ram gets through at Myna. The route ends over the villages that supply the city.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Myna lookout", "Street", "Airfield", "Outlying fields"],
+      "visits": [
+        {
+          "id": "escape/lookout",
+          "place": "Myna lookout",
+          "label": "Waiting for the blast",
+          "locator": "Opening · third storey",
+          "note": "Tisamon suspects Atryssa before the assault. The blast fails to come. Marius still allows a mistake or some unforeseen delay.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=silence" }
+          ]
+        },
+        {
+          "id": "escape/street",
+          "place": "Street",
+          "label": "A shield escort",
+          "locator": "Opening · downstairs",
+          "note": "Marius leads his soldiers through the street with Stenwold in the middle.",
+          "refs": [0]
+        },
+        {
+          "id": "escape/field",
+          "place": "Airfield",
+          "label": "Wasps overhead",
+          "locator": "Opening · airfield",
+          "note": "The defence buys Stenwold time to start an orthopter.",
+          "refs": [0]
+        },
+        {
+          "id": "escape/farms",
+          "place": "Outlying fields",
+          "label": "A last message",
+          "locator": "Opening · appeal to Sarn",
+          "note": "As the villages slip past, a soldier gives voice to Marius’s final thoughts.",
+          "refs": [0]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Dragonfly Falling",
+  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780230739581"],
+  "limits": "Alvdan knows the voices. Places in the crescent and the final disposition of his sister are unknown here. Thalric’s orders belong to a different scene.",
+  "routes": [
+    {
+      "name": "Thalric",
+      "note": "Chapter one cuts from the audience at Capitas to Thalric’s orders at Asta. The Cloudfarer carries him west.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Asta", "City gate", "Collegium"],
+      "visits": [
+        {
+          "id": "orders/asta",
+          "place": "Asta",
+          "label": "A sealed order",
+          "locator": "Chapter 1 · Cloudfarer",
+          "note": "Thalric expects punishment. He gets a new mission and an air passage west.",
+          "refs": [0]
+        },
+        {
+          "id": "orders/gate",
+          "place": "City gate",
+          "label": "On foot",
+          "locator": "Chapter 1 · arrival",
+          "note": "The narrative resumes with Thalric walking through an open gate.",
+          "refs": [0]
+        },
+        {
+          "id": "orders/city",
+          "place": "Collegium",
+          "label": "Four agents",
+          "locator": "Chapter 1 · by the docks",
+          "note": "Letters bring four agents to a sailors’ tavern. At court Alvdan has recognised advisers by voice alone.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=voices" }
+          ]
+        }
+      ]
+    }
+  ]
+}

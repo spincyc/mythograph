@@ -1,0 +1,38 @@
+{
+  "title": "The Scarab Path",
+  "sources": [
+    "https://extracts.panmacmillan.com/extract?isbn=9780330533935",
+    "https://doomscribe.wordpress.com/2021/12/30/book-review-the-scarab-path/"
+  ],
+  "limits": "Chapter one gives Che time to think. Doomscribe describes her later journey in a different party from Thalric. The crossing of the Nem remains uncharted.",
+  "routes": [
+    {
+      "name": "Che’s embassy",
+      "note": "Chapter one approves the expedition. The later journey follows Doomscribe, who puts Thalric in a separate delegation.",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Collegium", "Khanaphes"],
+      "visits": [
+        {
+          "id": "mission/city",
+          "place": "Collegium",
+          "label": "A vote in favour",
+          "locator": "Chapter 1 · Assembly",
+          "note": "Drillen offers funding. Collegium votes to send the expedition. Che’s own answer is still open when Stenwold leaves her.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=vote" }
+          ]
+        },
+        {
+          "id": "mission/desert",
+          "place": "Khanaphes",
+          "label": "Beyond the Nem",
+          "locator": "Doomscribe · the two delegations",
+          "note": "Che and Thalric both reach Khanaphes. The review’s account of Che’s enthusiasm goes beyond her first reply.",
+          "refs": [1]
+        }
+      ]
+    }
+  ]
+}

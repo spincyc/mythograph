@@ -1,0 +1,38 @@
+{
+  "title": "Salute the Dark",
+  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9780330521260"],
+  "limits": "Tynisa refuses at the door. Che has yet to be asked. Neither of the two musters reported at council guarantees Spider support.",
+  "routes": [
+    {
+      "name": "Stenwold at the College",
+      "note": "Chapter one. From the infirmary to the war council, Stenwold finds it hard to count his allies.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Infirmary", "Council"],
+      "visits": [
+        {
+          "id": "council/bed",
+          "place": "Infirmary",
+          "label": "At the door",
+          "locator": "Chapter 1 · infirmary",
+          "note": "Tynisa refuses to come. Che holds Achaeos’s hand. Stenwold has yet to ask her.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=bedside" }
+          ]
+        },
+        {
+          "id": "council/council",
+          "place": "Council",
+          "label": "No pledge yet",
+          "locator": "Chapter 1 · Teornis",
+          "note": "Teornis reports musters in Seldis and Everis, both absent from this walk.",
+          "refs": [0],
+          "links": [
+            { "label": "Read the scene", "hash": "#shadows-of-the-apt-timeline?event=musters" }
+          ]
+        }
+      ]
+    }
+  ]
+}

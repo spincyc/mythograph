@@ -1,0 +1,48 @@
+{
+  "title": "The Sea Watch",
+  "sources": ["https://shadowsoftheapt.fandom.com/wiki/Tomasso"],
+  "limits": "PT28 and PT178 leave the disappearances open. The voyage of the Tidenfree and the Bloodfly inheritance follow the community history of Tomasso.",
+  "routes": [
+    {
+      "name": "The Tidenfree and escort",
+      "note": "The community history of Tomasso places an inquiry at Kanateris before the offshore meeting with Teornis. The return divides two voyages.",
+      "major": true,
+      "refs": [0],
+      "stops": ["Collegium", "Kanateris", "Collegium", "Ocean raft"],
+      "visits": [
+        {
+          "id": "trade/city",
+          "place": "Collegium",
+          "label": "A trade proposed",
+          "locator": "Tomasso · The Sea Watch, offer",
+          "note": "Tomasso offers help in return for a hearing on legitimate trade.",
+          "refs": [0]
+        },
+        {
+          "id": "trade/port",
+          "place": "Kanateris",
+          "label": "Trade under attack",
+          "locator": "Tomasso · Kanateris contacts",
+          "note": "Tomasso’s contacts implicate the Aldanrael. The earlier argument over piracy cannot settle every disappearance.",
+          "refs": [0]
+        },
+        {
+          "id": "trade/home",
+          "place": "Collegium",
+          "label": "Back in port",
+          "locator": "Tomasso · return",
+          "note": "The crew returns to Collegium before Stenwold goes to meet Teornis.",
+          "refs": [0]
+        },
+        {
+          "id": "trade/raft",
+          "place": "Ocean raft",
+          "label": "An escort divided",
+          "locator": "Tomasso · meeting with Teornis",
+          "note": "Arkeuthys pulls Laszlo beneath the water. The meeting gives the shipboard inquiry a new urgency.",
+          "refs": [0]
+        }
+      ]
+    }
+  ]
+}
