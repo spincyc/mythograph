@@ -1,0 +1,106 @@
+{
+  "title": "Consider Phlebas",
+  "sources": [
+    "https://bingebooks.com/book/consider-phlebas",
+    "https://www.supersummary.com/consider-phlebas/prologue-interlude-1-summary/",
+    "https://en.wikipedia.org/wiki/Consider_Phlebas",
+    "https://www.supersummary.com/consider-phlebas/chapter-12-epilogue-summary/"
+  ],
+  "limits": "The prologue gives the fourth planet and the escape. Guides follow Horza from Sorpen to the station. Evacuation leaves open how long each survivor lives.",
+  "routes": [
+    {
+      "name": "The Mind",
+      "note": "Prologue. One Mind escapes as the ship that carries it destroys itself.",
+      "visits": [
+        {
+          "id": "mind/maker",
+          "place": "Factory craft",
+          "label": "One Mind",
+          "locator": "Prologue · Factory craft",
+          "refs": [0],
+          "note": "A factory craft makes a vessel around the new intelligence.",
+          "links": [
+            { "label": "One new Mind", "hash": "#culture-companions?item=build" }
+          ]
+        },
+        {
+          "id": "mind/burst",
+          "place": "The exploding ship",
+          "label": "The ambush",
+          "locator": "Prologue · Edge of the galactic strand",
+          "refs": [0],
+          "note": "The ship’s own warheads destroy it. They leave the Mind a narrow path of escape."
+        },
+        {
+          "id": "mind/schar",
+          "place": "Schar’s World",
+          "label": "A cold refuge",
+          "locator": "Prologue · Fourth planet",
+          "refs": [0],
+          "note": "The Mind makes for the fourth planet near the Sullen Gulf. Only the order of the orbit is known.",
+          "links": [
+            { "label": "Fourth planet", "hash": "#culture-companions?item=escape" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Factory craft", "The exploding ship", "Schar’s World"],
+      "refs": [0]
+    },
+    {
+      "name": "Horza",
+      "note": "From the Sorpen rescue to the station. Balveda, once a prisoner, brings out the man sent for the Mind.",
+      "visits": [
+        {
+          "id": "horza/sorpen",
+          "place": "Sorpen",
+          "label": "Two agents",
+          "locator": "Chapters 1–2 · The Idiran attack",
+          "refs": [0, 1, 2],
+          "note": "The Idirans recover Horza and take Balveda prisoner."
+        },
+        {
+          "id": "horza/orders",
+          "place": "Hand of God 137",
+          "label": "The assignment",
+          "locator": "Chapter 2 · Xoralundra’s cabin",
+          "refs": [0, 1],
+          "note": "Horza learns of the Mind’s hiding place. The assignment follows the attack on Sorpen.",
+          "links": [
+            { "label": "Horza’s orders", "hash": "#culture-companions?item=orders" }
+          ]
+        },
+        {
+          "id": "horza/cat",
+          "place": "Clear Air Turbulence",
+          "label": "A pirate crew",
+          "locator": "Attack on the Idiran vessel · The pirate rescue",
+          "refs": [2],
+          "note": "In the synopsis, Horza is picked up by the pirate crew after an attack on his ship."
+        },
+        {
+          "id": "horza/vavatch",
+          "place": "Vavatch",
+          "label": "A disguised recruit",
+          "locator": "Evanauth · Return to the ship",
+          "refs": [2],
+          "note": "Horza reaches Evanauth after escaping the island. Back aboard the ship he recognizes Balveda in disguise."
+        },
+        {
+          "id": "horza/schar",
+          "place": "Schar’s World",
+          "label": "Two evacuees",
+          "locator": "Chapter 12 · Schar’s World station",
+          "refs": [2, 3],
+          "note": "The guide credits Balveda with getting the damaged Mind and the unconscious Horza out of the station.",
+          "links": [
+            { "label": "Balveda takes both", "hash": "#culture-companions?item=rescue" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Sorpen", "Hand of God 137", "Clear Air Turbulence", "Vavatch", "Schar’s World"],
+      "refs": [0, 1, 2, 3]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const { plate } = require("../atlas/cartography");
+const { plateLimit, renderThumbSVG } = require("../tools/build");
+
+const group = "echoes-of-the-fall";
+const [land, timeline, kin, steps] = require("./companion")(
+  group, group, group + "-timeline", group + "-kin", group + "-steps",
+);
+const byId = rows => Object.fromEntries(rows.filter(r => r.id).map(r => [r.id, r]));
+const events = byId(timeline.geography.events);
+const marks = byId(steps.geography.spec);
+const titles = ["The Tiger and the Wolf", "The Bear and the Serpent"];
+const [chase] = land.books[0].routes;
+const [raid, envoy] = land.books[1].routes;
+
+test("Both wounds survive a Step and Akrit imposes Running Deer as a title", () => {
+  const links = timeline.geography.links.map(e => [e.from, e.to]);
+  assert.deepEqual(links.slice(0, 3), [["gash", "man"], ["tines", "boy"], ["attempt", "decree"]]);
+  const order = ["gash", "tines", "boy", "man", "address", "attempt", "decree"];
+  for (let i = 1; i < order.length; i++) assert.ok(events[order[i - 1]].t < events[order[i]].t);
+  assert.equal(marks["wolf-boy"].name, "The side");
+  assert.equal(marks["stag-man"].name, "The leg");
+  assert.equal(marks.tribute.title, "Running Deer");
+  assert.match(marks.tribute.note, /Akrit Stone River cuts him off/);
+  assert.match(marks.name.note, /unknown/);
+  const glade = chase.visits.find(v => v.id === "hunt/glade");
+  assert.equal(glade.links[0].hash, "#echoes-of-the-fall-steps?item=tribute");
+  for (const style of Object.keys(steps.styles)) {
+    const hits = focusId => byId(plate({ ...steps, assets: { font: "" } }, style, { dynamicView: { focusId } }).geom.hits);
+    assert.ok(hits("tribute").tribute.relatedIds.includes("name"));
+    assert.ok(hits("guest").guest.relatedIds.includes("horse"));
+    assert.ok(!hits("hunt").hunt.relatedIds.includes("horse"));
+  }
+});
+
+test("Only Asmander goes beyond the fords and Dog offers two different things", () => {
+  assert.deepEqual(envoy.stops, ["Where the Fords Meet", "Farther south"]);
+  assert.deepEqual(raid.stops, ["Plains", "Crown of the World", "Where the Fords Meet", "Plains Dogs",
+    "Shaded face", "Lookout", "Lion fire"]);
+  const cuts = land.passages.filter(p => p.break);
+  assert.deepEqual(cuts.map(p => p.to), ["Winter Runners’ mound", "Crown of the World", "Plains Dogs"]);
+  assert.ok(cuts.every(p => p.directed && !p.via && !p.mode));
+  assert.equal(events.fords.narrativeRole, "flashback");
+  assert.equal(events.prince.narrativeRole, "flashback");
+  const order = ["grass", "fords", "prince", "reply", "human", "beast", "allies", "climb", "again", "rope", "welcome", "return"];
+  for (let i = 1; i < order.length; i++) assert.ok(events[order[i - 1]].readingOrder < events[order[i]].readingOrder);
+  assert.match(timeline.geography.chronology.uncertainty, /no elapsed time/);
+  assert.ok(timeline.geography.links.some(link => link.from === "fords" && link.to === "return"));
+  assert.equal(marks["hunt-yes"].to, "yes");
+  assert.equal(marks["guest-horse"].to, "horse");
+  assert.equal(raid.visits.at(-1).links[0].hash, "#echoes-of-the-fall-steps?item=guest");
+  assert.match(marks.horse.note, /return of its messenger/);
+});
+
+test("Maniye has two parents and three forms, while the scouts have a nickname", () => {
+  const { nodes, edges, unions, sources } = kin.geography;
+  assert.deepEqual(unions, []);
+  assert.deepEqual(edges.map(e => [e.from, e.to, e.kind]), [
+    ["builder", "akrit", "ancestor"], ["akrit", "maniye", "parent"], ["queen", "maniye", "parent"],
+    ["tecuman", "sister", "kin"], ["feeds", "sathewe", "bond"],
+  ]);
+  const family = byId(nodes);
+  assert.deepEqual(family.maniye.forms.map(f => f.name), ["Wolf", "Tiger", "Champion"]);
+  assert.equal(family.maniye.generation - family.builder.generation, 3);
+  assert.match(family.maniye.forms[2].context, /Loud Thunder.*Lord Thunder/);
+  assert.deepEqual(family.sister.refs, [3]);
+  assert.deepEqual(family.feeds.refs, [1]);
+  assert.deepEqual(family.queen.refs, [2]);
+  assert.match(sources[3], /panmacmillan.com\/authors/);
+  assert.match(sources[2], /adriantchaikovsky.com/);
+});
+
+test("Every opening, scene and deep link leads to the right volume", () => {
+  for (const world of [land, timeline, kin, steps]) {
+    assert.deepEqual(world.books.map(b => b.title), titles);
+    assert.ok(Buffer.byteLength(renderThumbSVG(world)) < plateLimit(world));
+    for (const { routes, title, sources, limits } of world.books) {
+      assert.ok(limits);
+      for (const r of routes) {
+        assert.ok(r.note && r.refs.length);
+        for (const v of r.visits || []) {
+          assert.ok(v.locator.includes(title) && v.note && v.refs.length);
+          assert.equal(sources[v.refs[0]], world.geography.sources[titles.indexOf(title)]);
+          for (const { hash } of v.links) {
+            const [id, key, value] = hash.slice(1).split(/[?=]/);
+            assert.equal(id, key === "event" ? timeline.id : steps.id);
+            assert.deepEqual((key === "event" ? events : marks)[value].books, [title]);
+          }
+        }
+      }
+    }
+    const { nodes = [], vignettes = [], events: ticks = [], links = [], spec = [], sources } = world.geography;
+    for (const claim of [...nodes, ...vignettes, ...ticks, ...links, ...spec.filter(m => m.id)]) {
+      assert.ok(claim.locator && claim.note && claim.refs.length);
+      for (const i of claim.refs) assert.ok(sources[i]);
+      if (claim.books) assert.deepEqual(claim.books, [titles[claim.refs[0]]]);
+    }
+  }
+});

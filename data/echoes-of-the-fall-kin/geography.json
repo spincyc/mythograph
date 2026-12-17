@@ -1,0 +1,372 @@
+{
+  "chart": "genealogy",
+  "note": "Akrit’s grandfather built the mound. His daughter inherits two shapes. The next book raises a different question. The publisher calls the royal rivals twins. Chapter one gives two scouts the same name for the trouble they make together.",
+  "sources": [
+    "https://extracts.panmacmillan.com/extract?isbn=9780230770072",
+    "https://extracts.panmacmillan.com/extract?isbn=9781509830244",
+    "https://adriantchaikovsky.com/echoes-of-the-fall-series.html",
+    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/the-bear-and-the-serpent/9781529091434"
+  ],
+  "cartouche": [700, 52],
+  "houses": [
+    { "id": "wolf", "name": "Winter Runners", "color": "#496572" },
+    { "id": "tiger", "name": "Tiger", "color": "#aa551f" },
+    { "id": "child", "name": "Wolf and Tiger", "color": "#763342" },
+    { "id": "prince", "name": "Royal twins", "color": "#845c2b" },
+    { "id": "scouts", "name": "Scouts", "color": "#24665e" }
+  ],
+  "nodes": [
+    {
+      "id": "builder",
+      "name": "The mound builder",
+      "epithet": "Akrit’s grandfather",
+      "w": 230,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "house": "wolf",
+      "locator": "The Tiger and the Wolf · Chapter 1 · the mound’s history",
+      "note": "Maniye’s great-grandfather raised the mound. The loss of the old northern home belongs one generation further back.",
+      "refs": [0],
+      "at": [197, 218],
+      "generation": 0
+    },
+    {
+      "id": "akrit",
+      "name": "Akrit Stone River",
+      "epithet": "Chief of the Winter Runners",
+      "w": 230,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "house": "wolf",
+      "locator": "The Tiger and the Wolf · Chapter 1 · Akrit at the hunt and Maniye at home",
+      "note": "Akrit can impose the title Running Deer on a man in the clearing. At home his own daughter is afraid to face him.",
+      "refs": [0],
+      "at": [197, 445],
+      "generation": 2
+    },
+    {
+      "id": "queen",
+      "name": "The Tiger queen",
+      "epithet": "Maniye’s mother",
+      "w": 230,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "house": "tiger",
+      "locator": "The Tiger and the Wolf · Author’s synopsis, opening paragraph",
+      "refs": [2],
+      "note": "The author identifies Maniye’s mother as queen of the Tiger. The descent lines leave the circumstances of the parents’ relationship open.",
+      "at": [607, 445],
+      "generation": 2
+    },
+    {
+      "id": "maniye",
+      "name": "Maniye",
+      "epithet": "Daughter and Champion",
+      "w": 230,
+      "h": 84,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "house": "child",
+      "locator": "The Tiger and the Wolf · Author’s synopsis · The Bear and the Serpent · Chapter 1, approach and lookout",
+      "note": "In the grass she is a wolf. To climb the rock she takes her mother’s shape. The Champion who appears at the lookout is still Maniye.",
+      "refs": [2, 1],
+      "forms": [
+        {
+          "name": "Wolf",
+          "kind": "transformation",
+          "context": "Chapter 1 · Crossing the grass downwind of the Lions.",
+          "refs": [1]
+        },
+        {
+          "name": "Tiger",
+          "kind": "transformation",
+          "context": "Chapter 1 · Her mother’s shape gives her a way up the rock.",
+          "refs": [1]
+        },
+        {
+          "name": "Champion",
+          "kind": "transformation",
+          "context": "Chapter 1 · Before Dog and at the lookout. At the fire she uses a move learned from the Bear Loud Thunder. The author’s synopsis calls him Lord Thunder. Resemblance in battle gives no further kinship.",
+          "refs": [1, 2]
+        }
+      ],
+      "at": [402, 679],
+      "generation": 3
+    },
+    {
+      "id": "tecuman",
+      "name": "Tecuman",
+      "epithet": "Prince",
+      "w": 192,
+      "h": 80,
+      "size": 18,
+      "major": true,
+      "house": "prince",
+      "locator": "The Bear and the Serpent · Pan Macmillan synopsis, struggle for the throne",
+      "refs": [3],
+      "note": "The publisher names the prince Maniye supports. The warband’s task gives him no place at the Lion fire.",
+      "at": [897, 222],
+      "generation": 0
+    },
+    {
+      "id": "sister",
+      "name": "His twin sister",
+      "epithet": "Rival claimant",
+      "w": 192,
+      "h": 80,
+      "size": 18,
+      "major": true,
+      "house": "prince",
+      "locator": "The Bear and the Serpent · Pan Macmillan synopsis, struggle for the throne",
+      "refs": [3],
+      "note": "The publisher identifies her as Tecuman’s twin and opponent. Only one can rule.",
+      "at": [1229, 222],
+      "generation": 0
+    },
+    {
+      "id": "feeds",
+      "name": "Feeds on Rags",
+      "epithet": "Raven",
+      "w": 192,
+      "h": 80,
+      "size": 18,
+      "major": true,
+      "house": "scouts",
+      "locator": "The Bear and the Serpent · Chapter 1 · the Raven’s return",
+      "note": "Maniye asks where the Twins are. The Raven returns without Sathewe and reports on the Horse prisoner.",
+      "refs": [1],
+      "at": [897, 592],
+      "generation": 0
+    },
+    {
+      "id": "sathewe",
+      "name": "Sathewe",
+      "epithet": "Coyote",
+      "w": 192,
+      "h": 80,
+      "size": 18,
+      "major": true,
+      "house": "scouts",
+      "locator": "The Bear and the Serpent · Chapter 1 · the Twins and the cry from the rock",
+      "note": "Maniye hears Sathewe just before agreeing to hunt with Dog. She spots her near the fire as she charges.",
+      "refs": [1],
+      "at": [1229, 592],
+      "generation": 0
+    }
+  ],
+  "edges": [
+    {
+      "from": "builder",
+      "to": "akrit",
+      "kind": "ancestor",
+      "label": "Grandfather",
+      "pinLabel": true,
+      "note": "The Tiger and the Wolf · Chapter 1, mound history · Two generations separate the builder and Akrit."
+    },
+    {
+      "from": "akrit",
+      "to": "maniye",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "The Tiger and the Wolf · Chapter 1, the returning hunters · Maniye dreads her father’s reaction."
+    },
+    {
+      "from": "queen",
+      "to": "maniye",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "The Tiger and the Wolf · Author’s synopsis · Maniye takes after both parents."
+    },
+    {
+      "from": "tecuman",
+      "to": "sister",
+      "kind": "kin",
+      "label": "Twins",
+      "pinLabel": true,
+      "note": "The Bear and the Serpent · Pan Macmillan synopsis · The rivals for the throne are siblings."
+    },
+    {
+      "from": "feeds",
+      "to": "sathewe",
+      "kind": "bond",
+      "label": "Partners",
+      "pinLabel": true,
+      "note": "The Bear and the Serpent · Chapter 1, after the Raven’s report · Their talent for trouble earns them the nickname Twins."
+    }
+  ],
+  "unions": [],
+  "vignettes": [
+    {
+      "name": "Family memory",
+      "locator": "The Tiger and the Wolf · Chapter 1 · the Winter Runners’ mound",
+      "note": "The mound and the longhouse roof meet at a slope. This outline marks a family memory. It gives no dimensions.",
+      "refs": [0],
+      "marks": [
+        { "path": "M380 273 L476 210 L619 210 L707 273 Z", "stroke": "pen", "weight": 2, "fill": "#a58d5f" },
+        { "path": "M472 211 L477 173 L608 173 L627 211 Z", "stroke": "pen", "weight": 2, "fill": "#9d6a39" },
+        { "path": "M511 188 L547 188 L547 194 L511 194 Z", "fill": "pen" },
+        { "at": [540, 313], "text": "He raised the mound.", "size": 25, "italic": true }
+      ]
+    },
+    {
+      "name": "Her parents’ shapes",
+      "locator": "The Bear and the Serpent · Chapter 1 · Plains grass and the dark face of the rock",
+      "note": "One girl can hunt in both her father’s and her mother’s forms. The Champion also appears at the lookout.",
+      "refs": [1],
+      "marks": [
+        {
+          "path": "M237.3 746.7 L248.6 764.1 L246.6 788.3 L249.5 788.2 L241.9 788.2 L242.3 788 L243.3 765.4 L231.7 750.7 Z",
+          "fill": "#3c4951",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M173.6 750.8 L158.2 768.9 L151.6 792.3 L154.7 791.9 L147 791.9 L147.5 791.3 L153.2 766.5 L168.3 746.5 Z",
+          "fill": "#3c4951",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M222.5 729.4 L234.4 717.5 L239.5 702.2 L242.9 710.7 L248 709 L254.8 717.5 L270.1 722.6 L270.1 728.6 L256.5 731.1 L248 732.8 L242.9 744.7 L237.8 751.5 L234.8 748.8 L233.4 771.1 L225 793.2 L228.1 792.6 L220.5 792.6 L221 791.8 L227.9 770.1 L228 748.6 L219.1 758.3 L197 753.2 L183.4 748.1 L174.4 749.8 L168.5 768.9 L174.6 793.4 L177.6 794.1 L170 794.1 L170.5 794.6 L161.3 769.4 L164.5 747.6 L159.6 741.3 L154.5 734.5 L137.5 715.8 L125.6 712.4 L135.8 722.6 L152.8 727.7 L171.5 727.7 L197 731.1 Z",
+          "fill": "#536670",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M653.4 753 L656.9 751.4 L661.7 749 L666.9 746.8 L671.8 745.4 L675.6 745.6 L678.4 747.2 L682 750.5 L685.7 755 L689.6 759.7 L693.5 764 L697.6 767.2 L704.8 769.7 L711.6 769.4 L717.3 766.7 L720.5 762.1 L722.6 756.4 L724 751.1 L724.9 747.5 L720.4 746.1 L719.2 749.7 L717.7 754.9 L715.8 759.7 L713.8 762.3 L710.3 763.9 L705.9 763.9 L700.5 761.8 L697.9 759.5 L694.6 755.5 L690.9 750.7 L687 745.9 L682.7 741.6 L677.6 738.6 L671.1 738 L664.5 739.5 L658.5 741.8 L653.6 744.1 L650.2 745.4 Z",
+          "fill": "#b9511b",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M662.5 749.2 L650.7 736.2 L616.4 737.4 L578.7 732.6 L558.6 735 L550.4 724.4 L542.1 733.8 L526.8 737.4 L515 749.2 L518.5 758.6 L538.6 761 L559.8 776.3 L551.5 785.7 L538.6 788.1 L538.6 794 L562.2 794 L582.2 770.4 L586.9 788.1 L579.9 794 L596.4 794 L594 772.8 L633 768 L636.5 781 L621.2 786.9 L620 794 L642.4 794 L650.7 770.4 L666 788.1 L662.5 794 L679 794 L661.3 764.5 Z",
+          "fill": "#d5862b",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M566.9 736.2 L559.8 736.2 L566.9 751.5 L565.7 761 L571.6 748 Z",
+          "fill": "#3c271d",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M579.9 737.4 L572.8 737.4 L579.9 752.7 L578.7 762.1 L584.6 749.2 Z",
+          "fill": "#3c271d",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M592.8 738.5 L585.8 738.5 L592.8 753.9 L591.7 763.3 L597.6 750.3 Z",
+          "fill": "#3c271d",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M605.8 739.7 L598.7 739.7 L605.8 755.1 L604.6 764.5 L610.5 751.5 Z",
+          "fill": "#3c271d",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M618.8 740.9 L611.7 740.9 L618.8 756.2 L617.6 765.7 L623.5 752.7 Z",
+          "fill": "#3c271d",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M631.8 742.1 L624.7 742.1 L631.8 757.4 L630.6 766.9 L636.5 753.9 Z",
+          "fill": "#3c271d",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M644.8 743.3 L637.7 743.3 L644.8 758.6 L643.6 768 L649.5 755.1 Z",
+          "fill": "#3c271d",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        { "at": [197, 837], "text": "Wolf", "size": 26, "italic": false },
+        { "at": [607, 837], "text": "Tiger", "size": 26, "italic": false }
+      ]
+    },
+    {
+      "name": "Rival heirs",
+      "locator": "The Bear and the Serpent · Pan Macmillan synopsis, struggle for the throne",
+      "refs": [3],
+      "note": "The publisher describes twin claimants and one throne. Neither the namesake scouts nor the rescue at the rock belong to this succession.",
+      "marks": [
+        { "at": [1066, 342], "text": "Only one can rule.", "size": 34, "italic": false },
+        { "at": [1066, 392], "text": "The synopsis confirms they are twins.", "size": 23, "italic": true }
+      ]
+    },
+    {
+      "name": "Twins in mischief",
+      "locator": "The Bear and the Serpent · Chapter 1 · the absent scouts",
+      "note": "The nickname links a Raven and a Coyote. Maniye explains just how far the resemblance extends.",
+      "refs": [1],
+      "marks": [
+        {
+          "path": "M816 730.6 L848.4 719.8 L870 712.6 L839.4 658.6 L852 660.4 L859.2 649.6 L873.6 660.4 L886.2 658.6 L915 703.6 L936.6 696.4 L951 700.9 L972.6 711.7 L950.1 716.2 L933 729.7 L909.6 737.8 L911.4 766.6 L898.8 759.4 L889.8 772 L880.8 757.6 L871.8 737.8 L843 739.6 L821.4 746.8 Z",
+          "fill": "#2a211a",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M1192.8 724.4 L1182.5 740.1 L1184.4 761.9 L1181.7 761.8 L1188.6 761.8 L1188.2 761.6 L1187.3 741.3 L1197.8 728 Z",
+          "fill": "#6f4629",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M1250 728.1 L1264 744.4 L1269.8 765.5 L1267.1 765.1 L1274 765.1 L1273.5 764.6 L1268.4 742.2 L1254.8 724.3 Z",
+          "fill": "#6f4629",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M1206.1 708.9 L1195.3 698.2 L1190.8 684.4 L1187.7 692 L1183.1 690.5 L1177 698.2 L1163.2 702.7 L1163.2 708.1 L1175.5 710.4 L1183.1 711.9 L1187.7 722.6 L1192.3 728.8 L1195 726.3 L1196.3 746.4 L1203.8 766.3 L1201 765.8 L1207.9 765.8 L1207.4 765.1 L1201.1 745.5 L1201.1 726.1 L1209.1 734.9 L1229 730.3 L1241.2 725.7 L1249.3 727.2 L1254.7 744.4 L1249.2 766.4 L1246.4 767.1 L1253.3 767.1 L1252.9 767.6 L1261.2 744.9 L1258.3 725.2 L1262.7 719.6 L1267.3 713.5 L1282.6 696.6 L1293.3 693.6 L1284.1 702.7 L1268.8 707.3 L1252 707.3 L1229 710.4 Z",
+          "fill": "#9a6139",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        { "at": [1066, 829], "text": "“The Twins” is a nickname.", "size": 29, "italic": true }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "id": "family",
+      "label": "Maniye’s family",
+      "left": 39,
+      "top": 110,
+      "right": 744,
+      "bottom": 879,
+      "kind": "house"
+    },
+    {
+      "id": "crown",
+      "label": "The succession",
+      "left": 765,
+      "top": 110,
+      "right": 1360,
+      "bottom": 453,
+      "kind": "house"
+    },
+    {
+      "id": "grass",
+      "label": "The scouts in the grass",
+      "left": 765,
+      "top": 478,
+      "right": 1360,
+      "bottom": 879,
+      "kind": "house"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "chart": "stars",
+  "note": "Read across the upper sky to the fourth planet. The Mind and Horza converge there. Balveda must bring both out. Below, follow Gurgeh back to Chiark and open his return to find the drone’s two names. Each half has its own scale. Dashes follow each journey across the sky. Positions, colours and curves are schematic. The rings at Chiark and Vavatch stand for Orbitals.",
+  "sources": [
+    "https://bingebooks.com/book/consider-phlebas",
+    "https://www.supersummary.com/consider-phlebas/prologue-interlude-1-summary/",
+    "https://en.wikipedia.org/wiki/Consider_Phlebas",
+    "https://www.supersummary.com/consider-phlebas/chapter-12-epilogue-summary/",
+    "https://bingebooks.com/book/the-player-of-games",
+    "https://www.supersummary.com/the-player-of-games/summary/",
+    "https://en.wikipedia.org/wiki/The_Player_of_Games",
+    "https://www.reddit.com/r/TheCulture/comments/imat1m",
+    "https://www.reddit.com/r/TheCulture/comments/1funlem"
+  ],
+  "allEstimated": true,
+  "scale": { "label": "Two journeys · separate schematic scales" },
+  "core": "sun",
+  "lanes": [
+    {
+      "kind": "hyperlane",
+      "name": "Factory craft to The exploding ship",
+      "points": [
+        "maker",
+        [255, 208],
+        [314, 234],
+        [402, 174],
+        "burst"
+      ]
+    },
+    {
+      "kind": "hyperlane",
+      "name": "The exploding ship to Schar’s World",
+      "points": [
+        "burst",
+        [620, 133],
+        [823, 159],
+        [1064, 207],
+        "schar"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Sorpen to Hand of God 137",
+      "points": [
+        "sorpen",
+        [184, 424],
+        "hand"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "The pirate rescue",
+      "points": [
+        "hand",
+        [367, 419],
+        "cat"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Vavatch to Schar’s World",
+      "points": [
+        "vavatch",
+        [841, 464],
+        [1069, 428],
+        [1157, 360],
+        "schar"
+      ]
+    },
+    {
+      "kind": "hyperlane",
+      "name": "Chiark to Eä",
+      "points": [
+        "chiark",
+        [358, 691],
+        [589, 654],
+        "ea"
+      ]
+    },
+    {
+      "kind": "hyperlane",
+      "name": "Eä to Echronedal",
+      "points": [
+        "ea",
+        [905, 666],
+        [1025, 680],
+        "fire"
+      ]
+    },
+    {
+      "kind": "hyperlane",
+      "name": "Echronedal to Chiark",
+      "points": [
+        "fire",
+        [1040, 862],
+        [738, 897],
+        [382, 878],
+        "chiark"
+      ]
+    }
+  ],
+  "arms": [
+    [[10,284], [171,193], [311,175], [495,102], [572,10]],
+    [[1230,20], [1317,175], [1322,322], [1221,444], [1096,524]]
+  ],
+  "bodies": [
+    { "at": "sun", "name": "Yellow dwarf", "r": 49, "kind": "star", "tint": "#f8bf35" },
+    { "at": "schar", "name": "Schar’s World", "r": 70, "kind": "terrestrial", "tint": "#618eae" },
+    { "at": "sorpen", "name": "Sorpen", "r": 31, "kind": "terrestrial", "tint": "#a37153" },
+    { "at": "ea", "name": "Eä", "r": 43, "kind": "terrestrial", "tint": "#56a7a6" },
+    { "at": "fire", "name": "Echronedal", "r": 61, "kind": "terrestrial", "tint": "#dd643a" }
+  ],
+  "orbits": [
+    { "center": "sun", "rx": 75, "ry": 49.5, "name": "Orbit 1" },
+    { "center": "sun", "rx": 132, "ry": 87.12, "name": "Orbit 2" },
+    { "center": "sun", "rx": 195, "ry": 128.70000000000002, "name": "Orbit 3" },
+    { "center": "sun", "rx": 250, "ry": 165, "name": "Orbit 4" },
+    { "center": "chiark", "rx": 80, "ry": 26, "angle": -16, "kind": "zone" },
+    { "center": "chiark", "rx": 86, "ry": 32, "angle": -16, "kind": "zone" },
+    { "center": "vavatch", "rx": 80, "ry": 26, "angle": -16, "kind": "zone" },
+    { "center": "vavatch", "rx": 86, "ry": 32, "angle": -16, "kind": "zone" }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "title": "The Bear and the Serpent",
+  "sources": ["https://extracts.panmacmillan.com/extract?isbn=9781509830244"],
+  "limits": "Chapter one of The Bear and the Serpent moves between Maniye’s memories and the raid. She promises a return. The chapter leaves that journey ahead. The drawings have independent scales. Positions, paths, costumes and numbers of figures are schematic. The rock rises four human heights in chapter one. Its profile and slope are imagined.",
+  "routes": [
+    {
+      "name": "Maniye",
+      "note": "Chapter 1 · Pause in the grass for the river journey. Resume with the Plains Dogs behind the Iron Wolves. Maniye takes the climb alone.",
+      "visits": [
+        {
+          "id": "raid/grass",
+          "place": "Plains",
+          "label": "A wolf downwind",
+          "locator": "The Bear and the Serpent · Chapter 1 · opening",
+          "note": "Scent travels from the Lions to Maniye. The strange smells of these grasslands conceal a second band of hunters.",
+          "refs": [0]
+        },
+        {
+          "id": "raid/crown",
+          "place": "Crown of the World",
+          "label": "Why leave?",
+          "locator": "The Bear and the Serpent · Chapter 1 · memory of home",
+          "note": "Her followers make her a leader. Staying in the north would make her a rival.",
+          "refs": [0]
+        },
+        {
+          "id": "raid/boats",
+          "place": "Where the Fords Meet",
+          "label": "Horse Society boats",
+          "locator": "The Bear and the Serpent · Chapter 1 · memory of the river",
+          "note": "Asmander invites her south. Horse takes her downriver to its settlement. She waits for word before entering the prince’s lands.",
+          "refs": [0],
+          "links": [
+            { "label": "Who goes on?", "hash": "#echoes-of-the-fall-timeline?event=prince" }
+          ]
+        },
+        {
+          "id": "raid/dogs",
+          "place": "Plains Dogs",
+          "label": "The first offer",
+          "locator": "The Bear and the Serpent · Chapter 1 · the crescent in the grass",
+          "note": "Maniye wants the Horse captive. Once Dog has seen the Champion, he offers to hunt together. She agrees.",
+          "refs": [0],
+          "links": [
+            { "label": "Yes to the hunt", "hash": "#echoes-of-the-fall-steps?item=hunt" }
+          ]
+        },
+        {
+          "id": "raid/claws",
+          "place": "Shaded face",
+          "label": "Her mother’s shape",
+          "locator": "The Bear and the Serpent · Chapter 1 · the climb",
+          "note": "The fire lights the other face. As a tiger, Maniye can make footholds of the cracks in the rock.",
+          "refs": [0]
+        },
+        {
+          "id": "raid/crest",
+          "place": "Lookout",
+          "label": "The Champion again",
+          "locator": "The Bear and the Serpent · Chapter 1 · the sentry",
+          "note": "She reaches him as a tiger. The Champion takes over and sweeps him off the rock.",
+          "refs": [0]
+        },
+        {
+          "id": "raid/horse",
+          "place": "Lion fire",
+          "label": "A guest of Horse",
+          "locator": "The Bear and the Serpent · Chapter 1 · the rescue and Dog’s invitation",
+          "note": "The Lions have Asmander’s messenger. Maniye cuts his bonds. She puts off a visit to Dog because she owes Horse the return of their man.",
+          "refs": [0],
+          "links": [
+            { "label": "What she owes", "hash": "#echoes-of-the-fall-steps?item=guest" },
+            { "label": "Dog asks again", "hash": "#echoes-of-the-fall-timeline?event=welcome" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "major": true,
+      "stops": [
+        "Plains", "Crown of the World", "Where the Fords Meet", "Plains Dogs", "Shaded face", "Lookout",
+        "Lion fire"
+      ]
+    },
+    {
+      "name": "Asmander",
+      "note": "Chapter 1 · Maniye recalls his journey. The arrow indicates south. His reply reaches the Lions by a route we cannot draw.",
+      "visits": [
+        {
+          "id": "envoy/fords",
+          "place": "Where the Fords Meet",
+          "label": "A parting",
+          "locator": "The Bear and the Serpent · Chapter 1 · the river",
+          "note": "The Iron Wolves must avoid appearing to invade.",
+          "refs": [0]
+        },
+        {
+          "id": "envoy/south",
+          "place": "Farther south",
+          "label": "To consult his prince",
+          "locator": "The Bear and the Serpent · Chapter 1 · Asmander’s errand",
+          "note": "Asmander goes on ahead. The arrow ends short of any town or court.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0],
+      "major": true,
+      "stops": ["Where the Fords Meet", "Farther south"]
+    }
+  ]
+}
