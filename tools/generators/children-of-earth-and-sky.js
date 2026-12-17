@@ -49,6 +49,19 @@ function bayMap() {
     [828, 218], [878, 207], [912, 270], [1006, 264], [1035, 357], [990, 414], [1018, 487], [998, 541],
     strand, [1011, 664], [976, 678], [945, 777], [851, 798], [848, 851], [757, 899], [702, 1010],
     [1510, 1010], [1510, -70]], 7);
+  // Danica places the raiders’ pass east of town. Mirko remembers her family
+  // beyond the mountains. Break the inland spine at the pass, leaving Hrak
+  // and both channels free of conjectural peaks.
+  const ridges = [
+    [[1041, 53], [1117, 90], [1177, 77], [1218, 147], [1277, 166], [1311, 214]],
+    [[1357, 335], [1350, 408], [1356, 471], [1336, 558], [1343, 592], [1295, 671], [1198, 693]]
+  ];
+  const hills = [
+    [[903, 44], [981, 75], [1024, 142], [1098, 147], [1149, 196]],
+    [[1065, 377], [1119, 338], [1113, 298], [1173, 261]],
+    [[1283, 618], [1238, 645], [1175, 641]],
+    [[1143, 912], [1059, 925], [982, 893], [918, 897]]
+  ];
   const visits = [
     { id: "watch/strand", place: "The strand", label: "A stowaway",
       ...cite("opening, pushing off", "Danica tries to leave quietly. Tico jumps in and refuses to get out. Pushing him overboard would bring a volley of barking."),
@@ -102,7 +115,11 @@ function bayMap() {
     [965, 457], [766, 250], [782, 256]].map(([rx, ry], i) =>
     K.group(F.rock(rx, ry, { scale: (i % 3) * 0.4 + 1 }),
       K.line([[rx - 18, ry + 4], [rx - 3, ry + 6], [rx + 15, ry + 4]], 1, "canal")));
-  const scene = K.group(town, reefs, galley(270, 145), galley(235, 836),
+  // Mirko recalls trading across the bay. Keep the goods on Hrak so that
+  // his earlier crossing cannot be mistaken for another boat on this watch.
+  const trade = K.group(F.barrel(231, 560, { scale: 5.8 }), F.fish(306, 517, { scale: 2.5, turn: -9, tint: "#8eb9cb" }),
+    F.fish(303, 547, { scale: 2.1, turn: 6, tint: "#a3bfbe" }));
+  const scene = K.group(town, trade, reefs, galley(270, 145), galley(235, 836),
     light(...headland, 1.6), light(466, 318, 1), wind, wake, boat(x, y, 5.7),
     K.shape(K.ring(...bow, 8, 8), "glass", "#83b6c8"), K.line([[bow[0], bow[1] - 12], [bow[0], bow[1] - 78]], 1.2, "guide"),
     K.line([[bow[0] - 10, bow[1]], [518, 324]], 1.2, "guide"));
@@ -121,14 +138,15 @@ function bayMap() {
       "A lantern on the headland": [836, 127, 0, 21, "chamber"], "A light clears Hrak": [499, 372, 0, 18, "chamber"],
       "Northeast wind": [821, 327, -30, 20, "sea"],
       "Neven feels it first": [662, 721, 0, 28, "chamber"], "through Danica’s senses": [662, 753, 0, 22, "chamber"],
-      "Reefs and shallows": [448, 610, 0, 18, "sea"], "The garrison": [1275, 321, 0, 17, "chamber"]
+      "Reefs and shallows": [468, 584, 0, 18, "sea"], "The garrison": [1275, 321, 0, 17, "chamber"],
+      "Mirko’s trade": [270, 594, 0, 19, "chamber"], "The eastern pass": [1282, 260, 0, 21, "chamber"]
     }
   };
   return sheet("", "A watch on the bay",
-    "Follow the three curves from the northeast to Danica’s boat. Her grandfather notices the breeze through her senses. Later the two lights split her attention between the northern headland and the approach past Hrak. The galleys guard the two channels. The passage gives the bearings. Coastlines, reefs, symbols and course are schematic, with the boat enlarged.",
+    "Follow the three curves from the northeast to Danica’s boat. Her grandfather notices the breeze through her senses. Later the two lights split her attention between the northern headland and the approach past Hrak. The galleys guard the two channels. Mirko recalls trading fish or wine across the bay. A raiding party went east through the pass a week earlier. The passage gives the bearings. Coastlines, mountains, reefs, symbols and course are schematic, with the boat enlarged.",
     "Kay’s spring excerpt runs from Tico’s leap aboard to the first arrow. The lantern bearer’s identity is still open. The encounter with Leonora belongs to a later voyage.",
     { chart: "land", night: true, climate: "none", allEstimated: true, cartouche: [1131, 749], compass: [494, 138],
-      scale: { label: "Senjan · schematic" } }, [bay], [route], { anchors, land: { coast: [island, mainland], roads }, scene, places, passages });
+      scale: { label: "Senjan · schematic" } }, [bay], [route], { anchors, land: { coast: [island, mainland], ridges, hills, roads }, scene, places, passages });
 }
 
 // The kit needs numeric points for distance checks. Preserve their named anchors in

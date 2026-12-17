@@ -1,10 +1,24 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { plate } = require("../atlas/cartography");
+const { contains, plate } = require("../atlas/cartography");
 
 const group = "children-of-earth-and-sky";
 const [bay, time, family, wind] = require("./companion")(group, group, group + "-timeline", group + "-kin", group + "-wind");
 const [watch] = bay.books[0].routes;
+
+test("the eastern pass breaks the mountains on Senjan’s side of the bay", () => {
+  const { coast, ridges, hills } = bay.land;
+  const { titles } = bay.places;
+  const [passX, passY] = titles["The eastern pass"];
+  const mainland = coast.find(ring => contains(ring, ...titles.Senjan.slice(0, 2)));
+  assert.ok(passX > titles.Senjan[0] && contains(mainland, passX, passY));
+  assert.ok([...ridges, ...hills].flat().every(([x, y]) => contains(mainland, x, y)));
+  const north = ridges.filter(line => line.every(([, y]) => y < passY));
+  const south = ridges.filter(line => line.every(([, y]) => y > passY));
+  assert.ok(north.length && south.length);
+  assert.equal(north.length + south.length, ridges.length);
+  assert.equal(bay.land.rivers.length, 0);
+});
 
 test("Danica’s turn north stays offshore and opens the private warning", () => {
   assert.deepEqual(watch.stops, ["The strand", "Senjan bay", "Within bowshot?"]);
