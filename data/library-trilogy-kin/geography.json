@@ -1,287 +1,583 @@
 {
   "chart": "genealogy",
-  "note": "The five share a childhood after vanishing generations apart. Look above Evar to find the two figures who raised them. His account of who occupied those bodies divides his siblings. Below, two other families remember the work their fathers did.",
+  "note": "Read up from Evar through two borrowed bodies, then across to Clovis and the family she lost. The five grew up together after vanishing generations apart. Follow the lower branches for other duties that survive a death, from stitching a son’s wounds to keeping a bookshop.",
   "sources": [
-    "https://www.supersummary.com/the-book-that-wouldnt-burn/summary/",
+    "https://books.google.com/books?id=wXF6EAAAQBAJ",
+    "https://www.penguinrandomhouseretail.com/book/?isbn=9780593437926",
     "https://reactormag.com/excerpts-the-book-that-wouldnt-burn-by-mark-lawrence/",
+    "https://samples.overdrive.com/?crid=5a87010f-4248-4f1a-8929-1f0a1519cf6a&.epub-sample.overdrive.com",
     "https://www.everand.com/book/768302744/The-Book-That-Broke-the-World",
     "https://reactormag.com/excerpts-the-book-that-broke-the-world-by-mark-lawrence/",
-    "https://www.everand.com/book/841908207/The-Book-That-Held-Her-Heart"
+    "https://books.google.com/books?id=alfKEAAAQBAJ",
+    "https://samples.overdrive.com/?crid=e6bf529f-d316-43ff-85d9-7ac14c9d66dc&.epub-sample.overdrive.com",
+    "https://www.everand.com/book/841908207/The-Book-That-Held-Her-Heart",
+    "https://books.google.com/books?id=R-USEQAAQBAJ"
   ],
-  "cartouche": [700, 44],
+  "cartouche": [700, 39],
   "houses": [
-    { "id": "family", "name": "The chamber", "color": "#266864" },
-    { "id": "ganar", "name": "Arthran", "color": "#864226" },
-    { "id": "hoffman", "name": "Hoffman’s Books", "color": "#594873" }
+    {
+      "id": "family",
+      "name": "The chamber",
+      "color": "#266864",
+      "note": "Five canith taken from distinct moments share a pair of human caregivers in artificial bodies."
+    },
+    {
+      "id": "dust",
+      "name": "The Dust",
+      "color": "#aa5430",
+      "note": "Teela takes responsibility for a child who remembers losing her mother in a storm."
+    },
+    {
+      "id": "office",
+      "name": "The librarians",
+      "color": "#474975",
+      "note": "The deputy and the head librarian are married. A missing child returns with a policy opposed to her father’s."
+    },
+    {
+      "id": "ganar",
+      "name": "Arthran",
+      "color": "#864226",
+      "note": "A father’s saying survives in his daughter’s mouth. His son returns in a body built for service."
+    },
+    {
+      "id": "peers",
+      "name": "Crath",
+      "color": "#316581",
+      "note": "Meelan’s work in the library and Leetar’s service under Algar send the siblings in different directions."
+    },
+    {
+      "id": "founders",
+      "name": "The brothers",
+      "color": "#8f3130",
+      "note": "In the account the travellers use, one brother built the library and one would dismantle it."
+    },
+    {
+      "id": "hoffman",
+      "name": "Hoffman’s Books",
+      "color": "#594873",
+      "note": "Count four generations from Ruth to Anne. Ownership, management and repairs belong to different people."
+    }
   ],
   "nodes": [
+    {
+      "id": "teela",
+      "name": "Aunt Teela",
+      "epithet": "The scrap of paper",
+      "house": "dust",
+      "at": [125, 133],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "I · ch. 1, the fight and the alarm, pp. 4–10",
+      "refs": [1, 0],
+      "note": "Teela is the first person Livira asks about the marks on her scrap. She tells the girl they count beans. The answer only prompts more questions. When the settlement comes under attack she takes Livira’s hand."
+    },
+    {
+      "id": "dust-mother",
+      "name": "Livira’s mother",
+      "epithet": "Lost in a storm",
+      "house": "dust",
+      "at": [320, 133],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "I · p. 87, account of the Dust and III · ch. 3, pp. 21–23",
+      "refs": [0, 9],
+      "note": "Livira rejects the suggestion that sabbers killed her parents. A storm took her mother when she was six. At the far end of Hellet’s portal the sight of this woman inside a mud-brick hut takes the adult Livira’s breath away."
+    },
+    {
+      "id": "dust-father",
+      "name": "Livira’s father",
+      "epithet": "A septic cut",
+      "house": "dust",
+      "at": [515, 133],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "I · p. 87, Livira corrects an account of her parents’ deaths",
+      "refs": [0],
+      "note": "Teela’s explanation places the blame on the Dust. Livira distinguishes the danger that took her mother from the infected wound that took her father. The raid belongs to a later chapter in the family’s history."
+    },
     {
       "id": "livira",
       "name": "Livira",
       "epithet": "The writer",
-      "w": 173,
-      "h": 62,
-      "size": 18,
       "house": "family",
+      "at": [320, 228],
+      "w": 146,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": false,
-      "locator": "I · final retreat in the guide",
-      "refs": [0],
-      "note": "Her ghost takes up residence in an assistant. Evar comes to identify the woman he sought with the caregiver he knew.",
-      "at": [568, 129],
-      "generation": 0
+      "locator": "I · chs. 69–70, pp. 544–554 and II · The Story So Far, pp. x–xii",
+      "refs": [0, 3],
+      "note": "Livira knows books from inside an assistant’s body. Evar sees that same body as a constant in his upbringing. When he learns he has spent his life with the person he was looking for, there is almost no time to act."
     },
     {
       "id": "malar",
       "name": "Malar",
-      "epithet": "The wounded man",
-      "w": 173,
-      "h": 62,
-      "size": 18,
+      "epithet": "Soldier of Crath",
       "house": "family",
+      "at": [610, 228],
+      "w": 146,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": false,
-      "locator": "I · final retreat in the guide",
-      "refs": [0],
-      "note": "In the account of the retreat, Malar’s ghost inhabits another assistant.",
-      "at": [832, 129],
-      "generation": 0
+      "locator": "I · pp. 25, 50, 491, 509 and II · The Story So Far, p. x",
+      "refs": [0, 3],
+      "note": "A warning on the Dust gives Malar time to jump clear. Later he gets the surviving children down from their horses at Crath. By the fire in the library he is wounded himself. His work as a protector outlasts his human body."
     },
     {
       "id": "assistant",
       "name": "The Assistant",
       "epithet": "Raises the five",
-      "w": 173,
-      "h": 62,
-      "size": 18,
       "house": "family",
+      "at": [320, 325],
+      "w": 146,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": false,
-      "locator": "I · final retreat in the guide",
-      "refs": [0],
-      "note": "Evar sees the Assistant destroyed. In the guide’s account Livira persists beyond the loss of that body.",
-      "kind": "artifact",
-      "at": [568, 262],
-      "generation": 1
+      "locator": "I · pp. 77, 544–545 and II · The Story So Far, p. x",
+      "refs": [0, 3],
+      "note": "Each child gradually fitted a different fading memory of a mother to the same ivory face. The identity under that face explains the extraordinary intimacy of the household without making the children blood relations.",
+      "kind": "artifact"
     },
     {
       "id": "soldier",
       "name": "The Soldier",
       "epithet": "Raises the five",
-      "w": 173,
-      "h": 62,
-      "size": 18,
       "house": "family",
+      "at": [610, 325],
+      "w": 146,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": false,
-      "locator": "I · final retreat in the guide",
+      "locator": "II · The Story So Far, pp. x–xii and Evar’s argument with Clovis",
+      "refs": [3, 5],
+      "note": "Malar spends roughly two centuries in this body. Evar’s story asks Clovis to accept a human soldier as one of the two people who raised her, despite what human soldiers did to her birth family.",
+      "kind": "artifact"
+    },
+    {
+      "id": "clovis-home",
+      "name": "Father & sons",
+      "epithet": "Lost in the attack",
+      "house": "family",
+      "at": [829, 227],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "I · pp. 237–240 and III · The Story So Far, Clovis",
+      "refs": [0, 7],
+      "note": "Clovis’s father and two brothers lie dead behind her as she flees with her mother. Lawrence later names Oanold and his soldiers. The three lost relatives share this card to keep them distinct from Clovis’s four adoptive brothers.",
+      "kind": "composite"
+    },
+    {
+      "id": "clovis-mother",
+      "name": "Clovis’s mother",
+      "epithet": "The last command",
+      "house": "family",
+      "at": [829, 325],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "I · pp. 237–240, beside the Mechanism",
       "refs": [0],
-      "note": "The Soldier cares for the children alongside the Assistant. Evar will identify him as Malar.",
-      "kind": "artifact",
-      "at": [832, 262],
-      "generation": 1
+      "note": "She gets her daughter out of the killing ground and makes room for a staggering boy. The two peer along the corridor. With their pursuers running, she drags Clovis to the Mechanism and tells her to run."
     },
     {
       "id": "mayland",
       "name": "Mayland",
-      "epithet": "One of the five",
-      "w": 173,
-      "h": 62,
-      "size": 18,
+      "epithet": "Learns history",
       "house": "family",
+      "at": [105, 434],
+      "w": 138,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": true,
-      "locator": "I · reading room history and the guide’s account of the household",
-      "refs": [0, 1],
-      "note": "Five children vanish on separate occasions over generations. The guide counts Mayland among those raised together.",
-      "at": [172, 406],
-      "generation": 2
-    },
-    {
-      "id": "clovis",
-      "name": "Clovis",
-      "epithet": "Challenges Evar",
-      "w": 173,
-      "h": 62,
-      "size": 18,
-      "house": "family",
-      "major": true,
-      "solid": true,
-      "locator": "I · the household and II · opening argument about the Assistant",
-      "refs": [0, 3],
-      "note": "Clovis resists Evar’s identification of their caregivers. Her disagreement leaves the shared childhood intact.",
-      "at": [436, 406],
-      "generation": 2
-    },
-    {
-      "id": "evar",
-      "name": "Evar",
-      "epithet": "Names the pair",
-      "w": 173,
-      "h": 62,
-      "size": 18,
-      "house": "family",
-      "major": true,
-      "solid": true,
-      "locator": "I · the household and II · opening argument about the Assistant",
-      "refs": [0, 3],
-      "note": "Evar says Livira and Malar raised them. Trace the two diamonds up to the bodies the children knew, then follow the possession marks.",
-      "at": [700, 406],
-      "generation": 2
+      "locator": "II and III · The Story So Far, Mayland and the first portal",
+      "refs": [3, 7],
+      "note": "The others believed him dead. He had escaped a year ahead of Evar. The student of history reads repeated destruction as reason to end the library itself. He leads the faction that takes the unconscious Evar away.",
+      "solid": true
     },
     {
       "id": "kerrol",
       "name": "Kerrol",
       "epithet": "Believes Evar means it",
-      "w": 173,
-      "h": 62,
-      "size": 18,
       "house": "family",
+      "at": [286, 434],
+      "w": 138,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": true,
-      "locator": "I · the household and II · opening argument about the Assistant",
-      "refs": [0, 3],
-      "note": "Kerrol defends Evar’s sincerity. That tells us what he thinks about his brother’s honesty, without giving a second sighting of Livira.",
-      "at": [964, 406],
-      "generation": 2
+      "locator": "II · pp. 20–23, Kerrol’s explanation",
+      "refs": [5, 3],
+      "note": "Kerrol vouches for Evar’s sincerity while withholding assent to the identification itself. His own promise to find Livira gets Evar to move, but the proposed return to the Mechanism depends on a book Evar no longer has.",
+      "solid": true
+    },
+    {
+      "id": "evar",
+      "name": "Evar",
+      "epithet": "Names the pair",
+      "house": "family",
+      "at": [467, 434],
+      "w": 138,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "I · ch. 70 and II · pp. 20–23",
+      "refs": [0, 3, 5, 2],
+      "note": "Evar spent a decade in the Mechanism with Livira’s book. He races home through the pool only to find that the skeer have destroyed both caregivers. Clovis and Kerrol lead him through the open door.",
+      "solid": true
     },
     {
       "id": "starval",
       "name": "Starval",
-      "epithet": "One of the five",
-      "w": 173,
-      "h": 62,
-      "size": 18,
+      "epithet": "Trained in stealth",
       "house": "family",
+      "at": [648, 434],
+      "w": 138,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": true,
-      "locator": "I · reading room history and the guide’s account of the household",
-      "refs": [0, 1],
-      "note": "The guide counts Starval among the five. Nothing here assigns any of the children a particular place in the sequence of disappearances.",
-      "at": [1228, 406],
-      "generation": 2
+      "locator": "II · The Story So Far, Starval and III · pp. 261–264",
+      "refs": [3, 7, 9],
+      "note": "The brother practised in assassination becomes Evar’s opponent. In the mud, the blow that should have killed Evar releases a new resource in his veins. Evar later helps his brother to his feet.",
+      "solid": true
+    },
+    {
+      "id": "clovis",
+      "name": "Clovis",
+      "epithet": "Challenges Evar",
+      "house": "family",
+      "at": [829, 434],
+      "w": 138,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "I · pp. 237–240, II · opening dispute and III · The Story So Far, Clovis",
+      "refs": [0, 5, 7],
+      "note": "Clovis survived a massacre by humans. She challenges the claim that two humans raised her, yet steps between her brothers when Evar turns on Kerrol. Her later decision to take Evar through a portal makes his survival her concern.",
+      "solid": true
+    },
+    {
+      "id": "yamala",
+      "name": "Yamala",
+      "epithet": "Head librarian",
+      "house": "office",
+      "at": [1044, 136],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "I · pp. 350, 539–541 and II · The Story So Far, Yute",
+      "refs": [0, 3],
+      "note": "Livira earns the right to know her name well before she can get a meeting. Mayland confronts Yute with Yamala in his power. The next volume identifies the head librarian he killed as Yute’s wife."
+    },
+    {
+      "id": "yute",
+      "name": "Yute",
+      "epithet": "Deputy and father",
+      "house": "office",
+      "at": [1262, 136],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "II · The Story So Far, p. xi and pp. 355–358",
+      "refs": [3, 6],
+      "note": "A former assistant, Yute has lived in a partly human body for about a millennium. The deputy who once helped civilians out of the Exchange now offers a third way out of the reading room, separate from his daughter’s."
+    },
+    {
+      "id": "yolanda",
+      "name": "Yolanda",
+      "epithet": "Returns as a child",
+      "house": "office",
+      "at": [1262, 245],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "II · pp. 304–309, 351, 355–356 and III · The Story So Far, p. xi",
+      "refs": [6, 7],
+      "note": "Yute’s missing daughter still looks like a child after years in the library. Her refusal to return to her father comes into focus beside the pools. She offers to realise Irad’s vision while Yute pleads for compromise.",
+      "solid": true
+    },
+    {
+      "id": "jaspeth",
+      "name": "Jaspeth",
+      "epithet": "Would destroy it",
+      "house": "founders",
+      "at": [1044, 434],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "III · The Story So Far, p. x and pp. 142–143",
+      "refs": [7, 9],
+      "note": "In front of two statues, Yute assigns Jaspeth the argument for burning a whole library to keep a poisonous book from surviving. Mayland takes that side. The statue marks an argument the brothers’ proxies keep renewing."
+    },
+    {
+      "id": "irad",
+      "name": "Irad",
+      "epithet": "Built the library",
+      "house": "founders",
+      "at": [1262, 434],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "II · p. 355 and III · pp. 142–143, 363",
+      "refs": [6, 9],
+      "note": "The builder would keep the record available even when a reader might misuse it. His representative insists on relaxing limits. The final account of where magic can gather describes a settlement among heirs to three positions."
     },
     {
       "id": "ganar-father",
       "name": "Their father",
       "epithet": "Stitches the wounds",
-      "w": 176,
-      "h": 62,
-      "size": 18,
       "house": "ganar",
+      "at": [229, 567],
+      "w": 146,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": false,
-      "locator": "II · chapter 1, recovery and the day of the breach",
-      "refs": [2],
-      "note": "He sews up Hellet’s wounds. Later Celcha wakes with her father’s morning words and remembers him through them.",
-      "at": [326.5, 603],
-      "generation": 0
+      "locator": "II · ch. 1, the week in the barracks and the morning bell",
+      "refs": [4],
+      "note": "He uses the skills with which he patches a coat to close the wounds on his son’s back. Ten years later, at the sound of a bar struck like a bell, his daughter still wakes with his saying about a day’s work on her lips."
     },
     {
       "id": "celcha",
       "name": "Celcha",
       "epithet": "Finds the book",
-      "w": 176,
-      "h": 62,
-      "size": 18,
       "house": "ganar",
+      "at": [129, 684],
+      "w": 146,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": true,
-      "locator": "II · chapter 1, recovery and the day of the breach",
-      "refs": [2],
-      "note": "She pries the pages apart. Her brother takes the book just before the overseer arrives. Celcha thinks he knew the danger.",
-      "at": [172.5, 781],
-      "generation": 1
+      "locator": "II · ch. 1, pp. 191–194 and III · The Story So Far, Celcha",
+      "refs": [4, 6, 7],
+      "note": "She remembers the fear on her brother’s face better than his account of bad luck. Later she puts the same confidence in her judgment of who harmed her people. Lawrence’s recap specifically corrects her blame of Livira and Evar."
     },
     {
       "id": "hellet",
       "name": "Hellet",
       "epithet": "Takes the book",
-      "w": 176,
-      "h": 62,
-      "size": 18,
       "house": "ganar",
+      "at": [329, 684],
+      "w": 146,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": true,
-      "locator": "II · chapter 1, recovery and the day of the breach",
-      "refs": [2],
-      "note": "He calls it bad timing. Years later Celcha is still thinking of the injured boy as she watches him attack the buried wall.",
-      "at": [480.5, 781],
-      "generation": 1
+      "locator": "II · ch. 1 and pp. 17–18, 34",
+      "refs": [4, 6],
+      "note": "The younger child takes the punishment. As an adult he uses stones to show how to reproduce shelf order among the stacks. At the library entrance an assistant notices the two companions whom his sister once could not see."
+    },
+    {
+      "id": "hellet-shell",
+      "name": "The white figure",
+      "epithet": "Once Hellet",
+      "house": "ganar",
+      "at": [329, 816],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "II · pp. 313, 347–354 and III · The Story So Far, three portals",
+      "refs": [6, 7],
+      "note": "Yolanda identifies the assistant outside the Mechanism as the former Hellet. His sister’s creation beats him to death in a side chamber. The division of the survivors starts with his blood.",
+      "kind": "artifact",
+      "solid": true
+    },
+    {
+      "id": "machine",
+      "name": "The giant",
+      "epithet": "Celcha’s creation",
+      "house": "ganar",
+      "at": [129, 816],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "II · pp. 312, 347, 352–354 and III · The Story So Far, Celcha",
+      "refs": [6, 7],
+      "note": "The mechanical ganar resembles its maker. Its attack tests the protection that Hellet can hold in place. The identity of its victim makes Celcha’s pursuit of vengeance a disaster for her own family.",
+      "kind": "artifact",
+      "solid": true
+    },
+    {
+      "id": "meelan",
+      "name": "Meelan",
+      "epithet": "Library trainee",
+      "house": "peers",
+      "at": [501, 576],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "II · The Story So Far, pp. xi–xii and III · Leetar’s entry",
+      "refs": [3, 7],
+      "note": "Meelan gets out of the fire with Arpix, Jella and Salamonda through the opening Livira makes. He and his sister leave by different routes. In the next account it is Leetar whose name carries the news of his death."
+    },
+    {
+      "id": "leetar",
+      "name": "Leetar",
+      "epithet": "Diplomatic service",
+      "house": "peers",
+      "at": [705, 576],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "II · The Story So Far, pp. xi–xii and III · pp. 96, 176",
+      "refs": [3, 7, 9],
+      "note": "Meelan’s sister works under Lord Algar. With the refugees whom Yute directs, she takes a different way out of Crath from her brother. After his loss she and Livira have the subject of brothers in common."
+    },
+    {
+      "id": "algar",
+      "name": "Lord Algar",
+      "epithet": "Wants the book used",
+      "house": "peers",
+      "at": [705, 715],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "II · ch. 46, pp. 362–363 and III · The Story So Far, prisoners",
+      "refs": [6, 7],
+      "note": "Leetar’s superior has Livira’s manuscript. When he shifts it and the fracture follows, the captive librarian becomes valuable to him. His attempt to use the book leaves Arpix outside the three escaping parties."
+    },
+    {
+      "id": "arpix",
+      "name": "Arpix",
+      "epithet": "Prisoner and scholar",
+      "house": "peers",
+      "at": [501, 715],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "II · ch. 46, pp. 362–363 and III · pp. 35–36, 361",
+      "refs": [6, 9],
+      "note": "The man forced to give Algar his name recognises pages that once hid inside other books. The traveller’s guide to Tru eventually identifies Arpix Eventari as the academic who runs its library.",
+      "solid": true
     },
     {
       "id": "ruth",
       "name": "Ruth",
       "epithet": "Owns the shop",
-      "w": 187,
-      "h": 62,
-      "size": 18,
       "house": "hoffman",
+      "at": [912, 563],
+      "w": 146,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": false,
-      "locator": "III · chapter 1, first steps and the rear wall",
-      "refs": [4],
-      "note": "Great-grandmother Ruth is still alive. The shop her son calls his library belongs to her.",
-      "at": [846.5, 539],
-      "generation": 0
+      "locator": "III · ch. 1, Anne’s first steps",
+      "refs": [8],
+      "note": "At ninety-three Anne’s great-grandmother is still alive. The bookshop belongs to her even though her son calls the place his library. A run of family duties passes down the page without establishing a transfer of title."
     },
     {
       "id": "grandfather",
       "name": "Grandfather",
       "epithet": "Runs the shop",
-      "w": 187,
-      "h": 62,
-      "size": 18,
       "house": "hoffman",
+      "at": [912, 688],
+      "w": 146,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": false,
-      "locator": "III · chapter 1, first steps and the rear wall",
-      "refs": [4],
-      "note": "He leaves Anne to count customers. His crooked aisles give them privacy and make that tally hard to check.",
-      "at": [846.5, 672],
-      "generation": 1
+      "locator": "III · ch. 1, the rear door and the count",
+      "refs": [8],
+      "note": "Ruth’s son arranges privacy for customers by letting shelves turn and double back. He leaves his granddaughter to keep count on a dark November afternoon. The bends frustrate her efforts to check the count."
     },
     {
       "id": "repairer",
       "name": "Anne’s father",
       "epithet": "Repaired rare books",
-      "w": 187,
-      "h": 62,
-      "size": 18,
       "house": "hoffman",
+      "at": [1093, 688],
+      "w": 146,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": false,
-      "locator": "III · chapter 1, workshop and questions",
-      "refs": [4],
-      "note": "Anne remembers the single workshop door at the rear. Later she tells Schmidt that her father is dead.",
-      "at": [1188.5, 672],
-      "generation": 1
+      "locator": "III · ch. 1, the workshop and Schmidt’s questions",
+      "refs": [8],
+      "note": "The single door in the rear wall once led to her father’s repair work. His death is one of the things she tells Schmidt. An entrance behind the counter is a memory of his trade, though Anne never sees Yute enter."
+    },
+    {
+      "id": "anne-mother",
+      "name": "Anne’s mother",
+      "epithet": "Lost to illness",
+      "house": "hoffman",
+      "at": [1274, 688],
+      "w": 146,
+      "h": 56,
+      "size": 17,
+      "major": true,
+      "locator": "III · ch. 20, p. 142, before the statues",
+      "refs": [9],
+      "note": "A remark about brothers makes Anne think of her own family. She had no siblings and her mother died of tuberculosis before Anne could retain a clear memory of her face. She recognises something of her father in her chin."
     },
     {
       "id": "anne",
       "name": "Anne Hoffman",
       "epithet": "Watches the door",
-      "w": 187,
-      "h": 62,
-      "size": 18,
       "house": "hoffman",
+      "at": [1093, 818],
+      "w": 146,
+      "h": 56,
+      "size": 17,
       "major": true,
-      "solid": true,
-      "locator": "III · chapter 1, Schmidt’s questions",
-      "refs": [4],
-      "note": "She explains that her grandfather runs the shop and is away. The shop offers less protection than she hoped.",
-      "at": [1017.5, 807],
-      "generation": 2
+      "locator": "III · chs. 1–2 and pp. 337–342, the playground",
+      "refs": [8, 9],
+      "note": "The girl who missed two entrances later recognises the visitors after an interval that she and they have experienced very differently. They sit down and listen as she tells them what must be passed on to children.",
+      "solid": true
     }
   ],
   "edges": [
+    {
+      "from": "teela",
+      "to": "livira",
+      "kind": "kin",
+      "label": "Aunt",
+      "pinLabel": true,
+      "note": "I · ch. 1. The woman who sends Livira for water also calls her close during the attack. Her precise connection to either parent is left open."
+    },
+    {
+      "from": "dust-mother",
+      "to": "livira",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "III · pp. 21–23. The portal brings Livira to the home of the mother whose face she has missed since childhood."
+    },
+    {
+      "from": "dust-father",
+      "to": "livira",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "I · p. 87. Livira corrects a stranger’s account of how the two parents died."
+    },
     {
       "from": "livira",
       "to": "assistant",
       "kind": "possession",
       "label": "Inhabits",
       "pinLabel": true,
-      "note": "I · final retreat in the guide · The ghost occupies a mechanical body.",
+      "note": "I · pp. 544–545. An assistant’s knowledge comes with the enamel shell. Livira’s survival as a ghost after the shell breaks reveals that they can be separated.",
+      "layer": "overlay"
+    },
+    {
+      "from": "malar",
+      "to": "soldier",
+      "kind": "possession",
+      "label": "Inhabits",
+      "pinLabel": true,
+      "note": "II · The Story So Far, pp. x–xi. Malar’s name and occupation survive in different ways. The children know the profession long before Evar can supply the name.",
       "layer": "overlay"
     },
     {
@@ -290,16 +586,7 @@
       "kind": "foster",
       "label": "Raises",
       "pinLabel": true,
-      "note": "I · reading room history and the guide’s account of the household · The two caregivers bring up Evar and the other four together."
-    },
-    {
-      "from": "malar",
-      "to": "soldier",
-      "kind": "possession",
-      "label": "Inhabits",
-      "pinLabel": true,
-      "note": "I · final retreat in the guide · The ghost occupies a mechanical body.",
-      "layer": "overlay"
+      "note": "I · pp. 36, 77. The Mechanism gives five children back at once. The same assistant comes to stand in for all their mothers."
     },
     {
       "from": "soldier",
@@ -307,39 +594,79 @@
       "kind": "foster",
       "label": "Raises",
       "pinLabel": true,
-      "note": "I · reading room history and the guide’s account of the household · The two caregivers bring up Evar and the other four together."
+      "note": "II · The Story So Far, pp. x–xi. The Soldier shares the care of Evar and the other four. The link follows the child who identifies both caregivers."
+    },
+    {
+      "from": "clovis-home",
+      "to": "clovis-mother",
+      "kind": "kin",
+      "label": "Family",
+      "pinLabel": true,
+      "note": "I · p. 237. The mother and daughter are the two fleeing members of the household. This grouping makes no claim about a marriage ceremony."
+    },
+    {
+      "from": "clovis-mother",
+      "to": "clovis",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "I · p. 240. The mother’s last effort puts her daughter within reach of the machine that separates this family from the next."
     },
     {
       "from": "mayland",
-      "to": "clovis",
-      "kind": "kin",
-      "label": "Siblings",
-      "pinLabel": true,
-      "note": "I · reading room history and the guide’s account of the household · The five become siblings by adoption. Evar stands here between the two siblings who hear his claim."
-    },
-    {
-      "from": "clovis",
-      "to": "evar",
-      "kind": "kin",
-      "label": "Siblings",
-      "pinLabel": true,
-      "note": "I · reading room history and the guide’s account of the household · The five become siblings by adoption. Evar stands here between the two siblings who hear his claim."
-    },
-    {
-      "from": "evar",
       "to": "kerrol",
       "kind": "kin",
       "label": "Siblings",
       "pinLabel": true,
-      "note": "I · reading room history and the guide’s account of the household · The five become siblings by adoption. Evar stands here between the two siblings who hear his claim."
+      "note": "II · The Story So Far, p. xi. A student of motives and a student of history grow up together, then commit to rival futures for the library."
     },
     {
       "from": "kerrol",
+      "to": "evar",
+      "kind": "kin",
+      "label": "Siblings",
+      "pinLabel": true,
+      "note": "II · pp. 20–23. The brother who had drawn Evar through the door now has to defend the promise that persuaded him."
+    },
+    {
+      "from": "evar",
       "to": "starval",
       "kind": "kin",
       "label": "Siblings",
       "pinLabel": true,
-      "note": "I · reading room history and the guide’s account of the household · The five become siblings by adoption. Evar stands here between the two siblings who hear his claim."
+      "note": "III · pp. 261–264. The brothers’ fight tests the difference between the blood in Evar’s veins and the blood Starval expected to shed."
+    },
+    {
+      "from": "starval",
+      "to": "clovis",
+      "kind": "kin",
+      "label": "Siblings",
+      "pinLabel": true,
+      "note": "III · The Story So Far, first portal. Both choose the same opening as Mayland. Clovis is bringing an unconscious brother with her."
+    },
+    {
+      "from": "yute",
+      "to": "yolanda",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "II · pp. 351, 356. Livira addresses Yute’s daughter. When she chooses her route, Yute addresses the gulf between age and youth."
+    },
+    {
+      "from": "jaspeth",
+      "to": "irad",
+      "kind": "kin",
+      "label": "Brothers",
+      "pinLabel": true,
+      "note": "III · The Story So Far, p. x. This is the creation story used by Livira and her companions. The novel explicitly allows more than one account."
+    },
+    {
+      "from": "irad",
+      "to": "yolanda",
+      "kind": "bond",
+      "label": "Chooses",
+      "pinLabel": true,
+      "note": "II · p. 355. At the pool Yolanda says Irad charged her with representing his cause. The attachment is political."
     },
     {
       "from": "ganar-father",
@@ -347,7 +674,7 @@
       "kind": "parent",
       "label": "Father",
       "pinLabel": true,
-      "note": "II · chapter 1, recovery and the day of the breach · Celcha remembers how differently their father seemed to love his two children."
+      "note": "II · ch. 1. Celcha repeats his morning words even though she has never seen the money they mention."
     },
     {
       "from": "ganar-father",
@@ -355,7 +682,7 @@
       "kind": "parent",
       "label": "Father",
       "pinLabel": true,
-      "note": "II · chapter 1, recovery and the day of the breach · Celcha remembers how differently their father seemed to love his two children."
+      "note": "II · ch. 1. A week of recovery is allowed for the boy whose flesh his father has sewn together."
     },
     {
       "from": "celcha",
@@ -363,7 +690,56 @@
       "kind": "kin",
       "label": "Siblings",
       "pinLabel": true,
-      "note": "II · chapter 1, recovery and the day of the breach · Celcha stands close behind her younger brother when he returns to work, ready to catch him if he falls."
+      "note": "II · ch. 1. After Hellet’s recovery Celcha stands close enough to catch him if he falls on the way back to work."
+    },
+    {
+      "from": "hellet",
+      "to": "hellet-shell",
+      "kind": "identity",
+      "label": "Becomes",
+      "pinLabel": true,
+      "note": "II · p. 313. Yolanda identifies the white figure as Celcha’s brother Hellet.",
+      "crossRow": true
+    },
+    {
+      "from": "celcha",
+      "to": "machine",
+      "kind": "creation",
+      "label": "Builds",
+      "pinLabel": true,
+      "note": "III · The Story So Far, pp. xi–xii. The maker and the mechanical likeness that acts on her grievance are separate."
+    },
+    {
+      "from": "machine",
+      "to": "hellet-shell",
+      "kind": "bond",
+      "label": "Kills",
+      "pinLabel": true,
+      "note": "II · pp. 352–354. The resistance gives way and the creature swings the broken body at Evar."
+    },
+    {
+      "from": "meelan",
+      "to": "leetar",
+      "kind": "kin",
+      "label": "Siblings",
+      "pinLabel": true,
+      "note": "II · The Story So Far, p. xi. Lawrence names both occupations in the entry on Meelan."
+    },
+    {
+      "from": "leetar",
+      "to": "algar",
+      "kind": "bond",
+      "label": "Serves",
+      "pinLabel": true,
+      "note": "II · The Story So Far, p. xi. Leetar enters the diplomatic corps under Algar. The relationship gives no evidence that she shares his aims."
+    },
+    {
+      "from": "algar",
+      "to": "arpix",
+      "kind": "bond",
+      "label": "Holds",
+      "pinLabel": true,
+      "note": "III · pp. 35–36. A soldier removes the gag so the captive can respond to the man who needs a reader."
     },
     {
       "from": "ruth",
@@ -371,7 +747,7 @@
       "kind": "parent",
       "label": "Mother",
       "pinLabel": true,
-      "note": "III · chapter 1, first steps and the rear wall · Ruth is his mother."
+      "note": "III · ch. 1. Ruth is explicitly the mother of the man Anne calls Grandfather."
     },
     {
       "from": "grandfather",
@@ -379,7 +755,7 @@
       "kind": "ancestor",
       "label": "Grandfather",
       "pinLabel": true,
-      "note": "III · chapter 1, Schmidt’s questions · Anne names the man who runs the shop as her grandfather."
+      "note": "III · ch. 1. The manager is a grandparent. The family’s shared work in books would not by itself identify which parent is his child."
     },
     {
       "from": "repairer",
@@ -387,40 +763,67 @@
       "kind": "parent",
       "label": "Father",
       "pinLabel": true,
-      "note": "III · chapter 1, Schmidt’s questions · Anne tells Schmidt of his death."
+      "note": "III · ch. 1. The workshop and the officer’s question identify the dead parent and what he did."
+    },
+    {
+      "from": "anne-mother",
+      "to": "anne",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "III · p. 142. The memory of illness survives even as the woman’s face fades."
     }
   ],
-  "unions": [],
+  "unions": [
+    {
+      "id": "librarians",
+      "partners": ["yamala", "yute"],
+      "kind": "marriage",
+      "at": [1153, 136],
+      "label": "Married",
+      "pinLabel": true,
+      "note": "II · The Story So Far, p. xi. The entry for the deputy identifies his late wife by name and office. The attack has already ended the marriage by the time the reader gets this confirmation."
+    }
+  ],
   "vignettes": [
     {
-      "name": "The five children",
-      "locator": "I · reading room history and the guide’s account of the household",
-      "refs": [0, 1],
-      "note": "Disappearances over generations lead to one shared childhood.",
+      "name": "Clovis’s first home",
+      "locator": "I · pp. 237–240",
+      "refs": [0],
+      "note": "Read down to Clovis from the family she lost. Read sideways to the four brothers she acquired through the Mechanism.",
       "marks": [
-        { "at": [238, 190], "text": "Five children disappear", "size": 26, "italic": true },
-        { "at": [238, 225], "text": "over generations.", "size": 26, "italic": true },
-        { "at": [1145, 190], "text": "Two caregivers raise them", "size": 26, "italic": true },
-        { "at": [1145, 225], "text": "as one family.", "size": 26, "italic": true }
+        { "at": [813, 125], "text": "Before the five", "size": 18, "italic": true },
+        { "at": [813, 148], "text": "there was another family.", "size": 18, "italic": true }
       ]
     },
     {
-      "name": "A brother’s explanation",
-      "locator": "II · chapter 1, recovery and the day of the breach",
-      "refs": [2],
-      "note": "Celcha sees fear. Hellet denies foreknowledge.",
+      "name": "One disputed inheritance",
+      "locator": "II · pp. 355–356 and III · The Story So Far",
+      "refs": [6, 7],
+      "note": "Yute’s daughter speaks for one founder. A different sibling takes up the other’s claim. Kerrol goes with Yute.",
       "marks": [
-        { "at": [326, 865], "text": "Bad luck, says Hellet. Celcha doubts it.", "size": 22, "italic": true }
+        { "at": [1044, 234], "text": "Mayland chooses", "size": 18, "italic": true },
+        { "at": [1044, 257], "text": "Jaspeth’s cause.", "size": 18, "italic": true }
       ]
     },
     {
-      "name": "Two jobs",
-      "locator": "III · chapter 1, first steps and the rear wall",
-      "refs": [4],
-      "note": "Anne’s grandfather gives her the count to keep.",
+      "name": "A later appointment",
+      "locator": "III · ch. 50, p. 361",
+      "refs": [9],
+      "note": "The guide identifies the prisoner by his full name and later office, far from Lord Algar’s command.",
       "marks": [
-        { "at": [1187, 541], "text": "One owns the shop.", "size": 21, "italic": true },
-        { "at": [1187, 574], "text": "Another keeps it.", "size": 21, "italic": true }
+        { "at": [604, 808], "text": "In Tru, Arpix runs", "size": 18, "italic": true },
+        { "at": [604, 831], "text": "a library of his own.", "size": 18, "italic": true }
+      ]
+    },
+    {
+      "name": "The proprietor",
+      "locator": "III · ch. 1, shop and repair room",
+      "refs": [8],
+      "note": "The shop survives two of Anne’s parents. The first chapter still names the oldest woman on this branch as owner.",
+      "marks": [
+        { "at": [1182, 551], "text": "One owns the shop.", "size": 18, "italic": true },
+        { "at": [1182, 574], "text": "Another keeps it.", "size": 18, "italic": true }
       ]
     }
   ],
@@ -429,20 +832,47 @@
     {
       "id": "chamber",
       "label": "I · The adopted family",
-      "left": 40,
-      "right": 1360,
-      "top": 82,
-      "bottom": 459,
+      "left": 24,
+      "right": 907,
+      "top": 74,
+      "bottom": 479,
       "kind": "house"
     },
-    { "id": "dig", "label": "II · Arthran", "left": 40, "right": 618, "top": 484, "bottom": 891, "kind": "house" },
+    {
+      "id": "office",
+      "label": "Yute’s household",
+      "left": 927,
+      "right": 1376,
+      "top": 74,
+      "bottom": 310,
+      "kind": "house"
+    },
+    {
+      "id": "founders",
+      "label": "The founding dispute",
+      "left": 927,
+      "right": 1376,
+      "top": 353,
+      "bottom": 479,
+      "kind": "house"
+    },
+    { "id": "dig", "label": "II · Arthran", "left": 24, "right": 411, "top": 499, "bottom": 893, "kind": "house" },
+    {
+      "id": "city",
+      "label": "The separated readers",
+      "left": 428,
+      "right": 786,
+      "top": 499,
+      "bottom": 893,
+      "kind": "house"
+    },
     {
       "id": "shop",
       "label": "III · Hoffman’s Books",
-      "left": 643,
-      "right": 1360,
-      "top": 484,
-      "bottom": 891,
+      "left": 805,
+      "right": 1376,
+      "top": 499,
+      "bottom": 893,
       "kind": "house"
     }
   ]

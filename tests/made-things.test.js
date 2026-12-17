@@ -4,7 +4,7 @@ const { loadReader, checkRoute } = require("./reader-route");
 const diagram = require("../atlas/render/diagram");
 const [board, halls] = require("./companion")("made-things", "made-things", "made-things-land");
 
-test("Rosso and Arc assess the same golem independently of the reported mission", () => {
+test("Rosso weighs the find and Effl warns Arc about its danger", () => {
   const reader = loadReader();
   checkRoute(reader, board, "#made-things?item=golem", "golem");
   const g = board.geography, geometry = diagram.prepare(g, {});
@@ -16,10 +16,15 @@ test("Rosso and Arc assess the same golem independently of the reported mission"
   }
   const golem = item("golem");
   assert.deepEqual(golem.relatedIds.sort(), ["arc", "danger", "rosso", "weight"]);
-  for (const [id, page] of [["rosso", "PT55"], ["arc", "PT61"]]) {
+  for (const [id, page, terms] of [["rosso", "PT55", ["golem"]], ["arc", "PT61", ["golem", "Arc", "Shallis"]]]) {
     assert.equal(item(id).locator, page);
-    assert.deepEqual(item(id).refs.map(i => new URL(g.sources[i]).searchParams.get("pg")), [page]);
+    const refs = item(id).refs.map(i => new URL(g.sources[i]).searchParams);
+    assert.deepEqual(refs.map(r => r.get("pg")), terms.map(() => page));
+    assert.deepEqual(refs.map(r => r.get("vq")), terms);
   }
+  assert.match(item("arc").note, /Arc wants to rescue.*Effl the Scrimshander.*warning/);
+  assert.match(item("danger").note, /Effl/);
+  assert.match(golem.locator, /PT106, PT110/);
   const report = g.spec.find(m => m.id === "delegation");
   assert.deepEqual([report.from, report.to, report.line], ["tef", "envoy", "dashed"]);
   assert.match(g.sources[report.refs[0]], /publishersweekly/);
@@ -50,19 +55,57 @@ test("Tam climbs for a day and his daughter rides with a summons to the same She
   assert.match(tower.limits, /day.*year.*untimed/);
 });
 
-test("The crew’s admission stays separate from the earlier escape and the two judgments", () => {
+test("The crew passes the crypts and dry sewers before entering the workshop from below", () => {
   const [city] = halls.books;
   const [crew, escape, pair, arrival] = city.routes;
-  assert.deepEqual(crew.stops, ["Meeting place", "Palace wall", "Cellars", "Golem"]);
-  assert.deepEqual(crew.visits.map(v => v.id), ["crew/meeting", "crew/wall", "crew/cellars", "crew/golem"]);
-  assert.deepEqual(crew.visits.map(v => v.refs.map(i => new URL(city.sources[i]).searchParams.get("pg"))),
-    [["PT45"], ["PT50"], ["PT50"], ["PT55", "PT61"]]);
+  assert.deepEqual(crew.stops, ["Meeting place", "Palace wall", "Cellars", "Chapel crypts",
+    "Dry sewers", "Fissure", "Vaults", "Grate", "Red lamps", "Golem"]);
+  assert.deepEqual(crew.visits.map(v => v.id), ["crew/meeting", "crew/wall", "crew/cellars", "crew/crypts",
+    "crew/sewers", "crew/leap", "crew/vault", "crew/grate", "crew/bench", "crew/golem"]);
+  const pages = v => v.refs.map(i => new URL(city.sources[i]).searchParams.get("pg"));
+  assert.deepEqual(crew.visits.map(pages), [["PT45"], ["PT50"], ["PT50", "PT1", "PT1"],
+    ["PT50"], ["PT50"], ["PT50"], ["PT50"], ["PT1", "PT1"], ["PT1", "PT52", "PT1", "PT1"],
+    ["PT55", "PT61", "PT61"]]);
   assert.ok(crew.visits.slice(1, 3).every(v => v.locator === "PT50"));
-  assert.ok(halls.passages.find(p => p.from === "Cellars" && p.to === "Golem")?.break);
+  for (const visit of crew.visits.slice(3, 7)) {
+    assert.match(visit.locator, /^PT50/);
+    assert.equal(new URL(city.sources[visit.refs[0]]).searchParams.get("vq"), "sewer");
+  }
+  const through = (from, to) => halls.passages.find(p => p.from === from && p.to === to);
+  assert.ok(through("Fissure", "Vaults").via.length);
+  assert.ok(through("Vaults", "Grate").break);
+  assert.ok(through("Grate", "Red lamps").via.length);
+  assert.ok(through("Red lamps", "Golem").break);
   assert.deepEqual(escape.stops.slice(1, 4), ["Redfountain Square", "Lancemill Alley bridge", "Barrio"]);
   assert.deepEqual(pair.stops.slice(-2), ["Attic", "Beetle Chamber"]);
   assert.deepEqual(arrival.stops.slice(0, 3), ["Forest Tower", "Orvenizzo", "Siderea"]);
   assert.match(arrival.visits[1].locator, /Ch. 2/);
+});
+
+test("The rescue uses a different entrance and returns to the colony’s hoard", () => {
+  const [city] = halls.books;
+  const [, , , , work, captive, scouts, second, closing] = city.routes;
+  const reader = loadReader();
+  const at = id => {
+    const match = reader.findVisit(halls, id);
+    return match.route.visits[match.index];
+  };
+  assert.deepEqual(work.stops.slice(0, 3), ["Beetle Chamber", "Blue Lantern", "Workbench"]);
+  assert.deepEqual(captive.stops.slice(-3), ["Cell", "Golem", "Metal wrist"]);
+  assert.match(at("captive/name").note, /claims to have made itself/);
+  assert.match(at("captive/wrist").note, /magic spreads into the hand/);
+  assert.deepEqual(scouts.stops.slice(-4), ["Gilded door", "Hidden door", "Crossroads", "Arrow"]);
+  assert.match(at("scouts/council").note, /Arc wants to rescue.*Effl fears/);
+  assert.equal(at("scouts/council").links[0].hash, "#made-things?item=arc");
+  assert.deepEqual(second.stops, ["Gilt table", "Wall top", "Gilded door", "Hidden door", "Prisoners"]);
+  assert.match(at("second/bolt").locator, /PT62/);
+  assert.match(at("end/firmin").note, /impostor/);
+  assert.equal(at("end/head").place, "Fallen head");
+  assert.ok(halls.passages.find(p => p.from === "Siderea" && p.to === "Studio")?.break);
+  assert.deepEqual(closing.stops.slice(-4), ["Studio", "New vessels", "Blue Lantern", "Metal head"]);
+  assert.match(at("end/vessels").note, /metal/);
+  assert.match(at("end/lantern").note, /raven/);
+  assert.match(at("end/face").locator, /PT110.*PT122/);
 });
 
 test("The coin, the breach and the final proposal keep separate addresses and routes", () => {

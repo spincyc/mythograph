@@ -12,20 +12,28 @@ const plates = require("../../data/plates/worldbooks.json");
 const groupId = "made-things", novella = "Made Things", story = "Precious Little Things";
 const urls = id => plates[id].sources.map(([, url]) => url);
 const sample = "https://samples.overdrive.com/?crid=9fecf24d-9fcf-4802-b619-37049d589ac5&.epub-sample.overdrive.com";
-const made = [...new Set([...urls(groupId), sample])], precious = urls("precious-little-things");
+const made = [...urls(groupId).slice(0, 7), sample], precious = urls("precious-little-things");
+// A query can give several passages. Cite the results once and identify
+// each passage by PT number on the visit or claim that uses it.
+const indexed = sources => (query, page = 1) => {
+  const params = new URLSearchParams({ id: "3IKODwAAQBAJ", pg: "PT" + page, vq: query });
+  const url = "https://books.google.com/books?" + params;
+  if (!sources.includes(url)) sources.push(url);
+  return sources.indexOf(url);
+};
 const meta = {
   title: novella, author: "Adrian Tchaikovsky", category: "Science fiction",
   companion: groupId, preview: [0, 0, 1400, 960],
 };
 const stories = (city, tower, a = [], b = []) => [
-  { title: novella, sources: city, limits: "The UK OverDrive sample covers chapter 1 and part of chapter 2, including the reason for the colonies. PT numbers refer to separate Google Books passages through PT61. The later danger under the city comes from Publishers Weekly. The excerpts leave the rescue and ending open.", routes: a },
+  { title: novella, sources: city, limits: "The UK OverDrive sample reaches Shallis’s entrance in chapter 2. PT numbers locate separate passages in the US ebook on Google Books. A scene can appear under two numbers. The closing sentence is at PT110 and PT122. The passages show the second raid but leave parts of the capture and escape untraced.", routes: a },
   { title: story, sources: tower, limits: "Pages refer to the printed folios in Tor.com Short Fiction, Fall 2019. Tam’s climb takes a day. The year before Liat rides the lift is time spent growing up. The ride itself goes untimed. The council’s last proposal gives no itinerary.", routes: b },
 ];
 
 // Use the board palette for the engravings so that the same outlines are
 // legible as pen strokes, pale lines on dark paper and monochrome rulings.
 function board() {
-  const spec = [];
+  const spec = [], pt = indexed(made);
   let books = [novella];
   const add = mark => spec.push({ ...mark, books });
   const text = (x, y, text, size, style = "label", tint) =>
@@ -55,8 +63,8 @@ function board() {
   // empty centre in the chest, like the hole left by a missing answer.
   const cy = 400;
   disc(700, cy, 197, "ink", "paper", 4,
-    claim("golem", "One golem", "PT55, PT61", [4, 5],
-      "The crew examines the golem at close range. Rosso wants to know its weight. Arc later asks what danger it poses. Both questions concern the same find. The design of the seal is imaginary."));
+    claim("golem", "One golem", "PT55, PT61, PT106, PT110", [4, 5, pt("Shallis", 61), pt("golem's head", 106), pt("hoard", 110)],
+      "Rosso asks about weight. Effl fears a puppet under the magicians’ control. When the head falls, a figure with a spear and screwdriver leaps out. A metal head supports the colony’s hoard in the last sentence. The seal is imaginary."));
   disc(700, cy, 188, "gold", "gold", 2);
   disc(700, cy, 169, "ink", "paper", 2);
   for (let a = 0; a < 360; a += 10) {
@@ -88,14 +96,14 @@ function board() {
   card(250, 291, 364, "How heavy is it?", 39,
     claim("rosso", "Rosso weighs the find", "PT55", [4],
       "Rosso has a practical question for a crew on a job. How much weight would they have to move? The question gives no measurement."));
-  card(1150, 341, 372, "How dangerous is it?", 37,
-    claim("arc", "Arc weighs the risk", "PT61", [5],
-      "Arc asks how dangerous the golem is. A creature with plans of its own can see a threat where a thief sees a load to carry."));
+  card(1150, 341, 372, "Is it like us?", 39,
+    claim("arc", "Arc and Effl", "PT61", [5, pt("Arc", 61), pt("Shallis", 61)],
+      "Arc wants to rescue Moppet. He starts to speak about the golem. Effl the Scrimshander cuts in with a warning. She expects the magicians to control it as they would a puppet, a fate she fears for her people too."));
   text(250, 348, "Rosso · PT55", 23, "caption");
-  text(1150, 392, "Arc · PT61", 23, "caption");
+  text(1150, 392, "Effl warns Arc · PT61", 23, "caption");
   for (const [from, tint, y, x, id, locator, refs, note] of [
     ["rosso", "teal", 291, 460, "weight", "PT55", [4], "Rosso asks about the weight of the golem the crew has found."],
-    ["arc", "red", 341, 940, "danger", "PT61", [5], "Arc considers the threat posed by this same golem."],
+    ["arc", "red", 341, 940, "danger", "PT61", [5, pt("Shallis", 61)], "Arc raises the subject. Effl thinks this golem could be a dangerous instrument in the magicians’ hands."],
   ]) add({ mark: "link", from, to: "golem", tint, via: [[x, y], [x, cy]], weight: 3,
     ...claim(id, from === "rosso" ? "A burden" : "A threat", locator, refs, note) });
 
@@ -149,7 +157,7 @@ function board() {
   text(1076, 905, "A proposal to the council · p. 159", 21, "caption");
   return {
     ...meta, id: groupId, name: "One golem", sources: [...made, ...precious],
-    note: "Select the golem to bring Rosso’s question and Arc’s later assessment together. Select Tef for the threat to the Tower in chapter 2. The dashed link adds the reviewer’s account of the delegation. In the prequel, a coin presents another problem of judgment. What looks like wealth enough to share can also be a warning.",
+    note: "Select the golem to compare Rosso’s question with Effl’s warning to Arc, then see what happens to the head. Select Tef for the threat to the Tower in chapter 2. The dashed link adds the reviewer’s account of the delegation. In the prequel, a coin presents another problem of judgment. What looks like wealth enough to share can also be a warning.",
     geography: { chart: "diagram", archetype: "board", cartouche: [700, 95], spec },
     books: stories(made, precious),
   };
@@ -450,30 +458,120 @@ function loretz() {
   );
 }
 
+// Keep the seal apart from the two views of Phenrir’s workshop. In the
+// first, show how close the hatch is to the golem. In the second, bring the
+// viewers down to floor level where the head and tools can be seen.
 function heist() {
-  // The gap on the paper between the vault and the golem marks a gap in
-  // coverage. It is not a surveyed connection to another cellar.
-  return group(
-    place(palace(), 500, 436, { scale: 0.46 }),
-    // A detached label for the rendezvous, with no implied street address.
-    plank(1200, 586, 24, 19, oak), plank(1204, 583, 17, 22, bone),
-    times(3, i => rule(1207, 1218, 589 + 4 * i)),
-    way([[1104, 657], [1097, 678], [1050, 697], [1010, 731], [1002, 786], [1002, 816]], red),
-    shape(ring(1264, 749, 75, 75, 40), "metal", gold),
-    shape(ring(1264, 749, 68, 68, 40), "interior", bone),
+  const seal = group(
+    shape(ring(0, 0, 43, 43, 40), "metal", gold), shape(ring(0, 0, 39, 39, 40), "interior", bone),
     [-1, 1].map(s => {
       const half = [[0, -54], [14, -49], [12, -34], [39, -26], [46, 8], [34, 22],
         [28, 16], [25, -7], [17, 13], [24, 42], [9, 49], [0, 22]];
-      return shape(half.map(([u, v]) => [1264 + s * u, 749 + v]), "metal", s < 0 ? green : red);
+      return shape(half.map(([u, v]) => [s * u * 0.56, v * 0.56]), "metal", s < 0 ? green : red);
     }),
-    pin(1264, 746, 10), pin(1264, 746, 5, iron)
+    pin(0, -1, 6), pin(0, -1, 3, iron)
+  );
+  const head = group(
+    shape([[-9, -6], [-4, -11], [5, -10], [10, -6], [8, 6], [0, 11], [-8, 7]], "metal", gold),
+    shape([[-8, -4], [0, -2], [8, -4], [6, 4], [0, 9], [-6, 4]], "metal", bone),
+    pin(-4, -1, 1.7, slate), pin(4, -1, 1.7, slate), band([[-3, 4], [3, 4]], 1.2, red)
+  );
+  const table = (x, y, w, tint) => group(plank(x, y, w, 5, tint), plank(x + 4, y + 5, 4, 14), plank(x + w - 8, y + 5, 4, 14));
+  return group(
+    // A thief’s introduction to the small people.
+    place(group(
+      F.person(963, 904, { scale: 4.3, pose: "reach", dress: "coat", tint: slate }),
+      plank(980, 876, 77, 6), plank(985, 882, 5, 22), plank(1047, 882, 5, 22),
+      shape([[995, 876], [995, 854], [1001, 848], [1001, 836], [1008, 836], [1008, 848],
+      [1014, 854], [1014, 876]], "glass", green), plank(995, 859, 19, 9, bone),
+      place(woodfolk(0, 0, "tam"), 1027, 875, { scale: 0.26 }),
+      F.person(1045, 875, { scale: 1.3, tint: silver, pose: "point", plain: false })
+    ), 391, -282, { scale: 0.58 }),
+    // Two rooms in the Barrio. The plates, the figurine and the gilded table mark
+    // successive encounters. The streets between them are unknown.
+    plank(1188, 365, 49, 3, oak), pin(1196, 359, 6, bone), pin(1208, 359, 6, bone),
+    F.person(1224, 365, { dress: "gown", tint: gold, scale: 1.3, plain: false }),
+    table(1194, 396, 44, gold), pin(1216, 391, 5, lamp),
+    // First entry, by the gate.
+    place(palace(), 581, 478, { scale: 0.355 }),
+    plank(955, 551, 20, 17, oak), plank(959, 548, 14, 21, bone),
+    times(3, i => rule(961, 971, 554 + 4 * i)),
+    way([[1047, 649], [1054, 670], [1014, 682], [974, 710], [962, 752], [962, 772]], red),
+    place(seal, 1131, 627),
+    // PT20 calls the room after its lantern. PT110 returns to the
+    // expanded chamber. Its hoard now surrounds a second, metal face.
+    plank(1244, 827, 15, 3, iron), plank(1244, 841, 15, 3, iron),
+    plank(1246, 830, 11, 11, "#6dadce"), pin(1251, 835, 3, "#b2e4fa"),
+    band([[1248, 827], [1251, 822], [1256, 827]], 2, iron),
+    pin(1271, 843, 4, gold), pin(1263, 844, 3, silver), pin(1296, 842, 5, gold), pin(1303, 844, 3, red),
+    place(head, 1282, 836, { scale: 0.89 }), plank(1260, 847, 46, 3, oak),
+    // The first view of the workshop. Coppelia and the golem face each other over the
+    // bench. The jointed arm is drawn large to show the wrist.
+    K.wall(1192, 582, 173, 85, { tint: "#c6ac8a" }),
+    K.arch(1198, 586, 162, 80, { style: "vault", tint: "#665245" }),
+    F.person(1260, 666, { pose: "reach", dress: "gown", scale: 3.4, tint: green }),
+    table(1273, 635, 50, ash), plank(1276, 655, 43, 4, iron),
+    pin(1289, 631, 3.5), plank(1276, 632, 9, 3, silver), pin(1306, 629, 5, red), pin(1306, 628, 2.4, lamp),
+    band([[1331, 632], [1323, 665]], 7, silver), band([[1333, 632], [1344, 665]], 7, silver),
+    shape([[1316, 606], [1343, 606], [1338, 639], [1323, 638]], "metal", green),
+    pin(1330, 619, 6), place(head, 1330, 599, { scale: 0.77 }),
+    band([[1317, 610], [1311, 622], [1292, 618], [1282, 619]], 6, silver),
+    pin(1317, 610, 5), pin(1311, 622, 4), pin(1292, 618, 4),
+    plank(1190, 666, 177, 6, oak), plank(1200, 662, 40, 9, iron),
+    times(6, i => plank(1202 + i * 6, 661, 3, 10, silver)),
+    // The smaller party gets past the lock and leaves signs for Shabby.
+    K.wall(1087, 724, 276, 58, { tint: "#b69a7a" }),
+    K.arch(1095, 729, 56, 53, { tint: iron }), K.door(1099, 734, 48, 48, { tint: gold }),
+    [749, 775].map(y => plank(1097, y, 12, 4, iron)),
+    K.arch(1160, 727, 151, 55, { style: "vault", tint: "#645246" }),
+    band([[1169, 778], [1169, 742], [1196, 742], [1196, 779]], 2, lamp),
+    K.arch(1321, 729, 33, 53, { tint: iron }), times(4, i => plank(1327 + i * 7, 738, 2, 44, silver)),
+    place(woodfolk(0, 0, "tam"), 1212, 780, { scale: 0.28 }),
+    F.person(1257, 780, { scale: 1.6, pose: "reach", tint: silver }),
+    band([[1222, 761], [1241, 759], [1249, 755]], 7, ash),
+    times(4, i => band([[1237, 758], [1238 + i * 4, 748 + i]], 2, bone)),
+    F.person(1303, 782, { scale: 1.4, pose: "reach", hold: "spear", tint: bone, plain: false, flip: true }),
+    way([[1271, 744], [1283, 743], [1297, 744]], lamp),
+    plank(1082, 782, 286, 5, oak)
+  );
+}
+
+function rescue() {
+  return group(
+    rule(956, 1367, 811),
+    // The first descent passes a chapel crypt and a dry sewer. A split in
+    // the masonry marks the leap before the thieves reach the vaulted halls.
+    K.wall(947, 838, 118, 67, { tint: "#af8864" }),
+    K.arch(951, 844, 28, 59, { tint: iron }), K.arch(981, 864, 31, 39, { tint: slate }),
+    plank(952, 891, 23, 12, silver), plank(950, 887, 27, 5, bone),
+    K.arch(1028, 846, 33, 57, { style: "vault", tint: iron }),
+    shape([[1012, 876], [1026, 877], [1025, 884], [1019, 891], [1023, 896],
+      [1019, 910], [1012, 912], [1016, 899], [1011, 894], [1015, 885]], "interior", iron),
+    way([[965, 881], [987, 894], [1001, 894], [1019, 870], [1042, 892]], red),
+    plank(946, 904, 64, 5, oak), plank(1024, 904, 43, 5, oak),
+    // The broken body in the workshop, with one of the rescuers emerging.
+    F.person(1096, 904, { scale: 4.7, dress: "robe", pose: "point", tint: red }),
+    band([[1123, 838], [1145, 850], [1138, 854], [1167, 868]], 4.2, red),
+    band([[1119, 846], [1123, 862], [1134, 859], [1156, 876]], 2.4, lamp),
+    shape([[1144, 888], [1189, 878], [1201, 897], [1178, 903], [1149, 901]], "metal", green),
+    pin(1181, 889, 6), pin(1197, 888, 5), pin(1203, 899, 4),
+    shape([[1208, 888], [1218, 882], [1230, 892], [1226, 902], [1213, 904]], "metal", gold),
+    pin(1217, 895, 2, slate), pin(1224, 891, 2, slate),
+    F.person(1193, 875, { scale: 1.9, pose: "cheer", hold: "spear", tint: silver }),
+    band([[1180, 832], [1189, 854]], 2, iron), band([[1179, 830], [1182, 838]], 4, ash),
+    plank(1081, 904, 153, 5, oak),
+    // A separate close view of the vessels brought for inspection.
+    place(paperWoman(0, 0), 1344, 892, { scale: 0.71, flip: false }),
+    place(woodfolk(0, 0, "tam"), 1253, 867, { scale: 0.58, turn: 90 }),
+    place(woodfolk(0, 0, "tam"), 1253, 889, { scale: 0.58, turn: 90 }),
+    plank(1251, 894, 113, 8, oak), plank(1257, 902, 5, 6), plank(1353, 902, 5, 6)
   );
 }
 
 function land() {
   const anchors = {
     book: [85, 410], bargain: [85, 131], lift: [315, 410], school: [315, 131],
-    gate: [1104, 657], cellar: [1002, 816],
+    gate: [1047, 649], cellar: [962, 772],
   };
   const point = (at, dx, dy, minZoom = 1) => ({
     at, offset: [dx, dy], kind: "illustrated", ...(minZoom === 1 ? { major: true } : { minZoom }),
@@ -501,16 +599,30 @@ function land() {
       "Tower door": point([552, 783], 0, 72), "Base": point([649, 810], 0, 45),
       "Steps": point([762, 812], 0, 43), "Candle shadow": point([866, 710], -55, -44),
       "Abandoned gear": detail(742, 801, 17, -32), "Second council": detail(521, 903, 24, 3),
-      "Orvenizzo": { at: [982, 222], offset: [0, -16], minZoom: 2, kind: "city" }, "Siderea": point([1037, 285], 0, -38), "Dark streets": detail(1227, 342, 0, -14),
+      "Orvenizzo": { at: [1080, 214], offset: [0, -16], minZoom: 2, kind: "city" }, "Siderea": point([1037, 285], 0, -38), "Dark streets": detail(1227, 342, 0, -14),
       "Arcantel’s statue": point([1323, 261], 0, -38),
       "Box stage": detail(1061, 441, 0, -24), "Redfountain Square": point([977, 440], 6, 49),
       "Lancemill Alley bridge": point([1159, 431], 0, 83),
       "Barrio": point([1235, 433], 0, 56), "Studio": point([1278, 397], 24, 92),
       "Workbench": detail(1317, 384, 0, 16), "Attic": detail(1282, 343, 0, -25),
       "Beetle Chamber": detail(1331, 342, 0, -25),
-      "Meeting place": point([1214, 598], 19, 4),
-      "Palace wall": point(anchors.gate, -50, 30), "Cellars": point(anchors.cellar, 28, 45),
-      "Golem": point([1264, 749], 0, 112),
+      "Auntie’s parlour": detail(1203, 359, 0, -15), "Gilt table": detail(1216, 395, 0, -12),
+      "Wine bottle": detail(974, 219, 0, 39),
+      "Meeting place": point([965, 559], 17, 5),
+      "Palace wall": point(anchors.gate, -19, 23), "Cellars": point(anchors.cellar, 11, 29),
+      "Chapel crypts": detail(963, 881, 1, -26), "Dry sewers": detail(993, 893, 0, -41),
+      "Fissure": detail(1019, 870, -14, -40), "Vaults": detail(1042, 892, 0, -23),
+      "Grate": point([1217, 663], 0, 24), "Red lamps": detail(1285, 634, 0, 17),
+      "Golem": point([1131, 627], 0, 60), "Workshop floor": detail(1255, 662, 0, 22),
+      "Metal wrist": point([1292, 618], 0, 69),
+      "Wall top": detail(1012, 589, 3, -13), "Gilded door": point([1123, 767], 0, 35),
+      "Hidden door": detail(1183, 751, 0, -30), "Crossroads": point([1232, 756], 0, 46),
+      "Arrow": detail(1284, 745, 0, -33), "Buried ways": detail(1267, 764, 0, -43),
+      "Colony debates": detail(1157, 604, 0, -30), "Metal head": detail(1282, 836, 21, -12),
+      "Cell": point([1337, 756], 0, 46),
+      "Prisoners": detail(1110, 883, 0, -61), "Firmin": point([1096, 853], 0, 76),
+      "Fallen head": point([1217, 895], -12, 34), "New vessels": detail(1280, 878, 0, 37),
+      "Blue Lantern": point([1251, 835], 18, 94),
     },
     titles: {
       "A day’s climb": [128, 47, 0, 20, "region"],
@@ -531,11 +643,9 @@ function land() {
       "Liat’s proposal": [696, 898, 0, 20, "plain"],
       "Take the magic abroad": [696, 924, 0, 18, "warning"],
       "Loretz": [1165, 217, 0, 26, "region"],
-      "The crew enters": [1055, 562, 0, 19, "warning"],
-      "The palace": [1264, 565, 0, 22, "region"],
-      "A familiar face": [1264, 643, 0, 18, "warning"],
-      "How heavy?": [1042, 904, 0, 20, "plain"],
-      "How dangerous?": [1264, 904, 0, 20, "warning"],
+      "Two palace raids": [1232, 562, 0, 20, "region"],
+      "The way below": [1005, 930, 0, 17, "warning"],
+      "The rescue": [1224, 712, 0, 18, "warning"],
     },
     regions: {
       "Tam climbs": panel(12, 15, 232, 467), "Liat rides": panel(232, 15, 457, 467),
@@ -553,7 +663,7 @@ function land() {
     name, tint, major: true, note, refs: [...new Set(visits.flatMap(v => v.refs))],
     stops: visits.map(v => v.place), visits,
   });
-  const city = [sample, made[2], made[3], made[4], made[5]];
+  const city = [sample, made[2], made[3], made[4], made[5]], pt = indexed(city);
   const escape = trail("Coppelia", green,
     "Chapter 1 · A puppet play holds the audience until the thieves are safe on Coppelia’s back. The bridge gets her within three streets of the Barrio.",
     visit("moppet/stage", "Box stage", "Simeon confronts his makers", "Ch. 1 · Simeon the Garden-Born",
@@ -592,16 +702,148 @@ function land() {
       "They seek poorly lit streets for shelter. A missing charm matters to a poor owner. The colony plans to hunt across the river where losses will attract less notice."),
     visit("arrival/statue", "Arcantel’s statue", "An old face in another square", "Ch. 2 · the story of the magus",
       "In a separate recollection Tef recognises the mage who left Loretz and built the Tower. She knows the statue is a good likeness because she has seen Arcantel himself."));
+  const work = trail("Coppelia and Auntie", "#846136",
+    "PT19–45 · The colony needs bodies. Auntie needs a likeness of a living woman. Coppelia works on both commissions before Ferrulio’s enforcer comes looking for her.",
+    visit("craft/share", "Beetle Chamber", "Who took the best pieces?", "Ch. 2 · PT19, Shallis inspects the spoils",
+      "Shallis peers into the opening with folded paper fingers and suspects Coppelia took the best of the haul. Tef defends the division. Her arrangement with Coppelia is at stake.",
+      [0, pt("Shallis", 61), pt("Tef")]),
+    visit("craft/lantern", "Blue Lantern", "The first hoard", "PT20 · the Blue Lantern Room",
+      "Tef adds the spoils to a pile around an enchanted lantern. Its glow never goes out. This hoard is larger than the other colonies’ combined. She sees magic entering a body of scrimshaw, rare woods and brass. The metal head in the drawing comes later.",
+      [pt("Blue Lantern"), pt("hoard", 110), pt("bodies")]),
+    visit("craft/hand", "Workbench", "An experiment with a hand", "PT23–25 · Tef and the drying figures",
+      "Tef’s people usually make the hands and faces themselves. Coppelia tries a hand and offers to improve it. Shallis wants the bodies ready despite her doubts about the arrangement. Arc leaps onto the bench in costume, razor raised.",
+      [pt("flesh", 12), pt("homunculus"), pt("Shallis", 61), pt("Arc", 61)]),
+    visit("craft/errand", "Auntie’s parlour", "A figure for Auntie", "PT26–30 · the delivery and Kernel’s summons",
+      "Coppelia puts on her harness for the visit. Her companions look out from her collar as she holds a figure magically linked to a real woman. Ferrulio’s enforcer Kernel arrives with an invitation and a hint about puppets.",
+      [pt("Auntie"), pt("Coppelia's"), pt("Kernel")]),
+    visit("craft/dancer", "Studio", "The dancer", "PT31–32 · shelves as a ladder",
+      "Tef and Arc use the shelves to climb. Arc has a figurine from a music box. Coppelia recognises an ornament from Auntie’s parlour. Arc wants to remove the mechanism and give the dancer life, despite the risk of provoking Shallis.",
+      [pt("studio"), pt("shelves"), pt("bodies"), pt("Arc", 61)]),
+    visit("craft/dinner", "Gilt table", "News from below the palace", "PT34–38 · dinner with the Iron End",
+      "Ferrulio’s table is itself enchanted. Coppelia thinks it might serve for scrying. Over dinner she hears about a workshop beneath the palace. Ferrulio wants Auntie’s apprentice to accompany Shabby’s crew on its return.",
+      [pt("Ferrulio"), pt("Iron End"), pt("Auntie")], "job", "The commission"),
+    visit("craft/argument", "Colony debates", "Could this be the Maker’s workshop?", "PT40–41 · the colony hears the report",
+      "Arc thinks the workshop belonged to Arcantel, the Maker. Effl scoffs at the idea that a room left for centuries would be so free of dust and cobwebs. Shallis accuses Tef of risking everyone’s secrecy for Coppelia. The seal marks this earlier debate too.",
+      [pt("gold"), pt("workshop"), pt("head"), pt("Shallis", 61)]),
+    visit("craft/answer", "Auntie’s parlour", "A chance to decline", "PT42–43 · the old woman’s armchair",
+      "Auntie tells Coppelia she can stay behind. The puppeteer sees a reason to go. Whatever the mages tried in their workshop sounds like the rituals that give life to inert bodies in her attic.",
+      [pt("Iron End"), pt("mage-lords")]),
+    visit("craft/shabby", "Meeting place", "Shabby takes charge", "PT45 · the crew assembles",
+      "Shabby Lilith Yarney wears the same colours she wore at Ferrulio’s. In her own parish she is already a legend. Coppelia feels very young beside her.", pt("Shabby")));
   const crew = trail("Doublet and the crew", red,
-    "PT45–61 · Coppelia knows the gang’s rendezvous. The majordomo lets the crew into the cellars. Later glimpses give Rosso’s and Arc’s assessments of the same find.",
+    "PT45–61 · The crew passes the gate in work clothes, opens a damaged wall and descends to the crypts. Rosso and Shabby lead the way below the city. The grate opens upwards into a workshop.",
     visit("crew/meeting", "Meeting place", "A known rendezvous", "PT45 · Ferrulio’s people",
       "Coppelia knows the place where Ferrulio’s people assemble for a job. Its position and the streets to the palace remain open.", 1, "job", "The forced commission"),
     visit("crew/wall", "Palace wall", "A familiar face", "PT50",
-      "The majordomo sees brown smocks and recognises Doublet. The crew gets past the wall on the strength of that recognition.", 2, "job", "Coppelia’s job"),
+      "Doublet’s familiar face and the brown smocks have a ready explanation for the majordomo. The crew looks like a party of workmen.", 2, "job", "Coppelia’s job"),
     visit("crew/cellars", "Cellars", "Below the palace", "PT50",
-      "The crew gains access to the cellars. The steps here illustrate the change in level. The passage leaves the subsequent path to the golem uncharted.", 2, "golem", "What the crew finds"),
-    visit("crew/golem", "Golem", "Two assessments", "PT55 · Rosso and PT61 · Arc",
-      "Close to the golem, Rosso asks how heavy it is. Arc later asks about its danger. The seal groups the two questions without assigning Arc a second location.", [3, 4], "golem", "Weight and danger"));
+      "Once inside the cellars the thieves can put away their brown smocks to get at their tools. They open a damaged wall that the majordomo probably expects them to mend.",
+      [2, pt("Doublet"), pt("Rosso")]),
+    visit("crew/crypts", "Chapel crypts", "A change of level", "PT50 · Shabby and Rosso lead",
+      "The leaders take the party down from the cellars into the crypts of a chapel. The passage gives their order of travel without naming the chapel.", pt("sewer", 50)),
+    visit("crew/sewers", "Dry sewers", "Past the ruins", "PT50 · after the crypts",
+      "Beyond the crypts Shabby and Rosso lead the party past broken walls and dry sewers. They have yet to reach the palace vaults.", pt("sewer", 50)),
+    visit("crew/leap", "Fissure", "One leap", "PT50 · the split in the ground",
+      "Between the sewers and the halls the party has to jump a crack so deep that Coppelia cannot see its end.", pt("sewer", 50)),
+    visit("crew/vault", "Vaults", "Whose halls?", "PT50 · the vaults",
+      "Coppelia takes the chambers on the far side for the palace’s own vaulted halls. Their position under the city is her inference.", pt("sewer", 50)),
+    visit("crew/grate", "Grate", "The way up", "PT51 · Rosso at the opening",
+      "Rosso slides aside the overhead grate. Tef and Arc crowd Coppelia’s collar to look. She can distinguish her passengers by touch, metal on one side and wood on the other.",
+      [pt("Coppelia's"), pt("metal head")]),
+    visit("crew/bench", "Red lamps", "A second workbench", "PT52–54 · Losef’s lamps and Rosso’s lock",
+      "Rosso pulls Coppelia up. The red light reaches a workbench but falls short of the walls. Coppelia compares the tools to her own. Others take gold and pigments. Beyond a lock Rosso opens lies a golem of silver and gold.",
+      [pt("Rosso"), pt("workbench", 52), pt("Doublet"), pt("gold")]),
+    visit("crew/golem", "Golem", "Two assessments", "PT55 · Rosso and PT61 · Arc and Effl",
+      "Rosso pushes past Coppelia to examine the golem. His concern is its weight. The seal pairs his question with Effl’s later warning to Arc about the danger of a puppet controlled by magicians.", [3, 4, pt("Shallis", 61)], "golem", "Weight and danger"));
+  const captive = trail("Coppelia in the workshop", "#7b3542",
+    "PT55–82 · What the crew intended to carry away can move on its own. Coppelia survives the raid, then has to work on the body that cut her off from escape.",
+    visit("captive/bed", "Golem", "A bed stripped for the job", "PT55 · Rosso and the bedding",
+      "Rosso pulls down the curtains and gathers whatever bedding the golem’s weight leaves free. Coppelia recognises a pattern and tries to stop him.",
+      [pt("golem's", 55), pt("Doublet"), pt("steal", 55)]),
+    visit("captive/grate", "Grate", "Two strides", "PT56 · the blocked hatch",
+      "Doublet is killed. Losef follows Shabby down the hatch. The golem reaches for Coppelia and gets between the two women and the opening in two strides, sending the grate across the floor.",
+      [pt("Doublet"), pt("hatch"), pt("workshop")]),
+    visit("captive/stroke", "Workshop floor", "An escape for two", "PT57 · the cudgel and the razor, PT77 · memory of Auntie",
+      "A Broadcap strikes Auntie down with a cudgel. Arc cuts the wrist of the man pinning Coppelia. Tef takes Arc with her down into the dark, leaving Coppelia behind.",
+      [pt("Broadcaps"), pt("Arc", 61), pt("Coppelia's"), pt("shelves")]),
+    visit("captive/cell", "Cell", "Room to stand", "PT64–66 · the underground arcade",
+      "The captors have divided a high arcade into roughly two dozen cells. The floor of each is barely a yard and a half across. Rosso, Doublet and Auntie are dead. Coppelia is alive on the word of a made thing.",
+      [pt("cell"), pt("Doublet")]),
+    visit("captive/name", "Golem", "Shorj Phenrir", "PT68–70 · the name and the claim",
+      "Coppelia asks who made the golem. It claims to have made itself and gives the name of Loretz’s chief magus. She considers whether Phenrir put his mind into a metal body but already doubts the story.",
+      [pt("your honour", 68), pt("made thing", 68), pt("Archmagister"), pt("Phenrir")]),
+    visit("captive/wrist", "Metal wrist", "An artisan’s education", "PT77–82 · a return to the workshop",
+      "Rosso was tortured and hanged. Coppelia protects the colony by casting suspicion on Phenrir’s confidant. Magic helps her work metal like wood. As she replaces pins and tightens screws, magic spreads into the hand. How do Homunculi repair themselves?",
+      [pt("metal head"), pt("dead"), pt("Phenrir"), pt("magic", 82)]));
+  const scouts = trail("Tef and the rescuers", green,
+    "PT57–90 · Arc asks the colony for a rescue. Four small scouts carry a hand on their return. Effl leaves marks for the humans following them.",
+    visit("scouts/leap", "Grate", "Out of reach", "PT57 · Arc at the hatch",
+      "Arc skids between the golem’s feet and nearly goes down the hatch alone. Tef runs between the humans’ feet, grabs Arc and jumps with him.",
+      [pt("hatch"), pt("Coppelia's")]),
+    visit("scouts/council", "Colony debates", "What happened to Moppet?", "PT59–62 · the colony hears the news",
+      "Shallis questions Tef. Arc wants to rescue Moppet. She helped find magic for their bodies and helped Tef get him out alive. Effl fears becoming a magician’s puppet. Morpo wants to leave the city. The seal marks the debate, whose room is uncertain.",
+      [pt("Shallis", 61), pt("Tef"), pt("Arc", 61), pt("Effl"), pt("bodies")], "arc", "Effl warns Arc"),
+    visit("scouts/bottle", "Wine bottle", "Two introductions", "PT73–74 · at Shabby’s table",
+      "A tiny metal figure with a razor steps out of the shadow of Shabby’s bottle. She wonders whether the magicians are still taking revenge. A second figure, this one wooden, runs down her arm to the table.",
+      [pt("metal head"), pt("razor"), pt("Shabby")]),
+    visit("scouts/hinges", "Gilded door", "Where the magic stops", "PT87 · Tef’s observation",
+      "Tef points out that nobody wards the hinges. Once the party has crossed the threshold, Doctor Losef has just the adhesive to put the door back.", pt("Tef")),
+    visit("scouts/wall", "Hidden door", "Effl goes ahead", "PT87–89 · map and flint",
+      "Tef rides on Shabby, who has bought a map of the lower palace. The scouts include Effl Ratkiller and Morpo the Candling. Effl scratches out part of a hidden door’s outline before the humans reach it.",
+      [pt("Shabby"), pt("Arc", 61)]),
+    visit("scouts/crossing", "Crossroads", "A hand for a guide", "PT88–89 · the four scouts",
+      "Arc and his companions bring along the jointed hand that Coppelia made. At a junction he takes it out again. Effl has a piece of flint ready to leave directions for Shabby.",
+      [pt("razor"), pt("homunculus")]),
+    visit("scouts/arrow", "Arrow", "A sound on the wall", "PT90 · Effl’s mark",
+      "Effl climbs the wall and scratches an arrow into it as the humans approach. The sound alerts a Broadcap. Effl attacks the man as boldly as she would a rat.", [pt("Effl"), pt("Broadcaps")]));
+  const second = trail("Shabby, Losef and Kernel", slate,
+    "PT62–99 · Ferrulio’s headquarters is gone. This time the thieves climb the wall. The party gets through a locked door only to face Firmin and Lucrece.",
+    visit("second/bolt", "Gilt table", "The end of the Iron End", "PT62 · the bolt of magic",
+      "A bolt of magic from the Siderea destroys Ferrulio’s headquarters. The Iron End and everyone inside are gone. The table stands for the loss of his court.", [pt("Iron End"), pt("magic", 82)]),
+    visit("second/wall", "Wall top", "Another way into the Siderea", "PT84–85 · an unexpected patrol",
+      "Shabby has her gloves, Kernel his reach and Doctor Losef a sticky ointment for fingers and toes. When a Broadcap patrols the top, Shabby tries to hide all three under a cloak. Losef douses the man in rum.",
+      [pt("Doublet"), pt("Kernel"), pt("Ferrulio"), pt("throat")]),
+    visit("second/door", "Gilded door", "A door for deliveries", "PT85–87 · Shabby tests the entrance",
+      "The mage-lords keep their service gates out of sight. Even this small entrance has gilded wood. Shabby finds it locked. Losef patches it back in place after they enter. All three have scores to settle after the Convocation’s reprisal.",
+      [pt("mage-lords"), pt("Kernel"), pt("Tef"), pt("dead")]),
+    visit("second/hidden", "Hidden door", "A trail of scratches", "PT89 · Shabby follows the scouts",
+      "The small guides have hidden by the time the humans arrive. Shabby still wants to keep their existence from her companions. Effl has left the door partly outlined for her.", pt("Shabby")),
+    visit("second/bonds", "Prisoners", "Firmin has them", "PT97–99 · Coppelia recognises the thieves",
+      "Kernel and Shabby are among the captives. Firmin has bound the thieves with magic. He reports the second intrusion to the Archmagister with the three prisoners in tow.",
+      [pt("Kernel"), pt("Shabby"), pt("Archmagister"), pt("Firmin")]));
+  const final = trail("Coppelia and the rescuers", "#8d5e19",
+    "PT95–110 · Firmin brings the prisoners before the golem. Its claim to be the Archmagister comes under attack. The last view sets a motionless metal face among signs of new life.",
+    visit("end/cell", "Cell", "A prisoner taken out", "PT95 · the Catchpole",
+      "The Catchpole pulling Coppelia out of her cell wrenches her arm. She recognises a personal pleasure in what is supposed to be official business.", [pt("Broadcaps"), pt("cell")]),
+    visit("end/below", "Buried ways", "Under the palace", "PT96 · an unexpected destination",
+      "Her escort drags her through buried passages to a small room. Coppelia had expected to return to the workshop or to the immaculate bedroom that serves as its antechamber.", [pt("workshop"), pt("arm")]),
+    visit("end/prisoners", "Prisoners", "An unexpected reunion", "PT97–99 · the second party",
+      "Coppelia gives away her recognition of the thieves. Firmin goes ahead into the workshop. Lynx and Belly Keach handle the three thieves whose wrists are bound.",
+      [pt("Kernel"), pt("workshop"), pt("Firmin")]),
+    visit("end/question", "Metal wrist", "An accusation turns back", "PT99–102 · the question and the sleeve",
+      "Phenrir wants Firmin to account for the little guides it saw at the first break-in. Suspicion starts to run both ways. Lynx takes hold of a metal sleeve. The golem tears its arm free.",
+      [pt("Archmagister"), pt("Firmin"), pt("metal head")]),
+    visit("end/firmin", "Firmin", "A fight on two scales", "PT105 · the fight, PT119 · confirmation of Firmin’s death",
+      "Kernel turns Lucas’s knife against him. Firmin, shielding himself against the golem, calls it an impostor. Lucrece stays close to Shabby. Arc reaches Firmin’s shoulder with his blade. Firmin dies.",
+      [pt("Kernel"), pt("golem", 105), pt("Lucrece"), pt("Firmin's throat")]),
+    visit("end/head", "Fallen head", "A screwdriver and a spear", "PT106 · the golem’s last threat",
+      "The golem insists it is the Archmagister and threatens to silence everyone. Parts rattle inside it. An arm comes off at the elbow. The other hand breaks up. When the head falls, a homunculus leaps out through the neck with a spear and screwdriver.",
+      [pt("Firmin"), pt("golem", 105), pt("arm"), pt("golem's head", 106)], "golem", "What became of the find?"),
+    visit("end/leave", "Siderea", "Leave while you can", "After the fall · PT119 in the repeated passage",
+      "Lucrece has kept her magic in reserve. Instead of renewing the fight, she tells the survivors to take what they need and get out of the Siderea. The city view marks her order. The streets of the escape are unknown.",
+      [pt("Lucrece"), pt("throat"), pt("head")]),
+    visit("end/studio", "Studio", "A vacancy at the top", "PT108 · news in the Barrio",
+      "Back in the Barrio, the studio and the Siderea seem worlds apart. Shabby brings news of a political struggle. No one has named a new Archmagister.",
+      [pt("studio"), pt("Archmagister")]),
+    visit("end/vessels", "New vessels", "Work for the colony", "PT108–109 · bodies and inspection, also at PT121",
+      "Coppelia works in wood and tries one body in metal. She wants to learn from candle-makers, tailors and bone-workers. Shallis inspects the vessels. Arc and Tef have other plans. Arc announces a job with Shabby at a rich house.",
+      [pt("bodies"), pt("Shallis", 61), pt("Arc", 61)]),
+    visit("end/lantern", "Blue Lantern", "Magic to spare", "PT110 · the Blue Lantern Chamber",
+      "The colony has enlarged its chamber to accommodate the takings. Bodies and stored magic come together here. Much of the loot has already gone out by raven to the other colonies.",
+      [pt("bodies"), pt("Blue Lantern")]),
+    visit("end/face", "Metal head", "What remains", "PT110 · final sentence, also indexed at PT122",
+      "The hoard rests against a metal head. Its expression stays fixed as new life stirs around it. The ending reverses the proportions of the workshop scene. The little bodies now hold the promise of movement.",
+      [pt("hoard", 110), pt("metal head")]));
 
   const climb = trail("Tam climbs", red,
     "pp. 143–146 · Tam wants gold for the child he is carving. The Folded Woman sees in his climb a quality she looks for in a magician.",
@@ -746,8 +988,46 @@ function land() {
     fly("Siderea", "Dark streets", [1097, 274], [1160, 303], [1203, 304]),
     cut("Dark streets", "Arcantel’s statue", "Tef remembers seeing the statue without dating that visit or naming the square."),
     cut("Meeting place", "Palace wall", "PT45 gives a known rendezvous. PT50 resumes the action at the palace wall."),
-    leg("Palace wall", "Cellars", [1097, 678], [1050, 697], [1010, 731], [1002, 786]),
-    cut("Cellars", "Golem", "The preview jumps from admission at PT50 to the crew’s close inspection at PT55."),
+    leg("Palace wall", "Cellars", [1054, 670], [1014, 682], [974, 710], [962, 752]),
+    cut("Beetle Chamber", "Blue Lantern", "A separate detail of the colony shows the lantern amid the wealth it acquires later."),
+    cut("Blue Lantern", "Workbench", "The view shifts from Shallis’s inspection of the haul to Coppelia at work below."),
+    cut("Workbench", "Auntie’s parlour", "Coppelia puts on her harness for the visit. The streets to Auntie’s house are uncharted."),
+    cut("Auntie’s parlour", "Studio", "The figurine identifies the room it came from. The route home goes undescribed in these passages."),
+    cut("Studio", "Gilt table", "From the discussion of Ferrulio’s power to his dinner table. The streets are unknown."),
+    cut("Gilt table", "Colony debates", "The view shifts to the small people discussing what they heard. The seal stands for their debate."),
+    cut("Colony debates", "Auntie’s parlour", "Coppelia finds Auntie at home again after Ferrulio’s demand."),
+    cut("Auntie’s parlour", "Meeting place", "The scene shifts from Auntie’s armchair to the rendezvous. No street plan is implied."),
+    cut("Cellars", "Chapel crypts", "The descent continues in a separate view below the cellars."),
+    leg("Chapel crypts", "Dry sewers", [977, 886], [987, 894]),
+    leg("Dry sewers", "Fissure", [1001, 894], [1009, 877]),
+    leg("Fissure", "Vaults", [1029, 875]),
+    cut("Vaults", "Grate", "The ceiling grate opens into the workshop shown above. The approach through the vaults is uncertain."),
+    leg("Grate", "Red lamps", [1229, 648], [1258, 642]),
+    cut("Red lamps", "Golem", "Rosso opens a lock at PT54. The seal stands for the find beyond, with no measured distance from the bench."),
+    cut("Golem", "Grate", "The seal stands for the golem on the bed. The action resumes as the party tries to reach the hatch."),
+    leg("Grate", "Workshop floor", [1239, 657]),
+    cut("Workshop floor", "Cell", "The captive reappears in the divided arcade below ground. The transfer is uncharted."),
+    cut("Cell", "Golem", "The seal marks the golem’s claim to be Phenrir. It gives no address for the conversation."),
+    cut("Golem", "Metal wrist", "The story returns to the workshop for the repair."),
+    cut("Grate", "Colony debates", "The pair escape through the hatch. Their route back to the colony is unknown."),
+    cut("Colony debates", "Wine bottle", "Arc urges a rescue. The approach to Shabby’s table is outside these passages."),
+    cut("Wine bottle", "Gilded door", "The second raid brings the Homunculi to a locked door. The passages do not trace their entire approach."),
+    leg("Gilded door", "Hidden door", [1148, 770], [1169, 764]),
+    leg("Hidden door", "Crossroads", [1198, 764], [1211, 766]),
+    leg("Crossroads", "Arrow", [1250, 751], [1273, 747]),
+    cut("Gilt table", "Wall top", "Kernel joins Shabby and Losef. The table marks the loss of Ferrulio’s household, not their departure point."),
+    cut("Wall top", "Gilded door", "The thieves get past a patrol and seek out a service entrance. The intervening route is unknown."),
+    cut("Hidden door", "Prisoners", "Firmin has the thieves bound by the time Coppelia recognises them. The intervening chase is unclear."),
+    leg("Cell", "Buried ways", [1320, 774], [1292, 777]),
+    cut("Buried ways", "Prisoners", "The passages lead to an encounter with the captives, without a plan of the chambers along the way."),
+    cut("Prisoners", "Metal wrist", "Firmin leads the party into the workshop. The earlier drawing of the arm marks where the confrontation turns violent."),
+    cut("Metal wrist", "Firmin", "The lower drawing shows the fight in the same workshop."),
+    leg("Firmin", "Fallen head", [1126, 850], [1163, 877], [1181, 891]),
+    cut("Fallen head", "Siderea", "Lucrece orders the survivors to leave the district. The streets are unknown."),
+    cut("Siderea", "Studio", "The departure order and the later studio scene establish no route out of the Siderea."),
+    cut("Studio", "New vessels", "The closing detail enlarges the figures that Shallis inspects."),
+    cut("New vessels", "Blue Lantern", "The scene moves from the inspection to the colony’s hoard. Their positions in the drawing are illustrative."),
+    leg("Blue Lantern", "Metal head", [1261, 838], [1270, 841]),
     leg("Stripped book", "Stone wall", [92, 381]),
     leg("Stone wall", "Lift shadow", [93, 318], [92, 296]),
     leg("Lift shadow", "Braided line", [103, 243]),
@@ -790,14 +1070,14 @@ function land() {
     leg("Base", "Abandoned gear", [689, 811], [724, 808]),
     cut("Abandoned gear", "Second council", "The next day’s meeting has no stated location. The coin stands for the proposal discussed there."),
   ];
-  const scene = group(shelfHall(), sourceHall(), camp(), base(), loretz(), heist());
+  const scene = group(shelfHall(), sourceHall(), camp(), base(), loretz(), heist(), rescue());
   return {
     ...meta, id: groupId + "-land", name: "Who gets in?", scene, anchors, places,
     geography: { chart: "land", survey: true, climate: "none", allEstimated: true, panels: { x: [460, 928] }, cartouche: [1164, 48] },
     land: { coast: [] }, sources: [...city, ...precious],
-    note: "Read Shelf Hall twice, from floor to Shelf. The gold thread runs from the Folded Woman to Liat. Below, a parent risks the circle. Follow the raven in the middle panel to see why the giants receive a different welcome. At right, Tef remembers arriving over Loretz and Doublet gains admission on the strength of a familiar face. Orvenizzo appears as an inset at high magnification. Arrows mark movement. The scenes change scale and the architecture, costumes and relative positions are illustrative. The golem seal gathers two judgments of the crew’s find.",
+    note: "Read Shelf Hall twice, from floor to Shelf. The gold thread runs from the Folded Woman to Liat. Below, a parent risks the circle. Follow the raven in the middle panel to see why the giants receive a different welcome. At right, Tef remembers arriving over Loretz and Doublet gains admission on the strength of a familiar face. Orvenizzo appears as an inset at high magnification. Arrows mark movement. The scenes change scale and the architecture, costumes and relative positions are illustrative. The first crew passes crypts and dry sewers. Follow Shabby’s second party past the gilded door, then look for the fallen head and Shallis’s new vessels. The golem seal gathers judgments about the same body. The final view adds the metal head to the hoard at the Blue Lantern. The cell and the passage drawings show the sequence, without locating them on a palace plan.",
     passages,
-    books: stories(city, precious, [crew, escape, partners, arrival],
+    books: stories(city, precious, [crew, escape, partners, arrival, work, captive, scouts, second, final],
       [climb, ride, source, flight, spy, alarm, returnFlight, giants, defence]),
   };
 }

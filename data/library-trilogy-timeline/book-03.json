@@ -1,16 +1,243 @@
 {
   "title": "The Book That Held Her Heart",
-  "sources": ["https://www.everand.com/book/841908207/The-Book-That-Held-Her-Heart"],
-  "limits": "The preview supplies the two impacts, the introductions and Livira’s fall. Chapter order gives no clock shared by Anne and Livira.",
+  "sources": [
+    "https://www.everand.com/book/841908207/The-Book-That-Held-Her-Heart",
+    "https://books.google.com/books?id=R-USEQAAQBAJ"
+  ],
+  "limits": "Anne’s long wait and Kerrol’s brief absence end in one conversation. The last change of setting occurs during a reading, with no elapsed time assigned to either world.",
   "routes": [
     {
-      "name": "Anne and Livira",
+      "name": "Anne and the visitors",
+      "note": "Two people come in without being counted. Anne eventually tells them about those who never came back. Follow the visitors from a private shop to a place where children learn.",
+      "visits": [
+        {
+          "id": "aisles/noise",
+          "place": "A book falls",
+          "label": "A book falls",
+          "locator": "Volume III · Ch. 1 · after noon",
+          "refs": [0],
+          "note": "Where would Anne have to stand to see the first book? Mark the blind corners the shop’s privacy gives its customers."
+        },
+        {
+          "id": "aisles/drops",
+          "place": "Anne drops hers",
+          "label": "Anne drops hers",
+          "locator": "Volume III · Ch. 1 · the till",
+          "refs": [0],
+          "note": "Which of the two books can be assigned to a reader? Why is the damage to the window already old when this afternoon begins?"
+        },
+        {
+          "id": "aisles/bell",
+          "place": "The bell",
+          "label": "The bell",
+          "locator": "Volume III · Ch. 1 · street door",
+          "refs": [0],
+          "note": "Distinguish a noise from the shelves from the bell over the door. Whose entrance can Anne actually confirm?"
+        },
+        {
+          "id": "aisles/glass",
+          "place": "The reflection",
+          "label": "The reflection",
+          "locator": "Volume III · Ch. 1 · window",
+          "refs": [0],
+          "note": "What does the reflection add to a direct view across the floor? Does the second sighting give a time of entry for either visitor?"
+        },
+        {
+          "id": "aisles/exit",
+          "place": "Schmidt goes out",
+          "label": "Schmidt goes out",
+          "locator": "Volume III · Ch. 2 · the rain",
+          "refs": [0],
+          "note": "Count exits again before the introductions. Which apparent customer has Anne now seen on both sides of the threshold?"
+        },
+        {
+          "id": "aisles/names",
+          "place": "Yute and Kerrol",
+          "label": "Yute and Kerrol",
+          "locator": "Volume III · Ch. 2 · at the counter",
+          "refs": [0],
+          "note": "What does Yute know about the reason for his visit? Separate his belief that the library sent him from what he can say of its purpose."
+        },
+        {
+          "id": "aisles/street",
+          "place": "Past the lorry",
+          "label": "Past the lorry",
+          "locator": "Volume III · Pp. 85–92",
+          "refs": [1],
+          "note": "Compare the broken shop window with what has happened to the Lucas house. How far beyond one shop does the threat now reach?"
+        },
+        {
+          "id": "aisles/statues",
+          "place": "The two statues",
+          "label": "The two statues",
+          "locator": "Volume III · Ch. 20 · pp. 138–143",
+          "refs": [1],
+          "note": "Why bring Anne into the argument now? Read the image of a burning library again after the threat Schmidt made in the shop."
+        },
+        {
+          "id": "aisles/returners",
+          "place": "The bench",
+          "label": "The bench",
+          "locator": "Volume III · Pp. 337–342",
+          "refs": [1],
+          "note": "Why does Kerrol have trouble steadying his voice? Compare how much Anne and the visitors might each expect to have changed."
+        },
+        {
+          "id": "aisles/answer",
+          "place": "A new library?",
+          "label": "A new library?",
+          "locator": "Volume III · Ch. 49 · p. 358",
+          "refs": [1],
+          "note": "What has Anne given the parties that neither statue could? Think about what happens when the only person who can tell a story dies."
+        }
+      ],
       "stops": [
         "A book falls", "Anne drops hers", "The bell", "The reflection", "Schmidt goes out", "Yute and Kerrol",
-        "Livira falls"
+        "Past the lorry", "The two statues", "The bench", "A new library?"
       ],
-      "note": "The order follows chapters 1 to 3. The scene changes from Anne’s shop to Livira inside the portal.",
-      "refs": [0]
+      "refs": [0, 1]
+    },
+    {
+      "name": "Livira and Evar",
+      "note": "The second opening carries Livira back into family history. Evar survives a wound by means of the library. Follow both through a written world and into the last act of reading.",
+      "visits": [
+        {
+          "id": "aisles/fall",
+          "place": "Livira falls",
+          "label": "Livira falls",
+          "locator": "Volume III · Ch. 3 · pp. 18–20",
+          "refs": [0, 1],
+          "note": "Which crossing belongs immediately before this fall in Livira’s experience? Count the chapters devoted to Anne between departure and landing."
+        },
+        {
+          "id": "aisles/mother",
+          "place": "Her mother’s face",
+          "label": "Her mother’s face",
+          "locator": "Volume III · Ch. 3 · pp. 21–23",
+          "refs": [1],
+          "note": "Why can neither distance nor direction alone describe this journey? Consider which person in the room can remember the storm."
+        },
+        {
+          "id": "aisles/friend",
+          "place": "Carlotte returns",
+          "label": "Carlotte returns",
+          "locator": "Volume III · Pp. 57–60",
+          "refs": [1],
+          "note": "Carlotte once asked how an assistant knew her name. What is different about her recognition of the woman she now has hold of?"
+        },
+        {
+          "id": "aisles/dark",
+          "place": "The last fall",
+          "label": "The last fall",
+          "locator": "Volume III · Pp. 71–79",
+          "refs": [1],
+          "note": "What could Mayland have done for the family before Evar found the way out? Why does the memory of confinement surface here?"
+        },
+        {
+          "id": "aisles/blade",
+          "place": "Blood as a weapon",
+          "label": "Blood as a weapon",
+          "locator": "Volume III · Pp. 260–264",
+          "refs": [1],
+          "note": "What has changed in the body that was carried through the first portal? Why does an expert assassin have difficulty anticipating Evar’s reply?"
+        },
+        {
+          "id": "aisles/stairs",
+          "place": "The narrow stair",
+          "label": "The narrow stair",
+          "locator": "Volume III · Ch. 42 · p. 311",
+          "refs": [1],
+          "note": "Compare the expectation of death with the earlier discovery in the mud. How much control over the library’s blood does Evar actually have?"
+        },
+        {
+          "id": "aisles/inside",
+          "place": "Inside her story",
+          "label": "Inside her story",
+          "locator": "Volume III · Ch. 43 · pp. 317–319",
+          "refs": [1],
+          "note": "What kind of knowledge belongs to an author inside her own invention? Remember Evar’s suggestion when the last book opens."
+        },
+        {
+          "id": "aisles/tower",
+          "place": "A favourite page",
+          "label": "A favourite page",
+          "locator": "Volume III · Ch. 50 · p. 365",
+          "refs": [1],
+          "note": "Count the two kinds of waking here. Which part of Livira’s life does the passage call a dream once she has opened the book?"
+        }
+      ],
+      "stops": [
+        "Livira falls", "Her mother’s face", "Carlotte returns", "The last fall", "Blood as a weapon",
+        "The narrow stair", "Inside her story", "A favourite page"
+      ],
+      "refs": [0, 1]
+    },
+    {
+      "name": "Arpix and the inheritors",
+      "note": "Follow the prisoners left out of the three crossings. The last guidebook gives the reader a way to find a library and a bookseller after the fight over the centre.",
+      "visits": [
+        {
+          "id": "aisles/phantom",
+          "place": "A loose story",
+          "label": "A loose story",
+          "locator": "Volume III · Pp. 35–36",
+          "refs": [1],
+          "note": "What does Arpix know about the separate leaves that Algar could never learn from the crack in the floor?"
+        },
+        {
+          "id": "aisles/hands",
+          "place": "Joined hands",
+          "label": "Joined hands",
+          "locator": "Volume III · Pp. 171, 182",
+          "refs": [1],
+          "note": "Who is holding whom at departure? Compare what Arpix can remember with the result Clovis discovers when she opens her eyes."
+        },
+        {
+          "id": "aisles/mist",
+          "place": "A child in the mist",
+          "label": "A child in the mist",
+          "locator": "Volume III · Pp. 194–198",
+          "refs": [1],
+          "note": "How has the threat changed since the massacre in Clovis’s childhood? Look for the difference between what her instincts tell her and what she encounters."
+        },
+        {
+          "id": "aisles/cage",
+          "place": "An order to kill",
+          "label": "An order to kill",
+          "locator": "Volume III · P. 282",
+          "refs": [1],
+          "note": "Where has each prisoner been since the three paths opened? The order brings people from more than one of the original parties into the same danger."
+        },
+        {
+          "id": "aisles/last",
+          "place": "Yute’s last act",
+          "label": "Yute’s last act",
+          "locator": "Volume III · Chs. 48–49 · pp. 348–356",
+          "refs": [1],
+          "note": "Who clears the road and who creates the last passage? Compare their contributions with the way Hellet’s three portals came into being."
+        },
+        {
+          "id": "aisles/tru",
+          "place": "The guide to Tru",
+          "label": "The guide to Tru",
+          "locator": "Volume III · Ch. 50 · pp. 361–362",
+          "refs": [1],
+          "note": "How much of Arpix’s story can a tourist discover from his appointment? Recall the last time his professional training attracted an interested reader."
+        },
+        {
+          "id": "aisles/heirs",
+          "place": "Where books gather",
+          "label": "Where books gather",
+          "locator": "Volume III · Ch. 50 · p. 363",
+          "refs": [1],
+          "note": "Return to the first question about what qualifies as a library. What becomes possible for a second-hand shop under this settlement?"
+        }
+      ],
+      "stops": [
+        "A loose story", "Joined hands", "A child in the mist", "An order to kill", "Yute’s last act",
+        "The guide to Tru", "Where books gather"
+      ],
+      "refs": [1]
     }
   ]
 }

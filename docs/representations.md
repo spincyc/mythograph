@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 7,932 events and 1473 links each have a locator and at least one source. The 77 genealogies have 2440 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4836 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 7,982 events and 1480 links each have a locator and at least one source. The 77 genealogies have 2457 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4840 indexed stops.
 
 <!-- /guide -->
 
@@ -154,7 +154,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Ibn Battuta, Travels | [chronicle · 15](../data/ibn-battuta-timeline/geography.json) | — | [itinerary · How long did he stay?](../data/ibn-battuta-itinerary/map.json) | — |
 | Kalevala | [chronicle · 72](../data/kalevala-timeline/geography.json) | [28 / 5 / 15](../data/kalevala-kin/geography.json) | [board · Three accounts of the lid](../data/kalevala-lid/map.json) | — |
 | Kebra Nagast | [chronicle · 32](../data/kebra-nagast-timeline/geography.json) | — | [board · What Zadok lifts](../data/kebra-nagast/map.json) | — |
-| The Library Trilogy | [chronicle · 19](../data/library-trilogy-timeline/geography.json) | [16 / 0 / 14](../data/library-trilogy-kin/geography.json) | [board · What can they tell?](../data/library-trilogy-witnesses/map.json) | — |
+| The Library Trilogy | [chronicle · 69](../data/library-trilogy-timeline/geography.json) | [33 / 1 / 29](../data/library-trilogy-kin/geography.json) | [board · What can they tell?](../data/library-trilogy-witnesses/map.json) | — |
 | The Locked Tomb | [chronicle · 25](../data/locked-tomb-timeline/geography.json) | — | [board · Whose hands?](../data/locked-tomb-voices/map.json) | — |
 | The Soft Touch | [chronicle · 32](../data/low-town-return-timeline/geography.json) | — | [board · Before the frown](../data/low-town-return-face/map.json) | — |
 | Low Town | [warp · narrative · 57](../data/low-town-timeline/geography.json) | — | [board · An alley and a name](../data/low-town-alleys/map.json) | — |

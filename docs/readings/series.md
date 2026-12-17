@@ -412,13 +412,13 @@ Checks [1 qualify · indirect](../../research/verification-v7/worlds.md#library-
 
 **When does Livira know enough to return to the Exchange alone?**
 
-Guides distinguish the Raven’s help from Livira’s independent return after searching Yamala’s quarters. Readers report an assistant’s silver blood at the first doorway. The exact instructions and any plan to expel Livira remain unverified.
+Livira sees silver beneath the injured assistant before she reads how to make a portal. In chapter 46 Arpix advises her on the size of the circle. She closes it with her brush and emerges from a pool without him.
 
 **Records** · Record each encounter in narrative order. Link traveler, guide, portal appearance, knowledge gained and crossing to separate evidence.
 
-**Design** · Give the trainee search, Yamala’s quarters and the return adjacent columns. Stack rows for seeing, learning and crossing. An outlined drop marks the reported sighting, a key marks learned access and footprints show passage. At a shared Exchange encounter, switch observers. Evar’s pools become Livira’s luminous doors while the encounter stays fixed.
+**Design** · Draw the drop when the assistant moves (p. 280). Follow the written rule (p. 371) with the brush and pool (pp. 389–390). At a shared Exchange encounter, switch observers. Evar’s pools become Livira’s luminous doors while the encounter stays fixed.
 
-**Try it** · The first column shows a drop and guided passage. The key appears only after Livira searches Yamala’s quarters.
+**Try it** · Select the crossing. Where does Arpix offer advice, and at what point is Livira alone?
 
 **Encounters and relationships** · In chapter 1, Livira notices the extra rope needed to reach the falling water in the Dust. Draw the well beyond the bean rows and show how irrigation also attracts the weed livira. Put the blind swimmers below ground in a thought bubble. [Penguin Random House Retail · chapter 1, Livira at the well · novel excerpt](https://www.penguinrandomhouseretail.com/book/?isbn=9780593437926)
 
@@ -431,7 +431,7 @@ Checks [2 correct · partial](../../research/verification-v7/worlds.md#library-t
 
 **Who finds the first book at Arthran, and why does Hellet bear the punishment?**
 
-Chapter 1 shows Celcha prising pages apart. Hellet takes the book just before the overseer appears. His later breach into the collection is a separate discovery. The transfer to Crath rests on a synopsis.
+Chapter 1 shows Celcha prising pages apart. Hellet takes the book just before the overseer appears. His later breach into the collection is a separate discovery. Chapter 4 follows both siblings to Krath.
 
 **Records** · Record each encounter in story order with its object, finder, holder, witness and source. Attribute competing accounts of intent to each sibling.
 

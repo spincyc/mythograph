@@ -258,17 +258,17 @@ Kobo and Backstory list 5 August 2027. Fantastic Fiction places the novella in I
 
 Checks [1 retain · partial](../../research/verification-v7/tchaikovsky.md#made-things-1), [2 qualify · partial](../../research/verification-v7/tchaikovsky.md#made-things-2)
 
-**Why does Rosso ask about the golem’s weight while Arc worries about its danger?**
+**Why does Rosso ask about the golem’s weight while Effl warns Arc about its danger?**
 
-Rosso sees a problem of transport. Arc belongs to a colony that needs magic to give life to new bodies. Tef explains in chapter 2 why the survival of their people may depend on settlements far from the Tower.
+Rosso has to move a man-sized body without damaging it. Effl fears that the magicians can control the golem like a puppet. She wonders whether they could do the same to her people.
 
-**Records** · Record each assessment by speaker, subject, passage order and witness. Give Tef and Arc separate identities linked to one delegation.
+**Records** · Keep the speaker attached to each judgment. Arc calls for a rescue and raises the subject of the golem. Effl voices the warning.
 
-**Design** · Centre a single golem between two columns headed Weight and Danger. Place Rosso’s question and Arc’s later assessment on successive lines. Use the shaded margin for Tef’s account of the colony in chapter 2. A dashed link adds the reviewer’s description of the delegation.
+**Design** · Centre the golem between Weight and Danger. Give Rosso’s question and Effl’s warning separate lines. The shaded margin holds Tef’s account of the colony in chapter 2. The dashed link adds the reviewer’s description of the delegation.
 
-**Try it** · Select Tef to learn why the colony needs magic. Select the golem to compare PT55 with PT61. The route from the palace cellars to the underground danger remains open.
+**Try it** · Select the golem to compare PT55 and PT61. On the survey, follow the first crew through the crypts. Take the second party through the gilded door. What can the little people do with a screwdriver?
 
-**Development and transformation** · A reviewer describes a father waiting for the daughter he fashioned to awaken. Draw a short sequence from crafting a body to awaiting animation, leaving the outcome open. One family’s wait gives no standard duration for this stage. [Books, Bones & Buffy · Made Things review, the father awaiting his daughter’s awakening](https://booksbonesbuffy.com/2019/11/11/made-things-by-adrian-tchaikovsky-review/)
+**Development and transformation** · Coppelia restores the mechanical connections at the wrist. Follow the magic through the joints as she replaces the pins and tightens the screws. Which parts of the repair can she see with ordinary eyes? [Made Things · PT82, Coppelia restores the golem’s hand](https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT82&vq=magic)
 
 <a id="reading-669"></a>
 ### Precious Little Things

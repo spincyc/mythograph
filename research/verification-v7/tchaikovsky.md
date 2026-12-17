@@ -252,13 +252,13 @@ Pan Macmillan locates Coppelia’s work in Fountains Parish and describes an enf
 
 **Qualify** · Partial passage · [Previous check](../verification-v6/worldbooks.md#made-things-2) · no prior text citation
 
-Publishers Weekly distinguishes Tef and Arc’s delegation, sent to increase its people’s numbers, from Coppelia and Auntie Countless’s inquiry into a possible golem. The reviewer places Coppelia in danger below the city. The publisher’s palace commission supplies no continuous route underground and the companion story’s account of how the homunculi reproduce cannot verify this particular mission. The crew examines a golem closely enough for Rosso to ask how much it weighs. Arc later discusses the risk that it poses. These scenes confirm the group has found a golem, while the purpose of the homunculi’s delegation still rests on the review.
+Publishers Weekly distinguishes Tef and Arc’s delegation, sent to increase its people’s numbers, from Coppelia and Auntie Countless’s inquiry into a possible golem. The reviewer places Coppelia in danger below the city. The publisher’s palace commission supplies no continuous route underground and the companion story’s account of how the homunculi reproduce cannot verify this particular mission. The crew examines a golem closely enough for Rosso to ask how much it weighs. On PT61 Arc raises the subject of the golem with Shallis. Effl the Scrimshander warns Arc of the danger. Arc wants to rescue Coppelia. These scenes confirm the group has found a golem, while the purpose of the homunculi’s delegation still rests on the review.
 
 - [Publishers Weekly, Made Things, golem inquiry and rescue](https://www.publishersweekly.com/9781250232984) · criticism
 - [Pan Macmillan, Made Things, palace assignment](https://www.panmacmillan.com/authors/adrian-tchaikovsky/made-things/9781035071692) · publisher
 - [Tor.com Fall 2019, Precious Little Things, Shelf Hall and Source Hall from PDF p. 142](https://reactormag.com/wp-content/uploads/2019/12/Tor.com-Fall-2019.pdf#page=142) · text
 - [Made Things, Google Books PT55, Rosso assesses the golem](https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT55&vq=golem) · text
-- [Made Things, Google Books PT61, Arc discusses the danger](https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT61&vq=golem) · text
+- [Made Things, Google Books PT61, Arc raises the subject and Effl warns of danger](https://books.google.com/books?id=3IKODwAAQBAJ&pg=PT61&vq=Shallis) · text
 
 <a id="service-model"></a>
 ## Service Model and Human Resources

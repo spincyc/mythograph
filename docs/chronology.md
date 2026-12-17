@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,932 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,982 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1473 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1480 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -106,7 +106,7 @@ The reader’s **Links** view lets you inspect 1473 connections, including 249 j
 | [Ibn Battuta, Travels](#ibn-battuta) | chronicle | 1 book | 15 | 7 |
 | [Kalevala](#kalevala) | chronicle | 1 book | 72 | 16 |
 | [Kebra Nagast](#kebra-nagast) | chronicle | 1 book | 32 | 8 |
-| [The Library Trilogy](#library-trilogy) | chronicle | 3 books | 19 | 5 |
+| [The Library Trilogy](#library-trilogy) | chronicle | 3 books | 69 | 12 |
 | [The Locked Tomb](#locked-tomb) | chronicle | 3 books | 25 | 5 |
 | [The Soft Touch](#low-town-return) | chronicle | 1 book | 32 | 9 |
 | [Low Town](#low-town) | warp · narrative | 1 book | 57 | 5 |
@@ -1093,13 +1093,13 @@ The camp disclosure in 53 precedes the priest’s discovery in the telling. Thei
 <a id="library-trilogy"></a>
 ## [The Library Trilogy](../data/library-trilogy-timeline/geography.json)
 
-The novels tell us who pays before we see who found the book. Read from the sentence against Hellet back to Celcha’s discovery, then on to the chamber he opens ten years later.
+Each step represents a scene in reading order. When a later volume names someone who was present earlier, the scene stays where the reader first saw it. The sources for that scene include the later identification.
 
-Follow Hellet’s blood across the break between novels. Anne meets the visitors before the telling returns to Livira in the portal.
+The book and its readers do not always travel together. Follow the crack from the reading room to the prisoner who opens the manuscript. The other three parties have already taken separate paths.
 
-Each step follows a passage. The first novel’s crossings and the second novel’s ending come from guides. Anne’s November afternoon gives no date for Livira’s landing.
+Celcha’s ten years between finds and Livira’s two and a half years between meetings are local intervals. Neither gives a ratio between clocks. A glimpse of another person’s childhood does not move the entire cast back to it.
 
-[Source 1](<https://www.supersummary.com/the-book-that-wouldnt-burn/summary/>) · [Source 2](<https://www.goodreads.com/topic/show/22416231-the-book-that-wouldn-t-burn-the-book-that-wouldn-t-burn-1-may-15-202?page=2>) · [Source 3](<https://www.everand.com/book/768302744/The-Book-That-Broke-the-World>) · [Source 4](<https://reactormag.com/excerpts-the-book-that-broke-the-world-by-mark-lawrence/>) · [Source 5](<https://www.supersummary.com/the-book-that-broke-the-world/summary/>) · [Source 6](<https://www.everand.com/book/841908207/The-Book-That-Held-Her-Heart>)
+[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780593437926>) · [Source 2](<https://reactormag.com/excerpts-the-book-that-wouldnt-burn-by-mark-lawrence/>) · [Source 3](<https://books.google.com/books?id=wXF6EAAAQBAJ>) · [Source 4](<https://samples.overdrive.com/?crid=5a87010f-4248-4f1a-8929-1f0a1519cf6a&.epub-sample.overdrive.com>) · [Source 5](<https://reactormag.com/excerpts-the-book-that-broke-the-world-by-mark-lawrence/>) · [Source 6](<https://www.everand.com/book/768302744/The-Book-That-Broke-the-World>) · [Source 7](<https://books.google.com/books?id=alfKEAAAQBAJ>) · [Source 8](<https://samples.overdrive.com/?crid=e6bf529f-d316-43ff-85d9-7ac14c9d66dc&.epub-sample.overdrive.com>) · [Source 9](<https://www.everand.com/book/841908207/The-Book-That-Held-Her-Heart>) · [Source 10](<https://books.google.com/books?id=R-USEQAAQBAJ>)
 
 <a id="locked-tomb"></a>
 ## [The Locked Tomb](../data/locked-tomb-timeline/geography.json)

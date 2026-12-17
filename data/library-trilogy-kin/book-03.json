@@ -1,6 +1,131 @@
 {
   "title": "The Book That Held Her Heart",
-  "sources": ["https://www.everand.com/book/841908207/The-Book-That-Held-Her-Heart"],
-  "limits": "Ruth is the mother of the grandfather who runs Hoffman’s Books. Anne calls the repairer her father. These passages leave his exact connection to her grandfather open.",
-  "routes": []
+  "sources": [
+    "https://www.everand.com/book/841908207/The-Book-That-Held-Her-Heart",
+    "https://books.google.com/books?id=R-USEQAAQBAJ",
+    "https://samples.overdrive.com/?crid=e6bf529f-d316-43ff-85d9-7ac14c9d66dc&.epub-sample.overdrive.com"
+  ],
+  "limits": "The three positions in the founding dispute are allegiances. At Hoffman’s the kinship between Anne and her grandfather is clear, but the intervening parent is unspecified.",
+  "routes": [
+    {
+      "name": "Who inherits a duty?",
+      "note": "At Hoffman’s, a job moves between generations without a sale. When the visitors return, it is Anne who passes on what she has seen.",
+      "visits": [
+        {
+          "id": "keepers/ruth",
+          "place": "Ruth",
+          "label": "The owner lives",
+          "locator": "III · ch. 1, the family matriarch",
+          "note": "Anne has been given a precise age for Ruth and has her own ideas about how old she looks. The opening assigns the property to the oldest of four generations.",
+          "refs": [0]
+        },
+        {
+          "id": "keepers/grandfather",
+          "place": "Grandfather",
+          "label": "A library by courtesy",
+          "locator": "III · ch. 1, first steps and counting visitors",
+          "note": "The proprietor’s son uses a grander name for the second-hand shop. He decides how the shelves stand and gives Anne a way to check who may still be among them.",
+          "refs": [0]
+        },
+        {
+          "id": "keepers/repairer",
+          "place": "Anne’s father",
+          "label": "A door to a lost occupation",
+          "locator": "III · ch. 1, rear wall",
+          "note": "A repair workshop explains the one door in the back. The family history of rare books helps Anne rule out an ordinary explanation for a sound behind the shelves.",
+          "refs": [0]
+        },
+        {
+          "id": "keepers/anne-mother",
+          "place": "Anne’s mother",
+          "label": "The absent face",
+          "locator": "III · ch. 20, p. 142",
+          "note": "At the statues Anne considers what the question of brothers means to an only child. Her mother’s death has left her too little memory to compare the two faces.",
+          "refs": [1]
+        },
+        {
+          "id": "keepers/anne",
+          "place": "Anne Hoffman",
+          "label": "The duty to remember",
+          "locator": "III · pp. 340–342, bench in the playground",
+          "note": "An older Anne sits with visitors who think they have returned promptly. What she has to say about the camps takes hours. Mayland asks about her work with the children.",
+          "refs": [1]
+        },
+        {
+          "id": "keepers/mayland",
+          "place": "Mayland",
+          "label": "A listener from another age",
+          "locator": "III · pp. 338, 341–342",
+          "note": "Kerrol thinks Mayland is looking for power. Instead he finds himself on a bench hearing how children can learn about atrocities which happened before their birth.",
+          "refs": [1]
+        },
+        {
+          "id": "keepers/kerrol",
+          "place": "Kerrol",
+          "label": "Returning to the argument",
+          "locator": "III · pp. 340, 358, Anne and the centre",
+          "note": "Kerrol introduces his brother to Anne. At the centre he suggests a new library might be built with what remains. The question of what memories can do now carries the weight of Anne’s account.",
+          "refs": [1]
+        }
+      ],
+      "stops": ["Ruth", "Grandfather", "Anne’s father", "Anne’s mother", "Anne Hoffman", "Mayland", "Kerrol"],
+      "refs": [0, 1]
+    },
+    {
+      "name": "A brother in the pages",
+      "note": "Livira meets her first family again and takes stock of the second. Evar’s connection to the library lets him survive in a way the household could never have predicted.",
+      "visits": [
+        {
+          "id": "brothers/dust-mother",
+          "place": "Livira’s mother",
+          "label": "The familiar hut",
+          "locator": "III · ch. 3, pp. 21–23",
+          "note": "Livira heads for the little dome of mud bricks almost involuntarily. She recognises her mother inside it long before any explanation of the journey can be offered.",
+          "refs": [1]
+        },
+        {
+          "id": "brothers/livira",
+          "place": "Livira",
+          "label": "Two families",
+          "locator": "III · p. 176, conversation with Leetar",
+          "note": "She counts those she raised with Malar alongside the people born on the Dust. The thought occurs when the conversation turns to the brothers who have been lost.",
+          "refs": [1]
+        },
+        {
+          "id": "brothers/leetar",
+          "place": "Leetar",
+          "label": "Another sister",
+          "locator": "III · pp. 96, 176",
+          "note": "A companion on the second path has a particular reason to ask about brothers. Grief brings Leetar and Livira closer than the difference between their childhoods might suggest.",
+          "refs": [1]
+        },
+        {
+          "id": "brothers/meelan",
+          "place": "Meelan",
+          "label": "A name in the list of dead",
+          "locator": "III · The Story So Far, Leetar and p. 30",
+          "note": "Livira counts both Meelan and Malar dead. She still thinks of Evar as wounded and carried away. That distinction keeps the search for him alive.",
+          "refs": [2]
+        },
+        {
+          "id": "brothers/starval",
+          "place": "Starval",
+          "label": "A blow in the mud",
+          "locator": "III · pp. 261–264, dagger and blood",
+          "note": "The fight brings the library’s blood out into the open. What should be a fatal wound will not keep bleeding. Starval survives the encounter too.",
+          "refs": [1]
+        },
+        {
+          "id": "brothers/evar",
+          "place": "Evar",
+          "label": "Visits between stories",
+          "locator": "III · ch. 50, p. 365, the last reading",
+          "note": "Evar can visit the pages of more than one story. The tower Livira made for him gives the book’s closing reunion a particular address within that wider freedom.",
+          "refs": [1]
+        }
+      ],
+      "stops": ["Livira’s mother", "Livira", "Leetar", "Meelan", "Starval", "Evar"],
+      "refs": [1, 2]
+    }
+  ]
 }

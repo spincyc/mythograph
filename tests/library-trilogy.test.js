@@ -33,13 +33,18 @@ test("Three framed views keep the western mountains and eastern salt lake at Art
   }
 });
 
-test("Evar sees the Mechanism from the wall and Livira learns to go back after the guided crossing", () => {
+test("Evar sees the Mechanism from the wall and Livira has help at the wall before crossing the circle alone", () => {
   const walk = room.routes[0];
   assert.deepEqual(walk.stops, ["Wall", "North door", "Second opening"]);
   assert.match(walk.visits[2].note, /hundred yards/);
   assert.equal(walk.visits[2].links[0].hash, "#library-trilogy-witnesses?item=learn");
-  assert.match(board.geography.sources[marks.drop.refs[0]], /goodreads/);
-  assert.match(board.geography.sources[marks.learn.refs[0]], /supersummary/);
+  for (const mark of [marks.drop, marks.learn, marks.return])
+    assert.equal(board.geography.sources[mark.refs[0]], "https://books.google.com/books?id=wXF6EAAAQBAJ");
+  assert.match(marks.drop.locator, /280/);
+  assert.match(marks.learn.locator, /371/);
+  assert.match(marks.return.locator, /389–390/);
+  assert.match(marks.return.note, /Arpix.*smaller ring.*no companion/);
+  assert.ok(events.quarters.t < events.formula.t && events.formula.t < events.alone.t);
   assert.ok(events.raven.t < events.quarters.t && events.quarters.t < events.alone.t);
   assert.equal(marks["rooms-learn"].to, "learn");
   assert.equal(marks["learn-return"].to, "return");
@@ -65,7 +70,9 @@ test("One book changes hands at Arthran ten years before the breach beyond chamb
 
 test("Anne leaves the counter before seeing the reflection and only Schmidt leaves on the first exit", () => {
   const [anne, schmidt] = shop.routes;
-  assert.deepEqual(shop.routes.map(r => r.name), ["Anne", "Schmidt"]);
+  assert.deepEqual(shop.routes.map(r => r.name), [
+    "Anne", "Schmidt", "Anne · from the street to the playground", "Livira · the way to the centre", "Tru · a guide and a reader",
+  ]);
   assert.deepEqual(anne.stops, ["Counter", "Shop floor"]);
   assert.equal(anne.visits[1].id, "anne/turn");
   assert.equal(anne.visits[1].links[0].hash, "#library-trilogy-witnesses?item=glass");
@@ -81,15 +88,35 @@ test("Anne leaves the counter before seeing the reflection and only Schmidt leav
 test("Possession and care are separate from descent and ownership", () => {
   const { nodes, edges, unions } = kin.geography;
   const byKind = kind => edges.filter(e => e.kind === kind).map(e => [e.from, e.to]);
-  assert.deepEqual(unions, []);
+  assert.deepEqual(unions.map(u => [u.kind, ...u.partners]), [["marriage", "yamala", "yute"]]);
+  assert.ok(!unions[0].children?.length);
+  assert.deepEqual(byKind("identity"), [["hellet", "hellet-shell"]]);
+  assert.deepEqual(byKind("creation"), [["celcha", "machine"]]);
   assert.deepEqual(byKind("possession"), [["livira", "assistant"], ["malar", "soldier"]]);
   assert.deepEqual(byKind("foster"), [["assistant", "evar"], ["soldier", "evar"]]);
   assert.deepEqual(byKind("parent"), [
-    ["ganar-father", "celcha"], ["ganar-father", "hellet"], ["ruth", "grandfather"], ["repairer", "anne"],
+    ["dust-mother", "livira"], ["dust-father", "livira"], ["clovis-mother", "clovis"], ["yute", "yolanda"],
+    ["ganar-father", "celcha"], ["ganar-father", "hellet"], ["ruth", "grandfather"], ["repairer", "anne"], ["anne-mother", "anne"],
   ]);
   assert.deepEqual(byKind("ancestor"), [["grandfather", "anne"]]);
   assert.match(index(nodes).kerrol.note, /sincerity/);
   assert.match(index(nodes).ruth.epithet, /Owns/);
+});
+
+test("Each story reaches its closing chapter, with one cited visit per beat", () => {
+  for (const [i, key, chapter] of [[0, "late", 70], [1, "crack", 46], [2, "tower", 50]]) {
+    const b = time.books[i];
+    const beats = time.geography.events.filter(e => e.books.includes(b.title));
+    assert.equal(beats.at(-1).id, key);
+    assert.ok(beats.at(-1).locator.includes("Ch. " + chapter + " ·"));
+    assert.deepEqual(b.routes.flatMap(r => r.stops).sort(), beats.map(e => e.name).sort());
+    assert.ok(kin.books[i].routes.every(r => r.visits.length >= 4));
+    assert.ok(map.books[i].routes.some(r => r.visits.length >= 6));
+  }
+  assert.match(events.krath.note, /Krath/);
+  assert.match(events.heirs.note, /bookshops/);
+  assert.match(events.tower.note, /Evar/);
+  assert.equal(shop.routes.at(-1).stops.at(-1), "Evar’s tower");
 });
 
 test("All three novels have sourced selections and every companion target resolves", () => {
@@ -147,7 +174,17 @@ describe("Missing Pages · Overdue", () => {
     checkRoute(loadReader(), pages, "#library-trilogy-missing-pages?item=key", "key");
     assert.deepEqual(pages.books.map(b => b.title), ["Missing Pages"]);
     assert.match(pages.books[0].limits, /ends in Overdue/);
+    const contents = ["overdue", "returns", "pain", "tabula"];
+    assert.deepEqual(contents.map(id => scene[id].title), ["Overdue", "Returns", "About Pain", "Tabula Rasa"]);
+    assert.deepEqual(Object.keys(scene).filter(id => !contents.includes(id)).sort(),
+      ["chase", "follow", "key", "marie", "nod", "purr", "sarah", "toss", "wentworth"]);
     for (const mark of Object.values(scene)) {
+      if (contents.includes(mark.id)) {
+        assert.match(mark.locator, /202[34]/);
+        assert.ok(mark.refs.some(i => pages.geography.sources[i].startsWith("https://www.marklawrence.buzz/")));
+        assert.ok(mark.note && mark.refs.every(i => pages.geography.sources[i]));
+        continue;
+      }
       assert.match(mark.locator, /^Overdue · Kindle sample, locations \d+–\d+$/);
       assert.match(pages.geography.sources[mark.refs[0]], /asin=B0DNZM5TL3$/);
     }
