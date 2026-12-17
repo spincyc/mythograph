@@ -1,0 +1,50 @@
+{
+  "note": "Read the lunar orbit twice. Above, seven large fragments turn in a cloud of smaller debris at Zero. Below, Endurance reaches the Cleft years later. The short dashes carry Rufus’s radio call from the Brooks Range to his daughter. The long curve carries the station. In Part Three his people are still on Earth. So are the Pingers.",
+  "sources": [
+    "https://nealstephenson.com/news/2015/04/13/seveneves-excerpt/",
+    "https://en.wikipedia.org/wiki/Seveneves",
+    "https://necromancyneverpays.wordpress.com/2016/02/29/seveneves/",
+    "https://www.supersummary.com/seveneves/part-3-epilogue-summary/"
+  ],
+  "chart": "stars",
+  "allEstimated": true,
+  "core": "earth",
+  "arms": [],
+  "scale": { "label": "Three moments · distances schematic" },
+  "orbits": [
+    { "name": "Station orbit", "r": 270, "kind": "planet" },
+    { "name": "Moon’s path", "rx": 724, "ry": 459, "kind": "planet" },
+    { "name": "Broken Moon", "center": "lunar", "rx": 221, "ry": 175, "kind": "zone", "angle": -13 }
+  ],
+  "belts": [
+    {
+      "name": "Smaller fragments",
+      "center": "lunar",
+      "inner": 70,
+      "outer": 245,
+      "aspect": 0.78,
+      "angle": -13,
+      "density": 3
+    }
+  ],
+  "bodies": [
+    { "name": "Earth", "at": "earth", "r": 155, "kind": "terrestrial", "tint": "#4786ad" },
+    { "at": [998, 202], "r": 38, "kind": "moon", "tint": "#c8c0ae" },
+    { "at": [1118, 179], "r": 21, "kind": "moon", "tint": "#c8c0ae" },
+    { "at": [1190, 278], "r": 52, "kind": "moon", "tint": "#c8c0ae" },
+    { "at": [1043, 303], "r": 56, "kind": "moon", "tint": "#c8c0ae" },
+    { "at": [918, 308], "r": 36, "kind": "moon", "tint": "#c8c0ae" },
+    { "at": [982, 410], "r": 24, "kind": "moon", "tint": "#c8c0ae" },
+    { "at": [1125, 391], "r": 40, "kind": "moon", "tint": "#c8c0ae" },
+    { "name": "Cleft", "at": "cleft", "r": 76, "kind": "moon", "tint": "#be845b" }
+  ],
+  "lanes": [
+    { "points": ["brooks", "izzy"], "name": "Rufus’s radio signal", "kind": "corridor", "minZoom": 1 },
+    {
+      "points": ["izzy", "outward", "crossing", "approach", "cleft"],
+      "name": "Endurance",
+      "kind": "hyperlane",
+      "minZoom": 1
+    }
+  ]
+}
