@@ -123,6 +123,14 @@ test("a short-story reduction needs evidence for exactly one complete story belo
     assert.throws(() => attempt(invalid), /Invalid short-story/);
   assert.throws(() => attempt({}, ["tale", "sequel"]), /Invalid short-story/);
   assert.throws(() => attempt({}, ["tale"], 2), /Invalid short-story/);
+  const limits = { p10: 47096, p25: 74602 };
+  for (const [dirBytes, status] of [[47095, "stub"], [74601, "thin"], [74602, "pass"]]) {
+    const metrics = { routes: 3, sources: 5, dirBytes };
+    const row = { chart: "land", archetype: "land", metrics, weak: [] };
+    const ranked = require("../tools/depth").classify(row, "new", limits, evaluate(metrics, attempt({})), proof);
+    assert.equal(ranked.depthScore, 1);
+    assert.equal(ranked.status, status);
+  }
 });
 
 test("known reading gaps keep even a well-populated sample open for review", () => {

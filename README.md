@@ -439,7 +439,7 @@ The Depth Wave in `make tasks` puts P0 first, then P1 and P2. Within each priori
 
 The [reference](research/depth-reference.json) freezes the 288 map directories at `0d0aa65` with their measurements on `e7d32d1c`. It works in shallow checkouts. Family percentiles take index `floor(n × p)` after sorting the sum of top-level JSON bytes per directory. Even a visually reviewed sheet with a structural score of 1 fails below its family p25. Close that gap with substantive, sourced additions. Do not pad a file to change its rank.
 
-P0 includes sheets below p10 or half coverage, genealogies without journeys, land sheets with at most two routes and boards with fewer than 25 marks. P1 includes the remaining sheets below p25 or short of a floor. An original one item shy on a single floor can go to P2 along with citation-only repairs. Passing sheets are excluded from open counts. No short stories are exempt by default. A reduced floor requires a documented edition and word count below 15,000 for a single complete story in a one-work, one-sheet group.
+P0 includes sheets below p10 or half coverage, genealogies without journeys, land sheets with at most two routes and boards with fewer than 25 marks. P1 includes the remaining sheets below p25 or short of a floor. An original one item shy on a single floor can go to P2 along with citation-only repairs. Passing sheets are excluded from open counts. A reduced narrative floor requires a documented edition and word count below 15,000 for a single complete story in a one-work, one-sheet group. The family p25 still applies.
 
 ### Drawing in parallel
 

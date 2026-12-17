@@ -277,9 +277,9 @@ function classify(row, origin, limits, result, exception = false) {
   const { failed, missing, depthScore } = result;
   const { p10, p25 } = limits;
   const band = m.dirBytes < p10 ? "belowP10" : m.dirBytes < p25 ? "belowP25" : "atOrAboveP25";
-  const stub = depthScore < 0.5 || (chart === "genealogy" && !m.routes) ||
-    (!exception && (band === "belowP10" || (chart === "land" && m.routes <= 2) || (archetype === "diagram:board" && m.spec < 25)));
-  const historical = !exception && band !== "atOrAboveP25";
+  const stub = depthScore < 0.5 || band === "belowP10" || (chart === "genealogy" && !m.routes) ||
+    (!exception && ((chart === "land" && m.routes <= 2) || (archetype === "diagram:board" && m.spec < 25)));
+  const historical = band !== "atOrAboveP25";
   // "Minor" means the original is one item shy on a single floor.
   // Evidence, scope and integrity findings do not benefit from that rule.
   const minor = origin === "orig" && missing === 1 && failed.length === 1;
