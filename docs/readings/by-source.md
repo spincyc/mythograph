@@ -4,7 +4,7 @@
 
 **Spoilers throughout.** Use the [works directory](../works.md) to open any of the 694 entries in the reader. Here each title opens its research notes, design, acceptance check and further evidence. The final column opens the corresponding field question.
 
-**Scope** records the original review. In the complete reader, the 261 “Atlas” entries link to sheets and the 73 “Bible” entries open the corresponding books. The 352 “Proposal” and eight “Companion” entries all have interactive figures. Some document only a listing, edition or credit. The design notes can describe additional views still under consideration.
+**Scope** records the original review. In the complete reader, the 261 “Atlas” entries link to sheets and the 73 “Bible” entries open the corresponding books. The 352 “Proposal” and eight “Companion” entries include atlas sheets, figures, studies and research notes. The [works directory](../works.md) lists the current views and identifies works documented only by notices or catalogue records. The design notes can describe additional views still under consideration.
 
 **Later review** is blank where no later decision applies to the numbered checks for that title. “Group only” flags the nine titles without a dedicated Wave 41 check.
 
