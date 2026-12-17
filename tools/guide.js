@@ -107,16 +107,20 @@ const forms = {
   forks: "Choose a branch to examine one possible sequence.",
   score: "Compare audible cues with simultaneous actions and memories.",
   concordance: "Inspect measured word positions or follow a scene index when counts are unavailable.",
+  board: "Read a picture composed for one book. Select a card, dot or line for its passage.",
 };
 
 function formsTable(diagrams) {
   const groups = Object.groupBy(diagrams, w => w.geography.archetype);
   const lines = ["| Form | How to read it | Sheets | Collections |", "| --- | --- | ---: | --- |"];
   for (const key of new Set([...Object.keys(forms), ...Object.keys(groups)])) {
-    if (!groups[key]) continue;
+    // A form with no sheet yet is shown by its examples.
+    const dir = path.join(__dirname, "../examples", key);
+    if (!groups[key] && !fs.existsSync(dir)) continue;
     if (!forms[key]) throw Error("Add reading guidance for " + key);
-    const links = groups[key].map(w => `[${w.title}](../data/${w.id}/map.json)`);
-    lines.push(row(["`" + key + "`", forms[key], links.length, links.join(", ")]));
+    const links = groups[key]?.map(w => `[${w.title}](../data/${w.id}/map.json)`) ?? fs.readdirSync(dir).sort()
+      .map(file => `[${JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")).title} (example)](../examples/${key}/${file})`);
+    lines.push(row(["`" + key + "`", forms[key], groups[key]?.length ?? 0, links.join(", ")]));
   }
   return lines.join("\n");
 }

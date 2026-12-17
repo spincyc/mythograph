@@ -143,6 +143,13 @@
         }
         continue;
       }
+      if (cmd.op === "place") {
+        ctx.save();
+        clipDepth++;
+        ctx.translate(cmd.x, cmd.y);
+        ctx.scale(cmd.sx, cmd.sy);
+        continue;
+      }
       if (cmd.op === "clipPop") {
         if (clipDepth > 0) {
           ctx.restore();
@@ -251,6 +258,8 @@
     ctx.beginPath();
     if (it.shape === "circle") {
       ctx.arc(it.cx, it.cy, it.r + 2.2 * unit, 0, Math.PI * 2);
+    } else if (it.shape === "line") {
+      it.pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
     } else {
       const pad = 2.0 * unit;
       if (it.rx && hasRoundRect) {

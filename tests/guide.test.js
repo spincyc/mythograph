@@ -23,7 +23,7 @@ test("the public guides agree with the current release, including reviewed shelf
   assert.match(next.readme, /\*\*8,596\*\*.*\*\*1,873\*\*.*\*\*28,605\*\*/);
   assert.match(next.bible, /173 itineraries.*1,709 visits.*1,301 proposed locations/);
   assert.match(next.readme, /173 itineraries and 425 shorter passage journeys/);
-  assert.equal(next.representations.match(/^\| `/gm).length, 14);
+  assert.equal(next.representations.match(/^\| `/gm).length, 15);
 });
 
 test("the research index gives every work its record, notes and data, and links only what the library can open", () => {

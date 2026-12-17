@@ -799,6 +799,9 @@
             const dx = wx - h.cx, dy = wy - h.cy;
             const rr = h.r + pad;
             matched = dx * dx + dy * dy <= rr * rr;
+          } else if (h.shape === "line") {
+            const reach = Math.max(6 / scale, 5) ** 2;
+            matched = h.pts.some((p, j) => j && distToSegSqVal(wx, wy, ...h.pts[j - 1], ...p) <= reach);
           } else {
             matched = wx >= h.x - pad && wx <= h.x + h.w + pad && wy >= h.y - pad && wy <= h.y + h.h + pad;
           }

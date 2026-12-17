@@ -1,9 +1,9 @@
-// Mythograph v3 Diagram Dispatcher: delegates to registered archetype builders (diagram-01..14)
+// Mythograph v3 Diagram Dispatcher: delegates to registered archetype builders (diagram-01..15)
 // via the shared AtlasScene declarative vector stream, with unified dynamic control & caching API.
 const AtlasDiagram = ((sceneMod, registry) => {
   const { create, drawPlateChrome, toSVG, theme } = sceneMod;
 
-  // In Node, auto-load all installed archetype modules (diagram-01-*.js .. diagram-14-*.js).
+  // In Node, auto-load all installed archetype modules (diagram-01-*.js .. diagram-15-*.js).
   if (typeof module !== "undefined" && typeof require === "function") {
     const fs = require("node:fs");
     const path = require("node:path");
@@ -485,6 +485,8 @@ const AtlasDiagram = ((sceneMod, registry) => {
       ];
       out.entities = cues.map((q, idx) => ({ id: String(q.id || `q-${idx}`), label: cleanLabel(q.sound || q.agent || q.id), kind: "cue" }));
       out.clickAction = "scrub";
+    } else if (arch === "board") {
+      out.entities = sp.filter(m => m.note).map(m => ({ id: m.id, label: cleanLabel(m.name || m.title || m.label || m.id), kind: m.mark }));
     } else if (arch === "concordance") {
       const units = Array.isArray(sp.units) ? sp.units : Array.isArray(sp.rows) ? sp.rows : [];
       const motifs = Array.isArray(sp.motifs) ? sp.motifs : [];

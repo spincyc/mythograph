@@ -677,6 +677,17 @@ const AtlasScene = ((base) => {
         return undefined;
       },
 
+      // Draw marks made around their own origin at a point of the sheet.
+      place(x, y, scale, flip, fn) {
+        const [sx, sy] = Array.isArray(scale) ? scale : [scale, scale];
+        cmds.push({ op: "place", x: r2(x), y: r2(y), sx: r3(flip ? -sx : sx), sy: r3(sy) });
+        try {
+          return fn();
+        } finally {
+          scene.clipPop();
+        }
+      },
+
       rect(x, y, w, h, st = {}) {
         const rawOp = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
         const opacity = applyAlpha(rawOp);
@@ -830,7 +841,17 @@ const AtlasScene = ((base) => {
         if (!spec || !spec.title) return;
         const idx = hits.length;
         const id = spec.id ? String(spec.id) : "h" + idx;
-        if (spec.shape === "circle" || (spec.cx !== undefined && spec.cy !== undefined && spec.r !== undefined)) {
+        const claim = { ...(spec.locator ? { locator: spec.locator } : {}), ...(spec.refs ? { refs: spec.refs } : {}), ...(spec.meta ? { meta: spec.meta } : {}) };
+        if (spec.line) {
+          const pts = spec.line.map((p) => [r2(p[0]), r2(p[1])]);
+          const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+          const x = Math.min(...xs), y = Math.min(...ys);
+          hits.push({
+            id, _idx: idx, shape: "line", pts, x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y, at: pts[pts.length >> 1],
+            title: String(spec.title), subtitle: String(spec.subtitle || ""), badges: [], note: String(spec.note || ""),
+            color: spec.color || null, relatedIds: (spec.relatedIds || []).map(String), ...claim,
+          });
+        } else if (spec.shape === "circle" || (spec.cx !== undefined && spec.cy !== undefined && spec.r !== undefined)) {
           const cx = r2(spec.cx), cy = r2(spec.cy), rad = r2(Math.max(4, spec.r));
           hits.push({
             id,
@@ -846,7 +867,7 @@ const AtlasScene = ((base) => {
             note: spec.note ? String(spec.note) : "",
             color: spec.color || null,
             relatedIds: Array.isArray(spec.relatedIds) ? spec.relatedIds.map(String) : [],
-            ...(spec.meta ? { meta: spec.meta } : {}),
+            ...claim,
           });
         } else {
           const x = r2(spec.x), y = r2(spec.y), w = r2(Math.max(4, spec.w)), h = r2(Math.max(4, spec.h));
@@ -866,7 +887,7 @@ const AtlasScene = ((base) => {
             note: spec.note ? String(spec.note) : "",
             color: spec.color || null,
             relatedIds: Array.isArray(spec.relatedIds) ? spec.relatedIds.map(String) : [],
-            ...(spec.meta ? { meta: spec.meta } : {}),
+            ...claim,
           });
         }
       },
@@ -1152,6 +1173,11 @@ const AtlasScene = ((base) => {
       const cmd = scene.cmds[i];
       if (cmd.op === "clipPush") {
         body += `<g clip-path="url(#${esc(cmd.id)})">`;
+        clipDepth++;
+        continue;
+      }
+      if (cmd.op === "place") {
+        body += `<g transform="translate(${cmd.x} ${cmd.y}) scale(${cmd.sx} ${cmd.sy})">`;
         clipDepth++;
         continue;
       }

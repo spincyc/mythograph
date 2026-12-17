@@ -42,6 +42,7 @@ The [scene builder](../atlas/render/diagram-00-scene.js) records geometry, typog
 | `forks` | Choose a branch to examine one possible sequence. | 3 | [The Bas-Lag Trilogy](../data/bas-lag-forks/map.json), [The Ægypt Cycle](../data/aegypt-forks/map.json), [Pirate Freedom](../data/pirate-freedom-forks/map.json) |
 | `score` | Compare audible cues with simultaneous actions and memories. | 2 | [Ulysses](../data/ulysses-score/map.json), [Mrs Dalloway](../data/mrs-dalloway-score/map.json) |
 | `concordance` | Inspect measured word positions or follow a scene index when counts are unavailable. | 3 | [Piranesi](../data/piranesi-concordance/map.json), [Moby-Dick](../data/moby-dick-concordance/map.json), [Suttree](../data/suttree-concordance/map.json) |
+| `board` | Read a picture composed for one book. Select a card, dot or line for its passage. | 0 | [The Decameron (example)](../examples/board/decameron.json), [Frankenstein (example)](../examples/board/frankenstein.json) |
 
 <!-- /guide -->
 

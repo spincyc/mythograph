@@ -107,6 +107,7 @@ A point is `[x,y]` on a 1,400 × 960 design grid. The origin is at the upper lef
 - On a `diagram` chart (eight-archetype analytical diagram engine powered by the shared `AtlasScene` declarative SVG/Canvas2D command stream in `atlas/render/diagram-00-scene.js` and `atlas/canvas/diagram.js`), provide:
   - `archetype` (`"matrix"` | `"flow"` | `"cosmology"` | `"epistemic"` | `"faction-board"` | `"phase-space"` | `"mandala"` | `"cast-hierarchy"`),
   - `spec` (plain JSON data payload consumed by the matching registered archetype builder in `atlas/render/diagram-01-*.js` through `diagram-08-*.js`),
+  - for `"board"`, a list of marks instead, described under [Boards](#boards),
   - optional `subtitle`, `kicker`, `edition`, `preferDark` (boolean — defaults the reader and thumbnail to the dark **Obsidian** theme when `true`), `stops` (`[{ "name", "at", "major?", "note?" }]` auto-indexed for global search without double-labeling), `annotations`, `cartouche`, and `panels`. Accepts no nonempty land features. See [Ulysses · Schema Matrix](../data/ulysses-matrix/geography.json), [Malazan · Warrens & Deck of Dragons](../data/malazan-cosmology/geography.json), [Dark · 33-Year Triquetra](../data/dark-mandala/geography.json), and [Reading the diagrams](representations.md).
 
 ### Evidence for people and events
@@ -218,6 +219,64 @@ Each finding names the element and its position on the grid, then suggests a fix
 | Size | The library plate reaches its budget, in KiB: land 48, genealogy and timeline 96, diagram and stars 224, elevation 320. | |
 
 The review cannot tell whether a sheet is true to its book or good to look at. Neither can it see type that is hard to read against busy ground. Look at the picture first.
+
+## Boards
+
+A board is a diagram drawn for one book. Its `spec` is a list of marks on the 1,400 × 960 grid, drawn in order, so list what lies underneath first. The sheet gets the paper, frame and type of the maps, and one title plate. Put the middle of the plate at `cartouche`. The plate shows the `name`, the `title` when it differs, the `author` and the `subtitle`. The [Decameron](../examples/board/decameron.json) and [Frankenstein](../examples/board/frankenstein.json) are complete examples. This one is small.
+
+```json
+{
+  "version": 1,
+  "id": "two-letters",
+  "name": "Two Letters",
+  "author": "A. Writer",
+  "geography": {
+    "chart": "diagram",
+    "archetype": "board",
+    "subtitle": "Who wrote to whom",
+    "cartouche": [700, 130],
+    "sources": ["https://example.org/the-book"],
+    "spec": [
+      { "mark": "band", "box": [80, 260, 1240, 560], "tint": "blue", "label": "The harbour town" },
+      { "mark": "card", "id": "keeper", "box": [200, 420, 240, 80], "title": "The keeper", "text": "writes every Sunday", "shape": "page", "note": "He writes from the lighthouse.", "locator": "chapter 1" },
+      { "mark": "card", "id": "daughter", "box": [960, 420, 240, 80], "title": "His daughter", "text": "answers once", "note": "She keeps every letter.", "locator": "chapter 9" },
+      { "mark": "link", "id": "letters", "from": "keeper", "to": "daughter", "arrow": "end", "label": "forty letters", "side": "above", "note": "The mail boat carries them across the bay.", "locator": "chapters 1 to 8" },
+      { "mark": "dot", "at": [700, 640], "shape": "diamond", "tint": "red", "label": "the wreck", "side": "below" },
+      { "mark": "key", "at": [120, 860], "items": [{ "text": "a letter", "line": "solid", "arrow": true }] }
+    ]
+  }
+}
+```
+
+| Mark | Fields | Draws |
+| --- | --- | --- |
+| `band` | `box` or `cell`, `label`, `side` (`top`, `bottom`, `left`, `right`), `anchor`, `tint`, `line`, `weight`, `size` | A tinted area for a column, row, day or room. With `line` it is ruled and covers what lies under it. Without, it is a wash, so rows can cross columns. |
+| `rule` | `points`, `line`, `tint`, `weight` | A thin line through two or more points |
+| `axis` | `from`, `to`, `range`, `ticks` as `[value, words]`, `label`, `side`, `tint`, `weight`, `size` | A level or upright scale |
+| `card` | `box` or `cell`, `title`, `text`, `shape` (`box`, `round`, `page`, `plain`), `align` (`middle`, `left`), `tint`, `line`, `weight`, `size` | A box with a title and smaller italic text, wrapped to fit. `plain` draws the words alone. |
+| `dot` | `at` or `cell`, `r`, `shape` (`circle`, `ring`, `square`, `diamond`, `cross`), `tint`, `label`, `side`, `width`, `size` | A point with an optional label beside it. `side` is `right` (default), `left`, `above` or `below`. |
+| `link` | `from`, `to`, `via`, `bend` (`straight`, `elbow`, `arc`), `line`, `arrow` (`none`, `end`, `start`, `both`), `tint`, `weight`, `label`, `labelAt`, `side`, `width`, `size` | A line between two marks or points. It stops at the edge of a card, dot, shape or band. The label sits on the line, broken around the words, unless `side` moves it off. |
+| `text` | `at` or `cell`, `text`, `style` (`title`, `heading`, `label`, `caption`), `anchor`, `angle`, `width`, `tint`, `size` | Words set from a baseline at `at`. `width` wraps them. |
+| `shape` | `points`, `path` or `object`; `at`, `scale`, `flip`, `fill`, `tint`, `line`, `weight` | A drawn thing. A `path` uses capital `M`, `L`, `H`, `V`, `Q`, `C` and `Z` only. With `at`, its numbers are around that point. An `object` is one of the drawings of the elevation charts, such as `ship`, `villa` or `grove`, standing at `at`. |
+| `key` | `at`, `items`, `columns`, `width`, `title`, `size` | A small legend. Each item has `text` and a swatch: `tint` alone for a box, `line` (and `arrow`) for a line, or `shape` for a dot. |
+| `grid` | `box`, `columns`, `rows`, `gap` | Draws nothing. Later marks can give `cell` as `[column, row]` or `[column, row, columns, rows]`, counted from 1, instead of a box or point. A new grid replaces the last. |
+
+Colours are names, never hex: `tint` is one of `red`, `orange`, `gold`, `green`, `teal`, `blue`, `violet`, `rose` and `ink` (the default), and `fill` also takes `paper`. Each theme has its own shade of each, and Ink rules a pattern in place of a colour. `line` is `solid`, `dashed`, `dotted` or `double`. A `\n` in any words starts a new line. The type face has Latin letters, accents and common punctuation only.
+
+A `band`, `card`, `dot`, `link` or `shape` with an `id`, `note` and `locator` can be opened, searched and linked to as `#sheet?item=id`. Give it a `name` when it has no title or label. When the sheet has more than one source, give it `refs`, zero-based indices into `geography.sources`. Focusing it dims the marks that are not linked to it.
+
+The compiler lays the board out with the same measurements as the drawing and refuses it, naming each mark by its words and its place in the list, when:
+
+- a field is unknown, a colour is not a palette name, or type is smaller than 11,
+- words do not fit their card, or run off the sheet (keep within 22 to 1,378 across and 22 to 938 down),
+- two labels, or two cards, overlap by more than 2 units, unless one card lies wholly inside the other or inside a band,
+- words cross the edge of a card, touch a dot or drawing, or lie under a card or shape listed after them,
+- a link runs through a card or dot that it does not join, or lies on another link,
+- a line runs through words,
+- anything lies under the title plate,
+- an `id` is repeated, a link names no mark, `refs` name no source, or a mark with a `note` has no `locator`.
+
+Run `node tools/build.js --spec examples/board/decameron.json --out .scratch/decameron.html` to see one.
 
 ## Engine settings
 

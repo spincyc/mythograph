@@ -130,3 +130,18 @@ test("an address the book leaves open is marked as an estimate", () => {
   }
   assert.match(w.geography.note, /Contains OS data © Crown copyright and database right 2026/);
 });
+
+// A novel served best by a family tree, a timeline or a diagram needs no map.
+test("a companion of only a family tree opens each volume without a map index", () => {
+  const tree = { ...sheet, geography: { chart: "genealogy" } };
+  const { records } = packWorks(works, { worlds: worlds.map(w => w === sheet ? tree : w) }).sections.pilgrims;
+  const rows = Object.values(records).filter(r => r.sheet === "narnia");
+  assert.equal(rows.length, 7);
+  for (const r of rows) {
+    assert.deepEqual(r.aid.paths, []);
+    assert.deepEqual(r.aid.sheets, [["narnia", sheet.name]]);
+    assert.ok(!tables(r.aid).paths && r.aid.limit.endsWith(sheet.books.find(b => b.title === r.book).limits), r.id);
+  }
+  const map = { ...sheet, books: sheet.books.map(b => ({ ...b, routes: [] })) };
+  assert.throws(() => packWorks(works, { worlds: worlds.map(w => w === sheet ? map : w) }), /empty map index/);
+});

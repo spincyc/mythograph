@@ -1334,7 +1334,7 @@
     const minLeft = MR.drawerInsetLeft() + 12;
     const maxLeft = Math.max(minLeft, MR.viewW - cw - 12);
     const maxTop = Math.max(12, MR.viewH - ch - 12);
-    const rect = hit.node?._rect || (hit.item && hit.item.shape !== "circle" ? hit.item : null);
+    const rect = hit.node?._rect || (hit.item && !["circle", "line"].includes(hit.item.shape) ? hit.item : null);
     const rad = hit.item?.shape === "circle" ? hit.item.r : 0;
     const margin = rect ? (rect.h * MR.scale) / 2 + 12 : rad ? rad * MR.scale + 12 : 28;
     const offset = rect ? (rect.w * MR.scale) / 2 + 12 : rad ? rad * MR.scale + 12 : 20;

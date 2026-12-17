@@ -103,8 +103,8 @@ function volumePlates(worlds) {
       // Index all mapped stops without copying rendered geometry into each
       // subject. Jump back by sheet, book and route, even for repeated names.
       aid.paths = [];
-      for (const chart of companions) {
-        if (!["land", "stars", "elevation"].includes(chart.geography.chart)) continue;
+      const maps = companions.filter(w => ["land", "stars", "elevation"].includes(w.geography.chart));
+      for (const chart of maps) {
         chart.books.forEach((b, bi) => {
           if (book && b.title !== book) return;
           b.routes.forEach((r, ri) => {
@@ -118,7 +118,8 @@ function volumePlates(worlds) {
           });
         });
       }
-      expect(aid.paths.length, id, "empty map index");
+      // A companion can be a family tree, a timeline or a diagram alone.
+      expect(aid.paths.length || (root.companion && !maps.length), id, "empty map index");
       // The work page has to say what the map leaves out or only estimates.
       if (root.companion) aid.limit += " " + root.books.find(b => b.title === book).limits;
     }

@@ -166,6 +166,8 @@
           "Matches " + value(meta.count), "Tokens " + value(row.tokens));
         break;
       }
+      case "board":
+        return describe(item, item.title, item.subtitle, item.note);
     }
     // Headings, legends and supporting annotations also have selectable hits.
     return describe(item, item.title, item.subtitle, item.badges);

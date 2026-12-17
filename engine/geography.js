@@ -3,6 +3,7 @@
 const { expect, record, list, number, boolean, string, unique, document } = require("./validation");
 const { WORLD_W: WIDTH, WORLD_H: HEIGHT } = require("./config");
 const timelineLayout = require("../atlas/render/timeline-layout");
+const { board } = require("./board");
 const objectKindPattern = /^[a-z0-9_-]+$/i;
 function point(v, at, bleed = false) {
   list(v, at, 2, 2);
@@ -1750,6 +1751,7 @@ function geometry(spec, file, origin = file, options = {}) {
       "forks",
       "score",
       "concordance",
+      "board",
     ];
     const arch = string(g.archetype, at + ".archetype");
     expect(diagramArchetypes.includes(arch), at + ".archetype", "invalid diagram archetype " + arch);
@@ -1774,8 +1776,16 @@ function geometry(spec, file, origin = file, options = {}) {
       }
       throw Error(loc + ": unsupported diagram spec value");
     };
-    record(g.spec, at + ".spec");
-    geography.spec = sanitizeValue(g.spec, at + ".spec", 0);
+    if (arch === "board") {
+      record(g, at, ["chart", "sources", "note", "allEstimated", "archetype", "subtitle", "cartouche", "preferDark", "spec"]);
+      expect(geography.cartouche, at + ".cartouche", "a board needs the middle of its title plate, [x, y]");
+      const about = { at: geography.cartouche, name: spec.name, title: spec.title, author: spec.author, line: geography.subtitle };
+      const { marks, stops } = board(g.spec, at + ".spec", geography.sources.length, about);
+      Object.assign(geography, { spec: marks, stops });
+    } else {
+      record(g.spec, at + ".spec");
+      geography.spec = sanitizeValue(g.spec, at + ".spec", 0);
+    }
     if (Object.hasOwn(g, "stops")) {
       geography.stops = list(g.stops, at + ".stops").map((item, i) => {
         const sLoc = at + ".stops[" + i + "]";

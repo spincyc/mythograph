@@ -1537,6 +1537,7 @@ test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-them
   const AtlasDiagram = require("../atlas/render/diagram");
 
   const expectedArchetypes = [
+    "board",
     "cast-hierarchy",
     "concordance",
     "cosmology",
@@ -1552,7 +1553,7 @@ test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-them
     "score",
     "testimony",
   ];
-  assert.deepEqual(AtlasDiagramRegistry.list(), expectedArchetypes, "all 14 analytical diagram archetypes are registered");
+  assert.deepEqual(AtlasDiagramRegistry.list(), expectedArchetypes, "all 15 diagram archetypes are registered");
 
   const diagramIds = [
     "ulysses-matrix",
