@@ -10,6 +10,17 @@ const { routes } = map.books[0];
 const { events, links } = timeline.geography;
 const { samples, legs } = itinerary.geography.spec;
 
+test("High ground follows Mount Joy and Hebron, leaving the coastal plain and facing illustration clear", () => {
+  const [seam] = map.geography.panels.x;
+  const { coast, hills } = map.land;
+  const [rames] = map.places.settlements.Rames;
+  assert.ok(coast.length && coast.flat().every(([x]) => x <= seam));
+  assert.ok(hills.flat().every(([x]) => rames < x && x < seam));
+  for (const [x, y] of [map.places.estimates["Mount Joy"], map.places.settlements.Hebron]) {
+    assert.ok(hills.flat().some(([a, b]) => Math.hypot(a - x, b - y) < 16));
+  }
+});
+
 test("Two tellings of the first view share Samuel’s tomb and one stop before Jerusalem", () => {
   const reader = loadReader();
   const hash = "#mandeville?visit=port%2Fjoy";

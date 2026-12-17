@@ -3,7 +3,7 @@
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs");
-const { flat, shores } = require("../kit/map");
+const { flat, shores, streams } = require("../kit/map");
 const { fitProjection } = require("../fit-projection");
 const { place, group, shape, line, ring, box, smooth, times, ribbon, arrow, arch, battlement, roof } = require("../kit/shapes");
 const { person } = require("../kit/figures");
@@ -98,6 +98,23 @@ function rule(x, y, half) {
     shape([[x-17, y], [x, y-6], [x+17, y], [x, y+6]], "roof", rust));
 }
 
+// The illuminated margin is paper, outside the coast and its relief mask.
+function marginPage(seam) {
+  const x = seam + 15;
+  return group(
+    shape(box(seam - 9, 0, 1409 - seam, 960), "masonry", gold),
+    shape(box(seam, 0, 1400 - seam, 960), "interior", "#fcf0ce"),
+    shape(box(x - 4, 0, 8, 960), "masonry", lapis),
+    times(12, i => {
+      const y = 40 + i * 80;
+      return group(
+        shape([[x, y-22], [x+10, y], [x, y+22], [x-10, y]], "metal", gold),
+        shape(ring(x, y, 4), "roof", rust),
+      );
+    }),
+  );
+}
+
 function land() {
   const seam = 908, margin = (1400 + seam) / 2;
   const p = flat([0, 0, seam, 960], [34.42, 31.42, 35.36, 32.19]);
@@ -109,6 +126,25 @@ function land() {
     [34.51393,31.62714], [34.60271,31.75776], [34.60963,31.76553], [34.69321,31.92646],
     [34.71193,31.95161], [34.74334,32.03986], [34.74334,32.06037], [34.75701,32.0666], [34.82609,32.25],
   ];
+  // No ne_10m_rivers_lake_centerlines or ne_10m_lakes feature enters the
+  // panel. The Jordan centreline in the padded clip lies east of 35.42° E.
+  // Use the kit's open-line clip for the hills. These are selected east-west
+  // maxima of 0.01° mean heights on Mapzen Skadi tiles N31E035 and N32E035
+  // (SRTM, USGS). Leave breaks for the road, city names and Mount Joy label.
+  const hills = streams(p, [
+    [[35.265,32.205], [35.265,32.185], [35.245,32.165], [35.215,32.145], [35.245,32.115]],
+    [[35.355,32.155], [35.325,32.145], [35.305,32.105], [35.315,32.085], [35.345,32.065], [35.335,32.025]],
+    [[35.255,32.025], [35.285,32.005], [35.295,31.985], [35.275,31.955], [35.245,31.935]],
+    [[35.185,31.955], [35.195,31.975], [35.205,31.985], [35.195,32.005]],
+    [[35.205,31.875], [35.205,31.855], [35.185,31.835], [35.155,31.845], [35.135,31.835]],
+    [[35.235,31.825], [35.235,31.805], [35.245,31.795], [35.215,31.775]],
+    [[35.065,31.795], [35.085,31.775], [35.115,31.765], [35.155,31.755]],
+    [[35.145,31.745], [35.185,31.735], [35.165,31.725], [35.175,31.715]],
+    [[35.155,31.705], [35.145,31.685], [35.135,31.665], [35.105,31.645], [35.105,31.605]],
+    [[35.195,31.605], [35.195,31.595], [35.135,31.595], [35.105,31.565], [35.105,31.535]],
+    [[35.155,31.535], [35.165,31.515], [35.135,31.485], [35.145,31.455], [35.135,31.415], [35.145,31.375]],
+    [[35.015,31.525], [35.025,31.505], [35.045,31.475], [35.015,31.455]],
+  ]);
   const sources = [text], controls = [], anchors = {}, settlements = {}, estimates = {}, refs = {};
   function pin(id, [lon, lat, url], offset, kind = "city") {
     const at = anchors[id] = p.at(lon, lat);
@@ -123,7 +159,7 @@ function land() {
   }
   pin("Ascalon", site("Ashqelon"), [18, 9]);
   pin("Jaffa", site("Ioppe"), [21, -9], "port");
-  pin("Hebron", site("Hebron"), [20, 8]);
+  pin("Hebron", site("Hebron"), [-20, -1]);
   pin("Bethlehem", site("Bethlehem"), [18, 13]);
   pin("Jerusalem", site("Ierusalem"), [-22, 12], "capital");
   // Pleiades places dump and GeoNames IL and PS extracts.
@@ -134,7 +170,8 @@ function land() {
   const names = sources.push("https://www.emmaus-nicopolis.org/english/history-of-emmaus/mameluke-period") - 1;
   const shrine = sources.push("https://bibliotekanauki.pl/articles/1623415.pdf#page=8") - 1;
   const common = ["https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-    "https://creativecommons.org/licenses/by/3.0/", "https://creativecommons.org/licenses/by/4.0/"].map(url => sources.push(url)-1);
+    "https://creativecommons.org/licenses/by/3.0/", "https://creativecommons.org/licenses/by/4.0/",
+    "https://registry.opendata.aws/terrain-tiles/"].map(url => sources.push(url)-1);
   const fit = fitProjection({ kind: "equirectangular", controls, barAtLatitude: 31.8, scale: { distance: 10, units: "km" } });
   assert.ok(fit.maxResidual < 0.1 && !fit.inversions.length);
   const roads = [], passages = [];
@@ -210,7 +247,10 @@ function land() {
     shape(arrow(points.slice(1, 4), { tail: 1.3, neck: 3.2, head: 13, length: 14 }), "roof", rust));
   const scene = group(arrows,
     sailing(129, 336), guide(ex, ey, -58, 0), guide(jx, jy, 23, -50),
+    marginPage(seam),
     eye(margin, 380), pilgrims(margin, 839), rule(margin, 99, 175), rule(margin, 676, 175),
+    shape(box(213, 658, 354, 232), "interior"),
+    line([[390, 735], [390, 804]], 1.1),
     rule(390, 715, 142), rule(390, 868, 142),
   );
   const titles = {
@@ -237,11 +277,11 @@ function land() {
     "Only then do they enter": label(margin, 919, 25),
   };
   const note = "The hill has two jobs. XI explains its name. XIV tells pilgrims where to look up. Open the stop at Mount Joy to read both. Rings mark possible sites. The eye imagines the view described in the book.";
-  const limits = "Cotton version, 1900, V and IX–XIV. The roads join places schematically. The coast is from Natural Earth. Positions use B. Isaac’s Pleiades places (CC BY 3.0) and GeoNames (CC BY 4.0). Qubeibeh and Nabi Samwil are proposals. The illustration imagines the ship, pilgrims and city. The kilometre scale cannot settle the guide’s miles.";
+  const limits = "Cotton version, 1900, V and IX–XIV. The roads join places schematically. The coast is from Natural Earth. Hills sketch the high ground from Mapzen Terrain Tiles (SRTM data courtesy of the U.S. Geological Survey). Positions use B. Isaac’s Pleiades places (CC BY 3.0) and GeoNames (CC BY 4.0). Qubeibeh and Nabi Samwil are proposals. The illustration imagines the ship, pilgrims and city. The kilometre scale cannot settle the guide’s miles.";
   return { name: "Jerusalem ahead", anchors, note, sources, layout: "dense", scene, passages,
     geography: { chart: "land", climate: "none", compass: [125, 110], cartouche: [636, 132],
       scale: { ...fit.scale, label: "10 km at 31.8° N" }, panels: { x: [seam] } },
-    land: { coast: [...shores(p, [outline]), box(seam, 0, 1400 - seam, 960)], roads },
+    land: { coast: shores(p, [outline]), hills, roads },
     places: { titles, settlements, estimates, regions: {
       "By way of Jaffa": [198, 122, 682, 455], "The southern road": [390, 465, 516, 413],
       "The name and the way": [seam, 0, 1400 - seam, 960],
