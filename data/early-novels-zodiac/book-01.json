@@ -1,0 +1,79 @@
+{
+  "title": "Zodiac",
+  "sources": [
+    "https://groveatlantic.com/book/zodiac/",
+    "https://www.geonames.org/4931353/",
+    "https://www.geonames.org/4938958/",
+    "https://www.geonames.org/4943351/",
+    "https://www.geonames.org/4951305/",
+    "https://www.geonames.org/4930983/"
+  ],
+  "limits": "Grove Atlantic, chapter 1. The upper scale applies only to the five reference points. Neither the house nor the fire has a precise address here. Taylor links Fotex to Boston Harbor. The source of the smell over the Charles stays open.",
+  "routes": [
+    {
+      "name": "Sangamon Taylor",
+      "major": true,
+      "tint": "#b04b2d",
+      "note": "Chapter 1 · From Brighton to the GEE radiator. The paper carries the fire across town before Taylor starts pedalling.",
+      "refs": [0, 1, 2, 3, 4, 5],
+      "stops": ["Brighton", "Charlesgate West", "Mass Ave Bridge", "MIT", "GEE office"],
+      "visits": [
+        {
+          "id": "taylor/paper",
+          "place": "Brighton",
+          "label": "The morning Globe",
+          "locator": "Chapter 1 · after Roscommon leaves",
+          "note": "The landlord crushes the pumpkins. Taylor buys a paper and learns of a waste oil fire across town in Southie.",
+          "refs": [0, 1, 4],
+          "links": [
+            { "label": "News in Brighton", "hash": "#early-novels-zodiac-timeline?event=paper" }
+          ]
+        },
+        {
+          "id": "taylor/traffic",
+          "place": "Charlesgate West",
+          "label": "Four lanes",
+          "locator": "Chapter 1 · Commonwealth Avenue",
+          "note": "The signal has failed. Taylor works his way into the crossing one lane at a time.",
+          "refs": [0],
+          "links": [
+            { "label": "The junction", "hash": "#early-novels-zodiac-timeline?event=traffic" }
+          ]
+        },
+        {
+          "id": "taylor/charles",
+          "place": "Mass Ave Bridge",
+          "label": "Halfway across",
+          "locator": "Chapter 1 · over the Charles",
+          "note": "Taylor stops and sniffs. He wonders what someone might have dumped upstream last night. He has no culprit.",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Yesterday’s call to Fotex", "hash": "#early-novels-zodiac-timeline?event=fotex" }
+          ]
+        },
+        {
+          "id": "taylor/mit",
+          "place": "MIT",
+          "label": "Through campus",
+          "locator": "Chapter 1 · students and shops",
+          "note": "Taylor rides past the students. The scars on his lock bring back a gate at a toxic site last year.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "The lock and the gate", "hash": "#early-novels-zodiac-timeline?event=lock" }
+          ]
+        },
+        {
+          "id": "taylor/gee",
+          "place": "GEE office",
+          "label": "At the radiator",
+          "locator": "Chapter 1 · stairs and Tricia’s desk",
+          "note": "Taylor carries his bicycle up four flights past campaign slogans and locks it to the radiator. Tricia has messages from Fotex. Taylor associates that company with Boston Harbor.",
+          "refs": [0, 5],
+          "links": [
+            { "label": "What he sends to Blue Kills", "hash": "#early-novels-zodiac-press?item=packet" }
+          ]
+        }
+      ]
+    }
+  ]
+}

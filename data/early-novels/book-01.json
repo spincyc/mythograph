@@ -1,0 +1,50 @@
+{
+  "title": "The Big U",
+  "sources": ["https://spl.overdrive.com/media/152631"],
+  "limits": "First semester, September. D Tower is the goal. The walk fixes no tower letters on the plan or route through the interior. The separate mention of the Administration Bloc leaves its size open.",
+  "routes": [
+    {
+      "name": "Casimir Radon",
+      "major": true,
+      "tint": "#b04b2d",
+      "note": "September · The north exits offer a way to the south entrance when the elevators and stairs fail him.",
+      "refs": [0],
+      "stops": ["North exits", "East face", "South entrance"],
+      "visits": [
+        {
+          "id": "casimir/north",
+          "place": "North exits",
+          "label": "Out through the north",
+          "locator": "First semester · September · the exits",
+          "note": "Casimir Radon, a junior physics transfer, wants D Tower. A crowd at the elevators and locked doors in the stairwell send him outside.",
+          "refs": [0],
+          "links": [
+            { "label": "Why the stairs fail", "hash": "#early-novels-timeline?event=locked" }
+          ]
+        },
+        {
+          "id": "casimir/east",
+          "place": "East face",
+          "label": "Around the east face",
+          "locator": "First semester · September · outside the Plex",
+          "note": "The long wall gives the scale of his walk. Three blocks separate the north and south sides. The roof stays out of his sight.",
+          "refs": [0],
+          "links": [
+            { "label": "What lives on the roof", "hash": "#early-novels-timeline?event=roof" }
+          ]
+        },
+        {
+          "id": "casimir/south",
+          "place": "South entrance",
+          "label": "Back indoors",
+          "locator": "First semester · September · the south entrance",
+          "note": "Casimir comes in on the opposite side. His destination gives the detour its point, but this walk ends at the door.",
+          "refs": [0],
+          "links": [
+            { "label": "Who later holds D Tower", "hash": "#early-novels-towers?item=gasf" }
+          ]
+        }
+      ]
+    }
+  ]
+}

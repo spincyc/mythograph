@@ -1,0 +1,266 @@
+{
+  "chart": "timeline",
+  "note": "D Tower first matters to one student. By the later division of the Plex, holding it matters to a faction. Along the way, compare what the narrator knows about the roof with what Virgil finds below.",
+  "sources": [
+    "https://spl.overdrive.com/media/152631",
+    "Neal Stephenson, The Big U (Vintage, 1984), September exterior walk and January tunnel chase; checked against an unofficial English transcription, edition unverified",
+    "https://russillosm.com/bigu.html"
+  ],
+  "archetype": "chronicle",
+  "cartouche": [700, 44],
+  "calendar": "Scenes in reading order",
+  "chronology": {
+    "basis": "September’s walk opens the sequence. The roof description interrupts the detour. The reader’s index places the prank after finals and the division of the towers much later.",
+    "travel": "Follow Casimir down to the street, then compare Tar City above him with Virgil’s January encounters below.",
+    "uncertainty": "Spacing counts selected passages. The roof description dates no sighting by Casimir. The unofficial transcription leaves the edition uncertain and the index supplies page references for its own copy.",
+    "refs": [0, 1, 2]
+  },
+  "tracks": [
+    { "id": "student", "label": "Casimir", "sublabel": "Access", "tint": "#b04b2d", "kind": "thread" },
+    { "id": "building", "label": "Plex", "sublabel": "Above ground", "tint": "#416470", "kind": "thread" },
+    { "id": "below", "label": "Virgil", "sublabel": "Underground", "tint": "#73502f", "kind": "thread" }
+  ],
+  "scale": {
+    "unit": "scene",
+    "segments": [
+      { "id": "scenes", "mode": "linear", "t0": 0, "t1": 12.6, "weight": 1 }
+    ],
+    "xLeft": 159,
+    "xRight": 1360
+  },
+  "axis": {
+    "ticks": [
+      { "t": 1, "label": "September", "segment": "scenes", "major": true },
+      { "t": 4, "label": "Stairwell", "segment": "scenes", "major": true },
+      { "t": 6, "label": "Outside", "segment": "scenes", "major": true },
+      { "t": 8, "label": "After finals", "segment": "scenes", "major": true },
+      { "t": 9, "label": "January", "segment": "scenes", "major": true },
+      { "t": 11, "label": "Party", "segment": "scenes", "major": true },
+      { "t": 12, "label": "Division", "segment": "scenes", "major": true }
+    ]
+  },
+  "events": [
+    {
+      "id": "line",
+      "track": "student",
+      "name": "Two strangers",
+      "locator": "First semester · September · registration line and Monitor caption",
+      "note": "Sarah Jane Johnson, the student president, waits with Casimir. He gives his year as junior and his subject as physics.",
+      "refs": [0],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 1,
+      "books": ["The Big U"],
+      "t": 1,
+      "segment": "scenes"
+    },
+    {
+      "id": "goal",
+      "track": "building",
+      "name": "D Tower",
+      "locator": "First semester · September · the housing towers",
+      "note": "Casimir has a letter to aim for among eight residences. Each rises twenty-five storeys above the base.",
+      "refs": [0],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 2,
+      "books": ["The Big U"],
+      "t": 2,
+      "segment": "scenes"
+    },
+    {
+      "id": "crowd",
+      "track": "student",
+      "name": "Crowded lifts",
+      "locator": "First semester · September · the elevators",
+      "note": "The wait looks long enough to make the stairs worth trying.",
+      "refs": [0],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 3,
+      "books": ["The Big U"],
+      "t": 3,
+      "segment": "scenes"
+    },
+    {
+      "id": "locked",
+      "track": "student",
+      "name": "Locked doors",
+      "locator": "First semester · September · the stairwell",
+      "note": "A different obstacle rules out Casimir’s next choice. The doors block the way through.",
+      "refs": [0],
+      "kind": "divergence",
+      "major": true,
+      "readingOrder": 4,
+      "books": ["The Big U"],
+      "t": 4,
+      "segment": "scenes"
+    },
+    {
+      "id": "north",
+      "track": "student",
+      "name": "North exits",
+      "locator": "First semester · September · the north side",
+      "note": "The transfer student steps outside to get across the university.",
+      "refs": [0],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 5,
+      "books": ["The Big U"],
+      "t": 5,
+      "segment": "scenes"
+    },
+    {
+      "id": "roof",
+      "track": "building",
+      "name": "Tar City",
+      "locator": "First semester · September · the exterior walk, roof description",
+      "note": "While Casimir walks below, the narrator describes rats and roaches up on the roof. Casimir cannot see them from here.",
+      "refs": [1],
+      "kind": "revelation",
+      "major": true,
+      "readingOrder": 6,
+      "books": ["The Big U"],
+      "t": 6,
+      "segment": "scenes"
+    },
+    {
+      "id": "south",
+      "track": "student",
+      "name": "South entrance",
+      "locator": "First semester · September · after the east face",
+      "note": "Casimir reenters on the far side. The walk supplies no indoor shortcut.",
+      "refs": [0],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 7,
+      "books": ["The Big U"],
+      "t": 7,
+      "segment": "scenes"
+    },
+    {
+      "id": "pipes",
+      "track": "building",
+      "name": "E Tower’s pipes",
+      "locator": "Steve’s The Big U Page · reader’s index, p. 137",
+      "note": "In the reader’s account Klein targets Fenrick. Shared plumbing spreads the effects of the prank through E Tower.",
+      "refs": [2],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 8,
+      "books": ["The Big U"],
+      "t": 8,
+      "segment": "scenes"
+    },
+    {
+      "id": "rats",
+      "track": "below",
+      "name": "Rats at a junction",
+      "locator": "January · Virgil in the tunnels, junction",
+      "note": "Virgil encounters rats underground. Nothing here identifies them with the animals the narrator described in September.",
+      "refs": [1],
+      "kind": "discovery",
+      "major": true,
+      "readingOrder": 9,
+      "books": ["The Big U"],
+      "t": 9,
+      "segment": "scenes"
+    },
+    {
+      "id": "bats",
+      "track": "below",
+      "name": "Bats overhead",
+      "locator": "January · tunnel chase, side passage",
+      "note": "The side passage brings Virgil under bats. The change of scene gives us a second encounter.",
+      "refs": [1],
+      "kind": "discovery",
+      "major": true,
+      "readingOrder": 10,
+      "books": ["The Big U"],
+      "t": 10,
+      "segment": "scenes"
+    },
+    {
+      "id": "party",
+      "track": "student",
+      "name": "Project Spike",
+      "locator": "Steve’s The Big U Page · reader’s index, p. 201",
+      "note": "At Bud’s party, according to the reader’s index, Virgil asks Casimir about Project Spike.",
+      "refs": [2],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 11,
+      "books": ["The Big U"],
+      "t": 11,
+      "segment": "scenes"
+    },
+    {
+      "id": "partition",
+      "track": "building",
+      "name": "Who holds D?",
+      "locator": "Steve’s The Big U Page · reader’s index, p. 271",
+      "note": "By the division described in the reader’s index GASF holds D. Casimir’s destination has become a political stake.",
+      "refs": [2],
+      "kind": "revelation",
+      "major": true,
+      "readingOrder": 12,
+      "books": ["The Big U"],
+      "t": 12,
+      "segment": "scenes"
+    }
+  ],
+  "links": [
+    {
+      "from": "crowd",
+      "to": "locked",
+      "kind": "causal",
+      "locator": "First semester · September · elevators and stairwell",
+      "books": ["The Big U"],
+      "refs": [0],
+      "note": "The crowd at the elevators sends Casimir to the stairs."
+    },
+    {
+      "from": "locked",
+      "to": "north",
+      "kind": "causal",
+      "locator": "First semester · September · stairs and exits",
+      "books": ["The Big U"],
+      "refs": [0],
+      "note": "After the locked doors, Casimir tries going outside."
+    },
+    {
+      "from": "north",
+      "to": "south",
+      "kind": "causal",
+      "curve": -127,
+      "label": "Around the east face",
+      "books": ["The Big U"],
+      "refs": [0],
+      "locator": "First semester · September · walk outside",
+      "note": "Casimir gets to the far entrance by walking around the building."
+    },
+    {
+      "from": "goal",
+      "to": "partition",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "via": [[392,461], [1220,461]],
+      "label": "The same D Tower",
+      "books": ["The Big U"],
+      "refs": [0, 2],
+      "locator": "First semester · September · the elevators · Steve’s The Big U Page · reader’s index, p. 271",
+      "note": "The place Casimir needs to reach in September becomes one of the prizes in the struggle for control."
+    },
+    {
+      "from": "roof",
+      "to": "rats",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "label": "Rats above and below",
+      "books": ["The Big U"],
+      "refs": [1],
+      "locator": "September · exterior walk · January · tunnel junction",
+      "note": "The rooftop animals anticipate Virgil’s encounter. No account traces their movement underground."
+    }
+  ]
+}
