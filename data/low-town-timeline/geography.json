@@ -1,0 +1,346 @@
+{
+  "chart": "timeline",
+  "note": "How far does Warden actually get on the day he means to see Yancey? Read across for Warden’s telling. Look down for the past. Breakfast takes him back twice. He remembers a promise about passes, then the disappearance of a child. Only the first matter is settled by supper.",
+  "sources": [
+    "https://www.penguinrandomhouse.com/books/209621/low-town-by-daniel-polansky/9780307743343/",
+    "https://www.books-express.ro/low-town/p/fm,9780307743343"
+  ],
+  "cartouche": [285, 39],
+  "archetype": "warp",
+  "calendar": "Low Town · Chapter 1",
+  "chronology": {
+    "basis": "Chapter 1 dates the promise of clean passes a fortnight before breakfast. A question at the bar takes Warden back three days to Tara’s disappearance.",
+    "uncertainty": "Each step marks one selected moment. The intervals differ in length. The last alley gives Warden a possible name for the child.",
+    "travel": "The afternoon collapses into a few lines. His encounter with Mac and the stop for food have no street between them in the telling.",
+    "refs": [0, 1]
+  },
+  "warp": {
+    "mode": "narrative",
+    "readingScale": {
+      "unit": "passage",
+      "segments": [
+        { "id": "steps", "mode": "linear", "t0": 0, "t1": 15 }
+      ],
+      "xLeft": 171,
+      "xRight": 1365
+    },
+    "storyScale": {
+      "unit": "sequence",
+      "segments": [
+        { "id": "steps", "mode": "linear", "t0": 0, "t1": 15 }
+      ],
+      "yBottom": 870,
+      "yTop": 125
+    },
+    "storyLabel": "Order of events",
+    "storyTicks": [
+      { "t": 1, "label": "Great War", "major": true },
+      { "t": 2, "label": "A fortnight", "major": true },
+      { "t": 3, "label": "Three days", "major": true },
+      { "t": 5, "label": "Breakfast", "major": true },
+      { "t": 9, "label": "Noon", "major": true },
+      { "t": 11, "label": "Afternoon", "major": true },
+      { "t": 13, "label": "Evening", "major": true }
+    ]
+  },
+  "axis": {
+    "label": "Reading order",
+    "ticks": [
+      { "t": 1.5, "label": "Waking", "major": true },
+      { "t": 4, "label": "Passes", "major": true },
+      { "t": 7, "label": "Tara", "major": true },
+      { "t": 10, "label": "Mac", "major": true },
+      { "t": 12, "label": "Supper", "major": true },
+      { "t": 14, "label": "Grate", "major": true }
+    ]
+  },
+  "eras": [
+    { "id": "room", "label": "Above the Earl", "t0": 0, "t1": 2.5 },
+    { "id": "bar", "label": "At the bar", "t0": 2.5, "t1": 8.5 },
+    { "id": "street", "label": "At the wall", "t0": 8.5, "t1": 10.5 },
+    { "id": "rounds", "label": "Errands", "t0": 10.5, "t1": 11.5 },
+    { "id": "alley", "label": "The turn", "t0": 11.5, "t1": 15 }
+  ],
+  "annotations": [
+    {
+      "at": [245, 246],
+      "width": 306,
+      "title": "What wakes him?",
+      "text": "The Great War taught Warden to wake instantly. Today this means seeing his room all too well."
+    },
+    {
+      "at": [1036, 465],
+      "width": 285,
+      "title": "An unanswered question",
+      "text": "Warden sees a body. The name he supplies is still a guess, even after three days of talk about Tara."
+    },
+    {
+      "at": [968, 669],
+      "width": 321,
+      "title": "One promise kept",
+      "text": "The customs officer delivers. Warden still owes Yancey a visit when he turns into the alley."
+    }
+  ],
+  "events": [
+    {
+      "id": "war",
+      "name": "Apres and Ives",
+      "books": ["Low Town"],
+      "date": "Great War",
+      "track": "past",
+      "t": 1,
+      "order": 1,
+      "readingOrder": 1,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "flashback",
+      "locator": "Chapter 1 · block 1",
+      "note": "On waking he remembers how sleeping soundly could get a soldier killed.",
+      "refs": [0, 1]
+    },
+    {
+      "id": "window",
+      "name": "The window",
+      "books": ["Low Town"],
+      "date": "Late autumn",
+      "track": "walk",
+      "t": 4,
+      "order": 2,
+      "readingOrder": 2,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · blocks 2–3",
+      "note": "Warden’s room looks out over the bustle of the district.",
+      "refs": [0, 1]
+    },
+    {
+      "id": "eggs",
+      "name": "Eggs",
+      "books": ["Low Town"],
+      "date": "Late morning",
+      "track": "walk",
+      "t": 5,
+      "order": 3,
+      "readingOrder": 3,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · blocks 5–11",
+      "note": "Adeline brings him breakfast while Adolphus pursues a grievance over his pension.",
+      "refs": [0, 1]
+    },
+    {
+      "id": "promise",
+      "name": "A promise",
+      "books": ["Low Town"],
+      "date": "A fortnight earlier",
+      "track": "past",
+      "t": 2,
+      "order": 4,
+      "readingOrder": 4,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "flashback",
+      "locator": "Chapter 1 · block 12, customs",
+      "note": "The man at customs promised clean passes. They have yet to arrive.",
+      "refs": [0, 1]
+    },
+    {
+      "id": "plans",
+      "name": "Yancey’s set",
+      "books": ["Low Town"],
+      "date": "At breakfast",
+      "track": "walk",
+      "t": 6,
+      "order": 5,
+      "readingOrder": 5,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · block 12, the evening plan",
+      "note": "Warden runs over the day ahead. He means to see Yancey before the performance.",
+      "refs": [0, 1]
+    },
+    {
+      "id": "question",
+      "name": "A question",
+      "books": ["Low Town"],
+      "date": "At the bar",
+      "track": "walk",
+      "t": 7,
+      "order": 6,
+      "readingOrder": 6,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · block 13",
+      "note": "The customer gets a word in. Has anyone heard news of the little girl?",
+      "refs": [0, 1]
+    },
+    {
+      "id": "missing",
+      "name": "Tara vanishes",
+      "books": ["Low Town"],
+      "date": "Three days earlier",
+      "track": "past",
+      "t": 3,
+      "order": 7,
+      "readingOrder": 7,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "flashback",
+      "locator": "Chapter 1 · block 14, outside her house",
+      "note": "A dockworker’s child goes missing from an alley by her home. The search has yielded nothing by breakfast.",
+      "refs": [0, 1]
+    },
+    {
+      "id": "silence",
+      "name": "Silence",
+      "books": ["Low Town"],
+      "date": "After the question",
+      "track": "walk",
+      "t": 8,
+      "order": 8,
+      "readingOrder": 8,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · blocks 15–16",
+      "note": "The subject of Tara finally stops Adolphus talking. Warden finishes his eggs.",
+      "refs": [0, 1]
+    },
+    {
+      "id": "wall",
+      "name": "Kid Mac",
+      "books": ["Low Town"],
+      "date": "Midday",
+      "track": "walk",
+      "t": 9,
+      "order": 9,
+      "readingOrder": 9,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · blocks 17–20",
+      "note": "One block beyond the Earl, Kid Mac offers him a cigarette.",
+      "refs": [0, 1]
+    },
+    {
+      "id": "warning",
+      "name": "A warning",
+      "books": ["Low Town"],
+      "date": "At the wall",
+      "track": "walk",
+      "t": 10,
+      "order": 10,
+      "readingOrder": 10,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · blocks 22–30",
+      "note": "Mac asks about passes, then relays the women’s reports of a rival crew across the canal.",
+      "refs": [0, 1]
+    },
+    {
+      "id": "passes",
+      "name": "Passes in hand",
+      "books": ["Low Town"],
+      "date": "Afternoon",
+      "track": "walk",
+      "t": 11,
+      "order": 11,
+      "readingOrder": 11,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · block 31",
+      "note": "Amid the deliveries the customs officer makes good on the promise.",
+      "refs": [0, 1]
+    },
+    {
+      "id": "beef",
+      "name": "Beef to go",
+      "books": ["Low Town"],
+      "date": "Early evening",
+      "track": "walk",
+      "t": 12,
+      "order": 12,
+      "readingOrder": 12,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · block 32",
+      "note": "Warden buys supper. He still has some way to go before he can see Yancey.",
+      "refs": [0, 1]
+    },
+    {
+      "id": "child",
+      "name": "Tara?",
+      "books": ["Low Town"],
+      "date": "In the shortcut",
+      "track": "walk",
+      "t": 13,
+      "order": 13,
+      "readingOrder": 13,
+      "kind": "discovery",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · blocks 32–34",
+      "note": "The sight of a dead child brings him up short. His identification is tentative.",
+      "refs": [0, 1]
+    },
+    {
+      "id": "grate",
+      "name": "The grate",
+      "books": ["Low Town"],
+      "date": "End of the excerpt",
+      "track": "walk",
+      "t": 14,
+      "order": 14,
+      "readingOrder": 14,
+      "kind": "milestone",
+      "major": true,
+      "narrativeRole": "main",
+      "locator": "Chapter 1 · block 35",
+      "note": "The meal he has just bought goes down the sewer grate.",
+      "refs": [0, 1]
+    }
+  ],
+  "links": [
+    {
+      "from": "eggs",
+      "to": "promise",
+      "kind": "retrograde",
+      "label": "A fortnight",
+      "books": ["Low Town"],
+      "locator": "Chapter 1 · blocks 11–12",
+      "note": "Over breakfast Warden thinks back to the overdue promise.",
+      "refs": [0, 1]
+    },
+    {
+      "from": "question",
+      "to": "missing",
+      "kind": "retrograde",
+      "label": "Three days",
+      "books": ["Low Town"],
+      "locator": "Chapter 1 · blocks 13–14",
+      "note": "The question brings the disappearance into the story.",
+      "refs": [0, 1]
+    },
+    {
+      "from": "missing",
+      "to": "silence",
+      "kind": "time-jump",
+      "label": "Back to the bar",
+      "books": ["Low Town"],
+      "locator": "Chapter 1 · blocks 14–15",
+      "note": "The recollection ends with Adolphus silent.",
+      "refs": [0, 1]
+    }
+  ],
+  "tracks": [
+    { "id": "walk", "label": "Warden’s day", "tint": "#ac4330", "kind": "thread" },
+    { "id": "past", "label": "Earlier", "tint": "#46575b", "kind": "thread" }
+  ]
+}

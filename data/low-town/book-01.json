@@ -1,0 +1,67 @@
+{
+  "title": "Low Town",
+  "sources": [
+    "https://www.penguinrandomhouse.com/books/209621/low-town-by-daniel-polansky/9780307743343/",
+    "https://www.books-express.ro/low-town/p/fm,9780307743343"
+  ],
+  "routes": [
+    {
+      "name": "Warden",
+      "major": true,
+      "visits": [
+        {
+          "id": "warden/window",
+          "place": "Warden’s room",
+          "label": "At the window",
+          "locator": "Chapter 1 · blocks 1–3, waking",
+          "note": "Apres and Ives taught Warden to wake in an instant. He looks out on a district already at work. The porters are going north, the market lies east.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "warden/breakfast",
+          "place": "Staggering Earl",
+          "label": "The missing girl",
+          "locator": "Chapter 1 · blocks 5–16, breakfast",
+          "note": "Adolphus wants his pension. His wife Adeline brings eggs. A customer asks for news of Tara, the dockworker’s child who vanished outside her home three days ago.",
+          "refs": [0, 1],
+          "links": [
+            { "label": "When Tara vanished", "hash": "#low-town-timeline?event=missing" },
+            { "label": "Outside her home", "hash": "#low-town-alleys?item=home" }
+          ]
+        },
+        {
+          "id": "warden/wall",
+          "place": "Mac’s wall",
+          "label": "One block east",
+          "locator": "Chapter 1 · blocks 17–30, the cigarette",
+          "note": "Warden sets off for the docks at midday. Kid Mac is still against the bricks when he relays the women’s sightings of Harelip’s men east of the canal.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "warden/supper",
+          "place": "Food stand",
+          "label": "After the errands",
+          "locator": "Chapter 1 · blocks 31–32, the passes and the beef",
+          "note": "The customs officer has come through with the passes. Warden buys beef in chilli sauce. Yancey will be performing near the Old City.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "warden/shortcut",
+          "place": "Shortcut",
+          "label": "The visit must wait",
+          "locator": "Chapter 1 · blocks 32–35, the dead end",
+          "note": "He wants to save time. The sight of a child’s body stops him. He thinks it may be Tara. The chapter ends as he throws away his meal.",
+          "refs": [0, 1],
+          "links": [
+            { "label": "A name in doubt", "hash": "#low-town-alleys?item=child" },
+            { "label": "The last gesture", "hash": "#low-town-timeline?event=grate" }
+          ]
+        }
+      ],
+      "stops": ["Warden’s room", "Staggering Earl", "Mac’s wall", "Food stand", "Shortcut"],
+      "note": "Chapter 1 · The walk east reaches Kid Mac. Pick up the thread after the errands, at a pot of beef.",
+      "refs": [0, 1]
+    }
+  ],
+  "limits": "US excerpt of Low Town, also called The Straight Razor Cure. Blocks count from the opening memory of the war in the Penguin Random House sample. Books Express prints the same chapter with different paragraph breaks. Two schematic scenes. East runs to the right on the upper walk. The lower turn, street widths, clothing and building shapes are imagined. The afternoon supplies no connecting street."
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Gideon the Ninth",
+  "limits": "The opening and the assembly come from excerpts. A reading group lists the Third’s pair of heirs. Chapter guides supply the arrivals and the exposure. The podcast transcribes part of Camilla’s account.",
+  "sources": [
+    "https://bingebooks.com/book/gideon-the-ninth",
+    "https://reactormag.com/read-gideon-the-ninth-chapter-3/",
+    "https://www.supersummary.com/gideon-the-ninth/act-1-chapters-1-8-summary/"
+  ],
+  "routes": [
+    {
+      "name": "The Ninth pair",
+      "note": "Chapters 3–7. The missing shuttle costs Gideon her escape. She earns a place on another flight.",
+      "major": true,
+      "stops": ["Ninth House", "First House"],
+      "visits": [
+        {
+          "id": "pair/leave",
+          "place": "Ninth House",
+          "label": "After training",
+          "locator": "Chapters 1, 3–6 · Drearburh",
+          "refs": [0, 1, 2],
+          "note": "Gideon first sees Dominicus from the landing field. Ortus and his mother take the shuttle she expected. The guide follows her later departure with Harrow.",
+          "links": [
+            { "label": "Ortus at the summons", "hash": "#locked-tomb-voices?item=ortus" }
+          ]
+        },
+        {
+          "id": "pair/land",
+          "place": "First House",
+          "label": "Arrival at Canaan",
+          "locator": "Chapter 7 · Landing",
+          "refs": [2],
+          "note": "Gideon takes the office under her own name. Harrow uses a vow of silence to hide her lack of experience.",
+          "links": [
+            { "label": "The position changes hands", "hash": "#locked-tomb-voices?item=offer" },
+            { "label": "On the landing pad", "hash": "#locked-tomb-timeline?event=landing" }
+          ]
+        }
+      ],
+      "refs": [0, 1, 2]
+    }
+  ]
+}
