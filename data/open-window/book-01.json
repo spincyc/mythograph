@@ -1,0 +1,134 @@
+{
+  "title": "The Open Window",
+  "sources": ["https://www.gutenberg.org/cache/epub/269/pg269.txt"],
+  "limits": "Lines count from the start of David Price’s text of Beasts and Super-Beasts, including blank lines. The story runs from 1256 to 1395. Vera alone supplies the bog and the grave by the Ganges. The narrator leaves the singer and the man in the white coat unnamed.",
+  "routes": [
+    {
+      "name": "Framton Nuttel",
+      "note": "Lines 1360–1379. Mrs Sappleton announces the party. Framton looks at Vera first. He takes the hall door while the men approach the window.",
+      "major": true,
+      "tint": "#9d362d",
+      "refs": [0],
+      "stops": ["Receiving room", "Hall door", "Gravel drive", "Front gate"],
+      "visits": [
+        {
+          "id": "caller/turn",
+          "place": "Receiving room",
+          "label": "A look at Vera",
+          "locator": "ll. 1360–1367",
+          "refs": [0],
+          "note": "Framton tries to express sympathy. Vera’s horrified stare sends him round in his seat to look out.",
+          "links": [
+            { "label": "What Vera told him", "hash": "#open-window-testimony?item=bog" }
+          ]
+        },
+        {
+          "id": "caller/flight",
+          "place": "Hall door",
+          "label": "Hat and stick",
+          "locator": "ll. 1373–1378",
+          "refs": [0],
+          "note": "A young voice sings. Framton grabs his things and bolts. He gives no reason.",
+          "links": [
+            { "label": "Compare the refrain", "hash": "#open-window-testimony?item=refrain" }
+          ]
+        },
+        {
+          "id": "caller/drive",
+          "place": "Gravel drive",
+          "label": "Barely noticed",
+          "locator": "ll. 1376–1378",
+          "refs": [0],
+          "note": "Along with the door and gate, the drive barely registers as he runs.",
+          "links": []
+        },
+        {
+          "id": "caller/gate",
+          "place": "Front gate",
+          "label": "Out of earshot",
+          "locator": "ll. 1376–1379",
+          "refs": [0],
+          "note": "The gate ends Framton’s part in the visit. Vera can now tell the household what she says he confided to her.",
+          "links": [
+            { "label": "Vera’s explanation", "hash": "#open-window-testimony?item=cemetery" },
+            { "label": "Who believes it?", "hash": "#open-window-testimony?item=answer" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The coat bearer",
+      "note": "Lines 1369–1375 and 1381–1383. Three figures approach with a dog. Saki singles out the wearer of the white mackintosh as he comes in.",
+      "major": true,
+      "tint": "#395e58",
+      "refs": [0],
+      "stops": ["Lawn", "French window", "Receiving room"],
+      "visits": [
+        {
+          "id": "bearer/lawn",
+          "place": "Lawn",
+          "label": "At their heels",
+          "locator": "ll. 1369–1374",
+          "refs": [0],
+          "note": "The white coat hangs over shoulders. A tired brown spaniel follows the three men across the lawn.",
+          "links": [
+            { "label": "Compare coat positions", "hash": "#open-window-testimony?item=coat" },
+            { "label": "The missing dog", "hash": "#open-window-testimony?item=loss" }
+          ]
+        },
+        {
+          "id": "bearer/window",
+          "place": "French window",
+          "label": "The usual way in",
+          "locator": "ll. 1381–1383",
+          "refs": [0],
+          "note": "The man in the white coat comes in through the open window. Most of the mud has dried, he says.",
+          "links": [
+            { "label": "The aunt’s carpets", "hash": "#open-window-testimony?item=mud" }
+          ]
+        },
+        {
+          "id": "bearer/question",
+          "place": "Receiving room",
+          "label": "Who ran away?",
+          "locator": "ll. 1381–1387",
+          "refs": [0],
+          "note": "The newcomer asks who fled. Mrs Sappleton identifies the caller and compares his behaviour to seeing a ghost.",
+          "links": [
+            { "label": "The aunt’s reply", "hash": "#open-window-testimony?item=ghost" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The cyclist",
+      "note": "Lines 1376–1379. The cyclist avoids a collision with Framton. No words pass between them in the account.",
+      "major": true,
+      "tint": "#434975",
+      "refs": [0],
+      "stops": ["Road", "Hedge"],
+      "visits": [
+        {
+          "id": "cyclist/road",
+          "place": "Road",
+          "label": "On the road",
+          "locator": "ll. 1378–1379",
+          "refs": [0],
+          "note": "The cyclist comes along the road as Framton flees. The direction of approach is a drawing choice.",
+          "links": []
+        },
+        {
+          "id": "cyclist/swerve",
+          "place": "Hedge",
+          "label": "A near collision",
+          "locator": "ll. 1378–1379",
+          "refs": [0],
+          "note": "The rider has to run into the hedge. Saki gives no account of an injury.",
+          "links": [
+            { "label": "The cost of flight", "hash": "#open-window-testimony?item=swerve" }
+          ]
+        }
+      ]
+    }
+  ]
+}
