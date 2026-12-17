@@ -9,7 +9,7 @@ const { tree } = require("../kit/tree");
 const { group, shape, box, line, ring, times, smooth } = require("../kit/shapes");
 const { person, sack, tree: oak } = require("../kit/figures");
 const { tent } = require("../kit/buildings");
-const { flat, shores } = require("../kit/map");
+const { flat, shores, streams } = require("../kit/map");
 const { fitProjection } = require("../fit-projection");
 const { compile } = require("../data");
 const { plateLimit, renderThumbSVG } = require("../build");
@@ -432,6 +432,45 @@ const coast = [
   ]
 ];
 
+// Natural Earth's 1:10m rivers layer is empty here. The Boeotian Cephisus
+// follows J. Becker's modern OSM location for Pleiades 540700 (2022-08-09).
+// From pleiades-locations-latest.csv, join the ordered MultiLineString parts,
+// kit/map.simplify(coordinates.flat(), .003), then round to .001 degrees.
+const cephisus = [
+  [22.580,38.673], [22.598,38.674], [22.630,38.660], [22.648,38.629], [22.687,38.629],
+  [22.713,38.617], [22.746,38.586], [22.771,38.588], [22.790,38.583], [22.810,38.564],
+  [22.802,38.554], [22.811,38.537], [22.831,38.520], [22.860,38.515], [22.891,38.495],
+  [22.957,38.489], [22.951,38.473], [22.952,38.449], [22.974,38.425], [23.005,38.414],
+  [23.001,38.408], [23.004,38.396], [23.012,38.391], [23.021,38.393], [23.040,38.385],
+  [23.058,38.388], [23.069,38.382], [23.088,38.383], [23.203,38.443], [23.245,38.432],
+];
+
+// Short axes through selected local highs, sampled from Mapzen Terrain Tiles
+// on AWS (Terrarium z9, x287–290 y196–198, 2026-12-17). Leave room for the
+// two journeys, their captions and the compass. These are illustrative spines.
+const ridges = [
+  [[22.309,38.470],[22.312,38.506],[22.320,38.648]],
+  [[22.408,38.599],[22.468,38.590],[22.576,38.566],[22.625,38.551],[22.628,38.521]],
+  [[22.803,38.401],[22.847,38.338],[22.880,38.300]],
+  [[22.974,38.317],[23.015,38.321],[23.070,38.300]],
+  [[23.248,38.183],[23.303,38.192],[23.421,38.203]],
+  [[23.622,38.170],[23.685,38.170],[23.729,38.190]],
+  [[22.315,38.056],[22.419,38.041],[22.460,38.034]],
+  [[22.331,37.993],[22.397,37.939],[22.468,37.926],[22.526,37.950],[22.611,37.967]],
+  [[22.364,37.841],[22.413,37.772],[22.400,37.713]],
+];
+const hills = [
+  [[23.622,38.695],[23.666,38.689],[23.743,38.663]],
+  [[22.968,38.607],[23.001,38.599],[23.029,38.566]],
+  [[23.301,38.110],[23.336,38.110],[23.356,38.092]],
+  [[23.042,38.023],[23.133,38.021],[23.191,38.004]],
+  [[23.803,37.889],[23.806,37.902],[23.822,37.950]],
+  [[23.866,38.069],[23.883,38.082],[23.930,38.064]],
+  [[22.930,37.748],[23.007,37.748]],
+  [[22.946,37.696],[22.977,37.715],[23.045,37.715]],
+  [[23.114,37.482],[23.218,37.478],[23.292,37.480]],
+];
+
 // Three references to the same city at three moments of the reading.
 // The tent and the speaker occupy separate scenes, on no geographic scale.
 function memory() {
@@ -439,9 +478,26 @@ function memory() {
   const dress="robe", scale=5.4;
   const figure=(x,y,pose,tint,flip=false)=>person(x,y,{scale,dress,pose,tint,flip});
   const ground=y=>line([[1001,y],[1084,y-2],[1165,y],[1280,y-2],[1330,y]],1.8);
-  const rule=y=>line([[973,y],[1366,y]],1.1,"guide");
+  // Paired ears of grain divide the three memories.
+  const rule=y=>group(
+    shape([[1169,y-6],[1175,y],[1169,y+6],[1163,y]],"metal",wine),
+    ...[-1,1].map(side=>{
+      const at=(x,dy=0)=>[1169+side*x,y+dy];
+      return group(
+        line([at(13),at(193)],1.3),
+        ...times(6,i=>[-1,1].map(dir=>{
+          const x=14+i*10, h=dir*(6+i*.6);
+          return shape([at(x),at(x+4,h*.8),at(x+15,h),at(x+10,h*.28)],"interior",ochre);
+        })),
+        shape([at(185),at(190,-4),at(197),at(190,4)],"metal",wine),
+      );
+    }),
+  );
   const load=(x,y)=>sack(x,y,{scale:4.6,tint:"#d8b377",turn:-15});
   return group(
+    // The outer frame masks the sea. The inset takes each style’s paper colour.
+    shape(box(939,0,461,960),"cutaway"),
+    shape(box(949,13,438,934),"interior"),
     // The sword and the grain belong to the captions on the map.
     shape([[181,592],[271,593],[299,601],[271,609],[181,610]],"metal","#dcdcd4"),
     line([[182,601],[286,601]],1.5),
@@ -449,8 +505,13 @@ function memory() {
     shape(ring(129,601,10,10),"metal",ochre),
     shape([[172,577],[183,581],[185,621],[172,625]],"metal",ochre),
     ...times(4,i=>line([[142+7*i,595],[146+7*i,607]],1.2)),
-    ...[0,1].map(i=>sack(332+25*i,259,{scale:4.7,tint:"#d8b377",turn:i?13:-13})),
+    ...[0,1].map(i=>sack(501+25*i,293,{scale:4.7,tint:"#d8b377",turn:i?13:-13})),
     oak(1125,260,{scale:3.5,kind:"oak",seed:8}),
+    line([[1125,258],[1125,206],[1114,186],[1093,178]],2.6),
+    line([[1125,207],[1145,184],[1154,158]],2.5),
+    line([[1145,184],[1165,178]],1.8),
+    ...[[1093,178],[1114,186],[1165,178],[1154,158]].map(([x,y])=>
+      shape([[x+2,y+2],[x-8,y-1],[x-12,y-8],[x-4,y-7]],"interior","#c7be71")),
     tent(1223,262,{scale:4.4,w:34,h:17,stripe:wine}),
     ground(263),rule(332),
     figure(1061,518,"point",teal),
@@ -478,7 +539,7 @@ function land() {
     ["Crommyon", [0,35], "city", 570386,23.116657,37.95001],
     ["Eleusis", [0,-26], "city", 579920,23.537401,38.041101],
     ["Athens", [16,4], "city", ...point("Athenae")],
-    ["Chaeronea", [16,4], "city", ...point("Chaeronea")],
+    ["Chaeronea", [16,-17], "city", ...point("Chaeronea")],
     ["Anticyra", [-20,2], "port", 540642,22.626059,38.375439],
   ];
   const anchors={}, settlements={}, refs={}, sources=[main];
@@ -492,6 +553,9 @@ function land() {
   assert.ok(fit.maxResidual < 0.1 && !fit.inversions.length);
   const shore=sources.push("https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/")-1;
   const license=sources.push("https://creativecommons.org/licenses/by/3.0/")-1;
+  const river=sources.push("https://pleiades.stoa.org/places/540700/osm-location-of-cephissus")-1;
+  const osm=sources.push("https://www.openstreetmap.org/copyright")-1;
+  const relief=sources.push("https://registry.opendata.aws/terrain-tiles/")-1;
   const roads=[], cuts=[];
   const link=(id,label)=>[{hash:"#parallel-lives?item="+id,label}];
   const stop=(id,place,label,locator,note,links)=>({
@@ -529,7 +593,7 @@ function land() {
   path("Chaeronea","Anticyra",[269,177],[240,215],[205,219]);
   const scenes=[
     ["oak","Alexander’s oak",195,"A local name","charge",
-      "Alexander is said to have charged first. What Plutarch remembers seeing is an oak. People named it for the king because they said his tent stood beneath it."],
+      "Alexander is said to have charged first. Plutarch remembers an oak near the Cephisus. People named it for the king because they said his tent stood beneath it."],
     ["oration","The funeral speech",485,"The bones come home","oration",
       "The Athenians choose Demosthenes to speak when the bones of the fallen come home. Chaeronea names the battlefield. The speech takes place among the Athenians."],
     ["corn","The second load",774,"Nicarchus remembers","news",
@@ -537,7 +601,8 @@ function land() {
   ].map(([key,place,y,label,index,note])=>{
     const xy=anchors[key]=[1169,y];
     settlements[place]={at:xy,offset:[0,-103],kind:"illustrated",major:true};
-    return {id:"memory/"+key,place,label,...at(cite(index),note),links:link(index,"The passage in its Life")};
+    return {id:"memory/"+key,place,label,...at(cite(index),note,key==="oak"?[0,river,osm]:[0]),
+      links:link(index,"The passage in its Life")};
   });
   const cut=(i,reason)=>cuts.push({from:scenes[i].place,to:scenes[i+1].place,directed:true,break:reason});
   cut(0,"Alexander L41929–41936 to Demosthenes L54721–54734. The next Life here recalls the fallen through a funeral speech.");
@@ -548,10 +613,12 @@ function land() {
     id:companion+"-land",name:"Three returns to Chaeronea",layout:"dense",anchors,sources,passages:cuts,
     note:"Three Lives return to one name. The pictures at right follow the order of the passages. Only the last shows Nicarchus’s family story. At left two journeys invite comparison. Theseus chooses the dangerous road. The people of Chaeronea carry corn under the lash. The news that stops a second delivery travels by an unnamed route.",
     geography:{chart:"land",cartouche:[215,781],compass:[851,107],climate:"none",panels:{x:[939]},scale:{...fit.scale,label:"20 km at 38° N"}},
-    scene:memory(),land:{coast:[...shores(p,coast),box(939,0,461,960)],roads},
+    scene:memory(),land:{coast:shores(p,coast),rivers:streams(p,[cephisus]),
+      ridges:streams(p,ridges),hills:streams(p,hills),roads},
     places:{settlements,titles:{
-      "One delivery":[463,250,0,24,"chamber"],
-      "News interrupts the next":[463,280,0,18,"warning"],
+      "Cephisus":[267,70,28,20,"river"],
+      "One delivery":[638,275,0,24,"chamber"],
+      "News interrupts the next":[638,305,0,18,"warning"],
       "Gulf of Corinth":[186,359,8,20,"sea"],
       "The choice of Theseus":[211,663,0,23,"chamber"],
       "By land to Athens":[211,694,0,18,"warning"],
@@ -561,11 +628,11 @@ function land() {
       "Demosthenes · Athens":[1169,586,0,20,"chamber"],
       "Antony · Nicarchus remembers":[1169,881,0,20,"chamber"],
       "The townspeople keep the grain":[1169,912,0,17,"warning"],
-    },regions:{"The land road":[240,361,697,595],"The first delivery":[10,16,582,399],"Three memories":[946,23,440,914]}},
-    books:books("Clough, Theseus, Alexander, Demosthenes and Antony. Modern shores simplified from Natural Earth. Projected Pleiades points (contributors, CC BY 3.0) locate places broadly. G. Reger and J. McK. Camp II supply Troezen, Epidaurus, the Isthmus and Crommyon. J.S. Traill supplies Eleusis and Athens. J. Fossey and J. Morin supply Chaeronea and Anticyra. The tracks are schematic. The sword and sacks illustrate the captions. The right margin imagines the scenes outside the scale of the map.",[
-      route("Theseus","Theseus · L237–390. A land journey in a story Plutarch asks us to receive with indulgence. The bends sketch a route around the gulf.",youth,"#95422f",[shore,license]),
+    },regions:{"The land road":[240,361,697,595],"The first delivery":[10,16,732,399],"Three memories":[946,23,440,914]}},
+    books:books("Clough, Theseus, Alexander, Demosthenes and Antony. Modern shores simplified from Natural Earth. Projected Pleiades points (contributors, CC BY 3.0) locate places broadly. G. Reger and J. McK. Camp II supply Troezen, Epidaurus, the Isthmus and Crommyon. J.S. Traill supplies Eleusis and Athens. J. Fossey and J. Morin supply Chaeronea and Anticyra. The modern Cephisus follows J. Becker’s Pleiades trace (© OpenStreetMap contributors, ODbL), simplified here. Plutarch gives no precise site for the oak. Ridges and hills sketch high ground from Mapzen Terrain Tiles (EU-funded Copernicus EU-DEM, USGS terrain data). The tracks are schematic. The sword and sacks illustrate the captions. The right margin imagines the scenes outside the scale of the map.",[
+      route("Theseus","Theseus · L237–390. A land journey in a story Plutarch asks us to receive with indulgence. The bends sketch a route around the gulf.",youth,"#95422f",[shore,license,relief]),
       route("Three memories","Alexander, Demosthenes and Antony each bring Chaeronea to mind. Open the pictures in turn. No traveller connects them.",scenes,"#87611c"),
-      route("The grain carriers","Antony · L60931–60939. The people of Chaeronea make one delivery. The port marks a shore nearby.",load,"#156061",[shore,license]),
+      route("The grain carriers","Antony · L60931–60939. The people of Chaeronea make one delivery. The port marks a shore nearby.",load,"#156061",[shore,license,river,osm,relief]),
     ],sources),
   };
 }

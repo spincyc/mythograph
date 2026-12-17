@@ -66,6 +66,22 @@ test("Three memories of Chaeronea stay separate from the single grain delivery",
   }
 });
 
+test("The Cephisus runs near Chaeronea while Alexander’s oak belongs to the illustrations", () => {
+  const { coast, rivers, ridges, hills } = land.land;
+  const [edge] = land.geography.panels.x;
+  const [x,y] = land.places.settlements.Chaeronea;
+  const [oak] = land.books[0].routes[1].visits;
+  assert.equal(land.places.titles.Cephisus[4],"river");
+  assert.ok(rivers.some(r => r.some(([u,v]) => Math.hypot(u-x,v-y) < 20)));
+  assert.match(land.books[0].limits,/modern Cephisus/);
+  assert.match(oak.note,/oak near the Cephisus/);
+  assert.ok(oak.refs.some(i => land.geography.sources[i].includes("/places/540700/")));
+  assert.ok(land.places.settlements[oak.place][0] > edge);
+  for (const features of [coast,rivers,ridges,hills]) {
+    assert.ok(features.length && features.flat().every(([u]) => u <= edge));
+  }
+});
+
 test("Every view gives Clough’s text, coverage and a library-sized preview", () => {
   for (const w of [pair,kin,land]) {
     assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w));
