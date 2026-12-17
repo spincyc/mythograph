@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,382 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,538 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1408 connections, including 246 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1421 connections, including 246 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -79,7 +79,7 @@ The reader’s **Links** view lets you inspect 1408 connections, including 246 j
 | [The Canterbury Tales](#canterbury-tales) | chronicle | 1 book | 49 | 12 |
 | [Children of Earth and Sky](#children-of-earth-and-sky) | warp · narrative | 1 book | 66 | 11 |
 | [Children of Time](#children-of-time) | warp · narrative | 5 books | 35 | 6 |
-| [Cryptonomicon](#cryptonomicon) | chronicle | 1 book | 18 | 3 |
+| [Cryptonomicon](#cryptonomicon) | chronicle | 1 book | 90 | 10 |
 | [The Culture · Borrowed names](#culture-names) | chronicle | 2 books | 14 | 5 |
 | [The Culture · Watching and listening](#culture-senses) | chronicle | 3 books | 18 | 6 |
 | [The Culture · Ships in conversation](#culture-signals) | chronicle | 2 books | 18 | 7 |
@@ -115,7 +115,7 @@ The reader’s **Links** view lets you inspect 1408 connections, including 246 j
 | [Le Morte d’Arthur](#malory) | braid | 1 book | 58 | 9 |
 | [The Travels of Sir John Mandeville](#mandeville) | chronicle | 1 book | 16 | 4 |
 | [The Book of Ser Marco Polo](#marco-polo) | chronicle | 1 book | 17 | 5 |
-| [Martín Fierro](#martin-fierro) | chronicle | 2 books | 15 | 6 |
+| [Martín Fierro](#martin-fierro) | chronicle | 2 books | 99 | 12 |
 | [Metamorphoses](#metamorphoses) | chronicle | 1 book | 39 | 11 |
 | [Moll Flanders](#moll-flanders) | chronicle | 1 book | 103 | 8 |
 | [Orlando Furioso](#orlando-furioso) | chronicle | 1 book | 91 | 7 |
@@ -812,13 +812,13 @@ Height compares the order of selected scenes within each column. The heights sta
 <a id="cryptonomicon"></a>
 ## [Cryptonomicon](../data/cryptonomicon-timeline/geography.json)
 
-The Prologue dates Bobby’s turn. Barrens looks back to Lawrence’s childhood. After the airport call, the selected passages follow the chapter numbers in SuperSummary.
+Stephenson describes the book’s alternation between the 1940s and a relative present. Follow chapter titles in the order printed, starting with the dated turn into Kiukiang Road. Each mark is a disclosure. Some chapters have several.
 
-Return puts the submarine cargo ashore before the party goes inland. Liquidity brings the buried gold to the surface.
+The alarm at customs interrupts one return from Kinakuta. The next attempt follows the Sulu Sea. Move from Return through Cayuse to Liquidity to distinguish the approach to the falls from the later operation that brings metal to the surface.
 
-Steps count disclosures. The jump to Bobby’s funeral after dinner in chapter 96 goes back to the war. Randy’s present has no year here.
+There is no assigned calendar year for Randy. The route taken by a message or an object can be disclosed long after it travelled. In particular, Lavender Rose shows readers the contents of a briefcase before Passage shows the loss of the boat.
 
-[Source 1](<https://www.everand.com/book/163599595/Cryptonomicon>) · [Source 2](<https://www.supersummary.com/cryptonomicon/chapters-41-60-summary/>) · [Source 4](<https://www.supersummary.com/cryptonomicon/chapters-61-80-summary/>) · [Source 3](<https://www.supersummary.com/cryptonomicon/chapters-81-103-summary/>)
+[Source 1](<https://www.everand.com/book/163599595/Cryptonomicon>) · [Source 3](<https://www.nealstephenson.com/cryptonomicon.html>) · [Source 2](<https://openlibrary.org/books/OL31320M/Cryptonomicon>) · [Source 7](<Neal Stephenson, Cryptonomicon (Avon, 1999), Novus Ordo Seclorum, Pedestrian, Galleon, Corregidor. Checked against an unofficial English transcription.>) · [Source 8](<Neal Stephenson, Cryptonomicon (Avon, 1999), Seaweed, Burn, Guadalcanal, Aloft. Checked against an unofficial English transcription.>) · [Source 6](<https://www.kirkusreviews.com/book-reviews/neal-stephenson/cryptonomicon/>) · [Source 9](<Neal Stephenson, Cryptonomicon (Avon, 1999), Indigo, Londinium, Tube, Ultra, Qwghlm House, The Castle. Checked against an unofficial English transcription.>) · [Source 10](<Neal Stephenson, Cryptonomicon (Avon, 1999), The Spawn of Onan, Non-Disclosure, Kinakuta, Crypt. Checked against an unofficial English transcription.>) · [Source 4](<https://books.google.com/books?id=FUha9wJrSXMC>) · [Source 5](<https://www.wired.com/1999/06/cryptic-adventures/>) · [Source 11](<Neal Stephenson, Cryptonomicon (Avon, 1999), Huffduff, Ram, Spearhead, Seeky. Checked against an unofficial English transcription.>) · [Source 15](<Neal Stephenson, Cryptonomicon (Avon, 1999), Brisbane, Courting, Organ, Pages, Computer, Slaves. Checked against an unofficial English transcription.>) · [Source 12](<Neal Stephenson, Cryptonomicon (Avon, 1999), Skipping, Yamamoto, Afloat, Cannibals. Checked against an unofficial English transcription.>) · [Source 14](<Neal Stephenson, Cryptonomicon (Avon, 1999), Wreck, Lavender Rose, Crunch, Hoard. Checked against an unofficial English transcription.>) · [Source 13](<Neal Stephenson, Cryptonomicon (Avon, 1999), D, Rocket. Checked against an unofficial English transcription.>) · [Source 16](<Neal Stephenson, Cryptonomicon (Avon, 1999), California, Origin, Seattle. Checked against an unofficial English transcription.>) · [Source 18](<Neal Stephenson, Cryptonomicon (Avon, 1999), Bundok, Golgotha, Rock, Christmas 1944, Buddha, Deluge. Checked against an unofficial English transcription.>) · [Source 17](<Neal Stephenson, Cryptonomicon (Avon, 1999), The General, Glory, The Battle of Manila, Glamor, Fall. Checked against an unofficial English transcription.>) · [Source 19](<Neal Stephenson, Cryptonomicon (Avon, 1999), Pontifex, The Primary, Bust, Captivity, Wisdom, Metis. Checked against an unofficial English transcription.>) · [Source 20](<Neal Stephenson, Cryptonomicon (Avon, 1999), Arethusa, Akihabara, Goto-Sama. Checked against an unofficial English transcription.>) · [Source 21](<Neal Stephenson, Cryptonomicon (Avon, 1999), The Basement, Project X, R.I.P., Cribs, Black Chamber. Checked against an unofficial English transcription.>) · [Source 22](<Neal Stephenson, Cryptonomicon (Avon, 1999), Landfall, Passage. Checked against an unofficial English transcription.>) · [Source 23](<Neal Stephenson, Cryptonomicon (Avon, 1999), Return, Cayuse, Liquidity. Checked against an unofficial English transcription.>)
 
 <a id="culture-names"></a>
 ## [The Culture · Borrowed names](../data/culture-names-timeline/geography.json)
@@ -1194,7 +1194,7 @@ Yule’s notes to XLIV and LVI give different parties and different distances. T
 
 El Gaucho III promises relief in six months. Fierro reports three years in VI. In La Vuelta XI he counts three in service, two as a fugitive and five beyond the frontier.
 
-After the break, read by canto. II returns to the same crossing. XXVI supplies the name missing in VI. Four men part in XXXIII without disclosing their destinations.
+The left scale measures years. After each break, a step advances one episode in the order of the telling. The cantos above them refer to the poem in that section. Distances between events there carry no measure of time.
 
 Fierro allows for error. His separation from Cruz lasts at least about two years inside those five. Its bar shares the crossing as a starting point for comparison. The exact dates remain open.
 

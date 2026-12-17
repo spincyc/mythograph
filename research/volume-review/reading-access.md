@@ -215,6 +215,10 @@ The [September opening](https://spl.overdrive.com/media/152631) and [Grove Atlan
 
 English previews of [Quicksilver](https://www.everand.com/book/163585877/Quicksilver-The-Baroque-Cycle-1), [The Confusion](https://www.everand.com/book/163631936/The-Confusion-Volume-Two-of-The-Baroque-Cycle) and [The System of the World](https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle) anchor the three openings. Later scenes use unofficial, unlinked English transcriptions bearing PerfectBound identifiers. The editions and page numbers remain unverified. The locators use the eight internal books, dated scenes and the order of the seventeen interleaved sections of *The Confusion*. In Book 2, Jack and Eliza winter in Bohemia and travel through Joachimsthal to the Leipzig fair. The map separates that journey and the longer sea passages from the London streets.
 
+### Cryptonomicon
+
+The [publisher preview](https://www.everand.com/book/163599595/Cryptonomicon) covers the opening. [Stephenson’s account](https://www.nealstephenson.com/cryptonomicon.html) describes the two periods. Later scenes through *Liquidity* were checked by chapter title in an unofficial English transcription with occasional character errors. No authenticated complete copy was available for comparing page numbers. The Tokyo meeting now records which parts of the coordinates each man wrote. The map distinguishes the submarine salvage, the wreck off Palawan and the two finds on Luzon.
+
 ### Seveneves
 
 [Stephenson’s opening excerpt](https://nealstephenson.com/news/2015/04/13/seveneves-excerpt/) anchors Part One. The later journeys, the council at Cleft and the conversation aboard Ark Darwin in the epilogue were checked against an unofficial, unlinked English transcription. Its edition remains unverified. The scene locators distinguish the seven maternal lines from the proposed expedition party.

@@ -1,16 +1,23 @@
 {
   "title": "La Vuelta de Martín Fierro",
-  "sources": ["https://www.gutenberg.org/cache/epub/15066/pg15066.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/15066/pg15066.txt",
+    "https://www.cervantesvirtual.com/obra-visor/la-vuelta-de-martin-fierro--0/html/ff29e6a8-82b1-11df-acc7-002185ce6064_3.html",
+    "https://www.cervantesvirtual.com/obra-visor/la-vuelta-de-martin-fierro--0/html/ff29e6a8-82b1-11df-acc7-002185ce6064_6.html"
+  ],
   "limits": "Fierro’s qualified ten years include the period he spent separated from Cruz. The four men agree to change names when they part. Their new names and destinations remain unknown.",
   "routes": [
     {
       "name": "Cruz and Fierro",
-      "time": "II–VI",
-      "note": "Fierro takes up the crossing again. He and Cruz reach the first tents they encounter and are made to live apart.",
+      "time": "II–VII",
+      "note": "Fierro takes up the crossing again. The chief who intervenes at the first tents later receives the companions’ care.",
       "tint": "#275f71",
       "major": true,
       "refs": [0],
-      "stops": ["The last settlements", "Indigenous camp"],
+      "stops": [
+        "The last settlements", "A stream", "Indigenous camp", "Hide shelter", "Hunting ground", "Sickbed",
+        "Cruz’s grave"
+      ],
       "visits": [
         {
           "id": "away/resume",
@@ -24,14 +31,69 @@
           ]
         },
         {
+          "id": "away/water",
+          "place": "A stream",
+          "label": "An imagined voice",
+          "locator": "Canto II · L537–559",
+          "note": "Fierro remembers weeping in the weeds and imagining his wife calling beside a stream. His horse drinks in little gulps while he forgets to eat. He gives no name to this watercourse.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=water" }
+          ]
+        },
+        {
           "id": "away/apart",
           "place": "Indigenous camp",
           "label": "Kept apart",
-          "locator": "Cantos II · L561–567, III · L824–842 and VI · L1517–1547",
-          "note": "Fierro recalls at least about two years apart from Cruz. These fall within the five beyond the frontier. Cruz dies asking Fierro to find the son he left behind and tell him how his father died. He gives no name.",
+          "locator": "Cantos II · L561–639 and III · L824–842",
+          "note": "A chief saves the two men’s lives. The interpreter says they can serve as hostages. Fierro recalls at least about two years apart from Cruz. These fall within the five beyond the frontier.",
           "refs": [0],
           "links": [
             { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=apart" }
+          ]
+        },
+        {
+          "id": "away/shelter",
+          "place": "Hide shelter",
+          "label": "Under two hides",
+          "locator": "Canto III · L836–850",
+          "note": "Once the chief allows them to live together, Cruz and Fierro make a shelter out of two horse hides at the edge of tall grass. They have recovered one another but are still far from home.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=shelter" }
+          ]
+        },
+        {
+          "id": "away/hunt",
+          "place": "Hunting ground",
+          "label": "In search of food",
+          "locator": "Canto III · L884–914",
+          "note": "Fierro lists what can go on the spit. At daybreak the search for food covers high and low ground, nests and burrows. He borrows the language of the levy to describe this hunt.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=hunt" }
+          ]
+        },
+        {
+          "id": "away/care",
+          "place": "Sickbed",
+          "label": "The chief falls ill",
+          "locator": "Canto VI · L1461–1499",
+          "note": "Fever and smallpox strike the chief who had intervened for them. Cruz urges Fierro to go back with him. They stay beside the sick man and try to protect him, but he dies after a few days.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=care" }
+          ]
+        },
+        {
+          "id": "away/grave",
+          "place": "Cruz’s grave",
+          "label": "An unnamed son",
+          "locator": "Cantos VI · L1517–1547 and VII · L1560–1590",
+          "note": "Cruz dies asking Fierro to find the son he left behind and tell him how his father died. He gives no name. Fierro buries him and marks the spot with a cross.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=charge" }
           ]
         }
       ]
@@ -42,16 +104,44 @@
       "note": "The woman who has been held captive rides back with Fierro. After they part, two sons hear his name at the races. A young singer supplies the name missing from Cruz’s request.",
       "tint": "#9b3828",
       "major": true,
-      "refs": [0],
-      "stops": ["The offered horse", "A farewell", "At the races", "The gathering", "Stream bank"],
+      "refs": [0, 2],
+      "stops": [
+        "The offered horse", "Day shelter", "Distant hills", "A farewell", "At the races", "The gathering",
+        "Two guitars", "Stream bank"
+      ],
       "visits": [
         {
           "id": "back/flight",
           "place": "The offered horse",
           "label": "A change of mount",
-          "locator": "Canto X · L2147–2170",
+          "locator": "Canto X · L2147–2171",
           "note": "Fierro offers his own horse to the woman. He rides the horse of the man he has killed.",
-          "refs": [0]
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=flight" }
+          ]
+        },
+        {
+          "id": "back/hide",
+          "place": "Day shelter",
+          "label": "Out of sight",
+          "locator": "Canto X · L2317–2355",
+          "note": "Fierro advises a traveller to mark a course by day and to sleep with head pointing that way. The two hide in sheltered places until dark. Sometimes there is only raw meat or roots to eat.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=hide" }
+          ]
+        },
+        {
+          "id": "back/range",
+          "place": "Distant hills",
+          "label": "The ombú country",
+          "locator": "Canto X · L2357–2371",
+          "note": "A range of hills comes into view. The riders reach country where the ombú grows. Fierro kisses the ground and grieves afresh for the companion who cannot return.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=range" }
+          ]
         },
         {
           "id": "back/part",
@@ -87,14 +177,361 @@
           ]
         },
         {
+          "id": "names/brother",
+          "place": "Two guitars",
+          "label": "A brother remembered",
+          "locator": "Cantos XXIX · L5580–5609 and XXX · L6325–6371",
+          "note": "A Black singer challenges Fierro with his guitar. Towards the end of their contest he reveals that his eldest brother was killed. Nine surviving brothers remember the death.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=brother" }
+          ]
+        },
+        {
           "id": "names/creek",
           "place": "Stream bank",
           "label": "Three listeners",
-          "locator": "Cantos XXXI · L6455–6478 and L6518–6529, XXXIII · L6783–6799",
-          "note": "The listeners intervene before a fight breaks out. Fierro and the young men ride to a stream, unsaddle their horses and sit in a circle. Fierro addresses the three sons before the four part. Their new names and destinations remain secret.",
-          "refs": [0],
+          "locator": "Cantos XXXI · L6455–6478 and L6518–6529, XXXIII · L6783–6799 and L6833–6847 · Cervantes XXXI vv. 4560–4575",
+          "note": "The crowd averts a fight. By a stream Fierro addresses his two sons and Cruz’s son. The four part under undisclosed names. The closing singer asks for a home, school, church and rights for the gaucho.",
+          "refs": [0, 2],
           "links": [
             { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=audience" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The woman’s intervention",
+      "time": "VII–X",
+      "note": "Fierro goes to investigate a cry. The woman he finds saves him during the fight and the two help one another leave.",
+      "tint": "#94602b",
+      "major": true,
+      "refs": [0, 1],
+      "stops": ["Cruz’s grave", "A woman’s cry", "The struggle", "Two kneel", "Covered body", "The offered horse"],
+      "visits": [
+        {
+          "id": "survivors/grave",
+          "place": "Cruz’s grave",
+          "label": "Where Fierro listens",
+          "locator": "Canto VII · L1560–1590",
+          "note": "Fierro buries Cruz himself and sets a cross over the grave. He wanders from tent to tent, imagining Cruz calling him. Lying on the earth beside the grave gives him some relief.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=grave" }
+          ]
+        },
+        {
+          "id": "survivors/cry",
+          "place": "A woman’s cry",
+          "label": "A cry from the open",
+          "locator": "Cantos VII · L1640–1662 and VIII · L1747–1801",
+          "note": "Following the sound of weeping, Fierro finds a woman in distress. She tells him how an accusation of witchcraft led to the killing of her child.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=child" }
+          ]
+        },
+        {
+          "id": "survivors/rescue",
+          "place": "The struggle",
+          "label": "She pulls his attacker away",
+          "locator": "Canto IX · L1976–2006 · Cervantes IX vv. 1273–1284",
+          "note": "Pinned beneath his opponent, Fierro cannot turn over. The woman pulls the man off him. Fierro says her intervention saved his life and gave him the courage to take up the fight again.",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=rescue" }
+          ]
+        },
+        {
+          "id": "survivors/prayer",
+          "place": "Two kneel",
+          "label": "The child’s remains",
+          "locator": "Canto IX · L2115–2144",
+          "note": "After Fierro kills the man, both survivors kneel. The woman prays for protection for them both. Together they gather her child’s remains and she wraps them in scraps of cloth.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=prayer" }
+          ]
+        },
+        {
+          "id": "survivors/night",
+          "place": "Covered body",
+          "label": "Grass conceals the body",
+          "locator": "Canto X · L2269–2299",
+          "note": "Fierro remembers the first night on the move. He had covered the dead man with grass to delay discovery. A fire could betray a fugitive and hunger becomes a danger in its own right.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=night" }
+          ]
+        },
+        {
+          "id": "survivors/flight",
+          "place": "The offered horse",
+          "label": "A horse that comes to a whistle",
+          "locator": "Canto X · L2157–2171",
+          "note": "Fierro offers the woman a familiar horse that comes at his whistle and takes the other man’s dark mount himself.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=flight" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The elder son",
+      "time": "XII",
+      "note": "A charge over an ox driver’s death takes three men to prison. The son’s song restores the voice he missed there.",
+      "tint": "#326247",
+      "major": true,
+      "refs": [0],
+      "stops": ["Hired hand", "Three accused", "Prison cell", "The gathering"],
+      "visits": [
+        {
+          "id": "elder/work",
+          "place": "Hired hand",
+          "label": "An estancia job",
+          "locator": "Canto XII · L2624–2646",
+          "note": "The eldest describes growing up hungry and taking work on an estancia. He does not name the owner.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=orphan" }
+          ]
+        },
+        {
+          "id": "elder/teamster",
+          "place": "Three accused",
+          "label": "The judge sends all three",
+          "locator": "Canto XII · L2640–2678",
+          "note": "While the elder son is a hired hand on an estancia, a neighbour’s ox driver is killed. The son is accused. Two others give evidence, and the judge sends all three on together.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=teamster" }
+          ]
+        },
+        {
+          "id": "elder/prison",
+          "place": "Prison cell",
+          "label": "Daily penance",
+          "locator": "Canto XII · L2680–2718",
+          "note": "The three men and the papers in the case reach the penitentiary. The elder son plays on the name of the prison and the daily penance it exacts. He loses track of how long the case takes.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=prison" }
+          ]
+        },
+        {
+          "id": "elder/silence",
+          "place": "The gathering",
+          "label": "Speaking against silence",
+          "locator": "Canto XII · L2977–3041",
+          "note": "The elder son names speech and friendship as gifts lost in solitary confinement. He can praise the man in charge while still condemning the silence and isolation imposed on the prisoners.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=silence" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The second son",
+      "time": "XIII–XIX",
+      "note": "Two inventories frame the boy’s service to Vizcacha. He can claim the guardian’s odds and ends but still lacks his aunt’s cattle.",
+      "tint": "#94602b",
+      "major": true,
+      "refs": [0],
+      "stops": [
+        "An aunt’s herd", "Vizcacha’s hut", "The mares", "Vizcacha’s hut", "The widow", "A new levy",
+        "The gathering"
+      ],
+      "visits": [
+        {
+          "id": "younger/estate",
+          "place": "An aunt’s herd",
+          "label": "An inheritance in trust",
+          "locator": "Canto XIII · L3097–3167",
+          "note": "An aunt takes in the second son and makes him her heir. At her death the judge takes charge of her cattle and sheep, citing the boy’s age.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=estate" }
+          ]
+        },
+        {
+          "id": "younger/dogs",
+          "place": "Vizcacha’s hut",
+          "label": "Guardian and dogs",
+          "locator": "Canto XIV · L3172–3210",
+          "note": "The boy’s new guardian is Vizcacha. The dogs around him eat beef from other people’s cattle. The second son includes himself in the account of the nightly slaughter.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=dogs" }
+          ]
+        },
+        {
+          "id": "younger/mares",
+          "place": "The mares",
+          "label": "The owner catches up",
+          "locator": "Canto XIV · L3260–3282",
+          "note": "As Vizcacha cuts hair from a group of mares the boy sees the owner approaching and chooses to stay silent. A lash catches Vizcacha before he can ride away.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=mares" }
+          ]
+        },
+        {
+          "id": "younger/ink",
+          "place": "Vizcacha’s hut",
+          "label": "The second inventory",
+          "locator": "Canto XVII · L3773–3859",
+          "note": "Among Vizcacha’s belongings an official finds a missing inkwell from the court. The boy has a second inheritance before he can lay hands on the first.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=ink" }
+          ]
+        },
+        {
+          "id": "younger/widow",
+          "place": "The widow",
+          "label": "A priest intervenes",
+          "locator": "Canto XIX · L4131–4171",
+          "note": "A priest tells the second son to stop courting a widow. A friend later reports that the priest advised expelling him from the district. The son can only guess whether that sent him to the frontier.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=widow" }
+          ]
+        },
+        {
+          "id": "younger/draft",
+          "place": "A new levy",
+          "label": "Sent to the frontier",
+          "locator": "Canto XIX · L4157–4179",
+          "note": "A friend tells the boy that the priest complained to the judge. He is taken for the first contingent, still waiting for his cattle.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=widow" }
+          ]
+        },
+        {
+          "id": "younger/question",
+          "place": "The gathering",
+          "label": "Where are the cattle?",
+          "locator": "Canto XIX · L4173–4179",
+          "note": "His song ends with the thought of going back to ask the judge. He gives no account of recovering his aunt’s property.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=heir" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Picardía",
+      "time": "XX–XXVIII",
+      "note": "A shepherd, acrobat and cardsharp meets an officer at the polls. His story ties the politics of the levy to his discovery of his father.",
+      "tint": "#275f71",
+      "major": true,
+      "refs": [0],
+      "stops": [
+        "Sheep run", "To Santa Fe", "The aunts", "The inn", "The election", "Muster", "Officer’s fire",
+        "The ration line", "The gathering"
+      ],
+      "visits": [
+        {
+          "id": "picardia/sheep",
+          "place": "Sheep run",
+          "label": "Responsible for every lamb",
+          "locator": "Canto XXI · L4231–4276",
+          "note": "Picardía knew his mother’s name, Inocencia, but lost her too early to mourn her. He tended sheep from dawn until dark. When caracaras ate a dead lamb the boy paid for the loss.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=sheep" }
+          ]
+        },
+        {
+          "id": "picardia/rope",
+          "place": "To Santa Fe",
+          "label": "A fall from the rope",
+          "locator": "Canto XXI · L4278–4308",
+          "note": "Picardía sets out towards Santa Fe with acrobats. He is learning to dance on a rope when the spectators notice his torn trousers. Their uproar costs him his footing.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=rope" }
+          ]
+        },
+        {
+          "id": "picardia/aunts",
+          "place": "The aunts",
+          "label": "Prayers every night",
+          "locator": "Canto XXI · L4302–4420",
+          "note": "Aunts he had never met take him in. When he trips over words in the prayers he gets a kick or an elbow. At last he walks away from the nightly rosaries.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=aunts" }
+          ]
+        },
+        {
+          "id": "picardia/cards",
+          "place": "The inn",
+          "label": "A crooked partnership",
+          "locator": "Canto XXII · L4425–4447",
+          "note": "Back home, Picardía is enrolled in the National Guard. He has made a career of cards and goes into partnership with the owner of an inn to cheat the other players.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=cards" }
+          ]
+        },
+        {
+          "id": "picardia/ballot",
+          "place": "The election",
+          "label": "Who holds the ballot?",
+          "locator": "Canto XXIV · L4783–4829",
+          "note": "The officer tries to take Picardía’s voting list and insists he use the committee’s choice. Picardía compares his right to choose a ballot to his right to play a card. He ends up in the stocks.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=ballot" }
+          ]
+        },
+        {
+          "id": "picardia/muster",
+          "place": "Muster",
+          "label": "Another list",
+          "locator": "Canto XXV · L4851–4880",
+          "note": "Within days a new levy is called. The officer brings in the men and the commander puts them on the list one at a time, with a separate accusation for each.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=muster" }
+          ]
+        },
+        {
+          "id": "picardia/orderly",
+          "place": "Officer’s fire",
+          "label": "The adjutant’s orderly",
+          "locator": "Canto XXVIII · L5359–5375",
+          "note": "Picardía improves his lot by making himself useful to the adjutant. As an orderly he can get near an officer’s fire. The job gives him a view of how the supplies move.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=orderly" }
+          ]
+        },
+        {
+          "id": "picardia/rations",
+          "place": "The ration line",
+          "label": "What reaches the soldier",
+          "locator": "Canto XXVIII · L5425–5497",
+          "note": "Picardía calls the alleged deal with the supplier camp gossip. He then traces the dwindling rations from delivery through the commander, duty officer, sergeant and corporal to the hungry soldier.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=rations" }
+          ]
+        },
+        {
+          "id": "picardia/alias",
+          "place": "The gathering",
+          "label": "A name that stuck",
+          "locator": "Canto XXVI · L5061–5123",
+          "note": "Learning who his father was, Picardía says, helped him reform. But he could never shed the name by which he first introduced himself to the family.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=alias" }
           ]
         }
       ]

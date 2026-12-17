@@ -72,3 +72,28 @@ test("The illustrated stops link to the companion chronicles within the library�
     assert.ok(Buffer.byteLength(renderThumbSVG(view)) < plateLimit(view), view.id);
   }
 });
+
+test("Both songs cover every canto and preserve the order of the testimony", () => {
+  for (const [volume, count] of [[0, 13], [1, 33]]) {
+    const account = events.filter(e => e.refs[0] === volume).sort((a, b) => a.readingOrder - b.readingOrder);
+    const locators = account.map(e => e.locator.match(/^Canto ([IVX]+) · L(\d+)–(\d+)/));
+    assert.ok(locators.every(m => m && Number(m[2]) < Number(m[3])));
+    assert.equal(new Set(locators.map(m => m[1])).size, count);
+    assert.ok(locators.every((m, i) => !i || Number(m[2]) > Number(locators[i - 1][2])));
+    const stops = new Set(timeline.books[volume].routes.flatMap(r => r.stops));
+    assert.ok(account.every(e => stops.has(e.name)));
+  }
+  assert.ok(event("brother").readingOrder < event("creek").readingOrder);
+  assert.ok(event("disperse").readingOrder < event("rights").readingOrder);
+  assert.match(event("close").locator, /XXXIII · L6913–6935/);
+});
+
+test("The two journeys divide at the grave and the sierra is only a sighting", () => {
+  const { samples } = itinerary.geography.spec;
+  assert.equal(samples.filter(s => s.travelerId === "outward").at(-1).stationId, "grave");
+  const returning = samples.filter(s => s.travelerId === "inward");
+  assert.equal(returning.find(s => s.stationId === "hills").kind, "sighting");
+  assert.ok(returning.find(s => s.id === "rescue").order < returning.find(s => s.id === "mount").order);
+  assert.ok(event("rescue").refs.includes(4));
+  assert.equal(samples.at(-1).kind, "departure");
+});

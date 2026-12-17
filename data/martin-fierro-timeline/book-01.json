@@ -1,13 +1,48 @@
 {
   "title": "El Gaucho Martín Fierro",
-  "sources": ["https://www.gutenberg.org/cache/epub/14765/pg14765.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/14765/pg14765.txt",
+    "https://www.cervantesvirtual.com/obra-visor/el-gaucho-martin-fierro--1/html/ff29ee5a-82b1-11df-acc7-002185ce6064_2.html",
+    "https://www.cervantesvirtual.com/obra-visor/el-gaucho-martin-fierro--1/html/ff29ee5a-82b1-11df-acc7-002185ce6064_3.html"
+  ],
   "limits": "Fierro’s retrospective song gives way to a closing voice. His account includes a racist provocation and killing. Family information here stops before the continuation’s revelations.",
   "routes": [
     {
       "name": "The ruin twice",
+      "tint": "#9b3828",
+      "note": "Fierro opens with a memory of the working day. Listen for the ruin before the judge has even made his promise.",
+      "refs": [0, 1],
+      "stops": [
+        "A sleepless singer", "At the fire", "Branding day", "Ruin foretold", "Song cut short", "Absent voter",
+        "Relief due", "To the post", "Ruin found", "A cat calls", "Children hired out"
+      ]
+    },
+    {
+      "name": "The colonel’s men",
+      "tint": "#275f71",
+      "note": "Work and danger count towards the years of service. Neither puts Fierro’s name on the pay list.",
       "refs": [0],
-      "stops": ["Ruin foretold", "Relief due", "To the post", "Ruin found", "Last settlements"],
-      "note": "Follow the song from the first mention of the ruin through the judge’s promise to Fierro’s return."
+      "stops": ["Unpaid wheat", "A bell rings", "A horse taken", "On foot", "No advance", "Four straps", "Desertion"]
+    },
+    {
+      "name": "Fierro in hiding",
+      "tint": "#9b3828",
+      "note": "The singer tells of two killings and a night on the open pampa. He acquires a companion in the middle of the fight with the patrol.",
+      "refs": [0, 2],
+      "stops": [
+        "A racist taunt", "By the fence", "No wake", "A second death", "Into the grass", "Hoofbeats",
+        "Cruz intervenes", "A shared jug"
+      ]
+    },
+    {
+      "name": "Cruz tells his story",
+      "tint": "#94602b",
+      "note": "Cruz moves backwards from the night of the patrol to a lost home of his own. He explains his commission only at the end.",
+      "refs": [0],
+      "stops": [
+        "Sent away", "A gunman dies", "Cut strings", "Lamp covered", "A commission", "Follow sunset",
+        "Guitar smashed", "Last settlements"
+      ]
     }
   ]
 }

@@ -161,15 +161,15 @@ Checks [1 qualify · partial](../../research/verification-v7/stephenson.md#crypt
 
 **What can two scraps of paper prove about Golgotha that a stamped gold bar cannot?**
 
-The opening excerpt shows banks demanding silver. A guide places Randy’s decryption before the Tokyo dinner. The written coordinates agree, but the guide leaves their division unclear. Neither Chinese characters on submarine cargo nor a Bank of Singapore stamp at Golgotha establishes ownership.
+At dinner in Tokyo, Randy and Goto Dengo exchange cards. Each has written the seconds of both coordinates, leaving out degrees and minutes. The match shows what the two men know. A Bank of Singapore stamp turns up both north and south of Manila. What could it tell Avi about his family’s gold?
 
-**Records** · Record who knew each location when, with scene order and source. Link inscriptions to separate lots and ownership claims to speakers.
+**Records** · Record who knew each location when. Give each observation a chapter and identify the vessel or cache. Keep Avi’s claim beside the family photograph.
 
-**Design** · Face Randy’s and Goto Dengo’s slips across a gutter. A bracket marks agreement on location. Beneath them, separate ledger rows track salvage and buried gold, each with an unresolved owner. Reveal the slips together at dinner. Keep Randy’s earlier decryption visible.
+**Design** · Face the two slips across a gutter. On each, leave space for the missing degrees and minutes beside the seconds of latitude and longitude. Beneath the cards, give separate rows to U-553 at Caesar’s Reef, the V-Million off Palawan and the two finds on Luzon. Match the bank stamps across the last two rows.
 
-**Try it** · At the beach unloading, only submarine salvage has arrived. Golgotha’s gold remains underground.
+**Try it** · At Tom’s beach in Kinakuta, Leon has unloaded the submarine salvage. Randy’s four days aboard the pamboat still lie ahead. Where is the other gold?
 
-**Habitats and boundaries** · In Afloat, follow Goto Dengo from the Bismarck Sea across a coral reef to a sandbar. Draw a shore profile with separate marks for sharks at night and a sea snake at landfall. One crossing cannot establish species ranges. [SuperSummary · chapter 43, Afloat · plot guide](https://www.supersummary.com/cryptonomicon/chapters-41-60-summary/)
+**Habitats and boundaries** · In Afloat, mark the shark attack at night in open water. Follow Goto Dengo over the coral head into the lagoon. A snake catches the Tokyo boy in the surf and he dies on the sandbar. One crossing cannot establish species ranges. Neal Stephenson, Cryptonomicon (Avon, 1999), Afloat, the swimmers at the coral head and the sandbar. Checked against an unofficial English transcription.
 
 <a id="reamde-and-fall"></a>
 ## Reamde and Fall, or Dodge in Hell

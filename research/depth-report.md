@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 207 | 552 | 191 | 206 | 155 | 249 | 179 |
+| Current inventory | 759 | 213 | 546 | 186 | 205 | 155 | 246 | 178 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 345 | 9 | 22 | 1 | 18 | 20 |
+| Current inventory | 339 | 9 | 21 | 1 | 18 | 20 |
 
 ## Family medians
 
@@ -33,7 +33,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 8 | 88 | 40 | 0 | 0 | 13 |
+| timeline | Current inventory | 163 | 8 | 89 | 41 | 0 | 0 | 13 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-185 sheets in 44 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+191 sheets in 46 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -86,6 +86,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `children-of-earth-and-sky-kin` | 0 → 7 | 0 → 38 | 0 | 0 | 0 | 2 → 15 | 0 | 0 | 0 | Pass |
 | `children-of-earth-and-sky-timeline` | 1 → 8 | 15 → 129 | 15 → 66 | 0 | 0 | 2 → 14 | 0 | 0 | 0 | Pass |
 | `children-of-earth-and-sky-wind` | 0 | 0 | 0 | 32 → 64 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
+| `cryptonomicon` | 1 → 10 | 7 → 92 | 0 | 0 | 0 → 15 | 4 → 27 | 6 → 80 | 221 → 109 | 3 → 0 | Pass |
+| `cryptonomicon-itinerary` | 0 | 0 | 0 | 10 → 11 | 0 | 2 → 13 | 0 | 0 | 1 → 0 | Pass |
+| `cryptonomicon-timeline` | 1 → 6 | 18 → 108 | 18 → 90 | 0 | 0 | 4 → 23 | 0 | 0 | 3 → 0 | Pass |
 | `don-quixote` | 2 → 11 | 9 → 54 | 0 | 0 | 0 → 9 | 1 → 8 | 7 → 43 | 168 → 617 | 0 | Pass |
 | `don-quixote-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 8 | 0 | 0 | 0 | Pass |
 | `don-quixote-timeline` | 2 → 11 | 25 → 115 | 25 → 107 | 0 | 0 | 1 → 8 | 0 | 0 | 0 | Pass |
@@ -126,6 +129,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `malory-kin` | 0 → 6 | 0 → 38 | 0 | 0 | 0 | 1 → 16 | 0 | 0 | 0 | Pass |
 | `malory-shores` | 4 → 9 | 17 → 50 | 0 | 0 | 6 → 8 | 1 → 6 | 13 → 38 | 190 → 348 | 0 | Pass |
 | `malory-timeline` | 5 → 7 | 49 → 94 | 25 → 58 | 0 | 0 | 1 → 23 | 0 | 0 | 0 | Pass |
+| `martin-fierro` | 4 → 11 | 13 → 68 | 0 | 0 | 0 → 6 | 2 → 6 | 9 → 57 | 465 → 1765 | 0 | Pass |
+| `martin-fierro-itinerary` | 0 | 0 | 0 | 10 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
+| `martin-fierro-timeline` | 2 → 11 | 15 → 99 | 15 → 99 | 0 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `moll-flanders` | 1 → 14 | 5 → 89 | 0 | 0 | 2 | 8 | 4 → 68 | 83 → 198 | 0 | Pass |
 | `moll-flanders-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
 | `moll-flanders-timeline` | 1 → 9 | 31 → 232 | 31 → 103 | 0 | 0 | 1 → 18 | 0 | 0 | 0 | Pass |

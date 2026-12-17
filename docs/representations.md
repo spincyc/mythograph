@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 7,382 events and 1408 links each have a locator and at least one source. The 77 genealogies have 2416 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4830 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 7,538 events and 1421 links each have a locator and at least one source. The 77 genealogies have 2416 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4830 indexed stops.
 
 <!-- /guide -->
 
@@ -127,7 +127,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Canterbury Tales | [chronicle · 49](../data/canterbury-tales-timeline/geography.json) | — | [board · Whose turn?](../data/canterbury-tales/map.json) | — |
 | Children of Earth and Sky | [warp · narrative · 66](../data/children-of-earth-and-sky-timeline/geography.json) | [31 / 4 / 22](../data/children-of-earth-and-sky-kin/geography.json) | [board · Who notices the wind first?](../data/children-of-earth-and-sky-wind/map.json) | — |
 | Children of Time | [warp · narrative · 35](../data/children-of-time-timeline/geography.json) | — | [board · What gets through?](../data/children-of-time-thresholds/map.json) | — |
-| Cryptonomicon | [chronicle · 18](../data/cryptonomicon-timeline/geography.json) | — | [itinerary · Two arrivals in Tokyo](../data/cryptonomicon-itinerary/map.json) | — |
+| Cryptonomicon | [chronicle · 90](../data/cryptonomicon-timeline/geography.json) | — | [itinerary · Two arrivals in Tokyo](../data/cryptonomicon-itinerary/map.json) | — |
 | The Culture · Borrowed names | [chronicle · 14](../data/culture-names-timeline/geography.json) | — | [board · Who answers?](../data/culture-names/map.json) | — |
 | The Culture · Watching and listening | [chronicle · 18](../data/culture-senses-timeline/geography.json) | — | [board · Second thoughts](../data/culture-senses/map.json) | — |
 | The Culture · Ships in conversation | [chronicle · 18](../data/culture-signals-timeline/geography.json) | — | [board · Who sent the all-clear?](../data/culture-signals/map.json) | — |
@@ -163,7 +163,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Le Morte d’Arthur | [braid · 58](../data/malory-timeline/geography.json) | [36 / 6 / 24](../data/malory-kin/geography.json) | [board · The books at Salisbury](../data/malory/map.json) | — |
 | The Travels of Sir John Mandeville | [chronicle · 16](../data/mandeville-timeline/geography.json) | — | [itinerary · In sight before arrival](../data/mandeville-itinerary/map.json) | — |
 | The Book of Ser Marco Polo | [chronicle · 17](../data/marco-polo-timeline/geography.json) | — | [itinerary · Who stayed a year?](../data/marco-polo-itinerary/map.json) | — |
-| Martín Fierro | [chronicle · 15](../data/martin-fierro-timeline/geography.json) | — | [itinerary · Companions at the crossing](../data/martin-fierro-itinerary/map.json) | — |
+| Martín Fierro | [chronicle · 99](../data/martin-fierro-timeline/geography.json) | — | [itinerary · Companions at the crossing](../data/martin-fierro-itinerary/map.json) | — |
 | Metamorphoses | [chronicle · 39](../data/metamorphoses-timeline/geography.json) | — | [board · Who names the bird?](../data/metamorphoses/map.json) | — |
 | Moll Flanders | [chronicle · 103](../data/moll-flanders-timeline/geography.json) | — | [itinerary · Eight years on either side](../data/moll-flanders-itinerary/map.json) | — |
 | Orlando Furioso | [chronicle · 91](../data/orlando-furioso-timeline/geography.json) | [28 / 4 / 14](../data/orlando-furioso-kin/geography.json) | [board · The borrowed face](../data/orlando-furioso-ring/map.json) | — |

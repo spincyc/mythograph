@@ -1,6 +1,10 @@
 {
   "title": "El Gaucho Martín Fierro",
-  "sources": ["https://www.gutenberg.org/cache/epub/14765/pg14765.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/14765/pg14765.txt",
+    "https://www.cervantesvirtual.com/obra-visor/el-gaucho-martin-fierro--1/html/ff29ee5a-82b1-11df-acc7-002185ce6064_2.html",
+    "https://www.cervantesvirtual.com/obra-visor/el-gaucho-martin-fierro--1/html/ff29ee5a-82b1-11df-acc7-002185ce6064_3.html"
+  ],
   "limits": "Fierro’s retrospective song gives way to a closing voice. His account includes a racist provocation and killing. Family information here stops before the continuation’s revelations.",
   "routes": [
     {
@@ -9,7 +13,7 @@
       "note": "Read the rancho twice. The judge makes his promise between the two tellings of a single homecoming.",
       "tint": "#9b3828",
       "major": true,
-      "refs": [0],
+      "refs": [0, 1],
       "stops": ["One homecoming", "The roundup", "Frontier post", "One homecoming"],
       "visits": [
         {
@@ -27,9 +31,9 @@
           "id": "home/roundup",
           "place": "The roundup",
           "label": "A song interrupted",
-          "locator": "Canto III · L540–554 and L604–610",
+          "locator": "Canto III · L540–554 and L604–610 · Cervantes III vv. 307–318",
           "note": "The justice of the peace rounds up men while Fierro is singing. Later the judge promises relief after six months.",
-          "refs": [0],
+          "refs": [0, 1],
           "links": [
             { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=term" }
           ]
@@ -59,14 +63,278 @@
       ]
     },
     {
+      "name": "A soldier off the books",
+      "time": "III–V",
+      "note": "The colonel’s work takes precedence over defence. Follow the conscript from the wheat field to punishment for asking about his wages.",
+      "tint": "#94602b",
+      "major": true,
+      "refs": [0],
+      "stops": ["Frontier post", "Wheat & adobe", "Ambush hill", "The rises", "Pay counter", "The sentry", "The stakes"],
+      "visits": [
+        {
+          "id": "service/post",
+          "place": "Frontier post",
+          "label": "The roll call",
+          "locator": "Canto III · L645–666",
+          "note": "A warning against desertion comes before the colonel’s explanation for withholding weapons.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=post" }
+          ]
+        },
+        {
+          "id": "service/field",
+          "place": "Wheat & adobe",
+          "label": "The colonel’s farms",
+          "locator": "Canto III · L660–698",
+          "note": "The colonel keeps back the weapons, then puts the men to work on his farms. Fierro sows wheat, builds a corral and cuts adobe and thatch. He counts no wages for any of it.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=field" }
+          ]
+        },
+        {
+          "id": "service/ambush",
+          "place": "Ambush hill",
+          "label": "A bell sounds",
+          "locator": "Canto III · L820–850",
+          "note": "Exhausted pursuit usually brings the men back to the post after two or three days. On one outing the sound of a bell brings riders out of hiding behind a hill.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=ambush" }
+          ]
+        },
+        {
+          "id": "service/escape",
+          "place": "The rises",
+          "label": "Bolas and a stolen mount",
+          "locator": "Canto III · L884–954",
+          "note": "As his company scatters over the rises, Fierro brings down a pursuer with his bolas, kills him and escapes on his horse. He says he later learned the rider was a chief’s son.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=escape" }
+          ]
+        },
+        {
+          "id": "service/pay",
+          "place": "Pay counter",
+          "label": "Missing from the list",
+          "locator": "Canto IV · L1087–1149",
+          "note": "Fierro leans on a post at the store while other men use their advances to pay debts or reclaim goods. By dusk the major tells him his name is missing. Fierro counts two years already served.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=pay" }
+          ]
+        },
+        {
+          "id": "service/stakes",
+          "place": "The sentry",
+          "label": "A challenge misheard",
+          "locator": "Canto V · L1258–1304",
+          "note": "Fierro says that the sentry fails to recognise him as he approaches the fort. He mocks the sentry’s speech. A shot brings out the officers.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=stakes" }
+          ]
+        },
+        {
+          "id": "service/punishment",
+          "place": "The stakes",
+          "label": "A reminder of the missing pay",
+          "locator": "Canto V · L1298–1320",
+          "note": "The sentry stays at his post. Four straps hold Fierro down while the major taunts him about demanding his pay.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=stakes" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "From the dance to the patrol",
+      "time": "VI–IX",
+      "note": "Two fatal encounters precede the night when a bird’s cry warns Fierro that riders are near. The first death haunts the later singing contest.",
+      "tint": "#9b3828",
+      "major": true,
+      "refs": [0],
+      "stops": ["One homecoming", "The dance", "Low ground", "The tavern", "Tall grass", "The patrol", "A shared jug"],
+      "visits": [
+        {
+          "id": "outlaw/rent",
+          "place": "One homecoming",
+          "label": "The neighbour’s news",
+          "locator": "Canto VI · L1509–1547",
+          "note": "A neighbour tells Fierro the land was reclaimed and the animals sold to cover rent. The boys hired themselves out as hands. The news about his wife comes to him secondhand too.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=rent" }
+          ]
+        },
+        {
+          "id": "outlaw/dance",
+          "place": "The dance",
+          "label": "Fierro provokes a fight",
+          "locator": "Canto VII · L1658–1704 and L1766–1824",
+          "note": "At a dance, Fierro drinks heavily and insults a Black couple. The woman throws his racist pun back at him. He goes on to kill her companion and leaves her grieving by the fence.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=death" }
+          ]
+        },
+        {
+          "id": "outlaw/low",
+          "place": "Low ground",
+          "label": "A ride away from the body",
+          "locator": "Canto VII · L1826–1848",
+          "note": "Fierro wipes his blade on the grass and rides slowly towards the low ground. He hears later that there was no wake. He thinks of taking the bones to a cemetery. He never says he did.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=low" }
+          ]
+        },
+        {
+          "id": "outlaw/store",
+          "place": "The tavern",
+          "label": "Another killing",
+          "locator": "Canto VIII · L1853–1921",
+          "note": "A man said to enjoy the commander’s protection offers Fierro a drink at the counter. The exchange turns into a second knife fight. Fierro wounds him fatally and rides towards another district.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=store" }
+          ]
+        },
+        {
+          "id": "outlaw/reed",
+          "place": "Tall grass",
+          "label": "A fugitive’s refuge",
+          "locator": "Canto IX · L2038–2076",
+          "note": "Fierro heads for tall grass as night falls to avoid being surrounded at a house. A deserted hut or a vizcacha burrow will do for shelter. The second refuge recalls the cat at his ruined home.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=reed" }
+          ]
+        },
+        {
+          "id": "outlaw/alarm",
+          "place": "The patrol",
+          "label": "Hooves in the dark",
+          "locator": "Canto IX · L2126–2172 and L2329–2342",
+          "note": "While Fierro watches the stars, a chajá cries out. He presses himself to the ground and hears many horses and a metallic rattle. He removes his spurs and tries his knife on a tuft of grass. Cruz takes Fierro’s side against the patrol.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=ally" }
+          ]
+        },
+        {
+          "id": "outlaw/draught",
+          "place": "A shared jug",
+          "label": "A prayer and a drink",
+          "locator": "Canto IX · L2360–2398",
+          "note": "Fierro prays over the dead and makes a cross out of a stick. He and Cruz go to a rancho, share a jug and move on. Fierro has no destination to give his new companion.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=draught" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cruz before the patrol",
+      "time": "X–XII",
+      "note": "Cruz retraces his own flight. The story catches up with Fierro’s when the fugitive becomes a sergeant and turns on his own patrol.",
+      "tint": "#275f71",
+      "major": true,
+      "refs": [0, 2],
+      "stops": ["Cruz’s hearth", "Thistles", "A second dance", "The judge", "The patrol"],
+      "visits": [
+        {
+          "id": "cruz/errands",
+          "place": "Cruz’s hearth",
+          "label": "A commander at the hearth",
+          "locator": "Canto X · L2538–2672",
+          "note": "Cruz finds the commander with his partner at their hearth. He strikes the commander, kills a man who fires at him and abandons his home.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=errands" }
+          ]
+        },
+        {
+          "id": "cruz/thistles",
+          "place": "Thistles",
+          "label": "Out among thistles",
+          "locator": "Canto XI · L2717–2739",
+          "note": "After walking out on his home Cruz takes shelter in tall grass and wanders among thistles. News of a dance draws him to a store.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=strings" }
+          ]
+        },
+        {
+          "id": "cruz/lamp",
+          "place": "A second dance",
+          "label": "The strings cut",
+          "locator": "Canto XI · L2741–2850",
+          "note": "At a second dance the singer makes fun of Cruz. He cuts the guitar strings, throws his wrap over a lamp and makes for the door. The singer follows him and is wounded.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=strings" }
+          ]
+        },
+        {
+          "id": "cruz/sergeant",
+          "place": "The judge",
+          "label": "A sergeant’s commission",
+          "locator": "Canto XII · L2887–2933",
+          "note": "A friend smooths things over with the judge, who makes Cruz a police sergeant. Only now does Cruz explain what he was doing in the patrol sent after Fierro the previous night.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=sergeant" }
+          ]
+        },
+        {
+          "id": "cruz/ally",
+          "place": "The patrol",
+          "label": "A sergeant changes sides",
+          "locator": "Canto XII · L2919–2933 and Canto IX · L2329–2342 · Cervantes IX vv. 1633–1644",
+          "note": "Cruz tells Fierro about last night’s opportunity to put down his sword. Compare the moment in IX when Fierro hears a voice speak up for him.",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=ally" }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Fierro and Cruz",
-      "time": "XIII",
+      "time": "IX and XIII",
       "note": "In XIII, lines 3202–3216, the broken guitar ends the song. A different voice takes the companions as far as the last settlements.",
       "tint": "#275f71",
       "major": true,
       "refs": [0],
-      "stops": ["An estancia", "The last settlements"],
+      "stops": ["A shared jug", "Open pampa", "An estancia", "The last settlements"],
       "visits": [
+        {
+          "id": "cross/draught",
+          "place": "A shared jug",
+          "label": "Sharing the jug",
+          "locator": "Canto IX · L2360–2398",
+          "note": "Fierro prays over the dead and makes a cross out of a stick. He and Cruz go to a rancho, share a jug and move on. Fierro has no destination to give his new companion.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=draught" }
+          ]
+        },
+        {
+          "id": "cross/west",
+          "place": "Open pampa",
+          "label": "Towards sunset",
+          "locator": "Canto XIII · L3106–3152",
+          "note": "Fierro proposes following the setting sun. He trusts bent grass for direction and white duraznillo for a place to dig for water. He admits he has no idea where they will arrive.",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the telling", "hash": "#martin-fierro-timeline?event=west" }
+          ]
+        },
         {
           "id": "cross/cross",
           "place": "An estancia",

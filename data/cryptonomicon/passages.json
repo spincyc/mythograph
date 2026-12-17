@@ -3,32 +3,328 @@
     "from": "Randy’s cell",
     "to": "Dinner in Tokyo",
     "directed": true,
-    "break": "91–96. Akihabara brings Randy to Japan before the dinner. The intervening journey is omitted here."
+    "break": "Akihabara follows the expulsion from Manila. A hotel and a meeting with Avi intervene before Goto-Sama."
   },
   {
     "from": "Dinner in Tokyo",
-    "to": "The return boat",
-    "directed": true,
-    "break": "96–98. Return opens a new scene. The guide gives no continuous course from the restaurant to the boat."
-  },
-  {
-    "from": "The return boat",
     "to": "Beach compound",
     "directed": true,
-    "via": [[298,691], [346,695], [399,689]],
-    "mode": "sea"
+    "break": "Return jumps from the promise mailed in Tokyo to a boat already beached in Kinakuta."
   },
-  { "from": "Beach compound", "to": "Church compound", "directed": true, "via": [[588,673], [646,643], [712,601]] },
+  { "from": "Beach compound", "to": "The return boat", "directed": true, "mode": "sea", "via": [[1006,459]] },
+  {
+    "from": "The return boat",
+    "to": "South Palawan",
+    "directed": true,
+    "mode": "sea",
+    "via": [[1051,443], [1075,429], [1084,402]]
+  },
+  {
+    "from": "South Palawan",
+    "to": "North Palawan",
+    "directed": true,
+    "mode": "sea",
+    "via": [[1108,379], [1126,350], [1147,321]]
+  },
+  {
+    "from": "North Palawan",
+    "to": "Mindoro",
+    "directed": true,
+    "mode": "sea",
+    "via": [[1161,303], [1183,279], [1210,257]]
+  },
+  {
+    "from": "Mindoro",
+    "to": "Village church",
+    "directed": true,
+    "mode": "sea",
+    "via": [[1233,206], [1216,191], [1196,188]]
+  },
+  {
+    "from": "Village church",
+    "to": "Church compound",
+    "directed": true,
+    "break": "Return. Matthew drives Randy from the village church to the mission while Randy sleeps. The inset changes scale."
+  },
   {
     "from": "Church compound",
     "to": "The riverbed",
     "directed": true,
-    "via": [[886,599], [949,555], [993,572], [1022,638]]
+    "mode": "land",
+    "via": [[1312,885], [1263,880], [1191,863], [1203,840]]
   },
   {
     "from": "The riverbed",
     "to": "Church compound",
     "directed": true,
-    "break": "100 · Cayuse · 103 · Liquidity. The guide reports a retreat to the compound without tracing the return path."
+    "break": "Liquidity cuts to the evacuation. No precise path for carrying Amy back to the compound is given."
+  },
+  {
+    "from": "Church compound",
+    "to": "Golgotha",
+    "directed": true,
+    "mode": "land",
+    "via": [[1301,894], [1257,887], [1190,860], [1171,829]]
+  },
+  { "from": "West Point", "to": "Moorhead", "directed": true, "mode": "land", "via": [[293,102], [255,72]] },
+  { "from": "Moorhead", "to": "Iowa State", "directed": true, "mode": "land", "via": [[220,66]] },
+  { "from": "Iowa State", "to": "Princeton", "directed": true, "mode": "land", "via": [[254,97], [306,98]] },
+  {
+    "from": "Princeton",
+    "to": "Pearl Harbor",
+    "directed": true,
+    "break": "Barrens moves from study to naval service. Pearl Harbor is a separate inset."
+  },
+  {
+    "from": "Pearl Harbor",
+    "to": "London",
+    "directed": true,
+    "break": "Indigo gives the order for London. Londinium picks up in England."
+  },
+  { "from": "London", "to": "Bletchley Park", "directed": true, "mode": "land", "via": [[148,541]] },
+  { "from": "Bletchley Park", "to": "London", "directed": true, "mode": "land", "via": [[145,542]] },
+  {
+    "from": "London",
+    "to": "Outer Qwghlm",
+    "directed": true,
+    "break": "Qwghlm House is a London address. The Castle opens the island story after the voyage north."
+  },
+  { "from": "Outer Qwghlm", "to": "Caesar’s Reef", "directed": true, "mode": "sea", "via": [[60,347]] },
+  {
+    "from": "Caesar’s Reef",
+    "to": "Brisbane",
+    "directed": true,
+    "break": "Santa Monica and Brisbane change theatres, with California between the two assignments."
+  },
+  {
+    "from": "Brisbane",
+    "to": "Manila",
+    "directed": true,
+    "break": "The Basement picks up Waterhouse’s work in Manila. No flight path is drawn between maps."
+  },
+  { "from": "Manila", "to": "Corregidor", "directed": true, "mode": "sea", "via": [[1181,144], [1170,149]] },
+  {
+    "from": "Corregidor",
+    "to": "Makati cemetery",
+    "directed": true,
+    "break": "Cribs resumes the Manila story at the funeral in Makati."
+  },
+  {
+    "from": "Shanghai",
+    "to": "Corregidor",
+    "directed": true,
+    "break": "Seaweed recalls the departure from China. The approach past Bataan is enlarged on the Philippine sheet."
+  },
+  { "from": "Corregidor", "to": "Manila Bay", "directed": true, "mode": "sea", "via": [[1164,142]] },
+  { "from": "Manila Bay", "to": "Manila", "directed": true, "mode": "sea", "via": [[1180,135]] },
+  { "from": "Manila", "to": "San Agustin", "directed": true, "mode": "land", "via": [[1199,137]] },
+  { "from": "San Agustin", "to": "Manila Bay", "directed": true, "mode": "land", "via": [[1195,142], [1188,144]] },
+  {
+    "from": "Manila Bay",
+    "to": "Guadalcanal",
+    "directed": true,
+    "break": "Burn ends in evacuation. Guadalcanal finds Bobby fighting on another island."
+  },
+  {
+    "from": "Norwegian coast",
+    "to": "Caesar’s Reef",
+    "directed": true,
+    "break": "Spearhead resumes after the Norway mission, with the surviving force recalled on its way to Qwghlm."
+  },
+  { "from": "Caesar’s Reef", "to": "Outer Qwghlm", "directed": true, "mode": "sea", "via": [[79,346]] },
+  {
+    "from": "Outer Qwghlm",
+    "to": "English Channel",
+    "directed": true,
+    "break": "Shinola recalls the weeks on Qwghlm. Seeky finds Bobby and Root aboard U-691, far to the south."
+  },
+  { "from": "English Channel", "to": "Dover Strait", "directed": true, "mode": "sea", "via": [[134,566], [145,561]] },
+  {
+    "from": "Dover Strait",
+    "to": "North Sea crossing",
+    "directed": true,
+    "mode": "sea",
+    "via": [[165,542], [171,529]]
+  },
+  {
+    "from": "North Sea crossing",
+    "to": "Norrsbruck",
+    "directed": true,
+    "break": "Seeky supplies a proposal to seek refuge in Sweden. D confirms the arrival without giving a sailing track through the Danish straits."
+  },
+  {
+    "from": "Norrsbruck",
+    "to": "Stockholm",
+    "directed": true,
+    "break": "The General reconstructs the steps of Bobby’s departure from Sweden beginning at Stockholm."
+  },
+  {
+    "from": "Stockholm",
+    "to": "San Francisco",
+    "directed": true,
+    "break": "A chain of helpers carries Bobby west. The General resumes his account at San Francisco Bay."
+  },
+  {
+    "from": "San Francisco",
+    "to": "Nouméa",
+    "directed": true,
+    "break": "The General attributes the passage to fellow Marines. The two harbours sit on separate maps."
+  },
+  { "from": "Nouméa", "to": "Brisbane", "directed": true, "mode": "air", "via": [[864,519], [838,534]] },
+  {
+    "from": "Brisbane",
+    "to": "Hollandia",
+    "directed": true,
+    "mode": "air",
+    "via": [[833,495], [804,439], [766,386]]
+  },
+  {
+    "from": "Hollandia",
+    "to": "West Luzon",
+    "directed": true,
+    "break": "The General sets Bobby’s assignment. Glory finds him operating in Luzon, reached by an uncharted transfer."
+  },
+  { "from": "West Luzon", "to": "Concepcion", "directed": true, "mode": "land", "via": [[1165,91], [1172,101]] },
+  {
+    "from": "Concepcion",
+    "to": "Laguna de Bay",
+    "directed": true,
+    "mode": "land",
+    "via": [[1191,119], [1181,154], [1202,161]]
+  },
+  {
+    "from": "Laguna de Bay",
+    "to": "Manila",
+    "directed": true,
+    "break": "The Battle of Manila resumes beside the burning city after the encounter with Glory."
+  },
+  {
+    "from": "San Agustin",
+    "to": "Concrete fort",
+    "directed": true,
+    "break": "Fall finds Bobby airborne after the street fighting in Manila. The fort stands in the water off Corregidor."
+  },
+  {
+    "from": "The rendezvous",
+    "to": "Mindoro Strait",
+    "directed": true,
+    "break": "Landfall gives a tropical cove. Black Chamber offers a broad search area. Passage begins with the boat already under attack."
+  },
+  {
+    "from": "Mindoro Strait",
+    "to": "Palawan Passage",
+    "directed": true,
+    "mode": "sea",
+    "via": [[1144,268], [1120,274], [1086,283]]
+  },
+  {
+    "from": "Palawan Passage",
+    "to": "Palawan wreck",
+    "directed": true,
+    "mode": "sea",
+    "via": [[1042,321], [1039,360], [1048,382]]
+  },
+  { "from": "Bismarck Sea", "to": "Coral reef", "directed": true, "mode": "sea", "via": [[759,386]] },
+  { "from": "Coral reef", "to": "Sandbar", "directed": true, "mode": "sea", "via": [[752,393]] },
+  { "from": "Sandbar", "to": "Forest village", "directed": true, "mode": "land", "via": [[747,394]] },
+  { "from": "Forest village", "to": "Panning stream", "directed": true, "mode": "land", "via": [[739,390]] },
+  { "from": "Panning stream", "to": "Forest village", "directed": true, "mode": "land", "via": [[737,393]] },
+  {
+    "from": "Bundok",
+    "to": "Work camp",
+    "directed": true,
+    "break": "The bedsheet in Bundok changes the scale from an unnamed volcanic district to the works."
+  },
+  { "from": "Work camp", "to": "The riverbed", "directed": true, "mode": "land", "via": [[1191,863], [1202,843]] },
+  { "from": "The riverbed", "to": "Golgotha", "directed": true, "mode": "land", "via": [[1192,816], [1173,810]] },
+  { "from": "Golgotha", "to": "Basalt ridge", "directed": true, "mode": "land", "via": [[1156,780], [1148,759]] },
+  {
+    "from": "Basalt ridge",
+    "to": "Lake Yamamoto",
+    "directed": true,
+    "mode": "land",
+    "via": [[1115,757], [1097,773]]
+  },
+  {
+    "from": "Lake Yamamoto",
+    "to": "The riverbed",
+    "directed": true,
+    "break": "Christmas 1944 skips forward from inspection to the unloading of the convoy."
+  },
+  { "from": "Golgotha", "to": "The Bubble", "directed": true, "mode": "land", "via": [[1136,806]] },
+  { "from": "The Bubble", "to": "Lake Yamamoto", "directed": true, "mode": "land", "via": [[1098,802], [1086,793]] },
+  {
+    "from": "San Francisco",
+    "to": "Tokyo airport",
+    "directed": true,
+    "break": "The San Francisco leg crosses the edge of the Pacific chart. Midway appears on the display alone."
+  },
+  {
+    "from": "Tokyo airport",
+    "to": "Manila airport",
+    "directed": true,
+    "break": "The Manila flight in Novus Ordo Seclorum changes map scale. The gate and the landing are different scenes."
+  },
+  { "from": "Manila airport", "to": "Manila Hotel", "directed": true, "mode": "land", "via": [[1195,147]] },
+  { "from": "Manila Hotel", "to": "Intramuros", "directed": true, "mode": "land", "via": [[1191,140]] },
+  {
+    "from": "Intramuros",
+    "to": "Manila Bay",
+    "directed": true,
+    "break": "Corregidor opens aboard Glory IV. The walk down to the boat is omitted."
+  },
+  { "from": "Manila Bay", "to": "Corregidor", "directed": true, "mode": "sea", "via": [[1169,143]] },
+  {
+    "from": "Corregidor",
+    "to": "Manila airport",
+    "directed": true,
+    "break": "Kinakuta recalls a departure from Manila after the cable reconnaissance."
+  },
+  { "from": "Manila airport", "to": "Kinakuta", "directed": true, "mode": "air", "via": [[1086,202], [992,355]] },
+  { "from": "Kinakuta", "to": "Crypt", "directed": true, "mode": "land", "via": [[977,418], [981,428]] },
+  {
+    "from": "Crypt",
+    "to": "Palawan wreck",
+    "directed": true,
+    "break": "Wreck puts Randy near Palawan. His work underground and aboard Glory IV takes place on different trips."
+  },
+  {
+    "from": "Palawan wreck",
+    "to": "Manila",
+    "directed": true,
+    "break": "Crunch takes up the inquiry ashore. A return sailing track is unknown."
+  },
+  { "from": "Manila", "to": "Northern pass", "directed": true, "mode": "land", "via": [[1188,110], [1194,87]] },
+  { "from": "Northern pass", "to": "Jungle hoard", "directed": true, "mode": "land", "via": [[1193,47], [1200,48]] },
+  {
+    "from": "Jungle hoard",
+    "to": "Seattle",
+    "directed": true,
+    "break": "Origin and Seattle move the search to family effects. The California episodes intervene."
+  },
+  {
+    "from": "Seattle",
+    "to": "Los Altos",
+    "directed": true,
+    "break": "The Most Cigarettes and Pontifex place Randy back in California, with the raid at Ordo."
+  },
+  {
+    "from": "Los Altos",
+    "to": "Kinakuta",
+    "directed": true,
+    "break": "The Primary opens another Kinakuta visit after Randy’s escape from Los Altos."
+  },
+  {
+    "from": "Kinakuta",
+    "to": "Manila airport",
+    "directed": true,
+    "mode": "air",
+    "via": [[1010,375], [1089,253], [1167,182]]
+  },
+  {
+    "from": "Manila airport",
+    "to": "Randy’s cell",
+    "directed": true,
+    "break": "Bust stops at customs. Captivity resumes under detention and the private cell comes later."
   }
 ]
